@@ -21,7 +21,6 @@ import { houseNameShownIn, HOUSE_NAMES_BY_CULTURE } from '../../../src/domain/di
 import { institutionHouseLabel } from '../../../src/domain/display/institutionDisplayName.js';
 import { CHURCH_WORD_CULTURES } from '../../../src/domain/display/churchWordCultures.js';
 import { BUILT_AT_SEAM, CELL_CULTURES, CELL_KINDS, HOUSE_NAME_CELLS, NOT_YET_BUILT, SIX_RULED_BY, WAITING } from './houseNameCells.data.js';
-import { everyRow } from '../../helpers/everyRow.js';
 
 const town = (/** @type {string} */ culture) => ({ config: { culture } });
 
@@ -67,7 +66,7 @@ describe('THE TABLE WHOLE BY TEST (CN-2)', () => {
     expect(bad).toEqual([]);
   });
 
-  test('%s: a built NEW or RULED cell prints its name through the door; every other cell prints as today, by its rule', () => everyRow(CELL_CULTURES, (culture) => {
+  test.each(CELL_CULTURES)('%s: a built NEW or RULED cell prints its name through the door; every other cell prints as today, by its rule', (culture) => {
     const wrong = [];
     for (const name of NAMES) {
       const cell = HOUSE_NAME_CELLS[name][culture];
@@ -76,16 +75,16 @@ describe('THE TABLE WHOLE BY TEST (CN-2)', () => {
       if (got !== want) wrong.push(`${name} [${cell.kind}]: prints "${got}", declared "${want}"`);
     }
     expect(wrong).toEqual([]);
-  }));
+  });
 
-  test('%s: the door\'s table holds a cell only where the data declares one built', () => everyRow(CELL_CULTURES, (culture) => {
+  test.each(CELL_CULTURES)('%s: the door\'s table holds a cell only where the data declares one built', (culture) => {
     const undeclared = Object.entries(HOUSE_NAMES_BY_CULTURE)
       .filter(([stored, row]) => Object.hasOwn(row, culture) && !(Object.hasOwn(HOUSE_NAME_CELLS, stored) && (printsItsName(stored, culture)
         // a cell declared with the very word the house is now labelled by (rows 388 and 393) moves nothing
         || (HOUSE_NAME_CELLS[stored][culture].name === row[culture] && row[culture] === institutionHouseLabel(stored)))))
       .map(([stored, row]) => `${stored}: ${row[culture]}`);
     expect(undeclared).toEqual([]);
-  }));
+  });
 
   test('A CULTURE WITH NO CELL PRINTS AS TODAY: every culture not yet built, and a record that names no culture, print every name as today', () => {
     expect(NOT_YET_BUILT.every((c) => CELL_CULTURES.includes(c))).toBe(true);
@@ -121,7 +120,7 @@ describe('THE TABLE WHOLE BY TEST (CN-2)', () => {
 });
 
 describe('NO TWO HOUSES THAT CAN STAND IN ONE TOWN PRINT ONE NAME IN ONE CULTURE (CN-3)', () => {
-  test('%s: within each tier of the catalogue, every printed name is one house\'s', () => everyRow([...new Set([...CELL_CULTURES, 'mixed', ...CHURCH_WORD_CULTURES])], (culture) => {
+  test.each([...new Set([...CELL_CULTURES, 'mixed', ...CHURCH_WORD_CULTURES])])('%s: within each tier of the catalogue, every printed name is one house\'s', (culture) => {
     const clashes = [];
     for (const tier of INSTITUTION_TIERS) {
       /** @type {Map<string, string>} */ const seen = new Map();
@@ -133,5 +132,5 @@ describe('NO TWO HOUSES THAT CAN STAND IN ONE TOWN PRINT ONE NAME IN ONE CULTURE
       }
     }
     expect(clashes).toEqual([]);
-  }));
+  });
 });

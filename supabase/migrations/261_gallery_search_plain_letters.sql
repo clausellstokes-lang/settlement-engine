@@ -7,7 +7,8 @@
 --
 -- -- WHAT THIS DOES
 --   A search of the shared settlements and of the shared maps compares the name, the Summary and the tags by 258's fold (_gallery_fold_case) on
---   both sides, so that plain letters find a name with its marks, and marks find a plain one. The searched words are folded once a search.
+--   both sides, so that plain letters find a name with its marks, and marks find a plain one. The searched words are read to 100 characters
+--   (the page's field takes as many) and folded once a search.
 --   A text of Basic Latin alone is its own fold but for its capitals, so it is compared as before, and only a text with other letters is folded.
 --
 -- -- WHAT THIS DOES NOT DO
@@ -82,7 +83,7 @@ as $$
         + least(floor(coalesce(r.aliveness, 0) / 10.0)::integer, 10)
       ) as relevance_score
     from public._gallery_public_tile_rows() r
-    cross join (select '%' || public._gallery_fold_case(search_query) || '%' as words offset 0) as looked -- 261: the search's own words, folded once
+    cross join (select '%' || public._gallery_fold_case(left(search_query, 100)) || '%' as words offset 0) as looked -- 261: the search's own words, to 100 characters, folded once
     where (not exclude_curated or r.is_curated = false)
       and (
         coalesce(search_query, '') = ''
@@ -266,7 +267,7 @@ create or replace function public.list_gallery_maps(
     member_count, importable, author_name, image_url, image_alt,
     at_war, world_age, aliveness
   from base
-  cross join (select '%' || public._gallery_fold_case(p_search_query) || '%' as words offset 0) as looked -- 261: the search's own words, folded once
+  cross join (select '%' || public._gallery_fold_case(left(p_search_query, 100)) || '%' as words offset 0) as looked -- 261: the search's own words, to 100 characters, folded once
   where
     (coalesce(p_search_query, '') = ''
        or (name ilike looked.words or octet_length(name) > char_length(name) and public._gallery_fold_case(name) like looked.words) -- 261

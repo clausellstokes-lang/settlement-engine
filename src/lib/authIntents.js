@@ -46,6 +46,7 @@ export const INTENTS = Object.freeze({
   BUY_DOSSIER:      'buy-dossier',
   SHARE_GALLERY:    'share-gallery',
   CLAIM_FOUNDER:    'claim-founder',
+  WRITE_MESSAGE:    'write-message', // { name }: a person's page in the Gallery, "Write a message"
 });
 
 // ── Storage shim ──────────────────────────────────────────────────────

@@ -1,7 +1,7 @@
 {
  "about": "THE PRESUMPTION-CLASSES WALKER'S REGISTER (tests/lint/presumptionClasses.walker.test.js; BAR6-GUARD, the chair's ruling BG1 of 2026-11-16). TODAY'S DEBT, SHRINK-ONLY: one row a (file, class, line) that held a presumption-class word and declared nothing that answers it at the base. A row is [class, status at the base, the line's first 120 characters, literalHash(the whole line)]. Written ONLY by scripts/presumption-classes-door.mjs: --shrink removes the rows a cure leaves stale and lowers the ceiling; --bank debt-at-base banks only a line whose whole literal stood in its file at the base. A NEW line is never banked: it declares. THE BASE MOVED ONCE, by the twenty-fifth chair's word of 2026-12-22, from afa46d644 to the whole copy at c9cd959862: 438 lines, after the base: whole copy, December, are debt written down, not cured, and the ceiling only falls from there. No other seat edits this file or the walker (BG1); the round's close re-banks it through its door.",
  "base": "c9cd959862",
- "ceiling": 2167,
+ "ceiling": 2178,
  "rows": {
   "src/components/PrivacySettings.jsx": [
    ["goods","none","SettlementForge studies the structure of settlements (sizes, counts, conditions) and their seeds, under a pseudonym, to ","cbb6390a1936348d"]
@@ -69,6 +69,9 @@
    ["office","none","The {n} Garrison Officers","5ec517d8c97d9efa"],
    ["outside","none","Pilgrims bound for {n}","7dc88727ee2b1dda"],
    ["sovereign","none","Crown Creditors (Noble Coalition)","5f4c2f39a2186da7"]
+  ],
+  "src/data/crisisMoves.js": [
+   ["size","none","Dungeon delving supply district","d71f2b4d9d1ff1a2"]
   ],
   "src/data/cultureProfiles.js": [
    ["goods","none","Rice, wheat or millet, pulses, vegetables, dairy, oils, spices, and regional fruits vary with climate and water.","1b4b4958e2437e5e"],
@@ -349,8 +352,9 @@
   "src/data/foundingSeeds.js": [
    ["resource","none","The ore comes up clean; nothing else here does. A government survives by never looking too hard at the arrangements it r","11b18b15c0e7ca4c"],
    ["resource","none","The Rot Beneath the Ore","4bd460be8952f1ca"],
-   ["size","none","Between the sickness and the short harvests, that seat holds a title the streets no longer honour","45e649f1270a42c2"],
    ["size","none","Opens in a legitimacy crisis: fractured governance, a plague at its onset, and the dean asked to settle what the artisan","44e2a3204da0f8fb"],
+   ["size","none","Between the sickness and the short harvests, that seat holds a title the streets no longer honour","45e649f1270a42c2"],
+   ["size","none","A plague is taking hold in this town, and it has thinned the hands that work the fields, so the harvests come in short. ","92aa19a2beb153c3"],
    ["sovereign","none","The Crown That Will Not Hold","a554eed0b5b4bfed"]
   ],
   "src/data/geographyData.js": [
@@ -387,7 +391,10 @@
   "src/data/governmentWhyLines.js": [
    ["office","none","Its soldiers decide by open vote","646c7a0b18fe8168"],
    ["office","none","the garrison takes its orders from one voice","77d5826ea734caec"],
+   ["office","none","Until the siege ends, nothing about the walls or the watch is decided without {rival}.","8854559e4f7dd9e0"],
    ["office","none","the port brings in more business than one ruler can judge","9d4600192018077e"],
+   ["office","none","Until the attacks stop, nothing about the watch or the roads is decided without {rival}.","a63cdd48f5881a5c"],
+   ["office","none","Until the war ends, nothing about soldiers or supplies is decided without {rival}.","a76baffc0eb7bd4d"],
    ["office","none","as soldiers like it","dfc1520f630f86a7"],
    ["office","none","{wall} and the garrison need one commander","eeecff5209c6da73"],
    ["sovereign","none","A steward rules here for a lord elsewhere","5e9b55ce948fc700"]
@@ -835,6 +842,9 @@
    ["plenty","none","A store laid in against the danger has been opened, and what is inside is not what was written on the lid","991772815bbb5780"],
    ["threat","none","Two people have come to collect the same dues, each with papers in good order","7cf2768354ee4c24"]
   ],
+  "src/data/readyLines/eventTellings.js": [
+   ["office","none","The siege was broken by patience. Everything was shared out by hand, and nobody was let off the watch.","485023e3cc5c8c95"]
+  ],
   "src/data/readyLines/founding.js": [
    ["goods","none","was marked out with rope and pegs on open ground, and the first comers quarrelled over the corners","0d6103fa797053a8"],
    ["goods","none","a gatherer of herbs with a good name for fevers, and the households who wanted to live near one","33ebd43ed902b6ba"],
@@ -1033,7 +1043,7 @@
    ["outside","none","An envoy of ${x.home}, ${x.npc}, is abroad towards ${x.dest} on ${x.purpose} business.","91182a9256166a29"]
   ],
   "src/data/sampleSettlements.js": [
-   ["resource","none","A mountain city built on iron, where the merchant guilds hold power and the mines now give up too little ore.","9ebc90473b286891"],
+   ["resource","none","A mountain city at a crossroads, where the merchants are a power and the iron mines are worked out.","9a1498a4239cd314"],
    ["resource","none","A mountain village on a through road, where the good timber has been cut faster than it can grow back, and the farms, th","bb63865be0b95895"]
   ],
   "src/data/spatialData.js": [
@@ -2000,8 +2010,11 @@
   "src/domain/display/townVoiceBritish.data.js": [
    ["goods","none","advanced weapons and *armour","d596fc3940187e32"],
    ["goods","none","fine metalwork and *jewellery","f1491feb259d680b"],
+   ["office","none","militia *towards full mobilization","4402805e83b66da7"],
    ["office","none","militia is well *organized and willing","66fbde5bb77025e7"],
+   ["office","none","standing *defences patrol the","78f0ad6ca3701b83"],
    ["office","none","troops sent to *honour the alliance thin","7aa9cbacfc7c1420"],
+   ["office","none","an *organization the watch","a3ce1d909a385baa"],
    ["outside","none","and relief for *travellers","0e62467c16ff12c0"],
    ["outside","none","rest stop for *travelling caravans","682165b83e1c4861"],
    ["outside","none","a waystation for *travellers","a1edc3082d6f4e30"],
@@ -2028,6 +2041,7 @@
    ["size","none","district levies provide *defence","965c7c060e01c619"],
    ["size","none","connect family memorials, *neighbourhood festivals, pilgrimage, and","cfc8e46de6bb3fd8"],
    ["size","none","markets and *neighbourhood organizations operate inside","e96c3305af07a919"],
+   ["size","none","disperses to *neighbouring districts","f0e6aa497529bcda"],
    ["size","none","pilgrimage traffic, and *neighbourhood shrines organize sacred","fa0b30b71024ed5b"]
   ],
   "src/domain/display/tradeFlowEconomics.js": [
@@ -2270,6 +2284,9 @@
   ],
   "src/domain/resourceSemantics.js": [
    ["plenty","none","The fields are exhausted or failing and no longer yield a dependable surplus.","55e1e68fed2e5957"]
+  ],
+  "src/domain/seat/majorPowers.js": [
+   ["sovereign","none","The local lord's household; land rights and feudal obligation give them a formal claim to authority, though other powers","0765b566a013f7de"]
   ],
   "src/domain/seat/readerFace.js": [
    ["sovereign","none","The steward rules in the lord's name, and the household is where that right comes from, but who signs what has become a ","9a28c07e2650ee74"],

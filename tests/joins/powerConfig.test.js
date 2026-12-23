@@ -35,7 +35,6 @@ import {
   stripDerivedConfigKeys,
   DERIVED_CONFIG_KEYS,
 } from '../../src/store/settlementSlice.js';
-import { everyRow } from '../helpers/everyRow.js';
 
 const gen = (config, seed, neighbour = null) =>
   generateSettlementPipeline(config, neighbour, { seed, customContent: {} });
@@ -59,13 +58,13 @@ const govOf = (s) => (s.powerStructure?.factions || []).find((f) => f.isGovernin
 // ── 1. governingName is written and names the governing roster faction ──────
 
 describe('join: powerStructure.governingName names the governing roster faction', () => {
-  test('%s: governingName matches the isGoverning entry', () => everyRow(['village', 'town', 'city'], (tier) => {
+  test.each(['village', 'town', 'city'])('%s: governingName matches the isGoverning entry', (tier) => {
     const s = gen({ ...BASE_CFG, settType: tier }, `powercfg-${tier}`);
     const governing = govOf(s);
     expect(governing, 'roster must contain an isGoverning faction').toBeTruthy();
     expect(typeof s.powerStructure.governingName).toBe('string');
     expect(s.powerStructure.governingName).toBe(governing.faction);
-  }));
+  });
 });
 
 // ── 2. The sim consumers actually engage it ─────────────────────────────────

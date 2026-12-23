@@ -61,7 +61,6 @@ import { foodwaysLineOf, sourcesNamedIn } from '../../src/domain/foodways.js';
 import { goldenCorpus, keyOf } from '../helpers/goldenMasterCorpus.js';
 import { settleTitleLines } from '../../src/generators/people/poolMap.js';
 import { TITLE_SECRETS } from '../../src/data/people/titleSecretsPresentations.js';
-import { everyRow } from '../helpers/everyRow.js';
 
 const plan = new Map(censusPlan('r2').map((row) => [row.seed, row]));
 const birth = (seed) => generateSettlementPipeline(configOf(plan.get(seed), DEFAULT_CONFIG, birthConfig), null, { seed, customContent: {} });
@@ -74,14 +73,14 @@ const MILL_FIX = 'Add Mill (water-powered or windmill) or Mills (2-5)';
 beforeAll(async () => { await loadGenerationLawPayloads(); });
 
 describe('K1: the town\'s mill warning does not come where the staple withholds the mill', () => {
-  it('every row: %s', () => everyRow(['r2r-town-36', 'r2r-town-41', 'r2s-succession_void-town-1'], (seed) => {
+  it.each(['r2r-town-36', 'r2r-town-41', 'r2s-succession_void-town-1'])('%s', (seed) => {
     const s = birth(seed);
     expect(withheldIds(s)).toContain('institution.mills_2_5');
     const warnings = s.economicViability?.warnings || [];
     expect(Array.isArray(s.economicViability?.warnings), 'the town stores its warnings').toBe(true);
     expect(warnings.map((w) => w.title)).not.toContain(MILL_WARNING); // anchored: the stored warnings are read just above; the reader's own control prints MILL_WARNING below
     expect(warnings.flatMap((w) => w.suggestedFixes || [])).not.toContain(MILL_FIX); // anchored: the same stored warnings, read just above
-  }), 60_000);
+  }, 60_000);
   it('a town that drew no mill still hears it; a town whose staple withheld its mill does not (a made roster)', () => {
     const titles = (withheld) => deriveFoodBalanceAnalysis(440, null, [{ name: 'Tavern' }], { tier: 'town' }, null, withheld)
       .warnings.map((w) => w.title);
@@ -93,12 +92,12 @@ describe('K1: the town\'s mill warning does not come where the staple withholds 
 const RIVER_REASON = 'A river settlement should exploit its water access: mills, docks, or fishmongers.';
 
 describe('K2: the river\'s suggestion does not come where the withheld row answered it', () => {
-  it('every row: %s', () => everyRow(['r2r-thorp-0', 'r2r-thorp-3', 'r2r-thorp-22'], (seed) => {
+  it.each(['r2r-thorp-0', 'r2r-thorp-3', 'r2r-thorp-22'])('%s', (seed) => {
     const s = birth(seed);
     expect(withheldIds(s).some((id) => id.includes('mill'))).toBe(true);
     expect(Array.isArray(s.structuralSuggestions), 'the town stores its suggestions').toBe(true);
     expect((s.structuralSuggestions || []).map((x) => x.reason)).not.toContain(RIVER_REASON); // anchored: the stored suggestions are read just above; the reader's own control prints RIVER_REASON below
-  }), 60_000);
+  }, 60_000);
   it('a river place that drew no mill is still told; one whose staple withheld its mill is not (a made roster)', () => {
     const reasons = (withheld) => checkStructuralValidity([{ name: 'Tavern' }], { tier: 'thorp', tradeRouteAccess: 'river' }, withheld)
       .suggestions.map((x) => x.reason);
@@ -124,15 +123,15 @@ const namingWithheld = (s) => {
 };
 
 describe('K7: no stored list of a chain\'s or a resource\'s houses names a withheld house', () => {
-  it('every row: %s (%s)', () => everyRow([
+  it.each([
     ['r2r-metropolis-6', 'chain grain'],
     ['r2r-hamlet-40', 'resource grain'],
     ['r2r-city-42', 'resource grain'],
-  ], (seed) => {
+  ])('%s (%s)', (seed) => {
     const s = birth(seed);
     expect(withheldIds(s).length).toBeGreaterThan(0);
     expect(namingWithheld(s)).toEqual([]);
-  }), 60_000);
+  }, 60_000);
   it('a house a live row bears stays listed; a sawmill and a fulling mill are no grain mill (a made list)', () => {
     expect(stapleOf.housesNotWithheld?.(['Mill', 'Mills (2-5)', 'Access to external mill', 'Sawmill', 'Fulling mill', 'Bakers (5-15)'],
       [{ name: 'Mills (2-5)' }], [{ name: 'Mill' }], worksStapleOf)).toEqual(['Mill', 'Sawmill', 'Fulling mill', 'Bakers (5-15)']);
@@ -177,13 +176,13 @@ describe('K3: a place that lives on a grain it works at home keeps the grain\'s 
 });
 
 describe('K4: an output whose working house is a withheld row leaves a chain\'s outputs', () => {
-  it('%s: its Bakers withheld, no chain lists "Baked goods"', () => everyRow(['r2r-city-42', 'r2s-indebted-city-0'], (seed) => {
+  it.each(['r2r-city-42', 'r2s-indebted-city-0'])('%s: its Bakers withheld, no chain lists "Baked goods"', (seed) => {
     const s = birth(seed);
     expect(withheldIds(s)).toContain('institution.bakers_5_15');
     const listing = s.economicState.activeChains.filter((c) => (c.outputs || []).includes('Baked goods')).map((c) => c.chainId);
     expect(listing).toEqual([]);
     expect(s.economicState.activeChains.find((c) => c.chainId === 'food_processing')?.outputs).toEqual(['Preserved foods']);
-  }), 60_000);
+  }, 60_000);
   it('r2s-wartime-city-3: the river mills\' chain stands by its sawmill and the grain mill\'s flour leaves it', () => {
     const s = birth('r2s-wartime-city-3');
     expect(withheldIds(s)).toContain('institution.mills_2_5');
@@ -230,12 +229,12 @@ describe('K5: the grain\'s need and the viability\'s dependency stand in a place
 describe('K6: a place that lives on a substitute reads its own staple worked as it read', () => {
   const stage = (s, key) => ['fullyExploited', 'partiallyExploited', 'unexploited']
     .find((k) => (s.resourceAnalysis.exploitation[k] || []).some((c) => c.chainKey === key));
-  it('%s (it lives on %s): its own staple reads fully worked', () => everyRow([['r2r-thorp-37', 'livestock'], ['r2r-thorp-24', 'fish']], (seed, key) => {
+  it.each([['r2r-thorp-37', 'livestock'], ['r2r-thorp-24', 'fish']])('%s (it lives on %s): its own staple reads fully worked', (seed, key) => {
     const s = birth(seed);
     expect(s.economicState.foodSecurity.foodRecord.staple).toMatchObject({ need: 'substitute', substitute: key });
     expect(withheldIds(s).length).toBeGreaterThan(0);
     expect(stage(s, key)).toBe('fullyExploited');
-  }), 60_000);
+  }, 60_000);
   it('a riverside thorp that lives on its herds: the herds read fully worked, the fish beside them keeps its move', () => {
     const { _seed: grain, ...cfg } = goldenCorpus().find((g) => keyOf(g) === 'thorp|germanic|riverside|river|civilized|golden-master-v3');
     const s = generateSettlementPipeline(cfg, null, { seed: grain, customContent: {} });
@@ -251,17 +250,17 @@ describe('K8: the miller\'s flour secret takes its twin where the roster holds n
   const TWIN = 'The households who buy the flour would turn on the miller at once, and none of them would forgive it';
   const BAKERS = /\bbak(?:er|ers|ery|eries|ehouse)\b/i;
   const millerOf = (s) => (s.npcs || []).filter((n) => n.secret?.what === FLOUR);
-  it('%s (%s): the secret keeps its slot; the stakes as the roster reads', () => everyRow([
+  it.each([
     ['r2r-city-42', 'its staple withheld the Bakers', TWIN],
     ['r2r-village-4', 'it never drew Bakers', TWIN],
     ['r2r-town-24', 'its Bakers stand', OWN],
-  ], (seed, _why, stakes) => {
+  ])('%s (%s): the secret keeps its slot; the stakes as the roster reads', (seed, _why, stakes) => {
     const s = birth(seed);
     expect((s.institutions || []).some((i) => BAKERS.test(i.name))).toBe(stakes === OWN);
     const faces = millerOf(s);
     expect(faces).toHaveLength(1);
     expect(faces[0].secret).toEqual({ what: FLOUR, stakes });
-  }), 60_000);
+  }, 60_000);
   it('the settle step on a made card: the twin where no bakery stands, its own where one does; the other secrets untouched', () => {
     const town = (bakery) => ({ facts: /** @type {any} */ ({ hasInstitution: (k) => (k === 'bakery' ? bakery : false) }), boundaries: {}, held: null });
     expect(settleTitleLines({ secret: { what: FLOUR, stakes: OWN } }, 'the miller', town(false)).secret).toEqual({ what: FLOUR, stakes: TWIN });

@@ -17,7 +17,6 @@ import { DEFAULT_CONFIG } from '../../../src/store/configSlice.js';
 import { DIALS } from '../../components/pageCensusWalk.shared.mjs';
 import { servicesShownOf } from '../../../src/domain/display/townOffers.js';
 import { rowStoppedBy } from '../../../src/domain/display/crisisStoppedRow.js';
-import { everyRow } from '../../helpers/everyRow.js';
 
 const LINE = 'Interment outside the gates. The bearers and the cart are found by the ground.';
 
@@ -32,12 +31,12 @@ describe('A SERVICE\'S CRISIS MARK IS READ BY ITS STORED NAME (the chair, 09:34 
     born = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...DIALS, settType: 'city', culture: 'south_asian', selectedStresses: ['under_siege'], selectedStressesRandom: false }), null, { seed: 'sa1s-under_siege-city', customContent: {} });
   }, 300000);
 
-  test('in a town of %s the row prints "%s" and the siege stops it', () => everyRow([['south_asian', 'Funeral rites'], ['latin', 'Burial'], ['arabic', 'Burial'], ['mixed', 'Burial']], (culture, name) => {
+  test.each([['south_asian', 'Funeral rites'], ['latin', 'Burial'], ['arabic', 'Burial'], ['mixed', 'Burial']])('in a town of %s the row prints "%s" and the siege stops it', (culture, name) => {
     const t = JSON.parse(JSON.stringify(born));
     t.config = { ...t.config, culture };
     const row = rowsOf(servicesShownOf(t, { audience: 'owner' })).find((r) => r.desc === LINE);
     expect(row, 'the charnel house\'s row is on the page').toBeTruthy();
     expect(row?.name).toBe(name);
     expect(rowStoppedBy(t, 'service', row)).toBe('under_siege');
-  }));
+  });
 });

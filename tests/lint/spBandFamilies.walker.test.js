@@ -50,7 +50,6 @@ import {
   SIGNIFICANCE_CLASSES,
   SEVERITY_LADDER,
 } from '../../src/domain/worldPulse/bandFamilies.js';
-import { everyRow } from '../helpers/everyRow.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -291,7 +290,7 @@ describe('SP band families — Bands line <-> tuning table, both directions', ()
     }
   });
 
-  test('MUTANT (%s): a one-row drift is caught in BOTH directions', () => everyRow(RECONCILED_WAVES, (wave) => {
+  test.each(RECONCILED_WAVES)('MUTANT (%s): a one-row drift is caught in BOTH directions', (wave) => {
     // The predicate under test, run against mutated measurements — for EVERY reconciled
     // wave, not just the exemplar. These are the two mutations the verifier planted against
     // SP-B and watched survive: a fabricated row appended to the §5 line, and §7's row list
@@ -328,7 +327,7 @@ describe('SP band families — Bands line <-> tuning table, both directions', ()
     // tests above, and the line above proves this mutation actually changed the value, so the
     // inequality below measures the planted re-spelling rather than an identity map.
     expect(alwaysPlants).not.toEqual(table);
-  }));
+  });
 
   test("the war volume's Bands lines are a FROZEN shrink-only backlog", () => {
     const measured = (warSrc.match(/^\*\*Bands\b/gm) || []).length;

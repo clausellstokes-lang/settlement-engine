@@ -15,7 +15,6 @@ import {
   normalizeBasicConfig,
   deriveWorldPlan,
 } from '../../src/domain/instantWorld/worldPlan.js';
-import { everyRow } from '../helpers/everyRow.js';
 
 describe('MG-1 — the magic knob normalizes totally', () => {
   test('the vocabulary is the binary the design ruled, with magic as the default', () => {
@@ -39,14 +38,14 @@ describe('MG-1 — the magic knob normalizes totally', () => {
     expect(isMagicChoice(undefined)).toBe(false);
   });
 
-  test('a %s magic knob resolves to the shipped default', () => everyRow([
+  test.each([
     ['omitted', {}],
     ['unknown', { magic: 'sometimes' }],
     ['a boolean', { magic: false }],
     ['null', { magic: null }],
-  ], (_label, input) => {
+  ])('a %s magic knob resolves to the shipped default', (_label, input) => {
     expect(normalizeBasicConfig(input).magic).toBe('yes');
-  }));
+  });
 
   test('an explicit mundane answer survives normalization', () => {
     expect(normalizeBasicConfig({ magic: 'no' }).magic).toBe('no');

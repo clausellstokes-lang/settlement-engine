@@ -76,8 +76,10 @@ const TILES_AT = MIG_225.search(/^create or replace function public\._gallery_pu
 const TILES = MIG_225.slice(TILES_AT, MIG_225.indexOf('$$;', TILES_AT) + 3);
 const TILES_LISTED = 'where s.is_public = true\n    and s0.shared_copy';
 
-/** The migration's own text, with one guard taken out: a plant. Run `fn`, then put the read back as the migration writes it. */
-const SOURCE = existsSync(MIG_231) ? readFileSync(MIG_231, 'utf8') : '';
+/** The read's own text as the last file that writes it has it (263), with one guard taken out: a plant. Run `fn`, then put the read back. */
+const READ = /^create or replace function public\.list_gallery_by_maker_name\([\s\S]*?\n\$\$;/m;
+const bodyIn = (/** @type {string} */ file) => READ.exec(readFileSync(resolve(MIGRATIONS_DIR, file), 'utf8'))?.[0] ?? '';
+const SOURCE = bodyIn('263_private_messages.sql');
 const planted = async (/** @type {string} */ from, /** @type {string} */ to, /** @type {() => Promise<void>} */ fn) => {
   expect(SOURCE.includes(from), `the plant's text is in the migration: ${from}`).toBe(true);
   await g.exec(SOURCE.replace(from, to));
@@ -115,6 +117,13 @@ beforeAll(async () => {
 describe('(231) a person\'s settlements by their public name', () => {
   it('231_gallery_by_maker_name.sql is present', () => {
     expect(existsSync(MIG_231)).toBe(true);
+  });
+
+  it('263 writes the read again letter for letter, but for whether the person takes messages', () => {
+    const marked = SOURCE.replace(", p.private_messages_from = 'anyone' and public._mail_open(p.id) as takes_messages -- 263\n", '\n')
+      .replace("      'takes_messages', (select person.takes_messages from person), -- 263\n", '');
+    expect(marked).not.toBe(SOURCE);
+    expect(marked).toBe(bodyIn('231_gallery_by_maker_name.sql'));
   });
 
   it('(1) anon and signed-in: the name of an active account answers, in its stored form, with capitals ignored', async () => {
@@ -170,7 +179,7 @@ describe('(231) a person\'s settlements by their public name', () => {
 
   it('(4) no field 224\'s read does not serve; no id of the account, no email, no other name', async () => {
     const r = await first('Ashen_Quill');
-    expect(Object.keys(r).sort()).toEqual(['maker_name', 'settlement_count', 'settlements']);
+    expect(Object.keys(r).sort()).toEqual(['maker_name', 'settlement_count', 'settlements', 'takes_messages']);
     expect(r.settlements.length).toBe(20);
     const old = await as(null, 'select * from public.list_gallery_from_maker($1)', ['bn-1']);
     expect(old.length).toBeGreaterThan(0);

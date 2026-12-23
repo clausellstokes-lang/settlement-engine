@@ -10,7 +10,6 @@
  * of the six, or a record that names no culture, prints a door cell there.
  */
 import { beforeAll, describe, expect, test, vi } from 'vitest';
-import { everyRow } from '../../helpers/everyRow.js';
 
 const FIVE = ['arabic', 'east_asian', 'mesoamerican', 'south_asian', 'steppe'];
 vi.mock('../../../src/data/houseNamesByCulture.js', () => {
@@ -41,12 +40,12 @@ const inCulture = (town, culture) => {
 beforeAll(async () => { await ensureLaws(); BORN = birth(5).settlement; }, 300000);
 
 describe('unit 2, src/domain/summary: a house\'s name through the door', () => {
-  test('the quick guide\'s seat of government, in a town of culture %s, reads the door (%s)', () => everyRow(CASES, (culture, door) => {
+  test.each(CASES)('the quick guide\'s seat of government, in a town of culture %s, reads the door (%s)', (culture, door) => {
     const town = { ...(culture ? { config: { culture } } : {}), institutions: [{ name: 'Town hall', category: 'Government' }] };
     expect(governmentSeatName(/** @type {never} */ (town))).toBe(door ? 'ZZ Town hall' : 'Town hall');
-  }));
+  });
 
-  test('tonight\'s sheet\'s defences, in a town of culture %s, read the door (%s)', () => everyRow(CASES, (culture, door) => {
+  test.each(CASES)('tonight\'s sheet\'s defences, in a town of culture %s, read the door (%s)', (culture, door) => {
     const sheet = composeTonightSheet(inCulture(BORN, culture));
     const line = sheet.facts.find((f) => f.id === 'defence')?.text || '';
     expect(line).not.toBe('No walls and no standing force.');
@@ -54,5 +53,5 @@ describe('unit 2, src/domain/summary: a house\'s name through the door', () => {
     expect(names.length).toBeGreaterThan(0);
     expect(names.every((n) => n.startsWith('ZZ '))).toBe(door);
     expect(names.some((n) => n.startsWith('ZZ '))).toBe(door);
-  }));
+  });
 });

@@ -26,7 +26,7 @@
  */
 
 /** The powers a card belongs to. @param {PowerCard | null | undefined} card @returns {Set<string>} */
-const powersOf = (card) => new Set((Array.isArray(card?.memberships) ? card.memberships : [])
+export const powersOf = (card) => new Set((Array.isArray(card?.memberships) ? card.memberships : [])
   .map((/** @type {{ power?: unknown } | null | undefined} */ m) => String(m?.power || '')).filter(Boolean));
 
 /**
@@ -35,9 +35,11 @@ const powersOf = (card) => new Set((Array.isArray(card?.memberships) ? card.memb
  * @returns {boolean}
  */
 export function sharesPower(a, b) {
-  const mine = powersOf(a);
-  if (!mine.size) return false;
-  for (const p of powersOf(b)) if (mine.has(p)) return true;
+  return powersMeet(powersOf(a), powersOf(b));
+}
+/** The same, for two cards whose powers are read already (`powersOf`): a pass over every pair reads each card once. @param {ReadonlySet<string>} mine @param {ReadonlySet<string>} theirs @returns {boolean} */
+export function powersMeet(mine, theirs) {
+  if (mine.size) for (const p of theirs) if (mine.has(p)) return true;
   return false;
 }
 

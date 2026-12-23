@@ -12,7 +12,6 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { censusPlan, configOf } from '../components/pageCensusWalk.shared.mjs';
-import { everyRow } from '../helpers/everyRow.js';
 
 const B = 'Bakers (5-15)';
 const plan = new Map(censusPlan('r2').map((row) => [row.seed, row]));
@@ -32,16 +31,16 @@ const mixOf = (s) => s.economicState.foodSecurity.foodRecord.staple.mix;
 beforeAll(async () => { await loadGenerationLawPayloads(); });
 
 describe('the Bakers a maker forced on by a toggle stand, whatever the place eats', () => {
-  it('every row: %s', () => everyRow([
+  it.each([
     ['r2r-town-36', { bread_grain: 0, rice: 0, maize: 1 }],
     ['r2r-town-41', { bread_grain: 0, rice: 0, maize: 1 }],
     ['r2r-town-4', { bread_grain: 0.2, rice: 0.8, maize: 0 }],
     ['r2r-town-25', { bread_grain: 0.2, rice: 0.8, maize: 0 }],
-  ], (seed, mix) => {
+  ])('%s', (seed, mix) => {
     const s = forced(seed);
     expect(mixOf(s)).toEqual(mix);
     expect(rowsOf(s).map((i) => [i.name, i.source, i.forcedByToggle])).toEqual([[B, 'forced', true]]);
-  }), 60_000);
+  }, 60_000);
 });
 
 // N-30 point 4 (c): A REQUIRED ROW THAT A MAKER'S TOGGLE REQUIRES STANDS; a toggle that only allows a row requires nothing
@@ -55,14 +54,14 @@ const toggled = (seed, tier, toggle) => generateSettlementPipeline(
 const millsOf = (s) => s.institutions.filter((i) => i.name === M).map((i) => [i.name, i.source]);
 
 describe('a required mill row a maker\'s toggle requires stands where the place eats maize whole', () => {
-  it('every row: %s', () => everyRow([['r2r-town-36', 'town'], ['r2r-city-16', 'city']], (seed, tier) => {
+  it.each([['r2r-town-36', 'town'], ['r2r-city-16', 'city']])('%s', (seed, tier) => {
     const s = toggled(seed, tier, { allow: true, require: true });
     expect(mixOf(s)).toEqual({ bread_grain: 0, rice: 0, maize: 1 });
     expect(millsOf(s)).toEqual([[M, 'required']]);
-  }), 60_000);
-  it('%s: a toggle that only allows the row changes nothing', () => everyRow([['r2r-town-36', 'town'], ['r2r-city-16', 'city']], (seed, tier) => {
+  }, 60_000);
+  it.each([['r2r-town-36', 'town'], ['r2r-city-16', 'city']])('%s: a toggle that only allows the row changes nothing', (seed, tier) => {
     expect(millsOf(toggled(seed, tier, { allow: true, require: false }))).toEqual([]);
-  }), 60_000);
+  }, 60_000);
 });
 
 describe("a maker's own row of the Bakers' name stands where the place eats maize whole", () => {

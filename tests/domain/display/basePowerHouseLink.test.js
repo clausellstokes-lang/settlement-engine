@@ -11,7 +11,6 @@ import { describe, expect, test } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
 import { resolveInstitutionByName } from '../../../src/domain/display/houseByName.js';
-import { everyRow } from '../../helpers/everyRow.js';
 
 const towns = JSON.parse(readFileSync(new URL('../../fixtures/base-power-names/towns-born-before.json', import.meta.url), 'utf8'));
 
@@ -50,11 +49,11 @@ describe('a town born now: its Merchants and Artisans find their houses', () => 
 });
 
 describe('a town stored with the old names resolves exactly as before', () => {
-  test('%s: every power resolves to the house it resolved to before', () => everyRow(towns.map((/** @type {any} */ t) => [t.label, t.settlement]), (_label, settlement) => {
+  test.each(towns.map((/** @type {any} */ t) => [t.label, t.settlement]))('%s: every power resolves to the house it resolved to before', (_label, settlement) => {
     const names = settlement.powerStructure.factions.map((/** @type {any} */ f) => f.faction);
     expect(names.length).toBeGreaterThan(0);
     for (const name of names) expect([name, resolveInstitutionByName(name, settlement)]).toEqual([name, resolvedBefore(name, settlement)]);
-  }));
+  });
 
   test('the stored towns hold at least one old guild name that finds its house (the case is not vacuous)', () => {
     const hits = towns.flatMap((/** @type {any} */ t) => t.settlement.powerStructure.factions

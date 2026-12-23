@@ -8,7 +8,6 @@ import { institutionChoices } from '../../../src/domain/townEdit/institutionChoi
 import { allInstitutionSizes, institutionSizes } from '../../../src/domain/townEdit/institutionSizes.js';
 import { institutionFit } from '../../../src/domain/townEdit/institutionFit.js';
 import { distinctInstitutions } from '../../../src/components/compendium/institutionSearchEntries.js';
-import { everyRow } from '../../helpers/everyRow.js';
 
 const forge = (settType, seed) => generateSettlementPipeline(
   { settType, terrainOverride: 'hills', tradeRouteAccess: 'river', culture: 'germanic', monsterThreat: 'moderate' },
@@ -25,11 +24,10 @@ function deepFreeze(value) {
   }
   return value;
 }
-const afterRow = () => { vi.restoreAllMocks(); };
-afterEach(afterRow);
+afterEach(() => { vi.restoreAllMocks(); });
 
 describe('H3: nothing is left out for not fitting', () => {
-  it('%s: every catalogue name it does not hold is offered', () => everyRow([['a village', VILLAGE], ['a city', CITY]], (_label, town) => {
+  it.each([['a village', VILLAGE], ['a city', CITY]])('%s: every catalogue name it does not hold is offered', (_label, town) => {
     const held = new Set(town.institutions.map((i) => i.name));
     const list = institutionChoices(town);
     const want = allInstitutionSizes().map((s) => s.name).filter((n) => !held.has(n));
@@ -37,7 +35,7 @@ describe('H3: nothing is left out for not fitting', () => {
     expect(list.count).toBe(want.length);
     const misfits = list.groups.flatMap((g) => g.rows).filter((r) => !r.fit.fits);
     expect(misfits.length).toBeGreaterThan(0);
-  }, afterRow));
+  });
   it('each row carries its fit, sizes, facts and what it would take in, as the separate functions give them', () => {
     const row = institutionChoices(CITY).groups.flatMap((g) => g.rows).find((r) => r.name === "Furrier's district" || r.fit.sizeSteps > 0);
     expect(row.fit).toEqual(institutionFit(CITY, row.name));

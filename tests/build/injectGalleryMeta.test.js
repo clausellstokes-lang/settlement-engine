@@ -21,7 +21,6 @@ import {
 import { sharedDossierLine } from '../../src/lib/sharedDossierLine.js';
 import { TIER_ORDER } from '../../src/data/constants.js';
 import { TIER_STOCK_IMAGES, tierStockImage } from '../../src/domain/display/tierStockImage.js';
-import { everyRow } from '../helpers/everyRow.js';
 
 const SUPA = 'https://proj.supabase.co';
 
@@ -357,13 +356,13 @@ describe('the shared line and its twin (crawler head = client head)', () => {
 describe('twin parity (crawler head = client head)', () => {
   const REPO = join(dirname(fileURLToPath(import.meta.url)), '../..');
 
-  test('the crawler\'s line, whatever terrain the record holds (%#)', () => everyRow([
+  test.each([
     [{ config: { terrainType: 'riverside', terrain: 'coastal' } }, undefined, 'Oakmere, a town. Forged and shared on SettlementForge.'],
     [{ config: { terrainType: 'hills' }, population: 141 }, 'auto', 'Oakmere, a town of 141 people. Forged and shared on SettlementForge.'],
     [{ config: { terrain: 'river_valley' }, population: 1200 }, undefined, 'Oakmere, a town of 1,200 people. Forged and shared on SettlementForge.'],
-  ], (settlement, terrain, want) => {
+  ])('the crawler\'s line, whatever terrain the record holds (%#)', (settlement, terrain, want) => {
     expect(buildGalleryMeta('oakmere', { name: 'Oakmere', tier: 'town', terrain, settlement }, { origin: ORIGIN }).description).toBe(want);
-  }));
+  });
 
   test('a size as its page writes it, and a fact that is not known left out', () => {
     expect(sharedDossierLine({ name: 'Wick', tier: 'thorp', population: 41 })).toBe('Wick, a thorpe of 41 people. Forged and shared on SettlementForge.');

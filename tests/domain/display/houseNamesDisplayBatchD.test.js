@@ -12,7 +12,6 @@
  * town of the six, or a record that names no culture, prints a door cell there.
  */
 import { describe, expect, test, vi } from 'vitest';
-import { everyRow } from '../../helpers/everyRow.js';
 
 const FIVE = ['arabic', 'east_asian', 'mesoamerican', 'south_asian', 'steppe'];
 vi.mock('../../../src/data/houseNamesByCulture.js', () => {
@@ -52,21 +51,21 @@ const town = (culture, extra = {}) => ({
 });
 
 describe('unit 2, batch src/domain/display (d): the gap lines and the desk\'s full row read the door', () => {
-  test('a house a half-way line names as missing (culture %s, door %s)', () => everyRow(CASES, (culture, door) => {
+  test.each(CASES)('a house a half-way line names as missing (culture %s, door %s)', (culture, door) => {
     const t = town(culture, { resourceAnalysis: { gaps: [{ chain: 'clay', impact: 'partly worked', severity: 'medium', missing: ['Craft guilds (5-15)'] }] } });
     const lines = resourceGapLines(/** @type {any} */ (t)).map((l) => l.impact).filter((l) => /stops half-way/.test(l));
     expect(lines.length, 'the half-way line prints').toBe(1);
     expect(DOOR.test(lines[0])).toBe(door);
-  }));
+  });
 
-  test('the failed venture\'s house (culture %s, door %s)', () => everyRow(CASES, (culture, door) => {
+  test.each(CASES)('the failed venture\'s house (culture %s, door %s)', (culture, door) => {
     const t = town(culture, { plantedVenture: { name: 'Mill', venture: 'abandoned', family: 'grain', id: 'mill' }, resourceAnalysis: { gaps: [] } });
     const lines = resourceGapLines(/** @type {any} */ (t)).map((l) => l.impact);
     expect(lines.length, 'the venture\'s line prints').toBe(1);
     expect(DOOR.test(lines[0])).toBe(door);
-  }));
+  });
 
-  test('the desk\'s full row names the house that finishes the good (culture %s, door %s)', () => everyRow(CASES, (culture, door) => {
+  test.each(CASES)('the desk\'s full row names the house that finishes the good (culture %s, door %s)', (culture, door) => {
     const t = town(culture, {
       plantedExports: ['Flour'],
       resourceAnalysis: { exploitation: { fullyExploited: [{ rawResource: 'grain', processingInstitutions: ['Mill'], finalProducts: ['Flour'] }] } },
@@ -74,5 +73,5 @@ describe('unit 2, batch src/domain/display (d): the gap lines and the desk\'s fu
     const rows = exploitationForDesk(/** @type {any} */ (t)).exploitation.fullyExploited;
     expect(rows.length, 'the full row is offered').toBe(1);
     expect(DOOR.test(String(rows[0].processingInstitutions[0]))).toBe(door);
-  }));
+  });
 });

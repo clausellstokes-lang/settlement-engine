@@ -161,8 +161,8 @@ vi.mock('../../src/lib/pendingDossier.js', () => ({
   clearPendingDossier: vi.fn(),
 }));
 vi.mock('../../src/components/perimeter/CaptchaGate.jsx', () => ({ default: () => null }));
-// Flag OFF is the default production path: the mount effect fires the verify
-// synchronously instead of waiting out the Turnstile token deadline.
+// The page's check is off as shipped (lib/humanCheck.js, paymentCheckOn): the mount effect fires
+// the verify synchronously instead of waiting out a token's deadline.
 vi.mock('../../src/lib/flags.js', () => ({ flag: () => false }));
 
 beforeEach(() => {

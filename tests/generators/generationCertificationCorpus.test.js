@@ -22,7 +22,6 @@ import {
   popToTier,
 } from '../../src/data/constants.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
-import { everyRow } from '../helpers/everyRow.js';
 
 const FORMAL_JUDGMENT_IDS = Object.freeze([
   'hard_structural_validity',
@@ -534,7 +533,9 @@ describe('seeded generation certification cohort', () => {
     }
   }, 60_000);
 
-  it('maps exact population boundary %i to %s', () => everyRow(POPULATION_BOUNDARIES, (population, tier) => {
+  it.each(POPULATION_BOUNDARIES)(
+    'maps exact population boundary %i to %s',
+    (population, tier) => {
       const settlement = generate(
         {
           settType: 'custom',
@@ -550,7 +551,7 @@ describe('seeded generation certification cohort', () => {
       expect(settlement.tier).toBe(tier);
       expect(settlement.population).toBe(population);
       expectCertified(settlement, `population-${population}`);
-    }),
+    },
   );
 
   it('pins the advisory record_coherence_battery failures BY IDENTITY', () => {

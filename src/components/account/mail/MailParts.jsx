@@ -1,7 +1,7 @@
 import { useId, useState } from 'react';
 import Button from '../../primitives/Button.jsx';
 import { t } from '../../../copy/index.js';
-import { MAIL_WORDS as W, forwardedFrom, refusalWords } from '../../../copy/privateMessages.js';
+import { MAIL_WORDS as W, forwardedFrom, pausedWords, refusalWords } from '../../../copy/privateMessages.js';
 import { accountDate } from '../../../lib/accountDates.js';
 import { cleanMessage } from '../../../lib/messageHtml.js';
 import { REPORT_REASON_OPTIONS } from '../../gallery/galleryUtils.js';
@@ -19,6 +19,18 @@ export function Choice({ on, onClick, children, label }) {
 export function Said({ said }) {
   if (!said) return null;
   return <p role={said.bad ? 'alert' : 'status'} className={said.bad ? 'mail-said mail-said--bad' : 'mail-said'}>{said.words}</p>;
+}
+
+/** While one's messages are paused: the line and the way to its ticket, in the place of what would send. @param {{ ticket: string, onTicket: () => void }} props */
+export function Paused({ ticket, onTicket }) {
+  const [before, after] = pausedWords(ticket).split(ticket);
+  return (
+    <div className="mail-acts">
+      {/* the ticket's number is never broken in two at its hyphen */}
+      <p role="status" className="mail-said">{before}<span style={{ whiteSpace: 'nowrap' }}>{ticket}</span>{after}</p>
+      <Button variant="secondary" onClick={onTicket} style={TALL}>{W.openTicket}</Button>
+    </div>
+  );
 }
 
 /** A message's words, cleaned again as they are shown. @param {{ html: string }} props */

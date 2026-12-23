@@ -13,7 +13,6 @@ import {
   PRODUCTION_MAP_ORIGIN,
   resolveMapRuntimeConfig,
 } from '../../src/lib/mapRuntimeConfig.js';
-import { everyRow } from '../helpers/everyRow.js';
 
 const APP_URL = 'https://settlementforge.com/world/realm-1?panel=map#selection';
 
@@ -60,29 +59,29 @@ describe('resolveMapRuntimeConfig', () => {
     expect(frame.searchParams.get('parentOrigin')).toBe('http://localhost:5173');
   });
 
-  it('rejects unsafe production configuration %j', () => everyRow([
+  it.each([
     ['', 'required in production'],
     ['https://settlementforge.com/map/index.html', 'must use a separate origin'],
     ['https://other-map.example/map/index.html', 'must match the CSP allowlist'],
     ['http://map.settlementforge.com/map/index.html', 'must use HTTPS'],
-  ], (configuredUrl, message) => {
+  ])('rejects unsafe production configuration %j', (configuredUrl, message) => {
     expect(() => resolveMapRuntimeConfig({
       configuredUrl,
       parentHref: APP_URL,
       production: true,
     })).toThrowError(message);
-  }));
+  });
 
-  it('rejects malformed or insecure map URL %j', () => everyRow([
+  it.each([
     'javascript:alert(1)',
     'https://user:secret@map.settlementforge.com/map/index.html',
     'https://map.settlementforge.com/map/index.html#bridge',
     'http://map.internal.example/map/index.html',
-  ], (configuredUrl) => {
+  ])('rejects malformed or insecure map URL %j', (configuredUrl) => {
     expect(() => resolveMapRuntimeConfig({
       configuredUrl,
       parentHref: 'http://localhost:5173/',
       production: false,
     })).toThrow(MapRuntimeConfigError);
-  }));
+  });
 });

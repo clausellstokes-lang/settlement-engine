@@ -11,7 +11,6 @@ import { getServicesForInstitution } from '../../src/generators/services/institu
 import { createPRNG } from '../../src/kernel/prng.js';
 import { clearActiveRng, setActiveRng } from '../../src/kernel/rngContext.js';
 import { birth, ensureLaws } from '../../scripts/audit/soak-review/corpus.mjs';
-import { everyRow } from '../helpers/everyRow.js';
 // RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: soak1k-28 -> soak1k-94
 
 describe('the fisher (hand-built)', () => {
@@ -38,32 +37,32 @@ describe('the Fishmonger inland (hand-built)', () => {
 describe('the soak seeds that printed ships or a fisherman inland', () => {
   beforeAll(async () => { await ensureLaws(); });
   const text = (s) => JSON.stringify([s.resourceAnalysis, s.institutions.map((i) => i.desc)]);
-  it('soak1k-%i: the timber chain ends before ships', () => everyRow([156, 180, 300], (i) => {
+  it.each([156, 180, 300])('soak1k-%i: the timber chain ends before ships', (i) => {
     expect(birth(i).settlement.institutions.length).toBeGreaterThan(0);
     expect(text(birth(i).settlement)).not.toMatch(/"ships"/); // anchored: the line above proves the roster the texts are read from is live
-  }));
+  });
   // 2026-11-04 (chair's ruling P1): SOAK-3 re-dealt the corpus (the de-aliased cellFor), so the old seed no longer carries this case's premise; re-pointed to the first seed of the new corpus that does (an inland place whose description pool speaks of ships): was 341; 113 still carries it.
-  it('soak1k-%i: no institution description speaks of ships', () => everyRow([113, 4], (i) => {
+  it.each([113, 4])('soak1k-%i: no institution description speaks of ships', (i) => {
     const s = birth(i).settlement;
     const shipDescs = s.institutions.filter((x) => /\bships?\b/i.test(x.desc || '') && !/Auction house/.test(x.name));
     expect(shipDescs.map((x) => x.name)).toEqual([]);
-  }));
+  });
   // 2026-11-04 (chair's ruling P1): SOAK-3 re-dealt the corpus (the de-aliased cellFor), so the old seed no longer carries this case's premise; re-pointed to the first seed of the new corpus that does (an inland thorp): was 192, then 108 (it now has water); 85 still carries it. Re-picked 2026-11-04 after x46-1b and x46-3 composed (the budget moved the corpus again).
-  it('soak1k-%i: no fisherman', () => everyRow([18, 12, 85], (i) => {
+  it.each([18, 12, 85])('soak1k-%i: no fisherman', (i) => {
     expect(birth(i).settlement.npcs.length).toBeGreaterThan(0);
     expect(birth(i).settlement.npcs.map((n) => n.role)).not.toContain('Fisherman'); // anchored: the line above proves the roster is live
-  }));
+  });
   // Chair ruling, round 3, 3b: a row the cascade adds after the variant pick takes its ship-free text.
   // 2026-11-04 (chair's ruling P1): SOAK-3 re-dealt the corpus (the de-aliased cellFor), so the old seed no longer carries this case's premise; re-pointed to the first seed of the new corpus that does (an inland place with a cascade-added Ropemaker): was 573, 171. Re-picked 2026-11-04 after x46-1b and x46-3 composed (the budget moved the corpus again).
   // Re-picked 2026-11-06 (LANDING-7 lane D): 23 seats no Ropemaker at all since the compose of
   // lane/rung1b-f6-budget-floor (6d84aa834, bisected by first-parent stage; 7e28a6331 still
   // carries it); 28 is the first seed of the corpus that does (an inland city, water 'none').
-  it('soak1k-%i: the cascade-added Ropemaker speaks of no ships', () => everyRow([94, 118], (i) => {
+  it.each([94, 118])('soak1k-%i: the cascade-added Ropemaker speaks of no ships', (i) => {
     const s = birth(i).settlement;
     const rope = s.institutions.find((x) => x.name === 'Ropemaker');
     expect(rope?.source).toBe('cascade');
     expect(rope.desc).not.toMatch(/\bships?\b/i); // anchored: the line above pins the cascade-added Ropemaker row live
-  }));
+  });
 });
 
 describe('the ship captain (hand-built; 2026-11-04, the same class as the fisher)', () => {

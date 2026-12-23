@@ -57,7 +57,7 @@ export function closedMovesCut(record, was, deltas, by) {
   const last = new Map(deltas.filter((d) => d && typeof d.address === 'string').map((d) => [d.address, d.hidden === true]));
   const shut = (/** @type {string} */ kind, /** @type {Rec} */ card) => last.get(`card:${kind}:${CARD_KINDS[kind].idOf(card)}`) === true;
   const housesOf = (/** @type {unknown} */ r) => (isRec(r) ? listOf(r.institutions).filter(isRec) : []);
-  const sent = new Set(housesOf(record).filter((i) => !shut('institution', i)).map((i) => i.name));
+  const sent = housesOf(record).filter((i) => !shut('institution', i)).map((i) => i.name);
   const rows = listOf(record.powerStructure.factions).filter(isRec);
-  return /** @type {T} */ (movesUnsaid(record, rows.filter((f) => shut('faction', f)), rows.filter((f) => !shut('faction', f)), housesOf(was).map((i) => i.name).filter((n) => !sent.has(n)), true, by));
+  return /** @type {T} */ (movesUnsaid(record, rows.filter((f) => shut('faction', f)), rows.filter((f) => !shut('faction', f)), housesOf(was).map((i) => i.name).filter((n) => !sent.includes(n)), true, by));
 }

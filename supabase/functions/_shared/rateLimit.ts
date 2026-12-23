@@ -31,7 +31,7 @@
  * (a body held to its cap).
  */
 
-import { UNKNOWN_CLIENT_IP } from './requestMeta.ts';
+import { edgeClientIp, UNKNOWN_CLIENT_IP } from './requestMeta.ts';
 
 /** The subset of a supabase-js client this module needs (keeps it stub-friendly). */
 type RateAdmin = {
@@ -137,6 +137,11 @@ export function countedAddress(ip: string): string {
   return `${groups.slice(0, 4).map((g) => g.toString(16)).join(':')}::/64`;
 }
 
+/** The address a request is counted by: the one the edge sets, never a header the caller can write, as counted above. */
+export function countedCaller(req: Request): string {
+  return countedAddress(edgeClientIp(req));
+}
+
 /** The eight 16-bit groups of an IPv6 address of `edgeClientIp`'s shape (an IPv4 tail allowed), or null. */
 function ipv6Groups(ip: string): number[] | null {
   let text = ip;
@@ -192,6 +197,31 @@ export async function readBodyWithin(req: Request, cap: number): Promise<Uint8Ar
     at += chunk.byteLength;
   }
   return out;
+}
+
+/**
+ * ONE BUCKET FOR EVERYBODY TOGETHER, on the cross-instance token bucket (migration 156): `cost`
+ * tokens (one, unless said) from the bucket `key`. 'taken' only on a definite allowance, 'empty' on
+ * a definite refusal, 'error' for anything else; the caller decides what an error means at its door.
+ *
+ * @param admin a service-role client (consume_token_bucket is service_role-only)
+ */
+export async function takeFromSharedBucket(
+  admin: RateAdminBoundary,
+  bucket: { key: string; capacity: number; refillPerSec: number; cost?: number },
+): Promise<'taken' | 'empty' | 'error'> {
+  try {
+    const { data, error } = await (admin as RateAdmin).rpc('consume_token_bucket', {
+      p_key: bucket.key,
+      p_capacity: bucket.capacity,
+      p_refill_per_sec: bucket.refillPerSec,
+      p_cost: bucket.cost ?? 1,
+    });
+    const allowed = error ? undefined : (data as { allowed?: unknown } | null)?.allowed;
+    return allowed === true ? 'taken' : allowed === false ? 'empty' : 'error';
+  } catch {
+    return 'error';
+  }
 }
 
 // ── AI per-IP burst gate (Wave-D item 2) ─────────────────────────────────────

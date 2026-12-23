@@ -41,7 +41,6 @@ import {
   withRouteEdges,
   writeRouteNetwork,
 } from '../../src/domain/worldPulse/routeNetworkLedger.js';
-import { everyRow } from '../helpers/everyRow.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -225,16 +224,16 @@ describe('J1 drop-when-empty (Law 7 byte identity)', () => {
 });
 
 describe('J1 the accessors read a never-connected world without throwing', () => {
-  it('%s reads as absence, never as a throw', () => everyRow([
+  it.each([
     ['null', null],
     ['a bare world', {}],
     ['an empty namespace', { spatialLedgers: {} }],
     ['a foreign namespace', { spatialLedgers: { satellites: { s1: {} } } }],
     ['a malformed ledger', { spatialLedgers: { routeNetwork: 7 } }],
-  ], (_label, world) => {
+  ])('%s reads as absence, never as a throw', (_label, world) => {
     expect(readRouteEdges(world)).toEqual({});
     expect(readCorridors(world)).toEqual({});
-  }));
+  });
 
   it('a half-shaped ledger still answers with both containers', () => {
     const half = { spatialLedgers: { routeNetwork: { edges: { x: anEdge() } } } };

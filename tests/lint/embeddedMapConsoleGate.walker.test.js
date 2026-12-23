@@ -58,7 +58,6 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { describe, expect, test } from 'vitest';
-import { everyRow } from '../helpers/everyRow.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const MAP_DIR = join(ROOT, 'public/map');
@@ -105,27 +104,27 @@ describe('the embedded map fork declares a real DEV switch', () => {
 });
 
 describe('the diagnostic channels are OFF for a visitor and ON for a developer', () => {
-  test('%s is muted on a deployed host', () => everyRow(MUTED_CHANNELS, (ch) => {
+  test.each(MUTED_CHANNELS)('%s is muted on a deployed host', (ch) => {
     expect(
       evaluateGate(gateExprOf(MAIN, ch), DEPLOYED),
       `${ch} prints on a deployed host: this is REVIEW-P F15 returning`,
     ).toBe(false);
-  }));
+  });
 
-  test('%s still speaks on localhost', () => everyRow(MUTED_CHANNELS, (ch) => {
+  test.each(MUTED_CHANNELS)('%s still speaks on localhost', (ch) => {
     expect(
       evaluateGate(gateExprOf(MAIN, ch), LOCALHOST),
       `${ch} is muted in development too, which throws the diagnostics away instead of gating them`,
     ).toBe(true);
-  }));
+  });
 
-  test('%s re-opens on a deployed host through its debug key', () => everyRow(MUTED_CHANNELS, (ch) => {
+  test.each(MUTED_CHANNELS)('%s re-opens on a deployed host through its debug key', (ch) => {
     const key = ch.toLowerCase();
     expect(
       evaluateGate(gateExprOf(MAIN, ch), { PRODUCTION: true, DEBUG: { [key]: true } }),
       `the debug door does not open ${ch}`,
     ).toBe(true);
-  }));
+  });
 
   test('ERROR is unconditional in every environment', () => {
     const expr = gateExprOf(MAIN, 'ERROR');

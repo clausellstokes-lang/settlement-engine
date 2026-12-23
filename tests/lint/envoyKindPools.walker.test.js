@@ -16,7 +16,6 @@ import {
   ENVOY_KINDS,
   envoyReceipt,
 } from '../../src/domain/worldPulse/eventProse.js';
-import { everyRow } from '../helpers/everyRow.js';
 
 const EXPECTED = Object.freeze([
   ['envoy_departed', 'notable', 'public', 'adjudication', 6],
@@ -110,7 +109,9 @@ describe('SP-6 phrased-kind registry — WR-7 envoy errands and parlays', () => 
     }
   });
 
-  test('$kind retains its exact frequency-scaled receipt-annex families', () => everyRow(ENVOY_KIND_REGISTRY, (row) => {
+  test.each(ENVOY_KIND_REGISTRY)(
+    '$kind retains its exact frequency-scaled receipt-annex families',
+    (row) => {
       const rendered = row.pool.map((variant) => (
         typeof variant === 'function' ? String(variant(INTERP)) : String(variant)
       ));
@@ -152,10 +153,12 @@ describe('SP-6 phrased-kind registry — WR-7 envoy errands and parlays', () => 
         expect(line).not.toMatch(/\d|%|×|_|\$\{|\bundefined\b|\bNaN\b/);
         expect(line).not.toMatch(/\b(?:rng|roll|score|ratio|tick|chance|probability|threshold|multiplier|schema|json|stateRead|flag)\b/i);
       }
-    }),
+    },
   );
 
-  test('$kind is deterministic and every structural family is reachable', () => everyRow(ENVOY_KIND_REGISTRY, (row) => {
+  test.each(ENVOY_KIND_REGISTRY)(
+    '$kind is deterministic and every structural family is reachable',
+    (row) => {
       const receipts = Array.from({ length: 1200 }, (_, index) => (
         envoyReceipt(row.kind, `wr-seven-a:${index}`, INTERP)
       ));
@@ -163,10 +166,12 @@ describe('SP-6 phrased-kind registry — WR-7 envoy errands and parlays', () => 
       expect(new Set(receipts.map((receipt) => receipt.familyId)).size).toBe(row.pool.length);
       expect(envoyReceipt(row.kind, 'same', INTERP))
         .toEqual(envoyReceipt(row.kind, 'same', INTERP));
-    }),
+    },
   );
 
-  test('$kind skips a named family when its typed evidence is absent', () => everyRow(ENVOY_KIND_REGISTRY, (row) => {
+  test.each(ENVOY_KIND_REGISTRY)(
+    '$kind skips a named family when its typed evidence is absent',
+    (row) => {
       for (const [templateIndex, requiredSlots] of row.requiredSlots.entries()) {
         if (!requiredSlots.length) continue;
         const familyId = `${row.kind}.${templateIndex + 1}`;
@@ -180,7 +185,7 @@ describe('SP-6 phrased-kind registry — WR-7 envoy errands and parlays', () => 
         expect(fallback.familyId).not.toBe(familyId);
         expect(fallback.line).not.toMatch(/\bundefined\b|\bNaN\b/);
       }
-    }),
+    },
   );
 
   test('the annex address of each pool is the one the corpus actually holds', () => {

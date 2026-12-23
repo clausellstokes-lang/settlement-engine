@@ -19,10 +19,8 @@ import AccountPage from '../../src/components/AccountPage.jsx';
 import AccountNav from '../../src/components/account/AccountNav.jsx';
 import AccountSubscriptionSection from '../../src/components/account/AccountSubscriptionSection.jsx';
 import SaveQuotaMeter from '../../src/components/settlements/SaveQuotaMeter.jsx';
-import { everyRow } from '../helpers/everyRow.js';
 
-const afterRow = () => { cleanup(); vi.restoreAllMocks(); };
-afterEach(afterRow);
+afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 
 const PLAN = 'Your plan did not load. Reload the page.';
 const PERSON = { user: { id: 'u1', email: 'gm@example.test' }, session: { access_token: 't' }, tier: 'premium', loading: false };
@@ -61,7 +59,7 @@ describe('Account is told that the sign-out failed (row 949)', () => {
 describe('the store carries the mark on every road (row 950)', () => {
   const read = { user: { id: 'u1' }, session: { access_token: 't' }, tier: 'free', role: 'user' };
   const mark = () => useStore.getState().auth.planUnread;
-  test('every row: %s', () => everyRow([
+  test.each([
     ['a sign-in', async (/** @type {any} */ r) => { answers.signIn.mockResolvedValueOnce(r); await useStore.getState().authSignIn('a@b.test', 'x'); }],
     ['an account made', async (/** @type {any} */ r) => { answers.signUp.mockResolvedValueOnce(r); await useStore.getState().authSignUp('a@b.test', 'x'); }],
     ['a page opened', async (/** @type {any} */ r) => { answers.getSession.mockResolvedValueOnce(r); await useStore.getState().initAuth(); }],
@@ -71,12 +69,12 @@ describe('the store carries the mark on every road (row 950)', () => {
       const told = /** @type {any} */ (answers.onAuthChange.mock.lastCall)?.[0];
       told('TOKEN_REFRESHED', r.user, r.session, r.tier, r.role, 'Ann', false, null, true, null, r.planUnread);
     }],
-  ], async (_road, go) => {
+  ])('%s', async (_road, go) => {
     await go({ ...read, planUnread: true });
     expect(mark()).toBe(true);
     await go({ ...read, planUnread: false });
     expect(mark()).toBe(false);
-  }, afterRow));
+  });
 });
 
 describe('the plan that did not load (row 950)', () => {

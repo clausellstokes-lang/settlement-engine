@@ -41,7 +41,6 @@ import {
 import { buildWorldSnapshot } from '../../src/domain/worldPulse/worldSnapshot.js';
 import { ensureRegionalGraph } from '../../src/domain/region/index.js';
 import { createPRNG } from '../../src/kernel/prng.js';
-import { everyRow } from '../helpers/everyRow.js';
 
 /** The fixture idiom of tests/domain/deploymentReturnOccupied.test.js. */
 function save(id, name, patch = {}) {
@@ -147,13 +146,13 @@ describe('TE-HERALD-1 — the words sit on the RESOLUTION\'s cuts, not on cuts o
   // SPLINTER_RATIO 0.3, DISBAND_RATIO_SCALE 0.6 (⇒ 0.18) and STRONG_RETURN_RATIO 0.62
   // are the branch's own thresholds. Asserted from BOTH sides of each, so moving a
   // threshold without moving the word reds here rather than drifting silently.
-  test('%s separates two DIFFERENT muster words', () => everyRow([
+  test.each([
     ['the disband cut', 0.18],
     ['the splinter cut', 0.3],
     ['the strong-return cut', 0.62],
-  ], (_label, cut) => {
+  ])('%s separates two DIFFERENT muster words', (_label, cut) => {
     expect(returnMusterWordFor(cut - 1e-6)).not.toBe(returnMusterWordFor(cut));
-  }));
+  });
 
   test('the muster ladder is monotone: a stronger host never reads worse', () => {
     const rank = (r) => RETURN_MUSTER_WORDS.indexOf(returnMusterWordFor(r));
@@ -182,12 +181,12 @@ describe('TE-HERALD-1 — the reader is told a word, and never a scalar', () => 
     [/\b(?:Success|roll|Hold chance|chance)\s+[\d.]/i, 'a named scalar readout'],
   ];
 
-  test('%s: the occupied-home return speaks words only', () => everyRow([
+  test.each([
     ['a gutted host', 0.05],
     ['a broken host', 0.25],
     ['a thinned host', 0.45],
     ['an all-but-whole host', 0.95],
-  ], (_label, ratio) => {
+  ])('%s: the occupied-home return speaks words only', (_label, ratio) => {
     const saves = [save('home', 'Home'), save('occupier', 'Occupier')];
     const lines = reasonsOf(returnHome({ saves, extraState: OCCUPIED, deployment: depAt(ratio) }));
     expect(lines.length, 'the branch produced no reader prose at all — the pin would be vacuous')
@@ -197,7 +196,7 @@ describe('TE-HERALD-1 — the reader is told a word, and never a scalar', () => 
         expect(shape.test(line), `${what} reached the reader: ${line}`).toBe(false);
       }
     }
-  }));
+  });
 
   test('the muster words are REACHABLE from the live kernel, not merely computable', () => {
     const saves = [save('home', 'Home'), save('occupier', 'Occupier')];

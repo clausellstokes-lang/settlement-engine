@@ -45,6 +45,7 @@ import DossierLadderModal from './dossier/DossierLadderModal.jsx';
 import ExportUnlockDialog from './dossier/ExportUnlockDialog.jsx';
 import { paidReturnLine, usePaidReturn } from '../lib/paidReturn.js';
 import CaptchaGate from './perimeter/CaptchaGate.jsx';
+import { paymentCheckOn } from '../lib/humanCheck.js';
 import { chromeFontSize, proseFontSize } from '../design/proseScale.js';
 
 /**
@@ -110,9 +111,8 @@ function BuyThisDossierControl({ settlement, saveId = null, onSignIn, onSaveFirs
   // The durable-buy pitch is a popup now (owner order 2026-07-22) — the button
   // opens ExportUnlockDialog instead of dropping a static explainer caption.
   const [unlockOpen, setUnlockOpen] = useState(false);
-  // Wave-D human verification (INERT until the perimeterCaptcha flag + Turnstile
-  // keys are set): a managed-Turnstile token, ADDITIVE onto the create-checkout
-  // body. Null while the flag is off, so the checkout body is byte-identical.
+  // The check's token (lib/humanCheck.js), ADDITIVE onto the create-checkout body.
+  // This page asks for none (paymentCheckOn), so it stays null and the body carries none.
   const [captchaToken, setCaptchaToken] = useState(null);
   // Order W2-b — the anon reassurance caption rides a hover/focus tooltip pill
   // rather than a permanent line. captionHover drives its visibility; noteId wires
@@ -265,9 +265,8 @@ function BuyThisDossierControl({ settlement, saveId = null, onSignIn, onSaveFirs
             One-time, no account needed.
           </span>
         </div>
-        {/* Wave-D human verification (INERT until activated). Managed/invisible;
-            the token is captured before the ladder's one-time checkout fires. */}
-        <CaptchaGate action="dossier" onToken={setCaptchaToken} />
+        {/* The check's place, empty on this page (paymentCheckOn). */}
+        {paymentCheckOn() && <CaptchaGate action="dossier" onToken={setCaptchaToken} />}
         {error && <span style={errStyle(mobile)}>{error}</span>}
         {ladderOpen && (
           <DossierLadderModal

@@ -13,7 +13,6 @@
  * reaches the row.
  */
 import { describe, expect, test, vi } from 'vitest';
-import { everyRow } from '../../helpers/everyRow.js';
 
 const FIVE = ['arabic', 'east_asian', 'mesoamerican', 'south_asian', 'steppe'];
 vi.mock('../../../src/data/houseNamesByCulture.js', () => {
@@ -45,11 +44,11 @@ const town = (culture) => ({
 });
 
 describe('unit 2, batch src/domain/display (c): the Medical Readiness row names the healer\'s house through the door', () => {
-  test('the healer\'s house (culture %s, door %s)', () => everyRow(CASES, (culture, door) => {
+  test.each(CASES)('the healer\'s house (culture %s, door %s)', (culture, door) => {
     const row = deriveSupportingCapabilities(/** @type {any} */ (town(culture))).find((c) => c.label === 'Medical Readiness');
     expect(row?.note).toMatch(/Wounds and fevers treated one at a time/);
     // anchored: the line above proves the same note holds the house's line, so the collection is the live print
     expect(row?.note).not.toMatch(/\(5-10\)/);
     expect(DOOR.test(String(row?.note))).toBe(door);
-  }));
+  });
 });

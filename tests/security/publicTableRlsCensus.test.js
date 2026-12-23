@@ -25,7 +25,6 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 import { resolve, join } from 'node:path';
-import { everyRow } from '../helpers/everyRow.js';
 
 const MIG_DIR = resolve(process.cwd(), 'supabase', 'migrations');
 const files = readdirSync(MIG_DIR).filter((f) => f.endsWith('.sql')).sort();
@@ -61,7 +60,7 @@ describe('whole-schema RLS census — every public table enables Row-Level Secur
     expect(TABLES.length).toBeGreaterThanOrEqual(60);
   });
 
-  it('public.%s enables Row-Level Security (or is an explicit exemption)', () => everyRow(TABLES, (table) => {
+  it.each(TABLES)('public.%s enables Row-Level Security (or is an explicit exemption)', (table) => {
     if (EXEMPT.has(table)) {
       expect(EXEMPT.get(table), `exemption for ${table} must carry a reason`).toBeTruthy();
       return;
@@ -72,7 +71,7 @@ describe('whole-schema RLS census — every public table enables Row-Level Secur
       + `exposes it to anon/authenticated under default grants. Enable RLS in its migration, `
       + `or add an EXEMPT entry with a written reason.`,
     ).toBe(true);
-  }));
+  });
 
   it('the RLS detector rejects a no-RLS table and accepts a multi-line enable (self-check)', () => {
     const withRls = 'create table public.foo (id uuid);\nalter table public.foo\n  enable row level security;';

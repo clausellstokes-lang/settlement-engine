@@ -27,19 +27,18 @@ import {
 import { serializeWorldSnapshotPublic } from '../../src/domain/display/worldSnapshotPublic.js';
 import { extractSimulationRules } from '../../src/lib/pulseFingerprint.js';
 import { extractSpatialUsage } from '../../src/lib/spatialUsage.js';
-import { everyRow } from '../helpers/everyRow.js';
 
 describe('MG-2 — the read is total and exact', () => {
-  test('%s reads as a world of magic', () => everyRow([
+  test.each([
     ['absent', {}],
     ['magical', { realmMagicDefault: 'magical' }],
     ['a near miss', { realmMagicDefault: 'Mundane' }],
     ['a boolean', { realmMagicDefault: true }],
     ['null rules', null],
     ['undefined rules', undefined],
-  ], (_label, rules) => {
+  ])('%s reads as a world of magic', (_label, rules) => {
     expect(realmMagicIsMundane(rules)).toBe(false);
-  }));
+  });
 
   test('only the exact token reads mundane', () => {
     expect(realmMagicIsMundane({ realmMagicDefault: 'mundane' })).toBe(true);

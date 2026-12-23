@@ -14,7 +14,6 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { censusPlan, configOf } from '../components/pageCensusWalk.shared.mjs';
-import { everyRow } from '../helpers/everyRow.js';
 
 const plan = new Map(censusPlan('r2').map((row) => [row.seed, row]));
 const birth = (seed) => generateSettlementPipeline(configOf(plan.get(seed), DEFAULT_CONFIG, birthConfig), null, { seed, customContent: {} });
@@ -30,11 +29,11 @@ const CASES = [
 ];
 
 describe('U3 under the rule: the withdrawn mill moves the roster by itself alone, and the food record and the standing not at all', () => {
-  it('every row: %s', () => everyRow(CASES, (seed, withdrawn, roster, want) => {
+  it.each(CASES)('%s', (seed, withdrawn, roster, want) => {
     const s = birth(seed);
     const fs = s.economicState.foodSecurity;
     expect(s.institutions.map((i) => i.name).sort()).toEqual(roster);
     expect(s.institutions.some((i) => i.name === withdrawn)).toBe(false);
     expect({ storageMonths: fs.storageMonths, resilienceScore: fs.resilienceScore, band: fs.foodRecord.band, standing: s.economicState.prosperityStanding, prosperity: s.economicState.prosperity }).toEqual(want);
-  }), 60_000);
+  }, 60_000);
 });

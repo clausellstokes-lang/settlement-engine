@@ -71,7 +71,6 @@ import {
   deriveGenesisRouteEdges,
   ensureGenesisRouteNetwork,
 } from '../../src/domain/worldPulse/routeNetworkGenesis.js';
-import { everyRow } from '../helpers/everyRow.js';
 
 const MANIFEST = resolve(process.cwd(), 'tests', 'fixtures', 'route-network-dormancy-golden.json');
 
@@ -152,17 +151,17 @@ if (process.env.UPDATE_GOLDEN === '1') {
 }
 
 describe('J1 dormancy: the dark path is the input path (Law 7)', () => {
-  it('%s — a dark world comes back BY REFERENCE', () => everyRow(CASES, (kind) => {
+  it.each(CASES)('%s — a dark world comes back BY REFERENCE', (kind) => {
     const dark = worldFor(kind, false);
     expect(ensureGenesisRouteNetwork(dark, membersFor(kind))).toBe(dark);
-  }));
+  });
 
-  it('%s — a dark world grows no ledger key at all', () => everyRow(CASES, (kind) => {
+  it.each(CASES)('%s — a dark world grows no ledger key at all', (kind) => {
     const out = ensureGenesisRouteNetwork(worldFor(kind, false), membersFor(kind));
     // anchored: the two ANTI-VACUITY tests below write this key on these same fixtures through this same function, so an absent key here is the gate holding rather than a derivation that never runs.
     expect(out).not.toHaveProperty('spatialLedgers');
     expect(readRouteEdges(out)).toEqual({});
-  }));
+  });
 
   it('ANTI-VACUITY: the SPATIAL fixture lit really derives a network', () => {
     const litWorld = ensureGenesisRouteNetwork(worldFor('spatial', true), SPATIAL_MEMBERS);
@@ -180,9 +179,9 @@ describe('J1 dormancy: the dark path is the input path (Law 7)', () => {
     expect(ids.every(id => id.endsWith('.land'))).toBe(true);
   });
 
-  it('%s — dark and lit are genuinely different worlds', () => everyRow(CASES, (kind) => {
+  it.each(CASES)('%s — dark and lit are genuinely different worlds', (kind) => {
     expect(live[`${kind}.lit`]).not.toBe(live[`${kind}.dark`]);
-  }));
+  });
 });
 
 describe('J1 the fenced dormancy + genesis golden', () => {
@@ -202,7 +201,7 @@ describe('J1 the fenced dormancy + genesis golden', () => {
     ]);
   });
 
-  it('%s matches the frozen hash', () => everyRow(Object.keys(live).sort(), (key) => {
+  it.each(Object.keys(live).sort())('%s matches the frozen hash', (key) => {
     expect(
       live[key],
       `${key} moved. If this is the DARK half, a gate stopped holding and the`
@@ -210,7 +209,7 @@ describe('J1 the fenced dormancy + genesis golden', () => {
       + ` changed and THE PROMISE requires a stated, field-level cause in this`
       + ` file's header before the hash is re-recorded.`,
     ).toBe(golden[key]);
-  }));
+  });
 });
 
 describe('J1 the golden is a real fence (guard the guard)', () => {

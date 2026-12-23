@@ -14,7 +14,6 @@ import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { censusPlan, configOf } from '../components/pageCensusWalk.shared.mjs';
 import { firstGrainOf, stapleWithheldCause } from '../../src/generators/stapleOf.js';
-import { everyRow } from '../helpers/everyRow.js';
 
 const plan = new Map(censusPlan('r2').map((row) => [row.seed, row]));
 const birth = (seed) => generateSettlementPipeline(configOf(plan.get(seed), DEFAULT_CONFIG, birthConfig), null, { seed, customContent: {} });
@@ -44,16 +43,16 @@ describe('the sentence names the place\'s first grain', () => {
 });
 
 describe('a withheld Bakers row leaves its line, the roster step\'s and the cascade\'s', () => {
-  it('every row: %s', () => everyRow([
+  it.each([
     ['r2r-town-36', 'assembleInstitutions', 'This town lives on maize, which it grinds at home.'],
     ['r2r-city-9', 'assembleInstitutions', 'This city lives on rice, and bakes little bread.'],
     ['r2s-occupied-city-3', 'cascadePass', 'This city lives on maize, which it grinds at home.'],
     ['r2s-politically_fractured-city-3', 'cascadePass', 'This city lives on rice, and bakes little bread.'],
-  ], (seed, step, sentence) => {
+  ])('%s', (seed, step, sentence) => {
     const s = birth(seed);
     expect(s.institutions.some((i) => i.name === 'Bakers (5-15)')).toBe(false);
     expect(lineOf(s, 'institution.bakers_5_15')).toEqual([[step, `staple.bread_share: ${sentence}`]]);
-  }), 60_000);
+  }, 60_000);
   it('the mill row keeps its line beside the Bakers\' (`r2r-town-36`)', () => {
     const s = birth('r2r-town-36');
     expect(lineOf(s, 'institution.mills_2_5')).toEqual([['assembleInstitutions', 'staple.bread_share: This town lives on maize, which it grinds at home.']]);

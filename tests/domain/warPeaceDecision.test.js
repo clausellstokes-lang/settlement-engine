@@ -13,7 +13,6 @@ import {
   readWarPeaceDecision,
 } from '../../src/domain/worldPulse/warPeaceDecision.js';
 import { advanceTreaties } from '../../src/domain/worldPulse/peaceTerms.js';
-import { everyRow } from '../helpers/everyRow.js';
 
 const NOW = '2026-08-02T00:00:00.000Z';
 const EDGE = { id: 'edge.offerer.target', from: 'offerer', to: 'target', relationshipType: 'hostile' };
@@ -244,7 +243,7 @@ describe('WR-5 bilateral peace', () => {
     }
   });
 
-  it('tombstones an offer superseded by %s without changing live world state', () => everyRow([
+  it.each([
     ['a newer peace decision', (state) => ({
       ...state,
       relationshipStates: {
@@ -263,7 +262,7 @@ describe('WR-5 bilateral peace', () => {
         offerer: { ...state.deployments.offerer, sinceTick: 8 },
       },
     })],
-  ], (_label, supersede) => {
+  ])('tombstones an offer superseded by %s without changing live world state', (_label, supersede) => {
     const f = fixture();
     const storedOutcome = outcome({ applyMode: 'proposal' });
     const proposalId = 'world_proposal.peace.offerer.12';
@@ -323,7 +322,7 @@ describe('WR-5 bilateral peace', () => {
       newsEntries: [],
     });
     expect(result.wizardNews.entries).toEqual([unrelatedNews]);
-  }));
+  });
 
   it('two yeses use the one existing de-escalation and recall path', () => {
     const f = fixture({ targetPopulation: 12000, targetExhaustion: 1 });
@@ -603,10 +602,10 @@ describe('WR-6 live peace closure parity', () => {
     });
   }
 
-  it('preserves coalition context and reaches exact reimbursement for %s', () => everyRow([
+  it.each([
     ['automatic same-pulse closure', false],
     ['manually approved between-pulse closure', true],
-  ], (_label, manual) => {
+  ])('preserves coalition context and reaches exact reimbursement for %s', (_label, manual) => {
     const f = coalitionFixture();
     const applied = manual
       ? manualApply(f)
@@ -667,7 +666,7 @@ describe('WR-6 live peace closure parity', () => {
       counterpartId: 'root',
       thirdPartyId: 'target',
     }));
-  }));
+  });
 
   it('persists and reimburses every anchored member when the root caller closes its front', () => {
     const memberA = save('member-a', 'Ash', 800);

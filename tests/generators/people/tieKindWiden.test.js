@@ -13,7 +13,6 @@ import { TIE_WIDENS, WIDENED_TIE_LINES } from '../../../src/data/people/widenedT
 import { WIDENED_TIE_FACTS, widenedTie } from '../../../src/generators/npc/tieWiden.js';
 import { createTieProseDraw } from '../../../src/generators/power/relationshipArchetypes.js';
 import { drawTies, RELATIONSHIP_STRENGTHS } from '../../../src/generators/people/ties.js';
-import { everyRow } from '../../helpers/everyRow.js';
 
 const S = /** @type {Record<string, any>} */ (STRESS_ECONOMIC_EFFECTS);
 const card = (/** @type {string} */ id, /** @type {Record<string, any>} */ over = {}) => ({
@@ -48,7 +47,7 @@ describe('the new kinds of tie', () => {
     }
   });
 
-  it('%s: dealt where its fact holds, beside the rolled kind, and never where it does not', () => everyRow(Object.keys(PAIRS).length ? Object.keys(PAIRS) : ['(no new kind yet)'], (key) => {
+  it.each(Object.keys(PAIRS).length ? Object.keys(PAIRS) : ['(no new kind yet)'])('%s: dealt where its fact holds, beside the rolled kind, and never where it does not', (key) => {
     if (!PAIRS[key]) return;
     const { holds, not } = PAIRS[key];
     const rolledKeys = Object.keys(TIE_WIDENS).filter((k) => TIE_WIDENS[/** @type {keyof typeof TIE_WIDENS} */ (k)].includes(key));
@@ -68,9 +67,9 @@ describe('the new kinds of tie', () => {
       expect(refused.has(S[key]), `${key} without its fact`).toBe(false);
     }
     expect(widenedTie(S[rolledKeys[0]], holds[0], holds[1], 'same')).toBe(widenedTie(S[rolledKeys[0]], holds[0], holds[1], 'same'));
-  }));
+  });
 
-  it('%s: its lines name first the card its row names, whichever way the tie was drawn', () => everyRow(Object.keys(PAIRS).length ? Object.keys(PAIRS) : ['(no new kind yet)'], (key) => {
+  it.each(Object.keys(PAIRS).length ? Object.keys(PAIRS) : ['(no new kind yet)'])('%s: its lines name first the card its row names, whichever way the tie was drawn', (key) => {
     if (!PAIRS[key] || !WIDENED_TIE_FACTS[key].leads) return;
     const [first, second] = PAIRS[key].holds; // a kind written as drawn
     const drawn = createTieProseDraw()(S[key], first, second);
@@ -78,7 +77,7 @@ describe('the new kinds of tie', () => {
     expect(drawn.proseVariant, 'as drawn').toBeLessThan(REVERSED_TIE);
     expect(exchanged.proseVariant, 'exchanged').toBeGreaterThanOrEqual(REVERSED_TIE);
     expect(exchanged.description).toBe(S[key].desc(first, second, exchanged.proseVariant - REVERSED_TIE));
-  }));
+  });
 
   it('a kind that does not widen stands as rolled', () => {
     const [a, b] = [card('great', { power: 9 }), card('small', { power: 2 })];

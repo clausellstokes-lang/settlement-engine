@@ -179,8 +179,8 @@ describe('CSP permits exactly the intended cross-origin map topology', () => {
 describe('CSP admits the Wave-D Turnstile widget (challenges.cloudflare.com)', () => {
   // The human-verification widget (docs/PERIMETER_RUNBOOK.md, item 7) loads a
   // script from + renders a frame served by challenges.cloudflare.com. The
-  // allowance is STATIC + flag-independent (harmless while inert — nothing
-  // requests the host until the perimeterCaptcha flag + keys are set), and lives
+  // allowance is STATIC (harmless while the check is off — nothing
+  // requests the host until the build carries the key, lib/humanCheck.js), and lives
   // on the APP block ONLY. This pin locks it so a careless CSP edit can't silently
   // drop it (which would break the widget the instant the owner activates it).
   const TURNSTILE = 'https://challenges.cloudflare.com';

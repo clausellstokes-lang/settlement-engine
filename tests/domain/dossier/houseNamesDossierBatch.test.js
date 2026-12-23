@@ -13,7 +13,6 @@
  * its stored or display name alone; or a town of the six, or a record that names no culture, holds a door cell there.
  */
 import { describe, expect, test, vi } from 'vitest';
-import { everyRow } from '../../helpers/everyRow.js';
 
 const FIVE = ['arabic', 'east_asian', 'mesoamerican', 'south_asian', 'steppe'];
 vi.mock('../../../src/data/houseNamesByCulture.js', () => {
@@ -50,26 +49,26 @@ const town = (culture) => ({
 const objectsOf = (t, type) => enumerateDossierObjects(t).objects.filter((o) => o.type === type);
 
 describe('unit 2, batch src/domain/dossier: the search finds a house by the name as printed', () => {
-  test('a service row\'s host house is held by its name as printed (culture %s, door %s)', () => everyRow(CASES, (culture, door) => {
+  test.each(CASES)('a service row\'s host house is held by its name as printed (culture %s, door %s)', (culture, door) => {
     const rows = objectsOf(town(culture), 'service');
     expect(rows.length).toBe(2);
     for (const row of rows) expect(row.text.some((t) => DOOR.test(String(t)))).toBe(door);
     // a service's own name is no house's, and stays as it is
     for (const row of rows) expect(row.names.some((n) => DOOR.test(String(n)))).toBe(false);
     expect(rows.every((row) => matchScore(row, foldSearchText('zz mill')) > 0 || matchScore(row, foldSearchText('zz craft guilds')) > 0)).toBe(door);
-  }));
+  });
 
-  test('a worked chain\'s processing houses are held by their names as printed (culture %s, door %s)', () => everyRow(CASES, (culture, door) => {
+  test.each(CASES)('a worked chain\'s processing houses are held by their names as printed (culture %s, door %s)', (culture, door) => {
     const chains = objectsOf(town(culture), 'resource');
     expect(chains.length).toBe(1);
     expect(chains[0].text.filter((t) => DOOR.test(String(t))).length).toBe(door ? 2 : 0);
     expect(matchScore(chains[0], foldSearchText('zz mill')) > 0).toBe(door);
-  }));
+  });
 
-  test('the stored name is still found beside it (culture %s)', () => everyRow(CASES, (culture) => {
+  test.each(CASES)('the stored name is still found beside it (culture %s)', (culture) => {
     const [chain] = objectsOf(town(culture), 'resource');
     expect(matchScore(chain, foldSearchText('mill')) > 0).toBe(true);
     const services = objectsOf(town(culture), 'service');
     expect(services.some((row) => matchScore(row, foldSearchText('craft guilds')) > 0)).toBe(true);
-  }));
+  });
 });

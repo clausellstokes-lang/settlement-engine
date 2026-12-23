@@ -20,7 +20,6 @@ import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { censusPlan, configOf } from '../components/pageCensusWalk.shared.mjs';
 import { EconomicsTab } from '../../src/components/new/tabs/EconomicsTab.jsx';
 import { EconomicsTab as EconomicsLedger } from '../../src/components/new/tabs/EconomicsTab.jsx';
-import { everyRow } from '../helpers/everyRow.js';
 
 const plan = new Map(censusPlan('r2').map((row) => [row.seed, row]));
 const birth = (seed) => generateSettlementPipeline(configOf(plan.get(seed), DEFAULT_CONFIG, birthConfig), null, { seed, customContent: {} });
@@ -64,17 +63,17 @@ function ledgerVias(s) {
 beforeAll(async () => { await loadGenerationLawPayloads(); });
 
 describe('a chain\'s card that names no house prints no "Via" line', () => {
-  it('%s: on the Economics tab, no "Via" label over nothing', () => everyRow(['r2r-metropolis-6', 'r2r-hamlet-40'], (seed) => {
+  it.each(['r2r-metropolis-6', 'r2r-hamlet-40'])('%s: on the Economics tab, no "Via" label over nothing', (seed) => {
     const cards = tabCards(birth(seed));
     expect(cards.length).toBeGreaterThan(0);
     expect(cards.filter((c) => c.via === '').map((c) => c.title)).toEqual([]);
-  }), 60_000);
+  }, 60_000);
 
-  it('%s: in the proving ledger, no "Via" line over nothing', () => everyRow(['r2r-metropolis-6', 'r2r-hamlet-40'], (seed) => {
+  it.each(['r2r-metropolis-6', 'r2r-hamlet-40'])('%s: in the proving ledger, no "Via" line over nothing', (seed) => {
     const vias = ledgerVias(birth(seed));
     expect(vias.length).toBeGreaterThan(0);
     expect(vias.filter((v) => v === '')).toEqual([]);
-  }), 60_000);
+  }, 60_000);
 
   it('r2r-metropolis-6: the grain card prints no "Via"; a card that names a house prints it as before', () => {
     const s = birth('r2r-metropolis-6');

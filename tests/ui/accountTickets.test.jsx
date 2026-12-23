@@ -31,6 +31,7 @@ const MY_TICKETS = [
 // The thread payload the SERVER returns to an owner: user-visible events only.
 // (An internal note is never in this list — the RPC strips it server-side.)
 const OWNER_THREAD = [
+  { id: 't-1', author_role: 'user', kind: 'user_reply', visibility: 'user', body: 'It was there last night.' },
   { id: 'e-1', author_role: 'user', kind: 'user_reply', visibility: 'user', body: 'please help' },
   { id: 'e-2', author_role: 'support', kind: 'user_reply', visibility: 'user', body: 'looking into it' },
 ];
@@ -124,7 +125,9 @@ describe('A5 — Account Support section (FAQ-first + tickets)', () => {
     const row = await screen.findByText('My town vanished');
     fireEvent.click(row);
 
-    // Both user-visible events render.
+    // What was written in the new ticket is read first (263), then both user-visible events.
+    const opened = await screen.findByText('It was there last night.');
+    expect(opened.compareDocumentPosition(screen.getByText('please help')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(await screen.findByText('please help')).toBeTruthy();
     expect(screen.getByText('looking into it')).toBeTruthy();
     // No internal note text is present (the server never returned one).

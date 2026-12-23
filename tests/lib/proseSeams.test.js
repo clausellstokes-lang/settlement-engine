@@ -18,7 +18,6 @@
 import { describe, expect, test } from 'vitest';
 
 import { plotHookText, normalizePlotHook, collapseDoubledArticles } from '../../src/lib/proseSeams.js';
-import { everyRow } from '../helpers/everyRow.js';
 
 // The exact stripper implementations proseSeams replaced, re-declared here as
 // the byte-identity oracle: consolidation must not change what they returned.
@@ -35,12 +34,12 @@ describe('plotHookText', () => {
     expect(plotHookText({ text: 'A dossier hook' })).toBe('A dossier hook');
   });
 
-  test('rejects the unsupported %s alias', () => everyRow([
+  test.each([
     'description', 'summary', 'prompt', 'title',
     'label', 'body', 'content', 'value',
-  ], (key) => {
+  ])('rejects the unsupported %s alias', (key) => {
     expect(plotHookText({ [key]: 'Not a plot hook contract' })).toBe('');
-  }));
+  });
 
   test('rejects malformed and non-string payloads without object coercion', () => {
     expect(plotHookText({ hook: 42, text: null })).toBe('');

@@ -34,11 +34,11 @@ export const PROSPERITY_OPTIONS = ['Struggling', 'Poor', 'Moderate', 'Comfortabl
 export const REPORTS_GO = 'Reports go to the site\u2019s team.';
 
 export const REPORT_REASON_OPTIONS = [
-  ['unsafe_content', 'Unsafe content'],
+  ['unsafe_content', 'Abuse or unsafe content'],
   ['private_information', 'Private information'],
   ['spam', 'Spam'],
   ['copyright', 'Copyright concern'],
-  ['other', 'Other'],
+  ['other', 'Something else'],
 ];
 
 export const GALLERY_RESPONSIVE_CSS = `

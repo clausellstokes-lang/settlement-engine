@@ -71,7 +71,6 @@ import {
   debtLedgerRows,
   scanNewsAuthoringSource,
 } from './newsAuthoringCensus.shared.mjs';
-import { everyRow } from '../helpers/everyRow.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const BASELINE_PATH = join(ROOT, 'tests', 'lint', '.wizard-news-authoring-baseline.json');
@@ -226,14 +225,14 @@ describe('Wizard News authoring presence — static census wall', () => {
     expect(sites[0].issues).toEqual([]);
   });
 
-  test('mutant: removing required %s is caught', () => everyRow([
+  test.each([
     ['id', /\n\s*id:[^\n]+/],
     ['settlementIds', /\n\s*settlementIds:[^\n]+/],
     ['severity', /\n\s*severity:[^\n]+/],
-  ], (field, remover) => {
+  ])('mutant: removing required %s is caught', (field, remover) => {
     const mutated = COMPLETE_BARE_SITE.replace(remover, '');
     expect(mutantIssues(mutated)).toContain(`missing-field:${field}`);
-  }));
+  });
 
   test('mutant: an unregistered impactKind is caught at its authoring object', () => {
     const source = COMPLETE_BARE_SITE.replace(

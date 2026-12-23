@@ -113,7 +113,7 @@ for (const [width, height] of [[620, 900], [1440, 900]]) {
       await field.focus();
       const held = await field.evaluate(readField);
       // RE-AIMED (the owner's order of 2026-12-23: "For this no boxes please like the rest of the website"): the field in use draws
-      // no box, not the ring's either; the line under its words turns thick instead (styles/a11y.css).
+      // no box, not the ring's either; the line under its words turns thick instead (styles/blot.css).
       expect(held.ring, `${width}: "${name}" draws no box while it is in use`).toBe(0);
       expect(held.box, `${width}: "${name}" draws no box while it is in use`).toEqual({ top: 0, right: 0, left: 0 });
       expect(rest.line, `${width}: "${name}" at rest has its thin line alone`).toBe(0);

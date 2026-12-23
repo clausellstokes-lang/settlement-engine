@@ -33,25 +33,23 @@ import {
   unseededRandom,
   weightedPick,
 } from '../../src/kernel/rngContext.js';
-import { everyRow } from '../helpers/everyRow.js';
 
-const afterRow = () => clearActiveRng();
-afterEach(afterRow);
+afterEach(() => clearActiveRng());
 
 const NO_RNG = /no active seeded RNG/;
 
 describe('rngContext fails CLOSED with no active seeded RNG', () => {
-  test('%s() throws instead of silently drawing Math.random()', () => everyRow([
+  test.each([
     ['random',       () => random()],
     ['chance',       () => chance(0.5)],
     ['pick',         () => pick([1, 2, 3])],
     ['randInt',      () => randInt(1, 6)],
     ['shuffle',      () => shuffle([1, 2, 3])],
     ['weightedPick', () => weightedPick(['a', 'b'], [1, 2])],
-  ], (_name, fn) => {
+  ])('%s() throws instead of silently drawing Math.random()', (_name, fn) => {
     clearActiveRng();
     expect(fn).toThrow(NO_RNG);
-  }, afterRow));
+  });
 
   test('pick([]) still returns undefined without drawing (guard precedes the roll)', () => {
     clearActiveRng();

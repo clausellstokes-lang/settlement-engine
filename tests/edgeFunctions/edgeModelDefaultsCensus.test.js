@@ -23,7 +23,6 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { resolve, join } from 'node:path';
-import { everyRow } from '../helpers/everyRow.js';
 
 const FN_DIR = resolve(process.cwd(), 'supabase', 'functions');
 
@@ -60,14 +59,16 @@ describe('edge model-default census — env-var family must match its default id
     expect(DEFAULTS.length).toBeGreaterThanOrEqual(10);
   });
 
-  it('%s — default resolves to its own family', () => everyRow(DEFAULTS.map((d) => [`${d.file} :: ${d.family}`, d]), (_label, d) => {
+  it.each(DEFAULTS.map((d) => [`${d.file} :: ${d.family}`, d]))(
+    '%s — default resolves to its own family',
+    (_label, d) => {
       expect(KNOWN_FAMILIES.has(d.family), `${d.file}: unknown model family '${d.family}'`).toBe(true);
       expect(
         d.def.startsWith(`claude-${d.family}`),
         `${d.file}: ANTHROPIC_CLAUDE_${d.family.toUpperCase()}_*_MODEL defaults to '${d.def}', which is `
         + `NOT a claude-${d.family} id — the env name and its default disagree (tier misroute).`,
       ).toBe(true);
-    }),
+    },
   );
 
   it('the family/default matcher rejects a mismatch (self-check)', () => {

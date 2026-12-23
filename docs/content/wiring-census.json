@@ -18,7 +18,7 @@
       "src/domain/display/stateProse/stressorsStateProseCandidates.js": "ee0548fc8b662da76e4bf85a1fae30433e9f738277c774e16c6a7abd7fb93552",
       "src/domain/display/stateProse/warFaithStateProseCandidates.js": "b5b193dd2a2c83d077da5f82fd4a5fc5f5ad15a3b6a214725daf41ede442324b"
     },
-    "producerIndexFiles": 1765
+    "producerIndexFiles": 1766
   },
   "totals": {
     "pools": 861,
@@ -54622,14 +54622,14 @@
       "name": "ARRIVAL_SENSES",
       "drawKind": "R",
       "drawSite": "src/generators/narrative/arrivalScene.js:150-165 chooseSense (pickRandom over keys within one point of best) then :283-2",
-      "lines": 411,
+      "lines": 413,
       "declares": [],
       "lineDeclares": {
-        "church": 2,
+        "church": 3,
         "colour": 5,
         "crisis: any": 67,
         "crisis: hunger": 1,
-        "crisis: under_siege": 5,
+        "crisis: under_siege": 7,
         "crisis: wartime, insurgency": 2,
         "enchanting": 2,
         "exported: ale": 1,
@@ -54642,7 +54642,7 @@
         "institution: mill": 3,
         "institution: smith": 19,
         "iron at hand": 1,
-        "market": 11,
+        "market": 12,
         "navigable": 6,
         "no crisis: hunger": 21,
         "no crisis: monster_pressure": 1,

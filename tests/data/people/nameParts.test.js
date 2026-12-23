@@ -12,7 +12,6 @@ import { NAMING_DATA } from '../../../src/data/namingData.js';
 import { guardLineUnderTheLaw } from '../../../src/domain/display/guardLineUnderTheLaw.js';
 import { makeName } from '../../../src/generators/people/nameMaker.js';
 import { NAME_FORM_ROWS } from '../../../src/data/people/nameFormRows.js';
-import { everyRow } from '../../helpers/everyRow.js';
 
 /** the peoples who write the family name first, as the table declares them (NAMES WIRE 4) */
 const FAMILY_FIRST = (NAME_PART_DECLARATIONS.east_asian.familyFirst || []).map((f) => ({ families: new Set(f.families), givens: new Set(f.givens) }));
@@ -59,12 +58,12 @@ const FORMS = /** @type {Array<[string, Partial<import('../../../src/data/people
 ]);
 
 describe('the reader of a name\'s parts reads every form of the six from its string alone', () => {
-  it('every row: %s', () => everyRow(FORMS, (name, parts, later) => {
+  it.each(FORMS)('%s', (name, parts, later) => {
     const read = readNameParts(name);
     for (const [k, v] of Object.entries(parts)) expect(read[/** @type {keyof typeof read} */ (k)], `${name}: ${k}`).toEqual(v);
     expect(read.later).toEqual(later);
     expect(laterMentionWords(name), `${name}: the later mention's words`).toEqual(later);
-  }));
+  });
 
   it('a later mention never prints a particle, a number, a mark or a father\'s name', () => {
     let checked = 0;

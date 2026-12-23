@@ -6,7 +6,6 @@ import {
 } from '../../src/domain/worldPulse/worldState.js';
 import { hydratePersistedWorldState } from '../../src/domain/worldPulse/worldStateHydration.js';
 import { envoyErrandIdForOffer } from '../../src/domain/worldPulse/envoyErrandOffer.js';
-import { everyRow } from '../helpers/everyRow.js';
 
 const CAMPAIGN = Object.freeze({ id: 'campaign.hydration', name: 'Hydration Realm' });
 
@@ -166,7 +165,7 @@ describe('persisted world hydration versus hot world normalization', () => {
     )).toEqual(hydrated);
   });
 
-  test('strict hydration drops %s while the hot path preserves it', () => everyRow([
+  test.each([
     ['teleporting lifecycle cursor', (row) => {
       Object.assign(row, {
         state: 'parlaying',
@@ -181,7 +180,7 @@ describe('persisted world hydration versus hot world normalization', () => {
       row.negotiationPicture = { schemaVersion: 1 };
       row.targetCourtPicture = { schemaVersion: 1 };
     }],
-  ], (_label, corrupt) => {
+  ])('strict hydration drops %s while the hot path preserves it', (_label, corrupt) => {
     const row = validEnvoyErrand();
     corrupt(row);
     const raw = { envoyErrands: [row] };
@@ -195,7 +194,7 @@ describe('persisted world hydration versus hot world normalization', () => {
     // anchored: `strict` is proven a materialized world by the pin above, and the hot
     // anchored: path proves this same `raw` carries the key — a present-then-absent pair
     expect(strict).not.toHaveProperty('envoyErrands');
-  }));
+  });
 
   test('strict persistence de-duplicates by id with the last valid row winning', () => {
     const first = validEnvoyErrand();

@@ -12,7 +12,6 @@ import {
   coalitionCallIdFor,
   independentLiveWarCauseTypes,
 } from '../../src/domain/worldPulse/warCoalitionLedger.js';
-import { everyRow } from '../helpers/everyRow.js';
 
 const TICK = 12;
 
@@ -84,14 +83,14 @@ describe('WR-7b pure encounter census', () => {
     expect(candidates[1].provenance.intentId).toBe('books.third.continue');
   });
 
-  test('enumerates the singular %s private goal', () => everyRow(['imprison', 'terms_shop'], (privateGoal) => {
+  test.each(['imprison', 'terms_shop'])('enumerates the singular %s private goal', (privateGoal) => {
     const [encounter] = selected([envoy()], [army({
       armyId: `army-${privateGoal}`,
       actorId: 'third',
       intent: { kind: 'private_goal', privateGoals: [privateGoal] },
     })]);
     expect(encounter).toMatchObject({ kind: 'private_goal', privateGoal });
-  }));
+  });
 
   test('the plant arm is conditional, targeted, and carries exact lineage', () => {
     const plant = army({

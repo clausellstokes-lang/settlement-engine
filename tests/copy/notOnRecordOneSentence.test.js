@@ -14,7 +14,6 @@ import { join, resolve } from 'node:path';
 import { ENGINE_DOES_NOT_RECORD as ANALYST_SAYS } from '../../supabase/functions/ai-analyst/analystCore.ts';
 import { NO_RECEIPTS } from '../../supabase/functions/interview/interviewCore.ts';
 import { ENGINE_DOES_NOT_RECORD as CLIENT_SAYS } from '../../src/domain/briefs/citations.js';
-import { everyRow } from '../helpers/everyRow.js';
 
 const ROOT = resolve(import.meta.dirname, '..', '..');
 const BESIDE_A_CLAIM = 'not on record';
@@ -60,10 +59,10 @@ describe('where the record holds no answer, one sentence in every place', () => 
     expect(codeOf('src/components/InterviewPanel.jsx')).toContain(`Conjecture · ${BESIDE_A_CLAIM}`);
   });
 
-  it('%s holds no older form of it', () => everyRow(PLACES, (file) => {
+  it.each(PLACES)('%s holds no older form of it', (file) => {
     const code = codeOf(file);
     expect(code).toMatch(/on record/i);
     // anchored: the line above holds the same code to the new sentence, so the absence cannot pass on an empty read
     for (const old of OLD_FORMS) expect(code, `${file} still says ${old}`).not.toMatch(old);
-  }));
+  });
 });

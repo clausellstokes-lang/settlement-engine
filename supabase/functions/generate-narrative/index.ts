@@ -49,7 +49,7 @@ import {
 import { botGuard } from '../_shared/requestMeta.ts';
 // One CORS allowlist for every edge function (incl. Cloudflare Pages preview).
 import { getCorsHeaders as sharedCorsHeaders } from '../_shared/cors.ts';
-import { aiIpRateGuard } from '../_shared/rateLimit.ts';
+import { aiIpRateGuard, countedCaller } from '../_shared/rateLimit.ts';
 // Structured error logging for the money/AI path (review B16 observability).
 import { logError } from '../_shared/logError.ts';
 import { isSessionSuperseded, deviceLabelFromRequest } from '../_shared/sessionGate.ts';
@@ -1214,7 +1214,7 @@ export async function handleGenerateNarrative(
     // silent open. Placed after admin resolution but BEFORE any reserve/spend/claim, so
     // an over-limit or infra error leaks no reservation. Inert in tests / local (no
     // cf-connecting-ip → sentinel IP → no RPC). corsHeaders is this fn's CORS var.
-    const ipGate = await aiIpRateGuard(supabaseAdmin, guard.meta.ip, corsHeaders);
+    const ipGate = await aiIpRateGuard(supabaseAdmin, countedCaller(req), corsHeaders);
     if (ipGate) return ipGate;
 
     // Tier 6.8 — augment the bespoke summary with the structured

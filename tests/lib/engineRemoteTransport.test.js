@@ -295,6 +295,8 @@ describe('a remote failure is shown, never replaced by a local town', () => {
     const status = (s) => fetchDouble(async () => ({ ok: false, status: s, json: async () => ({ error: 'x' }) })).impl;
     expect((await remoteRun(actionRequest('s', 'town'), status(503)).catch(e => e)).code).toBe('engine_unavailable');
     expect((await remoteRun(actionRequest('s', 'town'), status(429)).catch(e => e)).code).toBe('engine_rate_limited');
+    const busy = fetchDouble(async () => ({ ok: false, status: 429, json: async () => ({ error: 'signed_out_busy' }) })).impl;
+    expect((await remoteRun(actionRequest('s', 'town'), busy).catch(e => e)).code).toBe('engine_signed_out_busy');
     const refused = await remoteRun(actionRequest('s', 'town'), status(403)).catch(e => e);
     expect(refused.code).toBe('engine_refused');
     expect(refused.status).toBe(403);

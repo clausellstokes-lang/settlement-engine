@@ -16,7 +16,7 @@ export const BY_MAKER_PAGE = FROM_MAKER_PAGE;
  * The page of `name`'s settlements after `last` (the first page when `last` is absent).
  * @param {string} name the public name as typed
  * @param {any} [last] the last tile shown
- * @returns {Promise<{ found: false } | { found: true, name: string, count: number, items: any[] }>} rejects when the read fails
+ * @returns {Promise<{ found: false } | { found: true, name: string, count: number, takesMessages: boolean, items: any[] }>} rejects when the read fails
  */
 export async function fetchByMaker(name, last) {
   if (!isConfigured || !isPublicName(name)) return { found: false };
@@ -29,6 +29,7 @@ export async function fetchByMaker(name, last) {
   return {
     found: true,
     name: data.maker_name,
+    takesMessages: data.takes_messages === true,
     count: Math.max(0, Number(data.settlement_count) || 0),
     items: (await withSummaries(data.settlements)).map(sanitizeTile).filter((t) => t?.slug),
   };

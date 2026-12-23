@@ -217,6 +217,12 @@ setCrashForensics(() => buildCrashForensics(useStore.getState()));
 // lazy so GenerateWizard/authSlice do not create a mixed static/dynamic
 // chunk that Vite has to warn about.
 export function registerAuthIntentHandlers({ registerHandler, INTENTS }) {
+  // "Write a message" on a person's page in the Gallery: the writing page with the name filled in. Nothing is sent.
+  registerHandler(INTENTS.WRITE_MESSAGE, async (payload) => {
+    const [{ navigatePath }, { isPublicName, writeToPath }] = await Promise.all([import('../hooks/useRoute.js'), import('../lib/routes.js')]);
+    if (isPublicName(payload?.name)) navigatePath(writeToPath(payload.name));
+    return true;
+  });
   registerHandler(INTENTS.SAVE_SETTLEMENT, async (payload, ctx) => {
     if (!payload || !payload.settlement) return null;
     useStore.setState({ signupSaveError: null });

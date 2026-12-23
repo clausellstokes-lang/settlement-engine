@@ -5,7 +5,6 @@ import { describe, expect, test } from 'vitest';
 import { keepSameWords, HISTORY_KINDS } from '../../../src/domain/display/veilSameWords.js';
 import { carryVeilAcrossRegeneration } from '../../../src/domain/display/veilRegeneration.js';
 import { CARD_KINDS, readShareVeil, writeShareVeil } from '../../../src/domain/display/galleryVeil.js';
-import { everyRow } from '../../helpers/everyRow.js';
 
 const of = (/** @type {Record<string, boolean>} */ w) => writeShareVeil(null, Object.entries(w).map(([address, hidden]) => ({ address, hidden })));
 const told = (/** @type {any} */ o) => Object.fromEntries(readShareVeil(o).deltas.map((d) => [d.address, d.hidden]));
@@ -58,9 +57,9 @@ describe('a tie: the same two people, the same sort, the same words', () => {
   const tie = (/** @type {any} */ x = {}) => ({ npcs: [{ id: 'a', name: 'Ann' }, { id: 'b', name: 'Bo' }], relationships: [{ id: 'tie_a', from: 'a', to: 'b', type: 'ally', tension: 'One coin short.', description: 'Old friends.', ...x }] });
   const kept = { preserved: [{ fromId: 'a', id: 'a' }, { fromId: 'b', id: 'b' }] };
   const o = of({ 'field:relationship:tie_a:tension': false });
-  test('%s changed: the showing goes', () => everyRow([['its sort', { type: 'debtor_creditor' }], ['its line of tension', { tension: 'Two coins short.' }], ['its description', { description: 'Old rivals.' }], ['one of the two', { to: 'c' }]], (_what, change) => {
+  test.each([['its sort', { type: 'debtor_creditor' }], ['its line of tension', { tension: 'Two coins short.' }], ['its description', { description: 'Old rivals.' }], ['one of the two', { to: 'c' }]])('%s changed: the showing goes', (_what, change) => {
     expect(told(carryVeilAcrossRegeneration(o, tie(), tie(change), kept))).toEqual({});
-  }));
+  });
   test('nothing changed: it stays; its hide stays through any change', () => {
     expect(carryVeilAcrossRegeneration(o, tie(), tie(), kept)).toBe(o);
     const shut = of({ 'field:relationship:tie_a:tension': true });
@@ -73,18 +72,18 @@ describe('R39: every part of a house, a power and a quarrel', () => {
   const town = (/** @type {any} */ h = {}, /** @type {any} */ p = {}, /** @type {any} */ q = {}, /** @type {any} */ s = {}) => ({ npcs: [], institutions: [{ name: 'The Mill', desc: 'It grinds.', ...h }],
     availableServices: { food: [{ name: 'Flour', institution: 'The Mill', ...s }] }, powerStructure: { factions: [{ faction: 'Guard', desc: 'They watch.', ...p }], conflicts: [quarrel(q)] } });
   const [M, G, Q] = [CARD_KINDS.institution.idOf({ name: 'The Mill' }), CARD_KINDS.faction.idOf({ faction: 'Guard' }), CARD_KINDS.conflict.idOf(quarrel())];
-  test('%s: a showing stands while it says the same, and goes where it does not', () => everyRow([
+  test.each([
     ['a house\'s description', `field:institution:${M}:description`, [{ desc: 'It ground.' }]],
     ['a house\'s services', `field:institution:${M}:services`, [{}, {}, {}, { desc: 'Coarse.' }]],
     ['a power\'s description', `field:faction:${G}:description`, [{}, { desc: 'They slept.' }]],
     ['a power\'s goals', `field:faction:${G}:goals`, [{}, { goals: ['the gate'] }]],
     ['a quarrel\'s stakes', `field:conflict:${Q}:stakes`, [{}, {}, { stakes: 'The bank.' }]],
     ['a whole quarrel', `card:conflict:${Q}`, [{}, {}, { description: 'It is new.' }]],
-  ], (_what, address, args) => {
+  ])('%s: a showing stands while it says the same, and goes where it does not', (_what, address, args) => {
     const o = of({ [address]: false });
     expect(keepSameWords(o, town(), town())).toBe(o);
     expect(told(keepSameWords(o, town(), town(...args)))).toEqual({});
-  }));
+  });
   test('a power put back under another key is read against itself', () => {
     const at = (/** @type {string} */ faction, /** @type {string} */ desc) => ({ powerStructure: { factions: [{ faction, desc }] } });
     const [n, d] = ['New', 'Old'].map((faction) => CARD_KINDS.faction.idOf({ faction }));

@@ -5,10 +5,9 @@ import {
   priorityBandLabel,
 } from '../../src/domain/priorityBands.js';
 import { priorityToCategory } from '../../src/generators/economy/prosperity.js';
-import { everyRow } from '../helpers/everyRow.js';
 
 describe('priority bands — one semantic vocabulary', () => {
-  it('labels setting %s as %s', () => everyRow([
+  it.each([
     [5, 'very_low', 'Very low'],
     [15, 'very_low', 'Very low'],
     [16, 'low', 'Low'],
@@ -19,10 +18,10 @@ describe('priority bands — one semantic vocabulary', () => {
     [85, 'high', 'High'],
     [86, 'very_high', 'Very high'],
     [95, 'very_high', 'Very high'],
-  ], (setting, key, label) => {
+  ])('labels setting %s as %s', (setting, key, label) => {
     expect(priorityBand(setting)).toBe(key);
     expect(priorityBandLabel(setting)).toBe(label);
-  }));
+  });
 
   it('preserves the generator public API and its null/default behavior', () => {
     for (let setting = 0; setting <= 100; setting += 1) {

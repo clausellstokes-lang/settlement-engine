@@ -72,14 +72,14 @@ export function conditionsOf(town) {
     ...(Array.isArray(config.stressTypes) ? config.stressTypes : []),
     ...(Array.isArray(town?.stress) ? town.stress : town?.stress ? [town.stress] : []).map((/** @type {any} */ s) => s?.type),
   ];
-  const resources = town?.resourceAnalysis?.availableResources || config.nearbyResources || [];
+  const resources = town?.resourceAnalysis?.availableResources || config.nearbyResources || []; /** @type {any[] | null} */ let live = null;
   return {
     siege: stressList.includes('under_siege'),
     plague: stressList.includes('plague_onset'),
     occupied: stressList.includes('occupied'),
     roadPoor: isTradeRouteDisconnected(config.tradeRouteAccess || 'road'),
     resources: Array.isArray(resources) ? resources : [],
-    institutions: liveInstitutions(town), // a ruined house does not count (CURES AFTER 20, R6)
+    get institutions() { return (live ??= liveInstitutions(town)); }, // a ruined house does not count (CURES AFTER 20, R6); read when first asked for: most houses' work never asks
   };
 }
 

@@ -118,8 +118,8 @@ describe('privacy policy ↔ shipped consent model parity', () => {
   it('what it says of private messages is what 263 does (the owner\'s orders of 2026-12-23)', () => {
     const mail = read('supabase/migrations/263_private_messages.sql');
     // on for every account until its person changes it, in both directions
-    expect(mail).toContain('add column if not exists private_messages_on boolean not null default true');
-    expect(printed).toContain('“Private messages”, on the same page, is set to “Yes” until you change it.');
+    expect(mail).toContain("add column if not exists private_messages_from text not null default 'anyone'");
+    expect(printed).toContain('“Who can write to you”, on the same page, is set to “Anyone” until you change it.');
     expect(printed).toContain('nobody can find you or write to you there, and you cannot write to anyone. SettlementForge can still write to you.');
     // the words go once both have deleted them; a closed account takes its conversations, its forwarded words and the reports with it
     expect(mail).toContain('body              text, -- null once both have deleted it');
@@ -132,10 +132,18 @@ describe('privacy policy ↔ shipped consent model parity', () => {
     expect(printed).toContain('the report keeps a copy until your account or the writer’s is deleted');
     // from the day a deletion is asked for, the account neither writes nor is written to
     expect(/function public\._mail_open[\s\S]*?\n\$\$;/.exec(mail)?.[0]).toContain('deletion_requests');
-    expect(printed).toContain('From the day you ask, private messages stop, both ways.');
-    // staff read a reported message by one call, and no other call of theirs returns one
+    expect(printed).toContain('Private messages stop, both ways, as soon as you ask on your Account page or Support has recorded your request.');
+    // a reported message is read by staff by one call, and no other call of theirs returns one
     expect(mail).toContain("raise exception 'Only admins can read reported messages'");
-    expect(printed).toContain('We do not read private messages');
+    expect(printed).toContain('Staff read a private message in two cases only. The first is when someone reports it: staff can then read it, with any message forwarded in it');
+    // the second case: three to one person, five who have not answered, a day; its copy stands in the sender's ticket until that ends
+    expect(printed).toContain('The second is when someone sends the same message three times to one person, or to five people who have not answered, within a day.');
+    const check = /function public\._pause_same_message[\s\S]*?\n\$\$;/.exec(mail)?.[0] || '';
+    expect(check).toContain('>= 3');
+    expect(check).toContain('>= 5');
+    expect(/function public\._counted_since[\s\S]*?\n\$\$;/.exec(mail)?.[0]).toContain("interval '24 hours'");
+    expect(printed).toContain('with a copy of the message in it and of any message forwarded in it, and the sender cannot send private messages until the ticket is resolved. The copy is deleted when the ticket ends, or when the account of the person who wrote the words is deleted.');
+    expect(purge).toContain('delete from public.sending_pauses');
     expect(printed).not.toContain('there is no private messaging');
   });
 });

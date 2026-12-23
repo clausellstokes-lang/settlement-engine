@@ -58,7 +58,6 @@ import {
   DIRECT_INVOKE, INDIRECT_INVOKE, KEBAB_LITERAL, WORD_LITERAL,
   CLIENT_TRANSPORTS, NON_AI_CLIENT_TRANSPORTS, invokersOf, CENSUS_FLOORS,
 } from './aiSurfaceCensus.js';
-import { everyRow } from '../helpers/everyRow.js';
 
 const readSrc = (rel) => (existsSync(join(ROOT, rel)) ? readFileSync(join(ROOT, rel), 'utf8') : '');
 
@@ -213,7 +212,9 @@ describe('AI-surface source scan — the CLIENT transport census (an edge direct
 describe('AI-surface source scan — the wall proven per surface', () => {
   const entries = Object.entries(AI_SURFACE_WALLS);
 
-  it('%s (walled): its raw output is re-projected through a deterministic domain wall', () => everyRow(entries.filter(([, m]) => m.disposition === 'walled'), (name, m) => {
+  it.each(entries.filter(([, m]) => m.disposition === 'walled'))(
+    '%s (walled): its raw output is re-projected through a deterministic domain wall',
+    (name, m) => {
       const src = readSrc(m.seam);
       expect(src.length, `${name}: seam ${m.seam} is present`).toBeGreaterThan(0);
       for (const wall of m.walls) {
@@ -224,7 +225,7 @@ describe('AI-surface source scan — the wall proven per surface', () => {
           + `typed engine field directly.`,
         ).toBe(true);
       }
-    }),
+    },
   );
 
   it('generate-narrative (shadow): the overlay commits DISPLAY-ONLY, never the typed settlement', () => {
@@ -248,7 +249,9 @@ describe('AI-surface source scan — the wall proven per surface', () => {
     expect(transport).toMatch(/setPath\(result,\s*msg\.field,\s*clean\)/);
   });
 
-  it('%s (display): a read-only answer transport that never writes typed engine state', () => everyRow(entries.filter(([, m]) => m.disposition === 'display'), (name, m) => {
+  it.each(entries.filter(([, m]) => m.disposition === 'display'))(
+    '%s (display): a read-only answer transport that never writes typed engine state',
+    (name, m) => {
       const src = readSrc(m.seam);
       expect(src.length, `${name}: seam ${m.seam} present`).toBeGreaterThan(0);
       // The transport returns a prose answer field...
@@ -256,7 +259,7 @@ describe('AI-surface source scan — the wall proven per surface', () => {
       // ...and never mutates the typed settlement / worldState with the model output.
       expect(/state\.settlement\s*=/.test(src), `${name}: must not assign state.settlement`).toBe(false);
       expect(/\.worldState\s*=\s*/.test(src), `${name}: must not assign worldState`).toBe(false);
-    }),
+    },
   );
 
   it("a 'none' surface has no client invocation seam (nothing to breach)", () => {

@@ -13,7 +13,6 @@ import { worksStapleOf } from '../../src/data/institutionalCatalog.js';
 import { generateTradeIncomeStreams } from '../../src/generators/economy/tradeGoods.js';
 import { createPRNG } from '../../src/kernel/prng.js';
 import { setActiveRng } from '../../src/kernel/rngContext.js';
-import { everyRow } from '../helpers/everyRow.js';
 
 const MILL_ROWS = ['Access to external mill', 'Mill', 'Mills (2-5)'];
 const plan = new Map(censusPlan('r2').map((row) => [row.seed, row]));
@@ -31,24 +30,24 @@ describe('the mill row works the bread grain', () => {
 });
 
 describe('the mill row is required only where the need is not a substitute', () => {
-  it('%s lives on %s and keeps no mill row', () => everyRow([
+  it.each([
     ['r2r-thorp-8', 'game'],
     ['r2r-thorp-14', 'livestock'],
     ['r2r-hamlet-1', 'fish'],
     ['r2r-village-2', 'fish'],
-  ], (seed, source) => {
+  ])('%s lives on %s and keeps no mill row', (seed, source) => {
     const s = birth(seed);
     expect(s.economicState.foodSecurity.foodRecord.staple).toMatchObject({ need: 'substitute', substitute: source });
     expect(millRows(s)).toEqual([]);
-  }), 60_000);
-  it('%s farms its staple and keeps its %s', () => everyRow([
+  }, 60_000);
+  it.each([
     ['r2r-thorp-1', 'Access to external mill'],
     ['r2r-village-1', 'Mill'],
-  ], (seed, row) => {
+  ])('%s farms its staple and keeps its %s', (seed, row) => {
     const s = birth(seed);
     expect(s.economicState.foodSecurity.foodRecord.staple.need).toBe('farmed');
     expect(millRows(s)).toEqual([row]);
-  }), 60_000);
+  }, 60_000);
 });
 
 describe('the necessity guard reads the need', () => {

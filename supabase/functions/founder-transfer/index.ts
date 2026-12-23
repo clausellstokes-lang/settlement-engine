@@ -25,6 +25,7 @@ import Stripe from 'https://esm.sh/stripe@14.14.0?target=deno';
 import { getCorsHeaders } from '../_shared/cors.ts';
 import { botGuard } from '../_shared/requestMeta.ts';
 import { logError } from '../_shared/logError.ts';
+import { PURCHASES_CLOSED_CODE, purchasesOpen } from '../_shared/purchases.ts';
 import { isSessionSuperseded, deviceLabelFromRequest } from '../_shared/sessionGate.ts';
 
 const stripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY') ?? '', { apiVersion: '2023-10-16' });
@@ -263,6 +264,8 @@ export async function handleFounderTransfer(req: Request, deps: Deps = {}): Prom
         const caseId = typeof payload.case_id === 'string' ? payload.case_id : '';
         const code = typeof payload.code === 'string' ? payload.code : '';
         if (!caseId || !code) return json({ error: 'case_id and code are required' }, 400);
+        // This step opens a payment page: closed with every other purchase, before the code is used up.
+        if (!purchasesOpen()) return json({ error: PURCHASES_CLOSED_CODE, reason: 'Purchases open at launch.' }, 403);
         const { data: v, error: vErr } = await admin.rpc('verify_transfer_challenge', {
           p_case: caseId, p_party: 'incoming', p_purpose: 'nominee_verify', p_code: code,
         });

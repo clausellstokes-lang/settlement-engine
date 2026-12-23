@@ -43,7 +43,6 @@ import {
   treasuryShareWords,
 } from '../../src/domain/worldPulse/peaceTermsDrafting.js';
 import { TERM_CATALOG } from '../../src/domain/worldPulse/peaceTermsCatalog.js';
-import { everyRow } from '../helpers/everyRow.js';
 
 const UNIT = Array.from({ length: 201 }, (_, i) => i / 200);
 // The reinforcement flow axis is capped at MAX_FLOW_FRACTION (0.10), so it needs its own
@@ -61,25 +60,25 @@ const LADDERS = [
 ];
 
 describe('TE-HERALD-1 — every remaining ladder is total, closed and monotone', () => {
-  test('%s: every rung is produced across its own domain', () => everyRow(LADDERS, (_n, words, fn, grid) => {
+  test.each(LADDERS)('%s: every rung is produced across its own domain', (_n, words, fn, grid) => {
     expect([...new Set(grid.map(fn))].sort()).toEqual([...words].sort());
-  }));
+  });
 
-  test('%s: junk lands inside the vocabulary', () => everyRow(LADDERS, (_n, words, fn) => {
+  test.each(LADDERS)('%s: junk lands inside the vocabulary', (_n, words, fn) => {
     for (const junk of JUNK) expect(words).toContain(fn(/** @type {any} */ (junk)));
-  }));
+  });
 
-  test('%s: the ladder is monotone', () => everyRow(LADDERS, (_n, words, fn, grid) => {
+  test.each(LADDERS)('%s: the ladder is monotone', (_n, words, fn, grid) => {
     const rank = (v) => words.indexOf(fn(v));
     for (let i = 1; i < grid.length; i += 1) {
       expect(rank(grid[i])).toBeGreaterThanOrEqual(rank(grid[i - 1]));
     }
-  }));
+  });
 
-  test('%s: frozen, with no duplicate rung', () => everyRow(LADDERS, (_n, words) => {
+  test.each(LADDERS)('%s: frozen, with no duplicate rung', (_n, words) => {
     expect(Object.isFrozen(words)).toBe(true);
     expect(new Set(words).size).toBe(words.length);
-  }));
+  });
 });
 
 describe('TE-HERALD-1 — the attrition cuts are the ENGINE\'s, derived not transcribed', () => {
@@ -140,7 +139,7 @@ describe('TE-HERALD-1 — the treaty receipts carry world words and no engine sc
     expect(TYPES.length).toBeGreaterThan(5);
   });
 
-  test('magnitude %s: every term type stays scalar-free', () => everyRow([0, 0.1, 0.3, 0.49, 0.5, 0.9, 1], (magnitude) => {
+  test.each([0, 0.1, 0.3, 0.49, 0.5, 0.9, 1])('magnitude %s: every term type stays scalar-free', (magnitude) => {
     for (const type of TYPES) {
       for (const years of [1, 3, 12]) {
         const receipt = draftReceipt(type, { good: 'iron' }, years, magnitude);
@@ -150,7 +149,7 @@ describe('TE-HERALD-1 — the treaty receipts carry world words and no engine sc
         }
       }
     }
-  }));
+  });
 
   test('the YEARS survive as an honest concrete count, which the ruling keeps', () => {
     // §763.2 retires the abstract share and KEEPS the honest world count beside it. Both

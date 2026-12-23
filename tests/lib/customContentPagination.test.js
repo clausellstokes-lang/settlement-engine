@@ -11,7 +11,6 @@ import {
   test,
   vi,
 } from 'vitest';
-import { everyRow } from '../helpers/everyRow.js';
 
 function fixtureRows() {
   const activeDefinitions = Array.from({ length: 1_205 }, (_, index) => ({
@@ -207,11 +206,10 @@ function supabaseHarness(rowsByTable, options = {}) {
   };
 }
 
-const afterRow = () => {
+afterEach(() => {
   vi.resetModules();
   vi.clearAllMocks();
-};
-afterEach(afterRow);
+});
 
 describe('custom-content cloud pagination', () => {
   test('loads every active, archived, historical, environment, and pack-mapping row', async () => {
@@ -248,7 +246,9 @@ describe('custom-content cloud pagination', () => {
     }
   });
 
-  test('keeps the 185 revision ledger visible during a 188 rolling deploy (%s)', () => everyRow(['PGRST204', '42703'], async (missingReviewedLifecycleCode) => {
+  test.each(['PGRST204', '42703'])(
+    'keeps the 185 revision ledger visible during a 188 rolling deploy (%s)',
+    async (missingReviewedLifecycleCode) => {
       const activeDefinition = {
         id: 'rolling-active-definition',
         category: 'institutions',
@@ -333,6 +333,6 @@ describe('custom-content cloud pagination', () => {
         selection.table === 'custom_content_definitions'
         && !selection.columns.includes('reviewed_lifecycle_version')
       ))).toHaveLength(2);
-    }, afterRow),
+    },
   );
 });

@@ -60,7 +60,6 @@ import { fileURLToPath } from 'node:url';
 import * as fontkit from 'fontkit';
 import { parse } from '@babel/parser';
 import _traverse from '@babel/traverse';
-import { everyRow } from '../helpers/everyRow.js';
 
 // fontkit 2.x is ESM-with-named-exports (no default); grab create() through a
 // namespace import so this resolves under whichever build condition Vitest
@@ -147,7 +146,9 @@ describe('PDF source: every rendered glyph is embeddable (no substitution)', () 
     expect(files.some((f) => !f.includes(`${path.sep}sections${path.sep}`))).toBe(true);
   });
 
-  test('%s renders no non-embeddable codepoint', () => everyRow(files.map((f) => [path.relative(REPO_ROOT, f), f]), (_rel, file) => {
+  test.each(files.map((f) => [path.relative(REPO_ROOT, f), f]))(
+    '%s renders no non-embeddable codepoint',
+    (_rel, file) => {
       const code = fs.readFileSync(file, 'utf8');
       const strings = collectRenderedStrings(code);
       const offenders = [];
@@ -164,6 +165,6 @@ describe('PDF source: every rendered glyph is embeddable (no substitution)', () 
       // truncates to the low byte, so the customer prints a plausible WRONG
       // letter (→ prints "'", 影 prints "q", ⚠ prints nothing at all).
       expect(offenders, `Non-embeddable glyph(s) would print as the WRONG letter:\n  ${offenders.join('\n  ')}`).toEqual([]);
-    }),
+    },
   );
 });

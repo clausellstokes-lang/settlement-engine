@@ -9,7 +9,6 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { JSDOM } from 'jsdom';
 import { describe, expect, it, vi } from 'vitest';
-import { everyRow } from '../helpers/everyRow.js';
 
 const SOURCE = readFileSync(resolve(process.cwd(), 'public/map/sf-origin.js'), 'utf8');
 
@@ -51,14 +50,14 @@ describe('public/map/sf-origin.js', () => {
     }
   });
 
-  it('fails closed on a deployed host for %s', () => everyRow([
+  it.each([
     'https://map.settlementforge.com/map/index.html',
     'https://map.settlementforge.com/map/index.html?parentOrigin=',
     'https://map.settlementforge.com/map/index.html?parentOrigin=javascript%3Aalert(1)',
     'https://map.settlementforge.com/map/index.html?parentOrigin=http%3A%2F%2Fevil.example',
     'https://map.settlementforge.com/map/index.html?parentOrigin=https%3A%2F%2Fsettlementforge.com%2Fworld',
     'https://map.settlementforge.com/map/index.html?parentOrigin=https%3A%2F%2Fsettlementforge.com&parentOrigin=https%3A%2F%2Fwww.settlementforge.com',
-  ], (url) => {
+  ])('fails closed on a deployed host for %s', (url) => {
     const rig = boot(url);
     try {
       expect(rig.contract.parentOrigin).toBeNull();
@@ -67,7 +66,7 @@ describe('public/map/sf-origin.js', () => {
     } finally {
       rig.dom.window.close();
     }
-  }));
+  });
 
   it('retains the no-query same-origin fallback on loopback only', () => {
     const rig = boot('http://localhost:4173/map/index.html');

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-23T03:44:10.913Z",
+  "generatedAt": "2026-12-23T14:03:52.380Z",
   "entry": "src/domain/aiGrounding.js",
-  "sourceHash": "a302db34e8613041",
+  "sourceHash": "30d0706d558331c9",
   "inputs": [
-    "node_modules/seedrandom/seedrandom.js",
+    "../q3/node_modules/seedrandom/seedrandom.js",
     "src/data/bandLadders.js",
     "src/data/basePowerNames.js",
     "src/data/blocNames.js",
@@ -111,6 +111,7 @@
     "src/domain/factionProfile.js",
     "src/domain/factions/clergyLines.js",
     "src/domain/factions/powerBands.js",
+    "src/domain/factions/rulerPlace.js",
     "src/domain/facts/appointedPost.js",
     "src/domain/facts/causeHouses.js",
     "src/domain/facts/chainCarrier.js",

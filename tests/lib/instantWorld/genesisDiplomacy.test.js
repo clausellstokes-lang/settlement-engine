@@ -35,7 +35,6 @@ await loadGenerationLawPayloads();
 
 import { deriveGraphWithDiscoveredCandidates } from '../../../src/domain/region/discoverDependencyCandidates.js';
 import { ensureRegionalGraph } from '../../../src/domain/region/index.js';
-import { everyRow } from '../../helpers/everyRow.js';
 
 /** A minimal composed-shape member save, as the composer builds them. */
 function member(slot, id, name, tier) {
@@ -51,11 +50,11 @@ function threeMembers() {
 }
 
 describe('POLIS-2 — the dormant path writes nothing', () => {
-  test('a plan with %s relations touches no member', () => everyRow([
+  test.each([
     ['absent', undefined],
     ['null', null],
     ['empty', []],
-  ], (_label, relations) => {
+  ])('a plan with %s relations touches no member', (_label, relations) => {
     const settlements = threeMembers();
     const before = JSON.stringify(settlements);
     const receipt = materializeGenesisRelations({ settlements, relations });
@@ -65,7 +64,7 @@ describe('POLIS-2 — the dormant path writes nothing', () => {
     for (const s of settlements) {
       expect(Object.prototype.hasOwnProperty.call(s.settlement, 'neighbourNetwork')).toBe(false);
     }
-  }));
+  });
 
   // ⚠ THIS PIN CHANGED SHAPE WHEN POLIS-1 LANDED, AND THE CHANGE IS THE POINT.
   // It used to read "while the plan car is unlanded" — a TEMPORARY truth, and one that

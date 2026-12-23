@@ -13,7 +13,6 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { birth as birthToday, ensureLaws } from '../../scripts/audit/soak-review/corpus.mjs';
 import { hasMarketInstitution } from '../../src/generators/economy/viability.js';
 import { bornNameOf } from '../../src/data/basePowerNames.js';
-import { everyRow } from '../helpers/everyRow.js';
 
 /** BORN UNDER LAW 2 (the dial at 3, 2026-12-22): the towns named here were read under the law before the grid of governments. @param {number} i */
 const birth = (i) => birthToday(i, { _seatLawVersion: 2 });
@@ -31,22 +30,22 @@ beforeAll(async () => {
 });
 
 describe('a thorp or hamlet with no market seats no Thieves\' Guild', () => {
-  it('soak1k-%i (%s)', () => everyRow([[13, 'hamlet'], [523, 'hamlet'], [840, 'thorp'], [889, 'hamlet']], (i, tier) => {
+  it.each([[13, 'hamlet'], [523, 'hamlet'], [840, 'thorp'], [889, 'hamlet']])('soak1k-%i (%s)', (i, tier) => {
     const s = S[i];
     expect(s.tier).toBe(tier);
     expect(hasMarketInstitution(s.institutions)).toBe(false);
     expect(s.config.priorityCriminal).toBeGreaterThan(58);
     expect(guildPowers(s)).toEqual([]);
-  }));
+  });
 });
 
 describe('a village with no market seats no Craft Guilds', () => {
-  it('soak1k-%i', () => everyRow([20, 110], (i) => {
+  it.each([20, 110])('soak1k-%i', (i) => {
     const s = S[i];
     expect(s.tier).toBe('village');
     expect(hasMarketInstitution(s.institutions)).toBe(false);
     expect(guildPowers(s)).toEqual([]);
-  }));
+  });
 });
 
 describe('a small place with a market keeps its guild powers', () => {

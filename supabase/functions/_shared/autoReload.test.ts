@@ -8,6 +8,7 @@ import { assertEquals } from 'https://deno.land/std@0.224.0/assert/mod.ts';
 import { installScopedTestEnv } from './scopedTestEnv.ts';
 
 const scopedEnv = installScopedTestEnv({
+  PURCHASES_OPEN: 'true',
   STRIPE_PRICE_CREDITS_25: 'price_credits_25',
 });
 
@@ -326,4 +327,19 @@ scopedEnv.test('no nudge when above threshold or already nudged this bucket (sta
   await maybeAutoReload(a2.admin, U, { stripe: makeStripe(), notify: (k) => { n2.push(k); } });
   assertEquals(a2.rpcCalls.some((c) => c.fn === 'mark_low_balance_notified'), true);
   assertEquals(n2, []); // stamp false → no send
+});
+
+scopedEnv.test('while purchases are closed nothing is claimed and no card is charged', async () => {
+  __resetPriceCacheForTest();
+  const a = makeAdmin(okClaim);
+  const s = makeStripe({ defaultPm: 'pm_card' });
+  Deno.env.delete('PURCHASES_OPEN');
+  try {
+    await maybeAutoReload(a.admin, U, { stripe: s });
+    assertEquals([a.rpcCalls.length, s._created.length], [0, 0]);
+  } finally {
+    Deno.env.set('PURCHASES_OPEN', 'true');
+  }
+  await maybeAutoReload(a.admin, U, { stripe: s });
+  assertEquals(s._created.length, 1);
 });

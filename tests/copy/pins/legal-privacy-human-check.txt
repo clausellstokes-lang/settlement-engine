@@ -1,0 +1,91 @@
+Legal
+Privacy policy
+What SettlementForge keeps about you and why, what it leaves out, and how you change or end it.
+Last updated 24 December 2026. Version 3, a draft not yet reviewed by a lawyer.
+Your account and your work
+We collect little, on purpose, and we tell you what. If you create an account, we keep:
+Your email address and your account settings.
+The names and picture you enter, or that your sign-in provider passes on.
+A public name, which other people see.
+An account ID.
+Your recovery answers, as one-way codes, so that you can get back in.
+Your public name is seen by everyone: on what you share, on your comments, and on a page of your own in the Gallery. Every account has that page, even with nothing shared. A picture you upload stands beside your name on the settlements you share in the Gallery. You can change both under “Profile” in your account.
+The first hundred accounts are also shown to every visitor, by public name and picture, on the page called “The First Hundred”.
+What you save to your account is stored so that you can open it again. What you share leaves out a settlement’s seed, the code it was forged from, and its private settings.
+How you use the site
+We record which features are used and where people get stuck. Each such record is a usage event; together they keep the site working and let us find and fix problems.
+Each event is tied to a random code kept in your browser. When you are signed in, it may also be tied to an ID that is linked to your account without naming you.
+An event carries an ID for the visit and a country code. It also says whether you are signed in and on which plan, whether you use a phone, a tablet or a computer, and which browser. When you forge, change, save, narrate or export a settlement, the event also carries a summary of it, or a part of one: its size, age, culture, terrain, trade route, magic, regional threat, crises and prosperity, how its main measures stand, what its priorities lean towards, and counts, such as the number of its people. The summary names no place and no person, and holds nothing you wrote.
+When you forge, an event also says which settings you chose yourself and which you left to the forge. When you change a settlement, it says which of our suggested lines you were shown, which you tried and which you kept, and which names from our own lists, such as an institution or a trade good, you added or removed. Each is sent as a short code. If you used words of your own, the event says only that you did.
+Usage events are deleted after 90 days. The totals made from them are kept: they count actions and point to nobody.
+Your IP address is used to limit abuse. It is kept for that for about a month at most, and is not stored with the events.
+Separately, we count the views of each shared settlement, one a day for each visitor. To tell a second look from a new visitor, we keep a note for that day: your account or, without one, a one-way code made from your IP address. It is deleted the next day.
+What you can turn on and off
+Three switches on your Account page, under “Data and privacy”, control these events and our research. You can change them whenever you like, once you are signed in. Without an account, your browser’s Do Not Track signal turns the events off.
+“Product analytics” is on until you turn it off. It records the usage events above.
+“Forge research” is off until you turn it on. It records the structure of settlements you forge, each with its seed, to help us improve the simulator. These records are kept under the same ID as the events, and never hold your own names, prose or secrets.
+“Market research” is off until you turn it on. Combined, anonymous statistics on which kinds of settlement people make, and which settings they choose, may then be shared with the worldbuilding market or licensed to it. They never hold your names, prose, seeds or campaign content, or anything tied to you.
+If your browser sends a Do Not Track signal, we honour it in full: no usage events and no research, whatever the switches say.
+Your choices are remembered. When you are signed in, your account keeps them too, so that an opt-out follows you to your other devices.
+Your account also keeps each change you make to these switches, as your consent history: which switch, its old and new setting, and the time. It is a lasting record, kept with your account, so that what you chose can be shown and checked without relying on analytics.
+Crash reports are separate, and neither the switches nor Do Not Track stops them. When the site fails, it sends the error, the page’s address, your browser’s name and the settlement’s seed. While “Product analytics” is on, it also sends the ID of your visit. A one-way code made from your IP address is kept with the report for 30 days.
+What usage and research leave out, and what we do not sell
+Usage events and research never include your private campaign text, your NPCs’ secrets, your personal notes or your private messages. We do not sell your personal data.
+What goes to an AI
+When you use an AI feature, such as narration, the content it works on goes to the AI provider that writes the result: Anthropic or OpenAI. If the first of them does not answer, the other is asked, so both may receive it.
+What you write under “Campaign context”, in a settlement’s “Notes”, goes with every narration of it.
+Who else handles your data
+Other companies do some of the work:
+Our hosting and database providers run the site and store your account.
+Stripe processes purchases and subscriptions.
+Cloudflare checks that a person, not a program, is signing up, signing in, asking for a sign-in or reset link, or confirming a password. When such a form opens, your browser contacts Cloudflare, which receives your IP address and technical details about your browser.
+Our email provider sends our email.
+Messages and email
+“Messages”, in your account, holds what SettlementForge writes to you, your private messages, the replies to your comments and the comments that name you. From us come service messages, such as notices about security, policy, your account or moderation, and every announcement. A few emails do not appear there, such as the welcome and the one that tells you Support has answered.
+Announcements are emailed only after you have turned on “Product updates” yourself, and every such email has a link to unsubscribe. Service messages may be emailed to you whether that setting is on or off.
+We put no tracking pixels in the notices and announcements we email you, and we do not measure whether you open them. Emails about signing in (confirming your address, a sign-in link, a password reset) may record whether they were opened.
+We keep each message we send you, even after you delete it there, and whether you opened, archived or deleted it. It counts as read when you open it there, mark it read or delete it. We may also note when a message reaches your account or our email provider: that note is its receipt.
+A notice to you alone is kept with your account; one to everyone is kept once, as a shared record. All of these are service records, not product analytics, and what a message says never enters analytics.
+Our messages go one way. If you reply to one, your reply opens a ticket with Support, linked to the message.
+Private messages
+With an account you can write to other people here, and they can write to you, under “Messages” in your account. “Who can write to you”, on the same page, is set to “Anyone” until you change it.
+While it is set to “Anyone”, people can find you by your public name or your account ID, and your page in the Gallery shows “Write a message”. Someone who finds you by your public name can send you one message, and no other until you answer. While it is set to “People with my account ID”, only someone who has that ID can find you. Whoever finds you sees your public name. While it is set to “No one”, nobody can find you or write to you there, and you cannot write to anyone. SettlementForge can still write to you.
+We keep each private message, who wrote it, who received it, and when. We also note which ones you have read, and do not tell the other person. If you delete a conversation, your copy goes and the other person keeps theirs. Once you have both deleted it, its words are removed, and only who wrote to whom, and when, is kept.
+Whoever receives a message can forward it, with the public name of the person who wrote it. That copy stays when the first one is deleted.
+Staff read a private message in two cases only. The first is when someone reports it: staff can then read it, with any message forwarded in it, and the report keeps a copy until your account or the writer’s is deleted.
+The second is when someone sends the same message three times to one person, or to five people who have not answered, within a day. An automatic check then opens a ticket with Support in the sender’s name, with a copy of the message in it and of any message forwarded in it, and the sender cannot send private messages until the ticket is resolved. The copy is deleted when the ticket ends, or when the account of the person who wrote the words is deleted.
+None of your private messages goes to an AI. They are stored on our server and are not end-to-end encrypted. Another automatic check refuses a message with certain abusive words before it is sent.
+You can block a person. Neither of you can then write to the other, and they are not told that you blocked them.
+Payments
+Your card details go to Stripe, not to us. We keep a record of what you bought, what it entitles you to, and the IDs that link your account to Stripe’s records, so that we can honour it.
+Cookies and your browser
+Our analytics use no cookies. The site keeps these in your browser’s local storage:
+Your sign-in, so that you stay signed in.
+Your settings, such as your choices on usage and research, and the notices you have already seen.
+Work you have not saved to an account, for up to 24 hours.
+Changes to your saved work that have not reached our server yet, until they do, even after you sign out.
+Your campaigns, which stay there after you sign out, until you clear this site’s data in your browser.
+A dossier you are buying without an account: for up to 24 hours before you pay, and once paid until you move on from the page you return to. The proof of purchase stays for 14 days.
+The random code, and the usage events waiting to be sent.
+Exporting and deleting your data
+You can export your saved work on your Account page, under “Data and privacy”. The export also holds our messages to you with their receipts, your private messages, the people you have blocked and your consent history.
+At any time you can delete a settlement in your Library, or take a shared one down with “Stop sharing” on its own page. A shared map or campaign comes down on your Account page. What you delete or take down closes at once.
+The preview that other sites and apps show under its link, with its name, your public name, its picture and a few words about it, may stay for up to two days more, and longer where an app keeps a copy of its own. A copy you let others import stays theirs. The file of a picture you uploaded for a map stays in our storage until you ask Support to remove it.
+Deleting your account
+Your saved settlements, maps and campaigns are not deleted with your account, and what you have shared stays shared under your public name. Delete them, and stop the sharing, first. If you do not want your public name and picture to stay as they are, change them too, under “Profile”.
+Then ask for the deletion on your Account page, under “Data and privacy”, or write to Support. Private messages stop, both ways, as soon as you ask on your Account page or Support has recorded your request.
+After 7 days, billing stops, and your sign-in, email address and display name are removed. The notices sent to you alone, your message receipts, your consent history and the usage events tied to your account go too. The totals made from those events stay. The profile is locked, and can never be signed in to or changed again.
+Every private conversation you had is deleted as well, for the other person too, and so is each copy of your messages that someone forwarded.
+Some things stay, among them:
+On the locked profile, the other names and the picture you entered or your sign-in provider passed on, and your account ID.
+Your comments, under your public name, your likes and reactions, and your reports of what others shared or commented.
+Your tickets to Support, with the email address they came from.
+The record of your purchases and credits, and the codes made from your recovery answers.
+The notices sent to everyone, as shared records with no receipt tied to you.
+Some records needed to meet legal or tax obligations, such as payment receipts, which may be kept for the period the law requires.
+If a paid plan ends
+Every settlement you have saved is then frozen, and you can reactivate up to 3 of them. The rest are kept for 3 months: export them in that time, or subscribe again to keep them. After that they are permanently deleted, except a settlement whose PDF you bought, which is kept. Your campaigns are frozen as well, and are deleted after the same 3 months unless you subscribe again.
+What may change
+We may update this policy as the site changes. A change of substance raises the version number at the top of this page.
+Questions
+If you have a question about your privacy, or want your account deleted, email Support.

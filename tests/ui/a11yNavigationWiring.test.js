@@ -2,7 +2,6 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { describe, test, expect } from 'vitest';
-import { everyRow } from '../helpers/everyRow.js';
 
 /**
  * Structural guard for the a11y navigation fix (audit R7). The behavior is proven
@@ -58,12 +57,12 @@ describe('previously-bare aria-modal modals now back the promise with the shared
     'src/components/settlement/SuccessorPrompt.jsx',
   ];
 
-  test('%s imports the trap, attaches its ref, and declares aria-modal', () => everyRow(MODALS, (f) => {
+  test.each(MODALS)('%s imports the trap, attaches its ref, and declares aria-modal', (f) => {
     const src = read(f);
     expect(src, `${f} must use useDialogFocusTrap`).toMatch(/useDialogFocusTrap\(/);
     expect(src, `${f} must attach the trap ref`).toMatch(/ref=\{dialogRef\}/);
     expect(src, `${f} must declare aria-modal (the promise the trap backs)`).toMatch(/aria-modal="true"/);
-  }));
+  });
 
   test('src/components/settlement/ExportSheet.jsx is no modal now (K2, in place): no trap, no aria-modal, no dialog role', () => {
     const src = read('src/components/settlement/ExportSheet.jsx');

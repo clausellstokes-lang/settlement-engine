@@ -19,8 +19,7 @@ vi.mock('../../src/components/account/useAccountSurveyorGate.js', () => ({
   useAccountSurveyorGate: () => entitledRef.current,
 }));
 
-const afterRow = () => { cleanup(); vi.clearAllMocks(); entitledRef.current = true; };
-afterEach(afterRow);
+afterEach(() => { cleanup(); vi.clearAllMocks(); entitledRef.current = true; });
 
 const api = vi.hoisted(() => ({
   status: [],
@@ -49,7 +48,6 @@ vi.mock('../../src/lib/surveyorByok.js', async (importOriginal) => {
 });
 
 import AccountAiKeysSection from '../../src/components/account/AccountAiKeysSection.jsx';
-import { everyRow } from '../helpers/everyRow.js';
 
 describe('AccountAiKeysSection — BYOK management surface (#29)', () => {
   it('renders NOTHING for a non-entitled account (Surveyor gate, discriminator)', () => {
@@ -149,11 +147,11 @@ describe('AccountAiKeysSection — BYOK management surface (#29)', () => {
     log.mockRestore();
   });
 
-  it('%s: a failure names what failed, whatever the program said', () => everyRow([
+  it.each([
     ['remove', 'Remove', 'clearByokKey', 'Your key was not removed. Try again.'],
     ['verify', 'Verify', 'verifyByokKey', 'Your key was not verified. Try again.'],
     ['caps', 'Save caps', 'setSurveyorSettings', 'Your caps were not saved. Try again.'],
-  ], async (_what, name, call, line) => {
+  ])('%s: a failure names what failed, whatever the program said', async (_what, name, call, line) => {
     const log = vi.spyOn(console, 'error').mockImplementation(() => {});
     api.status = [{ provider: 'anthropic', has_key: true, health: 'unverified', last_verified_at: null, last_checked_at: null, last_error_class: null }];
     api[call] = vi.fn(async () => { throw new Error('JWT expired'); });
@@ -164,7 +162,7 @@ describe('AccountAiKeysSection — BYOK management surface (#29)', () => {
     fireEvent.click(screen.getByRole('button', { name }));
     expect((await screen.findByRole('alert')).textContent).toBe(line);
     log.mockRestore();
-  }, afterRow));
+  });
 
   // ── THE COMPETENCY PROBE (wave L-3b) ──────────────────────────────────────
   // What this surface owes the reader: the measured tier as a PLAIN SENTENCE, the

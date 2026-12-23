@@ -10,7 +10,6 @@
  * of the six, or a record that names no culture, prints a door cell there.
  */
 import { describe, expect, test, vi } from 'vitest';
-import { everyRow } from '../../helpers/everyRow.js';
 
 const FIVE = ['arabic', 'east_asian', 'mesoamerican', 'south_asian', 'steppe'];
 vi.mock('../../../src/data/houseNamesByCulture.js', () => {
@@ -40,21 +39,21 @@ const town = (culture) => ({
 });
 
 describe('unit 2, src/domain/crisis: a house a crisis hook names, through the door', () => {
-  test('houseInProse, handed a town of culture %s, reads the door (%s)', () => everyRow(CASES, (culture, door) => {
+  test.each(CASES)('houseInProse, handed a town of culture %s, reads the door (%s)', (culture, door) => {
     expect(houseInProse('Town granary', town(culture))).toBe(door ? 'ZZ Town granary' : 'town granary');
-  }));
+  });
 
-  test('the lever hook\'s house, in a town of culture %s, reads the door (%s)', () => everyRow(CASES, (culture, door) => {
+  test.each(CASES)('the lever hook\'s house, in a town of culture %s, reads the door (%s)', (culture, door) => {
     const entry = { type: 'famine', cast: cast([], [{ institution: 'Town granary', holderId: 'n1', holderName: 'Mara Vell' }],
       [{ factionId: 'Town Council', stake: 'loses', reason: STAKE_REASONS.loses }]) };
     const [hook] = crisisHooksOf(town(culture), entry);
     expect(hook.text).toContain(door ? 'turns on the ZZ Town granary, run by Mara Vell' : 'turns on the town granary, run by Mara Vell');
-  }));
+  });
 
-  test('the cast hook\'s house, in a town of culture %s, reads the door (%s)', () => everyRow(CASES, (culture, door) => {
+  test.each(CASES)('the cast hook\'s house, in a town of culture %s, reads the door (%s)', (culture, door) => {
     const entry = { type: 'under_siege', cast: cast([{ role: 'defender', kind: 'institution', id: 'Watch house', name: 'Watch house', reason: CAST_REASONS.defenderInstitution, temporary: false }]) };
     const [hook] = crisisHooksOf(town(culture), entry);
     expect(hook.text).toContain(door ? 'the ZZ Watch house' : 'the watch house');
     expect(hook.text.includes('ZZ ')).toBe(door);
-  }));
+  });
 });

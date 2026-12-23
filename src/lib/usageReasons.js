@@ -74,7 +74,7 @@ export const dossierCode = (tab) => (DOSSIER_PAGES.includes(`dossier_${asCode(ta
 
 /** Why nothing was forged, by the reasons of lib/refusalReasons.js. */
 const FORGE_REASONS = Object.freeze(['daily_cap', 'tier', 'tier_too_small', 'resolved_tier', 'generation_failed', 'stale_build', 'engine_version_retired',
-  'engine_rate_limited', 'engine_unavailable', 'engine_unsupported', 'pre_gen_locked', 'auth_required', 'account_inactive_forge', 'session_moved', 'other']);
+  'engine_rate_limited', 'engine_signed_out_busy', 'engine_unavailable', 'engine_unsupported', 'pre_gen_locked', 'auth_required', 'account_inactive_forge', 'session_moved', 'other']);
 /** @param {string|null|undefined} reason */
 export const forgeReason = (reason) => oneOf(FORGE_REASONS, asCode(reason));
 

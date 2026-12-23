@@ -11,20 +11,16 @@ vi.mock('../../src/lib/supabase.js', () => {
 });
 
 import { holdsAnyDossierEntitlement } from '../../src/lib/dossierEntitlements.js';
-import { everyRow } from '../helpers/everyRow.js';
 
-const beforeRow = () => { vi.spyOn(console, 'error').mockImplementation(() => {}); };
-beforeEach(beforeRow);
-const afterRow = () => { vi.restoreAllMocks(); };
-afterEach(afterRow);
-const betweenRows = async () => { await afterRow(); await beforeRow(); };
+beforeEach(() => { vi.spyOn(console, 'error').mockImplementation(() => {}); });
+afterEach(() => { vi.restoreAllMocks(); });
 
-test('every row: %s', () => everyRow([
+test.each([
   ['a right', async () => ({ data: [{ save_id: 's1' }], error: null }), true],
   ['no right', async () => ({ data: [], error: null }), false],
   ['a refused reading', async () => ({ data: null, error: { message: 'down' } }), null],
   ['a reading that was thrown', async () => { throw new Error('offline'); }, null],
-], async (_what, answer, said) => {
+])('%s', async (_what, answer, said) => {
   h.answer.mockImplementation(answer);
   expect(await holdsAnyDossierEntitlement()).toBe(said);
-}, betweenRows));
+});

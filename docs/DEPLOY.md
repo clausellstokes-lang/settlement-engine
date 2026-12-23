@@ -89,6 +89,7 @@ VITE_SUPABASE_URL=...
 VITE_SUPABASE_ANON_KEY=...
 VITE_STRIPE_PUBLISHABLE_KEY=...     # for Stripe.js
 VITE_GENERATE_NARRATIVE_URL=...      # the edge function URL
+VITE_PURCHASES_OPEN=true             # opens purchases on the page; set it and the functions' secret PURCHASES_OPEN on the same day
 ```
 
 **The engine service's client switch (docs/DESIGN_ENGINE_SERVICE.md, ENGINE-2):**
@@ -116,8 +117,11 @@ The owner's steps (docs/DESIGN_ENGINE_SERVICE.md "What the owner does"), once:
 3. **Vercel:** nothing to set. Since the opening day `vercel.json`'s build command carries the switch, on unless the
    project's own setting `VITE_ENGINE_REMOTE` says otherwise.
 4. **The dials:** the rate limits in `supabase/functions/engine-generate/index.ts ::
-   ENGINE_GENERATE_RATE_LIMITS` (6 a minute, 200 a day per account or IP; staff unlimited),
-   and the veto on any rule in the design.
+   ENGINE_GENERATE_RATE_LIMITS` (20 a minute per account or IP; 200 a day per account, 40 a day
+   per IP without one; staff unlimited), and the veto on any rule in the design. Forging without an account has one count for everybody
+   together besides, in `system_config` under `engine_signed_out_rate_limit`
+   (`{"capacity": 1200, "refill_per_sec": 20}`): a change holds within a minute without a deploy,
+   and a capacity of 0 closes forging without an account. An account is never counted there.
 
 The order, every time it is turned on:
 
@@ -575,6 +579,9 @@ run without. <!-- @enforced-by tests/docs/deployRunbookFreshness.test.js -->
 
 ```
 STRIPE_SECRET_KEY            # webhook, checkout, portal, and dossier verification
+PURCHASES_OPEN               # exactly `true` lets a purchase start; anything else keeps every
+                             #   checkout closed on the server, whatever the page says. Set it
+                             #   on the day purchases open, with the page's VITE_PURCHASES_OPEN.
 STRIPE_WEBHOOK_SECRET        # stripe-webhook signature verification
 STRIPE_PRICE_PREMIUM         # per the PRICE_MAP in create-checkout
 STRIPE_PRICE_SINGLE_DOSSIER
@@ -661,22 +668,22 @@ EXPORT_SHARED_SECRET         # ⛔ analytics-export's x-export-secret. Unset => 
                              #   private research export cannot authenticate its caller.
 ```
 
-**Human verification (Cloudflare Turnstile) — ships INERT, and this release does
-not arm it.** Listed here because the code reads it, not because the cutover
-sets it. Setting it is a security-posture change on a paid surface and is the
-owner's call, not the operator's.
+**Human verification (Cloudflare Turnstile) — this secret stays UNSET.** Listed here
+because the code reads it, not because the cutover sets it. The check on the sign-in roads
+does not use it: that one is switched by `VITE_TURNSTILE_SITE_KEY` in the site's build and
+by the protection at the sign-in service (docs/PERIMETER_RUNBOOK.md, "Turnstile human
+verification"). Setting the secret below is a security-posture change on a paid surface and
+is the owner's call, not the operator's.
 
 ```
-TURNSTILE_SECRET_KEY         # ⚠ INERT UNTIL SET, and leaving it unset is the shipped
-                             #   posture: verifyTurnstile returns { ok:true, enforced:false }
-                             #   and every legitimate flow is byte-identical. It gates two
+TURNSTILE_SECRET_KEY         # ⚠ LEAVE UNSET: the payment pages send no token yet. Unset,
+                             #   verifyTurnstile returns { ok:true, enforced:false } and
+                             #   every legitimate flow is byte-identical. It gates two
                              #   doors — the checkout-session door (create-checkout) and the
                              #   single-dossier verification door (verify-single-dossier).
-                             #   SETTING IT ENFORCES human verification on both and FAILS
-                             #   CLOSED on a missing or unverified token, so the client widget
-                             #   and its script-src/frame-src CSP allowance must ship FIRST or
-                             #   every checkout is rejected for a missing token.
-                             #   Key-pair setup: docs/PERIMETER_RUNBOOK.md, step 5.
+                             #   SETTING IT ENFORCES human verification: the first FAILS
+                             #   CLOSED on a missing or unverified token, so the payment
+                             #   pages must send one FIRST.
 ```
 
 **Cron and durable-worker shared secrets.** Each is a high-entropy value shared

@@ -46,7 +46,6 @@ import { interpretStaticPrefix } from '../../supabase/functions/interpret-sessio
 import { autonomyStaticPrefix } from '../../supabase/functions/surveyor-autonomy/autonomyCore.ts';
 import { buildConstructVocabulary } from '../../src/domain/construct/configVocabulary.js';
 import { buildOpVocabulary } from '../../src/domain/intent/opVocabulary.js';
-import { everyRow } from '../helpers/everyRow.js';
 
 const FN_DIR = resolve(process.cwd(), 'supabase', 'functions');
 const shellSrc = (name) => readFileSync(join(FN_DIR, name, 'index.ts'), 'utf8');
@@ -101,7 +100,7 @@ describe('the forced output tool (wave L-WIRE)', () => {
     expect(() => buildOutputTool('not-a-surface', 'x')).toThrow(/unknown schema surface/);
   });
 
-  it('%s sends the tool AND forces it', () => everyRow(Object.entries(SHELLS), (shell, surface) => {
+  it.each(Object.entries(SHELLS))('%s sends the tool AND forces it', (shell, surface) => {
     const src = shellSrc(shell);
     expect(src, `${shell} must build its tool from the bundle`).toContain("from '../_shared/aiOutputTool.ts'");
     expect(src).toMatch(new RegExp(`buildOutputTool\\(\\s*'${surface}'`));
@@ -109,7 +108,7 @@ describe('the forced output tool (wave L-WIRE)', () => {
     expect(src, `${shell} must FORCE the tool`).toMatch(/tool_choice: \w+_TOOL_CHOICE/);
     // built once, at module scope: a per-request rebuild is a cache miss per request
     expect(src).toMatch(/^const \w+_TOOL = buildOutputTool\($/m);
-  }));
+  });
 
   it('the shell detector would catch a surface that dropped the tool (self-check)', () => {
     expect(/tools: \[\w+_TOOL\]/.test('body: JSON.stringify({ model, max_tokens: N, messages })')).toBe(false);
@@ -132,9 +131,9 @@ describe('the free-text fallback survives (a model without tool support degrades
     ['content that is not an array', { content: 'nope' }],
   ];
 
-  it('%s reads byte-identically to the pre-L-WIRE expression', () => everyRow(NO_TOOL_CASES, (_label, data) => {
+  it.each(NO_TOOL_CASES)('%s reads byte-identically to the pre-L-WIRE expression', (_label, data) => {
     expect(answerTextFromResponse(data).trim()).toBe(preLWire(data));
-  }));
+  });
 
   it('a tool_use block IS read, and its input becomes the answer text', () => {
     const data = { content: [{ type: 'tool_use', name: 'submit_interpret', input: { ops: [], musings: [] } }] };
@@ -169,12 +168,12 @@ describe('the free-text fallback survives (a model without tool support degrades
     }
   });
 
-  it('%s reads its answer through the shared reader', () => everyRow(Object.keys(SHELLS), (shell) => {
+  it.each(Object.keys(SHELLS))('%s reads its answer through the shared reader', (shell) => {
     const src = shellSrc(shell);
     expect(src).toMatch(/answerTextFromResponse\(data\)\.trim\(\)/);
     // the bare pre-L-WIRE expression must not linger beside it (two readers, one used)
     expect(src).not.toMatch(/answerText: \(data\?\.content\?\.\[0\]\?\.text \|\| ''\)\.trim\(\)/);
-  }));
+  });
 });
 
 // ── 3. the thinking dial, INERT ──────────────────────────────────────────────
@@ -223,13 +222,13 @@ describe('the thinking dial ships INERT (measured, not asserted)', () => {
     expect(JSON.parse(bodyWith(4000)).thinking).toEqual({ type: 'enabled', budget_tokens: 4000 });
   });
 
-  it('%s spreads the clause rather than sending a key', () => everyRow(Object.keys(SHELLS), (shell) => {
+  it.each(Object.keys(SHELLS))('%s spreads the clause rather than sending a key', (shell) => {
     const src = shellSrc(shell);
     expect(src).toMatch(/\.\.\.thinkingClause\(thinkingBudget\)/);
     expect(src).toMatch(/const thinkingBudget = thinkingBudgetForTierClass\(resolvedModel\.tierClass\)/);
     // never a per-surface literal: one dial, owner-switched, for the whole ladder
     expect(src).not.toMatch(/budget_tokens:\s*[1-9]/);
-  }));
+  });
 });
 
 // ── 4. the coaching block and the quantization law ───────────────────────────
@@ -437,7 +436,7 @@ describe('the coaching block obeys the quantization law (§4c.3)', () => {
     })).toBe('');
   });
 
-  it('%s renders coaching from the key it just resolved', () => everyRow(Object.keys(SHELLS), (shell) => {
+  it.each(Object.keys(SHELLS))('%s renders coaching from the key it just resolved', (shell) => {
     // Zero extra round-trips: the profile rides the SAME RPC that decrypted the key, so
     // the shell must read it off providerKey rather than fetching it again.
     const src = shellSrc(shell);
@@ -453,7 +452,7 @@ describe('the coaching block obeys the quantization law (§4c.3)', () => {
     expect(src, 'a shell must not bypass the model/surface gate').not.toMatch(/renderCoachingBlock\(/);
     // exactly one BYOK resolution, as before: no second lookup was added
     expect((src.match(/await resolveProviderKey\(/g) || []).length).toBe(1);
-  }));
+  });
 });
 
 // ── 5. the atlas, and the cache floor after everything ───────────────────────

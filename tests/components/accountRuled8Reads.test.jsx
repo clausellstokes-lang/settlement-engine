@@ -34,7 +34,6 @@ vi.mock('../../src/lib/autoReloadClient.js', () => ({
 
 import AccountSubscriptionSection from '../../src/components/account/AccountSubscriptionSection.jsx';
 import AccountAutoReloadPanel from '../../src/components/account/AccountAutoReloadPanel.jsx';
-import { everyRow } from '../helpers/everyRow.js';
 
 afterEach(cleanup);
 
@@ -75,14 +74,14 @@ describe('a Founder in Subscription', () => {
     expect(screen.queryByRole('button', MANAGE)).toBeNull(); // anchored: the plan's row above
   });
 
-  test('%s keeps the press', () => everyRow([
+  test.each([
     ['one that still runs', { data: { stripe_subscription_id: 'sub_x' }, error: null }],
     ['a reading that failed: the road to cancelling is never closed', { data: null, error: { message: 'down' } }],
-  ], async (_what, answer) => {
+  ])('%s keeps the press', async (_what, answer) => {
     profileRead.mockResolvedValue(answer);
     founder();
     expect(await screen.findByRole('button', MANAGE)).toBeTruthy();
-  }, cleanup));
+  });
 });
 
 // PAGES 1 (A1): whatever the account's plan is.

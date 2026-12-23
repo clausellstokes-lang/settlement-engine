@@ -26,7 +26,6 @@ await loadGenerationLawPayloads();
 import { REALM_SIZES, MAP_KINDS, TONES, deriveWorldPlan } from '../../../src/domain/instantWorld/worldPlan.js';
 import { isCanonSave } from '../../../src/domain/campaign/canon.js';
 import { validateDossier } from '../../../src/domain/validation/consistency.js';
-import { everyRow } from '../../helpers/everyRow.js';
 
 // Deterministic id + clock injectors for byte-identity checks.
 function fixedFactories() {
@@ -146,7 +145,7 @@ describe('composeInstantWorld — reviewed content runtime', () => {
 });
 
 describe('composeInstantWorld — appropriate-N mapping (tier-mixed)', () => {
-  test('%s realm → %i settlements', () => everyRow([['small', 5], ['medium', 9], ['large', 14]], (realmSize, n) => {
+  test.each([['small', 5], ['medium', 9], ['large', 14]])('%s realm → %i settlements', (realmSize, n) => {
     const { settlements, campaign } = composeInstantWorld({ seed: `n-${realmSize}`, basicConfig: { realmSize } });
     expect(settlements).toHaveLength(n);
     expect(campaign.settlementIds).toHaveLength(n);
@@ -154,7 +153,7 @@ describe('composeInstantWorld — appropriate-N mapping (tier-mixed)', () => {
     // the authored realm mix.
     const tiers = settlements.map(s => s._slot).sort((a, b) => a - b).map(slot => REALM_SIZES[realmSize].tiers[slot]);
     expect(new Set(tiers).size).toBeGreaterThan(1);
-  }));
+  });
 });
 
 describe('composeInstantWorld — composition-equivalence (manual pre-canonize shape)', () => {

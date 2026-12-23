@@ -57,9 +57,9 @@ const GOODS_LABEL = /^[-*\s]*(?:\*\*)?(?:Primary )?Exports:?(?:\*\*)?\s*/i;
  * screen's identical list read as goods). A string with no escape is unchanged.
  * @param {string} text
  */
-const unescapedGoods = (text) => text
+const unescapedGoods = (text) => (!/[&\\]/.test(text) ? text : text // every escape opens with one of the two marks
   .replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/&amp;/g, '&')
-  .replace(/\\([\\`*_[\]()#+~|])/g, '$1');
+  .replace(/\\([\\`*_[\]()#+~|])/g, '$1'));
 
 /**
  * THE EXPORT LIST IS GOODS, NOT A SENTENCE (F3 FOOD-WORDS unit 2a, the chair's ruling

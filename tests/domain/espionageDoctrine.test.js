@@ -40,7 +40,6 @@ import { LAW_WORD_EDGES } from '../../src/domain/worldPulse/lawWord.js';
 import { natureWordFor } from '../../src/domain/worldPulse/conquestDoctrineStage.js';
 import { computeLawfulness } from '../../src/domain/worldPulse/disposition.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
-import { everyRow } from '../helpers/everyRow.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const LEAF = 'src/domain/worldPulse/espionage/espionageDoctrine.js';
@@ -100,7 +99,7 @@ describe('lawWordFor — the estate\'s one law-band spelling', () => {
     expect(max).toBeLessThan(0.85);
   });
 
-  test('BOTH TAILS are reachable at $name', () => everyRow(EDGE_PAIRS, ({ edges }) => {
+  test.each(EDGE_PAIRS)('BOTH TAILS are reachable at $name', ({ edges }) => {
     const words = LAWFULNESS_READINGS.map((value) => lawWordFor(value, edges));
     const produced = new Set(words);
     // Every rung, produced by a world the generator can really make. A single-tailed
@@ -111,7 +110,7 @@ describe('lawWordFor — the estate\'s one law-band spelling', () => {
     for (const word of LAW_WORDS) {
       expect(words.filter((w) => w === word).length, `${word} has token support only`).toBeGreaterThan(5);
     }
-  }));
+  });
 
   test('the ESTATE pair is exactly the retired lawfulnessBand pair, to the digit', () => {
     // CR-ES-3 is a VOCABULARY unification. The retired `warSeatBooks.lawfulnessBand`

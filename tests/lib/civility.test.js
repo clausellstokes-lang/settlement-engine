@@ -23,16 +23,15 @@ import {
   CIVILITY_LIST_VERSION, VEIL_MARK, checkCivility, normalizeTokens, veilDeep, veilText,
 } from '../../src/lib/civility.js';
 import { TERMS } from '../../src/data/civilityLists.js';
-import { everyRow } from '../helpers/everyRow.js';
 
 describe('civility guard — BLOCK mode', () => {
-  test('passes $text — $why', () => everyRow(CLEAN_VECTORS, ({ text }) => {
+  test.each(CLEAN_VECTORS)('passes $text — $why', ({ text }) => {
     expect(checkCivility(text).blocked).toBe(false);
-  }));
+  });
 
-  test('blocks $why', () => everyRow(BLOCKED_VECTORS, ({ text }) => {
+  test.each(BLOCKED_VECTORS)('blocks $why', ({ text }) => {
     expect(checkCivility(text).blocked).toBe(true);
-  }));
+  });
 
   test('every listed term is blocked in its bare form (the list is actually wired)', () => {
     // Guards the vacuous-pin failure mode: if the lists failed to load, or the
@@ -77,9 +76,9 @@ describe('civility guard — the normalizer', () => {
 });
 
 describe('civility guard — VEIL mode', () => {
-  test('veils: $why', () => everyRow(VEIL_VECTORS, ({ text, masked }) => {
+  test.each(VEIL_VECTORS)('veils: $why', ({ text, masked }) => {
     expect(veilText(text)).toBe(masked);
-  }));
+  });
 
   test('clean text returns the SAME string instance (no needless copying)', () => {
     const clean = 'A quiet plot hook.';

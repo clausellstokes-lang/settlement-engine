@@ -36,7 +36,6 @@ import {
   REMOVED_DEAD_FIELDS,
 } from '../../src/domain/fieldManifest.js';
 import { deriveLocalDelta } from '../../src/domain/region/deriveRegionalState.js';
-import { everyRow } from '../helpers/everyRow.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -81,7 +80,9 @@ describe('frozen-vs-live manifest (Wave 8 #2)', () => {
 
   const liveEntries = FROZEN_VS_LIVE.filter(e => e.mode === 'live');
 
-  test("live '%s': the named pulse writer exists and still writes the field", () => everyRow(liveEntries.map(e => [e.path, e]), (_path, entry) => {
+  test.each(liveEntries.map(e => [e.path, e]))(
+    "live '%s': the named pulse writer exists and still writes the field",
+    (_path, entry) => {
       const [file, fn] = entry.pulseWriter.split('#');
       expect(fs.existsSync(path.join(ROOT, file)), `${file} is gone`).toBe(true);
       const src = readStripped(file);
@@ -98,12 +99,14 @@ describe('frozen-vs-live manifest (Wave 8 #2)', () => {
         probe.test(src),
         `${entry.path}: ${entry.pulseWriter} no longer writes '${entry.field}' — the field is freezing`,
       ).toBe(true);
-    }),
+    },
   );
 
   const guarded = FROZEN_VS_LIVE.filter(e => (e.guards || []).length > 0);
 
-  test("guards for '%s' hold at the declared display sites", () => everyRow(guarded.map(e => [e.path, e]), (_path, entry) => {
+  test.each(guarded.map(e => [e.path, e]))(
+    "guards for '%s' hold at the declared display sites",
+    (_path, entry) => {
       for (const guard of entry.guards) {
         const src = readStripped(guard.file);
         if (guard.mustMatch) {
@@ -119,7 +122,7 @@ describe('frozen-vs-live manifest (Wave 8 #2)', () => {
           ).toBe(false);
         }
       }
-    }),
+    },
   );
 
   test('every snapshot entry documents its display rule (the contract is the data)', () => {
@@ -160,7 +163,9 @@ describe('frozen-vs-live manifest (Wave 8 #2)', () => {
     }
   });
 
-  test("no worldPulse writer keeps '%s' live behind a snapshot row", () => everyRow(G5_FROZEN_RECORDS, (declaredPath, field) => {
+  test.each(G5_FROZEN_RECORDS)(
+    "no worldPulse writer keeps '%s' live behind a snapshot row",
+    (declaredPath, field) => {
       const pulseDir = path.join(ROOT, 'src/domain/worldPulse');
       /** @param {string} dir @param {string[]} out */
       const walk = (dir, out = []) => {
@@ -179,7 +184,7 @@ describe('frozen-vs-live manifest (Wave 8 #2)', () => {
         + 'no longer generation-frozen: flip its FROZEN_VS_LIVE row to mode "live", name the '
         + 'pulseWriter, and retire the first-survey display framing that says otherwise',
       ).toEqual([]);
-    }),
+    },
   );
 });
 
@@ -198,7 +203,9 @@ describe('producer/consumer registry (Wave 8 #3 — dead-field CI)', () => {
     }
   });
 
-  test("'%s' is still written by its producer (no read-without-writer)", () => everyRow(ENGINE_FIELD_REGISTRY.map(e => [e.field, e]), (_field, entry) => {
+  test.each(ENGINE_FIELD_REGISTRY.map(e => [e.field, e]))(
+    "'%s' is still written by its producer (no read-without-writer)",
+    (_field, entry) => {
       const probe = new RegExp(
         entry.producerProbe || `${writeProbeFor(entry.field)}|\\.${entry.field}\\s*=[^=]`,
         'm',
@@ -207,10 +214,12 @@ describe('producer/consumer registry (Wave 8 #3 — dead-field CI)', () => {
         probe.test(readStripped(entry.producer)),
         `${entry.field}: ${entry.producer} no longer writes it — consumers read a ghost`,
       ).toBe(true);
-    }),
+    },
   );
 
-  test("'%s' is still read by EVERY listed consumer (no dead write, no stale list)", () => everyRow(ENGINE_FIELD_REGISTRY.map(e => [e.field, e]), (_field, entry) => {
+  test.each(ENGINE_FIELD_REGISTRY.map(e => [e.field, e]))(
+    "'%s' is still read by EVERY listed consumer (no dead write, no stale list)",
+    (_field, entry) => {
       const probe = new RegExp(entry.readProbe || readProbeFor(entry.field), 'm');
       for (const consumer of entry.consumers) {
         expect(
@@ -219,20 +228,22 @@ describe('producer/consumer registry (Wave 8 #3 — dead-field CI)', () => {
           + 'a field with zero readers is the dead-write class this registry exists to catch',
         ).toBe(true);
       }
-    }),
+    },
   );
 });
 
 // ── Tombstones: removed dead writes stay removed ───────────────────────────
 
 describe('removed dead fields stay removed', () => {
-  test("'%s' does not return to its file without a reader", () => everyRow(REMOVED_DEAD_FIELDS.map(e => [e.field, e]), (_field, entry) => {
+  test.each(REMOVED_DEAD_FIELDS.map(e => [e.field, e]))(
+    "'%s' does not return to its file without a reader",
+    (_field, entry) => {
       expect(
         readStripped(entry.file).includes(entry.field),
         `${entry.file} writes ${entry.field} again (${entry.removed}) — if deliberate, `
         + 'register it in ENGINE_FIELD_REGISTRY with a real consumer instead',
       ).toBe(false);
-    }),
+    },
   );
 
   test('deriveLocalDelta no longer emits hasRegionalSignal (runtime confirmation)', () => {

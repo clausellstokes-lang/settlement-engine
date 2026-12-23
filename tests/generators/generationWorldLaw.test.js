@@ -18,7 +18,6 @@ import { buildGenerationCoherenceReceipt } from '../../src/generators/generation
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
-import { everyRow } from '../helpers/everyRow.js';
 
 const TIERS = [
   'thorp',
@@ -304,7 +303,7 @@ describe('full-pipeline world-law enforcement', () => {
     ['world-law-audit-44', { magicExists: false, priorityMagic: 100 }],
   ];
 
-  it('closes the audited leak reproduced by %s', () => everyRow(fixtures, (seed, magic) => {
+  it.each(fixtures)('closes the audited leak reproduced by %s', (seed, magic) => {
     const settlement = generateSettlementPipeline(
       {
         settType: seed.startsWith('priority-zero') ? 'city' : 'metropolis',
@@ -323,7 +322,7 @@ describe('full-pipeline world-law enforcement', () => {
       status: 'pass',
       findings: [],
     });
-  }));
+  });
 
   it('holds across every tier and a deterministic seed corpus', () => {
     // All 48 generations run. A magic leak reappearing in five tiers must report five;
@@ -649,7 +648,9 @@ describe('final coherence receipt coverage', () => {
     ['neighborRelationship', { neighborRelationship: { summary: 'Spell trade binds both towns.' } }],
   ];
 
-  it('audits generated presentation claims in %s', () => everyRow(forbiddenClaimBranches, (_branch, projection) => {
+  it.each(forbiddenClaimBranches)(
+    'audits generated presentation claims in %s',
+    (_branch, projection) => {
       const receipt = buildGenerationCoherenceReceipt({
         tier: 'town',
         config: {
@@ -671,7 +672,7 @@ describe('final coherence receipt coverage', () => {
         status: 'fail',
         findings: [expect.any(Object)],
       });
-    }),
+    },
   );
 
   it('does not treat validator guidance or profile alternatives as local claims', () => {

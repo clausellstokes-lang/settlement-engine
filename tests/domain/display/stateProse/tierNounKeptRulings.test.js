@@ -20,7 +20,6 @@ import { institutionalCatalog } from '../../../../src/data/institutionalCatalog.
 import { CULTURE_PROFILES } from '../../../../src/data/cultureProfiles.js';
 import { SUPPLY_CHAIN_NEEDS } from '../../../../src/data/supplyChainData.js';
 import { generateSpatialLayout } from '../../../../src/generators/spatialGenerator.js';
-import { everyRow } from '../../../helpers/everyRow.js';
 
 /** The self-reference planted beside a kept line: it must still be found. */
 const SELF = ' Plainly this is a town that bargains.';
@@ -40,7 +39,7 @@ describe('ruling 1 — "crown or town" (the customs house) is the state or the m
     expect(line).toBeTruthy();
     expect(INSTITUTION_DESC_VARIANTS['metropolis|Economy|Customs house']).toContain(line);
   });
-  it('is kept on a %s', () => everyRow(['city', 'metropolis'], (tier) => expectKept(line, tier)));
+  it.each(['city', 'metropolis'])('is kept on a %s', (tier) => expectKept(line, tier));
 });
 
 describe('ruling 2 — "Town granary" is a catalogue row\'s proper name, not the tier', () => {
@@ -64,7 +63,7 @@ describe('ruling 2 — "Town granary" is a catalogue row\'s proper name, not the
     expect(RESOURCE_CHAINS.grain.processingInstitutions, 'R4 struck the granary from the grain chain').toEqual(['Mill', 'Bakers (5-15)', 'Access to external mill']);
     expect(row).toContain('Town granary');
   });
-  it('is kept on a %s', () => everyRow(['thorp', 'hamlet', 'village', 'city', 'metropolis'], (tier) => expectKept(row, tier)));
+  it.each(['thorp', 'hamlet', 'village', 'city', 'metropolis'])('is kept on a %s', (tier) => expectKept(row, tier));
 });
 
 describe('ruling 3 — the steppe built-form line\'s "river town" names the culture\'s settled hinge, not this place', () => {
@@ -74,7 +73,7 @@ describe('ruling 3 — the steppe built-form line\'s "river town" names the cult
   // culture's design grammar, the same string for every steppe place, so that ONE line is kept.
   const line = CULTURE_PROFILES.steppe.builtForm.map(textOf).find((s) => /river town/.test(s));
   it('the line exists in the steppe profile\'s built form', () => expect(line).toBeTruthy());
-  it('is kept on a %s', () => everyRow(['thorp', 'hamlet', 'village', 'city', 'metropolis'], (tier) => expectKept(line, tier)));
+  it.each(['thorp', 'hamlet', 'village', 'city', 'metropolis'])('is kept on a %s', (tier) => expectKept(line, tier));
   it('the keep is that line\'s, not the phrase\'s: a self-referring "a river town" still moves and still finds', () => {
     // anchored: invented wording (a corpus sentence quoted here would be a literal state-prose anchor)
     expect(speakTierNoun('A river town keeps its own counsel.', 'thorp')).toBe('A river thorp keeps its own counsel.');
@@ -85,12 +84,12 @@ describe('ruling 3 — the steppe built-form line\'s "river town" names the cult
 describe('ruling 4 — "lower town" is a district of a city, kept for city and metropolis ONLY', () => {
   const line = generateSpatialLayout('city', [], 'road', 'mountain').layout;
   it('the mountain city layout names it', () => expect(line).toContain('lower town'));
-  it('is kept on a %s', () => everyRow(['city', 'metropolis'], (tier) => expectKept(line, tier)));
-  it('still counts on a %s: the licence reads the tier', () => everyRow(['thorp', 'hamlet', 'village'], (tier) => {
+  it.each(['city', 'metropolis'])('is kept on a %s', (tier) => expectKept(line, tier));
+  it.each(['thorp', 'hamlet', 'village'])('still counts on a %s: the licence reads the tier', (tier) => {
     // anchored: invented wording; a smaller place has no lower town of its own
     expect(tierNounFindings({ tier }, 'The mill stands in the lower town.')).toHaveLength(1);
     expect(tierNounFindings({ tier }, line)).toHaveLength(1);
-  }));
+  });
 });
 
 describe('URBAN-FIX B-P1 — "old town" is a district of a larger place, kept for city and metropolis ONLY', () => {
@@ -100,11 +99,11 @@ describe('URBAN-FIX B-P1 — "old town" is a district of a larger place, kept fo
     .find((q) => q.name === 'Shadows District');
   const line = quarter?.location;
   it('the underworld quarter names it', () => expect(line).toBe('Old town or slums'));
-  it('is kept on a %s', () => everyRow(['city', 'metropolis'], (tier) => expectKept(line, tier)));
-  it('the control on a %s: the licence reads the tier', () => everyRow(['thorp', 'hamlet', 'village', 'town'], (tier) => {
+  it.each(['city', 'metropolis'])('is kept on a %s', (tier) => expectKept(line, tier));
+  it.each(['thorp', 'hamlet', 'village', 'town'])('the control on a %s: the licence reads the tier', (tier) => {
     // anchored: invented wording; a smaller place has no old town of its own
     const expected = tier === 'town' ? 0 : 1;
     expect(tierNounFindings({ tier }, 'The shrine stands in the old town.')).toHaveLength(expected);
     expect(tierNounFindings({ tier }, line)).toHaveLength(expected);
-  }));
+  });
 });

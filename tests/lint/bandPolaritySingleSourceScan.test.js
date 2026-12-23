@@ -36,7 +36,6 @@ import { describe, test, expect } from 'vitest';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { everyRow } from '../helpers/everyRow.js';
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url));
 const SRC = join(ROOT, 'src');
@@ -157,11 +156,11 @@ describe('causal band word — every renderer routes through causalBandWord', ()
     for (const rel of RENDERERS) expect(FILES).toContain(rel);
   });
 
-  test('%s imports and calls causalBandWord', () => everyRow(RENDERERS, (rel) => {
+  test.each(RENDERERS)('%s imports and calls causalBandWord', (rel) => {
     const code = read(rel);
     expect(code).toMatch(WORDERS);
     expect(code).toMatch(/import\s*\{[^}]*(?:causalBandWord|foundationWord)/);
-  }));
+  });
 
   test('causalBandWord has real callers outside its own module (it once had none)', () => {
     const callers = FILES

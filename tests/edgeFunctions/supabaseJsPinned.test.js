@@ -16,7 +16,6 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { everyRow } from '../helpers/everyRow.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const FUNCTIONS_DIR = join(ROOT, 'supabase/functions');
@@ -64,19 +63,19 @@ describe('every edge function pins @supabase/supabase-js to an exact version', (
   // Regression guard for the close-edge-pins wave: these six functions floated
   // on the major-only @2 specifier. Assert each now carries the exact pin so a
   // future edit can't silently drop one back to floating.
-  it('%s pins @supabase/supabase-js to @2.108.2', () => everyRow([
+  it.each([
     'analytics-export',
     'generate-chronicle',
     'ingest-events',
     'log-client-error',
     'send-email',
     'verify-single-dossier',
-  ], (fn) => {
+  ])('%s pins @supabase/supabase-js to @2.108.2', (fn) => {
     const src = readFileSync(join(FUNCTIONS_DIR, fn, 'index.ts'), 'utf8');
     const matches = [...src.matchAll(IMPORT_RE)];
     expect(matches.length).toBeGreaterThan(0);
     for (const m of matches) {
       expect(m[1]).toBe('2.108.2');
     }
-  }));
+  });
 });

@@ -3,10 +3,8 @@
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { accountKind, browserFamily, deviceKind, pagePattern } from '../../src/lib/batchFacts.js';
 import { ROUTES } from '../../src/lib/routes.js';
-import { everyRow } from '../helpers/everyRow.js';
 
-const afterRow = () => { vi.unstubAllGlobals(); };
-afterEach(afterRow);
+afterEach(() => { vi.unstubAllGlobals(); });
 
 describe('batchFacts', () => {
   test('deviceKind reads the main pointer and the short side of the screen', () => {
@@ -21,7 +19,7 @@ describe('batchFacts', () => {
     expect(at(false, 390, 844)).toBe('desktop');
   });
 
-  test('browserFamily: %s', () => everyRow([
+  test.each([
     ['chrome', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'],
     ['chrome', 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/131.0.6778.73 Mobile/15E148 Safari/604.1'],
     ['safari', 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15'],
@@ -30,7 +28,7 @@ describe('batchFacts', () => {
     ['samsung', 'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/27.0 Chrome/125.0.0.0 Mobile Safari/537.36'],
     ['other', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36 OPR/115.0.0.0'],
     ['other', ''],
-  ], (family, ua) => { expect(browserFamily(ua)).toBe(family); }, afterRow));
+  ])('browserFamily: %s', (family, ua) => { expect(browserFamily(ua)).toBe(family); });
 
   test('accountKind', () => {
     const user = { id: 'u' };

@@ -43,7 +43,6 @@
  */
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { render, screen, cleanup } from '@testing-library/react';
-import { everyRow } from '../helpers/everyRow.js';
 
 // ── Fixtures ────────────────────────────────────────────────────────────────
 // The R-3 probe's exact contradiction: a legacy blob whose stale hand-written
@@ -78,8 +77,7 @@ vi.mock('../../src/store/index.js', () => {
   return { useStore };
 });
 
-const afterRow = () => { cleanup(); vi.clearAllMocks(); };
-afterEach(afterRow);
+afterEach(() => { cleanup(); vi.clearAllMocks(); });
 
 // ── Site 1 — src/lib/gallery.js sanitizeTile (the gallery listing tile) ──────
 describe('P-6 · gallery tile terrain (src/lib/gallery.js)', () => {
@@ -170,10 +168,10 @@ describe('P-6 · shared-dossier head terrain (src/lib/seoDossier.js)', () => {
   });
 
   // RE-AIMED (NEW WORDS 3, the second pass's row 132): the line named the engine's terrain ("on riverside terrain"); it names none now, whatever the record holds.
-  it('%s: the whole line, with no terrain in it', () => everyRow([['a contradicting legacy save', { settlement: { config: LEGACY_CONTRADICTION } }], ['a fresh save', { settlement: { config: FRESH } }],
-    ["a dossier-level 'auto' sentinel", { terrain: 'auto', settlement: { config: FRESH } }]], async (_label, over) => {
+  it.each([['a contradicting legacy save', { settlement: { config: LEGACY_CONTRADICTION } }], ['a fresh save', { settlement: { config: FRESH } }],
+    ["a dossier-level 'auto' sentinel", { terrain: 'auto', settlement: { config: FRESH } }]])('%s: the whole line, with no terrain in it', async (_label, over) => {
     expect(await describeFor({ name: 'Ashford', slug: 'a1', tier: 'town', ...over })).toBe('Ashford, a town. Forged and shared on SettlementForge.');
-  }, afterRow));
+  });
 
   // RE-AIMED (NEW WORDS 4, row 263): the sentence names no terrain at all now, so no two reads of it can disagree
   const BARE = 'Ashford, a settlement forged and shared on SettlementForge.';

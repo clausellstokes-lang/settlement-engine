@@ -98,10 +98,10 @@ describe('the chain with 232', () => {
 
 describe('list_ticket_thread: the ticket\'s owner and staff', () => {
   it('its owner reads the thread, never an internal note', async () => {
-    expect((await signedIn(MAKER, THREAD)).rows.map((r) => r.body)).toEqual(['Press Print.']);
+    expect((await signedIn(MAKER, THREAD)).rows.map((r) => r.body)).toEqual(['How do I print it?', 'Press Print.']);
   });
   it('a support agent reads the whole thread', async () => {
-    expect((await signedIn(SUPPORT, THREAD)).rows.map((r) => r.body).sort()).toEqual(['Press Print.', 'Seen before.']);
+    expect((await signedIn(SUPPORT, THREAD)).rows.map((r) => r.body).sort()).toEqual(['How do I print it?', 'Press Print.', 'Seen before.']);
   });
   it('another signed-in user, and a caller with no account behind it, read nothing', async () => {
     expect(await signedIn(OTHER, THREAD)).toMatchObject({ rows: [] });

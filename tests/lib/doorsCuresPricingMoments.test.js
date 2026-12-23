@@ -7,7 +7,6 @@
  * its words. Opened by the one helper, today's words return, to the character.
  */
 import { beforeEach, describe, expect, test, vi } from 'vitest';
-import { everyRow } from '../helpers/everyRow.js';
 
 const H = vi.hoisted(() => ({ open: null }));
 vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) => {
@@ -36,20 +35,19 @@ function cardOf(reason) {
   return open.mock.calls[0][0];
 }
 
-const beforeRow = () => { H.open = null; };
-beforeEach(beforeRow);
+beforeEach(() => { H.open = null; });
 
 describe('the Realm closed: the cards leave the closed thing out', () => {
-  test('every row: %s', () => everyRow(['third_save', 'first_canonize'], (reason) => {
+  test.each(['third_save', 'first_canonize'])('%s', (reason) => {
     expect(cardOf(reason)).toEqual({ headline: HEADLINE[reason], body: CLOSED[reason], reason });
-  }, beforeRow));
+  });
 });
 
 describe('the Realm opened by the one helper: today\'s words', () => {
-  test('every row: %s', () => everyRow(['third_save', 'first_canonize'], (reason) => {
+  test.each(['third_save', 'first_canonize'])('%s', (reason) => {
     H.open = [DOOR.REALM];
     expect(cardOf(reason)).toEqual({ headline: HEADLINE[reason], body: OPEN[reason], reason });
-  }, beforeRow));
+  });
 });
 
 describe('every other moment is untouched by the door', () => {

@@ -47,13 +47,41 @@
   validate:data ends 0.
 - docs/implementation/PACKET_MANIFEST.json: WEB-3's three places name src/components/admin/usage/OtherTabs.jsx, which prints the report today
   (UsagePage.jsx only holds the frame and does not name it). validate:packets ends 0.
+- Three files, c5791c7650 and 3fcc407524: reads the shapes' instrument had no row for go by functions that stand (isBlocOrMovement), or
+  are written as the house writes them for the same table. No printed line moves. See FOR THE CHAIR 2.
+- Two lanes met in six files (the Proves files): RUN 13 took look-thorp-14, the chair's ruling 00bd239e9d keeps look-thorp. The ruling
+  stands, f8952d5226. 57 of 57.
+- tests/architecture/powerKindNameReads: one row, the name of a screen of Messages. c9396616a3.
+
+## THE REGISTERS, ONCE
+- Falls banked: bare waits 23 to 21, raw colours 749 to 748. b984d566b1
+- The shapes: shrunk by their own door, no row in. 90b4a8fd8e
+- Writer reach: 1376 to 1374, two in and four out, the map's size 1,500,000 by the ruling. e56494a746
+- Presumed words: 65 lines and 4 strip sites under the three reasons, 5 lines keep the row of what they reword, 11 stale rows out;
+  the classes take 12 lines, their base 2170 to 2178. ccee5fba0e
+- The tuning inventory: readers and lines alone, through its door. a2149ad6bd
+- The wiring census and the prose figures. 7a6f8610fa. Seventeen drawn pages by the rulings' mark and bar. 84abcdcb00
+- The mutation manifest needed no row.
+- lint/sovereigntyLightingContract is not taken: the chair's AC-4, 6 rewrites its files and takes its census last.
 
 ## CHECKED ON THE WAY
 - The golden masters, plain and lit, goldenFreeze.walker and worldFactRederive on the copy with DIAL 2 in it: 103 of 103. Again with RUN 11's six rulings, the chair's
   rulings and DIAL 2's second recording in, the espionage fence with them: 124 of 124. No merge moved a letter that is not recorded.
+- The same with every lane but CENSUS 1 in, and DIAL 3's lists (dossierWordsHold, safetyReaderBytes, the organic towns, x46NpcBand,
+  institutionBudgetPromise, factLayers, poolDominance, siteCoherenceRatchet, pageClashCensus): 228 of 229, the one a drawn page since drawn.
+- typecheck:ratchet 167 of 167, typecheck:domain:strict 1113 of 1113, lint 0 errors. The bare typecheck prints the same 167.
 
 ## MEASURED
 
 ## STILL RED
 
 ## FOR THE CHAIR
+1. NOT BANKED, as ruled ("any other is listed"). Presumed things, 4 lines: "Left to the forge" (Combinations.jsx, valueNames.js), "Composed by the
+   forge" (SuggestionsTab.jsx), and Privacy's "When you forge, an event also says ...". Read: the site's own verb, no smithy; the register's reason
+   "after-base: site-verb-2026-12" says that very thing. One strip site: OverviewTab.jsx, `said`, the developer page's own sentences, no pool.
+   Classes: powerOthers.js, "They count everything: people, stores, weapons, doors. ..." (goods); and governanceNarrative.js, twice, a comment the
+   scan reads as a line, because the template above it (line 604) holds a comment with quotes.
+2. THE SHAPES. Two reads of true fields had no row: `dossier_edits` of a saved row (houseWorking.js) and the catalogue's `outputs`
+   (admin/usage/pickedNames.js). A row for them asks a new schema of that register. They are now taken apart at the door of their function, as
+   townPages/pickedNames.js already does; the instrument does not see that form. If you would rather have the rows, it is an act of its own.
+3. THE CLASSES' BASE went 2170 to 2178: the twelve lines you ruled in could not stand without it.

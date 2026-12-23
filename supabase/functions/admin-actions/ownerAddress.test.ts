@@ -32,7 +32,7 @@ async function callAsOwner(profile: Record<string, unknown> | null) {
   const res = await handleAdminActions(
     new Request('https://edge/admin-actions', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer jwt' },
+      headers: { 'User-Agent': 'Mozilla/5.0', 'Content-Type': 'application/json', Authorization: 'Bearer jwt' },
       body: JSON.stringify({ action: 'get_analytics_summary' }),
     }),
     { userClient: () => user, adminClient: () => admin },

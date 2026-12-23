@@ -30,7 +30,6 @@ import { holderOf } from '../../../src/domain/seat/holderOfSeat.js';
 import { governmentNameOf, seatPowerOf, weighedRecord } from '../../../src/domain/seat/governmentRecord.js';
 import { printedRuleNameOf } from '../../../src/domain/seat/seatRead.js';
 import { foldedOf, seatedAs } from '../../helpers/seatedTown.js';
-import { everyRow } from '../../helpers/everyRow.js';
 
 const TIERS = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
 /** @type {Array<[string, any]>} */
@@ -44,7 +43,7 @@ describe('(a) a saved town keeps its figures', () => {
     expect(apart.length).toBeLessThan(TOWNS.length);
   });
 
-  test('every row: %s', () => everyRow(TOWNS, (_label, town) => {
+  test.each(TOWNS)('%s', (_label, town) => {
     const folded = foldedOf(town);
     expect(folded.powerStructure.factions.some((/** @type {any} */ f) => f.faction === town.powerStructure.government)).toBe(false);
     const was = deriveCausalState(town);
@@ -65,7 +64,7 @@ describe('(a) a saved town keeps its figures', () => {
     expect(baseContextOf(folded, backingArchetypeOf)).toEqual(baseContextOf(town, backingArchetypeOf));
     expect([rulerKindOf(folded), rulingBodyOf(folded), officesOf(folded), sovereignOf(folded)]).toEqual([rulerKindOf(town), rulingBodyOf(town), officesOf(town), sovereignOf(town)]);
     expect(weighedRecord(town)).toBe(town);
-  }));
+  });
 });
 
 const TOWN = TOWNS.find(([label, t]) => label.startsWith('town') && t.powerStructure.factions.some((/** @type {any} */ f) => f.faction === 'Military'))?.[1];

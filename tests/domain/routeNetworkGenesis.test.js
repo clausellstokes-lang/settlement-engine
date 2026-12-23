@@ -47,7 +47,6 @@ import {
   portsMissingWater,
   urquhartPairs,
 } from '../../src/domain/worldPulse/routeNetworkGenesis.js';
-import { everyRow } from '../helpers/everyRow.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const LIT = { routeLifecycleEnabled: true };
@@ -95,7 +94,7 @@ const PORT_IDS = ['p000', 'p001', 'p002', 'p003', 'p004', 'p005', 'p006', 'p007'
 const portMembers = (access = 'road') => PORT_IDS.map(id => member(id, access));
 
 describe('J1 the genesis grade ladder (Law 2)', () => {
-  it('%s + %s grades %s (the weaker end governs)', () => everyRow([
+  it.each([
     ['crossroads', 'port', 'highway'],
     ['port', 'crossroads', 'highway'],
     ['crossroads', 'road', 'road'],
@@ -104,21 +103,21 @@ describe('J1 the genesis grade ladder (Law 2)', () => {
     ['crossroads', 'mountain_pass', 'track'],
     ['mountain_pass', 'river', 'track'],
     ['mountain_pass', 'mountain_pass', 'track'],
-  ], (a, b, grade) => {
+  ])('%s + %s grades %s (the weaker end governs)', (a, b, grade) => {
     expect(genesisPairGrade(a, b)).toBe(grade);
     expect(genesisPairGrade(b, a)).toBe(grade);
-  }));
+  });
 
-  it('%s + %s earns NO land edge (isolation as fate, fail closed)', () => everyRow([
+  it.each([
     ['isolated', 'crossroads'],
     ['crossroads', 'isolated'],
     ['isolated', 'isolated'],
     ['none', 'road'],
     [null, 'crossroads'],
     ['a_word_no_pool_rolls', 'crossroads'],
-  ], (a, b) => {
+  ])('%s + %s earns NO land edge (isolation as fate, fail closed)', (a, b) => {
     expect(genesisPairGrade(a, b)).toBeNull();
-  }));
+  });
 
   it('an isolated settlement really is left out of a derived network', () => {
     const members = [member('a', 'road'), member('b', 'road'), member('c', 'isolated')];
@@ -311,11 +310,11 @@ describe('J1 determinism (THE PROMISE: a seed is a world, forever)', () => {
   // case), never looped inside one it().
   const SEED_FAMILY = ['seed-1', 'seed-2', 'seed-3', 'seed-4', 'seed-5', 'seed-6', 'seed-7', 'seed-8'];
   const reference = JSON.stringify(deriveGenesisRouteEdges({ members: portMembers(), worldState: world }));
-  it('seed %s derives the identical network (no entropy is taken)', () => everyRow(SEED_FAMILY, (seed) => {
+  it.each(SEED_FAMILY)('seed %s derives the identical network (no entropy is taken)', (seed) => {
     const seeded = { ...world, rngSeed: seed, simulationRules: { ...LIT, rngSeed: seed } };
     expect(JSON.stringify(deriveGenesisRouteEdges({ members: portMembers(), worldState: seeded })))
       .toBe(reference);
-  }));
+  });
 });
 
 describe('J1 structural purity (Law 7: no ambient anything)', () => {
@@ -332,14 +331,16 @@ describe('J1 structural purity (Law 7: no ambient anything)', () => {
     ['an rng import', /from\s+['"][^'"]*prng(\.js)?['"]/],
   ];
 
-  it('%s reads clean and is really on disk', () => everyRow(LEAVES, (rel) => {
+  it.each(LEAVES)('%s reads clean and is really on disk', (rel) => {
     expect(existsSync(join(ROOT, rel))).toBe(true);
     expect(readFileSync(join(ROOT, rel), 'utf8').length).toBeGreaterThan(1000);
-  }));
+  });
 
-  it('%s cannot reach %s', () => everyRow(LEAVES.flatMap(rel => BANNED.map(([label, re]) => [rel, label, re])), (rel, _label, re) => {
+  it.each(
+    LEAVES.flatMap(rel => BANNED.map(([label, re]) => [rel, label, re])),
+  )('%s cannot reach %s', (rel, _label, re) => {
     expect(re.test(readFileSync(join(ROOT, rel), 'utf8'))).toBe(false);
-  }));
+  });
 
   it('the scan can actually fail (guard the guard)', () => {
     for (const [, re] of BANNED) {
@@ -415,15 +416,15 @@ describe('J1 the user-route adoption seam (§3, §11)', () => {
     expect(deriveGenesisRouteEdges({ members, worldState: { simulationRules: LIT } })).toEqual([]);
   });
 
-  it('%s is skipped rather than trusted', () => everyRow([
+  it.each([
     ['not an array', { _userRoutes: {} }],
     ['rows that are not objects', { _userRoutes: ['x', null, 3] }],
     ['a row with no endpoints', { _userRoutes: [{ mode: 'land' }] }],
     ['a self-loop', { _userRoutes: [{ a: 'a', b: 'a', mode: 'land' }] }],
-  ], (_label, config) => {
+  ])('%s is skipped rather than trusted', (_label, config) => {
     const members = [member('a', 'isolated', config), member('b', 'isolated')];
     expect(deriveGenesisRouteEdges({ members, worldState: { simulationRules: LIT } })).toEqual([]);
-  }));
+  });
 
   it('an unrecognized mode falls back to land rather than minting a new vocabulary', () => {
     const members = [
@@ -529,14 +530,14 @@ describe('J1 the one shape adapter (the writer/reader spelling cure)', () => {
     }))).toBe(JSON.stringify(deriveGenesisRouteEdges({ members: portMembers(), worldState: world })));
   });
 
-  it('%s adapts without throwing', () => everyRow([
+  it.each([
     ['null', null],
     ['not an array', {}],
     ['members with no id', [{ settlement: { config: {} } }]],
     ['members with no settlement', [{ id: 'a' }]],
-  ], (_label, input) => {
+  ])('%s adapts without throwing', (_label, input) => {
     expect(Array.isArray(genesisMembersFromSnapshot(input))).toBe(true);
-  }));
+  });
 
   it('a member with no settlement still adapts, with an empty config', () => {
     expect(genesisMembersFromSnapshot([{ id: 'a' }])).toEqual([{ id: 'a', config: {} }]);

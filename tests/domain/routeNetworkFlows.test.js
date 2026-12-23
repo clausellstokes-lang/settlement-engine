@@ -52,7 +52,6 @@ import {
 } from '../../src/domain/worldPulse/routeNetworkLedger.js';
 import { ensureGenesisRouteNetwork } from '../../src/domain/worldPulse/routeNetworkGenesis.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
-import { everyRow } from '../helpers/everyRow.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -399,7 +398,7 @@ describe('J2 the layer takes no entropy and no clock (§1 Law 7, structural)', (
     'routeNetworkFlowsSelfSufficiency.js',
   ];
 
-  it('%s reaches for no ambient anything', () => everyRow(LEAVES, (leaf) => {
+  it.each(LEAVES)('%s reaches for no ambient anything', (leaf) => {
     const src = readFileSync(join(ROOT, 'src', 'domain', 'worldPulse', leaf), 'utf8');
     // Comments are stripped first, because this file's own prose discusses RNG and a
     // scan that read its documentation would be measuring the wrong thing.
@@ -411,7 +410,7 @@ describe('J2 the layer takes no entropy and no clock (§1 Law 7, structural)', (
     // the surviving code must still carry real exports. A clean reading therefore
     // cannot be a file that failed to load or a regex that ate the whole body.
     expect((code.match(/export function/g) || []).length).toBeGreaterThan(1);
-  }));
+  });
 
   /**
    * A PROPERTY STATEMENT, and its limits are stated because a green that proves

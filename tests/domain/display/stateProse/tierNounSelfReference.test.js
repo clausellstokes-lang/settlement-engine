@@ -24,14 +24,13 @@ import { DOSSIER_STATE_PROSE_DEFENSE } from '../../../../src/data/dossierStatePr
 import { DOSSIER_STATE_PROSE_POWER } from '../../../../src/data/dossierStateProse/power.generated.js';
 import { DOSSIER_STATE_PROSE_STRESSORS } from '../../../../src/data/dossierStateProse/stressors.generated.js';
 import { DOSSIER_STATE_PROSE_WAR_FAITH } from '../../../../src/data/dossierStateProse/warFaith.generated.js';
-import { everyRow } from '../../../helpers/everyRow.js';
 
 describe('speakTierNoun — the self-references the corpus writes as "a town"', () => {
   // ⚠ INVENTED WORDING, NOT CORPUS LINES: a corpus sentence quoted here would be a literal
   // state-prose anchor (tests/lint/proseDrawnAnchors.walker.test.js). The SHAPES are the
   // corpus's (indefinite, quantified, two hyphenated modifiers, a measured definite modifier);
   // the corpus itself is walked whole in the arm below.
-  it('every row: %s  (%s)', () => everyRow([
+  it.each([
     ['Plainly this is a town that bargains.', 'thorp', 'Plainly this is a thorp that bargains.'],
     ['Its wells are an ancient town\'s pride.', 'thorp', 'Its wells are an ancient thorp\'s pride.'],
     ['Every town of its kind keeps a pound.', 'hamlet', 'Every hamlet of its kind keeps a pound.'],
@@ -43,9 +42,9 @@ describe('speakTierNoun — the self-references the corpus writes as "a town"', 
     ['The well in this town is deep; the town is proud of it.', 'thorp', 'The well in this thorp is deep; the thorp is proud of it.'],
     ['Rations run short in a besieged town.', 'city', 'Rations run short in a besieged city.'],
     ['Nobody yet knows if the outer town counts.', 'hamlet', 'Nobody yet knows if the outer hamlet counts.'],
-  ], (line, noun, spoken) => {
+  ])('%s  (%s)', (line, noun, spoken) => {
     expect(speakTierNoun(line, noun)).toBe(spoken);
-  }));
+  });
 
   it('every KEPT phrase survives on a thorp (a licensed one on its own tier), and the self-reference beside it still moves', () => {
     for (const { phrase, tiers } of TIER_NOUN_KEPT) {
@@ -108,7 +107,7 @@ describe('the whole dossier corpus, spoken as a thorp, carries no "town" outside
     defense: DOSSIER_STATE_PROSE_DEFENSE, power: DOSSIER_STATE_PROSE_POWER,
     stressors: DOSSIER_STATE_PROSE_STRESSORS, warFaith: DOSSIER_STATE_PROSE_WAR_FAITH,
   };
-  it('as a %s', () => everyRow(['thorp', 'hamlet', 'village', 'city'], (tier) => {
+  it.each(['thorp', 'hamlet', 'village', 'city'])('as a %s', (tier) => {
     const offenders = [];
     let towny = 0;
     for (const [name, corpus] of Object.entries(corpora)) {
@@ -120,7 +119,7 @@ describe('the whole dossier corpus, spoken as a thorp, carries no "town" outside
     }
     expect(towny, 'the corpus walk read no "town" line at all; it is testing nothing').toBeGreaterThan(500);
     expect(offenders).toEqual([]);
-  }));
+  });
 });
 
 describe('tierNounFindings — the standalone check', () => {

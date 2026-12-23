@@ -43,9 +43,10 @@ import {
 import { VOICES_FILES, unnamedVoicesFiles } from '../../scripts/gen-voices-lines.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
-/** the debt banked at the base: the ceiling may only fall from here. The base moved ONCE, by the twenty-fifth chair's word of 2026-12-22, from
- * afa46d644 (1938 lines) to the whole copy at c9cd959862 (2170: the 1732 left and 438 written down as debt after the base) */
-const BASE_CEILING = 2170;
+/** the debt banked at the base: the ceiling may only fall from here. The base moved once by the twenty-fifth chair's word of 2026-12-22, from
+ * afa46d644 (1938 lines) to the whole copy at c9cd959862 (2170: the 1732 left and 438 written down as debt after the base); and a
+ * second time, 2166 left and 12 lines banked by hand, by the twenty-sixth chair's ruling of 2026-12-23 (its handoff, AC-2, point 5) */
+const BASE_CEILING = 2178;
 
 /** The hits of a planted file, as `class:status` per text. @param {string} rel @param {string} src */
 const planted = (rel, src) => hitsOf(scanSource(rel, src)).map((h) => `${h.cls}:${h.status} :: ${h.text}`);

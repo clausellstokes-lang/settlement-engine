@@ -271,6 +271,7 @@ describe('Wave-D AI-crawler posture does NOT block legitimate search / unfurl bo
     const mustNotBeBlocked = [
       'Googlebot', 'Bingbot', 'DuckDuckBot', 'Applebot',
       'Slackbot', 'Twitterbot', 'facebookexternalhit', 'LinkedInBot', 'Discordbot',
+      'TelegramBot', 'WhatsApp',
     ];
     for (const bot of mustNotBeBlocked) {
       const blocked = (groups[bot] || []).includes('/');
@@ -282,7 +283,11 @@ describe('Wave-D AI-crawler posture does NOT block legitimate search / unfurl bo
   });
 
   it('the model/AI-training crawlers ARE reserved (defense in depth, still enforced)', () => {
-    for (const bot of ['GPTBot', 'ClaudeBot', 'Google-Extended', 'CCBot', 'Bytespider']) {
+    for (const bot of ['GPTBot', 'ClaudeBot', 'Google-Extended', 'CCBot', 'Bytespider',
+      'ChatGPT-User', 'Claude-User', 'Claude-Agent', 'GoogleOther', 'Google-CloudVertexBot', 'Google-Agent', 'Google-GeminiNotebook',
+      'meta-externalagent', 'Meta-ExternalFetcher', 'Applebot-Extended', 'Amazonbot', 'Amzn-SearchBot', 'Amzn-User',
+      'MistralAI-Training', 'MistralAI-Index', 'MistralAI-User', 'PerplexityBot', 'Perplexity-User', 'DuckAssistBot', 'GrokBot', 'cohere-ai',
+      'Diffbot', 'FirecrawlAgent', 'Scrapy', '__usage_ai-training']) {
       expect((groups[bot] || []).includes('/'), `${bot} should be reserved`).toBe(true);
     }
   });

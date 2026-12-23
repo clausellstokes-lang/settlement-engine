@@ -19,7 +19,6 @@ import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { censusPlan, configOf } from '../components/pageCensusWalk.shared.mjs';
 import { worksStapleOf } from '../../src/data/institutionalCatalog.js';
 import { keptByBreadShare } from '../../src/generators/stapleOf.js';
-import { everyRow } from '../helpers/everyRow.js';
 
 /** BORN UNDER LAW 2 (the dial at 3, 2026-12-22): the towns named here were read under the law before the grid of governments. @param {any} c */
 const birthConfig = (c) => ({ ...newBirth(c), _seatLawVersion: 2 });
@@ -44,13 +43,13 @@ describe('the Bakers stand by the bread share where bread grain is not the first
 });
 
 describe('a place that eats maize whole keeps no mill row and no Bakers (`r2s-occupied-city-3`: the Bakers the cascade drew)', () => {
-  it('every row: %s', () => everyRow(['r2r-town-36', 'r2r-city-16', 'r2r-village-7', 'r2r-thorp-11', 'r2s-occupied-city-3'], (seed) => {
+  it.each(['r2r-town-36', 'r2r-city-16', 'r2r-village-7', 'r2r-thorp-11', 'r2s-occupied-city-3'])('%s', (seed) => {
     const s = birth(seed);
     expect(s.economicState.foodSecurity.foodRecord.staple.mix).toEqual({ bread_grain: 0, rice: 0, maize: 1 });
     expect(millRows(s)).toEqual([]);
     expect(bakers(s)).toEqual([]);
     expect(withheldLines(s).join('\n')).toContain(`"source":"staple.bread_share","effect":"withheld","reason":"This ${s.tier} lives on maize, which it grinds at home."`);
-  }), 60_000);
+  }, 60_000);
   it('a place that eats bread grain keeps its mill', () => {
     const s = birth('r2r-village-1');
     expect(s.economicState.foodSecurity.foodRecord.staple.mix.bread_grain).toBeGreaterThan(0);
@@ -69,7 +68,7 @@ const RULE = [
 ];
 
 describe('THE RULE: the roster differs by withdrawn mill rows and Bakers alone; the food record and the standing not at all', () => {
-  it('every row: %s', () => everyRow(RULE, (seed, roster, want) => {
+  it.each(RULE)('%s', (seed, roster, want) => {
     const s = birth(seed);
     const fs = s.economicState.foodSecurity;
     const now = s.institutions.map((i) => i.name).sort();
@@ -77,17 +76,17 @@ describe('THE RULE: the roster differs by withdrawn mill rows and Bakers alone; 
     expect(now.filter((n) => !roster.includes(n))).toEqual([]);
     expect(gone.every((n) => worksStapleOf(n) === 'bread_grain' || n === 'Bakers (5-15)')).toBe(true);
     expect({ storageMonths: fs.storageMonths, dailyProduction: fs.dailyProduction, magicOffset: fs.magicOffset, deficit: fs.deficit, gapPct: fs.foodRecord.gapPct, band: fs.foodRecord.band, need: fs.foodRecord.staple.need, standing: s.economicState.prosperityStanding, prosperity: s.economicState.prosperity }).toEqual(want);
-  }), 60_000);
+  }, 60_000);
 });
 
 describe('N-10 point 7 (a): the line printed for a substitute place says what it lives on', () => {
-  it('every row: %s', () => everyRow([
+  it.each([
     ['r2r-thorp-8', 'This thorp lives on the game of its own land.'],
     ['r2r-thorp-14', 'This thorp lives on its own herds.'],
     ['r2r-village-2', 'This village lives on the fish of its own waters.'],
-  ], (seed, line) => {
+  ])('%s', (seed, line) => {
     const lines = withheldLines(birth(seed));
     expect(lines.length).toBeGreaterThan(0);
     for (const l of lines) expect(l).toBe(`"source":"staple.substitute","effect":"withheld","reason":"${line}"`);
-  }), 60_000);
+  }, 60_000);
 });

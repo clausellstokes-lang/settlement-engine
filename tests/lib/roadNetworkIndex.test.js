@@ -14,7 +14,6 @@
  */
 import { describe, test, expect } from 'vitest';
 import { computeRoadEdges } from '../../src/lib/roadNetwork.js';
-import { everyRow } from '../helpers/everyRow.js';
 
 const placement = (burgId, x, y, settlementId) => [burgId, { x, y, settlementId }];
 
@@ -88,11 +87,13 @@ describe('computeRoadEdges — preferSea reads the route at its persisted addres
     placement('b2', 50, 0, 'B'),
   ]);
 
-  test('two %s port saves produce a sea-preferring edge', () => everyRow(['wrapped', 'flattened'], (shape) => {
+  test.each(['wrapped', 'flattened'])(
+    'two %s port saves produce a sea-preferring edge',
+    (shape) => {
       const edges = computeRoadEdges([portSave('A', shape), portSave('B', shape)], pair);
       expect(edges).toHaveLength(1);
       expect(edges[0].preferSea).toBe(true);
-    }),
+    },
   );
 
   test('a non-port pair produces an edge that does NOT prefer sea', () => {

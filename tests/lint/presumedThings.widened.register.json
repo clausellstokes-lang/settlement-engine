@@ -37,7 +37,10 @@
   "after-base: site-legal-2026-12": "the legal pages' own note names a real-world lawyer, not a notary of a town: it prints in the site's chrome and in no town's page (the twenty-fifth chair's ruling of 2026-12-21, WORDS 3 group B)",
   "after-base: long-pages-2026-12": "a line of the whole text of About, the Guide or the Roadmap, written after the instrument's base by the owner's word of 2026-12-21, 21:55 UTC, and placed letter for letter (docs/chair/2026-12-21/twenty-fifth/long-pages-2/STATE.md): it prints on a page about the site and in no town's text, so it presumes nothing of a town; the word is an example, a page's name or the site's own verb. Banked BY HAND under the twenty-fifth chair's order to this lane that the registers follow the pages' words.",
   "after-base: whole-copy-2026-12": "a line of a lane that joined the whole copy between 2026-12-14 and 2026-12-22 (the governments, the ready texts the editor offers, the plain words of the institutions, the new cultures' names and scenes, the crime power, the prints), written after the instrument's base and banked once by this door over c9cd959862 under the twenty-fifth chair's order (C) to DIAL 1: \"a list that must grow gets the reason beside the row\". IT IS DEBT, WRITTEN DOWN AND NOT READ LINE BY LINE BY THIS SEAT: each lane read its own words, a ready text is offered only where its table admits it, and a display table's line stands where the line it replaces stood; owed after the release: each declares what it names, or its row stays with its own reason.",
-  "after-base: long-pages-3-2026-12": "a line of Privacy or Terms written after the instrument's base by the owner's word of 2026-12-21 (docs/chair/2026-12-21/twenty-fifth/long-pages-3/STATE.md, BANK AT THE FULL RUN, the chair's yes; five lines, no other): it prints on a page about the site and in no settlement's text; the word is the site's own name or verb, or the page of saved settlements. Banked BY HAND, as the lines of About and the Guide."
+  "after-base: long-pages-3-2026-12": "a line of Privacy or Terms written after the instrument's base by the owner's word of 2026-12-21 (docs/chair/2026-12-21/twenty-fifth/long-pages-3/STATE.md, BANK AT THE FULL RUN, the chair's yes; five lines, no other): it prints on a page about the site and in no settlement's text; the word is the site's own name or verb, or the page of saved settlements. Banked BY HAND, as the lines of About and the Guide.",
+  "after-base: join-table-2026-12": "a line of a table, written after the instrument's base: a name in a list of houses or powers, a pair of the spelling's table, or a table read whole and not drawn from: it stands under its own key and says nothing of a settlement by itself; banked BY HAND under the twenty-sixth chair's ruling of 2026-12-23 (its handoff, AC-2, point 5, on DIAL 4's entry 4), against the letter of the door's base rule; owed after the release: the row leaves when the line declares",
+  "after-base: join-cause-2026-12": "a cause's own word, written after the instrument's base: the line is keyed by a crisis and names that crisis (a siege's line says the siege, a famine's the hunger), so it prints where the thing is; banked BY HAND under the twenty-sixth chair's ruling of 2026-12-23 (its handoff, AC-2, point 5, on DIAL 4's entry 4), against the letter of the door's base rule; owed after the release: the row leaves when the line declares",
+  "after-base: join-probe-2026-12": "a line about one settlement of a known seed, written after the instrument's base and held true by a test that forges it (data/foundingSeeds.probe, data/sampleSettlements, landingFixtureFreshness); banked BY HAND under the twenty-sixth chair's ruling of 2026-12-23 (its handoff, AC-2, point 5), against the letter of the door's base rule; owed after the release: the row leaves when the line declares"
  },
  "arm1": {
   "src/components/AccountPage.jsx": [
@@ -182,6 +185,24 @@
     "after-base: long-pages-2026-12",
     "On a tablet or larger screen, open the settlement by its name in the Library. A text you can change has a quill beside i",
     "4b99463ae6de3be0"
+   ],
+   [
+    "granary",
+    "after-base: long-pages-2026-12",
+    "One change may bring others: a famine brings the Grain Holders, a power of its own, and the granary’s reeve goes with th",
+    "fb29fbb530748739"
+   ],
+   [
+    "famine",
+    "after-base: long-pages-2026-12",
+    "One change may bring others: a famine brings the Grain Holders, a power of its own, and the granary’s reeve goes with th",
+    "fb29fbb530748739"
+   ],
+   [
+    "house: reeve",
+    "after-base: long-pages-2026-12",
+    "One change may bring others: a famine brings the Grain Holders, a power of its own, and the granary’s reeve goes with th",
+    "fb29fbb530748739"
    ]
   ],
   "src/components/InterviewPanel.jsx": [
@@ -568,40 +589,10 @@
   ],
   "src/components/home/landingFixture.js": [
    [
-    "temple",
-    "root",
-    "Religious conversion fracture is over, but it leaves sectarian memory, temple debt, ritual disputes behind.",
-    "9b1845d234de4214"
-   ],
-   [
-    "religiousHouses",
-    "word",
-    " · goal: have the old rights of the house of worship read out and recognised before anyone challenges them.",
-    "5818ccd8fd0a5aa5"
-   ],
-   [
     "streets",
     "family",
     "Thieves and racketeers are working Cnocby's streets in the open.",
     "7ae8371b976305d9"
-   ],
-   [
-    "mill",
-    "after-base: close-true",
-    " · goal: get the mill through the season without borrowing.",
-    "3179007cb3ffd6f1"
-   ],
-   [
-    "war",
-    "after-base: close-false",
-    "Wartime pressure disrupts trade flows. Criminal pressure disrupts trade flows.",
-    "cf045d918eb2fa33"
-   ],
-   [
-    "clergy",
-    "after-base: culture-true-127",
-    "Étaín Sullivan, the priestess",
-    "4b9ed5e9f8fb4511"
    ],
    [
     "resource: mountain_timber",
@@ -614,6 +605,36 @@
     "after-base: whole-copy-2026-12",
     "The road comes up through Cnocby, past stands of mountain timber cut faster than they can grow back. The village keeps o",
     "dd3280a9f2b749ce"
+   ],
+   [
+    "militia",
+    "after-base: join-probe-2026-12",
+    "Deòiridh Fharranta, the militia captain",
+    "9fea08142e2ea377"
+   ],
+   [
+    "armedForce",
+    "after-base: join-probe-2026-12",
+    " · goal: answer the next move by the Elders against the Military, quickly and in public.",
+    "f60419a294dd537d"
+   ],
+   [
+    "war",
+    "after-base: join-probe-2026-12",
+    "Wartime pressure disrupts trade flows. Trade route strain disrupts trade flows.",
+    "db13c4c73cfa5ca3"
+   ],
+   [
+    "house: carpenter",
+    "after-base: join-probe-2026-12",
+    "Cairistìona the Carpenter pushes through reforms",
+    "dcb54e55e33eb731"
+   ],
+   [
+    "house: carpenter",
+    "after-base: join-probe-2026-12",
+    "Cairistìona the Carpenter means to win the public's trust, and pushing through reforms is the road they have taken.",
+    "81e2c3c6f538027e"
    ]
   ],
   "src/components/howto/AboutManifesto.jsx": [
@@ -800,20 +821,20 @@
    [
     "smith",
     "after-base: long-pages-3-2026-12",
-    "An event carries an ID for the visit and a country code. When you forge, save, narrate or export a settlement, the event",
-    "08a8e6118e4d300f"
+    "“Forge research” is off until you turn it on. It records the structure of settlements you forge, each with its seed, to ",
+    "516b686eb8195fc7"
    ],
    [
     "smith",
     "after-base: long-pages-3-2026-12",
-    "“Forge research” is off until you turn it on. It records the structure of settlements you forge, each with its seed, to ",
-    "516b686eb8195fc7"
+    "An event carries an ID for the visit and a country code. It also says whether you are signed in and on which plan, wheth",
+    "93cf8af1d3f380fa"
    ],
    [
     "house: library",
     "after-base: long-pages-3-2026-12",
     "At any time you can delete a settlement in your Library, or take a shared one down with “Stop sharing” on its own page. ",
-    "099ad1ef2bdab989"
+    "ad43847791e117f1"
    ]
   ],
   "src/components/legal/TermsPage.jsx": [
@@ -1792,6 +1813,146 @@
     "after-base: whole-copy-2026-12",
     "The Alchemists' Circle",
     "96b707237fe4d19d"
+   ]
+  ],
+  "src/data/crisisMoves.js": [
+   [
+    "house: common grazing",
+    "after-base: join-table-2026-12",
+    "Common grazing land",
+    "84735eb7d264f86c"
+   ],
+   [
+    "house: root cellar",
+    "after-base: join-table-2026-12",
+    "Communal root cellar",
+    "db6b359aeeac06f5"
+   ],
+   [
+    "market",
+    "after-base: join-table-2026-12",
+    "Multiple market squares",
+    "e38e0958dc38849c"
+   ],
+   [
+    "house: merchant guild",
+    "after-base: join-table-2026-12",
+    "Merchant guilds (3-8)",
+    "4f26d5a1d174dc86"
+   ],
+   [
+    "docks",
+    "after-base: join-table-2026-12",
+    "Harbour master's office",
+    "f3cca2827ac7ce77"
+   ],
+   [
+    "house: master's office",
+    "after-base: join-table-2026-12",
+    "Harbour master's office",
+    "f3cca2827ac7ce77"
+   ],
+   [
+    "house: relay station",
+    "after-base: join-table-2026-12",
+    "Post relay station",
+    "fde6767c00d96f9c"
+   ],
+   [
+    "quarters",
+    "after-base: join-table-2026-12",
+    "Inns and taverns (district)",
+    "fc430ca431317c29"
+   ],
+   [
+    "house: tavern",
+    "after-base: join-table-2026-12",
+    "Inns and taverns (district)",
+    "fc430ca431317c29"
+   ],
+   [
+    "house: masters' exchange",
+    "after-base: join-table-2026-12",
+    "Caravan masters' exchange",
+    "ce39aae665d35450"
+   ],
+   [
+    "house: carriers' hiring",
+    "after-base: join-table-2026-12",
+    "Carriers' hiring hall",
+    "e21aa72bcb3133b9"
+   ],
+   [
+    "house: animal trader",
+    "after-base: join-table-2026-12",
+    "Pack animal trader",
+    "800009135e8acc50"
+   ],
+   [
+    "house: river transport",
+    "after-base: join-table-2026-12",
+    "Barge and river transport company",
+    "eda8eb8bc71701e9"
+   ],
+   [
+    "house: craft guild",
+    "after-base: join-table-2026-12",
+    "Craft guilds (5-15)",
+    "eeb265c4d5af079a"
+   ],
+   [
+    "temple",
+    "after-base: join-table-2026-12",
+    "Cathedral (10,000+ only)",
+    "8af28bfea42b57ff"
+   ],
+   [
+    "house: grove council",
+    "after-base: join-table-2026-12",
+    "Elder Grove Council",
+    "e9653e761f668349"
+   ],
+   [
+    "house: academy",
+    "after-base: join-table-2026-12",
+    "Academy of magic",
+    "b9ab9dba0bb82d1c"
+   ],
+   [
+    "house: airship docking",
+    "after-base: join-table-2026-12",
+    "Airship docking (high magic)",
+    "ec5f8594fb62c39f"
+   ],
+   [
+    "house: dream parlor",
+    "after-base: join-table-2026-12",
+    "Dream parlors (high magic)",
+    "26d3b5a0047061ec"
+   ],
+   [
+    "house: adventurers' charter",
+    "after-base: join-table-2026-12",
+    "Adventurers' charter hall",
+    "3f18f0afc6cbb831"
+   ],
+   [
+    "quarters",
+    "after-base: join-table-2026-12",
+    "Dungeon delving supply district",
+    "d71f2b4d9d1ff1a2"
+   ],
+   [
+    "market",
+    "after-base: join-table-2026-12",
+    "Slave market district",
+    "74a38cc7536fc631"
+   ],
+   [
+    "quarters",
+    "after-base: join-table-2026-12",
+    "Slave market district",
+    "74a38cc7536fc631"
    ]
   ],
   "src/data/cultureProfiles.js": [
@@ -4547,6 +4708,48 @@
     "after-base: whole-copy-2026-12",
     "the academy has many masters",
     "803fd97ef671da57"
+   ],
+   [
+    "walls",
+    "after-base: join-cause-2026-12",
+    "Until the siege ends, nothing about the walls or the watch is decided without {rival}.",
+    "8854559e4f7dd9e0"
+   ],
+   [
+    "watch",
+    "after-base: join-cause-2026-12",
+    "Until the siege ends, nothing about the walls or the watch is decided without {rival}.",
+    "8854559e4f7dd9e0"
+   ],
+   [
+    "siege",
+    "after-base: join-cause-2026-12",
+    "Until the siege ends, nothing about the walls or the watch is decided without {rival}.",
+    "8854559e4f7dd9e0"
+   ],
+   [
+    "war",
+    "after-base: join-cause-2026-12",
+    "Until the war ends, nothing about soldiers or supplies is decided without {rival}.",
+    "a76baffc0eb7bd4d"
+   ],
+   [
+    "armedForce",
+    "after-base: join-cause-2026-12",
+    "Until the war ends, nothing about soldiers or supplies is decided without {rival}.",
+    "a76baffc0eb7bd4d"
+   ],
+   [
+    "watch",
+    "after-base: join-cause-2026-12",
+    "Until the attacks stop, nothing about the watch or the roads is decided without {rival}.",
+    "a63cdd48f5881a5c"
+   ],
+   [
+    "famine",
+    "after-base: join-cause-2026-12",
+    "Until the famine ends, nothing about food is decided without {rival}.",
+    "850650de075ed27b"
    ]
   ],
   "src/data/historyData.js": [
@@ -7761,6 +7964,12 @@
     "family",
     "the theatre manager",
     "89a9091a9c07f2b4"
+   ],
+   [
+    "house: jeweller",
+    "after-base: join-table-2026-12",
+    "Armourers, swordsmiths, jewellers. Separate guilds.",
+    "a9ba6ad20aebb058"
    ]
   ],
   "src/data/magicTraditionHouses.js": [
@@ -9409,6 +9618,32 @@
     "54c7c03364bfc79a"
    ]
   ],
+  "src/data/readyLines/eventTellings.js": [
+   [
+    "siege",
+    "after-base: join-cause-2026-12",
+    "The siege was broken by patience. Everything was shared out by hand, and nobody was let off the watch.",
+    "485023e3cc5c8c95"
+   ],
+   [
+    "watch",
+    "after-base: join-cause-2026-12",
+    "The siege was broken by patience. Everything was shared out by hand, and nobody was let off the watch.",
+    "485023e3cc5c8c95"
+   ],
+   [
+    "siege",
+    "after-base: join-cause-2026-12",
+    "For as long as the siege lasted, neighbours who had not spoken for years cooked over one fire. Some of them have spoken ",
+    "153b3d5d735bbbca"
+   ],
+   [
+    "siege",
+    "after-base: join-cause-2026-12",
+    "The siege ended in a night. The fires burned on in the enemy's camp, and in the morning there was nobody beside them. Pe",
+    "d5b02cc8ae881731"
+   ]
+  ],
   "src/data/readyLines/founding.js": [
    [
     "house: potter",
@@ -10073,6 +10308,14 @@
     "f4adaecee6e6b957"
    ]
   ],
+  "src/data/readyLines/powerOthers.js": [
+   [
+    "famine",
+    "after-base: join-cause-2026-12",
+    "Everyone is polite to them this season, and no one expects that to outlast the hunger.",
+    "4900d43ea3ad0971"
+   ]
+  ],
   "src/data/readyLines/powerTies.js": [
    [
     "occupation",
@@ -10719,28 +10962,34 @@
   ],
   "src/data/sampleSettlements.js": [
    [
-    "docks",
-    "implied",
-    "A harbour town with docks and a harbour master, where the merchants hold power.",
-    "9fdf83fa64375b68"
-   ],
-   [
     "house: common grazing",
     "family",
     "A mountain village on a through road, where the good timber has been cut faster than it can grow back, and the farms, th",
     "bb63865be0b95895"
    ],
    [
-    "house: mine",
-    "family",
-    "A mountain city built on iron, where the merchant guilds hold power and the mines now give up too little ore.",
-    "9ebc90473b286891"
+    "docks",
+    "after-base: join-probe-2026-12",
+    "A harbour town with docks and a harbour master, where the merchants and the church hold power and all the iron comes fro",
+    "417142c2b09b71b4"
    ],
    [
-    "house: merchant guild",
-    "family",
-    "A mountain city built on iron, where the merchant guilds hold power and the mines now give up too little ore.",
-    "9ebc90473b286891"
+    "temple",
+    "after-base: join-probe-2026-12",
+    "A harbour town with docks and a harbour master, where the merchants and the church hold power and all the iron comes fro",
+    "417142c2b09b71b4"
+   ],
+   [
+    "temple",
+    "after-base: join-probe-2026-12",
+    "Merchants and church",
+    "4529b41eb7cf8630"
+   ],
+   [
+    "house: mine",
+    "after-base: join-probe-2026-12",
+    "A mountain city at a crossroads, where the merchants are a power and the iron mines are worked out.",
+    "9a1498a4239cd314"
    ]
   ],
   "src/data/spatialData.js": [
@@ -18801,6 +19050,14 @@
     "dd519b61b9d2fb79"
    ]
   ],
+  "src/domain/display/descWordsBritish.js": [
+   [
+    "mill",
+    "after-base: join-table-2026-12",
+    "The grain goes to the manor's mill or the next village's. Grinding at home is often against the law.",
+    "a5089c7f94e89873"
+   ]
+  ],
   "src/domain/display/dossierViewModel.js": [
    [
     "granary",
@@ -19575,6 +19832,12 @@
     "after-base: whole-copy-2026-12",
     "Scores of temples, from fifty to a hundred and more. The faith reaches every street of the city.",
     "88469ee2db6e6d53"
+   ],
+   [
+    "house: jeweller",
+    "after-base: join-table-2026-12",
+    "Armourers, swordsmiths, jewellers. Separate guilds.",
+    "a9ba6ad20aebb058"
    ]
   ],
   "src/domain/display/institutionDisplayName.js": [
@@ -23123,6 +23386,84 @@
     "family",
     "the pre-approved *theatre was confessed, and",
     "c51bea9368d40103"
+   ],
+   [
+    "house: craft guild",
+    "after-base: join-table-2026-12",
+    "*organized craft guilds",
+    "76c95e52617bb149"
+   ],
+   [
+    "watch",
+    "after-base: join-table-2026-12",
+    "an *organization the watch",
+    "a3ce1d909a385baa"
+   ],
+   [
+    "quarters",
+    "after-base: join-table-2026-12",
+    "disperses to *neighbouring districts",
+    "f0e6aa497529bcda"
+   ],
+   [
+    "temple",
+    "after-base: join-table-2026-12",
+    "funds *towards the temple",
+    "3fbee58015fddc1a"
+   ],
+   [
+    "docks",
+    "after-base: join-table-2026-12",
+    "its *harbour trade is",
+    "50b4c018e0033a1a"
+   ],
+   [
+    "market",
+    "after-base: join-table-2026-12",
+    "markets and *rumour",
+    "aecb99fd08bfbac0"
+   ],
+   [
+    "militia",
+    "after-base: join-table-2026-12",
+    "militia *towards full mobilization",
+    "4402805e83b66da7"
+   ],
+   [
+    "mill",
+    "after-base: join-table-2026-12",
+    "rattle *towards the mills",
+    "1907665158158364"
+   ],
+   [
+    "house: smuggling",
+    "after-base: join-table-2026-12",
+    "smuggling and *favours",
+    "3c7a4ca2498522e0"
+   ],
+   [
+    "house: smuggling",
+    "after-base: join-table-2026-12",
+    "smuggling, *favours, and protection",
+    "c27e55fc75dc08a9"
+   ],
+   [
+    "clergy",
+    "after-base: join-table-2026-12",
+    "sustained by *travelling clergy",
+    "bbd34b13d5bb04e0"
+   ],
+   [
+    "docks",
+    "after-base: join-table-2026-12",
+    "the *harbour breathes again",
+    "c6c229f99cc0aa9a"
+   ],
+   [
+    "house: warehouse",
+    "after-base: join-table-2026-12",
+    "trade *centres need warehouse",
+    "51225959a0652cbb"
    ]
   ],
   "src/domain/display/tradeFlowEconomics.js": [
@@ -24001,6 +24342,30 @@
     "word",
     "Held under this occupying power",
     "710a4f772026f68b"
+   ],
+   [
+    "siege",
+    "after-base: join-cause-2026-12",
+    "Until the siege ends",
+    "7cd2e9ba75d6e361"
+   ],
+   [
+    "war",
+    "after-base: join-cause-2026-12",
+    "Until the war ends",
+    "cb6be5101ee7d673"
+   ],
+   [
+    "famine",
+    "after-base: join-cause-2026-12",
+    "Until the famine ends",
+    "78c6337f241bd9b4"
+   ],
+   [
+    "occupation",
+    "after-base: join-cause-2026-12",
+    "Until the occupation ends",
+    "b0b45d4683ceda86"
    ]
   ],
   "src/domain/edit/directions.js": [
@@ -25675,6 +26040,14 @@
     "implied",
     "Clergy rule; their faith gives them the right to, and the temple's calendar sets the year.",
     "d89a2cb0b2d5f0e2"
+   ]
+  ],
+  "src/domain/seat/majorPowers.js": [
+   [
+    "practitioner",
+    "after-base: join-table-2026-12",
+    "Magical practitioners are consulted but not formally empowered. Their influence is advisory, transactional, and quietly ",
+    "95f82a94acb58095"
    ]
   ],
   "src/domain/seat/readerFace.js": [
@@ -32608,13 +32981,33 @@
  },
  "strips": [
   [
-   "src/components/admin/AdminSimTuningPanel.jsx",
-   "data.warnings",
+   "src/components/AiAnalystPanel.jsx",
+   "musings",
    "not-a-draw"
   ],
   [
-   "src/components/AiAnalystPanel.jsx",
-   "musings",
+   "src/components/InterviewPanel.jsx",
+   "(Array.isArray(segments) ? segments : [])",
+   "not-a-draw"
+  ],
+  [
+   "src/components/SettlementsPanel.jsx",
+   "[persistence, reactivationError].filter(error => error && !rowShown(error))",
+   "not-a-draw"
+  ],
+  [
+   "src/components/TonightSheet.jsx",
+   "sheet.facts",
+   "not-a-draw"
+  ],
+  [
+   "src/components/TonightSheet.jsx",
+   "sheet.hooks",
+   "not-a-draw"
+  ],
+  [
+   "src/components/admin/AdminSimTuningPanel.jsx",
+   "data.warnings",
    "not-a-draw"
   ],
   [
@@ -32668,16 +33061,6 @@
    "not-a-draw"
   ],
   [
-   "src/components/InterviewPanel.jsx",
-   "(Array.isArray(segments) ? segments : [])",
-   "not-a-draw"
-  ],
-  [
-   "src/components/map/mapDirtyFingerprint.js",
-   "(s.labels || [])",
-   "not-a-draw"
-  ],
-  [
    "src/components/map/NpcTrailSection.jsx",
    "rows",
    "not-a-draw"
@@ -32690,6 +33073,11 @@
   [
    "src/components/map/RealmItemShadowDiagnostics.jsx",
    "REALM_ITEM_SOURCE_CLASSES",
+   "not-a-draw"
+  ],
+  [
+   "src/components/map/mapDirtyFingerprint.js",
+   "(s.labels || [])",
    "not-a-draw"
   ],
   [
@@ -32738,18 +33126,8 @@
    "not-a-draw"
   ],
   [
-   "src/components/SettlementsPanel.jsx",
-   "[persistence, reactivationError].filter(error => error && !rowShown(error))",
-   "not-a-draw"
-  ],
-  [
    "src/components/surveyor/CorpusFactoryPanel.jsx",
    "list",
-   "not-a-draw"
-  ],
-  [
-   "src/components/surveyor/surveyorPanelKit.jsx",
-   "musings",
    "not-a-draw"
   ],
   [
@@ -32758,13 +33136,8 @@
    "not-a-draw"
   ],
   [
-   "src/components/TonightSheet.jsx",
-   "sheet.facts",
-   "not-a-draw"
-  ],
-  [
-   "src/components/TonightSheet.jsx",
-   "sheet.hooks",
+   "src/components/surveyor/surveyorPanelKit.jsx",
+   "musings",
    "not-a-draw"
   ],
   [
@@ -32829,17 +33202,17 @@
   ],
   [
    "src/domain/display/tradeListDisplay.js",
+   "LUXURY_CLASS",
+   "not-a-draw"
+  ],
+  [
+   "src/domain/display/tradeListDisplay.js",
    "filterDeclared(declared, { facts: () => factsOf(settlement), poolId: `trade-list:${options.side || '",
    "not-a-draw"
   ],
   [
    "src/domain/display/tradeListDisplay.js",
    "filterDeclared(wanted, { facts: () => factsOf(settlement), poolId: 'income:revenues-off-the-lists', ",
-   "not-a-draw"
-  ],
-  [
-   "src/domain/display/tradeListDisplay.js",
-   "LUXURY_CLASS",
    "not-a-draw"
   ],
   [
@@ -32993,6 +33366,21 @@
    "not-a-draw"
   ],
   [
+   "src/domain/rumors/rumorWords.js",
+   "RUMOR_LINES[frame.pool]",
+   "after-base: join-table-2026-12"
+  ],
+  [
+   "src/domain/rumors/rumorWords.js",
+   "RUMOR_LINES[pool]",
+   "after-base: join-table-2026-12"
+  ],
+  [
+   "src/domain/rumors/rumorWords.js",
+   "readyWordsOf(s, id).filter((l) => l.text && !said.has(lineLettersOf(l.text)))",
+   "after-base: join-table-2026-12"
+  ],
+  [
    "src/domain/summary/tonightAtTheTable.js",
    "rankedHooks.slice(0, 2)",
    "not-a-draw"
@@ -33091,6 +33479,11 @@
    "src/generators/historyGenerator.js",
    "filterDeclared(tension.plotHooks, { facts: hookFacts, poolId: `historyData:HISTORICAL_EVENTS_DATA.pl",
    "not-a-draw"
+  ],
+  [
+   "src/generators/npcStructure.js",
+   "Object.values(CONSTRAINT_VARIANTS).flat().filter((row) => !row.text.includes('{') && (row.needs.leng",
+   "after-base: join-table-2026-12"
   ],
   [
    "src/generators/people/goals.js",

@@ -32,7 +32,6 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, relative } from 'node:path';
 import { describe, expect, test } from 'vitest';
-import { everyRow } from '../helpers/everyRow.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -101,10 +100,10 @@ describe('P-6 — resolveTerrain is the ONE terrain read on the display surfaces
     expect(chain).toMatch(/terrainOrNull\(cfg\.terrain\)/);
   });
 
-  test('$rel imports domain/resolveTerrain.js', () => everyRow(ROUTED, ({ rel }) => {
+  test.each(ROUTED)('$rel imports domain/resolveTerrain.js', ({ rel }) => {
     // src files reach it as ../domain/…; api/ files as ../src/domain/….
     expect(codeOf(join(ROOT, rel))).toMatch(/from '(\.\.\/)+(src\/)?domain\/resolveTerrain\.js'/);
-  }));
+  });
 
   test('the two heads of a shared settlement read no terrain, in any spelling', () => {
     for (const rel of READS_NO_TERRAIN) {
@@ -115,7 +114,7 @@ describe('P-6 — resolveTerrain is the ONE terrain read on the display surfaces
     }
   });
 
-  test('$rel reads neither config.terrain nor geography.terrain', () => everyRow(ROUTED, ({ rel }) => {
+  test.each(ROUTED)('$rel reads neither config.terrain nor geography.terrain', ({ rel }) => {
     const code = codeOf(join(ROOT, rel));
     // LIVENESS ANCHOR: a moved/renamed file (or an over-greedy stripper) would leave
     // `code` empty, and both exclusions below would pass for that wrong reason. Every
@@ -128,26 +127,26 @@ describe('P-6 — resolveTerrain is the ONE terrain read on the display surfaces
     expect(code, `${rel} reads geography.terrain again — resolveSettlementTerrain owns that leg`)
       // anchored: same import liveness anchor
       .not.toMatch(/geography\s*\??\.\s*terrain\b/);
-  }));
+  });
 
-  test('$rel has only its enumerated non-config .terrain receivers', () => everyRow(ROUTED, ({ rel, allowedReceivers }) => {
+  test.each(ROUTED)('$rel has only its enumerated non-config .terrain receivers', ({ rel, allowedReceivers }) => {
     const found = [...codeOf(join(ROOT, rel)).matchAll(/([A-Za-z_$][\w$]*)\s*\??\.\s*terrain\b/g)].map((m) => m[1]);
     const unexpected = [...new Set(found)].filter((name) => !allowedReceivers.includes(name));
     expect(unexpected, `${rel} grew a raw terrain read on: ${unexpected.join(', ')}`).toEqual([]);
-  }));
+  });
 
-  test('%s reads no terrain in any spelling', () => everyRow(NO_TERRAIN, (rel) => {
+  test.each(NO_TERRAIN)('%s reads no terrain in any spelling', (rel) => {
     const code = codeOf(join(ROOT, rel));
     expect(code, `${rel} read as empty`).toMatch(/sharedDossierLine/);
     expect(/terrain/i.test(code), `${rel} reads a terrain again: route it through resolveTerrain and list it in ROUTED`).toBe(false);
-  }));
+  });
 
-  test('%s reads no terrain at all', () => everyRow(NONE, (rel) => {
+  test.each(NONE)('%s reads no terrain at all', (rel) => {
     const code = codeOf(join(ROOT, rel));
     expect(code, `${rel} read as empty`).toMatch(/sharedDossierLine\(/);
     // anchored: the call above proves `code` is the live file
     expect(code).not.toMatch(/terrain/i);
-  }));
+  });
 
   test('THE DENOMINATOR: nothing under src/ OR api/ reads config.terrain any more', () => {
     // ZERO, not one: resolveTerrain.js holds the legacy leg under the parameter

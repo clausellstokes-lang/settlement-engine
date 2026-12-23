@@ -15,7 +15,8 @@
  * (`engineRemote.js :: runRemoteRegenSection`, as `settlementRegenAction.js` calls it) post their
  * bodies to a capturing fetch. Measured at this writing: the largest rest is 3,540 B for
  * `regenSection` and 3,514 B for `derive`, against 32,768. Those bodies are then posted to the
- * REAL handler (e2e/support/engineFunction.js) and are served.
+ * REAL handler (e2e/support/engineFunction.js) and are served. Both ops are an account's own, so
+ * every body here is posted signed in; one client is made, to know the account.
  */
 import { describe, it, expect, vi, beforeAll } from 'vitest';
 
@@ -74,14 +75,14 @@ beforeAll(async () => {
 
 const post = (body) => new Request('https://edge.test/functions/v1/engine-generate', {
   method: 'POST',
-  headers: { 'Content-Type': 'application/json', 'user-agent': UA, 'cf-connecting-ip': '203.0.113.9' },
+  headers: { 'Content-Type': 'application/json', 'user-agent': UA, 'cf-connecting-ip': '203.0.113.9', Authorization: 'Bearer jwt-u1' },
   body: typeof body === 'string' ? body : JSON.stringify(body),
 });
 
 /** The handler's answer and how many service-role clients it made. */
 async function answer(body) {
   let made = 0;
-  const admin = adminDouble();
+  const admin = adminDouble({ users: { 'jwt-u1': 'user-1' } });
   const res = await fn.handleEngineGenerate(post(body), { adminClient: () => { made += 1; return admin(); } });
   const reply = await res.json();
   return { status: res.status, reply, made };
@@ -95,32 +96,32 @@ function hostileList() {
 }
 
 describe('every metered op holds the body outside its bags to 32 KB', () => {
-  it('derive: a config past 32 KB outside its toggle bags is refused 413 before any client', async () => {
+  it('derive: a config past 32 KB outside its toggle bags is refused 413', async () => {
     const { status, reply, made } = await answer({ op: 'derive', seed: 's', config: { settType: 'city', nearbyResources: hostileList() } });
     expect(status).toBe(413);
     expect(reply).toEqual({ error: 'payload_too_large', maxBytes: REST_CAP });
-    expect(made, 'refused on bytes, before identity, the meter or any generation').toBe(0);
+    expect(made, 'the client that knows the account, and no other').toBe(1);
   }, 120_000);
 
-  it('derive: a key past 32 KB beside the pins bag is refused 413 before any client', async () => {
+  it('derive: a key past 32 KB beside the pins bag is refused 413', async () => {
     const { status, reply, made } = await answer({ op: 'derive', seed: 's', config: { settType: 'city' }, pins: {}, extra: hostileList() });
     expect(status).toBe(413);
     expect(reply).toEqual({ error: 'payload_too_large', maxBytes: REST_CAP });
-    expect(made).toBe(0);
+    expect(made).toBe(1);
   }, 120_000);
 
-  it('regenSection: a config past 32 KB outside its toggle bags is refused 413 before any client', async () => {
+  it('regenSection: a config past 32 KB outside its toggle bags is refused 413', async () => {
     const { status, reply, made } = await answer({ op: 'regenSection', section: 'npcs', settlement: {}, config: { nearbyResources: hostileList() } });
     expect(status).toBe(413);
     expect(reply).toEqual({ error: 'payload_too_large', maxBytes: REST_CAP });
-    expect(made).toBe(0);
+    expect(made).toBe(1);
   }, 120_000);
 
-  it('regenSection: a key past 32 KB beside the settlement and locks bags is refused 413 before any client', async () => {
+  it('regenSection: a key past 32 KB beside the settlement and locks bags is refused 413', async () => {
     const { status, reply, made } = await answer({ op: 'regenSection', section: 'history', settlement: {}, locks: {}, config: {}, extra: hostileList() });
     expect(status).toBe(413);
     expect(reply).toEqual({ error: 'payload_too_large', maxBytes: REST_CAP });
-    expect(made).toBe(0);
+    expect(made).toBe(1);
   }, 120_000);
 
   it('the record bags keep the whole-body cap: pins, settlement and locks past 32 KB are admitted, past 2 MiB refused', async () => {

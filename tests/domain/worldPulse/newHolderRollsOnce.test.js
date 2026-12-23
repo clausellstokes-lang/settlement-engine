@@ -20,7 +20,6 @@ import { blocLeansOn } from '../../../src/domain/seat/blocRows.js';
 import { ownKindOf } from '../../../src/domain/seat/seatTable.js';
 import { AFFORDANCE_MANIFEST } from '../../../src/domain/events/affordanceManifest.js';
 import { foldedOf, seatedAs } from '../../helpers/seatedTown.js';
-import { everyRow } from '../../helpers/everyRow.js';
 
 const TIERS = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
 /** @type {any[]} */
@@ -61,7 +60,7 @@ describe('(a) and (b) the seat passes to another power', () => {
     expect(COUPS.filter(([label]) => label.endsWith('born')).length).toBeGreaterThan(9);
   });
 
-  test('every row: %s', () => everyRow(COUPS, (_label, s) => {
+  test.each(COUPS)('%s', (_label, s) => {
     const winner = challengerOf(s);
     const deposed = seatPowerOf(s);
     const stored = JSON.stringify(s);
@@ -83,7 +82,7 @@ describe('(a) and (b) the seat passes to another power', () => {
     expect(JSON.stringify(s)).toBe(stored);
     // the power in the seat takes nothing from itself
     expect(transferRulingPower(next, winner, { cause: 'coup', tick: 8 }).error).toBe('already_governing');
-  }));
+  });
 
   test('another moment is another roll: over many changes a power rules in more ways than one', () => {
     const [, s] = /** @type {[string, any]} */ (COUPS.find(([label]) => label.startsWith('city')));
@@ -116,7 +115,7 @@ describe('a bloc never holds a seat the ranking decided', () => {
 });
 
 describe('(c) an occupation', () => {
-  test('every row: %s', () => everyRow(TOWNS, (_label, s) => {
+  test.each(TOWNS)('%s', (_label, s) => {
     const seated = installOccupationAuthority(s, 'Ironhold occupation authority');
     const conquered = /** @type {any} */ (transferRulingPower(seated, 'Ironhold occupation authority', { cause: 'conquest', tick: 4 }));
     expect(conquered.error).toBe(null);
@@ -139,7 +138,7 @@ describe('(c) an occupation', () => {
     expect([seatPowerOf(back), governmentNameOf(back), seat.way, seat.title, seat.kind, seat.standing]).toEqual([seatPowerOf(s), standingGovernmentOf(s)?.name, was.way, was.title, was.kind, null]);
     expect(seat.officePart).toBeCloseTo(officeWithoutCrisis(was), 6);
     expect(rowsOf(back).some((/** @type {any} */ f) => f.faction === OCCUPIERS)).toBe(false);
-  }));
+  });
 });
 
 describe('(d) a crisis that ends', () => {
@@ -160,7 +159,7 @@ describe('(d) a crisis that ends', () => {
     expect([led.seat.kind, led.seat.way === 'crown' ? null : led.government]).toEqual(['military', led.seat.way === 'crown' ? null : 'War Council']);
   });
   const council = (/** @type {number} */ part) => ({ kind: 'under_siege', part, government: { way: 'council', box: null, name: 'War Council', title: null, desc: null, modifier: null, modifiers: [], verdicts: null } });
-  test('every row: %s', () => everyRow(TOWNS, (_label, town) => {
+  test.each(TOWNS)('%s', (_label, town) => {
     const s = { ...town, stress: [{ type: 'under_siege', label: 'Under siege' }], stressors: undefined, stresses: undefined };
     const besieged = { ...s, powerStructure: withCrisis(s.powerStructure, /** @type {any} */ (council(0.2))) };
     expect(governmentNameOf(besieged)).toBe('War Council');
@@ -172,5 +171,5 @@ describe('(d) a crisis that ends', () => {
     const two = { ...besieged, stress: [...besieged.stress, { type: 'wartime' }] };
     const war = /** @type {any} */ (crisisResolve({ settlement: two, event: /** @type {any} */ ({ id: 'e2', type: 'RESOLVE_STRESSOR', targetId: 'wartime', payload: { stressorType: 'wartime' } }) })).settlement;
     expect(governmentNameOf(war)).toBe('War Council');
-  }));
+  });
 });

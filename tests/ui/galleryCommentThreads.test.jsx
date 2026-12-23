@@ -99,6 +99,17 @@ describe('R2: the threads, the order, the pin and the pages on the page', () => 
     expect(replyToGalleryComment).toHaveBeenCalledWith('c1', '@Ann_Writes agreed');
   });
 
+  test('a reply refused by a pause names its ticket, and what was written stands (263)', async () => {
+    const words = "You can't comment until your ticket SF-000123 is resolved. It's in your account, under \u201cSupport\u201d.";
+    replyToGalleryComment.mockRejectedValueOnce(new Error(words));
+    await mount([row('c1')]);
+    fireEvent.click(screen.getByRole('button', { name: 'Reply' }));
+    fireEvent.change(screen.getByPlaceholderText('Add a reply'), { target: { value: '@Ann_Writes agreed' } });
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Post reply' })); });
+    expect(screen.getByRole('alert').textContent).toBe(words);
+    expect(screen.getByPlaceholderText('Add a reply').value).toBe('@Ann_Writes agreed');
+  });
+
   test('a commenter shown as "A DM" can be answered but not named; Cancel closes the line', async () => {
     await mount([row('c1', { authorLabel: 'A DM' })]);
     fireEvent.click(screen.getByRole('button', { name: 'Reply' }));

@@ -10,8 +10,10 @@
  *   - flow-f-single-dossier.spec.js        (single-dossier recovery, CONFIGURED mode)
  *   - regional-causality.spec.js           (campaign UI, LOCAL mode)
  *
- * THREE dev servers boot for the suite (the third, :5175, is the FLAGGED client —
- * VITE_ENGINE_REMOTE=true — for e2e/engine-remote-flagged.spec.js; see FLAGGED_URL below):
+ * FOUR dev servers boot for the suite (the third, :5175, is the FLAGGED client —
+ * VITE_ENGINE_REMOTE=true — for e2e/engine-remote-flagged.spec.js; see FLAGGED_URL below; the
+ * fourth, :5177, is the CONFIGURED client with the check of a person on, for
+ * e2e/human-check.spec.js; see HUMAN_CHECK_URL below):
  *   - :5173 — the default LOCAL-data server (VITE_E2E_LOCAL_DATA=true from
  *     .env.e2e). Here `isConfigured` is false, so auth uses the
  *     `settlement_mock_auth` localStorage seam and saves round-trip through
@@ -49,6 +51,19 @@ export const CONFIGURED_URL = `http://localhost:${CONFIGURED_PORT}`;
 const FLAGGED_PORT = 5175;
 export const FLAGGED_URL = `http://localhost:${FLAGGED_PORT}`;
 export const FLAGGED_ENGINE_URL = `${FLAGGED_URL}/functions/v1/engine-generate`;
+
+// Fourth server: the CONFIGURED client WITH THE CHECK OF A PERSON ON (src/lib/humanCheck.js). Its key is a word of this
+// file's own: e2e/human-check.spec.js answers the widget's script from a stand-in, so nothing is sent to Cloudflare.
+const HUMAN_CHECK_PORT = 5177;
+export const HUMAN_CHECK_URL = `http://localhost:${HUMAN_CHECK_PORT}`;
+
+// Trial of the chair's: every dev server is the client that forges on the server, answered by the real handler on :5180.
+const ENGINE_PORT = 5180;
+const throughTheServer = (/** @type {string} */ origin) => ({
+  VITE_ENGINE_REMOTE: 'true',
+  VITE_ENGINE_GENERATE_URL: `${origin}/functions/v1/engine-generate`,
+  E2E_ENGINE_SERVER: `http://localhost:${ENGINE_PORT}`,
+});
 
 export default defineConfig({
   testDir: './e2e',
@@ -121,6 +136,14 @@ export default defineConfig({
   // already running on a port, reuse it (interactive dev loop).
   webServer: [
     {
+      command: 'node e2e/support/engineServer.mjs',
+      url: `http://localhost:${ENGINE_PORT}/ready`,
+      timeout: 60_000,
+      reuseExistingServer: !process.env.CI,
+      stdout: 'ignore',
+      stderr: 'pipe',
+    },
+    {
       // Default LOCAL-data server (VITE_E2E_LOCAL_DATA=true via .env.e2e).
       command: 'npm run dev -- --mode e2e',
       url: BASE_URL,
@@ -128,6 +151,7 @@ export default defineConfig({
       reuseExistingServer: !process.env.CI,
       stdout: 'ignore',
       stderr: 'pipe',
+      env: throughTheServer(`http://localhost:${PORT}`),
     },
     {
       // Supabase-CONFIGURED server for flow-e/flow-f. Dummy credentials + no
@@ -144,6 +168,7 @@ export default defineConfig({
         VITE_SUPABASE_URL: 'https://mock.supabase.co',
         VITE_SUPABASE_ANON_KEY: 'mock-anon-key-for-e2e',
         VITE_E2E_LOCAL_DATA: 'false',
+        ...throughTheServer(CONFIGURED_URL),
       },
     },
     {
@@ -157,6 +182,22 @@ export default defineConfig({
       env: {
         VITE_ENGINE_REMOTE: 'true',
         VITE_ENGINE_GENERATE_URL: FLAGGED_ENGINE_URL,
+      },
+    },
+    {
+      // The CONFIGURED client with the check of a person on, for e2e/human-check.spec.js.
+      command: `npm run dev -- --mode e2e --port ${HUMAN_CHECK_PORT} --strictPort`,
+      url: HUMAN_CHECK_URL,
+      timeout: 60_000,
+      reuseExistingServer: !process.env.CI,
+      stdout: 'ignore',
+      stderr: 'pipe',
+      env: {
+        VITE_SUPABASE_URL: 'https://mock.supabase.co',
+        VITE_SUPABASE_ANON_KEY: 'mock-anon-key-for-e2e',
+        VITE_E2E_LOCAL_DATA: 'false',
+        VITE_TURNSTILE_SITE_KEY: 'e2e-human-check',
+        ...throughTheServer(HUMAN_CHECK_URL),
       },
     },
   ],

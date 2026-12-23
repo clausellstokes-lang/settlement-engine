@@ -18,7 +18,6 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { resolve, join } from 'node:path';
-import { everyRow } from '../helpers/everyRow.js';
 
 const FN_DIR = resolve(process.cwd(), 'supabase', 'functions');
 const read = (name) => {
@@ -47,7 +46,7 @@ describe('AI metering census — every credit-spending surface writes ai_usage_e
     expect(SPENDING.length).toBeGreaterThanOrEqual(10);
   });
 
-  it('%s meters its spend into ai_usage_events (COGS row per call)', () => everyRow(SPENDING, (name) => {
+  it.each(SPENDING)('%s meters its spend into ai_usage_events (COGS row per call)', (name) => {
     const src = read(name);
     expect(spendsCredits(src), `${name} spends credits`).toBe(true);
     expect(
@@ -55,7 +54,7 @@ describe('AI metering census — every credit-spending surface writes ai_usage_e
       `${name} spends credits but writes NO ai_usage_events row — its COGS escape the `
       + `economics readouts and the global spend-cap sums. Add the best-effort meter() insert.`,
     ).toBe(true);
-  }));
+  });
 
   it('the metering detector rejects a non-metering surface (self-check)', () => {
     // Prove the regex means "clean", not "scanner broke": a source with a spend but no
