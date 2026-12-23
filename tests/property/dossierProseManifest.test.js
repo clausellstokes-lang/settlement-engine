@@ -217,11 +217,13 @@ describe('the composed-prose manifest — the DRIFT corpus, both audiences', () 
     // Towns unmoved at 516/3/3/3.
     // 72,614 -> 84,550 (402/390/394 -> 402/392/396) at THE WHOLE COPY OF 2026-12-22 (record docs/shift-records/2026-12-22-the-whole-copy-dossier-prose-manifest.json,
     // DIAL 1): the two new cultures bring 84 configurations (516 -> 600 towns), the rest the record's causes.
+    // 84,550 -> 84,313 (402/392/396 -> 406/406/400) at THE SECOND RECORDING OF 2026-12-23 (record docs/shift-records/2026-12-23-the-second-recording-dossier-prose-manifest.json,
+    // DIAL 5): the towns' own facts move by the record's causes; no written line of the composed prose changed. Towns unmoved at 600/3/3/3.
     expect(tally, 'the DRIFT corpus by seed, cells and towns').toEqual({
-      'golden-master-v3': { cells: 84_550, towns: 600 },
-      'gm-seed-a': { cells: 402, towns: 3 },
-      'gm-seed-b': { cells: 392, towns: 3 },
-      'gm-seed-c': { cells: 396, towns: 3 },
+      'golden-master-v3': { cells: 84_313, towns: 600 },
+      'gm-seed-a': { cells: 406, towns: 3 },
+      'gm-seed-b': { cells: 406, towns: 3 },
+      'gm-seed-c': { cells: 400, towns: 3 },
     });
     // The two halves must close against the figures every other arm here reads.
     expect(Object.values(tally).reduce((n, r) => n + r.cells, 0)).toBe(run.cells.length);
@@ -594,7 +596,9 @@ describe('the two controls no one-audience manifest can see', () => {
     // the DM reads v1 and the player's line is refused by its own declarations (above); the lawful direction still (player-only 0).
     // 214 -> 248 at THE WHOLE COPY OF 2026-12-22 (its record beside the others): 34 more, all in pools with lines for the DM alone (DS-ECO-6 198, DS-POW-6 50);
     // the lawful direction still (player-only 0).
-    expect(dmOnly.length, 'positions the DM sees and the player does not, pinned as lawful').toBe(248);
+    // 248 -> 289 at THE SECOND RECORDING OF 2026-12-23 (its record beside the others): 41 more, all in the same two blocks' pools with lines for the DM alone
+    // (DS-ECO-6 184, DS-POW-6 105, of which 49 are the capture reading's RECOVERING pool, drawn now where a town is safer); the lawful direction still (player-only 0).
+    expect(dmOnly.length, 'positions the DM sees and the player does not, pinned as lawful').toBe(289);
     // The paired control on the direction split itself, so it cannot go vacuous.
     const synthetic = new Map([['a', { dm: {} }], ['b', { player: {} }], ['c', { dm: {}, player: {} }]]);
     expect([...synthetic].filter(([, seat]) => seat.player && !seat.dm).map(([at]) => at),
