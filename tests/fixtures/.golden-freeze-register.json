@@ -257,7 +257,7 @@
       "suite": "tests/property/demographicsLifecycleGolden.test.js",
       "recordEnv": "UPDATE_GOLDEN",
       "proofForm": null,
-      "sha256": "8a64fe3838c34fbf6d0297f0b6926e8790016919ca9a025d9d0172b80a36b3c6",
+      "sha256": "b2d37806cad7a3823157c6dc13b440f022fcf6a775fe5951fef6aa68b675667b",
       "rows": 4,
       "seedSet": null,
       "distinctFloor": null,
