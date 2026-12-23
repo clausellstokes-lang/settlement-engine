@@ -4,7 +4,7 @@
  */
 import { useCallback, useEffect, useState } from 'react';
 import Segmented from '../../primitives/Segmented.jsx';
-import { SP } from '../../theme.js';
+import { CARD, SP } from '../../theme.js';
 import { UsageProvider } from './UsageData.jsx';
 import UsageFilterBar from './UsageFilterBar.jsx';
 import OverviewTab from './OverviewTab.jsx';
@@ -28,15 +28,22 @@ export default function UsagePage({ accounts = null, server = null }) {
 
   const open = (/** @type {string} */ next, /** @type {string} */ table) => { setTab(next); setTarget({ table }); };
   useEffect(() => {
-    if (!target) return;
-    const table = document.getElementById(`usage-${target.table}`);
-    table?.scrollIntoView?.({ block: 'start' });
-    table?.focus({ preventScroll: true });
+    const table = target && document.getElementById(`usage-${target.table}`);
+    const page = table?.closest('[data-testid]');
+    if (!table || !page) return undefined;
+    const bring = () => { table.scrollIntoView?.({ block: 'start' }); table.focus({ preventScroll: true }); };
+    bring();
+    // The tables above it grow as their rows come in, so it is brought into sight once more when the last one stands.
+    const waiting = () => page.querySelector('[data-loading]');
+    if (!waiting()) return undefined;
+    const watch = new MutationObserver(() => { if (!waiting()) { watch.disconnect(); bring(); } });
+    watch.observe(page, { childList: true, subtree: true });
+    return () => watch.disconnect();
   }, [target]);
 
   return (
     <UsageProvider choice={choice} stamp={stamp}>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: SP.md, minWidth: 0 }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: SP.md, minWidth: 0, background: CARD, padding: SP.md }}>
         <UsageFilterBar choice={choice} onChange={change} onRefresh={() => setStamp((n) => n + 1)} />
         <div style={{ overflowX: 'auto' }}>
           <Segmented size="sm" ariaLabel="Parts of the page" options={TABS} value={tab} onChange={setTab} />

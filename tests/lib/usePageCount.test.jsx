@@ -11,6 +11,16 @@ vi.mock('../../src/lib/usage.js', () => ({
 let clock = 0;
 let sight = 'visible';
 /** @type {any} */ let mod;
+// Each case loads the module anew, as a page load does; the listeners of its module leave the window and the document with it.
+const LEAVING = ['visibilitychange', 'pagehide', 'pageshow'];
+/** @type {[EventTarget, string, any, any][]} */ const heard = [];
+function collect(/** @type {EventTarget} */ target) {
+  const add = target.addEventListener.bind(target);
+  vi.spyOn(target, 'addEventListener').mockImplementation((type, fn, options) => {
+    if (LEAVING.includes(type)) heard.push([target, type, fn, options]);
+    add(type, fn, options);
+  });
+}
 const turn = () => act(async () => { await Promise.resolve(); });
 const see = (state) => { sight = state; document.dispatchEvent(new Event('visibilitychange')); };
 
@@ -18,10 +28,14 @@ beforeEach(async () => {
   told.length = 0; clock = 0; sight = 'visible';
   vi.spyOn(performance, 'now').mockImplementation(() => clock);
   vi.spyOn(document, 'visibilityState', 'get').mockImplementation(() => /** @type {any} */ (sight));
+  collect(window); collect(document);
   vi.resetModules();
   mod = await import('../../src/hooks/usePageCount.js');
 });
-afterEach(() => { cleanup(); vi.restoreAllMocks(); });
+afterEach(() => {
+  cleanup(); vi.restoreAllMocks();
+  for (const [target, type, fn, options] of heard.splice(0)) target.removeEventListener(type, fn, options);
+});
 
 function Site({ view, tab }) { mod.useRoutePage(view); return tab ? <Page tab={tab} /> : null; }
 function Page({ tab }) { mod.useDossierPage(tab, false); return null; }

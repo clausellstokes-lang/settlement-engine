@@ -385,8 +385,7 @@ describe('THE BAR, LIVE: (1) and (2), what it is handed and what it decides', ()
       "import { crisisNamePrinted } from '../../domain/display/crisisNamePrinted.js';", // RE-AIMED (row 494)
       "import { formatCount } from '../../domain/formatNumber.js';", // RE-AIMED 2026-12-22 (RUN 2, rows 256 to 266, 690fbcc5b1): the bar reads no display label of its own; that import left
       "import { TIER_LABELS } from '../new/design';",
-      "import { threatDisplay, isCalmThreat } from '../map/settlementThreat.js';",
-      "import { EVENTS } from '../../lib/analytics.js';",
+      "import { threatDisplay, isCalmThreat } from '../map/settlementThreat.js';", // RE-AIMED (the telemetry, 2026-12-23): the bar counts through its rename alone, so the import of EVENTS left
       "import { t } from '../../copy/index.js';", // the steps' copy (`tx`) leaves with the steps (X-2 point 3 (a); signed, N-96)
       "import EditableInline from '../primitives/EditableInline.jsx';",
       "import { ClerksWord, Verb } from './Devices.jsx';",

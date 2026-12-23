@@ -113,6 +113,9 @@ const REASON_CLASSES = {
     + 'own has_surveyor_entitlement() answer (migration 210). It deliberately omits nothing the '
     + 'server admits and admits nothing the server refuses; the two lazy-chunk copies are kept '
     + 'byte-identical by tests/components/surveyorGateParity.test.js.',
+  'usage-totals':
+    'Names the KIND of account for the totals of how the site is used: one word of a closed '
+    + 'list, never a person. It opens and closes nothing.',
 };
 
 /**
@@ -180,6 +183,8 @@ const EXEMPTIONS = {
   'src/hooks/useFounderTileEligible.js': 'sell-to-the-tier',
   'src/hooks/useReferralIntent.js': 'sell-to-the-tier',
   'src/lib/auth.js': 'tier-producer',
+  // THE TELEMETRY (2026-12-23, the owner's order of 2026-12-22): a visit says its kind of account, for totals alone.
+  'src/lib/batchFacts.js': 'usage-totals',
   'src/lib/checkoutReconcile.js': 'tier-producer',
   'src/lib/pricingMoments.js': 'sell-to-the-tier',
   'src/lib/stripe.js': 'tier-producer',

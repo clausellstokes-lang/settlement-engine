@@ -638,6 +638,8 @@ const BASELINE_PATH = join(ROOT, 'tests/lint/.prose-numerics-baseline.json');
 // (floatInterpolation 113 -> 111); no row moved, none added.
 // JOINED (MERGE 1): both sets of rows leave, different files: 165 -> 159 (floatInterpolation 113 -> 109,
 // percentToken 36 -> 34).
+// THE OLDER TRENDS PANEL LEFT (telemetry, 2026-12-23): its two files' six rows leave with them: 151 -> 145
+// (floatInterpolation 105 -> 102, percentToken 33 -> 31, multiplier 5 -> 4); no row moved, none added.
 const WORDS_READ_AS_NUMBERS = Object.freeze([
   Object.freeze({
     path: 'src/components/organic/Devices.jsx',
@@ -671,11 +673,13 @@ function isWordReadAsNumber(hit) {
 // DIAL 4 (2026-12-23): 151 -> 148, floatInterpolation 105 -> 102: three rows of TownPersonPage.jsx left with their lines
 // (`{standing}`, `{engine.standing}`, the constraint's section). Two sentences were respelt ("per cent"), and the walk reads that
 // spelling too now (proseNumericsWalk.js), so their share rows stay; two rows only moved (PowerTab.jsx, TownBacksPage.jsx).
-const REVIEWED_TOTAL_CEILING = 148;
+// JOINED with the usage totals (2026-12-23): 148 -> 142 as the merged baseline holds, floatInterpolation 102 -> 99,
+// percentToken 33 -> 31, multiplier 5 -> 4: the older admin panels left with their rows.
+const REVIEWED_TOTAL_CEILING = 142;
 const REVIEWED_CATEGORY_CEILINGS = Object.freeze({
-  floatInterpolation: 102,
-  percentToken: 33,
-  multiplier: 5,
+  floatInterpolation: 99,
+  percentToken: 31,
+  multiplier: 4,
   twoDecimalScore: 8,
   pushIndirection: 0,
 });
@@ -1026,8 +1030,8 @@ describe('prose numerics live-tree ratchet (exact legacy identity, shrink-only)'
     const temporaryRegeneratedBaseline = JSON.parse(JSON.stringify(mutatedLive));
     expect(mutatedLive).toEqual(temporaryRegeneratedBaseline);
     expect(ceilingViolations(temporaryRegeneratedBaseline)).toEqual([
-      'total 149 exceeds reviewed ceiling 148',
-      'floatInterpolation 103 exceeds reviewed ceiling 102',
+      'total 143 exceeds reviewed ceiling 142',
+      'floatInterpolation 100 exceeds reviewed ceiling 99',
     ]);
   });
 
