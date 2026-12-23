@@ -1,0 +1,3288 @@
+{
+ "name": "Cnocby",
+ "tier": "village",
+ "population": 82,
+ "institutions": [
+  {
+   "category": "Economy",
+   "name": "Farmland",
+   "required": true,
+   "baseChance": 1,
+   "desc": "Farmed in open fields, the crops rotated.",
+   "tags": [
+    "essential",
+    "agriculture"
+   ],
+   "priorityCategory": "economy",
+   "source": "required",
+   "catalogId": "farmland"
+  },
+  {
+   "category": "Economy",
+   "name": "Common grazing land",
+   "required": true,
+   "baseChance": 1,
+   "desc": "Pasture the whole village grazes in common, lying beside the open fields.",
+   "tags": [
+    "essential",
+    "agriculture"
+   ],
+   "priorityCategory": "economy",
+   "source": "required",
+   "catalogId": "common_grazing_land"
+  },
+  {
+   "category": "Crafts",
+   "name": "Mill",
+   "required": true,
+   "baseChance": 1,
+   "desc": "Water or wind drives the grindstones, and with them goes the sole right to grind. Whoever keeps them tends to be the richest in the village, and the least loved.",
+   "tags": [
+    "essential",
+    "food"
+   ],
+   "priorityCategory": "crafts",
+   "source": "required",
+   "catalogId": "mill"
+  },
+  {
+   "category": "Crafts",
+   "name": "Blacksmith",
+   "required": false,
+   "baseChance": 0.9,
+   "desc": "A full-time smith. Indispensable for tools and shoeing.",
+   "tags": [
+    "metalwork"
+   ],
+   "priorityCategory": "crafts",
+   "source": "generated",
+   "catalogId": "blacksmith"
+  },
+  {
+   "category": "Crafts",
+   "name": "Carpenter",
+   "required": false,
+   "baseChance": 0.7,
+   "desc": "Builds houses, carts, furniture.",
+   "tags": [],
+   "priorityCategory": "crafts",
+   "source": "generated",
+   "catalogId": "carpenter"
+  },
+  {
+   "category": "Crafts",
+   "name": "Midwife",
+   "required": false,
+   "baseChance": 0.5,
+   "desc": "Attends births, handles the hard labours, and gives what women's care there is. No medical service in a settlement is called upon more.",
+   "tags": [
+    "healing"
+   ],
+   "priorityCategory": "crafts",
+   "source": "generated",
+   "catalogId": "midwife"
+  },
+  {
+   "category": "Religious",
+   "name": "Parish church",
+   "required": true,
+   "baseChance": 1,
+   "exclusiveGroup": "religiousCenter",
+   "desc": "Stone-built and central to everything. Tithing is not optional.",
+   "tags": [
+    "essential",
+    "religious",
+    "church"
+   ],
+   "priorityCategory": "religion",
+   "source": "required",
+   "catalogId": "parish_church"
+  },
+  {
+   "category": "Religious",
+   "name": "Graveyard",
+   "required": true,
+   "baseChance": 1,
+   "desc": "Hallowed ground about the church.",
+   "tags": [
+    "essential",
+    "religious"
+   ],
+   "priorityCategory": "religion",
+   "source": "required",
+   "catalogId": "graveyard"
+  },
+  {
+   "category": "Religious",
+   "name": "Priest (resident)",
+   "required": true,
+   "baseChance": 1,
+   "desc": "Administers the sacraments and gathers the tithe. Frequently the sole person here who can read.",
+   "tags": [
+    "essential",
+    "religious"
+   ],
+   "priorityCategory": "religion",
+   "source": "required",
+   "catalogId": "priest_resident"
+  },
+  {
+   "category": "Infrastructure",
+   "name": "Dwellings (15-100)",
+   "required": true,
+   "baseChance": 1,
+   "desc": "Built of timber on stone footings.",
+   "tags": [
+    "essential",
+    "housing"
+   ],
+   "priorityCategory": "infrastructure",
+   "source": "required",
+   "catalogId": "dwellings_15_100"
+  },
+  {
+   "category": "Infrastructure",
+   "name": "Multiple water sources",
+   "required": true,
+   "baseChance": 1,
+   "exclusiveGroup": "waterSupply",
+   "desc": "Wells and springs throughout village.",
+   "tags": [
+    "essential",
+    "water"
+   ],
+   "priorityCategory": "infrastructure",
+   "source": "required",
+   "catalogId": "multiple_water_sources"
+  },
+  {
+   "category": "Defense",
+   "name": "Palisade or earthworks",
+   "required": false,
+   "baseChance": 0.18,
+   "exclusiveGroup": "defenseLevel",
+   "desc": "A palisade or an earthen berm around the edge. It governs the approaches and slows an attack.",
+   "tags": [
+    "defense",
+    "fortification"
+   ],
+   "source": "coherence_repair",
+   "coherenceRepair": "threat_defense",
+   "catalogId": "palisade_or_earthworks"
+  },
+  {
+   "category": "Defense",
+   "name": "Citizen militia",
+   "required": false,
+   "baseChance": 0.9,
+   "desc": "Organized local defence, mustered against raiders and monsters alike. Steadier than the levies a hamlet can raise.",
+   "tags": [
+    "defense",
+    "military"
+   ],
+   "priorityCategory": "military",
+   "source": "coherence_repair",
+   "coherenceRepair": "threat_defense",
+   "catalogId": "citizen_militia"
+  },
+  {
+   "name": "Apothecary",
+   "category": "Crafts",
+   "tier": "village",
+   "required": false,
+   "baseChance": 0.45,
+   "desc": "Sells herbal medicines, poultices, and common remedies. No magical compounds, no acid flasks. Knows which roots treat fever and which mushrooms kill. Stocked with herbalism supplies.",
+   "tags": [
+    "healing",
+    "trade"
+   ],
+   "priorityCategory": "crafts",
+   "source": "cascade",
+   "cascadeAdded": true,
+   "cascadeBoost": 1.55
+  }
+ ],
+ "structuralViolations": [],
+ "structuralSuggestions": [],
+ "neighborRelationship": null,
+ "economicState": {
+  "tier": "village",
+  "prosperity": "Poor",
+  "prosperityStanding": "Poor",
+  "situationDesc": "Commerce is sluggish; little is bought or sold and many crafts are in decline.",
+  "incomeSources": [
+   {
+    "source": "Harvest",
+    "percentage": 85,
+    "desc": "What the households grow and raise on their holdings; the main living at this scale.",
+    "weight": 41.750142459353526,
+    "priorityNote": null
+   },
+   {
+    "source": "Iron & Metalwork",
+    "percentage": 10,
+    "desc": "Metal is smelted or worked here.",
+    "weight": 5.138479071920434,
+    "priorityNote": null
+   },
+   {
+    "source": "Herbalist & Apothecary",
+    "percentage": 5,
+    "desc": "Remedies and simple preparations, made and sold here: a modest trade.",
+    "weight": 2.569239535960217,
+    "priorityNote": null
+   }
+  ],
+  "primaryExports": [
+   "Mineral salts",
+   "Alum",
+   "Sulfur",
+   "Hardwood beams",
+   "Sacred wood",
+   "Ritual components"
+  ],
+  "primaryImports": [
+   "Salt",
+   "Gold and silver torcs",
+   "Iron ore"
+  ],
+  "transit": [],
+  "isEntrepot": false,
+  "localProduction": [
+   "medicinal herbs",
+   "honey",
+   "Religious services",
+   "Education (basic)"
+  ],
+  "necessityImports": [
+   "Salt"
+  ],
+  "tradeAccess": "road",
+  "priorities": {
+   "economy": 49,
+   "military": 47,
+   "religion": 23,
+   "magic": 21,
+   "criminal": 64
+  },
+  "compound": {
+   "criminalEffective": 38.99310047329277,
+   "criminalPreStress": 38.99310047329277,
+   "militaryEffective": 47.3337,
+   "economyOutput": 32.11549419950271,
+   "religionInfluence": 23,
+   "magicInfluence": 19.4075,
+   "raw": {
+    "economy": 49,
+    "military": 47,
+    "religion": 23,
+    "magic": 21,
+    "criminal": 64
+   },
+   "inst": {
+    "hasMilitaryInst": true,
+    "hasGarrison": false,
+    "hasMilitia": true,
+    "hasWatch": false,
+    "hasMercenary": false,
+    "hasFreeCompany": false,
+    "hasCharterHall": false,
+    "hasWalls": true,
+    "hasGates": false,
+    "hasPrison": false,
+    "hasCourtSystem": false,
+    "hasMarket": false,
+    "hasGuild": false,
+    "hasMerchantGuild": false,
+    "hasBank": false,
+    "hasWarehouse": false,
+    "hasPort": false,
+    "hasNavy": false,
+    "hasGranary": false,
+    "hasHospital": false,
+    "hasChurch": true,
+    "hasCathedral": false,
+    "hasMonastery": false,
+    "hasMagicInst": false,
+    "hasMagesGuild": false,
+    "hasWizardTower": false,
+    "hasAlchemist": false,
+    "hasCriminalInst": false,
+    "hasThievesGuild": false,
+    "hasBlackMarket": false,
+    "hasSmuggling": false,
+    "hasGangInfra": false,
+    "names": [
+     "farmland",
+     "common grazing land",
+     "mill",
+     "blacksmith",
+     "carpenter",
+     "midwife",
+     "parish church",
+     "graveyard",
+     "priest (resident)",
+     "dwellings (15-100)",
+     "multiple water sources",
+     "palisade or earthworks",
+     "citizen militia",
+     "apothecary"
+    ]
+   }
+  },
+  "safetyProfile": {
+   "safetyLabel": "Safe",
+   "safetyDesc": "Crime exists but is well-managed. The militia is present and responsive. Petty theft is the primary risk; organized crime has found no foothold.",
+   "guardEffectivenessDesc": "The citizen militia musters when needed but cannot maintain consistent patrol. Volunteers with other work to do; reliable in a crisis, absent during routine crime. Without courts or prison, enforcement relies entirely on fines, exile, or summary violence.",
+   "crimeTypes": [],
+   "criminalInstitutions": [],
+   "economicDragDesc": null,
+   "blackMarketCapture": 5,
+   "plotHooks": [],
+   "safetyRatio": 1.2,
+   "flags": {
+    "stateCrime": false,
+    "stateCrimeIntensity": 0,
+    "merchantArmy": false,
+    "crusaderSynthesis": false,
+    "heresySuppression": false,
+    "heresyIntensity": 0,
+    "crimeIsGovt": false,
+    "arcaneBlackMarket": false,
+    "theocraticEconomy": false,
+    "magicFillsVoid": false,
+    "religiousFraud": false,
+    "secularBrutalism": false,
+    "merchantCriminalBlur": false,
+    "magicMilitarized": false,
+    "mageTheocracy": false,
+    "anyActive": false
+   },
+   "compound": {
+    "criminalEffective": 38.99310047329277,
+    "criminalPreStress": 38.99310047329277,
+    "militaryEffective": 47.3337,
+    "economyOutput": 32.11549419950271,
+    "religionInfluence": 23,
+    "magicInfluence": 19.4075,
+    "raw": {
+     "economy": 49,
+     "military": 47,
+     "religion": 23,
+     "magic": 21,
+     "criminal": 64
+    },
+    "inst": {
+     "hasMilitaryInst": true,
+     "hasGarrison": false,
+     "hasMilitia": true,
+     "hasWatch": false,
+     "hasMercenary": false,
+     "hasFreeCompany": false,
+     "hasCharterHall": false,
+     "hasWalls": true,
+     "hasGates": false,
+     "hasPrison": false,
+     "hasCourtSystem": false,
+     "hasMarket": false,
+     "hasGuild": false,
+     "hasMerchantGuild": false,
+     "hasBank": false,
+     "hasWarehouse": false,
+     "hasPort": false,
+     "hasNavy": false,
+     "hasGranary": false,
+     "hasHospital": false,
+     "hasChurch": true,
+     "hasCathedral": false,
+     "hasMonastery": false,
+     "hasMagicInst": false,
+     "hasMagesGuild": false,
+     "hasWizardTower": false,
+     "hasAlchemist": false,
+     "hasCriminalInst": false,
+     "hasThievesGuild": false,
+     "hasBlackMarket": false,
+     "hasSmuggling": false,
+     "hasGangInfra": false,
+     "names": [
+      "farmland",
+      "common grazing land",
+      "mill",
+      "blacksmith",
+      "carpenter",
+      "midwife",
+      "parish church",
+      "graveyard",
+      "priest (resident)",
+      "dwellings (15-100)",
+      "multiple water sources",
+      "palisade or earthworks",
+      "citizen militia",
+      "apothecary"
+     ]
+    }
+   }
+  },
+  "tradeDependencies": [
+   {
+    "institution": "Citizen militia",
+    "category": "Defense",
+    "resource": "Iron",
+    "detail": "iron for weapons and basic armour",
+    "severity": "vulnerable",
+    "impact": "Dependent on trade routes. Siege, road closure, or blockade would impair operations.",
+    "affectedServices": [
+     "settlement defence",
+     "border patrol"
+    ]
+   }
+  ],
+  "institutionalServices": [],
+  "activeChains": [
+   {
+    "needKey": "raw_extraction",
+    "needLabel": "Raw Materials & Fuel",
+    "needColor": "#7a5010",
+    "chainId": "timber",
+    "label": "Timber & Lumber",
+    "upstreamChains": [],
+    "resource": "Managed woodland",
+    "resourceKey": "managed_forest",
+    "resourceCondition": "available",
+    "resourceActive": true,
+    "resourceInputKey": "managed_forest",
+    "resourceInputCondition": "available",
+    "resourceInputAvailable": true,
+    "processingInstitutions": [
+     "Carpenter"
+    ],
+    "outputs": [
+     "Barrels and containers",
+     "Milled lumber"
+    ],
+    "services": [],
+    "exportable": true,
+    "entrepot": false,
+    "entrepotNote": null,
+    "externalMillNote": null,
+    "activatedByResource": true,
+    "substituteActive": false,
+    "resourceDepleted": false,
+    "status": "running"
+   },
+   {
+    "needKey": "religion_civic",
+    "needLabel": "Religion & Civic",
+    "needColor": "#5a3a1a",
+    "chainId": "parish",
+    "label": "Faith & Worship",
+    "upstreamChains": [],
+    "resource": null,
+    "resourceKey": null,
+    "resourceCondition": "available",
+    "resourceActive": true,
+    "resourceInputKey": null,
+    "resourceInputCondition": "available",
+    "resourceInputAvailable": true,
+    "processingInstitutions": [
+     "Parish church"
+    ],
+    "outputs": [
+     "Religious services",
+     "Education (basic)",
+     "Poor relief",
+     "Record keeping"
+    ],
+    "services": [
+     "healing"
+    ],
+    "exportable": false,
+    "entrepot": false,
+    "entrepotNote": null,
+    "externalMillNote": null,
+    "activatedByResource": true,
+    "substituteActive": false,
+    "resourceDepleted": false,
+    "status": "running"
+   }
+  ],
+  "foodSecurity": {
+   "label": "Secure",
+   "color": "#2a6a38",
+   "bg": "#f4fbf6",
+   "foodRatio": 1,
+   "deficitPct": 0,
+   "surplusPct": 0,
+   "dailyNeed": 164,
+   "dailyProduction": 157,
+   "rawDeficit": 7,
+   "importCoverage": 7,
+   "magicOffset": 0,
+   "deficit": 0,
+   "effectiveAgriculture": 0.4,
+   "chains": {
+    "Grain & agriculture": false,
+    "Pastoral & livestock": false,
+    "Fishing & water": false,
+    "Hunting & foraging": false,
+    "Trade & imports": false
+   },
+   "activeChains": [],
+   "activeChainsCount": 0,
+   "diversityNote": "lives from its own plots and commons; nothing grown beyond the table",
+   "storageMonths": 1.6,
+   "storageNote": "minimal storage: vulnerable to disruption",
+   "importPct": 4,
+   "importDependency": 0.05,
+   "importNote": null,
+   "magicTradeChannel": null,
+   "magicSupplement": 0,
+   "magicNote": null,
+   "isDeficit": false,
+   "isPressured": false,
+   "isSecure": true,
+   "isSurplus": false,
+   "hasFamine": false,
+   "hasSiege": false,
+   "prosperityMod": null,
+   "foodRecord": {
+    "grownPct": 96,
+    "normalImportPct": 4,
+    "magicPct": 0,
+    "gapPct": 0,
+    "surplusPct": 0,
+    "band": "secure",
+    "storageMonths": 1.6,
+    "hasGranary": false,
+    "growsMoreThanEats": false,
+    "foodSources": [],
+    "failedSource": null,
+    "famineCutPct": 0,
+    "foodwaysLine": "Meals follow the season and what the household has put by.",
+    "staple": {
+     "need": "farmed",
+     "substitute": null,
+     "mix": {
+      "bread_grain": 1,
+      "rice": 0,
+      "maize": 0
+     },
+     "kinds": {
+      "starch": false,
+      "animal": false,
+      "plants": false,
+      "bought": [
+       "animal",
+       "plants"
+      ]
+     },
+     "expected": 3,
+     "short": 1,
+     "lean": false
+    }
+   },
+   "resilienceScore": 40
+  },
+  "economicComplexity": "Subsistence — survival economy"
+ },
+ "spatialLayout": {
+  "layout": "Close-built stone houses below the church",
+  "quarters": [
+   {
+    "name": "Religious Quarter",
+    "location": "Eastern district (traditional)",
+    "desc": "Houses of worship, cloisters, quiet streets with priests and pilgrims",
+    "landmarks": [
+     "Parish church"
+    ]
+   }
+  ],
+  "tradeAccess": "Single main road (two gates)"
+ },
+ "availableServices": {
+  "lodging": [
+   {
+    "name": "Hospitality",
+    "desc": "A bed by the hearth and a place at a shared table, for a traveller who asks.",
+    "institution": "Dwellings (15-100)"
+   }
+  ],
+  "food": [
+   {
+    "name": "Grain at harvest",
+    "desc": "Grain sold by the sack to a household, straight from the field at harvest.",
+    "institution": "Farmland"
+   },
+   {
+    "name": "Grain milling",
+    "desc": "Process grain to flour",
+    "institution": "Mill"
+   }
+  ],
+  "equipment": [
+   {
+    "name": "Basic carpentry",
+    "desc": "Furniture, shelving, and basic woodwork. Jack of all wooden trades.",
+    "institution": "Carpenter"
+   },
+   {
+    "name": "Building repairs",
+    "desc": "Fix structural problems, patch roofs, and replace rotted timbers.",
+    "institution": "Carpenter"
+   },
+   {
+    "name": "Horseshoeing",
+    "desc": "Essential for carts, carriers, and working horses",
+    "institution": "Blacksmith"
+   },
+   {
+    "name": "Tool repair",
+    "desc": "Fix agricultural implements and household tools",
+    "institution": "Blacksmith"
+   },
+   {
+    "name": "Weapon creation",
+    "desc": "Simple arms, hunting knives, farm tools",
+    "institution": "Blacksmith"
+   }
+  ],
+  "magic": [],
+  "information": [],
+  "healing": [
+   {
+    "name": "Basic wound care",
+    "desc": "Clean wounds, set minor fractures, reduce fever.",
+    "institution": "Midwife"
+   },
+   {
+    "name": "Birth assistance",
+    "desc": "Experienced midwifery. Available day and night.",
+    "institution": "Midwife"
+   },
+   {
+    "name": "Burial",
+    "desc": "Prepare and inter the dead. Religious rites included where applicable.",
+    "institution": "Graveyard"
+   },
+   {
+    "name": "Herbal remedies",
+    "desc": "Dried herbs, tinctures, and simple remedies for common ailments.",
+    "institution": "Apothecary"
+   },
+   {
+    "name": "Life ceremonies",
+    "desc": "Births, marriages, and funerals. Essential community functions.",
+    "institution": "Parish church"
+   },
+   {
+    "name": "Religious services",
+    "desc": "Rites, observances, and the seasonal calendar.",
+    "institution": "Parish church"
+   }
+  ],
+  "transport": [
+   {
+    "name": "Pasturage",
+    "desc": "Grazing on the common for a traveller's beasts, for a small fee.",
+    "institution": "Common grazing land"
+   }
+  ],
+  "legal": [
+   {
+    "name": "Emergency defense",
+    "desc": "Armed citizen response to external threats and raids.",
+    "institution": "Citizen militia"
+   }
+  ],
+  "employment": [],
+  "entertainment": [],
+  "criminal": []
+ },
+ "powerStructure": {
+  "factions": [
+   {
+    "faction": "Elders",
+    "power": 30,
+    "desc": "Ordinary residents trusted with the common business; they rule for no lord, guild or temple.",
+    "category": "government",
+    "isGoverning": true,
+    "rawPower": 34,
+    "powerLabel": "Strong"
+   },
+   {
+    "faction": "Military",
+    "power": 30,
+    "desc": "Armed patrol of able-bodied residents; the settlement's primary recourse when disputes turn physical. The gap between them and the Elders is narrow. A single shift in patronage, scandal, or armed muscle could swap their positions.",
+    "category": "military",
+    "rawPower": 34,
+    "powerLabel": "Strong"
+   },
+   {
+    "faction": "Manor",
+    "power": 15,
+    "desc": "The local lord's household; land rights and feudal obligation give them a formal claim to authority, though other powers hold more practical influence day to day. They are always at the table, but cannot set their own terms.",
+    "category": "noble",
+    "rawPower": 17,
+    "powerLabel": "Minor"
+   },
+   {
+    "faction": "Religion",
+    "power": 13,
+    "desc": "Clergy are present but operate at the margins of civic life; their moral authority is real but their political leverage is limited.",
+    "category": "religious",
+    "rawPower": 15,
+    "powerLabel": "Minor"
+   },
+   {
+    "faction": "Artisans",
+    "power": 12,
+    "desc": "Those who make and mend things here; they are asked about work and prices, and seldom about anything else.",
+    "category": "economy",
+    "rawPower": 12,
+    "powerLabel": "Minor"
+   }
+  ],
+  "governingName": "Elders",
+  "government": "Elder Council",
+  "stability": "Tense — regional monster threat",
+  "recentConflict": "Monsters prowl near the outlying farms, and no one here can agree whether to raise a levy or pay others to drive them off.",
+  "publicLegitimacy": {
+   "score": 45,
+   "label": "Tolerated",
+   "color": "#a0762a",
+   "bg": "#faf8ec",
+   "breakdown": {
+    "prosperity": -5,
+    "safety": 0,
+    "defense": 0,
+    "food": 0
+   },
+   "govMultiplier": 1,
+   "crimMultiplier": 1,
+   "isEndorsed": false,
+   "isApproved": false,
+   "isTolerated": true,
+   "isContested": false,
+   "isLegitimacyCrisis": false,
+   "governanceFractured": false
+  },
+  "factionRelationships": [
+   {
+    "pair": [
+     "Elders",
+     "Military"
+    ],
+    "type": "tense",
+    "direction": "stable",
+    "ratio": 1,
+    "narrative": "The Military is now about as strong as the Elders. The hall asks for the Military's agreement instead of giving orders, and less and less is decided without it.",
+    "dmNote": null
+   },
+   {
+    "pair": [
+     "Manor",
+     "Elders"
+    ],
+    "type": "dependent",
+    "direction": "declining",
+    "ratio": 0.5,
+    "narrative": "The Manor lives under the rule of the Elders but keeps enough rights of its own (land, levies) to bargain, not simply obey."
+   }
+  ],
+  "criminalCaptureState": "none",
+  "powerProjectionVersion": 1,
+  "economyInputFingerprint": "power-economy-v1:20536899",
+  "seat": {
+   "v": 1,
+   "way": "council",
+   "box": "folk.small.council",
+   "name": "Elder Council",
+   "title": null,
+   "desc": "The oldest heads of the place decide things together, and people follow them out of custom.",
+   "modifier": null,
+   "modifiers": [],
+   "verdicts": {
+    "ruler": "elder",
+    "body": true,
+    "office": [
+     "elders"
+    ],
+    "sovereign": false,
+    "form": {
+     "row": "government",
+     "family": "elders",
+     "crown": false,
+     "household": false,
+     "order": "none",
+     "war": "none",
+     "faith": {
+      "law": "centre",
+      "mandate": "none",
+      "rule": "other"
+     }
+    }
+   },
+   "first": "Cenn Fine",
+   "from": "born",
+   "kind": "government",
+   "sex": null,
+   "officePart": 0,
+   "crisis": null,
+   "standing": null,
+   "folk": {
+    "way": "council",
+    "box": "folk.small.council",
+    "name": "Elder Council",
+    "title": null,
+    "desc": "The oldest heads of the place decide things together, and people follow them out of custom.",
+    "modifier": null,
+    "modifiers": [],
+    "verdicts": {
+     "ruler": "elder",
+     "body": true,
+     "office": [
+      "elders"
+     ],
+     "sovereign": false,
+     "form": {
+      "row": "government",
+      "family": "elders",
+      "crown": false,
+      "household": false,
+      "order": "none",
+      "war": "none",
+      "faith": {
+       "law": "centre",
+       "mandate": "none",
+       "rule": "other"
+      }
+     }
+    },
+    "first": "Cenn Fine"
+   },
+   "why": {
+    "seat": "old_order",
+    "way": [
+     {
+      "key": "near_equal"
+     }
+    ]
+   },
+   "vacant": false,
+   "captureState": null
+  },
+  "conflicts": [
+   {
+    "parties": [
+     "Elders",
+     "Military"
+    ],
+    "issue": "A broken promise of support",
+    "stakes": "Trust",
+    "intensity": "moderate",
+    "desc": "The Elders and the Military are in moderate conflict over a broken promise of support. The stakes are trust.",
+    "plotHooks": [
+     "The promise was made in writing, and the paper is now in the hands of someone who wants a price for it."
+    ]
+   }
+  ]
+ },
+ "settlementReason": [
+  "It stands roadside, where the day is measured in traffic: what arrives before noon, what leaves before dusk, and what stops for the night."
+ ],
+ "npcs": [
+  {
+   "id": "npc_citizen_militia",
+   "name": "Deòiridh Fharranta",
+   "gender": "female",
+   "role": "the militia captain",
+   "title": "the militia captain",
+   "category": "military",
+   "personality": {
+    "dominant": "clever",
+    "flaw": "arrogant",
+    "modifier": "cynical",
+    "tell": "straightens whatever is crooked on a table before sitting down",
+    "speech": "Lets a sentence run on with 'and' until the breath gives out"
+   },
+   "physical": {
+    "age": "late forties",
+    "build": "slight: smaller than expected for the role",
+    "feature": "a gaze that settles a little to one side of whoever they face",
+    "clothes": "soldier's practical dress with officer's insignia"
+   },
+   "goal": {
+    "short": "Answer the next move by the Elders against the Military, quickly and in public.",
+    "long": "Learn to do the work at the citizen militia with half as much iron.",
+    "intent": {
+     "short": {
+      "family": "POWER",
+      "kind": "tense",
+      "key": "expand_influence",
+      "target": {
+       "kind": "power",
+       "id": "Elders"
+      }
+     },
+     "long": {
+      "family": "SUPPLY",
+      "kind": "dependency",
+      "key": "secure_supply",
+      "target": {
+       "kind": "house",
+       "id": "Citizen militia"
+      }
+     }
+    }
+   },
+   "secret": {
+    "what": "Their business partner died of natural causes that weren't entirely natural",
+    "stakes": "An investigation would find ambiguous evidence: enough to ruin, maybe enough to prosecute"
+   },
+   "plotHooks": [
+    "Someone under their command wrote home about what they saw on a certain night, and the letter has been read aloud in the wrong house."
+   ],
+   "influence": "high",
+   "power": 8,
+   "presentation": {
+    "impression": "Alert. Not hostile, but attentive in a way that doesn't quite switch off.",
+    "disposition": "cautious",
+    "behaviour": "Keeps you at a distance, and makes you prove you are worth their time."
+   },
+   "institution": {
+    "kind": "house",
+    "key": "Citizen militia",
+    "family": "Citizen militia",
+    "title": "the militia captain",
+    "veiled": false
+   },
+   "memberships": [
+    {
+     "power": "Elders",
+     "rank": 2,
+     "share": 0.7,
+     "veiled": false
+    },
+    {
+     "power": "Military",
+     "rank": 1,
+     "share": 0.3,
+     "veiled": false
+    }
+   ],
+   "importance": "key",
+   "structuralPosition": "Keeps order while money is short, when trouble grows and the pay for stopping it shrinks.",
+   "activeConstraint": "The same lack of coin that stirs the trouble cuts the pay of those sent to stop it.",
+   "settlementCondition": "economic_stress",
+   "structuralRank": "head"
+  },
+  {
+   "id": "npc_mill",
+   "name": "Fearadhach O'Leary",
+   "gender": "male",
+   "role": "the miller",
+   "title": "the miller",
+   "category": "other",
+   "personality": {
+    "dominant": "conscientious",
+    "flaw": "deceitful",
+    "modifier": "zealous",
+    "tell": "repeats the last word of a sentence spoken to them before responding",
+    "speech": "Speaks softly, forcing others to lean in"
+   },
+   "physical": {
+    "age": "mid-sixties",
+    "build": "slight: smaller than expected for the role",
+    "feature": "a frown line on one side only",
+    "clothes": "whatever was available (they don't care about dress)"
+   },
+   "goal": {
+    "short": "Find out which members of the Elders are still friendly with the Military, and why.",
+    "long": "Rise together with Ragallach MacCarthy, and share what they win.",
+    "intent": {
+     "short": {
+      "family": "POWER",
+      "kind": "tense",
+      "key": "expand_influence",
+      "target": {
+       "kind": "power",
+       "id": "Military"
+      }
+     },
+     "long": {
+      "family": "TIES",
+      "kind": "ally",
+      "key": "protect_ally",
+      "target": {
+       "kind": "npc",
+       "id": "npc_power_manor"
+      }
+     }
+    }
+   },
+   "secret": {
+    "what": "Sets the mill's toll by who is asking, and charges the families who owe money far more than the rest",
+    "stakes": "The families who were overcharged would talk, and the mill's good name would go first"
+   },
+   "plotHooks": [
+    "Two neighbours have each asked them to stand witness in the same dispute, on opposite sides."
+   ],
+   "influence": "high",
+   "power": 9,
+   "presentation": {
+    "impression": "Flour in the creases of the knuckles and on both sleeves. They talk over the noise of the stones without raising their voice.",
+    "disposition": "transactional",
+    "behaviour": "Will grind for anyone who pays the toll; wants to know whose grain it is before naming the price."
+   },
+   "institution": {
+    "kind": "house",
+    "key": "Mill",
+    "family": "Mills (2-5)",
+    "title": "the miller",
+    "veiled": false
+   },
+   "memberships": [
+    {
+     "power": "Manor",
+     "rank": 2,
+     "share": 1,
+     "veiled": false
+    },
+    {
+     "power": "Elders",
+     "rank": 1,
+     "share": 0,
+     "veiled": false
+    }
+   ],
+   "importance": "key",
+   "structuralPosition": "Holds the seat while money is short, and every council meeting comes back to the same few coins.",
+   "activeConstraint": "Cannot raise the dues without the council, and the council knows the households cannot pay more.",
+   "settlementCondition": "economic_stress",
+   "structuralRank": "head"
+  },
+  {
+   "id": "npc_parish_church",
+   "name": "Síthmaith Ní Dwyer",
+   "gender": "female",
+   "role": "the priest",
+   "title": "the priestess",
+   "category": "religious",
+   "personality": {
+    "dominant": "conscientious",
+    "flaw": "stubborn",
+    "modifier": "fatalistic",
+    "tell": "keeps a coin or token that they flip when making decisions",
+    "speech": "Peppers speech with trade or craft jargon even in unrelated contexts"
+   },
+   "physical": {
+    "age": "late fifties",
+    "build": "average height, unremarkable frame",
+    "feature": "very pale eyes",
+    "clothes": "simple robes of their order"
+   },
+   "goal": {
+    "short": "Keep Mairenn Ní Coffey in second place by giving them enough to want and nothing to take.",
+    "long": "Have the final say in everything that touches them.",
+    "intent": {
+     "short": {
+      "family": "RANK",
+      "kind": "defend",
+      "key": "consolidate_power",
+      "target": {
+       "kind": "npc",
+       "id": "npc_midwife"
+      }
+     },
+     "long": {
+      "family": "PERSONALITY",
+      "kind": "sway",
+      "key": "indulge_trait",
+      "target": null
+     }
+    }
+   },
+   "secret": {
+    "what": "Owes Riacán mac Fionnán a debt from before either of them held their current position: one that Riacán mac Fionnán has never formally called in",
+    "stakes": "The silence feels like patience, and it is not forgiveness"
+   },
+   "plotHooks": [
+    "They gave a blessing over a venture that has since ruined three families, and the families have asked what it was worth."
+   ],
+   "influence": "moderate",
+   "power": 5,
+   "presentation": {
+    "impression": "Genuinely glad to see you, or performs it so well the difference doesn't matter at first.",
+    "disposition": "welcoming",
+    "behaviour": "Promises help easily, and is hard to find when the time comes to give it."
+   },
+   "institution": {
+    "kind": "house",
+    "key": "Parish church",
+    "family": "Access to parish church",
+    "title": "the priest",
+    "veiled": false
+   },
+   "memberships": [
+    {
+     "power": "Religion",
+     "rank": 1,
+     "share": 1,
+     "veiled": false
+    }
+   ],
+   "importance": "key",
+   "structuralPosition": "Leads the faith while money is short; its lands and alms are both a help and a target.",
+   "activeConstraint": "Anything it does to guard its own wealth while people go short is seen by all.",
+   "settlementCondition": "economic_stress",
+   "structuralRank": "head"
+  },
+  {
+   "id": "npc_power_manor",
+   "name": "Ragallach MacCarthy",
+   "gender": "male",
+   "role": "the lord",
+   "title": "the lord",
+   "category": "other",
+   "personality": {
+    "dominant": null,
+    "flaw": "dismissive",
+    "modifier": "restless",
+    "tell": "touches a specific piece of jewellery when stressed",
+    "speech": "Says 'truly?' to everything, as if nothing had ever been true before"
+   },
+   "physical": {
+    "age": "early thirties",
+    "build": "imposingly tall",
+    "feature": "a long neck",
+    "clothes": "dress entirely without signal (deliberately so)"
+   },
+   "goal": {
+    "short": "Put someone who slighted them back in their place.",
+    "long": "Make the Manor so much their own that it could not run a week without them.",
+    "intent": {
+     "short": {
+      "family": "PERSONALITY",
+      "kind": "sway",
+      "key": "indulge_trait",
+      "target": null
+     },
+     "long": {
+      "family": "RANK",
+      "kind": "defend",
+      "key": "consolidate_power",
+      "target": {
+       "kind": "npc",
+       "id": "npc_mill"
+      }
+     }
+    }
+   },
+   "secret": {
+    "what": "Is the illegitimate heir to a title currently held by someone who doesn't know they exist",
+    "stakes": "Could claim it, or could be seen as a threat by those who benefit from the status quo"
+   },
+   "plotHooks": [
+    "A neighbour's quarrel with them has gone before the people who settle disputes, and the hearing is next week."
+   ],
+   "influence": "moderate",
+   "power": 5,
+   "presentation": {
+    "impression": "Ordinary in a way that is itself a kind of presence.",
+    "disposition": "transactional",
+    "behaviour": "Deals with you as a favour, and lets you know the terms are theirs to set."
+   },
+   "institution": {
+    "kind": "power",
+    "key": "Manor",
+    "family": null,
+    "title": "the lord",
+    "veiled": false
+   },
+   "memberships": [
+    {
+     "power": "Manor",
+     "rank": 1,
+     "share": 1,
+     "veiled": false
+    }
+   ],
+   "importance": "key",
+   "structuralRank": "head"
+  },
+  {
+   "id": "npc_blacksmith",
+   "name": "Riacán mac Fionnán",
+   "gender": "male",
+   "role": "the smith",
+   "title": "the smith",
+   "category": "other",
+   "personality": {
+    "dominant": "pious",
+    "flaw": "wrathful",
+    "modifier": "fatalistic",
+    "tell": "checks exits in every new room before speaking",
+    "speech": "Says 'as you know' before telling people things they do not know"
+   },
+   "physical": {
+    "age": "late twenties",
+    "build": "stocky and broad-shouldered",
+    "feature": "a little finger that will not straighten",
+    "clothes": "travel-worn but well-maintained gear"
+   },
+   "goal": {
+    "short": "Keep Cairistìona the Carpenter busy with real work for the Artisans, too busy to gather friends of their own.",
+    "long": "Be remembered as the one who kept the blacksmith's forge out of debt.",
+    "intent": {
+     "short": {
+      "family": "RANK",
+      "kind": "defend",
+      "key": "consolidate_power",
+      "target": {
+       "kind": "npc",
+       "id": "npc_carpenter"
+      }
+     },
+     "long": {
+      "family": "INSTITUTION",
+      "kind": "solvency",
+      "key": "control_institution",
+      "target": {
+       "kind": "house",
+       "id": "Blacksmith"
+      }
+     }
+    }
+   },
+   "secret": {
+    "what": "Shoes horses with poor nails to bring their owners back for repairs",
+    "stakes": "A horse went lame on a long road and its owner has started to wonder why"
+   },
+   "plotHooks": [
+    "A neighbour's animals have sickened, and theirs is the only name anyone is saying."
+   ],
+   "influence": "low",
+   "power": 1,
+   "presentation": {
+    "impression": "Practical and short. Names a price and a day.",
+    "disposition": "transactional",
+    "behaviour": "Mends anything iron; new work takes a few days and coin up front."
+   },
+   "institution": {
+    "kind": "house",
+    "key": "Blacksmith",
+    "family": "Blacksmiths (3-10)",
+    "title": "the smith",
+    "veiled": false
+   },
+   "memberships": [
+    {
+     "power": "Artisans",
+     "rank": 1,
+     "share": 1,
+     "veiled": false
+    }
+   ],
+   "importance": "key",
+   "structuralRank": "head"
+  },
+  {
+   "id": "npc_midwife",
+   "name": "Mairenn Ní Coffey",
+   "gender": "female",
+   "role": "the midwife",
+   "title": "the midwife",
+   "category": "other",
+   "personality": {
+    "dominant": "good-humoured",
+    "flaw": "self-serving",
+    "modifier": "brooding",
+    "tell": "never eats or drinks anything offered by a stranger without watching others first",
+    "speech": "Asks 'do you follow?' and does not wait to find out"
+   },
+   "physical": {
+    "age": "late twenties",
+    "build": "lean and wiry",
+    "feature": "a missing little finger",
+    "clothes": "second-hand fine clothes that don't quite fit"
+   },
+   "goal": {
+    "short": "Take over one of Síthmaith Ní Dwyer's duties in Religion this season, and be seen to do it well.",
+    "long": "Settle things with Síthmaith Ní Dwyer for good, one way or another.",
+    "intent": {
+     "short": {
+      "family": "RANK",
+      "kind": "climb",
+      "key": "secure_office",
+      "target": {
+       "kind": "npc",
+       "id": "npc_parish_church"
+      }
+     },
+     "long": {
+      "family": "TIES",
+      "kind": "rival_enemy",
+      "key": "settle_rivalry",
+      "target": {
+       "kind": "npc",
+       "id": "npc_parish_church"
+      }
+     }
+    }
+   },
+   "secret": {
+    "what": "Lost a mother and child through a mistake never admitted to anyone, and blamed it on a fever",
+    "stakes": "The father still visits the grave every week, and he still asks questions"
+   },
+   "plotHooks": [
+    "Their roof was mended while they were away, and the bill has gone to someone they have never heard of."
+   ],
+   "influence": "low",
+   "power": 3,
+   "presentation": {
+    "impression": "Brisk, practical and tired. Asks how far along, how far away and when.",
+    "disposition": "transactional",
+    "behaviour": "Comes when called and takes what the family can give; remembers who never pays."
+   },
+   "institution": {
+    "kind": "house",
+    "key": "Midwife",
+    "family": "Midwife",
+    "title": "the midwife",
+    "veiled": false
+   },
+   "memberships": [
+    {
+     "power": "Religion",
+     "rank": 2,
+     "share": 1,
+     "veiled": false
+    }
+   ],
+   "importance": "notable",
+   "structuralRank": "inner_circle"
+  },
+  {
+   "id": "npc_carpenter",
+   "name": "Cairistìona the Carpenter",
+   "gender": "female",
+   "role": "the carpenter",
+   "title": "the carpenter",
+   "category": "other",
+   "personality": {
+    "dominant": null,
+    "flaw": "cruel",
+    "modifier": "proud",
+    "tell": "turns a cup a quarter-turn before each sip",
+    "speech": "Addresses strangers formally and familiars by diminutives"
+   },
+   "physical": {
+    "age": "mid-twenties",
+    "build": "average height, unremarkable frame",
+    "feature": "a nose broken once and set badly",
+    "clothes": "dress entirely without signal (deliberately so)"
+   },
+   "goal": {
+    "short": "Look for a way to do more at the carpenter's workshop with the same hands.",
+    "long": "Be the first person the Artisans would turn to, before anyone thinks to ask Riacán mac Fionnán.",
+    "intent": {
+     "short": {
+      "family": "SUPPLY",
+      "kind": "expansion",
+      "key": "expand_trade_house",
+      "target": {
+       "kind": "chain",
+       "id": "timber"
+      }
+     },
+     "long": {
+      "family": "RANK",
+      "kind": "climb",
+      "key": "secure_office",
+      "target": {
+       "kind": "npc",
+       "id": "npc_blacksmith"
+      }
+     }
+    }
+   },
+   "secret": {
+    "what": "Built a neighbour's barn with the beams cut short, and props it up every spring so no one notices",
+    "stakes": "When the props give way, the barn comes down, and the neighbour will know whose work it was"
+   },
+   "plotHooks": [
+    "They have noticed that every house they visit loses something small soon after, and others have noticed too."
+   ],
+   "influence": "low",
+   "power": 3,
+   "presentation": {
+    "impression": "Practical and short. Measures the job and names a price.",
+    "disposition": "transactional",
+    "behaviour": "Does the work when the wood is paid for."
+   },
+   "institution": {
+    "kind": "house",
+    "key": "Carpenter",
+    "family": "Carpenters (5-15)",
+    "title": "the carpenter",
+    "veiled": false
+   },
+   "memberships": [
+    {
+     "power": "Artisans",
+     "rank": 2,
+     "share": 1,
+     "veiled": false
+    }
+   ],
+   "importance": "notable",
+   "structuralRank": "inner_circle"
+  },
+  {
+   "id": "npc_apothecary",
+   "name": "Seachnall Caoch",
+   "gender": "male",
+   "role": "the apothecary",
+   "title": "the apothecary",
+   "category": "other",
+   "personality": {
+    "dominant": "gracious",
+    "flaw": "wrathful",
+    "modifier": "iconoclast",
+    "tell": "rubs the bridge of their nose before giving bad news",
+    "speech": "Uses long pauses as punctuation, sits comfortably in silence"
+   },
+   "physical": {
+    "age": "early twenties",
+    "build": "imposingly tall",
+    "feature": "a thin white line across the bridge of the nose",
+    "clothes": "a good coat inherited from a larger relative"
+   },
+   "goal": {
+    "short": "Speak for the Artisans in one dispute this season where Cairistìona the Carpenter would usually speak.",
+    "long": "Leave more money at the apothecary's shop than there was when they took charge.",
+    "intent": {
+     "short": {
+      "family": "RANK",
+      "kind": "climb",
+      "key": "secure_office",
+      "target": {
+       "kind": "npc",
+       "id": "npc_carpenter"
+      }
+     },
+     "long": {
+      "family": "INSTITUTION",
+      "kind": "solvency",
+      "key": "control_institution",
+      "target": {
+       "kind": "house",
+       "id": "Apothecary"
+      }
+     }
+    }
+   },
+   "secret": {
+    "what": "Knows something about Síthmaith Ní Dwyer that Síthmaith Ní Dwyer believes no one else knows, and has been deciding for months whether to use it",
+    "stakes": "Síthmaith Ní Dwyer would move against them immediately if they suspected"
+   },
+   "plotHooks": [
+    "Someone left an item in their care and hasn't returned. The item is valuable. The absence is now suspicious."
+   ],
+   "influence": "low",
+   "power": 1,
+   "presentation": {
+    "impression": "Neat, quick, and used to people who are frightened and in a hurry.",
+    "disposition": "transactional",
+    "behaviour": "Will mix whatever is asked for at a fair price; the rare things cost more and take a day."
+   },
+   "institution": {
+    "kind": "house",
+    "key": "Apothecary",
+    "family": "Apothecary district",
+    "title": "the apothecary",
+    "veiled": false
+   },
+   "memberships": [
+    {
+     "power": "Artisans",
+     "rank": 3,
+     "share": 1,
+     "veiled": false
+    }
+   ],
+   "importance": "minor",
+   "structuralRank": "inner_circle"
+  }
+ ],
+ "relationships": [
+  {
+   "id": "tie_npc_citizen_militia",
+   "from": "npc_citizen_militia",
+   "to": "npc_midwife",
+   "type": "respect",
+   "typeName": "Elder's Counsel",
+   "description": "Deòiridh Fharranta has seen most of Mairenn Ní Coffey's troubles before, in other people, and says how they ended. Mairenn Ní Coffey listens more often than not.",
+   "tension": "Mairenn Ní Coffey followed Deòiridh Fharranta's advice last season and it went badly. Neither of them has raised it.",
+   "strength": "genuine",
+   "npc1Name": "Deòiridh Fharranta",
+   "npc2Name": "Mairenn Ní Coffey",
+   "npc1Role": "the militia captain",
+   "npc2Role": "the midwife",
+   "archetypeKey": "elder_counsel",
+   "proseVariant": 1,
+   "flagDriven": false
+  },
+  {
+   "id": "tie_npc_mill",
+   "from": "npc_mill",
+   "to": "npc_citizen_militia",
+   "type": "enemy",
+   "typeName": "Unresolved History",
+   "description": "Fearadhach O'Leary and Deòiridh Fharranta were partners until one of them emptied the shared account. Each says it was the other.",
+   "tension": "Fearadhach O'Leary and Deòiridh Fharranta have been handed the same dispute to settle together. The first meeting is next week.",
+   "strength": "mortal",
+   "npc1Name": "Fearadhach O'Leary",
+   "npc2Name": "Deòiridh Fharranta",
+   "npc1Role": "the miller",
+   "npc2Role": "the militia captain",
+   "archetypeKey": "bitter_history",
+   "proseVariant": 5,
+   "flagDriven": false
+  },
+  {
+   "id": "tie_npc_parish_church",
+   "from": "npc_parish_church",
+   "to": "npc_carpenter",
+   "type": "rival",
+   "typeName": "Professional Rivalry",
+   "description": "Síthmaith Ní Dwyer and Cairistìona the Carpenter sit at the same tables and want the same things from them. Each counts the other's wins more carefully than their own.",
+   "tension": "Síthmaith Ní Dwyer has hired away Cairistìona the Carpenter's best assistant. Cairistìona the Carpenter has said nothing about it, to anyone.",
+   "strength": "professional",
+   "npc1Name": "Síthmaith Ní Dwyer",
+   "npc2Name": "Cairistìona the Carpenter",
+   "npc1Role": "the priest",
+   "npc2Role": "the carpenter",
+   "archetypeKey": "peer_rivalry",
+   "proseVariant": 3,
+   "flagDriven": false
+  },
+  {
+   "id": "tie_npc_power_manor",
+   "from": "npc_power_manor",
+   "to": "npc_mill",
+   "type": "patron_client",
+   "typeName": "Patron and Client",
+   "description": "Ragallach MacCarthy brings Fearadhach O'Leary the first word of anything worth knowing, and O'Leary sees that the lord never goes short of work.",
+   "tension": "Ragallach MacCarthy has asked Fearadhach O'Leary to speak for a friend as well. Fearadhach O'Leary thinks one client's worth of favours is enough.",
+   "strength": "significant",
+   "npc1Name": "Ragallach MacCarthy",
+   "npc2Name": "Fearadhach O'Leary",
+   "npc1Role": "the lord",
+   "npc2Role": "the miller",
+   "archetypeKey": "patron_favour",
+   "proseVariant": 65542,
+   "flagDriven": false
+  },
+  {
+   "id": "tie_npc_blacksmith",
+   "from": "npc_blacksmith",
+   "to": "npc_apothecary",
+   "type": "mentor_student",
+   "typeName": "Mentor and Successor",
+   "description": "Seachnall Caoch spent seven years at Riacán mac Fionnán's side. Half of the people Seachnall Caoch deals with first came through Riacán mac Fionnán's door.",
+   "tension": "Riacán mac Fionnán has taken a new apprentice, and Seachnall Caoch has heard the apprentice is being taught things the apothecary never was.",
+   "strength": "formal",
+   "npc1Name": "Riacán mac Fionnán",
+   "npc2Name": "Seachnall Caoch",
+   "npc1Role": "the smith",
+   "npc2Role": "the apothecary",
+   "archetypeKey": "mentor_legacy",
+   "proseVariant": 4,
+   "flagDriven": false
+  },
+  {
+   "id": "tie_npc_midwife",
+   "from": "npc_midwife",
+   "to": "npc_parish_church",
+   "type": "rival",
+   "typeName": "Professional Rivalry",
+   "description": "Mairenn Ní Coffey and Síthmaith Ní Dwyer trained together and have competed ever since. The settlement keeps score, and so do they.",
+   "tension": "A post opens at midsummer, and only Mairenn Ní Coffey or Síthmaith Ní Dwyer can fill it.",
+   "strength": "personal",
+   "npc1Name": "Mairenn Ní Coffey",
+   "npc2Name": "Síthmaith Ní Dwyer",
+   "npc1Role": "the midwife",
+   "npc2Role": "the priest",
+   "archetypeKey": "peer_rivalry",
+   "proseVariant": 4,
+   "flagDriven": false
+  },
+  {
+   "id": "tie_npc_carpenter",
+   "from": "npc_carpenter",
+   "to": "npc_parish_church",
+   "type": "respect",
+   "typeName": "Elder's Counsel",
+   "description": "Cairistìona the Carpenter calls on Síthmaith Ní Dwyer most weeks for no stated reason. Both of them know the reason is advice.",
+   "tension": "Cairistìona the Carpenter has missed three weeks running. Síthmaith Ní Dwyer has not sent to ask why.",
+   "strength": "genuine",
+   "npc1Name": "Cairistìona the Carpenter",
+   "npc2Name": "Síthmaith Ní Dwyer",
+   "npc1Role": "the carpenter",
+   "npc2Role": "the priest",
+   "archetypeKey": "elder_counsel",
+   "proseVariant": 65538,
+   "flagDriven": false
+  },
+  {
+   "id": "tie_npc_apothecary",
+   "from": "npc_apothecary",
+   "to": "npc_citizen_militia",
+   "type": "ally",
+   "typeName": "Pragmatic Alliance",
+   "description": "Seachnall Caoch and Deòiridh Fharranta want the same thing for the settlement, for different reasons, and keep their reasons to themselves.",
+   "tension": "Deòiridh Fharranta has asked Seachnall Caoch for those reasons at last, and he has not decided how much to say.",
+   "strength": "moderate",
+   "npc1Name": "Seachnall Caoch",
+   "npc2Name": "Deòiridh Fharranta",
+   "npc1Role": "the apothecary",
+   "npc2Role": "the militia captain",
+   "archetypeKey": "wary_alliance",
+   "proseVariant": 8,
+   "flagDriven": false
+  }
+ ],
+ "conflicts": [
+  {
+   "parties": [
+    "Elders",
+    "Military"
+   ],
+   "issue": "A broken promise of support",
+   "stakes": "Trust",
+   "intensity": "moderate",
+   "desc": "The Elders and the Military are in moderate conflict over a broken promise of support. The stakes are trust.",
+   "plotHooks": [
+    "The promise was made in writing, and the paper is now in the hands of someone who wants a price for it."
+   ]
+  }
+ ],
+ "resourceAnalysis": {
+  "terrain": "Mountain",
+  "availableResources": [
+   "hot_springs_mineral",
+   "managed_forest",
+   "timber",
+   "ancient_grove",
+   "medicinal_herbs",
+   "honey"
+  ],
+  "resourceConditions": [
+   {
+    "key": "mountain_timber",
+    "label": "Mountain Timber",
+    "type": "renewable",
+    "condition": "depleted",
+    "randomDepletionEligible": true,
+    "recoveryMode": "natural",
+    "conditionDescription": "The accessible mountain stands have been cleared faster than they can regrow."
+   },
+   {
+    "key": "hot_springs_mineral",
+    "label": "Mineral Hot Springs",
+    "type": "positional",
+    "condition": "available",
+    "randomDepletionEligible": false,
+    "recoveryMode": "not_applicable",
+    "conditionDescription": null
+   },
+   {
+    "key": "managed_forest",
+    "label": "Managed Woodland",
+    "type": "renewable",
+    "condition": "available",
+    "randomDepletionEligible": true,
+    "recoveryMode": "natural",
+    "conditionDescription": null
+   },
+   {
+    "key": "ancient_grove",
+    "label": "Ancient Grove",
+    "type": "renewable",
+    "condition": "available",
+    "randomDepletionEligible": true,
+    "recoveryMode": "natural",
+    "conditionDescription": null
+   },
+   {
+    "key": "precious_metals",
+    "label": "Precious Metal Veins",
+    "type": "exhaustible",
+    "condition": "depleted",
+    "randomDepletionEligible": true,
+    "recoveryMode": "manual",
+    "conditionDescription": "The accessible precious-metal veins are exhausted."
+   }
+  ],
+  "conditionNotes": [
+   "The accessible mountain stands have been cleared faster than they can regrow.",
+   "The accessible precious-metal veins are exhausted."
+  ],
+  "resourceChains": [
+   {
+    "rawResource": "timber",
+    "processingTags": [
+     "timber"
+    ],
+    "processingInstitutions": [
+     "Sawmill",
+     "Carpenters' guild"
+    ],
+    "intermediateGoods": [
+     "lumber",
+     "planks"
+    ],
+    "finalProducts": [
+     "furniture",
+     "buildings",
+     "barrels"
+    ],
+    "exportValue": "medium",
+    "dependsOn": [
+     "forest"
+    ],
+    "chainKey": "timber"
+   },
+   {
+    "rawResource": "mountain_timber",
+    "processingTags": [
+     "timber"
+    ],
+    "processingInstitutions": [
+     "Sawmill",
+     "Carpenters' guild",
+     "Charcoal burner"
+    ],
+    "intermediateGoods": [
+     "lumber",
+     "planks",
+     "charcoal"
+    ],
+    "finalProducts": [
+     "building timber",
+     "charcoal fuel",
+     "furniture"
+    ],
+    "exportValue": "medium",
+    "dependsOn": [
+     "mountain forest",
+     "logging routes"
+    ],
+    "chainKey": "mountainTimber"
+   },
+   {
+    "rawResource": "hot_springs_mineral",
+    "processingTags": [
+     "healing",
+     "alchemy"
+    ],
+    "processingInstitutions": [
+     "Alchemist shop",
+     "Apothecary"
+    ],
+    "intermediateGoods": [
+     "mineral water",
+     "salts",
+     "therapeutic pools"
+    ],
+    "finalProducts": [
+     "medicines",
+     "restorative treatments",
+     "mineral salts"
+    ],
+    "exportValue": "high",
+    "dependsOn": [
+     "hot spring source",
+     "knowledge of properties"
+    ],
+    "chainKey": "mineralHot"
+   }
+  ],
+  "exploitation": {
+   "fullyExploited": [
+    {
+     "rawResource": "hot_springs_mineral",
+     "processingTags": [
+      "healing",
+      "alchemy"
+     ],
+     "processingInstitutions": [
+      "Alchemist shop",
+      "Apothecary"
+     ],
+     "intermediateGoods": [
+      "mineral water",
+      "salts",
+      "therapeutic pools"
+     ],
+     "finalProducts": [
+      "medicines",
+      "restorative treatments",
+      "mineral salts"
+     ],
+     "exportValue": "high",
+     "dependsOn": [
+      "hot spring source",
+      "knowledge of properties"
+     ],
+     "chainKey": "mineralHot"
+    }
+   ],
+   "partiallyExploited": [],
+   "unexploited": [
+    {
+     "rawResource": "timber",
+     "processingTags": [
+      "timber"
+     ],
+     "processingInstitutions": [
+      "Sawmill",
+      "Carpenters' guild"
+     ],
+     "intermediateGoods": [
+      "lumber",
+      "planks"
+     ],
+     "finalProducts": [
+      "furniture",
+      "buildings",
+      "barrels"
+     ],
+     "exportValue": "medium",
+     "dependsOn": [
+      "forest"
+     ],
+     "chainKey": "timber"
+    },
+    {
+     "rawResource": "mountain_timber",
+     "processingTags": [
+      "timber"
+     ],
+     "processingInstitutions": [
+      "Sawmill",
+      "Carpenters' guild",
+      "Charcoal burner"
+     ],
+     "intermediateGoods": [
+      "lumber",
+      "planks",
+      "charcoal"
+     ],
+     "finalProducts": [
+      "building timber",
+      "charcoal fuel",
+      "furniture"
+     ],
+     "exportValue": "medium",
+     "dependsOn": [
+      "mountain forest",
+      "logging routes"
+     ],
+     "chainKey": "mountainTimber"
+    }
+   ],
+   "warnings": []
+  },
+  "imports": {
+   "critical": [
+    "Quality textiles",
+    "Charcoal and fuel"
+   ],
+   "recommended": [],
+   "reasons": {
+    "Quality textiles": "Mountain terrain cannot produce this locally",
+    "Charcoal and fuel": "Mountain terrain cannot produce this locally"
+   }
+  },
+  "exports": [],
+  "gaps": [
+   {
+    "chain": "timber",
+    "missing": [
+     "Sawmill",
+     "Carpenters' guild"
+    ],
+    "impact": "Raw resource available but not being processed",
+    "severity": "low"
+   },
+   {
+    "chain": "mountain_timber",
+    "missing": [
+     "Sawmill",
+     "Carpenters' guild",
+     "Charcoal burner"
+    ],
+    "impact": "Raw resource available but not being processed",
+    "severity": "low"
+   }
+  ],
+  "featureEffects": [],
+  "economicStrengths": [],
+  "strategicValue": "High - defensible position",
+  "priorityNotes": []
+ },
+ "economicViability": {
+  "viable": true,
+  "issues": [],
+  "warnings": [],
+  "dependencies": [
+   {
+    "severity": "dependency",
+    "category": "Resource Import",
+    "title": "Imports Bulk grain and flour",
+    "description": "Settlement must import Bulk grain and flour to support local industries.",
+    "impact": "Creates trade dependency and vulnerability.",
+    "suggestedFixes": [
+     "Establish stable trade relationship with Bulk grain and flour supplier"
+    ]
+   }
+  ],
+  "suggestions": [],
+  "plotHooks": [],
+  "summary": "✓ VIABLE: Settlement can survive but has 1 operational dependency that require active management. 0 plot hooks available.",
+  "metrics": {
+   "foodBalance": {
+    "dailyNeed": 164,
+    "dailyProduction": 157,
+    "deficit": 0,
+    "deficitPercent": 0,
+    "surplus": 0,
+    "agricultureModifier": 0.4,
+    "importCoverage": 7,
+    "rawDeficit": 7,
+    "importChannel": "road trade"
+   },
+   "tradeAccess": "road",
+   "criticalIssueCount": 0,
+   "dependencyCount": 1,
+   "warningCount": 0
+  }
+ },
+ "history": {
+  "age": 203,
+  "founding": {
+   "age": 203,
+   "reason": "was established as a defensive stronghold that attracted dependants",
+   "foundedBy": "a noble granted lands by the crown and obligated to populate them",
+   "initialChallenge": "hostile local inhabitants",
+   "overcoming": "though the founding was harder than anyone admitted at the time",
+   "stressNote": null
+  },
+  "historicalEvents": [
+   {
+    "yearsAgo": 190,
+    "type": "disaster",
+    "name": "The Plague Years",
+    "description": "The pestilence lingered 2 seasons, thinning the families it reached and pushing every institution to the edge of what it could bear",
+    "severity": "major",
+    "lastingEffects": [],
+    "plotHooks": [],
+    "templateType": "plague_years"
+   },
+   {
+    "yearsAgo": 90,
+    "type": "religious",
+    "name": "The Religious Conflict",
+    "description": "Rival faiths and doctrines contended for followers and standing in the community",
+    "severity": "major",
+    "lastingEffects": [
+     "Public preaching restricted to licensed grounds after the unrest"
+    ],
+    "plotHooks": [],
+    "templateType": "religious_tension"
+   },
+   {
+    "yearsAgo": 17,
+    "type": "disaster",
+    "name": "The Great Fire",
+    "description": "A fire that began in the low ground burned through the houses and their outbuildings before it could be checked",
+    "severity": "major",
+    "lastingEffects": [],
+    "plotHooks": [
+     "The fire spared exactly the houses one power wanted cleared, and nobody believes it was chance",
+     "A confession was extracted from a scapegoat; the real arsonist still lives in town"
+    ],
+    "templateType": "great_fire"
+   }
+  ],
+  "currentTensions": [
+   {
+    "type": "wild_magic",
+    "description": "Strange flares of magic come without warning, and what causes them, and what to do about the people they touch, is argued over by everyone",
+    "factions": [
+     "Those touched by the flares",
+     "Those who fear them",
+     "Those who would study the flares"
+    ],
+    "plotHooks": [
+     "The flares are no accident: someone is working magic they cannot control, and hiding the notes",
+     "A child touched by a flare is showing something the family cannot conceal",
+     "The flares come more often in one part of the settlement, and those in charge are pretending otherwise"
+    ],
+    "severity": [
+     "minor",
+     "major"
+    ]
+   },
+   {
+    "type": "disputed_land",
+    "description": "An old charter grants land to one party that another now holds, and neither claim is easily dismissed",
+    "factions": [
+     "Original claimants",
+     "Current occupants",
+     "Legal class profiting from ambiguity"
+    ],
+    "lastingEffects": [
+     "The contested parcel remains legally unassigned and unbuilt",
+     "Rival claims to the land are both still pressed, and no one here has the standing to settle them"
+    ],
+    "plotHooks": [
+     "The original charter is held in a private archive whose owner has gone missing",
+     "Something of value was found on the disputed land, which is why the claim is suddenly being pressed",
+     "A forged document is about to be introduced as evidence; someone knows it's fake"
+    ],
+    "severity": [
+     "minor",
+     "major"
+    ]
+   }
+  ],
+  "historicalCharacter": "Cautious and self-sufficient in ways that visitors find excessive. The Great Fire made it that way and the lesson has never been unlearned",
+  "eventsTimeline": [
+   {
+    "year": 13,
+    "yearsAgo": 190,
+    "name": "The Plague Years",
+    "type": "disaster",
+    "anchored": false
+   },
+   {
+    "year": 113,
+    "yearsAgo": 90,
+    "name": "The Religious Conflict",
+    "type": "religious",
+    "anchored": false
+   },
+   {
+    "year": 186,
+    "yearsAgo": 17,
+    "name": "The Great Fire",
+    "type": "disaster",
+    "anchored": false
+   }
+  ],
+  "legacyAnnotations": [
+   {
+    "annotation": "As of the founding survey, the Great Fire (17 years ago) left trouble that has never been put right: the settlement is still exposed to the hardships that calamity showed it.",
+    "eventType": "disaster",
+    "yearsAgo": 17,
+    "severity": "major",
+    "eventName": "The Great Fire"
+   },
+   {
+    "annotation": "As of the founding survey, the Religious Conflict (90 years ago) set up ways of doing things that have since changed: the faith has lost much of its hold here since, and the settlement now runs its affairs with little say from the clergy. What it left behind (public preaching restricted to licensed grounds after the unrest) is still part of the place.",
+    "eventType": "religious",
+    "yearsAgo": 90,
+    "severity": "major",
+    "eventName": "The Religious Conflict"
+   }
+  ],
+  "siegeNarrative": "The Great Fire is still present in living memory: Strange flares of magic come without warning, and what causes them, and what to do about the people they touch, is argued over by everyone."
+ },
+ "isolationSupport": {
+  "version": 1,
+  "applicable": false,
+  "tier": "village",
+  "requiredCapacity": 38,
+  "capacity": 38,
+  "deficit": 0,
+  "status": "connected",
+  "paths": [],
+  "magicDependent": false
+ },
+ "culturalIdentity": {
+  "key": "celtic",
+  "label": "Celtic-inspired",
+  "scope": "Kin districts and open assemblies, with pasture and earthworks around them.",
+  "builtForm": "Older round or oval compounds sit among later rectangular halls, linked by winding lanes with no set grid.",
+  "civicPattern": "Kin groups, oath relationships, learned mediators, and an assembly divide political authority.",
+  "exchangePattern": "Buying and selling go on beside tribute, fosterage, and reciprocal obligations between kin groups.",
+  "foodways": "Meals follow the season and what the household has put by. Its table lacks variety for a place of its size.",
+  "sacredLife": "Sacred enclosures, wells, groves, learned keepers, and household observances form a layered ritual landscape.",
+  "defensePattern": "Ditches and banks come first; heavier timber works follow only where a place can build and man them.",
+  "socialTexture": "Kinship and neighbourhood obligations carry legal force, while poets, judges, and mediators preserve public memory.",
+  "architecturalDetail": "earth-banked enclosures and older rounded foundations remain visible between newer halls"
+ },
+ "culturalNotes": "Kinship and neighbourhood obligations carry legal force, while poets, judges, and mediators preserve public memory. Older round or oval compounds sit among later rectangular halls, linked by winding lanes with no set grid.",
+ "stress": null,
+ "stressors": null,
+ "config": {
+  "priorityEconomy": 49,
+  "priorityMilitary": 47,
+  "priorityReligion": 23,
+  "priorityCriminal": 64,
+  "settType": "village",
+  "population": 1500,
+  "tradeRouteAccess": "road",
+  "culture": "celtic",
+  "contentProfile": "grounded",
+  "contentBoundaries": {
+   "human_trafficking": false,
+   "slavery": false,
+   "torture": false,
+   "hard_drugs": true
+  },
+  "settlementAgeMode": "auto",
+  "settlementAgeYears": 0,
+  "monsterThreat": "plagued",
+  "priorityMagic": 21,
+  "magicExists": true,
+  "nearbyResourcesRandom": true,
+  "nearbyResources": [
+   "mountain_timber",
+   "hot_springs_mineral",
+   "managed_forest",
+   "ancient_grove",
+   "precious_metals"
+  ],
+  "nearbyResourcesDepleted": [
+   "mountain_timber",
+   "precious_metals"
+  ],
+  "nearbyResourcesState": {},
+  "selectedStresses": [],
+  "selectedStressesRandom": true,
+  "customName": "Cnocby",
+  "customInstitutions": [],
+  "customResources": [],
+  "customTradeRoutes": [],
+  "powerDynamicsConfig": null,
+  "defenseScenarioConfig": null,
+  "_randomizePriorities": true,
+  "terrainOverride": "mountain",
+  "_institutionToggles": {},
+  "_categoryToggles": {},
+  "_goodsToggles": {},
+  "_servicesToggles": {},
+  "_densityLawVersion": 2,
+  "_livingContentLawVersion": 2,
+  "_seatLawVersion": 3,
+  "_fortuneLawVersion": 2,
+  "_troubleLawVersion": 2,
+  "tier": "village",
+  "_routeIntent": "explicit",
+  "magicLevel": "low",
+  "cultureProfileKey": "celtic",
+  "terrainType": "mountain",
+  "nearbyResourcesNative": [
+   "mountain_timber",
+   "hot_springs_mineral",
+   "managed_forest",
+   "ancient_grove",
+   "precious_metals"
+  ],
+  "nearbyResourcesNativeDepleted": [
+   "mountain_timber",
+   "precious_metals"
+  ],
+  "nearbyResourcesCustom": [],
+  "nearbyResourceDefinitions": [],
+  "nearbyResourceDefinitionsDepleted": [],
+  "stressType": null,
+  "stressTypes": [],
+  "intendedStressTypes": [],
+  "_population": 82,
+  "_isolationSupport": {
+   "version": 1,
+   "applicable": false,
+   "tier": "village",
+   "requiredCapacity": 38,
+   "capacity": 38,
+   "deficit": 0,
+   "status": "connected",
+   "paths": [],
+   "magicDependent": false
+  },
+  "_magicTradeOnly": false
+ },
+ "arrivalScene": "Cnocby has no one thing to look at as you come in, only a great many small ones: a mended fence, a painted door, a bench beside a house. Earth-banked enclosures and older rounded foundations remain visible between newer halls. A poet holds a small crowd by the well, and nobody hurries the telling along. An old woman points out where the fire stopped, as if she still cannot quite believe it.",
+ "defenseProfile": {
+  "scores": {
+   "military": 76,
+   "monster": 17,
+   "internal": 24,
+   "economic": 25,
+   "magical": 0,
+   "magicDependency": false,
+   "traditions": {
+    "hasArcane": false,
+    "hasArcaneGuild": false,
+    "hasDivine": false,
+    "hasDruid": false,
+    "hasAlchemy": false
+   },
+   "disaster": 29
+  },
+  "readiness": {
+   "score": 23,
+   "label": "Vulnerable",
+   "color": "#8a3010",
+   "background": "#fdf8ec",
+   "border": "#e8c080"
+  },
+  "institutions": {
+   "walls": [
+    {
+     "category": "Defense",
+     "name": "Palisade or earthworks",
+     "required": false,
+     "baseChance": 0.18,
+     "exclusiveGroup": "defenseLevel",
+     "desc": "A palisade or an earthen berm around the edge. It governs the approaches and slows an attack.",
+     "tags": [
+      "defense",
+      "fortification"
+     ],
+     "source": "coherence_repair",
+     "coherenceRepair": "threat_defense",
+     "catalogId": "palisade_or_earthworks"
+    }
+   ],
+   "garrison": [],
+   "militia": [
+    {
+     "category": "Defense",
+     "name": "Citizen militia",
+     "required": false,
+     "baseChance": 0.9,
+     "desc": "Organized local defence, mustered against raiders and monsters alike. Steadier than the levies a hamlet can raise.",
+     "tags": [
+      "defense",
+      "military"
+     ],
+     "priorityCategory": "military",
+     "source": "coherence_repair",
+     "coherenceRepair": "threat_defense",
+     "catalogId": "citizen_militia"
+    }
+   ],
+   "watch": [],
+   "mercenary": [],
+   "charter": [],
+   "magicDef": []
+  },
+  "magicDependency": false,
+  "traditions": {
+   "hasArcane": false,
+   "hasArcaneGuild": false,
+   "hasDivine": false,
+   "hasDruid": false,
+   "hasAlchemy": false
+  },
+  "chainModifiers": {
+   "military": 0,
+   "economic": 0
+  },
+  "economicGates": {
+   "military": 0.76,
+   "monster": 0.82,
+   "economic": 0.67,
+   "disaster": 0.73
+  }
+ },
+ "prominentRelationship": {
+  "npc1": "Seachnall Caoch",
+  "npc2": "Deòiridh Fharranta",
+  "type": "Pragmatic Alliance",
+  "phrasing": "Deòiridh Fharranta has asked Seachnall Caoch for those reasons at last, and he has not decided how much to say.",
+  "full": "Seachnall Caoch and Deòiridh Fharranta want the same thing for the settlement, for different reasons, and keep their reasons to themselves.",
+  "tension": "Deòiridh Fharranta has asked Seachnall Caoch for those reasons at last, and he has not decided how much to say."
+ },
+ "coherenceNotes": [],
+ "pressureSentence": "Fearadhach O'Leary and Deòiridh Fharranta have been handed the same dispute to settle together. The first meeting is next week.",
+ "simulationTrace": [
+  {
+   "causes": [
+    {
+     "source": "config.settType=village",
+     "reason": "Tier set directly by user choice."
+    }
+   ],
+   "downstreamEffects": [
+    {
+     "target": "population",
+     "effect": "range 75–400"
+    },
+    {
+     "target": "institutionPool",
+     "effect": "scaling tier"
+    }
+   ],
+   "targetType": "condition",
+   "targetId": "tier.village",
+   "step": "resolveConfig",
+   "result": "selected",
+   "ts": 0
+  },
+  {
+   "causes": [
+    {
+     "source": "config.monsterThreat=random_threat",
+     "reason": "Picked from frontier-weighted threat distribution."
+    }
+   ],
+   "downstreamEffects": [
+    {
+     "target": "defenseProfile",
+     "effect": "threat-tier input"
+    }
+   ],
+   "targetType": "threat",
+   "targetId": "monsterThreat.plagued",
+   "step": "resolveConfig",
+   "result": "rolled",
+   "ts": 1
+  },
+  {
+   "causes": [
+    {
+     "source": "terrain.mountain",
+     "effect": "enables",
+     "reason": "\"mountain_timber\" is terrain-specific to mountain, which this settlement borders."
+    },
+    {
+     "source": "tier.village",
+     "effect": "eligible depletion roll passed",
+     "reason": "The accessible mountain stands have been cleared faster than they can regrow."
+    }
+   ],
+   "downstreamEffects": [
+    {
+     "target": "institution.sawmill",
+     "effect": "biased toward selection"
+    },
+    {
+     "target": "institution.carpenter",
+     "effect": "biased toward selection"
+    },
+    {
+     "target": "institution.charcoal",
+     "effect": "biased toward selection"
+    }
+   ],
+   "targetType": "resource",
+   "targetId": "resource.mountain_timber",
+   "step": "resolveResources",
+   "result": "present_but_depleted",
+   "ts": 2
+  },
+  {
+   "causes": [
+    {
+     "source": "terrain.mountain",
+     "effect": "enables",
+     "reason": "\"hot_springs_mineral\" is terrain-specific to mountain, which this settlement borders."
+    }
+   ],
+   "downstreamEffects": [
+    {
+     "target": "institution.alchemist",
+     "effect": "biased toward selection"
+    },
+    {
+     "target": "institution.apoth",
+     "effect": "biased toward selection"
+    },
+    {
+     "target": "institution.inn",
+     "effect": "biased toward selection"
+    }
+   ],
+   "targetType": "resource",
+   "targetId": "resource.hot_springs_mineral",
+   "step": "resolveResources",
+   "result": "present",
+   "ts": 3
+  },
+  {
+   "causes": [
+    {
+     "source": "terrainCompatibility",
+     "effect": "permitted",
+     "reason": "\"managed_forest\" is compatible with this settlement's trade route + terrain combination."
+    }
+   ],
+   "downstreamEffects": [
+    {
+     "target": "institution.sawmill",
+     "effect": "biased toward selection"
+    },
+    {
+     "target": "institution.carpenter",
+     "effect": "biased toward selection"
+    },
+    {
+     "target": "institution.charcoal",
+     "effect": "biased toward selection"
+    }
+   ],
+   "targetType": "resource",
+   "targetId": "resource.managed_forest",
+   "step": "resolveResources",
+   "result": "present",
+   "ts": 4
+  },
+  {
+   "causes": [
+    {
+     "source": "terrainCompatibility",
+     "effect": "permitted",
+     "reason": "\"ancient_grove\" is compatible with this settlement's trade route + terrain combination."
+    }
+   ],
+   "downstreamEffects": [
+    {
+     "target": "institution.druid",
+     "effect": "biased toward selection"
+    },
+    {
+     "target": "institution.church",
+     "effect": "biased toward selection"
+    },
+    {
+     "target": "institution.shrine",
+     "effect": "biased toward selection"
+    }
+   ],
+   "targetType": "resource",
+   "targetId": "resource.ancient_grove",
+   "step": "resolveResources",
+   "result": "present",
+   "ts": 5
+  },
+  {
+   "causes": [
+    {
+     "source": "terrainCompatibility",
+     "effect": "permitted",
+     "reason": "\"precious_metals\" is compatible with this settlement's trade route + terrain combination."
+    },
+    {
+     "source": "tier.village",
+     "effect": "eligible depletion roll passed",
+     "reason": "The accessible precious-metal veins are exhausted."
+    }
+   ],
+   "downstreamEffects": [
+    {
+     "target": "institution.jewel",
+     "effect": "biased toward selection"
+    },
+    {
+     "target": "institution.mint",
+     "effect": "biased toward selection"
+    },
+    {
+     "target": "institution.bank",
+     "effect": "biased toward selection"
+    }
+   ],
+   "targetType": "resource",
+   "targetId": "resource.precious_metals",
+   "step": "resolveResources",
+   "result": "present_but_depleted",
+   "ts": 6
+  },
+  {
+   "causes": [
+    {
+     "source": "tier.village",
+     "effect": "required",
+     "reason": "Every village-sized settlement has a farmland."
+    }
+   ],
+   "downstreamEffects": [],
+   "targetType": "institution",
+   "targetId": "institution.farmland",
+   "step": "assembleInstitutions",
+   "result": "required",
+   "ts": 7
+  },
+  {
+   "causes": [
+    {
+     "source": "tier.village",
+     "effect": "required",
+     "reason": "Every village-sized settlement has a common grazing land."
+    }
+   ],
+   "downstreamEffects": [],
+   "targetType": "institution",
+   "targetId": "institution.common_grazing_land",
+   "step": "assembleInstitutions",
+   "result": "required",
+   "ts": 8
+  },
+  {
+   "causes": [
+    {
+     "source": "tier.village",
+     "effect": "required",
+     "reason": "Every village-sized settlement has a mill."
+    }
+   ],
+   "downstreamEffects": [],
+   "targetType": "institution",
+   "targetId": "institution.mill",
+   "step": "assembleInstitutions",
+   "result": "required",
+   "ts": 9
+  },
+  {
+   "causes": [
+    {
+     "source": "baseChance",
+     "effect": "100% final likelihood",
+     "reason": "Base chance 90% lifted by ×2.50 from nearby resources + terrain."
+    },
+    {
+     "source": "nearbyResources",
+     "effect": "×2.50",
+     "reason": "Nearby resources (mountain_timber, hot_springs_mineral, managed_forest…) shifted the selection odds."
+    },
+    {
+     "source": "terrain.mountain",
+     "effect": "context",
+     "reason": "Selection occurred in a mountain setting."
+    }
+   ],
+   "downstreamEffects": [],
+   "targetType": "institution",
+   "targetId": "institution.blacksmith",
+   "step": "assembleInstitutions",
+   "result": "selected",
+   "ts": 10
+  },
+  {
+   "causes": [
+    {
+     "source": "baseChance",
+     "effect": "100% final likelihood",
+     "reason": "Base chance 70% lifted by ×2.51 from nearby resources + terrain."
+    },
+    {
+     "source": "nearbyResources",
+     "effect": "×2.51",
+     "reason": "Nearby resources (mountain_timber, hot_springs_mineral, managed_forest…) shifted the selection odds."
+    },
+    {
+     "source": "terrain.mountain",
+     "effect": "context",
+     "reason": "Selection occurred in a mountain setting."
+    }
+   ],
+   "downstreamEffects": [],
+   "targetType": "institution",
+   "targetId": "institution.carpenter",
+   "step": "assembleInstitutions",
+   "result": "selected",
+   "ts": 11
+  },
+  {
+   "causes": [
+    {
+     "source": "baseChance",
+     "effect": "50% likelihood",
+     "reason": "Base chance for this tier/category was 50%."
+    },
+    {
+     "source": "terrain.mountain",
+     "effect": "context",
+     "reason": "Selection occurred in a mountain setting."
+    }
+   ],
+   "downstreamEffects": [
+    {
+     "target": "welfareCapacity",
+     "effect": "reinforced"
+    }
+   ],
+   "targetType": "institution",
+   "targetId": "institution.midwife",
+   "step": "assembleInstitutions",
+   "result": "selected",
+   "ts": 12
+  },
+  {
+   "causes": [
+    {
+     "source": "tier.village",
+     "effect": "required",
+     "reason": "Every village-sized settlement has a parish church."
+    }
+   ],
+   "downstreamEffects": [
+    {
+     "target": "welfareCapacity",
+     "effect": "reinforced"
+    }
+   ],
+   "targetType": "institution",
+   "targetId": "institution.parish_church",
+   "step": "assembleInstitutions",
+   "result": "required",
+   "ts": 13
+  },
+  {
+   "causes": [
+    {
+     "source": "tier.village",
+     "effect": "required",
+     "reason": "Every village-sized settlement has a graveyard."
+    }
+   ],
+   "downstreamEffects": [
+    {
+     "target": "welfareCapacity",
+     "effect": "reinforced"
+    }
+   ],
+   "targetType": "institution",
+   "targetId": "institution.graveyard",
+   "step": "assembleInstitutions",
+   "result": "required",
+   "ts": 14
+  },
+  {
+   "causes": [
+    {
+     "source": "tier.village",
+     "effect": "required",
+     "reason": "Every village-sized settlement has a priest (resident)."
+    }
+   ],
+   "downstreamEffects": [
+    {
+     "target": "welfareCapacity",
+     "effect": "reinforced"
+    }
+   ],
+   "targetType": "institution",
+   "targetId": "institution.priest_resident",
+   "step": "assembleInstitutions",
+   "result": "required",
+   "ts": 15
+  },
+  {
+   "causes": [
+    {
+     "source": "tier.village",
+     "effect": "required",
+     "reason": "Every village-sized settlement has a dwellings (15-100)."
+    }
+   ],
+   "downstreamEffects": [],
+   "targetType": "institution",
+   "targetId": "institution.dwellings_15_100",
+   "step": "assembleInstitutions",
+   "result": "required",
+   "ts": 16
+  },
+  {
+   "causes": [
+    {
+     "source": "tier.village",
+     "effect": "required",
+     "reason": "Every village-sized settlement has a multiple water sources."
+    }
+   ],
+   "downstreamEffects": [],
+   "targetType": "institution",
+   "targetId": "institution.multiple_water_sources",
+   "step": "assembleInstitutions",
+   "result": "required",
+   "ts": 17
+  },
+  {
+   "causes": [
+    {
+     "source": "coherence.threat_defense",
+     "effect": "added",
+     "reason": "plagued pressure requires a defensible perimeter at village scale."
+    }
+   ],
+   "downstreamEffects": [],
+   "targetType": "institution",
+   "targetId": "institution.palisade_or_earthworks",
+   "step": "assembleInstitutions",
+   "result": "added",
+   "ts": 18
+  },
+  {
+   "causes": [
+    {
+     "source": "coherence.threat_defense",
+     "effect": "added",
+     "reason": "Plagued-region survival requires people assigned to hold the settlement's defences."
+    }
+   ],
+   "downstreamEffects": [
+    {
+     "target": "publicOrder",
+     "effect": "reinforced"
+    }
+   ],
+   "targetType": "institution",
+   "targetId": "institution.citizen_militia",
+   "step": "assembleInstitutions",
+   "result": "added",
+   "ts": 19
+  },
+  {
+   "causes": [
+    {
+     "source": "supplyChainCascade",
+     "effect": "added",
+     "reason": "\"Apothecary\" was pulled in by the cascade pass: a chain-adjacent institution already on the roster created demand for this one."
+    }
+   ],
+   "downstreamEffects": [
+    {
+     "target": "tag.healing",
+     "effect": "reinforced"
+    },
+    {
+     "target": "tag.trade",
+     "effect": "reinforced"
+    }
+   ],
+   "targetType": "institution",
+   "targetId": "institution.apothecary",
+   "step": "cascadePass",
+   "result": "cascaded",
+   "ts": 20
+  },
+  {
+   "causes": [
+    {
+     "source": "tier.village",
+     "effect": "power 34",
+     "reason": "Tier baseline plus tier-scaled archetype multiplier for government."
+    },
+    {
+     "source": "governingFaction",
+     "effect": "inherits public legitimacy",
+     "reason": "As the governing power, Elders inherits the settlement's public-legitimacy score (45)."
+    },
+    {
+     "source": "institutionMix",
+     "effect": "archetype context",
+     "reason": "Power derives in part from the institution mix (14 institutions across 5 categories)."
+    }
+   ],
+   "downstreamEffects": [
+    {
+     "target": "publicLegitimacy",
+     "effect": "anchored"
+    }
+   ],
+   "targetType": "faction",
+   "targetId": "faction.elders",
+   "step": "generatePower",
+   "result": "governing",
+   "ts": 21
+  },
+  {
+   "causes": [
+    {
+     "source": "tier.village",
+     "effect": "power 34",
+     "reason": "Tier baseline plus tier-scaled archetype multiplier for military."
+    },
+    {
+     "source": "institutionMix",
+     "effect": "archetype context",
+     "reason": "Power derives in part from the institution mix (14 institutions across 5 categories)."
+    }
+   ],
+   "downstreamEffects": [
+    {
+     "target": "publicOrder",
+     "effect": "reinforced"
+    },
+    {
+     "target": "defenseCapacity",
+     "effect": "reinforced"
+    }
+   ],
+   "targetType": "faction",
+   "targetId": "faction.military",
+   "step": "generatePower",
+   "result": "formed",
+   "ts": 22
+  },
+  {
+   "causes": [
+    {
+     "source": "tier.village",
+     "effect": "power 17",
+     "reason": "Tier baseline plus tier-scaled archetype multiplier for government."
+    },
+    {
+     "source": "institutionMix",
+     "effect": "archetype context",
+     "reason": "Power derives in part from the institution mix (14 institutions across 5 categories)."
+    }
+   ],
+   "downstreamEffects": [
+    {
+     "target": "publicLegitimacy",
+     "effect": "influenced"
+    }
+   ],
+   "targetType": "faction",
+   "targetId": "faction.manor",
+   "step": "generatePower",
+   "result": "formed",
+   "ts": 23
+  },
+  {
+   "causes": [
+    {
+     "source": "tier.village",
+     "effect": "power 15",
+     "reason": "Tier baseline plus tier-scaled archetype multiplier for religious."
+    },
+    {
+     "source": "institutionMix",
+     "effect": "archetype context",
+     "reason": "Power derives in part from the institution mix (14 institutions across 5 categories)."
+    }
+   ],
+   "downstreamEffects": [
+    {
+     "target": "welfareCapacity",
+     "effect": "reinforced"
+    },
+    {
+     "target": "publicLegitimacy",
+     "effect": "influenced"
+    }
+   ],
+   "targetType": "faction",
+   "targetId": "faction.religion",
+   "step": "generatePower",
+   "result": "formed",
+   "ts": 24
+  },
+  {
+   "causes": [
+    {
+     "source": "tier.village",
+     "effect": "chain candidate",
+     "reason": "Settlements of size village qualify for this chain when the inputs are present."
+    },
+    {
+     "source": "processor.Carpenter",
+     "effect": "processes the chain",
+     "reason": "Carpenter converts raw inputs into chain output."
+    },
+    {
+     "source": "resource.Managed woodland",
+     "effect": "activates the chain",
+     "reason": "Managed woodland is the proximate cause of this chain running here."
+    }
+   ],
+   "downstreamEffects": [
+    {
+     "target": "rawInputs",
+     "effect": "reinforced"
+    }
+   ],
+   "targetType": "supply_chain",
+   "targetId": "chain.raw_extraction.timber",
+   "step": "economyReconcilePass",
+   "result": "stable",
+   "ts": 25
+  },
+  {
+   "causes": [
+    {
+     "source": "tier.village",
+     "effect": "chain candidate",
+     "reason": "Settlements of size village qualify for this chain when the inputs are present."
+    },
+    {
+     "source": "processor.Parish church",
+     "effect": "processes the chain",
+     "reason": "Parish church converts raw inputs into chain output."
+    }
+   ],
+   "downstreamEffects": [
+    {
+     "target": "economy",
+     "effect": "reinforced"
+    }
+   ],
+   "targetType": "supply_chain",
+   "targetId": "chain.religion_civic.parish",
+   "step": "economyReconcilePass",
+   "result": "stable",
+   "ts": 26
+  },
+  {
+   "causes": [
+    {
+     "source": "tier.village",
+     "effect": "7 npcs",
+     "reason": "Population scaled from tier; institutions seeded named roles."
+    }
+   ],
+   "downstreamEffects": [
+    {
+     "target": "relationships",
+     "effect": "0 edges"
+    }
+   ],
+   "targetType": "npc",
+   "targetId": "npcs.summary",
+   "step": "generatePopulation",
+   "result": "populated",
+   "ts": 27
+  },
+  {
+   "causes": [
+    {
+     "source": "tier.village + tradeRoute.road",
+     "reason": "Founding rationale derived from settlement size, trade access, and food balance."
+    }
+   ],
+   "downstreamEffects": [
+    {
+     "target": "history",
+     "effect": "founding context"
+    }
+   ],
+   "targetType": "history",
+   "targetId": "settlementReason",
+   "step": "generateNarratives",
+   "result": "authored",
+   "ts": 28
+  },
+  {
+   "causes": [
+    {
+     "source": "terrain.mountain",
+     "effect": "3 available native resources",
+     "reason": "Viability blends tier scaling, the settlement resource condition, institution mix, and economic state."
+    }
+   ],
+   "downstreamEffects": [
+    {
+     "target": "history",
+     "effect": "economic backstory"
+    },
+    {
+     "target": "defenseProfile",
+     "effect": "wealth-to-defend signal"
+    }
+   ],
+   "targetType": "resource",
+   "targetId": "economicViability",
+   "step": "generateNarratives",
+   "result": "scored",
+   "ts": 29
+  }
+ ],
+ "generationCoherenceReceipt": {
+  "version": 1,
+  "status": "coherent",
+  "worldLawVersion": 1,
+  "cultureProfile": "celtic",
+  "contentProfile": "grounded",
+  "checks": [
+   {
+    "id": "template_tokens",
+    "label": "Narrative templates resolved",
+    "status": "pass",
+    "findings": []
+   },
+   {
+    "id": "narrative_quality",
+    "label": "Generated prose clears grammar seams",
+    "status": "pass",
+    "findings": []
+   },
+   {
+    "id": "world_law_magic",
+    "label": "Generated claims obey world law",
+    "status": "pass",
+    "findings": []
+   },
+   {
+    "id": "content_boundaries",
+    "label": "Generated themes obey profile",
+    "status": "pass",
+    "findings": []
+   },
+   {
+    "id": "resource_truth",
+    "label": "Resource conditions agree across projections",
+    "status": "pass",
+    "findings": []
+   },
+   {
+    "id": "structural",
+    "label": "No hard structural violations",
+    "status": "pass",
+    "findings": []
+   },
+   {
+    "id": "food_verdict",
+    "label": "Food verdict agrees with ledger",
+    "status": "pass",
+    "findings": []
+   },
+   {
+    "id": "npc_identity",
+    "label": "Notable NPC display identities are unique",
+    "status": "pass",
+    "findings": []
+   },
+   {
+    "id": "isolation_support",
+    "label": "Isolation support is explained and sufficient",
+    "status": "pass",
+    "findings": []
+   },
+   {
+    "id": "final_graph",
+    "label": "Final graph references resolve",
+    "status": "pass",
+    "findings": []
+   },
+   {
+    "id": "chronology",
+    "label": "History chronology is valid",
+    "status": "pass",
+    "findings": []
+   },
+   {
+    "id": "conservation",
+    "label": "Numeric state and conserved shares are valid",
+    "status": "pass",
+    "findings": []
+   },
+   {
+    "id": "user_intent",
+    "label": "Explicit user intent is fulfilled or explained",
+    "status": "pass",
+    "findings": []
+   },
+   {
+    "id": "narrative_realization",
+    "label": "Active pressures and history are realized in prose",
+    "status": "pass",
+    "findings": []
+   },
+   {
+    "id": "dramatic_tension",
+    "label": "Dramatic tensions are explained",
+    "status": "pass",
+    "findings": []
+   },
+   {
+    "id": "roster_repetition",
+    "label": "Within-settlement identities and relationships do not repeat",
+    "status": "pass",
+    "findings": []
+   },
+   {
+    "id": "provenance",
+    "label": "Generation confidence is supported by provenance",
+    "status": "pass",
+    "findings": []
+   }
+  ],
+  "judgments": [
+   {
+    "id": "hard_structural_validity",
+    "label": "Hard structural validity",
+    "status": "pass",
+    "scope": "single_settlement",
+    "summary": "Hard violations and broken final-graph references are defects; coherent hardship is not.",
+    "findings": [],
+    "evidence": [
+     {
+      "path": "finalGraph",
+      "detail": "Canonical relationships, factions, conflicts, and member references were inspected directly.",
+      "evidence": "8 NPCs / 8 relationships"
+     }
+    ]
+   },
+   {
+    "id": "cross_system_semantic_agreement",
+    "label": "Cross-system semantic agreement",
+    "status": "pass",
+    "scope": "single_settlement",
+    "summary": "Canonical world, resource, food, and conserved-share projections must agree.",
+    "findings": [],
+    "evidence": [
+     {
+      "path": "semanticAgreement",
+      "detail": "World law, content policy, resources, food, isolation, and conserved shares were compared across final projections."
+     }
+    ]
+   },
+   {
+    "id": "user_intent_fulfillment",
+    "label": "User-intent fulfillment",
+    "status": "pass",
+    "scope": "single_settlement",
+    "summary": "Explicit requirements, exclusions, stresses, routes, and content boundaries are preserved or honestly declined.",
+    "findings": [],
+    "evidence": [
+     {
+      "path": "_config.tradeRouteAccess",
+      "detail": "Explicit route intent is preserved.",
+      "evidence": "road"
+     },
+     {
+      "path": "_config.contentProfile",
+      "detail": "Selected content profile is preserved.",
+      "evidence": "grounded"
+     }
+    ]
+   },
+   {
+    "id": "narrative_realization",
+    "label": "Narrative realization and grammar",
+    "status": "pass",
+    "scope": "single_settlement",
+    "summary": "History and active pressure must be realized as resolved, grammatical, chronologically valid prose.",
+    "findings": [],
+    "evidence": [
+     {
+      "path": "narrative",
+      "detail": "Template resolution, grammar, chronology, and pressure realization were inspected.",
+      "evidence": "3 historical events"
+     }
+    ]
+   },
+   {
+    "id": "dramatic_tension",
+    "label": "Explainable dramatic tension",
+    "status": "pass_with_tension",
+    "scope": "single_settlement",
+    "summary": "Hardship is coherent when its cause and consequence are explained.",
+    "findings": [],
+    "evidence": [
+     {
+      "path": "history.currentTensions[0]",
+      "detail": "Dramatic pressure is explained by the final dossier.",
+      "evidence": "wild_magic"
+     },
+     {
+      "path": "history.currentTensions[1]",
+      "detail": "Dramatic pressure is explained by the final dossier.",
+      "evidence": "disputed_land"
+     },
+     {
+      "path": "conflicts[0]",
+      "detail": "Dramatic pressure is explained by the final dossier.",
+      "evidence": "Conflict 1"
+     }
+    ]
+   },
+   {
+    "id": "diversity_and_repetition",
+    "label": "Diversity and repetition",
+    "status": "pass",
+    "scope": "single_settlement",
+    "summary": "This receipt judges repetition inside one settlement; cohort diversity remains a corpus-level contract.",
+    "findings": [],
+    "evidence": [
+     {
+      "path": "diversityScope",
+      "detail": "Within-settlement institution, NPC, faction, and relationship repetition was inspected. Cross-corpus repetition is intentionally evaluated only by cohort certification."
+     }
+    ]
+   },
+   {
+    "id": "confidence_and_provenance",
+    "label": "Confidence and provenance",
+    "status": "pass",
+    "scope": "single_settlement",
+    "summary": "Confidence is categorical and evidence-based: replay seed, world-law version, trace, repairs, and authored exceptions.",
+    "findings": [],
+    "evidence": [
+     {
+      "path": "seed",
+      "detail": "Deterministic replay seed is recorded."
+     },
+     {
+      "path": "worldLawVersion",
+      "detail": "World-law version is recorded.",
+      "evidence": "1"
+     },
+     {
+      "path": "simulationTrace",
+      "detail": "Deterministic generation trace is present.",
+      "evidence": "30 trace entries"
+     }
+    ]
+   },
+   {
+    "id": "record_coherence_battery",
+    "label": "The dossier's lines agree with each other",
+    "status": "pass",
+    "scope": "single_settlement",
+    "summary": "Where one line in this dossier disagrees with another, check both before play; the dossier does not vouch for itself until they agree.",
+    "findings": [],
+    "evidence": [
+     {
+      "path": "coherenceBattery",
+      "detail": "The coherence battery read the stored record (defense-words, faith-denial, food-words, hook-truth-record, magic-words, seat-holder, tier-noun)."
+     }
+    ]
+   }
+  ],
+  "repairs": [
+   {
+    "id": "repair.1",
+    "type": "threat_defense",
+    "action": "added",
+    "subject": "Palisade or earthworks",
+    "reason": "plagued pressure requires a defensible perimeter at village scale."
+   },
+   {
+    "id": "repair.2",
+    "type": "threat_defense",
+    "action": "added",
+    "subject": "Citizen militia",
+    "reason": "Plagued-region survival requires people assigned to hold the settlement's defences."
+   }
+  ],
+  "authoredTensions": []
+ },
+ "simulationVersion": 1,
+ "generatorVersion": "0.11.0",
+ "id": "s_1a8d91688fcc94e8",
+ "activeConditions": [],
+ "aiOverlays": [],
+ "userCanon": {},
+ "schemaVersion": 3
+}
