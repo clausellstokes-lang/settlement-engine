@@ -1,8 +1,7 @@
 # JOIN 1, STATE
 
 ## REPORT
-- Under way: the forge, RUN 6 to RUN 12, DIAL 2 to DIAL 4, the held lines, the telemetry, MESSAGES 1 and 2,
-  USAGE 1 and 2 and the chair's rulings (with the samples) are in. RUN 13 is in. Awaited: the second end of DIAL 3, the last cures, CENSUS 1; the legal lines last. The closing steps are begun with what no lane still moves.
+- Under way: every lane is in but CENSUS 1, which is awaited. The closing steps are begun with what it does not move.
 
 ## LANES (merged, tip, conflicts and how they were settled)
 - lane/dial-2026-12-22 at c603fdb687 (THE FORGE STANDS), first of all: no conflict.
@@ -35,6 +34,8 @@
 - lane/legal-2026-12-23 at cbf58deb71 is ready and held back: the page says it comes last.
 - lane/dial-2-2026-12-23 again at c85782d461 (the five cures and their recording): no conflict. Its after-dial-3.patch is laid once DIAL 3 is in again.
 - lane/run-13-2026-12-23 at fd2eeb4d7b: no conflict.
+- lane/last-cures-2026-12-23 at c82f657a6f, with lane/legal-2026-12-23 at 3bc085742d (THE LEGAL LINES STAND) in it: no conflict. Again at 679be2baa3: no conflict.
+- lane/dial-3-2026-12-23 at fdca8f037a (DIAL 3 ENDS AGAIN; it lays DIAL 2's patch itself): no conflict.
 
 ## CURED AT THE JOIN
 - vite.config.js, commit 675740f00a: a trial build of the joined copy did not start (a ring of four chunks, from 81215189b0). Three files of the
