@@ -74,7 +74,7 @@ describe('DAILY_LIFE_CONTEXT — DEFENSE_CONTEXT declared at CENSUS-1e\'s wired 
     }
     const { line } = ledgerLine('DAILY_LIFE_CONTEXT', "DAILY_LIFE_CONTEXT.DEFENSE_CONTEXT['Defensible']");
     expect(found.has(line.text)).toBe(false);
-    const reworded = [...found.entries()].find(([k]) => k.startsWith('There are defenses, but nobody'));
+    const reworded = [...found.entries()].find(([k]) => k.startsWith('There are defences, but nobody'));
     expect(reworded?.[1]).toEqual([{ needs: ['watch'], excludes: ['crisis: threat'], crisis: ['any'] }]);
     expect(reworded?.[0]).not.toMatch(/palisade|militia/); // anchored: the reworded line is found and its declaration pinned on the line above
   });

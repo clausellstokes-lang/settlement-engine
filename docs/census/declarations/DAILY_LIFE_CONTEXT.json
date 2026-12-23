@@ -164,7 +164,7 @@
    "lines": [
     {
      "lineId": "DAILY_LIFE_CONTEXT.TERRAIN_CONTEXT['coastal']",
-     "text": "Salt air, tidal rhythms, the permanent smell of fish. The sea is both livelihood and existential risk. Weather is watched obsessively. The dock or quay is the social and economic center; what happens there happens first. Inland people are called \"mudwalkers\" and looked down on.",
+     "text": "Salt air, tidal rhythms, the permanent smell of fish. The sea is both livelihood and existential risk. Weather is watched obsessively. The dock or quay is the social and economic centre; what happens there happens first. Inland people are called \"mudwalkers\" and looked down on.",
      "needs": [
       "coast",
       "institution: docks"
@@ -230,7 +230,7 @@
    "lines": [
     {
      "lineId": "DAILY_LIFE_CONTEXT.TERRAIN_CONTEXT['desert']",
-     "text": "Water is the central organising fact of daily life. Where it is, who controls it, how far to reach it. The heat governs the schedule: activity before midday and after dusk, stillness in between. Shade, shelter from sandstorms, and the oasis or well are social gathering points. Caravans are lifelines.",
+     "text": "Water is the central organizing fact of daily life. Where it is, who controls it, how far to reach it. The heat governs the schedule: activity before midday and after dusk, stillness in between. Shade, shelter from sandstorms, and the oasis or well are social gathering points. Caravans are lifelines.",
      "needs": [],
      "excludes": [],
      "colour": false,
