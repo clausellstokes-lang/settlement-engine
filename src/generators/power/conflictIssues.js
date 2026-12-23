@@ -254,7 +254,7 @@ export const BASE_ISSUES = Object.freeze(/** @type {Array<Omit<ConflictIssue, 'i
   // any two powers
   { issue: 'Credit for a success both claim', stakes: 'Credit', flag: null, cast: [], hooks: [
     'Both sides have paid for a stone to mark the deed, and the carver has been told to cut two different names.',
-    'A clerk who kept the record of who did what has been offered money by each side to remember it their way.',
+    'A clerk who wrote down who did what has been offered money by each side to remember it their way.',
   ] },
   { issue: 'An insult given in public and not withdrawn', stakes: 'Honour', flag: null, cast: [], hooks: [
     'The words were said before a full room, and three of the people who heard them now tell three different versions.',
@@ -319,7 +319,7 @@ export const BASE_ISSUES = Object.freeze(/** @type {Array<Omit<ConflictIssue, 'i
   ] },
   { issue: 'Strangers trading without paying their dues', stakes: 'Local privilege', flag: null, cast: [['economy']], needs: ['market'], hooks: [
     { text: 'A stall with no token has traded three market days running, and nobody will say who lets it stand.', needs: ['market'] },
-    "A stranger's goods were seized for unpaid dues, and the stranger turns out to have a friend on one side.",
+    "A pedlar's goods were seized for unpaid dues, and the pedlar turns out to have a friend on one side.",
   ] },
   { issue: 'Mooring rights at the quay', stakes: 'Access to the water', flag: null, requires: 'water_trade', cast: [['economy', ...RULE]], needs: ['docks'], hooks: [
     { text: 'A boat was cut loose from its mooring in the night and found adrift, unharmed.', needs: ['docks'] },

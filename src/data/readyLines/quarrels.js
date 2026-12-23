@@ -45,7 +45,7 @@ export const QUARREL_KINDS = Object.freeze({
     ['Who may call the people together', 'The right to be heard', 'A gathering has been called for tonight, and nobody admits to having called it.'],
     ['A decision taken while one side was away', 'A say in what is decided', 'The decision was written down, and a line has been added since in another hand.'],
     ['Which of the two must be asked first', 'Rank', 'A family has asked one side for leave and been given it. The other has sent word that the leave is worth nothing.'],
-    ['An old promise that one side would always give way', 'Rights handed down', 'The only person who heard the promise made is very old, and has agreed to tell it once more, to a stranger.'],
+    ['An old promise that one side would always give way', 'Rights handed down', 'The only person who heard the promise made is very old, and has agreed to tell it once more, to someone with no stake in it.'],
     ['A seal used without leave', 'The worth of a signed word', 'Something sealed in both names is being shown about, and one of the two had never seen it before.'],
     ['Orders given to people who serve the other', 'The loyalty of those people', 'A man was given two orders that cannot both be obeyed, and has until morning to choose.'],
   ]),
@@ -125,7 +125,7 @@ export const QUARREL_KINDS = Object.freeze({
   ], [
     ['A charm that one side swears is a curse', 'Fear', 'The charm was buried deep, and this morning it was back on its nail.'],
     ['A book that one side wants burned', 'Dangerous learning', 'The book is to be burned at dusk, and someone has offered good money for a copy of one page.'],
-    ['Bad luck, and who sent it', 'Blame', 'The bad luck began on the day a stranger was turned away, and someone wants that stranger found.'],
+    ['Bad luck, and who sent it', 'Blame', 'The bad luck began on the day a wanderer was turned away, and someone wants that wanderer found.'],
     ['Whether a healing was honest', 'Hope, and what it costs', 'The one who was healed is in hiding, and has asked for help to stay there.'],
     ['A sealed box that nobody will open', 'The contents of the box', 'The seal was whole last night. It is whole this morning too, but it is not the same seal.'],
     ['A fortune told to one side about the other', 'Public belief', 'Half of what was foretold has already happened, and someone was seen helping it along.'],

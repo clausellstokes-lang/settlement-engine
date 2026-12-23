@@ -147,7 +147,7 @@ export const TIE_LINES = Object.freeze({
   ],
   handler_leverage_secret: [
     { desc: '{b} calls {a} by a name nobody else here has heard. {a} has never asked where {b} learned it.',
-      tension: 'A stranger has asked for {a} by that same name.' },
+      tension: 'Somebody from elsewhere has asked for {a} by that same name.' },
     { desc: '{a} told {b} a secret once, as a friend. They have not been friends since, and {b} still has it.',
       tension: "{a} has found a secret of {b}'s, and is working out what it is worth." },
     { desc: '{b} knows where {a} was on a night {a} swears to have spent at home.',
