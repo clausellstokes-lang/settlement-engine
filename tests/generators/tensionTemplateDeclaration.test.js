@@ -62,8 +62,11 @@ describe('URBAN-FIX D-1 — a tension\'s words follow its own event\'s age', () 
   /** Flagged at the parent: thorp, hamlet, village, town, city, metropolis (the Occupation), the Great Fire, the Tyranny.
    * RE-KEYED BY IDENTITY (W2-FIX-DATA-5 item 1, ROUND-3 #1003): the thorp 108 and the town 207 held their dated
    * Occupation tension under an occupation IN FORCE, where the template is now false and set aside; the thorp 552 and
-   * the town 219 hold a dated Occupation tension under a siege (the same template, the same memory words). */
-  const FLAGGED = [552, 217, 128, 219, 28, 47, 353, 539];
+   * the town 219 hold a dated Occupation tension under a siege (the same template, the same memory words).
+   * RE-AIMED 2026-12-23 (DIAL 5: event kinds may repeat and the past is dealt anew, 3f08e515fe): thorp 552 -> 1008, hamlet 217 -> 2371, village 128 -> 962,
+   * metropolis 47 -> 89, each the lowest birth of its size whose Occupation tension stands on an Occupation over 80 years old (the corpus's
+   * own births run past its 1,000). */
+  const FLAGGED = [1008, 2371, 962, 219, 28, 89, 353, 539];
   /** The twelve (soak1k-0 … 11). */
   const TWELVE = Array.from({ length: 12 }, (_, i) => i);
 
@@ -133,7 +136,8 @@ describe('URBAN-FIX D-1 — a tension\'s words follow its own event\'s age', () 
     // selection (`historyData.js :: tensionHeldByTimeline`), so these six hold none, and each still carries a tension.
     const UNANCHORED = [24, 91, 38, 105, 142, 71];
     /** A tension each of the six does carry (read off its birth): the liveness anchor of its tension list. */
-    const CARRIED = { 24: 'heresy_trial', 91: 'resource_scarcity', 38: 'resource_scarcity', 105: 'resource_scarcity', 142: 'external_threat', 71: 'resource_scarcity' };
+    // RE-AIMED 2026-12-23 (DIAL 5: 3f08e515fe): 24 still draws the occupation's legacy with no Occupation behind it and is refused it; it carries the plague's years now (was heresy_trial)
+    const CARRIED = { 24: 'plague_years', 91: 'resource_scarcity', 38: 'resource_scarcity', 105: 'resource_scarcity', 142: 'external_threat', 71: 'resource_scarcity' };
     const failures = collectSeedFailures(UNANCHORED, (i) => {
       const s = birth(i).settlement;
       expect(s.history.historicalEvents.some((e) => e.templateType === 'occupation_legacy'), `soak1k-${i}: no Occupation on the timeline`).toBe(false);
