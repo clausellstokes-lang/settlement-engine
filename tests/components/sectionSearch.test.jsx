@@ -592,12 +592,22 @@ describe('SITE-PAGE CREATE R, cure (k): the three bulk buttons act on what the p
     test(`${LABEL[id]}: under a filter, each button changes exactly the rows the filter shows`, () => {
       const c = drawSection();
       click(headOf(c, id));
+      // THE GROUPS ARE SHUT AGAIN ONCE THEIR NAMES ARE READ (RUN 13, 2026-12-23: the case ran out of its time once): a row in a shut group counts
+      // as shown, so the buttons are held to the same names, and no press is looked for among hundreds of open rows. The one button that shuts them
+      // is found by its words, not by its role, for the same cause; the cases above press it by its role.
+      const readAndShut = () => {
+        const names = namesShown(c, id);
+        const shut = [...foldOf(c, id).querySelectorAll('button')].filter((b) => b.textContent.trim() === 'Collapse all');
+        expect(shut.length).toBe(1);
+        click(shut[0]);
+        return names;
+      };
       const guildForced = () => { typeText('guild'); pressIn(c, id, 'Force shown'); clearText(); };
       pressIn(c, id, 'Exclude all');
       guildForced();
       pill(c, id, 'Forced');
       expect(stripWords(c, id)).toEqual(BULK.shown);
-      let shown = namesShown(c, id);
+      let shown = readAndShut();
       expect(shown.length).toBeGreaterThan(0);
       expect(pressChanged(c, id, 'Exclude shown')).toEqual(shown);
       pressIn(c, id, 'All');
@@ -605,7 +615,7 @@ describe('SITE-PAGE CREATE R, cure (k): the three bulk buttons act on what the p
       pill(c, id, 'Forced');
       expect(pressChanged(c, id, 'Clear shown')).toEqual(shown);
       pill(c, id, 'Excluded');
-      shown = namesShown(c, id);
+      shown = readAndShut();
       expect(shown.length).toBeGreaterThan(0);
       expect(pressChanged(c, id, 'Force shown')).toEqual(shown);
       pressIn(c, id, 'All');
