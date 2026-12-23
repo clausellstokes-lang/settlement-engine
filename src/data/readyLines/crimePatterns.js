@@ -4,11 +4,12 @@
  * these. Read by domain/editKit/ready/crimePattern.js alone: no birth draws them.
  *
  * THE KEYS are every `type` that writer can write, spelt as it spells them (`Religious fraud`, the trade in relics, and `religious fraud`,
- * the false conversions of a change of faith, are two). The type's name is printed beside the line, so no line says it. Each line says what
- * people see of it, is true with or without anyone who keeps order, and is no longer than the page prints of a pattern (200 letters).
+ * the false conversions of a change of faith, are two): the kinds of ordinary days and the kinds a crisis brings stand in two tables.
+ * The type's name is printed beside the line, so no line says it. Each line says what people see of it, is true with or without anyone
+ * who keeps order, and is no longer than the page prints of a pattern (200 letters).
  * A line of travellers or of loads that come by road excludes a siege.
  */
-export const CRIME_PATTERN_LINES = Object.freeze({
+const OF_ORDINARY_DAYS = Object.freeze({
   'State predation': Object.freeze([
     "The same due is asked for twice in a month by two officials, and neither will accept the other's receipt.",
     'A good horse or a good knife is admired by someone in office one day and claimed for the common need the next.',
@@ -134,6 +135,9 @@ export const CRIME_PATTERN_LINES = Object.freeze({
     'The dice are loaded and the cards are marked, and the losers come back the next night with a set of their own.',
     'Everyone here has lost something and everyone has bought something cheap, and few care to put the two together.',
   ]),
+});
+
+const OF_A_CRISIS = Object.freeze({
   'desperation theft': Object.freeze([
     'Carts are robbed from below: a sack is slit while the driver watches the crowd, and what runs out is caught in an apron.',
     'The smell of cooking brings a crowd, so people who have meat eat it cold and in the dark.',
@@ -379,3 +383,5 @@ export const CRIME_PATTERN_LINES = Object.freeze({
     'Those who cannot pay are carried on a promise of work, and find out later whose work it is and for how long.',
   ]),
 });
+
+export const CRIME_PATTERN_LINES = Object.freeze({ ...OF_ORDINARY_DAYS, ...OF_A_CRISIS });
