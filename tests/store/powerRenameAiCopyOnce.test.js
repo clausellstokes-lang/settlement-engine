@@ -9,7 +9,9 @@
  * substitution the record's prose takes; the town's and the person's paths are untouched.
  *   (a) every power of C dp-hamlet-0, four containing shapes, through the store's `renameFaction`: the saved AI copy and the
  *       session's hold each form written once, as the record's own sentences are; the rename back is byte for byte;
- *   (b) a power renamed to a name with no relation to the old still reaches every sentence of the AI copy.
+ *   (b) a power renamed to a name with no relation to the old still reaches every sentence of the AI copy (C dp-hamlet-6).
+ * RE-KEYED 2026-12-23 (RUN 25): (b) alone, dp-hamlet-0 to dp-hamlet-6. Since the houses of a place were tuned (3d53e4737e) no Elder Council
+ * stands in dp-hamlet-0; dp-hamlet-6 is the lowest where one does.
  */
 import { describe, it, expect, beforeAll, vi } from 'vitest';
 import { create } from 'zustand';
@@ -33,9 +35,11 @@ const stub = () => ({
 const settle = () => new Promise((r) => setTimeout(r, 300));
 
 /** @type {any} */ let born;
+/** @type {any} (b)'s own: an Elder Council stands there */ let bornB;
 beforeAll(async () => {
   await loadGenerationLawPayloads();
   born = generateSettlementPipeline({ ...birthConfig({ settType: 'hamlet' }), _seatLawVersion: 2 }, null, { seed: 'dp-hamlet-0', customContent: {} });
+  bornB = generateSettlementPipeline({ ...birthConfig({ settType: 'hamlet' }), _seatLawVersion: 2 }, null, { seed: 'dp-hamlet-6', customContent: {} });
 }, HEAVY);
 
 /** the AI copy a narrated save holds for a power P: its article form inside a sentence, at a sentence's head, and bare @param {string} town @param {string} p */
@@ -87,10 +91,10 @@ describe('(a) the four containing shapes reach the AI copy once', () => {
 
 describe('(b) an unrelated new name reaches every sentence', () => {
   it('"Elder Council" renamed "Zyx Quorum": every form in the AI copy follows', async () => {
-    const town = String(born.name);
-    const i = born.powerStructure.factions.findIndex((/** @type {any} */ f) => f.faction === 'Elder Council');
-    expect(i).toBeGreaterThanOrEqual(0);
-    const st = storeWith(born, aiOf(town, 'Elder Council'));
+    const town = String(bornB.name);
+    const i = bornB.powerStructure.factions.findIndex((/** @type {any} */ f) => f.faction === 'Elder Council');
+    expect(i, 'premise: an Elder Council').toBeGreaterThanOrEqual(0);
+    const st = storeWith(bornB, aiOf(town, 'Elder Council'));
     await st.getState().renameFaction(i, 'Zyx Quorum'); await settle();
     const got = savedCopy(st);
     expect(got.aiSettlement).toEqual(aiOf(town, 'Zyx Quorum').aiSettlement);
