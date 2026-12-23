@@ -2,7 +2,7 @@
  * @vitest-environment jsdom
  */
 /**
- * adminEngineGenerationsLine.test.jsx — the admin analytics panel's one engine line
+ * adminEngineGenerationsLine.test.jsx — the developer page's one engine line
  * (ENGINE-5 unit 4): generations today and this month, by op and outcome, rendered from a
  * stubbed reader of report_engine_generations' rows (migration 205), and the default reader
  * asks admin-actions for the `engine_generations` dashboard.
@@ -13,7 +13,12 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 const { invoke } = vi.hoisted(() => ({ invoke: vi.fn(async () => ({ data: { rows: [] }, error: null })) }));
 vi.mock('../../src/lib/supabase.js', () => ({ supabase: { functions: { invoke } } }));
 
-import AdminAnalyticsPanel, { EngineGenerationsLine } from '../../src/components/admin/AdminAnalyticsPanel.jsx';
+vi.mock('../../src/lib/usageCodes.js', () => ({ USAGE_CODES: { tools: {}, actions: {}, pages: {}, speeds: {} } }));
+
+import EngineGenerationsLine from '../../src/components/admin/usage/EngineGenerationsLine.jsx';
+import { MoneyTab } from '../../src/components/admin/usage/OtherTabs.jsx';
+import { UsageProvider } from '../../src/components/admin/usage/UsageData.jsx';
+import { firstChoice } from '../../src/components/admin/usage/usageMath.js';
 
 afterEach(() => { cleanup(); invoke.mockClear(); });
 
@@ -41,12 +46,12 @@ describe('the engine generations line', () => {
       .toMatch(/^Engine generations: couldn’t load \(function report_engine_generations does not exist\)/));
   });
 
-  it('the panel carries the line, and its default reader asks for the engine_generations dashboard', async () => {
-    render(<AdminAnalyticsPanel />);
+  it('"Money and AI" carries the line, and its default reader asks for the engine_generations dashboard', async () => {
+    render(<UsageProvider choice={firstChoice()} stamp={0}><MoneyTab /></UsageProvider>);
     await waitFor(() => expect(screen.getByTestId('engine-generations-line').textContent)
       .toBe('Engine generations (today / this month): 0 / 0'));
     const bodies = invoke.mock.calls.map(([, opts]) => opts.body);
     expect(bodies).toContainEqual({ action: 'get_analytics_dashboard', dashboard: 'engine_generations' });
-    expect(bodies).toContainEqual({ action: 'get_analytics_dashboard', dashboard: 'funnel' });
+    expect(bodies).toContainEqual(expect.objectContaining({ action: 'get_usage_report', report: 'ai' }));
   });
 });

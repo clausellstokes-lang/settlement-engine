@@ -39,8 +39,7 @@ vi.mock('../../src/store/index.js', () => ({
 vi.mock('../../src/components/admin/AdminUsersPanel.jsx', () => ({ default: ({ supportDesk }) => <div data-testid="admin-users-panel" data-support-desk={supportDesk ? 'true' : 'false'} /> }));
 vi.mock('../../src/components/gallery/GalleryModerationPanel.jsx', () => ({ default: () => <div data-testid="gallery-moderation-panel" /> }));
 vi.mock('../../src/components/admin/SupportQueuePanel.jsx', () => ({ default: () => <div data-testid="support-queue-panel" /> }));
-vi.mock('../../src/components/admin/AdminTrendsPanel.jsx', () => ({ default: () => <div data-testid="admin-trends-panel" /> }));
-vi.mock('../../src/components/admin/AdminAnalyticsPanel.jsx', () => ({ default: () => <div data-testid="admin-analytics-panel" /> }));
+vi.mock('../../src/lib/usageCodes.js', () => ({ USAGE_CODES: { tools: {}, actions: {}, pages: {}, speeds: {} } }));
 vi.mock('../../src/components/admin/AdminSimTuningPanel.jsx', () => ({ default: () => <div data-testid="admin-sim-tuning-panel" /> }));
 
 function installMatchMedia(matches) {
@@ -53,6 +52,11 @@ function installMatchMedia(matches) {
     removeListener: () => {},
   }));
 }
+
+// The older panels stand in two tabs of the developer page; the open tab alone is mounted.
+const openTab = (utils, name) => act(async () => { fireEvent.click(utils.getByRole('button', { name })); });
+const ACCOUNTS = 'Accounts and support';
+const SERVER = 'Server';
 
 async function loadAdminPanel() {
   vi.resetModules();
@@ -90,8 +94,7 @@ describe('AdminPanel — mobile defer-to-desktop gate', () => {
     expect(queryByTestId('admin-users-panel')).toBeNull();
     expect(queryByTestId('gallery-moderation-panel')).toBeNull();
     expect(queryByTestId('support-queue-panel')).toBeNull();
-    expect(queryByTestId('admin-trends-panel')).toBeNull();
-    expect(queryByTestId('admin-analytics-panel')).toBeNull();
+    expect(queryByTestId('usage-tab-overview')).toBeNull();
     expect(queryByTestId('admin-sim-tuning-panel')).toBeNull();
 
     // The desktop gate panel is present (its copy speaks to a larger screen).
@@ -110,11 +113,12 @@ describe('AdminPanel — mobile defer-to-desktop gate', () => {
     await act(async () => { utils = render(<AdminPanel />); });
     const { queryByTestId, getByTestId, queryByText } = utils;
 
+    expect(getByTestId('usage-tab-overview')).toBeTruthy();
+    await openTab(utils, ACCOUNTS);
     expect(getByTestId('admin-users-panel')).toBeTruthy();
     expect(getByTestId('gallery-moderation-panel')).toBeTruthy();
     expect(getByTestId('support-queue-panel')).toBeTruthy();
-    expect(getByTestId('admin-trends-panel')).toBeTruthy();
-    expect(getByTestId('admin-analytics-panel')).toBeTruthy();
+    await openTab(utils, SERVER);
     expect(getByTestId('admin-sim-tuning-panel')).toBeTruthy();
 
     // No "best on desktop" gate anywhere on the desktop render.
@@ -126,7 +130,7 @@ describe('AdminPanel — mobile defer-to-desktop gate', () => {
 });
 
 // ── T7 survey (2026-10-30): the page shell and the panels this file mounts for
-//    real (AiPricingResyncPanel, AdminClientErrorsPanel, AdminBroadcastPanel,
+//    real (AiPricingResyncPanel, AdminBroadcastPanel,
 //    AdminOperationalHealthPanel are NOT stubbed above). Each tool calls the
 //    right admin-actions action and shows a refusal instead of swallowing it. ──
 function routeAdmin(overrides = {}) {
@@ -188,9 +192,11 @@ describe('AdminPanel shell — KPI strip and mobile gate (T7 survey)', () => {
     installMatchMedia(false);
     invoke.mockImplementation(routeAdmin());
     const AdminPanel = await loadAdminPanel();
-    await act(async () => { render(<AdminPanel />); });
+    let utils;
+    await act(async () => { utils = render(<AdminPanel />); });
+    for (const name of [ACCOUNTS, SERVER, 'What’s wrong']) await openTab(utils, name);
     const called = new Set(actionsCalled());
-    for (const a of ['get_stats', 'list_operator_broadcasts', 'get_operational_health', 'ai_pricing_cron_status', 'get_client_error_dashboard']) {
+    for (const a of ['get_stats', 'get_usage_report', 'list_operator_broadcasts', 'get_operational_health', 'ai_pricing_cron_status', 'get_client_error_dashboard']) {
       expect(called.has(a), a).toBe(true);
     }
   });
@@ -243,43 +249,41 @@ describe('AiPricingResyncPanel — cron status, toggle, dry run, refusal (T7 sur
   });
 });
 
-describe('AdminClientErrorsPanel — banner, rows, refusal (T7 survey)', () => {
-  async function loadErrors() {
+describe('the errors of "What’s wrong": alert, rows, refusal (T7 survey)', () => {
+  async function openErrors(overrides) {
     vi.resetModules();
-    return (await import('../../src/components/admin/AdminClientErrorsPanel.jsx')).default;
+    invoke.mockImplementation(routeAdmin(overrides));
+    const Page = (await import('../../src/components/admin/usage/UsagePage.jsx')).default;
+    let utils;
+    await act(async () => { utils = render(<Page />); });
+    await openTab(utils, 'What’s wrong');
+    return utils;
   }
 
-  test('renders the alert banner and grouped rows from get_client_error_dashboard', async () => {
-    invoke.mockImplementation(routeAdmin({
-      get_client_error_dashboard: { data: { success: true, refreshedAt: '2026-10-30T12:00:00Z',
-        alert: { distinct_signatures: 4, total_events: 9, threshold: 3, over_threshold: true, window_minutes: 60 },
-        rows: [{ signature: 'TypeError: x', kind: 'error', event_count: 5, last_seen: '2026-10-30T11:00:00Z', sample_message: 'x is undefined', sample_url: '/create', releases: 'abc' }] }, error: null },
-    }));
-    const Panel = await loadErrors();
-    let utils;
-    await act(async () => { utils = render(<Panel />); });
+  test('renders the alert of the last hour and the grouped rows', async () => {
+    const utils = await openErrors({
+      get_client_error_dashboard: { data: { success: true, rows: [],
+        alert: { distinct_signatures: 4, total_events: 9, threshold: 3, over_threshold: true, window_minutes: 60 } }, error: null },
+      get_usage_report: ({ report }) => ({ data: { success: true, rows: report === 'errors'
+        ? [{ signature: 'TypeError: x', message: 'x is undefined', place: 'a.js:1', n: 5, visits: 2, last_seen: '2026-10-30T11:00:00Z' }] : [] }, error: null }),
+    });
     expect(invoke).toHaveBeenCalledWith('admin-actions', { body: { action: 'get_client_error_dashboard' } });
     expect(utils.getByRole('alert').textContent).toMatch(/over the alert threshold of 3/);
     expect(utils.getByText('x is undefined')).toBeTruthy();
   });
 
-  test('a refusal is shown and names the migrations the read really needs (081 + 167)', async () => {
-    invoke.mockImplementation(routeAdmin({ get_client_error_dashboard: { data: { error: 'Admin action failed' }, error: null } }));
-    const Panel = await loadErrors();
-    let utils;
-    await act(async () => { utils = render(<Panel />); });
-    const line = utils.getByText(/couldn.t load: admin action failed/i);
-    expect(line.textContent).toMatch(/081 \+ 167/);
-    // anchored: the line above proves this same text node carries the migration sentence
-    expect(line.textContent).not.toMatch(/156/);
+  test('a refusal of each read is shown in its own place', async () => {
+    const refused = { data: { error: 'Admin action failed' }, error: null };
+    const utils = await openErrors({ get_client_error_dashboard: refused, get_usage_report: refused });
+    expect(utils.getByText(/the last hour could not be loaded: admin action failed/i)).toBeTruthy();
+    expect(utils.getAllByText(/this could not be loaded: admin action failed/i).length).toBeGreaterThan(0);
   });
 
-  test('the empty state names the real window (the last 30 days), not a selector that does not exist', async () => {
-    invoke.mockImplementation(routeAdmin());
-    const Panel = await loadErrors();
-    let utils;
-    await act(async () => { utils = render(<Panel />); });
-    expect(utils.getByText(/no client errors in the last 30 days/i)).toBeTruthy();
+  test('the empty state is one line, and the line beneath names the dates that were read', async () => {
+    const utils = await openErrors();
+    const errors = utils.getByRole('region', { name: 'Errors' });
+    expect(errors.textContent).toMatch(/Nothing recorded in this time\./);
+    expect(errors.textContent).toMatch(/From \d{4}-\d{2}-\d{2} to \d{4}-\d{2}-\d{2}/);
   });
 });
 
@@ -308,33 +312,37 @@ describe('AdminPanel — the support door (T9)', () => {
 
   test('a support account sees exactly what the server grants it: figures, the support console, the queue, the dashboards', async () => {
     const utils = await renderAs('support');
-    expect(utils.getByTestId('support-queue-panel')).toBeTruthy();
-    expect(utils.getByTestId('admin-users-panel').getAttribute('data-support-desk')).toBe('true');
-    expect(utils.getByTestId('admin-trends-panel')).toBeTruthy();
-    expect(utils.getByTestId('admin-analytics-panel')).toBeTruthy();
     // The header figures (get_stats is granted to support).
     expect(utils.getByText('Total Users')).toBeTruthy();
-    // Gallery reports ride privileged RPCs; Sim Tuning is no server grant.
-    for (const id of ['gallery-moderation-panel', 'admin-sim-tuning-panel']) {
-      expect(utils.queryByTestId(id), id).toBeNull();
-    }
-    const headings = utils.getAllByRole('heading', { level: 2 }).map((h) => h.textContent);
-    expect(headings).toEqual(['User Management', 'Support Queue', 'Usage Trends', 'Analytics & errors']);
-    // Only granted reads ran: the figures and the (unstubbed) client-errors panel.
-    expect([...new Set(actionsCalled())].sort()).toEqual(['get_client_error_dashboard', 'get_stats']);
+    // Only granted reads ran: the figures and the usage reports.
+    expect([...new Set(actionsCalled())].sort()).toEqual(['get_stats', 'get_usage_report']);
+    const headings = () => utils.getAllByRole('heading', { level: 2 }).map((h) => h.textContent);
+    await openTab(utils, SERVER);
+    expect(utils.getByRole('region', { name: 'Nightly and other jobs' })).toBeTruthy();
+    // Sim Tuning is no server grant, and the obligations and the pricing are the staff's.
+    expect(utils.queryByTestId('admin-sim-tuning-panel')).toBeNull();
+    expect(utils.queryAllByRole('heading', { level: 2 })).toEqual([]);
+    await openTab(utils, ACCOUNTS);
+    expect(utils.getByTestId('support-queue-panel')).toBeTruthy();
+    expect(utils.getByTestId('admin-users-panel').getAttribute('data-support-desk')).toBe('true');
+    // Gallery reports ride privileged RPCs.
+    expect(utils.queryByTestId('gallery-moderation-panel')).toBeNull();
+    expect(headings()).toEqual(['User Management', 'Support Queue']);
+    expect([...new Set(actionsCalled())].sort()).toEqual(['get_stats', 'get_usage_report']);
     expect(utils.queryByText(/access denied/i)).toBeNull();
   });
 
   test('a developer sees every panel, with the full (not support-desk) user console', async () => {
     const utils = await renderAs('developer');
+    const headings = () => utils.getAllByRole('heading', { level: 2 }).map((h) => h.textContent);
+    expect(utils.getByTestId('usage-tab-overview')).toBeTruthy();
+    await openTab(utils, ACCOUNTS);
     expect(utils.getByTestId('admin-users-panel').getAttribute('data-support-desk')).toBe('false');
-    for (const id of ['support-queue-panel', 'gallery-moderation-panel', 'admin-trends-panel', 'admin-analytics-panel', 'admin-sim-tuning-panel']) {
-      expect(utils.getByTestId(id), id).toBeTruthy();
-    }
-    const headings = utils.getAllByRole('heading', { level: 2 }).map((h) => h.textContent);
-    for (const h of ['Broadcast Messages', 'Gallery Reports', 'Operational Obligations', 'AI Pricing']) {
-      expect(headings, h).toContain(h);
-    }
+    for (const id of ['support-queue-panel', 'gallery-moderation-panel']) expect(utils.getByTestId(id), id).toBeTruthy();
+    for (const h of ['Broadcast Messages', 'Gallery Reports']) expect(headings(), h).toContain(h);
+    await openTab(utils, SERVER);
+    expect(utils.getByTestId('admin-sim-tuning-panel')).toBeTruthy();
+    for (const h of ['Operational Obligations', 'AI Pricing']) expect(headings(), h).toContain(h);
     expect(utils.getByText('Total Users')).toBeTruthy();
   });
 
@@ -343,6 +351,7 @@ describe('AdminPanel — the support door (T9)', () => {
     expect(utils.getByText(/access denied/i)).toBeTruthy();
     expect(utils.queryByTestId('support-queue-panel')).toBeNull();
     expect(utils.queryByTestId('admin-users-panel')).toBeNull();
+    expect(utils.queryByTestId('usage-tab-overview')).toBeNull();
   });
 
   test('support on a phone meets the desktop gate with its own words above the figures', async () => {

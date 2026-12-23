@@ -1,0 +1,1111 @@
+{
+ "refreshedAt": "2026-12-23T09:30:00Z",
+ "headline": {
+  "rows": [
+   {
+    "visits": 2699,
+    "people": 1604,
+    "returning": 412,
+    "forged": 1902,
+    "saved": 632,
+    "shared": 120,
+    "narrated": 188,
+    "failures": 84,
+    "tries": 1490,
+    "errors": 79,
+    "error_visits": 61
+   }
+  ],
+  "before": [
+   {
+    "visits": 1840,
+    "people": 1322,
+    "returning": 301,
+    "forged": 1290,
+    "saved": 433,
+    "shared": 97,
+    "narrated": 174,
+    "failures": 58,
+    "tries": 1240,
+    "errors": 44,
+    "error_visits": 30
+   }
+  ]
+ },
+ "days": {
+  "rows": [
+   {
+    "day": "2026-11-24",
+    "visits": 60,
+    "forged": 42,
+    "saved": 14,
+    "shared": 3,
+    "failures": 0,
+    "errors": 0
+   },
+   {
+    "day": "2026-11-25",
+    "visits": 55,
+    "forged": 39,
+    "saved": 13,
+    "shared": 2,
+    "failures": 2,
+    "errors": 1
+   },
+   {
+    "day": "2026-11-26",
+    "visits": 59,
+    "forged": 41,
+    "saved": 14,
+    "shared": 2,
+    "failures": 4,
+    "errors": 2
+   },
+   {
+    "day": "2026-11-27",
+    "visits": 64,
+    "forged": 45,
+    "saved": 15,
+    "shared": 3,
+    "failures": 1,
+    "errors": 3
+   },
+   {
+    "day": "2026-11-28",
+    "visits": 78,
+    "forged": 55,
+    "saved": 18,
+    "shared": 3,
+    "failures": 3,
+    "errors": 0
+   },
+   {
+    "day": "2026-11-29",
+    "visits": 100,
+    "forged": 71,
+    "saved": 24,
+    "shared": 5,
+    "failures": 0,
+    "errors": 1
+   },
+   {
+    "day": "2026-11-30",
+    "visits": 95,
+    "forged": 67,
+    "saved": 22,
+    "shared": 4,
+    "failures": 2,
+    "errors": 2
+   },
+   {
+    "day": "2026-12-01",
+    "visits": 69,
+    "forged": 48,
+    "saved": 16,
+    "shared": 3,
+    "failures": 4,
+    "errors": 3
+   },
+   {
+    "day": "2026-12-02",
+    "visits": 64,
+    "forged": 45,
+    "saved": 15,
+    "shared": 3,
+    "failures": 1,
+    "errors": 0
+   },
+   {
+    "day": "2026-12-03",
+    "visits": 68,
+    "forged": 48,
+    "saved": 16,
+    "shared": 3,
+    "failures": 3,
+    "errors": 1
+   },
+   {
+    "day": "2026-12-04",
+    "visits": 74,
+    "forged": 52,
+    "saved": 17,
+    "shared": 3,
+    "failures": 0,
+    "errors": 2
+   },
+   {
+    "day": "2026-12-05",
+    "visits": 90,
+    "forged": 63,
+    "saved": 21,
+    "shared": 4,
+    "failures": 2,
+    "errors": 3
+   },
+   {
+    "day": "2026-12-06",
+    "visits": 115,
+    "forged": 81,
+    "saved": 27,
+    "shared": 5,
+    "failures": 4,
+    "errors": 0
+   },
+   {
+    "day": "2026-12-07",
+    "visits": 109,
+    "forged": 77,
+    "saved": 26,
+    "shared": 5,
+    "failures": 1,
+    "errors": 1
+   },
+   {
+    "day": "2026-12-08",
+    "visits": 79,
+    "forged": 56,
+    "saved": 18,
+    "shared": 3,
+    "failures": 3,
+    "errors": 2
+   },
+   {
+    "day": "2026-12-09",
+    "visits": 72,
+    "forged": 51,
+    "saved": 17,
+    "shared": 3,
+    "failures": 0,
+    "errors": 3
+   },
+   {
+    "day": "2026-12-10",
+    "visits": 78,
+    "forged": 55,
+    "saved": 18,
+    "shared": 3,
+    "failures": 2,
+    "errors": 0
+   },
+   {
+    "day": "2026-12-11",
+    "visits": 83,
+    "forged": 58,
+    "saved": 19,
+    "shared": 4,
+    "failures": 4,
+    "errors": 1
+   },
+   {
+    "day": "2026-12-12",
+    "visits": 102,
+    "forged": 72,
+    "saved": 24,
+    "shared": 5,
+    "failures": 1,
+    "errors": 2
+   },
+   {
+    "day": "2026-12-13",
+    "visits": 129,
+    "forged": 91,
+    "saved": 30,
+    "shared": 6,
+    "failures": 3,
+    "errors": 3
+   },
+   {
+    "day": "2026-12-14",
+    "visits": 123,
+    "forged": 87,
+    "saved": 29,
+    "shared": 6,
+    "failures": 0,
+    "errors": 0
+   },
+   {
+    "day": "2026-12-15",
+    "visits": 89,
+    "forged": 63,
+    "saved": 21,
+    "shared": 4,
+    "failures": 2,
+    "errors": 1
+   },
+   {
+    "day": "2026-12-16",
+    "visits": 81,
+    "forged": 57,
+    "saved": 19,
+    "shared": 4,
+    "failures": 4,
+    "errors": 2
+   },
+   {
+    "day": "2026-12-17",
+    "visits": 87,
+    "forged": 61,
+    "saved": 20,
+    "shared": 4,
+    "failures": 1,
+    "errors": 3
+   },
+   {
+    "day": "2026-12-18",
+    "visits": 93,
+    "forged": 66,
+    "saved": 22,
+    "shared": 4,
+    "failures": 3,
+    "errors": 0
+   },
+   {
+    "day": "2026-12-19",
+    "visits": 114,
+    "forged": 80,
+    "saved": 27,
+    "shared": 5,
+    "failures": 0,
+    "errors": 1
+   },
+   {
+    "day": "2026-12-20",
+    "visits": 144,
+    "forged": 102,
+    "saved": 34,
+    "shared": 7,
+    "failures": 8,
+    "errors": 11
+   },
+   {
+    "day": "2026-12-21",
+    "visits": 136,
+    "forged": 96,
+    "saved": 32,
+    "shared": 6,
+    "failures": 10,
+    "errors": 12
+   },
+   {
+    "day": "2026-12-22",
+    "visits": 99,
+    "forged": 70,
+    "saved": 23,
+    "shared": 4,
+    "failures": 7,
+    "errors": 9
+   },
+   {
+    "day": "2026-12-23",
+    "visits": 90,
+    "forged": 63,
+    "saved": 21,
+    "shared": 4,
+    "failures": 9,
+    "errors": 10
+   }
+  ]
+ },
+ "errors": {
+  "rows": [
+   {
+    "signature": "TypeError:reading-seats:PowerPage",
+    "message": "Cannot read properties of undefined (reading 'seats')",
+    "place": "PowerPage.jsx:212",
+    "n": 38,
+    "visits": 21,
+    "first_seen": "2026-12-20T07:12:00Z",
+    "last_seen": "2026-12-23T08:51:00Z",
+    "versions": [
+     "a19da4ece1"
+    ],
+    "pages": [
+     "dossier_power",
+     "editing_page"
+    ],
+    "browsers": [
+     "safari",
+     "chrome"
+    ],
+    "seeds": [
+     "48213377",
+     "9120445"
+    ],
+    "stack": "TypeError: Cannot read properties of undefined (reading 'seats')\n    at seatRows (PowerPage.jsx:212:18)\n    at PowerPage (PowerPage.jsx:88:9)"
+   },
+   {
+    "signature": "ChunkLoadError:dynamic-import",
+    "message": "Failed to fetch dynamically imported module",
+    "place": "AppViews.jsx:68",
+    "n": 17,
+    "visits": 15,
+    "first_seen": "2026-11-25T10:00:00Z",
+    "last_seen": "2026-12-22T19:04:00Z",
+    "versions": [
+     "6cc78bf585",
+     "a19da4ece1"
+    ],
+    "pages": [
+     "gallery"
+    ],
+    "browsers": [
+     "chrome",
+     "firefox",
+     "samsung"
+    ],
+    "seeds": [],
+    "stack": "TypeError: Failed to fetch dynamically imported module\n    at AppViews.jsx:68:41"
+   },
+   {
+    "signature": "QuotaExceededError:setItem",
+    "message": "The quota has been exceeded.",
+    "place": "settlementCache.js:40",
+    "n": 6,
+    "visits": 4,
+    "first_seen": "2026-12-01T15:20:00Z",
+    "last_seen": "2026-12-19T11:45:00Z",
+    "versions": [
+     "6cc78bf585"
+    ],
+    "pages": [
+     "generate"
+    ],
+    "browsers": [
+     "safari"
+    ],
+    "seeds": [
+     "77120934"
+    ],
+    "stack": null
+   }
+  ],
+  "before": [
+   {
+    "signature": "ChunkLoadError:dynamic-import",
+    "message": "Failed to fetch dynamically imported module",
+    "place": "AppViews.jsx:68",
+    "n": 9,
+    "visits": 8,
+    "first_seen": "2026-11-25T10:00:00Z",
+    "last_seen": "2026-12-22T19:04:00Z",
+    "versions": [
+     "6cc78bf585",
+     "a19da4ece1"
+    ],
+    "pages": [
+     "gallery"
+    ],
+    "browsers": [
+     "chrome",
+     "firefox",
+     "samsung"
+    ],
+    "seeds": [],
+    "stack": "TypeError: Failed to fetch dynamically imported module\n    at AppViews.jsx:68:41"
+   },
+   {
+    "signature": "QuotaExceededError:setItem",
+    "message": "The quota has been exceeded.",
+    "place": "settlementCache.js:40",
+    "n": 9,
+    "visits": 8,
+    "first_seen": "2026-12-01T15:20:00Z",
+    "last_seen": "2026-12-19T11:45:00Z",
+    "versions": [
+     "6cc78bf585"
+    ],
+    "pages": [
+     "generate"
+    ],
+    "browsers": [
+     "safari"
+    ],
+    "seeds": [
+     "77120934"
+    ],
+    "stack": null
+   }
+  ]
+ },
+ "actions": {
+  "rows": [
+   {
+    "action": "save",
+    "tries": 540,
+    "done": 468,
+    "refused": 51,
+    "failed": 17,
+    "stopped": 4,
+    "p50_ms": 420,
+    "p95_ms": 1900,
+    "reasons": [
+     {
+      "reason": "limit",
+      "n": 44
+     },
+     {
+      "reason": "signed_out",
+      "n": 7
+     },
+     {
+      "reason": "offline",
+      "n": 17
+     }
+    ]
+   },
+   {
+    "action": "share",
+    "tries": 128,
+    "done": 121,
+    "refused": 4,
+    "failed": 3,
+    "stopped": 0,
+    "p50_ms": 610,
+    "p95_ms": 2300,
+    "reasons": [
+     {
+      "reason": "faults_found",
+      "n": 4
+     },
+     {
+      "reason": "offline",
+      "n": 3
+     }
+    ]
+   },
+   {
+    "action": "narration",
+    "tries": 203,
+    "done": 188,
+    "refused": 6,
+    "failed": 5,
+    "stopped": 4,
+    "p50_ms": 14200,
+    "p95_ms": 38100,
+    "reasons": [
+     {
+      "reason": "credits",
+      "n": 6
+     },
+     {
+      "reason": "server",
+      "n": 5
+     }
+    ]
+   },
+   {
+    "action": "export",
+    "tries": 260,
+    "done": 255,
+    "refused": 0,
+    "failed": 5,
+    "stopped": 0,
+    "p50_ms": 2100,
+    "p95_ms": 6400,
+    "reasons": [
+     {
+      "reason": "pdf",
+      "n": 5
+     }
+    ]
+   },
+   {
+    "action": "sign_in",
+    "tries": 359,
+    "done": 331,
+    "refused": 22,
+    "failed": 2,
+    "stopped": 4,
+    "p50_ms": 780,
+    "p95_ms": 2500,
+    "reasons": [
+     {
+      "reason": "wrong_password",
+      "n": 22
+     },
+     {
+      "reason": "offline",
+      "n": 2
+     }
+    ]
+   }
+  ],
+  "before": [
+   {
+    "action": "save",
+    "tries": 433,
+    "done": 413,
+    "refused": 14,
+    "failed": 5,
+    "stopped": 1,
+    "p50_ms": 400,
+    "p95_ms": 1700,
+    "reasons": []
+   },
+   {
+    "action": "share",
+    "tries": 97,
+    "done": 92,
+    "refused": 3,
+    "failed": 2,
+    "stopped": 0,
+    "p50_ms": 600,
+    "p95_ms": 2200,
+    "reasons": []
+   }
+  ]
+ },
+ "speed": {
+  "rows": [
+   {
+    "what": "forge",
+    "n": 1990,
+    "p50_ms": 1350,
+    "p95_ms": 4100
+   },
+   {
+    "what": "first_page",
+    "n": 2300,
+    "p50_ms": 1100,
+    "p95_ms": 3300
+   },
+   {
+    "what": "dossier_page",
+    "n": 870,
+    "p50_ms": 340,
+    "p95_ms": 5600
+   }
+  ],
+  "before": [
+   {
+    "what": "forge",
+    "n": 1290,
+    "p50_ms": 1300,
+    "p95_ms": 3900
+   },
+   {
+    "what": "dossier_page",
+    "n": 600,
+    "p50_ms": 310,
+    "p95_ms": 1400
+   }
+  ]
+ },
+ "tools": {
+  "rows": [
+   {
+    "tool": "bookmark",
+    "act": "open",
+    "part": null,
+    "n": 1420,
+    "visits": 690
+   },
+   {
+    "tool": "bookmark",
+    "act": "section",
+    "part": null,
+    "n": 930,
+    "visits": 480
+   },
+   {
+    "tool": "bookmark",
+    "act": "undo",
+    "part": null,
+    "n": 96,
+    "visits": 51
+   },
+   {
+    "tool": "editing_page",
+    "act": "open",
+    "part": "power",
+    "n": 310,
+    "visits": 170
+   },
+   {
+    "tool": "editing_page",
+    "act": "save",
+    "part": "power",
+    "n": 204,
+    "visits": 140
+   },
+   {
+    "tool": "editing_page",
+    "act": "open",
+    "part": "person",
+    "n": 88,
+    "visits": 60
+   },
+   {
+    "tool": "dossier_search",
+    "act": "open",
+    "part": null,
+    "n": 233,
+    "visits": 151
+   },
+   {
+    "tool": "forge_form",
+    "act": "change",
+    "part": "culture",
+    "n": 812,
+    "visits": 402
+   }
+  ]
+ },
+ "pages": {
+  "rows": [
+   {
+    "page": "home",
+    "views": 1610,
+    "visits": 1400,
+    "p50_s": 21,
+    "ended_here": 420
+   },
+   {
+    "page": "generate",
+    "views": 2200,
+    "visits": 1510,
+    "p50_s": 64,
+    "ended_here": 310
+   },
+   {
+    "page": "dossier_overview",
+    "views": 3900,
+    "visits": 1450,
+    "p50_s": 152,
+    "ended_here": 690
+   },
+   {
+    "page": "gallery",
+    "views": 610,
+    "visits": 402,
+    "p50_s": 48,
+    "ended_here": 98
+   },
+   {
+    "page": "pricing",
+    "views": 190,
+    "visits": 160,
+    "p50_s": 17,
+    "ended_here": 104
+   }
+  ]
+ },
+ "road": {
+  "rows": [
+   {
+    "step": "visit",
+    "visits": 2699
+   },
+   {
+    "step": "forged",
+    "visits": 1450
+   },
+   {
+    "step": "saved",
+    "visits": 402
+   },
+   {
+    "step": "shared",
+    "visits": 109
+   },
+   {
+    "step": "came_back",
+    "visits": 77
+   }
+  ]
+ },
+ "forged": {
+  "rows": [
+   {
+    "field": "size",
+    "value": "village",
+    "n": 720
+   },
+   {
+    "field": "size",
+    "value": "town",
+    "n": 610
+   },
+   {
+    "field": "size",
+    "value": "city",
+    "n": 330
+   },
+   {
+    "field": "size",
+    "value": "hamlet",
+    "n": 203
+   },
+   {
+    "field": "culture",
+    "value": "germanic",
+    "n": 410
+   },
+   {
+    "field": "culture",
+    "value": "norse",
+    "n": 322
+   },
+   {
+    "field": "culture",
+    "value": "celtic",
+    "n": 280
+   },
+   {
+    "field": "culture",
+    "value": "japanese",
+    "n": 150
+   },
+   {
+    "field": "crisis",
+    "value": "none",
+    "n": 1310
+   },
+   {
+    "field": "crisis",
+    "value": "famine",
+    "n": 190
+   },
+   {
+    "field": "crisis",
+    "value": "siege",
+    "n": 171
+   },
+   {
+    "field": "trade_route",
+    "value": "road",
+    "n": 980
+   },
+   {
+    "field": "trade_route",
+    "value": "river",
+    "n": 512
+   },
+   {
+    "field": "trade_route",
+    "value": "port",
+    "n": 301
+   },
+   {
+    "field": "terrain",
+    "value": "plains",
+    "n": 700
+   },
+   {
+    "field": "terrain",
+    "value": "hills",
+    "n": 450
+   }
+  ]
+ },
+ "returns": {
+  "rows": [
+   {
+    "cohort": "2026-11-24",
+    "people": 48,
+    "day1": 7,
+    "day7": 4,
+    "day30": null
+   },
+   {
+    "cohort": "2026-11-25",
+    "people": 53,
+    "day1": 8,
+    "day7": 5,
+    "day30": null
+   },
+   {
+    "cohort": "2026-11-26",
+    "people": 58,
+    "day1": 9,
+    "day7": 6,
+    "day30": null
+   },
+   {
+    "cohort": "2026-11-27",
+    "people": 63,
+    "day1": 10,
+    "day7": 4,
+    "day30": null
+   },
+   {
+    "cohort": "2026-11-28",
+    "people": 51,
+    "day1": 7,
+    "day7": 5,
+    "day30": null
+   },
+   {
+    "cohort": "2026-11-29",
+    "people": 56,
+    "day1": 8,
+    "day7": 6,
+    "day30": null
+   },
+   {
+    "cohort": "2026-11-30",
+    "people": 61,
+    "day1": 9,
+    "day7": 4,
+    "day30": null
+   },
+   {
+    "cohort": "2026-12-01",
+    "people": 49,
+    "day1": 10,
+    "day7": 5,
+    "day30": null
+   },
+   {
+    "cohort": "2026-12-02",
+    "people": 54,
+    "day1": 7,
+    "day7": 6,
+    "day30": null
+   },
+   {
+    "cohort": "2026-12-03",
+    "people": 59,
+    "day1": 8,
+    "day7": 4,
+    "day30": null
+   },
+   {
+    "cohort": "2026-12-04",
+    "people": 64,
+    "day1": 9,
+    "day7": 5,
+    "day30": null
+   },
+   {
+    "cohort": "2026-12-05",
+    "people": 52,
+    "day1": 10,
+    "day7": 6,
+    "day30": null
+   },
+   {
+    "cohort": "2026-12-06",
+    "people": 57,
+    "day1": 7,
+    "day7": 4,
+    "day30": null
+   },
+   {
+    "cohort": "2026-12-07",
+    "people": 62,
+    "day1": 8,
+    "day7": 5,
+    "day30": null
+   },
+   {
+    "cohort": "2026-12-08",
+    "people": 50,
+    "day1": 9,
+    "day7": 6,
+    "day30": null
+   },
+   {
+    "cohort": "2026-12-09",
+    "people": 55,
+    "day1": 10,
+    "day7": 4,
+    "day30": null
+   },
+   {
+    "cohort": "2026-12-10",
+    "people": 60,
+    "day1": 7,
+    "day7": 5,
+    "day30": null
+   },
+   {
+    "cohort": "2026-12-11",
+    "people": 48,
+    "day1": 8,
+    "day7": 6,
+    "day30": null
+   },
+   {
+    "cohort": "2026-12-12",
+    "people": 53,
+    "day1": 9,
+    "day7": 4,
+    "day30": null
+   },
+   {
+    "cohort": "2026-12-13",
+    "people": 58,
+    "day1": 10,
+    "day7": 5,
+    "day30": null
+   },
+   {
+    "cohort": "2026-12-14",
+    "people": 63,
+    "day1": 7,
+    "day7": 6,
+    "day30": null
+   },
+   {
+    "cohort": "2026-12-15",
+    "people": 51,
+    "day1": 8,
+    "day7": 4,
+    "day30": null
+   },
+   {
+    "cohort": "2026-12-16",
+    "people": 56,
+    "day1": 9,
+    "day7": null,
+    "day30": null
+   },
+   {
+    "cohort": "2026-12-17",
+    "people": 61,
+    "day1": 10,
+    "day7": null,
+    "day30": null
+   },
+   {
+    "cohort": "2026-12-18",
+    "people": 49,
+    "day1": 7,
+    "day7": null,
+    "day30": null
+   },
+   {
+    "cohort": "2026-12-19",
+    "people": 54,
+    "day1": 8,
+    "day7": null,
+    "day30": null
+   },
+   {
+    "cohort": "2026-12-20",
+    "people": 59,
+    "day1": 9,
+    "day7": null,
+    "day30": null
+   },
+   {
+    "cohort": "2026-12-21",
+    "people": 64,
+    "day1": 10,
+    "day7": null,
+    "day30": null
+   },
+   {
+    "cohort": "2026-12-22",
+    "people": 52,
+    "day1": null,
+    "day7": null,
+    "day30": null
+   },
+   {
+    "cohort": "2026-12-23",
+    "people": 57,
+    "day1": null,
+    "day7": null,
+    "day30": null
+   }
+  ]
+ },
+ "ai": {
+  "rows": [
+   {
+    "task": "narration",
+    "calls": 203,
+    "failed": 5,
+    "credits": 752,
+    "cost_usd": 9.41
+   },
+   {
+    "task": "daily_life",
+    "calls": 61,
+    "failed": 1,
+    "credits": 122,
+    "cost_usd": 1.87
+   }
+  ]
+ },
+ "jobs": {
+  "rows": [
+   {
+    "job": "analytics_nightly",
+    "last_run": "2026-12-23T03:15:00Z",
+    "last_ok": "2026-12-23T03:15:00Z",
+    "failures": 0
+   },
+   {
+    "job": "ai_pricing_resync",
+    "last_run": "2026-12-23T04:00:00Z",
+    "last_ok": "2026-12-21T04:00:00Z",
+    "failures": 2
+   }
+  ]
+ },
+ "versions": {
+  "rows": [
+   {
+    "version": "a19da4ece1",
+    "first_seen": "2026-12-20T06:00:00Z",
+    "visits": 402
+   },
+   {
+    "version": "6cc78bf585",
+    "first_seen": "2026-12-01T06:00:00Z",
+    "visits": 1890
+   }
+  ]
+ },
+ "lost": {
+  "rows": [
+   {
+    "day": "2026-12-22",
+    "stored": 5120,
+    "refused": 12,
+    "dropped": 40
+   },
+   {
+    "day": "2026-12-23",
+    "stored": 2210,
+    "refused": 0,
+    "dropped": 9
+   }
+  ]
+ },
+ "admin": {
+  "engine_generations": {
+   "rows": [
+    {
+     "op": "generate",
+     "outcome": "ok",
+     "generations_today": 41,
+     "generations_month": 1204
+    }
+   ]
+  },
+  "get_client_error_dashboard": {
+   "rows": [],
+   "alert": {
+    "distinct_signatures": 2,
+    "total_events": 5,
+    "threshold": 8,
+    "over_threshold": false,
+    "window_minutes": 60
+   }
+  },
+  "get_referral_funnel": {
+   "rows": [
+    {
+     "bucket": "2026-12-14",
+     "intents_recorded": 9,
+     "referrals_granted": 4,
+     "referrals_clawed_back": 0
+    }
+   ]
+  }
+ }
+}

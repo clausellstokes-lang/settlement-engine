@@ -7,7 +7,7 @@
  * (every switch case without an `isHighest` gate): the KPI strip (get_stats),
  * the user console's support set (search, the redacted summary, warnings,
  * internal notes, billing review, the redacted diagnostic bundle), the Support
- * Queue, and the read-only dashboards (Usage Trends; Analytics & errors).
+ * Queue, and the usage reports (admin/usage/UsagePage.jsx).
  * Nothing the server denies support renders: no broadcasts, gallery reports
  * (privileged RPCs), operational obligations, AI pricing, full-PII or account
  * writes. Sim Tuning makes no server call and is not a server grant, so it
@@ -24,9 +24,7 @@ import { isSupportRole } from '../lib/staffEntitlements.js';
 import { supabase } from '../lib/supabase.js';
 import useIsMobile from '../hooks/useIsMobile.js';
 import GalleryModerationPanel from './gallery/GalleryModerationPanel.jsx';
-import AdminAnalyticsPanel from './admin/AdminAnalyticsPanel.jsx';
-import AdminClientErrorsPanel from './admin/AdminClientErrorsPanel.jsx';
-import AdminTrendsPanel from './admin/AdminTrendsPanel.jsx';
+import UsagePage from './admin/usage/UsagePage.jsx';
 import AdminUsersPanel from './admin/AdminUsersPanel.jsx';
 import AdminBroadcastPanel from './admin/AdminBroadcastPanel.jsx';
 import SupportQueuePanel from './admin/SupportQueuePanel.jsx';
@@ -40,11 +38,7 @@ import PageHeader from './primitives/PageHeader.jsx';
 import Stat from './primitives/Stat.jsx';
 import { GOLD_TXT, INK, BODY, BORDER, BORDER2, CARD, CARD_HDR, RED, sans, serif_, SP, FS } from './theme.js';
 
-// Icons-off surface: the section header is text-only. The action-vs-reference
-// boundary the old header glyph carried is now held by the differential
-// spacing that sets the read-only Insights cluster farther out from the action
-// tools (P5), so the page still reads as a hierarchy rather than co-equal cards
-// (P4).
+// Icons-off surface: the section header is text-only.
 function Section({ heading, children, actions }) {
   return (
     <div style={{
@@ -64,6 +58,40 @@ function Section({ heading, children, actions }) {
       <div style={{ padding: `${SP.lg}px` }}>
         {children}
       </div>
+    </div>
+  );
+}
+
+const STACK = /** @type {const} */ ({ display: 'flex', flexDirection: 'column', gap: SP.xl });
+
+/**
+ * "Accounts and support": the user console and the queue; the staff roles also get the
+ * broadcasts and the gallery reports, which the server does not grant the support desk.
+ * No raw profiles read: the only user source is the audited list_users / get_user_* actions.
+ * @param {{ supportOnly: boolean }} props
+ */
+function AccountPanels({ supportOnly }) {
+  return (
+    <div style={STACK}>
+      <Section heading="User Management"><AdminUsersPanel supportDesk={supportOnly} /></Section>
+      {!supportOnly && <Section heading="Broadcast Messages"><AdminBroadcastPanel /></Section>}
+      {!supportOnly && <Section heading="Gallery Reports"><GalleryModerationPanel /></Section>}
+      <Section heading="Support Queue"><SupportQueuePanel /></Section>
+    </div>
+  );
+}
+
+/**
+ * "Server", beneath the jobs, for the staff roles alone. Obligations stay in sight after an
+ * acknowledgement until their own worker completes them; the AI pricing resync starts as a dry
+ * run; Sim Tuning only reads the live campaigns.
+ */
+function ServerPanels() {
+  return (
+    <div style={STACK}>
+      <Section heading="Operational Obligations"><AdminOperationalHealthPanel /></Section>
+      <Section heading="AI Pricing"><AiPricingResyncPanel /></Section>
+      <Section heading="Sim Tuning"><AdminSimTuningPanel /></Section>
     </div>
   );
 }
@@ -129,9 +157,7 @@ export default function AdminPanel({ onBack }) {
 
   return (
     // Differential spacing (P5): the page-identity header + KPI stats form one
-    // tight orientation cluster (SP.md); the management Section stack sits
-    // farther out (SP.xl, applied on the wrapper below) so a squint separates
-    // "what is this page" from "the tools". Width/rhythm come from the shared
+    // tight orientation cluster (SP.md) above the filter bar and the tabs. Width/rhythm come from the shared
     // Page primitive (default cap === PAGE_MAX), not a bespoke literal.
     <Page pad={`${SP.lg}px 0`} style={{ display: 'flex', flexDirection: 'column', gap: SP.md }}>
       {/* Page identity — the canonical PageHeader idiom: small-caps gold
@@ -188,96 +214,10 @@ export default function AdminPanel({ onBack }) {
               : 'The operator console covers user management, gallery reports, the support queue, AI pricing, and the usage and simulation dashboards. It is dense and needs the room a larger screen gives it. The figures above are a read-only snapshot. Open Admin on desktop to manage users or work the queue.'}
           />
         </div>
-      ) : supportOnly ? (
-      /* The support desk: exactly the panels admin-actions grants `support`.
-          The user console renders its support set (supportDesk); the action
-          tools and the read-only dashboards keep the staff layout's spacing. */
-      <div style={{ display: 'flex', flexDirection: 'column', gap: SP.xl, marginTop: SP.sm }}>
-        <Section heading="User Management">
-          <AdminUsersPanel supportDesk />
-        </Section>
-        <Section heading="Support Queue">
-          <SupportQueuePanel />
-        </Section>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: SP.lg, marginTop: SP.lg }}>
-          <Section heading="Usage Trends">
-            <AdminTrendsPanel />
-          </Section>
-          <Section heading="Analytics & errors">
-            <AdminAnalyticsPanel />
-            <AdminClientErrorsPanel />
-          </Section>
-        </div>
-      </div>
       ) : (
-      /* Management Sections — held off from the header/KPI cluster (P5
-          differential spacing) and spaced wider from one another than the
-          page-identity group above. */
-      <div style={{ display: 'flex', flexDirection: 'column', gap: SP.xl, marginTop: SP.sm }}>
-      {/* Action tools — the high-frequency operator surfaces (user console,
-          moderation, support, pricing). No raw profiles read: the only user
-          source is the audited list_users / get_user_* edge actions. */}
-      <Section heading="User Management">
-        <AdminUsersPanel />
-      </Section>
-
-      <Section heading="Broadcast Messages">
-        <AdminBroadcastPanel />
-      </Section>
-
-      <Section heading="Gallery Reports">
-        <GalleryModerationPanel />
-      </Section>
-
-      {/* Support queue — claim / transition / reply / internal-note / link-FAQ,
-          all through the audited admin-actions ticket handlers. */}
-      <Section heading="Support Queue">
-        <SupportQueuePanel />
-      </Section>
-
-      {/* Durable privacy/money/webhook obligations — unlike a generic status
-          dashboard, this is a work surface: exceptional rows remain visible
-          after acknowledgement until their authoritative worker completes. */}
-      <Section heading="Operational Obligations">
-        <AdminOperationalHealthPanel />
-      </Section>
-
-      {/* AI pricing — operator resync cockpit for the shared pricingResync module
-          (admin-actions ai_pricing_resync), plus the nightly cron status/toggle.
-          Dry-run is the checkbox default, so mounting never risks a stray write. */}
-      <Section heading="AI Pricing">
-        <AiPricingResyncPanel />
-      </Section>
-
-      {/* Insights — the read-only dashboards demoted into one cluster set
-          farther out (SP.lg + marginTop) from the action tools above (P4/P5): a
-          squint now separates "tools I act in" from "dashboards I read", so the
-          page reads as a hierarchy instead of co-equal cards. */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: SP.lg, marginTop: SP.lg }}>
-        <Section heading="Usage Trends">
-          <AdminTrendsPanel />
-        </Section>
-
-        {/* Observability cluster — the read-only analytics dashboards + the
-            production crash sink (client_error_events, 081; grouped by signature
-            with the always-visible last-hour alert banner from
-            report_client_error_alert, 167). Both live in ONE Section (rather than
-            a second "Client Errors" Section) so the admin view adds no native
-            title= to the shrink-only guidance-walker census; the errors panel
-            carries its own <h3> delimiter. Read-only, service-role-gated. */}
-        <Section heading="Analytics & errors">
-          <AdminAnalyticsPanel />
-          <AdminClientErrorsPanel />
-        </Section>
-
-        {/* Simulation tuning — read-only diagnostics over the live campaigns'
-            worldState ledgers through the SAME pure display read-models the DM
-            surfaces + PDF consume. No engine mutation, no rng, no wall clock. */}
-        <Section heading="Sim Tuning">
-          <AdminSimTuningPanel />
-        </Section>
-      </div>
-      </div>
+        <div style={{ marginTop: SP.sm }}>
+          <UsagePage accounts={<AccountPanels supportOnly={supportOnly} />} server={supportOnly ? null : <ServerPanels />} />
+        </div>
       )}
     </Page>
   );
