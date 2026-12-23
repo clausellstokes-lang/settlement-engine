@@ -638,6 +638,22 @@
     }
    ]
   },
+  "src/domain/institutions/crisisMoves.js": {
+   "crime": [
+    {
+     "line": "return Object.entries(shares).reduce((sum, [kind, v]) => sum + (kind === 'criminal' || kind === to || (from !== null && kind !== from) ? 0 : v), 0);",
+     "reason": "another sense of the word (2026-12-23, read; the chair's ruling, cause 81215189b0, every major power for every settlement): the kind of a share a house already gives, left out of what it may move in a crisis; no name is tested"
+    }
+   ]
+  },
+  "src/domain/institutions/houseBonds.js": {
+   "crime": [
+    {
+     "line": "const shares = Object.entries(backingRowFor(house)?.shares || {}).filter(([kind]) => kind !== 'criminal' && kind !== to).sort((x, y) => y[1] - x[1]);",
+     "reason": "another sense of the word (2026-12-23, read; the chair's ruling, cause 81215189b0, every major power for every settlement): the kind of a share a house already gives, left out when its first backing is looked for; no name is tested"
+    }
+   ]
+  },
   "src/domain/institutions/institutionCategory.js": {
    "guild": [
     {
@@ -735,6 +751,14 @@
     {
      "line": "if ((inst.category === 'Criminal' && !Object.hasOwn(CRIMINAL_KINDS, str(inst.catalogId))) || SLAVE_ID.test(id)) excludedHouses.add(id);",
      "reason": "another sense of the word (2026-12-22, read): one house's own catalogue category beside its catalogue id, to leave out a house of a kind no rumor is written for; not the settlement's crime fact"
+    }
+   ]
+  },
+  "src/domain/seat/majorPowers.js": {
+   "crime": [
+    {
+     "line": "desc: kind === 'criminal' && SMALL.includes(tier) ? SMALL_CRIME : LINES[faction],",
+     "reason": "another sense of the word (2026-12-23, read; the chair's ruling, cause 81215189b0, every major power for every settlement): the kind of a row of the powers' own table, to choose its sentence in a small place; no power is looked for"
     }
    ]
   },

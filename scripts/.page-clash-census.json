@@ -3,11 +3,14 @@
  "pages": 1800,
  "rows": {
   "presence": {
-   "pages": 0,
-   "C": 0,
+   "pages": 1,
+   "C": 1,
    "V": 0,
    "unconfirmed": 0,
-   "towns": []
+   "towns": [
+    "C:dp-metropolis-30"
+   ],
+   "reason": "banked by hand 2026-12-23 by the chair's ruling, not through the door: true beside a rival power: the late line of a house speaks of that house alone (institutionDescVariants:DESC_LATE_SIBLINGS#0), and denies no rival"
   },
   "band": {
    "pages": 0,
@@ -52,13 +55,21 @@
    "towns": []
   },
   "guild": {
-   "pages": 1,
-   "C": 0,
-   "V": 1,
+   "pages": 8,
+   "C": 5,
+   "V": 3,
    "unconfirmed": 0,
    "towns": [
-    "V:dp-hamlet-84"
-   ]
+    "C:dp-hamlet-71",
+    "C:dp-thorp-103",
+    "C:dp-thorp-4",
+    "C:dp-village-3",
+    "C:dp-village-44",
+    "V:dp-hamlet-124",
+    "V:dp-thorp-69",
+    "V:dp-village-15"
+   ],
+   "reason": "banked by hand 2026-12-23 by the chair's ruling, not through the door: true beside a guild: the founding line names the farming families alone, or the quarrymen's families (historyData:HISTORY_DESC_SIBLINGS#1), and denies no guild"
   },
   "plague in force / plague coming": {
    "pages": 0,
@@ -96,11 +107,52 @@
    "towns": []
   },
   "printed side refused on the final record": {
-   "pages": 0,
-   "C": 0,
-   "V": 0,
+   "pages": 39,
+   "C": 29,
+   "V": 10,
    "unconfirmed": 0,
-   "towns": []
+   "towns": [
+    "C:dp-city-100",
+    "C:dp-city-119",
+    "C:dp-city-65",
+    "C:dp-hamlet-118",
+    "C:dp-hamlet-124",
+    "C:dp-hamlet-126",
+    "C:dp-hamlet-137",
+    "C:dp-hamlet-141",
+    "C:dp-metropolis-1",
+    "C:dp-metropolis-122",
+    "C:dp-metropolis-137",
+    "C:dp-metropolis-17",
+    "C:dp-metropolis-30",
+    "C:dp-metropolis-87",
+    "C:dp-metropolis-91",
+    "C:dp-metropolis-93",
+    "C:dp-thorp-113",
+    "C:dp-thorp-12",
+    "C:dp-thorp-122",
+    "C:dp-thorp-129",
+    "C:dp-thorp-148",
+    "C:dp-thorp-18",
+    "C:dp-thorp-69",
+    "C:dp-village-137",
+    "C:dp-village-147",
+    "C:dp-village-15",
+    "C:dp-village-24",
+    "C:dp-village-42",
+    "C:dp-village-50",
+    "V:dp-city-100",
+    "V:dp-hamlet-118",
+    "V:dp-hamlet-50",
+    "V:dp-hamlet-81",
+    "V:dp-hamlet-96",
+    "V:dp-thorp-19",
+    "V:dp-thorp-82",
+    "V:dp-village-134",
+    "V:dp-village-138",
+    "V:dp-village-56"
+   ],
+   "reason": "banked by hand 2026-12-23 by the chair's ruling, not through the door: true beside a guild: the founding line names the farming families alone, or the quarrymen's families (historyData:HISTORY_DESC_SIBLINGS#1), and denies no guild (27 pages); true beside a rival power: the late line of a house speaks of that house alone (institutionDescVariants:DESC_LATE_SIBLINGS#0), and denies no rival (12 pages). Four more pages print another line and are NOT banked: they wait for the chair"
   }
  },
  "sample": {
@@ -110,10 +162,15 @@
   "C:dp-hamlet-26": [],
   "C:dp-hamlet-33": [],
   "C:dp-village-141": [],
-  "V:dp-hamlet-84": [
+  "V:dp-hamlet-84": [],
+  "V:dp-town-7": [],
+  "V:dp-city-12": [],
+  "V:dp-hamlet-124": [
    "guild"
   ],
-  "V:dp-town-7": [],
-  "V:dp-city-12": []
+  "C:dp-metropolis-30": [
+   "presence",
+   "printed side refused on the final record"
+  ]
  }
 }

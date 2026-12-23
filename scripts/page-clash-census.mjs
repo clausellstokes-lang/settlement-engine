@@ -27,6 +27,7 @@
  */
 import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { registerHooks } from 'node:module';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -37,10 +38,12 @@ const RENDER = join(ROOT, 'scripts/census/page-clash.render.census.jsx');
 const SIZES = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
 /** THE FIXED SAMPLE: the measure's worked examples of E-clashes rows 10 to 14, and one large town of each corpus. SURVEY JOIN (the
  * twelfth chair's word of 2026-11-29): and V dp-hamlet-84, the guild row's one banked instance on the join, so the sample still
- * carries a row once C dp-hamlet-26 prints none (the walker's anti-vacuity test is not relaxed). */
+ * carries a row once C dp-hamlet-26 prints none (the walker's anti-vacuity test is not relaxed). THE
+ * RECORDING (2026-12-23): V dp-hamlet-84 prints none since the names moved every town; V dp-hamlet-124 (the founding line beside a
+ * guild) and C dp-metropolis-30 (the late house line beside a rival power) join it, one page of each line the chair banked. */
 export const SAMPLE = Object.freeze([
   'C:dp-hamlet-33', 'C:dp-hamlet-26', 'C:dp-thorp-120', 'C:dp-village-141', 'C:dp-thorp-99', 'C:dp-thorp-3', 'V:dp-town-7', 'V:dp-city-12',
-  'V:dp-hamlet-84',
+  'V:dp-hamlet-84', 'V:dp-hamlet-124', 'C:dp-metropolis-30',
 ]);
 /** @param {string} name @param {string} [fallback] */
 const arg = (name, fallback) => { const hit = process.argv.find((a) => a.startsWith(`--${name}=`)); return hit ? hit.slice(name.length + 3) : fallback; };
@@ -109,6 +112,13 @@ export const registerRowIds = (table) => [...table.map((r) => r.id), EMPTY_ROW, 
 
 const isMain = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
 if (isMain) {
+  // Plain node has no import.meta.env, and the store's config now reaches a module that reads it (the usage totals, d276726373):
+  // an empty one stands in for this process alone; the pages are rendered by vitest, which has its own.
+  registerHooks({ load(url, context, nextLoad) {
+    const loaded = nextLoad(url, context);
+    return url.includes('/src/') && loaded.source && String(loaded.source).includes('import.meta.env')
+      ? { ...loaded, source: `import.meta.env ??= {};${loaded.source}` } : loaded;
+  } });
   const { DEFAULT_CONFIG } = await import(join(ROOT, 'src/store/configSlice.js'));
   const { CLAIM_EXCLUSIONS } = await import(join(ROOT, 'src/domain/facts/claimExclusions.js'));
   const write = process.argv.includes('--write'); const sampleOnly = process.argv.includes('--sample'); const only = arg('corpus');
@@ -148,7 +158,7 @@ if (isMain) {
   writeFileSync(join(out, 'counts.json'), JSON.stringify({ pages: read.length, counts, sample, notes, unconfirmed }, null, 1));
   if (rose.length) { console.log(`page-clash-census: ROSE on ${rose.join(', ')}: the register is shrink-only${write ? '; nothing written' : ''}`); process.exit(1); }
   if (write) {
-    const rows = Object.fromEntries(registerRowIds(CLAIM_EXCLUSIONS).map((id) => [id, counts[id] || { pages: 0, C: 0, V: 0, unconfirmed: 0, towns: [] }]));
+    const rows = Object.fromEntries(registerRowIds(CLAIM_EXCLUSIONS).map((id) => [id, { ...(counts[id] || { pages: 0, C: 0, V: 0, unconfirmed: 0, towns: [] }), ...(counts[id]?.pages && reg?.rows?.[id]?.reason ? { reason: reg.rows[id].reason } : {}) }]));
     writeFileSync(REGISTER, `${JSON.stringify({
       _doc: 'THE PAGE CLASH CENSUS\'S REGISTER (SURVEY S-C; scripts/page-clash-census.mjs, its door --write). rows: per row of src/domain/facts/claimExclusions.js (and `empty solvency slot`, SURVEY S-B2: a page where one of the four solvency slots draws nothing; and `printed side refused on the final record`, SURVEY S-E-3-c: a page that prints a note the final record refuses, outside the table\'s own rows), the owner pages of the corpora C and V (1,800) that print both sides, BANKED: SHRINK-ONLY (the door refuses a rise and writes nothing); every row\'s bar is 0. unconfirmed: pages whose pair holds a note the census cannot confirm printed (a table row drawn at birth). sample: the rows each birth of the fixed sample carries, held exactly by tests/lint/pageClashCensus.walker.test.js.',
       pages: read.length, rows, sample,
