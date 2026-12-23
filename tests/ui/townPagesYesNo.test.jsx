@@ -270,28 +270,23 @@ describe('the mouse and the keyboard', () => {
   }, 120_000);
 });
 
-describe('G7: an add stays', () => {
-  // RE-AIMED (UNDO 1): the chair's one sentence, on every page that adds or takes out
-  const LINE = '\u201cUndo\u201d takes back the last change you saved. To go back further, take a snapshot first: open \u201cNotes\u201d, then \u201cVersions\u201d.';
-  const page = (kind, phase) => {
-    watch.store.setState((d) => { d.savedSettlements = [{ id: 's1', name: town.name, timestamp: '2026-12-22T00:00:00.000Z', settlement: town, ...(phase ? { phase } : null) }]; d.settlement = town; d.townEdit = null; });
+describe('G7: no page that adds or changes says how Undo works', () => {
+  // RE-AIMED on the owner's words of about 00:06 UTC on 2026-12-23: "Remove the undo explanation here. And from any counterparts in the dossier."
+  const page = (kind) => {
+    watch.store.setState((d) => { d.savedSettlements = [{ id: 's1', name: town.name, timestamp: '2026-12-22T00:00:00.000Z', settlement: town }]; d.settlement = town; d.townEdit = null; });
     return render(<DossierRail name="A page" settlement={town}><TownAddingPage kind={kind} saveId="s1" onClose={() => {}} /></DossierRail>).container;
   };
-  test('said once under the heading of the four adding pages, before the first field; on no page that adds nothing', async () => {
-    for (const kind of ['institution', 'trade', 'crisis', 'person']) {
+  test('the heading of each of the five pages stands alone, with the page\u2019s own parts right under it', async () => {
+    for (const kind of ['institution', 'trade', 'crisis', 'person', 'rumours:add']) {
       const c = page(kind);
       await waitFor(() => expect(c.querySelector('[data-town-page] .tp-body')).toBeTruthy());
-      expect(c.textContent.split(LINE), kind).toHaveLength(2);
-      expect(c.querySelector('.ek-page__heading').nextElementSibling.textContent, kind).toBe(LINE);
+      const head = c.querySelector('.ek-page__heading');
+      expect(head.textContent, kind).toMatch(/^(?:Change|Add) /);
+      expect(head.nextElementSibling, kind).toBeNull();
+      expect(head.parentElement.nextElementSibling.className, kind).toMatch(/^tp-body/);
+      expectAbsentWithAnchor(c.querySelector('[data-town-page]').textContent, 'Undo', head.textContent, kind);
       cleanup();
     }
-    const edited = page(`person:${galleryMemberKey(town.npcs[0])}`);
-    await waitFor(() => expect(edited.querySelector('[data-town-page="person"]')).toBeTruthy());
-    expect(edited.querySelector('[data-town-stays]')).toBeNull();
-    cleanup();
-    const canon = page('institution', 'canon');
-    await waitFor(() => expect(canon.textContent).toContain('is canon and cannot be changed here.'));
-    expect(canon.querySelector('[data-town-stays]')).toBeNull();
   }, 60_000);
 });
 

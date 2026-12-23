@@ -84,7 +84,8 @@ describe('a page that changes its kind', () => {
     const page = open('institution');
     const own = town.institutions.map((i) => i.name).sort();
     expect(page.q('h2').textContent).toBe('Change institutions');
-    expect(page.q('[data-town-stays]').textContent).toMatch(/^\u201cUndo\u201d takes back the last change you saved\./);
+    // no line under the heading says how Undo works (the owner's words of about 00:06 UTC on 2026-12-23)
+    expect(page.q('h2').nextElementSibling).toBeNull();
     expect(page.q('[data-town-red-key]').textContent).toBe(`An ink blot marks what ${town.name} has. Names in red are not normally forged here.`);
     expect(black(page).sort()).toEqual(own);
     expect(page.names().length).toBeGreaterThan(own.length);

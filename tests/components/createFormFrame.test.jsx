@@ -282,7 +282,9 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
       expect(ranges.map((r) => r.getAttribute('aria-label'))).toEqual(['Crime', 'Economy', 'Magic', 'Military', 'Religion']);
       for (const r of ranges) {
         expect(r.closest('.cr-slider')?.parentElement.classList.contains('cr-sliders'), 'a row of the sliders').toBe(true);
-        expect(r.getAttribute('style'), 'the track carries no drawing of its own').toBeNull();
+        // drawn by the class alone (src/styles/inkSlider.css): its style holds one number, where the thumb stands, and nothing else
+        expect(r.className, 'the slider in the ink of the look').toBe('ink-slider');
+        expect(r.getAttribute('style'), 'the track carries no drawing of its own').toMatch(/^--at: [\d.]+;$/);
       }
     });
 

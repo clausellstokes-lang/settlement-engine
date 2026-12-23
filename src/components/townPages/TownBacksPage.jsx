@@ -18,6 +18,7 @@ import { nameMarkPrinted } from '../../domain/display/institutionDisplayName.js'
 import { TOWN_PAGE_WORDS as W, refusalLine } from '../../copy/townPages.js';
 import '../../styles/editKit.css';
 import '../../styles/editKitPage.css';
+import '../../styles/inkSlider.css';
 import './townPages.css';
 
 /**
@@ -32,7 +33,7 @@ import './townPages.css';
  * (`houseBackPointsOf`); a move follows the sliders' rule (backsSliders.js); nothing is written until Save, which is one step through
  * the working copy's door (`set-backs` with the split, stored as the maker's push) and the save. "As recorded" lets the maker's word
  * go, back to the town's own reckoning, where the house holds one. Cancel throws it all away; with a change waiting, leaving asks
- * once. The slider is the Create page's own (`PrioritySliders.jsx`, its look repeated in townPages.css). Nothing is typed.
+ * once. The slider is the Create page's own (`PrioritySliders.jsx`; both are drawn by styles/inkSlider.css). Nothing is typed.
  */
 
 const get = () => useStore.getState();
@@ -162,7 +163,7 @@ export default function TownBacksPage({ kind, saveId, onClose }) {
                 {offered.map((who, i) => (
                   <div key={who} className="cr-slider" data-town-choice={who}>
                     <span>{powerNameListed(town, who)}</span>
-                    <input type="range" aria-label={powerNameListed(town, who)} aria-valuetext={`${shown[i]}%`} min={0} max={100} step={1} value={shown[i]}
+                    <input type="range" className="ink-slider" style={{ '--at': shown[i] / 100 }} aria-label={powerNameListed(town, who)} aria-valuetext={`${shown[i]}%`} min={0} max={100} step={1} value={shown[i]}
                       disabled={working} onChange={(e) => move(i, Number(e.target.value))} />
                     <span className="cr-val">{shown[i]}%</span>
                   </div>

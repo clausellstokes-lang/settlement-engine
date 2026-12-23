@@ -35,9 +35,8 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   cancel: 'Cancel',
   add: 'Add',
   // THE PAGES THAT CHANGE A KIND (REMOVING 1; the owner's words of about 07:56 UTC on 2026-12-22: "replace the action from add to change,
-  // and the same pages can both add and remove"): the one line under the heading; what the pressing puts in and takes out
-  // (UNDO 1; the chair's words of 09:16 UTC on 2026-12-22: one sentence for every page that adds or takes out)
-  changeStays: '\u201cUndo\u201d takes back the last change you saved. To go back further, take a snapshot first: open \u201cNotes\u201d, then \u201cVersions\u201d.',
+  // and the same pages can both add and remove"): what the pressing puts in and takes out. No page says how Undo works (the owner's
+  // words of about 00:06 UTC on 2026-12-23: "Remove the undo explanation here. And from any counterparts in the dossier."): the Guide does
   remove: 'Remove',
   alsoRemoved: 'Also removed',
   working: 'Working out what changes\u2026',
