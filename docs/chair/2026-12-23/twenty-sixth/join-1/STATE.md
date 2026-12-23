@@ -1,8 +1,8 @@
 # JOIN 1, STATE
 
 ## REPORT
-- Under way: the forge, RUN 6 to RUN 12, DIAL 2 to DIAL 4, the held lines, the telemetry, MESSAGES 1 and USAGE 1 are in. Awaited: the rulings (with the
-  samples), the second ends of RUN 11 and DIAL 2, RUN 13, USAGE 2, MESSAGES 2, the legal lines. The closing steps are not begun.
+- Under way: the forge, RUN 6 to RUN 12, DIAL 2 to DIAL 4, the held lines, the telemetry, MESSAGES 1, USAGE 1 and USAGE 2 are in. Awaited: the rulings (with the
+  samples), the second end of DIAL 2, RUN 13, MESSAGES 2, the legal lines. The closing steps are not begun.
 
 ## LANES (merged, tip, conflicts and how they were settled)
 - lane/dial-2026-12-22 at c603fdb687 (THE FORGE STANDS), first of all: no conflict.
@@ -24,6 +24,8 @@
 - lane/messages-1-2026-12-23 at 9333cfd517: no conflict.
 - lane/usage-1-2026-12-23 at c546eb1b16: no conflict.
 - lane/dial-3-2026-12-23 at cf50d7940f: no conflict. The shapes' register still counts the older news corpus (421 lines, now 404): first closing step.
+- lane/run-11-2026-12-23 again at 98f8b251b9 (the chair's six rulings): no conflict. It moves stored towns by the chair's order; DIAL 2 records them.
+- lane/usage-2-2026-12-23 at 8b707c3eaa: no conflict.
 
 ## CURED AT THE JOIN
 - vite.config.js, commit 675740f00a: a trial build of the joined copy did not start (a ring of four chunks, from 81215189b0). Three files of the
