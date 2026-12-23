@@ -1,111 +1,121 @@
 /**
- * TurnstileGate.jsx — a lazy, feature-flagged Cloudflare Turnstile widget in
- * MANAGED / invisible-first mode (Wave-D perimeter, item 7).
+ * TurnstileGate.jsx: the check that a person is at the form (Cloudflare Turnstile, managed mode).
  *
- * INERT BY DEFAULT. Nothing in the eager bundle imports this file, so while the
- * `perimeterCaptcha` flag is off it contributes ZERO eager bytes (tree-shaken
- * out entirely). The intended wiring is a React.lazy import gated on the flag:
+ * It tells its form one of four states: `waiting` (no answer yet), `ready` (with a token, good for one call), `expired`
+ * (the token's time is over; the widget is getting a new one by itself) and `blocked` (no answer will come). Blocked is a
+ * script that does not load, a script that brings no widget, or no answer within ANSWER_LIMIT_MS. While the person is
+ * solving a challenge the time stands still. An answer that comes after all is still taken.
  *
- *   const TurnstileGate = React.lazy(() => import('../perimeter/TurnstileGate.jsx'));
- *   ...
- *   {flag('perimeterCaptcha') && (
- *     <Suspense fallback={null}>
- *       <TurnstileGate action="signin" onToken={setCaptchaToken} />
- *     </Suspense>
- *   )}
- *
- * The Turnstile script is loaded LAZILY at mount (never bundled — no runtime
- * dependency), and only when a site key is configured. Managed mode is
- * PUZZLE-FREE for humans (the widget is invisible unless automation signals
- * appear), so there is no CAPTCHA cognitive-function test (WCAG 2.2 SC 3.3.8);
- * the container reserves a >=44px touch target for the interactive challenge
- * when it does surface. GRACEFUL DEGRADATION: on script block / expiry / error
- * the widget emits a null token rather than dead-ending the form — the honest
- * gate is the server (Supabase-side auth captcha + verifyTurnstile on checkout);
- * see docs/PERIMETER_RUNBOOK.md.
- *
- * Activation also needs the CSP to allow challenges.cloudflare.com in script-src
- * + frame-src (documented in the runbook) — NOT shipped while inert.
+ * It draws nothing unless Cloudflare needs the person to act; then it stands in the form's flow, narrow where the form
+ * is narrower than the widget. The script is asked for when the form opens, never in the page's first load. The
+ * service that gets the token is what checks it. docs/PERIMETER_RUNBOOK.md.
  */
-import { useEffect, useRef, useCallback } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
-const SCRIPT_ID = 'cf-turnstile-script';
 const SCRIPT_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+/** How long the check may take to answer before the form says that it is blocked. */
+export const ANSWER_LIMIT_MS = 10_000;
+/** The widget's own width; a form narrower than this gets its compact drawing. */
+const WIDGET_WIDTH = 300;
 
-// Module-level singleton so the script is injected at most once across all gates.
-let _scriptPromise = null;
-function loadTurnstileScript() {
-  if (typeof window === 'undefined' || typeof document === 'undefined') {
-    return Promise.reject(new Error('no dom'));
+/** The script while it is asked for: one tag for every form on the page. @type {{ tag: HTMLScriptElement, answer: Promise<any> } | null} */
+let asked = null;
+
+const widgetApi = () => /** @type {any} */ (window).turnstile;
+
+/** A tag that brought no widget is taken away, so that the next try loads it anew. */
+function forgetScript() {
+  if (!widgetApi()) asked?.tag.remove();
+  asked = null;
+}
+
+function askForScript() {
+  if (widgetApi()) return Promise.resolve(widgetApi());
+  if (!asked) {
+    const tag = document.createElement('script');
+    tag.src = SCRIPT_SRC;
+    tag.async = true;
+    const answer = new Promise((resolve, reject) => {
+      const settle = () => {
+        if (asked?.tag === tag) forgetScript();
+        if (widgetApi()) resolve(widgetApi()); else reject(new Error('The check brought no widget.'));
+      };
+      tag.onload = settle;
+      tag.onerror = settle;
+    });
+    asked = { tag, answer };
+    document.head.appendChild(tag);
   }
-  if (window.turnstile) return Promise.resolve(window.turnstile);
-  if (_scriptPromise) return _scriptPromise;
-  _scriptPromise = new Promise((resolve, reject) => {
-    const existing = document.getElementById(SCRIPT_ID);
-    if (existing) {
-      existing.addEventListener('load', () => resolve(window.turnstile));
-      existing.addEventListener('error', () => reject(new Error('turnstile script error')));
-      return;
-    }
-    const s = document.createElement('script');
-    s.id = SCRIPT_ID;
-    s.src = SCRIPT_SRC;
-    s.async = true;
-    s.defer = true;
-    s.onload = () => resolve(window.turnstile);
-    s.onerror = () => { _scriptPromise = null; reject(new Error('turnstile script failed to load')); };
-    document.head.appendChild(s);
-  });
-  return _scriptPromise;
+  return asked.answer;
 }
 
 /**
  * @param {Object} props
- * @param {(token: string | null) => void} props.onToken called with the solved token, or null on expiry/error/degradation
- * @param {string} [props.action] optional Turnstile action label (e.g. 'signin')
- * @param {string} [props.className]
+ * @param {string} props.action the form's name in Cloudflare's own figures
+ * @param {(state: 'waiting' | 'ready' | 'expired' | 'blocked', token?: string) => void} props.onState
+ * @param {{ current: (() => void) | null }} [props.resetRef] filled with the widget's reset while it stands
+ * @param {() => void} [props.onGone] the widget left the page
+ * @param {number} [props.attempt] a new number asks for everything anew ("Try again")
  */
-export default function TurnstileGate({ onToken, action, className }) {
-  const siteKey = (import.meta?.env?.VITE_TURNSTILE_SITE_KEY) || '';
-  const containerRef = useRef(null);
-  const widgetIdRef = useRef(null);
-
-  const emit = useCallback((t) => { try { onToken?.(t); } catch { /* caller's problem */ } }, [onToken]);
+export default function TurnstileGate({ action, onState, resetRef, onGone, attempt = 0 }) {
+  const box = useRef(null);
+  const [drawn, setDrawn] = useState(false); // Cloudflare needs the person to act
+  const tell = useRef({ onState, onGone });
+  useEffect(() => { tell.current = { onState, onGone }; });
 
   useEffect(() => {
-    if (!siteKey || !containerRef.current) return undefined; // INERT without a key
-    let cancelled = false;
-    loadTurnstileScript()
-      .then((ts) => {
-        if (cancelled || !ts || !containerRef.current) return;
-        widgetIdRef.current = ts.render(containerRef.current, {
-          sitekey: siteKey,
-          action,
-          // Managed / invisible-first: the challenge is shown only when needed.
-          appearance: 'interaction-only',
-          callback: (token) => emit(token),
-          'expired-callback': () => emit(null),
-          'error-callback': () => emit(null), // graceful degradation, no dead-end
-        });
-      })
-      .catch(() => emit(null)); // script blocked/unreachable → degrade, don't block
-    return () => {
-      cancelled = true;
-      try {
-        if (widgetIdRef.current && window.turnstile) window.turnstile.remove(widgetIdRef.current);
-      } catch { /* widget already gone */ }
+    let widget = null;
+    let timer = null;
+    let ready = false;
+    let gone = false;
+    const say = (state, token) => {
+      if (gone) return;
+      ready = state === 'ready';
+      tell.current.onState(state, token);
     };
-  }, [siteKey, action, emit]);
+    const stopClock = () => { clearTimeout(timer); timer = null; };
+    const blocked = () => { if (gone) return; stopClock(); forgetScript(); say('blocked'); };
+    const startClock = () => { stopClock(); if (!ready && !gone) timer = setTimeout(blocked, ANSWER_LIMIT_MS); };
 
-  if (!siteKey) return null; // INERT: no key → render nothing at all
-  return (
-    <div
-      ref={containerRef}
-      className={className}
-      aria-label="Human verification"
-      // Reserve the interactive challenge's touch target (>=44px) + keep it
-      // visible against the auth card; managed mode stays invisible until needed.
-      style={{ minHeight: 44, minWidth: 44 }}
-    />
-  );
+    startClock();
+    askForScript().then((api) => {
+      if (gone) return;
+      const width = box.current.parentElement?.clientWidth || WIDGET_WIDTH;
+      widget = api.render(box.current, {
+        sitekey: import.meta.env.VITE_TURNSTILE_SITE_KEY,
+        action,
+        appearance: 'interaction-only',
+        size: width < WIDGET_WIDTH ? 'compact' : 'normal',
+        'refresh-expired': 'auto',
+        callback: (token) => { stopClock(); say('ready', token); },
+        'expired-callback': () => { say('expired'); startClock(); },
+        'before-interactive-callback': () => { stopClock(); setDrawn(true); say('waiting'); },
+        'after-interactive-callback': startClock,
+        'timeout-callback': startClock,
+        'unsupported-callback': blocked,
+        // The widget tries again by itself; the clock that is already running is not set back.
+        'error-callback': () => { if (!timer) startClock(); return true; },
+      });
+    }).catch(blocked);
+
+    if (resetRef) {
+      resetRef.current = () => {
+        say('waiting');
+        setDrawn(false);
+        startClock();
+        if (widget === null) return;
+        try { widgetApi().reset(widget); } catch { blocked(); }
+      };
+    }
+    return () => {
+      gone = true;
+      stopClock();
+      if (resetRef) resetRef.current = null;
+      try { if (widget !== null) widgetApi().remove(widget); } catch { /* the widget is gone already */ }
+      tell.current.onGone?.();
+    };
+  }, [action, attempt, resetRef]);
+
+  // Out of the flow while it draws nothing, so the form's own spacing stands as it is.
+  return <div ref={box} className="sf-human-check" style={drawn ? undefined : { position: 'absolute' }} />;
 }

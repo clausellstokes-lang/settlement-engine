@@ -86,7 +86,9 @@ const BARE_LOADING_PIN = 23; // the lists' own waits no longer say it beside the
 // gallery/SharingPreview.jsx draw PartyLinkView.jsx's own fallback, "Opening the dossier" and its ellipsis. Still
 // silent and named: OutputContainer.jsx's editing-page boundary (EDIT KIT 2, K5), whose page cannot open at a phone's
 // width (no quill and no part is drawn there; measured on the maker's saved page at 390 px). Measured by this walk: 35.
-const NULL_FALLBACK_PIN = 35;
+// LOWERED 35 -> 34 on 2026-12-23: the check of a person (perimeter/CaptchaGate.jsx) stands in its form's own chunk, with no
+// boundary of its own; its form says when it waits and when it is blocked.
+const NULL_FALLBACK_PIN = 34;
 
 const bareLoadingRe = () => /['"`>]Loading\b/g;
 const nullFallbackRe = () => /fallback=\{null\}/g;
