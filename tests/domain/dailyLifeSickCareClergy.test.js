@@ -31,6 +31,8 @@ const CREATE_TOWN = Object.freeze({
   customName: '', customInstitutions: [], customResources: [], customTradeRoutes: [], powerDynamicsConfig: null,
   defenseScenarioConfig: null, _institutionToggles: {}, _categoryToggles: {}, _goodsToggles: {}, _servicesToggles: {}, _randomizePriorities: true,
 });
+/** The town that stands for Lipotsy (was seed mx99sgwy003x5azt4jutu3gb). */
+const LIPOTSY = 'ar15-guard-26';
 const NO_HEALER = ['H2', 'H3', 'H7', 'H8', 'H9'].map((id) => /** @type {{ id: string, text: string }} */ (OUTSIDER_IMPRESSIONS['services.healing'].find((l) => l.id === id)));
 /** @param {any} t @param {string} label */
 const row = (t, label) => (deriveSupportingCapabilities(t) || []).find((/** @type {any} */ r) => r?.label === label)?.status ?? null;
@@ -40,17 +42,18 @@ const printed = (t) => JSON.stringify(deriveDailyLife(t));
 /** @type {Record<string, any>} */ const TOWN = {};
 beforeAll(async () => {
   await loadGenerationLawPayloads();
-  TOWN.lipotsy = generateSettlementPipeline(birthConfig({ ...CREATE_TOWN }), null, { seed: 'mx99sgwy003x5azt4jutu3gb', customContent: {} });
+  TOWN.lipotsy = generateSettlementPipeline(birthConfig({ ...CREATE_TOWN }), null, { seed: LIPOTSY, customContent: {} });
   TOWN.grid = Array.from({ length: 36 }, (_, i) => generateSettlementPipeline(birthConfig({ ...CREATE_TOWN, settType: ['hamlet', 'village', 'town', 'city'][i % 4] }), null, { seed: `ar15-guard-${i}`, customContent: {} }));
 }, 300000);
 
 describe('AR-15: no "no healer" line where the Defense tab prints care', () => {
-  it('the fixture: Lipotsy prints "Clergy care"', () => {
-    // RE-AIMED 2026-12-22 (the grid's law): was "Lipotsy"; the same seed is now named Chervenaaw
-    expect(TOWN.lipotsy.name).toBe('Chervenaaw');
+  it('the fixture: the town that stands for Lipotsy prints "Clergy care"', () => {
+    // RE-KEYED 2026-12-23 (RUN 19; 3d53e4737e, what stands where): was Lipotsy's own seed (named Chervenaaw since the grid's law), which keeps a hospital now and rightly prints it; its
+    // stand-in is Anbu, the lowest town of this file's own family that prints clergy care
+    expect(TOWN.lipotsy.name).toBe('Anbu');
     expect(row(TOWN.lipotsy, 'Medical Readiness')).toBe('Clergy care');
   });
-  it('Lipotsy holds sick care, and its Daily Life says no line that no healer stands', () => {
+  it('that town holds sick care, and its Daily Life says no line that no healer stands', () => {
     expect(sickCareOf(TOWN.lipotsy)).toBe(true);
     const page = printed(TOWN.lipotsy);
     expect(NO_HEALER.filter((l) => page.includes(l.text)).map((l) => l.id)).toEqual([]);

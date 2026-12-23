@@ -74,7 +74,8 @@ const CENSUS = [
 
 /** Towns of the 720 and the 150 holding a taker of the second ring on no stored ground of its own (measured at the base). */
 const RING_TOWNS = ['r2r-thorp-0', 'r2r-hamlet-1', 'r2r-hamlet-4', 'r2r-hamlet-18', 'r2r-village-2', 'r2r-village-20', 'r2r-village-36',
-  'r2r-village-52', 'r2r-hamlet-56', 'r2s-religious_conversion-village-0', 'bar0-thorp-calm-rand-47', 'bar0-hamlet-under_siege-rand-47'];
+  'r2r-village-52', 'r2r-hamlet-56', 'r2s-religious_conversion-village-0', 'bar0-thorp-calm-rand-47', 'bar0-hamlet-under_siege-rand-47',
+  'r2r-hamlet-33']; // A FURTHER SEED 2026-12-23 (RUN 19; 3d53e4737e, what stands where): 2 takers stand idle in the towns above and the anchor asks 3; the lowest r2r hamlet with one
 /** Towns where a taker of the second ring stands on a stored ground of its own kind (the negative: the record speaks). */
 const STORED_RING_TOWNS = ['r2r-thorp-22', 'r2r-thorp-44', 'r2r-hamlet-5', 'r2r-hamlet-12'];
 /** Towns of the 720 on a route isolated in ordinary times whose buyers were short of a material no ground gave (at the base). */
@@ -159,10 +160,12 @@ describe('FAULTS-BIRTH (a) · the second ring proves its ground as the first doe
     const lodge = (/** @type {string[]} */ exports) => ({ ...built(["Hunter's lodge"]), economicState: { primaryImports: [], primaryExports: exports } });
     expect([...birthPicksOn(lodge(['Furs and pelts']), seed)[BIRTH_PICKS].grounds], 'an exported "Furs and pelts": the seed still spends the ground').toEqual([['hunting_grounds', 'used']]);
     expect([...birthPicksOn(lodge([]), groundSeedFor('hunting_grounds', true))[BIRTH_PICKS].grounds], 'POSITIVE CONTROL: a seed that leaves it there').toEqual([['hunting_grounds', 'there']]);
-    const s = town('r2r-village-2');
+    // RE-KEYED 2026-12-23 (RUN 19; 3d53e4737e, what stands where): r2r-village-2 cures no furs now, and no r2r village of four hundred holds the case; the lowest r2r town that does is r2r-town-34
+    const s = town('r2r-town-34');
+    expect(liveInstitutions(s).some((i) => i.name === "Hunter's lodge"), 'premise: a lodge stands').toBe(true);
     const furs = (s.economicState?.activeChains || []).find((/** @type {any} */ c) => (c.outputs || []).includes('Furs and pelts'));
-    expect(chainCarrierOf(furs, s).kind, 'r2r-village-2: the furs chain runs on passing trade').toBe('transit');
-    expect(HI.impliedGroundsOnPage(s).used, 'r2r-village-2: the lodge\'s hunting grounds read used up').toContain('hunting_grounds');
+    expect(chainCarrierOf(furs, s).kind, 'r2r-town-34: the furs chain runs on passing trade').toBe('transit');
+    expect(HI.impliedGroundsOnPage(s).used, 'r2r-town-34: the lodge\'s hunting grounds read used up').toContain('hunting_grounds');
   }, 600_000);
 
   test('FR21 (4b): over the census\'s 720, no chain\'s own ground is a ground a house implies (the page\'s reader of a carrier)', () => {
@@ -241,9 +244,11 @@ describe('FAULTS-BIRTH (b) · a venture is never picked beside a house that keep
     expect(sourceStoryOf(town('r2r-hamlet-27'), { name: 'Dairy farmer' }, resourceShortageImport)?.story, 'r2r-hamlet-27: the land has it').toBe('local');
   }, 600_000);
 
-  test('NEGATIVE: a failed venture still stands where no house keeps or yields its material (r2r-hamlet-26, r2r-town-13)', () => {
-    expect(HI.ventureHouseOf(town('r2r-hamlet-26'))?.name, 'r2r-hamlet-26').toBe('Charcoal burner');
-    expect(HI.ventureHouseOf(town('r2r-town-13'))?.name, 'r2r-town-13').toBe('Tanners');
+  // RE-KEYED 2026-12-23 (RUN 19; 3d53e4737e, what stands where): neither holds a failed venture now; the lowest of each family that does, of the same trade: r2r-hamlet-26 -> -160,
+  // r2r-town-13 -> -284
+  test('NEGATIVE: a failed venture still stands where no house keeps or yields its material (r2r-hamlet-160, r2r-town-284)', () => {
+    expect(HI.ventureHouseOf(town('r2r-hamlet-160'))?.name, 'r2r-hamlet-160').toBe('Charcoal burner');
+    expect(HI.ventureHouseOf(town('r2r-town-284'))?.name, 'r2r-town-284').toBe('Tanners');
   }, 600_000);
 
   test('constructed: a lone dairy the seed picks fails; beside a common pasture, a shepherd or a stable yard it does not', () => {
@@ -323,9 +328,12 @@ describe('FAULTS-BIRTH (c) · an isolated buyer of a material the land never hel
       if (!(s.economicState?.primaryImports || []).includes('Wool')) throw new Error('"Wool" not bought');
       for (const i of liveInstitutions(s)) if (/^(Fuller|Weavers\/Textile workers)$/.test(i.name) && HI.housesShortOf(s).has(i.name)) throw new Error(`${i.name} short of wool`);
     }), 'the wool bought');
-    const s = town('r2r-city-45');
-    expect((s.economicState?.primaryImports || []).includes('Wool'), 'NEGATIVE: r2r-city-45, the seed refuses: no "Wool"').toBe(false);
-    expect(HI.housesShortOf(s).get('Fuller'), 'r2r-city-45: the fuller idle, short of wool').toBe('wool');
+    // RE-KEYED 2026-12-23 (RUN 19; 3d53e4737e, what stands where): the fuller of r2r-city-45 is fed now; the lowest r2r city on a connected road beside a spent pasture whose fuller is
+    // short of wool is r2r-city-91
+    const s = town('r2r-city-91');
+    expect([s.config.tradeRouteAccess === 'isolated', s.config.nearbyResourcesDepleted.includes('grazing_land')], 'premise: a connected road, a spent pasture').toEqual([false, true]);
+    expect((s.economicState?.primaryImports || []).includes('Wool'), 'NEGATIVE: r2r-city-91, the seed refuses: no "Wool"').toBe(false);
+    expect(HI.housesShortOf(s).get('Fuller'), 'r2r-city-91: the fuller idle, short of wool').toBe('wool');
   }, 600_000);
 
   test('FR23 (2): a Common grazing land whose pasture the record stores spent reads as every house on a spent ground of its own', () => {

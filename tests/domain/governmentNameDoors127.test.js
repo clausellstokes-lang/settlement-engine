@@ -29,7 +29,8 @@ import { governmentMatchName } from '../../src/data/governmentNameAliases.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 
 const PLAN_V = 'docs/chair/2026-11-28/twelfth/rename-tail/tools/plans/plan-V.json'; // the census's V corpus (the plan rows U6b measured)
-const CASES = /** @type {const} */ ([['dp-town-26', 'Temple Council', 'Church Council'], ['dp-city-20', 'High Temple Council', 'Ecclesiastical Council'],
+// RE-KEYED 2026-12-23 (RUN 19; 3d53e4737e, what stands where): an Arcane Council governs dp-town-26 now; the lowest V town a Temple Council governs is dp-town-13
+const CASES = /** @type {const} */ ([['dp-town-13', 'Temple Council', 'Church Council'], ['dp-city-20', 'High Temple Council', 'Ecclesiastical Council'],
   ['dp-town-7', 'Council of Notables', 'Council of Aldermen']]);
 
 /** @param {any} t @returns {string} the governing power's stored name */

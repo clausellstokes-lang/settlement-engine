@@ -35,7 +35,12 @@ function cfgFor(seed) {
  * Council governing at 31). */
 const SEEDS = ['r2r-village-9', 'r2r-village-19', 'r2r-village-28', 'r2r-village-29', 'r2s-succession_void-village-3',
   'r2s-succession_void-village-0', 'r2r-village-10', 'r2r-village-13', 'r2r-village-16', 'r2r-village-23', 'r2r-town-24',
-  'rr3-town-religious_conversion-rand-3'];
+  'rr3-town-religious_conversion-rand-3',
+  // FURTHER SEEDS 2026-12-23 (RUN 19; 3d53e4737e, what stands where): of the twelve above 3 still meet the KEEP-GUARD and it asks 4, and none has a third power
+  // over the contender; the floors stand, and the lowest r2r village not listed whose governor matches or outweighs the contender
+  // joins the list, with the lowest town of the last family whose third power outweighs a contender over the governor
+  // (rand-126: the governor at 26, the contender at 32, the third at 42)
+  'r2r-village-18', 'rr3-town-religious_conversion-rand-126'];
 
 /** @type {Array<{ seed: string, f: any, gov: number, other: number, lines: readonly string[] }>} */
 const rows = [];

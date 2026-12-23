@@ -25,7 +25,10 @@ function cfgFor(seed) {
 /** Towns where one person held both at 3a4198e0f: the four natural kinds, a hamlet to a city. */
 const SEEDS = ['r2r-hamlet-10', 'r2r-hamlet-27', 'r2r-village-28', 'r2r-village-58', 'r2r-town-37', 'r2r-city-47',
   'r2s-famine-village-1', 'r2s-famine-town-2', 'r2s-plague_onset-village-0', 'r2s-plague_onset-village-1',
-  'r2s-plague_onset-town-3', 'r2s-monster_pressure-town-0'];
+  'r2s-plague_onset-town-3', 'r2s-monster_pressure-town-0',
+  // FURTHER SEEDS 2026-12-23 (RUN 19; 3d53e4737e, what stands where): of the twelve above 8 still meet the last floor's case and it asks 10; the floor stands,
+  // and the next two r2r villages whose lever-holder is of the house hit join the list
+  'r2r-village-50', 'r2r-village-72'];
 
 /** @type {Array<{ seed: string, s: any }>} */
 const rows = [];
