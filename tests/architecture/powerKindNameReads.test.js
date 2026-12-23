@@ -54,6 +54,7 @@ const ASKED = (what) => `classifier, PUT TO THE CHAIR (R2, 20:14 UTC on 2026-11-
 
 /** @type {Readonly<Record<string, { count: number, reason: string }>>} */
 const EXEMPT = Object.freeze({
+  'src/components/account/AccountMessagesSection.jsx': { count: 1, reason: 'not a power: the name of a screen of Messages in the browser\'s own entry (74), folder and conversation, since Back goes back one screen (330ed5677f with MESSAGES 2)' },
   'src/components/generate/InterruptedSaveNote.jsx': { count: 1, reason: 'not a power — a draft settlement\'s name against the untitled default' },
   'src/domain/crimeSignal.js': { count: 1, reason: `${ROUTED4('a criminal seat named a thieves\' guild (/thie|criminal guild/): dmKind.thievesGuild, owner-only (K3-2 (6))')}` },
   'src/data/governmentGrid.js': { count: 2, reason: 'not a power: the grid\'s own rows: a box and a crisis\'s government told by the name the table itself gives them (521, 563), never a name a record holds' },
