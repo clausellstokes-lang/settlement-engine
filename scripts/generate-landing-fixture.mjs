@@ -63,6 +63,7 @@ import { ensureRegionalGraph } from '../src/domain/region/index.js';
 import { deriveCausalState, compareCausalState } from '../src/domain/causalState.js';
 import { chronicleTimeline } from '../src/domain/display/chronicleTimeline.js';
 import { tickCalendarLabel } from '../src/domain/display/humanizeEngineTokens.js';
+import { collectPlotHooksShown } from '../src/domain/dossier/storedHookShown.js';
 import { DEFAULT_CONFIG } from '../src/store/configSlice.js';
 import { VANILLA_CONTENT_ENVIRONMENT } from '../src/domain/content/contentEnvironmentDefaults.js';
 import { birthConfig, loadGenerationLawPayloads } from '../src/domain/density/densityCreateBoundary.js'; import { officeAsHeld } from '../src/data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-39): a person's role as printed, the one print door
@@ -95,6 +96,19 @@ const arg = (n, d) => { const i = process.argv.indexOf(`--${n}`); return i !== -
 const has = (n) => process.argv.includes(`--${n}`);
 
 /**
+ * WHAT MAKES THE PLACE CNOCBY (the owner, 2026-12-23: Cnocby, Mossgate and Black Crag are forged again). The seed used
+ * to draw the culture and the name, so a change to how settlements are named gave the home page's village another
+ * name. These four are the dials of its card (src/data/sampleSettlements.js, `sample-cnocby`), each one a visitor can set
+ * on the form. Everything else stands at the store's defaults and is drawn by the seed. The neighbours take none of them.
+ */
+export const FIXTURE_PLACE = Object.freeze({
+  customName: 'Cnocby',
+  culture: 'celtic',
+  terrainOverride: 'mountain',
+  tradeRouteAccess: 'road',
+});
+
+/**
  * The EXACT generation inputs the "Forge this exact town" button replays. The
  * full DEFAULT_CONFIG is recorded (not just settType) so the button's
  * updateConfig() overwrite can never disagree with what this script ran.
@@ -113,6 +127,9 @@ export const storeConfigFor = (settType) => Object.freeze({ ...DEFAULT_CONFIG, s
  * @param {string} settType
  */
 export const forgeConfigFor = (settType) => Object.freeze({ ...storeConfigFor(settType), _randomizePriorities: true });
+
+/** The inputs the fixture records and the button replays: the store's defaults with the place's four dials over them. @param {string} settType */
+export const fixtureConfigFor = (settType) => Object.freeze({ ...storeConfigFor(settType), ...FIXTURE_PLACE });
 
 /**
  * ⭐ THE ONE BIRTH THIS SCRIPT MAKES, ON THE BUTTON'S ROAD (BRIEF CLOSE-FIXTURE, ruling E55).
@@ -182,7 +199,7 @@ export const REGION_EDGES = Object.freeze([
  * @param {{ settType?: string }} [opts]
  */
 export function buildRegion(seed, { settType = DEFAULT_SETT_TYPE } = {}) {
-  const town = birthOnTheButtonsRoad(forgeConfigFor(settType), seed);
+  const town = birthOnTheButtonsRoad({ ...forgeConfigFor(settType), ...FIXTURE_PLACE }, seed);
   // Neighbors may exceed the cap (the cap binds the FIXTURE town only).
   const nTiers = ['town', 'city', 'town', 'village'];
   const neighbors = nTiers.map((tier, i) => {
@@ -262,6 +279,26 @@ export function analyze(seed, { weeks = DEFAULT_WEEKS, settType = DEFAULT_SETT_T
 }
 
 /**
+ * AN ENDING NEEDS ITS BEGINNING (2026-12-23). An aftermath, a residue or a passing into history tells the end of something
+ * that began in another entry; printed alone it ends a thing the page never named ("The split between the faiths is
+ * over", with no word of the turn to Vael). Neither list of the landing prints one.
+ * @param {any} entry an applied wizardNews entry
+ */
+export const tellsAnEnding = (entry) => /^stressor_(?:aftermath|residual|graduated)$/.test(String(entry?.impactKind ?? ''))
+  || /\.(?:aftermath|history|residual)\./.test(String(entry?.id ?? ''));
+
+/**
+ * A line may call a settlement by a size it does not have: the broken faith pact always writes "<name>, a town of
+ * <god>", of a city too (deityStanceLane.js). The page draws every settlement's own size on its map, so it does not
+ * print such a line.
+ * @param {any} entry @param {Readonly<Record<string, string>>} tierOf each settlement's size, by its name
+ */
+export function saysAnotherSize(entry, tierOf) {
+  const said = String(entry?.summary || entry?.headline || '').match(/^(.+?), an? (thorp|hamlet|village|town|city|metropolis) of /);
+  return Boolean(said && tierOf[said[1]] && tierOf[said[1]] !== said[2]);
+}
+
+/**
  * ── THE ADVANCE TIMELINE — what the weeks did to THE TOWN ────────────────────
  *
  * ⛔ EVENTS, NOT DELTAS (owner order ODQ §934.30 item 4). The landing's "Advance
@@ -281,7 +318,8 @@ export function analyze(seed, { weeks = DEFAULT_WEEKS, settType = DEFAULT_SETT_T
  *
  * Selection is generic across seeds: ONE entry per impactKind (a twelve-week run
  * emits seven near-identical `npc_goal_rebranch` lines inside a single week — a
- * storm, not seven beats), keeping the highest-scoring instance of each; then the
+ * storm, not seven beats), keeping the highest-scoring instance of each, and no
+ * ending without its beginning (tellsAnEnding); then the
  * N highest-scoring kinds overall; then back into the order they happened, which
  * is the order a reader lives them in. The season label comes from the SAME
  * helper the in-app advance report uses (tickCalendarLabel), never a local copy.
@@ -291,7 +329,7 @@ export function analyze(seed, { weeks = DEFAULT_WEEKS, settType = DEFAULT_SETT_T
  * @param {number} [limit]
  */
 export function advanceTimelineFor(news, townId = 't', limit = ADVANCE_ENTRIES) {
-  const mine = (news || []).filter(e => e?.kind === 'applied' && (e.settlementIds || []).includes(townId));
+  const mine = (news || []).filter(e => e?.kind === 'applied' && (e.settlementIds || []).includes(townId) && !tellsAnEnding(e));
   /** @type {Map<string, any>} */
   const bestByKind = new Map();
   for (const e of mine) {
@@ -382,6 +420,11 @@ export function advanceTimelineFor(news, townId = 't', limit = ADVANCE_ENTRIES) 
  * route pool and the cleared stands); the second is the chair's words for the institution receipt
  * ("blacksmith · selected (Base chance 4% lifted by ×2.50 from nearby resources + terrain.)").
  * tests/copy/landingNarrationGrounding.test.js now holds every name and figure here to a derived field.
+ *
+ * READ AGAIN 2026-12-23 (the owner: Cnocby, Mossgate and Black Crag again; an OWNER VETO POINT). The village is forged at the
+ * place's own dials (FIXTURE_PLACE). Its road is chosen, its mountain stands are cleared by the seed's own draw, and it keeps
+ * one smith, lifted by the terrain and what lies near: both sentences hold as they stood.
+ * Read against it on the day, whole page and weeks: twelve seeds of the 27 in lf-000..199 whose timber is cleared.
  */
 const STOCK_NARRATION = 'The road comes up through Cnocby, past stands of mountain timber cut faster than they can grow back. The village keeps one smith, for the mountain favours the craft.';
 
@@ -432,11 +475,15 @@ export function chronicleTagFor(entry, slot) {
 
 /**
  * The chronicle's picks WITH their events, so a guard can hold each tag against
- * its own event. buildFixture prints exactly these, minus the event.
+ * its own event. buildFixture prints exactly these, minus the event. No ending
+ * stands here without its beginning, no line that gives a settlement another
+ * size than its own, and none that the town's own weeks already print.
  * @param {any[]} newsEntries the campaign's wizardNews entries
+ * @param {{ tierOf?: Record<string, string>, printed?: string[] }} [page] the sizes by name, and the texts printed beside it
  */
-export function chroniclePicksFor(newsEntries) {
-  const news = (newsEntries || []).filter(e => e?.kind === 'applied');
+export function chroniclePicksFor(newsEntries, { tierOf = {}, printed = [] } = {}) {
+  const news = (newsEntries || []).filter(e => e?.kind === 'applied' && !tellsAnEnding(e) && !saysAnotherSize(e, tierOf)
+    && !printed.includes(e.summary || e.headline));
   const findNews = (re) => news.filter(e => re.test(e.id || '')).sort((x, y) => (x.tick || 0) - (y.tick || 0))[0];
   const townFirst = (base) => findNews(new RegExp(`${base}[^]*\\.t\\b`)) || findNews(new RegExp(base));
   return [
@@ -445,6 +492,9 @@ export function chroniclePicksFor(newsEntries) {
     { entry: townFirst('condition\\.trade|trade_route|blockade|condition\\.crime'), kind: 'trade', tone: 'economic' },
   ].filter(p => p.entry).map(p => ({ entry: p.entry, ...chronicleTagFor(p.entry, p) }));
 }
+
+/** A person's goal inside the card's line: its first letter small and no full stop; the names in it keep their capitals. @param {any} npc */
+const goalOnCard = (npc) => npc.goal.short.replace(/\.$/, '').replace(/^./, (/** @type {string} */ ch) => ch.toLowerCase());
 
 /**
  * The frozen fixture object for one seed — every selection COMPUTED from engine
@@ -461,8 +511,10 @@ export function buildFixture(seed, { weeks = DEFAULT_WEEKS, settType = DEFAULT_S
   // Brief artifact — the town as forged (week 0).
   const npc = a.npcWithGoal;
   const conflict = (town.conflicts || [])[0];
-  const hooksTotal = a.hooks.length;
-  const npcGoals = (town.npcs || []).filter(n => n?.goal?.short).length;
+  // THE COUNT IS THE PLOT HOOKS PAGE'S OWN (2026-12-23): the lines the page prints for this town, each once (its tab folds
+  // a line two sources share), less the one the card shows. It used to add the figures' goals, which stand on another page.
+  const hookLines = new Set(collectPlotHooksShown(town).map(h => h.text));
+  const hooksMore = [...hookLines].filter(text => text !== conflict?.plotHooks?.[0]).length;
   const secondNpc = (town.npcs || []).filter(n => n?.goal?.short && n !== npc)[0] || null;
   const arrival = String(town.arrivalScene || '').split(/(?<=\.)\s+/).slice(0, 2).join(' ');
 
@@ -481,7 +533,8 @@ export function buildFixture(seed, { weeks = DEFAULT_WEEKS, settType = DEFAULT_S
   const lastCause = (e) => e.causes?.[e.causes.length - 1]?.reason || e.causes?.[0]?.reason || '';
   const receipts = [
     conflict && { label: 'conflict', text: `${conflict.parties.join(' × ')} · ${conflict.issue.toLowerCase()} · stakes: ${conflict.stakes.toLowerCase()}` },
-    route && { label: 'route', text: `${cfg.tradeRouteAccess} · ${route.causes?.[0]?.reason || route.result}` },
+    // A road the form chose is drawn by nothing, so no trace entry tells of it: the receipt is then the choice itself.
+    (route || cfg.tradeRouteAccess) && { label: 'route', text: `${cfg.tradeRouteAccess} · ${route ? route.causes?.[0]?.reason || route.result : 'chosen on the form'}` },
     resourceReceipt && { label: 'resource', text: `${String(resourceReceipt.targetId).replace('resource.', '')} · ${String(resourceReceipt.result).replace(/_/g, ' ')} (${lastCause(resourceReceipt)})` },
     instReceipt && { label: 'institution', text: `${String(instReceipt.targetId).replace('institution.', '')} · ${instReceipt.result} (${instReceipt.causes?.[0]?.reason || ''})` },
   ].filter(Boolean).slice(0, 4);
@@ -554,7 +607,9 @@ export function buildFixture(seed, { weeks = DEFAULT_WEEKS, settType = DEFAULT_S
   const findNews = (re) => news.filter(e => re.test(e.id || '')).sort((x, y) => (x.tick || 0) - (y.tick || 0))[0];
   // The picks and their tags come from chroniclePicksFor (the one place a
   // chronicle tag is decided: the event's own category, VISIBLE-BUGS item 2).
-  const chronPicks = chroniclePicksFor(a.news).map(p => ({
+  const advance = advanceTimelineFor(a.news);
+  const tierOf = Object.fromEntries(a.saves.map(s => [s.name, s.settlement.tier]));
+  const chronPicks = chroniclePicksFor(a.news, { tierOf, printed: advance.map(e => e.text) }).map(p => ({
     kind: p.kind, tone: p.tone, week: `Week ${p.entry.tick}`, text: p.entry.summary || p.entry.headline,
   }));
 
@@ -602,28 +657,28 @@ export function buildFixture(seed, { weeks = DEFAULT_WEEKS, settType = DEFAULT_S
     // (persisted institution/goods toggles, eligible homebrew with
     // useCustomContent on) can still shift the stream — the landing's audience
     // is logged-out visitors, whose defaults these are.
-    forge: { mode: 'basic', randomSliderMode: true, importedNeighbour: null, config: storeConfigFor(settType) },
+    forge: { mode: 'basic', randomSliderMode: true, importedNeighbour: null, config: fixtureConfigFor(settType) },
     town: {
       name: town.name, population: town.population, tier: town.tier,
       eyebrow: `${cfg.tradeRouteAccess} ${town.tier} · ${cfg.terrainType}`,
       prose: arrival,
       pressure: town.pressureSentence || '',
       // The brief shows two derived hooks: the first figure's goal and the town's first conflict
-      // hook. A town with NO faction conflict shows its SECOND figure's goal instead, so the card
+      // hook, under the words of what the quarrel is about (a hook alone may open on "The promise"). A town with NO faction conflict shows its SECOND figure's goal instead, so the card
       // never prints one hook where it promised two (2026-09-30: the urban band's same-seed shift
-      // left lf-033 without a conflict, ODQ §934.86). `hooksMore` counts what the card does not show.
+      // left lf-033 without a conflict, ODQ §934.86). `hooksMore` counts the plot hooks the card does not show.
       hooks: [
-        npc && { kind: 'NPC', tone: 'success', tag: 'derived · npcs', lead: `${npc.name}, ${String(officeAsHeld(npc) || '').toLowerCase()}`, rest: ` · goal: ${npc.goal.short.replace(/\.$/, '').toLowerCase()}.` },
+        npc && { kind: 'NPC', tone: 'success', tag: 'derived · npcs', lead: `${npc.name}, ${String(officeAsHeld(npc) || '').toLowerCase()}`, rest: ` · goal: ${goalOnCard(npc)}.` },
         conflict?.plotHooks?.[0]
-          ? { kind: 'Hook', tone: 'warning', tag: 'derived · factions', text: conflict.plotHooks[0] }
-          : secondNpc && { kind: 'NPC', tone: 'success', tag: 'derived · npcs', lead: `${secondNpc.name}, ${String(officeAsHeld(secondNpc) || '').toLowerCase()}`, rest: ` · goal: ${secondNpc.goal.short.replace(/\.$/, '').toLowerCase()}.` },
+          ? { kind: 'Hook', tone: 'warning', tag: 'derived · factions', lead: conflict.issue, rest: ` · ${conflict.plotHooks[0]}` }
+          : secondNpc && { kind: 'NPC', tone: 'success', tag: 'derived · npcs', lead: `${secondNpc.name}, ${String(officeAsHeld(secondNpc) || '').toLowerCase()}`, rest: ` · goal: ${goalOnCard(secondNpc)}.` },
       ].filter(Boolean),
-      hooksMore: Math.max(0, hooksTotal - (conflict?.plotHooks?.[0] ? 1 : 0)) + Math.max(0, npcGoals - (conflict?.plotHooks?.[0] ? 1 : 2)),
+      hooksMore,
     },
     voice: { receipts, narrated: STOCK_NARRATION },
     realm: {
       whyTrace,
-      advance: advanceTimelineFor(a.news),
+      advance,
       chronicle: chronPicks,
       relationships: relChips,
       pins,

@@ -38,7 +38,7 @@ const CLAIMS = [
   {
     phrase: 'The road comes up through Cnocby',
     words: [],
-    // route: "road · Picked from ..."
+    // route: "road · chosen on the form" (RE-AIMED 2026-12-23: the village's road is one of its recorded dials now; was "road · Picked from ...")
     licensed: () => /^road · /.test(receipt('route')) && fixture.town.name === 'Cnocby',
   },
   {
@@ -57,7 +57,9 @@ describe('the narrated card says only what its receipts hold', () => {
   it('the narration and the receipts are both present (anti-vacuity)', () => {
     expect(narrated.length).toBeGreaterThan(80);
     expect(fixture.voice.receipts.length).toBeGreaterThanOrEqual(3);
-    expect(receipt('route')).toMatch(/pool:/);
+    // RE-AIMED 2026-12-23: the road is chosen, not drawn, so its receipt is the recorded dial. Was: the draw's pool.
+    expect(receipt('route')).toBe('road · chosen on the form');
+    expect(fixture.forge.config.tradeRouteAccess).toBe('road');
   });
 
   it('every proper name in the narration is held by another fixture field', () => {

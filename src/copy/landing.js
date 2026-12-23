@@ -119,7 +119,7 @@ export const landing = {
     // strings are the same rot as `realm.whyTraceTag`, caught in the same act.
     tabs:    ['Summary', 'Systems', 'World', 'Notes'],
     population: 'Population: {n}',
-    more:    '{n} more in the dossier',
+    more:    '{n} more plot hooks in the dossier',
     save:     'Save to Library',
     // The one interactive artifact control (owner addition W-L2/5): replays the
     // fixture's exact seed + config through the SAME forge action as every
@@ -146,7 +146,9 @@ export const landing = {
     // the one-faction-set fixture, GS-2 of ODQ §934.101, re-grounded 2026-11-01; re-grounded
     // 2026-11-04 at the rung-1 landing: the Religious Authorities and the blacksmith; re-grounded
     // 2026-11-07 at the people car's landing: the conflict receipt left with the faction grouping, so three
-    // facts remain — the road, the timber, the blacksmith. An OWNER VETO POINT.)
+    // facts remain: the road, the timber, the blacksmith. An OWNER VETO POINT; 2026-12-23, the village
+    // forged again: the quarrel heads the receipts once more and stands in the brief, so the three facts here
+    // are receipts[1] to [3], and no word of theirs changed.)
     // Owner directive: disclose the AI up front (not prominent). The Narrative
     // Layer is no longer the ONLY AI surface (the Surveyor workshop is another),
     // so this line evolved (W-DOC reconcile, brief §4) from the stale "only AI
