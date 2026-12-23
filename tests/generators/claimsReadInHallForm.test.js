@@ -17,6 +17,7 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { cardStandingLine } from '../../src/domain/display/cardStandingRead.js';
+// RE-KEYED 2026-12-23 (RUN 14; the forge's figures were set for the opening, and every seed deals another settlement): r2r-metropolis-43 (The Guild Alliance) -> 56 (Merchants), the lowest whose merchant power is Suppressed after the power step gave it this very claim and whose card prints the ladder's rung (read at `claimStanding.js :: settleRungsToLabel`; in 50 the same power holds the seat, and its card prints the holder's line)
 
 // powerDescClaimLabel.test.js's own CLAIMS, sliced from its text and evaluated (the law has one home)
 const LAW_TEXT = readFileSync(new URL('./powerDescClaimLabel.test.js', import.meta.url), 'utf8');
@@ -40,7 +41,7 @@ const recordTabs = (s) => ({
 const READER = /** @type {Array<[string, string, string, string]>} */ ([
   ['r2r-metropolis-35', 'The Commercial Circle', 'Minor', 'Dominant commercial class at a trade nexus;'],
   ['r2r-metropolis-22', 'The Landed Bloc', 'Minor', 'Hereditary landowners whose land rights and military obligations are structurally embedded'],
-  ['r2r-metropolis-43', 'The Guild Alliance', 'Suppressed', 'The established merchants fund civic works and expect access to the hall in return.'],
+  ['r2r-metropolis-56', 'Merchants', 'Suppressed', 'The established merchants fund civic works and expect access to the hall in return.'],
 ]);
 /** the control: a claim in its hall form beside a word that fell and does not deny it (Strong to Significant) */
 const KEEP = /** @type {[string, string, string, string]} */ (['r2r-metropolis-31', 'Military', 'Significant', 'Standing army with genuine political weight; command appointments are patronage, and the hall knows it.']);

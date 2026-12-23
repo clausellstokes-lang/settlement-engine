@@ -16,6 +16,7 @@ import { INSTITUTION_SERVICES } from '../../src/data/institutionServices.js';
 import { resolveServiceCatalogKey } from '../../src/generators/services/institutionServices.js';
 import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
 import { projectShareVeil } from '../../src/domain/display/galleryVeil.js';
+// RE-KEYED 2026-12-23 (RUN 14; the forge's figures were set for the opening, and every seed deals another settlement): the lowest of the same family that holds the row's own story: BOUGHT r2r-town-29 -> 3, r2r-city-6 -> 6, bar0-metropolis-calm-rand-8 -> 11; IDLE r2r-metropolis-45 -> 11, r2s-recently_betrayed-metropolis-0 -> 46 (the one of 60). THE THIRTY holds three bought markets where its floor asks four: the floor stands and the sample takes the next seed of each shape (48), forty towns
 
 const CATCH_ROW = 'Fresh fish retail';
 const CATCH_DESC = 'Fish sold daily from the morning catch. Selection varies by season.';
@@ -23,14 +24,14 @@ const PRESERVED = 'Preserved fish';
 const PRESERVED_DESC = 'Smoked, dried, and salt-preserved fish for storage and inland trade.';
 
 /** BOUGHT: the fish grounds spent and the spent ground's salted fish on the imports (the Fish market's catch row moved). */
-const BOUGHT = Object.freeze(['r2r-village-11', 'r2r-town-29', 'r2r-city-14', 'bar0-metropolis-calm-rand-8']);
+const BOUGHT = Object.freeze(['r2r-village-11', 'r2r-town-3', 'r2r-city-6', 'bar0-metropolis-calm-rand-11']);
 /** IDLE: the fish grounds spent and no fish brought in: the row and its mark as at the base (ruling BR24). */
-const IDLE = Object.freeze(['r2r-village-45', 'r2r-metropolis-45', 'r2s-recently_betrayed-metropolis-0', 'r2s-plague_onset-thorp-2']);
+const IDLE = Object.freeze(['r2r-village-45', 'r2r-metropolis-11', 'r2s-recently_betrayed-metropolis-46', 'r2s-plague_onset-thorp-2']);
 /** LOCAL: a live fishery, the fishers land their own catch (a fish market, a fishing community). */
 const LOCAL = Object.freeze(['r2r-town-15', 'bar0-village-calm-rand-32', 'r2r-thorp-44']);
 /** THE THIRTY of the seventh read (`docs/chair/2026-11-17/review-bar-7/packets/seeds.bar7.txt` on lane/read7-prep-2026-11-17). */
 const THIRTY = Object.freeze(['thorp-calm', 'hamlet-calm', 'hamlet-under_siege', 'village-famine', 'village-calm', 'town-calm', 'town-occupied',
-  'city-under_siege+famine', 'city-wartime', 'metropolis-calm'].flatMap((shape) => [45, 46, 47].map((n) => `bar0-${shape}-rand-${n}`)));
+  'city-under_siege+famine', 'city-wartime', 'metropolis-calm'].flatMap((shape) => [45, 46, 47, 48].map((n) => `bar0-${shape}-rand-${n}`)));
 
 const SIZE = '(thorp|hamlet|village|town|city|metropolis)';
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
@@ -130,7 +131,7 @@ describe('BAR8-FISH-ROWS: the fish market\'s catch row reads the fish story the 
 });
 
 // THE CONSTRUCTED ARMS (2026-11-18, the second reader's MED 1: three hunks no town of the 900 reaches). The real narratives step
-// runs inside a real birth of a BOUGHT town (r2r-city-14) and of an IDLE one (r2r-village-45); in a module graph of their own,
+// runs inside a real birth of a BOUGHT town (r2r-city-6) and of an IDLE one (r2r-village-45); in a module graph of their own,
 // the step is wrapped so that just before it runs the constructed rows are laid into `ctx.availableServices.food` (a record no
 // roll makes): (a) a later row of the Fish market already bearing "Preserved fish", (b) a CUSTOM row named "Fresh fish
 // retail" under the Fish market, (c) the Fishmonger's "Fresh fish" and its later "Salted fish".
@@ -158,7 +159,7 @@ describe('BAR8-FISH-ROWS: the constructed rows (the splice, the custom row, the 
     const { generateSettlementPipeline } = await import('../../src/generators/generateSettlementPipeline.js');
     const { DEFAULT_CONFIG } = await import('../../src/store/configSlice.js');
     await boundary.loadGenerationLawPayloads();
-    for (const seed of ['r2r-city-14', 'r2r-village-45']) {
+    for (const seed of ['r2r-city-6', 'r2r-village-45']) {
       CONSTRUCTED.set(seed, generateSettlementPipeline(boundary.birthConfig({ ...DEFAULT_CONFIG, ...configOf(seed) }), null, { seed, customContent: {} }).availableServices.food);
     }
     vi.doUnmock('../../src/generators/pipeline.js');
@@ -168,7 +169,7 @@ describe('BAR8-FISH-ROWS: the constructed rows (the splice, the custom row, the 
   const named = (rows, house, name) => rows.filter((r) => r.institution === house && r.name === name && r.custom !== true);
 
   it('(a) the splice: the catch row takes "Preserved fish" in its place, and the house\'s later "Preserved fish" is not printed twice', () => {
-    const laid = LAID.get('r2r-city-14'); const food = CONSTRUCTED.get('r2r-city-14');
+    const laid = LAID.get('r2r-city-6'); const food = CONSTRUCTED.get('r2r-city-6');
     const at = laid.findIndex((r) => r.institution === 'Fish market' && r.name === CATCH_ROW && r.custom !== true);
     expect(at, 'anchored: the bought town rolled its catch row').toBeGreaterThanOrEqual(0);
     expect(named(food, 'Fish market', PRESERVED).length, 'one "Preserved fish" for the house').toBe(1);
@@ -177,12 +178,12 @@ describe('BAR8-FISH-ROWS: the constructed rows (the splice, the custom row, the 
   });
 
   it('(b) the custom row: a custom row named "Fresh fish retail" under the Fish market is untouched', () => {
-    const food = CONSTRUCTED.get('r2r-city-14');
+    const food = CONSTRUCTED.get('r2r-city-6');
     expect(food.filter((r) => r.custom === true && r.localUid === CUSTOM_CATCH.localUid), 'the custom row, as laid').toEqual([CUSTOM_CATCH]);
   });
 
   it('(c) the Fishmonger\'s half: its "Fresh fish" becomes its own "Salted fish" in place, printed once', () => {
-    const laid = LAID.get('r2r-city-14'); const food = CONSTRUCTED.get('r2r-city-14');
+    const laid = LAID.get('r2r-city-6'); const food = CONSTRUCTED.get('r2r-city-6');
     const at = laid.findIndex((r) => r.institution === 'Fishmonger' && r.name === 'Fresh fish');
     // its place: one row earlier than laid, the Fish market's later "Preserved fish" (laid before it) being spliced by (a)
     expect(food[at - 1], 'in its place, with the pool\'s own words').toEqual({ ...FISHMONGER_FRESH, name: 'Salted fish', desc: FISHMONGER_SALTED.desc });
