@@ -1,0 +1,60 @@
+SEAT RUN 13, THE TWENTY-SIXTH CHAIR, 2026-12-23
+The early full run 51278298937 on cbce81d610 (the joined copy before the telemetry's last commits) ended at 08:19 UTC: 179 red cases of
+57,206 in 93 files (before: 392 in 225). Most of them are already on another seat's list. The files below are on nobody's, or were
+an earlier seat's and are red again. They are yours: lane/run-13-2026-12-23, cut from lane/join-all-2026-12-23 at its newest tip.
+
+HOW YOU REPORT, RULES, HOW 1 to 9: they stand in SEATS-RUN-8-TO-12.txt beside this page and hold for you whole, with these changes:
+- You are cut from lane/join-all-2026-12-23. Do not merge it again at your end; JOIN 1 merges you once.
+- The messages of every red case: ghreds.py as that page says, with the run 51278298937. It reads both the unit and the browser reports.
+- First step: run your files once, by name, on your own copy. Some are green by now (marked "moved since"): name them and go on.
+- The forge stands still for you too (rule 4). RUN 11 and DIAL 2 finish its last cures now; nothing of theirs is yours.
+- NOT YOURS, other lanes change them at this moment (a test that reads them may be re-aimed, the file itself is not touched):
+  src/components/{OutputContainer,GenerateWizard,SettlementDetail,ConfigurationPanel}.jsx, src/components/editKit,
+  src/components/townPages, src/components/account, src/components/admin, src/components/legal, src/components/dossier,
+  src/components/organic/DossierRail.jsx, src/hooks/useRoute.js, src/hooks/useScreenSteps.js, src/lib/{blotDeal,blotRecipe,blotReach}.js,
+  src/styles/blot.css, src/lib/usage*.js, src/lib/suggestion*.js, src/lib/{sharedDossierLine,seoDossier}.js, api, supabase,
+  src/data, src/generators, src/copy/townPages.js, src/components/home/landingFixture.js.
+- Held lines (money, a plan, a price, legal text, sign-in, an account, a consent, what a share shows) are not changed: the words that
+  stand now were read and signed by the chair. A case that asks for the older sentence is re-aimed at the one that stands.
+- NOT ON YOUR LIST although red: the server's bundles and docs/architectureFreshness (the join's close); lint/{chooserTotality,
+  namesInSentences,netCurrentExtractorAnchor,oneSpelling,proseComposed,proseDrawnAnchors,sourceCitationIntegrity} (cured on the lane of
+  the chair's rulings); the registers presumedThings, presumptionClasses, proseWiringCensus, writerReach (the join's close);
+  joins/labelJoins, lint/{domainAnyCastBaseline,samenessHideable,sovereigntyLightingContract} (the chair's own); everything on the lists
+  of RUN 11, DIAL 2 and DIAL 3.
+
+THE LIST (the figure is the number of red cases; what the chair already saw stands beside it: look, do not trust)
+
+One cause, a stand-in for src/lib/analytics.js without the new Funnel.homepageView (the usage totals, d276726373):
+  ui/homeLanding 46, components/welcomeJourney 4, ui/lookSiteHome 1, components/launchLock.libraryHeaderLanding 1
+  (ui/homeLanding is also changed on the lane of the samples, in its lines about Cnocby: touch the stand-in alone there)
+One cause, a stand-in for src/lib/analyticsQueue.js without the new setAnalyticsAccount:
+  ui/mainStrictMode 1, ui/rootCardProduction 1
+One cause, "Cannot read properties of undefined (reading 'owner')" in the counter case:
+  ui/economicsLedgerProves 2, ui/institutionsRollProves 1, ui/resourcesLedgerProves 1, ui/peopleRollProves 1, ui/powerRegisterProves 1,
+  ui/servicesBillProves 1
+The rail and the bookmark:
+  ui/dossierRailLive 3 (a held sentence on leaving a running narration; nine reads at mount against one; a stored consent read on a
+  visitor's page: say first whether the site reads more than it should), ui/dossierBarLive 1 (moved since), ui/narrationRunsWords 1 (a
+  held sentence), ui/sectionHeadsDoNotFold 1, ui/sectionListLive 1 (moved since)
+Pages:
+  components/landingFooterMigration 1 (a sentence of the home page that no longer stands there), components/pinnedFooter 1,
+  components/phoneChromeFloor.census 2 (moved since), components/doorSites.walker 1, design/galleryMakerPage 1 (the title of a maker's
+  page: the case asks for the maker's name in it; say whether the page or the case is wrong), ui/supportQueuePanel 1 (a heading),
+  lib/usePageCount 2 (moved since)
+A culture's own words:
+  components/cultureTrueGrid.owner 1, components/cultureTrueGrid.players 1 (one Latin town prints "Merchants pay for churches, charities
+  and indulgences"; the sentence is the forge's: if the case is right, one entry FOR THE CHAIR with the smallest cure, nothing in the
+  forge)
+Facts and lists:
+  domain/bar6ScenesGoods 1, domain/crisisCastReaderRows 1 (a collaborator beside the occupier in 8 of 22 places: say whether it is the
+  measure or the forge), domain/storedTitleHonorific127 1 (a new read of a person's gender), generators/pressureHonoursNeeds 2,
+  property/editCorpusRatchet 1 (24 against 22), lint/ruinFilterRoster 1 (a new reader of the institutions),
+  lint/contractTestAntiVacuity 1, lint/economyReadModelCoverage 1 (a new reader), lint/loadingNarrationRatchet 1 (fell to 25: lower the
+  pin), lint/mutationCoverageManifest 1 (two new test files of the usage totals have no entry), lint/premiumGateSingleSource 1 (moved
+  since), lint/slugifyIdiomBaseline 1, lint/proseNumerics 1 (moved since), security/staffsDoors.pglite 1 (26 bodies read a role against
+  25: read the new one whole, say in STATE what it asks and answers, then name it in the case)
+
+THE SECOND PART. In that run no browser case ran at all (the cure is JOIN 1's, on its way). The chair starts the run again with it, and
+writes here which browser files are yours, if any are red. Until that word comes, end your turn after the first part as rule 9 says, your
+last commit "RUN 13, FIRST PART:". When the second part is done, or the chair writes that there is none, the last commit is
+"RUN 13 ENDS:". Only that tip is merged.
