@@ -600,7 +600,8 @@ describe('EM-B2b — world facts by consequence: the route, the refusals and the
     // The one recording after the last merges (2026-12-22-the-one-recording-generator-golden-master.json, DIAL 1): 56e3f695.. -> a8f15678.. (233 of 609 rows).
     // The one recording of 2026-12-23 (2026-12-22-the-powers-and-the-spelling-generator-golden-master.json, DIAL 1): a8f15678.. -> 0b058127.. (609 of 609 rows,
     // the pools' British spelling), then 2026-12-23-the-forge-stands-generator-golden-master.json, DIAL 2: 0b058127.. -> b7d6f552.. (241 of 609 rows, reworded lines).
-      .toBe('b7d6f5521d0d53fe25991415770c17e0e0b6e5831862f7a65d7792aa8da0e100');
+    // The five cures of 2026-12-23 (2026-12-23-the-five-cures-generator-golden-master.json, DIAL 2): b7d6f552.. -> 134222df.. (172 of 609 rows, one tie line and one reason).
+      .toBe('134222df407378f5ba2a53d7cc16c67da45c5db8b00e41d11c90b4ab5f1c0e28');
     // Record 9, the composed-prose manifest signed ONCE at the wave's final tip (2026-11-08-merge-wave-9-composed-prose-
     // manifest.json), from the stage at 0c93f0ca0: the prose manifest f2d3410b.. -> 7bdc431e.. (1,050 of 1,050 rows).
     // Record 10 of the train, the composed-prose manifest signed ONCE at the train's final tip (2026-11-09-merge-train-10-
