@@ -94,7 +94,8 @@ test.describe('THE BOX\'S THREE FREE SIDES ARE ORGANIC, never straight', () => {
       }
       // THE WORDS KEEP THEIR ROOM: at every wander the half-covered boundary stands outside the box, in its outsets alone
       if (Math.max(...far) > ol || Math.max(...top) > ot || Math.max(...foot) > ob) faults.push(`${face}: the paper's edge enters the box (far ${Math.max(...far)} of ${ol}, top ${Math.max(...top)} of ${ot}, foot ${Math.max(...foot)} of ${ob})`);
-      expect(b.anim === 'none' || b.anim === 'lk-dr-away', 'nothing of the edge is animated but the page-end fade').toBe(true);
+      // RE-AIMED (the owner's order of 2026-12-23): the page-end fade, the one animation the box had, is gone
+      expect(b.anim, 'nothing of the edge is animated').toBe('none');
       expect(faults).toEqual([]);
     });
   }

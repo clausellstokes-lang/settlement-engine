@@ -129,8 +129,8 @@ test('at 1440 by 900, "Actions" folded: every Back opens it again and puts the m
   }
 });
 
-// THE SECOND READ'S CURE 13 (POP-UPS 3): at the page's end the bookmark's box fades to nothing; a question standing in it holds it
-// in sight. Raised by the pointer (no keyboard focus to lift the fade), then the page scrolled to its end: the question is seen.
+// THE SECOND READ'S CURE 13 (POP-UPS 3): at the page's end the bookmark's box stays in sight, a question standing in it too (the box
+// faded there until the owner's order of 2026-12-23). Raised by the pointer, then the page scrolled to its end: the question is seen.
 test('at 1440 by 900, scrolled to the page\'s end: the question in the box stays in sight', async ({ page }) => {
   test.setTimeout(240_000);
   await forgeAndKeep(page, DESK);

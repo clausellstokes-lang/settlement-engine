@@ -1,0 +1,6 @@
+/* topPicture.css: with a mouse or a trackpad, a page on the painting slides by lib/topPicture.js at its top; the browser's own
+   rubber band (macOS) would move it a second time, so it rests there, at the top and at the bottom. A touch screen keeps the
+   browser's own, its pull to refresh with it. The landing page is not on the painting and is as it was. */
+@media (hover: hover) and (pointer: fine) {
+  html:has(.parchment-bg.page-wash) { overscroll-behavior-y: none; }
+}
