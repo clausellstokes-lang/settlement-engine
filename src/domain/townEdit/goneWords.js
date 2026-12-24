@@ -104,8 +104,11 @@ export function crisisWordsLeave(settlement, before, type, { first, second }) {
   }
   // a house's description written for the crisis goes back to the one it stands in for
   const noun = tierNounFor(settlement.tier);
-  const twins = new Map([DESC_VARIANT_SIBLINGS, DESC_LATE_SIBLINGS].flatMap((table) => Object.values(table).flat()).filter((/** @type {any} */ row) => row?.twinOf && Array.isArray(row.crisis) && row.crisis.includes(type))
-    .map((/** @type {any} */ row) => [speakTierNoun(row.text, noun), speakTierNoun(row.twinOf, noun)]));
+  // (one that marks no twin, reached where the set's others are refused, goes back to the set's own first; the page answers it on the record)
+  const calmOf = (/** @type {any} */ row, /** @type {string} */ first) => (row?.twinOf ? (Array.isArray(row.crisis) && row.crisis.includes(type) ? row.twinOf : null)
+    : Array.isArray(row?.needs) && row.needs.includes(`crisis: ${type}`) && row.text !== first ? first : null);
+  const twins = new Map([DESC_VARIANT_SIBLINGS, DESC_LATE_SIBLINGS].flatMap((table) => Object.entries(table)).flatMap(([first, rows]) => rows.map((/** @type {any} */ row) => [row?.text, calmOf(row, first)]))
+    .filter(([, calm]) => calm).map(([said, calm]) => [speakTierNoun(String(said), noun), speakTierNoun(String(calm), noun)]));
   settlement.institutions = (Array.isArray(settlement.institutions) ? settlement.institutions : []).map((/** @type {Rec} */ inst) => {
     const desc = twins.get(asThePoolsSpell(inst?.desc));
     if (!desc) return inst;
