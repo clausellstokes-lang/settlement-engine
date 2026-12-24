@@ -370,7 +370,7 @@ export const GOAL_FAMILY_LINES = Object.freeze({
       short: cell([
         'Get {house} through the season without borrowing.',
         'Collect what is owed to {house} before the season is out.',
-        'Cut the spending at {house} by a tenth this season, and keep the work going.',
+        { line: 'Cut the spending at {house} by a tenth this season, and keep the work going.', excludes: ['crisis: siege'] },
         'Find {house} one more source of money.',
         'Pay every hand at {house} in full and on time this season.',
         'Keep the accounts of {house} balanced, and show them to anyone who asks.',
@@ -388,7 +388,7 @@ export const GOAL_FAMILY_LINES = Object.freeze({
     rebuilding: Object.freeze({
       short: cell([
         'Get the work at {house} back to full strength this season.',
-        'Find a new supply for the work at {house}, and have it coming in before the season is out.',
+        { line: 'Find a new supply for the work at {house}, and have it coming in before the season is out.', excludes: ['crisis: siege'] },
         'Keep every hand at {house} employed while the work is short.',
         'Find out why the work at {house} fell short, and fix the cause.',
         'Win back the people who stopped relying on {house} when the work fell short.',
@@ -449,7 +449,7 @@ export const GOAL_FAMILY_LINES = Object.freeze({
     impaired: Object.freeze({
       short: cell([
         { line: 'Find a new source of supply for the work at {house} before what is left runs out.', excludes: ['crisis: siege'] },
-        'Keep the work going at {house} through the season, whatever it takes.',
+        { line: 'Keep the work going at {house} through the season, whatever it takes.', excludes: ['crisis: siege'] },
         { line: 'Bring in from outside what the work at {house} can no longer get close to home.', excludes: ['crisis: siege'] },
         'Ration what is left at {house} so the work lasts until new supply arrives.',
         { line: 'Find whoever can still supply {house}, and pay them what they ask.', excludes: ['crisis: siege'] },
@@ -468,10 +468,11 @@ export const GOAL_FAMILY_LINES = Object.freeze({
     dependency: Object.freeze({
       short: cell([
         { line: 'Find a second supplier of {resource}, so one lost cart cannot stop the work at {house}.', excludes: ['crisis: siege'] },
-        { line: 'Lay in a season of {resource} at {house} while it can still be had.', excludes: ['crisis: siege'] },
-        { line: 'Buy {resource} at the market in bulk this season, while the price is still fair.', needs: ['market'], excludes: ['crisis: siege'] },
+        { line: 'Lay in a season of {resource} at {house} while it can still be had.', excludes: ['crisis: siege', 'crisis: famine', 'crisis: plague_onset'] },
+        { line: 'Buy {resource} at the market in bulk this season, while the price is still fair.', needs: ['market'], excludes: ['crisis: siege', 'crisis: famine', 'crisis: plague_onset'] },
         'Learn who controls the supply of {resource}, and get on good terms with them.',
-        'Keep {house} working through the season even if the supply of {resource} should fail.',
+        { line: 'Keep {house} working through the season even if the supply of {resource} should fail.', excludes: ['crisis: siege'] },
+        { line: 'Keep {house} working for as long as there is {resource} left.', needs: ['crisis: under_siege'] },
         'Find a way to make do with less {resource} at {house}.',
       ]),
       long: cell([

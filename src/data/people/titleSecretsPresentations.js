@@ -2310,9 +2310,9 @@ export const TITLE_LINE_DECLARATIONS = Object.freeze({
     // BAR6-PEOPLE (LAW 10 rule 10e-house, C200774): pay drawn for padded names needs someone paid to keep order
     // BAR6-PEOPLE (SV1, sovereign by XA1 from a804fa1b5): the reeve's lord's fields and meadow need a sovereign (a reeve's own house gives one)
     "Calls families out to the lord's fields on their own harvest days, unless they pay to be let off": Object.freeze({ needs: Object.freeze(['sovereign']) }),
-    "Grazes their own animals on the lord's meadow and writes the hay down as poor": Object.freeze({ needs: Object.freeze(['sovereign']) }),
+    "Grazes their own animals on the lord's meadow and writes the hay down as poor": Object.freeze({ needs: Object.freeze(['sovereign']), excludes: Object.freeze(['crisis: under_siege']) }),
     'Keeps the night roster short and draws pay for names that never walk it': Object.freeze({ needs: Object.freeze(['paid watch']) }),
-    'Buys fish from boats that fished where they are forbidden to, and never asks where the catch came from': Object.freeze({ needs: Object.freeze(['navigable']) }),
+    'Buys fish from boats that fished where they are forbidden to, and never asks where the catch came from': Object.freeze({ needs: Object.freeze(['navigable']), excludes: Object.freeze(['crisis: under_siege']) }),
     "Has been buying stolen ship's stores at night and selling them in the shop the next morning": Object.freeze({ needs: Object.freeze(['coast']) }),
     // STAPLE BUILD 1 U3 (the chair's ruling of 00:34 UTC, 2026-12-13): the miller who counts the logs is this village's miller, so the pair needs the mill
     "Has been taking timber from the river's driftwood that belongs to the mill upstream": Object.freeze({ needs: Object.freeze(['river', 'institution: mill']) }),
@@ -2327,6 +2327,26 @@ export const TITLE_LINE_DECLARATIONS = Object.freeze({
     // TAIL-POWERS batch 1 (P2): a trade out of town is not dealt under a siege; the game "sold in the market" needs one
     'Has been selling grain from the stores to merchants in another market and writing it down as spoiled': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
     'Has kept back from the tally what ore the workings still give, and sold it to a smelter elsewhere': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
+    // under a siege nobody carts, rides, sails or walks in, and nothing is caught or fetched outside the walls: a line that rests on
+    // it now is not dealt; every title keeps at least one admitted line (or a twin, below)
+    "Sells yesterday's fish as this morning's, washed and packed in fresh ice, and has made people sick more than once": Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
+    'Waves through certain carts without inspection in return for a share of what they carry': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
+    'Charges travellers more than the posted toll and keeps the difference': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
+    'Overcharges travellers who do not know the fare, and keeps the difference': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
+    'Assigns the best berths to ships that pay a little extra, and keeps the extra': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
+    'Takes coin to let certain ships dock without inspection': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
+    'Tells a band on the road which caravans carry gold and when they leave': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
+    'Charges caravans for water and fodder they never receive': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
+    'Lets favoured caravan masters see the posted contracts before anyone else, for a share of their profit': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
+    'Sells word of which caravans carry the richest loads to someone who waits on the road': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
+    'Charges for fast riders and sends the letters with the slow carts, keeping the difference': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
+    'Buys pelts from hunters who take them from forbidden land, and never asks where they were caught': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
+    'Lets certain travellers cross the border paths without being stopped, for a fee': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
+    "Feeds the travellers' horses poor hay and charges them for oats": Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
+    'Sends caravans out on the days that suit the merchant who pays most, and holds the others back': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
+    "Sells the post's road news to one buyer a day before it is posted for everyone": Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
+    'Charges merchants for full loads and carries a second, private load in the same hold': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
+    "Lets the hospital's beds to travellers who are not sick, for coin, on the quiet nights": Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
     'Has been hunting on land that belongs to someone else and selling the game in the market': Object.freeze({ needs: Object.freeze(['market']) }),
     // BAR3-PEOPLE (P1, C21976): no coach leaves and no traveller's coach comes in under a siege; the inn's third secret stands
     'Tells a band on the road which coaches carry money and when they leave': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
@@ -2366,6 +2386,30 @@ export const TITLE_LINE_DECLARATIONS = Object.freeze({
     'Watches every caravan that comes in and remembers where it came from.': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
     'Friendly and well-informed, with news of every road and every caravan.': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
     'Watches every traveller and remembers where they came from.': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
+    // the same law as the secrets above: a visitor's cart, ship, fare, berth or fresh catch is not spoken of while a siege stands
+    'Neat, unhurried and suspicious of every crate set down in front of the customs house.': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
+    'Practical and short. Names the fare before you step aboard.': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
+    'Watches who comes down to the landing and how they carry their baggage.': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
+    'Weathered, loud and quick with figures. Has a berth and a fee for every ship.': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
+    'Watches every ship that comes in and every crate that comes off.': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
+    'Weathered and stern, with a spyglass at the belt and an eye on every sail.': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
+    'Busy and practical. Names fees, berths and tides in the same breath.': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
+    'Weathered and loud, with a river voice and an eye on the current.': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
+    'Watches the cargo and the people near it.': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
+    'Practical and short. Sells game and hires out guides.': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
+    'Eager to hear about any road you have travelled, and quick to write down what you say.': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
+    'Smooth and flattering. Drapes a fur over your shoulders before you can say no.': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
+    'Watchful of strangers near the flocks. The dog does not take its eyes off you.': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
+    'Busy with the sheep and short with people.': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
+    'Cheerful and glad of company, with a fire, a pot and a bed for the night.': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
+    'Brisk, with a board of departures behind them and chalk on the fingers.': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
+    'Glad of anyone just off the road, and full of questions about it.': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
+    'Smells of hay and leather, easy with animals and easy with people.': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
+    'Friendly and gossipy, with news of every road the carriers have walked.': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
+    'Watches loads more than people. Asks what is in a pack before hiring it out.': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
+    'Short with anyone who has not come to rent space. Their eyes are already on the next cart.': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
+    'Friendly and easy, as if nothing could be wrong.': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
+    'Cheerful in the cold, with a word and a joke for everyone who passes.': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
     // LEFT-LINES (L33, one line of it; 2026-11-17; B7-DESKS left it by name: brewer villages of the 720, r2r-village-16 and
     // r2s-wartime-village-1 among them, print "hears everything the taverns say" with no tavern): the brewer's welcoming line
     // hears the taverns, and its transactional line sells to them, so each needs a tavern-kind house to stand (`institution:
@@ -2397,8 +2441,29 @@ export const TITLE_LINE_TWINS = Object.freeze({
   }),
   presentation: Object.freeze({
     'Cheerful in the cold and the stink of the market. Knows every regular by name and by order.': Object.freeze({
-      needs: Object.freeze(['trade at work: fish taken here']),
+      needs: Object.freeze(['trade at work: fish taken here']), excludes: Object.freeze(['crisis: under_siege']),
       behaviour: 'Talks about the price of fish, where any can be had and who has been in today; a good ear for news.',
+    }),
+    // while a siege stands a title whose three lines all rest on a visitor keeps its look and says what is true at a shut gate
+    'Polite in a practised way. Every question has a fee attached to the answer.': Object.freeze({
+      excludes: Object.freeze(['crisis: under_siege']),
+      behaviour: 'Takes no duty while the gate is shut, but small favours still have small prices.',
+    }),
+    'Leaning on the gate with a cash box at their feet. Names the toll before you have stopped.': Object.freeze({
+      excludes: Object.freeze(['crisis: under_siege']),
+      behaviour: 'Takes no toll while the siege lasts, and remembers who used to pay and who argued.',
+    }),
+    'Weathered and slow-spoken, with arms like cables and a calm way of handling the boat.': Object.freeze({
+      excludes: Object.freeze(['crisis: under_siege']),
+      behaviour: 'Talks about the river and the people who used to cross it; the boat stays tied up for now.',
+    }),
+    'Cheerful and noisy, with news of every ship that has come and gone.': Object.freeze({
+      excludes: Object.freeze(['crisis: under_siege']),
+      behaviour: 'Talks about the ships that used to come and what they carried.',
+    }),
+    'Polite and careful; checks every name against a list before answering.': Object.freeze({
+      excludes: Object.freeze(['crisis: under_siege']),
+      behaviour: 'Asks who means to travel, and writes the names down for the first party out when the roads open.',
     }),
   }),
 });
