@@ -41,7 +41,7 @@ import { computeDemandImports } from '../demandProfile.js';
 import { sayHowLittleGrain } from '../economy/primaryTradeLists.js';
 import { subsumeTradeGoods, reconcileTradeLists } from '../../domain/region/goodsCatalog.js';
 import { generateSpatialLayout } from '../spatialGenerator.js';
-import { generateAvailableServices } from '../servicesGenerator.js'; import { breadLineOf, storedStapleOf } from '../stapleOf.js'; // STAPLE BUILD 13: on this line, so no cited line moves
+import { generateAvailableServices } from '../servicesGenerator.js'; import { keyedRoll, serviceRollSeed } from '../services/serviceRolls.js'; import { breadLineOf, storedStapleOf } from '../stapleOf.js'; // STAPLE BUILD 13: on this line, so no cited line moves
 import { getTerrainType } from '../terrainHelpers.js';
 import { customDeps } from '../../lib/dependencyEngine.js';
 import { passesTierGate } from '../../domain/customContentSchema.js';
@@ -148,14 +148,14 @@ registerStep('economyReconcilePass', {
   reads: ['economicState', 'generationContext', 'goodsToggles'], // ctx keys this step consumes that another step produces (A+ generators.3 data-flow contract)
   provides: ['economicState', 'spatialLayout', 'availableServices'],
   phase: 'economy',
-}, (ctx, rng) => reconcileEconomy(ctx, rng));
+}, (ctx) => reconcileEconomy(ctx));
 
 /**
  * The step's own reckoning over the roster it is handed. `powerEconomyReconcilePass` asks it once more, on the same stream,
  * where the house that fits the government took another's place (the grid's law, TWO 8).
- * @param {any} ctx @param {any} rng @returns {{ economicState: any, spatialLayout: any, availableServices: any }}
+ * @param {any} ctx @returns {{ economicState: any, spatialLayout: any, availableServices: any }}
  */
-export function reconcileEconomy(ctx, rng) {
+export function reconcileEconomy(ctx) {
   const {
     tier, institutions, tradeRoute, effectiveConfig,
     servicesToggles, powerStructure, generationContext,
@@ -226,8 +226,8 @@ export function reconcileEconomy(ctx, rng) {
   // service is GROUPED by its service TYPE (category → availableServices key) and
   // PRESENTED BY its provider institution (providedBy refId → name), matching how
   // generated services are attributed. Marked custom so the dossier tints it
-  // gold. Definition-identity order keeps cosmetic renames on the same RNG
-  // draw; codepoint comparison keeps that order stable across devices/locales.
+  // gold. Each is rolled on its definition's identity, so a cosmetic rename keeps
+  // its roll; codepoint comparison keeps the order stable across devices/locales.
   const customServices = (customDeps.registry().listCustom?.('services') || [])
     .slice()
     .sort(byCustomIdentityCodepoint);
@@ -245,7 +245,7 @@ export function reconcileEconomy(ctx, rng) {
     // A declared provider is an activation gate, not merely attribution copy.
     // Resolve it against the same final institution roster that supplies every
     // built-in service. Missing, archived, or non-materialized providers keep
-    // the service dormant and consume no preview/generation RNG.
+    // the service dormant.
     if (
       providerRef
       && (
@@ -272,15 +272,15 @@ export function reconcileEconomy(ctx, rng) {
       ? { name: institution, custom: true, source: 'custom' }
       : null;
     // World and content law is evaluated before the probability gate. A service
-    // forbidden by the resolved world never consumes RNG or shifts later custom
-    // services merely because it was present in the reviewed registry.
+    // forbidden by the resolved world is never rolled, and shifts no other
+    // service merely because it was present in the reviewed registry.
     if (!generationContext.worldLaw.allowsService(
       serviceCandidate,
       providerCandidate,
       typeKey,
     )) continue;
     const essential = item.essential === true || item.criticality === 'critical';
-    if (!essential && !rng.chance(0.3)) continue;
+    if (!essential && keyedRoll(serviceRollSeed(ctx._seed), 'custom', providerRef, item.localUid || entry.refId || name) >= 0.3) continue;
     const bucket = (availableServices[typeKey] = availableServices[typeKey] || []);
     const identityKey = customServiceIdentityKey(
       item,

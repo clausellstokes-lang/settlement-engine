@@ -45,9 +45,8 @@ const HOLDING_CELLS_UNTIL_FINE = 'Short-term detention until a fine is paid.';
  */
 
 // generateAvailableServices — roll each institution's services into categorized
-// buckets, then layer in crime/stress-driven informal services. The seeded
-// _rng() call sequence is load-bearing (see inline notes): any branch that
-// consumes _rng() must preserve its order for output to stay reproducible.
+// buckets, then layer in crime/stress-driven informal services. Each roll stands
+// on its own key (./services/serviceRolls.js): nothing here draws from the stream.
 export const generateAvailableServices = (
   tier,
   institutions,

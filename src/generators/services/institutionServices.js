@@ -1,4 +1,4 @@
-import { random as _rng } from '../../kernel/rngContext.js';
+import { keyedRoll, serviceRollSeed } from './serviceRolls.js';
 import { INSTITUTION_SERVICES } from '../../data/tradeGoodsData.js';
 import { LOCALE_SERVICE_OVERRIDES } from '../../data/servicesData.js';
 // Custom-content dependency surface — institution.produces declarations.
@@ -36,6 +36,9 @@ function _customProducedServices(institution, tier, opts = {}) {
   const produced = _customDeps.contentProducedBy(institution, tier);
   if (!produced.length) return [];
   const tierChance = SERVICE_TIER_CHANCE[tier] || 0.5;
+  const seed = serviceRollSeed(opts._servicesSeed);
+  // Rolled on what the author's definitions ARE, never on what they are called: a new name moves no roll.
+  const houseKey = String(institution?.localUid || institution?.customDefinitionId || institutionName);
   const out = [];
   for (const producedEntry of produced) {
     const producedName = producedEntry.name;
@@ -66,7 +69,7 @@ function _customProducedServices(institution, tier, opts = {}) {
     const enabled = allow !== undefined ? allow : true;
     if (!enabled) continue;
     // Custom-declared production fires more reliably than a random match.
-    if (_rng() < Math.max(0.6, tierChance)) {
+    if (keyedRoll(seed, 'custom', houseKey, target.localUid || producedEntry.refId || producedName) < Math.max(0.6, tierChance)) {
       out.push({
         name: producedName,
         desc: `${institutionName} produces ${producedName}`,
@@ -190,6 +193,7 @@ export const getServicesForInstitution = (
   }
   const serviceDefs = INSTITUTION_SERVICES[resolvedKey],
     tierChance = SERVICE_TIER_CHANCE[tier] || 0.5,
+    seed = serviceRollSeed(overrides._servicesSeed),
     results = [],
     sortedServices = Object.entries(serviceDefs).sort((a, b) => b[1].p - a[1].p);
   if (
@@ -199,7 +203,7 @@ export const getServicesForInstitution = (
       const rollThreshold = def.p * tierChance;
       // A-11 (soak 1000 row 7): a row that speaks of a catch names its pool's inland
       // alternative; where the world law's water fact is 'none' that row is offered in its
-      // place, under the same toggle and the same roll (no draw moves).
+      // place, under the same toggle and the same roll (keyed by the entry's own name, below).
       const inland = overrides._waterAccess === 'none'
         && typeof def.inlandAlternative === 'string'
         && serviceDefs[def.inlandAlternative]
@@ -208,8 +212,8 @@ export const getServicesForInstitution = (
       const [rowName, rowDef] = inland
         ? [inland, { ...serviceDefs[inland], p: def.p }]
         : [svcName, def];
-      // A forced row lies BESIDE the rolls and never in place of one: its own roll is made as with nothing forced, so no other service moves.
-      const rolledIn = (!force || def.on) && (def.p >= 1 || _rng() < rollThreshold);
+      // A forced row lies BESIDE its roll and never in place of it. The roll is keyed by the menu's key and the entry's own name.
+      const rolledIn = (!force || def.on) && (def.p >= 1 || keyedRoll(seed, 'service', resolvedKey, svcName) < rollThreshold);
       (force || rolledIn) &&
         (!def.requiredTradeRoute || (overrides._tradeRoute || '').includes(def.requiredTradeRoute)) &&
         !results.some((row) => row.name === rowName) &&
