@@ -214,7 +214,7 @@ describe('(f) "Exit preview": the form as it was left, and the focus', () => {
     await act(async () => { fireEvent.click(screen.getAllByRole('button', { name: EXIT_PREVIEW })[0]); });
     await waitFor(() => expect(document.querySelector('[data-sharing-form]')).not.toBeNull());
     expect(screen.getByRole('button', { name: SHARING.private }).getAttribute('aria-pressed')).toBe('true');
-    expect(screen.getByLabelText(SHARING.title).value).toBe(typed.title);
+    expect(screen.getByLabelText(SHARING.galleryTitle).value).toBe(typed.title);
     expect(screen.getByLabelText(SHARING.summary).value).toBe(typed.summary);
     expect(document.activeElement).toBe(pressOf(SHARING.preview));
     expect(sent.filter((c) => c.write || c.rpc), 'nothing written by the preview or its exit').toEqual([]);

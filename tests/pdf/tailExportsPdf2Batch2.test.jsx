@@ -144,7 +144,7 @@ const CALM_ROW = /** @type {Record<string, string>} */ ({
   economics: 'District-level duties on specialized goods', // an income share's description
 });
 /** The silent slot's sibling on its own surface: the crisis the cover names in its place (r2r-village-21). */
-const SILENT_SLOT_ANCHOR = /^Under Siege$/m;
+const SILENT_SLOT_ANCHOR = /^Under siege$/m;
 
 describe('TAIL-EXPORTS-PDF-2 batch 2: the crisis leaf on the PDF\'s rows, the cover\'s export, a criminal house by its label', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); }, 120000);

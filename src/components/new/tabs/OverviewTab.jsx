@@ -22,7 +22,7 @@ import { tierNounFor, weaveBlock } from '../../../domain/display/stateProse/weav
 import { normalizeStressor } from '../../../domain/worldPulse/stressorsCore.js';
 import { swatch, EMPTY_VALUE } from '../../theme.js';
 import { Ti } from '../Primitives';
-import { statusCase } from '../labelLadder.js';
+import { statusCase, tokenCase } from '../labelLadder.js';
 import { formatCount } from '../../../domain/formatNumber.js';
 import {PROSPERITY_COLORS} from '../tabConstants';
 // Wave-2 M2: safety severity delegated to the total chokepoint. deriveFoodBalance
@@ -244,8 +244,9 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
   const particulars = [
     <span className="lk-overview-caps">{TIER_LABELS[r.tier] || r.tier}</span>,
     <span data-testid="overview-identity-fact">population {formatCount(r.population)}</span>,
-    r.config?.tradeRouteAccess ? <span data-testid="overview-identity-fact" className="lk-overview-caps">{r.config.tradeRouteAccess.replace(/_/g,' ')}</span> : null,
-    hist.age ? <span data-testid="overview-identity-fact">{hist.age} {Number(hist.age) === 1 ? 'year' : 'years'} old</span> : null,
+    r.config?.tradeRouteAccess ? <span data-testid="overview-identity-fact" >{tokenCase(r.config.tradeRouteAccess.replace(/_/g,' '))}</span> : null,
+    hist.age ? <span data-testid="overview-identity-fact">{hist.age} {Number(hist.age) === 1 ? 'year' : 'years'} old</span>
+      : hist.age === 0 ? <span data-testid="overview-identity-fact">Newly founded</span> : null,
     terrainInHead && ra.terrain ? <span>{terrainPrinted(ra.terrain)}</span> : null,
   ].filter(Boolean).map((p, i) => <React.Fragment key={i}>{p}</React.Fragment>);
   const headLines = (
@@ -334,8 +335,8 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
         <section className="lk-block lk-overview-crisis">
           <DeviceRule variant="rubric" />
           <p className="lk-overview-crisis-line" data-testid="overview-crisis-pointer">
-            <ClerksWord>Active crisis</ClerksWord>
-            <span className="lk-overview-crisis-name"><OverviewMentions text={stresses.map(v=>crisisNamePrinted(v.label||v.type)).filter(Boolean).join(' and ')} structural /></span>
+            <ClerksWord>{stresses.length > 1 ? 'Active crises' : 'Active crisis'}</ClerksWord>
+            <span className="lk-overview-crisis-name"><OverviewMentions text={crisesInOneSentence(stresses.map(v=>v.label||v.type).filter(Boolean))} structural /></span>
             {crisisDoor&&<Verb onAction={()=>onNavigateTab('crisis')}>{CRISIS_POINTER}</Verb>}
           </p>
           {!crisisDoor&&stresses.map((v,i)=>{ const hook=crisisHookFor(r,v); return (
@@ -455,7 +456,7 @@ import { tensionDescriptionShown } from '../../../domain/display/tensionDescript
 import { TIER_LABELS } from '../design'; // N-134 point 2 (f): the size's one word ("Thorpe"), as the Summary prints it; at the end of the file, so no cited line moves
 import PartMarks, { FieldWords, TakenOut, useFieldStands } from '../../editKit/PartMarks.jsx'; import { useOwnEdit } from '../../editKit/ownEdit.js'; import { saysAgain } from '../../../domain/editKit/ownWords.js'; import { useEditKit } from '../../editKit/EditKitContext.jsx'; import { cardPartAddress } from '../../../domain/editKit/partFields.js'; import { OVERVIEW_ARRIVAL as ARRIVAL, OVERVIEW_ORIGIN as ORIGIN, OVERVIEW_PRESSURE as PRESSURE, HISTORY_CHARACTER as CHARACTER, CHARACTER_MARKS } from '../../../domain/editKit/kinds/overview.js'; import { headIn } from '../../../design/organic/deviceChoices.js'; import { tensionOf } from './historyView.js'; // EDIT TABS 1, unit (4): the kit on the Overview; at the end of the file, so no cited line moves
 import { NameOnlyCard, isNameOnlyCard } from '../../dossier/NameOnlyCard.jsx'; // EDIT PAGE 3, G-P2: a card served by its name alone; at the end of the file, so no cited line moves
-import { coherenceNotePrinted } from '../../../domain/display/coherenceNotePrinted.js'; import { crisisNamePrinted } from '../../../domain/display/crisisNamePrinted.js'; import { withStop, foodWordPrinted } from '../../../domain/display/townText.js'; import { printedGroupingOf } from '../../../data/categoryVocabulary.js'; // SPELLING 2, unit (ii): the one print step of "Defense"; at the end, so no line-keyed row moves
+import { crisesInOneSentence } from '../../../domain/summary/tonightSheet.js'; import { coherenceNotePrinted } from '../../../domain/display/coherenceNotePrinted.js'; import { crisisNamePrinted } from '../../../domain/display/crisisNamePrinted.js'; import { withStop, foodWordPrinted } from '../../../domain/display/townText.js'; import { printedGroupingOf } from '../../../data/categoryVocabulary.js'; // SPELLING 2, unit (ii): the one print step of "Defense"; at the end, so no line-keyed row moves
 import { townPrinted } from '../../../domain/display/townPrinted.js'; // the mark turns as it is printed; at the end of the file, so no cited line moves
 import { orderByName } from '../../../design/organic/lookOrder.js'; import { conflictsWorstFirst } from './relationshipsView.js'; // LISTS 2, Part 4; at the end of the file, so no cited line moves
 import { thorpePrinted } from '../../../domain/display/thorpePrinted.js'; // row 1463: the smallest size's word as printed

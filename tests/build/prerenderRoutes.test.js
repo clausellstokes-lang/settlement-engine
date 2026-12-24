@@ -99,6 +99,9 @@ const SAMPLE_ENTRIES = ['tier-thorp', 'arch-beset-by-creatures', 'deity', 'op']
   .flatMap((p) => COMPENDIUM_INDEX.filter((e) => e.id === p || e.id.startsWith(p + '-')).slice(0, 2))
   .filter((e, i, a) => a.indexOf(e) === i);
 
+/** A card's title stands above the site's own name, so it does not say it again. */
+const cardWords = (/** @type {string} */ title) => title.replace(/ · SettlementForge$/, '');
+
 // ── A. PURE render pins (always) ──────────────────────────────────────────────
 describe('prerender — pure render (build head == runtime head, the single source)', () => {
   it('every indexable NON-home static route bakes its own head + canonical + valid site JSON-LD', () => {
@@ -107,7 +110,7 @@ describe('prerender — pure render (build head == runtime head, the single sour
       const html = renderStatic(SHELL, view, path);
       const h = headForView(view);
       expect(titleTag(html), `${path} <title>`).toBe(h.title);
-      expect(ogTitle(html), `${path} og:title`).toBe(h.title);
+      expect(ogTitle(html), `${path} og:title`).toBe(cardWords(h.title));
       expect(ogDesc(html), `${path} og:description`).toBe(h.description);
       expect(ogUrl(html), `${path} og:url`).toBe(h.canonical);
       expect(ogImage(html), `${path} og:image absolute`).toMatch(/^https:\/\/settlementforge\.com\//);
@@ -140,7 +143,7 @@ describe('prerender — pure render (build head == runtime head, the single sour
       const html = renderSection(SHELL, slug);
       const h = compendiumSectionHead(slug);
       expect(titleTag(html), `${slug} <title>`).toBe(h.title);
-      expect(ogTitle(html), `${slug} og:title`).toBe(h.title);
+      expect(ogTitle(html), `${slug} og:title`).toBe(cardWords(h.title));
       expect(ogDesc(html), `${slug} og:description`).toBe(h.description);
       expect(canonical(html), `${slug} canonical`).toBe(`https://settlementforge.com/compendium/${slug}`);
       expect(bootIntact(html), `${slug} SPA boot shell`).toBe(true);
@@ -157,7 +160,7 @@ describe('prerender — pure render (build head == runtime head, the single sour
       const html = renderEntry(SHELL, entry);
       const h = compendiumEntryHead(entry);
       expect(titleTag(html), `${entry.id} <title>`).toBe(h.title);
-      expect(ogTitle(html), `${entry.id} og:title`).toBe(h.title);
+      expect(ogTitle(html), `${entry.id} og:title`).toBe(cardWords(h.title));
       expect(ogDesc(html), `${entry.id} og:description`).toBe(h.description);
       expect(ogUrl(html), `${entry.id} og:url`).toBe(h.canonical);
       expect(canonical(html), `${entry.id} canonical`).toBe(h.canonical);
@@ -190,7 +193,7 @@ describe('prerender — pure render (build head == runtime head, the single sour
       const expectedTitle = `${hub.title} · SettlementForge`;
       const expectedCanonical = `https://settlementforge.com${hub.path}`;
       expect(titleTag(html), `${hub.id} <title>`).toBe(expectedTitle);
-      expect(ogTitle(html), `${hub.id} og:title`).toBe(expectedTitle);
+      expect(ogTitle(html), `${hub.id} og:title`).toBe(cardWords(expectedTitle));
       expect(ogDesc(html), `${hub.id} og:description`).toBe(hub.blurb);
       expect(ogUrl(html), `${hub.id} og:url`).toBe(expectedCanonical);
       expect(canonical(html), `${hub.id} canonical`).toBe(expectedCanonical);

@@ -28,14 +28,12 @@ import Button from '../primitives/Button.jsx';
 import {
   INK, MUTED, BODY, BORDER2, CARD_HDR, RED, GOLD_TXT, sans, SP, FS } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
+import { chromeFontSize, proseFontSize } from '../../design/proseScale.js'; import { accountDate } from '../../lib/accountDates.js';
 
 /** Format an ISO timestamp for the "last updated" line, resilient to junk. */
 function formatUpdatedAt(iso) {
   if (!iso) return 'never';
-  const d = new Date(iso);
-  // §69.4: explicit locale — the bare form read the host's.
-  return Number.isNaN(d.getTime()) ? String(iso) : d.toLocaleString('en-US');
+  return accountDate(iso) || String(iso);
 }
 
 /**
@@ -105,7 +103,7 @@ export default function AiPricingResyncPanel() {
       if (data?.error) throw new Error(data.error);
       setCron(data || null);
     } catch (e) {
-      setCronError(e?.message || 'Could not load the nightly schedule status.');
+      setCronError(e?.message || 'The nightly run did not load. Reload the page.');
     }
   }, []);
 
@@ -125,7 +123,7 @@ export default function AiPricingResyncPanel() {
       if (data?.error) throw new Error(data.error);
       await fetchCronStatus();
     } catch (e) {
-      setCronError(e?.message || 'Could not update the nightly schedule.');
+      setCronError(e?.message || 'The nightly run was not changed. Try again.');
     } finally {
       setCronBusy(false);
     }
@@ -141,7 +139,7 @@ export default function AiPricingResyncPanel() {
       if (data?.error) throw new Error(data.error);
       setReport(data || null);
     } catch (e) {
-      setError(e?.message || 'Resync failed.');
+      setError(e?.message || 'The run did not finish. Reload the page before you try again.');
     } finally {
       setBusy(false);
     }
@@ -150,10 +148,10 @@ export default function AiPricingResyncPanel() {
   return (
     // Flat by design: the parent <Section> already frames this as a card with a
     // heading + body padding, so a self-framed card here would double the box.
-    <section aria-label="AI pricing resync">
+    <section aria-label="AI prices">
       {/* Nightly auto-resync (migration 115): status + kill-switch toggle. The
           real schedule is a pg_cron job; this block reflects + toggles it. */}
-      <div aria-label="Nightly auto-resync" style={{
+      <div aria-label="Every night" style={{
         padding: SP.md, marginBottom: SP.md,
         background: CARD_HDR, border: `1px solid ${BORDER2}`,
       }}>
@@ -162,7 +160,7 @@ export default function AiPricingResyncPanel() {
             fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, color: MUTED, fontFamily: sans,
             textTransform: 'uppercase', letterSpacing: '0.06em',
           }}>
-            Nightly auto-resync
+            Every night
           </span>
           {cron && (
             <span style={{
@@ -172,12 +170,12 @@ export default function AiPricingResyncPanel() {
               color: cron.enabled ? INK : MUTED,
               border: `1px solid ${cron.enabled ? 'transparent' : BORDER2}`,
             }}>
-              {cron.enabled ? 'Enabled' : 'Disabled'}
+              {cron.enabled ? 'On' : 'Off'}
             </span>
           )}
           {cron && (
             <Button variant="ghost" size="sm" onClick={toggleCron} disabled={cronBusy} busy={cronBusy}>
-              {cron.enabled ? 'Disable' : 'Enable'}
+              {cron.enabled ? 'Turn off' : 'Turn on'}
             </Button>
           )}
         </div>
@@ -188,26 +186,26 @@ export default function AiPricingResyncPanel() {
 
         {cron && (
           <div style={{ marginTop: SP.sm, fontSize: FS.sm, color: BODY, fontFamily: sans, lineHeight: 1.7 }}>
-            {cron.configured ? (
+            {cron.configured ? cron.enabled && (
               <div>
-                Runs at midnight {cron.timezone} · DST-safe. Credit costs{' '}
-                {cron.applyCreditCosts ? 'are recalibrated' : 'are left unchanged (price book only)'}.
+                Runs at midnight, {cron.timezone}.{' '}
+                {cron.applyCreditCosts ? 'It also changes what the tasks cost in credits.' : 'It leaves the costs in credits as they are.'}
               </div>
             ) : (
               <div style={{ color: MUTED }}>
-                Not configured. An operator must set the function url and secret once via service-role SQL (see migration 115's header) before the nightly job can dispatch.
+                Not set up yet, so nothing runs at night. Its address and its secret are set once in the database (migration 115).
               </div>
             )}
             <div style={{ color: MUTED }}>
-              Last dispatched: <strong style={{ color: INK }}>{cron.lastDispatchedOn || 'never'}</strong>
+              Last started: <strong style={{ color: INK }}>{cron.lastDispatchedOn || 'never'}</strong>
             </div>
             {cron.lastRun ? (
               <div style={{ color: cron.lastRun.ok ? BODY : RED }}>
-                Last run: {cron.lastRun.ok ? 'ok' : 'failed'} · {formatUpdatedAt(cron.lastRun.at)}
+                Last run: {cron.lastRun.ok ? 'went well' : 'failed'}, {formatUpdatedAt(cron.lastRun.at)}
                 {cron.lastRun.ok && cron.lastRun.summary ? (
-                  <> · {cron.lastRun.summary.priceChanges ?? 0} price · {cron.lastRun.summary.creditChanges ?? 0} credit · {cron.lastRun.summary.staleModels ?? 0} stale</>
+                  <>. {cron.lastRun.summary.priceChanges ?? 0} prices{cron.applyCreditCosts ? ` and ${cron.lastRun.summary.creditChanges ?? 0} costs in credits` : ''} changed, {cron.lastRun.summary.staleModels ?? 0} prices not updated</>
                 ) : null}
-                {!cron.lastRun.ok && cron.lastRun.error ? <> · {cron.lastRun.error}</> : null}
+                {!cron.lastRun.ok && cron.lastRun.error ? <>: {cron.lastRun.error}</> : null}
               </div>
             ) : (
               <div style={{ color: MUTED }}>Last run: never</div>
@@ -223,22 +221,23 @@ export default function AiPricingResyncPanel() {
 
       {/* Last-updated + controls */}
       <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: SP.md, marginBottom: SP.md }}>
+        {aiPricing?.updatedAt && (
         <span style={{ fontSize: FS.sm, color: BODY, fontFamily: sans }}>
-          Schedule last updated:{' '}
-          <strong style={{ color: INK }}>{formatUpdatedAt(aiPricing?.updatedAt)}</strong>
-        </span>
+          Costs in credits last set:{' '}
+          <strong style={{ color: INK }}>{formatUpdatedAt(aiPricing.updatedAt)}</strong>
+        </span>)}
         <label htmlFor="ai-pricing-dry-run" style={{ display: 'inline-flex', alignItems: 'center', gap: SP.xs, fontSize: FS.sm, color: BODY, fontFamily: sans, cursor: 'pointer' }}>
           <input
             id="ai-pricing-dry-run"
             type="checkbox"
             checked={dryRun}
             onChange={(e) => setDryRun(e.target.checked)}
-            aria-label="Dry run (preview without writing)"
+            aria-label="Only show what would change"
           />
-          Dry run (preview only)
+          Only show what would change
         </label>
         <Button variant="gold" size="sm" onClick={runResync} disabled={busy} busy={busy}>
-          {busy ? 'Resyncing…' : 'Resync AI pricing'}
+          {busy ? 'Reading the prices…' : dryRun ? 'Read the prices' : 'Update the prices'}
         </Button>
       </div>
 
@@ -247,7 +246,7 @@ export default function AiPricingResyncPanel() {
       )}
 
       {report && (
-        <div aria-label="Resync report">
+        <div aria-label="What the reading found">
           {/* Run banner: dry-run vs applied, plus the usage window covered. */}
           <div style={{
             display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: SP.md,
@@ -259,14 +258,11 @@ export default function AiPricingResyncPanel() {
               textTransform: 'uppercase', letterSpacing: '0.06em',
               color: report.dryRun ? GOLD_TXT : INK,
             }}>
-              {report.dryRun ? 'Dry run (nothing written)' : 'Applied'}
-            </span>
-            <span style={{ fontSize: FS.sm, color: BODY, fontFamily: sans }}>
-              Updated: <strong style={{ color: INK }}>{formatUpdatedAt(report.updatedAt)}</strong>
+              {report.dryRun ? 'Preview: nothing was changed' : 'Saved'}
             </span>
             {report.usage && (
               <span style={{ fontSize: FS.sm, color: BODY, fontFamily: sans }}>
-                Window {report.usage.windowDays}d · {report.usage.totalRuns} runs · {report.usage.profilesCovered} profiles
+                From the last {report.usage.windowDays} days: {report.usage.totalRuns} runs, {report.usage.profilesCovered} models
               </span>
             )}
           </div>
@@ -276,9 +272,9 @@ export default function AiPricingResyncPanel() {
             <ReportBlock title="Credit changes" count={report.creditChanges.length}>
               <div style={tableWrap} role="table" aria-label="Credit changes">
                 <div style={headRow(mobile)} role="row">
-                  <span role="columnheader" style={{ flex: 2 }}>Profile</span>
-                  <span role="columnheader" style={{ flex: 1 }}>Feature</span>
-                  <span role="columnheader" style={{ flex: 1, textAlign: 'right' }}>Old → New</span>
+                  <span role="columnheader" style={{ flex: 2 }}>Model</span>
+                  <span role="columnheader" style={{ flex: 1 }}>Task</span>
+                  <span role="columnheader" style={{ flex: 1, textAlign: 'right' }}>Old to new</span>
                   <span role="columnheader" style={{ flex: 1, textAlign: 'right' }}>Recommended</span>
                   <span role="columnheader" style={{ flex: 1, textAlign: 'right' }}>Runs</span>
                 </div>
@@ -287,7 +283,7 @@ export default function AiPricingResyncPanel() {
                     <span role="cell" style={{ flex: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{c.profile}</span>
                     <span role="cell" style={{ flex: 1, color: MUTED }}>{c.feature}</span>
                     <span role="cell" style={{ flex: 1, textAlign: 'right', fontWeight: 600 }}>
-                      {c.old} <span style={{ color: MUTED }}>→</span> <span style={{ color: c.new > c.old ? RED : BODY }}>{c.new}</span>
+                      {c.old} to <span style={{ color: c.new > c.old ? RED : BODY }}>{c.new}</span>
                     </span>
                     <span role="cell" style={{ flex: 1, textAlign: 'right', color: MUTED }}>{c.recommended ?? '–'}</span>
                     <span role="cell" style={{ flex: 1, textAlign: 'right', color: MUTED }}>{c.runs ?? '–'}</span>
@@ -302,16 +298,16 @@ export default function AiPricingResyncPanel() {
             <ReportBlock title="Price changes" count={report.priceChanges.length}>
               <div style={tableWrap} role="table" aria-label="Price changes">
                 <div style={headRow(mobile)} role="row">
-                  <span role="columnheader" style={{ flex: 2 }}>Profile</span>
+                  <span role="columnheader" style={{ flex: 2 }}>Model</span>
                   <span role="columnheader" style={{ flex: 1 }}>Field</span>
-                  <span role="columnheader" style={{ flex: 1, textAlign: 'right' }}>Old → New</span>
+                  <span role="columnheader" style={{ flex: 1, textAlign: 'right' }}>Old to new</span>
                 </div>
                 {report.priceChanges.map((c, i) => (
                   <div key={`${c.profile}-${c.field}-${i}`} style={bodyRow} role="row">
                     <span role="cell" style={{ flex: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{c.profile}</span>
                     <span role="cell" style={{ flex: 1, color: MUTED }}>{c.field}</span>
                     <span role="cell" style={{ flex: 1, textAlign: 'right' }}>
-                      {String(c.old)} <span style={{ color: MUTED }}>→</span> {String(c.new)}
+                      {String(c.old)} to {String(c.new)}
                     </span>
                   </div>
                 ))}
@@ -321,11 +317,11 @@ export default function AiPricingResyncPanel() {
 
           {/* Low-data profile×feature groups (kept at current cost). */}
           {report.lowData?.length > 0 && (
-            <ReportBlock title="Low data (unchanged)" count={report.lowData.length}>
+            <ReportBlock title="Too few runs, left as they were" count={report.lowData.length}>
               <div style={{ fontSize: FS.sm, color: BODY, fontFamily: sans, lineHeight: 1.6 }}>
                 {report.lowData.map((d, i) => (
                   <span key={`${d.profile}-${d.feature}-${i}`} style={{ display: 'inline-block', marginRight: SP.md }}>
-                    {d.profile}/{d.feature} ({d.runs} runs)
+                    {d.profile}, {d.feature}: {d.runs} {Number(d.runs) === 1 ? 'run' : 'runs'}
                   </span>
                 ))}
               </div>
@@ -334,7 +330,7 @@ export default function AiPricingResyncPanel() {
 
           {/* Stale models — a provider fetch that didn't refresh the price. */}
           {report.staleModels?.length > 0 && (
-            <ReportBlock title="Stale models" count={report.staleModels.length}>
+            <ReportBlock title="Prices not updated" count={report.staleModels.length}>
               <div style={{ fontSize: FS.sm, color: BODY, fontFamily: sans }}>
                 {report.staleModels.join(', ')}
               </div>
@@ -343,7 +339,7 @@ export default function AiPricingResyncPanel() {
 
           {/* Candidate models parsed from a provider but outside the 8 profiles. */}
           {report.candidates?.length > 0 && (
-            <ReportBlock title="Candidate models" count={report.candidates.length}>
+            <ReportBlock title="Other models on the price pages" count={report.candidates.length}>
               <div style={{ fontSize: proseFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans, lineHeight: 1.6 }}>
                 {report.candidates.map((c, i) => (
                   <span key={`${c.modelId}-${i}`} style={{ display: 'inline-block', marginRight: SP.md }}>
@@ -356,7 +352,7 @@ export default function AiPricingResyncPanel() {
 
           {/* Profile models a successful provider fetch didn't return. */}
           {report.missingFromProvider?.length > 0 && (
-            <ReportBlock title="Missing from provider" count={report.missingFromProvider.length}>
+            <ReportBlock title="Not found on the price pages" count={report.missingFromProvider.length}>
               <div style={{ fontSize: FS.sm, color: BODY, fontFamily: sans }}>
                 {report.missingFromProvider.join(', ')}
               </div>
@@ -378,7 +374,7 @@ export default function AiPricingResyncPanel() {
               as a failed one. */}
           {!report.creditChanges?.length && !report.priceChanges?.length && (
             <p style={{ fontSize: FS.sm, color: BODY, fontFamily: sans, marginTop: SP.md }}>
-              No price or credit changes. The schedule is already calibrated for the current window.
+              Nothing changes.
             </p>
           )}
         </div>
@@ -386,7 +382,7 @@ export default function AiPricingResyncPanel() {
 
       {!report && !error && (
         <p style={{ fontSize: FS.sm, color: BODY, fontFamily: sans }}>
-          Run a dry run to preview how usage cost would move the per-model credit schedule. Uncheck dry run to apply.
+          With the box off, the new costs in credits hold for everyone at once.
         </p>
       )}
     </section>

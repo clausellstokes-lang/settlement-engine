@@ -11,7 +11,7 @@ import { sanitizeGalleryHtml } from '../../lib/sanitizeGalleryHtml.js';
 import { resolveSettlementTerrain } from '../../domain/resolveTerrain.js';
 import { setSharedDossierMeta } from '../../lib/seoDossier.js';
 import { setViewStateTitle } from '../../lib/seo.js';
-import { LIVE_UPDATED_NOTICE, NOT_OPEN_TITLE, NOT_OPEN_WHY, SHARE_LINK_NOT_AVAILABLE } from '../../hooks/useGalleryPageState.js';
+import { LIVE_UPDATED_NOTICE, NOT_OPEN_TITLE, NOT_OPEN_WHY, READ_FAILED_TITLE, SHARE_LINK_NOT_AVAILABLE } from '../../hooks/useGalleryPageState.js';
 import { backgroundImageUrl } from '../../config/pageBackgrounds.js';
 
 /** (56) the Gallery's own painting, under the page of a settlement that does not open */
@@ -99,7 +99,7 @@ export default function GalleryDetail({
   }, [dossier]);
   // THE TAB NAMES THE SETTLEMENT, or that it does not open (rows 115 and 259): kept as the page's own title through the head's one
   // writer (lib/seo.js), so the route's head, set after, does not wipe it
-  const tabTitle = loading ? null : (error || !dossier) ? NOT_OPEN_TITLE : (dossier.name || dossier.settlement?.name || null);
+  const tabTitle = loading ? null : (error || !dossier) ? (error === READ_FAILED_TITLE ? READ_FAILED_TITLE : NOT_OPEN_TITLE) : (dossier.name || dossier.settlement?.name || null);
   React.useEffect(() => {
     setViewStateTitle('gallery', tabTitle);
     return () => { setViewStateTitle('gallery', null); };
@@ -119,6 +119,7 @@ export default function GalleryDetail({
   // the same two presses. Never a word of an error: its likeliest reasons, and while both share doors are closed the doors' sentence.
   if (error || !dossier) {
     // the title on every road, its likeliest reasons under it; while both share doors are closed, with the doors' own sentence
+    const failed = error === READ_FAILED_TITLE; // the read failed: nothing is known of its maker
     const line = error === SHARE_LINK_NOT_AVAILABLE ? SHARE_LINK_NOT_AVAILABLE : NOT_OPEN_WHY;
     return (
       <div className="gv-page sg gv-gone">
@@ -127,8 +128,8 @@ export default function GalleryDetail({
             wash draws its paper on every page that stands on a painting */}
         <div className="page-wash gv-gone__wash" data-wash="gallery" data-sheet="reading">
         <div className="sg-sheet gv-gone__sheet" role="alert">
-          <h1 className="gv-gone__title">{NOT_OPEN_TITLE}</h1>
-          <p className="gv-gone__line">{line}</p>
+          <h1 className="gv-gone__title">{failed ? READ_FAILED_TITLE : NOT_OPEN_TITLE}</h1>
+          {!failed && <p className="gv-gone__line">{line}</p>}
           <p className="gv-gone__acts">
             <Button variant="primary" onClick={onBack}>Go to the Gallery</Button>
             <Button variant="secondary" onClick={() => window.location.reload()}>Try again</Button>

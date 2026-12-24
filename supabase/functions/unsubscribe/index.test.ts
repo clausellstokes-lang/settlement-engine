@@ -32,7 +32,7 @@ scopedEnv.test("GET renders confirmation and never mutates", async () => {
   const stub = client();
   const response = await handleUnsubscribe(request("GET"), { client: () => stub.value as never });
   assertEquals(response.status, 200);
-  assertEquals((await response.text()).includes("You will get no more emails about new features."), true);
+  assertEquals((await response.text()).includes("You will get no more SettlementForge emails about new features."), true);
   assertEquals(stub.calls.length, 0);
 });
 

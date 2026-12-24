@@ -10,7 +10,7 @@
  *   - history.event.<i>.lasting.<j>
  *   - history.tension.<i>.description
  */
-import { withStop } from '../../domain/display/townText.js';
+import { withStop } from '../../domain/display/townText.js'; import { statusCase } from '../../domain/display/labelCase.js';
 import CardVoice from '../primitives/CardVoice.jsx';
 import { tensionCardId } from '../../domain/voices/cardIds.js';
 import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
@@ -268,7 +268,7 @@ function TensionRow({ tension, idx, voices = null, cardId = '' }) {
         <Text style={{ ...type.body_em, color: palette.ink, fontSize: pt['10'], flex: 1 }}>
           {tensionNameOf(tension.label) || 'Tension'}
         </Text>
-        {tension.severity && !isSeverityRange(tension.severity) && <Pill tone={sevTone}>{cap(tension.severity)}</Pill>}
+        {tension.severity && !isSeverityRange(tension.severity) && <Pill tone={sevTone}>{statusCase(cap(tension.severity))}</Pill>}
       </View>
       {tension.parties?.length > 0 && (
         <Text style={{ ...type.caption, color: palette.muted, fontSize: pt['8'], marginBottom: 2 }}>

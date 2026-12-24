@@ -162,7 +162,7 @@ describe('X-51: one Tonight sheet', () => {
       if (labels.length === 0) continue;
       crises += 1;
       for (const [name, s] of Object.entries(surfaces)) {
-        if (!s.first.includes(crisesNamed(labels)) || !s.first.includes(settlement.name)) {
+        if (!s.first.toLowerCase().includes(crisesNamed(labels).toLowerCase().replace(/ & /g, ' and ')) || !s.first.includes(settlement.name)) {
           offenders.push(`${seed} / ${name}: first line "${s.first.slice(0, 120)}" misses ${crisesNamed(labels)} in ${settlement.name}`);
         }
       }

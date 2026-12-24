@@ -78,8 +78,8 @@ export function setGalleryHubMeta(hub) {
   const canonical = `${ORIGIN}${hub.path}`;
 
   document.title = pageTitle;
-  upsertMeta('property', 'og:title', pageTitle);
-  upsertMeta('name', 'twitter:title', pageTitle);
+  upsertMeta('property', 'og:title', hub.title);
+  upsertMeta('name', 'twitter:title', hub.title);
   if (description) {
     upsertMeta('property', 'og:description', description);
     upsertMeta('name', 'twitter:description', description);

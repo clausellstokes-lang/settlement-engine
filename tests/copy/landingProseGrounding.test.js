@@ -157,6 +157,7 @@ describe('the landing prose quotes the fixture it is about', () => {
     // 2026-12-23 (the owner: Cnocby, Mossgate and Black Crag again): [3, 12] -> [5, 11]. The village forged at the place's
     // own dials derives a new run at lf-033 (the lord against the militia captain at week 5, the bond with the
     // neighbouring village put to the test at week 11).
+    // 2026-12-23, the same day (the figures of a place set for the opening): the same village, the same two weeks.
     for (const spoken of [5, 11]) {
       expect(
         weeks,
@@ -192,6 +193,8 @@ describe('the landing prose quotes the fixture it is about', () => {
       // beats, the Elder Council's capture of the water out, the conversion to Vael in.
       // 2026-12-23 (the owner's order of that day): the village forged at the place's own dials; the conversion to Vael, the
       // war footing at week 3, Étaín Sullivan and the crime at week 12 out; the beats below in, a war footing at week 10 among them.
+      // 2026-12-23, the same day (the figures of a place set for the opening): the war footing at week 10 and Cairistìona's reforms
+      // out; the captain exposed at week 6, her rally at week 10 and Riacán's reforms at week 12 in; the neighbour is Ile-pupa.
       ['the artisans had joined the elders', 'the artisans join the elders'],
       // 2026-12-08 (SITE-PAGE LANDING 3, the sixteenth chair's order 6 on sample 6): body2 cut to 61 words, cutting
       // only; the split between the faiths (and Vael's patron-creed clause) left to the card, which prints all six
@@ -200,9 +203,10 @@ describe('the landing prose quotes the fixture it is about', () => {
       // 2026-12-06 (SITE-DEFECTS C, P40): re-grounded with body2 on the third join's timeline at lf-033 (64fcebd4dc);
       // Uathach O'Neill and the broken trade routes out, Étaín Sullivan in; five beats narrated, the Elder Council's
       // week-6 contest unnarrated (the paragraph says only what the card shows, not all of it).
-      ['cnocby had gone onto a war footing', 'cnocby goes onto a war footing'],
-      ['cairistìona the carpenter pushed through reforms', 'cairistìona the carpenter pushes through reforms'],
-      ['the bond with cúil coll was put to the test', 'relations between cúil coll and cnocby are put to the test'],
+      ['síthmaith ní dwyer had exposed deòiridh fharranta', 'síthmaith ní dwyer exposes deòiridh fharranta'],
+      ['deòiridh fharranta rallied supporters', 'deòiridh fharranta rallies supporters'],
+      ['the bond with ile-pupa was put to the test', 'relations between ile-pupa and cnocby are put to the test'],
+      ['riacán mac fionnán pushed through reforms', 'riacán mac fionnán pushes through reforms'],
     ]) {
       expect(
         headlines,
@@ -221,7 +225,8 @@ describe('the landing prose quotes the fixture it is about', () => {
     const lines = [...fixture.realm.advance.map((entry) => entry.headline), ...advance, ...chronicle];
     // anchored: the lists carry their rows, and a beginning is among them.
     expect(lines.length).toBeGreaterThanOrEqual(9);
-    expect(lines.join(' | ')).toContain('goes onto a war footing');
+    // RE-AIMED 2026-12-23 (the figures of a place set for the opening): the war footing left the run. Was: 'goes onto a war footing'.
+    expect(lines.join(' | ')).toContain('is mustering its levies');
     expect(lines.filter((line) => /\b(?:is over|has ended|has passed|passes into history|run its course)\b/.test(line)), 'an ending stands without its beginning').toEqual([]);
     // anchored: the Chronicle carries its three rows.
     expect(chronicle).toHaveLength(3);
@@ -234,20 +239,36 @@ describe('the landing prose quotes the fixture it is about', () => {
       return said && said[1] !== tier;
     }));
     expect(wrong, 'a line gives a settlement another size than its own').toEqual([]);
-    // The incident on the border came after the last week the town's list prints, and the card says its week.
-    const incident = fixture.realm.relationships.find((rel) => rel.type === 'border incident');
+    // An incident on the border comes after the last week the town's list prints, and the card says its week.
+    // RE-AIMED 2026-12-23 (the figures of a place set for the opening): the run has no incident any more; the two ties are
+    // named whole here, so one that comes back is read by this arm again.
     const weekOf = (/** @type {any} */ row) => Number(String(row?.week).replace(/\D/g, ''));
-    expect(weekOf(incident), 'the border incident lost its week').toBeGreaterThan(weekOf(fixture.realm.advance.at(-1)));
+    for (const incident of fixture.realm.relationships.filter((rel) => rel.type === 'border incident')) {
+      expect(weekOf(incident), 'the border incident lost its week').toBeGreaterThan(weekOf(fixture.realm.advance.at(-1)));
+    }
+    expect(fixture.realm.relationships.map((rel) => `${rel.from}, ${rel.to}: ${rel.type}`)).toEqual([
+      'Cnocby, Bozkala: trade partner', 'Cnocby, Belgunta: trade partner',
+    ]);
+  });
+
+  // 2026-12-23: a crisis that begins is headed by its register's label ("Religious conversion fracture grips Cnocby"), and one of
+  // these stood among the village's weeks. The rule itself is proved on a real run in tests/build/landingChronicleTagCategory.test.js.
+  it('no week the card prints is headed by a register\'s label', () => {
+    // anchored: the card prints six weeks, each with a headline.
+    const headlines = fixture.realm.advance.map((entry) => entry.headline).filter(Boolean);
+    expect(headlines).toHaveLength(6);
+    expect(headlines.filter((line) => /^\S+ .*\S grips /.test(line))).toEqual([]);
   });
 
   // P40 (2026-12-06): the beat the paragraph puts AT "week twelve" is the card's Week 12 row, not merely a row.
   // RE-AIMED 2026-12-23 (the village forged again): the run's last row is Week 11, the bond with Cúil Coll put to the test.
   // Was: Week 12, crime taking hold.
-  it('the advance card\'s last row is the Week 11 beat, within the weeks its head names', () => {
+  // RE-AIMED 2026-12-23, the same day (the figures of a place set for the opening): the last row is Week 12, the smith's reforms.
+  it('the advance card\'s last row is the Week 12 beat, within the weeks its head names', () => {
     const last = fixture.realm.advance.at(-1);
-    expect(last?.week, 'the advance card\'s last row moved to another week').toBe('Week 11');
-    expect(fixture.weeks, 'the card\'s head names fewer weeks than its rows run').toBeGreaterThanOrEqual(11);
-    expect(last.headline, 'the card\'s last row is another beat').toBe('Relations between Cúil Coll and Cnocby are put to the test');
+    expect(last?.week, 'the advance card\'s last row moved to another week').toBe('Week 12');
+    expect(fixture.weeks, 'the card\'s head names fewer weeks than its rows run').toBeGreaterThanOrEqual(12);
+    expect(last.headline, 'the card\'s last row is another beat').toBe('Riacán mac Fionnán pushes through reforms');
     // RE-AIMED (ruled line 24): the paragraph that placed it is gone; the card's last row is what the page prints.
     expect(landing.realm.body2).toBeUndefined();
   });

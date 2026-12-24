@@ -6,11 +6,11 @@ import { navigate } from '../../hooks/useRoute.js';
 import Button from '../primitives/Button.jsx';
 import {
   BODY, BORDER, BORDER2, CARD, CARD_ALT, FS, INK, MUTED, RED, RED_BG, SECOND, SP, sans } from '../theme.js';
-import { formatDate, human } from './galleryUtils.js';
+import { REPORT_REASON_OPTIONS, formatDate, human } from './galleryUtils.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 
-const LOAD_FAILED = 'The reports did not load. Refresh.';
+const LOAD_FAILED = 'The reports did not load. Press “Reload”.';
 const UPDATE_FAILED = 'The report was not updated. Try again.';
 const READ_FAILED = 'The message did not load. Try again.';
 
@@ -21,6 +21,9 @@ const STATUS_OPTIONS = [
   ['open', 'Open'],
   ['resolved', 'Resolved'],
 ];
+
+/** The reason as the reporter pressed it. @param {string} code */
+const reasonName = (code) => REPORT_REASON_OPTIONS.find(([id]) => id === code)?.[1] || human(code);
 
 function StatusPill({ status }) {
   const mobile = useIsMobile();
@@ -91,7 +94,7 @@ function ReportedMessage({ message, mobile }) {
       )}
       {(Array.isArray(message.reports) ? message.reports : []).map((report) => (
         <div key={`${report.account_id}:${report.at}`} style={small}>
-          Reported by {who(report)}, {formatDate(report.at)}: {human(report.reason)}{report.note ? `. ${report.note}` : ''}
+          Reported by {who(report)}, {formatDate(report.at)}: {reasonName(report.reason)}{report.note ? `. ${report.note}` : ''}
         </div>
       ))}
     </div>
@@ -159,22 +162,22 @@ function UnifiedReportQueue() {
   };
 
   return (
-    <section aria-label="Reported content queue" style={{ display: 'grid', gap: SP.sm }}>
+    <section aria-label="Open reports" style={{ display: 'grid', gap: SP.sm }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm }}>
         <h3 style={{ margin: 0, color: INK, fontFamily: sans, fontSize: FS.sm, fontWeight: 900 }}>
-          Reported content (all kinds)
+          Open reports
         </h3>
-        <Button variant="secondary" size="sm" onClick={load}>Refresh</Button>
+        <Button variant="secondary" size="sm" onClick={load}>Reload</Button>
       </div>
       <p style={{ margin: 0, color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xxs, mobile) }}>
-        This list clears reports. To take a thing down, use the user tools, by its id.
+        “Resolve” and “Dismiss” only clear the reports. Nothing is taken down and nobody is told. To take a thing down, use the tools under “Accounts”, by its ID.
       </p>
       {error && (
         <div role="alert" style={{ paddingLeft: SP.md + 2, color: RED, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 850, lineHeight: 1.5 }}>{error}</div>
       )}
       {targets.length === 0 ? (!error && (
         <div style={{ padding: SP.md, color: MUTED, fontFamily: sans, fontSize: FS.sm, border: `1px dashed ${BORDER}`, background: CARD_ALT }}>
-          No reports in this queue.
+          No open reports.
         </div>
       )) : (
         <div style={{ display: 'grid', gap: SP.sm, maxHeight: 320, overflowY: 'auto' }}>
@@ -185,16 +188,20 @@ function UnifiedReportQueue() {
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                   <span style={{ color: RED, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 900, textTransform: 'uppercase' }}>{t.kind}</span>
                   <strong style={{ color: INK, fontFamily: sans, fontSize: FS.sm, overflowWrap: 'anywhere' }}>{t.label || t.target_id}</strong>
+                  {t.label && t.target_id && <span style={{ color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), overflowWrap: 'anywhere' }}>{t.target_id}</span>}
                   <span style={{ color: RED, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 900 }}>{t.report_count} report{Number(t.report_count) === 1 ? '' : 's'}</span>
                   {!t.is_public && t.kind !== 'message' && <span style={{ color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontStyle: 'italic' }}>not public</span>}
                 </div>
                 <div style={{ color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 800 }}>
-                  {(Array.isArray(t.reasons) ? t.reasons : []).map(r => human(r)).join(', ')}
+                  {(Array.isArray(t.reasons) ? t.reasons : []).map(r => reasonName(r)).join(', ')}
                 </div>
                 {t.kind === 'message' && read[t.target_id] && <ReportedMessage message={read[t.target_id]} mobile={mobile} />}
-                <div style={{ display: 'flex', justifyContent: 'flex-end', gap: SP.sm }}>
+                <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: SP.sm }}>
                   {t.kind === 'message' && !read[t.target_id] && (
-                    <Button variant="secondary" size="sm" busy={busyKey === key} onClick={() => readMessage(t.target_id)}>Read</Button>
+                    <span style={{ color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile) }}>Each reading is recorded.</span>
+                  )}
+                  {t.kind === 'message' && !read[t.target_id] && (
+                    <Button variant="secondary" size="sm" busy={busyKey === key} onClick={() => readMessage(t.target_id)}>Read message</Button>
                   )}
                   <Button variant="success" size="sm" busy={busyKey === key} onClick={() => resolve(t.kind, t.target_id, 'resolved')}>Resolve</Button>
                   <Button variant="danger" size="sm" busy={busyKey === key} onClick={() => resolve(t.kind, t.target_id, 'dismissed')}>Dismiss</Button>
@@ -253,7 +260,7 @@ export default function GalleryModerationPanel() {
       <UnifiedReportQueue />
       <div style={{ borderTop: `1px solid ${BORDER}`, paddingTop: SP.md }}>
         <h3 style={{ margin: `0 0 ${SP.sm}px`, color: INK, fontFamily: sans, fontSize: FS.sm, fontWeight: 900 }}>
-          Settlement reports (detail)
+          Reports on settlements
         </h3>
       </div>
       <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, flexWrap: 'wrap' }}>
@@ -280,7 +287,7 @@ export default function GalleryModerationPanel() {
           busy={loading}
           onClick={loadReports}
         >
-          Refresh
+          Reload
         </Button>
       </div>
 
@@ -296,7 +303,7 @@ export default function GalleryModerationPanel() {
         </div>
       ) : reports.length === 0 ? (
         <div style={{ textAlign: 'center', padding: SP.xl, color: MUTED, fontFamily: sans, fontSize: FS.sm, border: `1px dashed ${BORDER}`, background: CARD_ALT }}>
-          No reports in this queue.
+          No reports.
         </div>
       ) : (
         <div style={{ display: 'grid', gap: SP.sm, maxHeight: 460, overflowY: 'auto' }}>
@@ -325,7 +332,7 @@ export default function GalleryModerationPanel() {
                     )}
                   </div>
                   <div style={{ marginTop: 3, color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 800 }}>
-                    {human(report.tier)} / {human(report.reason)} / {report.reporterLabel} / {formatDate(report.createdAt)}
+                    {human(report.tier)} / {reasonName(report.reason)} / {report.reporterLabel} / {formatDate(report.createdAt)}
                   </div>
                 </div>
                 <Button

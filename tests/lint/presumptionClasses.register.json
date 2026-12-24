@@ -1,7 +1,7 @@
 {
  "about": "THE PRESUMPTION-CLASSES WALKER'S REGISTER (tests/lint/presumptionClasses.walker.test.js; BAR6-GUARD, the chair's ruling BG1 of 2026-11-16). TODAY'S DEBT, SHRINK-ONLY: one row a (file, class, line) that held a presumption-class word and declared nothing that answers it at the base. A row is [class, status at the base, the line's first 120 characters, literalHash(the whole line)]. Written ONLY by scripts/presumption-classes-door.mjs: --shrink removes the rows a cure leaves stale and lowers the ceiling; --bank debt-at-base banks only a line whose whole literal stood in its file at the base. A NEW line is never banked: it declares. THE BASE MOVED ONCE, by the twenty-fifth chair's word of 2026-12-22, from afa46d644 to the whole copy at c9cd959862: 438 lines, after the base: whole copy, December, are debt written down, not cured, and the ceiling only falls from there. No other seat edits this file or the walker (BG1); the round's close re-banks it through its door.",
  "base": "c9cd959862",
- "ceiling": 2172,
+ "ceiling": 2171,
  "rows": {
   "src/components/PrivacySettings.jsx": [
    ["goods","none","SettlementForge studies the structure of settlements (sizes, counts, conditions) and their seeds, under a pseudonym, to ","cbb6390a1936348d"]
@@ -1759,7 +1759,6 @@
    ["goods","none","advanced weapons and armour","3c8acec47acd403a"],
    ["goods","none","Silk & luxury textiles","ae2f1baf67d27e2e"],
    ["goods","none","Advanced weapons and armour","c85db67325e86849"],
-   ["office","none","Military services (army hire, siege engineering, garrison contracts)","af3c8a224968b768"],
    ["outside","none","Caravan & overland trade","3fd3a866a3ab4296"],
    ["outside","none","Pilgrimage & holy sites","c16e4f9bfdbf9c79"],
    ["resource","none","Alpine wool and dairy","08148ca79d60c628"]

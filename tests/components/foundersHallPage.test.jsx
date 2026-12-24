@@ -32,6 +32,7 @@ import FoundersHallPage from '../../src/components/founders/FoundersHallPage.jsx
 import ChairPlate from '../../src/components/founders/ChairPlate.jsx';
 import ChairDrawer from '../../src/components/founders/ChairDrawer.jsx';
 import * as hall from '../../src/lib/foundersHall.js';
+import * as seats from '../../src/lib/founderSeats.js';
 import { HALL_CHAIR_COUNT } from '../../src/lib/foundersHall.js';
 
 const chair = (n, displayName, extra = {}) => ({ chair: n, ...(displayName ? { displayName } : {}), ...extra });
@@ -40,6 +41,8 @@ const chair = (n, displayName, extra = {}) => ({ chair: n, ...(displayName ? { d
 async function renderHall(chairs) {
   chairsRef.current = chairs;
   vi.spyOn(hall, 'fetchFounderChairs').mockResolvedValue(chairs);
+  // the count is every chair held, as Pricing reads it; the roll names only those who chose to be shown
+  vi.spyOn(seats, 'fetchFounderSeatsTaken').mockResolvedValue(chairs.length);
   const utils = render(<FoundersHallPage onNavigate={() => {}} />);
   await act(async () => { await Promise.resolve(); });
   await waitFor(() => {

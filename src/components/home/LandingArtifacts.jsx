@@ -510,7 +510,7 @@ export function RealmMapCard() {
             <Chip key={i} rubric={rel.tone === 'danger'} style={{ whiteSpace: 'normal' }}>
               {/* Words, not arrow signs (no icon that is not a logo; the strict pass, part two, row R4). An incident says its
                   week: the town's weeks end on the two still bound as allies, and the incident came after. */}
-              {rel.from} and {rel.to} · {rel.type}{rel.week ? `, ${rel.week.toLowerCase()}` : ''}
+              {rel.from} and {rel.to} · {rel.type === 'trade partner' ? 'trade partners' : rel.type}{rel.week ? `, ${rel.week.toLowerCase()}` : ''}
             </Chip>
           ))}
         </div>
@@ -532,7 +532,7 @@ export function RealmMapCard() {
  * (the five settlements of realm-cnocby.provenance.json). An overlay never
  * prints a second label for a name on this list. `focusX` is where the card cuts
  * the photograph across, in %: its five towns stand left of the middle, and a cut
- * at the middle lost Cúil Coll and half its tag on a narrow card.
+ * at the middle lost Ile-pupa and half its tag on a narrow card.
  * @enforced-by tests/ui/landingRealmMapOverlay.test.jsx
  */
 export const REALM_MAP_GEOMETRY = Object.freeze({
@@ -543,9 +543,9 @@ export const REALM_MAP_GEOMETRY = Object.freeze({
     Bozkala: Object.freeze({ x: 44.23, y: 71.03 }),
     Sommersal: Object.freeze({ x: 44.14, y: 27.19 }),
     Belgunta: Object.freeze({ x: 24.54, y: 46.29 }),
-    'Cúil Coll': Object.freeze({ x: 27.61, y: 78.48 }),
+    'Ile-pupa': Object.freeze({ x: 27.61, y: 78.48 }),
   }),
-  printedNames: Object.freeze(['Cnocby', 'Bozkala', 'Sommersal', 'Belgunta', 'Cúil Coll']),
+  printedNames: Object.freeze(['Cnocby', 'Bozkala', 'Sommersal', 'Belgunta', 'Ile-pupa']),
 });
 
 /** Whether the photograph already prints this town's name. */

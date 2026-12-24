@@ -20,7 +20,7 @@ import { criminalOpNote, deriveCriminalStructure, deriveSupportingCapabilities,
   deriveDefenseReadiness, deriveArmedForces, deriveGuardAssessment,
   deriveDefenseVulnerabilities, DEFENSE_STRESS_STATUS, criminalOpMark, deriveSafetyLine } from '../../domain/display/defenseDisplay.js';
 import { deriveNotableAbsences } from '../../domain/display/servicesDisplay.js';
-import { fixesShown } from '../../domain/display/outlookShown.js';
+import { fixesShown, outlookItemShown } from '../../domain/display/outlookShown.js';
 import { isViabilityItem } from '../../domain/display/viabilityFilter.js';
 import { entityIdFor } from '../../domain/dossier/entityLinks.js';
 import { customSupplyChainViewModel } from './customSupplyChains.js';
@@ -100,9 +100,9 @@ export function economicsSlice(active) {
     // resource-chain/opportunity/food issues belong on the Economics chapter, so
     // a single engine issue prints in exactly one chapter (never twice).
     viabilityIssues:    (v?.issues || []).filter(iss => !isViabilityItem(iss) && iss?.severity !== 'by_design' && iss?.type !== 'stress_consequence').map(iss => ({
-      severity: iss?.severity,
-      title: iss?.title,
-      description: iss?.description,
+      severity: iss?.severity === 'dependency' ? undefined : iss?.severity, // a kind of the checks, not a grade
+      title: outlookItemShown(iss).title,
+      description: typeof iss?.description === 'string' ? outlookItemShown(iss).description : iss?.description,
       institution: iss?.institution,
       priorityNote: iss?.priorityNote,
       suggestedFixes: fixesShown(iss?.suggestedFixes), // sheet 10, row 1148: the food fixes in the page's words

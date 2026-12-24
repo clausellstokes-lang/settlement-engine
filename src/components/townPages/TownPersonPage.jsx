@@ -15,8 +15,8 @@ import { cardFirstOfWeights } from '../../domain/display/cardStandingRead.js';
 import { powerNameWithArticle } from '../../data/people/powerSentenceName.js';
 import { orderByName } from '../../design/organic/lookOrder.js';
 import { npcGoalShownOf } from '../../domain/display/npcInteriorityRead.js';
-import { curly, withStop } from '../../domain/display/townText.js';
-import { TOWN_PAGE_WORDS as W, refusalLine, personPartLine, newPersonLine, deleteQuestion } from '../../copy/townPages.js';
+import { curly, withStop } from '../../domain/display/townText.js'; import { townPrinted } from '../../domain/display/townPrinted.js';
+import { TOWN_PAGE_WORDS as W, refusalLine, personPartLine, newPersonLine, deleteQuestion, deletedOnSaveLine } from '../../copy/townPages.js';
 import { housesAndFabricOf } from '../new/tabs/institutionsView.js';
 import { isLiveInstitution } from '../../domain/institutions/institutionRoster.js';
 import { faceOfInstitution, FACE_SEAT } from '../../data/institutionalCatalog.js';
@@ -580,6 +580,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
               <section id="tp-person-delete" data-lk-mark={W.deleteHead} className="tp-class ek-delete">
                 <h3 className="tp-class__head" id="tp-person-delete-head">{W.deleteHead}</h3>
                 <DeleteChoice question={deleteQuestion(String(card.name || ''))} yes={!!aside} disabled={saving} onChoose={onDelete} />
+                {!!aside && <p className="ek-page__note" role="status">{deletedOnSaveLine('', String(card.name || ''))}</p>}
               </section>
             )}
           </div>
@@ -595,7 +596,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
                   {[[W.added, shown.added], [W.changed, shown.changed], [W.removed, shown.removed], [W.leftAsItWas, shown.left]].filter(([, list]) => list.length).map(([label, list]) => (
                     <div key={label} className="tp-changes__part">
                       <p className="tp-changes__label">{label}</p>
-                      <ul className="tp-changes__list">{list.map((w) => <li key={w}>{w}</li>)}</ul>
+                      <ul className="tp-changes__list">{list.map((w) => <li key={w}>{townPrinted(w)}</li>)}</ul>
                     </div>
                   ))}
                 </div>

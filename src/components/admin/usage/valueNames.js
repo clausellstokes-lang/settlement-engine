@@ -5,7 +5,7 @@ import { SIZE_LABEL } from '../../../config/tierFacts.js';
 const VALUES = Object.freeze({
   size: SIZE_LABEL,
   population: { hamlet_lt100: 'Under 100', village_100_500: '100 to 499', small_town_500_2k: '500 to 1,999', town_2k_10k: '2,000 to 9,999', city_gt_10k: '10,000 or more' },
-  crisis: { occupied: 'Under occupation', indebted: 'Indebted to an outside power', plague_onset: 'Disease outbreak', monster_pressure: 'Beasts and raiders' },
+  crisis: { occupied: 'Under occupation', indebted: 'Indebted to outside power', plague_onset: 'Disease outbreak', monster_pressure: 'Beast and raider threat' },
   monsters: { heartland: 'Safe heartland', frontier: 'Active frontier', plagued: 'Embattled region' },
   culture: { east_asian: 'East Asian', south_asian: 'South Asian', west_african: 'West African', east_african: 'East African' },
   age: { new: 'Newly founded', under_50: 'Under 50 years', '50_to_199': '50 to 199 years', '200_to_499': '200 to 499 years', '500_or_more': '500 years or more' },
@@ -14,7 +14,7 @@ const VALUES = Object.freeze({
   suggestion: {
     founding_reason: 'Founding: origin', founding_founded_by: 'Founding: founded by', founding_initial_challenge: 'Founding: early trial', founding_overcoming: 'Founding: how it survived', founding_stress_note: 'Founding: note on the crisis',
     event_name: 'Past event: name', event_description: 'Past event: what happened', event_lasting_effects: 'Past event: lasting effects', event_plot_hooks: 'Past event: hook',
-    tension_description: 'Tension', tension_plot_hooks: 'Tension: hook', person_active_constraint: 'NPC: constraint', tie_description: 'NPC relationship', tie_tension: 'NPC relationship: tension',
+    tension_description: 'Tension', tension_plot_hooks: 'Tension: hook', person_active_constraint: 'NPC: constraint, when editing', tie_description: 'NPC relationship', tie_tension: 'NPC relationship: tension',
     quarrel_issue: 'Conflict: issue', quarrel_stakes: 'Conflict: at stake', quarrel_plot_hooks: 'Conflict: hook', recent_conflict_recent_conflict: 'Recent conflict',
     arrival_arrival_scene: 'Arrival scene', origin_settlement_reason: 'Settlement origin', pressure_pressure_sentence: 'Pressure', character_historical_character: 'Character',
     power_desc: 'Power', power_tie_narrative: 'Ties between the powers', guard_guard_effectiveness_desc: 'Guard assessment', order_safety_desc: 'Public order', crime_pattern_desc: 'Crime pattern',
@@ -27,10 +27,10 @@ const VALUES = Object.freeze({
 const TASKS = Object.freeze({ narrative: 'Narration', dailyLife: 'Daily life', progression: 'Account of progress' });
 /** @type {Readonly<Record<string, string>>} */
 const JOBS = Object.freeze({
-  'account-deletions-daily': 'Accounts due for deletion', 'account-deletion-cleanup-hourly': 'Rests of deleted accounts', 'analytics-prune-monthly': 'Old usage records deleted (monthly)',
+  'account-deletions-daily': 'Accounts due for deletion', 'account-deletion-cleanup-hourly': 'What is left of deleted accounts', 'analytics-prune-monthly': 'Old usage records deleted (monthly)',
   'analytics-rollup-daily': 'Usage cohorts of the day', 'usage-totals-daily': 'Usage totals of the day', 'client-error-events-prune-daily': 'Old crash reports deleted', 'credit-balance-reconcile-daily': 'Credit balances checked',
-  'founder-transfer-due': 'Founder seats due to pass on', 'operator-message-delivery-five-minute': 'Messages delivered', 'payment-refund-recovery-five-minute': 'Refunds recovered',
-  'pricing-resync-nightly': 'AI prices read again', 'retention-warning-nightly': 'Warnings before saves are deleted',
+  'founder-transfer-due': 'Founders’ chairs due to pass on', 'operator-message-delivery-five-minute': 'Messages delivered', 'payment-refund-recovery-five-minute': 'Refunds recovered',
+  'pricing-resync-nightly': 'AI prices read again', 'retention-warning-nightly': 'Warnings before saved settlements are deleted',
 });
 
 /** @param {Readonly<Record<string, string>>|undefined} map @param {string} code */

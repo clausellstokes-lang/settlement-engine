@@ -115,7 +115,7 @@ export function chainNeedLine(chain, record, first = true) {
     const cfg = /** @type {{ config?: { tradeRouteAccess?: unknown } | null, tier?: unknown }} */ (record);
     if (minorRoutesReach({ route: cfg.config?.tradeRouteAccess, tier: cfg.tier, siege: tradeStoppedHere(record) })) {
       return dep.severity === 'critical'
-        ? `${Svcs} here depend on ${listed(goods, 'and')} that come in dear and late by the minor roads.`
+        ? `${Svcs} here depend on ${listed(goods, 'and')} brought in, dear and late, by the minor roads.`
         : `${Svcs} here depend on ${listed(goods, 'and')} brought in by magic, or dear and late by the minor roads.`;
     }
     return dep.severity === 'critical'

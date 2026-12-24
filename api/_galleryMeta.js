@@ -127,6 +127,9 @@ export function buildGalleryMeta(slug, dossier, opts = {}) {
   };
 }
 
+/** A card names the site on a line of its own, so its title leaves the name off a tab's end. @param {string} title */
+export const cardTitleOf = (title) => title.replace(` · ${SITE_NAME}`, '');
+
 /** Escape a value for an HTML attribute (content="…"). */
 function escapeAttr(value) {
   return String(value)
@@ -202,9 +205,10 @@ export function injectGalleryMeta(html, meta) {
   let out = html;
 
   if (meta.title) {
+    const card = meta.cardTitle || cardTitleOf(meta.title);
     out = out.replace(/<title>[^<]*<\/title>/i, `<title>${escapeText(meta.title)}</title>`);
-    out = upsertMeta(out, 'property', 'og:title', meta.cardTitle || meta.title);
-    out = upsertMeta(out, 'name', 'twitter:title', meta.cardTitle || meta.title);
+    out = upsertMeta(out, 'property', 'og:title', card);
+    out = upsertMeta(out, 'name', 'twitter:title', card);
   }
   if (meta.description) {
     out = upsertMeta(out, 'name', 'description', meta.description);

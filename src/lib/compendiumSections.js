@@ -33,7 +33,7 @@ export const COMPENDIUM_SECTIONS = Object.freeze([
   { slug: 'calamity', tab: 'calamity', kicker: 'The world' },
   { slug: 'neighbours', tab: 'neighbour', kicker: 'The world' },
   { slug: 'operations', tab: 'operations', kicker: 'How it works' },
-  { slug: 'living-world', tab: 'living', kicker: 'How it works' },
+  { slug: 'living-world', tab: 'living', kicker: 'The world' },
   { slug: 'a-z', tab: 'az' },
   { slug: 'custom', tab: 'custom' },
 ].map((s) => Object.freeze(s)));

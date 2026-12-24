@@ -31,7 +31,7 @@ export default function HallCovenant() {
           As a founder, you have the Cartographer plan&rsquo;s features, with no renewal.
         </p>
         <p>
-          You are shown only by your public name.
+          You are named here only if you choose, and only by your public name.
         </p>
       </div>
     </section>

@@ -138,7 +138,7 @@ export function saveEnvelopeFor(saveId, save, settlement, campaignState) {
   return {
     ...(save || {}),
     id: saveId || save?.id || settlement?.id || null,
-    name: save?.name || settlement?.name || 'Untitled Settlement',
+    name: save?.name || settlement?.name || 'Untitled settlement',
     tier: save?.tier || settlement?.tier || 'unknown',
     settlement,
     campaignState: campaignState || save?.campaignState || null,

@@ -98,6 +98,7 @@ describe('CampaignSyncBanner — outbox status chip', () => {
     const loadCampaigns = vi.fn(async () => []);
     const retryOutbox = vi.fn(async () => []);
     useStore.setState({
+      auth: { ...useStore.getState().auth, tier: 'premium' },
       campaignSyncError: null,
       campaignLoadError: {
         code: 'campaign_admission_unavailable',
@@ -113,5 +114,10 @@ describe('CampaignSyncBanner — outbox status chip', () => {
     fireEvent.click(screen.getByText('Try again'));
     expect(loadCampaigns).toHaveBeenCalledTimes(1);
     expect(retryOutbox).toHaveBeenCalledTimes(1);
+
+    // A plan without campaigns has none that could fail to load: nothing is said.
+    cleanup();
+    useStore.setState({ auth: { ...useStore.getState().auth, tier: 'free' } });
+    expect(render(<CampaignSyncBanner />).container.firstChild).toBeNull();
   });
 });

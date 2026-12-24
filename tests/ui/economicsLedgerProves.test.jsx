@@ -628,7 +628,7 @@ async function arithmeticOf(rec, props, voices) {
       }
       for (const [g, n] of under) if (g.querySelector('.lk-group__count')?.textContent !== `(${n})` || n === 0) misses.push(`filter "${button.textContent}": the label "${g.textContent}" over ${n} card(s)`);
       const services = shown.filter((e) => { let a = e.previousElementSibling; while (a && !a.classList.contains('lk-group')) a = a.previousElementSibling; return a?.querySelector('.lk-group__text')?.textContent === 'Service economy'; }).length;
-      const n = /^Service/.test(m[1]) ? services : /^All/.test(m[1]) ? shown.length : shown.length - (/^All/.test(m[1]) ? 0 : services);
+      const n = /^Service/.test(m[1]) ? services : shown.length;
       if (Number(m[2]) === n) continue;
       // RE-AIMED 2026-12-22 (RUN 2, ed390b7f59): the word is "Running" now and its filter shows what it counts, so the one known mismatch
       // ("Productive" counted fewer cards than it showed) is cured and its exception is gone: every filter is held.
@@ -825,7 +825,7 @@ describe('the transit key, in both of the owner\'s forms, on a hand-built view i
     expect(isTransit('Silk (transit)')).toBe(true);
     expect(isTransit('Silk')).toBe(false);
     expect(TRANSIT_KEYS.blue.words).toBe('Blue: re-exported transit goods');
-    expect(TRANSIT_KEYS.dagger).toEqual({ mark: '†', words: 're-exported transit goods' });
+    expect(TRANSIT_KEYS.dagger).toEqual({ mark: '†', words: 'Brought in and sold on' });
     const v = economicsViewOf({ settlement: { name: 'Probe', economicState: { prosperity: 'Modest', primaryExports: ['Silk (transit)'] } }, offerAudience: 'owner' });
     expect(v).not.toBeNull();
   });

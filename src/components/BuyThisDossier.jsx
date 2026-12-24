@@ -158,7 +158,7 @@ function BuyThisDossierControl({ settlement, saveId = null, onSignIn, onSaveFirs
     try {
       const checkoutToken = createDossierCheckoutToken();
       if (!stashPendingDossier(settlement, checkoutToken)) {
-        throw new Error('This browser cannot safely retain the dossier through checkout. Enable local storage and try again.');
+        throw new Error('This browser could not keep the dossier for the checkout. Allow this site to store data, then try again.');
       }
       // Best-effort retro-claim voucher — a failure must not block a paid download.
       try { stashDossierClaim({ settlement, checkoutToken }); } catch { /* non-fatal */ }
@@ -191,7 +191,7 @@ function BuyThisDossierControl({ settlement, saveId = null, onSignIn, onSaveFirs
       const minted = settlement.mapEdits ? settlement : { ...settlement, mapEdits: newSettlementMapEdits() };
       const config = minted._config || null;
       const newSaveId = await savesService.save({
-        name: minted.name || 'Untitled Settlement',
+        name: minted.name || 'Untitled settlement',
         tier: minted.tier || 'unknown',
         settlement: minted,
         config,

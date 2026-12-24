@@ -24,7 +24,7 @@ function notJoinedWords(store, campaignId, name) {
  *   `config` is the one the settlement was forged with; `after` settles once the save has raised its own line
  * @returns {Promise<{ ok: boolean, reason?: string } | null>} the act's own answer; null where nothing was asked. Never rejects.
  */
-export async function joinChosenCampaign({ saveId, config, store, name = 'Untitled Settlement', after }) {
+export async function joinChosenCampaign({ saveId, config, store, name = 'Untitled settlement', after }) {
   const campaignId = config?.targetCampaignId;
   if (!campaignId || saveId == null) return null;
   // The plans that may: the question the card itself asks before it offers the choice.

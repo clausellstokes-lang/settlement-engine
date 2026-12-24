@@ -694,7 +694,7 @@ export const createAccountImportSlice = (set, get) => ({
         ok: false,
         // Disclose any cleanup failure rather than claiming every landed row was rolled back (row 813).
         error: cleanupIncompleteCount > 0
-          ? `The import stopped before it finished. ${cleanupIncompleteCount} of its settlements may still be in your Library. Delete them before you import it again.`
+          ? `The import stopped before it finished. ${cleanupIncompleteCount} of its settlements may still be in your Library. Delete ${cleanupIncompleteCount === 1 ? 'it' : 'them'}, then import the file again.`
           // Custom content that had already come in is not "nothing": the line says which part did.
           : customContentImported > 0
             ? 'The file’s custom content was imported, but its settlements and campaigns were not. Import the file again.'

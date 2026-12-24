@@ -15,7 +15,7 @@ import '../../../styles/organicSystems.css';
 import { Surface } from '../../organic/Manuscript.jsx';
 import { SectionHead, labelWords } from '../../organic/Devices.jsx';
 import { orderByName } from '../../../design/organic/lookOrder.js';
-import NameColumns from '../../primitives/NameColumns.jsx';
+import NameColumns from '../../primitives/NameColumns.jsx'; import { townPrinted } from '../../../domain/display/townPrinted.js';
 import { FACET_LABEL, magicOf, facetValueOf, facetWordOf, roleLinesOf, dependenceNotesOf } from './magicView.js';
 
 // the six facets A to Z by the label printed (LISTS 2, Part 12)
@@ -27,7 +27,7 @@ function Facet({ facetKey, label, value }) {
   return (
     <div data-facet className="lk-fields__row lk-magic-facet">
       <span className="lk-fields__label">{labelWords(label)}</span>
-      <span className={capitalized ? 'lk-fields__value lk-magic-cap' : 'lk-fields__value'}>{word}</span>
+      <span className={capitalized ? 'lk-fields__value lk-magic-cap' : 'lk-fields__value'}>{townPrinted(word)}</span>
     </div>
   );
 }

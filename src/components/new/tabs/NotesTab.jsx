@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'; import { usedTool } from '../../../li
 import { useStore } from '../../../store/index.js';
 import { useNotesDraft, identityOf, draftKeyOf, saveKeyOf, keepNote, settleNotes, dropNotes, putQuestionAway } from '../../../store/notesDraft.js';
 import InPlaceQuestion from '../../primitives/InPlaceQuestion.jsx';
-import { t } from '../../../copy/index.js';
+import { t } from '../../../copy/index.js'; import { purchasesOpen } from '../../../lib/launchGate.js';
 import '../../../styles/organicDevices.css';
 import '../../../styles/organicNotes.css';
 import { Surface } from '../../organic/Manuscript.jsx';
@@ -145,7 +145,7 @@ export default function NotesTab({ saveId, notes, section }) {
           <Count used={aiGuidance.length} limit={AI_GUIDANCE_MAX} />
           <div className="lk-prose lk-detail lk-notes-text">
             <p>
-              Narration uses this as campaign flavour; the settlement’s facts win where they conflict. It is sent with every narration while it stands here, and may show in the narration you share. DM notes are never sent.
+              {purchasesOpen() ? 'Narration uses this as campaign flavour; the settlement’s facts win where they conflict. It is sent with every narration while it stands here, and may show in the narration you share. DM notes are never sent.' : 'Narration opens at launch. It uses this as campaign flavour; the settlement’s facts win where they conflict. This is sent with every narration while it stands here, and may show in the narration you share. DM notes are never sent.'}
             </p>
           </div>
         </section>
@@ -155,7 +155,6 @@ export default function NotesTab({ saveId, notes, section }) {
         {asking ? (
           <InPlaceQuestion
             key={asking.n}
-            tone="warning"
             title="Leave these notes?"
             body="Your changes are not saved and will be lost."
             cancelLabel="Keep editing"

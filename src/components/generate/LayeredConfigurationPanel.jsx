@@ -296,7 +296,7 @@ export default function LayeredConfigurationPanel({ mode = 'advanced', showPlace
           @enforced-by tests/components/createFormFrame.test.jsx */}
       {advancedOnDesktop && (
         <section className="cr-section" aria-labelledby="cr-constraints">
-          <h2 id="cr-constraints" data-testid="constraints-band">Institutions, services and trade</h2>
+          <h2 id="cr-constraints" data-testid="constraints-band">Institutions, services and exports</h2>
           <div className="cr-line-tools">
             <ResetConstraintsButton />
           </div>

@@ -102,7 +102,7 @@ describe('the threat assessment speaks of clergy and defenders only where they s
     });
     expectNoSeedFailures(failures, 'no clergy line where the only sacred row is a neighbour\'s church, on the tab and the PDF');
     const famine = surfaces('r2s-famine-thorp-0');
-    expect(famine.pdf['Disasters & Famine'], 'the famine is still named first').toContain('In famine.');
+    expect(famine.pdf['Disasters & Famine'], 'the famine is still named first').toContain('The famine has already come.');
   }, 240000);
 
   test('the guard: a village whose own parish church stands keeps the clergy line (r2s-under_siege-village-0)', () => {

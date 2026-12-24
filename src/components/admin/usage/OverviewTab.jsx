@@ -1,16 +1,16 @@
 /** OverviewTab.jsx - the headline figures, what stands out, and a line for each day. */
 import Button from '../../primitives/Button.jsx';
 import { BORDER, FS, INK, SECOND, SP, sans } from '../../theme.js';
-import { useReport, useUsage } from './UsageData.jsx';
+import { useReport } from './UsageData.jsx';
 import UsageTable, { StateLine } from './UsageTable.jsx';
 import { FEW_NAME, changeOf, fmtInt, fmtShare, isFew, num, share, standsOut } from './usageMath.js';
-import { BY_VISITS, span } from './notes.js';
+import { BY_VISITS } from './notes.js';
 
 const FIGURES = [
   ['visits', 'Visits'], ['people', 'People'], ['returning', 'People who came back'], ['forged', 'Settlements forged'], ['saved', 'Saved'],
   ['shared', 'Shared'], ['narrated', 'Narrated'], ['errors', 'Errors'], ['error_visits', 'Visits with an error'],
 ];
-const LINES = [['visits', 'Visits'], ['forged', 'Forged'], ['failures', 'Failures'], ['errors', 'Errors']];
+const LINES = [['visits', 'Visits'], ['forged', 'Forged'], ['failures', 'Tries that failed'], ['errors', 'Errors']];
 const small = { fontFamily: sans, fontSize: FS.sm, color: SECOND };
 
 /** @param {{ name: string, figure: string, change: string, was: string }} props */
@@ -41,7 +41,6 @@ function DayLine({ name, points }) {
 
 /** @param {{ onOpen: (tab: string, table: string) => void }} props */
 export default function OverviewTab({ onOpen }) {
-  const { choice } = useUsage();
   const headline = useReport('headline');
   const days = useReport('days');
   const errors = useReport('errors');
@@ -71,13 +70,13 @@ export default function OverviewTab({ onOpen }) {
               change={before ? changeOf(now.failures, before.failures) : ''} was={`${fmtInt(before?.failures)} of ${fmtInt(before?.tries)}`} />
           </div>
         )}
-        <p style={small}>{span(choice)} {BY_VISITS}</p>
+        <p style={small}>{BY_VISITS}</p>
       </section>
 
       <section aria-label="What stands out" style={{ marginBottom: SP.lg }}>
         <h3 style={{ margin: 0, fontFamily: sans, fontSize: FS.lg, fontWeight: 700, color: INK }}>What stands out</h3>
         {waiting && <StateLine loading />}
-        {!waiting && unread.length > 0 && <p style={small}>Without these reports, which could not be loaded: {unread.join(', ')}.</p>}
+        {!waiting && unread.length > 0 && <p style={small}>Some reports did not load, so this list may be short. Press “Reload”.</p>}
         {!waiting && said.length === 0 && <p style={small}>Nothing stands out in this time.</p>}
         <ul style={{ margin: 0, padding: 0, listStyle: 'none' }}>
           {said.map((s) => (
@@ -92,10 +91,10 @@ export default function OverviewTab({ onOpen }) {
         </div>
       )}
       <UsageTable id="days" heading="Day by day" {...days} sort={{ key: 'day', down: true }} rowKey={(r) => String(r.day)}
-        note={`Each day's visits, settlements forged, saved and shared, tries that failed, and errors. ${span(choice)} ${BY_VISITS}`}
+        note="Each day’s visits, settlements forged, saved and shared, tries that failed, and errors."
         columns={[
           { key: 'day', head: 'Day', show: (r) => (isFew(r.day) ? FEW_NAME : String(r.day).slice(0, 10)) }, { key: 'visits', head: 'Visits', num: true }, { key: 'forged', head: 'Forged', num: true },
-          { key: 'saved', head: 'Saved', num: true }, { key: 'shared', head: 'Shared', num: true }, { key: 'failures', head: 'Failures', num: true }, { key: 'errors', head: 'Errors', num: true },
+          { key: 'saved', head: 'Saved', num: true }, { key: 'shared', head: 'Shared', num: true }, { key: 'failures', head: 'Tries that failed', num: true }, { key: 'errors', head: 'Errors', num: true },
         ]} />
     </div>
   );

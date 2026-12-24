@@ -38,6 +38,7 @@ vi.mock('../../src/lib/supabase.js', () => ({
 
 import FoundersHallPage from '../../src/components/founders/FoundersHallPage.jsx';
 import * as hall from '../../src/lib/foundersHall.js';
+import * as seats from '../../src/lib/founderSeats.js';
 import { DEALT } from '../../src/lib/blotDeal.js';
 
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
@@ -52,6 +53,8 @@ const HELD_THREE = Object.freeze([
 /** Render the Hall against an answer (null: none) and let its effect settle. */
 async function renderHall(answer) {
   vi.spyOn(hall, 'fetchFounderChairs').mockResolvedValue(answer);
+  // the count is every chair held, as Pricing reads it; the roll names only those who chose to be shown
+  vi.spyOn(seats, 'fetchFounderSeatsTaken').mockResolvedValue(answer && answer.length);
   const onNavigate = vi.fn();
   const view = render(<FoundersHallPage onNavigate={onNavigate} />);
   await act(async () => { await Promise.resolve(); await Promise.resolve(); });
@@ -105,7 +108,7 @@ const CLAUSES = [
   'The Hall has 30 chairs. They are given by invitation and are not for sale. Each is held by one founder.',
   // RE-AIMED (the strict pass, unit H, rows 74 and 75, ruled by the chair at 06:33 UTC on 2026-12-16).
   'As a founder, you have the Cartographer plan’s features, with no renewal.',
-  'You are shown only by your public name.',
+  'You are named here only if you choose, and only by your public name.',
 ];
 
 describe.each([

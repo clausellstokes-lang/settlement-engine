@@ -1,5 +1,6 @@
 import { TOWN_PAGE_WORDS as W } from '../../copy/townPages.js';
 import { namesTold, rulersTold } from './heldNames.js';
+import { townPrinted } from '../../domain/display/townPrinted.js';
 
 /**
  * townPages/WhatChanges.jsx: "WHAT CHANGES" WHERE A PAGE ADDS AND TAKES OUT (REMOVING 1; the owner's words of about 07:56 UTC on
@@ -27,23 +28,30 @@ export function toldOf(steps, isPressed, before, after, summarize) {
 /** Whether there is anything to tell. @param {Told} told */
 export const anyTold = (told) => [told.added, told.changed, told.removed, told.left, told.warn, told.rulers].some((l) => l.length > 0);
 
+/** The names in one run; a name that holds a comma of its own parts them by a semicolon. @param {string[]} run */
+function oneRun(run) {
+  if (run.some((name) => name.includes(','))) return run.join('; ');
+  return run.join(', ');
+}
+
 /** One part of the column: its label, and its names in one run or its lines. @param {{ label: string, run?: string[], lines?: string[] } & Record<string, unknown>} props */
 export function ToldPart({ label, run = [], lines = [], ...rest }) {
   if (!run.length && !lines.length) return null;
   return (
     <div className="tp-changes__part" {...rest}>
       <p className="tp-changes__label">{label}</p>
-      {run.length > 0 && <p className="tp-changes__run">{run.join(', ')}</p>}
-      {lines.map((line) => <p key={line} className="tp-changes__run">{line}</p>)}
+      {run.length > 0 && <p className="tp-changes__run">{townPrinted(oneRun(run))}</p>}
+      {lines.map((line) => <p key={line} className="tp-changes__run">{townPrinted(line)}</p>)}
     </div>
   );
 }
 
 /** @param {{ told: Told }} props */
 export default function WhatChanges({ told }) {
+  if (!anyTold(told)) return <p className="tp-changes__run" data-town-nothing-else="">{W.nothingElse}</p>;
   return (
     <div className="tp-changes">
-      {told.warn.length > 0 && <div className="tp-warn" role="note" data-town-warn="">{told.warn.map((w) => <p key={w} className="tp-warning">{w}</p>)}</div>}
+      {told.warn.length > 0 && <div className="tp-warn" role="note" data-town-warn="">{told.warn.map((w) => <p key={w} className="tp-warning">{townPrinted(w)}</p>)}</div>}
       {told.rulers.map(([label, line]) => <ToldPart key={label} label={label} lines={[line]} data-town-ruler-now={label} />)}
       <ToldPart label={W.alsoAdded} run={told.added} data-town-also="added" />
       <ToldPart label={W.alsoRemoved} run={told.removed} data-town-also="removed" />

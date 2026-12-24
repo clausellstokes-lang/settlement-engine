@@ -78,7 +78,7 @@ describe('H7 — the page', () => {
     expect(container.textContent).toMatch(/282 institutions/);
     expect(container.textContent.includes('Showing first')).toBe(false);
     const lines = (label) => container.querySelectorAll(`[data-inst-fact="${label}"]`).length;
-    expect(lines('Backing')).toBe(282);
+    expect(lines('Backs')).toBe(282);
     expect(lines('Services')).toBe(262);
     expect(lines('Flows into')).toBe(153);
     expect(lines('Size')).toBe(282);
@@ -86,7 +86,7 @@ describe('H7 — the page', () => {
     const inn = container.querySelector(`#${institutionAnchor('Periodic market')}`);
     // RE-AIMED to the ruled label (row 104 of the apple pass, ruled by the chair at 12:18 UTC on 2026-12-19): "Priority slider" is now "Priority"
     expect([...inn.querySelectorAll('[data-inst-fact]')].map((e) => e.getAttribute('data-inst-fact')))
-      .toEqual(['Size', 'Priority', 'Backing']);
+      .toEqual(['Size', 'Priority', 'Backs']);
     // The Mill's card names what its chains turn out.
     const mill = container.querySelector(`#${institutionAnchor('Mill')}`);
     expect(mill.querySelector('[data-inst-fact="Flows into"]').textContent).toContain('Baked goods');

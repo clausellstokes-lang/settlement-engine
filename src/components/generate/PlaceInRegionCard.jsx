@@ -90,11 +90,7 @@ export default function PlaceInRegionCard() {
   return (
     <section data-testid="place-in-region-card" className="cr-section" aria-labelledby="cr-place">
       {heading}
-      <p className="sg-help-line">
-        {deityOffered
-          ? 'Choose where this settlement is born and who its people pray to. Both can change later.'
-          : 'Choose the campaign this settlement joins.'}
-      </p>
+      {deityOffered && <p className="sg-help-line">Choose where this settlement is born and who its people pray to. Both can change later.</p>}
 
       <div className="cr-grid">
         <label htmlFor="place-campaign" className="sg-field">

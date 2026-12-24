@@ -411,12 +411,10 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
           {mobile && (
             <div style={{ marginTop:2, display:'flex', alignItems:'baseline', gap:SP.xs, flexWrap:'wrap', fontSize:FS['14'], color:BODY }}>
               <span style={{ textTransform:'capitalize' }}>{TIER_LABELS[s.tier] || s.tier}</span>
-              {showStatus && (
+              {showStatus && isCanon && (
                 <>
                   <span aria-hidden="true" style={{ color:MUTED, marginInlineStart:-SP.xs }}>,</span>
-                  {isCanon
-                    ? <span style={{ ...rubric(mobile), color:GOLD_TXT }}>Canon</span>
-                    : <span style={{ color:SECOND }}>{t('lifecycle.labels.saved').toLowerCase()}</span>}
+                  <span style={{ ...rubric(mobile), color:GOLD_TXT }}>Canon</span>
                 </>
               )}
               {alreadyDestroyed && (
@@ -565,10 +563,8 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
             as before — the guard yields nothing. */}
         {!mobile && showStatus && (
         <td style={LEDGER_CELL}>
-          {/* THE FLOORS (FIXES 1, row i-42): "Saved" at 14 px, size only. */}
-          {isCanon
-            ? <span style={{ ...rubric(mobile), color:GOLD_TXT }}>Canon</span>
-            : <span style={{ fontSize:FS['14'], color:SECOND }}>{t('lifecycle.labels.saved')}</span>}
+          {/* every row is a saved settlement: one that is not canon says nothing here */}
+          {isCanon && <span style={{ ...rubric(mobile), color:GOLD_TXT }}>Canon</span>}
           {alreadyDestroyed && (
             <div style={{ ...rubric(mobile), color:swatch.danger, marginTop:2 }}>Destroyed</div>
           )}

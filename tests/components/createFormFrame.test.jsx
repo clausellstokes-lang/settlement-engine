@@ -82,8 +82,8 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
         // the owner's name (2026-12-09, "Do it"): the crumb "Create" is named "Back to Create" (its word and act kept);
         // the visible words "Designer mode", plain text and not a control, stand between it and the two modes and name
         // their group (aria-labelledby), where the group was "Generation mode" by an aria-label alone
-        const crumb = modes.querySelector('button[aria-label="Forge, back to Forge"]');
-        expect(crumb, 'the crumb is named "Forge, back to Forge"').not.toBeNull();
+        const crumb = modes.querySelector('button[aria-label="Back to Forge"]');
+        expect(crumb, 'the crumb is named "Back to Forge"').not.toBeNull();
         expect(crumb.textContent).toBe('Forge');
         expect(modes.querySelector('[aria-label="Create, change mode"]')).toBeNull();
         const group = modes.querySelector('[role="group"]');
@@ -210,7 +210,7 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
   // and no text set under 14 px in them. Until every part was rebuilt, a part not yet rebuilt was held equal byte for
   // byte to a base render taken at 4d1d4d2f2 (`createFormFrame.advancedDesk.base.json`, retired with that arm, E-133
   // row 4); the arm below holds the built form whole in its place.
-  const PARTS = ['Archetype', 'Foundations', 'Institutions, services and trade', 'Place in a campaign'];
+  const PARTS = ['Archetype', 'Foundations', 'Institutions, services and exports', 'Place in a campaign'];
   const seatTier = (tier) => useStore.setState({ ...INITIAL, settlement: null, wizardMode: 'advanced', auth: { ...INITIAL.auth, tier, role: 'user', user: { id: 'u1' } } }, true);
   const partsOf = (root) => [...root.querySelector('[data-testid="pre-gen-options"]').children];
   // Nothing in a rebuilt part draws a card, a band, a corner or a shadow, or sets text under 14 px (inline: the house
@@ -366,7 +366,7 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
       M.mobile = false;
       seatTier(tier);
       const { container } = render(<GenerateWizard isMobile={false} />);
-      const h2 = [...container.querySelectorAll('h2')].find((h) => h.textContent === 'Institutions, services and trade');
+      const h2 = [...container.querySelectorAll('h2')].find((h) => h.textContent === 'Institutions, services and exports');
       expect(h2, 'the constraints\' heading is the grammar\'s h2').toBeTruthy();
       const section = h2.parentElement;
       expect(section.matches('.sg-sheet section.cr-section')).toBe(true);
@@ -561,8 +561,7 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
       const h2 = section.firstElementChild;
       expect([h2.tagName, h2.firstChild.textContent, h2.querySelector('.cr-h2-note')?.textContent]).toEqual(['H2', 'Place in a campaign', 'Cartographer']);
       expect(section.getAttribute('aria-labelledby')).toBe(h2.id);
-      expect(h2.nextElementSibling.matches('p.sg-help-line')).toBe(true);
-      expect(h2.nextElementSibling.textContent.trim()).toBe('Choose the campaign this settlement joins.');
+      expect(section.querySelector('p.sg-help-line')?.textContent ?? '', 'the head says what the choice is; no line says it again').not.toMatch(/joins/);
       const fields = (root) => [...root.querySelectorAll('select')].map((sel) => {
         const field = sel.closest('.sg-field');
         expect(field?.parentElement.classList.contains('cr-grid'), `"${sel.id}" is a field of the page's grid`).toBe(true);

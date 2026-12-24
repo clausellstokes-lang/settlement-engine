@@ -58,7 +58,7 @@ export default function MailSettings({ settings, failed, retry, onChoose, blocks
             {bad === 'who' && fault}
           </>
         ) : failed ? (
-          <div role="alert" className="mail-acts mail-said--bad"><span>{W.loadFailed}</span><Button variant="secondary" onClick={retry} style={TALL}>{W.retry}</Button></div>
+          <div role="alert" className="mail-acts mail-said--bad"><span>This setting did not load.</span><Button variant="secondary" onClick={retry} style={TALL}>{W.retry}</Button></div>
         ) : null}
       </Section>
       {settings?.accountId && (
@@ -67,7 +67,6 @@ export default function MailSettings({ settings, failed, retry, onChoose, blocks
             <span data-allow-copy className="mail-id__text">{settings.accountId}</span>
             <Button variant="secondary" onClick={copy} style={TALL}>{copied ? W.copied : W.copy}</Button>
           </div>
-          <p className="mail-line">{W.yourIdUse}</p>
         </Section>
       )}
       {blocks.length > 0 && (

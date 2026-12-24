@@ -51,7 +51,7 @@ describe('TermsPage — Refunds and cancellation subsection', () => {
 
     // The verbatim refund semantics are preserved (spot-check the load-bearing
     // clauses the owner called out).
-    expect(container.textContent).toContain('its credit is returned automatically');
+    expect(container.textContent).toContain('its credits are returned automatically');
     expect(container.textContent).toContain('If you delete the settlement, your right to download its PDF goes with it.');
     expect(container.textContent).toContain('except where consumer law in your jurisdiction requires it');
 

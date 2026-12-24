@@ -84,9 +84,9 @@ export const ROWS = [
   ['RULED-4', 'D4', 'src/components/account/AccountDataPrivacySection.jsx', 'never overwriting unrelated work', 'Nothing you have is overwritten.'],
   ['RULED-4', 'D9', 'src/lib/accountData.js', 'could not be loaded. Please try again.', "'Your saved settlements did not load, so nothing was exported. Try again.'"],
   ['RULED-4', 'D11', 'src/components/account/AccountDataPrivacySection.jsx', 'Permanently remove all your saved content.', 'Delete every saved settlement or every campaign. This cannot be undone.'],
-  ['RULED-4', 'D12', 'src/components/account/AccountDataPrivacySection.jsx', 'This permanently removes', "{confirmWipe === 'settlements' && boughtPdf && ' Your right to download a PDF you bought goes with them.'}"],
+  ['RULED-4', 'D12', 'src/components/account/AccountDataPrivacySection.jsx', 'This permanently removes', "' Your right to download a PDF you bought goes with them.'"],
   // D15: RULED-5 withdrew RULED-4's D15; the line is ruled by message. The withdrawn line must be gone too.
-  ['BY-MESSAGE', 'D15', 'src/components/account/AccountDeleteAccount.jsx', 'This requests permanent deletion', 'This asks for your account to be deleted. After a {DELETION_GRACE_DAYS}-day grace period it is closed, any'],
+  ['BY-MESSAGE', 'D15', 'src/components/account/AccountDeleteAccount.jsx', 'This requests permanent deletion', 'After a {DELETION_GRACE_DAYS}-day grace period your account is closed, any subscription ends, and your'],
   ['BY-MESSAGE', 'D15', 'src/components/account/AccountDeleteAccount.jsx', 'and its saved work to be deleted', 'lists what is kept.'],
   ['RULED-4', 'D16', 'src/components/account/AccountDeleteAccount.jsx', 'Permanently delete', "            Delete account\n"],
   // X7 (D17's line, ruled by message after RULED-4's D17).
@@ -108,7 +108,7 @@ export const ROWS = [
   ['RULED-6', 'SQ2', 'src/copy/en.js', 'We will ask one of them at random', null],
   ['RULED-6', 'SQ7', 'src/copy/en.js', 'we will ask one of them at random', "you answer one of your two questions, chosen at random, to show the account is yours."],
   ['RULED-6', 'EP3', 'src/components/account/AccountEmailPreferencesSection.jsx', 'No consent setting was assumed.', "'Email preferences did not load.'"],
-  ['RULED-6', 'EP6', 'src/lib/emailPreferences.js', 'Rare, never a newsletter.', "description: 'Notes when a new feature ships.',"],
+  ['RULED-6', 'EP6', 'src/lib/emailPreferences.js', 'Rare, never a newsletter.', "description: 'Emails about new features.',"],
   ['RULED-6', 'EP8', 'src/lib/emailPreferences.js', "label: 'Realm activity'", null],
   // RULED-7 the Session Ledger and DS4's ledger half (the chair's ruling by measure: mounted only on the DM Screen).
   ['RULED-7', 'L1', 'src/components/tableLedger/TableLedgerPanel.jsx', '  return (\n    <Card title="The Session Ledger" kicker="At the table">', '  return (\n    <Card title="Session ledger">'],
@@ -116,9 +116,9 @@ export const ROWS = [
   ['RULED-7', 'L9', 'src/components/tableLedger/TableLedgerPanel.jsx', 'recorded, awaiting the world', '{tableEvents.length} to apply</span>'],
   ['RULED-7', 'L10', 'src/components/tableLedger/TableLedgerPanel.jsx', 'Let the world feel it', 'onClick={commitTableEvents}>Apply them</Button>'],
   ['RULED-4', 'DS4', 'src/components/tableLedger/TableLedgerPanel.jsx', 'Never fed to the engine.', 'Your words are kept as written; they do not change the effect.'],
-  ['RULED-6', 'X2', 'src/components/account/AccountDataPrivacySection.jsx', 'They will become unassigned', "{confirmWipe === 'campaigns' && ' The settlements in them stay in your Library.'}"],
+  ['RULED-6', 'X2', 'src/components/account/AccountDataPrivacySection.jsx', 'They will become unassigned', "' The settlements in them stay in your Library.'"],
   // The rows ruled by message: the privacy panel, Preferences, Profile, Support.
-  ['BY-MESSAGE', 'P5', 'src/components/PrivacySettings.jsx', 'NPC secrets, and notes are never collected', "Whatever you choose here, your campaign text and notes are never part of usage or research data."],
+  ['BY-MESSAGE', 'P5', 'src/components/PrivacySettings.jsx', 'NPC secrets, and notes are never collected', 'Whatever you choose here, usage and research data hold none of your campaign text or notes.'],
   ['BY-MESSAGE', 'P6', 'src/components/PrivacySettings.jsx', 'deleting your account erases your data', "You can change these settings at any time."],
   ['BY-MESSAGE', 'P7', 'src/components/PrivacySettings.jsx', 'so all telemetry is off regardless of these toggles', 'so these switches are off and no usage or research data is sent.'],
   ['BY-MESSAGE', 'P11', 'src/components/PrivacySettings.jsx', 'studies the anonymous structure of settlements', 'desc="SettlementForge studies the structure of settlements (sizes, counts, conditions) and their seeds, under a pseudonym, to make the forge better. It does not copy the names or text you write. It is off until you turn it on."'],
@@ -271,7 +271,7 @@ export const ROWS = [
   ['PLAIN-REST-1', '3566', 'src/components/howto/ForgeExactDemo.jsx', 'You can forge it yourself at the bottom of this page.', null],
   ['PLAIN-REST-1', '3570', 'src/components/howto/AboutManifesto.jsx', 'operations the engine can perform', '>Operations</A> lists the'],
   ['PLAIN-REST-1', '3574', 'src/components/howto/AboutManifesto.jsx', 'the engine finds the most', 'Change any of them and you get a different settlement.'],
-  ['PLAIN-REST-1', '3595', 'src/components/howto/AboutManifesto.jsx', 'the architecture below limits', 'From that dossier, AI writes the narration: the same town, told for the table. You can remove it.'],
+  ['PLAIN-REST-1', '3595', 'src/components/howto/AboutManifesto.jsx', 'the architecture below limits', 'From the finished dossier, AI writes the narration: the same town, told for the table. You can remove it.'],
   ['PLAIN-REST-1', '3596', 'src/components/howto/AboutManifesto.jsx', 'the facts the engine already derived', 'The Surveyor is the AI you ask about a settlement. It answers from the settlement’s own facts.'],
   ['PLAIN-REST-1', '3601', 'src/components/howto/AboutManifesto.jsx', 'tell us what you were looking at', 'and say what you were looking at.'],
   ['PLAIN-REST-1', '3603', 'src/components/howto/AboutManifesto.jsx', 'our support inbox', '>by email</A>'],

@@ -134,7 +134,7 @@ export function disasterReadinessScore(r) {
  * Economy tab's row, and its siege reading is the Food endurance line beside these bars (the
  * owner's word, 2026-11-03; tests/domain/defenseWordsFindings.test.js pins the tab's silence).
  */
-export const FAMINE_SENTENCE = 'In famine. Hunger is the disaster this row grades, and it has already come.';
+export const FAMINE_SENTENCE = 'The famine has already come.';
 
 /**
  * The healer named by what it is: a monastic house's infirmary, or a healer.

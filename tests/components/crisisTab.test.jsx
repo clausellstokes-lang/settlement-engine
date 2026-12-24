@@ -194,8 +194,8 @@ describe('the Overview points at the Crisis tab (one home)', () => {
     const nav = vi.fn();
     const dm = render(<OverviewTab settlement={s} narrativeNote={null} onNavigateTab={nav} />);
     const pointer = dm.getByTestId('overview-crisis-pointer');
-    for (const e of s.stress) expect(pointer.textContent).toContain(crisisNamePrinted(e.label)); // RE-AIMED (row 494)
-    expect(dm.container.textContent).toContain('Active crisis');
+    for (const e of s.stress) expect(pointer.textContent.toLowerCase()).toContain(crisisNamePrinted(e.label).toLowerCase()); // RE-AIMED (row 494): the crises stand in one sentence
+    expect(dm.container.textContent).toContain(s.stress.length > 1 ? 'Active crises' : 'Active crisis');
     expect(dm.container.textContent).not.toContain(s.stress[0].summary); // anchored: the pointer names this crisis above
     fireEvent.click(within(pointer).getByRole('button', { name: CRISIS_PAGE_COPY.pointer }));
     expect(nav).toHaveBeenCalledWith('crisis');

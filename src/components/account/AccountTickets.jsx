@@ -393,15 +393,12 @@ export default function AccountTickets({ operatorMessage = null }) {
           <div style={{ display: 'flex', flexDirection: 'column', maxHeight: 320, overflowY: 'auto' }}>
             {loading ? (
               <div style={{ textAlign: 'center', padding: SP.md, color: BODY, fontSize: FS['14'] }}>Loading this ticket…</div>
-            ) : events.length === 0 ? (
-              <div style={{ fontSize: FS['14'], color: BODY }}>No replies yet.</div>
             ) : events.map((ev) => {
               const fromAgent = ev.author_role && ev.author_role !== 'user';
               return (
                 <div key={ev.id} style={{ padding: `${SP.sm}px 0`, borderTop: '1px solid var(--oc-ink-hairline)' }}>
                   <div style={{ fontSize: FS['14'], color: BODY, fontFamily: sans, marginBottom: 2 }}>
-                    {fromAgent ? 'Support' : 'You'}
-                    {ev.kind === 'status_change' ? ' · update' : ''}
+                    {ev.author_role === 'automatic' ? 'SettlementForge' : fromAgent ? 'Support' : 'You'}
                   </div>
                   <div style={{ fontSize: FS['14'], color: INK, lineHeight: 1.5, whiteSpace: 'pre-wrap' }}>{ev.kind === 'status_change' ? statusLine(ev.body) : ev.body}</div>
                 </div>

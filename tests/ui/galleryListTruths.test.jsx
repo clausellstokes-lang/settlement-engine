@@ -50,7 +50,7 @@ describe('a list that comes whole (rows 92 and 93)', () => {
 describe('an empty list of one\'s own says how it fills (row 106)', () => {
   test('"Only yours", at a desk and on a phone', () => {
     list({ filters: { mine: true } });
-    expect(screen.getByText('You have shared no settlements yet. Share one from its page, under Community, Sharing.')).toBeTruthy();
+    expect(screen.getByText('You have shared no settlements yet. Share one from its page, under “Community”, “Sharing”.')).toBeTruthy();
     cleanup();
     H.narrow = 390;
     list({ filters: { mine: true } });

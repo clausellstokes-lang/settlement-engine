@@ -20,14 +20,16 @@ async function readEngineGenerations() {
 export default function EngineGenerationsLine({ read = readEngineGenerations } = {}) {
   const { error, data: rows } = useAsked('engine_generations', read);
   const style = { margin: `0 0 ${SP.sm}px`, fontSize: FS.sm, color: SECOND, fontFamily: sans };
-  if (error) return <p data-testid="engine-generations-line" style={style}>Engine generations: couldn’t load ({error}). (Needs migration 205 deployed.)</p>;
-  if (!rows) return <p data-testid="engine-generations-line" style={style}>Engine generations: loading…</p>;
+  if (error) return <p data-testid="engine-generations-line" style={style}>Forging on the server: the count did not load. Reload the page.</p>;
+  if (!rows) return <p data-testid="engine-generations-line" style={style}>Reading this count…</p>;
   const today = rows.reduce((sum, r) => sum + num(r.generations_today), 0);
   const month = rows.reduce((sum, r) => sum + num(r.generations_month), 0);
-  const parts = rows.map((r) => `${r.op} ${r.outcome} ${fmtInt(r.generations_today)} / ${fmtInt(r.generations_month)}`);
+  const missed = rows.filter((r) => r.outcome !== 'ok'); // refused or failed: every outcome but one
+  const missedToday = missed.reduce((sum, r) => sum + num(r.generations_today), 0);
+  const missedMonth = missed.reduce((sum, r) => sum + num(r.generations_month), 0);
   return (
     <p data-testid="engine-generations-line" style={style}>
-      Engine generations (today / this month): {fmtInt(today)} / {fmtInt(month)}{parts.length ? `; ${parts.join(' · ')}` : ''}
+      Forging on the server: {fmtInt(today)} calls today, {fmtInt(month)} this month. Failed or refused: {fmtInt(missedToday)} today, {fmtInt(missedMonth)} this month.
     </p>
   );
 }

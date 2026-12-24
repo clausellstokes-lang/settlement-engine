@@ -5,8 +5,8 @@
  *
  * Contract under test (Admin = desktop-only per the read-mostly matrix):
  *
- *   1. On mobile, the dense operator toolset (User Management ledger, User
- *      Search, Gallery Reports, Support Queue, and the Insights dashboards)
+ *   1. On mobile, the dense operator toolset (Accounts ledger, User
+ *      Search, Reports, Support Queue, and the Insights dashboards)
  *      defers behind a DesktopOnlyGate — none of those panels mount.
  *   2. On mobile, the read-only 3-KPI orientation strip STILL renders (Total
  *      Users / Premium / Credits Pool) — the read snapshot the matrix keeps.
@@ -98,12 +98,12 @@ describe('AdminPanel — mobile defer-to-desktop gate', () => {
     expect(queryByTestId('admin-sim-tuning-panel')).toBeNull();
 
     // The desktop gate panel is present (its copy speaks to a larger screen).
-    expect(getByText(/best on desktop/i)).toBeTruthy();
+    expect(getByText(/open on a wider screen/i)).toBeTruthy();
 
     // The read-only KPI orientation strip still renders from the mount fetch.
-    expect(getByText('Total Users')).toBeTruthy();
-    expect(getByText('Premium')).toBeTruthy();
-    expect(getByText('Credits Pool')).toBeTruthy();
+    expect(getByText('Accounts')).toBeTruthy();
+    expect(getByText('Cartographer and Founder')).toBeTruthy();
+    expect(getByText('Credits on all accounts')).toBeTruthy();
   });
 
   test('desktop: the full management stack mounts and no desktop gate appears', async () => {
@@ -121,8 +121,8 @@ describe('AdminPanel — mobile defer-to-desktop gate', () => {
     await openTab(utils, SERVER);
     expect(getByTestId('admin-sim-tuning-panel')).toBeTruthy();
 
-    // No "best on desktop" gate anywhere on the desktop render.
-    expect(queryByText(/best on desktop/i)).toBeNull();
+    // No "wider screen" gate anywhere on the desktop render.
+    expect(queryByText(/open on a wider screen/i)).toBeNull();
     // Sanity: the inline-edit ledger search box (a write surface) is present on
     // desktop only.
     expect(queryByTestId).toBeTruthy();
@@ -173,7 +173,7 @@ describe('AdminPanel shell — KPI strip and mobile gate (T7 survey)', () => {
     let utils;
     await act(async () => { utils = render(<AdminPanel />); });
     const alert = utils.getByRole('alert');
-    expect(alert.textContent).toMatch(/Insufficient privileges/);
+    expect(alert.textContent).toBe('The figures did not load. Press “Reload the figures”.');
     errorSpy.mockRestore();
   });
 
@@ -184,7 +184,7 @@ describe('AdminPanel shell — KPI strip and mobile gate (T7 survey)', () => {
     let utils;
     await act(async () => { utils = render(<AdminPanel />); });
     const before = actionsCalled().filter((a) => a === 'get_stats').length;
-    await act(async () => { fireEvent.click(utils.getByRole('button', { name: /refresh/i })); });
+    await act(async () => { fireEvent.click(utils.getByRole('button', { name: /reload the figures/i })); });
     expect(actionsCalled().filter((a) => a === 'get_stats').length).toBe(before + 1);
   });
 
@@ -213,8 +213,8 @@ describe('AiPricingResyncPanel — cron status, toggle, dry run, refusal (T7 sur
     const Panel = await loadPricing();
     let utils;
     await act(async () => { utils = render(<Panel />); });
-    expect(utils.getByText('Disabled')).toBeTruthy();
-    await act(async () => { fireEvent.click(utils.getByRole('button', { name: /^enable$/i })); });
+    expect(utils.getByText('Off')).toBeTruthy();
+    await act(async () => { fireEvent.click(utils.getByRole('button', { name: /^turn on$/i })); });
     expect(invoke).toHaveBeenCalledWith('admin-actions', { body: { action: 'ai_pricing_cron_set', enabled: true } });
   });
 
@@ -225,13 +225,13 @@ describe('AiPricingResyncPanel — cron status, toggle, dry run, refusal (T7 sur
     const Panel = await loadPricing();
     let utils;
     await act(async () => { utils = render(<Panel />); });
-    await act(async () => { fireEvent.click(utils.getByRole('button', { name: /resync ai pricing/i })); });
+    await act(async () => { fireEvent.click(utils.getByRole('button', { name: /^(read|update) the prices$/i })); });
     expect(invoke).toHaveBeenCalledWith('admin-actions', { body: { action: 'ai_pricing_resync', dryRun: true } });
-    expect(utils.getByText(/dry run \(nothing written\)/i)).toBeTruthy();
-    fireEvent.click(utils.getByLabelText(/dry run \(preview without writing\)/i));
-    await act(async () => { fireEvent.click(utils.getByRole('button', { name: /resync ai pricing/i })); });
+    expect(utils.getByText(/preview: nothing was changed/i)).toBeTruthy();
+    fireEvent.click(utils.getByLabelText(/only show what would change/i));
+    await act(async () => { fireEvent.click(utils.getByRole('button', { name: /^(read|update) the prices$/i })); });
     expect(invoke).toHaveBeenCalledWith('admin-actions', { body: { action: 'ai_pricing_resync', dryRun: false } });
-    expect(utils.getByText(/^applied$/i)).toBeTruthy();
+    expect(utils.getByText(/^saved$/i)).toBeTruthy();
   });
 
   test('a refused resync and a refused cron status are both shown', async () => {
@@ -242,7 +242,7 @@ describe('AiPricingResyncPanel — cron status, toggle, dry run, refusal (T7 sur
     const Panel = await loadPricing();
     let utils;
     await act(async () => { utils = render(<Panel />); });
-    await act(async () => { fireEvent.click(utils.getByRole('button', { name: /resync ai pricing/i })); });
+    await act(async () => { fireEvent.click(utils.getByRole('button', { name: /^(read|update) the prices$/i })); });
     const alerts = utils.getAllByRole('alert').map((n) => n.textContent);
     expect(alerts.some((t) => /Insufficient privileges/.test(t))).toBe(true);
     expect(alerts.some((t) => /Admin action failed/.test(t))).toBe(true);
@@ -268,22 +268,23 @@ describe('the errors of "What’s wrong": alert, rows, refusal (T7 survey)', () 
         ? [{ signature: 'TypeError: x', message: 'x is undefined', place: 'a.js:1', n: 5, visits: 2, last_seen: '2026-10-30T11:00:00Z' }] : [] }, error: null }),
     });
     expect(invoke).toHaveBeenCalledWith('admin-actions', { body: { action: 'get_client_error_dashboard' } });
-    expect(utils.getByRole('alert').textContent).toMatch(/over the alert threshold of 3/);
+    expect(utils.getByRole('alert').textContent).toMatch(/The alert goes off above 3 kinds/);
     expect(utils.getByText('x is undefined')).toBeTruthy();
   });
 
   test('a refusal of each read is shown in its own place', async () => {
     const refused = { data: { error: 'Admin action failed' }, error: null };
     const utils = await openErrors({ get_client_error_dashboard: refused, get_usage_report: refused });
-    expect(utils.getByText(/the last hour could not be loaded: admin action failed/i)).toBeTruthy();
-    expect(utils.getAllByText(/this could not be loaded: admin action failed/i).length).toBeGreaterThan(0);
+    expect(utils.getByText(/the errors of the last hour did not load/i)).toBeTruthy();
+    expect(utils.getAllByText(/this report did not load/i).length).toBeGreaterThan(0);
   });
 
-  test('the empty state is one line, and the line beneath names the dates that were read', async () => {
+  test('the empty state is one line, and the dates stand in the filters alone', async () => {
     const utils = await openErrors();
     const errors = utils.getByRole('region', { name: 'Errors' });
     expect(errors.textContent).toMatch(/Nothing recorded in this time\./);
-    expect(errors.textContent).toMatch(/From \d{4}-\d{2}-\d{2} to \d{4}-\d{2}-\d{2}/);
+    expect(errors.textContent).not.toMatch(/\d{4}-\d{2}-\d{2}/); // anchored: the empty line was read above
+    expect(utils.getByText('Days are in UTC.')).toBeTruthy();
   });
 });
 
@@ -313,7 +314,7 @@ describe('AdminPanel — the support door (T9)', () => {
   test('a support account sees exactly what the server grants it: figures, the support console, the queue, the dashboards', async () => {
     const utils = await renderAs('support');
     // The header figures (get_stats is granted to support).
-    expect(utils.getByText('Total Users')).toBeTruthy();
+    expect(utils.getByText('Accounts')).toBeTruthy();
     // Only granted reads ran: the figures and the usage reports.
     expect([...new Set(actionsCalled())].sort()).toEqual(['get_stats', 'get_usage_report']);
     const headings = () => utils.getAllByRole('heading', { level: 2 }).map((h) => h.textContent);
@@ -327,9 +328,9 @@ describe('AdminPanel — the support door (T9)', () => {
     expect(utils.getByTestId('admin-users-panel').getAttribute('data-support-desk')).toBe('true');
     // Gallery reports ride privileged RPCs.
     expect(utils.queryByTestId('gallery-moderation-panel')).toBeNull();
-    expect(headings()).toEqual(['User Management', 'Support Queue']);
+    expect(headings()).toEqual(['Accounts', 'Support tickets']);
     expect([...new Set(actionsCalled())].sort()).toEqual(['get_stats', 'get_usage_report']);
-    expect(utils.queryByText(/access denied/i)).toBeNull();
+    expect(utils.queryByText(/only the settlementforge team can open this page/i)).toBeNull();
   });
 
   test('a developer sees every panel, with the full (not support-desk) user console', async () => {
@@ -339,16 +340,16 @@ describe('AdminPanel — the support door (T9)', () => {
     await openTab(utils, ACCOUNTS);
     expect(utils.getByTestId('admin-users-panel').getAttribute('data-support-desk')).toBe('false');
     for (const id of ['support-queue-panel', 'gallery-moderation-panel']) expect(utils.getByTestId(id), id).toBeTruthy();
-    for (const h of ['Broadcast Messages', 'Gallery Reports']) expect(headings(), h).toContain(h);
+    for (const h of ['Messages to everyone', 'Reports']) expect(headings(), h).toContain(h);
     await openTab(utils, SERVER);
     expect(utils.getByTestId('admin-sim-tuning-panel')).toBeTruthy();
-    for (const h of ['Operational Obligations', 'AI Pricing']) expect(headings(), h).toContain(h);
-    expect(utils.getByText('Total Users')).toBeTruthy();
+    for (const h of ['Deletions, refunds and payments', 'AI prices']) expect(headings(), h).toContain(h);
+    expect(utils.getByText('Accounts')).toBeTruthy();
   });
 
   test('a plain user is refused and no panel mounts', async () => {
     const utils = await renderAs('user');
-    expect(utils.getByText(/access denied/i)).toBeTruthy();
+    expect(utils.getByText(/only the settlementforge team can open this page/i)).toBeTruthy();
     expect(utils.queryByTestId('support-queue-panel')).toBeNull();
     expect(utils.queryByTestId('admin-users-panel')).toBeNull();
     expect(utils.queryByTestId('usage-tab-overview')).toBeNull();
@@ -356,9 +357,9 @@ describe('AdminPanel — the support door (T9)', () => {
 
   test('support on a phone meets the desktop gate with its own words above the figures', async () => {
     const utils = await renderAs('support', { mobile: true });
-    expect(utils.getByText(/best on desktop/i)).toBeTruthy();
-    expect(utils.getByText(/support queue, account lookup, and the usage dashboards/i)).toBeTruthy();
-    expect(utils.getByText('Total Users')).toBeTruthy();
+    expect(utils.getByText(/open on a wider screen/i)).toBeTruthy();
+    expect(utils.getByText(/on a phone you see only the figures above/i)).toBeTruthy();
+    expect(utils.getByText('Accounts')).toBeTruthy();
     expect([...new Set(actionsCalled())]).toEqual(['get_stats']);
   });
 });

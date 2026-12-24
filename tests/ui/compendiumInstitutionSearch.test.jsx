@@ -98,12 +98,13 @@ describe('H6 — institutions in the global search', () => {
 // based on string matching"): plain, case-insensitive substring over the name and category a
 // result row shows — no fuzzy ranking, no keyword-only hits, no prefix-only rule, no cap.
 describe('H8 — the landing search matches by string', () => {
-  it('lists exactly the entries whose name or category contains the string', async () => {
+  it('lists exactly the entries whose name, category or other name contains the string', async () => {
     const { matchCompendium } = await import('../../src/components/compendium/CompendiumGlobalSearch.jsx');
     const index = compendiumGlobalSearchIndex();
     for (const q of ['inn', 'WATCH', 'theocracy', 'mill', 'ion']) {
       const want = index.filter((e) => `${e.term}`.toLowerCase().includes(q.toLowerCase())
-        || `${e.category}`.toLowerCase().includes(q.toLowerCase()));
+        || `${e.category}`.toLowerCase().includes(q.toLowerCase())
+        || (e.also || []).some((n) => n.toLowerCase().includes(q.toLowerCase())));
       const got = matchCompendium(q, index);
       expect(new Set(got), q).toEqual(new Set(want));
       expect(got.length, q).toBe(want.length);

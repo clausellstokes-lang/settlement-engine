@@ -25,12 +25,12 @@ import {
   sans,
 } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize } from '../../design/proseScale.js';
+import { chromeFontSize } from '../../design/proseScale.js'; import { accountDate } from '../../lib/accountDates.js';
 
 const SOURCE_LABEL = Object.freeze({
   account_deletion: 'Account deletion',
   payment_refund: 'Payment refund',
-  stripe_webhook: 'Stripe webhook',
+  stripe_webhook: 'Messages from Stripe',
 });
 
 const SEVERITY_COLOR = Object.freeze({
@@ -59,11 +59,33 @@ function finiteCount(value) {
 /** @param {unknown} seconds @returns {string} */
 function ageLabel(seconds) {
   const value = finiteCount(seconds);
-  if (value < 60) return `${value}s`;
-  if (value < 3600) return `${Math.floor(value / 60)}m`;
-  if (value < 86400) return `${Math.floor(value / 3600)}h`;
-  return `${Math.floor(value / 86400)}d`;
+  if (value < 60) return counted(value, 'second');
+  if (value < 3600) return counted(Math.floor(value / 60), 'minute');
+  if (value < 86400) return counted(Math.floor(value / 3600), 'hour');
+  return counted(Math.floor(value / 86400), 'day');
 }
+
+/** @param {number} n @param {string} unit */
+function counted(n, unit) { return `${n} ${unit}${n === 1 ? '' : 's'}`; }
+
+/** The figures of a queue, by the names the server gives them (migration 182). */
+const FIGURE_NAMES = Object.freeze({
+  open: 'Open', due: 'Due now', retrying: 'Being tried again', processing: 'In progress', leased: 'In progress',
+  staleLeases: 'Stuck', highAttempt: 'Tried many times', warningAgeBreaches: 'Late', criticalAgeBreaches: 'Very late',
+  maxAttempts: 'Most tries', oldestOpenSeconds: 'Oldest', oldestProcessingSeconds: 'Oldest in progress',
+  requiresAction: 'Needs action in Stripe', terminalFailed: 'Failed or cancelled',
+});
+const SEVERITY_NAMES = Object.freeze({ healthy: 'All well', warning: 'Something is waiting', critical: 'Something needs you' });
+const STATUS_NAMES = Object.freeze({
+  pending: 'Waiting', retry: 'Being tried again', processing: 'In progress',
+  requires_action: 'Needs action in Stripe', failed: 'Failed', canceled: 'Cancelled',
+});
+const REASON_NAMES = Object.freeze({
+  due: 'Due now', retrying: 'Being tried again', stale_lease: 'Stuck', high_attempt: 'Tried many times',
+  warning_age: 'Late', critical_age: 'Very late', requires_action: 'Needs action in Stripe', terminal_failed: 'Failed or cancelled',
+});
+/** A code the server adds before it has a name here. @param {string} code */
+const asWords = (code) => { const said = String(code || '').replace(/([A-Z])/g, ' $1').replaceAll('_', ' ').toLowerCase().trim(); return said ? said[0].toUpperCase() + said.slice(1) : ''; };
 
 function QueueSummary({ label, facts }) {
   const mobile = useIsMobile();
@@ -85,11 +107,11 @@ function QueueSummary({ label, facts }) {
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: SP.sm, marginTop: 4 }}>
         {visibleFacts.length === 0 ? (
           <span style={{ fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), color: MUTED }}>
-            No active obligations.
+            Nothing open.
           </span>
         ) : visibleFacts.map(([key, value]) => (
           <span key={key} style={{ fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), color: BODY }}>
-            {key.replace(/([A-Z])/g, ' $1').toLowerCase()} {finiteCount(value)}
+            {FIGURE_NAMES[key] || asWords(key)} {key.endsWith('Seconds') ? ageLabel(value) : finiteCount(value)}
           </span>
         ))}
       </div>
@@ -125,7 +147,7 @@ export default function AdminOperationalHealthPanel() {
     } catch (loadError) {
       setHealth(null);
       setAttention([]);
-      setError(loadError?.message || 'Operational health could not be loaded.');
+      setError(loadError?.message || 'This did not load. Press “Reload”.');
     } finally {
       setLoading(false);
     }
@@ -158,16 +180,16 @@ export default function AdminOperationalHealthPanel() {
       if (data?.error) throw new Error(data.error);
       await load();
     } catch (ackError) {
-      setError(ackError?.message || 'Acknowledgement could not be recorded.');
+      setError(ackError?.message || 'The mark was not saved. Try again.');
     } finally {
       setBusyKey(null);
     }
   }, [load, notes]);
 
-  const severity = health?.severity || 'unknown';
+  const severity = health?.severity || '';
 
   return (
-    <section aria-label="Operational obligation health">
+    <section aria-label="Deletions, refunds and payments">
       <div style={{
         display: 'flex',
         alignItems: 'baseline',
@@ -184,25 +206,25 @@ export default function AdminOperationalHealthPanel() {
             textTransform: 'uppercase',
             letterSpacing: '0.06em',
           }}>
-            {severity}
+            {severity && (SEVERITY_NAMES[severity] || asWords(severity))}
           </span>
           <span style={{
-            marginLeft: SP.sm,
+            marginLeft: severity ? SP.sm : 0,
             color: MUTED,
             fontFamily: sans,
             fontSize: chromeFontSize(FS.xs, mobile),
           }}>
-            Acknowledged work remains active until its worker completes it.
+            Marking a line as seen changes nothing else. It leaves when its work is done.
           </span>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm }}>
           {refreshedAt && (
             <span style={{ color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile) }}>
-              refreshed {new Date(refreshedAt).toLocaleString('en-US')}
+              Read on {accountDate(refreshedAt)}
             </span>
           )}
           <Button variant="ghost" size="sm" busy={loading} onClick={load}>
-            Refresh
+            Reload
           </Button>
         </div>
       </div>
@@ -232,21 +254,10 @@ export default function AdminOperationalHealthPanel() {
             facts={health.paymentRefund}
           />
           <QueueSummary
-            label="Stripe webhook"
+            label="Messages from Stripe"
             facts={health.stripeWebhook}
           />
         </div>
-      )}
-
-      {!loading && !error && health && attention.length === 0 && (
-        <p style={{
-          margin: `${SP.sm}px 0 0`,
-          color: MUTED,
-          fontFamily: sans,
-          fontSize: FS.sm,
-        }}>
-          No obligation currently needs operator attention.
-        </p>
       )}
 
       {attention.length > 0 && (
@@ -264,11 +275,11 @@ export default function AdminOperationalHealthPanel() {
               overflow: 'hidden',
               clip: 'rect(0 0 0 0)',
             }}>
-              Durable obligations that need operator attention
+              What needs you
             </caption>
             <thead>
               <tr style={{ background: CARD_HDR }}>
-                {['Source', 'State', 'Reason', 'Age', 'Attempts', 'Acknowledgement'].map((column) => (
+                {['Kind', 'State', 'Reason', 'Age', 'Tries', 'Seen'].map((column) => (
                   <th
                     key={column}
                     scope="col"
@@ -294,10 +305,10 @@ export default function AdminOperationalHealthPanel() {
                       {SOURCE_LABEL[item.source] || item.source}
                     </td>
                     <td style={TABLE_CELL_STYLE}>
-                      {item.status}
+                      {STATUS_NAMES[item.status] || asWords(item.status)}
                     </td>
                     <td style={TABLE_CELL_STYLE}>
-                      {String(item.reason || '').replaceAll('_', ' ')}
+                      {REASON_NAMES[item.reason] || asWords(item.reason)}
                     </td>
                     <td style={TABLE_CELL_STYLE}>
                       {ageLabel(item.age_seconds)}
@@ -322,14 +333,14 @@ export default function AdminOperationalHealthPanel() {
                             busy={busyKey === key}
                             onClick={() => acknowledge(item, true)}
                           >
-                            Clear
+                            Mark as not seen
                           </Button>
                         </div>
                       ) : (
                         <div style={{ display: 'flex', alignItems: 'center', gap: SP.xs }}>
                           <input
                             aria-label={
-                              `Operator note for ${SOURCE_LABEL[item.source] || item.source}`
+                              `Note on ${SOURCE_LABEL[item.source] || item.source}`
                             }
                             value={notes[key] || ''}
                             maxLength={1000}
@@ -354,7 +365,7 @@ export default function AdminOperationalHealthPanel() {
                             busy={busyKey === key}
                             onClick={() => acknowledge(item, false)}
                           >
-                            Acknowledge
+                            Mark as seen
                           </Button>
                         </div>
                       )}

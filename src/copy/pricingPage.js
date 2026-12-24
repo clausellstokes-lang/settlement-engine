@@ -39,7 +39,7 @@ export const pricingPage = {
     serviceLine: 'Set a realm to living. When you come back, time has passed: wars resolved, prices moved, chronicles written.',
     surveyor: {
       name: 'Surveyor AI tasks',
-      lead: 'The Surveyor comes with Cartographer. Narration needs only credits, on any plan.',
+      lead: 'The Surveyor, the AI you ask about a settlement, comes with Cartographer. Narration needs only credits, on any plan.',
       body: 'An analyst for your world, prose briefs, session interpretation, and construction from intent, for Cartographer accounts. Every task has a set price. It proposes and never writes canon.',
       byok: 'With your own Anthropic key, Anthropic bills you for the AI, and each task still costs its credits.',
       menuLink: 'See the task menu',
@@ -117,7 +117,7 @@ export const pricingPage = {
     engineNote: 'Every plan forges settlements the same way.',
     // The plan table's head: its first column's word; each plan's own head is the plan's name
     // (config/pricing.js), printed once. `action` heads the buttons' row for a screen reader only.
-    columns: { feature: 'Capability', action: 'Action' },
+    columns: { feature: 'Feature', action: 'Action' },
     areas: {
       'world-generation': 'Settlements',
       'simulation':       'Realm',
@@ -177,7 +177,7 @@ export const pricingPage = {
         q: 'What happens to my settlements if I cancel?',
         // The honest data-longevity answer (migration 023's actual semantics):
         // over-cap saves get a retention window, not silent survival.
-        a: 'Your saved settlements are frozen, and you can reactivate up to {freeSaves}. The rest can be exported for {retentionMonths} months, then are deleted. A settlement whose PDF you bought is kept. Campaigns are frozen too. Subscribe again within {retentionMonths} months and everything comes back.',
+        a: 'When the period you paid for ends, your saved settlements are frozen, and you can reactivate up to {freeSaves}. The rest can be exported for {retentionMonths} months, then are deleted. A settlement whose PDF you bought is kept. Campaigns are frozen too. Subscribe again within {retentionMonths} months and everything comes back.',
       },
       {
         q: 'What if an AI task fails?',

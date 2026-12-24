@@ -79,7 +79,7 @@ describe('WizardEmptyState — Create-page demotion', () => {
     );
     // ONE card (the merged Create section) holds BOTH the instant-generator hero
     // and the one way to the form where two cards used to stack.
-    const card = container.querySelector('section[aria-label="Forge a settlement"]');
+    const card = container.querySelector('[data-testid="home-hero"]')?.closest('section');
     expect(card).toBeTruthy();
     expect(within(card).getByTestId('home-hero')).toBeTruthy();
     expect(within(card).getByText('Designer mode')).toBeTruthy();

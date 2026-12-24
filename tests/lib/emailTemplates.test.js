@@ -118,7 +118,7 @@ describe('Tier 8.5 — Voice contract (anti-AI positioning lives in emails too)'
   // MOVED (STRICT L 1, row 4, ruled by the chair 2026-12-16): the one list's words.
   it('welcome email states the free plan\'s saves, as the hosted list rules it', () => {
     const text = TEMPLATES.welcome.text;
-    expect(text).toContain('A free account keeps three saved settlements. Cartographer keeps any number.');
+    expect(text).toContain('A free account keeps three saved settlements.\nCartographer, the paid plan, keeps any number.');
   });
 
   it('the retention warning writes its date out', () => {

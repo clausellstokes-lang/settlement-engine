@@ -158,7 +158,7 @@ describe('a refusal', () => {
     await expect(mail.sendPrivateMessage({ key: 'k', body: 'a', thread: 't' })).rejects.toMatchObject({ name: 'MailError', code });
   });
   it('words the site does not take are refused as a message, never as a comment', () => {
-    expect(refusalWords('mail_words')).toBe("This message can't be sent. If this is wrong, write to Support.");
+    expect(refusalWords('mail_words')).toBe("That wording cannot be sent. If this is wrong, write to Support.");
   });
   it('any other error, and a site with no backend, read `other`', async () => {
     refuse('permission denied for function send_private_message');

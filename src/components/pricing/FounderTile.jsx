@@ -98,8 +98,8 @@ export default function FounderTile() {
       <h3 className="acct-section__title" style={{ margin: 0 }}>The Founders&rsquo; Hall</h3>
       <div style={{ marginTop: SP.sm, fontFamily: sans, fontSize: FS['14'], lineHeight: 1.55, color: BODY }}>
         {chairsHeld !== null && <div>{chairsHeld} of {FOUNDER_SEAT_CAP} chairs held.</div>}
-        <div>A chair is a place in the credits.</div>
-        <div>{FOUNDER_SEAT_CAP} chairs, given by invitation.</div>
+        <div>A chair is a place in the Founders’ credits.</div>
+        <div>Chairs are given by invitation.</div>
       </div>
       <p style={{ margin: `${SP.md}px 0 0` }}>
         <a href={viewToPath('founders')} onClick={handleClick} className="sg-btn sg-btn--plain">Request a chair</a>

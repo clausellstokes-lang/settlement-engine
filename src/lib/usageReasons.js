@@ -41,7 +41,7 @@ export function townPageCode(kind) {
 
 /** The choices of the Forge form, by the settings they write. */
 const CHOICES = Object.freeze(['sett_type', 'population', 'culture', 'trade_route_access', 'terrain_override', 'monster_threat', 'magic_exists',
-  'selected_stresses', 'nearby_resources', 'nearby_resources_state', 'content_boundaries', 'settlement_age_mode', 'settlement_age_years',
+  'selected_stresses', 'nearby_resources', 'nearby_resources_state', 'content_profile', 'content_boundaries', 'settlement_age_mode', 'settlement_age_years',
   'priority_economy', 'priority_military', 'priority_magic', 'priority_religion', 'priority_criminal', 'custom_name', 'use_custom_content',
   'target_campaign_id', 'primary_deity_ref', 'other']);
 /** @param {string} key a setting of the form */

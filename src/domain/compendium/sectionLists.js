@@ -88,7 +88,7 @@ export const EXPORTS_IMPORTS = Object.freeze(/** @type {const} */ ([
 // ── Magic and religion ──────────────────────────────────────────────────────
 
 export const WORKS_HEAD = 'What magic can make up for';
-export const WORKS_TEXT = 'Where a settlement runs short of food, timber or medicine, magic can supply part of it: druids the most, then temples, then mages. Under a siege a teleportation circle still brings food in, and an airship half as much.';
+export const WORKS_TEXT = 'Where a settlement runs short of food, timber or medicine, magic can supply part of it. Druids supply the most food and timber, temples some food and medicine, and mages a little food and timber. Under a siege a teleportation circle still brings food in, and an airship half as much.';
 export const CULTURE_HEAD = 'Cultural tradition';
 export const GODS_HEAD = 'Gods';
 

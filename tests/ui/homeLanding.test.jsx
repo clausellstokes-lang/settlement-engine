@@ -725,7 +725,8 @@ describe('HomeLanding: the journey is square plates in hairline frames (site-pag
       expect(card.style.boxShadow || 'none', `${name.textContent}: no shadow`).toBe('none');
       expect(name.style.color, name.textContent).toBe('rgb(251, 245, 230)');
       if (want.badge) expect(head.children[1].firstElementChild.lastElementChild.style.color, name.textContent).toBe(want.badge);
-      else expect(head.children, name.textContent).toHaveLength(1);
+      // while purchases are shut the plan that waits says so beside its name
+      else expect([...head.children].slice(1).map((c) => c.textContent), name.textContent).toEqual(['Available at launch']);
       expect(body.style.color, name.textContent).toBe('rgba(251, 245, 230, 0.85)');
     }
     const mark = cards[1].children[1].firstElementChild;
@@ -1002,12 +1003,25 @@ describe('HomeLanding: the two ruled cuts (site-page landing 9, unit 4), as the 
 // published rows (three or more in the Gallery); over the curated strip no paragraph. A case for each state.
 describe('HomeLanding: the Gallery\'s copy line stands over the published rows alone (X-3 4 (a) (i))', () => {
   const line = 'With Cartographer, import into your Library a settlement whose maker allows it.';
-  test('three or more published rows: the line prints once, above the rows', async () => {
+  const three = () => {
     galleryRows.items = [
       { slug: 'ashford-9f2',    name: 'Ashford-on-Vell', tier: 'town',    population: 1840, netVotes: 12, imageUrl: '' },
       { slug: 'harrowgate-3a1', name: 'Harrowgate',      tier: 'city',    population: 9200, netVotes: 7,  imageUrl: '' },
       { slug: 'pellmoor-77c',   name: 'Pellmoor',        tier: 'village', population: 610,  netVotes: 3,  imageUrl: '' },
     ];
+  };
+
+  test('three or more published rows, purchases shut: importing waits with them, and so does its line', async () => {
+    three();
+    const { container } = renderLanding();
+    expect(await screen.findByText('Pellmoor')).toBeTruthy();
+    // anchored: the rows are asserted on this same render
+    expect(container.querySelector('#commons').textContent).not.toContain(line);
+  });
+
+  test('three or more published rows, purchases open: the line prints once, above the rows', async () => {
+    vi.stubEnv('VITE_PURCHASES_OPEN', 'true');
+    three();
     const { container } = renderLanding();
     expect(await screen.findByText('Pellmoor')).toBeTruthy();
     expect(landing.commons.body).toBe(line);
@@ -1018,6 +1032,7 @@ describe('HomeLanding: the Gallery\'s copy line stands over the published rows a
     // above the rows: the line comes before the first row's name in the document's order
     const row = within(commons).getByText('Ashford-on-Vell');
     expect(said[0].compareDocumentPosition(row) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    vi.unstubAllEnvs();
   });
 
   test('the curated strip: no paragraph over it', async () => {

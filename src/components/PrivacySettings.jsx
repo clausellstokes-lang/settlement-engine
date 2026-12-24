@@ -175,7 +175,10 @@ export default function PrivacySettings({ bare = false }) {
         </h3>
       )}
       <p style={{ fontSize: NOTE_SIZE, color: BODY, margin: `${SP.xs}px 0 ${SP.sm}px`, lineHeight: 1.5 }}>
-        Whatever you choose here, your campaign text and notes are never part of usage or research data. You can change these settings at any time.
+        Whatever you choose here, usage and research data hold none of your campaign text or notes. You can change these settings at any time.
+      </p>
+      <p style={{ fontSize: NOTE_SIZE, color: BODY, margin: `0 0 ${SP.sm}px`, lineHeight: 1.5 }}>
+        The <a href="/privacy#privacy-consent" style={{ color: 'inherit', textDecoration: 'underline' }}>Privacy policy</a> lists what each switch records, and what is recorded with all three off.
       </p>
 
       {dnt && (
@@ -187,7 +190,7 @@ export default function PrivacySettings({ bare = false }) {
       <Row
         id="essential" title="Product analytics"
         // Where the browser sends "Do Not Track" the switch is off, so the last sentence is left out (NEW WORDS 13, row 985).
-        desc={`Which features are used and where people get stuck, under a pseudonym and without cookies.${dnt ? '' : ' It is on until you turn it off.'}`}
+        desc={`Which features and settings are used, which kinds of settlement are made, and where people get stuck, under a pseudonym and without cookies.${dnt ? '' : ' It is on until you turn it off.'}`}
         on={consent.essential} disabled={dnt}
         onToggle={update}
       />

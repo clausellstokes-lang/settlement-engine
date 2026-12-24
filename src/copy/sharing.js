@@ -15,6 +15,8 @@ export const SHARING = Object.freeze({
   /** Under "Who can see this" while Public is chosen (the chair's rulings of 17:38 and 19:09 UTC): a line of privacy,
    *  worded as the chair ruled row 35 of the apple pass at 12:18 UTC on 2026-12-19. FOR THE OWNER with the rest of Sharing. */
   publicYouLine: 'Your email stays private. The Gallery page shows your public name and picture.',
+  /** The same promise under Private: the page a link opens names the maker too, without a picture. */
+  privateYouLine: 'Your email stays private. The page shows your public name.',
   /** The notes where the way changes (the old panel's, letter for letter): Public chosen on a town shared by link; Private
    *  chosen on a listed town. */
   toPublicNote: SHARE_SETTINGS.toPublicNote,
@@ -29,8 +31,9 @@ export const SHARING = Object.freeze({
   narrated: 'Share the AI-narrated dossier',
   narratedOnWithheld: 'The page will show your AI-narrated dossier. Secrets, hooks and notes stay removed.',
   narratedOnOpen: 'The page will show your AI-narrated dossier, its Guidance included.',
-  /** @param {string} kinds "narrative", "daily-life" or "narrative and daily-life" */
-  narratedOff: (kinds) => `The page shows the settlement as forged. Your AI ${kinds} prose stays private.`,
+  /** The switch standing at Off only because an eye is open: readers get no Guidance there. */
+  narratedOnEyes: 'The page will show your AI-narrated dossier.',
+  narratedOff: 'The page shows the settlement as forged. Your narration stays private.',
   copyLink: SHARE_SETTINGS.copyLink,
   copied: SHARE_SETTINGS.copied,
   /** Where the browser does not let the page copy (NEW WORDS 4, row 208). */
@@ -49,17 +52,19 @@ export const SHARING = Object.freeze({
   yes: 'On',
   no: 'Off',
   galleryTitle: 'Gallery title',
-  title: 'Title',
   summary: SHARE_SETTINGS.summary,
   description: SHARE_SETTINGS.description,
   cover: 'Cover image',
   /** While nothing is shared, alone on a phone's page (NEW WORDS 4, rows 196 and 207). */
   notShared: 'This settlement is not shared.',
+  notSharedPhone: 'This settlement is not shared. To share it, use a tablet or larger screen.',
   upToDate: 'Your shared page is up to date.',
   changes: 'Your shared page does not show your latest changes.',
+  /** On a phone, where the bookmark holds no "Update shared page". */
+  changesPhone: 'Your shared page does not show your latest changes. Update it on a tablet or larger screen.',
   /** U5-C, in the status line's place while the town's served copy was taken before the new rules (the chair's words, held,
    *  approved under the owner's deferral; the owner's to strike), on the way chosen. */
-  fromBeforePublic: 'This page was shared before the sharing rules changed. It shows what it showed then, until you update it. Your next update hides every secret. To keep one showing, open its eye first. To keep them all, set Hide all secrets to Off.',
+  fromBeforePublic: 'This page was shared before the sharing rules changed. It shows what it showed then, until you update it. Your next update hides every secret. To keep one showing, open its eye first. To keep them all, set “Hide all secrets” to “Off”.',
   fromBeforePrivate: 'This page was shared before the sharing rules changed. It shows what it showed then, until you update it.',
   /** The design's point (3): "Preview as reader" stays. A press that shows and hides the preview below the form. */
   preview: 'Preview as reader',
@@ -74,6 +79,9 @@ export const SHARING = Object.freeze({
   stopQuestion: SHARE_SETTINGS.stopQuestion,
   stopNote: SHARE_SETTINGS.choiceStopNote,
   stopLinkNote: SHARE_SETTINGS.choiceStopLinkNote,
+  /** The same two where an uploaded cover stands, which goes with the share. */
+  stopCoverNote: SHARE_SETTINGS.choiceStopCoverNote,
+  stopLinkCoverNote: SHARE_SETTINGS.choiceStopLinkCoverNote,
   newLinkQuestion: SHARE_SETTINGS.newLinkQuestion,
   newLinkNote: SHARE_SETTINGS.newLinkNote,
   cancel: SHARE_SETTINGS.cancel,

@@ -35,24 +35,24 @@ describe('AdminBroadcastPanel', () => {
       body: { action: 'list_operator_broadcasts' },
     }));
 
-    fireEvent.change(screen.getByLabelText(/^broadcast message$/i), {
+    fireEvent.change(screen.getByLabelText(/^message$/i), {
       target: { value: '<img alt="pixel" src=x> Product letter' },
     });
     expect(screen.queryByAltText('pixel')).toBeNull();
-    expect(screen.getByLabelText(/broadcast account preview/i).textContent)
+    expect(screen.getByLabelText(/account preview/i).textContent)
       .toContain('<img alt="pixel" src=x> Product letter');
-    fireEvent.click(screen.getByRole('button', { name: /^queue broadcast$/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^send to everyone$/i }));
 
     const dialog = await screen.findByRole('dialog');
-    const confirm = within(dialog).getByRole('button', { name: /^queue broadcast$/i });
-    fireEvent.change(within(dialog).getByLabelText(/retype send to all/i), {
+    const confirm = within(dialog).getByRole('button', { name: /^send to everyone$/i });
+    fireEvent.change(within(dialog).getByLabelText(/type send to all/i), {
       target: { value: 'send to all' },
     });
     fireEvent.change(within(dialog).getByLabelText(/your account password/i), {
       target: { value: 'operator-password' },
     });
     expect(confirm.disabled).toBe(true);
-    fireEvent.change(within(dialog).getByLabelText(/retype send to all/i), {
+    fireEvent.change(within(dialog).getByLabelText(/type send to all/i), {
       target: { value: 'SEND TO ALL' },
     });
     expect(confirm.disabled).toBe(false);
@@ -76,7 +76,7 @@ describe('AdminBroadcastPanel', () => {
     expect((await screen.findByRole('status')).textContent).toContain('42 accounts');
   });
 
-  test('custom service broadcast has no independent class control and cannot produce a mismatched payload', async () => {
+  test('a service notice has no independent class control and cannot produce a mismatched payload', async () => {
     const Panel = await importPanel();
     render(<Panel />);
     await waitFor(() => expect(invoke).toHaveBeenCalledWith('admin-actions', {
@@ -84,23 +84,24 @@ describe('AdminBroadcastPanel', () => {
     }));
 
     expect(screen.queryByRole('combobox', { name: /broadcast delivery class/i })).toBeNull();
-    const templates = screen.getByLabelText(/broadcast template/i);
-    expect(within(templates).getByRole('option', { name: /custom service notice/i })).toBeTruthy();
-    expect(within(templates).getByRole('option', { name: /custom announcement/i })).toBeTruthy();
-    fireEvent.change(templates, { target: { value: 'custom_service' } });
-    fireEvent.change(screen.getByLabelText(/^broadcast message$/i), {
+    const templates = screen.getByLabelText(/kind of message/i);
+    expect(within(templates).getByRole('option', { name: /^service notice$/i })).toBeTruthy();
+    expect(within(templates).getByRole('option', { name: /^product update$/i })).toBeTruthy();
+    expect(within(templates).getAllByRole('option')).toHaveLength(2);
+    fireEvent.change(templates, { target: { value: 'service_notice' } });
+    fireEvent.change(screen.getByLabelText(/^message$/i), {
       target: { value: 'Planned maintenance begins shortly.' },
     });
-    fireEvent.click(screen.getByRole('button', { name: /^queue broadcast$/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^send to everyone$/i }));
 
     const dialog = await screen.findByRole('dialog');
-    fireEvent.change(within(dialog).getByLabelText(/retype send to all/i), {
+    fireEvent.change(within(dialog).getByLabelText(/type send to all/i), {
       target: { value: 'SEND TO ALL' },
     });
     fireEvent.change(within(dialog).getByLabelText(/your account password/i), {
       target: { value: 'operator-password' },
     });
-    fireEvent.click(within(dialog).getByRole('button', { name: /^queue broadcast$/i }));
+    fireEvent.click(within(dialog).getByRole('button', { name: /^send to everyone$/i }));
 
     await waitFor(() => {
       const call = invoke.mock.calls.find(([, options]) =>
@@ -108,7 +109,7 @@ describe('AdminBroadcastPanel', () => {
       );
       expect(call?.[1].body).toMatchObject({
         messageClass: 'service',
-        messageTemplate: 'custom_service',
+        messageTemplate: 'service_notice',
         subject: 'A service notice from SettlementForge',
         messageBody: 'Planned maintenance begins shortly.',
       });
@@ -157,13 +158,13 @@ describe('AdminBroadcastPanel — refusals (T7 survey)', () => {
       : { data: { error: 'Admin action failed' }, error: null }));
     const Panel = await importPanel();
     render(<Panel />);
-    fireEvent.change(screen.getByLabelText(/^broadcast message$/i), { target: { value: 'Letter' } });
-    fireEvent.click(screen.getByRole('button', { name: /^queue broadcast$/i }));
+    fireEvent.change(screen.getByLabelText(/^message$/i), { target: { value: 'Letter' } });
+    fireEvent.click(screen.getByRole('button', { name: /^send to everyone$/i }));
     const dialog = await screen.findByRole('dialog');
-    fireEvent.change(within(dialog).getByLabelText(/retype send to all/i), { target: { value: 'SEND TO ALL' } });
+    fireEvent.change(within(dialog).getByLabelText(/type send to all/i), { target: { value: 'SEND TO ALL' } });
     fireEvent.change(within(dialog).getByLabelText(/your account password/i), { target: { value: 'pw' } });
-    fireEvent.click(within(dialog).getByRole('button', { name: /^queue broadcast$/i }));
+    fireEvent.click(within(dialog).getByRole('button', { name: /^send to everyone$/i }));
     await waitFor(() => expect(screen.getAllByRole('alert').some((n) => /admin action failed/i.test(n.textContent))).toBe(true));
-    expect(screen.queryByText(/broadcast queued/i)).toBeNull();
+    expect(screen.queryByText(/the message goes to/i)).toBeNull();
   });
 });

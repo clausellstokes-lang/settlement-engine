@@ -3,7 +3,7 @@
  *
  * tests/components/customPopulationNoCap.test.jsx — X-46 car 1b, THE UI CAP (the owner,
  * 2026-11-04: "wait, we have a cap on metropolis? it should not have a cap."). The DM's custom
- * population input carries a floor (min 10) and no ceiling; the engine passes the number through
+ * population input carries a floor (min 5, the smallest settlement the engine makes) and no ceiling; the engine passes the number through
  * unclamped and the stamp calls anything at or above 15,000 a metropolis, however large.
  */
 import { describe, test, expect, afterEach } from 'vitest';
@@ -17,7 +17,7 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 afterEach(cleanup);
 
 describe('the custom population has no ceiling', () => {
-  test('the custom population input carries min 10 and no max attribute', () => {
+  test('the custom population input carries min 5 and no max attribute', () => {
     act(() => {
       useStore.setState({
         config: { ...useStore.getState().config, settType: 'custom', population: 130000 },
@@ -26,7 +26,7 @@ describe('the custom population has no ceiling', () => {
     });
     const { getByLabelText } = render(<ConfigurationPanel />);
     const input = getByLabelText('Population');
-    expect(input.getAttribute('min')).toBe('10');
+    expect(input.getAttribute('min')).toBe('5');
     expect(input.hasAttribute('max')).toBe(false);
   });
 

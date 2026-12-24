@@ -35,7 +35,7 @@ describe('compendium power — legitimacy, factions, governance', () => {
   });
 
   test('CD.powers holds the nine powers of the grid, each with its line; CD.governments their governments, none under Organized Crime', () => {
-    expect(CD.powers.rows.map((p) => p.label)).toEqual(['Arcane', 'Artisans', 'Elders, or Officials from a town up', 'Merchants', 'Military', 'Nobility', 'Occupiers', 'Organized Crime', 'Religion']);
+    expect(CD.powers.rows.map((p) => p.label)).toEqual(['Arcane', 'Artisans', 'Elders and Officials', 'Merchants', 'Military', 'Nobility', 'The Occupiers', 'Organized Crime', 'Religion']);
     for (const p of CD.powers.rows) expect(p.reading.trim().length, p.label).toBeGreaterThan(0);
     expect(new Set(GOVERNMENT_BOXES.map((b) => b.power)).size).toBe(CD.powers.rows.length);
     expect(CD.governments.rows).toHaveLength(8);

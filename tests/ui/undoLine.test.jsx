@@ -94,7 +94,7 @@ describe('on a tab', () => {
     await waitFor(() => expect(line().textContent).toBe('Redo'));
     watch.refuse = true;
     await press();
-    await waitFor(() => expect(document.querySelector('.lk-dr .lk-act__reason')?.textContent).toBe('This was not brought back. Try again.'));
+    await waitFor(() => expect(document.querySelector('.lk-dr .lk-act__reason')?.textContent).toBe('This was not redone. Try again.'));
   });
   test('gone once another road has changed the settlement, once it is in play, and for another account', () => {
     render(<Rail />);

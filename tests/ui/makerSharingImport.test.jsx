@@ -42,11 +42,34 @@ const pick = (/** @type {string} */ v) => click(screen.getByRole('button', { nam
 /** What the page sent of the import permission, among the server's own presses, in order. */
 const story = () => H.sent.map((c) => c.rpc ?? (Object.hasOwn(c.patch, 'gallery_importable') ? `importable ${c.patch.gallery_importable}` : null)).filter(Boolean);
 
-beforeEach(() => { H.phone = false; H.sent = []; H.fail = ''; H.refuse = false; H.hold = null;
+beforeEach(() => { vi.stubEnv('VITE_PURCHASES_OPEN', 'true'); H.phone = false; H.sent = []; H.fail = ''; H.refuse = false; H.hold = null;
   if (!window.matchMedia) window.matchMedia = /** @type {any} */ (() => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} })); });
-afterEach(cleanup);
+afterEach(() => { cleanup(); vi.unstubAllEnvs(); });
 
 describe('"Let others import a copy"', () => {
+  test('while purchases are shut nobody can take a copy: the choice is not drawn where the row allows nothing, and a press writes nothing of it', async () => {
+    vi.stubEnv('VITE_PURCHASES_OPEN', 'false');
+    await mount(LISTED);
+    // anchored: the form stands, its other switch drawn.
+    expect(document.body.textContent).toContain(SHARING.hideAll);
+    expect(pair()).toEqual([]);
+    expect(document.body.textContent).not.toContain(SHARING.allowImportLine); // anchored: the same body is found to hold "hide all" just above
+    await click(pressOf(SHARING.update));
+    expect(story().filter((s) => s === 'importable true')).toEqual([]);
+  });
+
+  test('while purchases are shut a permission that stands can still be taken back: the choice is drawn, a press leaves it, and Off closes it at once', async () => {
+    vi.stubEnv('VITE_PURCHASES_OPEN', 'false');
+    await mount({ ...LISTED, gallery_importable: true });
+    expect(pair()).toEqual([['On', 'true'], ['Off', 'false']]);
+    await click(pressOf(SHARING.update));
+    expect(story()).toEqual(['update_shared_page']);
+    await pick('Off');
+    expect(story()).toEqual(['update_shared_page', 'importable false']);
+    // it stands for this visit, so the press can be seen
+    expect(pair()).toEqual([['On', 'false'], ['Off', 'true']]);
+  });
+
   test('under Public alone, Off until the maker turns it on, with its one line', async () => {
     await mount({ id: 'zq-save' });
     expect(pair()).toEqual([['On', 'false'], ['Off', 'true']]);

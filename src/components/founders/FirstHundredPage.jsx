@@ -129,7 +129,7 @@ export default function FirstHundredPage({ onNavigate }) {
         <hr className="sg-rule" />
         <div className="sg-prose">
           <p>
-            Members appear by their public name, never by their account.
+            The roll shows each person’s public name and picture, and nothing else of their account.
           </p>
         </div>
       </div>

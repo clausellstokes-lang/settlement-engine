@@ -135,6 +135,7 @@ describe('the five arms, planted', () => {
       'src/data/supplyLineTables.js :: UPSTREAM_IMPORT_LABELS :: goods,resource',
       'src/data/supplyGoods.js :: SUPPLY_GOODS :: goods,resource,outside,plenty',
       'src/generators/structuralValidator.js :: FUNDED_EMBATTLED :: office',
+      'src/domain/display/printedNames.js :: OTHER_WORDS :: office',
       'src/domain/summary/settlementQuickGuide.js :: scopeAtSize :: size',
     ]);
     // THE VOICE SCOPE (the chair's ruling G1-3, 2026-11-28): by rule, beside NOT_PAGE; it banks no row. Since V-4 (G) it
@@ -212,7 +213,7 @@ describe('the five arms, planted', () => {
   test('the scope is the four roots, less the surfaces that are no town page (by rule, each present in the tree)', () => {
     expect(ROOTS).toEqual(['src/data', 'src/generators', 'src/domain', 'src/components']);
     expect(NOT_PAGE.map(([p]) => p).filter((p) => !existsSync(join(ROOT, p)))).toEqual([]);
-    expect(NOT_PAGE.length).toBe(23); // 22 -> 23: the public roadmap's ledger (the twenty-fifth chair's ruling of 2026-12-22); 19 -> 20: the closed list of venal secrets, by the chair's ruling of 2026-11-20 16:04 UTC (GOALS-3, R2); 20 -> 21: SURVEY S-C's table of exclusions (data, imported by no file under src; presumedThings' rule-book pin holds that); 21 -> 22: the generation wizard (`GenerateWizard.jsx`), by the seventeenth chair's ruling T-40 of 2026-12-08 (BG1, this one rule)
+    expect(NOT_PAGE.length).toBe(24); // 23 -> 24: the Compendium's screen beside its folder (the twenty-sixth chair's ruling of 2026-12-24); 22 -> 23: the public roadmap's ledger (the twenty-fifth chair's ruling of 2026-12-22); 19 -> 20: the closed list of venal secrets, by the chair's ruling of 2026-11-20 16:04 UTC (GOALS-3, R2); 20 -> 21: SURVEY S-C's table of exclusions (data, imported by no file under src; presumedThings' rule-book pin holds that); 21 -> 22: the generation wizard (`GenerateWizard.jsx`), by the seventeenth chair's ruling T-40 of 2026-12-08 (BG1, this one rule)
     expect([notPage('src/domain/worldPulse/heraldLines.js'), notPage('src/components/new/tabs/DefenseTab.jsx'), notPage('src/components/HomeHero.jsx'), notPage('src/components/GenerateWizard.jsx')]).toEqual([true, false, true, true]);
   });
 });

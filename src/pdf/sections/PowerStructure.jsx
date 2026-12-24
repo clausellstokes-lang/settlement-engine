@@ -65,7 +65,7 @@ export function PowerStructure({ settlement, chapter = null, narrativeMode, vm, 
         <Fact name="Government" value={withBand(governing?.name, governing)} modifier={governingModifier} />
       )}
       <Fact name="Public legitimacy" value={sentenceCase(p.legitimacy?.label)} />
-      <Fact name="Stability" value={cap(stabilityPrinted(p.stability))} />
+      <Fact name="Stability" value={cap(stabilityPrinted(typeof p.stability === 'object' ? (p.stability?.label ?? p.stability?.value) : p.stability))} />
       <Fact name="Criminal capture" value={cap(p.criminalCapture?.label)} />
 
       {/* How this government rules, and the line that says why (the governments, ONE 9): the words under the page's head. */}

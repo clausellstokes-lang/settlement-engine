@@ -40,7 +40,7 @@ export function Overview({ settlement, chapter = null, narrativeMode, vm, stateP
   const rest = { overview: Object.fromEntries(statePositions(stateProse, 'overview').filter(([mount]) => !said.includes(mount))) };
 
   const populationFmt = id.population ? formatCount(id.population) : null;
-  const ageFmt = id.age ? `${id.age} ${id.age === 1 ? 'year' : 'years'}` : null;
+  const ageFmt = id.age ? `${id.age} ${id.age === 1 ? 'year' : 'years'}` : id.age === 0 ? 'Newly founded' : null;
 
   return (
     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>

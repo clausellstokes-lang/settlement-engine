@@ -23,7 +23,7 @@ import { Callout } from '../primitives/Callout.jsx';
 import { Heading, HEADING_AHEAD } from '../primitives/Heading.jsx';
 import { EditableProse } from '../primitives/Editable.jsx';
 import { type, palette, space, pt } from '../theme.js';
-import { statusCase } from '../../domain/display/labelCase.js';
+import { statusCase } from '../../domain/display/labelCase.js'; import { crisisNamePrinted } from '../../domain/display/crisisNamePrinted.js';
 import { safetyBandOf } from '../../domain/display/labelBands.js';
 import { safetyQualifierLed } from '../../domain/display/safetyShown.js'; // PAGE-1 SAFETY: the owner's line, led by its word
 import { cap, label, safe } from '../lib/format.js';
@@ -113,7 +113,7 @@ export function DefenseSecurity({ settlement, chapter = null, narrativeMode, vm,
         <Callout tone="bad" kicker="Active crisis">
           {d.militaryStress && (
             <Text style={{ ...type.body_em, color: palette.bad, fontSize: pt['11'] }}>
-              {safe(statusCase(crisisNameShown(d.militaryStress.type) || d.militaryStress.label || cap(d.militaryStress.icon || 'Active')))}
+              {safe(statusCase(crisisNamePrinted(crisisNameShown(d.militaryStress.type) || d.militaryStress.label) || cap(d.militaryStress.icon || 'Active')))}
             </Text>
           )}
           {d.militaryStress?.summary && (

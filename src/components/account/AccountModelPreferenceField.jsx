@@ -10,7 +10,8 @@
  */
 import { AI_MODEL_OPTIONS, getAiCostForModel } from '../../config/pricing.js';
 import Button from '../primitives/Button.jsx';
-import { SP, FS, swatch } from '../theme.js';
+import { BODY, SP, FS, swatch } from '../theme.js';
+import { purchasesOpen } from '../../lib/launchGate.js';
 import { LINE_FIELD, PART_NAME } from './accountTheme.js';
 
 export default function AccountModelPreferenceField({
@@ -33,6 +34,7 @@ export default function AccountModelPreferenceField({
           ))}
         </select>
       </label>
+      {!purchasesOpen() && <p style={{ margin: 0, fontSize: FS['14'], color: BODY }}>Narration opens at launch.</p>}
       {profileError && (
         <div role="alert" style={{ fontSize: FS['14'], color: swatch.danger }}>
           {profileError}

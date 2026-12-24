@@ -213,7 +213,7 @@ export function HistoryTab({settlement:r, narrativeNote, onReroll, publicDossier
 
       {/* ── THE HEAD: the settlement's age (the band above has just printed its name), its character. The "Keep this history" padlock is gone (owner order
           2026-09-17, "remove the other padlocks"); the Reroll it wrapped stays, for a viewer who may roll. */}
-      <SheetHead name={`${age} ${Number(age) === 1 ? 'year' : 'years'} old`}
+      <SheetHead name={Number(age) === 0 ? 'Newly founded' : `${age} ${Number(age) === 1 ? 'year' : 'years'} old`}
         lines={historicalCharacter&&(stands(HISTORY_CHARACTER, ['historicalCharacter'])
           ? <p className="lk-head__line lk-i lk-history-character ek-part">{'\u201C'}<FieldWords part={HISTORY_CHARACTER} field={['historicalCharacter']}><HistoryMentions text={withStop(historicalCharacter)}/></FieldWords>{'\u201D'}<PartMarks {...CHARACTER_MARKS} /></p>
           : <TakenOut heading="Character" {...CHARACTER_MARKS} />)}
