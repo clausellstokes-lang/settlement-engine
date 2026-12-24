@@ -16,7 +16,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { basename, join } from 'node:path';
 
 export const MIGRATION_TRAIN_BASE_HEAD = 121;
-export const MIGRATION_TRAIN_REPO_HEAD = 263;
+export const MIGRATION_TRAIN_REPO_HEAD = 265;
 
 const FORWARD_ONLY_REASON = [
   'No automatic schema rollback is admitted for this wave.',
@@ -1232,6 +1232,43 @@ export const MIGRATION_WAVES = Object.freeze([
       Object.freeze({ kind: 'table', name: 'public.sending_pauses' }),
       Object.freeze({ kind: 'function', name: '_start_pause' }),
       Object.freeze({ kind: 'function', name: '_refuse_site_like_name' }),
+    ]),
+  }),
+  Object.freeze({
+    id: 'a-house-unsaid-has-no-price',
+    from: 264,
+    to: 264,
+    purpose: '264: the prices and the wants a settlement stores by house go from a reader\'s copy with the house that copy does not list '
+      + '(_priced_houses_here, asked by 260\'s _reader_houses_unsaid and _closed_cards_cut). '
+      + 'DEPLOYMENT remains the owner\'s manual act (`supabase db push` plus the applied-head bump).',
+    rollback: Object.freeze({
+      mode: 'forward-only',
+      reason: [
+        FORWARD_ONLY_REASON,
+        'The file carries its own @rollback annotation: 260\'s two functions are run again and the new one dropped; no data moves either way.',
+      ].join(' '),
+    }),
+    expectedObjects: Object.freeze([
+      Object.freeze({ kind: 'function', name: '_priced_houses_here' }),
+    ]),
+  }),
+  Object.freeze({
+    id: 'settlement-changes',
+    from: 265,
+    to: 265,
+    purpose: '265: the Chronicle\'s own table (every change a maker made to a settlement, one row each, read by the maker alone) and the one '
+      + 'function that writes it, add_settlement_change. '
+      + 'DEPLOYMENT remains the owner\'s manual act (`supabase db push` plus the applied-head bump).',
+    rollback: Object.freeze({
+      mode: 'forward-only',
+      reason: [
+        FORWARD_ONLY_REASON,
+        'The file carries its own @rollback annotation: the function and the table are dropped, and every line kept there goes with them.',
+      ].join(' '),
+    }),
+    expectedObjects: Object.freeze([
+      Object.freeze({ kind: 'table', name: 'public.settlement_changes' }),
+      Object.freeze({ kind: 'function', name: 'add_settlement_change' }),
     ]),
   }),
 ]);
