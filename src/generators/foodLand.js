@@ -77,7 +77,7 @@ export const FOOD_RECORD_LINE_SIBLINGS = Object.freeze({
  */
 export function grainLandState(config) {
   const states = resourceKeysOf(config).filter((key) => GRAIN_GROUNDS.some((ground) => String(key).includes(ground))).map((key) => resourceStateOf(config, key));
-  return ['abundant', 'available', 'depleted'].find((state) => states.includes(/** @type {any} */ (state))) || 'none';
+  return /** @type {const} */ (['abundant', 'available', 'depleted']).find((state) => states.includes(state)) || 'none';
 }
 
 /**
