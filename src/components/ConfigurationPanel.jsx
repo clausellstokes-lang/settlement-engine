@@ -9,7 +9,7 @@ import {
 import {getCompatibleResources,getResourceTerrain} from '../generators/terrainHelpers';
 import { useStore } from '../store/index.js';
 import { ANON_SIZES, SIZE_LABEL, SIZE_LADDER } from '../config/tierFacts.js';
-import { resourceDisplayName } from '../domain/display/resourceDisplayName.js';
+import { resourceDisplayName, resourceGroupPrinted } from '../domain/display/resourceDisplayName.js';
 import { tokenCase } from '../domain/display/labelCase.js';
 import Button from './primitives/Button.jsx';
 import Disclosure from './primitives/Disclosure.jsx';
@@ -203,7 +203,7 @@ export function NearbyResourcesPanel({config,updateConfig}){
     </div>
     <div>
       {byCategory.map(({label:cat,members:resources})=><div key={cat} className="cr-fine-group">
-        <p className="sg-label">{cat}</p>
+        <p className="sg-label">{resourceGroupPrinted(cat)}</p>
         <div className="cr-chips">
           {resources.map(r=>{
             // Incompatible with current route/terrain — still clickable but visually dimmed

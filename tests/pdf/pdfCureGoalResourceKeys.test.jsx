@@ -22,7 +22,7 @@ vi.mock('../../src/store/index.js', () => {
 import { NotableNPCs } from '../../src/pdf/sections/NotableNPCs.jsx';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import { buildJournalPages } from '../../src/foundry/journalPages.js';
-import { RESOURCE_DISPLAY_LABELS } from '../../src/domain/display/resourceDisplayName.js';
+import { RESOURCE_DISPLAY_LABELS, resourceDisplayName } from '../../src/domain/display/resourceDisplayName.js';
 import { resourceKeysInLine } from '../../src/domain/display/resourceKeysInLine.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
@@ -45,7 +45,8 @@ const known = (t) => Object.prototype.hasOwnProperty.call(RESOURCE_DISPLAY_LABEL
 
 describe('AR-25a: the reader', () => {
   test('every key of the label table, inside a line, prints as its label in lower case; the rest of the line is untouched', () => {
-    for (const [key, label] of Object.entries(RESOURCE_DISPLAY_LABELS)) {
+    for (const key of Object.keys(RESOURCE_DISPLAY_LABELS)) {
+      const label = resourceDisplayName(key); // the name every page prints
       expect(resourceKeysInLine(`Win them over to bringing ${key} in for the work.`)).toBe(`Win them over to bringing ${label.toLowerCase()} in for the work.`);
     }
   });

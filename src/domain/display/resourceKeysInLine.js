@@ -9,7 +9,7 @@
  * prints as its label, in the case the goal writes its goods (lower, `resourceFill`'s own rule). A token the table does not
  * know is left as it stands: no guess, no de-underscoring of an unknown word. Pure.
  */
-import { RESOURCE_DISPLAY_LABELS } from './resourceDisplayName.js';
+import { RESOURCE_DISPLAY_LABELS, resourceDisplayName } from './resourceDisplayName.js';
 
 /** A run of lower-case words joined by underscores, whole. */
 const KEY_TOKEN = /(?<![A-Za-z0-9_])[a-z]+(?:_[a-z]+)+(?![A-Za-z0-9_])/g;
@@ -23,7 +23,7 @@ export function resourceKeysInLine(line) {
   if (typeof line !== 'string' || line === '') return line;
   return /** @type {T} */ (/** @type {unknown} */ (line.replace(KEY_TOKEN, (token) => (
     Object.prototype.hasOwnProperty.call(RESOURCE_DISPLAY_LABELS, token)
-      ? RESOURCE_DISPLAY_LABELS[/** @type {keyof typeof RESOURCE_DISPLAY_LABELS} */ (token)].toLowerCase()
+      ? resourceDisplayName(token).toLowerCase()
       : token
   ))));
 }

@@ -4,7 +4,7 @@ import { getCompatibleResources } from '../../domain/resourceTerrainCompatibilit
 import { PLACE_ROUTES, placeOf, resourcesOfLand, resourceStateOf } from '../../domain/townEdit/placeFit.js';
 import { selectTownEdit } from '../../store/townEditSession.js';
 import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js';
-import { resourceDisplayName } from '../../domain/display/resourceDisplayName.js';
+import { resourceDisplayName, resourceGroupPrinted } from '../../domain/display/resourceDisplayName.js';
 import { orderByGroup } from '../../design/organic/lookOrder.js';
 import { mayStopLine, notInLandLine, notOnRouteLine, refusalLine, TOWN_PAGE_WORDS as W } from '../../copy/townPages.js';
 import { Names, RedKey, SmallNames, Told } from './AddingNames.jsx';
@@ -32,7 +32,6 @@ import WhatChanges, { toldOf } from './WhatChanges.jsx';
 const STATES = Object.freeze([/** @type {const} */ (['abundant', W.abundant, W.abundantTells]), /** @type {const} */ (['depleted', W.depleted, W.depletedTells])]);
 /** A state's name on the page: the word, its resource and the state. @param {string} key @param {string} state */
 const stateKey = (key, state) => `state:${key}:${state}`;
-const cap = (/** @type {string} */ w) => w.charAt(0).toUpperCase() + w.slice(1);
 
 /** @param {{ saveId: string | number, onClose: () => void }} props */
 export default function TownResourcesPage({ saveId, onClose }) {
@@ -108,8 +107,8 @@ export default function TownResourcesPage({ saveId, onClose }) {
           <RedKey town={town} />
           <div data-blot-each="">
             {groups.map((g) => (
-              <section key={g.label} id={`tp-resources-${g.label}`} data-lk-mark={cap(g.label)} className="tp-class">
-                <h3 className="tp-class__head">{cap(g.label)}</h3>
+              <section key={g.label} id={`tp-resources-${g.label}`} data-lk-mark={resourceGroupPrinted(g.label)} className="tp-class">
+                <h3 className="tp-class__head">{resourceGroupPrinted(g.label)}</h3>
                 <Names entries={g.members} chosen={stand} had={had} onPress={onPress} says={teller.says} disabled={page.saving} beside={beside} />
               </section>
             ))}

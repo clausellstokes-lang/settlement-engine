@@ -3,7 +3,7 @@
  *
  * E1, THE EXPORT PRINTS WHAT THE TAB PRINTS, THROUGH THE TAB'S OWN LEAF: the journal's Exploitation table named each
  * resource by a humanize of its own ("gold/silver ore", "Oasis Water", "Hot Springs Mineral") where the Resources
- * tab's card prints the leaf's name ("Gold and silver ore", "Oasis and water rights", "Mineral hot springs"):
+ * tab's card prints the leaf's name ("Gold and silver ore", "Oasis", "Mineral springs"):
  * 12 resources, 75 towns at most each, of the 720 census towns at 48fedbe98. The table now reads the tab's leaf.
  * E5, A LABEL WITH NO VALUE: the NPC quick reference printed an empty "Member of" cell for a person who holds no power
  * (2,040 rows of the 720); the cell now prints the journal's own mark for none, "—".
@@ -35,8 +35,8 @@ const unescape = (t) => String(t).replace(/\\([\\`*_{}[\]()#+\-.!|>~<])/g, '$1')
 /** E1 RED: [seed, the journal's own name that must not print, the tab's name that prints instead]. */
 const NAME_RED = [
   ['r2r-thorp-4', '- **gold/silver ore** ·', '- **Gold and silver ore** ·'],
-  ['r2r-thorp-4', '- **Oasis Water** ·', '- **Oasis and water rights** ·'],
-  ['r2r-thorp-7', '- **Hot Springs Mineral** ·', '- **Mineral hot springs** ·'],
+  ['r2r-thorp-4', '- **Oasis Water** ·', '- **Oasis** ·'],
+  ['r2r-thorp-7', '- **Hot Springs Mineral** ·', '- **Mineral springs** ·'],
   // Re-keyed BY IDENTITY (TAIL-CLOSE-DISPLAY-2, red 2): r2r-thorp-0's herbs were its hot springs', which file none since
   // TAIL-DEFECON-C's DECLARED D34 (a) (680d16b54: "the hot springs no herbs"); the nearest thorp whose Exploitation
   // table still names the herbs (a scan of r2r-thorp-0..19) is r2r-thorp-9.

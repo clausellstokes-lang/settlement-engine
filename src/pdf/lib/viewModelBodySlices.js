@@ -467,7 +467,7 @@ import { humanize as humanizeGround, label as groundLabel } from './format.js';
 
 /** Nearby grounds A to Z by the name both exports print. @param {string[]} keys @returns {string[]} */
 function byGroundName(keys) {
-  return orderByName(keys, (k) => (Object.hasOwn(RESOURCE_DISPLAY_LABELS, k) ? /** @type {Record<string, string>} */ (RESOURCE_DISPLAY_LABELS)[k] : humanizeGround(goodNamePrinted(groundLabel(k)))));
+  return orderByName(keys, (k) => (Object.hasOwn(RESOURCE_DISPLAY_LABELS, k) ? resourceDisplayName(k) : humanizeGround(goodNamePrinted(groundLabel(k)))));
 }
 import { fullCardWordUnderSiege } from '../../domain/display/economicsCrisisMarks.js';
 import { plainGoodName } from '../../domain/display/tradeListDisplay.js';

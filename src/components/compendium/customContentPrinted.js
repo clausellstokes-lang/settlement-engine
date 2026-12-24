@@ -6,7 +6,7 @@ import { getCustomContentField } from '../../domain/content/customContentManifes
 import { BUILTIN_CATEGORIES, SERVICE_TYPES, serviceTypeKeyFromCategory } from '../../domain/customCategories.js';
 import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js';
 import { institutionDisplayName } from '../../domain/display/institutionDisplayName.js';
-import { resourceDisplayName } from '../../domain/display/resourceDisplayName.js';
+import { resourceDisplayName, resourceGroupPrinted } from '../../domain/display/resourceDisplayName.js';
 import { serviceLabel } from '../../domain/display/servicesDisplay.js';
 import { printedGroupingOf } from '../../data/categoryVocabulary.js';
 import { classifyService } from '../../generators/services/serviceClassifier.js';
@@ -24,7 +24,7 @@ export const lowerFirst = (words) => (words ? words[0].toLowerCase() + words.sli
 /** The kinds whose printed word is not the stored one. @type {Readonly<Record<string, Readonly<Record<string, string>>>>} */
 const KIND_PRINTED = Object.freeze({
   tradeGoods: Object.freeze({ 'Raw Materials': 'Raw materials', 'Food/Processed': 'Processed food' }),
-  resources: Object.freeze({ water: 'Water', land: 'Land', special: 'Special', subterranean: 'Underground' }),
+  resources: Object.freeze({ water: 'Water', land: 'Land', special: 'Special', subterranean: resourceGroupPrinted('subterranean') }),
 });
 
 /** A built-in kind as the form prints it; any other word as given. @param {string} type @param {string} stored */
@@ -71,7 +71,7 @@ export function entryKindPrinted(entry) {
 /** An entry's name as every other page prints it; a maker's own words stay as typed. @param {any} entry */
 export function entryNamePrinted(entry) {
   if (!entry || entry.source === 'custom') return entry?.name;
-  if (entry.category === 'resources') return resourceDisplayName(entry.name);
+  if (entry.category === 'resources') return resourceDisplayName(entry.key || entry.name);
   if (entry.category === 'tradeGoods') return goodNamePrinted(entry.name);
   return institutionDisplayName(entry.name);
 }

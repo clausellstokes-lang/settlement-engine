@@ -31,6 +31,13 @@ describe('a card\'s line of tags', () => {
       tier: 'thorp', terrain: 'riverside', magicLevel: 'none', primaryResource: 'river_fish', tags: ['thorp', 'riverside', 'none magic', 'river fish', 'haunted'],
     })).toBe('No magic · River fisheries · Haunted');
   });
+  it('a stability word stored with a long dash is printed with its reason in brackets', () => {
+    expect(lineOf({ stability: 'Fractured \u2014 no stable governing authority' })).toBe('Fractured (no stable governing authority)');
+    expect(lineOf({ stability: 'Enforced Order (authoritarian)' })).toBe('Enforced order (authoritarian)');
+  });
+  it('a resource kept as a tag under its longer name is printed by the name of today, once', () => {
+    expect(lineOf({ primaryResource: 'crossroads_position', tags: ['strategic crossroads', 'hot springs healing waters'] })).toBe('Crossroads \u00b7 Hot springs');
+  });
   it('sentence case, never a capital on every word (row 109)', () => {
     expect(lineOf({ stability: 'Vulnerable (prosperous but underdefended)', tags: ['camel herds'] })).toBe('Vulnerable (prosperous but underdefended) · Camel herds');
   });

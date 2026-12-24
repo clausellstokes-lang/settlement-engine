@@ -663,12 +663,12 @@ export default buildJournalPages;
 
 /**
  * TAIL-DISPLAY-CIVIC-4 (V11, the chair's ruling of 2026-11-15 03:17 UTC): a nearby resource's name has one home, the
- * catalogue's label (`resourceDisplayName.js :: RESOURCE_DISPLAY_LABELS`, which the Resources tab prints): "Mountain Pass",
+ * catalogue's label (`resourceDisplayName.js`, which the Resources tab prints): "Mountain Pass",
  * not the key through a formatter ("Defended Pass"). A key the table does not hold keeps the old words.
  * @param {string} x @returns {string}
  */
 function nearbyResourceName(x) {
-  return Object.hasOwn(RESOURCE_DISPLAY_LABELS, x) ? RESOURCE_DISPLAY_LABELS[x] : humanize(label(x) || x);
+  return Object.hasOwn(RESOURCE_DISPLAY_LABELS, x) ? resourceDisplayName(x) : humanize(label(x) || x);
 }
 import { RESOURCE_DISPLAY_LABELS } from '../domain/display/resourceDisplayName.js';
 import { resourceKeysInLine } from '../domain/display/resourceKeysInLine.js'; // PDF-CURE AR-25a

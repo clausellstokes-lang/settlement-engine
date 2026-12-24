@@ -43,7 +43,7 @@ describe('"Change resources"', () => {
   test('every resource once, by group, A to Z, its own chosen, the rest of the land\'s in black and what it does not give in red', async () => {
     const { page } = await open();
     expect(page.querySelector('.ek-page__top').textContent).toMatch(/^Change resourcesPress a name to add or remove it\. When you.re done, press Save/);
-    expect([...page.querySelectorAll('h3')].map((h) => h.textContent)).toEqual(['Land', 'Subterranean', 'Water', 'Special']);
+    expect([...page.querySelectorAll('h3')].map((h) => h.textContent)).toEqual(['Land', 'Underground', 'Water', 'Special']);
     const all = [...page.querySelectorAll('[data-town-choice]:not([data-town-state])')];
     expect(all.map((b) => b.getAttribute('data-town-choice')).sort()).toEqual(Object.keys(RESOURCE_DATA).sort());
     for (const g of page.querySelectorAll('.tp-names')) {
@@ -102,7 +102,7 @@ describe('"Change resources"', () => {
     expect(statesOf(page, key)).toEqual(['black', 'grey']);
     expect(spoken(stateMark(page, key, 'depleted'))).toBe(`Depleted: ${resourceDisplayName(key)}, what it had`);
     const told = (state) => { fireEvent.pointerEnter(stateMark(page, key, state), { pointerType: 'mouse' }); return page.querySelector('.tp-told').textContent; };
-    expect([told('abundant'), told('depleted')]).toEqual(['AbundantIt gives half again as much.', 'DepletedIt gives little, and nothing to sell.']);
+    expect([told('abundant'), told('depleted')]).toEqual(['AbundantIt gives one and a half times the usual.', 'DepletedIt gives at most a quarter of the usual, and nothing to sell.']);
     fireEvent.click(stateMark(page, key, 'depleted'));
     await waitFor(() => expect(page.querySelector('[data-town-nothing-chosen]')).not.toBeNull(), { timeout: 20_000 });
     expect(statesOf(page, key)).toEqual(['plain', 'black']);

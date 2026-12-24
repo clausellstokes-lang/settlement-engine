@@ -72,7 +72,7 @@ const text = (seed, where) => {
   throw new Error(where);
 };
 
-const HEAD_SIEGE = /^The descriptions here are of ordinary times\. What the siege touches is marked\.(?: A line marked short or stopped for lack of a good says .*)?$/m; // row 536
+const HEAD_SIEGE = /^The descriptions here are of ordinary times\. What the siege touches is marked\.(?: An entry marked short, or stopped for lack of a good, says .*)?$/m; // row 536
 // BAR7-CARDS (2026-11-17, BRIEF-BAR7 item 4): E17/house and E17/pill RE-KEYED BY IDENTITY. The PDF is not wrong: at the joined
 // line's 7e4a64a19 its Institutions and Services chapters of r2s-under_siege-town-2 print the siege's head line, and the leaf
 // (`crisisStoppedRow.js :: ordinaryTimesLine`, the one the tabs print) now ends it with its second cause's sentence on the
@@ -80,7 +80,7 @@ const HEAD_SIEGE = /^The descriptions here are of ordinary times\. What the sieg
 // ruling E22). The `$` of HEAD_SIEGE made the anchor untrue. Measured at 7e4a64a19: no other siege town of the census's 720
 // (the 24 forced and the 7 drawn) prints the bare line beside a curtailed inn row or a stopped Accommodation pill, so the
 // claim stays on its own town, the line anchored whole as the leaf prints it there (the same literal form, ^…$).
-const HEAD_SIEGE_SUPPLIED = /^The descriptions here are of ordinary times\. What the siege touches is marked\. A line marked short or stopped for lack of a good says what is done there when it is supplied\.$/m;
+const HEAD_SIEGE_SUPPLIED = /^The descriptions here are of ordinary times\. What the siege touches is marked\. An entry marked short, or stopped for lack of a good, says what is done when nothing is lacking\.$/m;
 // [id, seed, surface, must NOT print, what prints instead (one or more; null: the slot is silent by design); the
 // chapter's head line is the leaf's (ordinaryTimesLine)]
 // RE-KEYED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a); each new town is the lowest of its family that prints the row's own
@@ -95,8 +95,8 @@ const NOT = [
   // RE-AIMED (rows 1522 and 1530): the chains print once, in Economics, each under its name with the mark on a line of its own
   ['11357', 'r2s-famine-town-1', 'economics', / · [^\n]*\nFrom: Grain fields\nVia: Mills\n/, /^Scarce in the famine\.\nFrom: Grain fields\nVia: Mills\nNormally yields: Baked goods$/m],
   ['11346', 'r2s-famine-town-23', 'economics', / · [^\n]*\nFrom: Grain fields\nVia: Brewery\n/, /^Scarce in the famine\.\nFrom: Grain fields\nVia: Brewery\nNormally yields: Ale/m],
-  ['25077', 'r2s-under_siege-metropolis-2', 'economics', / · [^\n]*\nFrom: Strategic crossroads\nVia: Toll bridge/, /^Stopped by the siege\.\nFrom: Strategic crossroads\nVia: Toll bridge/m],
-  ['25075', 'r2s-plague_onset-city-0', 'economics', / · [^\n]*\nFrom: Strategic crossroads\nVia: Relay inn/, /^Curtailed by the outbreak\.\nFrom: Strategic crossroads\nVia: Relay inn/m], // the house prints as "Relay inn" since the houses were renamed
+  ['25077', 'r2s-under_siege-metropolis-2', 'economics', / · [^\n]*\nFrom: Crossroads\nVia: Toll bridge/, /^Stopped by the siege\.\nFrom: Crossroads\nVia: Toll bridge/m],
+  ['25075', 'r2s-plague_onset-city-0', 'economics', / · [^\n]*\nFrom: Crossroads\nVia: Relay inn/, /^Curtailed by the outbreak\.\nFrom: Crossroads\nVia: Relay inn/m], // the house prints as "Relay inn" since the houses were renamed
   // E17: a house, a service row with its description, a pill with none, an income share; and each chapter's head line
   // BAR3-SERVICES-2 SV7 (2026-11-15): re-keyed, a row of its own goes on (its "Meals and drink"): the inn reads "Curtailed by the siege."
   // RE-KEYED BY IDENTITY (BIRTH-3, 2026-11-17; the chair's AMENDMENT 1 (2), the trade catalog's one good): this town's Tanners and
@@ -129,7 +129,7 @@ const NOT = [
 ];
 // [seed, surface, must still print]
 const KEEP = [
-  ['r2s-famine-city-6', 'economics', / · Running\nFrom: Strategic crossroads\nVia: Toll bridge, Relay inn, Customs house$/m], // a famine stops no road
+  ['r2s-famine-city-6', 'economics', / · Running\nFrom: Crossroads\nVia: Toll bridge, Relay inn, Customs house$/m], // a famine stops no road
   ['r2s-famine-town-1', 'economics', /^Transit duties, warehouse fees, and re-export premiums/m],
   ['r2r-city-0', 'cover', /^Top export: Furs and pelts$/m],
   // RE-KEYED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a): the lowest r2r-metropolis whose first export is this one is 161 (was 23)

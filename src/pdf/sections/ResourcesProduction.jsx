@@ -40,7 +40,7 @@ function strategicValueLine(value) {
 }
 
 /** A ground's or a good's printed name, its first letter a capital (row 1521). */
-const groundName = (it) => cap(Object.hasOwn(RESOURCE_DISPLAY_LABELS, it) ? RESOURCE_DISPLAY_LABELS[it] : humanize(goodNamePrinted(label(it))));
+const groundName = (it) => cap(Object.hasOwn(RESOURCE_DISPLAY_LABELS, it) ? resourceDisplayName(it) : humanize(goodNamePrinted(label(it))));
 
 /** The terrain's two lists, side by side: its label, then the names. */
 function TerrainList({ title, tone, items }) {

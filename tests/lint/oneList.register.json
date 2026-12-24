@@ -44,7 +44,7 @@
     {
       "rule": "try-again-forms",
       "file": "src/copy/versions.js",
-      "text": "That’s a lot of snapshots in one hour. Try again later.",
+      "text": "Too many snapshots were taken. Try again later.",
       "count": 1,
       "unit": "OUT",
       "keeps": "a limit of an hour, or a change still on its way: trying again at once fails, so the act is later (the words of Versions, 2026-12-24)"

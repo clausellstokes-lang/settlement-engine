@@ -10,6 +10,7 @@
 import { SIZE_LABEL } from '../config/tierFacts.js';
 import { formatCount } from '../domain/formatNumber.js';
 import { goodNamePrinted } from '../domain/display/goodNamesPrinted.js';
+import { resourceDisplayName } from '../domain/display/resourceDisplayName.js';
 import { institutionHouseLabelShownIn } from '../domain/display/institutionDisplayNameShown.js';
 import { RESOURCE_DATA } from '../data/goods/identity.js';
 import { orderByName } from '../design/organic/lookOrder.js';
@@ -47,7 +48,7 @@ const terrainWord = (terrain) => String(terrain || '').replace(/_/g, ' ');
 /** A terrain as a sentence names the land. @param {string} terrain @returns {string} */
 const landWord = (terrain) => ({ coastal: 'the coast', riverside: 'a riverside', mountain: 'mountains' })[terrain] || terrainWord(terrain);
 /** @param {string} key @returns {string} */
-const resourceWord = (key) => /** @type {Record<string, { label?: string }>} */ (RESOURCE_DATA)[key]?.label || String(key || '').replace(/_/g, ' ');
+const resourceWord = (key) => (Object.hasOwn(RESOURCE_DATA, key) ? resourceDisplayName(key) : '') || String(key || '').replace(/_/g, ' ');
 
 /**
  * THE SIZE LINE (as drawn): one size alone is that size's word; a span that reaches the largest size is
@@ -259,7 +260,7 @@ export function goodReasonSentence(reason, ctx) {
     case 'under-siege': return `${ctx.townName} is under siege: little or nothing leaves it.`;
     case 'theme': return `Outside ${ctx.townName}’s themes.`;
     case 'no-resource': return `No ${resources(reason.resources)} nearby.`;
-    case 'resource-spent': return `Nothing is left of the ${resources(reason.resources)} near ${ctx.townName}.`;
+    case 'resource-spent': return `${ctx.townName} has nothing left to sell from the ${resources(reason.resources)}.`;
     case 'no-house-digs': return `No institution in ${ctx.townName} works the ${resourceWord(reason.resource).toLowerCase()}.`;
     case 'no-house-finishes':
     case 'chain-not-at-work':

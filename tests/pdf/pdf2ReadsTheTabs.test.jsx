@@ -52,7 +52,7 @@ import { printedName } from '../../src/domain/display/printedNames.js';
 /** The name a card PRINTS (sheet 6 row 592: the leaf's name, in the printed words). @param {any} c @param {any} t */
 const chainPrintName = (c, t) => { const own = catalogueName(c, t); return { ...own, label: printedName(own.label) }; };
 import { chainYieldRefused } from '../../src/domain/chainYield.js';
-import { RESOURCE_DISPLAY_LABELS } from '../../src/domain/display/resourceDisplayName.js';
+import { RESOURCE_DISPLAY_LABELS, resourceDisplayName } from '../../src/domain/display/resourceDisplayName.js';
 import { SUPPLIED_LINE } from '../../src/domain/display/crisisStoppedRow.js';
 import { olderSettlement } from '../helpers/olderSettlement.js'; // a new settlement's stored answer: tests/ui/supplySaidOnce.test.jsx
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
@@ -198,7 +198,7 @@ describe('PDF-2 item 2: the PDF\'s NEARBY RESOURCES prints every ground a house 
       const at = x.res.indexOf('Nearby resources');
       const end = at < 0 ? -1 : x.res.slice(at + 1).findIndex((l) => /^(Export potential|Terrain effects|Gaps & opportunities)$/.test(l));
       const block = at < 0 ? [] : x.res.slice(at + 1, end < 0 ? x.res.length : at + 1 + end);
-      const want = (x.vm.resources?.nearbyProven || []).map((/** @type {string} */ g) => clean(Object.hasOwn(RESOURCE_DISPLAY_LABELS, g) ? /** @type {Record<string, string>} */ (RESOURCE_DISPLAY_LABELS)[g] : humanize(label(g))));
+      const want = (x.vm.resources?.nearbyProven || []).map((/** @type {string} */ g) => clean(Object.hasOwn(RESOURCE_DISPLAY_LABELS, g) ? resourceDisplayName(g) : humanize(label(g))));
       proven += want.length;
       expect(want.filter((/** @type {string} */ w) => !block.includes(w)), `${seed}: proven grounds the chapter does not print`).toEqual([]);
       expect(block.includes('Abundant') ? want.filter((/** @type {string} */ w) => block.indexOf(w) > block.indexOf('Abundant')) : [], `${seed}: a proven ground under "Abundant"`).toEqual([]);
