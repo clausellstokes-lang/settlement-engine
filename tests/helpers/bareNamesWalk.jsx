@@ -20,7 +20,7 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import { useStore } from '../../src/store/index.js';
 import { preloadCampaignRuntimeForStore } from '../../src/store/campaignRuntimeBridge.js';
 import { buildDossierEntityIndex } from '../../src/domain/dossier/entityLinks.js';
-import { isMentionAllowed, mentionScopeFor } from '../../src/domain/dossier/linkMentions.js';
+import { isMentionAllowed, isPlainWord, mentionScopeFor } from '../../src/domain/dossier/linkMentions.js';
 import { servicesShownOf } from '../../src/domain/display/townOffers.js';
 import { institutionDisplayName, institutionHouseLabel, institutionHouseLabelShownIn } from '../../src/domain/display/institutionDisplayNameShown.js';
 
@@ -135,6 +135,7 @@ export function bareIn(panel, forms) {
       const row = /** @type {NonNullable<ReturnType<typeof forms.get>>} */ (forms.get(m[0]));
       const entries = [...row.entries.values()];
       if (entries.some((e) => e.anchor && el.closest(`[id="${e.anchor}"]`))) continue; // its own card
+      if (isPlainWord(String(n.nodeValue), m.index || 0, (m.index || 0) + m[0].length)) continue; // ordinary people, by the linker's own law ("Merchants who trade with the partner")
       // ONCE A PARAGRAPH: a name whose object is a link already in this paragraph, row or cell is no bare name.
       const para = el.closest('p, li, dd, dt, td, th, h1, h2, h3, h4, blockquote, div');
       if (para && [...para.querySelectorAll(LINK)].some((a) => entries.some((e) => forms.get(a.textContent || '')?.entries.has(`${e.type}:${e.id}`)))) continue;

@@ -15,7 +15,8 @@
  *   - THE NAME AS A SENTENCE WRITES IT (LINKS 1, point D; two forms beside the stored name and no other): a house's name as
  *     the page prints it (the index's `printedNames`), and a thing's name of two words or more with its first letter small
  *     ("the town watch"). A house's or a power's name of ONE word links in its capital form alone, and not where it is a
- *     piece of a longer name or title ("Master Cooper", "Mine-Master", "Religion & civic").
+ *     piece of a longer name or title ("Master Cooper", "Mine-Master", "Religion & civic"), nor a base power's plain word at a
+ *     sentence's start ("Merchants from abroad": the power is "the Merchants").
  *   - EXACT otherwise: case-sensitive, the index's live current name. "mara voss" is not "Mara Voss",
  *     and a surname alone ("Voss") is not a name the index holds, so it never links.
  *   - WHOLE WORD: a match must not touch a letter or digit on either side. Punctuation and
@@ -42,6 +43,7 @@
  */
 import { buildDossierEntityIndex } from './entityLinks.js';
 import { toPublicSafe } from '../display/publicSafe.js';
+import { basePowerWordsOf } from '../../data/basePowerNames.js';
 
 /**
  * @typedef {{ id: string, type: string, tab?: string, currentName?: string, printedNames?: string[], identity?: { interactive?: boolean } }} MentionEntry
@@ -148,7 +150,8 @@ function writtenForms(entry, type) {
 
 /** Words that may stand capital before a one-word name and still leave it a name of its own ("The Merchants"). */
 const LEADING_WORDS = new Set(['The', 'A', 'An', 'And', 'But', 'Or', 'Of', 'For', 'In', 'On', 'At', 'By', 'To', 'With', 'From', 'As', 'If', 'When', 'While',
-  'Where', 'Since', 'Until', 'After', 'Before', 'Against', 'Under', 'Over', 'Near', 'Only', 'Even', 'Both', 'Neither', 'Either', 'Not', 'No', 'That', 'This']);
+  'Where', 'Since', 'Until', 'After', 'Before', 'Against', 'Under', 'Over', 'Near', 'Only', 'Even', 'Both', 'Neither', 'Either', 'Not', 'No', 'That', 'This',
+  'Behind', 'Beside', 'Between', 'Among', 'Above', 'Below', 'Beneath', 'Within', 'Without', 'Through', 'Despite', 'Because', 'Once']);
 /**
  * Whether a one-word name of a house or a power is a piece of a longer name or title where it stands.
  * @param {string} text @param {number} at @param {number} end @returns {boolean}
@@ -159,6 +162,18 @@ function isPieceOfName(text, at, end) {
   if (/[-&]\s*$/.test(before) || /^\s*&/.test(after) || /^-/.test(after) || /^ \p{Lu}/u.test(after)) return true;
   const lead = /(?<![\p{L}\p{N}])(\p{Lu}[\p{L}'\u2019]*) $/u.exec(before);
   return !!lead && !LEADING_WORDS.has(lead[1]);
+}
+
+/** A sentence's start, read off the words before (the copy's voice count reads no '\u0021'). */
+const SENTENCE_START = /(?:^|[.?\u0021\u2026]["\u201d')]?\s+)$/u;
+/**
+ * Whether a base power's word at a sentence's start speaks of ordinary people or things ("Merchants from abroad", "Military escort"): a sentence says
+ * such a power with its article, so without it only two names side by side ("Merchants and Artisans") are the powers.
+ * @param {string} text @param {number} at @param {number} end @returns {boolean}
+ */
+export function isPlainWord(text, at, end) {
+  const after = text.slice(end);
+  return basePowerWordsOf(text.slice(at, end))?.article === true && SENTENCE_START.test(text.slice(0, at)) && /^ \p{Ll}/u.test(after) && !/^ (?:and|or) \p{Lu}/u.test(after);
 }
 
 /**
@@ -249,7 +264,7 @@ export function linkMentions(text, index, scope = null, options = {}) {
     plain += text.slice(last, at);
     last = at + match[0].length;
     const oneWordThing = !!target && (target.type === 'institution' || target.type === 'faction') && !/\s/.test(match[0]);
-    if (!target || target.id === selfId || (!options.every && linked.has(scopeKey(target.type, target.id))) || (oneWordThing && isPieceOfName(text, at, last))) { plain += match[0]; continue; }
+    if (!target || target.id === selfId || (!options.every && linked.has(scopeKey(target.type, target.id))) || (oneWordThing && (isPieceOfName(text, at, last) || isPlainWord(text, at, last)))) { plain += match[0]; continue; }
     linked.add(scopeKey(target.type, target.id));
     if (plain) segments.push({ type: 'text', value: plain });
     plain = '';
