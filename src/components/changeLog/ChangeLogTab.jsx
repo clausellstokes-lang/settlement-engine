@@ -45,7 +45,7 @@ function More({ entry, id }) {
         <div key={i} className="lk-changes-card">
           <p className="lk-changes-day">{`${W.asItWas} ${formatDate(entry.at)}`}</p>
           <p className="lk-changes-name">{card.name}</p>
-          {card.lines.map((l, j) => <Labelled key={j} label={l.label}>{l.text}</Labelled>)}
+          {card.lines.map((l, j) => <Labelled key={j} label={l.label}>{l.words}</Labelled>)}
         </div>
       ))}
       {told.length > 0 && <div className="lk-changes-along">{told.map(({ k, words }) => <Labelled key={k} label={ALONG_WORDS[k]}>{words}</Labelled>)}</div>}

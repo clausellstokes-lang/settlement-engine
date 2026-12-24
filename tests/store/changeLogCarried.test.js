@@ -22,6 +22,7 @@ import { pickleCampaignState } from '../../src/store/settlementSliceHelpers.js';
 import { campaignStateForRegionalImpact, campaignStateForWorldPulse } from '../../src/store/campaignPulseHelpers.js';
 import { activateOutboxOwner, resetOutbox, setOutboxScheduler } from '../../src/store/outbox.js';
 import { saves } from '../../src/lib/saves.js';
+import { sentenceText } from '../../src/components/changeLog/changeLogWords.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 
@@ -61,6 +62,14 @@ describe('the log goes on with the row', () => {
       expect(get().savedSettlements[0].name).toBe('Cnocmor');
     }
   });
+  it('a rename that writes a draft\'s log of play marks the state as moved', async () => {
+    const get = await open({ editedAt: '2026-12-02T10:00:00.000Z', eventLog: [{ id: 'x', type: 'DAMAGE_INSTITUTION', narrativeSummary: `${TOWN.name} lost its mill.` }] });
+    get().renameSettlement(id, 'Cnocmor');
+    await stands(get, 'a draft whose log names it');
+    const state = sent.findLast((p) => p.campaignState).campaignState;
+    expect(state.eventLog[0].narrativeSummary).toBe('Cnocmor lost its mill.');
+    expect(state.editedAt > '2026-12-02T10:00:00.000Z').toBe(true);
+  });
   it('canon, and back to a draft', async () => {
     const get = await open();
     get().canonize();
@@ -88,7 +97,14 @@ describe('the log goes on with the row', () => {
   it('a settlement destroyed', async () => {
     const get = await open({ phase: 'canon' });
     get().destroySavedSettlement(id, 'fire', { confirmName: TOWN.name });
-    await stands(get, 'destroyed');
+    await settle();
+    // the state it writes carries the log as it stood; then its own line is laid at the end
+    expect(sent.find((p) => p.settlement)?.campaignState.changeLog).toEqual(LOG);
+    const log = (await saves.list()).find((r) => String(r.id) === id)?.campaignState.changeLog;
+    expect(log.slice(0, -1)).toEqual(LOG);
+    expect(sentenceText(log.at(-1))).toBe('Destroyed the settlement.');
+    expect(get().savedSettlements[0].campaignState.changeLog).toEqual(log);
+    expect(JSON.stringify(log)).not.toContain('fire'); // anchored: the same log's line is read above
   });
   it('the campaign\'s writers', () => {
     const save = { id: 's', settlement: TOWN, campaignState: { phase: 'canon', eventLog: [], changeLog: LOG } };

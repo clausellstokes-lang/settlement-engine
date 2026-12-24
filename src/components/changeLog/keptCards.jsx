@@ -56,8 +56,8 @@ export function linesOf(card) {
   /** did one element follow another with nothing between them? */
   let apart = false;
   const end = () => {
-    const [label, text] = [plain(run.label).replace(/\s*:$/, ''), plain(run.text)];
-    if (label || text) out.push({ ...(label ? { label } : {}), text });
+    const [label, words] = [plain(run.label).replace(/\s*:$/, ''), plain(run.text)];
+    if (label || words) out.push({ ...(label ? { label } : {}), words });
     run = { label: '', text: '' };
   };
   const walk = (/** @type {Node} */ node) => {

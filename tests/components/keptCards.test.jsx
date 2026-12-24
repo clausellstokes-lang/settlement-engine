@@ -65,7 +65,7 @@ function seen(/** @type {Element} */ el) {
   return squeeze((name?.textContent || '') + copy.textContent);
 }
 const NAME = '.lk-entry__name, .lk-crisis-event';
-const wordsOf = (/** @type {any} */ card) => squeeze(card.name + card.lines.map((/** @type {any} */ l) => `${l.label || ''}${l.text}`).join(''));
+const wordsOf = (/** @type {any} */ card) => squeeze(card.name + card.lines.map((/** @type {any} */ l) => `${l.label || ''}${l.words}`).join(''));
 const words = (/** @type {string} */ part, /** @type {any[]} */ field, /** @type {string} */ html) => ({ part, field, html, font: 'body', size: 'm', ink: 'ink' });
 
 /** @type {Array<[string, (s: any) => any, (s: any) => Array<{ of: string, key: string }>]>} */

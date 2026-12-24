@@ -76,6 +76,8 @@ function clause(acts) {
       const n = act.n || 1;
       return [`${act.act === 'change' ? 'changed' : verb} ${NUMBERS[n] || n} ${n > 1 ? 'rumours' : 'rumour'}`];
     }
+    case 'destroyed': return ['destroyed the settlement'];
+    case 'link': return [(act.n || 1) > 1 ? 'removed the neighbour links to deleted settlements' : 'removed the neighbour link to a deleted settlement'];
     default: return [`restored the snapshot ${shownLabel(act.name)}`];
   }
 }

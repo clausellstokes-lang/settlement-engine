@@ -33,7 +33,7 @@ const TOWN = { name: 'Cnocmor', npcs: [{ id: 'n1', name: 'Ada Kern' }], institut
 const LOG = () => [
   entry(at(3, 9, 5), [add('institution', 'Mill', { id: 'institution.mill' })]),
   entry(at(5, 15, 45), [{ act: 'remove', of: 'person', id: 'npc.n9', name: 'Josefine Kern' }], { along: { removed: ['Chapel'], ruler: { was: 'Josefine Kern', now: 'Ada Kern' }, pages: ['NPCs', 'Power'] },
-    cards: [{ of: 'person', name: 'Josefine Kern', lines: [{ text: 'Miller' }, { label: 'Wants', text: 'A quiet winter, and the Mill.' }] }] }),
+    cards: [{ of: 'person', name: 'Josefine Kern', lines: [{ words: 'Miller' }, { label: 'Wants', words: 'A quiet winter, and the Mill.' }] }] }),
   entry(at(5, 16, 0), [{ act: 'change', of: 'notes', fields: ['dmNotes'] }]),
 ];
 const save = (/** @type {any} */ over = {}) => ({ id: 's', createdAt: at(1, 8, 30), settlement: TOWN, campaignState: { changeLog: LOG() }, ...over });

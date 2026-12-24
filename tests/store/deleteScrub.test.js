@@ -88,6 +88,7 @@ import { RESOLUTION_MISSING_KINDS, WITHDRAWN_REASON_KINDS } from '../../src/doma
 import { counterpartiesOf, counterpartyBadgeOf, mintPhantomIntent } from '../../src/store/phantomMintAction.js';
 import { DELETE_SCRUB_REASONS, selectDecrees, stageDecree } from '../../src/store/editSlice.js';
 import { createSettlementSlice } from '../../src/store/settlementSlice.js';
+import { sentenceText } from '../../src/components/changeLog/changeLogWords.js';
 import {
   createLibraryBatchPersister, createLibraryDeleteHandlers,
 } from '../../src/components/settlements/libraryDeleteHandlers.js';
@@ -448,6 +449,30 @@ describe('EM-F3d-b — the delete act persists the scrub it made', () => {
     expect(JSON.stringify(await saves.list()),
       'a delete nothing names leaves every persisted row exactly as it was').toBe(before);
     expect(sent, 'and it sends the one batch it always sent').toBe(1);
+  });
+
+  test('CHRONICLE 1: a neighbour that lost its link has a line of it, without a name; a refused delete leaves none', async () => {
+    const store = await seatedStore();
+    const linkedTo = (/** @type {string[]} */ ...ids) => ids.map((id) => ({ id, name: `Town ${id}` }));
+    for (const [id, links] of /** @type {const} */ ([['row-a', []], ['row-b', []], ['row-c', linkedTo('row-a')], ['row-d', linkedTo('row-a', 'row-b')], ['row-e', linkedTo('row-c')]])) {
+      await saves.save({ id, name: `Town ${id}`, tier: 'town', settlement: { id: `set-${id}`, name: `Town ${id}`, tier: 'town', npcs: [], factions: [], neighbourNetwork: links }, config: null, aiData: {}, versionHistory: [] });
+    }
+    const rows = await saves.list();
+    store.setState((state) => { state.savedSettlements = rows; });
+    const told = async () => {
+      for (let i = 0; i < 20; i += 1) await new Promise((r) => { setTimeout(r, 5); });
+      return Object.fromEntries((await saves.list()).filter((r) => r.campaignState?.changeLog).map((r) => [r.id, r.campaignState.changeLog.map(sentenceText)]));
+    };
+    const batch = vi.spyOn(saves, 'mutateBatch').mockRejectedValueOnce(new Error('offline'));
+    await seatLibraryAct(store).bulkDeleteConfirmed(['row-a', 'row-b']);
+    expect(await told()).toEqual({});
+    batch.mockRestore();
+    expect(await seatLibraryAct(store).bulkDeleteConfirmed(['row-a', 'row-b'])).toEqual({ ok: true });
+    expect(await told()).toEqual({
+      'row-c': ['Removed the neighbour link to a deleted settlement.'], 'row-d': ['Removed the neighbour links to deleted settlements.'],
+    });
+    expect(await seatLibraryAct(store).deleteConfirmed('row-c')).toEqual({ ok: true });
+    expect((await told())['row-e']).toEqual(['Removed the neighbour link to a deleted settlement.']);
   });
 
   test('D8: THE ORDER\'S COUNTERFORCE — a REFUSED batch withdraws nothing, on the record or on disk', async () => {
