@@ -18,6 +18,7 @@ export { default as houseAdd } from './houseAdd.js';
 export { default as houseRemove } from './houseRemove.js';
 export { addExport, removeExport, addImport, removeImport } from './houseGoods.js';
 export { addCrisis, removeCrisis } from './houseCrisis.js';
+export { changePlace, changeResource } from './placeChange.js';
 export { default as houseBacks } from './houseBacks.js';
 export { default as powerRename } from './powerRename.js';
 export { default as governmentRename } from './governmentRename.js';

@@ -136,7 +136,7 @@ function resourceEditsOf(/** @type {MutEntity} */ config) {
     ...(depletedCustomDefinitionIds.length > 0
       ? { depletedCustomDefinitionIds }
       : {}),
-    recovered: Array.isArray(re.recovered) ? re.recovered : [],
+    recovered: Array.isArray(re.recovered) ? re.recovered : [], ...(Array.isArray(re.abundant) ? { abundant: re.abundant } : {}), // the maker's own list ("Change resources"): kept, never written here
   };
 }
 

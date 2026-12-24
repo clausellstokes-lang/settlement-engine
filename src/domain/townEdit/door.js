@@ -40,7 +40,7 @@ import * as KIND_TABLE from './kindTable.js';
 
 /**
  * What a kind returns.
- * @typedef {{ok: true, settlement: Record<string, unknown>, delta: DeltaLine[], left?: LeftLine[]} | {ok: false, code: string}} KindResult
+ * @typedef {{ok: true, settlement: Record<string, unknown>, delta: DeltaLine[], left?: LeftLine[], asItWas?: boolean} | {ok: false, code: string}} KindResult
  */
 
 /**
@@ -51,6 +51,7 @@ import * as KIND_TABLE from './kindTable.js';
  * @property {(settlement: Record<string, unknown>, change: TownChange) => KindResult} apply
  * @property {(row: Record<string, unknown>, change: TownChange) => LeftLine[]} [leftOnRow] optional: what the change
  *   leaves on the saved row (the share's hides), read by the door alone on a copy of the row, joined after `left`
+ * @property {(before: any, after: any) => any} [atTheEnd] optional: the record once every step's end is laid on it (the way back to a first place)
  */
 
 /**
@@ -133,8 +134,10 @@ export function runTownChange(kinds, save, change) {
   // TOWN SECOND 7 (the chair's ruling of 19:41 UTC, point 2): a kind that renames hands its pairs, and the step's end reads `before` through them
   const renamed = Array.isArray(/** @type {any} */ (result).renamed) ? /** @type {any} */ (result).renamed : null;
   // CRIME 5, step (vii): AN OLD TOWN MOVES AT ITS FIRST EDIT that works it over; the crime lane's rule laid before the step's end
-  const ruled = WORKING_KINDS.has(word) ? crimeRuleAt(/** @type {any} */ (result.settlement)) : result.settlement;
-  const settled = stepEnd(/** @type {import('./backsFeed.js').Rec} */ (settlement), /** @type {import('./backsFeed.js').Rec} */ (ruled), renamed);
+  // a kind that hands the settlement back as it once stood (`asItWas`: firstPlace.js) hands it back whole: every step's end was laid on it then
+  const asItWas = result.asItWas === true;
+  const ruled = WORKING_KINDS.has(word) && !asItWas ? crimeRuleAt(/** @type {any} */ (result.settlement)) : result.settlement;
+  const settled = asItWas ? /** @type {any} */ (ruled) : stepEnd(/** @type {import('./backsFeed.js').Rec} */ (settlement), /** @type {import('./backsFeed.js').Rec} */ (ruled), renamed);
   // R119 (the owner, 17:01 UTC on 2026-12-22): a name that moved is followed by every word that links to it, the maker's own and the history's
   const followed = wordsFollowInRecord(settlement, settled);
   const goneLines = gonePowerLines(ruled, settled);
@@ -146,7 +149,8 @@ export function runTownChange(kinds, save, change) {
     .filter((l, i, all) => !listedKeys.has(lineKey(l)) && all.findIndex((x) => lineKey(x) === lineKey(l)) === i);
   for (const line of followLines(followed)) if (!listedKeys.has(lineKey(line)) && !more.some((l) => lineKey(l) === lineKey(line))) more.push(line);
   const told = new Set(followed.where);
-  return { ok: true, town: { ...row, settlement: followed.settlement }, delta: powersThatStayed(/** @type {import('./backsFeed.js').Rec} */ (settlement), settled, more.length ? [...result.delta, ...more] : result.delta), left: stillLeft([...left.filter((l) => !told.has(String(l.where))), ...goneLines.left], settled) };
+  const ended = typeof kind.atTheEnd === 'function' ? kind.atTheEnd(/** @type {any} */ (settlement), /** @type {any} */ (followed.settlement)) : followed.settlement;
+  return { ok: true, town: { ...row, settlement: ended }, delta: powersThatStayed(/** @type {import('./backsFeed.js').Rec} */ (settlement), settled, more.length ? [...result.delta, ...more] : result.delta), left: stillLeft([...left.filter((l) => !told.has(String(l.where))), ...goneLines.left], settled) };
 }
 
 /** @type {Map<string, TownChangeKind>|null} */

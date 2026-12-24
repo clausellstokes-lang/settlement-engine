@@ -47,3 +47,18 @@ export const CULTURES = Object.freeze([
   'germanic', 'latin', 'celtic', 'arabic', 'norse', 'slavic',
   'east_asian', 'mesoamerican', 'south_asian', 'steppe', 'greek',
 ]);
+
+/**
+ * THE ROUTES EACH LAND OFFERS A ROUTE LEFT TO CHANCE (steps/resolveConfig.js draws from a row; its order and its repeats are the
+ * draw), and the one table a chosen route is read against (domain/townEdit/placeFit.js).
+ * @type {Readonly<Record<string, ReadonlyArray<string>>>}
+ */
+export const TERRAIN_ROUTE_POOLS = Object.freeze({
+  plains:    ['crossroads','crossroads','road','road','river'],
+  hills:     ['road','road','crossroads','road','isolated'],
+  forest:    ['road','isolated','isolated','road','river'],
+  riverside: ['river','river','river','road','crossroads'],
+  coastal:   ['port','port','port','port','river'],
+  mountain:  ['road','road','road','isolated','isolated'],
+  desert:    ['crossroads','road','road','isolated','road'],
+});

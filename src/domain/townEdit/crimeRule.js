@@ -2,7 +2,7 @@
  * domain/townEdit/crimeRule.js: AN OLD TOWN MOVES AT ITS FIRST EDIT (CRIME 5, step (vii); the design of AB-5 point 4 (b)).
  * A town stored before the crime lane takes the new criminal power, the new crime reading and the defence that reads it
  * at its first edit that remakes what the town derives: a step whose kind works the town over by the simulator's own
- * functions (`houseWorking.js :: workTown`: a house added or taken out, a crisis, a good). The door lays the rule on the
+ * functions (`houseWorking.js :: workTown`: a house added or taken out, a crisis, a good, the place). The door lays the rule on the
  * record the kind returns, before the step's end (`backsFeed.js :: stepEnd`), as the making lays it after the weigher
  * (`weightPass.js :: layCriminalPower`, then `layDefenceAndRungs`); a town already at the rule is handed back as it came.
  * Never on opening; never on a reader's page; a step that works nothing over leaves the stored figures as they stand.
@@ -14,7 +14,7 @@ import { layCriminalPower, layDefenceAndRungs } from '../../generators/weightPas
 
 /** The kinds that work the town over (their modules call `workTown`): the steps that remake what the town derives. */
 export const WORKING_KINDS = Object.freeze(new Set(['add-institution', 'remove-institution', 'add-crisis', 'remove-crisis',
-  'add-export', 'remove-export', 'add-import', 'remove-import']));
+  'add-export', 'remove-export', 'add-import', 'remove-import', 'change-place', 'change-resource']));
 
 const same = (/** @type {unknown} */ a, /** @type {unknown} */ b) => JSON.stringify(a) === JSON.stringify(b);
 
