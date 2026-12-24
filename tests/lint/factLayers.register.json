@@ -754,6 +754,32 @@
     }
    ]
   },
+  "src/domain/seat/crisisMovesUnsaid.js": {
+   "crime": [
+    {
+     "line": "if (Array.isArray(sp.crimeTypes)) sp.crimeTypes = sp.crimeTypes.filter((c) => !(isRec(c) && c.type === 'Criminal governance'));",
+     "reason": "another sense of the word (2026-12-22, read): the birth's own stored words (a label, a type, a line, a name that is also an ordinary word) found to be laid in the reader's face; the seat's kind is asked elsewhere"
+    },
+    {
+     "line": "if (isRec(av)) out.availableServices = Object.fromEntries(Object.entries(av).map(([k, rows]) => [k, Array.isArray(rows) ? rows.filter((r) => !(isRec(r) && r.institution === '(criminal governance)')) : rows]));",
+     "reason": "another sense of the word (2026-12-22, read): the birth's own stored words (a label, a type, a line, a name that is also an ordinary word) found to be laid in the reader's face; the seat's kind is asked elsewhere"
+    },
+    {
+     "line": "if (str(sp.safetyDesc).startsWith('The criminals are the government here.')) sp.safetyDesc = small ? SAFETY_DESC.small : SAFETY_DESC.other;",
+     "reason": "another sense of the word (2026-12-22, read): the birth's own stored words (a label, a type, a line, a name that is also an ordinary word) found to be laid in the reader's face; the seat's kind is asked elsewhere"
+    }
+   ],
+   "magic": [
+    {
+     "line": "const arcane = ( row, name) => str(row.category).trim().toLowerCase() === 'magic' || /arcane/i.test(name);",
+     "reason": "another sense of the word (2026-12-23, read): the kind or the name of a power's own row, by the birth's own test, to find the line an old event left of it; whether magic works is not asked"
+    },
+    {
+     "line": "const at = list.findIndex((a) => isRec(a) && a.eventType === 'magical' && str(a.annotation).includes(ARCANE_LINES[0]));",
+     "reason": "another sense of the word (2026-12-23, read): the kind of an old event, as the birth stored it; whether magic works is not asked"
+    }
+   ]
+  },
   "src/domain/seat/majorPowers.js": {
    "crime": [
     {
@@ -771,19 +797,7 @@
    ],
    "crime": [
     {
-     "line": "? Object.fromEntries(Object.entries(av).map(([k, rows]) => [k, Array.isArray(rows) ? rows.filter((r) => !(isRec(r) && r.institution === '(criminal governance)')) : rows])) : av);",
-     "reason": "another sense of the word (2026-12-22, read): the birth's own stored words (a label, a type, a line, a name that is also an ordinary word) found to be laid in the reader's face; the seat's kind is asked elsewhere"
-    },
-    {
      "line": "const isOrdinaryWord = (name) => powerWordsOf(name) !== null || /^(?:the )?(?:organi[sz]ed crime|thieves['\\u2019] guild|arcane|elders|officials|occupiers)$/i.test(name);",
-     "reason": "another sense of the word (2026-12-22, read): the birth's own stored words (a label, a type, a line, a name that is also an ordinary word) found to be laid in the reader's face; the seat's kind is asked elsewhere"
-    },
-    {
-     "line": "if (Array.isArray(sp.crimeTypes)) sp.crimeTypes = sp.crimeTypes.filter((c) => !(isRec(c) && c.type === 'Criminal governance'));",
-     "reason": "another sense of the word (2026-12-22, read): the birth's own stored words (a label, a type, a line, a name that is also an ordinary word) found to be laid in the reader's face; the seat's kind is asked elsewhere"
-    },
-    {
-     "line": "if (typeof sp.safetyDesc === 'string' && sp.safetyDesc.startsWith('The criminals are the government here.')) sp.safetyDesc = isSmall(tier) ? SAFETY_DESC.small : SAFETY_DESC.other;",
      "reason": "another sense of the word (2026-12-22, read): the birth's own stored words (a label, a type, a line, a name that is also an ordinary word) found to be laid in the reader's face; the seat's kind is asked elsewhere"
     }
    ],

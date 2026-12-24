@@ -2,7 +2,7 @@
  * domain/seat/crisisMovesUnsaid.js: THE HOUSES' MOVES IN A CRISIS, ON A READER'S COPY (migration 260's half on the page). What is closed is
  * spoken of by no move: `readerFace.js` lays the rule for a power its maker hides, and the veil for a closed card.
  * And (2026-12-23) what the town's own notes and its history say by a power's share: told by the powers the reader's page shows, and by no
- * hidden one (`shownPowers`; migration 254's `_reader_face_shown`, `_reader_face_notes` and `_reader_face_faith`).
+ * hidden one (`shownPowers`; migration 254's `_reader_face_shown`, `_reader_face_notes`, `_reader_face_past` and `_reader_face_trade`).
  * @enforced-by tests/domain/seat/crisisMovesUnsaid.test.js
  */
 import { BLOCS } from '../../data/blocNames.js';
@@ -106,15 +106,26 @@ export function tradeNotesBorne(s, held, seated) {
   return s.coherenceNotes.filter((n) => { const need = needs(n); return need === null || most > need; });
 }
 
-const GUILDS_NAME = /guild|^(?:the )?artisans$/i;
-/** The way of an old seizure of power that guilds alone go, and the way a town led by none has (generators/history/historyEventStrands.js). */
-const GUILDS_WAY = Object.freeze(['guild coalition', 'legal manoeuvring']);
-/** The old events, and the quarrels that remember them, as the face has them: a way that guilds alone go is told only where guilds lead the page's powers. @param {unknown} list @param {HolderRead} h @param {ReturnType<typeof shownPowers>} shown @returns {unknown} */
+/** With any power's card closed no share is told, so no note that rests on one (260 :: `_closed_notes_cut`). @template T @param {T} record @param {ReadonlyArray<{ address: string, hidden: boolean }>} deltas @returns {T} */
+export function closedNotesCut(record, deltas) {
+  const last = new Map(deltas.filter((d) => d && typeof d.address === 'string').map((d) => [d.address, d.hidden === true]));
+  if (!isRec(record) || !Array.isArray(record.coherenceNotes) || ![...last].some(([address, shut]) => shut && address.startsWith('card:faction:'))) return record;
+  const kept = record.coherenceNotes.filter((n) => !(isRec(n) && n.type === 'power_economic' && Object.hasOwn(TRADE_NOTE_SHARE, str(n.tab))));
+  return kept.length === record.coherenceNotes.length ? record : /** @type {T} */ ({ ...record, coherenceNotes: kept });
+}
+
+/** The way of an old seizure of power each kind of power goes, in the birth's own order, and the way every other goes (generators/history/historyEventStrands.js, generators/historyTemplate.js). @type {ReadonlyArray<readonly [RegExp, RegExp]>} */
+const SEIZED_WAYS = Object.freeze([[/merchant/i, /economic pressure/], [/military|garrison/i, /armed (?:negotiation|coercion)/], [/guild|^(?:the )?artisans$/i, /guild coalition/]]);
+const ANY_OTHERS_WAY = 'legal manoeuvring';
+/** The way a power goes; a power of the trade goes the guilds'. The server's twin is `_reader_seized_way`. @param {string} name @param {boolean} trade @returns {RegExp|null} */
+const wayOf = (name, trade) => (SEIZED_WAYS.find(([is]) => is.test(name)) ?? (trade ? SEIZED_WAYS[2] : null))?.[1] ?? null;
+/** The old events, and the quarrels that remember them, as the face has them: the holder's own way is told only where a power that goes it leads the page's powers. @param {unknown} list @param {HolderRead} h @param {ReturnType<typeof shownPowers>} shown @returns {unknown} */
 export function eventsFaced(list, h, shown) {
-  if (!Array.isArray(list) || !(h.crime || GUILDS_NAME.test(h.own[0]))) return list;
+  const way = wayOf(h.own[0], h.crime);
+  if (!way || !Array.isArray(list) || !list.some((e) => isRec(e) && way.test(str(e.description)))) return list;
   const first = shown.reduce((/** @type {typeof shown[number]|null} */ top, p) => (top === null || (p.share ?? 0) > (top.share ?? 0) ? p : top), null);
-  if (first && !first.hidden && (GUILDS_NAME.test(factionDisplayNameOf(first.row)) || isTrade(first.row))) return list;
-  return list.map((e) => (isRec(e) && typeof e.description === 'string' ? { ...e, description: e.description.replace(GUILDS_WAY[0], GUILDS_WAY[1]) } : e));
+  if (first && !first.hidden && wayOf(factionDisplayNameOf(first.row), isTrade(first.row)) === way) return list;
+  return list.map((e) => (isRec(e) && typeof e.description === 'string' ? { ...e, description: e.description.replace(way, ANY_OTHERS_WAY) } : e));
 }
 
 const FAITHS_NAME = /church|religio|clergy|temple/i;
@@ -151,4 +162,78 @@ export function faithFaced(list, h, shown) {
   const before = rest.findIndex((a, i) => placeOf(a) < now.place || (placeOf(a) === now.place && i >= at));
   rest.splice(before < 0 ? rest.length : before, 0, { ...list[at], annotation: list[at].annotation.replace(was.says, now.says) });
   return rest;
+}
+
+/** What an old event of magic left, by the standing of the arcane powers (generators/legacyGenerator.js): where one is strong, and where none is. */
+const ARCANE_LINES = Object.freeze(['set up ways of doing things that have since changed: the arcane houses still hold the standing in public affairs they were given then.', `${UNRESOLVED_LEGACY_WORDINGS[0]}: the mages and the settlement's rulers have never settled which of them has the say.`]);
+/** What an old event of magic left, as the face has it: a strong arcane power is told only where the page shows one. Without it the line stands last, but for one of its own weight that stood behind it. @param {unknown} list @param {HolderRead} h @param {ReturnType<typeof shownPowers>} shown @returns {unknown} */
+export function arcaneFaced(list, h, shown) {
+  const arcane = (/** @type {Rec} */ row, /** @type {string} */ name) => str(row.category).trim().toLowerCase() === 'magic' || /arcane/i.test(name);
+  if (!Array.isArray(list) || h.crime || !arcane(h.row, h.own[0])) return list;
+  const at = list.findIndex((a) => isRec(a) && a.eventType === 'magical' && str(a.annotation).includes(ARCANE_LINES[0]));
+  if (at < 0 || shown.some((p) => !p.hidden && ['Dominant', 'Strong'].includes(p.word) && arcane(p.row, factionDisplayNameOf(p.row)))) return list;
+  const rest = list.filter((_a, i) => i !== at);
+  const before = rest.findIndex((a, i) => i >= at && isRec(a) && a.eventType === 'political' && str(a.annotation).includes('have since changed: '));
+  rest.splice(before < 0 ? rest.length : before, 0, { ...list[at], annotation: list[at].annotation.replace(ARCANE_LINES[0], ARCANE_LINES[1]) });
+  return rest;
+}
+
+/** The history as one hidden power leaves it, the seat's holder or another: the same object where nothing of it moves. The server's twin is `_reader_face_past`. @param {Rec} history @param {HolderRead} h @param {ReturnType<typeof shownPowers>} shown @returns {Rec} */
+export function pastFaced(history, h, shown) {
+  const now = { historicalEvents: eventsFaced(history.historicalEvents, h, shown), currentTensions: eventsFaced(history.currentTensions, h, shown), legacyAnnotations: arcaneFaced(faithFaced(history.legacyAnnotations, h, shown), h, shown) };
+  return Object.entries(now).reduce((o, [k, v]) => (o[k] === v ? o : { ...o, [k]: v }), history);
+}
+
+/** The word on public order in a town the trade rules, and in one where it is everywhere (generators/power/governanceNarrative.js); the birth may write more after either. */
+const ORDER = Object.freeze(['Unstable \u2014 criminal governance', 'Unstable (pervasive organized crime)']);
+const ORDER_OF_TRADE = /^Unstable (?:\u2014 criminal governance|\(pervasive organized crime\))/;
+const SAFETY_LABEL = Object.freeze(['Dangerous \u2014 Criminal Governance', 'Dangerous']);
+const SAFETY_LEAD = 'The criminals are the government here.';
+const SAFETY_DESC = Object.freeze({
+  small: 'Violence and theft are routine. Residents protect themselves through their neighbours, or by paying whoever is strongest.',
+  other: 'Violence and theft are routine. Residents protect themselves through community networks or tribute paid to whoever controls their street.',
+});
+const SAFETY_TYPE = 'Criminal governance';
+const SERVICE_MARK = '(criminal governance)';
+/** The arrival's closing lines, each to one of the next rung (data/arrivalProse.js :: ARRIVAL_TENSIONS). @type {ReadonlyArray<readonly [string, string]>} */
+const ARRIVAL_LINES = Object.freeze([
+  ['A shopkeeper hands a fat purse to a man who is plainly not a tax collector, and does not argue.', 'Doors are barred early here, and nobody lingers outside after dark.'],
+  ['Certain doorways have someone standing in them who does not seem to be waiting for anyone.', 'People keep their purses close and watch anyone they do not know.'],
+  ['People step aside for a well-dressed group in the street, and nobody meets their eyes.', 'Doors are barred early here, and nobody lingers outside after dark.'],
+  ['A posted notice of new duties carries a seal nobody here seems willing to name.', 'People keep their purses close and watch anyone they do not know.'],
+]);
+/**
+ * A town whose trade is hidden, without the lines that say the trade rules it, and its word on public order without the trade. Where the page shows another
+ * power of it, all stands as born beside the seat, and in the seat that word alone keeps the trade. The server's twin is `_reader_face_trade`.
+ * @param {Rec} s @param {ReturnType<typeof shownPowers>} shown @param {boolean} seat the hidden one holds the seat @param {boolean} small @returns {Rec}
+ */
+export function tradeFaced(s, shown, seat, small) {
+  const another = shown.some((p) => !p.hidden && isTrade(p.row));
+  if (another && !seat) return s;
+  const out = { ...s };
+  const { powerStructure: ps, economicState: es, availableServices: av, arrivalScene: scene } = s;
+  if (isRec(ps) && typeof ps.stability === 'string') out.powerStructure = { ...ps, stability: another ? ps.stability.replace(ORDER[0], ORDER[1]) : ps.stability.replace(ORDER_OF_TRADE, 'Unstable') };
+  if (isRec(es) && isRec(es.safetyProfile)) {
+    const sp = { ...es.safetyProfile };
+    if (typeof sp.safetyLabel === 'string') sp.safetyLabel = sp.safetyLabel.replace(SAFETY_LABEL[0], SAFETY_LABEL[1]);
+    if (str(sp.safetyDesc).startsWith(SAFETY_LEAD)) sp.safetyDesc = small ? SAFETY_DESC.small : SAFETY_DESC.other;
+    if (Array.isArray(sp.crimeTypes)) sp.crimeTypes = sp.crimeTypes.filter((c) => !(isRec(c) && c.type === SAFETY_TYPE));
+    out.economicState = { ...es, safetyProfile: sp };
+  }
+  if (isRec(av)) out.availableServices = Object.fromEntries(Object.entries(av).map(([k, rows]) => [k, Array.isArray(rows) ? rows.filter((r) => !(isRec(r) && r.institution === SERVICE_MARK)) : rows]));
+  if (typeof scene === 'string') out.arrivalScene = ARRIVAL_LINES.reduce((t, [was, now]) => t.replace(was, now), scene);
+  return out;
+}
+
+/** What a record says by the hidden powers (`gone`: their rows), in the seat or beside it: the notes, the history, the lines on the trade. @param {Rec} s @param {ReadonlyArray<Rec>} gone @param {unknown} held @param {string} seated @param {boolean} small @returns {Rec} */
+export function hiddenUnsaid(s, gone, held, seated, small) {
+  const shown = shownPowers(s, held, seated);
+  let out = s;
+  if (isRec(s.history)) {
+    const past = gone.reduce((/** @type {Rec} */ h, row) => pastFaced(h, { own: [factionDisplayNameOf(row)], crime: isTrade(row), row }, shown), s.history);
+    if (past !== s.history) out = { ...out, history: past };
+  }
+  if (!gone.some(isTrade)) return out;
+  if (Object.hasOwn(s, 'coherenceNotes')) out = { ...out, coherenceNotes: tradeNotesBorne(s, held, seated) };
+  return tradeFaced(out, shown, false, small);
 }
