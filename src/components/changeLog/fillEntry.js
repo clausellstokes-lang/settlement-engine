@@ -39,7 +39,7 @@ function besideThePages({ settlement: s, aiData }) {
 }
 
 /** @param {State} state @param {ReadsPages} readDossier @returns {Promise<Reading>} */
-async function readingOf(state, readDossier) {
+async function readState(state, readDossier) {
   const named = hooksNamed();
   if (last && last.named === named && oneState(last.state, state)) return last.reading;
   const drawn = await readDossier(state);
@@ -91,7 +91,7 @@ export async function fillEntry(entry, { before, after, renames, cards }, reads)
   let was;
   /** @type {Reading} */
   let now;
-  try { was = await readingOf(before, reads); now = await readingOf(after, reads); } finally { letGo(); }
+  try { was = await readState(before, reads); now = await readState(after, reads); } finally { letGo(); }
   const { things: found, missed } = compareReadings(was, now, { renames });
   const { things, own: rows } = goodsRows(markOwn(found, { lines: entry.own, cards }), entry);
   const { open: _open, ...held } = entry;

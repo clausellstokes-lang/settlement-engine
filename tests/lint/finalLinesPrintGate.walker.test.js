@@ -121,6 +121,7 @@ const audienceOf = (span) => {
     // the search and, since 3027abe8ee, the field's example: one gate for both, the shared page's own record handed as it is; both ask with the page's viewer
     'src/components/dossier/DossierSearchBar.jsx': ["'owner'", "'owner'"],
     'src/components/new/tabs/HistoryTab.jsx': ["'owner'"],
+    'src/components/changeLog/changeFacts.js': ["'owner'"], // CHRONICLE 2: the maker's own Chronicle, which reaches nobody else
     'src/components/session/SessionMode.jsx': ["'owner'"],
     'src/components/TableView.jsx': ['audience'],
     'src/components/OutputContainer.jsx': ["publicDossier || playerView ? 'reader' : 'owner'"],

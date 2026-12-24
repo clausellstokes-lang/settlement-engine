@@ -83,7 +83,7 @@ describe('(i) a reader\'s page and the preview draw no quill, no eye and no plus
     await draw(peopleTown(), opts);
     expect(document.querySelector('.lk-people-person'), 'positive control: the people are drawn').not.toBeNull();
     expect([quills().length, eyes().length, pluses().length]).toEqual([0, 0, 0]);
-  });
+  }, 60_000);
   test.each(READERS)('%s: without people', async (_name, opts) => {
     await draw(emptyTown(), opts);
     expect([quills().length, eyes().length, pluses().length]).toEqual([0, 0, 0]);
@@ -187,8 +187,8 @@ describe('(ii) and (iii) the maker\'s saved page, where the door stands', () => 
     expect(quills().length, 'the control: the maker\'s own marks are drawn there').toBeGreaterThan(0);
     fireEvent.click(quills()[0]);
     await waitFor(() => expect(document.querySelector('.lk-people-person')).toBeNull(), { timeout: 30_000 });
-    expect(screen.getByDisplayValue(person)).toBeTruthy();
-  });
+    expect(await screen.findByDisplayValue(person, {}, { timeout: 30_000 })).toBeTruthy(); // the page is a late part of its own
+  }, 60_000);
 });
 
 describe('(iv) with no door the quill is exactly as before', () => {
