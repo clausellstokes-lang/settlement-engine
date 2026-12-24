@@ -130,7 +130,7 @@ describe('GalleryPage', () => {
     fireEvent.click(screen.getByText('Bramblefen'));
     await waitFor(() => {
       expect(mocks.nav.navigate).toHaveBeenCalledWith('gallery', { params: { slug: 'bramblefen' } });
-      expect(mocks.galleryApi.fetchPublicDossier).toHaveBeenCalledWith('bramblefen');
+      expect(mocks.galleryApi.fetchPublicDossier).toHaveBeenCalledWith('bramblefen', { throwOnError: true });
       // RE-AIMED (CURES AFTER 13, (8)): since 3d3b80d515 (GALLERY VISITOR 1 unit 1) the first card with its "Back to the Gallery"
       // is gone whole (X-4 point 2 (i) to (k)); the visitor's page stands; was: getByText('Back to the Gallery') (STRICT D's re-aim of
       // 'Back to gallery').

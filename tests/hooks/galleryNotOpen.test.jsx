@@ -45,7 +45,7 @@ vi.mock('../../src/store/index.js', () => ({
   ),
 }));
 
-import { useGalleryPageState, NOT_AVAILABLE, SHARE_ENDED, SHARE_LINK_NOT_AVAILABLE, OPEN_WAIT_MS } from '../../src/hooks/useGalleryPageState.js';
+import { useGalleryPageState, READ_FAILED_TITLE, NOT_AVAILABLE, SHARE_ENDED, SHARE_LINK_NOT_AVAILABLE, OPEN_WAIT_MS } from '../../src/hooks/useGalleryPageState.js';
 
 beforeEach(() => {
   vi.useFakeTimers();
@@ -84,7 +84,8 @@ describe('(55) one outcome on every road that does not open a settlement', () =>
         cleanup(); vi.clearAllMocks();
       }
       for (const [road, o] of Object.entries(seen)) {
-        expect(o, road).toEqual({ error: want, dossier: null, loading: false });
+        // a read that failed or never ended says that it did not open, never that the settlement is not there
+        expect(o, road).toEqual({ error: road === 'a miss' ? want : READ_FAILED_TITLE, dossier: null, loading: false });
         expect(o.error, road).not.toContain('Zq'); // anchored: the outcome is asserted whole on the line above
       }
       expect(Object.keys(seen).length).toBeGreaterThanOrEqual(4);

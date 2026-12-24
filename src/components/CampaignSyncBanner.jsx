@@ -19,7 +19,8 @@ import { Notice } from './SiteNotices.jsx';
 
 export default function CampaignSyncBanner() {
   const error = useStore(s => s.campaignSyncError);
-  const loadError = useStore(s => s.campaignLoadError);
+  // a plan without campaigns has none that could fail to load
+  const loadError = useStore(s => ((s.auth?.tier === 'premium' || s.isElevated?.()) ? s.campaignLoadError : null));
   const status = useStore(s => s.outboxStatus) || { queued: 0, failed: 0, inflight: 0 };
   const clear = useStore(s => s.clearCampaignSyncError);
   const retryOutbox = useStore(s => s.retryOutbox);

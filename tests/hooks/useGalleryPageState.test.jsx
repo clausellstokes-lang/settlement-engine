@@ -117,7 +117,7 @@ describe('useGalleryPageState — card click does not double-fetch the dossier',
     });
 
     expect(mocks.gallery.fetchPublicDossier).toHaveBeenCalledTimes(1);
-    expect(mocks.gallery.fetchPublicDossier).toHaveBeenCalledWith('fen-hollow');
+    expect(mocks.gallery.fetchPublicDossier).toHaveBeenCalledWith('fen-hollow', { throwOnError: true });
     expect(result.current.dossier).toEqual(dossier);
     expect(result.current.dossierLoading).toBe(false);
   });
@@ -141,7 +141,7 @@ describe('useGalleryPageState — card click does not double-fetch the dossier',
 
     // Still one fetch — the open dossier was reused, not re-fetched.
     expect(mocks.gallery.fetchPublicDossier).toHaveBeenCalledTimes(1);
-    expect(mocks.gallery.fetchPublicDossier).toHaveBeenCalledWith('fen-hollow');
+    expect(mocks.gallery.fetchPublicDossier).toHaveBeenCalledWith('fen-hollow', { throwOnError: true });
   });
 
   test('a different routeSlug after open still fetches the new dossier', async () => {
@@ -158,7 +158,7 @@ describe('useGalleryPageState — card click does not double-fetch the dossier',
     await act(async () => { await Promise.resolve(); await Promise.resolve(); });
 
     expect(mocks.gallery.fetchPublicDossier).toHaveBeenCalledTimes(2);
-    expect(mocks.gallery.fetchPublicDossier).toHaveBeenLastCalledWith('salt-marsh');
+    expect(mocks.gallery.fetchPublicDossier).toHaveBeenLastCalledWith('salt-marsh', { throwOnError: true });
   });
 
   test('a stale success and finally cannot overwrite or unlock a newer request', async () => {

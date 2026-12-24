@@ -53,15 +53,15 @@ test.describe('at a phone\'s width the pages beyond the town are read', () => {
       await page.getByRole('button', { name: /^New campaign$/ }).click();
       await page.getByRole('textbox', { name: 'Campaign name' }).fill('Ravens');
       await page.getByRole('button', { name: /^Create$/ }).click();
-      await expect(page.getByRole('button', { name: /^Rename campaign$/ }), 'positive control: a campaign stands').toBeVisible();
+      await expect(page.getByRole('button', { name: /^Rename Ravens$/ }), 'positive control: a campaign stands').toBeVisible();
       await turn();
       expect(await count(page, 'button', /^Delete /), 'Delete stays').toBeGreaterThan(0);
       expect(await count(page, 'button', /^Open /), 'a town is opened').toBeGreaterThan(0);
       const changing = {
         actions: await count(page, 'button', /^Actions for /),
         newCampaign: await count(page, 'button', /^New campaign$/),
-        rename: await count(page, 'button', /^Rename campaign$/),
-        deleteCampaign: await count(page, 'button', /^Delete campaign$/),
+        rename: await count(page, 'button', /^Rename Ravens$/),
+        deleteCampaign: await count(page, 'button', /^Delete Ravens$/),
       };
       for (const [k, v] of Object.entries(changing)) expect(v, `${k} at ${vp.width}`).toBe(phone(vp) ? 0 : 1);
       if (phone(vp)) expect(await count(page, 'button', /^Import notes$/), 'no import at a phone\'s width').toBe(0);

@@ -486,9 +486,9 @@ export async function setPartyLiveUpdates(settlementId, on) {
  * V-20: falls back to the unlisted-by-slug read when the public lookup misses,
  * so a party link (/gallery?slug=<unlisted_slug>) opens the world in-app. The
  * unlisted read reuses the SAME server sanitizer, so it leaks no more than a
- * public read.
+ * public read. `throwOnError`: a read that failed throws, and is never told as a settlement that is not there.
  */
-export async function fetchPublicDossier(slug, { answer = null } = {}) {
+export async function fetchPublicDossier(slug, { answer = null, throwOnError = false } = {}) {
   // "Preview as reader" (EDIT PAGE 1, U2g): the preview's row, mapped here as this page maps its own; no votes, no view
   if (answer) return loadSettlementDoor().then(() => sanitizeDossier(answer));
   if (!isConfigured || !slug || typeof slug !== 'string') return null;
@@ -497,11 +497,12 @@ export async function fetchPublicDossier(slug, { answer = null } = {}) {
 
   if (error) {
     console.error('[gallery] dossier fetch failed:', error);
+    if (throwOnError) throw new Error(error.message || 'Could not read the settlement');
     return null;
   }
   const row = Array.isArray(data) ? data[0] : data;
   // V-20: a public lookup miss may be an UNLISTED party link — resolve it by its unlisted slug.
-  if (!row) return fetchPartyLinkDossier(slug);
+  if (!row) return fetchPartyLinkDossier(slug, { throwOnError });
 
   // Fire-and-forget view bump. We don't want a slow counter write to
   // delay rendering; failure here just leaves the number stale.
@@ -658,11 +659,11 @@ export async function toggleGalleryReaction(settlementId, reactionKey) {
   return sanitizeReactionState(Array.isArray(data) ? data : []);
 }
 
-/** Per-key reaction counts + which the caller gave. Anon-safe (mine stays {}). */
+/** Per-key reaction counts + which the caller gave. Anon-safe (mine stays {}). Null where the read failed. */
 export async function fetchGalleryReactionState(settlementId) {
   if (!isConfigured || !settlementId) return { counts: {}, mine: {} };
   const { data, error } = await supabase.rpc('get_gallery_reaction_state', { target_settlement_id: settlementId });
-  if (error) return { counts: {}, mine: {} };
+  if (error) return null; // not read: never "none picked"
   return sanitizeReactionState(Array.isArray(data) ? data : []);
 }
 

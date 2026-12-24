@@ -117,7 +117,7 @@ describe('switch off (the build as it is)', () => {
     mocks.galleryApi.fetchGalleryComments.mockResolvedValue([]);
     mocks.galleryApi.fetchUnlistedCampaign.mockResolvedValue(null);
     const { rerender } = render(<GalleryPage onNavigate={vi.fn()} routeSlug={word} />);
-    await waitFor(() => expect(mocks.galleryApi.fetchPublicDossier).toHaveBeenCalledWith(word));
+    await waitFor(() => expect(mocks.galleryApi.fetchPublicDossier).toHaveBeenCalledWith(word, { throwOnError: true }));
     expect(screen.queryByTestId('maps-body')).toBeNull();
     expect(screen.queryByTestId('campaigns-body')).toBeNull();
     rerender(<GalleryPage onNavigate={vi.fn()} routeSlug={null} />);

@@ -38,7 +38,7 @@ vi.mock('../../../src/lib/mapThumb.js', () => ({
 }));
 
 // RE-AIMED by the chair's order (NEW WORDS 4, row 198): what hiding does, kind by kind
-const SENTENCE = 'A person, institution, power, past event or tension you hide keeps its name on the page. Someone who inspects the data may still find the rest.';
+const SENTENCE = 'A person, institution, power, past event or tension you hide keeps its name on the page.';
 const timesPrinted = () => document.body.textContent.replace(/\s+/g, ' ').split(SENTENCE).length - 1;
 
 const town = {

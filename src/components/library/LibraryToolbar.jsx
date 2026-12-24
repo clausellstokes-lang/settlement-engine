@@ -262,7 +262,7 @@ export default function LibraryToolbar({
       ariaLabel="Filter by status"
       options={[
         { id: 'all', label: 'All' },
-        { id: 'drafts', label: 'Saved' },
+        { id: 'drafts', label: 'Not canon' },
         { id: 'canon', label: 'Canon' },
       ]}
       value={phaseValue}

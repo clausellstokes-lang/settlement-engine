@@ -76,7 +76,7 @@ export const VIEW_DESCRIPTIONS = {
   // SB4: description copy is kept at SERP length (~120-160 chars — Google
   // truncates past ~160) AND byte-lean: seo.js is first-paint EAGER and the
   // closure budget has only a few hundred bytes of headroom. Trim, never pad.
-  compendium: 'Every list a settlement is forged from: its sizes, institutions, trade, powers, faiths, crises and calamities.',
+  compendium: 'What a settlement is forged from: its size, land, trade routes, institutions, powers, magic and crises, and what the words on its pages mean.',
   // THE DOORS (lib/underDevelopment.js, the owner's order of 2026-12-06): the clause that
   // sells the Realm is withheld while its door is closed.
   pricing:    doorClosed(DOOR.REALM)
@@ -301,10 +301,13 @@ export function setViewStateNotFound(view, notFound) {
   if (view === headView) applyDocumentHead(headView, headParams);
 }
 
+/** A card names the site on a line of its own, so its title leaves the name off a tab's end. @param {string} title */
+export const cardTitleOf = (title) => title.replace(` · ${SITE_NAME}`, '');
+
 function applyTitle(title) {
   document.title = title;
-  upsertMeta('property', 'og:title', title);
-  upsertMeta('name', 'twitter:title', title);
+  upsertMeta('property', 'og:title', cardTitleOf(title));
+  upsertMeta('name', 'twitter:title', cardTitleOf(title));
 }
 
 /**

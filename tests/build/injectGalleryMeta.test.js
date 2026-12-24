@@ -214,12 +214,12 @@ describe('injectGalleryMeta', () => {
 
   test('rewrites og: + twitter: title/description/image and og:url/og:type', () => {
     const out = injectGalleryMeta(SAMPLE_HTML, meta);
-    expect(out).toContain('<meta property="og:title" content="Oakmere · SettlementForge" />');
+    expect(out).toContain('<meta property="og:title" content="Oakmere" />');
     // a card's own title stands on the card alone, the page's in the browser's tab
     const carded = injectGalleryMeta(SAMPLE_HTML, { ...meta, cardTitle: 'Oakmere by SaltwickSam' });
     expect(carded).toContain('<meta name="twitter:title" content="Oakmere by SaltwickSam" />');
     expect(carded).toContain('<title>Oakmere · SettlementForge</title>');
-    expect(out).toContain('<meta name="twitter:title" content="Oakmere · SettlementForge" />');
+    expect(out).toContain('<meta name="twitter:title" content="Oakmere" />');
     expect(out).toContain('<meta property="og:description" content="Oakmere, a town. Living settlement." />');
     expect(out).toContain('<meta name="twitter:description" content="Oakmere, a town. Living settlement." />');
     expect(out).toContain(`<meta property="og:image" content="${SUPA}/functions/v1/og-image?slug=oakmere" />`);
@@ -302,7 +302,7 @@ describe('injectGalleryMeta', () => {
     expect(unlisted).toContain('<meta name="robots" content="noindex, nofollow" />');
     expect(unlisted).not.toContain('noai, noimageai');
     // The card still unfurls — title/image are present.
-    expect(unlisted).toContain('<meta property="og:title" content="Oakmere · SettlementForge" />');
+    expect(unlisted).toContain('<meta property="og:title" content="Oakmere" />');
     // Public path (no noindex) leaves the reservation untouched.
     const publicOut = injectGalleryMeta(withRobots, meta);
     expect(publicOut).toContain('<meta name="robots" content="noai, noimageai" />');

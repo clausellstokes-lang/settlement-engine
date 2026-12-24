@@ -68,7 +68,7 @@ describe('CampaignFolder — the Library renders no advance control at any tier'
   test('premium, world not canonized → the header renders and NO advance button', async () => {
     const { CampaignFolder } = await import('../../src/components/settlements/CampaignFolder.jsx');
     render(<CampaignFolder {...folderProps} campaign={baseCampaign} canManageCampaigns />);
-    expect(screen.getByRole('button', { name: 'Rename campaign' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Rename The Reach' })).toBeTruthy();
     expect(screen.queryByRole('button', { name: /advance time/i })).toBeNull();
   });
 
@@ -83,7 +83,7 @@ describe('CampaignFolder — the Library renders no advance control at any tier'
         canManageCampaigns
       />,
     );
-    expect(screen.getByRole('button', { name: 'Rename campaign' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Rename The Reach' })).toBeTruthy();
     expect(screen.queryByRole('button', { name: /advance time/i })).toBeNull();
     expect(screen.queryByLabelText('Advance interval')).toBeNull();
   });

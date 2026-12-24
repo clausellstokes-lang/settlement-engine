@@ -39,7 +39,7 @@ describe('a campaign\'s folder and the Realm\'s door', () => {
     expect(doorClosed(DOOR.REALM)).toBe(true);
     folder(TWO);
     expect(screen.getAllByText('Zq Ash').length).toBeGreaterThan(0);
-    expect(screen.getByRole('button', { name: 'Rename campaign' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Rename Zq Realm' })).toBeTruthy();
     expect(drawn()).toEqual([false, false]);
   });
   it('opened: both are drawn as before', () => {
