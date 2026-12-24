@@ -108,6 +108,13 @@ describe('"Change resources"', () => {
     expect(statesOf(page, key)).toEqual(['plain', 'black']);
   });
 
+  test('in a siege "Abundant" tells that the Resources page does not say it now', async () => {
+    laySaved({ ...copy(TOWN), stress: [{ type: 'under_siege' }] });
+    const { page } = await open();
+    fireEvent.pointerEnter(stateMark(page, OWN[0], 'abundant'), { pointerType: 'mouse' });
+    expect(page.querySelector('.tp-told').textContent).toBe('AbundantIt gives one and a half times the usual. While the siege lasts, the Resources page calls it available.');
+  });
+
   test('a good that is still made, sold or bought there is nothing left behind', async () => {
     const { container, page } = await open();
     const now = () => useStore.getState().townEdit.steps[0].town.settlement.economicState;

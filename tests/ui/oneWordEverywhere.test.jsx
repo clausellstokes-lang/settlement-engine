@@ -81,6 +81,19 @@ describe('a house the siege has stopped: the mark, then the line of ordinary tim
   test('the ordinary line is the one the place admits: no harbour where none stands', () => {
     expect(record.institutions[1].descOrdinary).toBe('Levies charged on all trade in and out by road, collected by officials of crown or town.');
   });
+  test('a line the late table holds gives way too, and one a culture words its own way', () => {
+    const city = { ...town, tier: 'metropolis', population: 40000, config: { culture: 'mesoamerican' }, institutions: [
+      { name: 'Brewery', category: 'Crafts', desc: 'Commercial-scale ale and beer production for the taverns; while the siege holds the roads none of it goes further. Major grain consumer and employer.' },
+      { name: 'Great cathedral', category: 'Religious', desc: 'Metropolitan cathedral. Seat of the highest regional religious authority. Its pilgrims cannot reach it while the siege holds.' },
+      { name: 'Tavern', category: 'Economy', desc: 'Ale and talk.' }] };
+    for (const audience of ['owner', 'reader']) {
+      const [brewery, cathedral] = printRecordOf(city, { audience }).institutions;
+      expect(brewery.desc).toContain('while the siege holds the roads');
+      expect(brewery.descOrdinary).toBe('Commercial-scale ale and beer production supplying taverns and regional distribution. Major grain consumer and employer.');
+      expect(cathedral.descOrdinary ?? cathedral.desc).not.toMatch(/siege|cathedral/i); // anchored: the next line reads the owner's words
+      if (audience === 'owner') expect(cathedral.descOrdinary).toBe('The chief temple of the region, and the seat of its highest priest. Pilgrims come to it.');
+    }
+  });
   test('any other line, and one a maker typed, stays as it is', () => {
     expect(descOfOrdinaryTimes(CALM, town)).toBe(CALM);
     expect(descOfOrdinaryTimes('My own bridge.', town)).toBe('My own bridge.');

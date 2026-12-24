@@ -125,6 +125,8 @@ describe('the chrome headlines — plain, label first, no machinery', () => {
     const h = resourcesHeadline({ exportPotential: [{ product: 'bread, beer, animal feed' }], nearbyDepleted: ['stone_quarry'] });
     // AR-20 (2026-12-04): the potential is named as the section labels it, never as goods sent out
     expect(h).toBe('Export potential: bread, beer and animal feed. The nearby stone quarry is depleted.');
+    // a used-up resource is named as the list under the line names it
+    expect(resourcesHeadline({ nearbyDepleted: ['river_clay', 'managed_forest', 'magical_node'] })).toBe('Three nearby resources are depleted: clay deposits, managed woodland and ley line.');
   });
 
   it('history: the historical character is not repeated in the headline', () => {
