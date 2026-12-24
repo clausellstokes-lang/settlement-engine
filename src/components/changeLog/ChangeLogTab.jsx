@@ -10,12 +10,14 @@
  *
  * THE OLD LIST OF PLAY, where an older settlement still holds such events, is handed drawn and printed beneath as it always was (new/tabs/ChronicleTab.jsx).
  */
-import { Fragment, useId, useState } from 'react';
+import { Fragment, useId, useRef, useState } from 'react';
 import '../../styles/organicDevices.css';
 import '../../styles/organicChangeLog.css';
 import { KINDS } from '../../domain/changeLog/changeLog.js';
 import { LOOK_LINK_STYLE } from '../../design/organic/lookLink.js';
 import { kindLines } from '../../copy/townPages.js';
+import { usedTool } from '../../lib/usage.js';
+import { chronicleKindCode } from '../../lib/usageReasons.js';
 import { formatDate } from '../gallery/galleryUtils.js';
 import { Surface } from '../organic/Manuscript.jsx';
 import { labelWords, Verb } from '../organic/Devices.jsx';
@@ -88,8 +90,8 @@ function Change({ entry, onOpen }) {
   const [state, setState] = useState(/** @type {{ open: boolean, things: Thing[] | null, failed: boolean }} */ ({ open: false, things: null, failed: false }));
   const id = useId();
   const ask = () => { onOpen(entry.id).then((found) => setState((s) => ({ ...s, things: found?.things ?? null, failed: !found?.things })), () => setState((s) => ({ ...s, failed: true }))); };
-  const turn = () => { if (!state.open && !state.things) ask(); setState((s) => ({ ...s, open: !s.open, failed: false })); };
-  const words = sentenceOf(entry).map((p, i) => (typeof p === 'string' ? p : p.id ? <EntityLink key={i} id={p.id} fallback={p.name} verbatim style={LOOK_LINK_STYLE} /> : <span key={i}>{p.name}</span>));
+  const turn = () => { usedTool('chronicle', state.open ? 'close' : 'open'); if (!state.open && !state.things) ask(); setState((s) => ({ ...s, open: !s.open, failed: false })); };
+  const words = sentenceOf(entry).map((p, i) => (typeof p === 'string' ? p : p.id ? <EntityLink key={i} id={p.id} fallback={p.name} verbatim style={LOOK_LINK_STYLE} onGo={() => usedTool('chronicle', 'go')} /> : <span key={i}>{p.name}</span>));
   return (
     <li className="lk-changes-line">
       <p className="lk-changes-said"><time className="lk-changes-time" dateTime={entry.at}>{timeOf(entry.at)}</time><span className="lk-changes-words">{words}</span></p>
@@ -117,12 +119,18 @@ export default function ChangeLogTab({ save, played = null }) {
   // null: not chosen yet, so the range goes on from the settlement's first day to today, and nothing is left out by it
   const [range, setRange] = useState(/** @type {{ from: string | null, to: string | null }} */ ({ from: null, to: null }));
   const [kind, setKind] = useState(/** @type {import('../../domain/changeLog/changeLog.js').Kind | 'all'} */ ('all'));
+  // a date typed is several changes of its field and one choice
+  const dating = useRef(false);
+  const pick = (/** @type {typeof kind} */ k) => {
+    if (k !== kind) { if (k === 'all') usedTool('chronicle', 'clear'); else usedTool('chronicle', 'kind', { part: chronicleKindCode(k) }); }
+    setKind(k);
+  };
   const list = useChronicle(String(save?.id ?? ''), { from: range.from ?? '', to: range.to ?? '', kind });
   const first = list.whole && made && chosen({ at: made, kinds: ['settlement'] }, list.choice) ? made : null;
   const days = list.read ? daysOf(list.entries, first) : [];
   const field = (/** @type {'from' | 'to'} */ side, /** @type {string} */ value) => (
     <label htmlFor={`${ids}-${side}`} className="lk-changes-date">{W[side]} <input id={`${ids}-${side}`} type="date" className="lk-search lk-changes-field" value={value} aria-label={side === 'from' ? W.from : 'To'}
-      onChange={(e) => { const picked = e.target.value; setRange((r) => ({ ...r, [side]: picked })); }} /></label>
+      onChange={(e) => { const picked = e.target.value; if (!dating.current) usedTool('chronicle', 'dates'); dating.current = true; setRange((r) => ({ ...r, [side]: picked })); }} onBlur={() => { dating.current = false; }} /></label>
   );
   return (
     <>
@@ -130,8 +138,8 @@ export default function ChangeLogTab({ save, played = null }) {
         <p className="lk-changes-lead">{W.lead}</p>
         <p className="lk-changes-range">{field('from', range.from ?? (made ? dayOf(made) : today))} {field('to', range.to ?? today)}</p>
         <p data-blot-set className="lk-ledger-filters">
-          <FilterChoice chosen={kind === 'all'} onPick={() => setKind('all')}>{W.all}</FilterChoice>
-          {KINDS.map((k) => <FilterChoice key={k} chosen={kind === k} onPick={() => setKind(k)}>{KIND_WORDS[k]}</FilterChoice>)}
+          <FilterChoice chosen={kind === 'all'} onPick={() => pick('all')}>{W.all}</FilterChoice>
+          {KINDS.map((k) => <FilterChoice key={k} chosen={kind === k} onPick={() => pick(k)}>{KIND_WORDS[k]}</FilterChoice>)}
         </p>
         <div className="lk-changes-days" aria-busy={list.busy}>
           {list.read && days.length === 0 && !list.failed && <p className="lk-changes-none">{W.none}</p>}
@@ -147,7 +155,7 @@ export default function ChangeLogTab({ save, played = null }) {
               </section>
             </Fragment>
           ))}
-          {list.failed ? <Failed onAgain={list.go} /> : list.more && <p className="lk-changes-turn"><Verb onAction={list.go} busy={list.busy}>{W.older}</Verb></p>}
+          {list.failed ? <Failed onAgain={list.go} /> : list.more && <p className="lk-changes-turn"><Verb onAction={() => { usedTool('chronicle', 'older'); list.go(); }} busy={list.busy}>{W.older}</Verb></p>}
         </div>
       </Surface>
       {played}

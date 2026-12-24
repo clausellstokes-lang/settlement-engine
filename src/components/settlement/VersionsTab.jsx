@@ -96,8 +96,9 @@ function VersionsOf({ saveId }) {
     } catch (error) { refused('take', VERSION_REFUSALS[refusalOf(error) ?? 'not_taken']); }
   }, [saveId, refused]);
   const acts = useMemo(() => {
-    const lines = [{ id: 'version-preview', words: busy === 'opening' ? W.opening : W.preview, onAction: preview, disabled: !version || !!busy,
-      reason: refusal?.on === 'preview' ? refusal.words : null, answersHere: true }];
+    // "Preview" comes with the first version: where there is none to look at, the page's own sentence says so and no dead button stands
+    const lines = version ? [{ id: 'version-preview', words: busy === 'opening' ? W.opening : W.preview, onAction: preview, disabled: !!busy,
+      reason: refusal?.on === 'preview' ? refusal.words : null, answersHere: true }] : [];
     if (!phone && VERSIONS_KEPT) {
       lines.push({ id: 'version-take', words: busy === 'taking' ? W.taking : W.take, onAction: take, disabled: !!busy,
         reason: refusal?.on === 'take' ? refusal.words : null, answersHere: true });

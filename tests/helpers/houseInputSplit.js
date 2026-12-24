@@ -15,6 +15,7 @@
  * printed no line and no mark (16 towns of the census's 720 at b193fa89a). The first two arms read the record alone and
  * run at a base that predates the fact; this arm reads the fact (run at a base, it counts what that base never asked).
  */
+import { rowStoppedBy } from '../../src/domain/display/crisisStoppedRow.js';
 import { resourceGapLines } from '../../src/domain/display/validationOnPage.js';
 import { institutionDisplayNameStraightIn } from '../../src/domain/display/institutionDisplayNameShown.js';
 import { liveInstitutions } from '../../src/domain/institutions/institutionRoster.js';
@@ -30,20 +31,22 @@ const arr = (x) => (Array.isArray(x) ? x : []);
 
 /**
  * @param {any} record a born settlement
- * @param {{ rungHeads?: ReadonlyArray<string> | null }} [options] the kinds whose rungs are read (the cured scope, the chair's
+ * @param {{ rungHeads?: ReadonlyArray<string> | null, silent?: boolean }} [options] `silent` reads the page as printing no gap line (the positive control); the kinds whose rungs are read (the cured scope, the chair's
  *   R2: the sawmill; `null` reads every kind: the measured kind for the next round, 774 in 328 towns of the 720)
  * @returns {Array<{ house: string, chain: string, lines: string[] }>} every house the record calls short whose gap line
  *   the page does not print, or whose output the town still makes or sells (`chain` then reads `output: <good>`)
  */
-export function houseInputSplits(record, { rungHeads = ['sawmill'] } = {}) {
-  const lines = resourceGapLines(record).map((l) => String(l.impact));
+export function houseInputSplits(record, { rungHeads = ['sawmill'], silent = false } = {}) {
+  const lines = silent ? [] : resourceGapLines(record).map((l) => String(l.impact));
   // the house as its people call it, the name the page's own line prints (a caravanserai is a merchants' hostel in most cultures)
   const nameInTown = (/** @type {unknown} */ name) => institutionDisplayNameStraightIn(arr(record?.institutions).find((i) => i?.name === name) || { name }, record);
   // RE-KEYED BY IDENTITY (BAR8-J-ROWS G1, 2026-11-17): the page says no input reaches a house by its general gap line, or, for a
   // house whose supply story has its own line (worked out on its spent ground; the failed venture), by that line alone: the
   // general line beside it is struck (one house, one material, one line)
   const said = (/** @type {string} */ l) => l.match(/^No .+ reach(?:es)? the (.+)\.$/)?.[1] ?? l.match(/^The (.+?) (?:is|are) (?:worked out\.$|failing:)/)?.[1] ?? l.match(/^The (.+?) stands? abandoned\b/)?.[1];
-  const reached = new Set(lines.map(said).filter(Boolean).map((h) => String(h).toLowerCase()));
+  // ONE SET OF WORDS (2026-12-24): one line a good names every institution short of it ("Short of clay: the brickmaker, the potter.")
+  const named = (/** @type {string} */ l) => l.match(/^(?:Short of|Stopped for lack of) .+?: (.+)\.$/)?.[1].split(/, /).map((h) => h.replace(/^the /, '')) ?? [];
+  const reached = new Set(lines.flatMap((l) => [said(l), ...named(l)]).filter(Boolean).map((h) => String(h).toLowerCase()));
   /** @type {Array<{ house: string, chain: string, lines: string[] }>} */
   const out = [];
   const seen = new Set();
@@ -51,7 +54,8 @@ export function houseInputSplits(record, { rungHeads = ['sawmill'] } = {}) {
     if (!g?.institution || g.kind !== 'missing' || seen.has(g.institution)) continue;
     seen.add(g.institution);
     const shown = String(nameInTown(g.institution) || g.institution).replace(/^access to (?:an? )?/i, '').replace(/\s*\([^)]*\)/g, '').trim().toLowerCase();
-    if (!reached.has(shown)) out.push({ house: String(g.institution), chain: String(g.chain), lines });
+    const stopped = rowStoppedBy(record, 'house', { name: String(g.institution) }) !== null; // a crisis marks it: that mark stands first and alone
+    if (!reached.has(shown) && !stopped) out.push({ house: String(g.institution), chain: String(g.chain), lines });
     const made = /** @type {RegExp | undefined} */ (/** @type {Record<string, RegExp>} */ (OUTPUTS)[g.institution]);
     const es = record?.economicState || {};
     const sold = made ? [...arr(es.localProduction), ...arr(es.primaryExports)].map(String).find((x) => made.test(x)) : undefined;

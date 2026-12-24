@@ -147,6 +147,7 @@ describe('7 · the roll and the comma line; 8 · marks with their key', () => {
   it('prints each name once, a mark beside it, and the key where the mark is used', () => {
     expect(text(<Roll label="Exports" items={['flour', { name: 'salt', mark: '†' }]} />)).toBe('Exports flour salt †');
     expect(html(<CommaLine items={['a', 'b']} />)).toBe('<p class="lk-comma"><span class="lk-comma__item">a</span><span class="lk-comma__item">b</span></p>');
+    expect(html(<CommaLine inLine items={['a', 'b']} />), 'inside a line that is a paragraph already').toBe('<span class="lk-comma"><span class="lk-comma__item">a</span><span class="lk-comma__item">b</span></span>');
     expect(text(<MarkKey marks={[['†', 'Brought in and sold on']]} />)).toBe('† Brought in and sold on');
   });
 });

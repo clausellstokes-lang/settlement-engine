@@ -79,11 +79,11 @@ describe('the page holds the choices', () => {
     expect(chosen()).toEqual([`${formatTs(HAND.at)}Snapshot`]);
   });
 
-  it('none yet, not in the Library, and not to be read: each in one sentence, and "Preview" cannot be pressed', async () => {
+  it('none yet, not in the Library, and not to be read: each in one sentence, and no "Preview" until there is one', async () => {
     h.server.list = async () => [];
     await draw();
     expect(screen.getByText(VERSIONS.none)).toBeTruthy();
-    expect(line('version-preview').disabled).toBe(true);
+    expect(words(), 'nothing to look at: no dead button').toEqual([VERSIONS.take]);
     cleanup();
     await draw(null);
     expect(screen.getByText(VERSIONS.unsaved)).toBeTruthy();
@@ -92,12 +92,14 @@ describe('the page holds the choices', () => {
     h.server.list = async () => { if (broken) throw new Error('down'); return [DAILY]; };
     await draw();
     expect(screen.getByRole('alert').textContent).toContain(VERSIONS.unread);
+    expect(line('version-preview')).toBeUndefined();
     expect(screen.queryByText(VERSIONS.none)).toBeNull();
     broken = false;
     fireEvent.click(screen.getByRole('button', { name: VERSIONS.again }));
     await settle();
     expect(screen.queryByRole('alert')).toBeNull();
     expect(chosen()).toEqual([formatTs(DAILY.at)]);
+    expect(line('version-preview')).toMatchObject({ words: VERSIONS.preview, disabled: false });
   });
 });
 

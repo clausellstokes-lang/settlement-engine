@@ -54,7 +54,7 @@ import { cardOfficeOf } from '../../../domain/people/cardPowers.js';
 import { connectionOf } from '../../../domain/people/seatKeeperDisplay.js';
 import { MentionText } from '../../ProseParagraph.jsx';
 import { FLUSH } from '../../../design/flush.js';
-import { markedDescription } from '../../../domain/display/crisisStoppedRow.js'; import { rowWordOf, supplyOfHouse } from '../../../domain/display/supplyShown.js'; // BIRTH-3: no door word beside a failed venture's mark
+import { markedDescription } from '../../../domain/display/crisisStoppedRow.js'; import { rowWordOf, supplyInkOf, supplyOfHouse } from '../../../domain/display/supplyShown.js'; // BIRTH-3: no door word beside a failed venture's mark
 import { PROVENANCE_TONE, institutionBadge } from './institutionsHelpers.js';
 import { houseDescriptionLine } from '../../../domain/display/houseDescriptionLine.js';
 import { housesAndFabricOf, rosterOf, marksOf, houseCardOf, shownPowersOf } from './institutionsView.js';
@@ -201,7 +201,7 @@ export function House({ entry, ctx, kind, runAddress }) {
           : (card.badge.label && !(shared && card.badge.byHand) && <span className="lk-houses-mark" title={card.badge.title}>{card.badge.label}</span>)}{!editing && houseMarks}</>}
         kind={runAddress ? <span id={runAddress}>{printedGroupingOf(kind)}</span> : printedGroupingOf(kind)}
         todayStripe={card.isCustom ? GOLD_DEEP : shared && card.badge.byHand ? PROVENANCE_TONE.none : card.badge.color}
-        word={marks.pillOf(inst)} lines={lines}>
+        word={marks.pillOf(inst)} wordInk={supplyInkOf(marks.pillOf(inst))} lines={lines}>
         {card.description && <p data-testid="institution-desc"><RollMentions text={card.description} selfId={selfId} /></p>}
         <CardVoice kind="institution" id={institutionCardId(inst)} />
         {contact}
@@ -344,7 +344,7 @@ export function InstitutionCard({ inst, category, label, services, backs = [], a
           : (badge.label && <span title={badge.title} style={{ fontSize: chromeFontSize(FS.nano, mobile), fontWeight: 800, color: badge.color, letterSpacing: '0.04em' }}>{badge.label}</span>)}
         {category && <span style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED }}>{tokenCase(printedGroupingOf(category))}</span>}
         {/* THE HOUSE'S ONE TAG (X-41): "Trade dependent", or none (`supplyShown.js`); a mark stands with the description. */}
-        {pill && <span data-testid="institution-status" style={{ fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 800, color: swatch['#7A5010'], background: swatch['#F5E8C0'], padding: '0 5px', letterSpacing: '0.04em' }}>{pill}</span>}
+        {pill && <span data-testid="institution-status" style={{ fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 800, color: supplyInkOf(pill) === 'quiet' ? swatch.inkMag3 : swatch.danger, letterSpacing: '0.04em' }}>{pill}</span>}
       </div>
       {/* WHAT IT IS, FIRST (X-35): the house's general description leads every card. */}
       {description && (
@@ -424,7 +424,7 @@ import PartMarks from '../../editKit/PartMarks.jsx'; import { useEditKit } from 
 import AddMark from '../../townPages/AddMark.jsx'; import { TOWN_PAGE_WORDS } from '../../../copy/townPages.js'; // TOWN PAGES 1: the plus that opens the institutions' adding page (Edit mode, the maker's own page alone); at the end of the file, so no cited line moves
 import { printedGroupingOf } from '../../../data/categoryVocabulary.js'; // SPELLING 3 (J): the stored category printed through the one map; the stored word, its keys and comparisons stay
 import BacksQuill, { useBacksQuillShown } from '../../townPages/BacksQuill.jsx'; // TOWN SECOND 4, STEP 6: the Backs line's quill opens the house's page through the town's door; at the end of the file, so no cited line moves
-import { backsLineHoldsHidden } from '../../../domain/dossier/powerSupport.js'; // TOWN SECOND 4, STEP 6: the old inline editors' write passes the hidden powers' refusal; at the end of the file, so no cited line moves
+import { backsLineHoldsHidden } from '../../../domain/dossier/powerSupport.js'; import '../../../domain/powerNameHidden.js'; /* the reading the store asks before it writes a backs line */ // TOWN SECOND 4, STEP 6: the old inline editors' write passes the hidden powers' refusal; at the end of the file, so no cited line moves
 import { goodsNeeding, defenceKindOf } from '../../../domain/display/houseWork.js'; // LINKS 2, point B; at the end of the file, so no cited line moves
 import { townPrinted } from '../../../domain/display/townPrinted.js'; // the mark turns as it is printed; at the end of the file, so no cited line moves
 import { thorpePrinted } from '../../../domain/display/thorpePrinted.js'; // row 1463: the smallest size's word as printed

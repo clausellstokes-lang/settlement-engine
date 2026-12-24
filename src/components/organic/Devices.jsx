@@ -118,7 +118,7 @@ export function GroupLabel({ children, count = null }) {
  * `keyed` form C's one keyed colour, drawn only on an entry with a clerk's word. `testId` carries a switched tab's old card
  * mark on the entry itself, beside its address (T-19 point 2 (d)); absent, the entry draws none.
  */
-export function Entry({ id, name, href, particulars: givenParts = null, word = null, margin: givenMargin = null,
+export function Entry({ id, name, href, particulars: givenParts = null, word = null, wordInk = null, margin: givenMargin = null,
   stripe: givenStripe = null, kind, accent = DEVICE_CHOICES.accent, todayStripe = null, keyed, crisis = false,
   children = null, lines = [], className = '', testId }) {
   const placed = kind !== undefined || todayStripe != null || keyed ? accentOf({ kind, status: word, todayStripe, ...(keyed ? { keyed } : {}) }, accent) : null;
@@ -134,7 +134,7 @@ export function Entry({ id, name, href, particulars: givenParts = null, word = n
       <div className="lk-entry__body">
         <p className="lk-entry__lead">
           {href ? <a className="lk-entry__name" href={href}>{name}</a> : <span className="lk-entry__name">{named(name, true)}</span>}
-          {word && <> <ClerksWord>{word}</ClerksWord></>}
+          {word && <> <ClerksWord ink={wordInk}>{word}</ClerksWord></>}
           {particulars && <span className="lk-entry__parts">{named(particulars)}</span>}
         </p>
         {children && <div className="lk-entry__desc">{named(children)}</div>}
@@ -166,9 +166,9 @@ export function labelWords(label) {
   return words.trim() === '' ? words : `${words}:`;
 }
 
-/** 9 · THE CLERK'S WORD. A status said once, as a rubric word beside the name. */
-export function ClerksWord({ children }) {
-  return curlyNode(<span className="lk-word">{children}</span>);
+/** 9 · THE CLERK'S WORD. A status said once, as a rubric word beside the name; in the second ink where `ink` is "quiet". */
+export function ClerksWord({ children, ink = null }) {
+  return curlyNode(<span className={cx('lk-word', ink === 'quiet' && 'lk-word--quiet')}>{children}</span>);
 }
 
 /** 4 · THE FIELD LIST. Label at the left in rubric small capitals, value at the right, a hairline between rows. */
@@ -278,13 +278,17 @@ export function Roll({ items, label = null }) {
   );
 }
 
-/** 7 · THE COMMA LINE. Plain words on one line, parted by commas (the words' own punctuation is not added to them). */
-export function CommaLine({ items, label = null }) {
+/**
+ * 7 · THE COMMA LINE. Plain words on one line, parted by commas (the words' own punctuation is not added to them). `inLine`: the words of a
+ * card's labelled line, which is a paragraph already, so no second one is drawn inside it.
+ */
+export function CommaLine({ items, label = null, inLine = false }) {
+  const Line = inLine ? 'span' : 'p';
   return curlyNode(
-    <p className="lk-comma">
+    <Line className="lk-comma">
       {label && <span className="lk-comma__label">{label}</span>}
       {items.map((it, i) => <span key={i} className="lk-comma__item">{named(it, true)}</span>)}
-    </p>
+    </Line>
   );
 }
 

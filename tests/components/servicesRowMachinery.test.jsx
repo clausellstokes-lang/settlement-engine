@@ -52,7 +52,7 @@ describe('a service row prints facts, never the machinery', () => {
     expect(SERVICE_PROVENANCE_SENTINELS.length).toBe(11);
     for (const tag of SERVICE_PROVENANCE_SENTINELS) {
       const svc = { name: 'Contraband transport', desc: 'Goods move past checkpoints.', institution: tag };
-      const { container } = render(<Service svc={svc} reads={{}} settlement={null} />);
+      const { container } = render(<Service svc={svc} sets={{}} settlement={null} />);
       expect(container.textContent).toContain('Contraband transport');
       // anchored: the row's own name is asserted present on the line above, in the same render
       expect(blockLines(container), tag).not.toContain(tag);
@@ -61,7 +61,7 @@ describe('a service row prints facts, never the machinery', () => {
   });
 
   test('a row whose provider is a house still names the house', () => {
-    const { container } = render(<Service svc={{ name: 'Fresh bread', institution: 'Bakers (5-15)' }} reads={{}} settlement={null} />);
+    const { container } = render(<Service svc={{ name: 'Fresh bread', institution: 'Bakers (5-15)' }} sets={{}} settlement={null} />);
     expect(container.textContent).toContain('Bakers');
   });
 });

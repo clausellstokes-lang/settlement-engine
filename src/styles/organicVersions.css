@@ -20,7 +20,7 @@
 
 /* The versions: one choice to a line, each at least 44px high, and beside a snapshot taken by hand the field for its name. */
 .lk-versions-page .lk-versions-set { display: flex; flex-direction: column; gap: 0.15rem; margin: 0.8rem 0 0; }
-.lk-versions-page .lk-versions-one { display: flex; align-items: center; flex-wrap: wrap; gap: 0.2rem 1.5rem; min-height: 44px; }
+.lk-versions-page .lk-versions-one { display: flex; align-items: center; flex-wrap: wrap; gap: 0.2rem 2.75rem; min-height: 44px; } /* the black of a chosen line reaches past its words: the name stands clear of it */
 .lk-versions-page .lk-versions-one > button { min-height: 44px; text-align: start; font-variant-numeric: tabular-nums; }
 .lk-versions-page .lk-versions-name { margin-inline-start: 0.75em; font-variant-numeric: normal; overflow-wrap: anywhere; }
 .lk-versions-page .lk-versions-label { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.2rem 0.6rem; font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--_ink-secondary); }

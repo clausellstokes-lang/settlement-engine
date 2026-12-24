@@ -1598,8 +1598,8 @@ export const createSettlementSlice = (set, get) => ({
  */
 function backsLineNamesHidden(settlement, kind, path, value) {
   if (kind !== 'institution' || path !== BACKS_PATH) return false;
-  return backsNamesOf(value).some((name) => readsAsHiddenPowerName(settlement, '', name));
+  return namesReadHidden(settlement, backsNamesOf(value));
 }
 import { BACKS_PATH, backsNamesOf } from '../domain/userEditLines.js'; // a leaf (at the end of the file, so no cited line moves)
-import { readsAsHiddenPowerName } from '../domain/powerNameHidden.js'; // the one reading of a hidden power's name (a leaf)
+import { namesReadHidden } from '../domain/hiddenNameDoor.js'; // the one reading of a hidden power's name, laid there by the page that offers the powers
 import { foldNow } from '../lib/settlementDoor.js'; // GOVERNMENT ONE 3: a stored settlement comes in folded

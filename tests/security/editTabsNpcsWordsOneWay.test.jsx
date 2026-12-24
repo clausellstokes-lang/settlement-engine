@@ -56,6 +56,8 @@ const PLACES = Object.freeze({
   'src/components/townPages/TownPersonPage.jsx': 'line',
   // it finds those older words and takes them off the row at Save; it prints nothing
   'src/components/townPages/olderWords.js': 'helper',
+  // the maker's own Chronicle: it hands what they changed to the entry, and prints nothing of its own
+  'src/components/changeLog/changeFacts.js': 'helper',
 });
 
 describe('G-T7: the census of the places that print a person\'s constraint', () => {

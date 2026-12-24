@@ -73,6 +73,11 @@ const DOSSIER_PAGES = Object.freeze(['overview', 'crisis', 'substrate', 'plot_ho
 /** @param {string} tab */
 export const dossierCode = (tab) => (DOSSIER_PAGES.includes(`dossier_${asCode(tab)}`) ? `dossier_${asCode(tab)}` : 'dossier_other');
 
+/** What the Chronicle can be narrowed to (domain/changeLog/changeLog.js :: KINDS). */
+const CHRONICLE_KINDS = Object.freeze(['settlement', 'institutions', 'goods', 'crises', 'powers', 'people', 'history', 'texts', 'sharing', 'versions', 'other']);
+/** @param {string} kind */
+export const chronicleKindCode = (kind) => oneOf(CHRONICLE_KINDS, asCode(kind));
+
 /** Why nothing was forged, by the reasons of lib/refusalReasons.js. */
 const FORGE_REASONS = Object.freeze(['daily_cap', 'tier', 'tier_too_small', 'resolved_tier', 'generation_failed', 'stale_build', 'engine_version_retired',
   'engine_rate_limited', 'engine_signed_out_busy', 'engine_unavailable', 'engine_unsupported', 'pre_gen_locked', 'auth_required', 'account_inactive_forge', 'session_moved', 'other']);
@@ -122,5 +127,6 @@ export const changeReason = (code) => oneOf(CHANGE_REASONS, asCode(code));
 /** Each function's whole list. */
 export const CODES_OF = Object.freeze({
   lineCode: LINES, partCode: PARTS, eyeCode: PARTS, townPageCode: TOWN_PAGES, choiceCode: CHOICES, routeCode: ROUTE_PAGES, dossierCode: DOSSIER_PAGES,
+  chronicleKindCode: CHRONICLE_KINDS,
   forgeReason: FORGE_REASONS, sendReason: SEND_REASONS, authReason: AUTH_REASONS, wayCode: WAYS, narrationReason: NARRATION_REASONS, changeReason: CHANGE_REASONS,
 });

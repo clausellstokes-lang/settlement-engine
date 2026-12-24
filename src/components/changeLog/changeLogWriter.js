@@ -158,13 +158,22 @@ function sidesOf(row, halves, by, stood) {
 }
 
 /**
+ * A whole state laid over the settlement: what stands is the row, for a record is opened as it is laid and may stand otherwise than it was remembered;
+ * what stood is what the press found. @param {VersionHalf} version @param {any} row @param {'undo' | 'redo' | undefined} by @param {any} stood @returns {[any, any]}
+ */
+function wholeSides(version, row, by, stood) {
+  const now = stateOfRow(row);
+  return by === 'undo' ? [now, stood || version.after] : [by && stood ? stood : version.before, now];
+}
+
+/**
  * One press of Save, or of "Undo" or "Redo": one entry, however many halves it has.
  * @param {() => any} get @param {import('../../store/pressIds.js').Change & { id: string }} press `row`: as it stood when the press had landed; `stood`: what its door noted before it
  * @returns {Promise<void>}
  */
 function logChange(get, { id, saveId, halves, at, by, row, stood }) {
   const version = /** @type {VersionHalf | undefined} */ (halves.find((h) => h.road === 'version'));
-  const [before, after] = version ? [version.before, version.after] : sidesOf(row, /** @type {ReadonlyArray<Half>} */ (halves), by, stood);
+  const [before, after] = version ? wholeSides(version, row, by, stood) : sidesOf(row, /** @type {ReadonlyArray<Half>} */ (halves), by, stood);
   // what the maker typed is printed as typed, whatever page is open
   const letGo = alsoAsTyped([before.settlement, after.settlement]);
   try {

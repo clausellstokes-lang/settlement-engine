@@ -107,7 +107,9 @@
  * R | l | chains          | direct  | src/domain/compendium/institutionFacts.js
  * R | l | none            | member  | src/domain/display/chainHouses.js
  * R | l | none            | member  | src/domain/display/crisisStoppedRow.js
+ * R | l | chains          | surface | src/domain/display/houseLack.js
  * R | l | chains          | surface | src/domain/display/houseWork.js
+ * R | l | none            | member  | src/domain/display/supplyLack.js
  * R | l | identity        | surface | src/domain/display/tradeListDisplay.js
  * R | l | identity+chains | surface | src/domain/display/validationOnPage.js
  * R | l | identity        | direct  | src/domain/edit/pools.js

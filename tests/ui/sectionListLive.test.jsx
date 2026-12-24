@@ -166,7 +166,7 @@ describe('THE SECTION LIST, LIVE: R1, R2, R9, R11, R12, R14 (what it reads) on E
       expect(e.words).toBe(headIn(LEDGER_HEADS[e.href.slice(1)]));
       expect(e.words).not.toMatch(/\d|:|\(/); // anchored: the entries are asserted equal to their names on the lines above
     });
-    expect(printed.map((h) => h.textContent).filter((w) => /\d/.test(w))).toEqual([expect.stringMatching(/^Supply chains \(\d+ active\)$/), expect.stringMatching(/^Shadow economy: \d+% of trade unrecorded$/)]);
+    expect(printed.map((h) => h.textContent).filter((w) => /\d/.test(w))).toEqual([expect.stringMatching(/^Supply chains \(\d+ active(?:, \d+ (?:stopped|short|trade dependent))*\)$/), expect.stringMatching(/^Shadow economy: \d+% of trade unrecorded$/)]);
     expect(container.querySelectorAll('nav.lk-sl-list ol ol, nav.lk-sl-list ul').length).toBe(0);
     expect(container.querySelector('nav.lk-sl-list').textContent).toBe(TOP_LABEL + list.map((e) => e.words).join(''));
     const top = container.querySelector('nav.lk-sl-list ol > li:first-child a');

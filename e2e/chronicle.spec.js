@@ -144,8 +144,10 @@ test('five changes, and every text that differs stands with the change that made
     await openTab(page, 'Summary', 'overview');
     await rail(page, 'Change settlement').click();
     const open = page.locator('[data-town-page="place"]');
+    // RE-AIMED (the owner's row of six sizes): old, the size followed the number typed; new, the size is pressed and the number stays inside it
+    await open.getByRole('button', { name: 'City', exact: true }).click();
     await open.getByRole('spinbutton', { name: 'Population' }).fill('9000');
-    await expect(open.locator('[data-town-size]')).toHaveText('City');
+    await expect(open.locator('[data-town-now="Size"]')).toContainText('now City', { timeout: 60_000 });
     await saved(page, open);
   });
   await held('an earlier state restored', /^Restored /, async () => {

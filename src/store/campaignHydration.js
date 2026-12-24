@@ -1,5 +1,5 @@
 /** Cold persisted-campaign admission. Imported only by raw campaign ingresses. */
-import { hydratePersistedWorldState } from '../domain/worldPulse/worldStateHydration.js';
+import { hydratePersistedWorldState } from '../domain/worldPulse/worldStateHydration.js'; import '../domain/content/campaignBindingCheck.js'; // the check the kept rows are read with
 
 export function hydratePersistedCampaignWorld(campaign) {
   if (!campaign || typeof campaign !== 'object') return campaign;

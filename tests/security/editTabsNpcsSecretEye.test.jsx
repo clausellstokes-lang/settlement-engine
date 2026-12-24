@@ -90,6 +90,7 @@ const PLACES = Object.freeze({
   'src/components/new/tabs/peopleView.js': 'the card\'s read (prints nothing of its own)',
   'src/components/new/npcComponents.jsx': 'the dossier search\'s person card, the maker\'s page',
   'src/components/ChroniclePanel.jsx': 'the Chronicle panel\'s line for a person, the maker\'s page',
+  'src/components/changeLog/changeFacts.js': 'the maker\'s own Chronicle: what they changed on a person; it reaches nobody else (tests/security/changeLogMakerAlone)',
   'src/components/session/SessionMode.jsx': 'session mode, the maker\'s table',
   'src/components/settlement/eventComposer/editSeed.js': 'the event composer\'s own field (an event\'s, not a person\'s card)',
   'src/components/settlement/eventComposer/buildEvent.js': 'the event composer\'s own field (an event\'s, not a person\'s card)',

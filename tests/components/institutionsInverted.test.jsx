@@ -137,7 +137,7 @@ describe('3. a door opens the Services tab on the row', () => {
     const original = Element.prototype.scrollIntoView;
     Element.prototype.scrollIntoView = function scrollIntoView() { scrolled.push(this.id || this.querySelector('[id]')?.id); };
     try {
-      const { container } = render(<Service svc={ROOTS} reads={{}} settlement={SETTLEMENT} />);
+      const { container } = render(<Service svc={ROOTS} sets={{}} settlement={SETTLEMENT} />);
       const row = container.querySelector('[data-testid="service-row"] [id]');
       expect(row.id).toBe(entityAnchor('service', serviceEntityOf(ROOTS)));
       act(() => { useStore.getState().focusEntity(entityIdFor('service', serviceEntityOf(ROOTS))); });

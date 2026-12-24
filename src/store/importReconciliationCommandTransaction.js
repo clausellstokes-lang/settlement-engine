@@ -13,7 +13,7 @@ import {
   commitImportReconciliationCommand,
   importReconciliationCommandBackend,
 } from '../lib/importReconciliationCommandPersistence.js';
-import { campaigns as campaignService, admitSupabaseCampaignRows } from '../lib/campaigns.js';
+import { campaigns as campaignService, admitSupabaseCampaignRows } from '../lib/campaigns.js'; import '../domain/content/campaignBindingCheck.js'; // the check these rows are read with
 import { admitSupabaseSavedSettlementRows, saves as savesService } from '../lib/saves.js';
 import {
   captureCampaignSession,

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-24T10:52:44.694Z",
+  "generatedAt": "2026-12-24T11:48:23.437Z",
   "entry": "src/engine/serviceEntry.js",
-  "sourceHash": "b9a2550ca5aad40a",
-  "engineVersion": "07e7adcbcad353bd",
-  "builtFromCommit": "61135bf80268d62e270f6ef6257a278450f871aa",
+  "sourceHash": "b3f454f3e5f44a51",
+  "engineVersion": "7a38fe52935fa205",
+  "builtFromCommit": "923553b028bdc3cc27ceaa713a9d02f3583bb922",
   "inputs": [
     "../q3/node_modules/seedrandom/seedrandom.js",
     "src/data/arrivalProse.js",
@@ -414,6 +414,7 @@
     "src/domain/generationOwnership.js",
     "src/domain/governanceLedger.js",
     "src/domain/healingLedger.js",
+    "src/domain/hiddenNameDoor.js",
     "src/domain/historyPreservation.js",
     "src/domain/hookThemes.js",
     "src/domain/institutionClassify.js",
