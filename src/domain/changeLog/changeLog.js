@@ -10,14 +10,14 @@
  *
  * @typedef {'institutions' | 'goods' | 'crises' | 'powers' | 'people' | 'texts'} Kind
  * @typedef {'institution' | 'backs' | 'export' | 'import' | 'crisis' | 'power' | 'government' | 'ruler' | 'person' | 'tie' | 'quarrel'
- *   | 'words' | 'notes' | 'town' | 'rumour' | 'event' | 'tension' | 'snapshot'} Of
+ *   | 'words' | 'notes' | 'town' | 'rumour' | 'event' | 'tension' | 'snapshot' | 'destroyed' | 'link'} Of
  * @typedef {'add' | 'remove' | 'change' | 'rename' | 'choose' | 'restore'} ActWord
  * @typedef {'card' | 'place' | 'tie' | 'quarrel'} On
  * @typedef {{ act: ActWord, of: Of, id?: string, name?: string, was?: string, other?: string, otherId?: string, fields?: string[], n?: number, part?: string, on?: On }} Act
  *   `name`: as the page printed it that day, `id`: what the dossier's links know it by; `was`: the name before a rename; `other`, `otherId`: the
- *   second of a tie's or a quarrel's two; `fields`: what of a person, or which of the notes; `n`: how many rumours; of `words`, `part`: the
+ *   second of a tie's or a quarrel's two; `fields`: what of a person, or which of the notes; `n`: how many rumours or links; of `words`, `part`: the
  *   address of the part they stand on, `on`: what that part is
- * @typedef {{ label?: string, text: string }} CardLine a head has no text, a line may have no label
+ * @typedef {{ label?: string, words: string }} CardLine a head has no words, a line may have no label
  * @typedef {{ of: Of, name: string, lines: CardLine[] }} KeptCard
  * @typedef {{ added?: string[], removed?: string[], seat?: Pair, government?: Pair, ruler?: Pair, pages?: string[] }} Along what came with it
  * @typedef {{ was: string, now: string }} Pair
@@ -25,10 +25,16 @@
  *   `older`: older entries than this one have dropped off
  */
 
+import { wallClockMs } from '../clock.js';
+
 /** How many changes a settlement keeps, and how many deleted cards. Measured 2026-12-23: 500 and 50 weigh more than a village's own record, so the
  *  smaller pair the order names for that case stands. */
 export const LOG_MOST = 200;
 export const CARDS_MOST = 25;
+/** How many letters the whole stored log may hold. 200 plain lines with 25 of the longest cards measured are under 80,000. */
+export const LOG_SIZE_MOST = 100_000;
+/** An entry dated further ahead of now than this is no change that was made. */
+const AHEAD_MS = 24 * 60 * 60 * 1000;
 /** The same text written again within this time is one entry. */
 export const SAME_TEXT_MS = 60 * 60 * 1000;
 
@@ -38,6 +44,7 @@ export const KINDS = Object.freeze(['institutions', 'goods', 'crises', 'powers',
 export const KIND_OF = Object.freeze({
   institution: 'institutions', backs: 'institutions', export: 'goods', import: 'goods', crisis: 'crises', power: 'powers', government: 'powers', ruler: 'powers',
   person: 'people', tie: 'people', quarrel: 'people', words: 'texts', notes: 'texts', town: 'texts', rumour: 'texts', event: 'texts', tension: 'texts', snapshot: null,
+  destroyed: null, link: null,
 });
 const ACTS = Object.freeze(['add', 'remove', 'change', 'rename', 'choose', 'restore']);
 
@@ -68,6 +75,8 @@ function readAct(raw) {
   // what a sentence cannot be made without
   if (act.of === 'notes') return act.fields ? act : null;
   if (act.of === 'rumour') return act;
+  // these two are said without a name, and hold none
+  if (act.of === 'destroyed' || act.of === 'link') return act.act === 'remove' ? { act: act.act, of: act.of, ...(n ? { n } : {}) } : null;
   if (!act.name) return null;
   if (act.act === 'rename' && !act.was) return null;
   const pairOf = act.of === 'words' ? act.on : act.of;
@@ -80,8 +89,8 @@ function readCard(raw) {
   if (!isRecord(raw) || typeof raw.of !== 'string' || !Object.hasOwn(KIND_OF, raw.of) || !text(raw.name, MOST.name)) return null;
   const lines = (Array.isArray(raw.lines) ? raw.lines : []).slice(0, MOST.lines).flatMap((/** @type {unknown} */ l) => {
     if (!isRecord(l)) return [];
-    const [label, words] = [text(l.label, MOST.label), text(l.text, MOST.text)];
-    return label || words ? [{ ...(label ? { label } : {}), text: words }] : [];
+    const [label, words] = [text(l.label, MOST.label), text(l.words, MOST.text)];
+    return label || words ? [{ ...(label ? { label } : {}), words }] : [];
   });
   return { of: /** @type {Of} */ (raw.of), name: text(raw.name, MOST.name), lines };
 }
@@ -99,14 +108,35 @@ function readEntry(raw) {
   const id = text(raw.id, MOST.id);
   const time = typeof raw.at === 'string' && raw.at.length <= 40 ? Date.parse(raw.at) : NaN;
   const acts = (Array.isArray(raw.acts) ? raw.acts : []).slice(0, MOST.acts).map(readAct).filter((a) => a !== null);
-  if (!id || Number.isNaN(time) || !acts.length) return null;
+  if (!id || Number.isNaN(time) || time > wallClockMs() + AHEAD_MS || !acts.length) return null;
   const along = readAlong(raw.along);
   const cards = (Array.isArray(raw.cards) ? raw.cards : []).slice(0, MOST.cards).map(readCard).filter((c) => c !== null);
   return { id, at: new Date(time).toISOString(), kinds: kindsOf(acts), acts, ...(raw.by === 'undo' || raw.by === 'redo' ? { by: raw.by } : {}),
     ...(along ? { along } : {}), ...(cards.length ? { cards } : {}), ...(raw.older === true ? { older: /** @type {const} */ (true) } : {}) };
 }
 
-/** Held to the two limits: the oldest go first, and a kept card goes before its line. @param {Entry[]} list newest last @returns {Entry[]} */
+/** @param {unknown} v how many letters it is stored in */
+const sizeOf = (v) => JSON.stringify(v).length + 1;
+
+/**
+ * Held to the whole size: the oldest lines go first; where the newest alone is still too large, its cards go, then what came with it, then the line.
+ * @param {Entry[]} list newest last @returns {Entry[]}
+ */
+function withinSize(list) {
+  let [from, size] = [list.length, 40];
+  while (from > 0 && size + sizeOf(list[from - 1]) <= LOG_SIZE_MOST) { from -= 1; size += sizeOf(list[from]); }
+  if (from === 0) return list;
+  if (from < list.length) return [{ ...list[from], older: true }, ...list.slice(from + 1)];
+  const { cards = [], ...told } = list[list.length - 1];
+  const { along: _along, ...bare } = told;
+  const older = list.length > 1 ? { older: /** @type {const} */ (true) } : {};
+  /** @type {Entry[]} */
+  const smaller = [...cards.map((_, i) => ({ ...told, ...(i + 1 < cards.length ? { cards: cards.slice(i + 1) } : {}) })), told, bare];
+  const fits = smaller.find((entry) => 40 + sizeOf(entry) <= LOG_SIZE_MOST);
+  return fits ? [{ ...fits, ...older }] : [];
+}
+
+/** Held to the limits: the oldest go first, and of the number of cards a kept card goes before its line. @param {Entry[]} list newest last @returns {Entry[]} */
 export function withinLimits(list) {
   let cards = 0;
   const kept = list.slice(-LOG_MOST).reverse().map((entry) => {
@@ -118,7 +148,7 @@ export function withinLimits(list) {
     return stay.length ? { ...rest, cards: stay } : rest;
   }).reverse();
   if (list.length > LOG_MOST) kept[0] = { ...kept[0], older: true };
-  return kept;
+  return withinSize(kept);
 }
 
 /** THE ONE READER of a stored log. @param {unknown} stored @returns {Entry[]} newest last */
@@ -146,7 +176,7 @@ export function withEntry(list, entry) {
   const since = last ? Date.parse(entry.at) - Date.parse(last.at) : NaN;
   if (!last || !place || rewritingOf(last) !== place || !(since >= 0 && since < SAME_TEXT_MS)) return withinLimits([...list, entry]);
   const act = place === 'notes' ? { ...entry.acts[0], fields: [...new Set([...(last.acts[0].fields || []), ...(entry.acts[0].fields || [])])].sort() } : entry.acts[0];
-  return [...list.slice(0, -1), { ...last, at: entry.at, acts: [act] }];
+  return withinLimits([...list.slice(0, -1), { ...last, at: entry.at, acts: [act] }]);
 }
 
 /**

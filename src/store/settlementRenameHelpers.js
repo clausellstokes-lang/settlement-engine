@@ -130,7 +130,7 @@ export function renameSettlementImpl(get, set, id, newName, told) {
       const nextSettlement = renameTownInRecord(save.settlement || {}, save.settlement?.name || oldName, trimmed); // K2: the stored sentences follow
       const campaignState = isCanon
         ? { ...currentCampaignState, phase: currentCampaignState.phase || 'canon', eventLog, editedAt: now }
-        : (logTold ? { ...save.campaignState, eventLog } : save.campaignState); // (A): a draft's log that named the town
+        : (logTold ? { ...save.campaignState, eventLog, editedAt: now } : save.campaignState); // (A): a draft's log that named the town
       // K2-11 AMENDED (point 124c; the twelfth chair, 04:30 UTC on 2026-11-29): THE ROW's `config` COLUMN IS LEFT AS IT IS. It is
       // the caller's value at create (the record's `_config`, a map import's resolved config, or null), so the rename neither
       // reads nor writes it; the record's two config homes take the new name (`townRename.js`), and the one reader of the

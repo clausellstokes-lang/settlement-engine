@@ -5,3 +5,12 @@
  * @param {{ changeLog?: unknown } | null | undefined} state the row's campaign state as it stands @returns {{ changeLog?: unknown[] }}
  */
 export const carryChangeLog = (state) => (Array.isArray(state?.changeLog) ? { changeLog: state.changeLog } : {});
+
+/** A saved row as it goes into a file that is made to be handed on: without the maker's change log, everything else as it stands.
+ * @template T @param {T} row @returns {T} */
+export function rowWithoutLog(row) {
+  const { campaignState } = /** @type {{ campaignState?: { changeLog?: unknown } | null }} */ (row || {});
+  if (!campaignState || !Object.hasOwn(campaignState, 'changeLog')) return row;
+  const { changeLog: _log, ...state } = campaignState;
+  return { ...row, campaignState: state };
+}

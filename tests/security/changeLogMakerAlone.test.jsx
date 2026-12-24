@@ -29,7 +29,7 @@ import { extractSettlementFingerprint } from '../../src/lib/structuralFingerprin
 
 const WORD = 'Quernmarrow';
 const CHANGE_LOG = [{ id: 'e1', at: '2026-12-23T10:00:00.000Z', kinds: ['people'], acts: [{ act: 'remove', of: 'person', id: `npc.${WORD}`, name: WORD }],
-  along: { added: [WORD] }, cards: [{ of: 'person', name: WORD, lines: [{ label: 'Wants', text: `${WORD} at rest.` }] }] }];
+  along: { added: [WORD] }, cards: [{ of: 'person', name: WORD, lines: [{ label: 'Wants', words: `${WORD} at rest.` }] }] }];
 const TOWN = () => ({ name: 'Ashford Weir', tier: 'village', population: 90, npcs: [], institutions: [] });
 const SAVE = () => ({ id: 'save-1', name: 'Ashford Weir', tier: 'village', createdAt: '2026-12-01T10:00:00.000Z', settlement: TOWN(), aiData: {}, versionHistory: [],
   campaignState: { phase: 'canon', eventLog: [], changeLog: CHANGE_LOG } });

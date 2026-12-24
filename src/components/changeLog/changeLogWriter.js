@@ -77,10 +77,11 @@ export function logChange(get, saveId, halves, { at, by }) {
   });
 }
 
-/** A snapshot restored. @param {() => any} get @param {string} saveId @param {unknown} label @param {string} at @returns {Promise<void>} */
-export function logRestore(get, saveId, label, at) {
+/** A change that is told by one fact: a snapshot restored, the settlement destroyed, a link that went with a deleted neighbour.
+ * @param {() => any} get @param {string} saveId @param {Act} act @param {string} at @returns {Promise<void>} */
+export function logAct(get, saveId, act, at) {
   const ownerId = viewerOf(get());
-  return inTurn(() => lay(get, saveId, ownerId, entryOf(at, [{ act: 'restore', of: 'snapshot', name: String(label || 'Snapshot') }])));
+  return inTurn(() => lay(get, saveId, ownerId, entryOf(at, [act])));
 }
 
 /** Everything asked for so far, written or held: for a case. @returns {Promise<void>} */

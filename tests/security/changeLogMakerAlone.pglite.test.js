@@ -18,7 +18,7 @@ const WORD = 'Quernmarrow';
 const NAME = 'Ashford Weir';
 /** The word in every place a log has. */
 const CHANGE_LOG = [{ id: WORD, at: '2026-12-23T10:00:00.000Z', kinds: ['people'], acts: [{ act: 'remove', of: 'person', id: `npc.${WORD}`, name: WORD, was: WORD, other: WORD }],
-  along: { added: [WORD], ruler: { was: WORD, now: WORD } }, cards: [{ of: 'person', name: WORD, lines: [{ label: WORD, text: WORD }] }] }];
+  along: { added: [WORD], ruler: { was: WORD, now: WORD } }, cards: [{ of: 'person', name: WORD, lines: [{ label: WORD, words: WORD }] }] }];
 const EVENTS = [{ id: 'e1', timestamp: '2026-01-02T00:00:00.000Z', event: { type: 'ADD_INSTITUTION', targetId: 'Granary' }, narrativeSummary: 'A granary is raised.' }];
 const STATE = { phase: 'canon', eventLog: EVENTS, changeLog: CHANGE_LOG };
 

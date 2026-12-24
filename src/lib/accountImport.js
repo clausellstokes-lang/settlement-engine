@@ -57,6 +57,7 @@
 
 import { scrubImportedConfig, scrubImportedTreasury, scrubImportedEditState, scrubImportedSeeds } from './importScrub.js';
 import { admitSavedSettlementEntries } from './saveAdmission.js';
+import { readChangeLog } from '../domain/changeLog/changeLog.js';
 import {
   validateCustomContentArchive,
 } from './customContentArchive.js';
@@ -380,7 +381,10 @@ export function admitRestoredLifecycle(rawEntry) {
       // timestamps, narrativeDrift, exportState) is the user's own lived
       // history and is carried whole — narrowing the block here would hand the
       // store a shape no live writer produces.
-      campaignState = { ...sourceState, phase, eventLog };
+      // The maker's change log is stored as its one reader reads it back, never as it was found; a time of the last edit is a text or nothing.
+      const { changeLog: foundLog, editedAt, ...lived } = sourceState;
+      const changeLog = readChangeLog(foundLog);
+      campaignState = { ...lived, phase, eventLog, ...(typeof editedAt === 'string' ? { editedAt } : {}), ...(changeLog.length ? { changeLog } : {}) };
     }
   }
 

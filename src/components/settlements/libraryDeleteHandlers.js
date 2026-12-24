@@ -17,6 +17,7 @@ import {
   captureSavedSettlementsHydration,
   isCurrentSavedSettlementsHydration,
 } from '../../store/savedSettlementsHydration.js';
+import { lineAfter } from '../../store/lineAfter.js';
 import {
   canonPhaseOf, dayGapBand, hasAiData, lastEditedMs, computeBulkDelete,
 } from './helpers.js';
@@ -147,6 +148,14 @@ function trackDeletion(save) {
     had_ai_data: hasAiData(save),
     was_published: !!save.is_public,
   });
+}
+
+/** CHRONICLE 1: each settlement that lost a link to a deleted one has a line of it in its maker's change log. */
+function tellLostLinks(before, after, modifiedIds) {
+  const linksOf = (rows, id) => (rows.find(row => String(row.id) === String(id))?.settlement?.neighbourNetwork || []).length;
+  for (const id of modifiedIds) {
+    lineAfter(true, useStore.getState, id, { act: 'remove', of: 'link', n: Math.max(1, linksOf(before, id) - linksOf(after, id)) });
+  }
 }
 
 function removeDeletedSettlementReferences(saves, id) {
@@ -316,7 +325,9 @@ export function createLibraryDeleteHandlers({
     if (!persisted) {
       return { ok: false, reason: 'persist_failed' };
     }
-    return removeSuccessfulIds([id], mutationToken);
+    const removed = await removeSuccessfulIds([id], mutationToken);
+    if (removed.ok) tellLostLinks(saves, updated, modifiedIds);
+    return removed;
   });
 
   const bulkDeleteConfirmed = (ids) => runLocked(ids, async ({ mutationToken }, hydration) => {
@@ -339,7 +350,9 @@ export function createLibraryDeleteHandlers({
     if (!persisted) {
       return { ok: false, reason: 'persist_failed' };
     }
-    return removeSuccessfulIds(ids, mutationToken);
+    const removed = await removeSuccessfulIds(ids, mutationToken);
+    if (removed.ok) tellLostLinks(saves, remaining, modifiedIds);
+    return removed;
   });
 
   return { deleteConfirmed, bulkDeleteConfirmed };
