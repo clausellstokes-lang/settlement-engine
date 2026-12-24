@@ -19,9 +19,10 @@ const rowsOf = (s) => s.powerStructure.factions.map((f) => f.faction);
 /** Every place of a value that says the name as whole words. */
 const saying = (value, re, at = '') => (typeof value === 'string' ? (re.test(value) ? [`${at}: ${value}`] : [])
   : value && typeof value === 'object' ? Object.entries(value).flatMap(([k, v]) => saying(v, re, `${at}.${k}`)) : []);
-/** What of the record still holds a power as one of the place: the history, the receipts, the settings and the conflicts have their own rules. */
+/** What of the record still holds a power as one of the place: the history, the receipts, the settings and the conflicts have their own rules, and `townPlaces` is what the
+ * settlement remembers, so that the same people and words return with a power that comes back; no page and no shared copy is given it (`publicSafe.js`). */
 const held = (s, power) => {
-  const { history: _h, generationCoherenceReceipt: _g, simulationTrace: _t, config: _c, _config, conflicts: _q, ...rest } = s;
+  const { history: _h, generationCoherenceReceipt: _g, simulationTrace: _t, config: _c, _config, conflicts: _q, townPlaces: _m, ...rest } = s;
   const { conflicts: _p, seat: _s, ...powers } = rest.powerStructure;
   return saying({ ...rest, powerStructure: powers }, new RegExp(`(?<![\\p{L}\\p{N}])${power.replace(/^The /, '')}(?![\\p{L}\\p{N}])`, 'u'));
 };

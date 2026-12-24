@@ -37,6 +37,8 @@ function removed(s, kind, card) {
   expect(applyTownChange(done.town, step)).toEqual({ ok: false, code: 'unknown_entry' });
   return { after: done.town.settlement, done };
 }
+/** The crises less who they fall on, which follows everybody's place. */
+const crises = (s) => JSON.stringify([s.stress, s.stressors].map((box) => [box].flat().map((e) => (e ? { ...e, cast: null } : e))));
 /** The record less some of its parts. */
 const without = (s, ...parts) => JSON.stringify(Object.fromEntries(Object.entries(s).filter(([k]) => !parts.includes(k))));
 
@@ -59,7 +61,8 @@ describe('each kind, on every size', () => {
         expect(JSON.stringify([h.eventsTimeline.map((e) => e.name), h.historicalEvents.map((e) => e.name), h.legacyAnnotations ?? [], h.historicalCharacter, h.siegeNarrative])).not.toContain(event.name.replace(/^The /, '')); // anchored: the same record's events are held equal to all the others on the line below
         expect(h.historicalEvents).toEqual(s.history.historicalEvents.filter((e) => e !== event));
         for (const reason of after.powerStructure.seat?.why?.way ?? []) expect(eventOfReason(s.history.historicalEvents, reason) !== null && eventOfReason(h.historicalEvents, reason) === null).toBe(false);
-        expect(without(after, 'history', 'powerStructure')).toBe(without(s, 'history', 'powerStructure'));
+        // the reason an event gave the government is remembered beside the places (townPlaces), which no page reads
+        expect(without(after, 'history', 'powerStructure', 'townPlaces')).toBe(without(s, 'history', 'powerStructure', 'townPlaces'));
         const bare = (ps) => JSON.stringify({ ...ps, seat: { ...ps.seat, why: null } });
         expect(bare(after.powerStructure)).toBe(bare(s.powerStructure));
         if (h.historicalCharacter !== s.history.historicalCharacter) met.character += 1;
@@ -126,8 +129,14 @@ describe('each kind, on every size', () => {
             asNone += 1;
           }
         }
-        expect(without(after, 'npcs', 'relationships', 'prominentRelationship', 'pressureSentence', 'powerStructure', 'townPlaces')).toBe(without(s, 'npcs', 'relationships', 'prominentRelationship', 'pressureSentence', 'powerStructure', 'townPlaces'));
-        expect(butFigures(after)).toEqual(butFigures(s));
+        // in a crisis the institutions weigh their people's ties (R129): what they hold back for them may follow, as the figures do, and whom it falls on (crisisCastsAnew.js)
+        const FOLLOW = ['npcs', 'relationships', 'prominentRelationship', 'pressureSentence', 'powerStructure', 'townPlaces', 'crisisHolds', 'stress', 'stressors'];
+        expect(without(after, ...FOLLOW)).toBe(without(s, ...FOLLOW));
+        expect(crises(after)).toBe(crises(s));
+        if (!s.stress) expect(butFigures(after)).toEqual(butFigures(s));
+        // in a crisis the figures move by more than the unity: which powers stand, who rules and what is fought over do not
+        const stand = (x) => [x.powerStructure.factions.map((f) => [f.faction, f.isGoverning === true]).sort(), x.powerStructure.seat.name, x.powerStructure.conflicts];
+        expect(stand(after)).toEqual(stand(s));
         // a goal that rested on the tie, of the two it held; of any other person, their place and what reads it
         for (const [k, p] of after.npcs.entries()) {
           if ([tie.from, tie.to].includes(p.id)) continue;
@@ -151,16 +160,19 @@ describe('each kind, on every size', () => {
       expect(notes(after).length).toBe(notes(s).length);
       if (notes(s).length) met.places += 1;
       expect(JSON.stringify(notes(after)).toLowerCase()).not.toContain(JSON.stringify(quarrel.issue.toLowerCase()).slice(1, -1)); // anchored: as many notes stand as before the removal on the line above, and places with some are counted
+      const [was, now] = [s, after].map((x) => new Map(x.powerStructure.factions.map((f) => [f.faction, f.power])));
       notes(after).forEach((row, k) => {
         if (JSON.stringify(row) === JSON.stringify(notes(s)[k])) return;
+        // in a crisis the institutions of both powers answer anew (R129), so the figures may follow, and with them how a pair compares
+        if (row.pair.some((power) => was.get(power) !== now.get(power)) && JSON.stringify({ ...row, ratio: null }) === JSON.stringify({ ...notes(s)[k], ratio: null })) return;
         met.notes += 1;
         expect([...row.pair].sort()).toEqual([...quarrel.parties].sort());
         // the birth's own writer, asked again with the quarrel, writes the note that stood
-        expect(withConflictRelations({ seat: s.powerStructure.seat, factionRelationships: [row] }, s.conflicts).factionRelationships[0]).toEqual(notes(s)[k]);
+        expect({ ...withConflictRelations({ seat: s.powerStructure.seat, factionRelationships: [row] }, s.conflicts).factionRelationships[0], ratio: null }).toEqual({ ...notes(s)[k], ratio: null });
       });
       met.told += done.left.filter((l) => l.cause === 'words_name_gone').length;
-      // a conflict is read by the ranks of whoever serves both its powers (RANKS B): those may follow, and what reads them
-      expect(without(after, 'conflicts', 'powerStructure', 'npcs', 'relationships', 'townPlaces')).toBe(without(s, 'conflicts', 'powerStructure', 'npcs', 'relationships', 'townPlaces'));
+      // a conflict is read by the ranks of whoever serves both its powers (RANKS B), and in a crisis by the institutions of both (R129): those may follow, and what reads them
+      expect(without(after, 'conflicts', 'powerStructure', 'npcs', 'relationships', 'townPlaces', 'crisisHolds')).toBe(without(s, 'conflicts', 'powerStructure', 'npcs', 'relationships', 'townPlaces', 'crisisHolds'));
       expect(placeFaults(after)).toEqual([]);
     }
     expect([met.quarrels > 3, met.notes > 0, met.places > 3], `NOT VACUOUS: ${JSON.stringify(met)}`).toEqual([true, true, true]);

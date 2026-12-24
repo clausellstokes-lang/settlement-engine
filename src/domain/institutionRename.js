@@ -214,6 +214,8 @@ export const NON_CASCADED_SURFACES = Object.freeze([
     why: 'the CATALOGUE FAMILY KEY of the face\'s house (src/data/institutionalCatalog.js :: familyOfInstitution), spelled as the family\'s first-tier name: the catalogue\'s identity, not the roster\'s name, and the backing catalogue and the face table are keyed by it' },
   { path: 'npcs[].memberships[].power', kind: 'label', readable: true,
     why: 'a POWER name (the faction ledger\'s, src/domain/factionRename.js): it equals a house name only where the power layer names the governing faction after its body, the reason powerStructure.factions[].faction gives below' },
+  { path: 'townPlaces.unity[].power', kind: 'label', readable: false,
+    why: 'a POWER name (the faction ledger\'s) in what the settlement remembers of its own (src/generators/people/unity.js): it equals a house name only where a power is named after its house, and every step lays the row anew' },
   { path: 'simulationTrace[].downstreamEffects[].target', kind: 'receipt', readable: false,
     why: 'the generation RECEIPT: it records what the generator decided while the house still bore its old name, so rewriting it would falsify the trace' },
   { path: 'generationCoherenceReceipt.repairs[].subject', kind: 'receipt', readable: false,

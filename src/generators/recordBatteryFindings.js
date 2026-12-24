@@ -10,11 +10,13 @@
  */
 import { RECORD_BATTERY_CHECKS, recordBattery } from '../domain/coherence/recordBattery.js'; import { foodwaysLineOf } from '../domain/foodways.js'; // URBAN-FIX C-1: one line
 
-/** Keys whose strings are not the dossier's own words: the request, the receipt, the trace. */
+/** Keys whose strings are not the dossier's own words: the request, the receipt, the trace, and what the settlement remembers of what was taken out, which no page prints. */
 const RECORD_TEXT_SKIPPED_KEYS = new Set([
   'config',
   'generationCoherenceReceipt',
+  'goneInstitutions',
   'simulationTrace',
+  'townPlaces',
 ]);
 const BATTERY_QUOTE_MAX = 160;
 // The receipt runs recordBattery.js's checks: every battery check but hook-truth-page,

@@ -16,9 +16,10 @@ import { nameOf } from '../rulingPower.js';
  * @property {string} to       the kind of power it moves to, or `own`: the power the crisis raised
  * @property {string | null} from  the one kind it is taken from, or null: all in proportion
  * @property {number} part     the part of what may move that does, 0 to .5; 0: it would have moved but for its bonds
+ * @property {number} [call]   how often its crisis had to call again until the power it calls for had its floor (`crisisAnswers.js`)
  * @property {boolean} [less]  its bonds made it give less, or nothing
  */
-/** @typedef {{ house: string, crisis: string, to: string, part: number, from?: string }} WrittenMove */
+/** @typedef {{ house: string, crisis: string, to: string, part: number, call?: number, from?: string }} WrittenMove */
 
 /** The part of a house that never moves. */
 export const KEPT_KIND = 'criminal';

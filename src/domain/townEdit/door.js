@@ -144,7 +144,7 @@ export function runTownChange(kinds, save, change) {
   const ruled = WORKING_KINDS.has(word) && !asItWas ? crimeRuleAt(/** @type {any} */ (result.settlement)) : result.settlement;
   const ended = /** @type {import('./backsFeed.js').Rec} */ (asItWas ? ruled : stepEnd(/** @type {import('./backsFeed.js').Rec} */ (bare), /** @type {import('./backsFeed.js').Rec} */ (ruled), renamed));
   // EVERYBODY IN THEIR PLACE (the owner's word of 2026-12-24): the ranks, the ties that lean on them and the unity of the powers, by one function
-  const settled = asItWas ? ended : /** @type {import('./backsFeed.js').Rec} */ (crisisCastsAnew(settlement, houseLinesAnew(settlement, powerCardsAnew(settlement, powerTiesAnew(settlement, placesAnew(bare, ended, { own: wordedTiesOf(row), stream: word, laid: bare !== settlement, work: WORKING_KINDS.has(word) }), wordedPowerTiesOf(row)))), word));
+  const settled = asItWas ? ended : /** @type {import('./backsFeed.js').Rec} */ (crisisCastsAnew(settlement, houseLinesAnew(settlement, powerCardsAnew(settlement, powerTiesAnew(settlement, placesAnew(bare, ended, { own: wordedTiesOf(row), stream: word, laid: bare !== settlement, work: WORKING_KINDS.has(word) }), wordedPowerTiesOf(row)))), word, renamed));
   // R119 (the owner, 17:01 UTC on 2026-12-22): a name that moved is followed by every word that links to it, the maker's own and the history's
   const followed = wordsFollowInRecord(settlement, settled);
   const goneLines = gonePowerLines(ruled, ended);

@@ -10,6 +10,8 @@ import { settleCrisisMoves } from '../../../src/generators/power/crisisBonds.js'
 import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
 import { weighedInCrisis } from '../../../src/domain/townEdit/crisisWeighed.js';
 import { applyTownChange } from '../../../src/domain/townEdit/door.js';
+import { removalStepOf } from '../../../src/domain/townEdit/removalStep.js';
+import { cardPartAddress } from '../../../src/domain/editKit/partFields.js';
 import { governmentChoicesOf } from '../../../src/domain/townEdit/governmentChoose.js';
 import { heldSeatOf } from '../../../src/domain/townEdit/heldSeat.js';
 import { workTown } from '../../../src/domain/townEdit/houseWorking.js';
@@ -89,6 +91,39 @@ describe('any other step', () => {
       expect([asked.powerStructure.crisisMoves, asked.crisisHolds], size).toEqual([bare.powerStructure.crisisMoves, bare.crisisHolds]);
       expect(figures(asked), size).toEqual(figures(bare));
     }
+  }, 60000);
+  test('a power that stands just at the floor its crisis gives it does not come and go: no birth moves when it is asked again', () => {
+    let called = 0;
+    for (const size of ['hamlet', 'village', 'town', 'city']) for (const crisis of ['famine', 'under_siege', 'indebted', 'mass_migration', 'insurgency', 'slave_revolt', 'plague_onset', 'monster_pressure', 'wartime']) {
+      const s = copy(withoutUnity(forge(size, `ag-${size}-${crisis}-0`, [crisis])));
+      const asked = settleCrisisMoves(copy(s), { again: true });
+      expect([figures(asked), asked.powerStructure.crisisMoves ?? []], `${size}, ${crisis}`).toEqual([figures(s), s.powerStructure.crisisMoves ?? []]);
+      called += (s.powerStructure.crisisMoves ?? []).length;
+    }
+    expect(called, 'NOT VACUOUS: institutions answered').toBeGreaterThan(100);
+  }, 120000);
+  test('nor where two or three crises call at once, each as often as it needed to', () => {
+    const CALLING = ['under_siege', 'famine', 'politically_fractured', 'indebted', 'recently_betrayed', 'infiltrated', 'plague_onset', 'succession_void', 'monster_pressure', 'insurgency', 'mass_migration', 'wartime', 'religious_conversion', 'slave_revolt'];
+    const often = new Set();
+    let [towns, moved] = [0, 0];
+    for (const size of ['hamlet', 'town', 'city']) for (let a = 0; a < CALLING.length; a += 2) {
+      const crises = [a, a + 4, ...(a % 4 ? [] : [a + 8])].map((n) => CALLING[n % CALLING.length]);
+      const s = copy(withoutUnity(forge(size, `ag2-${size}-${a}-1`, crises)));
+      const asked = settleCrisisMoves(copy(s), { again: true });
+      towns += 1;
+      moved += Number(JSON.stringify([figures(asked), asked.powerStructure.crisisMoves]) !== JSON.stringify([figures(s), s.powerStructure.crisisMoves]));
+      for (const m of s.powerStructure.crisisMoves ?? []) often.add(m.call ?? 0);
+    }
+    // a birth asks before the criminals' part has its last figure, so that about one in a hundred of such settlements has a call that looks needless afterwards
+    expect([towns, moved <= 1]).toEqual([21, true]);
+    expect(often.size, 'NOT VACUOUS: some called once, some again and again').toBeGreaterThan(3);
+  }, 120000);
+  test('the Grain Holders of a famine keep their part of the whole when a past event is taken out', () => {
+    const s = forge('city', 'ev-city-1', ['famine']);
+    const event = s.history.historicalEvents.find((e) => e.name === 'The Tyranny');
+    const { after } = step(s, removalStepOf(cardPartAddress('event', event)));
+    expect(figures(s)['The Grain Holders']).toBeGreaterThan(15);
+    expect(figures(after)).toEqual(figures(s));
   }, 60000);
   test('in quiet times and in a record of an older law nothing is asked', () => {
     const quiet = forge('village', 'no-crisis', []);

@@ -10,7 +10,8 @@
  * WHAT THEY WANT FOLLOWS: one who has no part in the crisis any more is dealt another want by its own writer, and one who has a part now
  * wants something because of it, as at a birth (generators/people/crisisWants.js).
  *
- * A crisis whose cast the step does not move keeps the one it has. Pure in the record: the settlement handed in is not written; the same
+ * A crisis whose cast the step does not move keeps the one it has, and a new name moves none: the step that gives it writes it into the cast. So
+ * a settlement cast by an earlier rule keeps that cast when somebody is only renamed. Pure in the record: the settlement handed in is not written; the same
  * record where nothing moves.
  * @enforced-by tests/domain/townEdit/crisisCastsAnew.test.js
  */
@@ -39,19 +40,33 @@ function wantsForNoPart(card, type, parts) {
 /** Is the want of this person their maker's own? @param {Rec} card */
 const wroteTheWant = (card) => Object.keys(card?._userEdits ?? {}).some((path) => path.startsWith('goal'));
 
+/** Every name the step changed, as it was and as it is: a person's by their id, a power's by the pairs its kind hands on. @param {Rec} before @param {Rec} after @param {ReadonlyArray<ReadonlyArray<string>> | null} renamed */
+function namesGiven(before, after, renamed) {
+  const now = new Map(list(after.npcs).map((p) => [String(p.id), p.name]));
+  return [...(renamed ?? []), ...list(before.npcs).map((p) => [p.name, now.get(String(p.id)) ?? p.name])].filter(([from, to]) => from && from !== to);
+}
+
+/** A cast with the names the step gave, but for one the crisis's own cast still holds as it was: there somebody else stands in that place now. @param {Rec | undefined} cast @param {ReadonlyArray<ReadonlyArray<string>>} given @param {Rec} stood */
+function underNewNames(cast, given, stood) {
+  const held = new Set(list(stood?.roles).concat(list(stood?.stakes), list(stood?.levers)).flatMap((r) => Object.values(r)));
+  const names = new Map(given.filter(([from]) => !held.has(from)).map(([from, to]) => [from, to]));
+  return cast && names.size ? JSON.parse(JSON.stringify(cast), (_key, value) => (typeof value === 'string' ? names.get(value) ?? value : value)) : cast;
+}
+
 /**
  * @template {Rec} T @param {Rec} before the record at the step's start @param {T} after the record the step leaves, everybody in their place
- * @param {string} [stream] the step's word @returns {T} the record with every standing crisis cast as the settlement stands
+ * @param {string} [stream] the step's word @param {ReadonlyArray<ReadonlyArray<string>> | null} [renamed] the powers a step renamed, each as it was and as it is
+ * @returns {T} the record with every standing crisis cast as the settlement stands
  */
-export function crisisCastsAnew(before, after, stream = '') {
+export function crisisCastsAnew(before, after, stream = '', renamed = null) {
   const standing = crisesStanding(after).filter((e) => e.cast);
   if (!standing.length || !Array.isArray(after.npcs) || same(readsOf(before), readsOf(after))) return after;
-  const [then, now] = [castsToday(before), castsToday(after)];
+  const [then, now, given] = [castsToday(before), castsToday(after), namesGiven(before, after, renamed)];
   /** @type {Map<string, Rec>} */
   const moved = new Map();
   for (const { type, cast } of standing) {
     const fresh = now.get(String(type));
-    if (!fresh || same(then.get(String(type)), fresh)) continue;
+    if (!fresh || same(underNewNames(then.get(String(type)), given, cast), fresh)) continue;
     const next = withItsOwn(after, String(type), fresh, cast);
     if (!same(next, cast)) moved.set(String(type), next);
   }

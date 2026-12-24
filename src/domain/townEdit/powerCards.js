@@ -23,7 +23,7 @@ import { HOLDER_LINES } from '../../generators/power/seatedRoster.js';
 import { nativeSemanticNames } from '../content/customContentSemanticAuthority.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { nameOf } from '../rulingPower.js';
-import { RIVAL_NOTES } from '../seat/readerFace.js';
+import { ANY_WORDS, RIVAL_NOTES } from '../seat/readerFace.js';
 import { ruledByTheGrid } from '../seat/seatLaw.js';
 import { isEdited } from '../userEdits.js';
 
@@ -32,7 +32,7 @@ import { isEdited } from '../userEdits.js';
 /** What a power sent in by an occupation says of its way (factionStanding.js :: occupierStanding). */
 const SENT_IN = /It does not bargain for its way: [^.]+, whatever its numbers\./;
 /** Every sentence on a power's place: the rank lines, and what one power's card says of another (the reader's list of them, without its patterns for any words). */
-const SENTENCES = [...RANK_STANDINGS, SENT_IN, ...Object.values(RIVAL_NOTES).flat().filter((p) => !p.startsWith('[^.')).map((p) => new RegExp(p))];
+const SENTENCES = [...RANK_STANDINGS, SENT_IN, ...Object.values(RIVAL_NOTES).flat().filter((p) => !p.startsWith(ANY_WORDS)).map((p) => new RegExp(p))];
 
 const list = (/** @type {unknown} */ v) => (Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : []);
 const rowsOf = (/** @type {Rec} */ s) => list(s?.powerStructure?.factions);

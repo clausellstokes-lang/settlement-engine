@@ -35,6 +35,9 @@ const standing = (s) => ({
   people: s.npcs.map((p) => [p.id, p.role, p.title, p.institution, p.memberships, p.importance, p.structuralRank]),
 });
 
+/** Who quarrels with whom, and over what: the ranks are read off it. */
+const quarrels = (s) => JSON.stringify((s.conflicts ?? []).map((c) => [c.parties, c.issue]));
+
 /** @type {Array<[string, any]>} */
 let TOWNS;
 beforeAll(async () => {
@@ -53,13 +56,20 @@ describe('the seat comes back', () => {
   }, 120000);
 
   test('the Occupiers come and gone, on their own and after two changes of ruler', () => {
+    let whole = 0;
     for (const [at, s] of TOWNS) {
       expect(standing(crisis(crisis(s, 'occupied'), 'occupied', false)), at).toEqual(standing(s));
       const second = choose(s, other(s));
       const freed = crisis(crisis(second, 'occupied'), 'occupied', false);
       expect(standing(freed), `${at}, under ${rules(second)}`).toEqual(standing(second));
-      expect(standing(choose(freed, rules(s))), `${at}, ${rules(s)} again`).toEqual(standing(s));
+      const back = choose(freed, rules(s));
+      const [now, was] = [standing(back), standing(s)];
+      // a quarrel that the occupation left behind weighs in the ranks of whoever serves both powers: the names and the places of work stay
+      if (quarrels(back) === quarrels(s)) whole += 1;
+      else for (const x of [now, was]) x.people = x.people.map((p) => p.slice(0, 4));
+      expect(now, `${at}, ${rules(s)} again`).toEqual(was);
     }
+    expect(whole, 'NOT VACUOUS: the ranks too, where no quarrel is new').toBeGreaterThan(5);
   }, 120000);
 
   test('another government of the same power, and the first one again: its ruler has their title, and it has its reasons', () => {

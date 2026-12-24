@@ -100,6 +100,21 @@ describe('the people of a crisis', () => {
 });
 
 describe('what stays', () => {
+  test('a new name moves nobody into a crisis or out of it, in a settlement of an older rule too', () => {
+    const older = ['thorp', 'hamlet', 'village', 'town'].flatMap((settType) => [1, 2].map((n) => [`${settType} ${n}, an older rule`,
+      copy(generateSettlementPipeline({ settType, culture: 'germanic', monsterThreat: 'moderate', selectedStresses: [['under_siege'], ['famine']][n - 1], selectedStressesRandom: false }, null, { seed: `ho-${settType}-${n}`, customContent: {} }))]));
+    let parts = 0;
+    for (const [at, s] of [...TOWNS, ...older]) for (const p of [s.npcs[0], s.npcs[s.npcs.length - 1]].filter((x) => !/^The /.test(x.name))) {
+      // the list of a new name has one line for every crisis that says it, so it is not asked line by line here
+      const done = applyTownChange({ id: 'r', name: s.name, settlement: copy(s) }, { kind: 'set-person-attribute', id: p.id, attribute: 'name', value: 'Quill Ashgrove' });
+      expect(done.ok, `${at}, ${p.name}: ${done.code}`).toBe(true);
+      const after = copy(done.town.settlement);
+      const who = (x) => crisesStanding(x).map((e) => (e.cast?.roles ?? []).map((r) => [r.role ?? r.part, r.id]));
+      expect(who(after), `${at}, ${p.name}`).toEqual(who(s));
+      parts += who(s).flat().length;
+    }
+    expect(parts, 'NOT VACUOUS').toBeGreaterThan(20);
+  }, 60000);
   test('a cast its maker wrote is still the one that is read', () => {
     const [, s] = TOWNS.find(([at]) => at === 'town 0');
     const entry = crisesStanding(s)[0];

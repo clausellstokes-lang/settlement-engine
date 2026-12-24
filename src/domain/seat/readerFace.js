@@ -100,7 +100,8 @@ const A_HOUSES_PART = /(?!_(?:guild|district|quarter|hall)(?:$|[._:]))/.source;
 /** The line an old event leaves of a strong merchant power, and the one it leaves where none is strong (generators/legacyGenerator.js). */
 const LEGACY_LINE = Object.freeze(['the merchants have mattered here ever since, and their power today was built up slowly over the years.', 'the merchants lost the place they held then, and have never won it back.']);
 /** Two pieces of the patterns below, as patterns and not as words: the words of one sentence, and what ends it. */
-const ANY_WORDS = /[^.!?]*/.source, SENTENCE_END = /[.!?]/.source;
+export const ANY_WORDS = /[^.!?]*/.source;
+const SENTENCE_END = /[.!?]/.source;
 /** Each a pattern both sides read alike: one power's row speaks of another in it, by the kind of the power it speaks of (generators/power/factionStanding.js); the server's twin is `_reader_rival_notes`. */
 export const RIVAL_NOTES = Object.freeze({
   merchant: Object.freeze([

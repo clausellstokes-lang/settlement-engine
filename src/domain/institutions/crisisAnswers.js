@@ -21,6 +21,9 @@
  * THE CALL GOES OUT AGAIN until the power the crisis calls for has its floor (`crisisMoves.js :: hasItsFloor`) or nobody is left to ask: each
  * further call raises every house's score, and draws those with a choice to that power. So it always throws weight, and may stay weaker than
  * the ruler, outgrow them, or take the seat for as long as the crisis lasts.
+ * NO CALL THAT IS NOT NEEDED: where two crises call, one of them is taken back if every floor holds without it.
+ * ASKED ONCE MORE, after a change, the calls begin where the record has them, and one is made, or taken back, only where a floor is clearly
+ * missed or clearly held without it: a power that stands just at its floor does not come and go with a figure's rounding.
  *
  * THE DICE ARE ROLLED ONCE: a house's own numbers, and the place's, are read off the settlement's seed. What every house decided is written
  * on the record (`crisisMoves.js`), and with the crisis it is gone.
@@ -124,12 +127,13 @@ export function rallyOf(houses, type, { seed, unity }) {
  * EVERY HOUSE'S ANSWER to the crises that stand. A house that moves nothing of itself is absent; one its bonds hold back is written at nought.
  * @param {ReadonlyArray<HouseRow>} institutions
  * @param {ReadonlyArray<{ type: string }>} crises
- * @param {{ seed: unknown, raised: (type: string) => boolean, unity?: number, trust?: number, stands?: (kind: string) => boolean, partners?: ReadonlyMap<string, readonly string[]>, bond?: (house: string, to: string, crisis: string) => number, enough?: (type: string, moves: ReadonlyMap<string, HouseMove>) => boolean }} at
+ * @param {{ seed: unknown, raised: (type: string) => boolean, unity?: number, trust?: number, stands?: (kind: string) => boolean, partners?: ReadonlyMap<string, readonly string[]>, bond?: (house: string, to: string, crisis: string) => number, enough?: (type: string, moves: ReadonlyMap<string, HouseMove>, leave?: -1 | 0 | 1) => boolean, were?: ReadonlyMap<string, HouseMove> | null }} at
  *   raised: the crisis's own power stands on the list; unity, trust: how the place stands (`standingOfPlace`); stands: a power of the kind stands openly, once the list is made;
- *   partners: who trades with whom; bond: what people and quarrels make of it, -1 to 1; enough: with these answers the power the crisis calls for has its floor (the call goes out again until it does)
+ *   partners: who trades with whom; bond: what people and quarrels make of it, -1 to 1; enough: with these answers the power the crisis calls for has its floor (the call goes out again until it does), with some leave either way;
+ *   were: the answers as the record has them, where the houses are asked once more
  * @returns {Map<string, HouseMove>} by the house's name
  */
-export function crisisMovesOf(institutions, crises, { seed, raised, unity = 0, trust = 0, stands = () => true, partners = new Map(), bond = () => 0, enough = () => true }) {
+export function crisisMovesOf(institutions, crises, { seed, raised, unity = 0, trust = 0, stands = () => true, partners = new Map(), bond = () => 0, enough = () => true, were = null }) {
   const known = crises.filter((e) => CRISIS_MOVES[e.type]?.length);
   if (!known.length) return new Map();
   const houses = institutions.flatMap((inst) => {
@@ -147,16 +151,25 @@ export function crisisMovesOf(institutions, crises, { seed, raised, unity = 0, t
   const rulerPull = (type) => (NOT_THE_RULERS_DOING.includes(type) && risingKinds(type, raised(type)).length > 0 && stands(RULER_KIND) ? (hall ? RULER_PULL.housed : RULER_PULL.bare) * detPow(TRUST_PULL, trust) : 0);
   const rally = new Map(known.map((e) => [e.type, rallyOf(houses, e.type, { seed, unity })]));
   const byName = new Map(houses.map((h) => [h.name, h]));
-  /** @type {Map<string, number>} */
-  const called = new Map(known.map((e) => [e.type, 0]));
+  /** @type {Map<string, number>} how often each crisis has called: from the start, or as the record has it */
+  const called = new Map(known.map((e) => [e.type, Math.max(0, ...[...(were ? were.values() : [])].flatMap((m) => (m.crisis === e.type ? [m.call ?? 0] : [])))]));
+  const calls = (/** @type {string} */ type) => /** @type {number} */ (called.get(type));
+  const leave = were ? 1 : 0;
   let moves = ask();
-  for (let call = 1; call <= CALLS; call += 1) {
-    const short = known.filter((e) => !enough(e.type, moves));
+  for (;;) {
+    const short = known.filter((e) => calls(e.type) < CALLS && !enough(e.type, moves, leave));
     if (!short.length) break;
-    for (const e of short) called.set(e.type, call);
+    for (const e of short) called.set(e.type, calls(e.type) + 1);
     moves = ask();
   }
-  return moves;
+  // a call is taken back where every floor that holds would hold without it: a change may have made it needless, or another crisis's later call
+  if (were || known.length > 1) for (const { type } of known) while (calls(type) > 0) {
+    called.set(type, calls(type) - 1);
+    const fewer = ask();
+    if (!known.every((e) => (e.type !== type && !enough(e.type, moves, leave)) || enough(e.type, fewer, leave === 1 ? -1 : 0))) { called.set(type, calls(type) + 1); break; }
+    moves = fewer;
+  }
+  return new Map([...moves].map(([house, move]) => [house, calls(move.crisis) > 0 ? { ...move, call: calls(move.crisis) } : move]));
 
   /** Every house asked once, at the rally that stands. @returns {Map<string, HouseMove>} */
   function ask() {

@@ -205,7 +205,7 @@ function workedAnew(settlement, roster, opts = {}) {
       for (const at of made) at.home.conflicts = copy(settlement.conflicts);
     }
     if (name === SEAT_STEP) ctx._housesAreTheRecords = true; // the government a change brings about swaps no house of the settlement
-    if (name === SEAT_STEP && opts.holdSeat && ruledByTheGrid(config)) holdTheSeat(ctx, opts.holdSeat, !!(opts.crisisDrop || opts.crisisAdd));
+    if (name === SEAT_STEP && opts.holdSeat && ruledByTheGrid(config)) holdTheSeat(ctx, opts.holdSeat, !!(opts.crisisDrop || opts.crisisAdd), rec(settlement.powerStructure).criminalCaptureState);
   };
   const options = { seed: streamRoot(settlement) ?? 'town-edit', customContent: {}, pins, onStep: hold, ...(opts.unweighed === true ? { unweighed: true } : {}) };
   // GOVERNMENT ONE 3: the town worked out again has the shape of the record it is laid beside, and the same power in its seat
@@ -259,6 +259,8 @@ export const UNIT_RULES = Object.freeze({
   'powerStructure.factionRelationships': 'whole',
   'powerStructure.crisisMoves': 'whole',
   crisisHolds: 'whole',
+  // two people, what binds them and the words on it: one tie
+  prominentRelationship: 'whole',
   'economicState.incomeSources': 'whole',
   'economicState.activeChains': 'whole',
   // one working's prices, together (domain/supply/settlePrices.js)

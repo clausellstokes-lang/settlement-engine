@@ -9,7 +9,7 @@
  */
 import { houseBacksOf } from '../../domain/dossier/powerSupport.js';
 import { crisisMovesOf, standingOfPlace } from '../../domain/institutions/crisisAnswers.js';
-import { hasItsFloor, powerOfCrisis, risingKinds, standingCrises, writtenMoves } from '../../domain/institutions/crisisMoves.js';
+import { hasItsFloor, powerOfCrisis, risingKinds, standingCrises, writtenMoves, writtenMovesOf } from '../../domain/institutions/crisisMoves.js';
 import { houseBondsOf, openLeadersOf } from '../../domain/institutions/houseBonds.js';
 import { tradePartnersOf } from '../../domain/institutions/houseTrade.js';
 import { isMaterializedCustomContent } from '../../domain/content/customContentSemanticAuthority.js';
@@ -25,14 +25,14 @@ function supportOf(settlement) {
   return new Map([...sums].map(([name, v]) => [name, all > 0 ? (v / all) * 100 : 0]));
 }
 
-/** What the rounding of two stored figures can take from a power against the ruler's. */
+/** What the rounding of two stored figures can take from a power against the ruler's, or give it. */
 const ROUNDED_AWAY = 2;
 
 /**
  * @template T @param {T} record
- * @param {{ again?: boolean }} [opts] again: the record's answers and figures were settled before, and its figures are whole numbers since. A power
- *   that had its floor then has it still, unless it stands lower by more than the rounding took; else a figure rounded down would call every
- *   institution out once more at a step that moved nothing.
+ * @param {{ again?: boolean }} [opts] again: the record's answers and figures were settled before, and its figures are whole numbers since. The
+ *   calls begin where the record has them (`crisisAnswers.js`), and one is made or taken back only where a floor is missed, or held without it,
+ *   by more than the rounding: else a step that moved nothing would call every institution out once more, or send them home.
  * @returns {T}
  */
 export function settleCrisisMoves(record, { again = false } = {}) {
@@ -57,13 +57,14 @@ export function settleCrisisMoves(record, { again = false } = {}) {
   const { crisisMoves, crisisHolds } = writtenMoves(crisisMovesOf(houses, crises, {
     seed: settlement.config?._seed ?? settlement._seed, partners: tradePartnersOf(houses), ...standingOfPlace(settlement),
     raised, stands: (kind) => Boolean(leader(kind)), bond: (house, to, crisis) => bondOf(house, to, crisis)?.value ?? 0,
-    enough: (type, asked) => {
+    were: again ? writtenMovesOf(powers) : null,
+    enough: (type, asked, leave = 0) => {
       const kinds = risingKinds(type, raised(type));
       const factions = kinds.length ? sharesWith(writtenMoves(asked).crisisMoves) : [];
       const ruler = factions.find((/** @type {any} */ f) => f.isGoverning === true);
       const rising = kinds.map((kind) => (kind === 'own' ? powerOfCrisis(factions, type) : factions.find((/** @type {any} */ f) => String(nameOf(f)) === leader(kind)))).filter(Boolean);
       const others = (/** @type {any} */ row) => factions.filter((/** @type {any} */ f) => f !== row && f.hidden !== true).map((/** @type {any} */ f) => f.power);
-      return !ruler || !rising.length || rising.some((f) => f === ruler || hasItsFloor(f.power + (again ? ROUNDED_AWAY : 0), ruler.power, others(f)));
+      return !ruler || !rising.length || rising.some((f) => f === ruler || hasItsFloor(f.power + leave * ROUNDED_AWAY, ruler.power, others(f)));
     },
   }));
   const { crisisHolds: heldBack, ...bare } = settlement;

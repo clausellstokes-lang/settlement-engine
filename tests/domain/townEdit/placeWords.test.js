@@ -35,8 +35,8 @@ describe('a line that calls the settlement by its size', () => {
   it('no line of the people, the crises, the powers or the services calls a grown town a town', () => {
     const grown = changed(TOWN, { size: 'city', population: 9000 });
     expect([grown.tier, grown.population]).toEqual(['city', 9000]);
-    const names = new Set([...grown.institutions.map((i) => i.name), String(grown.powerStructure.government ?? ''), String(grown.powerStructure.governingName ?? '')]);
-    const left = recordBatteryFindings(grown).filter((f) => f.path === 'battery.tier-noun' && ![...names].some((name) => name && f.evidence.includes(name)));
+    const names = new Set([...grown.institutions.map((i) => i.name), String(grown.powerStructure.government ?? ''), String(grown.powerStructure.governingName ?? '')].map((name) => name.toLowerCase()));
+    const left = recordBatteryFindings(grown).filter((f) => f.path === 'battery.tier-noun' && ![...names].some((name) => name && f.evidence.toLowerCase().includes(name))); // a goal names the town watch, which stands
     const before = recordBatteryFindings(TOWN).filter((f) => f.path === 'battery.tier-noun').map((f) => f.evidence);
     expect(left.map((f) => f.evidence).filter((line) => !before.includes(line))).toEqual([]);
   });

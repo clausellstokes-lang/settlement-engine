@@ -59,17 +59,18 @@ function saidAnew(government, said) {
 /**
  * Lay the held seat on the powers of a working under the grid's law, in place, before the pass that would decide.
  * @param {Rec} ctx the working's context @param {SeatDecision} held @param {boolean} anew read the crises' words about whoever governs again
+ * @param {unknown} [hall] how much of the hall the criminals had on the record: a seat that says the same has it from there, and the working says it anew (hallCapture.js)
  */
-export function holdTheSeat(ctx, held, anew) {
+export function holdTheSeat(ctx, held, anew, hall = null) {
   /** @type {Rec} */
-  let decision = held;
+  let decision = hall && /** @type {Rec} */ (held).captureState === hall ? { ...held, captureState: null } : held;
   if (anew) {
     /** @type {any} */ let told = null;
     projectPowerGenerationIntent(ctx.powerIntent, ctx.economicState, { told: (/** @type {any} */ t) => { told = t; } });
     // a seat that a maker filled is not empty again because the void still stands
     const modifiers = /** @type {string[]} */ (told?.said.modifiers ?? []).filter((m) => m !== 'vacant' || held.vacant);
     const said = { modifiers, tail: String(told?.said.tail ?? '') };
-    decision = { ...held, ...saidAnew(held, said), folk: saidAnew(held.folk, said), vacant: held.vacant && modifiers.includes('vacant') };
+    decision = { ...saidAnew(decision, said), folk: saidAnew(held.folk, said), vacant: held.vacant && modifiers.includes('vacant') };
   }
   // the Elders or the Officials stand on the list while they hold the seat, and only then; so does a lord whom the office alone put there
   const plain = plainHolderOf(ctx.tier);
