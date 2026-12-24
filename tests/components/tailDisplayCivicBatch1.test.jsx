@@ -55,12 +55,14 @@ const ACCOUNT_CURED = [
   ['r2s-occupied-thorp-1', 'The Elder Council governs Kanakamulla.', 'The Elder Council answers to the occupiers of Kanakamulla.'],
   ['r2s-occupied-metropolis-0', 'Pteleoikos is governed by the Grand Guild Consortium.', 'The Grand Guild Consortium answers to the occupiers of Pteleoikos.'],
   ['r2r-thorp-24', 'The Household Council governs Terraorium.', 'The Household Council answers to the occupiers of Terraorium.'],
-  ['r2s-mass_migration-town-0', 'Crime has left the Temple Council', 'Insecurity has left the Temple Council'], // CULTURE-TRUE 127 (U6b, 127-11): the Church Council is born the Temple Council; // point 124: the pair in the arrangement the town's id draws (was 'Crime is the reason.' / 'Insecurity is the reason.')
+  // RE-KEYED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a): the same towns stand under other councils, and the account's
+  // arrangement is drawn anew (mass_migration-town-0, thorp-24; below hamlet-161 and city-1); each case is the same, its words are the town's own today
+  ['r2s-mass_migration-town-0', 'Crime has left the Feudal Appointee', 'Insecurity has left the Feudal Appointee'], // CULTURE-TRUE 127 (U6b, 127-11): the Church Council is born the Temple Council; // point 124: the pair in the arrangement the town's id draws (was 'Crime is the reason.' / 'Insecurity is the reason.')
   // the lit birth's value (THE FLIP, 2026-11-23): r2r-city-3's seat stands Contested lit (Tolerated before), so the slot's
   // sentence is the Contested one; it names insecurity, not crime (was 'Crime is the reason.' / 'Insecurity is the reason.')
   ['r2r-city-3', 'Crime has left the City-State Council\'s right to rule contested in Panporos.', 'Insecurity has left the City-State Council\'s right to rule contested in Panporos.'],
   ['r2s-occupied-thorp-1', 'Poverty and crime have cost it its standing.', 'Poverty and insecurity have cost it its standing.'], // point 124: the arrangement the town's id draws names the council in the sentence before
-  ['r2r-thorp-24', 'Poverty and crime are the reason.', 'Poverty and the curfew are the reason.'],
+  ['r2r-thorp-24', 'Poverty and crime have cost it its standing.', 'Poverty and the curfew have cost it its standing.'],
 ];
 // [seed, the true sibling that must still print]
 const ACCOUNT_KEPT = [
@@ -68,8 +70,8 @@ const ACCOUNT_KEPT = [
   // is a true crime sibling (a plain safety label keeps "crime"). Lit, r2r-city-0's cause is weak defences, and no r2r-city of
   // 200 nor census r2s town prints the form; r2r-hamlet-161 is the lowest r2r seed of 200 whose account prints it (161, 196)
   // (was r2r-city-0, 'Crime keeps Goraka from more than tolerating the Merchant City Council.')
-  ['r2r-hamlet-161', 'Crime keeps Deir al-Sidd from more than tolerating the Elder Council.'],
-  ['r2r-city-1', 'The Military City Council governs Áthtráigh.'], // RE-AIMED 2026-12-22 (RUN 2, the owner's order on names and R92, their accents): the town's own name today (was Cluain Gof)
+  ['r2r-hamlet-161', 'Crime keeps Adigebeya from more than tolerating the Headman\'s Authority.'],
+  ['r2r-city-1', 'The Merchant Guild Council governs Áthtráigh.'], // RE-AIMED 2026-12-22 (RUN 2, the owner's order on names and R92, their accents): the town's own name today (was Cluain Gof)
   ['r2r-city-11', 'The Merchant oligarchy governs Chinnaolu.'],
 ];
 // [seed, the Foundations word that must not print, the record's label that prints]

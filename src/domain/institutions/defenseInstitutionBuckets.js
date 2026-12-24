@@ -245,7 +245,7 @@ export const DEFENSE_TRADITION_KEYWORDS = Object.freeze({
   teleport: Object.freeze(['teleportation', 'teleport']),
   elders: Object.freeze(['reeve', 'steward', 'elder', 'household council', 'free elder']),
   criminalDen: Object.freeze(['fence', 'smuggl', 'gang', 'outlaw']),
-  actualMagic: Object.freeze(['healer', 'monastery', 'monasteries', 'cathedral', 'divine', 'healing', 'druid', 'wizard', 'mage', 'arcane', 'enchant']),
+  actualMagic: Object.freeze(['healer', 'monastery', 'monasteries', 'cathedral', 'divine', 'healing', 'druid', 'elder grove', 'wizard', 'mage', 'arcane', 'enchant']),
 });
 
 /**

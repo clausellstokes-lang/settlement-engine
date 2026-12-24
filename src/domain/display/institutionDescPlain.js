@@ -127,7 +127,7 @@ export const DESC_PLAIN = Object.freeze([
   ['Seat of the region\'s high priest. Defines major city status.', 'Seat of a high priest, and the mark of a great city.'],
   ['Great temple of the region. Seat of the highest regional religious authority. Pilgrimage destination.', 'The chief temple of the region, and the seat of its highest priest. Pilgrims come to it.'],
   ['Builds/repairs buildings and tools.', 'Builds and repairs buildings and tools.'],
-  ['Religious community. May operate hospital/school.', 'A religious community. It may keep a hospital or a school.'],
+  ['Religious community. May operate hospital/school.', 'A religious community, with its own house and lands.'],
   ['Specialized adventuring gear. Warded weapons, silver weapons, etc.', 'Gear for adventurers: warded weapons, silver weapons and the like.'],
   ['Large facility for sick poor. 50-100 beds.', 'A large house for the sick poor, with 50 to 100 beds.'],
   ['Care for sick poor. Usually religious-run.', 'Care for the sick poor. Usually kept by the faith.'],

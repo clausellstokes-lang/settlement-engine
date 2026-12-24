@@ -24,20 +24,31 @@ const account = (s) => governanceAccountOf(s, { primaryStress: resolvePrimaryStr
 // [seed, the sentence that must not print, the sentence of the account that still prints]
 const CURED = [
   // RE-AIMED 2026-12-22 (the grid's law): the criminals' power is Organized Crime, and the lowest cities whose hall keeps the truce are 12 and 72 (were city-56 and metropolis-59, at another rung now)
-  ['r2r-city-12', 'Organized Crime is at odds with it.', 'The City Council governs Lahf al-Jamal.'],
-  ['r2r-metropolis-44', 'Organized Crime is at odds with it.', 'The Arcane Senate governs Hajar al-Z\u0101gh.'],
-  ['r2r-city-72', 'Organized Crime is at odds with it.', 'The Guild Council governs Tabernaeia.'], // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the owner's order, one people a town): the same three towns by seed, were Spitzgate, Tallchowk and Dongcheng; point 124: the arrangement the town's id draws
+  // RE-KEYED 2026-12-23 (3d53e4737e, 3d544685b9, d4c98b156a: what stands, how a place is ruled, the cultures): the lowest city and metropolis whose
+  // account would name Organized Crime so without the truce (the premise below) are city-3 and metropolis-8 (were city-12 and metropolis-44); city-72 stands, renamed
+  ['r2r-city-3', 'Organized Crime is at odds with it.', 'The City Assembly governs Panporos.'],
+  ['r2r-metropolis-8', 'Organized Crime is at odds with it.', 'No one holds the seat at Bischofsbeuern.'],
+  ['r2r-city-72', 'Organized Crime is at odds with it.', 'The Guild Council governs Rafin-dawa.'], // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the owner's order, one people a town): the same three towns by seed, were Spitzgate, Tallchowk and Dongcheng; point 124: the arrangement the town's id draws
 ];
 const KEPT = [['r2r-village-13', 'The Military and Religion are at odds with it.']]; // RE-AIMED 2026-12-23 (81215189b0): the Military stands beside Religion there now (was "Religion is at odds with it.")
 // // RE-AIMED 2026-12-22 (the grid's law): was r2r-thorp-27 and its Occupation Authority, which holds the seat itself now
 const TEXT = new Map();
+/** The account of the same town were its criminals at no truce. @type {Map<string, string>} */
+const NO_TRUCE = new Map();
 beforeAll(async () => {
   await loadGenerationLawPayloads();
-  for (const seed of new Set([...CURED, ...KEPT].map((r) => r[0]))) TEXT.set(seed, account(born(seed)));
+  for (const seed of new Set([...CURED, ...KEPT].map((r) => r[0]))) {
+    const s = born(seed);
+    TEXT.set(seed, account(s));
+    const c = structuredClone(s);
+    for (const rel of c.powerStructure?.factionRelationships || []) if (rel.type === 'tense' && rel.captureState === 'equilibrium') delete rel.captureState;
+    NO_TRUCE.set(seed, account(c));
+  }
 }, 600000);
 
 describe('batch 3: a truce with the underworld is not called being at odds', () => {
   test('the truce rows are not named as at odds; the account still prints', () => {
+    expect(CURED.filter(([seed, gone]) => !NO_TRUCE.get(seed).includes(gone)).map(([seed]) => seed), 'premise: a truce with the underworld stands, and without it the account names it').toEqual([]);
     expect(CURED.filter(([seed, gone, still]) => TEXT.get(seed).includes(gone) || !TEXT.get(seed).includes(still))
       .map(([seed]) => seed)).toEqual([]);
   });

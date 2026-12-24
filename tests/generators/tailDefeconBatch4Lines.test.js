@@ -14,6 +14,7 @@ import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 // RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: r2r-thorp-38 -> r2r-thorp-46
 
+// RE-KEYED 2026-12-23 (RUN 17; the forge's figures were set for the opening: 3d53e4737e what stands where): the lowest seed of the same family that shows the row by itself, searched over 400: GONE 15458 r2r-city-1 -> r2r-city-17
 // The census's 720 configuration (SECOND-WAVE-CENSUS births.mjs): every random dial on.
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 /** @param {string} seed */
@@ -37,7 +38,7 @@ const GONE = [
   ['03703', 'r2r-city-19', 'A thriving alchemical trade', 'Apothecary & Alchemy :: Herbal remedies, minor alchemical preparations, and potion sales. The local alchemist supplements conventional trade.'],
   ['03703', 'r2s-famine-city-2', 'A thriving alchemical trade', 'The local alchemist supplements conventional trade.'],
   ['B27952', 'r2s-slave_revolt-city-0', 'nobody is bringing in the harvest', 'With the enslaved workers in revolt, the outlying fields lie idle, and less of the harvest is coming in.'],
-  ['15458', 'r2r-city-1', 'exports semi-finished goods', 'cut stone, stone blocks :: Partial processing - worked only to semi-finished goods'],
+  ['15458', 'r2r-city-17', 'exports semi-finished goods', 'cut stone, stone blocks :: Partial processing - worked only to semi-finished goods'],
 ];
 /** [row, seed, a true sibling that must still print] */
 const KEEP = [
@@ -50,14 +51,19 @@ const KEEP = [
 
 /** @type {Record<string, string>} */
 const towns = {};
+/** the re-keyed town's own chain, asserted first: cut stone is worked there only half-way */
+const HALF_WORKED = { 'r2r-city-17': 'stone' };
+/** @type {Record<string, any>} */
+const births = {};
 beforeAll(async () => {
   await loadGenerationLawPayloads();
-  for (const seed of new Set([...GONE, ...KEEP].map((r) => r[1]))) towns[seed] = pageText(censusBirth(seed));
+  for (const seed of new Set([...GONE, ...KEEP].map((r) => r[1]))) { births[seed] = censusBirth(seed); towns[seed] = pageText(births[seed]); }
 }, 300_000);
 
 describe('TAIL-DEFECON-4 batch 4: the food heading, the alchemist, the revolt and the half-worked chain say only what the record holds', () => {
   for (const [row, seed, gone, instead] of GONE) {
     test(`#${row} ${seed}: not "${gone}"; "${instead}"`, () => {
+      if (HALF_WORKED[seed]) expect(births[seed].resourceAnalysis.exports.filter((/** @type {any} */ x) => x.chain === HALF_WORKED[seed] && /^Partial processing/.test(x.reason)).length, `premise: ${seed}: a half-worked chain of stone`).toBe(1);
       expectAbsentWithAnchor(towns[seed], gone, instead, `#${row} ${seed}: gone beside what prints instead`);
       expect(towns[seed]).toContain(instead);
     });

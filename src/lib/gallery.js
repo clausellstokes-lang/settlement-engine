@@ -804,7 +804,9 @@ const sanitizeAliveness = clampAliveness;
 // (doc §1k), mirroring the server's _gallery_sanitize_public_json.
 
 // ── Public chronicle allowlist ──────────────────────────────────────────────
-// The get_gallery_dossier RPC ships the event chronicle as a SEPARATE,
+// CHRONICLE 1 (the owner's word of 2026-12-23, "Chronicles does not show in shared"): the Gallery's read and the private link serve an EMPTY list;
+// what stands here is the shared map's member road's alone (atRestDossier), behind its closed door.
+// The get_gallery_dossier RPC shipped the event chronicle as a SEPARATE,
 // server-projected column (migration 032) — per-entry allowlist of the keys
 // below. It must NOT route through toPublicSafe: its /chronicle/i denylist
 // would strip it (correctly — chronicle keys INSIDE the settlement data stay
@@ -858,16 +860,17 @@ function sanitizeChronicle(entries) {
  * @param {Object} row  a sanitizeDossier row; its own overrides, if any, are not read
  */
 export function atRestDossier(row) {
-  return sanitizeDossier({ ...row, gallery_member_overrides: writeShareVeil({}, []) });
+  return sanitizeDossier({ ...row, gallery_member_overrides: writeShareVeil({}, []) }, { memberChronicle: true });
 }
 
 /**
  * @param {any} row
- * @param {{ partyLink?: boolean }} [options] `partyLink`: the players' link (VEIL-FIX R1) —
+ * @param {{ partyLink?: boolean, memberChronicle?: boolean }} [options] `memberChronicle`: a shared map's member, the one road that
+ *   is still handed a chronicle; `partyLink`: the players' link (VEIL-FIX R1) —
  *   always the player view: everything that HIDES applies (the projection, the veil's
  *   deltas), nothing that REVEALS (no full mode, no per-member revealDm restore).
  */
-function sanitizeDossier(row, { partyLink = false } = {}) {
+function sanitizeDossier(row, { partyLink = false, memberChronicle = false } = {}) {
   const dmFull = !partyLink && row.gallery_share_dm === true;
   const overrides = (row.gallery_member_overrides && typeof row.gallery_member_overrides === 'object' && !Array.isArray(row.gallery_member_overrides))
     ? row.gallery_member_overrides : null;
@@ -923,11 +926,12 @@ function sanitizeDossier(row, { partyLink = false } = {}) {
     // Which mode the page is in, and when its frozen copy was taken (null for live).
     galleryMode:  partyLink ? 'live' : (share.mode || 'live'), // the link always serves the saved row
     snapshotAt,
-    // The event chronicle (separate allowlisted column, migration 032) —
+    // No chronicle on a shared page, whatever the answer holds (CHRONICLE 1; the server's twin: 233). A shared map's member alone keeps
+    // the event chronicle (separate allowlisted column, migration 032) —
     // deliberately NOT routed through toPublicSafe; see sanitizeChronicle. LL-15 (6n): a
     // line naming a house the page hid whole leaves, and a frozen page prints no line
     // applied after its copy (galleryVeil.js :: veilChronicle). 216's twin masks a held record's hidden names (not under Reveal DM). C1: a closed event card's news line by its id.
-    chronicle:    withoutClosedEventNews(veilChronicle(settlement, /** @type {any} */ (dmFull ? sanitizeChronicle(row.chronicle) : maskChronicleHiddenNames(sanitizeChronicle(row.chronicle), source)), snapshotAt), closedEventNewsIds(source, veilOverrides)),
+    chronicle:    !memberChronicle ? [] : withoutClosedEventNews(veilChronicle(settlement, /** @type {any} */ (dmFull ? sanitizeChronicle(row.chronicle) : maskChronicleHiddenNames(sanitizeChronicle(row.chronicle), source)), snapshotAt), closedEventNewsIds(source, veilOverrides)),
     // Owner opted to reveal DM-private content — the public viewer must render in
     // DM mode (not player view), or the DM tabs/secrets stay hidden despite the
     // data being present. See PublicDossierView.

@@ -208,7 +208,9 @@ export const getServicesForInstitution = (
       const [rowName, rowDef] = inland
         ? [inland, { ...serviceDefs[inland], p: def.p }]
         : [svcName, def];
-      (force || def.p >= 1 || _rng() < rollThreshold) &&
+      // A forced row lies BESIDE the rolls and never in place of one: its own roll is made as with nothing forced, so no other service moves.
+      const rolledIn = (!force || def.on) && (def.p >= 1 || _rng() < rollThreshold);
+      (force || rolledIn) &&
         (!def.requiredTradeRoute || (overrides._tradeRoute || '').includes(def.requiredTradeRoute)) &&
         !results.some((row) => row.name === rowName) &&
         results.push({
@@ -217,17 +219,19 @@ export const getServicesForInstitution = (
           institution: instName,
           svcKey: resolvedKey,
           forced: force,
+          byForceAlone: Boolean(force && !rolledIn),
         });
     }),
-    results.length === 0)
+    results.every((row) => row.byForceAlone))
   ) {
     // The fallback offers only a row the roll loop's own reading leaves on: an excluded row stays out, and a house whose
-    // every row is excluded keeps no row (TOGGLES (a)).
+    // every row is excluded keeps no row (TOGGLES (a)). A row that stands by force alone doesn't take its place.
     const fallbackEntry = sortedServices.find(([svcName, def]) => {
       const { allow, force } = serviceToggleOf(overrides, instName, resolvedKey, svcName, def);
-      return allow || force;
+      return force ? def.on : allow;
     });
     fallbackEntry &&
+      !results.some((row) => row.name === fallbackEntry[0]) &&
       results.push({
         name: fallbackEntry[0],
         ...fallbackEntry[1],

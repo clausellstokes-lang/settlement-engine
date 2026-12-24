@@ -109,23 +109,7 @@ export const ALIGNED_BASIS = Object.freeze({
 
 // The `founded` basis phrase (the exact factionSource signal).
 const FOUNDED_BASIS = 'Raised by this power';
-/** The `crisis` basis phrase, by the crisis (R128): how long the house stands there. @type {Readonly<Record<string, string>>} */
-export const CRISIS_BASIS = Object.freeze({
-  under_siege: 'Until the siege ends',
-  wartime: 'Until the war ends',
-  monster_pressure: 'Until the attacks stop',
-  plague_onset: 'Until the sickness passes',
-  famine: 'Until the famine ends',
-  indebted: 'Until the debt is paid',
-  occupied: 'Until the occupation ends',
-  slave_revolt: 'Until the revolt ends',
-  insurgency: 'Until the unrest ends',
-  religious_conversion: 'While the faiths are divided',
-  mass_migration: 'Until the newcomers have settled',
-  succession_void: 'Until there is an heir',
-  politically_fractured: 'While nobody agrees who decides',
-  recently_betrayed: 'Until trust returns',
-});
+// The `crisis` basis has no phrase (`why` is empty): no page says how long a house stands behind a power (the owner, 2026-12-24).
 // The `default` basis phrase (X-45): a house of no power's own kind answers to the ruler.
 const DEFAULT_BASIS = 'Under the ruling power, with no power of its own kind here';
 // The `authored` basis phrase (X-45): the DM named the powers.
@@ -135,7 +119,6 @@ const AUTHORED_BASIS = 'Chosen by you';
 export const SUPPORT_BASIS = Object.freeze({
   founded: FOUNDED_BASIS,
   aligned: ALIGNED_BASIS,
-  crisis: CRISIS_BASIS,
   default: DEFAULT_BASIS,
   authored: AUTHORED_BASIS,
 });
@@ -178,6 +161,12 @@ export function backingArchetypeOf(faction) {
   return arch === A.CIVIC ? A.GOVERNMENT : arch;
 }
 
+/** Whether a row of the roster is a bloc or a movement, which leans on a power (`blocRows.js`). @param {unknown} f @returns {boolean} */
+function isBloc(f) {
+  const of = /** @type {{ of?: unknown } | null | undefined} */ (f)?.of;
+  return typeof of === 'string' && of !== '';
+}
+
 /**
  * The roster read for the arithmetic: who leads each archetype, and who the seat is. The
  * seat takes the government share whatever its own tag says (with no seat marked, the leading
@@ -194,7 +183,7 @@ function powerIndex(settlement) {
   const roster = new Map();
   /** @type {Map<string, string>} */
   const archByName = new Map();
-  /** @type {Map<string, { name: string, power: number }>} */
+  /** @type {Map<string, { name: string, power: number, bloc: boolean }>} */
   const leaders = new Map();
   for (const f of factions) {
     const name = nameOf(f);
@@ -205,7 +194,8 @@ function powerIndex(settlement) {
     if (name === ruler) continue;
     const power = Number(f.power) || 0;
     const cur = leaders.get(arch);
-    if (!cur || power > cur.power) leaders.set(arch, { name, power });
+    const bloc = isBloc(f);
+    if (!cur || (cur.bloc && !bloc) || (cur.bloc === bloc && power > cur.power)) leaders.set(arch, { name, power, bloc });
   }
   const rulerArch = ruler ? archByName.get(ruler) : undefined;
   /** @param {string} arch @returns {string | null} */
@@ -213,8 +203,8 @@ function powerIndex(settlement) {
     // the seat takes the government share; with no seat marked, the leading civic faction does
     if (arch === A.GOVERNMENT) return ruler || leaders.get(arch)?.name || null;
     const led = leaders.get(arch);
-    if (led) return led.name;
-    return ruler && rulerArch === arch ? ruler : null;
+    if (led && !led.bloc) return led.name;
+    return ruler && rulerArch === arch ? ruler : led?.name ?? null;
   };
   /** @param {string} name @returns {string} */
   const archOf = (name) => archByName.get(name) || A.OTHER;
@@ -279,7 +269,7 @@ export function houseOwnBacksOf(settlement) {
     const power = move.to === 'own' ? null : openLeaderOf(move.to);
     if (!row || !power || power === ruler || housed.has(power)) continue;
     const { given } = sharesAfterMove(row.shares, move);
-    if (given > 0) own.set(house, [...(own.get(house) || []), { faction: power, basis: 'crisis', why: CRISIS_BASIS[move.crisis], share: given, weight: row.weight }]);
+    if (given > 0) own.set(house, [...(own.get(house) || []), { faction: power, basis: 'crisis', why: '', share: given, weight: row.weight }]);
   }
   return own;
 }
@@ -427,8 +417,8 @@ function readBacks(settlement, withPush, withBase = true) {
       if (!moved || !to) return;
       // the tenth every house owes whoever rules is no reason of its own: a house that turned to them says so
       const owes = list.find((b) => b.faction === roster.get(to.toLowerCase()) && b.why === alignedWhy('government') && b.share <= OFFICE_TENTH);
-      if (owes) Object.assign(owes, { basis: 'crisis', why: CRISIS_BASIS[moved.crisis], share: owes.share + share });
-      else add(to, 'crisis', CRISIS_BASIS[moved.crisis], share);
+      if (owes) Object.assign(owes, { basis: 'crisis', why: '', share: owes.share + share });
+      else add(to, 'crisis', '', share);
     };
     // A MAKER'S PUSH (TOWN SECOND 5) is laid on the house's base; with the pushes set aside the house reads as one no maker touched
     const push = authoredBacks.has(index) ? parseBacksPush(authoredBacks.get(index), (n) => roster.has(n.toLowerCase())) : null;

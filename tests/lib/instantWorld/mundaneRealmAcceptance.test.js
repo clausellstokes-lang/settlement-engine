@@ -286,9 +286,13 @@ describe('MG-4.1 — the mundane realm, measured across every member', () => {
  * MEASURED (seed 'mg4-acceptance-79', small/realistic_regional/highIsland). ALL FIVE AXES the
  * envelope compares, mundane vs magical, machine-checked by the last pin in MG-4.2 against
  * this very line — see THE RECORD IS CHECKED below:
- *   RECORDED-CENSUS: members 5 vs 5 · institutions 96 vs 99 · factions 29 vs 31 · services 119 vs 124 · historyEvents 15 vs 17
- * Ratios: members 1.000 · institutions 0.970 · factions 0.935 · services 0.960 ·
- * historyEvents 0.882 — the mundane realm is at parity on one of five axes.
+ *   RECORDED-CENSUS: members 5 vs 5 · institutions 102 vs 105 · factions 29 vs 30 · services 123 vs 134 · historyEvents 16 vs 16
+ * Ratios: members 1.000 · institutions 0.971 · factions 0.967 · services 0.918 ·
+ * historyEvents 1.000 — the mundane realm is at parity on two of five axes.
+ * ⚠️ RE-RECORDED 2026-12-23 (RUN 25), ONE SAME-SEED SHIFT, BOTH TWINS MOVE: institutions 96 vs 99 -> 102 vs 105, factions 29 vs 31 ->
+ * 29 vs 30, services 119 vs 124 -> 123 vs 134, historyEvents 15 vs 17 -> 16 vs 16, by the forge's figures set for the opening
+ * (3d53e4737e to d4c98b156a: what stands where, what a place sells and buys, the past). The members hold; every ratio stays inside
+ * PENDING_BANDS. Copied from this pin's own measured line; this line and the design doc's MG-4 block moved in ONE act.
  * ⚠️ RE-RECORDED 2026-12-23 (RUN 8), ONE SAME-SEED SHIFT, BOTH TWINS MOVE: factions 9 vs 9 -> 29 vs 31, because every power
  * that something in a place supports now stands on its list (81215189b0, R126; the commits before it had read 10 vs 10).
  * The other four axes hold; every ratio stays inside PENDING_BANDS.

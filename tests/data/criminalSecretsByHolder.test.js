@@ -26,7 +26,9 @@ import { classOfRole } from '../../src/domain/roles/roleClass.js';
 // 2026-12-22, re-keyed by its cause: one letter, "delegitimize" (c871de1a22, one spelling); was 0ac68575...03b0
 // 2026-12-23, THE ONE RECORDING (DIAL 3), re-keyed by its cause, the spelling of every pool at its source with the -ize forms kept (ea521f2beb):
 // six words of six rows (organization twice, dependants, destabilizes, delegitimize, rationalizing), read row by row; was e33308e5...2c94
-const BASE_SHA = '24843e659c960ae48fdbf419652199da3ec02e7538a67bd82e9026aca173a236';
+// 2026-12-24, re-keyed by its cause: the two role-free rows of soldiers name a thing of their own past, far from here, never a war or a
+// victory this place's history does not hold (the owner's order of 2026-12-23 on causes); was 24843e65...a236
+const BASE_SHA = 'e22899af0b1bb3e3b2c593c9f50594366fb2c252130f9821dd05f65c9599ba04';
 const secretsOf = (/** @type {Array<{secret: string}>} */ rows) => rows.map((r) => r.secret);
 
 describe('NPC_CRIMINAL_SECRETS keyed by the holder (R-AX)', () => {
@@ -53,8 +55,8 @@ describe('NPC_CRIMINAL_SECRETS keyed by the holder (R-AX)', () => {
       'Was ordered to commit an atrocity and complied, and has since risen in the organization that ordered it',
     ]);
     expect(secretsOf(NPC_CRIMINAL_SECRETS_BY_HOLDER.any.military)).toEqual([
-      'Was captured and released under terms they have never disclosed',
-      'Knows that the decisive victory everyone celebrates was won through treachery, not skill',
+      'Was held captive once, far from here, and has never said what they promised to be let go',
+      'Made their name in a fight far from here that was won by treachery, not by skill',
     ]);
     // Only the two keyed types have role rows; every role key is a role class the reader produces.
     expect(Object.keys(CRIMINAL_SECRET_LEGACY_ORDER).sort()).toEqual(['military', 'religious']);

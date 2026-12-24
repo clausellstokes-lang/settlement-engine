@@ -228,7 +228,9 @@ describe('(d) the lists that may only get shorter', () => {
 describe('(e) the guard bites', () => {
   /** A folded town with its council's row put back beside its power. */
   const planted = () => {
-    const s = copy(openSettlement(place('town', 0, 2)));
+    // re-aimed old-seat-0 to old-seat-6 on 2026-12-23: the tuning weighs the first town's five powers above the council put back, and
+    // the maker's prompt says the five strongest; here, a town in peace too, the council is among them
+    const s = copy(openSettlement(place('town', 6, 2)));
     const ps = s.powerStructure;
     ps.factions[0].power -= 10;
     ps.factions.push({ faction: ps.government, power: 10, category: 'government', desc: 'A council.', powerLabel: 'Minor' });

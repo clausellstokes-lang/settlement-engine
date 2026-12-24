@@ -19,6 +19,7 @@ import { declarationOf } from '../../src/domain/facts/factVocabulary.js';
 import { factsOf } from '../../src/domain/facts/factsOf.js';
 import { terrainClassOf, tradeRouteOf } from '../../src/domain/facts/terrain.js';
 import { waterAccessKind } from '../../src/domain/tradeRouteSemantics.js';
+// RE-KEYED 2026-12-23 (RUN 14; the forge's figures were set for the opening, and every seed deals another settlement): soak1k-1940 -> 6, the lowest of 1,000 whose food record holds fish and whose scene prints the basket (6 162 288; every one a thorp)
 
 const sense = (key) => ARRIVAL_SENSES.find((s) => s.key === key);
 const needsOf = (line) => (typeof line === 'function' ? [] : declarationOf(line).needs ?? []);
@@ -49,8 +50,8 @@ describe('the fish beat on the soak (R-AP)', () => {
     expect(FISH_LINES.test(s.arrivalScene || ''), s.arrivalScene).toBe(false);
   }, 30_000);
 
-  it('soak1k-1940 (a river village whose food record holds fish) keeps its beat, and A-11\'s own water gate is open', () => {
-    const b = birth(1940); const s = b.settlement;
+  it('soak1k-6 (a riverside thorp whose food record holds fish) keeps its beat, and A-11\'s own water gate is open', () => {
+    const b = birth(6); const s = b.settlement;
     expect(factsOf(s).foodSources).toContain('fish');
     // TAIL-HISTORY-5 (2026-11-15, the chair's Y17 (2)): the catch lines' twins sit beside them; re-keyed BY IDENTITY over the originals
     const originals = sense('fish').lines.filter((l) => !(l && typeof l === 'object' && typeof l.twinOf === 'string'));

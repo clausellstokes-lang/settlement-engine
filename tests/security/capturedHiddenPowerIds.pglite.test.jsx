@@ -142,14 +142,18 @@ describe('(a) a captured hidden power on every road, by the real writers', () =>
         for (const form of minted) expectAbsentWithAnchor(text, form, road === 'link' || road === 'gallery' ? openCard : UNSEEN, `${h} on ${road}: ${form}`);
       }
       // ADDED (the same re-aim): the closed capture card's own news line is not served on the Gallery
-      expectAbsentWithAnchor(roads.gallery.chronicle.map((e) => e.id), `wizard_news.3.faction_capture.${saveId}:${UNSEEN}`, 'wizard_news.2.quay_dredged', `${h}: the closed capture card's news line`);
+      // RE-AIMED (CHRONICLE 1, D (the owner's word of 2026-12-23): no shared page serves a chronicle): the Gallery serves no line; the closed card's own
+      // line is read for on the shared map's member, which serves the log
+      expect(roads.gallery.chronicle).toEqual([]);
+      expectAbsentWithAnchor(roads.member.chronicle.map((e) => e.id), `wizard_news.3.faction_capture.${saveId}:${UNSEEN}`, 'wizard_news.2.quay_dredged', `${h}: the closed capture card's news line`);
       // every reference still joins: the history line's id and the news line's id name the same new faction id
       // RE-AIMED (the chair's named change (3)(a) of 2026-12-21): read on the same captured town served with its capture card left
       // open (227 sends no card the maker closes); the check itself unchanged
       const open = (await serve(rec, { eventLog: news })).roads;
       const hist = open.gallery.data.history.historicalEvents.find((e) => e.campaignEventId);
       expect(hist.campaignEventId).toBe(`campaign.faction_capture.${saveId}:${UNSEEN}.3`);
-      expect(open.gallery.chronicle.map((e) => e.id)).toContain(`wizard_news.3.faction_capture.${saveId}:${UNSEEN}`);
+      expect(open.gallery.chronicle).toEqual([]);
+      expect(open.member.chronicle.map((e) => e.id)).toContain(`wizard_news.3.faction_capture.${saveId}:${UNSEEN}`);
     }
   }, 600_000);
 });
@@ -195,23 +199,27 @@ describe('(c) as the maker', () => {
 });
 
 describe('(d) two hidden powers captured in one tick', () => {
-  it('the served chronicle feeds and the public dossier\'s Chronicle and History tabs render with no error', async () => {
+  // RE-AIMED (CHRONICLE 1, D; the owner's word of 2026-12-23): no shared page serves a chronicle; the feed is made of the lines the shared map serves, and the page
+  // has its History and no "Chronicle"
+  it('the served chronicle feeds, and the public dossier\'s History tab renders with no error and with no "Chronicle" beside it', async () => {
     const hidden = NAMED;
     const { rec, news, saveId } = captured(TOWN('Saltford', hidden), hidden);
-    const { slug } = await serve(rec, { eventLog: news });
+    const { slug, roads } = await serve(rec, { eventLog: news });
     const errors = [];
     const spies = ['error', 'warn'].map((k) => vi.spyOn(console, k).mockImplementation((...a) => { errors.push(a.map(String).join(' ')); }));
     try {
       const dossier = await fetchPublicDossier(slug);
       const ids = dossier.settlement.history.historicalEvents.map((e) => e.campaignEventId).filter(Boolean);
       expect(ids).toEqual([`campaign.faction_capture.${saveId}:${UNSEEN}.3`, `campaign.faction_capture.${saveId}:${UNSEEN}.3`]);
-      expect(buildChronicleFeed({ worldLog: dossier.chronicle })).toBeTruthy();
-      expect(collectChronicle(null, dossier.settlement, dossier.chronicle)).toBeTruthy();
+      expect(dossier.chronicle).toEqual([]);
+      expect(roads.member.chronicle.length, 'the lines stand on the one read that serves them').toBeGreaterThan(0);
+      expect(buildChronicleFeed({ worldLog: roads.member.chronicle })).toBeTruthy();
+      expect(collectChronicle({ campaignState: { eventLog: roads.member.chronicle } }, dossier.settlement)).toBeTruthy();
       render(<PublicDossierView dossier={dossier} showHeader={false} />);
-      fireEvent.click(await screen.findByText('Chronicle'));
       fireEvent.click(await screen.findByText('World'));
       fireEvent.click((await screen.findAllByText('History'))[0]);
       expect((await screen.findAllByText(/The Capture of an unseen interest/, {}, { timeout: 20_000 })).length, 'the History tab prints both captures').toBeGreaterThan(0);
+      expect(screen.queryByText('Chronicle')).toBeNull(); // anchored: the page and its World are read above
     } finally { for (const s of spies) s.mockRestore(); }
     expect(errors).toEqual([]);
   }, 600_000);

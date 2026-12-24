@@ -857,6 +857,9 @@ export const INSTITUTION_SERVICES = {
     "Charcoal supply": { on: true,  p: 1.0, desc: "Produce and sell charcoal for smithing, heating, and industrial use." },
     "Wood management": { on: false, p: 0.5, desc: "Coppice and manage woodland for sustainable charcoal production.", needs: ["terrain: forest"] }
   },
+  "Household levy": {
+    "Emergency defense": { on: true,  p: 1.0, desc: "One able-bodied adult from each household answers the alarm with whatever is at hand." }
+  },
   "Citizen militia": {
     "Emergency defense": { on: true,  p: 1.0, desc: "Armed citizen response to external threats and raids." },
     "Muster training": { on: false, p: 0.5, desc: "Regular training days to maintain readiness without full-time soldiery." }

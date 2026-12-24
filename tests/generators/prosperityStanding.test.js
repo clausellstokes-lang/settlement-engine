@@ -32,20 +32,22 @@ const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', mon
 // MEASURED AGAIN 2026-12-22 on the merged copy (the names, the goods and the grid deal these births anew): village-0 was Moderate and 1.9,
 // famine-town-0 1.4
 // MEASURED AGAIN 2026-12-23 (a crisis raises a power of its own, 59e25f41d9): famine-town-0 was 1.6
+// MEASURED AGAIN 2026-12-23 (RUN 16; the forge's figures set for the opening): village-0 was Comfortable/Prosperous/2.1, town-1
+// Comfortable/Prosperous/6.3, city-0 Struggling/Comfortable/8.7, wartime-town-0 Moderate/Prosperous/6.3, occupied-city-0 Poor/Comfortable/8.7
 const PINS = Object.freeze({
   'v3build-thorp-0': ['thorp', null, 'Struggling', 'Struggling', 1.4],
   'v3build-hamlet-1': ['hamlet', null, 'Struggling', 'Poor', 1.5],
   'v3build-hamlet-2': ['hamlet', null, 'Poor', 'Comfortable', 1.7],
-  'v3build-village-0': ['village', null, 'Comfortable', 'Prosperous', 2.1],
-  'v3build-town-1': ['town', null, 'Comfortable', 'Prosperous', 6.3],
-  'v3build-city-0': ['city', null, 'Struggling', 'Comfortable', 8.7],
+  'v3build-village-0': ['village', null, 'Moderate', 'Comfortable', 2.1],
+  'v3build-town-1': ['town', null, 'Moderate', 'Comfortable', 6.1],
+  'v3build-city-0': ['city', null, 'Struggling', 'Moderate', 8.3],
   'v3build-city-2': ['city', null, 'Wealthy', 'Wealthy', 9],
   'v3build-metropolis-1': ['metropolis', null, 'Poor', 'Poor', 13.2],
   'v3build-famine-town-0': ['town', 'famine', 'Struggling', 'Moderate', 1.4],
   'v3build-famine-city-0': ['city', 'famine', 'Struggling', 'Comfortable', 7],
   'v3build-under_siege-city-0': ['city', 'under_siege', 'Struggling', 'Comfortable', 8.5],
-  'v3build-wartime-town-0': ['town', 'wartime', 'Moderate', 'Prosperous', 6.3],
-  'v3build-occupied-city-0': ['city', 'occupied', 'Poor', 'Comfortable', 8.7],
+  'v3build-wartime-town-0': ['town', 'wartime', 'Poor', 'Moderate', 5.8],
+  'v3build-occupied-city-0': ['city', 'occupied', 'Poor', 'Moderate', 8.3],
 });
 
 /** @param {string} seed */

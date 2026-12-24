@@ -18,6 +18,7 @@ import { deriveCausalState } from '../../src/domain/causalState.js';
 import { defenseWallOf, defenceHeldOf } from '../../src/domain/institutions/defenseInstitutionBuckets.js';
 import { DEFENCE_TUNING, DEFENCE_WEIGHT_REASONS, DEFENCE_WORDS } from '../../src/data/defenceWeights.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
+// RE-KEYED 2026-12-23 (RUN 14; the forge's figures were set for the opening, and every seed deals another settlement): by the branch's own anchors, never by the equality asked, the lowest unlisted seed of the same family: rv2-calm-hamlet-33, -56 -> 44, 52 (14 44 52 188 260 of 400), rv2-calm-village-132, -176 -> 1, 120 (1 5 120 213 of 300), rv2-wartime-village-62 -> 100 (4 100 of 200)
 
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 const TIERS = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
@@ -28,11 +29,13 @@ const GROUPS = new Set(['BUILT', 'STANDS', 'SUSTAINS', 'GROUND', 'AGAINST', 'LIM
 // the lit birth's values (THE FLIP, CLOSE-6 F-FORTUNE, 2026-11-23): the fortune law moves the label by design; eight of the
 // sixteen moved (was hamlet-0 Poor, village-0 Struggling, town-0 Moderate, town-2 Moderate, city-1 Prosperous,
 // metropolis-0 Wealthy, metropolis-2 Comfortable, wartime-town-0 Comfortable)
+// RECORDED AGAIN 2026-12-23 (RUN 14; the forge's figures were set for the opening, and every seed deals another settlement):
+// five of the sixteen moved (was hamlet-0 Comfortable, village-0 Comfortable, town-0 Poor, metropolis-0 Prosperous, wartime-town-0 Moderate)
 const PRINTED_AT_BASE = Object.freeze({
-  'v3build-thorp-0': 'Struggling', 'v3build-thorp-1': 'Poor', 'v3build-hamlet-0': 'Comfortable', 'v3build-hamlet-1': 'Struggling',
-  'v3build-village-0': 'Comfortable', 'v3build-town-0': 'Poor', 'v3build-town-2': 'Poor', 'v3build-city-0': 'Struggling',
-  'v3build-city-1': 'Moderate', 'v3build-metropolis-0': 'Prosperous', 'v3build-metropolis-2': 'Moderate',
-  'v3build-famine-town-0': 'Struggling', 'v3build-under_siege-city-0': 'Struggling', 'v3build-wartime-town-0': 'Moderate',
+  'v3build-thorp-0': 'Struggling', 'v3build-thorp-1': 'Poor', 'v3build-hamlet-0': 'Prosperous', 'v3build-hamlet-1': 'Struggling',
+  'v3build-village-0': 'Moderate', 'v3build-town-0': 'Moderate', 'v3build-town-2': 'Poor', 'v3build-city-0': 'Struggling',
+  'v3build-city-1': 'Moderate', 'v3build-metropolis-0': 'Wealthy', 'v3build-metropolis-2': 'Moderate',
+  'v3build-famine-town-0': 'Struggling', 'v3build-under_siege-city-0': 'Struggling', 'v3build-wartime-town-0': 'Poor',
   'v3build-occupied-village-0': 'Poor', 'v3build-occupied-city-0': 'Poor',
 });
 
@@ -336,8 +339,8 @@ describe('the martial will is not paid on the hired branch either (W3)', () => {
   // hold, no crisis on the will), never by the equality asserted: the lowest unlisted seed of its own rv2- family (scanned
   // 0..199, calm-hamlet to 799): calm-hamlet 14 33 56 260; calm-village 5 132 176; wartime-village 4 62
   // (was calm-hamlet-9, calm-hamlet-28, calm-village-1, calm-village-38, wartime-village-30)
-  const READER = ['calm-hamlet-14', 'calm-hamlet-33', 'calm-hamlet-56', 'calm-hamlet-260', 'calm-village-5', 'calm-village-132',
-    'calm-village-176', 'wartime-hamlet-33', 'wartime-village-4', 'wartime-village-62'];
+  const READER = ['calm-hamlet-14', 'calm-hamlet-44', 'calm-hamlet-52', 'calm-hamlet-260', 'calm-village-5', 'calm-village-1',
+    'calm-village-120', 'wartime-hamlet-33', 'wartime-village-4', 'wartime-village-100'];
   /** @type {Array<[string, any]>} */
   const hiredOnly = [];
   beforeAll(async () => {

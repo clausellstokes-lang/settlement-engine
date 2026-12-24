@@ -63,7 +63,9 @@ describe('powerSentenceName / powerPossessive', () => {
 describe('on a real run, no power-move line prints a slashed label or a plural "\'s"', () => {
   // lf-001/-009/-010 carried a plural "'s" at the base, lf-004/-006 a slashed label; lf-003/-007/-014 carry a
   // plural-named SUPPRESSED INSTITUTION in a body ("market squares", "merchant guilds", "mills") — the item-8 target.
-  const SEEDS = ['lf-001', 'lf-003', 'lf-004', 'lf-006', 'lf-007', 'lf-009', 'lf-010', 'lf-014'];
+  // RE-KEYED 2026-12-23 (RUN 20; the forge's figures set for the opening): was lf-001, whose campaign makes no applied move now; lf-002 is the
+  // lowest not yet read that makes one, by a power of a plural name (the Officials)
+  const SEEDS = ['lf-002', 'lf-003', 'lf-004', 'lf-006', 'lf-007', 'lf-009', 'lf-010', 'lf-014'];
   it('every power-move headline and body, on every seed', async () => {
     const { analyze } = await import('../../scripts/generate-landing-fixture.mjs');
     const failures = collectSeedFailures(SEEDS, (seed) => {

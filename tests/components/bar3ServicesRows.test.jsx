@@ -75,11 +75,15 @@ const CATCH = 'Fish sold daily from the morning catch. Selection varies by seaso
 
 /** (seed, the row's description of ordinary times, the mark that must lead it). The worklist row named. */
 const MARKED = [
-  ['r2s-recently_betrayed-metropolis-0', CATCH, 'Short of fish.'], // C22221: the fish market no chain names, its one fishery depleted // RE-KEYED 2026-11-17 (BAR8-FISH-ROWS, ruling BR24, R8): r2r-town-29 buys its fish in ("Salted fish (local river fishery exhausted)"), so its market sells "Preserved fish"; the same claim on a town whose one river fishery is spent and which brings in no fish (IDLE: the row and its mark kept)
-  ['r2r-metropolis-45', CATCH, 'Short of fish.'], // C22221 in the town it was read in (River Fisheries depleted) // RE-KEYED 2026-11-17 (BAR8-FISH-ROWS, ruling BR24, R8): bar0-metropolis-calm-rand-8 buys its fish in ("Salted fish (local river fishery exhausted)"), so its market sells "Preserved fish"; the same claim on a metropolis whose fishing grounds are spent and which brings in no fish (IDLE: the row and its mark kept)
+  // RE-KEYED 2026-12-23 (RUN 22): was r2s-recently_betrayed-metropolis-0; its fish market is not short now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
+  ['r2s-recently_betrayed-metropolis-46', CATCH, 'Short of fish.'], // C22221: the fish market no chain names, its one fishery depleted // RE-KEYED 2026-11-17 (BAR8-FISH-ROWS, ruling BR24, R8): r2r-town-29 buys its fish in ("Salted fish (local river fishery exhausted)"), so its market sells "Preserved fish"; the same claim on a town whose one river fishery is spent and which brings in no fish (IDLE: the row and its mark kept)
+  // RE-KEYED 2026-12-23 (RUN 22): was r2r-metropolis-45; its fish market is not short now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
+  ['r2r-metropolis-11', CATCH, 'Short of fish.'], // C22221 in the town it was read in (River Fisheries depleted) // RE-KEYED 2026-11-17 (BAR8-FISH-ROWS, ruling BR24, R8): bar0-metropolis-calm-rand-8 buys its fish in ("Salted fish (local river fishery exhausted)"), so its market sells "Preserved fish"; the same claim on a metropolis whose fishing grounds are spent and which brings in no fish (IDLE: the row and its mark kept)
   ['r2s-under_siege-thorp-0', CATCH, SIEGE], // the fishing community's boats under a siege
-  ['r2r-metropolis-14', "Search the archive that cross-checks one road's report against another's.", SIEGE], // C5102
-  ['r2r-metropolis-14', 'Have a claim graded against every road the exchange keeps.', SIEGE], // C5102's sibling
+  // RE-KEYED 2026-12-23 (RUN 22): was r2r-metropolis-14; no siege stands about it now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
+  ['r2r-metropolis-69', "Search the archive that cross-checks one road's report against another's.", SIEGE], // C5102
+  // RE-KEYED 2026-12-23 (RUN 22): was r2r-metropolis-14; no siege stands about it now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
+  ['r2r-metropolis-69', 'Have a claim graded against every road the exchange keeps.', SIEGE], // C5102's sibling
   ['r2r-city-48', 'House wine by the jug or bottle.', 'Short of grapes.'], // C25841's class, a calm town ("No grapes reach the vintner.")
   // RE-KEYED BY IDENTITY 2026-11-18 (LEFT-KEYS K5, R8): the supply rule (BIRTH-3, BR4/BR5) has this town buy its grapes in, and
   // under the siege a house on a bought input is curtailed (crisisStoppedRow.js :: houseDependenceIn, S1 (i)): the row is not bare
@@ -90,8 +94,10 @@ const MARKED = [
 /** (seed, a true sibling that must print unmarked). */
 const KEEP = [
   ['r2r-town-15', CATCH], // a fish market on a live river fishery
-  ['r2r-town-29', 'Bulk purchase by taverns, institutions, and inland traders.'], // its buyers are fed by the salted import (declared free)
-  ['r2r-town-16', 'House wine by the jug or bottle.'], // a vintner the grapes reach
+  // RE-KEYED 2026-12-23 (RUN 22): was r2r-town-29; it brings in no salted fish now; the lowest of the family whose ground is spent and whose salted fish comes in: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
+  ['r2r-town-3', 'Bulk purchase by taverns, institutions, and inland traders.'], // its buyers are fed by the salted import (declared free)
+  // RE-KEYED 2026-12-23 (RUN 22): was r2r-town-16; no vintner sells there now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
+  ['r2r-town-22', 'House wine by the jug or bottle.'], // a vintner the grapes reach
 ];
 /** (seed, old words that must not print, the words that print instead). */
 const REWORDED = [
@@ -174,15 +180,19 @@ const CURTAILED = 'Curtailed by the siege.';
 const CURTAILED_HOUSES = [
   ['r2s-under_siege-village-0', "Travelers' inn", 'Meals'],
   ['r2s-under_siege-village-0', "Cartographer's workshop", 'Map making'],
-  ['r2s-under_siege-town-2', 'Inn (multiple)', 'Meals and drink'], // B1(i) (CLOSE-7 BATCH; R24e (2)): re-anchored by the census family's own order: r2s-under_siege-town-1 is a desert town whose lost food houses (Fish market, Hunter's lodge) leave its inn stopped, not curtailed; town-2 (mountain) is the family's first non-desert birth with an Inn (multiple) offering 'Meals and drink'
-  ['r2s-under_siege-city-0', 'Luxury goods quarter', 'Custom commissions'],
+  // RE-KEYED 2026-12-23 (RUN 22): was r2s-under_siege-town-2; its inns read otherwise now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
+  ['r2s-under_siege-town-0', 'Inn (multiple)', 'Meals and drink'], // B1(i) (CLOSE-7 BATCH; R24e (2)): re-anchored by the census family's own order: r2s-under_siege-town-1 is a desert town whose lost food houses (Fish market, Hunter's lodge) leave its inn stopped, not curtailed; town-2 (mountain) is the family's first non-desert birth with an Inn (multiple) offering 'Meals and drink'
+  // RE-KEYED 2026-12-23 (RUN 22): was r2s-under_siege-city-0; it has no such quarter now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
+  ['r2s-under_siege-city-2', 'Luxury goods quarter', 'Custom commissions'],
   ['r2r-metropolis-14', 'Inns and taverns (district)', 'Entertainment'],
   ['r2r-metropolis-14', 'Cemetery network', 'Central register'],
 ];
 /** (seed, a house every row of which the siege stops: its rows say so in the siege's own words). */
 const KEEP_STOPPED = [
-  ['r2s-under_siege-town-0', 'Annual fair'],
-  ['r2s-under_siege-town-0', "Carriers' guild"],
+  // RE-KEYED 2026-12-23 (RUN 22): was r2s-under_siege-town-0; it holds no annual fair now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
+  ['r2s-under_siege-town-1', 'Annual fair'],
+  // RE-KEYED 2026-12-23 (RUN 22): was r2s-under_siege-town-0; it has no carriers' guild now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
+  ['r2s-under_siege-town-1', "Carriers' guild"],
 ];
 
 /** @param {string} seed @param {string} name */
@@ -248,7 +258,8 @@ const FIELD = [
   ['r2s-under_siege-village-2', 'beekeeper', 'Honey'],
   ['r2s-under_siege-village-0', 'farmland', 'Grain at harvest'],
   ['r2s-under_siege-city-0', 'salt_works', 'Salt production'],
-  ['r2s-under_siege-city-3', 'mine', 'Raw extraction'],
+  // RE-KEYED 2026-12-23 (RUN 22): was r2s-under_siege-city-3; it works no mine now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
+  ['r2s-under_siege-city-4', 'mine', 'Raw extraction'],
   ['r2s-under_siege-metropolis-0', 'charcoal_burner', 'Charcoal supply'],
   // SV8b: the work beyond the gates the record holds going on (a fishing chain the landing works; game on the food record)
   ['r2s-under_siege-hamlet-0', 'fisher_s_landing', 'Fresh fish'],

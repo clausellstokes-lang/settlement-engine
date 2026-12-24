@@ -83,16 +83,17 @@ export const generatePowerStructure = (
     stressFlags = getStressFlags(config, institutions),
     factions = /** @type {Array<any>} */ ([]),
     baseGovPower = tier === 'metropolis' ? 35 : tier === 'city' ? 33 : tier === 'town' ? 31 : 30,
-    merchantPower = Math.round(25 * priorityToMultiplier(ownFlags.economyOutput)),
-    militaryPower = Math.round(23 * priorityToMultiplier(ownFlags.militaryEffective)),
-    religiousPower = Math.round(22 * priorityToMultiplier(ownFlags.religionInfluence)),
+    ecoOwn = ownFlags.economyOutput / (grid && !ownFlags.inst.hasMarket ? 0.75 : 1), milOwn = ownFlags.militaryEffective / (grid && !ownFlags.inst.hasMilitaryInst ? 0.4 : 1), // seatedRoster.js :: weighByHouses counts the institutions, once
+    merchantPower = Math.round(25 * priorityToMultiplier(ecoOwn)),
+    militaryPower = Math.round(23 * priorityToMultiplier(milOwn)),
+    religiousPower = Math.round(22 * priorityToMultiplier(ownFlags.religionInfluence / (grid && !ownFlags.inst.hasChurch ? 0.5 : 1))),
     criminalPower =
       instFlags.criminalEffective > 42 && (tier === 'city' || tier === 'metropolis' || instFlags.criminalEffective > 58) && (!['thorp', 'hamlet', 'village'].includes(tier) || hasMarketInstitution(nativeInstitutions)) // R6: a small place's guild power needs a market
         ? Math.round(12 * priorityToMultiplier(instFlags.criminalEffective))
         : 0,
     craftPower =
       tier !== 'thorp' && tier !== 'hamlet' && (tier !== 'village' || hasMarketInstitution(nativeInstitutions)) // R6: as the Thieves' Guild above
-        ? Math.round(17 * priorityToMultiplier(ownFlags.economyOutput * 0.75 + 10))
+        ? Math.round(17 * priorityToMultiplier(ecoOwn * 0.75 + 10))
         : 0,
     arcanePower =
       ownFlags.magicInfluence > 28 && (tier === 'city' || tier === 'metropolis')
@@ -110,7 +111,7 @@ export const generatePowerStructure = (
     hasRoyalSeat = nativeInstitutions.some(function (inst) {
       return nativeSemanticName(inst).toLowerCase().includes('royal seat');
     }),
-    nobleBasePower = Math.round(22 * priorityToMultiplier(ownFlags.militaryEffective * 0.65 + ownFlags.economyOutput * 0.1)),
+    nobleBasePower = Math.round(22 * priorityToMultiplier(milOwn * 0.65 + ecoOwn * 0.1)),
     nobleInstMultiplier = hasNobleInst ? (hasRoyalSeat ? 1.9 : 1.7) : 1,
     nobleEconomyPenalty = economyDisplacesNobles ? 0.55 : 1,
     nobleTownAdjust = tier === 'town' ? (hasNobleInst ? 1.15 : 0.85) : 1,
@@ -708,7 +709,7 @@ export const generatePowerStructure = (
     priorities,
     tier,
     governingFaction,
-    seat: grid ? { name: seat?.name ?? null, way: seat?.way ?? null, schism: stressEntries?.find((e) => e.type === 'religious_conversion')?.schism } : null,
+    seat: grid ? { name: seat?.name ?? null, way: seat?.way ?? null, schism: stressEntries?.find((e) => e.type === 'religious_conversion')?.schism, warPays: stressEntries?.find((e) => e.type === 'wartime')?.pays } : null,
     hasNobleInstitution: hasNobleInst,
     stressTypes,
     stressEntries: stressEntries || [],

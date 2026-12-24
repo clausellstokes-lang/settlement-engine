@@ -129,7 +129,8 @@ export const GOAL_INTENT_KEYS = Object.freeze({
   TIES: Object.freeze({ rival_enemy: 'settle_rivalry', debtor: 'repay_debt', creditor: 'collect_debt', '*': 'protect_ally' }),
   PERSONALITY: Object.freeze({ '*': 'indulge_trait' }),
   ALLEGIANCE: Object.freeze({ warrant: 'pursue_warrant', suspicion: 'prove_allegiance', front_out: 'escape_patron', front_keep: 'serve_patron', '*': 'serve_patron' }),
-  CRISIS: Object.freeze({ mil: 'mobilize_defenses', gov: 'restore_order', '*': 'survive_crisis' }),
+  // by the person's kind of office where the deal gives the want, by their part in the crisis where crisisWants.js does (`<crisis>:<part>`)
+  CRISIS: Object.freeze({ mil: 'mobilize_defenses', gov: 'restore_order', defender: 'mobilize_defenses', exploiter: 'exploit_desperation', profiteer: 'exploit_desperation', instigator: 'expand_influence', leader: 'organize_autonomy', target: 'consolidate_power', agent: 'serve_patron', '*': 'survive_crisis' }),
   UNCANNY: Object.freeze({ '*': 'answer_the_uncanny' }),
 });
 // the ALLEGIANCE sub-kinds by prefix (escape_* → escape_patron, keep_* → keep_agent; the agent's serve_* → serve_patron)
@@ -141,6 +142,7 @@ export function intentKeyOf(family, kind) {
   if (table[kind]) return table[kind];
   if (family === 'ALLEGIANCE') { const p = ALLEGIANCE_PREFIX_KEYS[/** @type {keyof typeof ALLEGIANCE_PREFIX_KEYS} */ (kind.split('_')[0])]; if (p) return p; }
   if (family === 'CRISIS' && kind.startsWith('siege')) return 'survive_crisis';
+  if (family === 'CRISIS' && kind.includes(':')) return table[kind.split(':')[1]] || table['*'];
   return table['*'];
 }
 
@@ -288,6 +290,17 @@ function refusalRowsOf(settlement) {
 
 /** Whether a card's own secret is a row of the closed list. @param {Rec} card @param {() => RegExp[]} rows the town's rows (`refusalRowsOf`) */
 const secretRefuses = (card, rows) => { const what = heldCardLine(typeof card.secret === 'string' ? card.secret : str(rec(card.secret).what)); /* E8b: held form */ return !!what && rows().some((re) => re.test(what.trim())); };
+
+/**
+ * Whether a person's secret betrays what they are trusted with, or is one a crisis of this place deals: such a person does not want what
+ * an upright part in the crisis would (crisisWants.js). @param {Rec} settlement @returns {(card: Rec) => boolean}
+ */
+export function crisisSecretTestOf(settlement) {
+  const dealt = [settlement.stress].flat().flatMap((e) => /** @type {Rec} */ (STRESS_INSTITUTION_EFFECTS)[str(rec(e).type)] || [])
+    .map(({ secret }) => new RegExp(`^${str(secret).split(/\{[^}]*\}/).map((part) => part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('.*')}$`, 'u'));
+  const rows = [...refusalRowsOf(settlement), ...dealt];
+  return (card) => secretRefuses(card, () => rows);
+}
 
 /**
  * THE SETTLEMENT'S READS for the draw, computed once (draw-free): the houses, chains, dependencies,
@@ -1199,5 +1212,6 @@ function personalityFloor(card, vantage, refuse = false, printed = null) {
   const text = free ?? lines[0];
   return { family: 'PERSONALITY', kind: floorClusterOf(card, refuse), text, target: null, slots: {}, refs: [], wording: text, floor: true, ...(free == null ? { exhausted: true } : {}) };
 }
+import { STRESS_INSTITUTION_EFFECTS } from '../../data/stressInstitutionEffects.js';
 import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-35 (6)): the one print door at the composer; at the end of the file, so no cited line moves
 import { personShownOf } from '../../domain/seat/rulerTitleShown.js'; // R90: the ruler by the official title

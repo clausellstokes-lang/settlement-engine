@@ -17,7 +17,9 @@ const birth = (seed) => {
   const m = seed.match(/^rr3-(thorp|hamlet|village|town|city|metropolis)-([a-z_+]+)-rand-(\d+)$/);
   return generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: m[1], selectedStressesRandom: false, selectedStresses: m[2] === 'calm' ? [] : m[2].split('+'), _randomizePriorities: true }), null, { seed, customContent: {} });
 };
-const SEEDS = ['rr3-thorp-calm-rand-1', 'rr3-thorp-politically_fractured-rand-2', 'rr3-thorp-calm-rand-4', 'rr3-thorp-under_siege-rand-1'];
+// RE-KEYED 2026-12-23 (RUN 20; the forge's figures set for the opening): were calm-rand-4 and under_siege-rand-1, whose past holds no
+// such event now; each is the lowest of its family whose past holds the same kind (an infiltration), with hooks
+const SEEDS = ['rr3-thorp-calm-rand-1', 'rr3-thorp-politically_fractured-rand-2', 'rr3-thorp-calm-rand-36', 'rr3-thorp-under_siege-rand-15'];
 const HISTORY_NAME = { exile_return: 'Occupation', occupation_infiltration: 'Infiltration' };
 const TOWNS = {};
 beforeAll(async () => {

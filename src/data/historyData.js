@@ -1143,8 +1143,8 @@ export const HISTORICAL_EVENTS_DATA = [
     ],
     plotHooks: [
       "A would-be heir approaches outsiders to investigate a rival's past",
-      { text: 'The ailing ruler wants a final errand completed before naming a successor', excludes: ['ruler: council', 'ruler: elder', 'crisis: succession_void'] }, // CENSUS-3d unit 6; W2-FIX-DATA-5 (ww-544): no living ruler while the seat stands empty; W2-FIX-DATA-HISTORY item G (pf-160): an elders' council has no one ruler to name a successor
-      { text: 'Someone is poisoning the ruler slowly, and someone in the household knows', excludes: ['ruler: council', 'ruler: elder', 'crisis: succession_void'] }, // CENSUS-3d unit 6; W2-FIX-DATA-5 (ww-545's sibling): the same; W2-FIX-DATA-HISTORY item G: the twin carries its sibling's conditions
+      { text: 'The ailing ruler wants a final errand completed before naming a successor', excludes: ['ruler: council', 'ruler: elder', 'ruler: occupier', 'crisis: succession_void'] }, // CENSUS-3d unit 6; W2-FIX-DATA-5 (ww-544): no living ruler while the seat stands empty; W2-FIX-DATA-HISTORY item G (pf-160): an elders' council has no one ruler to name a successor
+      { text: 'Someone is poisoning the ruler slowly, and someone in the household knows', excludes: ['ruler: council', 'ruler: elder', 'ruler: occupier', 'crisis: succession_void'] }, // CENSUS-3d unit 6; W2-FIX-DATA-5 (ww-545's sibling): the same; W2-FIX-DATA-HISTORY item G: the twin carries its sibling's conditions
     ],
     // TAIL-HISTORY Y13 (the chair's ruling, 2026-11-15: Y5 widened to every type; READ-ALL's aftermath shape): the words where the timeline holds no event of this type (generators/history/tensionByMemory.js :: tensionByMemory): a live quarrel, present tense, no past event (VETOABLE wording, the owner's)
     byMemory: { unanchored: { description: 'Who will lead next is the quarrel of the day, and the would-be successors are each gathering support' } },
@@ -2001,6 +2001,10 @@ export const HISTORY_DESC_SIBLINGS = Object.freeze({
   "Wage disputes are settled by a standing council of arbitration, founded that year": Object.freeze([
     Object.freeze({ text: "Wage disputes are settled by a standing council of arbitration, founded that year", needs: Object.freeze(['tier: ≥ town']) }),
     Object.freeze({ text: "Wage disputes are still settled by the heads of the families, as they have been since the founding", twinOf: "Wage disputes are settled by a standing council of arbitration, founded that year", needs: Object.freeze(['tier: ≤ village']) }),
+  ]),
+  "Tribute payments to the external creditor continue on a schedule": Object.freeze([
+    Object.freeze({ text: "Tribute payments to the external creditor continue on a schedule", needs: Object.freeze(['crisis: indebted']) }),
+    Object.freeze({ text: "Tribute was paid to the creditor for many years before the debt was cleared", twinOf: "Tribute payments to the external creditor continue on a schedule", excludes: Object.freeze(['crisis: indebted']) }),
   ]),
   "Municipal borrowing now capped by a charter clause": Object.freeze([
     Object.freeze({ text: "Municipal borrowing now capped by a charter clause", needs: Object.freeze(['tier: ≥ town']) }),

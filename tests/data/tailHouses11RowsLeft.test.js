@@ -38,14 +38,16 @@ const denied = (/** @type {any} */ t, /** @type {string} */ house) => (house ===
   ? !(t.config?.nearbyResources || []).some((/** @type {string} */ r) => HUNTING.test(r))
   : t.config?.tradeRouteAccess === 'isolated');
 
+// RE-KEYED 2026-12-23 (RUN 24; the forge's figures set for the opening, SAMPLE CURES S1 to S18 and the six commits of the tuning):
+// each seed is the lowest of its family that holds the row's premise and prints its words. Moved: r2r-village-2 -> r2r-village-124; r2r-town-12 -> r2r-town-849; r2r-city-20 -> r2r-city-48; r2r-metropolis-9 -> r2r-metropolis-54.
 /** [seed, house, the old words (must not print), the cure's words (print instead)] */
 const RED = [
-  ['r2r-village-2', HL, 'Sends out hunting parties', 'Whenever game can be had, it sends out hunting parties'],
+  ['r2r-village-124', HL, 'Sends out hunting parties', 'Whenever game can be had, it sends out hunting parties'],
   ['r2r-town-34', HL, 'Sends out hunting parties', 'Whenever game can be had, it sends out hunting parties'],
   ['r2s-famine-town-1', HL, 'Sends out hunting parties', 'Whenever game can be had, it sends out hunting parties'],
-  ['r2r-town-12', CH, 'by the main roads', 'entering and leaving by road.'],
-  ['r2r-city-20', CH, 'by the main roads', 'entering and leaving by road.'],
-  ['r2r-metropolis-9', CH, 'by the main roads', 'entering and leaving by road.'],
+  ['r2r-town-849', CH, 'by the main roads', 'entering and leaving by road.'],
+  ['r2r-city-48', CH, 'by the main roads', 'entering and leaving by road.'],
+  ['r2r-metropolis-54', CH, 'by the main roads', 'entering and leaving by road.'],
   ['r2r-metropolis-44', CH, 'along the main roads', 'passing along the road.'],
 ];
 

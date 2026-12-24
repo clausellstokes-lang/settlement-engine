@@ -29,23 +29,25 @@ const bornCensus = (/** @type {string} */ seed, /** @type {boolean} */ older = f
 const town = (/** @type {string} */ seed, /** @type {boolean} */ older = false) => { const k = `${seed}${older}`; if (!born.has(k)) born.set(k, bornCensus(seed, older)); return born.get(k); };
 /** @param {any} t @param {string} name */
 const instOf = (t, name) => (t.institutions || []).find((/** @type {any} */ i) => i.name === name);
+// RE-KEYED 2026-12-23 (RUN 24; the forge's figures set for the opening, SAMPLE CURES S1 to S18 and the six commits of the tuning):
+// each seed is the lowest of its family that holds the row's premise and prints its words. Moved: r2r-hamlet-19 -> r2r-hamlet-62; r2r-village-24 -> r2r-village-35; r2r-town-3 -> r2r-town-107.
 /** [seed, house, the old text's words (must not print), the rewording's words (print instead), the older seat law where the house stands no more under today's] */
 const RED = [
   ['r2r-thorp-4', "Lord's reeve", 'His writ is legitimate', 'The writ is legitimate; the welcome is not.', 'law 2'],
   ['r2r-thorp-16', "Lord's reeve", 'The paperwork backs him.', 'The paperwork backs the office.', 'law 2'],
-  ['r2r-hamlet-19', "Lord's steward", "A lord's man runs", "A lord's agent runs"],
+  ['r2r-hamlet-62', "Lord's steward", "A lord's man runs", "A lord's agent runs"],
   ['r2r-hamlet-27', 'Shepherd', 'The textile trade leans on him.', 'Wool is the first of what the flocks yield.'],
   ['r2r-hamlet-39', 'Peat cutter', 'what he sells is winter warmth', 'what it sells is winter warmth'],
   ['r2r-village-4', "Cartographer's workshop", 'draws and sells his work', "A mapmaker's workshop, drawing and selling"],
   ['r2r-village-6', 'Mill', 'the richest man in the village', 'Whoever keeps them tends to be the richest in the village'],
   ['r2r-village-8', 'Ale house', "is women's work", 'Ale is brewed and sold under the same roof.'],
-  ['r2r-village-24', 'Ale house', 'Women brew and sell ale.', 'Ale brewed in the house and sold from it.'],
+  ['r2r-village-35', 'Ale house', 'Women brew and sell ale.', 'Ale brewed in the house and sold from it.'],
   ['r2r-village-51', 'Ale house', 'Women brew the ale and sell it.', 'The ale is brewed at home and sold there.'],
   ['r2r-village-8', 'Carpenter', 'all his work', 'all of it made here'],
   ['r2r-village-10', 'Fence (word of mouth)', 'He works from behind', 'The dealing is done from behind'],
   ['r2r-village-14', 'Village musician', 'Through his songs', 'Through those songs'],
   ['r2r-village-34', 'Blacksmith', 'depend on him', 'depend on this work'],
-  ['r2r-town-3', 'Jeweller', 'He works to commission', 'The work is to commission'],
+  ['r2r-town-107', 'Jeweller', 'He works to commission', 'The work is to commission'],
   ['r2r-town-4', 'Blacksmiths (3-10)', 'each to his specialty', 'Several ironworkers, each to a speciality.'],
   ['r2r-town-9', 'Cooper', 'all his making', 'all made here'],
   ['r2r-town-54', 'Woodcarver', 'he shapes sacred images', 'Sacred images and reliquaries are carved here too.'],

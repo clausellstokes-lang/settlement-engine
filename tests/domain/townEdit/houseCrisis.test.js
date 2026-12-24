@@ -10,6 +10,7 @@ import { crisesOf } from '../../../src/domain/townEdit/houseCrisis.js';
 import { unlistedDifferences } from '../../helpers/townEditProof.js';
 import { forgeTowns, frozenSave } from './townEditTowns.js';
 import { expectPresentThenAbsent } from '../../helpers/anchoredNegatives.js';
+import { STRESS_TO_TENSION } from '../../../src/generators/history/historyPolicyData.js';
 
 let towns = [];
 const town = (label) => towns.find((t) => t.label === label).settlement;
@@ -31,6 +32,16 @@ const heldPeople = (s, next, r) => {
   expect(next.npcs.filter((p) => !n.has(p.id))).toEqual(kept);
 };
 
+// RE-AIMED 2026-12-24 (583d8aac5e, the owner's order of 2026-12-23): the past is held; of the tensions of today, those the crisis brings come
+// with it and leave with it, and every other stands letter for letter
+const pastOf = ({ currentTensions: _today, ...past }) => past;
+const tensionsMoved = (s, next, type) => {
+  const [was, now] = [s, next].map((x) => x.history.currentTensions);
+  const apart = (a, b) => a.filter((t) => !b.some((x) => JSON.stringify(x) === JSON.stringify(t)));
+  const ofTheCrisis = (t) => t.type === STRESS_TO_TENSION[type] || !!t.specificIssue;
+  return { now, came: apart(now, was), left: apart(was, now), ofTheCrisis };
+};
+
 beforeAll(() => { towns = forgeTowns(); }, 600_000);
 
 describe('the crisis kinds', () => {
@@ -45,7 +56,11 @@ describe('the crisis kinds', () => {
       expect(next.stressors, t.label).toEqual(next.stress);
       expect(next.config.stressTypes, t.label).toContain(type);
       for (const home of ['config', '_config']) expect(next[home].stressorEdits.added, t.label).toContainEqual({ type });
-      expect(next.history, t.label).toEqual(s.history);
+      expect(pastOf(next.history), t.label).toEqual(pastOf(s.history));
+      const { came, left, ofTheCrisis } = tensionsMoved(s, next, type);
+      expect(left, t.label).toEqual([]);
+      expect(came.filter((x) => !ofTheCrisis(x)), t.label).toEqual([]);
+      expect(r.delta.filter((l) => l.op === 'add' && l.thing.kind === 'tension' && l.cause === 'crisis_added').length, t.label).toBe(came.length);
       heldPeople(s, next, r);
       expect(r.delta, t.label).toContainEqual({ op: 'add', thing: { kind: 'crisis', type }, cause: 'crisis_added' });
       expect(r.left, t.label).toContainEqual({ thing: { kind: 'part', name: 'npcs' }, cause: 'not_redealt' });
@@ -73,7 +88,10 @@ describe('the crisis kinds', () => {
       for (const home of ['config', '_config']) expect(next[home].stressorEdits.resolved, t.label).toContain(type);
       // the founding's one line about the crisis of today leaves with it (REMOVING 1, (g)); the rest of the history is held
       expect(next.history.founding.stressNote, t.label).not.toBe(s.history.founding.stressNote);
-      expect({ ...next.history, founding: { ...next.history.founding, stressNote: s.history.founding.stressNote } }, t.label).toEqual(s.history);
+      expect(pastOf({ ...next.history, founding: { ...next.history.founding, stressNote: s.history.founding.stressNote } }), t.label).toEqual(pastOf(s.history));
+      const { now, came, left, ofTheCrisis } = tensionsMoved(s, next, type);
+      expect(left.filter((x) => !ofTheCrisis(x)), t.label).toEqual([]);
+      if (came.length) expect(now, `${t.label}: another comes only where the last one left`).toEqual(came);
       heldPeople(s, next, r);
     }
     expect(n).toBeGreaterThan(2);

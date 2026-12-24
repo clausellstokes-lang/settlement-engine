@@ -31,6 +31,7 @@ import { extractSettlementContext } from '../../src/components/new/dailyLifeLogi
 import { deriveDailyLife } from '../../src/domain/dailyLife.js';
 import { FOOD_CULTURE } from '../../src/data/dailyLife/foodCulture.js';
 import { foodwaysLineOf } from '../../src/domain/foodways.js';
+// RE-KEYED 2026-12-23 (RUN 14; the forge's figures were set for the opening, and every seed deals another settlement): bar0-metropolis-calm-rand-25 -> 36, the lowest of its family that holds the row's own rule (36 59 99 of 200)
 
 const SIZE = '(thorp|hamlet|village|town|city|metropolis)';
 const dials = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'random' };
@@ -59,7 +60,7 @@ const originOf = (s) => String((Array.isArray(s.settlementReason) ? s.settlement
 const ROADSIDE = 'It stands roadside, where the day is measured in traffic: what arrives before noon, what leaves before dusk, and what stops for the night.';
 /** The towns the founding detector fired in at the base (600b7683a; the audit's runner over PAGE-COPY renders). */
 const FOUNDING_FIRED_AT_BASE = Object.freeze([
-  'bar0-metropolis-calm-rand-25', 'bar0-village-famine-rand-23', 'bar0-village-famine-rand-25',
+  'bar0-metropolis-calm-rand-36', 'bar0-village-famine-rand-23', 'bar0-village-famine-rand-25',
 ]);
 
 describe('BAR5-WORLD (a): the founding is told once, by the History', () => {

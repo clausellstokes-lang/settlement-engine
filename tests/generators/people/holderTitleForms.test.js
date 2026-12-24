@@ -42,14 +42,16 @@ function cardOf(seed, name) {
 
 // RE-PICKED 2026-12-22 (names by people, the grid of governments): each row the same face held by the same sex, by today's name; where the seed
 // deals it no more, the lowest r2r seed of its size that does
+// RE-KEYED 2026-12-23 (RUN 15; the forge's figures were set for the opening, 3d53e4737e to d4c98b156a, so every seed deals another settlement): hamlet-24 -> -72,
+// town-12 -> -17 (the front man); KEEP's town-19 holds its madam by today's name
 /** [seed, name, gender, the face (must not print as the title or role), what prints instead, the role where an office holds it]. */
 const MOVE = Object.freeze([
   ['r2r-thorp-3', 'Yipar of the Burchogli', 'female', 'the boat-headman', 'the boat-master', 'Aqsaqal'],
   ['r2r-thorp-41', 'Cheon Minjung', 'female', 'the camp foreman', 'the camp overseer', null], // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the owner's order, one people a town): the same card (npc_woodcutter_s_camp), was Tianmei Yang
   ['r2r-hamlet-1', 'Egor Tverdislavov', 'male', 'the alewife', 'the brewster', null], // NAME FORMS B 2: the same card, its name in the Slavic-inspired row's forms (was "Alexei Volkov"; signed by the seat under N-96)
-  ['r2r-hamlet-24', 'Kāmasenādevī', 'female', 'the headman', 'the chief', null],
+  ['r2r-hamlet-72', 'Aristophosa of Hierapyrgia', 'female', 'the headman', 'the chief', null],
   ['r2r-village-2', 'Raisa Sviatopolkova', 'female', 'the ferryman', 'the ferry keeper', null], // NAME FORMS B 2: the same card (was "Cveta Klimov"; signed by the seat under N-96)
-  ['r2r-town-12', 'Zaīma al-Khathamiyya', 'female', 'the front man', 'the nominal owner', null],
+  ['r2r-town-17', 'Wolfhilt Hofer', 'female', 'the front man', 'the nominal owner', null],
   ['r2r-town-15', 'Epainete daughter of Askondas of the Philokratidai', 'female', 'the lord', 'the lady', null],
   ['r2r-town-15', 'Epikrates son of Apollonios', 'male', 'the madam', 'the keeper of the house', null],
   ['r2r-town-19', 'Günji daughter of Temüge', 'female', 'the abbot', 'the abbess', null],
@@ -64,7 +66,7 @@ const KEEP = Object.freeze([
   // RE-PINNED 2026-12-13 (NAME FORMS BUILD 5; the nineteenth chair's N-43 point 4 (h), signed in advance within bounds, a name, a sentence, a count or a digest alone): "Radbot Klein" -> "Radbot von Rundberg". THE CAUSE: the Germanic-inspired name forms (N-43 (a)): a lord bears
   // a house, and his seat is keyed by the birth (N-43, find 2); the card, its sex, title and role stand.
   ['r2r-village-9', 'Dexippos son of Kephisophon of the Thrasyboulidai', 'male', 'the lord', 'the lord'],
-  ['r2r-town-19', 'Günji of the Kuyin', 'female', 'the madam', 'the madam'],
+  ['r2r-town-19', 'Günji of the Jirgin', 'female', 'the madam', 'the madam'],
   ['r2r-hamlet-11', 'Decima', 'female', 'the alewife', 'the alewife'],
   ['r2r-city-92', 'Dellia Laterana', 'female', 'the watch commander', 'Magister Militum'], // the ruler's official title is the office's, whoever holds it (R90)
 ]);

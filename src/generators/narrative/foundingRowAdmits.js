@@ -75,6 +75,7 @@ export const agentAgrees = (reason, foundedBy) => {
  * @property {any} facts `birthFactsOf` over the roster, the config and the tier at the founding draw
  * @property {ReadonlySet<string>} resources the town's own resource keys
  * @property {ReadonlyArray<string>} [names] the roster's institution names, lowercased (R2-CODE-A-12: a crossing)
+ * @property {number} [age] how many years the place has stood
  */
 
 /** The resource keys that answer a row (keys of `data/resourceData.js :: RESOURCE_DATA`). */
@@ -100,6 +101,9 @@ const atSea = (st) => st.facts.water?.kind === 'maritime';
 const bridged = (st) => (st.names || []).some((n) => /\bbridge\b/.test(n));
 /** @param {FoundingState} st */
 const onRiver = (st) => st.facts.water?.kind === 'river' || st.facts.terrain === 'riverside';
+
+/** Whether the place has stood that long (an age unsaid admits). @param {FoundingState} st @param {number} years @returns {boolean} */
+const stood = (st, years) => typeof st.age !== 'number' || st.age >= years;
 
 /** The tests of the commodity rows that name a founder of their own (R2-CODE-A-12: tagged, so no row is copied). */
 const NAMING = new WeakSet();
@@ -130,14 +134,17 @@ export const FOUNDING_REASON_ADMITS = Object.freeze({
   // river: a mill is the roster's
   'began as a riverside mill settlement': (st) => holds(st, 'institution: mill'),
   // R2-CODE-A-12 (ruling (2), the bar's #300): a crossing that "became the first bridge" reads the roster's crossing
-  'grew around a ferry crossing that became the first bridge only three generations ago': bridged,
+  'grew around a ferry crossing that became the first bridge only three generations ago': (st) => bridged(st) && stood(st, 75),
+  'developed from a hidden refuge community that emerged after a generation': (st) => stood(st, 30),
+  'was established as a frontier outpost that outlasted its original purpose': (st) => stood(st, 30),
+  'grew from a single household that others joined over decades until it became permanent': (st) => stood(st, 30),
   'was established by a family granted mill rights by a distant lord who never visited': (st) => holds(st, 'institution: mill'),
   // port (the coastal terrain's pool): the route is the home of "this is a port"; the roster of what stands
   'was founded as a coastal trading port': isPort,
   'grew from a fishing village into a maritime hub': (st) => isPort(st) && holds(st, 'tier: ≥ town'),
   'was established to exploit the natural harbour': isPort,
   'began as a naval base protecting the coast': isPort,
-  "was built around a single family's shipwright operation that outlasted the family": (st) => isPort(st) && holds(st, 'institution: docks'),
+  "was built around a single family's shipwright operation that outlasted the family": (st) => isPort(st) && holds(st, 'institution: docks') && stood(st, 75),
   // isolated and mountain: the deposits are the town's own resources
   'grew around a valuable resource deposit': (st) => near(st, DEPOSIT),
   'was founded to exploit rich mineral deposits': (st) => near(st, MINERAL),
@@ -159,7 +166,7 @@ export const FOUNDING_REASON_ADMITS = Object.freeze({
   'grew from a single logging operation whose owner refused to leave when the contract ended': naming((st) => near(st, TIMBER)),
   'was founded when foresters discovered that the surrounding woodland was three times richer than the maps showed': naming((st) => near(st, TIMBER)),
   'began when a failed soldier received a land grant and discovered the soil was worth more than any battlefield': naming((st) => near(st, CROP), ['a discharged soldier who liked the view and had nowhere better to be']),
-  'was established on farmland that three generations of the same family refused to sell, and eventually others settled around them': naming((st) => near(st, CROP), A_FAMILY), // R2-CODE-A-12
+  'was established on farmland that three generations of the same family refused to sell, and eventually others settled around them': naming((st) => near(st, CROP) && stood(st, 75), A_FAMILY), // R2-CODE-A-12
   'started as a seasonal camp for deep-water fishers who stopped bothering to go home between seasons': atSea,
   'grew around a natural harbour that fish seemed to prefer. Nobody knows why, and nobody questions it': (st) => atSea(st) && isPort(st),
   'grew around fishing weirs and a sheltered barge landing where the river catch could be salted and sold': (st) => onRiver(st) && holds(st, 'institution: docks'),
@@ -263,6 +270,9 @@ export const oneFounderRow = (pool, reason, foundedBy, admits, state) => {
 export const FOUNDER_ADMITS = Object.freeze({
   // FB (TAIL-NARRATIVE-4, ruling N17): the founder that names THIS CROSSROADS is said only where the route is one
   'a dynastic decision that this crossroads would anchor the realm': (st) => holds(st, 'route: crossroads'),
+  // the founders that claim years of their own (a century, two generations) read the age
+  'royal decree and a century of forced investment': (st) => stood(st, 100),
+  'a small religious community whose members drifted into secular life over two generations': (st) => stood(st, 50),
   'merchants recognizing economic potential before anyone else did': (st) => holds(st, 'market'),
   'a merchant consortium that needed a waypoint and decided to own it': (st) => holds(st, 'market'),
   'religious authorities who wanted a centre for their regional operations': (st) => holds(st, 'sacredHouse'),
@@ -285,7 +295,7 @@ export const foundingStateOf = (config, economicContext, worldLaw) => {
   const tier = config?.tier || config?.settType;
   const resources = new Set(Array.isArray(config?.nearbyResources) ? config.nearbyResources.map(String) : []);
   const names = institutions.map((i) => String(i?.name ?? '').toLowerCase());
-  return { facts: birthFactsOf({ institutions, config, tier }, worldLaw), resources, names };
+  return { facts: birthFactsOf({ institutions, config, tier }, worldLaw), resources, names, age: economicContext?._age };
 };
 
 /**

@@ -33,7 +33,7 @@ import {
   setActiveRng,
 } from '../kernel/rngContext.js';
 import { landMemberships, rankPowers } from './people/castPowers.js'; import { boundReflexives } from '../data/people/personMention.js'; import { dealingLinesOfTown } from './people/dealingLinesOfTown.js'; // E8b (WORDS-1, G20): the bound card lines' reflexive, resolved once the cards are final; E13b (G39): each pair's dealing lines in turn
-import { assignHandlers, dealAllegiances, leaveAllegianceReceipts } from '../domain/people/allegiance.js';
+import { assignHandlers, dealAllegiances, leaveAllegianceReceipts, payrollMisfitOf } from '../domain/people/allegiance.js';
 import { hallCaptureOf, writeHallCapture } from '../domain/people/hallCapture.js';
 import { captureClimateOf } from './power/rulingStructure.js'; import { captureSafetyRatioOf } from './economy/criminalPower.js'; // CRIME 4, step (vi): the rungs read the new sum
 import { withCaptureRelations } from './factionDynamics.js';
@@ -766,6 +766,21 @@ export const SMALL_PLACE_TIER_LINES = Object.freeze([
   'A newcomer is noticed by the second day here, and asked what work they mean to do.',
 ]);
 
+/** The places in that list whose line says the place has little: never said of one that reads Comfortable or better. */
+const SAYS_LITTLE = Object.freeze([0, 2, 3]);
+
+/**
+ * A small place's own line, by its key; where the place is at ease, the next one on that says nothing of having little.
+ * @param {string | null} key @param {string | undefined} prosperity the printed word (unsaid: nothing is passed over) @returns {string}
+ */
+function smallPlaceLineFor(key, prosperity) {
+  const picked = SMALL_PLACE_TIER_LINES.indexOf(pickVariant(SMALL_PLACE_TIER_LINES, key));
+  if (prosperity === undefined || prosperityRank01(prosperity) < prosperityRank01('Comfortable')) return SMALL_PLACE_TIER_LINES[picked];
+  let at = picked;
+  while (SAYS_LITTLE.includes(at)) at = (at + 1) % SMALL_PLACE_TIER_LINES.length;
+  return SMALL_PLACE_TIER_LINES[at];
+}
+
 // ─── generateSettlementReason ─────────────────────────────────────────────────
 /** The part of a place's daily need from which a food gap is said: under it, rounding. */
 export const MEANINGFUL_FOOD_GAP = 0.05;
@@ -783,7 +798,7 @@ export const MEANINGFUL_FOOD_GAP = 0.05;
  *                                 When it records a meaningful deficit, the isolated
  *                                 wording acknowledges the gap instead of seeding the
  *                                 AI pass with a self-sufficiency claim.
- * @param {{ hasDocks?: boolean, hasTravellerHouse?: boolean }} [roster] - #10: the roster's docks/wharf flag; an explicit false
+ * @param {{ hasDocks?: boolean, hasTravellerHouse?: boolean, prosperity?: string }} [roster] - #10: the roster's docks/wharf flag; an explicit false
  *                                 takes the terrain's arm, absent keeps the port arm.
  * @returns {string[]} Array of reason strings (shown as bullet list)
  */
@@ -837,7 +852,7 @@ export const generateSettlementReason = (tier, route, neighbor, _config = {}, fo
     );
   } else if (['thorp', 'hamlet'].includes(tier)) {
     const seed = typeof _config._seed === 'string' ? _config._seed.trim() : '';
-    lines.push(pickVariant(SMALL_PLACE_TIER_LINES, seed ? `${seed}::settlement-tier-line::${tier}` : null));
+    lines.push(smallPlaceLineFor(seed ? `${seed}::settlement-tier-line::${tier}` : null, roster?.prosperity));
   }
 
   return lines;
@@ -884,7 +899,7 @@ export const generatePressureSentence = settlement => {
   }
 
   // Relationship narrative
-  const relNarr = genRelNarrative(settlement);
+  const relNarr = genRelNarrative(settlement, false);
   if (relNarr?.phrasing && !sharesSentence(relNarr.phrasing, settlement.prominentRelationship?.phrasing)) return relNarr.phrasing; // BIRTH-1 D2b (the chair's G8 (3)): a line that shares a sentence with the notable connection's passes to the next candidate; the draw is taken either way
 
   // Fallback: generic pressure
@@ -977,7 +992,7 @@ export const enrichNpcCoherence = (settlement, opts = {}) => { // opts.heldDeali
   // rank deal → A4 the handlers, draw-free, after the ranks they read. The receipts are left for the
   // assembly step's trace (steps/assembleSettlement.js); a regeneration's are dropped, as before.
   const rng = getActiveRng();
-  const landed = landMemberships(settlement, rawMergedNpcs, rng, settlement?._seed ?? null); settleMisfitSecrets(landed.all, { carry: hasMarketInstitution(settlement.institutions || []) ? undefined : withoutMarketWords }); // S9 (PAGE-6, S9-POST.md): every card dealt (the births, the overlay, the mints), the misfit secrets settled draw-free before the temperament yield and the ranks read them; a town with no market carries a row as mergeNPCLists does; one line, so no cited line moves
+  const landed = landMemberships(settlement, rawMergedNpcs, rng, settlement?._seed ?? null); settleMisfitSecrets(landed.all, { carry: hasMarketInstitution(settlement.institutions || []) ? undefined : withoutMarketWords, refuses: payrollMisfitOf(settlement, landed.all) }); // S9 (PAGE-6, S9-POST.md): every card dealt (the births, the overlay, the mints), the misfit secrets settled draw-free before the temperament yield and the ranks read them; a town with no market carries a row as mergeNPCLists does; one line, so no cited line moves
   const dealt = dealAllegiances(settlement, landed.all, rng);
   // (ALLEGIANCE-CAR4: the retired pass's compromised short goal is gone — the agent's goal is the ALLEGIANCE
   // family's, dealt at A9 with every other card's, people/goals.js :: dealGoals.)
@@ -1128,4 +1143,5 @@ import { powersStrongestFirst } from '../domain/display/powersStrongestFirst.js'
 import { governmentMatchName } from '../data/governmentNameAliases.js'; // CULTURE-TRUE 127 (U6b, 127-11 (4)): a renamed government matches as its old name
 import { officeAsHeld } from '../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-35 (6)): the one print door at the composer; at the end of the file, so no cited line moves
 import { seatedRulerOf } from '../domain/seat/seatOffice.js'; // GOVERNMENT ONE 7: whose first the seat's person is; at the end, so no cited line moves
+import { prosperityRank01 } from '../domain/prosperityRank.js';
 import { personShownOf } from '../domain/seat/rulerTitleShown.js'; // R90: a sentence of a birth names the ruler by the official title

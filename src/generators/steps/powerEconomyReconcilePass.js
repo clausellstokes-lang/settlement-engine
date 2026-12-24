@@ -31,6 +31,7 @@ import { pastBeforeTheGovernment } from '../history/pastBeforeTheGovernment.js';
 import { decideTheSeat, fitTheHouse } from '../power/seatDecision.js'; import { institutionToggleFor } from '../institutionToggleReader.js';
 import {
   assertPowerEconomyFreshness,
+  intentOver,
   reconcilePowerStructure,
   refreshPowerGenerationTraces,
 } from '../power/economyReconciliation.js';
@@ -43,7 +44,7 @@ registerStep('powerEconomyReconcilePass', {
   readsVersion: { economicState: 'reconciled', stress: 'reconciled' }, // the whole point of this pass
   provides: [],
   // the grid's law alone writes the houses and, where one took another's place, the economy over them
-  mutates: ['powerStructure', 'institutions', 'economicState', 'spatialLayout', 'availableServices'],
+  mutates: ['powerStructure', 'institutions', 'economicState', 'spatialLayout', 'availableServices', 'powerIntent'],
   scratch: ['past'], // the great events the way of ruling leaned on, for generateNarratives (the grid's law)
   phase: 'power',
 }, (ctx) => {
@@ -77,12 +78,13 @@ registerStep('powerEconomyReconcilePass', {
  * The pass under the grid's law. @param {any} ctx @param {any} pins @returns {Record<string, any>} the step's patch
  */
 function governTheBirth(ctx, pins) {
-  const { tier, effectiveConfig: config, institutions, powerIntent, _seed: seed } = ctx;
+  const { tier, effectiveConfig: config, institutions, _seed: seed } = ctx;
+  let powerIntent = intentOver(ctx.powerIntent, institutions); // the powers are weighed over the houses that stand now
   const crisis = (Array.isArray(ctx.stress) ? ctx.stress : ctx.stress ? [ctx.stress] : []).map((/** @type {any} */ e) => e?.type).filter(Boolean);
   const demanding = ctx.powerStructure.factions.map((/** @type {any} */ f) => ({ ...f })); // whose wants the economy reckoned
   /** @type {any} */ let past = null;
   const { beforeFactions } = reconcilePowerStructure(ctx.powerStructure, ctx.economicState, powerIntent, {
-    pins,
+    pins, housesMoved: true,
     decide: (/** @type {any} */ told) => {
       past = pastBeforeTheGovernment({ seed, tier, config, institutions, economicState: ctx.economicState, powerStructure: ctx.powerStructure, generationContext: ctx.generationContext });
       return decideTheSeat({ told, tier, seed, config, institutions, economicState: ctx.economicState, crisis, past: past.reasons });
@@ -118,11 +120,12 @@ function governTheBirth(ctx, pins) {
       }
     }
     delete patch.traced;
-    reconcilePowerStructure(ctx.powerStructure, patch.economicState, powerIntent, { pins });
+    powerIntent = intentOver(powerIntent, institutions);
+    reconcilePowerStructure(ctx.powerStructure, patch.economicState, powerIntent, { pins, housesMoved: true });
   }
   refreshPowerGenerationTraces(ctx, beforeFactions, ctx.powerStructure, powerIntent);
   assertPowerEconomyFreshness(ctx.powerStructure, patch.economicState ?? ctx.economicState, tier, { pins });
-  return { ...patch, past };
+  return { ...patch, past, powerIntent };
 }
 
 /**

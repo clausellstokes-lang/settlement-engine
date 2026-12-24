@@ -125,21 +125,16 @@ registerStep('resolveConfig', {
   // Trade route
   let routePool = null;
   if (config.tradeRouteAccess === 'random_trade') {
-    if (resolvedTerrain) {
-      let pool = [...(TERRAIN_ROUTE_POOLS[resolvedTerrain] || ['road','road','road','crossroads'])];
-      // Random defaults must not mint a town-scale isolation gap. High magic
-      // may still roll isolation because the later support model can add a
-      // last-resort transit path; low/no magic cannot.
-      if (townPlus && !canUseMagicalIsolation) {
-        pool = pool.filter(r => r !== 'isolated');
-      }
-      if (pool.length === 0) pool = ['road'];
-      routePool = hubsCountedAgain(pool, tier);
-    } else {
-      routePool = townPlus && !canUseMagicalIsolation
-        ? ['road','road','road','river','crossroads','port']
-        : ['road','road','road','river','crossroads','port','isolated'];
+    // THE LAND DECIDES WHICH ROUTES CAN REACH IT, whether it was drawn or chosen.
+    let pool = [...(TERRAIN_ROUTE_POOLS[resolvedTerrain || config.terrainOverride] || ['road','road','road','crossroads'])];
+    // Random defaults must not mint a town-scale isolation gap. High magic
+    // may still roll isolation because the later support model can add a
+    // last-resort transit path; low/no magic cannot.
+    if (townPlus && !canUseMagicalIsolation) {
+      pool = pool.filter(r => r !== 'isolated');
     }
+    if (pool.length === 0) pool = ['road'];
+    routePool = hubsCountedAgain(pool, tier);
   }
 
   const rawRoute = routePool
@@ -175,7 +170,7 @@ registerStep('resolveConfig', {
   const culture = resolveCultureProfileKey(rawCulture);
   const culturalIdentity = materializeCulturalIdentity(
     culture,
-    rng.fork('cultural-identity'), knownAtResolve(tier), // W2-FIX-DATA-2 item 4: the tier, the one fact a culture line declares that is answered here
+    rng.fork('cultural-identity'), knownAtResolve(tier, getTerrainType(tradeRoute, resolvedTerrain || config.terrainOverride || null)), // W2-FIX-DATA-2 item 4: the tier and the terrain, the facts a culture line declares that are answered here
   );
   // Keep the authored boundary object explicit at the deterministic seam. It is
   // generation input in its own right, not merely metadata attached to a named
@@ -281,7 +276,7 @@ registerStep('resolveConfig', {
       step: 'resolveConfig',
       result: 'rolled',
       causes: [{
-        source: resolvedTerrain ? `terrain.${resolvedTerrain}` : 'config.tradeRouteAccess=random_trade',
+        source: `terrain.${resolvedTerrain || config.terrainOverride}`,
         reason: `Picked from coherence-safe pool: ${routePool.join(', ')}.`,
       }],
       downstreamEffects: [
@@ -394,14 +389,14 @@ function forcesOfTheme(goodsToggles, theme) {
 /**
  * W2-FIX-DATA-2 item 4 (2026-11-13; the REVIEW-W2B cold list, rows 2, 17, 253, 268, 298): WHAT THE CONFIGURATION
  * ANSWERS when the culture is materialized. The roster does not exist yet, so of the atoms a culture line declares only
- * the TIER is answered here: a row is refused where one of its atoms is ANSWERED false by the tier (read by the
+ * the TIER and the TERRAIN are answered here: a row is refused where one of its atoms is ANSWERED false by them (read by the
  * vocabulary's own reader, `factVocabulary.js :: atomHolds`). Walls, a market, a house, the water: unanswered here, so
  * never a refusal here; the print side reads them (the arrival scene's redraw honours the whole declaration). Draw-free.
- * @param {string} tier the resolved tier
+ * @param {string} tier the resolved tier @param {string} terrain the terrain the record will print
  * @returns {{ refuses: (row: unknown) => boolean }}
  */
-function knownAtResolve(tier) {
-  const facts = { tier };
+function knownAtResolve(tier, terrain) {
+  const facts = { tier, terrain };
   return {
     refuses: (row) => {
       const d = declarationOf(row);

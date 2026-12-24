@@ -161,12 +161,15 @@ describe('(7) THE RECORD IT IS HANDED AND NO OTHER; THE PLAYERS\' FACE', () => {
 });
 
 describe('(8) OVER THE TOWNS THE LANE\'S GUARDS BIRTH, THE WORDS EQUAL W0\'S COUNTS (STATE, LOOK LEDGER 6, W0 (4))', () => {
-  test('the sample city: 11 "Trade dependent", 1 "On a substitute", 2 "Strained"; the thorp holds no line', () => {
-    expect(wordCounts([born.city])).toEqual({ 'Trade dependent': 11, 'On a substitute': 1, Strained: 2 });
+  // RE-RECORDED 2026-12-23 (the forge's figures set for the opening: what a place sells and buys, 967fc90e9b): 14 lines to 12, "Trade dependent" 11 to 10,
+  // "Strained" 2 to 1
+  test('the sample city: 10 "Trade dependent", 1 "On a substitute", 1 "Strained"; the thorp holds no line', () => {
+    expect(wordCounts([born.city])).toEqual({ 'Trade dependent': 10, 'On a substitute': 1, Strained: 1 });
     expect(wordCounts([born.thorp])).toEqual({});
   });
   // RE-AIMED 2026-12-23 (81215189b0: every major power that something supports stands, which re-dealt the births): 276 lines to 277, "Trade dependent" 189 to 190
-  test('the look corpus\'s sixty births: 277 lines', () => {
-    expect(wordCounts(born.corpus)).toEqual({ 'Trade dependent': 190, 'On a substitute': 39, 'Supplier in trouble': 10, 'No supplier': 1, Strained: 37 });
+  // RE-RECORDED 2026-12-23 (the same cause): 277 lines to 310, "Trade dependent" 190 to 203, "On a substitute" 39 to 48, "Supplier in trouble" 10 to 12, "Strained" 37 to 46
+  test('the look corpus\'s sixty births: 310 lines', () => {
+    expect(wordCounts(born.corpus)).toEqual({ 'Trade dependent': 203, 'On a substitute': 48, 'Supplier in trouble': 12, 'No supplier': 1, Strained: 46 });
   });
 });

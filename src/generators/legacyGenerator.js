@@ -280,7 +280,7 @@ export function deriveLegacyAnnotations(history, settlement) {
 
   if (!candidates.length) return [];
 
-  candidates.sort((a,b) => b.score - a.score);
+  candidates.sort((a,b) => b.score - a.score || (a.ev.yearsAgo ?? 0) - (b.ev.yearsAgo ?? 0));
 
   // One annotation per event type, max 3 total
   const seen = new Set();

@@ -246,6 +246,10 @@ export const deriveFoodBalanceAnalysis = (population, terrain, institutions, con
     productionMult *= 0.8;
     stressNotes.push('With the enslaved workers in revolt, the outlying fields lie idle, and less of the harvest is coming in.'); // TAIL-DEFECON-4 (B27952): the revolt takes a fifth of the harvest (productionMult 0.8), not all of it
   }
+  if (stresses.includes('monster_pressure')) {
+    productionMult *= 0.85;
+    stressNotes.push('The attacks keep people from the outlying ground, and less food is coming in.');
+  }
   // WIRING-W0 (R-W7 e): more mouths only where the record declares ARRIVALS (domain/migrationDirection.js).
   if (stresses.includes('mass_migration') && migrationDirectionOfConfig(config) !== 'departures') {
     consumptionMult *= 1.15;
@@ -575,7 +579,8 @@ export const deriveFoodBalanceAnalysis = (population, terrain, institutions, con
 
   // Stress food impact notes
   if (stressNotes.length > 0) {
-    const isCritical = stresses.includes('famine') || stresses.includes('under_siege');
+    // a famine that leaves the place short by no more than trade can bring in does not decide whether it lives
+    const isCritical = stresses.includes('under_siege') || (stresses.includes('famine') && deficitPercent > FOOD_SECURITY_CUTS.importDependent);
     stressNotes.forEach((stated) => {
       const note = stated === SIEGE_STORES_NOTE ? siegeStoresNote(Math.round(dailyProductionFinal) > 0, Math.round(magicFoodOffset) > 0) : stated; // BAR3-DEFECON (C10009 C19458)
       issues.push({

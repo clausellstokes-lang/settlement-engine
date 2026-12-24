@@ -7,7 +7,20 @@ import { INSTITUTION_FINISHED_GOODS_DEMAND } from '../../data/goods/chains.js';
 import {
   nativeSemanticNames,
 } from '../../domain/content/customContentSemanticAuthority.js';
+import { goodsOfListName } from '../../domain/supply/listNameGoods.js';
 
+/**
+ * The label a gap is bought in under, beside what the place sells: none where it sells every good the label means, under whatever
+ * name; of incense with candles the incense alone where it sells candles.
+ * @param {string | undefined} wanted @param {readonly unknown[]} exports @returns {string}
+ */
+function boughtInBeside(wanted, exports) {
+  const label = String(wanted || '');
+  const goods = goodsOfListName(label) || [];
+  const sold = new Set(exports.map(String).filter((name) => !/\(transit\)/i.test(name)).flatMap((name) => goodsOfListName(name) || []));
+  if (goods.length && goods.every((good) => sold.has(good))) return '';
+  return goods.length === 2 && goods.includes('incense') && sold.has('candles') ? 'Incense' : label;
+}
 
 // ── Finished goods demand-gap computation ────────────────────────────────────
 // Computes the gap between what military/religious/maritime/luxury/alchemical
@@ -80,7 +93,7 @@ export function computeFinishedGoodsDemand(tier, tradeRoute, institutions, nearb
     if (gap > 0 && cfg.importLabels?.length) {
       // Scale label to gap magnitude
       const labelIdx = gap <= 2 ? 0 : gap <= 4 ? 1 : 2;
-      const label = cfg.importLabels[Math.min(labelIdx, cfg.importLabels.length - 1)];
+      const label = boughtInBeside(cfg.importLabels[Math.min(labelIdx, cfg.importLabels.length - 1)], chainExports);
       if (label && !alreadyImporting(label.split(' ')[0])) {
         chainImports.push(label);
         projection.nativeImportsAdded.push(label);

@@ -717,7 +717,7 @@ export function legacyPoolKey(annotations) {
 export function livingMemoryEventName(hist) {
   const said = text(hist?.siegeNarrative);
   const tensions = Array.isArray(hist?.currentTensions) ? hist.currentTensions : [];
-  const m = /^The (.+?) is still present in living memory: /.exec(said);
+  const m = /^The (.+?) is still present in living memory[.:] /.exec(said); // a colon in older saves
   if (!m || tensions.length === 0 || !CORPUS['DS-GEN-16'].pools['LIVING-MEMORY']) return null;
   return `The ${m[1]}`;
 }

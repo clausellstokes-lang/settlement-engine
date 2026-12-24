@@ -8,6 +8,7 @@
  *   before the gate exists). DRAW-FREE: the same branch of the ladder, its text only.
  * RED AT THE BASE (e2cb710ea): every funded town; the KEEP (a town whose gate is under 1) green before and after.
  */
+// RE-KEYED 2026-12-23 (RUN 16; the forge's figures set for the opening): the lowest r2s-monster_pressure-city whose gate is 1 and whose stability takes the militarised branch, city-199 -> city-167 (167 237 of 400)
 import { beforeAll, describe, expect, it } from 'vitest';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
@@ -31,7 +32,7 @@ const TWIN = 'Tense (militarized)';
 // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): the gates of r2r-city-6 and r2s-monster_pressure-city-0 lit read 0.88 (fortune moves the funding); the
 // lowest r2r-city and r2s-monster_pressure-city whose gate is 1 and whose stability takes the militarised branch are city-135
 // and city-199 (each alone of 200)
-const ROWS = ['r2r-town-28', 'r2r-city-135', 'r2s-monster_pressure-city-199'];
+const ROWS = ['r2r-town-28', 'r2r-city-135', 'r2s-monster_pressure-city-167'];
 /** KEEP: a town whose gate is under 1 (0.88 on the base census) keeps the line */
 const KEEP = ['r2r-town-16'];
 

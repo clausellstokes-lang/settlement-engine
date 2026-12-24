@@ -9,7 +9,7 @@ import { immer } from 'zustand/middleware/immer';
 import { drawFormName, traditionRolled } from '../../src/lib/formName.js';
 import { NAMING_DATA } from '../../src/data/namingData.js';
 import { NAME_FORM_ROWS } from '../../src/data/people/nameFormRows.js';
-import { CULTURES } from '../../src/data/worldFactOptions.js';
+import { CHOSEN_CULTURES } from '../../src/domain/worldFactOptions.js';
 import { CULTURE_PROFILE_KEYS } from '../../src/domain/cultureProfiles.js';
 import { createPRNG } from '../../src/kernel/prng.js';
 import { originPlacesOf, townBlockOf, townNameYielding } from '../../src/generators/people/nameMaker.js';
@@ -110,8 +110,10 @@ describe('the name on the page is the settlement\'s', () => {
   };
 
   test('letter for letter, its people of the tradition it was drawn from; the record still says the tradition was left to chance', async () => {
-    const names = new Map(); // the traditions a name can be of, by the lists
-    for (const k of CULTURES) names.set(k, new Set(NAMING_DATA[k].settlementPrefixes.flatMap((_, i) => NAMING_DATA[k].settlementSuffixes.map((__, j) => townNameYielding(NAMING_DATA[k].settlementPrefixes, NAMING_DATA[k].settlementSuffixes, i, j, k, null)))));
+    // the traditions a name can be of, by the lists. RE-AIMED 2026-12-23 (RUN 25, d4c98b156a: a culture left to chance is any of the thirteen, was
+    // the eleven): every tradition a maker may choose, a name of its lists for either of its peoples
+    const names = new Map();
+    for (const k of CHOSEN_CULTURES) names.set(k, new Set([null, 'people-0', 'people-1', 'people-2', 'people-3', 'people-4', 'people-5'].flatMap((birth) => NAMING_DATA[k].settlementPrefixes.flatMap((_, i) => NAMING_DATA[k].settlementSuffixes.map((__, j) => townNameYielding(NAMING_DATA[k].settlementPrefixes, NAMING_DATA[k].settlementSuffixes, i, j, k, null, undefined, birth ?? undefined))))));
     for (let i = 0; i < 6; i += 1) {
       const s = store({});
       const formName = drawFormName('random_culture');

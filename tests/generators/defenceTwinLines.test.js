@@ -5,7 +5,7 @@
  * Red-first on three of the 1,000-soak's remaining 35 defence-words seeds, one per group:
  *   soak1k-452  the military loyalty hook "Someone is paying their soldiers more than their
  *               salary." in a place with no garrison or hired company (the hook-truth gate);
- *   soak1k-15   the town council's "Public works: Walls, wells, roads, and the watch" with no
+ *   soak1k-15   (27 since 2026-12-23) the town council's "Public works: Walls, wells, roads, and the watch" with no
  *               enclosure (`data/defenceTwinLines.js`);
  *   soak1k-213  the wartime Guard Captain's "Keep unit cohesion as conscription pulls away
  *               experienced soldiers…" with no garrison or hired company (the same table).
@@ -57,7 +57,9 @@ const BIRTHS = {};
 
 beforeAll(async () => {
   await ensureLaws();
-  for (const i of [452, 15, 370]) {
+  // RE-KEYED 2026-12-23 (RUN 15; the forge's figures were set for the opening, 3d53e4737e to d4c98b156a, so every seed deals another settlement):
+  // 15 -> 27, the lowest of the soak's order with no walls whose council line prints its wall-free twin.
+  for (const i of [452, 27, 370]) {
     const { settlement } = birth(i);
     BIRTHS[i] = { settlement, text: strings(settlement) };
   }
@@ -71,9 +73,9 @@ describe('F10 unit 4 · the three soak seeds', () => {
     expect(text.filter((s) => /paying their soldiers/.test(s))).toEqual([]);
   });
 
-  it('soak1k-15 keeps its public works without the walls it lacks', () => {
-    const { settlement, text } = BIRTHS[15];
-    expect(defenseFactsOf(settlement).hasWalls).toBe(false);
+  it('soak1k-27 keeps its public works without the walls it lacks', () => {
+    const { settlement, text } = BIRTHS[27];
+    expect(defenseFactsOf(settlement).hasWalls, 'premise: no walls stand').toBe(false);
     expect(text).not.toContain('Walls, wells, roads, and the watch'); // anchored: the next line pins the wall-free twin in this same text
     expect(text).toContain('Wells, roads and the common ground');
   });
@@ -98,8 +100,10 @@ describe('F10 unit 4 · the three soak seeds', () => {
 });
 
 describe('F11 unit 2 · the reserve line', () => {
-  it('soak1k-6879 keeps its reserve without the walls it lacks', () => {
-    const s = birth(6879).settlement;
+  // RE-KEYED 2026-12-23 (RUN 15, the cause above): soak1k-6879 is told by another line now -> soak1k-3051, the first birth in the soak's order that keeps the reserve
+  // line and has no walls
+  it('soak1k-3051 keeps its reserve without the walls it lacks', () => {
+    const s = birth(3051).settlement;
     expect(defenseFactsOf(s).hasWalls).toBe(false);
     const line = s.history.historicalCharacter;
     expect(line).toContain('granaries a little too large, stores a little too deep. The ');

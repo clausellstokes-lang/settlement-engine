@@ -109,19 +109,27 @@ const homePowerOf = (npc) => {
   return String([...memberships].sort((x, y) => rankOf(x) - rankOf(y))[0].power);
 };
 
+/** How far a printed relation puts two powers at odds (one that is not named here stands between: 1). */
+const RELATION_ODDS = Object.freeze({ tense: 2, competitive: 2, symbiotic: 0, dependent: 0, subordinate: 0 });
+
 /**
  * The pairs of POWERS a rival or enemy tie crosses, strongest first (GS-2, ODQ §934.101; the
  * people car, PEOPLE-3 HOOKS: paired over the POWERS — `powerStructure.factions` — never over the
  * NPC grouping, which PEOPLE-5 deletes). Each person's home is the power it ranks best in
  * (`homePowerOf`); a tie whose two ends share a home, or whose end has none, grounds nothing.
- * Ranked by tie count, then by the powers' order on the power roster, so the ranking is a pure
- * function of the record. Pure: no draw.
+ * THE POWERS AT ODDS COME FIRST: a pair whose printed relation is tense or a rivalry, then a pair with none, then a pair
+ * bound together (one needs the other, or serves it). Within each, ranked by tie count, then by the powers' order on the
+ * power roster, so the ranking is a pure function of the record. Pure: no draw.
  * @param {Array<{ name: string }>} powers the powers, `{ name }`, in roster order
  * @param {Array<{ type?: string, from?: unknown, to?: unknown }>} relationships
  * @param {Array<Record<string, any>>} npcs the cast
+ * @param {ReadonlyArray<{ pair?: string[], type?: string }>} [relations] the printed relations between the powers
  * @returns {Array<{ factionA: { name: string }, factionB: { name: string }, ties: number }>}
  */
-const crossFactionRivalPairs = (powers, relationships, npcs) => {
+const crossFactionRivalPairs = (powers, relationships, npcs, relations = []) => {
+  const pairOf = (/** @type {string[]} */ names) => [...names].map(String).sort().join('\u0000');
+  const relationOf = new Map((relations || []).filter((row) => Array.isArray(row?.pair)).map((row) => [pairOf(row.pair), row.type]));
+  const oddsOf = ({ factionA, factionB }) => RELATION_ODDS[relationOf.get(pairOf([factionA.name, factionB.name]))] ?? 1;
   const byName = new Map(powers.map((power) => [power.name, power]));
   const rank = new Map(powers.map((power, index) => [power, index]));
   const homeOf = new Map();
@@ -140,7 +148,7 @@ const crossFactionRivalPairs = (powers, relationships, npcs) => {
     entry.ties += 1;
     pairs.set(key, entry);
   }
-  return [...pairs.values()].sort((p, q) => q.ties - p.ties
+  return [...pairs.values()].sort((p, q) => oddsOf(q) - oddsOf(p) || q.ties - p.ties
     || rank.get(p.factionA) - rank.get(q.factionA)
     || rank.get(p.factionB) - rank.get(q.factionB));
 };
@@ -249,11 +257,11 @@ export const quarrelSentence = (named, factionA, factionB, chosen, intensity) =>
   return `${powerNameWithArticle(factionA.name, true)} and ${powerNameWithArticle(factionB.name)} are in ${intensity} conflict over ${chosen.issue.toLowerCase()}. The stakes are ${chosen.stakes.toLowerCase()}.${touched ? ` It reaches ${powerNameWithArticle(touched.name)} too, who are not a party to it.` : ''}`;
 };
 
-export const generateConflicts = (powers, relationships, config = {}, institutions = [], npcs = [], defenseProfile = null, seat = null) => { // seat: the grid's law, `powerStructure.seat`: whose seat it is and whether a body rules, which a power's own name does not say
+export const generateConflicts = (powers, relationships, config = {}, institutions = [], npcs = [], defenseProfile = null, seat = null, relations = []) => { // seat: the grid's law, `powerStructure.seat`: whose seat it is and whether a body rules, which a power's own name does not say
   // BAR4-SAFETY (SF1 b): the defence profile, for the guard's pay
   const named = quarrelPowersOf(powers, seat);
   if (named.length < 2) return [];
-  const rivalPairs = crossFactionRivalPairs(named, relationships, npcs);
+  const rivalPairs = crossFactionRivalPairs(named, relationships, npcs, relations);
   if (!rivalPairs.length) return [];
   const worldLaw = createGenerationWorldLaw(config, {
     tradeRoute: config.tradeRouteAccess,

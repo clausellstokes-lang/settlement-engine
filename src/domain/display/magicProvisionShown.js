@@ -14,7 +14,7 @@
  */
 import { defenceHoldsArcane, defenceHoldsDivine, defenceHoldsDruidic, economyShowsMagic, magicOf } from '../facts/magic.js';
 import { MAGIC_NOTE_TRADITION } from '../facts/magicSource.js';
-import { chainNeedsMagic, deriveMagicReliance, foodMagicShare, FOOD_SUPPLY_DEPENDENT } from '../magicReliance.js';
+import { chainNeedsMagic, deriveMagicReliance, foodMagicShare, FOOD_SUPPLY_DEPENDENT, magicPractitioners, practisingInstitutions } from '../magicReliance.js';
 import { standingDefenseForces } from '../institutions/defenseInstitutionBuckets.js'; // BAR2-LABELS-4: the standing (ruin-filtered) magic bucket
 import { magicSourceOf } from '../facts/magicSource.js'; // BAR3-LABELS-2 L1c: the houses that supply the magic, one home
 import { liveInstitutions } from '../institutions/institutionRoster.js'; // L1c: the live roster the supply names its houses from
@@ -294,8 +294,8 @@ export function magicRoleBandShown(record, role, band) {
   // depends on magic (None, Present) the row prints the ladder's next word, "common" (r2s-religious_conversion-city-3:
   // "Economic role: integral" and "Infrastructure role: integral" under "Reliance on magic: Present"; 1 town of 1,080).
   const shown = band === 'integral' && !['relied-upon', 'integral'].includes(relianceShownOf(record)) ? 'common' : band;
-  if (role === 'economic') return economicRoleBandShown(record, shown);
-  if ((role === 'military' || role === 'medical') && shown !== 'absent' && !magicRoleHeld(record, role)) return 'absent';
+  if (role === 'economic') return magicRoleHeld(record, role) ? economicRoleBandShown(record, shown) : 'absent';
+  if (shown !== 'absent' && !magicRoleHeld(record, role)) return 'absent';
   return shown;
 }
 
@@ -310,11 +310,11 @@ export function magicRoleBandShown(record, role, band) {
  */
 export function magicRoleHeld(record, role) {
   const notes = notesShown(record);
-  if (role === 'economic') return economyShowsMagic(record) || magicServiceMade(record) || notes.length > 0 || foodMagicShare(record) > 0;
+  if (role === 'economic') return economyShowsMagic(record) || magicServiceMade(record) || notes.length > 0 || foodMagicShare(record) > 0 || magicPractitioners(/** @type {never} */ (record)).length > 0;
   if (role === 'military') return magicAmongDefences(record);
   if (role === 'medical') return activeChainsOf(record).some((c) => chainNeedsMagic(c) && /heal/i.test(String(c.chainId ?? '')))
     || notes.some((n) => MEDICAL_NOTES.has(n)) || healingByMagicShown(record);
-  if (role === 'infrastructure') return notes.some((n) => WORKS_NOTES.has(n));
+  if (role === 'infrastructure') return notes.some((n) => WORKS_NOTES.has(n)) || practisingInstitutions(/** @type {never} */ (record)).length > 0;
   return false;
 }
 

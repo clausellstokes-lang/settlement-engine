@@ -15,7 +15,7 @@ import { censusPlan, configOf } from '../../components/pageCensusWalk.shared.mjs
 
 /** A birth of the page census's 720, by its own plan row and config. @param {string} seed */
 const birthCensus = (seed) => {
-  const row = /** @type {{ seed: string, size: string, crisis: string|null }} */ (censusPlan('r2').find((r) => r.seed === seed));
+  const row = /** @type {{ seed: string, size: string, crisis: string|null }} */ (censusPlan('r2', 7).find((r) => r.seed === seed));
   // its rule belongs to the seat law before the grid's: an Arcane Council governs
   return generateSettlementPipeline({ ...configOf(row, DEFAULT_CONFIG, birthConfig), _seatLawVersion: 2 }, null, { seed, customContent: {} });
 };
@@ -42,8 +42,10 @@ describe('no "No arcane practitioners" beside a governing arcane power or a name
   // practitioner on the rolls, so only this cure takes the row out) was counted on the census's 720 at da7a567f4 with the
   // cure taken out: 2 towns, r2r-town-49 (calm) and r2s-famine-town-3; none of 360 calm rww- births holds it (rww-town-
   // calm-5's council has a practitioner: the older record-369 rule takes its row out). Re-keyed to r2r-town-49.
+  // RE-KEYED 2026-12-23 (RUN 19; 3d53e4737e, what stands where): no arcane power governs r2r-town-49 now; r2r-town-395 is the one town of four hundred that holds the case (the plan is
+  // read at seven times its size: the same seeds, further along)
   test('the reader\'s town: an Arcane Council governs and the council\'s archmage is named; the row is left out', () => {
-    const s = birthCensus('r2r-town-49');
+    const s = birthCensus('r2r-town-395');
     expect(s.powerStructure.factions.some((/** @type {any} */ f) => f.category === 'magic' && f.isGoverning), 'anchored: the council governs').toBe(true);
     expect(s.npcs.some((/** @type {any} */ n) => /archmage/i.test(n.role || '') && n.status !== 'dead'), 'anchored: the archmage is named').toBe(true);
     expect(arcane(s)).toBeUndefined();

@@ -44,7 +44,7 @@ const RED = [
   // capture, the lawful rows share the rest) moved r2s-under_siege-town-3's Gate Tolls 8% -> 7% and Property Rents 8% -> 7%
   // (its Shadow Economy row 39%) and r2s-famine-town-1's Grain Sales 5% -> 4%; the rows and the marks are the same
   // (then 7% -> 4% at join 27 (9dfdb81e1), the powers and the economy, the owner's ordered rule; re-keyed by FIX 1; the row and the mark are the same)
-  ['r2s-under_siege-town-3', 'Economics', '- Gate tolls: 5%', '- Gate tolls (stopped): 5%'],
+  ['r2s-under_siege-town-3', 'Economics', '- Gate tolls: 4%', '- Gate tolls (stopped): 4%'],
   // r2s-famine-town-1's shares re-keyed by identity (TAIL-CRISIS-7): TAIL-DEFECON-2's D14 (5f67f382d, landed at ec1a14f27,
   // a declared move of the income row: Pilgrim Trade only where a house of pilgrimage stands) took the town's pilgrim share
   // and the rest renormalised: Grain Sales 4% -> 5%, Toll Revenue 14% -> 15%; the rows and the mark are the same
@@ -52,8 +52,9 @@ const RED = [
   // (then 4% -> 6% at INCOME SHARES 3, the owner's ordered rule: the reckoner lays the income shares; Toll Revenue 15% -> 13%)
   // (then 6% -> 5%, and r2s-plague_onset-town-0's Market Taxes 36% -> 27%, at join 27 (9dfdb81e1), the powers and the economy, the owner's ordered rule; re-keyed by FIX 1)
   // (then 6% -> 7%, and the Market taxes 27% -> 26%, at 81215189b0, R126 and R128: every major power stands and a crisis moves the houses; RUN 8)
-  ['r2s-famine-town-1', 'Economics', '- Grain sales: 7%', '- Grain sales (scarce): 7%'],
-  ['r2s-plague_onset-town-0', 'Economics', '- Market taxes: 26%', '- Market taxes (curtailed): 26%'],
+  // (then 7% -> 4%, the Market taxes 26% -> 21% and the Gate tolls above 5% -> 4%, 2026-12-23 (RUN 25, 3d53e4737e, what stands where: other houses stand and the shares are laid over them); the rows and the marks are the same
+  ['r2s-famine-town-1', 'Economics', '- Grain sales: 4%', '- Grain sales (scarce): 4%'],
+  ['r2s-plague_onset-town-0', 'Economics', '- Market taxes: 21%', '- Market taxes (curtailed): 21%'],
   // re-aimed (JOIN CURES 1 unit 5, 2026-12-13): the chain's word moved with the owner's word (E-130 point 3; the look's W3,
   // 46e6a99cad: "impaired" gives way to "Supply disrupted" through the print's helper the journal reads); the row and the mark are the same
   ['r2s-famine-town-1', 'Economics', '- **Grain & bread** *(supply disrupted)*', '- **Grain & bread** *(supply disrupted)*: Scarce in the famine.'],
@@ -72,8 +73,8 @@ const HEADS = [
 ];
 /** KEEP: [seed, page, a line that prints, unmarked, before and after]; and a calm town's pages with no head line. */
 const KEEP = [
-  ['r2s-famine-town-1', 'Economics', '- Toll revenue: 15%'], // re-keyed with the shares above (5f67f382d); 15% -> 13% (INCOME SHARES 3)
-  ['r2s-under_siege-town-3', 'Economics', '- Property rents: 14%'], // re-keyed 8% -> 7% (9cc8c6821, above); 7% -> 10% (join 27 (9dfdb81e1), the powers and the economy, the owner's ordered rule; FIX 1)
+  ['r2s-famine-town-1', 'Economics', '- Toll revenue: 10%'], // re-keyed with the shares above (5f67f382d); 15% -> 13% (INCOME SHARES 3); 15% -> 11% -> 10% (RUN 25, 3d53e4737e and 967fc90e9b)
+  ['r2s-under_siege-town-3', 'Economics', '- Property rents: 13%'], // 14% -> 13% (RUN 25, 3d53e4737e); re-keyed 8% -> 7% (9cc8c6821, above); 7% -> 10% (join 27 (9dfdb81e1), the powers and the economy, the owner's ordered rule; FIX 1)
   ['r2s-under_siege-town-3', 'Institutions', '- **Taverns**: Drinking establishments. Social hubs.'],
   ['r2s-famine-town-1', 'Institutions', '- **Inns**: Lodging for travelling merchants.'],
 ];

@@ -110,7 +110,8 @@ function GaugeStation({ value, label, active, onClick, onHover, alone = false })
         flex: alone ? '0 0 auto' : (mobile ? '0 0 calc((100% - 2 * 8px) / 3)' : '1 1 0'), minWidth: mobile && !alone ? 0 : 'max-content',
         boxSizing: 'border-box', minHeight: 44,
         padding: `${SP.xs}px ${SP.sm}px`,
-        background: 'transparent', border: '1px solid transparent',
+        // `backgroundColor` in both states, never `background`: a size that is left would keep the browser's own grey box
+        backgroundColor: 'transparent', border: '1px solid transparent',
         cursor: 'pointer',
         textAlign: 'center', fontFamily: sans,
         color: inked ? 'var(--blot-on, var(--oc-ink-body))' : INK,
@@ -413,8 +414,10 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false, beside = 
           pointer-events: none; z-index: 0;
           opacity: 0.13;
           filter: sepia(0.45) saturate(0.8);
-          -webkit-mask-image: linear-gradient(180deg, transparent, #000 30%, #000 78%, transparent);
-          mask-image: linear-gradient(180deg, transparent, #000 30%, #000 78%, transparent);
+          -webkit-mask-image: linear-gradient(180deg, transparent, #000 30%, #000 78%, transparent), linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+          mask-image: linear-gradient(180deg, transparent, #000 30%, #000 78%, transparent), linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+          -webkit-mask-composite: source-in;
+          mask-composite: intersect;
           animation: sf-gauge-fade var(--oc-motion-settle) var(--oc-ease-settle) both;
         }
         @keyframes sf-gauge-fade { from { opacity: 0; } to { opacity: 0.13; } }

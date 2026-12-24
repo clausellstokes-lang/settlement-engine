@@ -29,7 +29,7 @@
  *   4. holds the history: a stored line of the history that names a removed good is listed, not rewritten.
  * Things in the delta: `export` and `import`, each by its label, so one label in both lists is two things.
  *
- * LEFT (codes; thing first): add-export: export `not_in_income` (the incomes are read before a maker's good joins),
+ * LEFT (codes; thing first): add-export: export `not_in_income` (a place no road reaches earns nothing by it),
  * and, where the working's list does not hold it, export `folded_under` (a label of the same catalogue good stands
  * in its place) or `beyond_cap`; add-import: import `folded_under` or `beyond_cap` the same way; remove-export:
  * part `economicState` `income_still_names` (where: the label) where an income row's words still name it; both
@@ -194,7 +194,7 @@ function applyGood(spec, settlement, change) {
   const left = [];
   const now = labels(rec(settlement.economicState)[spec.list]);
   const thing = { kind: spec.thing, label };
-  if (spec.add && spec.thing === 'export') left.push({ thing, cause: 'not_in_income' });
+  if (spec.add && spec.thing === 'export' && !namesIt(rec(settlement.economicState).incomeSources, key)) left.push({ thing, cause: 'not_in_income' });
   if (spec.add && !now.some((l) => low(l) === key)) left.push({ thing, cause: foldedUnder(label, now) ? 'folded_under' : 'beyond_cap' });
   if (!spec.add && spec.thing === 'export' && namesIt(rec(settlement.economicState).incomeSources, key)) {
     left.push({ thing: { kind: 'part', name: 'economicState' }, cause: 'income_still_names', where: label });

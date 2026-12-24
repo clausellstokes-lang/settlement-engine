@@ -5,17 +5,19 @@
  * THE AI COPY IS A SECOND TARGET OF THE RECORD's OWN POWER CASCADE. The copy is the record's deep clone with its prose refined
  * in place (measured: every keyed home equal, 40,945 / 39,086 leaves on C / V). 124e-2 ran the record's prose rule over EVERY
  * string of the copy, so the copy moved what the record never moves (a house's name, a receipt) and, on the way back,
- * "Military supply" became "The Guard supply" (C dp-town-14: "Military/Guard" renamed "Military/Guard II" and back). The copy
+ * "Military supply" became "The Guard supply" (C dp-town-4: "Military/Guard" renamed "Military/Guard II" and back). The copy
  * now takes the record's cascade on its own keys (`applyFactionRenameToSettlement`, the record's options), and only its OWN
  * prose (a leaf that is not the record's: refined, or the copy's alone) takes the record's prose rule.
- *   (a) C dp-town-14, "Military/Guard" renamed "Military/Guard II" and back, narrated: the copy back byte for byte; its
+ *   (a) C dp-town-4, "Military/Guard" renamed "Military/Guard II" and back, narrated: the copy back byte for byte; its
  *       "Military supply" never moves;
- *   (b) every power of C dp-town-14 and C dp-hamlet-66, renamed "Zyx Quorum" and "Ashen Hand" and back: every leaf of the copy
+ *   (b) every power of C dp-town-4 and C dp-hamlet-66, renamed "Zyx Quorum" and "Ashen Hand" and back: every leaf of the copy
  *       the record also holds equals the record's, after the rename and after the back;
  *   (c) the copy's own prose follows by the record's prose rule, once: a refined blurb (a home of the cascade), a refined line
  *       at a path the cascade does not walk, and the daily life;
  *   (d) the narrative server's id tokens (`⟦entity:<id>|…⟧`) are held out of the prose rule: the power's own token (its id is
  *       name-derived, `faction.<snake name>`) moves to the new name's id, its shown text by the rule; another's stays as it stood.
+ * RE-KEYED 2026-12-23 (RUN 25): dp-town-14 to dp-town-4. Since the houses of a place were tuned (3d53e4737e) dp-town-14 sells no
+ * "Military supply"; dp-town-4 is the lowest dp-town with that service and a Military.
  */
 import { describe, it, expect, beforeAll, vi } from 'vitest';
 import { create } from 'zustand';
@@ -49,7 +51,7 @@ const noKind = (r) => { const x = clone(r); for (const f of x?.powerStructure?.f
 /** @type {Record<string, any>} */ const born = {};
 beforeAll(async () => {
   await loadGenerationLawPayloads();
-  for (const [seed, settType] of [['dp-town-14', 'town'], ['dp-hamlet-66', 'hamlet']]) born[seed] = generateSettlementPipeline({ ...birthConfig({ settType }), _seatLawVersion: 2 }, null, { seed, customContent: {} });
+  for (const [seed, settType] of [['dp-town-4', 'town'], ['dp-hamlet-66', 'hamlet']]) born[seed] = generateSettlementPipeline({ ...birthConfig({ settType }), _seatLawVersion: 2 }, null, { seed, customContent: {} });
 }, HEAVY);
 
 /** a narrated save whose AI copy is the record (the narration starts from its deep clone) @param {any} rec @param {any} [copy] */
@@ -76,8 +78,8 @@ const unlikeRecord = (st) => {
 };
 
 describe('(a) the copy comes back byte for byte', () => {
-  it('C dp-town-14: "Military/Guard" renamed "Military/Guard II" and back; "Military supply" never moves', async () => {
-    const rec = born['dp-town-14'];
+  it('C dp-town-4: "Military/Guard" renamed "Military/Guard II" and back; "Military supply" never moves', async () => {
+    const rec = born['dp-town-4'];
     const i = rec.powerStructure.factions.findIndex((/** @type {any} */ f) => f.faction === 'Military');
     expect(i).toBeGreaterThanOrEqual(0);
     expect(JSON.stringify(rec), 'the service the reader saw').toContain('Military supply');
@@ -91,10 +93,10 @@ describe('(a) the copy comes back byte for byte', () => {
 });
 
 describe('(b) every leaf of the copy the record holds equals the record\'s', () => {
-  it('every power of C dp-town-14 and C dp-hamlet-66, renamed "Zyx Quorum" and "Ashen Hand", and back', async () => {
+  it('every power of C dp-town-4 and C dp-hamlet-66, renamed "Zyx Quorum" and "Ashen Hand", and back', async () => {
     /** @type {string[]} */ const failures = [];
     let renames = 0;
-    for (const seed of ['dp-town-14', 'dp-hamlet-66']) {
+    for (const seed of ['dp-town-4', 'dp-hamlet-66']) {
       const rec = born[seed];
       for (const [i, f] of rec.powerStructure.factions.entries()) {
         for (const to of ['Zyx Quorum', 'Ashen Hand']) {

@@ -18,7 +18,7 @@ import { generateConflicts } from '../powerGenerator.js'; import { resolveFactio
 import { renderStressSummary } from '../stressNarrative.js'; import { factsOf } from '../../domain/facts/factsOf.js'; import { resolveSibling } from '../../domain/facts/drawDeclared.js'; import { STRESS_TYPE_SIBLINGS } from '../../data/stressTypes.js'; // CENSUS-2c: one line, so no cited line moves (W2-FIX-DATA-7: the catalogue cells' declared sets join it)
 import { generatePressureSentence, generateArrivalScene, generateCoherence } from '../narrativeGenerator.js';
 import { generateDefenseProfile } from '../defenseGenerator.js';
-import { settleCrimeLinesToSignal } from '../safetyProfile.js';
+import { settleCrimeLinesToSignal } from '../safetyProfile.js'; import { schismOf } from '../power/economyReconciliation.js';
 // Faction-to-NPC coupling: synthesizes structural NPCs (high priestess,
 // watch captain, etc.) for any faction archetype that lacks them. Runs
 // at assembly so existing pipeline NPCs are deduplicated against.
@@ -45,7 +45,7 @@ import {
   clearActiveRng,
   setActiveRng,
 } from '../../kernel/rngContext.js';
-import { culturalNotesFor } from '../../domain/cultureProfiles.js'; import { foodwaysLineOf } from '../../domain/foodways.js'; // URBAN-FIX C-1: one line, so no cited line moves
+import { culturalNotesFor, identityAtFinalFacts } from '../../domain/cultureProfiles.js'; import { foodwaysLineOf } from '../../domain/foodways.js'; // URBAN-FIX C-1: one line, so no cited line moves
 import {
   buildGenerationCoherenceReceipt,
 } from '../generationCoherence.js';
@@ -234,7 +234,8 @@ registerStep('assembleSettlement', {
     for (const e of entries) {
       if (e && typeof e === 'object'
           && Object.prototype.hasOwnProperty.call(e, 'summaryRoll')) {
-        const kept = { roll: e.summaryRoll, crisisHook: e.crisisHook, viabilityNote: e.viabilityNote };
+        const schism = e.type === 'religious_conversion' ? schismOf(ctx.powerIntent) : null; // the one story of the change of faith
+        const kept = { roll: schism === null ? e.summaryRoll : { schism }, crisisHook: e.crisisHook, viabilityNote: e.viabilityNote };
         stressLateReads.set(e, kept);
         readStressEntry(e, kept);
         delete e.summaryRoll;
@@ -251,7 +252,7 @@ registerStep('assembleSettlement', {
   // THE PEOPLE CAR (PEOPLE-4 TIES, R-P7): `pressureSentence` is written BELOW, after the ties are
   // drawn (its relationship branch reads them; it runs on its own named child, so the move shifts
   // no other draw).
-  settlement.arrivalScene     = inAssemblySubstream(rng, 'arrival-scene', () => generateArrivalScene(settlement));
+  settlement.culturalIdentity = identityAtFinalFacts(settlement.culturalIdentity, () => factsOf(settlement)); settlement.culturalNotes = culturalNotesFor(settlement.culturalIdentity); /* a culture's line names no market, court or militia the place never got */ settlement.arrivalScene     = inAssemblySubstream(rng, 'arrival-scene', () => generateArrivalScene(settlement));
   settlement.defenseProfile   = generateDefenseProfile(settlement, keepOfRecord(settlement.economicState)); settlement.economicState = withGuardPaidFromDefence(settlement); settlement.structuralViolations = settleFundingReasons(settlement.structuralViolations, settlement.defenseProfile?.economicGates?.military); // COHERENCE-UPKEEP-5 (R3): pay reads the standing label; COHERENCE-UPKEEP-6 (ruling A): the guard's purse clause from the profile just written; BAR2-LABELS-2 LB4 (the chair's grant LB7): the validator's funding reasons by the military gate
 
   // The final-economy pass already proved that power consumed the final
@@ -417,7 +418,7 @@ registerStep('assembleSettlement', {
   settlement.conflicts = inAssemblySubstream(
     rng,
     'faction-conflicts',
-    () => generateConflicts(settlement.powerStructure?.factions || [], settlement.relationships || [], effectiveConfig, settlement.institutions || [], settlement.npcs || [], settlement.defenseProfile, settlement.powerStructure?.seat ?? null),
+    () => generateConflicts(settlement.powerStructure?.factions || [], settlement.relationships || [], effectiveConfig, settlement.institutions || [], settlement.npcs || [], settlement.defenseProfile, settlement.powerStructure?.seat ?? null, settlement.powerStructure?.factionRelationships || []),
   );
   if (settlement.powerStructure) {
     settlement.powerStructure = { ...settlement.powerStructure, conflicts: settlement.conflicts };
@@ -578,9 +579,10 @@ function settleCrisisBodyLines(pins, settlement) {
   if (chooseOrPin(pins, 'powerStructure', () => UNPINNED) !== UNPINNED || typeof power?.recentConflict !== 'string') return settlement;
   const opts = { facts: () => factsOf(settlement), poolId: 'powerSiblings:CRISIS_BODY_SIBLINGS', surface: 'power', drawKind: /** @type {const} */ ('T') };
   // sentence by sentence (as `drawDeclared.js :: resolveSiblingSentences` splits), through the one door this step already calls
-  const line = power.recentConflict.split(/(?<=[.!?])(\s+)/).map((part) => resolveSibling(part, CRISIS_BODY_SIBLINGS, opts)).join('');
+  const line = conflictAtFinalPowers(power.recentConflict, power).split(/(?<=[.!?])(\s+)/).map((part) => resolveSibling(part, CRISIS_BODY_SIBLINGS, opts)).join('');
   if (line !== power.recentConflict) settlement.powerStructure = { ...power, recentConflict: line };
   return settlement;
 }
 import { CRISIS_BODY_SIBLINGS } from '../../data/powerSiblings.js'; // BIRTH-1 D7: at the END, as above (this file's writes are cited by LINE)
+import { conflictAtFinalPowers } from '../power/churchCourtLine.js'; // a church court needs a church's power; at the end, so no cited line moves
 import { seatedRulerOf } from '../../domain/seat/seatOffice.js'; // GOVERNMENT ONE 7: whose first the seat's person is; at the end, so no cited line moves

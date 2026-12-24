@@ -15,7 +15,7 @@
  * (u) A GOAL WITH NO MARK IS THE LINE ITS CARD DREW, asked of the birth itself on all 300 towns, under both laws: the wording of the goal as
  * printed (read off the cells: `tests/helpers/goalWording.mjs`) is the pass-one wording of its receipt (`receipt[v].drawn`), EXCEPT where the
  * receipt marks a repeat the deal's pass two placed (`receipt.repeat[v]`) or a line the post-pass refused (`receipt[v].refusedBy`, whose walk
- * reads the town); any other mover is named. And the question bites: a planted repeat and a planted refusal, their marks taken off, are named.
+ * reads the town), and where the goal itself says that a crisis gave it (2026-12-24: `goal.intent[v]`, `crisisWants.js`); any other mover is named. And the question bites: a planted repeat and a planted refusal, their marks taken off, are named.
  * RE-AIMED 2026-12-23 (the chair's ruling): (u) read this off a stored reference, the goal hashes of d3937c3f8, and set towns aside whose rosters
  * were no longer that tree's. Three merges moved births under every law (d0a27cabb5 births, 9af6cb786e ties, 3d8c3ae687 names), so it read 126
  * towns of 300; the reference and its set-asides are retired and nothing is set aside.
@@ -45,8 +45,13 @@ const TOWNS = 50;
 /** @typedef {{ seed: string, id: string, v: 'short' | 'long', wording: string, drawn: string | null, mark: string }} Held one goal as printed, beside its receipt */
 /** (u) per size and law, filled by the size arms: every goal its hundred births print. @type {Map<string, Held[]>} */
 const U_HELD = new Map();
-/** The mark a receipt puts on a goal that is not the line its card drew; '' where it puts none. @param {any} r @param {'short' | 'long'} v @returns {string} */
-const markOf = (r, v) => (r?.repeat?.[v] ? `repeat: ${r.repeat[v]}` : r?.[v]?.refusedBy ? `refused: ${r[v].refusedBy}` : '');
+/**
+ * The mark of a goal that is not the line its card drew; '' where there is none: the receipt's, or the crisis's (the owner's yes of
+ * 2026-12-23: the people a crisis hits hardest want something because of it, `crisisWants.js`, whose want says `<crisis>:<part>`).
+ * @param {any} r @param {'short' | 'long'} v @param {any} [goal] @returns {string}
+ */
+const markOf = (r, v, goal) => (/^\w+:\w+$/.test(goal?.intent?.[v]?.kind ?? '') && goal.intent[v].family === 'CRISIS' ? `crisis: ${goal.intent[v].kind}`
+  : r?.repeat?.[v] ? `repeat: ${r.repeat[v]}` : r?.[v]?.refusedBy ? `refused: ${r[v].refusedBy}` : '');
 /** (u)'s rule: the goals with no mark that are not the line their card drew. @param {ReadonlyArray<Held>} held @returns {string[]} */
 const unmarkedMovers = (held) => held.filter((h) => !h.mark && h.wording !== h.drawn)
   .map((h) => `${h.seed} ${h.id}.${h.v}: drew "${h.drawn}", prints "${h.wording}", and its receipt marks neither a repeat nor a refusal`);
@@ -74,7 +79,7 @@ function measure(size, law1) {
     // (u) each goal as printed beside what its card drew; the want's `{self}` is read as the deal holds it ("themselves")
     for (const c of town.npcs || []) for (const v of /** @type {const} */ (['short', 'long'])) {
       const r = receipts.get(String(c.id));
-      if (c.goal?.[v]) held.push({ seed, id: String(c.id), v, wording: wordingOf(String(c.goal[v]).replace(/\b(?:him|her)self\b/g, 'themselves')), drawn: r?.[v]?.drawn ?? null, mark: markOf(r, v) });
+      if (c.goal?.[v]) held.push({ seed, id: String(c.id), v, wording: wordingOf(String(c.goal[v]).replace(/\b(?:him|her)self\b/g, 'themselves')), drawn: r?.[v]?.drawn ?? null, mark: markOf(r, v, c.goal) });
     }
     // (t) no pass-one wording is a PERSONALITY reserve line
     for (const r of receipts.values()) for (const v of ['short', 'long']) if (PERSONALITY_RESERVE.has(r?.[v]?.drawn)) drawnReserve.push(`${seed} ${r.id}.${v}: ${r[v].drawn}`);

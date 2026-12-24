@@ -206,8 +206,12 @@ const RENDERERS = {
   // hand the pick runs through `drawDeclared` over the FULL list (the modulus unchanged), and a
   // refused pick resolves to the admitted variant by the kernel's hash — variant 2, the one that
   // presumes no building. No new wording. With no facts (the provisional render) the pick is kept.
-  religious_conversion: (name, _roll, facts) => {
+  religious_conversion: (name, roll, facts) => {
     const s = name || "the settlement";
+    if (Number.isInteger(roll?.schism)) { // the story the powers tell (economyReconciliation.js :: schismOf)
+      const noOldHouse = facts && atomHolds('institution: temple', facts) === false;
+      return (noOldHouse ? RELIGIOUS_CONVERSION_NO_HOUSE(s) : RELIGIOUS_CONVERSION_VARIANTS(s))[roll.schism].text;
+    }
     const o = name ? name.length % 3 : 0;
     const variants = RELIGIOUS_CONVERSION_VARIANTS(s);
     if (!facts) return variants[o].text;
@@ -256,10 +260,7 @@ const RENDERERS = {
     const isolated = facts ? atomHolds('route: isolated', facts) === true : false;
     const fedIsolated = isolated && atomHolds('crisis: hunger', facts) === false;
     const [profit, loss] = WARTIME_VARIANTS(s, isolated, fedIsolated);
-    const refused = facts
-      ? atomHolds('prosperity: ≥ moderate', facts) === false || atomHolds('market', facts) === false || isolated
-      : false;
-    return roll?.profit && !refused ? profit.text : loss.text;
+    return warPays(roll, facts) ? profit.text : loss.text;
   },
 
   // mass_migration: the old closure used `typeof getInstFlags == 'function'` (ALWAYS
@@ -308,6 +309,16 @@ export function wartimeGoesWell(stress) {
   return e.summary.endsWith(WARTIME_VARIANTS('')[0].text); // the profit text after the name (no name, so its tail)
 }
 
+/**
+ * Whether the war pays the place: the crisis's own coin, refused where the place is poor, has no market or lies off the roads.
+ * @param {{ profit?: unknown } | null | undefined} roll @param {any} facts @returns {boolean}
+ */
+export function warPays(roll, facts) {
+  if (roll?.profit !== true) return false;
+  if (!facts) return true;
+  return atomHolds('prosperity: ≥ moderate', facts) !== false && atomHolds('market', facts) !== false && atomHolds('route: isolated', facts) !== true;
+}
+
 /** wartime (loss)'s caravans sentence: printed only off an isolated route (R2-CODE-B-6 item 0). */
 const WARTIME_CARAVANS = 'Supply caravans pass through on army requisition. '; // BAR3-PLACES (H2, 2026-11-15): no crown, no kingdom: a city-state at war answers to no higher lord, so the line names the war's own officers (true wherever it prints).
 
@@ -343,6 +354,15 @@ function RELIGIOUS_CONVERSION_VARIANTS(s) {
     { id: 0, needs: ['institution: temple'], text: "A new faith is gaining ground in " + s + ". The old house keeps its buildings and its records, but each week its priest preaches to fewer people." },
     { id: 1, needs: ['institution: temple'], text: "The religious community of " + s + " has fractured. Both sides claim the legitimate succession. Both hold services. Both have a priest who will not acknowledge the other. The congregation has been forced to choose, and some of them have chosen neither." },
     { id: 2, text: "An outside authority is requiring " + s + " to convert. The governing power has formally complied. The population's compliance is more varied, more private, and more complicated than the official record shows." },
+  ];
+}
+
+/** The same three stories where no old house stands. */
+function RELIGIOUS_CONVERSION_NO_HOUSE(s) {
+  return [
+    { id: 0, text: "A new faith is gaining ground in " + s + ", and each week fewer people keep the old one." },
+    { id: 1, text: "The faithful of " + s + " are split in two. Each side says that it alone holds the true faith, and neither will acknowledge the other. Some people have chosen neither." },
+    RELIGIOUS_CONVERSION_VARIANTS(s)[2],
   ];
 }
 

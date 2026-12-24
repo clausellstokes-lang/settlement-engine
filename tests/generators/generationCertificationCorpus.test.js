@@ -96,19 +96,19 @@ const ADVISORY_STATUS = new Map();
  * finding was `battery.defense-words` "soldiers without a garrison or a hired company" on the founder line "a discharged
  * soldier who liked the view and had nowhere better to be"; the founder the Origin agrees with is no soldier. A win, the
  * direction the ladder drives this list. */
+/* RE-MEASURED 2026-12-23 (RUN 15; the forge's figures were set for the opening, 3d53e4737e to d4c98b156a, so each specimen is another settlement):
+ * 23 -> 17 of 65. SEVEN STOPPED FAILING: frontier-hamlet-ember, magical-desert-village-dun and -ember, religious-river-village-alder and -bracken,
+ * population-349 and -350. ONE STARTED: magical-desert-village-bracken, of the class this list knows (`battery.defense-words`, "The Veteran Soldier":
+ * soldiers spoken of where no garrison and no hired company stands). The direction is the ladder's. */
 const ADVISORY_FAILING = Object.freeze([
   'certification-v1-criminal-crossroads-town-bracken',
   'certification-v1-frontier-hamlet-alder',
   'certification-v1-frontier-hamlet-bracken',
   'certification-v1-frontier-hamlet-cinder',
   'certification-v1-frontier-hamlet-dun',
-  'certification-v1-frontier-hamlet-ember',
   'certification-v1-magical-desert-village-alder',
-  'certification-v1-magical-desert-village-dun',
-  'certification-v1-magical-desert-village-ember',
+  'certification-v1-magical-desert-village-bracken',
   'certification-v1-plagued-martial-city-bracken',
-  'certification-v1-religious-river-village-alder',
-  'certification-v1-religious-river-village-bracken',
   'certification-v1-religious-river-village-dun',
   'certification-v1-religious-river-village-ember',
   'certification-v1-subsistence-thorp-bracken',
@@ -117,8 +117,6 @@ const ADVISORY_FAILING = Object.freeze([
   'population-2250',
   'population-24',
   'population-25',
-  'population-349',
-  'population-350',
   'population-88',
 ]);
 

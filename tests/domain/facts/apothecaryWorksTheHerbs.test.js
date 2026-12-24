@@ -57,11 +57,14 @@ describe('an apothecary works the medicinal herbs of the town\'s own ground (P1-
     expect(chainWorksResource(town(['Apothecary'], { nearby: ['hot_springs'] }), ['hot_springs'], 'medicinal herbs'), 'D34: the springs give no herbs').toBe(false);
   });
 
-  test('the census: an apothecary on its grove\'s herbs is worked (r2r-village-47; D34: the springs give none); r2r-town-17 has no herb card (the springs gave it); the model silent on r2r-village-8\'s herbs (D34)', () => {
-    const v47 = birthCensus('r2r-village-47');
-    expect(chainWorksResource(v47, ['ancient_grove'], 'medicinal herbs'), 'its grove (its foraging areas are spent)').toBe(true);
-    expect(chainWorksResource(v47, ['hot_springs'], 'medicinal herbs'), 'D34: the springs give none').toBe(false);
-    expect(gradeOf(v47, 'medicinal herbs'), 'filed Partial, stands').toBe('partial');
+  test('the census: an apothecary on its grove\'s herbs is worked (r2r-town-59; D34: the springs give none); r2r-town-17 has no herb card (the springs gave it); the model silent on r2r-village-3\'s herbs (D34)', () => {
+    // RE-KEYED 2026-12-23 (RUN 19; 3d53e4737e, what stands where): r2r-village-47 files the herbs full now; no r2r village of four hundred files them Partial with its grove worked and its
+    // foraging spent, and the lowest r2r town (this file's next family) that does is r2r-town-59
+    const t59 = birthCensus('r2r-town-59');
+    expect(t59.config.nearbyResourcesDepleted, 'premise: its foraging areas are spent').toContain('foraging_areas');
+    expect(chainWorksResource(t59, ['ancient_grove'], 'medicinal herbs'), 'its grove (its foraging areas are spent)').toBe(true);
+    expect(chainWorksResource(t59, ['hot_springs'], 'medicinal herbs'), 'D34: the springs give none').toBe(false);
+    expect(gradeOf(t59, 'medicinal herbs'), 'filed Partial, stands').toBe('partial');
     const t17 = birthCensus('r2r-town-17');
     expect(t17.economicState.primaryImports, 'anchored: herbs come in by trade').toEqual(expect.arrayContaining(['Medicinal herbs']));
     expect(chainWorksResource(t17, ['hot_springs'], 'medicinal herbs')).toBe(false);
@@ -71,13 +74,15 @@ describe('an apothecary works the medicinal herbs of the town\'s own ground (P1-
     const local = localProductionAsPrinted(t17);
     expect(local.length, 'anchored: the row prints').toBeGreaterThan(0);
     expectAbsentWithAnchor(local, 'medicinal herbs', local[0], 'not "produced locally" beside a herb import');
-    const v8 = birthCensus('r2r-village-8');
-    expect((v8.resourceAnalysis.exploitation.partiallyExploited || []).map((/** @type {any} */ c) => c.rawResource), 'anchored: filed Partial').toContain('medicinal herbs');
+    // RE-KEYED 2026-12-23 (RUN 19; 3d53e4737e, what stands where): r2r-village-8 files no herbs Partial now; the lowest r2r village that does with the model silent is r2r-village-3, where
+    // the filing rests on its Midwife alone (a finding of RUN 19, as the Healer's was named below)
+    const v3 = birthCensus('r2r-village-3');
+    expect((v3.resourceAnalysis.exploitation.partiallyExploited || []).map((/** @type {any} */ c) => c.rawResource), 'anchored: filed Partial').toContain('medicinal herbs');
     // RE-KEYED (D34): the herbs here were the springs' modelled chain; the springs give none now, and its grove's herbs
     // are not modelled, so the model is silent and the filed grade stands (the reader's law: "not known", never "not
     // worked"). NAMED FOR THE PAGE READER'S SEAT (`validationOnPage.js` / the record's `resourceGenerator.js`): the
     // filed Partial rests on a divine Healer alone (R3: divine healing works no herbs): one town, false, not this lane's.
-    expect(resourceWorkReading(v8, 'medicinal herbs').modelled, 'D34: the model is silent on its herbs').toBe(false);
-    expect(gradeOf(v8, 'medicinal herbs'), 'the filed grade stands (NAMED above)').toBe('partial');
+    expect(resourceWorkReading(v3, 'medicinal herbs').modelled, 'D34: the model is silent on its herbs').toBe(false);
+    expect(gradeOf(v3, 'medicinal herbs'), 'the filed grade stands (NAMED above)').toBe('partial');
   }, 60000);
 });

@@ -17,6 +17,7 @@ import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { deriveEconomicComplexity } from '../../src/generators/economy/prosperity.js';
 import { incomeMixPoolKey } from '../../src/domain/display/stateProse/economyStateProse.js';
 
+// RE-KEYED 2026-12-23 (RUN 17; the forge's figures were set for the opening: 3d53e4737e what stands where, 967fc90e9b what a place sells and buys): the lowest seed of the same family that shows the row by itself, searched over 400: GONE 30890 r2s-politically_fractured-city-2 -> 53, 16403 r2r-metropolis-9 -> 12, B07361 r2s-famine-city-0 -> 30; KEEP 20893 r2r-town-1 -> 15, 10700 r2r-city-49 -> 13
 // The census's 720 configuration (SECOND-WAVE-CENSUS births.mjs): every random dial on.
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 function censusBirth(seed) {
@@ -33,7 +34,7 @@ const SILENT = null;
 const GONE = [
   ['B07355', 'r2s-famine-hamlet-0', 'Catch landed and sold fresh or preserved', SILENT],
   ['B07356', 'r2s-famine-hamlet-2', 'Catch landed here and sold fresh or preserved', SILENT],
-  ['B07361', 'r2s-famine-city-0', 'Fish is sold here, fresh or preserved', SILENT],
+  ['B07361', 'r2s-famine-city-30', 'Fish is sold here, fresh or preserved', SILENT],
   ['B07357', 'r2r-hamlet-10', 'Catch landed here and sold fresh or preserved', SILENT],
   ['B07361', 'r2r-town-3', 'Fish is sold here, fresh or preserved', 'The fishery here is fished out; the fish sold now is salted and bought in.'],
   ['18655', 'r2s-succession_void-hamlet-0', 'provides dressed stone to regional builders', "Stone Quarrying :: Stone is quarried here for the place's own building."],
@@ -49,8 +50,8 @@ const GONE = [
   ['20893', 'r2s-occupied-village-1', 'War has taken the iron', SILENT],
   ['04271', 'r2s-infiltrated-metropolis-3', 'does little trade', SILENT],
   ['B04151', 'r2s-politically_fractured-city-0', 'Its banks find little business to do', SILENT],
-  ['30890', 'r2s-politically_fractured-city-2', 'Add craft guilds: smiths', 'Add craft guilds: weavers, etc.'],
-  ['16403', 'r2r-metropolis-9', 'Regulates port and airship traffic', "Harbour master's office :: Regulates airship traffic, assigns mooring berths, collects anchorage fees."],
+  ['30890', 'r2s-politically_fractured-city-53', 'Add craft guilds: smiths', 'Add craft guilds: weavers, etc.'],
+  ['16403', 'r2r-metropolis-12', 'Regulates port and airship traffic', "Harbour master's office :: Regulates airship traffic, assigns mooring berths, collects anchorage fees."],
   ['10700', 'r2r-city-0', 'Highly diversified', 'Economic complexity :: Diversified — broad institutional economic base'],
 ];
 /** The liveness anchor of each SILENT pair: a sibling the same town really prints on the same path (the fish row's own
@@ -58,7 +59,7 @@ const GONE = [
 const LIVE = {
   'r2s-famine-hamlet-0': 'Fish & Maritime Produce :: ',
   'r2s-famine-hamlet-2': 'Fish & Maritime Produce :: ',
-  'r2s-famine-city-0': 'Fish & Preserved Produce :: ',
+  'r2s-famine-city-30': 'Fish & Preserved Produce :: ',
   'r2r-hamlet-10': 'Fish & Maritime Produce :: ',
   'r2s-succession_void-hamlet-0': 'Imports metals',
   'r2s-occupied-village-1': 'Imports metals',
@@ -73,28 +74,42 @@ const KEEP = [
   ['18655', 'r2r-village-4', 'Stone Quarrying :: Local quarry provides dressed stone to regional builders'],
   ['07231', 'r2r-town-13', 'Entrepôt Trade :: Transit duties, warehouse fees, and re-export premiums from goods passing through the crossroads.'],
   ['11808', 'r2r-metropolis-10', 'International Commerce :: Revenue from international trade: licensing fees, currency exchange, and commodity brokerage.'],
-  ['20893', 'r2r-town-1', 'The iron carts are three weeks late'],
+  ['20893', 'r2r-town-15', 'The iron carts are three weeks late'],
   // RE-KEYED BY IDENTITY 2026-12-21 (INCOME SHARES 3, the owner's ordered rule: the reckoner lays the income shares, and the second
   // settler asks the label again on the final rows): r2r-city-18's Market Taxes 19% -> 22%, no broad spread, so it reads "Diversified
   // - broad institutional economic base" now; r2r-city-49 is the first city of its case (a broad spread, its leader at 19%)
-  ['10700', 'r2r-city-49', 'Economic complexity :: Highly diversified — multiple major revenue streams'],
+  ['10700', 'r2r-city-13', 'Economic complexity :: Highly diversified — multiple major revenue streams'],
 ];
+
+const stands = (/** @type {any} */ s, /** @type {RegExp} */ re) => (s.institutions || []).some((/** @type {any} */ i) => re.test(String(i.name)));
+/** what each re-keyed seed must hold for its row to ask anything, asserted first @type {Record<string, [string, (s: any) => boolean]>} */
+const PREMISE = {
+  'r2s-famine-city-30': ['a famine, and a row of fish', (s) => [s.stress].flat().some((e) => e?.type === 'famine') && s.economicState.incomeSources.some((/** @type {any} */ e) => e.source === 'Fish & Preserved Produce')],
+  'r2s-politically_fractured-city-53': ['the roster holds its smiths', (s) => stands(s, /smith/i)],
+  'r2r-metropolis-12': ['a harbour master, an airship dock and no water', (s) => stands(s, /harbour master/i) && stands(s, /airship dock/i) && !['river', 'port'].includes(s.config.tradeRouteAccess)],
+  'r2r-town-15': ['iron on the import list', (s) => s.economicState.primaryImports.some((/** @type {string} */ x) => /^iron\b/i.test(x))],
+  'r2r-city-13': ['a broad spread, no leader', (s) => incomeMixPoolKey(s.economicState.incomeSources) === 'INCOME MIX: a broad spread, no leader'],
+};
+/** @type {Record<string, any>} */
+const births = {};
+const held = (/** @type {string} */ seed, /** @type {any} */ s) => { const p = PREMISE[seed]; if (p) expect(p[1](s), `premise: ${seed}: ${p[0]}`).toBe(true); };
 
 const towns = {};
 beforeAll(async () => {
   await loadGenerationLawPayloads();
-  for (const seed of new Set([...GONE, ...KEEP].map((r) => r[1]))) towns[seed] = incomeText(censusBirth(seed));
+  for (const seed of new Set([...GONE, ...KEEP].map((r) => r[1]))) { births[seed] = censusBirth(seed); towns[seed] = incomeText(births[seed]); }
 }, 300_000);
 
 describe('TAIL-DEFECON-3 batch 3: the fish, quarry and diversity lines say only what the record holds', () => {
   for (const [row, seed, gone, instead] of GONE) {
     test(`#${row} ${seed}: not "${gone}"; ${instead === SILENT ? 'silent by design' : `"${instead}"`}`, () => {
+      held(seed, births[seed]);
       expectAbsentWithAnchor(towns[seed], gone, instead === SILENT ? LIVE[seed] : instead, `#${row} ${seed}`);
       if (instead !== SILENT) expect(towns[seed]).toContain(instead);
     });
   }
   for (const [row, seed, kept] of KEEP) {
-    test(`#${row} ${seed} keeps "${kept}"`, () => expect(towns[seed]).toContain(kept));
+    test(`#${row} ${seed} keeps "${kept}"`, () => { held(seed, births[seed]); expect(towns[seed]).toContain(kept); });
   }
 });
 

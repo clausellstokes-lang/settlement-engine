@@ -19,6 +19,7 @@
 import { filterDeclared, lineText } from '../domain/facts/drawDeclared.js';
 import { factsOf } from '../domain/facts/factsOf.js';
 import { getActiveRng } from '../kernel/rngContext.js';
+import { createPRNG } from '../kernel/prng.js';
 import { migrationDirectionOfConfig } from '../domain/migrationDirection.js';
 import { FOOD_IMPORT_RATES, SIEGE_PRODUCTION_KEPT } from '../data/foodImportRates.js';
 import { FOOD_SECURITY_BANDS, FOOD_SECURITY_CUTS, foodSecurityFlagsOf } from '../data/bandLadders.js';
@@ -233,6 +234,7 @@ export function generateFoodSecurity(tier, institutions, config, storesShare = 1
   // would double-count). Golden-shifting (G2).
   if (stresses.includes('wartime'))        { productionMult  *= 0.85; }
   if (stresses.includes('slave_revolt'))   { productionMult  *= 0.80; }
+  if (stresses.includes('monster_pressure')) { productionMult *= 0.85; } // raids keep people from the outlying ground, as a war does
   // WIRING-W0 (R-W7 e): more mouths only where the record declares ARRIVALS (domain/migrationDirection.js).
   if (stresses.includes('mass_migration') && migrationDirectionOfConfig(config) !== 'departures') { consumptionMult *= 1.15; }
 
@@ -247,7 +249,8 @@ export function generateFoodSecurity(tier, institutions, config, storesShare = 1
   // number. Forked into an ISOLATED sub-stream so it never perturbs other
   // economy consumers' RNG; deterministic per seed; a flat 1.0 (no jitter) when
   // no seeded RNG is active (non-pipeline callers stay deterministic).
-  const _cropRng = getActiveRng()?.fork?.('food.cropFortune') || null;
+  // One harvest luck a seed: the food record and every later reading of it draw the same luck, on the stream the birth drew it from.
+  const _cropRng = config._fortuneSeed != null ? createPRNG(String(config._fortuneSeed)).fork('generateEconomy').fork('food.cropFortune') : getActiveRng()?.fork?.('food.cropFortune') || null;
   const cropFortune = _cropRng ? 1 + (_cropRng.random() * 2 - 1) * 0.08 : 1;
   // What the place grows itself: the share of its own need its fields cover, on the part of
   // its need it feeds itself. The hinterland's share (none for a hamlet, half for a
@@ -416,15 +419,18 @@ export function generateFoodSecurity(tier, institutions, config, storesShare = 1
   // as the gap's is (deficitPct above): the record is handed the rounded `magicOffset` this writer publishes, so 0.4 lb
   // of a 32 lb need, published as 0 lb, is no longer a 1 % share "provided by spell or by prayer" beside a reliance of none.
   const staple = stapleOfLand(tier, institutions, config, route, importPct, effectiveRoute, cultureKeys); // STAPLE BUILD 13: read once, before the foodways line, which names its first grain (THE STAPLE, below)
+  // the sources less the rows the staple withheld: a mill that does not stand feeds nobody
+  const standing = stapleWithheld?.length ? foodLandOf(tier, institutions.filter((row) => !stapleWithheld.includes(row)), config, route).foodSources : foodSources;
+  const liveSources = foodSources.filter((source) => standing.includes(source));
   const foodRecord = deriveFoodRecord({
     dailyNeed: pounds.need, dailyProduction: pounds.production,
     importCoverage: pounds.imported, normalImportPct: importPct, magicOffset: pounds.magic, deficitPct, gapPct: gapShare, surplusPct, stressFamine, storageMonths,
     hasGranary: hasAnyGranary,
-    foodSources,
+    foodSources: foodSources.includes('grain') ? foodSources : liveSources, // as drawn beside grain (the mill grinds it, one source); without grain a withheld mill is none
     failedSource,
     famineCutPct: stressFamine ? Math.round((1 - famineKeeps) * 100) : 0,
     foodwaysLine: composeFoodwaysLine({
-      sources: sourcesAFamineLeaves(stapleWithheld?.length ? ((live) => foodSources.filter((source) => live.includes(source)))(foodLandOf(tier, institutions.filter((row) => !stapleWithheld.includes(row)), config, route).foodSources) : foodSources, failedSource), // STAPLE BUILD 8, K9 (N-33 point 2 (i)): THE PRINTED SENTENCE NAMES NO WITHHELD HOUSE, composed from the sources less the withheld rows' (the record's sources stay as drawn); UPKEEP-16 (n): the table does not rest on the source the famine failed
+      sources: sourcesAFamineLeaves(liveSources, failedSource), // STAPLE BUILD 8, K9 (N-33 point 2 (i)): THE PRINTED SENTENCE NAMES NO WITHHELD HOUSE, composed from the sources less the withheld rows'; UPKEEP-16 (n): the table does not rest on the source the famine failed
       cultureLines: cultureFoodwaysOf(config.cultureProfileKey, { tier, population, institutions, config }), // UPKEEP-9: a declared row is kept only where it holds
       identity: `${tier}|${population}|${terrain}|${route}|${config.cultureProfileKey || ''}`,
       market: hasMarket, // COHERENCE-AGREE-3 (F6): the market home (facts/market.js), read by foodLandOf

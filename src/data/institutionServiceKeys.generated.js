@@ -130,6 +130,7 @@ export const INSTITUTION_SERVICE_KEYS = Object.freeze([
   "Cartographer's workshop",
   "Cathedral (10,000+ only)",
   "Charcoal burner",
+  "Household levy",
   "Citizen militia",
   "City granaries",
   "City-state government",

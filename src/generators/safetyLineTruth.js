@@ -13,6 +13,7 @@ import { CRIMINAL_GOVERNANCE_TYPE, criminalSeatGoverns, gangHousesOf } from '../
 import { criminalStructureKeyOf, covertCrimeHeld } from '../domain/facts/criminalStructureKey.js';
 import { watchIsUnpaidRota } from '../domain/facts/guardPay.js';
 import { liveInstitutions } from '../domain/institutions/institutionRoster.js';
+import { SAFE_OPENING } from '../data/safetyDescLines.js';
 /** BAR4-SAFETY (F3): the crime key's own reading of the record's criminal income, for the survival line (`safetyProfile.js`). */
 export { covertCrimeHeld };
 
@@ -300,7 +301,7 @@ export function theocraticEconomyStands(incomeSources, seats) {
  */
 export const CRIME_WAVE_TWINS = Object.freeze({
   safetyDesc: Object.freeze([
-    Object.freeze(['Crime exists but is well-managed. ', 'Crime is on the rise. ']),
+    Object.freeze(['Crime exists but is well-managed. ', 'Crime is on the rise. ']), // the Safe line's other openings: `settleCrimeWaveLines`
     Object.freeze(['Thieves are scarce now; the danger is informers and occupation officials, and the resistance works out of sight.',
       'Theft is rising even under the curfew, and the greater danger is informers and occupation officials; the resistance works out of sight.']),
   ]),
@@ -324,7 +325,8 @@ export function settleCrimeWaveLines(economicState, tensions) {
   for (const [field, pairs] of Object.entries(CRIME_WAVE_TWINS)) {
     const text = sp[field];
     if (typeof text !== 'string') continue;
-    const settled = pairs.reduce((acc, [line, twin]) => acc.replace(line, twin), text);
+    const opening = field === 'safetyDesc' ? SAFE_OPENING.find((row) => text.startsWith(`${lineText(row)} `)) : undefined; // whichever opening the Safe line drew gives way to one
+    const settled = pairs.reduce((acc, [line, twin]) => acc.replace(line, twin), opening ? `Crime is on the rise.${text.slice(lineText(opening).length)}` : text);
     if (settled !== text) changed[field] = settled;
   }
   if (!Object.keys(changed).length) return economicState;

@@ -37,7 +37,7 @@ function inline(file, name){
 const npc = await import(R+'src/data/npcData.js');
 const sie = await import(R+'src/data/stressInstitutionEffects.js');
 const cc = await import(R+'src/domain/crisis/crisisCast.js');
-const ts = await import(R+'src/domain/summary/tonightSheet.js');
+const cw = await import(R+'src/domain/crisis/castWants.js');
 const idv = await import(R+'src/data/institutionDescVariants.js');
 const isv = await import(R+'src/data/institutionServices.js');
 for (const [ak,a] of Object.entries(npc.STRESS_ECONOMIC_EFFECTS)) { add('npcData.STRESS_ECONOMIC_EFFECTS',`${ak}.label`,a.label,{file:'src/data/npcData.js'}); for (const f of ['desc','tension']) for (let i=0;i<a[f].size;i++) add('npcData.STRESS_ECONOMIC_EFFECTS',`${ak}.${f}#${i}`,a[f]({name:'{A}'},{name:'{B}'},i),{file:'src/data/npcData.js'}); }
@@ -45,7 +45,7 @@ for (const k of ['MANNERISMS','SPEECH_PATTERNS','NPC_PERSONALITY_TRAITS','NPC_AG
   walk(`npcData.${k}`,'src/data/npcData.js',npc[k],'');
 walk('stressInstitutionEffects.STRESS_INSTITUTION_EFFECTS','src/data/stressInstitutionEffects.js',sie.STRESS_INSTITUTION_EFFECTS,'');
 for (const k of ['CAST_REASONS','CAST_ABSENCES','STAKE_REASONS']) walk(`crisisCast.${k}`,'src/domain/crisis/crisisCast.js',cc[k],'');
-walk('tonightSheet.CAST_WANTS','src/domain/summary/tonightSheet.js',ts.CAST_WANTS,'');
+for (const k of ['CAST_WANTS','CRISIS_CAST_WANTS']) walk(k === 'CAST_WANTS' ? 'tonightSheet.CAST_WANTS' : `castWants.${k}`,'src/domain/crisis/castWants.js',cw[k],'');
 walk('npcGenerator.STRESS_GOALS','src/generators/npcGenerator.js',inline('src/generators/npcGenerator.js','STRESS_GOALS'),'');
 walk('npcGenerator.STRESS_GOAL_OVERRIDES','src/generators/npcGenerator.js',inline('src/generators/npcGenerator.js','STRESS_GOAL_OVERRIDES'),'');
 // Repaired (SW-6 second seat, 2026-11-09): RELATIONSHIP_STRENGTHS moved to people/ties.js (141383cd4) and CORRUPT_SHORT_GOAL to

@@ -324,8 +324,9 @@ describe('HistoryTab — the scarcity tension names the good the record holds sh
     beforeAll(async () => { await loadGenerationLawPayloads(); });
     const bear = (/** @type {any} */ config, /** @type {string} */ seed) => generateSettlementPipeline(birthConfig(config), null, { seed, customContent: {} });
     const scarcityOf = (/** @type {any} */ town) => town.history.currentTensions.find((/** @type {any} */ t) => t.type === 'resource_scarcity');
-    it('V dp-city-21 (granary, about nine months of grain; the short good grain): the stored sentence prints, grain is not named', () => {
-      const town = bear({ ...DEFAULT_CONFIG, settType: 'city', _randomizePriorities: true }, 'dp-city-21');
+    it('V dp-city-47 (granary, about nine months of grain; the short good grain): the stored sentence prints, grain is not named', () => {
+      // RE-KEYED 2026-12-23 (RUN 22): was dp-city-21; its granary and its short good read otherwise now; the lowest of the family with the nine months, the short grain and this sentence: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
+      const town = bear({ ...DEFAULT_CONFIG, settType: 'city', _randomizePriorities: true }, 'dp-city-47');
       expect(foodStoresWords(town.economicState.foodSecurity.foodRecord)).toBe('Stores: a granary, about nine months of grain.');
       expect(criticalImportRow(town.resourceAnalysis.imports)?.good).toBe('grain');
       expect(scarcityOf(town).description).toBe(LIVE);

@@ -31,6 +31,7 @@ import { renderHistoryTemplate } from '../../src/generators/historyTemplate.js';
 import { shapeYieldingKey } from '../../src/domain/facts/shapingEvent.js';
 import { generalDeskLines } from '../../src/components/new/generalDeskRead.js';
 import { SEAT_CONTESTED_STANDING } from '../../src/generators/power/factionStanding.js';
+// RE-KEYED 2026-12-23 (RUN 14; the forge's figures were set for the opening, and every seed deals another settlement): born under law 2, as here, the lowest of the same family by each case's own predicate: (b) bar0-metropolis-calm-rand-21 -> 161 (a wild-magic event that marked the temple district, and its tension: the one of 200); (e) r2r-city-75, 18, 30 -> 23, 27, 72 (39 stands), r2r-metropolis-122, 56 -> 17, 32, r2s-infiltrated-metropolis-33 -> 24; (e2) r2s-infiltrated-hamlet-0 -> 594 (under law 1 accepted at the history step and Tolerated at the end: the one of 600); (h) r2r-village-43 -> 8 (8 24 47 52)
 // RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: r2s-religious_conversion-town-62 -> r2s-religious_conversion-town-241
 
 const SIZE = '(thorp|hamlet|village|town|city|metropolis)';
@@ -82,7 +83,7 @@ describe('BAR4-HISTORY T1: one past event, one telling', () => {
   });
 
   it('(b) C24951: the read town places its surge once, in the temple district (red at the base)', () => {
-    const h = born('bar0-metropolis-calm-rand-21').history;
+    const h = born('bar0-metropolis-calm-rand-161').history;
     const ev = h.historicalEvents.find((/** @type {any} */ e) => e.templateType === 'wild_magic');
     const tn = h.currentTensions.find((/** @type {any} */ t) => t.type === 'wild_magic');
     expect(ev.description).toMatch(/marked the temple district/); // KEEP: the past event's own place
@@ -96,9 +97,9 @@ describe('BAR4-HISTORY T1: one past event, one telling', () => {
     expect(place).toBe('the temple district');
     const render = (/** @type {string} */ form) => renderHistoryTemplate(form, { '{quarter}': place });
     const canonical = HISTORICAL_EVENTS_DATA.find((e) => e.type === 'wild_magic')?.description;
-    const chosen = render(tensionWording({ type: 'wild_magic', description: String(canonical) }, { _seed: 'bar0-metropolis-calm-rand-21' }));
+    const chosen = render(tensionWording({ type: 'wild_magic', description: String(canonical) }, { _seed: 'bar0-metropolis-calm-rand-161' }));
     expect(tn.description).toBe(chosen === ev.description ? historyDescVariantsOf('wild_magic').map(render).find((t) => t !== ev.description) : chosen);
-    expect(oneEventOneTellingInstances(born('bar0-metropolis-calm-rand-21'))).toEqual([]);
+    expect(oneEventOneTellingInstances(born('bar0-metropolis-calm-rand-161'))).toEqual([]);
   });
 
   it('(c) the zero: no town of the fired set or the stride gives one past event two places or two ages', () => {
@@ -120,7 +121,7 @@ describe('BAR4-HISTORY T1: one past event, one telling', () => {
   // of its own family of 200 not already listed (r2r-city: 18 30 39 75 196; r2r-metropolis: 56 122; r2s-infiltrated-
   // metropolis: 33 70 ...). r2s-religious_conversion-city holds the case on 0 of 500 lit (0 approved), so its row takes the
   // same stress at the next size down that holds it, r2s-religious_conversion-town-62 (the lowest of 100; was city-1).
-  const HELD_AT_BASE = ['r2r-city-75', 'r2r-city-18', 'r2r-city-30', 'r2r-city-39', 'r2r-metropolis-122', 'r2r-metropolis-56', 'r2s-infiltrated-metropolis-33', 'r2s-religious_conversion-town-241'];
+  const HELD_AT_BASE = ['r2r-city-23', 'r2r-city-27', 'r2r-city-72', 'r2r-city-39', 'r2r-metropolis-17', 'r2r-metropolis-32', 'r2s-infiltrated-metropolis-24', 'r2s-religious_conversion-town-241'];
   it('(e) C26792: an accepted seat\'s legitimacy tension says most accept it (red at the base in each of the eight)', () => {
     const twins = new Set(Object.values(LEGITIMACY_HELD_TWINS));
     const failures = collectSeedFailures(HELD_AT_BASE, (seed) => {
@@ -133,9 +134,9 @@ describe('BAR4-HISTORY T1: one past event, one telling', () => {
     expectNoSeedFailures(failures, 'C26792: no "widely questioned" beside an accepted seat');
   }, 300000);
 
-  it('(e2) C26792: the twin prints only beside an accepted seat (r2s-infiltrated-hamlet-0: accepted at the history step, Tolerated at the end)', () => {
+  it('(e2) C26792: the twin prints only beside an accepted seat (r2s-infiltrated-hamlet-594: accepted at the history step, Tolerated at the end)', () => {
     const twins = new Set(Object.values(LEGITIMACY_HELD_TWINS));
-    const failures = collectSeedFailures(['r2s-infiltrated-hamlet-0', ...STRIDE], (seed) => {
+    const failures = collectSeedFailures(['r2s-infiltrated-hamlet-594', ...STRIDE], (seed) => {
       const s = born(seed);
       const twinned = s.history.currentTensions.filter((/** @type {any} */ t) => twins.has(t.description) || (t.plotHooks || []).some((/** @type {string} */ h) => twins.has(h)));
       expect(twinned.length === 0 || s.powerStructure.publicLegitimacy.isApproved === true).toBe(true);
@@ -147,7 +148,7 @@ describe('BAR4-HISTORY T1: one past event, one telling', () => {
     // the fortune law's merits only add to the seat's standing after the history step (FLIP-LIST-B s.1: +10, no base score
     // moves), so a seat read accepted there ends accepted. Under both laws at 1 the hamlet is accepted at the history step and
     // Tolerated at the end (probed), so its own form, true there, prints. The lit STRIDE arm above is the guard lit.
-    const lawOne = generateSettlementPipeline({ ...cfgFor('r2s-infiltrated-hamlet-0'), _seatLawVersion: 1, _fortuneLawVersion: 1 }, null, { seed: 'r2s-infiltrated-hamlet-0', customContent: {} });
+    const lawOne = generateSettlementPipeline({ ...cfgFor('r2s-infiltrated-hamlet-594'), _seatLawVersion: 1, _fortuneLawVersion: 1 }, null, { seed: 'r2s-infiltrated-hamlet-594', customContent: {} });
     expect(lawOne.powerStructure.publicLegitimacy.label, 'anchored: under law 1 the seat ends Tolerated').toBe('Tolerated');
     expect(lawOne.history.currentTensions.find((/** @type {any} */ t) => t.type === 'legitimacy_crisis').description).toMatch(/openly and widely questioned/); // KEEP: its own form, true there
   }, 300000);
@@ -190,7 +191,7 @@ describe('BAR4-HISTORY T1: one past event, one telling', () => {
   // predicate (power/factionStanding.js's contested rung: the coup reading Contested with the rank-1 power its first
   // challenger, a governing first power, the top two's gap over 6, the rank-1 power not the seat's holder apart), never by the
   // line's words: the lowest of its own family of 200 (village-21; rand-5). Was village-0 and rand-110.
-  const CONTESTED_AT_BASE = ['r2r-village-43', 'r2s-religious_conversion-village-21', 'bar0-hamlet-under_siege-rand-101', 'bar0-hamlet-under_siege-rand-108', 'bar0-city-under_siege+famine-rand-5'];
+  const CONTESTED_AT_BASE = ['r2r-village-8', 'r2s-religious_conversion-village-21', 'bar0-hamlet-under_siege-rand-101', 'bar0-hamlet-under_siege-rand-108', 'bar0-city-under_siege+famine-rand-5'];
   it('(h) C14176: the rank-1 power that could take a Contested seat says so (red at the base in each)', () => {
     const failures = collectSeedFailures(CONTESTED_AT_BASE, (seed) => {
       const f = born(seed).powerStructure.factions;

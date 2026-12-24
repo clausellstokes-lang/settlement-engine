@@ -74,6 +74,13 @@ const arrivalLineIn = (s, lines) => {
 const PEOPLE_LINES = Object.values(PEOPLE_POOLS).flat();
 const SENSE_LINES = SENSE_POOLS.flatMap((/** @type {any} */ x) => [...(x.lines || []), ...(x.dominant || [])]);
 
+/*
+ * RE-KEYED 2026-12-23 (RUN 17; the forge's figures were set for the opening: 3f08e515fe the past, 3d544685b9 how a place is ruled, d4c98b156a the cultures): the lowest seed of the
+ * same family that draws the line this file refuses and has it refused, read in a scratch forge that lists the refusals: item C rww-city-calm-1 -> 23; item D
+ * rpf-thorp-occupied-13 -> 0, rr2s-village-calm-port-1 -> 22; item E rww-village-religious_conversion-1 -> 19, rpf-village-occupied-13 -> 59; item G
+ * rww-village-under_siege-1 -> 4, rpf-hamlet-occupied-13 -> rww-hamlet-calm-6 (an occupied hamlet is ruled by its occupiers now, never by a council: the next
+ * family of this file). rww-metropolis-infiltrated-1 still refuses the hunt; its anchor is the tension it carries today.
+ */
 /** A reader's town re-born in the app's own shape (the seed's tier and ticked crises). */
 const born = (/** @type {string} */ seed) => {
   const [, settType, crises, route] = /** @type {RegExpMatchArray} */ (seed.match(/^r[a-z0-9]+-(\w+?)-([a-z_+]+)(?:-([a-z_]+))?-\d+$/));
@@ -136,10 +143,10 @@ describe('W2-FIX-DATA-HISTORY item C: the occupation\'s legacy only where the ti
   // GUARDS: the readers' own towns with no occupation on the timeline (a thorp under a siege, ww-254; a calm city, ww-752..756)
   /** a phrase each guard town's own current tensions print (the liveness anchor of the JSON the negative reads) */
   const TENSION_ANCHOR = /** @type {Record<string, string>} */ ({
-    'rww-thorp-under_siege-1': 'has no dependable trade route', 'rww-city-calm-1': 'Crime is rising faster than those in charge can answer it',
+    'rww-thorp-under_siege-1': 'has no dependable trade route', 'rww-city-calm-23': 'Proof of official graft has come to light',
     'rww-hamlet-under_siege-1': 'has no dependable trade route',
   });
-  for (const seed of ['rww-thorp-under_siege-1', 'rww-city-calm-1', 'rww-hamlet-under_siege-1']) {
+  for (const seed of ['rww-thorp-under_siege-1', 'rww-city-calm-23', 'rww-hamlet-under_siege-1']) {
     it(`${seed}: no tension speaks of collaborators or an occupier, and the town keeps a tension`, () => {
       const s = born(seed);
       expect(s.history.historicalEvents.some((/** @type {any} */ e) => e.templateType === 'occupation_legacy'), 'no occupation on the timeline').toBe(false);
@@ -203,16 +210,17 @@ describe('W2-FIX-DATA-HISTORY item D: a culture detail of a larger place does no
     'rww-thorp-under_siege-1': ['fenced garden plots', 'Nets hang drying on poles'],
     // RE-KEYED BY IDENTITY 2026-11-20 (L2): was 'Barrels of salt fish stand stacked by the water'; the sense draw moved to an appended line
     'rww-hamlet-succession_void-1': ['planted courtyards', null],
-    'rpf-thorp-occupied-13': ['deep eaves shade the open ground', 'notices are posted in two languages'],
+    'rpf-thorp-occupied-0': ['deep eaves shade the open ground', 'notices are posted in two languages'],
     // RE-KEYED BY IDENTITY 2026-11-20 (L2): was 'Porters bent under loaded frames'; the people draw moved to an appended line
     'rw3-thorp-famine-1': ['a raised path and a water channel', null],
-    'rr2s-village-calm-port-1': ['households cluster around shared wells', 'Households cluster around shared wells'],
+    'rr2s-village-calm-port-22': ['planted courtyards divide public from household space', 'planted courtyards divide public from household space'],
   });
   // GUARDS: the readers' small towns that printed a larger place's detail at the base
-  for (const seed of ['rww-thorp-under_siege-1', 'rww-hamlet-succession_void-1', 'rpf-thorp-occupied-13', 'rw3-thorp-famine-1', 'rr2s-village-calm-port-1']) {
+  for (const seed of ['rww-thorp-under_siege-1', 'rww-hamlet-succession_void-1', 'rpf-thorp-occupied-0', 'rw3-thorp-famine-1', 'rr2s-village-calm-port-22']) {
     it(`${seed}: its detail (record, PDF, arrival) names no larger place's ground, and it keeps one`, () => {
       const s = born(seed);
       expect(['thorp', 'hamlet', 'village']).toContain(s.tier);
+      if (/-(?:0|22)$/.test(seed)) expect(Object.values(CULTURE_LINE_SIBLINGS).some(([, twin]) => twin?.text === s.culturalIdentity.architecturalDetail), `premise: ${seed}: a small place's twin stands for a larger place's detail`).toBe(true);
       for (const w of LARGE_WORDS) expectAbsentWithAnchor(String(s.culturalIdentity.architecturalDetail), w, PRINTS[seed][0], `${seed} detail`);
       const arrivalAnchor = PRINTS[seed][1] ?? arrivalLineIn(s, [...PEOPLE_LINES, ...SENSE_LINES]);
       expect(arrivalAnchor, `${seed}: a line of the arrival's own pools prints`).toBeTruthy();
@@ -280,10 +288,10 @@ describe('W2-FIX-DATA-HISTORY item E: the resource events and two timeline hooks
   // GUARDS: the readers' towns that printed them at the base
   for (const [seed, words, anchor] of /** @type {const} */ ([
     // [seed, the words (each was a plain-literal alternation), a phrase its own history prints]
-    ['rww-village-religious_conversion-1', ['Civic buildings or a cathedral', "Quarrymen's guild"], 'its larger houses raised from local quarry stone'], // ww-90, a village of 89
+    ['rww-village-religious_conversion-19', ['Civic buildings or a cathedral', "Quarrymen's guild"], 'its larger houses raised from local quarry stone'], // ww-90, a village of 89
     ['rw3-thorp-famine-1', ['the guilds negotiated'], 'the major farming families agreed'],
     ['rww-hamlet-succession_void-1', ['controls extraction', 'original mining contract', 'Fortified extraction sites', 'affected district'], 'who holds those rights to this day'],
-    ['rpf-village-occupied-13', ['A healer who profited'], 'The Occupation'],
+    ['rpf-village-occupied-59', ['A healer who profited'], 'The Plague Years'], // the past plague, whose hooks would carry the healer
   ])) {
     it(`${seed}: no history line names what the town lacks`, () => {
       const s = born(seed);
@@ -332,12 +340,13 @@ describe('W2-FIX-DATA-HISTORY item G: the succession, the shortage, the purge an
   });
   for (const [seed, words, anchor] of /** @type {const} */ ([
     // [seed, the words (each was a plain-literal alternation), a phrase its own current tensions print]
-    ['rpf-hamlet-occupied-13', ['The ailing ruler wants a final errand'], "Rising water is the settlement's standing fear"], // pf-160: a Household Council
-    ['rww-village-under_siege-1', ['A warehouse full of the scarce goods'], 'A store of the scarce goods is being kept off the market on purpose'], // ww-1230: no warehouse
-    ['rww-metropolis-infiltrated-1', ['Talk of enemy agents in the settlement', 'enemy agents within the settlement'], 'Crime is rising faster than those in charge can answer it'], // ww-1261: nobody there knows
+    ['rww-hamlet-calm-6', ['The ailing ruler wants a final errand'], 'Who will lead next is the quarrel of the day'], // pf-160's case: an Elder Council, and the succession quarrel whose hooks would carry it
+    ['rww-village-under_siege-4', ['A warehouse full of the scarce goods'], 'A store of the scarce goods is being kept off the market on purpose'], // ww-1230: no warehouse
+    ['rww-metropolis-infiltrated-1', ['Talk of enemy agents in the settlement', 'enemy agents within the settlement'], 'A dispute over the terms of trade with a partner settlement'], // ww-1261: nobody there knows
   ])) {
     it(`${seed}: no such line, and the town keeps a tension`, () => {
       const s = born(seed);
+      if (seed === 'rww-hamlet-calm-6') expect(s.powerStructure.government, 'premise: rww-hamlet-calm-6: ruled by a council').toBe('Elder Council');
       // the current tensions (the infiltration's past Purge may stand on the timeline: a town may have hunted agents before)
       for (const w of words) expectAbsentWithAnchor(JSON.stringify(s.history.currentTensions), w, anchor, seed);
       expect(s.history.currentTensions.length).toBeGreaterThan(0);

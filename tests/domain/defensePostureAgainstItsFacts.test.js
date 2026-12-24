@@ -42,8 +42,10 @@ const types = (s) => (Array.isArray(s.stress) ? s.stress : s.stress ? [s.stress]
  * Muulcoba keep their identity (both still occupied, the strong pool still struck: Muulcoba at peace would draw it);
  * the two hamlets are replaced by the nearest calm hamlets whose bar reads Strong over a Vulnerable badge.
  */
-const SEEDS = ['rr3-metropolis-occupied-rand-2', 'rr3-town-occupied-rand-1', 'rr3-city-occupied-rand-0', 'rr3-metropolis-occupied-rand-0', 'rv2-calm-hamlet-20', 'rv2-calm-hamlet-50'];
-const KEEPS = 'rr3-city-indebted-rand-1';
+// RE-KEYED 2026-12-23 (RUN 19; 3d53e4737e, what stands where): rr3-metropolis-occupied-rand-2 and -0 read Well-Defended now; the lowest two of the family, occupied, with a Strong bar and
+// a Fortress badge, are -14 and -36
+const SEEDS = ['rr3-metropolis-occupied-rand-14', 'rr3-town-occupied-rand-1', 'rr3-city-occupied-rand-0', 'rr3-metropolis-occupied-rand-36', 'rv2-calm-hamlet-20', 'rv2-calm-hamlet-50'];
+const KEEPS = 'rr3-city-indebted-rand-4'; // RE-KEYED 2026-12-23 (RUN 19; 3d53e4737e, what stands where): rand-1 draws another pool now; the lowest of the family on the strong pool
 /**
  * The reverse guard alone (a Well-Defended badge beside a Weak bar, at peace). It was Ingili's own record with its
  * occupation lifted; Ingili reads a Strong bar now, and no town of 900 births read for this seat (rr3, eight crises,
@@ -51,8 +53,10 @@ const KEEPS = 'rr3-city-indebted-rand-1';
  * So it is a MADE record, as the walls arm below is (ruling (e)): rr3-town-calm-rand-2 (Well-Defended, readiness 57, at
  * peace, draws the strong pool) with ONLY its Invasion & War score set inside the Weak band.
  */
-const WEAK_BAR_FROM = 'rr3-town-calm-rand-2';
-const LIFTED = 'rr3-town-calm-rand-2 with its Invasion & War bar made Weak';
+// RE-KEYED 2026-12-23 (RUN 19; 3d53e4737e, what stands where): rr3-town-calm-rand-2 reads Defensible now; the lowest calm town of the family that is Well-Defended and draws the strong
+// pool is rr3-town-calm-rand-6
+const WEAK_BAR_FROM = 'rr3-town-calm-rand-6';
+const LIFTED = 'rr3-town-calm-rand-6 with its Invasion & War bar made Weak';
 const WEAK_MILITARY = 30;
 const ARM = [...SEEDS, LIFTED];
 const TOWNS = {};
@@ -71,10 +75,10 @@ describe('the posture line against the facts beside it (F1, both directions of L
     const failures = collectSeedFailures(SEEDS, (seed) => {
       const s = TOWNS[seed]; const bar = barOf(seed); const occupied = types(s).includes('occupied');
       const want = {
-        'rr3-metropolis-occupied-rand-2': occupied && bar === 'STRONG' && s.defenseProfile.readiness.label === 'Fortress',
+        'rr3-metropolis-occupied-rand-14': occupied && bar === 'STRONG' && s.defenseProfile.readiness.label === 'Fortress',
         'rr3-town-occupied-rand-1': occupied && bar === 'ADEQUATE' && s.defenseProfile.readiness.label === 'Well-Defended',
         'rr3-city-occupied-rand-0': occupied && bar === 'STRONG' && s.defenseProfile.readiness.label === 'Well-Defended',
-        'rr3-metropolis-occupied-rand-0': occupied && bar === 'STRONG' && s.defenseProfile.readiness.label === 'Fortress',
+        'rr3-metropolis-occupied-rand-36': occupied && bar === 'STRONG' && s.defenseProfile.readiness.label === 'Fortress',
         'rv2-calm-hamlet-20': bar === 'STRONG',
         'rv2-calm-hamlet-50': bar === 'STRONG',
       }[seed];
@@ -97,7 +101,7 @@ describe('the posture line against the facts beside it (F1, both directions of L
   // still draws the line tip's pool beside the Weak bar, so the reverse guard keeps its own arm. (TAIL-CORPUS-DEF-5: the
   // reverse guard's record is the made one above; its source town at its own Strong bar draws the strong pool.)
   test('beside a Weak bar the posture draws the line tip\'s pool; a Well-Defended town at peace keeps the strong pool', () => {
-    expect(postureOf('rr3-metropolis-occupied-rand-2')?.beside ?? null).toBe(null);
+    expect(postureOf('rr3-metropolis-occupied-rand-14')?.beside ?? null).toBe(null);
     expect([barOf(LIFTED), TOWNS[LIFTED].defenseProfile.readiness.label, types(TOWNS[LIFTED]).length]).toEqual(['WEAK', 'Well-Defended', 0]);
     expect(postureOf(WEAK_BAR_FROM)?.rung?.provenance?.poolKey).toBe('readiness STRONG');
     expect(postureOf(LIFTED)?.rung?.provenance?.poolKey).toBe('readiness ADEQUATE');
@@ -140,7 +144,8 @@ describe('under an occupation the posture row is silent (ruling (c))', () => {
 const UNWALLED = ['r2r-town-52', 'rr3-town-religious_conversion-rand-1', 'rr3-town-occupied-rand-1'];
 // TAIL-CORPUS-DEF-4 (U2, 2026-11-15): re-keyed by identity: rand-4 now draws DS-DEF-1 readiness STRONG v6, the threat line
 // 7a2774754 / 47f8bdd8e (W2-WRITE-3) added; rand-8 is a walled monster-pressure town with its watch that keeps the line
-const WALLED_KEEPS = 'rr3-town-monster_pressure-rand-8';
+// RE-KEYED 2026-12-23 (RUN 19; 3d53e4737e, what stands where): rand-8 draws another pool now; the lowest walled one with its watch that keeps the line is rand-16
+const WALLED_KEEPS = 'rr3-town-monster_pressure-rand-16';
 const NAMES_WORKS = /the works are kept up|the approaches are watched/;
 /** The watch half alone: the walled town's own record with its watch and garrison taken off the roster. */
 const UNWATCHED_FROM = 'rr3-town-slave_revolt-rand-5';
@@ -154,7 +159,7 @@ const offTheRoster = (s) => ({ ...s, institutions: (s.institutions || []).filter
  * record with ONLY its walls taken off the roster, so that 'no walls' alone keeps the line off: its watch stands, no
  * siege, no occupation, the guard not on paper, its supply not short. The plant ('no walls' off) reds it.
  */
-const UNWALLED_MADE = 'rr3-town-monster_pressure-rand-4 with its walls taken off the roster';
+const UNWALLED_MADE = 'rr3-town-monster_pressure-rand-16 with its walls taken off the roster';
 const wallsOffTheRoster = (s) => ({ ...s, institutions: (s.institutions || []).filter((inst) => !standingDefenseForces({ ...s, institutions: [inst] }).walls.present) });
 const recordSeed = (seed) => (seed === UNWATCHED ? UNWATCHED_FROM : seed === UNWALLED_MADE ? WALLED_KEEPS : seed);
 describe('a posture line that names works or a watch reads the roster (F3)', () => {
@@ -195,7 +200,8 @@ describe('a posture line that names works or a watch reads the roster (F3)', () 
 // held, the pay held), "… chronically underpaid and poorly equipped …" (the force held), "… exist(s) on paper." (the pay
 // held); the tier itself (the fact the strike reads) is unchanged. rr3-town-insurgency-rand-2 reads Defensible now; the
 // nearest town of the shape (the tier, a Well-Defended badge, no siege or occupation) is rr3-city-calm-rand-17.
-const ON_PAPER = ['rr3-city-calm-rand-17', 'rr3-city-plague_onset-rand-5', 'rr3-metropolis-calm-rand-2'];
+// RE-KEYED 2026-12-23 (RUN 19; d2c40b09df, safe or dangerous): rr3-city-calm-rand-17 reads Defensible now; the lowest calm city of the shape is rr3-city-calm-rand-35
+const ON_PAPER = ['rr3-city-calm-rand-35', 'rr3-city-plague_onset-rand-5', 'rr3-metropolis-calm-rand-2'];
 const LOWEST_TIER = /exists? on paper|chronically underpaid and poorly equipped|take bribes from whoever has coin/;
 describe('no strong posture beside a guard that exists on paper', () => {
   beforeAll(() => { for (const seed of ON_PAPER) TOWNS[seed] = TOWNS[seed] || birth(seed); }, 300000);
@@ -226,7 +232,9 @@ describe('no strong posture beside a guard that exists on paper', () => {
 // religious_conversion, calm; 0..24) prints the strong pool beside a short Invasion row. They are replaced by the
 // nearest towns of the shape (a city whose badge would draw the strong pool and whose Invasion row goes short; no famine
 // town or city of those 200 goes short): rr3-city-calm-rand-11 (Fortress) and rr3-city-wartime-rand-4 (Well-Defended).
-const SHORT = ['rr3-town-religious_conversion-rand-1', 'rr3-city-calm-rand-11', 'rr3-city-wartime-rand-4'];
+// RE-KEYED 2026-12-23 (RUN 19; 3f08e515fe, the past): rr3-city-calm-rand-11 is no longer short; the lowest calm city whose Invasion row goes short under a badge that would
+// draw the strong pool is rr3-city-calm-rand-15
+const SHORT = ['rr3-town-religious_conversion-rand-1', 'rr3-city-calm-rand-15', 'rr3-city-wartime-rand-4'];
 const GOES_SHORT = /make do|the defenders go short|worse off|runs short/;
 describe('no strong posture beside a defence short of supply', () => {
   beforeAll(() => { for (const seed of SHORT) TOWNS[seed] = TOWNS[seed] || birth(seed); }, 300000);

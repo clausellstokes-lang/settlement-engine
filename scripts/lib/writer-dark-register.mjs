@@ -445,24 +445,11 @@ export const WRITER_DARK_REGISTER = Object.freeze([
   // `isolationSupport.{magicDependent, requiredCapacity}` on the Viability tab, the same key names are read inside
   // the web-display closure and both twins grade LIT-NAME, not DARK. Retired with that cause; the validator's read
   // is unchanged.
-  Object.freeze({
-    identity: 'cascadeAdded on charter',
-    key: 'cascadeAdded',
-    shape: 'charter',
-    writer: 'src/generators/cascadeGenerator.js',
-    reason: 'engine-internal',
-    consumer: Object.freeze({
-      file: 'src/domain/generationOwnership.js',
-      symbol: 'hasCascadeProvenance, the provenance law that reads the stamp on an institution record',
-    }),
-    why: 'The cascade provenance stamp, carried on the defence profile\'s charter bucket because that bucket '
-      + 'holds the institution rows themselves (defenseInstitutionBuckets.js filters the roster by '
-      + 'reference). Its reader is the provenance law hasCascadeProvenance, which reads the stamp on an '
-      + 'institution record so regeneration and the borrowed-seat clear know the row arrived by a cascade '
-      + 'roll. Plumbing, not a fact about the town; the bucket\'s own saved copy is not re-read.',
-    charter: 'ODQ §934.105 (the cloud chair\'s WIRING ruling R-W2, 2026-11-07, WIRING-RULINGS-2026-11-07.md; lane '
-      + 'W6, section DEF), consumer PLAUSIBLE at src/domain/generationOwnership.js:119',
-  }),
+  // 2026-12-23 (DIAL 7): `cascadeAdded on charter` LEFT this register by clause S. MEASURED: the corpus holds 207 charter rows with
+  // twelve keys and none of them is the stamp: since 3d53e4737e (the everyday trades stand by their own chance, the rest gives way) no
+  // chartered hall of the corpus arrives by a cascade roll. COVERAGE WAS LOST, NOT REACH: the writer and hasCascadeProvenance stand
+  // unchanged, and the garrison, the walls, the magic and the roster itself still carry the stamp under their rows. If a seed brings
+  // it back it is judged DARK and refused until its row is written again (the row's words: this file at f86e58fae).
   Object.freeze({
     identity: 'cascadeAdded on garrison',
     key: 'cascadeAdded',

@@ -242,8 +242,26 @@ const FARE_BOUNDS = Object.freeze({
   famine: Object.freeze(['critical', 'collapsed']),
 });
 
+/** How much more than it needs, in percent, a place must grow before its tables are said to be full. */
+const PLENTY_FROM = 10;
+
 /**
- * THE FARE BAND (R24-A2, R24d): the production band, placed within the bound the page's printed food band sets.
+ * What the record says of the food over, of the word on safety and of the crises that stand.
+ * @param {DailyLifeSettlement} s @returns {{ foodOver: number, safety: string, crises: Set<string> }}
+ */
+function printedOf(s) {
+  const eco = /** @type {{ foodSecurity?: { foodRecord?: { surplusPct?: unknown } }, safetyProfile?: { safetyLabel?: unknown } } | undefined} */ (s.economicState);
+  const { stress } = /** @type {{ stress?: { type?: unknown } | Array<{ type?: unknown }> }} */ (s);
+  return {
+    foodOver: Number(eco?.foodSecurity?.foodRecord?.surplusPct),
+    safety: String(eco?.safetyProfile?.safetyLabel ?? '').trim(),
+    crises: new Set([stress].flat().map((crisis) => String(crisis?.type ?? ''))),
+  };
+}
+
+/**
+ * THE FARE BAND (R24-A2, R24d): the production band, placed within the bound the page's printed food band sets. A place the page
+ * calls fed eats its fill, and has plenty only where its own harvest stands `PLENTY_FROM` over its need.
  * @param {DailyLifeSettlement} s
  * @param {DailyLifeContext} ctx
  * @returns {string}
@@ -253,6 +271,9 @@ function fareBandOf(s, ctx) {
   const printed = Object.keys(FARE_BOUNDS).find((p) => atomHolds(`food: = ${p}`, factsFor(s)) === true);
   const at = FARE_LADDER.indexOf(band);
   if (!printed || at < 0) return band;
+  if (printed === 'secure' || printed === 'surplus') {
+    return at <= FARE_LADDER.indexOf('adequate') && printedOf(s).foodOver >= PLENTY_FROM ? 'surplus' : 'adequate';
+  }
   const [most, least] = FARE_BOUNDS[/** @type {keyof typeof FARE_BOUNDS} */ (printed)].map((b) => FARE_LADDER.indexOf(b));
   return FARE_LADDER[Math.min(Math.max(at, most), least)];
 }
@@ -622,7 +643,9 @@ function deriveCommonerResentmentsDm(s, ctx) {
   /** @type {SlotReference[]} */
   const refs = [];
   const score = ctx.causal.scores.criminal_opportunity ?? 50;
-  const branch = CRIME_RUNGS.find(([, at]) => score >= at)?.[0];
+  const printedSafe = /^(?:Very )?Safe$/.test(printedOf(s).safety);
+  // where the page calls the place safe, only the higher rung's crime is complained of
+  const branch = CRIME_RUNGS.find(([rung, at]) => score >= at && !(printedSafe && rung === 'crime55'))?.[0];
   let text = '';
   // D4C-1: derived after the public eight (`deriveDailyLife`), it avoids a condition they stated; it never changes them
   if (branch && !statedAlready(OWNER_ONLY_DAILY_LIFE_SLOT, branch, ctx.stated)) {
@@ -878,6 +901,17 @@ function beatSayable(s, name) {
 const recentBranch = (branch) => (Object.hasOwn(RECENT_CHANGES, branch) ? /** @type {keyof typeof RECENT_CHANGES} */ (branch) : null);
 
 /**
+ * What a crisis leaves behind at the birth whose lines here speak of something else: a debt as taxes lost, a split between the powers
+ * as an office nobody obeys, raids as a war. The crisis tells itself on its own pages, so these are not said.
+ * @type {Readonly<Record<string, (crises: Set<string>) => boolean>>}
+ */
+const SPEAKS_OF_ANOTHER = Object.freeze({
+  regional_tax_revenue_disruption: (crises) => crises.has('indebted'),
+  regional_authority_instability: (crises) => crises.has('politically_fractured'),
+  war_pressure: (crises) => crises.has('monster_pressure') && !crises.has('wartime') && !crises.has('under_siege'),
+});
+
+/**
  * @param {DailyLifeSettlement} s
  * @param {DailyLifeContext} ctx
  * @returns {DailyLifeSlot}
@@ -911,7 +945,9 @@ function deriveRecentChanges(s, ctx) {
   }
 
   const fresh = ctx.conditions.filter((c) => (c.duration?.elapsedTicks ?? 0) < 2);
+  const { crises } = printedOf(s);
   for (const c of fresh.slice(0, 2)) {
+    if (c.triggeredAt?.sourceEventType === 'GENERATION' && SPEAKS_OF_ANOTHER[c.archetype]?.(crises)) continue;
     const branch = recentBranch(`condition.${c.archetype}`);
     if (!branch || taken.includes(branch)) continue;
     const text = say(branch);

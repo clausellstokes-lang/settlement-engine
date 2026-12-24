@@ -152,3 +152,33 @@ export function jobRungAtTier(job, tier, jobsOf) {
   const all = [...ladder.values()];
   return Object.freeze({ rung: 1, of: Math.max(...all.map((r) => r.of)) });
 }
+
+/** Every name above a house on its ladders, by its lowered name; derived once. @type {Map<string, Set<string>> | null} */
+let ABOVE = null;
+/** @param {string} lowered @returns {ReadonlySet<string>} */
+const aboveOf = (lowered) => {
+  if (!ABOVE) {
+    const above = /** @type {Map<string, Set<string>>} */ (new Map());
+    const climb = (/** @type {string} */ name) => {
+      const held = above.get(name);
+      if (held) return held;
+      const out = /** @type {Set<string>} */ (new Set());
+      above.set(name, out);
+      for (const [lesser, greater] of UPGRADE_CHAINS) if (lesser.toLowerCase() === name) { out.add(greater.toLowerCase()); for (const n of climb(greater.toLowerCase())) out.add(n); }
+      return out;
+    };
+    for (const name of new Set(UPGRADE_CHAINS.flat())) climb(name.toLowerCase());
+    ABOVE = above;
+  }
+  return ABOVE.get(lowered) || new Set();
+};
+
+/**
+ * A ROSTER WITHOUT ITS LESSER RUNGS: a house is left out where a greater house of its own ladder stands beside it (a small
+ * prison beside the large one). A house on no ladder stands for itself.
+ * @template T @param {ReadonlyArray<T>} houses @returns {T[]}
+ */
+export function withoutLesserRungs(houses) {
+  const standing = new Set(houses.map(keyOf));
+  return houses.filter((house) => ![...aboveOf(keyOf(house))].some((name) => standing.has(name)));
+}

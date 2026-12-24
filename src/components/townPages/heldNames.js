@@ -33,7 +33,7 @@ const houseName = (name, town) => institutionDisplayNameShownIn(String(name || '
 function goodsHeld(base, side) {
   const eco = base?.economicState;
   if (!eco) return [];
-  const [stored, word] = /** @type {const} */ (side === 'export' ? [eco.primaryExports, 'exports'] : [eco.primaryImports, 'imports']);
+  const [stored, word] = /** @type {[any, 'exports' | 'imports']} */ (side === 'export' ? [eco.primaryExports, 'exports'] : [eco.primaryImports, 'imports']);
   const printed = tradeListsAsPrinted(base, { audience: 'owner' });
   const shown = new Set((side === 'export' ? printed.exports : [...printed.arriving, ...printed.needed]).map(plain));
   // under a crisis that stops all trade the page prints a side empty: the goods are still the settlement's own
@@ -61,18 +61,20 @@ function rulerOf(s) {
 }
 
 /**
- * Who rules, by what government, and in whose person, old and new, where a removal moves one.
- * @param {any} before @param {any} after @returns {Array<[string, string]>}
+ * Who rules, by what government, and in whose person, old and new, where a change moves one.
+ * @param {any} before @param {any} after @returns {Array<[string, string, string]>} the page's label, what was, what is
  */
-export function rulersTold(before, after) {
+export function rulersMoved(before, after) {
   if (!before?.powerStructure || !after?.powerStructure) return [];
   const pairs = /** @type {Array<[string, string, string]>} */ ([
     [W.whoRules, seatPowerOf(before), seatPowerOf(after)],
     [W.governmentLabel, String(printedGovernmentName(governmentNameOf(before)) || ''), String(printedGovernmentName(governmentNameOf(after)) || '')],
     [W.rulerLabel, rulerOf(before), rulerOf(after)],
   ]);
-  return pairs.filter(([, was, now]) => now && was !== now).map(([label, was, now]) => [label, nowReads(was, now)]);
+  return pairs.filter(([, was, now]) => now && was !== now);
 }
+/** The same as a page says it. @param {any} before @param {any} after @returns {Array<[string, string]>} */
+export const rulersTold = (before, after) => rulersMoved(before, after).map(([label, was, now]) => [label, nowReads(was, now)]);
 
 /** Everything that stood before and does not after, by the name a sentence would say. @param {any} before @param {any} after @returns {Array<{ name: string, words: string[], anyCase: boolean }>} */
 function goneNames(before, after) {

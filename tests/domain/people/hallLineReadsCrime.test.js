@@ -39,7 +39,8 @@ describe('POWERS-14 · the hall line reads the town\'s criminal structure', () =
     const expected = /** @type {Record<string, [string, 'denies' | 'hall']>} */ ({
       // false before (read on the page): a criminal structure stands, and the line denied it
       // RE-AIMED 2026-12-22 (the grid's law): was r2r-city-0, and r2s-under_siege-metropolis-0 below
-      'r2r-city-1': ['organized', 'hall'], 'r2r-town-3': ['organized', 'hall'],
+      // RE-KEYED 2026-12-23 (RUN 20; the forge's figures set for the opening): was r2r-town-3, a corrupted hall now
+      'r2r-city-1': ['organized', 'hall'], 'r2r-town-16': ['organized', 'hall'],
       // RE-AIMED 2026-12-23 (81215189b0, R126: Organized Crime stands with a share wherever something supports it): were r2r-town-44 above,
       // r2s-under_siege-metropolis-1, r2r-village-0 and r2r-thorp-8 below; no besieged metropolis of 32 has a hall at none any more, so the
       // rival rings are read under an occupation and an infiltration

@@ -33,6 +33,6 @@ describe('COHERENCE-PRESUME: time on the page', () => {
     const old = generateSiegeCapability([{ name: 'The Siege', type: 'political', yearsAgo: 63 }], tensions, 300);
     expect(typeof old === 'string' && /living memory/.test(old)).toBe(false);
     const young = generateSiegeCapability([{ name: 'The Siege', type: 'political', yearsAgo: 20 }], tensions, 300);
-    expect(young).toBe('The Siege is still present in living memory: The town is still divided over the surrender.');
+    expect(young).toBe('The Siege is still present in living memory. The town is still divided over the surrender.');
   });
 });

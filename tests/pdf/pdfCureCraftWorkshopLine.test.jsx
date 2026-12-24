@@ -67,16 +67,19 @@ function read(seed, size) {
   return { name: town.name, chain: stalledChainOf(rec), tab: generalDeskLines(town, { tier: town.tier }).economics.craftReasonLine, pdf };
 }
 
-// Novoichi (ACCEPT A w1-town-1) and Tallzamin (pdfcure-town-5): a garrison chain, each printing the workshop sentence at
+// Novoichi (ACCEPT A w1-town-1) and Ambagebeya (pdfcure-town-23): a garrison chain, each printing the workshop sentence at
 // 2dfac1f63c; each now takes the pool's next line by its own hash, vid 8 (the "held up for want of a supply" member)
 const NON_CRAFT = /** @type {Array<[string, string, number]>} */ ([
   ['mx99sgwy000dw6uq0d5pm5gk', 'town', 8],
-  ['pdfcure-town-5', 'town', 8],
+  // RE-KEYED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a): pdfcure-town-5's stalled chain is a craft's now; pdfcure-town-23 is the lowest
+  // pdfcure-town whose garrison chain drew the workshop sentence from the whole pool (its id's own draw), and it takes the pool's next line, vid 7
+  ['pdfcure-town-23', 'town', 7],
 ]);
 // a craft chain of each family, the sentence kept byte for byte
 const CRAFT = /** @type {Array<[string, string, string]>} */ ([
   ['pdfcure-town-74', 'town', 'Manufacturing & Crafts'],
-  ['pdfcure-town-80', 'town', 'Raw Materials & Fuel'],
+  // RE-KEYED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a): pdfcure-town-80's stalled chain is of the other family now; the lowest is pdfcure-town-119
+  ['pdfcure-town-119', 'town', 'Raw Materials & Fuel'],
 ]);
 
 describe('AR-14e: the workshop sentence is said only of a craft chain', () => {

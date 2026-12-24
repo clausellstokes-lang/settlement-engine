@@ -279,7 +279,7 @@ const PAIRS = [
     "Tends bees for honey and beeswax alike. One to sweeten food, the other for candles, wax seals, and polish.",
   ],
   [
-    "Takes waterfowl and game birds with nets, traps, and trained hunting birds, bringing ducks, geese, and pigeons to market.",
+    "Takes waterfowl and game birds with nets, traps, and trained hunting birds, and sells the ducks, geese, and pigeons.",
     "Catches wildfowl (using snares, nets, and trained birds) to stock the market with duck, goose, and pigeon.",
   ],
   [
@@ -733,8 +733,8 @@ const PAIRS = [
     "Each congregation buries its own, and the sexton keeps the roll that inheritance disputes are settled from. Guilds buy plots together so their members lie among their trade.",
   ],
   [
-    "A community of the religious. Sometimes runs a hospital or school.",
-    "An order living in common. It may keep a hospital or a school.",
+    "A community of the religious, who pray, work and eat together.",
+    "An order living in common, by its own rule and its own hours.",
   ],
   [
     "Tends the sick poor. Generally in religious hands.",

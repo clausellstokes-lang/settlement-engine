@@ -44,26 +44,31 @@ const WORDS = {
   pilgrimage_surge: { aftermath: /drew pilgrims in numbers|Temple beneficiaries|Overwhelmed old residents|The pilgrim trade made/, live: /A claimed miracle is splitting the settlement/ },
 };
 
+// RE-KEYED 2026-12-23 (RUN 24; the forge's figures set for the opening, SAMPLE CURES S1 to S18 and the six commits of the tuning):
+// each seed is the lowest of its family that holds the row's premise and prints its words. Moved: plague_years r2r-thorp-4 -> r2r-thorp-7; plague_years r2s-slave_revolt-metropolis-1 -> r2s-slave_revolt-metropolis-121; great_fire r2s-infiltrated-metropolis-3 -> r2s-infiltrated-metropolis-11; great_flood r2r-thorp-15 -> r2r-thorp-2; great_flood r2s-famine-metropolis-2 -> r2s-famine-metropolis-41; popular_uprising r2r-thorp-23 -> r2r-thorp-18; popular_uprising r2s-plague_onset-metropolis-1 -> r2s-plague_onset-metropolis-59; tyranny r2r-thorp-20 -> r2r-thorp-85; tyranny r2s-succession_void-metropolis-2 -> r2s-succession_void-metropolis-42; wild_magic r2s-under_siege-city-1 -> r2s-under_siege-city-19; trade_collapse r2r-thorp-26 -> r2r-thorp-107; trade_collapse r2r-metropolis-3 -> r2r-metropolis-34; market_crash r2r-town-39 -> r2r-town-108; market_crash r2s-infiltrated-city-2 -> r2s-infiltrated-city-139; heresy_trial r2s-religious_conversion-city-2 -> r2s-religious_conversion-city-52; pilgrimage_surge r2r-hamlet-6 -> r2r-hamlet-128; pilgrimage_surge r2s-monster_pressure-metropolis-1 -> r2s-monster_pressure-metropolis-14.
 /** [seed, type]: the smallest and the largest census town holding the type's tension with no event of it on the timeline */
 const UNANCHORED = [
   // 2026-12-22: today's settlements (the seat law 3 and the names re-dealt the draw): uprising's and collapse's largest
   // and heresy's smallest are the next that hold their tension; each type keeps its two.
-  ['r2r-thorp-4', 'plague_years'], ['r2s-slave_revolt-metropolis-1', 'plague_years'],
-  ['r2r-thorp-9', 'great_fire'], ['r2s-infiltrated-metropolis-3', 'great_fire'],
-  ['r2r-thorp-15', 'great_flood'], ['r2s-famine-metropolis-2', 'great_flood'],
-  ['r2r-thorp-23', 'popular_uprising'], ['r2s-plague_onset-metropolis-1', 'popular_uprising'],
-  ['r2r-thorp-20', 'tyranny'], ['r2s-succession_void-metropolis-2', 'tyranny'],
-  ['r2s-occupied-thorp-0', 'wild_magic'], ['r2s-under_siege-city-1', 'wild_magic'],
-  ['r2r-thorp-26', 'trade_collapse'], ['r2r-metropolis-3', 'trade_collapse'],
+  ['r2r-thorp-7', 'plague_years'], ['r2s-slave_revolt-metropolis-121', 'plague_years'],
+  ['r2r-thorp-9', 'great_fire'], ['r2s-infiltrated-metropolis-11', 'great_fire'],
+  ['r2r-thorp-2', 'great_flood'], ['r2s-famine-metropolis-41', 'great_flood'],
+  ['r2r-thorp-18', 'popular_uprising'], ['r2s-plague_onset-metropolis-59', 'popular_uprising'],
+  ['r2r-thorp-85', 'tyranny'], ['r2s-succession_void-metropolis-42', 'tyranny'],
+  ['r2s-occupied-thorp-0', 'wild_magic'], ['r2s-under_siege-city-19', 'wild_magic'],
+  ['r2r-thorp-107', 'trade_collapse'], ['r2r-metropolis-34', 'trade_collapse'],
   // RE-ANCHORED AT POINT 116 (the trouble law lit, 2026-11-25; LAND-116, the chair's ruling B): r2r-town-16 lit holds no market_crash;
   // the smallest census town (by size, then population) holding it unanchored, lit, is r2r-town-39. The largest is kept.
-  ['r2r-town-39', 'market_crash'], ['r2s-infiltrated-city-2', 'market_crash'],
-  ['r2r-hamlet-25', 'heresy_trial'], ['r2s-religious_conversion-city-2', 'heresy_trial'],
-  ['r2r-hamlet-6', 'pilgrimage_surge'], ['r2s-monster_pressure-metropolis-1', 'pilgrimage_surge'],
+  ['r2r-town-108', 'market_crash'], ['r2s-infiltrated-city-139', 'market_crash'],
+  ['r2r-hamlet-25', 'heresy_trial'], ['r2s-religious_conversion-city-52', 'heresy_trial'],
+  ['r2r-hamlet-128', 'pilgrimage_surge'], ['r2s-monster_pressure-metropolis-14', 'pilgrimage_surge'],
 ];
 /** [seed, type]: a census town holding the type's tension WITH its own event on the timeline (within living memory) */
+// (no r2s-famine-village of 0..399 keeps the event of its pilgrimage tension: the next village family of the file)
 // RE-AIMED 2026-12-23 (81215189b0: every major power that something supports stands): was r2r-city-2; the lowest r2r-city whose wild magic keeps its own event is -6
-const KEEP = [['r2r-thorp-7', 'plague_years'], ['r2r-city-52', 'great_fire'], ['r2s-infiltrated-village-0', 'tyranny'], ['r2r-city-6', 'wild_magic'], ['r2s-famine-village-1', 'pilgrimage_surge']];
+// RE-KEYED 2026-12-23 (RUN 24; the forge's figures set for the opening, SAMPLE CURES S1 to S18 and the six commits of the tuning):
+// each seed is the lowest of its family that holds the row's premise and prints its words. Moved: plague_years r2r-thorp-7 -> r2r-thorp-268; great_fire r2r-city-52 -> r2r-city-24; wild_magic r2r-city-6 -> r2r-city-18; pilgrimage_surge r2s-famine-village-1 -> r2r-village-86.
+const KEEP = [['r2r-thorp-268', 'plague_years'], ['r2r-city-24', 'great_fire'], ['r2s-infiltrated-village-0', 'tyranny'], ['r2r-city-18', 'wild_magic'], ['r2r-village-86', 'pilgrimage_surge']];
 
 /** @param {any} town @param {string} type */
 const tensionOf = (town, type) => (town.history?.currentTensions || []).find((/** @type {any} */ t) => t.type === type);
@@ -91,7 +96,9 @@ describe('TAIL-HISTORY batch 2 (Y5): a tension with no event of its own on the t
   test('KEEP: a tension whose own event is on the timeline keeps its own words', () => {
     expectNoSeedFailures(collectSeedFailures(KEEP.map(([seed, type]) => `${seed}|${type}`), (key) => {
       const [seed, type] = key.split('|');
-      const t = tensionOf(bornCensus(seed), type);
+      const town = bornCensus(seed);
+      expect((town.history?.historicalEvents || []).some((/** @type {any} */ e) => e.templateType === type), `premise: ${seed}: its ${type} is on the timeline`).toBe(true);
+      const t = tensionOf(town, type);
       expect(Boolean(t), `${seed} holds its ${type} tension`).toBe(true);
       expect(wordsOf(t), key).toMatch(WORDS[type].aftermath);
       expect(t.description, `${key}: the tension prints its description`).toMatch(/^[A-Z]/);

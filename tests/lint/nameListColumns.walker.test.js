@@ -197,6 +197,9 @@ const RULED = Object.freeze({
   // paragraphs' words run with their links in one line.
   'src/components/new/tabs/OverviewTab.jsx :: segments':
     'inline-run (one woven paragraph): its words and its entity links run inline (OverviewMentions, as MentionText).',
+  // THE SIDES OF A TENSION DRAWN AS LINKS (RUN 25, 2026-12-23), as the History tab draws them
+  'src/components/new/tabs/OverviewTab.jsx :: t.factions':
+    'inline-run of a tension\'s parties, one line under the tension.',
   // THE CHRONICLE IN THE KIT'S DEVICES (LOOK NOTES B 1, 2026-12-15): two sites its look's forms add.
   'src/components/new/tabs/ChronicleTab.jsx :: entries':
     'card (a ChronicleRow): the day, the title, the source word, the summary and the address lines beneath.',

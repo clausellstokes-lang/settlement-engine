@@ -144,7 +144,8 @@ describe('the player export\'s realm snapshot reads the feed as a file made for 
     expect(powers).toBeGreaterThanOrEqual(4);
     expect(missing).toEqual([]);
     // RE-AIMED (10), by the chair's word of 02:25 UTC on 2026-12-22: 14 -> 10, four of these strings stood in the crisis's parts, which are kept back now (233)
-    expect({ listed, listedStrings, found }).toEqual({ listed: LISTED, listedStrings: 10, found: [] });
+    // RE-RECORDED 2026-12-23 (3d544685b9, how a place is ruled): 10 -> 13, each a string of the member's own dossier that names a power of its own page (8 and 5, were 4 and 6)
+    expect({ listed, listedStrings, found }).toEqual({ listed: LISTED, listedStrings: 13, found: [] });
   }, 600000);
 
   test('real campaigns from births: the player export\'s realm snapshot names no hidden house and no hidden power; the owner\'s names each', async () => {

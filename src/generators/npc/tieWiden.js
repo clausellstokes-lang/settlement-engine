@@ -28,6 +28,10 @@ const ageOf = (card) => {
 /** The powers a card belongs to by a membership that is not veiled, each with its rank. @param {Card} card @returns {Map<string, unknown>} */
 const openPowersOf = (card) => new Map((Array.isArray(card?.memberships) ? card.memberships : [])
   .filter((/** @type {any} */ m) => m && m.power && m.veiled !== true).map((/** @type {any} */ m) => [String(m.power), m.rank]));
+/** The best open place a card holds in any power (1 the first; past every place for none). @param {Card} card @returns {number} */
+const bestPlaceOf = (card) => Math.min(Number.MAX_SAFE_INTEGER, ...[...openPowersOf(card).values()].filter((rank) => typeof rank === 'number'));
+/** Whether the greater of two cards could be the other's patron: its best place is not below the other's. @param {Card} greater @param {Card} other */
+const standsAsPatron = (greater, other) => bestPlaceOf(greater) <= bestPlaceOf(other);
 /** Whether a card's secret says the card owes (its words: owe, owes, owed, owing, debt, debts). @param {Card} card */
 const secretSaysOwes = (card) => /\b(owe|owes|owed|owing|debts?)\b/i.test(typeof card?.secret === 'string' ? card.secret
   : `${String(card?.secret?.what ?? '')} ${String(card?.secret?.stakes ?? '')}`);
@@ -48,9 +52,10 @@ const ranksOneApart = (a, b) => {
 
 /** @type {Readonly<Record<string, Readonly<{ holds: (from: Card, to: Card) => boolean, leads?: (a: Card, b: Card) => boolean }>>>} */
 export const WIDENED_TIE_FACTS = Object.freeze({
-  // K1: their power stands four or more apart; the greater is named first
+  // K1: their power stands four or more apart, and the greater holds no lower place than the other; the greater is named first
   patron_favour: Object.freeze({
-    holds: (/** @type {Card} */ a, /** @type {Card} */ b) => Math.abs(powerOf(a) - powerOf(b)) >= 4,
+    holds: (/** @type {Card} */ a, /** @type {Card} */ b) => Math.abs(powerOf(a) - powerOf(b)) >= 4
+      && (powerOf(a) > powerOf(b) ? standsAsPatron(a, b) : standsAsPatron(b, a)),
     leads: (/** @type {Card} */ a, /** @type {Card} */ b) => powerOf(a) > powerOf(b),
   }),
   // K2: their ages stand twenty years or more apart; the elder is named first

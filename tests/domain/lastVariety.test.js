@@ -75,28 +75,34 @@ function cfgFor(seed) {
   return birthConfig({ ...DEFAULT_CONFIG, ...(m[3] === 'rand' ? {} : { tradeRouteAccess: m[3] }), settType: m[1], selectedStressesRandom: false, selectedStresses: st, _randomizePriorities: true });
 }
 
-/** R7's towns that admitted ONE line at the base (each pool's hardest), and one that admitted two, by the pool they draw */
+/** R7's towns that admitted ONE line at the base (each pool's hardest), and one that admitted two, by the pool they draw.
+ * RE-KEYED 2026-12-23 (RUN 20; the forge's figures set for the opening, so every seed deals another settlement):
+ * each is the lowest seed of its family that draws the pool and admits one of the base's own lines (r2r-thorp-0 and r2r-town-67: two;
+ * r2r-town-141, the lowest town to admit one, admits two in all: in the seat's STATE). Were: Moderate bar0-hamlet-45, bar0-thorp-31, r2r-hamlet-17; Safe bar0-thorp-28,
+ * r2s-infiltrated-village-2, r2r-town-4; Very Safe bar0-village-36; Unsafe bar0-hamlet-27 and -29, r2r-thorp-30 and -5005. */
 const SHORT = {
-  Moderate: ['bar0-hamlet-calm-rand-45', 'bar0-thorp-calm-rand-31', 'r2r-hamlet-17', 'r2r-thorp-0'],
-  Safe: ['bar0-thorp-calm-rand-28', 'r2s-infiltrated-village-2', 'r2r-town-4'],
-  'Very Safe': ['bar0-village-calm-rand-36', 'r2r-hamlet-11'],
-  Unsafe: ['bar0-hamlet-calm-rand-27', 'bar0-hamlet-calm-rand-29', 'r2r-thorp-30', 'r2r-thorp-5005'], // LR6 (4): a household levy, no watch
+  Moderate: ['bar0-hamlet-calm-rand-35', 'bar0-thorp-calm-rand-1', 'r2r-hamlet-20', 'r2r-thorp-0'],
+  Safe: ['bar0-thorp-calm-rand-0', 'r2s-infiltrated-village-1', 'r2r-town-67'],
+  'Very Safe': ['bar0-village-calm-rand-6', 'r2r-hamlet-11'],
+  Unsafe: ['bar0-hamlet-calm-rand-47', 'bar0-hamlet-calm-rand-137', 'r2r-thorp-73', 'r2r-thorp-266'], // LR6 (4): a household levy, no watch
 };
-/** a town of the 900 where each new line is the one the slot prints (measured at the tip over the 900) */
+/** a town where each new line is the one the slot prints. RE-KEYED 2026-12-23 (RUN 20; the forge's figures set for the opening, so every seed deals another settlement):
+ * each is the lowest seed of the row's own family that prints its line (the wide read runs past the 900 where the 900 hold none: Very Safe v7,
+ * Safe v8, Unsafe v5 and v7); the old seed stands on each row. */
 const PRINTS = [
-  { pool: 'Very Safe', vid: 6, seed: 'bar0-village-calm-rand-36' },
-  { pool: 'Very Safe', vid: 7, seed: 'r2r-village-8' },
-  { pool: 'Safe', vid: 6, seed: 'r2r-town-10' }, // RE-AIMED 2026-12-22 (the grid's law): was r2r-town-4
-  { pool: 'Safe', vid: 7, seed: 'r2r-thorp-28' },
+  { pool: 'Very Safe', vid: 6, seed: 'bar0-village-calm-rand-2' }, // was -36
+  { pool: 'Very Safe', vid: 7, seed: 'r2r-village-203' }, // was -8
+  { pool: 'Safe', vid: 6, seed: 'r2r-town-16' }, // was r2r-town-10
+  { pool: 'Safe', vid: 7, seed: 'r2r-thorp-15' }, // was -28
   // RE-ANCHORED AT POINT 116 (the trouble law lit, 2026-11-25; LAND-116, the chair's ruling B): bar0-thorp-calm-rand-28 lit holds no crime
   // wave (Safe v8 presumes one); no bar0 calm thorp, hamlet or village 0..149 and no small town of the census prints v8
   // lit; of the second reader's fresh 5000..5099 (this file's own cfgFor) r2r-village-5004 prints it on all three forms.
-  { pool: 'Safe', vid: 8, seed: 'r2r-village-5004' },
-  { pool: 'Moderate', vid: 9, seed: 'bar0-village-calm-rand-46' },
-  { pool: 'Moderate', vid: 10, seed: 'bar0-thorp-calm-rand-45' },
-  { pool: 'Unsafe', vid: 5, seed: 'bar0-hamlet-calm-rand-29' },
-  { pool: 'Unsafe', vid: 6, seed: 'bar0-hamlet-calm-rand-27' },
-  { pool: 'Unsafe', vid: 7, seed: 'r2r-thorp-5005' },
+  { pool: 'Safe', vid: 8, seed: 'r2r-village-287' }, // was -5004
+  { pool: 'Moderate', vid: 9, seed: 'bar0-village-calm-rand-25' }, // was -46
+  { pool: 'Moderate', vid: 10, seed: 'bar0-thorp-calm-rand-6' }, // was -45
+  { pool: 'Unsafe', vid: 5, seed: 'bar0-hamlet-calm-rand-152' }, // was -29
+  { pool: 'Unsafe', vid: 6, seed: 'bar0-hamlet-calm-rand-47' }, // was -27
+  { pool: 'Unsafe', vid: 7, seed: 'r2r-thorp-266' }, // was -5005
 ];
 
 /** item 2: cards whose SUPPLY family held only refused dependency lines at the base (measured over the 900), two under a siege */
@@ -139,6 +145,7 @@ describe('LAST-VARIETY item 1: two lines at the end of each DS-DEF-3 safety pool
     const failures = collectSeedFailures(Object.entries(SHORT).flatMap(([pool, seeds]) => seeds.map((seed) => ({ pool, seed }))), ({ pool, seed }) => {
       const s = towns.get(seed);
       expect(s.economicState?.safetyProfile?.safetyLabel, seed).toBe(pool);
+      expect(admitted(pool, factsOf(s)).filter((/** @type {any} */ v) => v.vid <= BASE_COUNTS[/** @type {keyof typeof BASE_COUNTS} */ (pool)]).length, `premise: ${seed} admits one or two of the base's own lines`).toBeOneOf([1, 2]);
       for (const [form, r] of forms(s)) expect(admitted(pool, factsOf(r)).length, `${seed} · ${form}`).toBeGreaterThanOrEqual(3);
     });
     expectNoSeedFailures(failures, 'every short town of R7 now admits three');

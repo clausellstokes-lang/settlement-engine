@@ -777,6 +777,8 @@ function supplyToldShort(settlement, house) {
 const VENTURE_MARK_TEXTS = /** @type {Set<string>} */ (new Set(Object.values(VENTURE_MARKS)));
 /** BIRTH-3: whether a gate's answer is the failed venture's own mark (no door word "short" beside it). @param {unknown} x */
 export const isVentureMark = (x) => typeof x === 'string' && VENTURE_MARK_TEXTS.has(x);
+/** The failing mark's own first word, for a later row of the same house on one tab (X-50). */
+export const FAILING_MARK_AGAIN = `${VENTURE_MARKS.failing.split(':')[0]}.`;
 
 /**
  * The mark for a row short of its input. Four words at most (a mark repeats on a house's rows: X-50 counts a sentence

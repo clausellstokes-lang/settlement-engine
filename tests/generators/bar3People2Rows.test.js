@@ -21,6 +21,7 @@ import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { cardHonorificOf } from '../../src/domain/people/cardDoor.js';
 import { FACE_HONORIFICS } from '../../src/data/faceHonorifics.js';
 import { FLAWS_DENIED_BY_TEMPERAMENT, NPC_PERSONALITY_TRAITS } from '../../src/data/npcData.js';
+// RE-KEYED 2026-12-23 (RUN 14; the forge's figures were set for the opening, and every seed deals another settlement): read by `npcData.js :: secretOwes` on the two cards over 400 seeds a family: the exchanged debts r2r-hamlet-49 -> r2r-town-270 (no hamlet of 400 holds one; the towns 270 346) and r2r-village-96 -> 246 (the one village); the agreeing debts r2r-village-298 -> r2r-town-120 (no village of 400 holds one) and r2r-hamlet-223 -> 32 (32 184 294); the military's sentence name r2s-famine-village-3 -> 2; the pair of the good humour and the wrath r2r-town-12 -> 51 (its town now born beside the others)
 // RE-PICKED 2026-12-23 (every major power for every settlement, 81215189b0), read by `npcData.js :: secretOwes` on the two cards: r2r-village-13 -> r2r-village-96 (the lowest exchanged debt of 400), r2r-village-181 -> r2r-village-298 (the lowest that holds this line), r2r-village-3 -> r2r-hamlet-223 (no r2r-village of 400 holds this line with a debtor whose own secret agrees)
 
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
@@ -37,18 +38,18 @@ function born(seed) {
 /** [town, the text that must not print in the ties and secrets, what prints in its place] */
 const ROWS = /** @type {Array<[string, string, string]>} */ ([
   // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the merge of the names lane into the new births): the lowest r2r-hamlet whose debtor's own secret exchanges this same line (was r2s-religious_conversion-village-0, Wilhelm Hoffmann and Roswitha Becker)
-  ['r2r-hamlet-49', 'Bhuvanarāja of Perumkeri owes Chandrashrī from Lālangadi for an old kindness.', 'Chandrashrī from Lālangadi owes Bhuvanarāja of Perumkeri for an old kindness.'],
+  ['r2r-town-270', 'One Rabbit once spoke up for Eight Crocodile when it cost', 'Eight Crocodile once spoke up for One Rabbit when it cost'],
   // RE-AIMED BY THE NEW KINDS (TIES 3, the chair's ruling of 14:24 UTC on 2026-12-21): r2s-mass_migration-thorp-2's debt is
   // now dealt another kind, and no r2s-mass_migration-thorp of 800 holds an exchanged debt; the witness moves to the lowest
   // exchanged debt of r2r-village (Ljubica Kovalev's own secret says she owes Hristina Popov; was Ivana Sidorov and Kateryna Kozlov)
   // RE-AIMED BY THE GROWN HEADS (TIES 3, the chair's ruling (a) of 2026-12-21, change (iii)): the same pair, its debt now drawn at another index
   // MEASURED ON THE WORDS BASE (the ties lane and the names lanes both moved this witness): the same town holds the claim on the merged tree, under new names, on another line of the pool
   // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the merge of the names lane into the new births): the same exchanged tie, its two cards under their new names, another line of its pool
-  ['r2r-village-96', 'Borislav Alexeyev owes Yuri Stepanov a large sum in coin', 'Yuri Stepanov owes Borislav Alexeyev a large sum in coin'],
+  ['r2r-village-246', 'Years ago Del Samra daughter of Semeon did Berhan Zamada daughter of Tsaga Zaab a favour too large to repay', 'Years ago Berhan Zamada daughter of Tsaga Zaab did Del Samra daughter of Semeon a favour too large to repay'],
   // BAR3-CLOSE-SWEEP-A (2026-11-15): re-keyed at the joined line (98363cb84) where two declared cures meet: the places
   // branch's b7bf413a7 (H1, BAR3-PLACES-HANDBACK: "made worse by decisions taken by {faction}") rewords the famine secret,
   // the people branch's a2f332ec (P4) fills its {faction} slot with the power's sentence name; both show here
-  ['r2s-famine-village-3', 'decisions taken by Military/Guard', 'decisions taken by the Military'], // NAMES-2 (CN1): the article (NAMES-1 moved the text; this pin was left)
+  ['r2s-famine-village-2', 'decisions taken by Military/Guard', 'decisions taken by the Military'], // NAMES-2 (CN1): the article (NAMES-1 moved the text; this pin was left)
 ]);
 /** KEEP: [town, a true line that must still print] */
 const KEEP = /** @type {Array<[string, string]>} */ ([
@@ -57,9 +58,9 @@ const KEEP = /** @type {Array<[string, string]>} */ ([
   // r2r-village whose debt line the debtor's own secret agrees with (was Lofn Halfdarson and Thorstein Ljotsson)
   // RE-AIMED BY THE GROWN HEADS (TIES 3, the chair's ruling (a) of 2026-12-21, change (iii)): the same pair, its debt now drawn at another index
   // MEASURED ON THE WORDS BASE (the ties lane and the names lanes both moved this witness): the lowest of its family that holds the claim on the merged tree (was r2r-village-23 on the ties lane)
-  ['r2r-village-298', 'Geikhatu son of Jürchedei once spoke up for Öljeitü son of Jayan when it cost the ferryman something to do it.'], // the debtor's own secret agrees
+  ['r2r-town-120', 'Indīvaraprabhā from Somagundi owes Devaprasāda son of Devasharman a great deal, and neither has ever said so aloud.'], // the debtor's own secret agrees
   // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the merge of the names lane into the new births): the same town's one old debt, never exchanged
-  ['r2r-hamlet-223', 'Usāma al-Dabbī owes Abū Hujr Atarid a large sum in coin'], // the debtor's own secret agrees
+  ['r2r-hamlet-32', 'Years ago Amandus son of Pistus did Appius Stertinius a favour too large to repay'], // the debtor's own secret agrees
   // BAR3-CLOSE-SWEEP-A (2026-11-15): the same famine secret in the places branch's b7bf413a7 words (H1), P4's sentence name
   ['r2r-village-24', 'decisions taken by the Elders'], // a name with no slash is its own sentence name; NAMES-2 (CN1): the article (NAMES-1 moved the text; this pin was left)
 ]);
@@ -78,14 +79,14 @@ const TEMPERAMENTS = /** @type {Array<[string, string, string, string, string]>}
 /** KEEP P7: [town, card, temperament, flaw] a pair that is no contrary stands as drawn */
 const KEEP_PAIRS = /** @type {Array<[string, string, string, string]>} */ ([
   ['r2r-town-25', 'Janakarāja son of Kshemadeva', 'scholarly', 'suspicious'], // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the town's one card of this pair (npc_barracks); was Lakshmana Chaudhary
-  ['r2r-town-12', 'Zaīma al-Khathamiyya', 'good-humoured', 'wrathful'], // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the same card, was Maymuna al-Sulamiyya; RE-PINNED 2026-12-14 (NAME FORMS C 3, the Arabic-inspired row): the same card, npc_veiled_c6491bd2b633dd93, as drawn; was Shahd al-Kindi
+  ['r2r-town-51', 'Nandag Bheag', 'good-humoured', 'wrathful'], // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the same card, was Maymuna al-Sulamiyya; RE-PINNED 2026-12-14 (NAME FORMS C 3, the Arabic-inspired row): the same card, npc_veiled_c6491bd2b633dd93, as drawn; was Shahd al-Kindi
 ]);
 
 /** @type {Record<string, any>} */
 const towns = {};
 beforeAll(async () => {
   await loadGenerationLawPayloads();
-  const seeds = new Set([...ROWS.map((r) => r[0]), ...KEEP.map((r) => r[0]), ...HONORIFICS.map((r) => r[0]), ...TEMPERAMENTS.map((r) => r[0])]);
+  const seeds = new Set([...ROWS.map((r) => r[0]), ...KEEP.map((r) => r[0]), ...HONORIFICS.map((r) => r[0]), ...TEMPERAMENTS.map((r) => r[0]), ...KEEP_PAIRS.map((r) => r[0])]);
   for (const seed of seeds) towns[seed] = born(seed);
 }, 600000);
 

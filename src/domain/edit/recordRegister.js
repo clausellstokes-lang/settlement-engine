@@ -258,7 +258,7 @@ export const KEYED_COLLECTIONS = Object.freeze({
   'spatialLayout.quarters': 'name',
 });
 
-/** Collections merged AS ONE VALUE (24) — keyless, key-broken, or under a cross-entry total.
+/** Collections merged AS ONE VALUE (34) — keyless, key-broken, or under a cross-entry total.
  *  2026-11-06, LANDING-7 A (re-measured over the 63-row stride at the rung-1 landing tip): NINE JOIN.
  *  ⭐ THE CRISIS CAST (rung-1 record 03, `crisis-derived-cast`) is born on BOTH `stress` and
  *  `stressors` as `cast.{roles, absent, levers, stakes}`. Each array carries a key that measured
@@ -271,7 +271,10 @@ export const KEYED_COLLECTIONS = Object.freeze({
  *  ⭐ `generationCoherenceReceipt.judgments[].findings` (the battery's findings, first observed
  *  non-empty at this tip; it was CANNOT-CATCH 2's empty path) is KEY-BROKEN: `path` repeats inside
  *  24 of 63 arrays and `evidence` inside one, so no field is a sound key — the same standing as its
- *  sibling `judgments[].evidence`. */
+ *  sibling `judgments[].evidence`.
+ *  2026-12-23 (DIAL 7): TEN JOIN (24 -> 34). A place of the re-dealt corpus is born under two crises, so `stress` and
+ *  `stressors` are seen as lists, each entry with its own cast. By the reason above: the casts are one joint
+ *  assignment, and ATOMIC is what the merge does with an undeclared list, so no output moves. */
 export const ATOMIC_COLLECTIONS = Object.freeze([
   'activeConditions[].causes',
   'config._isolationSupport.paths',
@@ -287,14 +290,24 @@ export const ATOMIC_COLLECTIONS = Object.freeze([
   'simulationTrace',
   'simulationTrace[].causes',
   'simulationTrace[].downstreamEffects',
+  'stress',
   'stress.cast.absent',
   'stress.cast.levers',
   'stress.cast.roles',
   'stress.cast.stakes',
+  'stress[].cast.absent',
+  'stress[].cast.levers',
+  'stress[].cast.roles',
+  'stress[].cast.stakes',
+  'stressors',
   'stressors.cast.absent',
   'stressors.cast.levers',
   'stressors.cast.roles',
   'stressors.cast.stakes',
+  'stressors[].cast.absent',
+  'stressors[].cast.levers',
+  'stressors[].cast.roles',
+  'stressors[].cast.stakes',
   'structuralSuggestions',
   'structuralViolations',
 ]);
@@ -314,9 +327,11 @@ export const CROSS_ENTRY_TOTALS = Object.freeze({
  *  for uniqueness; the arm's own words are "a row that loses its multi-entry observations must JOIN it". The set is
  *  the one tests/lint/recordRegisterTotality.walker.test.js A4 measures and prints.
  *  2026-11-13, UPKEEP-CAPACITY C2 (the chair's G1): `defenseProfile.institutions.garrison` JOINS (10 -> 11). The
- *  professional city watch is the watch only, so no city of the corpus lists more than one garrison house. */
+ *  professional city watch is the watch only, so no city of the corpus lists more than one garrison house.
+ *  2026-12-23 (DIAL 7): `activeConditions` and `generationCoherenceReceipt.repairs` LEAVE: the re-dealt corpus shows
+ *  lists of more than one entry of both, and their keys hold. Four lists of the casts of a place under two crises JOIN,
+ *  seen at one entry alone (11 -> 13). */
 export const KEY_UNPROVEN_AT_LENGTH_ONE = Object.freeze([
-  'activeConditions',
   'activeConditions[].causes',
   'defenseProfile.institutions.charter',
   'defenseProfile.institutions.garrison',
@@ -325,7 +340,10 @@ export const KEY_UNPROVEN_AT_LENGTH_ONE = Object.freeze([
   'defenseProfile.institutions.watch',
   'economicViability.warnings',
   'generationCoherenceReceipt.authoredTensions',
-  'generationCoherenceReceipt.repairs',
+  'stress[].cast.absent',
+  'stress[].cast.levers',
+  'stressors[].cast.absent',
+  'stressors[].cast.levers',
   'structuralSuggestions',
 ]);
 

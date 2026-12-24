@@ -141,7 +141,8 @@ describe('BAR6-CRIME: crime and the force that keeps order have one reading', ()
     expect(v28.economicState.safetyProfile.guardEffectivenessDesc, 'C200637: the draw is not moved').toMatch(PAPER);
     expect(deriveGuardAssessment(v28, { audience: 'owner' })).toMatch(/^The local watch is thinly kept\b/);
     // C199950 (9a.militia): the Safe line beside a militia alone
-    const v27 = town('bar0-village-calm-rand-27');
+    // RE-AIMED 2026-12-23 (3d53e4737e: what stands where): was bar0-village-calm-rand-27, which draws another line now; the lowest of its family with a militia alone that draws it
+    const v27 = town('bar0-village-calm-rand-24');
     expect(v27.economicState.safetyProfile.safetyDesc).toMatch(MILITIA_PRESENT);
     expect(deriveSafetyLine(v27, { audience: 'owner' })).toContain(MILITIA_TURNS_OUT);
     // C51048 (9a.pay, 10e-pay): "well paid" beside the commander's own pay cut
@@ -167,10 +168,14 @@ describe('BAR6-CRIME: crime and the force that keeps order have one reading', ()
     expect(s30.economicState.safetyProfile.criminalInstitutions).toContain('Smuggling Network');
     expect(criminalOpMark(s30, 'Smuggling Network')).toBe(null);
     // C43177 (9a.wave): the ring's "keeps the streets quiet" is refused beside a crime wave; the next vantage in rank
-    // prints (point 121: w28's rank heads with the streets vantage, RING-2 > RING-4 > RING-1 > RING-3)
-    const w28 = town('bar0-city-wartime-rand-28');
-    expect([crimeWaveStands(w28), criminalStructureKeyOf(w28)]).toEqual([true, 'organized']);
-    expect(deriveCriminalStructure(w28)?.note).toMatch(/^Ask who runs crime here and the answer is one ring\./);
+    // prints (point 121: the town's rank heads with the streets vantage, RING-2 > RING-4 > RING-1 > RING-3)
+    // RE-AIMED 2026-12-23 (3f08e515fe: the past): was bar0-city-wartime-rand-28, which holds no crime wave now; the lowest of its family with a wave and one
+    // ring whose rank heads with the streets vantage and holds this one next (read below: without the wave, the streets vantage prints)
+    const w42 = town('bar0-city-wartime-rand-42');
+    const calm42 = { ...w42, history: { ...w42.history, currentTensions: w42.history.currentTensions.filter((x) => x?.type !== 'crime_wave') } };
+    expect(deriveCriminalStructure(calm42)?.note, 'the rank heads with the streets vantage').toMatch(/keeps the streets quiet/);
+    expect([crimeWaveStands(w42), criminalStructureKeyOf(w42)]).toEqual([true, 'organized']);
+    expect(deriveCriminalStructure(w42)?.note).toMatch(/^Ask who runs crime here and the answer is one ring\./);
   }, 600_000);
 
   test('(d) KEEP: where the fact does not refuse the line, the drawn line prints as drawn', () => {

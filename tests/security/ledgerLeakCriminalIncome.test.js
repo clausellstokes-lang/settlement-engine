@@ -45,8 +45,8 @@ const asPrinted = (row) => ({ ...row, weight: undefined });
 /** A row without its figure (FIGURES: a players' page prints each row's share of the rows it prints). */
 const figureless = (row) => ({ ...asPrinted(row), percentage: undefined });
 /** The shares the players' page prints on the found towns, as measured on the figures lane (they sum to 100). */
-const SHARES_8279 = [31, 20, 14, 14, 9, 6, 6];
-const SHARES_R2_11 = [24, 14, 9, 8, 7, 6, 5, 5, 5, 5, 5, 4, 3];
+const SHARES_5099 = [25, 15, 11, 10, 9, 8, 6, 6, 4, 2, 2, 2];
+const SHARES_R2_11 = [20, 14, 9, 8, 7, 7, 6, 6, 5, 5, 5, 4, 4];
 const crimRow = (doc) => (doc?.economicState?.incomeSources || []).find(r => r && r.isCriminal) || null;
 const sources = (doc) => (doc?.economicState?.incomeSources || []).map(r => r.source);
 
@@ -68,11 +68,13 @@ const openedHouses = (data) => defaultVeilFor(galleryPayloadFor(data, {}))
 const BLOCK = 'block:power.criminalUnderside';
 const BLOCK_OPEN = { address: BLOCK, hidden: false };
 
-describe('LL-12 on the found town: r2-8279 (metropolis Eldfoss), the reader\'s own birth', () => {
-  // scripts/deep-profile-generations.mjs :: configForIndex(8279), seed r2-8279 (the reader's plan i = 11 + 53k, k = 156).
+describe('LL-12 on a town of the found shape: r2-5099 (metropolis Lucusputea), the reader\'s own plan', () => {
+  // scripts/deep-profile-generations.mjs :: configForIndex(5099), seed r2-5099 (the reader's plan i = 11 + 53k, k = 96).
+  // RE-KEYED 2026-12-23 from r2-8279 (Eldfoss, k = 156), whose criminal row no house labels now (3d53e4737e, what stands where): the lowest of the
+  // reader's plan with the guild's row, the guild and the market hidden whole at rest, and no power of the name.
   const born = json(generateSettlementPipeline(
-    { settType: 'metropolis', culture: 'norse', monsterThreat: 'plagued', _randomizePriorities: true, terrainOverride: 'hills', tradeRouteAccess: 'mountain_pass' },
-    null, { seed: 'r2-8279', customContent: {} },
+    { settType: 'metropolis', culture: 'latin', monsterThreat: 'frontier', _randomizePriorities: true, tradeRouteAccess: 'random_trade', terrainOverride: 'auto', stressTypes: ['mass_migration'] },
+    null, { seed: 'r2-5099', customContent: {} },
   ));
 
   it('the town is the found shape: the row is born, its guild hidden whole at rest, no power of the name', () => {
@@ -94,7 +96,7 @@ describe('LL-12 on the found town: r2-8279 (metropolis Eldfoss), the reader\'s o
       expect(JSON.stringify(page)).not.toContain(GUILD);
       // every row left is a born row; its figure is its share of the rows the page prints (FIGURES, the fifteenth chair's ARM P)
       expect(page.economicState.incomeSources.map(figureless)).toEqual(born.economicState.incomeSources.filter(r => r.source !== GUILD).map(figureless));
-      expect(page.economicState.incomeSources.map(r => r.percentage)).toEqual(SHARES_8279);
+      expect(page.economicState.incomeSources.map(r => r.percentage)).toEqual(SHARES_5099);
     }
   });
 

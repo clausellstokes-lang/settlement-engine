@@ -222,9 +222,13 @@ function fedLineOf(line, record, fishedOut = false) {
   const stopped = fishedOut && !failed.includes('fish') ? [...failed, /** @type {FoodSource} */ ('fish')] : failed;
   if (!stopped.length || !sourcesNamedIn(line).some((s) => stopped.includes(s))) return line;
   const sources = /** @type {FoodSource[]} */ ((Array.isArray(record.foodSources) ? record.foodSources : []).filter((s) => s in SOURCE_PHRASES));
-  const read = readOwnSentence(line, sources);
+  // the line is composed over the sources a famine leaves (foodGenerator.js), and over all of them in an older save
+  const left = sources.filter((s) => !failed.includes(s));
+  const whole = readOwnSentence(line, sources);
+  const read = whole ?? (left.length < sources.length ? readOwnSentence(line, left) : null);
+  const slots = whole ? sources : left;
   const flavour = read && read.flavour && !sourcesNamedIn(read.flavour).some((s) => stopped.includes(s)) ? read.flavour : '';
-  const kept = read ? read.phrases.filter((_, slot) => !stopped.includes(sources[slot])) : [];
+  const kept = read ? read.phrases.filter((_, slot) => !stopped.includes(slots[slot])) : [];
   if (!kept.length) return flavour && sourcesNamedIn(flavour).length === 0 ? flavour : NO_SOURCE_LINE;
   const frames = FRAMES[kept.length === 1 ? 'one' : kept.length === 2 ? 'two' : 'more'];
   const own = capital(frames[/** @type {{ frameIndex: number }} */ (read).frameIndex % frames.length]

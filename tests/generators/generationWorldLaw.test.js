@@ -581,8 +581,12 @@ describe('full-pipeline world-law enforcement', () => {
         priorityCriminal: 12,
       },
       null,
-      { seed: 'generation-certification-5', customContent: {} },
+      // RE-KEYED 2026-12-23 (RUN 15; the forge's figures were set for the opening, 3d53e4737e to d4c98b156a, so every seed deals another settlement):
+      // -5 now seats a Harbour master's office (it regulates the airships' berths there, so its master is true) -> -0, the lowest of the family by these
+      // dials with no such office and a watch commander
+      { seed: 'generation-certification-0', customContent: {} },
     );
+    expect(riverSettlement.institutions.filter((/** @type {any} */ i) => /^Harbour master/.test(i.name)), 'premise: no harbour master\'s office stands').toEqual([]);
     const mundaneSettlement = generateSettlementPipeline(
       {
         settType: 'metropolis',

@@ -150,8 +150,10 @@ describe('LEFT-LINES · the desk lines (L32, L8, L9): absent where the premise i
 // ---------------------------------------------------------------------------------------------------------------- L33
 // The four brewers of the census's 720 that stand with no tavern-kind house (measured at the base e0242a12a: three print
 // the welcoming line, r2s-insurgency-village-0 the transactional one), and three that stand beside a tavern and welcome.
-const BREWER_FALSE = ['r2r-village-16', 'r2s-monster_pressure-village-1', 'r2s-wartime-village-1', 'r2s-insurgency-village-0'];
-const BREWER_TRUE = ['r2r-village-15', 'r2r-village-48', 'r2r-town-0'];
+// RE-KEYED 2026-12-23 (RUN 20; the forge's figures set for the opening): each is the lowest seed of its family that shows the case; were
+// r2r-village-16 and r2s-wartime-village-1 below, and r2r-village-48 beside a tavern.
+const BREWER_FALSE = ['r2r-village-24', 'r2s-monster_pressure-village-1', 'r2s-wartime-village-60', 'r2s-insurgency-village-0'];
+const BREWER_TRUE = ['r2r-village-15', 'r2r-village-4', 'r2r-town-0'];
 
 const WELCOMING = 'Smells of malt and hops, round and good-humoured. Offers you a taste before anything else.';
 const TRANSACTIONAL = 'Practical, with the red hands of someone who works hot vats all day.';

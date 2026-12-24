@@ -62,7 +62,8 @@ describe('the Guide, the doors closed', () => {
     const h3s = [...container.querySelectorAll('h3')].map((h) => h.textContent);
     expectAbsentWithAnchor(h3s, 'The Realm’s map', 'Read what others have shared', 'the Reference, the Realm shut');
     const rows = [...container.querySelectorAll('.guide-rows span:first-child')].map((x) => x.textContent);
-    expectAbsentWithAnchor(rows, 'Chronicle', 'Versions', 'the dossier\'s pages, the Realm shut');
+    // RE-AIMED (CHRONICLE 1, D; the owner's word of 2026-12-23): "Chronicle" is the maker's own changes now, no page of the Realm: its row stands
+    expect(rows.slice(rows.indexOf('DM notes'), rows.indexOf('DM notes') + 4)).toEqual(['DM notes', 'Campaign context', 'Chronicle', 'Versions']);
     expect(marks(container).length).toBe(2);
   });
 

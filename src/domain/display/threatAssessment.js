@@ -348,6 +348,7 @@ export function buildThreatAssessment(r) {
   // that "a court" stands where the roster lists a town hall.
   const court = courtHoldersOf(r).length > 0, prison = defenceOf(r).prison; if (court && prison) { // FR19 item 6: the Legal row's court and live prison, not `compound.inst`
     intA += 'Arrest, trial and gaol all work here.';
+    if (/^(?:Unsafe|Dangerous)$/.test(sl)) intA += ' Even so, there is more crime than they can deal with.';
   } else if (court) {
     intA += 'Cases are heard here, but there is almost nowhere to hold anyone.';
   } else if (prison) {

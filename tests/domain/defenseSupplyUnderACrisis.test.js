@@ -16,8 +16,10 @@ const birth = (seed) => {
   const m = seed.match(/^rr3-(thorp|hamlet|village|town|city|metropolis)-([a-z_+]+)-rand-(\d+)$/);
   return generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: m[1], selectedStressesRandom: false, selectedStresses: m[2] === 'calm' ? [] : m[2].split('+'), _randomizePriorities: true }), null, { seed, customContent: {} });
 };
-const IN_CRISIS = ['rr3-town-under_siege+famine-rand-0', 'rr3-city-under_siege-rand-1', 'rr3-city-famine-rand-0'];
-const AT_PEACE = 'rr3-town-calm-rand-2';
+// RE-KEYED 2026-12-23 (RUN 19; 3d53e4737e, what stands where): the two towns keep a watch and no more now, so the row is silent by design; the lowest of each family whose row prints:
+// rr3-town-under_siege+famine-rand-0 -> -6, rr3-town-calm-rand-2 -> -15
+const IN_CRISIS = ['rr3-town-under_siege+famine-rand-6', 'rr3-city-under_siege-rand-1', 'rr3-city-famine-rand-0'];
+const AT_PEACE = 'rr3-town-calm-rand-15';
 // TAIL-CORPUS-DEF-4 (U2, 2026-11-15): re-keyed by identity: DS-DEF-2 CHAIN defence supplied v1-v3 were reworded as what
 // their key reads by 30895bb67 (W2-WRITE-4 round 3); the pool and its claim are the same, the words are new
 const SUPPLIED = /counts in its defence's favour|better off for the trades behind them|do it more good than harm|will not go short/;

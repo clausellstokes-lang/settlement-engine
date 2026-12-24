@@ -58,27 +58,31 @@ const textOf = (t, tab) => {
  *  the twin the test claims for the same town, else the row's own instead] */
 // RE-KEYED 2026-12-22 (RUN 2, the law of the seat and the names re-dealt every birth): the hall of r2s-famine-town-3 will not
 // open its granary; the first famine town whose stores stand at about three months and are being eaten is r2s-famine-town-4.
+// RE-AIMED 2026-12-23 (RUN 22), the same settlements: r2r-metropolis-14 15 -> 14 months, r2s-under_siege-town-0 seven -> six months.
+// RE-KEYED with them, here and in TWIN: r2s-under_siege-metropolis-2 -> -75, the lowest of the family where the grove keepers tend a spent reed bed
+// (no longer metropolis-2; none of the South-Asian-inspired of 0..299 does; -75 is of another people with the same words). Cause: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
 const NOT = /** @type {const} */ ([
-  ['r2r-metropolis-14', 'economics', 'Stores: a granary, about 15 months of grain.', 'Stores: a granary, about 15 months of grain, and the siege is eating into them.', 'Stores: a granary, about 15 months of grain, and the siege is eating into them.'],
-  ['r2s-under_siege-town-0', 'economics', 'Stores: a granary, about seven months of grain.', 'Stores: a granary, about seven months of grain, and the siege is eating into them.', 'Stores: a granary, about seven months of grain, and the siege is eating into them.'],
+  ['r2r-metropolis-14', 'economics', 'Stores: a granary, about 14 months of grain.', 'Stores: a granary, about 14 months of grain, and the siege is eating into them.', 'Stores: a granary, about 14 months of grain, and the siege is eating into them.'],
+  ['r2s-under_siege-town-0', 'economics', 'Stores: a granary, about six months of grain.', 'Stores: a granary, about six months of grain, and the siege is eating into them.', 'Stores: a granary, about six months of grain, and the siege is eating into them.'],
   ['r2s-famine-town-4', 'economics', 'Stores: a granary, about three months of grain.', 'Stores: a granary, about three months of grain, and the famine is eating into them.', 'Stores: a granary, about three months of grain, and the famine is eating into them.'],
   ['r2r-town-1', 'magic', 'guild_controlled', 'Control:Guild', 'Control:Guild'],
   ['r2r-city-57', 'magic', 'Timber & lumber: druidic forest management accelerates regrowth and sustainable yield', 'Timber & Lumber: Druidic forest management speeds the regrowth of the cleared woodland', 'druidic forest management speeds the regrowth of the cleared woodland.'],
-  ['r2s-under_siege-metropolis-2', 'magic', 'Reed & marsh harvest: druidic forest management accelerates regrowth and sustainable yield', 'Reed & Marsh Harvest: The grove keepers\' tending speeds the regrowth of the depleted ground', 'the grove keepers\' tending speeds the regrowth of the depleted ground.'], // SOUTH ASIAN BUILD 2, 2026-12-13, signed at N-13 point 2 (b): the town is of the five, and prints the culture's words (U1b (3))
+  ['r2s-under_siege-metropolis-75', 'magic', 'Reed & marsh harvest: druidic forest management accelerates regrowth and sustainable yield', 'Reed & Marsh Harvest: The grove keepers\' tending speeds the regrowth of the depleted ground', 'the grove keepers\' tending speeds the regrowth of the depleted ground.'], // SOUTH ASIAN BUILD 2, 2026-12-13, signed at N-13 point 2 (b): the town is of the five, and prints the culture's words (U1b (3))
 ]);
 /** [seed, tab, the twin true in the state that made the old line false] (new or newly reached lines: red at the base by design) */
 const TWIN = /** @type {const} */ ([
-  ['r2r-metropolis-14', 'economics', 'Stores: a granary, about 15 months of grain, and the siege is eating into them.'],
+  ['r2r-metropolis-14', 'economics', 'Stores: a granary, about 14 months of grain, and the siege is eating into them.'],
   ['r2s-famine-town-4', 'economics', 'Stores: a granary, about three months of grain, and the famine is eating into them.'],
   ['r2r-town-1', 'magic', 'Control:Guild'],
   ['r2r-city-57', 'magic', 'druidic forest management speeds the regrowth of the cleared woodland.'],
-  ['r2s-under_siege-metropolis-2', 'magic', 'the grove keepers\' tending speeds the regrowth of the depleted ground.'], // SOUTH ASIAN BUILD 2, 2026-12-13, signed at N-13 point 2 (b): the town is of the five, and prints the culture's words (U1b (3))
+  ['r2s-under_siege-metropolis-75', 'magic', 'the grove keepers\' tending speeds the regrowth of the depleted ground.'], // SOUTH ASIAN BUILD 2, 2026-12-13, signed at N-13 point 2 (b): the town is of the five, and prints the culture's words (U1b (3))
 ]);
 /** [seed, tab, the true sibling that must still print] (green before and after) */
 const KEEP = /** @type {const} */ ([
   ['r2r-town-6', 'economics', 'Stores: a granary, about seven months of grain.'],
   ['r2r-town-1', 'magic', 'Control:'],
-  ['r2s-under_siege-metropolis-25', 'magic', 'Bowyer & fletcher: druidic forest management accelerates regrowth and sustainable yield.'], // JOIN CURES 6, row H (the chair's message of 06:37 UTC, 2026-12-14): re-keyed from metropolis-3, whose roster ENGINE STEP 1 unit 2 moved (729fde6502, deposit withholding, ruled (A)); the nearest of the family that prints the line
+  // RE-KEYED 2026-12-23 (RUN 22): was r2s-under_siege-metropolis-25; its people have other words now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
+  ['r2s-under_siege-metropolis-3', 'magic', 'Bowyer & fletcher: druidic forest management accelerates regrowth and sustainable yield.'], // JOIN CURES 6, row H (the chair's message of 06:37 UTC, 2026-12-14): re-keyed from metropolis-3, whose roster ENGINE STEP 1 unit 2 moved (729fde6502, deposit withholding, ruled (A)); the nearest of the family that prints the line
 ]);
 
 afterEach(cleanup);

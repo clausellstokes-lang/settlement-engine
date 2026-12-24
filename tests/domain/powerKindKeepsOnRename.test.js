@@ -473,10 +473,12 @@ describe('(i4) one writer writes every kind key', () => {
 // kind.form's keys pinned to its eight named verdicts (seat/formVerdicts.js).
 /** The visitor plan's config at a size (docs/chair/2026-11-20/content/kinds/out/k5/plan-visitor.json). @param {string} settType */
 const visitorConfig = (settType) => ({ settType, population: 1500, tradeRouteAccess: 'random_trade', culture: 'random_culture', contentProfile: 'grounded', contentBoundaries: null, settlementAgeMode: 'auto', settlementAgeYears: 0, monsterThreat: 'random_threat', priorityEconomy: 50, priorityMilitary: 50, priorityMagic: 50, priorityReligion: 50, priorityCriminal: 50, magicExists: true, nearbyResourcesRandom: true, nearbyResources: null, nearbyResourcesDepleted: [], nearbyResourcesState: {}, selectedStresses: [], selectedStressesRandom: true, customName: '', customInstitutions: [], customResources: [], customTradeRoutes: [], powerDynamicsConfig: null, defenseScenarioConfig: null, _randomizePriorities: true });
-/** One birth per kind the writer tells apart (the smallest the R4 corpus holds; V dp-metropolis-128 is the corpus's one claimant). */
+/** One birth per kind the writer tells apart (the smallest the R4 corpus holds). RE-KEYED 2026-12-23 (RUN 20; the forge's figures set for the opening):
+ * the claimant was V dp-metropolis-128; none of V dp-metropolis-0 to -399 born by chance holds one now, so its crisis (a seat with no
+ * successor) is asked for by the form's own setting ('VS'), and dp-metropolis-3 is the lowest where both lines contend for the seat. */
 const EVERY_KIND = Object.freeze(/** @type {const} */ ([
   ['C', 'thorp', 'dp-thorp-1', 'occupier'], ['V', 'hamlet', 'dp-hamlet-136', 'creditor'], ['V', 'village', 'dp-village-58', 'craft'],
-  ['C', 'hamlet', 'dp-hamlet-54', 'guild'], ['V', 'hamlet', 'dp-hamlet-141', 'thievesGuild'], ['V', 'metropolis', 'dp-metropolis-128', 'claimant'],
+  ['C', 'hamlet', 'dp-hamlet-54', 'guild'], ['V', 'hamlet', 'dp-hamlet-141', 'thievesGuild'], ['VS', 'metropolis', 'dp-metropolis-3', 'claimant'],
   ['C', 'city', 'dp-city-46', 'crown'], ['C', 'thorp', 'dp-thorp-28', 'household'],
 ]));
 /** @type {Record<string, (k: any) => boolean>} */
@@ -501,7 +503,7 @@ describe('(i5) the writer\'s every kind: each stored key is a named travelling v
     /** @type {string[]} */ const strays = [];
     /** @type {Set<string>} */ const held = new Set();
     for (const [plan, size, seed, kind] of EVERY_KIND) {
-      const rec = generateSettlementPipeline(birthConfig(plan === 'C' ? { settType: size } : visitorConfig(size)), null, { seed, customContent: {} });
+      const rec = generateSettlementPipeline(birthConfig(plan === 'C' ? { settType: size } : plan === 'VS' ? { ...visitorConfig(size), selectedStresses: ['succession_void'], selectedStressesRandom: false } : visitorConfig(size)), null, { seed, customContent: {} });
       const store = storeWith(rec);
       for (let i = 0; i < (rec.powerStructure?.factions || []).length; i += 1) await store.getState().renameFaction(i, `The Ashen Compact ${i}`);
       const after = store.getState().settlement;
@@ -532,8 +534,10 @@ describe('(i5) the writer\'s every kind: each stored key is a named travelling v
 import { leaderlessLineOf, faceRowsOfName } from '../../src/domain/people/stressPowerFaces.js';
 
 describe('(j) a renamed stress power\'s served kind holds no position of the faces table', () => {
-  test('C dp-village-5\'s Quarantine Council renamed: the owner keeps the positions under dmFace and its line; the served kind holds none, the shared page no line', async () => {
-    const rec = generateSettlementPipeline(birthConfig({ settType: 'village' }), null, { seed: 'dp-village-5', customContent: {} });
+  // RE-KEYED 2026-12-23 (RUN 20; the forge's figures set for the opening): was dp-village-5; the lowest plan-C village where that council
+  // stands (the case below likewise)
+  test('C dp-village-111\'s Quarantine Council renamed: the owner keeps the positions under dmFace and its line; the served kind holds none, the shared page no line', async () => {
+    const rec = generateSettlementPipeline(birthConfig({ settType: 'village' }), null, { seed: 'dp-village-111', customContent: {} });
     const index = (rec.powerStructure?.factions || []).findIndex((/** @type {any} */ f) => nameOf(f) === 'Quarantine Council');
     expect(index, 'the born town holds the Quarantine Council').toBeGreaterThanOrEqual(0);
     const bornLine = leaderlessLineOf(rec, 'Quarantine Council');
@@ -557,7 +561,7 @@ describe('(j) a renamed stress power\'s served kind holds no position of the fac
   }, HEAVY);
 
   test('THE PLANT: a kind holding a bare `face` is not read (the positions are read from dmFace alone)', async () => {
-    const rec = generateSettlementPipeline(birthConfig({ settType: 'village' }), null, { seed: 'dp-village-5', customContent: {} });
+    const rec = generateSettlementPipeline(birthConfig({ settType: 'village' }), null, { seed: 'dp-village-111', customContent: {} });
     const index = (rec.powerStructure?.factions || []).findIndex((/** @type {any} */ f) => nameOf(f) === 'Quarantine Council');
     const store = storeWith(rec); await store.getState().renameFaction(index, NEW);
     const after = clone(store.getState().settlement);
@@ -914,9 +918,11 @@ describe('(w) the town\'s sovereign keeps through the DM\'s rename', () => {
 // found a vacant seat's claimants by `/claimant/i` on each power's NAME, so renamed claimants vanished from the governance
 // account ("The Senior Line and the Reform Line contend for it.", V dp-metropolis-128). Each power's stored `kind.claimant` answers first.
 describe('(x) a vacant seat\'s claimants keep through the DM\'s rename', () => {
-  test('V dp-metropolis-128, every power renamed: the claimants still contend for the seat, owner\'s and served', async () => {
+  // RE-KEYED 2026-12-23 (RUN 20; the forge's figures set for the opening): was dp-metropolis-128 born by chance; none of V dp-metropolis-0 to
+  // -399 holds claimants so now. The crisis is asked for by the form's own setting; the lowest where both lines contend for the seat
+  test('V dp-metropolis-3 with no successor to the seat, every power renamed: the claimants still contend for the seat, owner\'s and served', async () => {
     const config = { settType: 'metropolis', population: 1500, tradeRouteAccess: 'random_trade', culture: 'random_culture', contentProfile: 'grounded', contentBoundaries: null, settlementAgeMode: 'auto', settlementAgeYears: 0, monsterThreat: 'random_threat', priorityEconomy: 50, priorityMilitary: 50, priorityMagic: 50, priorityReligion: 50, priorityCriminal: 50, magicExists: true, nearbyResourcesRandom: true, nearbyResources: null, nearbyResourcesDepleted: [], nearbyResourcesState: {}, selectedStresses: [], selectedStressesRandom: true, customName: '', customInstitutions: [], customResources: [], customTradeRoutes: [], powerDynamicsConfig: null, defenseScenarioConfig: null, _randomizePriorities: true };
-    const rec = generateSettlementPipeline(birthConfig(config), null, { seed: 'dp-metropolis-128', customContent: {} });
+    const rec = generateSettlementPipeline(birthConfig({ ...config, selectedStresses: ['succession_void'], selectedStressesRandom: false }), null, { seed: 'dp-metropolis-3', customContent: {} });
     const CONTEND = ['contend for it', 'contends for it'];
     const born = counts(governanceAccountOf(rec), CONTEND);
     expect(born[0] + born[1], 'the born account names the claimants (not vacuous)').toBeGreaterThan(0);
@@ -1164,8 +1170,9 @@ import { voicePlanOf } from '../../src/domain/voices/voicePlan.js';
 const birthConfig = (c) => ({ ...newBirth(c), _seatLawVersion: 2 });
 
 describe('(z4) the debt crisis\'s own power is read by its stored kind, never by its name alone', () => {
-  test('C dp-town-60, every power renamed through the store: "crisis body: indebted" stays true and the crisis card\'s quote does not move', async () => {
-    const born = generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'dp-town-60', customContent: {} });
+  // RE-KEYED 2026-12-23 (RUN 20; the forge's figures set for the opening): was dp-town-60; the lowest plan-C town where the Creditors stand
+  test('C dp-town-213, every power renamed through the store: "crisis body: indebted" stays true and the crisis card\'s quote does not move', async () => {
+    const born = generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'dp-town-213', customContent: {} });
     expect((born.powerStructure.factions || []).some((/** @type {any} */ f) => nameOf(f) === 'Creditor\'s Representative'), 'the debt crisis\'s own power stands (not vacuous)').toBe(true);
     expect(crisisBodyOf(born, 'indebted'), 'born: the fact holds').toBe(true);
     const store = storeWith(born);

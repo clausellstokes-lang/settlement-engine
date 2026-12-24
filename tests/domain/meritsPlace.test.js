@@ -5,7 +5,7 @@
  * `merits` row; the arithmetic of `meritedLegitimacy` stays on the score less `merits` alone. The pair (the merits'
  * tail, then the pass) laid twice equals the pair laid once.
  *
- * The town: visitor-village-13 under the fortune law (version 2), a lasting place born at 50 and merited to 60. An open
+ * The town: visitor-village-1 under the fortune law (version 2), a lasting place born at 50 and merited to 60. An open
  * power is raised above its ruler and a second added beside it, by hand, so the ruler stands third and the pass cuts 6: the birth with the cut stands
  * at 44, under the Tolerated cut, while the birth's own score (50) stays above it.
  */
@@ -28,13 +28,13 @@ const pair = (/** @type {any} */ s) => withRulerPlaceCut(settleMeritsOfRule(s, S
 /** @type {any} */ let town;
 beforeAll(async () => {
   await loadGenerationLawPayloads();
-  const seed = 'visitor-village-13';
-  // its rule belongs to the seat law before the grid's: one open power stands beside the ruling council
+  const seed = 'visitor-village-1'; // RE-KEYED 2026-12-23 (RUN 20; the forge's figures set for the opening): was visitor-village-13, which stands at 50 with no merit now; the lowest village born at 50 and merited to 60 beside an open power
+  // its rule belongs to the seat law before the grid's: open powers stand beside the ruling council
   const config = { ...birthConfig({ ...DEFAULT_CONFIG, settType: 'village', _randomizePriorities: true }), [FORTUNE_LAW_CONFIG_KEY]: SIZE_RELATIVE_FORTUNE_LAW_VERSION, _seatLawVersion: 2 };
   town = generateSettlementPipeline(config, null, { seed, customContent: {} });
   const ruler = governingFactionOf(town);
   const open = town.powerStructure.factions.filter((f) => nameOf(f) !== nameOf(ruler) && f.hidden !== true && factionArchetype(f) !== 'criminal');
-  // the village holds one open power beside its ruler: it is raised above the ruler, and a second rival of its kind is
+  // one open power beside the ruler is raised above it, and a second rival of its kind is
   // added beside it, so the ruler stands third
   open[0].power = Number(ruler.power) + 10;
   town.powerStructure.factions.push({ ...open[0], faction: `${nameOf(open[0])} of the Lower Ward`, power: Number(ruler.power) + 11 });

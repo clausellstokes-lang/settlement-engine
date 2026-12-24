@@ -217,7 +217,7 @@ export function generateSettlementPipeline(config = {}, importedNeighbour = null
   if (finalCtx.settlement?.powerStructure?.seat && !Object.hasOwn(/** @type {{ pins?: Record<string, unknown> }} */ (options).pins ?? {}, 'powerStructure')) { // the grid's law: the standing sentences on the last figures (Organized Crime's is laid last)
     finalCtx.settlement.powerStructure = settleStandingToRoster(finalCtx.settlement.powerStructure, standingsWrittenOn, standingForceOf(finalCtx.settlement.institutions));
   }
-  wordsAtFinalShares(finalCtx.settlement); settleInsurgencyToRecord(finalCtx.settlement); // the insurgency's summary on those words; ENGINE-CURE 18, after the last move of a share: each power's word is the band of its share as stored (RECORD-MEASURE-2 G1: one Dominant)
+  wordsAtFinalShares(finalCtx.settlement); settleInsurgencyToRecord(finalCtx.settlement); settleCastToFinalShares(finalCtx.settlement); // the insurgency's summary on those words; ENGINE-CURE 18, after the last move of a share: each power's word is the band of its share as stored (RECORD-MEASURE-2 G1: one Dominant)
   settleClergyToFinalRoster(finalCtx.settlement?.powerStructure?.factions); // TAIL-POWERS-B-4 (P31 (1)): the margins line reads the final roster
   settleArcaneToPractitioners(finalCtx.settlement?.powerStructure?.factions, finalCtx.settlement); // TAIL-CONTENT-CLOSE-1: practitioners named only where one works magic
   if (!Object.hasOwn(/** @type {{ pins?: Record<string, unknown> }} */ (options).pins ?? {}, 'npcs')) { mintedLordsAtStanding(finalCtx.settlement); settleConstraintsToRecord(finalCtx.settlement); } // the grid's law: a minted lord at the settled standing; a held cast stays as held
@@ -226,6 +226,7 @@ export function generateSettlementPipeline(config = {}, importedNeighbour = null
   if (finalCtx.settlement?.powerStructure) finalCtx.settlement = settleRulerPlace(finalCtx.settlement, PLACE_SEAMS); settleSeatWhyToRecord(finalCtx.settlement); // the seat's reason on the finished list; POWER LAW (unit 3; the chair's rulings of 15:14 and 15:34 UTC on 2026-12-20): after the last write of a share, before the relation rows are read; with its tail (point 4 (b))
   // TAIL-POWERS-B-2 (P19): a pair the conflicts hold at HIGH, called symbiotic or dependent, names the quarrel (draw-free)
   if (finalCtx.settlement?.powerStructure) finalCtx.settlement.powerStructure = withConflictRelations(finalCtx.settlement.powerStructure, finalCtx.settlement.conflicts);
+  if (!Object.hasOwn(/** @type {{ pins?: Record<string, unknown> }} */ (options).pins ?? {}, 'npcs')) layCrisisWants(finalCtx.settlement); // a crisis in what its people want, on the finished record
   if (typeof options.onComplete === 'function') {
     try { options.onComplete(finalCtx); } catch (e) { console.warn('[pipeline] onComplete threw:', e); }
   }
@@ -627,7 +628,7 @@ export function regenNPCsPipeline(settlement, handedConfig, options = {}) {
     // pairs take the generator's own twin below (withConflictRelations): every echo names a quarrel the record holds.
     const { conflicts, drawn: drawnQuarrels } = carryBornQuarrels(
       settlement.conflicts,
-      generateConflicts(settlement.powerStructure?.factions || [], finalRelationships, config, settlement.institutions || [], roster),
+      generateConflicts(settlement.powerStructure?.factions || [], finalRelationships, config, settlement.institutions || [], roster, null, null, settlement.powerStructure?.factionRelationships || []),
     );
     // ALLEGIANCE-CAR4 (A9, the design §2): the regenerated cast's goals, dealt over the FINAL roster and its ties on this
     // regen's own keyed family, as birth deals them (people/goals.js); a preserved keeper's goal is the user's and is kept.
@@ -651,8 +652,11 @@ export function regenNPCsPipeline(settlement, handedConfig, options = {}) {
       ? { simulationTrace: [...priorTrace.filter((/** @type {any} */ t) => t?.step !== 'people-allegiance'), ...allegianceReceipts]
         .map((t, ts) => ({ causes: [], downstreamEffects: [], ...t, ts })) }
       : {};
+    const wanting = { ...settlement, config, conflicts, npcs: goaledRoster, ...(powerStructure ? { powerStructure } : {}) };
+    const kept = new Set(preserved.map((p) => String(p.id)));
+    layCrisisWants(wanting, { may: (id) => !kept.has(id) }); // a crisis in what its people want, as at a birth
     return {
-      npcs: goaledRoster,
+      npcs: wanting.npcs,
       relationships: finalRelationships, prominentRelationship,
       conflicts,
       // the derived hall, returned so the record holds what a full generation of this cast holds (absent on a record
@@ -773,3 +777,5 @@ export function regenHistoryPipeline(settlement, handedConfig, options = {}) {
 }
 import { seatedRulerOf } from '../domain/seat/seatOffice.js'; // GOVERNMENT ONE 7: whose first the seat's person is; at the end, so no cited line moves
 import { personShownOf } from '../domain/seat/rulerTitleShown.js'; // R90: a sentence of a birth names the ruler by the official title
+import { settleCastToFinalShares } from '../domain/crisis/castAtFinalShares.js'; // the cast's words on a power's weight; at the end, so no cited line moves
+import { layCrisisWants } from './people/crisisWants.js'; // what a crisis's people want because of it

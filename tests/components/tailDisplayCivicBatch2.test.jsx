@@ -52,18 +52,23 @@ const CURED = [
   // r2s-occupied-town: town-16 (the first three: 16, 66, 180). Was r2s-occupied-town-3.
   // RE-AIMED 2026-12-22 (RUN 2, the same predicate, a sample that moved): town-16 holds no quarrel of the pair now; the lowest r2s-occupied-town is town-66 (the
   // first three: 66, 67, 110; was r2s-occupied-town-16)
-  ['r2s-occupied-town-66', 'Merchants~Artisansstable', 'Merchants~Artisansescalating'],
-  ['r2r-city-1', 'Military City Council↓Merchantsstable', 'Military City Council↓Merchants'],
+  // RE-KEYED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a; the same predicate): the lowest r2s-occupied-town is town-68 (the first
+  // three: 68, 77, 173; was r2s-occupied-town-66); r2r-city-1's pair stands, its council the Merchant Guild Council now
+  ['r2s-occupied-town-68', 'Merchants~Artisansstable', 'Merchants~Artisansescalating'],
+  ['r2r-city-1', 'Merchant Guild Council↓Merchantsstable', 'Merchant Guild Council↓Merchants'],
   ['r2r-city-10', 'Merchant Guild Council↔Merchantsstable', 'Merchant Guild Council↔Merchantsescalating'],
 ];
 // [seed, the true sibling that must still print]
 const KEPT = [
-  ['r2r-city-1', 'Merchants~Artisansstable'],
+  // RE-KEYED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a): the lowest r2r-city that prints this line is city-5 (was r2r-city-1)
+  ['r2r-city-5', 'Merchants~Artisansstable'],
   ['r2r-city-0', 'Merchant City Council⇌Militarystable'],
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2r-metropolis-31's Noble Houses and Royal Authority lit hold only a moderate quarrel, so the pair prints
   // "declining"; the lowest r2r-metropolis whose conflicts hold the pair at HIGH and print this line is metropolis-173 (the pair
   // at HIGH in 51 88 173 of 200; 51 and 88 are tense and subordinate rows)
-  ['r2r-metropolis-173', 'Nobility↔Royal Authorityescalating'],
+  // RE-KEYED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a): no r2r-metropolis of 0..399 prints this line now; of the family's crisis arm
+  // (r2s-<crisis>-metropolis, by number, then by the crisis's own order) r2s-under_siege-metropolis-18 is the first that does (was r2r-metropolis-173)
+  ['r2s-under_siege-metropolis-18', 'Nobility↔Royal Authorityescalating'],
   ['r2r-city-10', 'The Highborn Circle↔Merchant Guild Councildeclining'],
 ];
 const LINES = new Map();

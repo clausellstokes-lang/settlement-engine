@@ -55,14 +55,14 @@ export const generateSiegeCapability = (
     '',
   );
   const tensionClause = String(
-    primaryTension || 'its effects shape current decisions',
-  ).trim();
+    primaryTension || 'Its effects shape current decisions',
+  ).trim().replace(/^[a-z]/, (letter) => letter.toUpperCase()); // it stands as a sentence of its own
   const punctuatedTension = /[.!?]$/.test(tensionClause)
     ? tensionClause
     : `${tensionClause}.`;
 
   return (
-    `The ${eventName} is still present in living memory: ` +
+    `The ${eventName} is still present in living memory. ` +
     punctuatedTension
   );
 };

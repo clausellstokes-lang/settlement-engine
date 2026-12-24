@@ -425,7 +425,7 @@ export const TRADE_DEPENDENCY_NEEDS = {
       },
       "Carpenter (part-time)": {
         resources: [
-          "managed_forest",
+          "managed_forest", "mountain_timber",
           SHIPBUILDING_TIMBER
         ],
         label: "Timber",
@@ -438,7 +438,7 @@ export const TRADE_DEPENDENCY_NEEDS = {
       },
       "Carpenters (5-15)": {
         resources: [
-          "managed_forest",
+          "managed_forest", "mountain_timber",
           SHIPBUILDING_TIMBER
         ],
         label: "Timber",
@@ -452,7 +452,7 @@ export const TRADE_DEPENDENCY_NEEDS = {
       },
       "Docks/port facilities": {
         resources: [
-          SHIPBUILDING_TIMBER,
+          SHIPBUILDING_TIMBER, "mountain_timber",
           "managed_forest"
         ],
         label: "Timber",
@@ -465,7 +465,7 @@ export const TRADE_DEPENDENCY_NEEDS = {
       },
       Shipyard: {
         resources: [
-          SHIPBUILDING_TIMBER,
+          SHIPBUILDING_TIMBER, "mountain_timber",
           "managed_forest",
           "iron_deposits"
         ],
@@ -516,7 +516,7 @@ export const TRADE_DEPENDENCY_NEEDS = {
       },
       "Butchers (3-8)": {
         resources: [
-          "grazing_land",
+          "grazing_land", "alpine_pasture",
           "hunting_grounds",
           FERTILE_FLOODPLAIN
         ],
@@ -529,7 +529,7 @@ export const TRADE_DEPENDENCY_NEEDS = {
       },
       "Weavers/Textile workers": {
         resources: [
-          "grazing_land",
+          "grazing_land", "alpine_pasture",
           "grain_fields"
         ],
         label: "Wool / flax",

@@ -71,7 +71,9 @@ describe('clerical care is said only where clergy live (item 3)', () => {
     }), 'clerical care said where no clergy live, or lost where they do');
     // ruling (H) on the births: the 18 of the reader's 1,824 whose note printed "Major monasteries (5-10)." at f9db28270
     // (the census's two, a siege-and-famine metropolis, an occupied one): the healer's name with no count band
-    expectNoSeedFailures(collectSeedFailures(['r2r-metropolis-32', 'r2r-metropolis-51', 'rr3w-metropolis-under_siege+famine-rand-0', 'rr3w-metropolis-occupied-rand-1'], (seed) => {
+    // RE-KEYED 2026-12-23 (RUN 19; 3d53e4737e, what stands where): r2r-metropolis-32 and rr3w-metropolis-under_siege+famine-rand-0 keep a hospital now, which the note rightly names
+    // first; the lowest of each family whose best healer is the monasteries: r2r-metropolis-0 and -rand-8
+    expectNoSeedFailures(collectSeedFailures(['r2r-metropolis-0', 'r2r-metropolis-51', 'rr3w-metropolis-under_siege+famine-rand-8', 'rr3w-metropolis-occupied-rand-1'], (seed) => {
       const town = seed.startsWith('rr3w-') ? birthReader(seed) : birthCensus(seed);
       expect(town.institutions.some((/** @type {{ name?: string }} */ i) => /\(\d+-\d+\)/.test(String(i.name)) && /monaster/i.test(String(i.name))), `anchored: ${seed} keeps a counted house`).toBe(true);
       expect(medical(town).note, seed).toMatch(/^Major monasteries\. Wounds/);

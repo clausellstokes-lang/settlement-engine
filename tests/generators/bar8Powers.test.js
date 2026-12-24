@@ -16,12 +16,13 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import { generatePowerStructure } from '../../src/generators/power/rulingStructure.js';
+// RE-KEYED 2026-12-23 (RUN 14; the forge's figures were set for the opening, and every seed deals another settlement): born under law 2, as here, the lowest of the same family whose own record holds the control: the guild has bought the seat in bar0-metropolis-calm-rand-45 -> 3 (3 8 38) and r2s-wartime-city-2 -> 17 (17 28 41); an Elected Reeve governs and no noble stands in bar0-village-calm-rand-46 -> 13 (13 19 22) and r2r-village-45 -> 4 (4 6 28)
 
 /** The towns the base printed each rule in, and the negatives beside them. */
 const TOWNS = Object.freeze({
-  'bar0-metropolis-calm-rand-45': ['13g'], // C21547: Shadow Senate, the guild has bought key people
+  'bar0-metropolis-calm-rand-3': ['13g'], // C21547: Shadow Senate, the guild has bought key people
   'r2r-city-14': ['13g'], // Corrupt City Council
-  'r2s-wartime-city-2': ['13g'],
+  'r2s-wartime-city-17': ['13g'],
   // 13G (the ninth chair's N97, 2026-11-23, CLOSE-6): r2r-city-5, the old negative, born lit: its relation rows read bought
   // (a rank-1 agent of the hall, `hallCapture.js :: hallCaptureOf`'s agent rung) while the governing power is no criminal
   'r2r-city-5': ['13g'],
@@ -36,8 +37,8 @@ const TOWNS = Object.freeze({
   'bar0-city-under_siege+famine-rand-45': ['14a'], // "City watch; ..." on a second military power (WEAK)
   'bar0-city-wartime-rand-46': ['14a-'], // NEGATIVE: "Clergy are present ..." is the rival's as the host's
   'bar0-village-famine-rand-46': ['14d'], // C44634
-  'bar0-village-calm-rand-46': ['14d'],
-  'r2r-village-45': ['14d'], // the noble power seated at the draw is not kept by the roster's trim
+  'bar0-village-calm-rand-13': ['14d'],
+  'r2r-village-4': ['14d'], // the noble power seated at the draw is not kept by the roster's trim
   'bar0-thorp-calm-rand-47': ['15b'], // C31732: harbour, ship timber, ruins
   'r2r-thorp-3': ['15b'], // marshlands, hot springs, a quarry
   'r2r-thorp-53': ['15b'], // fishing grounds, salt flats

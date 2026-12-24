@@ -7,6 +7,7 @@
  * (P18) the castellan's secret says what he did and hid (the wall money, the buried survey), not what the walls look like.
  * RED AT THE BASE (700ba76cf): every refused pair; KEEP pairs green before and after.
  */
+// RE-KEYED 2026-12-23 (RUN 16; the forge's figures set for the opening): the lowest seed of the same family whose card draws the line: r2s-famine-town-1 -> 4 (the potter), r2s-occupied-metropolis-1 -> 8 (the charcoal burner), r2s-indebted-hamlet-2 -> 6 (the dairy)
 import { beforeAll, describe, expect, it } from 'vitest';
 import { expectAbsentWithAnchor } from '../../helpers/anchoredNegatives.js';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
@@ -25,15 +26,15 @@ function born(seed) {
 /** [census town (where the record denies the input, or the reader read it), the line that must NOT print, the line its card prints instead] */
 const ROWS = /** @type {Array<[string, string, string]>} */ ([
   ['r2s-famine-city-1', 'Talks while working; shows how a pot is thrown and lets visitors try.', 'Talks while working when there is clay to be had; shows how a pot is thrown and lets visitors try.'],
-  ['r2s-famine-town-1', 'Has been digging clay from land that belongs to someone else and paying nothing for it', 'Has been selling pots bought in from another workshop as their own throwing, at their own prices'],
+  ['r2s-famine-town-4', 'Has been digging clay from land that belongs to someone else and paying nothing for it', 'Has been selling pots bought in from another workshop as their own throwing, at their own prices'],
   ['r2s-occupied-town-0', 'Sells by the thousand and the cart; quick to quote and slow to deliver.', 'Sells by the thousand and the cart when there is clay to be had; quick to quote and slow to deliver.'],
   ['r2s-famine-city-3', 'Has been taking children to tread the clay for a few coppers a day, and one of them was hurt badly', 'Has taken children to tread the clay for a few coppers a day, when there was clay to tread, and one of them was hurt badly'],
-  ['r2s-occupied-metropolis-1', 'Sells charcoal by the sack to anyone who can carry it away.', 'Sells charcoal by the sack, when there is timber to be had, to anyone who can carry it away.'],
+  ['r2s-occupied-metropolis-8', 'Sells charcoal by the sack to anyone who can carry it away.', 'Sells charcoal by the sack, when there is timber to be had, to anyone who can carry it away.'],
   ['r2s-occupied-metropolis-1', 'Has been keeping back ore from the tally and selling it to a smelter elsewhere', 'Has kept back from the tally what ore the workings still give, and sold it to a smelter elsewhere'],
   ['r2r-metropolis-14', 'Sells stone by the block and the cart; wants half paid before cutting begins.', 'Sells stone by the block and the cart, from what the quarry still gives; wants half paid before cutting begins.'],
   ['r2s-plague_onset-village-2', 'Sells leather to anyone; cash only.', 'Sells leather to anyone when there are hides to be had; cash only.'],
   ['r2s-under_siege-hamlet-3', 'Offers a cup and talk of the herd and the weather.', 'Offers a cup and talk of the weather and the price of milk.'],
-  ['r2s-indebted-hamlet-2', 'Waters the milk before it goes to market and has done so for years', 'Has watered the milk for years, whenever there was milk to sell'],
+  ['r2s-indebted-hamlet-6', 'Waters the milk before it goes to market and has done so for years', 'Has watered the milk for years, whenever there was milk to sell'],
   ['r2s-religious_conversion-hamlet-1', 'Sells milk, butter and cheese at the posted price.', 'Sells milk, butter and cheese at the posted price, when the cows are giving.'],
   ['r2r-hamlet-12', "Has been grazing the herd on a neighbour's land at night", "Has grazed the herd on a neighbour's land at night, whenever there was a herd to graze"],
   ['r2r-hamlet-18', 'the best places to hunt', 'where the hunting has been best'],

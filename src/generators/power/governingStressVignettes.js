@@ -58,14 +58,13 @@ export const buildInsurgencyNarrative = (
 
 // TAIL-POWERS-4 (05663, 15434): conscription's toll and the empty seats claim no workshop and no guild (a thorp of 8 holds
 // neither): every household is short-handed; "several who were expected" stayed away.
-export const buildWartimeNarrative = (institutionFlags, governingFactionName, institutionNames = []) => {
+export const buildWartimeNarrative = (institutionFlags, governingFactionName, institutionNames = [], pays = null) => {
   // COHERENCE-POWERS-7 (cold list REVIEW-W2A-3 #706 #707): a town that governs itself as an independent polity (the
   // roster's City-state government: "No higher lord, no external charter") has no crown to pay, take or send an officer
   const sovereign = (institutionNames || []).some((n) => /^city-state government$/i.test(String(n || '')));
   if (governingFactionName) governingFactionName = powerNameWithArticle(governingFactionName, true); // NAMES-1 (CN1): the seat opens its sentence
-  const isWellSupplied =
-    (institutionFlags.militaryEffective || 50) >= 55 &&
-    (institutionFlags.economyOutput || 50) >= 45;
+  const isWellSupplied = pays // whether the war pays the place, where the crisis has said so
+    ?? ((institutionFlags.militaryEffective || 50) >= 55 && (institutionFlags.economyOutput || 50) >= 45);
 
   if (isWellSupplied) {
     return (

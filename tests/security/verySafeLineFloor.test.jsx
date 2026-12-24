@@ -10,12 +10,15 @@
  * THE FLOOR (binding both): a criminal house is hideable by class and a tension is hideable card by card, so a READER's line
  * reads both facts through the veil-invariant floor (`traditions/traditionFloor.js`: the record less every hideable house;
  * the tensions likewise): the reader's line is byte-identical whatever the DM shows or hides, and the owner's still names it.
- *   V:dp-city-104 (a crime wave), V:dp-city-26 (an organised criminal house, no wave), V:dp-town-6 (neither: the control).
+ *   V:dp-city-26 (a crime wave), V:dp-city-8 (an organised criminal house, no wave), V:dp-town-6 (neither: the control).
+ * RE-KEYED 2026-12-23 (d2c40b09df, safe or dangerous: which places are Very Safe and which hold a crime wave), each to the lowest of its
+ *   family that shows the case: the wave towns dp-city-8, -104, -143, dp-metropolis-8, -89 to dp-city-26, -82, -90, dp-metropolis-88, -98;
+ *   the house town dp-city-26 to dp-city-8. The first wave town stands wherever dp-city-104 stood.
  * S-D-Y1-b (the chair's ruling of 18:55 UTC; the words the chair's, for the owner's veto): a line that cannot vary with the
  * veil makes no claim a shown card can contradict. On a READER's page every stored Very Safe sentence reads "The {force}
  * keeps order in the streets." (no force named: "Order holds in the streets."), the first half of the owner's (i), in every
- * case: the five V towns whose crime wave a reader's page shows (dp-city-8, dp-city-104, dp-city-143, dp-metropolis-8,
- * dp-metropolis-89) no longer read "there is little crime" beside the wave's card.
+ * case: the five V towns whose crime wave a reader's page shows (dp-city-26, dp-city-82, dp-city-90, dp-metropolis-88,
+ * dp-metropolis-98) no longer read "there is little crime" beside the wave's card.
  * S-D-Y1-d (the chair's ruling of 20:06 UTC, amending Y1-b; READER SURVEY-1B's note, CONFIRMED by its execution): a tension's
  * EXISTENCE IS NEVER HIDDEN (X-21b: a card is never hidden whole, its identity fields stay; only a criminal or clandestine HOUSE
  * hides whole, X-21e), so a reader's line may read the wave: on a READER's page a Very Safe town WITH A CRIME WAVE reads the
@@ -48,7 +51,8 @@ const HOUSE = (force) => `Visitors can walk anywhere at any hour, though what cr
 afterEach(() => cleanup());
 
 const born = (seed) => {
-  const row = TOWNS.find((t) => t.plan === 'V' && t.seed === seed);
+  // a seed outside the fixture is born on its family's one config
+  const row = TOWNS.find((t) => t.plan === 'V' && t.seed === seed) || { ...TOWNS.find((t) => t.plan === 'V' && t.seed.startsWith(seed.replace(/\d+$/, ''))), seed };
   const b = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
   return withPublicProse(b, composePublicProse(b));
 };
@@ -94,25 +98,25 @@ const readerPages = (record) => {
 
 describe('S-D-Y1: the Very Safe sentence on the owner\'s page, and the reader\'s through the floor', () => {
   /** @type {Record<string, any>} */ const t = {};
-  const WAVE_TOWNS = ['dp-city-8', 'dp-city-104', 'dp-city-143', 'dp-metropolis-8', 'dp-metropolis-89'];
-  beforeAll(async () => { await loadGenerationLawPayloads(); for (const s of ['dp-city-26', 'dp-town-6', ...WAVE_TOWNS]) t[s] = born(s); }, 600000);
+  const WAVE_TOWNS = ['dp-city-26', 'dp-city-82', 'dp-city-90', 'dp-metropolis-88', 'dp-metropolis-98'];
+  beforeAll(async () => { await loadGenerationLawPayloads(); for (const s of ['dp-city-8', 'dp-town-6', ...WAVE_TOWNS]) t[s] = born(s); }, 600000);
 
   it('NOT VACUOUS: all three store the Very Safe sentence; one holds a crime wave, one an organised criminal house, one neither', () => {
     for (const s of Object.keys(t)) expect(String(t[s].economicState?.safetyProfile?.safetyDesc)).toMatch(STORED);
-    expect(crimeWaveStands(t['dp-city-104'])).toBe(true);
-    expect(crimeWaveStands(t['dp-city-26'])).toBe(false);
-    expect(t['dp-city-26'].institutions.some((i) => /thieves'? guild|multiple criminal|underground city|front business/i.test(String(i.name)))).toBe(true);
+    expect(crimeWaveStands(t['dp-city-26'])).toBe(true);
+    expect(crimeWaveStands(t['dp-city-8'])).toBe(false);
+    expect(t['dp-city-8'].institutions.some((i) => /thieves'? guild|multiple criminal|underground city|front business/i.test(String(i.name)))).toBe(true);
     expect(crimeWaveStands(t['dp-town-6'])).toBe(false);
   });
 
-  it('(i) V:dp-city-104, a crime wave: the owner\'s page says crime is rising', () => {
-    const force = t['dp-city-104'].economicState.safetyProfile.safetyDesc.match(STORED)[1];
-    expect(verySafeSentence(defenseText(t['dp-city-104'], true))).toBe(WAVE(force));
+  it('(i) V:dp-city-26, a crime wave: the owner\'s page says crime is rising', () => {
+    const force = t['dp-city-26'].economicState.safetyProfile.safetyDesc.match(STORED)[1];
+    expect(verySafeSentence(defenseText(t['dp-city-26'], true))).toBe(WAVE(force));
   });
 
-  it('(ii) V:dp-city-26, an organised criminal house: the owner\'s page says crime keeps to the back rooms', () => {
-    const force = t['dp-city-26'].economicState.safetyProfile.safetyDesc.match(STORED)[1];
-    expect(verySafeSentence(defenseText(t['dp-city-26'], true))).toBe(HOUSE(force));
+  it('(ii) V:dp-city-8, an organised criminal house: the owner\'s page says crime keeps to the back rooms', () => {
+    const force = t['dp-city-8'].economicState.safetyProfile.safetyDesc.match(STORED)[1];
+    expect(verySafeSentence(defenseText(t['dp-city-8'], true))).toBe(HOUSE(force));
   });
 
   it('the control, V:dp-town-6 (neither): the owner\'s page prints the sentence as stored', () => {
@@ -149,7 +153,7 @@ describe('S-D-Y1: the Very Safe sentence on the owner\'s page, and the reader\'s
   });
 
   it('S-D-Y1-d: the reader reads the wave over the tensions\' identity fields alone (a tension stripped to them still reads it)', () => {
-    const town = t['dp-city-104'];
+    const town = t['dp-city-26'];
     const bare = { ...town, history: { ...town.history, currentTensions: town.history.currentTensions.map((x) => ({ type: x.type })) } };
     const force = town.economicState.safetyProfile.safetyDesc.match(STORED)[1];
     expect(String(deriveSafetyLine(galleryPayloadFor(bare), { audience: 'reader' })).startsWith(WAVE(force))).toBe(true);
@@ -182,12 +186,12 @@ describe('S-D-Y1: the Very Safe sentence on the owner\'s page, and the reader\'s
 
   // S-D-Y1-d: the wave town's reader reads (i) under every hide, the house town Y1-b's claim-free sentence under every hide;
   // the house town's owner line still names the house the reader's never does.
-  for (const [seed, want] of [['dp-city-104', WAVE], ['dp-city-26', READER]]) {
+  for (const [seed, want] of [['dp-city-26', WAVE], ['dp-city-8', READER]]) {
     it(`SECURITY, V:${seed}: the reader's line is byte-identical shown against hidden`, () => {
       const lines = Object.entries(readerPages(t[seed])).map(([page, served]) => [page, verySafeSentence(defenseText(served, false))]);
       const force = t[seed].economicState.safetyProfile.safetyDesc.match(STORED)[1];
       expectNoSeedFailures(collectSeedFailures(lines, ([page, line]) => { expect(line, page).toBe(want(force)); }), 'every reader page reads one sentence');
-      if (seed === 'dp-city-26') expect(verySafeSentence(defenseText(t[seed], true))).not.toBe(lines[0][1]); // anchored: (ii) above is the owner's
+      if (seed === 'dp-city-8') expect(verySafeSentence(defenseText(t[seed], true))).not.toBe(lines[0][1]); // anchored: (ii) above is the owner's
     });
   }
 });

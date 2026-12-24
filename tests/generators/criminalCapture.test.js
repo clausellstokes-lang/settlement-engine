@@ -17,11 +17,14 @@ const { criminalCaptureOf } = await import('../../src/generators/economy/crimina
 const { isCriminalInstitution } = await import('../../src/domain/corruption.js');
 
 const besieged = () => generateSettlementPipeline({ settType: 'city', stressTypes: ['under_siege'] }, null, { seed: 'c24-city-0', customContent: {} });
-const occupied = () => generateSettlementPipeline({ settType: 'town', selectedStressesRandom: false, selectedStresses: ['occupied'] }, null, { seed: 'pl-occupied-town-13', customContent: {} });
+const occupied = () => generateSettlementPipeline({ settType: 'town', selectedStressesRandom: false, selectedStresses: ['occupied'] }, null, { seed: 'pl-occupied-town-0', customContent: {} });
 
 describe('the capture, one pure sum', () => {
   it('a town with no criminal house and no criminal power captures nothing', () => {
-    const c = criminalCaptureOf(occupied());
+    const town = occupied();
+    expect(town.institutions.filter(isCriminalInstitution).map((/** @type {any} */ i) => i.name), 'premise: no criminal house stands').toEqual([]);
+    expect(town.powerStructure.factions.filter((/** @type {any} */ f) => f.category === 'criminal').map((/** @type {any} */ f) => f.faction), 'premise: no criminal power stands').toEqual([]);
+    const c = criminalCaptureOf(town);
     expect(c.capture).toBe(0);
     expect(c.power).toBeNull();
   });

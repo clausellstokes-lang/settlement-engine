@@ -12,6 +12,7 @@
  * criminal supply chain. The debt-evasion line still reads the signal alone (a gambling den is
  * infrastructure, not a network).
  */
+// RE-KEYED 2026-12-23 (RUN 16; the forge's figures set for the opening): the lowest soak1k seed that lists a Gambling Den beside a survival line, soak1k-267 -> soak1k-1311
 import { hungerIn } from '../../src/generators/safetyLineTruth.js';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { birth, ensureLaws } from '../../scripts/audit/soak-review/corpus.mjs';
@@ -33,8 +34,8 @@ const DEBT_PLAIN = 'Residents fleeing creditor obligations or transferring asset
 describe('the survival line reads the block\'s own operations list', () => {
   beforeAll(async () => { await ensureLaws(); });
 
-  it('soak1k-267: beside a listed Gambling Den the survival line names no absence', () => {
-    const { settlement } = birth(267);
+  it('soak1k-1311: beside a listed Gambling Den the survival line names no absence', () => {
+    const { settlement } = birth(1311);
     const profile = settlement.economicState.safetyProfile;
     expect(profile.criminalInstitutions).toContain('Gambling Den');
     // RE-KEYED BY IDENTITY (UPKEEP-8, #1173): the network's line, read by the record's hunger.

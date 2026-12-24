@@ -21,7 +21,7 @@ import { backingRowFor } from '../../../src/data/institutionBacking.js';
 import { faceOfInstitution, familyOfInstitution } from '../../../src/data/institutionalCatalog.js';
 import { FACTION_ARCHETYPES as A } from '../../../src/domain/factionArchetypes.js';
 import { governingFactionOf, nameOf } from '../../../src/domain/rulingPower.js';
-import { OTHER_CARD_PREFIX, RANKS, assignCastPowers, rollWeightOf } from '../../../src/generators/people/castPowers.js';
+import { OTHER_CARD_PREFIX, RANKS, assignCastPowers, givenBy } from '../../../src/generators/people/castPowers.js';
 import { houseKindOf, SEAT_CARD_ID, seatHouseOf } from '../../../src/generators/people/representatives.js';
 import { otherMintRowFor } from '../../../src/generators/people/mintTitles.js';
 import { expectAbsentWithAnchor } from '../../helpers/anchoredNegatives.js';
@@ -232,9 +232,9 @@ describe('the people car — the powers\' people (step 3)', () => {
   });
 
   it('the roll weight: share × house weight, 0.5 for weight 0, 1 for a minted face', () => {
-    expect(rollWeightOf(0.6, 3)).toBeCloseTo(1.8);
-    expect(rollWeightOf(1, 0)).toBe(0.5);
-    expect(rollWeightOf(1, null)).toBe(1);
+    expect(givenBy(0.6, 3)).toBeCloseTo(1.8);
+    expect(givenBy(1, 0)).toBe(0.5);
+    expect(givenBy(1, null)).toBe(1);
   });
 
   it('memberships, floors, the other mint and the shim on the golden 525; no sole power with a house of its archetype is at zero', () => {

@@ -75,7 +75,10 @@ describe('D-2: a new town deals no handler who leads or sits in another independ
     // ("Liutgar Gärtner", "Aleidis Lenz", "Herbert Schwarz" -> "Liutgar Leonhard", "Aleidis Berger", "Herbert Licht"). THE CAUSE: the
     // Germanic-inspired name forms (N-43 (a)); the same two agents, handled by the same one of their own network.
     expect(handlersOf(town.breit)).toEqual({ 'Folcward Mangolt': 'Volfmar Schenkel', 'Kilint Waldmann': 'Volfmar Schenkel' });
-    expect(handlersOf(town.veda)).toEqual({ 'Ambaraprabhā daughter of Milla': 'Sūryamatī daughter of Sujji', 'Vasudattā daughter of Ulhana': 'Ajināvatī daughter of Devaprasāda', 'Ashoka son of Ānand': 'Ravi from Belpadra', 'Kumudikādevī daughter of Lakshmaka': 'Ravi from Belpadra', Chandramukha: 'Ajināvatī daughter of Devaprasāda', Somapāla: 'Ravi from Belpadra', 'Kumārasena from Vellatala': 'Sūryamatī daughter of Sujji' });
+    // RE-KEYED BY IDENTITY 2026-12-23 (RUN 15; the forge's figures were set for the opening, 3d53e4737e to d4c98b156a): the same
+    // seven agents and the same handlers' pool, dealt otherwise. Without the admission two of them, Kumarasena and Chandramukha, go to
+    // the rival network, so the case is still the town's
+    expect(handlersOf(town.veda)).toEqual({ 'Ambaraprabhā daughter of Milla': 'Sūryamatī daughter of Sujji', 'Vasudattā daughter of Ulhana': 'Ravi from Belpadra', 'Ashoka son of Ānand': 'Ajināvatī daughter of Devaprasāda', 'Kumudikādevī daughter of Lakshmaka': 'Ajināvatī daughter of Devaprasāda', Chandramukha: 'Ravi from Belpadra', Somapāla: 'Ravi from Belpadra', 'Kumārasena from Vellatala': 'Sūryamatī daughter of Sujji' });
     // kept: a handler of his own Guild who also sits in the criminal Senate (the governing power is set apart)
     expect(handlersOf(town.nanda)['Mayya son of Prithvī']).toBe('Chakrabhānu son of Gopāl');
   });

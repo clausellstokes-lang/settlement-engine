@@ -8,6 +8,7 @@
  *         militia stands, the line says who does keep order.
  * The reader's own shape (render.rr2s.jsx :: cfgFor).
  */
+// RE-KEYED 2026-12-23 (RUN 16; the forge's figures set for the opening): the lowest seed of the same family that shows the case: rr2s-town-indebted-port-1 -> 12 (a watch and a hired body stand), rr2s-thorp-calm-port-1 (now Very Safe) -> 0 (no force, the Safe line)
 import { beforeAll, describe, expect, test } from 'vitest';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
@@ -35,7 +36,7 @@ beforeAll(async () => {
 
 describe('the safety profile names only a force that stands (item 3)', () => {
   test('RED-FIRST #640: no "A mercenary company provides enforcement" where a town watch stands', () => {
-    const s = birth('rr2s-town-indebted-port-1');
+    const s = birth('rr2s-town-indebted-port-12');
     const d = defenceOf({ institutions: s.institutions });
     expect(d.watch && d.mercenary, 'anchored: a watch and a hired body stand').toBe(true);
     expect(s.economicState.safetyProfile.guardEffectivenessDesc.startsWith('A mercenary company provides enforcement')).toBe(false);
@@ -46,7 +47,7 @@ describe('the safety profile names only a force that stands (item 3)', () => {
   });
 
   test('RED-FIRST #104: no "Local enforcement is present" where no garrison, watch or militia stands', () => {
-    const s = birth('rr2s-thorp-calm-port-1');
+    const s = birth('rr2s-thorp-calm-port-0');
     const d = defenceOf({ institutions: s.institutions });
     expect(d.garrison || d.watch || d.militia, 'anchored: no force stands').toBe(false);
     expect(s.economicState.safetyProfile.safetyLabel, 'anchored: the Safe line').toBe('Safe');

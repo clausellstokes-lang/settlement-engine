@@ -14,10 +14,10 @@
  *          births; its matcher matches its own leaf text, and its variant's head prints: found by the side's matcher, or,
  *          where the printed head is a cut under the FLOOR (below), drawn by the ledger with the site mount's cut of its text
  *          (`generalDeskRead.js :: siteClause`) on the page.
- *   ARM 4 (no cell left empty): on ARM 1's births and dz-city-101, wherever the key of DS-DEF-2 `CHAIN: food trades failing`,
+ *   ARM 4 (no cell left empty): on ARM 1's births and dz-town-176, wherever the key of DS-DEF-2 `CHAIN: food trades failing`,
  *          DS-DEF-2 `Economic Survival: WEAK` or DS-GEN-17 `GARRISONED` holds (the desks' own key functions), the eligible set
  *          (`stateProseKernel.js :: eligibleVariants`, the desks' own entry answers) is not empty, but for the ONE NAMED
- *          exception, keyed by seed and cause: dz-city-101, GEN-17 GARRISONED, crisis `occupied` (`no crisis: occupied`
+ *          exception, keyed by seed and cause: dz-town-176, GEN-17 GARRISONED, crisis `occupied` (`no crisis: occupied`
  *          refuses v1 and v2; empty at 244fa84ef by the same marks). The arm reds too if that exception stops being empty.
  *   ARM 5 (the chair, 2026-11-23 03:45 and 03:55): DS-DEF-2 Economic Survival: WEAK v1's and v2's OLD words
  *          (`PINNED_OLD_WORDS`; each re-worded in place through its WORD_CORRECTIONS row) print on 0 pages of ARM 1's births
@@ -110,7 +110,9 @@ const CELLS = Object.freeze([
 ]);
 /** THE ONE NAMED EXCEPTION, keyed by seed and cause; never a widened rule. */
 const EMPTY_EXCEPTIONS = Object.freeze([
-  Object.freeze({ seed: 'dz-city-101', cell: 'DS-GEN-17 GARRISONED', crisisKind: 'occupied', cause: '`no crisis: occupied` refuses v1 and v2' }),
+  // RE-KEYED 2026-12-23 (RUN 20; the forge's figures set for the opening): was dz-city-101, occupied still and ADMINISTERED now; no dz-city of
+  // 0 to 399 stands occupied under GARRISONED; of the file's families in turn (dz-town), dz-town-176 is the lowest
+  Object.freeze({ seed: 'dz-town-176', cell: 'DS-GEN-17 GARRISONED', crisisKind: 'occupied', cause: '`no crisis: occupied` refuses v1 and v2' }),
 ]);
 
 describe('DISAGREE: no page prints both sides of an opposite pair', () => {
@@ -186,7 +188,7 @@ describe('DISAGREE: no page prints both sides of an opposite pair', () => {
       }
     }
     expect(empty).toEqual(EMPTY_EXCEPTIONS.map((e) => `${e.seed}: ${e.cell} (NAMED: crisis ${e.crisisKind}, ${e.cause})`));
-  }, 120_000); // its own budget: the births of ARM 1, reused, and dz-city-101
+  }, 120_000); // its own budget: the births of ARM 1, reused, and dz-town-176
 
   it('ARM 5: a re-worded line\'s old words print on 0 pages, and the matcher reads them', async () => {
     const printed = [];

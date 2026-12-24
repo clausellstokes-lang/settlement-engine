@@ -581,7 +581,7 @@ const ROWS = [
   ]],
   ["the castellan", 257, [
     S("Has been selling stores from the citadel's armoury and writing them off as rusted and broken",
-      "In a siege, the stores would come up short, and the books would show where the weapons went"),
+      "If the stores were counted, they would come up short, and the books would show where the weapons went"),
     S("Pocketed the money that was granted for the wall repairs, and buried the survey that said where they were needed",
       "If the survey is found, everyone will know where the wall money went and who signed for it"),
     S("Ran from a fight years ago and let another officer take the blame, and was promoted for it",

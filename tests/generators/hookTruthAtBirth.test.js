@@ -16,6 +16,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { birth, ensureLaws } from '../../scripts/audit/soak-review/corpus.mjs';
 import { hookTruthFindings, storeTrueHooksOnly, withoutFalseHooks } from '../../src/domain/coherence/hookTruthRecord.js';
 import { settlementHookFacts } from '../../src/domain/coherence/hookTruth.js';
+import { rulingBodyOf } from '../../src/domain/facts/rulingBody.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import { recordInvariants } from '../../src/domain/edit/recordInvariants.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
@@ -72,8 +73,11 @@ describe('the record stores only hooks true of it', () => {
   const POISONING = /poisoning the ruler slowly/;
   const PHYSICIAN = /\bthe physician\b/i;
   // RE-PICKED 2026-12-22 (the grid of governments): thorp-plague_onset-1 -> -4 and metropolis-under_siege-1 -> metropolis-famine-5, the lowest of today that hold the case; the city's one lord is a crown today
-  it('rww-thorp-plague_onset-4 (an Elder Council): the poisoning hook is not stored, though its row excludes only `ruler: council`', () => {
-    const settlement = appShape('rww-thorp-plague_onset-4');
+  // RE-KEYED 2026-12-23 (RUN 15; the forge's figures were set for the opening, 3d53e4737e to d4c98b156a, so every seed deals another settlement): thorp-plague_onset-4 -> -101 (an Elder
+  // Council whose event is The Succession Crisis, so the poisoning hook is there to refuse); city-insurgency-1 -> -81 (one lord, a Temple Steward; no Royal
+  // Authority of four hundred holds the case, so the premise "one lord" is read from the ruling body); metropolis-famine-5 -> -38 (a crown and a hospital)
+  it('rww-thorp-plague_onset-101 (an Elder Council): the poisoning hook is not stored, though its row excludes only `ruler: council`', () => {
+    const settlement = appShape('rww-thorp-plague_onset-101');
     expect(settlement.powerStructure?.government).toBe('Elder Council');
     expect(storedTexts(settlement).filter((t) => POISONING.test(t))).toEqual([]);
     expect(hookTruthFindings(settlement)).toEqual([]);
@@ -85,17 +89,18 @@ describe('the record stores only hooks true of it', () => {
   // with one lord and no care house, no stored hook names the physician, the poisoning hook stands beside it
   // (the same event's hooks, the same filter), and the filter left nothing false. The arm itself is executed on
   // its old words in tests/domain/coherence/hookTruth.test.js.
-  it('rww-city-insurgency-1 (one lord, no healer or hospital): no stored hook names the physician, and the poisoning hook, true now, is kept', () => {
-    const settlement = appShape('rww-city-insurgency-1');
-    expect(settlement.powerStructure?.government).toBe('Royal Authority');
+  it('rww-city-insurgency-81 (one lord, no healer or hospital): no stored hook names the physician, and the poisoning hook, true now, is kept', () => {
+    const settlement = appShape('rww-city-insurgency-81');
+    expect(settlement.powerStructure?.government).toBe('Temple Stewardship');
+    expect(rulingBodyOf(settlement), 'premise: one lord rules, no body').toBe(false);
     const facts = settlementHookFacts(settlement);
     expect(facts.rosterKnown && !facts.hasPhysician).toBe(true);
     const kinds = storedTexts(settlement).map((t) => (PHYSICIAN.test(t) ? 'names the physician' : POISONING.test(t) ? 'the poisoning hook' : 'another hook'));
     expectAbsentWithAnchor(kinds, 'names the physician', 'the poisoning hook', 'the physician arm at birth');
     expect(hookTruthFindings(settlement)).toEqual([]);
   });
-  it('rww-metropolis-famine-5 (a crown and a hospital): the poisoning hook is still stored', () => {
-    const settlement = appShape('rww-metropolis-famine-5');
+  it('rww-metropolis-famine-38 (a crown and a hospital): the poisoning hook is still stored', () => {
+    const settlement = appShape('rww-metropolis-famine-38');
     expect(settlement.powerStructure?.government).toBe('Royal Authority');
     expect(storedTexts(settlement).filter((t) => POISONING.test(t))).toHaveLength(1);
   });

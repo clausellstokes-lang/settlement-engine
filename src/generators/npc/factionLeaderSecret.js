@@ -213,6 +213,8 @@ const GUILD_REWRITTEN_WORDS = /thieves|guild/i;
  * temperament yield, the rare secrets). A card whose secret is a row of its noted pool (`noteSecretSource`) that the card
  * is not admitted to (`admitsSecretRow`: a tag that does not name its class; a venal row to a principled card) takes ITS
  * NEXT ADMITTED LINE THAT NO CARD OF THE TOWN HOLDS: the next row after its own in the same pool, in row order, wrapping.
+ * A caller may refuse a card its secret too (`options.refuses`: a payroll secret on a card that cannot be the criminals' agent,
+ * `people/allegiance.js :: payrollMisfitOf`; its row may stand reworded in a town without a thieves' guild).
  * Two more refusals keep every other field of the card true: a card whose presentation was drawn from its secret's words
  * (the three secret-bound modes) keeps its secret; a row the guild rewrite reads (thieves, guild) is passed.
  * THE TOWN'S CARRY (`options.carry`): the draw-free rewrite the merge gave the town's secrets before the pass (a town with
@@ -221,7 +223,7 @@ const GUILD_REWRITTEN_WORDS = /thieves|guild/i;
  * None left: the card keeps its draw (counted). No draw: a card that is no misfit keeps its secret byte for byte, and no
  * other card's draw reads the result. Mutates the moved cards' `secret`; returns the receipt.
  * @param {Array<Record<string, any>> | null | undefined} cards the town's whole cast
- * @param {{ carry?: (text: string) => string }} [options]
+ * @param {{ carry?: (text: string) => string, refuses?: (card: Record<string, any>) => boolean }} [options]
  * @returns {{ misfits: number, moved: number, kept: number }}
  */
 export function settleMisfitSecrets(cards, options = {}) {
@@ -234,10 +236,11 @@ export function settleMisfitSecrets(cards, options = {}) {
     const what = card?.secret?.what;
     if (!source || typeof what !== 'string') continue;
     const { rows, holderClass } = source;
-    const at = rows.findIndex((r) => r.secret === what || carry(r.secret) === what);
+    const refused = !!options.refuses?.(card);
+    const at = rows.findIndex((r) => r.secret === what || carry(r.secret) === what || (refused && /^On the payroll of /.test(r.secret)));
     if (at < 0) continue; // the overlay or a guild rewrite has replaced the dealt text: not this pool's row
     const temperament = card.personality?.dominant ?? null;
-    if (admitsSecretRow(rows[at], holderClass, temperament)) continue;
+    if (admitsSecretRow(rows[at], holderClass, temperament) && !refused) continue;
     receipt.misfits += 1;
     let next = null;
     if (!SECRET_BOUND_PRESENTATIONS.has(JSON.stringify(card.presentation ?? null))) {

@@ -492,6 +492,7 @@ function powersNamed(source, re, key) {
  *   the hall         the seat (`seatIntoPhrase` names it) or nothing: no other hall stands on any roster
  *   the harbour      docks on the roster
  *   timber           not desert ground
+ *   the hillside     hills; a market: the market fact; a ruler, a titled council and a court that travels: a lord or a crown rules
  * UNDER AN OCCUPATION (the crisis or the ruler), the rule clause says who holds the place: OCCUPIED_RULE.
  * A record with no government is unread. Display-time only.
  * @param {string} phrase @param {SettlementQuickGuideSource} source @param {ReturnType<typeof factsOf>} facts @returns {string}
@@ -504,6 +505,12 @@ function scopeAgainstRule(phrase, source, facts) {
   }
   // a seat on the roster has already taken "the hall"'s place (`seatIntoPhrase`): what is left names a hall none holds
   out = out.replace('built around the hall and the water, ', 'built by the water, ').replace('built around the hall, ', 'built ');
+  // THE TWO AFRICAN PHRASES (run 20, finding F3; VETOABLE): the ground is the record's terrain, and a market is named only where one stands
+  if (facts.terrain && facts.terrain !== 'hills') {
+    const ground = Object.hasOwn(SCOPE_GROUND, facts.terrain) ? ` ${SCOPE_GROUND[facts.terrain]}` : '';
+    out = out.replace('thatched houses on the hillside', `thatched houses${ground}`);
+  }
+  if (facts.market === false) out = out.replace(/(around compounds) and a market\b/, '$1').replace(/around a weekly market and (?=a court that travels)/, 'around ');
   const kind = facts.rulerKind;
   if (kind == null) return out;
   const occupied = kind === 'occupier' || facts.crisis?.has?.('occupied') === true;
@@ -516,6 +523,7 @@ function scopeAgainstRule(phrase, source, facts) {
   // MS-1 ROUTES 3: "caravan" stands on the trade the page PRINTS (tradeListDisplay.js :: tradeListsAsPrinted), not the record's
   const printedTrade = tradeListsAsPrinted(/** @type {Parameters<typeof tradeListsAsPrinted>[0]} */ (source));
   const caravan = facts.route !== 'isolated' && (printedTrade.imports.length > 0 || printedTrade.exports.length > 0);
+  const court = kind === 'lord' && !rosterHolds(source, /^palace\b/i);
   /** @type {ReadonlyArray<readonly [string, boolean, string]>} [the clause, does the record bear it, what prints if not] */
   const clauses = [
     [', and run by guild and estate', estates, ''],
@@ -523,10 +531,14 @@ function scopeAgainstRule(phrase, source, facts) {
     ['run by patronage and law', !elder, 'run by custom more than by law'],
     [', and run by civic association', !elder, ''],
     [', held by clan and caravan', elder && caravan, elder ? ', held by clan' : ''],
+    // run 20, F3: a ruler and a titled council, and a ruler's court, only where a lord or a crown rules; the court travels only where no palace holds it
+    [', under a ruler and a titled council', kind === 'lord', ''],
+    [' and a court that travels', court, ''],
+    [', around a court that travels', court, ''],
   ];
   for (const [clause, holds, twin] of clauses) {
     if (!out.includes(clause)) continue;
-    if (occupied) out = out.replace(clause, clause.startsWith(',') ? `, ${OCCUPIED_RULE}` : OCCUPIED_RULE);
+    if (occupied) out = out.replace(clause, /^[, ]/.test(clause) ? `, ${OCCUPIED_RULE}` : OCCUPIED_RULE);
     else if (!holds) out = out.replace(clause, twin);
   }
   if (occupied) out = out.replace(', under temple and guild', `, ${OCCUPIED_RULE}`).replace(', under the temple', `, ${OCCUPIED_RULE}`);

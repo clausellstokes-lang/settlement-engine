@@ -153,6 +153,11 @@ export const getBaseChance = (
     chance *= config.priorityCriminal / 50;
   }
 
+  // Houses of vice follow crime and shy from religion; houses of luxury follow the economy. A slider pulls from half to one and a half.
+  const pullOf = (dial) => 0.5 + (typeof dial === 'number' ? dial : 50) / 100;
+  if (/gambling|brothel|red light|fighting pits/.test(inst)) chance *= pullOf(config.priorityCriminal) * (1.5 - pullOf(config.priorityReligion) / 2);
+  if (/theater|opera house|luxury goods quarter|jeweller/.test(inst)) chance *= pullOf(config.priorityEconomy);
+
   // ── Trade route modifiers ─────────────────────────────────────────────────
 
   // Port/crossroads boost commercial institutions

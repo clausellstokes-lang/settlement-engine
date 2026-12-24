@@ -17,10 +17,11 @@ import { partitionDefenseInstitutions } from '../../src/domain/institutions/defe
 import { defenseFactsOf } from '../../src/domain/defense/defenseFacts.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
+// RE-KEYED 2026-12-23 (RUN 17; the forge's figures were set for the opening: 3d53e4737e what stands where): the lowest seed of the same family that shows the row by itself: cold-hamlet-123 -> 5 (123 keeps a church of its own now; 5 is the lowest that walks to one and where a church of its own would count), cold-wartime-town-75 -> 1 (75 keeps a scroll scribe now)
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 /** @type {Record<string, any>} */
 const births = {};
-const KEYS = ['cold-city-227', 'fresh6-metropolis-30', 'cold-thorp-191', 'fresh6-thorp-52', 'cold-thorp-16', 'cold-hamlet-123', 'cold-thorp-20', 'cold-famine-village-24', 'cold-wartime-town-75'];
+const KEYS = ['cold-city-227', 'fresh6-metropolis-30', 'cold-thorp-191', 'fresh6-thorp-52', 'cold-thorp-16', 'cold-hamlet-5', 'cold-thorp-20', 'cold-famine-village-24', 'cold-wartime-town-1'];
 const CITIES = ['cold-city-227', 'fresh6-metropolis-30'];
 
 /** @param {string} key */
@@ -112,7 +113,7 @@ describe('G2 (C3): the household levy is the militia, at its ladder\'s least run
 
 describe('G3 (C4a): the walk to another\'s church opens no clergy part; the parish row stays', () => {
   test('RED-FIRST: a thorp and a hamlet that walk to church have no clergy part and no divine tradition, and keep the parish row', () => {
-    for (const key of ['cold-thorp-16', 'cold-hamlet-123']) {
+    for (const key of ['cold-thorp-16', 'cold-hamlet-5']) {
       const s = births[key];
       expect(s.institutions.some((i) => i.name === 'Access to parish church'), key).toBe(true);
       expect(s.institutions.some((i) => /parish church$|parish churches|cathedral|monastery|shrine|temple|friary/i.test(i.name) && i.name !== 'Access to parish church'), key).toBe(false);
@@ -124,7 +125,7 @@ describe('G3 (C4a): the walk to another\'s church opens no clergy part; the pari
 
   test('RED-FIRST: the clergy\'s ladder starts at the village\'s Parish church: it counts the least rung, and a town\'s parish churches more', () => {
     const { least } = DEFENCE_TUNING.houseScale;
-    const s = births['cold-hamlet-123'];
+    const s = births['cold-hamlet-5'];
     const asVillageChurch = { ...s, institutions: s.institutions.map((i) => (i.name === 'Access to parish church' ? { ...i, name: 'Parish church' } : i)) };
     const asTownChurches = { ...s, institutions: s.institutions.map((i) => (i.name === 'Access to parish church' ? { ...i, name: 'Parish churches (2-5)' } : i)) };
     const church = partOf(asVillageChurch, 'clergy');
@@ -166,8 +167,9 @@ describe('G4 (C5): the druid houses are one function at two scales (the catalogu
 
 describe('G5 (C6): the alchemist\'s shop and quarter are a trade, not retained casters', () => {
   test('RED-FIRST: a town whose only such house is an alchemist\'s shop has no arcane part and no arcane tradition, and keeps its alchemists and its magic', () => {
-    const s = births['cold-wartime-town-75'];
+    const s = births['cold-wartime-town-1'];
     expect(s.institutions.some((i) => i.name === 'Alchemist shop')).toBe(true);
+    expect(s.institutions.map((i) => i.name).filter((n) => /wizard|mage|scroll|arcan|enchant|alchemist quarter/i.test(n)), 'premise: no other house of the craft').toEqual([]);
     expect(partOf(s, 'arcane')).toBeNull();
     expect(s.defenseProfile.traditions.hasArcane).toBe(false);
     expect(partOf(s, 'alchemists')).not.toBeNull();
@@ -179,12 +181,12 @@ describe('G5 (C6): the alchemist\'s shop and quarter are a trade, not retained c
     const names = partitionDefenseInstitutions(roster).magicDef.map((i) => /** @type {any} */ (i).name);
     expectAbsentWithAnchor(names, 'Alchemist shop', "Wizard's tower", 'magicDef');
     expectAbsentWithAnchor(names, 'Alchemist quarter', "Wizard's tower", 'magicDef');
-    const g = births['cold-wartime-town-75'].defenseProfile.institutions.magicDef.map((i) => i.name);
+    const g = births['cold-wartime-town-1'].defenseProfile.institutions.magicDef.map((i) => i.name);
     expect(g).toEqual([]);
   });
 
   test('a wizard\'s house still opens the arcane part beside an alchemist\'s', () => {
-    const s = births['cold-wartime-town-75'];
+    const s = births['cold-wartime-town-1'];
     const withTower = { ...s, institutions: [...s.institutions, { name: "Wizard's tower" }] };
     expect(partOf(withTower, 'arcane')).not.toBeNull();
   });

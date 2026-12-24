@@ -78,7 +78,9 @@ describe('one founder on a page (ruling (4))', () => {
   it('O4: guard towns — a founder row drawn beside its own founder still prints (every row)', () => {
     expectNoSeedFailures(collectSeedFailures(/** @type {Array<[string, string]>} */ ([
       ['r2r-thorp-17', 'grew from a single household that others joined over decades until it became permanent'],
-      ['rr3-town-under_siege-rand-1', 'was founded by a disbanded military unit that liked the ground and stayed'],
+      // RE-KEYED 2026-12-23 (RUN 15; the forge's figures were set for the opening, 3d53e4737e to d4c98b156a, so every seed deals another settlement):
+      // rr3-town-under_siege-rand-1 -> -0, the lowest of its family that prints the row
+      ['rr3-town-under_siege-rand-0', 'was founded by a disbanded military unit that liked the ground and stayed'],
       ['rr3x-thorp-calm-road-2', 'began when a failed soldier received a land grant and discovered the soil was worth more than any battlefield'],
     ]), ([seed, row]) => {
       expect(born(seed).history.founding.reason, seed).toBe(row);

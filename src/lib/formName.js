@@ -13,11 +13,23 @@
  */
 import { createPRNG, generateSeed } from '../kernel/prng.js';
 import { clearActiveRng, setActiveRng } from '../kernel/rngContext.js';
-import { CULTURES } from '../data/worldFactOptions.js';
+import { CHOSEN_CULTURES, CULTURES } from '../domain/worldFactOptions.js';
 import { generateSettlementName } from '../generators/npcGenerator.js';
 import { townBlockOf } from '../generators/people/nameMaker.js';
 
 /** @typedef {{ text: string, seedFor: (config: Record<string, any>) => string }} FormName */
+
+/**
+ * The tradition one draw gives, read as the forge reads it (resolveConfig.js :: cultureLeftToChance): any a maker may choose, each as
+ * often as another, the newer ones taking an equal part of every older one's share. Told again here and not fetched, so that the
+ * form's page carries no step of the forge; the test holds the two to one answer on 384 settings.
+ * @param {number} u the draw, 0 to 1 @returns {string}
+ */
+function traditionOf(u) {
+  const slot = u * CULTURES.length;
+  const part = (slot % 1) * CHOSEN_CULTURES.length - CULTURES.length;
+  return part < 0 ? CULTURES[Math.floor(slot)] : CHOSEN_CULTURES[CULTURES.length + Math.floor(part)];
+}
 
 const leftToChance = (/** @type {unknown} */ culture) => !culture || culture === 'random_culture';
 
@@ -36,10 +48,10 @@ export function traditionRolled(config, seed) {
     + (config.monsterThreat === 'random_threat' ? 1 : 0);
   const rng = createPRNG(seed).fork('resolveConfig');
   for (let i = 0; i < before; i += 1) rng.random();
-  return rng.pick(CULTURES);
+  return traditionOf(rng.random());
 }
 
-/** Far past need: the rarest pair (one tradition of eleven, one people of five) misses this often less than once in 10^15. */
+/** Far past need: the rarest pair (one tradition of thirteen, one people of five) misses this often less than once in 10^15. */
 const TRIES = 2000;
 
 /**
@@ -50,7 +62,7 @@ const TRIES = 2000;
 export function drawFormName(chosen, last = '') {
   const birth = generateSeed();
   const rng = createPRNG(birth);
-  const culture = leftToChance(chosen) ? rng.pick(CULTURES) : String(chosen);
+  const culture = leftToChance(chosen) ? rng.pick(CHOSEN_CULTURES) : String(chosen);
   const was = setActiveRng(rng);
   let text = '';
   try {

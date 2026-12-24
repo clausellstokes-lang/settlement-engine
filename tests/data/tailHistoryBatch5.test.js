@@ -17,6 +17,8 @@ import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailur
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
+import { factsOf } from '../../src/domain/facts/factsOf.js';
+import { atomHolds } from '../../src/domain/facts/factVocabulary.js';
 
 const dials = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 
@@ -29,35 +31,52 @@ const bornCensus = (/** @type {string} */ seed) => {
   return generateSettlementPipeline(birthConfig(cfg), null, { seed, customContent: {} });
 };
 
-const effects = (/** @type {string} */ seed) => (bornCensus(seed).history?.historicalEvents || []).flatMap((/** @type {any} */ e) => e.lastingEffects || []).join(' · ');
+/**
+ * The fact each original names: it holds in every KEEP town and fails in every MUST NOT town, asserted first, so that the
+ * next move of the forge says at once what is missing. @type {Array<[RegExp, (t: any) => boolean]>}
+ */
+const FACT = [
+  [/Watch towers/, (t) => atomHolds('guardPresence', factsOf(t)) === true],
+  [/levy roster|security office|Denunciation records|council of arbitration/, (t) => ['town', 'city', 'metropolis'].includes(t.tier)],
+  [/rival congregations/, (t) => t.tier !== 'thorp'],
+  [/grain reserves/, (t) => !['thorp', 'hamlet'].includes(t.tier) && ![t.stress].flat().some((/** @type {any} */ c) => c?.type === 'famine')],
+];
+/** @param {any} town @param {RegExp} line */
+const factHolds = (town, line) => { const row = FACT.find(([re]) => re.test(line.source)); if (!row) throw new Error(`no fact for ${line}`); return row[1](town); };
 
+const effectsOf = (/** @type {any} */ town) => (town.history?.historicalEvents || []).flatMap((/** @type {any} */ e) => e.lastingEffects || []).join(' · ');
+
+// RE-KEYED 2026-12-23 (RUN 24; the forge's figures set for the opening, SAMPLE CURES S1 to S18 and the six commits of the tuning):
+// each seed is the lowest of its family that holds the row's premise and prints its words. Moved: r2r-thorp-32 -> r2r-thorp-35; r2s-wartime-hamlet-3 -> r2s-wartime-hamlet-16; r2s-mass_migration-village-2 -> r2s-mass_migration-village-14; r2s-mass_migration-village-0 -> r2s-mass_migration-village-10; r2r-thorp-1 -> r2r-thorp-13; r2s-wartime-village-3 -> r2s-wartime-village-2; r2r-thorp-5 -> r2r-thorp-2; r2r-village-0 -> r2r-village-87; r2r-thorp-21 -> r2r-thorp-7; r2s-famine-metropolis-1 -> r2s-famine-metropolis-0.
 /** [seed, the false words, what prints instead on the same slot (the declared twin)] */
 const MUST_NOT = [
-  ['r2r-thorp-32', /Watch towers and muster drills/, /Every household still knows where to run if the alarm is raised again/],
-  ['r2s-wartime-hamlet-3', /Watch towers and muster drills/, /Every household still knows where to run if the alarm is raised again/],
+  ['r2r-thorp-35', /Watch towers and muster drills/, /Every household still knows where to run if the alarm is raised again/],
+  ['r2s-wartime-hamlet-16', /Watch towers and muster drills/, /Every household still knows where to run if the alarm is raised again/],
   ['r2r-thorp-13', /standing levy roster/, /The heads of the families still keep count of who could be called on to fight/],
-  ['r2s-mass_migration-village-2', /standing levy roster/, /The heads of the families still keep count of who could be called on to fight/],
+  ['r2s-mass_migration-village-14', /standing levy roster/, /The heads of the families still keep count of who could be called on to fight/],
   ['r2r-thorp-4', /standing security office/, /Neighbours still watch one another, and the old informers are not forgotten/],
-  ['r2s-mass_migration-village-0', /standing security office/, /Neighbours still watch one another, and the old informers are not forgotten/],
-  ['r2r-thorp-1', /Denunciation records/, /The names denounced in the panic are still remembered, and not forgiven/],
-  ['r2s-wartime-village-3', /Denunciation records/, /The names denounced in the panic are still remembered, and not forgiven/],
-  ['r2r-thorp-5', /Two rival congregations/, /The faithful are still divided over how they ought to worship/],
+  ['r2s-mass_migration-village-10', /standing security office/, /Neighbours still watch one another, and the old informers are not forgotten/],
+  ['r2r-thorp-13', /Denunciation records/, /The names denounced in the panic are still remembered, and not forgiven/],
+  ['r2s-wartime-village-2', /Denunciation records/, /The names denounced in the panic are still remembered, and not forgiven/],
+  ['r2r-thorp-2', /Two rival congregations/, /The faithful are still divided over how they ought to worship/],
   ['r2s-plague_onset-thorp-2', /Two rival congregations/, /The faithful are still divided over how they ought to worship/],
   ['r2r-hamlet-51', /standing council of arbitration/, /Wage disputes are still settled by the heads of the families/],
-  ['r2r-village-0', /standing council of arbitration/, /Wage disputes are still settled by the heads of the families/],
-  ['r2r-thorp-21', /Emergency grain reserves mandated by ordinance/, /Every household has put grain by against lean years since the shortage/],
+  ['r2r-village-87', /standing council of arbitration/, /Wage disputes are still settled by the heads of the families/],
+  ['r2r-thorp-7', /Emergency grain reserves mandated by ordinance/, /Every household has put grain by against lean years since the shortage/],
   ['r2s-famine-town-0', /Emergency grain reserves mandated by ordinance/, /Grain was put by against lean years after the shortage, and it has not been enough/],
-  ['r2s-famine-metropolis-1', /Emergency grain reserves mandated by ordinance/, /Grain was put by against lean years after the shortage, and it has not been enough/],
+  ['r2s-famine-metropolis-0', /Emergency grain reserves mandated by ordinance/, /Grain was put by against lean years after the shortage, and it has not been enough/],
 ];
+// RE-KEYED 2026-12-23 (RUN 24; the forge's figures set for the opening, SAMPLE CURES S1 to S18 and the six commits of the tuning):
+// each seed is the lowest of its family that holds the row's premise and prints its words. Moved: r2r-thorp-16 -> r2r-thorp-26; r2r-town-17 -> r2r-town-1; r2r-town-1 -> r2r-town-6; r2r-town-16 -> r2r-town-4; r2r-hamlet-4 -> r2r-hamlet-61; r2r-town-0 -> r2r-town-14; r2r-village-3 -> r2r-village-39.
 /** [seed, the true original that must still print] */
 const KEEP = [
-  ['r2r-thorp-16', /Watch towers and muster drills maintained since the alarm/],
-  ['r2r-town-17', /A standing levy roster kept ready in the town archive/],
-  ['r2r-town-1', /A standing security office and informant network persist/],
-  ['r2r-town-16', /Denunciation records from the panic remain sealed in the archive/],
-  ['r2r-hamlet-4', /Two rival congregations still divide the settlement's faithful/],
-  ['r2r-town-0', /Wage disputes are settled by a standing council of arbitration, founded that year/],
-  ['r2r-village-3', /Emergency grain reserves mandated by ordinance since the shortage/],
+  ['r2r-thorp-26', /Watch towers and muster drills maintained since the alarm/],
+  ['r2r-town-1', /A standing levy roster kept ready in the town archive/],
+  ['r2r-town-6', /A standing security office and informant network persist/],
+  ['r2r-town-4', /Denunciation records from the panic remain sealed in the archive/],
+  ['r2r-hamlet-61', /Two rival congregations still divide the settlement's faithful/],
+  ['r2r-town-14', /Wage disputes are settled by a standing council of arbitration, founded that year/],
+  ['r2r-village-39', /Emergency grain reserves mandated by ordinance since the shortage/],
 ];
 
 describe('TAIL-HISTORY batch 5 (Y16): a lasting effect names only the force, office or archive the place can hold', () => {
@@ -67,7 +86,9 @@ describe('TAIL-HISTORY batch 5 (Y16): a lasting effect names only the force, off
     expectNoSeedFailures(collectSeedFailures(MUST_NOT.map(([seed], i) => `${i}|${seed}`), (key) => {
       const [i, seed] = key.split('|');
       const [, gone, instead] = MUST_NOT[Number(i)];
-      const s = effects(String(seed));
+      const town = bornCensus(String(seed));
+      expect(factHolds(town, /** @type {RegExp} */ (gone)), `premise: ${key} holds nothing the original names`).toBe(false);
+      const s = effectsOf(town);
       expect(s, key).toMatch(/** @type {RegExp} */ (instead));
       // anchored: the same text is shown directly above to print what stands on the slot instead
       expect(s, key).not.toMatch(/** @type {RegExp} */ (gone));
@@ -77,7 +98,9 @@ describe('TAIL-HISTORY batch 5 (Y16): a lasting effect names only the force, off
   test('KEEP: the original prints where the town holds what it names', () => {
     expectNoSeedFailures(collectSeedFailures(KEEP.map(([seed], i) => `${i}|${seed}`), (key) => {
       const [i, seed] = key.split('|');
-      expect(effects(String(seed)), key).toMatch(/** @type {RegExp} */ (KEEP[Number(i)][1]));
+      const town = bornCensus(String(seed));
+      expect(factHolds(town, /** @type {RegExp} */ (KEEP[Number(i)][1])), `premise: ${key} holds what the original names`).toBe(true);
+      expect(effectsOf(town), key).toMatch(/** @type {RegExp} */ (KEEP[Number(i)][1]));
     }), 'the true originals');
   }, 600_000);
 });

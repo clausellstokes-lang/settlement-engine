@@ -1688,12 +1688,6 @@
    [
     "market",
     "after-base: whole-copy-2026-12",
-    "A woman sells shea butter by the scoop from a mat beneath the market's shade tree.",
-    "b0a5b936d5674714"
-   ],
-   [
-    "market",
-    "after-base: whole-copy-2026-12",
     "People come down from the hills for the weekly market, their loads on their backs.",
     "8746fdbbef47ab76"
    ]
@@ -2246,34 +2240,10 @@
     "74b8a5786214232d"
    ],
    [
-    "market",
-    "after-base: whole-copy-2026-12",
-    "Walled towns of earth, their compounds and markets, under a ruler and a council of titled officers.",
-    "f4f4cde4026bd47b"
-   ],
-   [
-    "shrine",
-    "after-base: whole-copy-2026-12",
-    "Household shrines and the town's shrines keep the rites of the gods, each tended by its own keepers.",
-    "fac3662dbfb3b210"
-   ],
-   [
-    "market",
-    "after-base: whole-copy-2026-12",
-    "Round thatched houses on the hillsides, weekly markets, and a royal court that travels between strongholds.",
-    "31dbb033ffe58759"
-   ],
-   [
     "religiousHouses",
     "after-base: whole-copy-2026-12",
     "Houses of worship are cut from the living rock or built in courses of wood and stone.",
     "a695b87ad9695331"
-   ],
-   [
-    "quarters",
-    "after-base: whole-copy-2026-12",
-    "An appointed governor rules the district, and the village's quarrels go first to the elders' judgement.",
-    "64ec561ed5ef5c94"
    ],
    [
     "house: scribe",
@@ -4464,9 +4434,9 @@
    ],
    [
     "mill",
-    "after-base: close-unprinted",
-    "Grown up around an important river ford, this town has turned its wheel through an economic rift, a great migration, a r",
-    "30df067f8f570ad2"
+    "after-base: join-probe-2026-12",
+    "Grown up around an important river ford, this town has turned its wheel through a great fire, a siege, a debt crisis, a ",
+    "d34d3f3a549edd8e"
    ],
    [
     "plague",
@@ -24385,30 +24355,6 @@
     "word",
     "Held under this occupying power",
     "710a4f772026f68b"
-   ],
-   [
-    "siege",
-    "after-base: join-cause-2026-12",
-    "Until the siege ends",
-    "7cd2e9ba75d6e361"
-   ],
-   [
-    "war",
-    "after-base: join-cause-2026-12",
-    "Until the war ends",
-    "cb6be5101ee7d673"
-   ],
-   [
-    "famine",
-    "after-base: join-cause-2026-12",
-    "Until the famine ends",
-    "78c6337f241bd9b4"
-   ],
-   [
-    "occupation",
-    "after-base: join-cause-2026-12",
-    "Until the occupation ends",
-    "b0b45d4683ceda86"
    ]
   ],
   "src/domain/edit/directions.js": [
@@ -32251,24 +32197,6 @@
     "word",
     "There is effectively no law enforcement.",
     "5769b6a9a93c982e"
-   ],
-   [
-    "garrison",
-    "after-base: close-true",
-    "The garrison is present and responsive.",
-    "bfaf1ac389aa5b77"
-   ],
-   [
-    "watch",
-    "after-base: close-true",
-    "The watch is present and responsive.",
-    "725d20415cc2c413"
-   ],
-   [
-    "militia",
-    "after-base: close-true",
-    "The militia is present and responsive.",
-    "1f7babebc77f3dfc"
    ],
    [
     "house: street gang",

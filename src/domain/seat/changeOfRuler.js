@@ -14,7 +14,7 @@
  * nothing: the seat it had is laid again.
  *
  * THE ELDERS OR THE OFFICIALS stand on the list while they hold the seat (R-17): where the ranking decided the seat they come onto it at
- * their own weight and leave it when another power takes it. Under an occupation their row stays, for the seat goes back to them.
+ * their own weight and leave it when another power takes it.
  *
  * Pure: no clock, no store, no draw but that one keyed stream.
  * @enforced-by tests/domain/worldPulse/newHolderRollsOnce.test.js
@@ -218,7 +218,8 @@ export function withCrisesRead(ps, kinds) {
  */
 export function seatHeldThrough(was, now, kinds) {
   const decision = decisionOf(was);
-  if (!decision || !now?.seat || decision.kind === 'occupation' || now.seat.kind === 'occupation') return now;
+  if (!decision || !now?.seat || decision.kind === 'occupation') return now;
+  if (now.seat.kind === 'occupation') return withOustedRuler(now, was, decision);
   let ps = now;
   if (seatPowerIn(now) !== decision.power || now.seat.way !== decision.way || now.seat.name !== decision.name) {
     const before = /** @type {Row[]} */ (was.factions || []);
@@ -233,6 +234,24 @@ export function seatHeldThrough(was, now, kinds) {
   if (!mine || theirs?.kind !== mine.kind || theirs.government.name === mine.government.name || boxOfOldName(mine.government.name)) return read;
   const { name, title } = mine.government;
   return layGovernment(read, /** @type {SeatDecision} */ ({ ...decisionOf(read), crisis: { ...theirs, government: { ...theirs.government, name, title } } }));
+}
+
+/**
+ * An occupation has taken the seat. The power that ruled until now stands beside it, with its way and its title, so that it comes back to
+ * the seat when the occupation ends. It keeps its row among the powers, but for the Elders and the Officials: as at a birth, they are on
+ * the list while they hold the seat, and wait on the seat's own record alone.
+ * @param {SeatedPowerStructure} now @param {SeatedPowerStructure} was @param {SeatDecision} decision who ruled until now
+ * @returns {SeatedPowerStructure}
+ */
+function withOustedRuler(now, was, decision) {
+  const { way, box, name, title, first, desc, modifier, modifiers, verdicts, power, kind, sex } = decision;
+  const rows = /** @type {Row[]} */ (now.factions || []);
+  const own = kind === 'government' ? null : /** @type {Row[]} */ (was.factions || []).find((f) => nameOf(f) === power);
+  const { isGoverning: _mark, ...ousted } = own || {};
+  const government = { way, box, name, title, ...(first !== undefined ? { first } : {}), desc, modifier, modifiers, verdicts };
+  const seated = /** @type {SeatDecision} */ (decisionOf(now));
+  return layGovernment({ ...now, factions: !own || rows.some((f) => nameOf(f) === power) ? rows : [...rows, /** @type {Row} */ (ousted)] },
+    { ...seated, standing: { power, kind, sex, officePart: standingPartOf(decision), government: /** @type {any} */ (government) } });
 }
 
 /** @param {SeatedPowerStructure} ps @returns {string} */

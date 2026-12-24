@@ -133,17 +133,19 @@ describe('snapshot shape', () => {
     // the boat-headman's house leads, so the seat's office face (the reeve) is no longer minted beside it. Measured at
     // 04334d6ef^ (12) and 04334d6ef (11), and 11 at the lane's tip (COHERENCE-POWERS-4). A value in an existing shape.
     // institutionCount 18 -> 17: STAPLE BUILD 1, U3 (7c69673d78): the village lives on another staple than bread grain, so its Mill is withdrawn.
+    // factionCount 4 -> 5, institutionCount 17 -> 20, npcCount 11 -> 15: 3d53e4737e, what stands where (RUN 25, 2026-12-23; measured at 3d53e4737e^ and at
+    // 3d53e4737e, and the same at every commit after it): more houses stand in a village, and a power and faces with them. The 164 people hold.
     expect(structureFingerprint(s)).toMatchInlineSnapshot(`
       {
-        "factionCount": 4,
+        "factionCount": 5,
         "hasEconomicState": true,
         "hasEconomicViability": true,
         "hasHistory": true,
         "hasPowerStructure": true,
         "hasSpatial": true,
         "hookCount": 0,
-        "institutionCount": 17,
-        "npcCount": 11,
+        "institutionCount": 20,
+        "npcCount": 15,
         "populationBucket": "100-1000",
         "stressCount": 0,
         "tier": "village",

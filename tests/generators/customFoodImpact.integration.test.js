@@ -20,7 +20,11 @@ const CONFIG = Object.freeze({
   tradeRouteAccess: 'isolated',
   monsterThreat: 'civilized',
 });
-const SEED = 'custom-food-impact-canonical-truth';
+// RE-KEYED 2026-12-23 (RUN 14; the forge's figures were set for the opening, and every seed deals another settlement):
+// 'custom-food-impact-canonical-truth' -> '...-truth-0'. The first town now grows less than it needs, and the pound its
+// rounding leaves over is laid on the growing (`foodGenerator.js :: wholePoundsOf`), so its printed growth moves by one
+// pound when its need alone moves. The next seed of the family prints the growing with no such pound.
+const SEED = 'custom-food-impact-canonical-truth-0';
 // The stockpile arm's own seed (LANDING-7 R-E7): see the arm for why it is not SEED.
 const STOCKPILE_SEED = 'custom-food-impact-canonical-truth-0';
 

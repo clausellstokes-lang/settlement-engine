@@ -100,7 +100,8 @@ const ROWS = /** @type {Array<[string, string, string, string]>} */ ([
   // prints in the low-standing head's slot is its twin or a pooled wording that claims no secure hold ('@<pool>': the member the
   // town prints, never index 0)
   // RE-AIMED 2026-12-22 (the grid's law): was bar0-town-calm-rand-26, which seats no head of the trade now
-  ['C35627', 'bar0-town-calm-rand-2', 'its hold is secure and its say is real', '@economy__stable__dominant'],
+  // RE-AIMED 2026-12-23 (3d53e4737e: what stands where): was bar0-town-calm-rand-2; the lowest of its family whose trade head stands low and prints a member of the pool
+  ['C35627', 'bar0-town-calm-rand-0', 'its hold is secure and its say is real', '@economy__stable__dominant'],
 ]);
 /* THE NAMED EXCLUSION `AWAITS_THE_LATE_KEY` ('1c-force/roster') IS LIFTED (BAR6-POWERS, 2026-11-16): the force line reads the
  * SETTLED roster only, handed by the late replay (`projection.forces`; R-Q / R-U, tests/generators/census5cMilitiaReword.test.js),

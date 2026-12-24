@@ -645,7 +645,7 @@ export default function ShareToGallery({
       <GalleryModeRow mode={mode} onMode={handleMode} share={share} onRefresh={handleRefreshSnapshot} busy={busy} exported={way === 'public'} />
       <span style={noteStyle}>
         {canonReady
-          ? 'Your email stays private. Your settlement’s event chronicle (event titles and summaries) is publicly visible on the Gallery page.'
+          ? 'Your email stays private.'
           : `${t('canon.markCanon')} before sharing the dossier publicly.`}
       </span>
     </div>

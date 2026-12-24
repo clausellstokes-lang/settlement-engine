@@ -83,16 +83,6 @@ function focusLine(id) {
   });
 }
 
-/** Whether the record says for itself that it holds no event, on every path the Chronicle is read from (OutputContainer.jsx ::
- *  collectChronicle): the settlement's own log, the pulse's events, its world's log, and the campaign that owns it. Where any holds
- *  one, or the record cannot say (no log at all), false. @param {any} save @param {any} world the owning campaign's world, if any */
-function holdsNoEvent(save, world) {
-  const state = save?.campaignState;
-  const none = (/** @type {unknown} */ list) => list == null || (Array.isArray(list) && list.length === 0);
-  return Array.isArray(state?.eventLog) && [state.eventLog, state.worldPulse?.events, state.worldState?.eventLog, state.worldState?.pulseHistory,
-    world?.eventLog, world?.pulseHistory].every(none);
-}
-
 /**
  * @param {{ saveId: string, save: any, settlement?: any, auth?: any }} props
  */
@@ -463,8 +453,6 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
   const switchLine = onPrivate ? W.privateWithholds
     : hideAll === false ? (eyesOnly ? W.hideAllEyesLine : phone ? W.hideAllOffLinePhone : W.hideAllOffLine)
       : phone && hideAll === true ? W.hideAllLinePhone : W.hideAllLine;
-  // THE LINE OF PRIVACY (row 202; the chair's condition (b)): the short one only where the record itself says it holds no event
-  const noEvents = holdsNoEvent(save, campaign?.worldState);
   // "NOT SHARED" (rows 196 and 207; the chair's condition (a)): where this settlement's own record holds no share and the server has
   // not answered that there is one, and wherever the server answers that it is not shared; a read that failed changes nothing
   const notShared = atServer ? !atServer.shared : way === 'none';
@@ -506,7 +494,7 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
           {value(onPrivate ? W.private : W.public)}
           <p className="ms-hint">{choice === 'public' ? W.publicHint : W.privateHint}</p>
           {wayNote && <p className="ms-hint ms-note" data-sharing-way-note="">{wayNote}</p>}
-          {choice === 'public' && <p className="ms-hint" data-sharing-chronicle="">{noEvents ? W.publicYouLine : W.chronicleLine}</p>}
+          {choice === 'public' && <p className="ms-hint" data-sharing-chronicle="">{W.publicYouLine}</p>}
           {address && (
             <div className="ms-address">
               <span className="ms-address__text" title={address}>{address}</span>
@@ -568,9 +556,8 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
         </div>
         <p className="ms-hint">{choice === 'public' ? W.publicHint : W.privateHint}</p>
         {wayNote && <p className="ms-hint ms-note" data-sharing-way-note="">{wayNote}</p>}
-        {/* the chronicle's line (a line of privacy), while Public is chosen; shown always there, as the listed read sends the
-            chronicle and the page cannot know without a new read whether it is empty; the private link's read sends none */}
-        {choice === 'public' && <p className="ms-hint" data-sharing-chronicle="">{noEvents ? W.publicYouLine : W.chronicleLine}</p>}
+        {/* the line of privacy, while Public is chosen */}
+        {choice === 'public' && <p className="ms-hint" data-sharing-chronicle="">{W.publicYouLine}</p>}
         {address && (
           <div className="ms-address">
             <span className="ms-address__text" title={address}>{address}</span>
