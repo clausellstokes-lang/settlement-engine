@@ -1,4 +1,4 @@
-import { useState, useMemo, useDeferredValue } from 'react'; import { usedTool } from '../lib/usage.js'; import { newChoices } from '../lib/usageReasons.js';
+import { useState, useMemo, useDeferredValue } from 'react'; import { usedTool } from '../lib/usage.js'; import { firstSinceForge } from './generate/formListCount.js';
 import {INSTITUTION_SERVICES} from '../data/tradeGoodsData';
 import ControlsStrip from './ControlsStrip.jsx';
 import { GOLD } from './theme.js';
@@ -114,7 +114,7 @@ export default function ServicesTogglePanel({ query = '' } = {}) {
   const tier = useStore(selectTierForGrid);
   const currentCatalog = useStore(selectCurrentCatalog);
   const servicesToggles = useStore(s => s.servicesToggles);
-  const toggleService = useStore(s => s.toggleService); const count = () => { if (newChoices(['services']).length) usedTool('forge_form', 'change', { part: 'services' }); };
+  const toggleService = useStore(s => s.toggleService); const count = () => { if (firstSinceForge('services')) usedTool('forge_form', 'change', { part: 'services' }); };
   const bulkSetServices = useStore(s => s.bulkSetServices);
   // SITE-PAGE CREATE Q, cure (a): the open houses and the filter are held by the fold, so they outlive a shut fold.
   const [expanded, setExpanded] = useFoldState('expanded', {});

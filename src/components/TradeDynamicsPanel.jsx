@@ -1,4 +1,4 @@
-import { useMemo, useState, useDeferredValue } from 'react'; import { usedTool } from '../lib/usage.js'; import { newChoices } from '../lib/usageReasons.js';
+import { useMemo, useState, useDeferredValue } from 'react'; import { usedTool } from '../lib/usage.js'; import { firstSinceForge } from './generate/formListCount.js';
 import ControlsStrip from './ControlsStrip.jsx';
 import { useStore } from '../store/index.js';
 import { selectTierForGrid } from '../store/selectors.js';
@@ -164,7 +164,7 @@ export function useGoodsMatchCount(query, filterMode = 'all') {
 function GoodsPanel({ query = '' } = {}) {
   const tier = useStore(selectTierForGrid);
   const goodsToggles = useStore(s => s.goodsToggles);
-  const toggleGood = useStore(s => s.toggleGood); const count = () => { if (newChoices(['goods']).length) usedTool('forge_form', 'change', { part: 'goods' }); };
+  const toggleGood = useStore(s => s.toggleGood); const count = () => { if (firstSinceForge('goods')) usedTool('forge_form', 'change', { part: 'goods' }); };
   const bulkSetGoods = useStore(s => s.bulkSetGoods);
   const setGoodsToggles = useStore(s => s.setGoodsToggles);
   // SITE-PAGE CREATE Q, cure (a): the list and the filter are held by the fold, so they outlive a shut fold.

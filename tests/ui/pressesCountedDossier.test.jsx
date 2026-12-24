@@ -25,7 +25,6 @@ const { default: useSampleFork } = await import('../../src/hooks/useSampleFork.j
 const { default: InstitutionalGrid } = await import('../../src/components/InstitutionalGrid.jsx');
 const { default: ServicesTogglePanel } = await import('../../src/components/ServicesTogglePanel.jsx');
 const { default: TradeDynamicsPanel } = await import('../../src/components/TradeDynamicsPanel.jsx');
-const { choicesForged } = await import('../../src/lib/usageReasons.js');
 const { useStore } = await import('../../src/store/index.js');
 const { SAMPLE_SETTLEMENTS } = await import('../../src/data/sampleSettlements.js');
 const { galleryMemberKey } = await import('../../src/domain/display/publicSafe.js');
@@ -97,11 +96,12 @@ describe('Founding Worlds', () => {
 describe('the lists of the Forge form', () => {
   test('institutions, services and exports: a change counts once until the next forge, as every other choice of the form', async () => {
     for (const [part, Panel] of [['institutions', InstitutionalGrid], ['services', ServicesTogglePanel], ['goods', TradeDynamicsPanel]]) {
-      act(() => { useStore.setState((s) => ({ config: { ...s.config, settType: 'town' } })); choicesForged(); });
+      const forged = () => act(() => { useStore.setState((s) => ({ config: { ...s.config, settType: 'town' }, settlement: { name: 'Nynaust' } })); });
+      forged();
       const { unmount } = render(<Panel />);
       await press(screen.getByRole('button', { name: 'Force all' })); counted(['forge_form', 'change', { part }]);
       await press(screen.getByRole('button', { name: /^Exclude all/ })); counted();
-      choicesForged();
+      forged();
       await press(screen.getByRole('button', { name: /^Exclude all/ })); counted(['forge_form', 'change', { part }]);
       unmount();
     }
