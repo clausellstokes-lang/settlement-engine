@@ -37,7 +37,7 @@ import { pantheonStandings, deityDisplayName } from '../../domain/display/panthe
 import { runVisibilityAudit } from '../../domain/display/visibilityAudit.js';
 import { OCCUPATION_TUNING } from '../../domain/worldPulse/occupation.js';
 import { normalizeSimulationRules } from '../../domain/worldPulse/simulationRules.js';
-import { Card, BarList, MiniTable, Empty, Select } from './AdminSimTuningParts.jsx';
+import { Card, BarList, MiniTable, Select } from './AdminSimTuningParts.jsx';
 import Button from '../primitives/Button.jsx';
 import { MUTED, INK, RED, sans, FS, SP } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
@@ -109,7 +109,7 @@ export default function AdminSimTuningPanel() {
   const [auditResult, setAuditResult] = useState(/** @type {any} */ (null));
 
   const options = useMemo(
-    () => [{ key: '', label: 'Select a campaign' }, ...(campaigns || []).map(c => ({ key: String(c.id), label: realmNameOf(c, String(c.id)) }))],
+    () => [{ key: '', label: 'Choose a campaign' }, ...(campaigns || []).map(c => ({ key: String(c.id), label: realmNameOf(c, String(c.id)) }))],
     [campaigns],
   );
 
@@ -149,15 +149,15 @@ export default function AdminSimTuningPanel() {
       <div style={{ display: 'flex', gap: SP.sm, alignItems: 'center', flexWrap: 'wrap' }}>
         <Select value={campaignId} onChange={setCampaignId} options={options} label="Campaign" />
         <Button variant="ghost" size="sm" onClick={() => setAuditResult(runVisibilityAudit())}>
-          Run player-safe visibility audit
+          Check what players can see
         </Button>
       </div>
 
       {/* ── Player-safe visibility audit result (the headline beta gate) ───── */}
       {auditResult && (
-        <Card title="Player-safe visibility audit">
+        <Card title="Check what players can see">
           <div style={{ fontFamily: sans, fontSize: FS.sm, fontWeight: 800, color: auditResult.ok ? INK : RED, marginBottom: SP.sm }}>
-            {auditResult.ok ? '✓ Pass. No covert or GM state leaks to a player view.' : '✗ Fail. A covert leak was detected.'}
+            {auditResult.ok ? 'Passed. No secret of the made-up test settlements reached a player.' : 'Failed. A secret of the made-up test settlements reached a player.'}
           </div>
           <ul style={{ margin: 0, paddingLeft: 18, fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile), color: MUTED, lineHeight: 1.7 }}>
             {auditResult.checks.map((c, i) => (
@@ -166,8 +166,6 @@ export default function AdminSimTuningPanel() {
           </ul>
         </Card>
       )}
-
-      {!campaign && <Empty msg="Select a campaign to inspect its live simulation state." />}
 
       {campaign && data && (
         <>
@@ -181,11 +179,11 @@ export default function AdminSimTuningPanel() {
           </Card>
 
           {/* ── Dormant-subsystem verification ───────────────────────────── */}
-          <Card title="Dormant-subsystem verification">
+          <Card title="War, when it is switched off">
             <div style={{ fontFamily: sans, fontSize: FS.sm, color: data.dormancy.ok ? INK : RED, fontWeight: 800 }}>
               {data.dormancy.warOff
-                ? (data.dormancy.ok ? '✓ War layer off and no live war ledger (byte-identical off-state holds).' : '✗ War layer off but a war ledger is present. Dormancy is violated.')
-                : 'War layer on. War ledgers are expected.'}
+                ? (data.dormancy.ok ? 'War is off, and no war record is left.' : 'War is off, but a war record is still there.')
+                : 'War is on.'}
             </div>
           </Card>
 

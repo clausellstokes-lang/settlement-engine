@@ -408,6 +408,8 @@ const AUTHORED_VOCABULARY_ALLOWLIST = Object.freeze({
   }),
   'src/domain/display/printedNames.js': Object.freeze({
     'Military services — standing army leasing, siege engineering, garrison contracts': { count: 1, why: 'the KEY of OTHER_WORDS (row 560s, the names as printed): transcribes src/generators/economy/economicState.js byte for byte; the value it prints has no dash.' },
+    'Military services — garrison contracts and armed escort': { count: 1, why: 'a KEY of OTHER_WORDS, as the one above: transcribes src/generators/economy/economicState.js byte for byte; the value it prints has no dash.' },
+    'Mercenary services — trained companies available for hire': { count: 1, why: 'a KEY of OTHER_WORDS, as the one above: transcribes src/generators/economy/economicState.js byte for byte; the value it prints has no dash.' },
   }),
   'src/domain/display/townText.js': Object.freeze({
     'Deficit — Active Famine': { count: 1, why: 'FAMINE_STORED (row 496): transcribes src/data/bandLadders.js :: FOOD_SECURITY_BANDS.famine; compared and never printed, the page says "Active famine".' },

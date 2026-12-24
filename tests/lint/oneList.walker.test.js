@@ -33,7 +33,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const REGISTER = JSON.parse(readFileSync(join(ROOT, 'tests/lint/oneList.register.json'), 'utf8'));
 
 /** THE CEILING: the register's lines. It only falls. */
-const CEILING_LINES = 113; // 143 at its first writing; 30 lines of the -our and -re rows left with the owner's order of 2026-12-19
+const CEILING_LINES = 44; // (the words, 2026-12-24: 72 cured rows taken out; was 113) 143 at its first writing; 30 lines of the -our and -re rows left with the owner's order of 2026-12-19
 
 /** THE RULES: each a closed list, each with a line it must catch (the plant) and a cured line it must not. */
 export const RULES = Object.freeze([

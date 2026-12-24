@@ -4,10 +4,34 @@
     {
       "rule": "try-again-forms",
       "file": "src/copy/privateMessages.js",
-      "text": "That's a lot in one hour. Try again later.",
+      "text": "Your message was not sent: 10 new people in 24 hours is the limit. Try again later.",
       "count": 1,
       "unit": "OUT",
-      "keeps": "the order of MESSAGES 2 (2026-12-23, point 3), letter for letter: trying again at once fails, so the act is later"
+      "keeps": "a limit of an hour or a day: trying again at once fails, so the act is later (the words of Messages, 2026-12-24)"
+    },
+    {
+      "rule": "try-again-forms",
+      "file": "src/copy/privateMessages.js",
+      "text": "Your message was not sent: too many this hour. Try again later.",
+      "count": 1,
+      "unit": "OUT",
+      "keeps": "a limit of an hour or a day: trying again at once fails, so the act is later (the words of Messages, 2026-12-24)"
+    },
+    {
+      "rule": "try-again-forms",
+      "file": "src/copy/privateMessages.js",
+      "text": "Too many searches this hour. Try again later.",
+      "count": 1,
+      "unit": "OUT",
+      "keeps": "a limit of an hour or a day: trying again at once fails, so the act is later (the words of Messages, 2026-12-24)"
+    },
+    {
+      "rule": "try-again-forms",
+      "file": "src/copy/privateMessages.js",
+      "text": "The report was not sent: too many this hour. Try again later.",
+      "count": 1,
+      "unit": "OUT",
+      "keeps": "a limit of an hour or a day: trying again at once fails, so the act is later (the words of Messages, 2026-12-24)"
     },
     {
       "rule": "customer-support",
@@ -16,70 +40,6 @@
       "count": 2,
       "unit": "G",
       "keeps": "the strict pass, unit G (the Account and the sign-in’s family), cures it"
-    },
-    {
-      "rule": "customer-support",
-      "file": "src/components/AccountPage.jsx",
-      "text": "The billing page did not open. Try again, or write to Customer Support.",
-      "count": 1,
-      "unit": "G",
-      "keeps": "the strict pass, unit G (the Account and the sign-in’s family), cures it"
-    },
-    {
-      "rule": "tier",
-      "file": "src/components/CompendiumPanel.jsx",
-      "text": "Tiers & Routes",
-      "count": 1,
-      "unit": "E",
-      "keeps": "the strict pass, unit E (the Compendium’s frame), cures it"
-    },
-    {
-      "rule": "tier",
-      "file": "src/components/CompendiumPanel.jsx",
-      "text": "Every catalog a settlement is simulated from: tiers, institutions, archetypes, the operations, calamity, and the Living World systems.",
-      "count": 1,
-      "unit": "E",
-      "keeps": "the strict pass, unit E (the Compendium’s frame), cures it"
-    },
-    {
-      "rule": "forge-a-draft",
-      "file": "src/components/GenerateWizard.jsx",
-      "text": "Forge a draft",
-      "count": 1,
-      "unit": "C",
-      "keeps": "the strict pass, unit C (Create), cures it"
-    },
-    {
-      "rule": "forge-a-draft",
-      "file": "src/components/HowToUse.jsx",
-      "text": "Forge a draft",
-      "count": 1,
-      "unit": "I",
-      "keeps": "the strict pass, unit I (the Guide and the small notes), cures it"
-    },
-    {
-      "rule": "tier",
-      "file": "src/components/HowToUse.jsx",
-      "text": "Tiers & Routes",
-      "count": 1,
-      "unit": "I",
-      "keeps": "the strict pass, unit I (the Guide and the small notes), cures it"
-    },
-    {
-      "rule": "tier",
-      "file": "src/components/HowToUse.jsx",
-      "text": "Size tiers, trade routes, and what each unlocks.",
-      "count": 1,
-      "unit": "I",
-      "keeps": "the strict pass, unit I (the Guide and the small notes), cures it"
-    },
-    {
-      "rule": "customer-support",
-      "file": "src/components/HowToUse.jsx",
-      "text": "Customer Support",
-      "count": 1,
-      "unit": "I",
-      "keeps": "the strict pass, unit I (the Guide and the small notes), cures it"
     },
     {
       "rule": "tier",
@@ -90,98 +50,10 @@
       "keeps": "the strict pass, unit C (Create), cures it"
     },
     {
-      "rule": "tier",
-      "file": "src/components/InstitutionalGrid.jsx",
-      "text": "Out of tier",
-      "count": 1,
-      "unit": "C",
-      "keeps": "the strict pass, unit C (Create), cures it"
-    },
-    {
-      "rule": "tier",
-      "file": "src/components/InstitutionalGrid.jsx",
-      "text": "Forced across tiers",
-      "count": 1,
-      "unit": "C",
-      "keeps": "the strict pass, unit C (Create), cures it"
-    },
-    {
-      "rule": "tier",
-      "file": "src/components/InstitutionalGrid.jsx",
-      "text": "No catalog for this tier.",
-      "count": 1,
-      "unit": "C",
-      "keeps": "the strict pass, unit C (Create), cures it"
-    },
-    {
-      "rule": "customer-support",
-      "file": "src/components/account/AccountDataPrivacySection.jsx",
-      "text": "Your deletion request was not sent, and you are still signed in. Try again, or write to Customer Support.",
-      "count": 1,
-      "unit": "G",
-      "keeps": "the strict pass, unit G (the Account and the sign-in’s family), cures it"
-    },
-    {
-      "rule": "slot",
-      "file": "src/components/account/AccountDataPrivacySection.jsx",
-      "text": "Your library has {…} free slot{…}; the first {…} will be imported and the rest skipped. Cartographer has unlimited saves.",
-      "count": 1,
-      "unit": "G",
-      "keeps": "the strict pass, unit G (the Account and the sign-in’s family), cures it"
-    },
-    {
-      "rule": "customer-support",
-      "file": "src/components/account/AccountDataPrivacySection.jsx",
-      "text": "Your deletion request has been received, and you are being signed out. Write to Customer Support if this was a mistake.",
-      "count": 1,
-      "unit": "G",
-      "keeps": "the strict pass, unit G (the Account and the sign-in’s family), cures it"
-    },
-    {
-      "rule": "customer-support",
-      "file": "src/components/account/AccountDataPrivacySection.jsx",
-      "text": "This asks for your account to be closed. After a short grace window your sign-in, email address and display name are removed; you can ask Customer Support to stop it before then. It does not delete your saved work or unpublish what you have shared: do that first. The{…}",
-      "count": 1,
-      "unit": "G",
-      "keeps": "the strict pass, unit G (the Account and the sign-in’s family), cures it"
-    },
-    {
       "rule": "retry",
       "file": "src/components/account/AccountEmailPreferencesSection.jsx",
       "text": "Email preferences did not load. Press Retry.",
       "count": 2,
-      "unit": "G",
-      "keeps": "the strict pass, unit G (the Account and the sign-in’s family), cures it"
-    },
-    {
-      "rule": "customer-support",
-      "file": "src/components/account/AccountMessagesSection.jsx",
-      "text": "Reply in Customer Support",
-      "count": 1,
-      "unit": "G",
-      "keeps": "the strict pass, unit G (the Account and the sign-in’s family), cures it"
-    },
-    {
-      "rule": "customer-support",
-      "file": "src/components/account/AccountSupportSection.jsx",
-      "text": "Customer Support",
-      "count": 1,
-      "unit": "G",
-      "keeps": "the strict pass, unit G (the Account and the sign-in’s family), cures it"
-    },
-    {
-      "rule": "refresh",
-      "file": "src/components/account/AccountTickets.jsx",
-      "text": "Your tickets did not load. Press Refresh.",
-      "count": 1,
-      "unit": "G",
-      "keeps": "the strict pass, unit G (the Account and the sign-in’s family), cures it"
-    },
-    {
-      "rule": "customer-support",
-      "file": "src/components/account/FounderChairBio.jsx",
-      "text": "That wording can’t be used here. If you think this is wrong, write to Customer Support.",
-      "count": 1,
       "unit": "G",
       "keeps": "the strict pass, unit G (the Account and the sign-in’s family), cures it"
     },
@@ -200,86 +72,6 @@
       "count": 2,
       "unit": "G",
       "keeps": "the strict pass, unit G (the Account and the sign-in’s family), cures it"
-    },
-    {
-      "rule": "tier",
-      "file": "src/components/compendium/CatalogTabs.jsx",
-      "text": "Tier determines the maximum institution count, population band, and available institution categories.",
-      "count": 1,
-      "unit": "E",
-      "keeps": "the strict pass, unit E (the Compendium’s frame), cures it"
-    },
-    {
-      "rule": "tier",
-      "file": "src/components/compendium/CatalogTabs.jsx",
-      "text": "Always present at this tier. Generated every time, never rolled by chance.",
-      "count": 1,
-      "unit": "E",
-      "keeps": "the strict pass, unit E (the Compendium’s frame), cures it"
-    },
-    {
-      "rule": "tier",
-      "file": "src/components/compendium/CompendiumGlobalSearch.jsx",
-      "text": "No matches for &ldquo;{…}&rdquo;. Try a tier, archetype, institution, neighbour, route, or stress name.",
-      "count": 1,
-      "unit": "E",
-      "keeps": "the strict pass, unit E (the Compendium’s frame), cures it"
-    },
-    {
-      "rule": "retry",
-      "file": "src/components/compendium/CustomContent.jsx",
-      "text": "Retry sync",
-      "count": 1,
-      "unit": "E",
-      "keeps": "the strict pass, unit E (the Compendium’s frame), cures it"
-    },
-    {
-      "rule": "tier",
-      "file": "src/components/compendium/CustomContentEditor.jsx",
-      "text": "Any tier",
-      "count": 1,
-      "unit": "E",
-      "keeps": "the strict pass, unit E (the Compendium’s frame), cures it"
-    },
-    {
-      "rule": "tier",
-      "file": "src/components/compendium/CustomContentUsageEcho.jsx",
-      "text": "all settlement tiers",
-      "count": 1,
-      "unit": "E",
-      "keeps": "the strict pass, unit E (the Compendium’s frame), cures it"
-    },
-    {
-      "rule": "tier",
-      "file": "src/components/compendium/CustomItemAttributes.jsx",
-      "text": "Tiers · {…}–{…}",
-      "count": 1,
-      "unit": "E",
-      "keeps": "the strict pass, unit E (the Compendium’s frame), cures it"
-    },
-    {
-      "rule": "tier",
-      "file": "src/components/compendium/SupplyChainsManager.jsx",
-      "text": "the ones that make sense. Confirmation records your review; each settlement still checks its tier and whether every required resource, institution, and service actually exists before the chain can trade.",
-      "count": 1,
-      "unit": "E",
-      "keeps": "the strict pass, unit E (the Compendium’s frame), cures it"
-    },
-    {
-      "rule": "tier",
-      "file": "src/components/compendium/customContentEditorCopy.js",
-      "text": "Always eligible when its tier gate passes, rather than entering only through a probability roll.",
-      "count": 1,
-      "unit": "E",
-      "keeps": "the strict pass, unit E (the Compendium’s frame), cures it"
-    },
-    {
-      "rule": "tier",
-      "file": "src/components/compendium/customContentEditorCopy.js",
-      "text": "For resources and services, critical content is guaranteed generation eligibility when its tier gate passes. It does not create a new crisis rule.",
-      "count": 1,
-      "unit": "E",
-      "keeps": "the strict pass, unit E (the Compendium’s frame), cures it"
     },
     {
       "rule": "retry",
@@ -330,22 +122,6 @@
       "keeps": "the strict pass, unit E (the Compendium’s frame), cures it"
     },
     {
-      "rule": "tier",
-      "file": "src/components/founders/HallCovenant.jsx",
-      "text": "A founder has the paid Cartographer tier&rsquo;s features, with no renewal.",
-      "count": 1,
-      "unit": "H",
-      "keeps": "the strict pass, unit H (About, the Founders, the First hundred, the Roadmap, the feedback dialog and the legal pages’ frames), cures it"
-    },
-    {
-      "rule": "refresh",
-      "file": "src/components/gallery/GalleryModerationPanel.jsx",
-      "text": "The reports did not load. Refresh.",
-      "count": 1,
-      "unit": "D",
-      "keeps": "the second pass’s row 154: the staff’s press “Refresh” stays, every staff panel prints it, and the line names that press"
-    },
-    {
       "rule": "refresh",
       "file": "src/components/gallery/ManageGallery.jsx",
       "text": "Refresh snapshot now",
@@ -354,76 +130,12 @@
       "keeps": "the strict pass, unit D (the Gallery), cures it"
     },
     {
-      "rule": "british",
-      "file": "src/components/home/landingFixture.js",
-      "text": "· goal: have the old rights of the house of worship read out and recognised before anyone challenges them.",
-      "count": 1,
-      "unit": "OUT",
-      "keeps": "out of the pass (START-STRICT-PASS A 2): a settlement’s own prose, the landing’s sample"
-    },
-    {
       "rule": "tier",
       "file": "src/components/howto/LivingWorldTab.jsx",
       "text": "Cartographer is the paid tier that runs the living simulation, {…} a month.",
       "count": 1,
       "unit": "H",
       "keeps": "the strict pass, unit H (About, the Founders, the First hundred, the Roadmap, the feedback dialog and the legal pages’ frames), cures it"
-    },
-    {
-      "rule": "generate",
-      "file": "src/components/pricing/closedLines.js",
-      "text": "Generate a town in seconds, then run the region for years.",
-      "count": 1,
-      "unit": "B",
-      "keeps": "the strict pass, unit B (the plans’ page and the page after a purchase), cures it"
-    },
-    {
-      "rule": "tier",
-      "file": "src/components/pricing/closedLines.js",
-      "text": "The worldbuilder’s tier: the war layer, the pantheon, campaigns, and the chronicle.",
-      "count": 1,
-      "unit": "B",
-      "keeps": "the strict pass, unit B (the plans’ page and the page after a purchase), cures it"
-    },
-    {
-      "rule": "fork",
-      "file": "src/components/settlements/SampleDashboard.jsx",
-      "text": "Three samples you can fork into {…}.",
-      "count": 1,
-      "unit": "F",
-      "keeps": "the strict pass, unit F (the Library and the DM Screen), cures it"
-    },
-    {
-      "rule": "slot",
-      "file": "src/components/settlements/SettlementCard.jsx",
-      "text": "Active-save slots are full.",
-      "count": 1,
-      "unit": "F",
-      "keeps": "the strict pass, unit F (the Library and the DM Screen), cures it"
-    },
-    {
-      "rule": "retry",
-      "file": "src/components/settlements/StructuredCampaignReconciliation.jsx",
-      "text": "Retry {…} known failure {…}",
-      "count": 1,
-      "unit": "F",
-      "keeps": "the strict pass, unit F (the Library and the DM Screen), cures it"
-    },
-    {
-      "rule": "tier",
-      "file": "src/copy/deityAuthoring.js",
-      "text": "Every settlement is generated with gods already latent in its seed, identical for every account. Tier never touches generation.",
-      "count": 1,
-      "unit": "E",
-      "keeps": "the strict pass, unit E (the Compendium’s frame), cures it"
-    },
-    {
-      "rule": "generate",
-      "file": "src/copy/en.js",
-      "text": "Generation failed",
-      "count": 1,
-      "unit": "C",
-      "keeps": "the strict pass, unit C (Create), cures it (generate.notes)"
     },
     {
       "rule": "generate",
@@ -450,14 +162,6 @@
       "keeps": "the strict pass, unit C (Create), cures it (generate.advancedMode)"
     },
     {
-      "rule": "forgot-password",
-      "file": "src/copy/en.js",
-      "text": "Forgot password?",
-      "count": 1,
-      "unit": "G",
-      "keeps": "the strict pass, unit G (the Account and the sign-in’s family), cures it (auth.password)"
-    },
-    {
       "rule": "try-again-forms",
       "file": "src/copy/en.js",
       "text": "The comment was not posted: too many this hour. Try again later.",
@@ -482,14 +186,6 @@
       "keeps": "the strict pass, unit B (the plans’ page and the page after a purchase), cures it (pricing.pageSubtitle)"
     },
     {
-      "rule": "tier",
-      "file": "src/copy/en.js",
-      "text": "Subscription tiers",
-      "count": 1,
-      "unit": "B",
-      "keeps": "the strict pass, unit B (the plans’ page and the page after a purchase), cures it (pricing.tiers)"
-    },
-    {
       "rule": "narrative-layer",
       "file": "src/copy/en.js",
       "text": "30 narrative credits every month, then pay-per-use packs",
@@ -504,14 +200,6 @@
       "count": 1,
       "unit": "B",
       "keeps": "the strict pass, unit B (the plans’ page and the page after a purchase), cures it (pricing.creditPacks)"
-    },
-    {
-      "rule": "generate",
-      "file": "src/copy/en.js",
-      "text": "Generate a town in seconds, then run the region for years.",
-      "count": 1,
-      "unit": "B",
-      "keeps": "the strict pass, unit B (the plans’ page and the page after a purchase), cures it (pricing.variant)"
     },
     {
       "rule": "tier",
@@ -538,172 +226,12 @@
       "keeps": "out of the pass (START-STRICT-PASS A 2): ai.progression: a settlement’s page, the Realm or the map prints it"
     },
     {
-      "rule": "tier",
-      "file": "src/copy/en.js",
-      "text": "Current tier",
-      "count": 1,
-      "unit": "G",
-      "keeps": "the strict pass, unit G (the Account and the sign-in’s family), cures it (account.cardCurrentTier)"
-    },
-    {
-      "rule": "narrative-layer",
-      "file": "src/copy/en.js",
-      "text": "Narrative credits",
-      "count": 1,
-      "unit": "G",
-      "keeps": "the strict pass, unit G (the Account and the sign-in’s family), cures it (account.cardCredits)"
-    },
-    {
-      "rule": "try-again-forms",
-      "file": "src/copy/en.js",
-      "text": "The code could not be checked. Try once more.",
-      "count": 1,
-      "unit": "G",
-      "keeps": "the strict pass, unit G (the Account and the sign-in’s family), cures it (account.redeemCheckFailed)"
-    },
-    {
       "rule": "narrative-layer",
       "file": "src/copy/en.js",
       "text": "The narrative layer on this save reasons about the facts you’re changing. A mechanical substitution won’t keep the prose honest. The thesis, power blurbs, and institution descriptions were written against the old state.",
       "count": 1,
       "unit": "OUT",
       "keeps": "out of the pass (START-STRICT-PASS A 2): narrativeDrift.body: a settlement’s page, the Realm or the map prints it"
-    },
-    {
-      "rule": "narrative-layer",
-      "file": "src/copy/en.js",
-      "text": "Narrative Credit Packs (Volume Discounts)",
-      "count": 1,
-      "unit": "B",
-      "keeps": "the strict pass, unit B (the plans’ page and the page after a purchase), cures it (purchase.packsHeading)"
-    },
-    {
-      "rule": "try-again-forms",
-      "file": "src/copy/en.js",
-      "text": "Checkout could not start. Try once more.",
-      "count": 1,
-      "unit": "B",
-      "keeps": "the strict pass, unit B (the plans’ page and the page after a purchase), cures it (purchase.failureMessage)"
-    },
-    {
-      "rule": "try-again-forms",
-      "file": "src/copy/en.js",
-      "text": "Couldn’t save. Your work is still on screen. Try once more.",
-      "count": 1,
-      "unit": "OUT",
-      "keeps": "out of the pass (START-STRICT-PASS A 2): errors.saveFailed: a settlement’s page, the Realm or the map prints it"
-    },
-    {
-      "rule": "slot",
-      "file": "src/copy/en.js",
-      "text": "There aren’t enough free save slots for a realm this size. Clear a few, then try again.",
-      "count": 1,
-      "unit": "OUT",
-      "keeps": "out of the pass (START-STRICT-PASS A 2): errors.realmSlots: a settlement’s page, the Realm or the map prints it"
-    },
-    {
-      "rule": "try-again-forms",
-      "file": "src/copy/en.js",
-      "text": "The realm didn’t come together this time. Try once more.",
-      "count": 1,
-      "unit": "OUT",
-      "keeps": "out of the pass (START-STRICT-PASS A 2): errors.realmBuild: a settlement’s page, the Realm or the map prints it"
-    },
-    {
-      "rule": "try-again-forms",
-      "file": "src/copy/en.js",
-      "text": "That preference didn’t save. Try once more.",
-      "count": 1,
-      "unit": "G",
-      "keeps": "the strict pass, unit G (the Account and the sign-in’s family), cures it (errors.prefSave)"
-    },
-    {
-      "rule": "try-again-forms",
-      "file": "src/copy/en.js",
-      "text": "No interview can be taken down right now. Try again in a little while.",
-      "count": 1,
-      "unit": "OUT",
-      "keeps": "out of the pass (START-STRICT-PASS A 2): errors.interviewUnavailable: a settlement’s page, the Realm or the map prints it"
-    },
-    {
-      "rule": "slot",
-      "file": "src/copy/en.js",
-      "text": "Free one of your 3 active slots, then reactivate this settlement.",
-      "count": 1,
-      "unit": "F",
-      "keeps": "the strict pass, unit F (the Library and the DM Screen), cures it (errors.reactivateNeedsSlot)"
-    },
-    {
-      "rule": "slot",
-      "file": "src/copy/en.js",
-      "text": "Your 3 active slots are in use. Free one, then try again.",
-      "count": 1,
-      "unit": "F",
-      "keeps": "the strict pass, unit F (the Library and the DM Screen), cures it (errors.reactivateSlotsFull)"
-    },
-    {
-      "rule": "try-again-forms",
-      "file": "src/copy/en.js",
-      "text": "That placement could not be saved. Try once more.",
-      "count": 1,
-      "unit": "OUT",
-      "keeps": "out of the pass (START-STRICT-PASS A 2): errors.mapPlaceFail: a settlement’s page, the Realm or the map prints it"
-    },
-    {
-      "rule": "try-again-forms",
-      "file": "src/copy/en.js",
-      "text": "The map could not be loaded. Try once more.",
-      "count": 1,
-      "unit": "OUT",
-      "keeps": "out of the pass (START-STRICT-PASS A 2): errors.mapLoadFail: a settlement’s page, the Realm or the map prints it"
-    },
-    {
-      "rule": "try-again-forms",
-      "file": "src/copy/en.js",
-      "text": "The map could not be saved. Try once more.",
-      "count": 1,
-      "unit": "OUT",
-      "keeps": "out of the pass (START-STRICT-PASS A 2): errors.mapSaveFail: a settlement’s page, the Realm or the map prints it"
-    },
-    {
-      "rule": "try-again-forms",
-      "file": "src/copy/en.js",
-      "text": "The map could not be regenerated. Try once more.",
-      "count": 1,
-      "unit": "OUT",
-      "keeps": "out of the pass (START-STRICT-PASS A 2): errors.mapRegenFail: a settlement’s page, the Realm or the map prints it"
-    },
-    {
-      "rule": "try-again-forms",
-      "file": "src/copy/en.js",
-      "text": "The realm could not continue. Try again in a moment.",
-      "count": 1,
-      "unit": "OUT",
-      "keeps": "out of the pass (START-STRICT-PASS A 2): errors.realmContinueFail: a settlement’s page, the Realm or the map prints it"
-    },
-    {
-      "rule": "try-again-forms",
-      "file": "src/copy/en.js",
-      "text": "The realm could not resume. Try again in a moment.",
-      "count": 1,
-      "unit": "OUT",
-      "keeps": "out of the pass (START-STRICT-PASS A 2): errors.resumeFail: a settlement’s page, the Realm or the map prints it"
-    },
-    {
-      "rule": "try-again-forms",
-      "file": "src/copy/en.js",
-      "text": "The world clock could not be started. Try again in a moment.",
-      "count": 1,
-      "unit": "OUT",
-      "keeps": "out of the pass (START-STRICT-PASS A 2): errors.worldClockStartFail: a settlement’s page, the Realm or the map prints it"
-    },
-    {
-      "rule": "customer-support",
-      "file": "src/copy/en.js",
-      "text": "That name can’t be used here. If you think this is wrong, write to Customer Support.",
-      "count": 1,
-      "unit": "G",
-      "keeps": "the strict pass, unit G (the Account and the sign-in’s family), cures it (errors.civilityName)"
     },
     {
       "rule": "tier",
@@ -754,14 +282,6 @@
       "keeps": "HELD: moments.welcome_credit, the pricing moments’ card (unit J’s table, rows 122 to 134), for the chair’s ruling"
     },
     {
-      "rule": "tier",
-      "file": "src/copy/en.js",
-      "text": "The worldbuilder’s tier: the war layer, the pantheon, campaigns, and the chronicle.",
-      "count": 1,
-      "unit": "B",
-      "keeps": "the strict pass, unit B (the plans’ page and the page after a purchase), cures it (pricingPitch.cartographer)"
-    },
-    {
       "rule": "slot",
       "file": "src/copy/en.js",
       "text": "Your free account is at its save limit. Free a slot, or move to Cartographer for unlimited exports.",
@@ -770,84 +290,12 @@
       "keeps": "out of the pass (START-STRICT-PASS A 2): dossierExport.saveFirst: a settlement’s page, the Realm or the map prints it"
     },
     {
-      "rule": "customer-support",
-      "file": "src/copy/en.js",
-      "text": "If you were charged twice, charged in error, or did not receive what you bought, contact Customer Support on your Account page with your Stripe receipt. Other refunds and cancellations follow the Terms and any rights required by applicable law.",
-      "count": 1,
-      "unit": "G",
-      "keeps": "the strict pass, unit G (the Account and the sign-in’s family), cures it (accountFaq.refundWindow)"
-    },
-    {
-      "rule": "tier",
-      "file": "src/copy/en.js",
-      "text": "A place in the credits and the paid Cartographer tier’s features, with no renewal. The Founders’ Hall holds {…} chairs. They are given by invitation and are not for sale. You can ask for one by letter in the Hall.",
-      "count": 1,
-      "unit": "G",
-      "keeps": "the strict pass, unit G (the Account and the sign-in’s family), cures it (accountFaq.founderLifetime)"
-    },
-    {
-      "rule": "narrative-layer",
-      "file": "src/copy/landing.js",
-      "text": "The Narrative Layer uses AI. It proposes; it does not change the town.",
-      "count": 1,
-      "unit": "A",
-      "keeps": "the strict pass, unit A (the landing), cures it"
-    },
-    {
-      "rule": "tier",
-      "file": "src/copy/landing.js",
-      "text": "Turns on when you subscribe. Wanderer keeps working.",
-      "count": 1,
-      "unit": "A",
-      "keeps": "the strict pass, unit A (the landing), cures it"
-    },
-    {
       "rule": "tier",
       "file": "src/copy/landing.js",
       "text": "{…} chairs in the Founders’ Hall, given by invitation. The paid Cartographer tier’s features, with no renewal.",
       "count": 1,
       "unit": "A",
       "keeps": "the strict pass, unit A (the landing), cures it"
-    },
-    {
-      "rule": "founder-charter",
-      "file": "src/copy/pricingPage.js",
-      "text": "The Founder Charter",
-      "count": 1,
-      "unit": "B",
-      "keeps": "the strict pass, unit B (the plans’ page and the page after a purchase), cures it"
-    },
-    {
-      "rule": "tier",
-      "file": "src/copy/pricingPage.js",
-      "text": "The paid Cartographer tier’s features, with no renewal. {…} chairs, given by invitation.",
-      "count": 1,
-      "unit": "B",
-      "keeps": "the strict pass, unit B (the plans’ page and the page after a purchase), cures it"
-    },
-    {
-      "rule": "tier",
-      "file": "src/copy/pricingPage.js",
-      "text": "Every tier runs the same simulator.",
-      "count": 1,
-      "unit": "B",
-      "keeps": "the strict pass, unit B (the plans’ page and the page after a purchase), cures it"
-    },
-    {
-      "rule": "narrative-layer",
-      "file": "src/copy/pricingPage.js",
-      "text": "Narrative credits every month",
-      "count": 1,
-      "unit": "B",
-      "keeps": "the strict pass, unit B (the plans’ page and the page after a purchase), cures it"
-    },
-    {
-      "rule": "tier",
-      "file": "src/copy/pricingPage.js",
-      "text": "A place in the credits and the paid Cartographer tier’s features, with no renewal. The Founders’ Hall holds {…} chairs. They are given by invitation and are not for sale. You can ask for one by letter in the Hall.",
-      "count": 1,
-      "unit": "B",
-      "keeps": "the strict pass, unit B (the plans’ page and the page after a purchase), cures it"
     }
   ]
 }

@@ -510,7 +510,7 @@ const ROUTE_BASELINE = Object.freeze({
   // floored 86 -> 87 (GREEN-BASE, 2026-11-08, re-measured; red at the base 262e8b255 and on every wave lane): ENGINE-5's
   // engine-cost dashboard line (4b2310b44, AdminAnalyticsPanel.jsx, one floored site, 0 bare).
   // floored 87 -> 68 (telemetry, 2026-12-23): the older Analytics, Client errors and Trends panels are gone; the tables in their place use one size.
-  '/admin':                 { roots: 2, files: 29, floored: 69, ruled: 0, bare: 0 }, // 68 -> 69: MESSAGES 1 (2026-12-23), the small line of a reported message in the staff's queue
+  '/admin':                 { roots: 2, files: 29, floored: 71, ruled: 0, bare: 0 }, // 69 -> 71: the words (2026-12-24), a reported thing's ID beside its name and the line that a reading is recorded; 68 -> 69: MESSAGES 1 (2026-12-23), the small line of a reported message in the staff's queue
   // floored 655 → 657 (2026-11-02, X-45): the same two floored lines of the Institutions card. 659 -> 657 (2026-11-07): see /create.
   // floored 655 → 657 (2026-11-02, X-45): the same two floored lines of the Institutions card.
   // 2026-11-07, PEOPLE-6 LINKS: the Institutions card's face row (one `proseFontSize` site, 0 bare) — +1; the

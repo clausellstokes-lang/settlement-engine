@@ -23,7 +23,7 @@ import { firstChoice } from '../../src/components/admin/usage/usageMath.js';
 afterEach(() => { cleanup(); invoke.mockClear(); });
 
 describe('the engine generations line', () => {
-  it('renders the totals and each op × outcome from the reader\'s rows', async () => {
+  it('renders the totals, and how many calls failed or were refused, from the reader\'s rows', async () => {
     const read = vi.fn(async () => [
       { op: 'derive', outcome: 'ok', generations_today: 1, generations_month: 3 },
       { op: 'generate', outcome: 'ok', generations_today: '2', generations_month: '20' },
@@ -31,7 +31,7 @@ describe('the engine generations line', () => {
     ]);
     render(<EngineGenerationsLine read={read} />);
     await waitFor(() => expect(screen.getByTestId('engine-generations-line').textContent).toBe(
-      'Engine generations (today / this month): 4 / 24; derive ok 1 / 3 · generate ok 2 / 20 · generate rate_limited 1 / 1',
+      'Forging on the server: 4 calls today, 24 this month. Failed or refused: 1 today, 1 this month.',
     ));
     expect(read).toHaveBeenCalledTimes(1);
   });
@@ -39,17 +39,17 @@ describe('the engine generations line', () => {
   it('says zero plainly when there were none, and says a failed read', async () => {
     render(<EngineGenerationsLine read={async () => []} />);
     await waitFor(() => expect(screen.getByTestId('engine-generations-line').textContent)
-      .toBe('Engine generations (today / this month): 0 / 0'));
+      .toBe('Forging on the server: 0 calls today, 0 this month. Failed or refused: 0 today, 0 this month.'));
     cleanup();
     render(<EngineGenerationsLine read={async () => { throw new Error('function report_engine_generations does not exist'); }} />);
     await waitFor(() => expect(screen.getByTestId('engine-generations-line').textContent)
-      .toMatch(/^Engine generations: couldn’t load \(function report_engine_generations does not exist\)/));
+      .toMatch(/^Forging on the server: the count did not load\. Reload the page\.$/));
   });
 
   it('"Money and AI" carries the line, and its default reader asks for the engine_generations dashboard', async () => {
     render(<UsageProvider choice={firstChoice()} stamp={0}><MoneyTab /></UsageProvider>);
     await waitFor(() => expect(screen.getByTestId('engine-generations-line').textContent)
-      .toBe('Engine generations (today / this month): 0 / 0'));
+      .toBe('Forging on the server: 0 calls today, 0 this month. Failed or refused: 0 today, 0 this month.'));
     const bodies = invoke.mock.calls.map(([, opts]) => opts.body);
     expect(bodies).toContainEqual({ action: 'get_analytics_dashboard', dashboard: 'engine_generations' });
     expect(bodies).toContainEqual(expect.objectContaining({ action: 'get_usage_report', report: 'ai' }));

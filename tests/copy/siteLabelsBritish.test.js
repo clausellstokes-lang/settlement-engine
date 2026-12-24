@@ -8,7 +8,7 @@ const PLACES = [
   ['src/domain/display/defenseDisplay.js', "label: 'Naval Defence',", "label: 'Naval Defense',"],
   ['src/pdf/sections/DefenseSecurity.jsx', "label: 'Arcane defence'", "label: 'Arcane defense'"],
   ['src/pdf/lib/generationContracts.js', "'Unnamed judgement'", "'Unnamed judgment'"],
-  ['src/components/admin/AdminBroadcastPanel.jsx', 'Broadcast cancelled before delivery began.', 'Broadcast canceled before delivery began.'],
+  ['src/components/admin/AdminBroadcastPanel.jsx', 'The message is cancelled. Nobody received it.', 'Broadcast canceled before delivery began.'],
 ];
 
 describe('SPELLING 4 (S3): the site\'s own labels print British', () => {

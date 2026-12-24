@@ -82,9 +82,9 @@ export const USAGE_CODES = Object.freeze({
       name: 'Forge form',
       acts: { name_rolled: 'Regenerate name', change: 'Changed a choice', basic: 'Basic', advanced: 'Advanced' },
       parts: {
-        sett_type: 'Size', population: 'Population', culture: 'Culture', trade_route_access: 'Trade route', terrain_override: 'Terrain', monster_threat: 'Monster threat',
-        magic_exists: 'Magic', selected_stresses: 'Crises', nearby_resources: 'Resources', nearby_resources_state: 'State of the resources', content_boundaries: 'Content',
-        settlement_age_mode: 'Way of the age', settlement_age_years: 'Age', priority_economy: 'Economy', priority_military: 'Military', priority_magic: 'Magic priority',
+        sett_type: 'Size', population: 'Population', culture: 'Culture', trade_route_access: 'Trade route', terrain_override: 'Terrain', monster_threat: 'Regional threat',
+        magic_exists: 'Magic', selected_stresses: 'Crises', nearby_resources: 'Resources', nearby_resources_state: 'State of the resources', content_profile: 'Themes', content_boundaries: 'Themes allowed',
+        settlement_age_mode: 'Age', settlement_age_years: 'Custom years', priority_economy: 'Economy', priority_military: 'Military', priority_magic: 'Magic priority',
         priority_religion: 'Religion', priority_criminal: 'Crime', archetype: 'Archetype', custom_name: 'Name', use_custom_content: 'Custom content',
         target_campaign_id: 'Campaign', primary_deity_ref: 'Deity', other: 'Something else',
       },

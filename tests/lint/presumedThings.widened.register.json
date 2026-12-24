@@ -41,7 +41,8 @@
   "after-base: join-table-2026-12": "a line of a table, written after the instrument's base: a name in a list of houses or powers, a pair of the spelling's table, or a table read whole and not drawn from: it stands under its own key and says nothing of a settlement by itself; banked BY HAND under the twenty-sixth chair's ruling of 2026-12-23 (its handoff, AC-2, point 5, on DIAL 4's entry 4), against the letter of the door's base rule; owed after the release: the row leaves when the line declares",
   "after-base: join-cause-2026-12": "a cause's own word, written after the instrument's base: the line is keyed by a crisis and names that crisis (a siege's line says the siege, a famine's the hunger), so it prints where the thing is; banked BY HAND under the twenty-sixth chair's ruling of 2026-12-23 (its handoff, AC-2, point 5, on DIAL 4's entry 4), against the letter of the door's base rule; owed after the release: the row leaves when the line declares",
   "after-base: join-probe-2026-12": "a line about one settlement of a known seed, written after the instrument's base and held true by a test that forges it (data/foundingSeeds.probe, data/sampleSettlements, landingFixtureFreshness); banked BY HAND under the twenty-sixth chair's ruling of 2026-12-23 (its handoff, AC-2, point 5), against the letter of the door's base rule; owed after the release: the row leaves when the line declares",
-  "after-base: join-staff-page-2026-12": "the staff page's own sentences, written after the instrument's base: a list of what the usage reports say, printed whole on a developer's page and drawn from no pool; banked BY HAND under the twenty-sixth chair's ruling of 2026-12-23 (its handoff, AC-7, point 5)"
+  "after-base: join-staff-page-2026-12": "the staff page's own sentences, written after the instrument's base: a list of what the usage reports say, printed whole on a developer's page and drawn from no pool; banked BY HAND under the twenty-sixth chair's ruling of 2026-12-23 (its handoff, AC-7, point 5)",
+  "after-base: words-3-2026-12": "a line of the site's own words, written after the instrument's base by the wording pass of 2026-12-24: it prints on a page about the site (the Guide, About, the Compendium) or in the site's chrome and in no settlement's text, or stands in a table of names under its own key; the word is an example, a page's name, a name's own part or the site's own verb. Banked BY HAND, as the lines of About and the Guide, against the letter of the door's base rule."
  },
  "arm1": {
   "src/components/AccountPage.jsx": [
@@ -80,6 +81,12 @@
     "after-base: site-verb-2026-12",
     "Forge a new settlement",
     "dce579bfc81d96ae"
+   ],
+   [
+    "smith",
+    "after-base: words-3-2026-12",
+    " You can forge another tomorrow.",
+    "87d3c90572778384"
    ]
   ],
   "src/components/HomeHero.jsx": [
@@ -190,20 +197,14 @@
    [
     "granary",
     "after-base: long-pages-2026-12",
-    "One change may bring others: a famine brings the Grain Holders, a power of its own, and the granary’s reeve goes with th",
-    "fb29fbb530748739"
+    "One change may bring others: a famine brings the Grain Holders, a power of its own, and the granary’s keeper goes with t",
+    "1401fffa6ae5bf83"
    ],
    [
     "famine",
     "after-base: long-pages-2026-12",
-    "One change may bring others: a famine brings the Grain Holders, a power of its own, and the granary’s reeve goes with th",
-    "fb29fbb530748739"
-   ],
-   [
-    "house: reeve",
-    "after-base: long-pages-2026-12",
-    "One change may bring others: a famine brings the Grain Holders, a power of its own, and the granary’s reeve goes with th",
-    "fb29fbb530748739"
+    "One change may bring others: a famine brings the Grain Holders, a power of its own, and the granary’s keeper goes with t",
+    "1401fffa6ae5bf83"
    ]
   ],
   "src/components/InterviewPanel.jsx": [
@@ -312,6 +313,12 @@
     "family",
     "Your Library has room for ",
     "33f0cad1b83ed62d"
+   ],
+   [
+    "house: library",
+    "after-base: words-3-2026-12",
+    " The settlements in it stay in your Library.",
+    "22367062b97eae56"
    ]
   ],
   "src/components/admin/usage/Combinations.jsx": [
@@ -526,8 +533,8 @@
    [
     "smith",
     "after-base: site-verb-2026-12",
-    "Forge, back to Forge",
-    "7a70ed27db39554e"
+    "Back to Forge",
+    "a6206e97f2cc9b55"
    ]
   ],
   "src/components/generate/FoundingWorlds.jsx": [
@@ -596,14 +603,6 @@
     "3162d49eb171b104"
    ]
   ],
-  "src/components/generate/characterPresets.js": [
-   [
-    "garrison",
-    "root",
-    "Heavily garrisoned; spartan",
-    "d83f4516868c1a74"
-   ]
-  ],
   "src/components/home/LandingArtifacts.jsx": [
    [
     "smith",
@@ -642,24 +641,6 @@
     "after-base: join-probe-2026-12",
     " · goal: answer the next move by the Elders against the Military, quickly and in public.",
     "f60419a294dd537d"
-   ],
-   [
-    "war",
-    "after-base: join-probe-2026-12",
-    "Wartime pressure disrupts trade flows. Trade route strain disrupts trade flows.",
-    "db13c4c73cfa5ca3"
-   ],
-   [
-    "house: carpenter",
-    "after-base: join-probe-2026-12",
-    "Cairistìona the Carpenter pushes through reforms",
-    "dcb54e55e33eb731"
-   ],
-   [
-    "house: carpenter",
-    "after-base: join-probe-2026-12",
-    "Cairistìona the Carpenter means to win the public's trust, and pushing through reforms is the road they have taken.",
-    "81e2c3c6f538027e"
    ]
   ],
   "src/components/howto/AboutManifesto.jsx": [
@@ -738,26 +719,14 @@
    [
     "granary",
     "after-base: long-pages-2026-12",
-    "Behind most of a town’s doors is a named person who wants something, from the granary reeve to the tavern keeper. Ask wh",
-    "3e0a24068693704e"
-   ],
-   [
-    "house: reeve",
-    "after-base: long-pages-2026-12",
-    "Behind most of a town’s doors is a named person who wants something, from the granary reeve to the tavern keeper. Ask wh",
-    "3e0a24068693704e"
-   ],
-   [
-    "house: tavern",
-    "after-base: long-pages-2026-12",
-    "Behind most of a town’s doors is a named person who wants something, from the granary reeve to the tavern keeper. Ask wh",
-    "3e0a24068693704e"
+    "Behind most of a town’s doors is a named person who wants something, from the granary keeper to the senior priestess. As",
+    "b49beb41ae75faac"
    ],
    [
     "smith",
     "after-base: long-pages-2026-12",
-    "Behind most of a town’s doors is a named person who wants something, from the granary reeve to the tavern keeper. Ask wh",
-    "3e0a24068693704e"
+    "Behind most of a town’s doors is a named person who wants something, from the granary keeper to the senior priestess. As",
+    "b49beb41ae75faac"
    ],
    [
     "granary",
@@ -770,6 +739,12 @@
     "after-base: long-pages-2026-12",
     "For one of your own, open “Forge”. Neither needs an account, and the",
     "b1ae2ee0f820eadd"
+   ],
+   [
+    "clergy",
+    "after-base: words-3-2026-12",
+    "Behind most of a town’s doors is a named person who wants something, from the granary keeper to the senior priestess. As",
+    "b49beb41ae75faac"
    ]
   ],
   "src/components/howto/ForgeExactDemo.jsx": [
@@ -891,7 +866,7 @@
     "smith",
     "after-base: long-pages-3-2026-12",
     "You can forge settlements without an account. Saving them takes one, and so do some other features. When you create an a",
-    "71a3c3e9c7bd4a14"
+    "94b9460e1b1bb370"
    ]
   ],
   "src/components/library/LibraryToolbar.jsx": [
@@ -12965,8 +12940,8 @@
    [
     "famine",
     "after-base: whole-copy-2026-12",
-    "How ready a settlement was for each of five threats when it was forged: beasts and monsters, invasion and war, internal ",
-    "5fb03d5b6d4f2589"
+    "How ready a settlement is for each of five threats: beasts and monsters, invasion and war, internal security, economic s",
+    "04a3218a9132f477"
    ],
    [
     "temple",
@@ -13203,8 +13178,8 @@
    [
     "famine",
     "after-base: whole-copy-2026-12",
-    "How ready a settlement was for each of five threats when it was forged: beasts and monsters, invasion and war, internal ",
-    "5fb03d5b6d4f2589"
+    "How ready a settlement is for each of five threats: beasts and monsters, invasion and war, internal security, economic s",
+    "04a3218a9132f477"
    ],
    [
     "temple",
@@ -13227,8 +13202,8 @@
    [
     "streets",
     "after-base: whole-copy-2026-12",
-    "The heads of the old households; in a town or a city, those who keep its books, laws and streets. They hold the seat whe",
-    "79862ff5da78a60e"
+    "Elders, in a village or smaller: the heads of the old households. Officials, in a town or larger: those who keep its boo",
+    "31ca87a043846234"
    ],
    [
     "armedForce",
@@ -13251,8 +13226,8 @@
    [
     "powersCount",
     "after-base: whole-copy-2026-12",
-    "Nine powers can hold the seat. Strength and legitimacy decide which one does, and each has its own ways to govern.",
-    "87344fd7ff36f9ff"
+    "Nine powers can hold the seat. The strongest often does, but not always. Whoever held it before may keep it even when an",
+    "718d3b361f466cc3"
    ],
    [
     "famine",
@@ -13271,12 +13246,6 @@
     "after-base: whole-copy-2026-12",
     "Crime is everywhere or in power, or an uprising is under way.",
     "63388c4c0cdb515b"
-   ],
-   [
-    "plague",
-    "after-base: whole-copy-2026-12",
-    "while a plague does",
-    "7a3c809fc73d0da7"
    ],
    [
     "clergy",
@@ -13415,6 +13384,12 @@
     "root",
     "The garrison, the guard, or another armed force.",
     "81a280bda124127d"
+   ],
+   [
+    "famine",
+    "after-base: words-3-2026-12",
+    "Nine powers can hold the seat. The strongest often does, but not always. Whoever held it before may keep it even when an",
+    "718d3b361f466cc3"
    ]
   ],
   "src/domain/compendium/sectionLists.js": [
@@ -13505,20 +13480,20 @@
    [
     "temple",
     "after-base: whole-copy-2026-12",
-    "Where a settlement runs short of food, timber or medicine, magic can supply part of it: druids the most, then temples, t",
-    "71957edde6a32404"
+    "Where a settlement runs short of food, timber or medicine, magic can supply part of it. Druids supply the most food and ",
+    "9f692e880198353e"
    ],
    [
     "house: druid",
     "after-base: whole-copy-2026-12",
-    "Where a settlement runs short of food, timber or medicine, magic can supply part of it: druids the most, then temples, t",
-    "71957edde6a32404"
+    "Where a settlement runs short of food, timber or medicine, magic can supply part of it. Druids supply the most food and ",
+    "9f692e880198353e"
    ],
    [
     "house: teleportation",
     "after-base: whole-copy-2026-12",
-    "Where a settlement runs short of food, timber or medicine, magic can supply part of it: druids the most, then temples, t",
-    "71957edde6a32404"
+    "Where a settlement runs short of food, timber or medicine, magic can supply part of it. Druids supply the most food and ",
+    "9f692e880198353e"
    ],
    [
     "market",
@@ -21635,6 +21610,18 @@
     "family",
     "Performance & theatre",
     "c69c5a1c398cc985"
+   ],
+   [
+    "bank",
+    "after-base: words-3-2026-12",
+    "Banking & finance",
+    "42803037579465ed"
+   ],
+   [
+    "mercenary",
+    "after-base: words-3-2026-12",
+    "Mercenary services (trained companies for hire)",
+    "a0a9b94c6f1cfd1d"
    ]
   ],
   "src/domain/display/realmArcSentences.js": [
@@ -23038,9 +23025,9 @@
    ],
    [
     "famine",
-    "word",
-    "In famine. Hunger is the disaster this row grades, and it has already come.",
-    "f4956209b4b76208"
+    "after-base: words-2026-12",
+    "The famine has already come.",
+    "240554b57dda4d8a"
    ],
    [
     "plague",

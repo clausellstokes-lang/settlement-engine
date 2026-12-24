@@ -38,19 +38,19 @@ function saveCsv(name, text) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-/** The one line a table prints in place of its rows. @param {{ loading?: boolean, error?: string|null, empty?: boolean }} props */
-export function StateLine({ loading, error, empty }) {
-  if (loading) return <p data-loading style={line}>Loading.</p>;
-  if (error) return <p role="alert" style={{ ...line, color: swatch.danger }}>This could not be loaded: {error}.</p>;
-  return empty ? <p style={line}>Nothing recorded in this time.</p> : null;
+/** The one line a table prints in place of its rows. @param {{ loading?: boolean, error?: string|null, empty?: boolean, nothing?: string }} props `nothing`: said of an empty table */
+export function StateLine({ loading, error, empty, nothing = 'Nothing recorded in this time.' }) {
+  if (loading) return <p data-loading style={line}>Loading this report…</p>;
+  if (error) return <p role="alert" style={{ ...line, color: swatch.danger }}>This report did not load. Press “Reload”.</p>;
+  return empty ? <p style={line}>{nothing}</p> : null;
 }
 
 /**
- * @param {{ id: string, heading: string, note: string, rows: Row[], columns: Column[], loading?: boolean, error?: string|null,
- *   sort?: { key: string, down: boolean }, rowKey?: (r: Row, i: number) => string, detail?: (r: Row) => import('react').ReactNode, controls?: import('react').ReactNode }} props
+ * @param {{ id: string, heading: string, note?: string, rows: Row[], columns: Column[], loading?: boolean, error?: string|null,
+ *   sort?: { key: string, down: boolean }, rowKey?: (r: Row, i: number) => string, detail?: (r: Row) => import('react').ReactNode, controls?: import('react').ReactNode, nothing?: string }} props
  *   detail: what opens under a row when its first cell is pressed; a row it has nothing for has no press. controls: what the table is asked by, under its heading
  */
-export default function UsageTable({ id, heading, note, rows, columns, loading, error, sort, rowKey, detail, controls }) {
+export default function UsageTable({ id, heading, note, rows, columns, loading, error, sort, rowKey, detail, controls, nothing }) {
   const [by, setBy] = useState(sort || null);
   const [open, setOpen] = useState(/** @type {string|null} */ (null));
   const [all, setAll] = useState(false);
@@ -65,12 +65,12 @@ export default function UsageTable({ id, heading, note, rows, columns, loading, 
       <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm }}>
         <h3 style={{ margin: 0, fontFamily: sans, fontSize: FS.lg, fontWeight: 700, color: INK, flex: 1 }}>{heading}</h3>
         {ready && (
-          <Button variant="ghost" size="sm" aria-label={`CSV of ${heading}`}
-            onClick={() => saveCsv(`usage-${id}`, toCsv(columns.map((c) => c.head), sorted.map((r) => columns.map((c) => valueOf(c, r)))))}>CSV</Button>
+          <Button variant="ghost" size="sm" aria-label={`Download CSV of ${heading}`}
+            onClick={() => saveCsv(`usage-${id}`, toCsv(columns.map((c) => c.head), sorted.map((r) => columns.map((c) => valueOf(c, r)))))}>Download CSV</Button>
         )}
       </div>
       {controls}
-      <StateLine loading={loading} error={error} empty={!rows.length} />
+      <StateLine loading={loading} error={error} empty={!rows.length} nothing={nothing} />
       {ready && (
         <div style={{ overflowX: 'auto' }}>
           <table aria-label={heading} style={{ borderCollapse: 'collapse', width: '100%', fontFamily: sans, fontSize: FS.md }}>
@@ -118,7 +118,7 @@ export default function UsageTable({ id, heading, note, rows, columns, loading, 
           )}
         </div>
       )}
-      <p style={line}>{note}</p>
+      {note && <p style={line}>{note}</p>}
     </section>
   );
 }

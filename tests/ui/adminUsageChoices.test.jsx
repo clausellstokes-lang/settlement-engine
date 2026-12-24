@@ -73,7 +73,7 @@ describe('"Forged": what goes together, and what was chosen', () => {
   test('a tick for each of the twelve settings and the two ways are asked for; the last tick stays', async () => {
     await open('Forged');
     const ticks = within(screen.getByRole('group', { name: 'Settings put together' })).getAllByRole('checkbox');
-    expect(ticks.map((t) => t.getAttribute('aria-label'))).toEqual(['Size', 'Terrain', 'Culture', 'Trade route', 'Crisis', 'Monster threat', 'Magic', 'Priorities', 'Age', 'Themes', 'Neighbour', 'Nearby resources']);
+    expect(ticks.map((t) => t.getAttribute('aria-label'))).toEqual(['Size', 'Terrain', 'Culture', 'Trade route', 'Crisis', 'Regional threat', 'Magic', 'Priorities', 'Age', 'Themes', 'Neighbour', 'Nearby resources']);
     await press('What people chose');
     expect(asks('combos').at(-1).filter).toMatchObject({ way: 'chosen' });
     for (const t of ['Terrain', 'Culture', 'Trade route', 'Crisis', 'Size']) await act(async () => { fireEvent.click(screen.getByRole('checkbox', { name: t })); });
@@ -100,7 +100,7 @@ describe('"Forged": what goes together, and what was chosen', () => {
     await act(async () => { fireEvent.click(screen.getByRole('checkbox', { name: 'Crisis' })); });
     await act(async () => { fireEvent.change(screen.getByLabelText('Version'), { target: { value: 'aaaaaaaaaa' } }); });
     await act(async () => { fireEvent.click(screen.getByRole('checkbox', { name: 'Phone' })); });
-    await act(async () => { fireEvent.click(screen.getByRole('checkbox', { name: 'Free' })); });
+    await act(async () => { fireEvent.click(screen.getByRole('checkbox', { name: 'Wanderer' })); });
     expect(asks('chosen').at(-1).filter).toMatchObject({ account: ['free'], device: ['phone'], version: 'aaaaaaaaaa' });
     expect(asks('combos').at(-1).filter).toMatchObject({ account: ['free'], device: null, version: null, fields: ['size', 'terrain', 'culture', 'trade_route'] });
     expect(screen.getByRole('checkbox', { name: 'Crisis' }).checked).toBe(false);
@@ -149,7 +149,7 @@ describe('"Suggestions"', () => {
   test('a refused read is shown and never drawn as an empty table', async () => {
     invoke.mockImplementation(async (_fn, { body }) => ({ data: body.report === 'picks' ? { error: 'Admin action failed' } : { rows: answers[body.report] || [] }, error: null }));
     await open('Suggestions');
-    expect(within(screen.getByRole('region', { name: 'Added and removed' })).getByRole('alert').textContent).toBe('This could not be loaded: Admin action failed.');
+    expect(within(screen.getByRole('region', { name: 'Added and removed' })).getByRole('alert').textContent).toBe('This report did not load. Press “Reload”.');
   });
 });
 
