@@ -171,7 +171,7 @@ const F1_LINES = /** @type {const} */ ([
   ['food_culture', 'adequate', 'A12', 'The grain is bought in, not grown here, so bread is never wasted.', ['grain imported']],
   ['food_culture', 'strained', 'T9', 'Bread is eaten carefully, and not even the heel of the loaf is wasted.', ['grain']],
   ['food_culture', 'critical', 'C5', 'The stew is thin and the bread is thinner.', ['grain']],
-  ['commoner_resentments', 'food', 'F0', 'Commoners resent rising bread prices and merchants who claim they cannot help it.', ['grain', 'market']],
+  ['commoner_resentments', 'food', 'F0', 'Commoners resent rising bread prices and merchants who claim they cannot help it.', ['grain', 'market', 'dear: bread']],
 ]);
 /** the record tests, read from the fact homes directly: grain grown, grain imported, a market */
 const GRAIN = {
