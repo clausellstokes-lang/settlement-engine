@@ -96,7 +96,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 /** The names report_usage (migration 262) answers to. */
 const USAGE_REPORTS: ReadonlySet<string> = new Set([
   "headline", "days", "errors", "actions", "speed", "tools", "pages", "road", "forged", "returns", "ai", "jobs", "versions", "lost",
-  "combos", "chosen", "suggestions", "picks",
+  "combos", "chosen", "suggestions", "picks", "place", "balance",
 ]);
 const USAGE_ACCOUNTS: ReadonlySet<string> = new Set(["signed_out", "free", "cartographer", "founder", "staff"]);
 const USAGE_DEVICES: ReadonlySet<string> = new Set(["phone", "tablet", "desktop"]);
@@ -110,6 +110,12 @@ const USAGE_CULTURES: ReadonlySet<string> = new Set([
   "germanic", "latin", "celtic", "arabic", "norse", "slavic", "east_asian", "mesoamerican", "south_asian", "steppe", "greek",
   "west_african", "east_african", "mixed",
 ]);
+/** The crises and the moments the report of how settlements stand may be asked for ("several": more than one crisis at once). */
+const USAGE_CRISES: ReadonlySet<string> = new Set([
+  "none", "under_siege", "famine", "occupied", "politically_fractured", "indebted", "recently_betrayed", "infiltrated", "plague_onset",
+  "succession_void", "monster_pressure", "insurgency", "religious_conversion", "slave_revolt", "wartime", "mass_migration", "several",
+]);
+const USAGE_MOMENTS: ReadonlySet<string> = new Set(["forged", "changed"]);
 
 /** A range in milliseconds, its end left out: two days (the last one whole) or two instants. The last 30 days without one. */
 function usageRange(from: unknown, to: unknown): { from: number; to: number } | null {
@@ -142,7 +148,7 @@ function usageReportFilter(value: unknown): Record<string, unknown> | null {
   const fields = list(value.fields, USAGE_FIELDS);
   if (fields === undefined) return null;
   const more: Record<string, unknown> = fields ? { fields } : {};
-  for (const [key, known] of [["way", USAGE_WAYS], ["size", USAGE_SIZES], ["culture", USAGE_CULTURES]] as const) {
+  for (const [key, known] of [["way", USAGE_WAYS], ["size", USAGE_SIZES], ["culture", USAGE_CULTURES], ["crisis", USAGE_CRISES], ["moment", USAGE_MOMENTS]] as const) {
     const asked = value[key];
     if (asked === undefined || asked === null || asked === "") continue;
     if (typeof asked !== "string" || !known.has(asked)) return null;

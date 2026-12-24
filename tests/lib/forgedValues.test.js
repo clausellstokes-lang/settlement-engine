@@ -5,7 +5,7 @@
 import { describe, test, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { CHOSEN_FIELDS, FORGED_VALUES, ageBand, chosenFields, saidOfChoices, withKnownValues } from '../../src/lib/forgedValues.js';
+import { BALANCE_MOMENTS, BALANCE_VALUES, CHOSEN_FIELDS, FORGED_VALUES, ageBand, chosenFields, saidOfChoices, withKnownValues } from '../../src/lib/forgedValues.js';
 import { populationBand } from '../../src/lib/structuralFingerprint.js';
 import { configArchetype } from '../../src/lib/constructionUsage.js';
 import { USAGE_CODES } from '../../src/lib/usageCodes.js';
@@ -47,6 +47,10 @@ describe('the values a new settlement may be counted under', () => {
     const fields = { size: 'tier', culture: 'culture', terrain: 'terrainType', trade_route: 'tradeRouteAccess', magic: 'magicLevel', monsters: 'monsterThreat', prosperity: 'prosperity',
       age: 'age', content: 'content', neighbour: 'neighbour', resources: 'resources' };
     for (const [field, prop] of Object.entries(fields)) expect(held(field), field).toEqual(sorted(FORGED_VALUES[prop].map(slug)));
+    for (const [field, codes] of Object.entries(BALANCE_VALUES)) expect(held(field), field).toEqual(sorted(codes));
+    // the rows of 'balance' read the same fields, in the same order, each by its own list
+    expect([...SQL.matchAll(/\('([a-z_]+)', public\.usage_value\('([a-z_]+)', m\.props ->> '([a-z_]+)'\)\)/g)].map((m) => [m[1], m[2], m[3]])).toEqual(Object.keys(BALANCE_VALUES).map((f) => [f, f, f]));
+    expect(SQL).toContain(`p.props ->> 'moment' in (${BALANCE_MOMENTS.map((m) => `'${m}'`).join(', ')})`);
     expect(held('population')).toEqual(sorted([1, 100, 500, 2000, 10000].map(populationBand)));
     const axes = ['Military', 'Economy', 'Religion', 'Magic', 'Criminal'];
     expect(held('priorities')).toEqual(sorted([configArchetype({}), ...axes.map((axis) => configArchetype(Object.fromEntries(axes.map((a) => [`priority${a}`, a === axis ? 95 : 10]))))].map(slug)));
@@ -63,6 +67,8 @@ describe('the values a new settlement may be counted under', () => {
     expect(names('USAGE_FIELDS')).toEqual([...CHOSEN_FIELDS]);
     expect(names('USAGE_SIZES')).toEqual([...FORGED_VALUES.tier]);
     expect(names('USAGE_CULTURES')).toEqual([...FORGED_VALUES.culture]);
+    expect(sorted(names('USAGE_CRISES'))).toEqual(sorted(['none', ...CRISIS_KINDS, 'several']));
+    expect(names('USAGE_MOMENTS')).toEqual([...BALANCE_MOMENTS]);
   });
 
   test('every code of the five events passes for a code in the totals', () => {

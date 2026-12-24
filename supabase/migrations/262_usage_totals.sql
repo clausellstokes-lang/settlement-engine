@@ -14,7 +14,7 @@
 --      has no totals (the oldest first, for 60 seconds a night), then deletes raw events older than 90 days, a day at a time, and only
 --      of a day that has its totals. The same night deletes the views' rows of earlier days (029: a row decides only on its own day) and the
 --      callers' counts older than two days. The monthly job deletes whatever is older than 400 days.
---   5. report_usage(report, from, to, filter): the eighteen reports of the developer page; usage_counts folds four of them.
+--   5. report_usage(report, from, to, filter): the twenty reports of the developer page; usage_counts folds six of them.
 --   6. Closing an account also deletes the events that its visits sent under a device's own ID.
 --
 -- -- HOW THE TOTALS COUNT
@@ -23,8 +23,9 @@
 --   the closed list of its field, is counted as "other", and a version that no build stamps as none. Over several days visits are added
 --   up; people are counted from raw events alone (90 days).
 --   What people choose is held as codes too: a combination of settings, a suggested line by its code, a name of the catalogue. Those rows
---   ('combo', 'suggestion', 'suggestion_end', 'pick') hold the kind of account and neither the device nor the version, and in their
---   reports a row with fewer than three people behind it is always folded into 'few'; over days without raw events, three person-days.
+--   ('combo', 'suggestion', 'suggestion_end', 'pick', 'place', 'balance') hold the kind of account and neither the device nor the version,
+--   and in their reports a row with fewer than three people behind it is always folded into 'few'; over days without raw events, three
+--   person-days.
 --   The p50 and p95 of several days are the days' own, weighted by their counts.
 --
 -- -- LOCKS
@@ -79,13 +80,13 @@ alter table public.client_error_events
 
 -- -- 3. the one definition of every total ------------------------------------------------------------------------------------
 -- A value of a field of a settlement, held to that field's closed list (the same as src/lib/forgedValues.js): the value as a code, 'other'
--- when it is not on the list, and nothing when nothing was said. One plain expression without a setting, so that a statement takes it in.
+-- when it is not on the list, and nothing when nothing was said. One plain expression without a setting, so that a statement takes it in:
+-- where the field is written out, its list alone is left of the lists.
 create or replace function public.usage_value(p_field text, p_said text)
 returns text
 language sql immutable
 as $$
-  select case when coalesce(btrim(regexp_replace(lower(p_said), '[^a-z0-9]+', '_', 'g'), '_'), '') = '' then ''
-              when btrim(regexp_replace(lower(p_said), '[^a-z0-9]+', '_', 'g'), '_') = any(string_to_array(case p_field
+  select case when strpos(' ' || case p_field
                 when 'size' then 'thorp hamlet village town city metropolis'
                 when 'population' then 'hamlet_lt100 village_100_500 small_town_500_2k town_2k_10k city_gt_10k'
                 when 'culture' then 'germanic latin celtic arabic norse slavic east_asian mesoamerican south_asian steppe greek west_african east_african mixed'
@@ -100,8 +101,23 @@ as $$
                 when 'neighbour' then 'yes no'
                 when 'resources' then 'chosen left'
                 when 'crisis' then 'none under_siege famine occupied politically_fractured indebted recently_betrayed infiltrated plague_onset succession_void monster_pressure insurgency religious_conversion slave_revolt wartime mass_migration'
-              end, ' ')) then btrim(regexp_replace(lower(p_said), '[^a-z0-9]+', '_', 'g'), '_')
-              else 'other' end
+                when 'dearer' then 'none under_10 10_to_24 25_to_49 50_or_more'
+                when 'cheaper' then 'none under_10 10_to_24 25_to_49 50_or_more'
+                when 'top_price' then 'usual quarter_more half_more double triple'
+                when 'stopped' then 'none 1 2 3_to_5 6_or_more'
+                when 'short' then 'none 1 2 3_to_5 6_or_more'
+                when 'bought' then 'none 1 2 3_to_5 6_or_more'
+                when 'health' then 'critical vulnerable strained stable'
+                when 'food' then 'deficit_active_famine deficit import_dependent pressured secure surplus'
+                when 'safety' then 'desperate critical volatile dangerous unsafe strained restricted suspicious moderate controlled tense quarantined safe very_safe'
+                when 'defence' then 'undefended vulnerable lightly_defended defensible well_defended fortress'
+                when 'legitimacy' then 'legitimacy_crisis contested tolerated approved endorsed'
+                when 'strongest' then 'government noble military merchant religious criminal arcane craft labor outsider occupation civic other'
+                when 'lead' then 'level slight clear far alone'
+                when 'unity' then 'loses even gains'
+                when 'conflicts' then 'none 1 2 3_to_5 6_or_more'
+              end || ' ', ' ' || translate(lower(p_said), ' -', '__') || ' ') > 0 then translate(lower(p_said), ' -', '__')
+              when coalesce(p_said, '') = '' then '' else 'other' end
 $$;
 revoke all on function public.usage_value(text, text) from public, anon, authenticated;
 grant execute on function public.usage_value(text, text) to service_role;
@@ -154,7 +170,9 @@ grant execute on function public.usage_errors(timestamptz, timestamptz) to servi
 -- was opened from), 'forged' (a field of a new settlement and its value), 'client_error', 'visit' (one a visit a day) and 'visit_end'
 -- (the last page of that visit). What people choose: 'chosen' (as 'forged', the fields set by hand alone), 'combo' (one a settlement: the code
 -- says 0 or 1 for each of twelve fields, set by hand or not, the detail their values in the same order), 'suggestion' (a line shown, tried or
--- kept in a field), 'suggestion_end' (how the visit of a field ended) and 'pick' (a name added or removed). A sample is no forged
+-- kept in a field), 'suggestion_end' (how the visit of a field ended), 'pick' (a name added or removed) and 'place' (what was set in a settlement
+-- itself: the code is the part, or for its resources the act, the detail the new value or the resource, empty for its name and its number of
+-- people). How settlements stand: 'balance' (a field of a settlement measured, the detail value:size:crisis:moment). A sample is no forged
 -- settlement, and an event that does not say what was chosen makes no combination. The detail of a tool is act or act:part, of an action outcome or outcome:reason. A settlement forged with
 -- two crises counts once under each, one without under 'none'. The value of a field of a new settlement is held to that field's closed
 -- list (usage_value). With p_what only the rows of those kinds are made.
@@ -185,6 +203,8 @@ as $$
              when e.event = 'generation_completed' then p_what && array['event', 'forged', 'chosen', 'combo']
              when e.event = 'suggestions_seen' then p_what && array['event', 'suggestion', 'suggestion_end']
              when e.event = 'names_picked' then p_what && array['event', 'pick']
+             when e.event = 'place_changed' then p_what && array['event', 'place']
+             when e.event = 'settlement_measured' then p_what && array['event', 'balance']
              else 'event' = any(p_what) end)
   ), coded as not materialized (
     select r.day, r.event, r.props, r.visit, r.person, r.account, r.device, r.version,
@@ -193,14 +213,14 @@ as $$
            case when coalesce(r.second, '') = '' then '' when r.second ~ '^[a-z0-9][a-z0-9_]{0,39}$' and r.second !~ '[0-9a-f]{12}' then ':' || r.second else ':other' end as second
       from raw r
   ), place as not materialized (
-    -- the settlement of a forge, of a visited field or of a Save of names
+    -- the settlement of a forge, of a visited field, of a Save of names or of a measure
     select r.*, public.usage_value('size', coalesce(r.props ->> 'size', r.props ->> 'tier')) as size, public.usage_value('culture', r.props ->> 'culture') as culture,
            public.usage_value('terrain', coalesce(r.props ->> 'terrain', r.props ->> 'terrainType')) as terrain,
            public.usage_value('trade_route', coalesce(r.props ->> 'trade_route', r.props ->> 'tradeRouteAccess')) as trade_route,
            coalesce((select string_agg(distinct public.usage_value('crisis', c.value), '+' order by public.usage_value('crisis', c.value))
                        from jsonb_array_elements_text(case when r.props -> 'crises' = '[]' then '["none"]' when jsonb_typeof(r.props -> 'crises') = 'array' then r.props -> 'crises' end) as c(value)
                       where public.usage_value('crisis', c.value) <> ''), '') as crises
-      from coded r where r.event in ('generation_completed', 'suggestions_seen', 'names_picked')
+      from coded r where r.event in ('generation_completed', 'suggestions_seen', 'names_picked', 'settlement_measured')
   )
   select x.* from (
   select r.day,
@@ -223,12 +243,19 @@ as $$
   select r.day, w.what, f.field, f.value, r.account, r.device, r.version, r.visit, r.person, null
     from coded r
    cross join lateral (
-     select k.field, public.usage_value(k.field, k.said) as value
-       from (values ('size', r.props ->> 'tier'), ('population', r.props ->> 'population_band'), ('culture', r.props ->> 'culture'),
-                    ('terrain', r.props ->> 'terrainType'), ('trade_route', r.props ->> 'tradeRouteAccess'), ('magic', r.props ->> 'magicLevel'),
-                    ('monsters', r.props ->> 'monsterThreat'), ('prosperity', r.props ->> 'prosperity'), ('priorities', r.props ->> 'config_archetype'),
-                    ('age', r.props ->> 'age'), ('content', r.props ->> 'content'), ('neighbour', r.props ->> 'neighbour'),
-                    ('resources', r.props ->> 'resources')) as k(field, said)
+     select k.field, k.value
+       from (values ('size', public.usage_value('size', r.props ->> 'tier')),
+                    ('population', public.usage_value('population', r.props ->> 'population_band')),
+                    ('culture', public.usage_value('culture', r.props ->> 'culture')),
+                    ('terrain', public.usage_value('terrain', r.props ->> 'terrainType')),
+                    ('trade_route', public.usage_value('trade_route', r.props ->> 'tradeRouteAccess')),
+                    ('magic', public.usage_value('magic', r.props ->> 'magicLevel')),
+                    ('monsters', public.usage_value('monsters', r.props ->> 'monsterThreat')),
+                    ('prosperity', public.usage_value('prosperity', r.props ->> 'prosperity')),
+                    ('priorities', public.usage_value('priorities', r.props ->> 'config_archetype')),
+                    ('age', public.usage_value('age', r.props ->> 'age')), ('content', public.usage_value('content', r.props ->> 'content')),
+                    ('neighbour', public.usage_value('neighbour', r.props ->> 'neighbour')),
+                    ('resources', public.usage_value('resources', r.props ->> 'resources'))) as k(field, value)
       union
      select 'crisis', public.usage_value('crisis', c.value)
        from jsonb_array_elements_text(case when r.props -> 'crises' = '[]' then '["none"]' when jsonb_typeof(r.props -> 'crises') = 'array' then r.props -> 'crises' end) as c(value)
@@ -272,6 +299,42 @@ as $$
    ) l
    where p.event = 'names_picked' and p.code <> ''
   union all
+  select r.day, 'place', l.part, l.value, r.account, '', '', r.visit, r.person, null
+    from coded r
+   cross join lateral (
+     select k.part, public.usage_value(k.list, k.said) as value
+       from (values ('size', 'size', r.props ->> 'size'), ('terrain', 'terrain', r.props ->> 'terrain'), ('route', 'trade_route', r.props ->> 'route'),
+                    ('threat', 'monsters', r.props ->> 'threat')) as k(part, list, said) where coalesce(k.said, '') <> ''
+      union all
+     select k.part, '' from (values ('name'), ('population')) as k(part) where jsonb_typeof(r.props -> 'parts') = 'array' and r.props -> 'parts' ? k.part
+      union all
+     select distinct a.act, case when c.value ~ '^[a-z0-9][a-z0-9_]{0,63}$' and c.value !~ '[0-9a-f]{12}' then c.value else 'other' end
+       from (values ('added', r.props -> 'added'), ('removed', r.props -> 'removed'), ('abundant', r.props -> 'abundant'), ('depleted', r.props -> 'depleted')) as a(act, said)
+      cross join lateral jsonb_array_elements_text(case when jsonb_typeof(a.said) = 'array' then a.said end) as c(value)
+   ) l
+   where r.event = 'place_changed'
+  union all
+  select m.day, 'balance', k.field, k.value || m.stands, m.account, '', '', m.visit, m.person, null
+    from (select p.day, p.props, p.account, p.visit, p.person, concat(':', p.size, ':', case when p.crises like '%+%' then 'several' else p.crises end, ':',
+                 case when p.props ->> 'moment' in ('forged', 'changed') then p.props ->> 'moment' else 'other' end) as stands
+            from place p where p.event = 'settlement_measured' offset 0) m
+   cross join lateral (values ('dearer', public.usage_value('dearer', m.props ->> 'dearer')),
+                              ('cheaper', public.usage_value('cheaper', m.props ->> 'cheaper')),
+                              ('top_price', public.usage_value('top_price', m.props ->> 'top_price')),
+                              ('stopped', public.usage_value('stopped', m.props ->> 'stopped')),
+                              ('short', public.usage_value('short', m.props ->> 'short')),
+                              ('bought', public.usage_value('bought', m.props ->> 'bought')),
+                              ('prosperity', public.usage_value('prosperity', m.props ->> 'prosperity')),
+                              ('health', public.usage_value('health', m.props ->> 'health')),
+                              ('food', public.usage_value('food', m.props ->> 'food')),
+                              ('safety', public.usage_value('safety', m.props ->> 'safety')),
+                              ('defence', public.usage_value('defence', m.props ->> 'defence')),
+                              ('legitimacy', public.usage_value('legitimacy', m.props ->> 'legitimacy')),
+                              ('strongest', public.usage_value('strongest', m.props ->> 'strongest')),
+                              ('lead', public.usage_value('lead', m.props ->> 'lead')), ('unity', public.usage_value('unity', m.props ->> 'unity')),
+                              ('conflicts', public.usage_value('conflicts', m.props ->> 'conflicts'))) as k(field, value)
+   where k.value <> ''
+  union all
   select (c.created_at at time zone 'utc')::date, 'client_error', 'error', '', coalesce(v.account, ''), coalesce(v.device, ''),
          coalesce(substring(c.release from '^(?:dev|[0-9a-f]{10})$'), v.version, ''), c.session_id, v.person, null
     from public.client_error_events c
@@ -288,16 +351,19 @@ revoke all on function public.usage_rows(timestamptz, timestamptz, text[]) from 
 grant execute on function public.usage_rows(timestamptz, timestamptz, text[]) to service_role;
 
 -- -- 4. a day's totals, the nightly job and the prune --------------------------------------------------------------------------
+-- The rows are gathered under one key, the six codes with a bar between them, which no code holds: one word is sorted much faster than six.
 create or replace function public.usage_day_totals(p_day date)
 returns setof public.usage_daily
 language sql stable
 set search_path = public, pg_temp
 as $$
-  select r.day, r.what, r.code, r.detail, r.account, r.device, r.version,
-         count(*)::integer, count(distinct r.visit)::integer, count(distinct r.person)::integer,
-         (percentile_cont(0.5) within group (order by r.ms))::integer, (percentile_cont(0.95) within group (order by r.ms))::integer
-    from public.usage_rows(p_day::timestamp at time zone 'utc', (p_day + 1)::timestamp at time zone 'utc') r
-   group by 1, 2, 3, 4, 5, 6, 7
+  select p_day, split_part(t.key, '|', 1), split_part(t.key, '|', 2), split_part(t.key, '|', 3), split_part(t.key, '|', 4), split_part(t.key, '|', 5),
+         split_part(t.key, '|', 6), t.n, t.visits, t.people, t.p50_ms, t.p95_ms
+    from (select concat(r.what, '|', r.code, '|', r.detail, '|', r.account, '|', r.device, '|', r.version) as key,
+                 count(*)::integer as n, count(distinct r.visit)::integer as visits, count(distinct r.person)::integer as people,
+                 (percentile_cont(0.5) within group (order by r.ms))::integer as p50_ms, (percentile_cont(0.95) within group (order by r.ms))::integer as p95_ms
+            from public.usage_rows(p_day::timestamp at time zone 'utc', (p_day + 1)::timestamp at time zone 'utc') r
+           group by 1) t
 $$;
 revoke all on function public.usage_day_totals(date) from public, anon, authenticated;
 grant execute on function public.usage_day_totals(date) to service_role;
@@ -562,7 +628,8 @@ grant execute on function public.usage_shown(jsonb, text) to service_role;
 -- What people choose, counted by the rows of one report: the key of a row (null for the row 'few'), the act, and how often. A row is
 -- folded into 'few' when fewer than three people stand behind it, or one or two on another side of the filter (usage_sides): people are
 -- counted from the raw events that stand (90 days), and on the days before them the most that one total of a day counted, added up over the
--- days. p_ask: { fields: [..], way } for 'combo', { field, size, culture } for 'suggestion', 'suggestion_end' and 'pick'.
+-- days. p_ask: { fields: [..], way } for 'combo', { field, size, culture } for 'suggestion', 'suggestion_end' and 'pick', { size, crisis, moment }
+-- for 'balance'.
 create or replace function public.usage_counts(p_what text, p_from date, p_to date, p_accounts text[], p_devices text[], p_version text, p_staff boolean, p_ask jsonb)
 returns table (key text[], act text, n bigint)
 language sql stable
@@ -584,12 +651,16 @@ as $$
              when 'suggestion' then array[split_part(s.detail, ':', 1)]
              when 'suggestion_end' then array[s.code]
              when 'pick' then array[s.code, split_part(s.detail, ':', 2)]
+             when 'balance' then array[s.code, split_part(s.detail, ':', 1)]
              else array[s.code, s.detail] end as key,
            case p_what when 'suggestion' then split_part(s.detail, ':', 2) when 'suggestion_end' then split_part(s.detail, ':', 1) when 'pick' then split_part(s.detail, ':', 1) else '' end as act
       from src s
      where (p_what <> 'suggestion' or s.code = p_ask ->> 'field')
-       and (p_what in ('combo', 'chosen') or p_ask ->> 'size' is null or split_part(s.detail, ':', case p_what when 'suggestion_end' then 2 else 3 end) = p_ask ->> 'size')
-       and (p_what in ('combo', 'chosen') or p_ask ->> 'culture' is null or split_part(s.detail, ':', case p_what when 'suggestion_end' then 3 else 4 end) = p_ask ->> 'culture')
+       and (p_what in ('combo', 'chosen', 'place') or p_ask ->> 'size' is null
+            or split_part(s.detail, ':', case when p_what in ('suggestion_end', 'balance') then 2 else 3 end) = p_ask ->> 'size')
+       and (p_what <> 'balance' or p_ask ->> 'crisis' is null or split_part(s.detail, ':', 3) = p_ask ->> 'crisis')
+       and (p_what <> 'balance' or p_ask ->> 'moment' is null or split_part(s.detail, ':', 4) = p_ask ->> 'moment')
+       and (p_what in ('combo', 'chosen', 'place', 'balance') or p_ask ->> 'culture' is null or split_part(s.detail, ':', case p_what when 'suggestion_end' then 3 else 4 end) = p_ask ->> 'culture')
   ), behind as (
     select t.key, s.side, count(distinct t.person) as people from told t cross join lateral unnest(t.sides) s(side) where t.raw group by 1, 2
     union all
@@ -613,10 +684,10 @@ grant execute on function public.usage_counts(text, date, date, text[], text[], 
 -- One report as a list of rows. The range is whole days in UTC, the last being the day that holds the instant before p_to. The filter is
 -- { account: [..], device: [..], version, staff }; staff's own use is left out unless staff is true. Under a filter of account, device or
 -- version, every row with fewer than three people behind it, or with one or two on another side of the filter (usage_sides), is folded into
--- one row named 'few' that has no figures. The reports of what people choose (combos, chosen, suggestions, picks) fold always (usage_counts),
--- have at most 200 rows and, but for 'chosen', know the kind of account and not the device or the version. Their filter may also hold
+-- one row named 'few' that has no figures. The reports of what people choose (combos, chosen, suggestions, picks, place) and of how
+-- settlements stand (balance) fold always (usage_counts), have at most 200 rows and, but for 'chosen', know the kind of account and not the device or the version. Their filter may also hold
 -- fields and way (combos: 'out' as they came out, 'chosen' what was set by hand, a field left alone being null), field (suggestions: the lines
--- of one field), size and culture.
+-- of one field), size, culture (suggestions, picks), crisis and moment (balance, with size).
 -- The list of people (u) is materialized, so that without such a filter nobody is counted for it, however the statement is planned.
 create or replace function public.report_usage(p_report text, p_from timestamptz, p_to timestamptz, p_filter jsonb default '{}'::jsonb)
 returns jsonb
@@ -638,7 +709,7 @@ declare
   v_raw_from timestamptz := greatest(v_from, v_today - 90)::timestamp at time zone 'utc';
   v_raw_to   timestamptz := (v_to + 1)::timestamp at time zone 'utc';
   v_ask      jsonb := jsonb_build_object('way', v_f ->> 'way', 'field', nullif(v_f ->> 'field', ''), 'size', nullif(v_f ->> 'size', ''),
-                       'culture', nullif(v_f ->> 'culture', ''), 'fields', case when jsonb_typeof(v_f -> 'fields') = 'array' and v_f -> 'fields' <> '[]'
+                       'culture', nullif(v_f ->> 'culture', ''), 'crisis', nullif(v_f ->> 'crisis', ''), 'moment', nullif(v_f ->> 'moment', ''), 'fields', case when jsonb_typeof(v_f -> 'fields') = 'array' and v_f -> 'fields' <> '[]'
                          then v_f -> 'fields' else '["size", "culture", "terrain", "trade_route", "crisis"]' end);
   v_out      jsonb;
 begin
@@ -884,6 +955,22 @@ begin
        group by c.key order by c.key is null desc, sum(c.n) desc, 1, 2 limit 200
     )
     select jsonb_agg(public.usage_shown(to_jsonb(o), 'kind') order by o.kind = 'few', o.kind, o.added + o.removed desc, o.name) into v_out from o;
+
+  elsif p_report = 'place' then
+    with o as (
+      select coalesce(c.key[1], 'few') as part, case when c.key is null then 'few' else nullif(c.key[2], '') end as value, c.n
+        from public.usage_counts('place', v_from, v_to, v_accounts, null, null, v_staff, v_ask) c
+       order by c.key is null desc, c.n desc, c.key limit 200
+    )
+    select jsonb_agg(public.usage_shown(to_jsonb(o), 'part') order by o.part = 'few', o.part, o.n desc, o.value) into v_out from o;
+
+  elsif p_report = 'balance' then
+    with o as (
+      select coalesce(c.key[1], 'few') as field, coalesce(c.key[2], 'few') as value, c.n
+        from public.usage_counts('balance', v_from, v_to, v_accounts, null, null, v_staff, v_ask) c
+       order by c.key is null desc, c.n desc, c.key limit 200
+    )
+    select jsonb_agg(public.usage_shown(to_jsonb(o), 'field') order by o.field = 'few', o.field, o.n desc, o.value) into v_out from o;
 
   elsif p_report = 'returns' then
     -- A cohort is the people first seen on a day. A later day that is not over yet is empty, not nought.
