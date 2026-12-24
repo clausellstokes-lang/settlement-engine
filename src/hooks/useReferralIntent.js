@@ -41,6 +41,7 @@ const REASON_COPY = {
   already_referred:       'purchase.referralAlready',
   referrer_cap_reached:   'purchase.referralCap',
   account_inactive:       'purchase.referralInactive',
+  too_many_tries:         'purchase.referralTooMany',
 };
 
 /**

@@ -137,7 +137,7 @@ const NOT_SENT = 'Your letter was not sent. Try again.';
  * @returns {Promise<{ ok: boolean, error: string|null }>}
  */
 export async function submitChairRequest({ userId, email, answers }) {
-  if (!userId) return { ok: false, error: 'Please sign in before writing.' };
+  if (!userId) return { ok: false, error: 'Sign in to send your letter.' };
   if (!isConfigured) return { ok: false, error: NOT_SENT };
   try {
     const { error } = await supabase.from('support_messages').insert({

@@ -218,6 +218,7 @@ export function ComparisonTable({ plans = [], simulationVariant = false }) {
               <tr key={row.id}>
                 <th scope="row">
                   {rowLabels[row.id] || row.id}
+                  {row.id === 'narration' && !purchasesOpen() && <AvailableAtLaunchMark />}
                   {row.id === 'surveyor-stages' && <UnderDevelopmentMark closed={!surveyorButtonShown()} />}
                   {CLOSED_LADDER_ROWS[row.id] && <UnderDevelopmentMark doors={CLOSED_LADDER_ROWS[row.id]} />}
                 </th>

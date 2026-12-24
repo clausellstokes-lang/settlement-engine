@@ -26,6 +26,7 @@ vi.mock('../../src/lib/supabase.js', () => ({
 
 import FoundersHallPage from '../../src/components/founders/FoundersHallPage.jsx';
 import * as hall from '../../src/lib/foundersHall.js';
+import * as seats from '../../src/lib/founderSeats.js';
 
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 
@@ -34,6 +35,7 @@ const wordsOf = (text) => (text.match(WORD_RE) || []).join(' ');
 describe("the Founders' Hall's words are pinned", () => {
   test('the Hall before any chair is taken prints exactly the pinned words, in order', async () => {
     vi.spyOn(hall, 'fetchFounderChairs').mockResolvedValue([]);
+    vi.spyOn(seats, 'fetchFounderSeatsTaken').mockResolvedValue(0);
     const { container } = render(<FoundersHallPage onNavigate={() => {}} />);
     await act(async () => { await Promise.resolve(); });
     const lines = printedLines(container);

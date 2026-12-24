@@ -8,6 +8,7 @@ import { NotYetWords } from '../UnderDevelopmentMark.jsx';
 import { AVAILABLE_AT_LAUNCH } from '../primitives/AvailableAtLaunchPill.jsx';
 import { purchasesOpen } from '../../lib/launchGate.js';
 
-export default function AvailableAtLaunchMark() {
-  return purchasesOpen() ? null : <NotYetWords data-launch-pill="">{AVAILABLE_AT_LAUNCH}</NotYetWords>;
+/** @param {{ ground?: 'light' | 'dark' }} props `ground`: the ground the mark is set on */
+export default function AvailableAtLaunchMark({ ground = 'light' }) {
+  return purchasesOpen() ? null : <NotYetWords data-launch-pill="" ground={ground}>{AVAILABLE_AT_LAUNCH}</NotYetWords>;
 }

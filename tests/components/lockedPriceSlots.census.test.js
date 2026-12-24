@@ -13,7 +13,7 @@
  *
  *   Wanderer      "Free / forever"      quotes NO money. Nothing about it is waiting for
  *                                       launch; it is true today and true after.
- *   Cartographer  "$5.99 / per month"   quotes money, and the money is OWNER-SIGNED.
+ *   Cartographer  "$5.99 / a month"   quotes money, and the money is OWNER-SIGNED.
  *   Founder       a STANDING, not a price — a chair is given, never sold.
  *
  * A blanket "no numbers until launch" would have taken the published subscription price
@@ -46,7 +46,7 @@ import { purchasesOpen } from '../../src/lib/launchGate.js';
 /** Anything that reads as money: a currency mark or a bare number. */
 const QUOTES_MONEY = /[$£€]|\d/;
 /** The recurrence vocabulary a locked slot may not wear. */
-const RECURRENCE = /per month|\/mo\b|monthly|per year|annually/i;
+const RECURRENCE = /(?:per|a) month|\/mo\b|monthly|per year|annually/i;
 
 /**
  * ⭐ THE REGISTER — every visible tier's focal slot, its ruling under the lock, and the
@@ -64,7 +64,7 @@ const SLOTS = Object.freeze({
   }),
   cartographer: Object.freeze({
     label: '$5.99',
-    sub: 'per month',
+    sub: 'a month',
     money: true,
     ruling: 'OWNER-GATED, UNCHANGED (see the header). The displayed price is owner-signed '
       + '(config/pricing.js priceCents 599, "reconciled to the displayed price, owner '

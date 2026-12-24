@@ -152,7 +152,7 @@ describe('the third-party notices surface exists in both formats', () => {
 
   it('the page is a titled HTML document set to noindex', () => {
     expect(html).toMatch(/<!doctype html>/i);
-    expect(html).toMatch(/<title>SettlementForge Third-Party Notices<\/title>/);
+    expect(html).toMatch(/<title>Third-party notices · SettlementForge<\/title>/);
     expect(html).toMatch(/<meta[^>]+name="robots"[^>]+content="noindex"/);
   });
 

@@ -131,7 +131,7 @@ describe('rows 37/38 — the comparison rows and the task menu (PricingBands.jsx
     const plans = getPublicTiers().map((tier) => ({ tier, cta: { kind: 'navigate', label: 'x' } }));
     render(<ComparisonTable plans={plans} />);
     const said = [...document.querySelectorAll('[data-launch-pill]')];
-    expect(said.map((m) => m.parentElement.textContent)).toEqual([expect.stringMatching(/\$5\.99 a monthAvailable at launch$/), '$2.99 per settlementAvailable at launch']);
+    expect(said.map((m) => m.parentElement.textContent)).toEqual([expect.stringMatching(/\$5\.99 a monthAvailable at launch$/), 'NarrationAvailable at launch', '$2.99 per settlementAvailable at launch']);
     const other = marks()[0];
     for (const m of said) for (const k of ['fontStyle', 'fontSize', 'fontWeight', 'color']) expect(m.style[k]).toBe(other.style[k]);
     cleanup();
@@ -155,7 +155,7 @@ describe("the FAQ's answer on cancelling (PricingBands.jsx; T-4 (d), then RULED-
   // sentence the Realm's door used to withhold, in every state of the doors, so the answer is one text everywhere and
   // CLOSED_FAQ_SENTENCES holds none (its mechanism kept for the next sentence that says a closed thing runs).
   const FILLED = (s) => s.replace('{freeSaves}', String(FREE_SAVE_LIMIT)).replaceAll('{retentionMonths}', String(RETENTION_MONTHS));
-  const TODAY = FILLED('Your saved settlements are frozen, and you can reactivate up to {freeSaves}. The rest can be exported for {retentionMonths} months, then are deleted. A settlement whose PDF you bought is kept. Campaigns are frozen too. Subscribe again within {retentionMonths} months and everything comes back.');
+  const TODAY = FILLED('When the period you paid for ends, your saved settlements are frozen, and you can reactivate up to {freeSaves}. The rest can be exported for {retentionMonths} months, then are deleted. A settlement whose PDF you bought is kept. Campaigns are frozen too. Subscribe again within {retentionMonths} months and everything comes back.');
   const Q = 'What happens to my settlements if I cancel?';
   const answerOf = (q) => [...document.querySelectorAll('details')].find((d) => d.querySelector('summary')?.textContent === q)?.querySelector('p');
   /** Every other answer, as the copy fills it: the cure touches none of them. */
@@ -204,7 +204,7 @@ describe("row 34 — the visitor's teaser (AnonTierTeaser.jsx)", () => {
     render(<AnonTierTeaser onSignIn={() => {}} />);
     const plan = [...document.querySelectorAll('article')].at(-1);
     expect([...plan.querySelectorAll('li')].map((li) => li.textContent)).toEqual([
-      '· Unlimited saved settlements', '· Campaigns: link settlements into one Realm', '· 30 credits every month',
+      'Unlimited saved settlements', 'Campaigns', '30 credits every month',
     ]);
     expect(marks()).toEqual([]);
   });

@@ -304,11 +304,13 @@ function compareChairs(a, b) {
  * from one ledger read, and `open` is computed rather than counted so the two
  * can never drift apart.
  *
+ * `taken`: the chairs held, as Pricing counts them; the roll holds only the founders who chose to be shown.
  * @param {HallChair[]} roll
+ * @param {number|null} [taken]
  * @returns {{ held: number, open: number, total: number, full: boolean }}
  */
-export function hallCount(roll) {
-  const held = Math.max(0, Math.min(HALL_CHAIR_COUNT, Array.isArray(roll) ? roll.length : 0));
+export function hallCount(roll, taken = 0) {
+  const held = Math.max(0, Math.min(HALL_CHAIR_COUNT, Math.max(taken ?? 0, Array.isArray(roll) ? roll.length : 0)));
   return Object.freeze({
     held,
     open: HALL_CHAIR_COUNT - held,

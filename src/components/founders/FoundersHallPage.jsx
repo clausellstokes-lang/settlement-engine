@@ -52,6 +52,7 @@ import {
 } from '../../lib/foundersHall.js';
 import { viewToPath } from '../../lib/routes.js';
 import { firstHundredShown } from '../../lib/launchGate.js';
+import { fetchFounderSeatsTaken } from '../../lib/founderSeats.js';
 import HouseDevice from '../brand/HouseDevice.jsx';
 
 /** The glance line. Held and open come from ONE count object — they cannot drift. */
@@ -69,6 +70,8 @@ export default function FoundersHallPage({ onNavigate }) {
   // null until the server answers (RULED-4 HC4): with no answer the Hall cannot know
   // how many chairs are held, so it prints no count and no empty line.
   const [chairs, setChairs] = useState(null);
+  // every chair held, as Pricing counts them: the roll names only the founders who chose to be shown
+  const [taken, setTaken] = useState(/** @type {number|null} */ (null));
   const [openChair, setOpenChair] = useState(null);
 
   useEffect(() => {
@@ -82,12 +85,12 @@ export default function FoundersHallPage({ onNavigate }) {
         /* fail-closed: the pre-launch Hall is a complete Hall */
       }
     })();
+    fetchFounderSeatsTaken().then((n) => { if (!cancelled) setTaken(n); });
     return () => { cancelled = true; };
   }, []);
 
-  const answered = Array.isArray(chairs);
   const roll = useMemo(() => buildHallRoll(chairs ?? []), [chairs]);
-  const count = useMemo(() => hallCount(roll), [roll]);
+  const count = useMemo(() => hallCount(roll, taken), [roll, taken]);
   const letterboxOpen = showsRequestControl(count);
 
   // The letterbox's backend seam is imported lazily at the moment it is used, so
@@ -113,7 +116,7 @@ export default function FoundersHallPage({ onNavigate }) {
             <h1>The Founders&rsquo; Hall</h1>
           </div>
 
-          {answered && <HallCounter count={count} />}
+          {taken !== null && <HallCounter count={count} />}
 
           {/* THE ROLL — held chairs only. Zero unfilled slots reach the DOM. */}
           {roll.length > 0 ? (
