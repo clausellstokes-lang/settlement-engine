@@ -1,13 +1,14 @@
 /**
  * tests/security/figurelessRosterReadsEmpty.test.js — A ROSTER WHOSE POWERS CARRY NO FIGURE PRINTS WHAT AN EMPTY ROSTER PRINTS
  * (the sixteenth chair's ruling NAME IT, PIN IT, 2026-12-06; FIGURES F1: a row with no figure prints neither the row nor a
- * share). Three parts:
+ * share). Four parts:
  *   (a) a minimal hand-built town: its players' page, stamped and unstamped, is byte for byte the page of the same town with
  *       an empty roster;
  *   (b) a born town with every power's figure removed: the UNSTAMPED page is byte for byte the empty-roster page;
  *   (c) the same town STAMPED: no part of the page differs from the empty-roster page. The limit this part named until
  *       2026-12-23 (the stamp's traditions block) has fallen away: where no power carries a standing, the stamp is composed
- *       as for a town of no powers (publicProseCompose.js), so the stamped page says what the unstamped one says.
+ *       as for a town of no powers (publicProseCompose.js), so the stamped page says what the unstamped one says;
+ *   (d) the same where the one power that carries a figure is hidden: the stamp speaks of no power the page does not print.
  */
 import { beforeAll, describe, expect, test } from 'vitest';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
@@ -73,5 +74,18 @@ describe('a roster with no figure prints what an empty roster prints', () => {
     const page = pageOf(figureless, true);
     expect(page.powerStructure.factions).toEqual([]);
     expect(differingParts(page, pageOf(empty, true))).toEqual([]);
+  });
+
+  test('(d) the one power with a figure is hidden: the stamp is composed as for a town that shows no power', () => {
+    const only = structuredClone(BORN);
+    const rows = only.powerStructure.factions;
+    const beside = rows.findIndex((f) => !f.isGoverning);
+    rows.forEach((f, i) => { if (i === beside) f.hidden = true; else delete f.power; });
+    const alone = structuredClone(only);
+    alone.powerStructure.factions = [];
+    const stamp = composePublicProse(only).blocks;
+    expect(pageOf(only, true).powerStructure.factions, 'the page prints none').toEqual([]);
+    expect(Object.keys(stamp).length, 'positive control').toBeGreaterThan(3);
+    expect(stamp.traditions).toEqual(composePublicProse(alone).blocks.traditions);
   });
 });

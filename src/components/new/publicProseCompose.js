@@ -229,12 +229,12 @@ function liftedRumorRowsOf(settlement, memberOverrides) {
 import { guardLineToShip, withGuardLineShipped } from '../../domain/display/defenseDisplay.js'; // at the END, so no cited line moves
 
 /**
- * A ROSTER IN WHICH NO POWER CARRIES A STANDING, no figure and no word of the old save's shape, prints no power (`printedFigures.js`), so what
+ * A ROSTER IN WHICH NO POWER THE PAGE SHOWS CARRIES A STANDING, no figure and no word of the old save's shape, prints no power (`printedFigures.js`), so what
  * is composed for its page is composed as for a town of no powers. One standing in the roster, a figure or a word, and it is read as it stands.
  * @param {any} town the reader's face of the town @returns {any}
  */
 function withoutStandingless(town) {
   const rows = town?.powerStructure?.factions;
-  if (!Array.isArray(rows) || !rows.length || rows.some((row) => ['number', 'string'].includes(typeof row?.power))) return town;
+  if (!Array.isArray(rows) || !rows.length || rows.some((row) => row?.hidden !== true && ['number', 'string'].includes(typeof row?.power))) return town;
   return { ...town, powerStructure: { ...town.powerStructure, factions: [] } };
 }

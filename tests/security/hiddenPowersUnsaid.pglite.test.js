@@ -10,6 +10,7 @@ import { PGLITE_BOOT_TIMEOUT_MS, T } from './makersOwnWordsBench.js';
 import { newBench, ROADS, WHOLE, says } from './newWordsBench.js';
 import { BLOCS } from '../../src/data/blocNames.js';
 import { readerFaceOf, readerSeat, BASE_NAMES, RIVAL_NOTES, HOLDERS_HOUSES } from '../../src/domain/seat/readerFace.js';
+import { closedNotesCut } from '../../src/domain/seat/crisisMovesUnsaid.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
 const clone = (v) => JSON.parse(JSON.stringify(v));
@@ -183,6 +184,65 @@ describe('260: a hidden power is spoken of by no other power\'s line', () => {
     }
     expect(await legacy('quarrel', 40, [military(60)]), 'a young event keeps its line').toEqual([trade, line('quarrel', 40)]);
 
+    // beside the seat alike, and what an old event of magic left: a strong arcane power is told only where the page shows one
+    const besideSeat = (row, rows, more) => ({ name: 'Quill Ford', tier: 'town', population: 900, ...more, powerStructure: { governingName: 'Officials', stability: 'Stable', ...more.powerStructure, factions: [{ faction: 'Officials', category: 'government', power: 40, isGoverning: true, desc: 'x' }, { ...row, power: 30, hidden: true, desc: 'x' }, ...rows] } });
+    const temple = { faction: 'Religion', category: 'religious' }; const mages = { faction: 'Mages', category: 'magic' };
+    expect((await both(besideSeat(temple, [military(60)], { history: { legacyAnnotations: [line('strong', 90), trade] } }))).history.legacyAnnotations).toEqual([line('weak', 90), trade]);
+    const magic = (says) => ({ annotation: `As of the founding survey, the Lights (90 years ago) ${says} What it left behind (a tower) is still part of the place.`, eventType: 'magical', yearsAgo: 90 });
+    const strong = magic('set up ways of doing things that have since changed: the arcane houses still hold the standing in public affairs they were given then.');
+    const unsettled = magic('left trouble that has never been put right: the mages and the settlement\'s rulers have never settled which of them has the say.');
+    const rule = { annotation: 'As of the founding survey, the Charter (90 years ago) set up ways of doing things that have since changed: the way the settlement is ruled today was largely settled then.', eventType: 'political', yearsAgo: 90 };
+    const circle = (power) => ({ faction: 'The Arcane Circle', category: 'other', power, desc: 'x' });
+    for (const [rows, lines, now] of [[[military(60)], [strong, line('weak', 90)], [line('weak', 90), unsettled]], [[military(60)], [strong, trade, rule], [trade, unsettled, rule]], [[military(60)], [rule, strong], [rule, unsettled]],
+      [[circle(20), military(40)], [strong, trade], [trade, unsettled]], [[circle(30), military(30)], [strong, trade], [strong, trade]]]) {
+      const history = { legacyAnnotations: lines };
+      expect((await both(seated('Mages', 'magic', rows, { history }))).history.legacyAnnotations, 'in the seat').toEqual(now);
+      expect((await both(besideSeat(mages, rows, { history }))).history.legacyAnnotations, 'beside it').toEqual(now);
+    }
+
+    // the word on public order, and the lines that say the trade rules: beside the seat and in it
+    const crimes = { faction: 'Organized Crime', category: 'criminal' };
+    const ruled = (stability) => ({ powerStructure: { stability }, arrivalScene: 'It is noon. A posted notice of new duties carries a seal nobody here seems willing to name.', availableServices: { criminal: [{ name: 'A judgement', institution: '(criminal governance)' }, { name: 'A bed', institution: 'Tallow Hall' }] },
+      economicState: { safetyProfile: { safetyLabel: 'Dangerous \u2014 Criminal Governance \u2014 Plague Conditions', safetyDesc: 'The criminals are the government here. They keep order.', crimeTypes: [{ type: 'Criminal governance' }, { type: 'Smuggling' }] } } });
+    const BORN = ['Unstable \u2014 criminal governance', 'Unstable (pervasive organized crime)'];
+    for (const word of BORN) for (const after of ['', '; monsters on the roads']) {
+      const none = await both(besideSeat(crimes, [military(60)], ruled(word + after)));
+      expect([none.powerStructure.stability, none.arrivalScene, none.availableServices.criminal.length, none.economicState.safetyProfile]).toEqual([`Unstable${after}`, 'It is noon. People keep their purses close and watch anyone they do not know.', 1,
+        { safetyLabel: 'Dangerous \u2014 Plague Conditions', safetyDesc: 'Violence and theft are routine. Residents protect themselves through community networks or tribute paid to whoever controls their street.', crimeTypes: [{ type: 'Smuggling' }] }]);
+      const another = await both(besideSeat(crimes, [ring(20), military(40)], ruled(word + after)));
+      expect([another.powerStructure.stability, another.arrivalScene, another.economicState], 'another power of the trade is shown').toEqual([none.powerStructure.stability, none.arrivalScene, none.economicState]);
+      const named = await both(besideSeat({ faction: 'The Dock Ring', category: 'criminal' }, [{ ...crimes, power: 20, desc: 'x' }, military(40)], ruled(word + after)));
+      expect(named, 'the power of the trade the word names is shown: as born').toMatchObject(ruled(word + after));
+      for (const [rows, hidden, now] of [[[military(60)], true, `Unstable${after}`], [[military(60)], false, `Unstable${after}`], [[ring(20), military(40)], true, `Unstable${after}`], [[ring(20), military(40)], false, BORN[1] + after]]) {
+        const town = seated('Organized Crime', 'criminal', rows, { ...ruled(''), hidden });
+        town.powerStructure.stability = word + after;
+        expect((await both(town)).powerStructure.stability, `in the seat, hidden ${hidden}`).toBe(now);
+      }
+    }
+
+    // the word, the safety line and the recent conflict name no hidden power, by the name it has or by one it had
+    const guard = [{ faction: 'Military', category: 'military' }, { faction: 'The Iron Hand', formerNames: ['Military'], category: 'military' }, { faction: 'The Iron Hand', formerNames: [null, 7, 'Merchants', 'Military'], category: 'other' }];
+    const quarrel = 'The military commanders are pushing for expanded authority over civilian courts, and the council is losing ground.';
+    const lines = (stability, safetyDesc, recentConflict, pressureSentence) => ({ powerStructure: { stability, recentConflict }, pressureSentence, economicState: { safetyProfile: { safetyLabel: 'Safe', safetyDesc } } });
+    const toldLines = (p) => [p.powerStructure.stability, p.economicState.safetyProfile.safetyDesc, p.powerStructure.recentConflict, p.pressureSentence];
+    for (const row of guard) {
+      for (const [was, now] of [['Ordered (strong military presence)', 'Ordered'], ['Ordered (strong military presence); monsters on the roads', 'Ordered; monsters on the roads'], ['Held \u2014 the military rules', 'Held'], ['Enforced Order: the MILITARY, by day; and by night', 'Enforced Order'],
+        ['Tense (militarized)', 'Tense (militarized)'], ['Stable', 'Stable'], ['The military keeps it', 'The military keeps it']]) {
+        expect((await both(besideSeat(row, [ring(60)], { powerStructure: { stability: was } }))).powerStructure.stability, was).toBe(now);
+      }
+      const shut = await both(besideSeat(row, [ring(60)], lines('Stable', 'Crime is on the rise. The military command has the streets, and is harsher for it.  The walls hold!', quarrel, quarrel)));
+      expect(toldLines(shut)).toEqual(['Stable', 'Crime is on the rise. The walls hold!', null, null]);
+      const others = lines('Ordered (a strong hand)', 'Crime is on the rise.  The walls hold!', 'The church wants more.', 'The bridge is out.');
+      expect(toldLines(await both(besideSeat(row, [ring(60)], others))), 'a line that names no hidden power stands, byte for byte').toEqual(toldLines(others));
+    }
+
+    // with any power's card closed, no note that rests on a share
+    for (const closed of [['faction:officials'], ['npc:officials'], []]) {
+      const [t] = await w.q('select public._closed_cards_cut($1::jsonb, $2::text[], false) as j', [JSON.stringify({ name: 'Quill Ford', coherenceNotes }), closed]);
+      const cut = clone(closedNotesCut({ coherenceNotes }, closed.map((a) => ({ address: `card:${a}`, hidden: true })))).coherenceNotes;
+      expect([t.j.coherenceNotes, cut], `${closed}`).toEqual(closed[0]?.startsWith('faction:') ? [[siege, faith], [siege, faith]] : [coherenceNotes, coherenceNotes]);
+    }
+
     // the sides of a quarrel of faith, and the way of an old seizure of power
     const history = (way) => ({ currentTensions: [{ type: 'religious_tension', factions: ['Religion', 'Reformists'] }, { type: 'old_seizure', description: `One figure took power by ${way} and held it.` }], historicalEvents: [{ type: 'political', yearsAgo: 9, description: `Through ${way}, one ruler seized control.` }] });
     expect((await both(seated('Religion', 'religious', [military(60)], { history: history('revolt') }))).history).toEqual({ ...history('revolt'), currentTensions: [{ type: 'religious_tension', factions: ['the orthodox clergy', 'Reformists'] }, history('revolt').currentTensions[1]] });
@@ -190,6 +250,20 @@ describe('260: a hidden power is spoken of by no other power\'s line', () => {
     const by = (way) => [history(way).currentTensions[1].description, history(way).historicalEvents[0].description];
     expect(await seizure(military(60)), 'guilds do not lead').toEqual(by('legal manoeuvring'));
     expect(await seizure({ faction: 'Artisans', category: 'economy', power: 60, desc: 'x' }), 'guilds lead').toEqual(by('guild coalition'));
+
+    for (const [holder, category, way, shown] of [['Merchants', 'economy', 'economic pressure', 'The Salt Merchants'], ['Military', 'military', 'armed negotiation', 'The Old Garrison'], ['Military', 'military', 'armed coercion', 'The Old Garrison']]) {
+      for (const [rows, now] of [[[{ faction: 'Nobility', category: 'noble', power: 60, desc: 'x' }], 'legal manoeuvring'], [[{ faction: shown, category: 'other', power: 60, desc: 'x' }], way]]) {
+        for (const town of [seated(holder, category, rows, { history: history(way) }), besideSeat({ faction: holder, category }, rows, { history: history(way) })]) {
+          const h = (await both(town)).history;
+          expect([h.currentTensions[1], h.historicalEvents[0]].map((x) => x.description), `${holder}: ${now}`).toEqual(by(now));
+          const row = town.powerStructure.factions.find((f) => f.faction === holder);
+          Object.assign(row, { faction: 'The Iron Hand', formerNames: ['Nobility', holder] });
+          if (town.powerStructure.governingName === holder) town.powerStructure.governingName = 'The Iron Hand';
+          const again = (await both(town)).history;
+          expect([again.currentTensions[1], again.historicalEvents[0]].map((x) => x.description), `${holder} renamed: ${now}`).toEqual(by(now));
+        }
+      }
+    }
 
     // the folk's title keeps the marks of its letters, and a house of the town its own name
     const ruler = { id: 'npc_seat', name: 'Ana', title: 'the holder', role: 'the holder', category: 'government', institution: { kind: 'power', key: 'Religion', title: 'the holder', veiled: true }, memberships: [{ power: 'Religion', rank: 1, share: 1, veiled: true }] };

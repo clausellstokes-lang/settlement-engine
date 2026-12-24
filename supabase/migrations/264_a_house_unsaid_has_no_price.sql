@@ -86,6 +86,6 @@ language sql
 immutable
 set search_path = public, pg_temp
 as $$
-  select public._priced_houses_here(public._closed_moves_cut(public._closed_texts_cut(public._closed_cards_cut_as_laid(served, closed, placed), served, closed), served, closed)); -- 264
+  select public._priced_houses_here(public._closed_notes_cut(public._closed_moves_cut(public._closed_texts_cut(public._closed_cards_cut_as_laid(served, closed, placed), served, closed), served, closed), closed)); -- 264
 $$;
 revoke all on function public._closed_cards_cut(jsonb, text[], boolean) from public, anon, authenticated;

@@ -28,7 +28,7 @@ import { veilCardId, veilCardsOf } from '../display/unseenCaptureIds.js';
 import { deepClone } from '../clone.js';
 import { slugify } from '../../kernel/slugify.js';
 import { governmentNameOf } from './governmentRecord.js';
-import { ruledByTheGrid } from './seatLaw.js'; import { pricedHousesHere } from './pricedHousesHere.js'; import { FAITH_SIDE, closedMovesCut, eventsFaced, faithFaced, isTrade, movesUnsaid, shownPowers, tradeNotesBorne } from './crisisMovesUnsaid.js';
+import { ruledByTheGrid } from './seatLaw.js'; import { pricedHousesHere } from './pricedHousesHere.js'; import { FAITH_SIDE, closedMovesCut, closedNotesCut, hiddenUnsaid, movesUnsaid, pastFaced, shownPowers, tradeFaced, tradeNotesBorne } from './crisisMovesUnsaid.js';
 
 /** @typedef {Record<string, unknown>} Rec */
 /** @typedef {{ way: string|null, box: string|null, name: string, title: string|null, first: string|null, desc: string|null, modifier: string|null, modifiers: string[], verdicts: unknown }} Folk */
@@ -93,24 +93,6 @@ const A_HOUSES_WORD = /^['\u2019]s? (?:guild|district|quarter|hall)\b/i;
 const A_HOUSES_PART = /(?!_(?:guild|district|quarter|hall)(?:$|[._:]))/.source;
 /** The line an old event leaves of a strong merchant power, and the one it leaves where none is strong (generators/legacyGenerator.js). */
 const LEGACY_LINE = Object.freeze(['the merchants have mattered here ever since, and their power today was built up slowly over the years.', 'the merchants lost the place they held then, and have never won it back.']);
-/** Two of the birth's stored lines. */
-const STABILITY = Object.freeze(['Unstable \u2014 criminal governance', 'Unstable (pervasive organized crime)']);
-const SAFETY_LABEL = Object.freeze(['Dangerous \u2014 Criminal Governance', 'Dangerous']);
-const SAFETY_LEAD = 'The criminals are the government here.';
-const SAFETY_DESC = Object.freeze({
-  small: 'Violence and theft are routine. Residents protect themselves through their neighbours, or by paying whoever is strongest.',
-  other: 'Violence and theft are routine. Residents protect themselves through community networks or tribute paid to whoever controls their street.',
-});
-const SAFETY_TYPE = 'Criminal governance';
-const SERVICE_MARK = '(criminal governance)';
-/** The arrival's closing lines, each to one of the next rung (data/arrivalProse.js :: ARRIVAL_TENSIONS). */
-const ARRIVAL_LINES = Object.freeze([
-  ['A shopkeeper hands a fat purse to a man who is plainly not a tax collector, and does not argue.', 'Doors are barred early here, and nobody lingers outside after dark.'],
-  ['Certain doorways have someone standing in them who does not seem to be waiting for anyone.', 'People keep their purses close and watch anyone they do not know.'],
-  ['People step aside for a well-dressed group in the street, and nobody meets their eyes.', 'Doors are barred early here, and nobody lingers outside after dark.'],
-  ['A posted notice of new duties carries a seal nobody here seems willing to name.', 'People keep their purses close and watch anyone they do not know.'],
-]);
-
 /** Two pieces of the patterns below, as patterns and not as words: the words of one sentence, and what ends it. */
 const ANY_WORDS = /[^.!?]*/.source, SENTENCE_END = /[.!?]/.source;
 /** Each a pattern both sides read alike: one power's row speaks of another in it, by the kind of the power it speaks of (generators/power/factionStanding.js); the server's twin is `_reader_rival_notes`. */
@@ -708,7 +690,6 @@ function structureFaced(ps, h) {
       modifier: folk.modifier, modifiers: folk.modifiers, verdicts: folk.verdicts, officePart: seat.from === 'folded' ? 1 : 0, crisis: crisisFor(h.crisis, READER_GOVERNMENT_KEYS, folk),
       why: whyFor(seat.why, factions, power, true), vacant: seat.vacant === true };
   }
-  if (h.crime && out.stability === STABILITY[0]) out.stability = STABILITY[1];
   if (Array.isArray(ps.factionRelationships)) {
     out.factionRelationships = ps.factionRelationships.filter((r) => !(isRec(r) && listOf(r.pair).some((n) => isHoldersName(str(n), h)) && saysTheHolder(r, h, [str(r.narrative), str(r.dmNote)])));
   }
@@ -726,23 +707,14 @@ function stakesFaced(entry, h) {
   return { ...entry, cast: { ...entry.cast, stakes: entry.cast.stakes.filter((st) => !(isRec(st) && isHoldersName(str(st.factionId), h) && TRADE_WORDS.test(str(st.reason)))) } };
 }
 
-/** The economy as the face has it. @param {unknown} es @param {Holder} h @param {string} tier @returns {unknown} */
-function economyFaced(es, h, tier) {
+/** The economy as the face has it. @param {unknown} es @param {Holder} h @returns {unknown} */
+function economyFaced(es, h) {
   if (!isRec(es) || !isRec(es.safetyProfile)) return es;
   /** @type {Rec} */
   const sp = { ...es.safetyProfile };
   if (Array.isArray(sp.criminalInstitutions)) sp.criminalInstitutions = sp.criminalInstitutions.filter((n) => !isHoldersName(str(n), h));
-  if (h.crime) {
-    if (typeof sp.safetyLabel === 'string') sp.safetyLabel = sp.safetyLabel.replace(SAFETY_LABEL[0], SAFETY_LABEL[1]);
-    if (typeof sp.safetyDesc === 'string' && sp.safetyDesc.startsWith(SAFETY_LEAD)) sp.safetyDesc = isSmall(tier) ? SAFETY_DESC.small : SAFETY_DESC.other;
-    if (Array.isArray(sp.crimeTypes)) sp.crimeTypes = sp.crimeTypes.filter((c) => !(isRec(c) && c.type === SAFETY_TYPE));
-  }
   return { ...es, safetyProfile: sp };
 }
-
-/** The services as the face has them. @param {unknown} av @returns {unknown} */
-const servicesFaced = (av) => (isRec(av)
-  ? Object.fromEntries(Object.entries(av).map(([k, rows]) => [k, Array.isArray(rows) ? rows.filter((r) => !(isRec(r) && r.institution === SERVICE_MARK)) : rows])) : av);
 
 /** The ruler's ties as the face has them. @param {unknown} ties @param {Holder} h @param {Rec|null} ruler @returns {unknown} */
 function tiesFaced(ties, h, ruler) {
@@ -839,20 +811,20 @@ export function faceOf(settlement, held = null) {
   const ruler = rulerOf(s, h);
   const ids = idsFaced(s, h, ruler);
   /** @type {Rec} */
-  const out = { ...s, powerStructure: structureFaced(/** @type {Rec} */ (s.powerStructure), h) };
+  let out = { ...s, powerStructure: structureFaced(/** @type {Rec} */ (s.powerStructure), h) };
   if (Array.isArray(s.npcs)) out.npcs = s.npcs.map((c) => cardFaced(c, h, ruler));
   if (Object.hasOwn(s, 'conflicts')) out.conflicts = conflictsFaced(s.conflicts, h);
   const ps = /** @type {Rec} */ (out.powerStructure);
   if (Object.hasOwn(ps, 'conflicts')) ps.conflicts = conflictsFaced(ps.conflicts, h);
   for (const k of ['stress', 'stressors']) if (Object.hasOwn(s, k)) out[k] = stakesFaced(s[k], h);
-  if (Object.hasOwn(s, 'economicState')) out.economicState = economyFaced(s.economicState, h, tierOf(s));
-  if (h.crime && Object.hasOwn(s, 'availableServices')) out.availableServices = servicesFaced(s.availableServices);
-  if (h.crime && typeof s.arrivalScene === 'string') out.arrivalScene = ARRIVAL_LINES.reduce((t, [was, now]) => t.replace(was, now), s.arrivalScene);
+  if (Object.hasOwn(s, 'economicState')) out.economicState = economyFaced(s.economicState, h);
+  const shown = shownPowers(out, held, h.power);
+  if (h.crime) out = tradeFaced(out, shown, true, isSmall(tierOf(s)));
   if (isRec(s.history)) {
     const history = { ...s.history };
     if (Object.hasOwn(history, 'currentTensions')) history.currentTensions = tensionsFaced(history.currentTensions, h);
-    const shown = shownPowers(out, held, h.power); for (const k of ['historicalEvents', 'currentTensions']) if (Object.hasOwn(history, k)) history[k] = eventsFaced(history[k], h, shown); if (Object.hasOwn(history, 'legacyAnnotations')) history.legacyAnnotations = faithFaced(legacyFaced(history.legacyAnnotations, h, listOf(/** @type {Rec} */ (s.powerStructure).factions)), h, shown);
-    out.history = history;
+    if (Object.hasOwn(history, 'legacyAnnotations')) history.legacyAnnotations = legacyFaced(history.legacyAnnotations, h, listOf(/** @type {Rec} */ (s.powerStructure).factions));
+    out.history = pastFaced(history, h, shown);
   }
   if (Array.isArray(s.relationships)) out.relationships = tiesFaced(s.relationships, h, ruler); if (h.crime && Object.hasOwn(s, 'coherenceNotes')) out.coherenceNotes = tradeNotesBorne(out, held, h.power);
   const told = withoutSelf(/** @type {Rec} */ (faced(titlesFaced(out, h, str(ruler?.name), listOf(s.npcs)[0] === ruler), h, ids, { root: true })));
@@ -885,7 +857,8 @@ function rivalsUnsaid(s, held) {
   const names = new Set([...rows, ...rowsOf(held)].filter((f) => f.hidden === true).map((f) => factionDisplayNameOf(f)));
   if (!names.size) return s;
   const hidden = (/** @type {Rec} */ f) => f.hidden === true || names.has(factionDisplayNameOf(f)); s = movesUnsaid(s, rows.filter(hidden), rows.filter((f) => !hidden(f)), [], false, { rowKinds, baseKind }); // nor by a house's move in a crisis
-  if (Object.hasOwn(s, 'coherenceNotes') && rows.some((f) => hidden(f) && isTrade(f))) s = { ...s, coherenceNotes: tradeNotesBorne(s, held, seatedNameOf(/** @type {Rec} */ (s.powerStructure))) }; const shown = rows.filter((f) => !hidden(f)).map(baseKind); // nor by a note on what the trade holds
+  s = hiddenUnsaid(s, rows.filter(hidden), held, seatedNameOf(/** @type {Rec} */ (s.powerStructure)), isSmall(tierOf(s))); // nor by a note, an old event or a line on the trade
+  const shown = rows.filter((f) => !hidden(f)).map(baseKind);
   const notes = [...new Set(rows.filter(hidden).flatMap((f) => [...rowKinds(f), baseKind(f)]))].filter((k) => k && !shown.includes(k)).flatMap((k) => /** @type {Record<string, ReadonlyArray<string>>} */ (RIVAL_NOTES)[k]);
   if (!notes.length) return s;
   let moved = false;
@@ -991,8 +964,8 @@ export function facedBeside(value, face) {
   return face ? /** @type {T} */ (faced(value, face.holder, face.ids, { anyCase: true })) : value;
 }
 
-/** What a closed card takes from the houses' moves in a crisis (`crisisMovesUnsaid.js :: closedMovesCut`). @template T @param {T} record @param {unknown} was @param {ReadonlyArray<{ address: string, hidden: boolean }>} deltas @returns {T} */
-export const movesCut = (record, was, deltas) => closedMovesCut(record, was, deltas, { rowKinds, baseKind });
+/** What a closed card takes from the houses' moves in a crisis and from the town's notes (`crisisMovesUnsaid.js :: closedMovesCut`, `closedNotesCut`). @template T @param {T} record @param {unknown} was @param {ReadonlyArray<{ address: string, hidden: boolean }>} deltas @returns {T} */
+export const movesCut = (record, was, deltas) => closedNotesCut(closedMovesCut(record, was, deltas, { rowKinds, baseKind }), deltas);
 
 /**
  * WHAT A POWER'S CLOSED CARD TAKES FROM THE GOVERNMENT (254 :: `_reader_seat_cut`): the seat's own card closed, the government
