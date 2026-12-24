@@ -1,0 +1,50 @@
+diff --git a/docs/implementation/PACKET_MANIFEST.json b/docs/implementation/PACKET_MANIFEST.json
+index 4ef5ce3b47..24b40e9184 100644
+--- a/docs/implementation/PACKET_MANIFEST.json
++++ b/docs/implementation/PACKET_MANIFEST.json
+@@ -10465,7 +10465,8 @@
+       "changeManifest": [
+         {
+           "action": "MODIFY",
+-          "path": "src/components/settlement/VersionDiffView.jsx"
++          "path": "src/components/settlement/VersionDiffView.jsx",
++          "retiredBy": "§731, by the order on a settlement's versions of 2026-12-24 (docs/chair/2026-12-24/twenty-sixth/versions/STATE.md): the comparison of two snapshots went; a version is seen whole, by its preview"
+         },
+         {
+           "action": "MODIFY",
+@@ -10475,7 +10476,8 @@
+       "requiredSymbols": [
+         {
+           "path": "src/components/settlement/VersionDiffView.jsx",
+-          "symbol": "return formatTs(ts);"
++          "symbol": "return formatTs(ts);",
++          "retiredBy": "§731, by the order on a settlement's versions of 2026-12-24 (docs/chair/2026-12-24/twenty-sixth/versions/STATE.md): the comparison of two snapshots went; a version is seen whole, by its preview"
+         },
+         {
+           "path": "src/components/settlement/versionsView.js",
+@@ -10483,7 +10485,8 @@
+         },
+         {
+           "path": "src/components/settlement/VersionDiffView.jsx",
+-          "symbol": "function stamp(ts)"
++          "symbol": "function stamp(ts)",
++          "retiredBy": "§731, by the order on a settlement's versions of 2026-12-24 (docs/chair/2026-12-24/twenty-sixth/versions/STATE.md): the comparison of two snapshots went; a version is seen whole, by its preview"
+         },
+         {
+           "path": "src/components/settlement/versionsView.js",
+@@ -34869,11 +34872,13 @@
+         },
+         {
+           "path": "tests/domain/townMapEdits.test.js",
+-          "symbol": "snapshot/revert/undo/persist substrate: cloneJson + snapshotSettlement carry the container"
++          "symbol": "snapshot/revert/undo/persist substrate: cloneJson + snapshotSettlement carry the container",
++          "retiredBy": "§731, by the order on a settlement's versions of 2026-12-24 (docs/chair/2026-12-24/twenty-sixth/versions/STATE.md): the store keeps no snapshots, so there is no such timeline to nest or to write; the case was re-aimed in the same file"
+         },
+         {
+           "path": "tests/store/advertisedUndoArming.walker.test.js",
+-          "symbol": "the versionHistory record kind: both writers really write the timeline"
++          "symbol": "the versionHistory record kind: both writers really write the timeline",
++          "retiredBy": "§731, by the order on a settlement's versions of 2026-12-24 (docs/chair/2026-12-24/twenty-sixth/versions/STATE.md): the store keeps no snapshots, so there is no such timeline to nest or to write; the case was re-aimed in the same file"
+         }
+       ],
+       "_pinNote": "VERSION 2, §13 Q4 (the chair: the no-recursion premise is PINNED, not assumed). The two rows above are the arms that go RED if the premise fails, asserted VERBATIM at every status so neither can be renamed or deleted in silence, and both are run by `checks`. LIMB 1 — no product writer can MAKE the nesting: townMapEdits' arm asserts `expect(snap.versionHistory).toBeUndefined()` over `snapshotSettlement`, the helper both the record path (settlementVersionHistoryActions.js:46) and the live-restore path (:145) call; re-executed at 429141e2d (Q4-BEHAV.out row 4.1: STRIPPED). LIMB 2 — no SECOND promotion path appears beside `revertToSnapshotAction`: the undo-arming walker asserts the versionHistory writers are EXACTLY ['commitPendingEdits','recordSnapshot'] and that `OPERATIONS.revertToSnapshot.undoState` is `external:auto-pre-revert-snapshot`, over the real `src/store/operationRegistry.js`, whose own walker proves registered <-> real mutating actions in both directions. MEASURED LIMIT, stated rather than hidden: neither arm convicts an UNADVERTISED promotion added inside an existing registered action (§13 Q4).",

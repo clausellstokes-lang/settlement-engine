@@ -64,7 +64,7 @@ function VersionsOf({ saveId }) {
   const version = list?.find((v) => v.id === chosen) ?? list?.[0] ?? null;
   const pick = useCallback((/** @type {string} */ id) => { setChosen(id); setRefusal(null); }, []);
 
-  const refused = useCallback((/** @type {string} */ on, /** @type {string} */ words) => { setBusy(null); setRefusal({ on, words }); }, []);
+  const refused = useCallback((/** @type {string} */ on, /** @type {string} */ words) => { setBusy(null); setRefusal({ on, words }); usedTool('versions', 'failed'); }, []);
   const preview = useCallback(async () => {
     if (!version) return;
     setBusy('opening');
@@ -75,7 +75,7 @@ function VersionsOf({ saveId }) {
       const state = copy && row ? layVersion(copy, row) : null;
       if (!state) { refused('preview', VERSION_REFUSALS.not_opened); return; }
       if (!live.current) return; // the page was left meanwhile: no preview comes after its maker
-      usedTool('versions', 'previewed');
+      usedTool('versions', 'preview');
       enterVersion({ saveId, version, copy, state });
       navigate('settlements', { params: { id: saveId, version: true } });
     } catch { refused('preview', VERSION_REFUSALS.not_opened); }
@@ -121,7 +121,7 @@ function VersionsOf({ saveId }) {
         <div className="lk-versions-set" role="group" aria-label={W.title} data-blot-set="">
           {list.map((v) => (
             <div key={v.id} className="lk-versions-one" data-version={v.kind}>
-              <FilterChoice chosen={v.id === version?.id} onPick={() => pick(v.id)}>
+              <FilterChoice chosen={v.id === version?.id} onPick={() => { if (v.id !== version?.id) usedTool('versions', 'chosen'); pick(v.id); }}>
                 <span>{formatTs(v.at)}</span>{nameOf(v) && <span className="lk-versions-name">{nameOf(v)}</span>}
               </FilterChoice>
               {v.kind === 'hand' && !phone && <NameField version={v} onWrite={() => pick(v.id)} onName={named} />}

@@ -11,7 +11,7 @@
  */
 
 import { supabase, isConfigured } from './supabase.js';
-import { ACTIVE_SAVE_STATE, activeSaveCount, isSaveActive } from './saveAccess.js'; import { carryChangeLog } from '../domain/changeLog/carryChangeLog.js';
+import { ACTIVE_SAVE_STATE, activeSaveCount, isSaveActive } from './saveAccess.js';
 import { loadSettlementDoor } from './settlementDoor.js';
 
 const LOCAL_KEY = 'dnd_settlement_saves';
@@ -465,7 +465,7 @@ function migrateSaveToV2(entry) {
       canonizedAt: null,
       lastExportAt: null,
       narrativeDrift: null,
-      exportState: null, ...carryChangeLog(entry.campaignState),
+      exportState: null,
     },
   };
 }

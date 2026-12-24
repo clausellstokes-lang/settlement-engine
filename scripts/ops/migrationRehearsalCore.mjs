@@ -1282,12 +1282,13 @@ export const MIGRATION_WAVES = Object.freeze([
       mode: 'forward-only',
       reason: [
         FORWARD_ONLY_REASON,
-        'The file carries its own @rollback annotation: the job, the functions, the two tables and the settings go, and 263\'s purge is run again; every version kept there goes with them.',
+        'The file carries its own @rollback annotation: the job, the trigger, the functions, the three tables and the settings go, and 263\'s purge is run again; every version kept there goes with them.',
       ].join(' '),
     }),
     expectedObjects: Object.freeze([
       Object.freeze({ kind: 'table', name: 'public.settlement_versions' }),
       Object.freeze({ kind: 'table', name: 'public.settlement_version_marks' }),
+      Object.freeze({ kind: 'table', name: 'public.settlement_hides_kept' }),
       Object.freeze({ kind: 'function', name: 'keep_daily_versions' }),
       Object.freeze({ kind: 'function', name: 'restore_settlement_state' }),
     ]),

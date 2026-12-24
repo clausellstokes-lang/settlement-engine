@@ -40,12 +40,13 @@ export default function VersionPreview({ shown, hookNames, onExit }) {
         usedTool('versions', 'restored');
         return;
       }
-      if (done.told === 'same') { onExit(); return; }
+      if (done.told === 'same') { usedTool('versions', 'preview_end'); onExit(); return; } // nothing was written: the preview is left, and that is all
+      usedTool('versions', 'failed');
       if (!live.current) return;
       setBusy(false);
       setRefusal(done.told === 'waiting' ? VERSION_REFUSALS.waiting : VERSION_REFUSALS.not_restored);
     };
-    const leave = { id: 'version-exit', words: W.exit, onAction: onExit, disabled: busy };
+    const leave = { id: 'version-exit', words: W.exit, onAction: () => { usedTool('versions', 'preview_end'); onExit(); }, disabled: busy };
     return phone ? [leave] : [leave, { id: 'version-restore', words: busy ? W.restoring : W.restore, onAction: restore, disabled: busy, reason: refusal, answersHere: true }];
   }, [phone, busy, refusal, onExit, saveId, copy, version]);
 
