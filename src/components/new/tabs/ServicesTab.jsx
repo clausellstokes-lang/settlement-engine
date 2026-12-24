@@ -19,6 +19,7 @@ import { tierNounFor, weaveBlock } from '../../../domain/display/stateProse/weav
 import { useEntityFocus } from '../../dossier/useEntityFocus.js';
 import { entityAnchor, entityIdFor, serviceEntityOf } from '../../../domain/dossier/entityLinks.js';
 import { servicesOf, billOf, rowOf } from './servicesView.js';
+import { supplyInkOf } from '../../../domain/display/supplyShown.js';
 
 /**
  * ServicesTab.jsx: THE SERVICES TAB, the organic kit's bill (LOOK HOUSES 2, 2026-12-11), SWITCHED IN PLACE on the owner's
@@ -64,18 +65,18 @@ function BillLines({ mount, rungs, settlementName, tier }) {
 
 /**
  * One service as an entry. Handed what the live tab hands its row: the row (its description marked where a
- * crisis stops it or it lacks what it needs), the bill's reads of it, the record (for the provider's link).
+ * crisis stops it or it lacks what it needs), the bill's reads of its price and its pill (`sets`), the record (for the provider's link).
  * `kind` is the result's category word on the search's list (the live tab's span under the row), else none.
  */
-export function Service({ svc, reads, settlement, kind }) {
+export function Service({ svc, sets, settlement, kind }) {
   const entity = serviceEntityOf(svc);
   const { ref: focusRef } = useEntityFocus(entityIdFor('service', entity));
-  const { displayName, desc, provider, isCustom, status, price } = rowOf(svc, reads, settlement);
+  const { displayName, desc, provider, isCustom, status, price } = rowOf(svc, sets, settlement);
   return (
     <div ref={focusRef} className="lk-services-at" data-testid="service-row">
       <Entry id={entityAnchor('service', entity)} className="lk-services-entry"
         name={<>{displayName}{isCustom && <span className="lk-services-mark">✦</span>}</>}
-        word={status} {...(kind !== undefined ? { kind } : {})}>
+        word={status} wordInk={supplyInkOf(status)} {...(kind !== undefined ? { kind } : {})}>
         {desc && <p>{desc}</p>}
         {provider && <div className="lk-services-provider"><InstitutionLink name={provider} settlement={settlement} style={LOOK_LINK_STYLE} /></div>}
         {price && <p className="lk-services-price">{price}</p>}
@@ -85,17 +86,17 @@ export function Service({ svc, reads, settlement, kind }) {
 }
 
 /**
- * WHAT THE PAGE HANDS ITS SERVICES' ENTRIES, for one record and one audience: the rows this audience is handed, the bill's
- * reads. The one function the page and the dossier search's results both call, so that a service found
+ * WHAT THE PAGE HANDS ITS SERVICES' ENTRIES, for one record and one audience: the rows this audience is handed, the bill,
+ * and what each entry reads of it (`sets`). The one function the page and the dossier search's results both call, so that a service found
  * by the search is drawn exactly as this page draws it (the owner's word of about 02:08 UTC on 2026-12-20).
  * @param {any} settlement @param {'owner'|'player'} audience @param {any} [storedServices] the rows as the dossier hands the page
  */
 export function serviceEntriesOf(settlement, audience, storedServices = settlement?.availableServices) {
   const services = servicesOf(settlement, storedServices, audience);
   const hasServices = !!services && Object.values(services).some((v) => v?.length > 0);
-  if (!hasServices) return { services, hasServices, b: null };
+  if (!hasServices) return { services, hasServices, b: null, sets: null };
   const b = billOf(settlement, services);
-  return { services, hasServices, b };
+  return { services, hasServices, b, sets: b };
 }
 
 /**
@@ -160,13 +161,13 @@ export function ServicesTab({ services: storedServices, settlement, narrativeNot
             if (!list?.length) return null;
             const meta = Ts[cat] || { label: cat };
             const cs = b.catStats[cat];
-            const head = <>{tokenCase(meta.label)} ({cs.total}){cs.words && <> <ClerksWord>{cs.words}</ClerksWord></>}</>;
+            const head = <>{tokenCase(meta.label)} ({cs.total}){cs.counts.map(({ words, ink }, n) => <span key={words}> <ClerksWord ink={ink}>{words}{n < cs.counts.length - 1 ? ',' : ''}</ClerksWord></span>)}</>;
             return (
               <div key={cat} data-cat={cat} className="lk-services-cat">
                 <SectionFold head={head} id={`svc-cat-${cat}`}>
                   {[...list].sort(b.cmp).map((svc, i) => (
                     <React.Fragment key={i}>
-                      <Service svc={b.shown(svc, failingAgain)} reads={b} settlement={settlement} />
+                      <Service svc={b.shown(svc, failingAgain)} sets={b} settlement={settlement} />
                       {deskProse.impairedService && b.impairedRow && b.impairedRow.cat === cat && b.impairedRow.svc === svc && (
                         <div data-testid="services-impaired-house-line">
                           <BillLines mount={CATALOG_MOUNT} settlementName={settlement?.name} tier={settlement?.tier} rungs={[deskProse.impairedService]} />

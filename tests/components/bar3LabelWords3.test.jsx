@@ -81,13 +81,16 @@ const NO_SURPLUS = ['r2r-town-29', 'r2r-metropolis-50', 'r2s-occupied-town-1'];
 const SURPLUS_KEEP = ['r2r-village-27', 'r2s-recently_betrayed-town-66'];
 // L3b: [seed, resource] a Full card under a field-stopping siege whose every chain card prints Impaired
 // RE-KEYED 2026-12-23 (RUN 22): was r2s-under_siege-city-3; its herds are not worked to the full now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
-const SIEGE_FULL = [['r2r-hamlet-0', 'grain'], ['r2s-under_siege-city-2', 'livestock'], ['r2s-under_siege-metropolis-0', 'mountain_timber']];
+// RE-AIMED 2026-12-24 (one set of words for what an institution lacks): the card says what its chain cards say, the siege's mark; two grounds of births that moved are re-keyed
+const SIEGE_FULL = [['r2s-under_siege-hamlet-2', 'grain'], ['r2s-under_siege-city-2', 'livestock'], ['r2s-under_siege-metropolis-4', 'grain']];
+const SIEGE_WORD = 'Stopped by the siege';
 // KEEP: fish under an open sea (the sea chain runs), and a fish card with a vulnerable sea chain beside an impaired river one
 // RE-KEYED BY IDENTITY (DEBT-1, 2026-11-17): r2s-under_siege-city-0's fish card now takes "impaired": its every live Via
 // house carries the siege's mark (the Fish market "Stopped by the siege.", the Salt works and the Cooper curtailed), which
 // BAR7-ECON item 3 (C20287) reads as no working card. The page reads so (the Fishing & Seafood card prints Impaired). The same
 // claim in another besieged port whose sea grounds (fishing_grounds) keep a working card: r2s-under_siege-town-9.
-const SIEGE_FULL_KEEP = [['r2s-under_siege-town-9', 'fish'], ['r2s-under_siege-town-0', 'fish']];
+// RE-KEYED 2026-12-24: the first fishes no ground to the full now and the second's sea chain is stopped; two ports whose sea chain runs
+const SIEGE_FULL_KEEP = [['r2s-under_siege-hamlet-0', 'fish'], ['r2s-under_siege-village-7', 'fish']];
 // CL2: [block::pool, vid] the lines that say the hall's people are not for sale, and those that speak of the criminals' pay
 const NOT_FOR_SALE = [['DS-DEF-4::capture equilibrium', 1], ['DS-DEF-4::capture none', 3]];
 const APPROACH_ONLY = [['DS-POW-6::capture pressure RECOVERING (strong security, prosperity)', 2], ['DS-DEF-4::capture none', 2]];
@@ -111,12 +114,12 @@ describe('BAR3-LABELS-3: the surplus words read the food record; a Full card und
     for (const seed of SURPLUS_KEEP) expect(floodplainOutputs(town(seed)), `${seed} keeps "Grain export"`).toContain('Grain export');
   }, 300_000);
 
-  test('L3b NOT: "Fully exploited" on a ground whose every chain card is Impaired under the siege ("Impaired" prints); KEEP: the sea works', () => {
+  test('L3b NOT: "Fully exploited" on a ground whose every chain card is stopped by the siege (the mark prints); KEEP: the sea works', () => {
     const failures = collectSeedFailures(SIEGE_FULL.map((r) => r[0]), (seed) => {
       const [, res] = /** @type {string[]} */ (SIEGE_FULL.find((r) => r[0] === seed));
       const name = plainGoodName(resourceDisplayName(res));
-      expectAbsentWithAnchor(resourcesText(town(seed)), `Fully exploited${name}`, `Impaired${name}`, `${seed}: "Impaired ${name}" prints, not "Fully exploited ${name}"`);
-      expect(fullCardWordUnderSiege(town(seed), fullCard(town(seed), res)), `${seed} ${res}: the chain cards' word`).toBe('impaired');
+      expectAbsentWithAnchor(resourcesText(town(seed)), `Fully exploited${name}`, `${SIEGE_WORD}${name}`, `${seed}: "${SIEGE_WORD} ${name}" prints, not "Fully exploited ${name}"`);
+      expect(fullCardWordUnderSiege(town(seed), fullCard(town(seed), res)), `${seed} ${res}: the chain cards' word`).toBe(SIEGE_WORD);
     });
     expectNoSeedFailures(failures, 'the Full card takes its chain card\'s word');
     for (const [seed, res] of SIEGE_FULL_KEEP) expect(fullCardWordUnderSiege(town(seed), fullCard(town(seed), res)), `${seed} ${res} stays Full`).toBe(null);

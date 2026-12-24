@@ -1227,7 +1227,10 @@ describe('the chair\'s ruling V-4 D-2 (18:16 UTC): the occupier\'s people speak 
   // the reader's seven (its notes at 5fa1fc826 and after): the occupation-held watch x4 (C dp-town-32, dp-metropolis-132, the
   // liar's card at dp-city-23; V dp-town-32, dp-metropolis-132), the waystation keeper's card (C dp-village-86), the occupying
   // governor's own person card x2 (C and V dp-city-23); the local rite (C dp-thorp-1) stays silent
-  const CASES = /** @type {const} */ ([['dp-town-32', 'town', false], ['dp-metropolis-132', 'metropolis', false], ['dp-city-23', 'city', false],
+  const CASES = /** @type {const} */ ([['dp-town-32', 'town', false],
+    // re-keyed 2026-12-24 (one set of words): was dp-metropolis-132, more of whose institutions are short of a good now, so its other cards take
+    // the speakers; dp-metropolis-348, the next occupied one whose occupier's people speak
+    ['dp-metropolis-348', 'metropolis', false], ['dp-city-23', 'city', false],
     // re-keyed 2026-12-23 (d2c40b09df): was dp-village-86, no longer occupied; dp-village-116, the first village that is
     ['dp-village-116', 'village', false], ['dp-thorp-1', 'thorp', false], ['dp-town-32', 'town', true], ['dp-metropolis-132', 'metropolis', true], ['dp-city-23', 'city', true]]);
   for (const [seed, settType, v] of CASES) {

@@ -24,7 +24,8 @@
  *   magic-medical the Magic tab's "Medical role: absent" beside a service row the Services tab prints that heals by magic
  *
  * A row "marked" on the Services tab carries the pill ("Trade dependent") or the leaf's mark; a door on the
- * Institutions tab carries the leaf's door word or its house's one tag (X-41). A custom row is the DM's and is not read.
+ * Institutions tab carries the leaf's door word, or its house's one tag (X-41) where the service lives on what the house lacks: a tag
+ * says nothing of a service that does not. A failed venture's mark stands on its card, over every door. A custom row is the DM's and is not read.
  *
  * THE NAMED EXCLUSIONS (each a state the detector finds and judges TRUE, with its reason; never a narrowing to quiet it):
  *   EX-WITHIN      a travel row whose own words keep it inside the walls ("within the settlement's jurisdiction",
@@ -52,7 +53,7 @@
  */
 import { rowMarkText, rowStoppedBy, rowShortOf, stoppingCrisesOf, serviceRowDependence, houseDependenceOf } from '../../src/domain/display/crisisStoppedRow.js';
 import { incomeDescShown } from '../../src/domain/display/economicsCrisisMarks.js';
-import { supplyOfHouse, supplyOfRow } from '../../src/domain/display/supplyShown.js';
+import { rowVentureMark, rowWordOf, supplyOfHouse, supplyOfRow } from '../../src/domain/display/supplyShown.js';
 import { serviceRowsOf } from '../../src/domain/dossier/entityLinks.js';
 import { liveInstitutions } from '../../src/domain/institutions/institutionRoster.js';
 import { resourceGapLines } from '../../src/domain/display/validationOnPage.js';
@@ -101,7 +102,7 @@ export function markPromiseInstances(s, opts = {}) {
   const rows = serviceRowsOf(s.availableServices).map(({ svc }) => svc).filter((svc) => svc && typeof svc === 'object' && !isCustom(svc));
   const tagOf = (/** @type {string} */ h) => supplyOfHouse(s, h) !== null;
   const onServices = (/** @type {any} */ svc) => !blind.has('Services') && (pill(svc) || rowMarkText(s, 'service', svc, crises) !== null);
-  const onDoor = (/** @type {any} */ svc) => !blind.has('Institutions') && (rowStoppedBy(s, 'service', svc, crises) !== null || rowShortOf(s, 'service', svc) !== null || tagOf(String(svc.institution || '')));
+  const onDoor = (/** @type {any} */ svc) => !blind.has('Institutions') && (rowWordOf(s, 'service', svc, crises) !== null || rowVentureMark(s, 'service', svc) !== null || (tagOf(String(svc.institution || '')) && serviceRowDependence(s, svc).includes(INPUT)));
   const houses = new Set(liveInstitutions(s).map((i) => i?.name).filter(Boolean));
   const text = (/** @type {any} */ svc) => `${svc.name || ''}. ${svc.desc || ''}`;
   const gaps = Array.isArray(s.resourceAnalysis?.gaps) ? s.resourceAnalysis.gaps : [];
@@ -159,7 +160,7 @@ export function markPromiseInstances(s, opts = {}) {
     for (const svc of rows) {
       const id = String(catalogIdForName(String(svc.institution || '')) || '');
       if (!Object.prototype.hasOwnProperty.call(GROUNDS_WORKED_OFF_CHAIN, id) || !serviceRowDependence(s, svc).includes(INPUT)) continue;
-      if (!blind.has('Services') && rowShortOf(s, 'service', svc) !== null) continue;
+      if (!blind.has('Services') && (rowShortOf(s, 'service', svc) !== null || rowMarkText(s, 'service', svc, crises) !== null)) continue; // a crisis's mark stands first and alone
       const house = liveInstitutions(s).find((i) => i?.name === svc.institution);
       // EX-BOUGHT (BIRTH-3; tightened by the chair's AMENDMENT 2 (C)): the owner's first story exactly: a buyer, in a town no
       // siege shuts, whose imports hold the engine's own word for its good (`houseKinds.js :: IMPORT_WORD.fish`, "Salted fish",

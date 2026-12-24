@@ -1,18 +1,94 @@
-# GOODS 3: THE PAGES (part C of SEATS-GOODS-2-TO-4)
+# GOODS 3: THE PAGES (part C of SEATS-GOODS-2-TO-4), THEN PARTS E AND F, THE WORDS
 
 REPORT
-1. Done as ordered: every entry of Services with a price ends with its line, on the page, in search and for readers.
-2. "Market prices" has left Economics with all that served it alone; the Realm's reader of prices stays.
-3. PDF and journal: the word in brackets after the mark, only where it isn't the usual one, and one line under the title of Services.
-4. "What changes": "Costs more" and "Costs less", eight names each at most; a price alone is no changed page.
-5. A reader is served a price only beside a service the record serves. What each door does with the keys is listed below.
-6. A settlement of a law under 3: page, PDF and journal are the same letter for letter, held by a test.
-7. Types ratchet, domain strict and lint green; the dormancy fence green; my new tests green; four old tests re-aimed.
-8. Some 760 test files run by name. Every red left is red at bb8bf78eb too, compared case by case; the registers that move are under FOR THE CHAIR.
-9. No stored recording moves by my part; none was recorded again.
-10. FOR THE CHAIR, before law 3 is minted: the server's copy needs the twin of one cut, in a migration.
-11. FOR STRIKING: the words for the kinds ("healers", "labourers") are mine.
-12. Looked at myself at 1440 and 390 wide; no picture sent.
+1. E done: one set of words for what an institution lacks: "Short of iron.", "Stopped for lack of iron.", "Trade dependent".
+2. A crisis's mark stands first and alone. One file holds the words, `supplyShown.js`, and it decides each word's ink as well.
+3. The ink: "Trade dependent" in the quiet brown everywhere, a head's count too, danger red for what fails; held by a test.
+4. F done: a price that isn't the usual one is followed by its reason, on the page, in search, PDF, journal and shared copies.
+5. "Costs more" and "Costs less" are unmoved, and a reason that changes alone is no changed page.
+6. The joined lane is merged into mine once. Part C stands as reported; its sections are kept below.
+7. Types ratchet and lint green. The wide run over the merged state was compared case by case with the joined lane.
+8. Every red left there is red on the joined lane too, except registers and one recording that are yours: FOR THE CHAIR 9 to 12.
+9. No stored recording recorded again, no register frozen by me, no test skipped or removed for being red.
+10. FOR THE CHAIR first: some arrival scenes and trade lists still ask the older fact of a new settlement (1 and 2).
+11. FOR STRIKING: "Short of magic." in an older settlement, and five more small choices of words.
+12. Looked at myself: Services and Economics, 1440 and 390 wide. It found one red count in a head, cured. PDF and journal by tests alone.
+
+## E: WHAT AN INSTITUTION LACKS
+
+- The words, the pill, the count words and the ink: `src/domain/display/supplyShown.js`. No page has a word of its own.
+- Below it: `supplyLack.js` (what is lacking, before a crisis is asked), `houseLack.js` (an older settlement's gap rows),
+  `chainUnderCrisis.js` (a line of supply in a crisis). A settlement that keeps the account of goods is read from its stored answer; an
+  older one from the facts it was saved with.
+- Resources says it one line a good: "Short of clay: the brickmaker, the potter."
+- A failed venture keeps its own mark and has no pill. In a siege an institution it stops says the siege, and Resources does not say
+  beside it that its ground is worked out.
+- An institution short of something its services do not live on says so on its own card, not on the services.
+- The head sentence reads "A line marked short or stopped for lack of a good says what is done there when it is supplied."
+- Left the page: the line "Needs X" and the sentence of impact under a service. Gone with their subject: `serviceComponents.jsx`,
+  `supplyLineWord.js`, `chainStateOnPage.js` and their tests; `supplyShown.test.js` holds the words now.
+- "Running", "Transit" and "Magically sustained" are quiet ink too.
+
+## F: THE REASON BESIDE A PRICE
+
+- `priceReasons.js` words a reason, `priceShown.js` puts it with its price, every place that prints one asks `pricesSaidOf`.
+- A price that is the usual one says nothing of a reason, though the record holds one that did not move it: "Price: usual".
+- Where the mark and the reason are the same lack, the mark's words stand once, with the price.
+- A service stopped for lack of a good has no price.
+- An entry may say "Short of livestock." beside a price a quarter less for "more of it than needed": the core stores both.
+- "The famine raises demand" stands on burial.
+
+The noun of a crisis in each sentence:
+
+| The crisis | Wanted more | Wanted less | Fewer hands | More hands |
+|---|---|---|---|---|
+| The siege, the outbreak, the famine, the war, the revolt, the occupation, the split between the powers, the succession crisis, the insurgency, the conversion, the betrayal, the infiltration, the debt crisis | raises demand | lowers demand | leaves fewer hands | brings more hands |
+| The raids | raise demand | lower demand | leave fewer hands | bring more hands |
+| The migration | raises demand | lowers demand | leaves fewer hands | Newcomers bring more hands |
+
+## RE-AIMED IN E AND F
+
+- Tests that read the older facts are born under the law before (`tests/helpers/olderSettlement.js`); the stored answer of a new settlement
+  is held by `tests/ui/supplySaidOnce.test.jsx`. The detectors in `markPromise.js`, `houseInputSplit.js` and `scenePresumption.js` read the
+  one line and the one mark.
+- `leftMarks`: four settlements hold an unmet need beside their venture, and one more institution is short on an isolated route.
+- `voicePlan`: one occupied metropolis is another one now. `journalChainNames`: a chain a crisis stops says its mark alone.
+- `sectionListLive`: the head of the supply chains may count what is stopped, short or trade dependent.
+- The budget of raw colours fell from 748 to 731, as its own rule asks. Three citations in two records name a symbol, not a line.
+
+## FOR THE CHAIR, FROM E AND F
+
+1. `facts/tradeAtWork.js` and `facts/needNotBroughtIn.js` ask the older fact of a settlement that stores its answer. An arrival scene can
+   show a trade at work whose every institution is stopped for lack of a good. The cure is at birth and moves stored bytes: not mine.
+2. `tradeListDisplay.js :: everyMakerShortHere` asks the older fact too. A maker short only by a filed need keeps its goods on the lists.
+3. `public_works`, `politics` and `processing` are counted by the core and have no noun of their own: they say "hands".
+4. Confirm that the count behind "few" and "many" in a reason is one a reader may have.
+5. GOODS 2's `SERVICE_CRISIS_NOUN` in `crisisStoppedRow.js` stands beside my `crisisNamedOf`: one of the two can go.
+6. The heads still count "curtailed" and "scarce" beside "stopped" and "short", and "Stopped or short" holds them.
+7. The sentence of the Services desk names an institution only where it is short, or stopped whole by a siege.
+8. The guarded test of the page's search needs `Service` to take its reads as `sets`: kept so.
+9. `presumedThings`: three literals of mine ("The siege has cut off", "assayers and money changers", "smiths and bowyers") and the row of
+   `tabHelpers.js`.
+10. `factLayers.register.json`: the rows of `tabHelpers.js` are stale, one line of `supplyLack.js` and one of `offerStepsServed.js` are new.
+11. `proseNumerics` (one line of `EconomicsTab.jsx` moved), `tuningRegister`, `observedShapeReaders`, `sovereigntyLighting`'s count, and
+    `vendorPdfLazy`, whose list lacks three files of the core.
+12. The recording of the composed prose was red before me and now names an older recorder as well: `scripts/prose-rate-corpus.mjs` asks the
+    pages' own reader.
+
+## FOR STRIKING, FROM E AND F
+
+- "Short of magic." for a need no road brings, in an older settlement (it read "Strained").
+- "Trade dependent" in the PDF's list of institutions, as on the page.
+- "Newcomers bring more hands." for the migration.
+- The reason's nouns for the kinds of work, in `priceReasons.js :: KIND_NOUNS`.
+- "Short of trade." for a market with no road open to it.
+- At most three goods in one mark.
+
+## PART C, AS REPORTED BEFORE
+
+The report of part C, in short: every entry of Services with a price ends with its line; "Market prices" has left Economics; PDF and journal
+print only an unusual price; "What changes" has "Costs more" and "Costs less"; a reader is served a price only beside a service the record
+serves; the server's copy needs the twin of one cut, in a migration.
 
 ## WHERE EACH THING STANDS
 

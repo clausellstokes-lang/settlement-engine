@@ -34,7 +34,9 @@
  * Pure: no randomness, no clock, no write. The guard is tests/generators/bar4ScenePresumption.test.js.
  */
 import { ARRIVAL_SENSES } from '../../src/data/arrivalProse.js';
-import { rowMarkText } from '../../src/domain/display/crisisStoppedRow.js';
+import { rowMarkText, rowStoppedBy, rowVentureMark } from '../../src/domain/display/crisisStoppedRow.js';
+import { housesShortOfInput } from '../../src/domain/display/supplyLack.js';
+import { hasGoodsAccount } from '../../src/domain/fortune/fortuneLaw.js';
 import { isMarketInstitution } from '../../src/domain/facts/market.js';
 import { liveInstitutions } from '../../src/domain/institutions/institutionRoster.js';
 import { nativeSemanticName } from '../../src/domain/content/customContentSemanticAuthority.js';
@@ -66,7 +68,11 @@ const serviceRows = (record) => Object.values(record?.availableServices || {}).f
  */
 const atWork = (record, house) => {
   const mark = rowMarkText(record, 'house', house);
-  return mark == null || /^Curtailed\b[^.]*\.$/.test(mark);
+  if (mark == null || /^Curtailed\b[^.]*\.$/.test(mark)) return true;
+  // In a settlement of the law before, a need filed for the house ("Short of magic.") leaves it at work, below its best: what idles it is a
+  // crisis, a failed venture or an input that does not reach it.
+  return !hasGoodsAccount(record) && rowStoppedBy(record, 'house', house) === null && rowVentureMark(record, 'house', house) === null
+    && !housesShortOfInput(record).has(house.name);
 };
 
 /** A house that gives a stranger a bed for the asking, not a trade (the dwellings' and the housing's hospitality). */
