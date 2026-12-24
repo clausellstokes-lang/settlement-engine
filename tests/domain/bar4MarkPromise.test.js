@@ -28,6 +28,7 @@ import { incomeDescShown } from '../../src/domain/display/economicsCrisisMarks.j
 import { magicRoleBandShown } from '../../src/domain/display/magicProvisionShown.js';
 import { deriveMagicPosture } from '../../src/domain/display/dossierViewModel.js';
 import { serviceRowsOf } from '../../src/domain/dossier/entityLinks.js';
+import { olderSettlement } from '../helpers/olderSettlement.js'; // the promise is read from the facts; a stored answer is held by tests/ui/supplySaidOnce.test.jsx
 import { markPromiseInstances } from '../helpers/markPromise.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 import { RESOURCE_ROW_TRADES } from '../../src/generators/economy/incomeLineSiblings.js';
@@ -48,10 +49,10 @@ const dials = { tradeRouteAccess: 'random_trade', culture: 'random_culture', mon
 /** CENSUS-3 seedcfg.mjs's r2r-/r2s- arms, verbatim in shape. @param {string} seed */
 const born = (seed) => {
   let m = /^r2r-(\w+)-\d+$/.exec(seed);
-  if (m) return generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...dials, settType: m[1] }), null, { seed, customContent: {} });
+  if (m) return generateSettlementPipeline(olderSettlement(birthConfig({ ...DEFAULT_CONFIG, ...dials, settType: m[1] })), null, { seed, customContent: {} });
   m = /^r2s-(\w+)-(thorp|hamlet|village|town|city|metropolis)-\d+$/.exec(seed);
   if (!m) throw new Error(`a guard seed is a census seed: ${seed}`);
-  return generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...dials, selectedStresses: [m[1]], selectedStressesRandom: false, settType: m[2] }), null, { seed, customContent: {} });
+  return generateSettlementPipeline(olderSettlement(birthConfig({ ...DEFAULT_CONFIG, ...dials, selectedStresses: [m[1]], selectedStressesRandom: false, settType: m[2] })), null, { seed, customContent: {} });
 };
 /** @type {Map<string, any>} */
 const towns = new Map();

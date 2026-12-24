@@ -17,6 +17,7 @@ import { describe, expect, test } from 'vitest';
 
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { olderSettlement } from '../helpers/olderSettlement.js'; // what the marks say is read from the facts
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { rowMarkText } from '../../src/domain/display/crisisStoppedRow.js';
 import { serviceRowsOf } from '../../src/domain/dossier/entityLinks.js';
@@ -43,10 +44,10 @@ const dials = { tradeRouteAccess: 'random_trade', culture: 'random_culture', mon
 /** CENSUS-3 seedcfg.mjs's r2r-/r2s- arms, verbatim in shape. @param {string} seed */
 const born = (seed) => {
   let m = /^r2r-(\w+)-\d+$/.exec(seed);
-  if (m) return generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...dials, settType: m[1] }), null, { seed, customContent: {} });
+  if (m) return generateSettlementPipeline(olderSettlement(birthConfig({ ...DEFAULT_CONFIG, ...dials, settType: m[1] })), null, { seed, customContent: {} });
   m = /^r2s-(\w+)-(thorp|hamlet|village|town|city|metropolis)-\d+$/.exec(seed);
   if (!m) throw new Error(`a guard seed is a census seed: ${seed}`);
-  return generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...dials, selectedStresses: [m[1]], selectedStressesRandom: false, settType: m[2] }), null, { seed, customContent: {} });
+  return generateSettlementPipeline(olderSettlement(birthConfig({ ...DEFAULT_CONFIG, ...dials, selectedStresses: [m[1]], selectedStressesRandom: false, settType: m[2] })), null, { seed, customContent: {} });
 };
 /** @type {Map<string, any>} */
 const towns = new Map();
