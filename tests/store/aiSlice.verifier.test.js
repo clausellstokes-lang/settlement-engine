@@ -11,6 +11,9 @@
  *   - The verifier never crashes the slice, even if the verifier
  *     itself were to throw.
  *
+ * The verifier loads with the first narration, not with the first page: the
+ * overlay commits at once and its report follows (`commit` waits for it).
+ *
  * We don't exercise `requestNarrative` here — that requires mocking the
  * generate-narrative edge function. The verifier call is identical in
  * both code paths; setAiSettlement covers the contract.
@@ -21,6 +24,7 @@ import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
 
 import { createAiSlice } from '../../src/store/aiSlice.js';
+import { loadOverlayVerifier } from '../../src/store/aiOverlayLifecycle.js';
 
 // ── Minimal companion slices so aiSlice's reads don't crash ───────────
 //
@@ -67,6 +71,12 @@ function baseFixture() {
 
 function clone(o) { return JSON.parse(JSON.stringify(o)); }
 
+/** Commits an overlay and waits for its report. */
+async function commit(store, overlay) {
+  store.getState().setAiSettlement(overlay);
+  await vi.waitFor(() => expect(store.getState().aiViolations).not.toBeNull());
+}
+
 // ─────────────────────────────────────────────────────────────────────
 // setAiSettlement integration
 // ─────────────────────────────────────────────────────────────────────
@@ -78,9 +88,9 @@ describe('Tier 6.5 — setAiSettlement runs the verifier', () => {
     store.setState(s => { s.settlement = baseFixture(); });
   });
 
-  it('sets aiViolations to the verification report after a commit', () => {
+  it('sets aiViolations to the verification report after a commit', async () => {
     const overlay = clone(baseFixture());
-    store.getState().setAiSettlement(overlay);
+    await commit(store, overlay);
     const v = store.getState().aiViolations;
     expect(v).not.toBeNull();
     expect(v).toHaveProperty('ok');
@@ -88,68 +98,68 @@ describe('Tier 6.5 — setAiSettlement runs the verifier', () => {
     expect(v).toHaveProperty('summary');
   });
 
-  it('reports ok:true for a clean refinement (no violations)', () => {
+  it('reports ok:true for a clean refinement (no violations)', async () => {
     const overlay = clone(baseFixture());
     // Polish prose only — no entity/fact changes.
     overlay.arrivalScene = 'A polished arrival scene.';
-    store.getState().setAiSettlement(overlay);
+    await commit(store, overlay);
     expect(store.getState().aiViolations.ok).toBe(true);
     expect(store.getState().aiViolations.violations).toEqual([]);
   });
 
-  it('reports ok:false when the overlay invents an entity', () => {
+  it('reports ok:false when the overlay invents an entity', async () => {
     const overlay = clone(baseFixture());
     overlay.npcs.push({ id: 'npc.invented', name: 'Phantom', role: 'Stranger' });
-    store.getState().setAiSettlement(overlay);
+    await commit(store, overlay);
     const v = store.getState().aiViolations;
     expect(v.ok).toBe(false);
     expect(v.summary.invented).toBe(1);
   });
 
-  it('reports ok:false when the overlay renames an entity', () => {
+  it('reports ok:false when the overlay renames an entity', async () => {
     const overlay = clone(baseFixture());
     overlay.npcs[0].name = 'Aldis the Elder';
-    store.getState().setAiSettlement(overlay);
+    await commit(store, overlay);
     const v = store.getState().aiViolations;
     expect(v.ok).toBe(false);
     expect(v.summary.renamed).toBe(1);
   });
 
-  it('reports ok:false when the overlay contradicts a root fact', () => {
+  it('reports ok:false when the overlay contradicts a root fact', async () => {
     const overlay = clone(baseFixture());
     overlay.population = 9999;
-    store.getState().setAiSettlement(overlay);
+    await commit(store, overlay);
     const v = store.getState().aiViolations;
     expect(v.ok).toBe(false);
     expect(v.summary.contradicted).toBeGreaterThanOrEqual(1);
   });
 
-  it('reports ok:false when the overlay unlocks a locked entity', () => {
+  it('reports ok:false when the overlay unlocks a locked entity', async () => {
     const overlay = clone(baseFixture());
     overlay.institutions[0].locked = false;
-    store.getState().setAiSettlement(overlay);
+    await commit(store, overlay);
     const v = store.getState().aiViolations;
     expect(v.ok).toBe(false);
     expect(v.summary.canonChanged).toBe(1);
   });
 
-  it('STILL COMMITS the overlay even when violations are found (display-only guard)', () => {
+  it('STILL COMMITS the overlay even when violations are found (display-only guard)', async () => {
     const overlay = clone(baseFixture());
     overlay.npcs.push({ id: 'npc.x', name: 'X', role: 'Y' });
-    store.getState().setAiSettlement(overlay);
+    await commit(store, overlay);
     // aiSettlement is set despite violations.
     expect(store.getState().aiSettlement).toEqual(overlay);
     expect(store.getState().aiViolations.ok).toBe(false);
   });
 
-  it('updates aiDataVersion on every commit', () => {
+  it('updates aiDataVersion on every commit', async () => {
     const before = store.getState().aiDataVersion;
-    store.getState().setAiSettlement(clone(baseFixture()));
+    await commit(store, clone(baseFixture()));
     expect(store.getState().aiDataVersion).not.toBe(before);
   });
 
-  it('detects narrative staleness from settlement content changes', () => {
-    store.getState().setAiSettlement(clone(baseFixture()));
+  it('detects narrative staleness from settlement content changes', async () => {
+    await commit(store, clone(baseFixture()));
     expect(store.getState().isNarrativeStale()).toBe(false);
 
     store.setState(s => {
@@ -159,20 +169,28 @@ describe('Tier 6.5 — setAiSettlement runs the verifier', () => {
     expect(store.getState().isNarrativeStale()).toBe(true);
   });
 
-  it('null aiData clears aiViolations (no verification report retained)', () => {
-    store.getState().setAiSettlement(clone(baseFixture()));
+  it('null aiData clears aiViolations (no verification report retained)', async () => {
+    await commit(store, clone(baseFixture()));
     expect(store.getState().aiViolations).not.toBeNull();
     store.getState().setAiSettlement(null);
     expect(store.getState().aiSettlement).toBeNull();
     expect(store.getState().aiViolations).toBeNull();
   });
 
-  it('logs hard violations to console.warn (DEV visibility / Sentry breadcrumb)', () => {
+  it('a report that comes after its overlay has gone is not written', async () => {
+    store.getState().setAiSettlement(clone(baseFixture()));
+    store.getState().clearAiSettlement();
+    await loadOverlayVerifier();
+    await Promise.resolve();
+    expect(store.getState().aiViolations).toBeNull();
+  });
+
+  it('logs hard violations to console.warn (DEV visibility / Sentry breadcrumb)', async () => {
     const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
     try {
       const overlay = clone(baseFixture());
       overlay.npcs.push({ id: 'npc.x', name: 'X', role: 'Y' });
-      store.getState().setAiSettlement(overlay);
+      await commit(store, overlay);
       expect(warnSpy).toHaveBeenCalled();
       const call = warnSpy.mock.calls[0];
       // Format: "[ai-overlay] setAiSettlement: N hard violation(s) detected"
@@ -183,23 +201,23 @@ describe('Tier 6.5 — setAiSettlement runs the verifier', () => {
     }
   });
 
-  it('does NOT log a console.warn for a clean refinement', () => {
+  it('does NOT log a console.warn for a clean refinement', async () => {
     const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
     try {
-      store.getState().setAiSettlement(clone(baseFixture()));
+      await commit(store, clone(baseFixture()));
       expect(warnSpy).not.toHaveBeenCalled();
     } finally {
       warnSpy.mockRestore();
     }
   });
 
-  it('does NOT log a console.warn for soft-only violations (removed_history_beat alone)', () => {
+  it('does NOT log a console.warn for soft-only violations (removed_history_beat alone)', async () => {
     const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
     try {
       const overlay = clone(baseFixture());
       // Drop history events → triggers removed_history_beat (soft).
       overlay.history.historicalEvents = [];
-      store.getState().setAiSettlement(overlay);
+      await commit(store, overlay);
       // Soft violations don't trip the warn (HARD_VIOLATION_KINDS only).
       expect(warnSpy).not.toHaveBeenCalled();
     } finally {
@@ -213,10 +231,10 @@ describe('Tier 6.5 — setAiSettlement runs the verifier', () => {
 // ─────────────────────────────────────────────────────────────────────
 
 describe('Tier 6.5 — clearAiSettlement clears aiViolations', () => {
-  it('clearAiSettlement nulls out aiViolations alongside aiSettlement', () => {
+  it('clearAiSettlement nulls out aiViolations alongside aiSettlement', async () => {
     const store = makeStore();
     store.setState(s => { s.settlement = baseFixture(); });
-    store.getState().setAiSettlement(clone(baseFixture()));
+    await commit(store, clone(baseFixture()));
     expect(store.getState().aiViolations).not.toBeNull();
 
     store.getState().clearAiSettlement();
@@ -242,11 +260,11 @@ describe('Tier 6.5 — initial state', () => {
 // ─────────────────────────────────────────────────────────────────────
 
 describe('Tier 6.5 — verifier defensive guards', () => {
-  it('overlay still commits even if the settlement is null', () => {
+  it('overlay still commits even if the settlement is null', async () => {
     const store = makeStore();
     // No raw settlement set.
     const overlay = clone(baseFixture());
-    store.getState().setAiSettlement(overlay);
+    await commit(store, overlay);
     // aiSettlement landed; verifier returned a neutral pass-through.
     expect(store.getState().aiSettlement).toEqual(overlay);
     expect(store.getState().aiViolations).not.toBeNull();
@@ -268,10 +286,10 @@ describe('Tier 6.5 — verifier defensive guards', () => {
 // ─────────────────────────────────────────────────────────────────────
 
 describe('Tier 6.5 — aiViolations record schema', () => {
-  it('summary has every documented counter even on the clean path', () => {
+  it('summary has every documented counter even on the clean path', async () => {
     const store = makeStore();
     store.setState(s => { s.settlement = baseFixture(); });
-    store.getState().setAiSettlement(clone(baseFixture()));
+    await commit(store, clone(baseFixture()));
     const s = store.getState().aiViolations.summary;
     for (const key of ['invented', 'removed', 'renamed', 'contradicted', 'canonChanged', 'historyDropped']) {
       expect(s).toHaveProperty(key);
@@ -279,14 +297,14 @@ describe('Tier 6.5 — aiViolations record schema', () => {
     }
   });
 
-  it('every violation record carries kind / field / key / label / detail', () => {
+  it('every violation record carries kind / field / key / label / detail', async () => {
     const store = makeStore();
     store.setState(s => { s.settlement = baseFixture(); });
     const overlay = clone(baseFixture());
     overlay.npcs.push({ id: 'npc.x', name: 'X', role: 'Y' });
     overlay.population = 9999;
     overlay.powerStructure.factions[0].name = 'Renamed';
-    store.getState().setAiSettlement(overlay);
+    await commit(store, overlay);
     for (const v of store.getState().aiViolations.violations) {
       expect(typeof v.kind).toBe('string');
       expect(typeof v.field).toBe('string');

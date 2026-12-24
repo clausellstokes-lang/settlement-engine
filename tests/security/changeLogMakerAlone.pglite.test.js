@@ -1,11 +1,12 @@
 /**
- * changeLogMakerAlone.pglite.test.js: THE MAKER'S CHANGE LOG REACHES NOBODY BUT THE MAKER (CHRONICLE 1, F 5; the owner's words of 2026-12-23, "Chronicles
- * does not show in shared"), on the WHOLE chain as the hosted platform runs it (tests/security/hostedDefaultHarness.js).
+ * changeLogMakerAlone.pglite.test.js: THE CHRONICLE REACHES NOBODY BUT THE MAKER (CHRONICLE 1, F 5, and CHRONICLE 2; the owner's words of 2026-12-23,
+ * "Chronicles does not show in shared"), on the WHOLE chain as the hosted platform runs it (tests/security/hostedDefaultHarness.js).
  *
- * One settlement, listed and with its private link, on a shared map and campaign, its log holding a marked word in every place a log has one. Through every
- * read another person has, signed in or not, the settlement is served (its own name is found) and the marked word is not; nor does it stand in the copy a
- * share is read from, in an import of the Gallery's copy, or in any row of any table another person may select. The maker's own read holds it. And the
- * Gallery's read serves no chronicle at all, whatever the settlement's life.
+ * One settlement, listed and with its private link, on a shared map and campaign, its Chronicle holding a marked word in every place an entry has one,
+ * laid by the table's own function as the site lays it. Through every read another person has, signed in or not, the settlement is served (its own name
+ * is found) and the marked word is not; nor does it stand on the settlement's row, in the copy a share is read from, in an import of the Gallery's copy,
+ * or in any row of any table another person may select. The maker's own read holds it. And the Gallery's read serves no chronicle at all, whatever the
+ * settlement's life.
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { bootHostedChain } from './hostedDefaultHarness.js';
@@ -16,11 +17,12 @@ const OTHER = 'c4a00000-0000-4000-8000-000000000002';
 const [LISTED, LINKED, REALM, REALM_LINKED] = ['a1', 'a2', 'b1', 'b2'].map((n) => `c4a00000-0000-4000-8000-0000000000${n}`);
 const WORD = 'Quernmarrow';
 const NAME = 'Ashford Weir';
-/** The word in every place a log has. */
-const CHANGE_LOG = [{ id: WORD, at: '2026-12-23T10:00:00.000Z', kinds: ['people'], acts: [{ act: 'remove', of: 'person', id: `npc.${WORD}`, name: WORD, was: WORD, other: WORD }],
-  along: { added: [WORD], ruler: { was: WORD, now: WORD } }, cards: [{ of: 'person', name: WORD, lines: [{ label: WORD, words: WORD }] }] }];
+/** The word in every place an entry has one. */
+const ACTS = [{ act: 'remove', of: 'person', id: `npc.${WORD}`, name: WORD, was: WORD, other: WORD }];
+const ENTRY = { id: WORD, at: new Date().toISOString(), kinds: ['people', WORD], head: { acts: ACTS, own: [{ name: WORD, label: WORD, was: WORD, now: WORD }], more: { added: [WORD], removed: [WORD] } },
+  things: [{ op: 'remove', page: 'npcs', head: WORD, name: WORD, id: WORD, lines: [{ label: WORD, was: WORD, now: WORD }] }] };
 const EVENTS = [{ id: 'e1', timestamp: '2026-01-02T00:00:00.000Z', event: { type: 'ADD_INSTITUTION', targetId: 'Granary' }, narrativeSummary: 'A granary is raised.' }];
-const STATE = { phase: 'canon', eventLog: EVENTS, changeLog: CHANGE_LOG };
+const STATE = { phase: 'canon', eventLog: EVENTS };
 
 /** @type {any} */ let db;
 let link = ''; let mapLink = '';
@@ -39,6 +41,7 @@ beforeAll(async () => {
     await q("insert into public.settlements (id, user_id, name, tier, data, gallery_importable, campaign_state) values ($1, $2, $3, 'village', $4::jsonb, true, $5::jsonb)",
       [id, MAKER, NAME, JSON.stringify({ name: NAME, tier: 'village', population: 90 }), JSON.stringify(STATE)]);
   }
+  for (const id of [LISTED, LINKED]) await as('authenticated', MAKER, 'select public.add_settlement_change($1, $2::jsonb)', [id, JSON.stringify(ENTRY)]);
   await as('authenticated', MAKER, 'select public.publish_settlement($1)', [LISTED]);
   link = (await as('authenticated', MAKER, 'select public.share_settlement_unlisted($1) as s', [LINKED]))[0].s;
   for (const id of [LISTED, LINKED]) await as('authenticated', MAKER, 'select public.update_shared_page($1)', [id]);
@@ -60,10 +63,11 @@ const ROADS = {
   'the map\'s private link': ['select public.get_unlisted_map($1)::text as t', async () => [mapLink]],
 };
 
-describe('the maker\'s change log reaches nobody else', () => {
-  it('the maker\'s own row holds it, so the word can be found', async () => {
-    const [row] = await as('authenticated', MAKER, 'select to_jsonb(s)::text as t from public.settlements s where id = $1', [LISTED]);
-    expect(row.t).toContain(WORD);
+describe('the Chronicle reaches nobody else', () => {
+  it('the maker\'s own read holds it, so the word can be found', async () => {
+    const rows = await as('authenticated', MAKER, 'select settlement_id, head::text as head, things::text as things from public.settlement_changes order by settlement_id', []);
+    expect(rows.map((r) => r.settlement_id)).toEqual([LISTED, LINKED]);
+    for (const row of rows) { expect(row.head).toContain(WORD); expect(row.things).toContain(WORD); }
   });
   for (const [what, [sql, ask]] of Object.entries(ROADS)) {
     for (const [who, role, uid] of READERS) {
@@ -71,7 +75,7 @@ describe('the maker\'s change log reaches nobody else', () => {
         const served = (await as(role, uid, sql, await ask())).map((r) => r.t).join('\n');
         expect(served, 'the settlement is served').toContain(NAME);
         expect(served).not.toContain(WORD); // anchored: the settlement's own name is found in the same answer
-        expect(served).not.toMatch(/changeLog/i); // anchored: as above
+        expect(served).not.toMatch(/changeLog|settlement_changes/i); // anchored: as above
       });
     }
   }
@@ -80,8 +84,8 @@ describe('the maker\'s change log reaches nobody else', () => {
     expect(got).toContain(NAME);
     expect(got).not.toContain(WORD); // anchored: the settlement's own name is found in the same answer
   });
-  it('the copy a share is read from does not hold it', async () => {
-    for (const row of await q('select name, to_jsonb(s) - \'campaign_state\' as rest from public.settlements s where user_id = $1', [MAKER])) {
+  it('neither the settlement\'s row nor the copy a share is read from holds it', async () => {
+    for (const row of await q('select name, to_jsonb(s) as rest from public.settlements s where user_id = $1', [MAKER])) {
       expect(row.rest.shared_copy, 'a copy was made').toBeTruthy();
       expect(JSON.stringify(row.rest)).not.toContain(WORD); // anchored: the copy itself is found on the line above
     }

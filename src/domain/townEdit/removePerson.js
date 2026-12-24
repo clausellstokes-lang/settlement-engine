@@ -7,8 +7,8 @@
  * THE RULE: NO NAME IS LEFT HANGING, AND NOTHING IS REFUSED. Whatever named the removed person is made again by the
  * function of the simulator that made it, on the town as it now stands, on a stream keyed by the removal; everything
  * else is held. What cannot be made again is emptied and listed in `left`. In order:
- *   R-6 each power the person stood in closes up its ranks, with no draw (ranked by old rank, then the unranked in cast
- *       order; the first three ranked), as the simulator re-deals ranks without a draw.
+ *   R-6 everybody's place in the powers is worked out again by the one sum, with no draw
+ *       (generators/people/settleStanding.js).
  *   R-4 a person whose handler was the removed person is given another by the allegiance's own rule
  *       (domain/people/allegiance.js :: assignHandlers); no other person's allegiance moves; none found: `handler_none`.
  *   R-2 the ties from and to the person go; a person whose own tie pointed at them draws a new one (people/ties.js ::
@@ -51,7 +51,8 @@ import { drawTies } from '../../generators/people/ties.js';
 import { layCrisisWants } from '../../generators/people/crisisWants.js';
 import { goalsAnew, secretsAnew } from './wordsAnew.js';
 import { wholeNameTest } from './wholeName.js';
-import { rulerLeavesOtherFirsts } from '../seat/rulerOfOnePower.js';
+import { settleStanding } from '../../generators/people/settleStanding.js';
+import { forgetGoneTies } from '../../generators/people/tiesFollow.js';
 import { crownPasses, governmentOfNewRuler } from './crownHeir.js';
 import { generatePressureSentence } from '../../generators/narrativeGenerator.js';
 import { genRelNarrative } from '../../generators/powerGenerator.js';
@@ -152,28 +153,12 @@ function apply(settlement, change) {
   let people = before.filter((p) => p !== gone).map((p) => structuredClone(p));
   settlement.npcs = people;
 
-  // R-6: the ranks close up, with no draw
-  for (const m of list(gone.memberships)) {
-    if (typeof m.rank !== 'number') continue;
-    const power = String(m.power);
-    const members = people.filter((p) => list(p.memberships).some((x) => String(x.power) === power));
-    const ranked = members.filter((p) => typeof rec(list(p.memberships).find((x) => String(x.power) === power)).rank === 'number')
-      .sort((a, b) => Number(rec(list(a.memberships).find((x) => String(x.power) === power)).rank) - Number(rec(list(b.memberships).find((x) => String(x.power) === power)).rank));
-    const order = [...ranked, ...members.filter((p) => !ranked.includes(p))];
-    order.forEach((p, i) => {
-      const rank = i < 3 ? i + 1 : null;
-      const memberships = list(p.memberships);
-      const at = memberships.findIndex((x) => String(x.power) === power);
-      if (memberships[at].rank === rank) return;
-      memberships[at] = { ...memberships[at], rank };
-      p.memberships = memberships;
-      touch(String(p.id), 'memberships', 'rank_closed');
-    });
-  }
   // THE CROWN (REMOVING 1, (d)): under a crown the seat goes to the ruler's nearest kin, before the power's next first
   if (seatBefore.id === id) for (const [who, cause] of crownPasses(settlement, id)) touch(who, 'memberships', cause);
-  // whoever holds the seat now heads no other power: every one for the next in line, else those the removal closed up
-  for (const who of rulerLeavesOtherFirsts(settlement, people, seatBefore.id === id ? null : list(gone.memberships).map((m) => String(m.power)))) touch(who, 'memberships', 'rank_closed');
+  // R-6: everybody's place by the one sum (generators/people/settleStanding.js), with no draw; the ties are asked at the step's end (placesAnew.js)
+  for (const who of settleStanding(settlement, people, list(settlement.relationships), { follow: false, speakers: false }).places) {
+    for (const field of ['memberships', 'importance', 'structuralRank']) touch(who, field, 'rank_closed');
+  }
   // R-8: a house with no one to speak for it; a power with no member
   const house = rec(gone.institution);
   if (house.kind === 'house' && text(house.key) && !people.some((p) => rec(p.institution).key === house.key)) {
@@ -217,6 +202,7 @@ function apply(settlement, change) {
   });
   for (const d of drawn) if (!relationships.includes(d)) relationships.push(d);
   settlement.relationships = relationships;
+  forgetGoneTies(settlement, relationships);
 
   // R-1: the goals that name the person, dealt again with every other card kept
   const goalNames = (/** @type {Rec} */ p) => {

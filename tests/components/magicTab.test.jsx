@@ -4,6 +4,7 @@ import { cleanup, render } from '@testing-library/react';
 
 import MagicTab from '../../src/components/new/tabs/MagicTab.jsx';
 import { deriveMagicPosture } from '../../src/domain/display/dossierViewModel.js';
+import { FORTUNE_LAW_CONFIG_KEY, GOODS_ACCOUNT_LAW_VERSION } from '../../src/domain/fortune/fortuneLaw.js';
 
 afterEach(cleanup);
 
@@ -47,6 +48,18 @@ describe('MagicTab — the 10-facet magic profile', () => {
     // The display string matches the read-model verbatim.
     const posture = deriveMagicPosture(liveMagicTown);
     expect(container.textContent).toContain(posture.display);
+  });
+
+  test('the row "Price" stands only in a settlement that states no price on Services', () => {
+    const rowsOf = (config) => {
+      const { container, unmount } = render(<MagicTab settlement={{ ...liveMagicTown, config: { ...liveMagicTown.config, ...config } }} />);
+      const labels = [...container.querySelectorAll('[data-facet] .lk-fields__label')].map((el) => el.textContent.replace(/:$/, ''));
+      unmount();
+      return labels;
+    };
+    const older = rowsOf({});
+    expect(older).toContain('Price');
+    expect(rowsOf({ [FORTUNE_LAW_CONFIG_KEY]: GOODS_ACCOUNT_LAW_VERSION })).toEqual(older.filter((label) => label !== 'Price'));
   });
 
   test('UX consolidation (T2-26): the headline is the posture word and does not restate the envelope', () => {

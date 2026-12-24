@@ -5,7 +5,7 @@
  * larger groups them by need, A to Z by the word printed, the chains A to Z in each.
  *
  * Behind the pdfVisualChains flag. Pure presentational: every reading is the page's own card's (the state and the
- * outputs a crisis leaves, `crisisMarksOnPage.js :: chainCardOnPage`; the houses, `chainHouses.js :: chainHousesOf`).
+ * outputs a crisis leaves, `supplyShown.js :: chainLineShown`; the houses, `chainHouses.js :: chainHousesOf`).
  */
 import { printedName } from '../../domain/display/printedNames.js';
 import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
@@ -13,14 +13,14 @@ import { type, palette, pt, space } from '../theme.js';
 import { Heading } from '../primitives/Heading.jsx';
 import { StateProse, statePositions } from '../primitives/StateProse.jsx';
 import { safe } from '../lib/format.js';
-import { statusCase, tokenCase } from '../../domain/display/labelCase.js';
+import { tokenCase } from '../../domain/display/labelCase.js';
 import { institutionDisplayName, nameMarkPrinted } from '../../domain/display/institutionDisplayName.js';
 import { chainHousesOf, chainSourceOf } from '../../domain/display/chainHouses.js';
 import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js'; // SPELLING 5 (E): a good's printed name, at the print site
 import { NORMALLY_YIELDS, chainYieldRefused } from '../../domain/chainYield.js';
 import { chainPrintName } from '../../domain/display/chainPrintName.js';
 import { chainOutputsOnCard } from '../../domain/display/economicsCrisisMarks.js'; // LEFT-PDF L2: the tab card's outputs
-import { markOnPage, chainCardOnPage } from '../lib/crisisMarksOnPage.js';
+import { chainLineShown } from '../../domain/display/supplyShown.js';
 import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 31: the print in the order of its page
 import { printedGroupingOf } from '../../data/categoryVocabulary.js'; // LISTS W2: a chain's need as printed
 
@@ -64,17 +64,16 @@ export function EntryBlock({ name, facts = [], children }) {
   );
 }
 
-/** @param {{ chain: any, word: string, instNames: string[], town: any }} props the chain as the page's card renders it, and its state's word */
-function ChainRow({ chain, word, instNames, town }) {
+/** @param {{ chain: any, word: string, mark: string | null, instNames: string[], town: any }} props the chain as the page's card renders it, and its state's word, or the crisis's mark in its place */
+function ChainRow({ chain, word, mark, instNames, town }) {
   const shown = chainPrintName(chain, town); // COHERENCE-AGREE-6 (F1): the name and the source print under the town's access
   const source = chainSourceOf(chain, shown); // R2-CODE-B round 3, ruling (d) (#804): no ground the record says is absent
   // The houses by the seam's house label, each once, handed the card and its town as the page's card is (PDF-2 item 1).
   const houses = chainHousesOf(chain.processingInstitutions, instNames, town ? { chain, town } : null)
     .map((inst) => `${nameMarkPrinted(institutionDisplayName(inst.name))}${inst.present ? '' : ' (missing)'}`);
   const outputs = (town ? chainOutputsOnCard(chain, town) : (chain.outputs || [])).slice(0, 3).map((o) => printedName(goodNamePrinted(o))); // no town, no page: the bare chain's own
-  const mark = town ? markOnPage(town, 'chain', chain) : null; // the tabs' one leaf (crisisStoppedRow.js), its words
   return (
-    <EntryBlock name={tokenCase(printedName(goodNamePrinted(String(shown.label || chain.chainId || ''))))} facts={[statusCase(word)]}>
+    <EntryBlock name={tokenCase(printedName(goodNamePrinted(String(shown.label || chain.chainId || ''))))} facts={[word]}>
       {mark ? <Text style={{ ...type.body, fontSize: pt['9'], fontStyle: 'italic' }}>{safe(mark)}</Text> : null}
       <FactLine label="From" value={source ? `${printedName(goodNamePrinted(printedName(source)))}${chain.resourceDepleted ? ' (depleted)' : ''}` : ''} />
       <FactLine label="Via" value={houses.join(', ')} />
@@ -91,7 +90,7 @@ function CategoryGroup({ needLabel, needKey, chains, instNames, town }) {
         {tokenCase(printedName(printedGroupingOf(safe(needLabel || needKey))))} ({chains.length})
       </Text>
       {chains.map((c, i) => (
-        <ChainRow key={c.chain.chainId || i} chain={c.chain} word={c.word} instNames={instNames} town={town} />
+        <ChainRow key={c.chain.chainId || i} chain={c.chain} word={c.word} mark={c.mark} instNames={instNames} town={town} />
       ))}
     </>
   );
@@ -99,7 +98,7 @@ function CategoryGroup({ needLabel, needKey, chains, instNames, town }) {
 
 export function SupplyChainFlow({ chains, instNames = [], tier = 'village', town = null }) {
   // The chain the page's card renders and its state's word (SURFACES-1 item 1, PDF-2 items 5 and 6), A to Z by the name printed.
-  const list = orderByName((chains || []).filter((c) => c && c.status !== 'unexploited').map((c) => chainCardOnPage(c, town)), (c) => String(chainPrintName(c.chain, town).label || ''));
+  const list = orderByName((chains || []).filter((c) => c && c.status !== 'unexploited').map((c) => chainLineShown(town, c)), (c) => String(chainPrintName(c.chain, town).label || ''));
   if (!list.length) return null;
 
   if (tier === 'town' || tier === 'city' || tier === 'metropolis') {
@@ -121,7 +120,7 @@ export function SupplyChainFlow({ chains, instNames = [], tier = 'village', town
   return (
     <>
       {list.map((c, i) => (
-        <ChainRow key={c.chain.chainId || i} chain={c.chain} word={c.word} instNames={instNames} town={town} />
+        <ChainRow key={c.chain.chainId || i} chain={c.chain} word={c.word} mark={c.mark} instNames={instNames} town={town} />
       ))}
     </>
   );

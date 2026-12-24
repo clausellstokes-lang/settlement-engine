@@ -207,12 +207,13 @@ describe('the queue door — rename-faction is committable with typed refusals',
     expect(store.getState().pendingEditsQueue).toEqual([]);
   });
 
-  test('the commit leaves an applied receipt carrying a snapshot undo token', async () => {
+  // RE-AIMED (VERSIONS, 2026-12-24): no commit takes a snapshot of its own
+  test('the commit leaves an applied receipt that claims no way back of its own', async () => {
     await store.getState().queueEdit('rename-faction', { factionIndex: 0, newName: NEW });
     await store.getState().commitPendingEdits();
     const receipt = (store.getState().pendingEditReceipts || []).at(-1);
     expect(receipt.status).toBe('applied');
-    expect(receipt.undoToken?.kind).toBe('snapshot');
+    expect(receipt.undoToken ?? null).toBeNull();
   });
 
   test('refusals are typed, not silent', async () => {

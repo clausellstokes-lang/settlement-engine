@@ -1,7 +1,7 @@
 /**
  * data/supplyLineTables.js: THREE TABLES OF THE SUPPLY LINES, MOVED FROM `generators/computeActiveChains.js` (LOOK LEDGER
  * 6, unit W1; the chair's ruling E-87 point 3, as amended on the stop at W1a; output-neutral, word for word). The generator
- * imports them back; the word a surface prints for a line's state (`domain/display/supplyLineWord.js`) reads the same
+ * imports them back; the word a surface prints for a line's state (`domain/display/supplyShown.js`) reads the same
  * tables, so no copy of them stands anywhere. Imports nothing.
  *
  *   CHAIN_DEPS               the code's own table of feeders: a line that runs, below an impaired feeder or one whose

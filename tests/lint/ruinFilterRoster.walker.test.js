@@ -100,6 +100,7 @@ const RUIN_AGNOSTIC_EXEMPT = Object.freeze({
   'src/domain/seat/readerFace.js': 'withholding lookup: every house of the record whose name must be kept back on the reader\'s face, ruined or standing; filtering here would keep back less',
   'src/domain/editKit/namesPrinted.js': 'name-lookup: the printed names of the dossier index\'s houses, for finding a name in a text; a ruined house keeps its name in the words too; nothing is counted',
   'src/domain/townEdit/goneWords.js': 'mutation: gives each house\'s description its line without the crisis taken off and writes the whole roster back; counts nothing',
+  'src/domain/townEdit/placesAnew.js': 'explains what the record already holds: compares each institution\'s name and standing before and after a step to say whether the places are worked out again; counts nothing',
   'src/domain/townEdit/namesStanding.js': 'name-lookup: the longer names on the record, as shields, so that "Mill" removed is not found in "Water mill"; a ruined house keeps its name in the words too',
   // PLACE (the owner's orders 98 and 99 of 2026-12-24): the rows themselves stand through a change of place, ruined ones too
   'src/domain/townEdit/placeChange.js': 'mutation: keeps the record\'s own rows, ruined ones too, and lays on each the description a birth in the new place gives it; the working itself is workTown\'s; counts nothing',
@@ -747,7 +748,8 @@ describe('ruin-filter roster ratchet (structural-prevention Pattern 2)', () => {
     // PLACE (2026-12-24): 150 -> 152, townEdit/placeChange.js and townEdit/placeWords.js (EXEMPT above, mutations).
     // THE ACCOUNT OF GOODS (2026-12-24): 152 -> 153, seat/pricedHousesHere.js (EXEMPT above). supply/goodsTownInputs.js, supply/settlePrices.js and
     // supply/supplyMarks.js read no raw roster: each asks liveInstitutions. Read from this arm's own failure.
-    expect(readers.length).toBe(153);
+    // RANKS (2026-12-24): 153 -> 154, townEdit/placesAnew.js (EXEMPT above).
+    expect(readers.length).toBe(154);
   });
 
   test('exempt honesty: every exempt entry still reads .institutions and is not already compliant', () => {

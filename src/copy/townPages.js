@@ -8,6 +8,7 @@
  */
 
 import { SHARING } from './sharing.js';
+import { formatCount } from '../domain/formatNumber.js';
 
 /** THE GOVERNMENT A MAKER CHOOSES (R82), under a crisis's own. @param {string} crisis the crisis government's name */
 export const comesBackLine = (crisis) => `The ${crisis} rules for now. What you choose here is the government that comes back after it.`;
@@ -40,8 +41,12 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   tradeGoods: 'Trade goods',
   keepResources: 'Keep the resources',
   landResources: 'Take those of the new land',
+  keepResourcesTells: 'Everything on Resources stays.',
+  landResourcesTells: 'What the new land gives takes the place of the resources it had.',
   abundant: 'Abundant',
   depleted: 'Depleted',
+  abundantTells: 'It gives half again as much.',
+  depletedTells: 'It gives little, and nothing to sell.',
   exports: 'Exports',
   imports: 'Imports',
   atTable: 'At the table:',
@@ -69,14 +74,15 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   yes: 'Yes',
   no: 'No',
   // THE NAMES IN RED, said once at the head of a page's names (LISTS 1); only the middle words are in red
-  redKeyBefore: 'An ink blot marks what {town} has. Names ',
+  inkKey: 'A black ink blot marks what {town} has, a grey one what it had.', // the owner's words of about 05:05 UTC on 2026-12-24
+  redKeyBefore: ' Names ',
   redKeyRed: 'in red',
   redKeyAfter: ' would not normally be here.',
   // A TIE'S PAGE (R115; the owner's words of about 16:01 UTC on 2026-12-22: "which NPCs have what kind of relationship with who"): its second
   // part and the one line at the head of the kinds, only its middle words in red; the spoken names of the two lines under "NPCs"
   tieKind: 'Kind of tie',
   kindKeyBefore: 'Kinds ',
-  kindKeyAfter: ' are not normally forged between these two.',
+  kindKeyAfter: ' would not normally fit these two.',
   tieFirst: 'First NPC',
   tieSecond: 'Second NPC',
   // A CONFLICT'S PAGE, LIKE THE TIE'S (R121; the owner's words of about 18:10 UTC): the spoken names of the two lines under "Powers", and its second part
@@ -87,6 +93,8 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   nothingChosen: 'Nothing changes yet.',
   nothingElse: 'Nothing else changes.',
   alsoAdded: 'Also added',
+  costsMore: 'Costs more', // over the names a change makes dearer, and those it makes cheaper (WhatChanges.jsx)
+  costsLess: 'Costs less',
   size: 'Size',
   coreTitle: 'Stands in almost every settlement of its size.',
   sizes: 'Sizes',
@@ -159,6 +167,7 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   affiliation: 'Affiliation',
   unaffiliated: 'Unaffiliated',
   regenerateName: 'Regenerate name',
+  regeneratePopulation: 'Regenerate population',
   // "What changes" on a person's page (TOWN PAGES 4, the twenty-third chair's (4) of 12:11 UTC): the person and the part, never its words
   wantsNow: 'Wants now',
   wantsInLife: 'Wants in life',
@@ -201,10 +210,6 @@ export function partPage(part) {
 const WORDS_PAGE = Object.freeze({ npcs: 'NPCs', relationships: 'Relationships', arrivalScene: 'Overview', culturalIdentity: 'Overview', culturalNotes: 'Overview', rumours: 'Rumours', rumors: 'Rumours' });
 /** @param {string} part @returns {string | null} the page whose words these are */
 export const namedPage = (part) => WORDS_PAGE[/** @type {keyof typeof WORDS_PAGE} */ (part)] || partPage(part);
-/** What a change makes dearer and what cheaper, one line each under "What changes". @param {string[]} names */
-export const costsMoreLine = (names) => `Costs more: ${names.join(', ')}.`;
-/** @param {string[]} names */
-export const costsLessLine = (names) => `Costs less: ${names.join(', ')}.`;
 /** A run of names as a reader says it. @param {string[]} names */
 const runOf = (names) => (names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`);
 /** A removed name that words still say (REMOVING 1). @param {string} name @param {string[]} pages */
@@ -226,8 +231,25 @@ export const deletedOnSaveLine = (kind, name) => {
 export const goneAlready = (town) => `This is no longer in ${town}.`;
 /** The people still listed in a power that is gone, one line a power (row 374). @param {string} power @param {number} n */
 export const powerGoneLine = (power, n) => `Still listed in ${power}, a power that is gone: ${n} ${n === 1 ? 'NPC' : 'NPCs'}.`;
-/** A power added or removed (row 395). @param {string} name */
-export const powerLine = (name) => `Power: ${name}`;
+/**
+ * WHAT COMES AND WHAT GOES, EACH KIND SAID ONCE (row 395; the chair, 07:20 UTC on 2026-12-24): institutions, people and crises by their names alone, then
+ * the powers, the exports and the imports, the kind before its first name: "Exports: Cargo barges, Fish oil".
+ */
+const KINDS_SAID = Object.freeze({ power: ['Power', 'Powers'], export: ['Export', 'Exports'], import: ['Import', 'Imports'] });
+/** The names of one kind in their order, the kind said before the first. @param {keyof typeof KINDS_SAID} kind @param {string[]} names @returns {string[]} */
+export const kindSaid = (kind, names) => names.map((name, i) => (i ? name : `${KINDS_SAID[kind][names.length === 1 ? 0 : 1]}: ${name}`));
+/** Where the names that say no kind end. @param {string[]} words @returns {number} */
+export const namesEnd = (words) => { const at = words.findIndex(opensKind); return at < 0 ? words.length : at; };
+const opensKind = (/** @type {string} */ words) => /^(?:Powers?|Exports?|Imports?): /.test(words);
+/** The same words as lines, one a kind; where a name holds a comma of its own, a semicolon parts the names of its line. @param {string[]} words @returns {string[]} */
+export function kindLines(words) {
+  /** @type {string[][]} */
+  const lines = [];
+  for (const word of words) {
+    if (lines.length && !opensKind(word)) lines[lines.length - 1].push(word); else lines.push([word]);
+  }
+  return lines.map((names) => names.join(names.some((name) => name.includes(',')) ? '; ' : ', '));
+}
 /** A person's step in "What changes": the person's name and the part's heading. @param {string} name @param {string} part */
 export const personPartLine = (name, part) => `${name}: ${part}`;
 /** A new person in "What changes": the name and the role. @param {string} name @param {string} role */
@@ -262,16 +284,24 @@ export const legitimacyLine = (rises, word) => `${rises ? PROJECTION_WORDS.legit
 const ON_LAND = Object.freeze({ coastal: 'on the coast', desert: 'in a desert', forest: 'in a forest', hills: 'in the hills', mountain: 'in the mountains', plains: 'on farmland', riverside: 'in a river valley' });
 const ON_ROUTE = Object.freeze({ crossroads: 'at a crossroads', isolated: 'in an isolated settlement', mountain_pass: 'at a mountain pass', port: 'at a port', river: 'on a river route', road: 'on a road' });
 /** @param {string} terrain */
-export const notInLandLine = (terrain) => `Not normally forged ${ON_LAND[/** @type {keyof typeof ON_LAND} */ (terrain)] || 'here'}.`;
+export const notInLandLine = (terrain) => `Not normally found ${ON_LAND[/** @type {keyof typeof ON_LAND} */ (terrain)] || 'here'}.`;
 /** @param {string} route */
-export const notOnRouteLine = (route) => `Not normally forged ${ON_ROUTE[/** @type {keyof typeof ON_ROUTE} */ (route)] || 'here'}.`;
+export const notOnRouteLine = (route) => `Not normally found ${ON_ROUTE[/** @type {keyof typeof ON_ROUTE} */ (route)] || 'here'}.`;
 
+/** THE BOUNDS OF A SIZE (the owner's order 126 of 2026-12-24), read from the forge's own table. @param {string} size the size's name as printed @param {{ min: number, max: number }} bounds */
+export const peopleOfSizeLine = (size, { min, max }) => `A ${size.toLowerCase()} has ${formatCount(min)} to ${formatCount(max)} people.`;
+
+/** WHAT A TRADE GOOD'S NAME TELLS on "Change trade goods": of one the settlement has, and of one it has not and could. @param {string} town @param {'export' | 'import' | undefined} side @param {boolean} held */
+export const goodTells = (town, side, held) => (side === 'import' ? (held ? `${town} imports it.` : `${town} has a use for it.`) : held ? `${town} exports it.` : `${town} could export it.`);
+
+/** A NAME BEHIND THE GREY AS SPOKEN: what the settlement had and will not have. @param {string} name */
+export const hadSpoken = (name) => `${name}, what it had`;
 /** A NAME IN RED AS SPOKEN: the colour's meaning in words (LISTS 1). @param {string} name */
 export const notForgedSpoken = (name) => `${name}, not normally here`;
 /** Under "What changes", only while a name in red is chosen (LISTS 1). @param {string} town */
 export const mayStopLine = (town) => `Parts of ${town} may stop adding up.`;
 
-// A good inside a run of names, as a reader would say it (LISTS 1)
+// A good in a sentence of its own under "Left as it was", as a reader would say it (LISTS 1)
 /** @param {string} label an export's printed name @returns {string} */
 export const exportLine = (label) => `${label} as an export`;
 /** @param {string} label an import's printed name @returns {string} */
@@ -400,7 +430,7 @@ export function refusalLine(code, town, detail) {
     case 'good_not_held': return `${town} does not have this trade good.`;
     case 'bad_good': return 'This trade good is not in the Compendium.';
     // THE SETTLEMENT ITSELF AND ITS RESOURCES (the owner's orders 98 and 99): the codes of townEdit/placeFit.js
-    case 'bad_population': return 'Enter a number from 10 to 1,000,000.';
+    case 'bad_population':
     case 'bad_place': return 'This cannot be chosen here. Choose another.';
     case 'bad_resource': return 'This resource is not in the Compendium.';
     case 'nothing_changed': return TOWN_PAGE_WORDS.nothingChosen;

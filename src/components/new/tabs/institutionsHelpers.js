@@ -1,14 +1,12 @@
 /**
  * institutionsHelpers.js: THE INSTITUTIONS TAB'S RECORD READS (TABS SWITCH D 1, 2026-12-14, at the tab's switch; T-19 point 2
- * (b)). The five helpers the old Institutions tab exported (`institutionBadge`, `institutionsWithServices`, `houseStatus`,
+ * (b)). The four helpers the old Institutions tab exported (`institutionBadge`, `institutionsWithServices`,
  * `institutionDescription`, `rosterPowerNames`), with the private reads beneath them, MOVED HERE BYTE FOR BYTE from
  * InstitutionsTab.jsx, which re-exports each under its name at its old path. They stand in a leaf because the tab's view
  * (institutionsView.js) calls them and the tab calls its view: read from the tab's own file they would close an import
  * cycle (tests/architecture/layerBoundaries.test.js). The one change is `export` on the provenance tones, which the house
  * card (InstitutionsTab.jsx :: InstitutionCard) reads for its "✎ YOU" mark.
  */
-import { swatch } from '../../theme.js';
-import { markWordOf } from '../tabHelpers';
 import { houseNameShownIn } from '../../../domain/display/churchLinesElsewhere.js'; // U1b (3)
 import { nameMarkPrinted } from '../../../domain/display/institutionDisplayName.js';
 import { institutionProvenanceOf } from '../../../domain/provenance/rosterProvenance.js';
@@ -144,31 +142,6 @@ export function institutionsWithServices(settlement, { audience = 'player' } = {
     })
     .sort((a, b) => a.category.localeCompare(b.category) || a.label.localeCompare(b.label));
 }
-
-function statusOf(svc, sets) {
-  const name = String(svc.name || '');
-  const inst = String(svc.institution || '');
-  if (sets.impaired.has(name) || sets.impaired.has(inst)) return { label: 'Supply disrupted', color: '#8b1a1a', rank: 3 };
-  if (sets.degraded.has(name) || sets.degraded.has(inst)) return { label: 'Reduced', color: swatch['#8A4010'], rank: 2 };
-  if (sets.vulnerable.has(name) || sets.vulnerable.has(inst)) return { label: markWordOf(sets, inst, name), color: swatch['#7A5010'], rank: 1 }; // W2: the word of the house's needs (R3), never the old word
-  return null;
-}
-
-/**
- * The ONE tag a house wears (X-41): the worst state across the services it renders, impaired
- * over reduced over vulnerable; null when every service stands.
- * @param {Array<{ name?: unknown, institution?: unknown }>} services
- * @param {{ impaired: Set<string>, degraded: Set<string>, vulnerable: Set<string> }} sets
- */
-export function houseStatus(services, sets) {
-  let worst = null;
-  for (const svc of services) {
-    const status = statusOf(svc, sets);
-    if (status && (!worst || status.rank > worst.rank)) worst = status;
-  }
-  return worst;
-}
-
 
 /** The roster's power names, in the roster's order (the choices the backs editor offers). */
 export function rosterPowerNames(settlement) {

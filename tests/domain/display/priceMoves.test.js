@@ -11,7 +11,7 @@ import { KIND_WORDS, NAMES_TOLD, onlyPricesMoved, priceMovesOf } from '../../../
 import { summary } from '../../../src/components/townPages/changeSummary.js';
 import { anyTold, toldOf } from '../../../src/components/townPages/WhatChanges.jsx';
 import { pricedTown } from '../../helpers/pricedTown.js';
-import { forgedTown } from '../../helpers/forgedForPrices.js';
+import { forgedTown, ofTheLawBefore } from '../../helpers/forgedForPrices.js';
 
 let town; let usual;
 beforeAll(async () => { town = await forgedTown(); usual = pricedTown(town); }, 60_000);
@@ -52,7 +52,8 @@ describe('what costs more and what costs less', () => {
 
   test('a settlement of an earlier law on either side tells nothing', () => {
     const after = at({ 'Fresh bread': 'double' });
-    expect([priceMovesOf(town, after), priceMovesOf(after, town), priceMovesOf(null, after)]).toEqual(Array(3).fill({ more: [], less: [] }));
+    const early = ofTheLawBefore(town);
+    expect([priceMovesOf(early, after), priceMovesOf(after, early), priceMovesOf(null, after)]).toEqual(Array(3).fill({ more: [], less: [] }));
   });
 });
 
@@ -60,11 +61,11 @@ describe('a change of price alone', () => {
   const lines = (delta) => ({ delta: delta.map(([name, field]) => ({ op: 'change', thing: { kind: 'part', name }, field })), left: [] });
   const PRICES = [['availableServices', null], ['economicState', 'priceSteps'], ['economicState', 'offerSteps']];
 
-  test('is told in its own lines and as no changed page', () => {
+  test('is told in its own two parts and as no changed page', () => {
     const after = at({ 'Fresh bread': 'double', Stabling: 'half' });
     expect(onlyPricesMoved(usual, after)).toBe(true);
     const told = toldOf(lines(PRICES), () => false, usual, after, summary);
-    expect([told.changed, told.added, told.removed, told.prices]).toEqual([[], [], [], ['Costs more: bread.', 'Costs less: stabling.']]);
+    expect([told.changed, told.added, told.removed, told.prices]).toEqual([[], [], [], [['Costs more', 'Bread'], ['Costs less', 'Stabling']]]);
     expect(anyTold(told)).toBe(true);
     expect(anyTold({ ...told, prices: [] })).toBe(false);
   });
@@ -77,7 +78,8 @@ describe('a change of price alone', () => {
   });
 
   test('a settlement of an earlier law is told as it was', () => {
-    expect(onlyPricesMoved(town, town)).toBe(false);
-    expect(toldOf(lines([PRICES[0]]), () => false, town, town, summary)).toMatchObject({ changed: ['Services'], prices: [] });
+    const early = ofTheLawBefore(town);
+    expect(onlyPricesMoved(early, early)).toBe(false);
+    expect(toldOf(lines([PRICES[0]]), () => false, early, early, summary)).toMatchObject({ changed: ['Services'], prices: [] });
   });
 });

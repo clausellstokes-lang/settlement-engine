@@ -1,8 +1,7 @@
 /**
  * primitives/RegenerationDeltaCard: WHAT CHANGED (row 461).
  *
- * After a regeneration, and between two snapshots (settlement/VersionDiffView.jsx), the maker reads what is new, what is gone
- * and which conditions of the settlement moved, each thing by its name (domain/display/regenerationShown.js, over the output of
+ * After a regeneration the maker reads what is new, what is gone and which conditions of the settlement moved, each thing by its name (domain/display/regenerationShown.js, over the output of
  * domain/regenerationDelta.js :: deriveRegenerationDelta). What stayed the same is not listed. Under them the maker's own: what
  * their hides and words stand on now, and the fields the DM set (EM-E3).
  *
@@ -87,10 +86,8 @@ function Section({ title, lines, detailOf = null }) {
  * @param {any} props.delta
  * @param {any} [props.settlement] the settlement, whose culture names its houses
  * @param {(() => void) | null} [props.onDismiss]
- * @param {string} [props.heading] the header's words; the comparison of two snapshots (VersionDiffView) passes its own. Named
- *   `heading`, not `title`, so the native-tooltip census can tell a presentation prop from a real title= attribute.
  */
-export function RegenerationDeltaCard({ delta, settlement = null, onDismiss = null, heading = 'What changed' }) {
+export function RegenerationDeltaCard({ delta, settlement = null, onDismiss = null }) {
   const { added, gone, changed } = useMemo(() => regenerationShown(delta, settlement), [delta, settlement]);
   const hand = handLines(delta?.hand);
   // THE DM'S OWN FIELDS DO NOT SUMMON THE CARD (EM-E3, `regenerationDeltaSize`'s own rule): a DM's field is no change the world made.
@@ -99,9 +96,9 @@ export function RegenerationDeltaCard({ delta, settlement = null, onDismiss = nu
   const facts = listOf(delta.dmFields?.worldFacts);
 
   return (
-    <div role="region" aria-label={heading} style={NOTICE_FRAME}>
+    <div role="region" aria-label="What changed" style={NOTICE_FRAME}>
       <NoticeHead onDismiss={onDismiss}>
-        <span style={{ ...NOTICE_TEXT, fontWeight: 800, color: COLORS.label, flex: 1 }}>{heading}</span>
+        <span style={{ ...NOTICE_TEXT, fontWeight: 800, color: COLORS.label, flex: 1 }}>What changed</span>
       </NoticeHead>
       <div id="regen-delta-body" style={{ padding: '8px 0 10px' }}>
         <Section title="New" lines={aToZ(added)} />

@@ -13,7 +13,7 @@
  *     the house's form) at the tiers `houseTiers` names (every tier where it names none).
  *   - `alone`: the share of the one name alone (N-18 point 3 (c)) by tier, of the countryfolk's row.
  *   - `womanEnding`: the share of the women of a form with `woman` who bear the ending.
- *   - `marks`: a mark of a generation, its share, the standings and sex that may bear it, and whether it asks an old age.
+ *   - `marks`: a mark of a generation, its share, the standings and sex that may bear it, and whether it asks an old age (`old`: read on a stored name, dealt to nobody: RANKS A).
  *   - `numbers`: a sovereign's numbers, and the share of the men who bear one (no queen bears one).
  *   - `pools`: the words each form draws from (see the culture's own file).
  */

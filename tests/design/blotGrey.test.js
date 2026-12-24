@@ -25,7 +25,13 @@ describe('the grey blot, as the late sheet writes it', () => {
     expect(grey).not.toBe('');
     expect(code).toMatch(/@supports \(\(mask-image: none\) or \(-webkit-mask-image: none\)\) \{\s*@media \(not \(forced-colors: active\)\) and \(hover: hover\) \{/);
     // nothing of it outside that query
-    expectAbsentWithAnchor(code.split('@media (not (forced-colors: active)) and (hover: hover)')[0], '--oc-btn-blotgrey', "@import './blot-inks.css';");
+    // RE-AIMED (the owner's words of about 05:05 UTC on 2026-12-24): was no grey at all outside it; what a changed settlement HAD keeps the grey with no
+    // pointer near, by one rule of its own mark
+    const outside = code.split('@media (not (forced-colors: active)) and (hover: hover)')[0];
+    expect(outside.match(/[^{}]*\{[^{}]*--oc-btn-blotgrey[^{}]*\}/g).map((rule) => rule.trim()))
+      .toEqual(['.sf-blot[data-blot-had] { --blot-ink: var(--oc-btn-blotgrey) !important; --blot-words: var(--oc-btn-blotgreyink) !important; }']);
+    // under the pointer it is black again, which is what a press makes it
+    expect(grey).toContain('.sf-blot[data-blot-had]:not(:disabled):hover { --blot-ink: var(--oc-btn-blotchosen) !important; --blot-words: var(--oc-btn-blotchosenink) !important; }');
     expectAbsentWithAnchor(code.split('@media (not (forced-colors: active)) and (hover: hover)')[0], '--blot-hover-ink', "@import './blot-inks.css';");
   });
 
@@ -69,7 +75,8 @@ describe('the grey blot, as the late sheet writes it', () => {
 
   it('(6) a row of one choice is a set', () => {
     for (const [file, n] of [['townPages/TownAddingPage.jsx', 2], ['compendium/CatalogTabs.jsx', 1], ['gallery/MakerSharing.jsx', 4],
-      ['new/tabs/EconomicsTab.jsx', 1], ['new/tabs/RelationshipsTab.jsx', 2], ['account/AccountMessagesSection.jsx', 2], ['account/mail/MailSettings.jsx', 1]]) {
+      ['new/tabs/EconomicsTab.jsx', 1], ['new/tabs/RelationshipsTab.jsx', 2], ['account/AccountMessagesSection.jsx', 2], ['account/mail/MailSettings.jsx', 1],
+      ['settlement/VersionsTab.jsx', 1]]) {
       expect(marks(src(file), 'data-blot-set'), `${file}: its rows of one choice`).toBe(n);
     }
     // the archetypes stand in several groups and are one choice: the section is the set

@@ -62,7 +62,6 @@ beforeEach(() => {
     focusedEntity: null,
     clearFocusedEntity: vi.fn(),
     setEditMode: vi.fn(),
-    revertToSnapshot: vi.fn(),
     pendingEditReceipts: [],
     pendingEditsQueue: [
       intent('intent-1', 'Wren'),

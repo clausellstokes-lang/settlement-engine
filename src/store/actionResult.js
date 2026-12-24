@@ -95,18 +95,6 @@
  *     receipts: []                 — the undo reverses; no new receipt this step
  *     persistenceOps: [{saveId, kind:'save-update', fields:['settlement','campaignState']}]  (with active save)
  *
- *   recordSnapshot
- *     before: { targetSaveId, timeline:'saved'|'draft' }
- *     after:  { snapshotId, kind, label, timeline }
- *     receipts: [Receipt]          — 'edit'/kind:'history' receipt for the immutable checkpoint just recorded
- *     persistenceOps: [{saveId, kind:'save-update', fields:['versionHistory']}]  (saved timeline only)
- *
- *   revertToSnapshot
- *     before: { targetSaveId, snapshotId, timeline }
- *     after:  { restoredSnapshotId, restoredLabel, timeline }
- *     receipts: []
- *     persistenceOps: [{saveId, kind:'save-update', fields:['settlement','versionHistory']}]  (saved timeline only)
- *
  *   destroySavedSettlement
  *     before: { id, reason }
  *     after:  { id, status:'destroyed', destroyedReason }

@@ -1,4 +1,4 @@
-import { TOWN_PAGE_WORDS as W, costsLessLine, costsMoreLine } from '../../copy/townPages.js';
+import { TOWN_PAGE_WORDS as W, kindLines } from '../../copy/townPages.js';
 import { priceMovesOf } from '../../domain/display/priceMoves.js';
 import { namesTold, rulersTold } from './heldNames.js';
 import { townPrinted } from '../../domain/display/townPrinted.js';
@@ -6,11 +6,11 @@ import { townPrinted } from '../../domain/display/townPrinted.js';
 /**
  * townPages/WhatChanges.jsx: "WHAT CHANGES" WHERE A PAGE ADDS AND TAKES OUT (REMOVING 1; the owner's words of about 07:56 UTC on
  * 2026-12-22, "see the net changes on the side"). One reading and one drawing for the pages that change a kind and for a person deleted:
- * who rules now, what else comes, what else goes, which pages change, what stays as it was, whose price moves. It draws what it is handed and writes nothing.
+ * who rules now, what else comes, what else goes, whose price moves, which pages change, what stays as it was. It draws what it is handed and writes nothing.
  */
 
 /**
- * @typedef {{ added: string[], changed: string[], removed: string[], left: string[], warn: string[], rulers: Array<[string, string]>, prices: string[] }} Told
+ * @typedef {{ added: string[], changed: string[], removed: string[], left: string[], warn: string[], rulers: Array<[string, string]>, prices: Array<[string, string]> }} Told
  */
 
 /**
@@ -18,18 +18,21 @@ import { townPrinted } from '../../domain/display/townPrinted.js';
  * @param {{ delta: any[], left: any[] }} steps the door's lines, laid together @param {(line: any) => boolean} isPressed is this line the press itself?
  * @param {any} before @param {any} after
  * @param {(step: { delta: any[], left: any[] }, before: any, after: any) => Omit<Told, 'rulers' | 'prices'>} summarize the pages' one summary of the door's lines
+ * @param {{ altogether?: boolean }} [how] `altogether`: only a good that is gone from the settlement altogether is one it left behind
  * @returns {Told}
  */
-export function toldOf(steps, isPressed, before, after, summarize) {
+export function toldOf(steps, isPressed, before, after, summarize, { altogether = false } = {}) {
   // where a name still stands is told with its page, so the door's bare line of it is not; a crisis's council that comes or goes is told by "Government"
   const all = summarize({ delta: steps.delta.filter((line) => !isPressed(line) && line.thing?.kind !== 'government'), left: steps.left.filter((line) => line.cause !== 'name_still_stands') }, before, after);
-  return { ...all, left: [...namesTold(before, after), ...all.left], rulers: rulersTold(before, after), prices: pricesTold(before, after) };
+  return { ...all, left: [...namesTold(before, after, altogether), ...all.left], rulers: rulersTold(before, after), prices: pricesTold(before, after) };
 }
 
-/** What costs more and what costs less after the change, at most one line each. @param {any} before @param {any} after @returns {string[]} */
+/** What costs more and what costs less after the change: a label and its names, each only where there are any. @param {any} before @param {any} after @returns {Array<[string, string]>} */
 function pricesTold(before, after) {
   const { more, less } = priceMovesOf(before, after);
-  return [...(more.length ? [costsMoreLine(more)] : []), ...(less.length ? [costsLessLine(less)] : [])];
+  /** @type {Array<[string, string[]]>} */
+  const both = [[W.costsMore, more], [W.costsLess, less]];
+  return both.filter(([, names]) => names.length > 0).map(([label, names]) => { const run = oneRun(names); return [label, run[0].toUpperCase() + run.slice(1)]; });
 }
 
 /** Whether there is anything to tell. @param {Told} told */
@@ -53,18 +56,18 @@ export function ToldPart({ label, run = [], lines = [], ...rest }) {
   );
 }
 
-/** @param {{ told: Told }} props */
-export default function WhatChanges({ told }) {
-  if (!anyTold(told)) return <p className="tp-changes__run" data-town-nothing-else="">{W.nothingElse}</p>;
+/** @param {{ told: Told, alone?: boolean }} props `alone`: nothing else stands told of the choice, so that where nothing follows from it the column says so */
+export default function WhatChanges({ told, alone = false }) {
+  if (alone && !anyTold(told)) return <p className="tp-changes__run" data-town-nothing-else="">{W.nothingElse}</p>;
   return (
     <div className="tp-changes">
       {told.warn.length > 0 && <div className="tp-warn" role="note" data-town-warn="">{told.warn.map((w) => <p key={w} className="tp-warning">{townPrinted(w)}</p>)}</div>}
       {told.rulers.map(([label, line]) => <ToldPart key={label} label={label} lines={[line]} data-town-ruler-now={label} />)}
-      <ToldPart label={W.alsoAdded} run={told.added} data-town-also="added" />
-      <ToldPart label={W.alsoRemoved} run={told.removed} data-town-also="removed" />
+      <ToldPart label={W.alsoAdded} lines={kindLines(told.added)} data-town-also="added" />
+      <ToldPart label={W.alsoRemoved} lines={kindLines(told.removed)} data-town-also="removed" />
+      {told.prices.map(([label, line]) => <ToldPart key={label} label={label} lines={[line]} data-town-prices={label} />)}
       <ToldPart label={W.pagesChange} run={told.changed} />
       <ToldPart label={W.leftAsItWas} lines={told.left} data-town-left="" />
-      {told.prices.length > 0 && <div className="tp-changes__part" data-town-prices="">{told.prices.map((line) => <p key={line} className="tp-changes__run">{line}</p>)}</div>}
     </div>
   );
 }

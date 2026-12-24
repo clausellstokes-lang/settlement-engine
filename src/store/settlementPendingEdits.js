@@ -37,7 +37,7 @@ const WORLD_NPC_KINDS = new Set(['ransom-npc', 'rescue-npc', 'champion-npc', 're
 //
 // EDITABLE_FIELDS (domain/userEdits.js) registers 25 prose paths across 7
 // entity kinds. The queue admits exactly the 16 whose full lifecycle holds
-// (edit → commit → persist → REGEN survival → snapshot undo). The other 8 are
+// (edit → commit → persist → REGEN survival → restore of a version). The other 8 are
 // DELIBERATELY NOT WIRED — documented breakers, not oversights:
 //
 //   npc 'personality'      — generated personality is an OBJECT; a string edit
@@ -596,8 +596,7 @@ function captureResearchRows(preState, successfulIntents) {
  *
  * ASYNC (2026-07-28): the faction-rename writer fetches its cascade module at the
  * call seam, so applyOne is awaited. Writers still run STRICTLY IN QUEUE ORDER —
- * the loop awaits each before starting the next — and the pre-batch snapshot is
- * still captured before the first writer. The only caller,
+ * the loop awaits each before starting the next. The only caller,
  * commitPendingEditsAction, passes this through the session-command runtime,
  * whose `commit` dependency is already typed `Promise<object>|object`.
  *
@@ -680,47 +679,12 @@ export async function commitPendingEditScope(get, set, selection = null) {
     }
   }
 
-  // Capture one reversible checkpoint before the first writer. A post-change
-  // snapshot cannot undo the change it records. The token is correlated only to
-  // successful item receipts; a missing/failed snapshot makes no undo claim.
-  let undoToken = null;
-  if (ready.length) {
-    try {
-      const snapshot = get().recordSnapshot;
-      if (typeof snapshot === 'function') {
-        const count = ready.length;
-        const result = snapshot({
-          kind: 'auto-commit',
-          label: count === 1 ? 'Dossier change' : `${count} dossier changes`,
-        });
-        // Read the REFUSAL, not just the shape: recordSnapshot returns ok:false
-        // (and a null `after`) when its target save is not in the cache, so nothing
-        // was checkpointed. Either signal alone must block the mint — a token
-        // naming a snapshot that was never recorded is a dead undo lever.
-        const snapshotId = result?.ok === false ? null : result?.after?.snapshotId;
-        if (snapshotId) {
-          undoToken = {
-            kind: 'snapshot',
-            snapshotId,
-            saveId: context?.saveId || null,
-          };
-        }
-      }
-    } catch {
-      // The writer can still run, but its receipt truthfully carries no undo token.
-    }
-  }
-
   const applied = [];
   const retryableFailures = [];
   for (const intent of ready) {
     const attempt = Number(intent.attempts || 0) + 1;
     const result = await applyOne(get, set, intent);
-    const receipt = makePendingEditReceipt(
-      intent,
-      result.ok && undoToken ? { ...result, undoToken } : result,
-      attempt,
-    );
+    const receipt = makePendingEditReceipt(intent, result, attempt);
     receipts.push(receipt);
     if (result.ok) {
       applied.push({ intent, receipt });
@@ -821,7 +785,6 @@ export async function commitPendingEditScope(get, set, selection = null) {
     applied: applied.map(({ intent }) => intent.id),
     failed,
     receipts,
-    undoToken: applied.length ? undoToken : null,
   };
 }
 

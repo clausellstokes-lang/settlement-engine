@@ -324,16 +324,17 @@ function inferVictims(chain) {
 }
 
 /**
+ * What follows when the chain fails. A sentence that states a price is said over on the stored prices where it is printed (explanation.js,
+ * summary/tonightAtTheTable.js): this file is on the first page, the price lines and the vocabulary they are chosen by are not.
  * @param {LegacyChain} chain
- * @param {unknown} settlement
  * @returns {string}
  */
-function inferFailureConsequence(chain, settlement) {
+function inferFailureConsequence(chain) {
   // @ts-ignore -- an undefined needKey simply misses the table (yields undefined); the fallback branch below handles it.
   const h = NEED_HEURISTICS[chain.needKey];
   if (!h) return 'The settlement adapts; specifics depend on context.';
   // If we already have a strained or scarce status, soften the language.
-  return pricedText(h.failureConsequence, settlement); // a price, on the stored prices
+  return h.failureConsequence;
 }
 
 // ── Regional pressure inference ─────────────────────────────────────────
@@ -578,7 +579,7 @@ export function deriveSupplyChainState(chain, settlement) {
     substitutes:         inferSubstitutes(chain),
     beneficiaries:       inferBeneficiaries(chain),
     victims:             inferVictims(chain),
-    failureConsequences: appendRegionalFailureContext(inferFailureConsequence(chain, settlement), regionalPressures),
+    failureConsequences: appendRegionalFailureContext(inferFailureConsequence(chain), regionalPressures),
     regionalPressures,
 
     // Carry forward common legacy fields so consumers reading the
@@ -664,4 +665,3 @@ export function hasDisruptedChains(settlement) {
   }
   return false;
 }
-import { pricedText } from './display/priceLines.js'; // at the end, so no cited line moves

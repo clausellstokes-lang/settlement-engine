@@ -119,8 +119,8 @@ describe('ruling 2 — the verdict count and the Critical Issues list are one li
 describe('ruling 3 — a gap prints only when the record lacks the input', () => {
   test('soak1k-8: the mill is not short of grain in a village that grows and exports it', () => {
     const t = text(ResourcesTab, clone(BIRTHS['soak1k-8']));
-    expect(t).toContain('No clay reaches the potter.'); // a true gap, in the house voice
-    expect(t).not.toMatch(/Mill exists but lacks access to grain|grain reaches the mill/i); // anchored: a true gap is matched in this same text on the line above
+    expect(t).toContain('Short of clay: the potter.'); // a true gap, in the page's words
+    expect(t).not.toMatch(/Mill exists but lacks access to grain|grain reaches the mill|Short of grain/i); // anchored: a true gap is matched in this same text on the line above
   });
 
   test('soak1k-22: bakers (Grain imported), bathhouse (hot springs near), salt works (salt produced) are not gaps', () => {
@@ -128,7 +128,7 @@ describe('ruling 3 — a gap prints only when the record lacks the input', () =>
     // RE-KEYED by identity 2026-11-16 (BAR4-RECORD R1, vetoable by the owner): the page's reader now reads the one fact
     // the gap's writer reads (`facts/houseInputAtHand.js`), and by M-V grapes come by any route: this river town's vintner
     // is fed (the stored row predates M-V; today's generator writes none). The true gap the line still names: the clay.
-    expect(t).toContain('No clay reaches the potter.');
+    expect(t).toContain('Short of clay: the potter, the brickmaker.');
     expect(t).not.toMatch(/bakers|bathhouse|salt works/i); // anchored: a true gap is matched in this same text on the line above
   });
 });
@@ -142,10 +142,10 @@ test('ruling 3, the plural: "Mineral salts" brought in answers the salt works (s
     institutions: [{ name: 'Salt works', tags: ['trade'] }],
     resourceAnalysis: { gaps: [{ chain: 'desert_salt', institution: 'Salt works', impact: 'Salt works exists but lacks access to desert_salt', severity: 'high' }] },
     economicState: { localProduction: [], primaryImports: ['Mineral salts'], primaryExports: [], foodSecurity: { foodRecord: { foodSources: [], normalImportPct: 0 } } } };
-  expect(resourceGapLines(s)).toEqual([]);
+  expect(resourceGapLines(clone(s))).toEqual([]);
   s.economicState.primaryImports = [];
   s.economicState.primaryExports = ['Mineral salts']; // what the house is said to sell does not reach it
-  expect(resourceGapLines(s).map((g) => g.impact)).toEqual(['No salt reaches the salt works.']);
+  expect(resourceGapLines(clone(s)).map((g) => g.impact)).toEqual(['Short of salt: the salt works.']);
 });
 
 describe('ruling 4 — "no dependable trade route" reads the route', () => {

@@ -6,19 +6,18 @@
  * tag (text + colour), not a bare badge. Two surfaces:
  *   - NPCInlineCard (via NPCCategoryGroup): a corrupt NPC reads 'Compromised',
  *     an ousted one reads 'Exposed'.
- *   - ServiceItem: an institution captured by corruption reads 'Compromised',
- *     distinguishing covert (in-chain) from revealed (public scandal).
+ *   - Services' own row: it says nothing of it.
  */
 
 import { describe, it, expect, afterEach } from 'vitest';
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import { NPCCategoryGroup } from '../../src/components/new/npcComponents.jsx';
-import { ServiceItem } from '../../src/components/new/serviceComponents.jsx';
+import { Service } from '../../src/components/new/tabs/ServicesTab.jsx';
 
 afterEach(cleanup);
 
-// LINEAGE NOTE (master merge W6): the two ServiceItem COMPROMISED-tag tests were
-// removed — this lineage's serviceComponents has no corruption display; NPC
+// LINEAGE NOTE (master merge W6): the two service-row COMPROMISED-tag tests were
+// removed — this lineage's Services row has no corruption display; NPC
 // compromise badges (pinned below) are the surviving surface. FLAGGED for the
 // owner: surfacing covert corruption on services is security-sensitive
 // (W-DOCTRINE-3) — a latent FIX-RF-GAP if the owner wants service parity.
@@ -53,16 +52,10 @@ describe('NPCInlineCard — Compromised tag', () => {
   });
 });
 
-describe('ServiceItem — Compromised institution marker', () => {
-  const compromised = new Map([
-    ['city watch', 'revealed'],
-    ['shadow ministry', 'covert'],
-  ]);
-
-
-
-  it('a clean institution shows no compromised marker', () => {
-    render(<ServiceItem svc={{ name: 'Bakery', institution: 'Guild of Bakers' }} compromised={compromised} />);
-    expect(screen.queryByText(/COMPROMISED/)).toBeNull();
+describe('the Services row: no compromised marker', () => {
+  it('an institution\'s row prints its name and its institution, and no compromised marker', () => {
+    render(<Service svc={{ name: 'Bakery', institution: 'Guild of Bakers' }} reads={{}} settlement={{ institutions: [{ name: 'Guild of Bakers', compromised: 'revealed' }] }} />);
+    expect(screen.getByText('Bakery')).toBeTruthy();
+    expect(screen.queryByText(/compromised/i)).toBeNull(); // anchored: the row itself stands on the line above
   });
 });

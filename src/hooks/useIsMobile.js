@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from 'react';
+import { createContext, useContext, useSyncExternalStore } from 'react';
 
 // ── Shared mobile-flag store ──────────────────────────────────────────────────
 // The whole app shares ONE reactive source of truth for "are we at a mobile
@@ -51,6 +51,9 @@ export function getIsMobile(breakpoint = DEFAULT_BREAKPOINT) {
   return getStore(breakpoint).matches;
 }
 
+/** Inside it a page takes a computer's form at every width: a page drawn to be read off, never seen (components/dossier/PastDossier.jsx). */
+export const ComputerForm = createContext(false);
+
 /**
  * Reactive mobile-width flag, backed by a single shared matchMedia listener per
  * breakpoint. Updates on resize AND orientation change. All consumers across the
@@ -70,5 +73,6 @@ export default function useIsMobile(breakpoint = DEFAULT_BREAKPOINT) {
   };
   const getSnapshot = () => getStore(breakpoint).matches;
   // Server snapshot: no viewport, so "not mobile" — matches the SSR store.
-  return useSyncExternalStore(subscribe, getSnapshot, () => false);
+  const narrow = useSyncExternalStore(subscribe, getSnapshot, () => false);
+  return useContext(ComputerForm) ? false : narrow;
 }

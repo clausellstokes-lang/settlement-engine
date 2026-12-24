@@ -35,7 +35,8 @@
  */
 
 import { useStore } from '../../store/index.js'; import { usedTool } from '../../lib/usage.js';
-import { ARCHETYPES, ARCHETYPE_GROUPS, archetypePatch } from './characterPresets.js';
+import { ARCHETYPES, ARCHETYPE_GROUPS, activeArchetypeKey, archetypePatch } from './characterPresets.js';
+export { activeArchetypeKey };
 import Button from '../primitives/Button.jsx';
 import PrioritySliders from './PrioritySliders.jsx';
 import { crInkChip } from './crChip.js';
@@ -52,23 +53,6 @@ const GROUPS_DRAWN = [
 
 const RANDOM_KEY = '__random__';
 const CUSTOM_KEY = '__custom__';
-
-/**
- * Infer which archetype (if any) the current sliders match — so reopening the
- * panel shows the active character selected rather than always "Custom". Exact
- * match on the five priority values; otherwise null ("Custom"). Where magic does
- * not exist its own value is forged as none and is not read.
- * @param {any} config
- */
-export function activeArchetypeKey(config) {
-  return ARCHETYPES.find(a =>
-    (config.priorityEconomy ?? 50) === a.e &&
-    (config.priorityMilitary ?? 50) === a.m &&
-    (config.magicExists === false || (config.priorityMagic ?? 50) === a.mg) &&
-    (config.priorityReligion ?? 50) === a.r &&
-    (config.priorityCriminal ?? 50) === a.c,
-  )?.key || null;
-}
 
 /**
  * The single active chip across the three states:

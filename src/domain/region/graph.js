@@ -14,6 +14,7 @@ import {
   canonicalRelationshipLabel as canonicalRelationshipLabelShared,
 } from '../relationships/canonicalRelationship.js';
 import { wallClockNow } from '../clock.js';
+import { edgeIdFor, stablePart } from './edgeId.js';
 
 /** @typedef {{ id?: string, name?: string|null, tier?: string|null, settlementId?: string|null, updatedAt?: string|null }} RegionNode */
 /** @typedef {{ id?: string, from?: string, to?: string, relationshipType?: string, relation?: string, status?: string, channelIds?: string[], evidence?: any[], updatedAt?: string|null }} RegionEdge */
@@ -138,22 +139,9 @@ export function canonicalRelationshipLabel(label) {
   return canonicalRelationshipLabelShared(/** @type {string} */ (label));
 }
 
-/** @param {unknown} value */
-export function stablePart(value) {
-  return String(value || 'unknown')
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '_')
-    .replace(/^_+|_+$/g, '')
-    .slice(0, 80) || 'unknown';
-}
-
-/**
- * @param {unknown} from
- * @param {unknown} to
- */
-export function edgeIdFor(from, to) {
-  return `edge.${stablePart(from)}.${stablePart(to)}`;
-}
+// How a link is named stands in a leaf of its own: the first page names one (events/canonRelationshipLinkage.js) and does not load this map
+// to do it.
+export { edgeIdFor, stablePart };
 
 /** @param {RegionChannel} channel */
 export function channelIdFor(channel) {

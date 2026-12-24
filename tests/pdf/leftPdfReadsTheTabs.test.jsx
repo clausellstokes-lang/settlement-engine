@@ -37,10 +37,11 @@ import { FactLine } from '../../src/pdf/sections/SupplyChainFlow.jsx';
 import { Services } from '../../src/pdf/sections/Services.jsx';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import { buildJournalPages, esc } from '../../src/foundry/journalPages.js';
-import { incomeMarkShown, incomeKindShown, incomeDescShown, chainOutputsOnCard, chainCardUnderSiege } from '../../src/domain/display/economicsCrisisMarks.js';
+import { incomeMarkShown, incomeKindShown, incomeDescShown, chainOutputsOnCard } from '../../src/domain/display/economicsCrisisMarks.js'; import { chainCardUnderCrisis } from '../../src/domain/display/chainUnderCrisis.js';
 import { chainAsShown } from '../../src/domain/display/chainStateShown.js'; // PDF-2 (2026-11-17): the chain the tab's card renders
 import { ordinaryIncomeLineOf } from '../../src/generators/economy/incomeLineSiblings.js'; // PDF-2b (2026-11-18): the Economics tab's own import
-import { crisisMarkText, incomeShortOf, markedDescription, isVentureMark } from '../../src/domain/display/crisisStoppedRow.js';
+import { markedDescription } from '../../src/domain/display/crisisStoppedRow.js';
+import { rowVentureMark, rowWordOf, supplyOfRow } from '../../src/domain/display/supplyShown.js';
 import { chainOutputsShown } from '../../src/domain/display/tradeListDisplay.js';
 import { houseMarkShown } from '../../src/components/new/npcComponents.jsx';
 import { impliedGroundsOnPage } from '../../src/domain/facts/houseInputAtHand.js';
@@ -51,6 +52,7 @@ import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailur
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
+import { houseLabelsInTextShownIn } from '../../src/domain/display/institutionDisplayNameShown.js';
 
 const SIZE = '(thorp|hamlet|village|town|city|metropolis)';
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true,
@@ -143,15 +145,14 @@ describe('LEFT-PDF L1: an income share is marked in the PDF and the journal as t
         // short twin under no mark printing the trade's ordinary line; the PDF now reads it so, and the claim is kept.
         const row = incomeDescShown(x.t, s, ordinaryIncomeLineOf);
         if (row && !x.pdf.includes(row)) bad.push(`PDF ${s.source}: the tab's row "${row}" not printed`);
-        // the journal: one word for each half of the tab's mark, after the share's name
-        const halves = [crisisMarkText(x.t, incomeKindShown(x.t, s)), incomeShortOf(x.t, s)].filter(Boolean).length;
-        if (incomeShortOf(x.t, s) !== null) short++;
+        // the journal: the tab's one mark in one word, after the share's name (a crisis's stands alone)
+        if (supplyOfRow(x.t, 'income', s)?.mark) short++;
         // CULTURE-TRUE 127 (C2; re-pointed by meaning): the journal prints the row's LABEL, as the tab does (incomeDisplayName)
         const m = new RegExp(`^- ${escapeRe(esc(label(incomeDisplayName(s)) || incomeDisplayName(s)))}(?: \\(([^)]+)\\))?: \\d+%$`).exec(lines[i] || '');
         if (!m) { bad.push(`journal ${s.source}: no line "${lines[i]}"`); return; }
-        const words = m[1] ? m[1].split(', ') : [];
-        if (words.length !== halves) bad.push(`journal ${s.source}: ${words.length} words for the tab's ${halves} marks ("${mark}")`);
-        if (incomeShortOf(x.t, s) !== null && !isVentureMark(incomeShortOf(x.t, s)) && !words.includes('short')) bad.push(`journal ${s.source}: no "short" beside "${mark}"`);
+        const word = m[1] ?? null;
+        if ((word === null) !== (mark === null)) bad.push(`journal ${s.source}: "${word}" for the tab's mark "${mark}"`);
+        if (rowVentureMark(x.t, 'income', s) === null && word !== (incomeKindShown(x.t, s) ? String(mark).split(' ')[0].toLowerCase() : rowWordOf(x.t, 'income', s))) bad.push(`journal ${s.source}: "${word}" beside "${mark}"`);
       });
       expect(bad, seed).toEqual([]);
     }), 'every share of every town');
@@ -170,10 +171,10 @@ describe('LEFT-PDF L2: no PDF chain card names an output the tab\'s card withhol
       const x = town(seed);
       const withheld = new Set();
       // RE-KEYED BY IDENTITY (PDF-2 item 5, BRIEF-BAR8, 2026-11-17; rule R8): the tab's card hands `chainOutputsOnCard` the
-      // chain it renders (`chainCardUnderSiege` over `chainAsShown`, EconomicsTab.jsx:119/169), not the stored chain; what it
+      // chain it renders (`chainCardUnderCrisis` over `chainAsShown`, EconomicsTab.jsx:119/169), not the stored chain; what it
       // withholds is read against the outputs of both; the claim and its form are kept.
       for (const c of x.t?.economicState?.activeChains || []) {
-        const on = new Set(chainOutputsOnCard(chainCardUnderSiege(x.t, c, chainAsShown(c, x.t)), x.t));
+        const on = new Set(chainOutputsOnCard(chainCardUnderCrisis(x.t, c, chainAsShown(c, x.t)), x.t));
         for (const o of [...chainOutputsShown(c, x.t), ...chainOutputsShown(chainAsShown(c, x.t), x.t)]) if (!on.has(o)) withheld.add(String(o).toLowerCase());
       }
       if (withheld.size) withheldTowns++;
@@ -248,7 +249,8 @@ describe('LEFT-PDF L29 (holds BAR7-CARDS item 3): the Outlook\'s impaired list i
       const desc = (/** @type {any} */ i) => JSON.stringify(i?.description ?? null);
       const tab = outlookOf(x.t, x.t.economicViability || {}, false).stressConsequences.map(desc).sort(); // the tab's own list, said through its one reader (sheet 10, rows 1139 to 1153)
       if (JSON.stringify(stressEffectsOf(x.t.economicViability || {})).includes('critically impaired by siege')) listed++;
-      expect((x.vm.viability?.stressConsequences || []).map(desc).sort(), seed).toEqual(tab);
+      // the chapter reads the names in a stored line as the tab does (ViabilityAssessment.jsx)
+      expect((x.vm.viability?.stressConsequences || []).map((/** @type {any} */ i) => desc({ description: houseLabelsInTextShownIn(i.description, x.t.institutions, x.t) })).sort(), seed).toEqual(tab);
     }), 'every town');
     expect(listed, 'the towns whose record lists houses critically impaired by siege').toBeGreaterThanOrEqual(3);
   });

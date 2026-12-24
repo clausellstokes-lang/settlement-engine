@@ -288,7 +288,7 @@ export function PowerRow({ settlement, row, i, reader, rowRef, noShare = false, 
   const memberCount = members.length;
   const selfId = factionIdFromName(f.faction || r.name); // the power's own card: its own name there stays text
   const ranked = members.map((npc) => ({ npc, rank: rankIn(npc, r.name) })).filter((x) => x.rank).slice(0, 3);
-  const leaderless = memberCount === 0 ? leaderlessLineOf(settlement, r.name) : '';
+  const leaderless = ranked.some((x) => x.rank === 1) ? '' : leaderlessLineOf(settlement, r.name); // nobody leads two powers: one may stand with members and no first
   const [desc, crisisNote] = rowWordsOf(settlement, f).map((words) => withoutShownSentences(words, shownAbove));
   const holds = r.powerRole === 'ruler';
   const address = (f.faction || f.name) ? cardPartAddress('faction', f) : null;
@@ -316,7 +316,7 @@ export function PowerRow({ settlement, row, i, reader, rowRef, noShare = false, 
           ))}
         </p>
       )}
-      {memberCount === 0 && leaderless && <p className="lk-power-members"><RegisterMentions text={leaderless} selfId={selfId} /></p>}
+      {leaderless && <p className="lk-power-members"><RegisterMentions text={leaderless} selfId={selfId} /></p>}
       <CardVoice kind="power" id={powerCardId(r.name, settlement)} inset={24} />
     </Entry>
   );

@@ -22,7 +22,7 @@ vi.mock('../../src/domain/people/patronage.js', () => ({
 
 window.matchMedia = window.matchMedia || ((q) => ({ media: q, matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }));
 
-const { ServiceItem } = await import('../../src/components/new/serviceComponents.jsx');
+const { Service } = await import('../../src/components/new/tabs/ServicesTab.jsx');
 const { default: WhoRunsThisTownPanel } = await import('../../src/components/new/tabs/WhoRunsThisTownPanel.jsx');
 
 afterEach(cleanup);
@@ -37,7 +37,7 @@ const count = (text, word) => text.split(word).length - 1;
 
 describe('unit 2, src/components/new (a): a house\'s name through the door', () => {
   test.each(CASES)('the service row\'s name, in a town of culture %s, prints "%s" and never "%s"', (culture, word, not) => {
-    const { container } = render(<ServiceItem svc={{ name: 'Druid Circle', desc: '' }} settlement={townOf(culture)} />);
+    const { container } = render(<Service svc={{ name: 'Druid Circle', desc: '' }} reads={{}} settlement={townOf(culture)} />);
     expect(container.textContent).toContain(word);
     // anchored: the line above proves the same text holds the door's word, so the collection is the live print
     expect(container.textContent).not.toMatch(new RegExp(not, 'i'));

@@ -57,12 +57,17 @@ function stepsBetween(was, now, path = [], out = []) {
   return out;
 }
 
-/** The way back walked. @param {Rec} record @param {Step[]} steps @returns {Rec} */
+/** Names no step may go through or end on: they are no part of a record. */
+const NO_PLACE = new Set(['__proto__', 'constructor', 'prototype']);
+
+/** The way back walked, through the record's own keys alone; null where a step leads anywhere else. @param {Rec} record @param {Step[]} steps @returns {Rec | null} */
 function walkedBack(record, steps) {
   const next = structuredClone(record);
   for (const step of steps) {
     const [path] = step;
-    const at = path.slice(0, -1).reduce((/** @type {any} */ bag, key) => bag[key], next);
+    if (!path.length || path.some((key) => NO_PLACE.has(String(key)))) return null;
+    const at = path.slice(0, -1).reduce((/** @type {any} */ bag, key) => (isBag(bag) && Object.hasOwn(bag, key) ? bag[key] : null), next);
+    if (!isBag(at)) return null;
     const last = path[path.length - 1];
     if (step.length === 1) delete at[last]; else at[last] = structuredClone(step[1]);
   }
@@ -83,7 +88,7 @@ export function asAtFirst(settlement) {
   const stood = renamed ? renameTownInRecord(settlement, now, back.name) : settlement;
   if (sealOf(stood) !== back.seal) return null;
   const first = walkedBack(withoutMemory(stood), back.steps);
-  return renamed ? renameTownInRecord(first, back.name, now) : first;
+  return first && renamed ? renameTownInRecord(first, back.name, now) : first;
 }
 
 /**

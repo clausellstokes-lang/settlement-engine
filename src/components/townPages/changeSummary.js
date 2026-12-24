@@ -8,7 +8,7 @@ import { SIZE_LABEL } from '../../config/tierFacts.js';
 import { institutionSizes } from '../../domain/townEdit/institutionSizes.js';
 import { onlyPricesMoved } from '../../domain/display/priceMoves.js';
 import { tensionOf } from '../new/tabs/historyView.js';
-import { exportLine, importLine, leftPlace, namedPage, newPersonLine, partPage, powerGoneLine, powerLine } from '../../copy/townPages.js';
+import { exportLine, importLine, kindSaid, leftPlace, namedPage, namesEnd, newPersonLine, partPage, powerGoneLine } from '../../copy/townPages.js';
 
 /**
  * townPages/changeSummary.js: THE DOOR'S LINES AS A PAGE PRINTS THEM (moved whole from TownAddingPage.jsx by REMOVING 1, so that the page of
@@ -20,6 +20,8 @@ const LACKED = Object.freeze({ no_market: 'market', no_civic_seat: 'civic' });
 
 /** A run of printed words A to Z. @param {string[]} words */
 export const aToZ = (words) => orderByName(words, (w) => w);
+/** The names of what comes or goes with some more among them, the kinds after them as they stand. @param {string[]} words @param {string[]} more */
+export const withNames = (words, more) => [...aToZ([...words.slice(0, namesEnd(words)), ...more]), ...words.slice(namesEnd(words))];
 /** An institution's name as the dossier prints it for this town (the label seam read through the door), the catalogue's figures left out ("Merchant guilds"; row 391). */
 export const instName = (name, town) => institutionHouseLabelShownIn(String(name || ''), town) || String(name || '');
 /** The same as a sentence about it says it (REMOVING 1, (u)). */
@@ -47,7 +49,7 @@ const isPriceAlone = (line, samePage) => line.thing?.kind === 'part' && ((line.t
 
 /**
  * The door's delta and left, as the page prints them: what is added, changed and removed, by the name the dossier prints,
- * and what is left as it was; each list A to Z as printed. A part of the record is named by the dossier page that shows it.
+ * and what is left as it was; each list A to Z as printed, a power, an export and an import after the names, each kind said once. A part of the record is named by the dossier page that shows it.
  * @param {{ delta: any[], left: any[] }} step @param {any} before the town before @param {any} after the town after
  * @param {{ withRole?: boolean, beside?: string[] }} [options] `withRole`: a person who comes or goes is named with their role (row 396);
  *   `beside`: the institutions the page names beside these lines, by their stored names
@@ -89,15 +91,16 @@ export function summary(step, before, after, options = {}) {
       default: return named(thing);
     }
   };
-  // an added or a removed power says that it is one (row 395); a person who comes or goes, their role (row 396)
+  // a person who comes or goes says their role (row 396)
   const comes = (thing) => {
     const words = named(thing);
     if (!words) return words;
-    if (thing.kind === 'power') return powerLine(words);
     const role = options.withRole && thing.kind === 'person' ? roleOf(personOfId(thing.id)?.role) : '';
     return role ? newPersonLine(words, role) : words;
   };
   const lists = { add: [], change: [], remove: [] };
+  /** The powers and the goods that come and go, by their kind (row 395). @type {Record<string, Record<'power' | 'export' | 'import', string[]>>} */
+  const kinds = { add: { power: [], export: [], import: [] }, remove: { power: [], export: [], import: [] } };
   let ties = false;
   // WHAT STANDS THE SAME BEFORE AND AFTER is neither added nor removed (row 378)
   const ids = (op) => new Set(step.delta.filter((l) => l.op === op && l.thing?.kind !== 'part').map((l) => identityOf(l.thing)));
@@ -110,6 +113,12 @@ export function summary(step, before, after, options = {}) {
     if (isPriceAlone(line, samePage)) continue;
     const changed = line.thing?.kind === 'part' || line.op === 'change';
     if (!changed && came.has(identityOf(line.thing)) && went.has(identityOf(line.thing))) continue;
+    const ofKind = changed ? null : kinds[line.op]?.[/** @type {'power' | 'export' | 'import'} */ (line.thing?.kind)];
+    if (ofKind) {
+      const name = String((line.thing.kind === 'power' ? line.thing.name : goodNamePrinted(line.thing.label)) || '');
+      if (name && !ofKind.includes(name)) ofKind.push(name);
+      continue;
+    }
     const words = changed ? pageOf(line.cause === 'name_followed' && line.thing.kind === 'part' ? { ...line.thing, kind: 'words' } : line.thing) : line.op === 'add' || line.op === 'remove' ? comes(line.thing) : null;
     const list = lists[changed ? 'change' : line.op];
     if (words && !changed && line.thing.kind === 'institution') houses.push({ op: line.op, words, name: line.thing.name });
@@ -142,5 +151,6 @@ export function summary(step, before, after, options = {}) {
     if (!left.includes(place.left)) left.push(place.left);
   }
   for (const [power, people] of gone) left.push(powerGoneLine(power, people.size));
-  return { added: aToZ(lists.add), changed: aToZ(lists.change.filter((w) => !lists.add.includes(w) && !lists.remove.includes(w))), removed: aToZ(lists.remove), left: aToZ(left), warn };
+  const said = (/** @type {'add' | 'remove'} */ op) => [...aToZ(lists[op]), .../** @type {const} */ (['power', 'export', 'import']).flatMap((kind) => kindSaid(kind, aToZ(kinds[op][kind])))];
+  return { added: said('add'), changed: aToZ(lists.change.filter((w) => !lists.add.includes(w) && !lists.remove.includes(w))), removed: said('remove'), left: aToZ(left), warn };
 }

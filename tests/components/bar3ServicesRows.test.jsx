@@ -52,6 +52,7 @@ import { institutionDescription } from '../../src/components/new/tabs/Institutio
 import { catalogIdForName } from '../../src/data/institutionalCatalog.js';
 import { serviceRowsOf } from '../../src/domain/dossier/entityLinks.js';
 import { descPrintedBritish } from '../../src/domain/display/institutionDescBritish.js';
+import { olderSettlement } from '../helpers/olderSettlement.js'; // what these pages say of a lack is read from the facts
 
 window.matchMedia = window.matchMedia || vi.fn((query) => ({ media: query, matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }));
 
@@ -60,13 +61,13 @@ const dials = { tradeRouteAccess: 'random_trade', culture: 'random_culture', mon
 /** A census town (r2r-, r2s-) or a read town (bar0-), as the census's births make it. @param {string} seed */
 const born = (seed) => {
   let m = new RegExp(`^r2r-${SIZE}-\\d+$`).exec(seed);
-  if (m) return generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...dials, settType: m[1] }), null, { seed, customContent: {} });
+  if (m) return generateSettlementPipeline(olderSettlement(birthConfig({ ...DEFAULT_CONFIG, ...dials, settType: m[1] })), null, { seed, customContent: {} });
   m = new RegExp(`^r2s-(\\w+)-${SIZE}-\\d+$`).exec(seed);
-  if (m) return generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...dials, selectedStresses: [m[1]], selectedStressesRandom: false, settType: m[2] }), null, { seed, customContent: {} });
+  if (m) return generateSettlementPipeline(olderSettlement(birthConfig({ ...DEFAULT_CONFIG, ...dials, selectedStresses: [m[1]], selectedStressesRandom: false, settType: m[2] })), null, { seed, customContent: {} });
   m = new RegExp(`^bar0-${SIZE}-([a-z_+]+)-([a-z_]+)-\\d+$`).exec(seed);
   if (!m) throw new Error(`no configuration for ${seed}`);
   const st = m[2] === 'calm' ? [] : m[2].split('+'); const route = m[3] === 'rand' ? {} : { tradeRouteAccess: m[3] };
-  return generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...route, settType: m[1], selectedStressesRandom: false, selectedStresses: st, _randomizePriorities: true }), null, { seed, customContent: {} });
+  return generateSettlementPipeline(olderSettlement(birthConfig({ ...DEFAULT_CONFIG, ...route, settType: m[1], selectedStressesRandom: false, selectedStresses: st, _randomizePriorities: true })), null, { seed, customContent: {} });
 };
 
 const SIEGE = 'Stopped by the siege.';
@@ -95,7 +96,8 @@ const MARKED = [
 const KEEP = [
   ['r2r-town-15', CATCH], // a fish market on a live river fishery
   // RE-KEYED 2026-12-23 (RUN 22): was r2r-town-29; it brings in no salted fish now; the lowest of the family whose ground is spent and whose salted fish comes in: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
-  ['r2r-town-3', 'Bulk purchase by taverns, institutions, and inland traders.'], // its buyers are fed by the salted import (declared free)
+  // RE-KEYED 2026-12-24 (GOODS 2: every service is rolled on its own key, orders 103, 109 to 118): was r2r-town-3; its fish market sells none in bulk now; the lowest of the family that shows it
+  ['r2r-town-98', 'Bulk purchase by taverns, institutions, and inland traders.'], // its buyers are fed by the salted import (declared free)
   // RE-KEYED 2026-12-23 (RUN 22): was r2r-town-16; no vintner sells there now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
   ['r2r-town-22', 'House wine by the jug or bottle.'], // a vintner the grapes reach
 ];
@@ -264,7 +266,8 @@ const FIELD = [
   // SV8b: the work beyond the gates the record holds going on (a fishing chain the landing works; game on the food record)
   ['r2s-under_siege-hamlet-0', 'fisher_s_landing', 'Fresh fish'],
   ['r2s-under_siege-hamlet-3', 'hunter_s_lodge', 'Game meat'],
-  ['r2r-village-21', 'fisher_s_landing', 'Salted fish'],
+  // RE-KEYED 2026-12-24 (GOODS 2: every service is rolled on its own key, orders 103, 109 to 118): was r2r-village-21; its landing sells no salted fish now; the lowest of the family that shows it
+  ['r2r-village-380', 'fisher_s_landing', 'Salted fish'],
 ];
 /** (seed, a coaching inn whose "Lodging" is the siege twin that goes on). */
 const ON_OFFER = [

@@ -46,7 +46,7 @@ import { pickKeyOf } from '../../src/domain/display/pickKey.js'; // point 124: t
 afterEach(cleanup);
 
 const SEED = 'impairburg-1';
-const HOUSE = 'The Ironworks';
+const HOUSE = 'Blacksmith'; // one whose services depend on what it works with
 const TOWN = 'Impairburg';
 
 /**
@@ -72,8 +72,8 @@ const SERVICES = Object.freeze({
 
 /**
  * A town whose smithy is open and short of what it works with. The dependency is
- * `critical`, which is what `computeChainSets` turns into the IMPAIRED set, and
- * the impaired service names `The Ironworks` as its institution — the join key.
+ * `critical`, and its good stands on no list of what comes in, so `supplyShown.js` calls the institution
+ * short; the service names the blacksmith as its institution — the join key.
  */
 function settlement() {
   return {
@@ -129,7 +129,7 @@ const renderTab = (s) => render(
 describe('ServicesTab — the impaired house is named where its row is', () => {
   test('the fixture really produces an impaired house (the join has a subject)', () => {
     // ⛔ WITHOUT THIS, EVERY ARM BELOW IS ABOUT A TOWN WITH NOTHING WRONG WITH IT.
-    // `computeChainSets` is what turns the dependency into the impairment set, and
+    // `supplyShown.js` is what turns the need into the state, and
     // a shape change there would make the join silent and the negatives vacuous.
     expect(impairedServicePoolKey(HOUSE)).toBe('A CATEGORY PRESENT BUT ITS CHAIN IMPAIRED');
     const { impaired, catalog } = drawnPair(settlement());
@@ -241,6 +241,7 @@ describe('ServicesTab — the impaired house is named where its row is', () => {
   test('a town with no impaired house draws nothing there (R-DST-K)', () => {
     const s = settlement();
     s.economicState.tradeDependencies = [];
+    s.economicState.primaryImports = ['Iron ore', 'Iron']; // what the blacksmith works with comes in
     renderTab(s);
     expect(
       screen.queryByTestId('services-impaired-house-line'),

@@ -18,7 +18,6 @@
  * settlementSlice.js, which stays the public import site for their consumers.
  */
 import { activateLatentPantheon } from '../domain/worldPulse/latentPantheon.js';
-import { propagateRegionalEvent } from '../domain/region/index.js';
 import { mapEventToPartyImpact } from '../domain/events/partyEventLinkage.js';
 import { canonRelationshipTargetFor } from '../domain/events/canonRelationshipLinkage.js';
 import { twinDirectiveForEvent } from '../domain/crisisLifecycle.js';
@@ -76,6 +75,13 @@ export function stripDerivedConfigKeys(config) {
   return out;
 }
 
+/** @type {?Promise<typeof import('../domain/region/index.js')>} */
+let _regionPromise = null;
+/** What travels over a campaign's map: read with the first change that has a campaign, never with the first page. A failed load is asked again. */
+function loadRegion() {
+  return (_regionPromise ||= import('../domain/region/index.js').catch((error) => { _regionPromise = null; throw error; }));
+}
+
 /**
  * The world-ripple half of applyEvent: AFTER the settlement event has committed
  * and persisted, propagate it into the campaign's world engine. Three best-
@@ -92,8 +98,12 @@ export function stripDerivedConfigKeys(config) {
  *      state, regional propagation, Wizard News).
  * Timestamps reuse this apply's editedAt stamp so propagation stamps no
  * wall-clock time of its own (replay is byte-identical — same args, same graph).
+ * The regional half waits for its own code (`loadRegion`): it answers with a promise that ends when the map holds the change, and it
+ * travels over the map as it stands THEN (`get`), so two changes in one breath both arrive, in their order.
+ * @returns {Promise<void>} the regional half; the other two are done when this returns
  */
-export function rippleEventThroughWorld({ afterState, campaign, event, beforeEnvelope, beforeSave, activeSaveId, afterCampaignState }) {
+export function rippleEventThroughWorld({ get, afterState, campaign, event, beforeEnvelope, beforeSave, activeSaveId, afterCampaignState }) {
+  let regional = Promise.resolve();
   if (campaign && beforeEnvelope && typeof afterState.setCampaignRegionalGraph === 'function') {
     const afterEnvelope = saveEnvelopeFor(
       activeSaveId,
@@ -101,18 +111,22 @@ export function rippleEventThroughWorld({ afterState, campaign, event, beforeEnv
       afterState.settlement,
       afterCampaignState || beforeSave?.campaignState,
     );
-    const result = propagateRegionalEvent({
-      graph: campaign.regionalGraph,
-      beforeSettlement: beforeEnvelope,
-      afterSettlement: afterEnvelope,
-      event,
-      activeSettlementId: activeSaveId,
-      visibleSettlementIds: visibleSettlementIdsForCampaign(afterState, campaign),
-      maxDepth: 2,
-      waveDecay: 0.45,
-      now: afterState.editedAt,
-    });
-    if (result.impacts.length > 0) {
+    const visibleSettlementIds = visibleSettlementIdsForCampaign(afterState, campaign);
+    regional = loadRegion().then(({ propagateRegionalEvent }) => {
+      const live = (get?.() ?? afterState).campaigns?.find((c) => String(c?.id) === String(campaign.id));
+      if (!live) return;
+      const result = propagateRegionalEvent({
+        graph: live.regionalGraph,
+        beforeSettlement: beforeEnvelope,
+        afterSettlement: afterEnvelope,
+        event,
+        activeSettlementId: activeSaveId,
+        visibleSettlementIds,
+        maxDepth: 2,
+        waveDecay: 0.45,
+        now: afterState.editedAt,
+      });
+      if (result.impacts.length === 0) return;
       afterState.setCampaignRegionalGraph(campaign.id, result.graph);
       // The canon-edit cross-settlement propagation moment — this path fired NO
       // analytics. result is a plain domain return; emit the redacted summary.
@@ -126,7 +140,7 @@ export function rippleEventThroughWorld({ afterState, campaign, event, beforeEnv
         });
         if (p) track(EVENTS.REGIONAL_PROPAGATION_APPLIED, p);
       }).catch(() => {});
-    }
+    }).catch((error) => { console.error('[settlementSlice] the change did not reach the campaign map', error); });
   }
 
   const twinDirective = campaign ? twinDirectiveForEvent(event) : null;
@@ -178,6 +192,7 @@ export function rippleEventThroughWorld({ afterState, campaign, event, beforeEnv
       }
     } catch { /* linkage is best-effort */ }
   }
+  return regional;
 }
 
 /**
@@ -274,7 +289,6 @@ export function resetSettlementIdentity(state, { preservePendingEdits = false, r
   }
   state.pendingSuccession     = null;
   state.canonEventCommandFence = null;
-  state.draftVersionHistory   = [];
   // WHOSE SESSION PUT THE WORLD IN THE EDITOR (store/persistProjection.js reads it
   // to decide whether this device keeps the draft). A swap installs a DIFFERENT
   // world, so the previous answer is stale by definition — and nulling it here

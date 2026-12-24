@@ -94,7 +94,7 @@ const OUTLOOK = Object.freeze({
     /^(\d+) institutions? supplied only irregularly over a poor road \(isolated trade\): (.*)$/,
     (m) => `${these('is', 'are', m[1])} supplied only now and then, over a poor road: ${m[2]}`) },
   'Siege: Supply Chain Disruption': { name: 'Siege: supplies cut off', impact: null,
-    line: (t) => turned(t, /^(\d+) institutions? (?:with supply disrupted by siege|critically impaired by siege): (.*)$/,
+    line: (t) => turned(t, /^(\d+) institutions? critically impaired by siege: (.*)$/,
       (m) => `The siege has cut off ${m[1] === '1' ? 'this institution\u2019s' : `these ${m[1]} institutions\u2019`} supplies: ${m[2]}`) },
   'No Trade Infrastructure': { name: 'No market', impact: 'so many cannot live without trade.',
     line: (t) => turned(t, /^Population of ([\d,]+) without any markets or trade institutions\.$/, (m) => `${counted(m[1])} people live here, and there is no market.`) },

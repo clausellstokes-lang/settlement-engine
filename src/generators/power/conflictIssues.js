@@ -262,7 +262,7 @@ export const BASE_ISSUES = Object.freeze(/** @type {Array<Omit<ConflictIssue, 'i
   ] },
   { issue: 'A boundary between their holdings', stakes: 'Ground', flag: null, cast: [], hooks: [
     'A marker post was moved in the night, and the only person who saw it done wants paying before he talks.',
-    'An old man remembers where the line ran, and both sides have sent someone to sit with him.',
+    'One man remembers where the line ran, and both sides have sent someone to sit with him.',
   ] },
   { issue: 'A marriage between the two camps that one side opposes', stakes: 'Alliance', flag: null, cast: [], hooks: [
     'The couple mean to marry whatever is decided, and want someone to carry letters between them.',

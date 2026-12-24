@@ -1,7 +1,7 @@
 {
  "about": "THE PRESUMPTION-CLASSES WALKER'S REGISTER (tests/lint/presumptionClasses.walker.test.js; BAR6-GUARD, the chair's ruling BG1 of 2026-11-16). TODAY'S DEBT, SHRINK-ONLY: one row a (file, class, line) that held a presumption-class word and declared nothing that answers it at the base. A row is [class, status at the base, the line's first 120 characters, literalHash(the whole line)]. Written ONLY by scripts/presumption-classes-door.mjs: --shrink removes the rows a cure leaves stale and lowers the ceiling; --bank debt-at-base banks only a line whose whole literal stood in its file at the base. A NEW line is never banked: it declares. THE BASE MOVED ONCE, by the twenty-fifth chair's word of 2026-12-22, from afa46d644 to the whole copy at c9cd959862: 438 lines, after the base: whole copy, December, are debt written down, not cured, and the ceiling only falls from there. No other seat edits this file or the walker (BG1); the round's close re-banks it through its door.",
  "base": "c9cd959862",
- "ceiling": 2171,
+ "ceiling": 2165,
  "rows": {
   "src/components/PrivacySettings.jsx": [
    ["goods","none","SettlementForge studies the structure of settlements (sizes, counts, conditions) and their seeds, under a pseudonym, to ","cbb6390a1936348d"]
@@ -1024,14 +1024,6 @@
   ],
   "src/data/resourceChains.js": [
    ["goods","none","Tanning requires large amounts of water for processing hides","b9ee3628536aa62f"]
-  ],
-  "src/data/resourceData.js": [
-   ["outside","none","Rare water access determines settlement survival and trade leverage. Controls caravan routes.","41ab360cc1b8165d"],
-   ["outside","none","Natural thermal springs with reputed healing properties; attracts pilgrims and the infirm","6980dd8ff546b022"],
-   ["outside","none","Medicinal thermal waters drawing pilgrims and wealthy travellers. Alum and sulphur deposits nearby.","7065e7255470f7eb"],
-   ["outside","none","Old-growth forest with religious or mystical significance; attracts druids and pilgrims","756b3fee20b4d47d"],
-   ["outside","none","Intersection of multiple trade routes; every caravan must pass through here","cadc72f23c747664"],
-   ["plenty","none","Dense forest with abundant deer, boar, and smaller game; furs and meat available","78d6b3e7855dcbc4"]
   ],
   "src/data/roadsProse.js": [
    ["office","none","Held off the ${x.dest} road by soldiers, ${x.npc} of ${x.home} was delayed a week.","38c042a174336aaa"],

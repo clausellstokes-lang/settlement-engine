@@ -174,6 +174,21 @@ describe('(ii) and (iii) the maker\'s saved page, where the door stands', () => 
     opened();
     expect(document.querySelectorAll('select').length).toBe(0);
   });
+
+  test('(D) nor among the search\'s results, which stand inside the same door (VERSIONS, 2026-12-24): nothing can be queued there, and the quill opens that person\'s page', async () => {
+    mocks.storeState.editMode = true;
+    const town = peopleTown();
+    const { container } = await draw(town, { kit: await makerKit(), props: { saveId: 's1', canAuthorNpc: true } });
+    const person = town.npcs[0].name;
+    fireEvent.change(screen.getByRole('searchbox', { name: 'Search this dossier' }), { target: { value: person } });
+    await waitFor(() => expect(container.querySelector('#sf-search-results .lk-people-person')).not.toBeNull(), { timeout: 30_000 });
+    document.querySelectorAll('.lk-people-person details').forEach((d) => { d.open = true; });
+    expect(document.querySelectorAll('.lk-people-person select').length).toBe(0);
+    expect(quills().length, 'the control: the maker\'s own marks are drawn there').toBeGreaterThan(0);
+    fireEvent.click(quills()[0]);
+    await waitFor(() => expect(document.querySelector('.lk-people-person')).toBeNull(), { timeout: 30_000 });
+    expect(screen.getByDisplayValue(person)).toBeTruthy();
+  });
 });
 
 describe('(iv) with no door the quill is exactly as before', () => {

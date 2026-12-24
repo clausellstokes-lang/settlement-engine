@@ -27,6 +27,10 @@ import { factsOf } from '../../src/domain/facts/factsOf.js';
 import { GOOD_TRADES, tradeAtWorkOf } from '../../src/domain/facts/tradeAtWork.js';
 import { EXPORTED_GOODS, goodExportedOf } from '../../src/domain/facts/goodExported.js';
 import { legitimacyCrisisOf } from '../../src/domain/facts/legitimacyCrisis.js';
+import { birthConfigWith } from '../helpers/bornUnderLawBefore.js';
+
+/** The settlements of the law before (2026-12-24): villages that still sell arms, for the arms' own pool. */
+const bornWith = birthConfigWith(['r2r-village-18', 'r2s-insurgency-village-2']);
 import { nativeSemanticNames } from '../../src/domain/content/customContentSemanticAuthority.js'; // SEAM-SCENES (2026-11-17): the picker's own names
 import { resolveGenerationWorldLaw } from '../../src/generators/generationContext.js'; // SEAM-SCENES (2026-11-17): the picker's own magic
 
@@ -111,7 +115,7 @@ beforeAll(async () => {
   const { generateSettlementPipeline } = await import('../../src/generators/generateSettlementPipeline.js');
   const { DEFAULT_CONFIG } = await import('../../src/store/configSlice.js');
   await boundary.loadGenerationLawPayloads();
-  for (const seed of SEEDS) BORN.set(seed, generateSettlementPipeline(boundary.birthConfig({ ...DEFAULT_CONFIG, ...configOf(seed) }), null, { seed, customContent: {} }));
+  for (const seed of SEEDS) BORN.set(seed, generateSettlementPipeline(bornWith({ ...DEFAULT_CONFIG, ...configOf(seed) }, seed), null, { seed, customContent: {} }));
 }, 1800000);
 
 describe('BAR6-SCENES: no scene shows a good, an ease or a traffic the town cannot give; the pressure sentence reads the town', () => {

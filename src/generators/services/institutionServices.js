@@ -1,6 +1,6 @@
-import { random as _rng } from '../../kernel/rngContext.js';
+import { keyedRoll, serviceRollSeed } from './serviceRolls.js';
 import { INSTITUTION_SERVICES } from '../../data/tradeGoodsData.js';
-import { LOCALE_SERVICE_OVERRIDES } from '../../data/servicesData.js';
+import { resolveServiceCatalogKey } from '../../data/serviceCatalogKey.js';
 // Custom-content dependency surface — institution.produces declarations.
 import { customDeps as _customDeps } from '../../lib/dependencyEngine.js';
 import {
@@ -36,6 +36,9 @@ function _customProducedServices(institution, tier, opts = {}) {
   const produced = _customDeps.contentProducedBy(institution, tier);
   if (!produced.length) return [];
   const tierChance = SERVICE_TIER_CHANCE[tier] || 0.5;
+  const seed = serviceRollSeed(opts._servicesSeed);
+  // Rolled on what the author's definitions ARE, never on what they are called: a new name moves no roll.
+  const houseKey = String(institution?.localUid || institution?.customDefinitionId || institutionName);
   const out = [];
   for (const producedEntry of produced) {
     const producedName = producedEntry.name;
@@ -65,8 +68,8 @@ function _customProducedServices(institution, tier, opts = {}) {
     const allow = opts[overrideKey];
     const enabled = allow !== undefined ? allow : true;
     if (!enabled) continue;
-    // Custom-declared production fires more reliably than a random match.
-    if (_rng() < Math.max(0.6, tierChance)) {
+    const localUid = target.localUid || producedEntry.refId; // Custom-declared production fires more reliably than a random match.
+    if (keyedRoll(seed, 'custom', houseKey, localUid || producedName) < Math.max(0.6, tierChance)) {
       out.push({
         name: producedName,
         desc: `${institutionName} produces ${producedName}`,
@@ -79,7 +82,7 @@ function _customProducedServices(institution, tier, opts = {}) {
         // Internal compatibility address used only while the service
         // orchestrator deduplicates exact projections. The persisted entity
         // receives `localUid` below and never exposes this private key.
-        _customServiceLocalUid: target.localUid || producedEntry.refId,
+        _customServiceLocalUid: localUid,
         ...(producedEntry.source === 'custom'
           ? {
               customDefinitionCategory: producedEntry.category,
@@ -92,50 +95,7 @@ function _customProducedServices(institution, tier, opts = {}) {
   return out;
 }
 
-/** A name's words of more than two letters, lower-cased. @param {string} name @returns {string[]} */
-const tokensOf = (name) => name.toLowerCase().split(/[\s'(),/-]+/).filter((token) => token.length > 2);
-/** The menu's keys, each with its words; and by its lower-cased name, the first of two that read alike. */
-const SERVICE_KEY_TOKENS = Object.keys(INSTITUTION_SERVICES).map((key) => /** @type {const} */ ([key, tokensOf(key)]));
-/** @type {Map<string, string>} */
-const SERVICE_KEY_LOWERED = new Map(SERVICE_KEY_TOKENS.map(([key]) => /** @type {const} */ ([key.toLowerCase(), key])).reverse());
-
-/**
- * The catalog key an institution NAME resolves to — the one resolver (RS-20, chair grant
- * 2026-10-30). Precedence: a dedicated INSTITUTION_SERVICES entry (exact name,
- * case-insensitive) always wins; LOCALE_SERVICE_OVERRIDES only redirects a name with NO
- * dedicated entry; the token-overlap fuzzy match is the last resort. Pure: no RNG, no
- * state. getServicesForInstitution resolves through it, and ServicesTogglePanel imports it
- * so a toggle is keyed by the menu the generator will actually read.
- * @param {string} instName
- * @returns {string|null}
- */
-export function resolveServiceCatalogKey(instName) {
-  const localeKey = LOCALE_SERVICE_OVERRIDES[instName.toLowerCase()];
-  const _exactKey = SERVICE_KEY_LOWERED.get(instName.toLowerCase());
-  let resolvedKey = _exactKey || (localeKey && INSTITUTION_SERVICES[localeKey] ? localeKey : null);
-  if (!resolvedKey) {
-    const queryTokens = tokensOf(instName);
-    let bestKey = null,
-      bestScore = 0;
-    for (const [candidateKey, candidateTokens] of SERVICE_KEY_TOKENS) {
-      let score = 0;
-      for (const candidateToken of candidateTokens)
-        for (const queryToken of queryTokens)
-          queryToken === candidateToken
-            ? (score += 2)
-            : ((candidateToken.length > 3 && queryToken.startsWith(candidateToken)) ||
-                (queryToken.length > 4 && candidateToken.startsWith(queryToken))) &&
-              (score += 1);
-      const candidateCoverage = score / (candidateTokens.length * 2),
-        bestKeyTokenCount = bestKey ? tokensOf(bestKey).length : 1,
-        bestCoverage = bestScore / (bestKeyTokenCount * 2);
-      (score > bestScore || (score === bestScore && score > 0 && candidateCoverage > bestCoverage)) &&
-        ((bestScore = score), (bestKey = candidateKey));
-    }
-    resolvedKey = bestScore > 0 ? bestKey : null;
-  }
-  return resolvedKey;
-}
+export { resolveServiceCatalogKey };
 
 /**
  * THE ONE READING of a service row's toggle, shared by the roll loop and the empty-results fallback below (TOGGLES (a),
@@ -190,6 +150,7 @@ export const getServicesForInstitution = (
   }
   const serviceDefs = INSTITUTION_SERVICES[resolvedKey],
     tierChance = SERVICE_TIER_CHANCE[tier] || 0.5,
+    seed = serviceRollSeed(overrides._servicesSeed),
     results = [],
     sortedServices = Object.entries(serviceDefs).sort((a, b) => b[1].p - a[1].p);
   if (
@@ -199,7 +160,7 @@ export const getServicesForInstitution = (
       const rollThreshold = def.p * tierChance;
       // A-11 (soak 1000 row 7): a row that speaks of a catch names its pool's inland
       // alternative; where the world law's water fact is 'none' that row is offered in its
-      // place, under the same toggle and the same roll (no draw moves).
+      // place, under the same toggle and the same roll (keyed by the entry's own name, below).
       const inland = overrides._waterAccess === 'none'
         && typeof def.inlandAlternative === 'string'
         && serviceDefs[def.inlandAlternative]
@@ -208,8 +169,8 @@ export const getServicesForInstitution = (
       const [rowName, rowDef] = inland
         ? [inland, { ...serviceDefs[inland], p: def.p }]
         : [svcName, def];
-      // A forced row lies BESIDE the rolls and never in place of one: its own roll is made as with nothing forced, so no other service moves.
-      const rolledIn = (!force || def.on) && (def.p >= 1 || _rng() < rollThreshold);
+      // A forced row lies BESIDE its roll and never in place of it. The roll is keyed by the menu's key and the entry's own name.
+      const rolledIn = (!force || def.on) && (def.p >= 1 || keyedRoll(seed, 'service', resolvedKey, svcName) < rollThreshold);
       (force || rolledIn) &&
         (!def.requiredTradeRoute || (overrides._tradeRoute || '').includes(def.requiredTradeRoute)) &&
         !results.some((row) => row.name === rowName) &&

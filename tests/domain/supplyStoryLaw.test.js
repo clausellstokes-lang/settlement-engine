@@ -15,8 +15,8 @@
  *   (L3) no import feeds a taker on its used-up ground.
  *   (L4) the seed's choice: the same seed twice tells the same story; an implied ground is on no stored field (the birth
  *        writes no land list: it runs over a frozen config).
- *   (L5) the odds hold over the census's 720 (bands below); the towns with a failed venture number 9 to 20 (the floor re-recorded at
- *        the last close, FR17: 10 -> 9, the measured count; see the arm).
+ *   (L5) the odds hold over the census's 720 (bands below); the towns with a failed venture number 3 to 25 (three standard
+ *        errors about what the odds say; see the arm), and the pick itself falls 1 time in 20 over many seeds.
  *   (BR7) THE BIRTH AND THE PRINT READ ONE STORY: the record's own gap for each source house is the story the print reads,
  *        and the birth, read again over its own product, brings no word in.
  *   (W1) THE ROUND TRIP: ten towns with an implied ground, generated again by the product's regenerate (the saved config
@@ -51,11 +51,13 @@ import path from 'node:path';
 import React from 'react';
 import { render, cleanup } from '@testing-library/react';
 import { CHAIN_INPUTS, CHAIN_RAW_INPUT, chainsOfHouse, houseInputAtHand, housesShortOf, impliedGroundsOnPage, ventureHouseOf } from '../../src/domain/facts/houseInputAtHand.js';
-import { FAMILY_NOUN, GROUND_YIELD, familyWord, groundsKeptOf, idOfHouse, impliedGroundsOf, isVentureLine, sourceStoryOf, ventureLineText, ventureMarkText, ventureOfLine, VENTURE_MARKS } from '../../src/domain/facts/supplyStory.js';
+import { FAMILY_NOUN, GROUND_YIELD, familyWord, groundsKeptOf, idOfHouse, impliedGroundsOf, isVentureLine, seedPicks, sourceStoryOf, ventureLineText, ventureMarkText, ventureOfLine, VENTURE_MARKS } from '../../src/domain/facts/supplyStory.js';
 import { ALSO_USES } from '../../src/domain/facts/houseKinds.js';
 import { HOUSE_TRADE_INPUT, houseDependenceOf, INPUT } from '../../src/data/crisisDependence.js';
 import { RESOURCE_CHAINS } from '../../src/data/goods/chains.js';
 import { subsumeTradeGoods } from '../../src/domain/region/goodsCatalog.js';
+import { WARE_OF_GOOD } from '../../src/domain/supply/goodsTownInputs.js';
+import { goodsOfListName } from '../../src/domain/supply/listNameGoods.js';
 import { rowShortOf } from '../../src/domain/display/crisisStoppedRow.js';
 import { markOnPage } from '../../src/pdf/lib/crisisMarksOnPage.js';
 import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
@@ -72,6 +74,7 @@ import { hasTradeRouteConnection } from '../../src/domain/tradeRouteSemantics.js
 import { birthPicksOn, generateResourceAnalysis, importsBroughtAtBirth, resolveNearbyCommodities } from '../../src/generators/resourceGenerator.js';
 import { getTerrainType } from '../../src/generators/terrainHelpers.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
+import { olderSettlement } from '../helpers/olderSettlement.js'; // what these pages say of a lack is read from the facts
 
 await loadGenerationLawPayloads();
 
@@ -102,7 +105,7 @@ const configOf = (seed) => {
 };
 const towns = new Map();
 /** @param {string} seed @returns {any} */
-const town = (seed) => { if (!towns.has(seed)) towns.set(seed, generateSettlementPipeline(configOf(seed), null, { seed, customContent: {} })); return towns.get(seed); };
+const town = (seed) => { if (!towns.has(seed)) towns.set(seed, generateSettlementPipeline(olderSettlement(configOf(seed)), null, { seed, customContent: {} })); return towns.get(seed); };
 
 /** @param {unknown} x an import or a word: its bracketed reason struck, lower case */
 const struck = (x) => String(x ?? '').replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
@@ -115,8 +118,10 @@ const connectedIn = (s) => hasTradeRouteConnection(String(s.config?.tradeRouteAc
 /** The source houses of a town with their stories. @param {any} s */
 const storiesOf = (s) => liveInstitutions(s).filter((i) => !!i && typeof i.name === 'string' && !i.isCustom && Object.prototype.hasOwnProperty.call(SOURCE_GROUNDS, idOfHouse(i)))
   .map((inst) => ({ inst, id: idOfHouse(inst), story: sourceStoryOf(s, inst, resourceShortageImport) }));
-/** The noun the gap line names for a word ("Timber" -> timber). @param {string} line */
-const gapGood = (line) => /^No (.+?) reach(?:es)? /.exec(line)?.[1] ?? '';
+/** The goods a gap line names ("Short of timber and iron: the shipyard."). @param {string} line */
+const gapGoods = (line) => (/^Short of (.+?): /.exec(line)?.[1] ?? '').split(/, | and /).filter(Boolean);
+/** The wares of the account that an import names. @param {string} word @returns {string[]} */
+const waresOf = (word) => (goodsOfListName(word) || []).flatMap((good) => WARE_OF_GOOD.get(good) ?? []);
 
 /** The besieged buyers the law read (its anchor). */
 const besiegedBuyers = { n: 0 };
@@ -142,7 +147,8 @@ function lawInstances(seed, s) {
     }
     if (story.story === 'idle') {
       if (!short.has(inst.name)) bad('L1 idle, unmarked', inst.name);
-      if (!/Short of /.test(mark)) bad('L1 idle, no short mark on its card (AMENDMENT 2 (B))', inst.name);
+      if (!/Short of | by the siege\.$/.test(mark)) bad( // a siege's mark stands first and alone (the owner's number 124, 2026-12-24)
+        'L1 idle, no short mark on its card (AMENDMENT 2 (B))', inst.name);
       if (!TAKERS.has(id) && RUNS_ON_BOUGHT[id] && listHolds(s, RUNS_ON_BOUGHT[id])) bad('L1 idle, its word on the imports', inst.name);
       if (story.ground && !depleted.has(story.ground)) bad('L1 idle, its ground not under Depleted', inst.name);
       if (!story.ground) bad('L2 never had it and buys nothing', inst.name);
@@ -185,14 +191,9 @@ function lawInstances(seed, s) {
     if (answer === 'missing') bad('L1 besieged buyer, its word bought and its input missing', inst.name);
     else if (houseDependenceOf(inst).includes(INPUT) && !/siege/.test(rowMarkText(s, 'house', inst) || '')) bad(`L1 besieged buyer, its word bought (${answer}) and no siege mark`, inst.name);
   }
-  // the pair: no gap line names a good beside the import of that same good's word
-  // (a taker on its used-up ground is worked out whatever the town buys for its buyers, BR4: its gap line is followed by its
-  // worked-out line, and that pair is true)
-  for (const line of lines) {
-    const good = gapGood(line);
-    const house = /^No .+? reach(?:es)? (.+)\.$/.exec(line)?.[1] ?? '';
-    const workedOut = !!house && lines.some((l) => l.startsWith(`${house.charAt(0).toUpperCase()}${house.slice(1)} is worked out.`));
-    if (good && !workedOut && (s.economicState?.primaryImports || []).some((/** @type {unknown} */ x) => struck(x) === good)) bad(`L1 "${line}" beside its import`, good);
+  // the pair: on a road that nothing shuts, no line calls short a good that comes in (a maltster, who works a surplus alone, is short wherever the food line is)
+  if (!besiegedIn(s) && connectedIn(s)) for (const line of lines) if (!/the maltster/.test(line)) for (const good of gapGoods(line)) {
+    if ((s.economicState?.primaryImports || []).some((/** @type {unknown} */ x) => struck(x) === good)) bad(`L1 "${line}" beside its import`, good);
   }
   return out;
 }
@@ -260,7 +261,7 @@ describe('BIRTH-2: the seed picks the supply story; every part of the page tells
     expect(found, 'a house whose surfaces tell two stories').toEqual([]);
   }, 1_800_000);
 
-  test('L5 · the odds hold over the census\'s 720, and a failed venture stands in 9 to 20 of its towns', () => {
+  test('L5 · the odds hold over the census\'s 720, and a failed venture stands in 3 to 25 of its towns', () => {
     let there = 0, implied = 0, ventures = 0, usedConnected = 0, boughtConnected = 0;
     expectNoSeedFailures(collectSeedFailures(CENSUS, (seed) => {
       const s = town(seed);
@@ -283,13 +284,40 @@ describe('BIRTH-2: the seed picks the supply story; every part of the page tells
     expect(there / implied, `the there-share of the implied grounds (${there} of ${implied})`).toBeLessThan(0.87);
     expect(usedConnected, 'houses that can buy in, on a used-up ground, on a connected route').toBeGreaterThan(20);
     expect(boughtConnected / usedConnected, `the bought share (${boughtConnected} of ${usedConnected}; the odds ${SUPPLY_ODDS.boughtIn} of ${SUPPLY_ODDS.outOf})`).toBeGreaterThan(0.6);
-    // THE FLOOR RE-RECORDED AT THE MEASURED COUNT (the last close, LASTCLOSE-DOORS, 2026-11-19; the chair's ruling FR17, vetoable):
-    // 10 -> 9. FAULTS-BIRTH (point 63, 5eb9f6add) read the failed venture's pick ONCE and proved a taker's implied ground by the
-    // houses that keep or yield it (the second ring): towns that had told a venture now tell a local or bought story, and the
-    // ventures over the 720 went 11 -> 9 (measured at its landing and again here at cc11c9504, with point 68's commons on top).
-    // THE ODDS STAY (FR17): the venture's own odds are unchanged; the count fell because fewer houses reach the venture's pick.
-    expect(ventures, 'the towns of the 720 with a failed venture').toBeGreaterThanOrEqual(9);
-    expect(ventures, 'the towns of the 720 with a failed venture').toBeLessThanOrEqual(20);
+    // THE BAND FROM THE ODDS (the account of goods, 2026-12-24; it was the measured count with a floor under it, 11, then 10, then 9): about
+    // 280 houses of the 720 could be a failed venture, and the seed picks 1 in 20 of them, so 14 towns are the middle and 3.6 the
+    // standard error. Three of them each way are 3 to 25. The count itself is a draw of few, and every change that lets a house reach the pick
+    // or keeps one from it draws anew. The odds themselves are held closely by the next case, over many picks.
+    expect(ventures, 'the towns of the 720 with a failed venture').toBeGreaterThanOrEqual(3);
+    expect(ventures, 'the towns of the 720 with a failed venture').toBeLessThanOrEqual(25);
+  }, 1_800_000);
+
+  test('L5 · the seed picks a failed venture 1 time in 20, whatever the house', () => {
+    const N = 20_000, se = Math.sqrt(0.05 * 0.95 / N);
+    const failures = collectSeedFailures(['potter', 'salt_works', 'carpenter_part_time', 'smelter'], (id) => {
+      let hits = 0;
+      for (let i = 0; i < N; i++) if (seedPicks(`odds-${i}`, `abandoned::${id}`, SUPPLY_ODDS.abandoned)) hits++;
+      expect(Math.abs(hits / N - 0.05), `${id}: ${hits} of ${N} picks`).toBeLessThan(4 * se);
+    });
+    expectNoSeedFailures(failures, 'the venture is picked at its odds');
+  });
+
+  test('BR7 · a new settlement: the birth over its own product brings in only what nobody here lacks', () => {
+    // THE ACCOUNT OF GOODS (2026-12-24): the birth brings hides in for a tanner before anybody has asked whether the butchers here give enough;
+    // what the account then finds plenty of leaves the list again. So a word may be brought in again only where no institution of the place
+    // lacks its ware or lives on what comes in of it.
+    /** @type {string[]} */ const found = []; let again = 0;
+    expectNoSeedFailures(collectSeedFailures(CENSUS.filter((_, i) => i % 4 === 0), (seed) => {
+      const s = /** @type {any} */ (generateSettlementPipeline(configOf(seed), null, { seed, customContent: {} }));
+      const wanted = new Set(s.economicState.supplyMarks.flatMap((/** @type {any} */ m) => m.wares));
+      for (const word of importsBroughtAtBirth(s, s._seed)) {
+        const wares = waresOf(word);
+        again += 1;
+        if (!wares.length || wares.some((w) => wanted.has(w))) found.push(`${seed} · ${word}`);
+      }
+    }), 'the new settlements of the census');
+    expect(found, 'a word that left the list though somebody here lacks its ware').toEqual([]);
+    expect(again, 'words the account took off the list').toBeGreaterThan(5);
   }, 1_800_000);
 
   test('BR8 · no view reads the seed: the record, the record without its seed, its public projection and the share veil tell one story, and it is the birth\'s pick', () => {
@@ -364,7 +392,7 @@ describe('BIRTH-2: the seed picks the supply story; every part of the page tells
     expect(SAMPLE.length, 'towns with an implied ground').toBe(12);
     expectNoSeedFailures(collectSeedFailures(SAMPLE, (seed) => {
       const a = town(seed);
-      const b = generateSettlementPipeline(configOf(seed), null, { seed, customContent: {} });
+      const b = generateSettlementPipeline(olderSettlement(configOf(seed)), null, { seed, customContent: {} });
       const tell = (/** @type {any} */ s) => JSON.stringify({ g: [...impliedGroundsOf(s).states], v: ventureHouseOf(s), st: storiesOf(s).map((x) => [x.inst.name, x.story]) });
       expect(tell(b), `${seed}: the same story twice`).toBe(tell(a));
       // the birth's site over a frozen config: it writes no field of the record's land (no implied ground is stored)
@@ -416,7 +444,7 @@ describe('LEFT-MARKS M1: ruling A, a source house beside a live ground of its ow
     for (const k of spent) land.add(k);
     return { land, spent };
   };
-  test('over the census\'s 720: beside a live ground of its kind, local and unmarked; every own ground spent, a taker worked out and marked', () => {
+  test('over the census\'s 720: beside a live ground of its kind, local and unmarked but for a siege; every own ground spent, a taker worked out and marked', () => {
     /** @type {string[]} */ const beside = []; /** @type {string[]} */ const spentAll = []; /** @type {string[]} */ const bad = [];
     expectNoSeedFailures(collectSeedFailures(CENSUS, (seed) => {
       const s = town(seed);
@@ -432,7 +460,9 @@ describe('LEFT-MARKS M1: ruling A, a source house beside a live ground of its ow
         const mark = rowMarkText(s, 'house', inst);
         if (chains.length && chains.every((/** @type {any} */ c) => spent.has(c.resourceKey)) && held.some((g) => !spent.has(g))) {
           beside.push(`${seed} · ${inst.name}`);
-          if (story !== 'local' || mark !== null) bad.push(`${seed} · ${inst.name}: beside a live ground of its kind it reads ${story}, marked "${mark}"`);
+          // SAID 2026-12-24: these houses work outside the walls. In a siege the mark says that the siege curtails them, and nothing else marks them
+          const curtailed = (s.config?.stressTypes || []).includes('under_siege') ? 'Curtailed by the siege.' : null;
+          if (story !== 'local' || mark !== curtailed) bad.push(`${seed} · ${inst.name}: beside a live ground of its kind it reads ${story}, marked "${mark}"`);
         }
         if (TAKERS.has(id) && held.length && held.every((g) => spent.has(g))) {
           spentAll.push(`${seed} · ${inst.name}`);

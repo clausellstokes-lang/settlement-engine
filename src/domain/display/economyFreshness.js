@@ -7,8 +7,8 @@
  * but reconcileSettlementChange runs NO economy pass — the derived economy
  * read-models (economicState.activeChains, availableServices, prosperity,
  * resourceAnalysis) keep their generation-time values until the next full
- * rebuild. The tabs partially compensate with live impairment overlays
- * (computeChainSets), but membership-level changes (a new granary's
+ * rebuild. The tabs partially compensate with live marks
+ * (supplyShown.js), but membership-level changes (a new granary's
  * services, a depleted resource's chain) are not re-derived.
  *
  * WHY DECLARE INSTEAD OF RE-DERIVE (the R-3 cure decision, recorded):

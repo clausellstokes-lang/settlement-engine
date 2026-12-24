@@ -95,6 +95,7 @@ import OutputContainer from '../../src/components/OutputContainer.jsx';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { withPublicProse } from '../../src/domain/display/publicProse.js';
 import { composePublicProse } from '../../src/components/new/publicProseCompose.js';
+import { VERSIONS } from '../../src/copy/versions.js';
 
 /** A line long enough to be READ rather than glanced at — `chromeFontSize`'s own bound. */
 const MIN_CHARS = 45;
@@ -120,9 +121,9 @@ const SHORT_PANELS = Object.freeze({
   // FIXTURE FACT (FIX 3, SEAT-FIX-3 (b)(2)): the maker's own DM notes, on a save that holds no notes, are the heading and the
   // Save notes control alone. The maker's walk only (the shared page draws no Notes).
   dm_notes: { text: 'DM notesSave notes', makerOnly: true },
-  // RE-AIMED 2026-12-22 (RUN 2; PHONE VIEW 1, 2d17f23a96): at a phone's width Versions is read, not changed, so on a save that holds no
-  // snapshot it is the heading and its one line. The desk keeps the 100-character floor.
-  versions: { text: 'VersionsNo snapshots yet.', makerOnly: true, phoneOnly: true },
+  // RE-AIMED 2026-12-24 (VERSIONS): at a phone's width Versions is read, not changed: on a save that holds no version it is the heading and
+  // its three lines, letter for letter. The desk keeps the 100-character floor.
+  versions: { text: `${VERSIONS.title}${VERSIONS.lead}${VERSIONS.restoreLine}${VERSIONS.none}`, makerOnly: true, phoneOnly: true },
   // The chair's ruling of 2026-12-20 (CURES AFTER 19, R7; RUMORS 1 unit 3, 474506ef12): the closed doors' mark is the whole form of the
   // Rumours & News panel on a walk that is not the maker's own saved page. Its 17 characters stopped this walk at that tab from 2026-12-14.
   // NAMED (FIX 3, SEAT-FIX-3 (b)(6)): on the shared walk the Rumours view's one line is this mark, measured as a short form; the
@@ -913,7 +914,7 @@ const DESKTOP_BASELINE = Object.freeze({
   "Summary/Crisis": { measured: 15, sub14: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
   "Notes/DM notes": { measured: 2, sub14: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
   "Notes/Campaign context": { measured: 1, sub14: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
-  "Notes/Versions": { measured: 1, sub14: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
+  "Notes/Versions": { measured: 3, sub14: 0 }, // 1 -> 3 (VERSIONS, 2026-12-24: the page's two lines, and the one of an empty list) // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
 });
 
 /**
@@ -1131,7 +1132,7 @@ const MOBILE_BASELINE = Object.freeze({
   "Summary/Crisis": { prose: 14, chrome: 0, sub14: 0, sub12: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
   "Notes/DM notes": { prose: 2, chrome: 0, sub14: 0, sub12: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
   "Notes/Campaign context": { prose: 1, chrome: 0, sub14: 0, sub12: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
-  "Notes/Versions": { prose: 2, chrome: 0, sub14: 0, sub12: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
+  "Notes/Versions": { prose: 4, chrome: 0, sub14: 0, sub12: 0 }, // 2 -> 4 (VERSIONS, 2026-12-24: the head and the page's three lines) // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
 });
 
 describe('THE PHONE FLOORS — every dossier view', () => {

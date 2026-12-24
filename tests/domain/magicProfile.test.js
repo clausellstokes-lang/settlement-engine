@@ -4,6 +4,7 @@
  * Pin facet directions + envelope shape + no-mutation + smoke.
  */
 
+import { FORTUNE_LAW_CONFIG_KEY, GOODS_ACCOUNT_LAW_VERSION } from '../../src/domain/fortune/fortuneLaw.js';
 import { describe, it, expect } from 'vitest';
 import {
   deriveMagicProfile,
@@ -120,9 +121,10 @@ describe('institutionalControl', () => {
   });
 
   it('keeps current custom arcane and healing display names presentation-only', () => {
+    // a roster that stands and holds no house of magic: an empty one says nothing of the place, and reads as the world's own level
     const base = {
       config: { magicLevel: 'moderate' },
-      institutions: [],
+      institutions: [{ name: 'Town hall' }],
       powerStructure: { factions: [] },
     };
     const namesakes = [
@@ -138,11 +140,11 @@ describe('institutionalControl', () => {
     const baseline = deriveMagicProfile(base);
     const custom = deriveMagicProfile({
       ...base,
-      institutions: currentCustom,
+      institutions: [...base.institutions, ...currentCustom],
     });
     const legacy = deriveMagicProfile({
       ...base,
-      institutions: namesakes,
+      institutions: [...base.institutions, ...namesakes],
     });
 
     expect(custom.availability).toBe(baseline.availability);
@@ -214,6 +216,13 @@ describe('summarizeMagic()', () => {
     for (const line of lines) {
       expect(line.length).toBeGreaterThan(0);
     }
+  });
+
+  it('says no price where the settlement states what its services cost', () => {
+    const older = summarizeMagic({ config: { magicLevel: 'moderate' } });
+    const priced = summarizeMagic({ config: { magicLevel: 'moderate', [FORTUNE_LAW_CONFIG_KEY]: GOODS_ACCOUNT_LAW_VERSION } });
+    expect(older.filter((line) => line.startsWith('Price: '))).toHaveLength(1);
+    expect(priced).toEqual(older.map((line) => line.replace(/^Price: [^.]+\. /, '')));
   });
 });
 

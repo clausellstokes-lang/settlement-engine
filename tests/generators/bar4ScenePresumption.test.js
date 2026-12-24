@@ -19,6 +19,7 @@ import { ARRIVAL_SENSES } from '../../src/data/arrivalProse.js';
 import { createPRNG } from '../../src/kernel/prng.js';
 import { clearActiveRng, setActiveRng } from '../../src/kernel/rngContext.js';
 import { factsOf } from '../../src/domain/facts/factsOf.js';
+import { birthConfigWith } from '../helpers/bornUnderLawBefore.js';
 // RE-KEYED 2026-12-23 (RUN 14; the forge's figures were set for the opening, and every seed deals another settlement): r2r-hamlet-12 -> 81, the lowest whose arrival draws the saws' rasp line on the named stream (81 137 306 of 400); the four plain cloth lines are reached by two named towns beside the census's (below)
 
 const SIZES = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
@@ -63,6 +64,7 @@ const HOUSE_AT_WORK_LEFT = Object.freeze(/** @type {string[]} */ ([]));
 /** @type {Map<string, { town: any, lines: string[] }>} */
 const BORN = new Map();
 /** @type {any} */ let born0 = null;
+/** @type {any} */ let bornBefore = null;
 
 beforeAll(async () => {
   const boundary = await import('../../src/domain/density/densityCreateBoundary.js');
@@ -70,12 +72,15 @@ beforeAll(async () => {
   const { DEFAULT_CONFIG } = await import('../../src/store/configSlice.js');
   const { generalDeskLines } = await import('../../src/components/new/generalDeskRead.js');
   await boundary.loadGenerationLawPayloads();
-  born0 = (/** @type {string} */ seed) => {
-    const town = generateSettlementPipeline(boundary.birthConfig({ ...DEFAULT_CONFIG, ...configOf(seed) }), null, { seed, customContent: {} });
+  /** @param {string} seed @param {(config: any, seed: string) => any} [birth] */
+  const bornOf = (seed, birth = boundary.birthConfig) => {
+    const town = generateSettlementPipeline(birth({ ...DEFAULT_CONFIG, ...configOf(seed) }, seed), null, { seed, customContent: {} });
     let desk = [];
     try { desk = stringsOf(generalDeskLines(town, { publicDossier: false, playerView: false, tier: town?.tier })); } catch { /* a desk that throws prints nothing */ }
     return { town, lines: [String(town.arrivalScene || ''), ...desk] };
   };
+  born0 = (/** @type {string} */ seed) => bornOf(seed);
+  bornBefore = (/** @type {string} */ seed) => bornOf(seed, birthConfigWith([seed]));
   for (const seed of SEEDS) BORN.set(seed, born0(seed));
 }, 1800000);
 
@@ -250,7 +255,9 @@ describe('kind A1: no arrival or overview line shows what the town\'s present st
     // 2026-12-22: no census town of today draws the stonecutters' chisels on the sixty streams; r2r-hamlet-81, the lowest hamlet that does, stands beside them
     // 2026-12-23 (RUN 14): nor any that draws the cloth sense's four plain lines; r2r-village-313 (the seam, the counter, the cord) and
     // r2s-wartime-village-24 (the doorway), the lowest found of 1,600 r2r hamlets, villages, thorps and towns and 1,860 under a crisis
-    const reached = [...BORN.values(), born0('r2r-hamlet-81'), born0('r2r-village-313'), born0('r2s-wartime-village-24')];
+    const reached = [...BORN.values(), born0('r2r-hamlet-81'), born0('r2r-village-313'), born0('r2s-wartime-village-24'),
+      // 2026-12-24: the census towns of the law before that draw the pots, the herb stalls, the arcane street and the cloth's seam and counter
+      ...['r2r-village-34', 'r2r-town-14', 'r2s-plague_onset-village-1', 'r2r-village-313'].map((seed) => bornBefore(seed))];
     const unproved = twins.filter((/** @type {any} */ x) => !reached.some(({ town: born, lines }) => {
       // a town whose scene speaks from this pool (its sense and its field the ones the slot draws from), or, for a `lines` pool no
       // census town reaches, a town of the same sense that speaks from its `dominant` pool, its trade words struck

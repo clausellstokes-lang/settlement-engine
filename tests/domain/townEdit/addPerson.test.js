@@ -5,6 +5,7 @@
  * has used. T6: no hide and no maker's word is written. T7: the change cannot set how a person looks, talks or fidgets.
  */
 import { beforeAll, describe, expect, test, vi } from 'vitest';
+import { placeFaults } from '../../helpers/placesHold.js';
 import { expectAbsentWithAnchor } from '../../helpers/anchoredNegatives.js';
 
 vi.mock('../../../src/lib/civility.js', async (load) => {
@@ -213,7 +214,7 @@ describe('town editor: add a person', () => {
     expect(add('Hilde Brook').ok).toBe(true);
   });
 
-  test('A3: the newcomer takes the rank after the last where the forge ranks every member of the power (three at most), and the importance band of its best rank', () => {
+  test('A3 (RE-AIMED 2026-12-24, RANKS B): the newcomer\'s place is worked out by the one sum, as everybody\'s is, with the importance band of its best rank', () => {
     let ranked = 0;
     let unranked = 0;
     for (const town of towns) {
@@ -225,13 +226,8 @@ describe('town editor: add a person', () => {
         expect(result.ok, `${town.label} ${house.name}: ${result.code}`).toBe(true);
         expect(unlistedDifferences(s, result.town.settlement, result.delta), town.label).toEqual([]);
         const card = result.town.settlement.npcs.find((n) => n.id === result.delta[0].thing.id);
-        for (const m of card.memberships) {
-          const ranks = s.npcs.flatMap((p) => (p.memberships || []).filter((x) => x.power === m.power).map((x) => x.rank));
-          const every = ranks.every((r) => Number.isInteger(r)) && ranks.length < 3;
-          const expected = every ? (ranks.length ? Math.max(...ranks) + 1 : 1) : null;
-          expect(m.rank, `${town.label} ${house.name} in ${m.power}`).toBe(expected);
-          if (expected === null) unranked += 1; else ranked += 1;
-        }
+        expect(placeFaults(result.town.settlement), `${town.label} ${house.name}`).toEqual([]);
+        for (const m of card.memberships) if (m.rank === null) unranked += 1; else ranked += 1;
         const best = card.memberships.reduce((acc, m) => (Number.isInteger(m.rank) && (acc === null || m.rank < acc) ? m.rank : acc), null);
         expect(card.importance).toBe(best === null ? 'minor' : rungBandsForTier(s.tier)[RUNG_KEYS[best - 1]]);
       }

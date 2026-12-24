@@ -1,8 +1,5 @@
 /**
- * versionsView.js: VERSIONS' READS, moved out of VersionsTab.jsx (LOOK NOTES B 1, 2026-12-15): a snapshot's time and
- * its printed name. `buildVersionTimeline` stays in VersionsTab.jsx, where its reads are registered
- * (tests/lint/observedShapeReaders.walker.test.js reads them there). The generation receipt left the page with NEW WORDS
- * 16 (sheet 10 row 1175); the receipt stays on the record and in the print.
+ * versionsView.js: VERSIONS' READS: a version's time and its printed name, as the page's line, the preview's bar and the Chronicle print them.
  */
 import { EMPTY_VALUE } from '../theme.js';
 import { formatDate } from '../gallery/galleryUtils.js';
@@ -30,3 +27,9 @@ export function formatTs(ts) {
   const two = (n) => String(n).padStart(2, '0');
   return `${formatDate(d)}, ${two(d.getHours())}:${two(d.getMinutes())}`;
 }
+
+/** @typedef {import('./versionPreview.js').Version} Version */
+/** What stands after a version's time on its line: a snapshot's name, or the word for one; nothing after a daily one. @param {Version} v @returns {string} */
+export const nameOf = (v) => (v.kind === 'daily' ? '' : shownLabel(v.name));
+/** A version in one line, with its name where it has one. @param {Version} v @returns {string} */
+export const wordsOf = (v) => [formatTs(v.at), v.name ? shownLabel(v.name) : ''].filter(Boolean).join(' \u00b7 ');

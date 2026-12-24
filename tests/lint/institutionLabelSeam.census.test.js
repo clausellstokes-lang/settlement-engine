@@ -74,7 +74,6 @@ const SEAM_MODULE = 'institutionDisplayName';
 const THREADED = Object.freeze({
   'src/components/primitives/InstitutionLink.jsx': 'every inline institution trigger and its title',
   'src/components/new/SummaryTab.jsx': 'the Summary roster pills',
-  'src/components/new/serviceComponents.jsx': "the service row's name",
   'src/components/compendium/CatalogTabs.jsx': "the Compendium's institution catalogue",
   'src/components/new/tabs/EconomicsTab.jsx': 'the "Via:" institution attribution',
   'src/components/new/SupplyChainsPanel.jsx': "the chain's processing-institution node",
@@ -92,10 +91,6 @@ const THREADED = Object.freeze({
  * @type {Readonly<Record<string, { count: number, why: string }>>}
  */
 const ALLOWED_RAW_READS = Object.freeze({
-  'src/components/changeLog/keptCards.jsx': {
-    count: 1,
-    why: 'finds the house a change removed among the page\'s own entries by the name it is stored under; the card it draws prints the name through the page\'s own seam',
-  },
   'src/components/primitives/InstitutionLink.jsx': {
     count: 1,
     why: 'resolveInstitutionByName LOOKS THE INSTITUTION UP in settlement.institutions, which stores the raw catalogue key',
@@ -113,6 +108,14 @@ const ALLOWED_RAW_READS = Object.freeze({
   'src/components/townPages/TownPersonPage.jsx': {
     count: 1,
     why: 'a PRESENCE TEST in the affiliation\'s pick: a standing house without a name is left out; the two lines beneath sort by and print the name through the seam',
+  },
+  'src/components/new/tabs/InstitutionsTab.jsx': {
+    count: 1,
+    why: 'asks what the institution lacks (`supplyShown.js`) by the name it is stored under; it is not printed',
+  },
+  'src/components/new/tabs/institutionsView.js': {
+    count: 1,
+    why: 'the same question for the page\'s search and counts; it is not printed',
   },
   'src/pdf/sections/EconomicsTrade.jsx': {
     count: 1,
@@ -204,7 +207,8 @@ describe('the institution label seam — the roster holds', () => {
     // 14 -> 13 (2026-11-22, DAILY-3 U4b): the Daily Life tab prints NO institution name any more. Its one seam call, the
     // institution anchors in the day's prose, left with buildLocalDailyLifeNarrative (text no page prints since point 95).
     // 13 -> 12 (2026-12-22, LINKS 2): the small page of a house left, and its heading with it (institutionProfile.js).
-    expect(Object.keys(THREADED)).toHaveLength(12);
+    // 12 -> 11 (2026-12-24, GOODS 3): `serviceComponents.jsx` left; the Services page draws its rows itself.
+    expect(Object.keys(THREADED)).toHaveLength(11);
   });
 });
 
@@ -239,6 +243,7 @@ describe('the institution label seam — the habitat is exactly the frozen one',
       expect(row.why.length, file).toBeGreaterThan(20);
       expect(row.count, file).toBeGreaterThan(0);
     }
+    // 6 -> 8 (2026-12-24, the owner's number 124): the two questions of what an institution lacks, asked by its stored name.
     // 3 -> 4 (2026-10-30, T1-14): the Institutions tab's join key and React key.
     // 4 -> 5 (2026-11-10, COMPENDIUM-INSTITUTIONS H7): the Compendium's facts module's registry
     // lookup key (the owner's word on the Institutions page; its row above carries the reason).
@@ -246,7 +251,8 @@ describe('the institution label seam — the habitat is exactly the frozen one',
     // src/domain/compendium/institutionFacts.js, outside this census's trees; a shrink.
     // 4 -> 5 (2026-12-22, TownPersonPage.jsx): a presence test alone, its row above carries the reason; the name prints through the seam.
     // 5 -> 6 (2026-12-23, CHRONICLE 1): the change log finds a removed house by its stored name; its row above carries the reason.
-    expect(Object.keys(ALLOWED_RAW_READS)).toHaveLength(6);
+    // 8 -> 7 (2026-12-24, CHRONICLE 2): the Chronicle reads the page itself and finds no house by its stored name.
+    expect(Object.keys(ALLOWED_RAW_READS)).toHaveLength(7);
   });
 });
 

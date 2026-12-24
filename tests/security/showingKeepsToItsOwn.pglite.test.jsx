@@ -24,7 +24,7 @@ const OWNER = '00000000-0000-0000-0000-0000000217a0';
 /** What reached the row, in order: 'read', 'hides', 'record', and each refusal as `refused <what>`. */
 const H = vi.hoisted(() => ({
   log: /** @type {string[]} */ ([]), q: /** @type {any} */ (null), refuse: /** @type {(what: string, nth: number) => boolean} */ (() => false),
-  before: /** @type {(what: string, nth: number) => Promise<unknown>} */ (async () => {}), count: /** @type {Record<string, number>} */ ({}), unseen: false,
+  before: /** @type {(what: string, nth: number) => Promise<unknown>} */ (async () => {}), count: /** @type {Record<string, number>} */ ({}), restore: /** @type {(args: any) => Promise<any>} */ (async () => null), unseen: false,
 }));
 vi.mock('../../src/lib/supabase.js', () => {
   const JSON_COLUMNS = ['data', 'campaign_state', 'version_history', 'gallery_member_overrides'];
@@ -41,6 +41,7 @@ vi.mock('../../src/lib/supabase.js', () => {
     }
     if (what === 'read') H.log.push(what);
     if (what === 'read' && H.unseen) return { data: [], error: null };
+    if (/\bdata\b/.test(b.columns || '')) return { data: (await H.q('select to_jsonb(t) as j from public.settlements t where id = $1', [b.id])).map((/** @type {any} */ x) => x.j), error: null };
     return { data: await H.q('select id, gallery_member_overrides, is_public, public_slug, unlisted_slug from public.settlements where id = $1', [b.id]), error: null };
   };
   const builder = (/** @type {string} */ table) => {
@@ -54,7 +55,17 @@ vi.mock('../../src/lib/supabase.js', () => {
     return b;
   };
   const session = { user: { id: '00000000-0000-0000-0000-0000000217a0' } };
-  return { isConfigured: true, supabase: { from: (/** @type {string} */ t) => builder(t), rpc: () => Promise.resolve({ data: null, error: null }),
+  return { isConfigured: true, supabase: { from: (/** @type {string} */ t) => builder(t), rpc: async (/** @type {string} */ name, /** @type {any} */ args) => {
+    if (name === 'restore_settlement_state') {
+      const nth = (H.count.record = (H.count.record || 0) + 1);
+      await H.before('record', nth);
+      if (H.refuse('record', nth)) { H.log.push('refused record'); return { data: null, error: { message: 'refused' } }; }
+      const data = await H.restore(args);
+      H.log.push('record');
+      return { data, error: null };
+    }
+    return { data: null, error: null };
+  },
     auth: { getUser: () => Promise.resolve({ data: { user: session.user }, error: null }), getSession: () => Promise.resolve({ data: { session }, error: null }),
       onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }) } } };
 });
@@ -64,6 +75,8 @@ vi.mock('../../src/kernel/prng.js', async (importOriginal) => ({
 
 const { createSettlementSlice } = await import('../../src/store/settlementSlice.js');
 const { activateOutboxOwner } = await import('../../src/store/outbox.js');
+const { layWholeState } = await import('../../src/store/wholeStateWrite.js');
+const { layVersion } = await import('../../src/domain/versions/layVersion.js');
 const { writeShareVeil, readShareVeil, CARD_KINDS } = await import('../../src/domain/display/galleryVeil.js');
 const { applyFactionRenameToSettlement } = await import('../../src/domain/factionRename.js');
 const { galleryMemberKey } = await import('../../src/domain/display/publicSafe.js');
@@ -79,6 +92,10 @@ const clone = (/** @type {any} */ v) => JSON.parse(JSON.stringify(v));
 beforeAll(async () => {
   served = await servedRoads((await chainDb()).db);
   H.q = served.q;
+  H.restore = async (args) => {
+    await served.db.exec(`set test.uid = '${OWNER}'; set role authenticated;`);
+    try { return (await served.q('select public.restore_settlement_state(p_settlement => $1, p_seen => $2, p_state => $3::jsonb) as r', [args.p_settlement, args.p_seen, JSON.stringify(args.p_state)]))[0].r; } finally { await served.db.exec("reset role; set test.uid = '';"); }
+  };
   const { generateSettlementPipeline } = await import('../../src/generators/generateSettlementPipeline.js');
   // a settlement of today: the power in its seat stands on the page by its own row, words and all
   // RE-KEYED 2026-12-23 from pins-store-regen-5 (3d53e4737e, what stands where, re-dealt the houses: its kept person stays at their place) to the
@@ -114,6 +131,8 @@ async function shared(overrides, { rec = town, mine = overrides } = {}) {
   };
   return { id, store, row, page };
 }
+/** A version in which nothing was closed, laid back by the page's own road (VERSIONS, 2026-12-24). @param {{ id: string, store: any }} t @param {any} then */
+const restoreTo = (t, then) => layWholeState(t.store.getState, (f) => t.store.setState(f), t.id, (row) => layVersion({ name: then.name, tier: then.tier, data: clone(then), dossier_edits: [], narration: null, closed: [] }, row));
 /** Nothing more reaches the row; `landed`: and the record has. */
 const settled = async (landed = true) => {
   if (landed) await vi.waitFor(() => expect(H.log.some((x) => x.endsWith('record'))).toBe(true), { timeout: 20_000 });
@@ -303,15 +322,14 @@ describe('(5) a tie and a rumour', () => {
     expect(!!now.tension).toBe(same);
   }, 120_000);
 
-  it.each([['joins two others', true], ['joins the same two', false]])('a snapshot restored whose tie %s', async (_name, others) => {
+  it.each([['joins two others', true], ['joins the same two', false]])('a version restored whose tie %s', async (_name, others) => {
     const id = town.relationships.find((/** @type {any} */ t) => t.tension && ![DEBT, 'political'].includes(t.type)).id;
     const rec = clone(town);
     rec.population += 1;
     if (others) { rec.npcs.find((/** @type {any} */ n) => n.id === tieAt(rec, id).from).name = 'Zq Later'; tieAt(rec, id).npc1Name = 'Zq Later'; }
     const t = await shared(of({ [`field:relationship:${id}:tension`]: false }), { rec });
     expect(tieAt((await t.page()).data, id).tension).toBeTruthy();
-    t.store.setState((/** @type {any} */ d) => { d.savedSettlements[0].versionHistory = [{ id: 'snap-1', ts: 1, label: 'Before', settlement: clone(town) }]; });
-    expect((await t.store.getState().revertToSnapshot({ saveId: t.id, snapshotId: 'snap-1' })).ok).toBe(true);
+    expect((await restoreTo(t, town)).told).toBe('done');
     await settled();
     const back = tieAt((await t.page()).data, id);
     expect(back.npc1Name).toBe(tieAt(town, id).npc1Name);
@@ -392,14 +410,13 @@ describe('(6) a showing stands for the words it was made on', () => {
     }
   }, 120_000);
 
-  it('a snapshot restored whose event says other words: not served', async () => {
+  it('a version restored whose event says other words: not served', async () => {
     const id = CARD_KINDS.event.idOf(town.history.historicalEvents.find((/** @type {any} */ e) => e.description));
     const rec = clone(town);
     eventAt(rec, id).description = 'Zq told another way.';
     const t = await shared(OPEN(id, false), { rec });
     expect(eventAt((await t.page()).data, id).description).toBe('Zq told another way.');
-    t.store.setState((/** @type {any} */ d) => { d.savedSettlements[0].versionHistory = [{ id: 'snap-1', ts: 1, label: 'Before', settlement: clone(town) }]; });
-    expect((await t.store.getState().revertToSnapshot({ saveId: t.id, snapshotId: 'snap-1' })).ok).toBe(true);
+    expect((await restoreTo(t, town)).told).toBe('done');
     await settled();
     const back = eventAt((await t.page()).data, id);
     expect(back.name).toBe(eventAt(town, id).name);
@@ -433,7 +450,7 @@ describe('(6) a showing stands for the words it was made on', () => {
     ['a house', 'institution', 'description', (/** @type {any} */ rec) => rec.institutions[0], 'desc'],
     ['a power', 'faction', 'description', (/** @type {any} */ rec) => rec.powerStructure.factions[0], 'desc'],
     ['a quarrel', 'conflict', 'stakes', (/** @type {any} */ rec) => rec.conflicts[0], 'stakes'],
-  ])('a snapshot restored: %s that says other words is not served, one that says the same is', async (_what, kind, field, pick, home) => {
+  ])('a version restored: %s that says other words is not served, one that says the same is', async (_what, kind, field, pick, home) => {
     for (const same of [false, true]) {
       const older = { ...clone(town), conflicts: [clone(QUARREL)] };
       pick(older)[home] = 'Zq old words.';
@@ -443,8 +460,7 @@ describe('(6) a showing stands for the words it was made on', () => {
       const id = CARD_KINDS[kind].idOf(pick(rec));
       const t = await shared(of({ [`class:${kind}:${field}`]: true, [`field:${kind}:${id}:${field}`]: false }), { rec });
       expect(JSON.stringify((await t.page()).data), 'the control').toContain(same ? 'Zq old words.' : 'Zq new words.');
-      t.store.setState((/** @type {any} */ d) => { d.savedSettlements[0].versionHistory = [{ id: 'snap-1', ts: 1, label: 'Before', settlement: older }]; });
-      expect((await t.store.getState().revertToSnapshot({ saveId: t.id, snapshotId: 'snap-1' })).ok).toBe(true);
+      expect((await restoreTo(t, older)).told).toBe('done');
       await settled();
       const page = await t.page();
       expect(page.data.population).toBe(older.population);

@@ -126,7 +126,9 @@ describe('TAIL-TIES-2 batch 1', () => {
   it('NOT (T3): no passed threat while one stands; nobody from outside under a siege; KEEP: the calm alliance', () => {
     // RE-AIMED BY THE NEW KINDS (TIES 3, the owner's order of 2026-12-21): r2r-hamlet-9 (a monster presses) holds no
     // alliance now; r2r-hamlet-10 is the lowest r2r-hamlet with a threat standing and an alliance drawn
-    const passed = collectSeedFailures(['r2r-thorp-40', 'r2r-city-47', 'r2r-hamlet-16', 'r2r-hamlet-36'], (seed) => {
+    // RE-AIMED 2026-12-24 (RANKS: the final places re-deal who is tied to whom): r2r-hamlet-36 draws no alliance now; r2r-hamlet-9 is the lowest r2r-hamlet a monster
+    // presses with an alliance drawn
+    const passed = collectSeedFailures(['r2r-thorp-40', 'r2r-city-47', 'r2r-hamlet-16', 'r2r-hamlet-9'], (seed) => {
       const s = town(seed);
       expect(ties(s).filter((t) => /threat that has since passed|The threat that brought .* is gone/.test(tieText(t))).map(tieText), seed).toEqual([]);
       expect(ties(s).some((t) => t.archetypeKey === 'wary_alliance'), `${seed}: the alliance still stands`).toBe(true);

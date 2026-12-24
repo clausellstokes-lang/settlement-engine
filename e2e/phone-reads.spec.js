@@ -27,7 +27,7 @@ const TABLET_EDGE = { width: 601, height: 900 };
 const DESK = { width: 1440, height: 900 };
 
 /** The words a changing control's spoken name starts with. */
-export const CHANGING = /^(Edit|Hide|Show|Hidden from readers|Add|Reroll|Roll|Regenerate|Pin|Pinned|Unpin|Rename|Remove|Delete|Mark Canon|Canonize|Reset|Revert|Stop|Share|Update|New link|Make new link|Apply|Take a snapshot|Move|Record|Import|Discard|Commit)\b/;
+export const CHANGING = /^(Edit|Hide|Show|Hidden from readers|Add|Reroll|Roll|Regenerate|Pin|Pinned|Unpin|Rename|Remove|Delete|Mark Canon|Canonize|Reset|Revert|Stop|Share|Update|New link|Make new link|Apply|Take a snapshot|Restore|Move|Record|Import|Discard|Commit)\b/;
 /**
  * LET OFF BY NAME (the chair's ruling of 07:51 UTC on 2026-12-20): a control stays at a phone's width if it takes back what others
  * can see, so the end of a share stays where it stood (the Sharing page's Actions, a locked town's card).

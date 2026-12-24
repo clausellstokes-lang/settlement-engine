@@ -202,10 +202,9 @@ function withoutEditKeys(settlement) {
  * registry are the owner's own working save state and never leave it (EM-B3a;
  * design §11 "edits do not travel"; ARCH §3 "a personal backup export omits them
  * under the same rule"). This is the SAVED-SETTLEMENT seam through which either key
- * could leave the account — every public projection already drops them by name — and
- * it reaches EVERY settlement the entry carries: the live one, and every settlement
- * its `versionHistory` nests, which `revertToSnapshotAction` can promote back onto
- * the live record (EM-B3e). ⛔ IT IS NO LONGER THE ONLY SEAM: a paused campaign parks
+ * could leave the account — every public projection already drops them by name. An
+ * entry carries ONE settlement: no kept version of it travels in a file
+ * (`exportSeedStrip.js :: saveEntryWithoutSeed` leaves any out). ⛔ IT IS NO LONGER THE ONLY SEAM: a paused campaign parks
  * a whole settlement per member in its pre-interval undo cursor, and the campaigns
  * half is veiled below by `withoutParkedSnapshotEditState` (EM-B3f).
  *
@@ -222,30 +221,12 @@ function withoutEditKeys(settlement) {
  * at zero. Presence is likewise inferred from the destructure's own result.
  *
  * @param {Record<string, any>} entry a save envelope
- * @returns {Record<string, any>} the same entry, or a copy whose settlement and whose nested snapshots lost both keys
+ * @returns {Record<string, any>} the same entry, or a copy whose settlement lost both keys
  */
 function withoutEditState(entry) {
-  const { settlement: liveSettlement, versionHistory: history } = /** @type {Record<string, any>} */ (entry || {});
-  const nextSettlement = withoutEditKeys(liveSettlement);
-  let nextHistory = history;
-  if (Array.isArray(history)) {
-    let moved = false;
-    const mapped = history.map((element) => {
-      if (!element || typeof element !== 'object' || Array.isArray(element)) return element;
-      const { settlement } = /** @type {Record<string, any>} */ (element);
-      const scrubbed = withoutEditKeys(settlement);
-      if (scrubbed === settlement) return element;
-      moved = true;
-      return { ...element, settlement: scrubbed };
-    });
-    if (moved) nextHistory = mapped;
-  }
-  if (nextSettlement === liveSettlement && nextHistory === history) return entry;
-  return {
-    ...entry,
-    ...(nextSettlement === liveSettlement ? {} : { settlement: nextSettlement }),
-    ...(nextHistory === history ? {} : { versionHistory: nextHistory }),
-  };
+  const { settlement } = /** @type {Record<string, any>} */ (entry || {});
+  const next = withoutEditKeys(settlement);
+  return next === settlement ? entry : { ...entry, settlement: next };
 }
 
 /** @param {unknown} value @returns {boolean} true when value is a non-array object */
@@ -565,13 +546,22 @@ export function buildAccountExport(state = {}) {
  * JSON. If export-only service history alone would cross the import safety cap,
  * the restorable account core and the complete non-importable service history
  * become two clearly named JSON files. No records are truncated.
+ *
+ * THE CHRONICLES (CHRONICLE 2) stand beside their settlements as plain text, `state.chronicles` by the settlement's id. No import reads them back, so they
+ * never stand in the way of one: where the file would be too large with them they go into a file of their own.
  */
 export function planAccountExportDownloads(state = {}) {
   const payload = buildAccountExport(state);
   const accountFilename = exportFilename(payload.profile?.email);
-  const combinedJson = JSON.stringify(payload, null, 2);
+  const told = chroniclesOf(state, payload);
+  const combinedJson = JSON.stringify(told ? { ...payload, settlements: told.beside } : payload, null, 2);
   if (accountTransferByteLength(combinedJson) <= MAX_IMPORT_BYTES) {
     return [{ filename: accountFilename, json: combinedJson, importable: true }];
+  }
+
+  if (told) {
+    return [...planAccountExportDownloads({ ...state, chronicles: null }), { filename: accountFilename.replace(/\.json$/, '-chronicles.json'), importable: false,
+      json: JSON.stringify({ format: 'settlementforge.chronicles', formatVersion: 1, exportedAt: payload.exportedAt, account: { email: payload.profile?.email || null }, settlements: told.alone }, null, 2) }];
   }
 
   const serviceFilename = accountFilename.replace(/\.json$/, '-service-records.json');
@@ -596,6 +586,17 @@ export function planAccountExportDownloads(state = {}) {
     { filename: accountFilename, json: accountJson, importable: true },
     { filename: serviceFilename, json: serviceJson, importable: false },
   ];
+}
+
+/** The settlements with their Chronicles beside them, and the Chronicles alone; null where there are none. @param {any} state @param {any} payload */
+function chroniclesOf(state, payload) {
+  const chronicles = /** @type {Record<string, string[]> | null | undefined} */ (state.chronicles);
+  if (!chronicles || !Object.values(chronicles).some((lines) => lines.length)) return null;
+  const of = (/** @type {any} */ entry) => chronicles[String(entry?.id)] || [];
+  return {
+    beside: payload.settlements.map((/** @type {any} */ entry) => (of(entry).length ? { ...entry, chronicle: of(entry) } : entry)),
+    alone: payload.settlements.filter((/** @type {any} */ entry) => of(entry).length).map((/** @type {any} */ entry) => ({ id: entry.id, name: entry.name, chronicle: of(entry) })),
+  };
 }
 
 /** Slugify an email into a safe filename stem. */
@@ -641,7 +642,7 @@ export function downloadAccountExport(state = {}) {
 export const DELETION_GRACE_DAYS = 7;
 
 /**
- * WHY NOTHING WAS EXPORTED, IN ONE OF SIX LINES (NEW WORDS 13, row 937): eleven sentences told one thing that did not happen. The
+ * WHY NOTHING WAS EXPORTED, IN ONE OF SEVEN LINES (NEW WORDS 13, row 937): eleven sentences told one thing that did not happen. The
  * program's own words stay on the error, for the log.
  * @param {any} error
  * @returns {string}
@@ -652,6 +653,7 @@ export function exportFailureLine(error) {
   if (code === 'custom_content' || /^account_export_content_/.test(code)) return 'Your custom content did not load, so nothing was exported. Try again.';
   if (code === 'account_export_messages') return 'Your messages did not load, so nothing was exported. Try again.';
   if (code === 'account_export_consents') return 'Your consent records did not load, so nothing was exported. Try again.';
+  if (code === 'account_export_chronicles') return 'Your Chronicles did not load, so nothing was exported. Try again.';
   if (error instanceof AccountExportPreflightError || code === 'account_export_too_large') return 'Your account could not be made into one file, so nothing was exported. Write to Support.';
   return 'Your saved settlements did not load, so nothing was exported. Try again.';
 }

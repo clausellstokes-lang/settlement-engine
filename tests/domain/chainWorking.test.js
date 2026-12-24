@@ -5,6 +5,8 @@
  */
 import { beforeAll, describe, expect, test } from 'vitest';
 import { chainWorksResource, chainsWorking, WORKING_CHAIN_STATUSES } from '../../src/domain/facts/chainWorking.js';
+import { chainYieldRefused } from '../../src/domain/chainYield.js';
+import { chainCrisisStateShown } from '../../src/domain/facts/tradeAtWork.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
@@ -26,6 +28,18 @@ describe('the leaf reads the chain\'s own state', () => {
     expect(chainWorksResource(record([chain({ resourceInputKey: 'coal_deposits' })]), 'iron_deposits')).toBe(false);
     expect(chainWorksResource(record([]), 'iron_deposits')).toBe(false);
     expect(chainWorksResource(null, 'iron_deposits')).toBe(false);
+  });
+  test('a line that has too little of something works on and yields; one that has none of it does neither (the account of goods)', () => {
+    const short = chain({ status: 'impaired', supply: { state: 'short', wares: ['charcoal'] } });
+    const stopped = chain({ status: 'impaired', supply: { state: 'stopped', wares: ['charcoal'] } });
+    expect([chainWorksResource(record([short]), 'iron_deposits'), chainYieldRefused(short)]).toEqual([true, false]);
+    expect([chainWorksResource(record([stopped]), 'iron_deposits'), chainYieldRefused(stopped)]).toEqual([false, true]);
+  });
+  test('a siege stops the work on a ground that stands in for the line\'s own, as it stops the line\'s own', () => {
+    const besieged = { config: {}, stress: [{ type: 'under_siege' }], economicState: { tradeAccess: 'road' }, institutions: [] };
+    const river = chain({ chainId: 'fishing', resourceKey: 'fishing_grounds', resourceInputKey: 'river_fish', resourceInputAvailable: false, substituteActive: true });
+    expect(chainCrisisStateShown(river, besieged)).toBe('impaired');
+    expect(chainCrisisStateShown(river, { ...besieged, stress: [] })).toBe('running');
   });
   test('a family is any of its members; the working chains come back in the record\'s order', () => {
     const smelt = chain({ chainId: 'smelting' });

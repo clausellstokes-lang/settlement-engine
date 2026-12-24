@@ -142,5 +142,5 @@ function economyOverTheHouses(ctx, seed) {
     try { return work(rng); } finally { clearActiveRng(previous); }
   };
   const economicState = ctx._rosterChangedAfterEconomy ? ctx.economicState : on('generateEconomy', () => computeEconomyState(ctx));
-  return { ...on('economyReconcilePass', (rng) => reconcileEconomy({ ...ctx, economicState }, rng)), traced };
+  return { ...on('economyReconcilePass', () => reconcileEconomy({ ...ctx, economicState })), traced };
 }

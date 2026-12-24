@@ -46,6 +46,8 @@ import { saves } from '../lib/saves.js';
 import { asOneChange, ordered, rememberChange, unstamped } from './lastChange.js';
 import { engineRemoteOpen, runRemoteTownChange } from '../lib/engineRemote.js';
 import { townChangeCode } from '../lib/townChangeRefusal.js';
+import { narrationFollowing } from './narrationFollows.js';
+import { noteStood } from './stoodBefore.js';
 
 /** The store key of the working copy. Absent (or null) is "no town edit open". */
 export const TOWN_EDIT_KEY = 'townEdit';
@@ -392,7 +394,7 @@ export async function writeSavedRecord(get, set, row, settlement, also = {}) {
       publicProse: { data: isRecord(landed.publicProse) ? landed.publicProse : null, ai: null } });
   }
   if ((ok || landed) && settlement?.tier && settlement.tier !== row.settlement?.tier) sizeFollows(get, row.id, settlement.tier);
-  if (ok || landed) { await wordsFollowTheirPowers(get, row, settlement); narrationFollows(get, row, settlement).catch(() => {}); return { ok: true }; }
+  if (ok || landed) { await wordsFollowTheirPowers(get, row, settlement); narrationFollowing(row.id, narrationFollows(get, row, settlement)).catch(() => {}); return { ok: true }; }
   withdrawSaveUpdate(row.id, { settlement }, earlier);
   // LAID BACK ONLY WHERE THIS WRITE'S RECORD STILL STANDS: a change another writer made meanwhile is left as it is
   const stands = (/** @type {unknown} */ held) => held === settlement || JSON.stringify(held) === JSON.stringify(settlement);
@@ -429,6 +431,7 @@ async function writeTownEdit(get, set, also = {}) {
   if (!row || !stillTheSavedTown(row, edit.base)) return { ok: false, code: 'saved_town_moved' };
   if (isCanonSave(row)) return { ok: false, code: 'canon_locked' };
   const settlement = edit.steps[edit.steps.length - 1].town.settlement;
+  noteStood(get, edit.saveId);
   /** The working copy that asked, while it still stands. @param {any} draft */
   const mine = (draft) => { const held = editOf(draft); return held && held.saveId === edit.saveId ? held : null; };
   const result = await writeSavedRecord(get, set, row, settlement, {

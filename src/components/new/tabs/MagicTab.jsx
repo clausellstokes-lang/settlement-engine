@@ -16,7 +16,7 @@ import { Surface } from '../../organic/Manuscript.jsx';
 import { SectionHead, labelWords } from '../../organic/Devices.jsx';
 import { orderByName } from '../../../design/organic/lookOrder.js';
 import NameColumns from '../../primitives/NameColumns.jsx'; import { townPrinted } from '../../../domain/display/townPrinted.js';
-import { FACET_LABEL, magicOf, facetValueOf, facetWordOf, roleLinesOf, dependenceNotesOf } from './magicView.js';
+import { FACET_LABEL, facetsShownOf, magicOf, facetValueOf, facetWordOf, roleLinesOf, dependenceNotesOf } from './magicView.js';
 
 // the six facets A to Z by the label printed (LISTS 2, Part 12)
 const FACET_ORDER = orderByName(['availability', 'legality', 'institutionalControl', 'cost', 'risk', 'religiousAcceptance'], (key) => FACET_LABEL[key]);
@@ -47,6 +47,7 @@ export default function MagicTab({ settlement, publicDossier = false, playerView
     return <Surface as="article" className="lk-page lk-magic-page" data-testid="magic-tab"><p className="lk-magic-line">No magic recorded.</p></Surface>;
   }
   const { reliance, supply, relyFor, headlineScope, magicLine, magicFrozen, deity, magicCoupling } = m;
+  const facets = facetsShownOf(settlement, FACET_ORDER);
 
   return (
     <Surface as="article" className="lk-page lk-magic-page" data-testid="magic-tab">
@@ -58,13 +59,13 @@ export default function MagicTab({ settlement, publicDossier = false, playerView
 
       {posture.magicExists ? (
         <>
-          {/* The 6 envelope facets, in columns (owner order 2026-09-19): at six rows the primitive's own floor gives two
-              columns and never three. */}
+          {/* The envelope facets, in columns (owner order 2026-09-19): at five or six rows the primitive's own floor gives
+              two columns and never three. */}
           <section className="lk-block">
             <SectionHead id="magic-standing">Magic in this settlement</SectionHead>
             <div className="lk-magic-facets">
-              <NameColumns count={FACET_ORDER.length}>
-                {FACET_ORDER.map(key => (
+              <NameColumns count={facets.length}>
+                {facets.map(key => (
                   <Facet key={key} facetKey={key} label={FACET_LABEL[key]} value={facetValueOf(settlement, posture, key)} />
                 ))}
               </NameColumns>

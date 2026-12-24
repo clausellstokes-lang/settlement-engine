@@ -22,6 +22,7 @@
  */
 
 import { realmNameOf } from '../domain/display/realmName.js';
+import { withoutAges } from '../domain/people/ageStaysHere.js'; // RANKS A: no file carries a person's age
 
 const SEED_KEYS = Object.freeze(['seed', '_seed']);
 
@@ -92,38 +93,22 @@ function receiptWithoutSeed(receipt) {
   return next;
 }
 
-/** @param {unknown} history @returns {unknown} */
-function historyWithoutSeed(history) {
-  if (!Array.isArray(history)) return history;
-  let moved = false;
-  const mapped = history.map((element) => {
-    if (!isPlainRecord(element)) return element;
-    const { settlement } = /** @type {Record<string, any>} */ (element);
-    const scrubbed = settlementWithoutSeed(settlement);
-    if (scrubbed === settlement) return element;
-    moved = true;
-    return { ...element, settlement: scrubbed };
-  });
-  return moved ? mapped : history;
-}
-
 /**
  * One saved-settlement entry (a Library row or an account export entry) as a file
- * carries it: no seed column, no seed on the settlement, its config or its history.
+ * carries it: no seed column, no seed on the settlement or its config, and no kept version of
+ * the settlement at all: a file holds what stands today (VERSIONS, 2026-12-24).
  * @param {unknown} entry
  * @returns {unknown}
  */
 export function saveEntryWithoutSeed(entry) {
   if (!isPlainRecord(entry)) return entry;
   /** @type {Record<string, any>} */
-  let next = /** @type {Record<string, any>} */ (without(entry, SEED_KEYS));
-  const { config, settlement, versionHistory } = next;
+  let next = /** @type {Record<string, any>} */ (without(entry, [...SEED_KEYS, 'versionHistory']));
+  const { config, settlement } = next;
   const nextConfig = without(config, ['_seed']);
   const nextSettlement = settlementWithoutSeed(settlement);
-  const nextHistory = historyWithoutSeed(versionHistory);
   if (nextConfig !== config) next = { ...next, config: nextConfig };
   if (nextSettlement !== settlement) next = { ...next, settlement: nextSettlement };
-  if (nextHistory !== versionHistory) next = { ...next, versionHistory: nextHistory };
   return next;
 }
 
@@ -235,6 +220,7 @@ function collectEntrySeeds(entry, into) {
   addSeed(seed, into);
   if (isPlainRecord(config)) addSeed(/** @type {Record<string, any>} */ (config)._seed, into);
   collectSettlementSeeds(settlement, into);
+  // a row kept on this device before the versions had a place of their own can still hold them: no value of theirs travels either
   if (Array.isArray(versionHistory)) {
     for (const snap of versionHistory) {
       if (isPlainRecord(snap)) collectSettlementSeeds(/** @type {Record<string, any>} */ (snap).settlement, into);
@@ -300,7 +286,8 @@ function redactValues(value, long) {
 
 /**
  * THE TWO FILES' ONE DOOR: the saved towns and the campaigns a file carries, with every seed
- * key dropped and every seed value the exported records hold redacted wherever it travels.
+ * key dropped and every seed value the exported records hold redacted wherever it travels; and no person's age
+ * (`domain/people/ageStaysHere.js`).
  * @param {{ saves?: unknown[], campaigns?: unknown[] }} parts
  * @returns {{ saves: unknown[], campaigns: unknown[] }}
  */
@@ -313,8 +300,8 @@ export function filesWithoutSeeds({ saves = [], campaigns = [] } = {}) {
   const long = [...seeds]
     .sort((a, b) => b.length - a.length || (a < b ? -1 : a > b ? 1 : 0))
     .map((seed, i) => [seed, `redacted-${i + 1}`, compositeFormsOf(seed)]);
-  const strippedSaves = saves.map(saveEntryWithoutSeed);
-  const strippedCampaigns = campaigns.map(campaignWithoutSeed);
+  const strippedSaves = withoutAges(saves.map(saveEntryWithoutSeed));
+  const strippedCampaigns = withoutAges(campaigns.map(campaignWithoutSeed));
   if (long.length === 0) return { saves: strippedSaves, campaigns: strippedCampaigns };
   return {
     saves: strippedSaves.map((entry) => redactValues(entry, long)),

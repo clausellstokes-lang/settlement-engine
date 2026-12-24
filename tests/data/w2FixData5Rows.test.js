@@ -37,8 +37,10 @@ const named = (/** @type {any} */ s, /** @type {string} */ name) => (s.instituti
 describe('W2-FIX-DATA-5: round three\'s rows in the data lane\'s files', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); }, 60_000);
 
-  test('#17: a thorp whose people go to a neighbour\'s parish church: its burial ground does not say no clergy is near (rr2s-thorp-calm-rand-1)', () => {
-    const town = bornRr2s('rr2s-thorp-calm-rand-1');
+  test('#17: a thorp whose people go to a neighbour\'s parish church: its burial ground does not say no clergy is near (rr2s-thorp-calm-rand-31)', () => {
+    // RE-KEYED 2026-12-24 (GOODS 2: every service is rolled on its own key, orders 103, 109 to 118): was -1, whose priest is
+    // not sent for to the last rites now; -31 is the lowest of the family that shows it
+    const town = bornRr2s('rr2s-thorp-calm-rand-31');
     expect(named(town, 'Access to parish church'), 'the thorp holds the access').toBeTruthy();
     const rites = servicesOf(town).filter((v) => v.institution === 'Access to parish church' && v.name === 'Last rites').map((v) => String(v.desc));
     expect(rites, 'the service says the parish priest comes').toEqual(['Funeral rites, said by the parish priest, who comes or is sent for.']);

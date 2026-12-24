@@ -95,18 +95,14 @@ export const buildConflictPlotHooks = (factionA, factionB, conflict, instFlags, 
 };
 
 /**
- * A person's home power, by NAME: the power it ranks best in (its memberships, the people car's
- * shape); none for a card in no power. Pure.
- * @param {{ memberships?: Array<{ power?: unknown, rank?: unknown }> } | null | undefined} npc
+ * A person's home power, by NAME: the power their institution gives most to (people/standing.js :: homePlaceOf, the first of the highest
+ * shares), so a conflict never turns on a rank, which is laid after it; none for a card in no power. Pure.
+ * @param {{ memberships?: Array<{ power?: unknown, share?: unknown }> } | null | undefined} npc
  * @returns {string | null}
  */
 const homePowerOf = (npc) => {
-  // PEOPLE-5A (M-2): the memberships only — the legacy `factionAffiliation` fallback is deleted
-  // (a pre-car record gets its memberships from the save migration, M-7).
-  const memberships = Array.isArray(npc?.memberships) ? npc.memberships.filter((m) => m && typeof m.power === 'string') : [];
-  if (!memberships.length) return null;
-  const rankOf = (m) => (Number.isInteger(m.rank) ? m.rank : Number.MAX_SAFE_INTEGER);
-  return String([...memberships].sort((x, y) => rankOf(x) - rankOf(y))[0].power);
+  const home = homePlaceOf(npc);
+  return home ? String(home.power) : null;
 };
 
 /** How far a printed relation puts two powers at odds (one that is not named here stands between: 1). */
@@ -115,7 +111,7 @@ const RELATION_ODDS = Object.freeze({ tense: 2, competitive: 2, symbiotic: 0, de
 /**
  * The pairs of POWERS a rival or enemy tie crosses, strongest first (GS-2, ODQ §934.101; the
  * people car, PEOPLE-3 HOOKS: paired over the POWERS — `powerStructure.factions` — never over the
- * NPC grouping, which PEOPLE-5 deletes). Each person's home is the power it ranks best in
+ * NPC grouping, which PEOPLE-5 deletes). Each person's home is the power their institution gives most to
  * (`homePowerOf`); a tie whose two ends share a home, or whose end has none, grounds nothing.
  * THE POWERS AT ODDS COME FIRST: a pair whose printed relation is tense or a rivalry, then a pair with none, then a pair
  * bound together (one needs the other, or serves it). Within each, ranked by tie count, then by the powers' order on the
@@ -314,3 +310,4 @@ export const generateConflicts = (powers, relationships, config = {}, institutio
 };
 
 import { governmentMatchName } from '../../data/governmentNameAliases.js';
+import { homePlaceOf } from '../people/standing.js';

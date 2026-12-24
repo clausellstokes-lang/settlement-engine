@@ -782,7 +782,7 @@ scopedEnv.test('BODY: an honest body is served as today (a matching content-leng
   assertEquals(open.seen.pulled, big.length);
 });
 
-// ── EDIT SERVICE: the eight kinds of change that work a settlement over ─────────────────
+// ── EDIT SERVICE: the ten kinds of change that work a settlement over ─────────────────
 
 /** One settlement of the cases, as a saved row holds it. */
 async function savedTown(): Promise<Record<string, unknown>> {
@@ -860,7 +860,33 @@ scopedEnv.test('TOWN CHANGE: any other kind and any other shape is 400, before a
   // the longest book is read: twenty for the longest ladder of the catalogue
   const most = await handleEngineGenerate(post(townChange({ workings: Array(MAX_WORKINGS).fill({}) }), OWN), { adminClient: admin.adminClient });
   assertEquals([MAX_WORKINGS, most.status], [24, 200]);
-  assertEquals([...WORKING_KINDS].sort(), ['add-crisis', 'add-export', 'add-import', 'add-institution', 'remove-crisis', 'remove-export', 'remove-import', 'remove-institution']);
+  assertEquals([...WORKING_KINDS].sort(), ['add-crisis', 'add-export', 'add-import', 'add-institution', 'change-place', 'change-resource', 'remove-crisis', 'remove-export', 'remove-import', 'remove-institution']);
+});
+
+scopedEnv.test('TOWN CHANGE: a place and a resource outside their lists and limits are 400 with their own code, before a meter; one inside them is worked', async () => {
+  const admin = makeAdmin();
+  const place = (over: Record<string, unknown>) => ({ change: { kind: 'change-place', ...over } });
+  for (const [over, code] of [
+    [place({ size: 'capital', population: 900 }), 'bad_place'], [place({ terrain: 'moon' }), 'bad_place'], [place({ route: 'toString' }), 'bad_place'],
+    [place({ threat: ['frontier'] }), 'bad_place'], [place({ terrain: 'plains', resources: 'all' }), 'bad_place'],
+    [place({ size: 'hamlet' }), 'bad_population'], [place({ population: 60 }), 'bad_population'], [place({ size: 'hamlet', population: 60_000 }), 'bad_population'],
+    [place({ size: 'hamlet', population: 60.5 }), 'bad_population'], [place({ size: 'hamlet', population: '60' }), 'bad_population'],
+    [place({}), 'nothing_changed'],
+    [{ change: { kind: 'change-resource', key: 'unobtainium', state: 'there' } }, 'bad_resource'],
+    [{ change: { kind: 'change-resource', key: '__proto__', state: 'there' } }, 'bad_resource'],
+    [{ change: { kind: 'change-resource', key: 'iron_deposits', state: 'plenty' } }, 'bad_resource'],
+  ] as Array<[Record<string, unknown>, string]>) {
+    const res = await handleEngineGenerate(post(townChange(over), OWN), { adminClient: admin.adminClient });
+    assertEquals([res.status, await res.json()], [400, { error: 'invalid_change', code }], JSON.stringify(over));
+  }
+  assertEquals([admin.rpcCalls.length, admin.inserts.length], [0, 0]);
+  const settlement = await savedTown();
+  const change = { kind: 'change-resource', key: 'iron_deposits', state: (settlement.config as { nearbyResources?: string[] }).nearbyResources?.includes('iron_deposits') ? 'none' : 'there' };
+  const own = applyTownChange({ settlement }, change);
+  const res = await handleEngineGenerate(post(townChange({ save: { settlement }, change }), OWN), { adminClient: admin.adminClient, clock: () => 0 });
+  const reply = await res.json();
+  assertEquals([res.status, reply.ok, reply.code], [200, own.ok, own.ok ? undefined : own.code]);
+  if (own.ok) assertEquals(reply.settlement, roundTrip(own.town.settlement));
 });
 
 scopedEnv.test('TOWN CHANGE: the measure: the saved row and the workings are its bags, everything else is held to 32 KB, the whole to 2 MiB', async () => {

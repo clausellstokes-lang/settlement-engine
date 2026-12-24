@@ -10732,18 +10732,6 @@
   ],
   "src/data/resourceData.js": [
    [
-    "practitioner",
-    "word",
-    "Intersection of magical energy; draws practitioners and makes ritual work easier",
-    "ec4a12590e74e97d"
-   ],
-   [
-    "house: fishing",
-    "family",
-    "Deep-water or reef fishing close to shore; reliable fish and seafood supply",
-    "a4ee0583ed535e73"
-   ],
-   [
     "house: fishing",
     "family",
     "Fishing grounds require water access.",
@@ -10762,18 +10750,6 @@
     "d31138a5ed637ae5"
    ],
    [
-    "resource: river_clay",
-    "family",
-    "Rich riverbank clay deposits suitable for brickmaking and pottery",
-    "f0c19729e5dfd707"
-   ],
-   [
-    "house: fishing",
-    "family",
-    "Salmon runs, freshwater fish, and fishing weirs in the river",
-    "dd70ff99fed0a277"
-   ],
-   [
     "resource: river_fish",
     "family",
     "River fisheries require river access.",
@@ -10784,18 +10760,6 @@
     "family",
     "Wild Foraging Areas",
     "15808ae5384af846"
-   ],
-   [
-    "house: alchemist",
-    "family",
-    "Mushrooms, berries, medicinal herbs, and wild plants; supports herbalists and alchemists",
-    "c74498d541d2768a"
-   ],
-   [
-    "house: druid",
-    "family",
-    "Old-growth forest with religious or mystical significance; attracts druids and pilgrims",
-    "756b3fee20b4d47d"
    ],
    [
     "resource: grain_fields",
@@ -10828,12 +10792,6 @@
     "0a6ef59506b233df"
    ],
    [
-    "smith",
-    "family",
-    "Surface-accessible fuel for forges, kilns, and domestic heating",
-    "0cb4791d97f5b3ad"
-   ],
-   [
     "resource: hot_springs",
     "family",
     "Hot Springs / Healing Waters",
@@ -10844,12 +10802,6 @@
     "family",
     "Magical Ley Line Node",
     "d0a90e0473222e13"
-   ],
-   [
-    "openTrade",
-    "family",
-    "The only viable route through surrounding terrain; all overland traffic must pass here",
-    "f039b744c94aa380"
    ],
    [
     "resource: oasis_water",
@@ -32670,12 +32622,6 @@
     "word",
     "the arcane practitioners",
     "74556525d69b5d6b"
-   ],
-   [
-    "garrison",
-    "implied",
-    " without a garrison or professional guard is indefensible. City-scale settlements require permanent military infrastruct",
-    "59b587809e82039e"
    ],
    [
     "market",

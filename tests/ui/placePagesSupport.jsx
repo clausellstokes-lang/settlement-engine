@@ -66,6 +66,8 @@ export async function openPage(tab, words) {
   return { container, page: container.querySelector('[data-town-page]') };
 }
 export const named = (page, key) => page.querySelector(`[data-town-choice=${JSON.stringify(key)}]`);
-export const chosenOf = (page) => [...page.querySelectorAll('[data-town-choice][aria-pressed="true"]')].map((b) => b.getAttribute('data-town-choice'));
+/** The names behind black, and those behind the grey of what it had; the small states of a resource aside. */
+export const chosenOf = (page) => [...page.querySelectorAll('[data-town-choice][aria-pressed="true"]:not([data-town-state])')].map((b) => b.getAttribute('data-town-choice'));
+export const hadOf = (page) => [...page.querySelectorAll('[data-town-choice][data-blot-had]')].map((b) => b.getAttribute('data-town-choice'));
 export const saveReady = (container) => waitFor(() => { if (actOf(container, 'Save').disabled) throw new Error('Save is not ready'); }, { timeout: 20_000 });
 export const closed = (container) => waitFor(() => { if (container.querySelector('[data-town-page]')) throw new Error('still open'); }, { timeout: 20_000 });

@@ -9,7 +9,6 @@
  * the registry. Each tab loads only when first viewed.
  */
 import { lazy } from 'react';
-import { handCardMaker } from '../changeLog/cardMaker.js';
 
 // The DM Summary tab is REMOVED (X-5, 2026-10-30, ODQ §934.101): its two lazy exports
 // (SummaryTab, SummaryTabV2) left with it. Both files stay in place; nothing in src
@@ -19,7 +18,6 @@ export const PlotHooksTab = lazy(() => import('../new/tabs/PlotHooksTab.jsx'));
 export const ChangeLogTab = lazy(() => import('../changeLog/ChangeLogTab.jsx'));
 // The old list of play, beneath the maker's own changes where an older settlement still holds such events.
 export const ChronicleTab = lazy(() => import('../new/tabs/ChronicleTab.jsx'));
-handCardMaker(() => import('../changeLog/keptCards.jsx')); // a deleted card is drawn for the log by the pages below
 export const VersionsTab = lazy(() => import('../settlement/VersionsTab.jsx'));
 export const OverviewTab = lazy(() => import('../new/tabs/OverviewTab'));
 export const EconomicsTab = lazy(() => import('../new/tabs/EconomicsTab'));

@@ -155,11 +155,15 @@ export function peopleOfTheCrises(settlement, crises, people, seed, held = false
   const staying = new Set([...people, ...cards].flatMap((c) => (c.temporary || tied.has(c.id) ? [] : [c.id])));
   const own = !cards.some((c) => !c.temporary) ? [] : drawTies([...people, ...cards], { config, institutions, tier: settlement.tier, government: settlement.powerStructure?.government ?? null,
     ruler: seatedRulerOf(settlement.powerStructure), seated: settlement.powerStructure }, createPRNG(seed).fork('crisis-people'), { sources: staying });
-  const ties = [...standing, ...own];
+  // everybody's place with the newcomers among them, by the one sum, before the newcomers' wants read a rank
+  const placed = { ...settlement, _seed: seed };
+  const { ties } = settleStanding(placed, [...people, ...cards], [...standing, ...own]);
+  if (placed.townPlaces) settlement.townPlaces = placed.townPlaces;
   const dealt = dealGoals(settlement, [...people, ...cards], ties, createPRNG(seed).fork('crisis-people'), { keep });
   const wanting = new Map(refuseWantsBesideSecrets(settlement, dealt, ties, { keep }).map((c) => [String(c?.id), c]));
   const bound = cards.map((c) => boundReflexives(wanting.get(c.id) ?? c));
   // how they deal, beside everyone already made: a line of a pair somebody holds gives way to the pair's next (the town's own pass)
   const dealing = dealingLinesOfTown([...people, ...bound], seed, { keep }).slice(people.length);
-  return made.map((m) => (m.card ? { ...m, card: dealing[cards.indexOf(m.card)], ties: m.card === cards[0] ? own : [] } : m)); // a power nobody speaks for brings no card
+  return made.map((m) => (m.card ? { ...m, card: dealing[cards.indexOf(m.card)], ties: m.card === cards[0] ? ties : [] } : m)); // a power nobody speaks for brings no card
 }
+import { settleStanding } from './settleStanding.js'; // at the end, so no cited line moves

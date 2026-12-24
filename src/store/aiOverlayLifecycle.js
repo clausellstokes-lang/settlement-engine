@@ -7,7 +7,6 @@
  * of a hard violation, duration band, or failure kind.
  */
 
-import { verifyAiOverlay } from '../domain/aiOverlayVerifier.js';
 import { isCanonSave } from '../domain/campaign/canon.js';
 import { EVENTS, track } from '../lib/analytics.js';
 
@@ -18,9 +17,17 @@ const HARD_VIOLATION_KINDS = new Set([
   'changed_canon',
 ]);
 
-export function runOverlayVerifier(original, refined) {
+/** @type {?Promise<typeof import('../domain/aiOverlayVerifier.js')>} */
+let _verifierPromise = null;
+/** The checker of a narration: it comes with the first narration, never with the first page. A failed load is asked again. */
+export function loadOverlayVerifier() {
+  return (_verifierPromise ||= import('../domain/aiOverlayVerifier.js').catch((error) => { _verifierPromise = null; throw error; }));
+}
+
+/** @param {typeof import('../domain/aiOverlayVerifier.js')} checker what `loadOverlayVerifier` gave */
+export function runOverlayVerifier(checker, original, refined) {
   try {
-    return verifyAiOverlay(original, refined);
+    return checker.verifyAiOverlay(original, refined);
   } catch (error) {
     console.error('[ai-overlay-verifier] unexpected error', error);
     return {

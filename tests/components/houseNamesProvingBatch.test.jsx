@@ -79,7 +79,7 @@ describe('unit 3: a house\'s name through the door on the new look\'s pages', ()
   });
 
   test.each(CASES)('the Services bill\'s row, in a town of culture %s, prints "%s"', (culture, word, not) => {
-    const row = rowOf({ name: 'Druid Circle', desc: '' }, NO_SETS, false, townOf(culture));
+    const row = rowOf({ name: 'Druid Circle', desc: '' }, {}, townOf(culture));
     expect(row.displayName).toBe(word);
     expect(row.displayName).not.toBe(not);
   });

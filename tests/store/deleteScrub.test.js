@@ -89,6 +89,7 @@ import { counterpartiesOf, counterpartyBadgeOf, mintPhantomIntent } from '../../
 import { DELETE_SCRUB_REASONS, selectDecrees, stageDecree } from '../../src/store/editSlice.js';
 import { createSettlementSlice } from '../../src/store/settlementSlice.js';
 import { sentenceText } from '../../src/components/changeLog/changeLogWords.js';
+import { listChanges } from '../../src/lib/settlementChanges.js';
 import {
   createLibraryBatchPersister, createLibraryDeleteHandlers,
 } from '../../src/components/settlements/libraryDeleteHandlers.js';
@@ -451,7 +452,7 @@ describe('EM-F3d-b — the delete act persists the scrub it made', () => {
     expect(sent, 'and it sends the one batch it always sent').toBe(1);
   });
 
-  test('CHRONICLE 1: a neighbour that lost its link has a line of it, without a name; a refused delete leaves none', async () => {
+  test('CHRONICLE 2: a neighbour that lost its link has an entry of it, with the deleted one\'s name; a refused delete leaves none', async () => {
     const store = await seatedStore();
     const linkedTo = (/** @type {string[]} */ ...ids) => ids.map((id) => ({ id, name: `Town ${id}` }));
     for (const [id, links] of /** @type {const} */ ([['row-a', []], ['row-b', []], ['row-c', linkedTo('row-a')], ['row-d', linkedTo('row-a', 'row-b')], ['row-e', linkedTo('row-c')]])) {
@@ -460,8 +461,10 @@ describe('EM-F3d-b — the delete act persists the scrub it made', () => {
     const rows = await saves.list();
     store.setState((state) => { state.savedSettlements = rows; });
     const told = async () => {
-      for (let i = 0; i < 20; i += 1) await new Promise((r) => { setTimeout(r, 5); });
-      return Object.fromEntries((await saves.list()).filter((r) => r.campaignState?.changeLog).map((r) => [r.id, r.campaignState.changeLog.map(sentenceText)]));
+      const { logSettled } = await import('../../src/components/changeLog/changeLogWriter.js');
+      for (let i = 0; i < 20; i += 1) { await new Promise((r) => { setTimeout(r, 5); }); await logSettled(); }
+      const said = await Promise.all((await saves.list()).map(async (r) => [r.id, (await listChanges(r.id)).entries.map(sentenceText)]));
+      return Object.fromEntries(said.filter(([, lines]) => lines.length));
     };
     const batch = vi.spyOn(saves, 'mutateBatch').mockRejectedValueOnce(new Error('offline'));
     await seatLibraryAct(store).bulkDeleteConfirmed(['row-a', 'row-b']);
@@ -469,10 +472,10 @@ describe('EM-F3d-b — the delete act persists the scrub it made', () => {
     batch.mockRestore();
     expect(await seatLibraryAct(store).bulkDeleteConfirmed(['row-a', 'row-b'])).toEqual({ ok: true });
     expect(await told()).toEqual({
-      'row-c': ['Removed the neighbour link to a deleted settlement.'], 'row-d': ['Removed the neighbour links to deleted settlements.'],
+      'row-c': ['Removed the neighbour link to Town row-a, which was deleted.'], 'row-d': ['Removed the neighbour links to Town row-a and Town row-b, which were deleted.'],
     });
     expect(await seatLibraryAct(store).deleteConfirmed('row-c')).toEqual({ ok: true });
-    expect((await told())['row-e']).toEqual(['Removed the neighbour link to a deleted settlement.']);
+    expect((await told())['row-e']).toEqual(['Removed the neighbour link to Town row-c, which was deleted.']);
   });
 
   test('D8: THE ORDER\'S COUNTERFORCE — a REFUSED batch withdraws nothing, on the record or on disk', async () => {

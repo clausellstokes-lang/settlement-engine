@@ -13,7 +13,7 @@
   "rows": [
     {
       "id": "resourceData.RESOURCE_DATA::fishing_grounds.desc",
-      "text": "Fishing Grounds: Deep-water or reef fishing close to shore; reliable fish and seafood supp",
+      "text": "Fishing Grounds: Deep water or a reef close to shore. It gives a steady supply of fish and",
       "needs": [
         "coast"
       ],
@@ -67,7 +67,7 @@
     },
     {
       "id": "resourceData.RESOURCE_DATA::salt_flats.desc",
-      "text": "Salt Flats: Coastal evaporation pans or inland salt deposits; the settlement produces its ",
+      "text": "Salt Flats: Salt pans on the coast, or salt in the ground inland. The settlement makes its",
       "needs": [],
       "excludes": [],
       "colour": true,
@@ -101,7 +101,7 @@
     },
     {
       "id": "resourceData.RESOURCE_DATA::deep_harbour.desc",
-      "text": "Deep Natural Harbour: A sheltered deepwater anchorage capable of hosting large vessels",
+      "text": "Deep Natural Harbour: A deep, sheltered anchorage that takes large ships.",
       "needs": [
         "coast"
       ],
@@ -144,7 +144,7 @@
     },
     {
       "id": "resourceData.RESOURCE_DATA::shipbuilding_timber.desc",
-      "text": "Coastal Timber: Dense timber stands near the coast suitable for shipbuilding and construct",
+      "text": "Coastal Timber: Dense timber near the coast, good for ships and buildings.",
       "needs": [
         "coast"
       ],
@@ -174,7 +174,7 @@
     },
     {
       "id": "resourceData.RESOURCE_DATA::river_mills.desc",
-      "text": "Mill Sites: Fast-flowing sections ideal for water-powered mills; grain and textile process",
+      "text": "Mill Sites: Fast water that turns mills for grain and cloth.",
       "needs": [
         "river"
       ],
@@ -227,13 +227,13 @@
     },
     {
       "id": "resourceData.RESOURCE_DATA::river_clay.desc",
-      "text": "Clay Deposits: Rich riverbank clay deposits suitable for brickmaking and pottery",
+      "text": "Clay Deposits: Rich clay along the river, good for bricks and pottery.",
       "needs": [
         "river"
       ],
       "excludes": [],
       "colour": true,
-      "notes": "\"riverbank\""
+      "notes": "\"along the river\""
     },
     {
       "id": "resourceData.RESOURCE_DATA::river_clay.tradeGoods[0]",
@@ -264,13 +264,13 @@
     },
     {
       "id": "resourceData.RESOURCE_DATA::fertile_floodplain.desc",
-      "text": "Fertile Floodplain: Annual flooding renews soil nutrients; exceptionally productive farmla",
+      "text": "Fertile Floodplain: The river floods every year and renews the soil. The farmland gives ri",
       "needs": [
         "river"
       ],
       "excludes": [],
       "colour": true,
-      "notes": "\"annual flooding\""
+      "notes": "\"floods every year\""
     },
     {
       "id": "resourceData.RESOURCE_DATA::fertile_floodplain.warning",
@@ -317,7 +317,7 @@
     },
     {
       "id": "resourceData.RESOURCE_DATA::river_fish.desc",
-      "text": "River Fisheries: Salmon runs, freshwater fish, and fishing weirs in the river",
+      "text": "River Fisheries: Salmon runs, freshwater fish, and weirs in the river.",
       "needs": [
         "river"
       ],
@@ -364,7 +364,7 @@
     },
     {
       "id": "resourceData.RESOURCE_DATA::hunting_grounds.desc",
-      "text": "Hunting Grounds: Dense forest with abundant deer, boar, and smaller game; furs and meat av",
+      "text": "Hunting Grounds: Dense forest with deer, boar, and small game. It gives furs and meat.",
       "needs": [
         "terrain: forest"
       ],
@@ -407,7 +407,7 @@
     },
     {
       "id": "resourceData.RESOURCE_DATA::managed_forest.desc",
-      "text": "Managed Woodland: Sustainably harvested timber stands; reliable lumber and charcoal supply",
+      "text": "Managed Woodland: Woodland cut with care, so it never runs out. It gives timber and charco",
       "needs": [],
       "excludes": [],
       "colour": true,
@@ -442,7 +442,7 @@
     },
     {
       "id": "resourceData.RESOURCE_DATA::foraging_areas.desc",
-      "text": "Wild Foraging Areas: Mushrooms, berries, medicinal herbs, and wild plants; supports herbal",
+      "text": "Wild Foraging Areas: Mushrooms, berries, medicinal herbs, and wild plants. Herbalists and ",
       "needs": [],
       "excludes": [],
       "colour": true,
@@ -477,13 +477,13 @@
     },
     {
       "id": "resourceData.RESOURCE_DATA::ancient_grove.desc",
-      "text": "Ancient Grove: Old-growth forest with religious or mystical significance; attracts druids ",
+      "text": "Ancient Grove: Old forest that people hold sacred. It draws druids and pilgrims.",
       "needs": [
         "terrain: forest"
       ],
       "excludes": [],
       "colour": true,
-      "notes": "unhomed: druid; \"Old-growth forest\"; \"attracts druids and pilgrims\" — druid has no atom"
+      "notes": "unhomed: druid; \"Old forest\"; \"draws druids and pilgrims\" — druid has no atom"
     },
     {
       "id": "resourceData.RESOURCE_DATA::ancient_grove.tradeGoods[0]",
@@ -505,7 +505,7 @@
     },
     {
       "id": "resourceData.RESOURCE_DATA::grain_fields.desc",
-      "text": "Extensive Grain Fields: Wide open farmland producing wheat, barley, and oats well beyond l",
+      "text": "Extensive Grain Fields: Wide farmland that grows far more wheat, barley, and oats than the",
       "needs": [],
       "excludes": [],
       "colour": true,
@@ -546,7 +546,7 @@
     },
     {
       "id": "resourceData.RESOURCE_DATA::grazing_land.desc",
-      "text": "Open Grazing Land: Extensive pasture for cattle, sheep, and horses; wool, leather, and dai",
+      "text": "Open Grazing Land: Wide pasture for cattle, sheep, and horses. It gives wool, leather, and",
       "needs": [],
       "excludes": [],
       "colour": true,
@@ -598,7 +598,7 @@
     },
     {
       "id": "resourceData.RESOURCE_DATA::crossroads_position.desc",
-      "text": "Strategic Crossroads: Intersection of multiple trade routes; every caravan must pass throu",
+      "text": "Strategic Crossroads: Several trade routes meet here. Every caravan passes through.",
       "needs": [
         "route: crossroads"
       ],
@@ -642,7 +642,7 @@
     },
     {
       "id": "resourceData.RESOURCE_DATA::iron_deposits.desc",
-      "text": "Iron Ore Deposits: Accessible iron ore veins; enables metalworking and weapon production l",
+      "text": "Iron Ore Deposits: Iron ore that is easy to reach. Smiths can make metalwork and weapons h",
       "needs": [],
       "excludes": [],
       "colour": true,
@@ -683,7 +683,7 @@
     },
     {
       "id": "resourceData.RESOURCE_DATA::stone_quarry.desc",
-      "text": "Stone quarry: Accessible limestone, granite, or sandstone; reduces construction costs sign",
+      "text": "Stone quarry: Limestone, granite, or sandstone that is easy to reach. Building costs less ",
       "needs": [],
       "excludes": [],
       "colour": true,
@@ -713,11 +713,11 @@
     },
     {
       "id": "resourceData.RESOURCE_DATA::precious_metals.desc",
-      "text": "Precious Metal Veins: Silver, gold, or copper deposits; attracts merchants and banking inf",
+      "text": "Precious Metal Veins: Silver, gold, or copper in the rock. It draws merchants and banks.",
       "needs": [],
       "excludes": [],
       "colour": true,
-      "notes": "\"attracts merchants and banking\": aspiration, not presence"
+      "notes": "\"draws merchants and banks\": aspiration, not presence"
     },
     {
       "id": "resourceData.RESOURCE_DATA::precious_metals.tradeGoods[0]",
@@ -750,7 +750,7 @@
     },
     {
       "id": "resourceData.RESOURCE_DATA::gemstone_deposits.desc",
-      "text": "Gemstone Deposits: Crystals, semiprecious stones, or gems in the surrounding rock",
+      "text": "Gemstone Deposits: Crystals, semiprecious stones, or gems in the rock.",
       "needs": [],
       "excludes": [],
       "colour": true,
@@ -792,7 +792,7 @@
     },
     {
       "id": "resourceData.RESOURCE_DATA::coal_deposits.desc",
-      "text": "Coal or Peat Deposits: Surface-accessible fuel for forges, kilns, and domestic heating",
+      "text": "Coal or Peat Deposits: Fuel near the surface for forges, kilns, and homes.",
       "needs": [],
       "excludes": [],
       "colour": true,
@@ -818,7 +818,7 @@
     },
     {
       "id": "resourceData.RESOURCE_DATA::ancient_ruins.desc",
-      "text": "Ancient Ruins: Ruins of a prior civilization; scholars, treasure-hunters, and curious adve",
+      "text": "Ancient Ruins: Ruins of an older people. Scholars, treasure hunters, and adventurers come ",
       "needs": [],
       "excludes": [],
       "colour": true,
@@ -844,7 +844,7 @@
     },
     {
       "id": "resourceData.RESOURCE_DATA::hot_springs.desc",
-      "text": "Hot Springs / Healing Waters: Natural thermal springs with reputed healing properties; att",
+      "text": "Hot Springs / Healing Waters: Warm springs that are said to heal. They draw pilgrims and t",
       "needs": [],
       "excludes": [],
       "colour": true,
@@ -870,13 +870,13 @@
     },
     {
       "id": "resourceData.RESOURCE_DATA::magical_node.desc",
-      "text": "Magical Ley Line Node: Intersection of magical energy; draws practitioners and makes ritua",
+      "text": "Magical Ley Line Node: A place where magic gathers. It draws practitioners and makes ritua",
       "needs": [
         "magic level: ≥ low"
       ],
       "excludes": [],
       "colour": true,
-      "notes": "\"draws practitioners and makes ritual work easier\" presumes working magic"
+      "notes": "\"draws practitioners and makes rituals easier\" presumes working magic"
     },
     {
       "id": "resourceData.RESOURCE_DATA::magical_node.tradeGoods[0]",
@@ -902,7 +902,7 @@
     },
     {
       "id": "resourceData.RESOURCE_DATA::defended_pass.desc",
-      "text": "Mountain Pass: The only viable route through surrounding terrain; all overland traffic mus",
+      "text": "Mountain Pass: The only way through the land around it. All traffic by land passes here.",
       "needs": [
         "terrain: mountain"
       ],
@@ -910,7 +910,7 @@
         "route: isolated"
       ],
       "colour": true,
-      "notes": "\"all overland traffic must pass here\""
+      "notes": "\"All traffic by land passes here\""
     },
     {
       "id": "resourceData.RESOURCE_DATA::defended_pass.tradeGoods[0]",
@@ -936,7 +936,7 @@
     },
     {
       "id": "resourceData.RESOURCE_DATA::marshlands.desc",
-      "text": "Marshlands: Wetlands providing reeds, peat, waterfowl, and unusual plant materials; impass",
+      "text": "Marshlands: Wetland with reeds, peat, waterfowl, and rare plants. No army can cross it.",
       "needs": [],
       "excludes": [],
       "colour": true,
@@ -971,7 +971,7 @@
     },
     {
       "id": "resourceData.RESOURCE_DATA::oasis_water.desc",
-      "text": "Oasis and Water Rights: Rare water access determines settlement survival and trade leverag",
+      "text": "Oasis and Water Rights: Water in the desert. Whoever holds it controls the caravan routes.",
       "needs": [
         "terrain: desert"
       ],
@@ -1029,7 +1029,7 @@
     },
     {
       "id": "resourceData.RESOURCE_DATA::date_palms.desc",
-      "text": "Date Palms and Orchards: Productive desert agriculture: dates, figs, and drought-resistant",
+      "text": "Date Palms and Orchards: Dates, figs, and other desert crops, enough to trade.",
       "needs": [
         "terrain: desert"
       ],
@@ -1072,7 +1072,7 @@
     },
     {
       "id": "resourceData.RESOURCE_DATA::glass_sand.desc",
-      "text": "Fine Glass Sand: High-purity silica sand deposits ideal for glassblowing and fine ceramics",
+      "text": "Fine Glass Sand: Very pure sand, good for glass and fine ceramics.",
       "needs": [
         "terrain: desert"
       ],
@@ -1104,7 +1104,7 @@
     },
     {
       "id": "resourceData.RESOURCE_DATA::desert_salt.desc",
-      "text": "Salt Pans: Extensive salt deposits from ancient dried seabeds: major trade commodity acros",
+      "text": "Salt Pans: Thick salt from dried seabeds. It sells along every desert route.",
       "needs": [
         "terrain: desert"
       ],
@@ -1147,7 +1147,7 @@
     },
     {
       "id": "resourceData.RESOURCE_DATA::camel_herds.desc",
-      "text": "Camel Herds: Essential for desert trade and transport. Camel milk, leather, and wool also ",
+      "text": "Camel Herds: Camels carry the desert's trade. Their milk, leather, and wool sell here too.",
       "needs": [
         "terrain: desert"
       ],
@@ -1190,7 +1190,7 @@
     },
     {
       "id": "resourceData.RESOURCE_DATA::alpine_pasture.desc",
-      "text": "Alpine Pastures: High summer pasture for sheep and goats: wool, cheese, and live animals t",
+      "text": "Alpine Pastures: High summer pasture for sheep and goats. Wool, cheese, and live animals g",
       "needs": [
         "terrain: mountain"
       ],
@@ -1236,7 +1236,7 @@
     },
     {
       "id": "resourceData.RESOURCE_DATA::mountain_timber.desc",
-      "text": "Mountain Timber: Dense evergreen forests at elevation: structural timber, fuel wood, and c",
+      "text": "Mountain Timber: Dense evergreen forest high up. It gives timber, firewood, and charcoal.",
       "needs": [
         "terrain: mountain"
       ],
@@ -1279,7 +1279,7 @@
     },
     {
       "id": "resourceData.RESOURCE_DATA::hot_springs_mineral.desc",
-      "text": "Mineral Hot Springs: Medicinal thermal waters drawing pilgrims and wealthy travelers. Alum",
+      "text": "Mineral Hot Springs: Warm springs that heal. They draw pilgrims and rich travellers. Alum ",
       "needs": [
         "terrain: mountain"
       ],

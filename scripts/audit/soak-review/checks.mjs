@@ -138,14 +138,16 @@ const AIRSHIP_PORT = /\b(?:docks?(?:\/port facilities)?|port facilities|harbou?r
 const LACKS_ACCESS_LINE = /^[^:\n]{1,60}: (.+?) exists but lacks access to .+$/;
 /** READER-R1 (2026-11-05): the same lack in the house voice, "No <good> reaches the <house>." — F5's licence, read alike. */
 const NO_INPUT_LINE = /^No .+? reach(?:es)? the (.+?)\.$/;
+/** The same lack as the page says it (domain/display/supplyShown.js): "Short of <good>: the <institution>." */
+const SHORT_LINE = /^(?:Short of|Stopped for lack of) .+?: (?:the )?(.+?)\.$/;
 
 /**
  * A-11 reads prose, not ledgers of LACKS (lane F5, 2026-11-04, on rung 1B's soak1k-992 and
  * soak1k-353). A ledger line that names what the place LACKS is no claim that it has it:
  *  - an A-05 gap line keeps only the house it says exists (a Shipwright there is still read);
  *    its chain label and the good it lacks are removed;
- *  - a Services needs row, "Needs <need> <impact> · covers <need>, …" (`serviceComponents.jsx ::
- *    ServiceItem`, the X-50 impact plan in `ServicesTab.jsx`), names severed needs: the
+ *  - a Services needs row of a page printed before the words of `supplyShown.js`, "Needs <need> <impact> · covers
+ *    <need>, …", names severed needs: the
  *    "covers" list (on whichever sentence carries it) and the row's own need (one of that list)
  *    are removed; the impact sentence between them is prose and is still read. A bare
  *    "Needs <need>" line is a need alone.
@@ -153,7 +155,7 @@ const NO_INPUT_LINE = /^No .+? reach(?:es)? the (.+?)\.$/;
  * @returns {string}
  */
 export function withoutLackLedger(x) {
-  const gap = x.match(LACKS_ACCESS_LINE) || x.match(NO_INPUT_LINE);
+  const gap = x.match(LACKS_ACCESS_LINE) || x.match(NO_INPUT_LINE) || x.match(SHORT_LINE);
   if (gap) return gap[1];
   // The "covers" list ends the row; it is stripped wherever the sentence split put it (an impact
   // of two sentences leaves it on the second, soak1k-605).

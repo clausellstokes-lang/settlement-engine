@@ -32,7 +32,7 @@
  *   • ACCOUNT import ("Import my data") is the user's OWN exporter-produced
  *     estate, internally consistent, and the reset there destroys their own
  *     lived history on their own transfer. That surface RESTORES
- *     `campaignState.phase`, `campaignState.eventLog`, `versionHistory` and
+ *     `campaignState.phase`, `campaignState.eventLog` and
  *     `aiData` — ADMISSION-WALLED PER FIELD, FAIL CLOSED PER FIELD: each field
  *     passes the live save-admission wall (lib/saveAdmission.js, the same
  *     validator every read path runs) and a field that fails falls back to the
@@ -57,7 +57,6 @@
 
 import { scrubImportedConfig, scrubImportedTreasury, scrubImportedEditState, scrubImportedSeeds } from './importScrub.js';
 import { admitSavedSettlementEntries } from './saveAdmission.js';
-import { readChangeLog } from '../domain/changeLog/changeLog.js';
 import {
   validateCustomContentArchive,
 } from './customContentArchive.js';
@@ -271,7 +270,7 @@ function isPlainRecord(value) {
 }
 
 /**
- * The distrust reset — the exact triple both import surfaces have always
+ * The distrust reset — the exact pair both import surfaces have always
  * written. A FACTORY rather than a frozen constant: the entry it seeds is
  * handed to the store and to migrateSaveToV2, both of which expect ordinary
  * mutable objects, and every call site historically built its own.
@@ -280,7 +279,6 @@ function resetLifecycle() {
   return {
     aiData: {},
     campaignState: { phase: 'draft', eventLog: [] },
-    versionHistory: [],
   };
 }
 
@@ -305,11 +303,11 @@ function passesSaveAdmission(candidate) {
 }
 
 /**
- * Admit the four restorable lifecycle fields from ONE source save row, per
+ * Admit the three restorable lifecycle fields from ONE source save row, per
  * field and fail-closed per field.
  *
  * The per-field predicates mirror the live wall's own predicate for each key
- * (`aiData`/`campaignState` records, `versionHistory` array, `campaignState
+ * (`aiData`/`campaignState` records, `campaignState
  * .phase` string). `campaignState.eventLog` is the one field with NO existing
  * validator anywhere in the live modules — measured, not assumed: the import
  * reconciliation machinery carries a NOTICE for it, never a check — so its wall
@@ -325,7 +323,6 @@ function passesSaveAdmission(candidate) {
  * @returns {{
  *   aiData: Record<string, any>,
  *   campaignState: Record<string, any>,
- *   versionHistory: any[],
  *   notices: Array<{ field: string, reason: string }>,
  * }}
  */
@@ -381,27 +378,20 @@ export function admitRestoredLifecycle(rawEntry) {
       // timestamps, narrativeDrift, exportState) is the user's own lived
       // history and is carried whole — narrowing the block here would hand the
       // store a shape no live writer produces.
-      // The maker's change log is stored as its one reader reads it back, never as it was found; a time of the last edit is a text or nothing.
-      const { changeLog: foundLog, editedAt, ...lived } = sourceState;
-      const changeLog = readChangeLog(foundLog);
-      campaignState = { ...lived, phase, eventLog, ...(typeof editedAt === 'string' ? { editedAt } : {}), ...(changeLog.length ? { changeLog } : {}) };
+      // The time of the last edit is a text or nothing. A file brings no Chronicle: the settlement it makes begins its own.
+      const { editedAt, changeLog: _older, ...lived } = sourceState;
+      campaignState = { ...lived, phase, eventLog, ...(typeof editedAt === 'string' ? { editedAt } : {}) };
     }
   }
 
-  // ── versionHistory ────────────────────────────────────────────────────────
-  let versionHistory = reset.versionHistory;
-  if (source.versionHistory != null) {
-    if (Array.isArray(source.versionHistory)) {
-      versionHistory = source.versionHistory;
-    } else {
-      notices.push({
-        field: 'versionHistory',
-        reason: 'Its earlier versions could not be read, so they were left out.',
-      });
-    }
+  // ── earlier versions: a file of before 2026-12-24 can hold them; a version stands on the server and
+  // begins with the row, so none is brought in, and a settlement that had some is told of it.
+  const { versionHistory } = source;
+  if (versionHistory != null && !(Array.isArray(versionHistory) && versionHistory.length === 0)) {
+    notices.push({ field: 'versionHistory', reason: 'Its earlier versions were left out.' });
   }
 
-  const candidate = { aiData, campaignState, versionHistory };
+  const candidate = { aiData, campaignState };
   if (!passesSaveAdmission(candidate)) {
     // Belt-and-braces: a per-field pass must never assemble an envelope the
     // read path would reject. Fall all the way back rather than store it.
@@ -409,7 +399,7 @@ export function admitRestoredLifecycle(rawEntry) {
       ...resetLifecycle(),
       notices: [...notices, {
         field: 'campaignState',
-        reason: 'Its narration, events, and earlier versions could not be read, so they were left out.',
+        reason: 'Its narration and events could not be read, so they were left out.',
       }],
     };
   }
@@ -546,52 +536,6 @@ export function restoreIntraEnvelopeWiring(rawSettlement, { idMap, ownSaveId }) 
 }
 
 /**
- * THE VEIL REACHES THE SNAPSHOTS (EM-B3e, design §11 and §12 item 4).
- *
- * `admitRestoredLifecycle` restores `versionHistory` VERBATIM on the account surface —
- * that is the point of §359.10, and it is right. But every element of that timeline
- * carries a WHOLE settlement (`recordSnapshotAction` writes `snapshotSettlement(...)`),
- * and `revertToSnapshotAction` promotes a snapshot onto the live saved record and
- * persists it. So a strip that reaches only `entry.settlement` leaves a keeper's
- * imported timeline carrying another account's editor state, one revert away from the
- * live world. The estate has already been bitten by exactly this shape at exactly this
- * seam, for the custom-content roster (`src/store/accountImportBody.js`).
- *
- * ⛔ WHY THE STRIP IS APPLIED HERE AND NOT IN `admitRestoredLifecycle`: that function
- * answers ONE question — does this field pass the live save-admission wall — and a
- * field that fails falls back to the reset value with a notice. A scrub is not an
- * admission: it never refuses, never notices, and must run on the admitted value.
- *
- * ⛔ AND WHY NOT IN `src/store/accountImportBody.js`, where the roster cure lives: the
- * roster remap needs the import session's identity map, which only the store has. This
- * strip needs nothing but the record — so one level down covers `prepareSettlementEntry`'s
- * OTHER caller (the reconciliation session) by construction, today and forever.
- *
- * Pure. REFERENCE-IDENTICAL when nothing is dropped: the array that went in comes back,
- * and so does every element that did not move. Reads every field by DESTRUCTURE, never
- * by a property access, so the observed-shape register cannot move (EM-B3d §6).
- *
- * @param {unknown} versionHistory the admitted lifecycle's timeline
- * @returns {unknown} the same array when nothing was dropped, else a new array
- */
-function scrubRestoredHistoryEditState(versionHistory) {
-  if (!Array.isArray(versionHistory)) return versionHistory;
-  let moved = false;
-  const next = versionHistory.map((element) => {
-    if (!isPlainRecord(element)) return element;
-    const { settlement } = element;
-    if (!isPlainRecord(settlement)) return element;
-    // …and the live record's seed scrub (point 129, ruling 129-S10): a revert promotes this
-    // snapshot onto the live record, so a seed left here is one click from the live world.
-    const scrubbed = scrubImportedSeeds(scrubImportedEditState(settlement));
-    if (scrubbed === settlement) return element;
-    moved = true;
-    return { ...element, settlement: scrubbed };
-  });
-  return moved ? next : versionHistory;
-}
-
-/**
  * Canonicalize + harden ONE raw settlement save envelope into a fresh,
  * ownership-remapped save entry — the multi-record sibling of the scrub
  * `importGallerySettlement` performs (campaignSlice.js).
@@ -700,7 +644,6 @@ export function prepareSettlementEntry(rawEntry, meta = {}) {
     config: null,
     seed: null,
     ...openedLifecycleNow(rawSettlement, lifecycle),
-    versionHistory: scrubRestoredHistoryEditState(lifecycle.versionHistory),
   };
 
   return lifecycle.notices.length > 0

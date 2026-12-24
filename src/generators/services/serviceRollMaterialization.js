@@ -2,18 +2,18 @@
  * Materialize institution-owned services into the public category buckets.
  *
  * This is the seeded portion of available-service generation. Its ordering is
- * deliberately self-contained: institutions are visited in roster order,
- * each provider resolves its services once, and every probability gate draws
- * in the historical short-circuit sequence. Post-roll criminal overlays remain
+ * deliberately self-contained: institutions are visited in roster order and
+ * each provider resolves its services once. Every roll stands on its own key
+ * (`serviceRolls.js`), so none waits on another. Post-roll criminal overlays remain
  * in the public orchestrator because they consume the completed bucket state.
  */
 
-import { random as rng, getActiveRng } from '../../kernel/rngContext.js';
+import { getActiveRng } from '../../kernel/rngContext.js';
 import { getInstFlags } from '../helpers.js';
 import { classifyService } from './serviceClassifier.js';
 import { getServiceTierInfo, serviceDomainOf } from './serviceAvailability.js';
 import { keepOf, boughtShare } from '../../domain/facts/keep.js';
-import { fnv1a32 } from '../../kernel/proseHash.js';
+import { keyedRoll, serviceRollSeed } from './serviceRolls.js';
 import { getServicesForInstitution } from './institutionServices.js';
 import {
   clearCustomDefinitionIdentity,
@@ -207,22 +207,6 @@ const isOwnService = (service, institutionName) => Number(service.p) >= 1
   || serviceDomainOf(service.name, institutionName) === 'religion';
 
 /**
- * The draw-free upkeep roll, 0..1, keyed on the birth seed, the institution and the service (FNV-1a
- * with an avalanche finalizer). It consumes NO PRNG draw, so the step's seeded stream and every
- * roll above it are untouched.
- * @param {string} seed @param {string} institutionName @param {string} serviceName @returns {number}
- */
-function upkeepRoll(seed, institutionName, serviceName) {
-  let h = fnv1a32(`${seed}|upkeep|${institutionName}|${serviceName}`);
-  h ^= h >>> 16;
-  h = Math.imul(h, 0x85ebca6b);
-  h ^= h >>> 13;
-  h = Math.imul(h, 0xc2b2ae35);
-  h ^= h >>> 16;
-  return (h >>> 0) / 4294967296;
-}
-
-/**
  * @param {{
  *   buckets:Record<string, Array<Record<string, unknown>>>,
  *   tier:string,
@@ -254,7 +238,10 @@ export function materializeInstitutionServiceRolls(input) {
   const materializedByIdentity = new Map();
   const ambiguousDefinitionKeys = new Set();
   let criminalByForceAlone = 0; // the criminal rows no roll gave: the overlay after this pass reads the others alone
+  // The rolls' own seed: the birth's, which the record holds.
+  const rollSeed = serviceRollSeed(input.upkeep?.seed);
   const mergedOpts = Object.assign({}, opts, {
+    _servicesSeed: rollSeed,
     _tradeRoute: config._tradeRoute || '',
     // A-11: the world law's water fact, for a row that names its inland alternative.
     _waterAccess: worldLaw.portKind || '',
@@ -267,7 +254,6 @@ export function materializeInstitutionServiceRolls(input) {
 
   // COHERENCE-UPKEEP (ruling 4): what the place can pay for, from the one home.
   const keep = keepOf(input.upkeep?.prosperity);
-  const upkeepSeed = String(input.upkeep?.seed || '');
 
   for (const institution of filteredInstitutions) {
     const services = getServicesForInstitution(
@@ -314,7 +300,7 @@ export function materializeInstitutionServiceRolls(input) {
         service.category,
       )) continue;
       const identityKey = availableServiceIdentityKey(service);
-      // A SERVICE THE DM FORCED IS OFFERED wherever the world's own law allows it: every roll below is made as it always was, none for a
+      // A SERVICE THE DM FORCED IS OFFERED wherever the world's own law allows it: every roll below is made as for any row, none for a
       // row that stands by force alone, and none of them, nor a like-named service another house's roll left out, holds a forced one back.
       const forced = service.forced === true;
       const leftOutBefore = seen.has(identityKey) && !materializedByIdentity.has(identityKey);
@@ -371,18 +357,18 @@ export function materializeInstitutionServiceRolls(input) {
         : classifyService(service.name, institution.name);
       if (!worldLaw.allowsService(service, institution, category)) continue;
 
-      // Preserve the old short-circuit order: both rng calls are conditional,
-      // and changing their sequence would perturb all later seeded output.
+      // Each on its own key: the house's by the menu it reads, which no name a maker gives the house moves.
+      const houseKey = service.svcKey ?? institution.name;
       const rolled = leftOutBefore || service.byForceAlone === true || (
         !(
           category === 'criminal'
           && isCriminalProvider(institution)
-          && rng() > Math.min(1, (criminalEffective / 100) * 1.5)
+          && keyedRoll(rollSeed, 'criminal', houseKey, service.name) > Math.min(1, (criminalEffective / 100) * 1.5)
         )
         && !(
           (service.p || 1) < 1
           && demandMultiplier < 1
-          && rng() > demandMultiplier
+          && keyedRoll(rollSeed, 'demand', houseKey, service.name) > demandMultiplier
         )
       );
       if ((rolled || forced) && buckets[category]) {
@@ -390,11 +376,11 @@ export function materializeInstitutionServiceRolls(input) {
         const row = resolveServiceRow(service, facts) ?? (forced ? service : null);
         if (!row) continue;
         // COHERENCE-UPKEEP (ruling 4): a bought service is kept as far as the place can pay, by a
-        // draw-free roll; the seeded rolls above are untouched.
+        // roll of its own beside the ones above.
         const bought = !forced && !customService && !isOwnService(service, String(institution.name || '')) && (BOUGHT_CATEGORIES.has(category)
           || serviceDomainOf(service.name, institution.name) === 'commercial');
         const share = bought ? boughtShare('services', keep) : 1;
-        if (share < 1 && upkeepRoll(upkeepSeed, String(institution.name || ''), String(service.name || '')) >= share) {
+        if (share < 1 && keyedRoll(rollSeed, 'upkeep', institution.name || '', service.name || '') >= share) {
           if (!heldBack) heldBack = { row, category, identityKey, customService, service };
           continue;
         }

@@ -14,7 +14,6 @@
  * whose place is changed back has its settings back as they were, and nothing is left of the memory (the rest: firstPlace.js).
  * No draw is moved: the forge's own two first steps are asked what they would draw, on the settlement's own seed.
  */
-import { popToTier } from '../../data/constants.js';
 import { LAND_LISTS, landDrawn } from './houseWorking.js';
 import { placeOf, resourceStateOf } from './placeFit.js';
 import { PLACE_WAS } from './firstPlace.js';
@@ -123,7 +122,7 @@ function rememberLand(settlement, memory) {
 
 /**
  * A changed place in the settings, with the record's size and number of people.
- * @param {Rec} settlement written in place @param {{ population?: number, terrain?: string, route?: string, threat?: string }} to the parts that change, each another than the one it has
+ * @param {Rec} settlement written in place @param {{ size?: string, population?: number, terrain?: string, route?: string, threat?: string }} to the parts that change; the size and the number of people stand together or not at all
  * @param {'keep' | 'land'} resources
  */
 export function writePlace(settlement, to, resources) {
@@ -142,13 +141,12 @@ export function writePlace(settlement, to, resources) {
     if (back) delete memory[part]; else memory[part] = first;
     return back ? first.at : next;
   };
-  if (to.population !== undefined) {
-    const population = to.population;
-    const tier = popToTier(population);
-    // the size it had at that number, where the forge had drawn the number for a size
-    const laid = lay('population', { population: was.population, tier: was.tier }, { population }, (home) => ({ settType: 'custom', population, ...(home === 'config' ? { tier, _population: population } : {}) }));
+  if (to.size !== undefined && to.population !== undefined) {
+    // the size as Create's own choice of one stands, with the number of people beside it: the size is the one chosen, whatever the number
+    const { size, population } = to;
+    lay('population', { size: was.size, population: was.population }, { size, population }, (home) => ({ settType: size, population, ...(home === 'config' ? { tier: size, _population: population } : {}) }));
     settlement.population = population;
-    settlement.tier = laid.tier ?? tier;
+    settlement.tier = size;
   }
   if (to.terrain !== undefined || to.route !== undefined) {
     const next = { terrain: to.terrain ?? was.terrain, route: to.route ?? was.route };

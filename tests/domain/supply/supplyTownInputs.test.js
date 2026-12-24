@@ -118,8 +118,11 @@ describe('the factions\' wants (list P; the chair, 18:28 UTC: the account reads 
     expect(Array.isArray(field)).toBe(true);
     for (const l of field) expect(Object.keys(SUPPLY_FACTION_WANTS), l).toContain(l);
     const onList = s.economicState.primaryImports.filter((n) => Object.prototype.hasOwnProperty.call(SUPPLY_FACTION_WANTS, n));
-    expect(onList).toEqual(['Fine wine and amphorae', 'Undeclared wine and oil']); // RE-AIMED 2026-12-23 (the forge's figures set for the opening), was the wine and the stolen silver plate; RE-AIMED 2026-12-22 (the grid's law: other powers, other wants), was the plate and Undeclared wine and oil
-    for (const l of onList) expect(field, l).toContain(l);
+    // SAID 2026-12-24: "Incense" on this list is no power's choice. The parishes ask for candles and incense, the town makes candles, and what is left
+    // of the label is a word that also stands in the table (finishedGoodsDemand.js, 2026-12-24). The field, which is the pass's choice, doesn't hold it.
+    expect(s.economicState.localProduction.map((row) => row.name ?? row)).toContain('Candles and wax');
+    expect(onList.filter((n) => !field.includes(n))).toEqual(['Incense']);
+    expect(onList.filter((n) => field.includes(n))).toEqual(['Fine wine and amphorae', 'Undeclared wine and oil']); // RE-AIMED 2026-12-23 (the forge's figures set for the opening), was the wine and the stolen silver plate; RE-AIMED 2026-12-22 (the grid's law: other powers, other wants), was the plate and Undeclared wine and oil
     expect(supplyTownInputs(s).input.factionWants).toEqual([...new Set(field)].sort());
   });
 });

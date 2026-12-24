@@ -754,10 +754,13 @@ describe('EM-R3 — the power structure is final under a held pin', () => {
     // (seat/wayOfRuling.js 2) and what a maker does in the editor (editKit/ready/handful.js 1, townEdit/ 10 in eight files); outside
     // it: the name of a form (lib/formName.js 2), the crisis's people (2), the past before the government, the institutions'
     // step, the reconciliation and its step (1 each). Each seeds its own named stream; none is this member's.
-    expect(createPrngSites('src/domain')).toBe(48);
+    // 2026-12-24 (RANKS): 48 -> 49, townEdit/placesAnew.js 1, a goal of rank that is no longer so dealt again.
+    expect(createPrngSites('src/domain')).toBe(49);
     // 2026-12-22 (the last merges, DIAL 1): 67 -> 69, src/domain unmoved: people/crisisPeople.js 2 -> 4, a crisis's person's hook drawn again where the
     // town tells it (RUN 3) and their one tie, both forked 'crisis-people' off the birth's own seed.
-    expect(createPrngSites('src')).toBe(69);
+    // 2026-12-24 (PLACE; the owner's order 126): 69 -> 70, src/domain unmoved: lib/formPeople.js 1, the number of people of a pressed size, a chance of the page's own.
+    // 2026-12-24 (the lanes joined): 70 -> 72, the domain's one above and generators/foodGenerator.js 1 (7277e8227d), the year's one harvest luck.
+    expect(createPrngSites('src')).toBe(72);
   }, 180_000);
 
   test("A6 — the receipt stays the record's and the trace refresher is a measured no-op", () => {

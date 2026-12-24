@@ -5,15 +5,13 @@
  * #865 "Needs Timber … · covers Timber, Trade access + grain, Iron"; #85 #246 "(arcane underground)",
  * "(smuggling)" printed as a row's provider line).
  *
- * A Services row prints its name, its status in a word (Supply disrupted / Reduced / Vulnerable), its
- * description, the house that offers it, and its own need. It never prints the chain depth the
- * model computed, the list of dependency keys an impact sentence was grouped over, or a stress or
- * crime tag standing in the provider slot (institutionRename.js :: SERVICE_PROVENANCE_SENTINELS).
+ * A Services row prints its name, "Trade dependent" where what it needs is brought in, what it lacks before its
+ * description, and the house that offers it (`domain/display/supplyShown.js`). It never prints the chain depth the
+ * model computed, a need's own label, the engine's sentence about it, or a stress or crime tag standing in the provider slot (institutionRename.js :: SERVICE_PROVENANCE_SENTINELS).
  */
 import { afterEach, beforeAll, describe, expect, test } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
-import { ServiceItem } from '../../src/components/new/serviceComponents.jsx';
-import { ServicesTab } from '../../src/components/new/tabs/ServicesTab.jsx';
+import { Service, ServicesTab } from '../../src/components/new/tabs/ServicesTab.jsx';
 import { SERVICE_PROVENANCE_SENTINELS } from '../../src/domain/institutionRename.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 
@@ -25,32 +23,36 @@ const SENTINEL_LINE = new RegExp(`^(?:${SERVICE_PROVENANCE_SENTINELS.map((w) => 
 const blockLines = (el) => [...el.querySelectorAll('div,p')].map((n) => (n.textContent || '').replace(/\s+/g, ' ').trim());
 
 describe('a service row prints facts, never the machinery', () => {
-  test('an impaired row on a two-order chain prints its status and its need, and no chain-depth chip', () => {
-    const svc = { name: 'Night patrol', desc: 'Watchmen walk the streets after dark.', institution: 'Town watch' };
-    const { container } = render(<ServiceItem svc={svc} impaired={new Set(['Night patrol'])} chainDepth={2}
-      depReasons={new Map([['Night patrol', { resource: 'Timber', impact: 'Supply route severed.', inst: 'Town watch' }]])} />);
-    const text = container.textContent || '';
-    expect(text).toContain('Supply disrupted'); // W3 (LOOK LEDGER 10)
-    expect(text).toContain('Needs Timber');
-    // anchored: the same text holds the row's status and need, asserted present just above
-    expect(text).not.toMatch(/order chain/);
+  const town = (state) => ({
+    name: 'Harrow', tier: 'town', config: { _fortuneLawVersion: 3 }, institutions: [{ name: 'Blacksmith', category: 'Crafts' }],
+    availableServices: { equipment: [{ name: 'Weapons and armor', desc: 'Blades and mail.', institution: 'Blacksmith' }] },
+    economicState: { supplyMarks: [{ house: 'Blacksmith', state, wares: ['iron_ore'] }], tradeDependencies: [{ institution: 'Blacksmith', resource: 'Iron', severity: 'critical', impact: 'Supply route severed.' }] },
   });
-
-  test('the row that prints a shared impact prints no "covers" list of dependency keys after it', () => {
-    const svc = { name: 'Law enforcement', institution: 'Town watch' };
-    const { container } = render(<ServiceItem svc={svc} impaired={new Set(['Law enforcement'])} impactCovers={['Timber', 'Trade access + grain', 'Iron']}
-      depReasons={new Map([['Law enforcement', { resource: 'Timber', impact: 'Supply route severed.', inst: 'Town watch' }]])} />);
-    const text = container.textContent || '';
-    expect(text).toContain('Supply route severed.');
-    // anchored: the same text holds the impact sentence, asserted present just above
-    expect(text).not.toMatch(/covers/);
+  const rowOf = (state) => {
+    const settlement = town(state);
+    const { container } = render(<ServicesTab services={settlement.availableServices} settlement={settlement} />);
+    return (container.querySelector('[data-testid="service-row"]').textContent || '').replace(/\s+/g, ' ');
+  };
+  test('a row says what it lacks once, before its description, and nothing of how the model found it', () => {
+    for (const [state, said] of [['short', 'Short of iron ore. Blades and mail.'], ['stopped', 'Stopped for lack of iron ore. Blades and mail.']]) {
+      const text = rowOf(state);
+      expect(text).toContain(said);
+      // anchored: the same text holds the row's own words, asserted present just above
+      expect(text).not.toMatch(/order chain|covers|Needs |severed|Trade dependent/);
+      cleanup();
+    }
+  });
+  test('"Trade dependent" stands beside the name, with no mark', () => {
+    const text = rowOf('bought');
+    expect(text).toContain('Trade dependent');
+    expect(text).not.toMatch(/Short of|for lack of|Needs /); // anchored: the word stands on the line above
   });
 
   test('a row whose provider slot holds any provenance tag prints no provider line', () => {
     expect(SERVICE_PROVENANCE_SENTINELS.length).toBe(11);
     for (const tag of SERVICE_PROVENANCE_SENTINELS) {
       const svc = { name: 'Contraband transport', desc: 'Goods move past checkpoints.', institution: tag };
-      const { container } = render(<ServiceItem svc={svc} isCriminal />);
+      const { container } = render(<Service svc={svc} reads={{}} settlement={null} />);
       expect(container.textContent).toContain('Contraband transport');
       // anchored: the row's own name is asserted present on the line above, in the same render
       expect(blockLines(container), tag).not.toContain(tag);
@@ -58,28 +60,8 @@ describe('a service row prints facts, never the machinery', () => {
     }
   });
 
-  // ROUND THREE (the chair's ruling; the cut's #163 #427 #497 #891, HIGH): the need and the sentence after it are two
-  // things, and the page's own text — what is copied, exported or read aloud — keeps them apart.
-  test('the need and its impact sentence print apart in the page\'s own text, words unchanged', () => {
-    const svc = { name: 'Lumber supply', institution: 'Sawmill' };
-    const { container } = render(<ServiceItem svc={svc} impaired={new Set(['Lumber supply'])}
-      depReasons={new Map([['Lumber supply', { resource: 'Timber', impact: 'Supply route severed. Operating at minimal capacity or shut down.', inst: 'Sawmill' }]])} />);
-    const need = (container.textContent || '').replace(/\s+/g, ' ');
-    expect(need).toContain('Needs Timber. Supply route severed. Operating at minimal capacity or shut down.');
-    // anchored: the same text holds the need and its sentence apart, asserted present just above
-    expect(need).not.toContain('TimberSupply');
-  });
-
-  test('a need with no impact sentence after it prints as it did', () => {
-    const svc = { name: 'Lumber supply', institution: 'Sawmill' };
-    const { container } = render(<ServiceItem svc={svc} impaired={new Set(['Lumber supply'])} impactShown
-      depReasons={new Map([['Lumber supply', { resource: 'Timber', impact: 'Supply route severed.', inst: 'Sawmill' }]])} />);
-    const line = [...container.querySelectorAll('p')].map((p) => (p.textContent || '').replace(/\s+/g, ' ').trim()).find((t) => t.startsWith('Needs '));
-    expect(line).toBe('Needs Timber');
-  });
-
   test('a row whose provider is a house still names the house', () => {
-    const { container } = render(<ServiceItem svc={{ name: 'Fresh bread', institution: 'Bakers (5-15)' }} />);
+    const { container } = render(<Service svc={{ name: 'Fresh bread', institution: 'Bakers (5-15)' }} reads={{}} settlement={null} />);
     expect(container.textContent).toContain('Bakers');
   });
 });
@@ -113,10 +95,8 @@ describe('the Services tab of generated towns', () => {
     expect([...new Set(offenders)], offenders.slice(0, 20).join('\n')).toEqual([]);
   });
 
-  test('ROUND THREE: no need line runs into the sentence after it ("Needs TimberSupply route severed.")', () => {
-    const needs = TABS.flatMap(({ seed, lines }) => lines.filter((l) => l.startsWith('Needs ')).map((l) => ({ seed, l })));
-    expect(needs.filter(({ l }) => /\. [A-Z]/.test(l)).length, 'no generated need line carried its sentence').toBeGreaterThan(0);
-    const offenders = needs.filter(({ l }) => /^Needs [^.]*?[a-z)][A-Z]/.test(l)).map(({ seed, l }) => `${seed}: ${l}`);
-    expect([...new Set(offenders)], offenders.slice(0, 20).join('\n')).toEqual([]);
+  test('no row prints a need\'s label or the engine\'s sentence about it', () => {
+    const offenders = TABS.flatMap(({ seed, lines }) => lines.filter((l) => /^Needs |Supply route severed|running on existing stockpiles/.test(l)).map((l) => `${seed}: ${l}`));
+    expect([...new Set(offenders)], offenders.slice(0, 20).join('\n')).toEqual([]); // anchored: the case above counts the rows
   });
 });

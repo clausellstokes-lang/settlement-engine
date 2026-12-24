@@ -2666,7 +2666,7 @@
     },
     {
       "id": "family_complication.tension#1",
-      "text": "A younger relative has begun trading on the connection {A} and {B} both refuse to use.",
+      "text": "A relative has begun trading on the connection {A} and {B} both refuse to use.",
       "needs": [],
       "excludes": [],
       "crisis": [],

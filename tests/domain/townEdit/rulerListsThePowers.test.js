@@ -8,7 +8,7 @@ import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/dens
 import { applyTownChange } from '../../../src/domain/townEdit/door.js';
 import { rulerChoicesOf } from '../../../src/domain/townEdit/rulerChoose.js';
 import { summary } from '../../../src/components/townPages/changeSummary.js';
-import { partPage, powerLine } from '../../../src/copy/townPages.js';
+import { kindSaid, partPage } from '../../../src/copy/townPages.js';
 import { unlistedDifferences } from '../../helpers/townEditProof.js';
 
 const copy = (x) => JSON.parse(JSON.stringify(x));
@@ -28,7 +28,7 @@ describe('the lines of a new ruler', () => {
     for (const { id: power } of rulerChoicesOf(s).filter((r) => !r.on)) {
       const away = choose(s, power);
       const told = summary(away, s, away.after);
-      expect(told.removed).toEqual([powerLine(plain)]);
+      expect(told.removed).toEqual(kindSaid('power', [plain]));
       expect(told.added).toEqual([]);
       const [was, now] = [weights(s), weights(away.after)];
       const moved = [...now].filter(([name, weight]) => was.get(name) !== weight).map(([name]) => name);
@@ -39,7 +39,7 @@ describe('the lines of a new ruler', () => {
       expect(unlistedPowers(s, away.after, away.delta)).toEqual([]);
 
       const back = choose(away.after, plain);
-      expect(summary(back, away.after, back.after).added).toEqual([powerLine(plain)]);
+      expect(summary(back, away.after, back.after).added).toEqual(kindSaid('power', [plain]));
       expect(unlistedPowers(away.after, back.after, back.delta)).toEqual([]);
     }
   });

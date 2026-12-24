@@ -36,6 +36,8 @@ import { generateDefenseProfile } from './defenseGenerator.js';
 import { keepOfRecord } from '../domain/facts/keep.js';
 import { markIsThePower, ownWeightOf, weighedRows, withOwnMoved } from '../domain/seat/governmentRecord.js'; // GOVERNMENT ONE 11
 
+import { layUnity } from './people/unity.js';
+
 const NOT_HELD = Symbol('weightPass:not-held');
 /** @param {unknown} a @param {unknown} b */
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -110,6 +112,7 @@ export function weighFinalRecord(settlement, forgeWithoutForced, pins = null) {
   const entry = settlement.economicState.incomeSources;
   layIncomeShares(settlement);
   if (!held) layCriminalPower(settlement); // CRIME 3, step (iii): the road, after the income lines it reads
+  if (!held) layUnity(settlement); // the unity of a power's people, last on its figure (people/unity.js); the seat is settled and stays
   if (settlement.economicState.incomeSources !== entry) {
     settleTithesLine(settlement);
     settleComplexityLabel(settlement, entry);

@@ -87,6 +87,9 @@ describe('the other ways', () => {
   }, 60000);
   test('the DM\'s view: the ruling three are the power\'s, and a council\'s hall goes by its own name', () => {
     const { s } = seated('Merchants', 'merchant', 'economy', 'council');
+    // RE-AIMED 2026-12-24 (RANKS B): the search of the family found no city where one of the three who rule serves another power too, so the second of them is given a place in one here
+    const second = s.npcs.find((c) => (c.memberships || []).some((m) => m.power === 'Merchants' && m.rank === 2));
+    second.memberships = [{ ...second.memberships[0], share: 0.6 }, { power: 'Military', rank: null, share: 0.4, veiled: false }];
     expect(patronageOf(s).ruler).toBe('Merchants');
     expect(patronageOf(s).powers.length).toBeGreaterThan(0);
     expect(patronageOf(s).powers.map((p) => p.power)).not.toContain('Merchants'); // anchored: the same list is found to hold other powers on the line above

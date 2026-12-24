@@ -194,7 +194,6 @@ const PLACES = Object.freeze({
   'src/components/new/tabs/historyView.js': 'the History tab\'s read; prints nothing of its own',
   'src/components/dossier/proseFieldLabels.js': 'the fields\' labels alone',
   'src/components/dossier/WorkbenchProseEditor.jsx': 'the paid workbench\'s editor of the record itself (it writes the record; named)',
-  'src/components/settlement/VersionDiffView.jsx': 'the versions\' comparison of saved records (the maker\'s words are no version)',
   'src/components/new/SummaryTab.jsx': 'the old Summary tab, mounted nowhere',
   'src/components/editKit/printedWords.js': 'the editing page\'s own fields, as the pages print them; drawn in the maker\'s editing page alone',
 });

@@ -262,7 +262,7 @@ const BASELINE_PATH = join(ROOT, 'tests/lint/.prose-numerics-baseline.json');
 // faction and web strata adds two import lines and a five-line hook block ABOVE every row
 // that file owns, so all four re-address by seven: the distribution-bar pair 222 -> 229,
 // `{pct}` 224 -> 231 and `{r.power}` 265 -> 272. The five other files this car touches
-// (serviceComponents, NarrativeNote, Primitives' PlotHook, neighbourComponents,
+// (NarrativeNote, Primitives' PlotHook, neighbourComponents,
 // DossierNarrativeBanner) carry NO banked row, and npcComponents' pair is untouched because
 // its edits all sit below line 144. Path, category and snippet are byte-identical, the
 // census stays at 225 against a 225 ceiling, and no category count moves.

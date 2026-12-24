@@ -33,14 +33,16 @@ const ROWS = /** @type {Array<[string, string, string]>} */ ([
   // RE-PICKED BY THE PREMISE (2026-12-14, NAME FORMS C 5, the twentieth chair's start file C-5 point 2 (a)): r2r-hamlet-41 is
   // Steppe-inspired, a row a later meeting may move; r2r-hamlet-52 is the lowest r2r-hamlet of 0 to 199 of the Germanic-, Norse-
   // or Latin-inspired whose rival pair shares no trade and prints the twin (was r2r-hamlet-41, Kadan Kereit and Mönkhzul Borjigin)
-  ['r2r-hamlet-1', 'Isidor Miroslavov and Evdokia Vsevolodova are rivals in the same line of work.', 'Isidor Miroslavov and Evdokia Vsevolodova are rivals, and neither gives the other ground.'],
+  // RE-AIMED 2026-12-24 (RANKS: the final places re-deal who is tied to whom): the same town on its other pair (was Isidor Miroslavov and Evdokia Vsevolodova)
+  ['r2r-hamlet-1', 'Isidor Miroslavov and Egor Tverdislavov are rivals in the same line of work.', 'Isidor Miroslavov and Egor Tverdislavov are rivals, and neither gives the other ground.'],
 ]);
 /** KEEP: [town, a true line that must still print] */
 const KEEP = /** @type {Array<[string, string]>} */ ([
   // RE-AIMED BY THE NEW KINDS (TIES 3, the owner's order of 2026-12-21): the lowest r2r-village of 200 that prints the line
   // now (was r2r-village-54, Genji Luo and Xin Ma)
   // MEASURED ON THE WORDS BASE (the ties lane and the names lanes both moved this witness): the lowest of its family that holds the claim on the merged tree (was r2r-village-148 on the ties lane)
-  ['r2r-hamlet-20', 'Ása in austroena and Thorvör bid for the same contracts and sit at the same tables.'], // the pair shares a trade
+  // RE-AIMED 2026-12-24 (RANKS: the final places re-deal who is tied to whom): the lowest r2r-hamlet that prints it now (was r2r-hamlet-20, Ása and Thorvör)
+  ['r2r-hamlet-64', 'Oighrig Fharranta and Anmchadh bid for the same contracts and sit at the same tables.'], // the pair shares a trade
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2r-town-15's rivalry lit no longer draws the shared-trade line; the lowest r2r-town whose rival pair draws it
   // is town-95 (95 125 129 144 151 171 of 200)
   // RE-AIMED BY THE NEW KINDS (TIES 3): the lowest r2r-town of 200 that prints it now is town-13 (was r2r-town-95, Lei Tang and Yang Dong)
@@ -50,7 +52,8 @@ const KEEP = /** @type {Array<[string, string]>} */ ([
   // MEASURED ON THE WORDS BASE (the ties lane and the names lanes both moved this witness): the lowest of its family that holds the claim on the merged tree (was r2r-hamlet-33 on the ties lane)
   ['r2r-hamlet-12', 'Shekarau and Saratu daughter of Danlami trained together and have competed ever since.'], // a shared past: any pair
   ['r2r-hamlet-4', "Bekele has hired away Matewos's best assistant."], // the draw is not moved: the same index's tension
-  ['r2r-hamlet-1', 'Isidor Miroslavov and Evdokia Vsevolodova will both present proposals at the next council session.'], // likewise
+  // RE-AIMED 2026-12-24 (RANKS: the final places re-deal who is tied to whom): the lowest r2r-hamlet that prints it now (was r2r-hamlet-1, the same two)
+  ['r2r-hamlet-3', 'Dietmar and Egilbert Sigimars will both present proposals at the next council session.'], // likewise
 ]);
 
 /** @type {Record<string, string>} */

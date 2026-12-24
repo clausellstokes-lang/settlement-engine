@@ -104,8 +104,9 @@ describe('the reader\'s face: the seat\'s place', () => {
       const { physical, presentation, ...told } = r.npcs[0];
       expect(told, card.title).toMatchObject({ id: 'npc_seat', category: 'government', role: 'the mayor', title: 'the mayor', institution: { kind: 'power', key: 'Officials', family: null, title: 'the mayor', veiled: false } });
       expect(r.relationships[0], card.title).toMatchObject({ from: 'npc_seat', npc1Role: 'the mayor' });
-      if (card.category === 'government') expect(physical).toEqual(card.physical);
-      else expect([physical.age, NPC_WANTS.government.map((w) => w.text)], card.title).toEqual(['forty', expect.arrayContaining([physical.clothes])]);
+      expect(Object.keys(physical), card.title).toEqual(['clothes']); // nobody's age is served (the owner, 2026-12-23)
+      if (card.category === 'government') expect(physical.clothes).toBe(card.physical.clothes);
+      else expect(NPC_WANTS.government.map((w) => w.text), card.title).toContain(physical.clothes);
       expect(NPC_PLOT_HOOKS.government, card.title).toContainEqual({ impression: presentation.impression, disposition: presentation.disposition });
       expect(Object.values(NPC_DEALING_BY_TRAIT[presentation.disposition]), card.title).toContain(presentation.behaviour);
     }

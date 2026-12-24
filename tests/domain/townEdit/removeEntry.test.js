@@ -4,6 +4,7 @@
  * difference is told, nothing else moves; a deletion asked twice is refused; what the saved row keeps on the card is read beside the record.
  */
 import { beforeAll, describe, expect, test } from 'vitest';
+import { butFigures, placeFaults } from '../../helpers/placesHold.js';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
 import { applyTownChange } from '../../../src/domain/townEdit/door.js';
@@ -107,8 +108,12 @@ describe('each kind, on every size', () => {
       const said = JSON.stringify([s.prominentRelationship, s.pressureSentence]);
       const ties = s.relationships.filter((t, k) => k % 7 === 0 || said.includes(JSON.stringify(t.tension).slice(1, -1)));
       for (const tie of ties) {
-        const { after } = removed(s, 'relationship', tie);
-        expect(after.relationships).toEqual(s.relationships.filter((t) => t !== tie));
+        const { after, done } = removed(s, 'relationship', tie);
+        // RE-AIMED 2026-12-24 (RANKS B to D): the ranks, the ties that lean on one and the powers' figures read the ties, so each may follow; whatever did is named
+        const named = (kind) => new Set(done.delta.filter((l) => l.op === 'change' && l.thing.kind === kind).map((l) => l.thing.id));
+        expect(after.relationships.filter((t) => !named('tie').has(t.id))).toEqual(s.relationships.filter((t) => t !== tie && !named('tie').has(t.id)));
+        expect(after.relationships.map((t) => [t.id, t.from, t.to])).toEqual(s.relationships.filter((t) => t !== tie).map((t) => [t.id, t.from, t.to]));
+        expect(placeFaults(after)).toEqual([]);
         expect(JSON.stringify([after.prominentRelationship, after.pressureSentence])).not.toContain(JSON.stringify(tie.tension).slice(1, -1)); // anchored: the same two lines are counted as retold below, so the quoting line is met and taken
         if (JSON.stringify([after.prominentRelationship, after.pressureSentence]) !== said) retold += 1;
         // "None" on the person's own page is the same: a sentence of the tie may name one of the two alone
@@ -121,10 +126,14 @@ describe('each kind, on every size', () => {
             asNone += 1;
           }
         }
-        expect(without(after, 'npcs', 'relationships', 'prominentRelationship', 'pressureSentence')).toBe(without(s, 'npcs', 'relationships', 'prominentRelationship', 'pressureSentence'));
-        // a goal that rested on the tie, of the two it held, and no other person
-        const moved = after.npcs.filter((p, k) => JSON.stringify(p) !== JSON.stringify(s.npcs[k])).map((p) => p.id);
-        expect(moved.every((id) => [tie.from, tie.to].includes(id))).toBe(true);
+        expect(without(after, 'npcs', 'relationships', 'prominentRelationship', 'pressureSentence', 'powerStructure', 'townPlaces')).toBe(without(s, 'npcs', 'relationships', 'prominentRelationship', 'pressureSentence', 'powerStructure', 'townPlaces'));
+        expect(butFigures(after)).toEqual(butFigures(s));
+        // a goal that rested on the tie, of the two it held; of any other person, their place and what reads it
+        for (const [k, p] of after.npcs.entries()) {
+          if ([tie.from, tie.to].includes(p.id)) continue;
+          const fields = Object.keys(p).filter((f) => JSON.stringify(p[f]) !== JSON.stringify(s.npcs[k][f]));
+          expect(fields.filter((f) => !['memberships', 'importance', 'structuralRank'].includes(f) && !(f === 'goal' && s.npcs[k].goal.intent && ['short', 'long'].some((v) => s.npcs[k].goal.intent[v]?.family === 'RANK'))), p.name).toEqual([]);
+        }
       }
     }
     expect(retold, 'NOT VACUOUS').toBeGreaterThan(0);
@@ -150,7 +159,9 @@ describe('each kind, on every size', () => {
         expect(withConflictRelations({ seat: s.powerStructure.seat, factionRelationships: [row] }, s.conflicts).factionRelationships[0]).toEqual(notes(s)[k]);
       });
       met.told += done.left.filter((l) => l.cause === 'words_name_gone').length;
-      expect(without(after, 'conflicts', 'powerStructure')).toBe(without(s, 'conflicts', 'powerStructure'));
+      // a conflict is read by the ranks of whoever serves both its powers (RANKS B): those may follow, and what reads them
+      expect(without(after, 'conflicts', 'powerStructure', 'npcs', 'relationships', 'townPlaces')).toBe(without(s, 'conflicts', 'powerStructure', 'npcs', 'relationships', 'townPlaces'));
+      expect(placeFaults(after)).toEqual([]);
     }
     expect([met.quarrels > 3, met.notes > 0, met.places > 3], `NOT VACUOUS: ${JSON.stringify(met)}`).toEqual([true, true, true]);
   }, 60_000);

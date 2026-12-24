@@ -24,7 +24,7 @@
  * requires.
  */
 
-import { describe, test, expect, beforeEach } from 'vitest';
+import { describe, test, expect, beforeEach, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
@@ -362,15 +362,14 @@ describe('settlementSlice — hydrateFromSave restores the lifecycle', () => {
 
   test('hydrateFromSave clears session-only state so save A does not leak into save B', () => {
     // Pre-seed the slice as if the user had been working on save A: a queued
-    // rename, a bumped edit clock, a pending successor prompt, and a draft
-    // timeline. Opening a DIFFERENT save must not inherit any of it, or a
+    // rename, a bumped edit clock and a pending successor prompt.
+    // Opening a DIFFERENT save must not inherit any of it, or a
     // rename queued on A could commit against B (cross-identity mutation).
     store.setState(s => {
       s.activeSaveId = 'save-A';
       s.pendingEditsQueue = [{ id: 'edit-1', kind: 'rename-npc', payload: { npcIndex: 0, newName: 'Renamed' } }];
       s.pendingEditsClock = 7;
       s.pendingSuccession = { outgoingNpcId: 'npc-1', outgoingNpcName: 'Old Chief' };
-      s.draftVersionHistory = [{ id: 'snap-A', kind: 'manual', label: 'A checkpoint', settlement: { name: 'Save A' } }];
     });
 
     store.getState().hydrateFromSave({ id: 'save-B', settlement: fixture(), seed: 'seed-B' });
@@ -380,7 +379,6 @@ describe('settlementSlice — hydrateFromSave restores the lifecycle', () => {
     expect(s.pendingEditsQueue).toEqual([]);
     expect(s.pendingEditsClock).toBe(0);
     expect(s.pendingSuccession).toBeNull();
-    expect(s.draftVersionHistory).toEqual([]);
   });
 });
 
@@ -402,7 +400,6 @@ describe('settlementSlice — resetSettlementIdentity chokepoint (state-lifecycl
       s.pendingEditsQueue = [{ id: 'e', kind: 'rename-npc', payload: { npcIndex: 0, newName: 'X' } }];
       s.pendingEditsClock = 5;
       s.pendingSuccession = { outgoingNpcId: 'npc-1' };
-      s.draftVersionHistory = [{ id: 'snap-A', kind: 'manual', label: 'A', settlement: { name: 'A' } }];
       s.pipelineHistory = [{ id: 'assembleInstitutions', ts: 1, summary: 'A run' }];
       s.pipelineRevealActive = true;
       s.lastRegenerationDelta = { changed: ['npcs'] };
@@ -414,7 +411,6 @@ describe('settlementSlice — resetSettlementIdentity chokepoint (state-lifecycl
     expect(s.pendingEditsQueue).toEqual([]);
     expect(s.pendingEditsClock).toBe(0);
     expect(s.pendingSuccession).toBeNull();
-    expect(s.draftVersionHistory).toEqual([]);
     // components-dossier-5: the rail must not render A's receipts against the new town.
     expect(s.pipelineHistory).toEqual([]);
     expect(s.pipelineRevealActive).toBe(false);
@@ -492,7 +488,7 @@ describe('settlementSlice — resetSettlementIdentity is the single writer (stru
     const nextDecl = rest.slice(1).search(/\nexport (?:const|function) /);
     const body = nextDecl === -1 ? rest : rest.slice(0, nextDecl + 1);
     for (const field of [
-      'pendingEditsQueue', 'pendingEditsClock', 'pendingSuccession', 'draftVersionHistory',
+      'pendingEditsQueue', 'pendingEditsClock', 'pendingSuccession',
       'generationId', 'pipelineHistory', 'pipelineRevealActive', 'lastRegenerationDelta', 'pendingPreview',
     ]) {
       expect(body).toMatch(new RegExp(`state\\.${field}\\s*=`));
@@ -605,7 +601,7 @@ describe('settlementSlice — active save regional integration', () => {
     expect(entry.campaignState.eventLog[0].event.id).toBe('active-save-1');
   });
 
-  test('canon route events queue regional impacts on the active campaign graph', () => {
+  test('canon route events queue regional impacts on the active campaign graph', async () => {
     const supplier = {
       id: 'supplier',
       name: 'Granary Ford',
@@ -654,8 +650,9 @@ describe('settlementSlice — active save regional integration', () => {
       cause: 'player_action',
     });
 
+    // what travels over the campaign's map comes with its own code, after the change itself
+    await vi.waitFor(() => expect(store.getState().campaigns[0].regionalGraph.queuedImpacts.length).toBeGreaterThan(0));
     const campaign = store.getState().campaigns[0];
-    expect(campaign.regionalGraph.queuedImpacts.length).toBeGreaterThan(0);
     expect(campaign.regionalGraph.queuedImpacts.some(i => i.targetSettlementId === 'buyer')).toBe(true);
   });
 });

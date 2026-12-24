@@ -24,7 +24,8 @@ vi.mock('../../src/store/index.js', () => {
 import { Services } from '../../src/pdf/sections/Services.jsx';
 import { servicesShownOf } from '../../src/domain/display/townOffers.js';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
-import { rowShortOf, isVentureMark } from '../../src/domain/display/crisisStoppedRow.js';
+import { pricesSaidOf } from '../../src/domain/display/priceShown.js';
+import { rowVentureMark } from '../../src/domain/display/supplyShown.js';
 import { ventureMarkText } from '../../src/domain/facts/supplyStory.js';
 import { institutionHouseLabel } from '../../src/domain/display/institutionDisplayName.js';
 import { humanize } from '../../src/pdf/lib/format.js';
@@ -57,8 +58,7 @@ function pageRows(town) {
   for (const key of ORDER) {
     const list = Array.isArray(shown?.[key]) ? shown[key].filter(Boolean) : [];
     for (const svc of list) {
-      const short = typeof svc === 'object' ? rowShortOf(town, 'service', svc) : null;
-      out.push({ key, svc, mark: isVentureMark(short) ? short : null });
+      out.push({ key, svc, mark: typeof svc === 'object' ? rowVentureMark(town, 'service', svc) : null });
     }
   }
   return out;
@@ -85,16 +85,18 @@ describe('AR-14: the PDF\'s Services chapter follows the page\'s venture marks',
 
   // RE-KEYED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a): Novoichi's Brickmaker sells no roof tiles now, so one row alone is marked there; this case asks for
   // rows, and pdfcure-town-13 (Unguwar-ruwa, an abandoned Cobbler's guild) is the lowest pdfcure-town with more than one. Novoichi keeps the cases below.
-  test('Unguwar-ruwa (pdfcure-town-13): the abandoned rows carry the page\'s mark and leave the buyable figure', () => {
-    const town = birth('pdfcure-town-13', 'town');
+  // RE-KEYED 2026-12-24 (GOODS 2: every service is rolled on its own key, orders 103, 109 to 118): was pdfcure-town-13; its guild sells one row alone now;
+  // pdfcure-town-516 (Emeelburgas, an abandoned Cobbler's guild) is the lowest of the family with more than one
+  test('Emeelburgas (pdfcure-town-516): the abandoned rows carry the page\'s mark and leave the buyable figure', () => {
+    const town = birth('pdfcure-town-516', 'town');
     const { text, rows, buyable, cats, counted, kinds } = read(town);
     const marked = rows.filter((r) => r.mark);
-    expect(marked.map((r) => [label(r.svc), r.mark])).toEqual([['Military boots', ABANDONED], ['Shoe repair', ABANDONED], ['Standard boots', ABANDONED]]);
+    expect(marked.map((r) => [label(r.svc), r.mark])).toEqual([['Shoe repair', ABANDONED], ['Standard boots', ABANDONED]]);
     // the page's rows, the buy/hire seat's derived rows among them (Novoichi's were 39 and 37)
-    expect(rows.length).toBe(56);
+    expect(rows.length).toBe(53);
     for (const r of marked) expect(text).toContain(`${label(r.svc)} (${r.mark})`);
     expect([counted, kinds], 'the abandoned rows are not counted').toEqual([buyable, cats]);
-    expect(buyable).toBe(53);
+    expect(buyable).toBe(51);
   });
 
   // RE-KEYED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a): pdfcure-town-29 holds no failing venture now; pdfcure-town-45 is the lowest pdfcure-town that does (here and in AR-14c below)
@@ -102,10 +104,12 @@ describe('AR-14: the PDF\'s Services chapter follows the page\'s venture marks',
     const town = birth('pdfcure-town-45', 'town');
     const { text, rows, buyable, cats, counted, kinds } = read(town);
     const marked = rows.filter((r) => r.mark);
+    const priceOf = pricesSaidOf(town);
     expect(marked.length).toBeGreaterThan(0);
     for (const r of marked) {
       expect(r.mark).toBe(FAILING);
-      expect(text).toContain(`${label(r.svc)} (${r.mark})`);
+      const price = priceOf?.(r.svc)?.words; // the price follows the mark in the same brackets
+      expect(text).toContain(price ? `${label(r.svc)} (${r.mark.replace(/\.$/, '')}, ${price})` : `${label(r.svc)} (${r.mark})`);
     }
     expect(buyable).toBe(rows.length);
     expect([counted, kinds]).toEqual([rows.length, cats]);

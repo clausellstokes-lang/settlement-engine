@@ -13,7 +13,9 @@ import { OUTSIDER_IMPRESSIONS } from '../../../src/data/dailyLife/outsiderImpres
 import { SAID_LINES } from '../../../src/data/voices/saidLines.js';
 import { declarationAdmits, declarationOf } from '../../../src/domain/facts/factVocabulary.js';
 import { factsOf } from '../../../src/domain/facts/factsOf.js';
-import { NEED_HEURISTICS, deriveSupplyChainState } from '../../../src/domain/supplyChainState.js';
+import { NEED_HEURISTICS, deriveAllSupplyChainStates } from '../../../src/domain/supplyChainState.js';
+import { explainSupplyChain } from '../../../src/domain/explanation.js';
+import { tonightAtTheTable } from '../../../src/domain/summary/tonightAtTheTable.js';
 import { pricedTown } from '../../helpers/pricedTown.js';
 
 /** @type {any} */ let town;
@@ -104,11 +106,23 @@ describe('a settlement that stores prices', () => {
   });
 
   test('a chain\'s failure names no price the goods do not have', () => {
-    const chain = { chainId: 'c', needKey: 'food_security', label: 'Grain', status: 'running' };
-    const of = (/** @type {any} */ s) => /** @type {any} */ (deriveSupplyChainState(/** @type {any} */ (chain), s)).failureConsequences;
-    expect(of(town)).toContain(NEED_HEURISTICS.food_security.failureConsequence);
-    expect(of(priced({ bread: 'double' }))).toContain('bread prices climb;');
-    expect(of(priced({}))).toContain('bread runs short;');
+    const chain = { chainId: 'c', needKey: 'food_security', label: 'Grain', status: 'impaired' };
+    // the state says what follows, as it stands; its price is said where it is printed, and the two that print it say it alike
+    const held = (/** @type {any} */ s) => /** @type {any} */ ({ ...s, economicState: { ...s.economicState, activeChains: [chain] } });
+    const [id] = deriveAllSupplyChainStates(held(town)).map((c) => c.id);
+    const printed = (/** @type {any} */ s) => [
+      /** @type {any} */ (explainSupplyChain(held(s), id)).ifRemoved.consequences.join(' '),
+      tonightAtTheTable(held(s)).find((e) => e.kind === 'RED')?.body,
+    ];
+    for (const s of [town, priced({ bread: 'double' }), priced({})]) {
+      expect(deriveAllSupplyChainStates(held(s))[0].failureConsequences).toContain(NEED_HEURISTICS.food_security.failureConsequence);
+    }
+    for (const text of printed(town)) expect(text).toContain(NEED_HEURISTICS.food_security.failureConsequence);
+    for (const text of printed(priced({ bread: 'double' }))) expect(text).toContain('bread prices climb;');
+    for (const text of printed(priced({}))) {
+      expect(text).toContain('bread runs short;');
+      expect(text).not.toContain('bread prices climb;');
+    }
   });
 });
 

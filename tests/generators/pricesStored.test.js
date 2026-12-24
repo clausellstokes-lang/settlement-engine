@@ -15,6 +15,8 @@ import { WARE_NAMES } from '../../src/domain/display/wareNames.js';
 import { FORTUNE_LAW_CONFIG_KEY, hasGoodsAccount, SIZE_RELATIVE_FORTUNE_LAW_VERSION } from '../../src/domain/fortune/fortuneLaw.js';
 import { applyInstitutionRenameToSettlement } from '../../src/domain/institutionRename.js';
 import { institutionMatchesProcessor } from '../../src/domain/institutions/processorMatch.js';
+import { WARE_OF_GOOD } from '../../src/domain/supply/goodsTownInputs.js';
+import { goodsOfListName } from '../../src/domain/supply/listNameGoods.js';
 import { settlePrices } from '../../src/domain/supply/settlePrices.js';
 import { takeUnits, workTown } from '../../src/domain/townEdit/houseWorking.js';
 import { generateFoodSecurity } from '../../src/generators/foodGenerator.js';
@@ -72,6 +74,29 @@ describe('what a settlement stores of its prices', () => {
     expect(claims.every((o) => o.step === NO_PRICE && [...land.bearers, ...(land.fallback || [])].includes(o.institution))).toBe(true);
     expect(TOWNS.some((town) => town.economicState.offerSteps.some((/** @type {any} */ o) => isPriceStep(o.step))), 'and others have a price').toBe(true);
   });
+  it('its lists say what its prices say: no ware is sold and bought, and nothing sold is dear for any other reason than a crisis that wants it', () => {
+    const waresOf = (/** @type {string} */ label) => (goodsOfListName(label) || []).flatMap((good) => WARE_OF_GOOD.get(good) ?? []);
+    let sales = 0;
+    for (const town of TOWNS) {
+      const { primaryExports, primaryImports, priceSteps } = town.economicState;
+      const steps = new Map(priceSteps.map((/** @type {any} */ row) => [row.ware, row]));
+      const dear = (/** @type {string} */ ware) => priceRankOf(steps.get(ware)?.step ?? 'usual') >= priceRankOf('half_more') && !steps.get(ware).why.startsWith('want:');
+      const own = primaryExports.filter((/** @type {string} */ label) => !/transit/i.test(label)).map(waresOf).filter((/** @type {string[]} */ wares) => wares.length);
+      for (const wares of own) expect(wares.every(dear), `${town.name}: ${wares}`).toBe(false);
+      sales += own.length;
+      const lacks = primaryImports.filter((/** @type {string} */ label) => !/luxury|silk|spice|exotic|wine/i.test(label)).flatMap(waresOf);
+      if (!town.config.stressTypes?.includes('under_siege')) expect(lacks.filter((/** @type {string} */ ware) => own.flat().includes(ware)), town.name).toEqual([]);
+    }
+    expect(sales, 'positive control').toBeGreaterThan(20);
+  });
+  it('no sentence on the income names a trade the lists do not hold', () => {
+    const trades = [[/salt fish are a major regional export/, 'primaryExports', /salt(?:ed)? fish/i], [/sold on to other towns/, 'primaryExports', /^coal/i],
+      [/Grain purchased from farming regions/, 'primaryImports', /grain/i], [/none is left to sell/, 'primaryExports', null]];
+    for (const { name, economicState } of TOWNS) for (const { desc } of economicState.incomeSources) for (const [says, list, good] of trades) {
+      if (!says.test(desc || '')) continue;
+      expect(economicState[list].some((/** @type {string} */ label) => (good || /grain|flour/i).test(label)), `${name}: ${desc}`).toBe(!!good);
+    }
+  });
   it('a ruined institution makes nothing, serves nobody and has no price: the place is as if it had none', () => {
     const town = structuredClone(TOWNS[3]);
     const cases = town.institutions.map((/** @type {any} */ _, /** @type {number} */ i) => i);
@@ -92,7 +117,7 @@ describe('what a settlement stores of its prices', () => {
   it('an institution given another name keeps its marks and the prices of its entries', () => {
     const town = structuredClone(TOWNS[3]);
     const [{ name: was }, { name: other }] = town.institutions;
-    const [steps, marks] = [(/** @type {string} */ house) => ({ name: 'Mage hire', institution: house, step: 'double', why: 'few' }), (/** @type {string} */ house) => ({ house, state: 'short', wares: ['paper'] })];
+    const [steps, marks] = [(/** @type {string} */ house) => ({ name: 'Mage hire', institution: house, step: 'double', why: 'few:spells' }), (/** @type {string} */ house) => ({ house, state: 'short', wares: ['paper'] })];
     Object.assign(town.economicState, { offerSteps: [was, other].map(steps), supplyMarks: [was, other].map(marks) });
     applyInstitutionRenameToSettlement(town, was, 'The Red Door');
     expect([town.economicState.offerSteps, town.economicState.supplyMarks]).toEqual([['The Red Door', other].map(steps), ['The Red Door', other].map(marks)]);
@@ -103,14 +128,15 @@ describe('what a settlement stores of its prices', () => {
     const seen = new Set();
     for (const town of every) {
       const { rows, wares, offers } = told(town);
-      const priced = [...rows.map(([name, , price, why]) => ({ name, step: price === NO_PRICE ? undefined : price, why })), ...offers, ...wares.map((/** @type {any} */ w) => ({ ...w, name: w.ware }))];
-      for (const { name, step, why, ware } of priced) {
+      const priced = [...rows.map(([name, institution, price, why]) => ({ name, institution, step: price === NO_PRICE ? undefined : price, why })), ...offers, ...wares.map((/** @type {any} */ w) => ({ ...w, name: w.ware }))];
+      for (const { name, institution, step, why, ware } of priced) {
         if (step === undefined || step === NO_PRICE) { expect(why, name).toBeUndefined(); continue; }
         const [cause, of, more] = why.split(':');
         seen.add(cause);
         expect(priceRankOf(step) > priceRankOf('usual') ? ['short', 'makers', 'outside', 'few', 'want', 'fewer'] : ['much', 'many', 'idle', 'more'], `${name}: ${why}`).toContain(cause);
         if (ware) expect([of, more], why).not.toContain(ware);
         if (['want', 'idle', 'fewer', 'more'].includes(cause)) expect(town.config.stressTypes, `${name}: ${why}`).toContain(of);
+        else if (['few', 'many'].includes(cause)) expect(of, `${name}: ${why}`).toBe(serviceKindOf(name, institution)?.kind);
         else if (of) expect(Object.keys(WARE_NAMES), why).toContain(of);
         if (more) expect(Object.keys(WARE_NAMES), why).toContain(more);
       }

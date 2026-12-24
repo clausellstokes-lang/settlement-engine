@@ -1,7 +1,7 @@
 import { memo, useEffect, useLayoutEffect, useRef, useSyncExternalStore } from 'react';
 import Button from '../primitives/Button.jsx';
 import { crInkChip } from '../generate/crChip.js';
-import { TOWN_PAGE_WORDS as W, notForgedSpoken } from '../../copy/townPages.js';
+import { TOWN_PAGE_WORDS as W, hadSpoken, notForgedSpoken } from '../../copy/townPages.js';
 
 /**
  * townPages/AddingNames.jsx: THE NAMES OF AN ADDING PAGE, AND THE ONE EXPLANATION BESIDE THEM (LISTS 1; the owner's words of
@@ -14,19 +14,28 @@ import { TOWN_PAGE_WORDS as W, notForgedSpoken } from '../../copy/townPages.js';
  * the name to tell, so a move of the mouse draws none of the page's hundreds of names again.
  */
 
-/** The names' own face: the Forge form's chip, its words free to wrap; a name that is not chosen and does not fit, in the page's red. */
-const face = (on, fits) => {
-  const { style, ...rest } = crInkChip(on);
-  return { ...rest, style: { ...style, whiteSpace: 'normal', maxWidth: '100%', ...(on || fits ? null : { color: 'var(--_rubric)' }) } };
+/**
+ * The names' own face: the Forge form's chip, its words free to wrap; a name that is not chosen and does not fit, in the page's red. WHAT THE
+ * SETTLEMENT HAD and will not have (`had`; the owner's words of about 05:05 UTC on 2026-12-24) keeps the chosen one's blot, its words as heavy, in grey
+ * (styles/blot.css reads the mark), until it is pressed in again.
+ */
+const face = (on, fits, had) => {
+  const { style, ...rest } = crInkChip(on || had);
+  return { ...rest, ...(had ? { 'data-blot-had': '' } : null), style: { ...style, whiteSpace: 'normal', maxWidth: '100%', ...(on || had || fits ? null : { color: 'var(--_rubric)' }) } };
 };
 
+/** The room about a small name, one that stands beside another. */
+const SMALL = Object.freeze({ padding: '4px 6px', fontSize: 13 });
+
 /** One name. Hundreds stand on a page and a press changes one: `onPress` and `says` never change, so the rest are not drawn again. */
-const Name = memo(function Name({ entry, on, onPress, says, disabled }) {
+const Name = memo(function Name({ entry, on, was, onPress, says, disabled, small }) {
   const { key } = entry;
+  const had = was && !on;
+  const { style, ...look } = face(on, entry.fits, had);
   useEffect(() => () => says.gone(key), [says, key]);
   return (
-    <Button {...face(on, entry.fits)} aria-pressed={on} disabled={disabled} aria-label={entry.fits ? undefined : notForgedSpoken(entry.name)}
-      data-town-choice={entry.key} data-town-red={entry.fits ? undefined : ''}
+    <Button {...look} size={small ? 'sm' : undefined} style={small ? { ...style, ...SMALL } : style} aria-pressed={on} disabled={disabled} aria-label={had ? hadSpoken(entry.spoken ?? entry.name) : entry.fits ? entry.spoken : notForgedSpoken(entry.name)}
+      data-town-choice={entry.key} data-town-state={entry.state} data-town-red={entry.fits ? undefined : ''}
       onPointerEnter={(e) => says.enter(e, key)} onPointerLeave={(e) => says.leave(e, key)} onFocus={() => says.focus(key)} onBlur={() => says.blur(key)}
       onClick={() => { says.press(key); onPress(entry, !on); }}>{inOneRow(entry.name)}</Button>
   );
@@ -39,11 +48,11 @@ function inOneRow(name) {
 
 /**
  * The names of one group, one run.
- * @param {{ entries: import('./addingGroups.js').Entry[], chosen: Set<string>, onPress: (entry: any, yes: boolean) => void, says: ReturnType<typeof import('./useTeller.js').useTeller>['says'], disabled?: boolean,
- *   beside?: (entry: any) => React.ReactNode }} props  `beside`: what stands beside a chosen name
+ * @param {{ entries: import('./addingGroups.js').Entry[], chosen: Set<string>, had?: Set<string>, onPress: (entry: any, yes: boolean) => void, says: ReturnType<typeof import('./useTeller.js').useTeller>['says'], disabled?: boolean,
+ *   beside?: (entry: any) => React.ReactNode }} props  `had`: what the settlement had, by its key; `beside`: what stands beside a chosen name
  */
-export function Names({ entries, chosen, onPress, says, disabled = false, beside }) {
-  const nameOf = (/** @type {any} */ entry) => <Name key={entry.key} entry={entry} on={chosen.has(entry.key)} onPress={onPress} says={says} disabled={disabled} />;
+export function Names({ entries, chosen, had, onPress, says, disabled = false, beside }) {
+  const nameOf = (/** @type {any} */ entry) => <Name key={entry.key} entry={entry} on={chosen.has(entry.key)} was={!!had?.has(entry.key)} onPress={onPress} says={says} disabled={disabled} />;
   return (
     <div className="tp-names">
       {entries.map((entry) => (beside ? <div key={entry.key} className="tp-names__pair">{nameOf(entry)}{chosen.has(entry.key) && beside(entry)}</div> : nameOf(entry)))}
@@ -80,7 +89,13 @@ export function Told({ teller, explain }) {
   );
 }
 
-/** The one line at the head of a page's names: what stands in black, and what in red; only the words "in red" are in red. @param {{ town: string }} props */
+/** The names that stand small beside another: the states of a resource. @param {{ entries: any[], chosen: Set<string>, had?: Set<string>, onPress: (entry: any, yes: boolean) => void, says: any, disabled?: boolean }} props */
+export const SmallNames = ({ entries, chosen, had, onPress, says, disabled = false }) => entries.map((entry) => <Name key={entry.key} small entry={entry} on={chosen.has(entry.key)} was={!!had?.has(entry.key)} onPress={onPress} says={says} disabled={disabled} />);
+
+/** What stands in black and what in grey, where no name of a page stands in red. @param {{ town: string }} props */
+export const InkKey = ({ town }) => <p className="tp-key" data-town-ink-key="">{W.inkKey.replace('{town}', town)}</p>;
+
+/** The one line at the head of a page's names: what stands in black and what in grey, and what in red; only the words "in red" are in red. @param {{ town: string }} props */
 export function RedKey({ town }) {
-  return <p className="tp-key" data-town-red-key="">{W.redKeyBefore.replace('{town}', town)}<span className="tp-key__red">{W.redKeyRed}</span>{W.redKeyAfter}</p>;
+  return <p className="tp-key" data-town-red-key="">{W.inkKey.replace('{town}', town)}{W.redKeyBefore}<span className="tp-key__red">{W.redKeyRed}</span>{W.redKeyAfter}</p>;
 }

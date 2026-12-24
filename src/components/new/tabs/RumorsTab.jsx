@@ -31,7 +31,7 @@
 
 import { MentionText } from '../../ProseParagraph.jsx';
 import { useMemo } from 'react';
-import { useStore } from '../../../store/index.js';
+import { useStore } from '../../../store/index.js'; import { useLiveCampaigns, useLiveSaves } from '../../dossier/pastPage.js';
 import '../../../styles/organicDevices.css';
 import '../../../styles/organicWarFaith.css';
 import { Surface } from '../../organic/Manuscript.jsx';
@@ -132,8 +132,8 @@ export default function RumorsTab({ settlement, saveId = null, playerView = fals
   const sid = saveId != null ? String(saveId)
     : (settlement?.id != null ? String(settlement.id) : null);
 
-  const campaigns = useStore(s => (playerView || publicDossier ? null : s.campaigns)); // N-16: a reader's page reads no campaign of the store's
-  const savedSettlements = useStore(s => s.savedSettlements);
+  const campaigns = useLiveCampaigns(playerView || publicDossier); // N-16: a reader's page reads no campaign of the store's
+  const savedSettlements = useLiveSaves();
   // DM truth is the owner's reveal of the owner's own world state (the includeGroundTruth
   // convention): keyed on the VIEW and the DATA, never the tier — never on the player view,
   // never on a public/shared dossier (the owner's tier law, 2026-11-09).

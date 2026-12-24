@@ -115,7 +115,8 @@ const ROWS = /** @type {Array<[string, string, string, string]>} */ ([
   // RE-AIMED 2026-12-22 (the grid's law): was bar0-town-occupied-rand-3, Ah Paal Macun and Ix Zacbeliz Ueuet
   // RE-AIMED 2026-12-23 (81215189b0: every major power that something supports stands): was bar0-town-occupied-rand-13, Asiza Müllerin and Wilmar Riedgrunder;
   // the lowest of its family that prints the twin
-  ['C41801', 'bar0-town-occupied-rand-2', 'Horaia daughter of Endios named Isidotos son of Kleandros as successor in front of witnesses.', 'Horaia daughter of Endios once told a full room that Isidotos son of Kleandros was the best pupil they had taught.'],
+  // RE-AIMED 2026-12-24 (RANKS: nobody's age is said, and the final places re-deal who is tied to whom): was bar0-town-occupied-rand-2, Horaia and Isidotos; the lowest of its family that prints the twin
+  ['C41801', 'bar0-town-occupied-rand-0', 'Qin Enlai named Qin Pengnian as successor in front of witnesses.', 'Qin Enlai once told a full room that Qin Pengnian was the best pupil they had taught.'],
   ['C4412', 'bar0-city-under_siege+famine-rand-22', 'Bought the vineyard by lending its old owner money', 'Came by the business by lending its old owner money'],
   // RE-PICKED BY THE PREMISE (2026-12-14, NAME FORMS C 3, the Arabic-inspired row): the same town and the same magistrate
   // (npc_courthouse); the name-keyed draw moved the line off his tie with the mine captain, and his tie with the stable master now
@@ -155,7 +156,8 @@ const KEEP = /** @type {Array<[string, string, number?]>} */ ([
   // RE-AIMED 2026-12-23 (81215189b0: every major power that something supports stands): was r2r-village-171, Adelinga and Richwin Mock; the lowest r2r-village of 0..397
   // that prints it, the namer first and the named third of the Elders
   // RE-AIMED 2026-12-23 (3d53e4737e: what stands where): was r2r-village-335, Tümelün of the Tudaqlin and Höelün Girte; the lowest r2r-village that prints it, the namer first of the Artisans
-  ['r2r-village-46', 'Ehta Krestos named Estifanos as successor in front of witnesses.'],
+  // RE-AIMED 2026-12-24 (RANKS: nobody's age is said, and the final places re-deal who is tied to whom): was r2r-village-46, Ehta and Estifanos; the lowest of its family that prints the line
+  ['r2r-village-15', 'Eyfríd Freyvidardóttir named Gunnvald Gardarsson as successor in front of witnesses.'],
 ]);
 
 /** @type {Record<string, any>} */

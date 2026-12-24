@@ -2,7 +2,7 @@
  * domain/townEdit/placeFit.js: WHAT A SETTLEMENT'S PLACE MAY BE, AND WHAT GOES TOGETHER (the owner's orders 98 and 99 of 2026-12-24).
  *
  * The closed lists of the pages "Change settlement" and "Change resources" and of the two kinds behind them (placeChange.js): the
- * lands, the routes and the threats Create offers, the limits of a typed population, the states of a resource. `placeFault`
+ * sizes, the lands, the routes and the threats Create offers, the number of people each size has, the states of a resource. `placeFault`
  * and `resourceFault` read a change against them alone, so the engine service refuses a value outside them before any work.
  *
  * What goes together is the forge's own reading, in one place: a route the forge never gives a land by itself is not normally forged
@@ -12,7 +12,7 @@
  */
 import { TERRAINS, TERRAIN_ROUTE_POOLS } from '../../data/worldFactOptions.js';
 import { MONSTER_THREAT_TIERS } from '../../data/monsterThreat.js';
-import { METROPOLIS_ROLL_TUNING } from '../../data/constants.js';
+import { METROPOLIS_ROLL_TUNING, POPULATION_RANGES, TIER_ORDER } from '../../data/constants.js';
 import { RESOURCE_DATA } from '../../data/goods/identity.js';
 import { SELECTABLE_ROUTE_VALUES } from '../tradeRouteSemantics.js';
 import { getCompatibleResources } from '../resourceTerrainCompatibility.js';
@@ -22,28 +22,41 @@ export const CHANGE_RESOURCE = 'change-resource';
 
 /** @typedef {Record<string, unknown>} Rec */
 
+/** The sizes, from the smallest. */
+export const PLACE_SIZES = TIER_ORDER;
 /** The lands, the routes and the threats a maker may choose, in the order their homes hold them (a page orders its own). */
 export const PLACE_TERRAINS = TERRAINS;
 export const PLACE_ROUTES = SELECTABLE_ROUTE_VALUES;
 export const PLACE_THREATS = MONSTER_THREAT_TIERS;
-/** A typed population: Create's field begins at ten, and the forge's own roll ends at a million. */
-export const POPULATION_LEAST = 10;
-export const POPULATION_MOST = METROPOLIS_ROLL_TUNING.tailMax;
 /** Where the land changes: the resources as they are, or those the new land brings. */
 export const LAND_RESOURCES = Object.freeze(['keep', 'land']);
 /** The states a resource may be set to. */
 export const RESOURCE_STATES = Object.freeze(['none', 'there', 'abundant', 'depleted']);
 
-const PLACE_FIELDS = Object.freeze(['population', 'terrain', 'route', 'threat']);
-/** @param {unknown} value @returns {boolean} */
-export const isPopulation = (value) => Number.isInteger(value) && Number(value) >= POPULATION_LEAST && Number(value) <= POPULATION_MOST;
+export const PLACE_FIELDS = Object.freeze(/** @type {const} */ (['size', 'population', 'terrain', 'route', 'threat']));
 
-/** The code a change of the place is refused with for a value outside the lists or the limits, or null. @param {Rec} change @returns {string | null} */
+/**
+ * The least and the most people of a size (the owner's order 126): Create's own bounds, which overlap, and a metropolis up to where the forge's roll
+ * of one ends. @param {unknown} size @returns {{ min: number, max: number } | null}
+ */
+export function peopleOfSize(size) {
+  if (typeof size !== 'string' || !PLACE_SIZES.includes(size)) return null;
+  const { min, max } = POPULATION_RANGES[/** @type {keyof typeof POPULATION_RANGES} */ (size)];
+  return { min, max: size === 'metropolis' ? METROPOLIS_ROLL_TUNING.tailMax : max };
+}
+/** Has a settlement of this size so many people? @param {unknown} size @param {unknown} people @returns {boolean} */
+export function peopleSuitSize(size, people) {
+  const bounds = peopleOfSize(size);
+  return !!bounds && Number.isInteger(people) && Number(people) >= bounds.min && Number(people) <= bounds.max;
+}
+
+/** The code a change of the place is refused with for a value outside the lists, or a number of people that is not its size's, or null. The size and the
+ * number go together: neither is taken without the other. @param {Rec} change @returns {string | null} */
 export function placeFault(change) {
-  if (change.population !== undefined && !isPopulation(change.population)) return 'bad_population';
   /** @type {ReadonlyArray<[string, ReadonlyArray<string>]>} */
-  const lists = [['terrain', PLACE_TERRAINS], ['route', PLACE_ROUTES], ['threat', PLACE_THREATS], ['resources', LAND_RESOURCES]];
+  const lists = [['size', PLACE_SIZES], ['terrain', PLACE_TERRAINS], ['route', PLACE_ROUTES], ['threat', PLACE_THREATS], ['resources', LAND_RESOURCES]];
   if (lists.some(([field, list]) => change[field] !== undefined && !list.includes(/** @type {string} */ (change[field])))) return 'bad_place';
+  if ((change.size !== undefined || change.population !== undefined) && !peopleSuitSize(change.size, change.population)) return 'bad_population';
   return PLACE_FIELDS.some((field) => change[field] !== undefined) ? null : 'nothing_changed';
 }
 
@@ -68,8 +81,8 @@ export const resourcesOfLand = (terrain, route) => new Set(getCompatibleResource
 export function placeOf(settlement) {
   const config = /** @type {Rec} */ (settlement.config ?? {});
   return {
+    size: String(settlement.tier ?? config.tier ?? ''),
     population: Number(settlement.population ?? 0),
-    tier: String(settlement.tier ?? config.tier ?? ''),
     terrain: String(config.terrainType ?? config.terrainOverride ?? ''),
     route: String(config.tradeRouteAccess ?? 'road'),
     threat: String(config.monsterThreat ?? 'frontier'),

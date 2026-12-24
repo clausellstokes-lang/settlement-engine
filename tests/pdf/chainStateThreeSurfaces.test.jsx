@@ -3,12 +3,12 @@
  * chainStateThreeSurfaces.test.jsx — SURFACES-1 item 1 (LV-CHAINSTATE-PDF, LV-RUNNING-JOURNAL): A CHAIN'S STATE IS ONE
  * FACT ON THE TAB, THE PDF AND THE FOUNDRY JOURNAL.
  *
- * The Economics tab's chain card prints the state a crisis in force leaves (`domain/display/chainStateShown.js ::
- * chainAsShown`) in its chip's words (`EconomicsTab.jsx :: FLOW_STATUS`). The PDF's chain cards
+ * The Economics tab's chain card prints the state a crisis in force leaves, in the words of
+ * `domain/display/supplyShown.js`. The PDF's chain cards
  * (`pdf/sections/Services.jsx`) printed the record's stored state ("Active" on a grain chain beside "Field work and
  * trade have stopped", r2r-hamlet-0), its flow (`pdf/sections/SupplyChainFlow.jsx`) coloured and counted by it ("K
  * impaired" headers), and the journal printed the stored key ("*(entrepot)*"). Each now reads
- * `pdf/lib/chainStateOnPage.js` (the tab's reader, the tab's words). Births in the app's own shape (the census's 720,
+ * that one file. Births in the app's own shape (the census's 720,
  * SECOND-WAVE-CENSUS/births.mjs, the r2r- arm): a siege in the smallest and the largest size it reaches here, a famine,
  * an occupation, a chain with no state, and a guard town where the three already agreed.
  */
@@ -27,7 +27,7 @@ import { FLOW_STATUS } from '../../src/components/new/tabs/EconomicsTab.jsx';
 import { EconomicsTrade } from '../../src/pdf/sections/EconomicsTrade.jsx';
 import { FactLine } from '../../src/pdf/sections/SupplyChainFlow.jsx';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
-import { CHAIN_STATE_WORDS } from '../../src/pdf/lib/chainStateOnPage.js'; import { supplyLineWord } from '../../src/domain/display/supplyLineWord.js'; // W2 (LOOK LEDGER 7): a line's state by cause prints the one function's word
+import { SUPPLY_WORDS, chainLineShown } from '../../src/domain/display/supplyShown.js';
 import { buildJournalPages } from '../../src/foundry/journalPages.js';
 import { chainAsShown } from '../../src/domain/display/chainStateShown.js';
 import { chainPrintName as catalogueName } from '../../src/domain/display/chainPrintName.js';
@@ -35,19 +35,23 @@ import { printedName } from '../../src/domain/display/printedNames.js';
 /** The name a card PRINTS (sheet 6 row 592: the leaf's name, in the printed words). @param {any} c @param {any} t */
 const chainPrintName = (c, t) => { const own = catalogueName(c, t); return { ...own, label: printedName(own.label) }; };
 import { chainOutputsShown } from '../../src/domain/display/tradeListDisplay.js';
-import { chainOutputsOnCard, chainCardUnderSiege } from '../../src/domain/display/economicsCrisisMarks.js'; // LEFT-PDF L2 (2026-11-17): the tab card's reading; PDF-2 (2026-11-17): the chain the tab's card renders
+import { chainOutputsOnCard } from '../../src/domain/display/economicsCrisisMarks.js'; import { chainCardUnderCrisis } from '../../src/domain/display/chainUnderCrisis.js'; // LEFT-PDF L2 (2026-11-17): the tab card's reading; PDF-2 (2026-11-17): the chain the tab's card renders
 import { goodNamePrinted } from '../../src/domain/display/goodNamesPrinted.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
-import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { birthConfigWith } from '../helpers/bornUnderLawBefore.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
+
+/** The settlements of the law before (2026-12-24): each was picked for a line that the new law tells of other settlements. */
+const bornWith = birthConfigWith(['r2r-hamlet-0']);
 
 /** @param {string} seed */
 const birth720 = (seed) => {
   const m = /** @type {RegExpMatchArray} */ (seed.match(/^r2r-(\w+)-\d+$/));
-  return generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, tradeRouteAccess: 'random_trade', culture: 'random_culture',
+  return generateSettlementPipeline(bornWith({ ...DEFAULT_CONFIG, tradeRouteAccess: 'random_trade', culture: 'random_culture',
     monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true,
-    magicExists: true, contentProfile: 'grounded', settType: m[1] }), null, { seed, customContent: {} });
+    magicExists: true, contentProfile: 'grounded', settType: m[1] }, seed), null, { seed, customContent: {} });
 };
 /** Every element under a react(-pdf) tree, function components executed. @param {any} node @param {(n: any) => boolean} pred @param {any[]} acc */
 const find = (node, pred, acc = []) => {
@@ -65,11 +69,8 @@ const leaves = (node, acc = []) => {
   if (typeof node.type === 'function') return leaves(node.type(node.props), acc);
   return leaves(node.props?.children, acc);
 };
-/** The tab's chip word, its glyph struck. @param {string} key */
-const tabWord = (key) => (key === '' ? '' : /** @type {Record<string, {label: string}>} */ (FLOW_STATUS)[key]?.label ?? FLOW_STATUS.operational.label).replace(/^[✓✦○]\s*/, '');
-
-/** The chain the tab's card renders (`EconomicsTab.jsx :: chains`: `chainCardUnderSiege` over `chainAsShown`). @param {any} c @param {any} town */
-const tabCard = (c, town) => chainCardUnderSiege(town, c, chainAsShown(c, town));
+/** The chain the tab's card renders (`EconomicsTab.jsx :: chains`: `chainCardUnderCrisis` over `chainAsShown`). @param {any} c @param {any} town */
+const tabCard = (c, town) => chainCardUnderCrisis(town, c, chainAsShown(c, town));
 /** Every chain whose state a surface prints otherwise than the tab, as "<surface> <chain>: <printed> / <tab>". RE-KEYED BY
  * IDENTITY (PDF-2 item 6, BRIEF-BAR8, 2026-11-17; rule R8): "the tab" is the chain its card really renders (`tabCard`:
  * the card's word under a crisis that marks every house of the chain, EconomicsTab.jsx:119), not `chainAsShown` beneath it;
@@ -77,7 +78,7 @@ const tabCard = (c, town) => chainCardUnderSiege(town, c, chainAsShown(c, town))
 const disagreements = (town) => {
   const vm = buildViewModel({ settlement: town });
   const chains = town.economicState.activeChains;
-  const tab = chains.map((/** @type {any} */ c) => ({ label: chainPrintName(c, town).label, key: String(tabCard(c, town).status ?? ''), need: c.needKey || 'other', raw: c.status, word: tabCard(c, town).status === 'vulnerable' ? supplyLineWord(tabCard(c, town), town).word : tabWord(String(tabCard(c, town).status ?? '')) }));
+  const tab = chains.map((/** @type {any} */ c) => ({ label: chainPrintName(c, town).label, key: String(tabCard(c, town).status ?? ''), need: c.needKey || 'other', raw: c.status, word: chainLineShown(town, c).word }));
   const byLabel = new Map(tab.map((/** @type {any} */ t) => [t.label, t]));
   /** @type {string[]} */ const out = [];
   const et = EconomicsTrade({ settlement: town, narrativeMode: false, vm, stateProse: null });
@@ -97,7 +98,7 @@ const disagreements = (town) => {
   const md = buildJournalPages(vm, { settlement: town }).find((p) => p.name === 'Economics')?.markdown || '';
   const lines = (md.split('## Supply chains')[1] || '').split('\n').filter((l) => l.startsWith('- **'));
   const inPrint = orderByName(tab, (/** @type {any} */ t) => String(t.label)); // LISTS 174: the journal's chains A to Z by the name printed, each beside its own state
-  lines.forEach((l, i) => { const st = l.match(/^- \*\*.*?\*\*(?: \*\((.*?)\)\*)?/)?.[1] ?? ''; if (st !== inPrint[i].word.toLowerCase()) out.push(`journal #${i}: ${st} / ${inPrint[i].word}`); });
+  lines.forEach((l, i) => { const st = l.match(/^- \*\*.*?\*\*(?: \*\((.*?)\)\*)?/)?.[1] ?? ''; if (st.toLowerCase() !== inPrint[i].word.toLowerCase()) out.push(`journal #${i}: ${st} / ${inPrint[i].word}`); });
   return out;
 };
 /** The outputs line of a chain's entry, as handed to print. @param {any} row */
@@ -130,17 +131,18 @@ const cardOf = (town, label) => {
 describe('a chain\'s state is one fact on the tab, the PDF and the journal (SURFACES-1 item 1)', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
 
-  test('the PDF\'s words are the tab\'s chip words, every state', () => {
-    for (const [key, word] of Object.entries(CHAIN_STATE_WORDS)) expect(word, key).toBe(tabWord(key));
-    expect(Object.keys(CHAIN_STATE_WORDS).sort()).toEqual(Object.keys(FLOW_STATUS).filter((k) => /** @type {any} */ (FLOW_STATUS)[k].label).sort()); // W2: the state by cause keeps its colour and no word in either table
+  test('the page\'s palette holds colours and no word: a word has one home', () => {
+    expect(Object.keys(FLOW_STATUS)).toEqual(expect.arrayContaining(['impaired', 'vulnerable']));
+    const own = Object.values(FLOW_STATUS).map((/** @type {any} */ v) => String(v.label ?? '').replace(/^[^A-Za-z]+/, '')).filter(Boolean);
+    expect(own.filter((word) => !Object.values(SUPPLY_WORDS).includes(word))).toEqual([]);
   });
 
-  test('under a siege the card, the flow and the journal say Supply disrupted where the tab does (r2r-hamlet-0, r2r-metropolis-14)', () => {
+  test('under a siege the card, the flow and the journal say what the line lacks where the tab does (r2r-hamlet-0, r2r-metropolis-14)', () => {
     const rows = ['r2r-hamlet-0', 'r2r-metropolis-14'].map((seed) => ({ seed, out: disagreements(birth720(seed)) }));
     const hamlet = birth720('r2r-hamlet-0');
     const grain = hamlet.economicState.activeChains.find((/** @type {any} */ c) => chainPrintName(c, hamlet).label === 'Grain & bread');
-    expect(grain?.status, 'anchored: the record stores the calm state').toBe('running');
-    expect(cardOf(hamlet, 'Grain & bread')?.statusLabel).toBe('Supply disrupted');
+    expect([grain?.status, grain?.supply], 'anchored: the record stores what the line lacks').toEqual(['impaired', { state: 'short', wares: ['grain'] }]);
+    expect(cardOf(hamlet, 'Grain & bread')?.statusLabel).toBe('Short of grain');
     expect(rows).toEqual([{ seed: 'r2r-hamlet-0', out: [] }, { seed: 'r2r-metropolis-14', out: [] }]);
   }, 180000);
 

@@ -83,21 +83,16 @@ const PRIORITY_LEVELS = Object.freeze(PRIORITY_BANDS.map((band) => Object.freeze
 })));
 
 /**
- * Supply-chain status — the states the SupplyChainsPanel shows on every chain chip
- * (src/components/new/SupplyChainsPanel.jsx STATUS). Readings paraphrase the canonical
- * status meanings authored as comments in src/domain/supplyChainState.js (honesty gate:
- * lifted, not invented; em-dash-free). No chain is ever shown as broken, so it has no entry.
+ * The states a supply chain can print (`domain/display/supplyShown.js :: chainLineShown`), all of them and no other; a good stands for
+ * the one a chain names ("Short of iron"). Held to that file by tests/domain/display/supplyShown.test.js.
  * @type {ReadonlyArray<BandLevel>}
  */
 const CHAIN_STATUS_LEVELS = Object.freeze([
   { name: 'Magically sustained', reading: 'Magic makes up for what the chain lacks.' },
-  { name: 'No supplier',         reading: 'The chain needs a good that nothing here makes and nothing brings in.' },
-  { name: 'On a substitute',     reading: 'The chain runs on a stand-in for the source it wants. It holds while the stand-in does.' },
   { name: 'Running',             reading: 'The chain has all it needs.' },
-  { name: 'Strained',            reading: 'The chain still runs, but not on all it needs.' },
-  { name: 'Supplier in trouble', reading: 'The chain still runs, but a chain that supplies it is disrupted.' },
-  { name: 'Supply disrupted',    reading: 'The chain is producing below its normal output.' },
-  { name: 'Trade dependent',     reading: 'The chain runs on a good that is brought in. A closed road, a siege or a blockade would disrupt its supply.' },
+  { name: 'Short of a good',     reading: 'The chain has some of the good it needs, but too little.' },
+  { name: 'Stopped for lack of a good', reading: 'The chain has none of the good it needs, so no work is done.' },
+  { name: 'Trade dependent',     reading: 'The chain works on a good that is brought in from outside.' },
   { name: 'Transit',             reading: 'The goods pass through the settlement and are not made here.' },
 ]);
 

@@ -1,5 +1,5 @@
 /**
- * domain/display/priceMoves.js: WHOSE PRICE A CHANGE MOVES, for the two lines under "What changes" ("Costs more: bread, flour, healers.").
+ * domain/display/priceMoves.js: WHOSE PRICE A CHANGE MOVES, for the two parts "Costs more" and "Costs less" under "What changes" ("Bread, flour, healers").
  *
  * Told is what stands on Services with a price both before and after, and whose word moved. A good is named by its ware, any other entry by
  * its kind (`data/serviceKinds.js`), and an entry the table doesn't know (one a page derives, a maker's own) by its own name. Each name is
@@ -96,6 +96,6 @@ export function priceMovesOf(before, after) {
  */
 export function onlyPricesMoved(before, after) {
   if (!pricesShownOf(after)) return false;
-  const unpriced = (/** @type {any} */ town) => JSON.stringify(town?.availableServices ?? null, (key, value) => (key === 'price' ? undefined : value));
+  const unpriced = (/** @type {any} */ town) => JSON.stringify(town?.availableServices ?? null, (key, value) => (key === 'price' || key === 'why' ? undefined : value));
   return unpriced(before) === unpriced(after);
 }

@@ -22,8 +22,8 @@ export const STATUS = {
   ineligible:  { color: '#6b5340', bg: '#f8f5f0', border: '#c8b898', label: 'Ineligible',  dot: '○' },
   running:     { color: '#1c1409', bg: '#faf8f4', border: '#d8c8a8', label: 'Running',     dot: '●' },
   operational: { color: '#1c1409', bg: '#faf8f4', border: '#d8c8a8', label: 'Running',     dot: '●' },
-  vulnerable:  { color: '#8a5010', bg: '#fdf8ec', border: '#e0c070', dot: '◐' }, // W2: no word here (the panel prints colour and the dot); a line's word is supplyLineWord.js's
-  impaired:    { color: '#8b1a1a', bg: '#fdf4f4', border: '#e8b0b0', label: 'Supply disrupted', dot: '○' },
+  vulnerable:  { color: '#8a5010', bg: '#fdf8ec', border: '#e0c070', dot: '◐' }, // W2: no word here (the panel prints colour and the dot); a line's word is domain/display/supplyShown.js's
+  impaired:    { color: '#8b1a1a', bg: '#fdf4f4', border: '#e8b0b0', dot: '○' },
   broken:      { color: '#8b1a1a', bg: '#fdf4f4', border: '#e8b0b0', label: 'Broken',      dot: '✕' },
   // Ported master fix: computeActiveChains emits 'entrepot' (a healthy re-export
   // hub); without its own chip it fell through to Vulnerable.

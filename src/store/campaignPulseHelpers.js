@@ -24,7 +24,7 @@ import { drainQueuedEvents, queueRefusalNews, applyTwinDirectivesToWorld } from 
 import { layerAuthoredDeltas } from '../domain/events/eventPipeline.js';
 import { withOrganicStressorResolution } from '../domain/worldPulse/stressorAftermath.js';
 import { deriveSystemState } from '../domain/state/deriveSystemState.js';
-import { cloneJson, campaignSettlements } from './campaignSliceShared.js'; import { carryChangeLog } from '../domain/changeLog/carryChangeLog.js';
+import { cloneJson, campaignSettlements } from './campaignSliceShared.js';
 
 export function campaignStateForRegionalImpact(state, save, systemState, now) {
   const isActive = state.activeSaveId && String(state.activeSaveId) === String(save.id);
@@ -41,7 +41,7 @@ export function campaignStateForRegionalImpact(state, save, systemState, now) {
     canonizedAt: isActive ? (state.canonizedAt || current.canonizedAt || null) : (current.canonizedAt || null),
     lastExportAt: isActive ? (state.lastExportAt || current.lastExportAt || null) : (current.lastExportAt || null),
     narrativeDrift: current.narrativeDrift || null,
-    exportState: current.exportState || null, ...carryChangeLog(current),
+    exportState: current.exportState || null,
   };
 }
 

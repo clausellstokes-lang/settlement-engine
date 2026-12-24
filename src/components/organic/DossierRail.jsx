@@ -79,7 +79,7 @@ import './dossierRail.css';
  * own ((B3) as changed by the owner through the town chair, 2026-12-19). A made draft's page hands its controls its own way (`draft`).
  * @typedef {{ id: string, words: any, onAction?: () => void, disabled?: boolean, busy?: boolean }} HandedAct
  */
-const HandRailActs = createContext(/** @type {null | ((acts: HandedAct[] | null, undo?: PageUndo | null) => void)} */ (null));
+const HandRailActs = createContext(/** @type {null | ((acts: HandedAct[] | null, undo?: PageUndo | null, keepsUndo?: boolean) => void)} */ (null));
 /**
  * WORDS NOT YET SAVED ON A PAGE OF THE DOSSIER (UNDO 1): the Notes page hands the words written there and not saved; the bookmark's last
  * line takes those back, never a saved change under them. A page that edits, adds or changes hands its actions alone and lists no "Undo"
@@ -89,10 +89,11 @@ const HandRailActs = createContext(/** @type {null | ((acts: HandedAct[] | null,
 /**
  * @param {HandedAct[] | null} acts the page's actions, the one that commits first, the one that leaves last; null keeps the tab's own
  * @param {PageUndo | null} [undo] the words not yet saved on a page of the dossier
+ * @param {{ keepsUndo?: boolean }} [also] `keepsUndo`: a page that changes nothing itself and hands its actions keeps the line "Undo" under them (Versions)
  */
-export function useHandRailActions(acts, undo = null) {
+export function useHandRailActions(acts, undo = null, { keepsUndo = false } = {}) {
   const hand = useContext(HandRailActs);
-  useLayoutEffect(() => { hand?.(acts, undo); }, [hand, acts, undo]);
+  useLayoutEffect(() => { hand?.(acts, undo, keepsUndo); }, [hand, acts, undo, keepsUndo]);
   useLayoutEffect(() => () => hand?.(null), [hand]);
   return !!hand;
 }
@@ -480,11 +481,12 @@ export default function DossierRail({ name, names = null, children, settlement, 
   // A PAGE'S OWN ACTIONS (above): while a page has handed its actions, they are the actions, alone.
   const [handed, setHandedActs] = useState(/** @type {HandedAct[] | null} */ (null));
   const [handedUndo, setHandedUndo] = useState(/** @type {PageUndo | null} */ (null));
-  const setHanded = useCallback((/** @type {HandedAct[] | null} */ given, /** @type {PageUndo | null} */ undo = null) => { setHandedActs(given); setHandedUndo(undo); }, []);
+  const [undoStays, setUndoStays] = useState(false);
+  const setHanded = useCallback((/** @type {HandedAct[] | null} */ given, /** @type {PageUndo | null} */ undo = null, keepsUndo = false) => { setHandedActs(given); setHandedUndo(undo); setUndoStays(keepsUndo); }, []);
   if (handed) acts = handed;
   // "UNDO", LAST OF ALL LINES (UNDO 1; the owner's words of 2026-12-22): on the maker's own saved settlement, wider than a phone. An open
-  // page's own last press where the page hands one; on a tab the last saved change; on a page that has handed its actions no other.
-  const undoLine = useUndoLine({ saveId: owner && !phone ? saveId : null, page: name, open: !!handed, handed: handedUndo });
+  // page's own last press where the page hands one; on a tab the last saved change; on a page that has handed its actions no other, unless it keeps the line.
+  const undoLine = useUndoLine({ saveId: owner && !phone ? saveId : null, page: name, open: !!handed && !undoStays, handed: handedUndo });
   if (undoLine) acts = [...acts, undoLine];
   // THE MONEY'S QUESTION IS PUT AWAY (the chair's cures 9 and 10 of 21:17 UTC on 2026-12-20): when a page's handed actions replace
   // the rail's own (it must not come back unasked when that page closes), and when the narration turns busy (its progress words show)

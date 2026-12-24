@@ -37,6 +37,8 @@ export default function SettlementDossierHero({
   listing = null,
   // EDIT PAGE 1 (U2): a made draft's "Share" opens the Community tab's Sharing once (settlementDetail/shareOnArrival.js)
   arriveAt = null,
+  // the page it opens on after a version's preview (settlementDetail/useVersionPage.js); it needs no Community tab
+  opensOn = null,
 }) {
   // NextActionRail inputs — reuse existing selectors; no new store fields.
   const canonize = useStore(s => s.canonize);
@@ -79,6 +81,7 @@ export default function SettlementDossierHero({
     editVerbs: editMode ? editVerbs : null, // the head strip's verbs in edit mode (organic/editModeVerbs.jsx)
     // (55, GALLERY VISITOR 1): a listed settlement's own Community tab, Description and Comments (gallery/MakerCommunity.jsx)
     ...(community ? { visit: { community, ...(arriveAt ? { arrive: arriveAt } : null) } } : null),
+    ...(opensOn ? { arrive: opensOn } : null),
   } : null;
   const body = (
     <div style={{ marginBottom: 12 }}>

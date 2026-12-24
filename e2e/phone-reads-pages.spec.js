@@ -6,14 +6,17 @@
  *     campaign, no import of notes.
  *   - THE SHARING PAGE prints what is chosen as words, under the labels the form prints: no switch, no field, no Share or Stop
  *     sharing among the bookmark's actions; "Preview as reader" stays.
- *   - THE VERSIONS PAGE is read: no naming of a snapshot, no snapshot, no restoring.
- *     (RE-AIMED, f84329c77a: old, "Name this moment" and "Revert to this snapshot"; new, "Name this snapshot" and "Restore this snapshot".)
+ *   - THE VERSIONS PAGE is read: no naming of a version, no snapshot, no restoring.
+ *     (RE-AIMED, VERSIONS, 2026-12-24: the versions stand on the server and this proof has none, so its library keeps no version and offers
+ *     no lever at any width. The levers with a server, drawn at a desk and not on a phone: tests/components/versionsTab.test.jsx and
+ *     tests/components/versionPreview.test.jsx.)
  *   - THE FORGE PAGE keeps the pick of a size and the one button; no Designer mode, and a designer asked for by the store draws
  *     the plain Forge page.
  *   - AN ADDING PAGE open on a tablet draws the town's own page once the window is a phone's width.
  * What is drawn, never what is allowed: this case reads the page alone.
  */
 import { test, expect } from '@playwright/test';
+import { VERSIONS } from '../src/copy/versions.js';
 import { makeSettlement, prepare, settle } from './support/pageProof.js';
 
 const TREE = process.cwd();
@@ -89,12 +92,12 @@ test.describe('at a phone\'s width the pages beyond the town are read', () => {
     test(`the Versions page at ${vp.width}`, async ({ page }) => {
       const turn = await open(page, vp, '/settlements/proof-save-1');
       await tab(page, 'Notes', 'Versions');
-      await page.getByRole('button', { name: /^Take a snapshot$/ }).click();
-      await expect(page.getByRole('button', { name: /^Restore this snapshot$/ }).first(), 'positive control: a snapshot stands').toBeVisible({ timeout: 10_000 });
       await turn();
       await tab(page, 'Notes', 'Versions');
-      const levers = (await count(page, 'button', /^(Take a snapshot|Restore this snapshot)$/)) + (await count(page, 'textbox', /^Name this snapshot/));
-      expect(levers, `the levers at ${vp.width}`).toBe(phone(vp) ? 0 : 3);
+      await expect(page.getByText(VERSIONS.lead), 'positive control: the page is read').toBeVisible({ timeout: 10_000 });
+      await expect(page.getByText(VERSIONS.none), 'positive control: the list was read').toBeVisible({ timeout: 10_000 });
+      const levers = (await count(page, 'button', /^(Take a snapshot|Preview|Restore)$/)) + (await count(page, 'textbox', /^Name$/));
+      expect(levers, `the levers at ${vp.width}`).toBe(0);
     });
 
     test(`the Forge page at ${vp.width}`, async ({ page }) => {

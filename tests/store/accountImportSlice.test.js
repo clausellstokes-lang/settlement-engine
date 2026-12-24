@@ -61,9 +61,6 @@ import {
   buildSettlementContentProvenance,
 } from '../../src/domain/content/settlementContentProvenance.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
-// DEF-4 drives the real UNDO writer rather than reasoning about it: this is the
-// function that assigns and persists a snapshot's settlement.
-import { revertToSnapshotAction } from '../../src/store/settlementVersionHistoryActions.js';
 
 /** Minimal store: import slice + the auth/library/campaign seams it reads. */
 function makeStore(extra = {}) {
@@ -933,21 +930,21 @@ describe('importAccountData — restore semantics (§359.10)', () => {
     ...over,
   });
 
-  test('restores phase, event log, version history and AI prose byte-for-byte', async () => {
+  // RE-AIMED (VERSIONS, 2026-12-24): earlier versions are left out, and every settlement that had some is told of it
+  test('restores phase, event log and AI prose byte-for-byte, and leaves earlier versions out', async () => {
     const source = LIVED();
     const store = makeStore();
     const res = await store.getState().importAccountData(fileFor({ settlements: [source] }));
 
     expect(res.ok).toBe(true);
-    expect(res.settlementRestoreNotices).toEqual([]);
+    expect(res.settlementRestoreNotices).toEqual([{ name: 'Old Harbor', reason: 'Its earlier versions were left out.' }]);
     const [[entry]] = saveMock.mock.calls;
     expect(entry.campaignState).toEqual(source.campaignState);
-    expect(entry.versionHistory).toEqual(source.versionHistory);
+    expect(JSON.stringify([entry, store.getState().savedSettlements])).not.toContain('Before the fire');
     expect(entry.aiData).toEqual(source.aiData);
     // The live cache carries the same restored state the write did.
     const cached = store.getState().savedSettlements[0];
     expect(cached.campaignState).toEqual(source.campaignState);
-    expect(cached.versionHistory).toEqual(source.versionHistory);
     expect(cached.aiData).toEqual(source.aiData);
     // Ownership is still remapped; restore widened no identity surface.
     const keys = Object.keys(entry);
@@ -978,11 +975,13 @@ describe('importAccountData — restore semantics (§359.10)', () => {
     // ...and never a silent partial: the fallback is surfaced, named by row.
     expect(res.settlementRestoreNotices).toEqual([
       { name: 'Tampered', reason: 'Its events could not be read, so they were left out.' },
+      { name: 'Tampered', reason: 'Its earlier versions were left out.' },
+      { name: 'Intact', reason: 'Its earlier versions were left out.' },
     ]);
     const [[tampered], [intact]] = saveMock.mock.calls;
     expect(tampered.campaignState.eventLog).toEqual([]);
     expect(tampered.campaignState.phase).toBe('canon');
-    expect(tampered.versionHistory).toEqual([{ id: 'snap-1', label: 'Before the fire' }]);
+    expect(tampered.aiData.aiSettlement.summary).toBe('Tampered is salt-cured and stubborn.');
     expect(intact.campaignState.eventLog).toHaveLength(1);
   });
 
@@ -1072,7 +1071,7 @@ describe('importAccountData — restore semantics (§359.10)', () => {
     expect(res.settlementRestoreNotices).toEqual([]);
     const [[entry]] = saveMock.mock.calls;
     expect(entry.campaignState).toEqual(source.campaignState);
-    expect(entry.versionHistory).toEqual(source.versionHistory);
+    expect(Object.hasOwn(entry, 'versionHistory')).toBe(false);
     expect(entry.aiData).toEqual(source.aiData);
     // The second generation is still ownership-clean: the first import's fresh
     // ids are not carried into the second account's rows.
@@ -1279,14 +1278,12 @@ describe('importAccountData — the living-content roster (O-11 path 2)', () => 
 });
 
 // ── DEF-4 (lane L-MAT-FIX) — UNDO IS A WRITE PATH, AND IT WAS THE HOLE ────────
-// The block above rewrites the LIVE settlement. `admitRestoredLifecycle` restores
-// `versionHistory` verbatim, a snapshot is a WHOLE settlement, and
-// `revertToSnapshotAction` assigns and PERSISTS `target.settlement`. So one revert
-// after a correctly remapped import used to re-persist the SOURCE account's roster
-// and provenance receipt — the create/read/persist/UNDO trace the lane's own
-// promise proof claimed to have walked. Both envelopes are driven, because they
-// differ in whether the remap can resolve anything at all.
-describe('importAccountData — the roster inside version history (DEF-4)', () => {
+// The block above rewrites the LIVE settlement. A file's earlier versions used to come in verbatim, each a WHOLE
+// settlement one restore away from the live record, so a restore after a correctly remapped import could persist the
+// SOURCE account's roster again.
+// RE-AIMED (VERSIONS, 2026-12-24): no version of a file is brought in at all, so nothing of the source account's can come
+// back by one. Both envelopes are driven, because they differ in whether the remap can resolve anything at all.
+describe('importAccountData — the roster inside a file\'s earlier versions (DEF-4)', () => {
   const sourceContent = {
     name: 'Haunted Glassworks',
     localUid: 'lu_glassworks',
@@ -1338,26 +1335,23 @@ describe('importAccountData — the roster inside version history (DEF-4)', () =
     };
   }
 
-  async function importAndRevert(exported) {
+  async function importIt(exported) {
     const store = makeStore({ activeSaveId: null });
-    const res = await store.getState().importAccountData(JSON.stringify(exported));
+    // the export of today holds no version: the file is one of before, so the row's own list is laid back into it
+    const file = JSON.parse(JSON.stringify(exported));
+    expect(Object.hasOwn(file.settlements[0], 'versionHistory')).toBe(false);
+    file.settlements[0].versionHistory = JSON.parse(JSON.stringify(savedWithHistory(makeCampaignContentBinding({ institutions: [sourceContent] })).versionHistory));
+    expect(JSON.stringify(file), 'the file holds the foreign record in its earlier version').toContain(sourceContent.definitionId);
+    const res = await store.getState().importAccountData(JSON.stringify(file));
     expect(res.ok).toBe(true);
     const saved = store.getState().savedSettlements.find(s => s.name === 'Rosterton');
     expect(saved, 'the settlement must import — a foreign record is dropped, never a world').toBeTruthy();
-    expect(
-      saved.versionHistory,
-      'the timeline did not survive the import — DEF-4\'s arm would prove nothing',
-    ).toHaveLength(1);
-    const reverted = revertToSnapshotAction(store.setState, store.getState, {
-      saveId: saved.id,
-      snapshotId: saved.versionHistory[0].id,
-    });
-    expect(reverted).toBeTruthy();
-    const after = store.getState().savedSettlements.find(s => String(s.id) === String(saved.id));
-    return { res, saved, after };
+    expect(res.settlementRestoreNotices).toEqual([{ name: 'Rosterton', reason: 'Its earlier versions were left out.' }]);
+    return { res, saved, all: JSON.stringify([store.getState().savedSettlements, saveMock.mock.calls]) };
   }
+  beforeEach(() => { saveMock.mockClear(); });
 
-  test('a v3 ARCHIVE envelope remaps the SNAPSHOT roster too, so a revert restores the destination record', async () => {
+  test('a v3 ARCHIVE envelope: the live roster is the DESTINATION record and nothing of the source came in with a version', async () => {
     const currentBinding = makeCampaignContentBinding({ institutions: [sourceContent] });
     const exported = buildAccountExport({
       auth: { user: { id: 'USER-A', email: 'a@x.test' }, displayName: 'A', tier: 'premium' },
@@ -1366,32 +1360,20 @@ describe('importAccountData — the roster inside version history (DEF-4)', () =
       customContent: { institutions: [sourceContent] },
       customContentArchive: fullContentArchive(sourceContent, historicalContent),
     });
-
-    const { res, saved, after } = await importAndRevert(exported);
-    const snapshotRow = saved.versionHistory[0].settlement.customContentRoster
-      .buckets.deities[0];
-    expect(snapshotRow).toMatchObject({
+    const { res, saved, all } = await importIt(exported);
+    expect(saved.settlement.customContentRoster.buckets.deities[0]).toMatchObject({
       customDefinitionId: 'definition-0',
       customDefinitionRevisionId: 'revision-1',
       localUid: 'lu_import_0',
       name: 'Aster of the Kiln',
     });
-    // THE WHOLE POINT: after the revert the world holds the DESTINATION record.
-    const revertedRow = after.settlement.customContentRoster.buckets.deities[0];
-    expect(revertedRow.customDefinitionId).toBe('definition-0');
-    expect(after.settlement.name).toBe('Rosterton (before)');
-    // Anchored on a field that travels the same remap: the world is live and
-    // correctly keyed, and no source identifier rode back in on the undo.
-    expectAbsentWithAnchor(
-      JSON.stringify(after.settlement),
-      sourceContent.definitionId,
-      'Aster of the Kiln',
-      'DEF-4 revert (archive)',
-    );
+    // Anchored on a field that travels the same remap: the world is live and correctly keyed.
+    expectAbsentWithAnchor(all, sourceContent.definitionId, 'Aster of the Kiln', 'DEF-4 (archive)');
+    expectAbsentWithAnchor(all, 'Rosterton (before)', 'Aster of the Kiln', 'DEF-4 (archive), the version itself');
     expect(res.settlementContentWarnings || []).toEqual([]);
   });
 
-  test('with NO archive the snapshot roster is dropped and warned, so a revert restores nothing foreign', async () => {
+  test('with NO archive the live roster is dropped and warned once, and nothing foreign is held anywhere', async () => {
     const currentBinding = makeCampaignContentBinding({ institutions: [sourceContent] });
     const exported = buildAccountExport({
       auth: { user: { id: 'USER-A', email: 'a@x.test' }, displayName: 'A', tier: 'premium' },
@@ -1399,25 +1381,12 @@ describe('importAccountData — the roster inside version history (DEF-4)', () =
       campaigns: [],
       customContent: { institutions: [] },
     });
-
-    const { res, saved, after } = await importAndRevert(exported);
-    expect(
-      Object.hasOwn(saved.versionHistory[0].settlement, 'customContentRoster'),
-      'the snapshot kept the source roster — a revert would re-persist it',
-    ).toBe(false);
-    expect(Object.hasOwn(after.settlement, 'customContentRoster')).toBe(false);
-    expect(after.settlement.name).toBe('Rosterton (before)');
-    // The timeline drop is REPORTED separately from the live one, and says how
-    // many snapshots it touched rather than repeating itself per snapshot.
+    const { res, saved, all } = await importIt(exported);
+    expect(Object.hasOwn(saved.settlement, 'customContentRoster')).toBe(false);
+    expectAbsentWithAnchor(all, sourceContent.definitionId, 'Rosterton', 'DEF-4 (no archive)');
+    expectAbsentWithAnchor(all, '(before)', 'Rosterton', 'DEF-4 (no archive), the version itself');
     expect(res.settlementContentWarnings).toEqual([
-      {
-        name: 'Rosterton',
-        reason: 'The record of which custom content appears in it was left out.',
-      },
-      {
-        name: 'Rosterton',
-        reason: 'The record of which custom content appears in its earlier versions was left out.',
-      },
+      { name: 'Rosterton', reason: 'The record of which custom content appears in it was left out.' },
     ]);
   });
 });

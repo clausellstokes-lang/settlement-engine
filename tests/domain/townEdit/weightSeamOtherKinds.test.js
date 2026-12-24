@@ -20,6 +20,7 @@ import { ALL_CATALOG_NAMES } from '../../../src/domain/institutions/institutionC
 import { isCriminalInstitution } from '../../../src/domain/people/cardVeil.js';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
 import { frozenSave } from './townEditTowns.js';
+import { withoutUnity } from '../../../src/generators/people/unity.js';
 
 /** A catalogue institution two sizes too big, with political weight, not a public work, in no ladder with the town's. */
 function heavyFor(town) {
@@ -41,10 +42,11 @@ beforeAll(() => {
   town = r.town.settlement;
 }, 600_000);
 
-/** The powers, incomes and prosperity of a record. */
-const figures = (s) => JSON.stringify([s.powerStructure.factions.map((f) => [f.faction, f.power, !!f.own]), s.economicState.incomeSources.map((l) => [l.source, l.percentage]), s.economicState.prosperity]);
+/** The powers, incomes and prosperity of a record. RE-AIMED 2026-12-24 (RANKS D): the unity of its people is laid on a power's figure after the
+ *  weight, so the rule of weight is read on the figures under it, on both sides. */
+const figures = (record, s = withoutUnity(record)) => JSON.stringify([s.powerStructure.factions.map((f) => [f.faction, f.power, !!f.own]), s.economicState.incomeSources.map((l) => [l.source, l.percentage]), s.economicState.prosperity]);
 /** The seam laid on a copy of the result: what the rule asked once, the seam's way, would leave. */
-const seamOnce = (s) => figures(weightSeam({ ok: true, settlement: structuredClone(s), delta: [], left: [] }).settlement);
+const seamOnce = (s) => figures(weightSeam({ ok: true, settlement: structuredClone(withoutUnity(s)), delta: [], left: [] }).settlement);
 
 describe('the seam of weight on the other kinds: the rule once, on a town holding a power of its own', () => {
   it('the town measured holds a power of an institution\'s own, and stands as the rule once leaves it', () => {
