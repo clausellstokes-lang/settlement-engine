@@ -32,8 +32,13 @@
 --
 -- -- THE REFUSALS, each with a code of its own (the message is its word, the SQLSTATE its number)
 --   SV401 version_signed_out, SV403 version_account, SV404 version_settlement (none of the caller's own that can be changed; or no such snapshot),
---   SV409 version_full (100 snapshots of this settlement stand), SV413 version_too_big (over 8 MB), SV422 version_state (not the form), SV429 version_limit
---   (snapshots: 30 in one hour; names and restores: 120)
+--   SV409 version_full (100 snapshots of this settlement stand), SV413 version_too_big (over 4 MB), SV422 version_state (not the form), SV429 version_limit
+--   (snapshots: 30 in one hour and 60 in one day; names and restores, which add no row: 120 in one hour)
+--
+-- -- WHAT ONE MAKER CAN ADD BY HAND
+--   Snapshots alone: 30 in one hour, 60 in one day (UTC), 100 standing of one settlement, 4 MB each. The numbers rest on an estimate: one before
+--   each large step, some ten or twenty in an evening. The largest copy measured, with its narration, is 0.8 MB. A refused call writes nothing and counts for
+--   nothing.
 --
 -- -- NOTES FOR LATER FILES
 --   A migration that rewrites `data` of every settlement gives every settlement a version the next morning.
@@ -320,9 +325,11 @@ begin
   if (select count(*) from public.settlement_versions x where x.settlement_id = s.id and x.kind = 'hand' and x.gone_at > now()) >= 100 then
     raise exception 'version_full' using errcode = 'SV409';
   end if;
-  if public._consume_action_rate_limit(v_me, 'settlement_snapshot', 3600) > 30 then raise exception 'version_limit' using errcode = 'SV429'; end if;
+  -- a key of its own for the hour and for the day: both begin together at midnight
+  if public._consume_action_rate_limit(v_me, 'settlement_snapshot', 3600) > 30
+     or public._consume_action_rate_limit(v_me, 'settlement_snapshot_day', 86400) > 60 then raise exception 'version_limit' using errcode = 'SV429'; end if;
   v_copy := public._settlement_version_copy(s);
-  if octet_length(v_copy::text) > 8 * 1024 * 1024 then raise exception 'version_too_big' using errcode = 'SV413'; end if;
+  if octet_length(v_copy::text) > 4 * 1024 * 1024 then raise exception 'version_too_big' using errcode = 'SV413'; end if;
   insert into public.settlement_versions (settlement_id, user_id, taken_at, gone_at, kind, copy)
     values (s.id, v_me, now(), now() + interval '720 hours', 'hand', v_copy) returning * into v;
   -- the morning makes no second copy of the same

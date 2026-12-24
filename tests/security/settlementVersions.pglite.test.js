@@ -338,21 +338,28 @@ describe('266: a settlement\'s versions', () => {
       expect((await versions()).map((x) => x.kind)).toEqual(['daily', 'hand']);
     });
 
-    it('30 in one hour; 100 of one settlement; none over 8 MB', async () => {
+    it('30 in one hour, 60 in one day; 100 of one settlement; none over 4 MB; a refused call spends nothing', async () => {
       await snapshot();
       await q("update public.user_action_rate_limits set count = 29 where action = 'settlement_snapshot'");
       await snapshot();
+      const spent = async () => Object.fromEntries((await q('select action, count from public.user_action_rate_limits')).map((r) => [r.action, r.count]));
       expect(await refusal(snapshot())).toBe('SV429 version_limit');
       expect(await versions()).toHaveLength(2);
+      expect(await spent()).toEqual({ settlement_snapshot: 30, settlement_snapshot_day: 2 });
+      await q("update public.user_action_rate_limits set count = case action when 'settlement_snapshot' then 5 else 59 end");
+      await snapshot();
+      expect(await refusal(snapshot())).toBe('SV429 version_limit');
+      expect(await spent()).toEqual({ settlement_snapshot: 6, settlement_snapshot_day: 60 });
+      expect(await versions()).toHaveLength(3);
       await q('delete from public.user_action_rate_limits');
-      await q(`insert into public.settlement_versions (settlement_id, user_id, taken_at, gone_at, kind, copy) select $1, $2, now(), now() + interval '1 day', 'hand', '{}' from generate_series(1, 97)`, [TOWN, MAKER]);
+      await q(`insert into public.settlement_versions (settlement_id, user_id, taken_at, gone_at, kind, copy) select $1, $2, now(), now() + interval '1 day', 'hand', '{}' from generate_series(1, 96)`, [TOWN, MAKER]);
       await snapshot();
       expect(await refusal(snapshot())).toBe('SV409 version_full');
       expect((await snapshot(MAKER, SECOND)).kind).toBe('hand');
       await q("update public.settlement_versions set gone_at = now() where id = (select id from public.settlement_versions where settlement_id = $1 limit 1)", [TOWN]);
       expect((await snapshot()).kind).toBe('hand'); // the oldest is gone
       await q('delete from public.settlement_versions');
-      await save({ name: 'x', words: 'w'.repeat(8 * 1024 * 1024) });
+      await save({ name: 'x', words: 'w'.repeat(4 * 1024 * 1024) });
       expect(await refusal(snapshot())).toBe('SV413 version_too_big');
       expect(await versions()).toEqual([]);
     });

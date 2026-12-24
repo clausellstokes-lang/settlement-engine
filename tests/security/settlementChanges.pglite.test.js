@@ -172,21 +172,50 @@ describe('265: every change of a settlement, one row each', () => {
       expect(await add(MAKER, entry({ kinds: [] }))).toBe('e1'); // under no kind of the choice: a change all the same
     });
 
-    it('an entry over 8 MB, never cut; one of 7 MB is kept whole', async () => {
+    it('an entry over 4 MB, never cut; one of 3 MB is kept whole', async () => {
       const words = (/** @type {number} */ mb) => ({ words: 'w'.repeat(mb * 1024 * 1024) });
-      expect(await refusal(add(MAKER, entry({ things: words(8) })))).toBe('SC413 change_too_big');
+      expect(await refusal(add(MAKER, entry({ things: words(4) })))).toBe('SC413 change_too_big');
       expect(await kept()).toEqual([]);
-      await add(MAKER, entry({ things: words(7) }));
-      expect((await q("select char_length(things ->> 'words') as n from public.settlement_changes"))[0].n).toBe(7 * 1024 * 1024);
+      await add(MAKER, entry({ things: words(3) }));
+      expect((await q("select char_length(things ->> 'words') as n from public.settlement_changes"))[0].n).toBe(3 * 1024 * 1024);
     });
 
-    it('more than 3,600 in one hour', async () => {
-      await add(MAKER);
-      await q("update public.user_action_rate_limits set count = 3599 where action = 'settlement_change'");
-      expect(await add(MAKER, entry({ id: 'last' }))).toBe('last');
-      expect(await refusal(add(MAKER, entry({ id: 'over' })))).toBe('SC429 change_limit');
-      expect((await kept()).map((r) => r.entry_id).sort()).toEqual(['e1', 'last']);
-      expect(await add(OTHER, entry(), THEIRS)).toBe('e1'); // each person for themselves
+    const HOUR = { settlement_change: 600, settlement_change_big: 60 };
+    const DAILY = { settlement_change_day: 4000, settlement_change_big_day: 200 };
+    /** What the maker has spent, bound by bound. */
+    const spent = async () => Object.fromEntries((await q('select action, count from public.user_action_rate_limits where user_key = $1 order by action', [MAKER])).map((r) => [r.action, r.count]));
+    const big = (/** @type {string} */ name) => entry({ id: name, things: { words: 'w'.repeat(256 * 1024) } });
+
+    it('each bound counts alone: the hour and the day, every change and the big ones', async () => {
+      await add(MAKER, entry({ things: { words: 'w'.repeat(255 * 1024) } }));
+      expect(await spent()).toEqual({ settlement_change: 1, settlement_change_day: 1 });
+      await add(MAKER, big('b1'));
+      expect(await spent()).toEqual({ settlement_change: 2, settlement_change_big: 1, settlement_change_big_day: 1, settlement_change_day: 2 });
+      // the hour's window is the clock's hour, the day's the whole day
+      const windows = await q("select action, window_start = to_timestamp(floor(extract(epoch from now()) / 3600) * 3600) as h, window_start = date_trunc('day', now(), 'UTC') as d from public.user_action_rate_limits");
+      for (const w of windows) expect(w[w.action in HOUR ? 'h' : 'd'], w.action).toBe(true);
+    });
+
+    for (const [action, most] of Object.entries({ ...HOUR, ...DAILY })) {
+      it(`the bound ${action}: ${most} are taken and no more; a refused call writes nothing and spends nothing`, async () => {
+        const one = (/** @type {string} */ name) => (action.includes('big') ? big(name) : entry({ id: name }));
+        await add(MAKER, one('first'));
+        await q('update public.user_action_rate_limits set count = $2 where action = $1', [action, most - 1]);
+        expect(await add(MAKER, one('last'))).toBe('last');
+        const before = await spent();
+        expect(before[action]).toBe(most);
+        expect(await refusal(add(MAKER, one('over')))).toBe('SC429 change_limit');
+        expect(await spent()).toEqual(before);
+        expect((await kept()).map((r) => r.entry_id).sort()).toEqual(['first', 'last']);
+        if (action.includes('big')) expect(await add(MAKER, entry({ id: 'small' }))).toBe('small'); // a small one still goes in
+        expect(await add(OTHER, one('theirs'), THEIRS)).toBe('theirs'); // each person for themselves
+      });
+    }
+
+    it('a call refused for another reason spends nothing', async () => {
+      expect(await refusal(add(MAKER, entry(), THEIRS))).toBe('SC404 change_settlement');
+      expect(await refusal(add(MAKER, entry({ head: null })))).toBe('SC422 change_entry');
+      expect(await spent()).toEqual({});
     });
   });
 
