@@ -81,8 +81,8 @@ export function powerMarkOf(p, risk = null) {
   return `Holds the seat${Object.hasOwn(SEAT_FIRMNESS, band) ? SEAT_FIRMNESS[/** @type {keyof typeof SEAT_FIRMNESS} */ (band)] : ''}`;
 }
 
-/** How a tie is going, as the web's head prints it (row 1086); any other word as it stands. */
-const DIRECTION_WORDS = Object.freeze({ stable: 'stable', escalating: 'tension rising', declining: 'tension easing' });
+/** How a tie is going, as the web's head prints it (row 1086); any other word as it stands. A tie that is not moving says nothing. */
+const DIRECTION_WORDS = Object.freeze({ escalating: 'tension rising', declining: 'tension easing' });
 /** @param {string} direction */
 export const directionWordOf = (direction) => (Object.hasOwn(DIRECTION_WORDS, direction) ? DIRECTION_WORDS[/** @type {keyof typeof DIRECTION_WORDS} */ (direction)] : direction);
 
@@ -107,8 +107,8 @@ export function shareKnown(r) {
   return typeof power === 'number' && Number.isFinite(power);
 }
 
-/** @param {{ pair: string[], direction: string }} e @param {Set<string>} quarrels */
-export const chipDirection = (e, quarrels) => (e.direction === 'stable' && quarrels.has(`${e.pair[0]}\u0000${e.pair[1]}`) ? '' : e.direction);
+/** The way a tie is moving; one that is not moving prints no word. @param {{ pair: string[], direction: string }} e */
+export const chipDirection = (e) => (e.direction === 'stable' ? '' : e.direction);
 
 // ── 3 · WhoRunsThisTownPanel ──
 export const PANEL_PLACE = Object.freeze({ 1: 'Head', 2: 'Second', 3: 'Third', steward: 'Steward' });

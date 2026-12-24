@@ -28,7 +28,7 @@ describe('the owner’s choices: one place, the chair’s choices by default (20
     expect(TERRAIN_PLACES).toContain(DEVICE_CHOICES.terrainPlace);
     expect(TRANSIT_FORMS).toContain(DEVICE_CHOICES.transitKey);
     expect(TRANSIT_KEYS.blue).toEqual({ mark: null, words: 'Blue: re-exported transit goods' });
-    expect(TRANSIT_KEYS.dagger).toEqual({ mark: '†', words: 're-exported transit goods' });
+    expect(TRANSIT_KEYS.dagger).toEqual({ mark: '†', words: 'Brought in and sold on' });
     expect(ACCENTS).toContain(DEVICE_CHOICES.accent);
     expect(MEASURES).toContain(DEVICE_CHOICES.measure);
     expect(HEAD_CASES).toContain(DEVICE_CHOICES.headCase);
@@ -147,7 +147,7 @@ describe('7 · the roll and the comma line; 8 · marks with their key', () => {
   it('prints each name once, a mark beside it, and the key where the mark is used', () => {
     expect(text(<Roll label="Exports" items={['flour', { name: 'salt', mark: '†' }]} />)).toBe('Exports flour salt †');
     expect(html(<CommaLine items={['a', 'b']} />)).toBe('<p class="lk-comma"><span class="lk-comma__item">a</span><span class="lk-comma__item">b</span></p>');
-    expect(text(<MarkKey marks={[['†', 're-exported transit goods']]} />)).toBe('† re-exported transit goods');
+    expect(text(<MarkKey marks={[['†', 'Brought in and sold on']]} />)).toBe('† Brought in and sold on');
   });
 });
 

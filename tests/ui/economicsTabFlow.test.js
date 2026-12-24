@@ -1030,7 +1030,7 @@ describe('UX consolidation — the Economics page says each fact once', () => {
     const town = { ...SPEAKING, economicState: { ...SPEAKING.economicState, tradeAccess: 'mountain_pass' } };
     const { container } = render(e(EconomicsTab, { settlement: town, saveId: null, publicDossier: true }));
     expect(container.textContent).toContain('Trade');
-    expect(container.textContent).toContain('mountain pass');
+    expect(container.textContent).toContain('Mountain pass');
   });
 
   test('T2-3: ONE header paragraph — DS-ECO-1, and the legacy situationDesc lead on no view (SW-B7b)', () => {

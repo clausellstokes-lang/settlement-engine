@@ -62,7 +62,7 @@ describe('the goods pills print only where the record bears them out (item 2)', 
     const exports = pillsUnder(town, 'Exports');
     expect(exports).toContain('Glassware');
     expect(exports).not.toContain('Books and manuscripts'); // anchored: the line above finds Glassware among the same pills
-    expect(exports).toContain('Rare spices and exotic dyes (transit)†'); // THE SWITCH (T-19): the ledger adds the transit mark, keyed "† re-exported transit goods"
+    expect(exports).toContain('Rare spices and exotic dyes (transit)†'); // THE SWITCH (T-19): the ledger adds the transit mark, keyed "† Brought in and sold on"
   }, 60000);
 
   test('no guild goods without a guild, no barrels by a thatcher, no cloth by a shepherd (rww-village-famine-246)', () => {

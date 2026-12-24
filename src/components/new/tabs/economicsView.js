@@ -39,7 +39,7 @@ import { neededNamesOf } from '../../../domain/display/criticalImportsShown.js';
 import { setsWithMarkedHousesWorse } from '../../../domain/display/crisisStoppedRow.js';
 import { computeChainSets } from '../tabHelpers.js';
 import { chainCardUnderSiege, flowCrisisMarks, serviceCardShown } from '../../../domain/display/economicsCrisisMarks.js';
-import { tradePillWord } from '../../../domain/display/tradePillWord.js';
+import { tradePillWord } from '../../../domain/display/tradePillWord.js'; import { goodNamePrinted } from '../../../domain/display/goodNamesPrinted.js';
 import { orderByGroup, orderByName } from '../../../design/organic/lookOrder.js';
 
 /** EconomicsTab :: FLOW_STATUS, its words only (the ledger draws no colour), less the glyphs "✓" and "○" (MIRROR ROWS 2); a line's state by cause has no entry: its word is the one function's (W2, `supplyLineWord.js`). */
@@ -101,6 +101,8 @@ export function flowFiltersOf({ chains: chainsAsRead, institutionalServices = []
   const entrepotCount = chains.filter(c => c.entrepot).length;
   const running = chains.filter(printsRunning);
   const impairedHouses = impairedHousesOf(town);
+  const runs = (/** @type {any} */ v) => serviceCardShown(town, v, serviceStateShown(v?.institutions, impairedHouses)).state !== 'impaired'; // a service prints "Running" too
+  const runningServices = institutionalServices.filter(runs);
   const flowCount = flowHeaderCountOf(chains, institutionalServices, impairedHouses, town);
   const filtered = flowFilter === 'all' ? chains
     : flowFilter === 'impaired' ? chains.filter(c => c.status === 'impaired' || c.status === 'vulnerable')
@@ -110,11 +112,12 @@ export function flowFiltersOf({ chains: chainsAsRead, institutionalServices = []
   // All first, then the words A to Z
   const filters = [{ key: 'all', label: `All (${chains.length + institutionalServices.length})` }, ...orderByName([
     impairedCount + vulnerableCount > 0 && { key: 'impaired', label: `Disrupted or at risk (${impairedCount + vulnerableCount})` },
-    running.length > 0 && { key: 'productive', label: `Running (${running.length})` },
+    running.length + runningServices.length > 0 && { key: 'productive', label: `Running (${running.length + runningServices.length})` },
     entrepotCount > 0 && { key: 'entrepot', label: `Transit (${entrepotCount})` },
     institutionalServices.length > 0 && { key: 'services', label: `${SERVICE_ECONOMY} (${institutionalServices.length})` },
   ].filter(Boolean), (f) => f.label)];
-  return { safeIncome, chains, crisisMarks, impairedCount, impairedHouses, flowCount, filtered, filters };
+  const services = flowFilter === 'all' || flowFilter === 'services' ? institutionalServices : flowFilter === 'productive' ? runningServices : [];
+  return { safeIncome, chains, crisisMarks, impairedCount, impairedHouses, flowCount, filtered, filters, services };
 }
 
 // ── 5 · the Shadow Economy block (EconomicsTab :: the shadow IIFE) ──
@@ -201,8 +204,8 @@ export function economicsViewOf({ settlement: s, economicState, offerAudience })
   return {
     eco, food, storesLine, foodwaysLine, terrainCriticals,
     // BY GROUP, THEN A TO Z (the owner's word of 2026-12-12): each roll A to Z by the word it prints.
-    shownExports: orderByName(shownExports, (e) => tradePillWord(e, 'exports')), shownImports: orderByName(shownImports, (imp) => tradePillWord(imp, 'imports')),
-    unmetNeeds, shownLocal: orderByName(shownLocal, (p) => upperFirst(String(p).replace(/_/g, ' '))),
+    shownExports: orderByName(shownExports, (e) => goodNamePrinted(tradePillWord(e, 'exports'))), shownImports: orderByName(shownImports, (imp) => goodNamePrinted(tradePillWord(imp, 'imports'))),
+    unmetNeeds, shownLocal: orderByName(shownLocal, (p) => upperFirst(String(goodNamePrinted(String(p).replace(/_/g, ' '))))),
     exportMarks: tradeMarksOnPage(shownExports),
     shownCriticals: shownCriticalsOf(terrainCriticals, shownImports),
     tradeStopped: tradeStoppedHere(s),

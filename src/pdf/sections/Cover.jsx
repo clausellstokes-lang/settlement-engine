@@ -8,7 +8,7 @@
  *
  * Editable: cover.name, cover.subtitle, cover.tagline, cover.campaign.
  */
-import { statusCase } from '../../domain/display/labelCase.js';
+import { statusCase } from '../../domain/display/labelCase.js'; import { crisisNamePrinted } from '../../domain/display/crisisNamePrinted.js';
 import { terrainPrinted } from '../../domain/display/printedNames.js';
 import { Page, View, Image } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
 import { sheet, palette, type, page as pageGeo, pt } from '../theme.js';
@@ -100,7 +100,7 @@ function CrisisRow({ chips }) {
           }}
         >
           <Text style={{ fontFamily: 'Lora', fontSize: pt['11'], color: palette.ink, fontWeight: 700, marginRight: 6 }}>
-            {humanize(c.label || c.icon || 'Crisis')}
+            {(() => { const stored = c.label || c.icon || 'Crisis'; const said = crisisNamePrinted(stored); return said === stored ? humanize(stored) : said; })()}
           </Text>
           {c.summary && (
             <Text

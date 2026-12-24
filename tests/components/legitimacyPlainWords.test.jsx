@@ -55,7 +55,7 @@ describe('COHERENCE-POWERS-7 · public legitimacy: the rating, never its points'
     const page = render(<PowerTab powerStructure={s.powerStructure} settlement={s} narrativeNote={null} />).container;
     const blocks = [...page.querySelectorAll('div, p, span')].map((e) => (e.textContent || '').trim());
     expect(page.textContent).toContain('Public legitimacy');
-    expect(page.textContent).toContain(leg.label);
+    expect(page.textContent).toContain(`${leg.label[0]}${leg.label.slice(1).toLowerCase()}`);
     expect(blocks.filter((t) => t === 'Breakdown')).toEqual([]);
     expect(blocks.filter((t) => POINTS.test(` ${t} `) && t.length < 24)).toEqual([]);
   }), 'every seed: the Power tab shows the score and its band, no "Breakdown" and no points');

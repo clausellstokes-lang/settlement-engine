@@ -42,7 +42,7 @@ export function WhoRunsThisTown({ dm, settlement }) {
   return (
     <>
       <Callout tone="bad" kicker="FOR THE DM ONLY" title={`Who really runs this ${dm.tierNoun}`}>
-        <Text style={headStyle}>{rulingHeadOf(dm.rulingThree.length, dm.ruler).toUpperCase()}</Text>
+        <Text style={headStyle}>{rulingHeadOf(dm.rulingThree.length, dm.ruler)}</Text>
         {dm.rulingThree.map((f) => (
           <View key={f.id} wrap={false}>
             <Text style={rowStyle}>
@@ -54,7 +54,7 @@ export function WhoRunsThisTown({ dm, settlement }) {
           </View>
         ))}
 
-        {dm.answers.length > 0 && <Text style={headStyle}>WHO ANSWERS TO WHOM</Text>}
+        {dm.answers.length > 0 && <Text style={headStyle}>Who answers to whom</Text>}
         {dm.answers.map((g) => (
           <View key={g.guild}>
             <Text style={rowStyle}>{`${g.guild}${g.boss ? ` · led by ${g.boss.name}${titleAfter(g.boss)}` : ''}`}</Text>
@@ -71,15 +71,15 @@ export function WhoRunsThisTown({ dm, settlement }) {
           </View>
         ))}
 
-        {dm.fronts.length > 0 && <Text style={headStyle}>THE FRONTS</Text>}
+        {dm.fronts.length > 0 && <Text style={headStyle}>The fronts</Text>}
         {dm.fronts.map((f) => (
           <Text key={f.id} style={rowStyle}>{`${institutionHouseLabelShownIn(f.house, /** @type {never} */ (settlement))} · ${f.name} · fronts for ${powerNameWithArticle(f.guild)}${f.handler ? ` · handled by ${f.handler}` : ''}`}</Text>
         ))}
 
-        <Text style={headStyle}>THE HALL AND THE CRIMINALS</Text>
+        <Text style={headStyle}>The hall and the criminals</Text>
         <Text style={rowStyle}>{`${dm.hall.label}. ${dm.hall.line}`}</Text>
 
-        {dm.boosts.length > 0 && <Text style={headStyle}>BORROWED STRENGTH</Text>}
+        {dm.boosts.length > 0 && <Text style={headStyle}>Borrowed strength</Text>}
         {dm.boosts.map((b) => (
           <View key={b.powerName} wrap={false}>
             <Text style={rowStyle}>{`${b.powerName} · ${boostWords(b.base, b.boost, b.powerName)}`}</Text>

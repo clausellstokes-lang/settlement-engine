@@ -65,7 +65,7 @@ const economics = (s) => {
   /** the smallest block whose text opens with this name and holds this word @param {string} name @param {string} word */
   const card = (name, word) => [...container.querySelectorAll('div')].map((d) => d.textContent || '')
     .filter((t) => t.startsWith(name) && t.includes(word)).sort((a, b) => a.length - b.length)[0] || null;
-  const cards = { alchemical: card('Alchemical Trade', 'Via') };
+  const cards = { alchemical: card('Alchemical trade', 'Via') };
   unmount();
   return { text, head, cards };
 };
@@ -138,7 +138,7 @@ describe('BAR7-ECON item 2 (8g): the service economy\'s card reads the leaf\'s w
     expect(shop && rowMarkText(s, 'house', shop), 'anchored: the alchemist shop carries a mark').toMatch(/^Short of /);
     const { cards } = economics(s);
     expect(cards.alchemical, 'anchored: the card prints').toBeTruthy();
-    expectAbsentWithAnchor(cards.alchemical, 'Operational', 'Alchemical Trade', 'the card prints its chain, and no Operational');
+    expectAbsentWithAnchor(cards.alchemical, 'Operational', 'Alchemical trade', 'the card prints its chain, and no Operational');
   }, 300000);
 });
 

@@ -373,5 +373,5 @@ export function religiousAcceptanceShown(record, word) {
   const supplying = new Set(magicSourceOf(record).houses);
   const religious = liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (record))
     .some((inst) => supplying.has(String(/** @type {{ name?: unknown }} */ (inst).name ?? '')) && /** @type {{ category?: unknown }} */ (inst).category === 'Religious');
-  return religious ? `${word} outside the faith's own houses` : word;
+  return religious ? `${word} outside the faith’s own houses` : word;
 }

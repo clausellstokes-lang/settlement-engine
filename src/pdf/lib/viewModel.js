@@ -304,7 +304,7 @@ function identitySlice(s, canonical = s) {
     dominantRace:   s?.dominantRace || s?.race || null,
     terrain:        terrainPrinted(s?.resourceAnalysis?.terrain || s?.terrain || null),
     layout:         s?.spatialLayout?.layout || null,
-    age:            s?.history?.age || null,
+    age:            s?.history?.age ?? null,
     tradeAccess:    s?.config?.tradeRouteAccess || null,
     governmentType: s?.powerStructure?.governmentType || s?.governmentType || null,
     government: governmentHeadOf(s, { audience: 'owner' })?.government || null,
@@ -699,7 +699,7 @@ function historySlice(active) {
     ? s.settlementReason
     : (s?.settlementReason?.primary || null);
   return {
-    age:                 h.age || null,
+    age:                 h.age ?? null,
     historicalCharacter: h.historicalCharacter || null,
     founding: {
       summary:          h?.founding?.summary || settlementReason || null,
