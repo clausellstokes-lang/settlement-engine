@@ -15,6 +15,8 @@
  * Flags default-on (googleOauth/discordOauth) so the section renders without
  * an override. The store is mocked so no Supabase wiring loads.
  */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import { setFlagOverride } from '../../src/lib/flags.js';
@@ -95,6 +97,48 @@ describe('AuthPanel — OAuth buttons', () => {
     expect(discord.disabled).toBe(false);
     fireEvent.click(discord);
     expect(authOAuth).toHaveBeenCalledWith('discord', true);
+  });
+});
+
+// THE TWO COMPANIES' MARKS (the owner's word of 2026-12-24): "add the google logo and discord logo next to their sign in
+// option". They were handed to the shared button as its icon, which it draws on the Realm map alone, so neither ever showed.
+// Held on both drawings of the form: the pop-up's (`sheet`) and the panel's.
+describe('AuthPanel: each company\'s mark stands beside the words', () => {
+  const openForm = async (sheet) => {
+    const AuthPanel = (await import('../../src/components/auth/AuthPanel.jsx')).default;
+    return render(<AuthPanel onAuthed={vi.fn()} sheet={sheet} />);
+  };
+  const buttons = () => [...document.querySelectorAll('[data-testid="oauth-section"] button')];
+
+  it.each([['the pop-up', true], ['the panel', false]])('%s draws both marks, before the words, and says nothing twice', async (_, sheet) => {
+    await openForm(sheet);
+    const [discord, google] = buttons();
+    expect(discord.textContent).toMatch(/ with Discord$/);
+    expect(google.textContent).toMatch(/ with Google$/);
+    for (const [button, provider, drawn] of [[discord, 'discord', 'svg'], [google, 'google', 'img']]) {
+      const mark = button.querySelector(`[data-provider-mark="${provider}"]`);
+      expect(mark, `${provider}: its mark is drawn`).not.toBeNull();
+      expect(mark.querySelector(drawn), `${provider}: the company's own drawing`).not.toBeNull();
+      expect(mark.getAttribute('aria-hidden'), `${provider}: silent, the words say the name`).toBe('true');
+      expect(button.firstElementChild, `${provider}: before the words`).toBe(mark);
+      expect(button.style.getPropertyValue('--sf-btn-bg'), `${provider}: the colour every other button here has`).toBe(buttons().at(-1).style.getPropertyValue('--sf-btn-bg'));
+    }
+  });
+
+  it('no other button of the pop-up carries a mark', async () => {
+    await openForm(true);
+    expect(document.querySelectorAll('[data-provider-mark]')).toHaveLength(2);
+    expect(buttons().at(-1).querySelector('[data-provider-mark]'), 'the email link').toBeNull(); // anchored: the two marks are counted above
+  });
+
+  it('Google\'s mark is a file of the site at its own proportions, and Discord\'s is in its own blue', async () => {
+    await openForm(true);
+    const img = document.querySelector('[data-provider-mark="google"] img');
+    expect(img.getAttribute('src')).toBe('/signin/google-g.webp');
+    expect(img.style.objectFit).toBe('contain');
+    const bytes = readFileSync(join(process.cwd(), 'public/signin/google-g.webp'));
+    expect(bytes.subarray(0, 4).toString('latin1') + bytes.subarray(8, 12).toString('latin1')).toBe('RIFFWEBP');
+    expect(document.querySelector('[data-provider-mark="discord"] path').getAttribute('fill')).toBe('#5865F2');
   });
 });
 
