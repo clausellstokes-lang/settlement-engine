@@ -76,7 +76,7 @@ export const USAGE_CODES = Object.freeze({
     last_change: { name: 'Undo and Redo', acts: { undo: 'Undo', redo: 'Redo', failed: 'Was not carried out' } },
     dossier_search: { name: 'Search in a dossier', acts: { open: 'Began a search', found: 'Opened the best result', nothing_found: 'Nothing found' } },
     notes: { name: 'Notes', acts: { saved: 'Saved', failed: 'Not saved' } },
-    versions: { name: 'Versions', acts: { saved: 'Took a snapshot', previewed: 'Previewed a version', restored: 'Restored a version' } },
+    versions: { name: 'Versions', acts: { chosen: 'Chose a version', preview: 'Previewed a version', preview_end: 'Left the preview', saved: 'Took a snapshot', restored: 'Restored a version', failed: 'Was not carried out' } },
     sharing: { name: 'Sharing', acts: { private_link: 'Made a private link', public_link: 'Shared in the Gallery', updated: 'Updated the shared page', new_link: 'New link', stopped: 'Stop sharing' } },
     gallery: { name: 'Gallery', acts: { search: 'Searched', sort: 'Sorted', filter: 'Filtered', open: 'Opened a settlement', import: 'Imported a settlement' } },
     forge_form: {

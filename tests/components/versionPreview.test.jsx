@@ -8,8 +8,10 @@ import React from 'react';
 import { act, cleanup, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-const h = vi.hoisted(() => ({ phone: false, past: /** @type {any} */ (null), told: /** @type {any} */ ({ told: 'done', before: 'B', after: 'A' }), laid: /** @type {any[]} */ ([]), kept: /** @type {any[]} */ ([]), order: /** @type {string[]} */ ([]) }));
+const h = vi.hoisted(() => ({ phone: false, past: /** @type {any} */ (null), told: /** @type {any} */ ({ told: 'done', before: 'B', after: 'A' }), laid: /** @type {any[]} */ ([]), kept: /** @type {any[]} */ ([]), used: /** @type {string[]} */ ([]), pages: /** @type {any[]} */ ([]), order: /** @type {string[]} */ ([]) }));
 vi.mock('../../src/lib/supabase.js', () => ({ isConfigured: true, supabase: {} }));
+vi.mock('../../src/lib/usage.js', async (load) => ({ .../** @type {any} */ (await load()), usedTool: (/** @type {string[]} */ ...a) => h.used.push(a.join('.')),
+  viewedPage: (/** @type {any[]} */ ...a) => h.pages.push(a) }));
 vi.mock('../../src/hooks/useIsMobile.js', async (load) => ({ .../** @type {any} */ (await load()), default: () => h.phone }));
 vi.mock('../../src/components/dossier/PastDossier.jsx', () => ({ default: (/** @type {any} */ props) => { h.past = props; return <main>{props.word}</main>; } }));
 vi.mock('../../src/store/wholeStateWrite.js', () => ({
@@ -48,7 +50,7 @@ const lines = () => h.past.acts.map((/** @type {any} */ a) => a.words);
 const press = async (/** @type {string} */ words) => { act(() => { h.past.acts.find((/** @type {any} */ a) => a.words === words).onAction(); }); await settle(); };
 
 beforeEach(() => {
-  Object.assign(h, { phone: false, past: null, told: { told: 'done', before: 'B', after: 'A' }, laid: [], kept: [], order: [] });
+  Object.assign(h, { phone: false, past: null, told: { told: 'done', before: 'B', after: 'A' }, laid: [], kept: [], order: [], used: [], pages: [] });
   window.scrollTo = () => {};
   replacePath('/settlements/s1');
 });
@@ -118,6 +120,27 @@ describe('the preview', () => {
     open();
     rerender(<Host saveId="s2" />);
     expect(screen.queryByRole('main')).toBeNull();
+  });
+});
+
+describe('what is counted', () => {
+  it('the preview is the page "Versions", once, whatever page of it is read; leaving it is one act', async () => {
+    render(<Host />);
+    expect(h.pages).toEqual([]);
+    open();
+    await settle();
+    expect(h.pages.map(([page]) => page)).toEqual(['dossier_versions']);
+    await press(VERSIONS.exit);
+    expect(h.pages.map(([page]) => page)).toEqual(['dossier_versions']);
+    expect(h.used).toEqual(['versions.preview_end']);
+  });
+
+  it.each([['done', ['versions.restored']], ['refused', ['versions.failed']], ['waiting', ['versions.failed']], ['same', ['versions.preview_end']]])('a press of "Restore" that ends as %s is one act', async (told, used) => {
+    h.told = { ...h.told, told };
+    render(<Host />);
+    open();
+    await press(VERSIONS.restore);
+    expect(h.used).toEqual(used);
   });
 });
 

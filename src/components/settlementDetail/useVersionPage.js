@@ -5,6 +5,7 @@
  * browser's own. A load of the address with no preview standing opens the settlement on the page "Versions".
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useDossierPage } from '../../hooks/usePageCount.js';
 import { useRoute, replacePath } from '../../hooks/useRoute.js';
 import { viewToPath } from '../../lib/routes.js';
 import { forgetChosen, leaveVersion, useVersionShown } from '../settlement/versionPreview.js';
@@ -15,6 +16,7 @@ export function useVersionPage(saveId) {
   const asked = route?.view === 'settlements' && /** @type {any} */ (route)?.params?.version === true;
   const shown = useVersionShown(saveId);
   const stands = !!shown && asked;
+  useDossierPage(stands ? 'versions' : '', false); // the whole preview counts as the page "Versions"; its own pages count nothing (OutputContainer.jsx)
   // the page "Versions" stands after a preview was left, and where the address was opened with none
   const [toVersions, setToVersions] = useState(() => asked && !shown);
   if (stands && !toVersions) setToVersions(true);

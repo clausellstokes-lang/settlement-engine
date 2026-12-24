@@ -67,6 +67,8 @@ describe('the page holds the choices', () => {
     fireEvent.click(screen.getByRole('button', { name: /Before the siege/ }));
     expect(chosen()).toEqual([`${formatTs(NAMED.at)}Before the siege`]);
     expect(screen.getAllByRole('button')).toHaveLength(3);
+    fireEvent.click(screen.getByRole('button', { name: /Before the siege/ }));
+    expect(h.used, 'counted once: the line that is chosen already is no new choice').toEqual(['versions.chosen']);
   });
 
   it('after "Exit preview" the version that was looked at is the chosen one', async () => {
@@ -154,7 +156,7 @@ describe('the bookmark holds the actions', () => {
     expect(copy.mock.calls).toEqual([['v1']]);
     expect(h.routes).toEqual([['settlements', { params: { id: 's1', version: true } }]]);
     expect(chosenBefore('s1')).toBe('v1');
-    expect(h.used).toEqual(['versions.previewed']);
+    expect(h.used).toEqual(['versions.chosen', 'versions.preview']);
   });
 
   it('a copy that is gone or cannot be read: it says so under its own line and nothing opens', async () => {
@@ -166,6 +168,7 @@ describe('the bookmark holds the actions', () => {
     await press('version-preview');
     expect(line('version-preview').reason).toBe(VERSION_REFUSALS.not_opened);
     expect(h.routes).toEqual([]);
+    expect(h.used, 'each press that was not carried out').toEqual(['versions.failed', 'versions.failed']);
     fireEvent.click(screen.getByRole('button', { name: /Before the siege/ }));
     expect(line('version-preview').reason, 'another choice puts the sentence away').toBeNull();
   });
@@ -201,6 +204,7 @@ describe('the bookmark holds the actions', () => {
     await press('version-take');
     expect(line('version-take')).toMatchObject({ reason: VERSION_REFUSALS[sentence], disabled: false });
     expect(h.lines).toEqual([]);
+    expect(h.used).toEqual(['versions.failed']);
     expect(chosen()).toEqual([formatTs(DAILY.at)]);
   });
 
@@ -212,5 +216,6 @@ describe('the bookmark holds the actions', () => {
     await press('version-take');
     expect(take).not.toHaveBeenCalled();
     expect(line('version-take').reason).toBe(VERSION_REFUSALS.waiting);
+    expect(h.used).toEqual(['versions.failed']);
   });
 });
