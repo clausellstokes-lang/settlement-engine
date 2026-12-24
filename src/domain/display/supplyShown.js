@@ -15,6 +15,7 @@
  *                                        it depends on the input
  *   rowMarkText, rowWordOf, rowStateOf   the one mark, the one word and the one state a row prints, a crisis's first and alone
  *   chainLineShown                       a chain as its card prints it: the chain, its state, its word, its mark
+ *   housesSay                            what several institutions together come to: null where one of them works in full
  *   supplyCountWords                     a head's count: "5 trade dependent, 2 short"
  *
  * WHERE IT COMES FROM. A settlement that keeps an account of goods (`fortuneLaw.js :: hasGoodsAccount`) stores the answer in
@@ -23,6 +24,9 @@
  *
  * The ground of it stands lower, for the marks to stand on: the words and the facts in `supplyLack.js`, the row's own reading (a crisis's mark
  * first and alone) in `crisisStoppedRow.js`. No page asks those two for a lack.
+ *
+ * A chain of a settlement with an account says at least what its institutions say: where none of them works in full it carries the mildest of what
+ * they lack, though none of it is the chain's own good. Its stored state stays what it was: the garrison, the crime and the income read that.
  *
  * A failed venture keeps its own mark ("Abandoned: a failed venture."), which is no supply state.
  *
@@ -33,8 +37,11 @@ import { SPENT_GROUND_YIELD } from '../../data/crisisDependence.js';
 import { CHAIN_DEPS, UPSTREAM_IMPORT_LABELS } from '../../data/supplyLineTables.js';
 import { hasGoodsAccount } from '../fortune/fortuneLaw.js';
 import { chainAsShown } from './chainStateShown.js';
-import { chainCardUnderCrisis, chainCrisisKind } from './chainUnderCrisis.js';
-import { STOPPED_WORD, crisisMarkText, crisisOfRow, rowMarkText, rowVentureMark, supplyOfHouse, supplyOfRow } from './crisisStoppedRow.js';
+import { ACCESS_ONLY } from '../facts/institutions.js';
+import { liveInstitutions } from '../institutions/institutionRoster.js';
+import { institutionMatchesProcessor } from '../institutions/processorMatch.js';
+import { chainCardUnderCrisis, chainCrisisKind, mildestKind } from './chainUnderCrisis.js';
+import { STOPPED_WORD, crisisMarkText, crisisOfRow, rowMarkText, rowVentureMark, stoppingCrisesOf, supplyOfHouse, supplyOfRow } from './crisisStoppedRow.js';
 import { ONE_WORDS, SUPPLY_WORDS, cutOff, importsOf, lackOfNeeds, nounsOfNeed, said, storedLack } from './supplyLack.js';
 import { wareNameOf } from './wareNames.js';
 
@@ -70,6 +77,33 @@ const COUNT_ORDER = Object.freeze(['active', ONE_WORDS.bought, ONE_WORDS.short, 
 /** A head's count of the states it is handed, nothing at nought: "8 active, 5 trade dependent, 2 short". @param {ReadonlyArray<string | null>} states @returns {string} */
 export function supplyCountWords(states) {
   return COUNT_ORDER.map((word) => ({ word, n: states.filter((s) => s === word).length })).filter(({ n }) => n > 0).map(({ word, n }) => `${n} ${word}`).join(', ');
+}
+
+/** The states of what is lacking, from the mildest. @type {ReadonlyArray<Lack['state']>} */
+const MILD_FIRST = Object.freeze(/** @type {Lack['state'][]} */ (['bought', 'short', 'stopped']));
+
+/**
+ * What several institutions come to together: the mildest of what they lack, with the goods of all that lack it so; where a crisis marks every one of
+ * them, the mildest of its marks. Null where one works in full, or none is handed in.
+ * @param {unknown} settlement @param {ReadonlyArray<Rec>} houses rows of the roster
+ * @returns {{ lack: Supply | null, kind: string | null } | null} one of the two
+ */
+export function housesSay(settlement, houses) {
+  const s = rec(settlement);
+  const crises = stoppingCrisesOf(s);
+  /** @type {Supply[]} */ const lacks = [];
+  /** @type {string[]} */ const kinds = [];
+  for (const house of houses) {
+    const kind = crisisOfRow(s, 'house', house, crises);
+    const lack = kind ? null : supplyOfHouse(s, house.name);
+    if (kind) kinds.push(kind);
+    else if (lack) lacks.push(lack);
+    else if (!rowVentureMark(s, 'house', house)) return null;
+  }
+  const state = MILD_FIRST.find((x) => lacks.some((lack) => lack.state === x));
+  if (state) return { lack: said({ state, nouns: lacks.filter((lack) => lack.state === state).flatMap(({ nouns }) => nouns) }), kind: null };
+  const kind = mildestKind(kinds);
+  return kind ? { lack: null, kind } : null;
 }
 
 // ── THE CHAIN ──
@@ -110,20 +144,32 @@ function olderLackOfChain(s, line, seen) {
  * none) and the crisis's mark where one stands in the word's place.
  * @template {{ status?: unknown }} C
  * @param {unknown} settlement null: the bare chain, read by its own status @param {C} chain a row of `economicState.activeChains`
- * @returns {{ chain: C, state: string | null, word: string, mark: string | null }} `state` is the one a head counts; null where nothing prints
+ * @returns {{ chain: C, state: string | null, word: string, mark: string | null, lack: Supply | null }} `state` is the one a head counts; null where nothing prints
  */
 export function chainLineShown(settlement, chain) {
   const s = rec(settlement);
   const shown = settlement ? chainCardUnderCrisis(s, /** @type {any} */ (chain), /** @type {C} */ (/** @type {any} */ (chainAsShown)(chain, s))) : chain;
   const crisis = settlement ? chainCrisisKind(s, /** @type {any} */ (chain), shown) : null;
   const mark = crisis ? crisisMarkText(s, crisis) : null;
-  if (crisis && mark) return { chain: shown, state: STOPPED_WORD[crisis] ?? null, word: '', mark };
+  if (crisis && mark) return { chain: shown, state: STOPPED_WORD[crisis] ?? null, word: '', mark, lack: null };
   const status = String(shown?.status ?? '');
-  if (status === '') return { chain: shown, state: null, word: '', mark: null };
-  if (status !== 'vulnerable' && status !== 'impaired') return { chain: shown, state: 'active', word: /** @type {Record<string, string>} */ (SUPPLY_WORDS)[status] ?? SUPPLY_WORDS.operational, mark: null };
-  const lack = /** @type {Supply} */ (said(lackOfChain(s, rec(chain))));
-  return { chain: shown, state: lack.oneWord ?? ONE_WORDS.bought, word: lack.words, mark: null };
+  if (status === '') return { chain: shown, state: null, word: '', mark: null, lack: null };
+  const works = /** @type {Record<string, string>} */ (SUPPLY_WORDS)[status] ?? SUPPLY_WORDS.operational;
+  const own = status === 'vulnerable' || status === 'impaired' ? said(lackOfChain(s, rec(chain))) : null;
+  const houses = hasGoodsAccount(/** @type {object} */ (s)) ? housesSay(s, workersOf(s, rec(chain))) : null;
+  if (!own && houses?.kind) return { chain: shown, state: STOPPED_WORD[houses.kind] ?? null, word: '', mark: crisisMarkText(s, houses.kind), lack: null };
+  // its own good first, unless its institutions lack more than that; "Transit" and "Magically sustained" hold beside what comes from outside
+  const theirs = houses?.lack && (own ? MILD_FIRST.indexOf(houses.lack.state) > MILD_FIRST.indexOf(own.state) : houses.lack.state !== 'bought' || works === SUPPLY_WORDS.running);
+  const lack = theirs ? houses.lack : own;
+  if (!lack) return { chain: shown, state: 'active', word: works, mark: null, lack };
+  // what stands still yields nothing (`chainYield.js`)
+  const drawn = theirs && lack.state === 'stopped' ? /** @type {C} */ ({ ...shown, status: 'impaired', supply: { state: lack.state } }) : shown;
+  return { chain: drawn, state: lack.oneWord ?? ONE_WORDS.bought, word: lack.words, mark: null, lack };
 }
+
+/** The institutions here that work a chain; a road to a neighbour's is none. @param {Rec} s @param {Rec} chain @returns {Rec[]} */
+const workersOf = (s, chain) => liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (s))
+  .filter((h) => !ACCESS_ONLY.test(String(h?.name ?? '')) && arr(chain.processingInstitutions).some((pattern) => institutionMatchesProcessor(h, pattern)));
 
 /** @param {Rec} s @param {Rec} chain one whose status is a lowered one @returns {Lack} */
 function lackOfChain(s, chain) {
@@ -139,7 +185,5 @@ function lackOfChain(s, chain) {
  */
 export function supplyOfChain(settlement, chain) {
   if (!settlement || !chain || typeof chain !== 'object') return null;
-  const line = chainLineShown(settlement, /** @type {{ status?: unknown }} */ (chain));
-  const status = String(line.chain?.status ?? '');
-  return line.mark || (status !== 'vulnerable' && status !== 'impaired') ? null : said(lackOfChain(rec(settlement), rec(chain)));
+  return chainLineShown(settlement, /** @type {{ status?: unknown }} */ (chain)).lack;
 }

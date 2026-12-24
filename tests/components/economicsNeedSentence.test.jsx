@@ -23,6 +23,7 @@ import { EconomicsTab } from '../../src/components/new/tabs/EconomicsTab.jsx';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
+import { chainNeedLine } from '../../src/domain/display/chainNeedShown.js';
 import { liveInstitutionNames } from '../../src/domain/facts/institutions.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
@@ -70,6 +71,21 @@ describe('a chain card states its need in one sentence (item 6)', () => {
     expectAbsentWithAnchor(t, '· affects:', 'which the siege has cut off', 'the need box under a siege');
     expect(t).toContain('Law enforcement, patrol and investigation here depend on iron and fuel from outside, which the siege has cut off.');
     expectAbsentWithAnchor(t, 'brought in, which a siege', 'which the siege has cut off', 'no present "brought in" under a siege');
+  }, 60000);
+
+  test('two chains of one institution: its need is said once on the page; and an institution that has all it needs lost nothing to the siege', () => {
+    const city = birthApp('rr2s-city-occupied-rand-7');
+    const garrison = chainOf(city, 'garrison');
+    city.economicState.activeChains.push({ ...structuredClone(garrison), chainId: 'garrison_two', label: 'Second Garrison' });
+    const page = tabText(city);
+    expect(page, 'anchored: both cards stand').toContain('Second Garrison');
+    expect(page.split('Law enforcement, patrol and investigation here depend on').length - 1).toBe(1);
+
+    const besieged = birthApp('rr2s-city-under_siege+famine-rand-1');
+    const need = chainOf(besieged, 'garrison');
+    const line = (/** @type {any[]} */ marks) => { const t = structuredClone(besieged); t.economicState.supplyMarks = marks; return chainNeedLine(need, t); };
+    expect(line([{ house: need.dependency.institution, state: 'short', wares: ['bar_iron'] }])).toContain('which the siege has cut off');
+    expect(line([])).toBe('');
   }, 60000);
 
   test('another trade\'s house\'s need is not printed on the card (#1152, rr2s-metropolis-calm-rand-1), and a need that is no good brought in prints nothing (the guard: a mages\' ley line)', () => {

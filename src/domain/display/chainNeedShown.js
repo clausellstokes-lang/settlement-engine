@@ -35,6 +35,9 @@ import { filterDeclared, lineText } from '../facts/drawDeclared.js';
 import { factsOf } from '../facts/factsOf.js';
 import { defenceKeepsService } from '../facts/defence.js';
 import { churchWordsHeld } from './churchWordCultures.js';
+import { liveHouseOf } from '../facts/presence.js';
+import { hasGoodsAccount } from '../fortune/fortuneLaw.js';
+import { rowMarkText } from './supplyShown.js';
 
 /**
  * CL-2 (the chair's ruling of 2026-12-05 on the owner's word; M1-CULTURE-LEAKS.md S2): A NEED'S SERVICE LABEL FOLLOWS THE TOWN'S
@@ -100,6 +103,9 @@ export function chainNeedLine(chain, record, first = true) {
   const r = /** @type {{ name?: unknown, economicState?: { tradeAccess?: unknown } | null }} */ (record);
   const name = typeof r.name === 'string' && r.name ? r.name : 'the town';
   if (tradeStoppedHere(record)) {
+    // where the settlement keeps an account of goods, an institution that has all it needs has lost nothing to the siege
+    const row = hasGoodsAccount(/** @type {object} */ (record)) ? liveHouseOf(record, house) : null;
+    if (row && !rowMarkText(record, 'house', row)) return '';
     // W2-C-LEAVES-9 (the chair's ruling of 2026-11-14 05:28 (1)): the siege form names the siege, so it is DECLARED through
     // the list door: it prints only where the vocabulary's own reader holds a siege in force (the same home
     // `tradeStoppedHere` reads, `crisisOf`), byte-identical wherever it printed.

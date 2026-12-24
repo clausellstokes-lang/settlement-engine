@@ -210,8 +210,8 @@ function LedgerFlows({ eco, town, offerAudience }) {
         const shown = chainPrintName(chain, town); const printed = printedName(shown.label);
         const facts = chainFlowFacts(chain, instNames, shown, town);
         const outs = chainOutputsOnCard(chain, town, { audience: offerAudience });
-        const needFirst = !fg.ordered.slice(0, i).some((prev) => chainNeedLine(prev, town));
-        const needLine = chainNeedLine(chain, town, needFirst);
+        const needsSaid = fg.ordered.slice(0, i).map((prev) => chainNeedLine(prev, town, false)).filter(Boolean);
+        const needLine = needsSaid.includes(chainNeedLine(chain, town, false)) ? '' : chainNeedLine(chain, town, needsSaid.length === 0); // two chains of one institution: its need is said once
         const lines = [
           ...((facts.resource || facts.importedUpstream.length > 0) ? [{ label: 'From', value: [facts.resource && `${printedName(facts.resource)}${facts.resourceDepleted ? ' (depleted)' : ''}`, ...facts.importedUpstream.map((imp) => `Import: ${imp}`)].filter(Boolean).join(' · ') }] : []),
           ...(facts.institutions.length > 0 ? [{ label: 'Via', value: townPrinted(orderByName(facts.institutions, (inst) => printedName(institutionDisplayNameShownIn(inst.name, /** @type {never} */ (town)))).map((inst) => `${printedName(institutionDisplayNameShownIn(inst.name, /** @type {never} */ (town)))}${inst.present ? '' : ' (missing)'}`).join(', ')) }] : []), // STAPLE BUILD 9 (N-43): a card that names no house prints no "Via" line
