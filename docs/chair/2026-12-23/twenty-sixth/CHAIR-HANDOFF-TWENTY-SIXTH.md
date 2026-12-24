@@ -352,3 +352,81 @@
   1899 and go to the owner as one list; they are laid on `lane/words-3-2026-12-23` with their tests, before the one full run, and joined once.
 - 11. WHAT FOLLOWS: the recording and the words into the one join; the home page's village and the three samples looked at on that copy; the
   join's close; the chair's signatures; the day's commit; request 75 with the one full run; then the large sample runs.
+
+## AC-10 (03:46 UTC, 2026-12-24). Every fact has a cause; ranks, goods and prices worked out; two new change pages; the sixth early run
+
+- 1. THE OWNER'S WORDS SINCE AC-9, in short. 18:34 UTC: after the deploy the released code is cleaned (dead code out, long files apart, faster),
+  with a skill for readable code in the repository; the ties' nudge of AC-6 comes after it. 19:09 to 19:19: the Chronicle comes back on the Notes
+  tab as the list of the maker's own changes. 20:25 to 21:19: "How coherent are the settlements now?", for every page and not the institutions
+  alone, and "Before you make any changes for the coherence pass for any discrepancies look it up thoroughly". 21:28 to 21:36: the three samples
+  and the film's village forged once more after the wording and the coherence fixes, their prose worked over by the chair, not through the
+  paid service, no fact changed. 21:51: no choice leaves a mark behind it outside the change pages; the film shows some scrolling. 22:10: the
+  examples WAIT until both passes are in. 23:30: a crisis shows in what the people it hits want. 23:53 to 00:12: nobody's age is shown; a
+  rank in a power is worked out; ties follow the ranks; a power gains or loses by its people's unity, before the release. 00:19 to 01:01: two new
+  change pages, for a settlement and for its resources, like the ones that stand ("What happened?" was struck). 00:36 to 03:09: one account of
+  goods and services, from which prosperity and every price follow. 03:33 to 03:41: no bracket on an institution says how long a crisis lasts.
+- 2. THE SIXTH EARLY RUN (62bcd0bb4d, run 51397136617) on the tuned copy: 1,043 red of 57,867 unit cases, in 496 of 5,221 files; the browser's 665
+  with two red, cured since. Most rest on what one stored seed held before the tuning. Two more jobs were red: "Gate / build and dist" (the
+  generation worker's size, the home page's village, the engine file's and the first load's limits: the join's close) and the coverage
+  floors (red store cases, cured since). THIRTEEN SEATS took the files by parts (RUN 14 to RUN 26, `seats/SEATS-RUN-14-TO-26.txt`): a case whose
+  settlement no longer shows the thing goes to the lowest seed of its family that does; a floor is met by more seeds; no ceiling, bar or
+  share moves without the chair; a wrong page is a finding and the case stays red. All have ended and are joined.
+- 3. THE SECOND RECORDING WAITS FOR THE FORGE'S LAST TIP. DIAL 5, 6 and 7 have their scripts ready ("HOW TO RECORD AGAIN" in each STATE) and
+  run them in one go when the chair names the tip. DIAL 7's part is joined as it stands and runs again too.
+- 4. JOIN 1 (425e194af4) holds RUN 14 to 26, DIAL 7 and the Chronicle. It takes in nothing more, and signs nothing on the reader's face, before
+  the chair's word.
+- 5. THE CHRONICLE IS BUILT (lane/chronicle-2026-12-23, 1629fce9b0) and read by a second reader: nobody but the maker is served a line, a name or
+  a card of it. Four small cures are left. 200 changes and 25 deleted cards are kept.
+- 6. EVERY FACT HAS A CAUSE. Nine readers, one a part of the dossier, went through every line and every figure and tried each against the forge
+  itself: 98 rows, each looked up before anything was changed, each ruled by the chair, the rulings told to the owner. FOURTEEN COMMITS on
+  `lane/coherence-2026-12-24` (e04c00436d, the forge's small cures and JOIN 1's lane inside it), types, strict types and lint green:
+  (a) a power's figure follows the institutions behind it, in quiet times too; its slider counts in full only where they stand (63a3c7d1b1);
+  (b) no draw decides a rank any more (a902487494);
+  (c) conflicts start between powers at odds; courts, gaols and the watch count for safety (1943778443);
+  (d) an open road follows the land that was chosen (f2116d5bfe);
+  (e) whoever the criminals pay is their agent (84e9ec1682);
+  (f) trade follows the institutions, the land and the road, and a good that is added earns its income (b04432ed72);
+  (g) raids cut the harvest, and a year has one luck (7277e8227d);
+  (h) a war and a change of faith are told one way on every page (da5590a64d); the past and the troubles of today follow what is there
+  (c337548330); crime is organized only where somebody decides on it (66bdd394d7); the Magic page tells what this place has (25762fa16f);
+  (i) a crisis brings its tension and takes it along, and a lifted occupation gives the seat back (583d8aac5e);
+  (j) the one to three people a crisis hits hardest want something because of it (98f7df3cd5); smaller lines (e04c00436d).
+  STAYS, with its reason told: the table of sizes, chance for names and for which of several true sentences is told, a strong power that brings
+  one institution of its own kind. AFTER THE OPENING: the short list in the chair's private notes.
+- 7. RANKS, TIES, UNITY AND NO AGES: seat RANKS (`seats/SEAT-RANKS.txt`, lane/ranks-2026-12-24). Nobody's age is said on any page or in any file. A
+  person's rank in a power is a sum: what their institution gives, their loyalty, competing interests, their ties with its people. The ruler
+  stays first in the ruling power, a crisis's power keeps its speaker, a noble house its lord; nobody leads two. A tie that leans on a rank
+  follows it; one the maker wrote stays. A power gains or loses a tenth at most by its people's ties, and the seat is settled before.
+- 8. TWO NEW CHANGE PAGES: seat PLACE (`seats/SEAT-PLACE.txt`, lane/place-2026-12-24). "Change settlement" on the Overview (name, population, terrain,
+  trade route, regional threat) and "Change resources" on Resources, built like the change pages that stand, through the one door, on the
+  server too. Everything can be chosen; what does not usually go together is red; people, institutions, crises and the past stay.
+- 9. ONE ACCOUNT OF GOODS AND SERVICES, built beside them. What is needed is the people times what one person uses, and what the institutions work
+  with; what is made follows the institutions of that size and the state of the resources; what is over is sold, what is missing is bought. A
+  price is what is needed divided by what is here; what comes by road counts as here and costs one and a half times the usual. Where no road
+  is, the tightest spot of a chain sets amounts and prices of all that follows. Stand-ins add up, and an institution's own suppliers serve it
+  first. A crisis moves the amounts of the goods and services it starts at, everything else follows from the sum, once. Prosperity takes the
+  balance of sales and purchases in the place of the count of trades. ON THE PAGES: one row "Price: usual" (half, a quarter less, usual, a
+  quarter more, one and a half times the usual, double, triple) on every entry of Services, and no price anywhere else; no figure and no sum.
+  Every service was sorted against every crisis, and the owner holds that list to strike by number.
+- 10. THE NUMBERS OF POINTS 7 AND 9 ARE SET ON ONE LARGE SAMPLE AND CHECKED ON A FRESH ONE that had no part in setting them. The aims are
+  written down first; a range is never shifted after the results are seen.
+- 11. THE WORDS. The readers' rows are ruled and one builder lays them on `lane/words-3-2026-12-23`, by parts of the site. The chair reads each row on
+  money, sign-in, consent and law. The owner gets one numbered page, first of all what is more than words.
+- 12. HELD BY THE OWNER'S WORD OF 22:10: the three samples, the film's village and the page "Visit" (seat VISIT, `seats/SEAT-VISIT.txt`). LESSON: an
+  order that says "after" binds its preparation too.
+- 13. THE FILM'S OUTLINE IS WITH THE OWNER; its papers stay off the record. It is recorded on the finished pages.
+- 14. THE FORGE'S LAST SMALL CURES are in point 6's lane: a public settlement's copied link shows its own card; the size row on Forge leaves nothing
+  behind; a culture's lines, a ruler, a siege and a counting-house are named only where they stand; a service taken by hand moves no other;
+  small places can read as dangerous again. Their tests are moved once, with those of points 6 to 9.
+- 15. RULED ON THE SEATS' FINDINGS, carried out with the last reds. RUN 14: the people's judge reads the word the deal read; no case softened. RUN
+  15: a case at two old ceilings of magic sets such a town apart and asserts the ceiling there. RUN 16: the rice row gets a made roster. RUN 18
+  point 1: a census of a true thing, taken again on the final tip in a commit that names the cause. RUN 19: the crises' bar gets more seeds, word
+  for word; the walk of renames leaves the government's own name out and asserts it unchanged. RUN 20: C1 as RUN 18's, C2 goes to a metropolis
+  under no siege. RUN 21: the case on variety asks among the speaker's own lines. RUN 25: the villages' floor is derived again by the
+  manifest's own rule, still above the towns' ceiling, in a commit of its own. AFTER THE OPENING: RUN 16's F2, RUN 19's finding on herbs, RUN
+  21's F5, RUN 22's F2, a tension's sides in two orders on two tabs. DIAL 7's points 1 and 2 at the join's close.
+- 16. THE READER'S FACE has a second round of cures, page and server, laid and with its second reader. Nothing more is said of it here.
+- 17. THE STORED STORY OF THE SPIES is run once over the last tip. If its number moves, that is a stop and the owner's to decide.
+- 18. WHAT FOLLOWS: points 7 to 9 back into one copy; the two samples; the reds settled once; the tip named to DIAL 5 to 7 and JOIN 1; one early
+  run; then point 12; then the join's close, the signatures, the day's commit and request 75 with the one full run. The opening is not
+  before 2026-12-27; the owner is told the day once everything is measured.
