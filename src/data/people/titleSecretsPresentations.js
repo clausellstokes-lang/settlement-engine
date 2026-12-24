@@ -2331,6 +2331,7 @@ export const TITLE_LINE_DECLARATIONS = Object.freeze({
     // it now is not dealt; every title keeps at least one admitted line (or a twin, below)
     "Sells yesterday's fish as this morning's, washed and packed in fresh ice, and has made people sick more than once": Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
     'Waves through certain carts without inspection in return for a share of what they carry': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
+    'Lets certain carts across at night without the toll, for a share of what they carry': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
     'Charges travellers more than the posted toll and keeps the difference': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
     'Overcharges travellers who do not know the fare, and keeps the difference': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
     'Assigns the best berths to ships that pay a little extra, and keeps the extra': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),

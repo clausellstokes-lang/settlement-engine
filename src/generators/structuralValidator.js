@@ -617,11 +617,14 @@ export const checkStructuralValidity = (institutions, config = {}, stapleWithhel
   const isCityPlus = tier === 'city' || tier === 'metropolis';
   const isMetropolis = tier === 'metropolis';
 
+  // one line for one lack: where no garrison and no professional watch stands, this one alone speaks
+  let noSoldiers = false;
   if (isCityPlus) {
     const hasProfMilitary = lowerNames.some(n =>
       n.includes('garrison') || n.includes(PROFESSIONAL_GUARD) ||
       n.includes(PROFESSIONAL_CITY_WATCH_2) || n.includes('multiple garrison'));
-    if (!hasProfMilitary) {
+    noSoldiers = !hasProfMilitary;
+    if (noSoldiers) {
       violations.push({
         type:        'structural_gap',
         institution: SETTLEMENT_DEFENSE,
@@ -638,7 +641,7 @@ export const checkStructuralValidity = (institutions, config = {}, stapleWithhel
       n.includes('garrison') || n.includes('barracks'));
     const hasCityWatch = lowerNames.some(n =>
       n.includes(PROFESSIONAL_CITY_WATCH_2) || n.includes(PROFESSIONAL_GUARD) || n.includes('city watch'));
-    if (!hasMultiple && !(hasSingle && hasCityWatch)) {
+    if (!noSoldiers && hasSingle && !hasMultiple && !hasCityWatch) {
       violations.push({
         type:        'structural_gap',
         institution: SETTLEMENT_DEFENSE,

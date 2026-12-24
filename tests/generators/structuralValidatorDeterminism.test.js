@@ -193,3 +193,13 @@ describe('crime_wave small-settlement reword search strings match the template (
     expect(small.description, 'with no such event on the timeline a small place tells the live quarrel too').toBe(tmpl.byMemory.unanchored.description);
   });
 });
+
+describe('a metropolis short of soldiers is told so in one line', () => {
+  const said = (...names) => checkStructuralValidity(names.map((name) => ({ name })), { tier: 'metropolis', tradeRouteAccess: 'road' })
+    .violations.map((v) => v.reason).filter((r) => /garrison/.test(r));
+  test('none at all: the line on the lack; one garrison alone: the line on too few; a garrison and a city watch: neither', () => {
+    expect(said('City walls and gates')).toEqual(['The metropolis has no garrison and no professional watch to man its walls.']);
+    expect(said('Garrison')).toEqual(['The metropolis has too few soldiers: it needs several garrisons, or one garrison and a professional city watch.']);
+    expect(said('Garrison', 'Professional city watch')).toEqual([]);
+  });
+});
