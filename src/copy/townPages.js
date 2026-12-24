@@ -93,6 +93,8 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   nothingChosen: 'Nothing changes yet.',
   nothingElse: 'Nothing else changes.',
   alsoAdded: 'Also added',
+  costsMore: 'Costs more', // over the names a change makes dearer, and those it makes cheaper (WhatChanges.jsx)
+  costsLess: 'Costs less',
   size: 'Size',
   coreTitle: 'Stands in almost every settlement of its size.',
   sizes: 'Sizes',
@@ -208,10 +210,6 @@ export function partPage(part) {
 const WORDS_PAGE = Object.freeze({ npcs: 'NPCs', relationships: 'Relationships', arrivalScene: 'Overview', culturalIdentity: 'Overview', culturalNotes: 'Overview', rumours: 'Rumours', rumors: 'Rumours' });
 /** @param {string} part @returns {string | null} the page whose words these are */
 export const namedPage = (part) => WORDS_PAGE[/** @type {keyof typeof WORDS_PAGE} */ (part)] || partPage(part);
-/** What a change makes dearer and what cheaper, one line each under "What changes". @param {string[]} names */
-export const costsMoreLine = (names) => `Costs more: ${names.join(', ')}.`;
-/** @param {string[]} names */
-export const costsLessLine = (names) => `Costs less: ${names.join(', ')}.`;
 /** A run of names as a reader says it. @param {string[]} names */
 const runOf = (names) => (names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`);
 /** A removed name that words still say (REMOVING 1). @param {string} name @param {string[]} pages */

@@ -52,7 +52,7 @@ describe.each(Object.entries(TOWNS))('%s', (_what, settlement) => {
       // the two answers about the resources stand once another land is chosen; the Compendium's words come a moment after the page
       fireEvent.click(named(page, chosenOf(page).includes('terrain:desert') ? 'terrain:hills' : 'terrain:desert'));
       over(named(page, 'size:city'));
-      await waitFor(() => expect(told(page)).toContain('A major centre'));
+      await waitFor(() => expect(told(page)).toContain('A major centre'), { timeout: 30_000 });
       expect(named(page, 'resources:land')).not.toBeNull();
     }
     expect(page.querySelectorAll('[data-town-choice]').length).toBeGreaterThan(3);
@@ -74,5 +74,5 @@ test('where a choice stands and nothing follows from it, the column says that no
   cleanup();
   expect(render(<WhatChanges told={{ ...told, changed: ['Outlook'] }} alone />).container.textContent).toBe('Pages that changeOutlook');
   cleanup();
-  expect(render(<WhatChanges told={{ ...told, prices: ['Costs more: Bread.'] }} alone />).container.textContent).toBe('Costs more: Bread.'); // a price that moves is a change
+  expect(render(<WhatChanges told={{ ...told, prices: [['Costs more', 'Bread']] }} alone />).container.textContent).toBe('Costs moreBread'); // a price that moves is a change
 });

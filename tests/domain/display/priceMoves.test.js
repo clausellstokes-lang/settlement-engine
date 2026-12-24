@@ -61,11 +61,11 @@ describe('a change of price alone', () => {
   const lines = (delta) => ({ delta: delta.map(([name, field]) => ({ op: 'change', thing: { kind: 'part', name }, field })), left: [] });
   const PRICES = [['availableServices', null], ['economicState', 'priceSteps'], ['economicState', 'offerSteps']];
 
-  test('is told in its own lines and as no changed page', () => {
+  test('is told in its own two parts and as no changed page', () => {
     const after = at({ 'Fresh bread': 'double', Stabling: 'half' });
     expect(onlyPricesMoved(usual, after)).toBe(true);
     const told = toldOf(lines(PRICES), () => false, usual, after, summary);
-    expect([told.changed, told.added, told.removed, told.prices]).toEqual([[], [], [], ['Costs more: bread.', 'Costs less: stabling.']]);
+    expect([told.changed, told.added, told.removed, told.prices]).toEqual([[], [], [], [['Costs more', 'Bread'], ['Costs less', 'Stabling']]]);
     expect(anyTold(told)).toBe(true);
     expect(anyTold({ ...told, prices: [] })).toBe(false);
   });
