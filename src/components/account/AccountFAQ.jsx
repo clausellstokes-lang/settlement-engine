@@ -28,15 +28,15 @@ import Disclosure from '../primitives/Disclosure.jsx';
 const ANSWER_VARS = Object.freeze({ seats: FOUNDER_SEATS });
 
 // Question keys — t() will resolve `${key}.q` and `${key}.a` from the
-// copy module. Keeping the keys here so the iteration order is
-// deterministic.
+// copy module, in this order: first what every account asks, then
+// what only a buyer does.
 const Q_KEYS = [
+  'galleryPrivacy',
+  'aiOrSim',
   'creditGrant',
   'cancelAnytime',
   'refundWindow',
   'founderLifetime',
-  'galleryPrivacy',
-  'aiOrSim',
 ];
 
 // PLAIN REST 1 (the owner's point 15): the closing line that named the Account page printed on that page's own

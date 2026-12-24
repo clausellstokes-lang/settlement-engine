@@ -13,7 +13,7 @@ import Button from '../primitives/Button.jsx';
 import { checkCivility } from '../../lib/civility.js';
 import { t } from '../../copy/index.js';
 import DeleteConfirmation from '../DeleteConfirmation.jsx';
-import { formatDate, REPORT_REASON_OPTIONS, REPORTS_GO, voteCountLabel } from './galleryUtils.js';
+import { formatDate, REPORT_REASONS_DRAWN, REPORTS_GO, voteCountLabel } from './galleryUtils.js';
 import { GALLERY_COMMENT_VOTES_ON } from '../../config/galleryCommentVotes.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
@@ -77,7 +77,7 @@ function ReportForm({ comment, onReport, onClose, onSent }) {
       {/* eslint-disable-next-line jsx-a11y/label-has-for -- associated via htmlFor/id */}
       <label htmlFor={reasonId} style={label}>Reason</label>
       <select id={reasonId} value={reason} onChange={e => setReason(e.target.value)} style={field}>
-        {REPORT_REASON_OPTIONS.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+        {REPORT_REASONS_DRAWN.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
       </select>
       {/* eslint-disable-next-line jsx-a11y/label-has-for -- associated via htmlFor/id */}
       <label htmlFor={notesId} style={label}>Notes</label>
