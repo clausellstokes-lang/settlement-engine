@@ -1,4 +1,4 @@
-import { useMemo, useState, useDeferredValue } from 'react';
+import { useMemo, useState, useDeferredValue } from 'react'; import { usedTool } from '../lib/usage.js'; import { newChoices } from '../lib/usageReasons.js';
 import ControlsStrip from './ControlsStrip.jsx';
 import { useStore } from '../store/index.js';
 import { selectTierForGrid } from '../store/selectors.js';
@@ -164,7 +164,7 @@ export function useGoodsMatchCount(query, filterMode = 'all') {
 function GoodsPanel({ query = '' } = {}) {
   const tier = useStore(selectTierForGrid);
   const goodsToggles = useStore(s => s.goodsToggles);
-  const onGoodsToggle = useStore(s => s.toggleGood);
+  const toggleGood = useStore(s => s.toggleGood); const count = () => { if (newChoices(['goods']).length) usedTool('forge_form', 'change', { part: 'goods' }); };
   const bulkSetGoods = useStore(s => s.bulkSetGoods);
   const setGoodsToggles = useStore(s => s.setGoodsToggles);
   // SITE-PAGE CREATE Q, cure (a): the list and the filter are held by the fold, so they outlive a shut fold.
@@ -190,7 +190,7 @@ function GoodsPanel({ query = '' } = {}) {
     if (cur.forceExclude || (!cur.force && !cur.allow)) next = { allow:true,  force:false, forceExclude:false }; // exclude → allow
     else if (cur.force)     next = { allow:false, force:false, forceExclude:true  }; // force   → exclude
     else                    next = { allow:true,  force:true,  forceExclude:false }; // allow   → force
-    onGoodsToggle(getKey(good.name), next);
+    toggleGood(getKey(good.name), next); count();
   };
 
   // Bulk operations — one store action owns the write for the whole grid, the way
@@ -238,14 +238,14 @@ function GoodsPanel({ query = '' } = {}) {
     }
     return byTier;
   };
-  const bulkForce   = () => bulkSetGoods('force', narrowed ? shownTierData() : bulkTierData);
+  const bulkForce   = () => { bulkSetGoods('force', narrowed ? shownTierData() : bulkTierData); count(); };
   const bulkExclude = () => {
     const others = withoutGoods(goodsToggles, (narrowed ? sorted : goods).map(g => g.name));
     if (others !== goodsToggles) setGoodsToggles(others);
-    bulkSetGoods('exclude', narrowed ? shownTierData() : bulkTierData);
+    bulkSetGoods('exclude', narrowed ? shownTierData() : bulkTierData); count();
   };
   const bulkReset = () => {
-    if (!narrowed) { bulkSetGoods('reset'); return; }
+    count(); if (!narrowed) { bulkSetGoods('reset'); return; }
     setGoodsToggles(withoutGoods(goodsToggles, sorted.map(g => g.name)));
   };
   const excludedCount = goods.filter(g => getState(g).forceExclude).length;

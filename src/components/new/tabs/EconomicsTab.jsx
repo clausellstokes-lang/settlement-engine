@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react'; import { churchLineShown } from '../../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
-import { printedGroupingOf } from '../../../data/categoryVocabulary.js';
+import { printedGroupingOf } from '../../../data/categoryVocabulary.js'; import { usedTool } from '../../../lib/usage.js';
 import FilterChoice from '../../organic/FilterChoice.jsx';
 import '../../../styles/organicDevices.css';
 import '../../../styles/organicEconomicsLedger.css';
@@ -202,7 +202,7 @@ function LedgerFlows({ eco, town, offerAudience }) {
     <SectionFold head={`${LEDGER_HEADS['economics-flows']}${f.countWords}`} open={f.lackingCount > 0} id="economics-flows">
       <p data-blot-set className="lk-ledger-filters">
         {f.filters.map((x) => (
-          <FilterChoice key={x.key} chosen={flowFilter === x.key} onPick={() => setFlowFilter(x.key)}>{x.label}</FilterChoice>
+          <FilterChoice key={x.key} chosen={flowFilter === x.key} onPick={() => { if (flowFilter !== x.key) usedTool('page_filter', 'trade'); setFlowFilter(x.key); }}>{x.label}</FilterChoice>
         ))}
       </p>
       {fg.groups.map((g) => <React.Fragment key={g.label}>{g.label && <GroupLabel count={`(${g.members.length})`}>{g.label}</GroupLabel>}{g.members.map((m, k) => (m.svc ? <LedgerService key={k} svc={m.svc} town={town} /> : (() => { const { chain, at: i } = m; const line = f.lineOf.get(chain);

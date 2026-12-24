@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo } from 'react'; import { usedTool } from '../../../lib/usage.js';
 import '../../../styles/organicDevices.css';
 import '../../../styles/organicRelationships.css';
 import { relColor } from '../../../domain/display/relationshipColors.js';
@@ -299,14 +299,14 @@ export function RelationshipsTab({ settlement:r, saveId=null, playerView=false, 
           {REL_TYPES.map(({key,label})=>{
             const n=typeFilterCountOf(rels,key);
             if(n==null) return null;
-            return <FilterChoice key={key} onPick={()=>setTypeFilter(key)} chosen={typeFilter===key}>{`${label} (${n})`}</FilterChoice>;
+            return <FilterChoice key={key} onPick={()=>{ if (typeFilter!==key) usedTool('page_filter', 'relationships'); setTypeFilter(key); }} chosen={typeFilter===key}>{`${label} (${n})`}</FilterChoice>;
           })}
         </p>
         {/* From filter (only when neighbours exist) */}
         {neighbours.length>0&&<p data-blot-set className="lk-relationships-filters">
           <span className="lk-entry__label">From:</span>
           {['all',...orderByName(allSettlements,name=>name)].map(name=>(
-            <FilterChoice key={name} onPick={()=>setFromFilter(name)} chosen={fromFilter===name}>{name==='all'?'All settlements':name}</FilterChoice>
+            <FilterChoice key={name} onPick={()=>{ if (fromFilter!==name) usedTool('page_filter', 'settlements'); setFromFilter(name); }} chosen={fromFilter===name}>{name==='all'?'All settlements':name}</FilterChoice>
           ))}
         </p>}
         {byKindThenName(filteredRels,{kindOf:rel=>rel.typeName||rel.type,nameOf:rel=>rel.npc1Name,thenOf:rel=>rel.npc2Name}).map((rel,i)=><TieEntry key={`rel_${i}`} rel={rel} settlement={r} reader={reader}/>)}
