@@ -1,7 +1,7 @@
 import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import { visualizer } from 'rollup-plugin-visualizer';
-import { readFileSync, existsSync, statSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, statSync, readdirSync } from 'node:fs';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -65,6 +65,33 @@ export function versionStamp(mode = 'production') {
   return {
     'import.meta.env.VITE_APP_VERSION': JSON.stringify(byHand.VITE_APP_VERSION || commit),
     'import.meta.env.VITE_RELEASE': JSON.stringify(byHand.VITE_RELEASE || commit),
+  };
+}
+
+/**
+ * public/unsubscribe.js stands outside the app bundle, so the build writes the server's address into its copy
+ * (the page its mails link to: public/unsubscribe.html); the dev server answers with the same text.
+ * @param {string} [mode]
+ * @returns {import('vite').Plugin}
+ */
+export function unsubscribePageAddress(mode = 'production') {
+  const NAME = 'unsubscribe.js';
+  let outDir = resolve(ROOT, 'dist');
+  const written = (/** @type {string} */ file) => readFileSync(file, 'utf8')
+    .replace('%VITE_SUPABASE_URL%', () => loadEnv(mode, ROOT, 'VITE_SUPABASE_URL').VITE_SUPABASE_URL || '');
+  return {
+    name: 'unsubscribe-page-address',
+    configResolved(config) { outDir = resolve(config.root, config.build.outDir); },
+    configureServer(server) {
+      server.middlewares.use(`/${NAME}`, (_req, res) => {
+        res.setHeader('Content-Type', 'text/javascript');
+        res.end(written(resolve(ROOT, 'public', NAME)));
+      });
+    },
+    writeBundle() {
+      const copy = join(outDir, NAME);
+      if (existsSync(copy)) writeFileSync(copy, written(copy));
+    },
   };
 }
 
@@ -925,6 +952,7 @@ export default defineConfig({
       open: false,
     }),
     engineAbsentWhenRemote(ENGINE_REMOTE_BUILD),
+    unsubscribePageAddress(cliMode()),
   ].filter(Boolean),
   // Every production worker is constructed with `{ type: 'module' }`. ES
   // output lets the TownScene worker code-split its canonical-map vocabulary

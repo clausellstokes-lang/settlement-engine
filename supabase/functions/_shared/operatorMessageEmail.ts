@@ -15,6 +15,7 @@ export interface OperatorMessageEmailInput {
   subject: string;
   body: string;
   accountUrl: string;
+  /** The function's own address: the header's one-click POST goes there, a reader's click to the site's page. */
   unsubscribeUrl?: string | null;
   /** The notice of a suspension: its reader cannot sign in, so no Account line. */
   accountClosed?: boolean;
@@ -61,6 +62,8 @@ export function renderOperatorMessageEmail(
     input.unsubscribeUrl || "",
     "announcement unsubscribe URL",
   );
+  // The function's host sends HTML as plain text, so the link a reader opens is a page of the site itself.
+  const unsubscribePage = `${new URL(accountUrl).origin}/unsubscribe.html${new URL(unsubscribeUrl).search}`;
   return {
     subject,
     text: [
@@ -70,7 +73,7 @@ export function renderOperatorMessageEmail(
       accountUrl,
       "",
       "You can turn product updates off in Account, under Preferences, or here:",
-      unsubscribeUrl,
+      unsubscribePage,
       "",
       "SettlementForge",
     ].join("\n"),
