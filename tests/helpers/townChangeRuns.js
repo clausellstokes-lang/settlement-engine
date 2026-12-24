@@ -50,7 +50,7 @@ export function changesOf(settlement) {
     { kind: 'remove-export', label: labels(primaryExports)[0] },
     { kind: 'add-import', label: importChoices().find((l) => !labels(primaryImports).includes(l)) },
     { kind: 'remove-import', label: labels(primaryImports)[0] },
-    { kind: 'change-place', population: settlement.population * 3 + 7, terrain: PLACE_TERRAINS.find((t) => t !== settlement.config.terrainType) },
+    { kind: 'change-place', size: settlement.tier === 'city' ? 'town' : 'city', population: 2207, terrain: PLACE_TERRAINS.find((t) => t !== settlement.config.terrainType) },
     { kind: 'change-resource', key: Object.keys(RESOURCE_DATA).find((key) => resourceStateOf(settlement.config, key) === 'none'), state: 'abundant' },
   ];
   return changes;

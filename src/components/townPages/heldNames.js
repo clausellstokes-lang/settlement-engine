@@ -8,11 +8,13 @@ import { seatCandidatesOf } from '../../domain/dossier/seatHolder.js';
 import { rulerWordsOf } from '../../domain/seat/rulerTitleShown.js';
 import { governmentNameOf, seatPowerOf } from '../../domain/seat/governmentRecord.js';
 import { printedGovernmentName } from '../../data/governmentGrid.js';
+import { heldGoods } from '../../domain/townEdit/goodsListed.js';
 import { namesStanding } from '../../domain/townEdit/namesStanding.js';
+import { wholeNameTest } from '../../domain/townEdit/wholeName.js';
 import { houseLabel } from './changeSummary.js';
 import { upperFirst } from '../new/tabs/economicsView.js';
 import { orderByName } from '../../design/organic/lookOrder.js';
-import { TOWN_PAGE_WORDS as W, namedPage, nowReads, ownNamesLine, stillNamedLine } from '../../copy/townPages.js';
+import { TOWN_PAGE_WORDS as W, goodTells, namedPage, nowReads, ownNamesLine, stillNamedLine } from '../../copy/townPages.js';
 
 /**
  * townPages/heldNames.js: WHAT THE SETTLEMENT HAS, AND WHAT TAKING IT OUT LEAVES (REMOVING 1; the owner's words of 2026-12-18 and
@@ -50,7 +52,7 @@ export function heldEntries(of, base) {
 
 /** What the settlement's own page says first of a name. @param {string} of @param {HeldEntry} entry @param {any} base @param {(house: any) => string | null | undefined} descOf the page's one reader of a house's description */
 export function heldTold(of, entry, base, descOf) {
-  const desc = of === 'institution' ? descOf(entry.row) : of === 'crisis' ? composeCrisisPage(base).find((c) => c.type === entry.row.type)?.line : null;
+  const desc = of === 'institution' ? descOf(entry.row) : of === 'crisis' ? composeCrisisPage(base).find((c) => c.type === entry.row.type)?.line : goodTells(String(base?.name || ''), entry.side, true);
   return { name: entry.name, desc: desc || null, needs: [], notes: [], facts: [] };
 }
 
@@ -76,11 +78,25 @@ export function rulersMoved(before, after) {
 /** The same as a page says it. @param {any} before @param {any} after @returns {Array<[string, string]>} */
 export const rulersTold = (before, after) => rulersMoved(before, after).map(([label, was, now]) => [label, nowReads(was, now)]);
 
-/** Everything that stood before and does not after, by the name a sentence would say. @param {any} before @param {any} after @returns {Array<{ name: string, words: string[], anyCase: boolean }>} */
-function goneNames(before, after) {
+/**
+ * The goods a settlement still makes, sells or buys, what its work asks from outside with them, and whether one of them is this good: its whole name in one
+ * of theirs, whatever the case and without its bracket ("Iron" stands in "Iron ore (local iron mines exhausted)"). @param {any} town @returns {(label: unknown) => boolean}
+ */
+function stillAtHand(town) {
+  const { exports, imports } = heldGoods(town);
+  const all = [...exports, ...imports, ...list(town?.economicState?.localProduction), ...list(town?.economicState?.tradeDependencies).map((d) => d?.resource)].map(String);
+  return (label) => {
+    const whole = wholeNameTest(String(label ?? '').replace(/\s*\([^)]*\)\s*$/, '').trim());
+    return !!whole && all.some((words) => new RegExp(whole.source, 'iu').test(words));
+  };
+}
+
+/** Everything that stood before and does not after, by the name a sentence would say. @param {any} before @param {any} after @param {boolean} [altogether] a good that is still made, sold or bought there is not gone @returns {Array<{ name: string, words: string[], anyCase: boolean }>} */
+function goneNames(before, after, altogether = false) {
+  const kept = altogether ? stillAtHand(after) : () => false;
   const gone = (was, now, keyOf) => { const held = new Set(list(now).map(keyOf)); return list(was).filter((x) => !held.has(keyOf(x))); };
   const standing = new Set(list(after?.npcs).map((p) => String(p?.name)));
-  const goods = (side) => gone(before?.economicState?.[side], after?.economicState?.[side], plain)
+  const goods = (side) => gone(before?.economicState?.[side], after?.economicState?.[side], plain).filter((label) => !kept(label))
     .map((label) => ({ name: upperFirst(String(goodNamePrinted(tradePillWord(label, side === 'primaryExports' ? 'exports' : 'imports')))), words: [String(label).replace(/\s*\([^)]*\)\s*$/, '')], anyCase: true }));
   return [
     ...gone(before?.npcs, after?.npcs, (p) => String(p?.id)).filter((p) => !standing.has(String(p.name))).map((p) => ({ name: String(p.name), words: [String(p.name).replace(/\s*\(.*\)$/, '')], anyCase: false })),
@@ -90,11 +106,11 @@ function goneNames(before, after) {
   ];
 }
 
-/** A line for each removed name that some words still say, with the pages they stand on. @param {any} before @param {any} after @returns {string[]} */
-export function namesTold(before, after) {
+/** A line for each removed name that some words still say, with the pages they stand on. @param {any} before @param {any} after @param {boolean} [altogether] @returns {string[]} */
+export function namesTold(before, after, altogether = false) {
   if (!before || !after) return [];
   const pages = (/** @type {string[]} */ parts) => orderByName([...new Set(parts.map(namedPage).filter(Boolean))], (p) => String(p)).map(String);
-  const lines = goneNames(before, after).flatMap(({ name, words, anyCase }) => {
+  const lines = goneNames(before, after, altogether).flatMap(({ name, words, anyCase }) => {
     const found = words.map((w) => namesStanding(after, w, { anyCase }));
     const said = pages(found.flatMap((f) => f.parts));
     const own = pages(found.flatMap((f) => f.own));

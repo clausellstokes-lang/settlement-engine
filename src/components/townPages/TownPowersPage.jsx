@@ -22,7 +22,7 @@ import { CHOOSE_GOVERNMENT, chosenGovernmentOf, governmentChoicesOf } from '../.
 import { CHOOSE_RULER, occupiersRule, rulerChoicesOf } from '../../domain/townEdit/rulerChoose.js';
 import { seatHeadOf } from '../../domain/dossier/seatHead.js';
 import { governmentOwnLabel, ownNameLabel, powerNameListed } from '../../domain/display/powerOwnName.js';
-import { Names, Told } from './AddingNames.jsx';
+import { InkKey, Names, Told } from './AddingNames.jsx';
 import { useTeller } from './useTeller.js'; import { countPicked } from './pickedNames.js';
 import { TOWN_PAGE_WORDS as W, refusalLine, comesBackLine, nowReads } from '../../copy/townPages.js';
 import '../../styles/editKit.css';
@@ -128,6 +128,12 @@ export default function TownPowersPage({ saveId, onClose }) {
   const picked = pick !== null && pick !== stands && choices.some((c) => c.id === pick) ? pick : null;
   const after = useMemo(() => (picked ? throughTheDoor(seatedTown, { kind: CHOOSE_GOVERNMENT, name: picked }) : pickedRuler ? seatedTown : null), [seatedTown, picked, pickedRuler]);
   const chosenKeys = useMemo(() => new Set([...[picked ?? stands].filter((id) => id !== null).map((id) => `government:${id}`), ...[pickedRuler ?? seated].filter((id) => id !== null).map((id) => `ruler:${id}`)]), [picked, stands, pickedRuler, seated]);
+  /** What the saved settlement has, one of each: grey while another stands in its place. */
+  const hadKeys = useMemo(() => {
+    if (!base?.powerStructure?.seat) return new Set(/** @type {string[]} */ ([]));
+    const own = (/** @type {any[]} */ of) => of.find((c) => c.on)?.id ?? null;
+    return new Set([['ruler', own(rulerChoicesOf(base))], ['government', own(governmentChoicesOf(base))]].filter(([, id]) => id !== null).map(([part, id]) => `${part}:${id}`));
+  }, [base]);
   const explain = useCallback((/** @type {string} */ key) => {
     const c = choices.find((x) => `government:${x.id}` === key) ?? rulers.find((x) => `ruler:${x.id}` === key);
     return c ? { name: key.startsWith('ruler:') ? powerNameListed(town, c.name) : c.name, desc: c.line, needs: [], notes: [], facts: /** @type {Array<[string, string]>} */ ([]) } : null;
@@ -319,15 +325,16 @@ export default function TownPowersPage({ saveId, onClose }) {
       {blocked ? <p className="tp-line" role="status">{refusalLine(blocked, townName)}</p> : (
         <div className={rule ? 'tp-body tp-body--names' : 'tp-body'}>
           <div className="tp-list">
+            {rule && <InkKey town={townName} />}
             {rule && <section id="tp-who-rules" data-lk-mark={W.whoRules} className="tp-class" data-town-ruler="">
               <h3 className="tp-class__head">{W.whoRules}</h3>
               {occupiersRule(town) ? <p className="tp-key" data-town-occupied="">{W.occupiersRule}</p>
-                : <div data-blot-set=""><Names entries={rulerEntries} chosen={chosenKeys} onPress={onPickRuler} says={teller.says} /></div>}
+                : <div data-blot-set=""><Names entries={rulerEntries} chosen={chosenKeys} had={hadKeys} onPress={onPickRuler} says={teller.says} /></div>}
             </section>}
             {rule && <section id="tp-government" data-lk-mark={W.governmentLabel} className="tp-class" data-town-government="">
               <h3 className="tp-class__head">{W.governmentLabel}</h3>
               {crisisName && <p className="tp-key" data-town-comes-back="">{comesBackLine(String(printedGovernmentName(crisisName)))}</p>}
-              <div data-blot-set=""><Names entries={entries} chosen={chosenKeys} onPress={onPick} says={teller.says} /></div>
+              <div data-blot-set=""><Names entries={entries} chosen={chosenKeys} had={hadKeys} onPress={onPick} says={teller.says} /></div>
             </section>}
             <section id="tp-names" data-lk-mark={rule ? W.namesHeading : W.powersHeading} className="tp-class">
             {rule && <h3 className="tp-class__head">{W.namesHeading}</h3>}

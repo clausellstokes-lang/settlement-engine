@@ -279,8 +279,6 @@ export function alongOf(halves, acts) {
   const moved = Object.fromEntries(rulersMoved(half.before, half.after).map(([label, was, now]) => [label, { was, now }]));
   /** @type {Along} */
   const along = {};
-  const [size, newSize] = [half.before, half.after].map((s) => placeShown(s).size);
-  if (size !== newSize && changes.some((c) => c?.kind === 'change-place')) along.size = { was: size, now: newSize };
   if (told.added.length) along.added = told.added;
   if (told.removed.length) along.removed = told.removed;
   if (moved[W.whoRules]) along.seat = moved[W.whoRules];

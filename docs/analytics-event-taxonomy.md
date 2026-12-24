@@ -281,7 +281,7 @@ Since `EVENTS_REV` 15 the list also holds the five general events (`tool_used`, 
 sent have left it. The generated [dictionary](./analytics-event-dictionary.md) says which names stand.
 Since `EVENTS_REV` 16 it holds `suggestions_seen` and `names_picked` (what people take of the suggested
 lines and of the catalogue, in codes alone), and `generation_completed` says which fields were chosen by hand.
-Since `EVENTS_REV` 17 it holds `place_changed` (a saved change of a settlement's name, number of people, terrain,
+Since `EVENTS_REV` 17 it holds `place_changed` (a saved change of a settlement's name, size, number of people, terrain,
 trade route, regional threat or resources: which parts, and what was chosen, in codes alone).
 
 - **58 new events** (+ 6 existing with extended props, + typed `edit_events` rows on the research plane).

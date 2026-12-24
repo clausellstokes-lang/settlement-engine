@@ -1,13 +1,13 @@
 /**
  * domain/townEdit/placeChange.js: THE PLACE'S KINDS (the owner's orders 98 and 99 of 2026-12-24).
  *
- * THE CHANGES: `{ kind: 'change-place', population?, terrain?, route?, threat?, resources?: 'keep' | 'land' }` and
+ * THE CHANGES: `{ kind: 'change-place', size?, population?, terrain?, route?, threat?, resources?: 'keep' | 'land' }` and
  * `{ kind: 'change-resource', key, state: 'none' | 'there' | 'abundant' | 'depleted' }`. Refused with `bad_population`, `bad_place`,
  * `bad_resource` (a value outside the lists and limits of placeFit.js), `nothing_changed`, `no_seed`, `custom_content_held`, and the
  * door's own. What does not go together is never refused: the page says it in red, and the Outlook page as it says it today.
  *
  * WHAT IT DOES:
- *   1. writes the change into the settings, where a birth would have put it (placeSettings.js): the size follows the population, and the
+ *   1. writes the change into the settings, where a birth would have put it (placeSettings.js): the size and a number of people of that size, and the
  *      resources stay as they are unless the maker takes those of the new land;
  *   2. works the settlement over twice by the simulator's own functions (houseWorking.js :: workTown), over the same institutions, the
  *      same people, the same crises and the same seat, once over the record and once over the changed one, and takes only the units the
@@ -23,7 +23,7 @@ import { powersLeft } from './houseLines.js';
 import { getEditedPaths } from '../userEdits.js';
 import { heldSeatOf } from './heldSeat.js';
 import { tensionsOfToday } from './crisisTensions.js';
-import { CHANGE_PLACE, CHANGE_RESOURCE, placeFault, placeOf, resourceFault, resourceStateOf } from './placeFit.js';
+import { CHANGE_PLACE, CHANGE_RESOURCE, PLACE_FIELDS, placeFault, placeOf, resourceFault, resourceStateOf } from './placeFit.js';
 import { asAtFirst, linesBetween, PLACE_WAS, withTheWayBack } from './firstPlace.js';
 import { tellAtItsSize } from './placeWords.js';
 import { SETTINGS_HOMES, writePlace, writeResource } from './placeSettings.js';
@@ -108,12 +108,18 @@ function workedOver(settlement, saved, write) {
   return { ok: true, settlement, delta, left };
 }
 
-/** @param {Rec} settlement @param {Rec} change @param {Rec} [saved] @returns {Answer} */
-function applyPlace(settlement, change, saved = settlement) {
+/** @param {Rec} settlement @param {Rec} asked @param {Rec} [saved] @returns {Answer} */
+function applyPlace(settlement, asked, saved = settlement) {
+  const was = /** @type {Rec} */ (placeOf(settlement));
+  // its own size with its own people is no change, also where the Realm has carried the number past the size's bounds
+  const { size, population, ...rest } = asked;
+  const change = size === was.size && population === was.population ? rest : asked;
   const fault = placeFault(change);
   if (fault) return { ok: false, code: fault };
-  const was = /** @type {Rec} */ (placeOf(settlement));
-  const to = Object.fromEntries(['population', 'terrain', 'route', 'threat'].filter((part) => change[part] !== undefined && change[part] !== was[part]).map((part) => [part, change[part]]));
+  const moves = (/** @type {string} */ part) => change[part] !== undefined && change[part] !== was[part];
+  // the size and the number of people are one part: where either moves, both are laid
+  const people = moves('size') || moves('population');
+  const to = Object.fromEntries(PLACE_FIELDS.filter((part) => (part === 'size' || part === 'population' ? people : moves(part))).map((part) => [part, change[part]]));
   if (!Object.keys(to).length) return { ok: false, code: 'nothing_changed' };
   return workedOver(settlement, saved, (changed) => writePlace(changed, to, change.resources === 'land' ? 'land' : 'keep'));
 }

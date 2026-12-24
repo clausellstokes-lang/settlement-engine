@@ -26,14 +26,14 @@ export const CHRONICLE_WORDS = Object.freeze({
 /** The choice's words for each kind. */
 export const KIND_WORDS = Object.freeze({ institutions: 'Institutions', goods: 'Trade goods', crises: 'Crises', powers: 'Powers', people: 'People', settlement: 'Settlement', texts: 'Texts' });
 /** The labels over what came with a change. */
-export const ALONG_WORDS = Object.freeze({ size: W.size, added: 'Also added', removed: 'Also removed', seat: W.whoRules, government: 'Government', ruler: 'Ruler', pages: 'Pages that changed' });
+export const ALONG_WORDS = Object.freeze({ added: 'Also added', removed: 'Also removed', seat: W.whoRules, government: 'Government', ruler: 'Ruler', pages: 'Pages that changed' });
 
 /** What of a person was changed, by the label their page gives it. */
 const FIELD_WORDS = Object.freeze({ name: W.name, 'temperament:temperament': W.temperament, 'temperament:flaw': W.flaw, 'goal:short': W.wantsNow, 'goal:long': W.wantsInLife,
   secret: W.secretHead, presentation: W.dealing, hook: W.hook, tie: W.tie, constraint: W.constraint, role: W.role });
 const NOTES = Object.freeze({ dmNotes: 'the DM notes', aiGuidance: 'the campaign context' });
 /** The parts of a changed place, and the states of a resource, as a sentence says them. */
-const PLACE_WORDS = Object.freeze({ population: 'the population', terrain: 'the terrain', route: 'the trade route', threat: 'the regional threat' });
+const PLACE_WORDS = Object.freeze({ size: 'the size', population: 'the population', terrain: 'the terrain', route: 'the trade route', threat: 'the regional threat' });
 const RESOURCE_WORDS = Object.freeze({ depleted: 'to depleted', abundant: 'to abundant', there: 'back to neither' });
 const NUMBERS = Object.freeze(['', 'a', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']);
 
@@ -66,7 +66,7 @@ function clause(acts) {
     case 'export': case 'import': return [`${verb} `, ...run(names), ` ${act.act === 'add' ? 'to' : 'from'} the ${act.of}s`];
     case 'crisis': return [`${verb} the ${acts.length > 1 ? 'crises' : 'crisis'} `, ...run(names)];
     case 'event': case 'tension': return [`${verb} the ${act.of}${acts.length > 1 ? 's' : ''} `, ...run(names)];
-    case 'population': case 'terrain': case 'route': case 'threat':
+    case 'size': case 'population': case 'terrain': case 'route': case 'threat':
       return ['changed ', ...run(PLACE_PARTS.flatMap((part) => acts.filter((a) => a.of === part)).map((a) => `${PLACE_WORDS[/** @type {keyof typeof PLACE_WORDS} */ (a.of)]} from ${a.was} to ${a.name}`))];
     case 'resource':
       return act.act === 'change' ? ['set ', ...run(names), ` ${RESOURCE_WORDS[/** @type {keyof typeof RESOURCE_WORDS} */ (act.other)] || RESOURCE_WORDS.there}`]

@@ -33,7 +33,7 @@ describe('a line that calls the settlement by its size', () => {
     expect(toldAtSize('town', 'town', [])('The town sleeps.')).toBe('The town sleeps.');
   });
   it('no line of the people, the crises, the powers or the services calls a grown town a town', () => {
-    const grown = changed(TOWN, { population: 9000 });
+    const grown = changed(TOWN, { size: 'city', population: 9000 });
     expect([grown.tier, grown.population]).toEqual(['city', 9000]);
     const names = new Set([...grown.institutions.map((i) => i.name), String(grown.powerStructure.government ?? ''), String(grown.powerStructure.governingName ?? '')]);
     const left = recordBatteryFindings(grown).filter((f) => f.path === 'battery.tier-noun' && ![...names].some((name) => name && f.evidence.includes(name)));
@@ -41,7 +41,7 @@ describe('a line that calls the settlement by its size', () => {
     expect(left.map((f) => f.evidence).filter((line) => !before.includes(line))).toEqual([]);
   });
   it('the short description of a shared link says the new size and number', () => {
-    const [was, now] = [settlementToShareSummary(CITY), settlementToShareSummary(changed(CITY, { population: 300 }))];
+    const [was, now] = [settlementToShareSummary(CITY), settlementToShareSummary(changed(CITY, { size: 'village', population: 300 }))];
     expect(JSON.stringify(was)).toMatch(/city/i);
     expect(JSON.stringify(now)).toMatch(/village/i);
     expect(/\bcity\b/i.test(JSON.stringify(now))).toBe(false);
@@ -53,7 +53,7 @@ describe('what never moves', () => {
     const own = wire(TOWN);
     own.npcs[0].personality = { ...(own.npcs[0].personality ?? {}), dominant: 'The town is mine, says the town.' };
     own.npcs[0]._userEdits = { 'personality.dominant': { at: 1 } };
-    const grown = changed(own, { population: 9000, terrain: 'mountain' });
+    const grown = changed(own, { size: 'city', population: 9000, terrain: 'mountain' });
     expect(grown.history.historicalEvents).toEqual(own.history.historicalEvents);
     expect(grown.history.historicalCharacter).toEqual(own.history.historicalCharacter);
     expect(grown.npcs[0].personality.dominant).toBe('The town is mine, says the town.');
