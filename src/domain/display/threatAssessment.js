@@ -307,7 +307,14 @@ export function buildThreatAssessment(r) {
     milLines = [[(palisade ? 'A palisade' : 'Walls') + ' and armed townsfolk: enough to turn raiders away, not enough against an army that brings siege gear.', ['ADEQUATE', 'WEAK']],
       [palisade ? 'A palisade and armed townsfolk who know how to hold it.' : 'Walls and armed townsfolk who know how to hold them.', ['STRONG']]];
   } else if (hasWalls && !force) {
-    milLines = [[palisade
+    // under a siege the townsfolk are on the walls, as the desk's lines above say
+    if (crisis.has('under_siege')) milLines = [[palisade
+      ? 'The palisade stands, held by townsfolk nobody has trained. A determined attacker with ladders and time would take it.'
+      : 'Walls stand, held by townsfolk nobody has trained. A determined attacker with ladders and time would take them.', ['WEAK', 'CRITICAL']],
+    [palisade
+      ? 'The palisade stands, held by townsfolk nobody has trained: enough to turn away a raid, not a determined attack.'
+      : 'Walls stand, held by townsfolk nobody has trained: enough to turn away a raid, not a determined attack.', ['ADEQUATE']]];
+    else milLines = [[palisade
       ? 'A palisade stands, but nobody is organized to man it. A determined attacker with ladders and time would take it.'
       : 'Walls stand, but nobody is organized to man them. A determined attacker with ladders and time would take them.', ['WEAK', 'CRITICAL']],
     [palisade
@@ -321,7 +328,8 @@ export function buildThreatAssessment(r) {
     milLines = [['Armed citizens who know their ground: enough against raiders, not against a trained army.', ['ADEQUATE', 'WEAK']],
       ['Armed citizens who know their ground, and no walls: too few to turn back any force that comes in earnest.', ['CRITICAL']]];
   } else if (!hasWalls) {
-    milLines = [['No walls and no garrison. An army could not be kept out; the place lives by being far away, on good terms, or not worth taking.', ['WEAK', 'CRITICAL']],
+    const armyHere = crisis.has('under_siege') || crisis.has('occupied') || crisis.has('wartime');
+    milLines = [[armyHere ? 'No walls, and no force that could keep an army out.' : 'No walls and no garrison. An army could not be kept out; the place lives by being far away, on good terms, or not worth taking.', ['WEAK', 'CRITICAL']],
       ['No walls or garrison, but enough here to turn away raiders; nothing that could hold off an army.', ['ADEQUATE']]];
   }
   const mil = trueUnder(milLines, milBand);

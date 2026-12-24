@@ -446,7 +446,8 @@ export function deriveSupportingCapabilities(settlement) {
               : 'A hostile fleet blockades the sea approaches. The port is choked, and no magical channel runs the line.')
         : f.hasNavy
           ? 'The place\'s own ships hold the sea approaches; an attack by water would have to beat them first.'
-          : 'No warships guard the port, so any ship can sail in.',
+          : crisisOf(r).has('under_siege') ? 'No warships guard the port, and nothing here could stop an enemy ship.'
+            : 'No warships guard the port, so any ship can sail in.',
     });
   }
   // The Arcane Support row is the list's one magic row.
@@ -791,7 +792,7 @@ function ringNoteUnderStreetFighting(row, settlement) {
 }
 
 // ─── W2-C-LEAVES-SIDE item 2: THE NAVAL ROW STANDS ON THE SEA (at the end of the file) ───
-import { tradeRouteOf } from '../facts/terrain.js';
+import { tradeRouteOf } from '../facts/terrain.js'; import { crisisOf } from '../facts/crisisKind.js';
 
 /**
  * WHETHER THE NAVAL DEFENSE ROW HAS A SEA TO SPEAK OF (W2-C-LEAVES-SIDE, 2026-11-13; the cut's #961, "Port facility but no

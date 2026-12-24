@@ -880,7 +880,7 @@ function outlookFactsOf(settlement) {
   const imports = lower(displayTradeList([...recorded, ...terrain.filter((t) => !recorded.some((imp) => imp.toLowerCase().includes(t)))],
     settlement, { side: 'imports', exports: Array.isArray(eco.primaryExports) ? [...eco.primaryExports] : [] })); // a copy read (tradeListWriters)
   return {
-    keepsOrder: law !== 'critical' && law !== 'collapsed' && !OPEN_REVOLT.some((t) => stressTypes.includes(t)), // TAIL-DEFECON-D (#01134): not under open revolt
+    keepsOrder: law !== 'critical' && law !== 'collapsed' && !ORDER_SHAKEN.some((t) => stressTypes.includes(t)), // TAIL-DEFECON-D (#01134): not under open revolt, nor any crisis whose own word on the Power page is that order fails
     paysItsWay: !['Subsistence', ...PROSPERITY_LABELS.slice(0, PROSPERITY_LABELS.indexOf('Poor') + 1)].includes(String(eco.prosperity ?? '')) && !owesDebtShown(settlement), // VIABILITY-TRUE (G61): not beside the printed debt line; VIABILITY-TRUE-2 (G68 (V1)): every home that prints one
     // VIABILITY-TRUE (the tenth chair's G61): the three gates read WHAT THE PAGE PRINTS: the food row's own pounds brought in
     // (`foodRowShown.js`, with the tab's carrier test; the record's rounded share read 0% beside "+ 1 imported"), a good on the
@@ -951,7 +951,7 @@ function recordHoldsMagicFood(settlement) {
   return (supply?.magicOffset || 0) > 0 || (supply?.foodRecord?.magicPct || 0) > 0;
 }
 /** TAIL-DEFECON-D (#01134): the crises whose own lines say order has broken (a slave revolt, an insurgency): the Outlook's "keeps order" is not said under them. */
-const OPEN_REVOLT = Object.freeze(['slave_revolt', 'insurgency']);
+const ORDER_SHAKEN = Object.freeze(['slave_revolt', 'insurgency', 'plague_onset', 'succession_void', 'politically_fractured', 'famine', 'recently_betrayed', 'under_siege', 'occupied']);
 
 /**
  * R24g (1) (CLOSE-7 BATCH; the chair's RULING-R24, P3SOURCE): where every supplier is a house the page marks stopped, the

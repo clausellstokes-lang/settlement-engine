@@ -764,6 +764,8 @@ export const deriveSupplyRiskAnalysis = (population, terrain, institutions, conf
   const hooks = [];
   const route = config?.tradeRouteAccess || 'isolated';
   const hasDeficit = foodBalance.deficit > 0;
+  // a siege shuts the road and the river to grain, whatever else may still bring food past it
+  const besieged = siegeCutsImports(config, foodBalance) || (config?.stressTypes || []).includes('under_siege');
 
   if (hasDeficit) {
     if (route === 'isolated' || route === 'none' || route === 'road') {
@@ -772,7 +774,7 @@ export const deriveSupplyRiskAnalysis = (population, terrain, institutions, conf
         hook: 'The settlement is starving. Its hungriest are turning to banditry, and a merchant has offered to supply food at a price the settlement cannot pay in coin.',
         severity: 'critical',
       });
-      if (route === 'road' && !siegeCutsImports(config, foodBalance) && importHeld(facts, GRAIN_IMPORT)) // the road's own hook: food comes in by it, and no siege has shut it
+      if (route === 'road' && !besieged && importHeld(facts, GRAIN_IMPORT)) // the road's own hook: food comes in by it, and no siege has shut it
         hooks.push({
           category: 'Bandit Raids',
           hook: 'Bandits are taking the food caravans, and the town has posted a bounty for clearing the trade road; the carters who got away say the "bandits" looked like families who had fled somewhere worse.',
@@ -786,7 +788,7 @@ export const deriveSupplyRiskAnalysis = (population, terrain, institutions, conf
         hook: siegeCutsImports(config, foodBalance) ? NO_FOOD_BY_TRADE_HOOK : 'One importer now holds all the grain that comes in from outside and has quadrupled its price; the locals are arguing over whether to pay, find another supplier, or take the grain.', // R2-CODE-A item 6: the importer presumes food comes in by trade; where the siege has cut every road in and no channel carries food past it, the hoard inside
         severity: 'high',
       });
-      if (route === 'river')
+      if (route === 'river' && !besieged && importHeld(facts, GRAIN_IMPORT)) // the river's own hook, by the same two questions
         hooks.push({
           category: 'River Control',
           hook: 'A town upstream has dammed the river or turned it: the water is low here, the grain shipments are stuck, and the town must choose between talking and fighting.',

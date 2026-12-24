@@ -1901,7 +1901,60 @@ export const DESC_VARIANT_SIBLINGS = Object.freeze({
     Object.freeze({ text: 'An overnight stop behind walls, offering stabling, a well, and basic supplies to caravans and long-haul travellers. Where the inn sees to comfort, this sees to the animals and the laden wagons.', needs: Object.freeze(['walls']) }),
     Object.freeze({ text: 'An overnight stop inside a fenced yard, offering stabling, a well, and basic supplies to caravans and long-haul travellers. Where the inn sees to comfort, this sees to the animals and the laden wagons.', twinOf: 'An overnight stop behind walls, offering stabling, a well, and basic supplies to caravans and long-haul travellers. Where the inn sees to comfort, this sees to the animals and the laden wagons.', excludes: Object.freeze(['walls']) }),
   ]),
-  // W2-FIX-DATA (2026-11-13; the REVIEW-W2B cold list): each line the cold read found false declares what makes it
+   "International merchants. Letters of credit accepted.": Object.freeze([
+    Object.freeze({ text: "International merchants. Letters of credit accepted.", excludes: Object.freeze(["crisis: under_siege"]) }),
+    Object.freeze({ text: "Merchants come from other lands in other years, and letters of credit are taken. None can come while the siege lasts.", twinOf: "International merchants. Letters of credit accepted.", crisis: Object.freeze(["under_siege"]) }),
+  ]),
+  "Merchants from abroad. Letters of credit are honoured.": Object.freeze([
+    Object.freeze({ text: "Merchants from abroad. Letters of credit are honoured.", excludes: Object.freeze(["crisis: under_siege"]) }),
+    Object.freeze({ text: "Merchants from abroad in other years, and letters of credit honoured. None can come while the siege lasts.", twinOf: "Merchants from abroad. Letters of credit are honoured.", crisis: Object.freeze(["under_siege"]) }),
+  ]),
+  "A room above a stable and a common meal for travellers passing through. Exists because the road does.": Object.freeze([
+    Object.freeze({ text: "A room above a stable and a common meal for travellers passing through. Exists because the road does.", excludes: Object.freeze(["crisis: under_siege"]) }),
+    Object.freeze({ text: "A room above a stable and a common meal. It lives by the road, and nobody passes on it while the siege lasts.", twinOf: "A room above a stable and a common meal for travellers passing through. Exists because the road does.", crisis: Object.freeze(["under_siege"]) }),
+  ]),
+  // A house that lives by who comes and goes says so in other times: under a siege nobody does (the twins say what stands).
+  "Formal institution of arcane learning. Full curriculum, research facilities, visiting scholars.": Object.freeze([
+    Object.freeze({ text: "Formal institution of arcane learning. Full curriculum, research facilities, visiting scholars.", excludes: Object.freeze(["crisis: under_siege"]) }),
+    Object.freeze({ text: "A school of magic, with a full course of study and rooms for research. No scholar can visit while the roads are held.", twinOf: "Formal institution of arcane learning. Full curriculum, research facilities, visiting scholars.", crisis: Object.freeze(["under_siege"]) }),
+  ]),
+  "A chartered school of the arcane, with a full course of study, laboratories, and scholars come from abroad.": Object.freeze([
+    Object.freeze({ text: "A chartered school of the arcane, with a full course of study, laboratories, and scholars come from abroad.", excludes: Object.freeze(["crisis: under_siege"]) }),
+    Object.freeze({ text: "A chartered school of the arcane, with a full course of study and laboratories. No scholar can come from abroad while the siege lasts.", twinOf: "A chartered school of the arcane, with a full course of study, laboratories, and scholars come from abroad.", crisis: Object.freeze(["under_siege"]) }),
+  ]),
+  "A formal college of magic. A complete curriculum, rooms for research, and a stream of visiting adepts.": Object.freeze([
+    Object.freeze({ text: "A formal college of magic. A complete curriculum, rooms for research, and a stream of visiting adepts.", excludes: Object.freeze(["crisis: under_siege"]) }),
+    Object.freeze({ text: "A formal college of magic. A complete curriculum, rooms for research, and no visiting adepts while the roads are held.", twinOf: "A formal college of magic. A complete curriculum, rooms for research, and a stream of visiting adepts.", crisis: Object.freeze(["under_siege"]) }),
+  ]),
+  "Controlled entry points with gatekeepers.": Object.freeze([
+    Object.freeze({ text: "Controlled entry points with gatekeepers.", excludes: Object.freeze(["crisis: under_siege"]) }),
+    Object.freeze({ text: "Gates with keepers, shut and barred while the siege lasts.", twinOf: "Controlled entry points with gatekeepers.", crisis: Object.freeze(["under_siege"]) }),
+  ]),
+  "A single inn serving traders, pilgrims, and travellers passing through. Rooms, stabling, and a common meal.": Object.freeze([
+    Object.freeze({ text: "A single inn serving traders, pilgrims, and travellers passing through. Rooms, stabling, and a common meal.", excludes: Object.freeze(["crisis: under_siege"]) }),
+    Object.freeze({ text: "A single inn serving the road in other times. Rooms, stabling, and a common meal, and nobody passing through while the siege lasts.", twinOf: "A single inn serving traders, pilgrims, and travellers passing through. Rooms, stabling, and a common meal.", crisis: Object.freeze(["under_siege"]) }),
+  ]),
+  "The village's one inn for the traders, pilgrims, and wayfarers who pass. Beds, a stable, and a shared table.": Object.freeze([
+    Object.freeze({ text: "The village's one inn for the traders, pilgrims, and wayfarers who pass. Beds, a stable, and a shared table.", excludes: Object.freeze(["crisis: under_siege"]) }),
+    Object.freeze({ text: "The village's one inn for whoever passes. Beds, a stable, and a shared table, and nobody on the road to use them while the siege lasts.", twinOf: "The village's one inn for the traders, pilgrims, and wayfarers who pass. Beds, a stable, and a shared table.", crisis: Object.freeze(["under_siege"]) }),
+  ]),
+  "A lone inn catering to whoever the road brings: merchants, pilgrims, travellers. It offers a room, stabling, and the common meal.": Object.freeze([
+    Object.freeze({ text: "A lone inn catering to whoever the road brings: merchants, pilgrims, travellers. It offers a room, stabling, and the common meal.", excludes: Object.freeze(["crisis: under_siege"]) }),
+    Object.freeze({ text: "A lone inn catering, in other times, to whoever the road brings. It offers a room, stabling, and the common meal, and while the siege lasts the road brings nobody.", twinOf: "A lone inn catering to whoever the road brings: merchants, pilgrims, travellers. It offers a room, stabling, and the common meal.", crisis: Object.freeze(["under_siege"]) }),
+  ]),
+  "Coordinates regional caravan assembly, departure schedules, and route intelligence. Merchants register goods, hire guards, and arrange joint ventures here.": Object.freeze([
+    Object.freeze({ text: "Coordinates regional caravan assembly, departure schedules, and route intelligence. Merchants register goods, hire guards, and arrange joint ventures here.", excludes: Object.freeze(["crisis: under_siege"]) }),
+    Object.freeze({ text: "Caravans gather here in other times, agree when to leave, and hear the state of the roads. None can leave while the siege holds them.", twinOf: "Coordinates regional caravan assembly, departure schedules, and route intelligence. Merchants register goods, hire guards, and arrange joint ventures here.", crisis: Object.freeze(["under_siege"]) }),
+  ]),
+  "Coordinates caravan assembly, departure times, and word of the roads. Merchants register cargo, take on guards, and pool ventures here.": Object.freeze([
+    Object.freeze({ text: "Coordinates caravan assembly, departure times, and word of the roads. Merchants register cargo, take on guards, and pool ventures here.", excludes: Object.freeze(["crisis: under_siege"]) }),
+    Object.freeze({ text: "Coordinates caravan assembly, departure times, and word of the roads. While the siege lasts there is no caravan to assemble.", twinOf: "Coordinates caravan assembly, departure times, and word of the roads. Merchants register cargo, take on guards, and pool ventures here.", crisis: Object.freeze(["under_siege"]) }),
+  ]),
+  "Where regional caravans are mustered, scheduled, and briefed on their routes. Traders enrol their goods, hire escorts, and strike joint ventures.": Object.freeze([
+    Object.freeze({ text: "Where regional caravans are mustered, scheduled, and briefed on their routes. Traders enrol their goods, hire escorts, and strike joint ventures.", excludes: Object.freeze(["crisis: under_siege"]) }),
+    Object.freeze({ text: "Where regional caravans are mustered, scheduled, and briefed on their routes. None can be mustered while the siege holds the roads.", twinOf: "Where regional caravans are mustered, scheduled, and briefed on their routes. Traders enrol their goods, hire escorts, and strike joint ventures.", crisis: Object.freeze(["under_siege"]) }),
+  ]),
+ // W2-FIX-DATA (2026-11-13; the REVIEW-W2B cold list): each line the cold read found false declares what makes it
   // false, and its twin, in the same voice, says what is true in that case (VETOABLE wording, the owner's).
   "Converts barley into malt for brewing. Small operation supplying local alehouses. Requires grain surplus.": Object.freeze([
     Object.freeze({ text: "Converts barley into malt for brewing. Small operation supplying local alehouses. Requires grain surplus.", needs: Object.freeze(["institution: tavern"]) }),
@@ -1981,16 +2034,19 @@ export const DESC_VARIANT_SIBLINGS = Object.freeze({
     Object.freeze({ text: "A collier's kilns under their turf, turning wood into charcoal whenever wood can be had: the fuel that burns hottest.", twinOf: "Works kilns in the woodland close by, turning timber into the fuel that burns hottest. Without the kilns nothing gets from the trees to the fire.", excludes: Object.freeze(["terrain: forest"]) }),
   ]),
   "Levies duties on goods entering and leaving via the port or main roads. Run by royal or municipal officials.": Object.freeze([
-    Object.freeze({ text: "Levies duties on goods entering and leaving via the port or main roads. Run by royal or municipal officials.", needs: Object.freeze(["institution: docks"]) }),
-    Object.freeze({ text: "Levies duties on goods entering and leaving by the main roads. Run by royal or municipal officials.", twinOf: "Levies duties on goods entering and leaving via the port or main roads. Run by royal or municipal officials.", excludes: Object.freeze(["institution: docks"]) }),
+    Object.freeze({ text: "Levies duties on goods entering and leaving via the port or main roads. Run by royal or municipal officials.", needs: Object.freeze(["institution: docks"]), excludes: Object.freeze(["crisis: under_siege"]) }),
+    Object.freeze({ text: "Levies duties on goods entering and leaving by the main roads. Run by royal or municipal officials.", twinOf: "Levies duties on goods entering and leaving via the port or main roads. Run by royal or municipal officials.", excludes: Object.freeze(["institution: docks", "crisis: under_siege"]) }),
+    Object.freeze({ text: "Levies duties on goods entering and leaving. Run by royal or municipal officials, who have little to levy while the siege lasts.", needs: Object.freeze(["crisis: under_siege"]) }), // no twin mark: reached where the two above are refused
   ]),
   "Duties are taken here on goods passing through the port or the main roads. Royal or municipal officers run it.": Object.freeze([
-    Object.freeze({ text: "Duties are taken here on goods passing through the port or the main roads. Royal or municipal officers run it.", needs: Object.freeze(["institution: docks"]) }),
-    Object.freeze({ text: "Duties are taken here on goods passing along the main roads. Royal or municipal officers run it.", twinOf: "Duties are taken here on goods passing through the port or the main roads. Royal or municipal officers run it.", excludes: Object.freeze(["institution: docks"]) }),
+    Object.freeze({ text: "Duties are taken here on goods passing through the port or the main roads. Royal or municipal officers run it.", needs: Object.freeze(["institution: docks"]), excludes: Object.freeze(["crisis: under_siege"]) }),
+    Object.freeze({ text: "Duties are taken here on goods passing along the main roads. Royal or municipal officers run it.", twinOf: "Duties are taken here on goods passing through the port or the main roads. Royal or municipal officers run it.", excludes: Object.freeze(["institution: docks", "crisis: under_siege"]) }),
+    Object.freeze({ text: "Duties on goods are taken here. Royal or municipal officers run it, and while the siege lasts there is little to take.", needs: Object.freeze(["crisis: under_siege"]) }), // no twin mark: reached where the two above are refused
   ]),
   "Levies charged on all trade in and out by road or harbour, collected by officials of crown or town.": Object.freeze([
-    Object.freeze({ text: "Levies charged on all trade in and out by road or harbour, collected by officials of crown or town.", needs: Object.freeze(["institution: docks"]) }),
-    Object.freeze({ text: "Levies charged on all trade in and out by road, collected by officials of crown or town.", twinOf: "Levies charged on all trade in and out by road or harbour, collected by officials of crown or town.", excludes: Object.freeze(["institution: docks"]) }),
+    Object.freeze({ text: "Levies charged on all trade in and out by road or harbour, collected by officials of crown or town.", needs: Object.freeze(["institution: docks"]), excludes: Object.freeze(["crisis: under_siege"]) }),
+    Object.freeze({ text: "Levies charged on all trade in and out by road, collected by officials of crown or town.", twinOf: "Levies charged on all trade in and out by road or harbour, collected by officials of crown or town.", excludes: Object.freeze(["institution: docks", "crisis: under_siege"]) }),
+    Object.freeze({ text: "Levies charged on trade in and out, collected by officials of crown or town. While the siege lasts there is little to collect.", needs: Object.freeze(["crisis: under_siege"]) }), // no twin mark: reached where the two above are refused
   ]),
   "Lends against pledged goods at high interest and asks no questions. The only credit open to labourers, journeymen, and anyone the banks turn away.": Object.freeze([
     Object.freeze({ text: "Lends against pledged goods at high interest and asks no questions. The only credit open to labourers, journeymen, and anyone the banks turn away.", needs: Object.freeze(["institution: bank"]) }),

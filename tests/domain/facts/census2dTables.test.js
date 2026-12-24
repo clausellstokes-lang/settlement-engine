@@ -263,11 +263,14 @@ import { QUICK_GUIDE_SIBLINGS } from '../../../src/domain/summary/settlementQuic
 // and the insurgency's note claimed powers and offices a thorp lacks; reworded, no declaration (1 → 4 cells).
 const REWORDED = new Set(['STRESS_TYPE_MAP.slave_revolt.viabilityNote', 'STRESS_TYPE_MAP.succession_void.crisisHook', 'STRESS_TYPE_MAP.succession_void.viabilityNote', 'STRESS_TYPE_MAP.insurgency.viabilityNote']);
 
+// declared after the ledger was closed: the siege's note says the water is shut, and a port's sea is not (its twin stands beside it)
+const DECLARED_SINCE = new Set(['STRESS_TYPE_MAP.under_siege.viabilityNote']);
+
 /** @param {string} name @param {Record<string, any[]>} siblings @param {object|null} root the live table (null: by text alone) */
 function siblingArm(name, siblings, root) {
   const d = ledger(name);
   const wrong = [];
-  let declaring = 0;
+  let declaring = 0; let since = 0;
   for (const pool of d.pools) for (const line of pool.lines) {
     const want = expectedDeclaration(pool, line);
     if (root) {
@@ -275,13 +278,13 @@ function siblingArm(name, siblings, root) {
       if (node !== line.text && !REWORDED.has(line.lineId)) wrong.push(`${line.lineId}: the live cell is not the ledger's text`);
     }
     const set = Object.prototype.hasOwnProperty.call(siblings, line.text) ? siblings[line.text] : null;
-    if (!(want.needs.length || want.excludes.length || want.crisis.length)) { if (set) wrong.push(`${line.lineId}: declared, the ledger does not`); continue; }
+    if (!(want.needs.length || want.excludes.length || want.crisis.length)) { if (set && !DECLARED_SINCE.has(line.lineId)) wrong.push(`${line.lineId}: declared, the ledger does not`); if (set && DECLARED_SINCE.has(line.lineId)) since++; continue; }
     declaring++;
     const have = set ? declarationOf(set[0]) : null;
     if (!have || JSON.stringify([have.needs, have.excludes, have.crisis]) !== JSON.stringify([want.needs, want.excludes, want.crisis])) wrong.push(`${line.lineId}: ${JSON.stringify(have)} ≠ ${JSON.stringify(want)}`);
     for (const twin of (set || []).slice(1)) if (twin.twinOf !== line.text) wrong.push(`${line.lineId}: a twin keyed elsewhere`);
   }
-  return { wrong, declaring, sets: Object.keys(siblings).length };
+  return { wrong, declaring, sets: Object.keys(siblings).length - since };
 }
 
 // LANDING-R2 seat E: the four sibling tables read inside one plain test (no `describe.each` parameter).
