@@ -58,7 +58,7 @@ import { formatDate } from './gallery/galleryUtils.js'; // the Gallery's day for
 // EDIT MODE ON THE MAKER'S OWN PAGE (EDIT KIT 1, unit K1): its one state, provided here and on no other page.
 import { EditKitContext } from './editKit/EditKitContext.jsx';
 import { HookNamesContext } from './dossier/HookNamesContext.jsx';
-import { hookNamesOf } from '../domain/dossier/hookNames.js';
+import { hookNamesOf } from '../domain/dossier/hookNames.js'; import { handHookNames } from './changeLog/pagesReader.js';
 import { asOneChange, rememberChange, writeLine } from '../store/lastChange.js'; import { noteStood } from '../store/stoodBefore.js'; import { gatherAfter } from '../store/lineAfter.js';
 import { useEditKitState, editKitOwnerOf, sharingWayOf, secretsSwitchOf } from './editKit/editKitState.js';
 
@@ -287,7 +287,7 @@ export default function SettlementDetail({
   const marksHidden = useStore(s => marksHiddenOf(s.displayPrefs));
   const editKit = React.useMemo(() => ((editMode || phone || marksHidden) && editKitState.editing ? { ...editKitState, editing: false, marksHidden } : editKitState), [editMode, phone, marksHidden, editKitState]);
   // THE HOOK THAT NAMES SOMEONE OF THE TOWN (the owner, 2026-12-21; HOOKS 2): drawn here, on the maker's own page alone, from the maker's own record; never stored, never served
-  const hookNames = React.useMemo(() => hookNamesOf(currentSettlement), [currentSettlement]);
+  const hookNames = React.useMemo(() => hookNamesOf(currentSettlement), [currentSettlement]); useEffect(() => handHookNames(hookNamesOf), []);
   const network = currentSettlement?.neighbourNetwork || [];
   const chronicleEntries = liveSaveEntry?.aiData?.chronicle;
 

@@ -17,9 +17,10 @@ import { compareReadings, headWords, markOwn } from '../../domain/changeLog/comp
 import { formatCount } from '../../domain/formatNumber.js';
 import { sizeName } from '../townPages/placeShown.js';
 import { TOWN_PAGE_WORDS as W } from '../../copy/townPages.js';
+import { hooksNamed } from './pagesReader.js';
 import { alsoAsTyped, townPrinted } from '../../domain/display/townPrinted.js';
 
-/** @type {{ state: State, reading: Reading } | null} */
+/** @type {{ state: State, reading: Reading, named: boolean } | null} */
 let last = null;
 /** @param {unknown} a @param {unknown} b */
 const same = (a, b) => a === b || JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
@@ -39,12 +40,13 @@ function besideThePages({ settlement: s, aiData }) {
 
 /** @param {State} state @param {ReadsPages} readDossier @returns {Promise<Reading>} */
 async function readingOf(state, readDossier) {
-  if (last && oneState(last.state, state)) return last.reading;
+  const named = hooksNamed();
+  if (last && last.named === named && oneState(last.state, state)) return last.reading;
   const drawn = await readDossier(state);
   const [head, notes] = besideThePages(state);
   const reading = { pages: [head, ...drawn.pages, notes] };
   // a page that could not be drawn is asked for again the next time
-  last = drawn.pages.some((p) => p.failed) ? null : { state, reading };
+  last = drawn.pages.some((p) => p.failed) ? null : { state, reading, named };
   return reading;
 }
 /** For a case, and for another account in the same window: nothing of a settlement is kept. */

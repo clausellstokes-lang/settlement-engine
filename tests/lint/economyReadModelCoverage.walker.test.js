@@ -169,8 +169,8 @@ const PRINT_DEFERRED = [
 /** Reaches a read-model, owns no freshness claim. Reason is mandatory. */
 const FROZEN_DEFERRED = {
   // THE CHRONICLE (CHRONICLE 2)
-  'src/components/changeLog/drawnDossier.jsx':
-    'Reads no figure of its own: it hands the services shown to the dossier\'s own name index and draws the dossier\'s own tabs, COVERED each, on a page nobody sees, so that what a change changed can be read off them; the entry made of it is dated.',
+  'src/components/changeLog/changeFacts.js':
+    'Renders nothing: it names the goods that came to a settlement\'s exports and imports, or left them, with one change; the entry that tells them is dated by the day and time of that change.',
   // THE INSTITUTIONS TAB'S HELPERS LEAF (TABS SWITCH D 1, at the tab's switch, T-19 point 2 (b)): moved byte for byte out of
   // InstitutionsTab.jsx, which re-exports them and renders the note leaf.
   'src/components/new/tabs/institutionsHelpers.js':
