@@ -28,10 +28,10 @@
  * memory of one is not; the rewording the chair's): occupation_legacy #0 to #2. That wound has no line: it says nothing.
  */
 
-/** @typedef {{ readonly id: string, readonly text: string, readonly needs: ReadonlyArray<string> }} UnspokenLine */
+/** @typedef {{ readonly id: string, readonly text: string, readonly needs: ReadonlyArray<string>, readonly excludes?: ReadonlyArray<string> }} UnspokenLine */
 
-/** @param {ReadonlyArray<{ id: string, text: string, needs: string[] }>} lines @returns {ReadonlyArray<UnspokenLine>} */
-const frozen = (lines) => Object.freeze(lines.map((l) => Object.freeze({ ...l, needs: Object.freeze([...l.needs]) })));
+/** @param {ReadonlyArray<{ id: string, text: string, needs: string[], excludes?: string[] }>} lines @returns {ReadonlyArray<UnspokenLine>} */
+const frozen = (lines) => Object.freeze(lines.map((l) => Object.freeze({ ...l, needs: Object.freeze([...l.needs]), ...(l.excludes ? { excludes: Object.freeze([...l.excludes]) } : {}) })));
 
 /** The pools by branch (the wound's tension type → its lines). */
 export const UNSPOKEN_TOPICS = Object.freeze({
@@ -59,9 +59,11 @@ export const UNSPOKEN_TOPICS = Object.freeze({
     { id: 'W5', text: 'Ask a trader here who may sell what, and the conversation goes quiet.', needs: [] },
   ]),
   'wound.external_threat': frozen([
-    { id: 'W0', text: 'How the place should answer the danger it has been warned of is argued in private, not before strangers.', needs: [] },
-    { id: 'W1', text: 'Nobody here talks openly about whether to stand, bargain or leave if the danger comes.', needs: [] },
-    { id: 'W2', text: 'The warning of danger has split people, and they do not air the split in company.', needs: [] },
+    { id: 'W0', text: 'How the place should answer the danger it has been warned of is argued in private, not before strangers.', needs: [], excludes: ['crisis: threat'] },
+    { id: 'W1', text: 'Nobody here talks openly about whether to stand, bargain or leave if the danger comes.', needs: [], excludes: ['crisis: threat'] },
+    { id: 'W2', text: 'The warning of danger has split people, and they do not air the split in company.', needs: [], excludes: ['crisis: threat'] },
+    { id: 'W3', text: 'What to do about the danger is argued in private, not before strangers.', needs: ['crisis: threat'] },
+    { id: 'W4', text: 'Nobody here talks openly about whether to hold on or to give in.', needs: ['crisis: under_siege'] },
   ]),
   'wound.resource_scarcity': frozen([
     { id: 'W0', text: 'What the place is short of, and who is to blame for it, is not discussed with strangers.', needs: [] },

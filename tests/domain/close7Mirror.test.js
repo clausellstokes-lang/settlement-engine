@@ -91,8 +91,8 @@ describe('(b) the words, and their declared conditions (R24d)', () => {
   it('K1 is the chair\'s words, after F6, with F6\'s needs and the atom; F6 excludes the atom', () => {
     const ids = DAWN_WORK.food.map((l) => l.id);
     expect(ids.indexOf('K1')).toBe(ids.indexOf('F6') + 1);
-    expect(dawnOf('K1')).toEqual({ id: 'K1', text: K1, needs: [...(dawnOf('F6')?.needs || []), ATOM] });
-    expect(dawnOf('F6')?.excludes).toEqual([ATOM]);
+    expect(dawnOf('K1')).toEqual({ id: 'K1', text: K1, needs: [...(dawnOf('F6')?.needs || []), ATOM], excludes: ['crisis: under_siege'] });
+    expect(dawnOf('F6')?.excludes).toEqual([ATOM, 'crisis: under_siege']); // both are work in the fields, which a siege stops
   });
   it('the ids are free in their pools: K2 once in the fare, K1 once in Dawn Work', () => {
     expect(Object.values(FOOD_CULTURE).flat().filter((l) => l.id === 'K2').length).toBe(1);

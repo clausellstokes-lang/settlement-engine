@@ -25,10 +25,10 @@
  * (`tests/domain/dailyLifeNewLines.test.js`).
  */
 
-/** @typedef {{ readonly id: string, readonly text: string, readonly needs: ReadonlyArray<string> }} WarningLine */
+/** @typedef {{ readonly id: string, readonly text: string, readonly needs: ReadonlyArray<string>, readonly excludes?: ReadonlyArray<string> }} WarningLine */
 
-/** @param {ReadonlyArray<{ id: string, text: string, needs: string[] }>} lines @returns {ReadonlyArray<WarningLine>} */
-const frozen = (lines) => Object.freeze(lines.map((l) => Object.freeze({ ...l, needs: Object.freeze([...l.needs]) })));
+/** @param {ReadonlyArray<{ id: string, text: string, needs: string[], excludes?: string[] }>} lines @returns {ReadonlyArray<WarningLine>} */
+const frozen = (lines) => Object.freeze(lines.map((l) => Object.freeze({ ...l, needs: Object.freeze([...l.needs]), ...(l.excludes ? { excludes: Object.freeze([...l.excludes]) } : {}) })));
 
 /** The pools by warning kind (the deriver's branch key → its lines). */
 export const CHILD_WARNINGS = Object.freeze({
@@ -60,15 +60,15 @@ export const CHILD_WARNINGS = Object.freeze({
   ]),
 
   monster_pressure: frozen([
-    { id: 'P0', text: 'the road past sundown', needs: ['route open'] },
+    { id: 'P0', text: 'the road past sundown', needs: ['route open'], excludes: ['crisis: under_siege'] },
     { id: 'P1', text: 'straying out of sight of the houses once the light starts to go', needs: ['institution: dwellings', 'tier: ≤ village'] },
-    { id: 'P2', text: 'the woods once the light goes', needs: ['timber at hand'] },
-    { id: 'P3', text: 'the far edges of the fields after dark', needs: ['institution: farmland'] },
+    { id: 'P2', text: 'the woods once the light goes', needs: ['timber at hand'], excludes: ['crisis: under_siege'] },
+    { id: 'P3', text: 'the far edges of the fields after dark', needs: ['institution: farmland'], excludes: ['crisis: under_siege'] },
     { id: 'P4', text: 'going anywhere alone after dark', needs: [] },
     { id: 'P5', text: 'going out to look for whatever is heard in the night', needs: [] },
-    { id: 'P6', text: 'following the beasts out beyond calling distance', needs: ['livestock'] },
+    { id: 'P6', text: 'following the beasts out beyond calling distance', needs: ['livestock'], excludes: ['crisis: under_siege'] },
     { id: 'P7', text: 'going down for water alone after dark', needs: ['institution: waterSource'] },
-    { id: 'P8', text: 'being outside the walls once the gates are shut', needs: ['walls', 'gate'] },
+    { id: 'P8', text: 'being outside the walls once the gates are shut', needs: ['walls', 'gate'], excludes: ['crisis: under_siege'] },
     { id: 'P9', text: 'wandering beyond the last streets after dark', needs: ['population: ≥ middling', 'tier: ≥ village'] },
     { id: 'P10', text: 'slipping out of doors once it is dark', needs: [] },
     { id: 'P11', text: 'answering any call that comes out of the dark', needs: [] },
@@ -96,9 +96,9 @@ export const CHILD_WARNINGS = Object.freeze({
   ]),
 
   bandit_raids: frozen([
-    { id: 'R0', text: 'strangers who linger at the gates', needs: ['gate'] },
+    { id: 'R0', text: 'strangers who linger at the gates', needs: ['gate'], excludes: ['crisis: under_siege'] },
     { id: 'R1', text: 'riders they do not know', needs: [] },
-    { id: 'R2', text: 'going out along the road alone', needs: ['route open'] },
+    { id: 'R2', text: 'going out along the road alone', needs: ['route open'], excludes: ['crisis: under_siege'] },
   ]),
 
   rival_neighbor: frozen([

@@ -105,30 +105,32 @@ export const OUTSIDER_IMPRESSIONS = Object.freeze({
   ]),
   /** `config.monsterThreat` 'plagued' ("Region overrun with monsters"). */
   'threat.monster_pressure.overrun': frozen([
-    { id: 'MO0', text: 'Every traveller who arrives here has something to say about the beasts in the country around.', needs: ['route open'] },
-    { id: 'MO1', text: 'People here do not travel the country around alone, and they warn visitors not to either.', needs: [] },
+    { id: 'MO0', text: 'Every traveller who arrives here has something to say about the beasts in the country around.', needs: ['route open'], excludes: ['crisis: under_siege'] },
+    { id: 'MO1', text: 'People here do not travel the country around alone, and they warn visitors not to either.', needs: [], excludes: ['crisis: under_siege'] },
     { id: 'MO2', text: 'The country around is overrun with beasts, and visitors are told so almost at once.', needs: [] },
-    { id: 'MO3', text: 'Talk of beasts on the roads is the first thing a visitor hears.', needs: [] },
-    { id: 'MO4', text: 'Visitors are asked which way they came, and whether they met anything on the way.', needs: [] },
+    { id: 'MO3', text: 'Talk of beasts on the roads is the first thing a visitor hears.', needs: [], excludes: ['crisis: under_siege'] },
+    { id: 'MO4', text: 'Visitors are asked which way they came, and whether they met anything on the way.', needs: [], excludes: ['crisis: under_siege'] },
     { id: 'MO5', text: 'People keep close to home here, for the country around is thick with beasts.', needs: [] },
   ]),
   /** `config.monsterThreat` 'frontier' ("Frontier monster pressure"). */
   'threat.monster_pressure.frontier': frozen([
     { id: 'MF0', text: 'This is frontier country, and people speak of the wild beyond as close at hand.', needs: [] },
-    { id: 'MF1', text: 'Visitors are told to keep to the roads and not to wander off them.', needs: [] },
+    { id: 'MF1', text: 'Visitors are told to keep to the roads and not to wander off them.', needs: [], excludes: ['crisis: under_siege'] },
     { id: 'MF2', text: 'People here keep an eye on the wild country and mention it often.', needs: [] },
-    { id: 'MF3', text: 'The wild is not far off, and visitors hear stories of what comes out of it.', needs: [] },
-    { id: 'MF4', text: 'Travellers here talk of beasts seen at the edge of the settled land.', needs: ['route open'] },
-    { id: 'MF5', text: 'A visitor soon learns that the country beyond is not to be walked carelessly.', needs: [] },
-    { id: 'MF6', text: 'Frontier habits show here: people go out in company and come back before dark.', needs: [] },
-    { id: 'MF7', text: 'People here are used to living close to the wild, and they tell a visitor where not to go.', needs: [] },
+    { id: 'MF3', text: 'The wild is not far off, and visitors hear stories of what comes out of it.', needs: [], excludes: ['crisis: under_siege'] },
+    { id: 'MF4', text: 'Travellers here talk of beasts seen at the edge of the settled land.', needs: ['route open'], excludes: ['crisis: under_siege'] },
+    { id: 'MF5', text: 'A visitor soon learns that the country beyond is not to be walked carelessly.', needs: [], excludes: ['crisis: under_siege'] },
+    { id: 'MF6', text: 'Frontier habits show here: people go out in company and come back before dark.', needs: [], excludes: ['crisis: under_siege'] },
+    { id: 'MF7', text: 'People here are used to living close to the wild, and they tell a visitor where not to go.', needs: [], excludes: ['crisis: under_siege'] },
     { id: 'MF8', text: 'Living this near the wild has made people watchful, and a visitor notices it.', needs: [] },
-    { id: 'MF9', text: 'People here know the wild country well, and they warn a visitor not to go far into it.', needs: [] },
+    { id: 'MF9', text: 'People here know the wild country well, and they warn a visitor not to go far into it.', needs: [], excludes: ['crisis: under_siege'] },
+    { id: 'MF10', text: 'The talk here is of beasts as well as of the army outside, and people speak of both in the same low voice.', needs: ['crisis: under_siege'] },
   ]),
   /** a monster threat from a stressor or the record's own threats. */
   'threat.monster_pressure.stressor': frozen([
-    { id: 'MS0', text: 'There are beasts and raiders about, and visitors are warned to travel in company.', needs: [] },
-    { id: 'MS1', text: 'People are wary of the roads, where beasts and raiders have both been seen.', needs: [] },
+    { id: 'MS0', text: 'There are beasts and raiders about, and visitors are warned to travel in company.', needs: [], excludes: ['crisis: under_siege'] },
+    { id: 'MS1', text: 'People are wary of the roads, where beasts and raiders have both been seen.', needs: [], excludes: ['crisis: under_siege'] },
+    { id: 'MS2', text: 'Beasts were feared in the country around before the army came, and people here still speak of both.', needs: ['crisis: under_siege'] },
   ]),
   'threat.plague.any': frozen([
     { id: 'PL0', text: 'There is sickness in the place, and visitors are kept at a polite distance.', needs: [] },
@@ -142,12 +144,13 @@ export const OUTSIDER_IMPRESSIONS = Object.freeze({
   ]),
   'threat.siege.any': frozen([
     { id: 'SI0', text: 'The place is under siege, and every stranger is looked at twice.', needs: ['crisis: under_siege'] },
-    { id: 'SI1', text: 'With enemies at hand, people here are tense and slow to trust a newcomer.', needs: [] },
+    { id: 'SI1', text: 'With enemies at hand, people here are tense and slow to trust a newcomer.', needs: [], excludes: ['crisis: under_siege'] },
     { id: 'SI2', text: 'The siege is the first thing anyone talks about, and the last.', needs: ['crisis: under_siege'] },
   ]),
   'threat.bandit_raids.any': frozen([
-    { id: 'BR0', text: 'People are wary of the roads, where raiders have been at work.', needs: [] },
-    { id: 'BR1', text: 'Visitors are asked about the road and whether anyone followed them.', needs: [] },
+    { id: 'BR0', text: 'People are wary of the roads, where raiders have been at work.', needs: [], excludes: ['crisis: under_siege'] },
+    { id: 'BR1', text: 'Visitors are asked about the road and whether anyone followed them.', needs: [], excludes: ['crisis: under_siege'] },
+    { id: 'BR2', text: 'Raiders were at work on the roads before the army came, and people here still talk of them.', needs: ['crisis: under_siege'] },
   ]),
   'threat.rival_neighbor.any': frozen([
     { id: 'RN0', text: 'There is bad blood with a neighbouring place, and it comes up in conversation soon enough.', needs: [] },
@@ -192,7 +195,7 @@ export const OUTSIDER_IMPRESSIONS = Object.freeze({
    * `threat.unrest.order`, said only here). */
   'services.defense': frozen([
     { id: 'D0', text: 'The watch is stretched thin, and a visitor can tell.', needs: ['watch'] },
-    { id: 'D1', text: 'Nobody stands guard here, and a visitor walks in unchallenged.', needs: [], excludes: ['guardPresence'] },
+    { id: 'D1', text: 'Nobody stands guard here, and a visitor walks in unchallenged.', needs: [], excludes: ['guardPresence', 'crisis: under_siege', 'crisis: occupied', 'crisis: plague_onset'] },
     { id: 'D2', text: 'Its defences are thin, and a visitor sees how little stands ready.', needs: [] },
     { id: 'D3', text: 'There is little here to keep order, and a visitor can see it.', needs: [] },
     { id: 'D4', text: 'Keeping the peace here rests on goodwill more than on any force.', needs: [] },
@@ -212,10 +215,13 @@ export const OUTSIDER_IMPRESSIONS = Object.freeze({
   ]),
   /** one of the keyed options of the second part at a place with no real threat. */
   ordinary: frozen([
-    { id: 'O0', text: 'The settlement reads to outsiders as ordinary. Quiet streets, predictable bells, faces that don\'t yet know yours.', needs: ['tier: ≥ village', 'sacredHouse'] },
-    { id: 'O1', text: 'Outsiders find the place ordinary: quiet, unremarkable, and in no hurry.', needs: [] },
-    { id: 'O2', text: 'Nothing about the place strikes a visitor as out of the way.', needs: [] },
-    { id: 'O3', text: 'A visitor finds nothing much to remark on, which suits the people here.', needs: [] },
+    { id: 'O0', text: 'The settlement reads to outsiders as ordinary. Quiet streets, predictable bells, faces that don\'t yet know yours.', needs: ['tier: ≥ village', 'sacredHouse'], excludes: ['crisis: migration', 'crisis: succession'] },
+    { id: 'O1', text: 'Outsiders find the place ordinary: quiet, unremarkable, and in no hurry.', needs: [], excludes: ['crisis: migration', 'crisis: succession'] },
+    { id: 'O2', text: 'Nothing about the place strikes a visitor as out of the way.', needs: [], excludes: ['crisis: migration', 'crisis: succession'] },
+    { id: 'O3', text: 'A visitor finds nothing much to remark on, which suits the people here.', needs: [], excludes: ['crisis: migration', 'crisis: succession'] },
+    { id: 'O4', text: 'A visitor hears about the newcomers before anything else.', needs: ['migration: influx'] },
+    { id: 'O5', text: 'A visitor hears about the empty houses before anything else.', needs: ['migration: exodus'] },
+    { id: 'O6', text: 'A visitor soon hears that nobody can say who will be in charge next year.', needs: ['crisis: succession'] },
   ]),
 });
 

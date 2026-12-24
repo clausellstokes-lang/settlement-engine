@@ -259,11 +259,12 @@ export const RECENT_CHANGES = Object.freeze({
     { id: 'T1', text: 'More beasts are being seen near the place than anyone likes.', needs: [], excludes: ['crisis: monster_pressure'] },
   ]),
   'threat.monster_pressure.overrun.realized': frozen([
-    { id: 'T0', text: 'Beasts have overrun the country around, and nobody travels alone any more.', needs: [] },
-    { id: 'T1', text: 'The country around is overrun with beasts, and the roads are dangerous.', needs: [] },
+    { id: 'T0', text: 'Beasts have overrun the country around, and nobody travels alone any more.', needs: [], excludes: ['crisis: under_siege'] },
+    { id: 'T1', text: 'The country around is overrun with beasts, and the roads are dangerous.', needs: [], excludes: ['crisis: under_siege'] },
     { id: 'T2', text: 'Beasts now roam the country around, and people keep close to home.', needs: [] },
-    { id: 'T3', text: 'Travel has become dangerous: the land around is thick with beasts.', needs: [] },
-    { id: 'T4', text: 'People go out only in company now, for the beasts are everywhere.', needs: [] },
+    { id: 'T3', text: 'Travel has become dangerous: the land around is thick with beasts.', needs: [], excludes: ['crisis: under_siege'] },
+    { id: 'T4', text: 'People go out only in company now, for the beasts are everywhere.', needs: [], excludes: ['crisis: under_siege'] },
+    { id: 'T5', text: 'Beasts have overrun the country beyond the camp, and nobody here can say what is left of the farms.', needs: ['crisis: under_siege'] },
   ]),
   'threat.monster_pressure.frontier.imminent': frozen([
     { id: 'T0', text: 'Beasts from the wild are coming closer, and people are uneasy.', needs: [], excludes: ['crisis: monster_pressure'] },
@@ -278,7 +279,7 @@ export const RECENT_CHANGES = Object.freeze({
     { id: 'T1', text: 'More beasts and raiders are about than anyone likes.', needs: [], excludes: ['crisis: monster_pressure'] },
   ]),
   'threat.monster_pressure.stressor.realized': frozen([
-    { id: 'T0', text: 'Beasts and raiders have struck, and the roads are no longer safe.', needs: [] },
+    { id: 'T0', text: 'Beasts and raiders have struck, and the roads are no longer safe.', needs: [], excludes: ['crisis: under_siege'] },
     { id: 'T1', text: 'The country around is in the hands of beasts and raiders.', needs: [] },
   ]),
   'threat.plague.any.imminent': frozen([
@@ -308,11 +309,11 @@ export const RECENT_CHANGES = Object.freeze({
   ]),
   'threat.bandit_raids.any.imminent': frozen([
     { id: 'T0', text: 'Raiders have been seen nearby, and people are wary.', needs: [] },
-    { id: 'T1', text: 'Raiders are close, and the roads are being watched.', needs: [] },
+    { id: 'T1', text: 'Raiders are close, and the roads are being watched.', needs: [], excludes: ['crisis: under_siege'] },
   ]),
   'threat.bandit_raids.any.realized': frozen([
     { id: 'T0', text: 'Raiders have struck the place, and people are counting the cost.', needs: [] },
-    { id: 'T1', text: 'The raiders have come, and the roads are no longer safe.', needs: [] },
+    { id: 'T1', text: 'The raiders have come, and the roads are no longer safe.', needs: [], excludes: ['crisis: under_siege'] },
   ]),
   'threat.rival_neighbor.any.imminent': frozen([
     { id: 'T0', text: 'Relations with a neighbouring place have soured to the edge of open conflict.', needs: [] },

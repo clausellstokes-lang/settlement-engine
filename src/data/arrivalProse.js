@@ -429,7 +429,7 @@ export const ARRIVAL_PEOPLE = Object.freeze({
     { text: () => 'Loaves of dark rye are carried home under arms, still warm from somebody\'s oven.', excludes: ['crisis: hunger'] },
   ],
   latin: [
-    { text: () => 'A patron moves through the crowd with clients at their heels, greeting people by name.', needs: ['tier: ≥ town'], crisis: ['any'] }, // W2-FIX-DATA: a crowd and a patron's clients (c09 at 33)
+    { text: () => 'A patron moves through the crowd with clients at their heels, greeting people by name.', needs: ['tier: ≥ town'], excludes: ['crisis: plague_onset'], crisis: ['any'] }, // W2-FIX-DATA: a crowd and a patron's clients (c09 at 33)
     { text: () => "A notary's clerk hurries past with a satchel of contracts.", needs: ['tier: ≥ town', 'legal house'], crisis: ['any'] }, // BAR5-THINGS (LAW 4): a notary where a house of written law stands // W2-FIX-DATA: a notary's trade (c03 at 9)
     { text: () => 'People argue politics in the open, loudly, and seem to enjoy it.', excludes: ['crisis: occupied', 'crisis: under_siege'], crisis: ['any'] }, // W2-FIX-DATA-5 (ww-473): not with the enemy at the walls
     { text: () => 'A benefactor\'s name is carved fresh above a mended well, and people make sure you notice it.', crisis: ['any'] },
@@ -439,7 +439,8 @@ export const ARRIVAL_PEOPLE = Object.freeze({
     { text: () => "A family's name is painted on a new bench by the road, so that everyone who sits on it knows whom to thank.", crisis: ['any'] },
   ],
   celtic: [
-    { text: () => 'A poet holds a small crowd by the well, and nobody hurries the telling along.', crisis: ['any'] },
+    { text: () => 'A poet holds a small crowd by the well, and nobody hurries the telling along.', excludes: ['crisis: plague_onset'], crisis: ['any'] },
+    { text: () => 'A poet tells a tale from a doorway, and the neighbours listen from their own.', twinOf: 'A poet holds a small crowd by the well, and nobody hurries the telling along.', needs: ['crisis: plague_onset'], crisis: ['any'] },
     { text: () => 'A household feeds passing travellers at its door, and makes sure everyone sees it doing so.', excludes: ['crisis: hunger'], crisis: ['any'] },
     { text: () => 'Greetings are called across the lane, and every greeting comes with a question about family.', crisis: ['any'] },
     { text: () => 'An elder listens to two neighbours by a gate and says nothing until both are finished.', crisis: ['any'] }, // BAR6-SCENES (LAW 5 widened, the office class): no judge named where the roster holds no court (VETOABLE wording)
@@ -473,7 +474,7 @@ export const ARRIVAL_PEOPLE = Object.freeze({
   ],
   slavic: [
     { text: () => 'Smoke rises from a household oven, and a neighbour stops in to share its warmth.', crisis: ['any'] }, // BAR2-PLACES (PL1's class): no shared oven claimed, and no bread (true under a famine too, so no condition is added and no draw moves); was "Smoke rises from a shared oven, and neighbours queue to bake together."
-    { text: () => 'People gather at the well, and the news of the whole place passes through it.', crisis: ['any'] },
+    { text: () => 'People gather at the well, and the news of the whole place passes through it.', excludes: ['crisis: plague_onset'], crisis: ['any'] },
     { text: () => 'Strings of dried mushrooms hang in the doorways beside barrels of pickled cabbage.', excludes: ['crisis: hunger'], crisis: ['any'] },
     { text: () => 'A work party heads out together, singing, with tools on their shoulders.', excludes: ['crisis: under_siege'], crisis: ['any'] }, // BAR6-SCENES (LAW 7 rule 7d; REVIEW-WIDE-6 C94460): nobody heads out under a siege
     { text: () => 'A work party gathers with tools on their shoulders, to shore up whatever needs it.', twinOf: 'A work party heads out together, singing, with tools on their shoulders.', needs: ['crisis: under_siege'], crisis: ['any'] }, // BAR6-SCENES (7d): its twin under the siege // BAR7-SCENES (item 4, LOW; REVIEW-BAR-6 C19996): reworded from "… gathers inside the defences …" (a besieged hamlet with no wall, garrison or watch printed it): no defence is named
@@ -657,7 +658,7 @@ export const ARRIVAL_MEMORIES = Object.freeze({
   pilgrimage_surge: [
     // BAR5-THINGS (LAW 5: the static inventory's `outside`): pilgrims passing now are a siege's to deny; the badges and the
     // worn road are years past, true in any crisis, and say so
-    { text: () => 'Pilgrims still pass through on the old route, and the stalls along the road still sell to them.', needs: ['market'], excludes: ['crisis: under_siege'], crisis: ['any'] },
+    { text: () => 'Pilgrims still pass through on the old route, and the stalls along the road still sell to them.', needs: ['market'], excludes: ['crisis: under_siege', 'crisis: plague_onset'], crisis: ['any'] },
     { text: () => 'Pilgrim badges are nailed above doorways, collected over years.', crisis: ['any'] },
     { text: () => 'The road in is worn smooth by pilgrim feet.', crisis: ['any'] },
   ],

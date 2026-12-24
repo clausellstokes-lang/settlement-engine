@@ -46,10 +46,10 @@
  * each appended at its branch's end, its keyed pick unchanged (`tests/domain/dailyLifeNewLines.test.js`).
  */
 
-/** @typedef {{ readonly id: string, readonly text: string, readonly needs: ReadonlyArray<string> }} ResentmentLine */
+/** @typedef {{ readonly id: string, readonly text: string, readonly needs: ReadonlyArray<string>, readonly excludes?: ReadonlyArray<string> }} ResentmentLine */
 
-/** @param {ReadonlyArray<{ id: string, text: string, needs: string[] }>} lines @returns {ReadonlyArray<ResentmentLine>} */
-const frozen = (lines) => Object.freeze(lines.map((l) => Object.freeze({ ...l, needs: Object.freeze([...l.needs]) })));
+/** @param {ReadonlyArray<{ id: string, text: string, needs: string[], excludes?: string[] }>} lines @returns {ReadonlyArray<ResentmentLine>} */
+const frozen = (lines) => Object.freeze(lines.map((l) => Object.freeze({ ...l, needs: Object.freeze([...l.needs]), ...(l.excludes ? { excludes: Object.freeze([...l.excludes]) } : {}) })));
 
 /** The pools by branch (the grievance the record holds → its lines). */
 export const COMMONER_RESENTMENTS = Object.freeze({
@@ -90,8 +90,8 @@ export const COMMONER_RESENTMENTS = Object.freeze({
   ]),
   /** a live popular-uprising tension (`facts/uprising.js`): the common people pressing those in charge. */
   uprising: frozen([
-    { id: 'U0', text: 'Working people are pressing {gov} for a fairer deal, and they do not keep quiet about it.', needs: ['government named'] },
-    { id: 'U1', text: 'The common people have demands of {gov}, and they want them heard.', needs: ['government named'] },
+    { id: 'U0', text: 'Working people are pressing {gov} for a fairer deal, and they do not keep quiet about it.', needs: ['government named'], excludes: ['crisis: occupied'] },
+    { id: 'U1', text: 'The common people have demands of {gov}, and they want them heard.', needs: ['government named'], excludes: ['crisis: occupied'] },
     { id: 'U2', text: 'Many here feel they have asked {gov} for fair treatment for long enough.', needs: ['government named'] },
   ]),
 });
