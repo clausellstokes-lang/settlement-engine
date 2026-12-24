@@ -708,7 +708,7 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
     return outputs.length === (chain.outputs || []).length
       ? chain
       : { ...chain, outputs };
-  }).filter(chain => generationWorldLaw.allowsGeneratedContent(chain.label)); if (hasGoodsAccount(config)) lineSupplyAtSeam({ tier, institutions, roster: drawnRoster, config: { ...config, tradeRouteAccess: tradeRoute }, foodSecurity: _foodSec, activeChains: activeChainsList }); // what each line lacks, by the account of goods
+  }).filter(chain => generationWorldLaw.allowsGeneratedContent(chain.label)); const goodsTerm = !hasGoodsAccount(config) ? null : goodsAtSeam({ tier, institutions, roster: drawnRoster, config: { ...config, tradeRouteAccess: tradeRoute }, foodSecurity: _foodSec, activeChains: activeChainsList }); // what each line lacks and what the trade is worth to the place, by the account of goods
   const chainStresses = (config.stressTypes || []).concat(config.intendedStressTypes || []);
   const chainExports = deriveExportsFromChains(
     activeChainsList,
@@ -831,9 +831,9 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
     config,
     drawnRoster === institutions ? instNames : resolveNativeEconomicInputs(config, drawnRoster).institutionNames, // STAPLE BUILD 6: its names
     incomeNormalized,
-    _foodSec,
+    _foodSec, goodsTerm,
   );
-  const { prosperity, prosperityStanding } = deriveProsperityLabels(baseProsperity, standingBaseProsperity(tier, tradeRoute, drawnRoster, config, drawnRoster === institutions ? instNames : resolveNativeEconomicInputs(config, drawnRoster).institutionNames, incomeNormalized), config, drawnRoster); dropLuxuryWhereNoCoin(primaryImports, prosperity, tier); // COHERENCE-UPKEEP-5 (R3): beside the printed label, the label with no crisis in force, the one draw replayed
+  const { prosperity, prosperityStanding } = deriveProsperityLabels(baseProsperity, standingBaseProsperity(tier, tradeRoute, drawnRoster, config, drawnRoster === institutions ? instNames : resolveNativeEconomicInputs(config, drawnRoster).institutionNames, incomeNormalized, goodsTerm), config, drawnRoster); dropLuxuryWhereNoCoin(primaryImports, prosperity, tier); // COHERENCE-UPKEEP-5 (R3): beside the printed label, the label with no crisis in force, the one draw replayed
   // TAIL-DEFECON-4 (03703, X9 03932): a trade that 'thrives' and 'draws customers from surrounding settlements' is not
   // said of a place whose own label is Subsistence, Struggling or Poor; it keeps the alchemist's existing plain line.
   // The label is derived AFTER trueIncomeDesc (above), and nothing between reads a desc. No draw.
@@ -886,7 +886,7 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
 import { speakTierNoun } from '../../domain/display/stateProse/stateProseKernel.js'; import { tierNounFor } from '../../domain/display/stateProse/weaveBlock.js'; // at the END on purpose: this file's writes are cited by LINE; the Gate Tolls line speaks the tier noun (lane TIER-NOUN-POOLS, tests/generators/tierNounPoolDraws.test.js)
 import { buildPrimaryTradeLists, dropLuxuryWhereNoCoin, keepServicesKnownAbroad, sayHowLittleGrain } from './primaryTradeLists.js'; // at the END for the same reason: the pre-chain trade lists, extracted for the cohesion ceiling (LANDING-3)
 import { excludedHere, seatForcedExports } from './forcedExports.js'; // at the END for the same reason
-import { keepOf, boughtShare } from '../../domain/facts/keep.js'; import { hasGoodsAccount } from '../../domain/fortune/fortuneLaw.js'; import { lineSupplyAtSeam } from './goodsAtSeam.js';
+import { keepOf, boughtShare } from '../../domain/facts/keep.js'; import { hasGoodsAccount } from '../../domain/fortune/fortuneLaw.js'; import { goodsAtSeam } from './goodsAtSeam.js';
 import { goodsOnlyRefusedChainsMake } from '../../domain/chainYield.js'; // at the END for the same reason: COHERENCE-AGREE-6 (F2), the export bonus asks the one predicate
 
 // UPKEEP-12 (#115, the chair's step 3): an income line that names a house reads the roster. The Arcane Industry gate

@@ -83,6 +83,8 @@ const COMPLIANT_RE = /institutionRoster|_worldPulseInactive/;
 const RUIN_AGNOSTIC_EXEMPT = Object.freeze({
   // SURVEY S-A-2 (2026-11-28): a COPY of every house, ruins included, each carrying the description its page prints; aggregates nothing
   'src/domain/display/printRecord.js': 'display — the print copy of the roster (every house as stored, its description re-answered); no count, no provider read',
+  // THE ACCOUNT OF GOODS (2026-12-24)
+  'src/domain/seat/pricedHousesHere.js': 'withholding lookup (as playersFeedAtRest.js below): drops from a reader\'s copy the stored rows of the houses that copy does not list; it must see every house the copy lists, ruined or standing, as its twin on the server does (migration 264); it counts none and prices nothing; pinned by tests/domain/display/pricedHousesUnsaid.test.js (the ruined house)',
   'src/domain/display/playersFeedAtRest.js': 'withholding lookup (RULED EXEMPT BY THE CHAIR, 2026-12-05) — a file made for players is made from the same record as the players\' page at rest: a WITHHOLDING lookup must see every house the owner\'s record holds, ruined or standing, so that a ruined house\'s name is withheld as a standing one\'s is; pinned by tests/security/playerBookFeedAtRest.test.js (the ruined house)',
   'src/domain/display/institutionDescShown.js': 'name-lookup (RULED EXEMPT BY THE CHAIR, 2026-11-28, the category of impairedListShown.js and edit/pools.js) — S-A-5: finds the roster rows of the houses whose DM-edited description it reads (by catalogue id + name), so a copy of a house prints the DM\'s words; it sums nothing and credits no capacity; it counts a ruined house\'s identity too, which keeps the fail-closed rule (an identity two houses share, ruined or live, answers neither)',
   // ── CURES AFTER 20, R6 (the chair's ruling of 2026-12-20; the town merge's files) ──────────────────────────────────────────────
@@ -737,7 +739,9 @@ describe('ruin-filter roster ratchet (structural-prevention Pattern 2)', () => {
     // a name-lookup), townEdit/pushedPowers.js (81215189b, COMPLIANT), seat/crisisMovesUnsaid.js (b077d8c03, EXEMPT above) and institutions/houseBonds.js (81215189b), which reads the raw
     // roster and is neither: it is NOT exempted here, the arm above stays red on it until its read goes through the ruin filter.
     // DIAL 2 (2026-12-23, the chair's cure b): 150 -> 149, houseBonds.js reads no raw roster now, it asks liveInstitutions. Read from this arm's own failure ("expected 149 to be 150").
-    expect(readers.length).toBe(149);
+    // THE ACCOUNT OF GOODS (2026-12-24): 149 -> 150, seat/pricedHousesHere.js (EXEMPT above). supply/goodsTownInputs.js, supply/settlePrices.js and
+    // supply/supplyMarks.js read no raw roster: each asks liveInstitutions. Read from this arm's own failure.
+    expect(readers.length).toBe(150);
   });
 
   test('exempt honesty: every exempt entry still reads .institutions and is not already compliant', () => {

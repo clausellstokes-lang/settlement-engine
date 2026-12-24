@@ -13,7 +13,7 @@ const town = () => ({
   availableServices: { legal: [{ name: 'A hearing', institution: 'Town hall', price: 'double' }] },
   economicState: {
     priceSteps: [{ ware: 'paper', step: 'double' }],
-    offerSteps: [{ name: 'Thief for hire', institution: GUILD, step: 'double' }, { name: 'A task', institution: 'Town hall', step: 'double' }],
+    offerSteps: [{ name: 'Thief hire', institution: GUILD, step: 'double' }, { name: 'A task', institution: 'Town hall', step: 'double' }],
     supplyMarks: [{ house: GUILD, state: 'short', wares: ['paper'] }, { house: 'Town hall', state: 'short', wares: ['paper'] }],
   },
 });
@@ -28,5 +28,10 @@ describe('the prices and the wants of a hidden house', () => {
   });
   it('a settlement whose powers are all shown keeps its rows', () => {
     expect(told(readerFaceOf(town()))).toEqual([[GUILD, 'Town hall'], [GUILD, 'Town hall']]);
+  });
+  it('a ruined house that the page lists keeps the rows the record holds of it, as its maker sees them', () => {
+    const more = town();
+    Object.assign(more.institutions[1], { status: 'ruined', _worldPulseInactive: true });
+    expect(told(projectShareVeil(more, writeShareVeil(null, {})))).toEqual([['Town hall'], ['Town hall']]);
   });
 });

@@ -192,6 +192,8 @@ export const GOODS_NUMBERS = frozen({
   handsWeight: 0.4, fewestHands: .25, mostHands: 2,
   /** In the balance of a place: what a ware made of the harvest counts, and from which part of places a service is missed. */
   cropWeight: .25, commonFrom: .5,
+  /** By size: the balance of goods and services of a middle place in calm times (from a hamlet up), and half the width in which eight of ten lie. */
+  balanceTerm: .5, balanceMiddle: [2, -2.5, -15, -36.7, -21.9, -19.1], balanceHalfWidth: [6.4, 13.5, 9.7, 14.7, 20.4, 12.4],
   /** A crisis that makes a service wanted this many times over leaves nobody hands to spare. */
   askedByAll: 3,
   /** The least of a service that is left where what it can't do without is missing. */
