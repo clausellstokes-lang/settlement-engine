@@ -69,9 +69,9 @@ describe('fetchGalleryReactionState', () => {
     expect(supabase.rpc).toHaveBeenCalledWith('get_gallery_reaction_state', { target_settlement_id: 'id-1' });
   });
 
-  it('fails quiet (empty state) on error or missing id', async () => {
+  it('says a failed read is not read (null, never "none picked"), and fails quiet on a missing id', async () => {
     supabase.rpc.mockResolvedValueOnce({ data: null, error: { message: 'boom' } });
-    expect(await fetchGalleryReactionState('id-1')).toEqual({ counts: {}, mine: {} });
+    expect(await fetchGalleryReactionState('id-1')).toBeNull();
     expect(await fetchGalleryReactionState(null)).toEqual({ counts: {}, mine: {} });
   });
 });

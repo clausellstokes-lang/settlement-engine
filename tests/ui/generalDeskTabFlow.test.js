@@ -1242,7 +1242,7 @@ describe('DS-POP-3 DRAWS ON THE OVERVIEW TAB — and is silent for a free viewer
     expectPresentThenAbsent(priv, pub, DIRECTION, 'DS-POP-3 (overview.populationDirection)');
     // The DATUM survives: the head count and the access word above it keep their own words.
     expect(pub).toContain('population ');
-    expect(pub).toContain('road');
+    expect(pub).toContain('Road');
   });
 
   test('⛔ AN UNREAD RING DRAWS NOTHING — the default this block would otherwise have been', () => {

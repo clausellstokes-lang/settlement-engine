@@ -242,7 +242,7 @@ describe('(g) the form\'s source holds no reading of its own', () => {
 
 describe('(h) the narrated line follows the drawn switch', () => {
   const AI = { narrativeMode: 'narrated' };
-  test('Yes drawn: the line that says private content is still removed; No drawn over a stored Yes: the open line', async () => {
+  test('Yes drawn: the line that says private content is still removed; No drawn over a stored Yes, for an open eye alone: the line that promises no Guidance', async () => {
     await mount(row(false, null, { gallery_share_narrated: true }), AI);
     const line = () => document.querySelector('[data-sharing-narrated-line]')?.textContent;
     expect(drawnAs()).toEqual(['true', 'false']);
@@ -250,7 +250,7 @@ describe('(h) the narrated line follows the drawn switch', () => {
     cleanup();
     await mount(row(false, veil({ address: SECRET('zq-b'), hidden: false }), { gallery_share_narrated: true }), AI);
     expect(drawnAs()).toEqual(['false', 'true']);
-    expect(line()).toBe(SHARING.narratedOnOpen);
+    expect(line()).toBe(SHARING.narratedOnEyes);
   });
 });
 

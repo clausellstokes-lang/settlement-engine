@@ -147,7 +147,7 @@ describe('the closed lists follow what they are lists of', () => {
   });
   test('the kinds of part and the reasons of a refused forge', () => {
     expect(CODES_OF.partCode).toEqual(expect.arrayContaining([...Object.keys(PART_KINDS), ...Object.keys(CARD_KINDS)].map(snake)));
-    const notOfTheForge = ['reroll_too_large', 'reroll_failed', 'staff_only', 'realm_needs_tablet', 'narrate_needs_town', 'account_inactive_reroll'];
+    const notOfTheForge = ['reroll_too_large', 'reroll_failed', 'reroll_signed_out', 'staff_only', 'realm_needs_tablet', 'narrate_needs_town', 'account_inactive_reroll'];
     expect(CODES_OF.forgeReason).toEqual(expect.arrayContaining(Object.values(REFUSAL_REASONS).map(snake).filter((r) => !notOfTheForge.includes(r))));
   });
   test('the lines of the bookmark', () => {

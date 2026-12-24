@@ -43,7 +43,7 @@ const leaves = (node, acc = []) => {
 function foodLine(town) {
   const vm = buildViewModel({ settlement: town, dmView: true });
   const lines = leaves(IdentityDailyLife({ settlement: town, narrativeMode: false, vm, stateProse: null }));
-  expect(lines.filter((l) => l === 'Daily life'), 'the chapter and its part are on this render').toHaveLength(2);
+  expect(lines.filter((l) => l === 'Daily life'), 'the chapter is on this render, its title said once').toHaveLength(1);
   return { line: lines.find((l) => l === FEEDS || l === MEETS || l === 'FOOD BALANCE' || l === 'Food balance') ?? null, fb: vm.daily.foodBalance };
 }
 

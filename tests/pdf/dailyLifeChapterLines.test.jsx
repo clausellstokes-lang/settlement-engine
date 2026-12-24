@@ -86,26 +86,21 @@ const tabLines = (rec) => {
 /** The chapter, as `SettlementPDF.jsx` mounts it. @param {any} rec */
 const chapter = (rec) => IdentityDailyLife({ settlement: rec, narrativeMode: false, vm: buildViewModel({ settlement: rec, dmView: true }), stateProse: null });
 
-/** The chapter's printed Daily Life lines: the Text elements that follow the Daily life label in its block. @param {any} el @returns {string[]} */
+/**
+ * The chapter's printed Daily Life lines: the Text elements keyed `dl-` in the one View that holds them. (The chapter's own title
+ * names them; the small heading that said it again left with the third pass of the words.) @param {any} el @returns {string[]}
+ */
 const chapterLines = (el) => {
+  const isLine = (/** @type {any} */ k) => k && k.type === Text && /^dl-\d+$/.test(String(k.key));
   /** @param {any} n @returns {any} */
   const find = (n) => {
     if (n == null || typeof n !== 'object') return null;
     if (Array.isArray(n)) { for (const c of n) { const f = find(c); if (f) return f; } return null; }
     const kids = [n.props?.children].flat(Infinity);
-    if (n.type === View && kids.some((k) => k && k.type === Text && k.props?.children === 'Daily life')) return kids;
+    if (n.type === View && kids.some(isLine)) return kids;
     return find(n.props?.children);
   };
-  const kids = find(el);
-  if (!kids) return [];
-  const at = kids.findIndex((k) => k && k.type === Text && k.props?.children === 'Daily life');
-  /** @type {string[]} */ const out = [];
-  for (const k of kids.slice(at + 1)) {
-    if (k == null || k === false) continue;
-    if (k.type !== Text) break;
-    out.push(String(k.props.children));
-  }
-  return out;
+  return (find(el) || []).filter(isLine).map((/** @type {any} */ k) => String(k.props.children));
 };
 
 /** Every text leaf of the rendered chapter. @param {any} node @param {string[]} acc @returns {string[]} */

@@ -82,7 +82,7 @@ describe('the ties and the hooks', () => {
 describe('daily life and the past', () => {
   test('1560: the chapter gives no third account of the food', () => {
     const printed = lines(IdentityDailyLife, { daily: { ...vm.daily, hasPassages: false, foodBalance: { deficit: 40, surplus: 0 } } });
-    expect(printed.filter((l) => l === 'Daily life')).toHaveLength(2); // the chapter's name and its part's
+    expect(printed.filter((l) => l === 'Daily life')).toHaveLength(1); // anchored: the chapter's one title stands on this render
     expect(printed.join('\n')).not.toMatch(/eat less than they need|FOOD BALANCE/); // anchored: the chapter's paragraphs are on this render
   });
 
