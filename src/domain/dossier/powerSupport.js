@@ -186,6 +186,7 @@ export function backingArchetypeOf(faction) {
  * council does not hoover up both halves of every market.
  * @param {SupportSettlement} settlement
  */
+const isBloc = (/** @type {any} */ f) => typeof f?.of === 'string' && f.of !== ''; // a bloc or a movement leans on a power (blocRows.js)
 function powerIndex(settlement) {
   const factions = Array.isArray(settlement?.powerStructure?.factions) ? settlement.powerStructure.factions : [];
   const ruler = nameOf(governingFactionOf(settlement)) || null;
@@ -194,7 +195,7 @@ function powerIndex(settlement) {
   const roster = new Map();
   /** @type {Map<string, string>} */
   const archByName = new Map();
-  /** @type {Map<string, { name: string, power: number }>} */
+  /** @type {Map<string, { name: string, power: number, bloc: boolean }>} */
   const leaders = new Map();
   for (const f of factions) {
     const name = nameOf(f);
@@ -205,7 +206,8 @@ function powerIndex(settlement) {
     if (name === ruler) continue;
     const power = Number(f.power) || 0;
     const cur = leaders.get(arch);
-    if (!cur || power > cur.power) leaders.set(arch, { name, power });
+    const bloc = isBloc(f);
+    if (!cur || (cur.bloc && !bloc) || (cur.bloc === bloc && power > cur.power)) leaders.set(arch, { name, power, bloc });
   }
   const rulerArch = ruler ? archByName.get(ruler) : undefined;
   /** @param {string} arch @returns {string | null} */
@@ -213,8 +215,8 @@ function powerIndex(settlement) {
     // the seat takes the government share; with no seat marked, the leading civic faction does
     if (arch === A.GOVERNMENT) return ruler || leaders.get(arch)?.name || null;
     const led = leaders.get(arch);
-    if (led) return led.name;
-    return ruler && rulerArch === arch ? ruler : null;
+    if (led && !led.bloc) return led.name;
+    return ruler && rulerArch === arch ? ruler : led?.name ?? null;
   };
   /** @param {string} name @returns {string} */
   const archOf = (name) => archByName.get(name) || A.OTHER;

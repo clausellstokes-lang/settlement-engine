@@ -21,6 +21,8 @@ import { crisisFigures } from './crisisFigures.js';
 import { FOLK_WEIGHT, OCCUPIER_ABOVE_FOLK, OFFICE_WEIGHT, oldOrderOf, seatOf, strongMagicWeight } from '../../domain/seat/seatContest.js';
 import { nativeSemanticName } from '../../domain/content/customContentSemanticAuthority.js';
 import { GRID_POWER_OF_ROW, rowNameOf } from '../../domain/seat/majorPowers.js';
+import { isCriminalInstitution } from '../../domain/corruption.js';
+import { backingRowFor } from '../../data/institutionBacking.js';
 
 export { rowNameOf };
 
@@ -46,6 +48,49 @@ export const HOLDER_LINES = Object.freeze({
   folk: 'Ordinary residents trusted with the common business; they rule for no lord, guild or temple.',
   occupiers: 'An outside force that took the place and keeps it.',
 });
+
+/** WHAT INSTITUTIONS USUALLY GIVE EACH KIND OF POWER, by size: what a power's support is read against. @type {Readonly<Record<string, Readonly<Record<string, number>>>>} */
+const USUAL_WEIGHT = Object.freeze({
+  thorp: Object.freeze({ government: 2.4, noble: 0.8, merchant: 0.5, craft: 0, military: 0.1, religious: 1.2, arcane: 0 }),
+  hamlet: Object.freeze({ government: 2.4, noble: 2.1, merchant: 2.2, craft: 0.8, military: 0.3, religious: 1.3, arcane: 0 }),
+  village: Object.freeze({ government: 2.7, noble: 2.6, merchant: 3, craft: 4.1, military: 0.4, religious: 4.7, arcane: 0.2 }),
+  town: Object.freeze({ government: 11.2, noble: 1.3, merchant: 10.2, craft: 12.5, military: 3.2, religious: 4.7, arcane: 0.9 }),
+  city: Object.freeze({ government: 24.5, noble: 2.6, merchant: 26.2, craft: 25.4, military: 11.5, religious: 9.9, arcane: 5.4 }),
+  metropolis: Object.freeze({ government: 33.2, noble: 6.7, merchant: 36.8, craft: 30.2, military: 12.1, religious: 14.4, arcane: 9.6 }),
+});
+/** The slider counts in full from three quarters of the usual weight (one institution's at least), and for a quarter where a power has next to none. */
+const NEED = 0.75, WITHOUT_HOUSES = 0.25;
+/** How much of the distance between a power's part of the support and the usual part its figure takes. */
+const HOUSES_PULL = 0.6;
+
+/**
+ * A POWER'S FIGURE FOLLOWS ITS INSTITUTIONS (the owner's order of 2026-12-23; crime and what a crisis raises keep their own rules). The
+ * slider's figure is counted as far as the power has institutions to act through, then moves by how far its part of all support stands
+ * from the usual part for the size. No draw. In place.
+ * @param {Row[]} factions @param {ReadonlyMap<Row, number>} calm @param {number} folk the Elders' or the Officials' own weight
+ * @param {{ institutions: Array<any>, tier: string, magic: number }} at @returns {number} the folk's weight with their institutions
+ */
+function weighByHouses(factions, calm, folk, { institutions, tier, magic }) {
+  const rows = factions.filter((f) => calm.has(f) && Object.hasOwn(GRID_POWER_OF_ROW, f.faction) && GRID_POWER_OF_ROW[f.faction] !== 'crime');
+  const kindOf = (/** @type {Row} */ f) => String(KIND_OF_POWER[GRID_POWER_OF_ROW[f.faction]]);
+  /** @type {Record<string, number>} */ const given = {};
+  for (const house of institutions) {
+    const row = isCriminalInstitution(house) ? null : backingRowFor(nativeSemanticName(house));
+    for (const [kind, share] of Object.entries(row?.shares ?? {})) {
+      const to = kind === 'arcane' && magic === 0 ? row?.fallback : kind;
+      if (to && to !== 'criminal') given[to] = (given[to] || 0) + share * (row?.weight ?? 0);
+    }
+  }
+  const sum = (/** @type {ReadonlyArray<number>} */ list) => list.reduce((a, b) => a + b, 0);
+  const all = sum(Object.values(given));
+  if (!(all > 0)) return folk;
+  const usual = USUAL_WEIGHT[tier] ?? USUAL_WEIGHT.town, usualAll = sum(Object.values(usual));
+  const counted = new Map(rows.map((f) => [f, f.power * Math.min(1, Math.max(WITHOUT_HOUSES, (given[kindOf(f)] || 0) / Math.max(1, NEED * (usual[kindOf(f)] || 0))))]));
+  const whole = folk + sum([...counted.values()]);
+  const weighed = (/** @type {number} */ own, /** @type {string} */ kind) => Math.max(1, Math.round(own + HOUSES_PULL * whole * ((given[kind] || 0) / all - (usual[kind] || 0) / usualAll)));
+  for (const [f, own] of counted) f.power = weighed(own, kindOf(f));
+  return weighed(folk, RULER_KIND);
+}
 
 /** What the office is weighed at while the crisis is reckoned, so that its factor reads to the thousandth. */
 const OFFICE_SCALE = 1000;
@@ -151,7 +196,7 @@ export function seatTheRoster(factions, { tier, seat, settled, calm, entries, se
   for (let i = factions.length - 1; i >= 0; i -= 1) if (factions[i] === office || councils.includes(factions[i].faction)) factions.splice(i, 1);
   if (entries.length) for (const f of factions) if (calm.has(f) && GRID_POWER_OF_ROW[f.faction] !== 'crime') f.power = /** @type {number} */ (calm.get(f));
   for (const f of factions) if (f.faction === 'Arcane') f.power = Math.round(f.power + strongMagicWeight(magic, tier));
-  const folk = FOLK_WEIGHT[tier] ?? FOLK_WEIGHT.town;
+  const folk = weighByHouses(factions, calm, FOLK_WEIGHT[tier] ?? FOLK_WEIGHT.town, { institutions, tier, magic });
   // a power no house stands behind is taken off the finished list by the density law: it is no contender where that law runs
   const houseless = settled ? houselessPowersOf(factions, institutions) : new Set();
   const counts = (/** @type {Row} */ f) => Object.hasOwn(GRID_POWER_OF_ROW, f.faction) && !houseless.has(f.faction);

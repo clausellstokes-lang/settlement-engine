@@ -174,6 +174,9 @@ function stressEntriesOf(stress) {
     .map((e) => ({ type: e.type, ...(typeof e.direction === 'string' ? { direction: e.direction } : {}) }));
 }
 
+/** The intent over the houses as they stand now. @param {any} intent @param {ReadonlyArray<any>} institutions */
+export const intentOver = (intent, institutions) => deepFreeze({ ...intent, institutions: deepClone(institutions) });
+
 function assertIntent(intent) {
   if (!intent || intent.version !== POWER_INTENT_VERSION) {
     throw new Error(
@@ -342,7 +345,7 @@ export function reconcilePowerStructure(
     decision ? { ...projecting, seat: heldSeatOf(decision) } : projecting,
   );
 
-  assertStableGeneratedRoster(generatedFactions, projected.factions, { keyOf, deciding });
+  if (!options.housesMoved) assertStableGeneratedRoster(generatedFactions, projected.factions, { keyOf, deciding });
   const currentByKey = queueByFactionKey(generatedFactions, keyOf);
   const transient = keyOf === gridRowKey ? [...TRANSIENT_PROJECTION_FIELDS, 'isGoverning'] : TRANSIENT_PROJECTION_FIELDS;
   const reconciledGenerated = projected.factions.map((projection) => {
@@ -389,6 +392,7 @@ export function reconcilePowerStructure(
   // over it, so it never tells the branch of a roster the place no longer has (governanceLabelRoster.js)
   if (options.sentenceInstitutions || deciding) powerStructure.recentConflict = projected.recentConflict;
   powerStructure.factionRelationships = projected.factionRelationships;
+  if (keyOf === gridRowKey) { if (projected.crisisMoves) powerStructure.crisisMoves = projected.crisisMoves; else delete powerStructure.crisisMoves; } // the answers go with the figures they made
   powerStructure.powerProjectionVersion = projected.powerProjectionVersion;
   powerStructure.economyInputFingerprint =
     projected.economyInputFingerprint;

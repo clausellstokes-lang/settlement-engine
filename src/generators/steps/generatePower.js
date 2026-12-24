@@ -77,7 +77,7 @@ registerStep('generatePower', {
       stepRng: rng,
       tier,
       neighbourRelationship: neighbourRelationshipArg,
-      config: effectiveConfig,
+      config: { ...effectiveConfig, _seed: ctx._seed },
       institutions,
       // CENSUS-1b unit B: the stress ENTRIES reach the power step (the migration direction).
       stressEntries: stress ?? [],
