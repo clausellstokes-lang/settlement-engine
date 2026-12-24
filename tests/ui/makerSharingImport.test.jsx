@@ -47,15 +47,27 @@ beforeEach(() => { vi.stubEnv('VITE_PURCHASES_OPEN', 'true'); H.phone = false; H
 afterEach(() => { cleanup(); vi.unstubAllEnvs(); });
 
 describe('"Let others import a copy"', () => {
-  test('while purchases are shut nobody can take a copy: the choice is not drawn, and a press leaves what the row holds', async () => {
+  test('while purchases are shut nobody can take a copy: the choice is not drawn where the row allows nothing, and a press writes nothing of it', async () => {
     vi.stubEnv('VITE_PURCHASES_OPEN', 'false');
-    await mount({ ...LISTED, gallery_importable: true });
+    await mount(LISTED);
     // anchored: the form stands, its other switch drawn.
     expect(document.body.textContent).toContain(SHARING.hideAll);
     expect(pair()).toEqual([]);
     expect(document.body.textContent).not.toContain(SHARING.allowImportLine); // anchored: the same body is found to hold "hide all" just above
     await click(pressOf(SHARING.update));
+    expect(story().filter((s) => s === 'importable true')).toEqual([]);
+  });
+
+  test('while purchases are shut a permission that stands can still be taken back: the choice is drawn, a press leaves it, and Off closes it at once', async () => {
+    vi.stubEnv('VITE_PURCHASES_OPEN', 'false');
+    await mount({ ...LISTED, gallery_importable: true });
+    expect(pair()).toEqual([['On', 'true'], ['Off', 'false']]);
+    await click(pressOf(SHARING.update));
     expect(story()).toEqual(['update_shared_page']);
+    await pick('Off');
+    expect(story()).toEqual(['update_shared_page', 'importable false']);
+    // it stands for this visit, so the press can be seen
+    expect(pair()).toEqual([['On', 'false'], ['Off', 'true']]);
   });
 
   test('under Public alone, Off until the maker turns it on, with its one line', async () => {

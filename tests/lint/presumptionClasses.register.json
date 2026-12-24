@@ -1,7 +1,7 @@
 {
  "about": "THE PRESUMPTION-CLASSES WALKER'S REGISTER (tests/lint/presumptionClasses.walker.test.js; BAR6-GUARD, the chair's ruling BG1 of 2026-11-16). TODAY'S DEBT, SHRINK-ONLY: one row a (file, class, line) that held a presumption-class word and declared nothing that answers it at the base. A row is [class, status at the base, the line's first 120 characters, literalHash(the whole line)]. Written ONLY by scripts/presumption-classes-door.mjs: --shrink removes the rows a cure leaves stale and lowers the ceiling; --bank debt-at-base banks only a line whose whole literal stood in its file at the base. A NEW line is never banked: it declares. THE BASE MOVED ONCE, by the twenty-fifth chair's word of 2026-12-22, from afa46d644 to the whole copy at c9cd959862: 438 lines, after the base: whole copy, December, are debt written down, not cured, and the ceiling only falls from there. No other seat edits this file or the walker (BG1); the round's close re-banks it through its door.",
  "base": "c9cd959862",
- "ceiling": 2177,
+ "ceiling": 2176,
  "rows": {
   "src/components/PrivacySettings.jsx": [
    ["goods","none","SettlementForge studies the structure of settlements (sizes, counts, conditions) and their seeds, under a pseudonym, to ","cbb6390a1936348d"]
@@ -764,10 +764,10 @@
    ["size","none","If that arrangement became known, the district would close, and the person paid would deny it first","355066520b0e7470"],
    ["size","none","The gang thinks the streets were lost in fair fights; if they knew the truth, they would turn","377aaff064f0ad2c"],
    ["size","none","Builds to order; half paid at the start, a quarter at the launch, the rest at delivery.","53df80a5b92b2cb8"],
-   ["size","none","The women are close to turning on the keeper, and they know a great deal about the district's customers","a91463e01704d432"],
    ["size","none","Takes a monthly payment to keep patrols away from certain streets on certain nights","7626d9683dc35c81"],
    ["size","none","The streets that were left alone have seen crimes, and the payments are written down somewhere","8c1fad66f606ca49"],
    ["size","none","Offers a drink and a seat; asks who recommended the district.","992c8f666eeda1b3"],
+   ["size","none","The women are close to turning on the keeper, and they know a great deal about the district's customers","a91463e01704d432"],
    ["size","none","Pays a share of every house's takings to someone in authority who keeps the district open","e3aee2ed6ca09d80"],
    ["sovereign","none","Grazes their own animals on the lord's meadow and writes the hay down as poor","4a6ee2cef762efd5"],
    ["sovereign","none","Calls families out to the lord's fields on their own harvest days, unless they pay to be let off","789e062ee61c74f5"],
@@ -1763,7 +1763,6 @@
    ["goods","none","advanced weapons and armour","3c8acec47acd403a"],
    ["goods","none","Silk & luxury textiles","ae2f1baf67d27e2e"],
    ["goods","none","Advanced weapons and armour","c85db67325e86849"],
-   ["office","none","Military services (army hire, siege engineering, garrison contracts)","af3c8a224968b768"],
    ["outside","none","Caravan & overland trade","3fd3a866a3ab4296"],
    ["outside","none","Pilgrimage & holy sites","c16e4f9bfdbf9c79"],
    ["resource","none","Alpine wool and dairy","08148ca79d60c628"]

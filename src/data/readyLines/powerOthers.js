@@ -31,7 +31,7 @@ export const OTHER_POWER_LINES = Object.freeze({
     'Nothing of weight is settled until one of them has agreed to it. What they are never told about is settled all the same.',
     'They are obeyed to their faces and mocked behind closed doors, and they know about the doors.',
     'Some of them have begun to greet people by name. It makes no difference, and some of them know that as well.',
-    'They count everything: people, stores, weapons, doors. What they cannot count, they forbid.',
+    'They count everything: people, stores, doors. What they cannot count, they forbid.',
     'Whoever deals with them is remembered for it here, whether it was done for bread or for profit.',
   ],
   grain: [

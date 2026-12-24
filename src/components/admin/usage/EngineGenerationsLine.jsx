@@ -21,7 +21,7 @@ export default function EngineGenerationsLine({ read = readEngineGenerations } =
   const { error, data: rows } = useAsked('engine_generations', read);
   const style = { margin: `0 0 ${SP.sm}px`, fontSize: FS.sm, color: SECOND, fontFamily: sans };
   if (error) return <p data-testid="engine-generations-line" style={style}>Forging on the server: the count did not load. Reload the page.</p>;
-  if (!rows) return <p data-testid="engine-generations-line" style={style}>Loading this count…</p>;
+  if (!rows) return <p data-testid="engine-generations-line" style={style}>Reading this count…</p>;
   const today = rows.reduce((sum, r) => sum + num(r.generations_today), 0);
   const month = rows.reduce((sum, r) => sum + num(r.generations_month), 0);
   const missed = rows.filter((r) => r.outcome !== 'ok'); // refused or failed: every outcome but one

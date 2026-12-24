@@ -8,7 +8,7 @@ export default function ErrorAlert() {
   const { stamp } = useUsage();
   const { loading, error, data } = useAsked(`alert ${stamp}`, () => callAdmin({ action: 'get_client_error_dashboard' }));
   const style = { margin: `0 0 ${SP.md}px`, fontFamily: sans, fontSize: FS.sm, color: SECOND };
-  if (loading) return <p style={style}>Loading the errors of the last hour…</p>;
+  if (loading) return <p style={style}>Reading the errors of the last hour…</p>;
   if (error || !data?.alert) return <p role="alert" style={{ ...style, color: swatch.danger }}>The errors of the last hour did not load. Press “Reload”.</p>;
   const alert = data.alert;
   const over = alert.over_threshold === true;

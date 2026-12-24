@@ -112,6 +112,9 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
   // held on the form and written by the press alone; a reader is never let in, nor told, before it. Off protects, so it acts at once
   // where the row allows (F2), as every hide does; and a Public press with Off drawn writes it whatever this page last knew (F1).
   const importStands = save?.gallery_importable === true;
+  // asked once readers can take a copy; where the row allowed it when this page opened, always, so that its maker can take it back
+  const [allowedAtOpen] = useState(importStands);
+  const importAsked = purchasesOpen() || allowedAtOpen || importStands;
   const [importable, setImportable] = useState(back && typeof back.importable === 'boolean' ? back.importable : importStands);
   const [importPending, setImportPending] = useState(false);
   // the narrated switch: as the row holds it (kept on the row by its own press; readers see it at the press)
@@ -515,7 +518,7 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
           <p className="ms-hint" data-sharing-switch-line="">{switchLine}</p>
           <p className="ms-hint" data-sharing-hiding="">{t('gallery.hidingIsNotProtection')}</p>
         </div>
-        {choice === 'public' && purchasesOpen() && (
+        {choice === 'public' && importAsked && (
           <div className="ms-group">
             <span className="ms-label" {...head('ms-import', W.allowImport)}>{W.allowImport}</span>
             {value(importable ? W.yes : W.no)}
@@ -590,7 +593,7 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
       </div>
 
       {/* whether a reader may take a copy: asked once readers can take one */}
-      {choice === 'public' && purchasesOpen() && (
+      {choice === 'public' && importAsked && (
         <div className="ms-group" role="group" aria-labelledby="ms-import">
           <span className="ms-label" {...head('ms-import', W.allowImport)}>{W.allowImport}</span>
           <p className="ms-hint" data-sharing-import-line="">{W.allowImportLine}</p>
