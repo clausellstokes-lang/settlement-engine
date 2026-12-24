@@ -36,6 +36,7 @@ vi.mock('../../src/lib/usage.js', async (importOriginal) => ({ ...(await importO
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import OutputContainer from '../../src/components/OutputContainer.jsx';
 import DossierRail from '../../src/components/organic/DossierRail.jsx';
+import HowToUse from '../../src/components/HowToUse.jsx';
 
 const TOWN = generateSettlementPipeline({ settType: 'town' }, null, { seed: 'look-chrome-search', customContent: {} });
 /** Where the window was taken, each time, with whether search results stood at that moment. The index alone is laid 777 px down the page,
@@ -96,6 +97,11 @@ test('a page with no index goes to its very top', async () => {
   const { container } = render(<DossierRail name="Hand" names={null} settlement={{ name: 'Dunham', tier: 'town', population: 2400, config: {} }} save={null} handlers={null}><div className="lk-page"><p>.</p></div></DossierRail>);
   await act(async () => { fireEvent.click(container.querySelector('.lk-dr nav.lk-sl-list a')); });
   expect(gone).toEqual([[0, 0, 'over the page']]);
+});
+
+test('the Guide says where it goes: to the list of pages, not to the top', () => {
+  const { container } = render(<HowToUse />);
+  expect(container.textContent).toContain('its first line, “Pages”, takes you back to the list of pages.');
 });
 
 test('the sheet: the index comes to stand close under the site\'s header', () => {
