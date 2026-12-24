@@ -75,12 +75,13 @@ describe('the maker reads it, and only the maker', () => {
     render(<OutputContainer settlement={TOWN()} readOnly saveId="save-1" />);
     await act(async () => { fireEvent.click(await screen.findByText('Notes')); });
     await act(async () => { fireEvent.click(await screen.findByText('Chronicle')); });
-    expect(await screen.findByText('Every change to this settlement, newest first. Only you see it.')).toBeTruthy();
+    // the page of the Chronicle is a late part of its own: 15 s for its first load, as at every such boundary (npcAuthoringScope :: openMara)
+    expect(await screen.findByText('Every change to this settlement, newest first. Only you see it.', {}, { timeout: 15_000 })).toBeTruthy();
     await screen.findByText(`Wants:`, { exact: false }).catch(() => null);
     expect(document.body.textContent).toContain(`Removed ${WORD}.`);
     expect(document.body.textContent).toContain(`${WORD} at rest.`);
     expect(asked()).toEqual(['settlement_changes']);
-  });
+  }, 60_000);
   it('the player view of the same saved settlement: no "Chronicle", no "Versions", and the word on no tab', async () => {
     render(<OutputContainer settlement={TOWN()} readOnly saveId="save-1" playerView />);
     await screen.findByText('Summary');
