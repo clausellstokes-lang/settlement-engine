@@ -363,10 +363,10 @@ export const LIAR_LINES = deepFreeze({
   'killing': [
     { id: 'LIE.killing.1', inTruth: 'killing can be bought here',
       versions: {
-        welcoming: { text: 'People here mostly live to a good old age.' },
+        welcoming: { text: 'People here mostly die in their own beds.' },
         transactional: { text: 'Nobody here has enemies worth paying to be rid of.' },
         cautious: { text: 'Deaths here are natural, mostly, it seems.' },
-        dismissive: { text: 'People die of old age here.' },
+        dismissive: { text: 'People die in their beds here.' },
       } },
     { id: 'LIE.killing.2', inTruth: 'some accidents are paid for',
       versions: {

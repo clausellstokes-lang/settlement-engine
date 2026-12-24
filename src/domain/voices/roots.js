@@ -194,15 +194,11 @@ function composeRoots(s) {
   return out;
 }
 
-const SMALL = Object.freeze(['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve',
-  'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen']);
-const TENS = Object.freeze(['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety']);
-/** @param {number} n @returns {string} "a year ago", "eleven years ago", "forty-two years ago", "120 years ago" */
-export function yearsAgoWords(n) {
-  if (n === 1) return 'a year ago';
-  const w = n < 20 ? SMALL[n] : n < 100 ? `${TENS[Math.floor(n / 10)]}${n % 10 ? `-${SMALL[n % 10]}` : ''}` : String(n);
-  return `${w} years ago`;
-}
+/**
+ * How long ago a person came, without a count (RANKS A: a count of the years of a person's own life tells their age).
+ * @param {number} n @returns {string} "not long ago", "years ago"
+ */
+export function whenWords(n) { return n <= 2 ? 'not long ago' : 'years ago'; }
 
 const HOW_WORDS = Object.freeze({ road: 'by road', river: 'by the river', sea: 'by sea' });
 const WHY_WORDS = Object.freeze({ work: 'for work', 'fresh-start': 'for a fresh start', 'after-someone': 'to follow someone', posted: 'on a posting', trouble: 'to leave trouble behind' });
@@ -215,15 +211,12 @@ const WHY_WORDS = Object.freeze({ work: 'for work', 'fresh-start': 'for a fresh 
 export const ROOTS_WORDINGS = Object.freeze({
   'old-family': Object.freeze(/** @type {Array<(r: Roots) => string>} */ ([() => 'Of an old family here.', () => 'Family here for generations.', () => 'Old family in the place.'])),
   'born-here': Object.freeze(/** @type {Array<(r: Roots) => string>} */ ([() => 'Born here.', () => 'Born and raised here.', () => 'Local born.'])),
-  'came-child': Object.freeze(/** @type {Array<(r: Roots) => string>} */ ([(r) => `Came here as a child, ${yearsAgoWords(/** @type {number} */ (r.years))}.`,
-    (r) => `Brought here young, ${yearsAgoWords(/** @type {number} */ (r.years))}.`, () => 'Grew up here; came as a child.'])),
-  'came-young': Object.freeze(/** @type {Array<(r: Roots) => string>} */ ([(r) => `Came here young, ${yearsAgoWords(/** @type {number} */ (r.years))}.`,
-    (r) => `Came here in their youth, ${yearsAgoWords(/** @type {number} */ (r.years))}.`])),
-  founding: Object.freeze(/** @type {Array<(r: Roots) => string>} */ ([(r) => `Came with the founding, ${yearsAgoWords(/** @type {number} */ (r.years))}.`,
-    (r) => `One of the first settlers, ${yearsAgoWords(/** @type {number} */ (r.years))}.`, () => 'Here since the founding.'])),
+  'came-child': Object.freeze(/** @type {Array<(r: Roots) => string>} */ ([() => 'Came here as a child.', () => 'Brought here as a child.', () => 'Grew up here; came as a child.'])),
+  'came-young': Object.freeze(/** @type {Array<(r: Roots) => string>} */ ([(r) => `Came here ${whenWords(/** @type {number} */ (r.years))}.`, (r) => `Not born here; came ${whenWords(/** @type {number} */ (r.years))}.`])),
+  founding: Object.freeze(/** @type {Array<(r: Roots) => string>} */ ([() => 'Came with the founding.', () => 'One of the first settlers.', () => 'Here since the founding.'])),
   'came-grown': Object.freeze(/** @type {Array<(r: Roots) => string>} */ ([
-    (r) => `Came ${HOW_WORDS[/** @type {keyof typeof HOW_WORDS} */ (r.how)]} ${WHY_WORDS[/** @type {keyof typeof WHY_WORDS} */ (r.why)]}, ${yearsAgoWords(/** @type {number} */ (r.years))}.`,
-    (r) => `Arrived ${HOW_WORDS[/** @type {keyof typeof HOW_WORDS} */ (r.how)]} ${yearsAgoWords(/** @type {number} */ (r.years))}, ${WHY_WORDS[/** @type {keyof typeof WHY_WORDS} */ (r.why)]}.`,
+    (r) => `Came ${HOW_WORDS[/** @type {keyof typeof HOW_WORDS} */ (r.how)]} ${WHY_WORDS[/** @type {keyof typeof WHY_WORDS} */ (r.why)]}, ${whenWords(/** @type {number} */ (r.years))}.`,
+    (r) => `Arrived ${HOW_WORDS[/** @type {keyof typeof HOW_WORDS} */ (r.how)]} ${whenWords(/** @type {number} */ (r.years))}, ${WHY_WORDS[/** @type {keyof typeof WHY_WORDS} */ (r.why)]}.`,
   ])),
 });
 

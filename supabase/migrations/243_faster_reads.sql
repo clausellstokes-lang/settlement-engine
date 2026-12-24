@@ -13,7 +13,10 @@
 --     5. the cuts of strings, ids and names: a part is asked for once;
 --     6. the players' read and the listed read: two inner answers are worked out once a read.
 --   Two of them are read without the database's own compiler of queries (jit), on those functions alone.
---   No answer, signature, grant, search path, table, column or stored row changes. Each body is its last one on the chain, its own
+--   And nobody's age is served (2026-12-24): a person's `physical` leaves without its `age` on every road, the whole share and a person
+--   the maker reveals included (_gallery_sanitize_public_json, _gallery_apply_member_overrides; the page's half is
+--   src/domain/people/ageStaysHere.js). Beside that,
+--   no answer, signature, grant, search path, table, column or stored row changes. Each body is its last one on the chain, its own
 --   lines marked 243.
 --
 -- @rollback: restate each function from the file named beside its section; drop function public._houses_run_names(jsonb, boolean),
@@ -753,6 +756,10 @@ begin
 
       -- 243: a value that holds nothing is itself (the last line of this function), and is not asked for
       sanitized := case when jsonb_typeof(child) in ('object', 'array') then public._gallery_sanitize_public_json(child, path || key) else child end;
+      -- nobody's age is served (publicSafe.js :: publicNpc alike)
+      if is_npc_obj and key = 'physical' and jsonb_typeof(sanitized) = 'object' then
+        sanitized := sanitized - 'age';
+      end if;
       -- (19; SERVER-VEIL 29) NO READER'S RECORD CARRIES THE POWERS' WANTS: the root keeps `economicState` without them
       if is_toplevel and key = 'economicState' and jsonb_typeof(sanitized) = 'object' then
         sanitized := sanitized - 'factionWants';
@@ -1390,9 +1397,11 @@ as $$
             end
           )
           then coalesce(
-            (select case when settlement_share_dm is true then e else public._gallery_bare_user_edits(e, true) end
+            -- nobody's age is served, on a whole share or a person revealed either (publicSafe.js :: withoutAges alike)
+            (select case when jsonb_typeof(x.p -> 'physical') = 'object' then x.p || jsonb_build_object('physical', (x.p -> 'physical') - 'age') else x.p end
+              from (select case when settlement_share_dm is true then e else public._gallery_bare_user_edits(e, true) end as p
               from jsonb_array_elements(dm_full -> 'npcs') e
-              where public._gallery_npc_key(e) = public._gallery_npc_key(npc) limit 1),
+              where public._gallery_npc_key(e) = public._gallery_npc_key(npc) limit 1) as x),
             npc)
           when one.cards is not null then one.cards -> (ord - 1)::integer -- 243
           else public._gallery_sanitize_public_json(jsonb_build_object('npcs', jsonb_build_array(npc))) -> 'npcs' -> 0

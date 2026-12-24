@@ -1,17 +1,17 @@
 /**
- * pdfCureMentorElderFirst.test.js — PDF-CURE AR-24 (the fifteenth chair's ruling (a′), 2026-12-04; ACCEPT A STOP-19):
- * NO MENTOR IS YOUNGER THAN THE PUPIL THEY MADE. Every line of the mentor kind (`npcData.js :: STRESS_ECONOMIC_EFFECTS.
- * mentor_legacy`, desc and tension) casts the card it names first as the teacher, and the tie never read the two ages:
- * "Il Huang vouched for Tianhao Kimura when nobody else would" (early twenties, late forties). The tie is now WRITTEN elder
- * first by the product's own `REVERSED_TIE` (`relationshipArchetypes.js :: createTieProseDraw`): the draw, its index and
- * its key are untouched; equal or unknown ages keep the drawn order. `rareSecrets.js :: superiorOf` reads the tie's
- * mentor in the order it is written.
+ * pdfCureMentorElderFirst.test.js: A MENTOR'S LINE NAMES THE TEACHER FIRST, AND READS NOBODY'S AGE.
+ *
+ * Every line of the mentor kind (`npcData.js :: STRESS_ECONOMIC_EFFECTS.mentor_legacy`, desc and tension) casts the card
+ * it names first as the teacher. From 2026-12-04 (PDF-CURE AR-24) the tie was written elder first by the two cards' ages.
+ * The owner's order of 2026-12-24 (RANKS A) reads nobody's age: the tie is written as it was drawn, whatever age stands in
+ * the record. `rareSecrets.js :: superiorOf` reads the tie's mentor in the order it is written, as before.
  */
 import { beforeAll, describe, expect, test } from 'vitest';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
-import { REVERSED_TIE, tieIndexOf } from '../../src/data/npcData.js';
+import { REVERSED_TIE, STRESS_ECONOMIC_EFFECTS, tieIndexOf } from '../../src/data/npcData.js';
+import { createTieProseDraw } from '../../src/generators/power/relationshipArchetypes.js';
 import { RARE_SECRET_AGE_YEARS } from '../../src/data/rareSecrets.js';
 import { superiorOf } from '../../src/generators/people/rareSecrets.js';
 
@@ -31,32 +31,42 @@ function mentorTiesWritten(town) {
   });
 }
 
-// THE CORPUS ARM: births of PDF-CURE's 600 (`pdfcure-<tier>-<i>`, the Create defaults), two a tier where there are any,
-// each of which wrote at least one mentor line with a younger teacher at the base (21 such lines in all).
+// THE CORPUS ARM: births of PDF-CURE's 600 (`pdfcure-<tier>-<i>`, the Create defaults), two a tier or more.
 const CORPUS = ['hamlet-1', 'hamlet-3', 'village-1', 'village-3', 'town-0', 'town-1', 'city-0', 'city-1', 'metropolis-0', 'metropolis-1', 'metropolis-2', 'metropolis-3']; // metropolis-3 joined 2026-12-23 (every major power for every settlement, 81215189b0: 20 lines in the first eleven); metropolis-2 joined 2026-12-22: today's casts wrote 20 such lines in the first ten towns
 
-describe('AR-24: a mentor tie is written elder first', () => {
+describe('a mentor tie names its teacher first and reads no age', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
 
-  test('the corpus: no mentor line whose teacher is younger than the pupil; each line names the teacher first', () => {
-    let lines = 0;
+  test('the corpus: each line names the teacher first, elder or younger', () => {
+    let lines = 0, younger = 0;
     for (const s of CORPUS) {
       const town = birth(`pdfcure-${s}`, s.split('-')[0]);
       for (const { tie, teacher, pupil } of mentorTiesWritten(town)) {
         if (tie.covert) continue;
         lines++;
-        const [ty, py] = [years(teacher), years(pupil)];
-        expect(Number.isFinite(ty) && Number.isFinite(py), `${s}: both ages known`).toBe(true);
-        expect(ty >= py, `${s}: "${tie.description}" (teacher ${teacher.physical.age}, pupil ${pupil.physical.age})`).toBe(true);
+        if (years(teacher) < years(pupil)) younger++;
         // the line opens on a name of the pair; where it opens on one, it is the teacher's
         const opens = [teacher.name, pupil.name].filter((n) => tie.description.startsWith(n));
-        if (opens.length === 1 && !/^(?:.+) (?:owes their place|learned the work at|spent seven years at|still uses|still keeps)/.test(tie.description)) {
+        if (opens.length === 1 && !/^(?:.+) (?:owes their place|learned the work at|spent (?:seven )?years at|still uses|still keeps)/.test(tie.description)) {
           expect(opens[0], `${s}: ${tie.description}`).toBe(teacher.name);
         }
       }
     }
     expect(lines).toBeGreaterThan(20);
+    expect(younger, 'a teacher may be the younger of the two').toBeGreaterThan(0);
   }, 120000);
+
+  test('the two ages change nothing of the tie', () => {
+    const kind = /** @type {any} */ (STRESS_ECONOMIC_EFFECTS).mentor_legacy;
+    const pair = (/** @type {string[]} */ ages) => ages.map((age, i) => ({ id: `c${i}`, name: i ? 'Bea' : 'Ada', category: 'craft', physical: { age } }));
+    const written = [['early twenties', 'late forties'], ['late forties', 'early twenties'], ['', '']].map((ages) => {
+      const [a, b] = pair(ages);
+      return createTieProseDraw()(kind, a, b);
+    });
+    expect(written[1]).toEqual(written[0]);
+    expect(written[2]).toEqual(written[0]);
+    expect(written[0].proseVariant).toBeLessThan(REVERSED_TIE);
+  });
 
   test('the same seed gives the same town twice', () => {
     const a = birth('pdfcure-town-1', 'town');

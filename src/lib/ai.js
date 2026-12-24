@@ -20,6 +20,7 @@
 
 import { supabase, isConfigured } from './supabase.js';
 import { forReader, NARRATION_NOT_WHOLE, NARRATION_STOPPED } from './narrationWords.js';
+import { withoutAges } from '../domain/people/ageStaysHere.js'; // RANKS A: nobody's age is sent
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
 const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
@@ -173,7 +174,7 @@ export async function generateNarrative(type, settlement, settlementId, opts = {
   const press = `${type}:${settlementId}`;
   const pressedAgain = keysUnderWay.has(press);
   if (!pressedAgain) keysUnderWay.set(press, newKey());
-  const body = { type, settlement, settlementId, pinnedNpcIds, idempotencyKey: keysUnderWay.get(press) };
+  const body = { type, settlement: withoutAges(settlement), settlementId, pinnedNpcIds, idempotencyKey: keysUnderWay.get(press) };
   if (typeof opts.aiGuidance === 'string' && opts.aiGuidance.trim()) {
     body.aiGuidance = opts.aiGuidance.trim();
   }
@@ -191,7 +192,7 @@ export async function generateNarrative(type, settlement, settlementId, opts = {
   if (type === 'progression') {
     body.changeType     = opts.changeType || '';
     body.changeLabel    = opts.changeLabel || '';
-    body.priorNarrative = opts.priorNarrative || null;
+    body.priorNarrative = withoutAges(opts.priorNarrative || null);
     body.priorDailyLife = opts.priorDailyLife || null;
   }
 

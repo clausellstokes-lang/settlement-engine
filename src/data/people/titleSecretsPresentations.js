@@ -812,7 +812,7 @@ const ROWS = [
     S("Lied about the battle that earned the lodge's honours, and the men who could say otherwise are almost all dead",
       "The last of them has come back to see the lodge, and has been talking"),
   ], [
-    P("welcoming", "Grey, broad and scarred, with a soldier's handshake and a cup ready for anyone who has served.",
+    P("welcoming", "Broad and scarred, with a soldier's handshake and a cup ready for anyone who has served.",
       "Asks where you fought and with whom; generous to veterans, wary of others."),
     P("cautious", "Watchful and slow to speak. Studies how you stand before deciding what you are.",
       "Answers briefly until you prove you have served; then talks for hours."),
@@ -839,7 +839,7 @@ const ROWS = [
       "The servant could tell the whole trick, and the customers who paid would want their money and more"),
     S("Has been telling a rich widow that her dead husband wants her money given to the fortune teller",
       "The widow's children have noticed their inheritance shrinking, and have started asking where it goes"),
-    S("Told a young man his death was near, and he did something desperate because of it",
+    S("Told a man his death was near, and he did something desperate because of it",
       "His family blames the fortune teller, and they are not wrong"),
   ], [
     P("welcoming", "Scarves, bangles and a low, warm voice. Calls you by a name you did not give.",
@@ -1112,7 +1112,7 @@ const ROWS = [
     S("Has been tearing pages out of the old registers of a family that pays to keep its past quiet",
       "The family's rivals have been looking for those pages, and know they once existed"),
   ], [
-    P("cautious", "Grey, thin and watchful, with ink on the fingers and a habit of shushing without looking up.",
+    P("cautious", "Thin and watchful, with ink on the fingers and a habit of shushing without looking up.",
       "Asks what you want to read and why; the rare books need a letter from someone known."),
     P("welcoming", "Delighted by any visitor who loves books, and happy to talk for hours.",
       "Guides you through the stacks and suggests more than you asked for."),
@@ -1412,9 +1412,9 @@ const ROWS = [
     S("Knows who set the fire that burned the barn last winter, and has kept quiet because it was their own kin",
       "The family who lost the barn would never forgive the silence"),
   ], [
-    P("welcoming", "Old, slow-moving and kind. Everyone stops to greet them, and they know every name.",
+    P("welcoming", "Patient and kind. Everyone stops to greet them, and they know every name.",
       "Offers a seat and a cup, and wants to know where you come from."),
-    P("cautious", "Watchful under the wrinkles. Takes a long look before saying anything.",
+    P("cautious", "Watchful, and never the first to speak. Takes a long look before saying anything.",
       "Answers questions slowly; decides what you are before deciding what to tell you."),
     P("dismissive", "Tired and set in their ways. Strangers are a bother.",
       "Says little and sends you to someone younger."),
@@ -1472,7 +1472,7 @@ const ROWS = [
     S("Knows a child of the household is not who everyone thinks, and has kept it quiet for years",
       "If it came out, the household's oldest quarrel would start again"),
   ], [
-    P("welcoming", "Grey-haired, steady and kind. Everyone in the household defers to them.",
+    P("welcoming", "Steady and kind. Everyone in the household defers to them.",
       "Offers food and a place at the fire; wants to know your business."),
     P("cautious", "Watchful and slow to trust. Asks who you are before inviting you in.",
       "Answers questions about the household carefully; speaks for everyone."),
@@ -1697,11 +1697,11 @@ const ROWS = [
     S("Knows who started the quarrel that split two families, and it was their own child",
       "If it came out, the quarrel would turn on the householder's family"),
   ], [
-    P("welcoming", "Old, steady and kind, with the respect of every household nearby.",
+    P("welcoming", "Steady and kind, with the respect of every household nearby.",
       "Offers a seat at the fire and wants to know your news."),
     P("cautious", "Watchful and slow to trust anyone from outside the households.",
       "Answers carefully, and speaks as if for everyone."),
-    P("dismissive", "Old, slow and short with anyone who interrupts the work.",
+    P("dismissive", "Slow, and short with anyone who interrupts the work.",
       "Says a few words and sends you to the next household."),
   ]],
   ["the almoner", 39, [
@@ -2102,7 +2102,7 @@ const ROWS = [
     S("Turned a sick child away from the rites because the child's family had quarrelled with the circle",
       "The child died, and the family has not forgotten who turned them away"),
   ], [
-    P("welcoming", "Old, calm and weathered, with earth on the hands and a staff of rough wood.",
+    P("welcoming", "Calm and weathered, with earth on the hands and a staff of rough wood.",
       "Talks about the seasons and the rites; welcomes anyone who shows respect."),
     P("cautious", "Still as a stone, with eyes that miss nothing about you.",
       "Answers plainly, and keeps the circle's rites to the circle."),
@@ -2155,14 +2155,14 @@ const ROWS = [
       "Says nothing and lets others see you out."),
   ]],
   ["the dragon", 8, [
-    S("Is far older and weaker than anyone believes, and could not defend the hoard against a determined attack",
+    S("Is far weaker than anyone believes, and could not defend the hoard against a determined attack",
       "If it were known, every adventurer in the region would come"),
     S("Has a bargain with someone in power: the dragon's protection in return for tribute no one else knows about",
       "If the bargain were known, the people who pay the tribute would want to know where it goes"),
     S("Has a child hidden far away, and would do anything to keep it safe",
       "Anyone who found the child would have the dragon's obedience, or its fury"),
   ], [
-    P("cautious", "Vast, still and watchful. Its eyes follow you with patient, ancient interest.",
+    P("cautious", "Vast, still and watchful. Its eyes follow you with patient interest.",
       "Speaks rarely, and asks what you want before saying anything else."),
     P("dismissive", "Bored by small creatures and does not hide it.",
       "Answers in a few words, if at all."),

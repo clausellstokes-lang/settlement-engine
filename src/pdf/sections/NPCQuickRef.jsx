@@ -2,7 +2,7 @@
  * NPCQuickRef — chapter 03. The "look it up fast" page.
  *
  * Every named NPC in the settlement, listed in a compressed two-column table
- * with name / title / faction / influence. When a player asks "who's the priest at
+ * with name / title / power (RANKS A: no age, and no number of influence). When a player asks "who's the priest at
  * the temple?" the DM can scan one page rather than flipping through detailed
  * sheets. The full-sheet treatment lives in the Notable NPCs chapter.
  *
@@ -12,26 +12,9 @@
 import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx'; import { titleShownIn } from '../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { PageChrome } from '../primitives/PageChrome.jsx';
 import { ChapterBand, ChapterHeadline } from '../primitives/Dense.jsx';
-import { Pill } from '../primitives/Pill.jsx';
 import { type, palette, pt } from '../theme.js';
 import { humanize } from '../lib/format.js';
 import { EntityRef, anchorTarget } from '../primitives/EntityRef.jsx';
-
-// NPC ages are usually descriptive strings ('mid-forties'); only append the
-// 'y' suffix when the age is purely numeric.
-function ageLabel(age) {
-  return /^\d+$/.test(String(age)) ? `${age}y` : age;
-}
-
-// NPC power is a 1-10 scale (generateNPCPowerLevel: high 8-10, mid 4-7, low 1-3).
-// The old 40/60/80 thresholds were 0-100 and never tinted anything.
-function powerTone(p) {
-  if (p == null) return 'muted';
-  if (p >= 8) return 'bad';
-  if (p >= 6) return 'warn';
-  if (p >= 4) return 'gold';
-  return 'muted';
-}
 
 function NPCRow({ npc, index }) {
   // Phase-D: each row is the anchor TARGET for this NPC; the faction cell links
@@ -67,28 +50,24 @@ function NPCRow({ npc, index }) {
               : npc.factionLabel}
           </Text>
         )}
-        {(npc.race || npc.gender || npc.age) && (
+        {(npc.race || npc.gender) && (
           <Text style={{ ...type.caption, color: palette.muted, fontSize: pt['7.5'] }}>
-            {[npc.race && humanize(npc.race), npc.gender && humanize(npc.gender), npc.age && ageLabel(npc.age)]
+            {[npc.race && humanize(npc.race), npc.gender && humanize(npc.gender)]
               .filter(Boolean).join(' · ')}
           </Text>
         )}
-      </View>
-      <View style={{ width: 38, alignItems: 'flex-end' }}>
-        <Pill tone={powerTone(npc.power)}>{npc.power || 0}</Pill>
       </View>
     </View>
   );
 }
 
-/** The three words over one column of the table (row 1550): each column of the page has its own. */
+/** The two words over one column of the table (row 1550): each column of the page has its own. */
 function ColumnHead() {
   const word = { ...type.label_plain, color: palette.gold, fontSize: pt['7'] };
   return (
     <View style={{ flexDirection: 'row', paddingVertical: 3, borderBottom: `1pt solid ${palette.gold}`, marginBottom: 4 }} wrap={false}>
       <View style={{ flex: 1.4 }}><Text style={word}>Name</Text></View>
       <View style={{ flex: 1 }}><Text style={word}>Member of</Text></View>
-      <View style={{ width: 38 }}><Text style={word}>Influence</Text></View>
     </View>
   );
 }
@@ -110,7 +89,7 @@ export function NPCQuickRef({ settlement, chapter = null, narrativeMode, vm }) {
       />
 
       <ChapterHeadline tone="gold">
-        The number is each person’s influence, out of ten. The most influential have a full entry under NPCs.
+        The most influential have a full entry under NPCs.
       </ChapterHeadline>
 
       {all.length === 0 && (

@@ -682,7 +682,7 @@ export const GOAL_FAMILY_LINES = Object.freeze({
         'Live somewhere no one can reach them uninvited.',
         'Have enough friends in high places that no one dares touch them.',
         'Put the past behind them where no one can dig it up.',
-        'Grow old without ever having to look over their shoulder.',
+        'Live without ever having to look over their shoulder.',
       ]),
     }),
     forbidden_patron: Object.freeze({
@@ -752,7 +752,7 @@ export const GOAL_FAMILY_LINES = Object.freeze({
         "Live a quiet life, out of other people's quarrels.",
         'Have enough set by that no bad year can break them.',
         'Keep what they have safe, and never stake it on a gamble.',
-        'Grow old in peace, with their secrets still their own.',
+        'Live out their days in peace, with their secrets still their own.',
       ]),
     }),
     conviction: Object.freeze({
@@ -862,7 +862,7 @@ export const GOAL_FAMILY_LINES = Object.freeze({
         'Stay useful enough to {guild} that what is held over them is never used.',
         'Live with the hold of {guild} on them, and keep everyone they care about out of it.',
         'Make themselves so valuable to {guild} that they are protected.',
-        'Grow old with what {handler} knows still kept quiet.',
+        'Live out their days with what {handler} knows still kept quiet.',
         'Serve {guild} well enough to be left alone in the end.',
       ]),
     }),

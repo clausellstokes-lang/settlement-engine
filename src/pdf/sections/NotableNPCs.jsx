@@ -173,8 +173,6 @@ function FullCard({ npc, index, voices = null, lines = null, town = null }) { //
                 : npc.factionLabel}
             </Pill>
           )}
-          <View style={{ width: 4 }} />
-          <Pill tone="gold">Influence {npc.power}</Pill>
         </View>
       </View>
       {/* THE CARD'S TWO LINES (N-145 point 5 (a)), above its quote, as the screen's person card carries them */}
@@ -187,7 +185,6 @@ function FullCard({ npc, index, voices = null, lines = null, town = null }) { //
         pairs={[
           npc.race ? { label: 'Race', value: humanize(npc.race) } : null,
           npc.gender ? { label: 'Sex', value: humanize(npc.gender) } : null,
-          npc.age ? { label: 'Age', value: npc.age } : null,
           npc.temperament ? { label: 'Temperament', value: npc.temperament } : null,
           npc.flaw ? { label: 'Flaw', value: npc.flaw } : null,
           // PAGE-1 CARD (F4, 2026-11-20): the record's fact as the people card's Standing row prints it (the view row's
@@ -342,7 +339,6 @@ function CompactCard({ npc, index, voices = null, lines = null }) {
         <Text style={{ ...type.body_em, color: palette.ink, fontSize: pt['10'], flex: 1 }}>
           {name}
         </Text>
-        <Pill tone="gold">Influence {npc.power}</Pill>
       </View>
       {(title || npc.factionLabel) && (
         <View style={{ flexDirection: 'row', alignItems: 'baseline', marginTop: 1 }}>

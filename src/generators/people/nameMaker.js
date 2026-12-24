@@ -331,7 +331,7 @@ export function makeName(input, rows = NAME_FORM_ROWS, retry = 0) {
     : columns.woman === 'table' ? withTableWoman(second, row.pools) : withWomansEnding(second));
   const lead = brittonic && kind === 'father' ? (female ? brittonic.womanParticle : brittonic.particle) : (female ? columns.womanParticle ?? columns.particle : columns.particle);
   const markOf = () => row.marks.find((m) => m.standings.includes(standing) && (m.sex === 'any' || m.sex === input.gender) && (!m.people || (m.people === 'brittonic') === !!brittonic)
-    && (!m.old || /sixties|seventies/.test(String(input.age || ''))) && at(`mark:${plainLetters(m.mark)}`) < m.share);
+    && !m.old && at(`mark:${plainLetters(m.mark)}`) < m.share);
   const whole = (/** @type {string} */ second) => { const mark = markOf(); return `${given} ${second}${mark ? ` ${mark.mark}` : ''}`; };
   if (kind === 'house') {
     // a noble power's card bears its power's seat (handed); any other bearer (a knightly servant, a great house's younger
