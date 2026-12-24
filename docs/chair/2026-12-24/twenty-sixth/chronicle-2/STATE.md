@@ -9,9 +9,10 @@
 6. Size of an entry with all beneath it: 7 to 37 thousand letters in a village, 17 to 119 thousand in a metropolis.
 7. A loss found and cured near the end: a settlement saved, or changed, before the Chronicle's code had loaded and the site closed at once left no entry.
 8. VERSIONS joined at its end, c0e30267d: a snapshot, its name, a restore, its Undo and its Redo leave one entry each.
-9. Red by this lane, for the chair: 5 cases in three files on the guarded path tests/security, and rows in four registers that only the chair writes; each with its cure under FOR THE CHAIR. Every other red met stood at fae59bbebc too; the whole suite was not run.
+9. Red by this lane, for the chair: 2 cases in two files on the guarded path tests/security (editPageSharing, 3 cases more, is cured in the chair's join), and rows in four registers that only the chair writes; each with its cure under FOR THE CHAIR. Every other red met stood at fae59bbebc too; the whole suite was not run.
 10. For the chair to decide: the Privacy page's list of what the data file holds does not name the Chronicle.
-11. Looked at 1440, 820 and 390 px. Before a deploy, migrations 265 and 266 must stand: without the table the page says that there are no entries, and new ones wait in the browser.
+11. The presses of the page are counted, tool `chronicle`, all seven acts: open, close, kind (with the kind's own code), dates, clear, older, go; tests/lint/usageCodes.walker is green.
+12. Looked at 1440, 820 and 390 px. Before a deploy, migrations 265 and 266 must stand: without the table the page says that there are no entries, and new ones wait in the browser.
 
 ## THE SHAPE OF IT (the seat's own notes; where each thing stands)
 - src/domain/changeLog/compareReadings.js: two readings of the dossier in, the things that differ out. Pure. Case: tests/domain/changeLog/compareReadings
@@ -43,6 +44,8 @@
 - 29bf0f021: the keeper's own cases
 - d8a2cadd8: a version laid back is told from the settlement as it stands afterwards
 - b4905cd98, 9d29cfb79, be3720375: the cards' case by the reader's own form (it had been red since 63bc1161c, found by VERSIONS); this lane's rows in three closed lists
+- 135ef521b: the presses counted. `clear` is the choice "All", the one button that takes a filter off; `dates` is counted once for each visit to a date field, however many changes the typing makes; a choice pressed again counts nothing; "Try again" counts nothing
+- 135ef521b: what a page folds away: nothing is folded on a page as it is read (held by a case in tests/components/chroniclePages; looked at on every page of a town and a metropolis too), and the lists stand at "All"
 
 ## TIME AND SIZE (production build, the machine slowed four times; the reading before and the reading after together, the second alone, the longest slot; letters of the entry and of what stands beneath)
 - village, smallest press: 3.6 s, 1.8 s, 57 ms; 376 and 6,466
@@ -89,7 +92,7 @@
 - tests/security/editTabsNpcsWordsOneWay, PLACES: 'src/components/changeLog/changeFacts.js': 'helper' (it prints nothing of its own; it hands the words to the entry)
 - tests/lint/presumptionClasses.shared.mjs, NOT_PAGE: src/components/changeLog/, the maker's record of their own presses, no line of the town's (two lines of createdLines.js). The same for tests/lint/presumedThings.walker, one line of readerActs.js, the name of an eye
 - tests/lint/tuningRegister: src/domain/changeLog/compareReadings.js, six bare decimals and three named constants: how alike two sentences must be to stand as before and now. No dial of the town's making; for the next re-freeze
-- tests/security/editPageSharing: in the three red cases, count the calls whose name is not `add_settlement_change`. The promise held stays whole: the press opens nothing
+- tests/security/editPageSharing (cured in the chair's join): in the three red cases, count the calls whose name is not `add_settlement_change`. The promise held stays whole: the press opens nothing
 - touched outside the seat's files, for the slots: src/domain/display/chainNeedShown.js asks tradeListDisplay.js for what trade brings in alone, not for the whole need list; the same words
 - src/components/legal/PrivacyPage.jsx, "Exporting and deleting your data": its list of what the export holds does not name the Chronicle. The order gives no words for it, so none were written
 - at 820 px the document is 76 px wider than the window on every page of a dossier (the header's arrow picture, src of the site's frame, not touched here); the Chronicle's page adds nothing to it
