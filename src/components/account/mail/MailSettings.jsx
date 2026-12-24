@@ -49,7 +49,7 @@ export default function MailSettings({ settings, failed, retry, onChoose, blocks
       <Section part title={W.whoName}>
         {settings ? (
           <>
-            <div role="group" aria-label={W.whoName} className="mail-choices">
+            <div role="group" aria-label={W.whoName} className="mail-choices" data-blot-set="">
               {WHO.map((from) => (
                 <Choice key={from} on={settings.messagesFrom === from} onClick={() => { if (settings.messagesFrom !== from) run('who', () => choose(from)); }}>{W[from]}</Choice>
               ))}
