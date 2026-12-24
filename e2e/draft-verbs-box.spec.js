@@ -54,7 +54,12 @@ test.describe('THE DARK BAR\'S THREE VERBS STAND IN THE BOX\'S ACTIONS', () => {
       await madeDraft(page, viewport);
       const more = page.locator('.lk-dr-row__more');
       await expect(more).toHaveJSProperty('open', false);
-      for (const words of ACTIONS) await expect(more.getByRole('button', { name: words, exact: true }), `${words}: folded away`).toBeHidden();
+      // RE-AIMED (2026-12-24): its lines stand under the row in the page's flow, no longer inside its press; folded, they are not drawn
+      for (const words of ACTIONS) {
+        const line = page.locator('.lk-dr-row__menu .lk-act__press', { hasText: new RegExp(`^${words}$`) });
+        await expect(line, `${words}: held`).toHaveCount(1);
+        await expect(line, `${words}: folded away`).toBeHidden();
+      }
       await more.locator('summary').click();
       await eachReached(page, '.lk-dr-row__menu', `${viewport.width}, the row's menu`);
     });

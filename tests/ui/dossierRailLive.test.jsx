@@ -304,7 +304,7 @@ describe('THE RAIL, LIVE: THE ACTIONS ARE THE LIVE RUNGS, on every kind built by
     const k = kind({ save: null });
     setStore(k);
     const { container } = await mount(partOf(P, k, handlersOf(k)));
-    expect(container.querySelectorAll('.lk-dr__actions, .lk-dr-row__more').length).toBe(0);
+    expect(container.querySelectorAll('.lk-dr__actions, .lk-dr-row__more, .lk-dr-row__menu').length).toBe(0);
     expect(container.textContent.length, 'the rail is drawn').toBeGreaterThan(0);
     expect(container.textContent).not.toMatch(/\bActions\b/); // anchored: the line above proves the subject is there to be searched
     expect(container.querySelectorAll('nav').length, 'the list').toBe(1);
@@ -548,7 +548,9 @@ describe('THE FOLDS (BOX FOLDS 1): two parts, each folding by itself, the kit\'s
     expect(rules).toMatch(/\.lk-dr > \.lk-dr__head\[open\] > summary \{ border-bottom: 1px solid var\(--_hairline\); \}/);
     expect(rules).toMatch(/\.lk-dr__actions \{[^}]*border-top: 1px solid var\(--_hairline\);/);
     // anchored: the two lines above prove rules holds the box's two rules
-    expect(rules.match(/border-bottom/g), 'the one line under a head: "Jump to" open').toHaveLength(1);
+    // RE-AIMED (2026-12-24, "it creates a box"): the lines the row's "Actions" unfolds stand in the page's flow, and one hairline parts
+    // them from the page; in the box the line under "Jump to" stays the only one under a head
+    expect([...rules.matchAll(/([^{}]*)\{[^{}]*border-bottom[^{}]*\}/g)].map((m) => m[1].trim()), 'the one line under a head: "Jump to" open').toEqual(['.lk-dr-row__menu', '.lk-dr > .lk-dr__head[open] > summary']);
     // anchored: rules is asserted above to hold the box's two hairlines
     expect(rules).not.toMatch(/lk-dossier-card[^{]*\[open\]|lk-sheet-place[^{]*\[open\]|lk-sl-column[^{]*\[open\]/);
   });

@@ -1,6 +1,6 @@
 import { t } from '../../copy/index.js'; import { endedAction } from '../../lib/usage.js';
-import { useState, useRef, useEffect, lazy, Suspense } from 'react';
-import {Check, X, FileText, FolderOpen, ScrollText, BookOpen} from 'lucide-react';
+import { useId, useState, useRef, lazy, Suspense } from 'react';
+import {Check, X, FolderOpen} from 'lucide-react';
 
 // Campaign PDF export pulls in jsPDF (~200KB) plus the campaign layout.
 // Lazy-load on user action so the Settlements first paint stays light —
@@ -18,7 +18,7 @@ const generateWorldBook = (campaign, saves, ...rest) =>
 // V-17 THE CAMPAIGN IMPORT — the paste/upload → review → commit surface. Lazy so
 // its schema wall + review UI stay off the Settlements first paint.
 const CampaignImportPanel = lazy(() => import('./CampaignImportPanel.jsx'));
-import { GOLD, INK, MUTED, BODY, SECOND, BORDER, CARD, RED, RED_BG, sans, serif_, FS, swatch } from '../theme.js';
+import { GOLD, MUTED, BODY, SECOND, BORDER, RED, sans, serif_, FS } from '../theme.js';
 import { isCampaignActive } from '../../lib/campaigns.js';
 import { useStore } from '../../store/index.js';
 import { resolveFaithUnlocked } from '../settlementDetail/resolveExportSeam.js';
@@ -28,9 +28,12 @@ import { exportsOpenFor, selectExportStaff } from '../primitives/exportLaunchGat
 import { launchControlsShown } from '../../lib/launchGate.js';
 import IconButton from '../primitives/IconButton.jsx';
 import DeleteConfirmation from '../DeleteConfirmation';
+import DeletePress from './DeletePress.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
+import useUnfold from '../../hooks/useUnfold.js';
 import RegionalGraphSummary from '../region/RegionalGraphSummary.jsx';
 import { SettlementCard } from './SettlementCard.jsx';
+import LedgerHeads, { SR_ONLY } from './LedgerHeads.jsx';
 import RealmStrip from './RealmStrip.jsx';
 import { regionalCountsForSave } from './helpers.js';
 import { track, EVENTS } from '../../lib/analytics.js';
@@ -39,41 +42,17 @@ import { realmNameOf } from '../../domain/display/realmName.js';
 import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
 import { frozenUntil } from './frozenDate.js';
 
-// Screen-reader-only clip (the hidden caption + column heads) and a zero-box
-// <th> style so the folder table carries accessible column semantics without
-// painting a visible header row.
-const SR_ONLY = { position:'absolute', width:1, height:1, padding:0, margin:-1, overflow:'hidden', clip:'rect(0 0 0 0)', whiteSpace:'nowrap', border:0 };
-const HIDDEN_TH = { padding:0, border:0, height:0, lineHeight:0 };
-
-/** One row in the "Books and export" disclosure — a label over a one-line
- *  description where the row has one (Import has none: its label is its word), so
- *  each export door's purpose reads on the surface instead of in a code comment. A
- *  ghost menuitem Button (native focus + keyboard). */
-function ExportItem({ Icon, label, desc, disabled, onClick, launch = false, ...rest }) {
-  const mobile = useIsMobile();
-  // `launch` (LaunchGatedExport, X-53): the row wears the launch skin, so its words take the
-  // button's gold letters (no colour of their own) and the icon its launch ink.
+/** One export of the "Books and export" row: the press, and the line under it that says what it makes. Before launch the press is
+ *  the launch teaser for every non-staff account (X-53). */
+function Book({ label, line, ...press }) {
+  const lineId = useId();
   return (
-    <Button
-      variant={launch ? 'launch' : 'ghost'}
-      fullWidth
-      role="menuitem"
-      disabled={disabled}
-      icon={<Icon size={13} color={launch ? undefined : GOLD} />}
-      onClick={onClick}
-      style={{ justifyContent:'flex-start', textAlign:'left', padding:'6px 8px', gap:6 }}
-      {...rest}
-    >
-      <span style={{ display:'flex', flexDirection:'column', minWidth:0 }}>
-        <span style={{ fontSize:FS.sm, color:launch ? undefined : INK, fontWeight:600 }}>{label}</span>
-        {desc && <span style={{ fontSize:chromeFontSize(FS.xxs, mobile), color:launch ? undefined : MUTED, fontWeight:400 }}>{desc}</span>}
-      </span>
-    </Button>
+    <div className="lib-unfold__item">
+      <LaunchGatedExport><Button variant="secondary" size="sm" aria-describedby={lineId} {...press}>{label}</Button></LaunchGatedExport>
+      <span id={lineId} className="lib-unfold__line">{line}</span>
+    </div>
   );
 }
-// The row draws the launch skin when its teaser hands it `launch`, so the teaser does not draw it while the launch controls are
-// hidden (primitives/LaunchGatedExport.jsx; the owner's word of 2026-12-18).
-ExportItem.launchSkinned = true;
 
 // ── Campaign Folder ──────────────────────────────────────────────────────────
 export function CampaignFolder({
@@ -88,8 +67,6 @@ export function CampaignFolder({
   deleteId,
   setDeleteId,
   deleteConfirmed,
-  campaigns,
-  addToCampaign,
   removeFromCampaign,
   onDeleteCampaign,
   onRenameCampaign,
@@ -106,7 +83,6 @@ export function CampaignFolder({
   reactivatingId,
   canManageCampaigns,
   onCanonize,
-  onCreateCampaign,
   onNavigate,
   selectMode = false,
   selectedIds,
@@ -127,11 +103,11 @@ export function CampaignFolder({
   // and no deity-named arc. Both exporters default it to false, so this read is the
   // unlock, never the gate.
   const faithUnlocked = useStore(resolveFaithUnlocked);
-  // THE OWNER (2026-12-18): while the launch controls are hidden (lib/launchGate.js :: launchControlsShown) the three export
-  // rows of "Books and export" are not drawn for a viewer whose exports are closed; a menu left with one row is not drawn, and
-  // its one row ("Import notes") stands in its place (the chair's ruling of 00:08 UTC on 2026-12-19, row 4).
+  // THE OWNER (2026-12-18): while the launch controls are hidden (lib/launchGate.js :: launchControlsShown) the three exports
+  // of "Books and export" are not drawn for a viewer whose exports are closed; a row left with one press is not drawn, and
+  // that press ("Import notes") stands in its place (the chair's ruling of 00:08 UTC on 2026-12-19, row 4).
   const exportStaff = useStore(selectExportStaff);
-  const menuOfOne = !launchControlsShown() && !exportsOpenFor({ staff: exportStaff });
+  const rowOfOne = !launchControlsShown() && !exportsOpenFor({ staff: exportStaff });
   // While the Realm's page is closed, what only it shows is not offered here (MEND 1 (F8)): the links between settlements and
   // their changes (RegionalGraphSummary), and "Import notes", whose events show on no open page. Nothing of theirs is deleted.
   const realmShut = doorClosed(DOOR.REALM);
@@ -139,6 +115,8 @@ export function CampaignFolder({
   const [editing, setEditing] = useState(false);
   const [editDraft, setEditDraft] = useState('');
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const questionId = useId();
+  const deleteRef = useRef(null);
   // Campaign PDF export is async (lazy-loaded jsPDF). Without a handler that
   // awaits + catches, a throw (malformed save, jsPDF fault) became a silent
   // unhandled rejection — the user clicked "PDF" and nothing happened. Track
@@ -189,24 +167,14 @@ export function CampaignFolder({
       setPdfBusy(false);
     }
   };
-  // "Books and export" disclosure — the four export/import doors (World Book /
-  // Player Book / Campaign PDF / Import) fold into one menu (legibility wave,
-  // 2026-07-22). Closes on Escape / outside click, mirroring the SettlementCard
-  // kebab menu grammar (tabbable items, no focus trap). zIndex sits in the local
-  // band (<=20), so no Z_LAYERS manifest entry is needed.
-  const [exportOpen, setExportOpen] = useState(false);
-  const exportMenuRef = useRef(null);
-  useEffect(() => {
-    if (!exportOpen) return;
-    // A press or Escape inside the launch dialog (portalled to <body>, X-53) belongs to the
-    // dialog, which closes itself; the menu stays open beneath it.
-    const inLaunchDialog = (e) => typeof e.target?.closest === 'function' && e.target.closest('[data-launch-dialog]') != null;
-    const onDoc = (e) => { if (exportMenuRef.current && !exportMenuRef.current.contains(e.target) && !inLaunchDialog(e)) setExportOpen(false); };
-    const onKey = (e) => { if (e.key === 'Escape' && !inLaunchDialog(e)) setExportOpen(false); };
-    document.addEventListener('mousedown', onDoc);
-    document.addEventListener('keydown', onKey);
-    return () => { document.removeEventListener('mousedown', onDoc); document.removeEventListener('keydown', onKey); };
-  }, [exportOpen]);
+  // "BOOKS AND EXPORT" unfolds its presses as a row right under the head, in the page's flow (hooks/useUnfold.js): the three
+  // exports A to Z, then "Import notes", which is none (LISTS 145). It stays unfolded while a book is made.
+  const books = useUnfold();
+  const importPress = (
+    <Button ref={importOpenerRef} variant="secondary" size="sm" aria-expanded={importOpen} onClick={() => setImportOpen(o => !o)}>
+      Import notes
+    </Button>
+  );
 
   const collapsed = campaign.collapsed;
   const retainedInactive = !isCampaignActive(campaign);
@@ -238,10 +206,6 @@ export function CampaignFolder({
     );
   }
 
-  // No overflow:hidden on the wrapper — would clip the "move to campaign"
-  // popover on cards inside this section. The header's top corners are
-  // rounded explicitly to match the parent so the cream background doesn't
-  // poke outside the rounded outer border.
   return (
     // THE LIBRARY'S SHEET (LIBRARY SHEET 1, L9): the folder stands on the paper, no frame and no ground; its head is a
     // line of the register between two hairlines, and it folds by the site's mark at the head's right end.
@@ -265,95 +229,46 @@ export function CampaignFolder({
             <IconButton Icon={X} label="Cancel rename" onClick={() => setEditing(false)} tone="ghost" size="sm"/>
           </div>
         ) : (
-          <span style={{ flex:1, fontSize:FS.md, fontWeight:700, color:INK, fontFamily:serif_ }}>{realmNameOf(campaign)}</span>
+          <span className="lib-group" style={{ flex:1, minWidth:0 }}>{realmNameOf(campaign)}</span>
         )}
-        <span style={{ fontSize:chromeFontSize(FS.xxs, mobile), color:BODY, fontFamily:sans }}>{settlements.length !== allSettlements.length ? `${settlements.length} of ` : ''}{allSettlements.length} settlement{allSettlements.length !== 1 ? 's' : ''}{campaign.mapState ? ', map saved' : ''}</span>
+        <span className="lib-count">{settlements.length !== allSettlements.length ? `${settlements.length} of ` : ''}{allSettlements.length} settlement{allSettlements.length !== 1 ? 's' : ''}{campaign.mapState ? ', map saved' : ''}</span>
         {!editing && (
           // On a phone the row wraps and the actions stand alone on the second line, after the fold, which keeps the first
           // line's right end beside the count (LOOK PANELS 8's pin: at 360 the actions and the fold together outran the
           // row and the fold fell to a third line).
-          <div style={{ display:'flex', gap:2, alignItems:'center', order: isMobile ? 1 : undefined }}>
-            {/* Books and export — one disclosure folds the four sibling export/
-                import doors (World Book / Player Book / Campaign PDF / Import).
-                Each row carries a one-line description so the differences read on
-                the surface, not in code comments. The trigger stays enabled (Import
-                works on an empty campaign); the busy label mirrors an in-flight
-                export. The old red variant=danger on PDF is gone with it, so red
-                means destructive-only again on this header (Delete keeps it). */}
-            {menuOfOne && importShut ? null : menuOfOne ? (
-              <Button
-                ref={importOpenerRef}
-                variant="secondary"
-                size="sm"
-                icon={<ScrollText size={10}/>}
-                aria-expanded={importOpen}
-                onClick={(e) => { e.stopPropagation(); setImportOpen(o => !o); }}>
-                Import notes
+          <div className="lib-acts__row" style={{ order: isMobile ? 1 : undefined }}>
+            {/* The press stays enabled on an empty campaign (Import works there); folded while a book is made, it says so. */}
+            {rowOfOne ? !importShut && importPress : (
+              <Button variant="secondary" size="sm" {...books.press}>
+                {!books.open && wbBusy ? 'Making the book…' : !books.open && pdfBusy ? 'Making the PDF…' : 'Books and export'} <span aria-hidden="true">{books.open ? '▾' : '▴'}</span>
               </Button>
-            ) : (
-              <div ref={exportMenuRef} style={{ position:'relative' }}>
-                <Button
-                  ref={importOpenerRef}
-                  variant="secondary"
-                  size="sm"
-                  icon={<BookOpen size={10}/>}
-                  aria-haspopup="menu"
-                  aria-expanded={exportOpen}
-                  onClick={(e) => { e.stopPropagation(); setExportOpen(o => !o); }}>
-                  {wbBusy ? 'Making the book…' : pdfBusy ? 'Making the PDF…' : 'Books and export'} <span aria-hidden="true">{exportOpen ? '▾' : '▴'}</span>
-                </Button>
-                {exportOpen && (
-                  <div role="menu" style={{ position:'absolute', right:0, top:'100%', marginTop:4, zIndex:20, background:CARD, border:`1px solid ${BORDER}`, minWidth:240, padding:4, display:'flex', flexDirection:'column', gap:1, textAlign:'left' }}>
-                    {/* The three exports are the launch teaser for every non-staff account
-                        before launch (X-53); Import stays live. The exports A to Z, then Import notes, which is none
-                        (LISTS 145). */}
-                    <LaunchGatedExport block>
-                      <ExportItem
-                        Icon={FileText}
-                        label={pdfBusy ? 'Making the PDF…' : 'Campaign PDF'}
-                        desc="a short overview, for the DM"
-                        disabled={allSettlements.length === 0 || pdfBusy}
-                        onClick={(e) => { setExportOpen(false); handleExportPdf(e); }} />
-                    </LaunchGatedExport>
-                    <LaunchGatedExport block>
-                      <ExportItem
-                        Icon={BookOpen}
-                        label="Player book"
-                        desc="for the players"
-                        disabled={allSettlements.length === 0 || wbBusy}
-                        onClick={(e) => { setExportOpen(false); handleWorldBook('player')(e); }} />
-                    </LaunchGatedExport>
-                    <LaunchGatedExport block>
-                      <ExportItem
-                        Icon={BookOpen}
-                        label={wbBusy ? 'Making the book…' : 'World book'}
-                        desc="a page for each settlement, for the DM"
-                        disabled={allSettlements.length === 0 || wbBusy}
-                        onClick={(e) => { setExportOpen(false); handleWorldBook('dm')(e); }} />
-                    </LaunchGatedExport>
-                    {!importShut && <ExportItem
-                      Icon={ScrollText}
-                      label="Import notes"
-                      disabled={false}
-                      onClick={(e) => { e.stopPropagation(); setExportOpen(false); setImportOpen(o => !o); }} />}
-                  </div>
-                )}
-              </div>
             )}
-            {/* One form for both lines (second pass, row 807): the settlement row's own. */}
-            {!phone && <Button variant="ghost" size="sm" aria-label={`Rename ${realmNameOf(campaign)}`} onClick={() => { setEditing(true); setEditDraft(realmNameOf(campaign)); }}>Rename</Button>}
-            {!phone && <Button variant="ghost" size="sm" aria-label={`Delete ${realmNameOf(campaign)}`} aria-pressed={confirmDelete} onClick={() => setConfirmDelete(!confirmDelete)} style={{ color:swatch.danger }}>Delete</Button>}
+            {/* One form for both lines (second pass, row 807): the settlement row's own, two presses of one size. */}
+            {!phone && <Button variant="secondary" size="sm" aria-label={`Rename ${realmNameOf(campaign)}`} onClick={() => { setEditing(true); setEditDraft(realmNameOf(campaign)); }}>Rename</Button>}
+            {!phone && <DeletePress ref={deleteRef} name={realmNameOf(campaign)} asked={confirmDelete} question={questionId} onClick={() => setConfirmDelete(!confirmDelete)} />}
           </div>
         )}
         {/* THE FOLD (L9): the same control, its word and its spoken name as before, at the head's right end with the
             site's mark after its word (open: the down-pointing triangle; folded: the up-pointing one). */}
-        <span style={{ marginLeft:'auto', display:'inline-flex' }}>
+        <span className="lib-flush--end" style={{ marginLeft:'auto', display:'inline-flex' }}>
           <Button variant="ghost" size="sm" aria-label={`${collapsed ? 'Expand' : 'Collapse'} ${realmNameOf(campaign)}`} aria-expanded={!collapsed}
             onClick={() => toggleCollapsed(campaign.id)}>
             {collapsed ? 'Expand ▴' : 'Collapse ▾'}
           </Button>
         </span>
       </div>
+
+      {!rowOfOne && books.open && (
+        <div {...books.row} role="group" aria-label="Books and export" className="lib-unfold">
+          <Book label={pdfBusy ? 'Making the PDF…' : 'Campaign PDF'} line="a short overview, for the DM"
+            disabled={allSettlements.length === 0 || pdfBusy} onClick={handleExportPdf} />
+          <Book label="Player book" line="for the players"
+            disabled={allSettlements.length === 0 || wbBusy} onClick={handleWorldBook('player')} />
+          <Book label={wbBusy ? 'Making the book…' : 'World book'} line="a page for each settlement, for the DM"
+            disabled={allSettlements.length === 0 || wbBusy} onClick={handleWorldBook('dm')} />
+          {!importShut && importPress}
+        </div>
+      )}
 
       {/* V-17 THE CAMPAIGN IMPORT: a row that unfolds right under the head, in the page's flow (POP-UPS 4, N6); lazy, nothing
           loads until opened. Folded from inside (Close, Done, Escape), the writing mark goes back to the control that opened it. */}
@@ -372,7 +287,7 @@ export function CampaignFolder({
       {(pdfError || wbError) && (
         <div
           role="alert"
-          style={{ padding:'6px 12px', fontSize:chromeFontSize(FS.xs, mobile), color:RED, background:RED_BG, fontFamily:sans }}
+          style={{ padding:'6px 0', fontSize:FS['14'], color:RED, fontFamily:sans }}
         >
           {pdfError || wbError}
         </div>
@@ -386,7 +301,7 @@ export function CampaignFolder({
 
       {/* Campaign delete confirmation */}
       {confirmDelete && (
-        <DeleteConfirmation
+        <div id={questionId}><DeleteConfirmation
           entityName={realmNameOf(campaign)}
           details={[
             allSettlements.length > 0 && `Its ${allSettlements.length} ${allSettlements.length === 1 ? 'settlement stays' : 'settlements stay'} in your Library.`,
@@ -394,9 +309,9 @@ export function CampaignFolder({
             'This cannot be undone.',
           ].filter(Boolean).join(' ')}
           onConfirm={() => { onDeleteCampaign(campaign.id); setConfirmDelete(false); }}
-          onCancel={() => setConfirmDelete(false)}
+          onCancel={() => { setConfirmDelete(false); deleteRef.current?.focus(); }}
           confirmLabel="Delete" cancelLabel="Keep"
-        />
+        /></div>
       )}
 
       {!collapsed && !realmShut && (
@@ -416,41 +331,25 @@ export function CampaignFolder({
       {/* Nested settlements — the campaign's own ledger table. Its rows share the
           same ledger idiom as the unassigned pile; the folder header already
           states the campaign, so the table carries a hidden caption rather than
-          repeating the column heads. The scroll wrapper is capped at PROSE_MAX
-          (the UnassignedLedger idiom) so the member NAME always shows in full
-          on a wide viewport (R3-h's restored member-name cap carried into the
-          C3 ledger structure). */}
+          repeating the column heads. */}
       {!collapsed && (
-        <div style={{ padding:'6px 8px 8px' }}>
+        <div style={{ paddingBottom:8 }}>
           {settlements.length === 0 ? (
-            <div style={{ padding:'10px 15px', fontSize:FS['14'], color:BODY }}>
+            <div style={{ padding:'10px 0', fontSize:FS['14'], color:BODY }}>
               {allSettlements.length > 0 ? 'No settlements in this campaign match.'
-                : noSettlementSaved && !phone ? 'No saved settlements. Save one, then add it from its Actions.'
-                  : phone ? 'No settlements in this campaign.' : 'No settlements in this campaign. Add one from a settlement’s Actions.'}
+                : phone ? 'No settlements in this campaign.'
+                  : noSettlementSaved ? 'No saved settlements. Save one, then press “Select” to add it to a campaign.'
+                    : 'No settlements in this campaign. Press “Select” to add some.'}
             </div>
           ) : (
-          // L3: the folder's register spans the sheet as the unassigned one does, so its hairlines meet the same edge.
-          // `relative` (CURES LOOK 1, unit (11)): the heads' and the caption's screen-reader-only words are placed absolutely, and
-          // without a placed box inside this scroll wrapper they stood past it and widened a phone's page (455 px at 390)
-          <div style={{ overflowX:'auto', position:'relative' }}>
-            <table style={{ width:'100%', borderCollapse:'collapse' }}>
+          // L3: the folder's register spans the sheet as the unassigned one does, the same table and the same lines.
+          // `relative` (CURES LOOK 1, unit (11)): the heads' and the caption's screen-reader-only words are placed absolutely
+          <div style={{ position:'relative' }}>
+            <table className="lib-table lib-table--infolder">
               <caption style={SR_ONLY}>Settlements in {realmNameOf(campaign)}</caption>
-              {/* Column heads are stated for screen readers but kept visually
-                  hidden — the folder header already names the campaign, so the
-                  design does not repeat the heads on screen. Mirrors the visible
-                  UnassignedLedger head (same SettlementCard columns) so both
-                  ledgers announce identical column semantics. */}
-              <thead>
-                <tr>
-                  {selectMode && <th scope="col" style={HIDDEN_TH}><span style={SR_ONLY}>Select</span></th>}
-                  <th scope="col" style={HIDDEN_TH}><span style={SR_ONLY}>Settlement</span></th>
-                  {/* Folded at phone width, exactly as the visible ledger's heads are. */}
-                  {!mobile && <th scope="col" style={HIDDEN_TH}><span style={SR_ONLY}>Size</span></th>}
-                  {!mobile && showStatus && <th scope="col" style={HIDDEN_TH}><span style={SR_ONLY}>Status</span></th>}
-                  <th scope="col" style={HIDDEN_TH}><span style={SR_ONLY}>Health</span></th>
-                  <th scope="col" style={HIDDEN_TH}><span style={SR_ONLY}>Actions</span></th>
-                </tr>
-              </thead>
+              {/* Column heads are stated for screen readers but drawn for no eye: the folder's own head already names the
+                  campaign. The same heads as the visible register's, so both announce identical column semantics. */}
+              <LedgerHeads shown={false} showStatus={showStatus} selectMode={selectMode} />
               <tbody>
           {settlements.map(settlement => (
             <SettlementCard
@@ -461,8 +360,6 @@ export function CampaignFolder({
               deleteId={deleteId}
               setDeleteId={setDeleteId}
               deleteConfirmed={deleteConfirmed}
-              campaigns={campaigns}
-              addToCampaign={addToCampaign}
               removeFromCampaign={removeFromCampaign}
               currentCampaignId={campaign.id}
               regionalCounts={regionalCountsForSave(campaign, settlement.id)}
@@ -470,9 +367,7 @@ export function CampaignFolder({
               canReactivate={canReactivate}
               reactivatingId={reactivatingId}
               onCanonize={onCanonize}
-              onCreateCampaign={onCreateCampaign}
               onNavigate={onNavigate}
-              canManageCampaigns={canManageCampaigns}
               worldState={worldState}
               regionalGraph={regionalGraph}
               nameFor={nameFor}

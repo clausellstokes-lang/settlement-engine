@@ -30,6 +30,7 @@ import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
 // closed thing wears the two words beside its name while its door is closed.
 import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
 import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
+import { NEW_CAMPAIGN_SHOWN } from '../../config/bookmarkLines.js';
 import AvailableAtLaunchMark from './AvailableAtLaunchMark.jsx';
 import { PlanTagline } from './PricingTierCards.jsx';
 
@@ -220,6 +221,7 @@ export function ComparisonTable({ plans = [], simulationVariant = false }) {
                   {rowLabels[row.id] || row.id}
                   {row.id === 'narration' && !purchasesOpen() && <AvailableAtLaunchMark />}
                   {row.id === 'surveyor-stages' && <UnderDevelopmentMark closed={!surveyorButtonShown()} />}
+                  {row.id === 'campaigns' && <UnderDevelopmentMark closed={!NEW_CAMPAIGN_SHOWN} />}
                   {CLOSED_LADDER_ROWS[row.id] && <UnderDevelopmentMark doors={CLOSED_LADDER_ROWS[row.id]} />}
                 </th>
                 {valueCell(row.free, 'free')}

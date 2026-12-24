@@ -1,6 +1,8 @@
 /** @vitest-environment jsdom *
  * RE-AIMED (POP-UPS 8, MONEY $3): "Available at launch" was a dialog; it unfolds as a region of the page under its control,
  * word for word, so each read of the dialog so named reads the region so named, present and absent alike.
+ * RE-AIMED (the owner, 2026-12-24: "The problem with action is that it creates a box"): a campaign's "Books and export" is no menu
+ * but a row of the site's own buttons, so its three exports are read as buttons; every assertion stands.
  */
 /**
  * exportLaunchTeaser.test.jsx - every export control outside the gallery, before launch.
@@ -97,7 +99,7 @@ const CONTROLS = {
   ...Object.fromEntries(['World book', 'Player book', 'Campaign PDF'].map((name) => [`CampaignFolder :: ${name}`, () => {
     render(<CampaignFolder campaign={{ id: 'c1', name: 'Realm', collapsed: true }} settlements={[{ id: 's1', name: 'A', settlement: SETTLEMENT }]} canManageCampaigns toggleCollapsed={() => {}} />);
     fireEvent.click(screen.getByRole('button', { name: /Books and export/ }));
-    return { control: screen.getByRole('menuitem', { name: new RegExp(`^${name}`) }), label: name, fired: () => track.mock.calls.length };
+    return { control: screen.getByRole('button', { name: new RegExp(`^${name}`) }), label: name, fired: () => track.mock.calls.length };
   }])),
   'SettlementDetailActions :: Export dossier': () => {
     const onOpenExportSheet = vi.fn();
@@ -135,12 +137,12 @@ describe('export controls outside the gallery, NON-STAFF, before launch', () => 
       await settle();
       expect(screen.getByRole('region', { name: PILL })).toBeTruthy();
       expect(fired()).toBe(0);
-      // OK closes the dialog, and its click ends there: the host (a menu, a folder header)
+      // OK closes the dialog, and its click ends there: the host (an unfolded row, a folder header)
       // is left as it was, so the control is still on the page.
       fireEvent.mouseDown(screen.getByRole('region', { name: PILL }));
       fireEvent.click(screen.getByRole('button', { name: 'OK' }));
       expect(screen.queryByRole('region', { name: PILL })).toBeNull();
-      expect(screen.getAllByRole(control.getAttribute('role') || 'button').some(b => b.textContent.includes(label))).toBe(true);
+      expect(screen.getAllByRole('button').some(b => b.textContent.includes(label))).toBe(true);
       expect(fired()).toBe(0);
     });
   }

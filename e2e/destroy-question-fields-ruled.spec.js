@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { CANONIZE_LINE_SHOWN } from '../src/config/bookmarkLines.js';
 
 /**
  * e2e/destroy-question-fields-ruled.spec.js: CARDS 2, the chair's word of 07:21 UTC, point (ii). THE TWO FIELDS INSIDE THE
@@ -11,6 +12,10 @@ import { test, expect } from '@playwright/test';
  * (a11y.css, 3 px) is drawn round it; its spoken name stands as it did. THE TEMPORARY TEXT (the chair's word of 07:42 UTC): the
  * name the act demands, shown in "Type its exact name" before anything is typed, reads at least 4.5 to 1 on the paper beneath
  * it (the contrast pin's formula), as the house's other fields print theirs in the second ink.
+ *
+ * RE-AIMED (2026-12-24): the line's "Actions" menu is gone, and "Record its destruction" is a button of the line, behind the switch
+ * that hides the canon for release (config/bookmarkLines.js :: CANONIZE_LINE_SHOWN). While it is closed no width offers it, which is
+ * read here; the fields are measured again the day it opens.
  */
 
 test.skip(({ browserName }) => browserName !== 'chromium', 'Measured in Chromium');
@@ -75,21 +80,21 @@ function ratio(a, b) {
 
 // RE-AIMED (2d17f23a96, PHONE VIEW 1, the owner's order of 2026-12-20: at a phone's width a town is read, not changed): at 390 the card draws no "Actions", so
 // the question is asked at a tablet's width and at a desk's, and not on a phone; the name still opens the town and "Delete" stays.
-test('390: the card offers no "Actions", so no destruction is recorded there', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await seat(page, [canonSave('canon-1', 'Ashford')]);
-  await expect(page.getByRole('button', { name: 'Open Ashford' }), 'positive control: the card stands').toBeVisible();
-  await expect(page.getByRole('button', { name: 'Delete Ashford' })).toBeVisible();
-  await expect(page.getByRole('button', { name: /^Actions for / })).toHaveCount(0);
-  await expect(page.getByRole('button', { name: 'Record its destruction' })).toHaveCount(0);
-});
+for (const [width, height] of CANONIZE_LINE_SHOWN ? [[390, 844]] : [[390, 844], [620, 900], [1440, 900]]) {
+  test(`${width}: the line offers no "Actions" and records no destruction`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await seat(page, [canonSave('canon-1', 'Ashford')]);
+    for (const name of ['Open Ashford', 'Visit Ashford', 'Delete Ashford']) await expect(page.getByRole('button', { name }), 'positive control: the line stands').toBeVisible();
+    await expect(page.getByRole('button', { name: /^Actions for / })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: /^Record its destruction/ })).toHaveCount(0);
+  });
+}
 
-for (const [width, height] of [[620, 900], [1440, 900]]) {
+for (const [width, height] of CANONIZE_LINE_SHOWN ? [[620, 900], [1440, 900]] : []) {
   test(`${width}: the name field's temporary text reads on the paper`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await seat(page, [canonSave('canon-1', 'Ashford')]);
-    await page.getByRole('button', { name: 'Actions for Ashford' }).click();
-    await page.getByRole('button', { name: 'Record its destruction' }).click();
+    await page.getByRole('button', { name: 'Record its destruction: Ashford' }).click();
     const field = page.getByRole('textbox', { name: 'Type its exact name', exact: true });
     await expect(field).toHaveAttribute('placeholder', 'Ashford');
     const read = await field.evaluate(readPlaceholder);
@@ -100,8 +105,7 @@ for (const [width, height] of [[620, 900], [1440, 900]]) {
   test(`${width}: the destruction question's two fields are ruled lines to write on`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await seat(page, [canonSave('canon-1', 'Ashford')]);
-    await page.getByRole('button', { name: 'Actions for Ashford' }).click();
-    await page.getByRole('button', { name: 'Record its destruction' }).click();
+    await page.getByRole('button', { name: 'Record its destruction: Ashford' }).click();
     await expect(page.getByText('Record the destruction of Ashford?', { exact: true })).toBeVisible();
     for (const name of ['Type its exact name', 'Cause (optional)']) {
       const field = page.getByRole('textbox', { name, exact: true });

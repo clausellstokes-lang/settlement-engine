@@ -27,6 +27,7 @@ import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
 import { purchasesOpen } from '../../lib/launchGate.js';
 import { realmNameOf } from '../../domain/display/realmName.js';
 import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
+import { NEW_CAMPAIGN_SHOWN } from '../../config/bookmarkLines.js';
 
 export default function PlaceInRegionCard() {
   const config = useStore(s => s.config);
@@ -86,6 +87,9 @@ export default function PlaceInRegionCard() {
   // does not name it; the stored value is left as it is.
   const deityOffered = !doorClosed(DOOR.CUSTOM_CONTENT);
   const deityRef = deityOffered ? config.primaryDeityRef || '' : '';
+  // While the Library's "New campaign" is hidden (config/bookmarkLines.js) an account with no campaign has nothing to choose
+  // here and no link to make one, so without the patron's field the section is not drawn.
+  if (!NEW_CAMPAIGN_SHOWN && !deityOffered && !targetId && campaigns.length === 0) return null;
 
   return (
     <section data-testid="place-in-region-card" className="cr-section" aria-labelledby="cr-place">
@@ -104,7 +108,7 @@ export default function PlaceInRegionCard() {
             {orderByName(campaigns, realmNameOf).map(c => <option key={c.id} value={c.id}>{realmNameOf(c)}</option>)}
           </select>
           {campaigns.length === 0 && (
-            <span className="sg-help-line">No campaigns yet. Create one in the Library.</span>
+            <span className="sg-help-line">{NEW_CAMPAIGN_SHOWN ? 'No campaigns yet. Create one in the Library.' : 'No campaigns yet.'}</span>
           )}
         </label>
 

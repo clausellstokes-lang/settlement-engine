@@ -332,7 +332,9 @@ describe('a settlement\'s page and its bookmark\'s box, each its own edge', () =
     expect(body).toMatch(/left 0 top calc\(0px - var\(--paper-ol\)\), right 0 top calc\(0px - var\(--paper-or\)\)/);
     expect(body).toMatch(/left: calc\(0px - var\(--wash-dl\)\);[^}]*right: calc\(0px - var\(--wash-dr\)\);/s);
     expect(u, 'no anchor: an anchored layer is re-laid on scroll').not.toMatch(/anchor-name|position-anchor|anchor\(/); // anchored: the same sheet is found to hold the card's layer above
-    expect(u).toMatch(/@media \(max-width: 600px\) \{\n {2}\.page-wash\[data-sheet="dossier"\]\[data-paper\] main#main-content \{ overflow-x: clip; \}/);
+    // RE-AIMED (2026-12-24): the layer's sides reach past the card at every width, not at a phone's alone (at 820 px they gave the
+    // page 76 px to scroll sideways), so the clip stands in no width's query; e2e/dossier-no-sideways.spec.js measures the page
+    expect(u).toMatch(/\n\.page-wash\[data-sheet="dossier"\]\[data-paper\] main#main-content \{ overflow-x: clip; \}\n@media \(max-width: 600px\) \{/);
     expect(u).not.toMatch(/filter\s*:/); // anchored: the same sheet is found to hold the card's layer above
   });
   // PAPER 5, cure 2: the layer is drawn by the card, so it is shown and hidden with the card (red in

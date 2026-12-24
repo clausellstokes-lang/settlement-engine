@@ -25,7 +25,7 @@ async function actions(page) {
   if ((page.viewportSize()?.width ?? 1440) < 1280) await expect(more, 'below 80rem the docked row\'s "Actions" stands').toBeVisible();
   if (await more.isVisible()) {
     if (!(await more.evaluate((d) => d.open))) await more.locator('summary').click();
-    return more.locator('.lk-dr-row__menu');
+    return page.locator('.lk-dr-row__menu'); // RE-AIMED (2026-12-24): under the row in the page's flow, no longer inside its press
   }
   return page.locator('aside.lk-dr .lk-dr__actions');
 }

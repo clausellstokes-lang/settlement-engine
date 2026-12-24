@@ -8,6 +8,28 @@
  */
 .sf-library-search::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; display: none; }
 
+/* THE BAR, IN THE GALLERY'S FORM (galleryPage.css, `.gx-find`): each field the grammar's own (siteGrammar.css, `.sg-field`), its
+   label above it and one line beneath; "Select" and the count end the row, level with the fields. */
+.sg .lib-find { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-4) var(--space-6); margin-bottom: var(--space-5); }
+.sg .lib-find .sg-field { max-width: none; }
+.sg .lib-find .lib-find__search { flex: 1 1 12rem; min-width: 0; }
+.sg .lib-find .lib-find__sort { flex: 0 0 12rem; }
+/* a select keeps 4 px of its own before its word: it stands that much further left, and the line beneath is its label's, so that the word begins
+   on the edge of its label and of the line, as in the search */
+.sg .lib-find__sort > label { display: block; border-bottom: 1px solid var(--oc-btn-border); }
+.sg.sg .sg-field.lib-find__sort select { width: calc(100% + 4px); min-height: 43px; margin-left: -4px; border-bottom: 0; }
+.sg .lib-find > .sf-btn { margin-bottom: 6px; } /* a press beside the fields: centred on their 44 px */
+.sg .lib-find__end { display: flex; align-items: center; gap: var(--space-4); min-height: 44px; }
+.sg .lib-find__count { font-size: 14px; color: var(--oc-ink-body); white-space: nowrap; }
+.sg .lib-find--stacked { flex-flow: column nowrap; align-items: stretch; gap: var(--space-4); margin-bottom: var(--space-2); }
+.sg .lib-find--stacked .lib-find__search { flex: none; }
+.sg .lib-find--stacked .lib-find__sort { flex: 1 1 9rem; }
+.sg .lib-find--stacked .lib-find__end { justify-content: space-between; }
+.sg .lib-find__row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-4); }
+.sg .lib-search { display: flex; align-items: center; gap: var(--space-1); min-height: 44px; box-sizing: border-box; border-bottom: 1px solid var(--oc-btn-border); }
+.sg .lib-search input.sf-library-search { flex: 1; min-width: 0; min-height: 43px; padding: 0; border: 0; outline: none; background: transparent;
+  font-family: 'Nunito', system-ui, sans-serif; font-size: 16px; color: var(--oc-ink-strong); }
+
 /* THE SEARCH AS A RULED LINE (LIBRARY SHEET 1, L6): the field is a line to write on, its box gone. While it is in use the
    whole line turns thick, as under every field you write in (blot.css), and the input inside draws none of its own; the
    transparent outline is what a screen in forced colours paints. */

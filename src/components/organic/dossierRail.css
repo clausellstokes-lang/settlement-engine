@@ -13,19 +13,19 @@
 .lk-dr > .lk-dr__head:not([open]) + .lk-dr__body > .lk-sl-list { display: none; }
 .lk-dr__actions > .lk-dr__head:not([open]) ~ * { display: none; }
 
-/* THE ACTIONS, in the rail and in the row's menu alike: one line each (organic/ActionLine.jsx and its sheet; DRAFT ACTIONS 7, S3,
+/* THE ACTIONS, in the rail and under the row alike: one line each (organic/ActionLine.jsx and its sheet; DRAFT ACTIONS 7, S3,
    X-2 point 3 (c)). IN THE BOX each line stands at the section links' pitch (26 px a line at 1,440), no hint line under it at rest;
-   a running action's progress words stand on its own line. IN THE ROW'S MENU (the phone) each line keeps its touch height. */
+   a running action's progress words stand on its own line. UNDER THE ROW (a phone, a tablet) each line keeps its touch height. */
 .lk-dr__verbs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: flex-start; }
 .lk-dr__act { display: flex; flex-direction: column; max-width: 100%; min-width: 0; justify-content: center; }
 .lk-dr-row__menu .lk-act__press, .lk-dr-row__menu .lk-act__press.sf-btn { padding-block: 0; line-height: 2.75rem; }
 /* THE WORDS' FLOOR (CURES LOOK 1, unit (12)): an action's line is a pressed word, at the house's UI-large step (14 px at a phone, 15
-   at the desk), in the row's menu here and in the box beside its links (below); the line's own sheet (actionLine.css) is unchanged. */
+   at the desk), under the row here and in the box beside its links (below); the line's own sheet (actionLine.css) is unchanged. */
 .lk-dr-row__menu .lk-act__press, .lk-dr-row__menu .lk-act__press.sf-btn { font-size: var(--oc-type-uiL); }
 
 /* NARROWER THAN 60rem: THE DOCKED ROW (the list's own row). "Jump to" at its left; at its right one control, "Actions", a word,
-   which opens every verb. With no list the row holds "Actions" alone, at its right. */
-.lk-dr-row__more { position: relative; flex: none; margin-left: auto; }
+   which unfolds every action beneath the row. With no list the row holds "Actions" alone, at its right. */
+.lk-dr-row__more { flex: none; margin-left: auto; }
 .lk-dr-row__ctl {
   list-style: none; cursor: pointer; display: inline-flex; align-items: center; min-width: 2.75rem; min-height: 2.75rem;
   font-family: var(--_sans); font-size: var(--oc-type-uiL); font-weight: 700; color: var(--_ink-strong);
@@ -42,14 +42,22 @@
 /* AS WIDE AS ITS WORDS AND ITS MARK (EDIT TABS 8, unit (P45); the owner's picture 45): Edit mode's room for the marks' column at a
    section fold's right (styles/editKit.css) is not this control's: it holds no marks, and the room took the "Jump to" field's. */
 .lk-dr-row__more > .lk-dr-row__ctl.lk-secfold__summary { padding-right: 0; }
+/* WHAT "ACTIONS" UNFOLDS (organic/useRowActions.js; the owner's word of 2026-12-24, "it creates a box"): the lines stand beneath the
+   row on the page's own paper, in its flow: no ground, no frame, no shadow, and never over a word: the page gives them their room and
+   closes it again; they scroll away under the docked row. One hairline parts them from the page that follows. On a tablet they run
+   beside one another, under the word that unfolded them; a question takes the whole width. */
 .lk-dr-row__menu {
-  position: absolute; right: 0; top: 3rem; z-index: 3; box-sizing: border-box; width: min(18rem, calc(100cqi - 2rem)); padding: 0.5rem 0.9rem;
-  background-color: var(--_ground); border: 1px solid var(--_hairline);
+  margin: 0 clamp(1rem, 4cqi, 2.5rem); padding: 0 0 0.5rem; border-bottom: 1px solid var(--_hairline);
+  scroll-margin-top: calc(var(--lk-sl-dock) + var(--lk-sl-row)); scroll-margin-bottom: calc(var(--sf-bottom-nav-h, 0px) + var(--sf-footer-inset, 0px) + 1rem);
 }
-/* NARROWER THAN 30rem: the opened list spans the row. */
+.lk-dr-row__menu > .lk-dr__verbs { flex-flow: row wrap; justify-content: flex-end; align-items: center; column-gap: 1.75rem; }
+.lk-dr-row__menu .lk-dr__act:has(> [data-question]) { flex: 1 0 100%; }
+.lk-dr-row__menu .lk-dr__act--apart { margin: 0 0 0 1.25rem; }
+/* NARROWER THAN 30rem: one beneath the other, from the row's own left edge, their hairline as long as the row's. */
 @container lkdr (max-width: 29.99rem) {
-  .lk-dr-row__more { position: static; }
-  .lk-dr-row__menu { left: 0; right: 0; top: 100%; width: auto; }
+  .lk-dr-row__menu { margin: 0; padding: 0.25rem clamp(1rem, 4cqi, 2.5rem) 0.5rem; }
+  .lk-dr-row__menu > .lk-dr__verbs { flex-flow: column nowrap; align-items: flex-start; }
+  .lk-dr-row__menu .lk-dr__act--apart { margin: 0.7rem 0 0; }
 }
 
 /* A DESK: THE BOOKMARKS OF THE DOSSIER, A BOX OUTSIDE THE SHEET, ATTACHED TO ITS SIDE AND STICKING OUT (FIRST SCREEN 3; the owner's
@@ -75,7 +83,7 @@
 @container lkdr (min-width: 51rem) {
   @media (min-width: 80rem) {
     .lk-sl-sheet:has(> .lk-dr-pin) { --lk-sl-gutter: clamp(1rem, 2cqi, 1.5rem); }
-    .lk-sl-sheet:has(> .lk-dr-pin) > .lk-sl-jump { display: none; }
+    .lk-sl-sheet:has(> .lk-dr-pin) > :is(.lk-sl-jump, .lk-dr-row__menu) { display: none; }
     .lk-sl:has(.lk-dr-pin) .lk-sl-column [id] { scroll-margin-top: calc(var(--lk-sl-dock) + 0.75rem); }
     .lk-sl-sheet:has(> .lk-dr-pin) { display: grid; grid-template-columns: minmax(0, 1fr); }
     .lk-sl-sheet:has(> .lk-dr-pin) > .lk-sl-column { grid-area: 1 / 1; overflow-x: hidden; overflow-x: clip; }
@@ -194,7 +202,7 @@
 .lk-dossier-card { overflow: hidden; overflow: clip; }
 
 @media print {
-  .lk-dr, .lk-dr-row__more { display: none !important; }
+  .lk-dr, .lk-dr-row__more, .lk-dr-row__menu { display: none !important; }
 }
 
 /* A GALLERY VISITOR'S PAGE (GALLERY VISITOR 1): "Report" a little apart from the lines above it; the vote's up arrow in the
@@ -203,70 +211,6 @@
 .gv-vote { margin-left: 0.3rem; font-size: 0.85em; opacity: 0.7; }
 .lk-dr__act--on .gv-vote { color: var(--color-gold-500); opacity: 1; }
 .lk-dr__act--on .lk-act__state { font-weight: 800; }
-
-/* ── CURES LOOK B 1 ─────────────────────────────────────────────────────────────────────────────────────────────────
-   (23) THE ROW'S MENU, THE PAGE'S PAPER LAID OVER THE TEXT: no thin square edge; the paper is the list's own ground, and it
-   dissolves at every side by the ground's own generated outlines of the desk box (`--wash-box-l` and `--wash-box-r`,
-   styles/wash/wash-dossier.css, never a hand-made edge), the two laid as one mask so that each side's fade is one of
-   theirs; the menu casts a soft shadow from that shape, in the page's deepest ink. The paper's room is wide enough that
-   no word stands in the fade. Each line keeps its 44 px target and stands on the next with no gap beyond it (the rule
-   near this file's head); no word, mark or press moves. */
-.lk-dr-row__menu {
-  background-color: transparent; border: 0; padding: 0;
-  filter: drop-shadow(0 4px 10px color-mix(in srgb, var(--oc-ink-deepest) 22%, transparent));
-}
-.lk-dr-row__menu > .lk-dr__verbs {
-  padding: 1.75rem 1.9rem; background-color: var(--_ground);
-  -webkit-mask-image: var(--wash-box-l), var(--wash-box-r);
-  mask-image: var(--wash-box-l), var(--wash-box-r);
-  -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
-  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
-  -webkit-mask-composite: source-in; mask-composite: intersect;
-}
-
-/* ── CURES LOOK B 3 ─────────────────────────────────────────────────────────────────────────────────────────────────
-   (66) NO LETTER OF THE PAGE SHOWS THROUGH AN OPEN MENU (the chair's order of 12:12 UTC on 2026-12-16). The menu's paper
-   dissolves at its edge (CURES LOOK B 1's (23), above), and a dissolving edge over text let the text show through it. The
-   menu is now a ground of the page's own paper tone (`--_ground`, the colour of the paper it lies on, so it is not seen as a
-   shape): opaque under the whole list (but its top 2 px, where the menu hangs on the row's foot rule, which stays drawn), and
-   a room of it past the list at the sides and the foot that dissolves outward through a plain mask, so that no straight
-   line cuts the text beyond it. On it the blotched paper stands as before; its soft shadow is drawn from the same outline
-   (the same two generated masks) in the same deepest ink, at 13% (the drop shadow's 22% spread over its blur), a little
-   larger than the paper and 4 px lower, so that the outline's own fade makes the halo the drop shadow made. The blotched edge
-   stays; no word, line, mark or press moves. */
-.lk-dr-row__menu {
-  --_room: 1rem;
-  filter: none;
-  isolation: isolate;
-  margin-right: calc(0px - var(--_room));
-  width: calc(min(18rem, calc(100cqi - 2rem)) + 2 * var(--_room));
-  padding: 0 var(--_room) calc(var(--_room) + 0.25rem);
-  background: linear-gradient(to bottom, transparent 2px, var(--_ground) 2px);
-  -webkit-mask-image: linear-gradient(to right, transparent, black var(--_room), black calc(100% - var(--_room)), transparent),
-    linear-gradient(to bottom, black calc(100% - var(--_room)), transparent);
-  mask-image: linear-gradient(to right, transparent, black var(--_room), black calc(100% - var(--_room)), transparent),
-    linear-gradient(to bottom, black calc(100% - var(--_room)), transparent);
-  -webkit-mask-composite: source-in; mask-composite: intersect;
-}
-@container lkdr (max-width: 29.99rem) {
-  .lk-dr-row__menu { margin: 0 calc(0px - var(--_room)); width: auto; }
-}
-.lk-dr-row__menu::before {
-  content: '';
-  position: absolute;
-  top: calc(4px - 0.15rem);
-  bottom: calc(var(--_room) + 0.25rem - 0.4rem - 4px);
-  left: calc(var(--_room) - 0.25rem);
-  right: calc(var(--_room) - 0.25rem);
-  z-index: -1;
-  pointer-events: none;
-  background-color: color-mix(in srgb, var(--oc-ink-deepest) 13%, transparent);
-  -webkit-mask-image: var(--wash-box-l), var(--wash-box-r);
-  mask-image: var(--wash-box-l), var(--wash-box-r);
-  -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
-  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
-  -webkit-mask-composite: source-in; mask-composite: intersect;
-}
 
 /* THE HEAD LINES' ARROW AT THE RIGHT EDGE EVERYWHERE (NEW WORDS 4, row 233): the room Edit mode keeps at a heading's right for its
    marks (editKit.css) is a heading's of the page, never the bookmark's. */

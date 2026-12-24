@@ -322,7 +322,8 @@ test.describe('THE BOX\'S ACTIONS AS LINES (X-2 point 3 (c))', () => {
     expect((await words(forge).evaluate(deco)).line, 'a disabled line under the pointer').toBe('none');
   });
 
-  test('(R5) at a phone of 390 by 844, the docked row\'s "Actions" menu draws its lines as the box does: no underline at rest, a finger\'s height, weight normal', async ({ page }) => {
+  // RE-AIMED (2026-12-24, "it creates a box"): what the row's "Actions" unfolds stands under the row in the page's flow, no longer inside its press
+  test('(R5) at a phone of 390 by 844, the lines under the docked row\'s "Actions" are drawn as the box\'s: no underline at rest, a finger\'s height, weight normal', async ({ page }) => {
     await page.addInitScript((auth) => { try { localStorage.setItem('settlement_mock_auth', JSON.stringify(auth)); } catch { /* private mode */ } }, MOCK_FREE_AUTH);
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/create');
@@ -330,9 +331,10 @@ test.describe('THE BOX\'S ACTIONS AS LINES (X-2 point 3 (c))', () => {
     const more = page.locator('.lk-dr-row__more');
     await expect(more).toBeVisible({ timeout: 40_000 });
     await more.locator('summary').click();
-    const presses = more.locator('.lk-dr-row__menu .lk-act__press');
+    const menu = page.locator('.lk-dr-row__menu');
+    const presses = menu.locator('.lk-act__press');
     await expect(presses.first()).toBeVisible();
-    const forge = more.locator('.lk-dr-row__menu .lk-act__press', { hasText: /^Save to Library$/ }); // the acting line read
+    const forge = menu.locator('.lk-act__press', { hasText: /^Save to Library$/ }); // the acting line read
     await forge.hover();
     expect(await forge.locator('.lk-act__words').evaluate((el) => getComputedStyle(el).textDecorationLine), 'an acting line under the pointer').toBe('underline');
     await page.mouse.move(0, 0);
@@ -340,9 +342,9 @@ test.describe('THE BOX\'S ACTIONS AS LINES (X-2 point 3 (c))', () => {
     // beside the saved one; new, the menu's one line is read before the save and after it, and no "Share" is drawn
     const before = await read(presses);
     await forge.click();
-    if (!(await page.locator('.lk-dr-row__menu').isVisible())) await more.locator('summary').click();
-    await expect(more.locator('.lk-dr-row__menu .lk-act__press', { hasText: 'Saved to Library' })).toBeVisible({ timeout: 10_000 });
-    await expect(more.locator('.lk-dr-row__menu .lk-act', { hasText: /Forge again|Share/ }), 'no "Forge again" and no "Share"').toHaveCount(0);
+    if (!(await menu.isVisible())) await more.locator('summary').click();
+    await expect(menu.locator('.lk-act__press', { hasText: 'Saved to Library' })).toBeVisible({ timeout: 10_000 });
+    await expect(menu.locator('.lk-act', { hasText: /Forge again|Share/ }), 'no "Forge again" and no "Share"').toHaveCount(0);
     await page.mouse.move(0, 0);
     const lines = [...before, ...await read(presses)];
     async function read(at) { return at.evaluateAll((ps) => ps.map((p) => ({ words: p.querySelector('.lk-act__words').textContent,

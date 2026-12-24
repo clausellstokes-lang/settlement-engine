@@ -1,13 +1,12 @@
 /* draftActions.css: A MADE DRAFT'S ACTIONS IN THE BOOKMARKS (organic/DraftActions.jsx; DRAFT ACTIONS 1, the twentieth chair's T-35
-   point 2 (c)). In the box and in the docked row's menu alike. The save first; every action one line (organic/ActionLine.jsx,
+   point 2 (c)). In the box and under the docked row alike. The save first; every action one line (organic/ActionLine.jsx,
    S3), as the box's rungs are drawn (dossierRail.css); a control that shows nothing leaves no line. No new colour. */
 
 .lk-dr__act--draft:empty { display: none; }
 
-/* A DIALOG A CONTROL OPENS stands above the page, the site's header and the dossier's bar: while one is open inside the box or
-   the row's menu, the pin or the row that holds it is lifted over them. */
-.lk-dr-pin:has(.lk-dr__verbs--draft [role='dialog']),
-.lk-sl-jump:has(.lk-dr__verbs--draft [role='dialog']) { z-index: 1000; }
+/* A DIALOG A CONTROL OPENS stands above the page, the site's header and the dossier's bar: while one is open inside the box, the pin
+   that holds it is lifted over them (under the row the lines stand in the page itself, and nothing holds a dialog down). */
+.lk-dr-pin:has(.lk-dr__verbs--draft [role='dialog']) { z-index: 1000; }
 
 /* THE LEAD (generate/draftActionsLead.js): while the card of next steps leads to an action, the box's fade at the page's end is
    held, so that the control can be reached, and stays held while the focus the lead put stays within the box (the box's own

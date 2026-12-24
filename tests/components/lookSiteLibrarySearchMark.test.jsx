@@ -28,8 +28,10 @@ describe('the Library\'s search field draws no clear mark of the browser\'s own'
     const source = read('src/components/library/LibraryToolbar.jsx');
     expect(source).toMatch(/^import '\.\.\/\.\.\/styles\/libraryToolbar\.css';$/m);
     // RE-AIMED (the second pass, sheet 8, row 799): two faces draw a field (the desk's and the phone's); each carries the class.
-    expect(source.match(/type="search"/g)).toHaveLength(2);
-    expect(source.match(/className="sf-library-search"/g)).toHaveLength(2);
+    // RE-AIMED (the Library in the Gallery's form, 2026-12-24): both faces draw the one field, written once.
+    expect(source.match(/type="search"/g)).toHaveLength(1);
+    expect(source.match(/className="sf-library-search"/g)).toHaveLength(1);
+    expect(source.match(/\{searchField\}/g), 'on both faces').toHaveLength(2);
   });
 
   test('the sheet sets the field\'s cancel mark to no appearance and no display', () => {

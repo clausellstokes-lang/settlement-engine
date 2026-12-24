@@ -425,8 +425,8 @@ const ROUTE_BASELINE = Object.freeze({
   // routes: the campaign share option's sentence that visitors of a shared map do not see the houses a settlement
   // hides by default (MapShareEditor.jsx). Master recorded the same +1 on its own row (493 -> 494, e6f51cc11).
   // `bare` holds at 0 on both rows.
-  '/realm':                 { roots: 3, files: 153, floored: 482, ruled: 2, bare: 0, owner: 'lane 28 — generate/ClerkNote.jsx, mounted here' }, // 496 -> 482 (RUN 2, 2026-12-22)
-  '/map':                   { roots: 3, files: 153, floored: 482, ruled: 2, bare: 0, owner: 'lane 28 — generate/ClerkNote.jsx, mounted here' }, // 496 -> 482 (RUN 2, 2026-12-22)
+  '/realm':                 { roots: 3, files: 153, floored: 475, ruled: 2, bare: 0, owner: 'lane 28 — generate/ClerkNote.jsx, mounted here' }, // 482 -> 475 (the Library's toolbar, 2026-12-24: its search and its sort take the sheet's sizes); 496 -> 482 (RUN 2, 2026-12-22)
+  '/map':                   { roots: 3, files: 153, floored: 475, ruled: 2, bare: 0, owner: 'lane 28 — generate/ClerkNote.jsx, mounted here' }, // 482 -> 475 (the Library's toolbar, 2026-12-24: its search and its sort take the sheet's sizes); 496 -> 482 (RUN 2, 2026-12-22)
 
   // floored 991 -> 992 (review wave 2 car 3, 2026-09-19): the Library's sample fork used to
   // answer EVERY null with the purchase modal, so it now renders the estate's refusal notice
@@ -478,7 +478,7 @@ const ROUTE_BASELINE = Object.freeze({
   // 2026-12-02, JOIN B (rulings JB-3 and the start file: re-measured ONCE on the final joined tree, never summed): 124e's
   // refusal sentence under the library's Edit Names field (124e-19, SettlementDetailEditNames.jsx) +1 and 124d's own +1 —
   // `floored` 866 -> 868 (each point's own tip reads 867 against the line's 866); `bare` holds at 0.
-  '/settlements':           { roots: 1, files: 206, floored: 286, ruled: 3, bare: 0 }, // 288 -> 286 (VERSIONS, 2026-12-24: the workbench's own undo left); 293 -> 288 (GOODS 3: `serviceComponents.jsx` left); 348 -> 293 (RUN 2, 2026-12-22); 480 -> 348 (FIX 1, re-banked on join 27: fell, no file collapsed and no bare rose);  481 -> 480: the Library detail's line under "Apply Saved Configuration & Regenerate" left with its button (CURES AFTER 11, C5; the owner, 2026-12-19)
+  '/settlements':           { roots: 1, files: 206, floored: 267, ruled: 3, bare: 0 }, // 286 -> 267 (the Library's lines, its Select bar and its search in the Gallery's form, 2026-12-24: the sizes are the sheet's, 14 px and more, styles/librarySheet.css); 288 -> 286 (VERSIONS, 2026-12-24: the workbench's own undo left); 293 -> 288 (GOODS 3: `serviceComponents.jsx` left); 348 -> 293 (RUN 2, 2026-12-22); 480 -> 348 (FIX 1, re-banked on join 27: fell, no file collapsed and no bare rose);  481 -> 480: the Library detail's line under "Apply Saved Configuration & Regenerate" left with its button (CURES AFTER 11, C5; the owner, 2026-12-19)
   // /compendium files 51 -> 50 with the same T6 cut: the size grid's one helper module left the
   // compendium's import closure when ConfigurationPanel stopped importing it; floored 211 -> 206.
   // floored 208 -> 206 (2026-11-10, COMPENDIUM-HUB H1, the owner's word "Rather than a horizontal
@@ -659,7 +659,7 @@ describe('THE PHONE CHROME FLOOR — a census of the source, on every route the 
     expect(
       CENSUS.chrome.length + CENSUS.prose.length + CENSUS.bare.length + CENSUS.ruled.length,
       'the walk judged almost no sub-floor sizes — the `fontSize` shape it looks for has changed',
-    ).toBeGreaterThanOrEqual(1034); // 1039 -> 1034 (GOODS 3, 2026-12-24: `serviceComponents.jsx` left with its five sizes); 1058 -> 1039 (telemetry, 2026-12-23: the older admin panels are gone, /admin's 19 floored lines with them). 1192 -> 1058 (signed by the twenty-fifth chair, 2026-12-22: rows of the sheets took lines away; RUN 2). 1340 -> 1192 (FIX 1, re-banked on join 27 with the five route rows below; no bare rose). 2000 -> 1341, the live count (CURES AFTER 6, Z-7 point 5 (g); Y-17 point 2 (d)): the inline sizes that left for style sheets are judged by tests/design/routeSheetFloors.test.js. 1341 -> 1340: the Library detail's one sized line left with its button (CURES AFTER 11, C5)
+    ).toBeGreaterThanOrEqual(1015); // 1034 -> 1015 (the Library's lines, its Select bar and its search, 2026-12-24: their sizes are the sheet's now, none under 14 px); 1039 -> 1034 (GOODS 3, 2026-12-24: `serviceComponents.jsx` left with its five sizes); 1058 -> 1039 (telemetry, 2026-12-23: the older admin panels are gone, /admin's 19 floored lines with them). 1192 -> 1058 (signed by the twenty-fifth chair, 2026-12-22: rows of the sheets took lines away; RUN 2). 1340 -> 1192 (FIX 1, re-banked on join 27 with the five route rows below; no bare rose). 2000 -> 1341, the live count (CURES AFTER 6, Z-7 point 5 (g); Y-17 point 2 (d)): the inline sizes that left for style sheets are judged by tests/design/routeSheetFloors.test.js. 1341 -> 1340: the Library detail's one sized line left with its button (CURES AFTER 11, C5)
   });
 
   test('every route the router declares carries a registry row, by path', () => {
