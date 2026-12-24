@@ -31,7 +31,8 @@ const M_137 = MIG('137', 'founder_seats');
 const M_194 = MIG('194', 'operator_messages');
 const M_263 = MIG('263', 'private_messages');
 const M_265 = MIG('265', 'settlement_changes');
-const have = [M_041, M_036, M_160, M_081, M_157, M_137, M_194, M_263, M_265].every(existsSync);
+const M_266 = MIG('266', 'settlement_versions');
+const have = [M_041, M_036, M_160, M_081, M_157, M_137, M_194, M_263, M_265, M_266].every(existsSync);
 const rd = (f) => (existsSync(f) ? readFileSync(f, 'utf-8') : '');
 const SRC_041 = rd(M_041);
 const SRC_036 = rd(M_036);
@@ -42,6 +43,7 @@ const SRC_137 = rd(M_137);
 const SRC_194 = rd(M_194);
 const SRC_263 = rd(M_263);
 const SRC_265 = rd(M_265);
+const SRC_266 = rd(M_266);
 
 /** The deny-all targets: [table, migration-source]. RLS-on + zero policies = deny-all. */
 const TARGETS = [
@@ -66,6 +68,8 @@ const TARGETS = [
   ['private_messages', () => SRC_263],
   ['private_blocks', () => SRC_263],
   ['private_message_reports', () => SRC_263],
+  // What the daily job last saw of each settlement: the definer functions of 266 alone.
+  ['settlement_version_marks', () => SRC_266],
 ];
 
 /** Owner-SELECT targets: [table, migration-source]. RLS-on + EXACTLY ONE owner-scoped
@@ -76,6 +80,8 @@ const OWNER_SELECT = [
   ['founder_seat_buybacks', () => SRC_137],
   // The Chronicle: a maker's own changes; add_settlement_change() of 265 is the only writer.
   ['settlement_changes', () => SRC_265],
+  // A settlement's versions: the maker's own, for their 30 days (the rule asks gone_at too); the definer functions of 266 are the only writers.
+  ['settlement_versions', () => SRC_266],
 ];
 
 /** Pull the `alter table public.<t> enable row level security;` statement. */
@@ -99,7 +105,7 @@ const relrowsecurity = async (table) =>
 const policyCount = async (table) =>
   (await db.query(`select count(*)::int c from pg_policies where schemaname = 'public' and tablename = $1`, [table])).rows[0].c;
 
-it('all census migrations (041/036/160/081/157/137/194/263/265) are present (suite is not vacuous)', () => {
+it('all census migrations (041/036/160/081/157/137/194/263/265/266) are present (suite is not vacuous)', () => {
   expect(have).toBe(true);
 });
 
@@ -124,6 +130,7 @@ describe.runIf(have)('deny-all RLS census (pglite)', () => {
       create table public.private_messages (id uuid primary key);
       create table public.private_blocks (id uuid primary key);
       create table public.private_message_reports (id uuid primary key);
+      create table public.settlement_version_marks (settlement_id uuid primary key);
     `);
   }, 60000);
 
@@ -177,7 +184,7 @@ describe.runIf(have)('owner-SELECT money tables (pglite — the real policy exec
       grant usage on schema auth, public to app_user;
     `);
     for (const [table, getSrc] of OWNER_SELECT) {
-      await odb.exec(`create table public.${table} (id bigint primary key generated always as identity, user_id uuid);`);
+      await odb.exec(`create table public.${table} (id bigint primary key generated always as identity, user_id uuid, gone_at timestamptz not null default now() + interval '30 days');`);
       // Seed BEFORE RLS is enabled (in prod the webhook / definer-RPCs — service-role — write).
       await odb.query(`insert into public.${table} (user_id) values ($1), ($2)`, [A, B]);
       await odb.exec(extractRlsEnable(getSrc(), table));

@@ -6607,7 +6607,11 @@
     },
     "tests/security/settlementChanges.pglite.test.js": {
       "kind": "rationale",
-      "rationale": "migration 265 on the WHOLE chain, called in the browser's own role: a change is written for the signed-in maker alone and read by the maker alone, what was kept is not rewritten, the time of a change is held to its bounds, nothing is cut, each refusal has a code of its own. Introduced by TABLES (2026-12-24, lane/tables-2026-12-24); the twelve plants made on scratch copies are in the lane's STATE. WHY RATIONALE, NOT kind:'mutation': it loads the real migration chain into PGlite and asserts by EXECUTION, and each boot is heavy; no standing plant for it stands in the sweep."
+      "rationale": "migration 265 on the WHOLE chain, called in the browser's own role: a change is written for the signed-in maker alone and read by the maker alone, what was kept is not rewritten, the time of a change is held to its bounds, nothing is cut, each bound for the hour and the day counts alone, each refusal has a code of its own. Introduced by TABLES (2026-12-24, lane/tables-2026-12-24); the plants made on scratch copies are in the lane's STATE. WHY RATIONALE, NOT kind:'mutation': it loads the real migration chain into PGlite and asserts by EXECUTION, and each boot is heavy; no standing plant for it stands in the sweep."
+    },
+    "tests/security/settlementVersions.pglite.test.js": {
+      "kind": "rationale",
+      "rationale": "migration 266 on the WHOLE chain, called in the browser's own role: a version on every day a settlement changed, at nine in New York, and one for each snapshot, read by the maker alone and gone after 30 days; a restore, its undo and its redo give back letter for letter what stood, and what is closed stays closed. Introduced by TABLES (2026-12-24, lane/tables-2026-12-24); the plants made on scratch copies are in the lane's STATE. WHY RATIONALE, NOT kind:'mutation': it loads the real migration chain into PGlite and asserts by EXECUTION, and each boot is heavy; no standing plant for it stands in the sweep."
     },
     "tests/ui/compendiumEntryCensus.test.jsx": {
       "kind": "rationale",

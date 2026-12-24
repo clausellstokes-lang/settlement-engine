@@ -17,13 +17,15 @@
 --   What was kept is not rewritten: the same id once more fills in what was still open (`things`, and `head` and `kinds` with it) and does nothing where
 --   nothing is. The time of a change is never later than now and never more than 30 days back (a change that waited in a browser); any other is now.
 --   Nothing is cut: an entry over the size limit is refused whole. The largest metropolis under siege measured is 0.5 MB, so that everything it holds
---   and its narrated copy, both before and after, are under 2 MB; the limit is 8.
+--   and its narrated copy, both before and after, are under 2 MB; the limit is 4.
+--   Rows here only ever grow, so one person has a bound, by the clock's hour and by the day (UTC): 600 changes in one hour and 4,000 in one day; of entries
+--   over 256 KB, 60 in one hour and 200 in one day. A refused call writes nothing and counts for nothing.
 --   What an entry holds is kept as it came and read by no function here.
 --   A row goes with its settlement. When an account is deleted, its rows go at once (266).
 --
 -- -- THE REFUSALS, each with a code of its own (the message is its word, the SQLSTATE its number)
 --   SC401 change_signed_out, SC403 change_account, SC404 change_settlement (none of the caller's own that can be changed), SC422 change_entry (not the form),
---   SC413 change_too_big, SC429 change_limit (more than 3,600 in one hour)
+--   SC413 change_too_big (over 4 MB), SC429 change_limit (any of the four bounds)
 --
 -- -- THE BLIND ORDER: before the page. A page that finds no table keeps its lines as before.
 --
@@ -70,10 +72,11 @@ declare
   v_kinds  text[];
   v_things jsonb;
   v_at     timestamptz;
+  v_size   int := octet_length(p_entry::text);
 begin
   if v_me is null then raise exception 'change_signed_out' using errcode = 'SC401'; end if;
   if not public.account_is_active(v_me) then raise exception 'change_account' using errcode = 'SC403'; end if;
-  if octet_length(p_entry::text) > 8 * 1024 * 1024 then raise exception 'change_too_big' using errcode = 'SC413'; end if;
+  if v_size > 4 * 1024 * 1024 then raise exception 'change_too_big' using errcode = 'SC413'; end if;
   -- the form: an id and kinds in words, a head, and the things as a list or an object, or none yet
   if jsonb_typeof(p_entry) is distinct from 'object'
      or jsonb_typeof(p_entry -> 'id') is distinct from 'string' or char_length(p_entry ->> 'id') not between 1 and 160
@@ -101,7 +104,11 @@ begin
                     and s.access_state = 'active') then -- a locked settlement is read-only until it is active again (102)
     raise exception 'change_settlement' using errcode = 'SC404';
   end if;
-  if public._consume_action_rate_limit(v_me, 'settlement_change', 3600) > 3600 then
+  -- a key of its own for each bound: an hour and a day begin together at midnight, and one key would count both in one row
+  if public._consume_action_rate_limit(v_me, 'settlement_change', 3600) > 600
+     or public._consume_action_rate_limit(v_me, 'settlement_change_day', 86400) > 4000
+     or v_size > 256 * 1024 and (public._consume_action_rate_limit(v_me, 'settlement_change_big', 3600) > 60
+                                 or public._consume_action_rate_limit(v_me, 'settlement_change_big_day', 86400) > 200) then
     raise exception 'change_limit' using errcode = 'SC429';
   end if;
 
