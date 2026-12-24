@@ -53,12 +53,15 @@ describe('nothing of the services is drawn from the running stream', () => {
     expect(drawn).toBe(0);
   });
 
-  test('no file of the services calls the stream', () => {
+  test('no file of the services calls the stream, and the three that roll ask for the keyed roll', () => {
     const dir = new URL('../../src/generators/services/', import.meta.url);
-    for (const file of readdirSync(dir)) {
-      expect(readFileSync(new URL(file, dir), 'utf8'), file).not.toMatch(/\b(?:_?rng|random|chance|pick)\(|import \{[^}]*\b(?:random|chance|pick)\b[^}]*\} from '[^']*rngContext/);
-    }
-    expect(readFileSync(new URL('../steps/economyReconcilePass.js', dir), 'utf8')).not.toMatch(/\brng\.|\brng\(/);
+    const draws = (/** @type {string} */ text) => text.match(/\brng\.|\b(?:_?rng|random|chance|pick)\(|import \{[^}]*\b(?:random|chance|pick)\b[^}]*\} from '[^']*rngContext/g) || [];
+    // the reading finds each of the ways a file drew before
+    expect(["rng.chance(0.3)", '_rng() < p', 'if (chance(0.3))', "import { random } from '../rngContext.js'"].map((line) => draws(line).length > 0)).toEqual([true, true, true, true]);
+    const files = [...readdirSync(dir), '../steps/economyReconcilePass.js'].map((file) => ({ file, text: readFileSync(new URL(file, dir), 'utf8') }));
+    expect(files.filter(({ text }) => draws(text).length > 0).map(({ file }) => file)).toEqual([]);
+    expect(files.filter(({ file, text }) => file !== 'serviceRolls.js' && /\bkeyedRoll\(/.test(text)).map(({ file }) => file))
+      .toEqual(['institutionServices.js', 'serviceRollMaterialization.js', '../steps/economyReconcilePass.js']);
   });
 });
 
