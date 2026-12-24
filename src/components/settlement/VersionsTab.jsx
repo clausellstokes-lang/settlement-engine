@@ -115,7 +115,7 @@ function VersionsOf({ saveId }) {
   return (
     <Page>
       <p className="lk-versions-line">{W.lead}</p>
-      <p className="lk-versions-line">{W.restoreLine}</p>
+      {!phone && !!list?.length && <p className="lk-versions-line">{W.restoreLine}</p>}
       {unread && <p role="alert" className="lk-versions-error">{W.unread} <Verb onAction={read}>{W.again}</Verb></p>}
       {!unread && list?.length === 0 && <p className="lk-versions-line lk-versions-none">{W.none}</p>}
       {!unread && !!list?.length && (

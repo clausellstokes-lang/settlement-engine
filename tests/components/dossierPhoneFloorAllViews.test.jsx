@@ -122,8 +122,8 @@ const SHORT_PANELS = Object.freeze({
   // Save notes control alone. The maker's walk only (the shared page draws no Notes).
   dm_notes: { text: 'DM notesSave notes', makerOnly: true },
   // RE-AIMED 2026-12-24 (VERSIONS): at a phone's width Versions is read, not changed: on a save that holds no version it is the heading and
-  // its three lines, letter for letter. The desk keeps the 100-character floor.
-  versions: { text: `${VERSIONS.title}${VERSIONS.lead}${VERSIONS.restoreLine}${VERSIONS.none}`, makerOnly: true, phoneOnly: true },
+  // its two lines, letter for letter. The desk keeps the 100-character floor.
+  versions: { text: `${VERSIONS.title}${VERSIONS.lead}${VERSIONS.none}`, makerOnly: true, phoneOnly: true },
   // The chair's ruling of 2026-12-20 (CURES AFTER 19, R7; RUMORS 1 unit 3, 474506ef12): the closed doors' mark is the whole form of the
   // Rumours & News panel on a walk that is not the maker's own saved page. Its 17 characters stopped this walk at that tab from 2026-12-14.
   // NAMED (FIX 3, SEAT-FIX-3 (b)(6)): on the shared walk the Rumours view's one line is this mark, measured as a short form; the

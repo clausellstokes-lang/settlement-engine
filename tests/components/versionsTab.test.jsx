@@ -83,6 +83,7 @@ describe('the page holds the choices', () => {
     h.server.list = async () => [];
     await draw();
     expect(screen.getByText(VERSIONS.none)).toBeTruthy();
+    expect(screen.queryByText(VERSIONS.restoreLine), 'no version, no word of "Restore"').toBeNull(); // anchored: the page's line for none stands above
     expect(words(), 'nothing to look at: no dead button').toEqual([VERSIONS.take]);
     cleanup();
     await draw(null);

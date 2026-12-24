@@ -114,7 +114,7 @@ export default function AboutManifesto() {
         <p>With a free account you can set all of this on a tablet or larger screen, or leave any of it to chance. On a phone you choose the size, and chance does the rest.</p>
         <h3>What follows from it</h3>
         <p>Say you marked the town’s grain fields as depleted. The mill and the bakers run short, and the taverns live on what the carts bring in.</p>
-        <p>The town is no poorer for all that, because the carts keep it fed. Its wealth comes from its road and its trades, from the weight you gave its economy, and from being fed and safe. So a comfortable town can rest on a fragile base, and this one rests on a road.</p>
+        <p>The town need not be poorer for all that, because the carts keep it fed. Its wealth comes from its road and its trades, from the weight you gave its economy, and from being fed and safe. So a comfortable town can rest on a fragile base, and this one rests on a road.</p>
         <p>Power is built the same way. Each power draws its strength from the institutions behind it, and the one that rules needs its standing as well. Poverty, crime, hunger and weak defences wear that standing down, which is how a failed harvest reached the council.</p>
         <h3>What you can trace back</h3>
         <p>Start at the tavern. On “Economics” the dossier says: “Meals, ale and lodging here depend on grain brought in, which a siege, a closed road or a blockade would cut off.”</p>
@@ -132,7 +132,7 @@ export default function AboutManifesto() {
         <p>You can make up a town in an evening. The work is in keeping it: who ran the mill and what she wanted, still to hand when the party doubles back a year later.</p>
         <p>A saved settlement does the remembering, and a free account keeps {FREE_SAVE_LIMIT} of them. Your own notes stay with it, the burned granary among them.</p>
         <p>When you come back to one, “Foundations” sums the place up in {CD.causal.variableCount} measures, from its food to its law and order. Each has one word, such as “Strained”, and the weakest come first.</p>
-        <p>You can change it too, though not on a phone: rename it and anyone in it, add or delete a person, put its story in your own words. Add or remove an institution, a trade good or a crisis{POWERS_PAGE_OPEN ? ', or choose who rules' : ''}, and you see what else that changes before you save.</p>
+        <p>You can change it too, though not on a phone: rename it and anyone in it, add or delete a person, put its story in your own words. Change its size, terrain or resources, add or remove an institution, a trade good or a crisis{POWERS_PAGE_OPEN ? ', or choose who rules' : ''}, and you see what else that changes before you save. Its Chronicle keeps every change, and you can go back to a version from the last 30 days.</p>
         <h3>At the table</h3>
         <p>Behind most of a town’s doors is a named person who wants something, from the granary keeper to the senior priestess. Ask where the smith’s iron comes from, or who holds power and who opposes them, and there is an answer. Whichever way your players turn, type the person, place or service they ask for: if the town has it, the dossier finds it.</p>
         <p>When a settlement lacks what a player looks for, the gap is part of the settlement. This town has no one to lift a curse, because none of its institutions can. So the party must ask who can, how far away they live, and what the help will cost.</p>
@@ -141,7 +141,7 @@ export default function AboutManifesto() {
 
       <Band id={anchorFor('time')} title="When time passes">
         <UnderDevelopmentMark doors={[DOOR.REALM, DOOR.CUSTOM_CONTENT]} block />
-        <p>On its own, a settlement stays as you left it. In the Realm, the map your settlements share, you can let time run, and the Chronicle records what changed and why. Burn the granary there and food runs shorter, and so does trust in the council.</p>
+        <p>On its own, a settlement stays as you left it. In the Realm, the map your settlements share, you can let time run and read what changed and why. Burn the granary there and food runs shorter, and so does trust in the council.</p>
         <p>Neighbours trade there, and quarrel. A war drains the economy, which weakens the settlement, which pushes it back towards peace. No named character dies of it: that story is yours to tell.</p>
         <p>All of this comes with <A href="/pricing">Cartographer</A>, the paid plan. So do gods, guilds and goods of your own{surveyorButtonShown() ? '' : ', and the Surveyor, the AI you ask about a settlement'}. The <A href="/roadmap">Roadmap</A> says what else is being built.</p>
       </Band>

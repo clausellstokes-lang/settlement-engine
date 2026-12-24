@@ -63,7 +63,7 @@ export const ROADMAP_LEDGER = Object.freeze(/** @type {RoadmapEntry[]} */ ([
     id: 'living-world',
     title: 'A realm that runs while you are away',
     status: 'building',
-    summary: 'Advance time yourself, or have it run on: trade routes shift, and wars start and end if you let them. The Chronicle records what changed and why.',
+    summary: 'Advance time yourself, or have it run on: trade routes shift, and wars start and end if you let them. You can read what changed, and why.',
   },
   {
     id: 'own-content',

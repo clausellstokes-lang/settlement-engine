@@ -40,6 +40,7 @@ import { fixture } from '../../src/components/home/landingFixture.js';
 import { SAMPLE_SIZE_WORD } from '../../src/components/home/LandingArtifacts.jsx';
 import { forgeCeiling } from '../../src/components/home/LandingBelowFold.jsx';
 import { SAMPLE_SETTLEMENTS } from '../../src/data/sampleSettlements.js';
+import { curly } from '../../src/domain/display/townText.js';
 import { BOTTOM_NAV_H, FOOTER_INSET, FS } from '../../src/components/theme.js';
 
 // Analytics is fire-and-forget (landing_funnel_used via the SM-5-pattern lazy
@@ -363,7 +364,7 @@ describe('HomeLanding — scrollable landing', () => {
       expect(within(card).getAllByText(entry.week), `week label ${entry.week} is not printed once per event in that week`)
         .toHaveLength(sameWeek);
       expect(card.textContent, `missing event headline: ${entry.headline}`).toContain(entry.headline);
-      expect(card.textContent, `missing event text: ${entry.text}`).toContain(entry.text);
+      expect(card.textContent, `missing event text: ${entry.text}`).toContain(curly(entry.text)); // printed with curly quotes, as every page prints
     }
     // The season frame (AdvanceReport's chapter idiom), from the emitter's use of
     // tickCalendarLabel — not a literal spelled here.
