@@ -206,12 +206,30 @@ describe('260: a hidden power is spoken of by no other power\'s line', () => {
       expect([none.powerStructure.stability, none.arrivalScene, none.availableServices.criminal.length, none.economicState.safetyProfile]).toEqual([`Unstable${after}`, 'It is noon. People keep their purses close and watch anyone they do not know.', 1,
         { safetyLabel: 'Dangerous \u2014 Plague Conditions', safetyDesc: 'Violence and theft are routine. Residents protect themselves through community networks or tribute paid to whoever controls their street.', crimeTypes: [{ type: 'Smuggling' }] }]);
       const another = await both(besideSeat(crimes, [ring(20), military(40)], ruled(word + after)));
-      expect(another, 'another power of the trade is shown: as born').toMatchObject(ruled(word + after));
-      for (const [rows, now] of [[[military(60)], `Unstable${after}`], [[ring(20), military(40)], BORN[1] + after]]) for (const hidden of [true, false]) {
+      expect([another.powerStructure.stability, another.arrivalScene, another.economicState], 'another power of the trade is shown').toEqual([none.powerStructure.stability, none.arrivalScene, none.economicState]);
+      const named = await both(besideSeat({ faction: 'The Dock Ring', category: 'criminal' }, [{ ...crimes, power: 20, desc: 'x' }, military(40)], ruled(word + after)));
+      expect(named, 'the power of the trade the word names is shown: as born').toMatchObject(ruled(word + after));
+      for (const [rows, hidden, now] of [[[military(60)], true, `Unstable${after}`], [[military(60)], false, `Unstable${after}`], [[ring(20), military(40)], true, `Unstable${after}`], [[ring(20), military(40)], false, BORN[1] + after]]) {
         const town = seated('Organized Crime', 'criminal', rows, { ...ruled(''), hidden });
         town.powerStructure.stability = word + after;
         expect((await both(town)).powerStructure.stability, `in the seat, hidden ${hidden}`).toBe(now);
       }
+    }
+
+    // the word, the safety line and the recent conflict name no hidden power, by the name it has or by one it had
+    const guard = [{ faction: 'Military', category: 'military' }, { faction: 'The Iron Hand', formerNames: ['Military'], category: 'military' }, { faction: 'The Iron Hand', formerNames: [null, 7, 'Merchants', 'Military'], category: 'other' }];
+    const quarrel = 'The military commanders are pushing for expanded authority over civilian courts, and the council is losing ground.';
+    const lines = (stability, safetyDesc, recentConflict, pressureSentence) => ({ powerStructure: { stability, recentConflict }, pressureSentence, economicState: { safetyProfile: { safetyLabel: 'Safe', safetyDesc } } });
+    const toldLines = (p) => [p.powerStructure.stability, p.economicState.safetyProfile.safetyDesc, p.powerStructure.recentConflict, p.pressureSentence];
+    for (const row of guard) {
+      for (const [was, now] of [['Ordered (strong military presence)', 'Ordered'], ['Ordered (strong military presence); monsters on the roads', 'Ordered; monsters on the roads'], ['Held \u2014 the military rules', 'Held'], ['Enforced Order: the MILITARY, by day; and by night', 'Enforced Order'],
+        ['Tense (militarized)', 'Tense (militarized)'], ['Stable', 'Stable'], ['The military keeps it', 'The military keeps it']]) {
+        expect((await both(besideSeat(row, [ring(60)], { powerStructure: { stability: was } }))).powerStructure.stability, was).toBe(now);
+      }
+      const shut = await both(besideSeat(row, [ring(60)], lines('Stable', 'Crime is on the rise. The military command has the streets, and is harsher for it.  The walls hold!', quarrel, quarrel)));
+      expect(toldLines(shut)).toEqual(['Stable', 'Crime is on the rise. The walls hold!', null, null]);
+      const others = lines('Ordered (a strong hand)', 'Crime is on the rise.  The walls hold!', 'The church wants more.', 'The bridge is out.');
+      expect(toldLines(await both(besideSeat(row, [ring(60)], others))), 'a line that names no hidden power stands, byte for byte').toEqual(toldLines(others));
     }
 
     // with any power's card closed, no note that rests on a share
@@ -234,6 +252,11 @@ describe('260: a hidden power is spoken of by no other power\'s line', () => {
         for (const town of [seated(holder, category, rows, { history: history(way) }), besideSeat({ faction: holder, category }, rows, { history: history(way) })]) {
           const h = (await both(town)).history;
           expect([h.currentTensions[1], h.historicalEvents[0]].map((x) => x.description), `${holder}: ${now}`).toEqual(by(now));
+          const row = town.powerStructure.factions.find((f) => f.faction === holder);
+          Object.assign(row, { faction: 'The Iron Hand', formerNames: ['Nobility', holder] });
+          if (town.powerStructure.governingName === holder) town.powerStructure.governingName = 'The Iron Hand';
+          const again = (await both(town)).history;
+          expect([again.currentTensions[1], again.historicalEvents[0]].map((x) => x.description), `${holder} renamed: ${now}`).toEqual(by(now));
         }
       }
     }

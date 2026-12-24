@@ -415,8 +415,8 @@ const AUTHORED_VOCABULARY_ALLOWLIST = Object.freeze({
   'src/domain/display/veilHeldHouseFormerLines.js': Object.freeze({
     'The smuggling network is moving something unusual this week — not the normal contraband. Someone wants to know what it is before it arrives.': { count: 1, why: 'HELD_KIND_CUT_FORMER_LINES.smuggling (EDIT TABS 10): a former text, kept so that a line stored before the change is still held back; matched exactly, never printed.' },
   }),
-  'src/domain/seat/readerFace.js': Object.freeze({
-    'Unstable — criminal governance': { count: 1, why: 'STABILITY: transcribes src/generators/power/governanceNarrative.js; the stored band the reader\'s face takes away.' },
+  'src/domain/seat/crisisMovesUnsaid.js': Object.freeze({
+    'Unstable — criminal governance': { count: 1, why: 'ORDER: transcribes src/generators/power/governanceNarrative.js; the stored band the reader\'s face takes away.' },
     'Dangerous — Criminal Governance': { count: 1, why: 'SAFETY_LABEL: transcribes src/generators/safetyProfile.js; the stored band the reader\'s face takes away.' },
   }),
 });

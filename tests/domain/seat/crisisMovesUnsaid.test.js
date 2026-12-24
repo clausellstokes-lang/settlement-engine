@@ -122,12 +122,64 @@ describe('what a town says by a hidden power, on the reader\'s face', () => {
       const s = forged(n, { priorityCriminal: 95 });
       expect(order(s), 'positive control').toBe(`Unstable (pervasive organized crime)${after}`);
       expect(order(hide(s, 'criminal')), `${n}`).toBe(`Unstable${after}`);
-      const second = { ...hide(s, 'criminal') };
-      second.powerStructure = { ...second.powerStructure, factions: [...second.powerStructure.factions, { faction: 'The Dock Ring', category: 'criminal', power: 4, desc: 'x' }] };
-      expect(readerFaceOf(second).powerStructure.stability, 'another power of the trade is shown').toBe(s.powerStructure.stability);
+      const beside = (town, more) => readerFaceOf({ ...town, powerStructure: { ...town.powerStructure, factions: [...town.powerStructure.factions, { faction: 'The Dock Ring', category: 'criminal', power: 4, desc: 'x', ...more }] } }).powerStructure.stability;
+      expect(beside(s, { hidden: true }), 'the power of the trade the word names is shown').toBe(s.powerStructure.stability);
+      expect(beside(hide(s, 'criminal'), {}), 'another power of the trade is shown').toBe(`Unstable${after}`);
       for (const read of [stabilityBandOf, stabilityPoolKey]) expect(read(order(hide(s, 'criminal')))).toBe(read(s.powerStructure.stability));
     }
     const seated = forged(423, { priorityCriminal: 95 });
     expect([seated.powerStructure.seat.kind, order({ ...seated, powerStructure: { ...seated.powerStructure, stability: 'Unstable \u2014 criminal governance; monsters on the roads' } })]).toEqual(['criminal', 'Unstable; monsters on the roads']);
+  });
+
+  /** The town with that power under a name of its maker's, and hidden. */
+  const renamed = (s, category) => ({ ...s, powerStructure: { ...s.powerStructure, factions: s.powerStructure.factions.map((f) => (f.category === category ? { ...f, faction: 'The Iron Hand', formerNames: [f.faction], hidden: true } : f)) } });
+
+  it('an old seizure of power goes no way of a hidden power by a name it had', () => {
+    for (const [n, category, way] of [[333, 'economy', 'economic pressure'], [189, 'military', 'armed negotiation']]) {
+      const s = forged(n, { priorityMilitary: 95 });
+      expect(past(pageOf(s)), 'positive control').toContain(way);
+      // anchored: the same words stand on the open page above
+      expect(past(pageOf(renamed(s, category))), category).not.toContain(way);
+    }
+  });
+
+  it('the word on public order loses an ending that names a hidden power, whatever power it is', () => {
+    for (const [n, dials, category, was, now] of [[120, { priorityReligion: 95 }, 'military', 'Ordered (strong military presence); monsters on the roads', 'Ordered; monsters on the roads'],
+      [9, { settType: 'metropolis', priorityMilitary: 95 }, 'other', 'Strained \u2014 the creditors have a say in every decision', 'Strained']]) {
+      const s = forged(n, { selectedStressesRandom: true, ...dials });
+      expect(pageOf(s).powerStructure.stability, 'positive control').toBe(was);
+      for (const town of [hide(s, category), renamed(s, category)]) expect(pageOf(town).powerStructure.stability).toBe(now);
+      for (const read of [stabilityBandOf, stabilityPoolKey]) expect(read(now), now).toBe(read(was));
+    }
+  });
+
+  it('where the criminals are the government, the safety line leaves with the word, another power of the trade shown or not', () => {
+    const s = forged(282, { priorityCriminal: 95, selectedStressesRandom: true });
+    const order = (town) => { const p = pageOf(town); return [p.powerStructure.stability, p.economicState.safetyProfile.safetyLabel, p.economicState.safetyProfile.safetyDesc.split('. ')[0]]; };
+    expect(order(s), 'positive control').toEqual(['Unstable \u2014 criminal governance', 'Dangerous \u2014 Criminal Governance', 'The criminals are the government here']);
+    const ring = { faction: 'The Dock Ring', category: 'criminal', power: 4, desc: 'x' };
+    const more = (town) => ({ ...town, powerStructure: { ...town.powerStructure, factions: [...town.powerStructure.factions, ring] } });
+    for (const town of [hide(s, 'criminal'), more(hide(s, 'criminal'))]) expect(order(town)).toEqual(['Unstable', 'Dangerous', 'Violence and theft are routine']);
+  });
+
+  it('no line on the safety of a town names a hidden power; its other sentences stand', () => {
+    const s = forged(134, { settType: 'village', priorityEconomy: 95, selectedStressesRandom: false });
+    const line = (town) => pageOf(town).economicState.safetyProfile.safetyDesc;
+    expect(line(s), 'positive control').toContain('organized crime has a limited foothold.');
+    expect(line(hide(s, 'criminal'))).toBe(line(s).split(/(?<=[.]) /).filter((t) => !t.includes('organized crime')).join(' '));
+    expect(line(hide(s, 'criminal')).length).toBeGreaterThan(20);
+  });
+
+  it('a recent conflict that names a hidden power is not told, nor the pressure line where it is the same; another\'s stands', () => {
+    const s = forged(114, { priorityMilitary: 95, selectedStressesRandom: true });
+    const { recentConflict } = s.powerStructure;
+    expect(recentConflict, 'positive control').toContain('The military commanders are pushing');
+    for (const pressureSentence of [recentConflict, 'The bridge is out.']) {
+      const town = { ...s, pressureSentence };
+      const told = (p) => [p.powerStructure.recentConflict, p.pressureSentence];
+      expect(told(pageOf(town)), 'positive control').toEqual([recentConflict, pressureSentence]);
+      expect(told(pageOf(hide(town, 'religious')))).toEqual([recentConflict, pressureSentence]);
+      for (const shut of [hide(town, 'military'), renamed(town, 'military')]) expect(told(pageOf(shut))).toEqual([null, pressureSentence === recentConflict ? null : pressureSentence]);
+    }
   });
 });
