@@ -1,8 +1,9 @@
-import { asOneChange, rememberChange, rowOfSave } from '../../store/lastChange.js';
+import { asOneChange, rememberChange, rowOfSave, writeLine } from '../../store/lastChange.js';
 import { cancelTownEdit, saveTownEdit, TOWN_EDIT_KEY } from '../../store/townEditSession.js';
 import { popToTier } from '../../data/constants.js';
 import { placeOf, resourceStateOf } from '../../domain/townEdit/placeFit.js';
 import { EVENTS, track } from '../../lib/analytics.js';
+import { noteStood } from '../../store/stoodBefore.js';
 
 /**
  * townPages/placeSave.js: ONE SAVE OF "CHANGE SETTLEMENT" (the owner's orders 98 and 99 of 2026-12-24). The place goes by the working copy's
@@ -18,8 +19,11 @@ async function rename(get, saveId, after) {
   const before = String(under?.name || '');
   /** @type {Promise<unknown>} */
   let landing = Promise.resolve(true);
-  get().renameSettlement(saveId, after, (/** @type {Promise<unknown>} */ told) => { landing = told; });
-  return (await landing.catch(() => false)) && before ? { before, after, under } : null;
+  let waits = () => false;
+  get().renameSettlement(saveId, after, (/** @type {Promise<unknown>} */ told, /** @type {() => boolean} */ held) => { landing = told; waits = held || waits; });
+  if (await landing.catch(() => false)) return before ? { before, after, under } : null;
+  if (before && waits()) writeLine(get, saveId, [{ road: 'name', before, after }]); // it lands when the connection is back
+  return null;
 }
 
 /**
@@ -27,6 +31,7 @@ async function rename(get, saveId, after) {
  * @returns {Promise<{ ok: true } | { ok: false, code: string }>}
  */
 export function savePlace(get, set, saveId, name) {
+  noteStood(get, saveId);
   return asOneChange(async () => {
     /** @type {Awaited<ReturnType<typeof rename>>} */
     let named = null;

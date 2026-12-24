@@ -17,16 +17,19 @@
  * @typedef {import('../../store/stoodBefore.js').State} State
  * @typedef {import('./fillEntry.js').Sides} Sides
  * @typedef {{ road: 'version', before: State, after: State, version: { at?: string, name?: string, kind?: string } }} VersionHalf a version laid back
- * @typedef {{ act: Act, was: string, now: string }} Piece one quick press: what stood before it, what stands after, and the act it is
+ * @typedef {{ act: Act, was: string, now: string, own?: Line[], follows?: true }} Piece one quick press: what stood before it, what stands after, and the act
+ *   it is; `own`: its own lines; `follows`: carried along by another press, so its line stands beneath that one's sentence
  */
-import { KIND_OF, KINDS, kindsOf } from '../../domain/changeLog/changeLog.js';
+import { kindsOf } from '../../domain/changeLog/changeLog.js';
 import { rowOfSave, viewerOf } from '../../store/lastChangeReads.js';
 import { stateOfRow, takeStood } from '../../store/stoodBefore.js';
+import { narrationFollowed } from '../../store/narrationFollows.js';
 import { alsoAsTyped, townPrinted } from '../../domain/display/townPrinted.js';
 import { addChange } from '../../lib/settlementChanges.js';
 import { changeWaiting, waitingIn } from '../../lib/changesWaiting.js';
 import { cameAndWent, editsAt, factsOf } from './changeFacts.js';
 import { tellEntry } from './changeLogNews.js';
+import { sentenceText } from './changeLogWords.js';
 import { pagesReader } from './pagesReader.js';
 
 const GATHER_MS = 60_000;
@@ -51,11 +54,13 @@ const send = (get, ownerId) => inTurn('send', async () => {
     const state = get();
     const gone = !rowOfSave(state, saveId) && state.savedSettlementsLoaded === true;
     try {
-      if (!gone) await addChange(saveId, entry);
+      await addChange(saveId, entry);
     } catch (error) {
       const code = codeOf(error);
       // too large to be kept with everything it opens to: its line stands, and says that the pages are not told
       if (code === 'SC413' && entry.things?.length) changeWaiting('sending', ownerId, (list) => list.map((x) => (mine(x) ? { saveId, entry: { ...entry, things: [], missed: [...new Set(entry.things.map((/** @type {any} */ t) => t.page))] } } : x)));
+      // the settlement is deleted: there is no Chronicle for it to stand in
+      if (code === 'SC404' && gone) { changeWaiting('sending', ownerId, (list) => list.filter((x) => !mine(x))); continue; }
       if (code.startsWith('SC4') && code !== 'SC401' && code !== 'SC429') continue; // this one waits; the others go on
       return;
     }
@@ -84,7 +89,9 @@ const read = (get, ownerId) => inTurn('read', async () => {
     if (!reads) return; // nobody to read them yet: it waits for the next opening
     const full = await fillEntry(entry, live.get(entry.id) || held.sides, reads);
     if (viewerOf(get()) !== ownerId) return;
-    lay(get, saveId, ownerId, full);
+    // what came to it while its pages were read (`followOn`) stands in it too
+    const came = waitingIn('reading', ownerId).find((x) => x.entry?.id === entry.id)?.entry.own.slice(entry.own.length) || [];
+    lay(get, saveId, ownerId, came.length ? { ...full, own: [...full.own, ...came] } : full);
     changeWaiting('reading', ownerId, (list) => list.filter((x) => x.entry?.id !== entry.id));
     live.delete(entry.id);
   }
@@ -111,7 +118,18 @@ function layWith(get, saveId, { id = newId(), at, by, acts, own }, sides) {
     changeWaiting('reading', ownerId, (list) => [...list, { saveId, entry, sides }]);
   }
   lay(get, saveId, ownerId, entry);
-  if (sides) void read(get, ownerId);
+  if (!sides) return;
+  // a new name is still on its way into the narration: the standing side is read once it has come there
+  const follows = narrationFollowed(saveId);
+  if (follows) void inTurn('read', async () => {
+    await follows;
+    const { aiSettlement, aiDailyLife } = rowOfSave(get(), saveId)?.aiData || {};
+    if (!aiSettlement && !aiDailyLife) return;
+    const now = { ...sides, after: { ...sides.after, aiData: { ...sides.after.aiData, aiSettlement, aiDailyLife } } };
+    live.set(entry.id, now);
+    changeWaiting('reading', ownerId, (list) => list.map((x) => (x.entry?.id === entry.id ? { ...x, sides: now } : x)));
+  });
+  void read(get, ownerId);
 }
 /** An act's names as the pages print them. @param {Act} act @returns {Act} */
 const printedAct = (act) => ({ ...act, ...(act.name ? { name: townPrinted(act.name) } : {}), ...(act.was ? { was: townPrinted(act.was) } : {}), ...(act.other ? { other: townPrinted(act.other) } : {}) });
@@ -177,6 +195,32 @@ export async function logAct(get, saveId, act, { at = new Date().toISOString(), 
   layWith(get, String(saveId), { at, acts, own, ...(id ? { id } : {}) }, before && after && differ(before, after) ? { before, after, renames: [], cards: [] } : null);
 }
 
+/** An act told as a line of its own, beneath the sentence of what brought it. @param {Act} act @returns {Line} */
+const statement = (act) => ({ now: sentenceText({ acts: [printedAct(act)] }), op: 'add' });
+/** The acts of a minute, the rumours of one way counted together. @param {ReadonlyArray<Piece>} pieces @returns {Act[]} */
+function actsOf(pieces) {
+  const rumour = (/** @type {Act} */ a) => a.of === 'eye' && a.how === 'rumour';
+  const acts = pieces.map((p) => p.act).sort((a, b) => ORDER.indexOf(a.of) - ORDER.indexOf(b.of));
+  const counted = /** @type {const} */ (['hide', 'show']).map((way) => ({ way, n: acts.filter((a) => rumour(a) && a.act === way).length })).filter((c) => c.n);
+  return [...acts.filter((a) => !rumour(a)), ...counted.map(({ way, n }) => /** @type {Act} */ ({ act: way, of: 'eye', how: 'rumour', n }))];
+}
+/** @param {Piece} p @returns {Act['act']} */
+const coverAct = (p) => (!p.was ? 'add' : p.now ? 'change' : 'remove');
+const ORDER = Object.freeze(['switch', 'eye', 'field', 'cover']);
+
+/**
+ * What a press carried along a moment after it: a line in its own entry while that is still being read, else an entry of its own.
+ * @param {() => any} get @param {string} saveId @param {Act} act @param {(acts: ReadonlyArray<Act>) => boolean} by whether an entry is the press that carried it @param {string} at
+ */
+export function followOn(get, saveId, act, by, at) {
+  const ownerId = viewerOf(get());
+  const held = waitingIn('reading', ownerId).filter((x) => x.saveId === String(saveId) && by(x.entry?.acts || [])).pop();
+  if (!held) { layWith(get, String(saveId), { at, acts: [act], own: [] }, null); return; }
+  const entry = { ...held.entry, own: [...held.entry.own, statement(act)] };
+  changeWaiting('reading', ownerId, (list) => list.map((x) => (x.entry?.id === entry.id ? { ...x, entry } : x)));
+  lay(get, String(saveId), ownerId, entry);
+}
+
 // ── the quick presses of a minute ───────────────────────────────────────────
 
 /** A gathered minute made one entry. @param {() => any} get @param {string | null} ownerId @param {string} saveId */
@@ -188,12 +232,15 @@ function endGathering(get, ownerId, saveId) {
   const held = waitingIn('gathering', ownerId).find((g) => g.saveId === saveId);
   if (!held) return;
   // what ended as it began leaves no line; an eye that ends open was opened, whichever way it was pressed first
-  const pieces = /** @type {Piece[]} */ (Object.values(held.pieces || {})).filter((p) => p.was !== p.now);
+  const all = /** @type {Piece[]} */ (Object.values(held.pieces || {})).filter((p) => p.was !== p.now).map((p) => (p.act.of === 'cover' ? { ...p, act: { ...p.act, act: coverAct(p) } } : p));
+  const led = all.filter((p) => !p.follows);
+  // what was carried along stands beneath; with nothing left that carried it, it is the change itself
+  const [pieces, along] = led.length ? [led, all.filter((p) => p.follows)] : [all, []];
   if (pieces.length) {
-    const acts = pieces.map((p) => p.act).sort((a, b) => KINDS.indexOf(KIND_OF[a.of]) - KINDS.indexOf(KIND_OF[b.of]));
+    const fields = pieces.filter((p) => p.act.of === 'field');
     /** @type {Line[]} */
-    const own = pieces.flatMap((p) => (p.act.of === 'field' ? [{ ...(pieces.filter((q) => q.act.of === 'field').length > 1 ? { label: FIELD_LABELS[/** @type {keyof typeof FIELD_LABELS} */ (p.act.how)] } : {}), ...(p.was ? { was: p.was } : {}), ...(p.now ? { now: p.now } : {}) }] : []));
-    layWith(get, saveId, { at: held.at, acts, own: [...own, ...(held.own || [])] }, null);
+    const own = pieces.flatMap((p) => [...(p.own || []), ...(p.act.of === 'field' ? [{ ...(fields.length > 1 ? { label: FIELD_LABELS[/** @type {keyof typeof FIELD_LABELS} */ (p.act.how)] } : {}), ...(p.was ? { was: p.was } : {}), ...(p.now ? { now: p.now } : {}) }] : [])]);
+    layWith(get, saveId, { at: held.at, acts: actsOf(pieces), own: [...own, ...actsOf(along).map(statement), ...along.flatMap((p) => p.own || [])] }, null);
   }
   changeWaiting('gathering', ownerId, (list) => list.filter((g) => g !== held && g.saveId !== saveId));
 }
@@ -209,7 +256,10 @@ export function gather(get, saveId, pieces, { at = new Date().toISOString(), own
     const held = list.find((g) => g.saveId === id) || { saveId: id, since: at, pieces: {} };
     const next = { ...held, at, own: [...(held.own || []), ...own], pieces: { ...held.pieces } };
     // of one thing pressed twice: what stood before the first, what stands after the last
-    for (const [key, piece] of Object.entries(pieces)) next.pieces[key] = next.pieces[key] ? { ...piece, was: next.pieces[key].was } : piece;
+    for (const [key, piece] of Object.entries(pieces)) {
+      const { follows, ...one } = piece;
+      next.pieces[key] = !next.pieces[key] ? piece : { ...one, was: next.pieces[key].was, ...(follows && next.pieces[key].follows ? { follows } : {}) };
+    }
     return [...list.filter((g) => g.saveId !== id), next];
   });
   const key = `${ownerId ?? ''}|${id}`;

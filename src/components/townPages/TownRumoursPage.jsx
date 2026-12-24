@@ -18,6 +18,7 @@ import ReadyTexts from '../editKit/ReadyTexts.jsx'; import { useSuggestionTally 
 import { useHashNames, HashHint } from '../editKit/useHashNames.jsx';
 import { handNow, otherHand, keepHand } from './readyHand.js';
 import { takeBackRemoved, owedOf, oweTakeBack, noLongerHeld } from './rumourTakeBack.js';
+import { liftedRumorIdsOf } from '../../domain/display/rumorLift.js'; import { carriedAfter } from '../../store/lineAfter.js';
 import { TOWN_PAGE_WORDS as W, refusalLine } from '../../copy/townPages.js';
 import '../../styles/editKit.css';
 import '../../styles/editKitPage.css';
@@ -197,7 +198,12 @@ function RumourSitting({ kind, saveId, onClose, onAgain }) {
     }
     // A REMOVED RUMOUR'S SHOWING TAKEN OUT IN THE SAME SAVE (the chair's ruling Q2), or what an earlier save left owed (F2)
     if (due) {
-      const back = await takeBackRemoved({ saveId, save: rowNow(), onRow: (overrides) => { get().updateSavedSettlement?.(saveId, { gallery_member_overrides: overrides }); } });
+      const back = await takeBackRemoved({ saveId, save: rowNow(), onRow: (overrides) => {
+        const [shown, still] = [rowNow()?.gallery_member_overrides, overrides].map(liftedRumorIdsOf);
+        get().updateSavedSettlement?.(saveId, { gallery_member_overrides: overrides });
+        const n = [...shown].filter((r) => !still.has(r)).length;
+        if (n) carriedAfter(get, saveId, { act: 'hide', of: 'eye', how: 'rumour', n });
+      } });
       // the record is saved: the page begins again from it, says what is owed (`owedOf`), and Save is live for it
       if (!back.ok) { onAgain(); return; }
     }

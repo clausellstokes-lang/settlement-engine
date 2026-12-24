@@ -1,4 +1,5 @@
 import { LAST_CHANGE_KEY, lastChangeOf, writeLine } from '../../store/lastChange.js'; import { usedTool } from '../../lib/usage.js';
+import { noteStood } from '../../store/stoodBefore.js';
 
 /**
  * THE PRESS: "Undo", then "Redo". The line is not pressable while it is written; a press that could not be written leaves the change
@@ -12,6 +13,7 @@ export async function pressLastChange(get, set) {
   set((draft) => { const held = lastChangeOf(draft); if (held) { held.working = true; held.failed = false; } });
   /** @type {'done' | 'failed' | 'moved'} */
   let told = 'failed';
+  noteStood(get, change.saveId);
   try {
     const { layOtherSide } = await import('./takeBack.js');
     told = await layOtherSide(get, set, change);

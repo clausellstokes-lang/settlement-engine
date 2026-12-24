@@ -21,6 +21,7 @@ import { openSettlement } from '../domain/openSettlement.js';
 import { saves as savesService } from '../lib/saves.js';
 import { activeSaveCount } from '../lib/saveAccess.js';
 import { track, EVENTS } from '../lib/analytics.js';
+import { createdAfter } from './lineAfter.js';
 import {
   scrubImportedConfig, scrubImportedTreasury,
   scrubGalleryImportLivingContent, scrubImportedEditState, scrubGalleryImportOwnerMark,
@@ -30,7 +31,7 @@ import { staffUnlocksPaidFeatures } from '../lib/staffEntitlements.js';
 /** A refusal keeps its own words on the page; any other failure is told in the page's one line (hooks/useGalleryPageState.js). */
 const refusal = (words, cause) => Object.assign(new Error(words, cause ? { cause } : undefined), { refusal: true });
 
-export async function importGallerySettlementImpl(get, set, slug) {
+export async function importGallerySettlementImpl(get, set, slug, maker = '') {
   const st = get();
   if (!st.auth?.user) throw refusal('Sign in to import settlements.');
   // Premium gate (parity with importGalleryMap): tier==='premium' covers both
@@ -100,6 +101,7 @@ export async function importGallerySettlementImpl(get, set, slug) {
     throw new Error('The settlement was not imported. Try again.', { cause: err });
   }
   set(state => { state.savedSettlements.push({ ...entry, id: newSaveId, savedAt: Date.now() }); });
+  createdAfter(get, newSaveId, 'gallery', null, maker);
   try { track(EVENTS.GALLERY_IMPORTED, { kind: 'settlement' }); } catch { /* analytics never affects import */ }
   return newSaveId;
 }

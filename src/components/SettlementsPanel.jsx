@@ -9,7 +9,7 @@ import {generateCrossSettlementConflictsDeterministic} from '../generators/cross
 import {getAllModifiers} from '../lib/relationshipGraph.js';
 import { campaignMembershipIndex } from '../domain/relationships/effectiveNeighbours.js';
 import { INK, BORDER, sans, FS, SP, swatch } from './theme.js';
-import { useStore } from '../store/index.js';
+import { useStore } from '../store/index.js'; import { createdAfter, lineAfter } from '../store/lineAfter.js';
 import { navigate } from '../hooks/useRoute.js';
 import { viewToPath } from '../lib/routes.js';
 import { saves as savesService } from '../lib/saves.js';
@@ -238,7 +238,7 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
         // No try/catch shape changes around it: `bindActiveSaveId` swallows its
         // own persist rejection and reports it, so the promise it returns cannot
         // reject and the discarded return value is not a leak.
-        endedAction('save', 'done'); if (typeof setActiveSaveId === 'function') setActiveSaveId(newSaveId);
+        endedAction('save', 'done'); createdAfter(useStore.getState, newSaveId, 'sample', minted, sample.name); if (typeof setActiveSaveId === 'function') setActiveSaveId(newSaveId);
         // (31): the Library's own read, so the saved row reaches the store without leaving the page (store/freshSaveListRead.js).
         import('../store/freshSaveListRead.js').then(({ readListAfterFreshSave }) => readListAfterFreshSave(newSaveId)).catch(() => {});
       } catch (e) {
@@ -391,7 +391,7 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
           : t('errors.reactivateFail') });
         return;
       }
-      await reloadSaves();
+      lineAfter(true, useStore.getState, save.id, { act: 'add', of: 'reactivated' }); await reloadSaves();
     } catch (e) {
       console.error('Reactivation failed:', e);
       setReactivationError({ text: t('errors.reactivateFail'), saveId: save.id });

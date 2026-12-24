@@ -12,6 +12,7 @@ import { saves as savesService } from '../../lib/saves.js';
 import { t } from '../../copy/index.js';
 import { writeDraft, clearDraft } from '../../lib/pendingSaveDraft.js';
 import { useStore } from '../../store';
+import { createdAfter } from '../../store/lineAfter.js';
 import { activeSaveCount } from '../../lib/saveAccess.js';
 import { SIGNIN_ADDRESS_MODE } from '../../lib/routes.js';
 import { tierNounFor } from '../../domain/display/stateProse/weaveBlock.js';
@@ -84,6 +85,7 @@ export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, 
       // (31): the Library's own read, so the saved row reaches the store without leaving the page (store/freshSaveListRead.js).
       import('../../store/freshSaveListRead.js').then(({ readListAfterFreshSave }) => readListAfterFreshSave(saveId)).catch(() => {});
       // The campaign chosen on the Forge page (MEND 1, unit (E)): at the first save alone, and never waited on.
+      if (activeSaveId == null) createdAfter(useStore.getState, saveId, 'forged', minted);
       if (activeSaveId == null) import('../../store/joinChosenCampaign.js').then(({ joinChosenCampaign }) => joinChosenCampaign({ saveId, config: payload.config, store: useStore, name: payload.name })).catch(() => {});
       setSaved(true);
       clearDraft();

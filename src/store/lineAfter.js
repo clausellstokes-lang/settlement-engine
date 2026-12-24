@@ -26,10 +26,42 @@ export function lineAfter(landed, get, saveId, act, said = {}) {
   const after = said.after ?? (row?.settlement ? stateOfRow(row) : null);
   Promise.resolve(landed).then((ok) => (ok === false ? null : writer().then((m) => m.logAct(get, String(saveId), act, { ...said, at, before, after })))).catch(() => {});
 }
-/** One press of the eyes or of the sharing page, gathered. @param {() => any} get @param {unknown} saveId @param {Record<string, import('../components/changeLog/changeLogWriter.js').Piece>} pieces @returns {void} */
+/**
+ * The first entry of a settlement just saved: where it came from, and what was chosen for it. @param {() => any} get @param {unknown} saveId
+ * @param {import('../components/changeLog/createdLines.js').Source} from @param {any} [settlement] as it was saved @param {string} [name] the sample's, or the maker's @returns {void}
+ */
+export function createdAfter(get, saveId, from, settlement, name) {
+  const at = new Date().toISOString();
+  Promise.all([writer(), import('../components/changeLog/createdLines.js')])
+    .then(([m, { createdLines }]) => m.logAct(get, String(saveId), { act: 'add', of: 'settlement' }, { id: 'created', at, own: createdLines(from, settlement, name) })).catch(() => {});
+}
+/** The presses of the eyes and of the sharing page, one after another. */
+let quick = Promise.resolve();
+/**
+ * One press of the eyes or of the sharing page, gathered. @param {() => any} get @param {unknown} saveId
+ * @param {(m: typeof import('../components/changeLog/readerActs.js')) => Record<string, import('../components/changeLog/changeLogWriter.js').Piece>} pieces @returns {void}
+ */
 export function gatherAfter(get, saveId, pieces) {
   const at = new Date().toISOString();
-  writer().then((m) => m.gather(get, String(saveId), pieces, { at })).catch(() => {});
+  quick = quick.then(async () => {
+    const [m, acts] = await Promise.all([writer(), import('../components/changeLog/readerActs.js')]);
+    const told = pieces(acts);
+    if (Object.keys(told).length) m.gather(get, String(saveId), told, { at });
+  }).catch(() => {});
+}
+/** A press of the sharing page that speaks for itself, after what was gathered before it. @param {() => any} get @param {unknown} saveId @param {Act} act @param {Line[]} [own] @returns {void} */
+export function shareAfter(get, saveId, act, own = []) {
+  const at = new Date().toISOString();
+  quick = quick.then(async () => {
+    const m = await writer();
+    m.gatheredNow(get, saveId);
+    await m.logAct(get, String(saveId), act, { at, own });
+  }).catch(() => {});
+}
+/** What a Save carried along once it had landed: a removed rumour taken back from the shared page. @param {() => any} get @param {unknown} saveId @param {Act} act @returns {void} */
+export function carriedAfter(get, saveId, act) {
+  const at = new Date().toISOString();
+  writer().then((m) => m.followOn(get, String(saveId), act, (acts) => acts.some((a) => a.of === 'rumour'), at)).catch(() => {});
 }
 /** What an earlier visit left, or a lost connection, taken up. @param {() => any} get @returns {void} */
 export const resumeLines = (get) => { writer().then((m) => m.resumeChronicle(get)).catch(() => {}); };

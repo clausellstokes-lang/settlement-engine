@@ -72,6 +72,7 @@ import {
 } from './campaignSliceShared.js';
 import { staffUnlocksPaidFeatures } from '../lib/staffEntitlements.js';
 import { realmNameOf } from '../domain/display/realmName.js';
+import { createdAfter, lineAfter } from './lineAfter.js';
 
 /**
  * THE DOOR (lib/underDevelopment.js; the owner's order of 2026-12-06): while custom content
@@ -713,6 +714,7 @@ export const createAccountImportSlice = (set, get) => ({
           state.savedSettlements.push(entry);
         }
       });
+      for (const entry of landed) createdAfter(get, entry.id, 'file');
     }
 
     // Phase 8 — legacy v1/v2 packs keep their reviewed command lane. V3 has
@@ -884,6 +886,7 @@ export const createAccountImportSlice = (set, get) => ({
             continue;
           }
           campaignsImported += 1;
+          for (const id of remappedIds) lineAfter(true, get, id, { act: 'add', of: 'campaign', name: `${campaignName} (imported)` });
           // The file holds the whole campaign; only its name and members come in (row 816).
           if (rawCampaign.mapState || rawCampaign.wizardNews) {
             campaignContentWarnings.push({ name: campaignName, reason: 'Only its name and its settlements were imported. Its map and its events were left out.' });

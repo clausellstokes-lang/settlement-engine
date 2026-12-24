@@ -67,7 +67,7 @@ import { partializeStoreState, PERSIST_KEY } from './persistProjection.js';
 import { setCustomContentSource }   from '../lib/customContentSource.js';
 import { setCrashForensics }        from '../lib/errorReporter.js';
 import { buildCrashForensics }      from '../lib/crashForensics.js';
-import { saves as savesService }    from '../lib/saves.js'; import { holdStore } from './heldStore.js';
+import { saves as savesService }    from '../lib/saves.js'; import { holdStore } from './heldStore.js'; import { createdAfter } from './lineAfter.js';
 
 /**
  * THE PERSIST DOOR, MADE NON-FATAL (2026-09-18).
@@ -251,6 +251,7 @@ export function registerAuthIntentHandlers({ registerHandler, INTENTS }) {
       // setActiveSaveId's own docblock already described this intent as one of
       // the four chokepoints that "already funnel through" it; that was the one
       // claim in it which was not true.
+      createdAfter(useStore.getState, result, 'forged', payload.settlement);
       try { useStore.getState().setActiveSaveId?.(result); }
       catch (e) { console.warn('[authIntent.save-settlement] binding the save id failed:', e); }
       // The campaign chosen on the Forge page (MEND 1, unit (E)): never waited on.

@@ -8,7 +8,7 @@ import '../../../styles/organicNotes.css';
 import { Surface } from '../../organic/Manuscript.jsx';
 import { SectionHead, FeintField, Verb } from '../../organic/Devices.jsx';
 import { useHandRailActions } from '../../organic/DossierRail.jsx';
-import { notesPairOf, rememberChange, rowOfSave } from '../../../store/lastChange.js';
+import { notesPairOf, rememberChange, rowOfSave, writeLine } from '../../../store/lastChange.js'; import { waitingSaveUpdate } from '../../../store/campaignSliceShared.js';
 
 /**
  * NotesTab: owner-private prep notes for a settlement, SET IN THE KIT'S DEVICES (LOOK NOTES C 1, 2026-12-15; the owner's
@@ -92,8 +92,8 @@ export default function NotesTab({ saveId, notes, section }) {
     setSaving(true);
     setSaved(false);
     setError(null);
+    const before = notesPairOf(rowOfSave(useStore.getState?.(), rowId)?.aiData?.dossierNotes ?? stored);
     try {
-      const before = notesPairOf(rowOfSave(useStore.getState?.(), rowId)?.aiData?.dossierNotes ?? stored);
       await updateDossierNotes(rowId, { dmNotes, aiGuidance });
       // the pair has landed: remembered for "Undo" (UNDO 1)
       rememberChange(useStore.getState, (fn) => useStore.setState?.(fn), rowId, { road: 'notes', before, after: { dmNotes, aiGuidance } });
@@ -106,6 +106,8 @@ export default function NotesTab({ saveId, notes, section }) {
       // the cloud write fails — without this catch the rejection was unhandled and
       // the user saw no error, then the notes vanished on reload (cloud never got
       // them). Surface it so they can retry; the draft text is still in the boxes.
+      // held on this device and sent when the connection is back: its entry is told now, and only once
+      if (waitingSaveUpdate(rowId, { aiData: {} }) && (before.dmNotes !== dmNotes || before.aiGuidance !== aiGuidance)) writeLine(useStore.getState, String(rowId), [{ road: 'notes', before, after: { dmNotes, aiGuidance } }]);
       setError(t('errors.notesSaveFail')); usedTool('notes', 'failed');
     } finally {
       setSaving(false);

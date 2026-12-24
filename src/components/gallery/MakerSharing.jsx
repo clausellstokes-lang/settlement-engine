@@ -34,7 +34,7 @@ import Button from '../primitives/Button.jsx';
 import DescriptionOnPaper from './DescriptionOnPaper.jsx';
 import CoverImageField from './CoverImageField.jsx';
 import { CopyMark } from './marks/CopyMark.jsx';
-import { SHARING as W } from '../../copy/sharing.js';
+import { SHARING as W, COVER_LEFT } from '../../copy/sharing.js'; import { gatherAfter, shareAfter } from '../../store/lineAfter.js';
 import { SUMMARY_LIMIT, shareErrorWords, SHARE_SETTINGS } from '../../copy/shareSettings.js';
 import { publishSettlement, updateGalleryMetadata, shareSettlementUnlisted, stopSharingSettlement } from '../../lib/gallery.js';
 import { rotateSettlementUnlistedSlug } from '../../lib/galleryUnlisted.js';
@@ -178,6 +178,9 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
     if (live.current) { setAnswer(null); setFromBefore(false); setAtServer(null); }
     await ask();
   }, [ask]);
+  // THE CHRONICLE (CHRONICLE 2): each press told once it has landed
+  const gathers = (/** @type {Parameters<typeof gatherAfter>[2]} */ pieces) => gatherAfter(useStore.getState, saveId, pieces);
+  const tells = (/** @type {Parameters<typeof shareAfter>[2]} */ act, own = []) => shareAfter(useStore.getState, saveId, act, own);
   const pickImport = async (/** @type {boolean} */ on) => {
     if (importPending) return;
     setImportable(on);
@@ -186,6 +189,7 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
     try {
       await updateGalleryMetadata(saveId, { importable: false });
       try { updateSavedSettlement?.(saveId, { gallery_importable: false }); } catch { /* non-fatal */ }
+      gathers((m) => m.switchPiece('import', true, false));
       if (live.current) setImportPending(false);
       await refresh();
     } catch (e) {
@@ -200,6 +204,7 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
     if (now.title === kept.title && now.summary === kept.summary && now.description === kept.description && now.imageUrl === kept.imageUrl) return;
     try {
       const patch = await updateGalleryMetadata(saveId, now);
+      gathers((m) => m.fieldPieces(kept, now));
       setKept(now);
       saved(FIELDS);
       try {
@@ -244,6 +249,7 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
           ? { gallery_share_dm: patch.gallery_share_dm, gallery_member_overrides: patch.gallery_member_overrides }
           : { gallery_share_dm: patch.gallery_share_dm });
       } catch { /* non-fatal */ }
+      gathers((m) => m.hideAllPressed(settlement, drawn, yes, { overrides, hideAll: secretsSwitchOf(save) }, { overrides: overridesGo ? patch.gallery_member_overrides : overrides, hideAll: yes }, choice));
       if (takesBack && way !== 'none') await updateSharedPage(saveId);
       if (live.current) setPending(null);
       await refresh();
@@ -260,6 +266,7 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
     try {
       await updateGalleryMetadata(saveId, { shareNarrated: on });
       try { updateSavedSettlement?.(saveId, { gallery_share_narrated: on }); } catch { /* non-fatal */ }
+      gathers((m) => m.switchPiece('narration', narrated, on));
       await refresh();
     } catch (e) {
       setNarrated(!on);
@@ -275,6 +282,7 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
       const fresh = await rotateSettlementUnlistedSlug(saveId);
       setNewSlug(fresh); usedTool('sharing', 'new_link');
       try { updateSavedSettlement?.(saveId, { unlisted_slug: fresh }); } catch { /* non-fatal */ }
+      tells({ act: 'again', of: 'share' });
       backTo.current = 'newLink';
       setAsking(null);
       await refresh();
@@ -311,6 +319,8 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
       const importOff = choice === 'public' && !importable; // what closes goes first, what opens after the press
       const patch = await updateGalleryMetadata(saveId, { title, summary, description, imageUrl, ...facts, ...(importOff ? { importable: false } : null) });
       if (importOff) try { updateSavedSettlement?.(saveId, { gallery_importable: false }); } catch { /* non-fatal */ }
+      const typed = title !== kept.title || summary !== kept.summary || description !== kept.description || imageUrl !== kept.imageUrl;
+      gathers((m) => ({ ...m.fieldPieces(kept, { title, summary, description, imageUrl }), ...(importOff && importStands ? m.switchPiece('import', true, false) : {}) }));
       setKept({ title, summary, description, imageUrl });
       saved(FIELDS);
       try {
@@ -335,10 +345,14 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
         const slug = await shareSettlementUnlisted(saveId);
         try { updateSavedSettlement?.(saveId, { is_public: false, visibility: 'unlisted', unlisted_slug: slug }); } catch { /* non-fatal */ }
       }
+      if (choice !== way) tells(way === 'none' ? { act: 'add', of: 'share', how: choice } : { act: 'change', of: 'way', was: W[way], name: W[choice] });
       await updateSharedPage(saveId);
+      // a press that changes nothing readers are sent is no change
+      if (choice === way && (answer !== true || typed)) tells({ act: 'change', of: 'share' });
       if (choice === 'public' && importable && !importStands) {
         await updateGalleryMetadata(saveId, { importable: true });
         try { updateSavedSettlement?.(saveId, { gallery_importable: true }); } catch { /* non-fatal */ }
+        gathers((m) => m.switchPiece('import', false, true));
       }
       endedAction('share', 'done', { ms: Date.now() - began }); usedTool('sharing', choice === way ? 'updated' : choice === 'public' ? 'public_link' : 'private_link'); await refresh();
     } catch (e) {
@@ -358,6 +372,7 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
         try { updateSavedSettlement?.(saveId, { gallery_image_url: null }); } catch { /* non-fatal */ }
       }
       try { updateSavedSettlement?.(saveId, { is_public: false, visibility: 'public', unlisted_slug: null }); } catch { /* non-fatal */ }
+      tells({ act: 'remove', of: 'share' }, coverLeft === true ? COVER_LEFT : []);
       setAsking(null); usedTool('sharing', 'stopped');
       await refresh();
     } catch (e) {
