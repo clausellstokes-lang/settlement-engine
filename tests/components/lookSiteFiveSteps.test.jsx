@@ -47,7 +47,7 @@ const bareRule = (css.match(/\.sg \.sg-plate-ring\.sg-plate-ring--bare\s*\{([^}]
 describe("the five steps' drawing on \"What this is\" (LOOK SITE 5, find (f))", () => {
   it('finds the plate by its caption, its words the approved ones', async () => {
     const { all, loop } = await plates();
-    expect(all.length).toBe(1);
+    expect(all.filter((f) => !f.classList.contains('sg-dossier')).length, 'one drawing; the dossier\'s page is text').toBe(1);
     expect(loop).toBeTruthy();
     const steps = [...loop.querySelectorAll('svg[role="img"] text')].map((t) => t.textContent.trim());
     // RE-AIMED (CURES AFTER 7, L43; STRICT H 1 rows 10 and 13): 'Simulator' is 'Forge', the arc 'play sets the next conditions'

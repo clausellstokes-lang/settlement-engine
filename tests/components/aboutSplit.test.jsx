@@ -115,15 +115,17 @@ const LEGACY_UNITS = [...LEGACY_MANIFESTO_BANDS, ...LEGACY_HANDBOOK_TABS];
 // and before the covenant on What this Is. Not a pre-split unit, so it carries no
 // legacy ?tab= and the legacy census above is unchanged.
 // 'time' on What this Is; 'read', 'change', 'keep', 'share', 'session': the Guide's five more — THE LONG PAGES (the owner's words of 21:55 UTC on 2026-12-21).
-const ADDED_UNITS = ['table', 'time', 'read', 'change', 'keep', 'share', 'session'];
+// 'who' on What this Is: who we are (the owner, 21:23 UTC on 2026-12-24).
+const ADDED_UNITS = ['who', 'table', 'time', 'read', 'change', 'keep', 'share', 'session'];
 // ── Sections RETIRED after the split, each by name with its cause ────────────
 // 'covenant' — RULED-4 (1.2, the words pass, 2026-12-06): About's covenant band goes and
 // its facts join the tick's band ('mechanism'). Its address, #the-covenant, is retired
 // with it: an old link lands on the page's head.
-const RETIRED_UNITS = ['covenant'];
+// 'ai' (the owner, 21:23 UTC on 2026-12-24: "remove the AI section"): its address, #where-the-ai-fits, is retired with it.
+const RETIRED_UNITS = ['covenant', 'ai'];
 const ALL_UNITS = [...LEGACY_UNITS.filter((u) => !RETIRED_UNITS.includes(u)), ...ADDED_UNITS];
 // What this Is in reading order: the manifesto bands with the added section in its place.
-const WHAT_THIS_IS_ORDER = ['hero', 'premise', 'mechanism', 'ai', 'table', 'time', 'compare', 'close'];
+const WHAT_THIS_IS_ORDER = ['hero', 'who', 'premise', 'mechanism', 'table', 'time', 'compare', 'close'];
 
 /**
  * THE INDEPENDENT ANCHOR CONTRACT — the published `#anchor` of every unit, and
@@ -140,10 +142,10 @@ const WHAT_THIS_IS_ORDER = ['hero', 'premise', 'mechanism', 'ai', 'table', 'time
  */
 const PUBLISHED_ANCHORS = Object.freeze({
   hero: ['about-what-this-is', 'what-this-is'],
+  who: ['about-what-this-is', 'who-we-are'],
   premise: ['about-what-this-is', 'the-premise'],
   table: ['about-what-this-is', 'for-everyone-at-the-table'],
   mechanism: ['about-what-this-is', 'how-it-works'],
-  ai: ['about-what-this-is', 'where-the-ai-fits'],
   time: ['about-what-this-is', 'when-time-passes'],
   close: ['about-what-this-is', 'examine-it'],
   compare: ['about-what-this-is', 'how-we-compare'],
@@ -690,7 +692,7 @@ describe('About split — the anchor landing, on the OTHER page', () => {
     'for-everyone-at-the-table': 'howto/AboutManifesto.jsx',
     'when-time-passes': 'howto/AboutManifesto.jsx',
     'how-it-works': 'howto/AboutManifesto.jsx',
-    'where-the-ai-fits': 'howto/AboutManifesto.jsx',
+    'who-we-are': 'howto/AboutManifesto.jsx',
     'examine-it': 'howto/AboutManifesto.jsx',
     'how-we-compare': 'about/CompareSection.jsx',
   });
