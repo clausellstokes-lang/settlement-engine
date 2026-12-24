@@ -18,7 +18,8 @@
  * WHAT STAYS: the institutions, the people, the crises and the past, row for row. Listed by code: part `history` `history_held`; a
  * power no person is a member of, a membership whose power is gone (houseLines.js :: powersLeft).
  */
-import { holdsCustomContent, sameJson, dealTroubleHooks, SETTLED_KEYS, takeUnits, WORKED_PARTS, workTown } from './houseWorking.js';
+import { sameJson } from '../../kernel/sameJson.js';
+import { holdsCustomContent, dealTroubleHooks, SETTLED_KEYS, takeUnits, WORKED_PARTS, workTown } from './houseWorking.js';
 import { powersLeft } from './houseLines.js';
 import { getEditedPaths } from '../userEdits.js';
 import { heldSeatOf } from './heldSeat.js';

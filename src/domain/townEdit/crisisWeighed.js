@@ -12,6 +12,7 @@
  * @enforced-by tests/domain/townEdit/crisisWeighed.test.js
  */
 import { settleCrisisMoves } from '../../generators/power/crisisBonds.js';
+import { sameJson } from '../../kernel/sameJson.js';
 import { standingCrises } from '../institutions/crisisMoves.js';
 import { nameOf } from '../rulingPower.js';
 import { stepEnd } from './backsFeed.js';
@@ -21,7 +22,7 @@ import { holdsCustomContent, withMakersWords, workTown } from './houseWorking.js
 
 /** @typedef {Record<string, any>} Rec */
 
-const same = (/** @type {unknown} */ a, /** @type {unknown} */ b) => a === b || JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+const same = (/** @type {unknown} */ a, /** @type {unknown} */ b) => sameJson(a ?? null, b ?? null);
 const figuresOf = (/** @type {Rec} */ s) => (s.powerStructure?.factions ?? []).filter(Boolean).map((/** @type {any} */ f) => [nameOf(f), f.power]).sort();
 
 /** The record with a part of it, or without. @param {Rec} s written in place @param {string} part @param {unknown} value */

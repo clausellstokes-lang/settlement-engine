@@ -8,6 +8,7 @@
  * Never on opening; never on a reader's page; a step that works nothing over leaves the stored figures as they stand.
  * PURE: the record handed in is never changed.
  */
+import { sameJson as same } from '../../kernel/sameJson.js';
 import { layCriminalPower, layDefenceAndRungs } from '../../generators/weightPass.js';
 
 /** @typedef {Record<string, any>} Rec */
@@ -16,7 +17,6 @@ import { layCriminalPower, layDefenceAndRungs } from '../../generators/weightPas
 export const WORKING_KINDS = Object.freeze(new Set(['add-institution', 'remove-institution', 'add-crisis', 'remove-crisis',
   'add-export', 'remove-export', 'add-import', 'remove-import', 'change-place', 'change-resource', 'choose-ruler', 'choose-government']));
 
-const same = (/** @type {unknown} */ a, /** @type {unknown} */ b) => JSON.stringify(a) === JSON.stringify(b);
 
 /**
  * The record brought to the crime lane's rule; the same object where nothing moves.

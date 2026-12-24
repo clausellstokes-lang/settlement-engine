@@ -52,7 +52,8 @@
  */
 import { STRESS_TYPE_MAP } from '../../data/stressTypes.js';
 import { faceOfTitle } from '../../data/holderTitleForms.js';
-import { workTown, takeUnits, WORKED_PARTS, holdsCustomContent, sameJson } from './houseWorking.js';
+import { inOneOrder, sameJson } from '../../kernel/sameJson.js';
+import { workTown, takeUnits, WORKED_PARTS, holdsCustomContent } from './houseWorking.js';
 import { unitLines, powersLeft } from './houseLines.js';
 import { heldSeatOf, heldSeatUnder } from './heldSeat.js';
 import { crisisWordsLeave } from './goneWords.js';
@@ -273,7 +274,7 @@ function moveLanding(before, settlement) {
   // the seat went to the Occupiers, or came back from them: the office's word goes and comes with it, and whoever held it holds it again (seatKept.js)
   const [from, to] = [before, settlement].map((s) => seatPowerOf(/** @type {any} */ (s)));
   if (rec(before.powerStructure).seat && from !== to) {
-    const saidOf = () => new Map(list(settlement.npcs).map((p) => [String(p.id), SEAT_FIELDS.map((field) => JSON.stringify(p[field] ?? null))]));
+    const saidOf = () => new Map(list(settlement.npcs).map((p) => [String(p.id), SEAT_FIELDS.map((field) => inOneOrder(p[field]))]));
     const said = saidOf();
     const seat = rec(rec(before.powerStructure).seat);
     settlement.npcs = rolesAfterTheSeat(people, { power: from, title: typeof seat.title === 'string' ? seat.title : null });

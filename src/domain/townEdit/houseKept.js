@@ -15,6 +15,7 @@
  * @enforced-by tests/domain/townEdit/houseKept.test.js
  */
 import { fnv1a32 } from '../../kernel/proseHash.js';
+import { inOneOrder, sameJson as same } from '../../kernel/sameJson.js';
 import { isMakersTie } from '../../generators/people/tiesFollow.js';
 import { seatCandidatesOf } from '../dossier/seatHolder.js';
 import { applyFactionRenameToSettlement, applyNpcRenameToSettlement } from '../factionRename.js';
@@ -61,11 +62,7 @@ const list = (/** @type {unknown} */ v) => (Array.isArray(v) ? v.filter((x) => x
 const bareName = (/** @type {unknown} */ n) => String(n ?? '').replace(/\s*\(.*\)$/, '').trim();
 const powersOf = (/** @type {Rec} */ s) => list(s?.powerStructure?.factions).map((f) => String(nameOf(f)));
 const crisesOf = (/** @type {Rec} */ s) => (Array.isArray(s.stress) ? list(s.stress) : list([s.stress])).map((c) => String(c.type)).sort();
-/** One order of the keys, whatever store the record came back from. @param {any} v @returns {string} */
-const inOneOrder = (v) => (v === null || typeof v !== 'object' ? JSON.stringify(v ?? null) : Array.isArray(v) ? `[${v.map(inOneOrder).join(',')}]`
-  : `{${Object.keys(v).filter((key) => v[key] !== undefined).sort().map((key) => `${JSON.stringify(key)}:${inOneOrder(v[key])}`).join(',')}}`);
 const sealOf = (/** @type {unknown} */ v) => fnv1a32(inOneOrder(v)).toString(36);
-const same = (/** @type {unknown} */ a, /** @type {unknown} */ b) => inOneOrder(a) === inOneOrder(b);
 /** Every string under a value, one a line. @param {unknown} v @returns {string} */
 const saidIn = (v) => (typeof v === 'string' ? v : v && typeof v === 'object' ? Object.values(v).map(saidIn).filter(Boolean).join('\n') : '');
 const says = (/** @type {string} */ said, /** @type {string} */ name) => wholeNameTest(name)?.test(said) === true;

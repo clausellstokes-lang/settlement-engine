@@ -10,6 +10,7 @@
  * @enforced-by tests/domain/townEdit/removalLeavesNoWords.test.js
  */
 import { createPRNG } from '../../kernel/prng.js';
+import { sameJson } from '../../kernel/sameJson.js';
 import { STRESS_INSTITUTION_EFFECTS } from '../../data/stressInstitutionEffects.js';
 import { heldCardLine } from '../../data/people/personMention.js';
 import { DESC_LATE_SIBLINGS, DESC_VARIANT_SIBLINGS } from '../../data/institutionDescVariants.js'; import { asThePoolsSpell } from '../display/poolSpelling.js';
@@ -22,7 +23,7 @@ import { goalsAnew, secretsAnew } from './wordsAnew.js';
 /** @typedef {import('./delta.js').LeftLine} LeftLine */
 
 const escaped = (/** @type {string} */ s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-const same = (/** @type {unknown} */ a, /** @type {unknown} */ b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+const same = (/** @type {unknown} */ a, /** @type {unknown} */ b) => sameJson(a ?? null, b ?? null);
 const peopleOf = (/** @type {Rec} */ s) => (Array.isArray(s.npcs) ? s.npcs : []);
 
 /** The names the list of powers and the government bear. @param {Rec} settlement @returns {string[]} */

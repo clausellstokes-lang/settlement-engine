@@ -7,6 +7,7 @@
  *
  * Draw-free. Under the grid's law alone; the settlement handed in is never changed.
  */
+import { sameJson } from '../../kernel/sameJson.js';
 import { houseBacksOf } from '../../domain/dossier/powerSupport.js';
 import { crisisMovesOf, standingOfPlace } from '../../domain/institutions/crisisAnswers.js';
 import { hasItsFloor, powerOfCrisis, risingKinds, standingCrises, writtenMoves, writtenMovesOf } from '../../domain/institutions/crisisMoves.js';
@@ -69,6 +70,6 @@ export function settleCrisisMoves(record, { again = false } = {}) {
   }));
   const { crisisHolds: heldBack, ...bare } = settlement;
   const held = crisisHolds.length ? { ...bare, crisisHolds } : heldBack === undefined ? settlement : bare;
-  if (JSON.stringify(crisisMoves) === JSON.stringify(powers.crisisMoves || [])) return held;
+  if (sameJson(crisisMoves, powers.crisisMoves || [])) return held;
   return { ...held, powerStructure: { ...rest, ...(crisisMoves.length ? { crisisMoves } : {}), factions: renormalizeFactionPower(sharesWith(crisisMoves)) } };
 }

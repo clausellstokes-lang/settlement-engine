@@ -11,12 +11,12 @@
  * @enforced-by tests/domain/townEdit/powerTiesAnew.test.js
  */
 import { keepsTies, saidOfPowers } from '../../generators/power/tiesToday.js';
+import { sameJson as same } from '../../kernel/sameJson.js';
 import { fnv1a32 } from '../../kernel/proseHash.js';
 import { nameOf } from '../rulingPower.js';
 
 /** @typedef {Record<string, any>} Rec */
 
-const same = (/** @type {unknown} */ a, /** @type {unknown} */ b) => JSON.stringify(a) === JSON.stringify(b);
 const pairKey = (/** @type {Rec} */ row) => [...(Array.isArray(row?.pair) ? row.pair : [])].map(String).sort().join('|');
 /** A loser's grudge (domain/rulingPower.js). */
 const GRUDGE = / moved for the seat and lost\. /;

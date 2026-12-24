@@ -23,6 +23,7 @@
  *
  * PURE. The town handed in is never changed; where nothing is pushed and no row carries a shift it is handed back as it came.
  */
+import { sameJson } from '../../kernel/sameJson.js';
 import { basePointsFrom, houseBacksOf, houseBaseOf, housePushesOf, listedPowersOf, splitPoints } from '../dossier/powerSupport.js';
 import { houseStateFactor } from '../institutions/houseState.js';
 import { isLiveInstitution } from '../institutions/institutionRoster.js';
@@ -152,7 +153,7 @@ export function feedBacks(settlement, coupling = BACKS_COUPLING) {
   keepOneDominant(shown);
   const settled = next.map((f, i) => {
     const before = factions[i];
-    return JSON.stringify(f) === JSON.stringify(before) ? before : f;
+    return sameJson(f, before) ? before : f;
   });
   if (settled.every((f, i) => f === factions[i])) return settlement;
   // a push moves the power's OWN strength: where an older record's seat holds a part of its row, the part is set anew and the points it
@@ -171,13 +172,13 @@ function powerMoved(before, after) {
   /** @param {Rec} s */
   const read = (s) => {
     const fs = rows(s?.powerStructure?.factions);
-    return JSON.stringify([
+    return [
       fs.filter((f) => f && f.hidden !== true).map((f) => [nameOf(f), f.power]),
       fs.find((f) => f && f.isGoverning) ?? null,
       s?.powerStructure?.publicLegitimacy ?? null,
-    ]);
+    ];
   };
-  return read(before) !== read(after);
+  return !sameJson(read(before), read(after));
 }
 
 /**
@@ -269,12 +270,12 @@ export function stepEndLines(kindMade, ended) {
     if (!g) { out.push({ op: 'add', thing: { kind: 'power', name }, cause: 'maker_backs' }); continue; }
     if (g === f) continue;
     for (const field of ['power', 'powerLabel', BACKS_SHIFT]) {
-      if (JSON.stringify(f[field]) !== JSON.stringify(g[field])) out.push({ op: 'change', thing: { kind: 'power', name }, field, cause: 'maker_backs' });
+      if (!sameJson(f[field], g[field])) out.push({ op: 'change', thing: { kind: 'power', name }, field, cause: 'maker_backs' });
     }
   }
   const stands = new Set(rows(ended?.powerStructure?.factions).map((f) => String(nameOf(f))));
   for (const name of was.keys()) if (!stands.has(name)) out.push({ op: 'remove', thing: { kind: 'power', name }, cause: 'maker_backs' });
-  if (JSON.stringify(kindMade?.powerStructure?.publicLegitimacy) !== JSON.stringify(ended?.powerStructure?.publicLegitimacy)) {
+  if (!sameJson(kindMade?.powerStructure?.publicLegitimacy, ended?.powerStructure?.publicLegitimacy)) {
     out.push({ op: 'change', thing: { kind: 'part', name: 'powerStructure' }, field: 'publicLegitimacy', cause: 'ruler_place' });
   }
   return out;
@@ -295,7 +296,7 @@ export function powersThatStayed(before, ended, lines) {
   for (const name of stayed) {
     const [was, now] = [rowNamed(before, name), rowNamed(ended, name)].map((f) => /** @type {Record<string, unknown>} */ (f));
     for (const field of new Set([...Object.keys(was), ...Object.keys(now)])) {
-      if (JSON.stringify(was[field]) === JSON.stringify(now[field]) || out.some((l) => l.op === 'change' && l.thing.kind === 'power' && l.thing.name === name && l.field === field)) continue;
+      if (sameJson(was[field], now[field]) || out.some((l) => l.op === 'change' && l.thing.kind === 'power' && l.thing.name === name && l.field === field)) continue;
       out.push({ op: 'change', thing: { kind: 'power', name }, field, cause: 'maker_backs' });
     }
   }

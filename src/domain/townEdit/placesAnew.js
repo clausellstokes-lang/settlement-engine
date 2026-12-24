@@ -17,6 +17,7 @@
  * @enforced-by tests/domain/townEdit/placesAnew.test.js
  */
 import { createPRNG } from '../../kernel/prng.js';
+import { sameJson } from '../../kernel/sameJson.js';
 import { withHallCapture } from '../../generators/narrativeGenerator.js';
 import { settleStanding } from '../../generators/people/settleStanding.js';
 import { powerSlug } from '../../generators/people/castPowers.js';
@@ -45,7 +46,7 @@ export { withoutUnity };
 /** @typedef {import('./delta.js').DeltaLine} DeltaLine */
 
 const list = (/** @type {unknown} */ v) => (Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : []);
-const same = (/** @type {unknown} */ a, /** @type {unknown} */ b) => a === b || JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+const same = (/** @type {unknown} */ a, /** @type {unknown} */ b) => sameJson(a ?? null, b ?? null);
 const rowsOf = (/** @type {Rec} */ s) => list(s?.powerStructure?.factions);
 const named = (/** @type {Rec} */ s) => new Map(rowsOf(s).map((f) => [String(nameOf(f)), f]));
 
@@ -64,8 +65,8 @@ const readsOf = (s) => [
  * @param {Rec} before @param {Rec} s its people are copies
  */
 function landingsMoved(before, s) {
-  const [stood, stand] = [before, s].map((x) => new Set(rowsOf(x).map((f) => String(nameOf(f)))));
-  const [ruled, rules] = [before, s].map((x) => (x.powerStructure?.seat ? seatPowerOf(/** @type {any} */ (x)) : ''));
+  const stood = new Set(rowsOf(before).map((f) => String(nameOf(f))));
+  const rules = s.powerStructure?.seat ? seatPowerOf(/** @type {any} */ (s)) : '';
   const [was, now] = [landingOf(before), landingOf(s)];
   const old = new Map(list(before.npcs).map((p) => [p.id, new Set(list(p.memberships).map((m) => m.power))]));
   const veiled = new Set(rowsOf(s).filter((f) => isVeiledPower(f) || stressPowerRowOf(s, f)?.veiled === true).map((f) => nameOf(f)));

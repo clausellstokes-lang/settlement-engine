@@ -16,6 +16,7 @@
  * @enforced-by tests/domain/townEdit/crisisCastsAnew.test.js
  */
 import { createPRNG } from '../../kernel/prng.js';
+import { sameJson } from '../../kernel/sameJson.js';
 import { castsToday, crisesStanding, withCasts, withItsOwn } from '../../generators/people/crisisCastToday.js';
 import { layCrisisWants, partsInCrisis } from '../../generators/people/crisisWants.js';
 import { goalsAnew } from './wordsAnew.js';
@@ -23,7 +24,7 @@ import { goalsAnew } from './wordsAnew.js';
 /** @typedef {Record<string, any>} Rec */
 /** @typedef {import('./delta.js').DeltaLine} DeltaLine */
 
-const same = (/** @type {unknown} */ a, /** @type {unknown} */ b) => a === b || JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+const same = (/** @type {unknown} */ a, /** @type {unknown} */ b) => sameJson(a ?? null, b ?? null);
 const list = (/** @type {unknown} */ v) => (Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : []);
 
 /** All that a cast is read from. @param {Rec} s */
