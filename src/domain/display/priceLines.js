@@ -64,9 +64,8 @@ export const PRICE_LINES = Object.freeze({
     otherwise(LATE_CARTS_NO_SMITH),
   ],
   // ── how the settlement lives, in a famine (generators/economy/prosperity.js) ──
-  'The market still opens, but most people cannot afford what is on the stalls, and those without grain are growing desperate.': [
-    where('The market still opens, but most people cannot afford what is on the stalls, and those without grain are growing desperate.', 'dear food'),
-    otherwise('The market still opens, but there is little on the stalls, and those without grain are growing desperate.'),
+  'but most people cannot afford what is on the stalls, and those': [
+    where('but most people cannot afford what is on the stalls, and those', 'dear food'), otherwise('but there is little on the stalls, and those'),
   ],
   'What food is sold costs more than most people can pay, and those without grain are growing desperate.': [
     where('What food is sold costs more than most people can pay, and those without grain are growing desperate.', 'dear food'),
@@ -104,9 +103,8 @@ export const PRICE_LINES = Object.freeze({
     where('more is spent on keeping the roads safe, and what does arrive costs more.', 'dear any'),
     otherwise('more is spent on keeping the roads safe, and what does arrive comes late.'),
   ],
-  "The war drives {name}'s prices: some goods grow scarce,": [
-    where("The war drives {name}'s prices: some goods grow scarce,", 'dear any'),
-    otherwise("The war weighs on {name}'s trade: some goods grow scarce,"),
+  "drives {name}'s prices: some goods grow scarce,": [
+    where("drives {name}'s prices: some goods grow scarce,", 'dear any'), otherwise("weighs on {name}'s trade: some goods grow scarce,"),
   ],
   'it touches every household: the prices, the news, the carts going by.': [
     where('it touches every household: the prices, the news, the carts going by.', 'dear any'),
