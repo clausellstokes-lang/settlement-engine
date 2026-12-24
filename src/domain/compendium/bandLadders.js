@@ -92,7 +92,7 @@ const CHAIN_STATUS_LEVELS = Object.freeze([
   { name: 'Running',             reading: 'The chain has all it needs.' },
   { name: 'Short of a good',     reading: 'The chain has some of the good it needs, but too little.' },
   { name: 'Stopped for lack of a good', reading: 'The chain has none of the good it needs, so no work is done.' },
-  { name: 'Trade dependent',     reading: 'The chain works on a good that is brought in from outside.' },
+  { name: 'Trade dependent',     reading: 'The chain works on a good that comes mostly from outside.' },
   { name: 'Transit',             reading: 'The goods pass through the settlement and are not made here.' },
 ]);
 
@@ -218,7 +218,7 @@ const LADDER_META = Object.freeze([
   { id: 'priority', concept: 'Priorities', tab: 'power', anchor: 'class-priorities', levels: PRIORITY_LEVELS,
     blurb: 'The five priorities (economy, military, magic, religion, and crime) run from 5 to 95. Each says how much that side of life shapes a settlement. Magic also sets how much magic there is in the world.' },
   { id: 'chain-status', concept: 'Supply chains', tab: 'economy', anchor: 'economy', levels: CHAIN_STATUS_LEVELS,
-    blurb: 'Each supply chain on a settlement’s Economics page carries one of these words.' },
+    blurb: 'Most supply chains on a settlement’s Economics page carry one of these words. Where a crisis has stopped or curtailed one, the page says that instead.' },
   { id: 'coherence', concept: 'Outlook', tab: 'economy', anchor: 'economy', levels: OUTLOOK_LEVELS,
     blurb: 'Whether a settlement can survive as it stands. Its Outlook page gives the reasons.' },
   { id: 'food-security', concept: 'Food security', tab: 'economy', anchor: 'economy', levels: FOOD_SECURITY_LEVELS,

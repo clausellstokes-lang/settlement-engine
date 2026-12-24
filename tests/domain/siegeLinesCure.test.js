@@ -174,7 +174,7 @@ describe('a sentence built in code reads the crisis', () => {
   test('the quarrel over trade: while a siege stands the trade has stopped already', () => {
     const template = Object.values(historyData).flatMap((v) => (Array.isArray(v) ? v : [])).find((t) => t?.type === 'trade_collapse' && t.byMemory);
     expect(String(tensionByMemory(template, []).description)).toContain('is about to fail');
-    expect(String(tensionByMemory(template, [], true).description)).toContain('the trade that has stopped');
+    expect(String(tensionByMemory(template, [], true).description)).toContain('The siege cut the trade the settlement lives on');
   });
 });
 

@@ -261,7 +261,8 @@ import { QUICK_GUIDE_SIBLINGS } from '../../../src/domain/summary/settlementQuic
 /** cells reworded under R-U since Phase A read them (counted by cause in their commit) */
 // TAIL-HISTORY batch 1 (2026-11-15, the chair's Y2, Y7; READ-ALL 00169, 04385, 18890): the succession void's hook and note
 // and the insurgency's note claimed powers and offices a thorp lacks; reworded, no declaration (1 → 4 cells).
-const REWORDED = new Set(['STRESS_TYPE_MAP.slave_revolt.viabilityNote', 'STRESS_TYPE_MAP.succession_void.crisisHook', 'STRESS_TYPE_MAP.succession_void.viabilityNote', 'STRESS_TYPE_MAP.insurgency.viabilityNote']);
+const REWORDED = new Set(['STRESS_TYPE_MAP.slave_revolt.viabilityNote', 'STRESS_TYPE_MAP.succession_void.crisisHook', 'STRESS_TYPE_MAP.succession_void.viabilityNote', 'STRESS_TYPE_MAP.insurgency.viabilityNote',
+  'STRESS_TYPE_MAP.under_siege.viabilityNote']); // 2026-12-24: the siege's note is two sentences now, its facts the same (4 → 5 cells)
 
 // declared after the ledger was closed: the siege's note says the water is shut, and a port's sea is not (its twin stands beside it)
 const DECLARED_SINCE = new Set(['STRESS_TYPE_MAP.under_siege.viabilityNote']);
@@ -273,16 +274,18 @@ function siblingArm(name, siblings, root) {
   let declaring = 0; let since = 0;
   for (const pool of d.pools) for (const line of pool.lines) {
     const want = expectedDeclaration(pool, line);
+    let text = line.text; // a reworded cell's set is keyed by the words it holds now
     if (root) {
       let node = root; for (const step of parseLineId(line.lineId).slice(1)) node = node?.[step];
       if (node !== line.text && !REWORDED.has(line.lineId)) wrong.push(`${line.lineId}: the live cell is not the ledger's text`);
+      if (REWORDED.has(line.lineId)) text = node;
     }
-    const set = Object.prototype.hasOwnProperty.call(siblings, line.text) ? siblings[line.text] : null;
+    const set = Object.prototype.hasOwnProperty.call(siblings, text) ? siblings[text] : null;
     if (!(want.needs.length || want.excludes.length || want.crisis.length)) { if (set && !DECLARED_SINCE.has(line.lineId)) wrong.push(`${line.lineId}: declared, the ledger does not`); if (set && DECLARED_SINCE.has(line.lineId)) since++; continue; }
     declaring++;
     const have = set ? declarationOf(set[0]) : null;
     if (!have || JSON.stringify([have.needs, have.excludes, have.crisis]) !== JSON.stringify([want.needs, want.excludes, want.crisis])) wrong.push(`${line.lineId}: ${JSON.stringify(have)} ≠ ${JSON.stringify(want)}`);
-    for (const twin of (set || []).slice(1)) if (twin.twinOf !== line.text) wrong.push(`${line.lineId}: a twin keyed elsewhere`);
+    for (const twin of (set || []).slice(1)) if (twin.twinOf !== text) wrong.push(`${line.lineId}: a twin keyed elsewhere`);
   }
   return { wrong, declaring, sets: Object.keys(siblings).length - since };
 }

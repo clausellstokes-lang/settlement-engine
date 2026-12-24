@@ -75,7 +75,7 @@ export const CRISIS_CAST_WANTS = Object.freeze(/** @type {CastWants} */ ({
     want('mass_migration.voice.3', 'keep the newcomers out of trouble until people here are used to them.'),
   ]),
   'leaving.voice': Object.freeze([
-    want('leaving.voice.1', 'see everyone who wants to go leave safely, with what they own.'),
+    want('leaving.voice.1', 'see that everyone who wants to go can leave safely, with what they own.'),
     want('leaving.voice.2', 'be gone before anyone decides to hold them here.'),
     want('leaving.voice.3', 'hear those in charge say openly why so many are leaving.'),
   ]),

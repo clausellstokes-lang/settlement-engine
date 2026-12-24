@@ -64,7 +64,7 @@ const FALSE = [
   // iron hook prints there at all. The same two lines are read where they print: r2r-town-20 (the doubled line, iron ore
   // imported) and r2r-town-1 (the rations line, iron imported).
   ['r2r-town-2', 'The iron merchants have doubled their price this season, and the smiths', 'Iron has doubled in price this season, and tools are being mended with scrap.'], // 20908
-  ['r2r-town-15', 'The smiths are rationing what they have', 'What iron there is goes out in rations, and work waits on mended tools.'], // 22079
+  ['r2r-town-15', 'The smiths are rationing what they have', 'What iron there is will not last long, and after that no tool gets mended.'], // 22079
   ['r2r-town-1', 'The smiths blame whoever set it', 'People blame whoever set it, and the tools still need mending.'], // 22080
   ['r2r-city-181', 'The iron merchants have doubled their price this season, and iron for tools', 'Iron has doubled in price this season, and metal for tools and repairs is hard to come by.'], // the twin, same fault
 ];

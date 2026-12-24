@@ -592,6 +592,9 @@ const sha256 = (text) => createHash('sha256').update(text).digest('hex');
  * @type {ReadonlyArray<{pool: string, vid: number, from: string, to: string, ruling: string}>}
  */
 const WORD_CORRECTIONS = Object.freeze([
+  // the words of 2026-12-24: a depleted resource still gives a quarter of the usual at most, so nothing is left to sell, not to take
+  { pool: 'DS-ECO-11 :: RESOURCE CONDITION: worked out, recovers in time', vid: 6, from: '380eb0312783557f003986a31072e8bd7ea0566e8e4d343f00464e683cebdf29', to: '49862d51a9d14481c57f167edbdda5869517589f43f52c4aaff41518f1e096a2', ruling: 'the order on the words of 2026-12-24: a depleted resource gives a quarter at most, and nothing to sell' },
+  { pool: 'DS-ECO-11 :: RESOURCE CONDITION: worked out, recovers only with work', vid: 2, from: 'a9d5b47cb071eb6e9a144487a232d96c4ae3ce24b116ce6decc2d57883e0030f', to: '5a3ddcc70543f67f381b51c28b8ac5e4ec2e4928de1d512ef45df1109d22ddf8', ruling: 'the order on the words of 2026-12-24: a depleted resource gives a quarter at most, and nothing to sell' },
   // the owner's order on prices of 2026-12-24: "dear" states a price on no page; "late" says what the road does
   { pool: 'DS-GEN-6 :: isolated', vid: 3, from: '31a19c4ee19e9c01cfbedad992b9eae36aa68814ad61d77e70d799567cf84030', to: 'cecea35410a1d9ee4e7f6aba0cb7f2c9ab6fc89310d4a4b781e054cb2564eb25', ruling: 'the owner, 2026-12-24: the lines that state a price' },
   // R127 (the owner's word of 2026-12-23: every text pool in British spelling at its source, the -ize endings kept): 42 lines spelled anew in place

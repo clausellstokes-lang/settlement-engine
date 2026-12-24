@@ -264,7 +264,7 @@ export const RECENT_CHANGES = Object.freeze({
     { id: 'T2', text: 'Beasts now roam the country around, and people keep close to home.', needs: [] },
     { id: 'T3', text: 'Travel has become dangerous: the land around is thick with beasts.', needs: [], excludes: ['crisis: under_siege'] },
     { id: 'T4', text: 'People go out only in company now, for the beasts are everywhere.', needs: [], excludes: ['crisis: under_siege'] },
-    { id: 'T5', text: 'Beasts have overrun the country beyond the camp, and nobody here can say what is left of the farms.', needs: ['crisis: under_siege'] },
+    { id: 'T5', text: 'Beasts have overrun the country beyond the besiegers\' lines, and nobody here can say what is left of the farms.', needs: ['crisis: under_siege'] },
   ]),
   'threat.monster_pressure.frontier.imminent': frozen([
     { id: 'T0', text: 'Beasts from the wild are coming closer, and people are uneasy.', needs: [], excludes: ['crisis: monster_pressure'] },

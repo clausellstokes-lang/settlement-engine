@@ -3,7 +3,7 @@
  * the chair's direction of 2026-11-16; vetoable by the owner).
  *
  * The Services and Institutions tabs say, under a crisis, "a row it touches is marked", and beside a house short of its
- * input "A line marked short or stopped for lack of a good says what is done there when it is supplied". THE KIND: a row printed BARE whose need the record
+ * input "An entry marked short, or stopped for lack of a good, says what is done when nothing is lacking". THE KIND: a row printed BARE whose need the record
  * says is cut. This is a pure function over a town's RECORD and the lines its tabs PRINT (the marks each row carries, read
  * through the very leaf the tabs ask: `supplyShown.js :: rowMarkText / supplyOfRow / supplyOfHouse`). It reads the record's
  * settled facts for the need, never the words of one flagged sentence, and returns EVERY instance:

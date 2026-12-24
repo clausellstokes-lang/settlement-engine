@@ -39,7 +39,7 @@ export const CRISIS_PAGE_COPY = Object.freeze({
   stakes: 'Stakes',
   levers: 'What it turns on',
   seeFirst: 'What the players see first',
-  ifNothing: 'If nothing is done',
+  ifNothing: 'What it does here',
   hook: 'Hook',
   // R3-CODE-C-3 (ROUND-3-CUT-INCREMENT #ww-1263, #ww-702): two claims of zero the record does not hold. An empty cast
   // (an infiltration, whose infiltrator and recruits are the roster's secrets, or a war with no defender here) is not

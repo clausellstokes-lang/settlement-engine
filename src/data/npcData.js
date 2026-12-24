@@ -1211,12 +1211,12 @@ export const NPC_CRIMINAL_SECRETS_BY_HOLDER = {
     ],
     military: [
       {
-        secret: 'Was held captive once, far from here, and has never said what they promised to be let go',
+        secret: 'Was held captive once, far from here, and has never said what they promised for their release',
         stakes: 'They may still owe it, and whoever let them go knows where they live now',
       },
       {
-        secret: 'Made their name in a fight far from here that was won by treachery, not by skill',
-        stakes: 'They won their post on the strength of that fight, and someone who was there could say so',
+        secret: 'Made their name in a fight far from here that was won by treachery',
+        stakes: 'They won their post on the strength of that fight, and someone who was there knows how it was won',
       },
     ],
     economic_betrayal: [
@@ -1426,7 +1426,7 @@ export const NPC_FACTION_LOYALTY = {
     'An old comrade has turned up asking for a favour that could cost them their post if anyone learns of it.',
     'They signed for supplies that never arrived, and the merchant who sold them is already spending the money.',
     { text: 'Someone under their command has been selling duty rosters to people who want to know when the roads are empty.', excludes: ['crisis: under_siege'] },
-    'A report they wrote years ago blamed the wrong person for a death, and the right one has just come back.',
+    'A report they wrote years ago blamed the wrong person for a death, and the right one still lives here.',
     'Their second has been meeting with the people they answer to, and orders have started arriving without passing through them.',
     'A deserter they let go quietly has been caught elsewhere and is telling everyone who let them walk.',
     'They have been ordered to clear a family off land the family has worked for generations, and the order is lawful.',
@@ -1449,7 +1449,7 @@ export const NPC_FACTION_LOYALTY = {
     'They owe their life to someone they have since been told to arrest.',
     'A family whose son died under their command sends them a gift on the same day every year, and this year sent a question instead.',
     'They have counted the people under their command three times this week and reached three different numbers.',
-    { text: "Someone has been drilling men in a field at dusk, well, and without anyone's leave.", excludes: ['crisis: under_siege'] },
+    { text: "Someone has been drilling men in a field at dusk, and drilling them well, without anyone's leave.", excludes: ['crisis: under_siege'] },
     'They punished one of their own harshly to make an example, and have since learned the charge was false.',
     'A map they drew from memory for their superiors has turned up, copied, in the hands of a carter.',
     'Their people have started obeying their second a breath faster than they obey them.',
@@ -1505,7 +1505,7 @@ export const NPC_FACTION_LOYALTY = {
     "A business rival has offered them a partnership with terms so good it must be a trap. They can't find the trap.",
     { text: 'One of their most reliable suppliers has gone dark. The goods are still arriving. Someone else is sending them.', excludes: ['crisis: under_siege', 'route: isolated'] }, // TAIL-TIES, the chair's ruling (T3): goods arrive only by an open route (no siege; not isolated)
     { text: 'They have evidence of price-fixing across the whole market. Publishing it helps their competition as much as their customers.', needs: ['market'] }, // CENSUS-3e: the ledger's declaration
-    "A new trader has been undercutting them in ways that shouldn't be possible on their claimed capital.",
+    "A new trader keeps undercutting them, and nobody can say where the money for it comes from.",
     "Someone is buying up their debts. Quietly. They don't know who, or why, or when they plan to call them in.",
     { text: 'A valuable cargo was reported lost at sea. The manifest has reappeared in a market two settlements away.', excludes: ['crisis: under_siege', 'route: isolated'] }, // TAIL-TIES-4, the chair's ruling (T18): a cargo comes only by an open route (no siege; not isolated); its twin, `NPC_HOOK_SIBLINGS`
     { text: "Their master craftsman is talking to a rival. They haven't confronted them. They're not sure what they'd do.", needs: ['tier: ≥ village'] }, // R2-CODE-A-6 (the chair's row of 2026-11-14 00:20): no thorp or hamlet keeps a master craftsman (every village and above that printed it holds a house of craft, 145 of 145)
@@ -1569,7 +1569,7 @@ export const NPC_FACTION_LOYALTY = {
     'They are holding goods for someone who has stopped answering, and the goods are beginning to draw attention.',
     'A rival crew has offered peace, and the offer arrived on the same day one of their people went missing.',
     'Someone in their own crew has been skimming, and the sum matches exactly what a rival is now spending.',
-    'A family they once ruined has a son who has just come home, and he has started asking where they sleep.',
+    'A family they once ruined has a son who has started asking where they sleep.',
     // HOOKS 1 (the owner's order of 2026-12-21: larger stores): the list doubled.
     'A lock they have opened a dozen times has been changed, and the old one has been left on their own table.',
     'Someone has been paying their informants more for silence than they pay for talk.',
@@ -1736,7 +1736,7 @@ export const NPC_FACTION_LOYALTY = {
   small_settlement: [
     { text: 'Everyone in the settlement is behaving slightly differently towards a visitor from outside. Not unfriendly, careful.', excludes: ['crisis: under_siege', 'crisis: plague_onset'] }, // TAIL-TIES-2 (the inheritor of (T7)'s walk; the chair's ruling (T3)): an outsider comes only where the roads are open
     'There is a building no one talks about, goes into, or mentions. It is clearly maintained. No one will say by whom.',
-    'The one who has lived here longest refuses to speak about a specific year. Others confirm the year exists. No one remembers what happened.',
+    'The one who has lived here longest refuses to speak about a certain year, and nobody else remembers what happened in it.',
     'Something is left at the crossroads each new moon. No one admits to leaving it. It is always gone by morning.',
     'Two families who should be feuding are recently, unexpectedly civil. Neither will explain why.',
     'A child has been asking questions about a person no one has heard of, insisting this person lived here recently.',
@@ -2829,7 +2829,7 @@ export const STRESS_ECONOMIC_EFFECTS = {
         `${r.name} and ${s.name} were partners until one of them emptied the shared account. Each says it was the other.`, colour: true, trust: 'none' },
       { line: (r, s) => `${r.name} blames ${s.name} for a death in ${r.name}'s family. ${s.name} has never denied it.`, colour: true, trust: 'none' },
       { line: (r, s) =>
-        `${r.name} and ${s.name} once fought a duel. Both survived, and the scar is on ${s.name}'s face.`, colour: true, trust: 'none' },
+        `${r.name} and ${s.name} once fought a duel. Both survived, and ${s.name}, who lost, has not forgiven it.`, colour: true, trust: 'none' },
     ]),
     tension: pairProse('t', [
       { line: (r, s) => `What first broke ${r.name} and ${s.name} apart is happening again, and both of them know it.`, colour: true },

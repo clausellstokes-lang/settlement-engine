@@ -408,8 +408,8 @@ export function resourcesHeadline(resources) {
   if (spent.length) {
     const plural = spent.length > 1 || /s$/.test(spent[0]);
     bits.push(spent.length > 2
-      ? `${capFirst(countWord(spent.length))} nearby resources are used up: ${listOf(spent)}`
-      : `The nearby ${listOf(spent)} ${plural ? 'are' : 'is'} used up`);
+      ? `${capFirst(countWord(spent.length))} nearby resources are depleted: ${listOf(spent)}`
+      : `The nearby ${listOf(spent)} ${plural ? 'are' : 'is'} depleted`);
   }
   if (!bits.length) return null;
   return bits.join('. ') + '.';

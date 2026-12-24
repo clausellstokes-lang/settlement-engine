@@ -188,11 +188,11 @@ const ARMS = [
   ['resources', 'the used-up grounds counted are the list printed', 'ResourcesProduction.jsx depleted list (vm.resources.nearbyDepleted)', (t) => {
     const h = t.heads.resources || '';
     const n = (t.vm.resources.nearbyDepleted || []).length;
-    const m = /(\S+) nearby resources are used up/.exec(h);
+    const m = /(\S+) nearby resources are depleted/.exec(h);
     if (m) return numberOf(m[1]) !== n ? `${m[1]} vs ${n}` : null;
-    if (/The nearby .* (?:is|are) used up/.test(h) && !(n >= 1 && n <= 2)) return `one or two named vs ${n}`;
+    if (/The nearby .* (?:is|are) depleted/.test(h) && !(n >= 1 && n <= 2)) return `one or two named vs ${n}`;
     return null;
-  }, /used up/],
+  }, /nearby .*depleted/],
   // ── 11 Viability ──────────────────────────────────────────────────────────────────────────────────────────────────
   ['viability', 'the head\'s band is the verdict printed under it; never "needs no outside trade" (AR-19)', 'ViabilityAssessment.jsx VERDICT (vm.viability.summary)', (t) => {
     const h = t.heads.viability || '';

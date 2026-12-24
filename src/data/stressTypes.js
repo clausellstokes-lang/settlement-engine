@@ -31,7 +31,7 @@ export const STRESS_TYPE_MAP = {
     // BAR3-PLACES-3 (the chair, 2026-11-15): "Field work and trade have stopped" in every siege town, where the food record still grows
     // 14 to 43 in a hundred of the food (SIEGE_PRODUCTION_KEPT) in all 31 of the 720: trade by road, gate and water stops; a part is still produced (VETOABLE wording)
     viabilityNote:
-      "Trade by road, gate and water has stopped, only part of the usual food is still produced here, and everything now turns on how long the food and water last.",
+      "Trade by road, gate and water has stopped, and only part of the usual food is still produced here. Everything now turns on how long the food and water last.",
     historyColour: "military",
   },
   famine: {
@@ -225,7 +225,7 @@ export const STRESS_TYPE_SIBLINGS = Object.freeze({
   // a siege from the land leaves a port its sea: a little still comes in by water
   [STRESS_TYPE_MAP.under_siege.viabilityNote]: Object.freeze([
     Object.freeze({ text: STRESS_TYPE_MAP.under_siege.viabilityNote, excludes: ['route: port'] }),
-    Object.freeze({ text: 'Trade by road and gate has stopped, little comes in by sea, only part of the usual food is still produced here, and everything now turns on how long the food and water last.', twinOf: STRESS_TYPE_MAP.under_siege.viabilityNote, needs: ['route: port'] }),
+    Object.freeze({ text: 'Trade by road and gate has stopped, little comes in by sea, and only part of the usual food is still produced here. Everything now turns on how long the food and water last.', twinOf: STRESS_TYPE_MAP.under_siege.viabilityNote, needs: ['route: port'] }),
   ]),
   // W2-FIX-DATA-7 (2026-11-13; CENSUS-2 kind a, the famine's grain merchant in 25 census towns, every one a thorp or a
   // hamlet): the hook's "A grain merchant" is the slot `crisisHooks.js :: CRISIS_HOOK_SLOTS` fills with the lever's holder,

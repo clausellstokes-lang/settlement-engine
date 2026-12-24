@@ -625,7 +625,7 @@ export const checkStructuralValidity = (institutions, config = {}, stapleWithhel
       violations.push({
         type:        'structural_gap',
         institution: SETTLEMENT_DEFENSE,
-        reason:      `A ${tier} without a garrison or professional guard is indefensible. City-scale settlements require permanent military infrastructure${lowerNames.some((n) => /\bwalls?\b/.test(n)) ? ': the walls require someone to man them' : ''}.`,
+        reason:      `The ${tier} has no garrison and no professional watch${lowerNames.some((n) => /\bwalls?\b/.test(n)) ? ' to man its walls' : ''}.`,
         severity:    'error',
       });
     }
@@ -642,7 +642,7 @@ export const checkStructuralValidity = (institutions, config = {}, stapleWithhel
       violations.push({
         type:        'structural_gap',
         institution: SETTLEMENT_DEFENSE,
-        reason:      'A metropolis requires multiple garrisons or a professional guard force of hundreds. A single garrison cannot secure a city of this scale.',
+        reason:      'The metropolis has too few soldiers: it needs several garrisons, or one garrison and a professional city watch.',
         severity:    'warning',
       });
     }

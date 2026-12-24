@@ -27,7 +27,7 @@ const FOOD_FRAMES = [
   /controls the remaining (.+?) reserves/,
   /knows where the hoarded (.+?) can be found/,
   /promised a fair share of the (.+?) reserves/,
-  /Secure enough (.+?) reserves to outlast/i,
+  /Make the (.+?) last until the siege ends/i,
   /skimming from the (.+?) reserves/i,
   /hidden cache of (.+?) reserves/i,
   /receiving (.+?) shipments through a covert route/i,
@@ -52,8 +52,8 @@ describe('the food word has one home: the food record', () => {
     const lines = [...PRESSURE_SENTENCES.under_siege(r), ...PRESSURE_SENTENCES.famine(r)].map((l) => (typeof l === 'string' ? l : l.text));
     expect(lines.filter((l) => /\blegal\b/.test(l))).toEqual([]);
     for (const l of lines) for (const w of foodWordsIn(l)) expect(w).toBe('grain');
-    expect(SIEGE_GOALS('legal')[0].short).toBe('Secure enough food reserves to outlast the blockade');
-    expect(SIEGE_GOALS('legal', { hasGranary: true })[0].short).toBe('Secure enough grain reserves to outlast the blockade');
+    expect(SIEGE_GOALS('legal')[0].short).toBe('Make the food last until the siege ends');
+    expect(SIEGE_GOALS('legal', { hasGranary: true })[0].short).toBe('Make the grain last until the siege ends');
     const secrets = [...STRESS_INSTITUTION_EFFECTS.under_siege, ...STRESS_INSTITUTION_EFFECTS.famine, ...STRESS_INSTITUTION_EFFECTS.wartime].map((e) => e.secret);
     expect(secrets.filter((t) => /\{commodity\}/.test(t) && foodWordsIn(t.replace(/\{commodity\}/g, 'X')).length)).toEqual([]);
     // BAR3-CLOSE-DOORS-1 (2026-11-15, the close of the round BAR3, measured at the joined tree 98363cb84): 4 -> 5, the covert

@@ -45,7 +45,7 @@ export const CRISIS_WHY_LINES = Object.freeze({
  * @type {Readonly<Record<string, string>>}
  */
 export const CRISIS_CURB_LINES = Object.freeze({
-  under_siege: 'Until the siege ends, nothing about the walls or the watch is decided without {rival}.',
+  under_siege: 'Until the siege ends, nothing about the defence is decided without {rival}.',
   wartime: 'Until the war ends, nothing about soldiers or supplies is decided without {rival}.',
   monster_pressure: 'Until the attacks stop, nothing about the watch or the roads is decided without {rival}.',
   plague_onset: 'Until the sickness passes, nothing about the sick or the dead is decided without {rival}.',

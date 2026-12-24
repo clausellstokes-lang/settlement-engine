@@ -95,8 +95,8 @@ describe('F10 unit 4 · the three soak seeds', () => {
     const { settlement, text } = BIRTHS[370];
     const f = defenseFactsOf(settlement);
     expect(f.hasGarrison || f.hasMercenary).toBe(true);
-    expect(text.some((s) => /conscription pulls away experienced soldiers/.test(s))).toBe(true);
-    expect(text.filter((s) => /the call-up pulls away experienced hands/.test(s))).toEqual([]); // anchored: the line above pins the soldiers line present on this same text
+    expect(text.some((s) => /Keep the soldiers together while the army takes/.test(s))).toBe(true);
+    expect(text.filter((s) => /the call-up takes the seasoned hands/.test(s))).toEqual([]); // anchored: the line above pins the soldiers line present on this same text
   });
 });
 
@@ -124,10 +124,14 @@ describe('F10 unit 4 · the declared sibling sets (CENSUS-1c unit 1)', () => {
   };
 
   it('every line the table keys is a defence-words finding on a bare place, and its twin is not', () => {
+    // reworded 2026-12-24: "Find out who here is sending word to the besiegers" names no wall any more, so it holds on a bare place too
+    const NAMES_NO_DEFENCE = 'Find out who here is sending word to the besiegers';
+    expect(Object.keys(DEFENCE_SIBLINGS)).toContain(NAMES_NO_DEFENCE);
+    expect(defenseWordsFindings(BARE, NAMES_NO_DEFENCE)).toEqual([]); // anchored: the line stands in the table, one line above
     const wrong = [];
     for (const line of Object.keys(DEFENCE_SIBLINGS)) {
       const twin = twinOf(line);
-      if (defenseWordsFindings(BARE, line).length === 0) wrong.push(`not a finding: ${line}`);
+      if (line !== NAMES_NO_DEFENCE && defenseWordsFindings(BARE, line).length === 0) wrong.push(`not a finding: ${line}`);
       if (defenseWordsFindings(BARE, twin).length !== 0) wrong.push(`twin is a finding: ${twin}`);
     }
     expect(wrong).toEqual([]);

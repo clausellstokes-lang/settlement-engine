@@ -351,17 +351,17 @@ export const SIEGE_GOALS = (_commodity, foodRecord = null) => {
   const STRESS_GOALS = {
     under_siege: [
       {
-        short: `Secure enough ${foodStoreWord(foodRecord)} reserves to outlast the blockade`,
+        short: `Make the ${foodStoreWord(foodRecord)} last until the siege ends`,
         long: 'Survive this: everything else can wait',
         driven_by: 'protection',
       },
       {
-        short: 'Decide whether to negotiate terms or hold out for relief',
+        short: 'Decide whether to ask for terms or hold out for relief',
         long: 'Keep the settlement intact whatever the cost to themselves',
         driven_by: 'protection',
       },
       {
-        short: 'Identify the person inside the walls who is communicating with the besiegers',
+        short: 'Find out who here is sending word to the besiegers',
         long: 'End this siege in a way the settlement can recover from',
         driven_by: 'military',
       },
@@ -388,74 +388,74 @@ export const stressBucketOf = (role) => {
 export const STRESS_GOAL_OVERRIDES = {
   wartime: {
     gov: {
-      short: "Satisfy the army's requisition order without stripping the settlement to the bone", // BAR7-LINES (6e, C16768; the chair's SV2): the war's requisition is the army's; it names no crown
-      note: "Every decision here now comes back to the army's requisition order, which asks for what the settlement itself needs to live.",
+      short: "Give the army what it demands without stripping the settlement bare", // BAR7-LINES (6e, C16768; the chair's SV2): the war's requisition is the army's; it names no crown
+      note: "The army asks for what the settlement itself needs to live, and every decision comes back to that.",
     },
     mil: {
       short:
-        'Keep unit cohesion as conscription pulls away experienced soldiers and replaces them with frightened substitutes',
-      note: "Each experienced soldier sent to the field army is replaced by a frightened substitute who does not yet know the work.",
+        'Keep the soldiers together while the army takes the seasoned ones and leaves frightened recruits',
+      note: "Every seasoned soldier who goes to the field army is replaced by a frightened one who does not know the work yet.",
     },
     merchant: {
       short:
-        'Secure a war contract before a rival does, or find a way to profit from the disruption instead of suffering it',
+        'Win an army contract before a rival does',
     },
   },
   insurgency: {
     gov: {
-      short: 'Maintain the appearance of legitimate authority while the substance of it is actively contested',
-      note: 'Every public appearance is a performance of control. The private meetings are about whether there is still enough control to perform.',
+      short: 'Keep up the look of being in charge while others fight over who is',
+      note: 'In public everything is in hand. In private they ask how much longer they can say so.',
     },
     mil: {
       needs: ['watch'], short:
-        'Determine which members of the watch are loyal to the institution and which are loyal to whoever is paying them',
-      note: 'An insurgency that has lasted this long has had time to make investments in the security apparatus.',
+        'Find out who in the watch is loyal, and who is in somebody\'s pay',
+      note: 'Rebels who have lasted this long have had time to buy friends in the watch.',
     },
     rel: {
       short:
-        'Avoid being forced to publicly declare support for either the governing power or the insurgency, and run out of reasons before the pressure does',
+        'Keep from having to choose in public between the rulers and the rebels',
     },
   },
   mass_migration: {
     gov: {
       needs: ['migration: influx'], short:
-        'Manage the influx without the old residents concluding the governing authority has chosen the newcomers over them',
-      note: 'The governing power is caught between two constituencies that want incompatible things, and both know it.',
+        'Find room for the newcomers without the old residents feeling passed over',
+      note: 'The newcomers and the old residents want things that cannot both be had, and both know it.',
     },
     merchant: {
       short:
-        'Either profit from the demographic change or find a way to be insulated from it. Either answer requires moving faster than the uncertainty',
+        'Find a way to earn from so many people on the move',
     },
     mil: {
       short:
-        'Establish which residents are registered, which are transient, and which are neither: before one of the third category becomes a problem',
+        'Find out who lives here now, who is passing through, and who will not say',
     },
   },
   religious_conversion: {
     rel: {
       short:
-        "Preserve the institution's position through the transition without either abandoning the congregation or openly defying the new authority",
-      note: 'The institution has survived political upheaval before by being indispensable. Whether it can repeat that calculation here is the open question.',
+        "Keep their place through the change of faith without deserting the faithful or defying the new authority",
+      note: 'They have come through upheavals before by being needed. Nobody knows whether that will do this time.',
     },
     gov: {
       short:
-        'Delay a public declaration on the religious question for as long as the political cost of delay is lower than the cost of choosing a side',
+        'Put off choosing between the faiths in public for as long as they can',
     },
   },
   slave_revolt: {
     gov: {
       short:
-        'End the revolt without either full suppression or formal negotiation: both options set precedents the governing power cannot afford',
-      note: "The revolt's continued existence is itself a delegitimization. Every day it continues is evidence that the authority is not in control.",
+        'End the revolt without crushing it and without signing anything',
+      note: "Every day the revolt goes on shows that the rulers are not in control.",
     },
     mil: {
       short:
-        'Contain the revolt geographically without deploying force that will create martyrs and widen the conflict',
-      note: 'The orders are to restore order. The orders do not specify what order is supposed to look like when this is over.',
+        'Keep the revolt from spreading without making martyrs',
+      note: 'The orders are to restore order. They do not say what order should look like when this is over.',
     },
     merchant: {
       needs: ['market'], short:
-        'Recover the economic loss from the market suspension, or redirect capital away from a labour system that may not survive this in its current form',
+        'Make good what the closed market has cost them, or put their money where no slaves are needed',
     },
   },
 };
@@ -1314,7 +1314,7 @@ export const generateSettlementName = (r = 'germanic', cast = null, birth = null
  * the complementary atom, and the site resolves a drawn key through `resolveSibling`. Retired from
  * `data/defenceTwinLines.js` (F10 unit 4), every twin to the byte.
  */
-export const NPC_GOAL_SIBLINGS = Object.freeze({ 'Identify the person inside the walls who is communicating with the besiegers': Object.freeze([ Object.freeze({ text: 'Identify the person inside the walls who is communicating with the besiegers', needs: Object.freeze(['walls']) }), Object.freeze({ text: 'Identify the person inside the settlement who is communicating with the besiegers', twinOf: 'Identify the person inside the walls who is communicating with the besiegers', excludes: Object.freeze(['walls']) }), ]), 'Keep unit cohesion as conscription pulls away experienced soldiers and replaces them with frightened substitutes': Object.freeze([ Object.freeze({ text: 'Keep unit cohesion as conscription pulls away experienced soldiers and replaces them with frightened substitutes', needs: Object.freeze(['soldiers']) }), Object.freeze({ text: 'Keep the defenders together as the call-up pulls away experienced hands and replaces them with frightened substitutes', twinOf: 'Keep unit cohesion as conscription pulls away experienced soldiers and replaces them with frightened substitutes', excludes: Object.freeze(['soldiers']) }), ]), 'Each experienced soldier sent to the field army is replaced by a frightened substitute who does not yet know the work.': Object.freeze([ Object.freeze({ text: 'Each experienced soldier sent to the field army is replaced by a frightened substitute who does not yet know the work.', needs: Object.freeze(['soldiers']) }), Object.freeze({ text: 'Each experienced hand called up into the field army is replaced by a frightened substitute who does not yet know the work.', twinOf: 'Each experienced soldier sent to the field army is replaced by a frightened substitute who does not yet know the work.', excludes: Object.freeze(['soldiers']) }), ]), });
+export const NPC_GOAL_SIBLINGS = Object.freeze({ 'Find out who here is sending word to the besiegers': Object.freeze([ Object.freeze({ text: 'Find out who here is sending word to the besiegers', needs: Object.freeze(['walls']) }), Object.freeze({ text: 'Find out who in the settlement is sending word to the besiegers', twinOf: 'Find out who here is sending word to the besiegers', excludes: Object.freeze(['walls']) }), ]), 'Keep the soldiers together while the army takes the seasoned ones and leaves frightened recruits': Object.freeze([ Object.freeze({ text: 'Keep the soldiers together while the army takes the seasoned ones and leaves frightened recruits', needs: Object.freeze(['soldiers']) }), Object.freeze({ text: 'Keep the defenders together while the call-up takes the seasoned hands and leaves frightened recruits', twinOf: 'Keep the soldiers together while the army takes the seasoned ones and leaves frightened recruits', excludes: Object.freeze(['soldiers']) }), ]), 'Every seasoned soldier who goes to the field army is replaced by a frightened one who does not know the work yet.': Object.freeze([ Object.freeze({ text: 'Every seasoned soldier who goes to the field army is replaced by a frightened one who does not know the work yet.', needs: Object.freeze(['soldiers']) }), Object.freeze({ text: 'Every seasoned hand called up to the field army is replaced by a frightened one who does not know the work yet.', twinOf: 'Every seasoned soldier who goes to the field army is replaced by a frightened one who does not know the work yet.', excludes: Object.freeze(['soldiers']) }), ]), });
 
 export const drawName = (culture = 'germanic', gender = 'male', tier = 'town') => {
   const firstCulture = resolveNameCulture(culture); const surnameCulture = culture === 'mixed' ? resolveNameCulture(culture) : firstCulture;

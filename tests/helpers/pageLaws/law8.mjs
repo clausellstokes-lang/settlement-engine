@@ -1,7 +1,7 @@
 // BAR6-AUDIT-D · LAW 8 · ONE STATE FOR A THING ON EVERY SURFACE (M1; kind K1; it widens LAW 2 and LAW 3).
 // For each THING the page prints (a house, a service, a good a house works, a ground it extracts, a harvest, an export,
 // an income, a criminal operation, a person's trade) the WORST state any surface gives it — a card's or a chip's mark,
-// "Needed, and not brought in", "Short of X", a Services row's "Needs X" under its mark, "Nothing more can be taken",
+// "Needed, and not brought in", "Short of X", a Services row's "Needs X" under its mark, "There is nothing left to sell from",
 // a failed or scarce harvest, the siege's reach, the Outlook's list of houses critically impaired — is read once; an
 // INSTANCE is the same thing printed on another surface with no mark and no word of it.
 // CONSERVATIVE FIRST: every rule needs the page's own line for the worst state (the `against`), and the surface it
@@ -252,10 +252,10 @@ export function law8(T, town) {
   }
 
   // ---- 8b · A DEPLETED GROUND, on the house that extracts it and the person who sells it
-  // LEFT-KEYS K7 (2), 2026-11-18: the page prints a spent ground in TWO sentences, "Nothing more can be taken from the …" and
+  // LEFT-KEYS K7 (2), 2026-11-18: the page prints a spent ground in TWO sentences, "There is nothing left to sell from the …" and
   // the house's own "The mine is worked out: its own ground is depleted (…)." (`validationOnPage.js`); four of six newly held
   // towns print only the second (r2r-town-52, r2r-hamlet-3, r2r-metropolis-56, r2r-hamlet-23), where a planted bare mine read 0
-  const SPENT_SENTENCE = /Nothing more can be taken from the |^The .+? (?:is|are) worked out: its own ground is depleted\b/;
+  const SPENT_SENTENCE = /There is nothing left to sell from the |^The .+? (?:is|are) worked out: its own ground is depleted\b/;
   const depletedGround = res.some((l) => SPENT_SENTENCE.test(l)) || T.all.some((x) => SPENT_SENTENCE.test(x.text));
   const spentLine = T.all.find((x) => SPENT_SENTENCE.test(x.text));
   const recordHouses = T.record ? liveInstitutions(T.record) : [];
