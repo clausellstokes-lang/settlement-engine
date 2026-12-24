@@ -12,7 +12,7 @@
  */
 import { fnv1a32 } from '../../kernel/proseHash.js';
 import { THING_KINDS } from './delta.js';
-import { renameTownInRecord } from '../townRename.js';
+import { OWNER_NAME_MARK, renameTownInRecord } from '../townRename.js';
 
 /** @typedef {Record<string, any>} Rec */
 /** @typedef {[Array<string | number>] | [Array<string | number>, unknown]} Step a path, and what stood there; none where nothing did */
@@ -22,7 +22,7 @@ import { renameTownInRecord } from '../townRename.js';
 export const PLACE_WAS = 'placeWas';
 
 /** What a rename keeps for good, and the narration: no change of the settlement. */
-const UNSEALED = new Set(['nameSetByOwner', 'customName', 'aiOverlays', PLACE_WAS]);
+const UNSEALED = new Set([OWNER_NAME_MARK, 'customName', 'aiOverlays', PLACE_WAS]);
 
 /** @param {unknown} v @returns {boolean} */
 const isBag = (v) => v !== null && typeof v === 'object';

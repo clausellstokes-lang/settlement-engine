@@ -54,6 +54,9 @@ export const TOWN_NAME_CONFIG_KEYS = Object.freeze(['config', '_config']);
 /** The crisis containers whose entries' `summary` is a stored sentence (one entry or a list; `stressors` mirrors `stress`). */
 export const TOWN_NAME_CRISIS_KEYS = Object.freeze(['stress', 'stressors']);
 
+/** The owner's mark, by its key, for a reader that leaves it out of what it compares (`townEdit/firstPlace.js`). */
+export const OWNER_NAME_MARK = 'nameSetByOwner';
+
 /** @param {unknown} v @returns {string} */
 export const text = (v) => (typeof v === 'string' ? v.trim() : '');
 

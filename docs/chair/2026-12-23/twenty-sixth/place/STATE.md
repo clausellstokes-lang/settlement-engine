@@ -1,7 +1,15 @@
 # PLACE: Change settlement, Change resources
 
 ## REPORT
-- In work. Parts A, B and C stand, with their cases; of D the pairs once more, a browser case, the standing tests by name, the gates and the spies' fence follow.
+- Done: parts A, B, C and D, on this lane; nothing is left.
+- "Change settlement" (Overview) and "Change resources" (Resources) stand, built like the change pages that stand, worked through the one door in the browser and on the server.
+- Changed back to its first place, a settlement is the one it was, letter for letter. A birth is untouched: 240 forged at the cut and now are the same.
+- The spies' number has not moved (tests/property/espionageRiderDormancyFence, run once at the end, 9 passed).
+- Gates green: typecheck:ratchet, typecheck:domain:strict, lint. The first load: 170 bytes more; it stood over its budget at the cut.
+- The standing tests by name: every red left is red at the cut too, or red by the age of the bundles alone (FOR THE CHAIR). The five files of tests/security that read the pages are green.
+- Forty settlements printed before and after, eleven pairs read; what was untrue is cured.
+- At the join: `npm run build:edge-shared`, then e2e/change-settlement.spec.js and the engine function's cases, green here on built bundles.
+- For the chair's eye: FOR STRIKING (two), the words beyond the order, a port on dry land under CHOICES.
 
 ## WHERE EACH THING STANDS
 - The two kinds: src/domain/townEdit/placeChange.js (`change-place`, `change-resource`), through the one door. Lists, limits, what goes together: placeFit.js.
@@ -28,6 +36,7 @@
 - tests/store/updateSavedSettlementAllowlist.test.js: 'tier' joins the row's writable columns, for the shelf.
 - tests/ui/townPagesAddingActions.test.jsx, e2e/town-adding-actions.spec.js: two pages more hold an action; "a page with no adding action" is Foundations, it was the Overview, which holds "Change settlement" now.
 - tests/ui/changeLogTab.test.jsx: "Settlement" in the row of kinds, last but one.
+- tests/store/renameSurvivesRegeneration.test.js: the callers of the town's rename, two more, both domain/townEdit/firstPlace.js (the way back under the name of then).
 - tests/lint/ruinFilterRoster.walker.test.js: 149 to 151, my two files that write the settlement's own rows back, ruined ones too, exempt with their reason.
 - tests/domain/display/goodNamesPrinted.test.js: "Change resources" joins the files that print a good's name. src/domain/goods.schema.js: two rows of mine in the list of the catalogue's readers.
 - tests/components/referralFunnelTelemetry.test.jsx: the events' revision 16 to 17, twice, and its title.
@@ -55,7 +64,7 @@
 
 ## FOR THE CHAIR
 - TO BE BUILT AT THE JOIN: the edge bundles (`npm run build:edge-shared`). Until then red by their age alone: tests/edgeFunctions/analyticsEventsBundle.freshness (2), edgeSharedBundleReproducibility (engineBundle, aiGroundingBundle, aiCharterBundle, aiOutputSchemaBundle), and the cases of the engine function that work my two kinds from the committed bundle.
-- RED AT THE LANE'S CUT AND NOW, THE SAME, not mine: tests/ui/townChangingPage (1), townPowersFreshRow (3), townPowersCanonElsewhere (1), dossierWordsHold (1); tests/domain/close7FoodFact (2), close7Mirror (2), dailyLifeOffice (2), supplyStoryLaw (2), rumors/rumourNames (1), seat/rulerBornChosenSent (1); tests/generators/coherenceAgreeCures (1); tests/components/bar3LabelWords3 (1); tests/lint/heldKeyWriterCensus A3 (1); tests/build/domainGeneratorsBoundary (2), vendorPdfLazy (the row of facts/houseInputAtHand.js; with a build the sizes, below).
+- RED AT THE LANE'S CUT AND NOW, THE SAME, not mine: tests/ui/townChangingPage (1), townPowersFreshRow (3), townPowersCanonElsewhere (1), dossierWordsHold (1); tests/domain/close7FoodFact (2), close7Mirror (2), dailyLifeOffice (2), supplyStoryLaw (2), rumors/rumourNames (1), seat/rulerBornChosenSent (1), townEdit/addPersonOverlay (1), townEdit/rulerChoose (1), townEdit/setQuarrel (1); tests/store/pairSave (1); tests/property/dmLayerGoldenIsolation A7 (1); negativeAssertionAnchor (2), generationForkRegistry A2, editDeclarations A8, siteCoherenceRatchet C1, writerReach (10), nine in the files that read spatialGenerator.js and structuralValidator.js, troubleHooksPools arm 1c, dailyLifeOutsiderUnspokenRecent (1); tests/generators/coherenceAgreeCures (1); tests/components/bar3LabelWords3 (1); tests/lint/heldKeyWriterCensus A3 (1); tests/build/domainGeneratorsBoundary (2), vendorPdfLazy (the row of facts/houseInputAtHand.js; with a build the sizes, below).
 - THE FIRST LOAD: 1,303,476 bytes at the cut, 1,303,646 now (170 more; gzip 51 more, Brotli 86 more). The cut stands over its budget of 1,175,492 already. The pages' code is in the lazy part.
 - PRIVACY: `place_changed` holds `parts` (name, population, terrain, route, threat, resources), `size`, `terrain`, `route`, `threat`, and `added`, `removed`, `abundant`, `depleted` (resources by their keys). Never the name, never the number of people.
 - The developer page's daily totals count `place_changed` by its name; a breakdown by its fields needs a migration (usage totals, 262), which is not mine.
@@ -67,7 +76,7 @@
 - The way back weighs 10 to 109 KB in the saved record while a change of place stands.
 
 ## LEFT, AND WHY
-- Nothing yet.
+- Nothing.
 
 ## RESUME PLAN
-- The standing tests by name, the gates, the first load's size, the spies' fence, the last commit.
+- None: the lane is at its end.
