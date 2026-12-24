@@ -39,6 +39,14 @@ describe('POWERS-9 · the goal lines name no chain', () => {
   });
 });
 
+describe('a goal about what a house must buy', () => {
+  it('calls no institution "it", for many are plural ("the butchers")', () => {
+    const lines = Object.values(GOAL_FAMILY_LINES.SUPPLY.dependency).flat().map(lineOf);
+    expect(lines.length).toBeGreaterThan(10);
+    expect(lines.filter((l) => /\bits\b/.test(l))).toEqual([]);
+  });
+});
+
 describe('POWERS-9 · the readers\' towns', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
   it('every reader\'s town: no goal prints a chain label; none presumes trade under a siege', () => {

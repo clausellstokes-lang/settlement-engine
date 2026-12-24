@@ -53,7 +53,7 @@ describe('the kinds', () => {
 });
 
 it('the table takes the head apart from what an entry opens to', () => {
-  const entry = /** @type {any} */ ({ id: CREATED_ID, at: 'A', kinds: ['settlement'], acts: [{ act: 'add', of: 'settlement' }], own: [{ now: 'Forged on the Create page.' }] });
+  const entry = /** @type {any} */ ({ id: CREATED_ID, at: 'A', kinds: ['settlement'], acts: [{ act: 'add', of: 'settlement' }], own: [{ now: 'From a data file.' }] });
   expect(storedEntry({ ...entry, things: [] })).toEqual({ id: 'created', at: 'A', kinds: ['settlement'], head: { acts: entry.acts, own: entry.own }, things: [] });
   expect(storedEntry({ ...entry, things: undefined }).things).toBeNull();
 });

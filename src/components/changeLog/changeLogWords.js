@@ -29,7 +29,7 @@ export const CHRONICLE_WORDS = Object.freeze({
   all: 'All',
 });
 /** The choice's words for each kind. */
-export const KIND_WORDS = Object.freeze({ settlement: 'Settlement', institutions: 'Institutions', goods: 'Trade goods', crises: 'Crises', powers: 'Powers', people: 'People', history: 'History',
+export const KIND_WORDS = Object.freeze({ settlement: 'Settlement', institutions: 'Institutions', goods: 'Trade goods', crises: 'Crises', powers: 'Powers', people: 'NPCs', history: 'History',
   texts: 'Texts', sharing: 'Sharing', versions: 'Versions' });
 /** The other pages that print the same. @param {ReadonlyArray<string>} pages */
 export const alsoOn = (pages) => `also on ${pages.length > 1 ? `${pages.slice(0, -1).join(', ')} and ${pages[pages.length - 1]}` : pages[0]}`;
@@ -44,7 +44,7 @@ const NUMBERS = Object.freeze(['', 'a', 'two', 'three', 'four', 'five', 'six', '
 const FIELDS = Object.freeze({ title: 'the title', summary: 'the summary', description: 'the description' });
 /** The switches of the sharing page that have a sentence of their own, on and off. @type {Readonly<Record<string, readonly [string, string]>>} */
 const SWITCHES = Object.freeze({
-  import: ['let others import a copy', 'no longer let others import a copy'],
+  import: ['turned on \u201cLet others import a copy\u201d', 'turned off \u201cLet others import a copy\u201d'],
   narration: ['shared the narration with readers', 'stopped sharing the narration with readers'],
   secrets: ['turned on \u201cHide all secrets\u201d', 'turned off \u201cHide all secrets\u201d'],
 });
@@ -102,7 +102,7 @@ function clause(acts) {
       return ['changed ', ...run(PLACE_PARTS.flatMap((part) => acts.filter((a) => a.of === part)).map((a) => `${PLACE_WORDS[/** @type {keyof typeof PLACE_WORDS} */ (a.of)]} from ${a.was} to ${a.name}`))];
     case 'resource': {
       const state = (/** @type {string | undefined} */ s) => RESOURCE_WORDS[/** @type {keyof typeof RESOURCE_WORDS} */ (s)] || RESOURCE_WORDS.there;
-      return act.act === 'change' ? ['changed ', ...run(names), ` from ${state(act.was)} to ${state(act.other)}`] : [`${verb} `, ...run(names), ` ${act.act === 'add' ? 'to' : 'from'} the resources${act.act === 'add' && act.other ? `, as ${state(act.other)}` : ''}`];
+      return act.act === 'change' ? ['changed ', ...run(names), ` from ${state(act.was)} to ${state(act.other)}`] : [`${verb} `, ...run(names), ` ${act.act === 'add' ? 'to' : 'from'} the resources${act.act === 'add' && act.other ? ` as ${state(act.other)}` : ''}`];
     }
     case 'ruler': return act.was ? [`changed who rules from ${act.was} to `, nameOf(act)] : ['chose ', nameOf(act), ' to rule'];
     case 'government': return act.was ? [`changed the government from ${act.was} to `, nameOf(act)] : ['chose ', nameOf(act), ' as the government'];

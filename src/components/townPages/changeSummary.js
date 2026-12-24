@@ -1,6 +1,7 @@
 import { STRESS_TYPE_MAP } from '../../data/stressTypes.js';
 import { institutionHouseLabelShownIn } from '../../domain/display/institutionDisplayNameShown.js';
 import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js';
+import { tradeMarkOf } from '../../domain/display/tradeListDisplay.js';
 import { crisisNamePrinted } from '../../domain/display/crisisNamePrinted.js';
 import { CARD_KINDS } from '../../domain/display/galleryVeil.js';
 import { orderByName } from '../../design/organic/lookOrder.js';
@@ -33,8 +34,11 @@ export const forItsSize = (words, name) => {
 };
 /** A role as a maker reads it ("the miller" as "Miller"). @param {unknown} role */
 const roleOf = (role) => { const words = String(role || '').replace(/^the\s+/i, ''); return words.charAt(0).toUpperCase() + words.slice(1); };
-/** One thing of a delta by its own record, not by what it prints. @param {any} thing */
-const identityOf = (thing) => `${thing?.kind}\u0000${thing?.name ?? thing?.label ?? thing?.id ?? thing?.type ?? ''}`;
+/** A good by its name alone: how a crisis lets it travel ("(naval route only)") is the Economics page's to say. @param {unknown} label @returns {string} */
+const goodSaid = (label) => String(goodNamePrinted(tradeMarkOf(label).label));
+const isGood = (/** @type {any} */ thing) => thing?.kind === 'export' || thing?.kind === 'import';
+/** One thing of a delta by its own record, not by what it prints; a good that only took or lost a mark is the same good. @param {any} thing */
+const identityOf = (thing) => isGood(thing) ? `${thing.kind}\u0000${tradeMarkOf(thing.label ?? thing.name).label}` : `${thing?.kind}\u0000${thing?.name ?? thing?.label ?? thing?.id ?? thing?.type ?? ''}`;
 /** A crisis's name as the Compendium prints it (TOWN PAGES 3). @param {string} type */
 // (T6, STEP 5) a crisis's name in sentence case, as the page's other labels; the stored label is not changed
 export const crisisName = (type) => crisisNamePrinted(String(STRESS_TYPE_MAP[/** @type {keyof typeof STRESS_TYPE_MAP} */ (type)]?.label || type || ''));
@@ -67,8 +71,8 @@ export function summary(step, before, after, options = {}) {
       case 'institution': return houseLabel(thing.name, after || before);
       case 'power': return thing.name;
       case 'person': return personName(thing.id);
-      case 'export': return exportLine(String(goodNamePrinted(thing.label)));
-      case 'import': return importLine(String(goodNamePrinted(thing.label)));
+      case 'export': return exportLine(goodSaid(thing.label));
+      case 'import': return importLine(goodSaid(thing.label));
       case 'crisis': return crisisName(thing.type);
       case 'part': return partPage(thing.name);
       case 'words': return namedPage(thing.name);
@@ -112,10 +116,14 @@ export function summary(step, before, after, options = {}) {
     if (line.thing?.kind === 'tie') { ties = true; continue; }
     if (isPriceAlone(line, samePage)) continue;
     const changed = line.thing?.kind === 'part' || line.op === 'change';
-    if (!changed && came.has(identityOf(line.thing)) && went.has(identityOf(line.thing))) continue;
+    if (!changed && came.has(identityOf(line.thing)) && went.has(identityOf(line.thing))) {
+      const page = isGood(line.thing) ? pageOf(line.thing) : null;
+      if (page && !lists.change.includes(page)) lists.change.push(page);
+      continue;
+    }
     const ofKind = changed ? null : kinds[line.op]?.[/** @type {'power' | 'export' | 'import'} */ (line.thing?.kind)];
     if (ofKind) {
-      const name = String((line.thing.kind === 'power' ? line.thing.name : goodNamePrinted(line.thing.label)) || '');
+      const name = String((line.thing.kind === 'power' ? line.thing.name : goodSaid(line.thing.label)) || '');
       if (name && !ofKind.includes(name)) ofKind.push(name);
       continue;
     }

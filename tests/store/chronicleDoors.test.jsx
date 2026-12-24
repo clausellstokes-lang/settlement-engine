@@ -53,7 +53,7 @@ describe('the first entry', () => {
     expect(sentenceText((await told('s1'))[0])).toBe('Created the settlement.');
     expect((await told('s2'))[0].own[0].now).toBe('Imported from the Gallery, made by Wren.');
     expect((await told('s3'))[0].own[0].now).toBe('From a data file.');
-    expect((await told('s4'))[0].own, 'what was left to chance is no choice').toEqual([{ now: 'Forged on the Create page.', op: 'add' }]);
+    expect((await told('s4'))[0].own, 'what was left to chance is no choice').toEqual([]);
   });
 
   it('tells every choice made on the Create page, by its label there', () => {

@@ -14,6 +14,7 @@ import { coverageRatioPct } from './foodCoverage.js';
 import { stripViabilityToken, trimViabilitySummary } from '../../domain/display/viabilityFilter.js'; // AR-19: the verdict line as the chapter prints it
 import { institutionDisplayName, institutionDisplayNameShownIn } from '../../domain/display/institutionDisplayNameShown.js'; // NAMES BUILD 6 (CN-4): a house through the door
 import { isArcaneSupportRow } from '../../domain/display/defenseDisplay.js'; // AR-23: the Arcane Support row's one reader
+import { resourceDisplayName } from '../../domain/display/resourceDisplayName.js';
 import { plotHookSourcePage } from '../../domain/dossier/plotHooks.js';
 import { withPowerSentenceNames, powerNameInSentence } from '../../domain/display/powerSentenceName.js';
 import { basePowerWordsOf } from '../../data/basePowerNames.js';
@@ -402,7 +403,8 @@ export function resourcesHeadline(resources) {
     .flatMap((g) => String(g || '').replace(/_/g, ' ').split(/\s*,\s*/))
     .map((g) => plainName(g).toLowerCase())
     .filter(Boolean))].slice(0, 4);
-  const spent = depleted.map((k) => humanize(String(k)).toLowerCase()).filter(Boolean);
+  // named as the list under this line names them
+  const spent = depleted.map((k) => resourceDisplayName(String(k)).toLowerCase()).filter(Boolean);
   const bits = [];
   if (goods.length) bits.push(`Export potential: ${listOf(goods)}`);
   if (spent.length) {

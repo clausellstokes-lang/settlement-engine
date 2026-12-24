@@ -28,7 +28,7 @@ describe('who holds the seat', () => {
     ['good_name', {}, 'The Merchants rule because the town still trusts them.'],
     ['alone', { others: [], name: 'Elders', kind: 'government', tier: 'thorp' }, 'The Elders rule because no other power here could take the seat.'],
   ]) {
-    expect(whyLineOf(place({ ...over, way: 'steward', why: { seat } }))).toMatch(new RegExp(`^${said.replace(/[.]/g, '\\.')} A steward rules here for `));
+    expect(whyLineOf(place({ ...over, way: 'steward', why: { seat } }))).toMatch(new RegExp(`^${said.replace(/[.]/g, '\\.')}$`));
   } });
   test('a power of one takes its own verb, and Religion no article', () => {
     expect(whyLineOf(place({ name: 'Military', kind: 'military', others: [] }))).toContain('The Military rules because');
@@ -46,18 +46,24 @@ describe('who holds the seat', () => {
   });
 });
 
+/** A past both the council and the open vote rest on, so that the way is said with its reason. */
+const taught = { events: [{ templateType: 'tyranny', severity: 'major', yearsAgo: 26 }], why: { way: [{ key: 'tyranny', years: 26 }] } };
+
 describe('how they rule', () => {
-  test('the ways, each in its words', () => {
+  test('the way is said with its reason, or as the power likes it; alone it is not said, for the line above has said it', () => {
     const said = (over) => whyLineOf(place(over)).split('. ')[1];
-    expect(said({ way: 'crown' })).toBe('One family keeps the seat.');
-    expect(said({ way: 'office' })).toBe('One of the merchants holds the seat.');
     expect(said({ way: 'council' })).toBe('They rule as a council, as merchants like it.');
-    expect(said({ way: 'assembly' })).toBe('They decide by open vote.');
-    expect(said({ way: 'steward' })).toBe('A steward rules here for a company elsewhere.');
-    expect(said({ way: 'office', kind: 'government', name: 'Elders', tier: 'village' })).toBe('One of them is trusted to decide.');
+    const garrison = { institutions: [house('Garrison')], why: { way: [{ key: 'garrison' }] } };
+    expect(said({ way: 'crown', ...garrison })).toMatch(/^One family keeps the seat because /);
+    expect(said({ way: 'office', ...garrison })).toMatch(/^One of the merchants holds the seat because /);
+    expect(said({ way: 'office', kind: 'government', name: 'Elders', tier: 'village', ...garrison })).toMatch(/^One of them is trusted to decide because /);
+    for (const way of ['crown', 'office', 'assembly', 'steward']) {
+      const line = whyLineOf(place({ way }));
+      expect(line, way).toBe('The Merchants rule because no other power here is as strong.');
+    }
   });
   test('a power whose name is one names its people for the council and the open vote; a plural name keeps "They"', () => {
-    const said = (name, kind, way) => whyLineOf(place({ name, kind, way, others: [['Artisans', 20]] })).split('. ')[1].replace(/,.*|\.$/, '');
+    const said = (name, kind, way) => whyLineOf(place({ name, kind, way, others: [['Artisans', 20]], ...taught })).split('. ')[1].replace(/,.*| because.*|\.$/, '');
     expect([['Gentry', 'noble'], ['Religion', 'religious'], ['Military', 'military'], ['Mages', 'arcane'], ['Officials', 'government']]
       .map(([name, kind]) => [said(name, kind, 'council'), said(name, kind, 'assembly')])).toEqual([
       ['The families rule as a council', 'The families decide by open vote'],
@@ -68,7 +74,7 @@ describe('how they rule', () => {
     ]);
   });
   test('Organized Crime, one name with no lines of its own, rules by its leaders; the Elders keep "They"', () => {
-    const said = (name, kind, way) => whyLineOf(place({ name, kind, way, others: [['Artisans', 20]] })).split('. ')[1].replace(/,.*|\.$/, '');
+    const said = (name, kind, way) => whyLineOf(place({ name, kind, way, others: [['Artisans', 20]], ...taught })).split('. ')[1].replace(/,.*| because.*|\.$/, '');
     expect(said('Organized Crime', 'criminal', 'council')).toBe('Its leaders rule as a council');
     expect(said('Organized Crime', 'criminal', 'assembly')).toBe('Its leaders decide by open vote');
     expect(said('Elders', 'government', 'council')).toBe('They rule as a council');
@@ -109,7 +115,7 @@ describe('a reason the record denies is not said', () => {
   const far = { way: [{ key: 'far_ahead' }] };
   test('the printed shares', () => {
     expect(whyLineOf(place({ way: 'crown', power: 60, others: [['Religion', 20]], why: far }))).toContain('because there is no one they must share it with');
-    expect(whyLineOf(place({ way: 'crown', power: 40, others: [['Religion', 30]], why: far }))).toMatch(/One family keeps the seat\.$/);
+    expect(whyLineOf(place({ way: 'crown', power: 40, others: [['Religion', 30]], why: far }))).toMatch(/^The Merchants rule because no other power here is as strong\.$/);
   });
   test('no other power here could take the seat: only where none is listed, and true beside a bloc, which is no power', () => {
     const elders = place({ tier: 'thorp', name: 'Elders', kind: 'government', power: 30, others: [], why: { seat: 'alone' } });

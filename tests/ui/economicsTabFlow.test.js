@@ -1135,10 +1135,10 @@ describe('UX consolidation — Resources (RULINGS-T2 T2-9, T2-10)', () => {
     };
     const text = render(e(ResourcesTab, { settlement: town, publicDossier: true })).container.textContent;
     expect(text).toContain('Depleted');
-    expect(text).toContain('Abundant');
+    expect(text).toContain('Available');
     expect(text).toContain('Iron Ore');
     expect(text).not.toContain('export potential reduced'); // anchored: toContain('Depleted') on this render
-    expect(text).not.toContain('Full export potential'); // anchored: toContain('Abundant') on this render
+    expect(text).not.toContain('Full export potential'); // anchored: toContain('Available') on this render
   });
 });
 

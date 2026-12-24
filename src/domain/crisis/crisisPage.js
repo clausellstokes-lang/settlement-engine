@@ -255,6 +255,31 @@ export function stakeReasonShown(name, reason) {
 }
 
 /**
+ * THE STAKES AS A SURFACE PRINTS THEM, A to Z by the powers' names: neighbours in that order who gain, lose or are split for one
+ * and the same reason share one row, which names them all and says the reason once ("The Artisans, the Merchants and the Officials
+ * lose: their own people feel the crisis first."). A power the crisis has not touched, one in its own quarrel and the one that
+ * governs keep rows of their own.
+ * @template {{ factionId: string, stake: string, reason: string }} K
+ * @param {ReadonlyArray<K>} stakes @returns {Array<{ powers: K[], names: string[], stake: string, reason: string }>} `names`
+ *   as the row prints them, the first with its capital
+ */
+export function stakeRowsOf(stakes) {
+  const many = (/** @type {string} */ reason) => (reason === 'it gains and loses by it at once' ? STAKE_REASONS_MANY[STAKE_REASONS.split] : STAKE_REASONS_MANY[reason] ?? reason);
+  /** @type {K[][]} */
+  const runs = [];
+  for (const k of orderByName(stakes, (/** @type {K} */ x) => powerNameInSentence(x.factionId, true))) {
+    const last = runs[runs.length - 1]?.[0];
+    if (last && ['gains', 'loses', 'split'].includes(k.stake) && last.stake === k.stake && many(last.reason) === many(k.reason)) runs[runs.length - 1].push(k);
+    else runs.push([k]);
+  }
+  return runs.map((powers) => ({
+    powers, names: powers.map((k, i) => powerNameInSentence(k.factionId, i === 0)),
+    stake: powers.length > 1 ? `${powers[0].stake}Many` : stakeWordOf(powers[0].factionId, powers[0].stake),
+    reason: powers.length > 1 ? many(powers[0].reason) : powers[0].reason,
+  }));
+}
+
+/**
  * The others a power is in an open quarrel with, by the record's own quarrels (`powerStructure.conflicts`, the settled
  * list the page's Tensions block prints), each by its prose form; [] where the record names none.
  * @param {PageSettlement} s @param {string} name @returns {string[]}
@@ -275,7 +300,7 @@ function quarrelsOf(s, name) {
 const UNTOUCHED_SHOWN = new Set(['untouched', 'untouchedMany']);
 
 /** @param {string[]} names @returns {string} "A", "A and B", "A, B and C" */
-const andList = (names) => (names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`);
+export const andList = (names) => (names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`);
 
 /**
  * The stake the page prints, and its reason: the record's own, except a split that is the untouched power's (the record
@@ -373,4 +398,5 @@ export function composeCrisisPage(settlement) {
     .map((x) => x.section);
 }
 import { thorpePrinted } from '../display/thorpePrinted.js'; // row 1463: the smallest size's word as printed
+import { orderByName } from '../display/nameOrder.js';
 import { pricedText } from '../display/priceLines.js'; // at the end, so no cited line moves

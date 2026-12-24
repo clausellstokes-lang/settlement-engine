@@ -9,7 +9,7 @@
  * menu, which completes the WAI-ARIA menu-button pattern in the same change:
  *   (a) signed out: the plate is one button named "Sign in", on a parchment slip;
  *   (b) signed in: the plate's name is its visible name, then "Account menu" (WCAG 2.5.3; FIXES 2, census row iii-63);
- *   (c) the credits row names the balance ("..., N credits remaining") and routes to pricing;
+ *   (c) the credits row names the balance ("..., N credits remaining") and opens the account's Subscription section;
  *   (d) Upgrade shows for the free tier only: locked with the launch pill while purchases are
  *       closed (aria-disabled, so the arrow keys still reach it, and a click or Enter does
  *       nothing), live and routing once they open (the launch lock is preserved);
@@ -170,6 +170,15 @@ describe('(c) the credits row', () => {
     const credits = screen.getByRole('menuitem', { name: 'Plan & credits, 1 credit left' });
     expect(credits.textContent).toContain('1 credit');
     expectAbsentWithAnchor(credits.textContent, '1 credits', '1 credit', 'RULED-9 AM6: the row prints its balance, in the singular');
+  });
+});
+
+describe('(c) where "Plan & credits" goes', () => {
+  test('the site opens the account\'s own section Subscription; "Upgrade" stays with Pricing', async () => {
+    const { readFileSync } = await import('node:fs');
+    const app = readFileSync('src/App.jsx', 'utf8');
+    expect(app).toContain("onManageSubscription: () => navigate('account', { search: '?section=subscription' })");
+    expect(app).toContain("onUpgrade: () => setView('pricing')");
   });
 });
 

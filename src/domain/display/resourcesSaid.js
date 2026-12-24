@@ -1,15 +1,27 @@
 /**
- * domain/display/resourcesSaid.js: WHICH RESOURCES ARE ABUNDANT, BY THE MAKER'S WORD (the owner's order 99 of 2026-12-24: "change the status of the
- * resources"). The Resources page and the PDF print every resource that is not depleted as abundant. Once a maker has set one to "Abundant"
- * (`config.resourceEdits.abundant`, townEdit/placeSettings.js) those they named are, and the rest are simply there. A leaf: it imports nothing.
+ * domain/display/resourcesSaid.js: THE RESOURCES NEAR A SETTLEMENT BY THEIR STATE, for the Resources page, the PDF and the Foundry export.
+ *
+ * The state is the one reading of the whole site (`supply/resourceState.js`): "abundant" only what the maker set so. Two things are laid
+ * on it here, as the page has them: what the houses prove (`houseInputAtHand.js :: impliedGroundsOnPage`: a resource used up is depleted,
+ * one they prove there is available), and a siege in force, under which no resource outside the walls is called abundant.
+ * Pure. The caller orders each list by the names it prints.
  */
+import { impliedGroundsOnPage } from '../facts/houseInputAtHand.js';
+import { resourceStateOf } from '../supply/resourceState.js';
+import { tradeStoppedHere } from './chainStateShown.js';
 
-/**
- * @param {Record<string, any> | null | undefined} config the settlement's worked settings @param {ReadonlyArray<string>} held the resources there and not depleted
- * @returns {{ abundant: string[], there: string[] }}
- */
-export function saidAbundant(config, held) {
-  const said = config?.resourceEdits?.abundant;
-  if (!Array.isArray(said) || !said.length) return { abundant: [...held], there: [] };
-  return { abundant: held.filter((key) => said.includes(key)), there: held.filter((key) => !said.includes(key)) };
+/** @param {any} settlement @returns {{ abundant: string[], available: string[], depleted: string[] }} */
+export function resourcesByState(settlement) {
+  const config = settlement?.config ?? {};
+  const near = Array.isArray(config.nearbyResources) ? config.nearbyResources : [];
+  const implied = impliedGroundsOnPage(settlement);
+  const depleted = new Set([...(config.nearbyResourcesDepleted || []), ...implied.used, ...near.filter((/** @type {string} */ key) => resourceStateOf(config, key) === 'depleted')]);
+  const held = near.filter((/** @type {string} */ key) => !depleted.has(key));
+  const besieged = tradeStoppedHere(settlement);
+  const rich = new Set(besieged ? [] : held.filter((/** @type {string} */ key) => resourceStateOf(config, key) === 'abundant'));
+  return {
+    abundant: [...rich],
+    available: [...new Set([...held.filter((/** @type {string} */ key) => !rich.has(key)), ...implied.there.filter((/** @type {string} */ key) => !near.includes(key))])],
+    depleted: [...depleted],
+  };
 }

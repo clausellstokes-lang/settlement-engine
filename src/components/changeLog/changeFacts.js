@@ -6,6 +6,7 @@ import { printRecordOf } from '../../domain/display/printRecord.js';
 import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js';
 import { npcGoalShownOf } from '../../domain/display/npcInteriorityRead.js';
 import { withStop } from '../../domain/display/townText.js';
+import { tradeMarkOf } from '../../domain/display/tradeListDisplay.js';
 import { tradePillWord } from '../../domain/display/tradePillWord.js';
 import { townRumorsOf } from '../../domain/rumors/townRumors.js';
 import { townRumorWordsOf } from '../../domain/rumors/rumorWords.js';
@@ -19,6 +20,7 @@ import { partWordsShown } from '../../domain/editKit/partWordsShown.js';
 import { personAttributeOptions } from '../../domain/townEdit/personAttribute.js';
 import { offeredPointsOf } from '../../domain/townEdit/pushedPowers.js';
 import { resourceStateOf } from '../../domain/townEdit/placeFit.js';
+import { tieKindShown } from '../../domain/relationships/cardTies.js';
 import { resourceDisplayName } from '../../domain/display/resourceDisplayName.js';
 import { PLACE_PARTS } from '../../domain/changeLog/changeLog.js';
 import { likeness, linesMoved, plainWords } from '../../domain/changeLog/compareReadings.js';
@@ -77,8 +79,8 @@ function twoOf(town, kind, id) {
 }
 /** What a link to a power knows it by: its own lasting id where it has one, else its name's. @param {any} town @param {unknown} name @returns {string} */
 const powerId = (town, name) => String(list(town?.powerStructure?.factions).find((f) => (f?.faction || f?.name) === name)?.id || factionIdFromName(String(name ?? '')) || '');
-/** A good by the word its page prints. @param {unknown} label @param {'export' | 'import'} side */
-const goodName = (label, side) => upperFirst(String(goodNamePrinted(tradePillWord(String(label ?? ''), side === 'export' ? 'exports' : 'imports'))));
+/** A good by the word its page prints, without the mark of how it travels. @param {unknown} label @param {'export' | 'import'} side */
+const goodName = (label, side) => upperFirst(String(goodNamePrinted(tradePillWord(tradeMarkOf(label).label, side === 'export' ? 'exports' : 'imports'))));
 /** What the record's own steps call the two. @type {Readonly<Record<string, string>>} */
 const THING_OF = Object.freeze({ tie: 'tie', conflict: 'quarrel' });
 const governmentShown = (/** @type {any} */ s) => String(printedGovernmentName(governmentNameOf(s)) || '');
@@ -308,7 +310,7 @@ function factsOfSteps(half, was, now) {
       const address = (/** @type {string} */ id) => `card:${of === 'tie' ? 'relationship' : 'conflict'}:${id}`;
       const [next, first] = [key.slice(of.length + 1), String(pairs.get(key))];
       const joined = (/** @type {State} */ s, /** @type {string} */ id) => { const two = twoOf(s.settlement, of, id); return two ? `${two.name} and ${two.other}` : ''; };
-      const kind = (/** @type {State} */ s, /** @type {string} */ id) => { const card = pairCard(s.settlement, of, id); return !card ? '' : of === 'tie' ? text(card.typeName || card.type) : conflictWordOf(card); };
+      const kind = (/** @type {State} */ s, /** @type {string} */ id) => { const card = pairCard(s.settlement, of, id); return !card ? '' : of === 'tie' ? tieKindShown(text(card.typeName || card.type)) : conflictWordOf(card); };
       const label = of === 'tie' ? 'Kind' : undefined;
       if (act.act === 'remove') own.push(...whole('remove', [[label, kind(was, first)], ...[...wordsOn(was, address(first)).values()].map((w) => /** @type {[string, string]} */ ([w.label, w.words]))]));
       else own.push(...moved('Between', joined(was, first), joined(now, next)), ...moved(label, kind(was, first), kind(now, next)), ...wordsMoved(wordsOn(was, address(first)), wordsOn(now, address(next))));
@@ -440,8 +442,8 @@ function thingsOf(state) {
     ...run(list(s?.npcs), 'people', (p) => [`person:${p.id ?? p.name}`, String(p.name || '')]),
     ...run(list(s?.powerStructure?.factions), 'powers', (f) => [`power:${f.id || f.faction || f.name}`, String(f.faction || f.name || '')]),
     ...run(stress, 'crises', (e) => [`crisis:${e.type}`, crisisName(e.type)]),
-    ...run(list(s?.economicState?.primaryExports).map((label) => ({ label })), 'goods', ({ label }) => [`export:${label}`, String(goodNamePrinted(label)), goodName(label, 'export')]),
-    ...run(list(s?.economicState?.primaryImports).map((label) => ({ label })), 'goods', ({ label }) => [`import:${label}`, String(goodNamePrinted(label)), goodName(label, 'import')]),
+    ...run(list(s?.economicState?.primaryExports).map((label) => ({ label })), 'goods', ({ label }) => [`export:${label}`, String(goodNamePrinted(tradeMarkOf(label).label)), goodName(label, 'export')]),
+    ...run(list(s?.economicState?.primaryImports).map((label) => ({ label })), 'goods', ({ label }) => [`import:${label}`, String(goodNamePrinted(tradeMarkOf(label).label)), goodName(label, 'import')]),
     ...run(list(history?.historicalEvents), 'history', (e) => [`event:${CARD_KINDS.event.idOf(e)}`, eventOf(e, history || {}).name]),
     ...run(list(history?.currentTensions), 'history', (t) => [`tension:${CARD_KINDS.tension.idOf(t)}`, tensionOf(t, s).label]),
     ...run(list(s?.config?.nearbyResources).map((key) => ({ key })), 'settlement', ({ key }) => [`resource:${key}`, resourceDisplayName(String(key))]),

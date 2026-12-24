@@ -87,7 +87,7 @@ describe('"Change resources"', () => {
     expect([more, first, second].map((k) => resourceStateOf(config, k))).toEqual(['abundant', 'depleted', 'none']);
     const grounds = groundsOf(row().settlement);
     expect(grounds.abundant).toEqual([more]);
-    expect(grounds.there.sort()).toEqual(OWN.filter((k) => k !== first && k !== second && resourceStateOf(TOWN.config, k) === 'there').sort());
+    expect(grounds.available.sort()).toEqual(OWN.filter((k) => k !== first && k !== second && resourceStateOf(TOWN.config, k) === 'there').sort());
   });
 
   test('the state it had keeps the grey while another stands, and each state tells what it does', async () => {
@@ -106,6 +106,13 @@ describe('"Change resources"', () => {
     fireEvent.click(stateMark(page, key, 'depleted'));
     await waitFor(() => expect(page.querySelector('[data-town-nothing-chosen]')).not.toBeNull(), { timeout: 20_000 });
     expect(statesOf(page, key)).toEqual(['plain', 'black']);
+  });
+
+  test('in a siege "Abundant" tells that the Resources page does not say it now', async () => {
+    laySaved({ ...copy(TOWN), stress: [{ type: 'under_siege' }] });
+    const { page } = await open();
+    fireEvent.pointerEnter(stateMark(page, OWN[0], 'abundant'), { pointerType: 'mouse' });
+    expect(page.querySelector('.tp-told').textContent).toBe('AbundantIt gives one and a half times the usual. While the siege lasts, the Resources page calls it available.');
   });
 
   test('a good that is still made, sold or bought there is nothing left behind', async () => {

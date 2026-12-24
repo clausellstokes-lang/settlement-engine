@@ -80,22 +80,22 @@ describe('the page', () => {
     const today = new Date();
     expect([from.type, from.value, to.type, to.value]).toEqual(['date', '2026-12-01', 'date', `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`]);
     expect(screen.getAllByRole('button', { pressed: true }).map((b) => b.textContent)).toEqual(['All']);
-    expect([...document.querySelectorAll('.lk-ledger-filters button')].map((b) => b.textContent)).toEqual(['All', 'Settlement', 'Institutions', 'Trade goods', 'Crises', 'Powers', 'People', 'History', 'Texts', 'Sharing', 'Versions']);
+    expect([...document.querySelectorAll('.lk-ledger-filters button')].map((b) => b.textContent)).toEqual(['All', 'Settlement', 'Institutions', 'Trade goods', 'Crises', 'Powers', 'NPCs', 'History', 'Texts', 'Sharing', 'Versions']);
     expect(days()).toEqual(['5 Dec 2026', '3 Dec 2026', '1 Dec 2026']);
     expect(lines()).toEqual([['16:00', 'Changed Ada Kern.'], ['15:45', 'Removed Josefine Kern.'], ['09:05', 'Added Mill.'], ['08:30', 'Created the settlement.']]);
     expect(document.querySelectorAll('svg, table, img'), 'no icon, no table').toHaveLength(0);
     expect(screen.getByText('Changes made before the Chronicle existed aren\u2019t listed.')).toBeTruthy();
   });
   it('a settlement whose creation is told in the Chronicle has that entry, and no word of an earlier time', async () => {
-    await draw({ save: save() }, [...LOG(), entry(at(1, 8, 30), [{ act: 'add', of: 'settlement' }], { id: CREATED_ID, own: [{ now: 'Forged on the Create page.', op: 'add' }] })]);
+    await draw({ save: save() }, [...LOG(), entry(at(1, 8, 30), [{ act: 'add', of: 'settlement' }], { id: CREATED_ID, own: [{ now: 'From a data file.', op: 'add' }] })]);
     expect(said().at(-1)).toBe('Created the settlement.');
     expect(said().filter((s) => s === 'Created the settlement.')).toHaveLength(1);
-    expect(screen.getByText('Forged on the Create page.')).toBeTruthy();
+    expect(screen.getByText('From a data file.')).toBeTruthy();
     expect(screen.queryByText('Changes made before the Chronicle existed aren\u2019t listed.')).toBeNull(); // anchored: the list is read above
   });
   it('the kinds and the dates choose; where nothing stands it says so', async () => {
     await draw({ save: save() });
-    await pick('People');
+    await pick('NPCs');
     expect(said()).toEqual(['Changed Ada Kern.', 'Removed Josefine Kern.']);
     await pick('Crises');
     expect(lines()).toEqual([]);
@@ -231,8 +231,8 @@ describe('what stands beneath a sentence, and what "Show" opens', () => {
     await pick('Show older changes');
     expect(table.counted).toEqual([['chronicle', 'open'], ['chronicle', 'close'], ['chronicle', 'go'], ['chronicle', 'older']]);
     table.counted = [];
-    await pick('People');
-    await pick('People');
+    await pick('NPCs');
+    await pick('NPCs');
     await pick('All');
     await pick('All');
     expect(table.counted).toEqual([['chronicle', 'kind', { part: 'people' }], ['chronicle', 'clear']]);
@@ -276,14 +276,14 @@ describe('the sentences, letter for letter', () => {
     ['Added a rumour.', [p('add', 'rumour', { n: 1 })]], ['Changed a rumour.', [p('change', 'rumour', { n: 1 })]], ['Removed a rumour.', [p('remove', 'rumour', { n: 1 })]],
     ['Removed the event The Great Fire.', [p('remove', 'event', { name: 'The Great Fire' })]], ['Removed the tension Crime wave.', [p('remove', 'tension', { name: 'Crime wave' })]],
     ['Changed the size from Village to City and the population from 90 to 9,000.', [p('change', 'population', { was: '90', name: '9,000' }), p('change', 'size', { was: 'Village', name: 'City' })]],
-    ['Added Iron ore deposits to the resources.', [add('resource', 'Iron ore deposits')]], ['Added Iron ore deposits to the resources, as abundant.', [add('resource', 'Iron ore deposits', { other: 'abundant' })]], ['Changed Iron ore deposits from available to depleted.', [p('change', 'resource', { name: 'Iron ore deposits', was: 'there', other: 'depleted' })]],
+    ['Added Iron ore deposits to the resources.', [add('resource', 'Iron ore deposits')]], ['Added Iron ore deposits to the resources as abundant.', [add('resource', 'Iron ore deposits', { other: 'abundant' })]], ['Changed Iron ore deposits from available to depleted.', [p('change', 'resource', { name: 'Iron ore deposits', was: 'there', other: 'depleted' })]],
     ['Hid A, B and C from readers.', ['A', 'B', 'C'].map((name) => p('hide', 'eye', { name }))], ['Showed A to readers.', [p('show', 'eye', { name: 'A' })]],
     ['Hid Fridwald\u2019s secret from readers.', [p('hide', 'eye', { name: 'Fridwald', how: 'secret' })]], ['Hid a rumour from readers.', [p('hide', 'eye', { how: 'rumour' })]],
     ['Shared the settlement in the Gallery.', [p('add', 'share', { how: 'public' })]], ['Shared the settlement by private link.', [p('add', 'share', { how: 'private' })]],
     ['Updated the shared page.', [p('change', 'share')]], ['Stopped sharing the settlement.', [p('remove', 'share')]], ['Changed who can see it from Public to Private.', [p('change', 'way', { was: 'Public', name: 'Private' })]],
     ['Made a new link. The old one no longer works.', [p('again', 'share')]],
     ['Turned on \u201cHide all secrets\u201d.', [p('on', 'switch', { how: 'secrets' })]], ['Turned off \u201cHide all secrets\u201d.', [p('off', 'switch', { how: 'secrets' })]],
-    ['Let others import a copy.', [p('on', 'switch', { how: 'import' })]], ['No longer let others import a copy.', [p('off', 'switch', { how: 'import' })]], ['Shared the narration with readers.', [p('on', 'switch', { how: 'narration' })]],
+    ['Turned on \u201cLet others import a copy\u201d.', [p('on', 'switch', { how: 'import' })]], ['Turned off \u201cLet others import a copy\u201d.', [p('off', 'switch', { how: 'import' })]], ['Shared the narration with readers.', [p('on', 'switch', { how: 'narration' })]],
     ['Changed the title and the summary on the shared page.', [p('change', 'field', { how: 'title' }), p('change', 'field', { how: 'summary' })]],
     ['Added a cover image.', [p('add', 'cover')]], ['Replaced the cover image.', [p('change', 'cover')]], ['Removed the cover image.', [p('remove', 'cover')]],
     ['Added to the campaign The Vale.', [add('campaign', 'The Vale')]], ['Moved from the campaign The Vale to The Reach.', [p('change', 'campaign', { was: 'The Vale', name: 'The Reach' })]],

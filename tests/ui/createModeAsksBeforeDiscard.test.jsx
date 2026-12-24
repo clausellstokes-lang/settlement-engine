@@ -119,6 +119,26 @@ function expectStartedNew(mode) {
   expect(storeState.setWizardStep).toHaveBeenCalledWith(0);
 }
 
+describe('the question over the made settlement', () => {
+  beforeEach(resetStore);
+  afterEach(cleanup);
+
+  it('stands on the edges of the dossier\'s text, not across the page', async () => {
+    storeState.settlement = { name: 'Rollton', tier: 'town', population: 1200 };
+    storeState.auth = { tier: 'free', role: 'user' };
+    storeState.wizardMode = 'basic';
+    await renderWizard();
+    fireEvent.click(await screen.findByRole('button', { name: 'Change settings' }));
+    expect(document.querySelector('.lk-question-on-sheet > [data-question]')).toBeTruthy();
+    const { readFileSync } = await import('node:fs');
+    // the side room of the dossier's own text, and the card's 1 px of border
+    const room = /\.lk-page \{[^}]*?padding: \S+ \S+ \S+ (clamp\([^)]*\)) 2rem;/.exec(readFileSync('src/styles/organicDevices.css', 'utf8'))[1];
+    const css = readFileSync('src/styles/inPlaceQuestion.css', 'utf8');
+    expect(css).toMatch(/\.lk-question-on-sheet \{ container-type: inline-size; \}/);
+    for (const side of ['left', 'right']) expect(css).toContain(`padding-${side}: calc(${room} + 1px);`);
+  });
+});
+
 describe('P39 — a mode click under "Start a new settlement" asks before it discards an unsaved draft', () => {
   beforeEach(resetStore);
   afterEach(cleanup);

@@ -282,10 +282,9 @@ export function ResourcesTab({ settlement: r, narrativeNote, publicDossier = fal
 
       {g.shown && (
         <SectionFold head={RESOURCES_HEADS['resources-nearby']} id="resources-nearby">
-          {/* the rolls A to Z by their labels (LISTS 2, Part 10) */}
-          {!g.besieged && g.abundant.length > 0 && <Roll label="Abundant" items={g.abundant.map((rk) => groundItem(g, rk))} />}
-          {((g.besieged && g.abundant.length > 0) || g.there.length > 0 || g.proven.length > 0) && <Roll label="Also nearby" items={orderByName([...(g.besieged ? g.abundant : []), ...g.there, ...g.proven], (rk) => String(g.fmtKey(rk)))
-            .map((rk) => (g.there.includes(rk) || (g.besieged && g.abundant.includes(rk)) ? groundItem(g, rk) : { name: g.fmtKey(rk) }))} />}
+          {/* the states from the richest down, which is A to Z by their labels too (LISTS 2, Part 10) */}
+          {g.abundant.length > 0 && <Roll label="Abundant" items={g.abundant.map((rk) => groundItem(g, rk))} />}
+          {g.available.length > 0 && <Roll label="Available" items={g.available.map((rk) => groundItem(g, rk))} />}
           {g.depleted.length > 0 && <Roll label="Depleted" items={g.depleted.map((rk) => groundItem(g, rk))} />}
           {commoditiesListed(r).length > 0 && (
             <Roll label="Raw commodities" items={orderByName(commoditiesListed(r), (item) => upperFirst(item.label)).map((item) => upperFirst(item.failed ? `${item.label} (${FAILED_MARK})` : item.label))} />

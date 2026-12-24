@@ -16,6 +16,7 @@ import { METROPOLIS_ROLL_TUNING, POPULATION_RANGES, TIER_ORDER } from '../../dat
 import { RESOURCE_DATA } from '../../data/goods/identity.js';
 import { SELECTABLE_ROUTE_VALUES } from '../tradeRouteSemantics.js';
 import { getCompatibleResources } from '../resourceTerrainCompatibility.js';
+import { resourceStateOf as stateRead } from '../supply/resourceState.js';
 
 export const CHANGE_PLACE = 'change-place';
 export const CHANGE_RESOURCE = 'change-resource';
@@ -93,15 +94,14 @@ export function placeOf(settlement) {
 const keys = (v) => (Array.isArray(v) ? v.map(String) : []);
 
 /**
- * THE STATE OF A RESOURCE, wherever the record holds it: the lists of the land for "none", "there" and "depleted"; the maker's own word
- * for "abundant" (`resourceEdits.abundant`), or the form's, on a settlement whose resources its maker chose at Create.
+ * THE STATE OF A RESOURCE as a change names it: "none" where the lists of the land do not hold it, "depleted" where they say so, else
+ * the one reading of the whole site (`supply/resourceState.js`), whose "available" is a change's "there".
  * @param {Rec | null | undefined} config @param {string} key @returns {'none' | 'there' | 'abundant' | 'depleted'}
  */
 export function resourceStateOf(config, key) {
   const c = config ?? {};
   if (!keys(c.nearbyResources).includes(key)) return 'none';
   if (keys(c.nearbyResourcesDepleted).includes(key)) return 'depleted';
-  const edits = /** @type {Rec} */ (c.resourceEdits ?? {}).abundant;
-  if (Array.isArray(edits)) return edits.includes(key) ? 'abundant' : 'there';
-  return c.nearbyResourcesRandom === false && /** @type {Rec} */ (c.nearbyResourcesState ?? {})[key] === 'abundant' ? 'abundant' : 'there';
+  const state = stateRead(c, key);
+  return state === 'available' ? 'there' : state;
 }

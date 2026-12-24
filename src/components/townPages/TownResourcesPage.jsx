@@ -4,6 +4,7 @@ import { getCompatibleResources } from '../../domain/resourceTerrainCompatibilit
 import { PLACE_ROUTES, placeOf, resourcesOfLand, resourceStateOf } from '../../domain/townEdit/placeFit.js';
 import { selectTownEdit } from '../../store/townEditSession.js';
 import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js';
+import { tradeStoppedHere } from '../../domain/display/chainStateShown.js';
 import { resourceDisplayName, resourceGroupPrinted } from '../../domain/display/resourceDisplayName.js';
 import { orderByGroup } from '../../design/organic/lookOrder.js';
 import { mayStopLine, notInLandLine, notOnRouteLine, refusalLine, TOWN_PAGE_WORDS as W } from '../../copy/townPages.js';
@@ -79,10 +80,10 @@ export default function TownResourcesPage({ saveId, onClose }) {
   };
   const page = useChangeActs({ kind: 'resources', open, moved: count > 0, working, ready: count > 0, save, onClose, at: chosen });
 
-  /** What the column tells of one name: what it is good for, and why it stands in red. @param {string} key */
+  /** What the column tells of one name: what it is good for, and why it stands in red; of plenty in a siege, that the page does not show it (`resourcesSaid.js`). @param {string} key */
   const explain = (key) => {
     const state = STATES.find(([id]) => key.startsWith('state:') && key.endsWith(`:${id}`));
-    if (state) return { name: state[1], desc: state[2], needs: [], notes: [], facts: [] };
+    if (state) return { name: state[1], desc: state[0] === 'abundant' && tradeStoppedHere(base) ? `${state[2]} ${W.abundantInSiege}` : state[2], needs: [], notes: [], facts: [] };
     const entry = entryOf.get(key);
     if (!entry) return null;
     const { desc, tradeGoods } = /** @type {any} */ (RESOURCE_DATA)[key];

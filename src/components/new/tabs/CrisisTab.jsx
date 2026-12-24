@@ -35,7 +35,7 @@
 import { MentionText } from '../../ProseParagraph.jsx';
 import CardVoice from '../../primitives/CardVoice.jsx';
 import { crisisCardId } from '../../../domain/voices/cardIds.js';
-import { useMemo, useState } from 'react';
+import { Fragment, useMemo, useState } from 'react';
 import '../../../styles/organicDevices.css';
 import '../../../styles/organicCrisis.css';
 import { useStore } from '../../../store/index.js';
@@ -47,9 +47,8 @@ import { Surface } from '../../organic/Manuscript.jsx';
 import { SectionHead, GroupLabel, DeviceRule, labelWords } from '../../organic/Devices.jsx';
 import { useEntityFocus } from '../../dossier/useEntityFocus.js';
 import { entityAnchor } from '../../../domain/dossier/entityLinks.js';
-import { composeCrisisPage, CRISIS_PAGE_COPY, stakeWordOf } from '../../../domain/crisis/crisisPage.js';
+import { composeCrisisPage, CRISIS_PAGE_COPY, stakeRowsOf } from '../../../domain/crisis/crisisPage.js';
 import { CAST_EDIT_PATH, CRISIS_ROLES, CRISIS_ROLE_LABEL, formatCastRoles } from '../../../domain/crisis/crisisCast.js';
-import { powerNameInSentence } from '../../../domain/display/powerSentenceName.js';
 
 /** The editor's buttons as plain words (the rebuilt houses' AS_WORDS): a box round a word is a pill. */
 const AS_WORDS = Object.freeze({ border: undefined, padding: undefined, minHeight: undefined, fontSize: undefined,
@@ -160,11 +159,16 @@ export function CrisisSection({ section, canAuthor = false, roster = [], settlem
           ("Military/Guard", "Third Bloc (Neutrals)") prints the one leaf's prose form ("The Guard split"), the door still
           opening the power; every other power keeps the link's own live name. A simpler base name prints its sentence form
           and its verb its number ("The Merchants gain", the chair's ruling of 2026-12-21). */}
-      {orderByName(section.stakes, (k) => powerNameInSentence(k.factionId, true)).map((k) => (
-        <p key={k.factionId} data-testid="crisis-stake" className="lk-entry__line">
-          <EntityLink id={k.doorId} type="faction" fallback={powerNameInSentence(k.factionId, true)} verbatim={powerNameInSentence(k.factionId, true) !== k.factionId} style={LOOK_LINK_STYLE} />
-          <span className="lk-strong"> {CRISIS_PAGE_COPY.stake[stakeWordOf(k.factionId, k.stake)]}</span>
-          <span className="lk-secondary">: {k.reason}</span>
+      {stakeRowsOf(section.stakes).map(({ powers, names, stake, reason }) => (
+        <p key={powers[0].factionId} data-testid="crisis-stake" className="lk-entry__line">
+          {powers.map((k, i) => (
+            <Fragment key={k.factionId}>
+              {i > 0 && i < powers.length - 1 && ', '}{i > 0 && i === powers.length - 1 && ' and '}
+              <EntityLink id={k.doorId} type="faction" fallback={names[i]} verbatim={names[i] !== k.factionId} style={LOOK_LINK_STYLE} />
+            </Fragment>
+          ))}
+          <span className="lk-strong"> {CRISIS_PAGE_COPY.stake[stake]}</span>
+          <span className="lk-secondary">: {reason}</span>
         </p>
       ))}
 

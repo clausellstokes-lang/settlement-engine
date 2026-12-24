@@ -19,6 +19,7 @@
  */
 import { cardOfficeOf } from '../../../domain/people/cardPowers.js';
 import { connectionOf } from '../../../domain/people/seatKeeperDisplay.js';
+import { descOfOrdinaryTimes } from '../../../domain/display/institutionDescShown.js';
 import { stoppingCrisesOf, rowStoppedBy, markedDescription, ordinaryTimesLine } from '../../../domain/display/crisisStoppedRow.js';
 import { rowMarkText, rowWordOf, supplyOfHouse, supplyOfRow } from '../../../domain/display/supplyShown.js';
 import { institutionsWithServices, institutionBadge, rosterPowerNames } from './institutionsHelpers.js';
@@ -76,6 +77,6 @@ export function houseCardOf({ inst, face = null, seatFaced: seatFacedRow = false
   const isCustom = inst.source === 'custom' || inst.isCustom === true;
   const badge = institutionBadge(inst);
   const shownDesc = institutionDescription(inst, settlement, { audience });
-  const description = crisisMark ? markedDescription(crisisMark, shownDesc) : shownDesc;
+  const description = crisisMark ? markedDescription(crisisMark, descOfOrdinaryTimes(shownDesc, settlement, { audience })) : shownDesc;
   return { connection, isCustom, badge, description };
 }

@@ -698,7 +698,7 @@ export default function App() {
             showUpgrade: authTier === 'free', upgradeLocked: !purchasesOpen(),
             onSignIn: () => setAuthModalOpen(true),
             onAccount: () => setView('account'), onMessages: () => navigate('account', { search: '?section=messages' }),
-            onManageSubscription: () => setView('pricing'), onUpgrade: () => setView('pricing'), onAdmin: () => setView('admin'),
+            onManageSubscription: () => navigate('account', { search: '?section=subscription' }), onUpgrade: () => setView('pricing'), onAdmin: () => setView('admin'),
           }}
         />
 

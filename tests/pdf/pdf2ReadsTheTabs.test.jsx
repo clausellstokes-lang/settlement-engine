@@ -6,7 +6,7 @@
  * followed, not frozen:
  *   (1) no PDF chain card (the Services chapter's card, the Economics chapter's flow row) lists a house the tab's card
  *       leaves off (`chainHouses.js :: chainHousesOf` handed the card and its town: ruling BR10 (3), amended);
- *   (2) the PDF's NEARBY RESOURCES prints every ground a house proves (the view model's `nearbyProven`, as the Resources
+ *   (2) the PDF's NEARBY RESOURCES prints every ground a house proves (the view model's `nearbyAvailable`, as the Resources
  *       tab and the journal's "Nearby resources" row print it);
  *   (5) no PDF chain card prints an output the tab's card withholds, and each says "Normally yields" where the tab's card
  *       does: the tab's card is `chainCardUnderCrisis(town, c, chainAsShown(c, town))` (EconomicsTab.jsx:119), and its
@@ -198,10 +198,11 @@ describe('PDF-2 item 2: the PDF\'s NEARBY RESOURCES prints every ground a house 
       const at = x.res.indexOf('Nearby resources');
       const end = at < 0 ? -1 : x.res.slice(at + 1).findIndex((l) => /^(Export potential|Terrain effects|Gaps & opportunities)$/.test(l));
       const block = at < 0 ? [] : x.res.slice(at + 1, end < 0 ? x.res.length : at + 1 + end);
-      const want = (x.vm.resources?.nearbyProven || []).map((/** @type {string} */ g) => clean(Object.hasOwn(RESOURCE_DISPLAY_LABELS, g) ? resourceDisplayName(g) : humanize(label(g))));
+      const near = x.t?.config?.nearbyResources || [];
+      const want = (x.vm.resources?.nearbyAvailable || []).filter((/** @type {string} */ g) => !near.includes(g)).map((/** @type {string} */ g) => clean(Object.hasOwn(RESOURCE_DISPLAY_LABELS, g) ? resourceDisplayName(g) : humanize(label(g))));
       proven += want.length;
       expect(want.filter((/** @type {string} */ w) => !block.includes(w)), `${seed}: proven grounds the chapter does not print`).toEqual([]);
-      expect(block.includes('Abundant') ? want.filter((/** @type {string} */ w) => block.indexOf(w) > block.indexOf('Abundant')) : [], `${seed}: a proven ground under "Abundant"`).toEqual([]);
+      expect(x.vm.resources?.nearbyAbundant || [], `${seed}: "Abundant" where no maker set it`).toEqual([]);
     }), 'every town');
     expect(proven, 'the grounds the houses prove in the sample').toBeGreaterThanOrEqual(5);
   });
@@ -369,7 +370,7 @@ describe('PDF-2: the negatives print none of these faults, and agree', () => {
         expect(chainHousesOf(c.processingInstitutions, instNames, { chain: tabCard(x.t, c), town: x.t }).length, `${seed} ${c.chainId}: a house the tab's card leaves off`).toBe(chainHousesOf(c.processingInstitutions, instNames).length);
         expect(String(tabCard(x.t, c)?.status), `${seed} ${c.chainId}: the tab's card`).toBe(String(chainAsShown(c, x.t)?.status));
       }
-      expect(x.vm.resources?.nearbyProven || [], `${seed}: a proven ground`).toEqual([]);
+      expect((x.vm.resources?.nearbyAvailable || []).filter((/** @type {string} */ g) => !(x.t.config.nearbyResources || []).includes(g)), `${seed}: a proven ground`).toEqual([]);
     }), 'every negative');
   });
 });

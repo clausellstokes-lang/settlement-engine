@@ -80,6 +80,6 @@ export function createdLines(from, settlement, name = '') {
   if (from === 'sample') return [{ now: `From the sample settlement ${name}.`, op: 'add' }];
   if (from === 'gallery') return [{ now: name ? `Imported from the Gallery, made by ${name}.` : 'Imported from the Gallery.', op: 'add' }];
   if (from === 'file') return [{ now: 'From a data file.', op: 'add' }];
-  return [{ now: 'Forged on the Create page.', op: 'add' }, ...choicesOf(settlement?._config || {}),
+  return [...choicesOf(settlement?._config || {}),
     ...(settlement?.neighborRelationship?.name ? chose('Neighbour', String(settlement.neighborRelationship.name)) : [])];
 }

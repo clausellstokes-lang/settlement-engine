@@ -18,7 +18,7 @@
 import { orderByGroup } from '../../src/design/organic/lookOrder.js';
 import { CRISIS_ROLE_LABEL } from '../../src/domain/crisis/crisisCast.js';
 import { afterEach, describe, expect, test, vi } from 'vitest';
-import { stakeReasonShown } from '../../src/domain/crisis/crisisPage.js';
+import { STAKE_REASONS_MANY, andList, composeCrisisPage, stakeReasonShown, stakeRowsOf } from '../../src/domain/crisis/crisisPage.js';
 import { castReasonShown } from '../../src/domain/crisis/crisisHooks.js';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 
@@ -115,12 +115,15 @@ describe('the Crisis page', () => {
       // builder's note of it (the ruling R1, `crisisHooks.js :: castReasonShown`), read here by its export. Cause: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
       // re-keyed by identity (TAIL-CRISIS-6, K25 (c)): a row per stake the record holds, but none for a power the crisis has
       // not touched (the record's split "it could side with either camp" with no quarrel and no seat: silence is true)
-      const stakeRows = q.queryAllByTestId('crisis-stake').length;
+      // RE-AIMED 2026-12-24: neighbours with one reason share a row (`crisisPage.js :: stakeRowsOf`), so the powers named are counted, and the rows beside them
+      const shared = stakeRowsOf(composeCrisisPage(s)[i].stakes);
+      expect(q.queryAllByTestId('crisis-stake').map((r) => r.textContent.replace(/\s+/g, ' ').trim())).toEqual(shared.map((r) => expect.stringContaining(andList(r.names))));
+      const stakeRows = shared.flatMap((r) => r.powers).length;
       expect(stakeRows).toBeGreaterThanOrEqual(entry.cast.stakes.filter((k) => k.reason !== 'it could side with either camp').length);
       expect(stakeRows).toBeLessThanOrEqual(entry.cast.stakes.length);
       const stakeText = q.queryAllByTestId('crisis-stake').map((r) => r.textContent).join(' ');
       // TAIL-CLOSE-TESTS-C: the liveness anchor: every stake the record gives a row prints its reason in the rows read here
-      entry.cast.stakes.filter((k) => k.reason !== 'it could side with either camp').forEach((k) => expect(stakeText).toContain(REASON_PRINTED[k.reason] ?? stakeReasonShown(k.factionId, k.reason))); // row 1453: said in the power's number
+      entry.cast.stakes.filter((k) => k.reason !== 'it could side with either camp').forEach((k) => { const own = REASON_PRINTED[k.reason] ?? stakeReasonShown(k.factionId, k.reason); expect([own, STAKE_REASONS_MANY[k.reason] ?? own].some((r) => stakeText.includes(r)), own).toBe(true); }); // row 1453: said in the power's number
       // anchored: the line above shows the stake rows' text is live (each held stake's reason prints in it)
       expect(stakeText).not.toMatch(/no stake yet/);
       expect(q.queryAllByTestId('crisis-lever').length).toBe(entry.cast.levers.length);

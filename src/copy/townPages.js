@@ -46,6 +46,7 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   abundant: 'Abundant',
   depleted: 'Depleted',
   abundantTells: 'It gives one and a half times the usual.',
+  abundantInSiege: 'While the siege lasts, the Resources page calls it available.',
   depletedTells: 'It gives at most a quarter of the usual, and nothing to sell.',
   exports: 'Exports',
   imports: 'Imports',

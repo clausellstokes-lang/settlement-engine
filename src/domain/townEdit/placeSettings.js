@@ -78,7 +78,9 @@ function editsFromTheLists(settlement, abundant) {
       recovered: stand.filter((key) => !spent.has(key) && usedUp.has(key)),
       abundant: [...abundant],
     };
-    for (const key of Object.keys(edits)) if (!edits[key].length) delete edits[key];
+    // an emptied list of the abundant stands beside the form's own word for it, which would speak again without the list
+    const formSays = Object.values(rec(bare.nearbyResourcesState)).includes('abundant');
+    for (const key of Object.keys(edits)) if (!edits[key].length && !(key === 'abundant' && formSays)) delete edits[key];
     settlement[home] = Object.keys(edits).length ? { ...bare, resourceEdits: edits } : bare;
   }
 }

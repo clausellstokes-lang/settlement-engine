@@ -40,8 +40,15 @@ export function markOnPage(settlement, kind, row) {
   return rowMarkText(settlement, kind, row, crisesOf(settlement));
 }
 
-/** The description as the page prints it: the mark, then the description of ordinary times. @param {Town} settlement @param {RowKind} kind @param {Row} row @param {unknown} desc @returns {string} */
-export const markedOnPage = (settlement, kind, row, desc) => markedDescription(markOnPage(settlement, kind, row), desc);
+/**
+ * The description as the page prints it: the mark, then the description of ordinary times (`descOrdinary`, which the printed record
+ * carries for a house whose own line tells of the siege: `printRecord.js`).
+ * @param {Town} settlement @param {RowKind} kind @param {Row} row @param {unknown} desc @returns {string}
+ */
+export const markedOnPage = (settlement, kind, row, desc) => {
+  const mark = markOnPage(settlement, kind, row);
+  return markedDescription(mark, mark && kind === 'house' ? row?.descOrdinary ?? desc : desc);
+};
 
 /**
  * The one word after a name that prints no description ("stopped", "curtailed", "short"), as the Institutions page's service names

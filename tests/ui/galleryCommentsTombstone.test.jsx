@@ -71,6 +71,9 @@ describe('GalleryComments — moderation tombstone', () => {
     // RE-AIMED (FIX 1): "Report" is a line at the comment's end, no menu (GALLERY VISITOR 1; the twenty-first chair's
     // X-5 point 2 (a)). Was: the kebab "Comment options", then its "Report" menu item. Press Report, submit the form.
     fireEvent.click(screen.getByRole('button', { name: /^report$/i }));
+    // the reasons in the order of a settlement's report: A to Z, "Something else" last
+    expect([...screen.getByLabelText('Reason').options].map((o) => o.textContent))
+      .toEqual(['Abuse or unsafe content', 'Copyright concern', 'Private information', 'Spam', 'Something else']);
     fireEvent.click(screen.getByRole('button', { name: /send report/i }));
     await waitFor(() => expect(rpc).toHaveBeenCalledWith('report_gallery_comment', expect.objectContaining({ target_comment_id: 'c2' })));
   });

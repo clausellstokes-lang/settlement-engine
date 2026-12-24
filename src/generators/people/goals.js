@@ -215,6 +215,9 @@ export function resourceFill(r) {
   return s.replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s*\+\s*/g, ' and ').replace(/\//g, ' and ').replace(/\s+/g, ' ').trim().toLowerCase();
 }
 
+/** A need that names more than goods, by its goods alone: nobody buys water power, or runs short of a store of "knowledge sources". @type {Readonly<Record<string, string>>} */
+const GOODS_ALONE = Object.freeze({ 'grain and water power': 'grain', 'paper and knowledge sources': 'paper and books' });
+
 /** `{import}`: a necessity import as goods, the parenthetical stripped. @param {unknown} i */
 const importFill = (i) => str(typeof i === 'string' ? i : rec(i).name || rec(i).resource || rec(i).item).replace(/\s*\([^)]*\)\s*/g, ' ').trim().toLowerCase();
 
@@ -631,7 +634,7 @@ export function familyCandidates(card, cards, ctx, vantage, held, opts = {}) {
         const rf = resourceFill(d.resource);
         if (!rf) continue;
         const unmet = ctx.needUnmet(d.resource);
-        push(cellCandidates('SUPPLY', 'dependency', vantage, { resource: rf, house: hf }, ctx, held, { target }).map((c) => (unmet ? { ...c, refused: true } : c)));
+        push(cellCandidates('SUPPLY', 'dependency', vantage, { resource: GOODS_ALONE[rf] ?? rf, house: hf }, ctx, held, { target }).map((c) => (unmet ? { ...c, refused: true } : c)));
         // LAST-VARIETY (item 2; LR2): where the good is needed and not brought in, the lines of a house that LACKS it (`want`);
         // LR6 (5): its {resource} names only the goods the need list prints, never the dependency's whole compound
         const wf = unmet ? resourceFill(ctx.needUnmetGoods(d.resource).join(' + ')) : '';

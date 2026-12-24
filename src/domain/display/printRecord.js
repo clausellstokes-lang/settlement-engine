@@ -17,7 +17,7 @@
  * @enforced-by tests/domain/display/printRecord.test.js
  */
 import { withHistoryShown } from './historyShown.js';
-import { institutionDescShown } from './institutionDescShown.js';
+import { descOfOrdinaryTimes, institutionDescShown } from './institutionDescShown.js';
 import { storedHookGate } from '../dossier/storedHookShown.js';
 import { plotHookText } from '../../lib/proseSeams.js'; import { churchLineShown } from './churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 
@@ -56,6 +56,9 @@ export function printRecordOf(settlement, options = {}) {
     ? s.institutions.map((/** @type {Row} */ inst) => {
       const own = typeof inst?.desc === 'string' ? inst.desc.trim() : '';
       const shown = own ? institutionDescShown(inst, /** @type {Parameters<typeof institutionDescShown>[1]} */ (s), { audience }) : own;
+      // the line a chapter prints after a crisis's mark (`pdf/lib/crisisMarksOnPage.js`), carried where it is another one
+      const calm = own ? descOfOrdinaryTimes(shown, /** @type {Parameters<typeof institutionDescShown>[1]} */ (s), { audience }) : own;
+      if (calm !== shown) return { ...inst, desc: shown, descOrdinary: calm };
       return own && shown !== own ? { ...inst, desc: shown } : inst;
     })
     : s.institutions;
