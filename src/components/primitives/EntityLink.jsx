@@ -41,12 +41,13 @@ import { institutionHouseLabelShownIn, nameMarkPrinted } from '../../domain/disp
  * @param {boolean} [props.verbatim] Render `fallback` verbatim (a pronoun link)
  *                                   rather than the resolved current name.
  * @param {object} [props.style]     Extra inline style merged onto the link.
+ * @param {() => void} [props.onGo]   Told as the link is pressed, before the page turns.
  * @param {import('react').Key} [props.key]  A list key; React consumes it, the link never reads it.
  * @param {unknown} [props.record]  The record the page is handed, where the caller holds it: a door to a
  *                                   HOUSE prints the house's name as that town prints it (NAMES BUILD 1,
  *                                   unit 2; the chair's N-8 point 4). Without it, the seam's label as before.
  */
-export default function EntityLink({ id, type, fallback = '', verbatim = false, style, record }) {
+export default function EntityLink({ id, type, fallback = '', verbatim = false, style, record, onGo }) {
   const { index, navigateToEntity, scope } = useDossierEntities();
   const entry = id ? index?.resolve?.(id) : null;
 
@@ -78,7 +79,7 @@ export default function EntityLink({ id, type, fallback = '', verbatim = false, 
     <InlineLink
       data-entity-type={entry.type || type}
       aria-label={townPrinted(`Go to ${label}`)}
-      onPress={() => navigateToEntity(id)}
+      onPress={() => { onGo?.(); navigateToEntity(id); }}
       // FIXES 7, i-30 to i-32: never under 12 px (a door inside a smaller line stood at 11); where the line is 12 or more, as it was.
       style={{ fontSize: 'max(1em, 12px)', ...style }}
     >

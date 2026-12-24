@@ -34,6 +34,16 @@ describe('the pages of the dossier', () => {
     for (const p of pages) expect(p.blocks.length, p.id).toBeGreaterThan(0);
     expect(await readDossier({ settlement: town })).toEqual({ pages });
   }, 60_000);
+  it('stand open: nothing on them waits for a press to be drawn', async () => {
+    const drawn = { places: 0, closed: /** @type {string[]} */ ([]) };
+    await readDossier({ settlement: town }, { take: (place) => {
+      drawn.places += 1;
+      drawn.closed.push(...[...place.querySelectorAll('[aria-expanded="false"], details:not([open])')].map((el) => el.textContent || el.tagName));
+      return [];
+    } });
+    expect(drawn.places).toBeGreaterThan(12);
+    expect(drawn.closed).toEqual([]);
+  }, 60_000);
   it('one that cannot be drawn is named, and the others are read', async () => {
     vi.spyOn(console, 'error').mockImplementation(() => {});
     fail.magic = true;

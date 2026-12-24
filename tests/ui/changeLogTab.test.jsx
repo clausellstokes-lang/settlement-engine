@@ -9,7 +9,8 @@
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-const table = vi.hoisted(() => ({ fail: 0, asked: /** @type {any[]} */ ([]) }));
+const table = vi.hoisted(() => ({ fail: 0, asked: /** @type {any[]} */ ([]), counted: /** @type {any[]} */ ([]) }));
+vi.mock('../../src/lib/usage.js', () => ({ usedTool: (/** @type {any[]} */ ...said) => { table.counted.push(said); } }));
 vi.mock('../../src/store/index.js', () => {
   const state = { savedSettlements: [], campaigns: [] };
   const useStore = (/** @type {any} */ selector) => selector(state);
@@ -68,7 +69,7 @@ const press = (/** @type {Element} */ el) => act(async () => { fireEvent.click(e
 const pick = (/** @type {string} */ name) => press(screen.getByRole('button', { name }));
 const range = (/** @type {'From' | 'To'} */ side, /** @type {string} */ value) => act(async () => { fireEvent.change(screen.getByLabelText(side), { target: { value } }); });
 
-beforeEach(() => { localStorage.clear(); Object.assign(table, { fail: 0, asked: [] }); });
+beforeEach(() => { localStorage.clear(); Object.assign(table, { fail: 0, asked: [], counted: [] }); });
 afterEach(cleanup);
 
 describe('the page', () => {
@@ -184,6 +185,29 @@ describe('what stands beneath a sentence, and what "Show" opens', () => {
     expect(screen.getByRole('status').textContent).toContain('Couldn\u2019t load the Chronicle.');
     await pick('Try again');
     expect(document.querySelector('.lk-changes-more')?.textContent).toContain('Backs: Religion');
+  });
+  it('each press is counted by what it does, the kind by its own code, and nothing of the settlement with it', async () => {
+    const many = Array.from({ length: PAGE_SIZE }, (_, i) => entry(at(4, 1, i % 60), [add('institution', `Mill ${i}`)]));
+    await draw({ save: save() }, [...LOG(), ...many]);
+    expect(table.counted).toEqual([]);
+    const show = () => screen.getAllByRole('button', { name: 'Show' })[0];
+    await press(show());
+    await pick('Hide');
+    await press(/** @type {Element} */ (document.querySelector('.lk-changes-page [data-entity-type][aria-label="Go to Ada Kern"]')));
+    await pick('Show older changes');
+    expect(table.counted).toEqual([['chronicle', 'open'], ['chronicle', 'close'], ['chronicle', 'go'], ['chronicle', 'older']]);
+    table.counted = [];
+    await pick('People');
+    await pick('People');
+    await pick('All');
+    await pick('All');
+    expect(table.counted).toEqual([['chronicle', 'kind', { part: 'people' }], ['chronicle', 'clear']]);
+    table.counted = [];
+    await range('From', '2026-12-02');
+    await range('From', '2026-12-05');
+    await act(async () => { fireEvent.blur(screen.getByLabelText('From')); });
+    await range('To', '2026-12-05');
+    expect(table.counted).toEqual([['chronicle', 'dates'], ['chronicle', 'dates']]);
   });
   it('the old list of play stands beneath only where it holds something', async () => {
     await draw({ save: save() });
