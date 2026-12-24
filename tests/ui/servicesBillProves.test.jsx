@@ -387,7 +387,8 @@ describe('(h) EVERY NAME A LINK: a link to a service lands on that service\'s ow
     // RE-AIMED 2026-12-22 (RUN 2, a sample that moved, the law of the seat): the city of this seed offers 125 services today, was 121
     // RE-AIMED 2026-12-23 (RUN 9, 81215189b0, R126: every major power for every settlement): 121 again, was 125
     // RE-AIMED 2026-12-23 (RUN 25, 3d53e4737e, what stands where): 120, was 121
-    expect(now['look-city / owner'].rows).toBe(120);
+    // RE-AIMED 2026-12-24 (GOODS 2, every service rolled on its own key, orders 103, 109 to 118): 119, was 120
+    expect(now['look-city / owner'].rows).toBe(119);
     expect(Object.entries(now).flatMap(([at, r]) => r.misses.map((m) => `${at}: ${m}`))).toEqual([]);
   });
 });

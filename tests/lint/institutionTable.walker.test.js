@@ -248,8 +248,10 @@ describe('the column census, measured across the estate', () => {
     // metropolis-1, -2 and -4, the other twenty-seven unmoved. The liveness anchor is unchanged in kind.
     // ⭐ RE-MEASURED 2026-12-23 (DIAL 7): 1,818 -> 1,837, the tuning, this walk run at each commit: 3d53e4737e (what stands where) 1,839,
     // d2c40b09df (safe or dangerous) 1,837, unmoved since. The liveness anchor is unchanged in kind.
-    expect(serviceRows, 'the header claims 1,837 instantiated service rows over these thirty')
-      .toBe(1837);
+    // ⭐ RE-MEASURED 2026-12-24 (GOODS 2): 1,837 -> 1,886, ONE cause, measured on both sides of the commit: every service is rolled on
+    // its own key and no longer on the one stream (the owner's orders 103, 109 to 118), so other rows of the same menus are kept.
+    expect(serviceRows, 'the header claims 1,886 instantiated service rows over these thirty')
+      .toBe(1886);
     expect(
       carriers,
       'a generation step began writing `settlement.services`. The schema declares the field and'
