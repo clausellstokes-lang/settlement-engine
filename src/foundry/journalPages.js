@@ -620,7 +620,7 @@ export function buildJournalPages(vm, { variant = 'canon_dossier', faithUnlocked
   if (inc('tonightAtTheTable'))   push(CRISIS_PAGE_COPY.tab, crisisJournalPage(vm.narrativeMode && vm.active ? vm.active : settlement)); // row 1457: the narrated paragraph, as the settlement's page Crisis prints it
   if (inc('npcQuickRef'))         push('NPC quick reference', narrated('npcs', npcQuickRefPage(vm, settlement)));
   if (inc('notableNpcs')) {
-    for (const n of notableNpcs(vm.npcs.sorted || [])) {
+    for (const n of /** @type {any[]} */ (notableNpcs(vm.npcs.sorted || []))) {
       push(n.name, notableNpcPage(n, settlement));
     }
   }
