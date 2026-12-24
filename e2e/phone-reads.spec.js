@@ -45,7 +45,7 @@ export const LET_OFF_AT_390 = [];
 /** A LINE THAT SPEAKS OF A CONTROL A PHONE DOES NOT DRAW leaves with it (f84329c77a, rows 1156 to 1181): the Versions page's word on taking a snapshot. */
 const OF_A_LEVER = ['P Saving takes no snapshot, so take one before you add to the settlement. The newest 50 are kept.'];
 /** A PAGE THAT READS ITS OWN WAY ON A PHONE (25eac057e3, row 196): the Sharing page of a settlement nobody can see says so and no more. */
-const ITS_OWN_AT_390 = { 'Community / Sharing': ['P This settlement is not shared.'] };
+const ITS_OWN_AT_390 = { 'Community / Sharing': ['P This settlement is not shared. To share it, use a tablet or larger screen.'] };
 const CONTROL = /^\s*- (button|link|menuitem|switch|checkbox|radio)\s+"([^"]*)"/;
 
 async function savedTown(page, vp) {

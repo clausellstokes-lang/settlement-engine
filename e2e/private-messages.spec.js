@@ -215,7 +215,8 @@ for (const width of [390, 1280]) {
       await button(/^BenOfTheHill: /, false).click();
       await button('Block').click();
       await page.getByRole('group', { name: 'Block BenOfTheHill?' }).getByRole('button', { name: 'Block' }).click();
-      await expect(page.locator('.mail').getByText('Blocked.', { exact: true })).toBeVisible();
+      // RE-AIMED (f739281c81, the words of messages): old, "Blocked."; new, the line says where it is taken back
+      await expect(page.locator('.mail').getByText('You blocked BenOfTheHill. To write again, unblock them at the foot of Messages.', { exact: true })).toBeVisible();
       await button('Back to messages').click();
       await button('Unblock BenOfTheHill').click();
       await expect(button('Unblock BenOfTheHill')).toHaveCount(0);

@@ -82,8 +82,8 @@ test.describe('at a phone\'s width the pages beyond the town are read', () => {
       if (phone(vp)) {
         expect(switches, 'no switch and no field at a phone\'s width').toBe(0);
         // RE-AIMED (25eac057e3, row 196): old, a town nobody can see printed the way its form would begin with; new, it says that it is
-        // not shared and no more. What is chosen is read as words on the shared town below.
-        await expect(page.locator('[data-sharing-read]'), 'the page says so and no more').toHaveText('This settlement is not shared.');
+        // not shared and no more. What is chosen is read as words on the shared town below. (6e3deb952b: and where it can be shared.)
+        await expect(page.locator('[data-sharing-read]'), 'the page says so and no more').toHaveText('This settlement is not shared. To share it, use a tablet or larger screen.');
       } else {
         expect(switches, 'the switches and fields drawn above a phone\'s width').toBeGreaterThan(5);
       }
