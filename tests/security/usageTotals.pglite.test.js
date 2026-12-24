@@ -1,5 +1,5 @@
 /**
- * tests/security/usageTotals.pglite.test.js: migration 262 on the whole chain. THE TOTALS OF A DAY AND THE EIGHTEEN REPORTS: the new columns
+ * tests/security/usageTotals.pglite.test.js: migration 262 on the whole chain. THE TOTALS OF A DAY AND THE TWENTY REPORTS: the new columns
  * hold their closed lists, a day rolled up twice reads the same, the prune takes only days that have totals, each report has its shape,
  * a filtered report folds a row of which any side is fewer than three people and gives it no figures, a report of what people choose folds
  * always, and the server's role alone may call any of it.
@@ -496,6 +496,37 @@ describe('262: the totals of a day and the reports that read them', () => {
         expect(await report('picks')).toEqual([{ kind: 'institution', name: 'old_mill', added: 0, removed: 3 }, { kind: 'institution', name: 'town_granary', added: 3, removed: 0 }]);
       }));
 
+      it('what is set in a settlement itself: each part with its new value, the name and the number of people without one, the resources by act', () => within(async () => {
+        const SET = { parts: ['name', 'size', 'population', 'terrain', 'route', 'threat', 'resources'], size: 'city', terrain: 'hills', route: 'port', threat: 'plagued', added: ['iron_deposits', 'iron_deposits'], abundant: ['iron_deposits'], removed: ['old_forest'], depleted: [] };
+        await event('place_changed', SET, { ago: 6 });
+        expect((await rowsOf(6, 'place')).map((r) => [r.code, r.detail, r.account, r.device, r.version])).toEqual([['abundant', 'iron_deposits'], ['added', 'iron_deposits'], ['name', ''], ['population', ''],
+          ['removed', 'old_forest'], ['route', 'port'], ['size', 'city'], ['terrain', 'hills'], ['threat', 'plagued']].map((r) => [...r, 'free', '', '']));
+        for (const who of [1, 2, 3]) await event('place_changed', { parts: ['name', 'terrain'], terrain: who < 3 ? 'forest' : 'desert' }, { ago: 0, who, v: 20 + who, minutes: 0 });
+        expect(await report('place', {}, at(1, 0))).toEqual([{ part: 'name', value: null, n: 3 }, few('part', 'value', 'n')].map((r) => (r.part === 'few' ? { ...r, value: 'few' } : r)));
+        await event('place_changed', { parts: ['terrain'], terrain: 'forest' }, { ago: 0, who: 3, v: 23, minutes: 0 });
+        // the size and the culture of other reports are not asked here
+        expect((await report('place', { size: 'city', culture: 'norse' }, at(1, 0))).map((r) => [r.part, r.value, r.n])).toEqual([['name', null, 3], ['terrain', 'forest', 3], ['few', 'few', null]]);
+      }));
+
+      it('how settlements stand: a row a field, by size, by crisis and by moment, and fewer than three people are folded', () => within(async () => {
+        const STANDS = { moment: 'forged', size: 'village', culture: 'norse', terrain: 'hills', trade_route: 'road', crises: ['under_siege', 'famine'], dearer: '10_to_24', health: 'strained', lead: 'far', conflicts: '3_to_5' };
+        await event('settlement_measured', STANDS, { ago: 6 });
+        const said = async (ago) => (await rowsOf(ago, 'balance')).map((r) => [r.code, r.detail, r.account, r.device, r.version]);
+        expect(await said(6)).toEqual([['conflicts', '3_to_5'], ['dearer', '10_to_24'], ['health', 'strained'], ['lead', 'far']].map(([f, v]) => [f, `${v}:village:several:forged`, 'free', '', '']));
+        for (const who of [1, 2, 3]) {
+          await event('settlement_measured', { ...STANDS, crises: [] }, { ago: 0, who, v: 20 + who, minutes: 0 });
+          await event('settlement_measured', { moment: 'changed', size: 'city', crises: ['famine'], health: who < 3 ? 'critical' : 'stable' }, { ago: 0, who, v: 20 + who, minutes: 0 });
+        }
+        const ask = async (filter = {}) => (await report('balance', filter, at(1, 0))).map((r) => [r.field, r.value, r.n]);
+        const calm = [['conflicts', '3_to_5', 3], ['dearer', '10_to_24', 3], ['health', 'strained', 3], ['lead', 'far', 3]];
+        expect(await ask()).toEqual([...calm, ['few', 'few', null]]);
+        for (const filter of [{ size: 'village' }, { crisis: 'none' }, { moment: 'forged' }, { size: 'village', crisis: 'none', moment: 'forged', culture: 'celtic' }]) expect(await ask(filter), JSON.stringify(filter)).toEqual(calm);
+        for (const filter of [{ size: 'city' }, { crisis: 'famine' }, { moment: 'changed' }]) expect(await ask(filter), JSON.stringify(filter)).toEqual([['few', 'few', null]]);
+        expect(await ask({ crisis: 'several' })).toEqual([]);
+        await q('select public.roll_up_usage($1)', [day(6)]);
+        expect((await report('balance', { crisis: 'several' })).at(-1)).toEqual({ field: 'few', value: 'few', n: null });
+      }));
+
       it('a row of one or two people is folded without any filter, however often they did it, and a row of three is shown', () => within(async () => {
         const all = async () => [await report('combos'), await report('chosen'), await report('suggestions'), await report('suggestions', { field: 'plot_hook' }), await report('picks')];
         const send = async (who) => { await event('generation_completed', FORGE, { ago: 0, who, v: 20 + who, minutes: 0 }); await event('suggestions_seen', VISITED, { ago: 0, who, v: 20 + who, minutes: 0 }); await event('names_picked', PICKED, { ago: 0, who, v: 20 + who, minutes: 0 }); };
@@ -533,17 +564,21 @@ describe('262: the totals of a day and the reports that read them', () => {
           await event('suggestions_seen', { field: text, shown: [text, 'mirelle!', { text }, id.slice(0, 12)], tried: text, kept: { text }, end: text, size: text, culture: id, terrain: text, trade_route: text, crises: text }, seat);
           await event('names_picked', { kind: text, added: [text, id], removed: text, size: text }, seat);
           await event('names_picked', { added: ['town_granary'] }, seat); // of no kind: not counted
+          await event('place_changed', { parts: [text, 'name'], size: text, terrain: text, route: { text }, threat: id, added: [text, id], removed: text }, seat);
+          await event('settlement_measured', { moment: text, size: text, crises: [text], health: text, safety: { text }, name: text, lead: '' }, seat);
         }
         await q('select public.roll_up_usage($1)', [day(1)]);
-        const kinds = ['combo', 'chosen', 'suggestion', 'suggestion_end', 'pick'];
+        const kinds = ['combo', 'chosen', 'suggestion', 'suggestion_end', 'pick', 'place', 'balance'];
         const rows = (await totals(1)).filter((r) => kinds.includes(r.what));
         expect(rows.map((r) => [r.what, r.code, r.detail])).toEqual([
+          ['balance', 'health', 'other:other:other:other'], ['balance', 'safety', 'other:other:other:other'],
           ['chosen', 'size', 'other'],
           ['combo', '100000000000', 'other:other:hills:road:other:frontier:low:criminal_leaning:other:other:other:other'],
           ['pick', 'other', 'added:other:other:'],
+          ['place', 'added', 'other'], ['place', 'name', ''], ['place', 'route', 'other'], ['place', 'size', 'other'], ['place', 'terrain', 'other'], ['place', 'threat', 'other'],
           ['suggestion', 'other', 'other:shown:other:other'], ['suggestion_end', 'other', 'other:other:other:other:other:'],
         ]);
-        const read = JSON.stringify([rows, await report('combos'), await report('chosen'), await report('suggestions'), await report('suggestions', { field: 'other' }), await report('picks')]);
+        const read = JSON.stringify([rows, await report('combos'), await report('chosen'), await report('suggestions'), await report('suggestions', { field: 'other' }), await report('picks'), await report('place'), await report('balance')]);
         expect(read).toContain('criminal_leaning');
         expect(read).not.toMatch(/mirelle|harrow|1204|3f2504e0/i); // anchored: what stood beside it is found in the line above
         // what a filter brings is compared, never read as anything else
@@ -563,18 +598,18 @@ describe('262: the totals of a day and the reports that read them', () => {
     });
 
     it('a range with nothing in it answers an empty list for every report, and an unknown name is refused', async () => {
-      for (const name of ['headline', 'days', 'errors', 'actions', 'speed', 'tools', 'pages', 'road', 'forged', 'returns', 'ai', 'versions', 'lost', 'combos', 'chosen', 'suggestions', 'picks']) {
+      for (const name of ['headline', 'days', 'errors', 'actions', 'speed', 'tools', 'pages', 'road', 'forged', 'returns', 'ai', 'versions', 'lost', 'combos', 'chosen', 'suggestions', 'picks', 'place', 'balance']) {
         expect(await report(name, {}, at(60, 0), at(59, 0)), name).toEqual([]);
       }
       await expect(report('something')).rejects.toThrow('unknown report');
     });
   });
 
-  it('the admin call knows the eighteen names the function answers to, and no other', () => {
+  it('the admin call knows the twenty names the function answers to, and no other', () => {
     const edge = readFileSync(join(MIGRATIONS_DIR, '../functions/admin-actions/index.ts'), 'utf8');
     const sql = readFileSync(join(MIGRATIONS_DIR, '262_usage_totals.sql'), 'utf8');
     const list = /const USAGE_REPORTS[^[]*\[([^\]]*)\]/.exec(edge)[1].match(/[a-z]+/g);
-    expect(list).toHaveLength(18);
+    expect(list).toHaveLength(20);
     expect([...sql.matchAll(/if p_report = '([a-z]+)'(?: and [^;]*?)? then/g)].map((m) => m[1]).filter((name, i, all) => all.indexOf(name) === i).sort()).toEqual([...list].sort());
   });
 

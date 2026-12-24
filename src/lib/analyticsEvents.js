@@ -76,8 +76,9 @@ export { EDIT_KINDS };
  *  speed), and 34 names that no code sent leave the list.
  *  rev 16: suggestions_seen and names_picked join, and generation_completed says which fields
  *  were chosen by hand (chosen, age, content, neighbour, resources). Codes alone.
- *  rev 17: place_changed joins (a saved change of a settlement's own place or of its resources). Codes alone. */
-export const EVENTS_REV = 17;
+ *  rev 17: place_changed joins (a saved change of a settlement's own place or of its resources). Codes alone.
+ *  rev 18: settlement_measured joins (how a settlement stands when it is forged, and at each Save that changes it). Codes alone. */
+export const EVENTS_REV = 18;
 
 export const EVENTS = Object.freeze({
   // ── Minimum 4-event funnel ─────────────────────────────────────────────
@@ -330,6 +331,11 @@ export const EVENTS = Object.freeze({
   // population, terrain, route, threat, resources}, and of what was changed alone: size, terrain, route, threat,
   // added[], removed[], abundant[], depleted[] (resources by their keys) }. Never the name, never the number of people.
   PLACE_CHANGED:                  'place_changed',
+  // One for each forge that is no sample, and one at each Save of a change page that changed something (rev 18; balanceCodes.js). Props:
+  // { moment: 'forged'|'changed', size, culture, terrain, trade_route, crises[], and of BALANCE_VALUES (forgedValues.js) each field the
+  // settlement holds: dearer, cheaper, top_price, stopped, short, bought, prosperity, health, food, safety, defence, legitimacy, strongest,
+  // lead, unity, conflicts }. Every value is a code of a closed list; shares, counts and points are bands.
+  SETTLEMENT_MEASURED:            'settlement_measured',
 });
 
 /**

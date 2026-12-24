@@ -273,3 +273,7 @@ not a product funnel), **diagnostic** (health/latency/failure taxonomy), and
 - `place_changed`, **awaiting-metric**: which parts of a saved settlement's place its maker changes, and
   which resources they add, take out or set (`EVENTS_REV` 17), in codes alone; never the name, never the
   number of people. Promote it to a named metric when what people change becomes a standing question.
+- `settlement_measured`, **awaiting-metric**: how the settlements people forge and change stand (`EVENTS_REV` 18),
+  one code of a closed list for each of sixteen fields, bands for shares and counts; no name, no seed, no number of
+  people. The developer page reads it from the daily totals; promote it when the balance of the forge becomes a
+  standing question.

@@ -560,7 +560,7 @@ scopedEnv.test('the reports of what people choose take names of closed lists alo
     return { status: res.status, calls: stub.rpc };
   };
   const base = { account: null, device: null, version: null, staff: false };
-  const good = { fields: ['size', 'crisis'], way: 'chosen', field: 'plot_hook', size: 'village', culture: 'norse' };
+  const good = { fields: ['size', 'crisis'], way: 'chosen', field: 'plot_hook', size: 'village', culture: 'norse', crisis: 'several', moment: 'changed' };
   const held = await ask(good);
   assertEquals(held.status, 200);
   assertEquals(held.calls.length, 1);
@@ -569,7 +569,7 @@ scopedEnv.test('the reports of what people choose take names of closed lists alo
   assertEquals((bare.calls[0].args as Record<string, unknown>).p_filter, base);
   for (const bad of [
     { fields: ['size', 'name'] }, { fields: 'size' }, { fields: [{}] }, { way: 'both' }, { field: 'Lady Mirelle' }, { field: "x'; drop table a" },
-    { field: ['plot_hook'] }, { size: 'Village' }, { size: 7 }, { culture: 'elvish' },
+    { field: ['plot_hook'] }, { size: 'Village' }, { size: 7 }, { culture: 'elvish' }, { crisis: 'dragons' }, { crisis: ['famine'] }, { moment: 'saved' },
   ]) {
     const refused = await ask(bad);
     assertEquals(refused.status, 400);

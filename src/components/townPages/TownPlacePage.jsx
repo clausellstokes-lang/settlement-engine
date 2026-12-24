@@ -11,7 +11,7 @@ import { mayStopLine, notInLandLine, notOnRouteLine, nowReads, peopleOfSizeLine,
 import { Names, RedKey, Told } from './AddingNames.jsx';
 import ChangeFrame from './ChangeFrame.jsx';
 import DieMark from './DieMark.jsx';
-import { countPlace, savePlace } from './placeSave.js';
+import { countPlace, savePlace } from './placeSave.js'; import { measureSaved } from './pickedNames.js';
 import { ownPlaceWords } from './ownPlaceWords.js';
 import { placeShown, routeName, sizeName, terrainName, threatName } from './placeShown.js';
 import { aToZ, summary, withNames } from './changeSummary.js';
@@ -124,7 +124,7 @@ export default function TownPlacePage({ saveId, onClose }) {
   const moved = chosen.length > 0 || !!newName || waiting;
   const save = async () => {
     const result = await savePlace(get, set, String(saveId), newName);
-    if (result.ok) countPlace(base, chosen.map((c) => c.change), !!newName);
+    if (result.ok) { countPlace(base, chosen.map((c) => c.change), !!newName); measureSaved(get(), saveId); }
     return result;
   };
   const page = useChangeActs({ kind: 'place', open, moved, working, ready: sound && !waiting && (chosen.length > 0 || !!newName), save, onClose, at: newName });

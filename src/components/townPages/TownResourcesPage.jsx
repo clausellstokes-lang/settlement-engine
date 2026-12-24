@@ -11,7 +11,7 @@ import { Names, RedKey, SmallNames, Told } from './AddingNames.jsx';
 import ChangeFrame from './ChangeFrame.jsx';
 import { aToZ, summary } from './changeSummary.js';
 import { ownPlaceWords } from './ownPlaceWords.js';
-import { countPlace, savePlace } from './placeSave.js';
+import { countPlace, savePlace } from './placeSave.js'; import { measureSaved } from './pickedNames.js';
 import { get, set, useChangeActs, useOpenTown } from './useChangePage.js';
 import { tellTogether, useChosenSteps } from './useChosenSteps.js';
 import { useTeller } from './useTeller.js';
@@ -75,7 +75,7 @@ export default function TownResourcesPage({ saveId, onClose }) {
   const count = chosen.length;
   const save = async () => {
     const result = await savePlace(get, set, String(saveId), null);
-    if (result.ok) countPlace(base, chosen.map((c) => c.change));
+    if (result.ok) { countPlace(base, chosen.map((c) => c.change)); measureSaved(get(), saveId); }
     return result;
   };
   const page = useChangeActs({ kind: 'resources', open, moved: count > 0, working, ready: count > 0, save, onClose, at: chosen });

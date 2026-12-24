@@ -47,7 +47,7 @@ function routeTrends(fail = {}) {
 }
 const trendCalls = () => trendInvoke().mock.calls.map(([, { body }]) => body);
 
-const TABS = ['What’s wrong', 'What people do', 'Forged', 'Suggestions', 'Money and AI', 'Server'];
+const TABS = ['What’s wrong', 'What people do', 'Forged', 'Balance', 'Suggestions', 'Money and AI', 'Server'];
 async function openPage(tab) {
   const Page = (await import('../../src/components/admin/usage/UsagePage.jsx')).default;
   await act(async () => { render(<Page />); });
@@ -63,7 +63,7 @@ describe('the developer page: reads and refusals (what the Trends panel held)', 
     for (const name of TABS) await act(async () => { fireEvent.click(screen.getByRole('button', { name })); });
     const usage = trendCalls().filter((b) => b.action === 'get_usage_report');
     expect(new Set(usage.map((b) => b.report))).toEqual(new Set(['headline', 'days', 'errors', 'actions', 'speed', 'tools', 'pages',
-      'road', 'forged', 'returns', 'ai', 'jobs', 'versions', 'lost', 'chosen', 'combos', 'suggestions', 'picks']));
+      'road', 'forged', 'returns', 'ai', 'jobs', 'versions', 'lost', 'chosen', 'combos', 'suggestions', 'picks', 'balance', 'place']));
     for (const b of usage) {
       expect(b.from, b.report).toMatch(/^\d{4}-\d{2}-\d{2}T00:00:00\.000Z$/);
       expect(b.to, b.report).toMatch(/^\d{4}-\d{2}-\d{2}T00:00:00\.000Z$/);

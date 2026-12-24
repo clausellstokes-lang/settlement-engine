@@ -23,13 +23,13 @@ export function Tick({ checked, onChange, children }) {
   );
 }
 
-/** One of a list, or all of it. @param {{ label: string, options: string[][], value: string|null, onChange: (next: string|null) => void }} props */
-export function OneOf({ label, options, value, onChange }) {
+/** One of a list, or all of it. @param {{ label: string, options: string[][], value: string|null, onChange: (next: string|null) => void, all?: string }} props `all`: what all of it is called */
+export function OneOf({ label, options, value, onChange, all = 'All' }) {
   const id = useId();
   return (
     <label htmlFor={id} style={text}>{label}{' '}
       <select id={id} aria-label={label} value={value || ''} style={field} onChange={(e) => onChange(e.target.value || null)}>
-        <option value="">All</option>
+        <option value="">{all}</option>
         {options.map(([code, name]) => <option key={code} value={code}>{name}</option>)}
       </select>
     </label>

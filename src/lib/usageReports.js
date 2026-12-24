@@ -7,8 +7,8 @@ import { supabase } from './supabase.js';
 /**
  * @typedef {{ days: number|null, from: string, to: string, account: string[], device: string[],
  *   version: string|null, staff: boolean, compare: boolean, fields?: string[], way?: 'out'|'chosen', field?: string,
- *   size?: string|null, culture?: string|null }} UsageChoice  from and to are days, both included; the last five are asked by the
- *   tables of what people choose alone
+ *   size?: string|null, culture?: string|null, crisis?: string|null, moment?: string|null }} UsageChoice  from and to are days, both included; the last seven are asked by the
+ *   tables of what people choose and of how settlements stand alone
  * @typedef {Record<string, any>} UsageRow
  * @typedef {{ rows: UsageRow[], before: UsageRow[]|null, refreshedAt: string|null }} UsageAnswer
  */
@@ -65,6 +65,7 @@ export async function readUsageReport(report, choice) {
       staff: choice.staff,
       ...(choice.fields ? { fields: choice.fields } : {}), ...(choice.way ? { way: choice.way } : {}), ...(choice.field ? { field: choice.field } : {}),
       ...(choice.size ? { size: choice.size } : {}), ...(choice.culture ? { culture: choice.culture } : {}),
+      ...(choice.crisis ? { crisis: choice.crisis } : {}), ...(choice.moment ? { moment: choice.moment } : {}),
     },
     compare: choice.compare,
   });

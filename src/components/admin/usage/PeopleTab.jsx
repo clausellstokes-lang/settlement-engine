@@ -1,7 +1,8 @@
-/** PeopleTab.jsx - the road, the tools with those nobody used, the pages, and who comes back. */
+/** PeopleTab.jsx - the road, the tools with those nobody used, the pages, what is changed in a settlement itself, and who comes back. */
 import { DOOR, doorClosed } from '../../../lib/underDevelopment.js';
 import { useReport } from './UsageData.jsx';
 import UsageTable from './UsageTable.jsx';
+import PlaceTables from './PlaceTables.jsx';
 import WorldTables from './WorldTables.jsx';
 import { STEP_NAMES, actName, fmtInt, fmtSeconds, fmtShare, neverUsed, num, isFew, partName, weekRows, pageName, plain, roadRows, share, toolName } from './usageMath.js';
 import { BY_VISITS } from './notes.js';
@@ -54,6 +55,7 @@ export default function PeopleTab() {
           { key: 'p50_s', head: 'Median time', num: true, show: (r) => fmtSeconds(r.p50_s) }, { key: 'ended_here', head: 'Visits that ended here', num: true },
           { key: 'ends', head: 'Share that ended', num: true, value: (r) => share(r.ended_here, r.visits), show: (r) => fmtShare(share(r.ended_here, r.visits)) },
         ]} />
+      <PlaceTables />
       <UsageTable id="returns" heading="Who comes back, by week" {...returns} rows={weeks} sort={{ key: 'cohort', down: true }} rowKey={(r) => String(r.cohort)}
         note="People by the week (from Monday) of their first visit, and how many were seen again exactly 1, 7 and 30 days after it. Each share is of the people for whom that day is over; a day that is over for nobody yet has no column. The last 90 days alone."
         columns={[

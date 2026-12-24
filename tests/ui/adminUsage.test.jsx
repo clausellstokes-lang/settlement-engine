@@ -24,11 +24,12 @@ vi.mock('../../src/lib/usageCodes.js', () => ({
   },
 }));
 
+import { BALANCE_VALUES } from '../../src/lib/forgedValues.js';
 import UsagePage from '../../src/components/admin/usage/UsagePage.jsx';
 import AdminPanel from '../../src/components/AdminPanel.jsx';
 import { neverUsed, standsOut, toCsv, weekRows, roadRows } from '../../src/components/admin/usage/usageMath.js';
 
-const REPORTS = ['headline', 'days', 'errors', 'actions', 'speed', 'tools', 'pages', 'road', 'forged', 'returns', 'ai', 'jobs', 'versions', 'lost'];
+const REPORTS = ['headline', 'days', 'errors', 'actions', 'speed', 'tools', 'pages', 'road', 'forged', 'returns', 'ai', 'jobs', 'versions', 'lost', 'balance', 'place'];
 const bodies = () => invoke.mock.calls.map(([, { body }]) => body);
 const asked = (report) => bodies().filter((b) => b.report === report);
 const press = (name) => act(async () => { fireEvent.click(screen.getByRole('button', { name })); });
@@ -66,12 +67,15 @@ describe('each tab draws from the fixture', () => {
       }
     }
     for (const field of new Set(FIXTURE.forged.rows.map((r) => r.field))) expect(sum(FIXTURE.forged.rows.filter((r) => r.field === field), 'n'), field).toBe(head.forged);
+    const stands = FIXTURE.balance.rows.filter((r) => r.field !== 'few');
+    expect(new Set([...new Set(stands.map((r) => r.field))].map((field) => sum(stands.filter((r) => r.field === field), 'n'))).size).toBe(1);
+    for (const r of stands) expect(BALANCE_VALUES[r.field], `${r.field} ${r.value}`).toContain(r.value);
     expect(sum(FIXTURE.pages.rows, 'ended_here')).toBe(head.visits);
     expect(sum(FIXTURE.versions.rows, 'visits')).toBe(head.visits);
     expect(FIXTURE.road.rows[0].visits).toBe(head.visits);
   });
 
-  test('the fixture holds rows for all fourteen reports', () => {
+  test('the fixture holds rows for all sixteen reports', () => {
     for (const r of REPORTS) expect(FIXTURE[r].rows.length, r).toBeGreaterThan(0);
   });
 

@@ -978,6 +978,7 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
     if (hadSettlement) {
       track(EVENTS.REGENERATION_TRIGGERED, { regen_mode: 'full', config_signature });
     }
+    if (!isSampleFork) (await import('../lib/balanceCodes.js')).measured('forged', reconciled);
   }).catch(() => {});
 
   endedAction('forge', 'done', { ms: generationMs }); tookTime('forge', generationMs); choicesForged(); // Wave E1 — the generation-id spine. Mint the pseudonymous id (stable across
