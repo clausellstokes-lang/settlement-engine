@@ -63,7 +63,8 @@ export function renderOperatorMessageEmail(
     "announcement unsubscribe URL",
   );
   // The function's host sends HTML as plain text, so the link a reader opens is a page of the site itself.
-  const unsubscribePage = `${new URL(accountUrl).origin}/unsubscribe.html${new URL(unsubscribeUrl).search}`;
+  // Its token stands behind a #: a browser sends that part to no server, so no request log keeps it.
+  const unsubscribePage = `${new URL(accountUrl).origin}/unsubscribe.html#${new URL(unsubscribeUrl).search.slice(1)}`;
   return {
     subject,
     text: [

@@ -85,10 +85,10 @@ describe('account-actions — support writes are rate limited, fail CLOSED', () 
     }
   });
 
-  it('a limiter error is 429, never a silent pass', () => {
+  it('a limiter error is refused as the server\'s own fault (503), the hour\'s limit as 429, never a silent pass', () => {
     const block = SRC.slice(at('rpc("ingest_check_rate"'), at('switch (action)'));
     expect(block).toMatch(/if \(rateErr \|\| underRate === false\)/);
-    expect(block).toMatch(/429\)/);
+    expect(block).toContain('rateErr ? 503 : 429)');
     expect(block, 'a limiter error must not be treated as under-rate').not.toMatch(/if \(!rateErr && underRate/);
   });
 });

@@ -17,10 +17,10 @@ const TOKEN = '11111111-1111-4111-8111-111111111111';
 const settle = async () => { for (let i = 0; i < 6; i += 1) await new Promise((r) => { setTimeout(r, 0); }); };
 const answer = (status, title, words) => ({ status, text: async () => `<html><body><main><h1>${title}</h1><p>${words}</p></main></body></html>` });
 
-function open(search) {
-  window.history.replaceState(null, '', `/unsubscribe.html${search}`);
+function open(hash, server = 'https://project.supabase.co') {
+  window.history.replaceState(null, '', `/unsubscribe.html${hash}`);
   document.body.innerHTML = /<body>([\s\S]*)<\/body>/.exec(html)[1].replace(/<noscript>[\s\S]*?<\/noscript>/, '');
-  new Function(script.replace('%VITE_SUPABASE_URL%', 'https://project.supabase.co'))();
+  new Function(script.replace('%VITE_SUPABASE_URL%', server))();
   return document.querySelector('button');
 }
 const said = () => [document.querySelector('h1').textContent, document.querySelector('#line').textContent];
@@ -35,15 +35,16 @@ describe('the unsubscribe page', () => {
       messageClass: 'announcement', subject: 'News', body: 'Body', unsubscribeUrl: fn,
       accountUrl: 'https://settlementforge.com/?view=account&section=messages',
     });
-    expect(mail.text).toContain(`https://settlementforge.com/unsubscribe.html?token=${TOKEN}&category=product_updates`);
+    expect(mail.text).toContain(`https://settlementforge.com/unsubscribe.html#token=${TOKEN}&category=product_updates`);
     expect(mail.text.includes('supabase.co')).toBe(false);
     expect(mail.headers['List-Unsubscribe']).toBe(`<${fn}>`);
   });
 
   it('asks first, posts the token at the press, and says what the function says', async () => {
     fetch.mockResolvedValue(answer(200, 'You are unsubscribed', 'You will get no more emails of this kind.'));
-    const button = open(`?token=${TOKEN}&category=product_updates`);
+    const button = open(`#token=${TOKEN}&category=product_updates`);
     expect(said()).toEqual(['Unsubscribe', 'Stop announcements by email?']);
+    expect(window.location.href.endsWith('/unsubscribe.html')).toBe(true); // the address holds no token once it is read
     expect([button.hidden, button.textContent]).toEqual([false, 'Unsubscribe']);
     expect(fetch).toHaveBeenCalledTimes(0);
     button.click();
@@ -56,7 +57,7 @@ describe('the unsubscribe page', () => {
 
   it('keeps the button where a second press can help', async () => {
     fetch.mockResolvedValueOnce(answer(503, 'You are still subscribed', 'Your preference was not changed.')).mockRejectedValueOnce(new TypeError('offline'));
-    const button = open(`?token=${TOKEN}`);
+    const button = open(`#token=${TOKEN}`);
     button.click();
     await settle();
     expect([said()[0], button.hidden, button.disabled]).toEqual(['You are still subscribed', false, false]);
@@ -66,7 +67,12 @@ describe('the unsubscribe page', () => {
   });
 
   it('a link without a token gives no button', () => {
-    const button = open('?token=nope');
+    const button = open('#token=nope');
+    expect([...said(), button.hidden]).toEqual(['This link does not work', 'Choose which emails you get in Account, under Preferences.', true]);
+  });
+
+  it('a build that was given no server says where emails are chosen, and gives no button', () => {
+    const button = open(`#token=${TOKEN}`, '');
     expect([...said(), button.hidden]).toEqual(['This link does not work', 'Choose which emails you get in Account, under Preferences.', true]);
   });
 

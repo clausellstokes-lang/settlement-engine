@@ -36,7 +36,7 @@ Deno.test("announcement mail carries visible and RFC 8058 unsubscribe routes", (
     accountUrl: "https://settlementforge.com/?view=account&section=messages",
     unsubscribeUrl: url,
   });
-  assertEquals(rendered.text.includes("https://settlementforge.com/unsubscribe.html?token=x&category=product_updates"), true);
+  assertEquals(rendered.text.includes("https://settlementforge.com/unsubscribe.html#token=x&category=product_updates"), true);
   assertEquals(rendered.text.includes("project.supabase.co"), false);
   assertEquals(rendered.headers?.["List-Unsubscribe"], `<${url}>`);
   assertEquals(rendered.headers?.["List-Unsubscribe-Post"], "List-Unsubscribe=One-Click");

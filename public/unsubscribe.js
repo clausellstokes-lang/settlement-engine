@@ -7,15 +7,19 @@
   var heading = document.querySelector('h1');
   var line = document.getElementById('line');
   var button = document.getElementById('stop');
-  var link = new URLSearchParams(window.location.search);
+  // The mail's link carries the token behind a #, which no server is sent; read once, it leaves the address and the history.
+  var link = new URLSearchParams(window.location.hash.slice(1));
   var token = link.get('token') || '';
+  var category = link.get('category') || 'product_updates';
+  window.history.replaceState(null, '', window.location.pathname);
 
   function say(title, words) {
     heading.textContent = title;
     line.textContent = words;
   }
 
-  if (!/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(token)) {
+  // A build that was given no server's address has nothing to post to: Account is the way that works.
+  if (!SERVER || !/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(token)) {
     say('This link does not work', 'Choose which emails you get in Account, under Preferences.');
     return;
   }
@@ -23,7 +27,7 @@
   button.hidden = false;
   button.addEventListener('click', function () {
     button.disabled = true;
-    var asked = new URLSearchParams({ token: token, category: link.get('category') || 'product_updates' });
+    var asked = new URLSearchParams({ token: token, category: category });
     // No header of its own: the function answers a plain POST from this site.
     fetch(SERVER.replace(/\/$/, '') + '/functions/v1/unsubscribe?' + asked, { method: 'POST' })
       .then(function (answer) {

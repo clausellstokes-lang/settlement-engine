@@ -282,7 +282,8 @@ export async function handleAccountActions(
       });
       if (rateErr || underRate === false) {
         if (rateErr) logError("account-actions", callingUser.id, `support write rate limiter error: ${rateErr.message}`, { stage: "support_write_rate" });
-        return json({ error: "Too many support messages just now. Please wait a little while and try again." }, 429);
+        // the page tells a 429 as the hour's limit, so a limiter that failed is a 503 (as in _shared/rateLimit.ts)
+        return json({ error: rateErr ? "The message was not sent. Please try again." : "Too many support messages just now. Please wait a little while and try again." }, rateErr ? 503 : 429);
       }
     }
 
