@@ -2,7 +2,7 @@
  * tests/architecture/playerViewMount.test.js — THE PLAYER VIEW IS A PUBLIC PAGE'S, NEVER THE OWNER's (SURVEY S-E-4-c, the
  * chair's ruling of 23:15 UTC, 2026-11-28, in the place of the withdrawn S-E-4-b).
  *
- * THE RULE. `OutputContainer.jsx` derives `publicDossier = readOnly && !saveId`; every dossier tab reads its audience from
+ * THE RULE. `OutputContainer.jsx` derives `publicDossier = readOnly && !saveId && !past`; every dossier tab reads its audience from
  * `publicDossier` (S-A-4: "one source, the page's publicDossier", standing). That reading is sound only while NO mount passes
  * `playerView` where `publicDossier` is not also true: a page with `playerView` and an owning save would print the owner's
  * answers in a view the DM turns to the table. Today ONE mount passes it, `PublicDossierView.jsx` (`readOnly
@@ -67,7 +67,14 @@ describe('S-E-4-c: a mount passes playerView only where the page is public', () 
 
   it('the container derives publicDossier from readOnly and the absence of a save, as written', () => {
     const src = readFileSync(join(ROOT, 'src/components/OutputContainer.jsx'), 'utf8');
-    expect(src).toMatch(/const publicDossier = readOnly && !saveId;/);
+    expect(src).toMatch(/const publicDossier = readOnly && !saveId && !past;/);
+    // `past` is the one switch of a past page, and nothing but the part that draws one may stand it round a container
+    expect(src).toMatch(/const past = usePastPage\(\);/);
+    const providers = walk(join(ROOT, 'src')).filter((f) => /<PastPage\.Provider\b/.test(readFileSync(f, 'utf8'))).map(rel);
+    expect(providers).toEqual(['src/components/dossier/PastDossier.jsx']);
+    const mounts = containerMounts(readFileSync(join(ROOT, providers[0]), 'utf8'));
+    expect(mounts).toHaveLength(1);
+    expect(mounts[0], 'a past page is the maker\'s own: it is never given a reader\'s view').not.toMatch(/\bplayerView\b/);
   });
 
   it('RED ON A PLANT: playerView with a save, playerView without readOnly, and readOnly={false} are faults; the public mount is not', () => {

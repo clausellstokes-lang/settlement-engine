@@ -30,7 +30,7 @@ import { Entry, labelWords } from '../../organic/Devices.jsx';
 import { shownTraditionsOf, sameWindowPlan, descriptionSetOf } from '../../../domain/traditions/shownTraditions.js';
 import { describeTradition } from '../../../domain/traditions/traditionDescription.js';
 import { publicProseOf } from '../../../domain/display/publicProse.js';
-import { useStore } from '../../../store/index.js'; import { shownCustomTraditions } from '../../../lib/customContentDraw.js';
+import { useStore } from '../../../store/index.js'; import { useLiveSaves } from '../../dossier/pastPage.js'; import { shownCustomTraditions } from '../../../lib/customContentDraw.js';
 import { MentionText } from '../../ProseParagraph.jsx';
 import { traditionRowOf, traditionsInOrder } from './traditionsView.js';
 
@@ -48,7 +48,7 @@ import { traditionRowOf, traditionsInOrder } from './traditionsView.js';
  *  `sameWindowAs` (the tab's plan, X-50 F2 REPEAT-ONCE): the name of an earlier tradition on
  *  the tab kept in the same weeks; the calendar line then names it instead of repeating. */
 export function TraditionRow({ rec, preview, sameWindowAs = null, description = '', calendarLine = null }) {
-  const saves = useStore((s) => s.savedSettlements);
+  const saves = useLiveSaves();
   const nameOf = (id) => (Array.isArray(saves) ? saves.find((s) => String(s?.id) === id) : null)?.name;
   const { owner, outcome, provenance, motifChip, when } = traditionRowOf(rec, preview, sameWindowAs, calendarLine, nameOf);
   return (

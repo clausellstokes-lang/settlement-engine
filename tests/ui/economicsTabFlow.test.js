@@ -463,7 +463,7 @@ describe('THE PUBLIC GATE — the economy desk stays silent on a public dossier'
   test('the ROUTER threads the public condition — OutputContainer hands publicDossier to the tab', () => {
     const router = readFileSync(ROUTER_SRC, 'utf8');
     // The condition is still computed where it always was...
-    expect(router).toContain('const publicDossier = readOnly && !saveId;');
+    expect(router).toContain('const publicDossier = readOnly && !saveId && !past;');
     // ...and the economics route now actually PASSES it. Without this line the render
     // arms above would pass while the live gallery dossier still leaked.
     const economicsCase = router.split('\n').find((l) => l.includes("case 'economics':"));

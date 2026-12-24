@@ -5,7 +5,7 @@ import { Surface } from '../../organic/Manuscript.jsx';
 import { FieldList } from '../../organic/Devices.jsx';
 import { extractSettlementContext } from '../dailyLifeLogic';
 import { deriveDailyLife, DAILY_LIFE_PAGE_SLOTS } from '../../../domain/dailyLife.js';
-import { useStore } from '../../../store/index.js';
+import { useLiveDailyLife } from '../../dossier/pastPage.js';
 import { economyDeskRead } from '../economyDeskRead.js';
 import { drawnAtMount } from '../../../domain/display/stateProse/dossierMounts.js';
 import { tierNounFor, weaveBlock } from '../../../domain/display/stateProse/weaveBlock.js';
@@ -57,7 +57,7 @@ const RESENTMENT_SLOT = 'commoner_resentments';
 const OWNER_ONLY_SLOT = 'commoner_resentments_dm';
 
 export function DailyLifeTab({ settlement: r, _aiSettlement, publicDossier = false, playerView = false }) {
-  const aiDailyLife = useStore(s => (publicDossier || playerView ? null : s.aiDailyLife)); // N-16: a reader's page draws from the record it is handed
+  const aiDailyLife = useLiveDailyLife(publicDossier || playerView); // N-16: a reader's page draws from the record it is handed
   // THE OWNER'S OWN READ (never `publicDossier`, never `playerView`): the one read that carries the owner-only line.
   const ownerRead = !publicDossier && !playerView;
   // The page's slots, derived once from the settlement THIS PAGE IS HANDED (a shared read is handed the shared
