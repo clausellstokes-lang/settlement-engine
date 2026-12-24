@@ -144,10 +144,10 @@ const RENDERERS = Object.freeze({
   service: {
     Component: Service, page: 'lk-services-page',
     props: (o, ctx) => {
-      const { b } = ctx.page.services;
+      const { b, sets } = ctx.page.services;
       const row = b ? b.allServices.find((x) => x.cat === o.meta.category && sameService(x.svc, o.raw)) : null;
       if (!row) return null;
-      return { svc: b.shown(row.svc), reads: b, settlement: ctx.page.record, kind: Ts[row.cat]?.label };
+      return { svc: b.shown(row.svc), sets, settlement: ctx.page.record, kind: Ts[row.cat]?.label };
     },
   },
   // THE RESULTS WITHOUT BOXES (SP): the Power page's own row (PowerTab.jsx :: PowerRow), found among the rows the roster

@@ -43,8 +43,8 @@ describe('(j) the Foundry journal names each supply chain by its record', () => 
       const chains = s.economicState.activeChains;
       expect(chains.length, 'anti-vacuity: the town holds chains').toBeGreaterThan(0);
       const rows = chainRows(journalText(s));
-      expect(rows.map((r) => /^- \*\*(.+?)\*\* \*\(/.exec(r)?.[1])).toEqual(orderByName(chains.map((/** @type {any} */ c) => chainPrintName(c, s).label), (n) => n).map((n) => esc(n))); // LISTS 174
-      expect(rows.filter((r) => r.startsWith('- **Chain** *('))).toEqual([]);
+      expect(rows.map((r) => /^- \*\*(.+?)\*\*(?: \*\(|:|$)/.exec(r)?.[1])).toEqual(orderByName(chains.map((/** @type {any} */ c) => chainPrintName(c, s).label), (n) => n).map((n) => esc(n))); // LISTS 174; a chain a crisis stops says its mark alone, with no state after its name
+      expect(rows.filter((r) => r.startsWith('- **Chain**'))).toEqual([]);
     });
   }
   it('a chain with no name is not printed, and the named one keeps its own', () => {

@@ -42,7 +42,7 @@ const LINE = /Price: /;
 function entriesOf(record, audience) {
   const { services, b } = serviceEntriesOf(record, audience);
   return Object.entries(services).flatMap(([kind, rows]) => rows.map((row) => {
-    const { container } = render(<Service svc={b.shown(row)} reads={b} settlement={record} kind={kind} />);
+    const { container } = render(<Service svc={b.shown(row)} sets={b} settlement={record} kind={kind} />);
     return { row, el: container.querySelector('.lk-services-entry') };
   }));
 }

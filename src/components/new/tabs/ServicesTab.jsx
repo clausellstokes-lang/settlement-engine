@@ -65,13 +65,13 @@ function BillLines({ mount, rungs, settlementName, tier }) {
 
 /**
  * One service as an entry. Handed what the live tab hands its row: the row (its description marked where a
- * crisis stops it or it lacks what it needs), the bill's reads of it, the record (for the provider's link).
+ * crisis stops it or it lacks what it needs), the bill's reads of its price and its pill (`sets`), the record (for the provider's link).
  * `kind` is the result's category word on the search's list (the live tab's span under the row), else none.
  */
-export function Service({ svc, reads, settlement, kind }) {
+export function Service({ svc, sets, settlement, kind }) {
   const entity = serviceEntityOf(svc);
   const { ref: focusRef } = useEntityFocus(entityIdFor('service', entity));
-  const { displayName, desc, provider, isCustom, status, price } = rowOf(svc, reads, settlement);
+  const { displayName, desc, provider, isCustom, status, price } = rowOf(svc, sets, settlement);
   return (
     <div ref={focusRef} className="lk-services-at" data-testid="service-row">
       <Entry id={entityAnchor('service', entity)} className="lk-services-entry"
@@ -86,17 +86,17 @@ export function Service({ svc, reads, settlement, kind }) {
 }
 
 /**
- * WHAT THE PAGE HANDS ITS SERVICES' ENTRIES, for one record and one audience: the rows this audience is handed, the bill's
- * reads. The one function the page and the dossier search's results both call, so that a service found
+ * WHAT THE PAGE HANDS ITS SERVICES' ENTRIES, for one record and one audience: the rows this audience is handed, the bill,
+ * and what each entry reads of it (`sets`). The one function the page and the dossier search's results both call, so that a service found
  * by the search is drawn exactly as this page draws it (the owner's word of about 02:08 UTC on 2026-12-20).
  * @param {any} settlement @param {'owner'|'player'} audience @param {any} [storedServices] the rows as the dossier hands the page
  */
 export function serviceEntriesOf(settlement, audience, storedServices = settlement?.availableServices) {
   const services = servicesOf(settlement, storedServices, audience);
   const hasServices = !!services && Object.values(services).some((v) => v?.length > 0);
-  if (!hasServices) return { services, hasServices, b: null };
+  if (!hasServices) return { services, hasServices, b: null, sets: null };
   const b = billOf(settlement, services);
-  return { services, hasServices, b };
+  return { services, hasServices, b, sets: b };
 }
 
 /**
@@ -167,7 +167,7 @@ export function ServicesTab({ services: storedServices, settlement, narrativeNot
                 <SectionFold head={head} id={`svc-cat-${cat}`}>
                   {[...list].sort(b.cmp).map((svc, i) => (
                     <React.Fragment key={i}>
-                      <Service svc={b.shown(svc, failingAgain)} reads={b} settlement={settlement} />
+                      <Service svc={b.shown(svc, failingAgain)} sets={b} settlement={settlement} />
                       {deskProse.impairedService && b.impairedRow && b.impairedRow.cat === cat && b.impairedRow.svc === svc && (
                         <div data-testid="services-impaired-house-line">
                           <BillLines mount={CATALOG_MOUNT} settlementName={settlement?.name} tier={settlement?.tier} rungs={[deskProse.impairedService]} />
