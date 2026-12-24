@@ -4,12 +4,16 @@ Two database changes: 265 (the Chronicle's own table) and 266 (a settlement's ve
 
 ## A RESTORE AND THE EYES, AS IT STANDS (lane/versions-closed-2026-12-24; where a line below says otherwise, this holds)
 
-- What a maker closed and has not opened again is closed after a restore, an undo and a redo, also where the card has another address or its address another card. Words that come back carry
-  the eye they had; a card that stands letter for letter keeps today's; a showing stays on the words it was made on (a person's, on that person).
-- In place of settlement_hides_kept: settlement_closed_cards, 30 days a row, one trigger. A list of hides that is full refuses the restore (SV413), and nothing is written.
-- The trigger never stops a save: where it fails, or past 2,000 cards, the settlement cannot tell for 30 days, and every card that comes back is closed.
-- Its price, a metropolis of 84 people (426 KB), test database, load 5, 11 saves each way: no hide 32 ms without and 31 with; 1: 69, 74; 50: 69, 76; 500: 69, 77; closed cards leaving at
-  50 and 500 hides: 69, 81 and 130, 156. A restore that closes all 287 cards: 0.1 seconds; with 2,000 cards kept, 2.6. 59 cases, 21 plants, each red.
+- THE RULE: what a restore brings back is open to readers only where nobody can have hidden it: it stands open today in the same words, or it was open in that version and nothing of its
+  kind has been hidden by hand since. All else is closed in the same act. What is closed today stays closed; a showing stands over the same words alone; no rumour stays shown.
+- Undo and Redo lay the very list of hides that stood, as long as today's is the one the restore left and nothing was hidden by hand meanwhile; else the rule.
+- In place of settlement_hides_kept: settlement_closings, one number for each kind of card and each section of a settlement, written with the hide by a trigger that runs only where the
+  list of hides changes. No words, no names, no time. The hide and its number are written together or not at all.
+- What it costs the maker: one person hidden since that version, and every person who comes back in other words comes back hidden. One hidden house, every such house; and so on.
+- Real PostgreSQL 16, a metropolis (426 KB), load 12, the middle of 15 (restores: of 8), at 0, 500 and 2,000 hides: a plain save 22, 83, 153 ms (without the trigger 22, 80, 183); a hide 14,
+  73, 553 (13, 63, 526); a restore 146 ms and 1.1 seconds. With 1,900 hides a restore of many cards takes 14 seconds, 13 of them 228's carrying of the hides, which a plain save of the
+  same record pays too. A list of hides with no room refuses the restore (SV413), and nothing is written.
+- 56 cases and 39 of the rule's own (settlementRestoreEyes.pglite.test.js); 25 plants, each red.
 
 ## REPORT
 
@@ -45,17 +49,19 @@ Two database changes: 265 (the Chronicle's own table) and 266 (a settlement's ve
 ## THE FACE OF 266 (for VERSIONS)
 
 - The list: `from('settlement_versions').select('id, taken_at, kind, name').eq('settlement_id', id).order('taken_at', desc).order('id', desc)`. `kind`: daily, hand, earlier.
-- One copy: `.select('copy').eq('id', v)`. `{ name, tier, data, dossier_edits, narration, closed }`; an earlier one `{ data }`. `narration` null, or
+- One copy: `.select('copy').eq('id', v)`. `{ name, tier, data, dossier_edits, narration, closed, closings }`; an earlier one `{ data }`. `narration` null, or
   `{ aiSettlement, aiDailyLife, narrativeMode, narrativeGeneratedAt, narrativeSourceFingerprint }`.
 - `rpc('take_settlement_snapshot', { p_settlement })` answers `{ id, taken_at, kind, name }`.
 - `rpc('name_settlement_version', { p_version, p_name })` answers the name as kept: one line, trimmed, 80 characters at most, null where it is empty. A snapshot's alone.
 - `rpc('restore_settlement_state', { p_settlement, p_seen, p_state })`: `p_seen` is the row's `updated_at` AS THE SERVER WROTE IT, the text unaltered (a Date drops its last
   digits and the answer is then always `moved`). Answers `{ moved: true }`, and nothing is written, or the row: updated_at, name, tier, data, neighbour_links, ai_data,
-  campaign_state, dossier_edits, gallery_member_overrides.
-- `p_state`: any of name, tier, data, neighbour_links, narration, campaign_state, dossier_edits, closed. A key that is not named is not written. `closed` null or not named: a
-  state that cannot tell, and every card that comes back is closed.
-- A card may come back closed that `closed` does not name: its maker closed it after that version, and it then left. The page needs to do nothing for it but read the answer.
-- The page's own order stands on this: a card is deleted by saving the record first and taking its eye off after. A page that opens the eye first tells the server the card was opened.
+  campaign_state, dossier_edits, gallery_member_overrides, before, after.
+- `p_state`: any of name, tier, data, neighbour_links, narration, campaign_state, dossier_edits, closed, closings, eyes. A key that is not named is not written.
+  `closed` or `closings` null or not named: a state that cannot tell, and every card that comes back is closed.
+- `before` and `after` of the answer, each `{ closed, closings, eyes }`: the server's own words of the row as it stood and as it stands. An Undo sends `before`'s `closed` and `closings`, and
+  `eyes: { lay: before.eyes, over: after.eyes }`; a Redo the same with `after`, over the Undo's `after`.
+- More may come back closed than `closed` names. The page needs to do nothing for it but read the answer, and lays no hide of its own first.
+- The readers' rumours are taken out of what is laid: the page composes them again at its next save.
 - Take every field of the page from the answer, `gallery_member_overrides` above all: the server may have closed more than the page expects.
 - Refusals (`error.message`, `error.code`): SV401 version_signed_out, SV403 version_account, SV404 version_settlement, SV409 version_full (100 snapshots),
   SV413 version_too_big (4 MB), SV422 version_state, SV429 version_limit (snapshots 30 in one hour, 60 in one day; names and restores 120 in one hour).
@@ -89,15 +95,12 @@ Two database changes: 265 (the Chronicle's own table) and 266 (a settlement's ve
 - 266 a card that a state's narration names counts as a card that comes back. Where a hide stands today whose card is gone, the older rule of 228 holds at a restore as at every
   save: it closes more, never less.
 
-- 266 a hide that leaves the row while its card is gone went with its card, and is kept 30 days; one that leaves while the card stands is its maker opening it, and nothing is kept.
-  A card that stands open at the time of a restore is taken as open: its undo brings it back as it stood. A name's old address is kept like a card that left: closes more, never less.
-
 ## SIGNED BY THE SEAT (counts that move by exactly the rows added)
 
 - tests/ops/migrationRehearsal.test.js with scripts/ops/migrationRehearsalCore.mjs: head 263 -> 265, 142 -> 144, 63 -> 65; waves of their own for 264 and 265 (264 had none).
 - tests/security/hostedDefaultGrants.pglite.test.js: 25 -> 26; functionGrantClasses, denyAllRlsCensus, migrationRollbackDiscipline: 265's rows.
 
-- 266: migrationRehearsal 265 -> 266, 144 -> 145, 65 -> 66, one wave more; hostedDefaultGrants 26 -> 29; functionGrantClasses (USER +3, SERVER +2, NOBODY +5), denyAllRlsCensus,
+- 266: migrationRehearsal 265 -> 266, 144 -> 145, 65 -> 66, one wave more; hostedDefaultGrants 26 -> 29; functionGrantClasses (USER +3, SERVER +2, NOBODY +9), denyAllRlsCensus,
   migrationRollbackDiscipline: 266's rows. denyAllRlsCensus: its stand-in tables have a `gone_at`, since 266's rule asks it.
 
 ## PLANTS (each on a scratch copy, each red, the copy without a plant green)
