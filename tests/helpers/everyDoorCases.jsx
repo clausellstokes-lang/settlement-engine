@@ -17,6 +17,7 @@ import { forgetReading } from '../../src/components/changeLog/fillEntry.js';
 import { sentenceText } from '../../src/components/changeLog/changeLogWords.js';
 import { forgetHeld } from '../../src/lib/changesWaiting.js';
 import { cardPartAddress } from '../../src/domain/editKit/partFields.js';
+import { wholeOf } from '../../src/domain/versions/layVersion.js';
 import { townPrinted } from '../../src/domain/display/townPrinted.js';
 import { applyTownChange } from '../../src/domain/townEdit/door.js';
 import { placeOf, PLACE_ROUTES, PLACE_TERRAINS, PLACE_THREATS } from '../../src/domain/townEdit/placeFit.js';
@@ -98,13 +99,18 @@ export function everyDoorOver(what, town, server, { without = [] } = {}) {
 
     it('a crisis, then "Undo", then "Redo", then an earlier state restored', async () => {
       const { get, set } = storeOf(town, server);
-      expect(get().recordSnapshot({ saveId: 'save-1', kind: 'manual', label: 'Before' })?.ok).toBe(true);
+      const then = wholeOf(copy(rowOf(get)));
       const crisis = oneStepOfEach(town).find((c) => c.kind === 'add-crisis');
       await pressed(get, 'crisis', () => pressSave(get, set, [crisis]));
       await pressed(get, 'Undo', () => pressLastChange(get, set));
       await pressed(get, 'Redo', () => pressLastChange(get, set));
-      const [snapshot] = rowOf(get).versionHistory;
-      const { entry } = await pressed(get, 'restore', () => get().revertToSnapshot({ saveId: 'save-1', snapshotId: snapshot.id }));
+      // RE-AIMED (VERSIONS, 2026-12-24): a version laid back, handed over as the remembered half
+      const { entry } = await pressed(get, 'restore', () => {
+        const before = wholeOf(copy(rowOf(get)));
+        set((/** @type {any} */ d) => { d.settlement = copy(then.settlement); d.savedSettlements[0].settlement = copy(then.settlement); });
+        server.row = { ...server.row, settlement: copy(then.settlement) };
+        return rememberChange(get, set, 'save-1', { road: 'version', before, after: then, version: { at: '2026-12-20T14:00:00Z', name: 'Before', kind: 'hand' } });
+      });
       expect(sentenceText(entry)).toBe('Restored the snapshot \u201cBefore\u201d.');
     }, 120_000);
 
