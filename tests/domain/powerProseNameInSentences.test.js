@@ -61,8 +61,8 @@ const TOWNS = {
   // r2r-metropolis-8, goal and quarrel in one town; no r2r-metropolis of 0 to 199 holds claimants now, so the family is the one born
   // with no successor to the seat, and the goal and the quarrel are read in a town each
   'r2s-succession_void-metropolis-27': 'goal (Noble Claimant (Senior Line) / (Reform Line))',
-  // RE-AIMED 2026-12-24 (RANKS: a quarrel's two powers follow what the institutions give): was metropolis-156, and no r2s-succession_void-metropolis of 300 has a
-  // claimant's quarrel now; the lowest r2s-succession_void-city that has
+  // RE-AIMED 2026-12-24 (RANKS: a quarrel's two powers follow what the institutions give): was metropolis-156, and the family of the metropolis was searched without finding a
+  // claimant's quarrel; the lowest r2s-succession_void-city that has
   'r2s-succession_void-city-55': 'quarrel (Noble Claimant (Senior Line) / (Reform Line))',
   'r2r-metropolis-60': 'goal (Crown Creditors (Noble Coalition))',
   // RE-ANCHORED 2026-12-21 (the births re-deal the same seed; the chair's ruling D): metropolis-0 no longer names the

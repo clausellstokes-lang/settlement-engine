@@ -30,7 +30,7 @@ function born(seed) {
 
 /** [town, the line that must not print, what prints in its place] */
 const ROWS = /** @type {Array<[string, string, string]>} */ ([
-  // RE-AIMED 2026-12-24 (RANKS: the final places re-deal who is tied to whom): was r2r-hamlet-44, Yamazaki Tamayo and Yamauchi Kumiko; no r2r-hamlet of 700, r2r-village of 900 or r2r-thorp of 1,000 prints the twin, and this is the lowest r2r-town that does
+  // RE-AIMED 2026-12-24 (RANKS: the final places re-deal who is tied to whom): was r2r-hamlet-44, Yamazaki Tamayo and Yamauchi Kumiko; the search of the smaller sizes found no twin, and this is the lowest r2r-town that prints it
   ['r2r-town-105', 'Xue Wu has asked Dai Tianmei for a vote against', 'Xue Wu has asked Dai Tianmei for a favour against her own interests. It is the first payment Xue Wu has asked for.'], // NAMES-1 (CN2): the second mention a pronoun
   // RE-PICKED BY THE PREMISE (TIES 1, the owner's order of 2026-12-21: no kind of tie takes more than a quarter of a town's
   // ties): r2r-village-0 and r2r-hamlet-36 each held one kind twice among fewer than eight ties, so the cap re-picks a tie

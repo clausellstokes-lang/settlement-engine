@@ -152,7 +152,7 @@ describe('(a) the four containing shapes, every power of three corpus births, th
 describe('(b) READER 124d\'s witnesses, word for word', () => {
   // RE-KEYED 2026-12-23 (RUN 20; the forge's figures set for the opening): was dp-hamlet-0 (the goal of Ulita Alexeyeva's name), where no Elder
   // Council stands now; the lowest plan-C hamlet where a goal wins people in the Elder Council
-  // RE-AIMED 2026-12-24 (RANKS: the goals of rank follow the final places): was dp-hamlet-97, and no dp-hamlet of 260 draws that line on an Elder Council now;
+  // RE-AIMED 2026-12-24 (RANKS: the goals of rank follow the final places): was dp-hamlet-97, whose goal is another line now, and the family's search found that line on no Elder Council;
   // the lowest whose goal names the Elder Council, on another line of the same pool
   test('C dp-hamlet-25: "Elder Council" in a goal, under each shape', async () => {
     const rec = born['dp-hamlet-25'];
