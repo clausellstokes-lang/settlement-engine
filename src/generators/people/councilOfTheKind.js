@@ -8,7 +8,7 @@
  *
  * A governing power whose line claims ONE kind (D-1's table, `powerStrata.js :: claimedKindsOf`) and whose three hold fewer
  * than two of that kind (by the card's category, `ofClaimedKind`: D-1's own reading) takes its own members of the kind
- * (veiled houses aside; heaviest house, then share, then roster order) into its non-kind ROLLED seats, from the third upward,
+ * (veiled houses aside; heaviest house, then share, then roster order) into its seats of another kind, from the third upward,
  * as far as its members allow: never a seat a floor gave (castPowers I-5, a law; the chair's floor ruling). A three already
  * mostly of the kind is untouched.
  */
@@ -17,7 +17,7 @@ import { ofClaimedKind } from '../../domain/dossier/powerStrata.js';
 /** @typedef {{ card: Record<string, any>, share: number, weight: number | null, at: number }} KindMember */
 
 /**
- * Seats the claimed kind in the rolled seats, in place (`chosen` and `remaining` are the deal's own arrays).
+ * Seats the claimed kind in the seats no floor gave, in place (`chosen` and `remaining` are the deal's own arrays).
  * @param {KindMember[]} chosen the three as dealt, first seat first
  * @param {KindMember[]} remaining the power's unseated members
  * @param {ReadonlyArray<string> | null} claimed the kinds the governing line claims (null: no claim, nothing to do)

@@ -25,9 +25,10 @@
  * The governing power is never minted here: its face is the seat. Recruiting from the
  * default-share faces is refused.
  *
- * THE THREE (R-P5). Within each power, a weighted roll WITHOUT replacement on the power's own
- * keyed fork (`people-powers::ranks::<power slug>`), weight = landed share × house weight (0.5
- * for weight 0; a minted face 1), under two floors: FLOOR 1 — the governing power's first is the
+ * THE THREE (R-P5). Within each power its members stand in the order of what their institutions give
+ * it (the owner's order of 2026-12-23; no draw): landed share × house weight (0.5 for weight 0; a
+ * minted face 1), a hidden agent's times the guild's push, a key only between equals. Two floors
+ * stand above it: FLOOR 1 — the governing power's first is the
  * seat's face; FLOOR 2 — a non-governing power's first, and the governing power's second, is
  * the highest-weight member house whose LARGEST share lands on the power (ties by share, then
  * roster order). Up to three; a power ranks the faces it has — three, two, one, none. No
@@ -40,6 +41,7 @@
  * the same roster, powers and stream give the same memberships and ranks.
  */
 
+import { fnv1a32 } from '../../kernel/proseHash.js';
 import { slugify } from '../../kernel/slugify.js';
 import { backingArchetypeOf, dealDoubledNiches, houseOwnBacksOf, RULER_KINDS } from '../../domain/dossier/powerSupport.js';
 import { backingRowFor } from '../../data/institutionBacking.js';
@@ -64,7 +66,7 @@ import { isSeatVacant } from '../../domain/people/seatKeeper.js';
 import { crimeFactionNameOf, crimeSignalOf, withTownsOwnUnderworld } from '../../domain/crimeSignal.js';
 import { coupContenders } from '../../domain/rulingPowerCoup.js';
 
-/** The keyed fork the late mints and the ranks draw under (declared in the fork census). */
+/** The keyed fork the late mints draw under (declared in the fork census). */
 export const POWERS_FORK_LABEL = 'people-powers';
 /** The one `other` mint's id prefix (owned by people/mintTitles.js; the mint is born in representatives.js). */
 export { OTHER_CARD_PREFIX };
@@ -72,7 +74,7 @@ export { OTHER_CARD_PREFIX };
 /**
  * THE DIALS of the powers' people (R-P5), a tuning table so the register names them (DRAFT rows in
  * tests/lint/.tuning-register.json until the owner signs the estate): the three ranks a power
- * seats, and the roll weight a weight-0 house carries (the brief: "0.5 for weight 0").
+ * seats, and what a weight-0 house counts for in their order (the brief: "0.5 for weight 0").
  */
 export const CAST_POWERS_TUNING = Object.freeze({ RANKS: 3, WEIGHT_ZERO_HOUSE: 0.5 });
 export const RANKS = CAST_POWERS_TUNING.RANKS;
@@ -98,7 +100,7 @@ export const NOBLE_BODY_FACE = Object.freeze({
  * guild and scaling with the thieves guild influence abd strenght abd amount or quality of organized
  * crime, they would try to push that individual to higher ranks within their respective powers. It may
  * not get them to the top three to be a face it it may that simply depends on the ranks after the maths."
- * A multiplier on a hidden agent's ROLL weight in each of its LEGITIMATE powers, a sum with a final clamp
+ * A multiplier on what a hidden agent's house gives each of its LEGITIMATE powers, a sum with a final clamp
  * (corruption.js's pressure-cap style):
  *   push = clamp(1 + strength·n01(criminalStrength ÷ strengthFull) + organized·organizedCrime, 1, max)
  * `criminalStrength` the points of `allegiance.power` (0 where the allegiance names no criminal power),
@@ -144,11 +146,11 @@ const powerSlug = (name) => slugify(name, { sep: '_', max: 60, fallback: 'power'
 const round4 = (x) => Math.round(x * 10000) / 10000;
 
 /**
- * The roll weight of a member: landed share × house weight, 0.5 for a weight-0 house, 1 for a
+ * What a member's institution gives a power: landed share × house weight, 0.5 for a weight-0 house, 1 for a
  * minted face (R-P5).
  * @param {number} share @param {number | null} weight null for a minted face
  */
-export function rollWeightOf(share, weight) {
+export function givenBy(share, weight) {
   const w = weight === null ? 1 : (weight === 0 ? CAST_POWERS_TUNING.WEIGHT_ZERO_HOUSE : weight);
   return share * w;
 }
@@ -172,7 +174,7 @@ export function rollWeightOf(share, weight) {
  * @param {Record<string, any>} settlement the settlement-shaped object at the coherence seam
  *   (tier, institutions, powerStructure, economicState, config, _userEdits for the DM's `backs`)
  * @param {Array<Record<string, any>>} cards the cast as born (step 2)
- * @param {{ fork: (label: string) => any } | null} rng the seam's stream; null ranks by weight alone, no roll
+ * @param {{ fork: (label: string) => any } | null} rng the seam's stream (the late mints'; the ranks take none)
  * @param {unknown} [seed] the record's `_seed`, the salt of a veiled mint's opaque id (FIX-PUBLIC-VEIL)
  * @returns {Array<Record<string, any>>}
  */
@@ -183,7 +185,7 @@ export function assignCastPowers(settlement, cards, rng, seed = settlement?._see
 
 /**
  * @typedef {{ powers: string[], members: Map<string, Member[]>, governing: string | null,
- *   seatKey: string | null, rankStream: any }} RankPlan
+ *   seatKey: string | null }} RankPlan
  * @typedef {{ all: Array<Record<string, any>>, plan: RankPlan | null }} Landed
  */
 
@@ -208,7 +210,7 @@ class CarriedSecrets extends Set {
 
 /**
  * A1 — LAND: every card's memberships (rank null) from the backing catalogue, the minted seat's,
- * and the `other` mints (R-P3, R-P4). Mints every fork of `people-powers` (mint, ranks, hooks) in
+ * and the `other` mints (R-P3, R-P4). Mints every fork of `people-powers` (mint, hooks) in
  * the order the one function minted them. `plan` is null where nothing ranks (no power, no cast).
  *
  * @param {Record<string, any>} settlement @param {Array<Record<string, any>>} cards
@@ -231,7 +233,6 @@ export function landMemberships(settlement, cards, rng, seed = settlement?._seed
   // ONE mint per label (the fork census counts every stream minted): the two families are forked
   // once here and keyed per power below, never re-forked inside a loop.
   const mintStream = stream ? stream.fork('mint') : null;
-  const rankStream = stream ? stream.fork('ranks') : null;
   // the minted faces' ONE hook each (PEOPLE-3 HOOKS): `people-powers::people-hooks::<card id>`
   const hookStream = stream ? stream.fork(HOOKS_FORK_LABEL) : null;
   const byHouse = dealDoubledNiches(settlement, houseOwnBacksOf(settlement)); // who is a member: the houses' own rows, before the base and any push
@@ -381,7 +382,7 @@ export function landMemberships(settlement, cards, rng, seed = settlement?._seed
     drawCardHooks(unhooked, (card) => mintHookPools.get(card.id) || 'other', hookStream, npcConfig, hookRegistry, { worldLaw, institutions, tier });
   }
   const all = lateMints.length ? [...cards, ...lateMints] : cards;
-  return { all, plan: { powers, members, governing, seatKey, rankStream } };
+  return { all, plan: { powers, members, governing, seatKey } };
 }
 
 /**
@@ -412,7 +413,7 @@ export function rankPowers(settlement, landed, pushTuning = GUILD_PUSH_TUNING) {
   // before anything reads a rank: a temperament its own secret denies yields (npcData.js :: temperamentYieldsToSecret). No draw.
   if (Array.isArray(all)) for (const card of all) temperamentYieldsToSecret(card);
   if (!plan) return all;
-  const { powers, members, governing, seatKey, rankStream } = plan;
+  const { powers, members, governing, seatKey } = plan;
   // THE GUILD'S PUSH (car 2, A3): read once per town; a criminal power's own deal is never pushed
   const factions = Array.isArray(settlement?.powerStructure?.factions) ? settlement.powerStructure.factions : [];
   const criminalPowers = new Set(factions.filter((f) => isCriminalPower(f)).map((f) => nameOf(f)));
@@ -478,19 +479,16 @@ export function rankPowers(settlement, landed, pushTuning = GUILD_PUSH_TUNING) {
         .sort((x, y) => (y.weight - x.weight) || (y.share - x.share) || (x.at - y.at))[0];
       take(landmark);
     }
-    // the roll, without replacement, on the power's own fork — each agent's weight × the guild's push in a
-    // legitimate power (car 2, J-11: the floors above sorted on raw house weight and never read it)
     const floored = chosen.length; // FAITH-CURE D-4 (b), the floor fix: the seats the floors gave, which the pass below never takes
-    const fork = rankStream ? rankStream.fork(powerSlug(power)) : null;
+    // THE PLACES LEFT go by what each member's institution gives this power, an agent's times the guild's push in a legitimate
+    // power (the floors above sorted on raw house weight and never read it): who gives more stands higher. Between equals a key.
     const pushed = !criminalPowers.has(power);
-    while (chosen.length < RANKS && remaining.length) {
-      const weights = remaining.map((m) => Math.max(rollWeightOf(m.share, m.weight) * (pushed ? pushOf(m.card) : 1), 1e-6));
-      const pick = fork ? fork.weightedPick(remaining, weights) : remaining[0];
-      take(pick);
-    }
+    const line = remaining.map((m) => ({ m, gives: givenBy(m.share, m.weight) * (pushed ? pushOf(m.card) : 1), lot: fnv1a32(`${settlement?._seed ?? ''}::${power}::${m.card.id}`) }))
+      .sort((x, y) => (y.gives - x.gives) || (x.lot - y.lot));
+    for (const { m } of line.slice(0, RANKS - chosen.length)) take(m);
     // FAITH-CURE D-4 (b) (the owner's word of 2026-12-05, "fix those 10 before the release"; the chair's ruling (b); vetoable
     // by the owner): a governing power whose line claims ONE kind (D-1's table, powerStrata.js :: claimedKindsOf) and whose
-    // three, dealt as above, hold fewer than two of that kind takes its own members of the kind into its non-kind ROLLED seats
+    // three, seated as above, hold fewer than two of that kind takes its own members of the kind into its other-kind seats
     // (never a seat a floor gave: castPowers I-5, a law; the chair's floor ruling). The pass is councilOfTheKind.js ::
     // seatTheClaimedKind (its own module, so a reader counts what it did: the chair's U-ARM ruling). Here, before a rank is
     // written and before the importance band below reads it, so every later draw is made from these seats.
