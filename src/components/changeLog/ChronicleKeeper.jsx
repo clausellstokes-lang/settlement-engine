@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { useStore } from '../../store/index.js';
 import { viewerOf } from '../../store/lastChangeReads.js';
 import { waitingIn } from '../../lib/changesWaiting.js';
+import { loadCampaignRuntimeView } from '../../store/campaignRuntimeView.js';
 import { resumeLines } from '../../store/lineAfter.js';
 import { handReader } from './pagesReader.js';
 
@@ -10,7 +11,10 @@ import { handReader } from './pagesReader.js';
  * once the account is known, and again when the connection comes back, whatever an earlier visit left in this browser is taken up: an entry not sent,
  * a change whose pages were not read, a minute's quick presses. Where nothing waits nothing is asked for. It draws nothing.
  */
-handReader(() => import('./readPages.jsx'));
+/** The dossier is drawn only where the campaigns' own code stands, as every page of a settlement is (store/campaignRuntimeView.js). @template T @param {() => Promise<T>} importer @returns {() => Promise<T>} */
+const campaignLazy = (importer) => () => loadCampaignRuntimeView(useStore, importer);
+const readPages = campaignLazy(() => import('./readPages.jsx'));
+handReader(readPages);
 
 const waits = (/** @type {string | null} */ ownerId) => /** @type {const} */ (['sending', 'reading', 'gathering']).some((box) => waitingIn(box, ownerId).length > 0);
 

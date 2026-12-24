@@ -604,7 +604,7 @@ const ROUTE_BASELINE = Object.freeze({
   // (shell) floored 128 -> 135 (W2-SURVEYOR, the chair's ruling: the Interview keeps a way in
   // BY PHRASE, so the door mounts InterviewPanel again and its SEVEN floored sites return; the
   // U1 note's "eight" counted the shell's retired route hint with them). `bare` holds.
-  '(shell)':                { roots: 1, files: 61, floored: 107, ruled: 2, bare: 0 }, // 108 -> 107 (MESSAGES 2, 2026-12-23: the red circle of the unread number is gone, its sized line with it). 127 -> 108 (RUN 2, 2026-12-22); 130 -> 127 (FIX 1, re-banked on join 27: fell, no file collapsed and no bare rose)
+  '(shell)':                { roots: 1, files: 328, floored: 305, ruled: 3, bare: 0 }, // 107 -> 305 and ruled 2 -> 3 (CHRONICLE 2, 2026-12-24): the frame hands the Chronicle the reader of the dossier's pages, which draws them where nobody sees them; no new line of the shell's own. 108 -> 107 (MESSAGES 2, 2026-12-23: the red circle of the unread number is gone, its sized line with it). 127 -> 108 (RUN 2, 2026-12-22); 130 -> 127 (FIX 1, re-banked on join 27: fell, no file collapsed and no bare rose)
 });
 
 /**

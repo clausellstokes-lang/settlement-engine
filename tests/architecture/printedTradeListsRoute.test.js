@@ -47,6 +47,9 @@ const ALLOWED = /** @type {ReadonlyArray<[string, string, string]>} */ ([
   ['src/components/townPages/heldNames.js', "side === 'export' ? [eco.primaryExports, 'exports'] : [eco.primaryImports", 'the stored labels a removal is keyed by, kept to those the printed lists show (tradeListsAsPrinted, the line below it; all of them where a stop of trade prints a side empty), each named by the page\'s own word (tradePillWord, goodNamePrinted)'],
   ['src/components/townPages/heldNames.js', "tradePillWord(label, side === 'primaryExports'", 'the side\'s key in a test, not a read: the good is named by the page\'s own word'],
   ['src/components/townPages/heldNames.js', "...goods('primaryExports'), ...goods('primaryImports')", 'a COMPARISON, not a print of the list: the goods that stood before a removal and do not after it, each named by the page\'s own word'],
+  // the Chronicle (CHRONICLE 2): what an entry says went or came of the pages' own lists is read off the pages themselves
+  ['src/components/changeLog/changeFacts.js', "...run(list(s?.economicState?.primaryExports)", 'a COMPARISON, not a print of the list: the goods that came to the settlement or left it with a change, each named by the page\'s own word (goodNamePrinted)'],
+  ['src/components/changeLog/changeFacts.js', "...run(list(s?.economicState?.primaryImports)", 'the same of the other side'],
 ]);
 
 /** @param {string} dir @returns {string[]} */
