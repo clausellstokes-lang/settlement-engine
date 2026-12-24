@@ -126,7 +126,7 @@ describe('several chosen', () => {
     const parts = () => [...c.querySelectorAll('.tp-changes .tp-changes__part')].map((p) => [p.querySelector('.tp-changes__label').textContent, p.querySelector('.tp-changes__run').textContent]);
     const before = parts();
     expect(before.length, 'NOT VACUOUS: something follows').toBeGreaterThan(0);
-    expect(before.map(([label]) => label)).toEqual(['Who rules', 'Government', 'Ruler', 'Also added', 'Also removed', 'Pages that change', 'Left as it was'].filter((l) => before.some(([label]) => label === l)));
+    expect(before.map(([label]) => label)).toEqual(['Who rules', 'Government', 'Ruler', 'Also added', 'Also removed', 'Pages that change', 'What is left'].filter((l) => before.some(([label]) => label === l)));
     for (const id of [a, b, d]) for (const [, run] of before) expect(run.split(', '), 'the page shows the choice itself').not.toContain(names[id]); // anchored: the same runs are read from the column's parts, found non-empty above
     expect(c.querySelector('[data-town-may-stop]'), 'no red name is chosen').toBeNull();
     // another size: the names are not listed, what they change still is

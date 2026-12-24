@@ -73,7 +73,7 @@ test('"Yes" tells, "No" throws it away; Save writes the record, then takes the w
   page.press('Yes');
   await page.ready();
   expect(page.container.querySelector('.tp-changes').textContent).toContain('Pages that changeHistory');
-  expect(page.container.querySelector('[data-town-left]').textContent).toContain(`Your own words on ${event.name} are deleted too.`);
+  expect(page.container.querySelector('[data-town-also="removed"]').textContent).toContain(`Your own words on ${event.name}`);
   page.press('No');
   await waitFor(() => expect(watch.store.getState().townEdit).toBeNull());
   expect([watch.writes, page.container.querySelector('.tp-changes')]).toEqual([[], null]);

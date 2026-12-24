@@ -22,7 +22,7 @@ import { useDeletePart } from '../townPages/useDeletePart.js';
 import { usePairChoice } from '../townPages/usePairChoice.js';
 import PairChoices from '../townPages/PairChoices.jsx';
 import { calledAt } from './calledBy.js';
-import { TOWN_PAGE_WORDS as W, refusalLine } from '../../copy/townPages.js';
+import { TOWN_PAGE_WORDS as W, refusalLine, deletedOnSaveLine } from '../../copy/townPages.js';
 import { partWordsShown } from '../../domain/editKit/partWordsShown.js';
 import { headIn } from '../../design/organic/deviceChoices.js';
 import { sanitizeGalleryHtml } from '../../lib/sanitizeGalleryHtml.js';
@@ -315,6 +315,8 @@ export default function EditingPage({ address, saveId = null }) {
   const turn = asked.of === forField ? asked.turn : 0;
   const [ready, setReady] = useState(/** @type {{ of: string, lead: string|null, texts: any[], more: boolean }|null} */ (null));
   const want = `${forField}|${turn}`;
+  /** The label over a field, numbered where several of its kind stand. @param {{ field: any[], lead?: string }} f */
+  const leadOf = (f) => (fields.filter((g) => g.field[0] === f.field[0]).length > 1 ? fieldName(f.field, f.lead) : f.lead);
   // each list once: the field that is come back to has the list it had, and one of a list pressed changes nothing in it
   const lists = useRef({ record: kit.record, by: new Map() });
   useEffect(() => {
@@ -327,7 +329,7 @@ export default function EditingPage({ address, saveId = null }) {
     const answer = (/** @type {{ texts: any[], more: boolean }} */ got) => {
       // a text that fills this one field is headed by the field's name; one that fills several is the page's one choice
       const alone = got.texts.every((text) => laysOf(text).length === 1);
-      by.set(want, { of: want, lead: alone && at.lead ? `${at.lead.charAt(0)}${at.lead.slice(1).toLowerCase()}` : null, ...got });
+      by.set(want, { of: want, lead: alone && at.lead ? `${leadOf(at).charAt(0)}${leadOf(at).slice(1).toLowerCase()}` : null, ...got });
       if (live) setReady(by.get(want));
     };
     // what the dossier says already is offered nowhere: the record's words, and the maker's own on its other parts
@@ -445,7 +447,7 @@ export default function EditingPage({ address, saveId = null }) {
                 autoFocus />
               <Button variant="ghost" className="ek-tool" aria-label="Apply link" title="Apply link" onMouseDown={(e) => { e.preventDefault(); applyLink(); }}
                 onClick={(e) => { if (e.detail === 0) applyLink(); }}><span aria-hidden="true"><ApplyMark /></span></Button>
-              <Button variant="ghost" className="ek-tool" aria-label="Cancel" title="Cancel" onMouseDown={(e) => { e.preventDefault(); setLinkOpen(false); }}
+              <Button variant="ghost" className="ek-tool" aria-label="Cancel link" title="Cancel link" onMouseDown={(e) => { e.preventDefault(); setLinkOpen(false); }}
                 onClick={(e) => { if (e.detail === 0) setLinkOpen(false); }}><span aria-hidden="true"><CancelMark /></span></Button>
             </span>
           )}
@@ -461,7 +463,7 @@ export default function EditingPage({ address, saveId = null }) {
               const k = f.field.join('.');
               return (
                 <div key={k} className="ek-page__line">
-                  {f.lead && <span className="ek-page__lead">{f.lead}</span>}
+                  {f.lead && <span className="ek-page__lead">{leadOf(f)}</span>}
                   <EditingField ref={(r) => { refs.current[k] = r; }} id={`ek-field-${k}`} name={fieldName(f.field, f.lead)} state={now[k] ?? start[k].state}
                     seed={seeds[k] || 0} maker={makerAt(k)} onFocus={() => setActive(k)} onPutBack={() => putBack(k)}
                     onChange={(html) => setField(k, { html })} hash={hash} names={names} onFound={(words, length) => putName(k, words, length)} />
@@ -480,6 +482,7 @@ export default function EditingPage({ address, saveId = null }) {
                 onChoose={(yes) => { if (yes) tie?.rest(); void whole.choose(yes); if (!yes) tie?.wake(); }} />
                 : <DeleteChoice question={PAGE_WORDS.deleteWords} yes={allGone} disabled={saving} onChoose={onDelete} />}
               {!whole && allGone && <p className="ek-page__note" role="status">{PAGE_WORDS.wordsGo}</p>}
+              {whole?.yes && <p className="ek-page__note" role="status">{deletedOnSaveLine(removalStepOf(address)?.kind || '', named)}</p>}
               {whole?.told && <><h4 className="tp-changes__head">{W.changes}</h4><WhatChanges told={whole.told} /></>}
             </section>
           )}

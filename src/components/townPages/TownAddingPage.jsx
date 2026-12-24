@@ -30,7 +30,7 @@ import TownRumoursPage from './TownRumoursPage.jsx'; // RUMOURS EDIT 1
 import { institutionGroups, goodGroups, oneRun, saidOnce } from './addingGroups.js';
 import { Names, Told, RedKey } from './AddingNames.jsx';
 import { useTeller } from './useTeller.js';
-import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js';
+import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js'; import { tradeMarkOf } from '../../domain/display/tradeListDisplay.js';
 import { goodListed, heldGoods } from '../../domain/townEdit/goodsListed.js';
 import { reconcileTradeLists } from '../../domain/region/goodsCatalog.js';
 import { useChosenSteps, tellTogether } from './useChosenSteps.js';
@@ -103,7 +103,7 @@ function factRows(choice) {
     [PEOPLE_LABEL, typeof people === 'number' ? peopleValue(people) : ''],
     ['Priority', f.priority ? cap(f.priority) : ''],
     // no share and no rank is printed beside these, so each run stands A to Z by the word printed
-    ['Backing', f.backing ? aToZ(f.backing.map((b) => cap(b.archetype))).join(', ') : ''],
+    ['Backs', f.backing ? aToZ(f.backing.map((b) => cap(b.archetype))).join(', ') : ''],
     ['Services', f.services ? aToZ(f.services.map((s) => institutionDisplayName(s))).join(', ') : ''],
     ['Flows into', f.flowsInto ? aToZ(f.flowsInto.map((good) => String(goodNamePrinted(good)))).join(', ') : ''],
   ].filter(([, value]) => value));
@@ -125,6 +125,9 @@ const isChoice = (thing, change) => {
   if (change.kind === 'add-crisis') return thing?.kind === 'crisis' && thing.type === change.type;
   return `add-${thing?.kind}` === change.kind && String(thing.label).toLowerCase() === String(change.label).toLowerCase();
 };
+
+/** The import that stands in an export's way, as a sentence names it. @param {string} label */
+const importNamed = (label) => { const said = String(goodNamePrinted(tradeMarkOf(label).label)); return `${said.charAt(0).toLowerCase()}${said.slice(1)}`; };
 
 /**
  * THE PAGE FOR A KIND: a person's one page (TOWN PAGES 4) for `person` (a new person, from the plus on the NPCs page) and
@@ -196,7 +199,7 @@ function AddingPage({ kind, saveId, onClose }) {
     // THE LISTS (rows 408, 414 and 422): what can be carried, each good once
     const has = heldGoods(base);
     // AN EXPORT OF WHAT THE SETTLEMENT IMPORTS never enters the exports (row 416): the column says so of its name, which stands in red
-    const barred = (of, r) => of === 'export' && !reconcileTradeLists([r.label], has.imports).length;
+    const barred = (of, r) => (of === 'export' ? has.imports.find((held) => !reconcileTradeLists([r.label], [held]).length) || '' : '');
     const good = (of, r) => ({ key: `${of}:${r.label}`, name: String(goodNamePrinted(r.label)), fits: r.fit.fits && !barred(of, r), barred: barred(of, r), side: of, label: r.label, row: r, change: { kind: `add-${of}`, label: r.label } });
     return [...held, ...other([...goodChoices(base).groups.flatMap((g) => g.rows).filter((r) => goodListed(r.label, 'export', has.exports)).map((r) => good('export', r)),
       ...importChoices().filter((label) => goodListed(label, 'import', has.imports)).map((label) => ({ label, fit: importFit(base, label) })).filter((r) => !r.fit.reasons.some((x) => x.code === 'already-held')).map((r) => good('import', r))])];
@@ -291,7 +294,7 @@ function AddingPage({ kind, saveId, onClose }) {
     if (kind === 'crisis') return { name, desc: r.note, needs: saidOnce(r.fit.reasons.map((x) => crisisReasonSentence(x, { ...townFacts, crisis: r.type }))), notes: r.hook ? [`${W.atTable} ${r.hook}`] : [], facts: [] };
     if (kind === 'trade') {
       const [reason, fact] = entry.side === 'import' ? [importReasonSentence, importFactSentence] : [goodReasonSentence, goodFactSentence];
-      return { name, needs: saidOnce([...r.fit.reasons.map((x) => reason(x, townFacts)), entry.barred ? goodImportedSentence(town, name) : null]), notes: saidOnce((r.fit.facts || []).map((f) => fact(f, townFacts))), facts: [] };
+      return { name, needs: saidOnce([...r.fit.reasons.map((x) => reason(x, townFacts)), entry.barred ? goodImportedSentence(town, importNamed(entry.barred)) : null]), notes: saidOnce((r.fit.facts || []).map((f) => fact(f, townFacts))), facts: [] };
     }
     return { name, desc: descOf(r), needs: saidOnce(oneLinePerFact(r.fit.reasons, fitContext(r)).map((x) => reasonSentence(x, fitContext(r)))),
       notes: saidOnce([r.required ? W.coreTitle : null, takesInSentence(r.absorbs.takesIn.filter((n) => !n.protected).map((n) => n.name), base, r.name)]), facts: factRows(r) };

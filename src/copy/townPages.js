@@ -37,7 +37,7 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   savePlaceRow: 'When you\u2019re done, press Actions, then Save.',
   savePlaceNames: 'Press a name to add or remove it.',
   savePlaceSliders: 'Move the sliders.',
-  savePlaceAdd: 'Press Add first.',
+  savePlaceAdd: 'Choose a role, then press Add.',
   saving: 'Saving\u2026',
   cancel: 'Cancel',
   add: 'Add',
@@ -56,7 +56,7 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   // THE NAMES IN RED, said once at the head of a page's names (LISTS 1); only the middle words are in red
   redKeyBefore: 'An ink blot marks what {town} has. Names ',
   redKeyRed: 'in red',
-  redKeyAfter: ' are not normally forged here.',
+  redKeyAfter: ' would not normally be here.',
   // A TIE'S PAGE (R115; the owner's words of about 16:01 UTC on 2026-12-22: "which NPCs have what kind of relationship with who"): its second
   // part and the one line at the head of the kinds, only its middle words in red; the spoken names of the two lines under "NPCs"
   tieKind: 'Kind of tie',
@@ -70,6 +70,7 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   conflictSecond: 'Second power',
   sides: 'Exports or imports', // the spoken name of the row that picks the side of trade
   nothingChosen: 'Nothing changes yet.',
+  nothingElse: 'Nothing else changes.',
   alsoAdded: 'Also added',
   size: 'Size',
   coreTitle: 'Stands in almost every settlement of its size.',
@@ -90,7 +91,7 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   changed: 'Changed',
   pagesChange: 'Pages that change', // over a list of the dossier's pages (WhatChanges.jsx)
   removed: 'Removed',
-  leftAsItWas: 'Left as it was',
+  leftAsItWas: 'What is left',
   leaveTitle: 'Leave this page?',
   leaveBody: 'Your changes are not saved and will be lost.',
   keep: 'Keep editing',
@@ -192,6 +193,11 @@ export const deleteQuestion = (name) => `Are you sure you want to delete ${name}
 const THIS_PART = Object.freeze({ 'remove-event': 'this event', 'remove-tension': 'this tension', 'remove-tie': 'this tie', 'remove-quarrel': 'this conflict' });
 /** @param {string} kind the removal's word @param {string} [name] */
 export const deletePartQuestion = (kind, name) => deleteQuestion(name || THIS_PART[/** @type {keyof typeof THIS_PART} */ (kind)] || 'this');
+/** After "Yes" under "Delete": the thing by its name, else by its kind. @param {string} kind the removal's word @param {string} [name] */
+export const deletedOnSaveLine = (kind, name) => {
+  const thing = name || THIS_PART[/** @type {keyof typeof THIS_PART} */ (kind)] || 'this';
+  return `${thing.charAt(0).toUpperCase()}${thing.slice(1)} is deleted when you save.`;
+};
 /** A choice that has left with an earlier one (REMOVING 1). @param {string} town */
 export const goneAlready = (town) => `This is no longer in ${town}.`;
 /** The people still listed in a power that is gone, one line a power (row 374). @param {string} power @param {number} n */
@@ -229,7 +235,7 @@ export const outranksLine = (power) => `${power}: now above the ruler`;
 export const legitimacyLine = (rises, word) => `${rises ? PROJECTION_WORDS.legitimacyRises : PROJECTION_WORDS.legitimacyFalls}${word ? nowWord(word) : ''}`;
 
 /** A NAME IN RED AS SPOKEN: the colour's meaning in words (LISTS 1). @param {string} name */
-export const notForgedSpoken = (name) => `${name}, not normally forged here`;
+export const notForgedSpoken = (name) => `${name}, not normally here`;
 /** Under "What changes", only while a name in red is chosen (LISTS 1). @param {string} town */
 export const mayStopLine = (town) => `Parts of ${town} may stop adding up.`;
 
@@ -248,7 +254,7 @@ const SENTENCE_PARTS = /^(?:npcs|history|relationships|conflicts|powerStructure|
  * of one; what is said of the settlement itself is a sentence. A line that reports a change names the page it changed under "Changed".
  * `thing` is already named as the page prints it. The two lines about a Regenerate print nothing (the control is gone).
  * @param {string} cause @param {string} thing @param {string} town the town's name @param {string} [where] the line's `where`
- * @returns {null | { changed: string } | { left: string } | { gone: string } | { warn: string }}
+ * @returns {null | { changed: string } | { removed: string } | { left: string } | { gone: string } | { warn: string }}
  */
 export function leftPlace(cause, thing, town, where = '') {
   switch (cause) {
@@ -258,11 +264,11 @@ export function leftPlace(cause, thing, town, where = '') {
     case 'service_gone': return { changed: 'Services' };
     // the seat of government passed to another holder: a change of Power
     case 'seat_passed': return { changed: 'Power' };
-    case 'power_without_member': return { left: `${thing}, now with no members` };
+    case 'power_without_member': return { left: `${thing}, with no members` };
     // the people listed in one power that is gone are one line, by the power (row 374)
     case 'membership_power_gone': return where ? { gone: where } : { left: `${thing}, listed in a power that is gone` };
     case 'not_taken_in': return { left: `${thing}, not taken in` };
-    case 'seat_empty': return { left: `The seat of government in ${town} stays empty.` };
+    case 'seat_empty': return { left: `The seat of government in ${town} is left empty.` };
     case 'name_still_stands': return { left: 'Some words still mention what was taken in.' };
     // WHAT A REMOVAL LEAVES (REMOVING 1, (c)): where the names still stand is told by the page itself (`stillNamedLine`)
     case 'still_names':
@@ -271,13 +277,13 @@ export function leftPlace(cause, thing, town, where = '') {
     case 'income_still_names':
     case 'words_name_removed': return null;
     // WHAT AN ADD LEAVES, told since the same page adds
-    case 'not_in_income': return { left: `${thing}, which brings in no income yet` };
+    case 'not_in_income': return { left: `${thing}, which brings in no income` };
     case 'folded_under': return { left: `${thing}, listed under another name of the same good` };
-    case 'beyond_cap': return { left: `${thing}, not shown, because the list is full` };
+    case 'beyond_cap': return { left: `${thing}, not shown on Economics` };
     case 'lever_lost': return { changed: 'Crisis' };
-    case 'no_member': return { left: `${thing}, now with no members` };
+    case 'no_member': return { left: `${thing}, with no members` };
     case 'no_face': return { left: `${thing}, now without an NPC` };
-    case 'power_faces_not_made': return { left: `${thing}, still without an NPC` };
+    case 'power_faces_not_made': return null; // a power with nobody in it is told by "with no members"
     case 'placeless': return { left: `${thing}, now with no institution` };
     case 'stand_in_left': return { left: `${thing}, though the crisis is over` };
     case 'handler_none': return { left: `${thing}, who still answers to someone in secret, with nobody between them` };
@@ -286,13 +292,13 @@ export function leftPlace(cause, thing, town, where = '') {
     case 'lever_empty': return { left: `${where.slice(where.indexOf(':') + 1)}, still counted in the crisis, with nobody to speak for it` };
     case 'no_market': return { left: `${town} is left with no market.` };
     case 'no_civic_seat': return { left: `${town} is left with no house of government.` };
-    case 'history_held': return { left: `The history of ${town} stays as it was.` };
+    case 'history_held': return { left: `The past events of ${town} stay.` };
     case 'not_redealt': return { left: `The other NPCs of ${town} stay.` };
     case 'words_name_gone': return { left: thing ? `Some words on ${thing} still mention what you removed.` : 'Some words still mention what you removed.' };
-    case 'makers_words_on_removed': return { left: `Your own words on ${thing || 'it'} are deleted too.` };
+    case 'makers_words_on_removed': return { removed: `Your own words on ${thing || 'it'}` };
     case 'hide_on_removed': return { left: `What you hid of ${thing} stays hidden.` };
     case 'maker_mark_on_removed': return { left: /^(?:_userEdits|userCanon)\b/.test(where) ? `Your own words on ${thing} stay as you wrote them.` : `What you hid of ${thing} stays hidden.` };
-    case 'handler_house_gone': return { left: `${thing}, listed with an institution that is gone` };
+    case 'handler_house_gone': return null; // the change took the hidden allegiance off the card: the page that changed tells it
     case 'face_not_made': return { left: `${thing}, still without an NPC` };
     // THE SEAM OF WEIGHT (TOWN PAGES 3): two WARNINGS (the twenty-third chair, 10:33 UTC), printed first, above the lists
     case 'not_fit': return { warn: `${countWords(Number(where))} institutions are too big for ${town}.` };
@@ -318,7 +324,7 @@ export const countWords = (n) => (n >= 10 ? 'Ten or more' : ['', '', 'Two', 'Thr
 export function refusalLine(code, town, detail) {
   switch (code) {
     // A PERSON (TOWN PAGES 4): the codes of add-person and set-person-attribute
-    case 'unknown_role': return 'This role is not in the Compendium.';
+    case 'unknown_role': return 'This role cannot be used. Choose another.';
     case 'name_refused': return 'This name cannot be used. Choose another.';
     case 'name_taken': return `An NPC in ${town} already has this name. Choose another.`;
     case 'name_too_long': return `A name can be at most ${typeof detail === 'number' ? detail : 60} characters.`;
@@ -373,7 +379,7 @@ export function refusalLine(code, town, detail) {
     case 'take_back_failed': return 'The rumour is deleted, but readers may still see it. Try again.';
     case 'press_failed': return SHARING.updateFailed;
     // A CHANGE THE SERVER DID NOT ANSWER (EDIT SERVICE; the chair's words of 2026-12-23): the codes of lib/townChangeRefusal.js
-    case 'server_busy': return 'Too many changes were made from here. Wait a while, then press it again.';
+    case 'server_busy': return 'Too many changes were made. Wait a while, then press it again.';
     case 'server_unreached': return 'This was not changed. Check your connection, then try again.';
     // `detail`: whether anything is chosen that "Save" would keep
     case 'server_version': return `SettlementForge was updated. ${detail ? 'Press \u201cSave\u201d to keep what you have, then reload the page.' : 'Reload the page.'}`;

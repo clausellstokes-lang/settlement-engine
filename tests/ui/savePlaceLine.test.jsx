@@ -3,7 +3,7 @@
  * WHERE SAVE STANDS (the owner's order of 2026-12-23: every add, edit and change page says to press Save in the bookmark).
  *
  * HELD: each kind of page prints its own exact words under its heading while the bookmark holds its actions with Save among them;
- * none is printed where no bookmark stands, and none on a blocked page; Add NPC says "Press Add first." until "Add" has been pressed.
+ * none is printed where no bookmark stands, and none on a blocked page; Add NPC says "Choose a role, then press Add." until "Add" has been pressed.
  * Where the bookmark is a row (a phone, a narrow window) the line names "Actions", the word that stands there.
  */
 import React from 'react';
@@ -76,7 +76,7 @@ const PAGES = [
   ['Change powers', () => 'powers', DONE],
   ['who a house backs', () => `backs:${town().institutions[0].name}`, `Move the sliders. ${DONE}`],
   ['an NPC', () => { const p = town().npcs[0]; return `person:${p.id}`; }, DONE],
-  ['Add NPC, before Add', () => 'person', `Press Add first. ${DONE}`],
+  ['Add NPC, before Add', () => 'person', `Choose a role, then press Add. ${DONE}`],
   ['Add rumour', () => 'rumours:add', DONE],
   ['a rumour', () => `rumour:${townRumorsOf(town())[0].id}`, DONE],
 ];

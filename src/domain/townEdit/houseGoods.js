@@ -29,9 +29,9 @@
  *   4. holds the history: a stored line of the history that names a removed good is listed, not rewritten.
  * Things in the delta: `export` and `import`, each by its label, so one label in both lists is two things.
  *
- * LEFT (codes; thing first): add-export: export `not_in_income` (the incomes are read before a maker's good joins),
- * and, where the working's list does not hold it, export `folded_under` (a label of the same catalogue good stands
- * in its place) or `beyond_cap`; add-import: import `folded_under` or `beyond_cap` the same way; remove-export:
+ * LEFT (codes; thing first), one line at most for an added good: `folded_under` where the working's list holds a label of
+ * the same catalogue good in its place; else `beyond_cap` where Economics does not print it (tradeListsAsPrinted); else, for
+ * an export, `not_in_income` (the incomes are read before a maker's good joins); remove-export:
  * part `economicState` `income_still_names` (where: the label) where an income row's words still name it; both
  * removals: part `history` `history_names_removed` (where: the label) where the stored history names it.
  * No id is minted. Nothing here reads the store, the browser, the network or a clock.
@@ -40,7 +40,7 @@ import { workTown, takeUnits, WORKED_PARTS, holdsCustomContent } from './houseWo
 import { unitLines } from './houseLines.js';
 import { heldSeatOf } from './heldSeat.js';
 import { exactGoodId, GOOD_CATALOG } from '../region/goodsCatalog.js';
-import { goodsUniverse } from './goodFit.js';
+import { goodsUniverse } from './goodFit.js'; import { tradeListsAsPrinted, tradeMarkOf } from '../display/tradeListDisplay.js';
 
 /** @typedef {import('./delta.js').DeltaLine} DeltaLine */
 /** @typedef {import('./delta.js').LeftLine} LeftLine */
@@ -194,8 +194,13 @@ function applyGood(spec, settlement, change) {
   const left = [];
   const now = labels(rec(settlement.economicState)[spec.list]);
   const thing = { kind: spec.thing, label };
-  if (spec.add && spec.thing === 'export') left.push({ thing, cause: 'not_in_income' });
-  if (spec.add && !now.some((l) => low(l) === key)) left.push({ thing, cause: foldedUnder(label, now) ? 'folded_under' : 'beyond_cap' });
+  // an added good the page does not print is told so, in place of the line on income
+  const folded = !now.some((l) => low(l) === key) && !!foldedUnder(label, now);
+  const printed = rec(tradeListsAsPrinted(settlement, { audience: 'owner' }));
+  const shown = labels(spec.thing === 'export' ? printed.exports : [...labels(printed.imports), ...labels(printed.needed)]).some((l) => low(tradeMarkOf(l).label) === key);
+  if (spec.add && folded) left.push({ thing, cause: 'folded_under' });
+  else if (spec.add && !shown) left.push({ thing, cause: 'beyond_cap' });
+  else if (spec.add && spec.thing === 'export') left.push({ thing, cause: 'not_in_income' });
   if (!spec.add && spec.thing === 'export' && namesIt(rec(settlement.economicState).incomeSources, key)) {
     left.push({ thing: { kind: 'part', name: 'economicState' }, cause: 'income_still_names', where: label });
   }
