@@ -22,15 +22,16 @@ import { HISTORICAL_EVENTS_DATA } from '../../data/historyData.js'; import { SMA
  * where the timeline holds NO event of its template, the UNANCHORED words, which name no past event.
  * @param {any} tmpl a selected template copy
  * @param {ReadonlyArray<any>} timeline the history's events, built before the tensions
+ * @param {boolean} [besieged] a siege stands: a template's `besieged` words are laid over its unanchored ones
  * @returns {any}
  */
-export function tensionByMemory(tmpl, timeline) {
+export function tensionByMemory(tmpl, timeline, besieged = false) {
   const { byMemory, ...tension } = tmpl;
   if (!byMemory) return tension;
   const own = (Array.isArray(timeline) ? timeline : []).find((e) => e?.templateType === tension.type);
   // 80: the page's Ancient boundary (HistoryTab.jsx :: recencyLabel, up to 80 years is "Last century"), the
   // same line generateEventNarrative draws for the hooks of living memory
-  const words = !own ? byMemory.unanchored : Number(own.yearsAgo) > 80 ? byMemory.dated : null;
+  const words = !own ? (besieged && byMemory.besieged ? { ...byMemory.unanchored, ...byMemory.besieged } : byMemory.unanchored) : Number(own.yearsAgo) > 80 ? byMemory.dated : null;
   if (!words) return tension;
   // TAIL-HISTORY Y13: the memory words replace the TEMPLATE's own description only; a description the selection wrote
   // for this town (the scarcity's lead and its top issue, the record's own evidence in the present) is kept

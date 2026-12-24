@@ -582,7 +582,7 @@ const buildHistoricalEvent = (
   const tensionTokens = buildCurrentTensionTokens(context);
   return selected
     .filter(worldLaw.allowsHistoryEvent)
-    .map((tmpl) => tensionByMemory(tmpl, timeline)).map(({ descriptionByDirection, ...tension }) => ({ // #20: the direction table is the template's, never the record's; URBAN-FIX D-1: so is the memory table
+    .map((tmpl) => tensionByMemory(tmpl, timeline, stresses.includes('under_siege'))).map(({ descriptionByDirection, ...tension }) => ({ // #20: the direction table is the template's, never the record's; URBAN-FIX D-1: so is the memory table
       ...tension,
       description: apartFromOwnEvent(renderHistoryTemplate(
         substituteNames(sizedHistoryText(tensionWording({ ...tension, descriptionByDirection }, config), hookFacts)), // #20: the migration's own direction; PAGE-2 T1: or a spare; W2-FIX-DATA-5 (#331): its small-place twin

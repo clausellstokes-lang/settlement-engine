@@ -597,7 +597,7 @@ const genCoherence = settlement => {
   const govFaction = factions.find(f => f.isGoverning);
 
   // Criminal faction in a trade hub controls shadow flows
-  if (crimeFaction && crimeFaction.power > 20 && economicState.isEntrepot) {
+  if (crimeFaction && crimeFaction.power > 20 && economicState.isEntrepot && !stresses.includes('under_siege')) { // under a siege nothing comes in or goes out
     notes.push({
       type: 'power_economic',
       severity: 'notable',
@@ -835,7 +835,7 @@ export const generateSettlementReason = (tier, route, neighbor, _config = {}, fo
     hasDocks: roster?.hasDocks,
     supportChannels,
     specialResources: _config.specialResources ?? null,
-    seed: _config._seed ?? null, siege: siegeInForce, tier, hasTravellerHouse: roster?.hasTravellerHouse, hasFoodImport: foodBalance ? Number(foodBalance.importCoverage) > 0 : undefined, isolationSupport: _config._isolationSupport ?? null, // R2-CODE-A-4 (#154, #ww-1227, #7): the rows a siege, the size or the roster refuses; what a shortfall with nothing brought in holds; one line so no cited line moves
+    seed: _config._seed ?? null, siege: siegeInForce, plague: Array.isArray(_config.stressTypes) && _config.stressTypes.includes('plague_onset'), tier, hasTravellerHouse: roster?.hasTravellerHouse, hasFoodImport: foodBalance ? Number(foodBalance.importCoverage) > 0 : undefined, isolationSupport: _config._isolationSupport ?? null, // R2-CODE-A-4 (#154, #ww-1227, #7): the rows a siege, the size or the roster refuses; what a shortfall with nothing brought in holds; one line so no cited line moves
   }));
 
   // Tier-specific context. THE OWNER'S STYLE LAW (W5 HIS 2026-11-07, STYLE-AUDIT §2a #11 and §2b-5):
