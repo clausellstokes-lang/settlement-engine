@@ -528,6 +528,7 @@ const buildHistoricalEvent = (
   const pool = HISTORICAL_EVENTS_DATA.filter(
     event => !usedTypes.has(event.type) && worldLaw.allowsHistoryEvent(event),
   );
+  const hasCause = tensionCausesOf({ tier, institutions, config, economicState, factions, publicLegitimacy: context.publicLegitimacy, timeline });
   while (selected.length < targetCount && pool.length > 0) {
     let candidate = pick(pool);
     // Bias toward guild conflict if guilds present
@@ -556,7 +557,7 @@ const buildHistoricalEvent = (
     // the record says the place ends the year with money to spare, a guild war where no guild stands. Set aside
     // exactly as the crime signal's own above (R-Q: the template leaves the pool and the loop draws again; no draw is
     // added or re-mapped), so only those places' streams move.
-    if (!trueToRecordAt(candidate, hookFacts, true, context.stability, context.prosperity) || !tensionHeldByTimeline(candidate, timeline)) continue; // W2-FIX-DATA-HISTORY item C
+    if (!trueToRecordAt(candidate, hookFacts, true, context.stability, context.prosperity) || !tensionHeldByTimeline(candidate, timeline) || !hasCause(candidate.type)) continue; // W2-FIX-DATA-HISTORY item C
     selected.push({ ...candidate });
     usedTypes.add(candidate.type);
   }
@@ -1113,6 +1114,7 @@ function speakFounding(founding, noun) {
 // ─── URBAN-FIX D-1: `tensionByMemory` (a tension's words follow what the timeline holds of its own event) lives in
 // `./history/tensionByMemory.js`, moved verbatim by KINDS-1 K1 to make room under the file's size ceiling (draw-free).
 import { tensionByMemory } from './history/tensionByMemory.js';
+import { tensionCausesOf } from './history/tensionHasCause.js';
 
 // ─── COHERENCE-PRESUME (the chair's ruling B, 2026-11-11): a current tension is not its past event, word for word ──
 // The tension and the timeline are drawn from one table, and an event that draws its template's canonical sentence
@@ -1214,9 +1216,11 @@ function trueToRecord(tmpl, facts, at) {
     && SETTLED_STABILITY_BANDS.includes(String(stabilityBandOf(typeof at.stability === 'string' ? at.stability : '')))) return false;
   if (at.tension && TENSIONS_FALSE_WHERE_THE_PLACE_IS_RICH.includes(type)
     && RICH_PROSPERITY_BANDS.includes(prosperityLabelOf(at.prosperity))) return false;
+  const known = typeof facts === 'function' ? facts() : facts;
+  if (type === 'great_flood' && known?.terrain === 'desert' && known.water?.navigable === false) return false; // no water, no flood
   const decl = HISTORY_TEMPLATE_RECORD_DECLARATIONS[type];
   if (!decl || (!at.tension && !decl.timeline)) return true;
-  return declarationAdmits(declarationOf({ text: type, needs: decl.needs, excludes: decl.excludes }), typeof facts === 'function' ? facts() : facts).admitted;
+  return declarationAdmits(declarationOf({ text: type, needs: decl.needs, excludes: decl.excludes }), known).admitted;
 }
 
 /**

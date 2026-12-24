@@ -2002,6 +2002,10 @@ export const HISTORY_DESC_SIBLINGS = Object.freeze({
     Object.freeze({ text: "Wage disputes are settled by a standing council of arbitration, founded that year", needs: Object.freeze(['tier: ≥ town']) }),
     Object.freeze({ text: "Wage disputes are still settled by the heads of the families, as they have been since the founding", twinOf: "Wage disputes are settled by a standing council of arbitration, founded that year", needs: Object.freeze(['tier: ≤ village']) }),
   ]),
+  "Tribute payments to the external creditor continue on a schedule": Object.freeze([
+    Object.freeze({ text: "Tribute payments to the external creditor continue on a schedule", needs: Object.freeze(['crisis: indebted']) }),
+    Object.freeze({ text: "Tribute was paid to the creditor for many years before the debt was cleared", twinOf: "Tribute payments to the external creditor continue on a schedule", excludes: Object.freeze(['crisis: indebted']) }),
+  ]),
   "Municipal borrowing now capped by a charter clause": Object.freeze([
     Object.freeze({ text: "Municipal borrowing now capped by a charter clause", needs: Object.freeze(['tier: ≥ town']) }),
     Object.freeze({ text: "Nothing is borrowed in the settlement's name now unless the heads of the families agree", twinOf: "Municipal borrowing now capped by a charter clause", needs: Object.freeze(['tier: ≤ village']) }),
