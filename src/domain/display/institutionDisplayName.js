@@ -235,12 +235,57 @@ const LABELS_WITH_A_MARK = Object.freeze({
   "traveller's prayer": true,
   "bargemen's company": true, // row 1305: printed with the curled mark, as every other name
   "foreign merchants' exchange": true,
+  // the names by a settlement's tradition (data/houseNamesByCulture.js), which the same test reads
+  "brothel (courtesans' quarter)": true,
+  "burghers' assembly": true,
+  "chief judges' courts": true,
+  "courtesans' quarter": true,
+  "emir's appointee": true,
+  "emir's overseer": true,
+  "emir's steward": true,
+  "foreign merchants' hall": true,
+  "freemen's assembly": true,
+  "governor's hall": true,
+  "governor's palace": true,
+  "harpers' hall": true,
+  "jarl's appointee": true,
+  "jarl's steward": true,
+  "judge's court": true,
+  "judges' courts": true,
+  "khan's appointee": true,
+  "khan's court": true,
+  "khan's governor": true,
+  "khan's overseer": true,
+  "khan's steward": true,
+  "king's hall": true,
+  "king's jarl": true,
+  "lord's bailiff": true,
+  "major priests' schools": true,
+  "merchants' court": true,
+  "merchants' hostel": true,
+  "merchants' house": true,
+  "merchants' inn": true,
+  "overseer's hall": true,
+  "people's assembly": true,
+  "priests' school": true,
+  "priests' schools": true,
+  "sandal-makers' guild": true,
+  "skalds' hall": true,
+  "skalds' school": true,
+  "sovereign's court": true,
+  "strangers' market": true,
+  "sultan's governor": true,
+  "surveyor's workshop": true,
+  "surveyors' guild": true,
+  "travellers' rest house": true,
+  "ward heads' council": true,
+  "warriors' hall": true,
 });
 
 /** @param {string} label a label the seam gave @returns {string} the label as printed */
 export function nameMarkPrinted(label) {
   if (typeof label !== 'string' || !label.includes("'")) return label;
-  return Object.hasOwn(LABELS_WITH_A_MARK, label.replace(/\s*\([^)]*\)\s*$/, '').toLowerCase()) ? label.replace(/'/g, '\u2019') : label;
+  return Object.hasOwn(LABELS_WITH_A_MARK, label.toLowerCase()) || Object.hasOwn(LABELS_WITH_A_MARK, label.replace(/\s*\([^)]*\)\s*$/, '').toLowerCase()) ? label.replace(/'/g, '\u2019') : label;
 }
 
 /**

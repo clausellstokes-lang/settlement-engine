@@ -32,7 +32,7 @@ const where = (text, ...needs) => Object.freeze({ text, needs: Object.freeze(nee
 const otherwise = (text) => Object.freeze({ text });
 
 /** One event of the iron trade that names no price: the late carts, with a smith and without (`outlookHookSiblings.js`). */
-const LATE_CARTS = 'The iron carts are three weeks late and the carters will not say why. What iron there is goes out in rations, and work waits on mended tools.';
+const LATE_CARTS = 'The iron carts are three weeks late and the carters will not say why. What iron there is will not last long, and after that no tool gets mended.';
 const LATE_CARTS_NO_SMITH = 'The iron carts are three weeks late and the carters will not say why. Broken tools stay broken, and work waits.';
 
 /** @type {Readonly<Record<string, ReadonlyArray<PriceLine>>>} today's sentence, or the clause of it that states the price → what is said */
@@ -140,7 +140,7 @@ export const PRICE_LINES = Object.freeze({
     otherwise('a shortage of a vital good sets hoarders against those who go without.'),
   ],
   'is in short supply, and its price has climbed beyond many.': [
-    where('is in short supply, and its price has climbed beyond many.', 'dear any'), otherwise('is in short supply, and there is not enough for everyone.'),
+    where('is in short supply, and its price has climbed beyond many.', 'dear any'), otherwise('is in short supply, and some go without.'),
   ],
   'causing hoarding and price gouging': [where('causing hoarding and price gouging', 'dear any'), otherwise('causing hoarding')],
   'some are hoarding it while others cannot pay the prices asked': [

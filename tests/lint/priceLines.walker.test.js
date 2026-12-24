@@ -67,7 +67,6 @@ const ALLOWED_LINES = Object.freeze({
   'sells it dear when the shortage comes': 'a secret, matched by its text: what the person does in such a season',
   'the price goes up before winter': 'how one seller trades, every year',
   'while the price is still fair': 'a want, said over where the good is dear (`generators/settlePriceLines.js`)',
-  'dear and late by the minor roads': 'said over in place by the prices of the goods it names (`chainNeedShown.js :: late`)',
   'the smugglers ask a high price for them': 'the black market\'s own price; the owner\'s table keeps it',
   'is sold to them dear': 'what the army\'s buyers are charged, not the market\'s price',
   'the price of it is going up': 'the price of a gang\'s quiet, not a good',

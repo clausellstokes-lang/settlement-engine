@@ -16,6 +16,7 @@ import { pricesShownOf } from './priceShown.js';
 import { priceRankOf } from './priceWords.js';
 import { serviceLabel } from './servicesDisplay.js';
 import { servicesShownOf } from './townOffers.js';
+import { wareNameOf } from './wareNames.js';
 
 /** The most names one line tells. */
 export const NAMES_TOLD = 8;
@@ -45,7 +46,7 @@ const storedName = (row) => String(row.storedName ?? row.name);
 function toldAs(row, own) {
   const known = own ? null : serviceKindOf(storedName(row), row.institution);
   const ware = known?.entry.ware;
-  if (ware && Object.hasOwn(SUPPLY_GOODS, ware)) return SUPPLY_GOODS[ware].name.toLowerCase();
+  if (ware && Object.hasOwn(SUPPLY_GOODS, ware)) return wareNameOf(ware === 'arrows' ? 'bows' : ware) ?? SUPPLY_GOODS[ware].name.toLowerCase();
   if (known && Object.hasOwn(KIND_WORDS, known.kind)) return KIND_WORDS[known.kind];
   return own ? row.name : row.name.toLowerCase();
 }

@@ -666,7 +666,7 @@ export function markedDescription(mark, desc) {
 }
 
 /** The head's sentence where a row is marked short of what it needs, or stopped for lack of it (S5). VETOABLE wording. */
-export const SUPPLIED_LINE = 'A line marked short or stopped for lack of a good says what is done there when it is supplied.';
+export const SUPPLIED_LINE = 'An entry marked short, or stopped for lack of a good, says what is done when nothing is lacking.';
 
 /**
  * The tab's one head line where at least one of its rows is marked; else null. VETOABLE wording. A failed venture's mark is no mark of a

@@ -40,6 +40,7 @@ export const GOOD_NAMES_PRINTED = Object.freeze({
 export const GOOD_NAMES_REWORDED = Object.freeze({
   'Exotic imports': 'Exotic goods',
   'Milled lumber': 'Milled timber',
+  'Grain (a little, beside its own harvest)': 'Grain (beside its own harvest)',
 });
 
 /**

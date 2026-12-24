@@ -32,8 +32,9 @@ describe('the services\' spellings and the reworded goods (rows 376, 415 and 422
     expect(Object.keys(SERVICE_SPELLINGS)).toContain('Labor hire');
     expect(Object.keys(SERVICE_SPELLINGS).map((stored) => institutionDisplayName(stored))).toEqual(Object.values(SERVICE_SPELLINGS));
   });
-  test('a reworded good prints its one word', () => {
+  test('a reworded good prints its one name', () => {
     expect(Object.entries(GOOD_NAMES_REWORDED).map(([stored, printed]) => [goodNamePrinted(stored), printed]))
-      .toEqual([['Exotic goods', 'Exotic goods'], ['Milled timber', 'Milled timber']]);
+      .toEqual([['Exotic goods', 'Exotic goods'], ['Milled timber', 'Milled timber'],
+        ['Grain (beside its own harvest)', 'Grain (beside its own harvest)']]);
   });
 });

@@ -14,7 +14,7 @@ import { WARE_NAMES } from '../../../src/domain/display/wareNames.js';
 
 const TABLE = {
   'short:bar_iron': 'Short of iron.', short: 'There is too little of it.', makers: 'Too few hands to make it.', 'much:bar_iron': 'More iron than needed.',
-  much: 'More of it than needed.', outside: 'Brought in from outside.', 'outside:bar_iron': 'Needs iron from outside.',
+  much: 'More of it than needed.', outside: 'Some of it comes from outside.', 'outside:bar_iron': 'Needs iron from outside.',
   'few:healing': 'Short of healers.', 'many:storage': 'More storage than needed.', few: 'Short of hands.', many: 'More hands than needed.', 'few:courts': 'Short of hands.',
   'want:under_siege': 'The siege raises demand.', 'want:wartime:bar_iron': 'The war raises demand for iron.', 'idle:plague_onset': 'The outbreak lowers demand.',
   'fewer:plague_onset': 'The outbreak leaves fewer hands.', 'more:mass_migration': 'Newcomers bring more hands.',

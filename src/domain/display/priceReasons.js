@@ -35,7 +35,7 @@ const CAUSES = Object.freeze({
   short: { alone: 'There is too little of it', ware: (noun) => `Short of ${noun}` },
   makers: { alone: 'Too few hands to make it' },
   much: { alone: 'More of it than needed', ware: (noun) => `More ${noun} than needed` },
-  outside: { alone: 'Brought in from outside', ware: (noun) => `Needs ${noun} from outside` },
+  outside: { alone: 'Some of it comes from outside', ware: (noun) => `Needs ${noun} from outside` },
 });
 /** What a crisis does: its noun, and whether the verb after it takes an s. @type {Readonly<Record<string, (noun: string, s: string) => string>>} */
 const CRISIS_CAUSES = Object.freeze({

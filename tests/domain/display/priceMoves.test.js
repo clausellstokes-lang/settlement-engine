@@ -38,6 +38,16 @@ describe('what costs more and what costs less', () => {
     expect(priceMovesOf(usual, land)).toEqual({ more: ['land sales'], less: [] });
   });
 
+  test('bows and arrows are one good, told once by the name the marks give it', () => {
+    const bows = (/** @type {string} */ step) => {
+      const own = pricedTown(town);
+      const kind = Object.keys(own.availableServices)[0];
+      own.availableServices = { ...own.availableServices, [kind]: ['Bow crafting', 'Arrow and bolt production'].map((name) => ({ name, institution: 'Bowyer', price: step, priceWhy: 'short' })) };
+      return own;
+    };
+    expect(priceMovesOf(bows('usual'), bows('double')).more).toEqual(['bows and arrows']);
+  });
+
   test('told is only what stands with a price on both sides', () => {
     const after = at({ 'Fresh bread': 'double', Pastries: 'double', 'Fresh meat': 'none' });
     for (const [kind, rows] of Object.entries(after.availableServices)) after.availableServices[kind] = rows.filter((r) => r.institution !== 'Bakers (5-15)');
