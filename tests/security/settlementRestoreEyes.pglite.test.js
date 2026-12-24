@@ -233,6 +233,20 @@ describe('266: what a restore leaves open', () => {
       }
     });
 
+    it('words that a section\'s eye closes and a card says too, where the section comes back in others', async () => {
+      const said = 'The granary keeper sells the winter corn twice over.';
+      const both = town({ pressureSentence: 'Something else presses on the town.', history: { ...town().history, currentTensions: [card('t1', { description: said }), card('t2')] } });
+      await save(both);
+      const then = await copy();
+      await save({ ...both, pressureSentence: said });
+      expect((await read(said)).at(-1)).toBe(true);
+      await hide('block:overview.pressure');
+      await closed(said);
+      await lay(then);
+      expect(await shut()).toEqual(['block:overview.pressure', 'card:tension:t1']);
+      await closed(said);
+    });
+
     it('what it says of rumours goes from the record and from the narration, and no rumour stays shown', async () => {
       const prose = (/** @type {string} */ telling) => ({ publicProse: { v: 1, blocks: { 'town:rumors': [{ telling }], 'town:other': 'Kept.' } } });
       const rumour = ['card:rumor:rumour.own.1', false];
@@ -271,6 +285,20 @@ describe('266: what a restore leaves open', () => {
           await closed('Words of the council.');
         });
       }
+      it('hidden among the powers since, a version laid and taken back by Undo: closed in its seat', async () => {
+        const raw = named(council('Town Council'), 'Town Council');
+        await save(raw);
+        const then = await copy();
+        await hide('card:faction:faction.town_council');
+        await press();
+        const opened = (/** @type {any} */ d) => openSave({ settlement: { ...d, id: 'town' } }).settlement;
+        const stood = opened((await row()).data);
+        const { before, after } = await lay({ ...then, data: opened(then.data) });
+        expect([before.closed, after.closed]).toEqual([['card:faction:faction.town_council'], expect.arrayContaining(['card:government:seat'])]);
+        await lay({ data: stood, narration: null, campaign_state: {}, closed: before.closed, closings: before.closings, eyes: { lay: before.eyes, over: after.eyes } });
+        expect(await shut()).toContain('card:government:seat');
+        await closed('Words of the council.');
+      });
       it('hidden since in its seat, of a version in which it stood among the powers', async () => {
         const raw = named(council('Town Council'), 'Town Council');
         await save(raw);
@@ -415,6 +443,20 @@ describe('266: what a restore leaves open', () => {
       expect(await shut()).toEqual([E1, 'card:tension:t1']);
       await closed('Other words.');
     });
+    it('a narration the state did not hold stays on the row, put away: what it says of a hidden card stays closed', async () => {
+      await q('update public.settlements set gallery_share_narrated = true where id = $1', [TOWN]);
+      await tell(events(card('e1', { description: 'Told of e1.' }), card('e2')));
+      const then = await copy();
+      await hide(E1);
+      await as(MAKER, 'update public.settlements set ai_data = null, data = $2::jsonb where id = $1', [TOWN, JSON.stringify(events(card('e2')))]);
+      await press();
+      const was = await now();
+      const answer = await lay(then);
+      await closed('Told of e1.');
+      await lay(back(was, answer.before, answer.after));
+      expect([(await row()).ai_data.narrativeMode, await shut()]).toEqual(['raw', [E1, 'card:event:e2']]); // of the narration that came back, both events
+      await closed('Told of e1.');
+    });
     it('an opening by hand after it stands: Undo lays no list over it', async () => {
       const { was, answer } = await restored();
       await open('card:tension:t1');
@@ -456,6 +498,18 @@ describe('266: what a restore leaves open', () => {
       await hide(E1);
       await db.exec('commit');
       expect((await numbers()).map((r) => r.what)).toEqual(['event']);
+    });
+    it('of names without end there is one, and it stands for all: of a version from before it nothing that comes back is left open', async () => {
+      const then = await copy();
+      for (const part of ['a', 'b']) await setEyes(list(...Array.from({ length: 600 }, (_, i) => [`tab:${part}${i}`, true])));
+      expect(await numbers()).toEqual([{ what: '*', n: expect.any(Number) }]);
+      const later = await copy();
+      for (const [state, left] of [[then, [E1, 'card:tension:t1']], [{ ...later, closed: [] }, []]]) {
+        await setEyes(list());
+        await save(events(card('e2')));
+        await lay(state);
+        expect(await shut()).toEqual(left);
+      }
     });
     it('are written with the hide or neither is; a save that changes no hide does not ask', async () => {
       await hide(E1);

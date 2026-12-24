@@ -243,18 +243,24 @@ security definer
 set search_path = public, pg_temp
 as $$
 declare
-  e text;
+  ds jsonb;   -- the eyes of the row, the last writing of each
+  more text[]; -- what the write closes beside them
 begin
   if tg_op = 'UPDATE' and current_setting('role', true) in ('anon', 'authenticated')
      and new.data is distinct from old.data then
-    foreach e in array public._hides_carried(old.data, new.data, coalesce((
-        select array_agg(l.d ->> 'address')
-          from (select distinct on (d ->> 'address') d
-                  from jsonb_array_elements(public._veil_read(new.gallery_member_overrides)) with ordinality as t(d, n)
-                 order by d ->> 'address', n desc) as l
-         where (l.d -> 'hidden') = 'true'::jsonb and (l.d ->> 'address') ~ '^(card|field):'), '{}'::text[])) loop
-      new.gallery_member_overrides := public._eye_after(new.gallery_member_overrides, e, true);
-    end loop;
+    ds := public._veil_clamp(public._veil_read(new.gallery_member_overrides));
+    more := public._hides_carried(old.data, new.data, coalesce((
+        select array_agg(l.d ->> 'address') from jsonb_array_elements(ds) as l(d)
+         where (l.d -> 'hidden') = 'true'::jsonb and (l.d ->> 'address') ~ '^(card|field):'), '{}'::text[]));
+    more := array(select x.a from unnest(more) as x(a)
+                  except select l.d ->> 'address' from jsonb_array_elements(ds) as l(d) where (l.d -> 'hidden') = 'true'::jsonb);
+    -- all of them in one writing, each as its own eye would close it (public._eye_after)
+    if cardinality(more) > 0 then
+      new.gallery_member_overrides := public._veil_write(new.gallery_member_overrides,
+        coalesce((select jsonb_agg(l.d order by l.n) from jsonb_array_elements(ds) with ordinality as l(d, n)
+                   where not (l.d ->> 'address') = any (more)), '[]'::jsonb)
+        || (select jsonb_agg(jsonb_build_object('address', x.a, 'hidden', true) order by x.a) from unnest(more) as x(a)));
+    end if;
   end if;
   return new;
 end;

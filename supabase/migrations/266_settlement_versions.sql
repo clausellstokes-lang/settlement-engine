@@ -105,7 +105,7 @@ create sequence if not exists public.settlement_closings_n;
 revoke all on sequence public.settlement_closings_n from public, anon, authenticated;
 create table if not exists public.settlement_closings (
   settlement_id uuid not null references public.settlements(id) on delete cascade,
-  what          text not null,   -- the kind of the card a hide belongs to; of a hide that is no card's (a section, a page, a class), its whole address
+  what          text not null,   -- the kind of the card a hide belongs to; of a hide that is no card's (a section, a page, a class), its whole address; '*': any
   n             bigint not null, -- the number taken when such a hide was last laid by hand
   primary key (settlement_id, what)
 );
@@ -235,6 +235,11 @@ begin
       from unnest(public._settlement_closing_whats(array(select jsonb_array_elements_text(public._settlement_closed(new.gallery_member_overrides))
                                                          except select jsonb_array_elements_text(public._settlement_closed(old.gallery_member_overrides))))) as x(what)
     on conflict (settlement_id, what) do update set n = excluded.n;
+  -- a settlement has few kinds of card and few sections: where names without end are handed in, one row stands for them all (`v_tell` of the restore)
+  if (select count(*) from public.settlement_closings c where c.settlement_id = new.id) > 1000 then
+    delete from public.settlement_closings c where c.settlement_id = new.id;
+    insert into public.settlement_closings (settlement_id, what, n) values (new.id, '*', nextval('public.settlement_closings_n'));
+  end if;
   return null;
 end;
 $$;
@@ -513,7 +518,7 @@ declare
   v_shut  jsonb := nullif(p_state -> 'closed', 'null'::jsonb);
   v_then  jsonb := nullif(p_state -> 'closings', 'null'::jsonb);
   v_back  jsonb := nullif(p_state -> 'eyes', 'null'::jsonb);
-  v_tell  boolean := v_shut is not null and v_then is not null; -- does the state say what was hidden?
+  v_tell  boolean := v_shut is not null and v_then is not null; -- does the state say what was hidden, and do the numbers say what was hidden since?
   v_last  bigint; -- the settlement's last number
   v_said  jsonb; -- of the row as it stood
   v_same  text[]; -- the cards that say what they said
@@ -522,7 +527,10 @@ declare
   v_more  text[]; -- of them, what does not stand closed yet
   v_words jsonb;
   v_eyes  jsonb;
+  v_stays boolean := false; -- does a narration stay on the row which the state did not hold?
   a       text;
+  v_part  jsonb; -- a single text with an eye of its own
+  v_home  text[]; -- and where it stands
   v_was   public.settlements; -- the row as it stood
   s       public.settlements; -- the row as it stands, then as the first write left it, then as the second did
 begin
@@ -546,6 +554,7 @@ begin
   if public._consume_action_rate_limit(v_me, 'settlement_restore', 3600) > 120 then raise exception 'version_limit' using errcode = 'SV429'; end if;
   if s.updated_at is distinct from p_seen then return jsonb_build_object('moved', true); end if;
   select coalesce(max(c.n), 0) into v_last from public.settlement_closings c where c.settlement_id = s.id;
+  v_tell := v_tell and not exists (select 1 from public.settlement_closings c where c.settlement_id = s.id and c.what = '*' and c.n > (v_then #>> '{}')::numeric);
   v_said := jsonb_build_object('closed', public._settlement_closed_in(s.gallery_member_overrides, s.data, s.ai_data -> 'aiSettlement'), 'closings', v_last,
                                'eyes', public._settlement_eyes(s.gallery_member_overrides));
 
@@ -559,7 +568,7 @@ begin
     else
       v_told := null; -- none in that state: today's stays, put away
       if jsonb_typeof(v_ai -> 'aiSettlement') = 'object' or coalesce(v_ai -> 'aiDailyLife', 'null'::jsonb) <> 'null'::jsonb then
-        v_ai := v_ai || '{"narrativeMode": "raw"}'::jsonb;
+        v_ai := v_ai || '{"narrativeMode": "raw"}'::jsonb; v_stays := true;
       end if;
     end if;
   end if;
@@ -593,7 +602,15 @@ begin
                                and (public._edit_part_at(s.data, e.v ->> 'part') is null or public._edit_field_path(s.data, e.v ->> 'part', e.v -> 'field') is not null)));
   end if;
   v_eyes := s.gallery_member_overrides;
-  if v_back is not null and v_last::numeric = (v_then #>> '{}')::numeric and public._settlement_eyes(v_was.gallery_member_overrides) = public._settlement_eyes(v_back -> 'over') then
+  if v_back is not null and v_last::numeric = (v_then #>> '{}')::numeric and public._settlement_eyes(v_was.gallery_member_overrides) = public._settlement_eyes(v_back -> 'over')
+     -- not over a narration that state did not hold, nor over a list that closes, under its old name, the power that sits in the seat now
+     -- (a record kept from before the seat, which the page folds as it opens it): both follow the rule
+     and not v_stays
+     and (public._settlement_closed(v_back -> 'lay') ? 'card:government:seat' or not exists (
+           select 1 from jsonb_array_elements_text(public._settlement_closed(v_back -> 'lay')) as e(a)
+             join unnest(array[s.data, s.ai_data -> 'aiSettlement']) as r(rec) on true
+            cross join lateral (values (r.rec #> '{powerStructure,seat,name}'), (r.rec #> '{powerStructure,seat,standing,government,name}'), (r.rec #> '{powerStructure,seat,crisis,government,name}')) as x(v)
+            where jsonb_typeof(x.v) = 'string' and public._settlement_eye_card(e.a) = 'faction:' || public._gallery_veil_card_id('faction', jsonb_build_object('faction', x.v)))) then
     -- the very eyes that state had, and today's own word of how the settlement is shared
     v_eyes := public._settlement_eyes(v_back -> 'lay');
     if (v_was.gallery_member_overrides -> '$veil') - 'v' - 'deltas' <> '{}'::jsonb then
@@ -624,6 +641,20 @@ begin
              union select whats.what from whats where strpos(whats.what, ':') > 0)
   select array(select z.a from z where public._veil_address_ok(z.a) order by 1),
          array(select n.k from n where not n.back) into v_shuts, v_same;
+  -- what a single text's eye closes today, where that text now gives way to another: a card that says it too was cut with it, so it comes back closed
+  for v_part in select p.r from jsonb_each(public._edit_parts()) as p(k, r) where public._settlement_closed(v_was.gallery_member_overrides) ? (p.r ->> 'eye') loop
+    v_home := array(select jsonb_array_elements_text(v_part #> '{homes,0}'));
+    v_shuts := v_shuts || array(
+      select distinct 'card:' || v.kind || ':' || public._gallery_veil_card_id(v.kind, v.card)
+        from (values (v_was.data #> v_home, s.data), (v_was.ai_data -> 'aiSettlement' #> v_home, s.ai_data -> 'aiSettlement')) as r(was, rec)
+       cross join lateral (select array_agg(btrim(x.v::text, '"')) as said
+                             from jsonb_array_elements(case when jsonb_typeof(r.was) = 'array' then r.was else jsonb_build_array(r.was) end) as h(v)
+                            cross join lateral jsonb_array_elements_text(v_part -> 'fields') as f(f)
+                            cross join lateral jsonb_array_elements(case when jsonb_typeof(h.v -> f.f) = 'array' then h.v -> f.f else jsonb_build_array(h.v -> f.f) end) as x(v)
+                            where jsonb_typeof(x.v) = 'string' and char_length(btrim(x.v #>> '{}')) >= 12 and strpos(coalesce((case when jsonb_typeof(r.was) = 'array' then r.rec #> v_home else r.rec #> (v_home || f.f) end)::text, ''), btrim(x.v::text, '"')) = 0) as o
+       cross join lateral public._gallery_veil_cards(case when jsonb_typeof(r.rec) = 'object' and o.said is not null then r.rec end) as v(kind, card)
+       where exists (select 1 from unnest(o.said) as q(said) where strpos(v.card::text, q.said) > 0) and public._veil_address_ok('card:' || v.kind || ':' || public._gallery_veil_card_id(v.kind, v.card)));
+  end loop;
   -- all of them in one write, each as its own eye closes it (_eye_after); a person's secret by that eye itself
   v_more := array(select x.a from unnest(v_shuts) as x(a) where x.a !~ '^field:npc:.+:secret$'
               except select e.a from jsonb_array_elements_text(public._settlement_closed(case when jsonb_typeof(v_eyes -> '$veil') = 'object'
