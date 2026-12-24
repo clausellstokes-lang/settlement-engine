@@ -226,15 +226,15 @@ describe('LEFT-PDF L19: the land list holds the Resources tab\'s grounds', () =>
       const allRes = [...(cfg.nearbyResources || [])].sort();
       const implied = impliedGroundsOnPage(x.t);
       const depleted = [...new Set([...(cfg.nearbyResourcesDepleted || []), ...implied.used])].sort();
-      const abundant = allRes.filter((rk) => !depleted.includes(rk));
+      const held = allRes.filter((rk) => !depleted.includes(rk));
       const there = implied.there.filter((rk) => !allRes.includes(rk));
       proven += there.length; used += implied.used.length;
       const r = x.vm.resources;
-      expect({ abundant: sorted(r.nearbyAbundant || []), proven: sorted(r.nearbyProven || []), depleted: sorted(r.nearbyDepleted || []) }, seed)
-        .toEqual({ abundant: sorted(abundant), proven: sorted(there), depleted: sorted(depleted) });
+      expect({ abundant: r.nearbyAbundant, available: sorted(r.nearbyAvailable || []), depleted: sorted(r.nearbyDepleted || []) }, seed)
+        .toEqual({ abundant: [], available: sorted([...held, ...there]), depleted: sorted(depleted) }); // no maker set one abundant
       const res = page(x, 'Resources');
       const count = (/** @type {string} */ key) => { const m = new RegExp(`\\*\\*${key}:\\*\\* (.*)`).exec(res); return m ? m[1].split(', ').length : 0; };
-      expect({ near: count('Nearby resources'), depleted: count('Depleted') }, `${seed}: the journal's rows`).toEqual({ near: abundant.length + there.length, depleted: depleted.length });
+      expect({ near: count('Available'), depleted: count('Depleted') }, `${seed}: the journal's rows`).toEqual({ near: held.length + there.length, depleted: depleted.length });
     }), 'every town');
     expect(proven, 'the grounds the houses prove in the sample').toBeGreaterThanOrEqual(3);
     expect(used, 'the grounds the houses tell used up in the sample').toBeGreaterThanOrEqual(2);

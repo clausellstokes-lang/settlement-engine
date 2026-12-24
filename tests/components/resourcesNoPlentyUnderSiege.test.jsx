@@ -42,13 +42,15 @@ afterEach(cleanup);
 describe('no word of plenty for the grounds under a siege (#937)', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
 
-  test('the reader\'s town: the grounds print, "Abundant" does not; a town at peace keeps the word', () => {
-    const besieged = birthApp('rr2s-city-under_siege+famine-rand-1');
+  test('the reader\'s town, its grounds set abundant: they print as "Available", "Abundant" does not; a town at peace keeps the word', () => {
+    const rich = (/** @type {any} */ s) => ({ ...s, config: { ...s.config, resourceEdits: { ...s.config.resourceEdits, abundant: s.config.nearbyResources } } });
+    const besieged = rich(birthApp('rr2s-city-under_siege+famine-rand-1'));
     const all = besieged.config.nearbyResources; const dep = besieged.config.nearbyResourcesDepleted || [];
     expect(all.filter((/** @type {string} */ k) => !dep.includes(k)).length, 'anchored: grounds not depleted').toBeGreaterThan(0);
     const t = textOf(besieged);
+    expect(t).toMatch(/Available/);
     expectAbsentWithAnchor(t, 'Abundant', 'grain fields', 'the besieged grounds print without the word of plenty');
-    const calm = birthApp('rr2s-town-calm-rand-1');
+    const calm = rich(birthApp('rr2s-town-calm-rand-1'));
     expect(textOf(calm)).toMatch(/Abundant/);
   }, 60000);
 });

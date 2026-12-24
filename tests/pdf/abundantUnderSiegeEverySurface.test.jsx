@@ -2,10 +2,11 @@
 /**
  * abundantUnderSiegeEverySurface.test.jsx — SURFACES-3 item 2 (the chair's ruling (r4) of 2026-11-14: THE PDF PRINTS THE
  * GROUPS THE TAB PRINTS, THROUGH THE TAB'S READER). Under a siege in force the Resources tab does not call the grounds
- * around the walls "Abundant" (W2-C-LEAVES-SIDE, the cut's #937): they print first, unlabelled, under the section's own
- * title (`chainStateShown.js :: tradeStoppedHere`). The PDF's NEARBY RESOURCES printed "Abundant" in 56 of the 56 siege
+ * around the walls "Abundant" (W2-C-LEAVES-SIDE, the cut's #937): they print as "Available", with the rest
+ * (`resourcesSaid.js :: resourcesByState`). The PDF's NEARBY RESOURCES printed "Abundant" in 56 of the 56 siege
  * towns of the 772 births. Towns: a siege thorp (the smallest), a siege metropolis (the largest), a siege hamlet of the
- * calm arm (r2r-hamlet-0); the guard: a calm thorp keeps its "Abundant" group on both surfaces.
+ * calm arm (r2r-hamlet-0), each with every ground set abundant by its maker; the guard: a calm thorp, whose grounds are
+ * "Available" as forged, and one of them "Abundant" where its maker set it so, on both surfaces and in the Foundry export.
  */
 import React from 'react';
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
@@ -23,6 +24,7 @@ vi.mock('../../src/hooks/useIsMobile.js', () => ({ default: () => false }));
 import ResourcesTab from '../../src/components/new/tabs/ResourcesTab.jsx';
 import { ResourcesProduction } from '../../src/pdf/sections/ResourcesProduction.jsx';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
+import { buildJournalPages } from '../../src/foundry/journalPages.js';
 import { tradeStoppedHere } from '../../src/domain/display/chainStateShown.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
@@ -58,12 +60,17 @@ const tabAbundant = (town) => {
   return has;
 };
 
+/** The same record with these resources set abundant by its maker. @param {any} town @param {string[]} keys */
+const setAbundant = (town, keys) => ({ ...town, config: { ...town.config, resourceEdits: { ...town.config.resourceEdits, abundant: keys } } });
+/** @param {any} town @returns {string[]} the near and not depleted */
+const heldOf = (town) => town.config.nearbyResources.filter((/** @type {string} */ k) => !(town.config.nearbyResourcesDepleted || []).includes(k));
+
 const SIEGES = ['r2s-under_siege-thorp-0', 'r2s-under_siege-metropolis-0', 'r2r-hamlet-0'];
 const GUARD = 'r2r-thorp-0';
 /** @type {Record<string, any>} */ const TOWNS = {};
 
 describe('the PDF prints the nearby-resource groups the tab prints (SURFACES-3 item 2, r4)', () => {
-  beforeAll(async () => { await loadGenerationLawPayloads(); for (const s of [...SIEGES, GUARD]) TOWNS[s] = birth(s); }, 120000);
+  beforeAll(async () => { await loadGenerationLawPayloads(); for (const s of [...SIEGES, GUARD]) TOWNS[s] = birth(s); for (const s of SIEGES) TOWNS[s] = setAbundant(TOWNS[s], heldOf(TOWNS[s])); }, 120000);
   afterEach(cleanup);
 
   test('each siege town: under a siege neither the tab nor the PDF calls the grounds "Abundant" (every town)', () => {
@@ -76,9 +83,20 @@ describe('the PDF prints the nearby-resource groups the tab prints (SURFACES-3 i
     }), 'every siege town: neither the tab nor the PDF calls the grounds "Abundant"');
   });
 
-  test('guard: a calm town keeps its "Abundant" group on the tab and the PDF', () => {
-    expect(tradeStoppedHere(TOWNS[GUARD])).toBe(false);
-    expect(tabAbundant(TOWNS[GUARD])).toBe(true);
-    expect(pdfAbundant(TOWNS[GUARD])).toBe(true);
+  test('guard: a calm town says "Abundant" of what its maker set so and of nothing else, on the tab, in the PDF and in Foundry', () => {
+    const town = TOWNS[GUARD];
+    expect(tradeStoppedHere(town)).toBe(false);
+    expect([tabAbundant(town), pdfAbundant(town)]).toEqual([false, false]);
+    const [first, ...rest] = heldOf(town);
+    expect(rest.length, 'a second ground, which stays available').toBeGreaterThan(0);
+    const set = setAbundant(town, [first]);
+    expect([tabAbundant(set), pdfAbundant(set)]).toEqual([true, true]);
+    const { nearbyAbundant, nearbyAvailable } = buildViewModel({ settlement: set }).resources;
+    expect(nearbyAbundant).toEqual([first]);
+    expect([...nearbyAvailable].sort()).toEqual(expect.arrayContaining([...rest].sort()));
+    const resources = String(buildJournalPages(buildViewModel({ settlement: set }), { settlement: set }).find((/** @type {any} */ p) => p.name === 'Resources')?.markdown);
+    const at = ['Abundant', 'Available'].map((word) => resources.indexOf(`**${word}:**`));
+    expect(at[0]).toBeGreaterThan(-1);
+    expect(at[1]).toBeGreaterThan(at[0]);
   });
 });

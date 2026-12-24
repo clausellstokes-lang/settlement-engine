@@ -36,12 +36,11 @@ import { crisisNameShown } from '../domain/display/defenseDisplay.js';
 import { criminalHouseShown, criminalPowerNamed } from '../domain/display/defenceWordsShown.js';
 import { gateFaithEvents } from '../domain/display/faithEventFilter.js';
 import { composeTonightSheet, personTagOf, printsAsWant, secretLeadOf, tonightHeadOf, TONIGHT_COPY } from '../domain/summary/tonightSheet.js';
-import { composeCrisisPage, CRISIS_PAGE_COPY, stakeWordOf } from '../domain/crisis/crisisPage.js';
+import { andList, composeCrisisPage, CRISIS_PAGE_COPY, stakeRowsOf } from '../domain/crisis/crisisPage.js';
 // ⛔ ONE HOME PER SENTENCE (STYLE-0 §3's keep-on rules, applied by STYLE-RULINGS-2 B4, 2026-11-09):
 // the crisis page's two print rules are the PDF's, from one module.
 import { castByRole, stakeLines, unprintedFacts } from '../pdf/lib/crisisPrint.js';
 // TAIL-CRISIS-7 (K26): a stake row is a sentence; its power takes its name from the one leaf ("The Guard split").
-import { powerNameInSentence } from '../domain/display/powerSentenceName.js';
 // ROUND THREE, ruling (a): every house this journal prints is printed by its label, the one display leaf.
 import { houseLabelsInTextShownIn, institutionDisplayNameShownIn, institutionHouseLabelShownIn } from '../domain/display/institutionDisplayNameShown.js'; // the seam, read through the door (NAMES BUILD 5, unit 2)
 import { tradeListsAsPrinted, revenuesOffTheLists, plainGoodName } from '../domain/display/tradeListDisplay.js';
@@ -196,7 +195,7 @@ function crisisJournalPage(settlement) {
     '', `### ${CRISIS_PAGE_COPY.cast}`,
     s.cast.length ? castByRole(s.cast, r => (r.kind === 'institution' ? institutionHouseLabelShownIn(r.name, settlement) : r.name)).map(r => `- **${esc(cap(r.roleLabel))}**: ${esc(r.kind === 'institution' ? institutionHouseLabelShownIn(r.name, settlement) : r.name)} · ${esc(r.reason)}`) : `- ${CRISIS_PAGE_COPY.nobody}`,
     s.stakes.length ? md('', `### ${CRISIS_PAGE_COPY.stakes}`,
-      orderByName(s.stakeLines.rows, k => powerNameInSentence(k.factionId, true)).map(k => `- **${esc(powerNameInSentence(k.factionId, true))}** ${CRISIS_PAGE_COPY.stake[stakeWordOf(k.factionId, k.stake)]}: ${esc(k.reason)}.`),
+      stakeRowsOf(s.stakeLines.rows).map(r => `- **${esc(andList(r.names))}** ${CRISIS_PAGE_COPY.stake[r.stake]}: ${esc(r.reason)}.`),
       s.stakeLines.untouched ? `- ${esc(s.stakeLines.untouched)}` : null) : null,
     s.castHeld || s.levers.length ? md('', `### ${CRISIS_PAGE_COPY.levers}`, s.levers.length ? orderByName(s.levers, l => institutionHouseLabelShownIn(l.institution, settlement)).map(l => `- ${esc(institutionHouseLabelShownIn(l.institution, settlement))}${l.holderName ? `, held by ${esc(l.holderName)}` : ''}`) : `- ${CRISIS_PAGE_COPY.noLevers}`) : null,
     s.seeFirst.length ? md('', `### ${CRISIS_PAGE_COPY.seeFirst}`, s.seeFirst.map(f => `- **${esc(f.label)}**: ${esc(f.text)}`)) : null,
@@ -413,10 +412,9 @@ function resourcesPage(vm, settlement = vm.raw) {
     '',
     kv('Terrain', terrainPrinted(r.terrain)),
     kv('Strategic value', strategicValuePrinted(typeof r.strategicValue === 'object' ? (r.strategicValue?.label ?? r.strategicValue?.value) : r.strategicValue)),
-    // LEFT-PDF L19: the grounds the houses prove print under the list's own title, as the Resources tab prints them (the
-    // view row's `nearbyProven`; a ground used up is in `nearbyDepleted`)
-    kv('Nearby resources', orderByName([...(r.nearbyAbundant || []), ...(r.nearbyProven || [])].map((x) => goodNamePrinted(nearbyResourceName(x))), w => w).join(', ')),
-    kv('Depleted', (r.nearbyDepleted || []).map((x) => goodNamePrinted(nearbyResourceName(x))).join(', ')),
+    // the Resources page's own three states, in its order (resourcesSaid.js)
+    ...[['Abundant', r.nearbyAbundant], ['Available', r.nearbyAvailable], ['Depleted', r.nearbyDepleted]]
+      .map(([word, keys]) => kv(word, orderByName((keys || []).map((x) => goodNamePrinted(nearbyResourceName(x))), w => w).join(', '))),
     // Each ground as the page's entry gives it: its state and its worth, and for one nobody works what it needs and
     // what it would give (row 1598). The name through the tab's own leaf, the goods as printed.
     (r.chainRows || []).length ? md('', '## Resource exploitation', chainRowsInOrder(r.chainRows).map(c => groundEntry(c, settlement))) : null,

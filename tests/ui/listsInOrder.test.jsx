@@ -140,13 +140,13 @@ describe('Part 10: Resources', () => {
   test('what a resource needs and draws on, and the rolls of the ground, A to Z', () => {
     const chain = { rawResource: 'iron_deposits', exportValue: 'high', intermediateGoods: [], finalProducts: [], processingInstitutions: ['Smelter', 'Blacksmith', "Goldsmiths' guild"], dependsOn: ['sand deposits', 'fuel'] };
     const town = frozen({ id: 's', name: 'Mirefield', tier: 'town', npcs: [], institutions: [],
-      config: { nearbyResources: ['iron_deposits', 'managed_forest'], nearbyResourcesState: { iron_deposits: 'depleted', managed_forest: 'abundant' }, nearbyResourcesDepleted: ['iron_deposits'] },
+      config: { nearbyResources: ['iron_deposits', 'managed_forest', 'grain_fields'], nearbyResourcesState: { iron_deposits: 'depleted', managed_forest: 'abundant' }, nearbyResourcesDepleted: ['iron_deposits'] },
       resourceAnalysis: { terrain: 'Hills', availableResources: ['Wool', 'Ale'], exploitation: { unexploited: [chain], partiallyExploited: [], fullyExploited: [] } } });
     const c = draw(<ResourcesTab settlement={town} />);
     const card = words(c, '.lk-entry').find((t) => t.includes('Unexploited'));
     inOrder(card.slice(card.indexOf('Needs')), ['Blacksmith', 'Smelter']);
     inOrder(card, ['Fuel', 'sand deposits']); // RE-AIMED (merge B): the line opens with a capital
-    inOrder(c.textContent.slice(c.textContent.indexOf('Nearby')), ['Abundant', 'Depleted', 'Raw commodities']);
+    inOrder(c.textContent.slice(c.textContent.indexOf('Nearby')), ['Abundant', 'Available', 'Depleted', 'Raw commodities']);
   });
 });
 

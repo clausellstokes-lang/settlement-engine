@@ -87,7 +87,7 @@ describe('"Change resources"', () => {
     expect([more, first, second].map((k) => resourceStateOf(config, k))).toEqual(['abundant', 'depleted', 'none']);
     const grounds = groundsOf(row().settlement);
     expect(grounds.abundant).toEqual([more]);
-    expect(grounds.there.sort()).toEqual(OWN.filter((k) => k !== first && k !== second && resourceStateOf(TOWN.config, k) === 'there').sort());
+    expect(grounds.available.sort()).toEqual(OWN.filter((k) => k !== first && k !== second && resourceStateOf(TOWN.config, k) === 'there').sort());
   });
 
   test('the state it had keeps the grey while another stands, and each state tells what it does', async () => {
