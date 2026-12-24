@@ -23,6 +23,7 @@
   text-decoration: none;
 }
 .sg .sg-roll.guide-roll a, .sg .sg-roll.guide-roll a:visited { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+.sg .guide-group > p, .sg .guide-steps p { text-wrap: pretty; } /* no word alone on a text's last line */
 .sg .guide-steps { margin: 0 0 var(--space-4); padding-left: var(--space-6); }
 .sg .guide-steps > li { margin: var(--space-2) 0 0; }
 .sg .guide-steps > li:first-child { margin-top: 0; }

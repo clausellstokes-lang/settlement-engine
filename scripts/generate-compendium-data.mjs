@@ -62,6 +62,9 @@ import {
 } from '../src/domain/worldPulse/simulationRules.js';
 import { ARCHETYPES, ARCHETYPES_LINE, PRIORITY_TURNS, PRIORITY_TURNS_LINE, REL_TYPES } from '../src/domain/compendium/catalogData.js';
 import { buildBandLadders } from '../src/domain/compendium/bandLadders.js';
+import { tieRows } from '../src/domain/compendium/tiesOfPeople.js';
+import { crisisPriceRows, landYieldText } from '../src/domain/supply/crisisPrices.js';
+import { STRESS_TYPE_MAP } from '../src/data/stressTypes.js';
 import { APPROVED_CORPUS, corpusCompendiumBlock } from '../src/domain/compendium/corpusStaging.js';
 import { institutionalCatalog } from '../src/data/institutionalCatalog.js';
 import { CULTURE_PROFILES, CULTURE_PROFILE_KEYS } from '../src/data/cultureProfiles.js';
@@ -597,6 +600,12 @@ export function buildCompendiumDataObject() {
     // until the owner commits approved candidates to corpusStaging.js). Staged/rejected
     // candidates live only in the runtime store and NEVER reach this artifact. ─────────
     corpus: corpusCompendiumBlock(APPROVED_CORPUS),
+
+    // What each crisis does to prices, and what an abundant and a depleted resource give: baked, for their tables stay off the first page.
+    crisisPrices: Object.fromEntries(Object.keys(STRESS_TYPE_MAP).sort().map((id) => [id, crisisPriceRows(id)])),
+    landText: landYieldText(),
+    // Every kind of tie between two people, under the engine's name for it.
+    ties: tieRows(),
 
     institutions: {
       tierCount: Object.keys(institutionalCatalog).length,

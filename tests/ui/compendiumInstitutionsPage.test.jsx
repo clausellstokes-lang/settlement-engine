@@ -8,12 +8,10 @@
  * with their native power backing and services and flows into other institutions. The
  * search bar simply ends up as a filter."
  *
- * Census (measured 2026-11-10 over the 282): backing 282 (institutionBacking.js), services 262
- * (institutionServices.js, exact name: 265 names hold a table, three of them empty — Water source,
- * Multiple water sources, Sewage system — so no line), goods flowed into 153 (the supply-chain registries'
- * outputs; 157 names sit in a chain, four of those chains list no output). A field a registry does not hold prints NO line — pinned on a named silent case.
- * Institution-to-institution flows are not printed (the chains do not order their processing
- * institutions; the census STOP's default).
+ * Census (2026-12-24, over the 282): backing 282 (institutionBacking.js), services 263 (institutionServices.js, exact name;
+ * three tables are empty, Water source, Multiple water sources and Sewage system, so no line), and from the recipes
+ * (domain/supply/institutionSupply.js): needs 148, makes 81, flows into other institutions 63. A field a registry does not
+ * hold prints NO line, pinned on a named silent case.
  */
 import { readFileSync, readdirSync } from 'node:fs';
 import { describe, it, expect, afterEach, vi } from 'vitest';
@@ -36,14 +34,16 @@ vi.mock('../../src/hooks/useIsMobile.js', () => ({ default: () => false }));
 afterEach(cleanup);
 
 describe('H7 — the facts are read from the registries', () => {
-  it('the census: backing 282, services 262, goods 153, a size for all', () => {
+  it('the census: backing 282, services 263, needs 148, makes 81, flows 63, a size for all', () => {
     const all = distinctInstitutions();
     expect(all).toHaveLength(CD.institutions.distinctNames);
     const facts = all.map((i) => institutionFacts(i));
     expect(facts.filter((f) => f.backing).length).toBe(282);
-    expect(facts.filter((f) => f.services).length).toBe(262);
+    expect(facts.filter((f) => f.services).length).toBe(263);
     expect(institutionFacts({ name: 'Water source' }).services).toBeNull(); // an empty table is a silent registry
-    expect(facts.filter((f) => f.flowsInto).length).toBe(153);
+    expect(facts.filter((f) => f.needs).length).toBe(148);
+    expect(facts.filter((f) => f.makes).length).toBe(81);
+    expect(facts.filter((f) => f.flowsInto).length).toBe(63);
     expect(facts.filter((f) => f.size).length).toBe(282);
   });
 
@@ -62,10 +62,13 @@ describe('H7 — the facts are read from the registries', () => {
     expect(institutionFacts({ name: 'Wayside inn' }).services).toBeNull();
   });
 
-  it('flows into are the outputs of the chains that process through the house', () => {
-    const mill = institutionFacts({ name: 'Mill' }).flowsInto;
-    for (const g of ['Baked goods', 'Flour and meal', 'Bread']) expect(mill).toContain(g);
-    expect(institutionFacts({ name: 'Periodic market' }).flowsInto).toBeNull();
+  it('the Mill needs grain, makes flour, and its flour flows into the bakers; a house without a recipe\u2019s goods has none of the three', () => {
+    const mill = institutionFacts({ name: 'Mill' });
+    expect(mill.needs).toBe('Grain');
+    expect(mill.makes).toBe('Flour');
+    expect(mill.flowsInto.map((t) => t.printed)).toEqual(['Bakers']);
+    const market = institutionFacts({ name: 'Periodic market' });
+    expect([market.needs, market.makes, market.flowsInto]).toEqual([null, null, null]);
   });
 });
 
@@ -79,17 +82,30 @@ describe('H7 — the page', () => {
     expect(container.textContent.includes('Showing first')).toBe(false);
     const lines = (label) => container.querySelectorAll(`[data-inst-fact="${label}"]`).length;
     expect(lines('Backs')).toBe(282);
-    expect(lines('Services')).toBe(262);
-    expect(lines('Flows into')).toBe(153);
+    expect(lines('Services')).toBe(263);
+    expect(lines('Needs')).toBe(148);
+    expect(lines('Makes')).toBe(81);
+    expect(lines('Flows into')).toBe(63);
     expect(lines('Size')).toBe(282);
-    // A silent registry prints no line: the Periodic market has no services and no chain output.
+    // A silent registry prints no line: the Periodic market has no services and no goods.
     const inn = container.querySelector(`#${institutionAnchor('Periodic market')}`);
     // RE-AIMED to the ruled label (row 104 of the apple pass, ruled by the chair at 12:18 UTC on 2026-12-19): "Priority slider" is now "Priority"
     expect([...inn.querySelectorAll('[data-inst-fact]')].map((e) => e.getAttribute('data-inst-fact')))
       .toEqual(['Size', 'Priority', 'Backs']);
-    // The Mill's card names what its chains turn out.
+    // The Mill's card names the institution its flour goes to, a link to that row.
     const mill = container.querySelector(`#${institutionAnchor('Mill')}`);
-    expect(mill.querySelector('[data-inst-fact="Flows into"]').textContent).toContain('Baked goods');
+    // every institution named under "Flows into" is a link to a row of the page, but the one whose row it is
+    for (const row of container.querySelectorAll('li[id^="inst-"]')) {
+      const fact = row.querySelector('[data-inst-fact="Flows into"] dd');
+      if (!fact) continue;
+      const own = row.querySelector('.cx-name').textContent;
+      const plain = [...fact.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join('').split(', ').map((w) => w.trim()).filter(Boolean);
+      expect(plain.filter((w) => w !== own), own).toEqual([]);
+      for (const a of fact.querySelectorAll('a')) expect(container.querySelector(`li[id="${a.getAttribute('href').slice(1)}"]`), `${own}: ${a.textContent}`).toBeTruthy();
+    }
+    const taker = mill.querySelector('[data-inst-fact="Flows into"] a');
+    expect(taker.textContent).toBe('Bakers');
+    expect(container.querySelector(taker.getAttribute('href'))).not.toBeNull();
     // The size prints on the row, under the roll's one head "Size" (SITE-PAGE COMPENDIUM 4): the eye
     // reads the size word, and the row's spoken label carries "Size" and the size ("Mill. Size: Village").
     const size = mill.querySelector('[data-inst-fact="Size"]');

@@ -31,7 +31,9 @@ import { SIZE_LABEL } from '../../src/config/tierFacts.js';
 import { formatCount } from '../../src/domain/formatNumber.js';
 import { matchCompendium } from '../../src/components/compendium/CompendiumGlobalSearch.jsx';
 import { compendiumGlobalSearchIndex } from '../../src/components/compendium/institutionSearchEntries.js';
-import { CRISES } from '../../src/domain/compendium/sectionLists.js';
+import {
+  CRISES, GOODS_AND_SERVICES, PLACES_OF_PEOPLE, PRICES_HEAD, PRICES_TEXT, PRICE_MOVERS, RESOURCES, RESOURCES_HEAD, TIES_OF_PEOPLE,
+} from '../../src/domain/compendium/sectionLists.js';
 
 // THE CUSTOM CONTENT SWITCH (src/lib/launchGate.js customContentShown; the owner, 2026-12-19: "Hide the custom content
 // button and page"): this file holds the Compendium as it is drawn when the build shows that page, its assertions as they
@@ -81,7 +83,7 @@ describe('the Compendium front page in the grammar', () => {
     const nav = container.querySelector('.sg nav[aria-label="Compendium sections"]');
     expect(nav).toBeTruthy();
     expect([...nav.querySelectorAll('h2.cx-group')].map((h) => h.textContent)).toEqual(['How it works', 'The world']); // LISTS 97: the groups A to Z, the tiles A to Z in each
-    expect([...nav.querySelectorAll('.cx-tile-name')].map((x) => x.textContent)).toEqual(['Operations', 'Calamity', 'Crises and safety', 'Economy', 'Institutions', 'Living world', 'Magic and religion', 'Neighbours', 'Powers', 'Size and region', 'A–Z index', 'Custom content']);
+    expect([...nav.querySelectorAll('.cx-tile-name')].map((x) => x.textContent)).toEqual(['Operations', 'Calamity', 'Crises and safety', 'Economy', 'Institutions', 'Living world', 'Magic and religion', 'Neighbours', 'Powers and people', 'Size and region', 'A–Z index', 'Custom content']);
     const links = nav.querySelectorAll('ul.cx-tiles > li > a');
     expect(links).toHaveLength(12);
     for (const a of links) {
@@ -158,7 +160,7 @@ describe('the Institutions section in the sample\'s form', () => {
       expect(li.hasAttribute('data-filter-entry'), li.id).toBe(true);
       expect(li.querySelector(':scope > details.cx-fold > summary .cx-name')?.textContent.length, li.id).toBeGreaterThan(0);
       for (const dt of li.querySelectorAll('.cx-body dl.cx-facts dt')) {
-        expect(['People', 'Size', 'Priority', 'Backs', 'Services', 'Flows into'], li.id).toContain(dt.textContent); // RE-AIMED: row 104 of the apple pass (12:18 UTC on 2026-12-19) // TOWN FIT 1 (F4): "People", ruled by the chair at 20:19 UTC on 2026-12-18
+        expect(['People', 'Size', 'Priority', 'Backs', 'Services', 'Needs', 'Makes', 'Flows into'], li.id).toContain(dt.textContent); // RE-AIMED: row 104 of the apple pass (12:18 UTC on 2026-12-19) // TOWN FIT 1 (F4): "People", ruled by the chair at 20:19 UTC on 2026-12-18
       }
     }
     expect(c.querySelectorAll('ul.cx-roll .cx-core')).toHaveLength(c.querySelectorAll('ul.cx-roll [title="Stands in almost every settlement of its size."]').length);
@@ -214,7 +216,7 @@ describe('the Institutions section in the sample\'s form', () => {
       expect(sum, q).toBeLessThan(282);
       expect(shown, `${q}: a count is displayed`).toBeGreaterThan(0);
     }
-    expect(countsHold(c, RESULTS).shown, 'under "Magic" four counts are displayed').toBe(4);
+    expect(countsHold(c, RESULTS).shown, 'under "Magic" six counts are displayed').toBe(6);
   });
   // SITE-PAGE COMPENDIUM 10, unit 1 (the chair's ruling on the reader's R1-1): UNDER A SEARCH THE PAGE SHOWS EXACTLY
   // THE ROWS THE BASE SHOWED FOR THAT SEARCH, and every displayed count equals its displayed rows. The base's rows
@@ -222,18 +224,25 @@ describe('the Institutions section in the sample\'s form', () => {
   it('under a search, shows exactly the rows the page showed before its rebuild (pinned by id), its counts equal to them', () => {
     const pinned = JSON.parse(readFileSync('tests/ui/compendiumInstitutionsSearch.base.json', 'utf8')).rows;
     // Second pass, rows 1299 and 1306 to 1315: a text in new words holds a word it did not hold, or no longer holds one.
+    // What an institution needs, makes and flows into finds it as well since 2026-12-24 ("trade access", "Shepherd", "Craft guilds").
     const MOVED = {
-      trade: { gone: ['inst-craft-guilds-100-150', 'inst-smuggling-operation', 'inst-black-market'], come: ['inst-multiple-court-buildings', 'inst-district-markets-5-10', 'inst-slave-market-district'] },
-      Rel: { gone: [], come: ['inst-multiple-courthouses', 'inst-fighting-pits'] },
-      Magic: { gone: [], come: ['inst-gambling-district'] },
-      Guild: { gone: [], come: ['inst-carriers-hiring-hall'] },
+      trade: { gone: ['inst-salt-works', 'inst-craft-guilds-100-150', 'inst-black-market'],
+        come: ['inst-smuggling-waypoint', 'inst-annual-fair', 'inst-carriers-guild', 'inst-carriers-hiring-hall', 'inst-chroniclers-exchange', 'inst-common-grazing-land', 'inst-customs-house', 'inst-district-markets-5-10', 'inst-farmland', 'inst-harbour-master-s-office', 'inst-listening-post', 'inst-major-annual-fairs', 'inst-shepherd-collective', 'inst-slave-market-district', 'inst-stable-master', 'inst-subsistence-farming', 'inst-warehouse-district', 'inst-waystation', 'inst-multiple-court-buildings'] },
+      Rel: { gone: [],
+        come: ['inst-common-grazing-land', 'inst-farmland', 'inst-shepherd', 'inst-shepherd-collective', 'inst-stable-master', 'inst-subsistence-farming', 'inst-fighting-pits', 'inst-multiple-courthouses'] },
+      Magic: { gone: [],
+        come: ['inst-sage-s-quarter', 'inst-alchemist-quarter', 'inst-printing-house', 'inst-gambling-district', 'inst-major-monasteries-5-10', 'inst-multiple-monasteries', 'inst-monastery-or-friary'] },
+      Guild: { gone: ['inst-furrier-s-district'],
+        come: ['inst-sage-s-quarter', 'inst-glassblower', 'inst-glassmakers', 'inst-printing-house', 'inst-smelter', 'inst-carriers-hiring-hall', 'inst-mine', 'inst-mine-open-cast', 'inst-major-monasteries-5-10', 'inst-multiple-monasteries', 'inst-monastery-or-friary'] },
+      farm: { gone: [],
+        come: ['inst-common-grazing-land', 'inst-shepherd', 'inst-shepherd-collective'] },
     };
     for (const [q, { gone, come }] of Object.entries(MOVED)) {
       for (const id of gone) expect(pinned[q], `${q}: ${id}`).toContain(id);
       pinned[q] = [...pinned[q].filter((id) => !gone.includes(id)), ...come];
     }
     expect(Object.keys(pinned)).toEqual(expect.arrayContaining(['trade', 'Rel', 'Magic', 'Guild', 'Economy', 'farm']));
-    expect(pinned.trade).toHaveLength(30);
+    expect(pinned.trade).toHaveLength(46);
     const c = page();
     const field = c.querySelector('input.cx-search');
     // LISTS 110: the pinned rows, each class A to Z by the name printed: in the order they stand in at rest (held below).
@@ -399,7 +408,9 @@ describe('the Economy section on the Institutions page\'s pattern', () => {
   // LISTS 100: the parts A to Z by heading; 101: the states of a supply chain A to Z, every other ladder in its steps.
   const LADDERS = orderByName(CD.bandLadders.filter((l) => l.tab === 'economy'), (l) => l.concept)
     .map((l) => (l.id === 'chain-status' ? { ...l, levels: orderByName(l.levels, (v) => v.name) } : l));
-  const CLASSES = orderByName([...LADDERS.map((l) => l.concept), 'Exports and imports'], (w) => w);
+  // The goods, their prices and the resources joined on 2026-12-24.
+  const ROLLS = { ...Object.fromEntries(LADDERS.map((l) => [l.concept, l.levels.length])), [PRICES_HEAD]: PRICE_MOVERS.length, [RESOURCES_HEAD]: RESOURCES.length };
+  const CLASSES = orderByName([...LADDERS.map((l) => l.concept), 'Exports and imports', GOODS_AND_SERVICES[0], PRICES_HEAD, RESOURCES_HEAD], (w) => w);
   const shownEl = (el) => { for (let e = el; e; e = e.parentElement) { if (e.style && e.style.display === 'none') return false; } return true; };
 
   it('stands on the reading sheet with its line as the deck, an index of its classes, a head and a roll a class', () => {
@@ -417,7 +428,7 @@ describe('the Economy section on the Institutions page\'s pattern', () => {
     const heads = [...root.querySelectorAll('section > h2')];
     expect(heads.map((h) => h.textContent)).toEqual(CLASSES);
     expect([...ix.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual(heads.map((h) => `#${h.id}`));
-    expect([...ix.querySelectorAll('.cx-count')].map((n) => n.textContent)).toEqual(LADDERS.map((l) => String(l.levels.length)));
+    expect([...ix.querySelectorAll('.cx-count')].map((n) => n.textContent)).toEqual(CLASSES.filter((k) => ROLLS[k]).map((k) => String(ROLLS[k])));
     LADDERS.forEach((l) => {
       const sec = heads.find((h) => h.textContent === l.concept).parentElement;
       expect(sec.querySelector('p')?.textContent, `${l.id} blurb`).toBe(l.blurb);
@@ -426,16 +437,24 @@ describe('the Economy section on the Institutions page\'s pattern', () => {
       expect(rows.map((d) => d.querySelector('.cx-body').textContent), l.id).toEqual(l.levels.map((v) => v.reading));
     });
     expect(heads.find((h) => h.textContent === 'Exports and imports').parentElement.querySelector('p')?.textContent).toMatch(/^Exports are what a settlement makes beyond its own needs; imports are what it lacks/);
+    const part = (word) => heads.find((h) => h.textContent === word).parentElement;
+    expect([...part(GOODS_AND_SERVICES[0]).querySelectorAll('p')].map((p) => p.textContent)).toEqual([...GOODS_AND_SERVICES[1]]);
+    expect(part(PRICES_HEAD).querySelector('p').textContent).toBe(PRICES_TEXT);
+    expect(part(RESOURCES_HEAD).querySelector('p').textContent).toBe(CD.landText);
+    const resources = [...part(RESOURCES_HEAD).querySelectorAll('ul.cx-roll > li[data-filter-entry]')];
+    expect(resources.map((li) => [li.id, li.querySelector('.cx-name').textContent, li.querySelector('.cx-body > p').textContent])).toEqual(RESOURCES.map((r) => [r.id, r.name, r.desc]));
+    expect(resources.map((li) => [...li.querySelectorAll('.cx-facts > div')].map((d) => [d.querySelector('dt').textContent, d.querySelector('dd').textContent])))
+      .toEqual(RESOURCES.map((r) => [['Land', r.land], ...(r.gives ? [['Gives', r.gives]] : [])]));
     expect(ownInlineBreaches(root)).toEqual([]);
   });
 
   it('under a search, shows the classes the page showed before its rebuild, each whole, its counts equal to its rows', () => {
     const before = {
-      trade: ['Exports and imports', 'Food security', 'Prosperity', 'Supply chains'],
-      food: ['Exports and imports', 'Food security', 'Prosperity'],
+      trade: ['Exports and imports', 'Food security', 'Prosperity', 'Resources', 'Supply chains'],
+      food: ['Exports and imports', 'Food security', 'Prosperity', 'Resources'],
       chain: ['Supply chains'],
       surplus: ['Food security', 'Prosperity'],
-      stock: [],
+      stock: ['Resources'], // livestock
       import: ['Exports and imports', 'Food security'],
     };
     const c = page();
@@ -447,14 +466,16 @@ describe('the Economy section on the Institutions page\'s pattern', () => {
       expect(heads.map((h) => h.textContent), q).toEqual(classes);
       const ix = root.querySelector('nav.sg-index');
       expect([...ix.querySelectorAll('a')].map((a) => a.textContent), q).toEqual(classes);
+      // the resources are kept one by one, each by its own words, as the institutions are
+      const kept = (k) => (k === RESOURCES_HEAD ? RESOURCES.filter((r) => `${r.name}${r.desc}Land${r.land}${r.gives && `Gives${r.gives}`}`.toLowerCase().includes(q)).length : ROLLS[k] ?? 0);
       for (const h of heads) {
-        const l = LADDERS.find((x) => x.concept === h.textContent);
+        const l = ROLLS[h.textContent];
         const rows = [...h.parentElement.querySelectorAll('ul.cx-roll > li[data-filter-entry]')].filter(shownEl);
-        expect(rows.length, `${q}: ${h.textContent}`).toBe(l ? l.levels.length : 0);
+        expect(rows.length, `${q}: ${h.textContent}`).toBe(kept(h.textContent));
         if (l) expect(rows.every((li) => !li.querySelector('details')), `${q}: nothing to press`).toBe(true);
       }
       expect([...ix.querySelectorAll('.cx-count')].map((n) => n.textContent), q)
-        .toEqual(classes.filter((k) => k !== 'Exports and imports').map((k) => String(LADDERS.find((x) => x.concept === k).levels.length)));
+        .toEqual(classes.filter(kept).map((k) => String(kept(k))));
     }
   });
 });
@@ -483,6 +504,9 @@ describe('the Powers section on the Institutions page\'s pattern', () => {
       { head: 'Governments', note: CD.governments.note, rows: byLabel(CD.governments.rows), governments: true },
       { head: 'Stability', note: CD.governance.note, rows: byLabel(CD.governance.labels) },
       { head: 'How corruption moves', note: CD.corruption.note, rows: byLabel(CD.corruption.vectors) },
+      // the people, 2026-12-24
+      { head: PLACES_OF_PEOPLE[0], note: PLACES_OF_PEOPLE[1], rows: [] },
+      { head: TIES_OF_PEOPLE[0], note: TIES_OF_PEOPLE[1], rows: byLabel(CD.ties) },
     ], (g) => g.head),
     { head: 'How power changes hands', note: `${CD.powerStructure.note}Under development`, rows: byLabel(CD.powerStructure.transferCauses) },
   ];
@@ -501,7 +525,8 @@ describe('the Powers section on the Institutions page\'s pattern', () => {
     const heads = [...root.querySelectorAll('section > h2')];
     expect(heads.map((h) => h.textContent)).toEqual(CLASSES);
     expect([...ix.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual(heads.map((h) => `#${h.id}`));
-    heads.forEach((h, i) => expect(ix.querySelectorAll('.cx-count')[i].textContent, h.textContent).toBe(String(rowsUnder(h).length)));
+    // a part with no rows of its own prints no count
+    expect([...ix.querySelectorAll('.cx-count')].map((n) => n.textContent)).toEqual(heads.map((h) => rowsUnder(h).length).filter(Boolean).map(String));
     PARTS.forEach((g, i) => {
       const h = heads[i];
       expect([...h.parentElement.querySelectorAll(':scope > p')].map((p) => p.textContent), g.head).toEqual([g.note]);
@@ -511,7 +536,7 @@ describe('the Powers section on the Institutions page\'s pattern', () => {
     });
     expect(heads[CLASSES.indexOf('The powers')].id).toBe('factions');
     expect(root.querySelector('[id="power"]').parentElement.querySelector('h2').textContent).toBe('Crime and the hall');
-    expect(root.querySelector('.sg-prose p')?.textContent).toBe('A power\u2019s strength comes from the institutions that back it, and rises or falls with how the people see whoever rules.');
+    expect(root.querySelector('.sg-prose p')?.textContent).toBe('A power\u2019s strength comes from the institutions that back it. It rises or falls with how the people see whoever rules, and a little with how well its own people stand together.');
     expect(root.querySelector('.cx-filters'), 'row 1388: the row of buttons is gone').toBeNull();
     expect(ownInlineBreaches(root)).toEqual([]);
   });
@@ -534,7 +559,7 @@ describe('the Powers section on the Institutions page\'s pattern', () => {
 
   it('under a search, shows the rows that hold the word, each roll in its order, open, its counts equal to its rows', () => {
     const before = {
-      trade: ['Criminal haven', 'Devout community', 'Mage city', 'Merchants\u2019 haven', 'Mining colony', 'Safe province capital', 'Trade crossroads', 'Merchants', 'Magic fills the void', 'Merchant army', 'Merchant-criminal blur', 'State crime', 'Theocratic economy'],
+      trade: ['Criminal haven', 'Devout community', 'Mage city', 'Merchants\u2019 haven', 'Mining colony', 'Safe province capital', 'Trade crossroads', 'Merchants', 'Commercial Complicity', 'Magic fills the void', 'Merchant army', 'Merchant-criminal blur', 'State crime', 'Theocratic economy'],
       military: ['Very low', 'Low', 'Medium', 'High', 'Very high', 'Military fortress', 'Military', 'Military', 'Ordered'],
       crime: ['Very low', 'Low', 'Medium', 'High', 'Very high', 'Criminal haven', 'Holy sanctuary', 'Lawless frontier', 'Not in criminal hands', 'Fighting the criminals', 'Living with the criminals', 'Partly in criminal hands', 'Run by the criminals', 'Organized Crime', 'Endorsed', 'Approved', 'Tolerated', 'Contested', 'Legitimacy crisis', 'Unstable', 'Arcane black market', 'Crime fills the vacuum', 'Merchant-criminal blur', 'Religious fraud', 'State crime'],
       coup: ['Coup'],
@@ -552,7 +577,7 @@ describe('the Powers section on the Institutions page\'s pattern', () => {
       const ix = root.querySelector('nav.sg-index');
       for (const a of ix.querySelectorAll('a')) {
         const h = root.querySelector(`h2[id="${a.getAttribute('href').slice(1)}"]`);
-        expect(a.parentElement.querySelector('.cx-count').textContent, `${q}: ${a.textContent}`).toBe(String(rowsUnder(h).length));
+        expect(a.parentElement.querySelector('.cx-count')?.textContent ?? '0', `${q}: ${a.textContent}`).toBe(String(rowsUnder(h).length));
       }
     }
   });

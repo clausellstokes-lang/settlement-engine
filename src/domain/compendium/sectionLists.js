@@ -11,12 +11,17 @@ import { SIZE_LABEL } from '../../config/tierFacts.js';
 import { formatCount } from '../formatNumber.js';
 import { crisisNamePrinted } from '../display/crisisNamePrinted.js';
 import { crisisLinePrinted } from '../display/crisisLinePrinted.js';
+import { PRICE_STEPS, PRICE_WORDS } from '../display/priceWords.js';
+import { resourceDisplayName } from '../display/resourceDisplayName.js';
+import { RESOURCE_DATA } from '../../data/resourceData.js';
+import { goodsOfGround } from '../supply/institutionSupply.js';
+import { COMPENDIUM_DATA as CD } from './generated/compendiumData.generated.js';
 
 /** A section's name, by its tab: its tile, its heading, and the word beside a name it explains. @type {Readonly<Record<string, string>>} */
 export const SECTION_LABELS = Object.freeze({
   tiers: 'Size and region',
   economy: 'Economy',
-  power: 'Powers',
+  power: 'Powers and people',
   institutions: 'Institutions',
   operations: 'Operations',
   arcane: 'Magic and religion',
@@ -83,6 +88,59 @@ export const landName = (t) => /** @type {Record<string, string>} */ (LAND_NAMES
 export const EXPORTS_IMPORTS = Object.freeze(/** @type {const} */ ([
   'Exports and imports',
   'Exports are what a settlement makes beyond its own needs; imports are what it lacks and must bring in. The trade route decides how much food can come from outside. A port brings the most, then a crossroads, a river, a road and a mountain pass. With no route, the least comes in.',
+]));
+
+/** What a settlement makes, needs and trades, in two paragraphs. @type {readonly [string, ReadonlyArray<string>]} */
+export const GOODS_AND_SERVICES = Object.freeze(/** @type {const} */ ([
+  'Goods and services',
+  Object.freeze([
+    'What a settlement needs follows its size, and what it makes follows its institutions and its land. Its institutions turn one good into another: grain into flour, flour into bread. Where a good runs short, another can stand in for it, and several can add up: a smithy without charcoal burns coal. What is still missing comes in from outside if the road allows, and what is left over is sold.',
+    'A crisis can change both: what there is, and what people ask for.',
+  ]),
+]));
+
+const COUNT_WORDS = Object.freeze(['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']);
+const PRICES = PRICE_STEPS.map((step) => PRICE_WORDS[step]);
+/** What a price is called, the words read from the one ladder (`display/priceWords.js`), and what moves it. */
+export const PRICES_HEAD = 'Prices';
+export const PRICES_TEXT = `On its Services page, a good or a service has its price beside it, unless the customer pays nothing for it or it can’t be had. The usual price is yours to set. There are ${COUNT_WORDS[PRICES.length]} words for it: ${PRICES.slice(0, -1).join(', ')} and ${PRICES[PRICES.length - 1]}.`;
+/** @type {ReadonlyArray<readonly [string, string]>} */
+export const PRICE_MOVERS = Object.freeze(/** @type {const} */ ([
+  ['Dearer', 'There is too little of it, or too few offer it. More people want it, or it comes from outside. What it is made of is dear.'],
+  ['Cheaper', 'There is more of it than needed, or more offer it than needed. Fewer people want it.'],
+  ['The reason', 'Where the price isn’t the usual one, the page says why in one short line, such as “Short of iron.”'],
+]));
+
+/** The lands a resource is found in; none for one that any land can hold. @param {{ terrainRequired?: string[], requiresTerrain?: string[], terrain?: string }} row @returns {string[]} */
+const landsOf = (row) => row.terrainRequired ?? row.requiresTerrain ?? (row.terrain ? [row.terrain] : []);
+export const RESOURCES_HEAD = 'Resources';
+export const RESOURCES_TEXT = CD.landText;
+/**
+ * Every resource of the land A to Z by the name printed: its description as its table holds it, its lands, and the goods that can be carried off it.
+ * @type {ReadonlyArray<Readonly<{ id: string, name: string, desc: string, land: string, gives: string }>>}
+ */
+export const RESOURCES = Object.freeze(orderByName(
+  Object.entries(/** @type {Record<string, { desc: string, terrainRequired?: string[], requiresTerrain?: string[], terrain?: string }>} */ (/** @type {unknown} */ (RESOURCE_DATA))).map(([key, row]) => Object.freeze({
+    id: `resource-${slugify(key)}`,
+    name: curled(resourceDisplayName(key)),
+    desc: curled(row.desc),
+    land: orderByName(landsOf(row).map((id) => landName({ id })), (word) => word).join(', ') || 'Any',
+    gives: goodsOfGround(key).join(', '),
+  })),
+  (r) => r.name,
+));
+
+// ── Powers and people ───────────────────────────────────────────────────────
+
+/** @type {readonly [string, string]} */
+export const PLACES_OF_PEOPLE = Object.freeze(/** @type {const} */ ([
+  'First, second and third',
+  'Up to three people of a power have a place in it, and their cards say which. As a rule, the place follows from how much their institution backs the power, their loyalty to it, their interests elsewhere, and their ties to its other people. Nobody is first in two powers. Whoever holds the seat of government is always first in theirs.',
+]));
+/** @type {readonly [string, string]} the kinds themselves are `CD.ties` */
+export const TIES_OF_PEOPLE = Object.freeze(/** @type {const} */ ([
+  'Ties between people',
+  'A tie of trust with another of their power helps a person rise in it, and one of distrust holds them back.',
 ]));
 
 // ── Magic and religion ──────────────────────────────────────────────────────

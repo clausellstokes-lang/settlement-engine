@@ -14,20 +14,14 @@
  *             (generators/institutionProbability.js :: getBaseChance); null where none does, and for a Core one
  *   backing   institutionBacking.js :: backingRowFor — archetype shares, largest first
  *   services  institutionServices.js :: INSTITUTION_SERVICES — the service names, exact name
- *   flowsInto supplyChainData.js :: SUPPLY_CHAIN_NEEDS and resourceChains.js :: RESOURCE_CHAINS —
- *             the OUTPUTS of every chain that lists the institution among its processing
- *             institutions, de-duplicated (case-insensitive), in registry order.
- * Flows into OTHER INSTITUTIONS is not printed: the chains list their processing institutions
- * as an unordered set, so no registry says which house feeds which (the census STOP of
- * 2026-11-10, sent to the chair with this default).
+ *   needs, makes, flowsInto  the institution's recipe (domain/supply/institutionSupply.js): what it can't work without, the
+ *             goods it makes, and the institutions that need, want or use them
  */
 import { INSTITUTION_FAMILIES, INSTITUTION_TIERS } from '../../data/institutionalCatalog.js';
 import { backingRowFor } from '../../data/institutionBacking.js';
 import { INSTITUTION_SERVICES } from '../../data/institutionServices.js';
-import { SUPPLY_CHAIN_NEEDS } from '../../data/supplyChainData.js';
-import { RESOURCE_CHAINS } from '../../data/resourceChains.js';
 import { getBaseChance } from '../../generators/institutionProbability.js';
-import { goodNamePrinted } from '../display/goodNamesPrinted.js';
+import { alternativesPrinted, institutionSupply } from '../supply/institutionSupply.js';
 
 /** lower-cased name -> the tier the catalogue places it at (first placement wins). */
 const TIER_BY_NAME = new Map();
@@ -42,29 +36,6 @@ for (const fam of INSTITUTION_FAMILIES) {
 
 /** lower-cased service-table key -> its key. */
 const SERVICE_KEY = new Map(Object.keys(INSTITUTION_SERVICES).map((k) => [k.toLowerCase(), k]));
-
-/** lower-cased name -> the outputs of every chain that processes through it. */
-/** @type {Map<string, string[]>} */
-const OUTPUTS_BY_NAME = new Map();
-/** @param {string} name @param {ReadonlyArray<string> | undefined} outs */
-function addOutputs(name, outs) {
-  const k = String(name || '').toLowerCase();
-  if (!k) return;
-  let list = OUTPUTS_BY_NAME.get(k);
-  if (!list) { list = []; OUTPUTS_BY_NAME.set(k, list); }
-  for (const o of outs || []) {
-    const s = String(o || '').trim();
-    if (s && !list.some((x) => x.toLowerCase() === s.toLowerCase())) list.push(s);
-  }
-}
-for (const need of Object.values(SUPPLY_CHAIN_NEEDS)) {
-  for (const chain of need.chains || []) {
-    for (const n of chain.processingInstitutions || []) addOutputs(n, chain.outputs);
-  }
-}
-for (const chain of Object.values(RESOURCE_CHAINS)) {
-  for (const n of chain.processingInstitutions || []) addOutputs(n, chain.finalProducts);
-}
 
 /** The Forge's five priorities: the setting the rule reads, and the word the Forge prints. @type {ReadonlyArray<readonly [string, string]>} */
 const PRIORITIES = Object.freeze([
@@ -86,35 +57,15 @@ function priorityLifting(name, category, tier) {
     .sort((a, b) => b.lifted - a.lifted || Number(OWN_GROUP[b.word] === category) - Number(OWN_GROUP[a.word] === category));
   return best.lifted > chance({}) ? best.word : null;
 }
-const AMERICAN = Object.freeze({ armor: 'armour', jewelry: 'jewellery' });
-/** @param {string} w */
-const stem = (w) => w.replace(/s$/, '');
-/**
- * Each good once, and each with a capital (the second pass's row 398): a later good whose every word an earlier one already
- * holds is left out ("pottery" after "Pottery and ceramics"), and the rest take a capital and the British spelling.
- * @param {ReadonlyArray<string>} outs @returns {string[]}
- */
-function flowsPrinted(outs) {
-  /** @type {string[]} */
-  const out = [];
-  /** @type {string[][]} */
-  const held = [];
-  for (const raw of outs) {
-    const good = String(goodNamePrinted(raw)).replace(/\b(armor|jewelry)\b/gi, (w) => AMERICAN[/** @type {keyof typeof AMERICAN} */ (w.toLowerCase())]);
-    const words = good.toLowerCase().split(/[^a-z\u00c0-\u024f]+/).filter(Boolean).map(stem);
-    if (held.some((other) => words.every((w) => other.includes(w)))) continue;
-    held.push(words);
-    out.push(good.charAt(0).toUpperCase() + good.slice(1));
-  }
-  return out;
-}
 
 /**
  * @typedef {Object} InstitutionFacts
  * @property {string|null} size                       a tier id (thorp … metropolis)
  * @property {Array<{ archetype: string, share: number }>|null} backing  largest share first
  * @property {string[]|null} services                 service names, registry order
- * @property {string[]|null} flowsInto                chain outputs (goods), registry order
+ * @property {string|null} needs                      what it needs, as a page prints it: "Iron or iron ore, charcoal or coal"
+ * @property {string|null} makes                      the goods it makes, as a page prints them
+ * @property {import('../supply/institutionSupply.js').Taker[]|null} flowsInto  the institutions that take what it makes, A to Z
  * @property {string|null} priority                   the priority that makes it likelier, as the Forge prints it
  */
 
@@ -133,12 +84,14 @@ export function institutionFacts(inst) {
     : null;
   const svcKey = SERVICE_KEY.get(key);
   const services = svcKey ? Object.keys(/** @type {Record<string, object>} */ (INSTITUTION_SERVICES)[svcKey] || {}) : null;
-  const outs = OUTPUTS_BY_NAME.get(key);
+  const supply = institutionSupply(name);
   return {
     size: TIER_BY_NAME.get(key) || null,
     backing: backing && backing.length ? backing : null,
     services: services && services.length ? services : null,
-    flowsInto: outs && outs.length ? flowsPrinted(outs) : null,
+    needs: supply?.needs.length ? alternativesPrinted(supply.needs) : null,
+    makes: supply?.makes.length ? alternativesPrinted(supply.makes) : null,
+    flowsInto: supply?.flowsInto.length ? supply.flowsInto : null,
     priority: inst?.required ? null : priorityLifting(name, String(inst?.category || ''), TIER_BY_NAME.get(key) || null),
   };
 }

@@ -15,7 +15,8 @@
 
 import { COMPENDIUM_DATA as CD } from './generated/compendiumData.generated.js';
 import {
-  CALAMITY_SEVERITY, CALAMITY_SEVERITY_HEAD, CALAMITY_STRIKES, CRISES, CROSS_HEAD, CROSS_SYSTEMS, EXPORTS_IMPORTS,
+  CALAMITY_SEVERITY, CALAMITY_SEVERITY_HEAD, CALAMITY_STRIKES, CRISES, CROSS_HEAD, CROSS_SYSTEMS, EXPORTS_IMPORTS, GOODS_AND_SERVICES,
+  PLACES_OF_PEOPLE, PRICES_HEAD, PRICES_TEXT, PRICE_MOVERS, RESOURCES, RESOURCES_HEAD, RESOURCES_TEXT, TIES_OF_PEOPLE,
   SECTION_LABELS, SIZE_READING, THREATS, TRADE_ROUTES, WORKS_HEAD, WORKS_TEXT, cap, classAnchor, landName, sizeName, sizePeople,
 } from './sectionLists.js';
 import { compareCodepoint } from '../deterministicSort.js';
@@ -95,12 +96,20 @@ export const COMPENDIUM_INDEX = Object.freeze(/** @type {CompendiumEntry[]} */ (
   ...THREATS.map(([name, text]) => entry('tiers', `threat-${slug(name)}`, name, 'Regional threat', text, { part: 'threat' })),
   ...CD.terrain.map((t) => entry('tiers', `terrain-${slug(t.id)}`, landName(t), SECTION_LABELS.tiers, t.reading, { part: 'terrain' })),
   entry('economy', 'econ-exports-imports', EXPORTS_IMPORTS[0], SECTION_LABELS.economy, EXPORTS_IMPORTS[1], { anchor: classAnchor(EXPORTS_IMPORTS[0]) }),
-  // Powers
+  entry('economy', 'econ-goods-services', GOODS_AND_SERVICES[0], SECTION_LABELS.economy, GOODS_AND_SERVICES[1].join(' '), { anchor: classAnchor(GOODS_AND_SERVICES[0]) }),
+  entry('economy', 'econ-prices', PRICES_HEAD, SECTION_LABELS.economy, PRICES_TEXT, { anchor: classAnchor(PRICES_HEAD) }),
+  ...PRICE_MOVERS.map(([name, text]) => entry('economy', `price-${slug(name)}`, name, PRICES_HEAD, text, { part: classAnchor(PRICES_HEAD) })),
+  entry('economy', 'econ-resources', RESOURCES_HEAD, SECTION_LABELS.economy, RESOURCES_TEXT, { anchor: classAnchor(RESOURCES_HEAD) }),
+  ...RESOURCES.map((r) => entry('economy', r.id, r.name, 'Resource', r.desc)),
+  // Powers and people
+  entry('power', 'people-places', PLACES_OF_PEOPLE[0], SECTION_LABELS.power, PLACES_OF_PEOPLE[1], { anchor: classAnchor(PLACES_OF_PEOPLE[0]) }),
+  entry('power', 'people-ties', TIES_OF_PEOPLE[0], SECTION_LABELS.power, TIES_OF_PEOPLE[1], { anchor: classAnchor(TIES_OF_PEOPLE[0]) }),
+  ...CD.ties.map((t) => entry('power', `tie-${slug(t.label)}`, t.label, TIES_OF_PEOPLE[0], t.reading, { part: classAnchor(TIES_OF_PEOPLE[0]) })),
   ...CD.archetypes.entries.map((a) => entry('power', `arch-${slug(a.name)}`, a.name, 'Archetype', a.desc, { part: 'archetypes' })),
   ...CD.priorityTurns.entries.map((a) => entry('power', `turn-${slug(a.name)}`, a.name, 'When priorities combine', a.desc, { part: 'class-when-priorities-combine' })),
   ...CD.powers.rows.map((r) => entry('power', `power-${slug(r.label)}`, r.label, SECTION_LABELS.power, r.reading, { part: 'factions' })),
   ...CD.governments.rows.map((r) => entry('power', `government-${slug(r.id)}`, r.label, 'Governments', CD.governments.note, { part: 'class-governments', also: [...r.ways.flatMap((w) => w.names.map((n) => n.name)), ...(r.crisis || []).map((c) => c.name)] })),
-  ...CD.governance.labels.map((r) => entry('power', `governance-${slug(r.label)}`, r.label, 'Stability', r.reading)),
+  ...CD.governance.labels.map((r) => entry('power', `governance-${slug(r.label)}`, r.label, 'Stability', r.reading, { part: classAnchor('Stability') })),
   ...CD.powerStructure.transferCauses.map((r) => entry('power', `transfer-${slug(r.id)}`, r.label, SECTION_LABELS.power, r.reading, { doors: REALM })),
   ...CD.corruption.vectors.map((r) => entry('power', `corruption-${slug(r.label)}`, r.label, SECTION_LABELS.power, r.reading)),
   // Magic and religion

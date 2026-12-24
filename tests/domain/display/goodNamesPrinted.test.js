@@ -34,8 +34,8 @@ const STORING_FILES = [
 /** THE CLOSED LIST OF THE LEAF'S IMPORTERS (B 3 of the seating of SPELLING 5): print-site files and `tradePillWord.js`
  * alone, never a seam. Each surface's commit adds its files; a seam that imports the leaf turns this red. */
 const IMPORTERS = [
-  // the second pass's rows 407 and 398: the adding page, the fit's sentences and what a house's goods flow into
-  'src/components/townPages/TownAddingPage.jsx', 'src/copy/townFit.js', 'src/domain/compendium/institutionFacts.js',
+  // the second pass's rows 407 and 398: the adding page and the fit's sentences; what an institution needs and makes
+  'src/components/townPages/TownAddingPage.jsx', 'src/copy/townFit.js', 'src/domain/supply/institutionSupply.js',
   'src/components/TradeDynamicsPanel.jsx',
   'src/domain/display/criticalImportsShown.js', // the list of what is needed (row 1455)
   'src/foundry/journalPages.js',
@@ -45,7 +45,7 @@ const IMPORTERS = [
   'src/components/townPages/TownResourcesPage.jsx', // PLACE: what a resource gives, by the name printed
   'src/components/changeLog/changeFacts.js', // the maker's change log: a good that came or went, by the name printed (CHRONICLE 1)
   'src/components/changeLog/createdLines.js', // CHRONICLE 2: a good forced or excluded on Create, told by its printed name
-  'src/components/compendium/CatalogTabs.jsx', 'src/components/compendium/customContentPrinted.js', 'src/domain/display/goodKinds.js',
+  'src/components/compendium/customContentPrinted.js', 'src/domain/display/goodKinds.js',
   // LISTS 2, Part 9: these two sort their goods by the name printed
   'src/components/new/tabs/EconomicsTab.jsx', 'src/components/new/tabs/RelationshipsTab.jsx',
   'src/components/new/tabs/economicsView.js', // the rolls stand A to Z by the name they print

@@ -49,7 +49,7 @@ describe('every name every open section prints is one entry of the list', () => 
   it('the words a reader meets on a settlement\'s page are found, and the four names no page prints are gone', () => {
     const first = (q) => matchCompendium(q, LIST)[0];
     for (const [q, kind] of [['Struggling', 'Prosperity'], ['Secure', 'Food security'], ['Tolerated', 'Public legitimacy'], ['Desert', 'Size and region'],
-      ['Norse-inspired', 'Magic and religion'], ['Under siege', 'Crisis'], ['Wartime', 'Crisis'], ['Disease outbreak', 'Crisis'], ['Coup', 'Powers']]) {
+      ['Norse-inspired', 'Magic and religion'], ['Under siege', 'Crisis'], ['Wartime', 'Crisis'], ['Disease outbreak', 'Crisis'], ['Coup', 'Powers and people']]) {
       expect([q, matchCompendium(q, LIST).find((e) => e.term === q)?.category]).toContain(q);
       expect(first(q)?.term.toLowerCase(), q).toContain(q.toLowerCase());
       expect(matchCompendium(q, LIST).some((e) => e.term === q && [kind, 'Magic legality'].includes(e.category)), q).toBe(true);

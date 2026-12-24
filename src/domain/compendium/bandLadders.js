@@ -38,6 +38,7 @@
 import { PROSPERITY_TIERS } from '../../data/constants.js';
 import { glossaryByCategory } from '../display/glossary.js';
 import { PRIORITY_BANDS } from '../priorityBands.js';
+import { powerLabelOf } from '../factions/powerBands.js';
 
 /**
  * Authored one-line readings for the prosperity rungs. PROSPERITY_TIERS carries
@@ -204,6 +205,20 @@ const DEFENSE_READINESS_LEVELS = Object.freeze([
   { name: 'Very weak', reading: 'As good as uncovered.' },
 ]);
 
+/** The least share, in whole points, that carries a word: read from the one ladder of the engine (factions/powerBands.js). @param {string} word */
+const leastShareOf = (word) => Array.from({ length: 101 }, (_, share) => share).find((share) => powerLabelOf(share) === word);
+/**
+ * How strong a power is: the words the Power page prints beside each (powerBands.js :: powerLabelOf, keepOneDominant). The shares are read.
+ * @type {ReadonlyArray<BandLevel>}
+ */
+const POWER_STRENGTH_LEVELS = Object.freeze([
+  { name: 'Dominant', reading: `${leastShareOf('Dominant')}% or more. Only one power can be Dominant: a second one that large is called Strong, and so are two that tie.` },
+  { name: 'Strong', reading: `${leastShareOf('Strong')}% or more.` },
+  { name: 'Significant', reading: `${leastShareOf('Significant')}% or more.` },
+  { name: 'Minor', reading: `${leastShareOf('Minor')}% or more.` },
+  { name: 'Suppressed', reading: `Less than ${leastShareOf('Minor')}%.` },
+]);
+
 /**
  * Authored per-ladder framing: the concept name, the tab it renders in (mirrors the
  * glossary LINK map), and a one-line blurb of what the concept IS (kept em-dash-free
@@ -214,7 +229,7 @@ const DEFENSE_READINESS_LEVELS = Object.freeze([
  */
 const LADDER_META = Object.freeze([
   { id: 'prosperity', concept: 'Prosperity', tab: 'economy', anchor: 'economy',
-    blurb: 'How well off a settlement is. It is not set by hand: it follows from the trade route, the Economy priority, the trades and crafts, food, safety, and any crisis.' },
+    blurb: 'How well off a settlement is. It is not set by hand: it follows from the trade route, the Economy priority, what the settlement sells and lacks, food, safety, and any crisis.' },
   { id: 'priority', concept: 'Priorities', tab: 'power', anchor: 'class-priorities', levels: PRIORITY_LEVELS,
     blurb: 'The five priorities (economy, military, magic, religion, and crime) run from 5 to 95. Each says how much that side of life shapes a settlement. Magic also sets how much magic there is in the world.' },
   { id: 'chain-status', concept: 'Supply chains', tab: 'economy', anchor: 'economy', levels: CHAIN_STATUS_LEVELS,
@@ -239,6 +254,8 @@ const LADDER_META = Object.freeze([
     blurb: 'How far the people accept whoever rules, out of 100. It is built from prosperity, safety, defence and food, and it falls when other powers outrank the one that rules.' },
   { id: 'capture', concept: 'Crime and the hall', tab: 'power', anchor: 'power', category: 'capture-rung',
     blurb: 'How far criminals have a hold on whoever rules.' },
+  { id: 'power-strength', concept: 'How strong a power is', tab: 'power', anchor: 'class-how-strong-a-power-is', levels: POWER_STRENGTH_LEVELS,
+    blurb: 'The word beside each power on a settlement’s Power page. It follows from the power’s share, which stands there as a percentage.' },
   { id: 'pantheon-rank', concept: 'A god’s rank', tab: 'arcane', anchor: 'faith', levels: PANTHEON_RANK_LEVELS,
     blurb: 'It rises and falls with the number of settlements that have the god as their patron.' },
   { id: 'magic-level', concept: 'Magic level', tab: 'arcane', anchor: 'magic', levels: MAGIC_LEVEL_LEVELS,
