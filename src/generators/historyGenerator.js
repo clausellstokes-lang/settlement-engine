@@ -937,7 +937,7 @@ export const openingOfHistory = (tier, config, institutions, economicState, powe
     powerStructure,
     worldLaw,
   );
-  if (context) Object.assign(context, { _institutions: institutions, _pastHouses: past?.houses ?? null });
+  if (context) Object.assign(context, { _institutions: institutions, _pastHouses: past?.houses ?? null, _age: age });
 
   // Founding narrative. The per-settlement seed for draw-free prose-variant selection
   // rides on config._seed (stamped by the caller) — read at the generateEventNarrative

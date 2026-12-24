@@ -125,21 +125,16 @@ registerStep('resolveConfig', {
   // Trade route
   let routePool = null;
   if (config.tradeRouteAccess === 'random_trade') {
-    if (resolvedTerrain) {
-      let pool = [...(TERRAIN_ROUTE_POOLS[resolvedTerrain] || ['road','road','road','crossroads'])];
-      // Random defaults must not mint a town-scale isolation gap. High magic
-      // may still roll isolation because the later support model can add a
-      // last-resort transit path; low/no magic cannot.
-      if (townPlus && !canUseMagicalIsolation) {
-        pool = pool.filter(r => r !== 'isolated');
-      }
-      if (pool.length === 0) pool = ['road'];
-      routePool = hubsCountedAgain(pool, tier);
-    } else {
-      routePool = townPlus && !canUseMagicalIsolation
-        ? ['road','road','road','river','crossroads','port']
-        : ['road','road','road','river','crossroads','port','isolated'];
+    // THE LAND DECIDES WHICH ROUTES CAN REACH IT, whether it was drawn or chosen.
+    let pool = [...(TERRAIN_ROUTE_POOLS[resolvedTerrain || config.terrainOverride] || ['road','road','road','crossroads'])];
+    // Random defaults must not mint a town-scale isolation gap. High magic
+    // may still roll isolation because the later support model can add a
+    // last-resort transit path; low/no magic cannot.
+    if (townPlus && !canUseMagicalIsolation) {
+      pool = pool.filter(r => r !== 'isolated');
     }
+    if (pool.length === 0) pool = ['road'];
+    routePool = hubsCountedAgain(pool, tier);
   }
 
   const rawRoute = routePool
@@ -281,7 +276,7 @@ registerStep('resolveConfig', {
       step: 'resolveConfig',
       result: 'rolled',
       causes: [{
-        source: resolvedTerrain ? `terrain.${resolvedTerrain}` : 'config.tradeRouteAccess=random_trade',
+        source: `terrain.${resolvedTerrain || config.terrainOverride}`,
         reason: `Picked from coherence-safe pool: ${routePool.join(', ')}.`,
       }],
       downstreamEffects: [

@@ -95,6 +95,8 @@ registerStep('resolveResources', {
   } = ctx;
   const config = ctx.config || {};
   const depletionProb = DEPLETION_PROB[tier] ?? 0.25;
+  // A place the maker set under thirty years old has had no time to work a ground out: the draws are taken, none is accepted.
+  const tooYoung = config.settlementAgeMode === 'new' || (config.settlementAgeMode === 'custom' && !(Number(config.settlementAgeYears) >= 30));
 
   // Editor event deltas (config.resourceEdits — ADD/REMOVE/DEPLETE/
   // RECOVERED_RESOURCE in domain/events/mutate.js record them alongside
@@ -229,7 +231,7 @@ registerStep('resolveResources', {
     // REFUSED MEMBER COULD HAVE BEEN DEPLETED. The draw belongs to the roll's winner; a refused position (a crossroads,
     // a mountain pass) is never randomly depletable, so its replacement arrives live, as the winner would have been.
     const refused = nearbyResources.map((key, i) => slots[i] !== key);
-    nearbyResourcesDepleted = slots.filter((key, i) => key !== null && isRandomlyDepletableResource(key) && depletionRolls[i]
+    nearbyResourcesDepleted = slots.filter((key, i) => key !== null && isRandomlyDepletableResource(key) && !tooYoung && depletionRolls[i]
       && (!refused[i] || isRandomlyDepletableResource(nearbyResources[i])));
     nearbyResources = slots.filter((key) => key !== null);
 
@@ -294,7 +296,7 @@ registerStep('resolveResources', {
           const depletionRolled = rng.chance(depletionProb);
           return (
             isRandomlyDepletableResource(resourceKey)
-            && depletionRolled
+            && !tooYoung && depletionRolled
           );
         }),
       ];

@@ -104,7 +104,7 @@ registerStep('generateNarratives', {
   const settlementReason = generateSettlementReason(
     tier, tradeRoute, null, { ...effectiveConfig, _seed: ctx._seed },
     economicViability?.metrics?.foodBalance || null,
-    { hasDocks, hasTravellerHouse: hasInstitution(estate, 'tavern') }, // R2-CODE-A-4 (#154): an inn or a tavern serves travellers
+    { hasDocks, prosperity: economicState?.prosperity, hasTravellerHouse: hasInstitution(estate, 'tavern') }, // R2-CODE-A-4 (#154): an inn or a tavern serves travellers
   );
   // Stamp the pipeline seed onto the config so generateHistory's prose-variant selection
   // (draw-free) is stable per settlement — effectiveConfig itself carries no _seed.
