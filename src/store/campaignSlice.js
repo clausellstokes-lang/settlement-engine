@@ -47,6 +47,7 @@ import {
   normalizeCampaignContentBinding,
 } from './campaignContentBindingModel.js';
 import { campaigns as campaignService, isCampaignActive } from '../lib/campaigns.js';
+import { realmNameOf } from '../domain/display/realmName.js'; import { holds, tellMembers } from './campaignLines.js'; import { lineAfter } from './lineAfter.js';
 import {
   buildNewCampaign,
   createImportedCampaignWithReceipt,
@@ -673,14 +674,15 @@ export const createCampaignSlice = (set, get) => {
    * a cold, import-click-only path. See galleryImportSettlement.js for the premium
    * gate + clone/scrub contract.
    */
-  importGallerySettlement: async (slug) => {
+  importGallerySettlement: async (slug, maker) => {
     const { importGallerySettlementImpl } = await import('./galleryImportSettlement.js');
-    return importGallerySettlementImpl(get, set, slug);
+    return importGallerySettlementImpl(get, set, slug, maker);
   },
 
   renameCampaign: (id, name) => {
     const blocked = get().getCampaignMutationBlock(id);
     if (blocked) return blocked;
+    const before = findActiveCampaign(get().campaigns, id);
     set(state => {
       const c = findActiveCampaign(state.campaigns, id);
       if (!c) return;
@@ -688,6 +690,7 @@ export const createCampaignSlice = (set, get) => {
       c.updatedAt = new Date().toISOString();
       persistCampaignState(state, id);
     });
+    tellMembers(get, before, (was, now) => (was !== now ? { act: 'rename', of: 'campaign', was, name: now } : null));
     return { ok: true, campaignId: id };
   },
 
@@ -705,6 +708,7 @@ export const createCampaignSlice = (set, get) => {
     }
 
     let deletion = Promise.resolve();
+    const before = findActiveCampaign(get().campaigns, id);
     set(state => {
       const campaign = findActiveCampaign(state.campaigns, id);
       if (!campaign) return;
@@ -720,6 +724,7 @@ export const createCampaignSlice = (set, get) => {
       if (state.advanceSeqByCampaign) delete state.advanceSeqByCampaign[String(id)];
       deletion = deletePersistedCampaignState(state, id);
     });
+    tellMembers(get, before, (name) => ({ act: 'remove', of: 'campaign', name, how: 'deleted' }));
     return deletion;
   },
 
@@ -737,6 +742,7 @@ export const createCampaignSlice = (set, get) => {
     }
     const blocked = get().getCampaignMembershipBlock(campaignId, settlementId);
     if (blocked) return blocked;
+    const held = get().campaigns.filter((c) => isCampaignActive(c) && holds(c, settlementId));
     set(state => {
       const target = findActiveCampaign(state.campaigns, campaignId);
       if (!target) return;
@@ -775,6 +781,9 @@ export const createCampaignSlice = (set, get) => {
       changedIds.add(target.id);
       persistCampaignState(state, Array.from(changedIds));
     });
+    const [was, name] = [held.find((c) => String(c.id) !== String(campaignId)), realmNameOf(findActiveCampaign(get().campaigns, campaignId))];
+    if (was) lineAfter(true, get, settlementId, { act: 'change', of: 'campaign', was: realmNameOf(was), name });
+    else if (!held.length) lineAfter(true, get, settlementId, { act: 'add', of: 'campaign', name });
     return { ok: true, campaignId, settlementId };
   },
 
@@ -784,6 +793,7 @@ export const createCampaignSlice = (set, get) => {
     }
     const blocked = get().getCampaignMutationBlock(campaignId, mutationToken);
     if (blocked) return blocked;
+    const before = findActiveCampaign(get().campaigns, campaignId);
     set(state => {
       const c = findActiveCampaign(state.campaigns, campaignId);
       if (!c) return;
@@ -806,6 +816,8 @@ export const createCampaignSlice = (set, get) => {
       c.updatedAt = new Date().toISOString();
       persistCampaignState(state, campaignId);
     });
+    // a settlement being deleted leaves its campaign by the way: its own line is its deletion
+    if (!mutationToken && holds(before, settlementId)) lineAfter(true, get, settlementId, { act: 'remove', of: 'campaign', name: realmNameOf(before) });
     return { ok: true, campaignId, settlementId };
   },
 

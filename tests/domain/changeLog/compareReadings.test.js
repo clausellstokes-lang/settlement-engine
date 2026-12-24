@@ -1,0 +1,140 @@
+/**
+ * tests/domain/changeLog/compareReadings.test.js: TWO READINGS OF ONE DOSSIER, LAID SIDE BY SIDE (CHRONICLE 2). Each rule of the comparison by itself,
+ * and the one that stands over them all: every line that stands on one side alone is told.
+ */
+import { describe, expect, it } from 'vitest';
+import { compareReadings, linesMoved, listMoved, markOwn } from '../../../src/domain/changeLog/compareReadings.js';
+
+const L = (/** @type {string} */ words, /** @type {string} */ label = '') => ({ ...(label ? { label } : {}), words });
+const read = (/** @type {Record<string, any[]>} */ pages) => ({ pages: Object.entries(pages).map(([id, blocks]) => ({ id, blocks })) });
+const card = (/** @type {string} */ name, /** @type {any[]} */ lines, /** @type {any} */ rest = {}) => ({ head: 'NPCs', key: `entity-npc-${name}`, name, lines, ...rest });
+const moved = (/** @type {any} */ a, /** @type {any} */ b, /** @type {any} */ step = {}) => compareReadings(read(a), read(b), step).things;
+
+describe('what is no change', () => {
+  it('the same pages; a card, a line and a list that only moved; a bare count', () => {
+    const [a, b] = [card('Ada', [L('greedy', 'Flaw'), L('Smith')]), card('Bo', [L('kind', 'Flaw')])];
+    expect(moved({ npcs: [a, b] }, { npcs: [a, b] })).toEqual([]);
+    expect(moved({ npcs: [a, b] }, { npcs: [b, { ...a, head: 'Craft', lines: [...a.lines].reverse() }, { head: 'NPCs', lines: [] }] }).filter((t) => t.lines.length)).toEqual([]);
+    expect(moved({ x: [{ head: 'Institutions (23)', lines: [L('one')] }] }, { x: [{ head: 'Institutions (24)', lines: [L('one')] }] })).toEqual([]);
+    expect(moved({ x: [{ head: 'A', lines: [L('one'), L('two')] }, { head: 'B', lines: [L('three')] }] }, { x: [{ head: 'A', lines: [L('one')] }, { head: 'B', lines: [L('two'), L('three')] }] })).toEqual([]);
+    expect(linesMoved([L('grain, iron and wool', 'Exports')], [L('wool, grain and iron', 'Exports')])).toEqual([]);
+  });
+});
+
+describe('a card', () => {
+  it('on one side alone is told whole, and the heading that came or went with it', () => {
+    const over = (/** @type {'add' | 'remove'} */ op) => ({ op, page: 'npcs', head: 'NPCs', lines: [] });
+    expect(moved({ npcs: [] }, { npcs: [card('Ada', [L('Smith'), L('greedy', 'Flaw')])] }))
+      .toEqual([over('add'), { op: 'add', page: 'npcs', head: 'NPCs', name: 'Ada', id: 'entity-npc-Ada', lines: [{ now: 'Smith' }, { label: 'Flaw', now: 'greedy' }] }]);
+    expect(moved({ npcs: [card('Ada', [L('Smith')])] }, {})).toEqual([over('remove'), { op: 'remove', page: 'npcs', head: 'NPCs', name: 'Ada', id: 'entity-npc-Ada', lines: [{ was: 'Smith' }] }]);
+    expect(moved({ npcs: [card('Bo', [L('Mason')])] }, { npcs: [card('Bo', [L('Mason')]), card('Ada', [L('Smith')])] }).map((t) => [t.op, t.name])).toEqual([['add', 'Ada']]);
+  });
+  it('renamed is one card changed, by its address or by the step', () => {
+    const one = moved({ npcs: [card('Ada', [L('Smith')], { key: 'k' })] }, { npcs: [card('Eda', [L('Smith')], { key: 'k' })] });
+    expect(one).toEqual([{ op: 'change', page: 'npcs', head: 'NPCs', name: 'Eda', id: 'k', lines: [{ label: 'Name', was: 'Ada', now: 'Eda' }] }]);
+    const step = moved({ power: [card('Elders', [L('Old')])] }, { power: [card('Wardens', [L('Old')])] }, { renames: [['Elders', 'Wardens']] });
+    expect(step.map((t) => [t.op, t.name, t.lines])).toEqual([['change', 'Wardens', [{ label: 'Name', was: 'Elders', now: 'Wardens' }]]]);
+  });
+  it('of two that share a name, the one that says the same stays', () => {
+    const at = (/** @type {string} */ w) => ({ head: 'Guard', name: 'Watch', lines: [L(w)] });
+    expect(moved({ d: [at('north gate'), at('south gate')] }, { d: [at('south gate')] })).toEqual([{ op: 'remove', page: 'd', head: 'Guard', name: 'Watch', lines: [{ was: 'north gate' }] }]);
+  });
+});
+
+describe('a line', () => {
+  it('the same label with other words is one line, was and now', () => {
+    expect(linesMoved([L('greedy', 'Flaw'), L('calm', 'Temperament')], [L('proud', 'Flaw'), L('calm', 'Temperament')])).toEqual([{ label: 'Flaw', was: 'greedy', now: 'proud' }]);
+  });
+  it('without a label: paired by likeness, what has no partner came or went', () => {
+    expect(linesMoved([L('The old mill grinds all day.'), L('Rats.'), L('Two dogs.')], [L('The old mill stands still all day.')]))
+      .toEqual([{ was: 'The old mill grinds all day.', now: 'The old mill stands still all day.' }, { was: 'Rats.' }, { was: 'Two dogs.' }]);
+  });
+  it('a short line with another value is one line changed: by its figures, by what stands before its colon, or as the only one left', () => {
+    expect(linesMoved([L('· 35%')], [L('· 33%')])).toEqual([{ was: '· 35%', now: '· 33%' }]);
+    expect(linesMoved([L('Governed by: Elder Council'), L('Rats.')], [L('Governed by: Guild Warden')])).toEqual([{ was: 'Governed by: Elder Council', now: 'Governed by: Guild Warden' }, { was: 'Rats.' }]);
+    expect(linesMoved([L('Dominant')], [L('Strong')])).toEqual([{ was: 'Dominant', now: 'Strong' }]);
+  });
+  it('only the paragraphs that differ, and an equal line said twice is counted', () => {
+    expect(linesMoved([L('One stays.'), L('Two goes away.'), L('Three stays.')], [L('One stays.'), L('Three stays.')])).toEqual([{ was: 'Two goes away.' }]);
+    expect(linesMoved([L('Same.'), L('Same.')], [L('Same.')])).toEqual([{ was: 'Same.' }]);
+  });
+  it('a head with no words is told by its own letters', () => {
+    expect(linesMoved([], [{ label: 'Stores', words: '' }])).toEqual([{ now: 'Stores' }]);
+  });
+});
+
+describe('a list in one line', () => {
+  it('tells the items that came and went, not the line twice', () => {
+    expect(linesMoved([L('grain, iron, wool', 'Exports')], [L('iron, wool, salt', 'Exports')])).toEqual([{ label: 'Exports', was: 'grain' }, { label: 'Exports', now: 'salt' }]);
+    expect(linesMoved([L('6 members · first Ada')], [L('7 members · first Ada')])).toEqual([{ was: '6 members', now: '7 members' }]);
+    expect(listMoved('Grain and wool', 'Grain, wool and iron')).toEqual({ gone: [], came: ['iron'] });
+    expect(listMoved('Bread and ale, salt', 'Salt, bread and ale, wool')).toEqual({ gone: [], came: ['wool'] });
+  });
+  it('a sentence is no list, nor are two lines that share nothing', () => {
+    expect(listMoved('He came, he saw. He left.', 'He came, he saw. He stayed.')).toBeNull();
+    expect(listMoved('grain, iron', 'salt, wool')).toBeNull();
+    expect(listMoved('greedy', 'proud')).toBeNull();
+  });
+});
+
+describe('what several pages print', () => {
+  it('is told once, at the page of its card, with the others named', () => {
+    const line = (/** @type {string} */ w) => L(w, 'Prosperity');
+    const things = moved({ overview: [{ head: 'At a glance', lines: [line('Modest')] }], economics: [{ head: 'Standing', lines: [line('Modest')] }] },
+      { overview: [{ head: 'At a glance', lines: [line('Poor')] }], economics: [{ head: 'Standing', lines: [line('Poor')] }] });
+    expect(things).toEqual([{ op: 'change', page: 'economics', head: 'Standing', also: ['overview'], lines: [{ label: 'Prosperity', was: 'Modest', now: 'Poor' }] }]);
+  });
+  it('but two cards that moved alike are both told, and a second telling with more in it stays', () => {
+    const both = moved({ a: [card('Ada', [L('rich', 'Purse')])], b: [card('Bo', [L('rich', 'Purse')])] }, { a: [card('Ada', [L('poor', 'Purse')])], b: [card('Bo', [L('poor', 'Purse')])] });
+    expect(both.map((t) => t.name)).toEqual(['Ada', 'Bo']);
+    const more = moved({}, { npcs: [card('Ada', [L('Smith')])], power: [{ head: 'Hands', name: 'Ada', lines: [L('Smith'), L('Holds the keys')] }] });
+    expect(more.filter((t) => t.name).map((t) => [t.page, t.lines.length])).toEqual([['npcs', 1], ['power', 2]]);
+  });
+});
+
+it('a page that could not be read is named and left out, the others are compared', () => {
+  const a = { pages: [{ id: 'x', failed: /** @type {const} */ (true), blocks: [] }, { id: 'y', blocks: [{ head: 'H', lines: [L('one')] }] }] };
+  const b = { pages: [{ id: 'x', blocks: [{ head: 'H', lines: [L('new')] }] }, { id: 'y', blocks: [{ head: 'H', lines: [L('two')] }] }] };
+  expect(compareReadings(a, b)).toEqual({ missed: ['x'], things: [{ op: 'change', page: 'y', head: 'H', lines: [{ was: 'one', now: 'two' }] }] });
+});
+
+it('a heading that came with lines that only moved is told all the same', () => {
+  expect(moved({ x: [{ head: 'A', lines: [L('one')] }] }, { x: [{ head: 'B', lines: [L('one')] }] })).toEqual([{ op: 'remove', page: 'x', head: 'A', lines: [] }, { op: 'add', page: 'x', head: 'B', lines: [] }]);
+});
+
+it('the maker\'s own lines and cards are marked, and nothing else', () => {
+  const things = moved({ npcs: [card('Ada', [L('greedy', 'Flaw'), L('blunt', 'How they deal')])] }, { npcs: [card('Ada', [L('proud', 'Flaw'), L('gentle', 'How they deal')]), card('Bo', [L('new')])] });
+  const own = markOwn(things, { lines: [{ name: 'Ada', label: 'Flaw', was: 'greedy', now: 'proud' }], cards: [{ op: 'add', name: 'Bo', page: 'npcs' }] });
+  expect(own.map((t) => [t.name, t.own || false, t.lines.map((l) => l.own || false)])).toEqual([['Ada', false, [true, false]], ['Bo', true, [false]]]);
+});
+
+it('every line that stands on one side alone is told, whatever the two sides hold', () => {
+  let seed = 7;
+  const next = (/** @type {number} */ n) => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed % n; };
+  const words = ['mill', 'ferry', 'guild', 'grain', 'watch', 'toll', 'priest', 'salt', 'thaw', 'wharf'];
+  const said = () => Array.from({ length: 1 + next(5) }, () => words[next(words.length)]).join(next(3) ? ' ' : ', ');
+  const side = () => read(Object.fromEntries(['a', 'b', 'c'].map((p) => [p, Array.from({ length: next(5) }, () => ({ head: words[next(4)], ...(next(2) ? { name: `N${next(4)}`, ...(next(2) ? { key: `k${next(6)}` } : {}) } : {}),
+    lines: Array.from({ length: next(5) }, () => L(said(), next(2) ? words[next(3)] : '')) }))])));
+  const items = (/** @type {any} */ r) => new Set(r.pages.flatMap((/** @type {any} */ p) => p.blocks.flatMap((/** @type {any} */ b) => [b.head, b.name, ...b.lines.flatMap((/** @type {any} */ l) => l.words.split(', '))])).filter(Boolean));
+  for (let run = 0; run < 400; run += 1) {
+    const [a, b] = [side(), side()];
+    const { things } = compareReadings(a, b);
+    const told = (/** @type {'was' | 'now'} */ s) => things.flatMap((t) => [t.head, t.name, ...t.lines.map((l) => l[s])]).filter(Boolean).flatMap((w) => [w, ...String(w).split(', ')]);
+    const [x, y] = [items(a), items(b)];
+    for (const w of x) if (!y.has(w)) expect(told('was'), `run ${run}: ${w} went untold`).toContain(w);
+    for (const w of y) if (!x.has(w)) expect(told('now'), `run ${run}: ${w} came untold`).toContain(w);
+  }
+});
+
+it('a count inside a heading or a line is no change; a card named by a whole sentence is known by its likeness', () => {
+  expect(moved({ s: [{ head: 'Civic (14) 3 disrupted', lines: [L('Behind this power (26)')] }] }, { s: [{ head: 'Civic (15) 4 disrupted', lines: [L('Behind this power (25)')] }] })).toEqual([]);
+  expect(moved({ s: [{ head: 'Civic (14) 1 scarce, 2 stopped', lines: [L('A row')] }] }, { s: [{ head: 'Civic (15) 3 trade dependent, 2 short', lines: [L('A row')] }] })).toEqual([]);
+  const at = (/** @type {string} */ name) => ({ head: 'Tensions', name, lines: [L('Two sides', 'Sides')] });
+  expect(moved({ o: [at('The right of the council to rule is questioned by all.')] }, { o: [at('The right of the council to rule is questioned by few.')] }).map((t) => [t.op, t.lines]))
+    .toEqual([['change', [{ was: 'The right of the council to rule is questioned by all.', now: 'The right of the council to rule is questioned by few.' }]]]);
+});
+
+it('of a sentence that changed a clause the whole sentence is told, before and after', () => {
+  const [was, now] = ['city', 'hamlet'].map((size) => `Nobody thinks of the walls and gates as ornament; the ${size} knows what they are for and checks them.`);
+  expect(linesMoved([{ words: was }], [{ words: now }])).toEqual([{ was, now }]);
+});

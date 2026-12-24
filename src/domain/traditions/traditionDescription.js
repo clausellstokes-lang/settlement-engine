@@ -92,7 +92,7 @@ import { faceOf, facedBeside } from '../seat/readerFace.js';
 import { catalogIdForName } from '../../data/institutionalCatalog.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { drawDeclared, lineText } from '../facts/drawDeclared.js';
-import { factsOf } from '../facts/factsOf.js';
+import { factsOf } from '../facts/factsOf.js'; import { crisisOf } from '../facts/crisisKind.js';
 import { isColourLine } from '../facts/factVocabulary.js'; import { pickKeyOf } from '../display/pickKey.js';
 import {
   ACT_LEADS, CRISIS_SCOPED_ACTS, ELEMENT_GLOSS, CRISIS_SCOPED_ELEMENTS, KEEPER_HOUSES, HOUSE_FRAMES, POWER_FRAMES,
@@ -624,13 +624,15 @@ function compose(recIn, settlementIn, audience, taken, face) {
       if (!reader) named.events.push(str(event.name));
     }
   }
-  if (!s3 && town) {
+  // who the place lives by is said of its trade now: not while a siege has stopped it, nor of a harvest in a famine
+  const crisis = s3 || !town ? null : crisisOf(settlement);
+  if (crisis && !crisis.has('under_siege')) {
     // the rank and the 'only' count: for a reader, over the view (no criminal income row; CTR11, the census above)
     const incomes = listOf(recordOf(settlement.economicState).incomeSources).map(recordOf);
     const fits = [...(INCOMES_BY_KEY[element] || []), ...(INCOMES_BY_KEY[act] || [])];
     for (const fit of fits) {
       const rank = incomes.findIndex((i) => str(i.source) === fit.source);
-      if (rank < 0 || rank >= ECONOMY_RANKS.length) continue;
+      if (rank < 0 || rank >= ECONOMY_RANKS.length || (crisis.has('famine') && /harvest/i.test(`${fit.source} ${fit.prose}`))) continue;
       const band = incomes.length === 1 ? 'only' : ECONOMY_RANKS[rank];
       // every payer wording taken by the set's earlier rites: the sentence is left out (TRAD-4 unit 10)
       const paid = drawTurn(ECONOMY_BY_BAND[band] || [], seed, `${id}#economy`, `economy.${band}`, facts, (x) => fill(x, {

@@ -191,6 +191,8 @@ const PARAM_ROUTES = Object.freeze([
   { view: 'settlements', re: /^\/settlements\/([^/]+)$/, build: m => ({ id: decodeURIComponent(m[1]) }) },
   // "PREVIEW AS READER" ON THE SETTLEMENT'S OWN PAGE (EDIT PAGE 6, (V7)): the settlement's own address with /preview after it.
   { view: 'settlements', re: /^\/settlements\/([^/]+)\/preview$/, build: m => ({ id: decodeURIComponent(m[1]), preview: true }) },
+  // A VERSION'S PREVIEW (VERSIONS): the same way, with /version after it; which version is not in the address.
+  { view: 'settlements', re: /^\/settlements\/([^/]+)\/version$/, build: m => ({ id: decodeURIComponent(m[1]), version: true }) },
   // Per-ENTRY Compendium routes (V-19 the long tail): /compendium/<entry-id>
   // (kebab-case ids like `tier-thorp`, `arch-plague-of-beasts`, `deity-…`). The
   // exact `/compendium` overview is matched first (PATH_TO_ROUTE); this fans the
@@ -363,6 +365,7 @@ export function viewToPath(view, params) {
   }
   if (params && params.id && view === 'settlements') {
     if (params.preview === true) return `/settlements/${encodeURIComponent(params.id)}/preview`; // EDIT PAGE 6, (V7)
+    if (params.version === true) return `/settlements/${encodeURIComponent(params.id)}/version`;
     return `/settlements/${encodeURIComponent(params.id)}`;
   }
   // A Compendium section page (/compendium/<section-slug>).

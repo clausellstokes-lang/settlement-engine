@@ -27,15 +27,19 @@ vi.mock('../../src/hooks/useIsMobile.js', () => ({ default: () => false }));
 
 import { EconomicsTab } from '../../src/components/new/tabs/EconomicsTab.jsx';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
-import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { birthConfigWith } from '../helpers/bornUnderLawBefore.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
+
+/** The settlements of the law before (2026-12-24): each was picked for a line that the new law tells of other settlements. */
+const bornWith = birthConfigWith(['rw3-hamlet-under_siege-1']);
 
 /** The app's own shape, as the increment's reader (ROUND-3-CUT/increment/render.rww.jsx :: cfgFor). @param {string} seed */
 const birthApp = (seed) => {
   const m = /** @type {RegExpMatchArray} */ (seed.match(/^rww-(\w+)-([a-z_+]+)-\d+$/));
   const stresses = m[2] === 'calm' ? [] : m[2].split('+');
-  return generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: m[1], selectedStressesRandom: false, selectedStresses: stresses,
-    _randomizePriorities: true }), null, { seed, customContent: {} });
+  return generateSettlementPipeline(bornWith({ ...DEFAULT_CONFIG, settType: m[1], selectedStressesRandom: false, selectedStresses: stresses,
+    _randomizePriorities: true }, seed), null, { seed, customContent: {} });
 };
 /** The header row of each card titled `label`, as text, the Economic Flows section opened. @param {any} town @param {string} label */
 const cardHeaders = (town, label) => {
@@ -69,8 +73,8 @@ describe('under a siege, a chain that runs only through an "Access to ..." row p
 
   test('a port\'s sea fishing is not taken by a land siege: its card keeps its state beside the naval-route exports (rw3-hamlet-under_siege-1)', () => {
     const m = 'rw3-hamlet-under_siege-1'.match(/^rw3-(\w+)-([a-z_+]+)-\d+$/) || [];
-    const town = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: m[1], selectedStressesRandom: false, selectedStresses: [m[2]],
-      _randomizePriorities: true }), null, { seed: 'rw3-hamlet-under_siege-1', customContent: {} });
+    const town = generateSettlementPipeline(bornWith({ ...DEFAULT_CONFIG, settType: m[1], selectedStressesRandom: false, selectedStresses: [m[2]],
+      _randomizePriorities: true }, 'rw3-hamlet-under_siege-1'), null, { seed: 'rw3-hamlet-under_siege-1', customContent: {} });
     expect(town.economicState.tradeAccess, 'anchored: a port').toBe('port');
     expect(town.economicState.primaryExports, 'anchored: the sea route open').toContain('Salted fish (naval route only)');
     const rows = cardHeaders(town, 'Fishing & Seafood');

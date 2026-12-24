@@ -12,8 +12,8 @@ import ProseParagraph, { MentionText } from '../ProseParagraph.jsx';
 import EntityLink from '../primitives/EntityLink.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
-import { useStore } from '../../store/index.js';
-import { flag } from '../../lib/flags.js';
+import { useStore } from '../../store/index.js'; import { useLiveSaves } from '../dossier/pastPage.js';
+import { workbenchOpen } from '../dossier/settlementWorkbenchOpen.js';
 import { isEdited, getOriginalValue } from '../../domain/userEdits.js';
 import { entityAnchor, entityIdFor, normalizeNpcTraits } from '../../domain/dossier/entityLinks.js';
 import { useEntityFocus } from '../dossier/useEntityFocus.js';
@@ -247,7 +247,7 @@ export function NPCInlineCard({
   const applyUserEditAction  = useStore(s => s.applyUserEditAction);
   const revertUserEditAction = useStore(s => s.revertUserEditAction);
   const settlement           = reader ? null : placeSettlement; // E-83 point 9 (c), E-70 point 7 (f), N-16: the card's town is the page's own record on the owner's page and none on a reader's page, never the store's
-  const savedSettlements     = useStore(s => s.savedSettlements);
+  const savedSettlements     = useLiveSaves();
   const focusEntity          = useStore(s => s.focusEntity);
   // DESIGN_THE_ROADS §12 — the ONE dossier whereabouts line + short badge (display-read only;
   // DM-SECRET by construction — npc.whereabouts never ships, §15). Resolves place ids to names
@@ -439,7 +439,7 @@ export function NPCInlineCard({
       {!hasSubline && <CardVoice kind="person" id={personCardId(npc)} settlement={placeSettlement} inset={12} />}
       {open && (
         <div style={{padding:'0 12px 10px',borderTop:`1px solid ${color}15`}}>
-          {flag('settlementWorkbench') && canAuthorNpc && npc?.id != null && (
+          {workbenchOpen() && canAuthorNpc && npc?.id != null && (
             <div style={{display:'flex',justifyContent:'flex-end',marginTop:6}}>
               <Button variant="ghost" size="sm" onClick={() => focusEntity?.(String(npc.id))}>
                 Inspect person

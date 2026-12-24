@@ -37,25 +37,25 @@ const NEW_LINES = [
   { slot: 'outsider_impressions', branch: 'power', id: 'P14', text: 'Newcomers soon notice how often talk here comes round to {power}.', needs: [] },
   { slot: 'outsider_impressions', branch: 'power.level', id: 'V4', text: 'Power here does not sit in one pair of hands, and a visitor learns to ask around.', needs: [] },
   { slot: 'outsider_impressions', branch: 'power.level', id: 'V5', text: 'There is no single master here, and getting anything done means winning over more than one side.', needs: [] },
-  { slot: 'outsider_impressions', branch: 'threat.monster_pressure.frontier', id: 'MF7', text: 'People here are used to living close to the wild, and they tell a visitor where not to go.', needs: [] },
+  { slot: 'outsider_impressions', branch: 'threat.monster_pressure.frontier', id: 'MF7', text: 'People here are used to living close to the wild, and they tell a visitor where not to go.', needs: [], excludes: ['crisis: under_siege'] },
   { slot: 'outsider_impressions', branch: 'threat.monster_pressure.frontier', id: 'MF8', text: 'Living this near the wild has made people watchful, and a visitor notices it.', needs: [] },
-  { slot: 'outsider_impressions', branch: 'threat.monster_pressure.frontier', id: 'MF9', text: 'People here know the wild country well, and they warn a visitor not to go far into it.', needs: [] },
+  { slot: 'outsider_impressions', branch: 'threat.monster_pressure.frontier', id: 'MF9', text: 'People here know the wild country well, and they warn a visitor not to go far into it.', needs: [], excludes: ['crisis: under_siege'] },
   { slot: 'outsider_impressions', branch: 'services.defense', id: 'D15', text: 'There is not much here to stop trouble once it starts, and people know it.', needs: [] },
   // DRAFT-1 · dawn_work
   { slot: 'dawn_work', branch: 'defence', id: 'W15', text: 'Before the day\'s work begins, someone looks out over the country around to see that nothing is stirring.', needs: [] },
-  { slot: 'dawn_work', branch: 'default', id: 'B27', text: 'Carts are already coming in at the gates as it grows light, bringing the day\'s goods.', needs: ['gate'], excludes: ['crisis: under_siege'] },
+  { slot: 'dawn_work', branch: 'default', id: 'B27', text: 'Carts are already coming in at the gates as it grows light, bringing the day\'s goods.', needs: ['gate'], excludes: ['crisis: under_siege', 'crisis: plague_onset'] },
   // DRAFT-2 · gathering_places
   { slot: 'gathering_places', branch: 'named', id: 'N29', text: 'People pass the time of day by {sacred}, and the talk there is of the work and of one another.', needs: ['sacredHouse'] },
   { slot: 'gathering_places', branch: 'named', id: 'N30', text: 'News goes round by {sacred} and from door to door, and little stays private for long.', needs: ['sacredHouse', 'institution: dwellings'] },
-  { slot: 'gathering_places', branch: 'named', id: 'N31', text: 'People meet out on the common by day, and at one another\'s doors of an evening.', needs: ['institution: commonGrazing', 'institution: dwellings'] },
-  { slot: 'gathering_places', branch: 'named', id: 'N32', text: 'Where the water is drawn and out on the common, people stop to talk as they pass.', needs: ['institution: waterSource', 'institution: commonGrazing'] },
-  { slot: 'gathering_places', branch: 'named', id: 'N33', text: 'Most of the news is passed on in the fields and where the water is drawn.', needs: ['institution: farmland', 'institution: waterSource', 'tier: ≤ village'] },
+  { slot: 'gathering_places', branch: 'named', id: 'N31', text: 'People meet out on the common by day, and at one another\'s doors of an evening.', needs: ['institution: commonGrazing', 'institution: dwellings'], excludes: ['crisis: under_siege'] },
+  { slot: 'gathering_places', branch: 'named', id: 'N32', text: 'Where the water is drawn and out on the common, people stop to talk as they pass.', needs: ['institution: waterSource', 'institution: commonGrazing'], excludes: ['crisis: under_siege'] },
+  { slot: 'gathering_places', branch: 'named', id: 'N33', text: 'Most of the news is passed on in the fields and where the water is drawn.', needs: ['institution: farmland', 'institution: waterSource', 'tier: ≤ village'], excludes: ['crisis: under_siege'] },
   { slot: 'gathering_places', branch: 'named', id: 'N34', text: 'People talk at one another\'s doors and where the water is drawn, and little news is missed.', needs: ['institution: dwellings', 'institution: waterSource'] },
   { slot: 'gathering_places', branch: 'plain', id: 'P16', text: 'People talk wherever the day\'s work brings them together, and the news goes round with them.', needs: ['institution: dwellings'] },
   { slot: 'gathering_places', branch: 'plain', id: 'P17', text: 'News is passed from door to door here, and most of it is known by nightfall.', needs: ['institution: dwellings'] },
-  { slot: 'gathering_places', branch: 'plain', id: 'P18', text: 'People meet in the fields and on the paths between the houses, and talk as they go.', needs: ['institution: farmland', 'institution: dwellings', 'tier: ≤ village'] },
+  { slot: 'gathering_places', branch: 'plain', id: 'P18', text: 'People meet in the fields and on the paths between the houses, and talk as they go.', needs: ['institution: farmland', 'institution: dwellings', 'tier: ≤ village'], excludes: ['crisis: under_siege'] },
   { slot: 'gathering_places', branch: 'plain', id: 'P19', text: 'Most news here is passed on at the doorstep, a few words at a time.', needs: ['institution: dwellings'] },
-  { slot: 'gathering_places', branch: 'plain', id: 'P20', text: 'Most of the talk here goes on out of doors, wherever people are at work.', needs: ['institution: dwellings'] },
+  { slot: 'gathering_places', branch: 'plain', id: 'P20', text: 'Most of the talk here goes on out of doors, wherever people are at work.', needs: ['institution: dwellings'], excludes: ['crisis: under_siege'] },
   // DRAFT-2 · child_warnings
   { slot: 'child_warnings', branch: 'monster_pressure', id: 'P10', text: 'slipping out of doors once it is dark', needs: [] },
   { slot: 'child_warnings', branch: 'monster_pressure', id: 'P11', text: 'answering any call that comes out of the dark', needs: [] },
@@ -126,7 +126,9 @@ describe('D5C-2 phase B: the 34 sameness lines, built', () => {
       const [slot, branch] = k.split('|');
       const pool = poolOf(slot, branch);
       if (!pool) { bad.push(`${k}: no such branch`); continue; }
-      const tail = pool.slice(-lines.length).map((r) => r.id);
+      // together and in the drafts' order; behind them stand only the lines a siege alone tells
+      const from = pool.findIndex((r) => r.id === lines[0].id);
+      const tail = pool.slice(from).filter((r) => !r.needs.includes('crisis: under_siege')).map((r) => r.id);
       if (tail.join(',') !== lines.map((l) => l.id).join(',')) bad.push(`${k}: the branch ends [${tail.join(',')}], not [${lines.map((l) => l.id).join(',')}]`);
       for (const l of lines) {
         const row = pool.find((r) => r.id === l.id && r.text === l.text);

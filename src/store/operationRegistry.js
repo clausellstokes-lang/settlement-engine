@@ -83,7 +83,7 @@
 
 /** The registered operation surface — every mutating action that is a real verb. */
 export const OPERATIONS = Object.freeze({
-  // ── K-A CANON (5) — ActionResult-enveloped; adapt via operationFromActionResult ──
+  // ── K-A CANON — ActionResult-enveloped; adapt via operationFromActionResult ──
   applyEvent: { opType:'applyEvent', label:"Apply an event", description:"Applies a chosen event to the active save, writing the change into canon and recording it in the event log. It can be undone with Undo last event.", klass:'canon', slice:'settlementSlice', targetScope:'save', receiptRef:'eventLog-entry', undoToken:'undoLastEvent', undoState:'action' },
   undoLastEvent: { opType:'undoLastEvent', label:"Undo last event", description:"Reverses the most recent applied event on the active save, rolling canon back to the state before it.", klass:'canon', slice:'settlementSlice', targetScope:'save', receiptRef:null, undoToken:null, undoState:'none' },
   // Directive 3 (W-D). undoState is 'none' and says so honestly: this verb writes
@@ -93,14 +93,6 @@ export const OPERATIONS = Object.freeze({
   // planTimelineUndo). The per-endpoint domain inverse exists and is pinned; the
   // bilateral transaction that would apply it to both rows is not built.
   charterUserRoute: { opType:'charterUserRoute', label:"Charter a road", description:"Charters a route between the active settlement and another settlement of the same realm. The path and its cost are read from the realm map, and the road is recorded on both settlements in one step.", klass:'canon', slice:'neighbourSlice', targetScope:'save', receiptRef:'eventLog-entry(CREATE_ROUTE)', undoToken:null, undoState:'none' },
-  // R-0 exposure honesty, CLOSED by the queue-#18 BUILD (owner-signed): recordSnapshot
-  // WAS internal-only — its two callers were the commitPendingEdits batch snapshot and
-  // revertToSnapshot's auto 'pre-revert' capture — and the R-0 census recorded it as the
-  // standout op-but-no-exposure row. It now has a user-facing lever: the Take-a-snapshot
-  // control on VersionsTab (src/components/settlement/VersionsTab.jsx), which calls it
-  // with kind:'manual' against the active save. The two internal callers are unchanged.
-  recordSnapshot: { opType:'recordSnapshot', label:"Record a snapshot", description:"Saves a full point-in-time snapshot of the current settlement into its version history, so the state can be returned to later.", klass:'canon', slice:'settlementSlice', targetScope:'save', receiptRef:'versionHistory-snapshot', undoToken:'revertToSnapshot', undoState:'action' },
-  revertToSnapshot: { opType:'revertToSnapshot', label:"Revert to a snapshot", description:"Restores the settlement to a previously recorded snapshot from its version history, discarding changes made since.", klass:'canon', slice:'settlementSlice', targetScope:'save', receiptRef:null, undoToken:null, undoState:'external:auto-pre-revert-snapshot' },
   destroySavedSettlement: { opType:'destroySavedSettlement', label:"Destroy a saved settlement", description:"Marks a saved settlement as destroyed, recording a destroy entry in canon. This is a one-way canon act; it asks for the settlement's exact name before it proceeds.", klass:'canon', slice:'settlementSlice', targetScope:'save', receiptRef:'eventLog-entry(DESTROY_SETTLEMENT)', undoToken:null, undoState:'irreversible' },
   // ── K-C MACRO — orchestrators; existing receipts become receiptRef ──
   // (No count in this header either. The transcribed "(40)" had rotted to 43
@@ -123,7 +115,7 @@ export const OPERATIONS = Object.freeze({
   // false. 'none' = an uncanonize-by-id verb could be built but is not (a gap,
   // not a law); it too would be partial, since the event log is wiped here.
   canonizeSavedSettlement: { opType:'canonizeSavedSettlement', label:"Canonize a saved settlement", description:"Marks a specific saved settlement as canon in the saved-settlements list.", klass:'macro', slice:'settlementSlice', targetScope:'save', receiptRef:null, undoToken:null, undoState:'none' },
-  commitPendingEdits: { opType:'commitPendingEdits', label:"Commit pending edits", description:"Writes the settlement's queued edits into canon as a committed change and records a version-history snapshot.", klass:'macro', slice:'settlementSlice', targetScope:'save', receiptRef:'versionHistory-snapshot', undoToken:'revertToSnapshot', undoState:'action' },
+  commitPendingEdits: { opType:'commitPendingEdits', label:"Commit pending edits", description:"Writes the settlement's queued edits into canon as a committed change.", klass:'macro', slice:'settlementSlice', targetScope:'save', receiptRef:'pendingEditReceipts', undoToken:null, undoState:'none' },
   refreshPendingEdits: { opType:'refreshPendingEdits', label:"Review pending edits again", description:"Checks the pending edits against the settlement as it now stands, without applying them.", klass:'mechanical', slice:'settlementSlice', targetScope:'save', receiptRef:null, undoToken:null, undoState:'not-applicable' },
   importGalleryMapWithCampaign: { opType:'importGalleryMapWithCampaign', label:"Import a gallery map with its campaign", description:"Imports a shared gallery map together with a new campaign built around it, recording a gallery-imported entry.", klass:'macro', slice:'campaignSlice', targetScope:'campaign', receiptRef:'GALLERY_IMPORTED', undoToken:null, undoState:'external:deleteCampaign' },
   instantWorld: { opType:'instantWorld', label:"Build an instant world", description:"Creates a campaign and its canon members in one step, standing up a ready-to-play region without the step-by-step wizard.", klass:'macro', slice:'instantWorldSlice', targetScope:'campaign', receiptRef:'campaign+canon-members', undoToken:null, undoState:'external:deleteCampaign' },

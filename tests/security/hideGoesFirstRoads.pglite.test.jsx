@@ -1,7 +1,7 @@
 /** @vitest-environment jsdom */
 /**
  * tests/security/hideGoesFirstRoads.pglite.test.jsx: THE HIDE GOES FIRST ON TWO MORE ROADS (LIFT 3, units H2 and H3; the chair's
- * order of 22:57 UTC on 2026-12-21): a power renamed in the Library's "Edit names", and a snapshot restored.
+ * order of 22:57 UTC on 2026-12-21): a power renamed in the Library's "Edit names", and a version restored (its own road since VERSIONS, 2026-12-24).
  *
  * THE GUARANTEE, that of hideGoesFirst.pglite.test.jsx: the row holds the hides for the changed record before that record is sent,
  * so whichever write is refused, no press serves what the maker hid, and no showing passes to another person. A refused close
@@ -9,7 +9,7 @@
  * The Library's page and the store's action run whole; each read and write of a row is laid on a migration-chain database.
  */
 import React, { act } from 'react';
-import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen, waitFor } from '@testing-library/react';
 import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
@@ -20,7 +20,7 @@ const OWNER = '00000000-0000-0000-0000-0000000217a0';
 /** What reached the row, in order: 'read', 'hides', 'record', and each refusal as `refused <what>`. */
 const H = vi.hoisted(() => ({
   log: /** @type {string[]} */ ([]), q: /** @type {any} */ (null), refuse: /** @type {(what: string, nth: number) => boolean} */ (() => false),
-  before: /** @type {(what: string, nth: number) => Promise<unknown>} */ (async () => {}), count: /** @type {Record<string, number>} */ ({}), detail: /** @type {any} */ (null),
+  before: /** @type {(what: string, nth: number) => Promise<unknown>} */ (async () => {}), count: /** @type {Record<string, number>} */ ({}), restore: /** @type {(args: any) => Promise<any>} */ (async () => null), detail: /** @type {any} */ (null),
 }));
 vi.mock('../../src/lib/supabase.js', () => {
   const JSON_COLUMNS = ['data', 'campaign_state', 'version_history', 'gallery_member_overrides'];
@@ -36,6 +36,7 @@ vi.mock('../../src/lib/supabase.js', () => {
       return { data: [{ id: b.id }], error: null };
     }
     if (what === 'read') H.log.push(what);
+    if (/\bdata\b/.test(b.columns || '')) return { data: (await H.q('select to_jsonb(t) as j from public.settlements t where id = $1', [b.id])).map((/** @type {any} */ x) => x.j), error: null };
     return { data: await H.q('select id, gallery_member_overrides, is_public, public_slug, unlisted_slug from public.settlements where id = $1', [b.id]), error: null };
   };
   const builder = (/** @type {string} */ table) => {
@@ -50,6 +51,14 @@ vi.mock('../../src/lib/supabase.js', () => {
   };
   const session = { user: { id: '00000000-0000-0000-0000-0000000217a0' } };
   return { isConfigured: true, supabase: { from: (/** @type {string} */ t) => builder(t), rpc: async (/** @type {string} */ name, /** @type {any} */ args) => {
+    if (name === 'restore_settlement_state') {
+      const nth = (H.count.record = (H.count.record || 0) + 1);
+      await H.before('record', nth);
+      if (H.refuse('record', nth)) { H.log.push('refused record'); return { data: null, error: { message: 'refused' } }; }
+      const data = await H.restore(args);
+      H.log.push('record');
+      return { data, error: null };
+    }
     if (name !== 'mutate_settlement_batch') return { data: null, error: null };
     if (H.refuse('batch', 1)) { H.log.push('refused batch'); return { data: null, error: { message: 'refused' } }; }
     for (const u of args.updates) await H.q('update public.settlements set data = $2::jsonb where id = $1', [u.id, JSON.stringify(u.data)]);
@@ -64,6 +73,8 @@ vi.mock('../../src/components/SettlementDetail', () => ({ default: (/** @type {a
 
 const { createSettlementSlice } = await import('../../src/store/settlementSlice.js');
 const { activateOutboxOwner } = await import('../../src/store/outbox.js');
+const { layWholeState } = await import('../../src/store/wholeStateWrite.js');
+const { layVersion } = await import('../../src/domain/versions/layVersion.js');
 const { writeShareVeil, readShareVeil, CARD_KINDS } = await import('../../src/domain/display/galleryVeil.js');
 const { applyFactionRenameToSettlement } = await import('../../src/domain/factionRename.js');
 const { saves: savesService } = await import('../../src/lib/saves.js');
@@ -83,6 +94,10 @@ const clone = (/** @type {any} */ v) => JSON.parse(JSON.stringify(v));
 beforeAll(async () => {
   served = await servedRoads((await chainDb()).db);
   H.q = served.q;
+  H.restore = async (args) => {
+    await served.db.exec(`set test.uid = '${OWNER}'; set role authenticated;`);
+    try { return (await served.q('select public.restore_settlement_state(p_settlement => $1, p_seen => $2, p_state => $3::jsonb) as r', [args.p_settlement, args.p_seen, JSON.stringify(args.p_state)]))[0].r; } finally { await served.db.exec("reset role; set test.uid = '';"); }
+  };
   const { generateSettlementPipeline } = await import('../../src/generators/generateSettlementPipeline.js');
   town = clone(generateSettlementPipeline(CFG, null, { seed: 'pins-store-regen-50', customContent: {} }));
   governingFactionOf(town).desc = WORDS;
@@ -111,6 +126,8 @@ async function shared(rec, overrides) {
   };
   return { id, row, page };
 }
+/** A version in which nothing was closed, laid back by the page's own road (VERSIONS, 2026-12-24). @param {{ id: string, store: any }} t @param {any} then */
+const restoreTo = (t, then) => layWholeState(t.store.getState, (f) => t.store.setState(f), t.id, (row) => layVersion({ name: then.name, tier: then.tier, data: clone(then), dossier_edits: [], narration: null, closed: [] }, row));
 /** Nothing more reaches the rows (and the record has, where the road sends it). */
 const settled = async (landed = false) => {
   if (landed) await vi.waitFor(() => expect(H.log.some((x) => x === 'record' || x === 'refused batch' || x === 'refused record')).toBe(true), { timeout: 20_000 });
@@ -277,7 +294,16 @@ describe('H2: a power renamed in the Library\'s "Edit names"', () => {
   }, 180_000);
 });
 
-describe('H3: a snapshot restored', () => {
+describe('H3: a version restored', () => {
+  // a settlement of today, as the page writes it
+  /** @type {any} */ let other;
+  beforeAll(async () => {
+    const { generateSettlementPipeline } = await import('../../src/generators/generateSettlementPipeline.js');
+    other = town;
+    town = clone(generateSettlementPipeline({ ...CFG, _seatLawVersion: 3 }, null, { seed: 'pins-store-regen-48', customContent: {} }));
+    governingFactionOf(town).desc = WORDS;
+  }, PGLITE_BOOT_TIMEOUT_MS);
+  afterAll(() => { town = other; });
   const key = () => galleryMemberKey(town.npcs[0]);
   const at = (/** @type {any} */ rec) => rec.npcs.find((/** @type {any} */ n) => galleryMemberKey(n) === key());
   const OV = () => writeShareVeil(null, [{ address: hideOf(NEW), hidden: true }, { address: `field:npc:${key()}:secret`, hidden: false }]);
@@ -285,8 +311,8 @@ describe('H3: a snapshot restored', () => {
     const t = await shared(rec, row);
     const store = create(immer((/** @type {any[]} */ ...a) => ({ ...stub(), .../** @type {any} */ (createSettlementSlice)(...a) })));
     store.setState({ settlement: clone(rec), activeSaveId: t.id, phase: 'draft', eventLog: [], savedSettlements: [{ id: t.id, name: town.name, tier: town.tier, settlement: clone(rec),
-      gallery_member_overrides: clone(mine), versionHistory: [{ id: 'snap-1', ts: 1, label: 'Before', settlement: clone(town) }], campaignState: { phase: 'draft', eventLog: [] } }] });
-    return { ...t, store, restore: () => store.getState().revertToSnapshot({ saveId: t.id, snapshotId: 'snap-1' }) };
+      gallery_member_overrides: clone(mine), campaignState: { phase: 'draft', eventLog: [] } }] });
+    return { ...t, store, restore: () => restoreTo({ id: t.id, store }, town) };
   }
 
   it('the control: the page serves what the row says, for each record', async () => {
@@ -302,8 +328,8 @@ describe('H3: a snapshot restored', () => {
     const t = await open();
     const answer = await t.restore();
     await settled(true);
-    expect(answer.ok).toBe(true);
-    expect(H.log.slice(0, 2)).toEqual(['read', 'hides']);
+    expect(answer.told).toBe('done');
+    expect(H.log).toEqual(['read', 'hides', 'record']);
     expect(hides((await t.row()).ov)).toEqual(expect.arrayContaining([hideOf(oldName()), hideOf(NEW)]));
     const page = await t.page();
     expect(powerNames(page.data)).toContain(oldName());
@@ -311,11 +337,11 @@ describe('H3: a snapshot restored', () => {
     expect([wordsIn(page), !!at(page.data).secret]).toEqual([false, false]);
   }, 180_000);
 
-  it.each(['read', 'hides'])('the first %s refused: nothing is restored, no snapshot is taken, and the answer is the bare false', async (what) => {
+  it.each(['read', 'hides'])('the first %s refused: nothing is restored, and the road says so', async (what) => {
     const t = await open();
     H.refuse = (w) => w === what;
     const before = t.store.getState().savedSettlements;
-    expect(await t.restore()).toBe(false);
+    expect((await t.restore()).told).toBe('refused');
     await settled();
     expect(H.log).toEqual(what === 'read' ? ['refused read'] : ['read', 'refused hides']);
     expect(t.store.getState().savedSettlements).toBe(before);
@@ -324,24 +350,27 @@ describe('H3: a snapshot restored', () => {
     expect(wordsIn(await t.page())).toBe(false);
   }, 180_000);
 
-  it('the last write refused: the restored town is served, its hidden words absent and its person not shown', async () => {
+  it('no write follows the record: were one refused, the restored town would be served the same, its hidden words absent and its person not shown', async () => {
     const t = await open();
     H.refuse = (w) => w === 'hides' && powerNames(t.store.getState().settlement).includes(oldName());
     await t.restore();
     await settled(true);
-    expect(H.log).toContain('refused hides');
+    expect(H.log.at(-1)).toBe('record');
     const page = await t.page();
     expect(powerNames(page.data)).toContain(oldName());
     expect([wordsIn(page), !!at(page.data).secret]).toEqual([false, false]);
   }, 180_000);
 
-  it('the town moved while its row was written: nothing is restored', async () => {
+  it('the town moved while its row was written: it is read once more, the version laid over it as it stands then, and what was closed stays closed', async () => {
     const t = await open();
-    H.before = async (w) => { if (w === 'hides') t.store.setState((/** @type {any} */ d) => { d.settlement.population = 7; }); };
-    expect(await t.restore()).toBe(false);
+    let moved = false;
+    H.before = async (w) => { if (w === 'hides' && !moved) { moved = true; await served.q("update public.settlements set data = jsonb_set(data, '{population}', '7') where id = $1", [t.id]); } };
+    const answer = await t.restore();
     await settled();
-    expect(H.log).toEqual(['read', 'hides']);
-    expect([t.store.getState().settlement.population, powerNames(t.store.getState().settlement).includes(NEW)]).toEqual([7, true]);
+    expect([answer.told, answer.before?.settlement.population]).toEqual(['done', 7]);
+    expect(H.log.filter((x) => x === 'record')).toHaveLength(1);
+    const page = await t.page();
+    expect([powerNames(page.data).includes(oldName()), wordsIn(page), !!at(page.data).secret]).toEqual([true, false, false]);
   }, 180_000);
 
   it('a power known by no earlier name, in a list whose length moved: the restored power is served without the hidden words', async () => {
@@ -349,7 +378,7 @@ describe('H3: a snapshot restored', () => {
     for (const f of rec.powerStructure.factions) delete f.formerNames;
     rec.powerStructure.factions.push({ faction: 'Zq Added', name: 'Zq Added', power: 1 });
     const t = await open(undefined, undefined, rec);
-    expect((await t.restore()).ok).toBe(true);
+    expect((await t.restore()).told).toBe('done');
     await settled(true);
     const page = await t.page();
     expect(powerNames(page.data)).toContain(oldName());
@@ -372,7 +401,7 @@ describe('H3: a snapshot restored', () => {
     ['a part of a person shown for the one who holds the place now is not served for the one restored', () => of({ 'class:npc:personality': true, [`field:npc:${key()}:personality`]: false, [hideOf(NEW)]: true }), undefined],
   ])('%s', async (_name, row, mine) => {
     const t = await open(row(), mine ? mine() : undefined);
-    expect((await t.restore()).ok).toBe(true);
+    expect((await t.restore()).told).toBe('done');
     await settled(true);
     const page = await t.page();
     expect(powerNames(page.data)).toContain(oldName());

@@ -25,14 +25,18 @@ import { withPublicProse } from '../../src/domain/display/publicProse.js';
 import { composePublicProse } from '../../src/components/new/publicProseCompose.js';
 import { projectShareVeil, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
-import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { birthConfigWith } from '../helpers/bornUnderLawBefore.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
+/** The settlements of the law before (2026-12-24): each was picked for a line that the new law tells of other settlements. */
+const bornWith = birthConfigWith(['pdfcure-thorp-47', 'pdfcure-thorp-82', 'pdfcure-hamlet-21', 'pdfcure-metropolis-77', 'd13-create-438']);
+
 const RIDERS = { _institutionToggles: {}, _categoryToggles: {}, _goodsToggles: {}, _servicesToggles: {}, _randomizePriorities: true };
 /** @param {string} seed @param {string} size */
-const birth = (seed, size) => generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: size, ...RIDERS }), null, { seed, customContent: {} });
+const birth = (seed, size) => generateSettlementPipeline(bornWith({ ...DEFAULT_CONFIG, settType: size, ...RIDERS }, seed), null, { seed, customContent: {} });
 /** @param {any} node @param {string[]} acc @returns {string[]} */
 const leaves = (node, acc = []) => {
   if (node == null || typeof node === 'boolean') return acc;

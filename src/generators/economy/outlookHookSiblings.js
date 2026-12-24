@@ -59,15 +59,22 @@ export const OUTLOOK_HOOK_SIBLINGS = Object.freeze({
   // COHERENCE-AGREE (the chair's ruling on hooks, 2026-11-11): the war line asserts a war, so it
   // excludes peace; its twin answers the smith, as every twin answers its original's needs.
   [WAR_IRON_HOOK]: Object.freeze([
-    Object.freeze({ text: WAR_IRON_HOOK, needs: Object.freeze(['institution: smith']), excludes: Object.freeze(['war: peace']) }),
+    Object.freeze({ text: WAR_IRON_HOOK, needs: Object.freeze(['institution: smith']), excludes: Object.freeze(['war: peace', 'crisis: under_siege']) }),
     Object.freeze({
       text: 'War has taken the iron: the metal suppliers sell to the armies first, and the iron for tools and repairs stops arriving. Work slows, and people are starting to complain.',
       // COHERENCE-AGREE-3 (F4): the twin asserts the war too, so it declares the peace it refuses.
-      twinOf: WAR_IRON_HOOK, excludes: Object.freeze(['institution: smith', 'war: peace']), // the site prints either war line only where the record holds a war
+      twinOf: WAR_IRON_HOOK, excludes: Object.freeze(['institution: smith', 'war: peace', 'crisis: under_siege']), // the site prints either war line only where the record holds a war
     }),
+    // under a siege it is the siege that has cut the iron off; members of their own, reached where both war lines are refused
+    Object.freeze({ text: 'The siege has cut off the iron, and the smiths have nothing to mend tools with. Work slows, and people are starting to complain.', needs: Object.freeze(['institution: smith', 'crisis: under_siege']) }),
+    Object.freeze({ text: 'The siege has cut off the iron, and broken tools stay broken. Work slows, and people are starting to complain.', needs: Object.freeze(['crisis: under_siege']), excludes: Object.freeze(['institution: smith']) }),
   ]),
-  [TIMBER_RAFT_HOOK]: declaredSet(TIMBER_RAFT_HOOK, ['navigable'],
-    'The timber carts stopped coming a month ago, and the builders are bidding against each other for what is left in the yards.'),
+  // under a siege the timber stopped with everything else, and the line says so
+  [TIMBER_RAFT_HOOK]: Object.freeze([
+    Object.freeze({ text: TIMBER_RAFT_HOOK, needs: Object.freeze(['navigable']), excludes: Object.freeze(['crisis: under_siege']) }),
+    Object.freeze({ text: 'The timber carts stopped coming a month ago, and the builders are bidding against each other for what is left in the yards.', twinOf: TIMBER_RAFT_HOOK, excludes: Object.freeze(['navigable', 'crisis: under_siege']) }),
+    Object.freeze({ text: 'The siege has cut off the timber, and the builders are bidding against each other for what is left in the yards.', needs: Object.freeze(['crisis: under_siege']) }),
+  ]),
   // In peace the iron line opens an event of its own (a price, a late cart, a toll), drawn by the
   // place's size with no roll (foodBalance.js prints all three), each with its smith twin.
   // COHERENCE-AGREE-3 (F4): each presumes the peace, so each, and its twin, refuses every war state; the site

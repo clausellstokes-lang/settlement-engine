@@ -453,13 +453,14 @@ describe('217 on the whole chain, as anon, beside 216', () => {
       expect(Object.entries(now[reader]).filter(([k, v]) => (v === null) !== (k === 'threat_level') || anyCase(String(v), 'The Quiet Hand')), reader).toEqual([]);
     }
     // RE-AIMED (254), by the chair's word of 2026-12-22: where the hidden power rules, every column wears the reader's face (was: the mask)
+    // RE-AIMED (260), by the chair's word of 2026-12-24: the word on public order loses its ending where that ending names a hidden power, so no broken sentence is served
     expect(now.listing).toEqual({
-      terrain: 'The Town Council fen', government_type: 'Town Council', magic_level: 'Town Council', stability: 'Tense: the Town Council holds the seat', primary_resource: 'The Town Council salt',
+      terrain: 'The Town Council fen', government_type: 'Town Council', magic_level: 'Town Council', stability: 'Tense', primary_resource: 'The Town Council salt',
       threat_level: null, culture: 'Town Council', prosperity: 'held by the Town Council', primary_deity: 'Saint of the Town Council',
     });
     // where it does not rule, every column wears the mask, as before
     expect((await rowsOf(head, TILED(true, false))).listing).toEqual({
-      terrain: `${MASK} fen`, government_type: MASK, magic_level: MASK, stability: `Tense: ${MASK} holds the seat`, primary_resource: `${MASK} salt`,
+      terrain: `${MASK} fen`, government_type: MASK, magic_level: MASK, stability: 'Tense', primary_resource: `${MASK} salt`,
       threat_level: null, culture: MASK, prosperity: `held by ${MASK}`, primary_deity: `Saint of ${MASK}`,
     });
     expect(now.more, 'the sharer\'s other works read the one cut').toEqual(now.listing);
@@ -543,8 +544,8 @@ describe('217 on the whole chain, as anon, beside 216', () => {
       expect(chronicle.map((e) => e.narrativeSummary), '(ii) the lines of the log').toEqual([`${MASK} lost standing.`, `${MASK} was seen.`, `${MASK} paid.`]);
     }
     const cols = await columnsOf(head, town, now.gallery);
-    expect(cols.listing, '(iii) the columns of the listing\'s row').toMatchObject({ terrain: `${MASK} fen`, government_type: MASK, stability: `Tense: ${MASK} holds the seat`, culture: MASK });
-    expect(cols.dossier, '(iii) the dossier\'s row reads the one cut').toMatchObject({ terrain: `${MASK} fen`, government_type: MASK, stability: `Tense: ${MASK} holds the seat` });
+    expect(cols.listing, '(iii) the columns of the listing\'s row').toMatchObject({ terrain: `${MASK} fen`, government_type: MASK, stability: 'Tense', culture: MASK });
+    expect(cols.dossier, '(iii) the dossier\'s row reads the one cut').toMatchObject({ terrain: `${MASK} fen`, government_type: MASK, stability: 'Tense' });
     for (const road of ['gallery', 'member', 'link']) {
       expect(stringsOf(atRestOfRoad(road, now[road])).filter((t) => Object.values(SCRIPT_FORMS).some((f) => t.includes(f))), `the page on the ${road} road`).toEqual([]);
     }
@@ -565,8 +566,8 @@ describe('217 on the whole chain, as anon, beside 216', () => {
       expect(chronicle.map((e) => e.narrativeSummary), '(ii) the lines of the log, an astral letter kept on each side of the name').toEqual([`${MASK} lost standing.`, `\u{10400}${MASK}\u{10428} met.`]);
     }
     const cols = await columnsOf(head, town, now.gallery);
-    expect(cols.listing, '(iii) the columns of the listing\'s row').toMatchObject({ terrain: `${MASK} fen`, government_type: MASK, stability: `Tense: ${MASK} holds the seat` });
-    expect(cols.dossier, '(iii) the dossier\'s row reads the one cut').toMatchObject({ terrain: `${MASK} fen`, government_type: MASK, stability: `Tense: ${MASK} holds the seat` });
+    expect(cols.listing, '(iii) the columns of the listing\'s row').toMatchObject({ terrain: `${MASK} fen`, government_type: MASK, stability: 'Tense' });
+    expect(cols.dossier, '(iii) the dossier\'s row reads the one cut').toMatchObject({ terrain: `${MASK} fen`, government_type: MASK, stability: 'Tense' });
     expectTwin(town, DESERET_LOG, now);
     // the two masks, executed on texts mixing astral letters (cased and not) before, inside and after the names
     const ASTRAL = [

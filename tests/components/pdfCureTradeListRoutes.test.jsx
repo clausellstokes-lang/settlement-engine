@@ -38,14 +38,18 @@ import { withPublicProse } from '../../src/domain/display/publicProse.js';
 import { composePublicProse } from '../../src/components/new/publicProseCompose.js';
 import { projectShareVeil, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
-import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { birthConfigWith } from '../helpers/bornUnderLawBefore.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
+/** The settlements of the law before (2026-12-24): each was picked for a line that the new law tells of other settlements. */
+const bornWith = birthConfigWith(['d13-create-438']);
+
 const RIDERS = { _institutionToggles: {}, _categoryToggles: {}, _goodsToggles: {}, _servicesToggles: {}, _randomizePriorities: true };
 /** @param {string} seed @param {string} size */
-const birth = (seed, size) => generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: size, ...RIDERS }), null, { seed, customContent: {} });
+const birth = (seed, size) => generateSettlementPipeline(bornWith({ ...DEFAULT_CONFIG, settType: size, ...RIDERS }, seed), null, { seed, customContent: {} });
 /** @param {any} node @param {string[]} acc @returns {string[]} */
 const leaves = (node, acc = []) => {
   if (node == null || typeof node === 'boolean') return acc;
@@ -135,7 +139,7 @@ describe('MS-1 ROUTES: the readers that escaped the printed lists read them', ()
   }, 120000);
 
   test('the players\' page: the Summary reads the served record, so it prints nothing the page hides (Nektarrema\'s contraband transit)', () => {
-    const owner = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...RIDERS, settType: 'thorp' }), null, { seed: 'd13-create-438', customContent: {} });
+    const owner = generateSettlementPipeline(bornWith({ ...DEFAULT_CONFIG, ...RIDERS, settType: 'thorp' }, 'd13-create-438'), null, { seed: 'd13-create-438', customContent: {} });
     const page = projectShareVeil(toPublicSafe(withPublicProse(owner, composePublicProse(owner))), writeShareVeil({}, []));
     expect(exportsAsPrinted(owner), 'the owner prints it (non-vacuity)').toEqual(['Contraband goods (transit)']);
     expect(exportsLineOf(summaryCopy(page))).toEqual([]);

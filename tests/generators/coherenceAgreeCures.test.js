@@ -12,8 +12,12 @@ import { foodLandOf } from '../../src/generators/foodLand.js';
 import { getInstFlags } from '../../src/generators/helpers.js';
 import { institutionsPoolKey } from '../../src/domain/display/stateProse/generalStateProse.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
-import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { birthConfigWith } from '../helpers/bornUnderLawBefore.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+
+/** The settlements of the law before (2026-12-24): each was picked for a line that the new law tells of other settlements. */
+const bornWith = birthConfigWith(['r2r-city-46']);
 // RE-KEYED 2026-12-23 (RUN 14; the forge's figures were set for the opening, and every seed deals another settlement): the lowest of the same family that holds each row's own rule: agree-town-3 (it grows all it needs now, and buys none) -> 13; road holders at the bottom of their range agree-city-20 -> 26, agree-metropolis-1 -> 23; a good only refused chains make r2r-city-42 -> 1; an impaired bank r2r-metropolis-14 -> 69, l2-under_siege-city-7 -> 2; coal and no forge house r2r-village-6 -> 9; a crossroads refused on a road whose slot's own draw reads depleted (read at `resolveResources.js`'s refill) agree-city-20 -> 51, r2r-metropolis-27 -> 30, l2-wartime-metropolis-8 -> 24; a pass refused off the mountains agree-metropolis-16 -> 12; a wild stand with no wood house r2r-town-12, -30 -> r2r-thorp-28, -61, the next two of the file's own thorps (no r2r-town of 400 stands on one without a wood house)
 
 describe('cure 1: the critical imports never deny a live local resource', () => {
@@ -55,7 +59,7 @@ describe('cure 3: the safety writer reads the mercenary fact from the defence ho
 
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true,
   selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
-const birth = (seed) => generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...DIALS, settType: seed.split('-')[1] }), null, { seed });
+const birth = (seed) => generateSettlementPipeline(bornWith({ ...DEFAULT_CONFIG, ...DIALS, settType: seed.split('-')[1] }, seed), null, { seed });
 
 describe('cure 4: the import list tells the food record\'s story', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
@@ -393,7 +397,7 @@ describe('F2\'s fifth writer: a service only a refused chain yields is not expor
     const m = /^(?:l2|r2s)-(under_siege|famine|wartime)-(\w+)-\d+$/.exec(seed);
     const settType = m ? m[2] : seed.split('-')[1];
     const forced = m ? { selectedStresses: [m[1]], selectedStressesRandom: false } : {};
-    return generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...DIALS, settType, ...forced }), null, { seed, customContent: {} });
+    return generateSettlementPipeline(bornWith({ ...DEFAULT_CONFIG, ...DIALS, settType, ...forced }, seed), null, { seed, customContent: {} });
   };
   test('r2r-metropolis-69, r2s-under_siege-metropolis-1, l2-under_siege-city-2 and rvw12-city-97 export no letters of credit beside an impaired bank', async () => {
     const { goodsOnlyRefusedChainsMake } = await import('../../src/domain/chainYield.js');
@@ -416,7 +420,7 @@ describe('F2\'s fifth writer: a service only a refused chain yields is not expor
 describe('the coal line: coal fires the forges only where a forge house stands', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
   const FORGE = /smith|forge|foundr|smelt|metal|armou?r|weapon/i;
-  const born = (/** @type {string} */ seed) => generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...DIALS, settType: seed.split('-')[1] }), null, { seed, customContent: {} });
+  const born = (/** @type {string} */ seed) => generateSettlementPipeline(bornWith({ ...DEFAULT_CONFIG, ...DIALS, settType: seed.split('-')[1] }, seed), null, { seed, customContent: {} });
   test('r2r-thorp-2, r2r-village-9 and r2r-thorp-16 hold coal and no forge house, and no line says coal fires the forges', async () => {
     const { LOCAL_COAL_LINE, LOCAL_COAL_SOLD_LINE } = await import('../../src/generators/economy/incomeLineSiblings.js');
     expectNoSeedFailures(collectSeedFailures(['r2r-thorp-2', 'r2r-village-9', 'r2r-thorp-16'], (seed) => {
@@ -447,7 +451,7 @@ describe('the coal line: coal fires the forges only where a forge house stands',
  */
 describe('the gate tally is not said where no gate stands', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
-  const born = (/** @type {string} */ seed) => generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...DIALS, settType: seed.split('-')[1] }), null, { seed, customContent: {} });
+  const born = (/** @type {string} */ seed) => generateSettlementPipeline(bornWith({ ...DEFAULT_CONFIG, ...DIALS, settType: seed.split('-')[1] }, seed), null, { seed, customContent: {} });
   test('r2r-village-6 and r2r-hamlet-18 are walled with no gate: the fortification line names no gate beside the twin', async () => {
     const { defenseForcesProse } = await import('../../src/domain/display/stateProse/defenseStateProse.js');
     const { factsOf } = await import('../../src/domain/facts/factsOf.js');
@@ -498,7 +502,7 @@ describe('the gate tally is not said where no gate stands', () => {
  */
 describe('Agriculture: what the land offers, where the town farms it', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
-  const born = (/** @type {string} */ seed) => generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...DIALS, settType: seed.split('-')[1] }), null, { seed, customContent: {} });
+  const born = (/** @type {string} */ seed) => generateSettlementPipeline(bornWith({ ...DEFAULT_CONFIG, ...DIALS, settType: seed.split('-')[1] }, seed), null, { seed, customContent: {} });
   test('r2r-village-35 and r2r-hamlet-44 live on tenant farming and offer Agriculture; r2r-town-26 farms its grain', () => {
     expectNoSeedFailures(collectSeedFailures(['r2r-village-35', 'r2r-hamlet-44', 'r2r-town-26'], (seed) => {
       const s = born(seed);
@@ -532,7 +536,7 @@ describe('the felling line: a wild stand is felled and sawn only where a wood ho
   beforeAll(async () => { await loadGenerationLawPayloads(); });
   const born = (/** @type {string} */ seed) => {
     const m = /^r2s-(\w+)-(thorp|hamlet|village|town|city|metropolis)-\d+$/.exec(seed);
-    return generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...DIALS, settType: m ? m[2] : seed.split('-')[1], ...(m ? { selectedStresses: [m[1]], selectedStressesRandom: false } : {}) }), null, { seed, customContent: {} });
+    return generateSettlementPipeline(bornWith({ ...DEFAULT_CONFIG, ...DIALS, settType: m ? m[2] : seed.split('-')[1], ...(m ? { selectedStresses: [m[1]], selectedStressesRandom: false } : {}) }, seed), null, { seed, customContent: {} });
   };
   test('r2r-thorp-28, -32, -47, -61, r2r-city-46 and r2s-religious_conversion-thorp-1: mountain timber, no wood house, no felling line', () => {
     expectNoSeedFailures(collectSeedFailures(['r2r-thorp-28', 'r2r-thorp-32', 'r2r-thorp-47', 'r2r-thorp-61', 'r2r-city-46', 'r2s-religious_conversion-thorp-1'], (seed) => {
@@ -635,7 +639,7 @@ describe('P2\'s rule: a refilled slot arrives as live as the refused winner woul
     expectNoSeedFailures(collectSeedFailures(Object.keys(FREED), (seed) => {
       const [, stress, tier] = seed.match(/^l2-(\w+)-(\w+)-\d+$/) ?? [];
       const settlement = stress
-        ? generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...DIALS, settType: tier, selectedStressesRandom: false, selectedStresses: [stress] }), null, { seed })
+        ? generateSettlementPipeline(bornWith({ ...DEFAULT_CONFIG, ...DIALS, settType: tier, selectedStressesRandom: false, selectedStresses: [stress] }, seed), null, { seed })
         : birth(seed);
       expect(settlement.config.tradeRouteAccess, seed).not.toBe('crossroads');
       expect(settlement.config.nearbyResources, `anchored: ${seed} holds its replacement`).toContain(FREED[seed]);
@@ -647,8 +651,8 @@ describe('P2\'s rule: a refilled slot arrives as live as the refused winner woul
   // its band reads deficit again by that re-deal (declared with (c)). The rule's claim is unchanged: both
   // replacements arrive live.
   test('the besieged: r2s-under_siege-village-0\'s replacements (iron, marshlands) arrive live', () => {
-    const besieged = (seed, tier) => generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...DIALS, settType: tier,
-      selectedStressesRandom: false, selectedStresses: ['under_siege'] }), null, { seed });
+    const besieged = (seed, tier) => generateSettlementPipeline(bornWith({ ...DEFAULT_CONFIG, ...DIALS, settType: tier,
+      selectedStressesRandom: false, selectedStresses: ['under_siege'] }, seed), null, { seed });
     const village = besieged('r2s-under_siege-village-0', 'village');
     for (const key of ['iron_deposits', 'marshlands']) {
       expect(village.config.nearbyResources).toContain(key); // anchored: the replacement is held
@@ -709,8 +713,8 @@ describe('P2 / F5 (c): the roll keeps no mountain pass off the mountains', () =>
   // on the mountains, and its rolled pass is kept.
   // Re-keyed (PORTS 1, 2026-12-22): the pass route is dealt the mountains' own resources, so village-4 rolls no pass; village-6 does.
   test('a village on the Mountain Pass route, terrain auto, stands on the mountains and keeps its rolled pass', () => {
-    const settlement = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: 'village', tradeRouteAccess: 'mountain_pass',
-      terrainOverride: 'auto', nearbyResourcesRandom: true }), null, { seed: 'agree7-mp-village-6' });
+    const settlement = generateSettlementPipeline(bornWith({ ...DEFAULT_CONFIG, settType: 'village', tradeRouteAccess: 'mountain_pass',
+      terrainOverride: 'auto', nearbyResourcesRandom: true }, 'agree7-mp-village-6'), null, { seed: 'agree7-mp-village-6' });
     expect(settlement.config.terrainType).toBe('mountain');
     expect(settlement.config.nearbyResources).toContain('defended_pass');
   });

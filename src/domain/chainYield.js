@@ -11,6 +11,17 @@
  * A leaf: no generator import, so the PDF's chunk can read it. Pure.
  */
 
+/**
+ * A LINE THAT HAS TOO LITTLE OF SOMETHING WORKS ON (the account of goods, 2026-12-24). Under law 3 `impaired` stands on a line that is short of a ware
+ * and on one that has none of it (`supply.state`, supply/supplyMarks.js). The first makes less than it could, and still works its ground and yields; the
+ * second is stopped. Before that law `impaired` always meant a line whose ground is spent, and no such line has `supply`.
+ * @param {unknown} chain a chain of `economicState.activeChains` @returns {boolean}
+ */
+export function worksThoughShort(chain) {
+  const c = /** @type {{ status?: unknown, supply?: { state?: unknown } | null } | null | undefined} */ (chain);
+  return c?.status === 'impaired' && c.supply?.state === 'short';
+}
+
 /** The label a page prints over a refused chain's table outputs (the chair's wording, vetoable). */
 export const NORMALLY_YIELDS = 'Normally yields';
 
@@ -26,7 +37,7 @@ export const NORMALLY_YIELDS = 'Normally yields';
 export function chainYieldRefused(chain, isDepletedResource = null) {
   if (!chain || typeof chain !== 'object') return false;
   const c = /** @type {{ status?: unknown, resourceInputCondition?: unknown, resourceDepleted?: unknown, resource?: unknown }} */ (chain);
-  if (c.status === 'impaired') return true;
+  if (c.status === 'impaired' && !worksThoughShort(chain)) return true;
   if (c.resourceInputCondition) return c.resourceInputCondition === 'depleted';
   return Boolean(c.resourceDepleted
     || (typeof isDepletedResource === 'function' && typeof c.resource === 'string' && c.resource && isDepletedResource(c.resource)));

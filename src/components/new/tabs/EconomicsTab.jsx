@@ -7,7 +7,7 @@ import { Surface } from '../../organic/Manuscript.jsx';
 import { SectionFold, FieldList, Account, Roll, MarkKey, Entry, GroupLabel, Unfolded, CommaLine } from '../../organic/Devices.jsx';
 import { DEVICE_CHOICES, TRANSIT_KEYS } from '../../../design/organic/deviceChoices.js'; import { orderByName } from '../../../design/organic/lookOrder.js';
 import { tokenCase } from '../labelLadder.js';
-import { useStore } from '../../../store/index.js';
+import { useLiveCampaigns } from '../../dossier/pastPage.js';
 import { tradePillWord } from '../../../domain/display/tradePillWord.js';
 import { economicsDeskArgs, flowDriftOf } from '../deskHostArgs.js';
 import { economyDeskRead } from '../economyDeskRead.js';
@@ -288,7 +288,7 @@ function LedgerCampaign({ flowDrift, tradeFlowRung, granary, treasury, seasonRun
  */
 export function EconomicsTab({ economicState, settlement, narrativeNote, saveId = null, publicDossier = false, playerView = false }) {
   const s = settlement; const offerAudience = publicDossier || playerView ? 'player' : 'owner'; const own = useOwnEdit(); const stands = useFieldStands();
-  const campaigns = useStore((st) => (publicDossier || playerView ? null : st.campaigns)); // N-16: a reader's page reads no campaign of the store's (the old tab's own cure)
+  const campaigns = useLiveCampaigns(publicDossier || playerView); // N-16: a reader's page reads no campaign of the store's (the old tab's own cure)
   const eco = economicState || s?.economicState;
   const flowDrift = useMemo(() => flowDriftOf({ settlement: s, economicState: eco, campaigns, saveId }), [saveId, s, campaigns, eco]);
   const craftReasonLine = useMemo(() => generalDeskLines(s, { publicDossier, playerView, publicSite: 'general:economics', tier: s?.tier }).economics.craftReasonLine, [s, publicDossier, playerView]);

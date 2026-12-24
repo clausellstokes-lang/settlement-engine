@@ -86,6 +86,7 @@ export function pagePattern(pathname) {
     if (!ONE_OF_MANY.has(first)) return '/:other';
     if (first === 'gallery' && third && GALLERY_LISTS.has(second)) return `/gallery/${second}/:id`;
     if (first === 'settlements' && third === 'preview') return '/settlements/:id/preview';
+    if (first === 'settlements' && third === 'version') return '/settlements/:id/version';
     return `/${first}/:id`;
   } catch { return undefined; }
 }

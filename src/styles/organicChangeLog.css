@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────────────────────────────────────
-   organicChangeLog.css: THE CHRONICLE'S OWN CLASSES (CHRONICLE 1, 2026-12-23):
+   organicChangeLog.css: THE CHRONICLE'S OWN CLASSES (CHRONICLE 1 and 2, 2026-12-24):
    src/components/changeLog/ChangeLogTab.jsx, beside the devices' sheet (organicDevices.css).
    New selectors only, every one under the prefix .lk-changes-; the five sizes of writing
    only (--lk-t1..t5); no colour of its own (the page's inks and the kit's rubric alone).
@@ -20,14 +20,23 @@
 .lk-changes-page .lk-changes-list { list-style: none; margin: 0; padding: 0; }
 .lk-changes-page .lk-changes-line { margin: 0; padding: 0.2rem 0; }
 .lk-changes-page .lk-changes-said { display: flex; align-items: baseline; gap: 0.9rem; font-size: var(--lk-t3); line-height: 1.45; color: var(--_ink-body); margin: 0; }
-.lk-changes-page .lk-changes-said--more { cursor: pointer; }
 .lk-changes-page .lk-changes-time { flex: 0 0 auto; min-width: 2.7em; font-size: var(--lk-t4); color: var(--_ink-secondary); font-variant-numeric: tabular-nums; }
 .lk-changes-page .lk-changes-words { max-width: var(--lk-measure); min-width: 0; overflow-wrap: anywhere; }
 
-/* What a line opens to, right under its words. */
-.lk-changes-page .lk-changes-more { margin: 0.1rem 0 0.8rem; padding-left: 1.2rem; max-width: var(--lk-measure); overflow-wrap: anywhere; }
-.lk-changes-page .lk-changes-card .lk-changes-day { margin-top: 0.5rem; }
-.lk-changes-page .lk-changes-name { font-size: var(--lk-t3); font-weight: 700; color: var(--_ink); margin: 0 0 0.1rem; }
-.lk-changes-page .lk-changes-card + .lk-changes-card, .lk-changes-page .lk-changes-card + .lk-changes-along { margin-top: 0.8rem; }
+/* What the maker set, open under the sentence and in line with it. */
+.lk-changes-page .lk-changes-own, .lk-changes-page .lk-changes-beside, .lk-changes-page .lk-changes-more { margin: 0.1rem 0 0; padding-left: calc(2.7em + 0.9rem); max-width: calc(var(--lk-measure) + 2.7em + 0.9rem); overflow-wrap: anywhere; font-size: var(--lk-t3); }
+.lk-changes-page .lk-changes-line { padding-bottom: 0.55rem; }
+.lk-changes-page .lk-changes-name { font-size: var(--lk-t3); font-weight: 700; color: var(--_ink); margin: 0.45rem 0 0.1rem; }
+/* what came with it, quieter, and the way in to all of it */
+.lk-changes-page .lk-changes-short { font-size: var(--lk-t4); line-height: 1.5; color: var(--_ink-secondary); margin: 0; }
+.lk-changes-page .lk-changes-turn { margin: 0.1rem 0 0; }
+/* everything, page by page */
+.lk-changes-page .lk-changes-more { margin-bottom: 0.8rem; }
+.lk-changes-page .lk-changes-page-name { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--_ink-secondary); margin: 1rem 0 0.1rem; }
+.lk-changes-page .lk-changes-op, .lk-changes-page .lk-changes-also { font-size: var(--lk-t4); font-weight: 400; font-style: italic; color: var(--_ink-secondary); }
 
 .lk-changes-page .lk-changes-none { font-size: var(--lk-t4); line-height: 1.5; font-style: italic; color: var(--_ink-body); margin: 0.9rem 0 0.4rem; }
+
+@media (max-width: 560px) {
+  .lk-changes-page .lk-changes-own, .lk-changes-page .lk-changes-beside, .lk-changes-page .lk-changes-more { padding-left: 1.2rem; }
+}

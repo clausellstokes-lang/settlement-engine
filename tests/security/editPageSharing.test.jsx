@@ -39,6 +39,8 @@ const asked = [];
 const statusRead = vi.hoisted(() => ({ answer: { data: null, error: null }, preview: { data: null, error: null } }));
 /** U2g: the preview read, asked apart. */
 const previewAsked = [];
+/** The Chronicle's line of a press, told apart from what the press itself sends (tests/store/chronicleSharing.test.jsx holds the line). */
+const told = [];
 vi.mock('../../src/lib/supabase.js', () => {
   const builder = (table) => {
     const b = { table };
@@ -55,6 +57,7 @@ vi.mock('../../src/lib/supabase.js', () => {
       rpc: (name, args) => {
         if (name === 'shared_page_status') { asked.push(args); return Promise.resolve(statusRead.answer); }
         if (name === 'preview_shared_page') { previewAsked.push(args); return Promise.resolve(statusRead.preview); }
+        if (name === 'add_settlement_change') { told.push(args); return Promise.resolve({ data: null, error: null }); }
         sent.push({ rpc: name, args }); return Promise.resolve({ data: name === 'update_shared_page' ? '2026-12-18T00:00:00Z' : 'zq-slug', error: null }); },
       auth: { getSession: () => Promise.resolve({ data: { session: null } }), onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }) },
     },
@@ -94,7 +97,7 @@ function sharedRow(over = {}) {
   return { ...row, shared_copy: copy, shared_at: '2026-12-18T00:00:00Z', ...over };
 }
 
-beforeEach(() => { sent.length = 0; ownRow = null; asked.length = 0; statusRead.answer = { data: null, error: null };
+beforeEach(() => { sent.length = 0; told.length = 0; ownRow = null; asked.length = 0; statusRead.answer = { data: null, error: null };
   previewAsked.length = 0; statusRead.preview = { data: null, error: null }; });
 afterEach(() => { cleanup(); vi.clearAllMocks(); });
 

@@ -14,6 +14,7 @@ import { describe, it, expect } from 'vitest';
 import {
   applyUserEdit,
   revertUserEdit,
+  rekeyUserEdit,
   revertAllEdits,
   getEditedPaths,
   isEdited,
@@ -221,6 +222,18 @@ describe('applyUserEdit()', () => {
     applyUserEdit(npc, 'goal.short',  'Edit 2');
     applyUserEdit(npc, 'personality', 'Edit 3');
     expect(getEditedPaths(npc).sort()).toEqual(['goal.short', 'personality', 'secret.what']);
+  });
+
+  // an edit's path is read from the record, which a file or a request can bring
+  it.each(['__proto__.touched', 'constructor.prototype.touched', 'constructor.touched', 'goal.__proto__.touched'])('writes nothing at a path that leads out of the entity (%s), by any of the three writers', (path) => {
+    try {
+      const npc = { goal: { short: 'a' }, _userEdits: { [path]: { value: 'old words', originalValue: 'older words', editedAt: 'x' } } };
+      applyUserEdit(npc, path, 'words');
+      rekeyUserEdit(npc, path, () => 'new words');
+      revertUserEdit(npc, path);
+      expect([({}).touched, Object.touched]).toEqual([undefined, undefined]);
+      expect(npc.goal).toEqual({ short: 'a' });
+    } finally { delete Object.prototype.touched; delete Object.touched; }
   });
 
   it('is a no-op on null entity', () => {

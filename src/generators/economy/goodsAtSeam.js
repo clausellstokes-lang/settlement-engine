@@ -5,11 +5,18 @@
  *
  * It draws nothing: the harvest's luck is the seed's own (foodGenerator.js).
  */
+import { goodsOnlyRefusedChainsMake } from '../../domain/chainYield.js';
 import { goodsAccountOf, goodsTermOf } from '../../domain/supply/goodsAccount.js';
-import { goodsTownOf } from '../../domain/supply/goodsTownInputs.js';
+import { goodsTownOf, WARES } from '../../domain/supply/goodsTownInputs.js';
 import { settlePrices } from '../../domain/supply/settlePrices.js';
+import { SUPPLY_GOODS } from '../../data/supplyGoods.js';
+import { trueIncomeDesc } from './incomeLineSiblings.js';
+import { idleWares, settleTradeLists } from '../../domain/supply/settleTradeLists.js';
 import { lacksByHouse, settleLineSupply } from '../../domain/supply/supplyMarks.js';
+import { ventureHouseOf } from '../../domain/facts/houseInputAtHand.js';
+import { familyWord } from '../../domain/facts/supplyStory.js';
 import { generateFoodSecurity } from '../foodGenerator.js';
+import { seatForcedExports } from './forcedExports.js';
 import { standingConfigOf } from './prosperity.js';
 import { seamRecordOf } from './supplyAtSeam.js';
 
@@ -40,11 +47,64 @@ export function goodsAtSeam({ tier, institutions, roster, config, foodSecurity, 
 }
 
 /**
- * The prices, and what is lacking, laid on the economy and the services in the making.
- * @param {any} ctx the pipeline's context
+ * The food of the place in the making in calm times. @param {any} ctx the pipeline's context @param {any} economicState the economy in hand
  */
-export function pricesAtSeam(ctx) {
-  const { tier, tradeRoute, institutions, effectiveConfig, economicState } = ctx;
-  const config = { ...effectiveConfig, tradeRouteAccess: tradeRoute, _fortuneSeed: ctx._seed };
-  settlePrices(seamRecordOf(ctx), quietFoodOf(tier, [...institutions, ...(ctx._stapleWithheld || [])], config, economicState.foodSecurity));
+function quietFoodAtSeam({ tier, tradeRoute, institutions, effectiveConfig, _stapleWithheld, _seed }, economicState) {
+  const config = { ...effectiveConfig, tradeRouteAccess: tradeRoute, _fortuneSeed: _seed };
+  return quietFoodOf(tier, [...institutions, ...(_stapleWithheld || [])], config, economicState.foodSecurity);
+}
+
+/**
+ * The names of the wares that only this institution makes here. @param {string} house @param {any} ctx @param {any} economicState
+ * @param {import('../../domain/supply/goodsAccount.js').GoodsAccount} account
+ */
+function madeOnlyBy(house, ctx, economicState, account) {
+  const others = { ...ctx, institutions: ctx.institutions.filter((/** @type {any} */ { name }) => name !== house) };
+  const { makes } = goodsAccountOf(goodsTownOf(seamRecordOf(others, economicState), quietFoodAtSeam(ctx, economicState))).plan;
+  return WARES.filter((ware) => account.plan.makes[ware] > 0 && !(makes[ware] > 0)).map((ware) => SUPPLY_GOODS[/** @type {keyof typeof SUPPLY_GOODS} */ (ware)].name);
+}
+
+/**
+ * What it sells and buys, by its account; what the maker forced, added or struck out holds.
+ * @param {any} ctx the pipeline's context @param {any} economicState its two lists are written
+ * @param {import('../../domain/supply/goodsAccount.js').GoodsAccount} [finished] the account the prices stand on; without it more is still to come, and
+ *   nothing joins the lists
+ * @param {any} [resourceAnalysis] its gaps name the failed venture, if there is one: neither its material, which lies nowhere near and is not brought
+ *   in, nor what nobody else here makes joins a list
+ */
+export function tradeListsAtSeam(ctx, economicState, finished, resourceAnalysis) {
+  const account = finished ?? goodsAccountOf(goodsTownOf(seamRecordOf(ctx, economicState), quietFoodAtSeam(ctx, economicState)));
+  const { tier, goodsToggles } = ctx;
+  const { exports: added = [], imports: asked = [], transit: _through, removed = [] } = ctx.effectiveConfig.customTradeGoods || {};
+  const labels = economicState.customTradeLabels || {};
+  const oneOf = (/** @type {any[]} */ ...lists) => {
+    const folded = new Set(lists.flat().map((label) => String(label).toLowerCase()));
+    return (/** @type {string} */ label) => folded.has(label.toLowerCase());
+  };
+  const forced = seatForcedExports([], goodsToggles, tier).map((name) => name.toLowerCase());
+  const makersSale = oneOf(labels.exports || [], added);
+  const excluded = Object.entries(goodsToggles || {}).filter(([key, toggle]) => key.startsWith(`${tier}_good_`) && (toggle === false || toggle?.allow === false)).map(([key]) => key.slice(`${tier}_good_`.length));
+  const venture = ventureHouseOf({ institutions: ctx.institutions, economicState, resourceAnalysis });
+  const failed = venture ? [familyWord(venture.family), ...madeOnlyBy(venture.name, ctx, economicState, account)] : [];
+  const stopped = goodsOnlyRefusedChainsMake(economicState.activeChains);
+  const { exports, imports } = settleTradeLists({ exports: economicState.primaryExports || [], imports: economicState.primaryImports || [] }, account, {
+    sold: (label) => makersSale(label) || forced.some((name) => label.toLowerCase().includes(name)),
+    bought: oneOf(labels.imports || [], asked), wanted: oneOf(economicState.factionWants || []),
+    unmade: (label) => stopped.has(label.replace(/\s*\([^)]*\)/g, '').toLowerCase()), struck: [...excluded, ...removed, ...failed], idle: finished ? idleWares(seamRecordOf(ctx, economicState), account) : [], fill: !!finished,
+  });
+  Object.assign(economicState, { primaryExports: exports, primaryImports: imports });
+}
+
+/**
+ * The prices, what is lacking, and what is sold and bought, laid on the economy and the services in the making, out of one account; and the sentences on
+ * the income, which name what is sold and bought.
+ * @param {any} ctx the pipeline's context @param {any} resourceAnalysis the ground's own reading, its gaps written
+ */
+export function pricesAtSeam(ctx, resourceAnalysis) {
+  const { economicState } = ctx;
+  tradeListsAtSeam(ctx, economicState, settlePrices(seamRecordOf(ctx), quietFoodAtSeam(ctx, economicState)), resourceAnalysis);
+  const roster = ctx.institutions.map((/** @type {any} */ { name }) => String(name).toLowerCase());
+  // each sentence was asked about everything else when it was written; only what is sold and bought has moved since
+  const asked = { roster, besieged: false, imports: economicState.primaryImports, exports: economicState.primaryExports, chains: [], top: true, managedForest: true };
+  for (const row of economicState.incomeSources || []) row.desc = trueIncomeDesc(row.desc, asked);
 }

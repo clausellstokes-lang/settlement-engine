@@ -68,7 +68,7 @@
 
 /**
  * A place that carries a side's words: the template's type, the form of its words, the side's index.
- * @typedef {{ kind: string, form: 'base' | 'unanchored' | 'dated', slot: number }} SidePlace
+ * @typedef {{ kind: string, form: 'base' | 'unanchored' | 'dated' | 'besieged', slot: number }} SidePlace
  */
 
 /**
@@ -226,6 +226,9 @@ export const TENSION_SIDE_MEANINGS = Object.freeze({
   'Traders who fear the buyers are going elsewhere': plain(at('trade_collapse/unanchored/0'), 'none'),
   'Workers afraid for their wages': plain(at('trade_collapse/unanchored/1'), 'none'),
   'Rivals who would gain if the trade moved': plain(at('trade_collapse/unanchored/2'), 'none'),
+  'Traders who fear the buyers will not come back': plain(at('trade_collapse/besieged/0'), 'none'),
+  'Workers without wages': plain(at('trade_collapse/besieged/1'), 'none'),
+  'Those who hold the last goods': plain(at('trade_collapse/besieged/2'), 'none'),
   // great_fire
   'Survivors seeking someone to blame': plain(at('great_fire/base/0'), 'none'),
   'Rebuilders and profiteers': plain(at('great_fire/base/1', 'great_fire/dated/1'), 'none'),

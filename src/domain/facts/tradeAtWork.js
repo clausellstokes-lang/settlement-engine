@@ -511,7 +511,8 @@ export function chainCrisisStateShown(chain, record) {
   }
   if (!SHOWN_WORKING.has(status) || !record || typeof record !== 'object') return status;
   const crisis = crisisOf(/** @type {object} */ (record));
-  const carrier = chainCarrierOf(chain, record).kind;
+  // a ground that stands in for the line's own (river fish for the sea's) is worked beyond the walls and fails a harvest just as well
+  const carriedBy = chainCarrierOf(chain, record).kind, carrier = carriedBy === 'substitute' ? 'own' : carriedBy;
   if (crisis.has('famine')) {
     const failed = /** @type {{ economicState?: { foodSecurity?: { foodRecord?: { failedSource?: unknown } | null } | null } | null }} */ (record)
       .economicState?.foodSecurity?.foodRecord?.failedSource;

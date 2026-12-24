@@ -16,7 +16,8 @@ const LINES = Object.freeze(['save', 'canonize', 'send_to_realm', 'apply_event',
   'edit_generate', 'edit_regenerate', 'edit_stop', 'edit_revert', 'edit_phase', 'edit_session', 'edit_export', 'edit_buy',
   'remove_narration', 'marks', 'undo', 'ek_page_save', 'ek_page_cancel', 'town_page_save', 'town_page_cancel',
   'town_add_institution', 'town_add_trade', 'town_add_crisis', 'town_add_person', 'town_add_rumours_add', 'town_add_powers', 'town_add_place', 'town_add_resources',
-  'ms_share', 'ms_stop', 'ms_preview', 'gv_import', 'gv_vote', 'gv_copy', 'other']);
+  'ms_share', 'ms_stop', 'ms_preview', 'version_preview', 'version_take', 'version_exit', 'version_restore',
+  'gv_import', 'gv_vote', 'gv_copy', 'other']);
 /** @param {string} id */
 export const lineCode = (id) => oneOf(LINES, asCode(id));
 

@@ -234,12 +234,15 @@ const generatePowerDynamics = (population, institutions, economicState, config =
     (n) => n.includes('guild') || n.includes('craft') || n.includes('workshop')
   ).length;
   if (cityScale && craftCount < 2) {
-    const water = evaluateWaterDependency(config, institutions);
+    const evaluated = evaluateWaterDependency(config, institutions);
+    // a siege stops the trade the crafts are supplied by, whatever its strength in other times
+    const besieged = (config?.stressTypes || []).includes('under_siege') && !isTradeRouteDisconnected(config?.tradeRouteAccess || 'road');
+    const water = besieged ? { ...evaluated, note: 'Trade has stopped, so its crafts get no materials from outside.' } : evaluated;
     if (water.strength === 'strong') {
       suggestions.push({
         category: 'Economic Diversity',
         title: 'Trade-dependent craft economy',
-        description: `Craft guilds operate on imported materials: sustained by strong ${config?.tradeRouteAccess} trade. Vulnerable to supply disruption.`,
+        description: besieged ? 'The crafts here work with materials from outside, and the trade that brought them has stopped.' : `Craft guilds operate on imported materials: sustained by strong ${config?.tradeRouteAccess} trade. Vulnerable to supply disruption.`,
       });
     } else {
       warnings.push({

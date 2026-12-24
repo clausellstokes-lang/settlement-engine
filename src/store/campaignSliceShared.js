@@ -359,7 +359,7 @@ export function resendUnsentCampaigns(state) {
 // perturb the op kind (store-hooks-state-2). Any unmapped key falls back to itself
 // so it still gates against same-named keys and is never merged with a real column.
 const COLUMN_FOR_PARTIAL_KEY = Object.freeze({
-  settlement: 'data', campaignState: 'campaign_state', versionHistory: 'version_history',
+  settlement: 'data', campaignState: 'campaign_state',
   aiData: 'ai_data', name: 'name', tier: 'tier', config: 'config', seed: 'seed',
 });
 
@@ -376,7 +376,7 @@ const OP_KIND_SAVE_DELETE = OP_KIND_FULL_ROW_DELETE;
  * (b) lets outbox.enqueue's subset-supersede drop an older op whose columns a
  * newer op fully overwrites (e.g. a map-edit {data} superseded by a later
  * applyEvent {campaign_state,data}). A write to a column this op does NOT touch
- * (version_history vs data) is still a distinct kind, so it correctly COEXISTS.
+ * (ai_data vs data) is still a distinct kind, so it correctly COEXISTS.
  */
 function kindForPartial(partial) {
   const columns = new Set();
@@ -503,6 +503,12 @@ export function waitingSaveUpdate(saveId, partial) {
 }
 
 /**
+ * Is a write whose first attempt answered false only waiting for the connection? It then lands later, and its entry of the Chronicle is told now.
+ * @param {unknown} ok the write's answer @param {string|number} saveId @param {Record<string, unknown>} partial its columns @returns {boolean}
+ */
+export const landedOrWaits = (ok, saveId, partial) => ok !== false || !!waitingSaveUpdate(saveId, partial);
+
+/**
  * Whether a write of this save's record (its town) from this device has not landed yet: an op of it that writes the record's
  * column, or the whole row, waits in the outbox. A waiting write of another column alone is not one.
  * @param {string|number} saveId @returns {boolean}
@@ -511,6 +517,14 @@ export function saveWriteWaiting(saveId) {
   const record = COLUMN_FOR_PARTIAL_KEY.settlement;
   return peekOps().some(op => op.kind !== OP_KIND_BARRIER && String(op.saveId) === String(saveId)
     && (op.kind === OP_KIND_SAVE_UPSERT || String(op.kind).split('+').includes(record)));
+}
+
+/**
+ * Whether any write of this save from this device has not landed yet, whatever it writes: a state laid over the whole settlement would be written over by it.
+ * @param {string|number} saveId @returns {boolean}
+ */
+export function anySaveWriteWaiting(saveId) {
+  return peekOps().some(op => op.kind !== OP_KIND_BARRIER && String(op.saveId) === String(saveId));
 }
 
 // ── World-pulse member-save flush: parallelism + differential persistence ────
@@ -530,7 +544,7 @@ function hashText(text) {
 // ownerId:saveId → fingerprint of the LAST SUCCESSFULLY-PERSISTED payload.
 // Session-scoped and owner-isolated: a MISS (empty after reload, or first write) just costs one
 // redundant upload; a STALE HIT is impossible because the fingerprint is taken over
-// the exact {settlement, campaignState, versionHistory} bytes we hand to the cloud —
+// the exact {settlement, campaignState} bytes we hand to the cloud —
 // if any bit of the payload changed (including a lone campaignState.worldTick stamp
 // on an otherwise-untouched member), the fingerprint changes and the upload runs.
 const lastPersistedFingerprints = new Map();
@@ -575,7 +589,6 @@ export async function persistSaveUpdates(updates = []) {
       : persistSaveUpdate(update?.saveId, {
           settlement: update.settlement,
           campaignState: update.campaignState,
-          versionHistory: update.versionHistory,
         })));
     summary.attempted = localResults.length;
     summary.failed = localResults.filter(ok => !ok).length;
@@ -608,7 +621,6 @@ export async function persistSaveUpdates(updates = []) {
     const partial = {
       settlement: update.settlement,
       campaignState: update.campaignState,
-      versionHistory: update.versionHistory,
     };
     const saveId = update.saveId;
     const fingerprint = saveId ? fingerprintPersistPartial(partial) : null;

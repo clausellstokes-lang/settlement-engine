@@ -22,7 +22,7 @@
  * Pure: no randomness, no clock, no write. Read by the Rumors tab on the maker's own page alone.
  * @enforced-by tests/domain/rumors/rumorWords.test.js
  */
-import { RUMOR_LINES } from '../../data/rumors/rumorLines.js';
+import { RUMOR_LINES } from '../../data/rumors/rumorLines.js'; import { RUMOR_LINE_DECLARATIONS } from '../../data/rumors/rumorLineDeclarations.js'; import { factsOf } from '../facts/factsOf.js'; import { declarationAdmits, declarationOf } from '../facts/factVocabulary.js';
 import { asThePoolsSpell } from '../display/poolSpelling.js'; import { townRumorsOf, rumorFactsOf, rumorAdmitted, rumorMattersOf, falseNoteOf, deadWrongDrawOf, rumorDrawOf, OPEN_MATTERS, POWER_MATTERS, FALSE_MATTERS, RUMOR_KINDS } from './townRumors.js';
 import { spokenNameOf } from '../voices/personGrounds.js';
 import { powerNameWithArticle } from '../display/powerSentenceName.js';
@@ -54,6 +54,15 @@ const put = (text, values) => {
 const houseNamed = (name, s) => {
   const noun = institutionSentenceNoun(name, s);
   return !noun ? '' : /^(?:the|a|an)\s/i.test(noun) ? noun : `the ${noun}`;
+};
+/**
+ * The lines of a pool a crisis of the town refuses (`rumorLineDeclarations.js`) are passed over where a line is told.
+ * @param {Record<string, unknown>} s @returns {(line: { id: string }) => boolean}
+ */
+const tellableIn = (s) => {
+  /** @type {ReturnType<typeof factsOf> | null} */ let facts = null;
+  return ({ id }) => !Object.hasOwn(RUMOR_LINE_DECLARATIONS, id)
+    || declarationAdmits(declarationOf(RUMOR_LINE_DECLARATIONS[id]), /** @type {never} */ (facts ??= factsOf(/** @type {never} */ (s)))).admitted;
 };
 /** @param {string} pool @returns {string} the one line of a label pool */
 const label = (pool) => str(RUMOR_LINES[pool]?.[0]?.text);
@@ -178,13 +187,13 @@ export function townRumorWordsOf(settlement) {
  */
 function tell(s, r, said) {
   const facts = rumorFactsOf(s);
-  const pick = pickerOf(s, r.id);
+  const pick = pickerOf(s, r.id), tellable = tellableIn(s);
   /** a line of the pool, from its keyed place on, whose words the town has not yet said @returns {string} */
   const fresh = (/** @type {string} */ pool, /** @type {string} */ what, /** @type {Record<string, string>} */ values, /** @type {number} */ from = -1) => {
     const lines = RUMOR_LINES[pool] || [];
     const at = from >= 0 ? from : Math.floor(rumorDrawOf(facts, `rumors.${what}::${r.id}`) * lines.length);
     for (let k = 0; k < lines.length; k += 1) {
-      const text = put(lines[(at + k) % lines.length].text, values);
+      const line = lines[(at + k) % lines.length], text = tellable(line) ? put(line.text, values) : '';
       if (text && !said.has(text)) { said.add(text); return text; }
     }
     return '';
@@ -225,10 +234,12 @@ function soOf(r, fill) {
  * @returns {(pool: string, what: string) => string}
  */
 function pickerOf(s, id) {
-  const facts = rumorFactsOf(s);
+  const facts = rumorFactsOf(s), tellable = tellableIn(s);
   return (pool, what) => {
     const lines = RUMOR_LINES[pool] || [];
-    return lines.length ? lines[Math.floor(rumorDrawOf(facts, `rumors.${what}::${id}`) * lines.length)].text : '';
+    if (!lines.length) return '';
+    const at = Math.floor(rumorDrawOf(facts, `rumors.${what}::${id}`) * lines.length);
+    return (lines.map((_, k) => lines[(at + k) % lines.length]).find(tellable) || lines[at]).text;
   };
 }
 

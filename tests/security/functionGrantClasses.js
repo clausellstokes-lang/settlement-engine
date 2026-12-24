@@ -141,6 +141,10 @@
  * the wait, the key of the same words, the pause and its ticket: ten helpers, NOBODY, and two trigger functions, TRIGGER
  * (revoked from public, anon and authenticated).
  * list_gallery_by_maker_name, add_gallery_comment, reply_gallery_comment and list_ticket_thread keep their rows. NOBODY +10, TRIGGER +2.
+ * TABLES (2026-12-24), by hand, by the grants migration 265 states: add_settlement_change(uuid,jsonb), the one way into a maker's Chronicle, USER (revoked
+ * from public and anon, granted to authenticated by name), and in SIGNED_IN_ONLY. USER +1.
+ * TABLES (2026-12-24), by hand, by the grants migration 266 states: the maker's three calls on a settlement's versions, USER (revoked from public and
+ * anon, granted to authenticated by name), each in SIGNED_IN_ONLY; the job and its guard, SERVER; the five helpers, NOBODY. USER +3, SERVER +2, NOBODY +5.
  */
 export const KEPT_OPEN_REASONS = Object.freeze({
   "operator_message_class_for_template(text)": "named in check operator_messages.operator_messages_template_class_check"
@@ -148,6 +152,7 @@ export const KEPT_OPEN_REASONS = Object.freeze({
 
 export const SIGNED_IN_ONLY = Object.freeze({
   "_gallery_world_snapshot_is_safe(jsonb)": "the invoker guard of saved_maps calls it as the writing user; 217 revokes it from anon and public",
+  "add_settlement_change(uuid,jsonb)": "one change written into the Chronicle: the maker alone, signed in; 265 revokes it from anon and public",
   "block_person_in_mail(uuid)": "a person's own private messages: signed in alone; 263 revokes it from anon and public",
   "find_person_to_write(text)": "a person's own private messages: signed in alone; 263 revokes it from anon and public",
   "get_my_mail_counts()": "a person's own private messages: signed in alone; 263 revokes it from anon and public",
@@ -156,10 +161,12 @@ export const SIGNED_IN_ONLY = Object.freeze({
   "get_my_mail_thread(uuid)": "a person's own private messages: signed in alone; 263 revokes it from anon and public",
   "list_my_mail(text,text,integer,timestamp with time zone,text)": "a person's own private messages: signed in alone; 263 revokes it from anon and public",
   "list_my_mail_blocks()": "a person's own private messages: signed in alone; 263 revokes it from anon and public",
+  "name_settlement_version(uuid,text)": "a settlement's versions: the maker alone, signed in; 266 revokes it from anon and public",
   "press_dossier_eyes(uuid,text[],boolean)": "one press of several eyes: the maker alone, signed in; 228 revokes it from anon and public",
   "preview_shared_page(uuid,text)": "Preview as reader: the maker alone, signed in; 225 revokes it from anon and public",
   "read_reported_message(uuid)": "staff call it signed in from the browser; 263 revokes it from anon and public",
   "report_private_message(uuid,text,text)": "a person's own private messages: signed in alone; 263 revokes it from anon and public",
+  "restore_settlement_state(uuid,timestamp with time zone,jsonb)": "a settlement's versions: the maker alone, signed in; 266 revokes it from anon and public",
   "save_dossier_part(uuid,text,jsonb)": "one part's words saved: the maker alone, signed in; 225 revokes it from anon and public",
   "send_private_message(uuid,text,text,uuid,text,text,uuid)": "a person's own private messages: signed in alone; 263 revokes it from anon and public",
   "set_curated(uuid,boolean,integer)": "staff call it signed in from the browser; 213 revokes it from anon and public",
@@ -170,6 +177,7 @@ export const SIGNED_IN_ONLY = Object.freeze({
   "set_my_mail_from(text)": "a person's own private messages: signed in alone; 263 revokes it from anon and public",
   "set_my_mail_state(text,uuid[],text)": "a person's own private messages: signed in alone; 263 revokes it from anon and public",
   "shared_page_status(uuid)": "the shared page's status: the maker alone, signed in; 225 revokes it from anon and public",
+  "take_settlement_snapshot(uuid)": "a settlement's versions: the maker alone, signed in; 266 revokes it from anon and public",
   "unblock_person_in_mail(uuid)": "a person's own private messages: signed in alone; 263 revokes it from anon and public",
   "update_shared_page(uuid)": "the press: the maker alone, signed in; 225 revokes it from anon and public"
 });
@@ -322,6 +330,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_gc_dim_sql(text)": 'NOBODY',
   "_gone_houses(settlements)": 'NOBODY', // 225 ((5), EDIT MODE 16)
   "_guard_server_owned_columns()": 'TRIGGER',
+  "_hide_card(text)": 'NOBODY', // 266
   "_hides_carried(jsonb,jsonb,text[])": 'NOBODY', // 228 (CHAIN 3, the chair's ruling of 2026-12-21)
   "_hideable_house(jsonb)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_hides_carried_as_laid(jsonb,jsonb,text[])": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
@@ -331,6 +340,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_import_campaign_members(jsonb)": 'NOBODY',
   "_import_campaign_shape(jsonb)": 'NOBODY',
   "_import_patch_campaign_members(jsonb,uuid,boolean,timestamp with time zone)": 'NOBODY',
+  "_keep_hides_that_leave()": 'NOBODY', // 266
   "_log_founder_transfer_event(uuid,text,text,jsonb)": 'SERVER',
   "_mail_body_ok(text)": 'NOBODY', // 263
   "_mail_conversations(uuid)": 'NOBODY', // 263
@@ -444,6 +454,10 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_reader_seat_why(jsonb,jsonb,text,boolean)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_reader_seized_way(text,boolean)": 'NOBODY', // 254
   "_reader_power_names(jsonb)": 'NOBODY', // 254
+  "_settlement_closed(jsonb)": 'NOBODY', // 266
+  "_settlement_version_copy(settlements)": 'NOBODY', // 266
+  "_settlement_version_hash(jsonb)": 'NOBODY', // 266
+  "_settlement_versions_should_run(jsonb,timestamp with time zone)": 'SERVER', // 266
   "_shared_row_as_laid(settlements,boolean)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_shared_veil_frozen_as_laid(jsonb,jsonb,jsonb,settlements)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_shared_veil_whole_as_laid(jsonb,jsonb,jsonb,settlements)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
@@ -503,6 +517,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "acknowledge_operational_obligation(text,text,uuid,text,boolean)": 'SERVER',
   "add_gallery_comment(uuid,text)": 'USER',
   "add_internal_note(uuid,uuid,text)": 'SERVER',
+  "add_settlement_change(uuid,jsonb)": 'USER', // 265
   "admin_billing_summary(uuid,uuid)": 'SERVER',
   "admin_diagnostic_bundle(uuid,uuid,boolean,text)": 'SERVER',
   "admin_grant_credits(uuid,integer,text)": 'NOBODY',
@@ -660,6 +675,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "issue_transfer_challenge(uuid,text,text)": 'SERVER',
   "issue_warning(uuid,uuid,text,text,boolean)": 'NOBODY',
   "issue_warning_with_message(uuid,uuid,text,text,text,text)": 'SERVER',
+  "keep_daily_versions(timestamp with time zone)": 'SERVER', // 266
   "link_ticket_faq(uuid,uuid,text)": 'SERVER',
   "list_curated_dossiers()": 'SERVER', // 253
   "list_featured_dossiers()": 'ANYONE',
@@ -702,6 +718,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "merge_neighbour_backlink(uuid,text,uuid,jsonb,jsonb)": 'USER',
   "mutate_settlement_batch(uuid,jsonb,uuid[],jsonb)": 'USER',
   "my_transfer_case_status()": 'USER',
+  "name_settlement_version(uuid,text)": 'USER', // 266
   "normalize_external_name(text)": 'ANYONE',
   "note_recovery_verify_failure(text)": 'SERVER',
   "operator_message_class_for_template(text)": 'KEPT_OPEN',
@@ -780,6 +797,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "resolve_gallery_report(uuid,text,text)": 'USER',
   "resolve_report_target(text,uuid,text,text)": 'USER',
   "restore_premium_settlements(uuid)": 'SERVER',
+  "restore_settlement_state(uuid,timestamp with time zone,jsonb)": 'USER', // 266
   "revert_redemption(text)": 'SERVER',
   "revoke_map_unlisted(uuid)": 'ANYONE',
   "revoke_settlement_unlisted(uuid)": 'ANYONE',
@@ -844,6 +862,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "sync_profile_email()": 'TRIGGER',
   "system_clawback_credits(text,text)": 'SERVER',
   "system_grant_credits(uuid,integer,text,jsonb,timestamp with time zone)": 'SERVER',
+  "take_settlement_snapshot(uuid)": 'USER', // 266
   "toggle_gallery_comment_vote(uuid)": 'USER',
   "toggle_gallery_reaction(uuid,text)": 'USER',
   "toggle_gallery_vote(uuid)": 'USER',

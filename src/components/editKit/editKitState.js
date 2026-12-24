@@ -319,12 +319,13 @@ export function editKitOwnerOf({ saveId, entry, authId, libraryOwnerId }) {
 /**
  * @param {{ owner: boolean, signedIn?: boolean, onSignIn?: () => void, sharing?: any, saveId: string|null, overrides: unknown, edits: unknown, record?: unknown,
  *   updateSavedSettlement?: (id: string, partial: object) => void, setEye?: typeof setDossierEye,
- *   saveEdits?: typeof saveDossierPart, setSwitch?: typeof writeSwitchToRow, onChanged?: (half: any) => unknown, write?: unknown }} props
+ *   saveEdits?: typeof saveDossierPart, setSwitch?: typeof writeSwitchToRow, onChanged?: (half: any) => unknown, write?: unknown,
+ *   onEye?: (press: { address: string, hide: boolean, before: { overrides: unknown, hideAll: any }, after: { overrides: unknown, hideAll: any }, way: string }) => void }} props `onEye`: an eye that landed (the Chronicle)
  *   `write` is no longer read: the eye's one writer is the server's function (`setEye`), G-P11.
  *   `record`: the saved record, in which a part is found by its address (an edit whose part is not in it is drawn nowhere).
  */
 export function useEditKitState({ owner: ownerNow, signedIn = true, onSignIn, sharing = null, saveId, overrides, edits, record = null,
-  updateSavedSettlement, setEye = setDossierEye, saveEdits = saveDossierPart, setSwitch = writeSwitchToRow, onChanged }) {
+  updateSavedSettlement, setEye = setDossierEye, saveEdits = saveDossierPart, setSwitch = writeSwitchToRow, onChanged, onEye }) {
   // THE SIGNED-OUT MAKER (the chair's word of 20:22 UTC): the maker of this page whose account signs out under it stays its
   // maker to the kit, so the page and every word typed stand; a press that would write opens the sign-in pop-up instead and
   // makes no call. Another account signed in is no maker.
@@ -370,6 +371,7 @@ export function useEditKitState({ owner: ownerNow, signedIn = true, onSignIn, sh
     const part = eyeCode(parseVeilAddress(address)); usedTool('eyes', act === 'hide' ? 'hide' : 'show', { part }); // A CARD DRAWN FOR VISITORS UNDER ANOTHER ID TOO: its eye is written at every id the card is shown by, through the same door; a
     // hide all or none (closeCardEyes), a show opening each of them that stands closed
     const every = secret ? [address] : cardEyeAddresses(address, record);
+    const told = (/** @type {unknown} */ after, turned = false) => onEye?.({ address, hide: act === 'hide', before: { overrides: shown, hideAll: sharing?.hideAll }, after: { overrides: after, hideAll: turned || sharing?.hideAll }, way: String(sharing?.way) });
     if (every.length > 1) {
       const hide = act === 'hide';
       setHeld({ base: overrides, value: every.reduce((v, a) => (closedCardAddresses(v).has(a) !== hide ? overridesAfterEye(v, a) : v), shown) });
@@ -392,6 +394,7 @@ export function useEditKitState({ owner: ownerNow, signedIn = true, onSignIn, sh
         }
         setHeld({ base: overrides, value: /** @type {object} */ (answer) });
         updateSavedSettlement?.(saveId, { gallery_member_overrides: answer });
+        told(answer);
       } catch {
         setHeld(laid ? { base: overrides, value: laid } : null); usedTool('eyes', 'failed', { part });
         setFailed({ address, act });
@@ -411,17 +414,20 @@ export function useEditKitState({ owner: ownerNow, signedIn = true, onSignIn, sh
       // own eye of the record open any more: the stored switch is written Yes, the hides untouched; a failure undoes nothing
       // the server's row first, by the Sharing form's own path; the store is laid only once the server has answered, so the page
       // never says Yes while the server says No; a refusal lays nothing, undoes nothing and draws nothing
+      let turned = false;
       if (secret && act === 'hide' && sharing?.hideAll === false && !anySecretOpen(answer, record, false, String(sharing?.way))) {
         try {
           await setSwitch(saveId, true);
           updateSavedSettlement?.(saveId, { gallery_share_dm: false });
+          turned = true;
         } catch { /* the row reads No with every secret hidden, which is true */ }
       }
+      told(answer, turned);
     } catch {
       setHeld(null); usedTool('eyes', 'failed', { part });
       setFailed({ address, act });
     }
-  }, [owner, signedIn, onSignIn, sharing, saveId, shown, overrides, setEye, setSwitch, updateSavedSettlement, cardEye, record]);
+  }, [owner, signedIn, onSignIn, sharing, saveId, shown, overrides, setEye, setSwitch, updateSavedSettlement, cardEye, record, onEye]);
 
   // SAVE'S ONE DOOR (G-P11): one part's entries through the server's function alone; the row's whole list it returns is laid
   // into the store, never the page's own memory. A failure is thrown to the page, which keeps every word.

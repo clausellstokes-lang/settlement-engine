@@ -25,7 +25,6 @@ const mocks = vi.hoisted(() => ({
   navigateToEntity: vi.fn(),
   clearFocusedEntity: vi.fn(),
   setEditMode: vi.fn(),
-  revertToSnapshot: vi.fn(),
 }));
 
 vi.mock('../../src/store/index.js', () => ({
@@ -48,7 +47,6 @@ function renderWorkbench(entry, state = {}, props = {}, indexOverride = null) {
     focusedEntity: entry ? { id: entry.id, ts: 1 } : null,
     clearFocusedEntity: mocks.clearFocusedEntity,
     setEditMode: mocks.setEditMode,
-    revertToSnapshot: mocks.revertToSnapshot,
     pendingEditsQueue: [],
     pendingEditReceipts: [],
     ...state,
@@ -66,7 +64,6 @@ beforeEach(() => {
   mocks.navigateToEntity.mockReset();
   mocks.clearFocusedEntity.mockReset();
   mocks.setEditMode.mockReset();
-  mocks.revertToSnapshot.mockReset();
 });
 
 afterEach(() => cleanup());
@@ -219,11 +216,6 @@ describe('Change Dock', () => {
       ownerRef: { id: 'save:save-a', saveId: 'save-a' },
       status: 'applied',
       summary: `${intentId} applied`,
-      undoToken: {
-        kind: 'snapshot',
-        snapshotId: 'snapshot-before-batch',
-        saveId: 'save-a',
-      },
       ...overrides,
     };
   }
@@ -336,59 +328,20 @@ describe('Change Dock', () => {
     expect(screen.queryByText(/Only A result/)).toBeNull();
   });
 
-  test('offers one batch-level undo for successful receipts sharing an active-save snapshot', () => {
+  // RE-AIMED (VERSIONS, 2026-12-24): the dock tells a batch's results and offers no undo of its own; the way back from any change is the one line
+  // "Undo" (tests/ui/undoLine.test.jsx) and a version restored (tests/store/wholeStateWrite.test.js).
+  test('tells the results of a batch and offers no undo of its own, whatever a receipt carries', () => {
     renderWorkbench(null, {
       ...savedSettlement,
       pendingEditReceipts: [
         appliedReceipt('edit-1'),
-        appliedReceipt('edit-2'),
+        appliedReceipt('edit-2', { undoToken: { kind: 'snapshot', snapshotId: 'of-before', saveId: 'save-a' } }),
       ],
     });
-
-    expect(screen.getAllByRole('button', { name: 'Undo last batch' })).toHaveLength(1);
-  });
-
-  test('does not invent undo for a missing token or another owner’s token', () => {
-    renderWorkbench(null, {
-      ...savedSettlement,
-      pendingEditReceipts: [
-        appliedReceipt('edit-without-token', { undoToken: null }),
-        appliedReceipt('edit-for-b', {
-          ownerRef: { id: 'save:save-b', saveId: 'save-b' },
-          undoToken: {
-            kind: 'snapshot',
-            snapshotId: 'snapshot-for-b',
-            saveId: 'save-b',
-          },
-        }),
-      ],
-    });
-
     expect(screen.getByRole('heading', { name: 'Change Dock' })).toBeTruthy();
+    expect(screen.getByText(/edit-1 applied/)).toBeTruthy();
+    expect(screen.getByText(/edit-2 applied/)).toBeTruthy();
     expect(screen.queryByRole('button', { name: /Undo/i })).toBeNull();
-  });
-
-  test('reverts through the authoritative snapshot action once and confirms success', async () => {
-    mocks.revertToSnapshot.mockResolvedValue({ ok: true });
-    renderWorkbench(null, {
-      ...savedSettlement,
-      pendingEditReceipts: [appliedReceipt('edit-1')],
-    });
-
-    fireEvent.click(screen.getByRole('button', { name: 'Undo last batch' }));
-
-    await waitFor(() => {
-      expect(mocks.revertToSnapshot).toHaveBeenCalledWith({
-        saveId: 'save-a',
-        snapshotId: 'snapshot-before-batch',
-      });
-      expect(screen.getByRole('status').textContent).toMatch(/last applied batch was undone/i);
-    });
-
-    const completedButton = screen.getByRole('button', { name: 'Undone' });
-    expect(completedButton.disabled).toBe(true);
-    fireEvent.click(completedButton);
-    expect(mocks.revertToSnapshot).toHaveBeenCalledTimes(1);
   });
 
   // REVIEW-ONLY MODE. `canReview` is the entitlement half of the gate, threaded
@@ -436,7 +389,7 @@ describe('Change Dock', () => {
     expect(screen.queryByText(/Editing is closed on this view/i)).toBeNull();
   });
 
-  test('keeps post-commit receipts and Undo reachable in review-only mode', () => {
+  test('keeps post-commit receipts reachable in review-only mode', () => {
     renderWorkbench(null, {
       ...savedSettlement,
       pendingEditReceipts: [appliedReceipt('edit-1')],
@@ -444,23 +397,7 @@ describe('Change Dock', () => {
 
     // Recorded JUDGMENT: the receipts branch is deliberately NOT gated on
     // !readOnly, so committing in review mode does not delete the surface
-    // carrying its own result note and Undo. Veto = one condition here.
+    // carrying its own result note. Veto = one condition here.
     expect(screen.getByText(/edit-1 applied/)).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Undo last batch' })).toBeTruthy();
-  });
-
-  test('keeps the recorded result and offers a truthful retry when revert fails', async () => {
-    mocks.revertToSnapshot.mockResolvedValue(false);
-    renderWorkbench(null, {
-      ...savedSettlement,
-      pendingEditReceipts: [appliedReceipt('edit-1')],
-    });
-
-    fireEvent.click(screen.getByRole('button', { name: 'Undo last batch' }));
-
-    await waitFor(() => {
-      expect(screen.getByRole('alert').textContent).toMatch(/result remains on record/i);
-    });
-    expect(screen.getByRole('button', { name: 'Try Undo again' }).disabled).toBe(false);
   });
 });

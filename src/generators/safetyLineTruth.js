@@ -92,7 +92,7 @@ export function payTruth(text, gate) {
   if (gate >= 1) return text;
   if (m[0].endsWith(', but ')) {
     // the crisis twin's paid head (`patrolTwin(…, true)`): its unpaid twin in the same crisis
-    const crisis = /** @type {const} */ (['siege', 'occupied', 'famine']).find((c) => text.startsWith(String(patrolTwin(law, c, true))));
+    const crisis = /** @type {const} */ (['siege', 'occupied', 'famine', 'unrest']).find((c) => text.startsWith(String(patrolTwin(law, c, true))));
     const paid = crisis && String(patrolTwin(law, crisis, true));
     return crisis && paid ? String(patrolTwin(law, crisis)) + text.slice(paid.length) : text;
   }
@@ -160,14 +160,14 @@ export function patrolTruth(text, read, frames) {
  * Power tab's stability says each state in the same order (`power/governanceNarrative.js :: applyStressStability`:
  * "Critical (under siege)", "Suppressed (under occupation …)", "Desperate — hunger is eroding order"); in it the slot
  * keeps its draw and prints its twin, true in that state. None outside the three.
- * @param {(type: string) => boolean} hasStress @returns {'siege' | 'occupied' | 'famine' | null}
+ * @param {(type: string) => boolean} hasStress @returns {'siege' | 'occupied' | 'famine' | 'unrest' | null}
  */
 export function patrolCrisisOf(hasStress) {
-  return hasStress('under_siege') ? 'siege' : hasStress('occupied') ? 'occupied' : hasStress('famine') ? 'famine' : null;
+  return hasStress('under_siege') ? 'siege' : hasStress('occupied') ? 'occupied' : hasStress('famine') ? 'famine' : hasStress('slave_revolt') || hasStress('insurgency') ? 'unrest' : null;
 }
 
 /**
- * @param {string} lawRef the force's noun @param {'siege' | 'occupied' | 'famine' | null} crisis
+ * @param {string} lawRef the force's noun @param {'siege' | 'occupied' | 'famine' | 'unrest' | null} crisis
  * @param {boolean} [paid] the well-paid line's twin (its pay and kit stand) @returns {string | null}
  */
 export function patrolTwin(lawRef, crisis, paid = false) {
@@ -176,6 +176,7 @@ export function patrolTwin(lawRef, crisis, paid = false) {
   const head = paid ? `The ${lawRef} ${many ? 'are' : 'is'} well paid and well equipped, but ` : `The ${lawRef} `;
   if (crisis === 'siege') return `${head}${many ? 'are' : 'is'} held for the defence, and few patrols can be spared from it.`;
   if (crisis === 'occupied') return lineText({ text: `${head}${many ? 'walk' : 'walks'} only the rounds the occupiers allow.`, needs: ['crisis: occupation'] });
+  if (crisis === 'unrest') return `${head}${many ? 'are' : 'is'} kept busy by the unrest, and the old rounds are no longer walked.`;
   return paid ? `${head}hunger is eroding the order ${many ? 'they keep' : 'it keeps'}.`
     : `${head}still ${many ? 'walk' : 'walks'} the rounds, but hunger is eroding the order ${many ? 'they keep' : 'it keeps'}.`;
 }

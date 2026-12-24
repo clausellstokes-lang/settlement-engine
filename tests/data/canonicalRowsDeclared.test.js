@@ -51,7 +51,7 @@ describe('the seven canonical v0 rows declare through the tag slot (CENSUS-3f un
   const variants = (leaf, block, pool) => { const p = leaf[block].pools[pool]; return Array.isArray(p) ? p : p.variants; };
   it('the read lines of the mixed pools: exactly the listed vids are marked colour', () => {
     for (const [block, pool, vids] of [
-      ['DS-ECO-1', 'COMBINATION C2: a high rung on a narrow approach (isolated / mountain_pass)', [2, 3]],
+      ['DS-ECO-1', 'COMBINATION C2: a high rung on a narrow approach (isolated / mountain_pass)', [2]], // v3 declares `no crisis: under_siege`: no narrow way in stays open while a siege stands
       ['DS-ECO-4', 'HIGHLIGHT: cheap', [1, 2, 4]],
       ['DS-ECO-6', 'TIER: a large share off the books (≥30)', [1, 2, 3]],
       ['DS-ECO-7', 'TALLIES', [0, 1, 2, 3]],

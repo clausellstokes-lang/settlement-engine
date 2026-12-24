@@ -180,7 +180,7 @@ export function tonightAtTheTable(settlement) {
   if (disrupted.length > 0) {
     const f = disrupted[0];
     const good = f.needLabel || f.name || 'the supply';
-    const reason = typeof f.failureConsequences === 'string' ? f.failureConsequences.trim() : '';
+    const reason = typeof f.failureConsequences === 'string' ? pricedText(f.failureConsequences.trim(), settlement) : ''; // a price, on the stored prices
     out.push({
       kind: 'RED',
       title: `Don't mention ${good}`,
@@ -193,3 +193,4 @@ export function tonightAtTheTable(settlement) {
 import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-34): the one print door of a person's office; at the end of the file, so no cited line moves
 import { npcGoalShownOf } from '../display/npcInteriorityRead.js'; // FAITH-CURE D-3b: a saved town's crossed goal half withheld; at the end, so no cited line moves
 import { personShownOf } from '../../domain/seat/rulerTitleShown.js'; // R90: the ruler by the official title, never by the trade
+import { pricedText } from '../display/priceLines.js'; // at the end, so no cited line moves

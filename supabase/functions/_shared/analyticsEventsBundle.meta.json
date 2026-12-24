@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-24T09:03:59.015Z",
+  "generatedAt": "2026-12-24T10:52:42.056Z",
   "entry": "src/lib/analyticsEvents.js",
-  "sourceHash": "cb463bdf8a20b5d7",
+  "sourceHash": "e4b58da01582ac53",
   "inputs": [
     "src/domain/pendingEdits.js",
     "src/lib/analyticsEvents.js"

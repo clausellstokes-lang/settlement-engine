@@ -31,6 +31,8 @@
 
 import { registerStep } from '../pipeline.js';
 import { seatForcedExports } from '../economy/forcedExports.js';
+import { tradeListsAtSeam } from '../economy/goodsAtSeam.js';
+import { hasGoodsAccount } from '../../domain/fortune/fortuneLaw.js';
 import {
   applyCustomTradeGoodsConfig,
   computeEconomyState,
@@ -375,6 +377,9 @@ export function reconcileEconomy(ctx) {
     finalizeTradeLists(economicState, effectiveConfig.customTradeGoods || null); seatForcedExports(economicState.primaryExports, ctx.goodsToggles, economicState.tier);
     projectCustomTradeSemantics(economicState, ctx.neighbourProfile);
   }
+
+  // What is sold and bought says what the account of goods says (laid once more where the prices are, goodsAtSeam.js).
+  if (hasGoodsAccount(effectiveConfig)) tradeListsAtSeam(ctx, economicState);
 
   // ── 5. Supply-chain receipts from the final economy ─────────────────────
   emitChainTraces(ctx, economicState, tier);

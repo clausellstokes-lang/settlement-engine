@@ -100,16 +100,15 @@ export function makeOperation(opType, fields = {}) {
 
 /**
  * Bridge a Track K §C1 ActionResult (actionResult.js) into an Operation
- * envelope — the pure, zero-eager-cost mechanism by which the 5 canon-path
- * actions (K-A: applyEvent / undoLastEvent / recordSnapshot / revertToSnapshot
- * / destroySavedSettlement) "adapt to the registry" WITHOUT any change to their
+ * envelope — the pure, zero-eager-cost mechanism by which the canon-path
+ * actions (K-A: applyEvent / undoLastEvent / destroySavedSettlement) "adapt to the registry" WITHOUT any change to their
  * bodies (DESIGN_TRACK_K_COMPLETION §2 K-A). The ActionResult's `.action`
  * already IS the registry key, its `.receipts` become the operation's
  * receiptRef, and its persistence descriptors are left where they are (the
  * envelope points, it does not re-carry).
  *
  * The undoToken is passed by the caller when a concrete undo handle exists
- * (e.g. a popped-event id, a snapshot id); absent ⇒ null (§5: undoToken points
+ * (e.g. a popped-event id); absent ⇒ null (§5: undoToken points
  * at EXISTING undo machinery where it exists; this wave adds none).
  *
  * @param {import('./actionResult.js').ActionResult} actionResult

@@ -1,10 +1,10 @@
 /**
  * @vitest-environment jsdom
  *
- * tests/components/keptCards.test.jsx: A KEPT CARD IS THE CARD ITS OWN PAGE PRINTS (CHRONICLE 1, F 4; the owner's words of 2026-12-23, "if you delete a
- * whole card then maybe the whole card gets into chronicles"). Every person, institution, power, crisis, event and tension of a village, a town and a
- * city, with the maker's own words on some: the page is drawn by its own tab, the card is kept by the log's own reader, and the two hold the same
- * characters in the same order, the name first as the log prints it, but for the room between them and the dot that stands for it.
+ * tests/components/readCards.test.jsx: A CARD THE CHRONICLE READS IS THE CARD ITS OWN PAGE PRINTS (CHRONICLE 1, F 4, and CHRONICLE 2; the owner's words of
+ * 2026-12-23, "if you delete a whole card then maybe the whole card gets into chronicles"). Every person, institution, power, crisis, event and tension of
+ * a village, a town and a city, with the maker's own words on some: the page is drawn by its own tab, the state is read by the Chronicle's own reader
+ * (readPages.jsx), and the two hold the same characters in the same order, the name first, but for the room between them and the dot that stands for it.
  */
 import { flushSync } from 'react-dom';
 import { cleanup, render } from '@testing-library/react';
@@ -16,7 +16,7 @@ vi.mock('../../src/store/index.js', async () => {
   return { useStore };
 });
 
-import { keptCardsOf } from '../../src/components/changeLog/keptCards.jsx';
+import { readDossier } from '../../src/components/changeLog/readPages.jsx';
 import { EditKitContext, INERT_KIT } from '../../src/components/editKit/EditKitContext.jsx';
 import { DossierEntityContext } from '../../src/components/dossier/DossierEntityContext.jsx';
 import { loadVoices, VoicesAudience } from '../../src/components/primitives/CardVoice.jsx';
@@ -61,13 +61,16 @@ function seen(/** @type {Element} */ el) {
   const copy = /** @type {Element} */ (el.cloneNode(true));
   const name = copy.querySelector(NAME);
   name?.remove();
-  copy.querySelectorAll('svg, img, style, .ek-marks, .sr-only, .lk-verb__hint').forEach((x) => x.remove());
+  copy.querySelectorAll('svg, img, style, .ek-marks, .sr-only, .lk-verb, .lk-verb__hint').forEach((x) => x.remove());
   return squeeze((name?.textContent || '') + copy.textContent);
 }
 const NAME = '.lk-entry__name, .lk-crisis-event';
 const wordsOf = (/** @type {any} */ card) => squeeze(card.name + card.lines.map((/** @type {any} */ l) => `${l.label || ''}${l.words}`).join(''));
 const words = (/** @type {string} */ part, /** @type {any[]} */ field, /** @type {string} */ html) => ({ part, field, html, font: 'body', size: 'm', ink: 'ink' });
 
+const PAGE_OF = { person: 'npcs', institution: 'institutions', power: 'power', crisis: 'crisis', event: 'history', tension: 'history' };
+/** The heading its cards stand under, where the page has others. @type {Record<string, string>} */
+const HEAD_OF = { power: 'The powers', event: 'Past events', tension: 'Current tensions' };
 /** @type {Array<[string, (s: any) => any, (s: any) => Array<{ of: string, key: string }>]>} */
 const PAGES = [
   ['person', (s) => <NPCsTab npcs={s.npcs} settlement={s} />, (s) => s.npcs.map((/** @type {any} */ n) => ({ of: 'person', key: String(n.id) }))],
@@ -78,7 +81,7 @@ const PAGES = [
   ['tension', (s) => <HistoryTab settlement={s} />, (s) => (printRecordOf(s, { audience: 'owner' }).history?.currentTensions || []).map((/** @type {any} */ e) => ({ of: 'tension', key: CARD_KINDS.tension.idOf(e) }))],
 ];
 
-describe('the kept card and the printed one hold the same words', () => {
+describe('the card read and the printed one hold the same words', () => {
   for (const [of, tab, cardsOf] of PAGES) {
     it(`every ${of}`, async () => {
       let met = 0;
@@ -86,7 +89,8 @@ describe('the kept card and the printed one hold the same words', () => {
         const s = withHistoryShown(town);
         const edits = readEdits(s.powerStructure.factions.map((/** @type {any} */ f) => words(String(cardPartAddress('faction', f)), ['desc'], 'Mine, <b>in my own hand</b>.')));
         const cards = cardsOf(s);
-        const kept = await keptCardsOf(town, edits, cards);
+        const { pages: [read] } = await readDossier({ settlement: town, dossierEdits: edits, aiData: {} }, { pages: [PAGE_OF[/** @type {keyof typeof PAGE_OF} */ (of)]] });
+        const kept = read.blocks.filter((/** @type {any} */ b) => b.name && b.head === (HEAD_OF[of] ?? b.head));
         const root = page(s, edits, tab(s));
         root.querySelectorAll('details').forEach((d) => { d.open = true; });
         for (const card of kept) {

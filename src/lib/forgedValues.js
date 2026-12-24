@@ -1,7 +1,7 @@
 /**
  * forgedValues.js - the values that generation_completed and neighbour_generated may say of a new settlement, field by field. A value outside its list, such as
  * one an imported file brought, is said as 'other', and never as it was written. The totals hold the same lists
- * (supabase/migrations/262_usage_totals.sql, usage_rows).
+ * (supabase/migrations/262_usage_totals.sql, usage_rows). Beside them the codes of settlement_measured (balanceCodes.js).
  * @enforced-by tests/lib/forgedValues.test.js
  */
 
@@ -26,6 +26,33 @@ export const FORGED_VALUES = Object.freeze({
   relationship_type: TIES,
   neighbour_tier: TIERS,
 });
+
+const SHARES = ['none', 'under_10', '10_to_24', '25_to_49', '50_or_more'];
+const COUNTS = ['none', '1', '2', '3_to_5', '6_or_more'];
+/**
+ * What settlement_measured says of how a settlement stands: its fields in the order the staff page prints them, each with its codes from low
+ * to high. @type {Readonly<Record<string, readonly string[]>>}
+ */
+export const BALANCE_VALUES = Object.freeze({
+  dearer: SHARES,
+  cheaper: SHARES,
+  top_price: ['usual', 'quarter_more', 'half_more', 'double', 'triple'],
+  stopped: COUNTS,
+  short: COUNTS,
+  bought: COUNTS,
+  prosperity: FORGED_VALUES.prosperity.map((word) => word.toLowerCase()),
+  health: ['critical', 'vulnerable', 'strained', 'stable'],
+  food: ['deficit_active_famine', 'deficit', 'import_dependent', 'pressured', 'secure', 'surplus'],
+  safety: ['desperate', 'critical', 'volatile', 'dangerous', 'unsafe', 'strained', 'restricted', 'suspicious', 'moderate', 'controlled', 'tense', 'quarantined', 'safe', 'very_safe'],
+  defence: ['undefended', 'vulnerable', 'lightly_defended', 'defensible', 'well_defended', 'fortress'],
+  legitimacy: ['legitimacy_crisis', 'contested', 'tolerated', 'approved', 'endorsed'],
+  strongest: ['government', 'noble', 'military', 'merchant', 'religious', 'criminal', 'arcane', 'craft', 'labor', 'outsider', 'occupation', 'civic', 'other'],
+  lead: ['level', 'slight', 'clear', 'far', 'alone'],
+  unity: ['loses', 'even', 'gains'],
+  conflicts: COUNTS,
+});
+/** When a settlement is measured: when it is forged, and at a Save that changed it. */
+export const BALANCE_MOMENTS = Object.freeze(['forged', 'changed']);
 
 /**
  * The same properties with every value outside its list said as 'other'; one that is empty stays empty.

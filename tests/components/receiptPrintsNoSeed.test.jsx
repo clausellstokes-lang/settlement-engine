@@ -15,7 +15,7 @@ import { cleanup, render } from '@testing-library/react';
 vi.mock('../../src/lib/flags.js', () => ({ flag: () => true }));
 vi.mock('../../src/lib/analytics.js', () => ({ Funnel: { track: vi.fn() }, EVENTS: {}, track: vi.fn() }));
 vi.mock('../../src/store/index.js', () => {
-  const data = { auth: { tier: 'premium' }, setPurchaseModalOpen: vi.fn(), revertToSnapshot: vi.fn(), recordSnapshot: vi.fn() };
+  const data = { auth: { tier: 'premium' }, setPurchaseModalOpen: vi.fn() };
   function useStore(selector) { return selector(data); }
   useStore.getState = () => data;
   return { useStore };

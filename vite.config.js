@@ -400,6 +400,8 @@ export const ENGINE_SHARED_DOMAIN_EXCISIONS = [
   // steps it stored (display/priceWords.js). Seeded by the derivation, it would bring its tables to the first page.
   // @guarded-by tests/build/supplyTablesLazy.test.js.
   '/src/domain/supply/settlePrices.js',
+  '/src/domain/supply/settleTradeLists.js',
+  '/src/domain/facts/chainWorking.js', // the trade lists ask it whether a ground is worked; no module of the first page does
   '/src/domain/supply/servicePrices.js',
   '/src/domain/supply/supplyMarks.js',
   '/src/domain/supply/priceReasons.js',
@@ -670,6 +672,15 @@ export const FIRSTPAINT2_LAZY_DOMAIN = [
   // (tests/architecture/engineCoreLazyEdge.test.js reddened on the edge). Its importers: facts/factsOf.js and display/solvencyShown.js
   // (a re-export), neither eager. @guarded-by tests/architecture/engineCoreLazyEdge.test.js.
   '/src/domain/facts/nothingLaidBy.js',
+  // THE CAST AND THE QUARRELS (2026-12-24). THE SAME PREMISE: a generator imports each of these three, so the derivation seeded them, and
+  // walked from them through facts/factsOf.js and display/governanceAccount.js (pinned here) into the first page's own list: the fortune
+  // law, its merits and data/crisisServices.js with them. Left to `engine-shared-lazy` they made that chunk wait for this one, which waits
+  // for it (and through data-lazy and fortune-merits too). Their readers are the generators and pages that load late; no module of
+  // `engine-shared-lazy` imports them. @guarded-by tests/build/bootSmoke.test.js (stage 1), tests/build/supplyTablesLazy.test.js and
+  //   tests/build/engineChunkLazy.test.js.
+  '/src/domain/crisis/castAtFinalShares.js',
+  '/src/domain/crisis/castWants.js',
+  '/src/domain/display/tensionCauseHolds.js',
 ];
 for (const frag of ENGINE_SHARED_DOMAIN_EXCISIONS) ENGINE_SHARED_DOMAIN.delete(frag);
 for (const frag of FIRSTPAINT2_LAZY_DOMAIN) ENGINE_SHARED_DOMAIN.delete(frag);
@@ -1569,7 +1580,7 @@ export default defineConfig({
           // its own and no edge back into the engine can form. The list and its measure: the lane's STATE, (d).
           // MUST stay before the /src/generators/ rule.
           {
-            const leaf = /\/src\/(?:generators\/(?:economy\/(?:incomeLineSiblings|finishedGoodsDemand|nativeEconomicInputs)|people\/(?:poolMap|dealingLinesOfTown)|services\/institutionServices|stressNarrative|generationContext|pipeline|demandProfile|recordBatteryFindings|institutionToggleReader|tradeCommodity|threatDefensePolicy)|lib\/proseSeams|domain\/supply\/depositWithholding)\.js$/.exec(id);
+            const leaf = /\/src\/(?:generators\/(?:economy\/(?:incomeLineSiblings|finishedGoodsDemand|nativeEconomicInputs)|people\/(?:poolMap|dealingLinesOfTown)|services\/(?:institutionServices|serviceRolls)|stressNarrative|generationContext|pipeline|demandProfile|recordBatteryFindings|institutionToggleReader|tradeCommodity|threatDefensePolicy)|lib\/proseSeams|domain\/supply\/depositWithholding)\.js$/.exec(id);
             if (leaf) return `engine-leaf-${id.slice(id.lastIndexOf('/') + 1, -3)}`;
           }
           if (id.includes('/src/generators/'))

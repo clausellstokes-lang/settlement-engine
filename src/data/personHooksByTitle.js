@@ -21,7 +21,7 @@
  * FOR THE OWNER'S VETO: every line (docs/WIRING_W7_2026-11-07.md §2e). SW-10 HOOKS (2026-11-09) added each
  * title's fourth line (the four-vantage floor, WIRING-RULINGS §8), listed in
  * docs/chair/2026-11-09/STYLE-2-HOOKS-2026-11-09.md.
- * @type {Readonly<Record<string, ReadonlyArray<string>>>}
+ * @type {Readonly<Record<string, ReadonlyArray<string | Readonly<{ text: string, needs?: ReadonlyArray<string>, excludes?: ReadonlyArray<string> }>>>>}
  */
 export const PERSON_HOOKS_BY_TITLE = Object.freeze({
   'the fortune teller': [
@@ -171,10 +171,10 @@ export const PERSON_HOOKS_BY_TITLE = Object.freeze({
     "A founding member's grandchild has asked to see the lodge's first records, and those records name a crime.",
   ],
   'the toll-keeper': [
-    'A carter has been passing without paying on a paper they swear was forged.',
-    'The takings at the toll have risen, but less than the traffic has.',
+    { text: 'A carter has been passing without paying on a paper they swear was forged.', excludes: ['crisis: under_siege'] },
+    { text: 'The takings at the toll have risen, but less than the traffic has.', excludes: ['crisis: under_siege'] },
     'Someone has offered them a share to look the other way on one night each month.',
-    'The people who own the road have raised the toll without telling the carters, and the carters blame them.',
+    { text: 'The people who own the road have raised the toll without telling the carters, and the carters blame them.', excludes: ['crisis: under_siege'] },
   ],
   'the undercity boss': [
     'A tunnel they did not dig has opened into one of theirs.',
@@ -184,7 +184,7 @@ export const PERSON_HOOKS_BY_TITLE = Object.freeze({
   ],
   'the black marketeer': [
     'A buyer has asked for something they can get, and should not sell.',
-    'Their supplier has gone quiet, and the goods have started arriving anyway.',
+    { text: 'Their supplier has gone quiet, and the goods have started arriving anyway.', excludes: ['crisis: under_siege'] },
     'Someone is selling copies of their goods under their name.',
     'A customer paid in coins that someone is looking for, and that someone is following the coins back to them.',
   ],
@@ -198,7 +198,7 @@ export const PERSON_HOOKS_BY_TITLE = Object.freeze({
     'A coach came in with one passenger fewer than it left with, and the driver will not talk.',
     'Their best horses have been swapped for poorer ones overnight.',
     'A traveller left a locked case in their care a year ago and has written to say someone else will collect it.',
-    'A driver has been carrying a sealed box on every coach, and the box goes off with a different rider at each stop.',
+    { text: 'A driver has been carrying a sealed box on every coach, and the box goes off with a different rider at each stop.', excludes: ['crisis: under_siege'] },
   ],
   'the master smith': [
     'A customer has ordered blades without hilts, many of them, and paid in advance.',

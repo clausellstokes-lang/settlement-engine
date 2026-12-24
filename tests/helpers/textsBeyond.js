@@ -1,0 +1,42 @@
+/**
+ * tests/helpers/textsBeyond.js: WHAT THE PAGES' DIFFERENCE HOLDS AND A CHANGE DOES NOT TELL (CHRONICLE 2). One reading of it for the cases that mount the
+ * dossier (everyDoor.jsx) and for the browser's (e2e/chronicle.spec.js). Not a test file.
+ */
+import { plainWords } from '../../src/domain/changeLog/compareReadings.js';
+
+/** A text with its marks and capitals off. */
+export const bare = (/** @type {string} */ w) => plainWords(w.toLocaleLowerCase('en').replace(/[.,;:·()“”"‘’'–-]+/g, ' '));
+const isCount = (/** @type {string} */ w) => !/\p{L}/u.test(w);
+/** How often a text stands in a page's words. @param {string} words @param {string} text */
+const often = (words, text) => (text ? ` ${words} `.split(` ${text} `).length - 1 : 0);
+/** Pieces of the one list that the other does not hold, each as often as it is missing. @param {string[]} a @param {string[]} b */
+function beyond(a, b) {
+  const by = new Map();
+  for (const w of b) by.set(w, (by.get(w) || 0) + 1);
+  return a.filter((w) => { const n = by.get(w) || 0; if (n) by.set(w, n - 1); return !n; });
+}
+
+/**
+ * What of the pages' difference the entry does not hold, by page. A text that a new link only parts otherwise is the same text. A piece that is a list, or a sentence built of parts, is held where each of its parts
+ * that the other side does not print is held.
+ * @param {Map<string, string[]>} was @param {Map<string, string[]>} now @param {(side: 'was' | 'now') => string} toldOn every text the change tells on one side, `bare`
+ */
+export function missingFrom(was, now, toldOn) {
+  const out = [];
+  for (const [side, here, there] of /** @type {const} */ ([['was', was, now], ['now', now, was]])) {
+    const told = toldOn(side);
+    for (const [page, pieces] of here) {
+      const others = there.get(page) || [];
+      const [mine, theirs] = [pieces, others].map((side) => bare(side.join(' ')));
+      const alone = beyond(pieces, others).filter((piece) => often(mine, bare(piece)) !== often(theirs, bare(piece)));
+      const facing = beyond(others, pieces).map(bare).join(' \u0001 ');
+      for (const piece of alone) {
+        if (isCount(piece) || told.includes(bare(piece))) continue;
+        const parts = piece.split(/\s*[,;·]\s*|\s+and\s+/).map(bare).filter((p) => p && !isCount(p) && !facing.includes(p) && !told.includes(p));
+        if (parts.length) out.push(`${page} ${side}: ${piece}`);
+      }
+    }
+  }
+  return out;
+}
+

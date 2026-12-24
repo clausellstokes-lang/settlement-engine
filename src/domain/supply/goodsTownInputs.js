@@ -25,7 +25,7 @@ import { SERVICE_KINDS, serviceKindOf } from '../../data/serviceKinds.js';
 import { crisisActOnKind } from '../../data/crisisServices.js';
 import { CRISIS_GOODS, DUG_GROUNDS, GOODS_NUMBERS as NUM, GOODS_TABLE, MAGIC_TRADE, SMUGGLERS } from '../../data/goodsTable.js';
 import { SERVICE_GOODS, SERVICE_INPUTS, SERVICE_INPUTS_BESIDES, SERVICE_SHARES } from '../../data/serviceInputs.js';
-import { resolveServiceCatalogKey } from '../../generators/services/institutionServices.js';
+import { resolveServiceCatalogKey } from '../../data/serviceCatalogKey.js';
 import { nativeResourceConditionRecords } from '../resourceSemantics.js';
 import { resourceStateOf } from './resourceState.js';
 import { isTradeRouteDisconnected } from '../tradeRouteSemantics.js';

@@ -46,6 +46,7 @@ function labelledForms(type) {
   });
   add('unanchored', tmpl.byMemory?.unanchored?.description);
   add('dated', tmpl.byMemory?.dated?.description);
+  add('besieged', tmpl.byMemory?.besieged?.description);
   for (const t of Object.values(tmpl.descriptionByDirection || {})) add('direction', t);
   return out;
 }

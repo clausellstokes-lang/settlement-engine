@@ -66,7 +66,8 @@ export const generatePowerStructure = (
   // ⚠ R-Q: the `militia` atom is NOT settled at this step (CENSUS-5c measured the 1,000: militia 33
   // draw/final differences, garrison 9, watch 0), so no line here presumes the militia: the two
   // militia lines print their guard-free wording (R-U, the chair's ruling of 2026-11-05 05:25).
-  const said = (/** @type {string} */ line) => resolveSibling(line, FACTION_DESC_SIBLINGS_SETTLED, { facts: () => factsOf({ institutions: nativeInstitutions }), poolId: 'rulingStructure:FACTION_DESC_SIBLINGS', surface: 'power', drawKind: 'T' });
+  const crisisNow = Array.isArray(projection.stressEntries) ? projection.stressEntries.map((e) => e?.type) : config?.stressTypes || (config?.stressType ? [config.stressType] : []), besieged = crisisNow.includes('under_siege'); // the crises in force; under a siege no trade passes the port or the crossroads
+  const said = (/** @type {string} */ line) => resolveSibling(line, FACTION_DESC_SIBLINGS_SETTLED, { facts: () => factsOf({ institutions: nativeInstitutions, stress: crisisNow.map((type) => ({ type })) }), poolId: 'rulingStructure:FACTION_DESC_SIBLINGS', surface: 'power', drawKind: 'T' });
   const generationWorldLaw = resolveGenerationWorldLaw(null, config);
   // THE GRID'S LAW (seat law 3): the seat is decided by the powers' own weights, so no form bends one below; `seat` is the
   // decided one, handed by a replay, or null where the contest answers (power/seatedRoster.js)
@@ -448,8 +449,8 @@ export const generatePowerStructure = (
           governingFaction.includes('Merchant Guild Council') ||
           governingFaction.includes('Merchant Council')),
       merchantAdjPower = Math.round(merchantPower * (merchantGoverns ? 1.25 : 1)),
-      supportsMaritimeTrade = generationWorldLaw.supportsMaritime(),
-      isCrossroads = ((config == null ? void 0 : config.tradeRouteAccess) || 'road') === 'crossroads',
+      supportsMaritimeTrade = generationWorldLaw.supportsMaritime() && !besieged,
+      isCrossroads = ((config == null ? void 0 : config.tradeRouteAccess) || 'road') === 'crossroads' && !besieged,
       merchantDesc =
         merchantGoverns && merchantAdjPower >= 12
           ? 'The ruling class and the merchant class are the same people; commercial decisions are political decisions and civic access is purchased.'
@@ -556,14 +557,14 @@ export const generatePowerStructure = (
           : priorityToCategory(priorities.military) === 'low'
             ? ['hamlet', 'village', 'thorp'].includes(tier)
               ? 'Part-time armed volunteers with limited organization; authority is moral rather than institutional.'
-              : (Array.isArray(projection.stressEntries) ? projection.stressEntries.map((e) => e?.type) : config?.stressTypes || (config?.stressType ? [config.stressType] : [])).includes('wartime') ? 'Kept small before the war, and the war has put more on it than it was built to carry.' : Number(projection.militaryGate) >= 1 ? 'Small for a place of this size; it cannot enforce the law everywhere at once, and it knows it.' : 'Undermanned and underfunded; unable to enforce law consistently and aware of it.' // BAR3-POWERS (C11669): no "undermanned" under a war (the stress entries line 672 reads), no "underfunded" where PP11's gate (on the replay) reads 1; the draw not moved
+              : crisisNow.includes('wartime') ? 'Kept small before the war, and the war has put more on it than it was built to carry.' : Number(projection.militaryGate) >= 1 ? 'Small for a place of this size; it cannot enforce the law everywhere at once, and it knows it.' : 'Undermanned and underfunded; unable to enforce law consistently and aware of it.' // BAR3-POWERS (C11669): no "undermanned" under a war (the stress entries line 672 reads), no "underfunded" where PP11's gate (on the replay) reads 1; the draw not moved
             : ['thorp', 'hamlet', 'village'].includes(tier)
               ? "Armed patrol of able-bodied residents; the settlement's primary recourse when disputes turn physical."
               : tier === 'town'
                 ? 'Town watch; it enforces ordinances, manages disorder, and reports to the council.'
                 : militaryPower > 18
                   ? 'City watch; it answers for keeping order and is growing more sure of its own authority.'
-                  : 'City watch; law enforcement and external defence, stretched between multiple responsibilities.'), projection.forces), // BAR5-POWERS (1c-force, PW1; R-Q): the settled roster's atoms, handed by the late replay only: no force the roster lacks
+                  : 'City watch; law enforcement and external defence, stretched between multiple responsibilities.'), projection.forces, crisisNow), // BAR5-POWERS (1c-force, PW1; R-Q): the settled roster's atoms, handed by the late replay only: no force the roster lacks
       militaryDescFinal =
         governingFaction && (governingFaction.toLowerCase().includes('military council') || governingFaction.toLowerCase().includes('martial'))
           ? militaryDesc +

@@ -22,19 +22,10 @@ import { buildRegistry } from '../../lib/customRegistry.js';
 import { customContentMayDraw } from '../../lib/customContentDraw.js';
 import { SIZE_LABEL } from '../../config/tierFacts.js';
 import { CULTURE_PROFILES } from '../../domain/cultureProfiles.js';
+import { AGE_WORD, ROUTE_WORD, TERRAIN_WORD, THEME_WORD, THREAT_WORD, typedYears } from './choiceWords.js';
 
 // THE RECAP SAYS EACH CHOICE IN THE FIELD'S OWN WORD (STRICT C, row A56): a size by its own name ("Thorpe", never
 // the key "thorp"), a culture by its name, a route and a threat as their choices print them.
-const ROUTE_WORD = { road: 'Road', river: 'River', port: 'Port', crossroads: 'Crossroads', isolated: 'Isolated', mountain_pass: 'Mountain pass' };
-const THREAT_WORD = { heartland: 'Safe heartland', frontier: 'Active frontier', plagued: 'Embattled region' };
-const THEME_WORD = { heroic: 'Heroic', grounded: 'Grounded', grim: 'Grim', custom: 'Custom' };
-const TERRAIN_WORD = { auto: 'From the trade route', plains: 'Farmland', forest: 'Forest', hills: 'Rolling hills', riverside: 'River valley', coastal: 'Coastal', mountain: 'Mountain', desert: 'Desert' };
-const AGE_WORD = { auto: 'Random', new: 'Newly founded' };
-/** The typed years as the forge takes them: whole, from 0 to 5,000 (historyGenerator.js resolveSettlementAge). */
-function typedYears(v) {
-  const years = Math.max(0, Math.min(5000, Math.floor(Number(v ?? 0)) || 0));
-  return years === 0 ? AGE_WORD.new : `${years.toLocaleString('en-US')} ${years === 1 ? 'year' : 'years'}`;
-}
 function wordOf(map, v) {
   if (v == null || v === '' || /^random/i.test(String(v))) return humanize(v);
   return map[v] || humanize(v);

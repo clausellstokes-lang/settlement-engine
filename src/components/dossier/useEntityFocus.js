@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useRef } from 'react';
 import { useStore } from '../../store/index.js';
-import { useDossierEntities } from './DossierEntityContext.jsx';
+import { useDossierEntities } from './DossierEntityContext.jsx'; import { usePastPage } from './pastPage.js';
 
 /**
  * useEntityFocus — THE ONE FOCUS CONVENTION every dossier card follows (RULINGS-CROSS X-20 (c)).
@@ -31,8 +31,10 @@ export const EntityFocusOverride = createContext(/** @type {string|null} */ (nul
  * @returns {{ id?: string, ts?: number }|null}
  */
 export function usePageFocusTarget() {
+  const past = usePastPage();
   const focusedEntity = useStore(s => s.focusedEntity);
   const { focusHeld } = useDossierEntities();
+  if (past?.bare) return null; // one page of a past dossier, drawn to be read off: nothing on it is brought into view
   return focusHeld && focusedEntity === focusHeld.target ? null : focusedEntity;
 }
 

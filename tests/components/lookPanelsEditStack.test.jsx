@@ -324,37 +324,6 @@ describe("the network's effects (SettlementDetailNetworkEffectsPanel.jsx) in the
   });
 });
 
-describe("the versions' comparison panel (VersionDiffView.jsx) in the new look", () => {
-  const earlier = { id: 'a', ts: '2024-03-01T00:00:00Z', label: 'Before session 3', snapshot: { name: 'Hollowmere', population: 2000 } };
-  const later = { id: 'b', ts: '2024-03-10T00:00:00Z', label: 'After session 3', snapshot: { name: 'Hollowmere', population: 2400 } };
-
-  test("a page of the kit: its head, the two points, Close a verb, what was written the kit's schedule; no box", async () => {
-    const VersionDiffView = (await import('../../src/components/settlement/VersionDiffView.jsx')).default;
-    const onClose = vi.fn();
-    const { getByRole } = render(<VersionDiffView earlier={earlier} later={later} onClose={onClose} />);
-    const page = getByRole('region', { name: 'Snapshot comparison' });
-    expect(page.classList.contains('lk-page'), 'a page of the kit').toBe(true);
-    expect(page.querySelector('.lk-sechead__text').textContent).toBe('Comparing two snapshots');
-    const close = getByRole('button', { name: 'Close comparison' });
-    expect(close.classList.contains('lk-verb'), 'Close a verb of the kit').toBe(true);
-    fireEvent.click(close);
-    expect(onClose).toHaveBeenCalled();
-    const table = page.querySelector('.lk-schedule table');
-    expect(table, "what was written is the kit's schedule").not.toBeNull();
-    expect([...table.querySelectorAll('thead th')].map((t) => t.textContent)).toEqual(['Part', 'Earlier', 'Later']);
-    expect([...table.querySelectorAll('tbody tr')][0].textContent).toBe('Population2,0002,400');
-    expect(page.textContent).toContain('Words and figures (1)');
-    // The card of a regeneration's changes (`primitives/RegenerationDeltaCard.jsx`) is a shared part this lane does not
-    // change: it is mounted as before, and the panel's own nodes alone are judged.
-    const card = page.querySelector('[aria-label="What changed"]');
-    expect(card, 'the card mounted as before').not.toBeNull();
-    const own = boxedInline(page).filter((n) => !card.contains(n));
-    expect(own.map((n) => n.outerHTML.slice(0, 80)), 'no drawn box').toEqual([]);
-    const ownHtml = page.innerHTML.replace(card.outerHTML, '');
-    expect(RAW_HEX.test(ownHtml), 'no raw colour').toBe(false);
-  });
-});
-
 describe("the page of decrees (edit/DecreeRegistryPage.jsx) in the new look", () => {
   const entry = (id, status, orderIndex, extra = {}) => ({ id, status, orderIndex, addedBy: 'dm', op: { type: 'raise', target: { kind: 'wall', id } }, ...extra });
   const DECREES = [

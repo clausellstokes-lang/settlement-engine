@@ -40,11 +40,11 @@ describe('the history hooks declare what their event does not guarantee', () => 
   // hooks ("wartime contracts", "the war party is suppressing") exclude `war: peace` (re-keyed by identity: 20 → 22 rows).
   // TAIL-HISTORY-5 (2026-11-15, the chair's Y17; the exports' read X9 03015): the outside debt's creditor's agent "in town"
   // excludes `crisis: under_siege` (re-keyed by identity: 22 → 23 rows).
-  it('the twenty-three declaring rows carry their atoms, every atom declarable', () => {
+  it('the twenty-four declaring rows carry their atoms, every atom declarable', () => {
     const declaring = HISTORY_ROWS.filter(({ row }) => typeof row === 'object');
     expect(declaring.map(({ type, row }) => `${type}: ${[...(row.needs || []), ...(row.excludes || []).map((x) => `no ${x}`)].join(', ')}`)).toEqual([
-      'succession_crisis: no ruler: council, no ruler: elder, no crisis: succession_void',
-      'succession_crisis: no ruler: council, no ruler: elder, no crisis: succession_void',
+      'succession_crisis: no ruler: council, no ruler: elder, no ruler: occupier, no crisis: succession_void',
+      'succession_crisis: no ruler: council, no ruler: elder, no ruler: occupier, no crisis: succession_void',
       'economic_disparity: tier: >= town',
       'guild_conflict: guild',
       'guild_conflict: guild',
@@ -56,6 +56,7 @@ describe('the history hooks declare what their event does not guarantee', () => 
       'outside_debt: no crisis: under_siege', // TAIL-HISTORY-5: "A creditor's agent is in town…"
       'occupation_legacy: no crisis: occupied',
       'market_crash: market',
+      'trade_collapse: no crisis: under_siege', // the route cannot be reopened while the siege holds it
       'plague_years: healer',
       'great_flood: navigable',
       'great_flood: navigable',

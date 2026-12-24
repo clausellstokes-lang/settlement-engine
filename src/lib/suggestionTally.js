@@ -72,7 +72,7 @@ export function suggestionCode(words, names = []) {
 }
 
 /** What an event says of the settlement: closed lists alone. @param {any} settlement */
-function placeOf(settlement) {
+export function placeOf(settlement) {
   const c = settlement?.config || {};
   const known = withKnownValues({ tier: settlement?.tier, culture: c.culture, terrainType: c.terrainType, tradeRouteAccess: c.tradeRouteAccess });
   return { size: known.tier, culture: known.culture, terrain: known.terrainType, trade_route: known.tradeRouteAccess, crises: crisisOf(settlement).kinds.filter((k) => /** @type {readonly string[]} */ (CRISIS_KINDS).includes(k)) };

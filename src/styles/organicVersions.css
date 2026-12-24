@@ -18,16 +18,11 @@
 /* An error said in the kit's rubric ink. */
 .lk-versions-page .lk-versions-error { font-family: var(--_sans); font-size: var(--lk-t4); font-weight: 700; color: var(--_rubric); margin: 0 0 0.5rem; }
 
-/* The snapshot lever: its label and its ruled slip, then the verb, on one line where the width holds them. */
-.lk-versions-page .lk-versions-lever { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 0.4rem 1.25rem; margin: 0 0 1rem; max-width: var(--lk-measure); }
-.lk-versions-page .lk-versions-label { flex: 1 1 16rem; display: flex; flex-direction: column; gap: 0.1rem; font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--_ink-secondary); }
-.lk-versions-page .lk-versions-field { text-transform: none; letter-spacing: normal; font-weight: 400; }
-
-/* The moments: the first carries no hairline; the margin carries the kind and the time as printed. */
-.lk-versions-page .lk-versions-moments > .lk-entry:first-child { border-top: 0; padding-top: 0.2rem; }
-.lk-versions-page .lk-versions-moment .lk-entry__key { text-transform: none; letter-spacing: 0.02em; }
-
-/* A moment's verbs, and the words that stand among them. */
-.lk-versions-page .lk-versions-actions { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.2rem 1rem; margin-top: 0.3rem; }
-/* The comparison is brought into view below the site's own header (row 1180). */
-.lk-versions-page .lk-diff { scroll-margin-top: 6rem; }
+/* The versions: one choice to a line, each at least 44px high, and beside a snapshot taken by hand the field for its name. */
+.lk-versions-page .lk-versions-set { display: flex; flex-direction: column; gap: 0.15rem; margin: 0.8rem 0 0; }
+.lk-versions-page .lk-versions-one { display: flex; align-items: center; flex-wrap: wrap; gap: 0.2rem 1.5rem; min-height: 44px; }
+.lk-versions-page .lk-versions-one > button { min-height: 44px; text-align: start; font-variant-numeric: tabular-nums; }
+.lk-versions-page .lk-versions-name { margin-inline-start: 0.75em; font-variant-numeric: normal; overflow-wrap: anywhere; }
+.lk-versions-page .lk-versions-label { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.2rem 0.6rem; font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--_ink-secondary); }
+.lk-versions-page .lk-versions-label > label { display: flex; align-items: baseline; gap: 0.6rem; }
+.lk-versions-page .lk-versions-field { flex: 0 1 18rem; width: 18rem; font-weight: 400; }

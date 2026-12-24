@@ -361,7 +361,7 @@ export function titlePoolName(title) {
   return `title:${String(title || '').trim().toLowerCase()}`;
 }
 
-/** @param {string} name @returns {ReadonlyArray<string> | null} the title pool's lines, or null for a category pool */
+/** @param {string} name @returns {ReadonlyArray<string | Readonly<{ text: string, needs?: ReadonlyArray<string>, excludes?: ReadonlyArray<string> }>> | null} the title pool's lines, or null for a category pool */
 function titlePoolLines(name) {
   if (!name.startsWith('title:')) return null;
   return PERSON_HOOKS_BY_TITLE[name.slice('title:'.length)] || [];

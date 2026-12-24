@@ -67,7 +67,7 @@ import { partializeStoreState, PERSIST_KEY } from './persistProjection.js';
 import { setCustomContentSource }   from '../lib/customContentSource.js';
 import { setCrashForensics }        from '../lib/errorReporter.js';
 import { buildCrashForensics }      from '../lib/crashForensics.js';
-import { saves as savesService }    from '../lib/saves.js'; import { holdStore } from './heldStore.js';
+import { saves as savesService }    from '../lib/saves.js'; import { holdStore } from './heldStore.js'; import { createdAfter } from './lineAfter.js';
 
 /**
  * THE PERSIST DOOR, MADE NON-FATAL (2026-09-18).
@@ -236,9 +236,8 @@ export function registerAuthIntentHandlers({ registerHandler, INTENTS }) {
         config: payload.config || null,
       });
       // ⭐ BIND THE NEW SAVE ID THROUGH THE SAME DOOR EVERY OTHER CREATE
-      // CHOKEPOINT USES (2026-09-18). setActiveSaveId → bindActiveSaveId does two
-      // things this handler needs and did neither: it hands the session's draft
-      // TIMELINE over to the new row, and it CLAIMS the world in the editor for
+      // CHOKEPOINT USES (2026-09-18). setActiveSaveId → bindActiveSaveId does what
+      // this handler needs and did not: it CLAIMS the world in the editor for
       // the account (claimSettlementForAccount). Without the claim the world the
       // visitor just signed up to keep was still recorded as this device's
       // ANONYMOUS draft, so the next sign-out stashed an account's library row in
@@ -251,6 +250,7 @@ export function registerAuthIntentHandlers({ registerHandler, INTENTS }) {
       // setActiveSaveId's own docblock already described this intent as one of
       // the four chokepoints that "already funnel through" it; that was the one
       // claim in it which was not true.
+      createdAfter(useStore.getState, result, 'forged', payload.settlement);
       try { useStore.getState().setActiveSaveId?.(result); }
       catch (e) { console.warn('[authIntent.save-settlement] binding the save id failed:', e); }
       // The campaign chosen on the Forge page (MEND 1, unit (E)): never waited on.

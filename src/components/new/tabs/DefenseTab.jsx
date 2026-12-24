@@ -1,5 +1,5 @@
 import { MentionText } from '../../ProseParagraph.jsx';
-import React from 'react'; import { churchLineShown } from '../../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
+import React from 'react'; import { churchLineShown } from '../../../domain/display/churchLinesElsewhere.js'; import { crisisNoteFor } from '../../../domain/crisis/crisisHooks.js'; // SOUTH ASIAN BUILD 1, U1
 import { safetyLineSaidOnce } from '../../../domain/display/guardLineUnderTheLaw.js';
 import '../../../styles/organicDevices.css'; import '../../../styles/organicSystems.css'; // THE NEW LOOK (LOOK SYSTEMS 3): the kit's sheet and the lane's own
 import { Surface } from '../../organic/Manuscript.jsx';
@@ -378,7 +378,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
             Crisis tab, which the owner's own view registers (OutputContainer.jsx :: hasCrisisTab: not a player view, not a
             shared page); there this box leaves it to that tab. A player view and a shared page carry no Crisis tab, so they
             keep it here, exactly as before. */}
-        {stressObj?.viabilityNote&&(playerView||publicDossier)&&<p className="lk-i">{churchLineShown(stressObj.viabilityNote, r)}</p>}
+        {stressObj?.viabilityNote&&(playerView||publicDossier)&&<p className="lk-i">{churchLineShown(crisisNoteFor(r, stressObj), r)}</p>}
         {/* DS-DEF-8: what the override means for this town, in its own voice. */}
         <SystemsLines lines={statusLines.map(organizedShown)} settlementName={r.name} tier={r.tier} className="lk-i"/>
       </Entry>}

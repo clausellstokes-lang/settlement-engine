@@ -75,11 +75,11 @@ const uneditedSettlement = () => ({
 
 const saveRow = (id, settlement) => ({
   id, name: settlement.name, tier: settlement.tier, settlement,
-  config: { settType: settlement.tier }, campaignState: null, versionHistory: [],
+  config: { settType: settlement.tier }, campaignState: null,
 });
 
-/** ONE version-history element, the shape `recordSnapshotAction` writes: a whole
- *  settlement under a labelled, timestamped envelope (EM-B3e). */
+/** ONE element of the list of versions a row held until 2026-12-24, as an older file or an old local row still has it: a
+ *  whole settlement under a labelled, timestamped envelope (EM-B3e). */
 const snapshot = (id, settlement) => ({
   id, ts: '2026-01-01T00:00:00.000Z', kind: 'manual', label: `snap ${id}`, settlement,
 });
@@ -280,204 +280,109 @@ describe('EM-B3a — HZ-TRAVEL: a fork, a backup export and a realm snapshot car
     expectByteEqual(edited.entry, unedited.entry);
   });
 
-  test('B1 — the IMPORT at the configuration the product uses: every settlement the restored timeline nests is stripped too', async () => {
-    // ⭐ EM-B3e. A6 above drives the door at its DEFAULT, where the lifecycle resets and
-    // no timeline can arrive. The product's own account door (accountImportBody.js) passes
-    // `restoreLifecycle: true`, and on that path the restored history rides in VERBATIM —
-    // a whole settlement per snapshot, one `revertToSnapshot` away from the live record.
+  // B1 to B6 RE-AIMED (VERSIONS, 2026-12-24): a version stands on the server and begins with the row. No file carries one out and none
+  // brings one in, so an edited one of an older file or an old local row crosses neither door at all.
+  const LIFECYCLE = { importedAt: '2026-01-01T00:00:00.000Z', sourceName: 'keeper-export', restoreLifecycle: true };
+  const exportOf = (saved) => buildAccountExport({
+    auth: { user: { email: 'keeper@example.com' }, displayName: 'Keeper', tier: 'free' }, savedSettlements: [saved], campaigns: [],
+  });
+
+  test('B1 — the IMPORT at the configuration the product uses: no version of a file is brought in, and the settlement is told of it', async () => {
     await ensureNormalizeLoaded();
-    const META = {
-      importedAt: '2026-01-01T00:00:00.000Z', sourceName: 'keeper-export', restoreLifecycle: true,
-    };
     const prepared = prepareSettlementEntry({
       name: 'Ashford',
       tier: 'town',
       settlement: editedSettlement(),
       versionHistory: [snapshot('v1', editedSettlement()), snapshot('v2', editedSettlement())],
-    }, META);
+    }, LIFECYCLE);
     expect(prepared.ok).toBe(true);
-
-    // Anchored: the keeper's timeline is still THERE and still THEIRS — both snapshots, both
-    // labels, in order, each keeping every other key it arrived with — and the entry itself
-    // demonstrably carries the world, so the two absences below measure an omission rather
-    // than an emptied entry or a dropped history.
-    expect(prepared.entry.versionHistory).toHaveLength(2);
-    expect(prepared.entry.versionHistory.map((element) => element.label)).toEqual(['snap v1', 'snap v2']);
-    expect(prepared.entry.versionHistory[0].settlement.institutions)
-      .toEqual([{ id: 'inst.market', name: 'Market' }]);
+    // Anchored: the entry carries the world, so the absences below measure an omission rather than an emptied entry.
     expect(prepared.entry.name).toBe('Ashford');
     expect(prepared.entry.tier).toBe('town');
+    expect(prepared.entry.settlement.institutions).toEqual([{ id: 'inst.market', name: 'Market' }]);
     expect(prepared.entry.settlement.importedFrom.source).toBe('account-export');
-
-    // Neither key survives at ANY depth of the prepared entry — the live settlement and
-    // both snapshots alike.
     const serializedEntry = JSON.stringify(prepared.entry);
+    expect(serializedEntry.includes('snap v')).toBe(false);
     expect(serializedEntry.includes('"dmLayer"')).toBe(false);
     expect(serializedEntry.includes('"decrees"')).toBe(false);
+    expect(prepared.restoreNotices.map((notice) => notice.reason)).toEqual(['Its earlier versions were left out.']);
   });
 
-  test('B2 — the EXPORT, the parity arm: a timeline leaves the account stripped beside the live settlement', () => {
-    // ⭐ EM-B3e, the way OUT. A7 above proves the live settlement; `withoutEditState`
-    // replaced only that one, so an edited snapshot rode the owner's own backup whole.
+  test('B2 — the EXPORT, the parity arm: no version leaves the account, and the live settlement leaves stripped', () => {
     const edited = {
       ...saveRow('save-edited', editedSettlement()),
       versionHistory: [snapshot('v1', editedSettlement())],
     };
-    const payload = buildAccountExport({
-      auth: { user: { email: 'keeper@example.com' }, displayName: 'Keeper', tier: 'free' },
-      savedSettlements: [edited],
-      campaigns: [],
-    });
+    const payload = exportOf(edited);
     const serializedExport = JSON.stringify(payload);
-
-    // Anchored: the export demonstrably carries the save, its name and its timeline, so the
-    // two absences below are measuring an omission rather than an empty export.
+    // Anchored: the export demonstrably carries the save and its name.
     expect(payload.settlements).toHaveLength(1);
     expect(payload.settlements[0].name).toBe('Ashford');
-    expect(payload.settlements[0].versionHistory).toHaveLength(1);
-    expect(payload.settlements[0].versionHistory[0].label).toBe('snap v1');
+    expect(serializedExport.includes('snap v1')).toBe(false);
     expect(serializedExport.includes('"dmLayer"')).toBe(false);
     expect(serializedExport.includes('"decrees"')).toBe(false);
-
-    // Every sibling survives BYTE-EXACT at BOTH levels: the omission is surgical, and the
-    // surviving key order is the entry's own and the snapshot's own.
+    // Every sibling survives BYTE-EXACT: the omission is surgical, and the surviving key order is the entry's own.
     const expectedEdited = JSON.parse(JSON.stringify(edited));
     delete expectedEdited.settlement.dmLayer;
     delete expectedEdited.settlement.decrees;
-    delete expectedEdited.versionHistory[0].settlement.dmLayer;
-    delete expectedEdited.versionHistory[0].settlement.decrees;
+    delete expectedEdited.versionHistory;
     expectByteEqual(payload.settlements[0], expectedEdited);
   });
 
-  test('B3 — DORMANCY with a timeline present: both doors hand back the very objects they were given', async () => {
-    // ⭐ THE DORMANCY PROOF, now with a history. No writer of either key exists at this
-    // commit, so this is the case 100% of real records take on both doors; a copy-always
-    // walk would silently move the bytes of every export and every import ever taken.
+  test('B3 — DORMANCY: a row that holds neither key and no version is handed back as the very object it was', async () => {
     await ensureNormalizeLoaded();
-    const META = {
-      importedAt: '2026-01-01T00:00:00.000Z', sourceName: 'keeper-export', restoreLifecycle: true,
-    };
-
-    // (i) an export row carrying neither key anywhere, with a two-element history.
-    const plainHistory = [snapshot('v1', uneditedSettlement()), snapshot('v2', uneditedSettlement())];
-    const unedited = Object.freeze({
-      ...saveRow('save-plain', uneditedSettlement()), versionHistory: plainHistory,
-    });
-    const payload = buildAccountExport({
-      auth: { user: { email: 'keeper@example.com' }, displayName: 'Keeper', tier: 'free' },
-      savedSettlements: [unedited],
-      campaigns: [],
-    });
-    // Anchored: the export really carried the row and its timeline before identity is claimed.
-    expect(payload.settlements[0].versionHistory).toHaveLength(2);
-    expect(payload.settlements[0]).toBe(unedited);
-    expect(payload.settlements[0].versionHistory).toBe(plainHistory);
-    expect(payload.settlements[0].versionHistory[1]).toBe(plainHistory[1]);
-
-    // (ii) the same row with an EMPTY history: the sibling of A7's pin.
-    const emptyHistory = { ...saveRow('save-empty', uneditedSettlement()), versionHistory: [] };
-    const emptied = buildAccountExport({
-      auth: { user: { email: 'keeper@example.com' }, displayName: 'Keeper', tier: 'free' },
-      savedSettlements: [emptyHistory],
-      campaigns: [],
-    });
-    expect(emptied.settlements[0]).toBe(emptyHistory);
-
-    // (iii) the import's admitted timeline, carrying neither key: the VERY array, every
-    // element by reference.
-    const admitted = [snapshot('v1', uneditedSettlement())];
-    const restored = prepareSettlementEntry({
-      name: 'Redhollow', tier: 'village', settlement: uneditedSettlement(), versionHistory: admitted,
-    }, META);
-    expect(restored.ok).toBe(true);
-    expect(restored.entry.versionHistory).toBe(admitted);
-    expect(restored.entry.versionHistory[0]).toBe(admitted[0]);
-
-    // (iv) an ABSENT and a NON-ARRAY history: nothing throws, and the admission's own reset
-    // rides through untouched.
-    const absent = prepareSettlementEntry({
-      name: 'Redhollow', tier: 'village', settlement: uneditedSettlement(),
-    }, META);
-    const nonArray = prepareSettlementEntry({
-      name: 'Redhollow', tier: 'village', settlement: uneditedSettlement(), versionHistory: 'nonsense',
-    }, META);
-    expect(absent.entry.versionHistory).toEqual([]);
-    expect(nonArray.entry.versionHistory).toEqual([]);
+    // (i) an export row carrying neither key and no version: BY REFERENCE.
+    const plain = saveRow('save-plain', uneditedSettlement());
+    const unedited = Object.freeze(plain);
+    expect(exportOf(unedited).settlements[0]).toBe(unedited);
+    // (ii) one with a list of them, empty or not, loses that key alone, its settlement by reference.
+    for (const versionHistory of [[], [snapshot('v1', uneditedSettlement())]]) {
+      const held = Object.freeze({ ...plain, versionHistory });
+      const out = exportOf(held).settlements[0];
+      expectByteEqual(out, unedited);
+      expect(out.settlement).toBe(held.settlement);
+    }
+    // (iii) an ABSENT and an EMPTY list tell nothing at the import; a NON-ARRAY one tells and throws nothing.
+    const told = (versionHistory) => prepareSettlementEntry({ name: 'Redhollow', tier: 'village', settlement: uneditedSettlement(), versionHistory }, LIFECYCLE);
+    expect([told(undefined).restoreNotices, told([]).restoreNotices]).toEqual([undefined, undefined]);
+    expect(told('nonsense').restoreNotices).toHaveLength(1);
+    expect(told('nonsense').entry.settlement.name).toBe('Redhollow');
   });
 
-  test('B5 — a MALFORMED timeline never throws and never swallows, on both doors', async () => {
-    // A hostile or legacy file can hand either door an array of anything. A bad neighbour
-    // must never shelter a real one, and no element may be dropped, reordered or copied.
+  test('B5 — a MALFORMED list never throws and never swallows, on both doors', async () => {
     await ensureNormalizeLoaded();
     const malformed = () => ([
       null, undefined, 'a string', 7, [], { id: 'no-settlement' },
       { id: 'arr', settlement: [] }, { id: 'nul', settlement: null },
       snapshot('good', editedSettlement()),
     ]);
-    const META = {
-      importedAt: '2026-01-01T00:00:00.000Z', sourceName: 'keeper-export', restoreLifecycle: true,
-    };
-
-    const importedSource = malformed();
     const imported = prepareSettlementEntry({
-      name: 'Ashford', tier: 'town', settlement: uneditedSettlement(), versionHistory: importedSource,
-    }, META);
-    const exportedSource = malformed();
-    const payload = buildAccountExport({
-      auth: { user: { email: 'keeper@example.com' }, displayName: 'Keeper', tier: 'free' },
-      savedSettlements: [{ ...saveRow('save-mal', uneditedSettlement()), versionHistory: exportedSource }],
-      campaigns: [],
-    });
-    const importedOut = imported.entry.versionHistory;
-    const exportedOut = payload.settlements[0].versionHistory;
-
-    // Length and order first: nothing was dropped and nothing was re-ordered.
-    expect(importedOut).toHaveLength(9);
-    expect(exportedOut).toHaveLength(9);
-
-    // The eight malformed elements come back BY REFERENCE on both doors. Collected, then
-    // asserted ONCE: a loop of expects reports a lower bound, never a count.
-    const importedRefs = importedOut.slice(0, 8).map((element, index) => element === importedSource[index]);
-    const exportedRefs = exportedOut.slice(0, 8).map((element, index) => element === exportedSource[index]);
-    expect(importedRefs).toEqual([true, true, true, true, true, true, true, true]);
-    expect(exportedRefs).toEqual([true, true, true, true, true, true, true, true]);
-
-    // Anchored: the one well-formed snapshot is still there, with its label and its world…
-    expect(importedOut[8].label).toBe('snap good');
-    expect(exportedOut[8].label).toBe('snap good');
-    expect(importedOut[8].settlement.institutions).toEqual([{ id: 'inst.market', name: 'Market' }]);
-    // …and it is still STRIPPED, on both doors, beside its eight bad neighbours.
-    expect(JSON.stringify(importedOut[8]).includes('"dmLayer"')).toBe(false);
-    expect(JSON.stringify(importedOut[8]).includes('"decrees"')).toBe(false);
-    expect(JSON.stringify(exportedOut[8]).includes('"dmLayer"')).toBe(false);
-    expect(JSON.stringify(exportedOut[8]).includes('"decrees"')).toBe(false);
+      name: 'Ashford', tier: 'town', settlement: uneditedSettlement(), versionHistory: malformed(),
+    }, LIFECYCLE);
+    const payload = exportOf({ ...saveRow('save-mal', uneditedSettlement()), versionHistory: malformed() });
+    // Anchored: the settlement beside the bad list came through both doors.
+    expect(imported.entry.settlement.name).toBe('Redhollow');
+    expect(payload.settlements[0].settlement.name).toBe('Redhollow');
+    for (const out of [JSON.stringify(imported.entry), JSON.stringify(payload)]) {
+      expect(['snap good', 'no-settlement', 'a string', '"dmLayer"', '"decrees"'].filter((what) => out.includes(what))).toEqual([]);
+    }
   });
 
   test('B6 — the strip is a READ of the live store: a deep-frozen edited save exports stripped and comes back unmoved', () => {
-    // B2 above captures its expectation AFTER the export call, so a strip that wrote into
-    // the live rows in place would be inherited by that expectation and pass. Here the
-    // expectation is captured BEFORE the call and the store is DEEP-FROZEN: a read
-    // projection is never a write base, and an export is a read.
+    // The expectation is captured BEFORE the call and the store is DEEP-FROZEN: a read projection is never a write base, and an
+    // export is a read.
     const live = {
       ...saveRow('save-edited', editedSettlement()),
       versionHistory: [snapshot('v1', editedSettlement())],
     };
     deepFreeze(live);
     const beforeSerialized = JSON.stringify(live);
-
-    const payload = buildAccountExport({
-      auth: { user: { email: 'keeper@example.com' }, displayName: 'Keeper', tier: 'free' },
-      savedSettlements: [live],
-      campaigns: [],
-    });
-
-    // Anchored: the export demonstrably ran, carried the save and its timeline, and DID
-    // strip both keys, so the identity below measures a non-mutation and not a no-op.
+    const payload = exportOf(live);
+    // Anchored: the export demonstrably ran, carried the save and DID strip, so the identity below measures a non-mutation.
     expect(payload.settlements).toHaveLength(1);
     expect(payload.settlements[0].name).toBe('Ashford');
-    expect(payload.settlements[0].versionHistory).toHaveLength(1);
+    expect(Object.hasOwn(payload.settlements[0], 'versionHistory')).toBe(false);
     expect(JSON.stringify(payload).includes('"dmLayer"')).toBe(false);
-
     // The live store is BYTE-UNMOVED, and both keys are still on both of its levels.
     expect(JSON.stringify(live)).toBe(beforeSerialized);
     expect([
@@ -544,7 +449,7 @@ describe('EM-B3a — HZ-TRAVEL: a fork, a backup export and a realm snapshot car
     }, META);
     expect(imported.ok).toBe(true);
     expect(imported.entry.name).toBe('Ashford');
-    expect(imported.entry.versionHistory).toHaveLength(1);
+    expect(Object.hasOwn(imported.entry, 'versionHistory')).toBe(false);
     expect(imported.entry.settlement.institutions).toEqual([{ id: 'inst.market', name: 'Market' }]);
     expect(tracers(JSON.stringify(imported.entry))).toEqual([]);
 
@@ -564,7 +469,7 @@ describe('EM-B3a — HZ-TRAVEL: a fork, a backup export and a realm snapshot car
       campaigns: [],
     });
     expect(payload.settlements).toHaveLength(1);
-    expect(payload.settlements[0].versionHistory).toHaveLength(1);
+    expect(Object.hasOwn(payload.settlements[0], 'versionHistory')).toBe(false);
     expect(payload.settlements[0].settlement.npcs[0].role).toBe('Warden');
     expect(tracers(JSON.stringify(payload))).toEqual([]);
 

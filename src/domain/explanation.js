@@ -33,7 +33,7 @@
 import { tracesFor, tracesAffecting, tracesCausedBy, receiptFromTrace } from './trace.js';
 import { deriveFactionProfile, deriveAllFactionProfiles } from './factionProfile.js';
 import { deriveNpcProfile, deriveAllNpcProfiles } from './npcProfile.js';
-import { deriveAllSupplyChainStates } from './supplyChainState.js';
+import { deriveAllSupplyChainStates } from './supplyChainState.js'; import { pricedText } from './display/priceLines.js';
 import {
   deriveAllStructuredHooks,
   deriveEscalationClocks,
@@ -584,7 +584,7 @@ export function explainSupplyChain(settlement, chainId) {
   }
 
   const ifRemoved = {
-    consequences: chain.failureConsequences ? [chain.failureConsequences] : [],
+    consequences: chain.failureConsequences ? [pricedText(chain.failureConsequences, settlement)] : [], // a price, on the stored prices
   };
   for (const victim of chain.victims || []) {
     ifRemoved.consequences.push(`${victim} bears the brunt of the disruption.`);

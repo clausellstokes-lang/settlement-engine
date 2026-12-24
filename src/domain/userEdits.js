@@ -160,10 +160,14 @@ export function getAtPath(obj, path) {
   return ref;
 }
 
+/** Names no path of an edit may go through or end on: a record's paths are read from the record itself, which a file or a request can bring. */
+const NO_PLACE = new Set(['__proto__', 'constructor', 'prototype']);
+
 /** @param {Record<string, any> | null | undefined} obj @param {string} path @param {unknown} value @returns {any} */
 function setAtPath(obj, path, value) {
   if (obj == null) return obj;
   const keys = path.split('.');
+  if (keys.some((k) => NO_PLACE.has(k))) return obj;
   let ref = obj;
   for (let i = 0; i < keys.length - 1; i++) {
     const k = keys[i];

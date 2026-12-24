@@ -39,6 +39,7 @@ const RULE = Object.freeze(['governing', 'government', 'council']);
  * @property {ReadonlyArray<string>} [touches] kinds of power it reaches that need not be a party
  * @property {RegExp} [touchesFirst] among the touched powers, the names it reaches first (apprentices are the crafts')
  * @property {ReadonlyArray<string>} [needs] things the town must have (the pool census's atoms)
+ * @property {ReadonlyArray<string>} [excludes] what the town must not be in (the same atoms): a quarrel over what comes and goes is not drawn where nothing does
  * @property {ReadonlyArray<string | ConflictHook>} [hooks] the issue's own plot hooks (one is drawn per quarrel)
  */
 
@@ -131,7 +132,8 @@ export const BASE_ISSUES = Object.freeze(/** @type {Array<Omit<ConflictIssue, 'i
     'The man who made the promise says he was told to break it, and will not say by whom.',
   ] },
   { issue: 'Who speaks for the place to outsiders', stakes: 'Outside influence', flag: null, cast: [], hooks: [
-    'A visitor from a neighbouring place has been given two different answers, and wants to know which one is true.',
+    ...bySiege('A visitor from a neighbouring place has been given two different answers, and wants to know which one is true.',
+      'A visitor caught here when the roads closed has been given two different answers, and wants to know which one is true.'),
     'Both sides have written to the same neighbour, and the letters say opposite things.',
   ] },
   { issue: 'An informer planted by one power in the other', stakes: 'Secrets', flag: null, cast: [], hooks: [
@@ -161,7 +163,8 @@ export const BASE_ISSUES = Object.freeze(/** @type {Array<Omit<ConflictIssue, 'i
     'Someone is moving stall markers after dark, and both sides have set a man to watch.',
   ] },
   { issue: 'Who buys the raw materials first', stakes: 'Supply', flag: null, cast: [['economy']], hooks: [
-    'A whole load of goods was bought on the road before it arrived, and nobody will say who paid for it.',
+    ...bySiege('A whole load of goods was bought on the road before it arrived, and nobody will say who paid for it.',
+      'A whole load of goods was bought before the roads closed and never arrived, and nobody will say who paid for it.'),
     'A supplier has promised the same load to both sides and taken money from each.',
   ] },
   { issue: 'Rules of the trade, and who has broken them', stakes: 'Trade rights', flag: null, cast: [['economy'], ['economy']], hooks: [
@@ -276,7 +279,7 @@ export const BASE_ISSUES = Object.freeze(/** @type {Array<Omit<ConflictIssue, 'i
     'The chest has two locks and two keyholders, and it was found open with neither key used.',
     'The tally of what was paid in does not match what is there, and each side has its own copy of the tally.',
   ] },
-  { issue: 'Who is to host an important visitor', stakes: 'Prestige', flag: null, cast: [], hooks: [
+  { issue: 'Who is to host an important visitor', stakes: 'Prestige', flag: null, cast: [], excludes: ['crisis: under_siege', 'crisis: plague_onset'], hooks: [
     "The visitor's servant has been taking gifts from both sides and promising each the same thing.",
     'Rooms have been made ready in two houses, and the visitor has not yet said which.',
   ] },
@@ -305,7 +308,7 @@ export const BASE_ISSUES = Object.freeze(/** @type {Array<Omit<ConflictIssue, 'i
     'A family fell ill after buying, and the seller says the goods were sound when they left the shop.',
     'The spoiled stock was to be burned, and somebody sold it instead.',
   ] },
-  { issue: 'Use of a shared yard and cart-way', stakes: 'Access', flag: null, cast: [['economy']], hooks: [
+  { issue: 'Use of a shared yard and cart-way', stakes: 'Access', flag: null, cast: [['economy']], excludes: NOT_UNDER_SIEGE, hooks: [
     'A cart was left across the way overnight, and by morning its wheels were off.',
     'Each side has a paper giving it the right of way, and the two papers bear the same seal.',
   ] },
@@ -317,11 +320,11 @@ export const BASE_ISSUES = Object.freeze(/** @type {Array<Omit<ConflictIssue, 'i
     'A locked store is said to be full while the shops are empty, and someone wants it opened before witnesses.',
     'A buyer is going from door to door paying over the price for everything that will keep.',
   ] },
-  { issue: 'Strangers trading without paying their dues', stakes: 'Local privilege', flag: null, cast: [['economy']], needs: ['market'], hooks: [
+  { issue: 'Strangers trading without paying their dues', stakes: 'Local privilege', flag: null, cast: [['economy']], needs: ['market'], excludes: NOT_UNDER_SIEGE, hooks: [
     { text: 'A stall with no token has traded three market days running, and nobody will say who lets it stand.', needs: ['market'] },
     "A pedlar's goods were seized for unpaid dues, and the pedlar turns out to have a friend on one side.",
   ] },
-  { issue: 'Mooring rights at the quay', stakes: 'Access to the water', flag: null, requires: 'water_trade', cast: [['economy', ...RULE]], needs: ['docks'], hooks: [
+  { issue: 'Mooring rights at the quay', stakes: 'Access to the water', flag: null, requires: 'water_trade', cast: [['economy', ...RULE]], needs: ['docks'], excludes: NOT_UNDER_SIEGE, hooks: [
     { text: 'A boat was cut loose from its mooring in the night and found adrift, unharmed.', needs: ['docks'] },
     { text: 'The best berth has been promised to two masters, and both have paid for it.', needs: ['docks'] },
   ] },
@@ -359,7 +362,8 @@ export const BASE_ISSUES = Object.freeze(/** @type {Array<Omit<ConflictIssue, 'i
     'Someone has been handing out arms by night and will not say on whose word.',
   ] },
   { issue: 'Who holds the keys to the gate at night', stakes: 'Control of coming and going', flag: null, cast: [['military', ...RULE]], needs: ['gate'], hooks: [
-    { text: 'The gate was opened after dark last week, and neither keyholder admits to it.', needs: ['gate'] },
+    { text: 'The gate was opened after dark last week, and neither keyholder admits to it.', needs: ['gate'], excludes: NOT_UNDER_SIEGE },
+    { text: 'The gate was found unbarred one night last week, and neither keyholder admits to it.', twinOf: 'The gate was opened after dark last week, and neither keyholder admits to it.', needs: ['gate'], crisis: ['under_siege'] },
     'A copy of the key has been cut, and the one who cut it remembers who ordered it but is afraid to say.',
   ] },
   { issue: 'Rough handling of local people by the watch', stakes: 'Trust in the watch', flag: null, cast: [['military']], needs: ['watch'], hooks: [
@@ -409,7 +413,7 @@ export const BASE_ISSUES = Object.freeze(/** @type {Array<Omit<ConflictIssue, 'i
     'A man of one side was taken up after the bell while men of the other walked past.',
     'Passes for the night hours are being sold, and nobody admits to signing them.',
   ] },
-  { issue: 'The upkeep of the roads', stakes: 'Common works', flag: null, cast: [[...RULE]], hooks: [
+  { issue: 'The upkeep of the roads', stakes: 'Common works', flag: null, cast: [[...RULE]], excludes: NOT_UNDER_SIEGE, hooks: [
     'A cart went through a rotten plank last week, and the carter means to be paid by someone.',
     'The money for the work was collected a year ago, and the work has not begun.',
   ] },

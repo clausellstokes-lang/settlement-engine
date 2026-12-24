@@ -37,7 +37,7 @@ const IRON = /\biron\b/i;
 export function ironAtHandOf(record) {
   if (!record || typeof record !== 'object') return undefined;
   const chains = /** @type {{ economicState?: { activeChains?: unknown } }} */ (record).economicState?.activeChains;
-  if (Array.isArray(chains) && chains.some((c) => !!c && c.resourceInputKey === 'iron_deposits' && c.resourceInputAvailable === true && WORKING.includes(String(c.status)))) return true;
+  if (Array.isArray(chains) && chains.some((c) => !!c && c.resourceInputKey === 'iron_deposits' && c.resourceInputAvailable === true && (WORKING.includes(String(c.status)) || (c.status === 'impaired' && c.supply?.state === 'short')))) return true;
   const imports = canonImports(/** @type {Parameters<typeof canonImports>[0]} */ (record));
   const brought = imports.some((x) => IRON.test(typeof x === 'string' ? x : String(/** @type {{ name?: unknown, good?: unknown }} */ (x)?.name ?? /** @type {{ good?: unknown }} */ (x)?.good ?? '')));
   if (!brought) return false;

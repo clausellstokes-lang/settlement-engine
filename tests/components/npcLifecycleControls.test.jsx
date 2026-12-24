@@ -41,6 +41,9 @@ vi.mock('../../src/lib/flags.js', () => ({
   flag: (name) => name === 'settlementWorkbench' && mocks.workbench,
 }));
 
+// the Workbench is closed by a constant (CHRONICLE 2): these cases open it by a double of that file
+vi.mock('../../src/components/dossier/settlementWorkbenchOpen.js', () => ({ workbenchOpen: () => mocks.workbench }));
+
 import NpcLifecycleControls, {
   hasNpcLifecycleAction,
 } from '../../src/components/new/NpcLifecycleControls.jsx';

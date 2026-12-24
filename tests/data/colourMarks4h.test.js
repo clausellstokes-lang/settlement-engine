@@ -69,7 +69,9 @@ describe('CENSUS-4h: the colour marks follow the ledger, line for line', () => {
   });
 
   it('the descriptions: the colour column holds exactly the ledger\'s colour texts, live, and declares nothing else', () => {
-    const texts = new Set(colourRows('institutionDescVariants.INSTITUTION_DESC_VARIANTS').map((/** @type {any} */ r) => r.text));
+    const texts = new Set(colourRows('institutionDescVariants.INSTITUTION_DESC_VARIANTS').map((/** @type {any} */ r) => r.text)
+      // a line the ledger marked that has since been given a twin for a siege declares in its set, and is colour no more
+      .filter((/** @type {string} */ t) => !(t in D.DESC_VARIANT_SIBLINGS)));
     const col = /** @type {Record<string, any>} */ (C.DESC_VARIANT_COLOUR_DECLARATIONS);
     expect(new Set(Object.keys(col))).toEqual(texts);
     const live = new Set(Object.values(D.INSTITUTION_DESC_VARIANTS).flat());

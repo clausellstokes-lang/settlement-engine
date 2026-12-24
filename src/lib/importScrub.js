@@ -32,7 +32,7 @@ import { fillBareEditRecords } from '../domain/servedEditRecords.js';
  *   • `scrubImportedEditState` — over the SETTLEMENT (the editor's two private keys).
  *   • `scrubImportedPhantomSeed` — over the SETTLEMENT, on the ACCOUNT import (point 129,
  *     ruling 129-S9): a phantom record's own seed, which the Forge would generate from.
- *   • `scrubImportedSeeds` — over the SETTLEMENT and every version-history SNAPSHOT, on the
+ *   • `scrubImportedSeeds` — over the SETTLEMENT, on the
  *     ACCOUNT import (point 129, ruling 129-S10): the root `_seed`, the phantom's seed, and the
  *     seed keys of `config` and `_config` (`scrubImportedConfigSeedKeys`), so no seed a file
  *     names is one revert away from the live record.
@@ -296,13 +296,11 @@ export function scrubImportedConfigSeedKeys(config) {
 }
 
 /**
- * EVERY SEED A RECORD CAN CARRY INTO A REVERT, DROPPED (point 129, ruling 129-S10).
+ * EVERY SEED A RECORD CAN CARRY INTO THE LIBRARY, DROPPED (point 129, ruling 129-S10).
  *
- * `revertToSnapshotAction` promotes a version-history snapshot onto the live record, so a seed a
- * file wrote into a snapshot reached the live record one click after the import; the campaign
- * content preview forges from the live `_seed` and the history reroll keys its prose on it. This
- * is the live record's seed scrub, applied to a snapshot (and to the live record's two
- * configurations): the root `_seed`, a phantom's own seed, and the seed keys of `config` and
+ * The campaign content preview forges from the live `_seed` and the history reroll keys its prose on
+ * it, so no seed a file wrote may reach the live record. This is the live record's seed scrub, its
+ * two configurations with it: the root `_seed`, a phantom's own seed, and the seed keys of `config` and
  * `_config`. It drops seeds only; nothing is refused.
  *
  * Pure, and REFERENCE-IDENTICAL when the record carries no seed in any of those places.

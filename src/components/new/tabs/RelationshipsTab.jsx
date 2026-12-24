@@ -5,7 +5,7 @@ import { relColor } from '../../../domain/display/relationshipColors.js';
 import { Surface } from '../../organic/Manuscript.jsx';
 import FilterChoice from '../../organic/FilterChoice.jsx';
 import { SectionFold, SectionHead, Entry, ClerksWord, Unfolded, labelWords } from '../../organic/Devices.jsx';
-import { useStore } from '../../../store/index.js';
+import { useLiveCampaigns, useLiveSaves } from '../../dossier/pastPage.js';
 import { NEIGHBOUR_MIRROR_HEADING, neighbourMirrorLines } from '../../../domain/display/neighbourMirror.js';
 import { relationshipsDeskLists } from '../../../domain/display/stateProse/relationshipsDeskRead.js'; // DS-REL-1 · the two lists, assembled ONCE
 import EntityLink from '../../primitives/EntityLink.jsx';
@@ -209,8 +209,8 @@ export function RelationshipsTab({ settlement:r, saveId=null, playerView=false, 
   // dark, the read-model answers an empty list by identity and no Section
   // renders at all. The DM seam is composed HERE from the render path alone
   // (the landed RumorsTab convention): the view and the data, never the tier.
-  const campaigns = useStore(s => s.campaigns);
-  const savedSettlements = useStore(s => s.savedSettlements);
+  const campaigns = useLiveCampaigns();
+  const savedSettlements = useLiveSaves();
   const includeGroundTruth = !playerView && !publicDossier;
   // CULTURE-TRUE 127 (127-33): a link's copy of a person's role prints through the one door, by that person (the partner town's
   // card from the saved towns, where the page holds them)

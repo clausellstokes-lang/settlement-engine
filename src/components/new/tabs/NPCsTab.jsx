@@ -4,7 +4,7 @@ import '../../../styles/organicPeopleRoll.css';
 import { Surface } from '../../organic/Manuscript.jsx';
 import { Fold, Unfolded, GroupLabel, SectionHead, Verb, labelWords } from '../../organic/Devices.jsx';
 import { useStore } from '../../../store/index.js';
-import { flag } from '../../../lib/flags.js';
+import { workbenchOpen } from '../../dossier/settlementWorkbenchOpen.js';
 import CardVoice, { CardRoots } from '../../primitives/CardVoice.jsx';
 import EntityLink from '../../primitives/EntityLink.jsx';
 import { EditableText } from '../../primitives/EditableText.jsx';
@@ -162,7 +162,7 @@ export function Person({ npc, settlement, town, reader, placeNames, canAuthorNpc
     <section ref={focusRef} id={anchor} className="lk-entry lk-people-person">
       <PersonFold folds={folds} summary={summary} open={open}>
         <div className="lk-people-fold">
-          {flag('settlementWorkbench') && canAuthorNpc && npc?.id != null && (
+          {workbenchOpen() && canAuthorNpc && npc?.id != null && (
             <p className="lk-entry__line"><Verb onAction={() => focusEntity?.(String(npc.id))}>Inspect person</Verb></p>
           )}
           {c.publicTraits.map((t, i) => <Line key={`${t.key}-${i}`} label={t.label} title={t.value}><PeopleMentions text={t.value} selfId={selfId} /></Line>)}

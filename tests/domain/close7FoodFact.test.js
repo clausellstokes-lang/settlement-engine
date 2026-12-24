@@ -69,9 +69,10 @@ const fareBranch = (s) => {
 beforeAll(async () => { await loadGenerationLawPayloads(); }, 120000);
 
 describe('(a) red first, by name: no shortage line where the page prints Secure', () => {
-  it('the classing: 24 fare lines, 11 grievances, 2 visitor lines and Dawn Work\'s 8 food lines say people go short', () => {
+  it('the classing: 24 fare lines, 11 grievances, 2 visitor lines and Dawn Work\'s 9 food lines say people go short', () => {
     // 23 and 7 at A2; THE MIRROR (R24d) adds the chair's K2 to the critical fare and K1 to Dawn Work's food branch
-    expect(SHORTAGE.length).toBe(45);
+    // 45 -> 46: Dawn Work's food branch has a line of its own for a siege, and it says that food is counted
+    expect(SHORTAGE.length).toBe(46);
   });
   for (const [corpus, seed] of /** @type {const} */ ([['V', 'dp-city-83'], ['C', 'dp-town-27'], ['C', 'dp-city-12'], ['C', 'dp-metropolis-3'], ['V', 'dp-town-13']])) {
     it(`${corpus} ${seed}`, () => {

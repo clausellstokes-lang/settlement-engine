@@ -11,6 +11,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useStore } from '../store/index.js';
 import { overridesAfterLift, keepRowHides } from '../domain/display/rumorLift.js';
+import { gatherAfter } from '../store/lineAfter.js';
 import { wayOf } from '../components/gallery/shareWay.js';
 import { SHARING as W } from '../copy/sharing.js';
 import { shareErrorWords, SHARE_SETTINGS } from '../copy/shareSettings.js';
@@ -41,6 +42,8 @@ export default function useRumorLiftPress({ saveId, save, settlement }) {
       if (closing && settlement) await savesService.update(saveId, { settlement, memberOverrides: nextOverrides });
       const patch = await updateGalleryMetadata(saveId, { memberOverrides: nextOverrides });
       try { updateSavedSettlement?.(saveId, { gallery_member_overrides: patch.gallery_member_overrides }); } catch { /* non-fatal */ }
+      const hideAll = typeof save.gallery_share_dm === 'boolean' ? !save.gallery_share_dm : null;
+      gatherAfter(useStore.getState, saveId, (m) => m.eyePressed(settlement, address, closing, { overrides: save.gallery_member_overrides, hideAll }, { overrides: patch.gallery_member_overrides, hideAll }, way));
       if (closing && settlement && way !== 'none') {
         try { await updateSharedPage(saveId); } catch {
           if (live.current) { setStale(true); setError(W.updateFailed); }

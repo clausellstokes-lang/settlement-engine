@@ -185,9 +185,9 @@ export const GUIDE_CONTROLS = Object.freeze({
   'Community': 'src/components/OutputContainer.jsx',
   'Save': ['src/components/account/AccountModelPreferenceField.jsx', 'src/copy/townPages.js'],
   'Notes': 'src/components/OutputContainer.jsx',
-  'Take a snapshot': 'src/components/settlement/VersionsTab.jsx',
-  'Restore this snapshot': 'src/components/settlement/VersionsTab.jsx',
-  'Restore': 'src/components/settlement/VersionsTab.jsx',
+  'Take a snapshot': 'src/copy/versions.js',
+  'Preview': 'src/copy/versions.js',
+  'Restore': 'src/copy/versions.js',
   'NPCs': 'src/components/OutputContainer.jsx',
   'Power': 'src/components/OutputContainer.jsx',
   'Institutions': ['src/components/OutputContainer.jsx', 'src/components/generate/LayeredConfigurationPanel.jsx'],
@@ -357,7 +357,7 @@ export const DOSSIER_TAB_GROUPS = Object.freeze([
     ['dm_notes', 'DM notes', 'Your own. No reader sees them, and no AI is sent them.'],
     ['ai_notes', 'Campaign context', 'What an AI should know of your campaign when it narrates a settlement in prose. It is sent with every narration, and may show in it.'],
     ['chronicle', 'Chronicle', 'Every change you make to the settlement, with its date and time.'],
-    ['versions', 'Versions', 'The snapshots you take, and the way back to each.'],
+    ['versions', 'Versions', 'A version from every day you change the settlement, and the way back to each.'],
   ]},
 ]);
 
@@ -404,11 +404,10 @@ function ChangeSettlement() {
       <div className="guide-group">
         <SubHead>Take back a change</SubHead>
         <p>Under <Q>Actions</Q>, <Q>Undo</Q> takes back your last change. The line then reads <Q>Redo</Q> until you change something else. An eye is taken back by pressing it again.</p>
-        <p><Q>Undo</Q> lasts until you close or reload the site. To go back later, or further, take a snapshot first.</p>
-        <ol className="guide-steps">
-          <Step>Open <Q>Notes</Q>, then <Q>Versions</Q>, and press <Q>Take a snapshot</Q>.</Step>
-          <Step>To go back, press <Q>Restore this snapshot</Q> there, then <Q>Restore</Q>. Going back leaves your own words, your notes and what you have hidden as they are now.</Step>
-        </ol>
+        <p><Q>Undo</Q> lasts until you close or reload the site.</p>
+        <p>On every day you change a settlement, a version of it is kept at 9 a.m. Eastern, and each one stays for 30 days. You find them on the <Q>Versions</Q> page of its <Q>Notes</Q>. To keep one yourself, press <Q>Take a snapshot</Q> under <Q>Actions</Q> there.</p>
+        <p>Choose a version and press <Q>Preview</Q> to walk through the settlement as it was. <Q>Restore</Q> brings it back: every page, every person and your own words. Your notes, and what you share, stay as they are. Whatever you had hidden stays hidden.</p>
+        <p>Changed your mind? <Q>Undo</Q> takes the restore back until you change something else or close the site.</p>
       </div>
       <div className="guide-group">
         <SubHead>Change a text</SubHead>

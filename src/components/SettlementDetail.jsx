@@ -19,12 +19,13 @@ import { setViewStateTitle } from '../lib/seo.js';
 import { flag } from '../lib/flags.js'; import { SESSION_VIEW_SHOWN } from '../config/sessionView.js';
 // The shared export seam (campaign assembly + faith premium gate) — one
 // resolver for BOTH export formats so PDF and Foundry can never drift.
-import { resolveExportSeam } from './settlementDetail/resolveExportSeam.js'; import { shareAskedOnArrival, forgetShareAsk } from './settlementDetail/shareOnArrival.js'; import { usePreviewPage } from './settlementDetail/usePreviewPage.js'; import ReaderPreview from './gallery/ReaderPreview.jsx';
+import { resolveExportSeam } from './settlementDetail/resolveExportSeam.js'; import { shareAskedOnArrival, forgetShareAsk } from './settlementDetail/shareOnArrival.js'; import { usePreviewPage } from './settlementDetail/usePreviewPage.js'; import ReaderPreview from './gallery/ReaderPreview.jsx'; import { useVersionPage } from './settlementDetail/useVersionPage.js'; import { VERSIONS } from '../copy/versions.js';
 import { viewerCanAuthor } from '../lib/viewerAuthority.js';
 import { useStore } from '../store/index.js'; import { marksHiddenOf } from '../store/displayPrefsSlice.js'; import { shownCustomTraditions } from '../lib/customContentDraw.js';
 
 // W-Session — the distraction-free run-of-play takeover. Lazy like TableView:
 // the chunk loads only when the DM actually opens it (zero first-paint bytes).
+const VersionPreview = lazy(() => import('./settlement/VersionPreview.jsx')); // VERSIONS: the whole dossier once more, loaded with the press
 const SessionMode = lazy(() => import('./session/SessionMode.jsx'));
 // The dossier body + phase-aware NextActionRail two-column dossier hero
 // (RESTORED @ S2r-a) is extracted to its own component to keep this surface
@@ -58,8 +59,8 @@ import { formatDate } from './gallery/galleryUtils.js'; // the Gallery's day for
 // EDIT MODE ON THE MAKER'S OWN PAGE (EDIT KIT 1, unit K1): its one state, provided here and on no other page.
 import { EditKitContext } from './editKit/EditKitContext.jsx';
 import { HookNamesContext } from './dossier/HookNamesContext.jsx';
-import { hookNamesOf } from '../domain/dossier/hookNames.js';
-import { asOneChange, rememberChange } from '../store/lastChange.js';
+import { hookNamesOf } from '../domain/dossier/hookNames.js'; import { handHookNames } from './changeLog/pagesReader.js';
+import { asOneChange, rememberChange, writeLine } from '../store/lastChange.js'; import { noteStood } from '../store/stoodBefore.js'; import { gatherAfter } from '../store/lineAfter.js';
 import { useEditKitState, editKitOwnerOf, sharingWayOf, secretsSwitchOf } from './editKit/editKitState.js';
 
 // §67.2: the copy that stood here carried the canonical VALUES but was missing
@@ -180,6 +181,7 @@ export default function SettlementDetail({
   // this, the OutputContainer's narrative chrome would show "Generate"
   // for a save that already has a narrative on disk.
   const saveId = detail?.saveData?.id || null;
+  const versionPage = useVersionPage(saveId); // VERSIONS: a version's preview stands where the page stood
   const previewPage = usePreviewPage(saveId); // EDIT PAGE 6, (V): the maker's preview stands where the page stood
   const hydrateAiFromSave = useStore(s => s.hydrateAiFromSave);
   const revertCurrentToRaw = useStore(s => s.revertCurrentToRaw);
@@ -280,13 +282,15 @@ export default function SettlementDetail({
   useEffect(() => { if (savedName && detailName && savedName !== detailName) setDetail(d => renameDetailSettlement(d, savedName)); }, [savedName, detailName, setDetail]);
   const editKitState = useEditKitState({ owner: editKitOwner, signedIn: authenticatedOwnerId != null, onSignIn: () => openSignIn?.(true), sharing: editKitSharing,
     saveId, overrides: liveSaveEntry?.gallery_member_overrides,
-    edits: liveSaveEntry?.dossier_edits, record: currentSettlement, updateSavedSettlement, onChanged: rememberPart });
+    edits: liveSaveEntry?.dossier_edits, record: currentSettlement, updateSavedSettlement, onChanged: rememberPart,
+    onEye: React.useCallback(({ address, hide, before, after, way }) => gatherAfter(useStore.getState, saveId, (m) => m.eyePressed(currentSettlement, address, hide, before, after, way)), [saveId, currentSettlement]) });
   // the paid full editor and Edit mode never stand together: while the full editor is open, Edit mode's marks are off
   // and while the maker has put the marks away ("Hide marks" in the bookmark), the page reads clean: no eye, no quill, no sign
   const marksHidden = useStore(s => marksHiddenOf(s.displayPrefs));
   const editKit = React.useMemo(() => ((editMode || phone || marksHidden) && editKitState.editing ? { ...editKitState, editing: false, marksHidden } : editKitState), [editMode, phone, marksHidden, editKitState]);
   // THE HOOK THAT NAMES SOMEONE OF THE TOWN (the owner, 2026-12-21; HOOKS 2): drawn here, on the maker's own page alone, from the maker's own record; never stored, never served
-  const hookNames = React.useMemo(() => hookNamesOf(currentSettlement), [currentSettlement]);
+  const hookNames = React.useMemo(() => hookNamesOf(currentSettlement), [currentSettlement]); useEffect(() => handHookNames(hookNamesOf), []);
+  const hookNamesThen = React.useMemo(() => (versionPage.shown ? hookNamesOf(versionPage.shown.state.settlement) : null), [versionPage.shown]); // in a version's preview, by its own record
   const network = currentSettlement?.neighbourNetwork || [];
   const chronicleEntries = liveSaveEntry?.aiData?.chronicle;
 
@@ -351,12 +355,12 @@ export default function SettlementDetail({
     const trimmed = String(newName || '').trim();
     if (!saveId || !trimmed) return;
     const before = String(liveSaveEntry?.settlement?.name || liveSaveEntry?.name || '');
-    const named = liveSaveEntry?.settlement;
+    const named = liveSaveEntry?.settlement; noteStood(useStore.getState, saveId);
     // UNDO 1: held once it has landed; R119: the maker's words beside the record take the new name as halves of the same change
-    renameSettlement(saveId, trimmed, (landing) => landing.then(ok => ok && before && asOneChange(async () => {
+    renameSettlement(saveId, trimmed, (landing, waits) => landing.then(ok => (!ok && before && waits?.() ? writeLine(useStore.getState, String(saveId), [{ road: 'name', before, after: trimmed }]) : null) || (ok && before && asOneChange(async () => {
       remember({ road: 'name', before, after: trimmed });
       await (await import('./editKit/namesFollow.js')).wordsFollowTheTown(useStore.getState, fn => useStore.setState(fn), saveId, named, before, trimmed);
-    })).catch(() => {}));
+    }))).catch(() => {}));
     setDetail(d => renameDetailSettlement(d, trimmed));
   };
 
@@ -480,6 +484,7 @@ export default function SettlementDetail({
 
     // "PREVIEW AS READER" (EDIT PAGE 6, (V1), (V2)): the reader's page of the server's answer alone; the maker's page is not drawn
     if (previewPage.preview) return <ReaderPreview way={previewPage.preview.way} dossier={previewPage.preview.dossier} onExit={previewPage.exit} />;
+    if (versionPage.shown) return <Suspense fallback={<div role="status" style={{ padding: 20, textAlign: 'center' }}>{VERSIONS.opening}</div>}><VersionPreview shown={versionPage.shown} hookNames={hookNamesThen} onExit={versionPage.exit} /></Suspense>;
     return<EditKitContext.Provider value={editKit}><HookNamesContext.Provider value={hookNames}><div data-testid="settlement-detail" data-edit-kit={editKit.editing ? 'on' : undefined}>
       {/* Local keyframe so the export-button spinner animates even when
           OutputContainer (which also defines @keyframes spin) isn't mounted. */}
@@ -541,7 +546,7 @@ export default function SettlementDetail({
         // Owner order (2026-07-22): the relocated header verbs feed the Actions rail.
         openSessionMode={sessionModeShown ? () => setSessionOpen(true) : undefined}
         exportImage={handleExportImage}
-        arriveAt={saveId && (shareOnArrival || previewPage.toSharing) ? 'community_sharing' : null}
+        arriveAt={saveId && (shareOnArrival || previewPage.toSharing) ? 'community_sharing' : null} opensOn={versionPage.toVersions ? 'versions' : null}
         galleryPublished={!!liveSaveEntry?.is_public} listing={liveSaveEntry}
         exportAllowed={exportAccess.allowed}
         onRemoveNarration={removeNarration}

@@ -1468,7 +1468,7 @@ export const HISTORICAL_EVENTS_DATA = [
     description: 'The {route_type} trade the settlement was built upon failed, and the wealth it once carried drained away within a few hard years',
     factions: ['Displaced traders', 'Workers left without wages', 'Rivals who profited from the diversion'],
     plotHooks: [
-      'The route could be reopened, but someone with power prefers it stay closed',
+      { text: 'The route could be reopened, but someone with power prefers it stay closed', excludes: ['crisis: under_siege'] },
       'A caravan master swears the collapse was arranged, and kept the correspondence to prove it',
       'An old contract still obliges a distant partner to trade here, if anyone can enforce it',
     ],
@@ -1476,10 +1476,14 @@ export const HISTORICAL_EVENTS_DATA = [
     byMemory: { unanchored: { description: 'Whether the trade the settlement lives on is about to fail is the quarrel of the day: some see buyers going elsewhere, others see nothing but rumour',
         factions: ['Traders who fear the buyers are going elsewhere', 'Workers afraid for their wages', 'Rivals who would gain if the trade moved'],
         plotHooks: [
-          'Someone with power would rather the trade went elsewhere, and is quietly making it harder',
-          'A trader swears a rival is spreading rumours to drive the buyers away, and has the letters to prove it',
+          { text: 'Someone with power would rather the trade went elsewhere, and is quietly making it harder', excludes: ['crisis: under_siege'] },
+          { text: 'A trader swears a rival is spreading rumours to drive the buyers away, and has the letters to prove it', excludes: ['crisis: under_siege'] },
           'An old contract obliges a distant partner to trade here, if anyone can enforce it',
-        ] } },
+          { text: 'Someone with power is already bargaining in secret over who gets the trade when the siege ends', needs: ['crisis: under_siege'] },
+        ] },
+      // the words while a siege stands (tensionByMemory's `besieged`): the trade has stopped, so nobody asks whether it is about to
+      besieged: { description: 'Who is to blame for the trade that has stopped is the quarrel of the day, and nobody agrees on what should have been done',
+        factions: ['Traders who fear the buyers will not come back', 'Workers without wages', 'Those who hold the last goods'] } },
     severity: ['major'],
   },
   {
@@ -1684,7 +1688,8 @@ export const HISTORICAL_EVENTS_DATA = [
     ],
     // TAIL-HISTORY Y13 (the chair's ruling, 2026-11-15: Y5 widened to every type; READ-ALL's aftermath shape): the words where the timeline holds no event of this type (generators/history/tensionByMemory.js :: tensionByMemory): a live quarrel, present tense, no past event (VETOABLE wording, the owner's)
     byMemory: { unanchored: { description: 'A dispute over the terms of trade with a partner settlement is souring, and it touches every merchant and every purse in the place',
-        factions: ['Merchants who trade with the partner', 'Those who want new partners', 'Authorities caught between them'] } },
+        factions: ['Merchants who trade with the partner', 'Those who want new partners', 'Authorities caught between them'] },
+      besieged: { description: 'A dispute over the terms of trade with a partner settlement was still open when the roads closed, and the merchants go on arguing it inside' } },
     severity: ['minor', 'major'],
   },
 ]

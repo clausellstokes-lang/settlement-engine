@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-24T09:03:58.945Z",
+  "generatedAt": "2026-12-24T10:52:41.998Z",
   "entry": "src/domain/aiGrounding.js",
-  "sourceHash": "230fd0d2f5ae4462",
+  "sourceHash": "c7bd98a6036c3133",
   "inputs": [
     "../q3/node_modules/seedrandom/seedrandom.js",
     "src/data/bandLadders.js",
@@ -100,7 +100,6 @@
     "src/domain/display/pluralPowerName.js",
     "src/domain/display/poolSpelling.js",
     "src/domain/display/powerSentenceName.js",
-    "src/domain/display/priceLines.js",
     "src/domain/display/priceWords.js",
     "src/domain/display/resourceDisplayName.js",
     "src/domain/display/stateProse/stateProseKernel.js",
@@ -220,6 +219,7 @@
     "src/domain/people/stressPowerFaces.js",
     "src/domain/prosperityRank.js",
     "src/domain/region/deriveRegionalState.js",
+    "src/domain/region/edgeId.js",
     "src/domain/region/goodsCatalog.js",
     "src/domain/region/graph.js",
     "src/domain/regionalGraph.js",

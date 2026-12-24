@@ -1,6 +1,9 @@
 /** valueNames.js - plain names for the values, tasks and jobs that come from the database as codes. */
 import { SIZE_LABEL } from '../../../config/tierFacts.js';
 
+const SHARES = Object.freeze({ none: 'None', under_10: 'Under 10%', '10_to_24': '10 to 24%', '25_to_49': '25 to 49%', '50_or_more': 'Half or more' });
+const COUNTS = Object.freeze({ '3_to_5': '3 to 5', '6_or_more': '6 or more' });
+
 /** @type {Readonly<Record<string, Readonly<Record<string, string>>>>} */
 const VALUES = Object.freeze({
   size: SIZE_LABEL,
@@ -10,6 +13,13 @@ const VALUES = Object.freeze({
   culture: { east_asian: 'East Asian', south_asian: 'South Asian', west_african: 'West African', east_african: 'East African' },
   age: { new: 'Newly founded', under_50: 'Under 50 years', '50_to_199': '50 to 199 years', '200_to_499': '200 to 499 years', '500_or_more': '500 years or more' },
   resources: { left: 'Left to the forge' },
+  // how a settlement stands (forgedValues.js :: BALANCE_VALUES); a word without a row here is printed as the site prints it
+  dearer: SHARES, cheaper: SHARES, stopped: COUNTS, short: COUNTS, bought: COUNTS, conflicts: COUNTS,
+  top_price: { quarter_more: 'A quarter more', half_more: 'One and a half times' },
+  food: { deficit_active_famine: 'Active famine', import_dependent: 'Import-dependent' },
+  defence: { well_defended: 'Well-defended' }, strongest: { labor: 'Labour' },
+  lead: { far: 'Far ahead', alone: 'The only one' },
+  unity: { gains: 'Gains by it', loses: 'Loses by it' },
   // the page and the field as they stand on the page (domain/editKit/partFields.js; copy/townPages.js)
   suggestion: {
     founding_reason: 'Founding: origin', founding_founded_by: 'Founding: founded by', founding_initial_challenge: 'Founding: early trial', founding_overcoming: 'Founding: how it survived', founding_stress_note: 'Founding: note on the crisis',
@@ -23,6 +33,12 @@ const VALUES = Object.freeze({
     npc_secret: 'NPC: secret', npc_presentation: 'NPC: how they deal', npc_hook: 'NPC: hook', npc_constraint: 'NPC: constraint',
   },
 });
+/** The tables of "Balance", in their order. @type {Readonly<Record<string, string>>} */
+export const BALANCE_NAMES = Object.freeze({
+  dearer: 'Prices above the usual', cheaper: 'Prices below the usual', top_price: 'Highest price', stopped: 'Institutions stopped', short: 'Institutions short of something',
+  bought: 'Trade dependent institutions', prosperity: 'Prosperity', health: 'Health', food: 'Food security', safety: 'Safety', defence: 'Defence', legitimacy: 'Legitimacy',
+  strongest: 'Strongest power', lead: 'Its lead over the second', unity: 'Its people’s unity', conflicts: 'Conflicts between powers',
+});
 /** @type {Readonly<Record<string, string>>} */
 const TASKS = Object.freeze({ narrative: 'Narration', dailyLife: 'Daily life', progression: 'Account of progress' });
 /** @type {Readonly<Record<string, string>>} */
@@ -30,7 +46,10 @@ const JOBS = Object.freeze({
   'account-deletions-daily': 'Accounts due for deletion', 'account-deletion-cleanup-hourly': 'What is left of deleted accounts', 'analytics-prune-monthly': 'Old usage records deleted (monthly)',
   'analytics-rollup-daily': 'Usage cohorts of the day', 'usage-totals-daily': 'Usage totals of the day', 'client-error-events-prune-daily': 'Old crash reports deleted', 'credit-balance-reconcile-daily': 'Credit balances checked',
   'founder-transfer-due': 'Founders’ chairs due to pass on', 'operator-message-delivery-five-minute': 'Messages delivered', 'payment-refund-recovery-five-minute': 'Refunds recovered',
-  'pricing-resync-nightly': 'AI prices read again', 'retention-warning-nightly': 'Warnings before saved settlements are deleted',
+  'cleanup-ai-generate-rate-limits': 'Old AI limits cleared', 'cleanup-ai-spend-reservations': 'Old AI spending holds cleared', 'cleanup-dossier-verify-rate-limits': 'Old purchase check limits cleared',
+  'cleanup-email-rate-limits': 'Old email limits cleared', 'cleanup-recovery-rate-limits': 'Old account recovery limits cleared', 'cleanup-token-buckets': 'Old request limits cleared',
+  'cleanup-user-action-rate-limits': 'Old limits on actions cleared', 'purge-dossier-purchases': 'Old settlement purchases deleted', 'purge-expired-plan-assets': 'What ended plans no longer hold deleted',
+  'settlement-versions-daily': 'Versions of the day kept', 'pricing-resync-nightly': 'AI prices read again', 'retention-warning-nightly': 'Warnings before saved settlements are deleted',
 });
 
 /** @param {Readonly<Record<string, string>>|undefined} map @param {string} code */
@@ -42,5 +61,7 @@ const words = (code) => { const t = code.replace(/[_-]+/g, ' ').trim(); return t
 export const valueName = (field, value) => own(own(/** @type {any} */ (VALUES), field), String(value ?? '')) || words(String(value ?? ''));
 /** @param {unknown} code */
 export const taskName = (code) => own(TASKS, String(code ?? '')) || (code === 'few' ? 'Fewer than three people' : words(String(code ?? '')));
+/** @param {unknown} code */
+export const hasJobName = (code) => own(JOBS, String(code ?? '')) !== undefined;
 /** @param {unknown} code */
 export const jobName = (code) => own(JOBS, String(code ?? '')) || words(String(code ?? ''));
