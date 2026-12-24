@@ -222,6 +222,11 @@ export const STRESS_TYPE_MAP = {
  * @type {Readonly<Record<string, ReadonlyArray<Readonly<{ text: string, needs?: string[], excludes?: string[], twinOf?: string }>>>>}
  */
 export const STRESS_TYPE_SIBLINGS = Object.freeze({
+  // a siege from the land leaves a port its sea: a little still comes in by water
+  [STRESS_TYPE_MAP.under_siege.viabilityNote]: Object.freeze([
+    Object.freeze({ text: STRESS_TYPE_MAP.under_siege.viabilityNote, excludes: ['route: port'] }),
+    Object.freeze({ text: 'Trade by road and gate has stopped, little comes in by sea, only part of the usual food is still produced here, and everything now turns on how long the food and water last.', twinOf: STRESS_TYPE_MAP.under_siege.viabilityNote, needs: ['route: port'] }),
+  ]),
   // W2-FIX-DATA-7 (2026-11-13; CENSUS-2 kind a, the famine's grain merchant in 25 census towns, every one a thorp or a
   // hamlet): the hook's "A grain merchant" is the slot `crisisHooks.js :: CRISIS_HOOK_SLOTS` fills with the lever's holder,
   // and the lever is a person only where a mill stands (the miller, or a market's trader); where none stands it is the
