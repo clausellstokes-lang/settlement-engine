@@ -61,7 +61,7 @@ export function Services({ settlement, chapter = null, narrativeMode, vm, stateP
   const cats = SERVICE_KINDS
     .map(k => ({ key: k, items: orderByName(normalizeServiceList(available[k]), (svc) => svcLabel(svc, settlement)) }))
     .filter(c => c.items.length > 0);
-  const priceOf = pricesShownOf(settlement);
+  const priceOf = pricesSaidOf(settlement);
   const ordinaryLine = ordinaryTimesOnPage(settlement, [
     ...cats.flatMap((c) => c.items).filter((svc) => svc && typeof svc === 'object').map((svc) => /** @type {const} */ (['service', svc])),
   ]);
@@ -145,9 +145,10 @@ function CategoryCard({ cat, town, priceOf }) {
         {cat.items.map((svc, i) => {
           // §14: a custom service carries the print's custom mark "*".
           const custom = svc && typeof svc === 'object' && (svc.custom === true || svc.source === 'custom');
-          // AR-14: after the door word, the venture's mark the page gives the row, in its words; then its price, where it isn't the usual one
-          const marks = custom ? [] : [svc && typeof svc === 'object' ? stoppedWordOnPage(town, 'service', svc) : null, ventureMarkOnPill(town, svc)];
-          const price = unusualPriceWord(priceOf, svc);
+          // AR-14: after the door word, the venture's mark the page gives the row, in its words; then its price and the reason, where it isn't the usual one
+          const priceSaid = priceOf?.(svc);
+          const marks = custom ? [] : [svc && typeof svc === 'object' && !priceSaid?.saysLack ? stoppedWordOnPage(town, 'service', svc) : null, ventureMarkOnPill(town, svc)];
+          const price = priceSaid?.words ?? null;
           const word = [...marks.map((mark) => (price ? mark?.replace(/\.$/, '') : mark)), price].filter(Boolean).join(', ');
           return (
             <Pill key={`svc-${cat.key}-${i}`} tone={cat.key === 'criminal' ? 'bad' : 'ink'}>
@@ -189,4 +190,4 @@ import { servicesShownOf } from '../../domain/display/townOffers.js'; // BH: the
 import { deriveNotableAbsences } from '../../domain/display/servicesDisplay.js'; // BH: the absences read off the list the chapter prints
 import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 31: the print in the order of its page; at the end of the file, so no cited line moves
 import { lineBritish } from '../../domain/display/servicesLineBritish.js'; // a service's own name in the one spelling (row 335); at the end of the file, so no cited line moves
-import { USUAL_UNLESS_GIVEN, pricesShownOf, unusualPriceWord } from '../../domain/display/priceShown.js'; // at the end of the file, so no cited line moves
+import { USUAL_UNLESS_GIVEN, pricesSaidOf } from '../../domain/display/priceShown.js'; // at the end of the file, so no cited line moves

@@ -309,9 +309,10 @@ function servicesPage(vm, settlement = vm.raw) {
   const kinds = orderByName(Object.keys(available).filter(k => Array.isArray(available[k]) && available[k].length > 0), kindName);
   const rows = kinds.flatMap(k => available[k]).filter(svc => svc && typeof svc === 'object');
   const ordinaryLine = ordinaryTimesOnPage(settlement, rows.map(svc => /** @type {const} */ (['service', svc])));
-  const priceOf = pricesShownOf(settlement);
+  const priceOf = pricesSaidOf(settlement);
   const offered = (/** @type {any} */ svc) => {
-    const word = [typeof svc === 'object' ? markWordOnPage(settlement, 'service', svc) : null, unusualPriceWord(priceOf, svc)].filter(Boolean).join(', ');
+    const price = priceOf?.(svc);
+    const word = [typeof svc === 'object' && !price?.saysLack ? markWordOnPage(settlement, 'service', svc) : null, price?.words].filter(Boolean).join(', ');
     return `${institutionDisplayNameShownIn(typeof svc === 'string' ? svc : svc?.name || svc?.institution || '', settlement)}${word ? ` (${word})` : ''}`;
   };
   const absent = deriveNotableAbsences(s.tier, available);
@@ -696,7 +697,7 @@ function chainRowsInOrder(rows) {
 
 import { groupPlotHooksBySourcePage } from '../domain/dossier/plotHooks.js'; // row 1594: the one grouping of the hooks
 import { servicesShownOf } from '../domain/display/townOffers.js'; // row 1584: the rows the page and the book list
-import { USUAL_UNLESS_GIVEN, pricesShownOf, unusualPriceWord } from '../domain/display/priceShown.js';
+import { USUAL_UNLESS_GIVEN, pricesSaidOf } from '../domain/display/priceShown.js';
 import { deriveDailyLifeSlot, DAILY_LIFE_EMPTY_SLOT_TEXT, DAILY_LIFE_PAGE_SLOTS } from '../domain/dailyLife.js'; // row 1586
 import { churchLineShown, titleShownIn } from '../domain/display/churchLinesElsewhere.js'; // rows 1583, 1587: by culture
 import { powerNameWithArticle, withPowerSentenceNames } from '../domain/display/powerSentenceName.js';

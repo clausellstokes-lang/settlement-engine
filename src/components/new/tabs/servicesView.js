@@ -69,15 +69,15 @@ export function billOf(settlement, services) {
   const markedFrom = new WeakMap(); // a marked row -> the row it was made of, which the price and the pill are read from
   /** @param {any} svc @param {Set<any>} [again] the rows whose failing house has said its whole mark above (`failingSaidAbove`) */
   const shown = (svc, again) => {
-    if (!markOf(svc)) return svc;
+    if (!markOf(svc) || priceOf(svc)?.saysLack) return svc; // a lack that the price's reason says is said there
     const marked = { ...svc, desc: markedDescription(again?.has(svc) ? FAILING_MARK_AGAIN : markOf(svc), serviceLinePrinted(svc.desc)) };
     markedFrom.set(marked, svc);
     return marked;
   };
   /** "Trade dependent" beside the name of a service that depends on an input brought in; null for any other. @param {any} svc */
   const pillOf = (svc) => supplyOfRow(settlement, 'service', markedFrom.get(svc) ?? svc, crises)?.pill ?? null;
-  const prices = pricesShownOf(settlement);
-  /** The step an entry's price stands at; null where it has none. @param {any} svc */
+  const prices = pricesSaidOf(settlement);
+  /** What an entry says of its price; null where it has none. @param {any} svc */
   const priceOf = (svc) => prices?.(markedFrom.get(svc) ?? svc) ?? null;
   /**
    * X-50 beside D-6 (the twenty-sixth chair's ruling, 2026-12-23): every row of a failing house wears the mark, and the
@@ -121,7 +121,7 @@ export function billOf(settlement, services) {
 // ── 4 · one row's reads ──
 /**
  * @param {any} svc the row as the bill hands it (its description marked where a crisis stops it, or it lacks what it needs)
- * @param {{ priceOf?: (svc: any) => import('../../../domain/display/priceWords.js').PriceStep | null, pillOf?: (svc: any) => string | null }} reads the bill's own
+ * @param {{ priceOf?: (svc: any) => import('../../../domain/display/priceShown.js').PriceSaid | null, pillOf?: (svc: any) => string | null }} reads the bill's own
  * @param {any} [record] the page's record: the row's name prints through the door
  */
 export function rowOf(svc, { priceOf, pillOf }, record) {
@@ -130,8 +130,7 @@ export function rowOf(svc, { priceOf, pillOf }, record) {
   const inst = typeof svc === 'object' ? (svc.institution || '') : '';
   const provider = SERVICE_PROVENANCE_SENTINELS.includes(inst) ? '' : inst;
   const isCustom = typeof svc === 'object' && (svc.custom === true || svc.source === 'custom');
-  const step = priceOf?.(svc) ?? null;
-  return { displayName: lineBritish(institutionDisplayNameShownIn(name, record)), desc, provider, isCustom, status: pillOf?.(svc) ?? null, price: step && priceLine(step) };
+  return { displayName: lineBritish(institutionDisplayNameShownIn(name, record)), desc, provider, isCustom, status: pillOf?.(svc) ?? null, price: priceOf?.(svc)?.line ?? null };
 }
 import { lineBritish } from '../../../domain/display/servicesLineBritish.js'; // a service's own name in the one spelling (row 335); at the end of the file, so no cited line moves
-import { priceLine, pricesShownOf } from '../../../domain/display/priceShown.js'; // at the end of the file, so no cited line moves
+import { pricesSaidOf } from '../../../domain/display/priceShown.js'; // at the end of the file, so no cited line moves

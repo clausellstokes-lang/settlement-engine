@@ -28,11 +28,11 @@ describe('a settlement with prices laid on it', () => {
   };
   it('stores what the account stores, and leaves the settlement given as it was', () => {
     const s = pricedTown(town, { wares: { ale: 'usual', bread: 'double', grain: 'half_more' }, services: [{ name: 'Fresh bread', step: 'double' }],
-      offers: [{ name: 'Spell scrolls', institution: 'Scroll scribe', step: 'half' }] });
-    expect(s.availableServices.food).toEqual([{ name: 'Fresh bread', institution: 'Bakery', price: 'double' }, { name: 'Fresh meat', institution: 'Butcher' }]);
+      offers: [{ name: 'Spell scrolls', institution: 'Scroll scribe', step: 'half' }], whys: { grain: 'short:grain' } });
+    expect(s.availableServices.food).toEqual([{ name: 'Fresh bread', institution: 'Bakery', price: 'double', why: 'short' }, { name: 'Fresh meat', institution: 'Butcher' }]);
     expect(s.availableServices.legal[0].price).toBe(NO_PRICE);
-    expect(s.economicState).toEqual({ prosperity: 'Poor', priceSteps: [{ ware: 'grain', step: 'half_more' }, { ware: 'bread', step: 'double' }],
-      offerSteps: [{ name: 'Spell scrolls', institution: 'Scroll scribe', step: 'half' }] });
+    expect(s.economicState).toEqual({ prosperity: 'Poor', priceSteps: [{ ware: 'grain', step: 'half_more', why: 'short:grain' }, { ware: 'bread', step: 'double', why: 'short' }],
+      offerSteps: [{ name: 'Spell scrolls', institution: 'Scroll scribe', step: 'half', why: 'much' }] });
     expect(hasGoodsAccount(s)).toBe(true);
     expect(hasGoodsAccount(town)).toBe(false);
     expect(town.economicState).toEqual({ prosperity: 'Poor' });

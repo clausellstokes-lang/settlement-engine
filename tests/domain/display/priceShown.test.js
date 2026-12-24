@@ -2,12 +2,12 @@
  * priceShown.test.js: what an entry of Services costs, as a page states it (`src/domain/display/priceShown.js`).
  *
  * THIS FILE REDS WHEN an entry with a price is given none or the wrong one; when an entry nobody pays for, one the page marks "Stopped"
- * or an abandoned venture's is given a price; or when a settlement of an earlier law is given any.
+ * or an abandoned venture's is given a price; when an unusual price has no reason after it, a usual one has any, or an entry says one thing twice; or when a settlement of an earlier law is given any.
  */
 import { beforeAll, describe, expect, test } from 'vitest';
 import { PRICE_STEPS, PRICE_WORDS } from '../../../src/domain/display/priceWords.js';
-import { priceLine, pricesShownOf, unusualPriceWord } from '../../../src/domain/display/priceShown.js';
-import { rowStoppedBy, STOPPED_WORD } from '../../../src/domain/display/crisisStoppedRow.js';
+import { pricesSaidOf, pricesShownOf } from '../../../src/domain/display/priceShown.js';
+import { rowStoppedBy, serviceRowDependence, STOPPED_WORD } from '../../../src/domain/display/crisisStoppedRow.js';
 import { servicesShownOf } from '../../../src/domain/display/townOffers.js';
 import { pricedTown } from '../../helpers/pricedTown.js';
 import { forgedTown } from '../../helpers/forgedForPrices.js';
@@ -20,14 +20,15 @@ const rowNamed = (town, name) => shownRows(town).find((r) => (r.storedName ?? r.
 
 describe('an entry\'s price', () => {
   test('the seven words, each after "Price: "', () => {
-    expect(PRICE_STEPS.map(priceLine)).toEqual(['half', 'a quarter less', 'usual', 'a quarter more', 'one and a half times the usual', 'double', 'triple'].map((w) => `Price: ${w}`));
+    const saidOf = pricesSaidOf(pricedTown(calm));
+    expect(PRICE_STEPS.map((price) => saidOf({ name: 'Fresh bread', price }).line)).toEqual(['half', 'a quarter less', 'usual', 'a quarter more', 'one and a half times the usual', 'double', 'triple'].map((w) => `Price: ${w}`));
   });
 
   test('a stored row reads its own step, one with none is at its usual price, and one nobody pays for has no price', () => {
     const town = pricedTown(calm, { services: [{ name: 'Fresh bread', step: 'double' }] });
     const priceOf = pricesShownOf(town);
     expect(['Fresh bread', 'Fresh meat', 'Night patrol'].map((n) => priceOf(rowNamed(town, n)))).toEqual(['double', 'usual', null]);
-    expect(['Fresh bread', 'Fresh meat', 'Night patrol'].map((n) => unusualPriceWord(priceOf, rowNamed(town, n)))).toEqual([PRICE_WORDS.double, null, null]);
+    expect(['Fresh bread', 'Fresh meat', 'Night patrol'].map((n) => pricesSaidOf(town)(rowNamed(town, n))?.words ?? null)).toEqual([`${PRICE_WORDS.double}, there is too little of it`, null, null]);
   });
 
   test('an entry the page derives reads the economy\'s steps by its name and institution', () => {
@@ -55,6 +56,26 @@ describe('an entry\'s price', () => {
       early.config._fortuneLawVersion = law; if (early._config) early._config._fortuneLawVersion = law;
       expect(pricesShownOf(early)).toBeNull();
     }
-    expect([pricesShownOf(null), pricesShownOf([]), unusualPriceWord(null, { name: 'Fresh bread', price: 'double' })]).toEqual([null, null, null]);
+    expect([pricesShownOf(null), pricesShownOf([]), pricesSaidOf(null)]).toEqual([null, null, null]);
+  });
+
+  test('an unusual price has its reason after it, in the same line; a usual one has none, whatever the record stores', () => {
+    const saidOf = pricesSaidOf(pricedTown(calm));
+    expect(saidOf({ name: 'Fresh bread', price: 'double', why: 'short:grain' })).toMatchObject({ line: 'Price: double. Short of grain.', words: 'double, short of grain' });
+    expect(saidOf({ name: 'Fresh bread', why: 'short:grain' })).toMatchObject({ line: 'Price: usual', words: null });
+    expect(saidOf({ name: 'Fresh bread', price: 'half', why: 'no such key' })).toMatchObject({ line: 'Price: half', words: 'half' });
+  });
+
+  test('a lack the reason names is said once, with the price; a lack it does not name keeps its mark', () => {
+    const town = pricedTown(calm);
+    const smith = shownRows(town).find((r) => /smith/i.test(String(r.institution)) && serviceRowDependence(town, r).includes('input'));
+    expect(smith, 'a service that depends on what its institution works with').toBeTruthy();
+    const lacking = (/** @type {string[]} */ wares, /** @type {string} */ state = 'short') => { const t = structuredClone(town); t.economicState.supplyMarks = [{ house: smith.institution, state, wares }]; return pricesSaidOf(t); };
+    const row = { ...smith, price: 'double', why: 'short:bar_iron' };
+    expect(lacking(['bar_iron'])(row)).toMatchObject({ line: 'Price: double. Short of iron.', words: 'double, short of iron', saysLack: true });
+    expect(lacking(['bar_iron', 'charcoal'])(row)).toMatchObject({ line: 'Price: double. Short of iron and charcoal.', words: 'double, short of iron and charcoal', saysLack: true });
+    expect(lacking(['charcoal'])(row)).toMatchObject({ line: 'Price: double. Short of iron.', saysLack: false });
+    expect(lacking(['bar_iron'])({ ...row, why: 'few:mending' })).toMatchObject({ line: 'Price: double. Short of menders.', saysLack: false });
+    expect(lacking(['bar_iron'], 'stopped')(row), 'nothing is sold where the work stands still').toBeNull();
   });
 });
