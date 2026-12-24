@@ -87,7 +87,8 @@ Two database changes: 265 (the Chronicle's own table) and 266 (a settlement's ve
 
 ## FOR THE CHAIR
 
-- A finding on the closed addresses of a version was sent by message.
+- NOT SENT: a finding on the closed addresses of a version. This session's controls refused the message to the chair's session, and nothing was sent. It is not written here; it
+  stands in full in this session's own last answer, for the owner to hand on. It wants a ruling; 266 is built as ruled.
 - Not run here, because they read every file under `tests/`, the closed ones too: netCurrentExtractorAnchor.walker, pgliteHookTimeoutRatchet,
   migrationRefIntegrity.meta. Both new files keep to their rules by
   hand (the boot's time is the constant the ratchet names; no file reads a function out of a migration).
