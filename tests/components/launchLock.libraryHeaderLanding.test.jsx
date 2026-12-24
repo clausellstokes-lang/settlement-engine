@@ -11,9 +11,10 @@
  *   1. SaveQuotaMeter's free-tier Upgrade (the anon meter carries no control: its "Sign in" went, unit (35));
  *   2. SettlementCard's "Upgrade" recovery button on a frozen row (was "Free a slot or upgrade"
  *      until PLAIN REST 1, ruling (b): at a limit, one action whose label says where it leads);
- *   3. SettlementCard's kebab-menu row "Run campaigns. Upgrade" (was "Advance time and run
+ *   3. SettlementCard's row "Run campaigns. Upgrade" (was "Advance time and run
  *      campaigns. Upgrade" until the owner took advancing out of the Library, 2026-11-10:
- *      "No longer does it advance time." The same row, re-keyed by its new words);
+ *      "No longer does it advance time." The same row, re-keyed by its new words); it stood in the
+ *      line's menu, which is gone since 2026-12-24, and is held absent from the line's own presses;
  *   4. the header's free-tier Upgrade, a row of the account menu on the painted arrow's
  *      blank plate (owner orders 2026-09-16: the header is the owner's painting, so
  *      credits, Upgrade and Admin moved into the plate's menu; App.jsx still decides the
@@ -37,10 +38,10 @@
 
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 // THE CANONIZE SWITCH (EDIT PAGE 6, (A1b); config/bookmarkLines.js, closed for release): OPENED here, so that every case below
-// holds the menu as before; both branches are held in tests/ui/bookmarkLinesSwitch.test.jsx.
+// holds the line with every press it can have; both branches are held in tests/ui/bookmarkLinesSwitch.test.jsx.
 const BL = vi.hoisted(() => ({ canonize: true, fullEditor: true }));
 vi.mock('../../src/config/bookmarkLines.js', () => ({
-  get CANONIZE_LINE_SHOWN() { return BL.canonize; }, get FULL_EDITOR_LINE_SHOWN() { return BL.fullEditor; },
+  get CANONIZE_LINE_SHOWN() { return BL.canonize; }, get FULL_EDITOR_LINE_SHOWN() { return BL.fullEditor; }, NEW_CAMPAIGN_SHOWN: false,
 }));
 import.meta.env.VITE_LAUNCH_CONTROLS_SHOWN = 'true'; // the launch-locked controls drawn (lib/launchGate.js :: launchControlsShown; the owner's word of 2026-12-18)
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
@@ -207,8 +208,6 @@ const cardProps = {
   deleteId: null,
   setDeleteId: vi.fn(),
   deleteConfirmed: vi.fn(),
-  campaigns: [],
-  addToCampaign: vi.fn(),
   removeFromCampaign: vi.fn(),
   onCanonize: vi.fn(),
   currentCampaignId: null,
@@ -226,6 +225,9 @@ const frozenSave = { ...draftSave, id: 's-frozen', name: 'Stoneford', accessStat
 function renderCard(props) {
   return render(<table><tbody><SettlementCard {...cardProps} {...props} /></tbody></table>);
 }
+
+/** The words of every press at the line's right end. */
+const linePresses = () => [...document.querySelectorAll('[data-card-actions] button')].map((b) => b.textContent.trim());
 
 const FREE_A_SLOT = 'Upgrade';
 
@@ -273,13 +275,12 @@ describe('closed (the default build): every purchase control here is locked and 
   });
 
   // RE-AIMED BY STRICT F 1 (row 74; T-49 point 5): the card's menu sells nothing, so the row a free tier saw is gone in
-  // both builds; the menu itself opens (Canonize stands in it), so the absence is of the row and not of the menu.
-  test('SettlementCard: the free-tier menu carries no "Run campaigns. Upgrade" row', () => {
+  // both builds. RE-AIMED (the owner, 2026-12-24): the menu is gone and its lines are the line's own presses; none sells.
+  test('SettlementCard: the free-tier line sells nothing: no "Run campaigns. Upgrade", no way to pricing', () => {
     const onNavigate = vi.fn();
-    renderCard({ s: draftSave, canManageCampaigns: false, onNavigate });
-    fireEvent.click(screen.getByRole('button', { name: /^Actions for / }));
-    expect(screen.getByText('Canonize', { selector: 'button' })).toBeTruthy();
-    expect(screen.queryByText(MENU_UPGRADE, { selector: 'button' })).toBeNull();
+    renderCard({ s: draftSave, onNavigate });
+    expect(linePresses()).toEqual(['Canonize', 'Visit', 'Delete']);
+    expect(screen.queryByText(MENU_UPGRADE)).toBeNull();
     expect(onNavigate).not.toHaveBeenCalled();
   });
 
@@ -341,13 +342,12 @@ describe('open (VITE_PURCHASES_OPEN=true): every control behaves exactly as befo
     expect(onNavigate).toHaveBeenCalledWith('pricing');
   });
 
-  test('SettlementCard: with purchases open the menu still carries no upgrade row (RE-AIMED BY STRICT F 1, row 74)', () => {
+  test('SettlementCard: with purchases open the line still sells nothing (RE-AIMED BY STRICT F 1, row 74, and with the menu gone)', () => {
     openPurchases();
     const onNavigate = vi.fn();
-    renderCard({ s: draftSave, canManageCampaigns: false, onNavigate });
-    fireEvent.click(screen.getByRole('button', { name: /^Actions for / }));
-    expect(screen.getByText('Canonize', { selector: 'button' })).toBeTruthy();
-    expect(screen.queryByText(MENU_UPGRADE, { selector: 'button' })).toBeNull();
+    renderCard({ s: draftSave, onNavigate });
+    expect(linePresses()).toEqual(['Canonize', 'Visit', 'Delete']);
+    expect(screen.queryByText(MENU_UPGRADE)).toBeNull();
     expect(onNavigate).not.toHaveBeenCalled();
   });
 

@@ -56,15 +56,15 @@ export const ROWS = [
   ['RULED-7', 'S4', 'src/copy/en.js', 'after freeing one of your three free slots', "'You have 3 active settlements, the limit. Delete one, then reactivate this one.'"],
   ['RULED-7', 'S5', 'src/copy/en.js', 'Your three free settlement slots are already active.', "'You have 3 active settlements, the limit. Delete one, then try again.'"],
   ['RULED-7', 'S6', 'src/copy/en.js', "'That settlement could not be reactivated. Try again.'", "'That settlement was not reactivated. Try again.'"],
-  ['RULED-7', 'C6', 'src/components/settlements/SettlementCard.jsx', 'Free a slot or Upgrade', "color:GOLD_TXT, fontWeight:700 }}>\n                    Upgrade\n"],
+  ['RULED-7', 'C6', 'src/components/settlements/SettlementCard.jsx', 'Free a slot or Upgrade', "color:GOLD_TXT, fontWeight:700 }}>\n                      Upgrade\n"],
   ['RULED-7', 'C7', 'src/components/settlements/SettlementCard.jsx', "'Restoring...'", "'Reactivating…'"],
   ['RULED-7', 'C8', 'src/components/settlements/SettlementCard.jsx', 'yours to keep even while frozen', null],
   // RE-AIMED (JOIN 23, the chair; the approved row of the bulk bar's campaign menu with none): the line's new words stand,
-  // the ruled words of before are held absent.
-  ['RULED-7', 'B3', 'src/components/settlements/BulkActionBar.jsx', 'No campaigns. Make one with New campaign.', '>No campaigns yet. Create one with “New campaign”.</div>'],
+  // the ruled words of before are held absent. The campaigns unfold as a row on the paper since 2026-12-24, no menu: the line is a paragraph.
+  ['RULED-7', 'B3', 'src/components/settlements/BulkActionBar.jsx', 'No campaigns. Make one with New campaign.', '>No campaigns yet. Create one with “New campaign”.</p>'],
   ['RULED-7', 'B5', 'src/hooks/useLibraryBulkSelect.js', 'or export settlements individually', "'The file was not made. Try again.'"],
   ['RULED-7', 'B8', 'src/components/settlements/libraryDeleteHandlers.js', 'Give it a moment.', "'Another deletion is still updating this campaign. Try again when it finishes.'"],
-  ['RULED-7', 'F6', 'src/components/settlements/CampaignFolder.jsx', 'the full record, for your eyes', 'desc="a page for each settlement, for the DM"'],
+  ['RULED-7', 'F6', 'src/components/settlements/CampaignFolder.jsx', 'the full record, for your eyes', 'line="a page for each settlement, for the DM"'],
   ['RULED-7', 'F11', 'src/components/settlements/CampaignFolder.jsx', 'They will become unassigned, not deleted.', "`Its ${allSettlements.length} ${allSettlements.length === 1 ? 'settlement stays' : 'settlements stay'} in your Library.`"],
   ['RULED-7', 'D1', 'src/components/screen/DmScreen.jsx', 'eyebrow="At the table"', 'title="DM Screen"'],
   ['RULED-7', 'D3', 'src/components/screen/DmScreen.jsx', 'the two faces of the table', 'title="DM Screen"'],
@@ -227,7 +227,7 @@ export const ROWS = [
   ['PLAIN-REST-1', 'FE2', 'src/components/FeatureErrorBoundary.jsx', 'The rest of the page still works.', null],
   ['PLAIN-REST-1', 'H1', 'src/components/SettlementsPanel.jsx', 'Your saved settlements and campaigns.', null],
   ['PLAIN-REST-1', 'N6', 'src/components/SettlementsPanel.jsx', 'Group settlements into one world.', null],
-  ['PLAIN-REST-1', 'C6', 'src/components/settlements/SettlementCard.jsx', 'Free a slot or upgrade', "color:GOLD_TXT, fontWeight:700 }}>\n                    Upgrade\n"],
+  ['PLAIN-REST-1', 'C6', 'src/components/settlements/SettlementCard.jsx', 'Free a slot or upgrade', "color:GOLD_TXT, fontWeight:700 }}>\n                      Upgrade\n"],
   ['PLAIN-REST-1', 'C8', 'src/components/settlements/SettlementCard.jsx', 'Export this settlement as a PDF.', null],
   ['PLAIN-REST-1', 'B8', 'src/components/settlements/libraryDeleteHandlers.js', 'Try again in a moment.', "'Another deletion is still updating this campaign. Try again when it finishes.'"],
   // PLAIN REST 1, unit 4 (the account pages): the lines above that this lane ruled again, each row holding the line it

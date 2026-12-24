@@ -21,7 +21,7 @@
 
 import { foldNameMarks } from '../../domain/display/nameMarks.js';
 import { useState } from 'react';
-import { sans, FS, SP, BORDER, PARCH, INK, MUTED, BODY, SECOND } from '../theme.js';
+import { sans, FS, SP, BORDER, INK, MUTED } from '../theme.js';
 import { isCanonSave, savePhase } from '../../domain/campaign/canon.js';
 import { isPhantomSave } from '../../domain/edit/phantoms.js';
 import { settlementSignals, needsAttention, healthPip } from '../settlements/livingWorldSignals.js';
@@ -241,13 +241,43 @@ export default function LibraryToolbar({
   // canonOnly/draftOnly are surfaced on the front-line All|Drafts|Canon segment,
   // so they no longer count toward the disclosure's hidden-filter badge.
   const withheld = withheldFilterKeys();
-  // THE SEARCH'S LABEL (STRICT F 1, rows 34 to 37; T-49 point 3 (g)): a visible label that stays when the field is typed
-  // in, in the kit's small capitals; it is the field's spoken name. The placeholder keeps the count, the minimal face's only
-  // statement of it (U23, U50), and its face's reach.
-  const searchLabelId = mobile ? 'library-search-label-mobile' : 'library-search-label';
-  const searchLabel = (
-    // THE FLOORS (FIXES 1, row i-25; the census's table, ruled by the chair at 12:59 UTC on 2026-12-19): the label's ink to the house's #6B5340, ink only.
-    <span id={searchLabelId} style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, color: SECOND, textTransform: 'uppercase', letterSpacing: '0.06em', flexBasis: '100%' }}>Search</span>
+  // THE TWO FIELDS, in the form of the Gallery's own (components/gallery/GalleryTopbar.jsx): the grammar's field, its label
+  // above it and one line beneath, no box and no ground. The label stays when the field is typed in and is its spoken name
+  // (STRICT F 1, rows 34 to 37); the temporary text keeps the example. Drawn once, for both faces below.
+  const searchField = (
+    <div className="sg-field lib-find__search">
+      <span id="library-search-label" className="sg-field-label">Search</span>
+      <div className="lib-search">
+        <input
+          type="search"
+          className="sf-library-search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          aria-labelledby="library-search-label"
+          placeholder={libraryFieldWords({ totalCount, example })}
+        />
+        {query && (
+          <Button variant="ghost" size="sm" aria-label="Clear search" onClick={() => setQuery('')}>Clear</Button>
+        )}
+      </div>
+    </div>
+  );
+  const sortField = (
+    <div className="sg-field lib-find__sort">
+      <label htmlFor="library-sort">
+        <span className="sg-field-label">Sort by</span>
+        <select id="library-sort" value={sort} onChange={(e) => setSort(e.target.value)}>
+          {SORTS_DRAWN.map(([key, opt]) => (
+            <option key={key} value={key}>{opt.label}</option>
+          ))}
+        </select>
+      </label>
+    </div>
+  );
+  // SELECT AND THE COUNT, which end the bar: the press keeps its marks (plain words, black once it is chosen); the count is a
+  // scan fact the reader reads, so it stands in the body's ink.
+  const selectPress = onToggleSelectMode && (
+    <Button size="sm" variant="secondary" aria-pressed={selectMode} onClick={() => onToggleSelectMode()}>Select</Button>
   );
   const activeFilterCount = Object.entries(filters || {})
     .filter(([k, v]) => k !== 'canonOnly' && k !== 'draftOnly' && !withheld.has(k) && !!v).length;
@@ -290,12 +320,17 @@ export default function LibraryToolbar({
     </>
   );
 
-  // THE SEARCH FIELD STANDS ON THE PAPER'S TOKEN (LOOK SITE 3; the chair's T-43 point 6 (a)), as the sign-in's own
-  // fields do, on all three faces below; its hairline is kept. THE SORT BOX BESIDE IT takes the same ground on its two
-  // faces (LOOK SITE 4; the chair's T-46 point 6 (b)).
+  const count = (
+    <span className="lib-find__count">
+      {visibleCount === totalCount
+        ? `${totalCount} settlement${totalCount === 1 ? '' : 's'}`
+        : `${visibleCount} of ${totalCount}`}
+      {activeFilterCount > 0 && `, ${activeFilterCount} filter${activeFilterCount === 1 ? '' : 's'}`}
+    </span>
+  );
 
   // Second pass, row 799: with fewer than five settlements every name stands in sight, so the bar is not drawn at all; it
-  // comes with the fifth, as the sort and "Select" do. The gate stays at the SettlementsPanel render site.
+  // comes with the fifth, as the sort does. The gate stays at the SettlementsPanel render site.
   if (minimal) return null;
 
   // Row 797: until the Realm opens one filter would be left behind "Filters", and the sort "Needs attention" already does
@@ -312,56 +347,13 @@ export default function LibraryToolbar({
   // original return below).
   if (isMobile) {
     return (
-      <div style={{
-        padding: `${SP.sm}px 0`,
-        display: 'flex', flexDirection: 'column', gap: SP.sm,
-        fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), color: INK,
-      }}>
+      <div className="lib-find lib-find--stacked">
         {/* Search — full width on its own line so the input isn't squeezed. */}
-        {searchLabel}
-        <div className="lib-search" style={{
-          minHeight: 44, boxSizing: 'border-box',
-          display: 'flex', alignItems: 'center', gap: SP.xs,
-          padding: '8px 2px',
-          borderBottom: `1px solid ${BORDER}`,
-        }}>
-          <input
-            type="search"
-            className="sf-library-search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            aria-labelledby={searchLabelId}
-            placeholder={libraryFieldWords({ totalCount, example })}
-            style={{ flex: 1, minWidth: 0, border: 'none', outline: 'none', background: 'transparent', fontFamily: sans, fontSize: FS.sm, color: INK }}
-          />
-          {query && (
-            <Button variant="ghost" size="sm" aria-label="Clear search" onClick={() => setQuery('')}>Clear</Button>
-          )}
-        </div>
+        {searchField}
 
         {/* Sort + Filters trigger — one tidy row that wraps gracefully. */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, flexWrap: 'wrap' }}>
-          <label htmlFor="library-sort-mobile" style={{
-            flex: 1, minWidth: 140,
-            display: 'inline-flex', alignItems: 'center', gap: SP.xs,
-            minHeight: 44, boxSizing: 'border-box',
-            padding: '8px',
-            background: PARCH,
-            border: `1px solid ${BORDER}`,
-            cursor: 'pointer',
-          }}>
-            <span style={{ color: MUTED, fontWeight: 700 }}>Sort:</span>
-            <select
-              id="library-sort-mobile"
-              value={sort}
-              onChange={(e) => setSort(e.target.value)}
-              style={{ flex: 1, background: 'transparent', border: 'none', outline: 'none', fontFamily: sans, fontSize: FS.sm, color: INK, fontWeight: 600, cursor: 'pointer' }}
-            >
-              {SORTS_DRAWN.map(([key, opt]) => (
-                <option key={key} value={key}>{opt.label}</option>
-              ))}
-            </select>
-          </label>
+        <div className="lib-find__row">
+          {sortField}
 
           {/* K4 IN PLACE (POP-UPS 7, unit (5); the chair's ruling of 19:43 UTC on 2026-12-20): the Filters press unfolds a row
               under itself in the page's flow, holding the phase lens + every secondary filter; a second press folds it. No sheet,
@@ -395,89 +387,15 @@ export default function LibraryToolbar({
           )}
         </div>
 
-        {/* Select toggle + result count — the count is a scan fact (BODY, AA). */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, flexWrap: 'wrap' }}>
-          {onToggleSelectMode && (
-            <Button
-              size="sm"
-              variant="secondary"
-              aria-pressed={selectMode}
-              onClick={() => onToggleSelectMode()}
-            >
-              Select
-            </Button>
-          )}
-          <span style={{ marginLeft: 'auto', fontSize: chromeFontSize(FS.xs, mobile), color: BODY }}>
-            {visibleCount === totalCount
-              ? `${totalCount} settlement${totalCount === 1 ? '' : 's'}`
-              : `${visibleCount} of ${totalCount}`}
-            {activeFilterCount > 0 && `, ${activeFilterCount} filter${activeFilterCount === 1 ? '' : 's'}`}
-          </span>
-        </div>
+        <div className="lib-find__end lib-flush">{selectPress}{count}</div>
       </div>
     );
   }
 
   return (
-    <div style={{
-      // Tint-only strip (no perimeter border) — matches the demoted, borderless
-      // SaveQuotaMeter so the framing band recedes under blur and the town cards
-      // below survive as the focal layer. The inner inputs carry their own borders.
-      padding: `${SP.sm}px 0`,
-      display: 'flex', alignItems: 'center', gap: SP.sm, flexWrap: 'wrap',
-      fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), color: INK,
-    }}>
-      {/* Search */}
-      {searchLabel}
-      <div className="lib-search" style={{
-        flex: 1, minWidth: 180, minHeight: 44, boxSizing: 'border-box',
-        display: 'flex', alignItems: 'center', gap: SP.xs,
-        padding: '8px 2px',
-        borderBottom: `1px solid ${BORDER}`,
-      }}>
-        <input
-          type="search"
-          className="sf-library-search"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          aria-labelledby={searchLabelId}
-          placeholder={libraryFieldWords({ totalCount, example })}
-          style={{
-            flex: 1, border: 'none', outline: 'none',
-            background: 'transparent', fontFamily: sans,
-            fontSize: chromeFontSize(FS.xs, mobile), color: INK,
-          }}
-        />
-        {query && (
-          <Button variant="ghost" size="sm" aria-label="Clear search" onClick={() => setQuery('')}>Clear</Button>
-        )}
-      </div>
-
-      {/* Sort */}
-      <label htmlFor="library-sort" style={{
-        display: 'inline-flex', alignItems: 'center', gap: SP.xs,
-        minHeight: 44, boxSizing: 'border-box',
-        padding: '8px',
-        background: PARCH,
-        border: `1px solid ${BORDER}`,
-        cursor: 'pointer',
-      }}>
-        <span style={{ color: MUTED, fontWeight: 700 }}>Sort:</span>
-        <select
-          id="library-sort"
-          value={sort}
-          onChange={(e) => setSort(e.target.value)}
-          style={{
-            background: 'transparent', border: 'none', outline: 'none',
-            fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), color: INK, fontWeight: 600,
-            cursor: 'pointer',
-          }}
-        >
-          {SORTS_DRAWN.map(([key, opt]) => (
-            <option key={key} value={key}>{opt.label}</option>
-          ))}
-        </select>
-      </label>
+    <div className="lib-find">
+      {searchField}
+      {sortField}
 
       {/* Phase segment — front-line All | Drafts | Canon lens. Mutually exclusive,
           so a Segmented pill group reads the three views at a glance where the old
@@ -499,29 +417,7 @@ export default function LibraryToolbar({
         Filters{activeFilterCount > 0 ? ` (${activeFilterCount})` : ''} {filtersOpen ? '▾' : '▴'}
       </Button>}
 
-      {/* Select (bulk multi-select) toggle */}
-      {onToggleSelectMode && (
-        <Button
-          size="sm"
-          variant="secondary"
-          aria-pressed={selectMode}
-          onClick={() => onToggleSelectMode()}
-        >
-          Select
-        </Button>
-      )}
-
-      {/* Result count — BODY (ink-600, 9.95:1), not MUTED (3.57:1, fails AA):
-          the visible/total count is a scan fact the GM reads, not chrome (P7). */}
-      <span style={{
-        marginLeft: 'auto',
-        fontSize: chromeFontSize(FS.xs, mobile), color: BODY,
-      }}>
-        {visibleCount === totalCount
-          ? `${totalCount} settlement${totalCount === 1 ? '' : 's'}`
-          : `${visibleCount} of ${totalCount}`}
-        {activeFilterCount > 0 && `, ${activeFilterCount} filter${activeFilterCount === 1 ? '' : 's'}`}
-      </span>
+      <div className="lib-find__end">{selectPress}{count}</div>
 
       {/* ── Filter panel (collapsible) ────────────────────────────────────── */}
       {disclosure && filtersOpen && (

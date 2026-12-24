@@ -8,7 +8,13 @@
  * since the date says it, and the round dot beside the health word (`settlements/HealthPip.jsx`) leaves, since the word
  * says it. Every word and control stays. Two icon-alone controls print a word (unit 2d, the chair's ruling of T-42 point
  * 4 (c)): a row's overflow "More" (spoken "More actions") and the search's "Clear" (spoken "Clear search").
+ *
+ * RE-AIMED (the owner, 2026-12-24: "The problem with action is that it creates a box"; "change action to visit"): the overflow is
+ * gone, and the row's presses, "Visit" and "Delete", print words and open no menu; the search and the sort keep their hairline as
+ * the line beneath them, drawn by the sheet (styles/libraryToolbar.css), as the Gallery's are.
  */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { afterAll, afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 
@@ -50,6 +56,9 @@ const toolbarProps = (overrides = {}) => ({
   totalCount: 6, visibleCount: 6, selectMode: false, onToggleSelectMode: vi.fn(), ...overrides,
 });
 
+/** What a sheet says for one selector, its comments left out. */
+const sheet = (file) => readFileSync(join(import.meta.dirname, '../../src/styles', file), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+const said = (file, selector) => sheet(file).split('}').map((r) => r.split('{')).filter(([sel]) => sel.trim() === selector).map(([, body]) => body.trim()).join(' ');
 /** Every element of the toolbar's own markup whose inline style rounds a corner. */
 const rounded = (root) => [...root.querySelectorAll('*')].filter((el) => el.style && el.style.borderRadius
   && !/^0(px)?$/.test(el.style.borderRadius) && !el.closest('.sf-btn'));
@@ -71,12 +80,11 @@ describe('the Library\'s toolbar stands square on its three faces', () => {
       // RE-AIMED BY LIBRARY SHEET 1 (unit 3; X-5 point 2 (i), point 28: search a ruled line to write on): the box went;
       // its hairline is kept as the line under the field, and nothing rounds it.
       expect(search.parentElement.style.border, 'no box round the search').toBe('');
-      expect(search.parentElement.style.borderBottom, 'the search line keeps its hairline').toContain('1px');
-      if (!overrides.minimal) {
-        const sort = screen.getByRole('combobox');
-        expect(sort.closest('label').style.border, 'the sort box keeps its hairline').toContain('1px');
-        expect(screen.getByText('Sort:')).toBeTruthy();
-      }
+      expect(said('libraryToolbar.css', '.sg .lib-search'), 'the search line keeps its hairline').toContain('border-bottom: 1px solid var(--oc-btn-border)');
+      const sort = screen.getByRole('combobox', { name: 'Sort by' });
+      expect(sort.closest('label').style.border, 'no box round the sort').toBe('');
+      expect(said('libraryToolbar.css', '.sg .lib-find__sort > label'), 'the sort keeps its hairline').toContain('border-bottom: 1px solid var(--oc-btn-border)');
+      expect(sheet('libraryToolbar.css').includes('radius'), 'and the sheet rounds nothing').toBe(false);
     });
   }
 });
@@ -93,7 +101,7 @@ describe('a saved settlement\'s row: the words stand without their icons', () =>
   };
   const props = {
     allModifiers: new Map(), onView: vi.fn(), deleteId: null, setDeleteId: vi.fn(), deleteConfirmed: vi.fn(),
-    campaigns: [], addToCampaign: vi.fn(), removeFromCampaign: vi.fn(), onCanonize: vi.fn(), currentCampaignId: null,
+    removeFromCampaign: vi.fn(), onCanonize: vi.fn(), currentCampaignId: null,
   };
 
   test('the saved date has no clock; the health word has no dot', () => {
@@ -108,18 +116,17 @@ describe('a saved settlement\'s row: the words stand without their icons', () =>
     expect(screen.getByRole('button', { name: 'Open Greenhollow' })).toBeTruthy();
   });
 
-  test('the overflow prints "More" and opens its menu as before', () => {
+  test('its presses print words, no sign; none of them opens a menu', () => {
     setViewportWidth(1024);
-    // RE-AIMED (CURES AFTER 15, C8 (a), the chair's ruling of 09:01 UTC on 2026-12-19: a card's menu that would hold no line draws no "Actions" control): this draft card had no campaign line, so its menu was empty; it is now one that may make a campaign (its menu holds "New campaign"), and every assertion stands as before.
-    render(<table><tbody><SettlementCard s={save} {...props} canManageCampaigns /></tbody></table>);
-    const more = screen.getByRole('button', { name: /^Actions for / });
-    expect(more.textContent.trim()).toBe('Actions');
-    expect(more.querySelector('svg')).toBeNull();
-    expect(more.getAttribute('aria-pressed')).toBe('false');
+    const onView = vi.fn();
+    render(<table><tbody><SettlementCard s={save} {...props} onView={onView} /></tbody></table>);
+    const presses = [...document.querySelectorAll('[data-card-actions] button')];
+    expect(presses.map((b) => b.textContent.trim())).toEqual(['Visit', 'Delete']);
+    expect(presses.map((b) => b.querySelector('svg'))).toEqual([null, null]);
+    expect(presses.map((b) => b.getAttribute('aria-haspopup'))).toEqual([null, null]);
+    fireEvent.click(presses[0]);
+    expect(onView.mock.calls).toEqual([[save]]);
     expect(screen.queryByRole('menu')).toBeNull();
-    fireEvent.click(more);
-    expect(screen.getByRole('menu')).toBeTruthy();
-    expect(screen.getByRole('button', { name: /^Actions for / }).getAttribute('aria-pressed')).toBe('true');
   });
 });
 

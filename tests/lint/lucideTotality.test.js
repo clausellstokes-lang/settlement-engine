@@ -213,7 +213,6 @@ const FROZEN_DIRECT_IMPORTERS = Object.freeze([
   'src/components/HomeHero.jsx',
   'src/components/InterviewPanel.jsx',
   'src/components/PublicDossierView.jsx',
-  'src/components/SettlementsPanel.jsx',
   'src/components/ShareToGallery.jsx',
   'src/components/SingleDossierSuccessPage.jsx',
   'src/components/StaleNarrativeModal.jsx',
@@ -239,11 +238,10 @@ const FROZEN_DIRECT_IMPORTERS = Object.freeze([
   'src/components/settlement/eventComposer/ComposerNavigator.jsx',
   'src/components/settlement/eventComposer/EventComposerConstants.js',
   'src/components/settlement/eventComposer/EventComposerTargetField.jsx',
-  'src/components/settlements/BulkActionBar.jsx',
+  // SettlementsPanel.jsx, settlements/BulkActionBar.jsx and settlements/SettlementCard.jsx LEFT (2026-12-24, the Library's lines): their presses are words alone.
   'src/components/settlements/CampaignFolder.jsx',
   'src/components/settlements/CampaignImportPanel.jsx',
   // src/components/settlements/SampleDashboard.jsx LEFT (2026-12-14, FIRST SCREENS WORDS 1 unit 3): the note's dismiss control, its one `X`, left with the note.
-  'src/components/settlements/SettlementCard.jsx',
   'src/components/settlements/StructuredCampaignReconciliation.jsx',
 ]);
 

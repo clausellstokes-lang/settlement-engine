@@ -45,9 +45,10 @@ export function useLockedShareStop(save) {
   const stop = async () => {
     setBusy(true); setFailed(null);
     try {
-      await stopSharingSettlement(save.id);
+      const coverLeft = await stopSharingSettlement(save.id);
       setAsking(false); setEnded(true); usedTool('sharing', 'stopped');
-      try { updateSavedSettlement?.(save.id, { is_public: false, visibility: 'public', unlisted_slug: null }); } catch { /* non-fatal */ }
+      // an uploaded cover leaves with the share (MEND 1 (I)), so the line shows the painting of its size at once
+      try { updateSavedSettlement?.(save.id, { is_public: false, visibility: 'public', unlisted_slug: null, ...(coverLeft === true ? { gallery_image_url: null } : null) }); } catch { /* non-fatal */ }
     } catch (e) {
       setFailed(shareErrorWords(e, SHARE_SETTINGS.stopFailed));
     } finally {
@@ -75,7 +76,7 @@ export function LockedSharePress({ door }) {
 export function LockedShareQuestion({ door }) {
   if (!door.asking) return null;
   return (
-    <div data-locked-share-question="" style={{ display: 'flex', padding: '0.5rem 1rem 0.75rem' }}>
+    <div data-locked-share-question="" style={{ display: 'flex', padding: '0.5rem 0 0.75rem' }}>
       <Ask kind="stop" question={W.stopQuestion} note={door.link ? SHARE_SETTINGS.frozenStopLinkNote : SHARE_SETTINGS.frozenStopNote} actWords={W.stop}
         onAct={door.stop} onCancel={door.cancel} busy={door.busy} failed={door.failed} cancelRef={door.cancelAt} />
     </div>

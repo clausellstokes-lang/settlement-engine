@@ -44,7 +44,7 @@ describe('CampaignFolder — the Library advances nothing (owner, 2026-11-10)', 
 
   test('a premium, canonized, populated folder renders no advance control', () => {
     // RE-AIMED 2026-12-22 (RUN 2; the chair's ruling of 00:08 UTC on 2026-12-19, row 4, and MEND 1 (F8)): while the launch controls are hidden
-    // and the Realm is shut the menu is not drawn, so the folder is read with every control it can draw.
+    // and the Realm is shut "Books and export" is not drawn, so the folder is read with every control it can draw.
     vi.stubEnv('VITE_LAUNCH_CONTROLS_SHOWN', 'true');
     renderFolder();
     // The keep-side: the header rendered (rename, delete, books and export).

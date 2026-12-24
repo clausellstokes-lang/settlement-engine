@@ -8,7 +8,8 @@ import { test, expect } from '@playwright/test';
  * `SettlementCard.jsx`): the question's block and every block inside it but its two answers draw no border on any side, no
  * ground of their own and no shadow; the question stands in the danger ink, at least 4.5 to 1 on the paper beneath it (the
  * text floor of `tests/design/contrast.test.js`), and the line under it in the body ink; the two answers follow, the act's
- * first; and in the ledger the question's row stands under the ledger's own rule, as every row of the ledger does.
+ * first; and in the ledger no rule parts the question from the line it belongs to (RE-AIMED 2026-12-24: it unfolds right beneath that
+ * line; the ledger's rule stands between settlements).
  */
 
 test.skip(({ browserName }) => browserName !== 'chromium', 'Measured in Chromium');
@@ -92,6 +93,6 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
     expect(found.underInk, `${width}: the line under it stands in the body ink`).toBe('rgb(107, 83, 64)');
     expect(found.contrast, `${width}: the danger ink on the paper meets the text floor`).toBeGreaterThanOrEqual(4.5);
     expect(found.answers, `${width}: the two answers, the act's first`).toEqual(['Delete', 'Keep']);
-    expect(found.cellRule, `${width}: in the ledger the question's row stands under the ledger's own rule`).toBeGreaterThanOrEqual(1);
+    expect(found.cellRule, `${width}: in the ledger no rule parts the question from its line`).toBe(0);
   });
 }

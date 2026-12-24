@@ -1,6 +1,5 @@
 import { powerNameHeldBy } from '../domain/powerNameHeld.js'; import { sendReason } from '../lib/usageReasons.js'; import { endedAction } from '../lib/usage.js';
 import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
-import { FolderPlus } from 'lucide-react';
 
 import { track, EVENTS } from '../lib/analytics.js';
 import { useFunnelEvent } from '../hooks/useFunnelEvent.js';
@@ -8,7 +7,7 @@ import { useFunnelEvent } from '../hooks/useFunnelEvent.js';
 import {generateCrossSettlementConflictsDeterministic} from '../generators/crossSettlementConflicts';
 import {getAllModifiers} from '../lib/relationshipGraph.js';
 import { campaignMembershipIndex } from '../domain/relationships/effectiveNeighbours.js';
-import { INK, BORDER, sans, FS, SP, swatch } from './theme.js';
+import { sans, FS, SP, swatch } from './theme.js';
 import { useStore } from '../store/index.js';
 import { navigate } from '../hooks/useRoute.js';
 import { viewToPath } from '../lib/routes.js';
@@ -45,6 +44,7 @@ import { LibraryNoMatch, LibraryOpening, AddressNotHeld } from './settlements/li
 import { SampleDashboard } from './settlements/SampleDashboard.jsx';
 import SaveQuotaMeter from './settlements/SaveQuotaMeter.jsx';
 import BulkActionBar from './settlements/BulkActionBar.jsx';
+import NewCampaign from './settlements/NewCampaign.jsx';
 import { useOwnerScopedSaves } from '../hooks/useOwnerScopedSaves.js';
 import Button from './primitives/Button.jsx';
 import RefusalNotice from './primitives/RefusalNotice.jsx';
@@ -56,13 +56,12 @@ import '../styles/wash/wash-library.css';
 import '../styles/librarySheet.css';
 import PageHeader from './primitives/PageHeader.jsx';
 import UnassignedLedger from './settlements/UnassignedLedger.jsx';
-import { chromeFontSize } from '../design/proseScale.js';
 
 // ── Main Panel ──────────────────────────────────────────────────────────────
 
 export default function SettlementsPanel({ onNavigate, routeId }) {
   const phone = useIsMobile(601); // PHONE VIEW 1: at a phone's width (`max-width: 600px`) no campaign is made
-  const mobile = useIsMobile(); // the title's phone size (LINK REACH 1, unit (34)); the new campaign's label (STRICT F 1)
+  const mobile = useIsMobile(); // the title's phone size (LINK REACH 1, unit (34))
   const updateConfig = useStore(s => s.updateConfig);
   const setInstitutionToggles = useStore(s => s.setInstitutionToggles);
   const setCategoryToggles = useStore(s => s.setCategoryToggles);
@@ -260,8 +259,6 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
   const [linking, setLinking] = useState(false);
   const [_networkVersion, setNetworkVersion] = useState(0);
   const [editNamesOpen, setEditNamesOpen] = useState(false);
-  const [newCampaignName, setNewCampaignName] = useState('');
-  const [showNewCampaign, setShowNewCampaign] = useState(false);
   const [reactivatingId, setReactivatingId] = useState(null);
   // An error is the words and, when a row's press earned it, that row's id (row 798).
   const [reactivationError, setReactivationError] = useState(null);
@@ -657,20 +654,7 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
   // change now goes through the event catalog, which reconciles via the
   // store's applyEvent path instead.)
 
-  // ── Campaign helpers ────────────────────────────────────────────────────
-  const handleCreateCampaign = () => {
-    if (!newCampaignName.trim()) return;
-    createCampaign(newCampaignName);
-    setNewCampaignName('');
-    setShowNewCampaign(false);
-  };
-
-  // Routes a card's "Create a campaign" CTA to the panel's new-campaign input
-  // (which autoFocuses on open), so the kebab's no-campaign state has a real path
-  // forward instead of a path-less label.
-  const openCreateCampaign = useCallback(() => setShowNewCampaign(true), []);
-
-  // ── Canonize (from the library row kebab) ─────────────────────────────────
+  // ── Canonize (from a line of the Library) ─────────────────────────────────
   // Promote a draft save to canon straight from the list. The store action owns
   // the mutation + persistence; the savedSettlements subscription refreshes the
   // local list, so the row flips draft → Canon. Guarded (active + draft); the
@@ -844,6 +828,11 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
           selectMode={selectMode} onToggleSelectMode={bulk.toggleMode}
         /></div>
       )}
+      {/* With fewer than five "Select" stands alone, and only where there is a campaign: with the settlements' own menus gone it
+          is the one way into it. */}
+      {fewSaves && shelfSaves.length > 0 && activeCampaigns.length > 0 && !phone && (
+        <div className="lib-flush" style={{ marginTop:SP.lg }}><Button size="sm" variant="secondary" aria-pressed={selectMode} onClick={bulk.toggleMode}>Select</Button></div>
+      )}
 
       {/* Bulk multi-select action bar + its delete confirm (W4a). */}
       {selectMode && shelfSaves.length > 0 && (
@@ -855,29 +844,7 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
           flow (SaveToLibraryButton on the dossier), and the Settlements tab is
           just the library list now. */}
 
-      {/* New campaign button */}
-      {canManageCampaigns && !phone && (
-        <div style={{ display:'flex', gap:8, alignItems:'center' }}>
-          {showNewCampaign ? (
-            <div style={{ flex:1, display:'flex', gap:6, flexWrap:'wrap', alignItems:'flex-end' }}>
-              {/* THE FIELD'S LABEL (STRICT F 1, rows 91 and 92; T-49 point 3 (g)): a label that stays when typed in; the
-                  placeholder that said it again is gone. */}
-              <span aria-hidden="true" style={{ flexBasis:'100%', fontFamily:sans, fontSize:chromeFontSize(FS.xs, mobile), fontWeight:700, color:INK, textTransform:'uppercase', letterSpacing:'0.06em' }}>Campaign name</span>
-              <input value={newCampaignName} onChange={e => setNewCampaignName(e.target.value)} aria-label="Campaign name"
-                onKeyDown={e => { if (e.key === 'Enter') handleCreateCampaign(); if (e.key === 'Escape') setShowNewCampaign(false); }}
-                // eslint-disable-next-line jsx-a11y/no-autofocus -- new-campaign field appears on user action; focus lets them type the name immediately
-                autoFocus
-                style={{ flex:1, padding:'6px 2px', border:'none', borderBottom:`1px solid ${BORDER}`, background:'transparent', fontSize:FS.sm, fontFamily:sans, outline:'none' }}/>
-              <Button variant="primary" size="sm" onClick={handleCreateCampaign} disabled={!newCampaignName.trim()}>Create</Button>
-              <Button variant="secondary" size="sm" onClick={() => { setShowNewCampaign(false); setNewCampaignName(''); }}>Cancel</Button>
-            </div>
-          ) : (
-            <div style={{ display:'flex', flexDirection:'column', gap:2 }}>
-              <Button variant="ghost" size="sm" onClick={() => setShowNewCampaign(true)} icon={<FolderPlus size={14}/>} style={{ alignSelf:'flex-start', color:INK, textDecorationLine:'underline', textDecorationColor:BORDER, textUnderlineOffset:'0.2em' }}>New campaign</Button>
-            </div>
-          )}
-        </div>
-      )}
+      {canManageCampaigns && !phone && <NewCampaign onCreate={createCampaign} />}
 
       {savesLoading ? (
         <LibraryOpening />
@@ -917,7 +884,7 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
                 allSettlements={campAll} noSettlementSaved={shelfSaves.length === 0} showStatus={showStatus}
                 allModifiers={allModifiers} onViewSettlement={onViewSettlement}
                 deleteId={deleteId} setDeleteId={setDeleteId} deleteConfirmed={deleteConfirmed}
-                campaigns={activeCampaigns} addToCampaign={addToCampaign} removeFromCampaign={removeFromCampaign}
+                removeFromCampaign={removeFromCampaign}
                 onDeleteCampaign={deleteCampaign} onRenameCampaign={renameCampaign}
                 toggleCollapsed={toggleCampaignCollapsed}
                 onDiscoverRegional={discoverCampaignRegionalChannels}
@@ -932,7 +899,6 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
                 reactivatingId={reactivatingId}
                 canManageCampaigns={canManageCampaigns}
                 onCanonize={handleCanonize}
-                onCreateCampaign={openCreateCampaign}
                 onNavigate={onNavigate}
                 selectMode={selectMode}
                 selectedIds={selectedIds}
@@ -954,10 +920,8 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
               total={shelfSaves.filter(s => !assignedIds.has(String(s.id))).length} showStatus={showStatus}
               allModifiers={allModifiers} onView={onViewSettlement}
               deleteId={deleteId} setDeleteId={setDeleteId} deleteConfirmed={deleteConfirmed}
-              campaigns={activeCampaigns} addToCampaign={addToCampaign} removeFromCampaign={removeFromCampaign}
               onReactivate={handleReactivateSave} canReactivate={canReactivateInactive} reactivatingId={reactivatingId}
-              onCanonize={handleCanonize} onCreateCampaign={openCreateCampaign}
-              onNavigate={onNavigate} canManageCampaigns={canManageCampaigns}
+              onCanonize={handleCanonize} onNavigate={onNavigate}
               selectMode={selectMode} selectedIds={selectedIds} onToggleSelect={toggleSelect} />
           )}
         </div>

@@ -13,6 +13,9 @@
  * page — control, label or sentence — speaks of advancing.
  * PLAIN REST 1 (2026-12-14) later took the rest of both sentences; their homes, the
  * heading and the button, stay.
+ * RE-AIMED (the owner, 2026-12-24: "Hide new campaign link"): the button is behind its switch
+ * (config/bookmarkLines.js :: NEW_CAMPAIGN_SHOWN; tests/ui/newCampaignSwitch.test.jsx), so the
+ * page is read without it.
  */
 import { describe, test, expect, afterEach, vi } from 'vitest';
 import { render, screen, cleanup, waitFor } from '@testing-library/react';
@@ -131,13 +134,13 @@ describe('the Library promises no advance (owner, 2026-11-10)', () => {
     expect(screen.getByRole('heading', { name: /Unassigned \(1\)/ })).toBeTruthy();
     // Copy by deletion: the header and the new-campaign helper lost their advancing clause
     // (2026-11-10), then the rest of both sentences (PLAIN REST 1: a sentence about the
-    // page, and a helper under a labelled button). Their homes stay: the heading and the button.
+    // page, and a helper under a labelled button). The heading stays; the button is hidden by its switch.
     expect(screen.getByRole('heading', { name: 'Library' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'New campaign' })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'New campaign' })).toBeNull();
     expect(screen.queryByText('Your saved settlements and campaigns.')).toBeNull();
     expect(screen.queryByText('Group settlements into one world.')).toBeNull();
     // And the negative over the whole page.
-    // anchored: the body holds the folder table, the ledger heading, the Library heading and the New campaign button asserted present above.
+    // anchored: the body holds the folder table, the ledger heading and the Library heading asserted present above.
     expect(document.body.textContent).not.toMatch(/advanc/i);
     expect(screen.queryByRole('button', { name: /advance/i })).toBeNull();
     expect(screen.queryByLabelText(/advance/i)).toBeNull();

@@ -2,8 +2,9 @@
  * AT A PHONE'S WIDTH, THE PAGES THE SAVED TOWN'S SWITCH DOES NOT REACH (PHONE VIEW 1, STEP 3; the chair's ruling of 06:32 UTC on
  * 2026-12-20). A phone's width is `(max-width: 600px)`, the width the sheets turn at. Each group: not drawn at 390; drawn at 601
  * and at 1440, as before.
- *   - THE LIBRARY lists, searches, opens and deletes a town: no card's Edit and Actions, no making, renaming or deleting of a
- *     campaign, no import of notes.
+ *   - THE LIBRARY lists, searches, opens and deletes a town: no renaming or deleting of a campaign, no import of notes.
+ *     (RE-AIMED, 2026-12-24: old, a line's "Actions" and the link "New campaign" were drawn over a phone's width; new, the menu is gone
+ *     at every width, the link stands hidden by its switch, config/bookmarkLines.js, and "Visit" opens a town, on a phone too.)
  *   - THE SHARING PAGE prints what is chosen as words, under the labels the form prints: no switch, no field, no Share or Stop
  *     sharing among the bookmark's actions; "Preview as reader" stays.
  *   - THE VERSIONS PAGE is read: no naming of a snapshot, no snapshot, no restoring.
@@ -15,6 +16,7 @@
  */
 import { test, expect } from '@playwright/test';
 import { makeSettlement, prepare, settle } from './support/pageProof.js';
+import { NEW_CAMPAIGN_SHOWN } from '../src/config/bookmarkLines.js';
 
 const TREE = process.cwd();
 const WIDTHS = [{ width: 390, height: 844 }, { width: 601, height: 900 }, { width: 1440, height: 900 }];
@@ -49,17 +51,18 @@ test.describe('at a phone\'s width the pages beyond the town are read', () => {
 
   for (const vp of WIDTHS) {
     test(`the Library at ${vp.width}`, async ({ page }) => {
-      const turn = await open(page, vp, '/settlements');
-      await page.getByRole('button', { name: /^New campaign$/ }).click();
-      await page.getByRole('textbox', { name: 'Campaign name' }).fill('Ravens');
-      await page.getByRole('button', { name: /^Create$/ }).click();
+      // a campaign laid before any script, as an account that has one brings it
+      const patch = () => {
+        const held = JSON.stringify([{ id: 'camp-ravens', name: 'Ravens', createdAt: '2026-01-01T00:00:00.000Z', updatedAt: '2026-01-01T00:00:00.000Z', settlementIds: [], collapsed: false, mapState: null }]);
+        for (const key of ['sf_campaigns', 'sf_campaigns:proof-paid']) if (!localStorage.getItem(key)) localStorage.setItem(key, held);
+      };
+      const turn = await open(page, vp, '/settlements', ['save'], patch);
       await expect(page.getByRole('button', { name: /^Rename Ravens$/ }), 'positive control: a campaign stands').toBeVisible();
       await turn();
-      expect(await count(page, 'button', /^Delete /), 'Delete stays').toBeGreaterThan(0);
-      expect(await count(page, 'button', /^Open /), 'a town is opened').toBeGreaterThan(0);
+      for (const [k, name] of [['Delete', /^Delete /], ['the name that opens it', /^Open /], ['Visit', /^Visit /]]) expect(await count(page, 'button', name), `${k} stays at ${vp.width}`).toBeGreaterThan(0);
+      expect(await count(page, 'button', /^Actions for /), 'no menu on a line at any width').toBe(0);
+      expect(await count(page, 'button', /^New campaign$/), `"New campaign" at ${vp.width}, by its switch`).toBe(NEW_CAMPAIGN_SHOWN && !phone(vp) ? 1 : 0);
       const changing = {
-        actions: await count(page, 'button', /^Actions for /),
-        newCampaign: await count(page, 'button', /^New campaign$/),
         rename: await count(page, 'button', /^Rename Ravens$/),
         deleteCampaign: await count(page, 'button', /^Delete Ravens$/),
       };

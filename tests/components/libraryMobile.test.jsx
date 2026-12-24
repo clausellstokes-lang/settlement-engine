@@ -15,11 +15,14 @@
  *      the sheet is opened.
  *   2. On desktop, LibraryToolbar keeps its inline Filters disclosure (opening
  *      it reveals the chips inline, no sheet).
- *   3. On mobile, BulkActionBar stacks as a column (the trailing Delete keeps
- *      its right-anchor) and still exposes every bulk action.
+ *   3. On mobile, BulkActionBar still exposes every bulk action, in the one row
+ *      that wraps at every width (RE-AIMED 2026-12-24, the bar on the paper: it
+ *      stacked as a column before), "Delete" and "Done" at its right end.
  */
 
 import React from 'react';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, test, expect, afterEach, beforeAll, afterAll, vi } from 'vitest';
 import { render, screen, cleanup, fireEvent } from '@testing-library/react';
 import LibraryToolbar from '../../src/components/library/LibraryToolbar.jsx';
@@ -122,7 +125,7 @@ describe('LibraryToolbar — mobile filter sheet', () => {
   });
 });
 
-describe('BulkActionBar — mobile column layout', () => {
+describe('BulkActionBar — one row that wraps, at every width', () => {
   function bulk(overrides = {}) {
     return {
       selectedIds: new Set(['a', 'b']),
@@ -138,25 +141,22 @@ describe('BulkActionBar — mobile column layout', () => {
     };
   }
 
-  test('desktop: a single flexWrap row exposes every action', () => {
-    setViewportWidth(1024);
-    render(<BulkActionBar bulk={bulk()} campaigns={[]} canManageCampaigns={false} />);
-    const bar = screen.getByTestId('bulk-action-bar');
-    expect(bar.style.flexDirection).not.toBe('column');
-    expect(screen.getByRole('button', { name: /Delete/i })).toBeTruthy();
-    expect(screen.getByRole('button', { name: /Done/i })).toBeTruthy();
-    expect(screen.getByRole('button', { name: /Export/i })).toBeTruthy();
-  });
+  for (const [face, width] of [['desktop', 1024], ['mobile', 360]]) {
+    test(`${face}: one row holds every action in one order, "Delete" and "Done" at its right end`, () => {
+      setViewportWidth(width);
+      render(<BulkActionBar bulk={bulk()} campaigns={[]} canManageCampaigns={false} />);
+      const row = screen.getByTestId('bulk-action-bar').querySelector('.lib-bulk__row');
+      expect([...row.querySelectorAll('button')].map((b) => b.textContent.replace('Available at launch', '').trim()))
+        .toEqual(['Export settlements (JSON)', 'Delete', 'Done']);
+      expect([...row.querySelectorAll('.lib-bulk__end button')].map((b) => b.textContent.trim())).toEqual(['Delete', 'Done']);
+      expect(row.lastElementChild.className).toBe('lib-bulk__end');
+    });
+  }
 
-  test('mobile: the bar stacks as a column and keeps Delete right-anchored', () => {
-    setViewportWidth(360);
-    render(<BulkActionBar bulk={bulk()} campaigns={[]} canManageCampaigns={false} />);
-    const bar = screen.getByTestId('bulk-action-bar');
-    expect(bar.style.flexDirection).toBe('column');
-    const del = screen.getByRole('button', { name: /Delete/i });
-    expect(del.style.marginLeft).toBe('auto');
-    // Every action survives the reflow.
-    expect(screen.getByRole('button', { name: /Done/i })).toBeTruthy();
-    expect(screen.getByRole('button', { name: /Export/i })).toBeTruthy();
+  test('the sheet lets the row wrap and holds its end at the right', () => {
+    const css = readFileSync(join(__dirname, '../../src/styles/librarySheet.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    const rule = (sel) => css.match(new RegExp(`\\.sg ${sel.replace(/[.]/g, '\\.')} \\{([^}]*)\\}`))?.[1] || '';
+    expect(rule('.lib-bulk__row')).toMatch(/flex-wrap:\s*wrap/);
+    expect(rule('.lib-bulk__end')).toMatch(/margin-left:\s*auto/);
   });
 });

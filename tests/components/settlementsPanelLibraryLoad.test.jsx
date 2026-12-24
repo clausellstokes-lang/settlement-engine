@@ -236,7 +236,7 @@ describe('SettlementsPanel library load — correctness-3', () => {
     render(<SettlementsPanel onNavigate={() => {}} />);
     await waitFor(() => expect(screen.getAllByTestId('settlement-card')).toHaveLength(5));
 
-    fireEvent.change(screen.getByLabelText(/sort:/i), { target: { value: 'name' } });
+    fireEvent.change(screen.getByLabelText('Sort by'), { target: { value: 'name' } });
     await waitFor(() => {
       const names = screen.getAllByTestId('settlement-card')
         .map(row => within(row).getByRole('heading', { level: 3 }).textContent);

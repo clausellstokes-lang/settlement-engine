@@ -49,6 +49,7 @@ import useAboutHashScroll from './about/useAboutHashScroll.js';
 import { VOICED_HEADER } from './howto/HandbookVoiced.jsx';
 import { doorClosed, DOOR } from '../lib/underDevelopment.js';
 import { purchasesOpen, surveyorButtonShown } from '../lib/launchGate.js';
+import { NEW_CAMPAIGN_SHOWN } from '../config/bookmarkLines.js';
 import { ANON_DRAFT_TTL_MS } from '../store/persistMerge.js';
 import { POWERS_PAGE_OPEN } from './townPages/powersPageOpen.js';
 import UnderDevelopmentMark from './UnderDevelopmentMark.jsx';
@@ -175,7 +176,7 @@ export const GUIDE_CONTROLS = Object.freeze({
   'Forge a settlement': ['src/components/GenerateWizard.jsx', { file: 'src/components/HomeHero.jsx', key: 'hero.v2.headline' }],
   'Forge a town': { file: 'src/components/HomeHero.jsx', template: 'Forge a ${t(`generate.sizes.${pickedSize}`).toLowerCase()}', key: 'generate.sizes.town' },
   'Save to Library': 'src/components/generate/SaveToLibraryButton.jsx',
-  'Actions': ['src/components/settlements/SettlementCard.jsx', 'src/components/organic/DossierRail.jsx'],
+  'Actions': 'src/components/organic/DossierRail.jsx',
   'Sample settlements': 'src/components/generate/FoundingWorlds.jsx',
   'Overview': 'src/components/OutputContainer.jsx',
   'Jump to': 'src/components/organic/SectionList.jsx',
@@ -232,13 +233,14 @@ export const GUIDE_CONTROLS = Object.freeze({
   'Exports': 'src/components/generate/LayeredConfigurationPanel.jsx',
   'Clear all': 'src/components/generate/ResetConstraintsButton.jsx',
   'Search this Library': 'src/components/library/LibraryToolbar.jsx',
-  'New campaign': 'src/components/SettlementsPanel.jsx',
-  'Create': 'src/components/SettlementsPanel.jsx',
+  'New campaign': 'src/components/settlements/NewCampaign.jsx',
+  'Create': 'src/components/settlements/NewCampaign.jsx',
+  'Select': 'src/components/library/LibraryToolbar.jsx', 'Add to campaign': 'src/components/settlements/BulkActionBar.jsx',
   'Data and privacy': 'src/components/account/AccountNav.jsx',
   'Download JSON': 'src/components/account/AccountDataPrivacySection.jsx',
   'Choose export file': 'src/components/account/AccountDataPrivacySection.jsx',
   'Import': ['src/components/gallery/GalleryDetail.jsx', 'src/components/account/AccountDataPrivacySection.jsx'],
-  'Delete': ['src/components/settlements/SettlementCard.jsx', 'src/copy/townPages.js'],
+  'Delete': ['src/components/settlements/DeletePress.jsx', 'src/copy/townPages.js'],
   'Reactivate': 'src/components/settlements/SettlementCard.jsx',
   'Sharing': 'src/copy/sharing.js',
   'Private': 'src/copy/sharing.js',
@@ -530,7 +532,7 @@ function KeepInOrder() {
       <p>What you save is kept in the <a href="/settlements">Library</a>: {FREE_SAVE_LIMIT} settlements on Wanderer, the free plan, and as many as you like with Cartographer.</p>
       <Rows rows={[
         ['Find a settlement', <>Once you have saved five, <Q>Search this Library</Q> finds one by its name, its people or its powers.</>],
-        ['Group settlements', <>With Cartographer, press <Q>New campaign</Q>, name it and press <Q>Create</Q>, then choose it under <Q>Actions</Q> on a settlement’s row. A settlement belongs to one campaign at a time.</>],
+        ...(NEW_CAMPAIGN_SHOWN ? [['Group settlements', <>With Cartographer, press <Q>New campaign</Q>, name it and press <Q>Create</Q>. Then press <Q>Select</Q>, mark the settlements and press <Q>Add to campaign</Q>. A settlement belongs to one campaign at a time.</>]] : []),
         ['Keep a copy', <>In your account, under <Q>Data and privacy</Q>, <Q>Download JSON</Q> saves all your settlements to a file. <Q>Choose export file</Q>, then <Q>Import</Q>, brings back as many as your plan has room for, unshared and with nothing hidden. What you reworded does not come back: copy it out first.</>],
         ['Delete a settlement', <>Without a copy nothing brings it back, and what you shared of it goes too. Press <Q>Delete</Q> on its row, then <Q>Delete</Q> again.</>],
         ['If your plan ends', <>Your settlements are frozen and do not open. <Q>Reactivate</Q>, on a settlement’s row, opens up to {FREE_SAVE_LIMIT} of them again. The rest can be exported for {RETENTION_MONTHS} months and are then deleted, except one whose PDF you bought.</>],
@@ -598,7 +600,7 @@ function AtTheTable() {
         <SubHead>Export a dossier as a PDF</SubHead>
         <p>On a tablet or larger screen, press <Q>Export dossier</Q> under <Q>Actions</Q>, then <Q>Export PDF</Q>. The PDF has a page called <Q>Tonight</Q> to run the session from. It also holds every secret, so give your players a private link instead.</p>
         <p>Cartographer exports any saved settlement; on Wanderer, {SINGLE_DOSSIER_PRICE} buys one settlement’s dossier as a PDF.</p>
-        <p>With Cartographer, a campaign’s <Q>Books and export</Q> holds a <Q>World book</Q> and a short <Q>Campaign PDF</Q> for you, and a <Q>Player book</Q> for your players.</p>
+        {NEW_CAMPAIGN_SHOWN && <p>With Cartographer, a campaign’s <Q>Books and export</Q> holds a <Q>World book</Q> and a short <Q>Campaign PDF</Q> for you, and a <Q>Player book</Q> for your players.</p>}
       </div>
       )}
     </>
