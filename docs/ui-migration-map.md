@@ -1,5 +1,7 @@
 # UI Migration Map — Tier 7.15 / 7.16
 
+History, kept for its reasons. The rules in force stand in [`BRAND_AND_STYLE.md`](BRAND_AND_STYLE.md).
+
 This document is the canonical rollout plan for the design-system
 primitives built in P64–P68. It also doubles as the migration map
 deliverable for Tier 7.16 — every legacy component / inline pattern
