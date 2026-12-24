@@ -75,11 +75,12 @@ function Beside({ entry, children }) {
   if (more.added) lines.push([W.alsoAdded, kindLines(more.added).join('; ')]);
   if (more.removed) lines.push([W.alsoRemoved, kindLines(more.removed).join('; ')]);
   if (more.changed) lines.push([W.alsoChanged, more.changed.map((c) => `${pageLabel(c.page)} (${c.n})`).join(', ')]);
-  if (!lines.length && !entry.missed) return null;
+  if (!lines.length && !entry.missed && !entry.open) return null;
   return (
     <div className="lk-changes-beside">
       {lines.map(([label, words]) => <p key={label} className="lk-changes-short">{`${label}: ${words}.`}</p>)}
       {(entry.missed || []).map((page) => <p key={page} className="lk-changes-short">{missedLine(pageLabel(page))}</p>)}
+      {entry.open && <p className="lk-changes-short" role="status">{W.notYet}</p>}
       {lines.length > 0 && children}
     </div>
   );
