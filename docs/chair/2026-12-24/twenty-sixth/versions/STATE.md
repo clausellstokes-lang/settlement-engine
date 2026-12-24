@@ -27,6 +27,8 @@ The page "Versions": its choices, its bookmark, a version's preview, Restore, Un
 - F. The Guide's words on versions, Undo and the way back; with E the line about earlier versions under "Load data file".
 - D. Restore, Undo, Redo: `src/domain/versions/{layVersion,wholeState}.js` (one laying: the preview draws it, Restore writes it), `src/store/wholeStateWrite.js` (the one road),
   `src/lib/saveRestoreState.js`, `src/store/{lastChange,lineAfter}.js`, `src/components/lastChange/takeBack.js`.
+  What readers see of a version laid back is settled by the server in the same act (266): the page writes no hide before it, sends what the server said was hidden (`closed`, `closings`,
+  `eyes`) with the state, and keeps the server's words of both sides for "Undo" and "Redo". `src/domain/display/veilRestore.js` is gone.
 - E. What the old snapshots leave: the store takes none, holds none, prints none and goes back to none (`src/store/settlementVersionHistoryActions.js` is gone, and with it the
   automatic snapshot before each commit). A file of the account carries none out, and one that holds some comes in without them, with the notice that is there today. The search inside a
   settlement stands behind the door of the page's own pages, so nothing can be queued from it.
@@ -50,7 +52,7 @@ The page "Versions": its choices, its bookmark, a version's preview, Restore, Un
 - B to D: tests/components/{versionsTab,onePassVersionsStamp}.test.*, tests/components/versionsTabPitchHonesty.test.js, tests/ui/{versionsLookMount,undoLine}.test.jsx: the new page's lines,
   its three states and its levers. The list's order and names: `versionsView.js` (the old `buildVersionTimeline`). "Going back is never destructive": Undo and Redo of a restore, letter for
   letter, in tests/store/wholeStateWrite.test.js.
-- tests/ui/hideGoesFirstRoads.test.jsx (a version restored closes the row first, and the preview tells a refusal once), tests/ui/noFoldOnASettlementsPage.test.jsx (its anchor),
+- tests/ui/hideGoesFirstRoads.test.jsx (a version restored is one act, no row closed before it, and the preview tells a refusal once), tests/ui/noFoldOnASettlementsPage.test.jsx (its anchor),
   tests/lint/snapshotPromotion.census.walker.test.js (the new writer has its row; one word and one door more, none less).
 - tests/lint/oneList.register.json: two ordered sentences ending in a later act have their rows ("trying again at once fails"); eleven cured lines left it, and its ceiling falls 44 to 35.
 - New: tests/domain/versions/layVersion.test.js, tests/store/wholeStateWrite.test.js, tests/components/versionPreview.test.jsx, tests/lint/pastPageLiveReads.walker.test.js.

@@ -116,10 +116,14 @@ async function layName(get, set, row, half, to) {
   return false;
 }
 
-/** A restored version: the other side laid whole, by the road that restored it. @param {() => any} get @param {StoreSet} set @param {any} row @param {Half} half @param {Side} to */
+/**
+ * A restored version: the other side laid whole, by the road that restored it. The list of hides that side had comes back with it where the list of this side
+ * still stands (`over`) and nothing was hidden by hand meanwhile; the server sees to both.
+ * @param {() => any} get @param {StoreSet} set @param {any} row @param {Half} half @param {Side} to */
 async function layVersionSide(get, set, row, half, to) {
   const [{ layWholeState }, { layState }] = await Promise.all([import('../../store/wholeStateWrite.js'), import('../../domain/versions/layVersion.js')]);
-  const { told } = await layWholeState(get, set, row.id, (fresh) => layState(/** @type {import('../../store/lastChange.js').VersionHalf} */ (half)[to], fresh));
+  const version = /** @type {import('../../store/lastChange.js').VersionHalf} */ (half);
+  const { told } = await layWholeState(get, set, row.id, (fresh) => layState({ ...version[to], over: version[otherOf(to)].eyes }, fresh));
   return told === 'done' || told === 'same';
 }
 

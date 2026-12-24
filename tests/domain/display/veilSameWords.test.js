@@ -84,12 +84,4 @@ describe('R39: every part of a house, a power and a quarrel', () => {
     expect(keepSameWords(o, town(), town())).toBe(o);
     expect(told(keepSameWords(o, town(), town(...args)))).toEqual({});
   });
-  test('a power put back under another key is read against itself', () => {
-    const at = (/** @type {string} */ faction, /** @type {string} */ desc) => ({ powerStructure: { factions: [{ faction, desc }] } });
-    const [n, d] = ['New', 'Old'].map((faction) => CARD_KINDS.faction.idOf({ faction }));
-    const o = of({ [`field:faction:${n}:description`]: false, [`field:faction:${d}:description`]: false });
-    const moved = new Map([[`faction\u0000${n}`, [d]]]);
-    expect(keepSameWords(o, at('New', 'a'), at('Old', 'a'), undefined, moved)).toBe(o);
-    expect(told(keepSameWords(o, at('New', 'a'), at('Old', 'b'), undefined, moved))).toEqual({});
-  });
 });

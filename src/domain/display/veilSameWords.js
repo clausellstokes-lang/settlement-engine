@@ -1,11 +1,10 @@
 /**
  * A SHOWING STANDS FOR THE WORDS IT WAS MADE ON (LIFT 3, unit F6; the chair's rulings of 2026-12-22). Some cards keep their key
- * while a roll or a restore gives them other words: a thing of the town's history (an event, a tension), a house, a power, a
+ * while a roll gives them other words: a thing of the town's history (an event, a tension), a house, a power, a
  * quarrel, a tie. A showing of such a card, or of one part of it, stands only where that card, or that part,
  * says the same before and after; one that is in only one of the two records says nothing the same. A hide stays, always. In a
- * roll, a house changes its people alone and a power its capture reading alone (measured over 292 towns); a restore can bring back
- * any part's older words, so every part is read (the chair's ruling R39). A card a restore puts back under another key is read
- * against itself, at the key it had.
+ * roll, a house changes its people alone and a power its capture reading alone (measured over 292 towns); every part is read all the
+ * same (the chair's ruling R39). A restored version is the server's own to settle (266, restore_settlement_state).
  * Pure; where nothing goes the overrides come back as they came.
  * @enforced-by tests/domain/display/veilSameWords.test.js
  */
@@ -47,25 +46,17 @@ export function wordsOfCard(rec, kind, id, parts) {
 /**
  * @param {unknown} overrides the share's gallery_member_overrides @param {unknown} before @param {unknown} after
  * @param {readonly string[]} [kinds] the kinds read (every one unless named)
- * @param {Map<string, Iterable<string>>} [moved] the cards that change their key, `${kind}\u0000${key before}` to the keys after
  * @returns {unknown}
  */
-export function keepSameWords(overrides, before, after, kinds = Object.keys(PARTS), moved = new Map()) {
+export function keepSameWords(overrides, before, after, kinds = Object.keys(PARTS)) {
   const { deltas } = readShareVeil(overrides);
-  /** The keys the card at `id` had before, and those it has after. @param {string} kind @param {string} id */
-  const keysOf = (kind, id) => {
-    const from = [...moved].filter(([old, ids]) => old.startsWith(`${kind}\u0000`) && [...ids].includes(id)).map(([old]) => old.slice(kind.length + 1));
-    const to = from.length ? [] : [...(moved.get(`${kind}\u0000${id}`) || [])];
-    return { was: from.length ? from : [id], now: to.length ? to : [id] };
-  };
   const kept = deltas.filter((d) => {
     const p = d.hidden ? null : parseVeilAddress(d.address);
     if (!p || (p.type !== 'card' && p.type !== 'field') || !kinds.includes(p.kind)) return true;
     if (p.type === 'field' && !PARTS[p.kind].includes(p.field)) return true;
     const parts = p.type === 'field' ? [p.field] : PARTS[p.kind];
-    const { was, now } = keysOf(p.kind, p.id);
-    const said = [...was.map((id) => wordsOfCard(before, p.kind, id, parts)), ...now.map((id) => wordsOfCard(after, p.kind, id, parts))];
-    return said[0] !== '' && said.every((words) => words === said[0]);
+    const said = wordsOfCard(before, p.kind, p.id, parts);
+    return said !== '' && said === wordsOfCard(after, p.kind, p.id, parts);
   });
   return kept.length === deltas.length ? overrides : writeShareVeil(overrides, kept);
 }

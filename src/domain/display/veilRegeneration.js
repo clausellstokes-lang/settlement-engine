@@ -72,11 +72,10 @@ const wordsAt = (rec, id) => (isRec(rec) ? townRumorWordsOf(rec).find((w) => w.i
  * @param {unknown} before the record before the regeneration @param {unknown} after the record after it (read for the ties and the
  *   rumours alone; a person's showing stands by the report, and a wrong record handed in fails closed)
  * @param {{ preserved?: Array<{ id: string, fromId: string }> } | null | undefined} report the pipeline's `_preservation`
- * @param {Map<string, Iterable<string>>} [moved] the named cards a restore puts back under another key (`veilRestore.js`)
  * @returns {unknown} the overrides (the same object where nothing moves)
  */
-export function carryVeilAcrossRegeneration(memberOverrides_, before, after, report, moved = undefined) {
-  const memberOverrides = keepSameWords(memberOverrides_, before, after, undefined, moved);
+export function carryVeilAcrossRegeneration(memberOverrides_, before, after, report) {
+  const memberOverrides = keepSameWords(memberOverrides_, before, after);
   /** @type {Map<string, string>} */
   const keptTo = new Map();
   for (const p of Array.isArray(report?.preserved) ? report.preserved : []) {

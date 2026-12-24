@@ -144,7 +144,7 @@
  * TABLES (2026-12-24), by hand, by the grants migration 265 states: add_settlement_change(uuid,jsonb), the one way into a maker's Chronicle, USER (revoked
  * from public and anon, granted to authenticated by name), and in SIGNED_IN_ONLY. USER +1.
  * TABLES (2026-12-24), by hand, by the grants migration 266 states: the maker's three calls on a settlement's versions, USER (revoked from public and
- * anon, granted to authenticated by name), each in SIGNED_IN_ONLY; the job and its guard, SERVER; the five helpers, NOBODY. USER +3, SERVER +2, NOBODY +5.
+ * anon, granted to authenticated by name), each in SIGNED_IN_ONLY; the job and its guard, SERVER; the nine helpers, NOBODY. USER +3, SERVER +2, NOBODY +9.
  */
 export const KEPT_OPEN_REASONS = Object.freeze({
   "operator_message_class_for_template(text)": "named in check operator_messages.operator_messages_template_class_check"
@@ -330,7 +330,6 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_gc_dim_sql(text)": 'NOBODY',
   "_gone_houses(settlements)": 'NOBODY', // 225 ((5), EDIT MODE 16)
   "_guard_server_owned_columns()": 'TRIGGER',
-  "_hide_card(text)": 'NOBODY', // 266
   "_hides_carried(jsonb,jsonb,text[])": 'NOBODY', // 228 (CHAIN 3, the chair's ruling of 2026-12-21)
   "_hideable_house(jsonb)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_hides_carried_as_laid(jsonb,jsonb,text[])": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
@@ -340,7 +339,6 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_import_campaign_members(jsonb)": 'NOBODY',
   "_import_campaign_shape(jsonb)": 'NOBODY',
   "_import_patch_campaign_members(jsonb,uuid,boolean,timestamp with time zone)": 'NOBODY',
-  "_keep_hides_that_leave()": 'NOBODY', // 266
   "_log_founder_transfer_event(uuid,text,text,jsonb)": 'SERVER',
   "_mail_body_ok(text)": 'NOBODY', // 263
   "_mail_conversations(uuid)": 'NOBODY', // 263
@@ -454,8 +452,14 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_reader_seat_why(jsonb,jsonb,text,boolean)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_reader_seized_way(text,boolean)": 'NOBODY', // 254
   "_reader_power_names(jsonb)": 'NOBODY', // 254
+  "_settlement_cards(jsonb,jsonb)": 'NOBODY', // 266
   "_settlement_closed(jsonb)": 'NOBODY', // 266
-  "_settlement_version_copy(settlements)": 'NOBODY', // 266
+  "_settlement_closed_in(jsonb,jsonb,jsonb)": 'NOBODY', // 266
+  "_settlement_closing_kept()": 'NOBODY', // 266
+  "_settlement_closing_whats(text[])": 'NOBODY', // 266
+  "_settlement_eye_card(text)": 'NOBODY', // 266
+  "_settlement_eyes(jsonb)": 'NOBODY', // 266
+  "_settlement_version_copy(settlements,bigint)": 'NOBODY', // 266
   "_settlement_version_hash(jsonb)": 'NOBODY', // 266
   "_settlement_versions_should_run(jsonb,timestamp with time zone)": 'SERVER', // 266
   "_shared_row_as_laid(settlements,boolean)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)

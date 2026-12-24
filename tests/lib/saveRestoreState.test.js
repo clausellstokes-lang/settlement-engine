@@ -11,15 +11,14 @@ vi.mock('../../src/lib/supabase.js', () => ({ isConfigured: true, supabase: {
 } }));
 
 import { saves } from '../../src/lib/saves.js';
-import { readShareVeil, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { openSave } from '../../src/domain/openSettlement.js';
 import { forgedTown } from '../helpers/oldSeatTowns.js';
 
 const ID = '11111111-1111-4111-8111-111111111111';
 const SEEN = '2026-12-24T13:00:00.123456+00:00';
 const TOWN = JSON.parse(JSON.stringify(openSave({ settlement: JSON.parse(JSON.stringify(forgedTown('town', 1))) }).settlement));
-const STATE = () => ({ name: 'Oldmoor', tier: 'town', settlement: { ...TOWN, name: 'Oldmoor', neighbourNetwork: [{ id: 'n' }] }, dossierEdits: [{ part: 'part:x', field: ['reason'], html: 'Then.' }], aiData: null, closed: ['card:event:e1'] });
-const HOW = { campaignState: { phase: 'canon' }, closing: ['card:event:e1'], overrides: null, expectedOwnerId: 'me', isSessionCurrent: () => true };
+const STATE = () => ({ name: 'Oldmoor', tier: 'town', settlement: { ...TOWN, name: 'Oldmoor', neighbourNetwork: [{ id: 'n' }] }, dossierEdits: [{ part: 'part:x', field: ['reason'], html: 'Then.' }], aiData: null, closed: ['card:event:e1'], closings: 4, eyes: null });
+const HOW = { campaignState: { phase: 'canon' }, expectedOwnerId: 'me', isSessionCurrent: () => true };
 /** The row as the server answers with it. */
 const answers = (/** @type {any} */ given) => ({ data: { updated_at: '2026-12-24T14:00:00.5+00:00', name: given.p_state.name, tier: given.p_state.tier, data: given.p_state.data, neighbour_links: given.p_state.neighbour_links,
   ai_data: { dossierNotes: { dmNotes: 'mine' }, ...given.p_state.narration }, campaign_state: { phase: 'canon' }, dossier_edits: given.p_state.dossier_edits, gallery_member_overrides: { fromServer: true } }, error: null });
@@ -34,8 +33,8 @@ describe('one whole state, in one act', () => {
     const [name, given] = h.asked[0];
     expect(name).toBe('restore_settlement_state');
     expect([given.p_settlement, given.p_seen]).toEqual([ID, SEEN]);
-    expect(Object.keys(given.p_state).sort()).toEqual(['campaign_state', 'closed', 'data', 'dossier_edits', 'name', 'narration', 'neighbour_links', 'tier']);
-    expect(given.p_state).toMatchObject({ name: 'Oldmoor', tier: 'town', neighbour_links: [{ id: 'n' }], closed: ['card:event:e1'], dossier_edits: [{ html: 'Then.' }] });
+    expect(Object.keys(given.p_state).sort()).toEqual(['campaign_state', 'closed', 'closings', 'data', 'dossier_edits', 'name', 'narration', 'neighbour_links', 'tier']);
+    expect(given.p_state).toMatchObject({ name: 'Oldmoor', tier: 'town', neighbour_links: [{ id: 'n' }], closed: ['card:event:e1'], closings: 4, dossier_edits: [{ html: 'Then.' }] });
     expect(given.p_state.data.publicProse, 'the readers\' prose goes with the record, as at every save').toBeTruthy();
     expect(JSON.stringify(given)).not.toContain('dossierNotes'); // anchored: the state's own keys are read whole above
   });
@@ -50,6 +49,17 @@ describe('one whole state, in one act', () => {
     expect(row).toMatchObject({ name: 'Oldmoor', tier: 'town', timestamp: '2026-12-24T14:00:00.5+00:00', gallery_member_overrides: { fromServer: true }, aiData: { dossierNotes: { dmNotes: 'mine' }, narrativeMode: 'raw' }, dossier_edits: [{ html: 'Then.' }] });
     expect(row.settlement.institutions).toHaveLength(TOWN.institutions.length);
     for (const key of ['id', 'versionHistory', 'is_public', 'public_slug', 'config']) expect(key in row, key).toBe(false);
+  });
+
+  it('the list of hides that stood goes with a state that knows it and the list it must still find; the server\'s words of what is hidden come back as they are', async () => {
+    const said = { before: { closed: ['card:event:e1'], closings: 4, eyes: { a: 1 } }, after: { closed: [], closings: 4, eyes: { b: 1 } } };
+    h.answer = (/** @type {any} */ given) => ({ data: { ...answers(given).data, ...said }, error: null });
+    expect(await lay({ ...STATE(), eyes: { a: 1 }, over: { b: 1 } })).toMatchObject(said);
+    expect(h.asked[0][1].p_state.eyes).toEqual({ lay: { a: 1 }, over: { b: 1 } });
+    await lay({ ...STATE(), eyes: { a: 1 }, over: null });
+    await lay({ ...STATE(), closed: null, closings: null });
+    expect(h.asked.slice(1).map(([, g]) => 'eyes' in g.p_state)).toEqual([false, false]);
+    expect([h.asked[2][1].p_state.closed, h.asked[2][1].p_state.closings], 'a state that cannot tell says so').toEqual([null, null]);
   });
 
   it('a row that moved writes nothing and says so; a refusal is a fault; an answer that is no row is a fault', async () => {
@@ -69,15 +79,13 @@ describe('one whole state, in one act', () => {
     expect(h.asked).toEqual([]);
   });
 
-  it('the readers\' prose is made with the cards that come back closed, and with the eyes of the row beside them', async () => {
+  it('the readers\' prose is made with no rumour shown', async () => {
     const { restoreState } = await import('../../src/lib/saveRestoreState.js');
     /** @type {any[]} */ const made = [];
     const road = { ownerOf: async () => 'me', stillOurs: () => {}, publicProseForRow: async (/** @type {any} */ row) => { made.push(row); return { data: {}, ai: {} }; },
       withPublicProse: (/** @type {any} */ s) => s, aiDataWithPublicProse: (/** @type {any} */ a) => a, admit: async (/** @type {any[]} */ rows) => ({ entries: rows }) };
-    const today = writeShareVeil(null, [{ address: 'card:event:e0', hidden: true }]);
-    await restoreState(road, ID, SEEN, STATE(), { ...HOW, overrides: today });
-    expect(readShareVeil(made[0].memberOverrides).deltas).toEqual([{ address: 'card:event:e0', hidden: true }, { address: 'card:event:e1', hidden: true }]);
-    await restoreState(road, ID, SEEN, STATE(), { ...HOW, overrides: today, closing: [] });
-    expect(made[1].memberOverrides, 'nothing comes back: the row\'s own, untouched').toBe(today);
+    await restoreState(road, ID, SEEN, STATE(), HOW);
+    expect(made).toHaveLength(1);
+    expect(made[0]).toMatchObject({ id: ID, memberOverrides: null }); // named, so the row's own are not read in their place
   });
 });

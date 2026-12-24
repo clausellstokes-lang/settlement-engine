@@ -68,9 +68,9 @@ const TARGETS = [
   ['private_messages', () => SRC_263],
   ['private_blocks', () => SRC_263],
   ['private_message_reports', () => SRC_263],
-  // What the daily job last saw of each settlement, and what was closed when its card left: the definer functions of 266 alone.
+  // What the daily job last saw of each settlement, and when a hide was last laid by hand in it: the definer functions of 266 alone.
   ['settlement_version_marks', () => SRC_266],
-  ['settlement_hides_kept', () => SRC_266],
+  ['settlement_closings', () => SRC_266],
 ];
 
 /** Owner-SELECT targets: [table, migration-source]. RLS-on + EXACTLY ONE owner-scoped
@@ -132,7 +132,7 @@ describe.runIf(have)('deny-all RLS census (pglite)', () => {
       create table public.private_blocks (id uuid primary key);
       create table public.private_message_reports (id uuid primary key);
       create table public.settlement_version_marks (settlement_id uuid primary key);
-      create table public.settlement_hides_kept (settlement_id uuid, address text, primary key(settlement_id,address));
+      create table public.settlement_closings (settlement_id uuid, what text, n bigint, primary key(settlement_id,what));
     `);
   }, 60000);
 

@@ -5,7 +5,7 @@
  *   1. NOT ON FIRST PAINT: neither the preview, which draws the whole dossier once more, nor the write that lays a state back.
  *   2. NOT IN THE PAGE'S OWN CHUNK: a reader who opens "Versions" to look at the list downloads neither. "Preview" fetches the one, "Restore" the other.
  *
- * A string minted in exactly one module survives the minifier, so its presence in a chunk is that module's presence there. Runs only where dist/ stands;
+ * Letters written in exactly one module survive the minifier, so their presence in a chunk is that module's presence there. Runs only where dist/ stands;
  * the VERIFY_DIST=1 run after a build holds it against the fresh one. The import lines themselves are held always, from the source.
  */
 
@@ -18,7 +18,7 @@ const assetsDir = join(distDir, 'assets');
 const distExists = existsSync(distDir) && existsSync(assetsDir);
 
 const PREVIEW = 'data-version-preview'; // src/components/settlement/VersionPreview.jsx
-const LAYING = 'Settlement state was not confirmed.'; // src/lib/saveRestoreState.js
+const LAYING = /timestamp\W{3,4}savedAt\W{3,4}settlement\W{3,4}aiData\W{3,4}campaignState/; // src/lib/saveRestoreState.js, the list of what a state changes: a build without the server's settings keeps it, in whichever marks
 const PAGE = 'lk-versions-head'; // src/components/settlement/VersionsTab.jsx
 const HEAVY = [['the preview', PREVIEW], ['the write of a restored state', LAYING]];
 
@@ -53,15 +53,16 @@ function entryStaticClosure() {
   return { entry, files: [...seen] };
 }
 
+/** @param {string} code @param {string | RegExp} print */
+const holds = (code, print) => (typeof print === 'string' ? code.includes(print) : print.test(code));
 const jsChunks = () => (distExists ? readdirSync(assetsDir).filter((f) => f.endsWith('.js')) : []);
-const chunksContaining = (literal) =>
-  jsChunks().filter((f) => readFileSync(join(assetsDir, f), 'utf-8').includes(literal));
+const chunksContaining = (/** @type {string | RegExp} */ print) => jsChunks().filter((f) => holds(readFileSync(join(assetsDir, f), 'utf-8'), print));
 
 describe.runIf(distExists)('the preview and the restore are lazy leaves', () => {
   it.each(HEAVY)('%s is ABSENT from the entry\'s transitive static closure', (_what, print) => {
     const { files } = entryStaticClosure();
     expect(files.length, 'the control: the closure was walked').toBeGreaterThan(0);
-    expect(files.filter((f) => readFileSync(join(assetsDir, f), 'utf-8').includes(print)), `Closure:\n  ${files.join('\n  ')}`).toEqual([]);
+    expect(files.filter((f) => holds(readFileSync(join(assetsDir, f), 'utf-8'), print)), `Closure:\n  ${files.join('\n  ')}`).toEqual([]);
   });
 
   it.skipIf(!process.env.VERIFY_DIST).each(HEAVY)('%s stands in a chunk of its own road, and not in the page\'s', (_what, print) => {
@@ -78,7 +79,7 @@ describe('the seams in the source', () => {
   const fixed = (/** @type {string} */ f) => [...read(f).matchAll(/^import\s(?:[^;]*?\sfrom\s)?['"]([^'"]+)['"]/gm)].map((m) => m[1]);
   it('each fingerprint is minted in its one module', () => {
     expect(read('src/components/settlement/VersionPreview.jsx')).toContain(PREVIEW);
-    expect(read('src/lib/saveRestoreState.js')).toContain(LAYING);
+    expect(read('src/lib/saveRestoreState.js')).toMatch(LAYING);
     expect(read('src/components/settlement/VersionsTab.jsx')).toContain(PAGE);
   });
   it('the page, the settlement\'s own file, the line "Undo" and the saves fetch them by a dynamic import alone', () => {

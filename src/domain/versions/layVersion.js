@@ -13,8 +13,6 @@
  * @typedef {import('./wholeState.js').Whole} Whole
  */
 import { openSave } from '../openSettlement.js';
-import { CARD_KINDS, readShareVeil } from '../display/galleryVeil.js';
-import { veilCardsOf } from '../display/unseenCaptureIds.js';
 import { activateLatentPantheon } from '../worldPulse/latentPantheon.js';
 import { CONFIG_HOMES, ROADS_KEY, TODAYS_KEYS, isRecord, narrationOf, unstamped } from './wholeState.js';
 
@@ -37,35 +35,7 @@ function withTodaysKeys(then, now) {
   return out;
 }
 
-/** The addresses closed to readers on a row, by the last writing of each. @param {unknown} overrides @returns {string[]} */
-export function closedOf(overrides) {
-  /** @type {Map<string, boolean>} */ const last = new Map();
-  for (const { address, hidden } of readShareVeil(overrides).deltas) last.set(address, hidden);
-  return [...last].filter(([, hidden]) => hidden).map(([address]) => address).sort();
-}
-
-/** Every card a record holds, by its address. @param {any} record @returns {Set<string>} */
-const cardsOf = (record) => new Set(Object.keys(CARD_KINDS).flatMap((kind) => veilCardsOf(record, kind)
-  .map((/** @type {any} */ card) => CARD_KINDS[kind].idOf(card)).filter(Boolean).map((/** @type {any} */ id) => `card:${kind}:${id}`)));
-
-/** The card an address belongs to, the whole of it or one of its fields. @param {string} address @returns {string | null} */
-function cardOfAddress(address) {
-  const [, kind, id, ofField, fieldId] = /^(?:card:([^:]+):(.+)|field:([^:]+):(.+):[^:]+)$/.exec(address) ?? [];
-  return kind ? `card:${kind}:${id}` : ofField ? `card:${ofField}:${fieldId}` : null;
-}
-
-/**
- * What a state brings back closed, on the cards the row does not hold today and the state does: what was closed on them then, or every one of
- * them where the state does not say. A card that stands today keeps the eye it has. @param {Whole} state @param {any} row @returns {string[]}
- */
-export function returningClosed(state, row) {
-  const today = cardsOf(row.settlement);
-  const back = new Set([...cardsOf(state.settlement), ...cardsOf(state.aiData?.aiSettlement)].filter((address) => !today.has(address)));
-  if (!state.closed) return [...back];
-  return state.closed.filter((address) => { const card = cardOfAddress(address); return card !== null && back.has(card); });
-}
-
-/** The whole state a row of the Library stands in. @param {any} row @returns {Whole} */
+/** The whole state a row of the Library stands in; what is hidden in it the server alone says (store/wholeStateWrite.js). @param {any} row @returns {Whole} */
 export function wholeOf(row) {
   return {
     settlement: unstamped(row.settlement),
@@ -73,14 +43,17 @@ export function wholeOf(row) {
     aiData: narrationOf(row.aiData),
     name: String(row.name || row.settlement?.name || ''),
     tier: row.tier ?? row.settlement?.tier ?? null,
-    closed: closedOf(row.gallery_member_overrides),
+    closed: null,
+    closings: null,
+    eyes: null,
   };
 }
 
 /**
  * A state laid over the settlement as it stands. A key the state does not hold (`undefined`) is left as it stands; `null` for the narration says
- * that there was none. Null where it holds no record that can be opened.
- * @param {{ settlement: any, dossierEdits?: any[], aiData?: any, name?: string | null, tier?: string | null, closed?: string[] | null }} then
+ * that there was none. What was hidden in it goes with it as the server said it. Null where it holds no record that can be opened.
+ * @param {{ settlement: any, dossierEdits?: any[], aiData?: any, name?: string | null, tier?: string | null, closed?: string[] | null,
+ *   closings?: number | null, eyes?: any, over?: any }} then
  * @param {any} row the Library's row as it stands
  * @returns {Whole | null}
  */
@@ -100,12 +73,15 @@ export function layState(then, row) {
     name: String(then.name || settlement.name || today.name),
     tier: then.tier ?? settlement.tier ?? today.tier,
     closed: then.closed ?? null,
+    closings: then.closings ?? null,
+    eyes: then.eyes ?? null,
+    over: then.over ?? null,
   };
 }
 
 /**
  * THE ONE FUNCTION: a version's copy, as the server keeps it, laid over the settlement as it stands.
- * @param {any} copy `{ name, tier, data, dossier_edits, narration, closed }`, or `{ data }` alone @param {any} row @returns {Whole | null}
+ * @param {any} copy `{ name, tier, data, dossier_edits, narration, closed, closings }`, or `{ data }` alone @param {any} row @returns {Whole | null}
  */
 export function layVersion(copy, row) {
   const laid = layState({
@@ -115,6 +91,7 @@ export function layVersion(copy, row) {
     name: copy?.name,
     tier: copy?.tier,
     closed: Array.isArray(copy?.closed) ? copy.closed : null,
+    closings: typeof copy?.closings === 'number' ? copy.closings : null,
   }, row);
   // a record from before the gods stood in it shows them once it is opened, as every opening of the settlement does
   return laid && { ...laid, settlement: activateLatentPantheon(laid.settlement) };

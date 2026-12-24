@@ -406,7 +406,7 @@ function ChangeSettlement() {
         <p>Under <Q>Actions</Q>, <Q>Undo</Q> takes back your last change. The line then reads <Q>Redo</Q> until you change something else. An eye is taken back by pressing it again.</p>
         <p><Q>Undo</Q> lasts until you close or reload the site.</p>
         <p>On every day you change a settlement, a version of it is kept at 9 a.m. Eastern, and each one stays for 30 days. You find them on the <Q>Versions</Q> page of its <Q>Notes</Q>. To keep one yourself, press <Q>Take a snapshot</Q> under <Q>Actions</Q> there.</p>
-        <p>Choose a version and press <Q>Preview</Q> to walk through the settlement as it was. <Q>Restore</Q> brings it back: every page, every person and your own words. Your notes, and what you share, stay as they are. Whatever you had hidden stays hidden.</p>
+        <p>Choose a version and press <Q>Preview</Q> to walk through the settlement as it was. <Q>Restore</Q> brings it back: every page, every person and your own words. Your notes stay as they are. If your settlement is shared, some things may come back hidden from readers, and you can show them again.</p>
         <p>Changed your mind? <Q>Undo</Q> takes the restore back until you change something else or close the site.</p>
       </div>
       <div className="guide-group">
