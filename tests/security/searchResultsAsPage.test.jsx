@@ -193,7 +193,7 @@ function pageServiceRows(f, names) {
   for (const name of names) {
     const q = String(name).trim().toLowerCase();
     for (const r of b.allServices.filter((s) => s.text.includes(q))) {
-      const { container, unmount } = render(<Service svc={b.shown(r.svc)} reads={b} settlement={f.page} kind={Ts[r.cat]?.label} />);
+      const { container, unmount } = render(<Service svc={b.shown(r.svc)} sets={b} settlement={f.page} kind={Ts[r.cat]?.label} />);
       out.push(...texts(container, '[data-testid="service-row"]'));
       unmount();
     }

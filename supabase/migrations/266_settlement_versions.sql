@@ -29,8 +29,9 @@
 --   A RESTORE LEAVES OPEN ONLY WHAT NOBODY CAN HAVE HIDDEN: what stands open today in the same words, and what was open in that version while nothing of its kind
 --   has been hidden by hand since. All else that it brings back is closed in the same act. An earlier snapshot, and a state that does not say, cannot tell: every
 --   card of it that comes back is closed. What is closed today stays closed. What its maker had shown stays shown over the same words alone.
---   A RESTORE UNDONE COMES BACK EXACTLY, its list of hides letter for letter, and so does one done again, as long as the list is the one the restore left and
---   nothing was hidden by hand meanwhile; else the rule above holds. But for rumours: each is shown again by hand.
+--   A RESTORE UNDONE COMES BACK EXACTLY, its list of hides letter for letter, and so does one done again, as long as the list is the one the restore left,
+--   nothing was hidden by hand meanwhile, no narration stands that the state did not hold, and its list knows the power that holds the seat; else the rule
+--   above holds. But for rumours: each is shown again by hand.
 --   No hide that stands is pushed out of the list of hides: a state that needs more room than the list has is refused.
 --   AN ORDINARY SAVE COSTS NOTHING: the trigger runs only where the list of hides changes. The hide and its number are written together or not at all.
 --   It writes nothing of a share: no copy, no link, no field of the Gallery but its eyes.
