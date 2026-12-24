@@ -44,6 +44,7 @@ const IMPORTERS = [
   'src/components/townPages/changeSummary.js', 'src/components/townPages/heldNames.js',
   'src/components/townPages/TownResourcesPage.jsx', // PLACE: what a resource gives, by the name printed
   'src/components/changeLog/changeFacts.js', // the maker's change log: a good that came or went, by the name printed (CHRONICLE 1)
+  'src/components/changeLog/createdLines.js', // CHRONICLE 2: a good forced or excluded on Create, told by its printed name
   'src/components/compendium/CatalogTabs.jsx', 'src/components/compendium/customContentPrinted.js', 'src/domain/display/goodKinds.js',
   // LISTS 2, Part 9: these two sort their goods by the name printed
   'src/components/new/tabs/EconomicsTab.jsx', 'src/components/new/tabs/RelationshipsTab.jsx',
