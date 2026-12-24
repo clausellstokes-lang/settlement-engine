@@ -108,7 +108,8 @@ describe('AdminOperationalHealthPanel', () => {
     });
     render(<AdminOperationalHealthPanel />);
 
-    expect((await screen.findByRole('alert')).textContent).toContain('network down');
+    expect((await screen.findByRole('alert')).textContent).toContain('This did not load. Press “Reload”.');
+    expect(screen.queryByText(/network down/)).toBeNull(); // anchored: the page's own line is found above
     expect(screen.queryByText('All well')).toBeNull();
   });
 });
@@ -141,6 +142,6 @@ describe('AdminOperationalHealthPanel — clear and refusal (T7 survey)', () => 
       : { data: { error: 'Operational obligation is no longer active' }, error: null }));
     render(<AdminOperationalHealthPanel />);
     fireEvent.click(await screen.findByRole('button', { name: /^mark as seen$/i }));
-    expect((await screen.findByRole('alert')).textContent).toMatch(/no longer active/i);
+    expect((await screen.findByRole('alert')).textContent).toContain('The mark was not saved. Try again.');
   });
 });

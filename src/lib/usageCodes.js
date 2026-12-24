@@ -49,7 +49,7 @@ export const USAGE_CODES = Object.freeze({
         gv_import: 'Import', gv_vote: 'Like', gv_copy: 'Share, on a shared page', other: 'Another line',
       },
       parts: { sections: 'Jump to', actions: 'Actions' },
-      closedActs: Object.freeze(['send_to_realm', 'apply_event', 'open_realm', 'session', 'edit', 'edit_generate', 'edit_regenerate', 'edit_stop', 'edit_revert', 'edit_phase', 'edit_session', 'edit_export', 'edit_buy', 'gv_import']),
+      closedActs: Object.freeze(['save', 'canonize', 'polish', 'export', 'send_to_realm', 'apply_event', 'open_realm', 'session', 'edit', 'edit_generate', 'edit_regenerate', 'edit_stop', 'edit_revert', 'edit_phase', 'edit_session', 'edit_export', 'edit_buy', 'gv_import']),
     },
     eyes: { name: 'Eyes', acts: { hide: 'Hid a part', show: 'Showed a part', failed: 'Was not carried out' }, parts: { ...PARTS, rumour: 'Rumour' } },
     marks: { name: 'Marks', acts: { hide: 'Hide marks', show: 'Show marks' } },
@@ -116,7 +116,7 @@ export const USAGE_CODES = Object.freeze({
       },
     },
     sharing: { name: 'Sharing', acts: { private_link: 'Made a private link', public_link: 'Shared in the Gallery', updated: 'Updated the shared page', new_link: 'New link', stopped: 'Stop sharing' } },
-    gallery: { name: 'Gallery', acts: { search: 'Searched', sort: 'Sorted', filter: 'Filtered', open: 'Opened a settlement', import: 'Imported a settlement' } },
+    gallery: { name: 'Gallery', acts: { search: 'Searched', sort: 'Sorted', filter: 'Filtered', open: 'Opened a settlement', import: 'Imported a settlement' }, closedActs: Object.freeze(['import']) },
     library: {
       name: 'Library',
       acts: {

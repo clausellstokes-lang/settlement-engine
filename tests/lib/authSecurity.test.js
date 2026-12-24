@@ -89,6 +89,19 @@ describe('auth.changePassword — re-auth gated', () => {
   });
 });
 
+describe('auth.reauthenticateWithPassword, asked by a dialog that changes no password', () => {
+  it('a check that could not be made says that the password was not checked, never that it was not changed', async () => {
+    signInWithPassword.mockResolvedValue({ data: {}, error: { message: 'Failed to fetch' } });
+    await expect(auth.reauthenticateWithPassword('pw')).rejects.toMatchObject({ userMessage: 'The password was not checked. Try again.' });
+    getUser.mockResolvedValue({ data: { user: null } });
+    await expect(auth.reauthenticateWithPassword('pw')).rejects.toMatchObject({ userMessage: 'The password was not checked. Try again.' });
+  });
+  it('a wrong password is still said to be wrong', async () => {
+    signInWithPassword.mockResolvedValue({ data: {}, error: { code: 'invalid_credentials', message: 'Invalid login credentials' } });
+    await expect(auth.reauthenticateWithPassword('pw')).rejects.toMatchObject({ userMessage: 'That is not your current password. Check it and try again.' });
+  });
+});
+
 describe('auth.getIdentities', () => {
   it('returns the identities array', async () => {
     const list = await auth.getIdentities();

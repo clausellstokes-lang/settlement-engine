@@ -29,6 +29,7 @@ import {
   INK, MUTED, BODY, BORDER2, CARD_HDR, RED, GOLD_TXT, sans, SP, FS } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js'; import { accountDate } from '../../lib/accountDates.js';
+import { throwIfFailed } from './failedCall.js';
 
 /** Format an ISO timestamp for the "last updated" line, resilient to junk. */
 function formatUpdatedAt(iso) {
@@ -99,8 +100,7 @@ export default function AiPricingResyncPanel() {
       const { data, error: invokeError } = await supabase.functions.invoke('admin-actions', {
         body: { action: 'ai_pricing_cron_status' },
       });
-      if (invokeError) throw invokeError;
-      if (data?.error) throw new Error(data.error);
+      throwIfFailed(invokeError || data?.error);
       setCron(data || null);
     } catch (e) {
       setCronError(e?.message || 'The nightly run did not load. Reload the page.');
@@ -119,8 +119,7 @@ export default function AiPricingResyncPanel() {
       const { data, error: invokeError } = await supabase.functions.invoke('admin-actions', {
         body: { action: 'ai_pricing_cron_set', enabled: !cron.enabled },
       });
-      if (invokeError) throw invokeError;
-      if (data?.error) throw new Error(data.error);
+      throwIfFailed(invokeError || data?.error);
       await fetchCronStatus();
     } catch (e) {
       setCronError(e?.message || 'The nightly run was not changed. Try again.');
@@ -135,8 +134,7 @@ export default function AiPricingResyncPanel() {
       const { data, error: invokeError } = await supabase.functions.invoke('admin-actions', {
         body: { action: 'ai_pricing_resync', dryRun },
       });
-      if (invokeError) throw invokeError;
-      if (data?.error) throw new Error(data.error);
+      throwIfFailed(invokeError || data?.error);
       setReport(data || null);
     } catch (e) {
       setError(e?.message || 'The run did not finish. Reload the page before you try again.');

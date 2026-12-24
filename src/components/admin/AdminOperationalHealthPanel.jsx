@@ -26,6 +26,7 @@ import {
 } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js'; import { accountDate } from '../../lib/accountDates.js';
+import { throwIfFailed } from './failedCall.js';
 
 const SOURCE_LABEL = Object.freeze({
   account_deletion: 'Account deletion',
@@ -137,8 +138,7 @@ export default function AdminOperationalHealthPanel() {
         'admin-actions',
         { body: { action: 'get_operational_health' } },
       );
-      if (invokeError) throw invokeError;
-      if (data?.error) throw new Error(data.error);
+      throwIfFailed(invokeError || data?.error);
       setHealth(data?.health && typeof data.health === 'object'
         ? data.health
         : null);
@@ -176,8 +176,7 @@ export default function AdminOperationalHealthPanel() {
           },
         },
       );
-      if (invokeError) throw invokeError;
-      if (data?.error) throw new Error(data.error);
+      throwIfFailed(invokeError || data?.error);
       await load();
     } catch (ackError) {
       setError(ackError?.message || 'The mark was not saved. Try again.');
