@@ -165,144 +165,7 @@ function Q({ children }) {
 /** The hours an unsaved, signed-out settlement is kept (the store's own figure). */
 const DRAFT_HOURS = ANON_DRAFT_TTL_MS / 3_600_000;
 
-/**
- * THE CONTROLS THE GUIDE NAMES, each with the file that prints it (the word as a literal in that file's source), or the files,
- * each of which prints it; `{ file, key }` is a copy key that file renders, and `{ file, template, key }` a template of that
- * file with the key's words set in it. In the order the Guide names them.
- */
-export const GUIDE_CONTROLS = Object.freeze({
-  'Forge': 'src/lib/routes.js',
-  'Forge a settlement': ['src/components/GenerateWizard.jsx', { file: 'src/components/HomeHero.jsx', key: 'hero.v2.headline' }],
-  'Forge a town': { file: 'src/components/HomeHero.jsx', template: 'Forge a ${t(`generate.sizes.${pickedSize}`).toLowerCase()}', key: 'generate.sizes.town' },
-  'Save to Library': 'src/components/generate/SaveToLibraryButton.jsx',
-  'Actions': ['src/components/settlements/SettlementCard.jsx', 'src/components/organic/DossierRail.jsx'],
-  'Sample settlements': 'src/components/generate/FoundingWorlds.jsx',
-  'Overview': 'src/components/OutputContainer.jsx',
-  'Jump to': 'src/components/organic/SectionList.jsx',
-  'Pages': 'src/components/organic/SectionList.jsx',
-  'Search this dossier': 'src/components/dossier/DossierSearchBar.jsx',
-  'Versions': 'src/components/OutputContainer.jsx',
-  'Community': 'src/components/OutputContainer.jsx',
-  'Save': ['src/components/account/AccountModelPreferenceField.jsx', 'src/copy/townPages.js'],
-  'Notes': 'src/components/OutputContainer.jsx',
-  'Take a snapshot': 'src/components/settlement/VersionsTab.jsx',
-  'Restore this snapshot': 'src/components/settlement/VersionsTab.jsx',
-  'Restore': 'src/components/settlement/VersionsTab.jsx',
-  'NPCs': 'src/components/OutputContainer.jsx',
-  'Power': 'src/components/OutputContainer.jsx',
-  'Institutions': ['src/components/OutputContainer.jsx', 'src/components/generate/LayeredConfigurationPanel.jsx'],
-  'Crisis': 'src/components/OutputContainer.jsx',
-  'Economics': 'src/components/OutputContainer.jsx',
-  'Add': 'src/copy/townPages.js',
-  'What changes': 'src/copy/townPages.js',
-  'Backs': 'src/components/townPages/TownBacksPage.jsx',
-  'Undo': 'src/copy/undo.js',
-  'Redo': 'src/copy/undo.js',
-  'Suggestions': 'src/components/editKit/ReadyTexts.jsx',
-  'Yes': 'src/copy/townPages.js',
-  'Change powers': 'src/copy/townPages.js',
-  'Rumours': 'src/components/OutputContainer.jsx',
-  'Add NPC': 'src/copy/townPages.js',
-  'Add rumour': 'src/copy/townPages.js',
-  'Designer mode': 'src/components/generate/WizardEmptyState.jsx',
-  'Archetype': 'src/components/generate/CharacterPresetCard.jsx',
-  'Balanced': 'src/components/generate/characterPresets.js',
-  'Size': 'src/components/ConfigurationPanel.jsx',
-  'Trade route': 'src/components/ConfigurationPanel.jsx',
-  'Terrain': 'src/components/ConfigurationPanel.jsx',
-  'Cultural tradition': 'src/components/ConfigurationPanel.jsx',
-  'Advanced': 'src/components/generate/ChangeModeBar.jsx',
-  'Random': 'src/components/generate/CharacterPresetCard.jsx',
-  'Priorities': 'src/components/generate/PrioritySliders.jsx',
-  'Regional threat': 'src/components/ConfigurationPanel.jsx',
-  'Resources and crises': 'src/components/ConfigurationPanel.jsx',
-  'Nearby resources': 'src/components/ConfigurationPanel.jsx',
-  'Crises': 'src/components/ConfigurationPanel.jsx',
-  'None': 'src/components/ConfigurationPanel.jsx',
-  'Abundant': 'src/components/ConfigurationPanel.jsx',
-  'Depleted': 'src/components/ConfigurationPanel.jsx',
-  'Search this section': 'src/components/generate/LayeredConfigurationPanel.jsx',
-  'Forced': 'src/components/InstitutionalGrid.jsx',
-  'Excluded': 'src/components/InstitutionalGrid.jsx',
-  'Allowed': 'src/components/InstitutionalGrid.jsx',
-  'Magic in the world': 'src/components/ConfigurationPanel.jsx',
-  'Foundations': 'src/components/generate/LayeredConfigurationPanel.jsx',
-  'No': 'src/components/ConfigurationPanel.jsx',
-  'Services': 'src/components/generate/LayeredConfigurationPanel.jsx',
-  'Exports': 'src/components/generate/LayeredConfigurationPanel.jsx',
-  'Clear all': 'src/components/generate/ResetConstraintsButton.jsx',
-  'Search this Library': 'src/components/library/LibraryToolbar.jsx',
-  'New campaign': 'src/components/SettlementsPanel.jsx',
-  'Create': 'src/components/SettlementsPanel.jsx',
-  'Data and privacy': 'src/components/account/AccountNav.jsx',
-  'Download JSON': 'src/components/account/AccountDataPrivacySection.jsx',
-  'Choose export file': 'src/components/account/AccountDataPrivacySection.jsx',
-  'Import': ['src/components/gallery/GalleryDetail.jsx', 'src/components/account/AccountDataPrivacySection.jsx'],
-  'Delete': ['src/components/settlements/SettlementCard.jsx', 'src/copy/townPages.js'],
-  'Reactivate': 'src/components/settlements/SettlementCard.jsx',
-  'Sharing': 'src/copy/sharing.js',
-  'Private': 'src/copy/sharing.js',
-  'Public': 'src/copy/sharing.js',
-  'Summary': 'src/copy/shareSettings.js',
-  'Description': 'src/copy/shareSettings.js',
-  'Cover image': 'src/copy/sharing.js',
-  'Preview as reader': 'src/copy/sharing.js',
-  'Exit preview': 'src/copy/sharing.js',
-  'Share': 'src/copy/sharing.js',
-  'Hide all secrets': 'src/copy/sharing.js',
-  'Off': 'src/copy/sharing.js',
-  'Update shared page': 'src/copy/sharing.js',
-  'Stop sharing': 'src/copy/sharing.js',
-  'Make new link': 'src/copy/shareSettings.js',
-  'Like': 'src/components/gallery/GalleryDetail.jsx',
-  'Report': ['src/components/gallery/GalleryDetail.jsx', 'src/components/gallery/GalleryComments.jsx', 'src/copy/privateMessages.js'],
-  'Add yours': 'src/components/gallery/ReadersSay.jsx',
-  'Readers say': 'src/components/gallery/ReadersSay.jsx',
-  'Good history': 'src/data/galleryReactionVocab.js',
-  'Arrival scene': 'src/components/new/tabs/OverviewTab.jsx',
-  'Plot hooks': 'src/components/OutputContainer.jsx',
-  'DM notes': 'src/components/OutputContainer.jsx',
-  'Save notes': 'src/components/new/tabs/NotesTab.jsx',
-  'Narrate with AI': 'src/components/organic/DossierRail.jsx',
-  'Narrated': 'src/components/organic/DossierBar.jsx',
-  'Simulated': 'src/copy/en.js',
-  'Share the AI-narrated dossier': 'src/copy/sharing.js',
-  'Narrate again': 'src/components/organic/DossierRail.jsx',
-  'Remove narration': 'src/components/organic/DossierRail.jsx',
-  'Export dossier': 'src/components/organic/DossierRail.jsx',
-  'Export PDF': 'src/components/settlement/ExportSheet.jsx',
-  'Tonight': 'src/domain/summary/tonightSheet.js',
-  'Books and export': 'src/components/settlements/CampaignFolder.jsx',
-  'World book': 'src/components/settlements/CampaignFolder.jsx',
-  'Campaign PDF': 'src/components/settlements/CampaignFolder.jsx',
-  'Player book': 'src/components/settlements/CampaignFolder.jsx',
-  'Account': 'src/components/AccountMenu.jsx',
-  'Email me a sign-in link': 'src/copy/en.js',
-  'Sign out everywhere': 'src/components/account/AccountSecuritySection.jsx',
-  'Security': 'src/components/account/AccountNav.jsx',
-  'Reset password': 'src/lib/routes.js',
-  'Manage subscription': 'src/components/account/AccountSubscriptionSection.jsx',
-  'Subscription': 'src/components/account/AccountNav.jsx',
-  'Apply': { file: 'src/components/account/ReferralRedeemBlocks.jsx', key: 'account.redeemApply' },
-  'New ticket': 'src/components/account/AccountTickets.jsx',
-  'AI model': 'src/components/account/AccountModelPreferenceField.jsx',
-  'Delete account': 'src/components/account/AccountDeleteAccount.jsx',
-  'Product updates': 'src/lib/emailPreferences.js',
-  'Save and verify': 'src/components/account/AccountAiKeysSection.jsx',
-  'Hide marks': 'src/components/editKit/markedPages.js',
-  'Show marks': 'src/components/editKit/markedPages.js',
-  'Change institutions': 'src/copy/townPages.js',
-  'Change trade goods': 'src/copy/townPages.js',
-  'Change crises': 'src/copy/townPages.js',
-  'Sign out': 'src/components/account/AccountNav.jsx',
-  'Messages': 'src/components/account/AccountNav.jsx',
-  'Write a message': 'src/copy/privateMessages.js',
-  'Find': 'src/copy/privateMessages.js',
-  'Anyone': 'src/copy/privateMessages.js',
-  'People with my account ID': 'src/copy/privateMessages.js',
-  'No one': 'src/copy/privateMessages.js',
-  'Block': 'src/copy/privateMessages.js',
-});
+export { GUIDE_CONTROLS } from './guideControls.js';
 
 // THE LONG PAGES (the owner's words of 21:55 UTC on 2026-12-21): the whole text of the Guide, section by section, letter for
 // letter from the approved page. What waits for a door stands behind that door's own switch: purchases (lib/launchGate.js), the
@@ -335,16 +198,16 @@ export const DOSSIER_TAB_GROUPS = Object.freeze([
   ]},
   { group: 'systems', label: 'Systems', tabs: [
     ['institutions', 'Institutions', 'What each one offers and which powers it backs, with the person who runs it where one is named.'],
-    ['services', 'Services', 'What can be had here and from whom, and what is missing.'],
+    ['services', 'Services', 'What can be had here, from whom and at what price, and what is missing.'],
     ['economics', 'Economics', 'What the settlement lives on, buys and sells, and the supply chains behind it.'],
     ['resources', 'Resources', 'What the land gives, abundant or depleted.'],
-    ['power', 'Power', 'Who governs and who wants to. For you alone, who really runs the place.'],
+    ['power', 'Power', 'Who governs, who wants to, and which institutions back them. For you alone, who really runs the place.'],
     ['defense', printedGroupingOf('Defense'), 'The guard and the walls against each threat, and how long the food would last.'],
     ['magic', 'Magic', 'How far magic reaches here, and what leans on it.'],
     ['viability', 'Outlook', 'Whether the settlement can hold together, and what would mend it where it cannot.'],
   ]},
   { group: 'world', label: 'World', tabs: [
-    ['npcs', 'NPCs', 'Everyone of note, with what they want and what they hide.'],
+    ['npcs', 'NPCs', 'Everyone of note, with their place in a power, what they want and what they hide.'],
     ['relationships', 'Relationships', 'Who is tied to whom, and what is at stake in each conflict.'],
     ['daily_life', 'Daily life', 'An ordinary day here, from the work before dawn to what nobody says aloud.'],
     ['traditions', 'Traditions', 'Festivals and rites: when each is kept, and why.'],
@@ -390,6 +253,7 @@ function ReadDossier() {
           ['Sharing', 'Who can see the settlement, and how the Gallery introduces it.'],
           ['Comments', 'What readers in the Gallery say of it.'],
         ]} />
+        <p>On <Q>Services</Q>, each good and service that is paid for has its price beside it, from half the usual to triple. Where it isn’t the usual one, the reason stands with it, such as “Short of iron.”</p>
         <p><Q>Versions</Q> and <Q>Community</Q> come with the first save. From then on you can change the settlement too.</p>
       </div>
     </>
@@ -442,14 +306,25 @@ function ChangeSettlement() {
         </ol>
       </div>
       <div className="guide-group">
-        <SubHead>Change institutions, trade goods and crises</SubHead>
+        <SubHead>Change the size, the land or the road</SubHead>
         <ol className="guide-steps">
-          <Step>Open <Q>Institutions</Q>, <Q>Economics</Q> or <Q>Crisis</Q>.</Step>
-          <Step>Under <Q>Actions</Q>, press <Q>Change institutions</Q>, <Q>Change trade goods</Q> or <Q>Change crises</Q>.</Step>
-          <Step>An ink blot marks what the settlement has. Press a marked name to remove it, or any other to add it.</Step>
+          <Step>On <Q>Overview</Q>, press <Q>Change settlement</Q> under <Q>Actions</Q>.</Step>
+          <Step>Press a size, a terrain, a trade route or a regional threat. A size brings a number of people with it. You can write another, inside the bounds under the field, or press the die.</Step>
+          <Step>Read <Q>What changes</Q>, then press <Q>Save</Q>.</Step>
+        </ol>
+        <p>The institutions, the people and the past stay. The goods, the prices, the powers and the texts that speak of the place follow the change.</p>
+        <p>If you change the terrain, you also choose whether the settlement keeps its resources or takes those of the new land.</p>
+      </div>
+      <div className="guide-group">
+        <SubHead>Change institutions, trade goods, resources and crises</SubHead>
+        <ol className="guide-steps">
+          <Step>Open <Q>Institutions</Q>, <Q>Economics</Q>, <Q>Resources</Q> or <Q>Crisis</Q>.</Step>
+          <Step>Under <Q>Actions</Q>, press <Q>Change institutions</Q>, <Q>Change trade goods</Q>, <Q>Change resources</Q> or <Q>Change crises</Q>.</Step>
+          <Step>A black ink blot marks what the settlement has. Press a marked name to remove it, or any other to add it. What it had before stays grey until you save.</Step>
           <Step>Read <Q>What changes</Q>, then press <Q>Save</Q>.</Step>
         </ol>
         <p>A name in red would not normally be here, and the page says why.</p>
+        <p>Beside each resource the settlement has stand two more words, <Q>Abundant</Q> and <Q>Depleted</Q>. Press one to set it, and press it again to take it back.</p>
         <p>One change may bring others: a famine brings the Grain Holders, a power of its own, and the granary’s keeper goes with the granary.</p>
         <p>What you remove and add again comes back new. To have the old one back, press <Q>Undo</Q> before you change anything else.</p>
         <p>With Cartographer, the quill on an institution’s <Q>Backs</Q> line sets how far it backs each power, and that can change who has the most influence.</p>
@@ -477,7 +352,7 @@ function DesignNext() {
         <Step>Signed in, open <Q>Forge</Q> and press <Q>Designer mode</Q>.</Step>
         <Step>Choose an <Q>Archetype</Q>, the kind of place it is, or stay with <Q>Balanced</Q>.</Step>
         <Step>Keep the name you are given, type your own, or press the die for another.</Step>
-        <Step>Choose a <Q>Size</Q>, a <Q>Trade route</Q>, a <Q>Terrain</Q> and a <Q>Cultural tradition</Q>. None of the four can be changed later.</Step>
+        <Step>Choose a <Q>Size</Q>, a <Q>Trade route</Q>, a <Q>Terrain</Q> and a <Q>Cultural tradition</Q>. Only the tradition can’t be changed later.</Step>
         <Step>For priorities, resources, crises and institutions, press <Q>Advanced</Q>.</Step>
         <Step>Press <Q>Forge a settlement</Q> at the foot.</Step>
       </ol>
@@ -609,12 +484,12 @@ function AtTheTable() {
 // as the Compendium names that section, with one line of what it holds, and the door it waits for, if any.
 export const COMPENDIUM_TABS = Object.freeze([
   ['stress', 'Crises and safety', 'What each crisis does, and what the words for safety and defence mean.'],
-  ['economy', 'Economy', 'Prosperity, food, supply chains, exports and imports.'],
+  ['economy', 'Economy', 'Goods and their prices, resources, prosperity, food, supply chains, exports and imports.'],
   ['institutions', 'Institutions', 'Every institution and what it provides.'],
   ['living', 'Living world', 'How a realm changes as time passes.', DOOR.REALM],
   ['arcane', 'Magic and religion', 'How much magic there is, whether it is lawful, and the cultures.'],
   ['neighbour', 'Neighbours', 'Each kind of tie between two settlements, and what it changes.', DOOR.REALM],
-  ['power', 'Powers', 'Which powers can rule, how each governs, and what makes its rule legitimate.'],
+  ['power', 'Powers and people', 'Which powers can rule, how each governs, what makes its rule legitimate, and how its people stand to one another.'],
   ['tiers', 'Size and region', 'Sizes, trade routes, terrain and regional threats.'],
 ]);
 
