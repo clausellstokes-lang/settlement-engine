@@ -31,7 +31,7 @@ import { servicesShownOf } from '../../src/domain/display/townOffers.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
 /** The settlements of the law before (2026-12-24): each was picked for a line that the new law tells of other settlements. */
-const bornWith = birthConfigWith(['r2s-under_siege-town-0']);
+const bornWith = birthConfigWith(['r2s-under_siege-town-0', 'r2s-famine-village-29']);
 
 /** The app's own shape (the readers' cfgFor). @param {string} seed */
 const birthApp = (seed) => {

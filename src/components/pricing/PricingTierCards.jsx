@@ -18,12 +18,12 @@ import AvailableAtLaunchPill, { AVAILABLE_AT_LAUNCH } from '../primitives/Availa
 // THE DOORS (lib/underDevelopment.js, the owner's order of 2026-12-06): a selling line that
 // names a closed thing wears the two words beside it while its door is closed.
 import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
-import { closedDoorsOf } from './closedLines.js';
+import { lineMarkOf } from './closedLines.js';
 
 /** The mark beside a selling line that names a closed thing (pricing/closedLines.js). */
 function LineMark({ line }) {
-  const doors = closedDoorsOf(line);
-  return doors ? <UnderDevelopmentMark doors={doors} /> : null;
+  const mark = lineMarkOf(line);
+  return mark && <UnderDevelopmentMark {...mark} />;
 }
 
 /**

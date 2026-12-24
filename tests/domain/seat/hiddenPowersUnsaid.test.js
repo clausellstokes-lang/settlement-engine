@@ -46,7 +46,9 @@ describe('a hidden power is spoken of by no other power\'s line', () => {
   });
 
   it('where the base power itself is shown, the line is that power\'s, and stands', () => {
-    const row = { faction: 'Artisans', category: 'economy', power: 12, desc: 'Own words. Running close behind the merchant guilds in a sustained dispute over who sets the terms for finished goods.' };
+    // as a record made before 2026-12-24 says it, and as it is said today
+    for (const traders of ['the merchant guilds', 'the merchants']) {
+    const row = { faction: 'Artisans', category: 'economy', power: 12, desc: `Own words. Running close behind ${traders} in a sustained dispute over who sets the terms for finished goods.` };
     const town = (...more) => ({ tier: 'town', powerStructure: { factions: [row, { faction: 'Merchants', category: 'economy', hidden: true }, ...more] } });
     expect(readerFaceOf(town()).powerStructure.factions[0].desc).toBe('Own words.');
     for (const faction of ['The Trade Compact', 'The Merchant Bloc', 'The Salt Merchants']) expect(readerFaceOf(town({ faction, category: 'economy' })).powerStructure.factions[0].desc, faction).toBe('Own words.');
@@ -58,6 +60,7 @@ describe('a hidden power is spoken of by no other power\'s line', () => {
     // an older copy, whose own rows do not say which is hidden, is read beside the settlement that does
     const older = { tier: 'town', powerStructure: { factions: [row, { faction: 'Merchants', category: 'economy' }] } };
     expect(readerFaceOf(older, town()).powerStructure.factions[0].desc).toBe('Own words.');
+    }
   });
 
   it('the houses that would tell a holder are the grid\'s own, power by power', () => {

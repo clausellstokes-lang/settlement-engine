@@ -14,6 +14,10 @@
 // the cause), never dropped.
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { STATE_LEAVES, variantByVid } from '../helpers/drawnProse.js';
+import { birthConfigWith } from '../helpers/bornUnderLawBefore.js';
+
+/** The settlement of the law before (2026-12-24): by the account of goods this thorp is no longer a prosperous one. */
+const bornWith = birthConfigWith(['r2r-thorp-33']);
 
 const seen = vi.hoisted(() => ({ cur: /** @type {Record<string, {e: Set<number>, d: Map<number, string>}>|null} */ (null) }));
 
@@ -440,7 +444,7 @@ beforeAll(async () => {
   await boundary.loadGenerationLawPayloads();
   for (const key of new Set([...GONE, ...KEEP].map((g) => readKey(/** @type {any} */ (g))))) {
     const [seed, law] = key.split(' · ')[0].split('@');
-    let town = generateSettlementPipeline({ ...boundary.birthConfig({ ...DEFAULT_CONFIG, ...configOf(seed) }), ...(law ? { _seatLawVersion: Number(law) } : {}) }, null, { seed, customContent: {} });
+    let town = generateSettlementPipeline({ ...bornWith({ ...DEFAULT_CONFIG, ...configOf(seed) }, seed), ...(law ? { _seatLawVersion: Number(law) } : {}) }, null, { seed, customContent: {} });
     if (Object.prototype.hasOwnProperty.call(CONSTRUCTED, key)) town = CONSTRUCTED[key](town);
     town = withPublicProse(town, composePublicProse(town));
     seen.cur = {};

@@ -231,7 +231,7 @@ for (const width of [390, 1280]) {
       await expect(button('No one')).toHaveAttribute('aria-pressed', 'true');
       await expect(page.locator('.mail').getByText(/^No one can find you or write to you/)).toBeVisible();
       await button('Write a message').click();
-      await expect(page.getByRole('alert')).toHaveText('You\'ve chosen “No one” under “Who can write to you”. Choose another to write.');
+      await expect(page.getByRole('alert')).toHaveText('“Who can write to you” is set to “No one”, so you cannot write either. Change it at the foot of Messages.');
       await standsWell(page, 'no one can write');
     });
   });

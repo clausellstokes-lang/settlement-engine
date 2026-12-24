@@ -14,7 +14,7 @@ import { layCriminalPower, layDefenceAndRungs } from '../../generators/weightPas
 
 /** The kinds that work the town over (their modules call `workTown`): the steps that remake what the town derives. */
 export const WORKING_KINDS = Object.freeze(new Set(['add-institution', 'remove-institution', 'add-crisis', 'remove-crisis',
-  'add-export', 'remove-export', 'add-import', 'remove-import', 'change-place', 'change-resource']));
+  'add-export', 'remove-export', 'add-import', 'remove-import', 'change-place', 'change-resource', 'choose-ruler', 'choose-government']));
 
 const same = (/** @type {unknown} */ a, /** @type {unknown} */ b) => JSON.stringify(a) === JSON.stringify(b);
 

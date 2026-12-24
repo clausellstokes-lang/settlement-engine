@@ -1,5 +1,5 @@
 {
-"what": "The accents of the peoples' names (R92): one map a people, the plain word to the marked one, as docs/chair/2026-12-21/twenty-fifth/second-pass/ACCENTS.json holds it on the record.",
+"what": "The accents of the peoples' names (R92): one map a people, the plain word to the marked one, as docs/chair/2026-12-21/twenty-fifth/second-pass/ACCENTS.json holds it on the record; the Yoruba halves of towns' names by docs/chair/2026-12-24/twenty-sixth/place-words/WORDS.md.",
 "peoples": {
 "norse": {
 "Bjorn": "Bj\u00f6rn",
@@ -2158,6 +2158,11 @@
 "al-Zagh": "al-Z\u0101gh"
 },
 "yoruba": {
+"Isale-": "Isal\u1eb9-",
+"Oja-": "\u1eccja-",
+"ope": "\u1ecdp\u1eb9",
+"odan": "\u1ecddan",
+"amo": "am\u1ecd",
 "Kehinde": "K\u1eb9hinde",
 "Kayode": "Kay\u1ecdde",
 "Kolade": "K\u1ecdlade",

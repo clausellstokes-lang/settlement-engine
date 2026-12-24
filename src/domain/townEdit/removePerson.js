@@ -57,9 +57,10 @@ import { crownPasses, governmentOfNewRuler } from './crownHeir.js';
 import { generatePressureSentence } from '../../generators/narrativeGenerator.js';
 import { genRelNarrative } from '../../generators/powerGenerator.js';
 import { assignHandlers } from '../people/allegiance.js';
-import { deriveCrisisCast } from '../crisis/crisisCast.js';
-import { STRESS_SEVERITY_WEIGHT } from '../../generators/stressGenerator.js';
+import { castsToday } from '../../generators/people/crisisCastToday.js';
+import { castLines } from './crisisCastsAnew.js';
 import { seatCandidatesOf } from '../dossier/seatHolder.js';
+import { forgetPerson } from './seatKept.js';
 import { governingFactionOf, nameOf } from '../rulingPower.js';
 import { galleryMemberKey } from '../display/publicSafe.js';
 import { parseVeilAddress, VEIL_OVERRIDE_KEY } from '../display/galleryVeil.js';
@@ -72,7 +73,7 @@ export { wholeNameTest };
 
 export const REMOVE_PERSON = 'remove-person';
 /** Keys the last walk does not read: the forge's receipts of how the town was made, and the request. */
-const UNWALKED = new Set(['simulationTrace', 'generationCoherenceReceipt', 'config']);
+const UNWALKED = new Set(['simulationTrace', 'generationCoherenceReceipt', 'config', 'townPlaces']);
 
 /** @param {unknown} v @returns {Rec} */
 const rec = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? /** @type {Rec} */ (v) : {});
@@ -109,14 +110,6 @@ function sameJson(a, b) {
 /** The stress container as a list of entries. @param {unknown} stress @returns {Rec[]} */
 const entriesOf = (stress) => (Array.isArray(stress) ? stress.filter((e) => e && typeof e === 'object') : stress && typeof stress === 'object' ? [rec(stress)] : []);
 
-/** Each crisis of the record cast as at its forging on the settlement as it stands, the gravest first. @param {Rec} settlement @returns {Map<string, Rec>} */
-export function castAsTheTownStands(settlement) {
-  const ranked = entriesOf(settlement.stress).map((e, at) => ({ e, at }))
-    .sort((a, b) => ((/** @type {Record<string, number>} */ (STRESS_SEVERITY_WEIGHT))[String(b.e.type)] || 0) - ((/** @type {Record<string, number>} */ (STRESS_SEVERITY_WEIGHT))[String(a.e.type)] || 0) || (a.at - b.at))
-    .map(({ e }) => e);
-  return /** @type {Map<string, Rec>} */ (deriveCrisisCast(/** @type {never} */ (settlement), /** @type {never} */ (ranked), String(settlement._seed ?? settlement.id), {}));
-}
-
 /**
  * @param {Rec} settlement @param {Rec} change
  * @returns {{ ok: true, settlement: Rec, delta: DeltaLine[], left: LeftLine[] } | { ok: false, code: string }}
@@ -152,6 +145,7 @@ function apply(settlement, change) {
   /** @type {Rec[]} */
   let people = before.filter((p) => p !== gone).map((p) => structuredClone(p));
   settlement.npcs = people;
+  forgetPerson(settlement, String(id));
 
   // THE CROWN (REMOVING 1, (d)): under a crown the seat goes to the ruler's nearest kin, before the power's next first
   if (seatBefore.id === id) for (const [who, cause] of crownPasses(settlement, id)) touch(who, 'memberships', cause);
@@ -192,9 +186,7 @@ function apply(settlement, change) {
   const pointed = tiesBefore.filter((t) => t.to === id && t.from !== id).map((t) => String(t.from));
   // one who still holds another tie, by a maker's hand (setTie.js), draws none in its place
   const sources = new Set(pointed.filter((who) => !tiesBefore.some((t) => String(t.from) === who && t.to !== id)));
-  const powerStructure = rec(settlement.powerStructure);
-  const place = { config: rec(settlement.config), institutions: liveInstitutions({ institutions: list(settlement.institutions) }) /* T9: the standing houses alone */, tier: settlement.tier, government: powerStructure.government ?? null, ruler: seatedRulerOf(powerStructure), seated: powerStructure };
-  const drawn = sources.size ? list(drawTies(people, place, root.fork('ties'), { sources })) : [];
+  const drawn = newTiesOf(settlement, people, sources, root.fork('ties'));
   // a person's new tie stands where their old one stood, so the list's order does not move
   const relationships = tiesBefore.flatMap((t) => {
     if (t.from !== id && t.to !== id) return [t];
@@ -238,7 +230,7 @@ function apply(settlement, change) {
   const castNames = (/** @type {Rec} */ cast) => list(cast.roles).some((r) => r.kind === 'npc' && r.id === id) || list(cast.levers).some((l) => l.holderId === id);
   const entries = entriesOf(settlement.stress);
   if (entries.some((e) => castNames(rec(e.cast)))) {
-    const now = castAsTheTownStands(settlement);
+    const now = castsToday(settlement);
     /** @type {Map<string, Rec>} the cast after, by crisis */
     const recast = new Map();
     for (const e of entries) {
@@ -270,12 +262,10 @@ function apply(settlement, change) {
     const twin = Object.hasOwn(settlement, 'stressors');
     const aliased = settlement.stressors === settlement.stress;
     const container = (/** @type {unknown} */ c) => (Array.isArray(c) ? c.map(withCast) : withCast(c));
+    const held = { stress: settlement.stress, stressors: settlement.stressors };
     settlement.stress = container(settlement.stress);
-    delta.push({ op: 'change', thing: { kind: 'part', name: 'stress' }, cause: 'cast_of_removed' });
-    if (twin) {
-      settlement.stressors = aliased ? settlement.stress : container(settlement.stressors);
-      delta.push({ op: 'change', thing: { kind: 'part', name: 'stressors' }, cause: 'cast_of_removed' });
-    }
+    if (twin) settlement.stressors = aliased ? settlement.stress : container(settlement.stressors);
+    delta.push(...castLines(held, settlement, 'cast_of_removed'));
     for (const type of recast.keys()) for (const pid of layCrisisWants(settlement, { crisis: type })) touch(pid, 'goal', 'cast_of_removed');
     people = list(settlement.npcs);
   }
@@ -368,3 +358,10 @@ function leftOnRow(row, change) {
 export default { kind: REMOVE_PERSON, apply, leftOnRow };
 import { liveInstitutions } from '../institutions/institutionRoster.js'; // TOWN SECOND 1, T9: a ruined house does not count for a new person (the chair's ruling of 05:25 UTC on 2026-12-20); at the end of the file, so no cited line moves
 import { seatedRulerOf } from '../seat/seatOffice.js'; // GOVERNMENT ONE 7: whose first the seat's person is; at the end, so no cited line moves
+
+/** A tie for each of these people by the forge's own writer, on the settlement as it stands. @param {Rec} settlement @param {Rec[]} people @param {Set<string>} sources @param {any} stream @returns {Rec[]} */
+export function newTiesOf(settlement, people, sources, stream) {
+  if (!sources.size) return [];
+  const powerStructure = rec(settlement.powerStructure);
+  return list(drawTies(people, { config: rec(settlement.config), institutions: liveInstitutions({ institutions: list(settlement.institutions) }) /* T9: the standing houses alone */, tier: settlement.tier, government: powerStructure.government ?? null, ruler: seatedRulerOf(powerStructure), seated: powerStructure }, stream, { sources }));
+}

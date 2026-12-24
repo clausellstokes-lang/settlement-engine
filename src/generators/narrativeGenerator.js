@@ -1008,7 +1008,7 @@ export const enrichNpcCoherence = (settlement, opts = {}) => { // opts.heldDeali
   const dealt = dealAllegiances(settlement, landed.all, rng);
   // (ALLEGIANCE-CAR4: the retired pass's compromised short goal is gone — the agent's goal is the ALLEGIANCE
   // family's, dealt at A9 with every other card's, people/goals.js :: dealGoals.)
-  const firstRanked = rankPowers(settlement, landed);
+  const firstRanked = rankPowers(settlement, landed); titleAsHeld(settlement, firstRanked); // the seat is taken: its title in the ruler's form, before a sentence says it
   const allegiances = new Map(firstRanked.filter((card) => card.allegiance).map((card) => [card.id, { ...card.allegiance }]));
   assignHandlers(firstRanked, settlement);
   settlement.powerStructure = withHallCapture(settlement, firstRanked); // the conflicts read the relations between the powers
@@ -1211,6 +1211,6 @@ import { governmentMatchName } from '../data/governmentNameAliases.js'; // CULTU
 import { officeAsHeld } from '../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-35 (6)): the one print door at the composer; at the end of the file, so no cited line moves
 import { seatedRulerOf } from '../domain/seat/seatOffice.js'; // GOVERNMENT ONE 7: whose first the seat's person is; at the end, so no cited line moves
 import { prosperityRank01 } from '../domain/prosperityRank.js';
-import { personShownOf } from '../domain/seat/rulerTitleShown.js'; // R90: a sentence of a birth names the ruler by the official title
+import { personShownOf } from '../domain/seat/rulerTitleShown.js'; import { titleAsHeld } from '../domain/seat/titleAsHeld.js'; // R90: a sentence of a birth names the ruler by the official title, in the ruler's form
 import { settleStanding } from './people/settleStanding.js'; // the final ranks and what follows them; at the end, so no cited line moves
 import { tiesFollow } from './people/tiesFollow.js';

@@ -3,7 +3,7 @@
  * dossier is drawn before and after each press and read by an eye of this file's own: every letter that stands on a page, piece by piece as the browser
  * holds it, whatever device prints it. What stands there on one side alone must stand in the press's entry: what went as it was, what came as it is.
  *
- * MAY BE MISSING, and nothing else: a bare count.
+ * MAY BE MISSING, and nothing else: a bare count, and a line that explains the page to its reader and says nothing of the settlement.
  */
 import { expect, vi } from 'vitest';
 import { create } from 'zustand';
@@ -19,7 +19,7 @@ import { logSettled } from '../../src/components/changeLog/changeLogWriter.js';
 import { listChanges, readChange } from '../../src/lib/settlementChanges.js';
 import { readDossier } from '../../src/components/changeLog/readPages.jsx';
 import { plainWords } from '../../src/domain/changeLog/compareReadings.js';
-import { bare, missingFrom } from './textsBeyond.js';
+import { bare, EXPLAINS, missingFrom } from './textsBeyond.js';
 import { stateOfRow } from '../../src/store/stoodBefore.js';
 import { alsoAsTyped } from '../../src/domain/display/townPrinted.js';
 
@@ -57,13 +57,13 @@ export async function restore(get, set, server, { kept, ...version }) {
 
 // ── the eye ─────────────────────────────────────────────────────────────────
 /** A press and its help, a mark, a picture and what is said to a screen reader alone are no words of the page. */
-const NO_WORDS = 'svg, style, script, template, .ek-marks, .ek-room, .sr-only, .lk-visually-hidden, .lk-verbline, .lk-verb, .lk-verb__hint, .lk-ledger-filters, [hidden]';
+const NO_WORDS = `svg, style, script, template, .ek-marks, .ek-room, .sr-only, .lk-visually-hidden, .lk-verbline, .lk-verb, .lk-verb__hint, .lk-ledger-filters, .lk-ledger-filter, .lk-timeline, [hidden], ${EXPLAINS}`;
 /** The head over a list, or the choice of one of its kinds, whose number in brackets is a bare count, and so is its rows counted by their state, "1 scarce, 2 stopped"
  * (supplyShown.js :: supplyCountWords): each row's own word is a text of its row, and must stand. */
 const HEADS = 'h1, h2, h3, h4, h5, summary, button';
 const COUNTED = /\s*\(\d[^()]*\)$|^\d+ (?:active|trade dependent|short|curtailed|scarce|stopped)(?:, \d+ (?:active|trade dependent|short|curtailed|scarce|stopped))*$/;
 /** @param {Element} place @returns {string[]} */
-function lettersOf(place) {
+export function lettersOf(place) {
   const out = [];
   const walk = document.createTreeWalker(place, 4);
   while (walk.nextNode()) {
@@ -89,7 +89,7 @@ async function printedOf(row) {
 /** Every text the page prints of an entry on one side. @param {any} entry @param {'was' | 'now'} side */
 function toldOf(entry, side) {
   const own = entry.own.flatMap((/** @type {any} */ l) => [l.name, l.label, l[side]]);
-  const things = entry.things.flatMap((/** @type {any} */ t) => [t.name || t.head, ...t.lines.flatMap((/** @type {any} */ l) => [l.label, l[side]])]);
+  const things = entry.things.flatMap((/** @type {any} */ t) => [t.over, t.name || t.head, ...t.lines.flatMap((/** @type {any} */ l) => [l.label, l.said, l[side], l.label && l[side] ? `${l.label} ${l[side]}` : ''])]);
   const acts = entry.acts.flatMap((/** @type {any} */ a) => [a.name, a.was, a.other]);
   return [...own, ...things, ...acts].filter(Boolean).map(bare).join(' \u0001 ');
 }

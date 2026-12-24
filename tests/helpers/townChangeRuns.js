@@ -15,6 +15,7 @@ import { importChoices } from '../../src/domain/townEdit/houseGoods.js';
 import { PLACE_TERRAINS, resourceStateOf } from '../../src/domain/townEdit/placeFit.js';
 import { RESOURCE_DATA } from '../../src/data/goods/identity.js';
 import { rulerChoicesOf } from '../../src/domain/townEdit/rulerChoose.js';
+import { governmentChoicesOf } from '../../src/domain/townEdit/governmentChoose.js';
 import { CARD_KINDS, VEIL_OVERRIDE_KEY } from '../../src/domain/display/galleryVeil.js';
 import { galleryMemberKey } from '../../src/domain/display/galleryMemberKey.js';
 
@@ -42,6 +43,8 @@ export function changesOf(settlement) {
   const held = settlement.institutions.find((/** @type {any} */ i) => !i.required) ?? settlement.institutions[0];
   const { primaryExports, primaryImports } = settlement.economicState;
   if (!labels(primaryExports).length || !labels(primaryImports).length) throw new Error('a settlement with no export or no import: choose another seed');
+  const [ruler, government] = [rulerChoicesOf(settlement), governmentChoicesOf(settlement)].map((rows) => rows.find((/** @type {any} */ c) => !c.on)?.id);
+  if (!ruler || !government) throw new Error('a settlement with one ruler or one government to choose: choose another seed');
   const changes = [
     { kind: 'add-institution', name: oversized.name },
     { kind: 'remove-institution', name: held.name },
@@ -52,6 +55,8 @@ export function changesOf(settlement) {
     { kind: 'remove-import', label: labels(primaryImports)[0] },
     { kind: 'change-place', size: settlement.tier === 'city' ? 'town' : 'city', population: 2207, terrain: PLACE_TERRAINS.find((t) => t !== settlement.config.terrainType) },
     { kind: 'change-resource', key: Object.keys(RESOURCE_DATA).find((key) => resourceStateOf(settlement.config, key) === 'none'), state: 'abundant' },
+    { kind: 'choose-ruler', power: ruler },
+    { kind: 'choose-government', name: government },
   ];
   return changes;
 }
@@ -78,7 +83,7 @@ export function everyKind(settlement) {
  */
 export const ADDS_THAT_TAKE_IN = /** @type {const} */ ([
   ['town', 'putback-4', "Furrier's district", 1, 7, 8],
-  ['village', 'smaller-42', "Caravan masters' exchange", 2, 11, 11],
+  ['village', 'smaller-42', "Caravan masters' exchange", 2, 10, 11],
   ['city', 'smaller-77', "Mages' district", 2, 10, 11],
 ]);
 /** How many smaller institutions an added one takes in here. @param {Rec} settlement @param {string} name @returns {number} */

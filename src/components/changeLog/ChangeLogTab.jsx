@@ -16,6 +16,7 @@ import '../../styles/organicChangeLog.css';
 import { KINDS } from '../../domain/changeLog/changeLog.js';
 import { LOOK_LINK_STYLE } from '../../design/organic/lookLink.js';
 import { kindLines } from '../../copy/townPages.js';
+import { isSentence } from '../../domain/changeLog/compareReadings.js';
 import { usedTool } from '../../lib/usage.js';
 import { chronicleKindCode } from '../../lib/usageReasons.js';
 import { formatDate } from '../gallery/galleryUtils.js';
@@ -23,8 +24,8 @@ import { Surface } from '../organic/Manuscript.jsx';
 import { labelWords, Verb } from '../organic/Devices.jsx';
 import FilterChoice from '../organic/FilterChoice.jsx';
 import EntityLink from '../primitives/EntityLink.jsx';
-import { CHRONICLE_WORDS as W, KIND_WORDS, missedLine, sentenceOf } from './changeLogWords.js';
-import { chosen, createdAt, dayOf, daysOf, pagesOf, timeOf, toldLine } from './changeLogView.js';
+import { CHRONICLE_WORDS as W, alsoOn, KIND_WORDS, missedLine, sentenceOf } from './changeLogWords.js';
+import { chosen, createdAt, dayOf, daysOf, pagesOf, timeOf, toldLine, underOneLabel } from './changeLogView.js';
 import { pageLabel } from './dossierPages.js';
 import { useChronicle } from './useChronicle.js';
 
@@ -32,18 +33,26 @@ import { useChronicle } from './useChronicle.js';
 /** @typedef {import('../../domain/changeLog/changeLog.js').Line} Line */
 /** @typedef {import('../../domain/changeLog/changeLog.js').Thing} Thing */
 
-/** A label and its words, to read and copy. @param {{ label?: string, children: import('react').ReactNode }} props */
-const Labelled = ({ label, children }) => <p className="lk-entry__line">{label && <><span className="lk-entry__label">{labelWords(label)}</span> </>}{children}</p>;
+/** A label and its words, to read and copy. @param {{ label?: string, under?: boolean, children?: import('react').ReactNode }} props `under`: a side of what the label above names */
+const Labelled = ({ label, under = false, children }) => <p className={under ? 'lk-entry__line lk-changes-under' : 'lk-entry__line'}>{label && <><span className="lk-entry__label">{labelWords(label)}</span>{children && ' '}</>}{children}</p>;
 
-/** One line of what changed. @param {{ line: Pick<Line, 'label' | 'was' | 'now' | 'op'>, whole?: boolean }} props */
-function Told({ line, whole = false }) {
+/** The other pages that print it, in the quiet ink: run on after a value or a name, by themselves after a sentence or alone. @param {{ pages?: ReadonlyArray<string>, after: string }} props */
+function Also({ pages, after }) {
+  if (!pages?.length) return null;
+  const said = alsoOn(pages.map(pageLabel));
+  return <span className="lk-changes-also">{after && !isSentence(after) ? `, ${said}` : `${after ? ' ' : ''}${said.charAt(0).toUpperCase()}${said.slice(1)}`}</span>;
+}
+
+/** One line of what changed. @param {{ line: Pick<Line, 'label' | 'was' | 'now' | 'said' | 'op' | 'also'>, whole?: boolean, over?: boolean, under?: boolean }} props `over`, `under`: of several lines of one label (changeLogView.js) */
+function Told({ line, whole = false, over = false, under = false }) {
   const told = toldLine(line, whole);
-  if ('words' in told) return <Labelled label={told.label}>{told.words}</Labelled>;
+  if (under && 'words' in told) return <>{over && <Labelled label={told.label} />}<Labelled under>{told.words}<Also pages={line.also} after={told.words} /></Labelled></>;
+  if ('words' in told) return <Labelled label={told.label}>{told.words}<Also pages={line.also} after={told.words} /></Labelled>;
   return (
     <>
       {told.label && <p className="lk-entry__line"><span className="lk-entry__label">{labelWords(told.label)}</span></p>}
-      <Labelled label={W.was}>{told.was}</Labelled>
-      <Labelled label={W.now}>{told.now}</Labelled>
+      <Labelled label={W.was} under={!!told.label}>{told.was}</Labelled>
+      <Labelled label={W.now} under={!!told.label}>{told.now}<Also pages={line.also} after={told.now} /></Labelled>
     </>
   );
 }
@@ -51,18 +60,29 @@ function Told({ line, whole = false }) {
 /** The lines the maker set, each card's name before its own where there are several. @param {{ own: ReadonlyArray<Line> }} props */
 const Own = ({ own }) => own.length > 0 && (
   <div className="lk-changes-own">
-    {own.map((line, i) => <Fragment key={i}>{line.name && line.name !== own[i - 1]?.name && <p className="lk-changes-name">{line.name}</p>}<Told line={line} /></Fragment>)}
+    {underOneLabel(own).map(({ line, over, under }, i) => <Fragment key={i}>{line.name && line.name !== own[i - 1]?.name && <p className="lk-changes-name">{line.name}</p>}<Told line={line} over={over} under={under} /></Fragment>)}
   </div>
 );
 
-/** One thing a page printed otherwise. @param {{ thing: Thing }} props */
-function OneThing({ thing }) {
-  const name = thing.name || thing.head;
+/** One thing a page printed otherwise, under the page's name, which is not said a second time. @param {{ thing: Thing, page: string }} props */
+function OneThing({ thing, page }) {
   const word = thing.op === 'add' ? W.added : thing.op === 'remove' ? W.removed : '';
+  const said = thing.name || (thing.head === page && !word ? '' : thing.head) || '';
+  // a sentence that is the card's name, or a heading: what it says now is the line above; a short one says both there
+  const [first, ...rest] = thing.lines;
+  const renamed = !!said && !!first?.was && !first.label && first.now === said;
+  const told = renamed ? toldLine(first) : null;
+  const name = told && 'words' in told ? told.words : said;
   return (
     <div className="lk-changes-thing">
-      {(name || word) && <p className="lk-changes-name">{name}{name && word ? ' ' : ''}{word && <span className="lk-changes-op">{word}</span>}{thing.also?.length ? <span className="lk-changes-also"> {thing.also.map(pageLabel).join(', ')}</span> : null}</p>}
-      {thing.lines.map((line, i) => <Told key={i} line={line} whole={thing.op !== 'change'} />)}
+      {(said || word || thing.also) && (
+        <p className="lk-changes-name">
+          {thing.over && <span className="lk-changes-over">{labelWords(thing.over)} </span>}{name}{said && word ? ' ' : ''}{word && <span className="lk-changes-op">{word}</span>}
+          <Also pages={thing.also || (renamed ? first.also : undefined)} after={word || name} />
+        </p>
+      )}
+      {told && 'was' in told && <Labelled label={W.was}>{first.was}</Labelled>}
+      {underOneLabel(renamed ? rest : thing.lines).map(({ line, over, under }, i) => <Told key={i} line={line} whole={thing.op !== 'change'} over={over} under={under} />)}
     </div>
   );
 }
@@ -101,7 +121,7 @@ function Change({ entry, onOpen }) {
       {state.open && (state.things || state.failed) && (
         <div id={id} className="lk-changes-more">
           {state.things ? pagesOf(state.things).map(({ page, things }) => (
-            <section key={page}><h4 className="lk-changes-page-name">{pageLabel(page)}</h4>{things.map((t, i) => <OneThing key={i} thing={t} />)}</section>
+            <section key={page}><h4 className="lk-changes-page-name">{pageLabel(page)}</h4>{things.map((t, i) => <OneThing key={i} thing={t} page={pageLabel(page)} />)}</section>
           )) : <Failed onAgain={ask} />}
         </div>
       )}

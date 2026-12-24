@@ -44,7 +44,7 @@ describe('254: a hidden power\'s name that is an ordinary word', () => {
       legacy: 'The Debt Crisis (118 years ago) set up ways of doing things that have since changed: the merchants have mattered here ever since, and their power today was built up slowly over the years. What it left behind is still in use.',
       stock: "Storage set aside for the merchants' stock.", event: 'The merchants are getting richer and the labourers are not, and the labourers have noticed.' });
     const military = place('Military', 'military', 'military', {
-      rows: ['They are roughly even with the military: the garrison can arrest their people, and the guild can make every investigation costly.',
+      rows: ['They are roughly even with the military: the garrison can arrest their people, and they can make every investigation costly.',
         'They have more real pull than the military right now: officers on their payroll, and commanders who know better than to ask questions.',
         'Accused of favouritism in contract awards. Probably correct on the military decisions.'],
       cast: { roles: [{ role: 'defender', name: 'Bo', reason: 'leads the military' }], stakes: [{ factionId: 'Military', stake: 'gains', reason: 'the military gains in a vacuum of governance' }] },

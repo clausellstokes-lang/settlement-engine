@@ -27,39 +27,45 @@ describe('each part of the sum alone', () => {
     expect([standingIn(s, 'Merchants', 'a'), standingIn(s, 'Merchants', 'b')]).toEqual([1, 0.4]);
   });
 
-  it('loyalty: a quarter off at most, none for the power an institution gives most, and never a gain', () => {
-    expect([loyaltyOf(0.6, 0.6), loyaltyOf(0.3, 0.6), loyaltyOf(0, 0.6)]).toEqual([1, 1 - 1 / 8, 3 / 4]);
+  it('loyalty: three quarters off at most, none for the power an institution gives most, and never a gain', () => {
+    expect([loyaltyOf(0.6, 0.6), loyaltyOf(0.3, 0.6), loyaltyOf(0, 0.6)]).toEqual([1, 1 - 3 / 8, 1 / 4]);
     for (let share = 0; share <= 1; share += 0.05) for (let most = 0.05; most <= 1; most += 0.05) expect(loyaltyOf(share, most)).toBeLessThanOrEqual(1);
     const s = town([person('a', { Merchants: 0.3, Religion: 0.6 })]);
-    expect(standingIn(s, 'Merchants', 'a')).toBeCloseTo(0.3 * (7 / 8));
+    expect(standingIn(s, 'Merchants', 'a')).toBeCloseTo(0.3 * (5 / 8));
     expect(standingIn(s, 'Religion', 'a')).toBeCloseTo(0.6);
   });
 
-  it('interests: a third off at most, by the conflict\'s grade and how near the two shares are, and the same in both powers', () => {
+  it('interests: three quarters off at most, for any conflict of the record, by how near the two shares are, and the same in both powers', () => {
     const places = [{ power: 'Merchants', share: 0.3 }, { power: 'Religion', share: 0.6 }, { power: 'Officials', share: 0.1 }];
-    const grade = (a, b) => ({ 'Merchants Religion': 1, 'Merchants Officials': 2 / 3 })[[a, b].sort().join(' ')] ?? 0;
-    expect(interestsOf(places, 'Merchants', grade)).toBeCloseTo(1 - 1 / 3 / 2);
-    expect(interestsOf(places, 'Religion', grade)).toBe(interestsOf(places, 'Merchants', grade));
-    expect(interestsOf(places, 'Officials', grade)).toBeCloseTo(1 - (1 / 3) * (2 / 3) * (1 / 3));
-    for (const [intensity, off] of [['high', 1 / 3], ['moderate', 2 / 9]]) {
+    const opposed = (a, b) => ['Merchants Religion', 'Merchants Officials'].includes([a, b].sort().join(' '));
+    expect(interestsOf(places, 'Merchants', opposed)).toBeCloseTo(1 - 3 / 4 / 2);
+    expect(interestsOf(places, 'Religion', opposed)).toBe(interestsOf(places, 'Merchants', opposed));
+    expect(interestsOf(places, 'Officials', opposed)).toBeCloseTo(1 - (3 / 4) * (1 / 3));
+    for (const intensity of ['high', 'moderate']) {
       const s = town([person('a', { Merchants: 0.5, Religion: 0.5 }), person('b', { Merchants: 0.5, Officials: 0.5 })], { conflicts: [{ parties: ['Religion', 'Merchants'], intensity }] });
-      expect([standingIn(s, 'Merchants', 'a'), standingIn(s, 'Religion', 'a')], intensity).toEqual([expect.closeTo(0.5 * (1 - off)), expect.closeTo(0.5 * (1 - off))]);
+      expect([standingIn(s, 'Merchants', 'a'), standingIn(s, 'Religion', 'a')], intensity).toEqual([expect.closeTo(0.5 / 4), expect.closeTo(0.5 / 4)]);
       expect([standingIn(s, 'Merchants', 'b'), standingIn(s, 'Officials', 'b')], 'no conflict of the record parts these two').toEqual([0.5, 0.5]);
     }
   });
 
-  it('ties: a fifth up or down at most, by the kind\'s sign and the strength\'s rung, either way, with members of that power alone; one nobody sees counts nothing', () => {
-    expect([tiesPart(0), tiesPart(1), tiesPart(2), tiesPart(9), tiesPart(-9)]).toEqual([1, expect.closeTo(1.1), 1.2, 1.2, 0.8]);
-    const npcs = () => [person('a', { Merchants: 1 }), person('b', { Merchants: 1 }), person('c', { Religion: 1 })];
-    const strong = tie('a', 'b', 'genuine_respect', RELATIONSHIP_STRENGTHS.respect[1]);
-    const rung = tieWorth(strong);
+  it('ties: a third up or down at most, by the kind\'s sign and the strength\'s rung, either way, with members of that power alone; one nobody sees counts nothing', () => {
+    expect([tiesPart([]), tiesPart([1, 1]), tiesPart([1, 1, 1, 1]), tiesPart([-1, -1, -1]), tiesPart([1 / 3, 1 / 3])]).toEqual([1, expect.closeTo(4 / 3), expect.closeTo(4 / 3), expect.closeTo(2 / 3), expect.closeTo(1 + 1 / 9)]);
+    const npcs = () => [person('a', { Merchants: 1 }), person('b', { Merchants: 1 }), person('c', { Religion: 1 }), person('d', { Merchants: 1 })];
+    const kinds = (from, to, key = 'genuine_respect', more = {}) => tie(from, to, key, RELATIONSHIP_STRENGTHS.respect[1], more);
+    const [ab, ad] = [kinds('a', 'b'), kinds('d', 'a')];
+    const rung = tieWorth(ab);
     expect(rung).toBeGreaterThan(0);
     const s = town(npcs());
-    for (const id of ['a', 'b']) expect(standingIn(s, 'Merchants', id, [strong]), id).toBeCloseTo(1 + rung / 10);
-    expect(standingIn(s, 'Merchants', 'a', [tie('a', 'b', 'bitter_history', strong.strength)])).toBeLessThan(1);
-    expect(standingIn(s, 'Merchants', 'a', [tie('a', 'c', 'genuine_respect', RELATIONSHIP_STRENGTHS.respect[1])]), 'a tie outside the power').toBe(1);
-    expect(standingIn(s, 'Merchants', 'a', [{ ...strong, covert: true }]), 'a tie nobody sees').toBe(1);
-    expect(standingIn(s, 'Merchants', 'a', [tie('a', 'b', 'old_debt', RELATIONSHIP_STRENGTHS.respect[1])]), 'neither trust nor its want').toBe(1);
+    expect(standingIn(s, 'Merchants', 'a', [ab, ad])).toBeCloseTo(1 + rung / 3);
+    expect(standingIn(s, 'Merchants', 'a', [kinds('a', 'b', 'bitter_history'), kinds('d', 'a', 'bitter_history')])).toBeLessThan(1);
+    expect(standingIn(s, 'Merchants', 'a', [ab, kinds('a', 'c')]), 'a tie outside the power').toBe(1);
+    expect(standingIn(s, 'Merchants', 'a', [ab, { ...ad, covert: true }]), 'a tie nobody sees').toBe(1);
+    expect(standingIn(s, 'Merchants', 'a', [ab, kinds('d', 'a', 'old_debt')]), 'neither trust nor its want').toBe(1);
+  });
+
+  it('one friend or one foe alone moves nobody, nor do as many friends as foes', () => {
+    expect([tiesPart([1]), tiesPart([-1]), tiesPart([1, -1]), tiesPart([1, 1, -1])]).toEqual([1, 1, 1, 1]);
+    expect([tiesPart([1, 1, 1, -1]), tiesPart([-1, -1])]).toEqual([expect.closeTo(4 / 3), expect.closeTo(2 / 3)]);
   });
 
   it('every kind of tie has its sign, and each strength its rung of three', () => {
@@ -123,7 +129,7 @@ describe('above the sum', () => {
   });
 
   it('the dials are the order\'s', () => {
-    expect(STANDING_TUNING).toMatchObject({ ranks: 3, loyalty: 1 / 4, interests: 1 / 3, gradeModerate: 2 / 3, ties: 1 / 5, tiesFull: 2 });
+    expect(STANDING_TUNING).toMatchObject({ ranks: 3, loyalty: 3 / 4, interests: 3 / 4, ties: 1 / 3, tiesFrom: 2, tiesFull: 2 });
   });
 });
 

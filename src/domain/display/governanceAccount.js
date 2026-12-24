@@ -13,7 +13,8 @@
  *   2. THE STANDING: the legitimacy band as a word, with the one or two causes its breakdown names.
  *   3. THE POWERS THAT HAVE BROKEN WITH IT, NAMED from the record's relationships with the ruler — a
  *      `corrupted` pair (bought, or captured), a `competitive` one (no longer answers to it), a `tense`
- *      one (at odds with it). Never a count without a name; the word "faction" is not used.
+ *      one (at odds with it); after them the merchants, where the hall has to bargain with them over taxes (`trade`).
+ *      Never a count without a name; the word "faction" is not used.
  *   4. THE CONSEQUENCE, in plain words, from the gravest of those ties.
  *   5. THE VIGNETTE (`powerStructure.recentConflict`): under a stress other than politically_fractured it
  *      closes the paragraph as its event sentence; the fractured and the unstressed lines print only as
@@ -145,7 +146,7 @@ function isOccupierNamed(s, name) {
 export { pluralPowerName };
 
 /** @param {string} named the name as prose carries it @returns {string} */
-const possessive = (named) => (/s$/i.test(named) ? `${named}'` : `${named}'s`);
+const possessive = (named) => (/(?:^|[^s])s$/i.test(named) ? `${named}'` : `${named}'s`); // "the Council of Notables' right", "the High Priestess's right"
 
 /**
  * THE ARRANGEMENT (the chair's condition (e), 2026-11-09): a slotted sentence whose frame would repeat
@@ -207,19 +208,20 @@ function standingSentence(label, causes, place, ruler, pick, said) {
 }
 
 /** The ruler's ties the composer reads as estrangement, gravest first. */
-const ESTRANGED_ORDER = Object.freeze(['capture', 'corrupted', 'competitive', 'tense']);
+const ESTRANGED_ORDER = Object.freeze(['capture', 'corrupted', 'competitive', 'tense', 'trade']);
 
 /**
  * The powers that have broken with the ruler, NAMED from the record: each relationship whose pair holds
- * the governing power and whose type is `corrupted` (split by its capture state), `competitive` or
- * `tense`. One entry per power, its gravest tie kept.
+ * the governing power and whose type is `corrupted` (split by its capture state), `competitive` (split where the
+ * merchants are the other: `trade`) or `tense`. One entry per power, its gravest tie kept.
  * @param {unknown} settlement @param {string} governing
- * @returns {Array<{ name: string, tie: 'capture' | 'corrupted' | 'competitive' | 'tense' }>}
+ * @returns {Array<{ name: string, tie: 'capture' | 'corrupted' | 'competitive' | 'tense' | 'trade' }>}
  */
 export function estrangedPowersOf(settlement, governing) {
-  const ps = /** @type {{ factionRelationships?: unknown }} */ ((settlement && typeof settlement === 'object' && /** @type {{ powerStructure?: unknown }} */ (settlement).powerStructure) || {});
+  const ps = /** @type {{ factionRelationships?: unknown, factions?: unknown }} */ ((settlement && typeof settlement === 'object' && /** @type {{ powerStructure?: unknown }} */ (settlement).powerStructure) || {});
   const rels = Array.isArray(ps.factionRelationships) ? ps.factionRelationships : [];
-  /** @type {Map<string, 'capture' | 'corrupted' | 'competitive' | 'tense'>} */
+  const traders = new Set((Array.isArray(ps.factions) ? ps.factions : []).filter((/** @type {{ category?: unknown } | null} */ f) => f?.category === 'economy').map((/** @type {{ faction?: unknown }} */ f) => text(f.faction)));
+  /** @type {Map<string, 'capture' | 'corrupted' | 'competitive' | 'tense' | 'trade'>} */
   const byName = new Map();
   for (const rel of rels) {
     if (!rel || typeof rel !== 'object') continue;
@@ -232,14 +234,16 @@ export function estrangedPowersOf(settlement, governing) {
     // rival it is beating (the same tab: "{criminals} works against {ruler}, and {ruler} is winning",
     // dmPowerLines.js); it has not broken with the hall, so the account names it neither as refusing the hall's orders
     // nor as a cost to them ("The hall gives them still, but can no longer make them hold alone"). 30 of the reader's 1,722 accounts.
-    if (rel.type === 'competitive' && rel.captureState === 'adversarial') continue;
+    // The rung `none` is the same hunt, of a power too weak to have a hold on the hall (the coherence pass of 2026-12-24).
+    if (rel.type === 'competitive' && (rel.captureState === 'adversarial' || rel.captureState === 'none')) continue;
     // TAIL-DISPLAY-CIVIC (READ-ALL 19954, 18 of the census's 720 towns at f663a2699): the criminal row at the truce rung
     // (`captureState: 'equilibrium'`) is the hall leaving the underworld alone, and its own narrative says so ("Guild Council
     // leaves Thieves' Guild alone because stamping it out would cost more than it saves", factionDynamics.js), as does the
     // tab's DM line ("... leave each other alone", dmPowerLines.js). It is not named as at odds with the hall.
     if (rel.type === 'tense' && rel.captureState === 'equilibrium') continue;
     const tie = rel.type === 'corrupted' ? (rel.captureState === 'capture' ? 'capture' : 'corrupted')
-      : rel.type === 'competitive' ? 'competitive'
+      // the merchants' own row, on the two powers' figures (its `ratio`): "taxes are bargained over, not ordered", and no more
+      : rel.type === 'competitive' ? (traders.has(other) && typeof rel.ratio === 'number' ? 'trade' : 'competitive')
         : rel.type === 'tense' ? 'tense' : null;
     if (!tie) continue;
     const held = byName.get(other);
@@ -474,6 +478,8 @@ export function governanceAccountOf(settlement, opts = {}) {
   const corrupted = named('corrupted');
   const competitive = named('competitive');
   const tense = named('tense');
+  const trade = named('trade');
+  const occupied = governanceStressTypesOf(s).includes('occupied');
   if (capture) sentences.push([
     `${capture.names} ${capture.plural ? 'decide' : 'decides'} what the hall decides.`,
     `What the hall decides, ${lowerFirst(capture.names)} ${capture.plural ? 'decide' : 'decides'}.`,
@@ -490,6 +496,11 @@ export function governanceAccountOf(settlement, opts = {}) {
     `${tense.names} ${tense.plural ? 'are' : 'is'} at odds with ${person ? person.them : 'it'}.`,
     `The hall is at odds with ${lowerFirst(tense.names)}.`,
   ][pick('tense', 2)]);
+  // the occupiers take the taxes, so nothing is said of them
+  if (trade) sentences.push(occupied ? `${trade.names} ${trade.plural ? 'run' : 'runs'} more of the day-to-day trade than the hall does.` : [
+    `${trade.names} ${trade.plural ? 'bargain over their' : 'bargains over its'} taxes instead of simply paying them.`,
+    `The hall has to bargain with ${lowerFirst(trade.names)} over taxes.`,
+  ][pick('trade', 2)]);
   const gravest = estranged[0]?.tie;
   /** @type {Record<string, string[]>} */
   const CONSEQUENCE = {
@@ -511,16 +522,22 @@ export function governanceAccountOf(settlement, opts = {}) {
       'The hall settles nothing large without bargaining with them first.',
       'Without bargaining with them first, the hall settles nothing large.',
     ],
+    trade: [
+      'The hall can ask for money, but it cannot simply order it paid.',
+      'No tax is raised here until they have agreed to it.',
+    ],
   };
   // BAR3-POWERS (C31100, the chair's P3): under an occupation the occupier does not bargain and the hall carries out what it
   // decides (the seat's twin above): the tense consequence takes its twin, the occupier's approval where the occupier is the
   // gravest, else the bargaining bounded by what the occupiers leave the hall. The slot keeps its draw.
-  const occupiedHall = gravest === 'tense' && governanceStressTypesOf(s).includes('occupied');
-  if (gravest) sentences.push(occupiedHall
+  const occupiedHall = gravest === 'tense' && occupied;
+  // "gives them still": the orders are named in the sentence just before, or the line that names them itself is said
+  const drawn = gravest ? pick(`consequence:${gravest}`, CONSEQUENCE[gravest].length) : 0;
+  if (gravest && !(gravest === 'trade' && occupied)) sentences.push(occupiedHall
     ? (isOccupierNamed(s, estranged[0]?.name) || !tense
       ? 'Nothing large is settled in the hall until the occupiers have approved it.'
       : `Even what the occupiers leave to the hall is not settled without bargaining with ${lowerFirst(tense.names)} first.`)
-    : CONSEQUENCE[gravest][pick(`consequence:${gravest}`, CONSEQUENCE[gravest].length)]);
+    : CONSEQUENCE[gravest][gravest === 'competitive' && drawn === 1 && (tense || trade) ? 0 : drawn]);
 
   // 4b. A FRACTURE'S BLOCS, NAMED (condition (c)): where the town is politically fractured and the
   // record holds the blocs the stress added, they are named, and the fractured line's own consequence

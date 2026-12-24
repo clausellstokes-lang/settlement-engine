@@ -121,7 +121,7 @@ export function namesLeft(settlement, name) {
     if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) walk(x, at ? `${at}.${k}` : k);
   };
   for (const [key, value] of Object.entries(settlement)) {
-    if (key === 'simulationTrace' || key === '_userEdits' || key === 'userCanon' || key === 'goneInstitutions') continue; // the last: the removal's held lines: the cure, the town editor's side
+    if (key === 'simulationTrace' || key === '_userEdits' || key === 'userCanon' || key === 'goneInstitutions' || key === 'townPlaces') continue; // the last: the removal's held lines: the cure, the town editor's side
     walk(value, key);
   }
   return out;
@@ -234,6 +234,7 @@ function apply(settlement, change) {
   /** @type {DeltaLine[]} */
   const delta = [{ op: 'remove', thing: { kind: 'institution', name }, cause: 'institution_removed' }];
   delta.push({ op: 'change', thing: { kind: 'part', name: 'goneInstitutions' }, cause: 'institution_removed' }); // the removal's held lines: the cure, the town editor's side
+  delta.push({ op: 'change', thing: { kind: 'part', name: 'townPlaces' }, cause: 'institution_removed' }); // who left with it, laid at the step's end (houseKept.js)
   delta.push(...unitLines(stored, parts, units, 'institution_removed', late));
   /** @type {LeftLine[]} */
   const left = [];
@@ -391,7 +392,8 @@ function leftOnRow(row, change) {
   return out;
 }
 
-export default { kind: REMOVE_INSTITUTION, apply: (/** @type {any} */ s, /** @type {any} */ c) => { const was = structuredClone(s?.powerStructure?.factions ?? []); return weightSeam(apply(s, c), was); } /* TOWN PAGES 3: the seam of weight */, leftOnRow };
+export default { kind: REMOVE_INSTITUTION, apply: (/** @type {any} */ s, /** @type {any} */ c) => { const was = structuredClone(s?.powerStructure?.factions ?? []); return weightSeam(apply(s, c), was); } /* TOWN PAGES 3: the seam of weight */, leftOnRow, atTheEnd: withHousesKept };
+import { withHousesKept } from './houseKept.js'; // who left with it, remembered; at the end of the file, so no cited line moves
 import { weightSeam } from './weightSeam.js'; // TOWN PAGES 3: the seam of weight (the twenty-third chair, 09:52 UTC on 2026-12-19); at the end of the file, so no cited line moves
 /** The removal unweighed (TOWN PAGES 3, one seam a change): the absorbing step of an add calls this, so the seam of weight runs once, on the town the whole change leaves. */
 export const removeUnweighed = apply;

@@ -82,7 +82,7 @@ export function decideTheSeat({ told, tier, seed, config, institutions, economic
     const occupiers = titled(/** @type {NonNullable<ReturnType<typeof boxFor>>} */ (boxFor({ kind: 'occupation', tier, way: 'office' })), null);
     return {
       ...occupiers, from: 'born', power: rowNameOf('occupiers', tier), kind: KIND_OF_POWER.occupiers, sex: null, officePart: 0, crisis: null,
-      standing: { power: rowNameOf(power, tier), kind, sex: rolled.sex, officePart: 0, government: standing },
+      standing: { power: rowNameOf(power, tier), kind, sex: rolled.sex, officePart: 0, government: standing, why: { seat: answer.standingWhy, way: reasons } },
       folk, why: { seat: 'occupied', way: [] }, vacant: false, captureState: null,
     };
   }

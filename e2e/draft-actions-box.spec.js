@@ -91,16 +91,19 @@ test.describe('A MADE DRAFT\'S ACTIONS ARE THE BOOKMARKS\' ACTIONS', () => {
     await expect(page.getByRole('dialog')).toBeVisible({ timeout: 10_000 });
   });
 
+  // RE-AIMED (2026-12-24, "it creates a box"): what the row's "Actions" unfolds stands under the row in the page's flow (`.lk-dr-row__menu`,
+  // the row's neighbour), no longer inside its press; folded, its lines are there and are not drawn.
   test('(1)(3) at a phone: no row under the card; "Actions" in the docked row opens them, the save first; a press saves', async ({ page }) => {
     await madeDraft(page, PHONE, FREE);
     expect((await rowControls(page)).filter((c) => !c.inBookmarks), 'no control of the row outside the bookmarks').toEqual([]);
     const more = page.locator('.lk-dr-row__more');
+    const menu = page.locator('.lk-dr-row__menu');
     await more.locator('summary').click();
-    const first = more.locator('.lk-dr-row__menu .lk-act__press').first();
+    const first = menu.locator('.lk-act__press').first();
     await expect(first).toBeVisible();
     await expect(first).toHaveText('Save to Library');
     await first.click();
-    await expect(more.getByRole('button', { name: /Saved to Library/ })).toBeVisible({ timeout: 10_000 });
+    await expect(menu.getByRole('button', { name: /Saved to Library/ })).toBeVisible({ timeout: 10_000 });
   });
 
   // (4) at 1,440, the card of next steps' save and export steps leading to the box: RETIRED BY NAME (NEXT STEPS 2).
@@ -136,18 +139,23 @@ test.describe('A MADE DRAFT\'S ACTIONS ARE THE BOOKMARKS\' ACTIONS', () => {
     test(`(3) at a phone, ${who}: each control reached under the docked row's "Actions", folded then open, each topmost`, async ({ page }) => {
       await madeDraft(page, PHONE, auth);
       const more = page.locator('.lk-dr-row__more');
+      const menu = page.locator('.lk-dr-row__menu');
       await expect(more).toHaveJSProperty('open', false);
-      for (const w of words) await expect(more.getByRole('button', { name: w, exact: true }), `${w}: folded away`).toBeHidden();
+      for (const w of words) {
+        const line = menu.locator('.lk-act__press', { hasText: new RegExp(`^${w}$`) });
+        await expect(line, `${w}: held`).toHaveCount(1);
+        await expect(line, `${w}: folded away`).toBeHidden();
+      }
       await more.locator('summary').click();
       // the lines' own presses (S3). RE-AIMED (2026-12-21, POP-UPS 5): OLD "a line's help mark ("?") is no action"; NEW the menu
       // draws no "?" and no note beside any line.
-      const drawn = await more.locator('.lk-dr-row__menu .lk-act__press').evaluateAll((bs) => bs.map((b) => b.textContent.trim()));
-      await expect(more.locator('.lk-dr-row__menu').locator('.lk-act__help, .lk-pill, .lk-pill__tip, [role="tooltip"]'), 'no "?" and no note in the menu').toHaveCount(0);
+      const drawn = await menu.locator('.lk-act__press').evaluateAll((bs) => bs.map((b) => b.textContent.trim()));
+      await expect(menu.locator('.lk-act__help, .lk-pill, .lk-pill__tip, [role="tooltip"]'), 'no "?" and no note in the menu').toHaveCount(0);
       expect(drawn, 'the order: the save first').toEqual(words);
-      await expect(more.getByRole('button', { name: 'Export dossier' }), 'no export at a phone\'s width').toHaveCount(0);
-      for (const w of BAR_VERBS) await expect(more.getByRole('button', { name: w, exact: true }), `no "${w}"`).toHaveCount(0);
+      await expect(menu.getByRole('button', { name: 'Export dossier' }), 'no export at a phone\'s width').toHaveCount(0);
+      for (const w of BAR_VERBS) await expect(menu.getByRole('button', { name: w, exact: true }), `no "${w}"`).toHaveCount(0);
       for (const w of words) {
-        const c = more.getByRole('button', { name: w, exact: true });
+        const c = menu.getByRole('button', { name: w, exact: true });
         await c.scrollIntoViewIfNeeded();
         await expect(c).toBeVisible();
         expect(await topmost(c), `${w}: topmost at its centre`).toBe(true);

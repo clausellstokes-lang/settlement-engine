@@ -53,9 +53,10 @@ describe('the fold\'s mark is the section heads\' pair', () => {
     expect(css, 'the open form draws no mark').toMatch(/\.lk-fold--open > \.lk-fold__summary::after \{ content: none; \}/);
   });
 
-  // The two Library folds are read from their source (each one expression; a mounted read needs the Library's store):
-  // the expression must give the open mark when open and the folded mark when shut.
-  for (const [file, flag] of [['src/components/settlements/CampaignFolder.jsx', 'exportOpen'], ['src/components/library/LibraryToolbar.jsx', 'filtersOpen']]) {
+  // The three Library folds are read from their source (each one expression; a mounted read needs the Library's store):
+  // the expression must give the open mark when open and the folded mark when shut. ("Books and export" and "Add to campaign"
+  // unfold in the page since 2026-12-24: hooks/useUnfold.js.)
+  for (const [file, flag] of [['src/components/settlements/CampaignFolder.jsx', 'books\\.open'], ['src/components/settlements/BulkActionBar.jsx', 'choosing'], ['src/components/library/LibraryToolbar.jsx', 'filtersOpen']]) {
     test(`${file}: the fold's mark is the pair`, () => {
       const src = readFileSync(join(process.cwd(), file), 'utf8');
       const m = src.match(new RegExp(`\\{${flag} \\? '(.)' : '(.)'\\}`));

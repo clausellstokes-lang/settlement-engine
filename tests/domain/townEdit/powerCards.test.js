@@ -1,0 +1,96 @@
+/**
+ * powerCards.test.js: AFTER A CHANGE EVERY POWER'S CARD SAYS WHERE THE POWER STANDS TODAY. A new ruler reads as the ruler and the former one no
+ * more; a power that moved has the sentences of its new place; the way back brings every card back; what a maker wrote stays; the door lists each.
+ */
+import { beforeAll, describe, expect, test } from 'vitest';
+import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
+import { applyTownChange } from '../../../src/domain/townEdit/door.js';
+import { ownLineOf, powerCardsAnew } from '../../../src/domain/townEdit/powerCards.js';
+import { rulerChoicesOf } from '../../../src/domain/townEdit/rulerChoose.js';
+import { liveInstitutions } from '../../../src/domain/institutions/institutionRoster.js';
+import { applyUserEdit } from '../../../src/domain/userEdits.js';
+import { GRID_POWER_OF_ROW } from '../../../src/domain/seat/majorPowers.js';
+import { HOLDER_LINES } from '../../../src/generators/power/seatedRoster.js';
+import { annotateFactionStanding } from '../../../src/generators/power/factionStanding.js';
+import { standingToday } from '../../../src/generators/power/rosterText.js';
+import { createPRNG } from '../../../src/kernel/prng.js';
+
+const copy = (x) => JSON.parse(JSON.stringify(x));
+const forge = (settType, seed) => copy(generateSettlementPipeline({ settType, _seatLawVersion: 3 }, null, { seed, customContent: {} }));
+const rowOf = (s, name) => s.powerStructure.factions.find((f) => f.faction === name);
+const rulerOf = (s) => s.powerStructure.factions.find((f) => f.isGoverning);
+const change = (s, step) => { const done = applyTownChange({ id: 'r', name: s.name, settlement: copy(s) }, step); expect(done.ok, `${JSON.stringify(step)}: ${done.code}`).toBe(true); return done; };
+let TOWN; let CITY;
+beforeAll(() => { TOWN = forge('town', 'ch-town-2'); CITY = forge('city', 'ch-city-0'); }, 60000);
+
+/** Every card of a record says what is so of its power. */
+function cardsAreTrue(s) {
+  for (const f of s.powerStructure.factions) {
+    const line = HOLDER_LINES[GRID_POWER_OF_ROW[f.faction]];
+    if (f.isGoverning && f.faction !== 'The Occupiers') expect(f.desc.startsWith(line), `${f.faction} rules: ${f.desc}`).toBe(true);
+    if (!f.isGoverning) expect(Object.values(HOLDER_LINES).some((l) => f.desc.startsWith(l)), `${f.faction}: ${f.desc}`).toBe(false);
+    const place = standingToday(s.powerStructure, liveInstitutions(s), f.faction);
+    expect(f.desc.endsWith(place), `${f.faction}: ${f.desc} | ${place}`).toBe(true);
+    expect(ownLineOf(f.desc), f.faction).toBe(ownLineOf(f.desc.slice(0, f.desc.length - place.length)));
+  }
+}
+
+describe('a change of ruler', () => {
+  test('whoever is chosen reads as the ruler, the former one no more, and every card is so', () => {
+    for (const s of [TOWN, CITY]) for (const { id } of rulerChoicesOf(s).filter((c) => !c.on)) {
+      const next = change(s, { kind: 'choose-ruler', power: id }).town.settlement;
+      expect(rulerOf(next).faction).toBe(id);
+      cardsAreTrue(next);
+    }
+  });
+  test('the way back brings the ruler\'s card back, and the door lists every card that moved', () => {
+    const from = rulerOf(TOWN).faction;
+    const there = change(TOWN, { kind: 'choose-ruler', power: 'Merchants' });
+    const listed = there.delta.filter((l) => l.thing.kind === 'power' && l.field === 'desc').map((l) => l.thing.name).sort();
+    const moved = there.town.settlement.powerStructure.factions.filter((f) => rowOf(TOWN, f.faction) && rowOf(TOWN, f.faction).desc !== f.desc).map((f) => f.faction).sort();
+    expect(moved).toContain(from);
+    expect(moved).toContain('Merchants');
+    expect(listed).toEqual(moved);
+    const back = change(there.town.settlement, { kind: 'choose-ruler', power: from }).town.settlement;
+    expect(rowOf(back, from).desc).toBe(rowOf(TOWN, from).desc);
+  });
+});
+
+describe('any other change', () => {
+  test('an institution put in, one taken out, and a crisis leave every card as it is so', () => {
+    for (const s of [TOWN, CITY]) {
+      const houses = liveInstitutions(s).map((h) => h.name);
+      cardsAreTrue(change(s, { kind: 'remove-institution', name: houses[3] }).town.settlement);
+      cardsAreTrue(change(s, { kind: 'add-crisis', type: ['under_siege', 'famine', 'occupied'].find((c) => ![s.stress].flat().some((e) => e?.type === c)) }).town.settlement);
+    }
+  });
+  test('what a maker wrote of a power stays as they wrote it', () => {
+    const s = copy(TOWN);
+    applyUserEdit(rowOf(s, 'Merchants'), 'desc', 'They own the bridge, and everybody knows it.');
+    const crisis = ['under_siege', 'famine', 'occupied'].find((c) => ![s.stress].flat().some((e) => e?.type === c));
+    for (const step of [{ kind: 'choose-ruler', power: 'Merchants' }, { kind: 'remove-institution', name: liveInstitutions(s)[3].name }, { kind: 'add-crisis', type: crisis }]) {
+      expect(rowOf(change(s, step).town.settlement, 'Merchants').desc, step.kind).toBe('They own the bridge, and everybody knows it.');
+    }
+  });
+  test('a step that moves no power touches no card, and an older law has none of this', () => {
+    expect(powerCardsAnew(TOWN, TOWN)).toBe(TOWN);
+    const old = copy(TOWN); delete old.config._seatLawVersion;
+    const moved = copy(old); rowOf(moved, 'Merchants').power += 9;
+    expect(powerCardsAnew(old, moved)).toBe(moved);
+  });
+});
+
+describe('the sentences on a power\'s place', () => {
+  test('every sentence the writer has is known, so none stays behind', () => {
+    const names = ['Merchants', 'Artisans', 'Gentry', 'Religion', 'Arcane', 'Military', 'Organized Crime', 'Officials'];
+    const rng = createPRNG('every-sentence');
+    const met = new Set();
+    for (let i = 0; i < 600; i += 1) {
+      const rows = names.map((faction) => ({ faction, power: Math.round(rng.random() * 40) + 1, desc: '', isGoverning: false })).sort((a, b) => b.power - a.power);
+      rows[Math.floor(rng.random() * rows.length)].isGoverning = true;
+      annotateFactionStanding(rows, { body: 'watch' });
+      for (const f of rows) { expect(ownLineOf(`Its own line. ${f.desc}`), f.desc).toBe('Its own line.'); if (f.desc) met.add(f.desc); }
+    }
+    expect(met.size).toBeGreaterThan(60);
+  });
+});

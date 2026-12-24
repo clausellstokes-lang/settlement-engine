@@ -69,6 +69,43 @@ describe('a settlement that keeps an account of goods: the stored answer, and no
   });
 });
 
+describe('a chain says at least what its institutions say', () => {
+  const FLETCHER = 'Bowyers & fletchers (guild)';
+  /** @param {any[]} marks @param {any} [more] of the chain @param {any} [given] of the settlement */
+  const cardOf = (marks, more = {}, given = {}) => {
+    const town = townOf({ marks, ...given });
+    town.institutions.push({ name: FLETCHER, category: 'Crafts' });
+    const card = chainLineShown(town, line({ processingInstitutions: [SMITH, FLETCHER], ...more }));
+    return [card.word || card.mark, card.state, card.chain.status];
+  };
+  const smith = (state, ...wares) => ({ house: SMITH, state, wares }), fletcher = (state, ...wares) => ({ house: FLETCHER, state, wares });
+  test('one at work in full: it runs', () => {
+    expect(cardOf([smith('short', 'charcoal')])).toEqual(['Running', 'active', 'running']);
+    expect(cardOf([])).toEqual(['Running', 'active', 'running']);
+  });
+  test('none at work in full: the mildest of what they lack, with the goods of all that lack it so', () => {
+    expect(cardOf([smith('short', 'charcoal'), fletcher('short', 'feathers')])).toEqual(['Short of charcoal and feathers', 'short', 'running']);
+    expect(cardOf([smith('stopped', 'charcoal'), fletcher('short', 'feathers')])).toEqual(['Short of feathers', 'short', 'running']);
+    expect(cardOf([smith('bought', 'bar_iron'), fletcher('short', 'feathers')])).toEqual(['Trade dependent', 'trade dependent', 'running']);
+    expect(cardOf([smith('stopped', 'charcoal'), fletcher('stopped', 'timber')]), 'and what stands still yields nothing').toEqual(['Stopped for lack of charcoal and timber', 'stopped', 'impaired']);
+  });
+  test('its own good first, unless its institutions lack more than that', () => {
+    const own = (status, state) => ({ status, supply: { state, wares: ['iron_ore'] } });
+    expect(cardOf([smith('short', 'charcoal'), fletcher('short', 'feathers')], own('impaired', 'short'))[0]).toBe('Short of iron ore');
+    expect(cardOf([smith('short', 'charcoal'), fletcher('short', 'feathers')], own('vulnerable', 'bought'))[0]).toBe('Short of charcoal and feathers');
+    expect(cardOf([smith('bought', 'bar_iron'), fletcher('bought', 'feathers')], own('impaired', 'short'))[0]).toBe('Short of iron ore');
+  });
+  test('goods passed on, and a ground that magic keeps, hold beside what comes from outside and never beside a lack', () => {
+    for (const [status, word] of [['entrepot', 'Transit'], ['magically_sustained', 'Magically sustained']]) {
+      expect(cardOf([smith('bought', 'bar_iron'), fletcher('bought', 'feathers')], { status })[0]).toBe(word);
+      expect(cardOf([smith('short', 'charcoal'), fletcher('short', 'feathers')], { status })[0]).toBe('Short of charcoal and feathers');
+    }
+  });
+  test('a settlement saved before keeps its chain\'s own word', () => {
+    expect(cardOf([smith('short', 'charcoal'), fletcher('short', 'feathers')], {}, { law: 2 })).toEqual(['Running', 'active', 'running']);
+  });
+});
+
 describe('a settlement saved before: today\'s facts, in the same words', () => {
   const PRESS = 'Printing house'; // it works no material of a trade's own: only the need filed for it speaks
   const older = (given) => townOf({ law: 2, house: PRESS, ...given });

@@ -41,7 +41,7 @@ import { SAMPLE_SIZE_WORD } from '../../src/components/home/LandingArtifacts.jsx
 import { forgeCeiling } from '../../src/components/home/LandingBelowFold.jsx';
 import { SAMPLE_SETTLEMENTS } from '../../src/data/sampleSettlements.js';
 import { curly } from '../../src/domain/display/townText.js';
-import { BOTTOM_NAV_H, FOOTER_INSET, FS } from '../../src/components/theme.js';
+import { BOTTOM_NAV_H, FOOTER_INSET, FS, SP } from '../../src/components/theme.js';
 
 // Analytics is fire-and-forget (landing_funnel_used via the SM-5-pattern lazy
 // helper — lib/landingFunnelAnalytics.js imports track + EVENTS from this
@@ -620,10 +620,17 @@ describe('HomeLanding — §934.27: at phone width the hero is the whole page', 
     expect(container.querySelectorAll('img, picture, video')).toHaveLength(0);
   });
 
-  test('the hero fills the band between the header and the bar', () => {
+  // RE-AIMED (2026-12-24): the painting ended the bar's height above the foot and the page's bare ground showed between them;
+  // it is the whole window high now, and the bar's height is room beneath the words, which stay in the middle of the band
+  // between the header and the bar.
+  test('the painting reaches the foot; its words stand between the header and the bar', () => {
     const { container } = renderLanding({ isMobile: true });
     const hero = container.querySelector('section[aria-labelledby="sf-hero-title"]');
-    expect(hero.style.minHeight).toBe(`calc(100vh - ${FOOTER_INSET} - ${BOTTOM_NAV_H})`);
+    expect(hero.style.minHeight).toBe('100vh');
+    expect(hero.style.paddingBottom).toBe(`calc(${SP.xxl}px + ${BOTTOM_NAV_H})`);
+    cleanup();
+    const desk = renderLanding({ isMobile: false }).container.querySelector('section[aria-labelledby="sf-hero-title"]');
+    expect([desk.style.minHeight, desk.style.paddingBottom], 'a tablet and a desk as before').toEqual([`calc(100vh - ${FOOTER_INSET} - ${BOTTOM_NAV_H})`, '48px']);
   });
 
   test('TABLET AND DESKTOP ARE UNCHANGED: the below fold still mounts', async () => {

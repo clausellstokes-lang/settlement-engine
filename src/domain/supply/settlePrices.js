@@ -25,16 +25,16 @@ import { lacksByHouse, settleLineSupply, supplyMarksOf } from './supplyMarks.js'
 
 /**
  * The steps of the entries a page may derive.
- * @param {GoodsAccount} account @param {any} record
+ * @param {GoodsAccount} account @param {any} record @param {(house: string) => boolean} lacking
  * @returns {Array<{ name: string, institution: string, step: string, why?: string }>}
  */
-function offerStepsOf(account, record) {
+function offerStepsOf(account, record, lacking) {
   const here = new Set(liveInstitutions(record).map(({ name }) => name));
   const magic = record.config?.magicExists !== false;
   return DERIVED_OFFERS.filter((offer) => magic || !offer.needsMagic)
     .flatMap(({ name, bearers, fallback = [] }) => [...bearers, ...fallback].filter((b) => here.has(b)).map((institution) => ({ name, institution })))
     .flatMap((row) => {
-      const { price: step, ...why } = storedPriceOf(account, row.name, row.institution) || {};
+      const { price: step, ...why } = storedPriceOf(account, row.name, row.institution, lacking(row.institution)) || {};
       return step ? [{ ...row, step, ...why }] : [];
     });
 }
@@ -48,18 +48,20 @@ function offerStepsOf(account, record) {
 export function settlePrices(record, quietFood) {
   const town = goodsTownOf(record, quietFood);
   const account = goodsAccountOf(town);
+  const lacks = lacksByHouse(account, town);
+  const lacking = (/** @type {string} */ house) => (lacks.get(house) || []).some(({ state }) => state !== 'bought');
   for (const rows of Object.values(record.availableServices || {})) {
     if (!Array.isArray(rows)) continue;
     rows.forEach((row, i) => {
       if (!row || typeof row !== 'object' || row.custom || row.source === 'custom') return;
       const { price: _was, why: _wasWhy, ...rest } = row;
-      const priced = storedPriceOf(account, String(row.name ?? ''), String(row.institution ?? ''));
+      const house = String(row.institution ?? '');
+      const priced = storedPriceOf(account, String(row.name ?? ''), house, lacking(house));
       if (priced || _was !== undefined) rows[i] = { ...rest, ...priced };
     });
   }
   record.economicState.priceSteps = priceStepsOf(account);
-  record.economicState.offerSteps = offerStepsOf(account, record);
-  const lacks = lacksByHouse(account, town);
+  record.economicState.offerSteps = offerStepsOf(account, record, lacking);
   record.economicState.supplyMarks = supplyMarksOf(lacks, record);
   settleLineSupply(lacks, record);
   return account;

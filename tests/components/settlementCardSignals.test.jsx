@@ -36,8 +36,6 @@ const baseProps = {
   deleteId: null,
   setDeleteId: vi.fn(),
   deleteConfirmed: vi.fn(),
-  campaigns: [],
-  addToCampaign: vi.fn(),
   removeFromCampaign: vi.fn(),
   onCanonize: vi.fn(),
 };
@@ -151,20 +149,23 @@ describe('SettlementCard — AUDIT-2.2 frozen-card read-only export', () => {
 // two cards — standalone and in a campaign — now pin that the menu offers NO advance,
 // while the membership rows it keeps (add / remove) are pinned present. (The old
 // standalone arm clicked a DISABLED item and passed on the Add row beneath it.)
-describe('SettlementCard — the menu offers no Advance Time (owner, 2026-11-10)', () => {
-  it('standalone card: the menu keeps Add-to-campaign and offers no advance', () => {
-    render(<SettlementCard s={peacefulSave} {...baseProps} currentCampaignId={null} campaigns={[{ id: 'c1', name: 'Camp One' }]} />);
-    fireEvent.click(screen.getByLabelText(/^Actions for /));
-    expect(screen.getByText('Add to Camp One')).toBeTruthy();
-    expect(screen.queryByText('Advance Time')).toBeNull();
-    expect(screen.queryByText(/advance its world/i)).toBeNull();
+// RE-AIMED (the owner, 2026-12-24: "The problem with action is that it creates a box"): the menu is gone. A campaign's member
+// keeps its way out of it as a press of the line; into one it goes by "Select" and "Add to campaign"
+// (tests/components/libraryUnfolds.test.jsx). Neither line offers an advance.
+describe('SettlementCard — the line offers no Advance Time (owner, 2026-11-10)', () => {
+  const presses = () => [...document.querySelectorAll('[data-card-actions] button')].map((b) => b.textContent.trim());
+  it('standalone card: Visit and Delete, no advance', () => {
+    const { container } = render(<SettlementCard s={peacefulSave} {...baseProps} currentCampaignId={null} />);
+    expect(presses()).toEqual(['Visit', 'Delete']);
+    expect(screen.queryByText(/advance/i)).toBeNull();
+    expect(container.querySelector('[aria-label*="dvance"]')).toBeNull();
   });
 
-  it('campaign card: the menu keeps Remove-from-campaign and offers no advance', () => {
-    render(<SettlementCard s={peacefulSave} {...baseProps} currentCampaignId="camp-1" />);
-    fireEvent.click(screen.getByLabelText(/^Actions for /));
-    expect(screen.getByText('Remove from campaign')).toBeTruthy();
-    expect(screen.queryByText('Advance Time')).toBeNull();
+  it('campaign card: the line keeps Remove-from-campaign and offers no advance', () => {
+    const { container } = render(<SettlementCard s={peacefulSave} {...baseProps} currentCampaignId="camp-1" />);
+    expect(presses()).toEqual(['Remove from campaign', 'Visit', 'Delete']);
+    expect(screen.queryByText(/advance/i)).toBeNull();
+    expect(container.querySelector('[aria-label*="dvance"]')).toBeNull();
   });
 });
 

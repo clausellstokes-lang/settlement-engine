@@ -51,14 +51,14 @@ export const USAGE_CODES = Object.freeze({
       parts: { sections: 'Jump to', actions: 'Actions' },
       closedActs: Object.freeze(['send_to_realm', 'apply_event', 'open_realm', 'session', 'edit', 'edit_generate', 'edit_regenerate', 'edit_stop', 'edit_revert', 'edit_phase', 'edit_session', 'edit_export', 'edit_buy', 'gv_import']),
     },
-    eyes: { name: 'Eyes', acts: { hide: 'Hid a part', show: 'Showed a part', failed: 'Was not carried out' }, parts: PARTS },
+    eyes: { name: 'Eyes', acts: { hide: 'Hid a part', show: 'Showed a part', failed: 'Was not carried out' }, parts: { ...PARTS, rumour: 'Rumour' } },
     marks: { name: 'Marks', acts: { hide: 'Hide marks', show: 'Show marks' } },
     editing_page: { name: 'Editing page', acts: { open: 'Opened', save: 'Saved', cancel: 'Cancelled', delete: 'Deleted' }, parts: PARTS },
     hash_names: { name: 'Names by "#"', acts: { open: 'List opened', chosen: 'Name chosen' } },
     suggestions: { name: 'Suggestions', acts: { chosen: 'Suggestion chosen', others: 'Show other suggestions' } },
     town_page: {
       name: 'Add and Change pages',
-      acts: { open: 'Opened', save: 'Saved', cancel: 'Cancelled' },
+      acts: { open: 'Opened', save: 'Saved', cancel: 'Cancelled', name_rolled: 'Regenerate name', people_rolled: 'Regenerate population' },
       parts: {
         institution: 'Change institutions', trade: 'Change trade', crisis: 'Change crises', person_new: 'Add NPC', person: 'NPC', rumour_new: 'Add rumour', rumour: 'Rumour',
         powers: 'Change powers', backs: 'Backs', place: 'Change settlement', resources: 'Change resources', other: 'Something else',
@@ -70,9 +70,36 @@ export const USAGE_CODES = Object.freeze({
       name: 'Private messages',
       acts: {
         sent: 'Message sent', answered: 'Message answered', forwarded: 'Message forwarded', switched_on: 'Turned on', switched_off: 'Turned off',
-        blocked: 'Person blocked', reported: 'Message reported',
+        blocked: 'Person blocked', reported: 'Message reported', unblocked: 'Person unblocked',
       },
     },
+    comments: {
+      name: 'Comments',
+      acts: {
+        posted: 'Comment posted', replied: 'Reply posted', deleted: 'Deleted', pinned: 'Pinned', unpinned: 'Unpinned', liked: 'Like, given or taken back', reported: 'Reported',
+        refused: 'Was refused', failed: 'Was not carried out',
+      },
+    },
+    shared_page: {
+      name: 'Shared settlement',
+      acts: {
+        liked: 'Like, given or taken back', phrase_picked: 'Phrase, picked or taken back', link_passed: 'Shared or copied its link', reported: 'Reported', maker_copied: 'Its maker copied the link',
+        cover_set: 'Cover image chosen', failed: 'Was not carried out',
+      },
+    },
+    account: {
+      name: 'Account',
+      acts: {
+        name_saved: 'Name changed', public_name_saved: 'Public name changed', picture_saved: 'Profile image changed', picture_removed: 'Profile image removed',
+        password_changed: 'Password changed', reset_link_sent: 'Reset link sent', way_link_begun: 'Began to link a sign-in method', way_unlinked: 'Sign-in method unlinked',
+        signed_out_everywhere: 'Signed out everywhere', questions_saved: 'Recovery questions saved', email_on: 'Kind of email turned on', email_off: 'Kind of email turned off',
+        bookmarks_side: 'Side of the bookmarks chosen', id_copied: 'Account ID copied', deletion_asked: 'Asked for the account’s deletion', all_settlements_deleted: 'All settlements deleted',
+        refused: 'Was refused', failed: 'Was not carried out',
+      },
+    },
+    page_filter: { name: 'Filters on a page of a settlement', acts: { relationships: 'Kinds of relationship', settlements: 'Other settlements', trade: 'Trade and services' } },
+    founding_worlds: { name: 'Founding Worlds', acts: { forged: 'Forged your own from one' } },
+    support: { name: 'Support', acts: { message_sent: 'Message sent', ticket_opened: 'Ticket opened', ticket_answered: 'Ticket answered', failed: 'Was not carried out' } },
     last_change: { name: 'Undo and Redo', acts: { undo: 'Undo', redo: 'Redo', failed: 'Was not carried out' } },
     dossier_search: { name: 'Search in a dossier', acts: { open: 'Began a search', found: 'Opened the best result', nothing_found: 'Nothing found' } },
     notes: { name: 'Notes', acts: { saved: 'Saved', failed: 'Not saved' } },
@@ -90,6 +117,13 @@ export const USAGE_CODES = Object.freeze({
     },
     sharing: { name: 'Sharing', acts: { private_link: 'Made a private link', public_link: 'Shared in the Gallery', updated: 'Updated the shared page', new_link: 'New link', stopped: 'Stop sharing' } },
     gallery: { name: 'Gallery', acts: { search: 'Searched', sort: 'Sorted', filter: 'Filtered', open: 'Opened a settlement', import: 'Imported a settlement' } },
+    library: {
+      name: 'Library',
+      acts: {
+        visit: 'Visit', picture: 'Opened by the picture or the name', delete: 'Delete', delete_kept: 'Kept after all',
+        search: 'Searched', sort: 'Sorted', filter: 'Filtered', several: 'Chose several', move: 'Moved to a campaign or folder',
+      },
+    },
     forge_form: {
       name: 'Forge form',
       acts: { name_rolled: 'Regenerate name', change: 'Changed a choice', basic: 'Basic', advanced: 'Advanced' },
@@ -98,7 +132,7 @@ export const USAGE_CODES = Object.freeze({
         magic_exists: 'Magic', selected_stresses: 'Crises', nearby_resources: 'Resources', nearby_resources_state: 'State of the resources', content_profile: 'Themes', content_boundaries: 'Themes allowed',
         settlement_age_mode: 'Age', settlement_age_years: 'Custom years', priority_economy: 'Economy', priority_military: 'Military', priority_magic: 'Magic priority',
         priority_religion: 'Religion', priority_criminal: 'Crime', archetype: 'Archetype', custom_name: 'Name', use_custom_content: 'Custom content',
-        target_campaign_id: 'Campaign', primary_deity_ref: 'Deity', other: 'Something else',
+        target_campaign_id: 'Campaign', primary_deity_ref: 'Deity', institutions: 'Institutions', services: 'Services', goods: 'Exports', other: 'Something else',
       },
     },
     sign_in_way: { name: 'Ways to sign in', acts: { password: 'Password', link: 'Link by email', reset: 'Reset password', google: 'Google', discord: 'Discord', github: 'GitHub', other: 'Another way' }, closedActs: Object.freeze(['github']) },

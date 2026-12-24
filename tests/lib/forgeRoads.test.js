@@ -25,8 +25,6 @@ import * as KIND_TABLE from '../../src/domain/townEdit/kindTable.js';
 import { applyTownChange, kindsByWord } from '../../src/domain/townEdit/door.js';
 import { WORKING_KINDS } from '../../src/domain/townEdit/crimeRule.js';
 import { loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
-import { governmentChoicesOf } from '../../src/domain/townEdit/governmentChoose.js';
-import { rulerChoicesOf } from '../../src/domain/townEdit/rulerChoose.js';
 import { tieChoices } from '../../src/domain/townEdit/setTie.js';
 import { quarrelChoices } from '../../src/domain/townEdit/setQuarrel.js';
 import { CARD_KINDS } from '../../src/domain/display/galleryVeil.js';
@@ -87,8 +85,6 @@ const WORKED_HERE = {
   'set-backs': (s) => ({ house: s.institutions[0].name, powers: [s.powerStructure.factions[0].faction], at: '2026-12-23T00:00:00.000Z' }),
   'rename-powers': (s) => ({ renames: [[s.powerStructure.factions[0].faction, 'Qx Seat Bloc']] }),
   'rename-government': () => ({ to: 'The Iron Hall' }),
-  'choose-ruler': (s) => ({ power: rulerChoicesOf(s).find((/** @type {any} */ c) => !c.on)?.id }),
-  'choose-government': (s) => ({ name: governmentChoicesOf(s).find((/** @type {any} */ c) => !c.on)?.name }),
   'edit-rumours': () => ({ rumours: { edits: {}, added: [], removed: [] } }),
   'remove-event': (s) => ({ id: CARD_KINDS.event.idOf(s.history.historicalEvents[0]) }),
   'remove-tension': (s) => ({ id: CARD_KINDS.tension.idOf(s.history.currentTensions[0]) }),

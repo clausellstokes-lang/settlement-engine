@@ -214,7 +214,7 @@ describe('"Balance"', () => {
     held('safety', Object.keys(SAFETY_RUNG).map(statusCase));
     for (const kind of BALANCE_VALUES.strongest) expect(valueName('strongest', kind)).toBe(ARCHETYPE_LABEL[kind]);
     expect(['top_price', 'lead', 'unity', 'stopped', 'cheaper'].map((f) => BALANCE_VALUES[f].map((v) => valueName(f, v)))).toEqual([
-      ['Usual', 'A quarter more', 'One and a half times', 'Double', 'Triple'], ['Level', 'Slight', 'Clear', 'Far ahead', 'The only one'], ['Loses by it', 'Even', 'Gains by it'],
+      ['Less than usual', 'Usual', 'A quarter more', 'One and a half times', 'Double', 'Triple'], ['Level', 'Slight', 'Clear', 'Far ahead', 'The only one'], ['Loses by it', 'Even', 'Gains by it'],
       ['None', '1', '2', '3 to 5', '6 or more'], ['None', 'Under 10%', '10 to 24%', '25 to 49%', 'Half or more'],
     ]);
   });

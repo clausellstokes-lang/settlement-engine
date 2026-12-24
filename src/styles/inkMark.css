@@ -29,3 +29,10 @@
   --ink-mark-person: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='5'/%3E%3Cpath d='M20 21a8 8 0 0 0-16 0'/%3E%3C/svg%3E");
 }
 .sf-ink-mark--person { --ink-mark-shape: var(--ink-mark-person); }
+/* THE MAGNIFYING GLASS (the owner's word of 2026-12-24, that a settlement's search line is easy to miss): it stands at the line's left
+   end in the ink of its words (dossier/DossierSearchBar.jsx). Drawn as the two above: strokes only, its inside empty, 2.25 on a 24 box,
+   round ends; lucide's search (ISC licence, the package the site already ships), kept as the mask's own data, never imported. */
+:root {
+  --ink-mark-glass: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.34-4.34'/%3E%3C/svg%3E");
+}
+.sf-ink-mark--glass { --ink-mark-shape: var(--ink-mark-glass); }

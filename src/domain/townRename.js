@@ -156,7 +156,7 @@ export function storedNamesOf(record) {
     if (!v || typeof v !== 'object' || seen.has(v)) return;
     seen.add(v);
     if (Array.isArray(v)) { for (const x of v) walk(x, key); return; }
-    for (const [k, x] of Object.entries(v)) walk(x, k);
+    for (const [k, x] of Object.entries(v)) if (k !== 'townPlaces') walk(x, k); // nor what the settlement remembers of who has left
   };
   walk(record, '');
   return [...out];

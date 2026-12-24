@@ -39,6 +39,7 @@ describe('a campaign under a search', () => {
   });
   test('with nothing saved at all it says so', () => {
     const { container } = folder({ allSettlements: [], noSettlementSaved: true });
-    expect(container.textContent).toContain('No saved settlements. Save one, then add it from its Actions.');
+    // RE-AIMED (the owner, 2026-12-24): a settlement's row has no "Actions"; into a campaign it goes by "Select" and "Add to campaign".
+    expect(container.textContent).toContain('No saved settlements. Save one, then press “Select” to add it to a campaign.');
   });
 });

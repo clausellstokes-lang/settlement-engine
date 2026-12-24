@@ -5,7 +5,7 @@
  * bare count may be missing, and nothing else.
  */
 import { test, expect } from '@playwright/test';
-import { bare, missingFrom } from '../tests/helpers/textsBeyond.js';
+import { bare, EXPLAINS, missingFrom, withLabels } from '../tests/helpers/textsBeyond.js';
 import { settle } from './support/pageProof.js';
 import { keepVersions } from './support/versionsKept.js';
 
@@ -16,13 +16,13 @@ const MAKER = {
 const GROUPS = ['Summary', 'Systems', 'World'];
 const rail = (page, name) => page.locator('aside.lk-dr').getByRole('button', { name, exact: true });
 
-/** Every text a page prints, piece by piece as the browser holds it. Runs in the page. */
-function textsOf(panel) {
+/** Every text a page prints, piece by piece as the browser holds it. Runs in the page. `explains`: the lines that say nothing of the settlement. */
+function textsOf(panel, explains) {
   const out = [];
   const seen = document.createTreeWalker(panel, NodeFilter.SHOW_TEXT);
   while (seen.nextNode()) {
     const over = seen.currentNode.parentElement;
-    if (over.closest('svg, style, script, .ek-marks, .ek-room, .sr-only, .lk-visually-hidden, .lk-verbline, .lk-verb, .lk-verb__hint, .lk-ledger-filters, [hidden]')) continue;
+    if (over.closest(`svg, style, script, .ek-marks, .ek-room, .sr-only, .lk-visually-hidden, .lk-verbline, .lk-verb, .lk-verb__hint, .lk-ledger-filters, .lk-ledger-filter, .lk-timeline, [hidden], ${explains}`)) continue;
     const words = seen.currentNode.textContent.replace(/\s+/g, ' ').trim();
     // the Crisis page of a settlement without a crisis stands there for its plus mark alone
     if (!words || words === 'No crisis at present.') continue;
@@ -53,7 +53,7 @@ async function dossierRead(page) {
       if (out.has(id)) continue;
       const panel = await openTab(page, group, `#${id}`);
       await settle(page);
-      out.set(id, await panel.evaluate(textsOf));
+      out.set(id, await panel.evaluate(textsOf, EXPLAINS));
     }
   }
   return out;
@@ -71,11 +71,14 @@ async function newest(page, sentence) {
   const panel = await chronicle(page);
   const line = panel.locator('.lk-changes-line').first();
   await expect(line.locator('.lk-changes-words')).toHaveText(sentence, { timeout: 30_000 });
+  // read whole, a change that did no more than its own lines say has nothing to open
+  await expect(line.getByRole('status')).toHaveCount(0, { timeout: 30_000 });
   const show = line.getByRole('button', { name: 'Show' });
-  await expect(show).toBeVisible({ timeout: 30_000 });
-  await show.click();
-  await expect(line.locator('.lk-changes-more')).toBeVisible({ timeout: 15_000 });
-  return bare((await line.innerText()).replace(/\n+/g, ' '));
+  if (await show.count()) {
+    await show.click();
+    await expect(line.locator('.lk-changes-more')).toBeVisible({ timeout: 15_000 });
+  }
+  return withLabels([await line.locator('.lk-changes-words').innerText(), ...(await line.locator('h4, p').allTextContents())]).map(bare).join(' \u0001 ');
 }
 
 async function saved(page, open) {
@@ -102,6 +105,9 @@ test('five changes, and every text that differs stands with the change that made
   await rail(page, 'Take a snapshot').click();
   await expect(versions.locator('[data-version="hand"]')).toHaveCount(1, { timeout: 15_000 });
 
+  // what the people say comes with a module of its own: it stands before the first reading, or the second would find it new
+  const people = await openTab(page, 'World', 'npcs');
+  await expect(people.getByTestId('card-roots').first()).toBeVisible({ timeout: 60_000 });
   let before = await dossierRead(page);
   /** One change held against the pages. */
   const held = async (what, sentence, press) => {
@@ -140,7 +146,7 @@ test('five changes, and every text that differs stands with the change that made
     await open.locator('#tp-person-hook-line').blur();
     await saved(page, open);
   });
-  await held('another size', /^Changed the population from /, async () => {
+  await held('another size', /^Changed the size from Town to City and the population from /, async () => {
     await openTab(page, 'Summary', 'overview');
     await rail(page, 'Change settlement').click();
     const open = page.locator('[data-town-page="place"]');

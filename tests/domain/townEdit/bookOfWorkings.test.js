@@ -34,7 +34,7 @@ function cutAnswer(save, change) {
 }
 
 describe('the book of workings', () => {
-  it('each of the ten kinds: with a book, whole or cut after every working, the answer is the door\'s own', () => {
+  it('each of the twelve kinds: with a book, whole or cut after every working, the answer is the door\'s own', () => {
     for (const [settlement, change] of everyKind(town)) {
       const save = savedRow(settlement);
       const own = JSON.stringify(applyTownChange(save, change));
@@ -84,8 +84,8 @@ describe('the book of workings', () => {
     const names = [...new Set(Object.values(getFullCatalogWithTierMeta()).flatMap((rows) => Object.keys(rows)))];
     const most = Math.max(...names.map((name) => takesIn({ institutions: names.map((n) => ({ name: n })) }, name)));
     expect(most).toBeGreaterThan(2);
-    // five for the change and three for each smaller institution; the server takes a book of one fewer than the requests
-    expect(5 + 3 * most).toBeLessThanOrEqual(TOWN_CHANGE_REQUESTS - 1);
+    // six for the change (the sixth in a crisis: crisisWeighed.js) and three for each smaller institution; the server takes a book of one fewer than the requests
+    expect(6 + 3 * most).toBeLessThanOrEqual(TOWN_CHANGE_REQUESTS - 1);
   });
 
   it('a book that holds every working makes none, and is not changed', () => {

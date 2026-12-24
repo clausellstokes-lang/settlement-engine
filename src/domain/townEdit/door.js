@@ -144,7 +144,7 @@ export function runTownChange(kinds, save, change) {
   const ruled = WORKING_KINDS.has(word) && !asItWas ? crimeRuleAt(/** @type {any} */ (result.settlement)) : result.settlement;
   const ended = /** @type {import('./backsFeed.js').Rec} */ (asItWas ? ruled : stepEnd(/** @type {import('./backsFeed.js').Rec} */ (bare), /** @type {import('./backsFeed.js').Rec} */ (ruled), renamed));
   // EVERYBODY IN THEIR PLACE (the owner's word of 2026-12-24): the ranks, the ties that lean on them and the unity of the powers, by one function
-  const settled = asItWas ? ended : /** @type {import('./backsFeed.js').Rec} */ (placesAnew(bare, ended, { own: wordedTiesOf(row), stream: word, laid: bare !== settlement }));
+  const settled = asItWas ? ended : /** @type {import('./backsFeed.js').Rec} */ (crisisCastsAnew(settlement, houseLinesAnew(settlement, powerCardsAnew(settlement, powerTiesAnew(settlement, placesAnew(bare, ended, { own: wordedTiesOf(row), stream: word, laid: bare !== settlement, work: WORKING_KINDS.has(word) }), wordedPowerTiesOf(row)))), word));
   // R119 (the owner, 17:01 UTC on 2026-12-22): a name that moved is followed by every word that links to it, the maker's own and the history's
   const followed = wordsFollowInRecord(settlement, settled);
   const goneLines = gonePowerLines(ruled, ended);
@@ -182,3 +182,7 @@ import { WORKING_KINDS, crimeRuleAt, crimeRuleLines } from './crimeRule.js'; // 
 import { followLines, wordsFollowInRecord } from '../editKit/wordsFollowNames.js'; // R119: at the end, so no cited line moves
 import { wordedQuarrelsStay } from './houseWorking.js'; // R121: a conflict its maker wrote words on stays; at the end, so no cited line moves
 import { placesAnew, withPlaceLines, withoutUnity, wordedTiesOf } from './placesAnew.js'; // everybody in their place at a step's end; at the end, so no cited line moves
+import { powerCardsAnew } from './powerCards.js'; // every power's card says where it stands today; at the end, so no cited line moves
+import { houseLinesAnew } from './houseLinesAnew.js'; // an institution's description says what is so today; at the end, so no cited line moves
+import { crisisCastsAnew } from './crisisCastsAnew.js'; // whoever a standing crisis touches is who stands there today; at the end, so no cited line moves
+import { powerTiesAnew, wordedPowerTiesOf } from './powerTiesAnew.js'; // the ties between the powers, the word for stability and the recent conflict are today's; at the end, so no cited line moves

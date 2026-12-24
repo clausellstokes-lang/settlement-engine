@@ -156,8 +156,14 @@ export const GENERAL_PRESUMES = Object.freeze({
   'Anyone new to {settlement} who needs a meal or a bed is sent to the monks.': ['monks lodge'],
 });
 
-/** NAMED EXCLUSIONS: a (line, presumption) the detector finds and judges TRUE, with its reason. Empty at the base. */
-export const EXCLUDED = Object.freeze(/** @type {ReadonlyArray<{ line: string, presumes: string, why: string }>} */ ([]));
+const LONG_PRESENCE = 'it shows the long presence of the trade, not the work of today: true while its houses are short';
+/** NAMED EXCLUSIONS: a (line, presumption) the detector finds and judges TRUE, with its reason; `line` is the template (`{name}` for the settlement). */
+export const EXCLUDED = Object.freeze(/** @type {ReadonlyArray<{ line: string, presumes: string, why: string }>} */ ([
+  { line: 'Soot from the forges has darkened the house fronts of {name} nearest the smithies.', presumes: 'house at work', why: LONG_PRESENCE },
+  { line: 'More than one person you pass has the burn-scarred hands of someone who works at a forge.', presumes: 'house at work', why: LONG_PRESENCE },
+  { line: 'Old horseshoes and broken tools lie in a pile behind a smithy, waiting to go back into the fire.', presumes: 'house at work', why: LONG_PRESENCE },
+  { line: 'Hoofprints and dung mark the lane, and you learn quickly to watch where you step.', presumes: 'house at work', why: 'a few animals leave as much, and a house short of livestock keeps some' },
+]));
 
 /** Every sense line, with its key and its declared presumptions. */
 const SENSE_LINES = ARRIVAL_SENSES.flatMap((sense) => [...sense.lines, ...sense.dominant].map((line) => {
@@ -180,15 +186,16 @@ export function scenePresumptionFindings(record, lines) {
   const page = (lines || []).join('\n');
   /** @type {Array<{ line: string, presumes: string, state: string }>} */
   const out = [];
-  const check = (/** @type {string} */ text, /** @type {ReadonlyArray<string>} */ presumes, /** @type {string|null} */ key) => {
+  const check = (/** @type {string} */ template, /** @type {string} */ word, /** @type {ReadonlyArray<string>} */ presumes, /** @type {string|null} */ key) => {
+    const text = template.split(word).join(name);
     if (!text || !page.includes(text)) return;
     for (const p of presumes) {
-      if (EXCLUDED.some((x) => x.line === text && x.presumes === p)) continue;
+      if (EXCLUDED.some((x) => x.line === template && x.presumes === p)) continue;
       const state = PRESUMES[/** @type {keyof typeof PRESUMES} */ (p)](record, /** @type {any} */ (key));
       if (state) out.push({ line: text, presumes: p, state });
     }
   };
-  for (const l of SENSE_LINES) check(l.template.split('{name}').join(name), l.presumes, l.key);
-  for (const [template, presumes] of Object.entries(GENERAL_PRESUMES)) check(template.split('{settlement}').join(name), presumes, null);
+  for (const l of SENSE_LINES) check(l.template, '{name}', l.presumes, l.key);
+  for (const [template, presumes] of Object.entries(GENERAL_PRESUMES)) check(template, '{settlement}', presumes, null);
   return out;
 }

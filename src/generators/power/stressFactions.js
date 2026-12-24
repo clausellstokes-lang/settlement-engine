@@ -332,7 +332,7 @@ export const applyStressEventFactions = (factions, ke, P, S, config, institution
                     // TAIL-POWERS-B-4 (the chair's P31 (6), vetoable by the owner): 'guild' matches the Thieves' Guild, whose crisis
                     // stake is a gain; a criminal power is not said to lobby for compensation: it takes its twin, true of it
                     (isCriminalOrThievesPower(he) // the crime home's reader (TAIL-CLOSE-SRC-4)
-                      ? ' Shortage and requisition have pushed trade into the black market, where the guild takes its cut.'
+                      ? ' Shortage and requisition have pushed trade into the black market, where they take their cut.'
                       : ' Trade disruption and requisition are hurting the bottom line. The power is lobbying for compensation and receiving promises.')))),
             (bornNameOf(he.faction).toLowerCase().includes('religious') || governmentMatchName(he.faction).toLowerCase().includes('church')) &&
               ((he.power = Math.round(he.power * 1.2)),

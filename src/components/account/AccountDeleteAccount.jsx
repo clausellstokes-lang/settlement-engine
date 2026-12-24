@@ -4,7 +4,7 @@
  * (lib/accountData.js :: requestAccountDeletion). The lines that say what is removed and what is not stay in view while the word is
  * typed (row 990), and the act has one name from its heading to its last press (row 989).
  */
-import { useState } from 'react';
+import { useState } from 'react'; import { usedTool } from '../../lib/usage.js';
 import { DELETION_GRACE_DAYS, requestAccountDeletion } from '../../lib/accountData.js';
 import { t } from '../../copy/index.js';
 import { navigate } from '../../hooks/useRoute.js';
@@ -31,19 +31,19 @@ export default function AccountDeleteAccount({ auth, onSignOut }) {
       setDeleteError(t('errors.deleteConfirmPhrase', { phrase: DELETE_PHRASE }));
       return;
     }
-    setDeleteBusy(true);
+    let asked = false; setDeleteBusy(true);
     setDeleteError(null);
     try {
       // File the soft-delete request BEFORE signing out, so it is durably
       // recorded even if ending the session tears down the auth context.
-      await requestAccountDeletion(auth.user);
+      await requestAccountDeletion(auth.user); usedTool('account', 'deletion_asked'); asked = true;
       setDeleteQueued(true);
       setDeleteOpen(false);
       setDeletePhrase('');
       // Honor the banner's promise: end the session so the user is signed out.
       if (typeof onSignOut === 'function') await onSignOut();
     } catch (e) {
-      console.error('The deletion request was not sent:', e);
+      console.error('The deletion request was not sent:', e); if (!asked) usedTool('account', 'failed');
       setDeleteError(t('errors.deletionSendFail'));
     } finally {
       setDeleteBusy(false);

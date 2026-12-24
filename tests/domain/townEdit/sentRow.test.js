@@ -2,7 +2,7 @@
  * sentRow.test.js: WHAT THE SERVER IS SENT OF A SAVED ROW IS ALL THAT THE DOOR READS OF IT (EDIT SERVICE, 2026-12-23).
  *
  * In a build whose forge stands on the server, a change that works a settlement over is worked by the one door there, on what `sentRow`
- * sends of the saved row. The guarantee: each of the eight kinds is run on a row that notes every field asked of it, and a field the door
+ * sends of the saved row. The guarantee: each of the twelve kinds is run on a row that notes every field asked of it, and a field the door
  * asks that is not sent is red here by its name; and the door's answer on what is sent is its answer on the whole row, with the maker's
  * words and the share's hides on what the change takes away. What the door does not read stays with the maker: the words themselves, the
  * share's copy, the notes, the narration.
@@ -33,7 +33,7 @@ const noting = (row, asked) => new Proxy(row, {
 });
 
 describe('what the server is sent of a saved row', () => {
-  it('each of the eight kinds asks the row for no field that is not sent', () => {
+  it('each of the twelve kinds asks the row for no field that is not sent', () => {
     const kinds = kindsByWord(/** @type {any} */ (KIND_TABLE));
     expect(runs.map(([, change]) => change.kind).sort()).toEqual([...WORKING_KINDS].sort());
     const all = new Set();

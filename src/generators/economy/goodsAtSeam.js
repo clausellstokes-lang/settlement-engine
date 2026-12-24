@@ -9,9 +9,10 @@ import { goodsOnlyRefusedChainsMake } from '../../domain/chainYield.js';
 import { goodsAccountOf, goodsTermOf } from '../../domain/supply/goodsAccount.js';
 import { goodsTownOf, WARES } from '../../domain/supply/goodsTownInputs.js';
 import { settlePrices } from '../../domain/supply/settlePrices.js';
+import { GOODS_NUMBERS } from '../../data/goodsTable.js';
 import { SUPPLY_GOODS } from '../../data/supplyGoods.js';
 import { trueIncomeDesc } from './incomeLineSiblings.js';
-import { idleWares, settleTradeLists } from '../../domain/supply/settleTradeLists.js';
+import { idleWares, settleTradeLists, waresOfLabel } from '../../domain/supply/settleTradeLists.js';
 import { lacksByHouse, settleLineSupply } from '../../domain/supply/supplyMarks.js';
 import { ventureHouseOf } from '../../domain/facts/houseInputAtHand.js';
 import { familyWord } from '../../domain/facts/supplyStory.js';
@@ -54,6 +55,9 @@ function quietFoodAtSeam({ tier, tradeRoute, institutions, effectiveConfig, _sta
   return quietFoodOf(tier, [...institutions, ...(_stapleWithheld || [])], config, economicState.foodSecurity);
 }
 
+/** The two words for a place with coin to spare (prosperity.js). */
+const RICH = Object.freeze(['Prosperous', 'Wealthy']);
+
 /**
  * The names of the wares that only this institution makes here. @param {string} house @param {any} ctx @param {any} economicState
  * @param {import('../../domain/supply/goodsAccount.js').GoodsAccount} account
@@ -63,6 +67,9 @@ function madeOnlyBy(house, ctx, economicState, account) {
   const { makes } = goodsAccountOf(goodsTownOf(seamRecordOf(others, economicState), quietFoodAtSeam(ctx, economicState))).plan;
   return WARES.filter((ware) => account.plan.makes[ware] > 0 && !(makes[ware] > 0)).map((ware) => SUPPLY_GOODS[/** @type {keyof typeof SUPPLY_GOODS} */ (ware)].name);
 }
+
+/** Whether it grows nearly all it eats. @param {any} economicState */
+const feedsItself = (economicState) => Number(economicState.foodSecurity?.foodRecord?.grownPct) >= GOODS_NUMBERS.feedsItself;
 
 /**
  * What it sells and buys, by its account; what the maker forced, added or struck out holds.
@@ -90,19 +97,25 @@ export function tradeListsAtSeam(ctx, economicState, finished, resourceAnalysis)
   const { exports, imports } = settleTradeLists({ exports: economicState.primaryExports || [], imports: economicState.primaryImports || [] }, account, {
     sold: (label) => makersSale(label) || forced.some((name) => label.toLowerCase().includes(name)),
     bought: oneOf(labels.imports || [], asked), wanted: oneOf(economicState.factionWants || []),
-    unmade: (label) => stopped.has(label.replace(/\s*\([^)]*\)/g, '').toLowerCase()), struck: [...excluded, ...removed, ...failed], idle: finished ? idleWares(seamRecordOf(ctx, economicState), account) : [], fill: !!finished,
+    unmade: (label) => stopped.has(label.replace(/\s*\([^)]*\)/g, '').toLowerCase()), struck: [...excluded, ...removed, ...failed], idle: finished ? idleWares(seamRecordOf(ctx, economicState), account) : [], fill: !!finished, rich: RICH.includes(economicState.prosperity), feedsItself: feedsItself(economicState),
   });
   Object.assign(economicState, { primaryExports: exports, primaryImports: imports });
 }
 
 /**
- * The prices, what is lacking, and what is sold and bought, laid on the economy and the services in the making, out of one account; and the sentences on
- * the income, which name what is sold and bought.
+ * The prices, what is lacking, and what is sold and bought, laid on the economy and the services in the making, out of one account; the needs the ground
+ * lists, which name no grain where the place feeds itself; and the sentences on the income, which name what is sold and bought.
  * @param {any} ctx the pipeline's context @param {any} resourceAnalysis the ground's own reading, its gaps written
  */
 export function pricesAtSeam(ctx, resourceAnalysis) {
   const { economicState } = ctx;
-  tradeListsAtSeam(ctx, economicState, settlePrices(seamRecordOf(ctx), quietFoodAtSeam(ctx, economicState)), resourceAnalysis);
+  const account = settlePrices(seamRecordOf(ctx), quietFoodAtSeam(ctx, economicState));
+  tradeListsAtSeam(ctx, economicState, account, resourceAnalysis);
+  // carts from the country around bring the little grain it lacks: it is no part of what is needed and not brought in
+  const needs = resourceAnalysis?.imports;
+  if (account.plan.open > 0 && feedsItself(economicState) && Array.isArray(needs?.critical)) {
+    needs.critical = needs.critical.filter((/** @type {string} */ need) => { const wares = waresOfLabel(String(need)); return !wares.length || wares.some((ware) => ware !== 'grain'); });
+  }
   const roster = ctx.institutions.map((/** @type {any} */ { name }) => String(name).toLowerCase());
   // each sentence was asked about everything else when it was written; only what is sold and bought has moved since
   const asked = { roster, besieged: false, imports: economicState.primaryImports, exports: economicState.primaryExports, chains: [], top: true, managedForest: true };

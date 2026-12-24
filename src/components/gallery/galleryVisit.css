@@ -47,8 +47,6 @@
 .gv-community__words { margin: 0; font-family: 'Lora', 'Crimson Text', Georgia, serif; font-size: 1.1rem; line-height: 1.55; }
 .gv-community__quiet { margin: 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; font-weight: 700; color: var(--oc-ink-secondary, #6B5340); }
 .gv-community [data-lk-mark] { scroll-margin-top: 6rem; }
-/* the bar's "N comments" brings the index of tabs to the window's head, below the site's header */
-.gv-page .lk-tabs { scroll-margin-top: 6rem; }
 /* (55) THE MAKER'S DESCRIPTION IN THE LIBRARY: the share panel's own editor, its Save a quiet word press under it */
 .gv-maker-desc__save { display: flex; justify-content: flex-end; }
 

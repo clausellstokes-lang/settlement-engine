@@ -1,7 +1,8 @@
 /**
  * data/powerDescriptionLines.js: SIX READY DESCRIPTIONS FOR EACH KIND OF POWER (QUILLS 2, the owner's order of 2026-12-22; for the
  * owner's striking). The forge writes one line for a power in its state (generators/power/rulingStructure.js, seatedRoster.js ::
- * HOLDER_LINES); a maker who wants another picks one of these. Read by domain/editKit/ready/power.js alone: no birth draws them.
+ * HOLDER_LINES); a maker who wants another picks one of these (domain/editKit/ready/power.js), and one stands in for a line of the forge that is
+ * not so where the power came to stand (generators/power/ownLines.js): by the seed, no draw.
  *
  * THE LAW OF A LINE: what the power is and does here and how people take it; true in a hamlet and in a metropolis, where the power
  * rules and where it is weak, in a quiet year and in a crisis; no house, no person and no figure named; no praise.

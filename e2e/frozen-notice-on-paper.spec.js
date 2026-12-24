@@ -5,6 +5,8 @@ import { test, expect } from '@playwright/test';
  * (`SettlementCard.jsx`, "Frozen. Reactivate it before ...") is written on the paper in the notice's form (the chair's ruling of 06:56 UTC):
  * one line in the body ink under the kit's hairline; no ground of its own, no box, no side bar. Its words stay letter for
  * letter, and its first letter keeps its place. At 390 by 844 and at 1440 by 900; a frozen save seeded beside a live one.
+ * RE-AIMED (2026-12-24, the owner's "The library should have the image of the settlement in there"): the words of a line stand right of
+ * its picture, so the notice's first letter stands under the first letter of the settlement's name (it stood at 41 and at 269).
  */
 
 test.skip(({ browserName }) => browserName !== 'chromium', 'Measured in Chromium');
@@ -23,7 +25,7 @@ function save(id, name, extra) {
   };
 }
 
-for (const [width, height, x] of [[390, 844, 41], [1440, 900, 269]]) {
+for (const [width, height] of [[390, 844], [1440, 900]]) {
   test(`${width}: the frozen notice is one line in the body ink under the kit's hairline`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     const list = [save('live-1', 'Ashford', {}), save('frozen-1', 'Brindle', { accessState: 'inactive_plan', retentionExpiresAt: '2027-03-20T12:00:00.000Z' })];
@@ -43,11 +45,12 @@ for (const [width, height, x] of [[390, 844, 41], [1440, 900, 269]]) {
     await expect(line).toBeVisible({ timeout: 15_000 });
     const found = await line.evaluate((el) => {
       const cs = getComputedStyle(el);
-      const r = document.createRange(); r.setStart(el.firstChild, 0); r.setEnd(el.firstChild, 1);
+      const first = (node) => { const r = document.createRange(); r.setStart(node, 0); r.setEnd(node, 1); return Math.round(r.getBoundingClientRect().left); };
       const sides = ['Right', 'Bottom', 'Left'].filter((s) => parseFloat(cs[`border${s}Width`]) > 0 && cs[`border${s}Style`] !== 'none');
       return {
         text: el.textContent, ground: cs.backgroundColor, color: cs.color, sides,
-        top: `${cs.borderTopWidth} ${cs.borderTopStyle} ${cs.borderTopColor}`, x: Math.round(r.getBoundingClientRect().left),
+        top: `${cs.borderTopWidth} ${cs.borderTopStyle} ${cs.borderTopColor}`, x: first(el.firstChild),
+        name: first(el.closest('tr').querySelector('h3').firstChild), picture: Math.round(el.closest('tr').querySelector('img').getBoundingClientRect().right),
       };
     });
     // RE-AIMED: the line says what brings the settlement back and by when (row 767, f3b815077d; OLD "Frozen until {day}.")
@@ -57,6 +60,7 @@ for (const [width, height, x] of [[390, 844, 41], [1440, 900, 269]]) {
     expect(found.top, 'the kit\'s hairline above').toBe('1px solid rgb(200, 184, 154)');
     // RE-AIMED: the body ink since the line is a sentence of two parts at 14 px (f3b815077d; OLD the second ink, rgb(44, 34, 16))
     expect(found.color, 'the body ink').toBe('rgb(74, 59, 34)');
-    expect(found.x, 'its first letter keeps its place').toBe(x);
+    expect(found.x, 'its first letter under the name\'s').toBe(found.name);
+    expect(found.x, 'right of the picture').toBeGreaterThan(found.picture);
   });
 }

@@ -72,5 +72,5 @@ export const priceReasonLine = (why) => { const words = wordsOf(why); return wor
 /** As the prints say it inside brackets: "short of iron". @param {unknown} why @returns {string | null} */
 export const priceReasonInPrint = (why) => { const words = wordsOf(why); return words && words.charAt(0).toLowerCase() + words.slice(1); };
 
-/** The noun of the ware a reason calls short, else null. @param {unknown} why @returns {string | null} */
-export const wareCalledShort = (why) => (typeof why === 'string' && why.startsWith('short:') ? wareNameOf(why.slice('short:'.length)) : null);
+/** The noun of the ware a reason says is short, or has to come from outside; else null. @param {unknown} why @returns {string | null} */
+export const wareCalledShort = (why) => { const [cause, of] = typeof why === 'string' ? why.split(':') : []; return of && (cause === 'short' || cause === 'outside') ? wareNameOf(of) : null; };

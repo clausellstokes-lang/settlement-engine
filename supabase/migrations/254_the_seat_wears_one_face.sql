@@ -1302,12 +1302,18 @@ begin
                               and (f.v -> 'hidden') is distinct from 'true'::jsonb and public._gallery_power_name(f.v) ~* '^(?:the )?(?:organi[sz]ed crime|thieves[''\u2019] guild)$') then
     foreach k in array array[
       'The guild is stronger than they are. They can only make arrests where it is safe to, and everyone knows it.',
+      'The criminals are stronger than they are. They can only make arrests where it is safe to, and everyone knows it.',
       'They are stronger than the guild, enough to keep it down but not to stamp it out.',
+      'They are stronger than the criminals, enough to keep them down but not to stamp them out.',
       'A slow war with the guild: arrests are made, the gangs rebuild, deals are struck and quietly broken.',
+      'A slow war with the criminals: arrests are made, the gangs rebuild, deals are struck and quietly broken.',
       'The criminal network reaches further than the merchant guilds right now. Some merchants are paying for protection; others have become silent partners.',
+      'The criminal network reaches further than the merchants right now. Some merchants are paying for protection; others have become silent partners.',
       'They tolerate the guild''s cut because fighting it costs more than paying it, and nobody says so aloud.',
+      'They tolerate the criminals'' cut because fighting it costs more than paying it, and nobody says so aloud.',
       'The criminal network is stronger than they are. The clergy preach against it loudly, and few people listen.',
-      'They denounce the guild from the pulpit; the guild gives openly to the poor and makes the denunciations look selective.'] loop
+      'They denounce the guild from the pulpit; the guild gives openly to the poor and makes the denunciations look selective.',
+      'They denounce the criminals from the pulpit; the criminals give openly to the poor and make the denunciations look selective.'] loop
       ps := jsonb_set(ps, '{factions}', (
         select jsonb_agg(case when f.v = r or jsonb_typeof(f.v) is distinct from 'object' or jsonb_typeof(f.v -> 'desc') is distinct from 'string' or strpos(f.v ->> 'desc', k) = 0 then f.v
                               when starts_with(f.v ->> 'desc', k || ' ') then jsonb_set(f.v, '{desc}', to_jsonb(substr(f.v ->> 'desc', char_length(k) + 2)))

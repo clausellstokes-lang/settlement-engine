@@ -74,6 +74,7 @@ describe('an entry\'s price', () => {
     const row = { ...smith, price: 'double', why: 'short:bar_iron' };
     expect(lacking(['bar_iron'])(row)).toMatchObject({ line: 'Price: double. Short of iron.', words: 'double, short of iron', saysLack: true });
     expect(lacking(['bar_iron', 'charcoal'])(row)).toMatchObject({ line: 'Price: double. Short of iron and charcoal.', words: 'double, short of iron and charcoal', saysLack: true });
+    expect(lacking(['bar_iron'])({ ...row, why: 'outside:bar_iron' }), 'one good, one sentence').toMatchObject({ line: 'Price: double. Short of iron.', saysLack: true });
     expect(lacking(['charcoal'])(row)).toMatchObject({ line: 'Price: double. Short of iron.', saysLack: false });
     expect(lacking(['bar_iron'])({ ...row, why: 'few:mending' })).toMatchObject({ line: 'Price: double. Short of menders.', saysLack: false });
     expect(lacking(['bar_iron'], 'stopped')(row), 'nothing is sold where the work stands still').toBeNull();

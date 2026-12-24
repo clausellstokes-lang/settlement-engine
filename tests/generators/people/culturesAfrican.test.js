@@ -9,15 +9,20 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { EAST_AFRICAN_PEOPLES, WEST_AFRICAN_PEOPLES } from '../../../src/data/people/nameFormPoolsAfrican.js';
-import { makeName, townNameYielding } from '../../../src/generators/people/nameMaker.js';
+import { makeName, peopleOfTown, townNameYielding } from '../../../src/generators/people/nameMaker.js';
+import { NAME_FORM_ROWS } from '../../../src/data/people/nameFormRows.js';
+import { joinTownHalves } from '../../../src/data/people/townNameJoin.js';
+import { endsBeside } from '../../../src/data/people/townPeoples.js';
 import { readNameParts } from '../../../src/data/people/nameParts.js';
 import { asPrinted } from '../../helpers/peoplesAccents.js';
 import { NAMING_DATA } from '../../../src/data/namingData.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const WIRE = path.resolve(HERE, '../../../docs/chair/2026-12-21/twenty-fifth/cultures-wire/wire');
+/** The halves of the towns' names, their words and the wholes no town bears (2026-12-24). */
+const HALVES = path.resolve(HERE, '../../../docs/chair/2026-12-24/twenty-sixth/place-words');
 /** @param {string} name */
-const rows = (name) => fs.readFileSync(path.join(WIRE, `${name}.txt`), 'utf8').split('\n').filter(Boolean);
+const rows = (name) => fs.readFileSync(path.join(/_(PREFIXES|SUFFIXES)$/.test(name) ? HALVES : WIRE, `${name}.txt`), 'utf8').split('\n').filter(Boolean);
 
 const H = WEST_AFRICAN_PEOPLES.hausa;
 const Y = WEST_AFRICAN_PEOPLES.yoruba;
@@ -66,7 +71,7 @@ describe('the West-African-inspired peoples, wired', () => {
       for (let i = 0; i < w.settlementPrefixes.length; i += 1) for (let j = 0; j < w.settlementSuffixes.length; j += 1) {
         const town = townNameYielding(w.settlementPrefixes, w.settlementSuffixes, i, j, 'west_african', cast);
         expect(people.prefixes.some((p) => town.startsWith(p)) && people.suffixes.some((s) => town.endsWith(s)), town).toBe(true);
-        expect(town).not.toBe('Okiti-pupa');
+        expect(people.refusedTowns, town).not.toContain(town); // anchored: the same town is found joined of the people's halves on the line above
       }
     }
     expect([...seen].sort()).toEqual(['hausa', 'yoruba']);
@@ -104,8 +109,38 @@ describe('the East-African-inspired highland people, wired', () => {
         if (parts.reads === 'father') expect(cls?.male, name).toContain(parts.second);
       }
       const w = NAMING_DATA.east_african;
-      expect(townNameYielding(w.settlementPrefixes, w.settlementSuffixes, b % 4, 0, 'east_african', cast)).toMatch(/^(Adi|Amba|May|Enda)gebeya$/);
+      expect(E.prefixes.map((_, i) => townNameYielding(w.settlementPrefixes, w.settlementSuffixes, i, 0, 'east_african', cast))).toEqual(E.prefixes.map((p) => `${p} Gebeya`));
     }
+  });
+
+  it('the halves the first wiring held still stand, a hyphen and a capital aside', () => {
+    const plain = (/** @type {string} */ half) => half.replace(/-$/, '').toLowerCase();
+    for (const id of ['HAUSA_PREFIXES', 'HAUSA_SUFFIXES', 'YORUBA_PREFIXES', 'YORUBA_SUFFIXES', 'HIGHLAND_PREFIXES', 'HIGHLAND_SUFFIXES']) {
+      const first = fs.readFileSync(path.join(WIRE, `${id}.txt`), 'utf8').split('\n').filter(Boolean);
+      expect(LISTS[id].slice(0, first.length).map(plain), id).toEqual(first.map(plain));
+    }
+  });
+
+  it('towns enough: a real place\'s name and two words that say nothing together are no town\'s, at a birth, on the form and at a founding', () => {
+    for (const [culture, people, least] of /** @type {Array<[string, Record<string, any>, number]>} */ ([['west_african', H, 130], ['west_african', Y, 70], ['east_african', E, 120]])) {
+      const { settlementPrefixes: P, settlementSuffixes: S } = /** @type {any} */ (NAMING_DATA)[culture];
+      const wholes = people.prefixes.flatMap((/** @type {string} */ p) => people.suffixes.map((/** @type {string} */ s) => joinTownHalves(p, s)));
+      for (const whole of people.refusedTowns) expect(wholes, whole).toContain(whole); // each refused whole is one the halves could make
+      const may = new Set(wholes.filter((/** @type {string} */ w) => !people.refusedTowns.includes(w)));
+      expect(may.size, people.people).toBeGreaterThanOrEqual(least);
+      const birth = Array.from({ length: 60 }, (_, b) => `form-${b}`).find((b) => culture === 'east_african' || peopleOfTown(NAME_FORM_ROWS[culture], b) === people.people);
+      const cast = townOf(String(birth), culture);
+      const born = new Set(P.flatMap((/** @type {string} */ _, /** @type {number} */ i) => S.map((/** @type {string} */ __, /** @type {number} */ j) => townNameYielding(P, S, i, j, culture, cast))));
+      const typed = new Set(P.flatMap((/** @type {string} */ _, /** @type {number} */ i) => S.map((/** @type {string} */ __, /** @type {number} */ j) => townNameYielding(P, S, i, j, culture, null, undefined, birth))));
+      expect([...born].filter((name) => !may.has(name)), `${people.people}, at a birth`).toEqual([]);
+      expect([...typed].filter((name) => !may.has(name)), `${people.people}, on the form`).toEqual([]);
+      expect(born.size, `${people.people}: every name can be drawn`).toBe(may.size);
+      const founded = new Set(people.prefixes.flatMap((/** @type {string} */ p) => endsBeside(culture, p, S).map((s) => joinTownHalves(p, s))));
+      expect([...founded].sort(), `${people.people}, at a founding`).toEqual([...may].sort());
+    }
+    // no colour after "the house of", no describing word after "the foot of"
+    for (const whole of ['Enda Tsada', 'Enda Keyih', 'Enda Tselim']) expect(E.refusedTowns).toContain(whole);
+    for (const whole of ['nla', 'titun', 'pupa', 'oke']) expect(Y.refusedTowns).toContain(`Isal\u1eb9-${whole}`);
   });
 
   it('the ruler is Negus at a city and Negusa Nagast at a metropolis, a man alone; the commander Azmach', () => {

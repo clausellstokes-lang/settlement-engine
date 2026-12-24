@@ -104,7 +104,8 @@ for (const [kind, name] of [['a campaign folder card', 'Hearthfell'], ['an unass
     expect(m.missing, `${name}'s row is on the page`).toBe(false);
     // RE-AIMED (2d17f23a96, PHONE VIEW 1, the owner's order of 2026-12-20: at a phone's width a town is read, not changed):
     // old, three controls at the least, the card's "Actions" among them; new, the two that a phone keeps, by name
-    expect(m.names, `${name}'s row carries its action controls`).toEqual([`Open ${name}`, `Delete ${name}`]);
+    // RE-AIMED (2026-12-24, the owner's "change action to visit"): the line has a button that opens it, on a phone too: three
+    expect(m.names, `${name}'s row carries its action controls`).toEqual([`Open ${name}`, `Visit ${name}`, `Delete ${name}`]);
     expect(m.bad, `\n${m.bad.join('\n')}`).toEqual([]);
   });
 }

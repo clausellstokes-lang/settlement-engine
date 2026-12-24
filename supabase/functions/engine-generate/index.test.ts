@@ -782,7 +782,7 @@ scopedEnv.test('BODY: an honest body is served as today (a matching content-leng
   assertEquals(open.seen.pulled, big.length);
 });
 
-// ── EDIT SERVICE: the ten kinds of change that work a settlement over ─────────────────
+// ── EDIT SERVICE: the twelve kinds of change that work a settlement over ─────────────────
 
 /** One settlement of the cases, as a saved row holds it. */
 async function savedTown(): Promise<Record<string, unknown>> {
@@ -860,7 +860,7 @@ scopedEnv.test('TOWN CHANGE: any other kind and any other shape is 400, before a
   // the longest book is read: twenty for the longest ladder of the catalogue
   const most = await handleEngineGenerate(post(townChange({ workings: Array(MAX_WORKINGS).fill({}) }), OWN), { adminClient: admin.adminClient });
   assertEquals([MAX_WORKINGS, most.status], [24, 200]);
-  assertEquals([...WORKING_KINDS].sort(), ['add-crisis', 'add-export', 'add-import', 'add-institution', 'change-place', 'change-resource', 'remove-crisis', 'remove-export', 'remove-import', 'remove-institution']);
+  assertEquals([...WORKING_KINDS].sort(), ['add-crisis', 'add-export', 'add-import', 'add-institution', 'change-place', 'change-resource', 'choose-government', 'choose-ruler', 'remove-crisis', 'remove-export', 'remove-import', 'remove-institution']);
 });
 
 scopedEnv.test('TOWN CHANGE: a place and a resource outside their lists and limits are 400 with their own code, before a meter; one inside them is worked', async () => {

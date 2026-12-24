@@ -6,6 +6,8 @@
 import React, { act } from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+const used = vi.hoisted(() => vi.fn()); // one press, one count
+vi.mock('../../src/lib/usage.js', async (orig) => ({ ...(await orig()), usedTool: used }));
 
 const S = vi.hoisted(() => ({ phone: false, status: null, refuse: {}, hold: null, sent: [] }));
 vi.mock('../../src/hooks/useIsMobile.js', () => ({ default: () => S.phone }));
@@ -117,13 +119,17 @@ describe('what a press answers', () => {
   test('the copy mark says "Link copied" beside the address (201), and what to do where the browser refuses (208)', async () => {
     clip(async () => {});
     await mount(PUBLIC);
+    used.mockClear();
     await press(copyMark());
     expect(form().querySelector('.ms-address [role="status"]').textContent).toBe('Link copied');
+    expect(used.mock.calls).toEqual([['shared_page', 'maker_copied']]);
     cleanup();
     for (const refused of [async () => { throw new Error('no'); }, null]) {
       clip(refused);
       await mount(PUBLIC);
+      used.mockClear();
       await press(copyMark());
+      expect(used.mock.calls).toEqual([['shared_page', 'failed']]);
       expect(form().querySelector('.ms-address [role="alert"]').textContent).toBe('The link was not copied. Select it and copy it.');
       cleanup();
     }
@@ -179,12 +185,14 @@ test('on a phone a part with nothing in it is not drawn, and an empty title is t
   expect(labels()).toEqual(['Who can see this', 'Hide all secrets', 'Gallery title', 'Summary', 'Description']);
 });
 
+// RE-AIMED (2026-12-24): the row's lines stand beneath it, and its press unfolds them; they were its own, laid over the page
 test('the row\'s Actions list shuts when a line of it is pressed (231)', async () => {
   await mount(PUBLIC);
-  const list = document.querySelector('.lk-dr-row__more');
-  list.open = true;
+  const [row, list] = ['.lk-dr-row__more', '.lk-dr-row__menu'].map((q) => document.querySelector(q));
+  await press(row.querySelector('summary'));
+  expect([row.open, list.hidden], 'anchored: the press opens them').toEqual([true, false]);
   await press(within(list).getByRole('button', { name: 'Stop sharing' }));
-  expect(list.open).toBe(false);
+  expect([row.open, list.hidden]).toEqual([false, true]);
   expect(form().querySelector('[data-sharing-ask="stop"]')).toBeTruthy();
 });
 

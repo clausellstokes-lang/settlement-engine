@@ -93,7 +93,7 @@ describe('the adding page: Save and Cancel stand in the bookmark alone', () => {
     expect(onPage.length).toBeGreaterThan(0);
     expect(onPage, 'no Save on the page').not.toContain('Save'); // anchored: the same list is found to hold the page's buttons on the line above
     expect(onPage, 'no Cancel on the page').not.toContain('Cancel'); // anchored: the same list is found to hold the page's buttons above
-    const outside = [...container.querySelectorAll('button')].filter((b) => !b.closest('.lk-dr') && !b.closest('.lk-dr-row__more')).map((b) => b.textContent.trim());
+    const outside = [...container.querySelectorAll('button')].filter((b) => !b.closest('.lk-dr, .lk-dr-row__more, .lk-dr-row__menu')).map((b) => b.textContent.trim()); // RE-AIMED (2026-12-24): the row's lines stand beneath it
     expect(outside.length).toBeGreaterThan(0);
     expect(outside).not.toContain('Save'); // anchored: the same list is found to hold buttons on the line above
     expect(outside).not.toContain('Cancel'); // anchored: the same list is found to hold buttons above

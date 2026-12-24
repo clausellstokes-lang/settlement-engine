@@ -51,4 +51,13 @@ describe('the linker\'s two added forms and its one-link-a-paragraph rule', () =
     expect(links('The Merchants hold the Mine.')).toEqual(['Merchants', 'Mine']);
     expect(links('merchants and a mine; the Mine-Master; Old Mine; Mine & quarry')).toEqual([]);
   });
+  test('a base power\'s plain word at a sentence\'s start speaks of ordinary people; with its article, beside another name or as a label it is the power', () => {
+    expect(links('Merchants from abroad. Letters of credit are honoured.')).toEqual([]);
+    expect(links('Letters of credit are honoured. Merchants from abroad.')).toEqual([]);
+    for (const named of ['Merchants', 'Merchants (Strong)', 'Merchants, Mine', 'Merchants and Artisans are at odds.', 'It hires Merchants from abroad.', 'Nobody pays. The Merchants from abroad do.']) expect(links(named), named).toContain('Merchants');
+    // a small word before it does not make it a piece of a longer name
+    expect(links('Behind Merchants by too much to challenge.')).toEqual(['Merchants']);
+    // a name a maker gave, and a house of one word, are no plain word of a power's
+    expect(links('Mine from abroad.')).toEqual(['Mine']);
+  });
 });

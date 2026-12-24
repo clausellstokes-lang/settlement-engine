@@ -6,6 +6,9 @@
  * goes to its very top as the list's own jumps move, and the keyboard's focus goes to the selected tab; it is never the current
  * entry (the mark and the menu's value stay on a section). Where no list is drawn, none is added (held by
  * tests/ui/sectionListLive.test.jsx, unchanged).
+ * RE-AIMED (2026-12-24): it goes to what its word names. Old, the page's very top, where the settlement's name and picture stand and
+ * its pages may lie under the window's foot; new, the index of pages comes to the window's top, close under the site's header. The
+ * focus, the address and the mark are as they were (its other half: tests/ui/dossierPagesEntry.test.jsx).
  * The real app through the repository's own browser seam (a free maker by `settlement_mock_auth`), a made draft on Create; where
  * the open tab prints fewer than four heads, four are laid into its column as e2e/dossier-bookmarks-box.spec.js lays them.
  */
@@ -41,13 +44,19 @@ const focusIsSelectedTab = (page) => page.evaluate(() => {
   return !!a && a.getAttribute('role') === 'tab' && a.getAttribute('aria-selected') === 'true';
 });
 
+/** How far under the foot of the site's header the index of pages stands (px), and whether all of it is in view. */
+const indexAt = (page) => page.evaluate(() => {
+  const r = document.querySelector('.lk-chrome-index .lk-tabs').getBoundingClientRect();
+  return { under: Math.round(r.top - document.querySelector('header').getBoundingClientRect().bottom) || 0, seen: r.bottom <= window.innerHeight };
+});
+
 test.describe('"Top", the section list\'s first entry (X-2 point 3 (b) (ii))', () => {
   test.beforeEach(async ({}, testInfo) => {
     test.skip(testInfo.project.name === 'mobile-safari', 'the windows are set by the case itself');
     test.setTimeout(180_000);
   });
 
-  test('at 1440 the box\'s list opens with "Top"; pressed, the page goes to its top and focus to the selected tab', async ({ page }) => {
+  test('at 1440 the box\'s list opens with "Pages"; pressed, the index of pages comes to the window\'s top and focus to the selected tab', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await madeDraftWithList(page);
     const list = page.locator('aside.lk-dr nav.lk-sl-list');
@@ -59,17 +68,17 @@ test.describe('"Top", the section list\'s first entry (X-2 point 3 (b) (ii))', (
     expect(look[0]).toBe(look[1]);
     await expect(first).not.toHaveAttribute('aria-current', /.*/);
     const hash = await page.evaluate(() => window.location.hash);
-    await page.evaluate(() => window.scrollTo(0, 700));
-    await expect.poll(() => page.evaluate(() => Math.round(window.scrollY))).toBeGreaterThan(300);
+    await page.evaluate(() => window.scrollTo(0, 1200));
+    await expect.poll(async () => (await indexAt(page)).under, 'positive control: read on, the index has left the window').toBeLessThan(-100);
     await first.click();
-    await expect.poll(() => page.evaluate(() => Math.round(window.scrollY)), { timeout: 5_000 }).toBe(0);
+    await expect.poll(() => indexAt(page), { timeout: 5_000 }).toEqual({ under: 0, seen: true });
     expect(await focusIsSelectedTab(page)).toBe(true);
     expect(await page.evaluate(() => window.location.hash)).toBe(hash);
     await expect(first).not.toHaveAttribute('aria-current', /.*/);
     await expect(list.locator('a[aria-current]')).toHaveCount(1);
   });
 
-  test('at 390 the "Jump to" menu opens with "Top"; chosen, the page goes to its top, focus to the selected tab, the value on a section', async ({ page }) => {
+  test('at 390 the "Jump to" menu opens with "Pages"; chosen, the index of pages comes to the window\'s top, focus to the selected tab, the value on a section', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await madeDraftWithList(page);
     const select = page.locator('.lk-sl-jump select.lk-sl-select');
@@ -77,10 +86,10 @@ test.describe('"Top", the section list\'s first entry (X-2 point 3 (b) (ii))', (
     await expect(select.locator('option').first()).toHaveText('Pages');
     const before = await select.inputValue();
     expect(before).not.toBe('#top');
-    await page.evaluate(() => window.scrollTo(0, 900));
-    await expect.poll(() => page.evaluate(() => Math.round(window.scrollY))).toBeGreaterThan(300);
+    await page.evaluate(() => window.scrollTo(0, 1500));
+    await expect.poll(async () => (await indexAt(page)).under, 'positive control: read on, the index has left the window').toBeLessThan(-100);
     await select.selectOption({ label: 'Pages' });
-    await expect.poll(() => page.evaluate(() => Math.round(window.scrollY)), { timeout: 5_000 }).toBe(0);
+    await expect.poll(() => indexAt(page), { timeout: 5_000 }).toEqual({ under: 0, seen: true });
     expect(await focusIsSelectedTab(page)).toBe(true);
     await expect.poll(() => select.inputValue()).not.toBe('#top');
   });

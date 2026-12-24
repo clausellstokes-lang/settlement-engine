@@ -36,7 +36,7 @@ import './draftActions.css';
  * (organic/ActionLine.jsx, S3), a launch mark drawn as the line's state "At launch". A control that shows nothing leaves no line.
  *
  * THE LEAD (generate/draftActionsLead.js): while this part stands it hosts the card of next steps' way to an action: the box (or
- * the row's menu) is opened, and the keyboard's focus is put on that control, which brings it into view.
+ * the lines under the row) is opened, and the keyboard's focus is put on that control, which brings it into view.
  */
 
 /** "CHANGE SETTINGS": its words and its explanation, as ordered (the chair's order of 16:53 UTC on 2026-12-15, ruling (A) of 20:46). */
@@ -76,7 +76,7 @@ export const BoxSave = BoxVerb;
  *   onNavigate?: (view: string) => void, handleGenerate?: () => unknown, generating?: boolean, handleNewSettlement?: () => void,
  *   handleBack?: () => void },
  *   reveal: () => void }} props
- *   draft: what Create handed its row; reveal: opens the box or the row's menu that holds this part.
+ *   draft: what Create handed its row; reveal: opens the box or the lines under the row, whichever holds this part.
  */
 export default function DraftActions({ draft, reveal }) {
   const listRef = useRef(/** @type {HTMLUListElement | null} */ (null));

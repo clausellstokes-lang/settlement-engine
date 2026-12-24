@@ -27,7 +27,8 @@ import './sectionList.css';
  *  R4 the current entry is marked as the reader scrolls, in the names' ink, bold; WHICH entry is `markOf`, the sample's one
  *     pure function, rule for rule (its guard runs the sample's own characters beside this over the same layouts).
  *  R5 narrower: one "Jump to" row at the head of the tab, which alone docks under the site's header; a head lands below it.
- *     In the rail the row holds the rail's one control "Actions" at its right (`more`), and stands with no list where it does.
+ *     In the rail the row holds the rail's one control "Actions" at its right (`more`), whose lines unfold under the row (`below`), and
+ *     stands with no list where it does.
  *  R6 each entry is a real link to the head's address; a pick opens a shut fold and moves focus to the head.
  *  R7 a named nav, aria-current on the current entry, the select labelled.  R8 not printed.
  *  R9 THE RULE OF FOUR: four section heads or more; else four group labels or more; else the houses' category runs where
@@ -52,9 +53,9 @@ import './sectionList.css';
 
 /** The label of the select (the sample's words, on the owner's veto list since DOSSIER-LOOK 6). */
 export const JUMP_LABEL = 'Jump to';
-/** The list's first entry, the page's very top (X-2 point 3 (b) (ii)): never the current entry. Its address is the one the
- * browser itself reads as the document's top (`#top`, no element carries it). Its words "Pages" (EDIT TABS 3, unit J5, by the owner's words of 2026-12-19, "And a common section link called Tabs which shoots it to the very top" and "Tabs should be renamed to pages";
- * was "Top"). */
+/** The list's first entry (X-2 point 3 (b) (ii)): never the current entry. Its address is the one the browser itself reads as the
+ * document's top (`#top`, no element carries it). Its words "Pages" (EDIT TABS 3, unit J5, by the owner's words of 2026-12-19, "And a common section link called Tabs which shoots it to the very top" and "Tabs should be renamed to pages";
+ * was "Top"); since 2026-12-24 it goes to what it names, the index of the pages, at the top of the window. */
 export const TOP_LABEL = 'Pages';
 export const TOP_HREF = '#top';
 /** R9 · a tab prints the list when it prints this many section heads (or group labels) or more. */
@@ -218,10 +219,11 @@ const headOf = (page, id) => [...page.querySelectorAll('[id]')].find((el) => el.
 /**
  * The list and the row round a tab's page. In the rail (organic/DossierRail.jsx, its only user) it is handed two more: `rail`,
  * which draws the margin round the list (handed the list, or null where none stands), and `more`, the row's control at its
- * right, whose presence makes the rail and the row stand though no list does (R9).
- * @param {{ name: string, names?: Record<string, string>|null, rail?: ((list: React.ReactNode) => React.ReactNode)|null, more?: React.ReactNode, tail?: { href: string, words: string }|null, after?: React.ReactNode, few?: boolean, dossier?: boolean, pages?: boolean, place?: string|null, children: React.ReactNode }} props
+ * right, whose presence makes the rail and the row stand though no list does (R9); with it `below`, what that control unfolds,
+ * drawn after the row in the page's flow (it scrolls away under the docked row).
+ * @param {{ name: string, names?: Record<string, string>|null, rail?: ((list: React.ReactNode) => React.ReactNode)|null, more?: React.ReactNode, below?: React.ReactNode, tail?: { href: string, words: string }|null, after?: React.ReactNode, few?: boolean, dossier?: boolean, pages?: boolean, place?: string|null, children: React.ReactNode }} props
  */
-export default function SectionList({ name, names = null, rail = null, more = null, tail = null, after = null, few = false, dossier = false, pages = true, place = null, onPages = null, children }) {
+export default function SectionList({ name, names = null, rail = null, more = null, below = null, tail = null, after = null, few = false, dossier = false, pages = true, place = null, onPages = null, children }) {
   const rootRef = useRef(null);
   const pageRef = useRef(null);
   const [entries, setEntries] = useState([]);
@@ -348,7 +350,7 @@ export default function SectionList({ name, names = null, rail = null, more = nu
 
   const onChoose = (e) => {
     const value = e.target.value;
-    if (value === TOP_HREF) { usedTool('bookmark', 'top'); onPages?.(); toTop(); return; }
+    if (value === TOP_HREF) { pressPages(); return; }
     if (tail && value === tail.href) { usedTool('bookmark', 'below'); toTail(); return; }
     const id = value.slice(1);
     const k = ids.indexOf(id);
@@ -361,20 +363,31 @@ export default function SectionList({ name, names = null, rail = null, more = nu
     setMarked(current());
   };
 
-  /** "Pages", the first entry: the page goes to its very top as the list's own jumps move (the page's own scroll behaviour, so reduced motion is
-   * honoured), the address unchanged, and the keyboard's focus goes to the selected tab of the panel the list stands in. */
-  const toTop = () => {
+  /** "Pages", the first entry: the index of the dossier's pages comes to the top of the window, close under the site's header (its own scroll margin,
+   * styles/organicChrome.css), as the list's own jumps move (the page's own scroll behaviour, so reduced motion is honoured); the address stays, and the
+   * keyboard's focus goes to the selected tab of the panel the list stands in. A page with no such index goes to its very top. */
+  const toPages = () => {
     st.current.pick = -1;
-    window.scrollTo(0, 0);
     const panel = rootRef.current?.closest('[role="tabpanel"]');
     const by = panel?.getAttribute('aria-labelledby');
     const tab = (by && document.getElementById(by))
       || (panel?.id && document.querySelector(`[role="tab"][aria-selected="true"][aria-controls="${panel.id}"]`))
       || document.querySelector('[role="tab"][aria-selected="true"]');
+    const index = tab?.closest('.lk-tabs');
+    // gone to by number: brought into view it would stand lower on a made draft, by the room Create keeps above every jump (GenerateWizard.jsx)
+    const room = index ? parseFloat(getComputedStyle(index).scrollMarginTop) || 0 : 0;
+    window.scrollTo(0, index ? index.getBoundingClientRect().top + window.scrollY - room : 0);
     tab?.focus({ preventScroll: true });
   };
-  // Row 460: while a search stands the pages are not drawn, so "Pages" ends the search and they stand there again.
-  const onTop = (e) => { e.preventDefault(); usedTool('bookmark', 'top'); onPages?.(); toTop(); };
+  // Row 460: while a search stands the pages are not drawn, so "Pages" ends the search first (`onPages`, handed while one stands). The index is gone
+  // to by the second frame, when it stands there again: the kit lets it fade back, and an unseen tab takes no focus.
+  const pressPages = () => {
+    usedTool('bookmark', 'top');
+    if (!onPages) { toPages(); return; }
+    onPages();
+    requestAnimationFrame(() => requestAnimationFrame(toPages));
+  };
+  const onTop = (e) => { e.preventDefault(); pressPages(); };
   /** The entry outside the page: its element brought into view, its focus taken where it can hold one. */
   const toTail = () => {
     st.current.pick = -1;
@@ -419,6 +432,7 @@ export default function SectionList({ name, names = null, rail = null, more = nu
             {more}
           </div>
         )}
+        {stands && below}
         <div className="lk-sl-column" ref={pageRef}>{children}{after}</div>
       </div>
     </Surface>

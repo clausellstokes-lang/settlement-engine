@@ -6,16 +6,18 @@
  *
  * Pure store-free hook: every mutation is performed via the callbacks the caller
  * passes in (the panel already owns `saves`, `addToCampaign`, `canonizeSaved...`,
- * and a batch-delete). The hook holds only the ephemeral selection UI state.
+ * and a batch-delete). The hook holds only the ephemeral selection UI state. Choosing several and
+ * adding them to a campaign are counted in the usage totals here (lib/usage.js): the act alone.
  *
  *   const bulk = useLibraryBulkSelect({ saves, addToCampaign, canonizeSavedSettlement,
  *     bulkDeleteConfirmed, getCampaignMembershipBlock, getSettlementDeletionBlock,
  *     isActive, isDraft });
  */
 
-import { useCallback, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { filesWithoutSeeds } from '../lib/exportSeedStrip.js';
 import { ACCOUNT_EXPORT_VERSION } from '../lib/accountTransferContract.js';
+import { usedTool } from '../lib/usage.js';
 
 /**
  * @param {{
@@ -25,6 +27,7 @@ import { ACCOUNT_EXPORT_VERSION } from '../lib/accountTransferContract.js';
  *   bulkDeleteConfirmed: (ids: string[]) => any | Promise<any>,
  *   getCampaignMembershipBlock?: (campaignId: string, saveId: string) => any,
  *   getSettlementDeletionBlock?: (saveIds: string[]) => any,
+ *   onClosed?: () => void,
  *   isActive: (save: any) => boolean,
  *   isDraft: (save: any) => boolean,
  * }} deps
@@ -36,17 +39,23 @@ export function useLibraryBulkSelect({
   bulkDeleteConfirmed,
   getCampaignMembershipBlock,
   getSettlementDeletionBlock,
+  onClosed,
   isActive,
   isDraft,
 }) {
   const [selectMode, setSelectMode] = useState(false);
-  const [selectedIds, setSelectedIds] = useState(() => new Set());
+  const [marked, setMarked] = useState(() => new Set());
+  // The chosen settlements themselves: the delete question names what they lose (deleteQuestion.js). One that was marked and is
+  // gone since (deleted by its own line) is chosen no more, so the count and every act speak of what stands.
+  const selectedSaves = useMemo(() => saves.filter(save => marked.has(String(save.id))), [saves, marked]);
+  const selectedIds = useMemo(() => new Set(selectedSaves.map(save => String(save.id))), [selectedSaves]);
   const [deleteConfirm, setDeleteConfirm] = useState(false);
   const [exportError, setExportError] = useState('');
 
   const toggleSelect = useCallback((id) => {
     const key = String(id);
-    setSelectedIds(prev => {
+    setDeleteConfirm(false); // the question was asked of the choice that stood
+    setMarked(prev => {
       const next = new Set(prev);
       if (next.has(key)) {
         next.delete(key);
@@ -58,16 +67,20 @@ export function useLibraryBulkSelect({
   }, []);
 
   const clear = useCallback(() => {
-    setSelectedIds(new Set());
+    setMarked(new Set());
     setSelectMode(false);
     setDeleteConfirm(false);
     setExportError('');
-  }, []);
+    onClosed?.();
+  }, [onClosed]);
   const toggleMode = useCallback(() => {
-    setSelectMode(currentMode => !currentMode);
-    setSelectedIds(new Set());
+    if (!selectMode) usedTool('library', 'several');
+    setSelectMode(!selectMode);
+    setMarked(new Set());
+    setDeleteConfirm(false);
     setExportError('');
-  }, []);
+    onClosed?.();
+  }, [selectMode, onClosed]);
 
   const getAddToCampaignBlock = useCallback((campaignId) => {
     for (const id of selectedIds) {
@@ -83,6 +96,7 @@ export function useLibraryBulkSelect({
     for (const id of selectedIds) {
       addToCampaign(campaignId, id);
     }
+    usedTool('library', 'move');
     clear();
     return { ok: true };
   }, [selectedIds, addToCampaign, clear, getAddToCampaignBlock]);
@@ -98,7 +112,6 @@ export function useLibraryBulkSelect({
   }, [selectedIds, saves, canonizeSavedSettlement, isActive, isDraft, clear]);
 
   const exportBulk = useCallback(() => {
-    const selectedSaves = saves.filter(save => selectedIds.has(String(save.id)));
     if (!selectedSaves.length) {
       clear();
       return;
@@ -128,7 +141,7 @@ export function useLibraryBulkSelect({
       return;
     }
     clear();
-  }, [saves, selectedIds, clear]);
+  }, [selectedSaves, clear]);
 
   const getDeleteBlock = useCallback(
     () => getSettlementDeletionBlock?.([...selectedIds]) || null,
@@ -136,6 +149,7 @@ export function useLibraryBulkSelect({
   );
 
   const confirmDelete = useCallback(async () => {
+    setDeleteConfirm(false); // answered once: the question folds at the press, as a line's does
     const result = await bulkDeleteConfirmed([...selectedIds]);
     if (result?.ok !== false) {
       clear();
@@ -146,8 +160,7 @@ export function useLibraryBulkSelect({
   return {
     selectMode,
     selectedIds,
-    // The chosen settlements themselves: the delete question names what they lose (deleteQuestion.js).
-    selectedSaves: saves.filter(save => selectedIds.has(String(save.id))),
+    selectedSaves,
     deleteConfirm,
     setDeleteConfirm,
     exportError,

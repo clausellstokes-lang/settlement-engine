@@ -22,6 +22,7 @@
  */
 import { crisisOf } from './crisisKind.js';
 import { canonImports } from '../canonicalAccessors.js';
+import { tradeGoodByAccount } from './houseInputAtHand.js';
 
 /** The chain states in which a chain is working its input (`chainWorking.js :: WORKING_CHAIN_STATUSES`, the same list). */
 const WORKING = Object.freeze(['running', 'operational', 'entrepot', 'vulnerable', 'magically_sustained']);
@@ -36,6 +37,8 @@ const IRON = /\biron\b/i;
  */
 export function ironAtHandOf(record) {
   if (!record || typeof record !== 'object') return undefined;
+  const told = tradeGoodByAccount(record, 'ironOre'); // where an account of goods is kept, it says whether the smiths have iron
+  if (told) return told !== 'stopped';
   const chains = /** @type {{ economicState?: { activeChains?: unknown } }} */ (record).economicState?.activeChains;
   if (Array.isArray(chains) && chains.some((c) => !!c && c.resourceInputKey === 'iron_deposits' && c.resourceInputAvailable === true && (WORKING.includes(String(c.status)) || (c.status === 'impaired' && c.supply?.state === 'short')))) return true;
   const imports = canonImports(/** @type {Parameters<typeof canonImports>[0]} */ (record));

@@ -13,6 +13,8 @@
  */
 import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
 import { render, cleanup, fireEvent, waitFor, screen } from '@testing-library/react';
+const used = vi.hoisted(() => vi.fn()); // one press, one count
+vi.mock('../../src/lib/usage.js', async (orig) => ({ ...(await orig()), usedTool: used }));
 import {
   buildCustomContentArchive,
 } from '../../src/lib/customContentArchive.js';
@@ -356,8 +358,10 @@ describe('AccountDataPrivacySection — bulk content deletion', () => {
     fireEvent.click(screen.getByText('Delete all settlements (2)'));
     expect(onDeleteAllSettlements).not.toHaveBeenCalled(); // confirm step first
     await answered();
+    used.mockClear();
     fireEvent.click(screen.getByText('Delete all'));
     await waitFor(() => expect(onDeleteAllSettlements).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(used.mock.calls).toEqual([['account', 'all_settlements_deleted']]));
   });
 
   it('surfaces the error when the wipe handler rejects (server delete failed)', async () => {
@@ -381,6 +385,7 @@ describe('AccountDataPrivacySection — bulk content deletion', () => {
     // The rejection is surfaced as an alert instead of silently finishing…
     const alert = await screen.findByRole('alert');
     expect(alert.textContent).toBe('1 of 2 settlements was not deleted. Try again.');
+    expect(used.mock.calls.at(-1)).toEqual(['account', 'failed']);
     // …and the confirm panel stays open so the user can retry.
     expect(screen.getByText('Delete all')).toBeTruthy();
   });

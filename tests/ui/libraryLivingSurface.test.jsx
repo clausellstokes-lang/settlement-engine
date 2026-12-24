@@ -15,7 +15,7 @@
  */
 
 import { describe, test, expect, afterEach, vi } from 'vitest';
-import { render, screen, cleanup, renderHook, act, fireEvent } from '@testing-library/react';
+import { render, screen, cleanup, renderHook, act, fireEvent, within } from '@testing-library/react';
 
 afterEach(cleanup);
 
@@ -210,7 +210,8 @@ describe('BulkActionBar — free tier hides the campaign actions', () => {
     const bulk = { ...makeBulk(), getAddToCampaignBlock: () => ({ reason: 'advance_in_flight' }) };
     render(<BulkActionBar bulk={bulk} campaigns={[{ id: 'c1', name: 'Reach' }]} canManageCampaigns />);
     fireEvent.click(screen.getByRole('button', { name: /add to campaign/i }));
-    expect(screen.getByRole('menuitem', { name: /Reach/i }).disabled).toBe(true);
+    // RE-AIMED (the owner, 2026-12-24: "The problem with action is that it creates a box"): the campaigns are a row of buttons on the paper, no menu.
+    expect(within(screen.getByRole('group', { name: 'Campaigns' })).getByRole('button', { name: /Reach/i }).disabled).toBe(true);
   });
 });
 

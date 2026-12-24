@@ -385,7 +385,7 @@ export async function runRemoteRegenSection({ section, settlement, config, locks
 export const TOWN_CHANGE_WAIT_MS = 30_000;
 /**
  * The most requests one change is asked by: each makes one working at the least, and the server takes a book of 24. The door makes up to
- * five, and three more for each smaller institution an added one takes in.
+ * six (in a crisis the powers are weighed once more with everybody in place), and three more for each smaller institution an added one takes in.
  */
 export const TOWN_CHANGE_REQUESTS = 25;
 

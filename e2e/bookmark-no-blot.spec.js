@@ -7,7 +7,9 @@
  * of 00:48 UTC on 2026-12-20; it drew no visible mark under (BK3)), with no blot. A press
  * outside the bookmark keeps its blot under the pointer (a sub tab not chosen turns black, as before).
  * An ink blot here: a layer before or after an element, masked by an outline and painted in a colour (the papers of the box and of
- * the phone's menu are the bookmark's own grounds, not presses, and are not read).
+ * the phone's row are the bookmark's own grounds, not presses, and are not read).
+ * RE-AIMED (2026-12-24, by the owner's "The problem with action is that it creates a box"): what the phone's "Actions" unfolds stands
+ * under the row in the page's flow, a part of the bookmark of its own, and brings no paper: it is read with its lines.
  * The real app through the repository's own browser seam (a free maker by `settlement_mock_auth`), as e2e/bookmarks-one-spot.spec.js
  * reaches a draft and a saved page; the Sharing page by its own address (`?share=open`).
  */
@@ -19,15 +21,14 @@ const MOCK_FREE_AUTH = {
   session: { access_token: 'mock-token' },
   tier: 'free', role: 'user', displayName: 'Wanderer', isFounder: false, needsVerification: false, emailNotifications: true,
 };
-const ROOTS = 'aside.lk-dr, .lk-dr-frame .lk-sl-jump';
+const ROOTS = 'aside.lk-dr, .lk-dr-frame .lk-sl-jump, .lk-dr-frame .lk-dr-row__menu';
 const PRESSES = 'a[href], button, summary, [role="tab"], [role="button"]';
 
 /** Every ink blot drawn inside the bookmark, by its element's words. */
 const blots = (page) => page.evaluate(({ roots }) => {
   const found = [];
   for (const root of document.querySelectorAll(roots)) {
-    for (const el of root.querySelectorAll('*')) {
-      if (el.matches('.lk-dr-row__menu')) continue; // the phone menu's own paper
+    for (const el of [...(root.matches('.lk-dr-row__menu') ? [root] : []), ...root.querySelectorAll('*')]) {
       for (const at of ['::before', '::after']) {
         const s = getComputedStyle(el, at);
         if (s.content === 'none' || s.content === 'normal') continue;
@@ -114,10 +115,12 @@ test.describe('nothing inside the bookmark draws an ink blot', () => {
     await expect(page.locator('.lk-dr-row__menu .lk-act__press').first(), 'positive control: the menu\'s actions shown').toBeVisible();
     // the section link the field names is current inside the box, which a phone does not draw; the row's presses are read
     expect(await blots(page), 'the phone: at rest').toEqual([]);
-    const presses = page.locator('.lk-dr-frame .lk-sl-jump').locator(PRESSES).filter({ visible: true });
+    expect(await page.locator('.lk-dr-frame .lk-dr-row__menu').evaluate((el) => { const s = getComputedStyle(el); return [s.position, s.backgroundColor, s.backgroundImage, s.boxShadow]; }),
+      'its lines stand on the page\'s own paper').toEqual(['static', 'rgba(0, 0, 0, 0)', 'none', 'none']);
+    const presses = page.locator('.lk-dr-frame :is(.lk-sl-jump, .lk-dr-row__menu)').locator(PRESSES).filter({ visible: true });
     const n = await presses.count();
     // RE-AIMED (32eb9749fc: a new settlement's Actions on a phone offer no Share, as the saved page): was "more than 2" with "Share" among
-    // them; the row's presses are the menu's own head and its one line, each read below
+    // them; the row's presses are "Actions" and the one line it unfolds, each read below
     expect(await presses.evaluateAll((els) => els.map((el) => (el.textContent || '').trim())), 'positive control: the presses in the phone row').toEqual(['Actions', 'Save to Library']);
     for (let i = 0; i < n; i++) {
       const press = presses.nth(i);

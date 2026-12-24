@@ -15,6 +15,9 @@
 //               house on a spent ground; now the supply rule's own reading (BIRTH-3's AMENDMENT 2 (A)), read from the tables
 //               (`law8.mjs :: ownGroundsOnRecord`: `houseKinds.js :: SOURCE_GROUNDS`, the record's land lists, its proven
 //               grounds), never through the story leaf under test. A house outside the table keeps the chains' reading.
+//               RE-KEYED BY THE ACCOUNT OF GOODS (2026-12-24): a settlement that keeps an account marks the house
+//               "Short of ..." only where the good is wanting; where enough of it is there, the page tells the used-up ground in
+//               the resource lines ("The quarry is worked out."), and either answers the law.
 //   8c.harvest  a famine, the record's income share printed scarce (`rowStoppedBy(…, 'income', …)`); the row that sells grain
 //               from the field prints bare
 //   8c.failed   a famine whose food record names the failed source; a market's row that sells it prints bare
@@ -27,6 +30,7 @@ import { chainNeedLine } from '../../../src/domain/display/chainNeedShown.js';
 import { tradeListsAsPrinted } from '../../../src/domain/display/tradeListDisplay.js';
 import { resourceGapLines } from '../../../src/domain/display/validationOnPage.js';
 import { lackOfHouse } from '../../../src/domain/display/supplyLack.js';
+import { houseWords } from '../../../src/domain/display/houseLack.js';
 import { liveInstitutions } from '../../../src/domain/institutions/institutionRoster.js';
 import { serviceRowsOf } from '../../../src/domain/dossier/entityLinks.js';
 import { crisisOf } from '../../../src/domain/facts/crisisKind.js';
@@ -101,16 +105,17 @@ export function law8MarksInstances(s, { blind = false } = {}) {
     if (rowMarkText(s, 'house', h) !== null) push('8a.mild', h.name, `${h.name} is marked "${rowMarkText(s, 'house', h)}" and its head prints a milder state`);
   }
   // 8b.extract
+  const told = (h) => !blind && resourceGapLines(s).some(({ impact }) => impact.toLowerCase() === `${houseWords(h, s)} is worked out.`.toLowerCase());
   const spent = new Set(Array.isArray(s?.config?.nearbyResourcesDepleted) ? s.config.nearbyResourcesDepleted : []);
   const chains = Array.isArray(s?.economicState?.activeChains) ? s.economicState.activeChains : [];
   for (const h of houses) {
     if (!EXTRACTS.test(h.name)) continue;
     if (ownGroundsOnRecord(s, h)) { // a source house of the table (ruling BR10 (2))
-      if (everyOwnGroundSpent(s, h) && bareHouse(h)) push('8b.extract', h.name, `every ground of ${h.name}'s own kind the record holds is spent (${ownGroundsOnRecord(s, h)?.spent.join(', ')}); it prints bare`);
+      if (everyOwnGroundSpent(s, h) && bareHouse(h) && !told(h)) push('8b.extract', h.name, `every ground of ${h.name}'s own kind the record holds is spent (${ownGroundsOnRecord(s, h)?.spent.join(', ')}); it prints bare`);
       continue;
     }
     const own = chains.filter((c) => Array.isArray(c?.processingInstitutions) && c.processingInstitutions.includes(h.name) && typeof c.resourceKey === 'string');
-    if (own.length && own.every((c) => spent.has(c.resourceKey) && c.status !== 'magically_sustained') && bareHouse(h)) push('8b.extract', h.name, `every ground ${h.name} works is spent; it prints bare`);
+    if (own.length && own.every((c) => spent.has(c.resourceKey) && c.status !== 'magically_sustained') && bareHouse(h) && !told(h)) push('8b.extract', h.name, `every ground ${h.name} works is spent; it prints bare`);
   }
   // 8c
   if (crisisOf(s).has('famine')) {

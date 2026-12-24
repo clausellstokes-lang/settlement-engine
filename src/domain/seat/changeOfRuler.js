@@ -150,10 +150,10 @@ export function seatPassedTo(town, { winner, cause, tick, gain, fallen }) {
     crisis: crisis ? { ...crisis, part: whole > 0 ? pressed / whole : 0 } : null,
     // under an occupation the town keeps whom it goes back to; a second occupier does not make the first one the town's own
     standing: kind !== 'occupation' ? null : was.standing ?? {
-      power: was.power, kind: was.kind, sex: was.sex, officePart: standingPartOf(was),
+      power: was.power, kind: was.kind, sex: was.sex, officePart: standingPartOf(was), why: was.why ?? null,
       government: { way: was.way, box: was.box, name: was.name, title: was.title, desc: was.desc, modifier: was.modifier, modifiers: was.modifiers, verdicts: was.verdicts },
     },
-    folk: /** @type {import('./governmentRecord.js').Government} */ ({ ...governmentOfBox(folkBoxFor({ tier, way: box.way })) }),
+    folk: kind === 'occupation' ? was.folk : /** @type {import('./governmentRecord.js').Government} */ ({ ...governmentOfBox(folkBoxFor({ tier, way: box.way })) }),
     why: null, vacant: false,
   });
   if (!isPlainHolder(marked, plain) || kind === 'occupation') return passed;
@@ -244,14 +244,14 @@ export function seatHeldThrough(was, now, kinds) {
  * @returns {SeatedPowerStructure}
  */
 function withOustedRuler(now, was, decision) {
-  const { way, box, name, title, first, desc, modifier, modifiers, verdicts, power, kind, sex } = decision;
+  const { way, box, name, title, first, desc, modifier, modifiers, verdicts, power, kind, sex, folk, why = null } = decision;
   const rows = /** @type {Row[]} */ (now.factions || []);
   const own = kind === 'government' ? null : /** @type {Row[]} */ (was.factions || []).find((f) => nameOf(f) === power);
   const { isGoverning: _mark, ...ousted } = own || {};
   const government = { way, box, name, title, ...(first !== undefined ? { first } : {}), desc, modifier, modifiers, verdicts };
   const seated = /** @type {SeatDecision} */ (decisionOf(now));
   return layGovernment({ ...now, factions: !own || rows.some((f) => nameOf(f) === power) ? rows : [...rows, /** @type {Row} */ (ousted)] },
-    { ...seated, standing: { power, kind, sex, officePart: standingPartOf(decision), government: /** @type {any} */ (government) } });
+    { ...seated, folk, standing: { power, kind, sex, officePart: standingPartOf(decision), government: /** @type {any} */ (government), why } });
 }
 
 /** @param {SeatedPowerStructure} ps @returns {string} */
@@ -264,7 +264,7 @@ function standingPartOf(was) {
 }
 
 /** What the head of a power is called by it. @param {string} power @returns {string} */
-const ownWordIn = (power) => crownFaceWordOf(power) ?? `the head of ${powerNameWithArticle(power)}`;
+export const ownWordIn = (power) => crownFaceWordOf(power) ?? `the head of ${powerNameWithArticle(power)}`;
 
 /**
  * MADE, NOT BORN (R90): one a maker crowns in the Royal seat goes by what they are in their own power under the title, not by that house's

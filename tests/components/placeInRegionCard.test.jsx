@@ -4,6 +4,10 @@
  * PREMIUM GATE. A non-premium (free / anon) user sees a read-only teaser with an
  * Upgrade CTA and NEVER an interactive control; only a premium user
  * (canUseCustomContent) gets the campaign / deity selects.
+ *
+ * RE-AIMED (the owner, 2026-12-24: "Hide new campaign link"): while the Library's "New campaign" is hidden
+ * (config/bookmarkLines.js :: NEW_CAMPAIGN_SHOWN) and the patron's field is withheld, an account with no
+ * campaign has nothing to choose here and is not told to make one; with one it chooses as before.
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import.meta.env.VITE_LAUNCH_CONTROLS_SHOWN = 'true'; // the launch-locked controls drawn (lib/launchGate.js :: launchControlsShown; the owner's word of 2026-12-18)
@@ -20,7 +24,11 @@ vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) => {
     doorClosed: (name) => (doors.open ? opened.doorClosed(name) : actual.doorClosed(name)),
   };
 });
-beforeEach(() => { doors.open = true; });
+const line = vi.hoisted(() => ({ newCampaign: false }));
+vi.mock('../../src/config/bookmarkLines.js', () => ({
+  CANONIZE_LINE_SHOWN: false, FULL_EDITOR_LINE_SHOWN: false, get NEW_CAMPAIGN_SHOWN() { return line.newCampaign; },
+}));
+beforeEach(() => { doors.open = true; line.newCampaign = false; });
 import { render, screen, cleanup } from '@testing-library/react';
 
 vi.mock('../../src/store/index.js', () => {
@@ -84,13 +92,33 @@ describe('PlaceInRegionCard — while the Realm or custom content page is closed
     const { buildRegistry } = await import('../../src/lib/customRegistry.js');
     const ref = buildRegistry({ deities: [DEITY] }).listCustom('deities')[0].refId;
     const config = { primaryDeityRef: ref };
-    useStore.__set({ canUseCustomContent: () => true, customContent: { deities: [DEITY] }, config });
+    useStore.__set({ canUseCustomContent: () => true, customContent: { deities: [DEITY] }, config, campaigns: [{ id: 'c1', name: 'The Reach', accessState: 'active' }] });
     render(<PlaceInRegionCard />);
-    expect(document.getElementById('place-campaign')).toBeTruthy();
+    const campaign = document.getElementById('place-campaign');
+    expect([...campaign.options].map((o) => o.textContent)).toContain('The Reach');
     expect(document.getElementById('place-deity')).toBeNull();
     expect(screen.queryByText(/Oru of the Ford/)).toBeNull();
-    expect(screen.getByText('No campaigns yet. Create one in the Library.')).toBeTruthy();
+    expect(screen.queryByText(/No campaigns yet/)).toBeNull();
     expect(config).toEqual({ primaryDeityRef: ref });
+  });
+
+  it('closed, and with no campaign to choose: not drawn while none can be made; with the Library\'s link open, as before', () => {
+    doors.open = false;
+    useStore.__set({ canUseCustomContent: () => true });
+    expect(render(<PlaceInRegionCard />).container.firstChild).toBeNull();
+    cleanup();
+    line.newCampaign = true;
+    render(<PlaceInRegionCard />);
+    expect(document.getElementById('place-campaign')).toBeTruthy();
+    expect(screen.getByText('No campaigns yet. Create one in the Library.')).toBeTruthy();
+  });
+
+  it('closed: a campaign the form already holds is shown even where the list is still empty, so it can be taken back', () => {
+    doors.open = false;
+    useStore.__set({ canUseCustomContent: () => true, config: { targetCampaignId: 'c1' } });
+    render(<PlaceInRegionCard />);
+    expect(document.getElementById('place-campaign')).toBeTruthy();
+    expect(screen.getByText('No campaigns yet.')).toBeTruthy();
   });
 
   it('opened: the stored patron is named in the footer again', async () => {

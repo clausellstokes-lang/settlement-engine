@@ -326,7 +326,9 @@ function resizeSeats(powerStructure, plan, rng, config = null) {
     const pool = (FACTION_DESCRIPTORS[String(host.category || 'other')] || [])
       .filter(n => !taken.has(String(n).toLowerCase()));
     if (!pool.length) continue;
-    const name = pool[Math.floor(rng.random() * pool.length)] || pool[0];
+    // the names in this niche's own order, so the same one stands whatever else is contested
+    const draws = new Map(pool.map((n) => [n, rng.fork(`${key}|${n}`).random()]));
+    const name = [...pool].sort((a, b) => Number(draws.get(a)) - Number(draws.get(b)))[0];
     noteDeclared(name, FACTION_NAME_SIBLINGS, { poolId: `powerData:FACTION_DESCRIPTORS.${String(host.category || 'other')}`, surface: 'power', drawKind: 'R' }); // CENSUS-1f: declared, carried, never pre-filtered (the self-check judges it)
     taken.add(String(name).toLowerCase());
     minted.push({
@@ -444,9 +446,10 @@ export function conserveSeatPower(input) {
  * @param {Array<Record<string, unknown>>} was the roster before the conservation
  * @param {Array<Record<string, unknown>>} factions the conserved roster's seats, in the same order
  * @param {{tier?: string, institutions?: unknown}} input
+ * @param {boolean} [everyRow] read every seat's claim, its word moved here or before
  */
-function claimsReadOnMovedWords(was, factions, input) {
-  const moved = new Set(factions.filter((seat, i) => seat.powerLabel !== was[i]?.powerLabel));
+function claimsReadOnMovedWords(was, factions, input, everyRow = false) {
+  const moved = new Set(factions.filter((seat, i) => everyRow || seat.powerLabel !== was[i]?.powerLabel));
   if (!moved.size) return;
   const houses = (Array.isArray(input.institutions) ? input.institutions : []).filter((i) => !isMaterializedCustomContent(i));
   settleClaimsToFinalLabel(factions, moved, String(input.tier || ''), nativeSemanticNames(houses).map((n) => n.toLowerCase()));
@@ -456,7 +459,8 @@ function claimsReadOnMovedWords(was, factions, input) {
  * THE WORDS AFTER THE LAST MOVE OF A SHARE. The rule of weight and the road on the hundred (`weightPass.js`) move the powers'
  * shares on the final record, after the conservation above has set their words: each word is set again from the share as
  * stored, by the same band table and the one-Dominant rule, and a claim the new word denies is read again. In place; where no
- * word moves, nothing is written. No share moves, no draw.
+ * word moves, nothing is written. No share moves, no draw. Under the grid's law every claim is read on its last word: other steps set a
+ * word again between the two, and left "controls illicit trade" beside "Suppressed".
  * @param {any} settlement the final record
  */
 export function wordsAtFinalShares(settlement) {
@@ -464,8 +468,9 @@ export function wordsAtFinalShares(settlement) {
   if (!Array.isArray(was)) return;
   const factions = was.map((seat) => ('powerLabel' in seat && Number.isFinite(seat.power) ? { ...seat, powerLabel: powerLabelOf(seat.power) } : seat));
   keepOneDominant(factions);
-  if (factions.every((seat, i) => seat.powerLabel === was[i].powerLabel)) return;
-  claimsReadOnMovedWords(was, factions, settlement);
+  const byTheGrid = Boolean(settlement.powerStructure.seat);
+  if (!byTheGrid && factions.every((seat, i) => seat.powerLabel === was[i].powerLabel)) return;
+  claimsReadOnMovedWords(was, factions, settlement, byTheGrid);
   settlement.powerStructure = { ...settlement.powerStructure, factions };
 }
 

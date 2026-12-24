@@ -18,7 +18,7 @@
  * fails. Cleanup of replaced objects belongs at persist time (the parent's
  * save path); an orphaned object is harmless (see imageUpload.js).
  */
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react'; import { usedTool } from '../../lib/usage.js';
 
 import ImageCropper from './ImageCropper.jsx';
 import Button from '../primitives/Button.jsx';
@@ -73,12 +73,12 @@ export default function CoverImageField({ value = '', onChange, ownerId, settlem
     setBusy(true); setError(null);
     try {
       const { url } = await uploadGalleryCover(blob, { ownerId, settlementId });
-      onChange?.(url);
+      onChange?.(url); usedTool('shared_page', 'cover_set');
       closeCropper();
       // Deliberately NO delete of the replaced URL: the published row may
       // still point at it until the parent persists this draft (see header).
     } catch (e) {
-      setError(e?.message === PICTURES_FULL ? PICTURES_FULL : t('errors.imageUploadFail')); // never the storage's own message (row 197)
+      usedTool('shared_page', 'failed'); setError(e?.message === PICTURES_FULL ? PICTURES_FULL : t('errors.imageUploadFail')); // never the storage's own message (row 197)
     } finally {
       setBusy(false);
     }

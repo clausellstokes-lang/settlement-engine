@@ -19,7 +19,7 @@ import { INSTITUTION_FAMILIES, catalogIdForName, familyNamesByTier } from '../..
 import { TAG } from '../../data/entityTags.js';
 import { magicPractitioners } from '../../domain/magicReliance.js';
 import { rulingChainOf } from '../../domain/dossier/powerStrata.js'; // FAITH-CURE AR-13: the Power tab's "Seat held by" row, read once
-import { MERCHANTS_OF_LITTLE_WEIGHT_LARGE } from './militaryForceLine.js'; // FAITH-CURE AR-13c: two "little say" lines written outside this table
+import { HOLDER_LINES } from './seatedRoster.js'; import { rowOfKind } from '../../domain/seat/majorPowers.js'; import { MERCHANTS_OF_LITTLE_WEIGHT_LARGE } from './militaryForceLine.js'; // FAITH-CURE AR-13c: two "little say" lines written outside this table
 import { FACTION_DESC_SIBLINGS, TRADERS_UNDER_SIEGE } from '../../data/powerSiblings.js'; // FAITH-CURE AR-13c (its own line: F31, no packed lines)
 import { CLERGY_AT_MARGINS, CLERGY_WITH_WEIGHT, LABEL_RANK, settleClergyToFinalRoster } from '../../domain/factions/clergyLines.js'; // ENGINE-CURE 20: moved to a leaf
 export { settleClergyToFinalRoster };
@@ -45,6 +45,8 @@ const SEAT_WORDS = Object.freeze([
   ['the council works alongside them, not over them.', 'the hall works alongside them, not over them.'],
   ['expect council access in return.', 'expect access to the hall in return.'],
 ]);
+/** The seat's words in a power's line as the way of ruling has them: "the council" where a council or an assembly sits, "the hall" anywhere else. @param {string} desc @param {boolean} council @returns {string} */
+export const inSeatWords = (desc, council) => SEAT_WORDS.reduce((d, [said, twin]) => (council ? d.replace(twin, said) : d.replace(said, twin)), desc);
 /** SEAT-10 U6 (CS12, condition 4): the archetype's "...and expect council access in return." in both its seat words, which a
  * row that HOLDS the form does not print; cut at its sentence's own boundary, so the claim before it closes ("The
  * established merchants fund civic works."). A gate only: no word is authored. */
@@ -112,7 +114,7 @@ const merchantRung = (_tier, ctx) => !MERCHANT_POWER.test(ctx.governing)
 /** A noble claim's Minor rung: "merchant capital" only where a merchant power stands (ahead of a town's gentry). @param {string} tier @param {RungContext} ctx */
 const nobleMinorRung = (tier, ctx) => tier === 'town'
   ? (merchantsBeside(ctx).some((m) => Number(m.power || 0) > Number(ctx.self.power || 0))
-    ? 'Gentry families with local landholdings; active in civic politics but outpaced by merchant capital in raw financial leverage'
+    ? 'Gentry families with local landholdings; active in civic politics but outpaced by merchant capital in raw financial leverage.'
     : LESSER_LANDED)
   : (merchantsBeside(ctx).length
     ? 'Noble families with hereditary land rights and traditional privileges; active in civic politics and competitive with merchant capital.'
@@ -326,7 +328,7 @@ export function settleClaimsToLabel(factions, tier, instNames = [], legitimacy =
 function settleRungsToLabel(rows, factions, tier, instNames, governing, formsOf = (/** @type {string} */ c) => [c]) {
   for (const f of rows) {
     const label = f?.powerLabel;
-    if (label !== 'Minor' && label !== 'Suppressed') continue;
+    if (label !== 'Minor' && label !== 'Suppressed' || holdsItsLine(f)) continue; // the power that rules, rules at any figure
     const desc = typeof f.desc === 'string' ? f.desc : '';
     // a claim spelled whole ends with its own full stop; one matched by its opening runs to its sentence's end; a pattern
     // spans what it matches. ENGINE-CURE 20: a claim spelled whole is met in each of its forms (`formsOf`)
@@ -409,3 +411,12 @@ export function withSeatUnderCrisis(powerStructure) {
   });
   return moved ? { ...powerStructure, factions: next } : powerStructure;
 }
+
+/** The row that rules by its own name and says so (seatedRoster.js :: HOLDER_LINES): what it is follows from the seat, never from its share. @param {Record<string, any>} f @returns {boolean} */
+function holdsItsLine(f) {
+  return f?.isGoverning === true && typeof f.desc === 'string' && Object.values(HOLDER_LINES).some((line) => f.desc.startsWith(line));
+}
+
+/** The line that gives a power little say, where its description opens with one: the rungs' lines, and those of a power its institutions alone raised (domain/seat/majorPowers.js). @param {string} desc @returns {string | null} */
+export const littleSayOf = (desc) => [...LITTLE_SAY_LINES, ARCANE_ADVISORY, ...ARCANE_WITHOUT_PRACTITIONERS.map(([, twin]) => twin), ...['merchant', 'craft', 'military'].map((kind) => String(rowOfKind(kind, 'town').desc))]
+  .find((line) => desc.startsWith(line)) ?? null;

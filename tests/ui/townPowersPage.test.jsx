@@ -38,6 +38,9 @@ import { TownPagesOpen } from '../../src/components/townPages/townPagesOpen.js';
 import { addingActOf } from '../../src/components/townPages/AddMark.jsx';
 import useIsMobile from '../../src/hooks/useIsMobile.js';
 import { useStore } from '../../src/store/index.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { applyTownChange } from '../../src/domain/townEdit/door.js';
+import { rulerChoicesOf } from '../../src/domain/townEdit/rulerChoose.js';
 
 const TOWN = () => ({
   id: 'settlement.powers', name: 'Orderby', tier: 'village', population: 300,
@@ -230,6 +233,7 @@ describe('who rules, and by what government (R82)', () => {
   const black = (part) => [...part.querySelectorAll('[data-town-choice][aria-pressed="true"]')].map((b) => b.textContent);
 
   const grey = (part) => [...part.querySelectorAll('[data-town-choice][data-blot-had]')].map((b) => b.textContent);
+  const told = (page, words) => waitFor(() => expect(page.querySelector('[data-town-changes]').textContent).toContain(words));
 
   test('two choices in this order, A to Z, one name black in each; the explanation only while the mouse is on a name', async () => {
     const { page } = open();
@@ -242,13 +246,13 @@ describe('who rules, and by what government (R82)', () => {
     expect(page.querySelector('[data-town-ink-key]').textContent).toBe('A black ink blot marks what Orderby has, a grey one what it had.');
     expect(names(rule)).toEqual([...names(rule)].sort());
     expect(black(rule)).toHaveLength(1);
-    const told = () => page.querySelector('.tp-told').textContent;
-    expect(told()).toBe('');
+    const said = () => page.querySelector('.tp-told').textContent;
+    expect(said()).toBe('');
     const religion = within(who).getByRole('button', { name: 'Religion' });
     fireEvent.pointerEnter(religion, { pointerType: 'mouse' });
-    expect(told()).toContain('They keep the feasts.');
+    expect(said()).toContain('They keep the feasts.');
     fireEvent.pointerLeave(religion, { pointerType: 'mouse' });
-    await waitFor(() => expect(told()).toBe(''));
+    await waitFor(() => expect(said()).toBe(''));
   });
 
   test('the second choice is the chosen power\'s; the old and the new are told; Save is two steps', async () => {
@@ -261,15 +265,16 @@ describe('who rules, and by what government (R82)', () => {
     expect(grey(who)).toEqual(['Merchants']);
     expect(within(who).getByRole('button', { name: 'Merchants, what it had' }).textContent).toBe('Merchants');
     expect(names(rule)).toContain('Temple Council');
-    expect(page.querySelector('[data-town-changes]').textContent).toContain('Merchants, now Religion');
+    await told(page, 'Merchants, now Religion');
     const other = names(rule).find((n) => !black(rule).includes(n));
     fireEvent.click(within(rule).getByRole('button', { name: other }));
     expect(black(rule)).toEqual([other]);
+    await told(page, `now ${other}`);
     expect(saved().powerStructure.governingName, 'nothing is saved by a press').toBe('Merchants');
-    watch.calls.length = 0; // what is told beside the names is read through the same door
     fireEvent.click(saveOf(container));
     await waitFor(() => expect(container.querySelector('[data-town-page="powers"]')).toBeNull());
-    expect(watch.calls.map((c) => c.kind).slice(0, 2)).toEqual(['choose-ruler', 'choose-government']);
+    // what was told beside the names is what Save wrote: each choice asked of the door once
+    expect(watch.calls.map((c) => c.kind)).toEqual(['choose-ruler', 'choose-government']);
     expect(saved().powerStructure).toMatchObject({ governingName: 'Religion', government: other, seat: { kind: 'religious', name: other } });
   });
 
@@ -295,25 +300,29 @@ describe('who rules, and by what government (R82)', () => {
     expect(own()).toEqual(['Merchant Council', 'Merchants', 'Religion']);
   });
 
-  test.each([[52, '52, now 49'], [41, 'Tolerated, now Contested']])('what changes tells the person who rules and the legitimacy that the ruler\'s place costs, from %i', (score, told) => {
-    act(() => {
-      const settlement = { ...TOWN(), tier: 'town', npcs: [
-        { id: 'a', name: 'Dankmar Vogt', role: 'the merchant', memberships: [{ power: 'Merchants', rank: 1, share: 1 }] }, { id: 'b', name: 'Temur', role: 'the priest', memberships: [{ power: 'Religion', rank: 1, share: 1 }] }],
-      powerStructure: { governingName: 'Merchants', government: 'Merchant Council', publicLegitimacy: { score, label: 'Tolerated', breakdown: {} },
-        seat: { v: 1, from: 'born', way: 'council', box: 'merchants.town.council', name: 'Merchant Council', title: null, desc: null, modifier: null, modifiers: [], verdicts: null, kind: 'merchant', sex: null, officePart: 0, crisis: null, standing: null, folk: { name: 'Town Council' }, why: null, vacant: false },
-        factions: [{ faction: 'Merchants', category: 'economy', power: 60, isGoverning: true }, { faction: 'Religion', category: 'religious', power: 40 }] } };
-      useStore.setState({ settlement, savedSettlements: [{ id: 's1', name: settlement.name, timestamp: '2026-12-20T00:00:00.000Z', settlement }] });
-    });
+  test('what changes tells who rules and the legitimacy that the ruler\'s place costs: the figure, or the word where it is another', async () => {
+    const town = JSON.parse(JSON.stringify(generateSettlementPipeline({ settType: 'town', _seatLawVersion: 3 }, null, { seed: 'ruler-costs-1', customContent: {} })));
+    const first = (s, power) => s.npcs.find((n) => (n.memberships || []).some((m) => m.power === power && m.rank === 1)).name;
+    const was = town.powerStructure.publicLegitimacy;
+    const seated = rulerChoicesOf(town).filter((c) => !c.on).map(({ id }) => ({ id, s: applyTownChange({ id: 's1', name: town.name, settlement: town }, { kind: 'choose-ruler', power: id }).town.settlement }));
+    const costs = seated.map((x) => ({ ...x, now: x.s.powerStructure.publicLegitimacy })).filter((x) => x.now.score < was.score);
+    const [figure, word] = [costs.find((x) => x.now.label === was.label), costs.find((x) => x.now.label !== was.label)];
+    expect(!!figure && !!word, 'NOT VACUOUS: one ruler costs a few points, another the word').toBe(true);
+    act(() => { useStore.setState({ settlement: town, savedSettlements: [{ id: 's1', name: town.name, timestamp: '2026-12-20T00:00:00.000Z', settlement: town }] }); });
     atWidth(1440);
     const { container } = render(<Live />);
     fireEvent.click(lineOf(container));
     const page = container.querySelector('[data-town-page="powers"]');
-    fireEvent.click(within(page.querySelector('[data-town-ruler]')).getByRole('button', { name: 'Religion' }));
-    const parts = Object.fromEntries([...page.querySelectorAll('[data-town-changes] .tp-changes__part')].map((d) => [d.children[0].textContent, d.children[1].textContent]));
-    expect(Object.keys(parts)).toEqual(['Who rules', 'Government', 'Ruler', 'Legitimacy']);
-    expect(parts.Ruler).toMatch(/^Dankmar Vogt, .+, now Temur, .+/);
-    expect(parts.Legitimacy).toBe(told);
-  });
+    for (const [x, cost] of [[figure, `${was.score}, now ${figure.now.score}`], [word, `${was.label}, now ${word.now.label}`]]) {
+      fireEvent.click(within(page.querySelector('[data-town-ruler]')).getByRole('button', { name: x.id }));
+      await told(page, `, now ${x.id}`);
+      const parts = Object.fromEntries([...page.querySelectorAll('[data-town-changes] .tp-changes__part')].map((d) => [d.children[0].textContent, d.children[1].textContent]));
+      expect(Object.keys(parts)).toEqual(['Who rules', 'Government', 'Ruler', 'Legitimacy']);
+      const [before, after] = parts.Ruler.split(', now ');
+      expect([before.startsWith(`${first(town, town.powerStructure.governingName)}, `), after.startsWith(`${first(x.s, x.id)}, `)]).toEqual([true, true]);
+      expect(parts.Legitimacy).toBe(cost);
+    }
+  }, 60000);
 });
 
 describe('a renamed power prints its own name behind the new one', () => {

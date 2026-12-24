@@ -101,7 +101,7 @@ const CAMPAIGN_LIST_FILES = Object.freeze({
   // Lists that iterate campaigns as `c`: the census cannot tell a campaign `c` from a cult
   // `c` by name, so these files are named, and each must route its campaign label.
   'src/components/settlements/BulkActionBar.jsx': 1,
-  'src/components/settlements/SettlementCard.jsx': 1,
+  // settlements/SettlementCard.jsx LEFT (2026-12-24): its menu's list of campaigns went with the menu; a line prints no campaign's name.
   'src/components/map/WorldMapToolbar.jsx': 1,
   'src/components/generate/PlaceInRegionCard.jsx': 1,
   'src/components/admin/AdminSimTuningPanel.jsx': 1,

@@ -56,7 +56,7 @@ const CREATE = Object.freeze({
 const MAGES = 'Mages govern, and their magic is their claim to rule.';
 const SENATE = 'A senate of senior mages governs; the stronger the mage, the louder the voice.';
 const MERCHANTS = 'Wealthy merchants hold exclusive power; political office is effectively purchased through commercial success.';
-const OUTPACED = 'They tolerate the guild\'s cut because fighting it costs more than paying it'; // Wiesenwarden's rest (was Koykala's, on the craft guilds)
+const OUTPACED = 'They tolerate the criminals\' cut because fighting it costs more than paying it'; // Wiesenwarden's rest (was Koykala's, on the craft guilds)
 /** SOUTH ASIAN BUILD 2, U1b (E-157 point 3, signed): in a town of the five cultures that are not European (one of the four
  * here), the church power's description prints the culture's words, as U1's table prints them in that town
  * (`churchLinesElsewhere.js`); the six keep the line as written. */

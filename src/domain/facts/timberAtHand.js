@@ -28,7 +28,7 @@
  * @enforced-by tests/generators/bar4HousesPresumptions.test.js
  * @enforced-by tests/generators/bar4ScenePresumption.test.js
  */
-import { houseInputAtHand } from './houseInputAtHand.js';
+import { houseInputAtHand, tradeGoodByAccount } from './houseInputAtHand.js';
 
 /** The two timber chains, as the chain table keys them, with their raw input as it names it. */
 export const TIMBER_CHAINS = Object.freeze([
@@ -60,11 +60,14 @@ export function timberAtHandOf(record) {
 }
 
 /**
- * THE ONE READER of `timber reaches the saws`: timber reaches the town's sawyers, by either kind.
+ * THE ONE READER of `timber reaches the saws`: timber reaches the town's sawyers, by either kind. Where an account of goods is kept, the
+ * account says so of the houses that work timber; where none stands, the land and the imports do.
  * @param {unknown} record the settlement record
  * @returns {boolean | undefined}
  */
 export function timberReachesSawmillOf(record) {
+  const told = tradeGoodByAccount(record, 'timber');
+  if (told) return told === 'here' || told === 'bought';
   const kind = timberInputOf(record);
   return kind === undefined ? undefined : kind !== 'missing';
 }

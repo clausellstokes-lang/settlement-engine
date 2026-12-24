@@ -54,7 +54,7 @@ function opened(settlement = town, extra = {}) {
 const CRISIS = { kind: 'add-crisis', type: 'famine' };
 
 describe('the working copy in the server-forging build', () => {
-  it('each of the eight kinds is sent, and its step is the browser\'s own door\'s', async () => {
+  it('each of the twelve kinds is sent, and its step is the browser\'s own door\'s', async () => {
     for (const [settlement, change] of everyKind(town)) {
       const { get, set, row } = opened(settlement);
       const before = sent.length;

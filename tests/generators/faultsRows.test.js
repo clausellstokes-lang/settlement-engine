@@ -17,6 +17,10 @@ import { LUXURY_CLASS } from '../../src/data/tradeListDeclarations.js'; // FR20 
 import { DESC_LATE_SIBLINGS } from '../../src/data/institutionDescVariants.js';
 import { speakTierNoun } from '../../src/domain/display/stateProse/stateProseKernel.js';
 import { tierNounFor } from '../../src/domain/display/stateProse/weaveBlock.js';
+import { birthConfigWith } from '../helpers/bornUnderLawBefore.js';
+
+/** The settlements of the law before (2026-12-24): each was picked for a line that the new law tells of other settlements. */
+const bornWith = birthConfigWith(['r2r-city-39']);
 // RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: r2r-city-29 -> r2r-city-48
 
 const FAIR = 'Annual fair';
@@ -92,7 +96,7 @@ beforeAll(async () => {
   const { DEFAULT_CONFIG } = await import('../../src/store/configSlice.js');
   await boundary.loadGenerationLawPayloads();
   for (const [seed] of [...UNMET, ...MET, ...SIEGED, ...Q_UNMET, ...Q_MET]) {
-    BORN.set(seed, generateSettlementPipeline(boundary.birthConfig({ ...DEFAULT_CONFIG, ...configOf(seed) }), null, { seed, customContent: {} }));
+    BORN.set(seed, generateSettlementPipeline(bornWith({ ...DEFAULT_CONFIG, ...configOf(seed) }, seed), null, { seed, customContent: {} }));
   }
 }, 600_000);
 

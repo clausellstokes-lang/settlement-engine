@@ -98,7 +98,7 @@
  */
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { nativeSemanticName } from '../content/customContentSemanticAuthority.js';
-import { housesShortOf } from './houseInputAtHand.js';
+import { housesOnSpentGround, housesShortOf, worksTheGround } from './houseInputAtHand.js';
 import { canonExports, canonImports } from '../canonicalAccessors.js';
 import { crisisOf } from './crisisKind.js';
 import { houseDependenceOf } from '../../data/crisisDependence.js'; // BAR8-SCENES (item 1a): the dependence table's own reader (the lazy table houseInputAtHand.js reads)
@@ -158,6 +158,10 @@ export const GOOD_TRADES = Object.freeze({
   // SEAM-SCENES (item 2, 2026-11-17; the chair's TW1): the tanning pits at work: a tanner's or a leatherworker's house with its
   // hides (the page's own "Short of hides."), or leather on the Exports (a saddler or a furrier sews or sells it)
   leather: Object.freeze({ houses: Object.freeze(['tanner', 'tannery', 'tanners', 'leatherwork']), listed: /\bleather\b/i }),
+  // full pens and herds on the road: a house that keeps, drives or slaughters animals and has them (the livestock sense's own house words),
+  // or their goods on the Exports. "Hurdles and holding pens ... full and noisy." printed beside a common marked "Short of livestock."
+  livestock: Object.freeze({ houses: Object.freeze(['livestock', 'cattle', 'stockyard', 'shambles', 'slaughter', 'shepherd', 'drover', 'dairy farmer', 'common grazing', 'herd']),
+    listed: /\b(livestock|cattle|sheep|raw wool|dairy|cheese|mutton|beef)\b/i }),
 });
 
 /**
@@ -301,11 +305,14 @@ const rosterName = (inst) => String(/** @type {{ name?: unknown }} */ (inst)?.na
 
 /**
  * BAR8-SCENES (item 1a): IS THIS HOUSE AT WORK? Not marked short (the one fact, `housesShortOf`), not a house the siege
- * impairs (`impairedUnderSiege`), and (FAULTS-WATCH item 4 (a)) not a house the siege stops (`houseStoppedBySiege`).
+ * impairs (`impairedUnderSiege`), and (FAULTS-WATCH item 4 (a)) not a house the siege stops (`houseStoppedBySiege`). A house that wins
+ * from the ground is not at work where every ground of its own is used up, though the place may have enough of what it gave and the house
+ * bear no mark: the resources say the ground is used up, and no scene shows it busy.
  * @param {object} record @param {unknown} house a row of the live roster @param {{ has: (name: string) => boolean }} short the houses marked short (`housesShortOf`)
  * @returns {boolean}
  */
 function houseAtWork(record, house, short) {
+  if (housesOnSpentGround(record).has(rosterName(house)) && worksTheGround(idOfHouse(/** @type {{ catalogId?: unknown, name?: unknown }} */ (house)))) return false;
   return !short.has(rosterName(house)) && !impairedUnderSiege(record, house) && !houseStoppedBySiege(record, house);
 }
 

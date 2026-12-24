@@ -391,6 +391,8 @@ export const FACTION_RENAME_SURFACES = Object.freeze([
   // POINT 124e U2 (the thirteenth chair's ruling 124e-3; READER 124b's census): the edge's tension line names a power in prose
   { path: 'relationships[].tension', kind: 'prose', why: 'the tension line of a relationship edge can name a power through an end\'s title (the relationship card and the plot hooks print it); it follows only inside the edge\'s own end titles (124e-7 (c)); not a DM-editable field' },
   { path: 'townPlaces.unity[].power', kind: 'key', why: 'the points the unity of its people moved a power by, keyed by the power (people/unity.js)' },
+  { path: 'townPlaces.seats[].power', kind: 'key', why: 'whose seat a change took, so that the same person rules when it comes back (townEdit/seatKept.js)' },
+  { path: 'townPlaces.governments[].power', kind: 'key', why: 'whose government a maker changed, so that its ruler has their title again with the first one (townEdit/seatKept.js)' },
   { path: 'interSettlementRelationships[].factionName', kind: 'key', why: 'this settlement side of a neighbour link' },
   { path: 'interSettlementRelationships[].partnerFactionName', kind: 'key', why: 'the neighbour side of a link naming this faction' },
   { path: `${ROSTER}.desc`, kind: 'prose', why: 'the faction blurb names the faction' },
@@ -1261,8 +1263,10 @@ export function applyFactionRenameToSettlement(settlement, oldName, newName, opt
     }
   }
 
-  // 7c. The points the unity of its people moved each power by (people/unity.js), keyed by the power.
-  for (const row of listOf(isRecord(settlement.townPlaces) ? settlement.townPlaces.unity : null) || []) if (isRecord(row)) mark('townPlaces.unity[].power', rewriteKey(row, 'power', oldName, newName));
+  // 7c. The points the unity of its people moved each power by (people/unity.js), and who held a seat or a government before a change
+  // (townEdit/seatKept.js), keyed by the power.
+  const kept = isRecord(settlement.townPlaces) ? settlement.townPlaces : {};
+  for (const key of ['unity', 'seats', 'governments']) for (const row of listOf(kept[key]) || []) if (isRecord(row)) mark(`townPlaces.${key}[].power`, rewriteKey(row, 'power', oldName, newName));
 
   // 10-11. This save's own neighbour links.
   const links = listOf(settlement.interSettlementRelationships);

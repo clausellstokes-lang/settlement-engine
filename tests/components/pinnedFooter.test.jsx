@@ -55,7 +55,7 @@ import { CHROME_INSET_RULES, CHROME_INSET_STYLE_ID } from '../../src/lib/chromeI
 import LegalRibbonRow from '../../src/components/footer/LegalRibbonRow.jsx';
 import {
   ARROW_BARB_CLEAR, ARROW_CLEAR, ARROW_HANG, ARROW_VARS, BOTTOM_NAV_H, BOTTOM_NAV_H_VAR, CHROME, FOOTER_INSET, FOOTER_INSET_VAR,
-  FOOTER_LINKS_ATTR, FOOTER_TUCKED_BOTTOM, FOOTER_TUCK_VAR, HEADER_H, HEADER_HEIGHT_VAR, aboveBottomNav, aboveFooter,
+  FOOTER_LINKS_ATTR, FOOTER_TUCKED_BOTTOM, FOOTER_TUCK_VAR, HEADER_H, HEADER_HEIGHT_VAR, SP, aboveBottomNav, aboveFooter,
   bottomClearance,
 } from '../../src/components/theme.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
@@ -309,11 +309,13 @@ describe('(c) phones keep the in-flow footer; the landing hero letterboxes on de
     // ⚠ THE LETTERBOX REACHES THE PHONE (§934.27: the hero "fills the viewport between the
     // arrow header … and the bottom bar"). It used to fall through to index.css's 86vh,
     // which was right while five more scenes waited below the fold; with nothing below it,
-    // 14vh of page ground under the painting reads as a page that failed to load. The
-    // expression is the desktop one, and it resolves correctly on a phone because
-    // FOOTER_INSET is 0px here (arm (d) below) and BOTTOM_NAV_H is the bar plus its
-    // safe area.
-    expect(heroSection.style.minHeight).toBe(`calc(100vh - ${FOOTER_INSET} - ${BOTTOM_NAV_H})`);
+    // 14vh of page ground under the painting reads as a page that failed to load.
+    // RE-AIMED (2026-12-24): the desktop's expression left the bar's height, 45 px, of that same
+    // bare ground between the painting and the foot, since the page itself is the window high. On a
+    // phone the painting is therefore the whole window high and reaches the foot; the bar's height
+    // is kept as room beneath its words, so they stand where they stood.
+    expect(heroSection.style.minHeight).toBe('100vh');
+    expect(heroSection.style.paddingBottom).toBe(`calc(${SP.xxl}px + ${BOTTOM_NAV_H})`);
   });
 
   test('640 to 1023 px /terms: the footer lies in the flow with its desktop look, and the page clears the bottom bar', () => {

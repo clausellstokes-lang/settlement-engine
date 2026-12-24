@@ -34,12 +34,12 @@ describe('the sentences', () => {
     expect(none.map((why) => [priceReasonLine(why), priceReasonInPrint(why)]).filter(([a, b]) => a !== null || b !== null)).toEqual([]);
   });
 
-  it('every ware reads in each sentence that takes one, and a reason tells which ware it calls short', () => {
+  it('every ware reads in each sentence that takes one, and a reason tells which ware it calls short or brought in', () => {
     for (const [ware, noun] of Object.entries(WARE_NAMES)) {
       expect(['short', 'much', 'outside', 'want:famine'].map((c) => priceReasonLine(`${c}:${ware}`))).toEqual([`Short of ${noun}.`, `More ${noun} than needed.`, `Needs ${noun} from outside.`, `The famine raises demand for ${noun}.`]);
-      expect(wareCalledShort(`short:${ware}`)).toBe(noun);
+      expect([`short:${ware}`, `outside:${ware}`].map(wareCalledShort)).toEqual([noun, noun]);
     }
-    expect(['short', 'much:grain', 'few:healing', null].map(wareCalledShort)).toEqual([null, null, null, null]);
+    expect(['short', 'outside', 'much:grain', 'few:healing', null].map(wareCalledShort)).toEqual([null, null, null, null, null]);
   });
 });
 

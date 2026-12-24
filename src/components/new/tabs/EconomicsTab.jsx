@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react'; import { churchLineShown } from '../../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
-import { printedGroupingOf } from '../../../data/categoryVocabulary.js';
+import { printedGroupingOf } from '../../../data/categoryVocabulary.js'; import { usedTool } from '../../../lib/usage.js';
 import FilterChoice from '../../organic/FilterChoice.jsx';
 import '../../../styles/organicDevices.css';
 import '../../../styles/organicEconomicsLedger.css';
@@ -202,7 +202,7 @@ function LedgerFlows({ eco, town, offerAudience }) {
     <SectionFold head={`${LEDGER_HEADS['economics-flows']}${f.countWords}`} open={f.lackingCount > 0} id="economics-flows">
       <p data-blot-set className="lk-ledger-filters">
         {f.filters.map((x) => (
-          <FilterChoice key={x.key} chosen={flowFilter === x.key} onPick={() => setFlowFilter(x.key)}>{x.label}</FilterChoice>
+          <FilterChoice key={x.key} chosen={flowFilter === x.key} onPick={() => { if (flowFilter !== x.key) usedTool('page_filter', 'trade'); setFlowFilter(x.key); }}>{x.label}</FilterChoice>
         ))}
       </p>
       {fg.groups.map((g) => <React.Fragment key={g.label}>{g.label && <GroupLabel count={`(${g.members.length})`}>{g.label}</GroupLabel>}{g.members.map((m, k) => (m.svc ? <LedgerService key={k} svc={m.svc} town={town} /> : (() => { const { chain, at: i } = m; const line = f.lineOf.get(chain);
@@ -210,8 +210,8 @@ function LedgerFlows({ eco, town, offerAudience }) {
         const shown = chainPrintName(chain, town); const printed = printedName(shown.label);
         const facts = chainFlowFacts(chain, instNames, shown, town);
         const outs = chainOutputsOnCard(chain, town, { audience: offerAudience });
-        const needFirst = !fg.ordered.slice(0, i).some((prev) => chainNeedLine(prev, town));
-        const needLine = chainNeedLine(chain, town, needFirst);
+        const needsSaid = fg.ordered.slice(0, i).map((prev) => chainNeedLine(prev, town, false)).filter(Boolean);
+        const needLine = needsSaid.includes(chainNeedLine(chain, town, false)) ? '' : chainNeedLine(chain, town, needsSaid.length === 0); // two chains of one institution: its need is said once
         const lines = [
           ...((facts.resource || facts.importedUpstream.length > 0) ? [{ label: 'From', value: [facts.resource && `${printedName(facts.resource)}${facts.resourceDepleted ? ' (depleted)' : ''}`, ...facts.importedUpstream.map((imp) => `Import: ${imp}`)].filter(Boolean).join(' · ') }] : []),
           ...(facts.institutions.length > 0 ? [{ label: 'Via', value: townPrinted(orderByName(facts.institutions, (inst) => printedName(institutionDisplayNameShownIn(inst.name, /** @type {never} */ (town)))).map((inst) => `${printedName(institutionDisplayNameShownIn(inst.name, /** @type {never} */ (town)))}${inst.present ? '' : ' (missing)'}`).join(', ')) }] : []), // STAPLE BUILD 9 (N-43): a card that names no house prints no "Via" line
