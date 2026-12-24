@@ -7,7 +7,7 @@
 4. A kept card's line is stored as `words`, no longer `text`: a lane that writes or reads such a line follows.
 5. Green: this lane's cases, the import's, the download's, the Library's and the store's, both type checks, lint. A plant in the Library's file and one in the import each red their case; both taken out.
 6. Red, and red at f86e58faee too: presumedThings (2, the printed corpus; the strip ban is green), townRenameReachesCampaign (1), showingKeepsToItsOwn (3), and the walkers listed below.
-7. THE PICTURE: `npx vite --mode e2e`, sign in, forge a settlement and save it, open it from the Library, paste the lines under A WEEK OF CHANGES in the browser's console, then Notes, Chronicle, "Show" on Ysolde Marr.
+7. THE PICTURE: `npx vite --mode e2e`; in the browser's console the first line under A WEEK OF CHANGES (the mock maker), then reload; forge a settlement, save it, open it from the Library; the rest of those lines in the console; then Notes, Chronicle, "Show" on Ysolde Marr.
 
 ## REPORT
 1. Built: A to F. The Notes tab of a saved settlement has "Chronicle": the maker's own changes by day and time, a date range and the kinds at the top, a deleted card kept whole.
@@ -94,6 +94,8 @@
 
 ## A WEEK OF CHANGES (tried in the browser; it writes the first settlement of this browser's own Library)
 ```js
+localStorage.setItem('settlement_mock_auth', JSON.stringify({ user: { id: 'mock-chron', email: 'cartographer@example.test', user_metadata: {} }, session: { access_token: 'mock-token' }, tier: 'premium', role: 'user', displayName: 'Cartographer', isFounder: false, needsVerification: false, emailNotifications: true }));
+
 (() => { const K = 'dnd_settlement_saves', all = JSON.parse(localStorage.getItem(K)), r = all[0], t = r.settlement;
 const day = (n, h, m) => { const d = new Date(); d.setDate(d.getDate() - n); d.setHours(h, m, 0, 0); return d.toISOString(); };
 const [p, q] = t.npcs, [i, j] = t.institutions, f = t.powerStructure.factions[0];
