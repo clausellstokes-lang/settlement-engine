@@ -26,8 +26,8 @@ vi.mock('../../src/lib/dossierEdits.js', () => ({
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { everyDoorOver } from '../helpers/everyDoorCases.jsx';
-import { normalizeSettlement } from '../../src/domain/normalizeSettlement.js';
+import { openSettlement } from '../../src/domain/openSettlement.js';
 
-// a city as an account kept it before the government left the list of powers
+// a city as an account kept it before the government left the list of powers, opened by the one door every kept settlement comes in by
 const kept = JSON.parse(readFileSync(join(process.cwd(), 'tests/fixtures/crimeOldTown.probe-city-0.json'), 'utf8'));
-everyDoorOver('a settlement of an older shape', copy(normalizeSettlement(kept)), server, { without: ['rename-government'] }); // its merchants rule, and a power is renamed as a power
+everyDoorOver('a settlement of an older shape', copy(openSettlement(kept)), server, { without: ['rename-government'] }); // its merchants rule, and a power is renamed as a power
