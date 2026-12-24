@@ -35,7 +35,7 @@ beforeAll(async () => {
 afterEach(cleanup);
 
 const LINE = /Price: /;
-/** Every entry as search and the change log draw it: the row, and its element. @param {any} record @param {'owner' | 'player'} audience */
+/** Every entry as the search results draw it: the row, and its element. @param {any} record @param {'owner' | 'player'} audience */
 function entriesOf(record, audience) {
   const { services, b, sets } = serviceEntriesOf(record, audience);
   return Object.entries(services).flatMap(([kind, rows]) => rows.map((row) => {
