@@ -325,7 +325,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
     if (!name) { setRefused({ code: 'no_option' }); return; }
     shownNames.current.add(name);
     drop('name');
-    step({ kind: 'set-person-attribute', id: card.id, attribute: 'name', value: name });
+    step({ kind: 'set-person-attribute', id: card.id, attribute: 'name', value: name }); usedTool('town_page', 'name_rolled');
   };
   /** The role's line as the change carries it: a role of the simulator's (or the house's own face) by its words, else the maker's own words. */
   const roleChange = () => {
@@ -342,7 +342,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
     if (!name) { setRefused({ code: 'no_option' }); return; }
     setRefused(null);
     shownNames.current.add(name);
-    setTyped(name);
+    setTyped(name); usedTool('town_page', 'name_rolled');
   };
   const add = async () => {
     if (hash.unfinished()) return;

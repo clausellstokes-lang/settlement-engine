@@ -445,7 +445,7 @@ export function useGalleryPageState(routeSlug = null) {
     setFilters(current => ({ ...current, [key]: value }));
   }, []);
 
-  const clearFilters = useCallback(() => {
+  const clearFilters = useCallback(() => { usedTool('gallery', 'filter');
     setFilters({ ...EMPTY_GALLERY_FILTERS });
   }, []);
 
@@ -461,13 +461,13 @@ export function useGalleryPageState(routeSlug = null) {
     setActionError(null);
     setActionNotice(null);
     try {
-      const result = await toggleGalleryVote(item.id);
+      const result = await toggleGalleryVote(item.id); usedTool('shared_page', 'liked');
       setItems(current => current.map(row => row.id === item.id ? { ...row, netVotes: result.netVotes, voted: result.voted } : row));
       setDossier(current => current?.id === item.id
         ? { ...current, netVotes: result.netVotes, voteState: { netVotes: result.netVotes, voted: result.voted } }
         : current);
     } catch (err) {
-      setVoteFailedId(item.id);
+      setVoteFailedId(item.id); usedTool('shared_page', 'failed');
       // the settlement's own page has no card to stand under: its line stands at the page's head
       if (openSlugRef.current) setActionError(t('errors.voteSaveFail'));
     } finally {
@@ -490,13 +490,13 @@ export function useGalleryPageState(routeSlug = null) {
     setActionError(null);
     setActionNotice(null);
     try {
-      const result = await toggleGalleryReaction(item.id, reactionKey);
+      const result = await toggleGalleryReaction(item.id, reactionKey); usedTool('shared_page', 'phrase_picked');
       setItems(current => current.map(row => row.id === item.id ? { ...row, reactions: result.counts } : row));
       setDossier(current => current?.id === item.id
         ? { ...current, reactionState: result }
         : current);
     } catch (err) {
-      setActionError('Your pick was not saved. Try again.');
+      setActionError('Your pick was not saved. Try again.'); usedTool('shared_page', 'failed');
     } finally {
       setReactionBusyKey(null);
     }
@@ -514,10 +514,10 @@ export function useGalleryPageState(routeSlug = null) {
     setActionNotice(null);
     try {
       await reportGalleryDossier(item.id, reason, body);
-      setActionNotice('Report sent.');
+      setActionNotice('Report sent.'); usedTool('shared_page', 'reported');
       return true;
     } catch {
-      return false; // the form says it, once, beside its own press (NEW WORDS 4, row 238)
+      usedTool('shared_page', 'failed'); return false; // the form says it, once, beside its own press (NEW WORDS 4, row 238)
     } finally {
       setReportBusyId(null);
     }

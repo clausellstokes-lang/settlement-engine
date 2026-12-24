@@ -15,7 +15,7 @@ const VALUES = Object.freeze({
   resources: { left: 'Left to the forge' },
   // how a settlement stands (forgedValues.js :: BALANCE_VALUES); a word without a row here is printed as the site prints it
   dearer: SHARES, cheaper: SHARES, stopped: COUNTS, short: COUNTS, bought: COUNTS, conflicts: COUNTS,
-  top_price: { quarter_more: 'A quarter more', half_more: 'One and a half times' },
+  top_price: { less: 'Less than usual', quarter_more: 'A quarter more', half_more: 'One and a half times' },
   food: { deficit_active_famine: 'Active famine', import_dependent: 'Import-dependent' },
   defence: { well_defended: 'Well-defended' }, strongest: { labor: 'Labour' },
   lead: { far: 'Far ahead', alone: 'The only one' },

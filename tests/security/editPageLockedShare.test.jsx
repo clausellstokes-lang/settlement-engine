@@ -11,6 +11,8 @@
 import React, { act } from 'react';
 import { afterEach, beforeAll, beforeEach, describe, expect, test, vi } from 'vitest';
 import { cleanup, render, fireEvent, screen } from '@testing-library/react';
+const used = vi.hoisted(() => vi.fn()); // one press, one count
+vi.mock('../../src/lib/usage.js', async (orig) => ({ ...(await orig()), usedTool: used }));
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -102,8 +104,10 @@ describe('the door on a locked, shared town\'s card', () => {
     expect(document.querySelector('[data-sharing-ask]')).toBeNull();
     await press(stopPresses()[0]);
     held.next = Promise.resolve({ data: null, error: { message: 'zq refused' } });
+    used.mockClear();
     await press(stopPresses()[0]);
     await settle();
+    expect(used.mock.calls).toEqual([['shared_page', 'failed']]);
     expect(document.querySelector('[data-sharing-ask] [role="alert"]').textContent).toBe(SHARE_SETTINGS.stopFailed);
   });
 

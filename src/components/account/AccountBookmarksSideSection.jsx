@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { useId } from 'react'; import { usedTool } from '../../lib/usage.js';
 import { GOLD, INK, BODY, SP, FS, swatch } from '../theme.js';
 import { useStore } from '../../store/index.js';
 import { bookmarksSideOf } from '../../store/displayPrefsSlice.js';
@@ -27,7 +27,7 @@ export default function AccountBookmarksSideSection() {
         <legend style={{ fontSize: FS['14'], color: BODY, lineHeight: 1.5, padding: 0, marginBottom: SP.sm }}>Side</legend>
         {CHOICES.map(([value, words]) => (
           <label key={value} htmlFor={`${name}-${value}`} style={{ display: 'inline-flex', alignItems: 'center', gap: SP.sm, minHeight: 44, cursor: 'pointer', fontSize: FS['14'], color: INK }}>
-            <input type="radio" id={`${name}-${value}`} aria-label={words} name={name} value={value} checked={side === value} onChange={() => setSide(value)}
+            <input type="radio" id={`${name}-${value}`} aria-label={words} name={name} value={value} checked={side === value} onChange={() => { setSide(value); usedTool('account', 'bookmarks_side'); }}
               style={{ accentColor: GOLD, width: 18, height: 18, cursor: 'pointer', margin: 0 }} />
             {words}
           </label>

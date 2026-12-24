@@ -69,7 +69,7 @@ describe('the codes are what the pages print', () => {
       const below = prices.filter((p) => p === 'half' || p === 'a quarter less');
       const top = Object.keys(WORDS).filter((w) => above.includes(w)).pop();
       expect(prices.length - above.length - below.length, named(town)).toBe(prices.filter((p) => p === 'usual').length);
-      expect(balanceOf(town), named(town)).toMatchObject({ dearer: share(above.length, prices.length), cheaper: share(below.length, prices.length), top_price: top ? WORDS[/** @type {keyof typeof WORDS} */ (top)] : 'usual' });
+      expect(balanceOf(town), named(town)).toMatchObject({ dearer: share(above.length, prices.length), cheaper: share(below.length, prices.length), top_price: top ? WORDS[/** @type {keyof typeof WORDS} */ (top)] : prices.includes('usual') ? 'usual' : 'less' });
       tops.add(top);
     }
     expect(tops.size).toBeGreaterThan(2);
@@ -141,7 +141,7 @@ describe('the lists', () => {
     is('legitimacy', LEGITIMACY_BANDS.map((b) => b.label));
     is('strongest', Object.values(FACTION_ARCHETYPES));
     is('prosperity', FORGED_VALUES.prosperity);
-    expect(BALANCE_VALUES.top_price).toEqual(PRICE_STEPS.slice(PRICE_STEPS.indexOf('usual')));
+    expect(BALANCE_VALUES.top_price).toEqual(['less', ...PRICE_STEPS.slice(PRICE_STEPS.indexOf('usual'))]);
     // from low to high
     const rungs = BALANCE_VALUES.safety.map((code) => Object.entries(SAFETY_RUNG).find(([word]) => asCode(word) === code)?.[1]);
     expect(rungs).toEqual([...rungs].sort());

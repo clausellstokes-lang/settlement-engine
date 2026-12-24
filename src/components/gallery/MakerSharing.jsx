@@ -287,7 +287,7 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
       setAsking(null);
       await refresh();
     } catch (e) {
-      setAskFailed(shareErrorWords(e, W.newLinkFailed));
+      setAskFailed(shareErrorWords(e, W.newLinkFailed)); usedTool('shared_page', 'failed');
     } finally {
       if (live.current) setBusy(false);
     }
@@ -376,7 +376,7 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
       setAsking(null); usedTool('sharing', 'stopped');
       await refresh();
     } catch (e) {
-      setAskFailed(shareErrorWords(e, SHARE_SETTINGS.stopFailed));
+      setAskFailed(shareErrorWords(e, SHARE_SETTINGS.stopFailed)); usedTool('shared_page', 'failed');
     } finally {
       if (live.current) setBusy(false);
     }
@@ -436,7 +436,7 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
   const address = slug ? addressFor(slug) : null;
   const copy = () => {
     if (!address) return;
-    const say = (/** @type {'yes'|'no'} */ how) => {
+    const say = (/** @type {'yes'|'no'} */ how) => { usedTool('shared_page', how === 'yes' ? 'maker_copied' : 'failed');
       if (!live.current) return;
       setCopied(how);
       if (how === 'yes') setTimeout(() => { if (live.current) setCopied((c) => (c === 'yes' ? null : c)); }, 2000);

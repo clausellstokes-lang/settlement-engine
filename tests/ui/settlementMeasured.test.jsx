@@ -1,9 +1,10 @@
 /** @vitest-environment jsdom */
 /**
- * HOW A SETTLEMENT STANDS AFTER "CHANGE SETTLEMENT" AND "CHANGE RESOURCES": one settlement_measured at each Save, of the settlement as it was
+ * HOW A SETTLEMENT STANDS AFTER "CHANGE SETTLEMENT", "CHANGE RESOURCES" AND THE PAGE OF WHO AN INSTITUTION BACKS: one settlement_measured at each Save, of the settlement as it was
  * saved, beside the one place_changed; none at Cancel, none while Save has not succeeded, and an event that cannot be sent holds back no Save.
  */
-import { act, cleanup, fireEvent } from '@testing-library/react';
+import React from 'react';
+import { act, cleanup, fireEvent, render, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
 const sent = vi.hoisted(() => ({ events: /** @type {any[]} */ ([]), fails: false }));
@@ -17,6 +18,11 @@ const saving = vi.hoisted(() => ({ lands: true }));
 vi.mock('../../src/store/campaignSliceShared.js', async (importOriginal) => ({ ...(await importOriginal()), persistSaveUpdate: async () => saving.lands }));
 
 import { useStore } from '../../src/store/index.js';
+import TownAddingPage from '../../src/components/townPages/TownAddingPage.jsx';
+import DossierRail from '../../src/components/organic/DossierRail.jsx';
+import { EditKitContext, INERT_KIT } from '../../src/components/editKit/EditKitContext.jsx';
+import { offeredPointsOf } from '../../src/domain/townEdit/pushedPowers.js';
+import { liveInstitutions } from '../../src/domain/institutions/institutionRoster.js';
 import { balanceOf } from '../../src/lib/balanceCodes.js';
 import { actOf, atWidth, closed, forged, laySaved, named, openPage, row, saveReady } from './placePagesSupport.jsx';
 
@@ -44,6 +50,23 @@ describe('one event at a Save', () => {
     await saveReady(container);
     fireEvent.click(actOf(container, 'Save'));
     await closed(container);
+    await once();
+    expect(told('settlement_measured')[0]).toMatchObject({ moment: 'changed', size: 'town', ...balanceOf(row().settlement) });
+  }, 60_000);
+
+  test('of who an institution backs: the settlement with the push in it', async () => {
+    const house = liveInstitutions(row().settlement).map((/** @type {any} */ i) => i.name).find((name) => (offeredPointsOf(row().settlement, name)?.listed.length ?? 0) > 1);
+    const onClose = vi.fn();
+    const { container } = render(
+      <EditKitContext.Provider value={{ ...INERT_KIT, owner: true, editing: true }}>
+        <DossierRail name="Institutions" settlement={row().settlement}><TownAddingPage kind={`backs:${house}`} saveId="s1" onClose={onClose} /></DossierRail>
+      </EditKitContext.Provider>);
+    const slider = await vi.waitFor(() => { const at = within(container).getAllByRole('slider').find((s) => /** @type {any} */ (s).value === '0'); if (!at) throw new Error('not drawn yet'); return at; });
+    fireEvent.change(slider, { target: { value: '40' } });
+    expect(sent.events).toEqual([]);
+    await saveReady(container);
+    fireEvent.click(actOf(container, 'Save'));
+    await vi.waitFor(() => expect(onClose).toHaveBeenCalledTimes(1), { timeout: 20_000 });
     await once();
     expect(told('settlement_measured')[0]).toMatchObject({ moment: 'changed', size: 'town', ...balanceOf(row().settlement) });
   }, 60_000);

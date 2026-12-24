@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'; import { usedTool } from '../../lib/usage.js';
 import { peopleOfSize, peopleSuitSize, PLACE_FIELDS, placeOf, PLACE_ROUTES, PLACE_SIZES, PLACE_TERRAINS, PLACE_THREATS, routeSuitsLand } from '../../domain/townEdit/placeFit.js';
 import { PEOPLE_LABEL } from '../../copy/townFit.js';
 import { formatCount } from '../../domain/formatNumber.js';
@@ -118,7 +118,7 @@ export default function TownPlacePage({ saveId, onClose }) {
   const roll = async () => {
     const { drawFormName } = await import('../../lib/formName.js');
     const drawn = drawFormName(base?.config?.culture, newName ?? town);
-    setName(drawn.text);
+    setName(drawn.text); usedTool('town_page', 'name_rolled');
   };
 
   const moved = chosen.length > 0 || !!newName || waiting;
@@ -188,7 +188,7 @@ export default function TownPlacePage({ saveId, onClose }) {
                 <input type="number" className="tp-line-edit tp-people" aria-labelledby="tp-place-population-head" aria-describedby="tp-place-bounds" min={bounds?.min} max={bounds?.max} step={1} inputMode="numeric" disabled={off}
                   value={typed ?? String(at.population)} onChange={(e) => { setRested(false); setTyped(e.target.value); }}
                   onBlur={() => { setRested(true); if (typed !== null && sound) lay({ population: people }); }} />
-                <DieMark label={W.regeneratePopulation} onPress={() => layPeople(at.size, drawFormPeople(at.size, at.population))} disabled={off} />
+                <DieMark label={W.regeneratePopulation} onPress={() => { layPeople(at.size, drawFormPeople(at.size, at.population)); usedTool('town_page', 'people_rolled'); }} disabled={off} />
               </div>
               {bounds && <p id="tp-place-bounds" className={!sound && rested ? 'tp-warning' : 'tp-note'} role="status" data-town-bounds="" data-town-refusal={!sound && rested ? 'bad_population' : undefined}>{peopleOfSizeLine(sizeName(at.size), bounds)}</p>}
             </>

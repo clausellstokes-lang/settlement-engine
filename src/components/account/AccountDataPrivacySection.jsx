@@ -27,7 +27,7 @@
  * store slice, so that block is intentionally omitted (reported as an absent
  * back-end, not stubbed).
  */
-import { useCallback, useEffect, useRef, useState } from 'react'; import { endedAction } from '../../lib/usage.js';
+import { useCallback, useEffect, useRef, useState } from 'react'; import { endedAction, usedTool } from '../../lib/usage.js';
 import { downloadAccountExport, exportFailureLine } from '../../lib/accountData.js';
 import { holdsAnyDossierEntitlement } from '../../lib/dossierEntitlements.js';
 import { getMyOperatorServiceExport } from '../../lib/operatorMessageExport.js';
@@ -371,7 +371,7 @@ export default function AccountDataPrivacySection({
     setWipeError(null);
     try {
       if (confirmWipe === 'settlements' && typeof onDeleteAllSettlements === 'function') {
-        await onDeleteAllSettlements();
+        await onDeleteAllSettlements(); usedTool('account', 'all_settlements_deleted');
       } else if (confirmWipe === 'campaigns' && typeof onDeleteAllCampaigns === 'function') {
         await onDeleteAllCampaigns();
       }
@@ -380,7 +380,7 @@ export default function AccountDataPrivacySection({
       // The handler throws when a server-side delete fails (a partial wipe must
       // not report a clean success on a privacy surface). Surface the message and
       // keep the confirm panel open so the user can retry.
-      setWipeError(e?.message || 'Not everything was deleted. Try again.');
+      if (confirmWipe === 'settlements') usedTool('account', 'failed'); setWipeError(e?.message || 'Not everything was deleted. Try again.');
     } finally {
       setWipeBusy(false);
     }

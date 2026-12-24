@@ -1,4 +1,4 @@
-import { useState, useMemo, useDeferredValue } from 'react';
+import { useState, useMemo, useDeferredValue } from 'react'; import { usedTool } from '../lib/usage.js'; import { firstSinceForge } from './generate/formListCount.js';
 import {INSTITUTION_SERVICES} from '../data/tradeGoodsData';
 import ControlsStrip from './ControlsStrip.jsx';
 import { GOLD } from './theme.js';
@@ -114,7 +114,7 @@ export default function ServicesTogglePanel({ query = '' } = {}) {
   const tier = useStore(selectTierForGrid);
   const currentCatalog = useStore(selectCurrentCatalog);
   const servicesToggles = useStore(s => s.servicesToggles);
-  const onServiceToggle = useStore(s => s.toggleService);
+  const toggleService = useStore(s => s.toggleService); const count = () => { if (firstSinceForge('services')) usedTool('forge_form', 'change', { part: 'services' }); };
   const bulkSetServices = useStore(s => s.bulkSetServices);
   // SITE-PAGE CREATE Q, cure (a): the open houses and the filter are held by the fold, so they outlive a shut fold.
   const [expanded, setExpanded] = useFoldState('expanded', {});
@@ -153,7 +153,7 @@ export default function ServicesTogglePanel({ query = '' } = {}) {
     if (cur.forceExclude || (!cur.force && !cur.allow)) next = { allow:true,  force:false, forceExclude:false }; // exclude → allow
     else if (cur.force)         next = { allow:false, force:false, forceExclude:true  }; // force   → exclude
     else                        next = { allow:true,  force:true,  forceExclude:false }; // allow   → force
-    onServiceToggle(toggleKey(svcKey, svcName), next);
+    toggleService(toggleKey(svcKey, svcName), next); count();
   };
 
   // Bulk operations — one store action owns the write for the whole grid, the way
@@ -174,10 +174,10 @@ export default function ServicesTogglePanel({ query = '' } = {}) {
   const shownSpellings = () => new Set(Object.entries(servicesShown(instServiceMap, search, filterMode, servicesToggles))
     .flatMap(([svcKey, {catalogNames, services}]) => [svcKey, ...catalogNames]
       .flatMap(name => Object.keys(services).map(svcName => `${name}_service_${svcName}`))));
-  const bulkForce = () => bulkSetServices('force', narrowed ? shownKeys() : bulkKeys);
-  const bulkExclude = () => bulkSetServices('exclude', narrowed ? shownKeys() : bulkKeys);
+  const bulkForce = () => { bulkSetServices('force', narrowed ? shownKeys() : bulkKeys); count(); };
+  const bulkExclude = () => { bulkSetServices('exclude', narrowed ? shownKeys() : bulkKeys); count(); };
   const bulkReset = () => {
-    if (!narrowed) { bulkSetServices('reset'); return; }
+    count(); if (!narrowed) { bulkSetServices('reset'); return; }
     const gone = shownSpellings();
     setServiceToggles(Object.fromEntries(Object.entries(servicesToggles).filter(([k]) => !gone.has(k))));
   };

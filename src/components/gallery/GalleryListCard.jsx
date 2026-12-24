@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState } from 'react'; import { usedTool } from '../../lib/usage.js';
 import { t } from '../../copy/index.js';
 import { TIER_LABELS } from '../new/design.js';
 import { REACTION_VOCAB } from '../../data/galleryReactionVocab.js';
@@ -141,7 +141,7 @@ export default function GalleryListCard({ item, onOpen, onVote, voting, voteFail
   );
   const onShare = async () => {
     const r = await shareGalleryDossier({ slug: item.slug, name: item.name });
-    if (r.ok) { setShared(r.method); setTimeout(() => setShared(null), 1600); } else if (!r.cancelled) setShared('no');
+    if (r.ok) { usedTool('shared_page', 'link_passed'); setShared(r.method); setTimeout(() => setShared(null), 1600); } else if (!r.cancelled) { usedTool('shared_page', 'failed'); setShared('no'); }
   };
   const name = item.name || t('gallery.untitled');
   // The facts line (RULED-1 G3): "Town · River valley · population 141", parted as the Founding Worlds' line (GALLERY 12), the terrain in the filter's own word

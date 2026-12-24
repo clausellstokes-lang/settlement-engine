@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect, useRef, useDeferredValue } from 'react';
+import React, { useState, useMemo, useEffect, useRef, useDeferredValue } from 'react'; import { usedTool } from '../lib/usage.js'; import { firstSinceForge } from './generate/formListCount.js';
 import {filterCatalogForMagic} from '../domain/magicFilter.js';
 import ControlsStrip from './ControlsStrip.jsx';
 import Button from './primitives/Button.jsx';
@@ -353,7 +353,7 @@ export default function InstitutionalGrid({ query = '' } = {}) {
   const onToggle = (size, category, name, mode) => {
     if (mode === 'allow' || mode === 'clear') for (const k of forcesElsewhere(toggles, size, name)) toggleInstitution(k.size, k.category, k.name, 'clear');
     if (mode === 'allow' && !toggles[`${size}::${category}::${name}`]) toggleInstitution('all', category, name, 'clear');
-    else toggleInstitution(size, category, name, mode);
+    else toggleInstitution(size, category, name, mode); if (firstSinceForge('institutions')) usedTool('forge_form', 'change', { part: 'institutions' });
   };
   const onCategoryToggle = useStore(s => s.toggleCategory);
   const config = useStore(s => s.config);
@@ -398,7 +398,7 @@ export default function InstitutionalGrid({ query = '' } = {}) {
         .flatMap((name) => [`all::${category}::${name}`, ...forcesElsewhere(toggles, tier, name).map((k) => `${k.size}::${k.category}::${k.name}`)])));
       if (Object.keys(toggles).some((k) => gone.has(k))) setInstitutionToggles(Object.fromEntries(Object.entries(toggles).filter(([k]) => !gone.has(k))));
     }
-    bulkSetInstitutions(getter, tier, mode);
+    bulkSetInstitutions(getter, tier, mode); if (firstSinceForge('institutions')) usedTool('forge_form', 'change', { part: 'institutions' });
   };
   const onBulkForce = bulkOf('force');
   const onBulkExclude = bulkOf('exclude');

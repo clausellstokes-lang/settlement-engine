@@ -18,7 +18,7 @@
  * threading it through AccountPage — nothing here is shared page state.
  */
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react'; import { usedTool } from '../../lib/usage.js';
 import { t } from '../../copy/index.js';
 import { isConfigured } from '../../lib/supabase.js';
 import { auth as authService } from '../../lib/auth.js';
@@ -53,7 +53,7 @@ export function ReferralCard({ auth }) {
 
   async function copyId() {
     try {
-      await navigator.clipboard.writeText(accountNumber);
+      await navigator.clipboard.writeText(accountNumber); usedTool('account', 'id_copied');
       setCopied(true);
       clearTimeout(timerRef.current);
       timerRef.current = setTimeout(() => setCopied(false), 2000);
