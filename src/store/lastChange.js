@@ -19,12 +19,15 @@
  *   `addressBefore`: where the change gave the part another address with its new name, the one it had
  * @typedef {{ road: 'name', before: string, after: string }} NameHalf the settlement's name
  * @typedef {{ road: 'notes', before: Notes, after: Notes }} NotesHalf the DM's notes and the campaign notes, one pair
+ * @typedef {import('../domain/versions/wholeState.js').Whole} Whole
+ * @typedef {{ road: 'version', before: Whole, after: Whole, version: { at: string, name: string | null, kind: string } }} VersionHalf a restored version: both sides whole
  * @typedef {{ dmNotes: string, aiGuidance: string }} Notes
- * @typedef {RecordHalf | PartHalf | NameHalf | NotesHalf} Half
+ * @typedef {RecordHalf | PartHalf | NameHalf | NotesHalf | VersionHalf} Half
  * @typedef {{ saveId: string, ownerId: string | null, page: string, halves: Half[], undone: boolean, working: boolean, failed: boolean }} LastChange
  */
 import { isCanonSave } from '../domain/campaign/canon.js';
 import { readEdits } from '../domain/editKit/editEntry.js';
+import { rowInState } from '../domain/versions/wholeState.js';
 import { addressAt, rowOfSave, viewerOf } from './lastChangeReads.js';
 export { addressAt, rowOfSave, viewerOf };
 
@@ -66,6 +69,7 @@ export function holdsSide(half, side, row) {
   switch (half.road) {
     case 'record': return !isCanonSave(row) && isRecord(row.settlement) && (row.settlement === half[side] || same(unstamped(row.settlement), unstamped(half[side])));
     case 'part': return same(partEntriesOf(row.dossier_edits, addressAt(half, side)), half[side]);
+    case 'version': return rowInState(row, half[side]);
     case 'name': return String(row.settlement?.name || row.name || '') === half[side];
     default: return same(notesPairOf(row.aiData?.dossierNotes), half[side]);
   }
@@ -88,7 +92,8 @@ let together = null;
  * @param {() => any} get @param {(fn: (draft: any) => void) => void} set @param {string | number} saveId @param {Half} half
  */
 export function rememberChange(get, set, saveId, half) {
-  if (!('addressBefore' in half) && same(half.road === 'record' ? unstamped(half.before) : half.before, half.road === 'record' ? unstamped(half.after) : half.after)) return;
+  // a whole state is written only where it differs (store/wholeStateWrite.js), so it is always a change
+  if (half.road !== 'version' && !('addressBefore' in half) && same(half.road === 'record' ? unstamped(half.before) : half.before, half.road === 'record' ? unstamped(half.after) : half.after)) return;
   if (together) together.push(half);
   /** @type {LastChange} */
   const change = { saveId: String(saveId), ownerId: viewerOf(get()), page: pageNow, halves: together ? [...together] : [half], undone: false, working: false, failed: false };

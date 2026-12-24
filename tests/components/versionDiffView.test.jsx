@@ -3,51 +3,15 @@
  * versionDiffView.test.jsx — the side-by-side snapshot comparison (atlas queue
  * #18 BUILD).
  *
- * The comparison is only worth anything if it reads what the STORE actually
- * writes, so the load-bearing test here does not hand-roll a snapshot fixture:
- * it boots the real settlement slice, calls the real `recordSnapshot` twice
- * across a real edit, feeds the resulting saved entry through the real
- * `buildVersionTimeline`, and renders the view on what comes out. That path is
- * exactly where the payload-spelling defect lived (the store writes
- * `settlement`, the builder only read `snapshot`), and a fixture would have
- * agreed with the bug.
- *
  * The pure half (diffSnapshotFields) is tested directly on both registers it
  * covers: identity/scale fields and the authored prose paths.
  */
 
-import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import { describe, it, expect, afterEach } from 'vitest';
 import { render, screen, cleanup } from '@testing-library/react';
-import { create } from 'zustand';
-import { immer } from 'zustand/middleware/immer';
-
-vi.mock('../../src/lib/saves.js', () => ({
-  saves: {
-    update: vi.fn(() => Promise.resolve()),
-    isConfigured: false,
-  },
-}));
 
 import VersionDiffView, { diffSnapshotFields, fieldText } from '../../src/components/settlement/VersionDiffView.jsx';
-import { buildVersionTimeline } from '../../src/components/settlement/VersionsTab.jsx';
-import { createSettlementSlice } from '../../src/store/settlementSlice.js';
-
-const SAVE_ID = 'save-1';
-
-function makeStore() {
-  const useStore = create(immer((set, get, store) => createSettlementSlice(set, get, store)));
-  useStore.setState({
-    activeSaveId: SAVE_ID,
-    settlement: {
-      name: 'Hollowmere',
-      tier: 'town',
-      population: 2000,
-      arrivalScene: 'Mud to the ankle and a bell that will not stop.',
-    },
-    savedSettlements: [{ id: SAVE_ID, settlement: { name: 'Hollowmere' } }],
-  });
-  return useStore;
-}
+import { layVersion } from '../../src/domain/versions/layVersion.js';
 
 describe('diffSnapshotFields — the table half', () => {
   it('returns no rows for identical payloads', () => {
@@ -128,34 +92,15 @@ describe('VersionDiffView — rendering', () => {
   });
 });
 
-describe('VersionDiffView — against the REAL recordSnapshot payload shape', () => {
-  let useStore;
-  beforeEach(() => { useStore = makeStore(); });
+describe('VersionDiffView — against the payload the store lays', () => {
   afterEach(() => cleanup());
 
-  it('diffs two snapshots the store actually wrote, routed through buildVersionTimeline', () => {
-    useStore.getState().recordSnapshot({ saveId: SAVE_ID, kind: 'manual', label: 'Before the siege' });
-
-    // A real edit between the two checkpoints.
-    useStore.setState(s => { s.settlement.population = 1500; });
-
-    useStore.getState().recordSnapshot({ saveId: SAVE_ID, kind: 'manual', label: 'After the siege' });
-
-    const saveEntry = useStore.getState().savedSettlements.find(e => e.id === SAVE_ID);
-    expect(saveEntry.versionHistory).toHaveLength(2);
-
-    const entries = buildVersionTimeline(saveEntry);
-    const snaps = entries.filter(e => e.kind === 'snapshot');
-    expect(snaps).toHaveLength(2);
-    // The payload-spelling repair: the builder must surface the store's
-    // `settlement` payload, and must mark the entries comparable.
-    for (const s of snaps) {
-      expect(s.snapshot).toBeTruthy();
-      expect(s.comparable).toBe(true);
-    }
-
-    const before = snaps.find(s => s.label === 'Before the siege');
-    const after = snaps.find(s => s.label === 'After the siege');
+  // RE-AIMED 2026-12-24 (VERSIONS): the snapshots a store action wrote into the row are gone; a version's state as it is laid takes their place.
+  it('diffs a version as it is laid over a town with that town', () => {
+    const today = { id: 's1', name: 'Hollowmere', tier: 'town', settlement: { name: 'Hollowmere', tier: 'town', population: 1500, config: {} }, dossier_edits: [], aiData: {} };
+    const laid = layVersion({ data: { name: 'Hollowmere', tier: 'town', population: 2000, config: {} } }, today);
+    const before = { id: 'a', ts: '2024-03-01T00:00:00Z', label: 'Before the siege', snapshot: laid.settlement };
+    const after = { id: 'b', ts: '2024-03-10T00:00:00Z', label: 'After the siege', snapshot: today.settlement };
     expect(diffSnapshotFields(before.snapshot, after.snapshot)).toEqual([
       { path: 'population', label: 'Population', before: '2000', after: '1500' },
     ]);

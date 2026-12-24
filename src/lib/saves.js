@@ -903,6 +903,16 @@ async function supabaseUpdate(
   return null;
 }
 
+/**
+ * A WHOLE STATE LAID OVER A SAVED ROW IN ONE ACT (VERSIONS; lib/saveRestoreState.js, loaded with the press).
+ * @param {string} id @param {string} seen @param {import('../domain/versions/wholeState.js').Whole} state @param {import('./saveRestoreState.js').With} how
+ */
+async function supabaseRestoreState(id, seen, state, how) {
+  const { restoreState } = await import('./saveRestoreState.js');
+  return restoreState({ ownerOf: assertExpectedSupabaseOwner, stillOurs: assertSaveSessionCurrent, publicProseForRow, withPublicProse,
+    aiDataWithPublicProse, admit: admitSupabaseSavedSettlementRows }, id, seen, state, how);
+}
+
 // ── Save persistence owner/session fence ─────────────────────────────────────
 //
 // Keep this error contract local to the save service: callers branch on its
@@ -1193,6 +1203,8 @@ async function localDelete(id, expectedOwnerId = null, isSessionCurrent = null) 
     const saves = await localLoad();
     const existed = saves.some(save => String(save.id) === String(id));
     localWrite(saves.filter(save => String(save.id) !== String(id)));
+    // its Chronicle, kept beside it in this browser (lib/settlementChanges.js), goes with it
+    try { localStorage.removeItem(`sf_settlement_changes:${id}`); } catch { /* the browser's storage is closed: nothing of it was kept there */ }
     return existed ? id : null;
   });
 }
@@ -1307,6 +1319,8 @@ export const saves = {
   delete:   isConfigured ? supabaseDelete   : localDelete,
   count:    isConfigured ? supabaseCount    : localCount,
   reactivateFreeSettlement: isConfigured ? supabaseReactivateFreeSettlement : localReactivateFreeSettlement,
+  /** One whole state laid over a row in one act (VERSIONS); a library on this device alone keeps no versions. */
+  restoreState: isConfigured ? supabaseRestoreState : null,
   mutateBatch: isConfigured ? supabaseMutateBatch : localMutateBatch,
   /** Write entire saves array — only available in local mode. */
   writeAll: isConfigured ? null             : localWriteAll,
