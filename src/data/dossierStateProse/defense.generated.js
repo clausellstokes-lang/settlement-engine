@@ -1642,7 +1642,9 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
           "angle": "visitor",
           "marks": [
             "crisis: famine",
-            "no place debt"
+            "no place debt",
+            "dear any",
+            "prices steady"
           ],
           "text": "Food is dear and hard to find here, but whatever food reaches the town is bought: the money is there for it.",
           "slots": [],
@@ -10768,6 +10770,10 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "street",
+          "marks": [
+            "dear any",
+            "prices steady"
+          ],
           "text": "Everyone at {settlement} knows the town is too big for what reaches it: what it cannot make is scarce and dear, and a bad year would hit it hard.",
           "slots": [
             "settlement"

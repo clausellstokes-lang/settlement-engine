@@ -2,9 +2,9 @@
   "schema": "wiring-census/1",
   "stamp": {
     "files": {
-      "src/domain/display/stateProse/generalStateProse.js": "c5f577a65110c64bd54a3dde1c36f97c55a70426c39cd6fe9c5687ceae98d098",
+      "src/domain/display/stateProse/generalStateProse.js": "606bc8d3b0e5113d38808ea36a5b76ee2efa5c281b1b8c91a0517189b7806418",
       "src/domain/display/stateProse/powerStateProse.js": "86b51b017085251aeb94778e4d5d23fc564c2bb5275971560d31007c1caa74b9",
-      "src/domain/display/stateProse/economyStateProse.js": "0a1a7739942a0891c7450dce8d03ab0a5e135a0e85a506563497e041492ecb13",
+      "src/domain/display/stateProse/economyStateProse.js": "b1438ded71197b50c4e35e0211a03b00b00c0c4a668fa18f41946013eed0e1c5",
       "src/domain/display/stateProse/defenseStateProse.js": "a694b8f5e4a22f77411eb45603734878579e06ea42547bb4b1e58aae9eb2c726",
       "src/domain/display/stateProse/stressorsStateProse.js": "d7285fc93c9530ce6707394c3b18d2df4dbadf1a780797fef3edd9fa6d67e080",
       "src/domain/display/stateProse/warFaithStateProse.js": "e3c17afb8e07d402d4fb8b3a342d9d2c03bc958151b3bb3e0bcbe199eaedeac9",
@@ -18,7 +18,7 @@
       "src/domain/display/stateProse/stressorsStateProseCandidates.js": "ee0548fc8b662da76e4bf85a1fae30433e9f738277c774e16c6a7abd7fb93552",
       "src/domain/display/stateProse/warFaithStateProseCandidates.js": "b5b193dd2a2c83d077da5f82fd4a5fc5f5ad15a3b6a214725daf41ede442324b"
     },
-    "producerIndexFiles": 1769
+    "producerIndexFiles": 1781
   },
   "totals": {
     "pools": 861,
@@ -124,7 +124,7 @@
     "sourceTwoSourceRows": 10,
     "modifierRows": 0,
     "declaredColumnRows": 861,
-    "tablePools": 63
+    "tablePools": 64
   },
   "rows": [
     {
@@ -1931,6 +1931,7 @@
         "crisis: famine": 3,
         "crisis: indebted": 3,
         "crisis: occupied": 1,
+        "dear any": 1,
         "food: ≥ secure": 1,
         "no crisis": 2,
         "no crisis: debt": 4,
@@ -1939,6 +1940,7 @@
         "no crisis: occupied": 3,
         "no place debt": 9,
         "place debt": 1,
+        "prices steady": 1,
         "prosperity: ≥ moderate": 1,
         "prosperity: ≥ poor": 1
       },
@@ -11524,7 +11526,10 @@
         "twoSource": false
       },
       "declares": [],
-      "lineDeclares": {},
+      "lineDeclares": {
+        "dear any": 1,
+        "prices steady": 1
+      },
       "undeclared": 0,
       "crisisScoped": false
     },
@@ -11994,7 +11999,8 @@
         "crisis: indebted": 1,
         "no crisis: indebted": 2,
         "no hunger": 1,
-        "no place debt": 2
+        "no place debt": 2,
+        "prices steady": 1
       },
       "undeclared": 0,
       "crisisScoped": true
@@ -23393,7 +23399,8 @@
         "crisis: any": 3,
         "market": 1,
         "no crisis: hunger": 2,
-        "no crisis: indebted": 2
+        "no crisis: indebted": 2,
+        "prices steady": 1
       },
       "undeclared": 0,
       "crisisScoped": true
@@ -25124,6 +25131,7 @@
       ],
       "lineDeclares": {
         "crisis: any": 4,
+        "dear food": 1,
         "institution: granary": 2,
         "no crisis: hunger": 2
       },
@@ -25944,6 +25952,7 @@
       },
       "declares": [],
       "lineDeclares": {
+        "dear: bread": 1,
         "market": 1
       },
       "undeclared": 3,
@@ -29488,6 +29497,7 @@
       "declares": [],
       "lineDeclares": {
         "crisis: any": 4,
+        "dear: bread": 1,
         "institution: granary": 1,
         "no crisis: hunger": 1
       },
@@ -38888,6 +38898,7 @@
       },
       "declares": [],
       "lineDeclares": {
+        "dear food": 1,
         "institution: granary": 2,
         "market": 2,
         "tier: >= village": 1
@@ -42410,7 +42421,9 @@
       "declares": [
         "crisis: under_siege"
       ],
-      "lineDeclares": {},
+      "lineDeclares": {
+        "dear food": 1
+      },
       "undeclared": 0,
       "crisisScoped": false
     },
@@ -42479,6 +42492,7 @@
         "crisis: famine"
       ],
       "lineDeclares": {
+        "dear food": 1,
         "tier: ≥ village": 1
       },
       "undeclared": 0,
@@ -42616,7 +42630,9 @@
       "declares": [
         "crisis: famine"
       ],
-      "lineDeclares": {},
+      "lineDeclares": {
+        "dear food": 1
+      },
       "undeclared": 0,
       "crisisScoped": false
     },
@@ -54622,7 +54638,7 @@
       "name": "ARRIVAL_SENSES",
       "drawKind": "R",
       "drawSite": "src/generators/narrative/arrivalScene.js:150-165 chooseSense (pickRandom over keys within one point of best) then :283-2",
-      "lines": 413,
+      "lines": 417,
       "declares": [],
       "lineDeclares": {
         "church": 3,
@@ -54640,7 +54656,7 @@
         "failed: livestock": 2,
         "fish": 12,
         "institution: mill": 3,
-        "institution: smith": 19,
+        "institution: smith": 22,
         "iron at hand": 1,
         "market": 12,
         "navigable": 6,
@@ -54652,7 +54668,9 @@
         "no enchanting": 1,
         "no failed: livestock": 3,
         "no iron at hand": 1,
+        "no market": 1,
         "no route: isolated": 1,
+        "no tier: ≥ town": 3,
         "no timber reaches the saws": 3,
         "no trade at work: arcane": 7,
         "no trade at work: charcoal kilns": 1,
@@ -54715,6 +54733,7 @@
       "lines": 42,
       "declares": [],
       "lineDeclares": {
+        "dear food": 1,
         "guardPresence": 1,
         "market": 1,
         "no crisis: famine": 1,
@@ -54920,6 +54939,7 @@
         "no crisis: under_siege": 1,
         "no ruler: council": 2,
         "no ruler: elder": 2,
+        "no ruler: occupier": 2,
         "no war: peace": 2,
         "tier: >= town": 1,
         "tier: ≥ town": 1,
@@ -54997,7 +55017,7 @@
       "name": "INSTITUTION_SERVICES",
       "drawKind": "R",
       "drawSite": "services/institutionServices.js:69/203 one _rng()<p roll per eligible definition (A-printed at serviceRollMaterializatio",
-      "lines": 1008,
+      "lines": 1009,
       "declares": [],
       "lineDeclares": {
         "coast": 2,
@@ -55028,7 +55048,7 @@
         "walls": 4,
         "watch": 6
       },
-      "undeclared": 915,
+      "undeclared": 916,
       "crisisScoped": false
     },
     {
@@ -55317,15 +55337,27 @@
       "crisisScoped": false
     },
     {
+      "id": "castWants.CRISIS_CAST_WANTS",
+      "module": "src/domain/crisis/castWants.js",
+      "name": "CRISIS_CAST_WANTS",
+      "drawKind": "H",
+      "drawSite": "castWants.js castWantOf (no rng draw), called by generators/people/crisisWants.js",
+      "lines": 84,
+      "declares": [],
+      "lineDeclares": {},
+      "undeclared": 84,
+      "crisisScoped": false
+    },
+    {
       "id": "tonightSheet.CAST_WANTS",
-      "module": "src/domain/summary/tonightSheet.js",
+      "module": "src/domain/crisis/castWants.js",
       "name": "CAST_WANTS",
       "drawKind": "H",
       "drawSite": "tonightSheet.js:98-102 castWantOf: pool[floor(castHash(personId, crisis, role) * n)] (no rng draw), called at :324",
-      "lines": 13,
+      "lines": 16,
       "declares": [],
       "lineDeclares": {},
-      "undeclared": 13,
+      "undeclared": 16,
       "crisisScoped": false
     },
     {

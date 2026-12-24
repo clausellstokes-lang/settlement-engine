@@ -592,6 +592,8 @@ const sha256 = (text) => createHash('sha256').update(text).digest('hex');
  * @type {ReadonlyArray<{pool: string, vid: number, from: string, to: string, ruling: string}>}
  */
 const WORD_CORRECTIONS = Object.freeze([
+  // the owner's order on prices of 2026-12-24: "dear" states a price on no page; "late" says what the road does
+  { pool: 'DS-GEN-6 :: isolated', vid: 3, from: '31a19c4ee19e9c01cfbedad992b9eae36aa68814ad61d77e70d799567cf84030', to: 'cecea35410a1d9ee4e7f6aba0cb7f2c9ab6fc89310d4a4b781e054cb2564eb25', ruling: 'the owner, 2026-12-24: the lines that state a price' },
   // R127 (the owner's word of 2026-12-23: every text pool in British spelling at its source, the -ize endings kept): 42 lines spelled anew in place
   { pool: 'DS-ECO-6 :: TIER: significant off-book activity (≥15)', vid: 6, from: '0563c1a6ffb99c921b015c1b0e01ceea5316b2495159ee7522a4bdb27b9eeb36', to: '01faaaebbb8ed36e5ebf022f0c01e94ae196e0e154afbc2ba7175f323bdf066c', ruling: 'R127, the owner, 2026-12-23' },
   { pool: 'DS-ECO-6 :: TIER: minor shadow activity (≥3)', vid: 1, from: '0a555bdea3852b463e2d61d030253ee23c5afdb2af769e437135debe99be0998', to: 'aa9f1d210f4f65f42e3f529bd0a9ba281679be4bd0b1092f555087e393173422', ruling: 'R127, the owner, 2026-12-23' },

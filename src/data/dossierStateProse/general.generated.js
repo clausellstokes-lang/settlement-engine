@@ -2641,7 +2641,8 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
           "angle": "visitor",
           "marks": [
             "no crisis: hunger",
-            "crisis: any"
+            "crisis: any",
+            "prices steady"
           ],
           "text": "Prices in {settlement} hold steady from one market to the next; the town is not living hand to mouth.",
           "slots": [
@@ -3532,7 +3533,8 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
         {
           "angle": "street",
           "marks": [
-            "crisis: any"
+            "crisis: any",
+            "dear food"
           ],
           "text": "The price of bread in {settlement} is watched, which it is not in a comfortable town.",
           "slots": [
@@ -5087,7 +5089,7 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
           "marks": [
             "deficit"
           ],
-          "text": "{settlement} is far from the trade roads and cannot feed itself; what the land does not give comes in dear, or not at all.",
+          "text": "{settlement} is far from the trade roads and cannot feed itself; what the land does not give comes in late, or not at all.",
           "slots": [
             "settlement"
           ],
@@ -5097,7 +5099,8 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
           "angle": "visitor",
           "marks": [
             "deficit",
-            "market"
+            "market",
+            "dear: bread"
           ],
           "text": "{settlement} buys the food it cannot grow, and the market shows it: bread here costs what meat costs elsewhere.",
           "slots": [
@@ -8557,7 +8560,8 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
         {
           "angle": "street",
           "marks": [
-            "crisis: any"
+            "crisis: any",
+            "dear: bread"
           ],
           "text": "Bread in {settlement} costs more each week, and people are counting.",
           "slots": [
