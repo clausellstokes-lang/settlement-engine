@@ -601,7 +601,7 @@ export const GENERATION_LAWS = Object.freeze({
       + 'every classified BIRTH mints it and no PREVIEW or re-derivation can. THE DIAL IS LIT since '
       + '2026-11-23 (the first deploy\'s finish line, which the owner left to the chair on '
       + '2026-11-22: both laws landed and lit; E30), in the same commit as the seat\'s law and never '
-      + 'before it (the chair\'s ruling 3), so the mint writes _fortuneLawVersion: 2 on every '
+      + 'before it (the chair\'s ruling 3), so the mint writes _fortuneLawVersion: 3 on every '
       + 'classified BIRTH and a new place\'s fortune and public standing are read against places of '
       + 'its own size; a saved place keeps the law it was born under. This row read "THE DIAL IS '
       + 'DARK, and that is the chair\'s ruling of 2026-11-20 10:33 UTC, not an omission" until that '

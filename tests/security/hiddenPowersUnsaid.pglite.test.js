@@ -3,6 +3,7 @@
  * A POWER ITS MAKER HIDES IS SPOKEN OF BY NO OTHER POWER'S LINE, and the house its own kind of government sits in leaves with it, on every
  * road a reader takes; every other sentence stands, and the whole share is the maker's own opening of everything. And (2026-12-23) what the town's
  * notes and its history say by a power's share follows the powers the page shows (domain/seat/crisisMovesUnsaid.js; migration 254).
+ * And (2026-12-24) neither do the prices and the wants a settlement stores by house (migration 264).
  */
 import { describe, it, expect, beforeAll } from 'vitest';
 import { PGLITE_BOOT_TIMEOUT_MS, T } from './makersOwnWordsBench.js';
@@ -42,9 +43,10 @@ describe('260: a hidden power is spoken of by no other power\'s line', () => {
 
   it('on every road: a hidden power in the seat or beside it is told by no row and no house; the whole share tells it', async () => {
     const seated = (holder, category, kind, house) => ({ name: 'Quill Ford', tier: 'town', population: 900,
-      institutions: [{ name: house, catalogId: house.toLowerCase().replace(/[^a-z]+/g, '_'), category: 'government' }, { name: 'The Old Chambers', catalogId: 'merchant_oligarchy', category: 'government' }, { name: 'Tallow Hall', catalogId: 'warehouse', category: 'economy' }].filter((h) => kind === 'merchant' || h.name !== 'The Old Chambers'),
+      institutions: [{ name: "Thieves' guild (powerful)", catalogId: 'thieves_guild_powerful', category: 'criminal' }, { name: house, catalogId: house.toLowerCase().replace(/[^a-z]+/g, '_'), category: 'government' }, { name: 'The Old Chambers', catalogId: 'merchant_oligarchy', category: 'government' }, { name: 'Tallow Hall', catalogId: 'warehouse', category: 'economy' }].filter((h) => kind === 'merchant' || h.name !== 'The Old Chambers'),
       availableServices: { legal: [{ name: 'A hearing', institution: house }, { name: 'A bed', institution: 'Tallow Hall' }] },
-      economicState: { compound: { inst: { names: [house, 'Tallow Hall'] } }, safetyProfile: { compound: { inst: { names: [house, 'Tallow Hall'] } } } },
+      economicState: { offerSteps: [house, "Thieves' guild (powerful)", 'Tallow Hall'].map((institution) => ({ name: 'A task', institution, step: 'double' })),
+        supplyMarks: [house, "Thieves' guild (powerful)", 'Tallow Hall'].map((h) => ({ house: h, state: 'short', wares: ['paper'] })), compound: { inst: { names: [house, 'Tallow Hall'] } }, safetyProfile: { compound: { inst: { names: [house, 'Tallow Hall'] } } } },
       npcs: [{ id: 'n1', name: 'Ana', role: 'Clerk', category: 'economy', institution: { kind: 'house', key: house, family: house, title: 'Clerk', veiled: false }, memberships: [] }],
       powerStructure: { governingName: holder, government: 'Holder Council', stability: 'Stable', conflicts: [], factionRelationships: [],
         seat: { v: 1, from: 'born', kind, sex: null, way: 'office', box: `${kind}.town.office`, name: 'Holder Council', title: 'Holder', desc: 'Holder words', modifier: null, modifiers: [], verdicts: null, officePart: 0, crisis: null, standing: null, folk: FOLK, why: null, vacant: false },
@@ -54,13 +56,15 @@ describe('260: a hidden power is spoken of by no other power\'s line', () => {
       const town = seated(holder, category, kind, house);
       expect(await server(town), holder).toEqual(page(town));
       await w.share(town);
-      const hidden = [house, 'The Old Chambers', 'arcane orders', 'sanctioned magic', town.powerStructure.factions[3].desc.slice('Own words. '.length)];
+      const hidden = [house, "Thieves' guild", 'The Old Chambers', 'arcane orders', 'sanctioned magic', town.powerStructure.factions[3].desc.slice('Own words. '.length)];
       const all = await w.served([]);
       for (const road of ROADS) {
         for (const t of hidden) expect(says(all[road], t), `${road} ${holder}: ${t}`).toBe(false);
         const r = all[road].data ?? all[road].dossier ?? all[road].settlement;
         expect(r.powerStructure.factions.map((f) => f.desc).filter((d) => d === 'Own words.').length, road).toBe(2);
         expect(r.institutions.map((h) => h.name), road).toEqual(['Tallow Hall']);
+        // 264: what a house's services cost and what it lacks is told of the houses the copy lists
+        expect([r.economicState.offerSteps.map((o) => o.institution), r.economicState.supplyMarks], road).toEqual([['Tallow Hall'], [{ house: 'Tallow Hall', state: 'short', wares: ['paper'] }]]);
       }
       await w.q('update public.settlements set gallery_share_dm = true where id = $1', [T]);
       const whole = await w.served([]);

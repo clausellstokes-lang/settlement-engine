@@ -177,16 +177,16 @@ export function computePublicLegitimacy(economicState, defenseLabel, tier, fortu
 // census cites above moves (the census keys this file by line).
 
 /**
- * Was this standing born under the fortune law (version 2)? `computePublicLegitimacy`'s fourth
+ * Was this standing born under the fortune law (version 2 or later)? `computePublicLegitimacy`'s fourth
  * argument is the law's version, handed by its one caller (`power/rulingStructure.js`, from
  * `resolveFortuneLawVersion(config)`), and read here through the law's closed reader: absent or
  * garbage is version 1, and under version 1 every line computes exactly as before the law. Under
- * version 2 the prosperity term reads the law's table, and the defence term and a calm safety label
+ * a later version the prosperity term reads the law's table, and the defence term and a calm safety label
  * are judged against the size's usual range (U5s); food, the base 50, the cuts and the bands are unchanged.
  * @param {unknown} fortuneLaw @returns {boolean}
  */
 function sizeRelativeStanding(fortuneLaw) {
-  return readFortuneLawVersion(fortuneLaw) === SIZE_RELATIVE_FORTUNE_LAW_VERSION;
+  return readFortuneLawVersion(fortuneLaw) >= SIZE_RELATIVE_FORTUNE_LAW_VERSION;
 }
 
 /** The prosperity term under the fortune law: the law's DRAFT table (equal to `PROSPERITY_CONTRIB`

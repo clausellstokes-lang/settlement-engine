@@ -57,7 +57,7 @@ const LAW_ONE_POINTS = Object.freeze({ ...STANDING.prosperityPoints, Poor: -10 }
 /** Every defence label the function can be handed: the ladder's, the contribution table's, and
  *  two it does not know. */
 const DEFENCE_LABELS = [...new Set([...BAND_ORDER, ...Object.keys(DEFENSE_CONTRIB)]), 'Moated', null];
-const GARBAGE = ['2', '1', NaN, 3, 0, -1, null, {}, [], true];
+const GARBAGE = ['2', '1', NaN, 4, 0, -1, null, {}, [], true];
 
 /** @param {string} prosperity @param {string} [safetyLabel] @param {string} [foodLabel] */
 const economyOf = (prosperity, safetyLabel = 'Moderate', foodLabel = 'Secure') => ({

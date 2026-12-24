@@ -270,7 +270,8 @@ describe('institution rename: the declared cascade over real pipeline saves', ()
     // 2026-11-09 ALLEGIANCE-CAR4: 39 -> 41 — the keyed goal's two house targets (`goal.intent.{short,long}.target.id`
     // where `kind === 'house'`, generators/people/goals.js), a house's roster name as the simulation's join.
     // 2026-12-23 R128 (81215189b0): 41 -> 43 — the house's own answer to a crisis, moved (`powerStructure.crisisMoves[].house`) or held back (`crisisHolds[].house`).
-    expect(exactRows.length, 'the exact rows are the 43 the packet, RUNG1B-F7, PEOPLE-5B, ALLEGIANCE-CAR1, ALLEGIANCE-CAR4 and R128 declare').toBe(43);
+    // 2026-12-24 the account of goods and services: 43 -> 45 — the house whose derived entry has a stored price (`economicState.offerSteps[].institution`), and the one that lacks a ware (`economicState.supplyMarks[].house`).
+    expect(exactRows.length, 'the exact rows are the 45 the packet, RUNG1B-F7, PEOPLE-5B, ALLEGIANCE-CAR1, ALLEGIANCE-CAR4, R128 and the account of goods declare').toBe(45);
     expect(exactRows.map((row) => row.path), 'the keyed goal\'s house targets are declared').toEqual(expect.arrayContaining(['npcs[].goal.intent.short.target.id', 'npcs[].goal.intent.long.target.id']));
     expect(exactRows.map((row) => row.path), 'the allegiance\'s house is declared, the retired ties are not').toEqual(expect.arrayContaining(['npcs[].allegiance.house']));
     expect(exactRows.filter((row) => row.path.includes('corruptTies')).map((row) => row.path)).toEqual([]);

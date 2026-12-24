@@ -207,7 +207,7 @@ describe('U5a (C) — the step starts from score - merits: run twice, the same',
   });
 
   it('under law 1 (no marker, 1, garbage) the record is returned untouched, not one key read past the law', () => {
-    for (const law of [null, 1, '2', 3]) {
+    for (const law of [null, 1, '2', 4]) {
       const rec = recordOf({ events: [catastrophe(2)], law });
       const text = JSON.stringify(rec);
       const out = settleMeritsOfRule(rec, SEAMS);

@@ -78,7 +78,7 @@ const OFF_LADDER = [
   'Controlled — Occupation Curfew', 'Tense — Plague + Active Siege', 'Controlled — Authoritarian',
   'Dangerous — Criminal Governance', 'very safe', 'Unheard-of',
 ];
-const GARBAGE = ['2', '1', NaN, 3, 0, -1, null, {}, [], true];
+const GARBAGE = ['2', '1', NaN, 4, 0, -1, null, {}, [], true];
 
 /** @param {string} prosperity @param {string|null} [safetyLabel] @param {string} [foodLabel] */
 const economyOf = (prosperity, safetyLabel = 'Moderate', foodLabel = 'Secure') => ({

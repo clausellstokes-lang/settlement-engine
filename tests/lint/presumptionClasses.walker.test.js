@@ -134,6 +134,7 @@ describe('the five arms, planted', () => {
       'src/data/economicData.js :: TRADE_DEPENDENCY_NEEDS :: resource,goods',
       'src/data/supplyLineTables.js :: UPSTREAM_IMPORT_LABELS :: goods,resource',
       'src/data/supplyGoods.js :: SUPPLY_GOODS :: goods,resource,outside,plenty',
+      'src/domain/display/wareNames.js :: WARE_NAMES :: goods,resource,outside,plenty,iron,animals',
       'src/generators/structuralValidator.js :: FUNDED_EMBATTLED :: office',
       'src/domain/display/printedNames.js :: OTHER_WORDS :: office',
       'src/domain/summary/settlementQuickGuide.js :: scopeAtSize :: size',

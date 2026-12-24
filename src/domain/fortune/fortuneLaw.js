@@ -6,7 +6,7 @@
  * seventh chair on 2026-11-20 at 10:33 UTC): a place's fortune (`prosperity.js`) and its public
  * standing (`factionDynamics.js :: computePublicLegitimacy`) are read against its OWN SIZE rather
  * than against a ladder that pays a place for being large. Version 2 is that law; version 1 is
- * every world before it. Nothing the law changes lives in this file except its one tuning table:
+ * every world before it; version 3 (2026-12-24) is version 2 with the account of goods and services. Nothing the law changes lives in this file except its one tuning table:
  * it answers which law a world was born under, and every behaviour of the build branches on that
  * answer through `isSizeRelativeFortune`, the one predicate U2 and U3 call.
  *
@@ -17,8 +17,8 @@
  *      is a law-1 world, and a law-1 world is byte-identical to one generated before this file
  *      existed. While the dial sits at the default, `newSettlementFortuneLaw()` returns an EMPTY
  *      object, so the create boundary spreads not one byte.
- *   2. A CLOSED MEMBERSHIP READ THAT FAILS CLOSED. Only the NUMBER 2 selects anything; absent,
- *      garbage, a string (even '2'), NaN, an unshipped v3 all read as 1. A marker is minted as a
+ *   2. A CLOSED MEMBERSHIP READ THAT FAILS CLOSED. Only the NUMBERS 2 and 3 select anything; absent,
+ *      garbage, a string (even '2'), NaN, an unshipped v4 all read as 1. A marker is minted as a
  *      number and nothing in the estate writes it as a string, so a string is a foreign value and
  *      is refused rather than interpreted.
  *   3. NO MIGRATION, DELIBERATELY. A WORLD BORN BEFORE THE LIGHT NEVER CHANGES: it never acquires
@@ -67,9 +67,10 @@
 export const FORTUNE_LAW_CONFIG_KEY = '_fortuneLawVersion';
 
 /** The fortune-law versions this build can generate under: 1 is the dormant default (absent
- *  means 1), 2 is the fortune law (fortune and standing read against the place's own size).
+ *  means 1), 2 is the fortune law (fortune and standing read against the place's own size), 3 is
+ *  that law with the account of goods and services (what everything costs, and the wealth it brings).
  *  @type {ReadonlyArray<number>} */
-export const FORTUNE_LAW_VERSIONS = Object.freeze([1, 2]);
+export const FORTUNE_LAW_VERSIONS = Object.freeze([1, 2, 3]);
 
 /** The default (dormant) fortune-law version: today's fortune, unchanged. */
 export const DEFAULT_FORTUNE_LAW_VERSION = FORTUNE_LAW_VERSIONS[0];
@@ -77,18 +78,21 @@ export const DEFAULT_FORTUNE_LAW_VERSION = FORTUNE_LAW_VERSIONS[0];
 /** The version the fortune law (fortune and standing relative to the place's size) runs under. */
 export const SIZE_RELATIVE_FORTUNE_LAW_VERSION = FORTUNE_LAW_VERSIONS[1];
 
-/** ⭐ THE ONE DIAL — the fortune law a NEWLY-created world mints under. AT THE DEFAULT: lighting
- *  it is the owner's word, never before the seat's law, and reverting is the same one line.
+/** The version that adds the account of goods and services (`domain/supply/goodsAccount.js`). */
+export const GOODS_ACCOUNT_LAW_VERSION = FORTUNE_LAW_VERSIONS[2];
+
+/** ⭐ THE ONE DIAL — the fortune law a NEWLY-created world mints under. Moving it is the owner's
+ *  word, never before the seat's law, and reverting is the same one line.
  *  The `@type {number}` is the living-content dial's earned lesson (TS2367 under the strict
  *  kernel the day that dial was lit): a dial's type is the SPACE of versions, never today's
  *  setting, so the mint's dormant comparison stays reachable when the dial moves.
  *  @type {number} */
-export const NEW_SETTLEMENT_FORTUNE_LAW_VERSION = SIZE_RELATIVE_FORTUNE_LAW_VERSION;
+export const NEW_SETTLEMENT_FORTUNE_LAW_VERSION = GOODS_ACCOUNT_LAW_VERSION;
 
 /**
  * ⭐ THE FORTUNE LAW'S ONE TUNING TABLE. EVERY VALUE IS A DRAFT, signed by none (the proposal's
  * sections 10 and 15; registered DRAFT in `tests/lint/.tuning-register.json`). Read only under
- * the law (version 2); a law-1 world never reads it.
+ * the law (version 2 and later); a law-1 world never reads it.
  *
  *   developmentFigure — replaces the tier bonus (0, 0, 0, 1, 1, 2) at every size: the pooled
  *     mean of the terms the rule removes, measured on the derivation set (seeds hxe).
@@ -198,20 +202,33 @@ const isBag = (value) => value !== null && typeof value === 'object';
  * @returns {number}
  */
 export function resolveFortuneLawVersion(configOrSettlement) {
-  if (!isBag(configOrSettlement)) return DEFAULT_FORTUNE_LAW_VERSION;
-  if (Object.hasOwn(configOrSettlement, FORTUNE_LAW_CONFIG_KEY)) {
-    return readFortuneLawVersion(configOrSettlement[FORTUNE_LAW_CONFIG_KEY]);
-  }
-  const { config, _config: echo } = configOrSettlement;
+  return readFortuneLawVersion(isBag(configOrSettlement) ? lawMarkOf(configOrSettlement) : undefined);
+}
+
+/** The mark as the world carries it, in the order above. @param {Record<string, unknown>} world @returns {unknown} */
+function lawMarkOf(world) {
+  if (Object.hasOwn(world, FORTUNE_LAW_CONFIG_KEY)) return world[FORTUNE_LAW_CONFIG_KEY];
+  const { config, _config: echo } = world;
   const bag = isBag(config) ? config : isBag(echo) ? echo : null;
-  return readFortuneLawVersion(bag?.[FORTUNE_LAW_CONFIG_KEY]);
+  return bag?.[FORTUNE_LAW_CONFIG_KEY];
 }
 
 /** Was this world born under the fortune law (fortune and standing read against its own size)?
  *  The one predicate U2 and U3 call.
  *  @param {unknown} configOrSettlement @returns {boolean} */
 export function isSizeRelativeFortune(configOrSettlement) {
-  return resolveFortuneLawVersion(configOrSettlement) === SIZE_RELATIVE_FORTUNE_LAW_VERSION;
+  return resolveFortuneLawVersion(configOrSettlement) >= SIZE_RELATIVE_FORTUNE_LAW_VERSION;
+}
+
+/**
+ * Does a settlement of this law state what its goods and services cost? True of every version after the size-relative one, so from
+ * version 3 on. An older one keeps the prosperity and the marks it was made with, and states no price.
+ * @param {unknown} versionOrSettlement the version, or a config or settlement, whose own mark is read
+ * @returns {boolean}
+ */
+export function hasGoodsAccount(versionOrSettlement) {
+  const version = isBag(versionOrSettlement) ? lawMarkOf(versionOrSettlement) : versionOrSettlement;
+  return readFortuneLawVersion(version) >= GOODS_ACCOUNT_LAW_VERSION;
 }
 
 /**
