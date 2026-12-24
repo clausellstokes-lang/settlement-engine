@@ -13,7 +13,7 @@ import EntityLink from '../primitives/EntityLink.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 import { useStore } from '../../store/index.js';
-import { flag } from '../../lib/flags.js';
+import { workbenchOpen } from '../dossier/settlementWorkbenchOpen.js';
 import { isEdited, getOriginalValue } from '../../domain/userEdits.js';
 import { entityAnchor, entityIdFor, normalizeNpcTraits } from '../../domain/dossier/entityLinks.js';
 import { useEntityFocus } from '../dossier/useEntityFocus.js';
@@ -439,7 +439,7 @@ export function NPCInlineCard({
       {!hasSubline && <CardVoice kind="person" id={personCardId(npc)} settlement={placeSettlement} inset={12} />}
       {open && (
         <div style={{padding:'0 12px 10px',borderTop:`1px solid ${color}15`}}>
-          {flag('settlementWorkbench') && canAuthorNpc && npc?.id != null && (
+          {workbenchOpen() && canAuthorNpc && npc?.id != null && (
             <div style={{display:'flex',justifyContent:'flex-end',marginTop:6}}>
               <Button variant="ghost" size="sm" onClick={() => focusEntity?.(String(npc.id))}>
                 Inspect person

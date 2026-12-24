@@ -12,7 +12,7 @@ import { useLiveAiCostResolver } from '../hooks/useLivePricing.js';
 import { navigate } from '../hooks/useRoute.js';
 import DossierSessionNotices from './dossier/DossierSessionNotices.jsx';
 import DossierActionBand from './dossier/DossierActionBand.jsx';
-import { flag } from '../lib/flags.js';
+import { flag } from '../lib/flags.js'; import { workbenchOpen } from './dossier/settlementWorkbenchOpen.js';
 import { t } from '../copy/index.js';
 import { Funnel, EVENTS } from '../lib/analytics.js';
 import { useDossierPage, pagePressed } from '../hooks/usePageCount.js';
@@ -890,7 +890,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
         )}
         {/* P106 / E-2 — Pending changes bar + cascade preview. Self-gates
             inside; renders nothing when no edits are queued. */}
-        {!flag('settlementWorkbench') && !publicDossier && !playerView && (
+        {!workbenchOpen() && !publicDossier && !playerView && (
           <Suspense fallback={null}><PendingChangesBar /></Suspense>
         )}
         {/* The dossier search (X-19b; its placeholder holds the row while the chunk loads), then the index of tabs (LOOK CHROME 1). */}
@@ -998,7 +998,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
           <style>{'@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }'}</style>
         </div></>)}
       </div>
-      <SettlementWorkbenchMount enabled={flag('settlementWorkbench') && !publicDossier && !playerView}
+      <SettlementWorkbenchMount enabled={workbenchOpen() && !publicDossier && !playerView}
         readOnly={readOnly && (!mapCanEdit || !npcAuthoringAllowed)} />
       {/* P142 / D-6 — Table View overlay. Rendered as a sibling of the dossier
           card so it takes over the full viewport. Gated on flag + the
