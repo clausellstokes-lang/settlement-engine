@@ -2,7 +2,8 @@
  * power/crisisBonds.js: THE HOUSES' ANSWERS ONCE THE PLACE HAS ITS PEOPLE (R129). The power step asks every house by its work and its trade
  * (`crisisFigures.js`), and the seat is decided on that. The people, their ties and the powers' quarrels are made after it; here each house
  * is asked again with them, by the same dice, and the powers' shares move by the difference in what the houses give, point for point as a
- * maker's slider moves them (`domain/townEdit/backsFeed.js`). Who holds the seat does not change: a ruler may stand weaker for it.
+ * maker's slider moves them (`domain/townEdit/backsFeed.js`). Who holds the seat does not change: a ruler may stand weaker for it. The end of
+ * every change asks the same, once everybody has their place (`domain/townEdit/placesAnew.js`).
  *
  * Draw-free. Under the grid's law alone; the settlement handed in is never changed.
  */
@@ -24,8 +25,17 @@ function supportOf(settlement) {
   return new Map([...sums].map(([name, v]) => [name, all > 0 ? (v / all) * 100 : 0]));
 }
 
-/** @template T @param {T} record @returns {T} */
-export function settleCrisisMoves(record) {
+/** What the rounding of two stored figures can take from a power against the ruler's. */
+const ROUNDED_AWAY = 2;
+
+/**
+ * @template T @param {T} record
+ * @param {{ again?: boolean }} [opts] again: the record's answers and figures were settled before, and its figures are whole numbers since. A power
+ *   that had its floor then has it still, unless it stands lower by more than the rounding took; else a figure rounded down would call every
+ *   institution out once more at a step that moved nothing.
+ * @returns {T}
+ */
+export function settleCrisisMoves(record, { again = false } = {}) {
   const settlement = /** @type {any} */ (record);
   const powers = settlement?.powerStructure;
   const crises = standingCrises(settlement?.stress);
@@ -53,10 +63,11 @@ export function settleCrisisMoves(record) {
       const ruler = factions.find((/** @type {any} */ f) => f.isGoverning === true);
       const rising = kinds.map((kind) => (kind === 'own' ? powerOfCrisis(factions, type) : factions.find((/** @type {any} */ f) => String(nameOf(f)) === leader(kind)))).filter(Boolean);
       const others = (/** @type {any} */ row) => factions.filter((/** @type {any} */ f) => f !== row && f.hidden !== true).map((/** @type {any} */ f) => f.power);
-      return !ruler || !rising.length || rising.some((f) => f === ruler || hasItsFloor(f.power, ruler.power, others(f)));
+      return !ruler || !rising.length || rising.some((f) => f === ruler || hasItsFloor(f.power + (again ? ROUNDED_AWAY : 0), ruler.power, others(f)));
     },
   }));
-  const held = crisisHolds.length ? { ...settlement, crisisHolds } : settlement;
+  const { crisisHolds: heldBack, ...bare } = settlement;
+  const held = crisisHolds.length ? { ...bare, crisisHolds } : heldBack === undefined ? settlement : bare;
   if (JSON.stringify(crisisMoves) === JSON.stringify(powers.crisisMoves || [])) return held;
   return { ...held, powerStructure: { ...rest, ...(crisisMoves.length ? { crisisMoves } : {}), factions: renormalizeFactionPower(sharesWith(crisisMoves)) } };
 }

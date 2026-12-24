@@ -45,6 +45,8 @@ const SEAT_WORDS = Object.freeze([
   ['the council works alongside them, not over them.', 'the hall works alongside them, not over them.'],
   ['expect council access in return.', 'expect access to the hall in return.'],
 ]);
+/** The seat's words in a power's line as the way of ruling has them: "the council" where a council or an assembly sits, "the hall" anywhere else. @param {string} desc @param {boolean} council @returns {string} */
+export const inSeatWords = (desc, council) => SEAT_WORDS.reduce((d, [said, twin]) => (council ? d.replace(twin, said) : d.replace(said, twin)), desc);
 /** SEAT-10 U6 (CS12, condition 4): the archetype's "...and expect council access in return." in both its seat words, which a
  * row that HOLDS the form does not print; cut at its sentence's own boundary, so the claim before it closes ("The
  * established merchants fund civic works."). A gate only: no word is authored. */

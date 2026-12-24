@@ -7,7 +7,7 @@
 import { wholeNameTest } from './wholeName.js';
 
 /** Parts that hold no words of a page, or the maker's own (read apart). */
-const NOT_WORDS = new Set(['config', 'simulationTrace', 'generationCoherenceReceipt', 'goneInstitutions', 'spatialLayout', 'customContentProvenance']);
+const NOT_WORDS = new Set(['config', 'simulationTrace', 'generationCoherenceReceipt', 'goneInstitutions', 'spatialLayout', 'customContentProvenance', 'townPlaces']);
 /** The maker's own words on the record. */
 const OWN = new Set(['_userEdits', 'userCanon', 'dmNotes']);
 /** A stored mark, not a word: one token of small letters with a joint ("grain_fields", "npc.trade.1"). */

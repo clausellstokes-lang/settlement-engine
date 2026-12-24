@@ -43,7 +43,7 @@ import { isOldPowerShape, keepOneDominant, powerLabelOf } from '../factions/powe
  */
 
 /** @typedef {{ kind: string, part: number, government: Government }} SeatCrisis */
-/** @typedef {{ power: string, kind: string, sex: string | null, officePart: number, government: Government }} StandingSeat */
+/** @typedef {{ power: string, kind: string, sex: string | null, officePart: number, government: Government, why?: SeatWhy | null }} StandingSeat  `why`: why it ruled */
 /** @typedef {{ seat: string | null, way: Array<{ key: string, years?: number }> }} SeatWhy */
 
 /**
@@ -396,7 +396,7 @@ export function withStandingBack(ps) {
   if (!decision || !back) return ps;
   return layGovernment(ps, {
     ...decision, ...back.government, power: back.power, kind: back.kind,
-    sex: /** @type {'male' | 'female' | null} */ (back.sex), officePart: back.officePart, crisis: null, standing: null, why: null,
+    sex: /** @type {'male' | 'female' | null} */ (back.sex), officePart: back.officePart, crisis: null, standing: null, why: back.why ?? null,
   });
 }
 

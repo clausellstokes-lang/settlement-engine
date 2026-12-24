@@ -524,7 +524,7 @@ export function publicVeiledRecordOf(settlement) {
   }
   // D-10a: the stamp's and the preview's record follow a role rewrite as the projection does; then FIGURES: every share a
   // players' page prints is a share of its rows (the ruling "TITLES, THEN FIGURES")
-  followRoleEditTitles(out, src); withoutPushLines(out, src); return withOfferStepsAsServed(withPrintedFigures(out)); // and no house's line of pushes (withoutPushLines)
+  delete out.townPlaces; followRoleEditTitles(out, src); withoutPushLines(out, src); return withOfferStepsAsServed(withPrintedFigures(out)); // and no house's line of pushes (withoutPushLines)
 }
 
 /**
@@ -599,7 +599,7 @@ export function toPublicSafe(settlement, { full = false, memberOverrides = null,
     delete clone.dmLayer;
     delete clone.decrees;
     // 217 (19; SERVER-VEIL 29): no reader's record carries the powers' wants, the full share included (217 :: _gallery_dm_full_json alike)
-    delete clone.crisisHolds; // nor the houses that hold back in a crisis: the maker's own (217 :: _gallery_dm_full_json alike)
+    delete clone.crisisHolds; delete clone.townPlaces; // nor the houses that hold back in a crisis, nor what the settlement remembers of its seats, ties and places: the maker's own (217 :: _gallery_dm_full_json alike)
     if (isPlainRecord(clone.economicState)) delete clone.economicState.factionWants; withoutCarriedShift(clone); // and no row's carried figure of the maker's pushes
     // 217 (13; SERVER-VEIL 18, the chair's E-69 point 2 (f)): a power's earlier names are the veil's own bookkeeping, served
     // on no road, the full share included (217 :: _gallery_dm_full_json alike); no page prints them

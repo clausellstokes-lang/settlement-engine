@@ -1,0 +1,119 @@
+/**
+ * seatKept.test.js: WHO HELD THE SEAT HOLDS IT AGAIN WHEN IT COMES BACK TO THEIR POWER. Another ruler chosen and the first one again; the
+ * Occupiers come and gone; a crisis in between; the holder gone meanwhile; somebody put first by hand. The person, what they were called, the
+ * government and its reasons, every power's figure and everybody's place are as they were; the door lists what moved; no reader is given it.
+ */
+import { beforeAll, describe, expect, test } from 'vitest';
+import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
+import { publicVeiledRecordOf, toPublicSafe } from '../../../src/domain/display/publicSafe.js';
+import { seatCandidatesOf } from '../../../src/domain/dossier/seatHolder.js';
+import { applyTownChange } from '../../../src/domain/townEdit/door.js';
+import { governmentChoicesOf } from '../../../src/domain/townEdit/governmentChoose.js';
+import { rulerChoicesOf } from '../../../src/domain/townEdit/rulerChoose.js';
+import { seatMemoryOf } from '../../../src/domain/townEdit/seatKept.js';
+
+const copy = (x) => JSON.parse(JSON.stringify(x));
+const forge = (settType, seed) => copy(generateSettlementPipeline({
+  ...birthConfig({ settType, selectedStressesRandom: false, selectedStresses: [] }), _seatLawVersion: 3,
+}, null, { seed, customContent: {} }));
+const change = (s, step) => {
+  const done = applyTownChange({ id: 'r', name: s.name, settlement: copy(s) }, step);
+  expect(done.ok, `${JSON.stringify(step)}: ${done.code}`).toBe(true);
+  return copy(done.town.settlement);
+};
+const choose = (s, power) => change(s, { kind: 'choose-ruler', power });
+const crisis = (s, type, add = true) => change(s, { kind: add ? 'add-crisis' : 'remove-crisis', type });
+const ruler = (s) => seatCandidatesOf(s)[0];
+const rules = (s) => s.powerStructure.governingName;
+const other = (s) => rulerChoicesOf(s).find((c) => !c.on).id;
+/** All that has to be as it was: the government, the figures, the people's places and names. */
+const standing = (s) => ({
+  government: [s.powerStructure.government, ...['way', 'box', 'name', 'title', 'kind'].map((key) => s.powerStructure.seat[key]), s.powerStructure.seat.folk.name, s.powerStructure.seat.why?.way],
+  reason: s.powerStructure.seat.why?.seat,
+  powers: s.powerStructure.factions.map((f) => [f.faction, f.power, f.isGoverning === true]),
+  people: s.npcs.map((p) => [p.id, p.role, p.title, p.institution, p.memberships, p.importance, p.structuralRank]),
+});
+
+/** @type {Array<[string, any]>} */
+let TOWNS;
+beforeAll(async () => {
+  await loadGenerationLawPayloads();
+  TOWNS = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'].flatMap((size) => [0, 1].map((n) => [`${size} ${n}`, forge(size, `seat-kept-${n}`)]));
+}, 120000);
+
+describe('the seat comes back', () => {
+  test('another ruler, and the first one again', () => {
+    for (const [at, s] of TOWNS) {
+      const away = choose(s, other(s));
+      expect(seatMemoryOf(away, rules(s)).id, at).toBe(ruler(s).id);
+      expect(rules(away), at).not.toBe(rules(s));
+      expect(standing(choose(away, rules(s))), at).toEqual(standing(s));
+    }
+  }, 120000);
+
+  test('the Occupiers come and gone, on their own and after two changes of ruler', () => {
+    for (const [at, s] of TOWNS) {
+      expect(standing(crisis(crisis(s, 'occupied'), 'occupied', false)), at).toEqual(standing(s));
+      const second = choose(s, other(s));
+      const freed = crisis(crisis(second, 'occupied'), 'occupied', false);
+      expect(standing(freed), `${at}, under ${rules(second)}`).toEqual(standing(second));
+      expect(standing(choose(freed, rules(s))), `${at}, ${rules(s)} again`).toEqual(standing(s));
+    }
+  }, 120000);
+
+  test('another government of the same power, and the first one again: its ruler has their title, and it has its reasons', () => {
+    let done = 0;
+    for (const [at, s] of TOWNS) {
+      const was = governmentChoicesOf(s).find((c) => c.on);
+      const next = governmentChoicesOf(s).find((c) => !c.on);
+      if (!was || !next) continue;
+      const govern = (/** @type {any} */ x, /** @type {any} */ c) => change(x, { kind: 'choose-government', name: c.id });
+      expect(standing(govern(govern(s, next), was)), at).toEqual(standing(s));
+      done += 1;
+    }
+    expect(done, 'NOT VACUOUS').toBeGreaterThan(9);
+  }, 120000);
+
+  test('the Elders, on the list again, have their part of the whole where the others have moved', () => {
+    let elders = 0;
+    for (const [at, s] of TOWNS.filter(([, x]) => x.powerStructure.seat.kind === 'government')) {
+      const part = (x) => x.powerStructure.factions.find((f) => f.faction === rules(s)).power;
+      const back = choose(crisis(choose(s, other(s)), 'famine'), rules(s));
+      expect(Math.abs(part(back) - part(crisis(s, 'famine'))), `${at}: the figure they have in the same famine without the change`).toBeLessThanOrEqual(1);
+      expect(back.powerStructure.factions.reduce((n, f) => n + f.power, 0), at).toBe(100);
+      elders += 1;
+    }
+    expect(elders).toBeGreaterThan(4);
+  }, 60000);
+});
+
+describe('what the memory never does', () => {
+  test('one who is gone is not brought back, and one a maker put first stays first', () => {
+    const [, s] = TOWNS.find(([at]) => at === 'town 0');
+    const power = rules(s);
+    const away = choose(s, other(s));
+    const gone = choose(change(away, { kind: 'remove-person', id: ruler(s).id }), power);
+    expect(gone.npcs.some((p) => p.id === ruler(s).id)).toBe(false);
+    expect(JSON.stringify(gone.townPlaces), 'the memory holds no word of them').not.toContain(ruler(s).id);
+    expect(JSON.stringify(away.townPlaces), 'anchored: it named them while they lived here').toContain(ruler(s).id);
+    expect(ruler(gone)?.id).toBeTruthy();
+    const held = copy(away);
+    const chosen = held.npcs.find((p) => p.id !== ruler(s).id && p.memberships.some((m) => m.power === power));
+    for (const p of held.npcs) p.memberships = p.memberships.map((m) => (m.power === power && m.rank === 1 ? { ...m, rank: null } : m));
+    chosen.memberships.find((m) => m.power === power).rank = 1;
+    chosen.handPlaces = [power];
+    expect(ruler(choose(held, power)).id).toBe(chosen.id);
+  });
+
+  test('no reader is given it', () => {
+    const [, s] = TOWNS.find(([at]) => at === 'city 0');
+    const crime = choose(choose(s, 'Organized Crime'), rules(s));
+    expect(seatMemoryOf(crime, 'Organized Crime').power, 'anchored: the maker\'s record holds it').toBe('Organized Crime');
+    for (const of of [toPublicSafe, (/** @type {any} */ x) => toPublicSafe(x, { full: true }), publicVeiledRecordOf]) {
+      const given = of(copy(crime));
+      expect(given.name, 'anchored: the copy is this settlement\'s').toBe(s.name);
+      expect(Object.keys(given)).not.toContain('townPlaces');
+    }
+  });
+});

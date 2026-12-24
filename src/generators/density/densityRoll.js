@@ -302,15 +302,11 @@ export function chooseSeats(rng, ordered, factionCount, doubledNiches, limits = 
   // contested — a doubled niche is TWO claimants on ONE seat, not a back door
   // for an unseated power. Non-governing first: a contested throne is the
   // succession machinery's story (§810.7), not the density roll's.
-  const doubled = [];
-  const pool = contestable();
-  const wanted = Math.max(0, Math.min(doubledBudget, pool.length));
+  // Each power has a draw of its own, by its name, and the lowest are contested: so another ruler, or a power that comes or goes, moves the
+  // second claimant of that power alone, and never swaps the others'.
   const nicheRng = rng.fork('niches');
-  for (let i = 0; i < wanted && pool.length; i += 1) {
-    const idx = Math.floor(nicheRng.random() * pool.length);
-    doubled.push(pool.splice(Math.min(idx, pool.length - 1), 1)[0].key);
-  }
-  doubled.sort();
+  const drawn = new Map(contestable().map((p) => [p.key, nicheRng.fork(p.key).random()]));
+  const doubled = [...drawn.keys()].sort((a, b) => Number(drawn.get(a)) - Number(drawn.get(b))).slice(0, Math.max(0, doubledBudget)).sort();
   return { seated, doubled, rival, bonusSeatTaken };
 }
 

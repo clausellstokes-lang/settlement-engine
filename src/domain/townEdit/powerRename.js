@@ -96,8 +96,8 @@ function apply(settlement, change) {
     const test = wholeNameTest(from);
     if (!test) continue;
     for (const [path, str] of stringsAt(settlement, '', [])) {
-      if (!test.test(str) || /\.formerNames\[\d+\]$/.test(path)) continue;
       const key = path.split(/[.[]/)[0];
+      if (!test.test(str) || key === 'townPlaces' || /\.formerNames\[\d+\]$/.test(path)) continue;
       left.push({ thing: { kind: 'power', name: to }, cause: NAME_HELD[key] ?? 'still_names_old', where: path });
     }
     if (list(settlement.neighbourNetwork).length || list(settlement.interSettlementRelationships).length) left.push({ thing: { kind: 'power', name: to }, cause: 'neighbour_links_name_old', where: 'neighbourNetwork' });

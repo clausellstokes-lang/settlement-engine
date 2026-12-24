@@ -359,7 +359,8 @@ describe('faction rename — the declared surface set', () => {
       // this fixture holds the object at `stress` and the array at `stressors`, and the
       // mirror below holds the other two homes, so every declared home is exercised.
       // RANKS (2026-12-24): what the unity of the power's people moved its figure by
-      townPlaces: { unity: [{ power: OLD, by: 1 }] },
+      // and whose seat, and whose government, a change took
+      townPlaces: { unity: [{ power: OLD, by: 1 }], seats: [{ power: OLD, id: null }], governments: [{ power: OLD, id: null }] },
       stress: { type: 'insurgency', cast: castFixture(OLD) },
       stressors: [{ type: 'insurgency', cast: castFixture(OLD) }],
     };

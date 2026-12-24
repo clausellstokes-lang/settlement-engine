@@ -520,8 +520,8 @@ function renameByTheSitesWriter(settlement, card, newName) {
   const test = wholeNameTest(bareName(oldName));
   if (test) {
     for (const [path, str] of stringsAt(settlement, '', [])) {
-      if (!test.test(str)) continue;
       const key = path.split(/[.[]/)[0];
+      if (!test.test(str) || key === 'townPlaces') continue;
       const at = /^npcs\[(\d+)\]/.exec(path);
       const thing = at ? { kind: 'person', id: String(rec(list(settlement.npcs)[Number(at[1])]).id) } : { kind: 'part', name: key };
       left.push({ thing, cause: NAME_HELD[key] ?? 'still_names_old', where: path });

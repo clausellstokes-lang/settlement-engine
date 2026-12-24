@@ -226,7 +226,7 @@ export function generateSettlementPipeline(config = {}, importedNeighbour = null
   if (finalCtx.settlement?.powerStructure) finalCtx.settlement = settleRulerPlace(finalCtx.settlement, PLACE_SEAMS); settleSeatWhyToRecord(finalCtx.settlement); // the seat's reason on the finished list; POWER LAW (unit 3; the chair's rulings of 15:14 and 15:34 UTC on 2026-12-20): after the last write of a share, before the relation rows are read; with its tail (point 4 (b))
   // TAIL-POWERS-B-2 (P19): a pair the conflicts hold at HIGH, called symbiotic or dependent, names the quarrel (draw-free)
   if (finalCtx.settlement?.powerStructure) finalCtx.settlement.powerStructure = powersAtTheEnd(finalCtx.settlement, { held: Object.hasOwn(/** @type {{ pins?: Record<string, unknown> }} */ (options).pins ?? {}, 'powerStructure') }); // and the grid's law: every tie, the word for stability and the levy's sentence on the finished record (power/tiesToday.js)
-  if (!Object.hasOwn(/** @type {{ pins?: Record<string, unknown> }} */ (options).pins ?? {}, 'npcs')) layCrisisWants(finalCtx.settlement); // a crisis in what its people want, on the finished record
+  settleCastsToRecord(finalCtx.settlement); if (!Object.hasOwn(/** @type {{ pins?: Record<string, unknown> }} */ (options).pins ?? {}, 'npcs')) layCrisisWants(finalCtx.settlement); // who a crisis touches, and that crisis in what they want, on the finished record
   settlePriceLines(finalCtx.settlement); // the stored sentences that state a price, on the stored prices; after the prices are worked
   if (typeof options.onComplete === 'function') {
     try { options.onComplete(finalCtx); } catch (e) { console.warn('[pipeline] onComplete threw:', e); }
@@ -660,7 +660,7 @@ export function regenNPCsPipeline(settlement, handedConfig, options = {}) {
     // dropped. It is re-derived here over the FINAL roster (the user's canon merged in) through the full generation's
     // own seam and ONE writer (narrativeGenerator.js :: withHallCapture → hallCapture.js :: writeHallCapture), from the
     // RECORD's power structure, re-reading the writer's own birth seed (`rederive`) — draw-free, so it moves no draw.
-    const hallStructure = withHallCapture({ ...settlement, config, npcs: goaledRoster }, goaledRoster, { rederive: true });
+    const anew = { ...settlement, config, npcs: goaledRoster }; titleAsHeld(anew); const hallStructure = withHallCapture(anew, goaledRoster, { rederive: true });
     const powerStructure = hallStructure ? withConflictRelations(hallStructure, drawnQuarrels) : hallStructure;
     /* SAMPLE CURES S6: the prominent tie is dealt anew among the people who stand, on a child stream of its own as at a birth; a phrase the maker wrote stays theirs */ const dealtTie = onStream(getActiveRng().fork('prominent-relationship'), () => genRelNarrative({ ...settlement, config, npcs: goaledRoster, relationships: finalRelationships })) ?? null; const ownPhrase = /** @type {any} */ (settlement)._userEdits?.['prominentRelationship.phrasing']; const prominentRelationship = ownPhrase && 'value' in ownPhrase ? { ...dealtTie, phrasing: ownPhrase.value } : dealtTie;
     // the record's trace keeps every other step's run; the subject's run is the regeneration's (re-stamped on the
@@ -795,8 +795,8 @@ export function regenHistoryPipeline(settlement, handedConfig, options = {}) {
   }
 }
 import { seatedRulerOf } from '../domain/seat/seatOffice.js'; // GOVERNMENT ONE 7: whose first the seat's person is; at the end, so no cited line moves
-import { personShownOf } from '../domain/seat/rulerTitleShown.js'; // R90: a sentence of a birth names the ruler by the official title
-import { settleCastToFinalShares } from '../domain/crisis/castAtFinalShares.js'; // the cast's words on a power's weight; at the end, so no cited line moves
+import { personShownOf } from '../domain/seat/rulerTitleShown.js'; import { titleAsHeld } from '../domain/seat/titleAsHeld.js'; // R90: a sentence of a birth names the ruler by the official title, in the ruler's form
+import { settleCastToFinalShares } from '../domain/crisis/castAtFinalShares.js'; import { settleCastsToRecord } from './people/crisisCastToday.js'; // the cast's words on a power's weight, and under the grid's law the cast read once more on the finished record; at the end, so no cited line moves
 import { layCrisisWants } from './people/crisisWants.js'; // what a crisis's people want because of it
 import { settlePriceLines } from './settlePriceLines.js'; // the sentences that state a price; at the end, so no cited line moves
 export const dealTroubleHooks = settleTroubleHooksToRecord; // a changed place deals a trouble's hooks again (domain/townEdit/houseWorking.js)

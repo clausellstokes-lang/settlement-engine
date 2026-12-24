@@ -13399,6 +13399,7 @@ export const NAMING_DATA = {
     blend: false,
     settlementPrefixes: [...WEST_AFRICAN_PEOPLES.hausa.prefixes, ...WEST_AFRICAN_PEOPLES.yoruba.prefixes],
     settlementSuffixes: [...WEST_AFRICAN_PEOPLES.hausa.suffixes, ...WEST_AFRICAN_PEOPLES.yoruba.suffixes],
+    refusedTowns: [...WEST_AFRICAN_PEOPLES.hausa.refusedTowns, ...WEST_AFRICAN_PEOPLES.yoruba.refusedTowns],
     maleNames: [...new Set([...peopleGivens(WEST_AFRICAN_PEOPLES.hausa, 'male'), ...peopleGivens(WEST_AFRICAN_PEOPLES.yoruba, 'male')])],
     femaleNames: [...new Set([...peopleGivens(WEST_AFRICAN_PEOPLES.hausa, 'female'), ...peopleGivens(WEST_AFRICAN_PEOPLES.yoruba, 'female')])],
     surnames: []
@@ -13410,6 +13411,7 @@ export const NAMING_DATA = {
     blend: false,
     settlementPrefixes: [...EAST_AFRICAN_PEOPLES.highland.prefixes],
     settlementSuffixes: [...EAST_AFRICAN_PEOPLES.highland.suffixes],
+    refusedTowns: [...EAST_AFRICAN_PEOPLES.highland.refusedTowns],
     maleNames: peopleGivens(EAST_AFRICAN_PEOPLES.highland, 'male'),
     femaleNames: peopleGivens(EAST_AFRICAN_PEOPLES.highland, 'female'),
     surnames: []

@@ -9,6 +9,7 @@ import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/dens
 import { applyTownChange } from '../../../src/domain/townEdit/door.js';
 import { seatCandidatesOf } from '../../../src/domain/dossier/seatHolder.js';
 import { rulerWordsOf } from '../../../src/domain/seat/rulerTitleShown.js';
+import { whyLineOf } from '../../../src/domain/seat/whyThisGovernment.js';
 import { layBox, openBoxesOf } from '../../../src/domain/townEdit/governmentChoose.js';
 import { unlistedDifferences } from '../../helpers/townEditProof.js';
 import { expectAbsentWithAnchor } from '../../helpers/anchoredNegatives.js';
@@ -120,6 +121,31 @@ describe('a crisis removed takes along what it brought', () => {
     expectAbsentWithAnchor(JSON.stringify(after.npcs), 'Occupiers', '"name"');
     expectAbsentWithAnchor(JSON.stringify(after.economicState), 'taxed by occupation', '"safetyProfile"');
     expect(ruler(after)).toBeTruthy();
+  });
+
+  test('an occupation that came and went: the same person holds the seat, for the same reason', () => {
+    let told = 0;
+    for (const size of ['hamlet', 'village', 'town', 'city', 'metropolis']) for (const n of [0, 1, 2]) {
+      const s = forge(size, `rm-came-and-went-${n}`);
+      const there = copy(change(s, { kind: 'add-crisis', type: 'occupied' }).town.settlement);
+      expect(marked(there)).toEqual(['The Occupiers']);
+      expect([there.townPlaces.seats.map((e) => e.id), there.powerStructure.seat.standing.why]).toEqual([[ruler(s).id], s.powerStructure.seat.why]);
+      const back = change(there, { kind: 'remove-crisis', type: 'occupied' }).town.settlement;
+      expect([marked(back), ruler(back).id, back.powerStructure.seat.why, back.powerStructure.seat.standing], `${size} ${n}`).toEqual([marked(s), ruler(s).id, s.powerStructure.seat.why, null]);
+      expect(whyLineOf(back)).toBe(whyLineOf(s));
+      if (whyLineOf(back)) told += 1;
+    }
+    expect(told).toBeGreaterThan(8);
+  }, 120000);
+
+  test('and the one a settlement was forged under: whoever rules after it has a reason', () => {
+    for (const size of ['hamlet', 'village', 'town', 'city']) {
+      const s = forge(size, 'rm-occupied', 'occupied');
+      const after = change(s, { kind: 'remove-crisis', type: 'occupied' }).town.settlement;
+      const { why } = after.powerStructure.seat;
+      expect(why.way, size).toEqual(s.powerStructure.seat.standing.why.way);
+      expect(why.seat === null || !!whyLineOf(after), `${size}: ${why.seat}`).toBe(true); // the facts give the reason, or there is none
+    }
   });
 
   test('a revolt\'s rebels', () => {

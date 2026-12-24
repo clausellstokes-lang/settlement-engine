@@ -4,7 +4,8 @@
  * type"). ONE STEP, `choose-government`, `{ kind, name }`: `name` is a name the power in the seat can have at this size, as the grid has it.
  *
  * WHAT MOVES: the seat's way, name, line, form and ruler's title, the verdicts of the box, and the reader's face of it (the folk's box of the
- * same way); the sentences that say the old name follow it. WHAT DOES NOT: who rules, any power's figure, any institution. The reasons
+ * same way); the sentences that say the old name follow it; every power weighs what it weighs under this government (`choiceWeighed.js`: what
+ * each institution owes a crown it does not owe a council). WHAT DOES NOT: who rules, any institution. The reasons
  * for the old way go: a maker's choice needs none. While a crisis's council governs, the choice is laid on the government that comes back;
  * whether one governs is told by the crises that stand and the power in the seat (`data/governmentGrid.js :: governmentOfCrisis`).
  *
@@ -24,6 +25,12 @@ import { withSeatTitle } from '../../data/seatTitles.js';
 import { peopleKeyOf } from '../../generators/people/peopleKeyOf.js';
 import { activeCrisisTypes } from '../facts/crisisKind.js';
 import { resolveSettlementCulture } from '../resolveCulture.js';
+import { boxOfSeat } from '../seat/titleAsHeld.js';
+import { seatCandidatesOf } from '../dossier/seatHolder.js';
+import { weighedUnder } from './choiceWeighed.js';
+import { governmentMemoryOf, wordsBack } from './seatKept.js';
+
+export { boxOfSeat };
 
 /** @typedef {Record<string, any>} Rec */
 /** @typedef {import('../../data/governmentGrid.js').GovernmentBox} GovernmentBox */
@@ -66,13 +73,6 @@ export function openBoxesOf(s) {
   return own.length ? own : openTo('folk'); // a power the grid has no row for at this size rules by the folk's ways, as a change of ruler lays it
 }
 
-/** The box the seat has: by its name; where a maker named it, by its line, or as the one box of its key. @param {Rec} seat @param {ReadonlyArray<Readonly<GovernmentBox>>} open */
-export function boxOfSeat(seat, open) {
-  const own = open.filter((b) => b.key === seat.box);
-  return own.find((b) => b.name === seat.name || b.femaleName === seat.name)
-    ?? own.find((b) => String(seat.desc ?? '').startsWith(b.line)) ?? (own.length === 1 ? own[0] : null);
-}
-
 /**
  * A box as this place's own government: its name in the ruler's form, its title in the word of the people here (`data/seatTitles.js`).
  * @param {Rec} s @param {Readonly<GovernmentBox>} box @param {'male' | 'female' | null} sex @returns {ReturnType<typeof governmentOfBox> & { first?: string }}
@@ -101,12 +101,13 @@ export function chosenGovernmentOf(settlement) {
 }
 
 /**
- * LAY A BOX ON THE SEAT, written on the record handed: the one writer of both choices (who rules, and by what government). Every figure stays.
+ * LAY A BOX ON THE SEAT, written on the record handed: the one writer of both choices (who rules, and by what government). It moves no figure.
  * @param {Rec} settlement @param {Readonly<GovernmentBox>} box
  * @param {{ desc?: unknown, box?: unknown, modifier?: unknown, modifiers?: unknown }} said the seat whose words of a crisis are carried on
  * @param {import('../seat/governmentRecord.js').SeatWhy | null} why
+ * @param {Readonly<GovernmentBox> | null} [face] the folk's box beside it, where the settlement remembers which it was
  */
-export function layBox(settlement, box, said, why) {
+export function layBox(settlement, box, said, why, face = null) {
   const sex = rulerSexOf(settlement);
   let ps = settlement.powerStructure;
   // A CRISIS'S GOVERNMENT IS LAID OR LIFTED BY THE CRISES THAT STAND and the power now in the seat, never by the one the seat held before
@@ -122,7 +123,7 @@ export function layBox(settlement, box, said, why) {
   const tail = was ? String(said.desc).slice(was.line.length) : '';
   /** @param {Readonly<GovernmentBox>} b */
   const laid = (b) => /** @type {any} */ ({ first: null, ...governmentHere(settlement, b, sex), desc: `${b.line}${tail}`, modifier: said.modifier ?? null, modifiers: said.modifiers ?? [] });
-  const folkBox = GOVERNMENT_BOXES.find((b) => b.power === 'folk' && b.way === box.way && b.name === box.name && b.tiers.includes(tier))
+  const folkBox = face ?? GOVERNMENT_BOXES.find((b) => b.power === 'folk' && b.way === box.way && b.name === box.name && b.tiers.includes(tier))
     ?? folkBoxFor({ tier, way: box.way, facts: gridFactsHere(settlement) });
   settlement.powerStructure = layGovernment(ps, {
     ...decision, ...laid(box), sex: boxHasTwoForms(box) ? sex : null, folk: laid(folkBox),
@@ -151,12 +152,16 @@ function powerLinesOf(before, after) {
   return lines;
 }
 
-/** The parts of the record a choice moved, as the door lists them. @param {Rec} before @param {Rec} after @param {string} field @returns {import('./delta.js').DeltaLine[]} */
-export function choiceDelta(before, after, field) {
+/**
+ * The parts of the record a choice moved, as the door lists them. @param {Rec} before @param {Rec} after @param {string} field
+ * @param {readonly string[]} [weighed] the parts that moved with the powers' weights; any other holds the old government's name
+ * @returns {import('./delta.js').DeltaLine[]}
+ */
+export function choiceDelta(before, after, field, weighed = []) {
   /** @type {import('./delta.js').DeltaLine[]} */
   const delta = [{ op: 'change', thing: { kind: 'part', name: 'powerStructure' }, field, cause: 'government_chosen' }, ...powerLinesOf(before, after)];
-  for (const key of Object.keys(after)) {
-    if (key !== 'powerStructure' && JSON.stringify(before[key]) !== JSON.stringify(after[key])) delta.push({ op: 'change', thing: { kind: 'part', name: key }, cause: 'name_followed' });
+  for (const key of new Set([...Object.keys(before), ...Object.keys(after)])) {
+    if (key !== 'powerStructure' && JSON.stringify(before[key]) !== JSON.stringify(after[key])) delta.push({ op: 'change', thing: { kind: 'part', name: key }, cause: weighed.includes(key) ? 'government_chosen' : 'name_followed' });
   }
   return delta;
 }
@@ -186,9 +191,15 @@ function apply(settlement, change) {
   // one born to a crown keeps it under another crown
   if (box.way !== 'crown' || old.way !== 'crown') settlement.npcs = /** @type {any} */ (rolesAfterTheSeat(settlement.npcs, { power: seatPowerOf(settlement), title: old.title ?? null })); // the old office's word leaves the ruler's card
   governmentNameFollows(settlement, old.name, chosen.name); // the sentences first, as a rename of the government has them
-  layBox(settlement, box, old, old.why ? { ...old.why, way: [] } : null);
-  if (box.way === 'crown' && old.way !== 'crown') settlement.npcs = /** @type {any} */ (crownedByHand(settlement.npcs, seatPowerOf(settlement)));
-  return { ok: true, settlement, delta: choiceDelta(before, settlement, 'government') };
+  // a government this power had before has its reasons again, the folk's beside it, and its ruler what they were called (seatKept.js)
+  const power = seatPowerOf(settlement);
+  const kept = governmentMemoryOf(settlement, power, box);
+  layBox(settlement, box, old, old.why ? { ...old.why, way: structuredClone(kept?.way ?? []) } : null, kept?.by.folk ? boxOfSeat(kept.by.folk, GOVERNMENT_BOXES.filter((b) => b.power === 'folk')) : null);
+  if (box.way === 'crown' && old.way !== 'crown') settlement.npcs = /** @type {any} */ (crownedByHand(settlement.npcs, power));
+  const holder = seatCandidatesOf(settlement)[0];
+  wordsBack(settlement, kept, holder && String(holder.id) === kept?.id ? holder : null);
+  const weighed = weighedUnder(before, settlement);
+  return { ok: true, settlement, delta: choiceDelta(before, settlement, 'government', weighed) };
 }
 
 export default { kind: CHOOSE_GOVERNMENT, apply };

@@ -5,9 +5,11 @@
  * THE SUM, for a member of the power P whose institution has the landed share s(P) in it:
  *   standing = given x loyalty x interests x ties
  *   given      what the institution gives the power (its share times its weight), with the criminals' push on a person in their pay
- *   loyalty    a quarter off, at most, for an institution whose largest share is another power's
- *   interests  a third off, at most, for an institution that also backs a power P stands in conflict with; the same in both
- *   ties       a fifth up or down, at most, by the person's own ties with the other members of P
+ *   loyalty    three quarters off, at most, for an institution whose largest share is another power's
+ *   interests  three quarters off, at most, for an institution that also backs a power P stands in conflict with, the nearer the two shares
+ *              the more; the same in both
+ *   ties       a third up or down, at most, by the person's own ties with the other members of P, for one who has at least two more friends
+ *              than foes there, or two more foes than friends: a single friendship or quarrel moves nobody
  *
  * ABOVE THE SUM stand four things alone: whoever holds the seat is first in the ruling power, a crisis's power keeps its speaker, a
  * noble house its lord, and a place the maker gave by hand stays. NOBODY LEADS TWO POWERS: they lead the one their institution gives
@@ -45,13 +47,13 @@ export const STANDING_TUNING = Object.freeze({
   /** what a house of no weight counts for */
   weightZeroHouse: 0.5,
   /** the most a loyalty elsewhere takes off */
-  loyalty: 1 / 4,
+  loyalty: 3 / 4,
   /** the most a competing interest takes off */
-  interests: 1 / 3,
-  /** the grade of a conflict that is not high */
-  gradeModerate: 2 / 3,
+  interests: 3 / 4,
   /** the most the ties move, up or down */
-  ties: 1 / 5,
+  ties: 1 / 3,
+  /** how many more friends than foes, or foes than friends, it takes before the ties count */
+  tiesFrom: 2,
   /** the sum of ties at which they count in full */
   tiesFull: 2,
 });
@@ -93,33 +95,32 @@ export function tieWorth(tie) {
 /** The part a loyalty elsewhere leaves. @param {number} share @param {number} largest @returns {number} */
 export const loyaltyOf = (share, largest) => (largest > 0 ? 1 - STANDING_TUNING.loyalty * (1 - Math.min(1, share / largest)) : 1);
 
-/** The grade of each conflict of the record, by its two powers in either order. @param {Rec} settlement @returns {(a: string, b: string) => number} */
-function gradesOf(settlement) {
+/** Do two powers of the record stand in conflict? @param {Rec} settlement @returns {(a: string, b: string) => boolean} */
+function conflictsOf(settlement) {
   const key = (/** @type {string} */ a, /** @type {string} */ b) => [a, b].sort().join('\u0000');
-  /** @type {Map<string, number>} */
-  const grades = new Map();
-  for (const c of list(settlement?.conflicts ?? settlement?.powerStructure?.conflicts)) {
-    if (!Array.isArray(c.parties) || c.parties.length !== 2) continue;
-    const pair = key(String(c.parties[0]), String(c.parties[1]));
-    grades.set(pair, Math.max(grades.get(pair) ?? 0, c.intensity === 'high' ? 1 : STANDING_TUNING.gradeModerate));
-  }
-  return (a, b) => grades.get(key(a, b)) ?? 0;
+  const pairs = new Set(list(settlement?.conflicts ?? settlement?.powerStructure?.conflicts)
+    .filter((c) => Array.isArray(c.parties) && c.parties.length === 2).map((c) => key(String(c.parties[0]), String(c.parties[1]))));
+  return (a, b) => pairs.has(key(a, b));
 }
 
-/** The part competing interests leave. @param {ReadonlyArray<Rec>} places the person's, with their shares @param {string} power @param {(a: string, b: string) => number} grade @returns {number} */
-export function interestsOf(places, power, grade) {
+/** The part competing interests leave. @param {ReadonlyArray<Rec>} places the person's, with their shares @param {string} power @param {(a: string, b: string) => boolean} opposed @returns {number} */
+export function interestsOf(places, power, opposed) {
   const mine = Number(places.find((m) => m.power === power)?.share) || 0;
   let most = 0;
   for (const other of places) {
     const share = Number(other.share) || 0;
-    if (other.power === power || !(share > 0) || !(mine > 0)) continue;
-    most = Math.max(most, (grade(power, String(other.power)) * Math.min(mine, share)) / Math.max(mine, share));
+    if (other.power === power || !(share > 0) || !(mine > 0) || !opposed(power, String(other.power))) continue;
+    most = Math.max(most, Math.min(mine, share) / Math.max(mine, share));
   }
   return 1 - STANDING_TUNING.interests * most;
 }
 
-/** The part a person's own ties make, from their sum. @param {number} sum @returns {number} */
-export const tiesPart = (sum) => 1 + STANDING_TUNING.ties * clamp(sum / STANDING_TUNING.tiesFull);
+/** The part a person's own ties make. @param {ReadonlyArray<number>} worths what each tie with a member counts for @returns {number} */
+export function tiesPart(worths) {
+  const more = worths.reduce((acc, worth) => acc + Math.sign(worth), 0);
+  const sum = worths.reduce((acc, worth) => acc + worth, 0);
+  return Math.abs(more) < STANDING_TUNING.tiesFrom ? 1 : 1 + STANDING_TUNING.ties * clamp(sum / STANDING_TUNING.tiesFull);
+}
 
 /** What a person's institution weighs: null for one who stands for a power itself. @param {Rec} card @returns {number | null} */
 function weightOf(card) {
@@ -143,7 +144,7 @@ export function standingsOf(settlement, people, ties, { givenAlone = false } = {
   const names = factions.map((f) => String(nameOf(/** @type {any} */ (f)) || '')).filter(Boolean);
   const criminal = new Set(factions.filter((f) => isCriminalPower(f)).map((f) => String(nameOf(/** @type {any} */ (f)))));
   const listed = new Set(names);
-  const grade = gradesOf(settlement);
+  const opposed = conflictsOf(settlement);
   const seed = String(settlement?._seed ?? '');
   /** @type {Map<string, Array<[string, number]>>} each person's ties: to whom, and what each is worth */
   const held = new Map();
@@ -173,8 +174,8 @@ export function standingsOf(settlement, people, ties, { givenAlone = false } = {
       const gives = givenBy(share, weight) * (criminal.has(String(m.power)) ? 1 : push);
       let standing = gives;
       if (!givenAlone) {
-        const sum = (held.get(String(card.id)) ?? []).reduce((acc, [other, worth]) => (placeIn(/** @type {Rec} */ (byId.get(other)), String(m.power)) ? acc + worth : acc), 0);
-        standing *= loyaltyOf(share, largest) * interestsOf(places, String(m.power), grade) * tiesPart(sum);
+        const worths = (held.get(String(card.id)) ?? []).filter(([other]) => placeIn(/** @type {Rec} */ (byId.get(other)), String(m.power))).map(([, worth]) => worth);
+        standing *= loyaltyOf(share, largest) * interestsOf(places, String(m.power), opposed) * tiesPart(worths);
       }
       line.push({ card, m, at, share, weight, gives, standing, key });
     }

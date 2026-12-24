@@ -398,7 +398,7 @@ export function withCaptureRelations(powerStructure, state) {
     if (!row || row.captureState === undefined || !Array.isArray(row.pair)) return row;
     const [a, b] = row.pair.map(byName);
     if (!a || !b) return row;
-    return a.isGoverning ? govCriminalRelation(a, b, state, publicLeg) : criminalMilitaryRelation(a, b, state, publicLeg);
+    return (isCrime(b) && !isCrime(a)) || (a.isGoverning && !isCrime(a)) ? govCriminalRelation(a, b, state, publicLeg) : criminalMilitaryRelation(a, b, state, publicLeg);
   });
   return { ...powerStructure, factionRelationships };
 }
@@ -1016,3 +1016,13 @@ const LEVY_SENTENCES = Object.freeze(/** @type {const} */ ([
   'The merchants have argued against every one of them, and nothing has been settled yet.',
   'The smaller traders say the rich ones are sparing themselves, and nothing has been settled yet.',
 ]));
+
+/**
+ * Are these the criminals, by the words the writer of the rows finds them by? Their place in a pair says what the row is: second beside the hall,
+ * first beside the soldiers. (By the seat, a hall whose ruler had changed since stood in the criminals' place, and they hunted it.)
+ * @param {{ faction?: unknown, category?: unknown }} row @returns {boolean}
+ */
+function isCrime(row) {
+  const said = [governmentMatchName(bornNameOf(String(row.faction || ''))), String(row.category || '')].map((words) => words.toLowerCase());
+  return ['thiev', 'criminal', 'underworld', 'shadow'].some((word) => said.some((words) => words.includes(word)));
+}

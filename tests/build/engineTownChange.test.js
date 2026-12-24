@@ -17,7 +17,7 @@ import { askServer, doorAnswer, serverAnswer, wakeTheServer } from '../helpers/t
 beforeAll(async () => { await loadGenerationLawPayloads(); await wakeTheServer(); }, 120_000);
 
 describe('the server\'s answer to a change is the browser\'s door\'s own', () => {
-  it('all ten kinds in a thorp, a town, a city and a metropolis, with no book and with one cut after every working', async () => {
+  it('all twelve kinds in a thorp, a town, a city and a metropolis, with no book and with one cut after every working', async () => {
     const failures = [];
     // seed-loop: collected; every kind runs at every size, and the roster is asserted once below
     const runs = ['thorp', 'town', 'city', 'metropolis'].flatMap((settType) => everyKind(bornAs({ settType }, `town-change-${settType}`)).map((run) => /** @type {const} */ ([settType, ...run])));

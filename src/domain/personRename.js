@@ -425,13 +425,14 @@ const stringsOf = (v, out = []) => {
  *      that say BY ID they mean him (`EDGE_END_KEYS`, `goalKeyedTo`: the cascade's own list, K12-S32).
  * The person's OWN present forms are no hit (his own words), and his own name's case or spacing variant is allowed where no other
  * card folds onto it. Pure.
- * @param {unknown} record the town's record at the door @param {{ aiSettlement?: unknown, aiDailyLife?: unknown } | null | undefined} copies the save's AI copy
+ * @param {unknown} whole the town's record at the door @param {{ aiSettlement?: unknown, aiDailyLife?: unknown } | null | undefined} copies the save's AI copy
  * @param {string} oldName @param {string} newName
  * @returns {{ name: string, held: boolean, holder: string, kind: string, readsAs?: boolean } | null} `readsAs`: the other
  *   card's name (`holder`) would read as the new name (the reverse door)
  */
-export function personNameRefusal(record, copies, oldName, newName) {
-  if (!record || typeof record !== 'object') return null;
+export function personNameRefusal(whole, copies, oldName, newName) {
+  if (!whole || typeof whole !== 'object') return null;
+  const { townPlaces: _kept, ...record } = /** @type {Record<string, unknown>} */ (whole); // whoever left with an institution keeps no name here (townEdit/houseKept.js)
   const from = text(oldName); const to = text(newName);
   if (!from || !to || from === to) return null;
   const rec = /** @type {{ npcs?: unknown }} */ (record);

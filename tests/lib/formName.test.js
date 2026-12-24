@@ -9,6 +9,7 @@ import { immer } from 'zustand/middleware/immer';
 import { drawFormName, traditionRolled } from '../../src/lib/formName.js';
 import { NAMING_DATA } from '../../src/data/namingData.js';
 import { NAME_FORM_ROWS } from '../../src/data/people/nameFormRows.js';
+import { joinTownHalves } from '../../src/data/people/townNameJoin.js';
 import { CHOSEN_CULTURES } from '../../src/domain/worldFactOptions.js';
 import { CULTURE_PROFILE_KEYS } from '../../src/domain/cultureProfiles.js';
 import { createPRNG } from '../../src/kernel/prng.js';
@@ -20,7 +21,6 @@ import { createConfigSlice, DEFAULT_CONFIG } from '../../src/store/configSlice.j
 import { createSettlementSlice } from '../../src/store/settlementSlice.js';
 
 const LIMIT = 25;
-const eq = (a, b) => `${a}${b}`;
 
 /** The forge's own first step, run for the tradition it rolls. */
 function rolledByTheForge(config, seed) {
@@ -60,7 +60,7 @@ describe('the seed carries a tradition left to chance', () => {
       for (const birth of ['people-0', 'people-1', 'people-2', 'people-3', 'people-4', 'people-5']) {
         const people = townBlockOf(culture, birth);
         const own = (h) => !tags[h] || tags[h] === people;
-        const of = new Set(pre.filter(own).flatMap((a) => suf.filter(own).map((b) => eq(a, b))));
+        const of = new Set(pre.filter(own).flatMap((a) => suf.filter(own).map((b) => joinTownHalves(a, b))));
         for (let k = 0; k < 40; k += 1) expect(of.has(townNameYielding(pre, suf, (k * 7) % pre.length, (k * 11) % suf.length, culture, null, undefined, birth))).toBe(true);
       }
     }
@@ -87,7 +87,7 @@ describe('no drawn name is longer than its line', () => {
   });
 
   test('never the same name twice running', () => {
-    for (const culture of ['random_culture', 'greek', 'east_african', 'mixed']) { // four names in all in the East-African lists
+    for (const culture of ['random_culture', 'greek', 'east_african', 'mixed']) {
       let last = '';
       for (let i = 0; i < 40; i += 1) { const { text } = drawFormName(culture, last); expect(text).toBeTruthy(); expect(text).not.toBe(last); last = text; }
     }

@@ -13,7 +13,7 @@
  * @enforced-by tests/domain/townEdit/removalKeepsTheSeat.test.js
  */
 import { decisionOf, layGovernment, seatPowerOf } from '../seat/governmentRecord.js';
-import { plainHolderOf, seatAfterCrisis } from '../seat/changeOfRuler.js';
+import { plainHolderOf, seatAfterCrisis, withCrisesRead } from '../seat/changeOfRuler.js';
 import { GOVERNMENT_BOXES, governmentOfCrisis } from '../../data/governmentGrid.js';
 import { projectPowerGenerationIntent } from '../../generators/power/economyReconciliation.js';
 
@@ -37,6 +37,17 @@ export function heldSeatOf(settlement, dropped = null) {
   if (!decision || decision.crisis || decision.standing || decision.from !== 'born') return decision;
   const now = governmentOfCrisis(stand, /** @type {any} */ (decision), decision.kind);
   return now ? { ...decision, crisis: { kind: now.kind, part: 0, government: now.government } } : decision;
+}
+
+/**
+ * The seat as the record holds it, under the crises that stand once a maker adds one: the same power by the same way (R89), with the government
+ * the crises give it where one of them is its own to raise. Null where the record names no seat, and where the Occupiers take it.
+ * @param {Rec} settlement @param {string} added the type of the crisis that comes @returns {SeatDecision | null}
+ */
+export function heldSeatUnder(settlement, added) {
+  const ps = settlement?.powerStructure;
+  if (added === 'occupied' || !ps?.seat || typeof ps.seat !== 'object') return null;
+  return decisionOf(withCrisesRead(ps, [...entriesOf(settlement.stress).map((e) => String(e.type ?? '')), added]));
 }
 
 /** A government's words with what the crises that stand say of whoever governs, in place of what was said. @param {Rec} government @param {{ modifiers: string[], tail: string }} said */

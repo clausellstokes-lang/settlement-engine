@@ -1,6 +1,6 @@
 /**
  * engineTownChangeForced.test.js: THE SAME, WITH EVERYTHING FORCED ON (EDIT SERVICE, 2026-12-23). The heaviest settlement the wizard can
- * ask for, held as tests/build/engineTownChange.test.js holds the others: each of the eight kinds with no book of workings and with a
+ * ask for, held as tests/build/engineTownChange.test.js holds the others: each of the twelve kinds with no book of workings and with a
  * book cut after every working, and no request larger than the function takes. A file of its own for its running time.
  */
 import { beforeAll, describe, expect, it } from 'vitest';
@@ -11,7 +11,7 @@ import { doorAnswer, serverAnswer, wakeTheServer } from '../helpers/townChangeSe
 beforeAll(async () => { await loadGenerationLawPayloads(); await wakeTheServer(); }, 120_000);
 
 describe('the server\'s answer to a change is the browser\'s door\'s own, with everything forced on', () => {
-  it('all eight kinds, whole and cut after every working, each request within the function\'s limit', async () => {
+  it('all twelve kinds, whole and cut after every working, each request within the function\'s limit', async () => {
     const failures = [];
     // seed-loop: collected; every kind runs, and the roster is asserted once below
     for (const [settlement, change] of everyKind(bornAs(forceAll(), 'deploy-check-heavy'))) {

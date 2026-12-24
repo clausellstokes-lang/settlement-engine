@@ -67,7 +67,10 @@ describe('any other change', () => {
   test('what a maker wrote of a power stays as they wrote it', () => {
     const s = copy(TOWN);
     applyUserEdit(rowOf(s, 'Merchants'), 'desc', 'They own the bridge, and everybody knows it.');
-    expect(rowOf(change(s, { kind: 'choose-ruler', power: 'Merchants' }).town.settlement, 'Merchants').desc).toBe('They own the bridge, and everybody knows it.');
+    const crisis = ['under_siege', 'famine', 'occupied'].find((c) => ![s.stress].flat().some((e) => e?.type === c));
+    for (const step of [{ kind: 'choose-ruler', power: 'Merchants' }, { kind: 'remove-institution', name: liveInstitutions(s)[3].name }, { kind: 'add-crisis', type: crisis }]) {
+      expect(rowOf(change(s, step).town.settlement, 'Merchants').desc, step.kind).toBe('They own the bridge, and everybody knows it.');
+    }
   });
   test('a step that moves no power touches no card, and an older law has none of this', () => {
     expect(powerCardsAnew(TOWN, TOWN)).toBe(TOWN);

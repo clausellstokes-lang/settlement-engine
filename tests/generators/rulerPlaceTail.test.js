@@ -40,6 +40,16 @@ describe('the tail re-runs the draw-free word-writers where the word moved', () 
     expect(json(withCaptureRelations(s.powerStructure, s.powerStructure.criminalCaptureState))).toBe(json(s.powerStructure));
   });
 
+  test('the hall\'s row stays the hall\'s where another power has the seat since: the criminals are the hunted ones, whoever rules', () => {
+    const row = (/** @type {string} */ faction, /** @type {string} */ category, /** @type {any} */ more = {}) => ({ faction, category, power: 20, ...more });
+    const factions = [row('Officials', 'government'), row('Merchant Guild Council', 'economy', { isGoverning: true }), row("Thieves' Guild", 'criminal'), row('Military/Guard', 'military')];
+    const pairs = [['Officials', "Thieves' Guild"], ["Thieves' Guild", 'Military/Guard']];
+    const { factionRelationships } = withCaptureRelations({ factions, factionRelationships: pairs.map((pair) => ({ pair, captureState: 'adversarial' })) }, 'adversarial');
+    expect(factionRelationships.map((/** @type {any} */ r) => r.pair)).toEqual(pairs);
+    expect(factionRelationships[0].narrative).toMatch(/^The Officials (?:is|are) hunting .*Thieves/);
+    expect(factionRelationships[1].narrative).toMatch(/^The (?:Military|Guard|Military\/Guard) (?:is|are) hunting .*Thieves/);
+  });
+
   test('the seat\'s line under a crisis: a village carried from Contested to Legitimacy Crisis takes its twin', () => {
     const s = made('village', 'c24-village-4');
     expect(s.powerStructure.publicLegitimacy.label).toBe('Legitimacy Crisis');

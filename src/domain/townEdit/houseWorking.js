@@ -124,6 +124,9 @@ function streamRoot(settlement) {
   return seed == null || seed === '' ? null : String(seed);
 }
 
+/** Where a record holds the powers' quarrels, and what each holds. @param {unknown} s @returns {Array<{ home: Rec, quarrels: unknown }>} */
+const homesOfQuarrels = (s) => [rec(s), rec(rec(s).powerStructure)].filter((home) => Array.isArray(home.conflicts)).map((home) => ({ home, quarrels: home.conflicts }));
+
 /**
  * Work the town over by the simulator's own functions, from the stored record, over `roster`.
  * THE TRADE LISTS HELD (the goods kinds, TC-1 point 6 (b), K-2): with `holdTradeLists`, the export and import lists
@@ -155,6 +158,8 @@ function workedAnew(settlement, roster, opts = {}) {
   let tradeLists = null;
   /** @type {unknown} */
   let crisisMade = null;
+  /** The quarrels as this working made them, at each of their homes. @type {ReturnType<typeof homesOfQuarrels>} */
+  let made = [];
   /** @param {string} name @param {Rec} ctx */
   const hold = (name, ctx) => {
     if (opts.holdTradeLists && isPlain(ctx.economicState)) {
@@ -194,12 +199,18 @@ function workedAnew(settlement, roster, opts = {}) {
       ctx.generationRepairs = copy(Array.isArray(receipt.repairs) ? receipt.repairs : []);
     }
     if (ROSTER_STEPS.includes(name)) ctx.institutions = copy(roster);
+    // the institutions are asked with the quarrels the record holds; what this working made of them is handed out as it was made (UNIT_RULES)
+    if (name === 'assembleSettlement' && isPlain(ctx.settlement) && Array.isArray(settlement.conflicts)) {
+      made = homesOfQuarrels(ctx.settlement);
+      for (const at of made) at.home.conflicts = copy(settlement.conflicts);
+    }
     if (name === SEAT_STEP) ctx._housesAreTheRecords = true; // the government a change brings about swaps no house of the settlement
-    if (name === SEAT_STEP && opts.holdSeat && ruledByTheGrid(config)) holdTheSeat(ctx, opts.holdSeat, !!opts.crisisDrop);
+    if (name === SEAT_STEP && opts.holdSeat && ruledByTheGrid(config)) holdTheSeat(ctx, opts.holdSeat, !!(opts.crisisDrop || opts.crisisAdd));
   };
   const options = { seed: streamRoot(settlement) ?? 'town-edit', customContent: {}, pins, onStep: hold, ...(opts.unweighed === true ? { unweighed: true } : {}) };
   // GOVERNMENT ONE 3: the town worked out again has the shape of the record it is laid beside, and the same power in its seat
   const again = rec(generateSettlementPipeline(copy(config), undefined, /** @type {Parameters<typeof generateSettlementPipeline>[2]} */ (options)));
+  for (const [i, { home }] of homesOfQuarrels(again).entries()) if (made[i]) home.conflicts = made[i].quarrels;
   const worked = rec(settlement.powerStructure).seat ? foldSeat(again, { twin: settlement }) : again;
   return opts.holdSeat ? keepTheSeat(worked, opts.holdSeat) : underMakersGovernment(worked, settlement);
 }
@@ -462,9 +473,26 @@ export function takeUnits(stored, first, second, lateRef = first, partList = WOR
     if (sameJson(first[part], second[part])) continue;
     const before = units.length;
     const next = takeValue(stored[part], first[part], second[part], lateRef[part], [part], units);
-    if (units.length > before && !sameJson(next, stored[part])) parts[part] = next;
+    if (units.length > before && !sameJson(next, stored[part])) parts[part] = part === 'powerStructure' ? withMakersWords(rec(stored[part]), rec(next)) : next;
   }
   return { parts, units };
+}
+
+/**
+ * WHAT A MAKER WROTE ON A POWER'S OWN ROW STAYS (userEdits.js): the list of powers is taken whole from a working, which knows no such words, so
+ * each edited field is laid back on the power of that name, with its mark.
+ * @template {Rec} T @param {Rec} stored the powers' part as the record holds it @param {T} taken as a working gives it @returns {T}
+ */
+export function withMakersWords(stored, taken) {
+  const rows = (/** @type {Rec} */ ps) => (Array.isArray(ps.factions) ? ps.factions.map(rec) : []);
+  const written = new Map(rows(stored).filter((f) => Object.keys(rec(f._userEdits)).length).map((f) => [String(f.faction ?? ''), f]));
+  if (!written.size || !rows(taken).some((f) => written.has(String(f.faction ?? '')) && !f._userEdits)) return taken;
+  return { ...taken, factions: rows(taken).map((f) => {
+    const own = f._userEdits ? undefined : written.get(String(f.faction ?? ''));
+    if (!own) return f;
+    const fields = new Set(['_userEdits', '_authored', ...Object.keys(rec(own._userEdits)).map((path) => path.split('.')[0])]);
+    return { ...f, ...Object.fromEntries([...fields].filter((key) => own[key] !== undefined).map((key) => [key, copy(own[key])])) };
+  }) };
 }
 
 /** The institutions the simulator placed after it worked the economy (H0): their names. @param {Rec} settlement */
@@ -481,11 +509,11 @@ export function lateInstitutions(settlement) {
  * @param {unknown[]} [lateRoster] where the first roster is not the stored order (a removal moves the named
  *   institution last), the stored roster, over which a third working is made for the `late` mark alone
  */
-export function pairedWorking(settlement, firstRoster, secondRoster, lateRoster) {
-  // a removal (it hands its late roster) holds the seat in every working; an add holds it only where the record's seat is not the
-  // simulator's own (a maker chose it, or a removal kept it), else the powers of one ruler would stand beside another's government
+export function pairedWorking(settlement, firstRoster, secondRoster, lateRoster, holds = !!lateRoster) {
+  // a removal (it hands its late roster) and the way back from one hold the seat in every working; an add holds it only where the record's seat
+  // is not the simulator's own (a maker chose it, or a removal kept it), else the powers of one ruler would stand beside another's government
   const seat = heldSeatOf(settlement);
-  const unheld = lateRoster ? null : weightSeam(workTown(settlement, firstRoster, { unweighed: true }));
+  const unheld = holds ? null : weightSeam(workTown(settlement, firstRoster, { unweighed: true }));
   const holdSeat = seat && (!unheld || seatDiffers(unheld, settlement)) ? seat : null;
   const first = unheld && !holdSeat ? unheld : weightSeam(workTown(settlement, firstRoster, { unweighed: true, holdSeat }));
   const second = weightSeam(workTown(settlement, secondRoster, { unweighed: true, holdSeat }));
@@ -545,8 +573,10 @@ export function withWorkings(answers, mayWork, run) {
   const mine = { answers: [...answers], mayWork, at: 0, short: false };
   book = mine;
   try {
-    const answer = run();
-    return { answer, short: mine.short, workings: mine.answers };
+    return { answer: run(), short: mine.short, workings: mine.answers };
+  } catch (fault) { // a working missing at the step's end, which no kind's refusal takes up (placesAnew.js)
+    if (!mine.short) throw fault;
+    return { answer: /** @type {any} */ (null), short: true, workings: mine.answers };
   } finally { book = was; }
 }
 
