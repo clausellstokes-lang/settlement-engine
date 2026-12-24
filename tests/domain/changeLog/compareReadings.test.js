@@ -130,3 +130,8 @@ it('a count inside a heading or a line is no change; a card named by a whole sen
   expect(moved({ o: [at('The right of the council to rule is questioned by all.')] }, { o: [at('The right of the council to rule is questioned by few.')] }).map((t) => [t.op, t.lines]))
     .toEqual([['change', [{ was: 'The right of the council to rule is questioned by all.', now: 'The right of the council to rule is questioned by few.' }]]]);
 });
+
+it('of a sentence that changed a clause the whole sentence is told, before and after', () => {
+  const [was, now] = ['city', 'hamlet'].map((size) => `Nobody thinks of the walls and gates as ornament; the ${size} knows what they are for and checks them.`);
+  expect(linesMoved([{ words: was }], [{ words: now }])).toEqual([{ was, now }]);
+});

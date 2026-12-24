@@ -42,6 +42,8 @@ export function likeness(a, b) {
 
 const SENTENCE = /[.!?](\s|$)/;
 const ITEM_MOST = 80;
+/** A line with a full stop is a list only where its items are no more than names: of a sentence, never a clause alone is told. */
+const NAME_WORDS = 4;
 /** The items of a list that stands in one line, or null where the line is no list. @param {string} words @param {ReadonlySet<string>} other the items of the other side, small @returns {string[] | null} */
 function itemsOf(words, other) {
   const bare = words.replace(/[.]$/, '');
@@ -51,7 +53,8 @@ function itemsOf(words, other) {
   const at = last.lastIndexOf(' and ');
   // the last "and" parts two items, but not inside a name the other side holds whole
   if (at > 0 && !other.has(low(last)) && (parts.length > 1 || other.has(low(last.slice(0, at))) || other.has(low(last.slice(at + 5))))) parts.splice(-1, 1, last.slice(0, at), last.slice(at + 5));
-  return parts.length && parts.every((p) => p.length <= ITEM_MOST) ? parts : null;
+  const stopped = bare !== words;
+  return parts.length && parts.every((p) => p.length <= ITEM_MOST && (!stopped || p.split(' ').length <= NAME_WORDS)) ? parts : null;
 }
 /** What of a list came and went; null where the two lines are not one list. @param {string} was @param {string} now @returns {{ gone: string[], came: string[] } | null} */
 export function listMoved(was, now) {
