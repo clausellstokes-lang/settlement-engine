@@ -73,6 +73,20 @@ export const USAGE_CODES = Object.freeze({
         blocked: 'Person blocked', reported: 'Message reported',
       },
     },
+    comments: {
+      name: 'Comments',
+      acts: {
+        posted: 'Comment posted', replied: 'Reply posted', deleted: 'Deleted', pinned: 'Pinned', unpinned: 'Unpinned', liked: 'Like, given or taken back', reported: 'Reported',
+        refused: 'Was refused', failed: 'Was not carried out',
+      },
+    },
+    shared_page: {
+      name: 'Shared settlement',
+      acts: {
+        liked: 'Like, given or taken back', phrase_picked: 'Phrase, picked or taken back', link_passed: 'Shared or copied its link', reported: 'Reported', maker_copied: 'Its maker copied the link',
+        cover_set: 'Cover image chosen', failed: 'Was not carried out',
+      },
+    },
     last_change: { name: 'Undo and Redo', acts: { undo: 'Undo', redo: 'Redo', failed: 'Was not carried out' } },
     dossier_search: { name: 'Search in a dossier', acts: { open: 'Began a search', found: 'Opened the best result', nothing_found: 'Nothing found' } },
     notes: { name: 'Notes', acts: { saved: 'Saved', failed: 'Not saved' } },
