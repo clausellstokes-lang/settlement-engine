@@ -2,6 +2,15 @@
 
 Two database changes: 265 (the Chronicle's own table) and 266 (a settlement's versions), with their registers and their proofs.
 
+## A RESTORE AND THE EYES, AS IT STANDS (lane/versions-closed-2026-12-24; where a line below says otherwise, this holds)
+
+- What a maker closed and has not opened again is closed after a restore, an undo and a redo, also where the card has another address or its address another card. Words that come back carry
+  the eye they had; a card that stands letter for letter keeps today's; a showing stays on the words it was made on (a person's, on that person).
+- In place of settlement_hides_kept: settlement_closed_cards, 30 days a row, one trigger. A list of hides that is full refuses the restore (SV413), and nothing is written.
+- The trigger never stops a save: where it fails, or past 2,000 cards, the settlement cannot tell for 30 days, and every card that comes back is closed.
+- Its price, a metropolis of 84 people (426 KB), test database, load 5, 11 saves each way: no hide 32 ms without and 31 with; 1: 69, 74; 50: 69, 76; 500: 69, 77; closed cards leaving at
+  50 and 500 hides: 69, 81 and 130, 156. A restore that closes all 287 cards: 0.1 seconds; with 2,000 cards kept, 2.6. 59 cases, 21 plants, each red.
+
 ## REPORT
 
 1. 265 and 266 stand on lane/tables-2026-12-24, each with every register, head and count, 264's missing wave too. Applied nowhere: the owner applies both by hand.

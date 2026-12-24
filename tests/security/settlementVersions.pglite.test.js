@@ -64,6 +64,8 @@ describe('266: a settlement\'s versions', () => {
   const eye = (/** @type {string} */ address, /** @type {boolean} */ closed) => as(MAKER, 'select public.set_dossier_eye($1, $2, $3)', [TOWN, address, closed]);
   /** The addresses closed on the row as it stands. */
   const shut = async () => (await q('select public._settlement_closed(gallery_member_overrides) as c from public.settlements where id = $1', [TOWN]))[0].c;
+  /** The addresses kept of the cards that left the row closed. */
+  const keptHides = async () => (await q('select address as a from public.settlement_closed_cards where settlement_id = $1 order by 1', [TOWN])).map((r) => r.a);
   const lay = async (/** @type {any} */ state, seen = /** @type {string | null} */ (null), who = /** @type {string | null} */ (MAKER), town_ = TOWN) =>
     (await as(who, 'select public.restore_settlement_state($1, $2, $3::jsonb) as r', [town_, seen ?? (await row(town_))?.seen ?? null, JSON.stringify(state)]))[0].r;
   /** The state a page holds of the row as it stands, for Undo. */
@@ -581,19 +583,20 @@ describe('266: a settlement\'s versions', () => {
       expect((await row()).dossier_edits).toEqual(swapped);
     });
 
+    /** The settlement as a visitor reads it in a shared map with its campaign. */
+    const inMap = async () => {
+      if (!(await q('select 1 from public.saved_maps')).length) {
+        await q(`insert into public.saved_maps (user_id, name, share_kind, gallery_share_campaign, map_data, is_public, public_slug)
+          values ($1, 'Realm', 'map_with_campaign', true, $2::jsonb, true, 'a-realm')`, [MAKER, JSON.stringify({ campaign: { settlementIds: [TOWN] } })]);
+      }
+      return JSON.stringify((await as(null, "select public.get_gallery_map('a-realm') as m"))[0].m.members[0].settlement);
+    };
+    const onPage = async () => {
+      const { public_slug: slug } = await row();
+      return JSON.stringify(await as(null, 'select public.get_gallery_dossier($1) as d', [slug]));
+    };
+
     describe('the reader\'s face holds', () => {
-      /** The settlement as a visitor reads it in a shared map with its campaign. */
-      const inMap = async () => {
-        if (!(await q('select 1 from public.saved_maps')).length) {
-          await q(`insert into public.saved_maps (user_id, name, share_kind, gallery_share_campaign, map_data, is_public, public_slug)
-            values ($1, 'Realm', 'map_with_campaign', true, $2::jsonb, true, 'a-realm')`, [MAKER, JSON.stringify({ campaign: { settlementIds: [TOWN] } })]);
-        }
-        return JSON.stringify((await as(null, "select public.get_gallery_map('a-realm') as m"))[0].m.members[0].settlement);
-      };
-      const onPage = async () => {
-        const { public_slug: slug } = await row();
-        return JSON.stringify(await as(null, 'select public.get_gallery_dossier($1) as d', [slug]));
-      };
       const HELD = ['e1', 't1', 'r1', 'c1', 'i1'].map((n) => `Words of ${n}`);
       const told = (/** @type {string} */ text) => HELD.filter((w) => text.includes(w));
       /** As the page deletes cards: the record without them, their eyes with them, and the shared page updated. */
@@ -660,8 +663,6 @@ describe('266: a settlement\'s versions', () => {
         expect((await row()).data).toEqual(town());
         expect(await shut()).toEqual(['card:event:e2']);
       });
-
-      const keptHides = async () => (await q('select address as a from public.settlement_hides_kept where settlement_id = $1 order by 1', [TOWN])).map((r) => r.a);
 
       it('a card that was open that day, closed later and then deleted comes back closed', async () => {
         await as(MAKER, 'select public.publish_settlement($1)', [TOWN]);
@@ -747,7 +748,7 @@ describe('266: a settlement\'s versions', () => {
           if (who !== MAKER) await as(who, 'update public.settlements set data = $2::jsonb where id = $1', [t, JSON.stringify(without(town()))]);
           await as(who, 'select public.set_dossier_eye($1, $2, $3)', [t, 'card:event:e1', false]);
         };
-        const all = async () => (await q('select settlement_id as s from public.settlement_hides_kept order by 1')).map((r) => r.s);
+        const all = async () => (await q('select settlement_id as s from public.settlement_closed_cards order by 1')).map((r) => r.s);
         const { id: v } = await snapshot(MAKER, TOWN);
         await gone(MAKER, SECOND);
         await gone(OTHER, THEIRS);
@@ -757,7 +758,7 @@ describe('266: a settlement\'s versions', () => {
         await gone(MAKER, TOWN);
         expect(await all()).toEqual([TOWN, SECOND, THEIRS]);
         for (const who of [MAKER, OTHER, null]) {
-          for (const sql of ['select * from', 'delete from']) expect(await refusal(as(who, `${sql} public.settlement_hides_kept`))).toMatch(/^42501 /);
+          for (const sql of ['select * from', 'delete from']) expect(await refusal(as(who, `${sql} public.settlement_closed_cards`))).toMatch(/^42501 /);
         }
         await run(morning(29));
         expect(await all()).toHaveLength(3);
@@ -802,6 +803,259 @@ describe('266: a settlement\'s versions', () => {
         const moved = Object.keys(after).filter((k) => JSON.stringify(after[k]) !== JSON.stringify(before[k])).sort();
         expect(moved).toEqual(['data', 'gallery_member_overrides', 'seen', 'updated_at']);
         expect(after.shared_copy).toEqual(before.shared_copy);
+      });
+    });
+
+    describe('what its maker closed, and has not opened again themselves, is closed after it', () => {
+      const person = (/** @type {string} */ n, /** @type {string} */ name, more = {}) => ({ id: n, name, personality: `Nature of ${name}.`, ...more });
+      const tie = (/** @type {string} */ n, /** @type {string} */ a, /** @type {string} */ b, /** @type {string} */ w, type = 'kin') => ({ id: n, npc1Name: a, npc2Name: b, type, description: w });
+      const powers = (/** @type {any[]} */ ...factions) => town({ powerStructure: { factions, conflicts: [] } });
+      const noId = (/** @type {any} */ c) => { const rest = { ...c }; delete rest.id; return rest; };
+      const press = () => as(MAKER, 'select public.update_shared_page($1)', [TOWN]);
+      const show = (/** @type {string} */ address) => setTown(`gallery_member_overrides = '${JSON.stringify({ $veil: { v: 1, deltas: [{ address, hidden: false }] } })}'`);
+      const cannotTell = async () => (await q('select 1 from public.settlement_version_marks where settlement_id = $1 and cannot_tell_until > now() + interval \'719 hours\'', [TOWN])).length;
+      /** The town without its first event. */
+      const gone = () => town({ history: { historicalEvents: [card('e2')], currentTensions: [card('t1'), card('t2')] } });
+      /** On the shared map and on the shared page, before the page is updated and after it: how often the words are served. */
+      const served = async (/** @type {string} */ what) => {
+        const before = [await inMap(), await onPage()];
+        await press();
+        return [...before, await inMap(), await onPage()].filter((t) => t.includes(what)).length;
+      };
+      /** A copy taken of `then`; the town goes on by `since`; the copy is laid. */
+      const go = async (/** @type {any} */ then, /** @type {() => Promise<any>} */ since) => {
+        await save(then);
+        await press();
+        const { id: v } = await snapshot();
+        await since();
+        await lay(await stateOf(v));
+        expect((await row()).data).toEqual(then);
+      };
+
+      beforeEach(() => as(MAKER, 'select public.publish_settlement($1)', [TOWN]));
+
+      it('an open card is served on the map and on the page, a closed one on neither', async () => {
+        expect(await served('Words of e1.')).toBe(4);
+        await eye('card:event:e1', true);
+        expect(await served('Words of e1.')).toBe(0);
+      });
+
+      it('an event that left the record closed comes back closed: by restore, by undo and by redo', async () => {
+        const { id: v } = await snapshot();
+        await eye('card:event:e1', true);
+        await save(gone());
+        await eye('card:event:e1', false); // the page takes the eye with the card
+        await press();
+        const today = await stateNow();
+        for (const state of [await stateOf(v), today, await stateOf(v)]) {
+          await lay(state);
+          expect(await served('Words of e1.')).toBe(0);
+        }
+        expect(await shut()).toEqual(['card:event:e1']);
+      });
+
+      it('a house that left the record closed, and one closed field of a power, whose hides the page has dropped since', async () => {
+        await go(town(), async () => {
+          await eye('card:institution:i1', true);
+          await eye('field:faction:faction.guild:description', true);
+          await save({ ...powers({ faction: 'Council', desc: 'Words of the council.' }), institutions: [card('i2', { category: 'civic' })] });
+          await press();
+          expect(await shut()).toEqual([]);
+        });
+        expect(await shut()).toEqual(['card:institution:i1', 'field:faction:faction.guild:description']);
+        expect(await served('Words of i1.')).toBe(0);
+        expect(await served('Words of the guild.')).toBe(0);
+      });
+
+      it('a power closed that day comes back closed over an open one that took its name', async () => {
+        await eye('card:faction:faction.guild', true);
+        await go(town(), async () => {
+          await save(powers({ faction: 'Council', desc: 'x' }));
+          await press();
+          await save(powers({ faction: 'Council', desc: 'x' }, { faction: 'Guild', desc: 'A new guild.' }));
+        });
+        expect(await shut()).toContain('card:faction:faction.guild');
+        expect(await served('Words of the guild.')).toBe(0);
+      });
+
+      it('a person closed that day comes back closed where another person stands at their id today; so does one of a snapshot from before', async () => {
+        const then = town({ npcs: [person('n1', 'Ada Moor'), person('n2', 'Bo Reed')], relationships: [] });
+        const since = async () => {
+          await save(town({ npcs: [person('n1', 'Cyr Vale'), person('n2', 'Dana Holt')], relationships: [] }));
+          await eye('card:npc:n2', false);
+        };
+        await save(then);
+        await eye('card:npc:n2', true);
+        await go(then, since);
+        expect(await served('Nature of Bo Reed.')).toBe(0);
+        await since();
+        await lay({ data: then });
+        expect(await served('Nature of Bo Reed.')).toBe(0);
+      });
+
+      it('a person closed since that day comes back closed, though the person who has their id today was opened', async () => {
+        await go(town({ npcs: [person('n1', 'Ada Moor'), person('n2', 'Bo Reed')], relationships: [] }), async () => {
+          await eye('card:npc:n2', true);
+          await save(town({ npcs: [person('n1', 'Ada Moor'), person('n2', 'Dana Holt')], relationships: [] }));
+          await eye('card:npc:n2', false);
+        });
+        expect(await shut()).toEqual(['card:npc:n2']);
+        expect(await served('Nature of Bo Reed.')).toBe(0);
+      });
+
+      it('a tie closed at another address is closed at the one it comes back to, whether it stands closed today or left closed', async () => {
+        const then = town({ relationships: [tie('r1', 'Ada Moor', 'Bo Reed', 'The first.'), tie('r2', 'Ada Moor', 'Cyr Vale', 'The second.')] });
+        const since = async () => {
+          await save(town({ relationships: [tie('r1', 'Ada Moor', 'Cyr Vale', 'The second.')] }));
+          await eye('card:relationship:r1', true);
+        };
+        await go(then, since);
+        expect(await shut()).toContain('card:relationship:r2');
+        expect(await served('The second.')).toBe(0);
+        await setTown("gallery_member_overrides = '{}'");
+        await go(then, async () => { await since(); await save(town({ relationships: [] })); await press(); });
+        expect(await shut()).toContain('card:relationship:r2');
+        expect(await served('The second.')).toBe(0);
+      });
+
+      it('a person\'s closed secret is closed at the id they come back to', async () => {
+        const secret = (/** @type {string} */ n, /** @type {string} */ name) => person(n, name, { secret: { what: `Secret of ${name}.` } });
+        await setTown('gallery_share_dm = true');
+        await go(town({ npcs: [secret('n1', 'Ada Moor'), secret('n2', 'Bo Reed')], relationships: [] }), async () => {
+          await save(town({ npcs: [secret('n1', 'Cyr Vale'), secret('n3', 'Bo Reed')], relationships: [] }));
+          await eye('field:npc:n3:secret', true);
+        });
+        expect(await served('Secret of Bo Reed.')).toBe(0);
+        expect(await served('Secret of Ada Moor.')).toBeGreaterThan(0);
+      });
+
+      it('cards known by their names alone, renamed and then closed, are closed under the name they come back to, whether their other words changed or not', async () => {
+        const then = { ...powers({ faction: 'Guild', desc: 'Words of the guild.' }), npcs: [noId(person('', 'Ada Moor')), noId(person('', 'Bo Reed'))], relationships: [],
+          institutions: [noId(card('i1', { category: 'civic' })), noId(card('i2', { category: 'civic' }))], history: { historicalEvents: [noId(card('e1')), noId(card('e2'))], currentTensions: [] } };
+        const names = ['card:npc:npc.bo_reeve', 'card:faction:faction.new_guild', 'card:event:event.another-name', 'card:institution:another-house'];
+        const want = ['card:event:event.name-e1', 'card:faction:faction.guild', 'card:institution:name-i1', 'card:npc:npc.bo_reed'];
+        for (const more of [{}, { note: 'Reworded since.' }]) {
+          const now = clone(then);
+          Object.assign(now.npcs[1], { name: 'Bo Reeve' }, more);
+          Object.assign(now.powerStructure.factions[0], { faction: 'New Guild', formerNames: ['Guild'] }, more);
+          Object.assign(now.history.historicalEvents[0], { name: 'Another name' }, more);
+          Object.assign(now.institutions[0], { name: 'Another house' }, more);
+          const since = async () => {
+            await save(now);
+            for (const a of names) await eye(a, true);
+          };
+          const left = async () => {
+            await since();
+            // what stands today under its own name is none of them, whatever it says now
+            const e2 = { ...then.history.historicalEvents[1], description: 'Other words.' };
+            await save({ ...then, npcs: [then.npcs[0]], institutions: [then.institutions[1]], history: { historicalEvents: [e2], currentTensions: [] }, powerStructure: { factions: [], conflicts: [] } });
+            await setTown("gallery_member_overrides = '{}'");
+          };
+          for (const way of [since, left]) {
+            await setTown("gallery_member_overrides = '{}'");
+            await q('delete from public.settlement_closed_cards');
+            await go(then, way);
+            expect((await shut()).filter((/** @type {string} */ a) => !names.includes(a))).toEqual(want);
+          }
+          for (const w of ['Words of the guild.', 'Nature of Bo Reed.', 'Words of e1.', 'Words of i1.']) expect(await served(w)).toBe(0);
+          for (const w of ['Nature of Ada Moor.', 'Words of e2.', 'Words of i2.']) expect(await served(w)).toBeGreaterThan(0);
+        }
+      });
+
+      it('what a maker shows is shown over the words they showed it on: a tie of debt, a power of crime', async () => {
+        const debt = (/** @type {string} */ to, /** @type {string} */ w) => town({ relationships: [tie('r1', 'Ada Moor', to, w, 'debtor_creditor')] });
+        await go(debt('Cyr Vale', 'Ada owes Cyr.'), async () => {
+          await save(debt('Bo Reed', 'Ada owes Bo.'));
+          await show('card:relationship:r1');
+          expect(await served('Ada owes Bo.')).toBeGreaterThan(0);
+        });
+        expect(await served('Ada owes Cyr.')).toBe(0);
+        const crime = (/** @type {string} */ w) => powers({ faction: 'Knives', category: 'criminal', desc: w });
+        await go(crime('Earlier words.'), async () => {
+          await save(crime('Later words.'));
+          await show('field:faction:faction.knives:description');
+          expect(await served('Later words.')).toBeGreaterThan(0);
+        });
+        expect(await served('Earlier words.')).toBe(0);
+      });
+
+      it('a state that names nothing as closed opens nothing', async () => {
+        await eye('card:event:e1', true);
+        const { id: v } = await snapshot();
+        await save(gone());
+        await eye('card:event:e1', false);
+        await lay({ ...await stateOf(v), closed: [] });
+        expect(await served('Words of e1.')).toBe(0);
+      });
+
+      it('a card its maker has opened again comes back open; other words of it, closed that day, come back closed', async () => {
+        const { id: before } = await snapshot();
+        await eye('card:event:e1', true);
+        const { id: v } = await snapshot();
+        await save(gone());
+        await lay(await stateOf(v)); // back, closed
+        await eye('card:event:e1', false); // opened where it stands
+        expect(await keptHides()).toEqual([]);
+        await lay(await stateOf(v));
+        expect(await shut()).toEqual([]); // letter for letter the one that stands: today's eye
+        await save(gone());
+        await lay(await stateOf(before));
+        expect(await shut()).toEqual([]);
+        await save(town({ history: { ...town().history, historicalEvents: [card('e1', { description: 'Other words.' }), card('e2')] } }));
+        await lay(await stateOf(v));
+        expect(await shut()).toEqual(['card:event:e1']);
+      });
+
+      it('the list of hides is full: refused, and nothing written; every hide stands', async () => {
+        const { id: v } = await snapshot();
+        await save(gone());
+        const deltas = [{ address: 'card:event:e2', hidden: true }, ...Array.from({ length: 1999 }, (_, i) => ({ address: `card:rumor:x${i}`, hidden: true }))];
+        await setTown(`gallery_member_overrides = '${JSON.stringify({ $veil: { v: 1, deltas } })}'`);
+        const before = await row();
+        expect(await refusal(lay({ ...await stateOf(v), closed: ['card:event:e1'] }))).toBe('SV413 version_too_big');
+        expect(await row()).toEqual(before);
+        expect(await shut()).toHaveLength(2000);
+      });
+
+      it('where the closed cards cannot be kept, the save stands and whatever comes back comes back closed', async () => {
+        const { id: v } = await snapshot();
+        await eye('card:event:e1', true);
+        await db.exec("create or replace function public._settlement_card_whose(kind text, card jsonb) returns text language plpgsql stable as $$ begin raise exception 'planted'; end; $$;");
+        const less = { ...gone(), institutions: [card('i2', { category: 'civic' })] };
+        await save(less);
+        await db.exec(readFileSync(FILE, 'utf8'));
+        expect((await row()).data).toEqual(less);
+        expect([await keptHides(), await cannotTell()]).toEqual([[], 1]);
+        await setTown("gallery_member_overrides = '{}'");
+        await lay(await stateOf(v)); // it says that nothing was closed
+        expect(await shut()).toEqual(['card:event:e1', 'card:institution:i1']);
+        // 30 days later no version from before stands, and the settlement can tell again
+        await q("update public.settlement_version_marks set cannot_tell_until = now() where settlement_id = $1", [TOWN]);
+        await save(less);
+        await setTown("gallery_member_overrides = '{}'");
+        await q('delete from public.settlement_closed_cards');
+        await lay(await stateOf(v));
+        expect(await shut()).toEqual([]);
+      });
+
+      it('2,000 are kept; one more, and the settlement cannot tell', async () => {
+        await q(`insert into public.settlement_closed_cards (settlement_id, address, whose, gone_at)
+          select $1, 'card:event:x' || n, 'event:x', now() + interval '1 day' from generate_series(1, 1999) as n`, [TOWN]);
+        await eye('card:event:e1', true);
+        await eye('card:event:e2', true);
+        await save(gone());
+        expect([(await keptHides()).length, await cannotTell()]).toEqual([2000, 0]);
+        await save(town({ history: { historicalEvents: [], currentTensions: [] } }));
+        expect([(await keptHides()).length, await cannotTell()]).toEqual([2000, 1]);
+      });
+
+      it('nothing is kept where no closed card leaves', async () => {
+        await save(gone()); // open
+        await eye('card:event:e2', true);
+        await save(town({ arrivalScene: 'Another arrival.', history: gone().history }));
+        expect([await keptHides(), await cannotTell()]).toEqual([[], 0]);
+        await save(town({ history: { historicalEvents: [], currentTensions: [] } }));
+        expect(await keptHides()).toEqual(['card:event:e2']);
       });
     });
   });

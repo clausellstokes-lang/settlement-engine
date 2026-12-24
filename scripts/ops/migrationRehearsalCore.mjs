@@ -1288,7 +1288,7 @@ export const MIGRATION_WAVES = Object.freeze([
     expectedObjects: Object.freeze([
       Object.freeze({ kind: 'table', name: 'public.settlement_versions' }),
       Object.freeze({ kind: 'table', name: 'public.settlement_version_marks' }),
-      Object.freeze({ kind: 'table', name: 'public.settlement_hides_kept' }),
+      Object.freeze({ kind: 'table', name: 'public.settlement_closed_cards' }),
       Object.freeze({ kind: 'function', name: 'keep_daily_versions' }),
       Object.freeze({ kind: 'function', name: 'restore_settlement_state' }),
     ]),
