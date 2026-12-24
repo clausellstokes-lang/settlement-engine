@@ -9,7 +9,7 @@
  *      `impairedRow`: billOf;
  *   4. `impactPlan` (over the open categories): impactPlanOf;
  *   5. ServiceItem's own reads: the printed name, the description, the provider (no provenance word), the custom mark,
- *      the status word, the need and its impact sentence: rowOf.
+ *      the status word, the need and its impact sentence, and the price (domain/display/priceShown.js): rowOf.
  *
  * THE OWNER'S ORDER (E-71 point 2 and E-73 point 2, the owner's words of 2026-12-12; LOOK HOUSES 7, unit H2, with the chair's
  * rulings of the houses' table): the one place the bill departs from the live tab's order, through the one helper
@@ -71,11 +71,17 @@ export function billOf(settlement, services) {
   const stoppedBy = new Map(allServices.map((s) => [s.svc, typeof s.svc === 'object' ? rowStoppedBy(settlement, 'service', s.svc, crises) : null]));
   const shortBy = new Map(allServices.map((s) => [s.svc, typeof s.svc === 'object' ? rowShortOf(settlement, 'service', s.svc) : null]));
   const markOf = (/** @type {any} */ svc) => (stoppedBy.get(svc) || shortBy.get(svc) ? rowMarkText(settlement, 'service', svc, crises) : null);
+  const markedFrom = new WeakMap(); // a marked row -> the row it was made of, which the price is read from
   /** @param {any} svc @param {Set<any>} [again] the rows whose failing house has said its whole mark above (`failingSaidAbove`) */
   const shown = (svc, again) => {
     if (!stoppedBy.get(svc) && !shortBy.get(svc)) return svc;
-    return { ...svc, desc: markedDescription(again?.has(svc) ? FAILING_MARK_AGAIN : markOf(svc), serviceLinePrinted(svc.desc)) };
+    const marked = { ...svc, desc: markedDescription(again?.has(svc) ? FAILING_MARK_AGAIN : markOf(svc), serviceLinePrinted(svc.desc)) };
+    markedFrom.set(marked, svc);
+    return marked;
   };
+  const prices = pricesShownOf(settlement);
+  /** The step an entry's price stands at; null where it has none. @param {any} svc */
+  const priceOf = (svc) => prices?.(markedFrom.get(svc) ?? svc) ?? null;
   /**
    * X-50 beside D-6 (the twenty-sixth chair's ruling, 2026-12-23): every row of a failing house wears the mark, and the
    * whole sentence is said once on the tab: on the first row of the house in an open category; the later rows say "Failing." alone.
@@ -117,7 +123,7 @@ export function billOf(settlement, services) {
     }
     return null;
   })();
-  return { tier, sets, impaired, degraded, vulnerable, allServices, shown, failingSaidAbove, ordinaryLine, missing, hasCustom, catStats, catOrder, impairedInstitution, impairedRow, cmp };
+  return { tier, sets, impaired, degraded, vulnerable, allServices, shown, failingSaidAbove, ordinaryLine, missing, hasCustom, catStats, catOrder, impairedInstitution, impairedRow, cmp, priceOf };
 }
 
 // ── 4 · X-50, an impact said once, over the open categories (ServicesTab :: impactPlan), verbatim ──
@@ -147,11 +153,11 @@ export function impactPlanOf(services, catOrder, isOpen, sets, cmp) {
 // ── 5 · one row's reads (serviceComponents.jsx :: ServiceItem) ──
 /**
  * @param {any} svc the row as the live tab hands it (its description marked where a crisis stops it)
- * @param {{ impaired: Set<string>, degraded: Set<string>, vulnerable: Set<string>, vulnerableNeeds?: Map<string, unknown[]>, depReasons: any }} sets
+ * @param {{ impaired: Set<string>, degraded: Set<string>, vulnerable: Set<string>, vulnerableNeeds?: Map<string, unknown[]>, depReasons: any, priceOf?: (svc: any) => import('../../../domain/display/priceWords.js').PriceStep | null }} sets
  * @param {boolean} impactShown
  * @param {any} [record] the page's record: the row's name prints through the door (ServiceItem :: displayName)
  */
-export function rowOf(svc, { impaired, degraded, vulnerable, vulnerableNeeds, depReasons }, impactShown, record) {
+export function rowOf(svc, { impaired, degraded, vulnerable, vulnerableNeeds, depReasons, priceOf }, impactShown, record) {
   const name = typeof svc === 'string' ? svc : svc?.name || '';
   const desc = typeof svc === 'object' ? serviceLinePrinted(svc.desc || '') : '';
   const inst = typeof svc === 'object' ? (svc.institution || '') : '';
@@ -165,6 +171,8 @@ export function rowOf(svc, { impaired, degraded, vulnerable, vulnerableNeeds, de
   const status = isImp ? 'Supply disrupted' : isDeg ? 'Reduced' : isVul ? markWordOf({ vulnerableNeeds }, name, inst) : null;
   const r = serviceImpactReason(svc, { impaired, degraded, depReasons });
   const need = r ? { resource: resourceDisplayName(r.resource), sentence: r.impact && !impactShown ? truncateAtWord(r.impact, 70) : '' } : null;
-  return { displayName: lineBritish(institutionDisplayNameShownIn(name, record)), desc, provider, isCustom, status, need };
+  const step = priceOf?.(svc) ?? null;
+  return { displayName: lineBritish(institutionDisplayNameShownIn(name, record)), desc, provider, isCustom, status, need, price: step && priceLine(step) };
 }
 import { lineBritish } from '../../../domain/display/servicesLineBritish.js'; // a service's own name in the one spelling (row 335); at the end of the file, so no cited line moves
+import { priceLine, pricesShownOf } from '../../../domain/display/priceShown.js'; // at the end of the file, so no cited line moves

@@ -65,6 +65,7 @@ export function Services({ settlement, chapter = null, narrativeMode, vm, stateP
   const cats = SERVICE_KINDS
     .map(k => ({ key: k, items: orderByName(normalizeServiceList(available[k]), (svc) => svcLabel(svc, settlement)) }))
     .filter(c => c.items.length > 0);
+  const priceOf = pricesShownOf(settlement);
   const ordinaryLine = ordinaryTimesOnPage(settlement, [
     ...cats.flatMap((c) => c.items).filter((svc) => svc && typeof svc === 'object').map((svc) => /** @type {const} */ (['service', svc])),
   ]);
@@ -76,6 +77,8 @@ export function Services({ settlement, chapter = null, narrativeMode, vm, stateP
         title="Services"
         accent={narrativeMode ? palette.ai : palette.gold}
       />
+
+      {priceOf && cats.length > 0 && <Text style={{ ...type.body, color: palette.second }}>{USUAL_UNLESS_GIVEN}</Text>}
 
       {/* ── The mounted state prose (the screen's ProseBlock positions) ── */}
       <StateProse stateProse={stateProse} tab="services" />
@@ -90,7 +93,7 @@ export function Services({ settlement, chapter = null, narrativeMode, vm, stateP
       )}
 
       {/* ── 2-col grid of service categories ──────────────────── */}
-      <CategoryGrid cats={cats} town={settlement} />
+      <CategoryGrid cats={cats} town={settlement} priceOf={priceOf} />
 
       {/* ── Notable absences ──────────────────────────────────── */}
       {absences.length > 0 && (
@@ -113,7 +116,7 @@ export function Services({ settlement, chapter = null, narrativeMode, vm, stateP
   );
 }
 
-function CategoryGrid({ cats, town }) {
+function CategoryGrid({ cats, town, priceOf }) {
   // Render in pairs so each row is two columns side-by-side, a hairline between two rows.
   const rows = [];
   for (let i = 0; i < cats.length; i += 2) {
@@ -124,10 +127,10 @@ function CategoryGrid({ cats, town }) {
       {rows.map((pair, ri) => (
         <View key={`row-${ri}`} wrap={false} style={{ flexDirection: 'row', paddingVertical: 4, borderBottom: `0.3pt solid ${palette.border}` }}>
           <View style={{ flex: 1, marginRight: 12 }}>
-            {pair[0] && <CategoryCard cat={pair[0]} town={town} />}
+            {pair[0] && <CategoryCard cat={pair[0]} town={town} priceOf={priceOf} />}
           </View>
           <View style={{ flex: 1 }}>
-            {pair[1] && <CategoryCard cat={pair[1]} town={town} />}
+            {pair[1] && <CategoryCard cat={pair[1]} town={town} priceOf={priceOf} />}
           </View>
         </View>
       ))}
@@ -135,7 +138,7 @@ function CategoryGrid({ cats, town }) {
   );
 }
 
-function CategoryCard({ cat, town }) {
+function CategoryCard({ cat, town, priceOf }) {
   const buyable = cat.items.filter((svc) => buyableOnPage(town, svc)).length;
   return (
     <View>
@@ -146,8 +149,9 @@ function CategoryCard({ cat, town }) {
         {cat.items.map((svc, i) => {
           // §14: a custom service carries the print's custom mark "*".
           const custom = svc && typeof svc === 'object' && (svc.custom === true || svc.source === 'custom');
-          // AR-14: after the door word, the venture's mark the page gives the row, in its words
-          const word = custom ? '' : [svc && typeof svc === 'object' ? stoppedWordOnPage(town, 'service', svc) : null, ventureMarkOnPill(town, svc)].filter(Boolean).join(', ');
+          // AR-14: after the door word, the venture's mark the page gives the row, in its words; then its price, where it isn't the usual one
+          const marks = custom ? [] : [svc && typeof svc === 'object' ? stoppedWordOnPage(town, 'service', svc) : null, ventureMarkOnPill(town, svc)];
+          const word = [...marks, unusualPriceWord(priceOf, svc)].filter(Boolean).join(', ');
           return (
             <Pill key={`svc-${cat.key}-${i}`} tone={cat.key === 'criminal' ? 'bad' : 'ink'}>
               {`${lineBritish(svcLabel(svc, town))}${word ? ` (${word})` : ''}${custom ? ' *' : ''}`}
@@ -188,3 +192,4 @@ import { servicesShownOf } from '../../domain/display/townOffers.js'; // BH: the
 import { deriveNotableAbsences } from '../../domain/display/servicesDisplay.js'; // BH: the absences read off the list the chapter prints
 import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 31: the print in the order of its page; at the end of the file, so no cited line moves
 import { lineBritish } from '../../domain/display/servicesLineBritish.js'; // a service's own name in the one spelling (row 335); at the end of the file, so no cited line moves
+import { USUAL_UNLESS_GIVEN, pricesShownOf, unusualPriceWord } from '../../domain/display/priceShown.js'; // at the end of the file, so no cited line moves

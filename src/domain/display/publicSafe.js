@@ -524,7 +524,7 @@ export function publicVeiledRecordOf(settlement) {
   }
   // D-10a: the stamp's and the preview's record follow a role rewrite as the projection does; then FIGURES: every share a
   // players' page prints is a share of its rows (the ruling "TITLES, THEN FIGURES")
-  followRoleEditTitles(out, src); withoutPushLines(out, src); return withPrintedFigures(out); // and no house's line of pushes (withoutPushLines)
+  followRoleEditTitles(out, src); withoutPushLines(out, src); return withOfferStepsAsServed(withPrintedFigures(out)); // and no house's line of pushes (withoutPushLines)
 }
 
 /**
@@ -770,6 +770,7 @@ export function toPublicSafe(settlement, { full = false, memberOverrides = null,
   // before its root pass (above). `full: true` is untouched by rule.
   withoutPushLines(result, settlement); if (!full) { // a house's line of pushes is the maker's alone: served on no road, the whole share included (first, in both modes)
     pruneUserEdits(result, { bare: true });
+    result = withOfferStepsAsServed(result); // the prices of the entries no row stores, beside the houses this record serves
   }
 
   // ── THE CIVILITY VEIL (DESIGN_PROFILE_IMAGE.md §9, the VEIL mode) ───────────
@@ -1133,3 +1134,4 @@ export { closedEventNewsIds, withoutClosedEventNews } from './closedEventNews.js
 import { faceOf, facedBeside, leftOfNames, readerFaceOf, readerFaceOverridesOf, readerSeat } from '../seat/readerFace.js'; // ONE 4: at the end, so no cited line moves
 export { READER_SEAT_KEYS } from '../seat/readerFace.js'; // the closed list of the seat's keys, beside the closed list of a power's
 import { galleryMemberKey } from './galleryMemberKey.js'; import { HIDDEN_POWER_MASK, doorSpeltNames, hiddenPowerNamesOf, longestFirst, maskText, powerRefName } from './hiddenPowerNames.js'; // the leaves the reader's face reads too (at the end, likewise)
+import { withOfferStepsAsServed } from './offerStepsServed.js'; // at the end, so no cited line moves

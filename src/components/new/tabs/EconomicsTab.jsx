@@ -19,7 +19,6 @@ import { linkMentions } from '../../../domain/dossier/linkMentions.js';
 import { useDossierEntities } from '../../dossier/DossierEntityContext.jsx';
 import { LOOK_LINK_STYLE } from '../../../design/organic/lookLink.js';
 import EconomyFreshnessNote from '../EconomyFreshnessNote.jsx';
-import MarketPricesSection from './MarketPricesSection.jsx';
 import { chainFlowFacts } from '../SupplyChainsPanel';
 import { tradeLabelOwnership } from '../../../domain/content/customTradeLabelOwnership.js';
 import { printedName } from '../../../domain/display/printedNames.js';
@@ -36,7 +35,7 @@ import { econOrdinaryTimesLine, incomeDescShown, serviceCardShown, EXPORT_STOPPE
 import { ordinaryIncomeLineOf } from '../../../generators/economy/incomeLineSiblings.js';
 import { incomeDisplayName } from '../../../domain/display/incomeDisplayName.js'; import { PRINTED_FIGURE_WORDS } from '../../../data/printedFigureWords.js'; // FIGURES, mirrored: a players' page's words beside its shares, from the live tab's one place (on this line, so no cited line moves)
 import {
-  economicsViewOf, flowFiltersOf, flowGroupsOf, isTerrainCritical, isNecessity, isTransit, neededNamesOf, tradeLinksByPartner, marketPricesOf,
+  economicsViewOf, flowFiltersOf, flowGroupsOf, isTerrainCritical, isNecessity, isTransit, neededNamesOf, tradeLinksByPartner,
   FLOW_STATUS_WORDS, FOOD_UNIT, upperFirst,
 } from './economicsView.js'; import { supplyLineWord } from '../../../domain/display/supplyLineWord.js'; // W2: the live tab's own call (the one function)
 
@@ -291,7 +290,6 @@ export function EconomicsTab({ economicState, settlement, narrativeNote, saveId 
   const campaigns = useStore((st) => (publicDossier || playerView ? null : st.campaigns)); // N-16: a reader's page reads no campaign of the store's (the old tab's own cure)
   const eco = economicState || s?.economicState;
   const flowDrift = useMemo(() => flowDriftOf({ settlement: s, economicState: eco, campaigns, saveId }), [saveId, s, campaigns, eco]);
-  const marketPrices = useMemo(() => marketPricesOf({ s, eco, campaigns, saveId, flowDrift, offerAudience }), [saveId, s, campaigns, eco, flowDrift, offerAudience]);
   const craftReasonLine = useMemo(() => generalDeskLines(s, { publicDossier, playerView, publicSite: 'general:economics', tier: s?.tier }).economics.craftReasonLine, [s, publicDossier, playerView]);
   const v = useMemo(() => economicsViewOf({ settlement: s, economicState: eco, offerAudience }), [s, eco, offerAudience]);
   if (!v) return <Surface as="article" className="lk-page lk-ledger-page"><p className="lk-ledger-line lk-i">No economy recorded.</p></Surface>;
@@ -332,8 +330,6 @@ export function EconomicsTab({ economicState, settlement, narrativeNote, saveId 
             posture={<LedgerLines mount="economics.exportPosture" settlementName={name} tier={tier} rungs={[deskProse.exportPosture]} />} />
         </SectionFold>
       )}
-
-      {marketPrices?.present && <MarketPricesSection prices={marketPrices} />}
 
       {v.food && (
         <SectionFold head={LEDGER_HEADS['economics-food']} id="economics-food">

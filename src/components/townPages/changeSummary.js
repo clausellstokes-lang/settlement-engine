@@ -6,6 +6,7 @@ import { CARD_KINDS } from '../../domain/display/galleryVeil.js';
 import { orderByName } from '../../design/organic/lookOrder.js';
 import { SIZE_LABEL } from '../../config/tierFacts.js';
 import { institutionSizes } from '../../domain/townEdit/institutionSizes.js';
+import { onlyPricesMoved } from '../../domain/display/priceMoves.js';
 import { tensionOf } from '../new/tabs/historyView.js';
 import { exportLine, importLine, leftPlace, namedPage, newPersonLine, partPage, powerGoneLine, powerLine } from '../../copy/townPages.js';
 
@@ -35,6 +36,14 @@ const identityOf = (thing) => `${thing?.kind}\u0000${thing?.name ?? thing?.label
 /** A crisis's name as the Compendium prints it (TOWN PAGES 3). @param {string} type */
 // (T6, STEP 5) a crisis's name in sentence case, as the page's other labels; the stored label is not changed
 export const crisisName = (type) => crisisNamePrinted(String(STRESS_TYPE_MAP[/** @type {keyof typeof STRESS_TYPE_MAP} */ (type)]?.label || type || ''));
+
+/**
+ * A CHANGE OF PRICE ALONE is no changed page (the owner's orders of 2026-12-24; "What changes" tells it in a line of its own): the steps
+ * the economy keeps, and the services where nothing but their prices moved.
+ * @param {any} line @param {boolean} samePage do the services differ in their prices alone?
+ */
+const isPriceAlone = (line, samePage) => line.thing?.kind === 'part' && ((line.thing.name === 'economicState' && ['priceSteps', 'offerSteps'].includes(line.field))
+  || (line.thing.name === 'availableServices' && samePage));
 
 /**
  * The door's delta and left, as the page prints them: what is added, changed and removed, by the name the dossier prints,
@@ -95,8 +104,10 @@ export function summary(step, before, after, options = {}) {
   const [came, went] = [ids('add'), ids('remove')];
   /** @type {Array<{ op: string, words: string, name: string }>} */
   const houses = [];
+  const samePage = onlyPricesMoved(before, after);
   for (const line of step.delta) {
     if (line.thing?.kind === 'tie') { ties = true; continue; }
+    if (isPriceAlone(line, samePage)) continue;
     const changed = line.thing?.kind === 'part' || line.op === 'change';
     if (!changed && came.has(identityOf(line.thing)) && went.has(identityOf(line.thing))) continue;
     const words = changed ? pageOf(line.cause === 'name_followed' && line.thing.kind === 'part' ? { ...line.thing, kind: 'words' } : line.thing) : line.op === 'add' || line.op === 'remove' ? comes(line.thing) : null;

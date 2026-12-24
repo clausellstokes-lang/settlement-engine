@@ -95,7 +95,7 @@ function BillLines({ mount, rungs, settlementName, tier }) {
 export function Service({ svc, sets, settlement, impactShown, kind }) {
   const entity = serviceEntityOf(svc);
   const { ref: focusRef } = useEntityFocus(entityIdFor('service', entity));
-  const { displayName, desc, provider, isCustom, status, need } = rowOf(svc, sets, impactShown, settlement);
+  const { displayName, desc, provider, isCustom, status, need, price } = rowOf(svc, sets, impactShown, settlement);
   return (
     <div ref={focusRef} className="lk-services-at" data-testid="service-row">
       <Entry id={entityAnchor('service', entity)} className="lk-services-entry"
@@ -109,6 +109,7 @@ export function Service({ svc, sets, settlement, impactShown, kind }) {
             {need.sentence && <>{' '}<span data-testid="service-need-impact" className="lk-i">{need.sentence}</span></>}
           </p>
         )}
+        {price && <p className="lk-services-price">{price}</p>}
       </Entry>
     </div>
   );
@@ -125,7 +126,7 @@ export function serviceEntriesOf(settlement, audience, storedServices = settleme
   const hasServices = !!services && Object.values(services).some((v) => v?.length > 0);
   if (!hasServices) return { services, hasServices, b: null, sets: null };
   const b = billOf(settlement, services);
-  const sets = { impaired: b.impaired, degraded: b.degraded, vulnerable: b.vulnerable, vulnerableNeeds: b.sets.vulnerableNeeds, depReasons: b.sets.depReasons };
+  const sets = { impaired: b.impaired, degraded: b.degraded, vulnerable: b.vulnerable, vulnerableNeeds: b.sets.vulnerableNeeds, depReasons: b.sets.depReasons, priceOf: b.priceOf };
   return { services, hasServices, b, sets };
 }
 
