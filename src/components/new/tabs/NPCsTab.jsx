@@ -189,7 +189,7 @@ export function Person({ npc, settlement, town, reader, placeNames, canAuthorNpc
           {c.wants.length > 0 && (
             <Line label="Wants">{c.wants.map((want, i) => <Fragment key={`${want}-${i}`}>{i > 0 ? ' · ' : ''}<PeopleProse text={want} selfId={selfId} /></Fragment>)}</Line>
           )}
-          {c.standingWords && <Line label="Standing"><PeopleMentions text={c.standingWords} selfId={selfId} /></Line>}
+          {c.standingWords && <Line label={c.standingWords.startsWith('first of') ? 'Standing' : 'Their power'}><PeopleMentions text={c.standingWords} selfId={selfId} /></Line>}
           {c.dispositionShown && <Line label="Disposition"><PeopleMentions text={c.dispositionShown} selfId={selfId} /></Line>}
           {c.dealing && <Line label="How they deal"><PeopleMentions text={c.dealing} selfId={selfId} /></Line>}
           {(npc.secret || (c.authorEditMode && !pageStands)) && (

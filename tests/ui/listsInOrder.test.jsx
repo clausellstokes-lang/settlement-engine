@@ -20,6 +20,8 @@ import { ResourcesTab } from '../../src/components/new/tabs/ResourcesTab.jsx';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import MagicTab from '../../src/components/new/tabs/MagicTab.jsx';
 import { CrisisSection, castRosterOf } from '../../src/components/new/tabs/CrisisTab.jsx';
+import { flowFiltersOf } from '../../src/components/new/tabs/economicsView.js';
+import { chipDirection } from '../../src/components/new/tabs/powerView.js';
 import { outlookOf } from '../../src/components/new/tabs/viabilityView.js';
 import { anchorFactsOf } from '../../src/components/new/tabs/dailyLifeView.js';
 import { conditionsSentence } from '../../src/domain/display/conditionWords.js';
@@ -127,6 +129,14 @@ describe('Part 9: Economics', () => {
     const grain = flows.find((t) => t.includes('Mill'));
     inOrder(grain, ['Blacksmith', 'Granary', 'Mill']);
     inOrder(flows.find((t) => t.startsWith('Lodging')), ['Inn', 'Tavern']);
+  });
+  test('the filter "Transit" draws the cards that say Transit, and no other', () => {
+    const chain = { needKey: 'food_security', needLabel: 'Food', resource: null, processingInstitutions: [], outputs: ['Salt'], entrepot: true };
+    const chains = [{ ...chain, chainId: 'x', label: 'Goods passing through', status: 'entrepot' }, { ...chain, chainId: 'y', label: 'Salt', status: 'running' }];
+    const town = { id: 's', name: 'Mirefield', tier: 'town', npcs: [], institutions: [], economicState: { activeChains: chains } };
+    const shown = flowFiltersOf({ chains, town, flowFilter: 'entrepot' });
+    expect(shown.filters.map((f) => f.label)).toContain('Transit (1)');
+    expect(shown.filtered.map((c) => [c.label, shown.lineOf.get(c).word])).toEqual([['Goods passing through', 'Transit']]);
   });
   test('a forged town: every card prints its outputs, three at most, A to Z', () => {
     const city = frozen(generateSettlementPipeline({ settType: 'city', terrain: 'riverside', tradeRouteAccess: 'road' }, null, { seed: 'lists-2-economics', customContent: {} }));
@@ -277,4 +287,14 @@ describe("Part 19: the maker's own pages", () => {
     expect(labels.slice(1)).toEqual([...labels.slice(1)].sort(compareNames));
     expect(new Set(RELATIONSHIP_CHOICES)).toEqual(new Set(RELATIONSHIP_SELECTIONS));
   });
+});
+
+test('the ties between the powers: a power that loses ground is no tension that eases, so its tie says nothing', () => {
+  expect(['escalating', 'declining', 'stable'].map((direction) => chipDirection({ pair: ['Gentry', 'Merchants'], direction }))).toEqual(['escalating', '', '']);
+});
+
+test('History, "Origin": the forge\u2019s clause without its "was"', () => {
+  const history = { age: 90, founding: { reason: 'was founded as a coastal trading port' }, historicalEvents: [], currentTensions: [], eventsTimeline: [] };
+  const c = draw(<HistoryTab history={history} settlement={frozen({ id: 's', name: 'M', tier: 'town', npcs: [], history })} />);
+  expect(c.textContent).toContain('Origin:founded as a coastal trading port');
 });

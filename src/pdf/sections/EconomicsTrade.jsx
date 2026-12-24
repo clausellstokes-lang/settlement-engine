@@ -35,7 +35,7 @@ import { printedName } from '../../domain/display/printedNames.js';
 import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js'; // SPELLING 5 (E): a good's printed name, at the print site
 import { foodAccountOf, FOOD_UNIT } from '../../domain/display/foodAccountShown.js'; // row 1515: the page's account of food
 import { importsEmptyLineShown, ONLY_FOOD_IMPORTED, revenuesOffTheLists, tradeListsAsPrinted } from '../../domain/display/tradeListDisplay.js'; // CENSUS-3c R-P 2: the revenues that left the trade lists; W2-C-LEAVES-7 item 8: the tab's trade lists
-import { NORMALLY_YIELDS, chainYieldRefused } from '../../domain/chainYield.js';
+import { NORMALLY_YIELDS } from '../../domain/chainYield.js'; import { chainLineShown, yieldLabelOf } from '../../domain/display/supplyShown.js';
 import { prosperityInCrisisLed } from '../../domain/display/prosperityInCrisis.js'; // COHERENCE-UPKEEP-6 (ruling D(iii)): the sentence led by the word it explains
 import { shadowCaptureShown } from '../../domain/display/shadowEconomyShown.js'; // TAIL-EXPORTS-PDF batch 1 (ruling E1): the tab's floor
 import { neededNamesOf } from '../../domain/display/criticalImportsShown.js'; // row 1514: the names of the page's line
@@ -236,7 +236,7 @@ export function EconomicsTrade({ settlement, chapter = null, narrativeMode, vm, 
               c.processingInstitutions?.length ? { label: 'PROC', value: byWord(chainHousesOf(c.processingInstitutions, []).map((h) => label(h.name)).filter(Boolean)).join(', ') } : null,
               // PDF-CURE MS-1 ROUTES (ruling (A)): the killswitch rows print the card's outputs (economicsCrisisMarks.js :: chainOutputsOnCard);
               // a chain whose card prints none keeps its row with no OUT cell
-              outsShown(i).length ? { label: chainYieldRefused(printedChains[i]) ? NORMALLY_YIELDS.toUpperCase() : 'OUT', value: byWord(outsShown(i).map((o) => label(printedName(goodNamePrinted(o)))).filter(Boolean)).join(', ') } : null,
+              outsShown(i).length ? { label: yieldLabelOf(chainLineShown(settlement, printedChains[i])) === NORMALLY_YIELDS ? NORMALLY_YIELDS.toUpperCase() : 'OUT', value: byWord(outsShown(i).map((o) => label(printedName(goodNamePrinted(o)))).filter(Boolean)).join(', ') } : null,
               c.dependency ? { label: 'DEP', value: depText(c.dependency) } : null,
               c.incomeContribution != null ? { label: 'INC', value: smart(c.incomeContribution) } : null,
             ].filter(b => b && b.value)}

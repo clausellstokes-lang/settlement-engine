@@ -36,6 +36,7 @@
  */
 import { SPENT_GROUND_YIELD } from '../../data/crisisDependence.js';
 import { CHAIN_DEPS, UPSTREAM_IMPORT_LABELS } from '../../data/supplyLineTables.js';
+import { NORMALLY_YIELDS, chainYieldRefused } from '../chainYield.js';
 import { hasGoodsAccount } from '../fortune/fortuneLaw.js';
 import { chainAsShown } from './chainStateShown.js';
 import { ACCESS_ONLY } from '../facts/institutions.js';
@@ -181,6 +182,12 @@ export function chainLineShown(settlement, chain) {
   const drawn = theirs && lack.state === 'stopped' ? /** @type {C} */ ({ ...shown, status: 'impaired', supply: { state: lack.state } }) : shown;
   return { chain: drawn, state: lack.oneWord ?? ONE_WORDS.bought, word: lack.words, mark: null, lack };
 }
+
+/**
+ * The label over a chain's outputs: "Normally yields" only where the card says that it stands still; a chain that works yields what it
+ * yields, on used-up ground too, whose "(depleted)" says why there is little. @param {{ chain: unknown, state: string | null }} line as `chainLineShown` gives it
+ */
+export const yieldLabelOf = (line) => (line.state === ONE_WORDS.stopped && chainYieldRefused(line.chain) ? NORMALLY_YIELDS : 'Outputs');
 
 /** The institutions here that work a chain; a road to a neighbour's is none. @param {Rec} s @param {Rec} chain @returns {Rec[]} */
 const workersOf = (s, chain) => liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (s))

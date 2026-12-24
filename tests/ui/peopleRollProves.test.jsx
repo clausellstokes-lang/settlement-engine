@@ -247,7 +247,10 @@ const PENDING = [
         const parts = norm(row.textContent.slice('Standing '.length)).split('; ').map((p) => /^first of (.+?)(?:, (.+))?$/.exec(p)).filter(Boolean)
           .map((m) => ({ power: m[1], weight: m[2] || '', said: lead.includes(`first of ${m[1]}`) }));
         const left = orderByName(parts, (p) => p.power).map((p) => (p.said ? p.weight : p.weight ? `first of ${p.power}, ${p.weight}` : `first of ${p.power}`)).filter(Boolean);
-        if (left.length === 0) row.remove(); else row.lastChild.nodeValue = left.join('; ');
+        if (left.length === 0) { row.remove(); continue; }
+        row.lastChild.nodeValue = left.join('; ');
+        // what is left is the power's weight alone: the label says whose it is
+        if (!left[0].startsWith('first of')) row.firstChild.textContent = 'Their power ';
       }
     } },
   { what: 'a card says a thing once: Disposition is dropped where it equals Temperament', why: 'E-70 point 7 (d) and (g)', waits: 'nothing: pre-ruled by the chair',
@@ -318,7 +321,7 @@ const PENDING = [
         for (const s of card.querySelectorAll('div > span:first-child')) {
           if (s.closest('button') || s.children.length || s.hasAttribute('title')) continue;
           const words = s.textContent;
-          if (/^(Wants|Standing|Disposition|How they deal) $/.test(words)) s.textContent = `${words.trim()}: `;
+          if (/^(Wants|Standing|Their power|Disposition|How they deal) $/.test(words)) s.textContent = `${words.trim()}: `;
           else if (words.trim() && !/:\s*$/.test(words) && s.nextElementSibling?.tagName === 'SPAN') s.textContent = `${words}:`;
         }
       }
