@@ -1,6 +1,18 @@
 # GOODS 4: the lines that state a price
 
-(REPORT: written last.)
+REPORT
+1. Each line I found on a settlement's pages that states a price is tied to the stored prices, or stands under LEFT with its reason.
+2. Without `economicState.priceSteps` the old sentences stand, but for five plain rewordings (marked "plain" in the list). Forged places compared field by field, base against lane: nothing else moved.
+3. `src/domain/display/priceLines.js` holds the table; `src/generators/settlePriceLines.js` settles the stored sentences last.
+4. Pools declare the fact on the row: daily life, food hooks, voices, state prose (its source changed, its files rebuilt by their script).
+5. Differs from your table: "at least double" for iron and food, because `very dear` also holds at three times the price.
+6. New tests green: `tests/lint/priceLines.walker.test.js`, `tests/domain/display/priceLines.test.js`. Types ratchet, domain strict, lint: green.
+7. The espionage rider fence, run once, is green. It ran before the last small commits, which change nothing where no prices are stored.
+8. NOT GREEN: readersFace, readersFaceHides, readersFaceTwoPages, readersFaceWhole2: one case each, with the same message on the base bb8bf78eb. hiddenPowersUnsaid and readersFaceNames are green.
+9. Of the tests run by name, none is left red that is green on the base. The whole suite was not run.
+10. The core must work the prices BEFORE the call of `settlePriceLines`; else the stored sentences keep today's words.
+11. A reader's copy without `priceSteps` prints today's lines beside the owner's new ones.
+12. "dear" still stands in the lines named under LEFT; they wait for your word.
 
 ## The list
 
@@ -76,3 +88,46 @@ Without `economicState.priceSteps` every sentence of today stands letter for let
 | state prose: bread_riot v2, isolated v4 | Bread costs more each week; bread costs what meat costs elsewhere | dear: bread |
 | state prose: Economic Survival STRONG v11, CAPACITY far short v3 | dear and hard to find; scarce and dear | only without prices |
 | state prose: isolated v3 | comes in dear, or not at all | plain: comes in late, or not at all |
+
+## WHERE EACH THING STANDS
+
+- The table and its reader: `src/domain/display/priceLines.js` (`pricedText`, `goodIsDear`).
+- The forge's step: `src/generators/settlePriceLines.js`, the last call of `generateSettlementPipeline.js` before `onComplete`.
+- A crisis's summary is not settled: a change of the settlement holds the crises as stored. It is said over in `crisisPage.js`, `crisisSummaryVantage.js` (a sixth argument, the record), the quick guide and the PDF's outlook.
+- GOODS 3's files touched: one argument in `DefenseTab.jsx`, `viewModelBodySlices.js` and `viewModel.js` (two calls); one summary in `viewModel.js`.
+- The state prose: `docs/content/RECEIPT_POOLS_DOSSIER_STATE.md`, then `node scripts/wiring-census.mjs` (the census was stale on the base), then `npm run gen:dossier-prose`. The one line changed in place has its row in WORD_CORRECTIONS.
+- A line that stands only without prices declares both `dear any` and `prices steady`: unanswered, both let it stand; answered, they never hold together.
+
+## RE-AIMED
+
+- `grainMonopolyHookNoGuild`: the importer's new sentence.
+- `dailyLifeFoodResentments`, `dailyLifeNewLines`: F0 and F11 carry their price fact.
+- `samenessHideable.houseReadings.json`: the new line's house. `stablePickIds.baseline.json`: its id, by its door.
+- `factLayers.poolTable.json`: four pools placed at layer 3, above the prices they read.
+- `crisisBlindDossierProse`: its sweep can set the price facts.
+- `.prose-byte-baseline.json`: a declared row for each of four leaves.
+
+## RECORDINGS (none taken again)
+
+- `espionageDormancyFence`, the driven golden: red on the base, and its hash moves again here (the plain rewordings).
+- `generatorGoldenMaster`, `goldenViewModel`, `editCorpusRatchet`: red on the base, with the same message here.
+
+## FOR THE CHAIR
+
+- The order of the forge's steps (REPORT 10) and the shared copy (REPORT 11).
+- After a change of the settlement: the way in and what people want are not written again, so on new prices they keep the words of the forge. So does the last quarrel or a hook wherever its part is held.
+- `generationCoherence.js` knows the peacetime iron hooks by today's words. It reads them before they are settled; a check run later on a finished record would not know the new ones.
+- `presumedThings` (two cases), `factLayers` (readers), `writerReach`, `engineChunkLazy`, `domainGeneratorsBoundary`, `samenessHideable`, `presumptionClasses` and others are red on the base with the same cases.
+- The town's own market words (`marketPrices.js`, read by the Economics page off the Realm's stock) say "dear" and "a third under its usual price": they can contradict the owner's prices. GOODS 3 or the core should let the stored prices win.
+
+## LEFT, and why
+
+- The black market's own price: `stressInstitutionEffects.js` 133 to 141, `safetyProfile.js` 536, 596: the order keeps them.
+- `safetyProfile.js` 650, "is sold to them dear": what the army is charged, not the market's price.
+- `institutionDescColour.js` and `institutionDescVariants.js`, "dear in interest", "its upkeep dear": a loan and an upkeep, not goods.
+- Secrets that say "when grain is dear", "when flour is dear", "sells it dear": other code finds them by their text.
+- The ready lines (`src/data/readyLines/`), two of them with "dear": the maker picks them.
+- The Magic page's "Price: High", rents (`narrativeText.js` 240), fees, fares and hires: no price of a ware.
+- `hookLines.js` 205, a stranger buying grain at prices nobody can match: one buyer's offer.
+- DS-ECO-4 and the SCARCITY pools of the state prose: no page draws them.
+- `warFaith`, `newsVoice`, `rumorPhrasePools`, the causal prose: the Realm.
