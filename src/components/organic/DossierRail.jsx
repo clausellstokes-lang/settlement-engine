@@ -19,6 +19,7 @@ import { FULL_EDITOR_LINE_SHOWN } from '../../config/bookmarkLines.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { getAiCostForModel } from '../../config/pricing.js';
 import { useUndoLine } from '../lastChange/useUndoLine.js';
+import useRowActions from './useRowActions.js';
 import '../../styles/organicDevices.css'; // the kit: its section fold draws each part's mark (BOX FOLDS 1, F2)
 import './dossierRail.css';
 
@@ -334,7 +335,7 @@ export function hideNotYetUsable(acts, { purchasesAreOpen, exportsOpen }) {
 const staysOpen = (a) => !!a.answersHere || !!a.gate || NARRATE_IDS.has(a.id);
 
 /**
- * The actions, one line each (organic/ActionLine.jsx, S3): `place` names the copy (the rail's, or the row's menu), so that each
+ * The actions, one line each (organic/ActionLine.jsx, S3): `place` names the copy (the rail's, or the one under the row), so that each
  * line's own ids differ. A running action prints its progress words on its line where its price stood.
  */
 function Verbs({ acts, place, asks = true, onPressed = null }) {
@@ -543,32 +544,24 @@ export default function DossierRail({ name, names = null, children, settlement, 
     window.addEventListener('resize', soon);
     return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll', soon); window.removeEventListener('resize', soon); railEl.current?.style.removeProperty('--lk-dr-top'); };
   }, [right, box]);
-  // THE DRAFT'S LEAD opens what holds its controls: the box's actions, or the row's menu.
-  const moreEl = useRef(/** @type {HTMLDetailsElement | null} */ (null));
+  // THE DRAFT'S LEAD opens what holds its controls: the box's actions, or the lines under the row (organic/useRowActions.js).
+  const { id: rowId, open: rowOpen, pressRef, listRef, show: showRow, fold: foldRow, holds: rowHolds } = useRowActions();
   const showBox = useCallback(() => setFolds((f) => (f.actions ? { ...f, actions: false } : f)), []);
-  const closeMenu = useCallback(() => {
-    const d = moreEl.current;
-    if (!d) return;
-    const held = d.contains(document.activeElement);
-    d.open = false;
-    if (held) d.querySelector('summary')?.focus();
-  }, []);
-  const showMenu = useCallback(() => { if (moreEl.current) moreEl.current.open = true; }, []);
-  // A QUESTION ASKED (POP-UPS 1, unit (2)) is shown where it stands: the actions unfolded, the row's menu opened.
+  // A QUESTION ASKED (POP-UPS 1, unit (2)) is shown where it stands: the actions unfolded, in the box or under the row.
   // EACH HELD MOVE BY ITS OWN KEY (the chair's cure 1): a question asked again (another Back, another site move) opens them again.
   const asked = acts.find((a) => a.ask)?.ask;
   const askKey = asked ? (asked.key ?? 'q') : null;
-  useLayoutEffect(() => { if (askKey == null) return; showBox(); if (box === false) showMenu(); }, [askKey, box, showBox, showMenu]);
-  // THE ROW'S MENU SHUTS AFTER THE ANSWER (POP-UPS 3, the second read's cure 12): a question asked in the docked row's menu,
-  // answered, and the mark gone outside the menu (to the field, or to the quill when the page closed): the menu shuts. Read after
-  // the question has moved the mark (its own move waits a turn; this waits one more).
+  useLayoutEffect(() => { if (askKey == null) return; showBox(); if (box === false) showRow(); }, [askKey, box, showBox, showRow]);
+  // THE LINES UNDER THE ROW FOLD AFTER THE ANSWER (POP-UPS 3, the second read's cure 12): a question asked among them, answered, and
+  // the mark gone outside them (to the field, or to the quill when the page closed): they fold. Read after the question has moved
+  // the mark (its own move waits a turn; this waits one more).
   const askedWas = useRef(/** @type {any} */ (null));
   useEffect(() => {
     const was = askedWas.current;
     askedWas.current = askKey;
     if (was == null || askKey != null || box !== false) return;
-    setTimeout(() => { const d = moreEl.current; if (d?.open && !d.contains(document.activeElement)) d.open = false; }, 0);
-  }, [askKey, box]);
+    setTimeout(() => { if (!rowHolds(document.activeElement)) foldRow(); }, 0);
+  }, [askKey, box, foldRow, rowHolds]);
   // A PRESS: that part folded or opened, the other as it stands; the sheet does not move (THE EQUAL BANDS).
   const pressOf = (/** @type {'sections' | 'actions'} */ part) => (e) => {
     e.preventDefault();
@@ -595,20 +588,26 @@ export default function DossierRail({ name, names = null, children, settlement, 
     </aside>
     </div>
   );
+  // opened or shut by another road than its press (a reader's device, a script), the lines follow it
+  const follow = (/** @type {import('react').ToggleEvent<HTMLDetailsElement>} */ e) => { if (e.currentTarget.open !== rowOpen) (rowOpen ? foldRow : showRow)(); };
   const more = has ? (
-    <details className="lk-dr-row__more lk-secfold" ref={moreEl}>
-      <summary className="lk-dr-row__ctl lk-secfold__summary" onClick={() => usedTool('bookmark', moreEl.current?.open ? 'close' : 'open', { part: 'actions' })}>{ACTIONS}</summary>
-      <div className="lk-dr-row__menu" role="group" aria-label={ACTIONS}>
-        {drafted ? box === false && <DraftActions draft={draft} reveal={showMenu} /> : <Verbs acts={acts} place="row" asks={box === false} onPressed={closeMenu} />}
-      </div>
+    <details className="lk-dr-row__more lk-secfold" ref={pressRef} open={rowOpen} onToggle={follow}>
+      <summary className="lk-dr-row__ctl lk-secfold__summary" aria-controls={rowId}
+        onClick={(e) => { e.preventDefault(); usedTool('bookmark', rowOpen ? 'close' : 'open', { part: 'actions' }); (rowOpen ? foldRow : showRow)(); }}>{ACTIONS}</summary>
     </details>
+  ) : null;
+  // WHAT THE ROW'S "ACTIONS" UNFOLDS stands beneath the row, in the page's flow; no box, no layer over the words
+  const below = has ? (
+    <div className="lk-dr-row__menu" id={rowId} ref={listRef} role="group" aria-label={ACTIONS} hidden={!rowOpen}>
+      {drafted ? box === false && <DraftActions draft={draft} reveal={showRow} /> : <Verbs acts={acts} place="row" asks={box === false} onPressed={foldRow} />}
+    </div>
   ) : null;
 
   return (
     <div className={`lk-dr-frame${box ? ' lk-dr-frame--box' : ''}${right ? ' lk-dr-frame--right' : ''}`} data-page-acts={handed ? '' : undefined} ref={frameEl}>
       <HandRailActs.Provider value={setHanded}>
       <RailAsRow.Provider value={box === false}>
-      <SectionList name={name} names={names} rail={rail} more={more} onPages={onPages} tail={visit?.tail ?? null} after={visit?.after ?? null} few={!!visit?.few} dossier pages={!bare} place={draft ? 'draft' : save ? 'saved' : 'visit'}>{children}</SectionList>
+      <SectionList name={name} names={names} rail={rail} more={more} below={below} onPages={onPages} tail={visit?.tail ?? null} after={visit?.after ?? null} few={!!visit?.few} dossier pages={!bare} place={draft ? 'draft' : save ? 'saved' : 'visit'}>{children}</SectionList>
       </RailAsRow.Provider>
       </HandRailActs.Provider>
     </div>

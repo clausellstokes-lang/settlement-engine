@@ -43,7 +43,7 @@ const STATE = ['aria-pressed', 'aria-checked', 'aria-selected'];
 const hasState = (el) => STATE.some((a) => el.hasAttribute(a));
 /** No faint blot: the bookmark, the painted bars, the sign-in, the ready texts (lines of prose to pick), the purple of launch, a row of writing
  *  tools (bold, italic, a colour: they act on the words and are no choice of a set). A press that opens a fold is no choice either (`isChoice`). */
-const NO_FAINT = '.lk-dr, .lk-sl-jump, [data-sf-arrow-header], [data-sf-bottom-nav], .sg-signin-sheet, [aria-labelledby="auth-modal-title"], .ek-ready__list, .is-launch, [data-skin="launch"], [role="toolbar"]';
+const NO_FAINT = '.lk-dr, .lk-sl-jump, .lk-dr-row__menu, [data-sf-arrow-header], [data-sf-bottom-nav], .sg-signin-sheet, [aria-labelledby="auth-modal-title"], .ek-ready__list, .is-launch, [data-skin="launch"], [role="toolbar"]';
 
 /**
  * A CHOICE OF A SET (the owner, 2026-12-23): what the sheet may lay the faint blot behind while it is not chosen. A station of

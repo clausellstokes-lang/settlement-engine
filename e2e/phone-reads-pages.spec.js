@@ -38,7 +38,7 @@ async function tab(page, sec, name) {
   const second = page.getByRole('tablist', { name: 'Dossier pages' }).getByRole('tab', { name, exact: true });
   if (await second.count()) await second.click();
   await page.waitForTimeout(400);
-  await page.evaluate(() => { for (const d of document.querySelectorAll('details')) d.open = true; }); // every fold, the bookmark's Actions among them
+  await page.evaluate(() => { for (const d of document.querySelectorAll('details')) d.open = true; }); // every fold, the bookmark's Actions among them (what it unfolds follows it)
   await page.waitForTimeout(150);
 }
 
@@ -152,11 +152,12 @@ test.describe('at a phone\'s width the pages beyond the town are read', () => {
     await turn();
     for (const [sec, name] of [['Summary', 'Overview'], ['Summary', 'Crisis'], ['World', 'NPCs'], ['Systems', 'Institutions'], ['Systems', 'Economics']]) {
       await tab(page, sec, name);
+      // RE-AIMED (2026-12-24): what it holds stands under the row, in the part it names (`aria-controls`), no longer inside its press
       const empty = await page.locator('.lk-dr-row__more').evaluateAll((els) => els.filter((d) => {
         const r = d.getBoundingClientRect();
         if (!(r.width > 0 && r.height > 0)) return false;
-        const acts = Array.from(d.querySelectorAll('button, a')).filter((b) => !b.closest('summary') && b.getBoundingClientRect().height > 0);
-        return acts.length === 0;
+        const lines = document.getElementById(d.querySelector('summary').getAttribute('aria-controls'));
+        return !Array.from(lines?.querySelectorAll('button, a') ?? []).some((b) => b.getBoundingClientRect().height > 0);
       }).length);
       expect(empty, `${sec} / ${name}: an "Actions" with nothing in it`).toBe(0);
     }

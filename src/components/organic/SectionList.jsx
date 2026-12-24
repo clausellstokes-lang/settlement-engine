@@ -27,7 +27,8 @@ import './sectionList.css';
  *  R4 the current entry is marked as the reader scrolls, in the names' ink, bold; WHICH entry is `markOf`, the sample's one
  *     pure function, rule for rule (its guard runs the sample's own characters beside this over the same layouts).
  *  R5 narrower: one "Jump to" row at the head of the tab, which alone docks under the site's header; a head lands below it.
- *     In the rail the row holds the rail's one control "Actions" at its right (`more`), and stands with no list where it does.
+ *     In the rail the row holds the rail's one control "Actions" at its right (`more`), whose lines unfold under the row (`below`), and
+ *     stands with no list where it does.
  *  R6 each entry is a real link to the head's address; a pick opens a shut fold and moves focus to the head.
  *  R7 a named nav, aria-current on the current entry, the select labelled.  R8 not printed.
  *  R9 THE RULE OF FOUR: four section heads or more; else four group labels or more; else the houses' category runs where
@@ -218,10 +219,11 @@ const headOf = (page, id) => [...page.querySelectorAll('[id]')].find((el) => el.
 /**
  * The list and the row round a tab's page. In the rail (organic/DossierRail.jsx, its only user) it is handed two more: `rail`,
  * which draws the margin round the list (handed the list, or null where none stands), and `more`, the row's control at its
- * right, whose presence makes the rail and the row stand though no list does (R9).
- * @param {{ name: string, names?: Record<string, string>|null, rail?: ((list: React.ReactNode) => React.ReactNode)|null, more?: React.ReactNode, tail?: { href: string, words: string }|null, after?: React.ReactNode, few?: boolean, dossier?: boolean, pages?: boolean, place?: string|null, children: React.ReactNode }} props
+ * right, whose presence makes the rail and the row stand though no list does (R9); with it `below`, what that control unfolds,
+ * drawn after the row in the page's flow (it scrolls away under the docked row).
+ * @param {{ name: string, names?: Record<string, string>|null, rail?: ((list: React.ReactNode) => React.ReactNode)|null, more?: React.ReactNode, below?: React.ReactNode, tail?: { href: string, words: string }|null, after?: React.ReactNode, few?: boolean, dossier?: boolean, pages?: boolean, place?: string|null, children: React.ReactNode }} props
  */
-export default function SectionList({ name, names = null, rail = null, more = null, tail = null, after = null, few = false, dossier = false, pages = true, place = null, onPages = null, children }) {
+export default function SectionList({ name, names = null, rail = null, more = null, below = null, tail = null, after = null, few = false, dossier = false, pages = true, place = null, onPages = null, children }) {
   const rootRef = useRef(null);
   const pageRef = useRef(null);
   const [entries, setEntries] = useState([]);
@@ -419,6 +421,7 @@ export default function SectionList({ name, names = null, rail = null, more = nu
             {more}
           </div>
         )}
+        {stands && below}
         <div className="lk-sl-column" ref={pageRef}>{children}{after}</div>
       </div>
     </Surface>

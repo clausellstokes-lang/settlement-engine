@@ -67,7 +67,7 @@ const words = (els) => [...els].map((e) => e.textContent.trim()).filter(Boolean)
 const verbsOf = (c) => words(c.querySelectorAll('.lk-verb, button'));
 /** The owner's verbs: every verb the frame's parts draw on the owner's page (the bar's and the rail's, the row's menu's). */
 // the box's actions are lines since S3 (organic/ActionLine.jsx, `.lk-act__press`); the bar's verbs are the kit's
-const ownerVerbsOf = (c) => words(c.querySelectorAll('.lk-db .lk-verb, .lk-dr .lk-act__press, .lk-dr-row__more .lk-act__press'));
+const ownerVerbsOf = (c) => words(c.querySelectorAll('.lk-db .lk-verb, .lk-dr .lk-act__press, .lk-dr-row__menu .lk-act__press'));
 /** The content's own region: the element that holds the tab's panel and the overlay over it. */
 const contentOf = (c) => c.querySelector('[role="tabpanel"]').closest('[style*="min-height: 300px"]');
 
@@ -96,7 +96,7 @@ describe('THE FRAME\'S SWITCH: a settlement\'s page mounts the frame\'s parts', 
       expect(c.querySelectorAll('.lk-db')).toHaveLength(1);
       expect(c.querySelectorAll('.lk-dr-frame')).toHaveLength(1);
       expect(c.querySelector('.lk-dr-frame [role="tabpanel"]')).not.toBeNull();
-      expect(c.querySelector('.lk-dr__verbs, .lk-dr-row__more, .lk-db__steps, [aria-label^="Rename "]')).toBeNull();
+      expect(c.querySelector('.lk-dr__verbs, .lk-dr-row__more, .lk-dr-row__menu, .lk-db__steps, [aria-label^="Rename "]')).toBeNull();
       expect(verbsOf(c).filter((w) => owner.has(w))).toEqual([]);
     }, 120000);
   }

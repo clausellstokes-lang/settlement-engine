@@ -395,9 +395,11 @@
   mask-repeat: no-repeat, repeat-y, repeat-y, repeat-x, repeat-x;
   mask-composite: subtract, add, add, add, add;
 }
-/* at a phone the layer's sides lie past the window's edges, as the ring's did: they add no scroll width */
+/* THE LAYER'S SIDES ADD NO SCROLL WIDTH, AT ANY WIDTH: they reach past the card by the ring's own bands (92 and 100 px), and wherever the
+   window leaves the card less than that beside it (a phone, a tablet, a desk under 1,400 px) they lie past the window's edge, where the
+   ring's added nothing and a layer's do. Main is as wide as the window and clips them there, as it does on every other page (2, above). */
+.page-wash[data-sheet="dossier"][data-paper] main#main-content { overflow-x: clip; }
 @media (max-width: 600px) {
-  .page-wash[data-sheet="dossier"][data-paper] main#main-content { overflow-x: clip; }
   /* and its sides are flat paper reaching past the window's edge, as the ring's were (PAPER 5: on a page whose card stands
      in from the window, a shared page's, the torn sides showed beside the dark bar, wider than the dark;
      e2e/dossier-sheet-head.spec.js, the phone's read): the head and the foot keep their tear */

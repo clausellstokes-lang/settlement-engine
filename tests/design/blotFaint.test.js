@@ -27,7 +27,7 @@ describe('the faint blot, as the late sheet writes it', () => {
     const black = /([^{}]+):hover \{\s*--blot-hover-ink: var\(--oc-btn-blotchosen\);/.exec(code);
     expect(flat(head)).toBe(flat(black[1]));
     for (const not of [':not(:disabled)', ':not([aria-pressed="true"])', ':not([aria-checked="true"])', ':not([aria-selected="true"])', ':not([data-sf-arrow-header] *)',
-      ':not([data-sf-bottom-nav] *)', ':not(.sg-signin-sheet *)', ':not([aria-labelledby="auth-modal-title"] *)', ':not(:is(.lk-dr, .lk-dr-frame .lk-sl-jump) *)']) {
+      ':not([data-sf-bottom-nav] *)', ':not(.sg-signin-sheet *)', ':not([aria-labelledby="auth-modal-title"] *)', ':not(:is(.lk-dr, .lk-dr-frame :is(.lk-sl-jump, .lk-dr-row__menu)) *)']) { // RE-AIMED (2026-12-24): the lines the row's "Actions" unfolds stand beneath it, a part of the bookmark still
       expect(head, `the faint blot must carry ${not}`).toContain(not);
     }
   });
