@@ -454,7 +454,7 @@ function madeHere(settlement) {
  * @param {Parameters<typeof importsAsPrinted>[0]} settlement
  * @returns {string[]}
  */
-function arrivingOf(settlement) {
+export function arrivingOf(settlement) {
   const eco = settlement?.economicState || {};
   const primary = (eco.primaryImports || []).filter((x) => typeof x === 'string').map(String);
   const fromTrade = new Set(primary);

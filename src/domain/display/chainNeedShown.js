@@ -28,7 +28,7 @@
  * Pure: no randomness, no clock, no write.
  */
 import { ACCESS_ONLY, liveInstitutionNames } from '../facts/institutions.js';
-import { houseDoesChainsWork, importsAsPrinted, needMetBy } from './tradeListDisplay.js';
+import { arrivingOf, houseDoesChainsWork, needMetBy } from './tradeListDisplay.js';
 import { tradeStoppedHere } from './chainStateShown.js';
 import { minorRoutesReach } from '../facts/tradeReach.js'; // BAR6-MARKS (CN1): the poor road an isolated place still has
 import { filterDeclared, lineText } from '../facts/drawDeclared.js';
@@ -93,7 +93,7 @@ export function chainNeedLine(chain, record, first = true) {
     .filter((x) => defenceKeepsService(/** @type {Parameters<typeof defenceKeepsService>[0]} */ (record), x))
     .map((x) => chainServiceShown(x, /** @type {Parameters<typeof chainServiceShown>[1]} */ (record))); // CL-2
   if (services.length === 0) return '';
-  const goods = goodsBroughtIn(String(dep.resource ?? ''), importsAsPrinted(/** @type {Parameters<typeof importsAsPrinted>[0]} */ (record)).arriving);
+  const goods = goodsBroughtIn(String(dep.resource ?? ''), arrivingOf(/** @type {Parameters<typeof arrivingOf>[0]} */ (record))); // the arrivals alone: a page asks this once a card, and the needs are dear
   if (goods.length === 0) return '';
   // Row 568: a service that already joins two ("bread and pastry") is opened before the list is joined, so it says "and" once.
   const svcs = listed(services.flatMap((x) => (services.length > 1 ? x.split(/ and /) : x)), 'and'), Svcs = svcs.charAt(0).toUpperCase() + svcs.slice(1);

@@ -84,7 +84,10 @@ function drawing(PastDossier, state) {
  */
 export async function readDossier(state, { take = blocksRead } = {}) {
   // the words that come with modules of their own stand before the first page is drawn
-  const [{ default: PastDossier }] = await Promise.all([import('../dossier/PastDossier.jsx'), loadVoices(), import('../../domain/rumors/rumorWords.js')]);
+  const [{ default: PastDossier }, , { townRumorsOf }] = await Promise.all([import('../dossier/PastDossier.jsx'), loadVoices(), import('../../domain/rumors/townRumors.js'), import('../../domain/rumors/rumorWords.js')]);
+  // what the people say is held by the record once it is worked out: in a slot of its own, or it falls into the one of the first card that quotes someone
+  await freeMoment();
+  try { townRumorsOf(state.settlement); } catch { /* the page that prints them says so */ }
   const seen = drawing(PastDossier, { ...state, hookNames: hookNamesFor(state.settlement) });
   /** @type {ReadPage[]} */
   const out = [];
