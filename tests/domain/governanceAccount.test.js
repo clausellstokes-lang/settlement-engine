@@ -268,4 +268,57 @@ describe('the composed governance paragraph', () => {
     });
     expect(estrangedPowersOf(s, COUNCIL)).toEqual([{ name: "Thieves' Guild", tie: 'capture' }]);
   });
+
+  it('merchants the hall has to bargain with over taxes have not broken with it; the consequence is about money', () => {
+    const trade = { pair: [COUNCIL, 'Merchant Guilds'], type: 'competitive', ratio: 1.2 };
+    const s = planted({ relationships: [trade] });
+    expect(estrangedPowersOf(s, COUNCIL)).toEqual([{ name: 'Merchant Guilds', tie: 'trade' }]);
+    const seen = new Set();
+    for (let i = 0; i < 24; i += 1) {
+      const { text } = governanceAccountOf({ ...s, id: `settlement.trade-${i}` });
+      expect(text).toMatch(/The Merchant Guilds bargain over their taxes instead of simply paying them\.|The hall has to bargain with the Merchant Guilds over taxes\./);
+      expect(text).toMatch(/The hall can ask for money, but it cannot simply order it paid\.|No tax is raised here until they have agreed to it\./);
+      expect(text).not.toMatch(/no longer (?:answers?|takes?)|orders/);
+      seen.add(text);
+    }
+    expect(seen.size, 'the seeds choose the arrangement').toBeGreaterThan(1);
+    // a rival with no figure of its own (an older record's row, a grudge) is a rival still
+    expect(estrangedPowersOf(planted({ relationships: [{ ...trade, ratio: undefined }] }), COUNCIL)).toEqual([{ name: 'Merchant Guilds', tie: 'competitive' }]);
+    // the gravest tie names the consequence
+    const both = planted({ relationships: [trade, { pair: [COUNCIL, 'Religious Authorities'], type: 'tense' }] });
+    expect(estrangedPowersOf(both, COUNCIL).map((e) => e.tie)).toEqual(['tense', 'trade']);
+    expect(governanceAccountOf(both).text).not.toMatch(/cannot simply order it paid|No tax is raised/);
+  });
+
+  it('under occupiers, who take the taxes, nothing is said of them', () => {
+    const { text } = governanceAccountOf(planted({ relationships: [{ pair: [COUNCIL, 'Merchant Guilds'], type: 'competitive', ratio: 1.2 }], stress: ['occupied'] }));
+    expect(text).toContain('The Merchant Guilds run more of the day-to-day trade than the hall does.');
+    expect(text).not.toMatch(/\btax/);
+  });
+
+  it('criminals the hall hunts, or too weak to have a hold on it, are not named as refusing its orders', () => {
+    for (const captureState of ['none', 'adversarial']) {
+      expect(estrangedPowersOf(planted({ relationships: [{ pair: [COUNCIL, "Thieves' Guild"], type: 'competitive', captureState }] }), COUNCIL)).toEqual([]);
+    }
+  });
+
+  it('"gives them still" follows the sentence on the orders and no other', () => {
+    const orders = { pair: [COUNCIL, 'Religious Authorities'], type: 'competitive' };
+    const alone = new Set(); const between = new Set();
+    for (let i = 0; i < 24; i += 1) {
+      const at = (relationships) => governanceAccountOf({ ...planted({ relationships }), id: `settlement.orders-${i}` }).text;
+      alone.add(/gives them still/.test(at([orders])));
+      between.add(/gives them still/.test(at([orders, { pair: [COUNCIL, "Thieves' Guild"], type: 'tense' }])));
+    }
+    expect([...alone].sort()).toEqual([false, true]);
+    expect([...between]).toEqual([false]);
+  });
+
+  it('an office that ends in a double s takes its own', () => {
+    const s = planted({ label: 'Contested' });
+    s.powerStructure.governingName = 'High Priestess'; s.powerStructure.factions[0].faction = 'High Priestess'; s.npcs[0].memberships[0].power = 'High Priestess';
+    const { text } = governanceAccountOf(s);
+    expect(text).toMatch(/High Priestess's right to rule/);
+    expect(text).not.toMatch(/Priestess' /);
+  });
 });

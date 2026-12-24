@@ -150,3 +150,6 @@ export function raiseLacking(factions, raised) {
     ...raised.map((row) => ({ ...row, rawPower: row.power, ...(labelled ? { powerLabel: powerLabelOf(row.power) } : {}) })),
   ];
 }
+
+/** The power of the grid a row is, one its maker renamed too; null for a power of a crisis or of no kind. @param {{ faction?: unknown, formerNames?: unknown } | null | undefined} row @returns {GridPower | null} */
+export const powerOfRow = (row) => [row?.faction, ...(Array.isArray(row?.formerNames) ? row.formerNames : [])].map((name) => (Object.hasOwn(GRID_POWER_OF_ROW, String(name)) ? GRID_POWER_OF_ROW[String(name)] : null)).find(Boolean) ?? null;
