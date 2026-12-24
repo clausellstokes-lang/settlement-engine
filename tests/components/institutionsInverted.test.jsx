@@ -24,9 +24,8 @@ vi.mock('../../src/lib/supabase.js', () => ({ supabase: {}, isConfigured: false 
 // TOWN SECOND 4, STEP 6: section 7's Save writes through the town's working copy; the row's write is held here, never sent
 vi.mock('../../src/store/campaignSliceShared.js', async (importOriginal) => ({ ...(await importOriginal()), persistSaveUpdate: async () => true }));
 
-import InstitutionsTab, { InstitutionCard, houseStatus, institutionDescription, institutionsWithServices } from '../../src/components/new/tabs/InstitutionsTab.jsx';
-import { ServicesTab } from '../../src/components/new/tabs/ServicesTab.jsx';
-import { ServiceItem } from '../../src/components/new/serviceComponents.jsx';
+import InstitutionsTab, { InstitutionCard, institutionDescription, institutionsWithServices } from '../../src/components/new/tabs/InstitutionsTab.jsx';
+import { Service, ServicesTab } from '../../src/components/new/tabs/ServicesTab.jsx';
 import { DossierEntityContext } from '../../src/components/dossier/DossierEntityContext.jsx';
 import { useDossierEntityNav } from '../../src/components/dossier/useNavigateToEntity.js';
 import { entityAnchor, entityIdFor, serviceEntityOf } from '../../src/domain/dossier/entityLinks.js';
@@ -113,8 +112,7 @@ describe('2. the subtitle is a row of doors', () => {
 
   it('outside a dossier (the search mount, an isolated card) the names print as plain text, never dead links', () => {
     const house = institutionsWithServices(SETTLEMENT).find((h) => h.inst.name === 'Granary');
-    const sets = { impaired: new Set(), degraded: new Set(), vulnerable: new Set() };
-    const { container } = render(<InstitutionCard {...house} sets={sets} />);
+    const { container } = render(<InstitutionCard {...house} />);
     expect(container.textContent).toContain('Grain sale');
     expect(container.querySelector('button')).toBeNull();
   });
@@ -137,10 +135,10 @@ describe('3. a door opens the Services tab on the row', () => {
   it('the service row is the sink: it carries the anchor and scrolls itself when its id is focused', () => {
     const scrolled = [];
     const original = Element.prototype.scrollIntoView;
-    Element.prototype.scrollIntoView = function scrollIntoView() { scrolled.push(this.id); };
+    Element.prototype.scrollIntoView = function scrollIntoView() { scrolled.push(this.id || this.querySelector('[id]')?.id); };
     try {
-      const { container } = render(<ServiceItem svc={ROOTS} impaired={new Set()} degraded={new Set()} vulnerable={new Set()} />);
-      const row = container.querySelector('[data-testid="service-row"]');
+      const { container } = render(<Service svc={ROOTS} reads={{}} settlement={SETTLEMENT} />);
+      const row = container.querySelector('[data-testid="service-row"] [id]');
       expect(row.id).toBe(entityAnchor('service', serviceEntityOf(ROOTS)));
       act(() => { useStore.getState().focusEntity(entityIdFor('service', serviceEntityOf(ROOTS))); });
       expect(scrolled).toContain(row.id);
@@ -177,25 +175,27 @@ describe('4. a folded category opens for its focused row', () => {
 // in this file's helpers (the Dossier provider above holds no state of its own).
 void useState;
 
-describe('5. the house wears one tag; the doors carry none (X-41)', () => {
-  it('houseStatus is the worst state across the services, impaired over reduced over vulnerable', () => {
-    const sets = { impaired: new Set(['Grain sale']), degraded: new Set(['Root storage']), vulnerable: new Set(['Lodging']) };
-    expect(houseStatus([GRAIN, ROOTS], sets)?.label).toBe('Supply disrupted'); // W3 (LOOK LEDGER 10)
-    expect(houseStatus([ROOTS, LODGING], sets)?.label).toBe('Reduced');
-    expect(houseStatus([LODGING], sets)?.label).toBe('Strained');
-    expect(houseStatus([], sets)).toBeNull();
-    expect(houseStatus([GRAIN], { impaired: new Set(), degraded: new Set(), vulnerable: new Set() })).toBeNull();
+describe('5. the institution carries one state; its services carry no pill (X-41)', () => {
+  const supplied = (state) => ({ ...SETTLEMENT, config: { _fortuneLawVersion: 3 }, economicState: { supplyMarks: [{ house: 'Granary', state, wares: ['grain'] }] } });
+  const cardOf = (settlement) => {
+    const house = institutionsWithServices(settlement).find((h) => h.inst.name === 'Granary');
+    return render(<InstitutionCard {...house} settlement={settlement} />).container;
+  };
+
+  it('"Trade dependent" stands beside the name, and no service prints it', () => {
+    const container = cardOf(supplied('bought'));
+    const tag = container.querySelector('[data-testid="institution-status"]');
+    expect(tag.textContent).toBe('Trade dependent');
+    const doors = container.querySelector('[data-testid="institution-services"]');
+    expect(doors.textContent).not.toContain('Trade dependent'); // anchored: the tag above carries the word
+    expect(tag.compareDocumentPosition(doors) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
-  it('the tag sits beside the name and the service doors print no state word', () => {
-    const house = institutionsWithServices(SETTLEMENT).find((h) => h.inst.name === 'Granary');
-    const sets = { impaired: new Set(), degraded: new Set(), vulnerable: new Set(['Grain sale']) };
-    const { container } = render(<InstitutionCard {...house} sets={sets} />);
-    const tag = container.querySelector('[data-testid="institution-status"]');
-    expect(tag.textContent).toBe('Strained');
-    const doors = container.querySelector('[data-testid="institution-services"]');
-    expect(doors.textContent).not.toContain('Strained'); // anchored: the tag above carries the word
-    expect(tag.compareDocumentPosition(doors) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  it('no pill beside a mark, and none where all it needs is here', () => {
+    for (const settlement of [supplied('short'), supplied('stopped'), SETTLEMENT]) {
+      expect(cardOf(settlement).querySelector('[data-testid="institution-status"]')).toBeNull();
+      cleanup();
+    }
   });
 });
 

@@ -25,9 +25,11 @@ import { EconomicsTab } from '../../src/components/new/tabs/EconomicsTab.jsx';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
-import { rowStoppedBy } from '../../src/domain/display/crisisStoppedRow.js';
+import { serviceCardShown } from '../../src/domain/display/economicsCrisisMarks.js';
+import { chainLineShown } from '../../src/domain/display/supplyShown.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
+import { olderSettlement } from '../helpers/olderSettlement.js'; // what these pages say of a lack is read from the facts
 
 const SIZE = '(thorp|hamlet|village|town|city|metropolis)';
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
@@ -37,7 +39,7 @@ const birth = (seed) => {
   const crisis = seed.match(new RegExp(`^r2s-(\\w+)-${SIZE}-(\\d+)$`));
   const cfg = calm ? { ...DEFAULT_CONFIG, ...DIALS, settType: calm[1] }
     : { ...DEFAULT_CONFIG, ...DIALS, selectedStresses: [/** @type {RegExpMatchArray} */ (crisis)[1]], selectedStressesRandom: false, settType: /** @type {RegExpMatchArray} */ (crisis)[2] };
-  return generateSettlementPipeline(birthConfig(cfg), null, { seed, customContent: {} });
+  return generateSettlementPipeline(olderSettlement(birthConfig(cfg)), null, { seed, customContent: {} });
 };
 /** @type {Map<string, any>} */ const towns = new Map();
 const town = (/** @type {string} */ seed) => { if (!towns.has(seed)) towns.set(seed, birth(seed)); return towns.get(seed); };
@@ -137,7 +139,8 @@ describe('TAIL-DISPLAY-ECON-4 batch 4: the Economics tab marks what the crisis s
     expectNoSeedFailures(collectSeedFailures(CARD_TOWNS, (seed) => {
       try {
         const t = town(seed);
-        const leaf = (t.economicState.activeChains || []).filter((/** @type {any} */ c) => rowStoppedBy(t, 'chain', c)).length;
+        const leaf = (t.economicState.activeChains || []).filter((/** @type {any} */ c) => chainLineShown(t, c).mark).length
+          + (t.economicState.institutionalServices || []).filter((/** @type {any} */ svc) => serviceCardShown(t, svc).mark).length;
         expect(leaf, `${seed}: the leaf marks a chain`).toBeGreaterThan(0);
         const v = page(t);
         expect(v.container.querySelectorAll('[data-testid="flow-crisis-mark"]').length, `${seed}: the flow cards print the leaf's own count of chain marks`).toBe(leaf);

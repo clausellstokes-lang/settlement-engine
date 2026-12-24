@@ -8,7 +8,7 @@
  *                    tradeFinisherIn`, read by the gap writer and the page alike), and no chain card prints a good its
  *                    half-way gap denies (`facts/halfWayGoods.js :: halfWayGoodsDenied`, through `chainAsShown`);
  *   L3.needed (b)    a house the terrain's need list names ("Required by Vintner") whose good the page prints as "Needed, and
- *                    not brought in" is short by the one reading the mark reads (`crisisStoppedRow.js :: housesShortOfInput`);
+ *                    not brought in" is short by the one reading the mark reads (`supplyLack.js :: housesShortOfInput`);
  *                    a house of several inputs is excluded by name (the chair's M-S: short only if none reaches it);
  *   L3.outputs, L3.chainOverStopped (c, CC1)   no card printing a working word names an output the leaf marks for a crisis
  *                    in force, or stands over houses whose every service row one crisis marks.
@@ -28,9 +28,10 @@ import { liveInstitutions } from '../../src/domain/institutions/institutionRoste
 import { chainsOfHouse, houseHead, tradeFinisherIn } from '../../src/domain/facts/houseInputAtHand.js';
 import { halfWayGoodsDenied } from '../../src/domain/facts/halfWayGoods.js';
 import { chainAsShown } from '../../src/domain/display/chainStateShown.js';
-import { chainCardUnderSiege } from '../../src/domain/display/economicsCrisisMarks.js';
+import { chainCardUnderCrisis } from '../../src/domain/display/chainUnderCrisis.js';
 import { chainOutputsShown, importsAsPrinted } from '../../src/domain/display/tradeListDisplay.js';
-import { crisisOfMarkKind, housesShortOfInput, rowStoppedBy, stoppingCrisesOf } from '../../src/domain/display/crisisStoppedRow.js';
+import { crisisOfMarkKind, rowStoppedBy, stoppingCrisesOf } from '../../src/domain/display/crisisStoppedRow.js';
+import { housesShortOfInput } from '../../src/domain/display/supplyLack.js';
 import { serviceRowsOf } from '../../src/domain/dossier/entityLinks.js';
 import { liveHouseOf } from '../../src/domain/facts/presence.js';
 import { RESOURCE_CHAINS } from '../../src/data/goods/chains.js';
@@ -77,7 +78,7 @@ function gapInstances(/** @type {any} */ s, blind = false) {
 /** L3.halfway (a), the card: a card prints a good its half-way gap denies. Blind: the card as the record holds it. */
 function cardGoodsInstances(/** @type {any} */ s, blind = false) {
   return (s.economicState?.activeChains || []).flatMap((/** @type {any} */ c) => {
-    const card = blind ? c : chainCardUnderSiege(s, c, chainAsShown(c, s));
+    const card = blind ? c : chainCardUnderCrisis(s, c, chainAsShown(c, s));
     const denied = halfWayGoodsDenied(s, c);
     return chainOutputsShown(card, s).filter((o) => denied.has(o)).map((o) => `card ${c.chainId}: ${o}`);
   });
@@ -109,7 +110,7 @@ function stoppedCardInstances(/** @type {any} */ s, blind = false) {
   const rows = serviceRowsOf(s.availableServices).map(({ svc }) => svc).filter((v) => v && typeof v.name === 'string');
   const marked = (/** @type {string} */ crisis, /** @type {any} */ row) => { const k = rowStoppedBy(s, 'service', row, [crisis]); return k !== null && crisisOfMarkKind(k) === crisis; };
   return (s.economicState?.activeChains || []).flatMap((/** @type {any} */ c) => {
-    const card = blind ? chainAsShown(c, s) : chainCardUnderSiege(s, c, chainAsShown(c, s));
+    const card = blind ? chainAsShown(c, s) : chainCardUnderCrisis(s, c, chainAsShown(c, s));
     if (!WORKING.has(String(card?.status))) return [];
     const outs = (Array.isArray(card.outputs) ? card.outputs : []).map(fold);
     const hit = rows.find((r) => fold(r.name).length >= 6 && crises.some((cr) => marked(cr, r)) && outs.some((o) => ` ${o} `.includes(` ${fold(r.name)} `)));

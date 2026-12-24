@@ -182,8 +182,6 @@ const FROZEN_DEFERRED = {
   // SW-B7b PROJECTION (STYLE-RULINGS-2 B10(a)): neither renders; the tabs that render their answers carry the claim.
   'src/components/new/deskHostArgs.js':
     'Renders nothing: the desk hosts\' arguments (the food balance, the granary outlook, the flow drift, the impaired house) EXTRACTED from EconomicsTab and ServicesTab so the tab and the public prose composer derive them once; those tabs carry the freshness claim for what they print.',
-  'src/components/new/publicProseCompose.js':
-    'Renders nothing: the save boundary\'s composer of the owner\'s player-view desk draws, shipped as text (`data.publicProse`) for the shared pages; the tabs that print the shipped text carry the freshness claim.',
   // SW-B7b fourth seat (B10(a), the faith family): the same one read MOVED with the readings into the desk's module.
   'src/components/new/tabs/WarFaithDesk.jsx':
     'Reads `economicState.safetyProfile.flags` ONLY, in `faithDeskReadings` (the FaithTab readings EXTRACTED so the tab and the public prose composer derive them once): the birth-time faith stress flags that choose DS-FTH-4\'s temple-ground pool. A flag is a fact of the faith, not an economy tally; the module prints no prosperity, chain, service or output figure, so it owns no freshness claim. RE-KEYED BY CAUSE: this is FaithTab.jsx\'s former entry (W4 PEOPLE, DS-FTH-4\'s mount at faith.templeGround, 86c893cc8); FaithTab no longer reads the record itself.',
@@ -232,8 +230,6 @@ const FROZEN_DEFERRED = {
     'Child of a covered surface: no panel of its own since the UX consolidation of 2026-10-30 (RULINGS-T2 T2-6). `chainFlowFacts` feeds EconomicsTab\'s Economic Flows cards and `ChainRow` renders inside the Compendium\'s SupplyChainsManager; the host tab carries the note above it.',
   'src/components/new/dailyLifeLogic.js':
     'Derived-prose selection only: reads prosperity band + activeChains to CHOOSE descriptive paragraphs for DailyLifeTab, never to print a tally or a count.',
-  'src/components/new/tabHelpers.js':
-    'Pure helper (computeChainSets / computeChainDepthMap) with no render surface of its own; its callers are classified.',
   'src/components/new/economyDeskRead.js':
     'THE ECONOMY DESK\'S ONE CALLER (DESK-ECON2), and it RENDERS NOTHING: it reads the desk, answers the §885.3 public gate, and returns rungs. It enters this census on `settlement.availableServices`, which it hands to the canonical `deriveNotableAbsences` and never prints. A module with no surface owns no freshness claim; its four hosts (EconomicsTab, ServicesTab, ResourcesTab, DailyLifeTab) are classified in their own right, and two of them are COVERED. The corpus sentences it routes carry no figure at all — §0d bans digits from dossier-state prose and the kernel rejects a numeric fill outright — so nothing it returns is a tally.',
   'src/components/new/tabs/DailyLifeTab.jsx':

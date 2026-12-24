@@ -27,7 +27,7 @@ import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import { buildJournalPages } from '../../src/foundry/journalPages.js';
 import { chainHousesOf } from '../../src/domain/display/chainHouses.js';
 import { chainAsShown } from '../../src/domain/display/chainStateShown.js';
-import { chainCardOnPage } from '../../src/pdf/lib/crisisMarksOnPage.js';
+import { chainLineShown } from '../../src/domain/display/supplyShown.js';
 import { chainOutputsOnCard } from '../../src/domain/display/economicsCrisisMarks.js';
 import { chainPrintName } from '../../src/domain/display/chainPrintName.js';
 import { ventureHouseOf } from '../../src/domain/facts/houseInputAtHand.js';
@@ -94,8 +94,8 @@ describe('AR-14b: a chain run only through an abandoned house', () => {
     const shown = chainAsShown(chain, town);
     // the one reading
     expect(chainHousesOf(chain.processingInstitutions, instNamesOf(town), { chain: shown, town }).map((h) => h.name)).toEqual([`${house} (${ABANDONED})`]);
-    expect(chainCardOnPage(chain, town).word).toBe('');
-    expect(chainOutputsOnCard(chainCardOnPage(chain, town).chain, town)).toEqual([]);
+    expect(chainLineShown(town, chain).word).toBe('');
+    expect(chainOutputsOnCard(chainLineShown(town, chain).chain, town)).toEqual([]);
     expect(shown.exportable).toBe(false);
     // the PDF's entry of that chain (SupplyChainFlow; the Services chapter prints none since row 1530): the mark where the
     // houses print, no state beside its name, none of its outputs
@@ -139,6 +139,6 @@ describe('AR-14b: a chain run only through an abandoned house', () => {
     expect(chain).toBeTruthy();
     const shown = chainAsShown(chain, town);
     expect(chainHousesOf(chain.processingInstitutions, instNamesOf(town), { chain: shown, town }).map((h) => h.name)).toContain('Peat cutter');
-    expect(chainCardOnPage(chain, town).word).toBe('Running');
+    expect(chainLineShown(town, chain).word).toBe('Running');
   });
 });

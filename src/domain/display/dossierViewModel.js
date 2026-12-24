@@ -915,7 +915,7 @@ import { institutionDisplayNameShownIn } from './institutionDisplayNameShown.js'
 import { rowMarkText } from './crisisStoppedRow.js'; // BAR8 MARKS-2 item 6: the supplier's mark (at the foot: no cited line moves)
 
 /**
- * BAR8 MARKS-2 item 6: does the page mark this roster house stopped ("Stopped by the siege.")?
+ * BAR8 MARKS-2 item 6: does the page mark this roster house stopped ("Stopped by the siege.", "Stopped for lack of iron.")?
  * @param {DossierSettlementView | null | undefined} settlement @param {string} name a roster house's name
  * @returns {boolean}
  */
@@ -923,7 +923,7 @@ function stoppedOnPage(settlement, name) {
   // the house by its roster name, as a bare row is read (the leaf finds its catalogue id by the name; `magicSourceOf` names
   // only live roster houses)
   const mark = rowMarkText(settlement, 'house', { name });
-  return typeof mark === 'string' && /^Stopped by /.test(mark);
+  return typeof mark === 'string' && /^Stopped (by|for lack of) /.test(mark);
 }
 
 /**

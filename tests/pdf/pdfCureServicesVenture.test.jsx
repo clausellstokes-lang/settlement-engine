@@ -24,7 +24,8 @@ vi.mock('../../src/store/index.js', () => {
 import { Services } from '../../src/pdf/sections/Services.jsx';
 import { servicesShownOf } from '../../src/domain/display/townOffers.js';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
-import { rowShortOf, isVentureMark } from '../../src/domain/display/crisisStoppedRow.js';
+import { pricesShownOf, unusualPriceWord } from '../../src/domain/display/priceShown.js';
+import { rowVentureMark } from '../../src/domain/display/supplyShown.js';
 import { ventureMarkText } from '../../src/domain/facts/supplyStory.js';
 import { institutionHouseLabel } from '../../src/domain/display/institutionDisplayName.js';
 import { humanize } from '../../src/pdf/lib/format.js';
@@ -57,8 +58,7 @@ function pageRows(town) {
   for (const key of ORDER) {
     const list = Array.isArray(shown?.[key]) ? shown[key].filter(Boolean) : [];
     for (const svc of list) {
-      const short = typeof svc === 'object' ? rowShortOf(town, 'service', svc) : null;
-      out.push({ key, svc, mark: isVentureMark(short) ? short : null });
+      out.push({ key, svc, mark: typeof svc === 'object' ? rowVentureMark(town, 'service', svc) : null });
     }
   }
   return out;
@@ -102,10 +102,12 @@ describe('AR-14: the PDF\'s Services chapter follows the page\'s venture marks',
     const town = birth('pdfcure-town-45', 'town');
     const { text, rows, buyable, cats, counted, kinds } = read(town);
     const marked = rows.filter((r) => r.mark);
+    const priceOf = pricesShownOf(town);
     expect(marked.length).toBeGreaterThan(0);
     for (const r of marked) {
       expect(r.mark).toBe(FAILING);
-      expect(text).toContain(`${label(r.svc)} (${r.mark})`);
+      const price = unusualPriceWord(priceOf, r.svc); // the price follows the mark in the same brackets
+      expect(text).toContain(price ? `${label(r.svc)} (${r.mark.replace(/\.$/, '')}, ${price})` : `${label(r.svc)} (${r.mark})`);
     }
     expect(buyable).toBe(rows.length);
     expect([counted, kinds]).toEqual([rows.length, cats]);

@@ -2,8 +2,8 @@
 /**
  * tailExportsPdf3Batch3.test.jsx — TAIL-EXPORTS-PDF-3 batch 3 (the chair's rulings E21, E22 and E23 of 2026-11-15):
  * THE LEAF'S SECOND CAUSE ON THE PDF'S ROWS: a house, its service rows and its pills marked short of the input the page
- * says never reaches it, as the Services and Institutions tabs print them (crisisStoppedRow.js :: rowShortOf,
- * rowMarkText, SHORT_WORD), with the leaf's head sentence; the ENTREPÔT tag where a chain on the page is an entrepôt,
+ * says never reaches it, as the Services and Institutions tabs print them (supplyShown.js :: rowMarkText,
+ * rowWordOf), with the leaf's head sentence; the ENTREPÔT tag where a chain on the page is an entrepôt,
  * as the Economics tab's flows say it (domain/display/entrepotShown.js); the origin line under the heading the
  * Overview tab prints over it, on the PDF and in the Foundry journal.
  *
@@ -31,6 +31,7 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
+import { olderSettlement } from '../helpers/olderSettlement.js'; // what these pages say of a lack is read from the facts
 
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true,
   selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
@@ -40,7 +41,7 @@ const birth = (seed) => {
   const s = seed.match(/^r2s-(\w+)-(thorp|hamlet|village|town|city|metropolis)-\d+$/);
   const cfg = r ? { ...DEFAULT_CONFIG, ...DIALS, settType: r[1] }
     : { ...DEFAULT_CONFIG, ...DIALS, selectedStresses: [/** @type {RegExpMatchArray} */ (s)[1]], selectedStressesRandom: false, settType: /** @type {RegExpMatchArray} */ (s)[2] };
-  return generateSettlementPipeline(birthConfig(cfg), null, { seed, customContent: {} });
+  return generateSettlementPipeline(olderSettlement(birthConfig(cfg)), null, { seed, customContent: {} });
 };
 /** @param {any} node @param {string[]} acc @returns {string[]} */
 const leaves = (node, acc = []) => {
@@ -65,7 +66,7 @@ const text = (seed, where) => {
   throw new Error(where);
 };
 
-const SUPPLIED = /A line marked short says what the house does when it is supplied\./; // row 536
+const SUPPLIED = /A line marked short or stopped for lack of a good says what is done there when it is supplied\./; // row 536
 /** A line each surface prints on every town (its section heading; the journal's overview list), read off the renders. */
 const SURFACE_HEAD = { economics: '\nEconomics\n', institutions: '\nInstitutions\n', services: '\nServices\n', overview: '\nOverview\n', journal: '- **Size:** ' };
 // [id, seed, surface, must NOT print, what prints instead (one or more; null: the slot is silent by design)]

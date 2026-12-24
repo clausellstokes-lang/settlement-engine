@@ -67,30 +67,27 @@
  *
  * Pure: no randomness, no clock, no write.
  */
-import { resourceGapLines } from './validationOnPage.js';
-import { housesOnSpentGround, housesShortOf, housesWantingTradeInput, impliedGroundsOnPage, ventureHouseOf } from '../facts/houseInputAtHand.js'; // BAR4-SCENES-2 (HW1): the spent-ground reading's one home; BIRTH-2: the failed venture
-import { FAMILY_NOUN, GROUND_YIELD, STORY_OF_RECORD, sourceStoryOf, ventureMarkText, VENTURE_MARKS } from '../facts/supplyStory.js';
+import { housesWantingTradeInput, impliedGroundsOnPage } from '../facts/houseInputAtHand.js'; // BAR4-SCENES-2 (HW1): the spent-ground reading's one home; BIRTH-2: the failed venture
+import { FAMILY_NOUN, GROUND_YIELD } from '../facts/supplyStory.js';
 import { MATERIAL_OF } from '../facts/houseKinds.js'; // LEFT-MARKS M7: a house's material, by family // BIRTH-2: the failed venture's mark; BIRTH-3: the whole record's story
-import { resourceShortageImport } from '../resourceSemantics.js'; // BIRTH-3: the spent ground's word, handed to the source story
 import { crisisOf } from '../facts/crisisKind.js'; import { asThePoolsSpell } from './poolSpelling.js';
 import { warTakesOf, WAR_TAKES_IRON, WAR_TAKES_ANIMALS } from '../facts/warReach.js'; // BAR5-MARKS (WM1): what the war takes, one home
 import { filterDeclared, lineText } from '../facts/drawDeclared.js';
 import { factsOf } from '../facts/factsOf.js';
 import { catalogIdForName } from '../../data/institutionalCatalog.js';
-import { houseDependenceOf, HOUSE_TRADE_INPUT, SURPLUS_HOUSES } from '../../data/crisisDependence.js'; // BAR7-ECON item 5: its one home, beside its table; LEFT-MARKS item 4: the houses of a surplus
-import { foodRowShown } from './foodRowShown.js'; // LEFT-MARKS item 4: the page's food line, as the Economics tab prints it
-import { carriersOf } from './foodCarrier.js';
-import { hasTradeRouteConnection } from '../tradeRouteSemantics.js'; // LEFT-MARKS item 4: BIRTH-1's calm road
+import { houseDependenceOf, HOUSE_TRADE_INPUT } from '../../data/crisisDependence.js'; // BAR7-ECON item 5: its one home, beside its table; LEFT-MARKS item 4: the houses of a surplus
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { SERVICE_DESC_SIBLINGS } from '../../data/institutionServices.js';
 import { serviceRowsOf } from '../dossier/entityLinks.js';
 import { chainCrisisStateShown } from './chainStateShown.js';
 import {
-  SERVICE_DEPENDENCE, SERVICE_DEPENDENCE_BY_DESC, CHAIN_DEPENDENCE, INCOME_DEPENDENCE, INPUT_GAP_HELD_EVERYWHERE, SERVICE_FREE_OF_HOUSE,
+  SERVICE_DEPENDENCE, SERVICE_DEPENDENCE_BY_DESC, CHAIN_DEPENDENCE, INCOME_DEPENDENCE, SERVICE_FREE_OF_HOUSE,
   SIEGE_TWINS_ON_OFFER, GATES_WORK_HELD_BY_RECORD, TRAVELLERS, GOODS, GATHERINGS, GRAIN, LIVESTOCK, FISH, GAME, INPUT, GATES, FIELD_WORK, IMPORTED_INPUT, INCOME_TRADE_HOUSES, NONE,
   IRON, WORKING_ANIMALS, INPUT_IMPORTED_AS, INCOME_REMEDY_HOUSES, INCOME_CLOTH_HOUSES,
 } from '../../data/crisisDependence.js';
 import { canonImports } from '../canonicalAccessors.js';
+import { hasGoodsAccount } from '../fortune/fortuneLaw.js';
+import { lackOfHouse, said, serviceDepends, supplyToldShort, ventureOf } from './supplyLack.js';
 
 /** The crises this leaf reads, in the order a row's mark takes them. @type {ReadonlyArray<string>} */
 export const STOPPING_CRISES = Object.freeze(['under_siege', 'plague_onset', 'famine', 'wartime']); // BAR5-MARKS (WM1): the war, last
@@ -556,33 +553,6 @@ function incomeTradeHousesOf(settlement, income) {
     .filter((i) => ids.includes(String((typeof i.catalogId === 'string' && i.catalogId) || catalogIdForName(i.name) || '')))); // of the trade, by id
 }
 
-/**
- * BAR7-ECON item 1 (LAW 8's 8f.short; the chair's BRIEF-BAR7, 2026-11-17; vetoable by the owner): THE SHORT HALF OF AN INCOME
- * SHARE'S MARK. "Iron & Metalwork · Metal is smelted or worked here." printed bare beside its only smith, "Short of iron."
- * (C41826): the share read its houses' crisis marks (`incomeHouseKind`) and never their short mark. It reads it as it reads
- * the crisis half, house by house, through the leaf's own reading (`rowShortOf`, the mark the house's card prints): where
- * every live house of the trade carries a mark (a crisis's or the short one) and at least one of them is short and not
- * stopped by a crisis, the share is short of what those houses lack ("its materials" where they lack different things).
- * Where every house carries a crisis mark the crisis half speaks alone, as before. Display only.
- * @param {object | null | undefined} settlement @param {Record<string, unknown> | null | undefined} income
- * @param {string[]} [crises]
- * @returns {string | null} the input the share's houses are short of, or null
- */
-export function incomeShortOf(settlement, income, crises = stoppingCrisesOf(settlement)) {
-  if (!income || typeof income !== 'object' || isCustom(income)) return null;
-  const houses = incomeTradeHousesOf(settlement, income);
-  if (houses.length === 0) return null;
-  /** @type {string[]} */
-  const inputs = [];
-  for (const h of houses) {
-    const short = rowShortOf(settlement, 'house', h);
-    if (short) { inputs.push(short); continue; }
-    if (crises.length === 0 || rowStoppedBy(settlement, 'house', h, crises) === null) return null; // a house at work
-  }
-  if (inputs.length === 0) return null;
-  return new Set(inputs).size === 1 ? inputs[0] : 'its materials';
-}
-
 /** Each record's service rows by their house's roster name, read once a record. @type {WeakMap<object, ReadonlyMap<string, ReadonlyArray<Record<string, unknown>>>>} */
 const ROWS_BY_HOUSE = new WeakMap();
 
@@ -636,197 +606,117 @@ export function markedDescription(mark, desc) {
   return text ? `${mark} ${text}` : mark;
 }
 
-/** The head's sentence where a row is marked short of its input (S5). VETOABLE wording. */
-export const SUPPLIED_LINE = 'A line marked short says what the house does when it is supplied.';
+/** The head's sentence where a row is marked short of what it needs, or stopped for lack of it (S5). VETOABLE wording. */
+export const SUPPLIED_LINE = 'A line marked short or stopped for lack of a good says what is done there when it is supplied.';
 
 /**
- * The tab's one head line where at least one of its rows is marked; else null. VETOABLE wording.
- * LEFT-MARKS M3 (the second reader on BIRTH-3, 2026-11-17): A FAILED VENTURE'S MARK IS NO SHORT MARK FOR THIS LINE. Its
- * second sentence ("A line marked short says what the house does when it is supplied.") printed where the only mark on the tab was
- * a failed venture's ("Abandoned: a failed venture."), so no row was marked short (10 towns of the 720, 3 of the 150). The
- * leaf decides it: handed the rows' short readings (`rowShortOf`'s answers), it counts a row marked short only where the
- * answer is the short mark, never the venture's (`isVentureMark`); a caller that hands a boolean keeps its reading.
+ * The tab's one head line where at least one of its rows is marked; else null. VETOABLE wording. A failed venture's mark is no mark of a
+ * lack ("Abandoned: a failed venture."), and brings no line.
  * @param {string[]} crises the crises that marked a row on this tab, in the leaf's order
- * @param {boolean | ReadonlyArray<unknown>} [shortMarked] whether a row of the tab is marked short of its input (S5), or
- *   the rows' short readings, from which the leaf reads it
+ * @param {boolean} [lacking] whether a row of the tab is marked short, or stopped for lack of a good
  * @returns {string | null}
  */
-export function ordinaryTimesLine(crises, shortMarked = false) {
+export function ordinaryTimesLine(crises, lacking = false) {
   const named = crises.map(crisisOfMarkKind);
   const nouns = STOPPING_CRISES.filter((k) => named.includes(k)).map((k) => CRISIS_NOUN[k]);
-  const short = Array.isArray(shortMarked) ? shortMarked.some((m) => typeof m === 'string' && m !== '' && !isVentureMark(m)) : !!shortMarked;
-  const supplied = short ? SUPPLIED_LINE : null;
+  const supplied = lacking ? SUPPLIED_LINE : null;
   if (nouns.length === 0) return supplied;
   const list = nouns.length === 1 ? nouns[0] : `${nouns.slice(0, -1).join(', ')} and ${nouns[nouns.length - 1]}`;
   const head = `The descriptions here are of ordinary times. What ${list} ${nouns.length === 1 ? 'touches' : 'touch'} is marked.`;
   return supplied ? `${head} ${supplied}` : head;
 }
 
-/** The page's gap line of a house short of its input: "No <input> reach(es) <the house>." */
-const SHORT_LINE = /^No (.+?) reach(?:es)? .+\.$/;
+// ── WHAT A ROW LACKS, WHERE NO CRISIS SPEAKS FIRST (the owner's order 124; the words: `supplyLack.js`, for the pages `supplyShown.js`) ──
 
-/** The houses the page says no input reaches, by roster name -> the input as the line names it; read once a record. @type {WeakMap<object, ReadonlyMap<string, string>>} */
-const SHORT_HOUSES = new WeakMap();
+/** @typedef {import('./supplyLack.js').Supply} Supply */
+/** @typedef {'service' | 'house' | 'income'} RowKind */
+/** @typedef {Record<string, any>} Rec */
+/** @param {unknown} v @returns {Rec} */
+const rec = (v) => (v && typeof v === 'object' ? /** @type {Rec} */ (v) : {});
+
+/** Each settlement's answers, read once. @type {WeakMap<object, Map<string, Supply | null>>} */
+const HOUSES = new WeakMap();
 
 /**
- * The houses of this place short of their input, BY THE PAGE'S OWN GAP LINE: each house's gaps read alone through
- * `resourceGapLines`, so a house is short exactly where that reading of its own gaps says "No … reaches the …" of it (the
- * general gap line; the Resources tab may print the house's supply-story line in its place, and this mark reads the
- * general line whatever the tab prints).
- * @param {object | null | undefined} settlement
- * @returns {ReadonlyMap<string, string>} house name -> the input ("grapes", "clay", "glass sand")
+ * What an institution lacks, or null: it has all it needs, a crisis has stopped or curtailed it, or it is a failed venture.
+ * @param {unknown} settlement @param {unknown} name its name on the roster @returns {Supply | null}
  */
-export function housesShortOfInput(settlement) {
-  if (!settlement || typeof settlement !== 'object') return new Map();
-  const cached = SHORT_HOUSES.get(settlement);
-  if (cached) return cached;
-  const s = /** @type {{ resourceAnalysis?: { gaps?: unknown } | null }} */ (settlement);
-  const gaps = Array.isArray(s.resourceAnalysis?.gaps) ? /** @type {Array<{ institution?: unknown }>} */ (s.resourceAnalysis.gaps) : [];
-  /** @type {Map<string, string>} */
-  const out = new Map();
-  const houses = [...new Set(gaps.map((g) => (g && typeof g.institution === 'string' ? g.institution : '')).filter(Boolean))];
+export function supplyOfHouse(settlement, name) {
+  if (!settlement || typeof settlement !== 'object' || typeof name !== 'string' || !name) return null;
+  let known = HOUSES.get(settlement);
+  if (!known) { known = new Map(); HOUSES.set(settlement, known); }
+  const before = known.get(name);
+  if (before !== undefined) return before;
+  const s = rec(settlement);
+  const house = liveInstitutions(/** @type {any} */ (s)).find((h) => h?.name === name);
+  const answer = house && crisisOfRow(s, 'house', house) === null ? lackOfHouse(s, name) : null;
+  known.set(name, answer);
+  return answer;
+}
+
+/** The kind of the crisis that marks a row, by its printed mark; else null. @param {Rec} s @param {RowKind} kind @param {Rec} row @param {string[]} [crises] @returns {string | null} */
+export function crisisOfRow(s, kind, row, crises = stoppingCrisesOf(s)) {
+  const crisis = rowStoppedBy(s, kind, row, crises);
+  return crisis && crisisMarkText(s, crisis) ? crisis : null;
+}
+
+/** The name of a row's institution. @param {RowKind} kind @param {Rec} row */
+const houseOfRow = (kind, row) => (kind === 'house' ? row.name : row.institution);
+
+/**
+ * The failed venture's own mark on a row of its institution; null for any other row.
+ * @param {unknown} settlement @param {RowKind} kind @param {unknown} row @returns {string | null}
+ */
+export function rowVentureMark(settlement, kind, row) {
+  const r = rec(row);
+  if (!settlement || isCustom(r)) return null;
+  if (kind !== 'income') return houseOfRow(kind, r) ? ventureOf(rec(settlement), houseOfRow(kind, r)) : null;
+  const houses = incomeTradeHousesOf(rec(settlement), r); // a share of the venture's trade alone
+  return houses.length === 1 ? ventureOf(rec(settlement), houses[0].name) : null;
+}
+
+/** An income share: what the institutions of its trade lack, where none of them works in full. @param {Rec} s @param {Rec} income @param {string[]} crises @returns {Supply | null} */
+function lackOfIncome(s, income, crises) {
+  const houses = incomeTradeHousesOf(s, income);
+  if (isCustom(income) || houses.length === 0) return null;
+  /** @type {Supply[]} */
+  const lacks = [];
   for (const house of houses) {
-    if (Object.prototype.hasOwnProperty.call(INPUT_GAP_HELD_EVERYWHERE, house)) continue; // S7: the record's fault, not the town's state
-    const own = gaps.filter((g) => g?.institution === house);
-    const lines = resourceGapLines(/** @type {Parameters<typeof resourceGapLines>[0]} */ ({ ...settlement, resourceAnalysis: { ...s.resourceAnalysis, gaps: own }, [STORY_OF_RECORD]: settlement })); // BIRTH-3 (BR8): the story is the whole record's
-    const said = lines.map((l) => SHORT_LINE.exec(String(l?.impact ?? ''))).find(Boolean);
-    if (said) out.set(house, said[1]);
+    const lack = supplyOfHouse(s, house.name);
+    if (lack && lack.state !== 'bought') lacks.push(lack);
+    else if (!crisisOfRow(s, 'house', house, crises) && !ventureOf(s, house.name)) return null; // an institution at work
   }
-  // SV6: a house on a spent ground, by the page's own Depleted list (`SPENT_GROUND_YIELD`'s header)
-  for (const [house, ground] of housesOnSpentGround(settlement)) if (!out.has(house)) out.set(house, ground);
-  // BAR6-MARKS (8a.input, fact (a) and (e)): a house whose trade is a good no gap of its own speaks of, where that good is
-  // not had (`houseInputAtHand.js :: housesWantingTradeInput`, the one fact `housesShortOf` (iii) reads too)
-  for (const [house, want] of housesWantingTradeInput(settlement)) if (want.reach === 'missing' && !out.has(house)) out.set(house, want.noun);
-  // BIRTH-3 (BR8 (2)): the failed venture's stored row is read by the one fact (`housesShortOf` (i)) where no chain asks its
-  // house and so no gap line names it (a cobbler's guild, a mine): the page reads it as the fact does
-  const venture = ventureHouseOf(/** @type {Parameters<typeof ventureHouseOf>[0]} */ (settlement));
-  if (venture && !out.has(venture.name)) { const fact = housesShortOf(settlement).get(venture.name); if (fact) out.set(venture.name, fact); }
-  // LEFT-MARKS item 4 (L16, rule 8i.surplus; the auditor's cure): A HOUSE THAT WORKS ONLY A SURPLUS (`SURPLUS_HOUSES`: the
-  // maltster, "Requires grain surplus.") is short where the page's food line is short ("Short: N lbs/day", the Economics
-  // tab's row: `foodRowShown` with the carriers the tab reads), in a crisis or not: "Short of grain.". Read off the public
-  // fields the shared page keeps (the food record, the route, the roster: N4); the gate is `rowShortOf`'s (its INPUT). NOT IN
-  // A CALM TOWN ON A CONNECTED ROAD: there BIRTH-1's law holds a buyer (the maltster is one, `houseKinds.js ::
-  // BUYS_AND_WORKS`) unmarked, its material brought in (tests/domain/birthKindsLaw.test.js arm 1); left by name to the chair
-  if (foodLineShort(settlement) && !calmOnRoad(settlement)) for (const inst of liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (settlement))) {
-    const name = inst && typeof inst.name === 'string' ? inst.name : '';
-    if (!name || isCustom(inst) || out.has(name)) continue;
-    const id = String((typeof inst.catalogId === 'string' && inst.catalogId) || catalogIdForName(name) || '');
-    if (Object.prototype.hasOwnProperty.call(SURPLUS_HOUSES, id)) out.set(name, SURPLUS_HOUSES[id]);
-  }
-  SHORT_HOUSES.set(settlement, out);
-  return out;
+  if (lacks.length === 0) return null;
+  return said({ state: lacks.every((l) => l.state === 'stopped') ? 'stopped' : 'short', nouns: lacks.flatMap((l) => l.nouns) });
 }
 
 /**
- * LEFT-MARKS item 4: whether the page's food line is short (the Economics tab's "Short: N lbs/day": `foodRowShown` handed
- * the carriers the tab reads, `foodCarrier.js :: carriersOf`). @param {object} settlement @returns {boolean}
+ * What a row lacks, or null; null where a crisis marks the row or its institution, which then says it alone.
+ * @param {unknown} settlement @param {RowKind} kind @param {unknown} row the record's own row @param {string[]} [crises] @returns {Supply | null}
  */
-function foodLineShort(settlement) {
-  const s = /** @type {Parameters<typeof foodRowShown>[0] & Parameters<typeof carriersOf>[0]} */ (settlement);
-  const row = foodRowShown(s, !!carriersOf(s, /** @type {Parameters<typeof carriersOf>[1]} */ (s?.economicState)));
-  return !!row && row.fb.deficit > 0;
+export function supplyOfRow(settlement, kind, row, crises) {
+  const r = rec(row);
+  if (!settlement || typeof settlement !== 'object' || isCustom(r)) return null;
+  const s = rec(settlement);
+  if (kind === 'house') return supplyOfHouse(s, r.name);
+  const active = crises ?? stoppingCrisesOf(s);
+  if (crisisOfRow(s, kind, r, active)) return null;
+  if (kind === 'income') return lackOfIncome(s, r, active);
+  const lack = supplyOfHouse(s, r.institution);
+  if (!lack) return null;
+  const depends = serviceDepends(serviceRowDependence(s, r)) || (!hasGoodsAccount(/** @type {any} */ (s)) && supplyToldShort(s, r.institution));
+  return depends ? lack : null;
 }
 
-/** LEFT-MARKS item 4: a town with no crisis on a connected road (BIRTH-1's law's own reading). @param {object} settlement */
-function calmOnRoad(settlement) {
-  const config = /** @type {{ config?: { stressTypes?: unknown, tradeRouteAccess?: unknown } }} */ (settlement).config;
-  return (Array.isArray(config?.stressTypes) ? config.stressTypes : []).length === 0 && hasTradeRouteConnection(String(config?.tradeRouteAccess ?? ''));
-}
-
-/* THE THIRD READING (SV6), `housesOnSpentGround`, moved VERBATIM to the fact `facts/houseInputAtHand.js` (BAR4-SCENES-2, the
- * chair's ruling HW1 of 2026-11-16 12:26 UTC, vetoable by the owner: ONE FACT FOR "this house is short", read by the mark and
- * by the arrival scene; the layer law, facts import no display, holds by the move). This leaf calls it. */
-
-/**
- * The input this row's house is short of, or null: a row declared `input` whose house the page says no input reaches;
- * for the failed venture, its own mark (BIRTH-3).
- * @param {object | null | undefined} settlement
- * @param {'service' | 'house'} kind
- * @param {Record<string, unknown> | null | undefined} row a service row ({ name, desc, institution }) or a house
- * @returns {string | null}
- */
-export function rowShortOf(settlement, kind, row) {
-  if (!row || typeof row !== 'object' || isCustom(row)) return null;
-  const deps = kind === 'house' ? houseDependenceOf(row) : kind === 'service' ? serviceRowDependence(settlement, row) : NONE;
-  const house = kind === 'house' ? row.name : row.institution;
-  if (typeof house !== 'string' || !house) return null;
-  // BIRTH-3 (the chair's AMENDMENT 2 (B)): the supply rule's own reading passes the gate whatever the crisis table's class of
-  // the row (a peat cutter is `NONE` there): a source house its story leaves idle on a spent ground, and the failed venture
-  if (!deps.includes(INPUT) && !supplyToldShort(/** @type {object} */ (settlement), house)) return null;
-  // BIRTH-3 (BR6; the second reader's H2): THE FAILED VENTURE PASSES THE SAME GATE AS THE SHORT MARK, its own mark in place of
-  // "Short of ..." ("Abandoned: a failed venture." / "Failing: a venture going under."), so every caller that asks this reading
-  // before the mark (the tabs, the person's card, the PDF) prints it where the short mark would
-  const venture = ventureHouseOf(/** @type {Parameters<typeof ventureHouseOf>[0]} */ (settlement));
-  if (venture && venture.name === house) return ventureMarkText(venture);
-  return housesShortOfInput(settlement).get(house) ?? null;
-}
-
-/**
- * BIRTH-3 (AMENDMENT 2 (B)): whether the supply rule itself tells this house short: the failed venture, or a source house its
- * story leaves idle on a used-up ground (`supplyStory.js :: sourceStoryOf`, read off the stored record).
- * @param {object} settlement @param {string} house
- */
-function supplyToldShort(settlement, house) {
-  if (ventureHouseOf(/** @type {Parameters<typeof ventureHouseOf>[0]} */ (settlement))?.name === house) return true;
-  const inst = liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (settlement)).find((i) => i?.name === house);
-  const story = inst && !isCustom(inst) ? sourceStoryOf(/** @type {Parameters<typeof sourceStoryOf>[0]} */ (settlement), inst, resourceShortageImport) : null;
-  return story?.story === 'idle' && !!story.ground;
-}
-
-/** The failed venture's two marks (`supplyStory.js :: VENTURE_MARKS`, their one home), which `shortMarkText` prints as they are. */
-const VENTURE_MARK_TEXTS = /** @type {Set<string>} */ (new Set(Object.values(VENTURE_MARKS)));
-/** BIRTH-3: whether a gate's answer is the failed venture's own mark (no door word "short" beside it). @param {unknown} x */
-export const isVentureMark = (x) => typeof x === 'string' && VENTURE_MARK_TEXTS.has(x);
-/** The failing mark's own first word, for a later row of the same house on one tab (X-50). */
-export const FAILING_MARK_AGAIN = `${VENTURE_MARKS.failing.split(':')[0]}.`;
-
-/**
- * The mark for a row short of its input. Four words at most (a mark repeats on a house's rows: X-50 counts a sentence
- * at five): an input the line names in more words is "its materials". VETOABLE wording.
- * @param {string | null} input
- * @returns {string | null}
- */
-export function shortMarkText(input) {
-  if (!input) return null;
-  if (isVentureMark(input)) return input; // BIRTH-3: the failed venture's own mark, through the same gate (`rowShortOf`)
-  return input.split(/\s+/).length <= 2 ? `Short of ${input}.` : 'Short of its materials.';
-}
-
-/** The same, as one word after a service's name where no description prints (the Institutions tab's doors). VETOABLE. */
-export const SHORT_WORD = 'short';
-
-/**
- * Every mark a row takes, in order: its crisis's, then its input's; null where it takes none.
- * @param {object | null | undefined} settlement
- * @param {'service' | 'house'} kind
- * @param {Record<string, unknown> | null | undefined} row
- * @param {string[]} [crises]
- * @returns {string | null}
- */
+/** The one mark a row prints: a crisis's alone, else a failed venture's, else its lack's; null where it takes none.
+ * @param {unknown} settlement @param {RowKind} kind @param {unknown} row @param {string[]} [crises] @returns {string | null} */
 export function rowMarkText(settlement, kind, row, crises) {
-  const marks = [stoppedRowMark(settlement, kind, row, crises), shortMarkText(rowShortOf(settlement, kind, row))].filter(Boolean);
-  return marks.length ? marks.join(' ') : null;
+  if (!settlement || typeof settlement !== 'object' || !row) return null;
+  const crisis = crisisOfRow(rec(settlement), kind, rec(row), crises);
+  if (crisis) return crisisMarkText(rec(settlement), crisis);
+  return rowVentureMark(settlement, kind, row) ?? supplyOfRow(settlement, kind, row, crises)?.mark ?? null;
 }
 
-
-/**
- * BAR6-MARKS (LAW 8's 8a.mild, BRIEF-BAR6 fact (f), 2026-11-16; vetoable by the owner): THE CARD'S STATE WORD PRINTS THE
- * LEAF'S WORSE STATE. The Institutions card's head and the Services row's title print a house's chain state
- * (`tabHelpers.js :: computeChainSets`: Impaired, Reduced, Vulnerable) beside the mark this leaf gives it; a house the
- * leaf marks stopped, curtailed, scarce or short printed " · Vulnerable" over "Short of timber.": two readings of one house.
- * Where the leaf marks a house the sets hold as reduced or vulnerable, the house is read as impaired; a house the sets
- * hold in no state keeps none (its mark speaks), and a service's own name keeps its state. Display only.
- * @template {{ impaired: Set<string>, degraded: Set<string>, vulnerable: Set<string> }} T
- * @param {object | null | undefined} settlement @param {T} sets the tab's chain-status reading
- * @returns {T}
- */
-export function setsWithMarkedHousesWorse(settlement, sets) {
-  if (!settlement || typeof settlement !== 'object' || !sets) return sets;
-  const lifted = liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (settlement))
-    .filter((h) => h && typeof h.name === 'string' && (sets.degraded?.has(h.name) || sets.vulnerable?.has(h.name)) && !sets.impaired?.has(h.name))
-    .filter((h) => rowMarkText(settlement, 'house', /** @type {Record<string, unknown>} */ (h)) !== null)
-    .map((h) => /** @type {string} */ (h.name));
-  if (lifted.length === 0) return sets;
-  const out = new Set(lifted);
-  return { ...sets, impaired: new Set([...sets.impaired, ...out]), degraded: new Set([...sets.degraded].filter((n) => !out.has(n))), vulnerable: new Set([...sets.vulnerable].filter((n) => !out.has(n))) };
-}
+/** The mark of a row's own lack or failed venture, whatever a crisis says beside it; null where it has neither.
+ * @param {unknown} settlement @param {'service' | 'house'} kind @param {unknown} row @returns {string | null} */
+export const rowShortOf = (settlement, kind, row) => rowVentureMark(settlement, kind, row) ?? supplyOfRow(settlement, kind, row)?.mark ?? null;

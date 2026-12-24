@@ -27,7 +27,6 @@ import { institutionDisplayNameShownIn, institutionHouseLabelShownIn } from '../
 import { NORMALLY_YIELDS, chainYieldRefused } from '../../../domain/chainYield.js';
 import { chainPrintName } from '../../../domain/display/chainPrintName.js';
 import { chainNeedLine } from '../../../domain/display/chainNeedShown.js';
-import { serviceStateShown } from '../../../domain/display/chainStateShown.js';
 import { prosperityInCrisisLine } from '../../../domain/display/prosperityInCrisis.js';
 import { outputInWords } from '../../../domain/display/outputInWords.js';
 import { complexityLabelShown } from '../../../domain/display/labelBands.js';
@@ -36,8 +35,8 @@ import { ordinaryIncomeLineOf } from '../../../generators/economy/incomeLineSibl
 import { incomeDisplayName } from '../../../domain/display/incomeDisplayName.js'; import { PRINTED_FIGURE_WORDS } from '../../../data/printedFigureWords.js'; // FIGURES, mirrored: a players' page's words beside its shares, from the live tab's one place (on this line, so no cited line moves)
 import {
   economicsViewOf, flowFiltersOf, flowGroupsOf, isTerrainCritical, isNecessity, isTransit, neededNamesOf, tradeLinksByPartner,
-  FLOW_STATUS_WORDS, FOOD_UNIT, upperFirst,
-} from './economicsView.js'; import { supplyLineWord } from '../../../domain/display/supplyLineWord.js'; // W2: the live tab's own call (the one function)
+  FOOD_UNIT, upperFirst,
+} from './economicsView.js';
 
 /**
  * EconomicsTab.jsx: THE ECONOMICS TAB (the ledger, in the organic kit's devices). Built beside the old tab as its proving
@@ -200,13 +199,13 @@ function LedgerFlows({ eco, town, offerAudience }) {
   const instNames = (town?.institutions || []).map((i) => i?.name || '');
   const f = flowFiltersOf({ chains: eco.activeChains, institutionalServices: services, incomeSources: eco.incomeSources || [], town, flowFilter }); const fg = flowGroupsOf(f.filtered, flowFilter === 'all' || flowFilter === 'services' ? services : [], (c) => printedName(chainPrintName(c, town).label), (c) => tokenCase(printedName(printedGroupingOf(c.needLabel))));
   return (
-    <SectionFold head={`${LEDGER_HEADS['economics-flows']}${f.flowCount.words}`} open={f.impairedCount > 0} id="economics-flows">
+    <SectionFold head={`${LEDGER_HEADS['economics-flows']}${f.countWords}`} open={f.lackingCount > 0} id="economics-flows">
       <p data-blot-set className="lk-ledger-filters">
         {f.filters.map((x) => (
           <FilterChoice key={x.key} chosen={flowFilter === x.key} onPick={() => setFlowFilter(x.key)}>{x.label}</FilterChoice>
         ))}
       </p>
-      {fg.groups.map((g) => <React.Fragment key={g.label}>{g.label && <GroupLabel count={`(${g.members.length})`}>{g.label}</GroupLabel>}{g.members.map((m, k) => (m.svc ? <LedgerService key={k} svc={m.svc} town={town} impairedHouses={f.impairedHouses} /> : (() => { const { chain, at: i } = m;
+      {fg.groups.map((g) => <React.Fragment key={g.label}>{g.label && <GroupLabel count={`(${g.members.length})`}>{g.label}</GroupLabel>}{g.members.map((m, k) => (m.svc ? <LedgerService key={k} svc={m.svc} town={town} /> : (() => { const { chain, at: i } = m; const line = f.lineOf.get(chain);
         const incomeEntry = incomeShareOfChain(chain, f.safeIncome);
         const shown = chainPrintName(chain, town); const printed = printedName(shown.label);
         const facts = chainFlowFacts(chain, instNames, shown, town);
@@ -220,16 +219,16 @@ function LedgerFlows({ eco, town, offerAudience }) {
         ];
         const notes = [
           facts.upstreamNote && <p key="u" className="lk-i">{facts.upstreamNote}</p>,
-          f.crisisMarks.chain.get(chain) && <p key="c" data-testid="flow-crisis-mark" className="lk-i">{f.crisisMarks.chain.get(chain)}</p>,
+          line.mark && <p key="c" data-testid="flow-crisis-mark" className="lk-i">{line.mark}</p>,
           needLine && <p key="n">{needLine}</p>,
           chain.entrepot && chain.entrepotNote && !chain.dependency && <p key="e" className="lk-i">{chain.entrepotNote}</p>,
           chain.magicNote && <p key="m"><em>{chain.magicNote}</em></p>,
-          incomeEntry && !f.crisisMarks.incomeStopped(incomeEntry) && <p key="i">Contributes {incomeDisplayName(incomeEntry) === printed ? null : <>to <strong>{incomeDisplayName(incomeEntry)}</strong>, </>}{incomeEntry.percentage}%{incomeTailAfterSign(offerAudience)}.</p>, // UNIT 6 kind 4: a card's line never names the card itself; FIGURES: the tail by audience (incomeTailAfterSign)
+          incomeEntry && !f.incomeStopped(incomeEntry) && <p key="i">Contributes {incomeDisplayName(incomeEntry) === printed ? null : <>to <strong>{incomeDisplayName(incomeEntry)}</strong>, </>}{incomeEntry.percentage}%{incomeTailAfterSign(offerAudience)}.</p>, // UNIT 6 kind 4: a card's line never names the card itself; FIGURES: the tail by audience (incomeTailAfterSign)
         ].filter(Boolean);
         return (
           <Entry key={k} className="lk-ledger-flow" lines={lines}
             name={<>{chain.resourceIcon && <span>{chain.resourceIcon} </span>}<LedgerMentions text={printed} structural />{chain.needIcon && <span data-testid="flow-need-icon"> {chain.needIcon}</span>}</>}
-            word={chain.status !== '' ? supplyLineWord(chain, town, { [chain.status]: FLOW_STATUS_WORDS[chain.status] || FLOW_STATUS_WORDS.operational }).word : null}>
+            word={line.word || null}>
             {notes.length > 0 ? notes : null}
           </Entry>
         );
@@ -247,14 +246,16 @@ const rosterName = (town, house) => (town?.institutions || []).find((i) => Strin
  * card does not; its "Export", or the tag that its export has stopped, runs in after the clerk's word as the entry's
  * particular, in today's words.
  */
-function LedgerService({ svc, town, impairedHouses }) {
-  const card = serviceCardShown(town, svc, serviceStateShown(svc.institutions, impairedHouses));
+function LedgerService({ svc, town }) {
+  const card = serviceCardShown(town, svc);
   return (
     <Entry className="lk-ledger-flow" name={svc.label}
       particulars={svc.exportable ? <span> {card.exportStopped ? EXPORT_STOPPED_TAG : 'Export'}</span> : null}
-      word={card.state === 'impaired' ? FLOW_STATUS_WORDS.impaired : FLOW_STATUS_WORDS.operational}
+      word={card.word || null}
       lines={[{ label: 'Via', value: townPrinted(orderByName(svc.institutions.map((h) => printedName(institutionHouseLabelShownIn(rosterName(town, h), /** @type {never} */ (town)))), (h) => h).join(', ')) },
-        ...(svc.output ? [{ label: 'Outputs', value: svc.output }] : [])]} />
+        ...(svc.output ? [{ label: 'Outputs', value: svc.output }] : [])]}>
+      {card.mark && <p data-testid="flow-crisis-mark" className="lk-i">{card.mark}</p>}
+    </Entry>
   );
 }
 
@@ -413,12 +414,12 @@ function incomeTailAfterSign(offerAudience) {
 /**
  * The old tab's chain-chip palette, KEPT UNDER ITS NAME AT ITS PATH, ITS CODE UNCHANGED (T-19 point 2 (b)): the
  * cross-surface magic colour contract reads it (tests/components/magicSupplyBlue.test.jsx). The ledger draws no colour;
- * its words are FLOW_STATUS_WORDS (economicsView.js). Declared last, so no line above it moved.
+ * its words are the leaf's (domain/display/supplyShown.js), and the palette holds none. Declared last, so no line above it moved.
  */
 import { swatch } from '../../theme.js';
 export const FLOW_STATUS = {
-  impaired:            {label:'Supply disrupted',           color:'#8b1a1a', bg:'#fdf4f4', border:'#e8c0c0'},
-  vulnerable:          {color:'#8a4010', bg:'#fdf8f0', border:'#e0c090'}, // W2 (the owner's word, 2026-12-12): its chip's word is the line's cause (supplyLineWord.js)
+  impaired:            {color:'#8b1a1a', bg:'#fdf4f4', border:'#e8c0c0'},
+  vulnerable:          {color:'#8a4010', bg:'#fdf8f0', border:'#e0c090'},
   running:             {label:'✓ Running',           color:'#1c1409', bg:'#faf8f4', border:'#e0d0b0'},
   entrepot:            {label:'Transit',            color:'#a0762a', bg:'#faf6ec', border:'#d8c090'},
   magically_sustained: {label:'✦ Magically sustained', color: swatch.info, bg: swatch.infoBg, border:'#a0b0d8'}, // info-blue, matches the magic tag + SupplyChainsPanel chip (ported master fix)

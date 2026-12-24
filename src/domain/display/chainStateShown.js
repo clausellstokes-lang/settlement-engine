@@ -83,19 +83,6 @@ export function failedGroundsOf(record) {
 
 
 /**
- * A service card's state: `impaired` where every house it runs through is one the Institutions tab marks impaired
- * (`components/new/tabHelpers.js :: computeChainSets`, passed in by the caller), else the card's own `operational`.
- * @param {ReadonlyArray<unknown> | null | undefined} serviceHouses the house names a service of
- *   `economicState.institutionalServices` runs through (the caller reads them off the service)
- * @param {ReadonlySet<string>} impairedHouses the impaired house names, lower case
- * @returns {'impaired' | 'operational'}
- */
-export function serviceStateShown(serviceHouses, impairedHouses) {
-  const houses = (serviceHouses || []).map((h) => String(h).toLowerCase());
-  return houses.length > 0 && houses.every((h) => impairedHouses.has(h)) ? 'impaired' : 'operational';
-}
-
-/**
  * THE CHAIN AS ITS CARD PRINTS IT (W2-C-LEAVES-7 item 9: the Economics tab's own reader, `EconomicsTab.jsx ::
  * shownStateOf`, moved here whole, so the tab, the Foundry journal's chain line and the PDF's chain flow read ONE
  * reader): the state a crisis left (`chainStateShown`) and the magic note whose tradition the town holds

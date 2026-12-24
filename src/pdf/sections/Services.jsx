@@ -30,11 +30,11 @@ import { thorpePrinted } from '../../domain/display/thorpePrinted.js'; // row 14
 // TAIL-EXPORTS-PDF-2 (rulings E3/E17): under a crisis a service that lives on what it stops is marked by the
 // tabs' one leaf (domain/display/crisisStoppedRow.js): a pill, which prints no description, takes the leaf's word after
 // its name, as the Institutions tab's doors do; the chapter says once, under its band, that its rows are of ordinary times. The words are the leaf's.
-import { ordinaryTimesOnPage, stoppedWordOnPage, shortOnPage } from '../lib/crisisMarksOnPage.js';
+import { ordinaryTimesOnPage, stoppedWordOnPage } from '../lib/crisisMarksOnPage.js';
 // PDF-CURE AR-14 (the fifteenth chair's ruling, 2026-12-04; ACCEPT A STOP-10): a service of the failed venture's house carries
-// the mark the owner's Services tab gives its row (the leaf's gate, `crisisStoppedRow.js :: rowShortOf`, in
+// the mark the owner's Services tab gives its row (`supplyShown.js :: rowVentureMark`, in
 // `supplyStory.js :: ventureMarkText`'s words), and a mark that says the house sells nothing leaves the buyable figure.
-import { isVentureMark } from '../../domain/display/crisisStoppedRow.js';
+import { rowVentureMark } from '../../domain/display/supplyShown.js';
 import { ventureMarkText } from '../../domain/facts/supplyStory.js';
 
 /** The kinds of service, A to Z as the chapter prints them (LISTS 164). */
@@ -47,11 +47,7 @@ const SERVICE_KINDS = orderByName(Object.keys(SERVICE_LABELS), serviceLabel);
 const UNBUYABLE_VENTURE_MARKS = new Set([ventureMarkText(/** @type {any} */ ({ venture: 'abandoned' }))]);
 
 /** The venture's mark the page gives this row, or null. @param {unknown} town @param {unknown} svc @returns {string | null} */
-function ventureMarkOnPill(town, svc) {
-  if (!svc || typeof svc !== 'object') return null;
-  const mark = shortOnPage(/** @type {any} */ (town), 'service', /** @type {any} */ (svc));
-  return isVentureMark(mark) ? /** @type {string} */ (mark) : null;
-}
+const ventureMarkOnPill = (town, svc) => (svc && typeof svc === 'object' ? rowVentureMark(town, 'service', svc) : null);
 
 /** @param {unknown} town @param {unknown} svc */
 const buyableOnPage = (town, svc) => !UNBUYABLE_VENTURE_MARKS.has(/** @type {string} */ (ventureMarkOnPill(town, svc)));
@@ -151,7 +147,8 @@ function CategoryCard({ cat, town, priceOf }) {
           const custom = svc && typeof svc === 'object' && (svc.custom === true || svc.source === 'custom');
           // AR-14: after the door word, the venture's mark the page gives the row, in its words; then its price, where it isn't the usual one
           const marks = custom ? [] : [svc && typeof svc === 'object' ? stoppedWordOnPage(town, 'service', svc) : null, ventureMarkOnPill(town, svc)];
-          const word = [...marks, unusualPriceWord(priceOf, svc)].filter(Boolean).join(', ');
+          const price = unusualPriceWord(priceOf, svc);
+          const word = [...marks.map((mark) => (price ? mark?.replace(/\.$/, '') : mark)), price].filter(Boolean).join(', ');
           return (
             <Pill key={`svc-${cat.key}-${i}`} tone={cat.key === 'criminal' ? 'bad' : 'ink'}>
               {`${lineBritish(svcLabel(svc, town))}${word ? ` (${word})` : ''}${custom ? ' *' : ''}`}

@@ -9,12 +9,12 @@
  *   (2) the PDF's NEARBY RESOURCES prints every ground a house proves (the view model's `nearbyProven`, as the Resources
  *       tab and the journal's "Nearby resources" row print it);
  *   (5) no PDF chain card prints an output the tab's card withholds, and each says "Normally yields" where the tab's card
- *       does: the tab's card is `chainCardUnderSiege(town, c, chainAsShown(c, town))` (EconomicsTab.jsx:119), and its
+ *       does: the tab's card is `chainCardUnderCrisis(town, c, chainAsShown(c, town))` (EconomicsTab.jsx:119), and its
  *       outputs `chainOutputsOnCard` of THAT chain (EconomicsTab.jsx:169);
  *   (6) the state word of the PDF's card, the flow row's state and the journal's chain row are the tab card's;
  *   (7) the journal's Economics page head line is the Economics tab's (`econOrdinaryTimesLine`), its short sentence
  *       included: this arm HOLDS (it passes at the base) and bites a journal that drops `incomeShort`
- *       (`journalPages.js :: economicsPage`'s `ordinaryTimesLine(..., incomeShort)`; the seat's MED 2).
+ *       (`crisisMarksOnPage.js :: ordinaryTimesOnPage`; the seat's MED 2).
  * Measured by the seat's probe at the base 3b06c724b over the 720: (1) 18 towns, (2) 134, (5) 42 (and 59 towns whose
  * card's "Normally yields" was not the tab's), (6) 37 in the PDF and 37 in the journal, (7) 0. Over the 150: 2, 27, 22 (30),
  * 18, 18, 0. At the seat's tip: 0 each. Negatives stand beside the positive anchors: towns that print none of these, and
@@ -39,10 +39,10 @@ import InstitutionsTab from '../../src/components/new/tabs/InstitutionsTab.jsx';
 import { ServicesTab } from '../../src/components/new/tabs/ServicesTab.jsx';
 import { ResourcesProduction } from '../../src/pdf/sections/ResourcesProduction.jsx';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
-import { CHAIN_STATE_WORDS } from '../../src/pdf/lib/chainStateOnPage.js'; import { supplyLineWord } from '../../src/domain/display/supplyLineWord.js';
+import { chainLineShown } from '../../src/domain/display/supplyShown.js';
 import { humanize, label } from '../../src/pdf/lib/format.js';
 import { buildJournalPages, esc } from '../../src/foundry/journalPages.js';
-import { chainCardUnderSiege, chainOutputsOnCard, econOrdinaryTimesLine, incomeDescShown } from '../../src/domain/display/economicsCrisisMarks.js';
+import { chainOutputsOnCard, econOrdinaryTimesLine, incomeDescShown } from '../../src/domain/display/economicsCrisisMarks.js'; import { chainCardUnderCrisis } from '../../src/domain/display/chainUnderCrisis.js';
 import { ordinaryIncomeLineOf } from '../../src/generators/economy/incomeLineSiblings.js'; // the Economics tab's own import (EconomicsTab.jsx), not the PDF's copy
 import { chainAsShown } from '../../src/domain/display/chainStateShown.js';
 import { chainHousesOf } from '../../src/domain/display/chainHouses.js';
@@ -54,6 +54,7 @@ const chainPrintName = (c, t) => { const own = catalogueName(c, t); return { ...
 import { chainYieldRefused } from '../../src/domain/chainYield.js';
 import { RESOURCE_DISPLAY_LABELS } from '../../src/domain/display/resourceDisplayName.js';
 import { SUPPLIED_LINE } from '../../src/domain/display/crisisStoppedRow.js';
+import { olderSettlement } from '../helpers/olderSettlement.js'; // a new settlement's stored answer: tests/ui/supplySaidOnce.test.jsx
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
@@ -115,9 +116,9 @@ const tokens = (lines) => {
   return out;
 };
 /** The tab's card (EconomicsTab.jsx:119): the state a crisis left, then the card's word. @param {any} t @param {any} c */
-const tabCard = (t, c) => chainCardUnderSiege(t, c, chainAsShown(c, t));
-/** The tab's chip word for a card (EconomicsTab.jsx :: FLOW_STATUS, its glyph struck; a line's state by cause, the one function's word: W2). @param {any} shown @param {any} town */
-const tabWord = (shown, town) => { const k = String(shown?.status ?? ''); return k === '' ? '' : k === 'vulnerable' ? String(supplyLineWord(shown, town).word) : (/** @type {Record<string, string>} */ (CHAIN_STATE_WORDS)[k] ?? CHAIN_STATE_WORDS.operational); };
+const tabCard = (t, c) => chainCardUnderCrisis(t, c, chainAsShown(c, t));
+/** The word the tab's card prints beside a chain's name, '' where a crisis's mark stands in its place. @param {any} town @param {any} c the record's chain */
+const tabWord = (town, c) => chainLineShown(town, c).word;
 
 /** The census's 720: a siege's cards, words and a proven ground (r2s-under_siege-village-0), an outbreak's
  *  (r2s-plague_onset-city-0), a famine's (r2s-famine-town-0), the mines a spent iron card listed (r2r-town-45,
@@ -146,7 +147,7 @@ const towns = new Map();
 beforeAll(async () => {
   await loadGenerationLawPayloads();
   for (const seed of SAMPLE) {
-    const t = generateSettlementPipeline(cfgFor(seed), null, { seed, customContent: {} });
+    const t = generateSettlementPipeline(olderSettlement(cfgFor(seed)), null, { seed, customContent: {} });
     const vm = buildViewModel({ settlement: t });
     const props = { settlement: t, narrativeMode: false, vm, stateProse: null };
     /** @type {Card[]} */ const cards = []; /** @type {string[]} */ const svc = [], eco = [], res = [];
@@ -239,7 +240,7 @@ describe('PDF-2 item 6: the chain\'s state word is the tab card\'s on the PDF\'s
         const rec = recordOf(x, card); if (!rec) continue;
         const T = tabCard(x.t, rec);
         if (String(T?.status) === 'impaired') impaired++;
-        if (low(card.statusLabel) !== low(tabWord(T, x.t))) bad.push(`words ${rec.chainId}: "${card.statusLabel}" / the tab's "${tabWord(T, x.t)}"`);
+        if (low(card.statusLabel) !== low(tabWord(x.t, rec))) bad.push(`words ${rec.chainId}: "${card.statusLabel}" / the tab's "${tabWord(x.t, rec)}"`);
         if (String(card.chain?.status ?? '') !== String(T?.status ?? '')) bad.push(`flow ${rec.chainId}: ${card.chain?.status} / the tab's ${T?.status}`);
       }
       const recs = x.t?.economicState?.activeChains || [];
@@ -248,7 +249,7 @@ describe('PDF-2 item 6: the chain\'s state word is the tab card\'s on the PDF\'s
         const rec = recs.find((/** @type {any} */ c) => esc(chainPrintName(c, x.t).label) === m[1]);
         if (!rec) { bad.push(`journal ${m[1]}: a chain row of no chain of the record`); continue; }
         rows++;
-        if ((m[2] || '') !== tabWord(tabCard(x.t, rec), x.t).toLowerCase()) bad.push(`journal ${m[1]}: "${m[2] || ''}" / the tab's "${tabWord(tabCard(x.t, rec), x.t)}"`);
+        if ((m[2] || '').toLowerCase() !== tabWord(x.t, rec).toLowerCase()) bad.push(`journal ${m[1]}: "${m[2] || ''}" / the tab's "${tabWord(x.t, rec)}"`);
       }
       expect(bad, seed).toEqual([]);
     }), 'every card and journal row of every town');
@@ -276,13 +277,14 @@ describe('PDF-2b item 1 (item 3 of the section, LEFT-MARKS M3): the PDF\'s Servi
   // The nine towns whose only mark is a failed venture's (LEFT-MARKS's M3: their tabs print no "marked short" sentence) and
   // two whose tabs print it over a short mark (r2r-city-20; r2r-hamlet-27, the maltster's), each tab RENDERED, as
   // `tests/domain/leftMarks.test.js` renders them; each PDF chapter rendered to its text leaves.
-  const VENTURE_ONLY = ['r2r-hamlet-26', 'r2r-hamlet-48', 'r2r-hamlet-57', 'r2r-town-13', 'r2r-town-18', 'r2s-under_siege-city-1',
-    'r2s-politically_fractured-hamlet-0', 'r2s-infiltrated-town-1', 'r2s-wartime-city-3'];
+  const VENTURE_ONLY = ['r2r-hamlet-26', 'r2r-hamlet-48', 'r2r-hamlet-57', 'r2s-politically_fractured-hamlet-0', 'r2s-infiltrated-town-1'];
+  /** Four more with a failed venture, where another institution is short by a need filed for it (the owner's number 124). */
+  const BESIDE_A_SHORT_ONE = ['r2r-town-13', 'r2r-town-18', 'r2s-under_siege-city-1', 'r2s-wartime-city-3'];
   const SHORT_MARKED = ['r2r-city-20', 'r2r-hamlet-27'];
   test('the nine towns and the two beside them, every seed collected', () => {
     let printedOnTab = 0;
-    expectNoSeedFailures(collectSeedFailures([...VENTURE_ONLY, ...SHORT_MARKED], (seed) => {
-      const t = generateSettlementPipeline(cfgFor(seed), null, { seed, customContent: {} });
+    expectNoSeedFailures(collectSeedFailures([...VENTURE_ONLY, ...BESIDE_A_SHORT_ONE, ...SHORT_MARKED], (seed) => {
+      const t = generateSettlementPipeline(olderSettlement(cfgFor(seed)), null, { seed, customContent: {} });
       const vm = buildViewModel({ settlement: t });
       const props = { settlement: t, narrativeMode: false, vm, stateProse: null };
       const instTab = (render(React.createElement(InstitutionsTab, { settlement: t })).container.textContent || '').includes(SUPPLIED_LINE);
@@ -311,9 +313,9 @@ describe('PDF-2b item 4: the journal\'s chain row reads the record of its own ro
       const base = town(seed).t;
       const chains = base.economicState.activeChains;
       const first = chains.find((/** @type {any} */ c) => chainPrintName(c, base).label);
-      const want = tabWord(tabCard(base, first), base);
+      const want = tabWord(base, first);
       const dropped = ['impaired', 'vulnerable', 'running', 'operational'].map((status) => ({ ...first, label: '', status }))
-        .find((c) => tabWord(tabCard(base, c), base) !== want);
+        .find((c) => tabWord(base, c) !== want);
       expect(dropped, `${seed}: anchored: a chain of no label whose word is not the first row's`).toBeTruthy();
       const t = { ...base, economicState: { ...base.economicState, activeChains: [dropped, ...chains] } };
       expect(String(chainPrintName(dropped, t).label ?? ''), `${seed}: anchored: the chain prints no name`).toBe('');
@@ -326,7 +328,7 @@ describe('PDF-2b item 4: the journal\'s chain row reads the record of its own ro
         const m = /^- \*\*(.+?)\*\*(?: \*\(([^)]*)\)\*)?/.exec(l); if (!m) continue;
         const rec = chains.find((/** @type {any} */ c) => esc(chainPrintName(c, t).label) === m[1]);
         if (!rec) { bad.push(`${m[1]}: a row of no chain`); continue; }
-        if ((m[2] || '') !== tabWord(tabCard(t, rec), t).toLowerCase()) bad.push(`${m[1]}: "${m[2] || ''}" / its own chain's "${tabWord(tabCard(t, rec), t)}"`);
+        if ((m[2] || '').toLowerCase() !== tabWord(t, rec).toLowerCase()) bad.push(`${m[1]}: "${m[2] || ''}" / its own chain's "${tabWord(t, rec)}"`);
       }
       expect(bad, seed).toEqual([]);
     }), 'the constructed towns');

@@ -1040,8 +1040,8 @@ export function leadingGoodNoun(exports_) {
  *   impairedInstitution?: string|null}} [readings] the canonical
  *   derived readings, as their own owners return them — this desk derives none of them.
  *   `exportPosture` is `deriveExportPosture`'s, `notableAbsences` is
- *   `deriveNotableAbsences`'s, and `impairedInstitution` is one name out of the impairment
- *   sets `computeChainSets` builds for ServicesTab.
+ *   `deriveNotableAbsences`'s, and `impairedInstitution` is one name that the page marks
+ *   short (`components/new/deskHostArgs.js :: impairedInstitutionOf`).
  * @param {{seed?: string, audience?: string, tierNoun?: string|null}} [options]
  * The last key is `foodSecurityRung`, NOT `foodSecurity`, and the difference is load
  * bearing rather than cosmetic. Every other key here names a SURFACE or a RUNG; that one

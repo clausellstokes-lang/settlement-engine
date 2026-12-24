@@ -10,7 +10,7 @@
  */
 import { VENTURE_MARKS } from '../facts/supplyStory.js';
 import { hasGoodsAccount } from '../fortune/fortuneLaw.js';
-import { STOPPED_WORD, crisisMarkText, rowShortOf, rowStoppedBy, stoppingCrisesOf } from './crisisStoppedRow.js';
+import { STOPPED_WORD, crisisMarkText, rowStoppedBy, rowVentureMark, stoppingCrisesOf } from './crisisStoppedRow.js';
 import { PRICE_WORDS, priceStepOf } from './priceWords.js';
 
 /** @typedef {import('./priceWords.js').PriceStep} PriceStep */
@@ -44,7 +44,7 @@ export function pricesShownOf(settlement) {
     if (!isRec(row)) return priceStepOf(undefined);
     const stop = rowStoppedBy(settlement, 'service', row, crises);
     if (stop && STOPPED_WORD[/** @type {keyof typeof STOPPED_WORD} */ (stop)] === 'stopped' && crisisMarkText(settlement, stop)) return null;
-    if (rowShortOf(settlement, 'service', row) === VENTURE_MARKS.abandoned) return null;
+    if (rowVentureMark(settlement, 'service', row) === VENTURE_MARKS.abandoned) return null;
     // a page may hand the entry in the words of the settlement's culture; the steps are kept by the stored name
     return priceStepOf(row.derived === true ? derived.get(entryKey(row.storedName ?? row.name, row.institution)) : row.price);
   };

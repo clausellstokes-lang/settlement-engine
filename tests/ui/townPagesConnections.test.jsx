@@ -19,7 +19,6 @@ import { applyTownChange } from '../../src/domain/townEdit/door.js';
 import { cardInstitutionVeilOf } from '../../src/domain/people/cardPowers.js';
 import { entityAnchor } from '../../src/domain/dossier/entityLinks.js';
 import { InstitutionsTab, InstitutionCard, institutionsWithServices } from '../../src/components/new/tabs/InstitutionsTab.jsx';
-import { setsOf } from '../../src/components/new/tabs/institutionsView.js';
 import { TOWN_SPECS } from '../domain/townEdit/townEditTowns.js';
 
 let town;
@@ -73,7 +72,7 @@ describe('(PC) the maker\'s side: the connection row', () => {
     // the old card the dossier search mounts reads the same row
     const entry = institutionsWithServices(s, { audience: 'owner' }).find((e) => e.inst === s.institutions.find((i) => i.name === p.name));
     let view;
-    await act(async () => { view = render(<InstitutionCard {...entry} sets={setsOf(s)} settlement={s} />); });
+    await act(async () => { view = render(<InstitutionCard {...entry} settlement={s} />); });
     const old = view.container.querySelector('[data-testid="institution-face"]');
     expect(old.querySelector('[data-testid="institution-face-label"]').textContent).toBe('Connections:');
     expect([...old.querySelectorAll('[data-entity-type="npc"]')].map((a) => a.textContent).slice(1)).toEqual([expect.stringMatching(/Ada Connor$/), expect.stringMatching(/Bram Holt$/)]);

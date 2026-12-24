@@ -3,10 +3,9 @@
  * the chair's direction of 2026-11-16; vetoable by the owner).
  *
  * The Services and Institutions tabs say, under a crisis, "a row it touches is marked", and beside a house short of its
- * input "a row marked short is what its house makes when supplied". THE KIND: a row printed BARE whose need the record
+ * input "A line marked short or stopped for lack of a good says what is done there when it is supplied". THE KIND: a row printed BARE whose need the record
  * says is cut. This is a pure function over a town's RECORD and the lines its tabs PRINT (the marks each row carries, read
- * through the very leaves the tabs call: `crisisStoppedRow.js :: rowMarkText / rowStoppedBy / rowShortOf`, the pill sets
- * of `tabHelpers.js :: computeChainSets`, the house tag of `InstitutionsTab.jsx :: houseStatus`). It reads the record's
+ * through the very leaf the tabs ask: `supplyShown.js :: rowMarkText / supplyOfRow / supplyOfHouse`). It reads the record's
  * settled facts for the need, never the words of one flagged sentence, and returns EVERY instance:
  *
  *   siege-import  under a siege, a row of a house the record says runs on an IMPORTED input (`resourceAnalysis.gaps[]`,
@@ -24,9 +23,8 @@
  *   income-house  an income share of a house's trade whose every live house of that trade the leaf marks, bare
  *   magic-medical the Magic tab's "Medical role: absent" beside a service row the Services tab prints that heals by magic
  *
- * A row "marked" on the Services tab carries the pill (Impaired / Reduced / Vulnerable) or the leaf's mark; a door on the
- * Institutions tab carries the leaf's door word or its house's one tag (X-41: the house wears the worst state of its
- * rows). A custom row is the DM's and is not read.
+ * A row "marked" on the Services tab carries the pill ("Trade dependent") or the leaf's mark; a door on the
+ * Institutions tab carries the leaf's door word or its house's one tag (X-41). A custom row is the DM's and is not read.
  *
  * THE NAMED EXCLUSIONS (each a state the detector finds and judges TRUE, with its reason; never a narrowing to quiet it):
  *   EX-WITHIN      a travel row whose own words keep it inside the walls ("within the settlement's jurisdiction",
@@ -35,7 +33,7 @@
  *                  ale, wine, salted meat, and fish"; the river freight's "Grain, stone, timber, goods"): the famine does
  *                  not stop the making of barrels or the hauling of freight
  *   EX-SPLIT       gap-missing where the page's own gap reader answers the input (`validationOnPage.js ::
- *                  resourceGapLines` prints no "No … reaches …" line for the house: the record's trade lists hold what it
+ *                  resourceGapLines` prints no "Short of …" line for the house: the record's trade lists hold what it
  *                  makes, or a connected route brings it). THE RECORD IS SPLIT (amendment K6: `resourceGenerator.js`'s gap
  *                  against the economy's production and exports): named for the chair, not marked here, so that a mark
  *                  never contradicts the page's own export list
@@ -54,7 +52,7 @@
  */
 import { rowMarkText, rowStoppedBy, rowShortOf, stoppingCrisesOf, serviceRowDependence, houseDependenceOf } from '../../src/domain/display/crisisStoppedRow.js';
 import { incomeDescShown } from '../../src/domain/display/economicsCrisisMarks.js';
-import { computeChainSets } from '../../src/components/new/tabHelpers.js';
+import { supplyOfHouse, supplyOfRow } from '../../src/domain/display/supplyShown.js';
 import { serviceRowsOf } from '../../src/domain/dossier/entityLinks.js';
 import { liveInstitutions } from '../../src/domain/institutions/institutionRoster.js';
 import { resourceGapLines } from '../../src/domain/display/validationOnPage.js';
@@ -99,12 +97,9 @@ export function markPromiseInstances(s, opts = {}) {
   const out = [];
   if (!s || typeof s !== 'object') return out;
   const crises = stoppingCrisesOf(s);
-  const sets = computeChainSets(s);
-  const pill = (/** @type {any} */ svc) => ['impaired', 'degraded', 'vulnerable'].some((k) => sets[k].has(String(svc.name || '')) || sets[k].has(String(svc.institution || '')));
+  const pill = (/** @type {any} */ svc) => supplyOfRow(s, 'service', svc, crises) !== null;
   const rows = serviceRowsOf(s.availableServices).map(({ svc }) => svc).filter((svc) => svc && typeof svc === 'object' && !isCustom(svc));
-  const byHouse = new Map();
-  for (const svc of rows) { const h = String(svc.institution || ''); if (!byHouse.has(h)) byHouse.set(h, []); byHouse.get(h).push(svc); }
-  const tagOf = (/** @type {string} */ h) => (byHouse.get(h) || []).some(pill);
+  const tagOf = (/** @type {string} */ h) => supplyOfHouse(s, h) !== null;
   const onServices = (/** @type {any} */ svc) => !blind.has('Services') && (pill(svc) || rowMarkText(s, 'service', svc, crises) !== null);
   const onDoor = (/** @type {any} */ svc) => !blind.has('Institutions') && (rowStoppedBy(s, 'service', svc, crises) !== null || rowShortOf(s, 'service', svc) !== null || tagOf(String(svc.institution || '')));
   const houses = new Set(liveInstitutions(s).map((i) => i?.name).filter(Boolean));
@@ -149,7 +144,7 @@ export function markPromiseInstances(s, opts = {}) {
   const missing = gapOf('missing');
   if (missing.size) {
     const said = new Set(resourceGapLines(s).map((l) => String(l?.impact || '')));
-    const pageSaysShort = (/** @type {string} */ h) => [...said].some((line) => /^No .+ reach(?:es)? /.test(line) && line.toLowerCase().includes(String(h).toLowerCase().replace(/\s*\(.*\)$/, '')));
+    const pageSaysShort = (/** @type {string} */ h) => [...said].some((line) => /^(?:Short of|Stopped for lack of) .+: /.test(line) && line.toLowerCase().includes(String(h).toLowerCase().replace(/\s*\(.*\)$/, '')));
     for (const svc of rows) {
       const chain = missing.get(String(svc.institution || ''));
       if (!chain || !serviceRowDependence(s, svc).includes(INPUT)) continue;

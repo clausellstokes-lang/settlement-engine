@@ -29,6 +29,7 @@ import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
+import { olderSettlement } from '../helpers/olderSettlement.js'; // what these pages say of a lack is read from the facts
 
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true,
   selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
@@ -38,7 +39,7 @@ const birth = (seed) => {
   const s = seed.match(/^r2s-(\w+)-(thorp|hamlet|village|town|city|metropolis)-\d+$/);
   const cfg = r ? { ...DEFAULT_CONFIG, ...DIALS, settType: r[1] }
     : { ...DEFAULT_CONFIG, ...DIALS, selectedStresses: [/** @type {RegExpMatchArray} */ (s)[1]], selectedStressesRandom: false, settType: /** @type {RegExpMatchArray} */ (s)[2] };
-  return generateSettlementPipeline(birthConfig(cfg), null, { seed, customContent: {} });
+  return generateSettlementPipeline(olderSettlement(birthConfig(cfg)), null, { seed, customContent: {} });
 };
 /** @param {any} node @param {string[]} acc @returns {string[]} */
 const leaves = (node, acc = []) => {
@@ -71,7 +72,7 @@ const text = (seed, where) => {
   throw new Error(where);
 };
 
-const HEAD_SIEGE = /^The descriptions here are of ordinary times\. What the siege touches is marked\.$/m; // row 536
+const HEAD_SIEGE = /^The descriptions here are of ordinary times\. What the siege touches is marked\.(?: A line marked short or stopped for lack of a good says .*)?$/m; // row 536
 // BAR7-CARDS (2026-11-17, BRIEF-BAR7 item 4): E17/house and E17/pill RE-KEYED BY IDENTITY. The PDF is not wrong: at the joined
 // line's 7e4a64a19 its Institutions and Services chapters of r2s-under_siege-town-2 print the siege's head line, and the leaf
 // (`crisisStoppedRow.js :: ordinaryTimesLine`, the one the tabs print) now ends it with its second cause's sentence on the
@@ -79,7 +80,7 @@ const HEAD_SIEGE = /^The descriptions here are of ordinary times\. What the sieg
 // ruling E22). The `$` of HEAD_SIEGE made the anchor untrue. Measured at 7e4a64a19: no other siege town of the census's 720
 // (the 24 forced and the 7 drawn) prints the bare line beside a curtailed inn row or a stopped Accommodation pill, so the
 // claim stays on its own town, the line anchored whole as the leaf prints it there (the same literal form, ^…$).
-const HEAD_SIEGE_SUPPLIED = /^The descriptions here are of ordinary times\. What the siege touches is marked\. A line marked short says what the house does when it is supplied\.$/m;
+const HEAD_SIEGE_SUPPLIED = /^The descriptions here are of ordinary times\. What the siege touches is marked\. A line marked short or stopped for lack of a good says what is done there when it is supplied\.$/m;
 // [id, seed, surface, must NOT print, what prints instead (one or more; null: the slot is silent by design); the
 // chapter's head line is the leaf's (ordinaryTimesLine)]
 // RE-KEYED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a); each new town is the lowest of its family that prints the row's own
@@ -88,7 +89,7 @@ const HEAD_SIEGE_SUPPLIED = /^The descriptions here are of ordinary times\. What
 const NOT = [
   // E17: the chain rows of the worklist, marked by the leaf (crisisStoppedRow.js :: rowStoppedBy 'chain')
   // RE-KEYED BY IDENTITY (PDF-2 items 5 and 6, BRIEF-BAR8, 2026-11-17; rule R8): the Services card now reads the chain the
-  // tab's card renders (`crisisMarksOnPage.js :: chainCardOnPage`), which the famine leaves impaired with its yield refused,
+  // tab's card renders (`supplyShown.js :: chainLineShown`), which the famine leaves impaired with its yield refused,
   // so its outputs print as the tab's card prints them, under "Normally yields". The claim is kept: the false bare line is
   // not printed, and what prints instead is the famine's mark before the card's line.
   // RE-AIMED (rows 1522 and 1530): the chains print once, in Economics, each under its name with the mark on a line of its own

@@ -10,7 +10,7 @@
  * holds the audience gate: a player view's objects come out of the public projection, so a
  * card found there has no secret to render. The REGISTRY below maps each object family to its
  * tab's component and a props builder; `ctx` carries what the tab computes once per page (the
- * chain-status sets, the chain depths, the roster) so a card here reads exactly what it reads
+ * chain-status sets, the roster) so a card here reads exactly what it reads
  * at home.
  *
  * Lazy: OutputContainer imports this file through React.lazy, so it and every renderer it
@@ -34,11 +34,10 @@ import { printRecordOf } from '../../domain/display/printRecord.js';
 import { EntityFocusOverride } from './useEntityFocus.js';
 import { derivePowerStrata } from '../../domain/dossier/powerStrata.js';
 import { factionIdFromName } from '../../lib/entities.js';
-import { computeChainSets } from '../new/tabHelpers.js';
 import { Ts } from '../new/tabConstants.js';
 import { Person, peoplePageOf } from '../new/tabs/NPCsTab.jsx';
 import { House, housesPageOf, rollOf } from '../new/tabs/InstitutionsTab.jsx';
-import { serviceChainDepthMap, Service, serviceEntriesOf } from '../new/tabs/ServicesTab.jsx';
+import { Service, serviceEntriesOf } from '../new/tabs/ServicesTab.jsx';
 import { PowerRow, rosterRowsOf, noShareOf, seatPowersOf } from '../new/tabs/PowerTab.jsx';
 import { seatListNamed } from '../new/tabs/powerView.js';
 import { NeighbourEntry, TieEntry, ConflictEntry, relationshipsEntriesOf } from '../new/tabs/RelationshipsTab.jsx';
@@ -54,15 +53,12 @@ import { nameOnlyCardsOf } from '../../domain/display/nameOnlyCard.js';
 const GROUP_CAP = 12;
 
 /**
- * What a tab computes once per page and hands every card: the chain-status sets (Services and
- * Institutions), the chain depths (Services), the history (the event card's still-relevant mark).
+ * What a tab computes once per page and hands every card: the chain depths (Services), the history (the event card's still-relevant mark).
  * @param {Record<string, any>} settlement
  */
 function renderContext(settlement) {
   return {
     settlement,
-    sets: computeChainSets(settlement),
-    chainDepth: serviceChainDepthMap(settlement),
     history: settlement?.history || {},
   };
 }
@@ -148,10 +144,10 @@ const RENDERERS = Object.freeze({
   service: {
     Component: Service, page: 'lk-services-page',
     props: (o, ctx) => {
-      const { b, sets } = ctx.page.services;
+      const { b } = ctx.page.services;
       const row = b ? b.allServices.find((x) => x.cat === o.meta.category && sameService(x.svc, o.raw)) : null;
       if (!row) return null;
-      return { svc: b.shown(row.svc), sets, settlement: ctx.page.record, impactShown: false, kind: Ts[row.cat]?.label };
+      return { svc: b.shown(row.svc), reads: b, settlement: ctx.page.record, kind: Ts[row.cat]?.label };
     },
   },
   // THE RESULTS WITHOUT BOXES (SP): the Power page's own row (PowerTab.jsx :: PowerRow), found among the rows the roster

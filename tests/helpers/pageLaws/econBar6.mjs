@@ -4,7 +4,7 @@
  * 8e.open, 8e.svcOutput; `law9.mjs` 9b.subsistence, 9c.carts, 9c.no-imports, 9d.no-exports, 9a.hands), read over a census
  * dump; a test corpus carries births, not dumps, so this reads the same states off the record:
  *   8d.export     under a siege (`tradeStoppedHere`), an exportable service card whose export tag is not stopped;
- *   8e.svcOutput  a service card printed operational whose output names a service row the mark leaf marks for a crisis;
+ *   8e.svcOutput  a service card printed Running whose output names a service row the mark leaf marks for a crisis;
  *   8d.income     under a siege, an income share titled by a chain whose card prints impaired, with no mark;
  *   8e.open       under a siege, a house whose every service row the siege stops, drawn from "open but short of supplies";
  *   9b.subsistence the survival label printed under a Prosperity word of Comfortable or better;
@@ -15,8 +15,9 @@
  * `blind: true` reads each card, share, label and key as the record gives it, before the leaves (the positive control).
  * Pure: no draw, no clock, no write.
  */
-import { tradeStoppedHere, serviceStateShown, chainAsShown } from '../../../src/domain/display/chainStateShown.js';
-import { serviceCardShown, incomeKindShown, chainCardUnderCrisis } from '../../../src/domain/display/economicsCrisisMarks.js';
+import { tradeStoppedHere, chainAsShown } from '../../../src/domain/display/chainStateShown.js';
+import { serviceCardShown, incomeKindShown } from '../../../src/domain/display/economicsCrisisMarks.js';
+import { chainCardUnderCrisis } from '../../../src/domain/display/chainUnderCrisis.js';
 import { rowStoppedBy, stoppingCrisesOf } from '../../../src/domain/display/crisisStoppedRow.js';
 import { serviceRowsOf } from '../../../src/domain/dossier/entityLinks.js';
 import { complexityLabelShown, COMPLEXITY_LABEL } from '../../../src/domain/display/labelBands.js';
@@ -46,14 +47,14 @@ export function econBar6Instances(town, { blind = false } = {}) {
   const rows = serviceRowsOf(town?.availableServices).map(({ svc }) => svc);
   // 8d.export, 8e.svcOutput: the service economy's cards
   for (const svc of eco.institutionalServices || []) {
-    const card = blind ? { state: serviceStateShown(svc.institutions, new Set()), exportStopped: false } : serviceCardShown(town, svc, serviceStateShown(svc.institutions, new Set()));
+    const card = blind ? { state: 'active', exportStopped: false } : serviceCardShown(town, svc);
     if (siege && svc.exportable === true && !card.exportStopped) out.push({ rule: '8d.export', row: String(svc.label) });
     const output = fold(svc.output);
     const stops = rows.some((row) => {
       const name = fold(row.name);
       return name.length >= 6 && ` ${output} `.includes(` ${name} `) && crises.some((c) => rowStoppedBy(town, 'service', row, [c]) !== null);
     });
-    if (stops && card.state === 'operational') out.push({ rule: '8e.svcOutput', row: String(svc.label) });
+    if (stops && card.state === 'active') out.push({ rule: '8e.svcOutput', row: String(svc.label) });
   }
   // 8d.income: a share titled by a chain whose card prints impaired, under a siege
   if (siege) for (const src of eco.incomeSources || []) {
