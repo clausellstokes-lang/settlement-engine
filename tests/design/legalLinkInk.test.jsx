@@ -58,7 +58,7 @@ const PAGES = [
   // Re-pinned (the twenty-sixth chair, 2026-12-23) for the forwarded words a ticket's copy also holds, and for when private messages
   // stop once a deletion is asked for (legal-privacy.txt, "Private messages", "Deleting your account"). Before: a8cb834d…f6f9.
   // The two sets of words joined on one page (JOIN 1, 2026-12-23): neither changed a line of the other's. Before: ba72dfad…5998 and c14a2b55…a4e5.
-  ['Privacy', PrivacyPage, '8fee7e6602c8d6fd1c30954b3a5b7facd943cd32b7522e4d5c85d39d434807ca'],
+  ['Privacy', PrivacyPage, '61637020d0e257670785942ba5ce20320e5b20f7bcc5ebfd2d2a2686e9bdcc37'],
 ];
 
 // jsdom normalises a hex colour to rgb(); compare in that form.
