@@ -14,9 +14,11 @@
  * mode is on, its line "Stop Editing" is still drawn.
  *
  * NEW_CAMPAIGN_SHOWN ("Hide new campaign link"): while closed, the Library draws neither the link "New campaign" nor its field
- * (`settlements/NewCampaign.jsx`), the Select bar's "Add to campaign" stands only where the account has a campaign, and the Guide
- * has no entry on making one (`HowToUse.jsx`). Nothing else of a campaign changes: the store, the campaigns that exist, their
- * folders.
+ * (`settlements/NewCampaign.jsx`), and nothing the product prints sends a reader to it: the Select bar's "Add to campaign"
+ * stands only where the account has a campaign, the Guide has no entry on making one (`HowToUse.jsx`), Create asks for one only
+ * where there is one (`generate/PlaceInRegionCard.jsx`), and where the plans sell "Campaigns" the line wears the mark "Under
+ * development" (`pricing/closedLines.js`, `pricing/PricingBands.jsx`). Nothing else of a campaign changes: the store, the
+ * campaigns that exist, their folders.
  */
 export const CANONIZE_LINE_SHOWN = false;
 export const FULL_EDITOR_LINE_SHOWN = false;

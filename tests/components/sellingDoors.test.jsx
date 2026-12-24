@@ -8,12 +8,19 @@
  * wears the two words (src/components/UnderDevelopmentMark.jsx) and every withheld control
  * or sentence is not rendered; with the doors opened by the registry's module double
  * (tests/helpers/openDoors.js) every mark is gone and every withheld control is back.
+ *
+ * RE-AIMED (the owner, 2026-12-24: "Hide new campaign link"): where "Campaigns" is sold it wears the two words as well, by the
+ * switch that hides the making of one (src/config/bookmarkLines.js :: NEW_CAMPAIGN_SHOWN) and by no door; "everything opened"
+ * therefore opens that switch too, and the cases read the two apart.
  */
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 vi.mock('../../src/lib/launchGate.js', async (importOriginal) => ({ ...(await importOriginal()), launchControlsShown: () => true })); // the launch-locked controls drawn (the owner's word of 2026-12-18; CURES AFTER 17, (33))
 
-const H = vi.hoisted(() => ({ open: null }));
+const H = vi.hoisted(() => ({ open: null, newCampaign: false }));
+vi.mock('../../src/config/bookmarkLines.js', () => ({
+  CANONIZE_LINE_SHOWN: false, FULL_EDITOR_LINE_SHOWN: false, get NEW_CAMPAIGN_SHOWN() { return H.newCampaign; },
+}));
 
 // THE ONE WAY A TEST OPENS A DOOR (tests/helpers/openDoors.js): a module double.
 vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) => {
@@ -51,9 +58,9 @@ const marks = (root = document.body) => [...root.querySelectorAll('[data-under-d
 /** The text of each element that carries a mark, with the mark's words cut out. */
 const markedLines = (root = document.body) => marks(root).map((m) => (m.parentElement.textContent || '').replace(WORDS, '').trim());
 const CARTO = () => getPublicTiers().find((tier) => tier.key === 'cartographer');
-const ALL_OPEN = () => { H.open = Object.values(DOOR); };
+const ALL_OPEN = () => { H.open = Object.values(DOOR); H.newCampaign = true; };
 
-beforeEach(() => { H.open = null; });
+beforeEach(() => { H.open = null; H.newCampaign = false; });
 afterEach(() => { cleanup(); vi.unstubAllEnvs(); });
 
 describe('closedLines: the map follows the copy', () => {
@@ -104,7 +111,7 @@ describe('rows 37/38 — the comparison rows and the task menu (PricingBands.jsx
   // RE-AIMED (sheet 7, row 715): while the Surveyor is closed its line and its heading wear the mark and no task does;
   // opened (lib/launchGate.js), the tasks behind a door of their own wear theirs, the run of time among them.
   // The Realm's part wears one mark, beside its heading (row 749).
-  test('door closed: custom content, the Realm heading and the Surveyor wear the mark; the tasks wear theirs once the Surveyor is open', () => {
+  test('door closed: campaigns, custom content, the Realm heading and the Surveyor wear the mark; the tasks wear theirs once the Surveyor is open', () => {
     // RE-POINTED (SITE-PAGE PRICING 3, layout L): the plan table now also hosts the service line under the
     // Simulation group (row 36's line, moved there; its mark is held by row 36's test), so the rows are read
     // without that note. "custom-content" and "living-realm" also state two former card bullets (rows 33/35).
@@ -112,9 +119,18 @@ describe('rows 37/38 — the comparison rows and the task menu (PricingBands.jsx
     const rowsOnly = document.createElement('div');
     document.querySelectorAll('table tr:not(.pr-note)').forEach((tr) => rowsOnly.appendChild(tr.cloneNode(true)));
     // RE-AIMED 2026-12-22 (RUN 2, the owner's word of 02:25 UTC on 2026-12-22, lists A to Z; rows 151 to 160 of the lists, afc52aedbd)
-    expect(markedLines(rowsOnly)).toEqual([tp('band4.rows.surveyor-stages'), 'Realm', tp('band4.rows.custom-content')]);
+    expect(markedLines(rowsOnly)).toEqual([tp('band4.rows.surveyor-stages'), 'Realm', tp('band4.rows.campaigns'), tp('band4.rows.custom-content')]);
     expect([...document.querySelectorAll('tr.pr-note [data-under-development-mark]')]).toEqual([]);
     expect(Object.keys(CLOSED_LADDER_ROWS).sort()).toEqual(['custom-content']);
+    cleanup();
+    H.newCampaign = true; // the switch alone: the doors stay closed
+    render(<ComparisonTable />);
+    expect(markedLines()).toEqual([tp('band4.rows.surveyor-stages'), 'Realm', tp('band4.rows.custom-content')]);
+    cleanup();
+    H.open = Object.values(DOOR); H.newCampaign = false; // the doors alone
+    render(<ComparisonTable />);
+    expect(markedLines()).toEqual([tp('band4.rows.surveyor-stages'), tp('band4.rows.campaigns')]); // the Surveyor has a switch of its own
+    H.open = null;
     cleanup();
     render(<SurveyorBand />);
     expect(markedLines()).toEqual([tp('band2.surveyor.name')]);
@@ -200,12 +216,17 @@ describe("the FAQ's answer on cancelling (PricingBands.jsx; T-4 (d), then RULED-
 
 describe("row 34 — the visitor's teaser (AnonTierTeaser.jsx)", () => {
   // RE-AIMED (sheet 7, row 766): the strip sells what opens at launch, so no line of it waits for a door.
-  test('door closed: its three Cartographer lines, none of them behind a door', () => {
+  // RE-AIMED (the owner, 2026-12-24): "Campaigns" wears the mark while its switch is closed, whatever the doors say.
+  test('door closed: its three Cartographer lines, none of them behind a door; "Campaigns" follows its switch', () => {
+    const plan = () => [...document.querySelectorAll('article')].at(-1);
+    const lines = () => [...plan().querySelectorAll('li')].map((li) => li.textContent.replace(WORDS, ''));
     render(<AnonTierTeaser onSignIn={() => {}} />);
-    const plan = [...document.querySelectorAll('article')].at(-1);
-    expect([...plan.querySelectorAll('li')].map((li) => li.textContent)).toEqual([
-      'Unlimited saved settlements', 'Campaigns', '30 credits every month',
-    ]);
+    expect(lines()).toEqual(['Unlimited saved settlements', 'Campaigns', '30 credits every month']);
+    expect(markedLines()).toEqual(['Campaigns']);
+    cleanup();
+    H.newCampaign = true;
+    render(<AnonTierTeaser onSignIn={() => {}} />);
+    expect(lines()).toEqual(['Unlimited saved settlements', 'Campaigns', '30 credits every month']);
     expect(marks()).toEqual([]);
   });
   test('doors opened by the double: no mark', () => {
