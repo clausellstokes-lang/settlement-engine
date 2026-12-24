@@ -1,4 +1,4 @@
-import { Fragment, lazy, Suspense, useContext, useId, useMemo, useRef, useState } from 'react'; import { endedAction } from '../../lib/usage.js';
+import { Fragment, lazy, Suspense, useContext, useId, useMemo, useRef, useState } from 'react'; import { endedAction, usedTool } from '../../lib/usage.js';
 
 // The type-the-name destruction confirm. Lazy: a Library page that never opens
 // the row pays nothing for it (mirrors the frozen-export PDF boundary below).
@@ -239,7 +239,8 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
   // select checkbox, the link chips, or the delete confirmation own their own behaviour, so we early-return when the event
   // came from within.
   const fromInteractive = (e) => !!e.target.closest?.('[data-card-actions], [data-card-select], input, button, a');
-  const openByName = () => onView?.(s);
+  // What is pressed on a line is counted in the usage totals (lib/usageCodes.js, "Library"): the act alone, never whose it was.
+  const openByName = () => { usedTool('library', 'picture'); onView?.(s); };
   const handleCardActivate = (e) => {
     if (!active || fromInteractive(e)) return;
     if (selectMode) { onToggleSelect?.(s.id); return; }
@@ -261,7 +262,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
   const canDelete = active || planInactive;
   const asked = deleteId === s.id;
   // The press asks, and a second one, like "Keep", folds the question again.
-  const askOrKeep = () => setDeleteId(asked ? null : s.id);
+  const askOrKeep = () => { usedTool('library', asked ? 'delete_kept' : 'delete'); setDeleteId(asked ? null : s.id); };
   const deletePress = (
     <DeletePress ref={deleteRef} name={s.name} asked={asked} question={questionId}
       disabled={!canDelete || mutationBlocks.deletion}
@@ -339,7 +340,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
           {changes.length > 0 && <div className="lib-acts__row lib-acts__row--changes">{changes}</div>}
           <div className="lib-acts__row">
             {!tight && editPress}
-            {active && <Button variant="secondary" size="sm" onClick={() => onView(s)} aria-label={`Visit ${s.name}`}>Visit</Button>}
+            {active && <Button variant="secondary" size="sm" onClick={() => { usedTool('library', 'visit'); onView(s); }} aria-label={`Visit ${s.name}`}>Visit</Button>}
             {deletePress}
           </div>
         </>

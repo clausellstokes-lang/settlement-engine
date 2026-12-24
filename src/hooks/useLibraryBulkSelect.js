@@ -6,7 +6,8 @@
  *
  * Pure store-free hook: every mutation is performed via the callbacks the caller
  * passes in (the panel already owns `saves`, `addToCampaign`, `canonizeSaved...`,
- * and a batch-delete). The hook holds only the ephemeral selection UI state.
+ * and a batch-delete). The hook holds only the ephemeral selection UI state. Choosing several and
+ * adding them to a campaign are counted in the usage totals here (lib/usage.js): the act alone.
  *
  *   const bulk = useLibraryBulkSelect({ saves, addToCampaign, canonizeSavedSettlement,
  *     bulkDeleteConfirmed, getCampaignMembershipBlock, getSettlementDeletionBlock,
@@ -17,6 +18,7 @@ import { useCallback, useState } from 'react';
 import { filesWithoutSeeds } from '../lib/exportSeedStrip.js';
 import { rowWithoutLog } from '../domain/changeLog/carryChangeLog.js';
 import { ACCOUNT_EXPORT_VERSION } from '../lib/accountTransferContract.js';
+import { usedTool } from '../lib/usage.js';
 
 /**
  * @param {{
@@ -65,10 +67,11 @@ export function useLibraryBulkSelect({
     setExportError('');
   }, []);
   const toggleMode = useCallback(() => {
-    setSelectMode(currentMode => !currentMode);
+    if (!selectMode) usedTool('library', 'several');
+    setSelectMode(!selectMode);
     setSelectedIds(new Set());
     setExportError('');
-  }, []);
+  }, [selectMode]);
 
   const getAddToCampaignBlock = useCallback((campaignId) => {
     for (const id of selectedIds) {
@@ -84,6 +87,7 @@ export function useLibraryBulkSelect({
     for (const id of selectedIds) {
       addToCampaign(campaignId, id);
     }
+    usedTool('library', 'move');
     clear();
     return { ok: true };
   }, [selectedIds, addToCampaign, clear, getAddToCampaignBlock]);

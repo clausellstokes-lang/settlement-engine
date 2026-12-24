@@ -24,6 +24,7 @@ import { CANONIZE_LINE_SHOWN, NEW_CAMPAIGN_SHOWN } from '../../config/bookmarkLi
 import { deleteDetails } from './deleteQuestion.js';
 import { useBoughtAnswers } from './useBoughtAnswers.js';
 import { orderByName } from '../../design/organic/lookOrder.js';
+import { usedTool } from '../../lib/usage.js';
 
 /**
  * @param {{
@@ -47,8 +48,8 @@ export default function BulkActionBar({ bulk, campaigns = [], canManageCampaigns
   // an account with none has no press here and no line that names the hidden link.
   const addable = canManageCampaigns && !phone && (campaigns.length > 0 || NEW_CAMPAIGN_SHOWN);
   const choosing = choice.open && !disabled;
-  // The press asks, and a second one, like "Keep", folds the question again.
-  const askOrKeep = () => bulk.setDeleteConfirm(!bulk.deleteConfirm);
+  // The press asks, and a second one, like "Keep", folds the question again; counted as on a settlement's line.
+  const askOrKeep = () => { usedTool('library', bulk.deleteConfirm ? 'delete_kept' : 'delete'); bulk.setDeleteConfirm(!bulk.deleteConfirm); };
 
   return (
     <div data-testid="bulk-action-bar" className="lib-bulk">

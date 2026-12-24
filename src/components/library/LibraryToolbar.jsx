@@ -37,6 +37,7 @@ import { searchLetters } from '../../lib/searchLetters.js';
 // The search field draws no clear mark of the browser's own: the word "Clear" alone clears (LOOK SITE 3).
 import '../../styles/libraryToolbar.css';
 import { compareNames, orderByName } from '../../design/organic/lookOrder.js';
+import { usedTool } from '../../lib/usage.js';
 
 /**
  * THE DOORS (lib/underDevelopment.js; the chair's ruling E-51 point 5 (d)): a filter that can match
@@ -226,24 +227,28 @@ export default function LibraryToolbar({
   const mobile = useIsMobile();
   const [filtersOpen, setFiltersOpen] = useState(false);
   const isMobile = useIsMobile();
-  const toggleFilter = (key) => setFilters({ ...filters, [key]: !filters[key] });
+  const toggleFilter = (key) => { usedTool('library', 'filter'); setFilters({ ...filters, [key]: !filters[key] }); };
 
   // Phase segment — a front-line lens over the same canonOnly/draftOnly filter
   // keys the Filters disclosure used to own. 'all' clears both; 'drafts' sets
   // draftOnly (clears canonOnly); 'canon' sets canonOnly (clears draftOnly).
   const phaseValue = filters?.canonOnly ? 'canon' : filters?.draftOnly ? 'drafts' : 'all';
-  const setPhase = (id) => setFilters({
-    ...filters,
-    canonOnly: id === 'canon' || undefined,
-    draftOnly: id === 'drafts' || undefined,
-  });
+  const setPhase = (id) => {
+    if (id !== phaseValue) usedTool('library', 'filter');
+    setFilters({
+      ...filters,
+      canonOnly: id === 'canon' || undefined,
+      draftOnly: id === 'drafts' || undefined,
+    });
+  };
   // The campaign selector is a value, not a boolean — count it once if set.
   // canonOnly/draftOnly are surfaced on the front-line All|Drafts|Canon segment,
   // so they no longer count toward the disclosure's hidden-filter badge.
   const withheld = withheldFilterKeys();
   // THE TWO FIELDS, in the form of the Gallery's own (components/gallery/GalleryTopbar.jsx): the grammar's field, its label
   // above it and one line beneath, no box and no ground. The label stays when the field is typed in and is its spoken name
-  // (STRICT F 1, rows 34 to 37); the temporary text keeps the example. Drawn once, for both faces below.
+  // (STRICT F 1, rows 34 to 37); the temporary text keeps the example. Drawn once, for both faces below. A search is counted
+  // as the Gallery's is, once as the field is left with something in it, and never what was typed.
   const searchField = (
     <div className="sg-field lib-find__search">
       <span id="library-search-label" className="sg-field-label">Search</span>
@@ -253,6 +258,7 @@ export default function LibraryToolbar({
           className="sf-library-search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
+          onBlur={(e) => { if (e.target.value.trim()) usedTool('library', 'search'); }}
           aria-labelledby="library-search-label"
           placeholder={libraryFieldWords({ totalCount, example })}
         />
@@ -266,7 +272,7 @@ export default function LibraryToolbar({
     <div className="sg-field lib-find__sort">
       <label htmlFor="library-sort">
         <span className="sg-field-label">Sort by</span>
-        <select id="library-sort" value={sort} onChange={(e) => setSort(e.target.value)}>
+        <select id="library-sort" value={sort} onChange={(e) => { usedTool('library', 'sort'); setSort(e.target.value); }}>
           {SORTS_DRAWN.map(([key, opt]) => (
             <option key={key} value={key}>{opt.label}</option>
           ))}
