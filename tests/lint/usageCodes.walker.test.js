@@ -17,6 +17,7 @@ import { ROUTES, NOT_FOUND_VIEW } from '../../src/lib/routes.js';
 import { REFUSAL_REASONS } from '../../src/lib/refusalReasons.js';
 import { PART_KINDS } from '../../src/domain/editKit/partFields.js';
 import { CARD_KINDS } from '../../src/domain/display/galleryVeil.js';
+import { KINDS } from '../../src/domain/changeLog/changeLog.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const HELPERS = ['usedTool', 'endedAction', 'viewedPage', 'leftPage', 'tookTime'];
@@ -149,6 +150,9 @@ describe('the closed lists follow what they are lists of', () => {
     expect(CODES_OF.partCode).toEqual(expect.arrayContaining([...Object.keys(PART_KINDS), ...Object.keys(CARD_KINDS)].map(snake)));
     const notOfTheForge = ['reroll_too_large', 'reroll_failed', 'reroll_signed_out', 'staff_only', 'realm_needs_tablet', 'narrate_needs_town', 'account_inactive_reroll'];
     expect(CODES_OF.forgeReason).toEqual(expect.arrayContaining(Object.values(REFUSAL_REASONS).map(snake).filter((r) => !notOfTheForge.includes(r))));
+  });
+  test('the kinds of the Chronicle', () => {
+    expect(CODES_OF.chronicleKindCode).toEqual([...KINDS, 'other']);
   });
   test('the lines of the bookmark', () => {
     const from = ['src/components/settlement/NextActionRail.jsx', 'src/components/organic/editModeVerbs.jsx', 'src/components/organic/DossierRail.jsx',
