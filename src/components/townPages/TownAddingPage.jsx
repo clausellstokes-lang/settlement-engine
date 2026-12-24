@@ -27,6 +27,8 @@ import TownPersonPage from './TownPersonPage.jsx';
 import TownBacksPage from './TownBacksPage.jsx';
 import TownPowersPage from './TownPowersPage.jsx';
 import TownRumoursPage from './TownRumoursPage.jsx'; // RUMOURS EDIT 1
+import TownPlacePage from './TownPlacePage.jsx';
+import TownResourcesPage from './TownResourcesPage.jsx';
 import { institutionGroups, goodGroups, oneRun, saidOnce } from './addingGroups.js';
 import { Names, Told, RedKey } from './AddingNames.jsx';
 import { useTeller } from './useTeller.js';
@@ -141,6 +143,8 @@ function PageOfKind(props) {
   const kind = String(props.kind || '');
   if (kind === 'rumours:add' || kind.startsWith('rumour:')) return <TownRumoursPage {...props} />; // RUMOURS EDIT 1, REMOVING 1: a new rumour, and one rumour from its quill
   if (kind === 'powers') return <TownPowersPage {...props} />; // TOWN SECOND 7, unit 6: the town's powers by name, from the quill on the Power tab
+  if (kind === 'place') return <TownPlacePage {...props} />; // the owner's orders 98 and 99 of 2026-12-24: the settlement itself, from its Overview
+  if (kind === 'resources') return <TownResourcesPage {...props} />; // the same orders: its resources
   if (kind.startsWith('backs:')) return <TownBacksPage {...props} />; // TOWN SECOND 4, STEP 6: who a house backs, from the quill on its Backs line
   return kind === 'person' || kind.startsWith('person:') ? <TownPersonPage {...props} summarize={summary} /> : <AddingPage {...props} />;
 }

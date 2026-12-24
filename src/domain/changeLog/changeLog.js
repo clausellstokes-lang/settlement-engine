@@ -8,18 +8,19 @@
  * NOTHING STORED IS TRUSTED. A maker can bring in a data file of their own, so `readChangeLog` takes the stored list as it is found, drops
  * what has not the form, and caps every length. What it hands on is text, never markup.
  *
- * @typedef {'institutions' | 'goods' | 'crises' | 'powers' | 'people' | 'texts'} Kind
+ * @typedef {'institutions' | 'goods' | 'crises' | 'powers' | 'people' | 'settlement' | 'texts'} Kind
  * @typedef {'institution' | 'backs' | 'export' | 'import' | 'crisis' | 'power' | 'government' | 'ruler' | 'person' | 'tie' | 'quarrel'
- *   | 'words' | 'notes' | 'town' | 'rumour' | 'event' | 'tension' | 'snapshot'} Of
+ *   | 'words' | 'notes' | 'town' | 'rumour' | 'event' | 'tension' | 'snapshot' | PlacePart | 'resource'} Of
+ * @typedef {'population' | 'terrain' | 'route' | 'threat'} PlacePart the parts of "Change settlement", `was` and `name` as the page prints them
  * @typedef {'add' | 'remove' | 'change' | 'rename' | 'choose' | 'restore'} ActWord
  * @typedef {'card' | 'place' | 'tie' | 'quarrel'} On
  * @typedef {{ act: ActWord, of: Of, id?: string, name?: string, was?: string, other?: string, otherId?: string, fields?: string[], n?: number, part?: string, on?: On }} Act
  *   `name`: as the page printed it that day, `id`: what the dossier's links know it by; `was`: the name before a rename; `other`, `otherId`: the
  *   second of a tie's or a quarrel's two; `fields`: what of a person, or which of the notes; `n`: how many rumours; of `words`, `part`: the
- *   address of the part they stand on, `on`: what that part is
+ *   address of the part they stand on, `on`: what that part is; of a `resource` set to a state, `other`: the state (`RESOURCE_WORDS` of changeLogWords.js)
  * @typedef {{ label?: string, text: string }} CardLine a head has no text, a line may have no label
  * @typedef {{ of: Of, name: string, lines: CardLine[] }} KeptCard
- * @typedef {{ added?: string[], removed?: string[], seat?: Pair, government?: Pair, ruler?: Pair, pages?: string[] }} Along what came with it
+ * @typedef {{ size?: Pair, added?: string[], removed?: string[], seat?: Pair, government?: Pair, ruler?: Pair, pages?: string[] }} Along what came with it
  * @typedef {{ was: string, now: string }} Pair
  * @typedef {{ id: string, at: string, kinds: Kind[], acts: Act[], by?: 'undo' | 'redo', along?: Along, cards?: KeptCard[], older?: true }} Entry
  *   `older`: older entries than this one have dropped off
@@ -33,11 +34,14 @@ export const CARDS_MOST = 25;
 export const SAME_TEXT_MS = 60 * 60 * 1000;
 
 /** The kinds of the page's choice, in its order. @type {ReadonlyArray<Kind>} */
-export const KINDS = Object.freeze(['institutions', 'goods', 'crises', 'powers', 'people', 'texts']);
+export const KINDS = Object.freeze(['institutions', 'goods', 'crises', 'powers', 'people', 'settlement', 'texts']);
+/** The parts of a changed place, in the order a sentence tells them. @type {ReadonlyArray<PlacePart>} */
+export const PLACE_PARTS = Object.freeze(['population', 'terrain', 'route', 'threat']);
 /** Which kind a change of each thing stands under. @type {Readonly<Record<Of, Kind | null>>} */
 export const KIND_OF = Object.freeze({
   institution: 'institutions', backs: 'institutions', export: 'goods', import: 'goods', crisis: 'crises', power: 'powers', government: 'powers', ruler: 'powers',
   person: 'people', tie: 'people', quarrel: 'people', words: 'texts', notes: 'texts', town: 'texts', rumour: 'texts', event: 'texts', tension: 'texts', snapshot: null,
+  population: 'settlement', terrain: 'settlement', route: 'settlement', threat: 'settlement', resource: 'settlement',
 });
 const ACTS = Object.freeze(['add', 'remove', 'change', 'rename', 'choose', 'restore']);
 
@@ -69,7 +73,8 @@ function readAct(raw) {
   if (act.of === 'notes') return act.fields ? act : null;
   if (act.of === 'rumour') return act;
   if (!act.name) return null;
-  if (act.act === 'rename' && !act.was) return null;
+  if ((act.act === 'rename' || PLACE_PARTS.some((part) => part === act.of)) && !act.was) return null;
+  if (act.of === 'resource' && act.act === 'change' && !act.other) return null;
   const pairOf = act.of === 'words' ? act.on : act.of;
   if (act.of === 'words' && !act.on) return null;
   return (pairOf === 'tie' || pairOf === 'quarrel') && !act.other ? null : act;
@@ -89,7 +94,7 @@ function readCard(raw) {
 /** @param {unknown} raw @returns {Along | null} */
 function readAlong(raw) {
   if (!isRecord(raw)) return null;
-  const along = filled({ added: names(raw.added), removed: names(raw.removed), seat: pair(raw.seat), government: pair(raw.government), ruler: pair(raw.ruler), pages: names(raw.pages) });
+  const along = filled({ size: pair(raw.size), added: names(raw.added), removed: names(raw.removed), seat: pair(raw.seat), government: pair(raw.government), ruler: pair(raw.ruler), pages: names(raw.pages) });
   return Object.keys(along).length ? /** @type {Along} */ (along) : null;
 }
 

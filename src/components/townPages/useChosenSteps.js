@@ -66,9 +66,12 @@ export function useChosenSteps(get, set, onSettled) {
       return true;
     };
     const at = laid.current.findIndex((c) => c.key === choice.key);
-    if (yes ? at >= 0 : at < 0) return;
-    const later = yes ? [choice] : laid.current.slice(at + 1).map((c) => ({ key: c.key, name: c.name, change: c.change, anew: c.anew }));
-    if (!yes) {
+    // a "Yes" that changes something else than the same choice laid before takes that one's place
+    const other = yes && at >= 0 && JSON.stringify(laid.current[at].change) !== JSON.stringify(choice.change);
+    if (yes ? at >= 0 && !other : at < 0) return;
+    const after = at < 0 ? [] : laid.current.slice(at + 1).map((c) => ({ key: c.key, name: c.name, change: c.change, anew: c.anew }));
+    const later = yes ? [choice, ...after] : after;
+    if (at >= 0) {
       for (let n = laid.current.length; n > at; n -= 1) stepBackTownEdit(get, set);
       laid.current = laid.current.slice(0, at);
     }

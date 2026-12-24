@@ -32,6 +32,7 @@ import { deriveProsperityPosture } from '../../domain/display/dossierViewModel.j
 import { foodBlockShown } from '../../domain/display/foodCarrier.js'; // TAIL-EXPORTS-PDF batch 1
 import { tradeListsAsPrinted } from '../../domain/display/tradeListDisplay.js'; // TAIL-EXPORTS-PDF batch 1
 import { impliedGroundsOnPage } from '../../domain/facts/houseInputAtHand.js'; // LEFT-PDF L19: the grounds the Resources tab reads
+import { saidAbundant } from '../../domain/display/resourcesSaid.js';
 
 // Pull the human resource name off an exploitation chain entry (engine stores
 // it as `rawResource`; tolerate a few legacy shapes + bare strings).
@@ -396,8 +397,9 @@ export function resourcesSlice(active) {
   const depletedSet = new Set([...(cfg.nearbyResourcesDepleted || []), ...implied.used]);
   // each A to Z by the name printed, in the PDF and in the module alike (LISTS 168)
   const depleted  = byGroundName([...allNearby.filter(k => depletedSet.has(k)), ...[...depletedSet].filter(k => !allNearby.includes(k))]);
-  const abundant  = byGroundName(allNearby.filter(k => !depletedSet.has(k)));
-  const proven    = byGroundName([...new Set(implied.there)].filter(k => !allNearby.includes(k)));
+  const said      = saidAbundant(cfg, allNearby.filter(k => !depletedSet.has(k))); // the maker's word on which are abundant, as the tab reads it
+  const abundant  = byGroundName(said.abundant);
+  const proven    = byGroundName([...said.there, ...[...new Set(implied.there)].filter(k => !allNearby.includes(k))]);
 
   return {
     terrain:            ra.terrain || null,
