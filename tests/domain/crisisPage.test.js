@@ -8,11 +8,12 @@ import { beforeAll, describe, it, expect } from 'vitest';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { composeCrisisPage, hasActiveCrisis, CRISIS_PAGE_COPY } from '../../src/domain/crisis/crisisPage.js';
 import { crisisNamePrinted } from '../../src/domain/display/crisisNamePrinted.js';
-import { CAST_REASONS } from '../../src/domain/crisis/crisisCast.js';
+import { CAST_REASONS, STAKE_REASONS } from '../../src/domain/crisis/crisisCast.js';
 import { buildDossierEntityIndex, TYPE_TO_TAB } from '../../src/domain/dossier/entityLinks.js';
 import { _resolveEntity } from '../../src/store/settlementSliceHelpers.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
+import { castReasonShown } from '../../src/domain/crisis/crisisHooks.js';
 
 const gen = (seed, settType, stressTypes) => generateSettlementPipeline({ settType, stressTypes }, null, { seed, customContent: {} });
 const entriesOf = (s) => (Array.isArray(s.stress) ? s.stress : [s.stress]).filter(Boolean);
@@ -98,6 +99,18 @@ describe('the Crisis page: an untouched power is never "split"', () => {
     expect(composeCrisisPage(s).some((x) => x.stakes.some((k) => k.stake === 'untouched' || k.stake === 'untouchedMany'))).toBe(false);
     // what prints instead: the record's stakes that are not untouched keep their rows
     expect(composeCrisisPage(s).some((x) => x.stakes.length > 0)).toBe(true);
+  });
+});
+
+describe('a wording the record of an old settlement still holds prints in today\'s words', () => {
+  it('what the occupiers gain, and that a power stands to gain', () => {
+    const s = structuredClone(gen('crisis-page-held', 'town', ['occupied']));
+    const occupier = entriesOf(s)[0].cast.stakes.find((k) => k.reason === STAKE_REASONS.gainsOccupier);
+    const stakes = () => composeCrisisPage(s)[0].stakes.filter((k) => k.factionId === occupier.factionId).map((k) => k.reason);
+    expect(stakes()).toEqual(['the taxes now go to them']);
+    occupier.reason = 'the occupier gains by it';
+    expect(stakes()).toEqual(['the taxes now go to them']);
+    expect(castReasonShown(`its power gains from the crisis; ${CAST_REASONS.nextInLine}`)).toBe('stands to gain from the crisis');
   });
 });
 

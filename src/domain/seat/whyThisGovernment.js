@@ -16,7 +16,7 @@
  * Pure. No roll, no clock.
  */
 import {
-  CRISIS_WHY_LINES, FAVOURITE_WAY, LONG_AGO_YEARS, REASON_LINES, REASON_SPEAKS_FOR, SEAT_WHY_LINES, SEAT_WHY_NOBODY_STRONGER,
+  FAVOURITE_WAY, LONG_AGO_YEARS, REASON_LINES, REASON_SPEAKS_FOR, SEAT_WHY_LINES, SEAT_WHY_NOBODY_STRONGER,
   WAY_WHY_COMMON, WAY_WHY_LINES,
 } from '../../data/governmentWhyLines.js';
 import { basePowerWordsOf } from '../../data/basePowerNames.js';
@@ -234,7 +234,7 @@ export function whyLineOf(settlement, { audience = 'owner' } = {}) {
   const favourite = !reasons && FAVOURITE_WAY[/** @type {keyof typeof FAVOURITE_WAY} */ (words)] === seat.way;
   // the page has said how this government rules in the line above: the bare way is not said a second time
   const second = first && !reasons && !favourite ? '' : `${plain}${reasons ? ` because ${reasons}` : favourite ? `, ${WAY_WHY_LINES[words].like}` : ''}.`;
-  return [seat.crisis ? CRISIS_WHY_LINES[seat.crisis.kind] : '', first, second].filter(Boolean).join(' ');
+  return [first, second].filter(Boolean).join(' ');
 }
 
 /**

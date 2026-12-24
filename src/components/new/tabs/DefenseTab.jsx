@@ -17,7 +17,7 @@ import { scoreWordPrinted } from '../../../domain/display/townText.js'; import {
 import { statusCase } from '../labelLadder.js'; import { crisisNamePrinted } from '../../../domain/display/crisisNamePrinted.js';
 // THE DEFENSE DESK IS REACHED THROUGH ITS ONE CALLER (ARM 2), shared with the public prose
 // composer (SW-B7b): the reader owns all eight reads, each gated in its own statement.
-import { defenseDeskRead, criminalRingNoteRead } from '../defenseDeskRead.js';
+import { defenseDeskRead, criminalRingNoteRead, orderLineStandsBeside } from '../defenseDeskRead.js';
 import { criminalStructureOf } from '../deskHostArgs.js';
 import { drawnAtMount } from '../../../domain/display/stateProse/dossierMounts.js';
 import { headIn } from '../../../design/organic/deviceChoices.js'; // a head handed with its tally is spelled as the kit spells a head
@@ -185,7 +185,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
   // `drawnAtMount` routes the RUNG the projection carries; the `beside` line is only
   // rendered when the registry lets that rung speak, so flipping the row to `glance`
   // silences the machine line and leaves the DM's field untouched.
-  const orderBeside = drawnAtMount(PUBLIC_ORDER_MOUNT, deskProse.publicOrder?.rung)?.sentence
+  const orderBeside = orderLineStandsBeside(sp) && drawnAtMount(PUBLIC_ORDER_MOUNT, deskProse.publicOrder?.rung)?.sentence
     ? deskProse.publicOrder.beside : null;
   // T2-22 (X-8): the DS-DEF-3 first-survey beside line is not drawn; the Threat Assessment
   // caption is this page's one vintage label.

@@ -502,6 +502,8 @@ export function governanceAccountOf(settlement, opts = {}) {
     `The hall has to bargain with ${lowerFirst(trade.names)} over taxes.`,
   ][pick('trade', 2)]);
   const gravest = estranged[0]?.tie;
+  // where the merchants' taxes stand between, "them" would be read as the merchants: the power is named again
+  const withWhom = tense && trade ? lowerFirst(tense.names) : 'them';
   /** @type {Record<string, string[]>} */
   const CONSEQUENCE = {
     capture: [
@@ -518,9 +520,9 @@ export function governanceAccountOf(settlement, opts = {}) {
       'Alone, the hall can no longer make its orders hold, though it still gives them.',
     ],
     tense: [
-      'Nothing large is settled in the hall without bargaining with them first.',
-      'The hall settles nothing large without bargaining with them first.',
-      'Without bargaining with them first, the hall settles nothing large.',
+      `Nothing large is settled in the hall without bargaining with ${withWhom} first.`,
+      `The hall settles nothing large without bargaining with ${withWhom} first.`,
+      `Without bargaining with ${withWhom} first, the hall settles nothing large.`,
     ],
     trade: [
       'The hall can ask for money, but it cannot simply order it paid.',

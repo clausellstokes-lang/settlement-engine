@@ -288,6 +288,12 @@ describe('the composed governance paragraph', () => {
     const both = planted({ relationships: [trade, { pair: [COUNCIL, 'Religious Authorities'], type: 'tense' }] });
     expect(estrangedPowersOf(both, COUNCIL).map((e) => e.tie)).toEqual(['tense', 'trade']);
     expect(governanceAccountOf(both).text).not.toMatch(/cannot simply order it paid|No tax is raised/);
+    // the merchants' taxes stand between: "them" would be the merchants, so the power at odds is named again
+    const alone = planted({ relationships: [{ pair: [COUNCIL, 'Religious Authorities'], type: 'tense' }] });
+    for (let i = 0; i < 12; i += 1) {
+      expect(governanceAccountOf({ ...both, id: `settlement.both-${i}` }).text).toMatch(/without bargaining with the Religious Authorities first/i);
+      expect(governanceAccountOf({ ...alone, id: `settlement.alone-${i}` }).text).toMatch(/without bargaining with them first/i);
+    }
   });
 
   it('under occupiers, who take the taxes, nothing is said of them', () => {

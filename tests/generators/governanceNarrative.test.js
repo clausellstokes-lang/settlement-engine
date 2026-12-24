@@ -206,6 +206,10 @@ describe('an active crisis never reads as Stable (owner order 2026-09-17)', () =
     expect(deriveGovernance({ stressTypes: ['slave_revolt', 'mass_migration'] }).stability).toBe(PUBLIC_UNREST.mass_migration);
   });
 
+  test('a revolt ends on what is contested: what the rulers say in public stands in the block above', () => {
+    expect(deriveGovernance({ stressTypes: ['slave_revolt'] }).recentConflict).toMatch(/parts of the settlement are contested\.$/);
+  });
+
   test('infiltration beside a PUBLIC crisis no longer masks that crisis', () => {
     expect(deriveGovernance({ stressTypes: ['infiltrated', 'indebted'] }).stability)
       .toBe('Strained — the creditors have a say in every decision');

@@ -26,6 +26,8 @@ import { publicProseOf } from '../../domain/display/publicProse.js';
 import { publicVeiledRecordOf } from '../../domain/display/publicSafe.js'; import { pickKeyOf } from '../../domain/display/pickKey.js';
 import { deriveCriminalStructure } from '../../domain/display/defenseDisplay.js'; // AR-1: the player view's ring note
 
+export { orderLineStandsBeside } from '../../domain/display/stateProse/orderLineBeside.js';
+
 /**
  * THE SILENT LENSES, written out (the gate never depends on a desk staying silent over garbage).
  * @type {Readonly<Record<string, Readonly<Record<string, null>>>>}

@@ -382,9 +382,10 @@ export const applyStressEventFactions = (factions, ke, P, S, config, institution
                   : ' Formally compliant with the conversion order. Actual compliance among the congregation is harder to assess.'))),
             he.isGoverning &&
               ((he.power = Math.round(he.power * 0.88)),
-              (he.desc =
-                (he.desc || '') +
-                ' Under pressure from both sides of the faith to make a formal declaration of support. Has so far avoided doing so.')),
+              ye !== 2 && // the seat that gave the order to convert has declared itself
+                (he.desc =
+                  (he.desc || '') +
+                  ' Under pressure from both sides of the faith to make a formal declaration of support. Has so far avoided doing so.')),
             (bornNameOf(he.faction).toLowerCase().includes('thieves') || bornNameOf(he.faction).toLowerCase().includes('criminal')) &&
               (he.power = Math.round(he.power * 1.25)));
         }),

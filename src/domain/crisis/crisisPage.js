@@ -89,6 +89,7 @@ const STAKE_PRINTED = Object.freeze(/** @type {Record<string, string>} */ ({
   [STAKE_REASONS.gainsChurch]: 'the seat\u2019s right to rule is in doubt',
   [STAKE_REASONS.gainsMerchants]: 'the people stand behind the seat',
   [STAKE_REASONS.gainsCrime]: 'disorder is good for its trade',
+  'the occupier gains by it': STAKE_REASONS.gainsOccupier, // as settlements saved long ago hold it
 }));
 
 /**
