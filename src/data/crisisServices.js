@@ -11,7 +11,7 @@
  *
  * Names of entries and institutions are keys here: names to look up, never lines the page prints.
  *
- * Pure data and two readers.
+ * Pure data and three readers.
  * @enforced-by tests/data/crisisServices.test.js
  */
 import { serviceKindOf } from './serviceKinds.js';
@@ -1304,18 +1304,27 @@ export const MIGRATION_SERVICES = frozen({
 const fold = (v) => String(v ?? '').toLowerCase();
 
 /**
- * What one crisis does to one entry: the row by name and institution, else the row by name, else the kind's own.
- * @param {string} crisis a kind of the crisis record (`under_siege`)
- * @param {unknown} name the entry's name @param {unknown} house its institution
+ * What one crisis does to a kind of service as a whole.
+ * @param {string} crisis a kind of the crisis record (`under_siege`) @param {string | undefined} kind a key of SERVICE_KINDS
  * @param {string | null} [direction] of a mass migration, in either of the site's two spellings: 'departures' or 'exodus' reads departures, all else arrivals
- * @returns {Readonly<CrisisAct> | null} null where the crisis leaves the entry as it is
+ * @returns {Readonly<CrisisKindAct> | null} null where the crisis leaves the kind as it is
  */
-export function crisisActOn(crisis, name, house, direction) {
-  const kind = serviceKindOf(name, house)?.kind;
+export function crisisActOnKind(crisis, kind, direction) {
   const table = crisis === 'mass_migration'
     ? MIGRATION_SERVICES[direction === 'exodus' || direction === 'departures' ? 'departures' : 'arrivals']
     : Object.hasOwn(CRISIS_SERVICES, crisis) ? CRISIS_SERVICES[crisis] : null;
-  const act = table && kind && Object.hasOwn(table, kind) ? table[kind] : null;
+  return table && kind && Object.hasOwn(table, kind) ? table[kind] : null;
+}
+
+/**
+ * What one crisis does to one entry: the row by name and institution, else the row by name, else the kind's own.
+ * @param {string} crisis a kind of the crisis record (`under_siege`)
+ * @param {unknown} name the entry's name @param {unknown} house its institution
+ * @param {string | null} [direction] of a mass migration, as in `crisisActOnKind`
+ * @returns {Readonly<CrisisAct> | null} null where the crisis leaves the entry as it is
+ */
+export function crisisActOn(crisis, name, house, direction) {
+  const act = crisisActOnKind(crisis, serviceKindOf(name, house)?.kind, direction);
   if (!act) return null;
   const apart = act.except && Object.hasOwn(act.except, String(name)) ? act.except[String(name)] : null;
   const there = Object.entries(apart?.at || {}).find(([at]) => fold(at) === fold(house));

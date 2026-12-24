@@ -1,0 +1,329 @@
+/**
+ * domain/supply/goodsAccount.js: THE ACCOUNT OF GOODS. How much of every ware a settlement makes, wants, sells and buys, and what
+ * each costs against its usual price.
+ *
+ *   goodsAccountOf(town)   the account of a settlement as `goodsTownInputs.js :: goodsTownOf` read it
+ *   workGoods(plan)        the same for one plan: amounts and prices, before a crisis' own step
+ *   goodsBalanceOf(town)   what the place sells less what it lacks, goods and services, in calm times
+ *
+ * The walk is made three times over the wares. 1. What could be made at best, raw to finished. 2. What each asks, finished to
+ * raw: the WISH of a ware counts every user in full, also where another ware would serve him, and sets its price; the DEMAND
+ * counts what he really takes, the plentiful ware first, and sets what is made, bought and sold. 3. What is there, raw to
+ * finished: who gets what, what the road brings of the rest, and what it costs.
+ *
+ * A price is a multiple of the usual one and leaves this directory only as one of the seven steps (display/priceWords.js).
+ *
+ * Pure: no randomness, no clock, no write.
+ * @enforced-by tests/domain/supply/goodsAccount.test.js
+ */
+import { GOODS_NUMBERS as NUM, GOODS_TABLE, SERVICE_MIDDLES } from '../../data/goodsTable.js';
+import { SERVICE_KINDS } from '../../data/serviceKinds.js';
+import { SERVICE_WORTH, SERVICE_WORTH_ELSE } from '../../data/serviceInputs.js';
+import { detPow } from '../../kernel/detPow.js';
+import { PRICE_STEPS } from '../display/priceWords.js';
+import { dearerInCrisis, goodsPlanOf, WARES } from './goodsTownInputs.js';
+
+/**
+ * One ware in the account, in points a head and year.
+ *   wish     what all its users could use of it; demand: what they really ask of it
+ *   made     what the land gives and the makers make; home: what small places make for themselves
+ *   local    the part of the wish that is met here; brought: the part that came from outside; over: what is made beyond the wish
+ *   there    the part of the demand that is met; from: the part of what is there that came from outside
+ *   sold, bought, lacking   of the demand: what is left over, what the road brings, all that isn't met here
+ *   price    against the usual one; step: its word; plain: the price before a crisis' own step
+ *   unknown  true: nobody here uses it and nobody makes it
+ * @typedef {{ wish: number, demand: number, made: number, home: number, local: number, brought: number, over: number, there: number,
+ *   from: number, sold: number, bought: number, lacking: number, price: number, plain: number, step: import('../display/priceWords.js').PriceStep, unknown: boolean }} WareAccount
+ * @typedef {{ ware: string, asked: number, there: number, brought: number }} LinePart of what was asked: what was there, and how much of that came from outside
+ * @typedef {{ any: ReadonlyArray<string>, house: string, parts: LinePart[] }} HouseLine what one institution asks for in one line
+ * @typedef {{ any: ReadonlyArray<string>, share: number, parts: LinePart[] }} MakersLine what all makers of a ware ask for in one line
+ * @typedef {{ goods: Record<string, WareAccount>, asks: HouseLine[], inputs: Record<string, MakersLine[]>, plan: import('./goodsTownInputs.js').GoodsPlan }} GoodsAccount
+ * @typedef {import('./goodsTownInputs.js').Points} Points
+ */
+
+const { nothing: NOTHING } = NUM;
+const STEP_AT = NUM.words;
+const LAST_STEP = PRICE_STEPS.length - 1;
+
+/** @param {number} price */
+const within = (price) => Math.min(NUM.dearest, Math.max(NUM.cheapest, price));
+
+/** The step a price stands on. @param {number} price @returns {import('../display/priceWords.js').PriceStep} */
+export function stepOfPrice(price) {
+  let at = LAST_STEP;
+  while (at > 0 && price < STEP_AT[at]) at -= 1;
+  return PRICE_STEPS[at];
+}
+
+/** One word dearer: the same place in the next word's range; the last word stays. @param {number} price */
+export function oneWordUp(price) {
+  const at = PRICE_STEPS.indexOf(stepOfPrice(price));
+  if (at === LAST_STEP) return price;
+  const width = STEP_AT[at + 1] - STEP_AT[at];
+  // Never quite the end of the next range: that is already the word after it.
+  const place = Math.min(1 - NOTHING, Math.max(0, (price - STEP_AT[at]) / width));
+  return STEP_AT[at + 1] + place * (STEP_AT[at + 2] - STEP_AT[at + 1]);
+}
+
+/**
+ * The price of a ware against its usual one.
+ * @param {string} ware @param {{ local: number, brought: number, over: number }} there parts of the wish
+ * @param {number} usual what a ware of this kind usually costs here for being usually bought @param {number} carriage @param {boolean} road
+ */
+export function priceOfWare(ware, { local, brought, over }, usual, carriage, road) {
+  const there = local + brought;
+  if (there <= NOTHING) return NUM.dearest;
+  const cost = (local + carriage * brought / usual) / there;
+  const price = cost * detPow(1 / there, GOODS_TABLE[ware].wait ? NUM.waits : 1);
+  return over > 0 ? price / (1 + (road ? NUM.surplusOnRoad : 1) * Math.min(1, over)) : price;
+}
+
+/**
+ * Amounts and prices of one plan.
+ * @param {import('./goodsTownInputs.js').GoodsPlan} plan
+ * @returns {GoodsAccount}
+ */
+export function workGoods(plan) {
+  const { home, land, makes, toOrder, grain, open, carriage } = plan;
+  const road = open > 0;
+  /** What a ware of the middle place costs for the part of it that is usually bought. @param {string} w */
+  const usualOf = (w) => 1 + NUM.usuallyBought * (plan.usual[w] || 0);
+  /** The part of a gap that comes in from outside. @param {string} w */
+  const arrives = (w) => {
+    if (w === 'grain') return 0;
+    if (road) return Math.min(1, open * plan.arrives(w));
+    return GOODS_TABLE[w].crop && w !== 'ale' ? 0 : plan.smuggled;
+  };
+
+  /** @type {Points} */ const wish = { ...plan.people };
+  /** @type {Points} */ const demand = { ...plan.people };
+  /** What people themselves ask, before any maker. @type {Points} */ const first = { ...plan.people };
+
+  // 1. What could be made at best.
+  /** @type {Points} */ const possible = {};
+  for (const w of WARES) {
+    const most = (makes[w] || 0) + (toOrder[w] || 0);
+    let part = 1;
+    if (open < 1 && most > 0) {
+      for (const { any, share } of GOODS_TABLE[w].of || []) {
+        if (any.includes('grain')) continue;
+        const here = Math.min(1, any.reduce((sum, i) => sum + possible[i] + home[i], 0) / (most * share));
+        part = Math.min(part, here + (1 - here) * open);
+      }
+    }
+    possible[w] = (land[w] || 0) + most * part;
+  }
+
+  /**
+   * Shares an amount out among the wares that can serve: the plentiful first. The rest is asked of the one best supplied, but no
+   * maker is sent to a ware that isn't even enough for those who come first, while another would serve him.
+   */
+  const shareOut = (/** @type {ReadonlyArray<string>} */ any, /** @type {number} */ amount, /** @type {boolean} */ comesFirst) => {
+    /** @type {Array<[string, number]>} */
+    const parts = [];
+    /** @param {string} w @param {number} points */
+    const ask = (w, points) => {
+      const own = parts.find(([ware]) => ware === w);
+      if (own) own[1] += points; else parts.push([w, points]);
+    };
+    const wares = any.map((w, place) => ({ w, place, free: Math.max(0, possible[w] + home[w] - demand[w]), supplied: (possible[w] + home[w]) / (wish[w] || 1), taken: !comesFirst && first[w] > possible[w] + home[w] + NOTHING ? 1 : 0 }));
+    let left = amount;
+    for (const { w, free } of [...wares].sort((x, y) => y.free - x.free || x.place - y.place)) {
+      const points = Math.min(left, free);
+      if (points > 0) { ask(w, points); left -= points; }
+    }
+    if (left > NOTHING) ask([...wares].sort((x, y) => x.taken - y.taken || y.supplied - x.supplied || x.place - y.place)[0].w, left);
+    for (const [w, points] of parts) {
+      demand[w] += points;
+      if (comesFirst) first[w] += points;
+    }
+    return parts;
+  };
+
+  // 2. What each asks. Institutions and the people's warmth first, then the makers, finished to raw.
+  const askedParts = plan.asks.map(({ any, amount, first: comesFirst }) => {
+    for (const w of any) wish[w] += amount;
+    return shareOut(any, amount, comesFirst === true);
+  });
+  /** @type {Points} */ const work = {};
+  /** @type {Points} */ const spare = {};
+  /** @type {Record<string, Array<{ any: ReadonlyArray<string>, share: number, grain: boolean, parts: Array<[string, number]> }>>} */
+  const lines = {};
+  for (const w of [...WARES].reverse()) {
+    const lack = Math.max(0, demand[w] - home[w] - (land[w] || 0));
+    const hands = Math.min(Math.max(makes[w] || 0, Math.min(toOrder[w] || 0, lack)), plan.mostWork(w, Math.max(demand[w], wish[w])));
+    // Beyond what the place needs they work only as far as a road carries it away.
+    work[w] = Math.min(hands, lack + open * Math.max(0, hands - lack));
+    spare[w] = hands - work[w];
+    lines[w] = hands <= 0 ? [] : (GOODS_TABLE[w].of || []).map(({ any, share }) => {
+      if (any.includes('grain')) return { any, share, grain: true, parts: [] };
+      const amount = work[w] * share;
+      for (const i of any) wish[i] += amount;
+      return { any, share, grain: false, parts: amount > 0 ? shareOut(any, amount, false) : [] };
+    });
+  }
+
+  // 3. What is there, who gets it, and what it costs.
+  /** @type {Record<string, WareAccount>} */ const goods = {};
+  /** The part a user who isn't first gets of what he asks. @type {Points} */ const given = {};
+  /** What nobody asked for. @type {Points} */ const left = {};
+  /** @type {Record<string, MakersLine[]>} */ const inputs = {};
+  for (const w of WARES) {
+    const usual = usualOf(w);
+    if (w === 'grain') { goods[w] = grainAccount(grain, usual, carriage, road); given[w] = 1; left[w] = 0; continue; }
+
+    let part = 1; // of the work that the inputs allow
+    let dearer = 0; // what the brought part of the inputs adds to the price of what is made
+    inputs[w] = [];
+    for (const { any, share, grain: ofGrain, parts } of lines[w]) {
+      if (ofGrain) {
+        const whole = grain.local + grain.brought;
+        dearer += share * (grain.brought / (whole || 1)) * (carriage / usualOf('grain') - 1);
+        continue;
+      }
+      const amount = work[w] * share;
+      if (amount <= NOTHING) continue;
+      let got = 0;
+      let extra = 0;
+      /** @type {LinePart[]} */ const line = [];
+      for (const [i, asked] of parts) {
+        const there = asked * given[i];
+        const brought = there * goods[i].from;
+        got += there;
+        extra += brought * (carriage / usualOf(i) - 1);
+        line.push({ ware: i, asked, there, brought });
+      }
+      // What is still missing is taken from any other ware that serves and that nobody asked for.
+      for (const i of any) {
+        const points = Math.min(amount - got, left[i]);
+        if (points <= NOTHING) continue;
+        left[i] -= points;
+        got += points;
+        line.push({ ware: i, asked: 0, there: points, brought: 0 });
+      }
+      part = Math.min(part, got / amount);
+      dearer += share * extra / Math.max(got, NOTHING);
+      inputs[w].push({ any, share, parts: line });
+    }
+    let made = (land[w] || 0) + work[w] * part;
+    if (spare[w] > NOTHING) made += workLeftovers(spare[w], lines[w], left);
+
+    const here = home[w] + made;
+    const W = wish[w];
+    const D = demand[w];
+    const comes = arrives(w);
+    const local = W > NOTHING ? Math.min(1, here / W) : 1;
+    const brought = (1 - local) * comes;
+    const over = W > NOTHING ? Math.max(0, here / W - 1) : made > NOTHING ? 1 : 0;
+    const kept = GOODS_TABLE[w].crop === true && !plan.surplus; // no more of the harvest is sold than is left over
+    let price = priceOfWare(w, { local, brought, over: kept ? 0 : over }, usual, carriage, road);
+    const raised = price * (1 + dearer * ((made - (land[w] || 0)) / (here + brought * W || 1)));
+    // Where a road is open nothing made here costs more than the same ware brought in.
+    price = road && dearer > 0 ? Math.max(price, Math.min(raised, priceOfWare(w, { local: 0, brought: comes, over: 0 }, usual, carriage, true))) : raised;
+    const store = GOODS_TABLE[w].wait ? plan.store : 0;
+    if (store > brought && local < 1) price = priceOfWare(w, { local: Math.min(1, local + store), brought: 0, over: 0 }, usual, carriage, road);
+
+    // The real flow.
+    const met = D > NOTHING ? Math.min(1, here / D) : 1;
+    const outside = (1 - met) * Math.max(comes, store);
+    const there = met + outside;
+    const others = D - first[w];
+    given[w] = GOODS_TABLE[w].wait || others <= NOTHING ? there : Math.min(1, Math.max(0, there * D - first[w]) / others);
+    left[w] = Math.max(0, here - D - (plan.thin[w] || 0));
+    goods[w] = {
+      wish: W, demand: D, made, home: home[w], local, brought, over: kept ? 0 : over, there, from: there > NOTHING ? outside / there : 0,
+      sold: 0, bought: outside * D, lacking: (1 - met) * D, price: within(price), plain: within(price), step: stepOfPrice(within(price)), unknown: W <= NOTHING && made <= NOTHING,
+    };
+  }
+  for (const w of WARES) if (w !== 'grain') goods[w].sold = GOODS_TABLE[w].crop && !plan.surplus ? 0 : left[w];
+
+  /** @type {HouseLine[]} */
+  const asks = [];
+  plan.asks.forEach(({ any, house }, at) => {
+    if (house) asks.push({ any, house, parts: askedParts[at].map(([ware, asked]) => ({ ware, asked, there: asked * given[ware], brought: asked * given[ware] * goods[ware].from })) });
+  });
+  return { goods, asks, inputs, plan };
+}
+
+/** @param {import('./goodsTownInputs.js').GrainShare} grain @param {number} usual @param {number} carriage @param {boolean} road @returns {WareAccount} */
+function grainAccount({ local, brought, over }, usual, carriage, road) {
+  const need = GOODS_TABLE.grain.use;
+  const price = within(priceOfWare('grain', { local, brought, over }, usual, carriage, road || brought > 0));
+  const there = Math.min(1, local + brought);
+  return {
+    wish: need, demand: need, made: local * need, home: 0, local, brought, over, there, from: there > NOTHING ? brought / there : 0,
+    sold: over * need, bought: brought * need, lacking: (1 - local) * need, price, plain: price, step: stepOfPrice(price), unknown: false,
+  };
+}
+
+/**
+ * Hands that nobody needs work what is left over of their inputs.
+ * @param {number} hands @param {Array<{ any: ReadonlyArray<string>, share: number, grain: boolean }>} lines @param {Points} left is taken from
+ * @returns {number} what they make
+ */
+function workLeftovers(hands, lines, left) {
+  const own = lines.filter((line) => !line.grain);
+  const made = own.reduce((most, { any, share }) => Math.min(most, any.reduce((sum, i) => sum + left[i], 0) / share), hands);
+  if (made <= NOTHING) return 0;
+  for (const { any, share } of own) {
+    let need = made * share;
+    for (const i of any) {
+      const points = Math.min(need, left[i]);
+      left[i] -= points;
+      need -= points;
+    }
+  }
+  return made;
+}
+
+/**
+ * The account of a settlement. A ware that a crisis names is dearer than its shortage alone makes it, and always a word dearer
+ * than in the same place in calm times. A siege's store makes nothing cheaper than it was before the siege.
+ * @param {import('./goodsTownInputs.js').GoodsTown} town
+ * @returns {GoodsAccount}
+ */
+export function goodsAccountOf(town) {
+  const account = workGoods(goodsPlanOf(town));
+  const { wordUp, aboveQuiet } = dearerInCrisis(town);
+  if (!wordUp.size && !aboveQuiet.size) return account;
+  const calm = workGoods(goodsPlanOf(town, { calm: true }));
+  for (const w of WARES) {
+    const ware = account.goods[w];
+    if (account.plan.store && ware.local < 1 - NOTHING && !ware.unknown) ware.price = Math.max(ware.price, calm.goods[w].price);
+    ware.plain = ware.price;
+    ware.step = stepOfPrice(ware.price);
+    if (!wordUp.has(w) && !aboveQuiet.has(w)) continue;
+    const own = wordUp.has(w) ? oneWordUp(ware.price) : ware.price;
+    ware.price = within(Math.max(own, oneWordUp(calm.goods[w].price)));
+    ware.step = stepOfPrice(ware.price);
+  }
+  return account;
+}
+
+/** The wares not at their usual price, in the table's order. @param {GoodsAccount} account @returns {Array<{ ware: string, step: import('../display/priceWords.js').PriceStep }>} */
+export const priceStepsOf = ({ goods }) => WARES.filter((w) => !goods[w].unknown && goods[w].step !== 'usual').map((ware) => ({ ware, step: goods[ware].step }));
+
+/**
+ * What the place sells less what it lacks, goods and services, in calm times, in points a head.
+ * @param {import('./goodsTownInputs.js').GoodsTown} town
+ * @returns {{ balance: number, sold: number, lacking: number, services: number, missed: number }}
+ */
+export function goodsBalanceOf(town) {
+  const { goods, plan } = workGoods(goodsPlanOf(town, { calm: true }));
+  const out = { balance: 0, sold: 0, lacking: 0, services: 0, missed: 0 };
+  for (const w of WARES) {
+    const weight = GOODS_TABLE[w].crop ? NUM.cropWeight : 1; // their grain is already counted
+    out.sold += weight * goods[w].sold * plan.open;
+    out.lacking += weight * goods[w].lacking;
+  }
+  for (const [kind, { houses, common }] of Object.entries(SERVICE_MIDDLES)) {
+    if (!SERVICE_KINDS[kind].priced) continue;
+    const middle = houses[plan.size] || 1;
+    const here = plan.kinds[kind] || 0;
+    const worth = SERVICE_WORTH[kind] ?? SERVICE_WORTH_ELSE;
+    if (here > middle) out.services += worth * Math.min(1, here / middle - 1) * plan.open;
+    else if (!here && common[plan.size] >= NUM.commonFrom) out.missed += worth;
+  }
+  out.balance = out.sold - out.lacking + out.services - out.missed;
+  return out;
+}
