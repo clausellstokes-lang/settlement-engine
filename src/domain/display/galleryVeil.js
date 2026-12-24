@@ -1234,11 +1234,11 @@ export function curateModelFor(publicSettlement, deltas) {
  */
 export function projectShareVeil(publicSettlement, memberOverrides, { pressed = false, full = false } = {}) {
   const { marked, deltas } = readShareVeil(memberOverrides);
-  if (!marked) return withVeilMarksOf(publicSettlement, withoutPowersWants(withPrintedFigures(publicSettlement))); // FIGURES: every share a players' page prints is a share of its rows; JOIN CURES 3: no powers' wants
+  if (!marked) return withVeilMarksOf(publicSettlement, withOfferStepsAsServed(withoutPowersWants(withPrintedFigures(publicSettlement)))); // FIGURES: every share a players' page prints is a share of its rows; JOIN CURES 3: no powers' wants
   // B2 (EDIT MODE 10): on a copy pressed under the new rules with the switch at No, the default rows that hold back what the switch
   // governs give way (isSwitchGovernedDefault); every other default row stands; a written hide still hides. Else, as it stands.
   const defaults = pressed && full ? defaultVeilFor(publicSettlement).filter((d) => !isSwitchGovernedDefault(d.address)) : defaultVeilFor(publicSettlement);
-  const cut = closedPeopleCut(applyVeil(publicSettlement, resolveVeil(defaults, deltas)), memberOverrides); const veiled = withVeilMarksOf(cut, movesCut(seatCut(cut, deltas), publicSettlement, deltas)); return withVeilMarksOf(veiled, withoutPowersWants(withPrintedFigures(veiled)));
+  const cut = closedPeopleCut(applyVeil(publicSettlement, resolveVeil(defaults, deltas)), memberOverrides); const veiled = withVeilMarksOf(cut, movesCut(seatCut(cut, deltas), publicSettlement, deltas)); return withVeilMarksOf(veiled, withOfferStepsAsServed(withoutPowersWants(withPrintedFigures(veiled))));
 }
 
 /**
@@ -1293,3 +1293,4 @@ function withoutPowersWants(record) {
   delete kept.factionWants;
   return { ...record, economicState: kept };
 }
+import { withOfferStepsAsServed } from './offerStepsServed.js'; // at the end, so no cited line moves
