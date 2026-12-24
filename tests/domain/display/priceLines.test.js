@@ -3,7 +3,8 @@
  */
 import { beforeAll, describe, expect, test } from 'vitest';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
-import { PRICE_LINES, goodIsDear, pricedText, settlePriceLines } from '../../../src/domain/display/priceLines.js';
+import { PRICE_LINES, goodIsDear, pricedText } from '../../../src/domain/display/priceLines.js';
+import { settlePriceLines } from '../../../src/generators/settlePriceLines.js';
 import { CRISIS_SUMMARY_POOLS, crisisSummaryForSurface } from '../../../src/domain/crisis/crisisSummaryVantage.js';
 import { TENSION_CAUSES } from '../../../src/data/tensionCauses.js';
 import { COMMONER_RESENTMENTS } from '../../../src/data/dailyLife/commonerResentments.js';
@@ -67,6 +68,7 @@ describe('a settlement that stores prices', () => {
     for (const s of [priced({}), priced({ grain: 'triple', bread: 'triple', flour: 'triple', bar_iron: 'triple', reagents: 'triple' })]) {
       for (const said of Object.keys(PRICE_LINES)) {
         const whole = pricedText(`Before.${/^[A-Z]/.test(said) ? ' ' : ''}${said}${said.endsWith(' ') ? '' : ' '}After.`, s);
+        // anchored: the sentence itself was just said over, and every one holds "Before."
         expect(whole, said).not.toMatch(/ {2}|\bdear\b|,,|\.\./);
       }
     }
@@ -97,6 +99,7 @@ describe('a settlement that stores prices', () => {
     expect(said(undefined)).toContain('In Oakham food costs more every week, and people spend every coin they have on it.');
     expect(said(priced({ fish: 'half_more' }))).toEqual(said(undefined));
     expect(said(priced({}))).toContain('In Oakham there is less food every week, and people spend every coin they have on it.');
+    // anchored: the line before holds the twin in the same collection
     expect(said(priced({})).join(' ')).not.toContain('costs more');
   });
 

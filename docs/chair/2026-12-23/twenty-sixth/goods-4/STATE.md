@@ -8,7 +8,7 @@ Without `economicState.priceSteps` every sentence of today stands letter for let
 "Said over" = `src/domain/display/priceLines.js :: PRICE_LINES`: the first line whose fact holds, else the last.
 "Declared" = the line's own row carries the price fact; without it the pool draws another line.
 
-### Stored by the forge, said over at the end of `generateSettlementPipeline.js` (`settlePriceLines`)
+### Stored by the forge, said over at the end of `generateSettlementPipeline.js` (`generators/settlePriceLines.js`)
 
 | File, line | Today | Needs | Said |
 |---|---|---|---|

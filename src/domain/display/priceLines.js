@@ -6,8 +6,9 @@
  * whose facts hold is printed in its place, and an empty one takes the clause out. Where it stores none, every sentence stands as it is,
  * letter for letter.
  *
- *   pricedText(text, record)      a sentence a page draws
- *   settlePriceLines(settlement)  the sentences the forge stores, on the finished record (`generateSettlementPipeline.js`)
+ *   pricedText(text, record)   a sentence on the record's prices
+ *   goodIsDear(good, record)   whether a good, by its printed name, is dear
+ * The sentences the forge stores are settled on the finished record by `generators/settlePriceLines.js`.
  *
  * NOT SETTLED: a crisis's own summary (`stress[].summary`). A change of the settlement holds the crises as stored, so the summary is said
  * over where it is printed (`crisis/crisisPage.js`, `crisis/crisisSummaryVantage.js`, the PDF's outlook), on the prices of the day.
@@ -15,7 +16,7 @@
  * THE KEYS are the sentences of today, spelled as their writers spell them; tests/lint/priceLines.walker.test.js holds each to its
  * writer. A pool with lines to spare declares its price facts on its own rows instead (daily life, the voices, the state prose).
  *
- * Pure but for `settlePriceLines`, which writes the record it is handed. No randomness, no clock.
+ * Pure: no randomness, no clock, no write.
  * @enforced-by tests/domain/display/priceLines.test.js
  * @enforced-by tests/lint/priceLines.walker.test.js
  */
@@ -191,33 +192,4 @@ export function goodIsDear(good, record) {
   if (!prices) return undefined;
   const name = String(good ?? '').trim().toLowerCase();
   return [name, ...name.split(/ (?:and|or) /)].some((n) => (goodsOfListName(n) || PLAIN_GOODS[n] || []).some((ware) => prices.dear.includes(ware)));
-}
-
-/** A want to buy "while the price is still fair" (data/people/goalFamilies.js): the good, and what is said where it is dear already. */
-const BUY_NOW = /^(Buy (.+) at the market in bulk this season), while the price is still fair\.$/;
-
-/** @typedef {Record<string, any>} Rec */
-
-/** @param {Rec | null | undefined} holder @param {string} key @param {unknown} record */
-const settleField = (holder, key, record) => {
-  if (!holder || typeof holder[key] !== 'string') return;
-  const said = pricedText(holder[key], record);
-  if (said !== holder[key]) holder[key] = said;
-};
-
-/**
- * The sentences the forge has stored, on the finished record. A settlement that stores no prices is not touched.
- * @param {unknown} settlement the finished record (written)
- */
-export function settlePriceLines(settlement) {
-  const s = /** @type {Rec | null | undefined} */ (settlement);
-  if (!s || !pricesOf(s)) return;
-  for (const hook of Array.isArray(s.economicViability?.plotHooks) ? s.economicViability.plotHooks : []) settleField(hook, 'hook', s);
-  settleField(s.economicState, 'situationDesc', s);
-  settleField(s.powerStructure, 'recentConflict', s);
-  settleField(s, 'arrivalScene', s);
-  for (const npc of Array.isArray(s.npcs) ? s.npcs : []) {
-    const want = typeof npc?.goal?.short === 'string' ? BUY_NOW.exec(npc.goal.short) : null;
-    if (want && goodIsDear(want[2], s)) npc.goal = { ...npc.goal, short: `${want[1]}, before it costs even more.` };
-  }
 }

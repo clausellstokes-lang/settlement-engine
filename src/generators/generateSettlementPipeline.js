@@ -780,4 +780,4 @@ import { seatedRulerOf } from '../domain/seat/seatOffice.js'; // GOVERNMENT ONE 
 import { personShownOf } from '../domain/seat/rulerTitleShown.js'; // R90: a sentence of a birth names the ruler by the official title
 import { settleCastToFinalShares } from '../domain/crisis/castAtFinalShares.js'; // the cast's words on a power's weight; at the end, so no cited line moves
 import { layCrisisWants } from './people/crisisWants.js'; // what a crisis's people want because of it
-import { settlePriceLines } from '../domain/display/priceLines.js'; // the sentences that state a price; at the end, so no cited line moves
+import { settlePriceLines } from './settlePriceLines.js'; // the sentences that state a price; at the end, so no cited line moves
