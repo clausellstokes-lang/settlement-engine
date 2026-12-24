@@ -3953,6 +3953,10 @@
       "kind": "rationale",
       "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
     },
+    "tests/generators/serviceRolls.test.js": {
+      "kind": "rationale",
+      "rationale": "The test holds both sides itself: the services are rolled under a stream that answers 0 and one that answers 0.999 and must be the same with no draw taken, each crisis is added to forged settlements and taken out again, and the reader of the source is shown each way of drawing first. A roll put back on the stream reds all three."
+    },
     "tests/generators/serviceAuthorNotes.test.js": {
       "kind": "rationale",
       "ref": "generators-tree-admitted-subject-coupled-2026-08-30"

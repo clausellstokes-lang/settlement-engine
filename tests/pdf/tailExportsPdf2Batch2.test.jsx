@@ -101,7 +101,8 @@ const NOT = [
   // RE-KEYED BY IDENTITY (BIRTH-3, 2026-11-17; the chair's AMENDMENT 1 (2), the trade catalog's one good): this town's Tanners and
   // Cobbler's guild now read their hides bought in with its "Wool, dairy, and livestock" (the livestock good's import), so no row
   // is short here and the siege's head line ends where it did before BAR7-CARDS (HEAD_SIEGE, as E17/income reads it)
-  ['E17/house', 'r2s-under_siege-town-6', 'institutions', /^Beds for merchants on the road\.$/m, [/^Curtailed by the siege\. Beds for merchants on the road\.$/m, HEAD_SIEGE]], // re-keyed BAR7-CARDS 2026-11-17 (above),
+  // RE-KEYED 2026-12-24 (GOODS 2: every service is rolled on its own key, orders 103, 109 to 118): was r2s-under_siege-town-6; no row of its inn goes on under the siege now; the lowest of the family that shows it
+  ['E17/house', 'r2s-under_siege-town-2', 'institutions', /^Beds for merchants on the road\.$/m, [/^Curtailed by the siege\. Beds for merchants on the road\.$/m, HEAD_SIEGE]], // re-keyed BAR7-CARDS 2026-11-17 (above),
   ['E17/service', 'r2s-famine-city-3', 'institutions', /^: Daily bread\./m, /^: Scarce in the famine\. Daily bread\./m],
   ['E17/pill', 'r2s-under_siege-town-2', 'services', /^Accommodation$/m, [/^Accommodation \(stopped\)$/m, HEAD_SIEGE]], // re-keyed BIRTH-3 2026-11-17 (above, E17/house) // re-keyed BAR7-CARDS 2026-11-17 (above),
   ['E17/income', 'r2s-under_siege-town-2', 'economics', /^Local ore feeds the smithy directly/m, [/^Curtailed by the siege\. Local ore feeds the smithy directly/m, HEAD_SIEGE]], // the income row this town prints under the seat law 3; the magical trade's is drawn by none of the census's sieges

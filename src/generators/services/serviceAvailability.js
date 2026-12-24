@@ -10,10 +10,9 @@ import { priorityToMultiplier } from '../helpers.js';
 //
 // COHERENCE-UPKEEP (the chair's ruling of 2026-11-12 on the services STOP, (A)): the COMMERCIAL
 // services' demand roll still reads the economy's output, for its threshold and for whether it
-// draws, exactly as before this lane: moving it moves the services step's seeded stream (44
-// standing institutions emptied on the lane's corpus). It is held as one row of the upkeep-reader
+// rolls, exactly as before this lane. It is held as one row of the upkeep-reader
 // walker. What a place can pay for is the one home's share, the prosperity label
-// (`domain/facts/keep.js`), applied AFTER this roll by the draw-free upkeep roll
+// (`domain/facts/keep.js`), applied AFTER this roll by the upkeep roll
 // (`serviceRollMaterialization.js`), so the rule only ever takes rows away.
 export const serviceDomainOf = (serviceName, institutionName) => {
   const svc = (serviceName || '').toLowerCase(),

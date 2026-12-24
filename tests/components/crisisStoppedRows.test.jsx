@@ -64,7 +64,8 @@ const MARKED = [
   ['r2s-under_siege-city-0', 'services', 'Jewellery, fine clothing, and luxury goods from across the world.', SIEGE], // 12206; BAR2-SERVICES SV2 (2026-11-15): re-keyed by its text, it names no spice
   ['r2s-under_siege-city-1', 'services', 'Multiple gated access points. Customs checks and toll collection.', SIEGE], // 06254
   ['r2s-under_siege-city-1', 'services', 'Large-scale commercial facilitation across regional markets.', SIEGE], // 12523
-  ['r2s-under_siege-city-1', 'institutions', 'Multiple inn districts catering to merchants, travellers, and long-term visitors.', SIEGE_PARTLY], // HOUSES 14115; BAR3-SERVICES-2 SV7 (2026-11-15): re-keyed, a row of its own goes on
+  // RE-KEYED 2026-12-24 (GOODS 2: every service is rolled on its own key, orders 103, 109 to 118): was r2s-under_siege-city-1; no row of its inns goes on under the siege now; the lowest of the family that shows it
+  ['r2s-under_siege-city-6', 'institutions', 'Multiple inn districts catering to merchants, travellers, and long-term visitors.', SIEGE_PARTLY], // HOUSES 14115; BAR3-SERVICES-2 SV7 (2026-11-15): re-keyed, a row of its own goes on
   // RE-KEYED 2026-12-23 (RUN 22): was r2s-under_siege-city-1; it has no such quarter now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
   ['r2s-under_siege-city-4', 'institutions', 'Silks, spices, precious goods.', SIEGE_PARTLY], // BAR3-SERVICES-2 SV7 (2026-11-15): re-keyed, a row of its own goes on
   // RE-KEYED 2026-12-22 (RUN 2, the law of the seat and the names re-dealt every birth): r2s-under_siege-thorp-1 offers no bed now
@@ -76,7 +77,8 @@ const MARKED = [
   ['r2s-plague_onset-city-0', 'services', 'Major performances, competitions, and public spectacles.', OUTBREAK], // B12194
   ['r2s-plague_onset-city-0', 'services', 'Performers, games, and live music at multiple venues nightly.', OUTBREAK], // 15641
   ['r2s-plague_onset-city-0', 'institutions', 'Merchants from abroad. Letters of credit are honoured.', OUTBREAK],
-  ['r2s-famine-hamlet-0', 'services', 'Preserved fish for travel or winter.', FAMINE], // B15064 (the famine failed the fish)
+  // RE-KEYED 2026-12-24 (GOODS 2: every service is rolled on its own key, orders 103, 109 to 118): was r2s-famine-hamlet-0; its landing sells no salted fish now; the lowest of the family that shows it
+  ['r2s-famine-hamlet-2', 'services', 'Preserved fish for travel or winter.', FAMINE], // B15064 (the famine failed the fish)
   // re-keyed by identity (TAIL-CRISIS-7): the same house in the same town, its description re-said in TAIL-HOUSES-4 H17's
   // hedge where the fisheries are spent (ba3af420, landed at d5ec9c7f3): a declared rewording of the row, not of its mark
   ['r2s-famine-hamlet-0', 'institutions', 'A crude landing hung with racks for drying and salting the catch. Near water, and whenever fish can be had, it is the chief source of protein.', FAMINE], // HOUSES B13370
@@ -110,7 +112,8 @@ const SHORT_MARKED = [
   ['r2r-town-54', 'services', 'Curved and flat clay tiles.', 'Short of clay.'], // B05939 (was r2s-famine-town-1)
   ['r2r-town-54', 'services', 'Standard-size fired clay bricks by the cartload.', 'Short of clay.'], // B17588 (was r2s-famine-town-1)
   // RE-KEYED 2026-12-23 (RUN 22): was r2r-city-49; its potter is supplied now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
-  ['r2r-city-78', 'services', 'Kiln-fired clay bricks for construction.', 'Short of clay.'], // 12416 (the potter's brick; was r2s-occupied-city-3)
+  // RE-KEYED 2026-12-24 (GOODS 2: every service is rolled on its own key, orders 103, 109 to 118): was r2r-city-78; its potter fires no brick now; the lowest of the family that shows it
+  ['r2r-city-20', 'services', 'Kiln-fired clay bricks for construction.', 'Short of clay.'], // 12416 (the potter's brick; was r2s-occupied-city-3)
 ];
 /** S5 keep pairs: (seed, tab, a description that prints with no "Short of" before it): the input reaches the house. */
 const SHORT_KEEP = [
@@ -149,7 +152,8 @@ const S8_HOUSES = [
  *  row's pair: the true line prints and the false one does not. */
 const BATCH2 = [
   ['r2s-under_siege-thorp-0', 'services', `${SIEGE} The weekly service. Attendance expected of all residents.`, null], // 30715 (the access house's rite: a walk to another village)
-  ['r2s-under_siege-thorp-1', 'services', `${SIEGE} The rite that admits a person to the faith. Required for most civil recognition.`, null], // 22730
+  // RE-KEYED 2026-12-24 (GOODS 2: every service is rolled on its own key, orders 103, 109 to 118): was r2s-under_siege-thorp-1; its priest is not sent for to that rite now; the lowest of the family that shows it
+  ['r2s-under_siege-thorp-4', 'services', `${SIEGE} The rite that admits a person to the faith. Required for most civil recognition.`, null], // 22730
   ['r2s-under_siege-hamlet-0', 'services', `${SIEGE} Marriage sanctioned by the faith, legally binding.`, null],
   // RE-KEYED 2026-12-23 (RUN 22): was r2s-plague_onset-hamlet-2; it offers no such rite now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
   ['r2s-plague_onset-hamlet-3', 'services', `${OUTBREAK} The rite that admits a person to the faith. Required for most civil recognition.`, null],
@@ -158,9 +162,11 @@ const BATCH2 = [
   ['r2r-city-1', 'services', 'Every parish served. Religious observance accessible to all.', 'Every district has a temple.'], // B06916, 10717
   ['r2s-under_siege-city-1', 'services', 'Every parish served. Religious observance accessible to all.', 'Every district has a temple.'],
   ['r2r-village-0', 'services', 'Essential for carts, carriers, and working horses', 'Essential for transport and cavalry'], // 07253
-  ['r2r-thorp-50', 'services', 'Bulk purchase by households and institutions.', 'Bulk purchase by taverns'], // 04603, 31188 (no tavern stands); BAR2-SERVICES SV2 (2026-11-15): the twin re-keyed by its text, it names no inland trader
+  // RE-KEYED 2026-12-24 (GOODS 2: every service is rolled on its own key, orders 103, 109 to 118): was r2r-thorp-50; its fishers sell none in bulk now; the lowest of the family that shows it
+  ['r2r-thorp-30', 'services', 'Bulk purchase by households and institutions.', 'Bulk purchase by taverns'], // 04603, 31188 (no tavern stands); BAR2-SERVICES SV2 (2026-11-15): the twin re-keyed by its text, it names no inland trader
   // RE-KEYED 2026-12-23 (RUN 22): was r2r-village-11; nobody gathers the tithe there now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
-  ['r2r-village-26', 'services', 'Collects the dues owed and the tithe', "the temple tithe"], // 05233, 29223; BAR5-MARKS (2026-11-16, C42840): re-keyed by its text, the line reworded to name no lord the record does not hold
+  // RE-KEYED 2026-12-24 (GOODS 2: every service is rolled on its own key, orders 103, 109 to 118): was r2r-village-26; its headman gathers no tithe now; the lowest of the family that shows it
+  ['r2r-village-200', 'services', 'Collects the dues owed and the tithe', "the temple tithe"], // 05233, 29223; BAR5-MARKS (2026-11-16, C42840): re-keyed by its text, the line reworded to name no lord the record does not hold
   // RE-KEYED 2026-12-23 (RUN 22): was r2s-under_siege-town-41; it sells no such figures now; the lowest of the family that shows it (coastal, its people East-African-inspired): the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
   ['r2s-under_siege-town-6', 'services', 'Devotional figures, holy images, and reliquaries.', 'Crucifixes'], // X9 22599 (an East-Asian-inspired town); B1(i) (CLOSE-7 BATCH; R24e (2)): re-anchored by the census family's own order: town-1 is a desert town whose row left in the cascade's re-deal; town-41 (coastal) is the family's first non-desert birth holding the row (no east_asian census town in the first 140 siege towns nor 240 others holds it; 'Crucifixes' is in no src file, so its half is read by absence)
   // RE-KEYED 2026-12-23 (RUN 22): was r2r-village-29; nobody arbitrates there now; the lowest of the family that shows it, no court standing: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)

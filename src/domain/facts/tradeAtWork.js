@@ -103,6 +103,9 @@ import { canonExports, canonImports } from '../canonicalAccessors.js';
 import { crisisOf } from './crisisKind.js';
 import { houseDependenceOf } from '../../data/crisisDependence.js'; // BAR8-SCENES (item 1a): the dependence table's own reader (the lazy table houseInputAtHand.js reads)
 import { FIELD_WORK, GATES, GATES_WORK_HELD_BY_RECORD, GOODS, IMPORTED_INPUT, LIVESTOCK, SERVICE_DEPENDENCE, SERVICE_FREE_OF_HOUSE, SIEGE_TWINS_ON_OFFER, TRAVELLERS } from '../../data/crisisDependence.js'; // FAULTS-WATCH item 4 (a): the siege's stop, in the table's own words
+import { crisesActOn } from '../../data/crisisServices.js'; // the settled table: which services a crisis stops, where services have prices
+import { serviceKindOf } from '../../data/serviceKinds.js';
+import { hasGoodsAccount } from '../fortune/fortuneLaw.js';
 import { ironAtHandOf } from './ironAtHand.js'; // BAR8-SCENES (item 1b): the iron the smiths work, the siege's reading
 import { warHoldsIron } from './warIronHook.js'; // BAR8-SCENES (item 1b): the war's hold on the iron, the iron hook's own predicate (EG1: import-free)
 import { GROUND_YIELD, idOfHouse, sourceStoryOf, usedGroundOf } from './supplyStory.js'; // BAR8-SCENES (item 1c): the fish story
@@ -329,6 +332,9 @@ function noHerdsHere(record) {
 
 /**
  * FAULTS-WATCH item 4 (a): THE PAGE'S "Stopped by the siege." OF A HOUSE, stated in the table's own words (see the header).
+ * Where services have prices (the owner's orders 103, 109 to 118 of 2026-12-24) the page's reading of a row is the settled
+ * table's (`crisisStoppedRow.js :: rowStoppedBy`), and so is this one: what the table stops doesn't go on, the rooms and the
+ * stables do, and a row that is only curtailed does as well.
  * @param {object} record the settlement record @param {unknown} house a row of the live roster @returns {boolean}
  */
 export function houseStoppedBySiege(record, house) {
@@ -356,10 +362,17 @@ export function houseStoppedBySiege(record, house) {
   const services = /** @type {{ availableServices?: unknown }} */ (record).availableServices;
   const rows = Object.values(services && typeof services === 'object' ? services : {}).flatMap((v) => arr(v))
     .filter((row) => !!row && typeof row === 'object' && /** @type {{ institution?: unknown }} */ (row).institution === name && !isCustomRow(row));
+  const priced = hasGoodsAccount(record);
+  const crises = ['under_siege', 'slave_revolt', 'occupied'].filter((c) => crisisOf(record).has(c));
   const goesOn = rows.some((row) => {
     const { name: n, desc } = /** @type {{ name?: unknown, desc?: unknown }} */ (row);
     if (typeof desc === 'string' && SIEGE_TWINS_ON_OFFER.includes(desc)) return true;
     const key = String(n ?? '');
+    if (priced) {
+      if (crisesActOn(crises, key, name).stops) return false;
+      if (['rooms', 'stabling'].includes(serviceKindOf(key, name)?.kind ?? '')) return true;
+      return has(free, key) && hit.every((d) => free[key].includes(d)) && !ownDeps(key).some((d) => stops.includes(d));
+    }
     return has(free, key) && hit.every((d) => free[key].includes(d)) && !ownDeps(key).some((d) => stops.includes(d) || d === FIELD_WORK || d === IMPORTED_INPUT);
   });
   return !goesOn;
