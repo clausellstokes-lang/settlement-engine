@@ -350,7 +350,7 @@ export function localProductionAsPrinted(settlement, options = {}) {
     return houses.some((h) => { const m = roster.filter((r) => r.includes(h)); return m.length > 0 && m.every((r) => r.startsWith('access to')); });
   };
   const made = new Set(chains
-    .filter((c) => WORKING_CHAIN_STATUSES.includes(String(c.status)) && !accessOnly(c))
+    .filter((c) => chainAtWork(c) && !accessOnly(c))
     .flatMap((c) => (Array.isArray(c.outputs) ? c.outputs : []).map((o) => String(o).toLowerCase())));
   const outputs = new Set(chains.flatMap((c) => (Array.isArray(c.outputs) ? c.outputs : []).map((o) => String(o).toLowerCase())));
   const bought = new Set(arrivingOf(settlement).map((x) => fold(tradeMarkOf(x).label)));
@@ -379,7 +379,7 @@ export function localProductionAsPrinted(settlement, options = {}) {
 }
 import { RESOURCE_DATA } from '../../data/goods/identity.js';
 import { chainPrintName } from './chainPrintName.js';
-import { chainWorksResource, chainsWorking, WORKING_CHAIN_STATUSES } from '../facts/chainWorking.js';
+import { chainAtWork, chainWorksResource, chainsWorking, WORKING_CHAIN_STATUSES } from '../facts/chainWorking.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { ventureOnPage } from '../facts/supplyStory.js'; // BAR8 J-INCOME item 4: the failed venture's material (read)
 /** The model's own identifiers in the local list (a position and the commodity categories): never a good. */
@@ -443,7 +443,7 @@ function madeHere(settlement) {
   return [
     ...(Array.isArray(eco.primaryExports) ? [...eco.primaryExports] : []),
     ...localProductionAsPrinted(settlement),
-    ...chains.filter((c) => WORKING_CHAIN_STATUSES.includes(String(c.status)))
+    ...chains.filter(chainAtWork)
       .flatMap((c) => { const p = chainPrintName(c, /** @type {Parameters<typeof chainPrintName>[1]} */ (settlement)); return [p.resource, ...(Array.isArray(c.outputs) ? c.outputs : []), p.label]; }), // W2-C-LEAVES-8: the name and source through the leaf (chainPrintSites)
   ].filter((x) => typeof x === 'string' && x.trim() !== '').map(String);
 }
@@ -506,7 +506,7 @@ function pillAsPrinted(raw, side, settlement) {
     .map((i) => String(/** @type {{ name?: unknown }} */ (i)?.name ?? '').toLowerCase()).filter(Boolean);
   const own = roster.filter((n) => !n.startsWith('access to'));
   /** @param {{ status?: unknown }} c */
-  const works = (c) => WORKING_CHAIN_STATUSES.includes(String(chainCrisisStateShown(c, settlement)));
+  const works = (c) => WORKING_CHAIN_STATUSES.includes(stateInCrisis(c, settlement));
   const houseRe = MADE_GOOD_HOUSES.get(good);
   const makerStands = !!houseRe && own.some((n) => houseMakesGood(good, houseRe, n, settlement));
   const grounds = TRADE_GOOD_GROUNDS.get(good) || [];
@@ -550,7 +550,7 @@ function rawCardStoppedByCrisis(good, chains, settlement) {
   // W2-C-LEAVES-12 (the chair, 14:10 UTC): where no card works the good's ground, a famine that failed every such ground of
   // the town's own (`landFailed`) stops it too (r2s-famine-thorp-1: grazing land, no herd card, "Raw wool, Livestock")
   if (own.length === 0) return grounds.length > 0 && landFailed(settlement, grounds);
-  return own.every((c) => WORKING_CHAIN_STATUSES.includes(String(c.status)) && chainCrisisStateShown(c, settlement) === 'impaired');
+  return own.every((c) => chainAtWork(c) && stateInCrisis(c, settlement) === 'impaired');
 }
 
 /**
@@ -577,7 +577,7 @@ function landFailed(settlement, grounds) {
 function rawWorkedNow(settlement, keys, item) {
   if (!chainWorksResource(settlement, keys, item) || landFailed(settlement, keys)) return false;
   const chains = chainsWorking(settlement, keys, item);
-  return chains.length === 0 || chains.some((c) => WORKING_CHAIN_STATUSES.includes(String(chainCrisisStateShown(c, settlement))));
+  return chains.length === 0 || chains.some((c) => WORKING_CHAIN_STATUSES.includes(stateInCrisis(c, settlement)));
 }
 
 /** The outputs an entrepôt offers as a house's service (a bank, a warehouse, a market), not goods carried through. */
@@ -1194,4 +1194,13 @@ export function withMagicRule(list, record, options = {}) {
   if (options.magicRule === false) return [...list];
   const kept = list.filter((entry) => magicalGoodOfferedHere(entry, record, options));
   return kept.length === 0 && list.length > 0 ? [...list] : kept;
+}
+import { worksThoughShort } from '../chainYield.js';
+
+/**
+ * The state the crisis in force leaves a chain in. One that is only short of something is at work (chainYield.js), so it is asked as one that runs.
+ * @param {object} chain @param {unknown} settlement @returns {string}
+ */
+function stateInCrisis(chain, settlement) {
+  return String(chainCrisisStateShown(worksThoughShort(chain) ? { ...chain, status: 'running' } : chain, settlement));
 }

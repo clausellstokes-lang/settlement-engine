@@ -21,11 +21,15 @@ import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailur
 import { expectAbsentWithAnchor, expectPresentThenAbsent } from '../helpers/anchoredNegatives.js';
 
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
-import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { birthConfigWith } from '../helpers/bornUnderLawBefore.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { ARRIVAL_SENSES } from '../../src/data/arrivalProse.js';
 import { textOf } from '../../src/domain/facts/textOf.js';
 import { FISH_TAKEN_HERE } from '../../src/domain/facts/tradeAtWork.js';
+
+/** The settlements of the law before (2026-12-24): each was picked for a line that the new law tells of other settlements. */
+const bornWith = birthConfigWith(['r2r-town-157']);
 
 const dials = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 
@@ -35,7 +39,7 @@ const bornCensus = (/** @type {string} */ seed) => {
   const calm = /^r2r-(thorp|hamlet|village|town|city|metropolis)-\d+$/.exec(seed);
   const tier = forced ? forced[2] : /** @type {RegExpExecArray} */ (calm)[1];
   const cfg = forced ? { ...DEFAULT_CONFIG, ...dials, settType: tier, selectedStressesRandom: false, selectedStresses: [forced[1]] } : { ...DEFAULT_CONFIG, ...dials, settType: tier };
-  return generateSettlementPipeline(birthConfig(cfg), null, { seed, customContent: {} });
+  return generateSettlementPipeline(bornWith(cfg, seed), null, { seed, customContent: {} });
 };
 
 /** The texts the batch's rows print in: the arrival scene, the timeline's descriptions, hooks and lasting effects, the tensions' hooks. */

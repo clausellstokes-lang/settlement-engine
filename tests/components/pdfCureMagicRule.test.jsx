@@ -41,16 +41,20 @@ import { Cover } from '../../src/pdf/sections/Cover.jsx';
 import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
 import { projectShareVeil, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
-import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { birthConfigWith } from '../helpers/bornUnderLawBefore.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
+/** The settlements of the law before (2026-12-24): each was picked for a line that the new law tells of other settlements. */
+const bornWith = birthConfigWith(['pdfcure-village-8']);
+
 const TOGGLES = { _institutionToggles: {}, _categoryToggles: {}, _goodsToggles: {}, _servicesToggles: {} };
 /** @param {string} seed @param {string} size */
-const birth = (seed, size) => generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: size, ...TOGGLES, _randomizePriorities: true }), null, { seed, customContent: {} });
+const birth = (seed, size) => generateSettlementPipeline(bornWith({ ...DEFAULT_CONFIG, settType: size, ...TOGGLES, _randomizePriorities: true }, seed), null, { seed, customContent: {} });
 /** A birth at the criminal dial. @param {string} seed @param {string} size */
-const crimBirth = (seed, size) => generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: size, ...TOGGLES, priorityCriminal: 90 }), null, { seed, customContent: {} });
+const crimBirth = (seed, size) => generateSettlementPipeline(bornWith({ ...DEFAULT_CONFIG, settType: size, ...TOGGLES, priorityCriminal: 90 }, seed), null, { seed, customContent: {} });
 /** @param {any} node @param {string[]} acc @returns {string[]} */
 const leaves = (node, acc = []) => {
   if (node == null || typeof node === 'boolean') return acc;

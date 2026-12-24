@@ -93,10 +93,10 @@ function keptOnImports(list, record, exports) {
  * @param {NeedRecord} record @param {Record<string, unknown>} eco
  */
 function madeHere(record, eco) {
-  const chains = /** @type {Array<{ status?: unknown, outputs?: unknown }>} */ (arr(eco.activeChains).filter((c) => c && typeof c === 'object'));
+  const chains = /** @type {Array<{ status?: unknown, outputs?: unknown, supply?: { state?: unknown } }>} */ (arr(eco.activeChains).filter((c) => c && typeof c === 'object'));
   return [
     ...strings(eco.primaryExports),
-    ...chains.filter((c) => WORKING_CHAIN_STATUSES_COPY.includes(String(c.status))).flatMap((c) => {
+    ...chains.filter((c) => WORKING_CHAIN_STATUSES_COPY.includes(String(c.status)) || (c.status === 'impaired' && c.supply?.state === 'short')).flatMap((c) => {
       const p = chainPrintName(/** @type {Parameters<typeof chainPrintName>[0]} */ (c), /** @type {Parameters<typeof chainPrintName>[1]} */ (record));
       return [p.resource, ...arr(c.outputs), p.label];
     }),

@@ -185,7 +185,7 @@ registerStep('generateNarratives', {
   }
 
   // Last, once the imports and the rows of the services are final: what everything here costs.
-  if (hasGoodsAccount(effectiveConfig)) pricesAtSeam(ctx);
+  if (hasGoodsAccount(effectiveConfig)) pricesAtSeam(ctx, resourceAnalysis);
 
   return { settlementReason, resourceAnalysis, economicViability, history };
 });

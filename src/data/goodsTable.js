@@ -192,6 +192,9 @@ export const GOODS_NUMBERS = frozen({
   handsWeight: 0.4, fewestHands: .25, mostHands: 2,
   /** In the balance of a place: what a ware made of the harvest counts, and from which part of places a service is missed. */
   cropWeight: .25, commonFrom: .5,
+  /** The trade lists: what is over of a ware for it to stay among what is sold, as a part of its demand, and that demand at the least; what is lacking of it
+   *  for it to stay among what is bought. What fills them up: the least a place sells and buys of it, and the least surplus of grain; how long they get by size. */
+  listSold: .08, listSoldOf: .05, listBought: .04, fillSold: .15, fillBought: .1, fillGrain: .08, listLengthSold: [3, 4, 6, 9, 12, 13], listLengthBought: [2, 3, 5, 9, 12, 13],
   /** By size: the balance of goods and services of a middle place in calm times (from a hamlet up), and half the width in which eight of ten lie. */
   balanceTerm: .5, balanceMiddle: [2, -2.5, -15, -36.7, -21.9, -19.1], balanceHalfWidth: [6.4, 13.5, 9.7, 14.7, 20.4, 12.4],
   /** A crisis that makes a service wanted this many times over leaves nobody hands to spare. */
