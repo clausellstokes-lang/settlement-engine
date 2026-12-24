@@ -14,7 +14,7 @@
  * guard cannot be satisfied by editing the table it guards.
  */
 import { describe, it, expect } from 'vitest';
-import { analyze, chroniclePicksFor } from '../../scripts/generate-landing-fixture.mjs';
+import { advanceTimelineFor, analyze, chroniclePicksFor, headedByALabel } from '../../scripts/generate-landing-fixture.mjs';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
 /** What each landing chip may honestly sit over, by the event's impactKind. */
@@ -45,4 +45,24 @@ describe('landing chronicle: each tag agrees with its own event', () => {
     });
     expectNoSeedFailures(failures, 'every chronicle tag agrees with its own event');
   }, 300_000);
+});
+
+// 2026-12-23: a crisis that begins is headed by its register's label. The home page's own run holds one, and its card prints none.
+describe('landing weeks: no headline is a register\'s label', () => {
+  it('the village\'s run holds such a headline, and the card gives its row to the next beat', () => {
+    const mine = analyze('lf-033').news.filter((e) => e?.kind === 'applied' && (e.settlementIds || []).includes('t'));
+    const labelled = mine.filter(headedByALabel).map((e) => e.headline);
+    // anchored: the run really holds one, so the empty list below is the rule's work.
+    expect(labelled).toContain('Religious conversion fracture grips Cnocby');
+    const rows = advanceTimelineFor(mine).map((row) => row.headline);
+    expect(rows).toHaveLength(6);
+    expect(rows.filter((line) => labelled.includes(line))).toEqual([]);
+    expect(rows).toContain('Síthmaith Ní Dwyer exposes Deòiridh Fharranta');
+  }, 120_000);
+  it('a label of one word stands, and so does a deed', () => {
+    const said = (impactKind, headline) => headedByALabel({ impactKind, headline });
+    expect(said('stressor_birth_betrayal', 'Betrayal shock grips Cnocby')).toBe(true);
+    expect(said('stressor_birth_famine', 'Famine grips Cnocby')).toBe(false);
+    expect(said('npc_mobilize', 'Deòiridh Fharranta rallies supporters')).toBe(false);
+  });
 });

@@ -228,7 +228,8 @@ describe('(i) the owner\'s mark: no shared road carries it, and every owner road
     expect(writes, 'one write: the object-literal key inside renameTownInRecord').toBe(1);
     const callers = all.flatMap(({ rel, text }) => (rel === 'domain/townRename.js' ? [] : (text.match(/renameTownInRecord\(/g) || []).map(() => rel))).sort();
     // the four writers of a town's rename: renameSettlementImpl (the saved row, the open record), the pending edit's unsaved branch, the Library's detail copy (its record, its saveData)
-    expect(callers).toEqual(['components/settlements/helpers.js', 'components/settlements/helpers.js', 'store/settlementPendingEdits.js', 'store/settlementRenameHelpers.js', 'store/settlementRenameHelpers.js']);
+    // PLACE (2026-12-24): and a settlement laid back to its first place, which is walked back under its name of then and takes its name of today again
+    expect(callers).toEqual(['components/settlements/helpers.js', 'components/settlements/helpers.js', 'domain/townEdit/firstPlace.js', 'domain/townEdit/firstPlace.js', 'store/settlementPendingEdits.js', 'store/settlementRenameHelpers.js', 'store/settlementRenameHelpers.js']);
   });
 });
 

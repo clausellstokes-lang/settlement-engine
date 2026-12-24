@@ -11,7 +11,7 @@ import { crisisHooksOf, leverAndLoserOf } from '../crisis/crisisHooks.js';
 import { effectiveCastOf } from '../crisis/crisisCast.js';
 import { firstPowerOf as cardFirstPowerOf, powerOrderOf } from '../people/cardPowers.js';
 import { EVENT_KIND_NAMES, tensionNameOf } from '../display/historyKindNames.js';
-import { withStop } from '../display/townText.js';
+import { withStop } from '../display/townText.js'; import { crisisNamePrinted } from '../display/crisisNamePrinted.js';
 
 /** THE NAMES OVER THE FOOD AND TRADE HOOKS (row 507): the stored names are the hooks' keys; two food bands' own names say nothing here. */
 const PLACE_HOOK_NAMES = Object.freeze({
@@ -512,7 +512,7 @@ export function collectPlotHooks(settlement = {}, options = {}) {
     crisisHooksOf(settlement, { type: kind, cast }, facts).forEach((hook) => {
       push(hooks, {
         text: hook.text,
-        source: label,
+        source: crisisNamePrinted(label),
         role: '',
         category: 'tension',
         priority: 10,

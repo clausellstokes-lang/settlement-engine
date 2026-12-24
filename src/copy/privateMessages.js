@@ -15,19 +15,18 @@ export const MAIL_WORDS = Object.freeze({
   loading: 'Loading your messages\u2026', retry: 'Try again',
   loadFailed: 'Your messages did not load.', earlierFailed: 'Earlier messages did not load.', openFailed: 'This message did not load.',
   notChanged: 'This was not changed. Try again.',
-  noOne: "No one found. Check the spelling. Some people don't take messages.",
+  noOne: "No one found. Check the spelling. Some people do not take messages.",
   sentSaid: 'Sent.',
-  blockedSaid: 'Blocked.',
   reportedSaid: 'Reported. Staff can read this message.',
   gone: 'The forwarded message is gone: its writer closed their account.',
   whoName: 'Who can write to you', anyone: 'Anyone', id: 'People with my account ID', nobody: 'No one',
   idLine: 'Only people who have your account ID can start a conversation with you.',
-  nobodyLine: "No one can find you or write to you, and you can't write to anyone. SettlementForge can still write to you.",
-  yourId: 'Your account ID', yourIdUse: 'Give it to people who should be able to write to you.', copy: 'Copy', copied: 'Copied',
+  nobodyLine: "No one can find you or write to you, and you cannot write to anyone. SettlementForge can still write to you.",
+  yourId: 'Your account ID', copy: 'Copy', copied: 'Copied',
   blockedPeople: 'Blocked',
-  openTicket: 'Open the ticket',
+  openTicket: 'See your tickets',
   reason: 'Reason', notes: 'Notes', sendReport: 'Send report',
-  leaveTitle: 'Leave this page?', leaveBody: 'Your changes are not saved and will be lost.', keep: 'Keep editing', discard: 'Discard changes',
+  leaveTitle: 'Leave this page?', leaveBody: 'Your message is not sent and will be lost.', keep: 'Keep writing', discard: 'Discard message',
 });
 
 export const EMPTY_WORDS = Object.freeze({
@@ -36,24 +35,28 @@ export const EMPTY_WORDS = Object.freeze({
   archive: 'Nothing archived.',
 });
 
-const HOUR = "That's a lot in one hour. Try again later.";
 const REFUSED = Object.freeze({
-  mail_off: "You've chosen \u201cNo one\u201d under \u201cWho can write to you\u201d. Choose another to write.",
-  mail_wait: "You've already written to this person. You can write again once they answer.",
-  mail_closed: "This person can't receive messages right now.",
+  mail_off: "“Who can write to you” is set to “No one”, so you cannot write either. Change it at the foot of Messages.",
+  mail_wait: "You have already written to this person. You can write again once they answer.",
+  mail_closed: "This person cannot receive messages right now.",
   mail_not_found: MAIL_WORDS.noOne,
-  mail_limit_new: "You've written to 10 new people in a day. Try again tomorrow.",
-  mail_limit: HOUR, mail_limit_find: HOUR, mail_limit_report: HOUR,
+  mail_limit_new: "Your message was not sent: 10 new people in 24 hours is the limit. Try again later.",
+  mail_limit: 'Your message was not sent: too many this hour. Try again later.',
+  mail_limit_find: 'Too many searches this hour. Try again later.',
+  mail_limit_report: 'The report was not sent: too many this hour. Try again later.',
   mail_body: 'Write a message of 5,000 characters or fewer.',
   mail_subject: 'Write a subject of 80 characters or fewer.',
-  mail_words: "This message can't be sent. If this is wrong, write to Support.",
+  mail_words: "That wording cannot be sent. If this is wrong, write to Support.",
+  mail_gone: 'This conversation is gone, so nothing was sent.',
+  mail_forward: 'The message you are forwarding is gone, so nothing was sent.',
+  mail_paused: 'Your message was not sent: your private messages are paused. Your ticket is under “Support”.',
 });
 
 /**
  * The page's line for a refusal, by its code; a code it does not know says `other` (a message not sent, unless the act was another).
  * @param {string|null|undefined} code @param {string} [other]
  */
-export function refusalWords(code, other = "Your message wasn't sent. Try again.") {
+export function refusalWords(code, other = "Your message was not sent. Try again.") {
   return (code && Object.hasOwn(REFUSED, code)) ? REFUSED[/** @type {keyof typeof REFUSED} */ (code)] : other;
 }
 
@@ -64,20 +67,25 @@ export function whoLine(from, name) {
 }
 
 /** While one's messages are paused: the number of the ticket that decides. @param {string} ticket */
-export const pausedWords = (ticket) => `You can't send private messages until your ticket ${ticket} is resolved.`;
+export const pausedWords = (ticket) => `You cannot send private messages until your ticket ${ticket} is resolved.`;
+/** In a conversation with a person one has blocked, where "Reply" would stand. @param {string} name */
+export const blockedWords = (name) => `You blocked ${name}. To write again, unblock them at the foot of Messages.`;
 /** To the one who wrote by a public name and waits for the answer. @param {string} name */
 export const waitsWords = (name) => `You can write again once ${name} answers.`;
 /** To the one who was written to by their public name and has not answered. @param {string} name */
-export const byNameWords = (name) => `${name} found you by your public name and can't write again until you answer.`;
+export const byNameWords = (name) => `${name} found you by your public name and cannot write again until you answer.`;
 
-/** What is asked before things are deleted. @param {number} count @param {boolean} [conversation] the one thing is a conversation */
+/** What is asked before things are deleted. @param {number} count @param {boolean|'some'} [conversation] the things are conversations: all, none or some of them */
 export function deleteWords(count, conversation = true) {
-  if (count > 1) return { title: `Delete ${count} messages?`, body: 'Only your copies go.' };
+  if (count > 1) {
+    const title = conversation === 'some' ? `Delete the ${count} you selected?` : conversation ? `Delete ${count} conversations?` : `Delete ${count} messages?`;
+    return { title, body: 'Only your copies go.' };
+  }
   return { title: conversation ? 'Delete this conversation?' : 'Delete this message?', body: 'Only your copy goes.' };
 }
 
 /** @param {string} name */
-export const blockWords = (name) => ({ title: `Block ${name}?`, body: "They can't write to you any more, and they aren't told." });
+export const blockWords = (name) => ({ title: `Block ${name}?`, body: "Neither of you can write to the other, and they are not told." });
 
 /** @param {string} from @param {string} date */
 export const forwardedFrom = (from, date) => (date ? `From ${from}, ${date}` : `From ${from}`);

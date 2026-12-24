@@ -162,9 +162,9 @@ export function pricedService(account, name, house) {
   const pushes = pushesOf([
     [equipped.ware && `short:${goods[equipped.ware].root}`, 1 / equipped.part],
     [whyOfGoods(account, parts, dearer), 1 + dearer],
-    [hands < 1 ? 'few' : 'many', 1 / hands],
-    [`${act.want > 1 ? 'want' : 'idle'}:${moved('want')}`, act.want],
-    [`${act.hands < 1 ? 'fewer' : 'more'}:${moved('hands')}`, 1 / act.hands],
+    [[hands < 1 ? 'few' : 'many', kind].join(':'), 1 / hands],
+    [[act.want > 1 ? 'want' : 'idle', moved('want')].join(':'), act.want],
+    [[act.hands < 1 ? 'fewer' : 'more', moved('hands')].join(':'), 1 / act.hands],
   ]);
   return { price, why: reasonOf(price, pushes) };
 }

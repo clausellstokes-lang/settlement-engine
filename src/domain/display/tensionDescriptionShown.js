@@ -32,7 +32,7 @@
 import { isMakersWords } from './makersWords.js'; // QUILLS 1: a maker's own words as written
 import { withStop } from './townText.js';
 import { criticalImportRow, slashInProse } from './criticalImportRow.js'; // RULING 122-B-2 (F7): the leaf, not the desk
-import { foodStoresWords } from '../summary/tonightSheet.js';
+import { foodStoresWords } from '../summary/tonightSheet.js'; import { checkSentenceShown } from './outlookShown.js'; import { houseLabelsInTextShownIn } from './institutionDisplayNameShown.js';
 import { isEdited } from '../userEdits.js'; // RULING 122-A-3: the edits ledger's one reader (guardLineAsPrinted's)
 
 /** The one good the stores reader names: a granary's stores are "months of grain". */
@@ -72,8 +72,13 @@ export function tensionDescriptionShown(settlement, tension) {
   // RULING 122-A-3: A DM's OWN WORDS ARE NEVER RE-ANSWERED. The description is a field the DM can edit
   // (userEdits.js :: EDITABLE_FIELDS.currentTension); one the tension's ledger marks edited prints as the DM typed it.
   if (isEdited(/** @type {Parameters<typeof isEdited>[0]} */ (tension), 'description')) return description;
-  if (!STORED.has(description)) return withStop(description); // NEW WORDS 6, row 495: a sentence ends in its stop
+  if (!STORED.has(description)) { // NEW WORDS 6, row 495: a sentence ends in its stop; one the checks wrote is read through the Outlook's own table
+    const said = checkSentenceShown(description);
+    const houses = /** @type {{ institutions?: unknown } | null | undefined} */ (settlement)?.institutions;
+    return said === description ? withStop(description) : withStop(houseLabelsInTextShownIn(said, Array.isArray(houses) ? houses : [], /** @type {never} */ (settlement)));
+  }
   const imports = /** @type {{ resourceAnalysis?: { imports?: unknown } | null } | null | undefined} */ (settlement)?.resourceAnalysis?.imports;
   const good = criticalImportRow(/** @type {Parameters<typeof criticalImportRow>[0]} */ (imports))?.good;
-  return withStop(good && !storesHold(settlement, good) ? `A critical resource, ${slashInProse(good)}, ${description.slice(LEAD.length)}` : description);
+  return withStop(good && !storesHold(settlement, good) ? `A critical resource, ${slashInProse(good)}, ${pricedText(description, settlement).slice(LEAD.length)}` : pricedText(description, settlement));
 }
+import { pricedText } from './priceLines.js'; // the prices asked, on the stored prices

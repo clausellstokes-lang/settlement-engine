@@ -299,6 +299,15 @@ export function saysAnotherSize(entry, tierOf) {
 }
 
 /**
+ * A crisis that begins is headed by its register's label ("Religious conversion fracture grips Cnocby"). A label of one
+ * word is a word people use ("Famine grips Cnocby"); one of two or more is the engine's own name for its record. The
+ * page prints no headline made of such a name, and the next beat in the order takes the row (2026-12-23).
+ * @param {any} entry an applied wizardNews entry
+ */
+export const headedByALabel = (entry) => /^stressor_birth_/.test(String(entry?.impactKind ?? ''))
+  && /^\S+ .*\S grips /.test(String(entry?.headline ?? ''));
+
+/**
  * ── THE ADVANCE TIMELINE — what the weeks did to THE TOWN ────────────────────
  *
  * ⛔ EVENTS, NOT DELTAS (owner order ODQ §934.30 item 4). The landing's "Advance
@@ -319,7 +328,7 @@ export function saysAnotherSize(entry, tierOf) {
  * Selection is generic across seeds: ONE entry per impactKind (a twelve-week run
  * emits seven near-identical `npc_goal_rebranch` lines inside a single week — a
  * storm, not seven beats), keeping the highest-scoring instance of each, and no
- * ending without its beginning (tellsAnEnding); then the
+ * ending without its beginning (tellsAnEnding), no headline made of a register's label (headedByALabel); then the
  * N highest-scoring kinds overall; then back into the order they happened, which
  * is the order a reader lives them in. The season label comes from the SAME
  * helper the in-app advance report uses (tickCalendarLabel), never a local copy.
@@ -329,7 +338,7 @@ export function saysAnotherSize(entry, tierOf) {
  * @param {number} [limit]
  */
 export function advanceTimelineFor(news, townId = 't', limit = ADVANCE_ENTRIES) {
-  const mine = (news || []).filter(e => e?.kind === 'applied' && (e.settlementIds || []).includes(townId) && !tellsAnEnding(e));
+  const mine = (news || []).filter(e => e?.kind === 'applied' && (e.settlementIds || []).includes(townId) && !tellsAnEnding(e) && !headedByALabel(e));
   /** @type {Map<string, any>} */
   const bestByKind = new Map();
   for (const e of mine) {
@@ -425,6 +434,9 @@ export function advanceTimelineFor(news, townId = 't', limit = ADVANCE_ENTRIES) 
  * place's own dials (FIXTURE_PLACE). Its road is chosen, its mountain stands are cleared by the seed's own draw, and it keeps
  * one smith, lifted by the terrain and what lies near: both sentences hold as they stood.
  * Read against it on the day, whole page and weeks: twelve seeds of the 27 in lf-000..199 whose timber is cleared.
+ * Read once more the same day, after the figures of a place were set for the opening: both sentences hold, the road, the
+ * cleared stands and the smith stand as they stood. Read against it: the 32 seeds of lf-000..319 with cleared timber, a
+ * quarrel and a full run of weeks.
  */
 const STOCK_NARRATION = 'The road comes up through Cnocby, past stands of mountain timber cut faster than they can grow back. The village keeps one smith, for the mountain favours the craft.';
 

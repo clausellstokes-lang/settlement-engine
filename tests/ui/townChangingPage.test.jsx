@@ -90,7 +90,7 @@ describe('a page that changes its kind', () => {
     // RE-AIMED (the owner's order of 2026-12-23): was nothing under the heading; the one line that says where Save stands is there now
     expect(page.q('h2').nextElementSibling.textContent).toBe('Press a name to add or remove it. When you\u2019re done, press Save in the bookmark.');
     expect(page.q('h2').nextElementSibling.nextElementSibling).toBeNull();
-    expect(page.q('[data-town-red-key]').textContent).toBe(`An ink blot marks what ${town.name} has. Names in red are not normally forged here.`);
+    expect(page.q('[data-town-red-key]').textContent).toBe(`An ink blot marks what ${town.name} has. Names in red would not normally be here.`);
     expect(black(page).sort()).toEqual(own);
     expect(page.names().length).toBeGreaterThan(own.length);
     expect(page.act('Save').disabled).toBe(true);
@@ -154,7 +154,7 @@ describe('a page that changes its kind', () => {
     expect(part(page, '[data-town-pressed="remove"]')).toBe(`Remove${crisisNamePrinted([town.stress].flat()[0].label)}`);
     expect(part(page, '[data-town-ruler-now="Government"]')).toBe(`GovernmentWar Council, now ${town.powerStructure.seat.name}`);
     expect(page.q('[data-town-ruler-now="Who rules"]')).toBeNull();
-    expect(part(page, '[data-town-left]')).toContain(`The history of ${town.name} stays as it was.`);
+    expect(part(page, '[data-town-left]')).toContain(`The past events of ${town.name} stay.`);
     expect(page.told()).toMatch(/\S/);
     expect(page.told()).not.toContain('One more thing stays as it was.'); // anchored: the same column is found to tell something on the line above
     fireEvent.click(page.act('Cancel'));

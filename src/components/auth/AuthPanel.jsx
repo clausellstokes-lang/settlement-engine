@@ -33,7 +33,6 @@ import useIsMobile from '../../hooks/useIsMobile.js';
 import ForgotPasswordFlow from './ForgotPasswordFlow.jsx';
 import CaptchaGate from '../perimeter/CaptchaGate.jsx';
 import useHumanCheck, { humanCheckLine } from '../perimeter/useHumanCheck.js';
-import { humanCheckOn } from '../../lib/humanCheck.js';
 import {
   // `Button` here is the auth-page full-width CTA (its own prop API: always
   // width:100%, variants primary/success/danger/ghost) — kept under an alias so
@@ -120,6 +119,7 @@ export default function AuthPanel({
   const [message, setMessage] = useState(null);
   const [loading, setLoading] = useState(false);
   const [magicSent, setMagicSent] = useState(false); // email sign-in link dispatched
+  const [magicSentAgain, setMagicSentAgain] = useState(false); // and once more, by "Resend link"
   // The check that a person is there (lib/humanCheck.js): every call below that the sign-in service checks goes
   // through `check.run`, which gives it a token of its own. Off, the call is made as it stands, with no token.
   const check = useHumanCheck();
@@ -135,6 +135,7 @@ export default function AuthPanel({
     setError(null);
     setMessage(null);
     setMagicSent(false);
+    setMagicSentAgain(false);
     setConfirmPassword('');
     if (onModeChange) onModeChange(next);
     else { setMode(next); onModeShown?.(next); }
@@ -217,9 +218,11 @@ export default function AuthPanel({
   const handleMagicLink = async () => {
     if (!email.trim()) { setError(t('auth.error.emailRequired')); return; }
     setError(null);
+    setMagicSentAgain(false);
     setLoading(true);
     try {
       await check.run((...token) => authMagicLink(email.trim(), ...token));
+      setMagicSentAgain(magicSent);
       setMagicSent(true);
     } catch (e) {
       setError(humanCheckLine(e, signInErrorLine(e, 'auth.error.magicLinkFailed')));
@@ -255,15 +258,15 @@ export default function AuthPanel({
     return (
       <div {...box({ display: 'flex', flexDirection: 'column', gap: SP.lg, textAlign: 'center' }, 'sg-signin-form')}>
         <Alert type="success">
-          {t('auth.magic.sent', { email: email.trim() })}
+          {magicSentAgain ? t('auth.magic.sentAgain') : t('auth.magic.sent', { email: email.trim() })}
         </Alert>
-        {humanCheckOn() && error && <Alert type="error">{error}</Alert>}
+        {error && <Alert type="error">{error}</Alert>}
         {personCheck('link')}
         <div {...box({ display: 'flex', flexDirection: 'column', gap: SP.xs }, 'sg-signin-ways')}>
           <PlainButton full onClick={handleMagicLink} disabled={loading}>
             {loading ? t('auth.button.sending') : t('auth.button.resend')}
           </PlainButton>
-          <PlainButton full onClick={() => { setMagicSent(false); setError(null); }}>
+          <PlainButton full onClick={() => { setMagicSent(false); setMagicSentAgain(false); setError(null); }}>
             {t('auth.button.differentEmail')}
           </PlainButton>
         </div>

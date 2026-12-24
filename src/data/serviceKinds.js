@@ -11,6 +11,8 @@
  *     ware    the entry is a good; its price is that good's
  *     uses    the goods this entry uses, in place of the kind's
  *
+ * The entries a page derives (townOffers.js) stand here too. Buying, renting and holding land don't: they are of no kind, and at their usual price.
+ *
  * Names of entries and institutions are keys here: names to look up, never lines the page prints.
  *
  * Pure data and three readers. It imports nothing.
@@ -146,6 +148,7 @@ export const SERVICE_KINDS = frozen({
     'Fine payment': { priced: false },
     'Long-term incarceration': { priced: false },
     'Weak law, bring coin': { priced: false },
+    'Land claims': { priced: false },
   } },
   alms: { priced: false, uses: [], services: {
     'Hospitality': { priced: false },
@@ -188,6 +191,7 @@ export const SERVICE_KINDS = frozen({
     'Civic licensing': {},
     'Visitor permits': {},
     'Indulgences and dispensations': {},
+    'Building permits': {},
   } },
   trading: { priced: true, uses: [], services: {
     'Price discovery': { priced: false },
@@ -655,6 +659,8 @@ export const SERVICE_KINDS = frozen({
     'Spell consultation': {},
     'Full spell services': {},
     'Arcane services (illicit)': {},
+    'Spellcasting': {},
+    'Mage hire': {},
   } },
   magic_items: { priced: true, uses: [], services: {
     'Arcane scribing': { uses: ['paper', 'reagents'] },
@@ -666,6 +672,8 @@ export const SERVICE_KINDS = frozen({
     'Magic item appraisal': {},
     'Item appraisal': {},
     'Forbidden components': {},
+    'Spell scrolls': { uses: ['paper', 'reagents'] },
+    'Magic items': {},
   } },
   killers: { priced: true, uses: [], services: {
     'Poisons (discreet)': { uses: ['reagents'] },
@@ -759,6 +767,7 @@ export const SERVICE_KINDS = frozen({
     'Escort': {},
     'Escort service': { uses: ['arms'] },
     'Military escort': { uses: ['arms'] },
+    'Pilgrim escort': { uses: [] },
   } },
   shipwork: { priced: true, uses: [], services: {
     'Shipyard access': { uses: ['sawn_timber', 'rope'] },
@@ -799,6 +808,9 @@ export const SERVICE_KINDS = frozen({
     'Private box hire': {},
     'Patron sponsorship': {},
     'Commissions': {},
+    'Illusion shows': {},
+    'Pit-fighter hire': {},
+    'Performer hire': {},
   } },
   thieves: { priced: true, uses: [], services: {
     'Fencing stolen goods': {},
@@ -819,6 +831,7 @@ export const SERVICE_KINDS = frozen({
     'Discreet sale': {},
     'Front company formation': {},
     'Fence (stolen goods)': { pays: true },
+    'Thief hire': {},
   } },
   secrets: { priced: true, uses: [], services: {
     'Information brokerage': {},
@@ -915,6 +928,8 @@ export const SERVICE_KINDS = frozen({
     'Hidden quarter access': {},
     'Dungeon maps': { uses: ['paper'] },
     'Map reading': {},
+    'Grove guide hire': {},
+    'Route guide hire': {},
   } },
   minds: { priced: true, uses: [], services: {
     'Lucid dream experiences': {},
@@ -1036,6 +1051,8 @@ export const SERVICE_KINDS = frozen({
     'Specialist hire': {},
     'Domestic staff': {},
     'Technical consulting': {},
+    'Priest hire': {},
+    'Artisan hire': {},
   } },
   baths: { priced: true, uses: ['firewood', 'soap'], services: {
     'Bathing': {},

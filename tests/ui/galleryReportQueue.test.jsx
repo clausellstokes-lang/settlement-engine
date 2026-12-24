@@ -40,14 +40,14 @@ describe('GalleryModerationPanel — unified report queue (173)', () => {
     expect(screen.getByText('rude thing')).toBeTruthy();
     expect(screen.getByText('2 reports')).toBeTruthy();
     expect(screen.getByText('1 report'), 'one report reads as one (NEW WORDS 3, the second pass\'s row 153)').toBeTruthy();
-    expect(screen.getAllByText('This list clears reports. To take a thing down, use the user tools, by its id.')).toHaveLength(1);
+    expect(screen.getAllByText('“Resolve” and “Dismiss” only clear the reports. Nothing is taken down and nobody is told. To take a thing down, use the tools under “Accounts”, by its ID.')).toHaveLength(1);
   });
 
   test('is dormant-safe when the queue RPC is undeployed (error → empty state)', async () => {
     rpc.mockResolvedValue({ data: null, error: { message: 'function does not exist' } });
     const Panel = await importPanel();
     render(<Panel />);
-    await screen.findByText(/no reports in this queue/i);
+    await screen.findByText(/no open reports/i);
   });
 
   test('dismissing a target clears all its reports via resolve_report_target', async () => {
@@ -84,13 +84,13 @@ describe('GalleryModerationPanel: a reported private message (263)', () => {
     const card = (await screen.findByText('Private message')).closest('article');
     expect(rpc).toHaveBeenCalledTimes(1);
     expect(within(card).queryByText('not public')).toBeNull();
-    fireEvent.click(within(card).getByRole('button', { name: 'Read' }));
+    fireEvent.click(within(card).getByRole('button', { name: 'Read message' }));
     await within(card).findByText('An offer');
     expect(rpc).toHaveBeenLastCalledWith('read_reported_message', { p_message: 'pm1' });
     for (const line of [/From Ann_Writes \(SF-2345678\)/, /<b>And more\.<\/b>/, /Forwarded message, from Cat_Watches/, 'Older words.', /Reported by BenOfTheHill \(SF-8765432\).*Please look\./]) {
       expect(within(card).getByText(line)).toBeTruthy();
     }
-    expect(within(card).queryByRole('button', { name: 'Read' })).toBeNull();
+    expect(within(card).queryByRole('button', { name: 'Read message' })).toBeNull();
     fireEvent.click(within(card).getByRole('button', { name: /^resolve$/i }));
     await waitFor(() => expect(rpc).toHaveBeenCalledWith('resolve_report_target', expect.objectContaining({ p_kind: 'message', p_target_id: 'pm1', p_status: 'resolved' })));
   });
@@ -99,7 +99,7 @@ describe('GalleryModerationPanel: a reported private message (263)', () => {
     rpc.mockImplementation((fn) => Promise.resolve({ data: fn === 'list_open_report_targets' ? queue : { ...answer, subject: null }, error: null }));
     const Panel = await importPanel();
     const { container } = render(<Panel />);
-    fireEvent.click(await screen.findByRole('button', { name: 'Read' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Read message' }));
     const from = await screen.findByText(/From Ann_Writes/);
     expect(from.previousElementSibling).toBeNull();
     expect(container.textContent).not.toMatch(/null|undefined/); // anchored: the writer's line was found above
@@ -109,7 +109,7 @@ describe('GalleryModerationPanel: a reported private message (263)', () => {
     rpc.mockImplementation((fn) => Promise.resolve(fn === 'list_open_report_targets' ? { data: queue, error: null } : { data: null, error: { message: 'Only admins can read reported messages' } }));
     const Panel = await importPanel();
     render(<Panel />);
-    fireEvent.click(await screen.findByRole('button', { name: 'Read' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Read message' }));
     expect((await screen.findByRole('alert')).textContent).toBe('The message did not load. Try again.');
   });
 });
@@ -125,16 +125,16 @@ describe('GalleryModerationPanel — refusals are shown (T7 survey)', () => {
     const Panel = await importPanel();
     render(<Panel />);
     // RE-AIMED (NEW WORDS 3, the second pass's row 154): the page's own line, never the server's words
-    expect((await screen.findByRole('alert')).textContent).toBe('The reports did not load. Refresh.');
+    expect((await screen.findByRole('alert')).textContent).toBe('The reports did not load. Press “Reload”.');
     // the upper queue alone: the detail list under it read, and is empty, in the same words
-    expect(within(screen.getByRole('region', { name: 'Reported content queue' })).queryByText(/no reports in this queue/i)).toBeNull();
+    expect(within(screen.getByRole('region', { name: 'Open reports' })).queryByText(/no open reports/i)).toBeNull();
   });
 
   test('a PostgREST "function not found" (PGRST202) stays dormant-safe', async () => {
     rpc.mockResolvedValue({ data: null, error: { code: 'PGRST202', message: 'Could not find the function public.list_open_report_targets without parameters in the schema cache' } });
     const Panel = await importPanel();
     render(<Panel />);
-    await screen.findByText(/no reports in this queue/i);
+    await screen.findByText(/no open reports/i);
     expect(screen.queryByRole('alert')).toBeNull();
   });
 
@@ -165,6 +165,6 @@ describe('GalleryModerationPanel — refusals are shown (T7 survey)', () => {
     await waitFor(() => expect(gallery.fetchGalleryReports).toHaveBeenCalledWith({ status: 'open', limit: 50 }));
     fireEvent.click(screen.getByRole('button', { name: /^dismissed$/i }));
     await waitFor(() => expect(gallery.fetchGalleryReports).toHaveBeenCalledWith({ status: 'dismissed', limit: 50 }));
-    expect(await screen.findByText('The reports did not load. Refresh.')).toBeTruthy();
+    expect(await screen.findByText('The reports did not load. Press “Reload”.')).toBeTruthy();
   });
 });

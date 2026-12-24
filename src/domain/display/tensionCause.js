@@ -84,7 +84,9 @@ export function tensionCauseSentenceOf(record, tension) {
   const line = (cause ? drawDeclared(cause.wordings, { facts, draw: pick, key: identity, poolId }).text : null)
     ?? drawDeclared(table.plain, { facts, draw: pick, key: identity, poolId }).text;
   if (!line) return null;
-  if (!cause?.power || !line.includes(POWER_SLOT)) return line;
+  const said = pricedText(line, record); // a price, on the stored prices
+  if (!cause?.power || !said.includes(POWER_SLOT)) return said;
   const power = cause.power;
-  return line.split(POWER_SLOT).map((part, i) => (i === 0 ? part : `${solePowerNameOf(record, power, i === 1 && line.startsWith(POWER_SLOT))}${part}`)).join('');
+  return said.split(POWER_SLOT).map((part, i) => (i === 0 ? part : `${solePowerNameOf(record, power, i === 1 && line.startsWith(POWER_SLOT))}${part}`)).join('');
 }
+import { pricedText } from './priceLines.js'; // at the end, so no cited line moves

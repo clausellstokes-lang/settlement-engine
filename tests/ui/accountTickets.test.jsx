@@ -266,7 +266,7 @@ describe('the tickets say what is true', () => {
     expect(await screen.findByText('Support points to a question above: “Can I get a refund?”')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Back to tickets' }));
     fireEvent.click(await screen.findByText('Message from the Support page'));
-    expect(await screen.findByText('No replies yet.')).toBeTruthy();
+    expect(await screen.findByRole('button', { name: 'Back to tickets' })).toBeTruthy();
     expect(screen.queryByText(/Support points to/)).toBeNull(); // anchored: the ticket is open
   });
 

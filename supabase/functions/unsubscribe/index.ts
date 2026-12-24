@@ -36,7 +36,7 @@ function headers(req: Request, contentType: string) {
 /** The form names no address: it posts to the one the page was opened at, token and all. */
 function page(title: string, message: string, withForm = false): string {
   return `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} · SettlementForge</title>
 <style>body{margin:0;background:#FBF5E6;color:#211a14;font:16px/1.55 system-ui,sans-serif}main{max-width:38rem;margin:12vh auto;padding:2rem}h1{font:600 1.55rem Georgia,serif}button{padding:.7rem 1rem;border:1px solid #6f1818;background:#8f2323;color:white;font-weight:700;cursor:pointer}</style></head>
 <body><main><h1>${title}</h1><p>${message}</p>${withForm ? `<form method="post"><button type="submit">Unsubscribe</button></form>` : ""}</main></body></html>`;
 }
@@ -76,7 +76,7 @@ export async function handleUnsubscribe(
   if (req.method === "GET") {
     return new Response(page(
       "Unsubscribe from product updates",
-      "You will get no more emails about new features. Notices about your account are still sent.",
+      "You will get no more SettlementForge emails about new features. Notices about your account are still sent.",
       true,
     ), { status: 200, headers: headers(req, "text/html; charset=utf-8") });
   }

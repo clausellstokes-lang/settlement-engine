@@ -625,16 +625,17 @@ export const createAuthSlice = (set, get) => ({
           try {
             if (typeof localStorage !== 'undefined' && !localStorage.getItem(flag)) {
               localStorage.setItem(flag, '1');
+              const isNew = Date.now() - Date.parse(user.created_at) < 86400000; // a new account's first sign-in alone, not each browser's
               // Lazy-import the lifecycle helper to avoid pulling
               // emailLifecycle into the critical auth bundle.
-              import('../lib/emailLifecycle.js').then(({ notifyWelcome }) => {
+              if (isNew) import('../lib/emailLifecycle.js').then(({ notifyWelcome }) => {
                 notifyWelcome({ displayName: displayName || 'there' });
               }).catch(() => { /* swallow — never block auth */ });
 
               // Tier 8.8 — fire SIGNUP_COMPLETED + (if applicable)
               // SIGNUP_AFTER_ANON. We piggyback on the same first-
               // signin-per-user flag so this fires once per account.
-              if (Date.now() - Date.parse(user.created_at) < 86400000) import('../lib/analytics.js').then(({ Funnel }) => { // a new account's first sign-in alone
+              if (isNew) import('../lib/analytics.js').then(({ Funnel }) => { // a new account's first sign-in alone
                 Funnel.signupCompleted({ userId: user.id });
               }).catch(() => { /* never block auth */ });
             }

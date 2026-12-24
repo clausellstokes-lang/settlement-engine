@@ -81,7 +81,7 @@ describe('K4: the phone Filters row', () => {
     expect(trigger.getAttribute('aria-controls')).toBe('library-filter-panel');
     expect(trigger.compareDocumentPosition(panel) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Needs attention' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Saved' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Not canon' })).toBeTruthy();
     fireEvent.click(trigger);
     expect(screen.queryByTestId('library-filter-panel')).toBeNull();
   });

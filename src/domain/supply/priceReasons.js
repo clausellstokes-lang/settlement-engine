@@ -7,7 +7,7 @@
  *   short, makers, much   the entry's own ware: there is too little of it; few hands here make it; there is more of it than needed
  *   much:<ware>           more of this ware than needed
  *   outside, outside:<ware>   it comes from outside, or this ware that it takes does
- *   few, many             institutions here that offer such a service, against a middle place of the size
+ *   few:<kind>, many:<kind>   too few or too many institutions here offer services of this kind (data/serviceKinds.js), against a middle place of the size
  *   want:<crisis>, want:<crisis>:<ware>   the crisis makes people ask for more of it, or of this ware
  *   idle:<crisis>         the crisis makes people ask for less of it
  *   fewer:<crisis>, more:<crisis>   the crisis leaves fewer hands, or brings more

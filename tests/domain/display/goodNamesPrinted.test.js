@@ -42,10 +42,12 @@ const IMPORTERS = [
   'src/components/admin/usage/pickedNames.js', // the developer page (USAGE 1): a picked good, by the name printed
   // the changing pages: what a change adds and takes, and the names a settlement holds; the Compendium's own lists; the kinds of goods, A to Z
   'src/components/townPages/changeSummary.js', 'src/components/townPages/heldNames.js',
+  'src/components/townPages/TownResourcesPage.jsx', // PLACE: what a resource gives, by the name printed
   'src/components/changeLog/changeFacts.js', // the maker's change log: a good that came or went, by the name printed (CHRONICLE 1)
   'src/components/compendium/CatalogTabs.jsx', 'src/components/compendium/customContentPrinted.js', 'src/domain/display/goodKinds.js',
   // LISTS 2, Part 9: these two sort their goods by the name printed
   'src/components/new/tabs/EconomicsTab.jsx', 'src/components/new/tabs/RelationshipsTab.jsx',
+  'src/components/new/tabs/economicsView.js', // the rolls stand A to Z by the name they print
   'src/components/new/tabs/ResourcesTab.jsx', // what a resource's chain ends in, by the name printed
   // LINKS 2, point B: the goods a house's entry says need it, by the name printed
   'src/domain/display/houseWork.js',

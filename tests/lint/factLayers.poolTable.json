@@ -18,8 +18,8 @@
    "src": "map:inferred"
   },
   "DS-CND-1::DIRECTION: easing · CRISIS: famine": {
-   "layer": 2,
-   "src": "map:inferred"
+   "layer": 3,
+   "src": "placed: a line of it states a price, a layer-2 fact (GOODS 4)"
   },
   "DS-CND-1::DIRECTION: easing · CRISIS: indebted": {
    "layer": 2,
@@ -70,8 +70,8 @@
    "src": "map:inferred"
   },
   "DS-CND-1::DIRECTION: easing · CRISIS: under_siege": {
-   "layer": 2,
-   "src": "map:inferred"
+   "layer": 3,
+   "src": "placed: a line of it states a price, a layer-2 fact (GOODS 4)"
   },
   "DS-CND-1::DIRECTION: easing · CRISIS: wartime": {
    "layer": 2,
@@ -146,8 +146,8 @@
    "src": "map:inferred"
   },
   "DS-CND-1::DIRECTION: worsening · CRISIS: famine": {
-   "layer": 2,
-   "src": "map:measured"
+   "layer": 3,
+   "src": "placed: a line of it states a price, a layer-2 fact (GOODS 4)"
   },
   "DS-CND-1::DIRECTION: worsening · CRISIS: indebted": {
    "layer": 2,
@@ -2830,8 +2830,8 @@
    "src": "map:inferred"
   },
   "DS-STR-1::FAMINE": {
-   "layer": 2,
-   "src": "map:inferred"
+   "layer": 3,
+   "src": "placed: a line of it states a price, a layer-2 fact (GOODS 4)"
   },
   "DS-STR-1::INDEBTED TO AN OUTSIDE POWER": {
    "layer": 2,

@@ -230,7 +230,7 @@ export function registerAuthIntentHandlers({ registerHandler, INTENTS }) {
     const lineRaised = new Promise((resolve) => { raiseLine = () => resolve(undefined); });
     try {
       const result = await savesService.save({
-        name: payload.name || 'Untitled Settlement',
+        name: payload.name || 'Untitled settlement',
         tier: payload.tier || 'unknown',
         settlement: payload.settlement,
         config: payload.config || null,

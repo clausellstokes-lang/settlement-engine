@@ -291,7 +291,7 @@ describe('title= ratchet — native OS tooltips are a shrink-only census', () =>
   // from native OS tooltips. 510 → 494.
   //
   // ADMIN OBLIGATIONS FOLD: AdminPanel's eight internal Section headings now
-  // use the semantic `heading` prop. The new Operational Obligations surface
+  // use the semantic `heading` prop. The new operational obligations surface
   // exposed that this local presentation API still looked like native tooltip
   // syntax to the census; migrating the complete internal API keeps the source
   // distinction honest instead of exempting one new title. 494 → 487.

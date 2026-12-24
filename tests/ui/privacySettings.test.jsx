@@ -84,7 +84,7 @@ describe('PrivacySettings — the silent research disclosure', () => {
 
   // NEW WORDS 13, row 985: the one switch that starts on says so, but not where "Do Not Track" has it off.
   test('product analytics says that it is on, except where the browser says "Do Not Track"', () => {
-    const line = 'Which features are used and where people get stuck, under a pseudonym and without cookies.';
+    const line = 'Which features and settings are used, which kinds of settlement are made, and where people get stuck, under a pseudonym and without cookies.';
     render(<PrivacySettings />);
     expect(screen.getByText(`${line} It is on until you turn it off.`)).toBeTruthy();
     cleanup();

@@ -137,7 +137,7 @@ describe('the list and its acts', () => {
     tick('BenOfTheHill: Your crisis');
     tick('SettlementForge: A note about your gallery item');
     await press('Delete');
-    question = screen.getByRole('group', { name: 'Delete 3 messages?' });
+    question = screen.getByRole('group', { name: 'Delete the 3 you selected?' });
     expect(question.textContent).toContain('Only your copies go.');
     await press(within(question).getByRole('button', { name: 'Delete' }));
     expect(mail.setMyMailState.mock.calls).toEqual([['person', ['t1', 't2'], 'deleted'], ['site', ['direct-1'], 'deleted']]);
@@ -222,14 +222,14 @@ describe('a conversation', () => {
     expect(lastState(mail)).toEqual(['person', ['t1'], 'deleted']);
   });
 
-  it('"Block" asks by name, says "Blocked.", and no more can be written there', async () => {
+  it('"Block" asks by name, says how to write again, and no more can be written there', async () => {
     const mail = await thread();
     await press('Block');
     const question = screen.getByRole('group', { name: 'Block BenOfTheHill?' });
-    expect(question.textContent).toContain("They can't write to you any more, and they aren't told.");
+    expect(question.textContent).toContain("Neither of you can write to the other, and they are not told.");
     await press(within(question).getByRole('button', { name: 'Block' }));
     expect(mail.blockPersonInMail).toHaveBeenCalledWith('t1');
-    expect(screen.getByText('Blocked.')).toBeTruthy();
+    expect(screen.getByText('You blocked BenOfTheHill. To write again, unblock them at the foot of Messages.')).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'Reply' })).toBeNull();
     expect(screen.queryByRole('button', { name: 'Block' })).toBeNull();
   });
@@ -250,13 +250,13 @@ describe('a conversation', () => {
     await thread({}, { reportPrivateMessage: refuse('mail_limit_report') });
     await press('Report');
     await press('Send report');
-    expect(screen.getByRole('alert').textContent).toBe("That's a lot in one hour. Try again later.");
+    expect(screen.getByRole('alert').textContent).toBe('The report was not sent: too many this hour. Try again later.');
     expect(button('Send report')).toBeTruthy();
   });
 
   it('a person who gets nothing any more: one sentence, no Reply', async () => {
     await thread({ canWrite: false });
-    expect(screen.getByText("This person can't receive messages right now.")).toBeTruthy();
+    expect(screen.getByText("This person cannot receive messages right now.")).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'Reply' })).toBeNull();
   });
 
@@ -264,12 +264,12 @@ describe('a conversation', () => {
     await thread({ waits: true, canWrite: false });
     expect(screen.getByText('You can write again once BenOfTheHill answers.')).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'Reply' })).toBeNull();
-    expect(screen.queryByText(/can't receive messages/)).toBeNull();
+    expect(screen.queryByText(/cannot receive messages/)).toBeNull();
   });
 
   it('one written to by their public name: the line above the actions, and Reply; blocked, neither', async () => {
     await thread({ byName: true });
-    const line = screen.getByText("BenOfTheHill found you by your public name and can't write again until you answer.");
+    const line = screen.getByText("BenOfTheHill found you by your public name and cannot write again until you answer.");
     expect(line.compareDocumentPosition(button('Reply')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     await press('Back to messages');
     cleanup();
@@ -337,7 +337,7 @@ describe('writing', () => {
     const to = screen.getByLabelText('To');
     fireEvent.change(to, { target: { value: 'SF-0000000' } });
     await act(async () => { fireEvent.submit(to.closest('form')); }); // Enter, as Find
-    expect(screen.getByRole('alert').textContent).toBe("No one found. Check the spelling. Some people don't take messages.");
+    expect(screen.getByRole('alert').textContent).toBe("No one found. Check the spelling. Some people do not take messages.");
     fireEvent.change(to, { target: { value: 'SF-1234567' } });
     expect(screen.queryByRole('alert')).toBeNull();
     await press('Find');
@@ -348,19 +348,19 @@ describe('writing', () => {
   });
 
   it('the send that finds nobody reads the lookup\'s sentence, letter for letter', () => {
-    expect(refusalWords('mail_not_found')).toBe("No one found. Check the spelling. Some people don't take messages.");
+    expect(refusalWords('mail_not_found')).toBe("No one found. Check the spelling. Some people do not take messages.");
   });
 
   it.each([
-    ['mail_off', 'You\'ve chosen “No one” under “Who can write to you”. Choose another to write.'],
-    ['mail_wait', "You've already written to this person. You can write again once they answer."],
-    ['mail_closed', "This person can't receive messages right now."],
-    ['mail_limit_new', "You've written to 10 new people in a day. Try again tomorrow."],
-    ['mail_limit', "That's a lot in one hour. Try again later."],
+    ['mail_off', '“Who can write to you” is set to “No one”, so you cannot write either. Change it at the foot of Messages.'],
+    ['mail_wait', "You have already written to this person. You can write again once they answer."],
+    ['mail_closed', "This person cannot receive messages right now."],
+    ['mail_limit_new', "Your message was not sent: 10 new people in 24 hours is the limit. Try again later."],
+    ['mail_limit', 'Your message was not sent: too many this hour. Try again later.'],
     ['mail_body', 'Write a message of 5,000 characters or fewer.'],
     ['mail_subject', 'Write a subject of 80 characters or fewer.'],
-    ['mail_gone', "Your message wasn't sent. Try again."],
-    ['other', "Your message wasn't sent. Try again."],
+    ['mail_gone', 'This conversation is gone, so nothing was sent.'],
+    ['other', "Your message was not sent. Try again."],
   ])('refused with %s, it says so and keeps every word written', async (code, sentence) => {
     await write({ sendPrivateMessage: refuse(code) });
     await fill();
@@ -415,10 +415,10 @@ describe('writing', () => {
     await type('<p>Half a thought</p>');
     await press('Cancel');
     const question = screen.getByRole('group', { name: 'Leave this page?' });
-    await press(within(question).getByRole('button', { name: 'Keep editing' }));
+    await press(within(question).getByRole('button', { name: 'Keep writing' }));
     expect(editor().textContent).toBe('Half a thought');
     await press('Cancel');
-    await press('Discard changes');
+    await press('Discard message');
     expect(screen.queryByRole('textbox', { name: 'Message' })).toBeNull();
     expect(names()).toHaveLength(4);
   });
@@ -477,9 +477,9 @@ describe('the foot', () => {
     expect(screen.getByText('Only people who have your account ID can start a conversation with you.')).toBeTruthy();
     await press(no);
     expect(mail.setMyMailFrom).toHaveBeenLastCalledWith('nobody');
-    expect(screen.getByText("No one can find you or write to you, and you can't write to anyone. SettlementForge can still write to you.")).toBeTruthy();
+    expect(screen.getByText("No one can find you or write to you, and you cannot write to anyone. SettlementForge can still write to you.")).toBeTruthy();
     await press('Write a message');
-    expect(screen.getByRole('alert').textContent).toBe('You\'ve chosen “No one” under “Who can write to you”. Choose another to write.');
+    expect(screen.getByRole('alert').textContent).toBe('“Who can write to you” is set to “No one”, so you cannot write either. Change it at the foot of Messages.');
     await press(anyone);
     expect(mail.setMyMailFrom).toHaveBeenLastCalledWith('anyone');
     expect(screen.queryByRole('alert')).toBeNull();
@@ -497,7 +497,6 @@ describe('the foot', () => {
     vi.stubGlobal('navigator', { ...navigator, clipboard: { writeText } });
     await open();
     expect(screen.getByText('SF-7654321')).toBeTruthy();
-    expect(screen.getByText('Give it to people who should be able to write to you.')).toBeTruthy();
     await press('Copy');
     expect(writeText).toHaveBeenCalledWith('SF-7654321');
     expect(button('Copied')).toBeTruthy();
@@ -582,7 +581,7 @@ describe('what is counted', () => {
 });
 
 describe('the pause', () => {
-  const LINE = "You can't send private messages until your ticket SF-000123 is resolved.";
+  const LINE = "You cannot send private messages until your ticket SF-000123 is resolved.";
   const settings = (paused, over = {}) => vi.fn().mockResolvedValue({ messagesFrom: 'anyone', accountId: 'SF-7654321', publicName: 'Ann_Writes', paused, ...over });
   const none = (...words) => { for (const w of words) expect(screen.queryByRole('button', { name: w })).toBeNull(); };
   const lines = () => screen.queryAllByRole('status').filter((el) => el.textContent === LINE);
@@ -590,7 +589,7 @@ describe('the pause', () => {
   const stands = async () => {
     expect(lines()).toHaveLength(1);
     toTicket.mockClear();
-    await press('Open the ticket');
+    await press('See your tickets');
     expect(toTicket).toHaveBeenCalledTimes(1);
   };
 
@@ -666,7 +665,7 @@ describe('the pause', () => {
     await open();
     await press('Write a message');
     expect(button('Find')).toBeTruthy();
-    expect(screen.queryByRole('button', { name: 'Open the ticket' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'See your tickets' })).toBeNull();
   });
 });
 
@@ -700,11 +699,11 @@ describe('opened by an address that carries a public name', () => {
 
   it('nobody found says so; with "No one" chosen it says what to choose; a thing that is no public name opens the list', async () => {
     await open(mailBox(ALL), 'marrowquill');
-    expect(screen.getByRole('alert').textContent).toBe("No one found. Check the spelling. Some people don't take messages.");
+    expect(screen.getByRole('alert').textContent).toBe("No one found. Check the spelling. Some people do not take messages.");
     cleanup();
     window.history.replaceState(null, '', '/account?section=messages&to=marrowquill');
     await open(mailBox(ALL, { getMyMailSettings: vi.fn().mockResolvedValue({ messagesFrom: 'nobody', accountId: 'SF-7654321', publicName: 'Ann_Writes' }) }), 'marrowquill');
-    expect(screen.getByRole('alert').textContent).toBe('You\'ve chosen “No one” under “Who can write to you”. Choose another to write.');
+    expect(screen.getByRole('alert').textContent).toBe('“Who can write to you” is set to “No one”, so you cannot write either. Change it at the foot of Messages.');
     cleanup();
     window.history.replaceState(null, '', '/');
     await open(mailBox(ALL), 'SF-1234567');
@@ -766,10 +765,10 @@ describe('the browser\'s Back', () => {
     await type('<p>Half a thought</p>');
     await walk();
     const question = () => screen.getByRole('group', { name: 'Leave this page?' });
-    await press(within(question()).getByRole('button', { name: 'Keep editing' }));
+    await press(within(question()).getByRole('button', { name: 'Keep writing' }));
     expect(editor().textContent).toBe('Half a thought');
     await walk();
-    await press(within(question()).getByRole('button', { name: 'Discard changes' }));
+    await press(within(question()).getByRole('button', { name: 'Discard message' }));
     await settled();
     expect(names()).toHaveLength(4);
     expect(here().n).toBe(0);
@@ -781,7 +780,7 @@ describe('the browser\'s Back', () => {
     await press('Reply');
     await type('<p>Half an answer</p>');
     await walk();
-    await press(within(screen.getByRole('group', { name: 'Leave this page?' })).getByRole('button', { name: 'Discard changes' }));
+    await press(within(screen.getByRole('group', { name: 'Leave this page?' })).getByRole('button', { name: 'Discard message' }));
     await settled();
     expect(names()).toHaveLength(4);
   });

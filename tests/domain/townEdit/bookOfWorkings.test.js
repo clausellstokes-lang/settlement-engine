@@ -34,7 +34,7 @@ function cutAnswer(save, change) {
 }
 
 describe('the book of workings', () => {
-  it('each of the eight kinds: with a book, whole or cut after every working, the answer is the door\'s own', () => {
+  it('each of the ten kinds: with a book, whole or cut after every working, the answer is the door\'s own', () => {
     for (const [settlement, change] of everyKind(town)) {
       const save = savedRow(settlement);
       const own = JSON.stringify(applyTownChange(save, change));

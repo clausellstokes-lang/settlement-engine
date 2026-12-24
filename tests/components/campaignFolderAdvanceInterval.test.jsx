@@ -48,8 +48,8 @@ describe('CampaignFolder — the Library advances nothing (owner, 2026-11-10)', 
     vi.stubEnv('VITE_LAUNCH_CONTROLS_SHOWN', 'true');
     renderFolder();
     // The keep-side: the header rendered (rename, delete, books and export).
-    expect(screen.getByRole('button', { name: 'Rename campaign' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Delete campaign' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Rename Test Realm' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Delete Test Realm' })).toBeTruthy();
     expect(screen.getByRole('button', { name: /Books and export/ })).toBeTruthy();
     // The negative, by each removed control's own anchor.
     expect(screen.queryByLabelText('Advance interval')).toBeNull();

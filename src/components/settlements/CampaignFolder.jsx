@@ -341,14 +341,14 @@ export function CampaignFolder({
               </div>
             )}
             {/* One form for both lines (second pass, row 807): the settlement row's own. */}
-            {!phone && <Button variant="ghost" size="sm" aria-label="Rename campaign" onClick={() => { setEditing(true); setEditDraft(realmNameOf(campaign)); }}>Rename</Button>}
-            {!phone && <Button variant="ghost" size="sm" aria-label="Delete campaign" aria-pressed={confirmDelete} onClick={() => setConfirmDelete(!confirmDelete)} style={{ color:swatch.danger }}>Delete</Button>}
+            {!phone && <Button variant="ghost" size="sm" aria-label={`Rename ${realmNameOf(campaign)}`} onClick={() => { setEditing(true); setEditDraft(realmNameOf(campaign)); }}>Rename</Button>}
+            {!phone && <Button variant="ghost" size="sm" aria-label={`Delete ${realmNameOf(campaign)}`} aria-pressed={confirmDelete} onClick={() => setConfirmDelete(!confirmDelete)} style={{ color:swatch.danger }}>Delete</Button>}
           </div>
         )}
         {/* THE FOLD (L9): the same control, its word and its spoken name as before, at the head's right end with the
             site's mark after its word (open: the down-pointing triangle; folded: the up-pointing one). */}
         <span style={{ marginLeft:'auto', display:'inline-flex' }}>
-          <Button variant="ghost" size="sm" aria-label={collapsed ? 'Expand campaign' : 'Collapse campaign'} aria-expanded={!collapsed}
+          <Button variant="ghost" size="sm" aria-label={`${collapsed ? 'Expand' : 'Collapse'} ${realmNameOf(campaign)}`} aria-expanded={!collapsed}
             onClick={() => toggleCollapsed(campaign.id)}>
             {collapsed ? 'Expand ▴' : 'Collapse ▾'}
           </Button>

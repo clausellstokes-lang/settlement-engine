@@ -37,7 +37,7 @@ import { shownOperations } from '../../lib/underDevelopmentOperations.js';
 import { compendiumOperationsShown } from '../../lib/compendiumOperationsGate.js';
 import { purchasesOpen, surveyorButtonShown } from '../../lib/launchGate.js';
 import { FREE_SAVE_LIMIT } from '../../config/tierFacts.js';
-import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
+import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx'; import { POWERS_PAGE_OPEN } from '../townPages/powersPageOpen.js';
 
 // ── Presentational helpers ───────────────────────────────────────────────────
 // THE SITE GRAMMAR (SITE-PAGE ABOUT, the seventeenth chair, 2026-12-08): the page is
@@ -101,7 +101,7 @@ export default function AboutManifesto() {
       <Band id={anchorFor('premise')} title="Built from causes">
         <p>Your players burn the granary. In most games nothing comes of it: the fire was a scene, and the scene is over.</p>
         <p>Here you know what the fire cost, because the dossier says what the granary was worth. It could feed the town for months behind a shut gate. Without it, the town has what is in its kitchens, and that lasts weeks.</p>
-        <p>Now add a famine. The harvest fails, so the town grows poor and unsafe, until few still accept its council’s right to rule. The merchants who hold the last of the grain grow stronger.</p>
+        <p>Now add a famine. The harvest fails, so the town grows poor and unsafe, until few still accept its council’s right to rule. The people who hold the last of the grain become a power of their own, the Grain Holders.</p>
         <p>Nobody wrote that chain. It falls out of the same rules that built the town.</p>
       </Band>
 
@@ -124,8 +124,7 @@ export default function AboutManifesto() {
       </Band>
 
       <Band id={anchorFor('ai')} title="Where the AI fits">
-        <p>In the telling, and only if you ask. The forging uses no AI, and the dossier is whole without any.</p>
-        <p>From that dossier, AI writes the narration: the same town, told for the table. You can remove it. The text as forged stays beside it, and you choose which to read and which to share.{purchasesOpen() ? '' : ' Narration opens at launch, when purchases do.'}</p>
+        <p>In the telling, and only if you ask. From the finished dossier, AI writes the narration: the same town, told for the table. You can remove it. The text as forged stays beside it, and you choose which to read and which to share.{purchasesOpen() ? '' : ' Narration opens at launch, when purchases do.'}</p>
         {surveyorButtonShown() && <p>The Surveyor is the AI you ask about a settlement. It answers from the settlement’s own facts.</p>}
       </Band>
 
@@ -133,9 +132,9 @@ export default function AboutManifesto() {
         <p>You can make up a town in an evening. The work is in keeping it: who ran the mill and what she wanted, still to hand when the party doubles back a year later.</p>
         <p>A saved settlement does the remembering, and a free account keeps {FREE_SAVE_LIMIT} of them. Your own notes stay with it, the burned granary among them.</p>
         <p>When you come back to one, “Foundations” sums the place up in {CD.causal.variableCount} measures, from its food to its law and order. Each has one word, such as “Strained”, and the weakest come first.</p>
-        <p>You can change it too, though not on a phone: rename it and anyone in it, add or delete a person, put its story in your own words. Add or take out an institution, a trade good or a crisis, and you see what else that changes before you save.</p>
+        <p>You can change it too, though not on a phone: rename it and anyone in it, add or delete a person, put its story in your own words. Add or remove an institution, a trade good or a crisis{POWERS_PAGE_OPEN ? ', or choose who rules' : ''}, and you see what else that changes before you save.</p>
         <h3>At the table</h3>
-        <p>Behind most of a town’s doors is a named person who wants something, from the granary reeve to the tavern keeper. Ask where the smith’s iron comes from, or who holds power and who opposes them, and there is an answer. Whichever way your players turn, type the person, place or service they ask for: if the town has it, the dossier finds it.</p>
+        <p>Behind most of a town’s doors is a named person who wants something, from the granary keeper to the senior priestess. Ask where the smith’s iron comes from, or who holds power and who opposes them, and there is an answer. Whichever way your players turn, type the person, place or service they ask for: if the town has it, the dossier finds it.</p>
         <p>When a settlement lacks what a player looks for, the gap is part of the settlement. This town has no one to lift a curse, because none of its institutions can. So the party must ask who can, how far away they live, and what the help will cost.</p>
         <p>Hand your players the settlement. A private link opens their page: the settlement as a visitor knows it, with its trade, its services, who governs and the faces worth knowing. Your secrets are left out.</p>
       </Band>

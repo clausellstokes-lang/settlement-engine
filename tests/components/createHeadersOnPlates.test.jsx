@@ -159,7 +159,7 @@ describe('the configuration before generation: no bare text on the painting', ()
       'Forge a settlement',
       'Archetype',
       'Foundations',
-      'Institutions, services and trade', 'Nothing forced or excluded',
+      'Institutions, services and exports', 'Nothing forced or excluded',
       'Place in a campaign', 'Your choices',
     ]) {
       expect(visited, `the render never drew "${must}"`).toContain(must);

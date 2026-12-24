@@ -173,7 +173,7 @@ describe('a press the server does not answer', () => {
 
   test('each other failure has its own line, and what is chosen stays', async () => {
     for (const [status, reply, line] of /** @type {Array<[number, any, string]>} */ ([
-      [429, { error: 'rate_limited' }, 'Too many changes were made from here. Wait a while, then press it again.'],
+      [429, { error: 'rate_limited' }, 'Too many changes were made. Wait a while, then press it again.'],
       [401, { error: 'sign_in_required' }, 'You are signed out. Sign in, then try again.'],
       [403, { error: 'Account is not active' }, 'Account not active. The settlement is unchanged. If this is wrong, write to Support.'],
       [413, { error: 'payload_too_large' }, 'This settlement is too large to change here. Trying again meets the same limit.'],

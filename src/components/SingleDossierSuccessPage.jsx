@@ -285,7 +285,7 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
             href={supportMailto('Dossier PDF not confirmed')}
             className="sg-btn sg-btn--main"
           >
-            Email support
+            Email Support
           </a>
           {isSignedIn ? (
             <a href={viewToPath('settlements')} className="sg-btn sg-btn--plain">Go to Library</a>
@@ -311,7 +311,7 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
         </Button>
         </div>
         <p style={{ margin: `${SP.md}px auto 0`, maxWidth: 420, fontSize: proseFontSize(FS.xs, mobile), color: MUTED }}>
-          If this keeps failing, <a href={supportMailto('Dossier PDF not confirmed')} style={{ fontWeight: 600 }}>email support</a>.
+          If this keeps failing, <a href={supportMailto('Dossier PDF not confirmed')} style={{ fontWeight: 600 }}>email Support</a>.
         </p>
       </Sheet>
     );
@@ -345,7 +345,7 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
         fontSize: FS.lg, color: BODY, lineHeight: 1.55,
       }}>
         <strong style={{ fontStyle: 'normal' }}>{settlementName}</strong>{' '}
-        is yours, and its PDF is downloading.
+        is yours.
       </p>
 
       {/* Download actions */}

@@ -69,7 +69,7 @@ export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, 
       const { newSettlementMapEdits } = await import('../../domain/townMap/mapEdits.js');
       const minted = settlement.mapEdits ? settlement : { ...settlement, mapEdits: newSettlementMapEdits() };
       const payload = {
-        name: minted.name || 'Untitled Settlement',
+        name: minted.name || 'Untitled settlement',
         tier: minted.tier || 'unknown',
         settlement: minted,
         config: minted._config || null,
@@ -135,7 +135,7 @@ export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, 
         // the notes typed on this settlement ride with it (row 1154): the save after the sign-in writes them
         const words = useNotesDraft.getState().drafts[draftKeyOf(settlement)];
         setPending(INTENTS.SAVE_SETTLEMENT, {
-          name: minted.name || 'Untitled Settlement',
+          name: minted.name || 'Untitled settlement',
           tier: minted.tier || 'unknown',
           settlement: minted,
           config: minted._config || null,

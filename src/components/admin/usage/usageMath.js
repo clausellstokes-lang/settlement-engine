@@ -70,7 +70,7 @@ export const speedName = (code) => own(CODES.speeds, code) || bare(code);
 export const STEP_NAMES = Object.freeze({ visit: 'Visited', forged: 'Forged a settlement', saved: 'Saved one', shared: 'Shared one', came_back: 'Came back' });
 export const FIELD_NAMES = Object.freeze({
   size: 'Size', culture: 'Culture', crisis: 'Crisis', trade_route: 'Trade route', population: 'Population', terrain: 'Terrain', magic: 'Magic',
-  monsters: 'Monster threat', prosperity: 'Prosperity', priorities: 'Priorities', age: 'Age', content: 'Themes', neighbour: 'Neighbour', resources: 'Nearby resources',
+  monsters: 'Regional threat', prosperity: 'Prosperity', priorities: 'Priorities', age: 'Age', content: 'Themes', neighbour: 'Neighbour', resources: 'Nearby resources',
 });
 /** The settings that can be put together, as the page lists them, and what is asked for first. */
 export const TOGETHER = Object.freeze(['size', 'terrain', 'culture', 'trade_route', 'crisis', 'monsters', 'magic', 'priorities', 'age', 'content', 'neighbour', 'resources']);

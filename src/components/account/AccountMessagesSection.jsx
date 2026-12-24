@@ -162,7 +162,7 @@ function MessagesPage({ onReply, onTicket, to }) {
   return (
     <div className="mail">
       <div className="mail-top">
-        <div role="group" aria-label="Messages" className="mail-choices">
+        <div role="group" aria-label="Messages" className="mail-choices" data-blot-set="">
           {FOLDERS.map((f) => (
             <Choice key={f} on={folder === f} label={f === 'inbox' ? unreadMessagesLabel(W.inbox, unreadCount) : undefined}
               onClick={() => { if (f !== folder) go({ folder: f, source: null }); }}>
@@ -176,7 +176,7 @@ function MessagesPage({ onReply, onTicket, to }) {
         }}>{W.write}</Button>
       </div>
       {folder !== 'sent' && (
-        <div role="group" aria-label={W[/** @type {'inbox'|'archive'} */ (folder)]} className="mail-choices">
+        <div role="group" aria-label={W[/** @type {'inbox'|'archive'} */ (folder)]} className="mail-choices" data-blot-set="">
           <Choice on={source === null} onClick={() => go({ source: null })}>{W.all}</Choice>
           {SOURCES.map((s) => (
             <Choice key={s} on={source === s} label={folder === 'inbox' ? unreadMessagesLabel(W[s], numbers[s]) : undefined} onClick={() => go({ source: s })}>

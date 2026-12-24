@@ -219,15 +219,15 @@ const AUTONOMY_LABELS = {
 const THE_POWERS = [
   { label: 'Arcane', reading: 'The settlement’s wizards and their towers.' },
   { label: 'Artisans', reading: 'The workshops and their guilds.' },
-  { label: 'Elders, or Officials from a town up', reading: 'The heads of the old households; in a town or a city, those who keep its books, laws and streets. They hold the seat where no other power does.' },
+  { label: 'Elders and Officials', reading: 'Elders, in a village or smaller: the heads of the old households. Officials, in a town or larger: those who keep its books, laws and streets. Either holds the seat where no other power does.' },
   { label: 'Merchants', reading: 'Those who own the trade.' },
   { label: 'Military', reading: 'The garrison, the guard, or another armed force.' },
   { label: 'Nobility', reading: 'The families who own the land: the Manor in a village, the Gentry in a town.' },
-  { label: 'Occupiers', reading: 'A force from outside that holds the settlement, for as long as it does.' },
+  { label: 'The Occupiers', reading: 'A force from outside that holds the settlement, for as long as it does.' },
   { label: 'Organized Crime', reading: 'The gangs and the criminal houses.' },
   { label: 'Religion', reading: 'The temples and their clergy.' },
 ];
-const POWERS_NOTE = 'Nine powers can hold the seat. Strength and legitimacy decide which one does, and each has its own ways to govern.';
+const POWERS_NOTE = 'Nine powers can hold the seat. The strongest often does, but not always. Whoever held it before may keep it even when another has grown stronger, because people are used to them or still trust them. A crisis can raise a power of its own while it lasts, such as the Grain Holders in a famine.';
 const GOVERNANCE_LABELS = [
   { label: 'Anxious', reading: 'People fear the sickness more than they heed orders.' },
   { label: 'Critical', reading: 'Under siege.' },
@@ -283,15 +283,15 @@ const TRANSFER_CAUSE_READINGS = {
 const POWER_STRUCTURE_NOTE = 'The seat can pass from one power to another in one of these ways.';
 // The governments (ONE 15): each power that can hold the seat, with its ways of ruling and their names by size, read from the
 // grid (`src/data/governmentGrid.js`), never typed again. The rows are authored here only for the powers' printed names.
-const GOVERNMENTS_NOTE = 'The strongest power often holds the seat, but not always. Whoever held it before keeps it while the people trust them, even when another power has grown stronger; that costs the ruler legitimacy.';
+const GOVERNMENTS_NOTE = 'How a power rules from the seat. A crown passes down in one family. An office is one person’s, chosen or appointed. A council rules together, an assembly by open vote, and a steward for an owner elsewhere. Organized Crime rules under the names the Elders and Officials use. While no heir is agreed, a Regency governs in the crown’s place.';
 const GOVERNING_POWERS = {
   nobility: 'Nobility', merchants: 'Merchants', religion: 'Religion', military: 'Military', mages: 'Arcane', artisans: 'Artisans',
   folk: 'Elders and Officials', occupiers: 'The Occupiers',
 };
 /** The two governments a crisis brings, each on the row of the one power it belongs to (R89), with when it stands. */
 const CRISIS_LINES = {
-  military: [{ name: 'War Council', when: 'while a siege, a war or monsters press' }],
-  religion: [{ name: 'Quarantine Council', when: 'while a plague does' }],
+  military: [{ name: 'War Council', when: 'During a siege or a war, unless a crown rules' }],
+  religion: [{ name: 'Quarantine Council', when: 'During a disease outbreak, unless a crown rules' }],
 };
 /** Each power's ways, each with its names and the sizes they stand at. */
 function governmentRows() {
@@ -522,7 +522,7 @@ export function buildCompendiumDataObject() {
     // source (never re-typed, so it can never disagree with the engine), each value's
     // effect string carrying its own name. Rank appends its authority lift (never re-typed).
     faith: {
-      authorship: 'There are no ready-made gods: each is your own, made in Custom content. What it is changes the settlements that worship it.',
+      authorship: 'There are no ready-made gods: each is your own, made in Custom content. Its nature changes the settlements that worship it.',
       axes: [
         { id: 'alignment', label: 'Alignment', lines: [
           DEITY_AXIS_EFFECTS.alignment.good.effect,

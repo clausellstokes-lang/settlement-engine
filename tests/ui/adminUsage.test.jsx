@@ -84,7 +84,8 @@ describe('each tab draws from the fixture', () => {
     expect(said[0]).toBe('Saving: 13% of tries failed or were refused, against 4.4% before.');
     expect(said).toContain('2 new errors, the most frequent: “Cannot read properties of undefined (reading \'seats\')” (38 times).');
     expect(said).toContain('Pricing: 62% of the visits that saw it ended there.');
-    expect(region('Day by day').textContent).toContain('Before this version most visits carried no ID.');
+    expect(region('Headline figures').textContent).toContain('Before the version that brought this page, most visits were not counted.');
+    expect(region('Day by day').textContent).not.toContain('most visits were not counted'); // said once a tab, at its head
   });
 
   test('a sentence of what stands out opens its table', async () => {
@@ -95,7 +96,7 @@ describe('each tab draws from the fixture', () => {
 
   test('What’s wrong: errors, reasons with their share, speed, events lost', async () => {
     await open('What’s wrong');
-    expect(screen.getByText(/2 kinds of error \(5 in all\) in the last 60 minutes, under the alert threshold of 8/)).toBeTruthy();
+    expect(screen.getByText(/2 kinds of error \(5 in all\) in the last hour. The alert goes off above 8 kinds/)).toBeTruthy();
     const reason = within(region('Reasons and kinds')).getByText('The limit of saves was reached').closest('tr');
     expect(reason.textContent).toBe('SavingThe limit of saves was reached628.5%');
     expect(within(region('Speed')).getByText('Opening a settlement').closest('tr').textContent).toContain('5.6 s');
@@ -131,7 +132,7 @@ describe('each tab draws from the fixture', () => {
 
   test('Forged: a table for each field, the size first', async () => {
     await open('Forged');
-    expect(screen.getAllByRole('table').map((t) => t.getAttribute('aria-label'))).toEqual(['Size', 'Culture', 'Crisis', 'Trade route', 'Magic', 'Monster threat', 'Population', 'Priorities', 'Prosperity', 'Terrain']);
+    expect(screen.getAllByRole('table').map((t) => t.getAttribute('aria-label'))).toEqual(['Size', 'Culture', 'Crisis', 'Trade route', 'Magic', 'Regional threat', 'Population', 'Priorities', 'Prosperity', 'Terrain']);
     // A value prints under its plain name, never as its code.
     expect(firstCells('Population')).toEqual(['500 to 1,999', '100 to 499', '2,000 to 9,999', '10,000 or more', 'Under 100']);
     expect(firstCells('Trade route')).toContain('Mountain pass');
@@ -141,14 +142,14 @@ describe('each tab draws from the fixture', () => {
   test('Money and AI: the calls and the engine’s line; no purchases while they are closed', async () => {
     await open('Money and AI');
     expect(region('AI').textContent).toContain('$9.41');
-    expect(screen.getByTestId('engine-generations-line').textContent).toMatch(/63 \/ 1,542/);
+    expect(screen.getByTestId('engine-generations-line').textContent).toMatch(/^Forging on the server: 63 calls today, 1,542 this month\. Failed or refused: \d+ today, \d+ this month\.$/);
     expect(region('Referrals').textContent).toContain('2026-12-14');
     expect(screen.queryByRole('region', { name: 'Purchases' })).toBeNull();
   });
 
   test('Server and the older panels', async () => {
     await open('Server');
-    expect(firstCells('Nightly and other jobs')).toEqual(['AI prices read again', 'Messages delivered', 'Accounts due for deletion', 'Old usage records deleted (monthly)', 'Usage cohorts of the day', 'Usage totals of the day', 'Old crash reports deleted', 'Credit balances checked', 'Warnings before saves are deleted']);
+    expect(firstCells('Nightly and other jobs')).toEqual(['AI prices read again', 'Messages delivered', 'Accounts due for deletion', 'Old usage records deleted (monthly)', 'Usage cohorts of the day', 'Usage totals of the day', 'Old crash reports deleted', 'Credit balances checked', 'Warnings before saved settlements are deleted']);
     await openTab('Accounts and support');
     expect(screen.getByText('the older panels')).toBeTruthy();
   });
@@ -169,7 +170,7 @@ describe('the filter bar', () => {
     await openTab('Server');
     await openTab('Forged');
     expect(asked('forged')).toHaveLength(1);
-    await press('Read again');
+    await press('Reload');
     expect(asked('forged')).toHaveLength(2);
   });
 
@@ -179,7 +180,7 @@ describe('the filter bar', () => {
       action: 'get_usage_report', report: 'jobs', from: '2026-11-24T00:00:00.000Z', to: '2026-12-24T00:00:00.000Z',
       filter: { account: null, device: null, version: null, staff: false }, compare: true,
     });
-    for (const name of ['Free', 'Founder', 'Phone', 'Include staff', 'Compare with the period before']) {
+    for (const name of ['Wanderer', 'Founder', 'Phone', 'Include staff', 'Compare with the period before']) {
       await act(async () => { fireEvent.click(screen.getByRole('checkbox', { name })); });
     }
     await act(async () => { fireEvent.change(screen.getByLabelText(/^Version/), { target: { value: 'a19da4ece1' } }); });
@@ -208,9 +209,9 @@ describe('the tables', () => {
 
   test('"Never used" names what has no row and leaves out what is closed', async () => {
     await open('What people do');
-    expect(region('Never used in this time').textContent).toContain('Nothing recorded in this time.');
+    expect(region('Never used in this time').textContent).toContain('Everything was used.');
     invoke.mockImplementation(async (_fn, { body }) => ({ data: { success: true, before: null, rows: body.report === 'tools' ? FIXTURE.tools.rows.filter((r) => r.act !== 'marks') : [] }, error: null }));
-    await press('Read again');
+    await press('Reload');
     expect(within(region('Never used in this time')).getAllByRole('row').slice(1).map((r) => r.textContent)).toEqual(['The bookmarkMarks']);
     expect(neverUsed([]).map((x) => `${x.tool}/${x.act}`)).toEqual(['bookmark/open', 'bookmark/undo', 'bookmark/marks', 'dossier_search/open', 'editing_page/open', 'editing_page/save']);
   });
@@ -238,7 +239,7 @@ describe('the tables', () => {
     const heads = () => within(region('Who comes back, by week')).getAllByRole('columnheader').map((h) => h.textContent);
     expect(heads()).toEqual(['Week of the first visit ↓', 'People', 'After a day', 'After 7 days']);
     invoke.mockImplementation(async (_fn, { body }) => ({ data: { success: true, before: null, rows: body.report === 'returns' ? [{ cohort: '2026-10-05', people: 9, day1: 2, day7: 1, day30: 1 }] : [] }, error: null }));
-    await press('Read again');
+    await press('Reload');
     expect(heads()).toContain('After 30 days');
   });
 
@@ -275,20 +276,20 @@ describe('the tables', () => {
     let answer;
     invoke.mockImplementation(() => new Promise((done) => { answer = done; }));
     await open('Forged');
-    expect(screen.getByText('Loading.')).toBeTruthy();
+    expect(screen.getByText('Loading this report…')).toBeTruthy();
     await act(async () => { answer({ data: { success: true, rows: [] }, error: null }); });
     expect(screen.getByText('Nothing recorded in this time.')).toBeTruthy();
     cleanup();
     invoke.mockImplementation(async () => ({ data: { error: 'Insufficient privileges' }, error: null }));
     await open('Forged');
-    expect(screen.getByRole('alert').textContent).toBe('This could not be loaded: Insufficient privileges.');
+    expect(screen.getByRole('alert').textContent).toBe('This report did not load. Press “Reload”.');
   });
 });
 
 describe('the staff gate', () => {
   test('a reader without the role is refused, and no report is asked for', async () => {
     await act(async () => { render(<AdminPanel />); });
-    expect(screen.getByText(/access denied/i)).toBeTruthy();
+    expect(screen.getByText(/only the settlementforge team can open this page/i)).toBeTruthy();
     expect(asked('headline')).toHaveLength(0);
   });
 });

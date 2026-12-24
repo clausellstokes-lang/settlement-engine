@@ -110,7 +110,14 @@ const withInstitution = (f, kind, want) => {
 };
 const otherKey = (keys, key) => keys.find((k) => k !== key);
 /** @type {Record<string, (f: any, atom: any, want: boolean) => any>} */
+/** The prices with one answer of them set; the rest as they stood, or as where every ware is at its usual price. */
+const withPrices = (f, over) => ({ ...f, prices: { dear: [], veryDear: [], cheap: [], dearFood: false, dearAny: false, steady: true, ...f.prices, ...over } });
 const PRESENCE_SETTER = {
+  // the prices (2026-12-24; `facts/prices.js`), declared by the state lines that state one: `dear: bread` and the three without a ware
+  dear: (f, a, want) => withPrices(f, { dear: want ? [a.key] : [] }),
+  'dear food': (f, _a, want) => withPrices(f, { dearFood: want }),
+  'dear any': (f, _a, want) => withPrices(f, { dearAny: want }),
+  'prices steady': (f, _a, want) => withPrices(f, { steady: want }),
   ...Object.fromEntries(['walls', 'palisade', 'gate', 'watch', 'militia', 'garrison', 'hospital', 'healer', 'mercenary']
     .map((k) => [k, (f, _a, want) => ({ ...f, defence: { ...f.defence, [k]: want } })])),
   market: (f, _a, want) => ({ ...f, market: want }),

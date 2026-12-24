@@ -22,7 +22,7 @@ import { useEffect, useRef, useState } from 'react';
 
 import ImageCropper from './ImageCropper.jsx';
 import Button from '../primitives/Button.jsx';
-import { validateImageFile, uploadGalleryCover } from '../../lib/imageUpload.js';
+import { validateImageFile, uploadGalleryCover, PICTURES_FULL } from '../../lib/imageUpload.js';
 import { BORDER, BORDER2, CARD, CARD_ALT, INK, BODY, GOLD, MUTED, RED, sans, FS, SP } from '../theme.js';
 import { t } from '../../copy/index.js';
 
@@ -77,8 +77,8 @@ export default function CoverImageField({ value = '', onChange, ownerId, settlem
       closeCropper();
       // Deliberately NO delete of the replaced URL: the published row may
       // still point at it until the parent persists this draft (see header).
-    } catch {
-      setError(t('errors.imageUploadFail')); // never the storage's own message (row 197)
+    } catch (e) {
+      setError(e?.message === PICTURES_FULL ? PICTURES_FULL : t('errors.imageUploadFail')); // never the storage's own message (row 197)
     } finally {
       setBusy(false);
     }

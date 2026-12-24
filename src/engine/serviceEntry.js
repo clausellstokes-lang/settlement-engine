@@ -62,6 +62,9 @@
  *     withWorkings                  book of workings laid round one call of the door
  *                                   (`houseWorking.js`); engine-generate's `townChange` op
  *                                   runs them for a build that carries no engine.
+ *   - placeChangeFault            — the closed lists and the limits of a changed place and of
+ *                                   a changed resource (`placeFit.js`): the op asks them of
+ *                                   the change before any work.
  *
  * ⚠ RESERVED SLOT — THE ADVANCE ENTRY (not implemented). The engine service's
  * second operation, advancing an existing settlement through time, will be
@@ -83,3 +86,4 @@ export { VANILLA_CONTENT_ENVIRONMENT } from '../domain/content/contentEnvironmen
 export { applyTownChange } from '../domain/townEdit/door.js';
 export { WORKING_KINDS } from '../domain/townEdit/crimeRule.js';
 export { withWorkings } from '../domain/townEdit/houseWorking.js';
+export { placeChangeFault } from '../domain/townEdit/placeFit.js';

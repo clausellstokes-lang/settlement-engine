@@ -29,6 +29,12 @@ describe('a smithy', () => {
   it('without ore, on an open road: its iron comes from outside', () => {
     expect(marksOf(town(['mine', 'blacksmith']))).toEqual({ blacksmith: ['bought', 'bar_iron'] });
   });
+  it('with its iron from here and only its charcoal from outside: nothing to say', () => {
+    const place = town(ALL, { grounds: { iron_deposits: 'sound' } });
+    const cold = { ...place, grounds: { iron_deposits: 'sound' } };
+    expect(goodsAccountOf(cold).goods.charcoal.from, 'positive control').toBeGreaterThan(0.9);
+    expect(marksOf(cold)).toEqual({});
+  });
   it('cut off, with ore enough for a part of the work: short', () => {
     expect(marksOf(town(ALL, { road: 'none', grounds: { iron_deposits: 'spent' } }))).toEqual({ smelter: ['short', 'iron_ore'], blacksmith: ['short', 'bar_iron'] });
   });
@@ -64,6 +70,9 @@ describe('the others', () => {
     const marks = marksOf(town(['town_walls', 'citizen_militia', 'town_hall', 'midwife'], { road: 'none' }));
     expect(Object.keys(marks)).toHaveLength(4);
     expect(new Set(Object.values(marks).map(([state]) => state))).toEqual(new Set(['short']));
+  });
+  it('and where all of it comes by an open road, nobody says they live by it', () => {
+    expect(marksOf(town(['town_walls', 'citizen_militia', 'town_hall', 'midwife']))).toEqual({});
   });
   it('craft guilds stand for many crafts: none of their wares stops them', () => {
     expect(marksOf(town(['craft_guilds_30_80'], { road: 'none' })).craft_guilds_30_80[0]).toBe('short');

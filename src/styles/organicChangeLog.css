@@ -12,6 +12,8 @@
 .lk-changes-page .lk-changes-range { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.5rem; font-size: var(--lk-t3); color: var(--_ink-body); margin: 0 0 0.3rem; }
 .lk-changes-page .lk-changes-date { display: inline-flex; align-items: baseline; gap: 0.5rem; }
 .lk-changes-page .lk-changes-field { display: inline-block; width: auto; min-height: 2.75rem; padding: 0.2rem 0; font-size: var(--lk-t3); font-style: normal; color: var(--_ink); }
+/* the kinds: "All" is so short that its blot would lie on the word beside it at the filters' usual gap */
+.lk-changes-page .lk-ledger-filters { gap: 0 1.8rem; }
 
 /* The day, in the kit's red small capitals, without the group label's rules. */
 .lk-changes-page .lk-changes-day { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--_rubric); margin: 1.1rem 0 0.2rem; }

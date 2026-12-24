@@ -133,7 +133,7 @@ function overviewPage(vm, { historyPrinted = true } = {}) {
     kv('Government', id.government || id.governmentType),
     kv('Prosperity', o.prosperity),
     inCrisisRow(o.prosperityInCrisis),
-    kv('Safety', statusCase(o.safety)),
+    kv('Safety', statusCase(o.safetyBand || o.safety)),
     kv('Outlook', o.viabilityVerdict ? humanize(o.viabilityVerdict) : null),
     o.stress.length ? md('', o.stress.length > 1 ? `## ${TONIGHT_COPY.crises}` : `## ${TONIGHT_COPY.crisis}`, o.stress.map(x =>
       `- **${esc(crisisNamePrinted(x.label) || 'Crisis')}**: ${esc(x.summary || '')}${x.hook ? ` *Hook: ${esc(x.hook)}*` : ''}`)) : null,
@@ -214,7 +214,7 @@ function npcQuickRefPage(vm, record = vm.raw) {
     '| --- | --- | --- | --- |',
     // E5 (TAIL-EXPORTS-JOURNAL batch 2): a person who holds no power prints no empty "Member of" cell, which read as a
     // label cut from its value; the journal's own mark for an empty cell (the Exploitation table's) says there is none.
-    npcs.map(n => `| ${esc(n.name)} | ${esc(callingOf(n, record) || '')} | ${n.factionLabel ? esc(n.factionLabel) : '—'} | ${esc(n.power || 0)} |`),
+    npcs.map(n => `| ${esc(n.name)} | ${esc(callingOf(n, record) || '')} | ${n.factionLabel ? esc(n.factionLabel) : 'None'} | ${esc(n.power || 0)} |`),
   );
 }
 
@@ -270,7 +270,7 @@ function powerPage(vm, houses = [], settlement = vm.raw) {
     p.head ? kv('Ruler', p.head.ruler) : null,
     kv('Stability', stabilityPrinted(typeof p.stability === 'object' ? (p.stability?.label ?? p.stability?.value) : p.stability)),
     // The band in words, not the score (the machinery off the reader's page; B4).
-    p.legitimacy?.label ? kv('Public legitimacy', cap(p.legitimacy.label)) : null,
+    p.legitimacy?.label ? kv('Public legitimacy', statusCase(p.legitimacy.label)) : null,
     p.head?.how || p.head?.why ? md('', esc([p.head.how, p.head.why].filter(Boolean).join(' '))) : null,
     p.factions.length ? md('', '## Powers', p.factions.map(f =>
       // No "power N": the score is the engine's, not the reader's (the owner's style law of 2026-11-07).
@@ -289,7 +289,7 @@ function identityPage(vm, settlement = vm.raw) {
   const passages = vm.daily?.hasPassages ? vm.daily.passages : [];
   return md(
     kv('Food security', statusCase(foodWordPrinted(foodWordShown(settlement)?.label))),
-    kv('Trade route', id.tradeAccess ? humanize(id.tradeAccess) : null),
+    kv('Trade route', id.tradeAccess ? tokenCase(humanize(id.tradeAccess)) : null),
     // The page's own paragraphs, from the one derivation the page and the book read (row 1586).
     dailyLifeLines(settlement).map(line => md('', esc(line))),
     passages.map(p => md('', `## ${esc(tokenCase(p.time))}`, esc(p.text))),
@@ -392,8 +392,8 @@ function economicsPage(vm, settlement = vm.raw) { // W2-C-LEAVES-8: the settleme
     // The resource label seam: a trade list may carry a raw RESOURCE_DATA key beside an
     // authored phrase, and the VTT journal printed both exactly as the record spells them.
     // F11 / CENSUS-3b unit 3: the journal reads the SCREEN's lists (one display reader).
-    kv('Exports', orderByName(trade.exports.map(x => tradePillWord(x, 'exports')).filter(Boolean), w => w).join(', ')),
-    kv('Imports', orderByName(trade.imports.map(x => tradePillWord(x, 'imports')).filter(Boolean), w => w).join(', ')),
+    kv('Exports', orderByName(trade.exports.map(x => goodNamePrinted(tradePillWord(x, 'exports'))).filter(Boolean), w => w).join(', ')),
+    kv('Imports', orderByName(trade.imports.map(x => goodNamePrinted(tradePillWord(x, 'imports'))).filter(Boolean), w => w).join(', ')),
     kv('Food security', statusCase(foodWordPrinted(foodWordShown(settlement)?.label))), // SURFACES-3 item 1: the food word's one home, or no row (its own Surplus/Balanced/Deficit went)
     (e.incomeSources || []).length ? md('', '## Income sources', e.incomeSources.map((s, i) =>
       `- ${esc(label(incomeDisplayName(s)) || incomeDisplayName(s))}${incomeWord[i] ? ` (${esc(incomeWord[i])})` : ''}: ${esc(Math.round(s.percentage))}%`)) : null,
@@ -435,7 +435,7 @@ function defensePage(vm, settlement = vm.raw) {
     '',
     kv('Defensive posture', statusCase(d.readiness?.label)),
     kv('Safety', statusCase(d.safetyLabel)),
-    d.militaryStress ? kv('Active crisis', statusCase(crisisNameShown(d.militaryStress.type) || d.militaryStress.label || humanize(d.militaryStress.type))) : null,
+    d.militaryStress ? kv('Active crisis', statusCase(crisisNamePrinted(crisisNameShown(d.militaryStress.type) || d.militaryStress.label || humanize(d.militaryStress.type)))) : null,
     d.guardAssessment ? md('', '## Guard assessment', esc(d.guardAssessment)) : null,
     (d.threatReadiness || []).length ? md('', '## Threat assessment', orderByName(d.threatReadiness, row => threatPrinted(row.label)).map(row =>
       `- **${esc(threatPrinted(row.label))}** (${esc(scoreWordPrinted(row.status))})${row.assess ? `: ${esc(row.assess)}` : ''}`)) : null, // no sentence: the band alone, as the page
@@ -750,7 +750,7 @@ function temperLines(personality) {
 const fullStop = (words) => { const w = String(words || '').trim(); return !w || /[.!?…]["'”’)]?$/.test(w) ? w : `${w}.`; };
 
 /** @param {unknown} age */
-const yearsOld = (age) => (typeof age === 'number' || /^\d+$/.test(String(age ?? '')) ? `${age} year${Number(age) === 1 ? '' : 's'}` : age);
+const yearsOld = (age) => Number(age) === 0 && age !== '' && age != null ? 'Newly founded' : (typeof age === 'number' || /^\d+$/.test(String(age ?? '')) ? `${age} year${Number(age) === 1 ? '' : 's'}` : age);
 
 /** A kind of service by the page's name. @param {string} key */
 const kindName = (key) => (Object.hasOwn(SERVICE_LABELS, key) ? serviceLabel(key) : cap(humanize(key)));
@@ -763,7 +763,7 @@ function dailyLifeLines(settlement) {
     .filter(text => text && text !== DAILY_LIFE_EMPTY_SLOT_TEXT);
 }
 
-const GROUND_WORDS = Object.freeze({ unexploited: 'Unexploited', partial: 'Partial', full: 'Fully exploited', failed: 'Failed this year' });
+const GROUND_WORDS = Object.freeze({ unexploited: 'Unexploited', partial: 'Partially exploited', full: 'Fully exploited', failed: 'Failed this year' });
 
 /** One ground: its state, its worth, and what an unworked one needs and would give (row 1598). @param {any} row @param {any} settlement */
 function groundEntry(row, settlement) {
@@ -840,8 +840,8 @@ function whoRunsLines(dm, settlement) {
     dm.rulingThree.map((/** @type {any} */ f) => md(
       `- ${esc([
         `${f.place || /** @type {any} */ (PLACE)[f.rank]} · ${named(f)}`,
-        f.openPowers.length ? `also ${f.openPowers.map((/** @type {any} */ m) => (m.rank ? `${/** @type {any} */ (RANK_WORD)[m.rank]} in ${m.powerName}` : `in ${m.powerName}`)).join(', ')}` : '',
-        f.answersTo ? `answers to ${f.answersTo.guild}${f.answersTo.handler ? ` through ${f.answersTo.handler}` : ''}` : '',
+        f.openPowers.length ? `also ${f.openPowers.map((/** @type {any} */ m) => (m.rank ? `${/** @type {any} */ (RANK_WORD)[m.rank]} in ${powerNameWithArticle(m.powerName)}` : `in ${powerNameWithArticle(m.powerName)}`)).join(', ')}` : '',
+        f.answersTo ? `answers to ${powerNameWithArticle(f.answersTo.guild)}${f.answersTo.handler ? ` through ${f.answersTo.handler}` : ''}` : '',
       ].filter(Boolean).join(' · '))}`,
       f.lends.map((/** @type {any} */ l) => `  - ${esc(l.line)}`))),
     dm.answers.length ? md('', '**Who answers to whom**', '', dm.answers.map((/** @type {any} */ g) => md(
@@ -850,10 +850,10 @@ function whoRunsLines(dm, settlement) {
         `  - ${esc(`handled by ${housed(h)}`)}`,
         h.agents.map((/** @type {any} */ a) => `    - ${esc(`${housed(a)} · brings ${a.brings}${a.tie ? ` · ${a.tie}` : ''}`)}`)))))) : null,
     dm.fronts.length ? md('', '**The fronts**', '', dm.fronts.map((/** @type {any} */ f) =>
-      bullet(`${institutionHouseLabelShownIn(f.house, settlement)} · ${f.name} · fronts for ${f.guild}${f.handler ? ` · handled by ${f.handler}` : ''}`))) : null,
-    '', '**The hall**', '', bullet(`${dm.hall.label}. ${dm.hall.line}`),
-    dm.boosts.length ? md('', '**The boosts**', '', dm.boosts.map((/** @type {any} */ b) => md(
-      `- ${esc(`${b.powerName} · ${boostWords(b.base, b.boost)}`)}`, `  - ${esc(b.line)}`))) : null,
+      bullet(`${institutionHouseLabelShownIn(f.house, settlement)} · ${f.name} · fronts for ${powerNameWithArticle(f.guild)}${f.handler ? ` · handled by ${f.handler}` : ''}`))) : null,
+    '', '**The hall and the criminals**', '', bullet(`${dm.hall.label}. ${dm.hall.line}`),
+    dm.boosts.length ? md('', '**Borrowed strength**', '', dm.boosts.map((/** @type {any} */ b) => md(
+      `- ${esc(`${b.powerName} · ${boostWords(b.base, b.boost, b.powerName)}`)}`, `  - ${esc(b.line)}`))) : null,
   );
 }
 

@@ -117,7 +117,7 @@ export function CrisisSection({ section, canAuthor = false, roster = [], settlem
   const revertUserEditAction = useStore((s) => s.revertUserEditAction);
   const [editing, setEditing] = useState(false);
   const mayEdit = canAuthor && editMode && roster.length > 0;
-  return (
+  return curlyNode(
     <section ref={ref} id={entityAnchor('crisis', { id: section.id })} data-testid="crisis-section" data-crisis={section.type}
       className="lk-block lk-crisis-section">
       <DeviceRule variant="rubric" />
@@ -187,7 +187,7 @@ export function CrisisSection({ section, canAuthor = false, roster = [], settlem
 
       {section.hook && <GroupLabel>{CRISIS_PAGE_COPY.hook}</GroupLabel>}
       {section.hook && <p data-testid="crisis-hook" className="lk-crisis-prose lk-i"><MentionText text={section.hook} /></p>}
-    </section>
+    </section>,
   );
 }
 
@@ -209,5 +209,5 @@ export default function CrisisTab({ settlement, canAuthor = false }) {
 // Sort 3 (N-105 point 5): a role row opens with a capital, as a label with its value; at the end of the file, so no cited line moves.
 function capFirst(w) { return typeof w === 'string' && w ? w.charAt(0).toUpperCase() + w.slice(1) : w; }
 // TOWN PAGES 3: the crises' reading (the twenty-third chair's ruling of 08:15 UTC on 2026-12-19); at the end of the file, so no cited line moves.
-import { useAddMarkShown } from '../../townPages/AddMark.jsx'; import { useTownPagesOpen } from '../../townPages/townPagesOpen.js'; import { TOWN_PAGE_WORDS } from '../../../copy/townPages.js';
+import { curlyNode } from '../../organic/curlyNode.js'; import { useAddMarkShown } from '../../townPages/AddMark.jsx'; import { useTownPagesOpen } from '../../townPages/townPagesOpen.js'; import { TOWN_PAGE_WORDS } from '../../../copy/townPages.js';
 import { orderByGroup, orderByName } from '../../../design/organic/lookOrder.js'; import { institutionHouseLabelShownIn } from '../../../domain/display/institutionDisplayNameShown.js'; // LISTS 2, Part 13; at the end of the file, so no cited line moves

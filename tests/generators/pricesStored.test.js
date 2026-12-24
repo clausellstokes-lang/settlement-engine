@@ -7,11 +7,13 @@ import { describe, expect, it } from 'vitest';
 import { CRISIS_SERVICES } from '../../src/data/crisisServices.js';
 import { DERIVED_OFFERS } from '../../src/data/townOffers.js';
 import { TIER_ORDER } from '../../src/data/constants.js';
+import { nobodyPaysFor, serviceKindOf } from '../../src/data/serviceKinds.js';
 import { loadLivingContentRoster } from '../../src/domain/content/livingContentSeam.js';
 import { birthConfig } from '../../src/domain/density/densityCreateBoundary.js';
 import { isPriceStep, NO_PRICE, priceRankOf } from '../../src/domain/display/priceWords.js';
 import { WARE_NAMES } from '../../src/domain/display/wareNames.js';
 import { FORTUNE_LAW_CONFIG_KEY, hasGoodsAccount, SIZE_RELATIVE_FORTUNE_LAW_VERSION } from '../../src/domain/fortune/fortuneLaw.js';
+import { applyInstitutionRenameToSettlement } from '../../src/domain/institutionRename.js';
 import { institutionMatchesProcessor } from '../../src/domain/institutions/processorMatch.js';
 import { settlePrices } from '../../src/domain/supply/settlePrices.js';
 import { takeUnits, workTown } from '../../src/domain/townEdit/houseWorking.js';
@@ -40,6 +42,8 @@ const rest = (town) => ({
   people: town.npcs.map((/** @type {any} */ n) => [n.name, n.role]), houses: town.institutions,
   services: Object.values(town.availableServices).flat().map((/** @type {any} */ { price: _, why: _why, ...row }) => row),
 });
+/** The same, but for what a place's prosperity has a say in: which services it has, and how long its stores last. @param {Town} town */
+const ground = (town) => { const { services: _, food: _food, ...more } = rest(town); return more; };
 await loadLivingContentRoster();
 const TOWNS = [...TIER_ORDER.map((tier, i) => forged(tier, `prices-${i}`)), forged('town', 'prices-siege', crisis('under_siege')), forged('city', 'prices-famine', crisis('famine'))];
 
@@ -53,11 +57,45 @@ describe('what a settlement stores of its prices', () => {
       for (const { ware, step, why, ...rest } of wares) expect([typeof ware, isPriceStep(step) && step !== 'usual', typeof why, rest]).toEqual(['string', true, 'string', {}]);
       const roster = new Set(town.institutions.map((/** @type {any} */ h) => h.name));
       for (const { name, institution, step, why, ...rest } of offers) {
-        expect([DERIVED_OFFERS.some((o) => o.name === name), roster.has(institution), step !== 'usual', typeof why, rest], name).toEqual([true, true, true, 'string', {}]);
+        expect([DERIVED_OFFERS.some((o) => o.name === name), roster.has(institution), step !== 'usual', typeof why, rest], name).toEqual([true, true, true, step === NO_PRICE ? 'undefined' : 'string', {}]);
       }
       priced += rows.filter(([, , price]) => isPriceStep(price)).length + wares.length;
     }
     expect(priced, 'positive control').toBeGreaterThan(20);
+  });
+  it('every entry a page derives is of a kind, but the buying, renting and holding of land; and nobody pays to claim open ground', () => {
+    expect(DERIVED_OFFERS.filter(({ name, bearers }) => !serviceKindOf(name, bearers[0])).map(({ name }) => name)).toEqual(['Land tenancy', 'Property sales', 'Land sales']);
+    expect(DERIVED_OFFERS.filter(({ name, bearers }) => nobodyPaysFor(name, bearers[0])).map(({ name }) => name)).toEqual(['Land claims']);
+    const [land] = DERIVED_OFFERS.filter(({ name }) => name === 'Land claims');
+    const claims = TOWNS.flatMap((town) => town.economicState.offerSteps.filter((/** @type {any} */ o) => o.name === 'Land claims'));
+    expect(claims.length, 'positive control').toBeGreaterThan(0);
+    expect(claims.every((o) => o.step === NO_PRICE && [...land.bearers, ...(land.fallback || [])].includes(o.institution))).toBe(true);
+    expect(TOWNS.some((town) => town.economicState.offerSteps.some((/** @type {any} */ o) => isPriceStep(o.step))), 'and others have a price').toBe(true);
+  });
+  it('a ruined institution makes nothing, serves nobody and has no price: the place is as if it had none', () => {
+    const town = structuredClone(TOWNS[3]);
+    const cases = town.institutions.map((/** @type {any} */ _, /** @type {number} */ i) => i);
+    const laid = (/** @type {any[]} */ institutions) => {
+      const record = { ...structuredClone(town), institutions };
+      settlePrices(record, town.economicState.foodSecurity);
+      return { ...told(record), rows: null, houses: null };
+    };
+    const whole = laid(town.institutions);
+    let moved = 0;
+    expectNoSeedFailures(collectSeedFailures(cases, (at) => {
+      const without = laid(town.institutions.filter((/** @type {any} */ _, /** @type {number} */ i) => i !== at));
+      for (const mark of [{ status: 'ruined' }, { _worldPulseInactive: true }]) expect(laid(town.institutions.map((/** @type {any} */ house, /** @type {number} */ i) => (i === at ? { ...house, ...mark } : house)))).toEqual(without);
+      if (JSON.stringify(without) !== JSON.stringify(whole)) moved += 1;
+    }), 'institutions');
+    expect(moved, 'positive control').toBeGreaterThan(3);
+  });
+  it('an institution given another name keeps its marks and the prices of its entries', () => {
+    const town = structuredClone(TOWNS[3]);
+    const [{ name: was }, { name: other }] = town.institutions;
+    const [steps, marks] = [(/** @type {string} */ house) => ({ name: 'Mage hire', institution: house, step: 'double', why: 'few:spells' }), (/** @type {string} */ house) => ({ house, state: 'short', wares: ['paper'] })];
+    Object.assign(town.economicState, { offerSteps: [was, other].map(steps), supplyMarks: [was, other].map(marks) });
+    applyInstitutionRenameToSettlement(town, was, 'The Red Door');
+    expect([town.economicState.offerSteps, town.economicState.supplyMarks]).toEqual([['The Red Door', other].map(steps), ['The Red Door', other].map(marks)]);
   });
 
   it('a reason beside every step and beside nothing else: one that pushes the price the way it went, and never the ware itself', () => {
@@ -65,14 +103,15 @@ describe('what a settlement stores of its prices', () => {
     const seen = new Set();
     for (const town of every) {
       const { rows, wares, offers } = told(town);
-      const priced = [...rows.map(([name, , price, why]) => ({ name, step: price === NO_PRICE ? undefined : price, why })), ...offers, ...wares.map((/** @type {any} */ w) => ({ ...w, name: w.ware }))];
-      for (const { name, step, why, ware } of priced) {
-        if (step === undefined) { expect(why, name).toBeUndefined(); continue; }
+      const priced = [...rows.map(([name, institution, price, why]) => ({ name, institution, step: price === NO_PRICE ? undefined : price, why })), ...offers, ...wares.map((/** @type {any} */ w) => ({ ...w, name: w.ware }))];
+      for (const { name, institution, step, why, ware } of priced) {
+        if (step === undefined || step === NO_PRICE) { expect(why, name).toBeUndefined(); continue; }
         const [cause, of, more] = why.split(':');
         seen.add(cause);
         expect(priceRankOf(step) > priceRankOf('usual') ? ['short', 'makers', 'outside', 'few', 'want', 'fewer'] : ['much', 'many', 'idle', 'more'], `${name}: ${why}`).toContain(cause);
         if (ware) expect([of, more], why).not.toContain(ware);
         if (['want', 'idle', 'fewer', 'more'].includes(cause)) expect(town.config.stressTypes, `${name}: ${why}`).toContain(of);
+        else if (['few', 'many'].includes(cause)) expect(of, `${name}: ${why}`).toBe(serviceKindOf(name, institution)?.kind);
         else if (of) expect(Object.keys(WARE_NAMES), why).toContain(of);
         if (more) expect(Object.keys(WARE_NAMES), why).toContain(more);
       }
@@ -116,7 +155,7 @@ describe('what a settlement stores of its prices', () => {
       const { priceSteps, offerSteps, supplyMarks, activeChains } = old.economicState;
       expect([priceSteps, offerSteps, supplyMarks]).toEqual([undefined, undefined, undefined]);
       expect(activeChains.some((/** @type {any} */ c) => 'supply' in c)).toBe(false);
-      expect(rest(old)).toEqual(rest(TOWNS.find((t) => t._seed === seed)));
+      expect(ground(old)).toEqual(ground(TOWNS.find((t) => t._seed === seed)));
     }), 'a settlement of the law before');
   });
 });

@@ -28,7 +28,7 @@ vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) => {
 import ConfigurationPanel from '../../src/components/ConfigurationPanel.jsx';
 import { useStore } from '../../src/store/index.js';
 
-const SWITCH = 'Use my custom content';
+const SWITCH = 'Use your custom content';
 const base = useStore.getState().config;
 
 function seed(extra) {

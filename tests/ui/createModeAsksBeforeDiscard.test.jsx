@@ -21,7 +21,7 @@ vi.mock('../../src/lib/analytics.js', () => ({
   EVENTS: new Proxy({}, { get: (_t, k) => String(k) }),
 }));
 vi.mock('../../src/lib/flags.js', () => ({ flag: vi.fn(() => false) }));
-vi.mock('../../src/lib/anonGenCounter.js', () => ({ anonAtCap: vi.fn(() => false) }));
+vi.mock('../../src/lib/anonGenCounter.js', () => ({ anonAtCap: vi.fn(() => false), anonFullAtCap: vi.fn(() => false) }));
 vi.mock('../../src/lib/saves.js', () => ({ saves: { save: vi.fn(() => Promise.resolve()) } }));
 
 vi.mock('../../src/components/HomeHero.jsx', () => ({ default: ({ beside = null }) => <><div>home-hero-instant</div>{beside}</> }));
@@ -138,21 +138,21 @@ describe('P39 — a mode click under "Start a new settlement" asks before it dis
     expect(within(dialog).getByText(
       "This draft is not saved and will be lost.",
     )).toBeTruthy();
-    // The same buttons as New: Cancel, and New's own confirm label.
-    expect(within(dialog).getByRole('button', { name: 'Cancel' })).toBeTruthy();
-    expect(within(dialog).getByRole('button', { name: 'Discard and start new' })).toBeTruthy();
+    // The same buttons as New: Keep draft, and New's own confirm label.
+    expect(within(dialog).getByRole('button', { name: 'Keep draft' })).toBeTruthy();
+    expect(within(dialog).getByRole('button', { name: 'Discard draft' })).toBeTruthy();
     expect(within(dialog).queryByRole('button', { name: 'Discard and go back' })).toBeNull();
     expectNothingDiscarded();
 
     // Cancelled: nothing changes, the branch is still drawn.
-    fireEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }));
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Keep draft' }));
     expect(screen.queryByText('Leave this draft?')).toBeNull();
     expect(screen.getByText('Forge a new settlement')).toBeTruthy();
     expectNothingDiscarded();
 
     // Confirmed: the click's own effect, with the mode that was clicked.
     fireEvent.click(screen.getByRole('button', { name: 'Advanced' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Discard and start new' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Discard draft' }));
     expect(screen.queryByText('Leave this draft?')).toBeNull();
     expectStartedNew('advanced');
   });
@@ -195,7 +195,7 @@ describe('P39 — a mode click under "Start a new settlement" asks before it dis
 /**
  * M-ACT (3) (POP-UPS 2; the owner's "Yes:" of about 19:58 UTC on 2026-12-20 to the chair's line): THE SITE BAR'S FORGE, PRESSED ON
  * FORGE WHILE A MADE TOWN IS SHOWN, takes Start over's road: an unsaved town asks "Leave this draft?" first, in place, signed in or
- * out ("Discard and start new" starts new; "Cancel" changes nothing); a saved town leaves at once; with no town nothing happens.
+ * out ("Discard draft" starts new; "Cancel" changes nothing); a saved town leaves at once; with no town nothing happens.
  */
 describe('M-ACT (3): the site bar\'s Forge on a made town is the way back to the form', () => {
   beforeEach(resetStore);
@@ -203,7 +203,7 @@ describe('M-ACT (3): the site bar\'s Forge on a made town is the way back to the
   const TOWN = { name: 'Hollowmere', tier: 'town', population: 900 };
   const press = async () => { const { sendForgeFromBar } = await import('../../src/lib/forgeFromBar.js'); await act(async () => { sendForgeFromBar(); }); };
   for (const tier of ['anon', 'free']) {
-    it(`an unsaved town, ${tier}: asked in place first; Cancel changes nothing; "Discard and start new" starts new`, async () => {
+    it(`an unsaved town, ${tier}: asked in place first; Cancel changes nothing; "Discard draft" starts new`, async () => {
       Object.assign(storeState, { settlement: TOWN, auth: { tier, role: 'user' } });
       await renderWizard();
       await press();
@@ -212,11 +212,11 @@ describe('M-ACT (3): the site bar\'s Forge on a made town is the way back to the
       expect(q, 'the question asked').toBeTruthy();
       expect(within(q).getByText('Leave this draft?')).toBeTruthy();
       expectNothingDiscarded();
-      fireEvent.click(within(q).getByRole('button', { name: 'Cancel' }));
+      fireEvent.click(within(q).getByRole('button', { name: 'Keep draft' }));
       expect(document.querySelector('[data-question]')).toBeNull();
       expectNothingDiscarded();
       await press();
-      fireEvent.click(screen.getByRole('button', { name: 'Discard and start new' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Discard draft' }));
       expectStartedNew(null);
     });
   }

@@ -28,6 +28,8 @@ describe('the share settings, word for word', () => {
       choiceStopNote: 'Only you can open it until you share it again.',
       // NEW WORDS 4, rows 195 and 221: the note as it is true, and the line where a private link is what ends
       choiceStopLinkNote: 'Its private link ends for good. Only you can open it until you share it again.',
+      choiceStopCoverNote: 'Only you can open it until you share it again. Its cover image is deleted.',
+      choiceStopLinkCoverNote: 'Its private link ends for good, and its cover image is deleted. Only you can open it until you share it again.',
       toPublicNote: 'Your private link stops working while the settlement is public.',
       toLinkNote: 'It leaves the Gallery, and its Gallery address stops working.',
       applyShare: 'Share',
@@ -118,7 +120,7 @@ describe('the new name and the other ruled rows, where the site prints them', ()
   test('the consistency error says share (row 17) and a failed upload says its remedy (row 50)', () => {
     expect(t('errors.publishBlocked')).toBe('It was not shared: its food figures contradict each other. Write to Support.');
     // RE-AIMED to the ruled line (row 58 of the apple pass, ruled by the chair at 12:18 UTC on 2026-12-19)
-    expect(read('src/components/gallery/CoverImageField.jsx')).toContain("setError(t('errors.imageUploadFail'));");
+    expect(read('src/components/gallery/CoverImageField.jsx')).toContain("setError(e?.message === PICTURES_FULL ? PICTURES_FULL : t('errors.imageUploadFail'));");
     expect(t('errors.imageUploadFail')).toBe('The image was not uploaded. Try again.'); // RE-AIMED (NEW WORDS 4, row 197)
   });
 

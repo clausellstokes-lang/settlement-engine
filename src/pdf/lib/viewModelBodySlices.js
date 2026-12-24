@@ -20,7 +20,7 @@ import { criminalOpNote, deriveCriminalStructure, deriveSupportingCapabilities,
   deriveDefenseReadiness, deriveArmedForces, deriveGuardAssessment,
   deriveDefenseVulnerabilities, DEFENSE_STRESS_STATUS, criminalOpMark, deriveSafetyLine } from '../../domain/display/defenseDisplay.js';
 import { deriveNotableAbsences } from '../../domain/display/servicesDisplay.js';
-import { fixesShown } from '../../domain/display/outlookShown.js';
+import { fixesShown, outlookItemShown } from '../../domain/display/outlookShown.js';
 import { isViabilityItem } from '../../domain/display/viabilityFilter.js';
 import { entityIdFor } from '../../domain/dossier/entityLinks.js';
 import { customSupplyChainViewModel } from './customSupplyChains.js';
@@ -32,6 +32,7 @@ import { deriveProsperityPosture } from '../../domain/display/dossierViewModel.j
 import { foodBlockShown } from '../../domain/display/foodCarrier.js'; // TAIL-EXPORTS-PDF batch 1
 import { tradeListsAsPrinted } from '../../domain/display/tradeListDisplay.js'; // TAIL-EXPORTS-PDF batch 1
 import { impliedGroundsOnPage } from '../../domain/facts/houseInputAtHand.js'; // LEFT-PDF L19: the grounds the Resources tab reads
+import { saidAbundant } from '../../domain/display/resourcesSaid.js';
 
 // Pull the human resource name off an exploitation chain entry (engine stores
 // it as `rawResource`; tolerate a few legacy shapes + bare strings).
@@ -100,9 +101,9 @@ export function economicsSlice(active) {
     // resource-chain/opportunity/food issues belong on the Economics chapter, so
     // a single engine issue prints in exactly one chapter (never twice).
     viabilityIssues:    (v?.issues || []).filter(iss => !isViabilityItem(iss) && iss?.severity !== 'by_design' && iss?.type !== 'stress_consequence').map(iss => ({
-      severity: iss?.severity,
-      title: iss?.title,
-      description: iss?.description,
+      severity: iss?.severity === 'dependency' ? undefined : iss?.severity, // a kind of the checks, not a grade
+      title: outlookItemShown(iss).title,
+      description: typeof iss?.description === 'string' ? outlookItemShown(iss).description : iss?.description,
       institution: iss?.institution,
       priorityNote: iss?.priorityNote,
       suggestedFixes: fixesShown(iss?.suggestedFixes), // sheet 10, row 1148: the food fixes in the page's words
@@ -177,7 +178,7 @@ export function defenseSlice(active) {
   // #29 (STYLE-RULINGS §1(c)): Defence prints the watch's vantage of the crisis summary; the crisis
   // page keeps the full text.
   const militaryEntry = stress.find(x => DEFENSE_STRESS_STATUS[x?.type]);
-  const militaryStress = militaryEntry ? { ...militaryEntry, summary: crisisSummaryForSurface(militaryEntry, s?.name, 'defence', undefined, pickKeyOf(s, s?.name)) } : militaryEntry;
+  const militaryStress = militaryEntry ? { ...militaryEntry, summary: crisisSummaryForSurface(militaryEntry, s?.name, 'defence', undefined, pickKeyOf(s, s?.name), s) } : militaryEntry;
 
   // Criminal architecture. Operations come from the safety profile's criminal
   // institutions (the source the web Defense tab uses), each carrying an
@@ -396,8 +397,9 @@ export function resourcesSlice(active) {
   const depletedSet = new Set([...(cfg.nearbyResourcesDepleted || []), ...implied.used]);
   // each A to Z by the name printed, in the PDF and in the module alike (LISTS 168)
   const depleted  = byGroundName([...allNearby.filter(k => depletedSet.has(k)), ...[...depletedSet].filter(k => !allNearby.includes(k))]);
-  const abundant  = byGroundName(allNearby.filter(k => !depletedSet.has(k)));
-  const proven    = byGroundName([...new Set(implied.there)].filter(k => !allNearby.includes(k)));
+  const said      = saidAbundant(cfg, allNearby.filter(k => !depletedSet.has(k))); // the maker's word on which are abundant, as the tab reads it
+  const abundant  = byGroundName(said.abundant);
+  const proven    = byGroundName([...said.there, ...[...new Set(implied.there)].filter(k => !allNearby.includes(k))]);
 
   return {
     terrain:            ra.terrain || null,

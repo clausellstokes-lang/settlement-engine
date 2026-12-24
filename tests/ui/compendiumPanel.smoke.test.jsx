@@ -127,8 +127,8 @@ describe('CompendiumPanel — decomposition smoke', () => {
     expect(links).toHaveLength(12);
     // LISTS 97: the groups A to Z by their head, the tiles A to Z by name in each, the tiles with no head last.
     expect(links.map((a) => a.getAttribute('href'))).toEqual([
-      '/compendium/living-world', '/compendium/operations',
-      '/compendium/calamity', '/compendium/stress', '/compendium/economy', '/compendium/institutions', '/compendium/magic-and-religion',
+      '/compendium/operations',
+      '/compendium/calamity', '/compendium/stress', '/compendium/economy', '/compendium/institutions', '/compendium/living-world', '/compendium/magic-and-religion',
       '/compendium/neighbours', '/compendium/powers', '/compendium/tiers',
       '/compendium/a-z', '/compendium/custom',
     ]);
@@ -136,10 +136,10 @@ describe('CompendiumPanel — decomposition smoke', () => {
     // lists (four to a row at the working width, two on a phone: src/styles/compendiumPage.css), and
     // each kicker is printed ONCE, as its group's head. Was: one grid of three columns, the kicker on
     // every tile.
-    expect([...nav.querySelectorAll('ul.cx-tiles')].map((ul) => ul.children.length)).toEqual([2, 8, 2]);
-    // The kickers: the owner's two approved words, two then eight then none (LISTS 97).
+    expect([...nav.querySelectorAll('ul.cx-tiles')].map((ul) => ul.children.length)).toEqual([1, 9, 2]);
+    // The kickers: the owner's two approved words, one then nine then none (LISTS 97).
     const kickers = links.map((a) => a.closest('section').querySelector('h2.cx-group')?.textContent ?? null);
-    expect(kickers).toEqual(['How it works', 'How it works', ...Array(8).fill('The world'), null, null]);
+    expect(kickers).toEqual(['How it works', ...Array(9).fill('The world'), null, null]);
     // H13: every tile is lettered over a painting of our stock — lazy, sized, decorative.
     for (const a of links) {
       const slug = a.getAttribute('href').split('/').pop();

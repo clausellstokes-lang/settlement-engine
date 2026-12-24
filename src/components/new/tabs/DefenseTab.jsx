@@ -14,7 +14,7 @@ import { NO_FORCE_LEAD, NO_FORCE_REST } from '../../../domain/display/noForceLin
 import EntityLink from '../../primitives/EntityLink.jsx';
 import { safetySeverityOf } from '../../../domain/display/safetySeverity.js';
 import { scoreWordPrinted } from '../../../domain/display/townText.js'; import { scoreBand } from '../../../domain/display/defenseScoreBands.js';
-import { statusCase } from '../labelLadder.js';
+import { statusCase } from '../labelLadder.js'; import { crisisNamePrinted } from '../../../domain/display/crisisNamePrinted.js';
 // THE DEFENSE DESK IS REACHED THROUGH ITS ONE CALLER (ARM 2), shared with the public prose
 // composer (SW-B7b): the reader owns all eight reads, each gated in its own statement.
 import { defenseDeskRead, criminalRingNoteRead } from '../defenseDeskRead.js';
@@ -306,7 +306,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
   const stressStatus = activeStress ? STRESS_STATUS[activeStress] : null;
   const stressEntry  = stresses.find(s=>s?.type===activeStress);
   // #29 (STYLE-RULINGS §1(c)): Defence prints the watch's vantage of the crisis summary; the Crisis tab keeps the full text.
-  const stressObj    = stressEntry ? { ...stressEntry, summary: crisisSummaryForSurface(stressEntry, r?.name, 'defence', undefined, pickKeyOf(r, r?.name)) } : stressEntry;
+  const stressObj    = stressEntry ? { ...stressEntry, summary: crisisSummaryForSurface(stressEntry, r?.name, 'defence', undefined, pickKeyOf(r, r?.name), r) } : stressEntry;
 
   // Supporting capabilities (shared with the PDF viewModel)
   // T2-23: Economic Backing restated the Threat Assessment's Economic Survival row (one
@@ -372,7 +372,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
       </div>
 
       {/* ── ACTIVE MILITARY STATUS (stress override): an entry, its posture the clerk's word, the kit's one rubric rule. ── */}
-      {stressStatus&&<Entry className="lk-defense-status" crisis name="Active crisis" word={statusCase(crisisNameShown(activeStress))}>
+      {stressStatus&&<Entry className="lk-defense-status" crisis name="Active crisis" word={crisisNamePrinted(crisisNameShown(activeStress))}>
         {stressObj?.summary&&<p>{stressObj.summary}</p>}
         {/* WORDS-2, the tenth chair's RULING G6 #10 (one home): the crisis's own note ("if nothing is done") is printed by the
             Crisis tab, which the owner's own view registers (OutputContainer.jsx :: hasCrisisTab: not a player view, not a

@@ -15,13 +15,15 @@
 --   every other person of it as one of a house kept back.
 --   What each house gave in a crisis (powerStructure.crisisMoves) is told of nobody closed: a move of a house whose card is closed, and one
 --   to or from a power that is hidden or whose card is closed, leaves the list, by the page's rule (crisisMovesUnsaid.js).
---   A note of the town's that rests on a power's share follows the powers the page shows (254's _reader_face_notes).
+--   A note of the town's that rests on a power's share, what an old event left and the lines on the trade follow the powers the page shows (254's
+--   _reader_face_notes, _reader_face_past, _reader_face_trade); with a power's card closed no such note is told (public._closed_notes_cut). The word on
+--   public order, the safety line and the recent conflict name no hidden power (254's _reader_face_unnamed).
 --
 -- -- WHAT THIS DOES NOT DO
 --   Every other sentence stands as it stood, byte for byte; a settlement that hides no power is read as before. The maker's own page and
 --   the whole share are untouched. No table, column or stored row is touched, and no reader's grant.
 --
--- @rollback: re-run 259's _closed_cards_cut(jsonb, text[], boolean); drop function public._closed_moves_cut(jsonb, jsonb, text[]); re-run
+-- @rollback: re-run 259's _closed_cards_cut(jsonb, text[], boolean); drop function public._closed_moves_cut(jsonb, jsonb, text[]), public._closed_notes_cut(jsonb, text[]); re-run
 --   259's _reader_faced_row and 254's _reader_face_record and _reader_face_told; then drop function
 --   public._reader_face(jsonb, jsonb, boolean); alter function public._reader_face_as_laid(jsonb, jsonb, boolean) rename to _reader_face; re-run
 --   254's _reader_face_ids; then drop function public._reader_houses_unsaid(jsonb, text[]), public._reader_people_kept(jsonb),
@@ -216,14 +218,27 @@ end;
 $$;
 revoke all on function public._closed_moves_cut(jsonb, jsonb, text[]) from public, anon, authenticated;
 
--- the cut every road runs (259's body), and after it the houses' moves
+-- With any power's card closed no share is told, so no note that rests on one (crisisMovesUnsaid.js :: closedNotesCut).
+create or replace function public._closed_notes_cut(j jsonb, closed text[])
+returns jsonb
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  select case when jsonb_typeof(j -> 'coherenceNotes') = 'array' and exists (select 1 from unnest(closed) as c(a) where starts_with(c.a, 'faction:'))
+              then jsonb_set(j, '{coherenceNotes}', (select coalesce(jsonb_agg(x.v order by x.n), '[]'::jsonb) from jsonb_array_elements(j -> 'coherenceNotes') with ordinality as x(v, n)
+                     where not coalesce(jsonb_typeof(x.v) = 'object' and (x.v -> 'type') = '"power_economic"'::jsonb and (x.v -> 'tab') in ('"economics"'::jsonb, '"overview"'::jsonb), false))) else j end;
+$$;
+revoke all on function public._closed_notes_cut(jsonb, text[]) from public, anon, authenticated;
+
+-- the cut every road runs (259's body), and after it the houses' moves and the town's notes
 create or replace function public._closed_cards_cut(served jsonb, closed text[], placed boolean)
 returns jsonb
 language sql
 immutable
 set search_path = public, pg_temp
 as $$
-  select public._closed_moves_cut(public._closed_texts_cut(public._closed_cards_cut_as_laid(served, closed, placed), served, closed), served, closed); -- 260
+  select public._closed_notes_cut(public._closed_moves_cut(public._closed_texts_cut(public._closed_cards_cut_as_laid(served, closed, placed), served, closed), served, closed), closed); -- 260
 $$;
 revoke all on function public._closed_cards_cut(jsonb, text[], boolean) from public, anon, authenticated;
 
@@ -243,6 +258,9 @@ declare
   k text;
   t text;
   n integer;
+  gone record;
+  shut text[];
+  beside text[];
 begin
   if jsonb_typeof(rec) is distinct from 'object' or jsonb_typeof(list) is distinct from 'array' then return rec; end if;
   names := array(select public._gallery_power_name(x.v) from unnest(array[list, held #> '{powerStructure,factions}']) as l(v)
@@ -252,11 +270,19 @@ begin
   -- nor by a house's move in a crisis
   rec := (select public._reader_moves_unsaid(rec, coalesce(jsonb_agg(f.v) filter (where f.shut), '[]'::jsonb), coalesce(jsonb_agg(f.v) filter (where not f.shut), '[]'::jsonb), '{}'::text[], false)
             from (select x.v, coalesce((x.v -> 'hidden') = 'true'::jsonb or public._gallery_power_name(x.v) = any(names), false) as shut from jsonb_array_elements(list) as x(v) where jsonb_typeof(x.v) = 'object') as f);
-  -- nor by a note on what the trade holds (254's _reader_face_notes; the page's tradeNotesBorne)
-  if exists (select 1 from jsonb_array_elements(list) as x(v) where jsonb_typeof(x.v) = 'object' and ((x.v -> 'hidden') = 'true'::jsonb or public._gallery_power_name(x.v) = any(names))
-                and (lower(btrim(public._reader_face_str(x.v -> 'category')) collate "C") = 'criminal' or public._gallery_power_name(x.v) ~* '^(?:the )?(?:organi[sz]ed crime|thieves[''\u2019] guild)$')) then
-    rec := public._reader_face_notes(rec, held);
-  end if;
+  -- nor by an old event, a note or a line on the trade (254's _reader_face_past, _reader_face_notes, _reader_face_trade; the page's hiddenUnsaid)
+  select public._gallery_door_spelt_names(coalesce(array_agg(n.v) filter (where n.v <> ''), '{}')), public._gallery_door_spelt_names(coalesce(array_agg(n.v) filter (where n.v <> '' and not r.seat), '{}')) into shut, beside
+    from (select x.v, coalesce((x.v -> 'isGoverning') = 'true'::jsonb or (public._gallery_power_name(x.v) <> '' and public._gallery_power_name(x.v) = public._gallery_power_name(jsonb_build_object('faction', rec #> '{powerStructure,governingName}'))), false) as seat
+            from jsonb_array_elements(list) as x(v) where jsonb_typeof(x.v) = 'object' and ((x.v -> 'hidden') = 'true'::jsonb or public._gallery_power_name(x.v) = any(names))) as r
+   cross join lateral unnest(public._reader_power_names(r.v)) as n(v);
+  for gone in select r.names, r.category, r.category = 'criminal' or r.names[1] ~* '^(?:the )?(?:organi[sz]ed crime|thieves[''\u2019] guild)$' as trade
+                from (select public._reader_power_names(x.v) as names, lower(btrim(public._reader_face_str(x.v -> 'category')) collate "C") as category, x.n
+                        from jsonb_array_elements(list) with ordinality as x(v, n) where jsonb_typeof(x.v) = 'object' and ((x.v -> 'hidden') = 'true'::jsonb or public._gallery_power_name(x.v) = any(names))) as r
+               order by r.n loop
+    rec := public._reader_face_past(rec, held, gone.names, gone.category, gone.trade);
+    if gone.trade then rec := public._reader_face_trade(public._reader_face_notes(rec, held), held, false, shut); end if;
+  end loop;
+  rec := public._reader_face_unnamed(rec, shut, beside); -- nor by its name in the three lines that would break (the page's unnamed)
   kinds := array(select distinct u.k from jsonb_array_elements(list) as x(v) cross join lateral unnest(public._reader_row_kinds(x.v) || public._reader_base_kind(x.v)) as u(k)
                   where u.k is not null and jsonb_typeof(x.v) = 'object' and ((x.v -> 'hidden') = 'true'::jsonb or public._gallery_power_name(x.v) = any(names)));
   -- where the base power of the kind is itself shown, the line is that power's

@@ -76,7 +76,7 @@ import { pickLine, RESOURCE_NEWS } from './eventProse.js';
  *   removedNative?: string[],
  *   depleted?: string[],
  *   depletedCustomDefinitionIds?: string[],
- *   recovered?: string[]
+ *   recovered?: string[], abundant?: string[]
  * }} ResourceEdits */
 /**
  * @typedef {{ terrainType?: string, tradeRouteAccess?: string, terrainOverride?: (string|null),
@@ -493,7 +493,7 @@ function editsOf(config) {
     )
       ? re.depletedCustomDefinitionIds
       : [],
-    recovered: Array.isArray(re.recovered) ? re.recovered : [],
+    recovered: Array.isArray(re.recovered) ? re.recovered : [], ...(Array.isArray(re.abundant) ? { abundant: re.abundant } : {}), // the maker's own list, kept
   };
 }
 

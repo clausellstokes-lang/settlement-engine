@@ -227,7 +227,7 @@ function renderSection(baseHtml, slug) {
   html = upsertCanonical(html, h.canonical);
   html = upsertJsonLd(html, 'ld-site', siteGraph());
   html = injectNoscript(html, noscriptSummary({
-    heading: h.title,
+    heading: h.title.split(' · ')[0],
     description: h.description,
     extraHtml: '<p><a href="/compendium">Back to the Compendium</a></p>',
   }));

@@ -37,6 +37,7 @@ import { neededNamesOf } from '../../../domain/display/criticalImportsShown.js';
 import { incomeKindShown, serviceCardShown } from '../../../domain/display/economicsCrisisMarks.js';
 import { ONE_WORDS, SUPPLY_WORDS, chainLineShown, supplyCountWords } from '../../../domain/display/supplyShown.js';
 import { tradePillWord } from '../../../domain/display/tradePillWord.js';
+import { goodNamePrinted } from '../../../domain/display/goodNamesPrinted.js';
 import { orderByGroup, orderByName } from '../../../design/organic/lookOrder.js';
 
 export { upperFirst };
@@ -85,19 +86,22 @@ export function flowFiltersOf({ chains: chainsAsRead, institutionalServices = []
   const running = cards(({ word }) => word === SUPPLY_WORDS.running);
   const transit = cards(({ chain }) => chain.entrepot);
   const magic = cards(({ chain }) => chain.status === 'magically_sustained' || chain.magicNote);
+  const servicesShown = institutionalServices.map((svc) => serviceCardShown(town, svc));
+  const runningServices = institutionalServices.filter((_, i) => servicesShown[i].word === SUPPLY_WORDS.running); // a service prints "Running" too
   const drawn = /** @type {Record<string, any[]>} */ ({ all: chains, impaired: lacking, bought, productive: running, magic });
   const filtered = drawn[flowFilter] ?? transit;
   // All first, then the words A to Z
   const filters = [{ key: 'all', label: `All (${chains.length + institutionalServices.length})` }, ...orderByName([
     lacking.length > 0 && { key: 'impaired', label: `Stopped or short (${lacking.length})` },
     bought.length > 0 && { key: 'bought', label: `${SUPPLY_WORDS.bought} (${bought.length})` },
-    running.length > 0 && { key: 'productive', label: `Running (${running.length})` },
+    running.length + runningServices.length > 0 && { key: 'productive', label: `Running (${running.length + runningServices.length})` },
     transit.length > 0 && { key: 'entrepot', label: `Transit (${transit.length})` },
     institutionalServices.length > 0 && { key: 'services', label: `${SERVICE_ECONOMY} (${institutionalServices.length})` },
   ].filter(Boolean), (f) => f.label)];
+  const services = flowFilter === 'all' || flowFilter === 'services' ? institutionalServices : flowFilter === 'productive' ? runningServices : [];
   return {
-    safeIncome, chains, lineOf, filtered, filters, lackingCount: lacking.length,
-    countWords: flowCountWords([...lines.map((line) => line.state), ...institutionalServices.map((svc) => serviceCardShown(town, svc).state)]),
+    safeIncome, chains, lineOf, filtered, filters, services, lackingCount: lacking.length,
+    countWords: flowCountWords([...lines.map((line) => line.state), ...servicesShown.map((svc) => svc.state)]),
     incomeStopped: (/** @type {any} */ income) => incomeKindShown(town, income) !== null,
   };
 }
@@ -178,8 +182,8 @@ export function economicsViewOf({ settlement: s, economicState, offerAudience })
   return {
     eco, food, storesLine, foodwaysLine, terrainCriticals,
     // BY GROUP, THEN A TO Z (the owner's word of 2026-12-12): each roll A to Z by the word it prints.
-    shownExports: orderByName(shownExports, (e) => tradePillWord(e, 'exports')), shownImports: orderByName(shownImports, (imp) => tradePillWord(imp, 'imports')),
-    unmetNeeds, shownLocal: orderByName(shownLocal, (p) => upperFirst(String(p).replace(/_/g, ' '))),
+    shownExports: orderByName(shownExports, (e) => goodNamePrinted(tradePillWord(e, 'exports'))), shownImports: orderByName(shownImports, (imp) => goodNamePrinted(tradePillWord(imp, 'imports'))),
+    unmetNeeds, shownLocal: orderByName(shownLocal, (p) => upperFirst(String(goodNamePrinted(String(p).replace(/_/g, ' '))))),
     exportMarks: tradeMarksOnPage(shownExports),
     shownCriticals: shownCriticalsOf(terrainCriticals, shownImports),
     tradeStopped: tradeStoppedHere(s),

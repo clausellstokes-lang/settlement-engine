@@ -62,7 +62,7 @@ export default function AdminTwoKeyDialog({ config, onCancel, onConfirmed }) {
         config,
       });
     } catch (err) {
-      setError(humanCheckLine(err, err?.message || 'Re-authentication failed. Please check your password.'));
+      setError(humanCheckLine(err, err?.message || 'The password was not checked. Try again.'));
       setBusy(false);
     }
   };
@@ -92,10 +92,10 @@ export default function AdminTwoKeyDialog({ config, onCancel, onConfirmed }) {
             </label>
           )}
           <label htmlFor={textId} style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, color: MUTED, fontFamily: sans }}>
-            {config.confirmationLabel || `Retype the account id (${expectedText})`}
+            {config.confirmationLabel || `Type this ID: ${expectedText}`}
             <input
               id={textId}
-              aria-label={config.confirmationAriaLabel || 'Retype the account id'}
+              aria-label={config.confirmationAriaLabel || `Type this ID: ${expectedText}`}
               value={typedText}
               onChange={(event) => setTypedText(event.target.value)}
               autoComplete="off"

@@ -41,8 +41,8 @@ export type ReferralEmailDispatch = (opts: {
 // The reward is identical for both parties; only the reason differs.
 const OPENINGS: Record<ReferralParty, string> = {
   referrer:
-    'Someone you referred has made their first purchase.',
-  referee: 'You arrived through a referral, and your first purchase has confirmed it.',
+    'Someone you referred has paid for their first month of Cartographer.',
+  referee: 'You entered a friend’s account ID, and have paid for your first month of Cartographer.',
 };
 
 const REWARD_VARIANTS: Record<ReferralRewardKind, { subject: string; body: string[] }> = {
@@ -55,7 +55,7 @@ const REWARD_VARIANTS: Record<ReferralRewardKind, { subject: string; body: strin
     ],
   },
   credits_10: {
-    subject: '10 credits, on the house',
+    subject: '10 credits for a referral',
     body: [
       'You hold a Founder chair, so your reward comes as credits.',
       '10 credits are now on your balance.',

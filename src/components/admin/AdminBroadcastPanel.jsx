@@ -26,18 +26,6 @@ const BROADCAST_TEMPLATES = Object.freeze({
     subject: 'A service notice from SettlementForge',
     body: '',
   },
-  custom_service: {
-    label: 'Custom service notice',
-    messageClass: 'service',
-    subject: 'A service notice from SettlementForge',
-    body: '',
-  },
-  custom_announcement: {
-    label: 'Custom announcement',
-    messageClass: 'announcement',
-    subject: '',
-    body: '',
-  },
 });
 
 const fieldStyle = {
@@ -77,7 +65,7 @@ export default function AdminBroadcastPanel() {
   const [subject, setSubject] = useState('News from SettlementForge');
   const [body, setBody] = useState('');
   const [twoKey, setTwoKey] = useState(null);
-  const [broadcasts, setBroadcasts] = useState([]);
+  const [broadcasts, setBroadcasts] = useState(/** @type {any[]|null} */ (null)); // null until a reading went well
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
   const [status, setStatus] = useState(null);
@@ -95,7 +83,7 @@ export default function AdminBroadcastPanel() {
       const data = await callAdmin({ action: 'list_operator_broadcasts' });
       setBroadcasts(asBroadcasts(data));
     } catch (err) {
-      setError(err?.message || 'Could not load queued broadcasts.');
+      setError(err?.message || 'The earlier messages did not load. Reload the page.');
     }
   }, []);
 
@@ -114,7 +102,7 @@ export default function AdminBroadcastPanel() {
   const chooseTemplate = (key) => {
     const registeredKey = Object.prototype.hasOwnProperty.call(BROADCAST_TEMPLATES, key)
       ? key
-      : 'custom_announcement';
+      : 'product_update';
     const next = BROADCAST_TEMPLATES[registeredKey];
     setTemplate(registeredKey);
     setSubject(next.subject);
@@ -126,12 +114,12 @@ export default function AdminBroadcastPanel() {
   const queue = () => {
     if (!valid) return;
     setTwoKey({
-      title: 'Queue broadcast to every account',
-      body: 'This creates one broadcast and one delivery job with a five-minute cancel window. Retype the exact phrase and verify your password.',
+      title: 'Send this message to every account?',
+      body: 'It goes out in five minutes. Until then you can cancel it on this page.',
       expectedText: BROADCAST_CONFIRMATION_PHRASE,
-      confirmationLabel: `Retype ${BROADCAST_CONFIRMATION_PHRASE}`,
-      confirmationAriaLabel: `Retype ${BROADCAST_CONFIRMATION_PHRASE}`,
-      confirmLabel: 'Queue broadcast',
+      confirmationLabel: `Type ${BROADCAST_CONFIRMATION_PHRASE} to confirm`,
+      confirmationAriaLabel: `Type ${BROADCAST_CONFIRMATION_PHRASE} to confirm`,
+      confirmLabel: 'Send to everyone',
     });
   };
 
@@ -139,17 +127,17 @@ export default function AdminBroadcastPanel() {
     setBusy(true); setError(null); setStatus(null);
     try {
       await callAdmin({ action: 'cancel_operator_broadcast', messageId });
-      setStatus('Broadcast cancelled before delivery began.');
+      setStatus('The message is cancelled. Nobody received it.');
       await refresh();
     } catch (err) {
-      setError(err?.message || 'Broadcast cancellation failed.');
+      setError(err?.message || 'The message was not cancelled. Try again.');
     } finally {
       setBusy(false);
     }
   };
 
   return (
-    <section aria-label="Broadcast messages">
+    <section aria-label="Messages to everyone">
       <AdminTwoKeyDialog
         config={twoKey}
         onCancel={() => setTwoKey(null)}
@@ -167,11 +155,11 @@ export default function AdminBroadcastPanel() {
             });
             setTwoKey(null);
             const count = data?.audienceCount ?? data?.audience_count;
-            setStatus(`Broadcast queued${Number.isFinite(Number(count)) ? ` for ${count} accounts` : ''}. It can be cancelled for five minutes.`);
+            setStatus(`The message goes to ${Number.isFinite(Number(count)) ? `${count} accounts` : 'every account'} in five minutes. Until then you can cancel it below.`);
             setBody('');
             await refresh();
           } catch (err) {
-            setError(err?.message || 'Broadcast queue failed.');
+            setError(err?.message || 'The message was not sent. Try again.');
             throw err;
           } finally {
             setBusy(false);
@@ -180,7 +168,7 @@ export default function AdminBroadcastPanel() {
       />
 
       <p style={{ margin: `0 0 ${SP.md}px`, color: BODY, fontFamily: sans, fontSize: FS.sm, lineHeight: 1.5 }}>
-        Audience is fixed to all accounts. Account Messages always receives the broadcast. Announcement email is limited to explicit product-update consent; service email is transactional.
+        Every account gets it in Account, under “Messages”. A product update is emailed only to people who turned on “Product updates”. A service notice is emailed to every account that is not banned or disabled.
       </p>
 
       {error && <p role="alert" style={{ color: RED, fontFamily: sans, fontSize: FS.sm }}>{error}</p>}
@@ -189,43 +177,43 @@ export default function AdminBroadcastPanel() {
       <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', gap: SP.lg }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm }}>
           {/* eslint-disable-next-line jsx-a11y/label-has-for -- associated via htmlFor/id; nesting would break the editor layout */}
-          <label htmlFor={templateId} style={{ color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700 }}>Template</label>
-          <select id={templateId} aria-label="Broadcast template" value={template} onChange={(event) => chooseTemplate(event.target.value)} style={fieldStyle}>
+          <label htmlFor={templateId} style={{ color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700 }}>Kind of message</label>
+          <select id={templateId} aria-label="Kind of message" value={template} onChange={(event) => chooseTemplate(event.target.value)} style={fieldStyle}>
             {TEMPLATES_DRAWN.map(([key, value]) => <option key={key} value={key}>{value.label}</option>)}
           </select>
 
           {/* eslint-disable-next-line jsx-a11y/label-has-for -- associated via htmlFor/id; nesting would break the editor layout */}
           <label htmlFor={subjectId} style={{ color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700 }}>Subject</label>
-          <input id={subjectId} aria-label="Broadcast subject" maxLength={160} value={subject} onChange={(event) => setSubject(event.target.value)} style={fieldStyle} />
+          <input id={subjectId} aria-label="Subject" maxLength={160} value={subject} onChange={(event) => setSubject(event.target.value)} style={fieldStyle} />
 
           {/* eslint-disable-next-line jsx-a11y/label-has-for -- associated via htmlFor/id; nesting would break the editor layout */}
           <label htmlFor={bodyId} style={{ color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700 }}>Message</label>
-          <textarea id={bodyId} aria-label="Broadcast message" maxLength={10000} rows={9} value={body} onChange={(event) => setBody(event.target.value)} style={{ ...fieldStyle, resize: 'vertical' }} />
+          <textarea id={bodyId} aria-label="Message" maxLength={10000} rows={9} value={body} onChange={(event) => setBody(event.target.value)} style={{ ...fieldStyle, resize: 'vertical' }} />
 
-          <Button variant="danger" size="sm" disabled={!valid || busy} onClick={queue}>Queue broadcast</Button>
+          <Button variant="danger" size="sm" disabled={!valid || busy} onClick={queue}>Send to everyone</Button>
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: SP.md }}>
-          <div aria-label="Broadcast Account preview" style={{ padding: SP.md, border: `1px solid ${BORDER}`, background: CARD_HDR }}>
-            <div style={{ color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, textTransform: 'uppercase' }}>Account preview · {messageClass}</div>
+          <div aria-label="Account preview" style={{ padding: SP.md, border: `1px solid ${BORDER}`, background: CARD_HDR }}>
+            <div style={{ color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, textTransform: 'uppercase' }}>Account preview</div>
             <div style={{ marginTop: SP.xs, color: INK, fontFamily: sans, fontSize: FS.sm, fontWeight: 700 }}>{subject || 'Subject'}</div>
             <div style={{ marginTop: SP.xs, color: BODY, fontFamily: sans, fontSize: FS.sm, lineHeight: 1.5, whiteSpace: 'pre-wrap' }}>{body || 'Message'}</div>
           </div>
-          <div aria-label="Broadcast email preview" style={{ padding: SP.md, border: `1px solid ${BORDER}`, background: swatch.white }}>
+          <div aria-label="Email preview" style={{ padding: SP.md, border: `1px solid ${BORDER}`, background: swatch.white }}>
             <div style={{ color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, textTransform: 'uppercase' }}>Email preview</div>
             <div style={{ marginTop: SP.xs, color: INK, fontFamily: sans, fontSize: FS.sm, fontWeight: 700 }}>{subject || 'Subject'}</div>
             <div style={{ marginTop: SP.xs, color: BODY, fontFamily: sans, fontSize: FS.sm, lineHeight: 1.5, whiteSpace: 'pre-wrap' }}>
               {body || 'Message'}
-              {messageClass === 'announcement' ? '\n\nAn unsubscribe link is appended by the delivery worker.' : '\n\nService notice · email preferences do not suppress delivery.'}
+              {messageClass === 'announcement' ? '\n\nThe email ends with a link to unsubscribe.' : ''}
             </div>
           </div>
         </div>
       </div>
 
       <div style={{ marginTop: SP.lg, paddingTop: SP.md, borderTop: `1px solid ${BORDER2}` }}>
-        <div style={{ color: INK, fontFamily: sans, fontSize: FS.sm, fontWeight: 700, marginBottom: SP.sm }}>Queued broadcasts</div>
-        {broadcasts.length === 0 ? (
-          <p style={{ margin: 0, color: MUTED, fontFamily: sans, fontSize: FS.sm }}>No queued broadcasts.</p>
+        <div style={{ color: INK, fontFamily: sans, fontSize: FS.sm, fontWeight: 700, marginBottom: SP.sm }}>The last 25 messages to everyone</div>
+        {broadcasts === null ? null : broadcasts.length === 0 ? (
+          <p style={{ margin: 0, color: MUTED, fontFamily: sans, fontSize: FS.sm }}>No message has gone to everyone yet.</p>
         ) : broadcasts.map((row) => {
           const id = row.id || row.messageId || row.message_id;
           const remaining = cancelSeconds(row, nowMs);
@@ -233,9 +221,9 @@ export default function AdminBroadcastPanel() {
           return (
             <div key={id} style={{ display: 'flex', alignItems: 'center', gap: SP.md, padding: `${SP.sm}px 0`, borderTop: `1px solid ${BORDER2}` }}>
               <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ color: INK, fontFamily: sans, fontSize: FS.sm, fontWeight: 700 }}>{row.subject || 'Broadcast'}</div>
+                <div style={{ color: INK, fontFamily: sans, fontSize: FS.sm, fontWeight: 700 }}>{row.subject || 'Message'}</div>
                 <div style={{ color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile) }}>
-                  {canceled ? 'Cancelled' : remaining > 0 ? `Cancel window ${formatCountdown(remaining)}` : 'Delivery eligible'}
+                  {canceled ? 'Cancelled' : remaining > 0 ? `Goes out in ${formatCountdown(remaining)}` : row.status === 'sent' ? 'Sent' : 'Being sent'}
                 </div>
               </div>
               {!canceled && remaining > 0 && <Button variant="secondary" size="sm" disabled={busy} onClick={() => cancel(id)}>Cancel</Button>}

@@ -86,7 +86,7 @@ describe('the comments say what failed', () => {
     expect(document.body.textContent).toContain('words c99');
   });
   test.each([['You are commenting too quickly, please slow down', 'The comment was not posted: too many this hour. Try again later.'],
-    ["You can't comment until your ticket SF-000123 is resolved. It's in your account, under “Support”.", "You can't comment until your ticket SF-000123 is resolved. It's in your account, under “Support”."],
+    ["You can't comment until your ticket SF-000123 is resolved. It's in your account, under “Support”.", 'You cannot comment until your ticket SF-000123 is resolved. It is in Account, under “Support”.'],
     ['anything', 'The comment was not posted. Try again.']])('%s (241)', async (server, words) => {
     S.post = server;
     await comments();

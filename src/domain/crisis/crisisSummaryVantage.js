@@ -569,10 +569,11 @@ function siegeMotionTwin(kind, surface, vantage, facts) {
  * @param {unknown} name the settlement's name
  * @param {'cover'|'overview'|'defence'|'tonight'} surface
  * @param {Parameters<typeof atomHolds>[1]} [facts] the record's facts @param {unknown} [key] the column's key: the town's pick key (point 124, `pickKeyOf(town, town.name)`, its id: a rename keeps the column); the name where none is handed
+ * @param {unknown} [record] the settlement, whose stored prices a line that states a price is said on (`display/priceLines.js`)
  * @returns {string|null}
  */
-export function crisisSummaryForSurface(entry, name, surface, facts, key) {
-  const stored = clean(entry?.summary) || null;
+export function crisisSummaryForSurface(entry, name, surface, facts, key, record) {
+  const stored = pricedText(clean(entry?.summary), record) || null;
   const place = clean(name);
   const columns = SURFACE_VANTAGE_COLUMNS[/** @type {keyof typeof SURFACE_VANTAGE_COLUMNS} */ (surface)];
   const set = crisisSummaryPoolsOf(entry);
@@ -583,5 +584,6 @@ export function crisisSummaryForSurface(entry, name, surface, facts, key) {
   const twin = (twins?.[vantage] && facts && atomHolds('grain', facts) === false ? twins[vantage] : '')
     || siegeMotionTwin(kind, surface, vantage, facts);
   const line = clean(twin || set[/** @type {keyof SurfacePools} */ (surface)]?.[vantage]);
-  return line ? line.replace(/\{name\}/g, place) : stored;
+  return line ? pricedText(line, record).replace(/\{name\}/g, place) : stored;
 }
+import { pricedText } from '../display/priceLines.js'; // at the end, so no cited line moves

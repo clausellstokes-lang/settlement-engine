@@ -15,6 +15,9 @@ import { exportLine, importLine, leftPlace, namedPage, newPersonLine, partPage, 
  * one part tells of a deletion by the same words without loading the pages that change a town). It reads and writes nothing.
  */
 
+/** What the settlement is told to lack, by the tag of the institution that would be it (houseRemove.js). */
+const LACKED = Object.freeze({ no_market: 'market', no_civic_seat: 'civic' });
+
 /** A run of printed words A to Z. @param {string[]} words */
 export const aToZ = (words) => orderByName(words, (w) => w);
 /** An institution's name as the dossier prints it for this town (the label seam read through the door), the catalogue's figures left out ("Merchant guilds"; row 391). */
@@ -125,11 +128,15 @@ export function summary(step, before, after, options = {}) {
   /** @type {Map<string, Set<string>>} the people still listed in a power that is gone, by the power (row 374) */
   const gone = new Map();
   for (const line of step.left) {
+    // a lack that a later choice of the same page cured is told no more
+    const lack = LACKED[/** @type {keyof typeof LACKED} */ (line.cause)];
+    if (lack && (after?.institutions || []).some((i) => Array.isArray(i?.tags) && i.tags.includes(lack))) continue;
     const where = typeof line.where === 'string' ? line.where : '';
     // a part of the crisis is told by its house, which the door gives by the stored name
     const place = leftPlace(line.cause, named(line.thing) || '', town, line.cause === 'lever_empty' ? where.replace(/:(.*)$/, (_all, house) => `:${houseLabel(house, after || before)}`) : where);
     if (!place) continue;
     if ('warn' in place) { if (!warn.includes(place.warn)) warn.push(place.warn); continue; }
+    if ('removed' in place) { if (!lists.remove.includes(place.removed)) lists.remove.push(place.removed); continue; }
     if ('changed' in place) { if (!lists.change.includes(place.changed)) lists.change.push(place.changed); continue; }
     if ('gone' in place) { gone.set(place.gone, (gone.get(place.gone) || new Set()).add(String(line.thing?.id))); continue; }
     if (!left.includes(place.left)) left.push(place.left);

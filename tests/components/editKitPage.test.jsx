@@ -176,7 +176,7 @@ describe('the tools draw marks, not words (the chair\'s ruling of 20:48 UTC, poi
     fireEvent.mouseDown(screen.getByRole('button', { name: 'Add link' }));
     const tools = [...document.querySelectorAll('.ek-tools__set button, .ek-tools__link button')]; // by their two groups: a tool with a state takes no class (sheet 10 row 1215)
     expect(tools.map((t) => t.getAttribute('aria-label'))).toEqual(['Bold', 'Italic', 'Underline', 'Bulleted list',
-      'Numbered list', 'Add link', 'Clear formatting', 'Apply link', 'Cancel']);
+      'Numbered list', 'Add link', 'Clear formatting', 'Apply link', 'Cancel link']);
     for (const t of tools) {
       expect(t.getAttribute('title')).toBe(t.getAttribute('aria-label'));
       const words = t.textContent.trim();

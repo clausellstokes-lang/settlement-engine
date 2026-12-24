@@ -236,8 +236,8 @@ export function tonightHeadOf(sheet) {
 const CATALOGUE_CRISES = new Set(Object.values(STRESS_TYPE_MAP).map((t) => t.label));
 
 /** Two or more crises named in one sentence: "Under siege and famine". A maker's own label keeps its letters. @param {string[]} labels @returns {string} */
-function crisesInOneSentence(labels) {
-  return labels.map((l, i) => (!CATALOGUE_CRISES.has(l) ? l : i === 0 ? l[0] + l.slice(1).toLowerCase() : l.toLowerCase())).join(' and ');
+export function crisesInOneSentence(labels) {
+  return labels.map((l, i) => { const said = crisisNamePrinted(l); return CATALOGUE_CRISES.has(l) && i > 0 ? said.toLowerCase() : said; }).join(' and ');
 }
 
 /** @param {TonightSource} source @returns {TonightStress[]} */
@@ -285,7 +285,7 @@ function castsOf(source) {
 function crisisOf(source) {
   const labels = stressesOf(source).map((s) => clean(s.label) || clean(s.type)).filter(Boolean);
   if (labels.length === 0) return null;
-  const type = labels.length > 1 ? crisesInOneSentence(labels) : labels[0];
+  const type = labels.length > 1 ? crisesInOneSentence(labels) : crisisNamePrinted(labels[0]);
   const place = clean(source.name);
   /** @type {Array<{ name: string, role: string, roleLabel: string, crisis: string, kind: string }>} */
   const persons = [];
@@ -302,7 +302,7 @@ function crisisOf(source) {
   // the label and the people; the crisis page keeps the full text. The place is named in that sentence, so
   // the head is the label alone. A crisis with no vantage line (an authored custom kind) keeps the old head.
   const lead = leadStressOf(source);
-  const official = lead && place ? crisisSummaryForSurface(lead, place, 'tonight', /** @type {Parameters<typeof crisisSummaryForSurface>[3]} */ (factsOf(source)), pickKeyOf(source, place)) : null;
+  const official = lead && place ? crisisSummaryForSurface(lead, place, 'tonight', /** @type {Parameters<typeof crisisSummaryForSurface>[3]} */ (factsOf(source)), pickKeyOf(source, place), source) : null;
   const said = official && official !== clean(lead?.summary) ? official : null;
   const head = said ? `${type}. ${said}` : place ? `${place}: ${type}` : type;
   const tail = castTail(persons);
@@ -639,7 +639,7 @@ function foodFact(source) {
   const record = source.economicState?.foodSecurity?.foodRecord;
   if (!record || typeof record !== 'object') return null;
   const band = foodBandOf(record);
-  const bandText = band ? `${foodWordPrinted(band.label)}.` : '';
+  const bandText = band ? `${statusCase(foodWordPrinted(band.label))}.` : '';
   const text = [bandText, foodStoresWords(record, factsOf(/** @type {Parameters<typeof factsOf>[0]} */ (source)).crisis)].filter(Boolean).join(' ');
   return text ? { id: 'food', label: TONIGHT_COPY.food, text, sourcePath: 'economicState.foodSecurity.foodRecord' } : null;
 }
@@ -676,4 +676,4 @@ import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 
 import { npcGoalShownOf } from '../display/npcInteriorityRead.js'; // FAITH-CURE D-3b: a saved town's crossed goal half withheld; at the end, so no cited line moves
 import { titleShownIn } from '../display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 2, U1b (3): the cast's role word; at the end, so no cited line moves
 import { personShownOf } from '../../domain/seat/rulerTitleShown.js'; // R90: the ruler by the official title, never by the trade
-import { STRESS_TYPE_MAP } from '../../data/stressTypes.js'; import { thorpePrinted } from '../display/thorpePrinted.js'; // rows 1497, 1463
+import { STRESS_TYPE_MAP } from '../../data/stressTypes.js'; import { thorpePrinted } from '../display/thorpePrinted.js'; import { crisisNamePrinted } from '../display/crisisNamePrinted.js'; import { statusCase } from '../display/labelCase.js'; // rows 1497, 1463

@@ -103,7 +103,7 @@ export default function SaveQuotaMeter({ tier, used, max, onUpgrade, planUnread 
         <div
           data-testid="quota-bar"
           role="progressbar"
-          aria-label="Saved settlements used"
+          aria-label="Saved settlements"
           aria-valuenow={used}
           aria-valuemin={0}
           aria-valuemax={max}

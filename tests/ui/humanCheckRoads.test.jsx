@@ -15,9 +15,9 @@ import { t } from '../../src/copy/index.js';
 
 const EMAIL = 'gm@example.com';
 const RIGHT = 'the-right-one';
-const REFUSED = 'The check that you are a person did not finish. Try again.';
-const BLOCKED = 'Your browser or network blocks the check against bots (challenges.cloudflare.com). Allow it and press “Try again”.';
-const BLOCKED_WAYS = 'Your browser or network blocks the check against bots (challenges.cloudflare.com). Allow it and press “Try again”, or sign in with Google or Discord.';
+const REFUSED = 'The check against bots did not finish. Try again.';
+const BLOCKED = 'The check against bots did not finish. Press “Try again”. If your browser or network blocks challenges.cloudflare.com, allow it first.';
+const BLOCKED_WAYS = 'The check against bots did not finish. Press “Try again”, or sign in with Google or Discord. If your browser or network blocks challenges.cloudflare.com, allow it first.';
 
 const service = vi.hoisted(() => ({ sent: [], used: new Set(), enforces: false, answer: null }));
 
@@ -100,7 +100,7 @@ const ROADS = [
     fill: () => { fireEvent.click(button('Change password')); type('Current password', RIGHT); type('New password', 'another-one'); type('Confirm new password', 'another-one'); }, send: 'Save password',
     today: ['signInWithPassword', { email: EMAIL, password: RIGHT }] },
   { road: 'the staff\'s confirmation', open: () => render(<AdminTwoKeyDialog config={DIALOG} onCancel={vi.fn()} onConfirmed={onConfirmed} />), words: BLOCKED,
-    fill: () => { type('Retype the account id', 'user-1'); type('Your account password', RIGHT); }, send: 'Ban',
+    fill: () => { type('Type this ID: user-1', 'user-1'); type('Your account password', RIGHT); }, send: 'Ban',
     today: ['signInWithPassword', { email: EMAIL, password: RIGHT }] },
 ];
 /** Today's call with a token in the place the service reads it from. */
@@ -219,7 +219,7 @@ describe('a wrong password, then the right one', () => {
 
   it('confirms the staff\'s action', async () => {
     render(<AdminTwoKeyDialog config={DIALOG} onCancel={vi.fn()} onConfirmed={onConfirmed} />);
-    type('Retype the account id', 'user-1'); type('Your account password', 'a-wrong-one');
+    type('Type this ID: user-1', 'user-1'); type('Your account password', 'a-wrong-one');
     await cloudflare.load();
     await cloudflare.answer();
     await press('Ban');
@@ -263,7 +263,7 @@ describe('the "link sent" screen', () => {
 describe('a form that is left', () => {
   it('sends nothing for a press that was still held', async () => {
     const { rerender } = render(<AdminTwoKeyDialog config={DIALOG} onCancel={vi.fn()} onConfirmed={onConfirmed} />);
-    type('Retype the account id', 'user-1'); type('Your account password', RIGHT);
+    type('Type this ID: user-1', 'user-1'); type('Your account password', RIGHT);
     await press('Ban');
     rerender(<AdminTwoKeyDialog config={null} onCancel={vi.fn()} onConfirmed={onConfirmed} />);
     await settle();

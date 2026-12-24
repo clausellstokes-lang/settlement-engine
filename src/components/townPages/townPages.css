@@ -157,3 +157,12 @@
 @container lkpage (max-width: 40rem) {
   .tp-page .tp-sheet > .tp-class { grid-template-columns: minmax(0, 1fr); padding: 0.5rem 0; }
 }
+
+/* THE SETTLEMENT ITSELF AND ITS RESOURCES (the owner's orders 98 and 99 of 2026-12-24): the number of people on the page's own line, the size it makes
+   beside it; a chosen resource with its two states beside it, so the resources stand in one column */
+.tp-page .tp-namerow > .tp-people { flex: 0 0 9rem; -webkit-appearance: none; appearance: none; font-variant-numeric: tabular-nums lining-nums; }
+.tp-page .tp-namerow > .tp-people + .tp-own { margin: 0 0 0.5rem 0.75rem; }
+.tp-page[data-town-page='resources'] .tp-names { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+.tp-names__pair { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; min-width: 0; }
+.tp-names__pair > .sf-btn { flex: 0 1 auto; }
+.tp-states { display: inline-flex; flex: none; gap: 0.5rem; }

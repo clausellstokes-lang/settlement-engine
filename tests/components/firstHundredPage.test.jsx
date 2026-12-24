@@ -110,7 +110,7 @@ describe('the First Hundred page, from the server\'s roll', () => {
   test('the count of places held is the server\'s, said once', async () => {
     const { container } = await renderPage();
     // RE-AIMED (MAKERS 1, (Q), the chair's word: the closing line's sentence, the owner's no-switch roll)
-    expect(container.textContent).toContain('Members appear by their public name, never by their account.');
+    expect(container.textContent).toContain('The roll shows each person’s public name and picture, and nothing else of their account.');
     // RE-AIMED (NEW WORDS 2, rows 32, 33): the places are counted over the roll, by the server's count, and nowhere again
     expect(container.querySelector('.sg .sg-roll-group')?.textContent).toBe('4 of 100 places held');
     // anchored: the closing line and the count are asserted on the same page just above

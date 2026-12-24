@@ -69,7 +69,7 @@ describe('the grey blot, as the late sheet writes it', () => {
 
   it('(6) a row of one choice is a set', () => {
     for (const [file, n] of [['townPages/TownAddingPage.jsx', 2], ['compendium/CatalogTabs.jsx', 1], ['gallery/MakerSharing.jsx', 4],
-      ['new/tabs/EconomicsTab.jsx', 1], ['new/tabs/RelationshipsTab.jsx', 2]]) {
+      ['new/tabs/EconomicsTab.jsx', 1], ['new/tabs/RelationshipsTab.jsx', 2], ['account/AccountMessagesSection.jsx', 2], ['account/mail/MailSettings.jsx', 1]]) {
       expect(marks(src(file), 'data-blot-set'), `${file}: its rows of one choice`).toBe(n);
     }
     // the archetypes stand in several groups and are one choice: the section is the set

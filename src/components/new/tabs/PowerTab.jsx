@@ -29,7 +29,7 @@ import { linkMentions } from '../../../domain/dossier/linkMentions.js';
 import { drawnAtMount } from '../../../domain/display/stateProse/dossierMounts.js';
 import { tierNounFor, weaveBlock } from '../../../domain/display/stateProse/weaveBlock.js';
 import { powerDeskRead, powerDeskReadings, powerLadderRead, powerLadderRowsOf, governanceAccountRead, beyondTheHead } from '../powerDeskRead.js';
-import { readerChipOf, rulerRiskOf, highQuarrelPairsOf } from './power/PowerStrata.jsx';
+import { readerChipOf, rulerRiskOf } from './power/PowerStrata.jsx';
 import { NarrativeNote } from '../NarrativeNote';
 import InstitutionLink from '../../primitives/InstitutionLink.jsx';
 import EntityLink from '../../primitives/EntityLink.jsx';
@@ -167,7 +167,7 @@ function ThePowers({ settlement, powers, factionSupport, showCoupChip, reader })
                 {support.length > 0 && <p className="lk-power-label">Institutions behind this power ({support.length})</p>}
                 {groups.map((g) => (
                   <div key={g.why} className="lk-power-basis">
-                    {g.why && !(reader && g.edges.every((e) => e.basis === 'authored')) && <p className="lk-power-why">{g.why}</p>}{/* row 517: no reader is told what the maker chose by hand */}
+                    {g.why && !(reader && g.edges.every((e) => e.basis === 'authored')) && <p className="lk-power-why">{townPrinted(g.why)}</p>}{/* row 517: no reader is told what the maker chose by hand */}
                     <Roll items={g.edges.map((edge) => ({ name: <InstitutionLink name={edge.name} settlement={settlement} style={LOOK_LINK_STYLE} /> }))} />
                   </div>
                 ))}
@@ -302,7 +302,7 @@ export function PowerRow({ settlement, row, i, reader, rowRef, noShare = false, 
       particulars={<>
         {partsOf([
           r.isPower && !(noShare && !holds) && <Verb id={`power-jump-${i}`} onAction={() => onJump(r.name)}
-            hint={`Go to ${r.name} in ${seatHead}`}>{powerMarkOf({ role: r.powerRole, bound: r.powerBound })}</Verb>,
+            hint={`Go to ${townPrinted(r.name)} in ${seatHead}`}>{powerMarkOf({ role: r.powerRole, bound: r.powerBound })}</Verb>,
           shareKnown(row) && <><span className="lk-power-share">{r.power}</span>%</>,
           kindShownOf(settlement, r.name, r.archetype, reader),
         ])}
@@ -335,11 +335,10 @@ export function PowerRow({ settlement, row, i, reader, rowRef, noShare = false, 
 }
 
 /** PowerStrata :: TheWeb, each kind a group, each tie an entry. */
-function TheWeb({ groups, conflicts = [] }) {
+function TheWeb({ groups }) {
   const { editing } = useEditKit(); const stands = useFieldStands();
   if (!groups.length) return null;
   const edgeCount = groups.reduce((n, g) => n + g.edges.length, 0);
-  const quarrels = highQuarrelPairsOf(conflicts);
   return (
     <div className="lk-power-web">
       <SectionFold head={<>{headIn(`Ties between the powers (${edgeCount})`)}<PartMarks address={POWER_TIES_EYE} label="the ties between the powers" eye /></>} id="power-web">
@@ -347,7 +346,7 @@ function TheWeb({ groups, conflicts = [] }) {
           <div key={g.kind} className="lk-power-kind">
             <GroupLabel count={`(${g.edges.length})`}>{kindLabelOf(g.kind)}</GroupLabel>
             {g.edges.map((e, i) => {
-              const direction = chipDirection(e, quarrels);
+              const direction = chipDirection(e);
               const address = itemPartAddress('powerTie', e);
               const marks = address ? <PartMarks address={address} label={`${e.pair[0]} and ${e.pair[1]}`} quill={!!e.narrative} /> : null;
               return (
@@ -459,7 +458,7 @@ function TheLadder({ settlement, factions, roster, publicDossier, playerView }) 
             <div key={i} className="lk-power-rungs">
               <GroupLabel>{f.faction}</GroupLabel>
               {instab > 0.05 && <p className="lk-power-churn"><ClerksWord>unstable</ClerksWord></p>}
-              {drawn?.sentence && <p className="lk-power-desk">{thorpePrinted(drawn.sentence)}</p>}
+              {drawn?.sentence && <p className="lk-power-desk">{townPrinted(thorpePrinted(drawn.sentence))}</p>}
               <Schedule columns={columns} rows={rungs.map((rung, j) => ({ rank: j + 1, name: rung.name, measure: <Rating word={null} level={Math.round(rung.standing * 100)} /> }))} />
             </div>
           );
@@ -531,7 +530,7 @@ export function PowerTab({ powerStructure: r, settlement: s, narrativeNote, publ
           ...headRowsOf(head, s, reader),
           head?.line && <p className="lk-power-account" data-testid="ruling-chain-line"><RegisterMentions text={head.line} /></p>,
           head?.why && <p className="lk-power-account" data-testid="ruling-chain-why"><RegisterMentions text={head.why} /></p>,
-          leg && { label: 'Public legitimacy', value: <Rating word={leg.label} level={leg.score} /> },
+          leg && { label: 'Public legitimacy', value: <Rating word={statusCase(leg.label)} level={leg.score} /> },
           leg && (drawnBanner?.sentence || drawnLens?.sentence) && <RegisterLines lines={[drawnBanner?.sentence, drawnLens?.sentence]} settlementName={s?.name} tier={s?.tier} />,
           ...standing,
           drawnStab?.sentence && <RegisterLines lines={[drawnStab.sentence]} settlementName={s?.name} tier={s?.tier} />,
@@ -540,7 +539,7 @@ export function PowerTab({ powerStructure: r, settlement: s, narrativeNote, publ
       </div>
       <ThePowers settlement={s} powers={seatPowers} factionSupport={factionSupport} showCoupChip={!coupRiskSpoken && !noShare} reader={reader} />
       <TheFactions settlement={s} roster={roster} reader={reader} rowRefs={rowRefs} noShare={noShare} seatHead={seatListNamed(seatPowers)} />
-      <TheWeb groups={groups} conflicts={r?.conflicts} />
+      <TheWeb groups={groups} />
       <DeskBlock id="power-shape" head="The shape of authority" lines={structureLines} settlement={s} />
       <DeskBlock id="power-succession" head="Rule and succession" lines={successionLines} settlement={s} />
       <DeskBlock id="power-underside" head="Crime and the hall" lines={undersideLines} settlement={s} />
@@ -556,4 +555,4 @@ export default React.memo(PowerTab);
 import PartMarks, { FieldWords, TakenOut, useFieldStands } from '../../editKit/PartMarks.jsx'; import { useOwnEdit, isTakenOut } from '../../editKit/ownEdit.js'; import { useEditKit } from '../../editKit/EditKitContext.jsx'; import { cardPartAddress, itemPartAddress } from '../../../domain/editKit/partFields.js'; import { POWER_CONFLICT } from '../../../domain/editKit/kinds/power.js'; import { POWER_TIES_EYE } from '../../../domain/editKit/textEyes.js'; import { headIn } from '../../../design/organic/deviceChoices.js'; // EDIT TABS 1, unit (3): each power's eye through the kit; at the end of the file, so no cited line moves
 import { NameOnlyCard, isNameOnlyCard, powerCardNamed } from '../../dossier/NameOnlyCard.jsx'; // EDIT PAGE 3, G-P2: a card served by its name alone; at the end of the file, so no cited line moves
 import { thorpePrinted } from '../../../domain/display/thorpePrinted.js'; // row 1463: the smallest size's word as printed
-import { townPrinted } from '../../../domain/display/townPrinted.js'; // the mark turns as it is printed; at the end of the file, so no cited line moves
+import { statusCase } from '../../../domain/display/labelCase.js'; import { townPrinted } from '../../../domain/display/townPrinted.js'; // the mark turns as it is printed; at the end of the file, so no cited line moves

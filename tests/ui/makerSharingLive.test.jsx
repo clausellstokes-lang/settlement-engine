@@ -113,9 +113,9 @@ describe('posting is free', () => {
       const share = pressOf(SHARING.share);
       expect(share.disabled, tier).toBe(false);
       expect(share.getAttribute('data-skin'), tier).not.toBe('launch');
-      // RE-AIMED (MEND 2 (I)): the import's one line names the plan a copy needs, by the chair's words; taken out once, no other word of a plan stands.
-      expect(document.body.textContent, tier).toContain(SHARING.allowImportLine);
-      expect((document.body.textContent || '').replace(SHARING.allowImportLine, ''), tier).not.toMatch(/at launch|available at launch|cartographer/i); // anchored: the same body is found to hold the import line on the line above
+      // the import and its line wait for launch, so no word of a plan stands
+      expect(document.body.textContent, tier).toContain(SHARING.hideAll);
+      expect(document.body.textContent || '', tier).not.toMatch(/at launch|available at launch|cartographer/i); // anchored: the same body is found to hold the form's switch on the line above
       await press(SHARING.share);
       expect(sent.filter((c) => c.rpc).map((c) => c.rpc), tier).toEqual(['publish_settlement', 'update_shared_page']);
       cleanup(); sent.length = 0;
@@ -124,16 +124,14 @@ describe('posting is free', () => {
 });
 
 describe('the fields', () => {
-  test('on Private the Summary, Description and cover fold away, nothing typed lost; the title reads "Title"', async () => {
+  test('on Private the title, Summary, Description and cover fold away, nothing typed lost', async () => {
     await mount(NEW);
     fireEvent.change(document.getElementById('ms-summary'), { target: { value: 'Zq summary typed' } });
     // RE-AIMED (the chair's word of 11:44 UTC): the label read on the form; the bookmark's list beside it names it too
     expect(within(document.querySelector('[data-sharing-form]')).getByText(SHARING.galleryTitle)).toBeTruthy();
     await press(SHARING.private);
     expect(document.querySelector('.ms-public').hidden).toBe(true);
-    // RE-AIMED (the chair's word of 11:44 UTC): the label read on the form; the bookmark's list beside it names it too
-    expect(within(document.querySelector('[data-sharing-form]')).getByText(SHARING.title)).toBeTruthy();
-    expect(screen.queryByText(SHARING.galleryTitle)).toBeNull();
+    expect(within(document.querySelector('[data-sharing-form]')).getByText(SHARING.galleryTitle).closest('[hidden]'), 'a private link has no title of its own').not.toBeNull();
     await press(SHARING.public);
     expect(document.querySelector('.ms-public').hidden).toBe(false);
     expect(document.getElementById('ms-summary').value).toBe('Zq summary typed');
@@ -221,7 +219,7 @@ describe('U2e: the lines and controls returned', () => {
       await mount({ ...NEW, gallery_share_narrated: false });
       // RE-AIMED (the chair's word of 11:44 UTC): the label read on the form; the bookmark's list beside it names it too
       expect(within(document.querySelector('[data-sharing-form]')).getByText(SHARING.narrated)).toBeTruthy();
-      expect(screen.getByText(SHARING.narratedOff('narrative'))).toBeTruthy();
+      expect(screen.getByText(SHARING.narratedOff)).toBeTruthy();
       const yesNarrated = screen.getAllByRole('button', { name: SHARING.yes })[1];
       await act(async () => { fireEvent.click(yesNarrated); });
       const w = sent.filter((c) => c.write === 'settlements');
@@ -265,13 +263,11 @@ describe('U2h: the lines the form dropped, put back as drawn (the field notes an
     return label.nextElementSibling;
   };
 
-  test('under "Gallery title" on Public, and under "Title" on Private: the note, letter for letter', async () => {
+  test('under "Gallery title" on Public: the note, letter for letter', async () => {
     await mount(NEW);
     // RE-AIMED to the ruled line (row 49 of the apple pass, ruled by the chair at 12:18 UTC on 2026-12-19)
     expect(under(SHARE_SETTINGS.galleryTitle).textContent).toBe('Left blank, it takes the settlement’s name.');
     expect(SHARE_SETTINGS.galleryTitleNote).toBe('Left blank, it takes the settlement’s name.');
-    await press(SHARING.private);
-    expect(under(SHARING.title).textContent).toBe(SHARE_SETTINGS.galleryTitleNote);
   });
 
   test('under "Summary": its note, letter for letter', async () => {

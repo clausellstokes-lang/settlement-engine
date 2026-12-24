@@ -9,12 +9,12 @@
 import { orderByName } from '../../../design/organic/lookOrder.js';
 import { foodWordPrinted } from '../../../domain/display/townText.js';
 import { EMPTY_VALUE } from '../../theme.js';
-import { STRESS_TYPE_META } from '../../../data/stressTypesMeta.js';
+import { STRESS_TYPE_META } from '../../../data/stressTypesMeta.js'; import { crisisNamePrinted } from '../../../domain/display/crisisNamePrinted.js';
 import { statusCase, tokenCase } from '../../../domain/display/labelCase.js';
 import { DAILY_LIFE_EMPTY_SLOT_TEXT } from '../../../domain/dailyLife.js';
 
 /** A crisis by its one name (data/stressTypesMeta.js), as the Crisis page and the page that adds one print it. @param {string} type */
-export const crisisNameOf = (type) => (Object.hasOwn(STRESS_TYPE_META, type) ? statusCase(STRESS_TYPE_META[type].label) : tokenCase(type));
+export const crisisNameOf = (type) => (Object.hasOwn(STRESS_TYPE_META, type) ? crisisNamePrinted(STRESS_TYPE_META[type].label) : tokenCase(type));
 
 /** @param {unknown} text @returns {string} a slot's sentence, '' where it is empty or the empty marker */
 export const printable = (text) => {
@@ -45,7 +45,7 @@ export function anchorFactsOf(ctx, foodLabel) {
   const rows = [{ label: 'Food security', value: foodLabel }];
   if (ctx.tradeRoute) rows.push({ label: 'Trade route', value: String(tokenCase(ctx.tradeRoute)) });
   if (ctx.culture && ctx.culture !== 'random') rows.push({ label: 'Culture', value: titleWords(ctx.culture) });
-  if (ctx.stressTypes.length > 0) rows.push({ label: 'Active crisis', value: orderByName(ctx.stressTypes.map(crisisNameOf), (w) => w).join(', ') });
+  if (ctx.stressTypes.length > 0) rows.push({ label: ctx.stressTypes.length > 1 ? 'Active crises' : 'Active crisis', value: orderByName(ctx.stressTypes.map(crisisNameOf), (w) => w).join(', ') });
   return orderByName(rows, (row) => row.label).map(({ label, value }) => ({ label, value: value || EMPTY_VALUE }));
 }
 

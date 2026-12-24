@@ -59,7 +59,7 @@ describe('the gallery\'s pages keep their own names (row 70)', () => {
     view.rerender(shown(dossier('Ashford', 'ashford')));
     applyDocumentHead('gallery', { slug: 'ashford' });
     expect(document.title).toBe('Ashford · SettlementForge');
-    expect(og()).toBe('Ashford · SettlementForge');
+    expect(og()).toBe('Ashford');
     view.rerender(shown(dossier('Corran', 'corran')));
     applyDocumentHead('gallery', { slug: 'corran' });
     expect(document.title).toBe('Corran · SettlementForge');
@@ -70,7 +70,7 @@ describe('the gallery\'s pages keep their own names (row 70)', () => {
     render(<AsApp params={params}><GalleryHubPage routeHub={params.hub} /></AsApp>);
     applyDocumentHead('gallery', params);
     expect(document.title).toBe('Forest settlements · SettlementForge');
-    expect(og()).toBe('Forest settlements · SettlementForge');
+    expect(og()).toBe('Forest settlements');
   });
 
   test('left for the list, the tab says Gallery again', async () => {

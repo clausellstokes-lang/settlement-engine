@@ -31,9 +31,9 @@
   },
   {
     "path": "src/components/admin/AdminOperationalHealthPanel.jsx",
-    "line": 187,
+    "line": 209,
     "category": "floatInterpolation",
-    "snippet": "{severity}"
+    "snippet": "{severity && (SEVERITY_NAMES[severity] || asWords(severity))}"
   },
   {
     "path": "src/components/contentStudio/ContentInterpretation.jsx",

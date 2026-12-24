@@ -81,9 +81,9 @@ const RELIANCE_NAMES = [
 ];
 // [seed, the facet that must not print, the facet that prints instead]
 const ACCEPTANCE = [
-  ['r2r-village-13', 'Religion:Hostile', "Religion:Hostile outside the faith's own houses"],
-  ['r2r-town-44', 'Religion:Hostile', "Religion:Hostile outside the faith's own houses"],
-  ['r2r-town-1', 'Religion:Wary', "Religion:Wary outside the faith's own houses"],
+  ['r2r-village-13', 'Religion:Hostile', "Religion:Hostile outside the faith’s own houses"],
+  ['r2r-town-44', 'Religion:Hostile', "Religion:Hostile outside the faith’s own houses"],
+  ['r2r-town-1', 'Religion:Wary', "Religion:Wary outside the faith’s own houses"],
 ];
 const ACCEPTANCE_KEEP = [['r2r-village-3', 'Religion:Hostile'], ['r2r-city-36', 'Religion:Hostile']]; // no religious supplier
 // [seed, chain id, the state that must not print, the state that prints instead]

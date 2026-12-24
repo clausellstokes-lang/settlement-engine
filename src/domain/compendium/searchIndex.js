@@ -56,7 +56,7 @@ const slug = (s) => slugify(String(s ?? ''));
 
 /**
  * @param {string} tab @param {string} id @param {string} term @param {string} category @param {string} text
- * @param {{ anchor?: string, part?: string, doors?: ReadonlyArray<string> }} [place]
+ * @param {{ anchor?: string, part?: string, doors?: ReadonlyArray<string>, also?: ReadonlyArray<string> }} [place]
  * @returns {CompendiumEntry}
  */
 const entry = (tab, id, term, category, text, place = {}) => ({ id, term, category, tab, anchor: id, text, ...place });
@@ -65,10 +65,12 @@ const REALM = Object.freeze([DOOR.REALM]);
 const GODS = Object.freeze([DOOR.CUSTOM_CONTENT, DOOR.REALM]);
 /** The scales of the Crises and safety page that only the Realm uses; the page prints their mark. */
 export const REALM_LADDERS = Object.freeze(['severity', 'magnitude']);
+/** The scale of a god's rank waits as the gods do; its own part prints the mark (CatalogTabs.jsx). */
+const MARKED_LADDERS = [...REALM_LADDERS, 'pantheon-rank'];
 
 /** Each scale under its heading, and each of its levels under the scale's name. */
 const LADDER_ENTRIES = CD.bandLadders.flatMap((l) => {
-  const doors = REALM_LADDERS.includes(l.id) ? { doors: REALM } : {};
+  const doors = MARKED_LADDERS.includes(l.id) ? { doors: REALM } : {};
   const part = classAnchor(l.concept);
   return [
     entry(l.tab, `ladder-${slug(l.id)}`, l.concept, SECTION_LABELS[l.tab], l.blurb, { anchor: part, ...doors }),
@@ -97,9 +99,9 @@ export const COMPENDIUM_INDEX = Object.freeze(/** @type {CompendiumEntry[]} */ (
   ...CD.archetypes.entries.map((a) => entry('power', `arch-${slug(a.name)}`, a.name, 'Archetype', a.desc, { part: 'archetypes' })),
   ...CD.priorityTurns.entries.map((a) => entry('power', `turn-${slug(a.name)}`, a.name, 'When priorities combine', a.desc, { part: 'class-when-priorities-combine' })),
   ...CD.powers.rows.map((r) => entry('power', `power-${slug(r.label)}`, r.label, SECTION_LABELS.power, r.reading, { part: 'factions' })),
-  ...CD.governments.rows.map((r) => entry('power', `government-${slug(r.id)}`, r.label, SECTION_LABELS.power, CD.governments.note, { part: 'class-their-governments' })),
-  ...CD.governance.labels.map((r) => entry('power', `governance-${slug(r.label)}`, r.label, SECTION_LABELS.power, r.reading)),
-  ...CD.powerStructure.transferCauses.map((r) => entry('power', `transfer-${slug(r.id)}`, r.label, SECTION_LABELS.power, r.reading)),
+  ...CD.governments.rows.map((r) => entry('power', `government-${slug(r.id)}`, r.label, 'Governments', CD.governments.note, { part: 'class-governments', also: [...r.ways.flatMap((w) => w.names.map((n) => n.name)), ...(r.crisis || []).map((c) => c.name)] })),
+  ...CD.governance.labels.map((r) => entry('power', `governance-${slug(r.label)}`, r.label, 'Stability', r.reading)),
+  ...CD.powerStructure.transferCauses.map((r) => entry('power', `transfer-${slug(r.id)}`, r.label, SECTION_LABELS.power, r.reading, { doors: REALM })),
   ...CD.corruption.vectors.map((r) => entry('power', `corruption-${slug(r.label)}`, r.label, SECTION_LABELS.power, r.reading)),
   // Magic and religion
   entry('arcane', `arcane-${slug(WORKS_HEAD)}`, WORKS_HEAD, SECTION_LABELS.arcane, WORKS_TEXT, { anchor: 'magic' }),
@@ -117,12 +119,12 @@ export const COMPENDIUM_INDEX = Object.freeze(/** @type {CompendiumEntry[]} */ (
   ...CD.lifecycle.remnants.map((r) => entry('living', `remnant-${slug(r.label)}`, r.label, SECTION_LABELS.living, r.reading, { part: 'lifecycle', doors: REALM })),
   ...CD.npcGoals.entries.map((g) => entry('living', `goal-${slug(g.id)}`, g.label, SECTION_LABELS.living, g.reading, { part: 'npc-goals', doors: REALM })),
   // Neighbours
-  ...CD.relationships.entries.map((r) => entry('neighbour', `rel-${slug(r.id)}`, r.label, 'Relationship', r.effect, { part: 'neighbours' })),
-  ...CROSS_SYSTEMS.map(([name, text]) => entry('neighbour', `xset-${slug(name)}`, name, SECTION_LABELS.neighbour, text, { part: classAnchor(CROSS_HEAD) })),
+  ...CD.relationships.entries.map((r) => entry('neighbour', `rel-${slug(r.id)}`, r.label, 'Relationship', r.effect, { part: 'neighbours', doors: REALM })),
+  ...CROSS_SYSTEMS.map(([name, text]) => entry('neighbour', `xset-${slug(name)}`, name, SECTION_LABELS.neighbour, text, { part: classAnchor(CROSS_HEAD), doors: REALM })),
   ...operationEntries(),
   // Calamity
-  ...CD.calamity.flavors.map((f) => entry('calamity', `calamity-${slug(f.key)}`, f.title, 'Calamity', CALAMITY_STRIKES[f.key])),
-  ...CD.calamity.severityBands.map((b) => entry('calamity', `calamity-severity-${slug(b.key)}`, cap(b.key), CALAMITY_SEVERITY_HEAD, CALAMITY_SEVERITY[b.key], { part: classAnchor(CALAMITY_SEVERITY_HEAD) })),
+  ...CD.calamity.flavors.map((f) => entry('calamity', `calamity-${slug(f.key)}`, f.title, 'Calamity', CALAMITY_STRIKES[f.key], { doors: REALM })),
+  ...CD.calamity.severityBands.map((b) => entry('calamity', `calamity-severity-${slug(b.key)}`, cap(b.key), CALAMITY_SEVERITY_HEAD, CALAMITY_SEVERITY[b.key], { part: classAnchor(CALAMITY_SEVERITY_HEAD), doors: REALM })),
 ].map(Object.freeze)));
 
 /** The heading the sixteen measures stand under: the scale of their marks. @returns {string} */

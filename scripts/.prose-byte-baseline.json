@@ -55,20 +55,20 @@
   },
   "leaves": {
     "src/data/dossierStateProse/defense.generated.js": {
-      "raw": 303768,
-      "gzip": 40184,
+      "raw": 303907,
+      "gzip": 40209,
       "ceilingRaw": 488168,
       "ceilingGzip": 108482
     },
     "src/data/dossierStateProse/economy.generated.js": {
-      "raw": 217291,
-      "gzip": 29299,
+      "raw": 217320,
+      "gzip": 29311,
       "ceilingRaw": 393810,
       "ceilingGzip": 87513
     },
     "src/data/dossierStateProse/general.generated.js": {
-      "raw": 312503,
-      "gzip": 39477,
+      "raw": 312611,
+      "gzip": 39518,
       "ceilingRaw": 796761,
       "ceilingGzip": 177058
     },
@@ -79,8 +79,8 @@
       "ceilingGzip": 79355
     },
     "src/data/dossierStateProse/stressors.generated.js": {
-      "raw": 149043,
-      "gzip": 21011,
+      "raw": 149242,
+      "gzip": 21034,
       "ceilingRaw": 258858,
       "ceilingGzip": 57524
     },
@@ -835,6 +835,38 @@
       "toRaw": 182103,
       "gzipAfter": 25318,
       "reason": "+6 B raw over the end of the declared chain (182097) (gzip level 9: 25317 -> 25318), measured on disk; every pool in British spelling at source, words alone (ea521f2be, d1881ff57); 36.0 per cent of its ceilingRaw"
+    },
+    {
+      "car": "GOODS 4 (2026-12-24): the lines that state a price",
+      "leaf": "src/data/dossierStateProse/defense.generated.js",
+      "fromRaw": 303768,
+      "toRaw": 303907,
+      "gzipAfter": 40209,
+      "reason": "+139 B raw (gzip level 9: 40184 -> 40209), measured on disk; price facts in the marks of the lines that state a price, no new line"
+    },
+    {
+      "car": "GOODS 4 (2026-12-24): the lines that state a price",
+      "leaf": "src/data/dossierStateProse/economy.generated.js",
+      "fromRaw": 217291,
+      "toRaw": 217320,
+      "gzipAfter": 29311,
+      "reason": "+29 B raw (gzip level 9: 29299 -> 29311), measured on disk; price facts in the marks of the lines that state a price, no new line"
+    },
+    {
+      "car": "GOODS 4 (2026-12-24): the lines that state a price",
+      "leaf": "src/data/dossierStateProse/general.generated.js",
+      "fromRaw": 312503,
+      "toRaw": 312611,
+      "gzipAfter": 39518,
+      "reason": "+108 B raw (gzip level 9: 39477 -> 39518), measured on disk; price facts in the marks of the lines that state a price, no new line"
+    },
+    {
+      "car": "GOODS 4 (2026-12-24): the lines that state a price",
+      "leaf": "src/data/dossierStateProse/stressors.generated.js",
+      "fromRaw": 149043,
+      "toRaw": 149242,
+      "gzipAfter": 21034,
+      "reason": "+199 B raw (gzip level 9: 21011 -> 21034), measured on disk; price facts in the marks of the lines that state a price, no new line"
     }
   ],
   "ceilingTransfersNewLeaves": [

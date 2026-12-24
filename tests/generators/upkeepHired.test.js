@@ -20,7 +20,8 @@
 import { describe, expect, test, beforeAll } from 'vitest';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
-import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { birthConfig as newBirth, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { FORTUNE_LAW_CONFIG_KEY, SIZE_RELATIVE_FORTUNE_LAW_VERSION } from '../../src/domain/fortune/fortuneLaw.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { generateDefenseProfile } from '../../src/generators/defenseGenerator.js';
 import { getInstFlags } from '../../src/generators/priorityHelpers.js';
@@ -34,6 +35,8 @@ import { SAFETY_LINE_SIBLINGS, keptGuardLine, generateSafetyProfile } from '../.
 import { atomsOf, declarationOf } from '../../src/domain/facts/factVocabulary.js';
 import { economicSurvivalBandOf } from '../../src/domain/display/defenseScoreBands.js';
 
+/** BORN UNDER THE LAW BEFORE THE ACCOUNT OF GOODS (2026-12-24): each seed here was picked for a prosperity that law gives it, and what is asked holds under either. @param {any} c */
+const birthConfig = (c) => ({ ...newBirth(c), [FORTUNE_LAW_CONFIG_KEY]: SIZE_RELATIVE_FORTUNE_LAW_VERSION });
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 // RE-KEYED 2026-12-23 (RUN 17; the forge's figures were set for the opening: 3d53e4737e what stands where): the lowest seed of the same family that shows the row by itself: agree-village-30, 40, 45 -> 17, 102, 120; cold-village-130, 139, 168, 193, 220, 46, 65, 73, 98 -> 248, 287, 368, 370, 378, 407, 418, 441, 443 (each keeps a force of its own now, or no hired one; the lists keep their length)
 const SEEDS = ['agree-village-17', 'agree-village-28', 'agree-village-43', 'agree-village-102', 'agree-village-120'];

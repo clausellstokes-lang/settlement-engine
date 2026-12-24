@@ -106,16 +106,16 @@ function LedgerHead({ eco, settlement, tradeLabel, headerRung, economyRung }) {
   const outputLine = outputInWords({ ...(settlement || {}), economicState: eco });
   const header = drawnAtMount('economics.prosperityHeader', headerRung);
   const economyGlance = drawnAtMount('economics.economyTile', economyRung);
-  return (
+  return curlyNode(
     <section className="lk-ledger-head">
       <p className="lk-ledger-rating">{eco.prosperity}</p>
       {inCrisis && <p className="lk-ledger-sub lk-i">{inCrisis}</p>}
       <p className="lk-ledger-sub">{eco.economicComplexity}</p>
       {outputLine && <p className="lk-ledger-sub">{outputLine}</p>}
-      <FieldList rows={[{ label: 'Trade route', value: <span className="lk-ledger-cap">{tradeLabel}</span> }]} />
+      <FieldList rows={[{ label: 'Trade route', value: tokenCase(tradeLabel) }]} />
       {economyGlance?.sentence && <p className="lk-ledger-line lk-i">{thorpePrinted(economyGlance.sentence)}</p>}
       {header?.sentence && <p className="lk-ledger-under lk-i">{thorpePrinted(header.sentence)}</p>}
-    </section>
+    </section>,
   );
 }
 
@@ -126,7 +126,7 @@ function tradeItem(eco, list, raw, word, extra = {}) {
   const tail = ownership.customOnly
     ? (ownership.members.length ? <span> · {ownership.members.length} custom ✦</span> : <span>✦</span>)
     : ownership.mixed ? <span>{ownership.members.length ? ` · ${ownership.members.length} custom ✦` : ' · also custom ✦'}</span> : null;
-  return { name: <span className={extra.className} title={title}><LedgerMentions text={word} structural />{tail}</span>, mark: extra.mark || null };
+  return { name: <span className={extra.className} title={title}><LedgerMentions text={ownership.customOnly ? word : goodNamePrinted(word)} structural />{tail}</span>, mark: extra.mark || null };
 }
 
 /** The Trade Profile's body (exports, imports, the needs line, the posture, neighbours, local production). */
@@ -140,7 +140,7 @@ function LedgerTrade({ v, s, eco, posture }) {
   }));
   const necessity = eco.necessityImports?.length > 0;
   const links = eco.tradeLinks?.length > 0 ? tradeLinksByPartner(eco.tradeLinks) : [];
-  return (
+  return curlyNode(
     <>
       <AddMark kind="trade" label={TOWN_PAGE_WORDS.changeTrade} />{/* TOWN PAGES 3: the trade goods' plus, the maker's alone (AddMark's one reading) */}
       <div className="lk-ledger-lists">
@@ -162,9 +162,9 @@ function LedgerTrade({ v, s, eco, posture }) {
           )}
           {v.shownImports.length > 0 && !v.tradeStopped && (necessity || v.shownCriticals.length > 0) && (
             <p className="lk-key">
-              {v.shownCriticals.length > 0 && <span className="lk-key__item"><span className="lk-mark lk-mark--key">{TERRAIN_MARK}</span> Terrain cannot produce</span>}
+              {v.shownCriticals.length > 0 && <span className="lk-key__item"><span className="lk-mark lk-mark--key">{TERRAIN_MARK}</span> The land gives too little of it</span>}
               {v.shownCriticals.length > 0 && necessity && <span> · </span>}
-              {necessity && <span className="lk-ledger-necessity">Settlement necessity</span>}
+              {necessity && <span className="lk-ledger-necessity">The settlement cannot do without it</span>}
             </p>
           )}
           {v.unmetNeeds.length > 0 && <p data-testid="economics-needs-not-met" className="lk-ledger-line">Needed, and not brought in: {neededNamesOf(v.unmetNeeds).join(', ')}.</p>}
@@ -185,10 +185,10 @@ function LedgerTrade({ v, s, eco, posture }) {
       )}
       {v.shownLocal.length > 0 && (
         <div className="lk-ledger-part">
-          <Roll label="Produced locally" items={v.shownLocal.map((p) => <LedgerMentions key={p} text={upperFirst(printedName(p.replace(/_/g, ' ')))} structural />)} />
+          <Roll label="Produced locally" items={v.shownLocal.map((p) => <LedgerMentions key={p} text={upperFirst(printedName(goodNamePrinted(p.replace(/_/g, ' '))))} structural />)} />
         </div>
       )}
-    </>
+    </>,
   );
 }
 
@@ -197,7 +197,7 @@ function LedgerFlows({ eco, town, offerAudience }) {
   const [flowFilter, setFlowFilter] = useState('all');
   const services = eco.institutionalServices || [];
   const instNames = (town?.institutions || []).map((i) => i?.name || '');
-  const f = flowFiltersOf({ chains: eco.activeChains, institutionalServices: services, incomeSources: eco.incomeSources || [], town, flowFilter }); const fg = flowGroupsOf(f.filtered, flowFilter === 'all' || flowFilter === 'services' ? services : [], (c) => printedName(chainPrintName(c, town).label), (c) => tokenCase(printedName(printedGroupingOf(c.needLabel))));
+  const f = flowFiltersOf({ chains: eco.activeChains, institutionalServices: services, incomeSources: eco.incomeSources || [], town, flowFilter }); const fg = flowGroupsOf(f.filtered, f.services, (c) => printedName(chainPrintName(c, town).label), (c) => tokenCase(printedName(printedGroupingOf(c.needLabel))));
   return (
     <SectionFold head={`${LEDGER_HEADS['economics-flows']}${f.countWords}`} open={f.lackingCount > 0} id="economics-flows">
       <p data-blot-set className="lk-ledger-filters">
@@ -215,7 +215,7 @@ function LedgerFlows({ eco, town, offerAudience }) {
         const lines = [
           ...((facts.resource || facts.importedUpstream.length > 0) ? [{ label: 'From', value: [facts.resource && `${printedName(facts.resource)}${facts.resourceDepleted ? ' (depleted)' : ''}`, ...facts.importedUpstream.map((imp) => `Import: ${imp}`)].filter(Boolean).join(' · ') }] : []),
           ...(facts.institutions.length > 0 ? [{ label: 'Via', value: townPrinted(orderByName(facts.institutions, (inst) => printedName(institutionDisplayNameShownIn(inst.name, /** @type {never} */ (town)))).map((inst) => `${printedName(institutionDisplayNameShownIn(inst.name, /** @type {never} */ (town)))}${inst.present ? '' : ' (missing)'}`).join(', ')) }] : []), // STAPLE BUILD 9 (N-43): a card that names no house prints no "Via" line
-          ...(outs.length > 0 ? [{ label: chainYieldRefused(chain) ? NORMALLY_YIELDS : 'Outputs', value: <CommaLine items={orderByName(outs.slice(0, 3).map(printedName), goodNamePrinted)} /> }] : []),
+          ...(outs.length > 0 ? [{ label: chainYieldRefused(chain) ? NORMALLY_YIELDS : 'Outputs', value: <CommaLine items={orderByName(outs.slice(0, 3).map((o) => printedName(goodNamePrinted(o))), (o) => o)} /> }] : []),
         ];
         const notes = [
           facts.upstreamNote && <p key="u" className="lk-i">{facts.upstreamNote}</p>,
@@ -249,7 +249,7 @@ const rosterName = (town, house) => (town?.institutions || []).find((i) => Strin
 function LedgerService({ svc, town }) {
   const card = serviceCardShown(town, svc);
   return (
-    <Entry className="lk-ledger-flow" name={svc.label}
+    <Entry className="lk-ledger-flow" name={printedName(svc.label)}
       particulars={svc.exportable ? <span> {card.exportStopped ? EXPORT_STOPPED_TAG : 'Export'}</span> : null}
       word={card.word || null}
       lines={[{ label: 'Via', value: townPrinted(orderByName(svc.institutions.map((h) => printedName(institutionHouseLabelShownIn(rosterName(town, h), /** @type {never} */ (town)))), (h) => h).join(', ')) },
@@ -266,7 +266,7 @@ function LedgerCampaign({ flowDrift, tradeFlowRung, granary, treasury, seasonRun
     ...(granary.available ? [{ label: 'Season', value: granary.seasonTitle, note: granary.detail, line: season?.sentence }] : []),
     ...(treasury.available ? [{ label: 'Treasury', value: treasury.band }] : []),
   ];
-  return (
+  return curlyNode(
     <>
       {flowDrift && (
         <SectionFold head={LEDGER_HEADS['economics-live-trade']} id="economics-live-trade">
@@ -278,7 +278,7 @@ function LedgerCampaign({ flowDrift, tradeFlowRung, granary, treasury, seasonRun
       {tiles.length > 0 && (
         <FieldList rows={tiles.map((t) => ({ label: t.label, value: t.value, note: (t.note || t.line) ? <>{t.note}{t.line && <span className="lk-i"> {thorpePrinted(t.line)}</span>}</> : null }))} />
       )}
-    </>
+    </>,
   );
 }
 
@@ -427,6 +427,6 @@ export const FLOW_STATUS = {
 };
 import AddMark from '../../townPages/AddMark.jsx'; import TradeMarkFold from '../../townPages/TradeMarkFold.jsx'; import { TOWN_PAGE_WORDS } from '../../../copy/townPages.js'; // TOWN PAGES 3: the trade goods' plus (the twenty-third chair's word of 09:27 UTC on 2026-12-19); at the end of the file, so no cited line moves
 import PartMarks, { FieldWords, useFieldStands } from '../../editKit/PartMarks.jsx'; import { useOwnEdit } from '../../editKit/ownEdit.js'; import { itemPartAddress } from '../../../domain/editKit/partFields.js'; // QUILLS 1: the words under an income source; at the end of the file, so no cited line moves
-import { goodNamePrinted } from '../../../domain/display/goodNamesPrinted.js'; // LISTS 2, Part 9; at the end of the file, so no cited line moves
+import { curlyNode } from '../../organic/curlyNode.js'; import { goodNamePrinted } from '../../../domain/display/goodNamesPrinted.js'; // LISTS 2, Part 9; at the end of the file, so no cited line moves
 import { townPrinted } from '../../../domain/display/townPrinted.js'; // the mark turns as it is printed; at the end of the file, so no cited line moves
 import { thorpePrinted } from '../../../domain/display/thorpePrinted.js'; // row 1463: the smallest size's word as printed

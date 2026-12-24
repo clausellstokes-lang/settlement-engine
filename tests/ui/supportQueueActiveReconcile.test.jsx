@@ -81,7 +81,7 @@ beforeEach(() => {
 async function loadAndOpen() {
   const Panel = await importPanel();
   render(<Panel />);
-  fireEvent.click(screen.getByRole('button', { name: /load queue/i }));
+  fireEvent.click(screen.getByRole('button', { name: /show tickets/i }));
   // The ticket appears in the queue; open it.
   const ticketRow = await screen.findByText('Airship stranded mid-siege');
   fireEvent.click(ticketRow);
@@ -112,7 +112,7 @@ describe('SupportQueuePanel — active row reconciles after a mutation', () => {
     // Constrain the queue to only show "New" tickets, then reload so the panel's
     // pool query carries status=new.
     fireEvent.change(screen.getByRole('combobox', { name: /^status$/i }), { target: { value: 'new' } });
-    fireEvent.click(screen.getByRole('button', { name: /load queue/i }));
+    fireEvent.click(screen.getByRole('button', { name: /show tickets/i }));
     await waitFor(() => {
       expect(screen.getAllByText('Airship stranded mid-siege').length).toBeGreaterThan(0);
     });
@@ -131,13 +131,13 @@ describe('SupportQueuePanel — active row reconciles after a mutation', () => {
   test('link FAQ select follows the server after link_ticket_faq', async () => {
     await loadAndOpen();
 
-    const faqSelect = screen.getByRole('combobox', { name: /link faq/i });
+    const faqSelect = screen.getByRole('combobox', { name: /point to a question/i });
     expect(faqSelect.value).toBe('');
 
     fireEvent.change(faqSelect, { target: { value: 'refundWindow' } });
 
     await waitFor(() => {
-      expect(screen.getByRole('combobox', { name: /link faq/i }).value).toBe('refundWindow');
+      expect(screen.getByRole('combobox', { name: /point to a question/i }).value).toBe('refundWindow');
     });
   });
 });

@@ -20,12 +20,12 @@ import { StatusCard } from '../primitives/Visuals.jsx';
 import { BarMeter } from '../primitives/BarMeter.jsx';
 import { EditableText, EditableProse } from '../primitives/Editable.jsx';
 import { type, palette, space, pt } from '../theme.js';
-import { cap, num, smart, label, safe } from '../lib/format.js';
+import { cap, num, smart, label, safe, humanize } from '../lib/format.js';
 import { flag } from '../../lib/flags.js';
 import {
   tradeLabelOwnership,
 } from '../../domain/content/customTradeLabelOwnership.js';
-import { statusCase } from '../../domain/display/labelCase.js';
+import { statusCase, tokenCase } from '../../domain/display/labelCase.js';
 import { institutionDisplayName, nameMarkPrinted } from '../../domain/display/institutionDisplayName.js'; // §934.22 item 1(b): the PROC row
 import { chainHousesOf } from '../../domain/display/chainHouses.js'; // R2-CODE-B item 1b (ruling R1): the PROC row's houses
 import { ChapterPart, EntryBlock, SupplyChainFlow } from './SupplyChainFlow.jsx';
@@ -124,7 +124,7 @@ export function EconomicsTrade({ settlement, chapter = null, narrativeMode, vm, 
       <StatStrip
         stats={[
           { label: 'Prosperity', value: cap(e.prosperity) || '–', sublabel: cap(e.economicComplexity) || null, flex: 2 },
-          { label: 'Trade route', value: cap(e.tradeAccess) || '–' },
+          { label: 'Trade route', value: tokenCase(humanize(e.tradeAccess)) || '–' },
         ]}
       />
       {/* The Prosperity tile's label, where a crisis in force lowered it, says what the place is in
@@ -284,7 +284,7 @@ export function EconomicsTrade({ settlement, chapter = null, narrativeMode, vm, 
 
       {/* ── Economic issues + suggested fixes ─────────────────── */}
       {e.viabilityIssues?.length > 0 && (
-        <ChapterPart title="Active economic issues">
+        <ChapterPart title="Economic issues">
           {orderByName(e.viabilityIssues, (iss) => iss.title).map((iss, i) => (
             <EntryBlock key={`iss-${i}`} name={iss.title || ''} facts={[iss.severity ? cap(label(iss.severity)) : null, iss.institution]}>
               {iss.description && (

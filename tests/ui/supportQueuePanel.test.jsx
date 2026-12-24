@@ -53,7 +53,7 @@ async function importPanel() {
 
 /** Load the queue and open the single ticket so the thread/actions render. */
 async function openTicket() {
-  fireEvent.click(screen.getByRole('button', { name: /load queue/i }));
+  fireEvent.click(screen.getByRole('button', { name: /show tickets/i }));
   const row = await screen.findByText('My town vanished');
   fireEvent.click(row);
   await screen.findByText('please help');
@@ -76,7 +76,7 @@ describe('A5 — SupportQueuePanel (agent queue)', () => {
   test('loads the pool (masked email) and lists tickets', async () => {
     const Panel = await importPanel();
     render(<Panel />);
-    fireEvent.click(screen.getByRole('button', { name: /load queue/i }));
+    fireEvent.click(screen.getByRole('button', { name: /show tickets/i }));
     expect(await screen.findByText('SF-000001')).toBeTruthy();
     expect(screen.getByText('a***@example.com')).toBeTruthy();
     expect(invoke).toHaveBeenCalledWith('admin-actions', { body: { action: 'list_ticket_pool', status: undefined } });
@@ -92,14 +92,14 @@ describe('A5 — SupportQueuePanel (agent queue)', () => {
     expect(screen.getByText('please help')).toBeTruthy();
     // The internal note IS visible to the agent (unlike the owner).
     expect(screen.getByText('suspected duplicate of SF-42')).toBeTruthy();
-    expect(screen.getByText(/owner can never read this/i)).toBeTruthy();
+    expect(screen.getByText(/a note only the team can read/i)).toBeTruthy();
   });
 
   test('Claim calls claim_ticket', async () => {
     const Panel = await importPanel();
     render(<Panel />);
     await openTicket();
-    fireEvent.click(screen.getByRole('button', { name: /^claim$/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^assign to me$/i }));
     await waitFor(() => {
       expect(invoke).toHaveBeenCalledWith('admin-actions', { body: { action: 'claim_ticket', ticketId: 't-1' } });
     });
@@ -117,11 +117,11 @@ describe('A5 — SupportQueuePanel (agent queue)', () => {
     });
   });
 
-  test('Reply to user posts a user-visible reply', async () => {
+  test('Reply posts a user-visible reply', async () => {
     const Panel = await importPanel();
     render(<Panel />);
     await openTicket();
-    fireEvent.click(screen.getByRole('button', { name: /reply to user/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^reply$/i }));
     await fillDialog(/reply/i, 'We refunded you.', /send reply/i);
     await waitFor(() => {
       expect(invoke).toHaveBeenCalledWith('admin-actions', { body: { action: 'post_ticket_reply', ticketId: 't-1', body: 'We refunded you.', visibility: 'user' } });
@@ -132,8 +132,8 @@ describe('A5 — SupportQueuePanel (agent queue)', () => {
     const Panel = await importPanel();
     render(<Panel />);
     await openTicket();
-    fireEvent.click(screen.getByRole('button', { name: /internal note/i }));
-    await fillDialog(/internal note/i, 'dup of SF-42', /add note/i);
+    fireEvent.click(screen.getByRole('button', { name: /^add note$/i }));
+    await fillDialog(/^note$/i, 'dup of SF-42', /add note/i);
     await waitFor(() => {
       expect(invoke).toHaveBeenCalledWith('admin-actions', { body: { action: 'post_ticket_reply', ticketId: 't-1', body: 'dup of SF-42', visibility: 'internal' } });
     });
@@ -143,7 +143,7 @@ describe('A5 — SupportQueuePanel (agent queue)', () => {
     const Panel = await importPanel();
     render(<Panel />);
     await openTicket();
-    fireEvent.change(screen.getByLabelText(/link faq/i), { target: { value: 'refundWindow' } });
+    fireEvent.change(screen.getByLabelText(/point to a question/i), { target: { value: 'refundWindow' } });
     await waitFor(() => {
       expect(invoke).toHaveBeenCalledWith('admin-actions', { body: { action: 'link_ticket_faq', ticketId: 't-1', faq: 'refundWindow' } });
     });
@@ -163,7 +163,7 @@ describe('A5 — SupportQueuePanel refusals and the customer-facing wire (T7 sur
     await waitFor(() => {
       expect(invoke).toHaveBeenCalledWith('admin-actions', { body: { action: 'set_ticket_status', ticketId: 't-1', status: 'waiting_on_user' } });
     });
-    expect(await screen.findByText('Status set to Waiting on user.')).toBeTruthy();
+    expect(await screen.findByText('Status set to Waiting for their reply.')).toBeTruthy();
   });
 
   test('a refused claim is shown and the queue does not pretend it succeeded', async () => {
@@ -175,16 +175,16 @@ describe('A5 — SupportQueuePanel refusals and the customer-facing wire (T7 sur
     const Panel = await importPanel();
     render(<Panel />);
     await openTicket();
-    fireEvent.click(screen.getByRole('button', { name: /^claim$/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^assign to me$/i }));
     expect((await screen.findByRole('alert')).textContent).toMatch(/admin action failed/i);
-    expect(screen.queryByText('Ticket claimed.')).toBeNull();
+    expect(screen.queryByText('The ticket is assigned to you.')).toBeNull();
   });
 
   test('a failed pool read is shown', async () => {
     invoke.mockImplementation(async () => ({ data: null, error: { message: 'Insufficient privileges' } }));
     const Panel = await importPanel();
     render(<Panel />);
-    fireEvent.click(screen.getByRole('button', { name: /load queue/i }));
+    fireEvent.click(screen.getByRole('button', { name: /show tickets/i }));
     expect((await screen.findByRole('alert')).textContent).toMatch(/insufficient privileges/i);
   });
 
@@ -192,7 +192,7 @@ describe('A5 — SupportQueuePanel refusals and the customer-facing wire (T7 sur
     const Panel = await importPanel();
     render(<Panel />);
     fireEvent.change(screen.getByLabelText(/^status/i), { target: { value: 'waiting_on_user' } });
-    fireEvent.click(screen.getByRole('button', { name: /load queue/i }));
+    fireEvent.click(screen.getByRole('button', { name: /show tickets/i }));
     await waitFor(() => expect(invoke).toHaveBeenCalledWith('admin-actions', { body: { action: 'list_ticket_pool', status: 'waiting_on_user' } }));
   });
 });
@@ -202,7 +202,7 @@ describe('A5 — SupportQueuePanel refusals and the customer-facing wire (T7 sur
 //    set_ticket_status, post_ticket_reply, link_ticket_faq). A support account
 //    now reaches /admin and works this queue there. ──
 describe('A5 — the support queue for a support account (T9)', () => {
-  test('a support account opens /admin, finds the Support Queue, and works a ticket', async () => {
+  test('a support account opens /admin, finds the support tickets, and works a ticket', async () => {
     vi.resetModules();
     window.matchMedia = vi.fn((query) => ({
       media: query, matches: false,
@@ -220,9 +220,9 @@ describe('A5 — the support queue for a support account (T9)', () => {
       render(<AdminPanel onBack={() => {}} />);
       // RE-AIMED (RUN 13, 2026-12-23, ee73527b65): /admin opens on Overview; the queue stands under the tab "Accounts and support".
       fireEvent.click(await screen.findByRole('button', { name: 'Accounts and support' }));
-      expect(screen.getByRole('heading', { level: 2, name: 'Support Queue' })).toBeTruthy();
+      expect(screen.getByRole('heading', { level: 2, name: 'Support tickets' })).toBeTruthy();
       await openTicket();
-      fireEvent.click(screen.getByRole('button', { name: /^claim$/i }));
+      fireEvent.click(screen.getByRole('button', { name: /^assign to me$/i }));
       await waitFor(() => {
         expect(invoke).toHaveBeenCalledWith('admin-actions', { body: { action: 'claim_ticket', ticketId: 't-1' } });
       });

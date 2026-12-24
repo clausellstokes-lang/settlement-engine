@@ -158,12 +158,12 @@ for (const width of [390, 1280]) {
       await button('Write a message').click();
       await page.getByLabel('To', { exact: true }).fill('SF-0000000');
       await button('Find').click();
-      await expect(page.getByRole('alert')).toHaveText("No one found. Check the spelling. Some people don't take messages.");
+      await expect(page.getByRole('alert')).toHaveText("No one found. Check the spelling. Some people do not take messages.");
       await expect(button('Send')).toBeDisabled();
       await button('Cancel').click();
       await expect(page.getByRole('group', { name: 'Leave this page?' })).toBeVisible();
       await standsWell(page, 'the question');
-      await button('Keep editing').click();
+      await button('Keep writing').click();
       await page.getByLabel('To', { exact: true }).fill(' sf-1234567 ');
       await button('Find').click();
       await expect(page.locator('.mail-found')).toHaveText('MarrowQuill');
@@ -181,7 +181,7 @@ for (const width of [390, 1280]) {
       await button('Write a message').click();
       await page.getByLabel('Subject', { exact: true }).fill('Half a thought');
       await page.goBack();
-      await page.getByRole('group', { name: 'Leave this page?' }).getByRole('button', { name: 'Discard changes' }).click();
+      await page.getByRole('group', { name: 'Leave this page?' }).getByRole('button', { name: 'Discard message' }).click();
       await expect(button('Sent')).toHaveAttribute('aria-pressed', 'true');
       await page.goBack();
       await expect(button(/^Inbox/, false)).toHaveAttribute('aria-pressed', 'true');

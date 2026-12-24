@@ -81,7 +81,7 @@ describe('the Compendium front page in the grammar', () => {
     const nav = container.querySelector('.sg nav[aria-label="Compendium sections"]');
     expect(nav).toBeTruthy();
     expect([...nav.querySelectorAll('h2.cx-group')].map((h) => h.textContent)).toEqual(['How it works', 'The world']); // LISTS 97: the groups A to Z, the tiles A to Z in each
-    expect([...nav.querySelectorAll('.cx-tile-name')].map((x) => x.textContent)).toEqual(['Living world', 'Operations', 'Calamity', 'Crises and safety', 'Economy', 'Institutions', 'Magic and religion', 'Neighbours', 'Powers', 'Size and region', 'A–Z index', 'Custom content']);
+    expect([...nav.querySelectorAll('.cx-tile-name')].map((x) => x.textContent)).toEqual(['Operations', 'Calamity', 'Crises and safety', 'Economy', 'Institutions', 'Living world', 'Magic and religion', 'Neighbours', 'Powers', 'Size and region', 'A–Z index', 'Custom content']);
     const links = nav.querySelectorAll('ul.cx-tiles > li > a');
     expect(links).toHaveLength(12);
     for (const a of links) {
@@ -158,7 +158,7 @@ describe('the Institutions section in the sample\'s form', () => {
       expect(li.hasAttribute('data-filter-entry'), li.id).toBe(true);
       expect(li.querySelector(':scope > details.cx-fold > summary .cx-name')?.textContent.length, li.id).toBeGreaterThan(0);
       for (const dt of li.querySelectorAll('.cx-body dl.cx-facts dt')) {
-        expect(['People', 'Size', 'Priority', 'Backing', 'Services', 'Flows into'], li.id).toContain(dt.textContent); // RE-AIMED: row 104 of the apple pass (12:18 UTC on 2026-12-19) // TOWN FIT 1 (F4): "People", ruled by the chair at 20:19 UTC on 2026-12-18
+        expect(['People', 'Size', 'Priority', 'Backs', 'Services', 'Flows into'], li.id).toContain(dt.textContent); // RE-AIMED: row 104 of the apple pass (12:18 UTC on 2026-12-19) // TOWN FIT 1 (F4): "People", ruled by the chair at 20:19 UTC on 2026-12-18
       }
     }
     expect(c.querySelectorAll('ul.cx-roll .cx-core')).toHaveLength(c.querySelectorAll('ul.cx-roll [title="Stands in almost every settlement of its size."]').length);
@@ -480,7 +480,7 @@ describe('the Powers section on the Institutions page\'s pattern', () => {
       { head: 'Archetypes', note: CD.archetypes.note, rows: byLabel(named(CD.archetypes.entries)) },
       { head: 'When priorities combine', note: CD.priorityTurns.note, rows: byLabel(named(CD.priorityTurns.entries)) },
       { head: 'The powers', note: CD.powers.note, rows: byLabel(CD.powers.rows) },
-      { head: 'Their governments', note: CD.governments.note, rows: byLabel(CD.governments.rows), governments: true },
+      { head: 'Governments', note: CD.governments.note, rows: byLabel(CD.governments.rows), governments: true },
       { head: 'Stability', note: CD.governance.note, rows: byLabel(CD.governance.labels) },
       { head: 'How corruption moves', note: CD.corruption.note, rows: byLabel(CD.corruption.vectors) },
     ], (g) => g.head),
@@ -511,14 +511,14 @@ describe('the Powers section on the Institutions page\'s pattern', () => {
     });
     expect(heads[CLASSES.indexOf('The powers')].id).toBe('factions');
     expect(root.querySelector('[id="power"]').parentElement.querySelector('h2').textContent).toBe('Crime and the hall');
-    expect(root.querySelector('.sg-prose p')?.textContent).toBe('A power\u2019s strength comes from the institutions it holds, and rises or falls with how the people see whoever rules.');
+    expect(root.querySelector('.sg-prose p')?.textContent).toBe('A power\u2019s strength comes from the institutions that back it, and rises or falls with how the people see whoever rules.');
     expect(root.querySelector('.cx-filters'), 'row 1388: the row of buttons is gone').toBeNull();
     expect(ownInlineBreaches(root)).toEqual([]);
   });
 
   it('the governments: each power with its ways A to Z and their names by size; none under Organized Crime', () => {
     const c = page();
-    const h = [...c.querySelectorAll('section > h2')].find((x) => x.textContent === 'Their governments');
+    const h = [...c.querySelectorAll('section > h2')].find((x) => x.textContent === 'Governments');
     const facts = Object.fromEntries(rowsUnder(h).map((li) => [li.querySelector('.cx-name').textContent,
       [...li.querySelectorAll('.cx-facts > div')].map((d) => [d.querySelector('dt').textContent, d.querySelector('dd').textContent])]));
     expect(Object.keys(facts)).toEqual(['Arcane', 'Artisans', 'Elders and Officials', 'Merchants', 'Military', 'Nobility', 'The Occupiers', 'Religion']);
@@ -528,13 +528,14 @@ describe('the Powers section on the Institutions page\'s pattern', () => {
       ['Office', 'Mage Warden (Village), Archmage (Town and larger)'], ['Steward', 'Tower Stewardship (Village and larger)'],
     ]);
     expect(facts['The Occupiers']).toEqual([['Office', 'Occupation Authority (Thorpe and larger)']]);
-    expect(h.parentElement.textContent).not.toMatch(/Organi[sz]ed Crime/); // anchored: the same section's rows are found to read each government above
+    expect(h.nextElementSibling.textContent).toContain('Organized Crime rules under the names the Elders and Officials use.');
+    expect(rowsUnder(h).map((li) => li.textContent).join(' ')).not.toMatch(/Organi[sz]ed Crime/); // anchored: the same section's rows are found to read each government above
   });
 
   it('under a search, shows the rows that hold the word, each roll in its order, open, its counts equal to its rows', () => {
     const before = {
       trade: ['Criminal haven', 'Devout community', 'Mage city', 'Merchants\u2019 haven', 'Mining colony', 'Safe province capital', 'Trade crossroads', 'Merchants', 'Magic fills the void', 'Merchant army', 'Merchant-criminal blur', 'State crime', 'Theocratic economy'],
-      military: ['Very low', 'Low', 'Medium', 'High', 'Very high', 'Military fortress', 'Military', 'Ordered', 'Military'],
+      military: ['Very low', 'Low', 'Medium', 'High', 'Very high', 'Military fortress', 'Military', 'Military', 'Ordered'],
       crime: ['Very low', 'Low', 'Medium', 'High', 'Very high', 'Criminal haven', 'Holy sanctuary', 'Lawless frontier', 'Not in criminal hands', 'Fighting the criminals', 'Living with the criminals', 'Partly in criminal hands', 'Run by the criminals', 'Organized Crime', 'Endorsed', 'Approved', 'Tolerated', 'Contested', 'Legitimacy crisis', 'Unstable', 'Arcane black market', 'Crime fills the vacuum', 'Merchant-criminal blur', 'Religious fraud', 'State crime'],
       coup: ['Coup'],
       legitimacy: ['Endorsed', 'Approved', 'Tolerated', 'Contested', 'Legitimacy crisis'],
@@ -602,7 +603,7 @@ describe('the Magic and Religion section on the Institutions page\'s pattern', (
       expect(rowsUnder(h).map((li) => [li.querySelector('.cx-name').textContent, li.querySelector('.cx-body').textContent]), id)
         .toEqual(L(id).levels.map((v) => [v.name, v.reading]));
     });
-    expect(magic.parentElement.querySelector('p').textContent).toBe('Where a settlement runs short of food, timber or medicine, magic can supply part of it: druids the most, then temples, then mages. Under a siege a teleportation circle still brings food in, and an airship half as much.');
+    expect(magic.parentElement.querySelector('p').textContent).toBe('Where a settlement runs short of food, timber or medicine, magic can supply part of it. Druids supply the most food and timber, temples some food and medicine, and mages a little food and timber. Under a siege a teleportation circle still brings food in, and an airship half as much.');
     expect(cultures.parentElement.querySelector('p').textContent).toBe(CD.cultures.note);
     expect(names(cultures)).toEqual([...orderByName(CD.cultures.values.map((v) => v.label).filter((w) => w !== 'Mixed'), (w) => w), 'Mixed']);
     expect(ownInlineBreaches(root)).toEqual([]);
@@ -692,7 +693,7 @@ describe('the Stress section on the Institutions page\'s pattern', () => {
     const SAFETY = ['Very safe', 'Safe', 'Moderate', 'Unsafe', 'Dangerous'];
     const before = {
       siege: ['Under siege'], // the measures say what rows 1317 and 1324 say: none names a siege now
-      food: ['Famine', 'Mass migration', 'Under siege', ...MARKS, 'Food security'],
+      food: ['Famine', 'Mass migration', 'Under siege', ...MARKS, 'Food security', 'Stable', 'Strained', 'Vulnerable', 'Critical'], // the Library's word for health weighs food, and its sentence says so
       trade: ['Beast and raider threat', 'Religious conversion', 'Under siege', 'Wartime', ...MARKS, 'Economic capacity', 'Trade connectivity'],
       safety: SAFETY,
       crisis: ['Stable', 'Strained', 'Vulnerable', 'Critical', ...SAFETY, 'Minor', 'Moderate', 'Severe'],

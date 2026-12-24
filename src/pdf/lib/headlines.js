@@ -480,6 +480,7 @@ export function historyHeadline(history) {
   const counts = [];
   if (events) counts.push(`${countWord(events)} event${events === 1 ? '' : 's'} on record`);
   if (tensions) counts.push(`${countWord(tensions)} tension${tensions === 1 ? '' : 's'} still unresolved`);
+  if (age === 0) return `Newly founded${counts.length ? `, with ${listOf(counts)}` : ''}.`;
   if (!age && !counts.length) return null;
   if (!age) return `${capFirst(listOf(counts))}.`;
   return `Founded ${age} year${age === 1 ? '' : 's'} ago${counts.length ? `, with ${listOf(counts)}` : ''}.`;

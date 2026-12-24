@@ -73,7 +73,12 @@ const LIVES_ON = Object.freeze({
 const OUTLOOK = Object.freeze({
   'Uncovered Local Food Deficit': { name: 'Food shortfall', impact: null,
     line: (t) => turned(t, /^Settlement cannot cover ~([\d,]+) lbs of food per day \((\d+)% of needs\) and (has no dependable trade route|its trade route is cut)\.$/,
-      (m) => `The settlement is short of about ${m[1]} lbs of food a day, ${m[2]}% of its need, and ${m[3]}.`) },
+      (m) => `The settlement is short of about ${counted(m[1])} lbs of food a day, ${m[2]}% of its need, and ${m[3]}.`) },
+  'Severe Food Import Dependency': { name: 'Food shortfall', impact: null,
+    line: (t) => turned(t, /^Settlement requires ~([\d,]+) lbs of grain per day via \S+ trade\.$/, (m) => `The settlement is short of about ${counted(m[1])} lbs of food a day.`) },
+  'Heavy Food Import Dependency': { name: 'Food shortfall', impact: null,
+    line: (t) => turned(t, /^Settlement requires ~([\d,]+) lbs of grain\/day via road trade \((\d+)% of needs\)\. Vulnerable to supply disruption\.$/,
+      (m) => `The settlement is short of about ${counted(m[1])} lbs of food a day, ${m[2]}% of its need.`) },
   'Agricultural Surplus': { name: 'Food to spare', impact: 'it could sell the rest.',
     line: (t) => turned(t, /^Settlement produces (\d+)% more food than needed\.$/, (m) => `The settlement grows ${m[1]}% more food than it needs.`) },
   'No Grain Storage Facility': { name: 'No granary', impact: 'a bad harvest or a siege would soon bring hunger.',
@@ -140,6 +145,23 @@ export function outlookItemShown(item, line) {
     ...(it.priorityNote === SAID_BY_THE_NAME ? { priorityNote: undefined } : {}),
     suggestedFixes: fixesShown(it.suggestedFixes),
   };
+}
+
+/** The lead a history may set before a check's sentence (data/historyData.js :: livelihoodLead). */
+const TRADE_LEAD = /^((?:Among the trades|Life here runs|The [a-z ]+ trade is) .*?under strain\. )(.+)$/;
+
+/**
+ * A check's sentence as another page repeats it (a tension made from an issue): the line of the table that knows it.
+ * @param {string} text @returns {string} the sentence as printed, or the text as it came
+ */
+export function checkSentenceShown(text) {
+  const led = TRADE_LEAD.exec(text);
+  const own = led ? led[2] : text;
+  for (const entry of Object.values(OUTLOOK)) {
+    const said = entry.line ? entry.line(own) : own;
+    if (said !== own) return `${led ? led[1] : ''}${said}`;
+  }
+  return text;
 }
 
 /** The sentence an authored house's reason ends with. */

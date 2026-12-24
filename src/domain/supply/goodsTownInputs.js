@@ -32,6 +32,7 @@ import { isTradeRouteDisconnected } from '../tradeRouteSemantics.js';
 import { minorRoutesReach } from '../facts/tradeReach.js';
 import { tradeRouteOf } from '../facts/terrain.js';
 import { effectiveStatus, STATUS_ACTIVE } from '../entities/status.js';
+import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { migrationDirectionOfConfig } from '../migrationDirection.js';
 import { offersFoodSurplus } from '../foodSurplus.js';
 import { chainMagicallySustained } from '../magicReliance.js';
@@ -208,8 +209,8 @@ export function goodsTownOf(record, quietFood) {
   const size = TIER_ORDER.includes(record?.tier) ? TIER_ORDER.indexOf(record.tier) : TIER_ORDER.indexOf('village');
   /** @type {GoodsTown['houses']} */
   const houses = [];
-  for (const row of arr(record?.institutions)) {
-    if (!row || typeof row !== 'object' || row.custom || effectiveStatus(row) !== STATUS_ACTIVE) continue;
+  for (const row of liveInstitutions(record)) {
+    if (row.custom || effectiveStatus(row) !== STATUS_ACTIVE) continue;
     const shown = String(row.name ?? '');
     const byName = catalogIdForName(shown);
     const id = (typeof row.catalogId === 'string' && row.catalogId) || byName;

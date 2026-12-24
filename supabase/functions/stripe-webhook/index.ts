@@ -738,7 +738,7 @@ async function ensureReferralCoupon(stripeApi: typeof stripe): Promise<void> {
       id: REFERRAL_COUPON_ID,
       percent_off: 100,
       duration: 'once',
-      name: 'Referral: one month on us',
+      name: 'Referral: one month free',
     });
   } catch (err) {
     if ((err as { code?: string })?.code !== 'resource_already_exists') throw err;

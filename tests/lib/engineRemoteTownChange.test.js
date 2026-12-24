@@ -98,7 +98,7 @@ describe('what a press is told when no door answered it', () => {
 
   it('each code prints its line', () => {
     const line = (/** @type {string} */ code, /** @type {unknown} */ detail) => refusalLine(code, 'Ashford', detail);
-    expect(line('server_busy')).toBe('Too many changes were made from here. Wait a while, then press it again.');
+    expect(line('server_busy')).toBe('Too many changes were made. Wait a while, then press it again.');
     expect(line('server_unreached')).toBe('This was not changed. Check your connection, then try again.');
     expect(line('server_version', true)).toBe('SettlementForge was updated. Press \u201cSave\u201d to keep what you have, then reload the page.');
     expect(line('server_version', false)).toBe('SettlementForge was updated. Reload the page.');

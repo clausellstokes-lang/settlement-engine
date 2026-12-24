@@ -102,9 +102,9 @@ describe('the status of a saved settlement not yet canon prints the lifecycle\'s
       expect(t('lifecycle.labels.saved')).toBe('Saved');
       const { container, unmount } = row(save('draft'));
       const text = container.textContent || '';
-      expect(text).toContain(width === 390 ? 'saved' : 'Saved'); // the phone's folded line: "{Size}, {status}" with the status in lower case
-      // anchored: the row's own status word "Saved" is asserted present in the same text on the line above.
-      expect(text).not.toContain('Draft');
+      expect(text).toContain('Greenhollow');
+      // anchored: the row's own name is asserted present in the same text on the line above. In the Library every row is saved, so none says it.
+      expect(text).not.toMatch(/Draft|Saved\b|, saved/);
       unmount();
       const canon = row(save('canon'));
       expect(canon.container.textContent).toContain('Canon');

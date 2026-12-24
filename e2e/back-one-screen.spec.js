@@ -193,7 +193,7 @@ test('a desk: Forge\'s first screen and the Designer form: Back returns to the f
   await group(page, 'World');
   await panel(page, 'npcs');
   await page.getByRole('navigation').getByText('Forge', { exact: true }).first().click();
-  await page.getByRole('button', { name: 'Discard and start new' }).click();
+  await page.getByRole('button', { name: 'Discard draft' }).click();
   await expect(page.locator('[role="tabpanel"]')).toHaveCount(0);
   await expect(form).toHaveCount(0);
   await expect.poll(() => page.evaluate(() => window.history.state?.screens?.create?.n)).toBe(0);

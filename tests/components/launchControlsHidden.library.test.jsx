@@ -70,7 +70,7 @@ describe('row 4: the campaign menu, with the launch controls hidden', () => {
   it('off, not staff: no "Books and export" menu; "Import notes" stands in its place, in the menu button\'s kind, and opens the import', () => {
     owner(false);
     folder();
-    expect(screen.getByRole('button', { name: 'Rename campaign' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Rename Realm' })).toBeTruthy();
     expect(screen.queryByRole('button', { name: /Books and export/ })).toBeNull();
     const imp = screen.getByRole('button', { name: 'Import notes' });
     expect(imp.getAttribute('aria-haspopup')).toBeNull();

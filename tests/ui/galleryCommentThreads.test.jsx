@@ -106,7 +106,7 @@ describe('R2: the threads, the order, the pin and the pages on the page', () => 
     fireEvent.click(screen.getByRole('button', { name: 'Reply' }));
     fireEvent.change(screen.getByPlaceholderText('Add a reply'), { target: { value: '@Ann_Writes agreed' } });
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Post reply' })); });
-    expect(screen.getByRole('alert').textContent).toBe(words);
+    expect(screen.getByRole('alert').textContent).toBe('You cannot comment until your ticket SF-000123 is resolved. It is in Account, under “Support”.');
     expect(screen.getByPlaceholderText('Add a reply').value).toBe('@Ann_Writes agreed');
   });
 

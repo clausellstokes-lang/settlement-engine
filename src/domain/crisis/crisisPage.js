@@ -331,7 +331,7 @@ export function composeCrisisPage(settlement) {
       label,
       nature,
       line: eventLine(label, entry, noun),
-      summary: thorpePrinted(str(entry.summary)),
+      summary: thorpePrinted(pricedText(str(entry.summary), s)),
       hook: thorpePrinted(crisisHookFor(s, entry)),
       cast: (cast?.roles || []).map((r) => ({
         role: r.role,
@@ -373,3 +373,4 @@ export function composeCrisisPage(settlement) {
     .map((x) => x.section);
 }
 import { thorpePrinted } from '../display/thorpePrinted.js'; // row 1463: the smallest size's word as printed
+import { pricedText } from '../display/priceLines.js'; // at the end, so no cited line moves
