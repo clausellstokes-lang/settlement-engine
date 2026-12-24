@@ -171,8 +171,8 @@ describe('(8) OVER THE TOWNS THE LANE\'S GUARDS BIRTH, THE WORDS EQUAL W0\'S COU
   });
   // RE-AIMED 2026-12-23 (81215189b0: every major power that something supports stands, which re-dealt the births): 276 lines to 277, "Trade dependent" 189 to 190
   // RE-RECORDED 2026-12-23 (the same cause): 277 lines to 310, "Trade dependent" 190 to 203, "On a substitute" 39 to 48, "Supplier in trouble" 10 to 12, "Strained" 37 to 46
-  // RE-RECORDED 2026-12-24 (the account of goods, as above): 310 lines to 42
-  test('the look corpus\'s sixty births: 42 lines', () => {
-    expect(wordCounts(born.corpus)).toEqual({ 'Trade dependent': 21, 'On a substitute': 2, Strained: 19 });
+  // RE-RECORDED 2026-12-24 (the account of goods, as above): 310 lines to 6; what comes from outside is said only of an institution that lives by it
+  test('the look corpus\'s sixty births: 6 lines', () => {
+    expect(wordCounts(born.corpus)).toEqual({ 'Trade dependent': 2, 'On a substitute': 1, Strained: 3 });
   });
 });

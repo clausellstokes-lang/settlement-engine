@@ -210,12 +210,12 @@ export const deriveProsperityLabels = (prosperity, standingBase, config = {}, in
  * The base prosperity with no crisis in force (R3): the food record and the base read under
  * `standingConfigOf(config)`. Draw-free (the food record's only draw is a label-keyed fork).
  * @param {string} tier @param {string} tradeRoute @param {any[]} institutions @param {any} config
- * @param {any} instNames @param {any[]} incomeNormalized @returns {string}
+ * @param {any} instNames @param {any[]} incomeNormalized @param {number | null} [goodsTerm] the same in calm times and in a crisis @returns {string}
  */
-export const standingBaseProsperity = (tier, tradeRoute, institutions, config, instNames, incomeNormalized) => {
+export const standingBaseProsperity = (tier, tradeRoute, institutions, config, instNames, incomeNormalized, goodsTerm = null) => {
   const standing = standingConfigOf(config);
   const food = generateFoodSecurity(tier, institutions, { ...standing, tradeRouteAccess: tradeRoute });
-  return computeBaseProsperity(tier, tradeRoute, institutions, standing, instNames, incomeNormalized, food).label;
+  return computeBaseProsperity(tier, tradeRoute, institutions, standing, instNames, incomeNormalized, food, goodsTerm).label;
 };
 
 /**
@@ -290,7 +290,7 @@ const labelFromBase = (prosperity, config, institutions, subsistenceIdx) => {
 };
 
 // computeBaseProsperity — base prosperity index + food-security modifier (extracted from generateEconomicState)
-export const computeBaseProsperity = (tier, tradeRoute, institutions, config, _instNames, incomeNormalized, foodSecurity = null) => {
+export const computeBaseProsperity = (tier, tradeRoute, institutions, config, _instNames, incomeNormalized, foodSecurity = null, /** @type {number | null} */ goodsTerm = null) => {
   // ── Base prosperity model ───────────────────────────────────────────────
   // Inputs: route (channel), tier (capacity), economy slider (investment),
   //         magic (tier-scaled production), threat (drag), military (dual effect),
@@ -364,7 +364,8 @@ export const computeBaseProsperity = (tier, tradeRoute, institutions, config, _i
     ? FORTUNE_LAW_TUNING.depthExpectation
     : { thorp: 3, hamlet: 8, village: 13, town: 22, city: 13, metropolis: 14 })[tier] || 8;
   // Bonus: +1 if well above expectation, -1 if well below. Bounded ±1 to avoid dominating.
-  const _depthBonus = _econInstCount >= _tierExpectedEco * 1.3 ? 1 : _econInstCount >= _tierExpectedEco * 0.75 ? 0 : -1;
+  // A settlement with the account of goods is worth what it sells less what it lacks, and not how many houses it has (goodsAtSeam.js).
+  const _depthBonus = goodsTerm ?? (_econInstCount >= _tierExpectedEco * 1.3 ? 1 : _econInstCount >= _tierExpectedEco * 0.75 ? 0 : -1);
 
   // 8. Income diversity bonus — many distinct income sources = genuinely complex economy
   //    (retired under the fortune law: a count that grows with size, which the depth term already

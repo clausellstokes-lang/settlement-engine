@@ -5,7 +5,7 @@
  *
  * It draws nothing: the harvest's luck is the seed's own (foodGenerator.js).
  */
-import { goodsAccountOf } from '../../domain/supply/goodsAccount.js';
+import { goodsAccountOf, goodsTermOf } from '../../domain/supply/goodsAccount.js';
 import { goodsTownOf } from '../../domain/supply/goodsTownInputs.js';
 import { settlePrices } from '../../domain/supply/settlePrices.js';
 import { lacksByHouse, settleLineSupply } from '../../domain/supply/supplyMarks.js';
@@ -27,11 +27,16 @@ function quietFoodOf(tier, roster, config, own) {
  * What the lines of supply lack, laid on them as soon as they are worked: the shares of income, the crime, the garrison and what people
  * want read a line's status before the settlement is finished. The end lays it once more, with the prices.
  * @param {{ tier: string, institutions: any[], roster: any[], config: any, foodSecurity: any, activeChains: any[] }} birth
+ * @returns {number} what the place sells less what it lacks, for its prosperity: in calm times and with every institution drawn, so that neither
+ *   a crisis nor a house that stands empty for want of food moves it
  */
-export function lineSupplyAtSeam({ tier, institutions, roster, config, foodSecurity, activeChains }) {
-  const record = { tier, institutions, config, economicState: { activeChains, foodSecurity } };
-  const town = goodsTownOf(record, quietFoodOf(tier, roster, config, foodSecurity));
-  settleLineSupply(lacksByHouse(goodsAccountOf(town), town), record);
+export function goodsAtSeam({ tier, institutions, roster, config, foodSecurity, activeChains }) {
+  const quietFood = quietFoodOf(tier, roster, config, foodSecurity);
+  const readAs = (/** @type {any[]} */ houses) => goodsTownOf({ tier, institutions: houses, config, economicState: { activeChains, foodSecurity } }, quietFood);
+  const term = goodsTermOf(readAs(roster));
+  const town = readAs(institutions);
+  settleLineSupply(lacksByHouse(goodsAccountOf(town), town), { institutions, economicState: { activeChains } });
+  return term;
 }
 
 /**

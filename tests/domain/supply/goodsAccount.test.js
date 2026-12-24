@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { GOODS_NUMBERS, GOODS_TABLE } from '../../../src/data/goodsTable.js';
 import { SUPPLY_RECIPES } from '../../../src/data/supplyRecipes.js';
 import { PRICE_STEPS, priceRankOf } from '../../../src/domain/display/priceWords.js';
-import { goodsAccountOf, goodsBalanceOf, oneWordUp, priceOfWare, priceStepsOf, stepOfPrice, workGoods } from '../../../src/domain/supply/goodsAccount.js';
+import { goodsAccountOf, goodsBalanceOf, goodsTermOf, oneWordUp, priceOfWare, priceStepsOf, stepOfPrice, workGoods } from '../../../src/domain/supply/goodsAccount.js';
 import { goodsPlanOf, goodsTownOf, linesAskedBy, WARE_OF_GOOD, WARES } from '../../../src/domain/supply/goodsTownInputs.js';
 import { drawnTowns, smallWorld } from '../../helpers/goodsTowns.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../../helpers/seedFailures.js';
@@ -163,6 +163,15 @@ describe('in every place', () => {
       expect(Number.isFinite(open)).toBe(true);
       expect(goodsBalanceOf({ ...town, road: 'none' }).balance).toBeLessThanOrEqual(open + 1e-6);
     }), 'places');
+  });
+  it('is worth at most a step of prosperity either way, more where more is sold, and the same in a crisis', () => {
+    expect(GOODS_NUMBERS.balanceMiddle).toHaveLength(6);
+    expect(GOODS_NUMBERS.balanceHalfWidth.every((w) => w > 0)).toBe(true);
+    const worth = TOWNS.map((town) => ({ size: town.size, balance: goodsBalanceOf(town).balance, term: goodsTermOf(town) }));
+    expect(worth.every(({ term }) => Math.abs(term) <= 1)).toBe(true);
+    expect([worth.some(({ term }) => term > 0), worth.some(({ term }) => term < 0)], 'positive control').toEqual([true, true]);
+    for (const a of worth) for (const b of worth) if (a.size === b.size && a.balance > b.balance) expect(a.term).toBeGreaterThanOrEqual(b.term);
+    expectNoSeedFailures(collectSeedFailures(TOWNS, (town) => expect(goodsTermOf({ ...town, crises: ['under_siege'] })).toBeCloseTo(goodsTermOf(town), 9)), 'places');
   });
 });
 

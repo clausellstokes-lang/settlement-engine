@@ -11,6 +11,8 @@ import { newBench, ROADS, WHOLE, says } from './newWordsBench.js';
 import { BLOCS } from '../../src/data/blocNames.js';
 import { readerFaceOf, readerSeat, BASE_NAMES, RIVAL_NOTES, HOLDERS_HOUSES } from '../../src/domain/seat/readerFace.js';
 import { closedNotesCut } from '../../src/domain/seat/crisisMovesUnsaid.js';
+import { pricedHousesHere } from '../../src/domain/seat/pricedHousesHere.js';
+import { DERIVED_OFFERS } from '../../src/data/townOffers.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
 const clone = (v) => JSON.parse(JSON.stringify(v));
@@ -72,6 +74,21 @@ describe('260: a hidden power is spoken of by no other power\'s line', () => {
       for (const road of WHOLE) expect(says(whole[road], house) && says(whole[road], 'arcane orders'), `the whole share: ${road} ${holder}`).toBe(true);
       for (const road of ROADS.filter((x) => !WHOLE.includes(x))) expect(says(whole[road], house) || says(whole[road], 'arcane orders'), `${road} ${holder}`).toBe(false);
     }
+  });
+
+  it('264: a price stands beside a service of its house and a want beside its house, on both sides alike', async () => {
+    expect(DERIVED_OFFERS.filter((o) => o.category === 'criminal').map((o) => o.name), 'the name 264 spells').toEqual(['Thief hire']);
+    const offerSteps = [['Priest hire', 'Mill'], ['Thief hire', 'Mill'], ['Thief hire', 'Den'], ['Mage hire', 'Den'], ['Mage hire', 'Bare hall'], ['Mage hire', 'Nowhere']].map(([name, institution]) => ({ name, institution, step: 'double' }));
+    const economicState = { offerSteps, supplyMarks: ['Mill', 'Bare hall', 'Nowhere'].map((house) => ({ house, state: 'short', wares: ['paper'] })) };
+    const institutions = ['Mill', 'Den', 'Bare hall'].map((name) => ({ name }));
+    const availableServices = { food: [{ name: 'Grinding', institution: 'Mill' }], criminal: [{ name: 'Burglary', institution: 'Den' }, 'x', { name: 'A row of nobody' }], legal: null };
+    const cases = [{ institutions, availableServices, economicState }, { institutions, economicState }, { availableServices, economicState }, { institutions: [], availableServices, economicState },
+      { institutions, availableServices, economicState: { ...economicState, offerSteps: null } }, { institutions, availableServices, economicState: { prosperity: 'Modest' } }, { institutions, availableServices }, { institutions, economicState: 'x' }];
+    const got = [];
+    for (const rec of cases) got.push((await w.q('select public._priced_houses_here($1::jsonb) as j', [JSON.stringify(rec)]))[0].j);
+    expect(got).toEqual(cases.map((rec) => clone(pricedHousesHere(rec))));
+    expect(got[0].economicState.offerSteps.map((o) => `${o.name}, ${o.institution}`)).toEqual(['Priest hire, Mill', 'Thief hire, Den', 'Mage hire, Den']);
+    expect(got[0].economicState.supplyMarks.map((m) => m.house)).toEqual(['Mill', 'Bare hall']);
   });
 
   it('the reader\'s face: the ruler keeps a role and a seat, and the face is whole on every road', async () => {

@@ -14,6 +14,7 @@
  * @enforced-by tests/generators/pricesStored.test.js
  */
 import { DERIVED_OFFERS } from '../../data/townOffers.js';
+import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { goodsAccountOf, priceStepsOf } from './goodsAccount.js';
 import { goodsTownOf } from './goodsTownInputs.js';
 import { storedPriceOf } from './servicePrices.js';
@@ -28,7 +29,7 @@ import { lacksByHouse, settleLineSupply, supplyMarksOf } from './supplyMarks.js'
  * @returns {Array<{ name: string, institution: string, step: string, why?: string }>}
  */
 function offerStepsOf(account, record) {
-  const here = new Set((record.institutions || []).map((/** @type {Row} */ house) => house?.name));
+  const here = new Set(liveInstitutions(record).map(({ name }) => name));
   const magic = record.config?.magicExists !== false;
   return DERIVED_OFFERS.filter((offer) => magic || !offer.needsMagic)
     .flatMap(({ name, bearers, fallback = [] }) => [...bearers, ...fallback].filter((b) => here.has(b)).map((institution) => ({ name, institution })))

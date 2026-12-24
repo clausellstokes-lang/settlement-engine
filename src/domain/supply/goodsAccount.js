@@ -4,7 +4,8 @@
  *
  *   goodsAccountOf(town)   the account of a settlement as `goodsTownInputs.js :: goodsTownOf` read it
  *   workGoods(plan)        the same for one plan: amounts and prices, before a crisis' own step
- *   goodsBalanceOf(town)   what the place sells less what it lacks, goods and services, in calm times
+ *   goodsBalanceOf(town)   what the place sells less what it lacks, goods and services, in calm times; goodsTermOf(town): what that is worth
+ *                          to its prosperity
  *
  * The walk is made three times over the wares. 1. What could be made at best, raw to finished. 2. What each asks, finished to
  * raw: the WISH of a ware counts every user in full, also where another ware would serve him, and sets its price; the DEMAND
@@ -403,4 +404,14 @@ export function goodsBalanceOf(town) {
   }
   out.balance = out.sold - out.lacking + out.services - out.missed;
   return out;
+}
+
+/**
+ * What the balance does to the prosperity of a place of its size: 0 at the middle, half a step at either end of the usual, never more than one.
+ * A thorp counts as doing well only where it sells clearly more than it lacks, so its 0 stands above its middle.
+ * @param {import('./goodsTownInputs.js').GoodsTown} town @returns {number}
+ */
+export function goodsTermOf(town) {
+  const { balance } = goodsBalanceOf(town);
+  return Math.max(-1, Math.min(1, NUM.balanceTerm * (balance - NUM.balanceMiddle[town.size]) / NUM.balanceHalfWidth[town.size]));
 }
