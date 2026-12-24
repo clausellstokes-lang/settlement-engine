@@ -72,7 +72,9 @@ test('where a choice stands and nothing follows from it, the column says that no
   const told = { added: [], changed: [], removed: [], left: [], warn: [], rulers: [], prices: [] };
   expect(render(<WhatChanges told={told} alone />).container.textContent).toBe('Nothing else changes.');
   cleanup();
-  expect(render(<WhatChanges told={{ ...told, changed: ['Outlook'] }} alone />).container.textContent).toBe('Pages that changeOutlook');
+  expect(render(<WhatChanges told={{ ...told, changed: ['Outlook'] }} alone />).container.textContent).toBe('Nothing else comes or goes.');
+  cleanup();
+  expect(render(<WhatChanges told={{ ...told, changed: ['Outlook'], added: ['A mill'] }} alone />).container.textContent).toBe('Also addedA mill');
   cleanup();
   expect(render(<WhatChanges told={{ ...told, prices: [['Costs more', 'Bread']] }} alone />).container.textContent).toBe('Costs moreBread'); // a price that moves is a change
 });

@@ -43,6 +43,15 @@ describe('"Changed" names the page, not the thing', () => {
   });
 });
 
+describe('a person who comes or goes with an institution', () => {
+  test('is named with the office as every page prints it', () => {
+    const keeper = (id, name, title, face, gender) => ({ id, name, role: face, title, gender, institution: { kind: 'house', key: 'House', title: face } });
+    const before = { name: 'Eisenhausen', npcs: [keeper('a', 'Gruzwib Dorn', 'the keeper of the sick', 'the hospitaller', 'male'), keeper('b', 'Hilda Dorn', 'the priestess', 'the priest', 'female'), keeper('c', 'Ulf Dorn', 'the miller', 'the miller', 'male')] };
+    const delta = ['a', 'b', 'c'].map((id) => ({ op: 'remove', thing: { kind: 'person', id }, cause: 'x' }));
+    expect(summary({ delta, left: [] }, before, { ...before, npcs: [] }, { withRole: true }).removed).toEqual(['Gruzwib Dorn, Keeper of the sick', 'Hilda Dorn, Priestess', 'Ulf Dorn, Miller']);
+  });
+});
+
 /** THE CHAIR, 07:20 UTC on 2026-12-24: "one line for each kind of thing, the kind said once", in the order names, powers, exports, imports, A to Z inside a line. */
 describe('what comes and what goes is one line a kind, the kind said once', () => {
   const thing = (op, kind, key, value) => ({ op, thing: { kind, [key]: value }, cause: 'x' });

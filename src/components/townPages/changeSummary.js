@@ -1,4 +1,5 @@
 import { STRESS_TYPE_MAP } from '../../data/stressTypes.js';
+import { officeAsHeld } from '../../data/officeHolderForms.js'; // the one print door of a person's office
 import { institutionHouseLabelShownIn } from '../../domain/display/institutionDisplayNameShown.js';
 import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js';
 import { tradeMarkOf } from '../../domain/display/tradeListDisplay.js';
@@ -99,7 +100,7 @@ export function summary(step, before, after, options = {}) {
   const comes = (thing) => {
     const words = named(thing);
     if (!words) return words;
-    const role = options.withRole && thing.kind === 'person' ? roleOf(personOfId(thing.id)?.role) : '';
+    const role = options.withRole && thing.kind === 'person' ? roleOf(officeAsHeld(personOfId(thing.id))) : '';
     return role ? newPersonLine(words, role) : words;
   };
   const lists = { add: [], change: [], remove: [] };

@@ -93,6 +93,7 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   sides: 'Exports or imports', // the spoken name of the row that picks the side of trade
   nothingChosen: 'Nothing changes yet.',
   nothingElse: 'Nothing else changes.',
+  nothingComesOrGoes: 'Nothing else comes or goes.', // something changes on the pages, and nothing is added or removed with it (WhatChanges.jsx)
   alsoAdded: 'Also added',
   costsMore: 'Costs more', // over the names a change makes dearer, and those it makes cheaper (WhatChanges.jsx)
   costsLess: 'Costs less',
@@ -113,7 +114,6 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   rumourTruth: 'DM truth',
   added: 'Added',
   changed: 'Changed',
-  pagesChange: 'Pages that change', // over a list of the dossier's pages (WhatChanges.jsx)
   removed: 'Removed',
   leftAsItWas: 'What is left',
   leaveTitle: 'Leave this page?',
@@ -274,8 +274,10 @@ export const mostInfluenceLine = (power) => `Most influence: ${power}`;
 /** (3) @param {string} power @param {'contends' | 'could' | 'none'} stand the power's stand after the change */
 export const contendLine = (power, stand) => (stand === 'contends' ? `${power}: now a contender for the seat`
   : stand === 'could' ? `${power}: could now contend for the seat` : `${power}: no longer a contender for the seat`);
+/** Two of the Power page's marks on the seat as a sentence says them. @type {Readonly<Record<string, string>>} */
+const SEAT_SAID = Object.freeze({ Holding: 'now held', Critical: 'could now be lost' });
 /** (4) @param {string} word */
-export const seatRiskLine = (word) => `The seat: now ${String(word).toLowerCase()}`;
+export const seatRiskLine = (word) => `The seat: ${SEAT_SAID[word] ?? `now ${String(word).toLowerCase()}`}`;
 /** (5) @param {string} power */
 export const outranksLine = (power) => `${power}: now above the ruler`;
 /** (6) @param {boolean} rises @param {string | null} word the new word where it changes */
