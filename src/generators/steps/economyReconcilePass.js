@@ -280,11 +280,11 @@ export function reconcileEconomy(ctx) {
       typeKey,
     )) continue;
     const essential = item.essential === true || item.criticality === 'critical';
-    if (!essential && keyedRoll(serviceRollSeed(ctx._seed), 'custom', providerRef, item.localUid || entry.refId || name) >= 0.3) continue;
+    const localUid = item.localUid || entry.refId; if (!essential && keyedRoll(serviceRollSeed(ctx._seed), 'custom', providerRef, localUid || name) >= 0.3) continue;
     const bucket = (availableServices[typeKey] = availableServices[typeKey] || []);
     const identityKey = customServiceIdentityKey(
       item,
-      item.localUid || entry.refId,
+      localUid,
     );
     const existingEntries = Object.values(availableServices)
       .flatMap(services => (Array.isArray(services) ? services : []))

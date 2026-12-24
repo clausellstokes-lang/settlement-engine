@@ -68,8 +68,8 @@ function _customProducedServices(institution, tier, opts = {}) {
     const allow = opts[overrideKey];
     const enabled = allow !== undefined ? allow : true;
     if (!enabled) continue;
-    // Custom-declared production fires more reliably than a random match.
-    if (keyedRoll(seed, 'custom', houseKey, target.localUid || producedEntry.refId || producedName) < Math.max(0.6, tierChance)) {
+    const localUid = target.localUid || producedEntry.refId; // Custom-declared production fires more reliably than a random match.
+    if (keyedRoll(seed, 'custom', houseKey, localUid || producedName) < Math.max(0.6, tierChance)) {
       out.push({
         name: producedName,
         desc: `${institutionName} produces ${producedName}`,
@@ -82,7 +82,7 @@ function _customProducedServices(institution, tier, opts = {}) {
         // Internal compatibility address used only while the service
         // orchestrator deduplicates exact projections. The persisted entity
         // receives `localUid` below and never exposes this private key.
-        _customServiceLocalUid: target.localUid || producedEntry.refId,
+        _customServiceLocalUid: localUid,
         ...(producedEntry.source === 'custom'
           ? {
               customDefinitionCategory: producedEntry.category,
