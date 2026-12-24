@@ -18,6 +18,7 @@ import {
   isCurrentSavedSettlementsHydration,
 } from '../../store/savedSettlementsHydration.js';
 import { lineAfter } from '../../store/lineAfter.js';
+import { stateOfRow } from '../../store/stoodBefore.js';
 import {
   canonPhaseOf, dayGapBand, hasAiData, lastEditedMs, computeBulkDelete,
 } from './helpers.js';
@@ -150,11 +151,14 @@ function trackDeletion(save) {
   });
 }
 
-/** CHRONICLE 1: each settlement that lost a link to a deleted one has a line of it in its maker's change log. */
+/** CHRONICLE 2: each settlement that lost a link to a deleted one has an entry of it, with the deleted one's name and what the pages print otherwise since. */
 function tellLostLinks(before, after, modifiedIds) {
-  const linksOf = (rows, id) => (rows.find(row => String(row.id) === String(id))?.settlement?.neighbourNetwork || []).length;
+  const rowIn = (rows, id) => rows.find(row => String(row.id) === String(id));
   for (const id of modifiedIds) {
-    lineAfter(true, useStore.getState, id, { act: 'remove', of: 'link', n: Math.max(1, linksOf(before, id) - linksOf(after, id)) });
+    const [was, now] = [rowIn(before, id), rowIn(after, id)];
+    const lost = (was?.settlement?.neighbourNetwork || []).filter(link => link && !(now?.settlement?.neighbourNetwork || []).includes(link));
+    const names = [...new Set(lost.map(link => String(rowIn(before, link.id)?.name || link.name || link.neighbourName || '')).filter(Boolean))];
+    if (names.length) lineAfter(true, useStore.getState, id, names.map(name => ({ act: 'remove', of: 'link', name })), { before: stateOfRow(was), after: stateOfRow(now) });
   }
 }
 

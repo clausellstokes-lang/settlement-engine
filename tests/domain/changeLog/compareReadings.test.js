@@ -44,8 +44,13 @@ describe('a line', () => {
     expect(linesMoved([L('greedy', 'Flaw'), L('calm', 'Temperament')], [L('proud', 'Flaw'), L('calm', 'Temperament')])).toEqual([{ label: 'Flaw', was: 'greedy', now: 'proud' }]);
   });
   it('without a label: paired by likeness, what has no partner came or went', () => {
-    expect(linesMoved([L('The old mill grinds all day.'), L('Rats.')], [L('The old mill stands still all day.'), L('A ferry crosses here now.')]))
-      .toEqual([{ was: 'The old mill grinds all day.', now: 'The old mill stands still all day.' }, { was: 'Rats.' }, { now: 'A ferry crosses here now.' }]);
+    expect(linesMoved([L('The old mill grinds all day.'), L('Rats.'), L('Two dogs.')], [L('The old mill stands still all day.')]))
+      .toEqual([{ was: 'The old mill grinds all day.', now: 'The old mill stands still all day.' }, { was: 'Rats.' }, { was: 'Two dogs.' }]);
+  });
+  it('a short line with another value is one line changed: by its figures, by what stands before its colon, or as the only one left', () => {
+    expect(linesMoved([L('· 35%')], [L('· 33%')])).toEqual([{ was: '· 35%', now: '· 33%' }]);
+    expect(linesMoved([L('Governed by: Elder Council'), L('Rats.')], [L('Governed by: Guild Warden')])).toEqual([{ was: 'Governed by: Elder Council', now: 'Governed by: Guild Warden' }, { was: 'Rats.' }]);
+    expect(linesMoved([L('Dominant')], [L('Strong')])).toEqual([{ was: 'Dominant', now: 'Strong' }]);
   });
   it('only the paragraphs that differ, and an equal line said twice is counted', () => {
     expect(linesMoved([L('One stays.'), L('Two goes away.'), L('Three stays.')], [L('One stays.'), L('Three stays.')])).toEqual([{ was: 'Two goes away.' }]);
@@ -59,6 +64,7 @@ describe('a line', () => {
 describe('a list in one line', () => {
   it('tells the items that came and went, not the line twice', () => {
     expect(linesMoved([L('grain, iron, wool', 'Exports')], [L('iron, wool, salt', 'Exports')])).toEqual([{ label: 'Exports', was: 'grain' }, { label: 'Exports', now: 'salt' }]);
+    expect(linesMoved([L('6 members · first Ada')], [L('7 members · first Ada')])).toEqual([{ was: '6 members', now: '7 members' }]);
     expect(listMoved('Grain and wool', 'Grain, wool and iron')).toEqual({ gone: [], came: ['iron'] });
     expect(listMoved('Bread and ale, salt', 'Salt, bread and ale, wool')).toEqual({ gone: [], came: ['wool'] });
   });
@@ -87,7 +93,7 @@ describe('what several pages print', () => {
 it('a page that could not be read is named and left out, the others are compared', () => {
   const a = { pages: [{ id: 'x', failed: /** @type {const} */ (true), blocks: [] }, { id: 'y', blocks: [{ head: 'H', lines: [L('one')] }] }] };
   const b = { pages: [{ id: 'x', blocks: [{ head: 'H', lines: [L('new')] }] }, { id: 'y', blocks: [{ head: 'H', lines: [L('two')] }] }] };
-  expect(compareReadings(a, b)).toEqual({ missed: ['x'], things: [{ op: 'change', page: 'y', head: 'H', lines: [{ was: 'one' }, { now: 'two' }] }] });
+  expect(compareReadings(a, b)).toEqual({ missed: ['x'], things: [{ op: 'change', page: 'y', head: 'H', lines: [{ was: 'one', now: 'two' }] }] });
 });
 
 it('a heading that came with lines that only moved is told all the same', () => {
@@ -96,7 +102,7 @@ it('a heading that came with lines that only moved is told all the same', () => 
 
 it('the maker\'s own lines and cards are marked, and nothing else', () => {
   const things = moved({ npcs: [card('Ada', [L('greedy', 'Flaw'), L('blunt', 'How they deal')])] }, { npcs: [card('Ada', [L('proud', 'Flaw'), L('gentle', 'How they deal')]), card('Bo', [L('new')])] });
-  const own = markOwn(things, { lines: [{ name: 'Ada', label: 'Flaw', was: 'greedy', now: 'proud' }], cards: [{ op: 'add', name: 'Bo' }] });
+  const own = markOwn(things, { lines: [{ name: 'Ada', label: 'Flaw', was: 'greedy', now: 'proud' }], cards: [{ op: 'add', name: 'Bo', page: 'npcs' }] });
   expect(own.map((t) => [t.name, t.own || false, t.lines.map((l) => l.own || false)])).toEqual([['Ada', false, [true, false]], ['Bo', true, [false]]]);
 });
 

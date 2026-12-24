@@ -14,6 +14,7 @@ import { deriveSystemState } from '../domain/state/deriveSystemState.js'; import
 import { makeReceipt } from '../domain/trace.js';
 import { makeActionResult } from './actionResult.js';
 import { lineAfter } from './lineAfter.js';
+import { noteStood } from './stoodBefore.js';
 import { saves as savesService } from '../lib/saves.js';
 import {
   cloneJson, persistSaveUpdate, cappedVersionHistory, pickleCampaignState,
@@ -136,7 +137,8 @@ export function revertToSnapshotAction(set, get, { saveId, snapshotId } = {}, cl
       });
     }
   } catch (_e) { /* silent */ }
-  // Apply.
+  // Apply. CHRONICLE 2: the settlement as it stands is noted first, so that everything the restore changed is told.
+  if (targetSaveId) noteStood(get, targetSaveId);
   const activeTarget = Boolean(targetSaveId && String(targetSaveId) === String(state.activeSaveId));
   let persistedSettlement = null;
   let persistedHistory = null;
@@ -201,8 +203,8 @@ export function revertToSnapshotAction(set, get, { saveId, snapshotId } = {}, cl
   // component change outside this store-only fence). Success returning a
   // truthy envelope keeps `if (!ok)` correct.
   const timeline = targetSaveId ? 'saved' : 'draft'; usedTool('versions', 'restored');
-  // CHRONICLE 1: a line of the maker's change log, once the restore itself has landed; beside it, waited for by nobody
-  if (persisted) lineAfter(landed, get, targetSaveId, { act: 'restore', of: 'snapshot', name: String(target.label || 'Snapshot') });
+  // CHRONICLE 1: a line of the Chronicle, once the restore itself has landed; beside it, waited for by nobody
+  if (persisted) lineAfter(landed, get, targetSaveId, { act: 'restore', of: 'version', name: String(target.label || 'Snapshot') });
   return makeActionResult('revertToSnapshot', {
     before: { targetSaveId: targetSaveId ?? null, snapshotId, timeline },
     after:  { restoredSnapshotId: snapshotId, restoredLabel: target.label ?? null, timeline },

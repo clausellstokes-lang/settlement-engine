@@ -1,94 +1,125 @@
 /**
- * changeLog/ChangeLogTab.jsx: THE CHRONICLE ON THE NOTES TAB (CHRONICLE 1; the owner's words of 2026-12-23: "All it does is record any changes based on
- * date and time that the user did. At the top, there is a date range looker upper and filter of what kind of changes"). The maker's own changes to a
- * saved settlement, read from its row (campaignState.changeLog) and said by changeLogWords.js; nothing here writes.
+ * changeLog/ChangeLogTab.jsx: THE CHRONICLE ON THE NOTES TAB (CHRONICLE 1 and 2; the owner's words of 2026-12-24: "Chronicles should be very detailed on
+ * what was changed added or removed. It is the complete documentation of everything that was changed."). Every change to a saved settlement, newest
+ * first: its sentence, what the maker set beneath it, what came with it in a line each, and behind "Show" everything the pages printed otherwise.
  *
- * THE MAKER'S ALONE: OutputContainer.jsx stands it where Versions stands, a live saved row and never the player view.
+ * THE MAKER'S ALONE: OutputContainer.jsx stands it where Versions stands, a live saved row and never the player view. Nothing here writes.
  *
- * A NAME LINKS ONLY WHILE THAT THING STANDS: EntityLink prints the plain word where the settlement's own index no longer knows the id. Nothing else here
- * links, so the kept card is drawn as plain words, not through the kit's linking devices.
+ * A NAME LINKS ONLY WHILE THAT THING STANDS: EntityLink prints the plain word where the settlement's own index no longer knows the id. What is told
+ * beneath a sentence is text as the pages printed it that day, so it is drawn as plain words.
  *
  * THE OLD LIST OF PLAY, where an older settlement still holds such events, is handed drawn and printed beneath as it always was (new/tabs/ChronicleTab.jsx).
  */
-import { useId, useMemo, useState } from 'react';
+import { Fragment, useId, useState } from 'react';
 import '../../styles/organicDevices.css';
 import '../../styles/organicChangeLog.css';
-import { KINDS, olderGone, readChangeLog } from '../../domain/changeLog/changeLog.js';
-import { townPrinted } from '../../domain/display/townPrinted.js';
+import { KINDS } from '../../domain/changeLog/changeLog.js';
 import { LOOK_LINK_STYLE } from '../../design/organic/lookLink.js';
-import { nowReads } from '../../copy/townPages.js';
 import { formatDate } from '../gallery/galleryUtils.js';
 import { Surface } from '../organic/Manuscript.jsx';
 import { labelWords, Verb } from '../organic/Devices.jsx';
 import FilterChoice from '../organic/FilterChoice.jsx';
 import EntityLink from '../primitives/EntityLink.jsx';
-import { ALONG_WORDS, CHRONICLE_WORDS as W, KIND_WORDS, sentenceOf } from './changeLogWords.js';
-import { createdAt, dayOf, daysOf, linesOfLog, timeOf } from './changeLogView.js';
+import { CHRONICLE_WORDS as W, KIND_WORDS, missedLine, sentenceOf } from './changeLogWords.js';
+import { chosen, createdAt, dayOf, daysOf, pagesOf, timeOf, toldLine } from './changeLogView.js';
+import { pageLabel } from './dossierPages.js';
+import { useChronicle } from './useChronicle.js';
 
-/** @typedef {import('../../domain/changeLog/changeLog.js').Entry} Entry */
+/** @typedef {import('../../domain/changeLog/changeLog.js').Head} Head */
+/** @typedef {import('../../domain/changeLog/changeLog.js').Line} Line */
+/** @typedef {import('../../domain/changeLog/changeLog.js').Thing} Thing */
 
-/** A label and its words, to read and copy. @param {{ label?: string, children?: import('react').ReactNode }} props */
-const Labelled = ({ label, children }) => (
-  <p className="lk-entry__line">{label && <span className="lk-entry__label">{children ? labelWords(label) : label}</span>}{label && children ? ' ' : ''}{children}</p>
+/** A label and its words, to read and copy. @param {{ label?: string, children: import('react').ReactNode }} props */
+const Labelled = ({ label, children }) => <p className="lk-entry__line">{label && <><span className="lk-entry__label">{labelWords(label)}</span> </>}{children}</p>;
+
+/** One line of what changed. @param {{ line: Pick<Line, 'label' | 'was' | 'now' | 'op'>, whole?: boolean }} props */
+function Told({ line, whole = false }) {
+  const told = toldLine(line, whole);
+  if ('words' in told) return <Labelled label={told.label}>{told.words}</Labelled>;
+  return (
+    <>
+      {told.label && <p className="lk-entry__line"><span className="lk-entry__label">{labelWords(told.label)}</span></p>}
+      <Labelled label={W.was}>{told.was}</Labelled>
+      <Labelled label={W.now}>{told.now}</Labelled>
+    </>
+  );
+}
+
+/** The lines the maker set, each card's name before its own where there are several. @param {{ own: ReadonlyArray<Line> }} props */
+const Own = ({ own }) => own.length > 0 && (
+  <div className="lk-changes-own">
+    {own.map((line, i) => <Fragment key={i}>{line.name && line.name !== own[i - 1]?.name && <p className="lk-changes-name">{line.name}</p>}<Told line={line} /></Fragment>)}
+  </div>
 );
 
-/** What a line has beneath it: each kept card, then what came with the change. @param {{ entry: Entry, id: string }} props */
-function More({ entry, id }) {
-  const along = entry.along || {};
-  const told = /** @type {Array<keyof typeof ALONG_WORDS>} */ (Object.keys(ALONG_WORDS)).flatMap((k) => {
-    const v = along[k];
-    return v ? [{ k, words: townPrinted(Array.isArray(v) ? v.join(', ') : nowReads(v.was, v.now)) }] : [];
-  });
+/** One thing a page printed otherwise. @param {{ thing: Thing }} props */
+function OneThing({ thing }) {
+  const name = thing.name || thing.head;
+  const word = thing.op === 'add' ? W.added : thing.op === 'remove' ? W.removed : '';
   return (
-    <div id={id} className="lk-changes-more">
-      {(entry.cards || []).map((card, i) => (
-        <div key={i} className="lk-changes-card">
-          <p className="lk-changes-day">{`${W.asItWas} ${formatDate(entry.at)}`}</p>
-          <p className="lk-changes-name">{card.name}</p>
-          {card.lines.map((l, j) => <Labelled key={j} label={l.label}>{l.words}</Labelled>)}
-        </div>
-      ))}
-      {told.length > 0 && <div className="lk-changes-along">{told.map(({ k, words }) => <Labelled key={k} label={ALONG_WORDS[k]}>{words}</Labelled>)}</div>}
+    <div className="lk-changes-thing">
+      {(name || word) && <p className="lk-changes-name">{name}{name && word ? ' ' : ''}{word && <span className="lk-changes-op">{word}</span>}{thing.also?.length ? <span className="lk-changes-also"> {thing.also.map(pageLabel).join(', ')}</span> : null}</p>}
+      {thing.lines.map((line, i) => <Told key={i} line={line} whole={thing.op !== 'change'} />)}
     </div>
   );
 }
 
-/** One change: its time and its sentence, and what lies beneath where there is more. @param {{ line: import('./changeLogView.js').Line }} props */
-function Change({ line }) {
-  const [open, setOpen] = useState(false);
+/** What came with a change, one short line each. @param {{ entry: Head, children?: import('react').ReactNode }} props */
+function Beside({ entry, children }) {
+  const more = entry.more || {};
+  /** @type {Array<[string, string]>} */
+  const lines = [];
+  const run = (/** @type {string[]} */ names) => (names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}` : names[0]);
+  if (more.added) lines.push([W.alsoAdded, run(more.added)]);
+  if (more.removed) lines.push([W.alsoRemoved, run(more.removed)]);
+  if (more.changed) lines.push([W.alsoChanged, more.changed.map((c) => `${pageLabel(c.page)} (${c.n})`).join(', ')]);
+  if (!lines.length && !entry.missed) return null;
+  return (
+    <div className="lk-changes-beside">
+      {lines.map(([label, words]) => <p key={label} className="lk-changes-short">{`${label}: ${words}.`}</p>)}
+      {(entry.missed || []).map((page) => <p key={page} className="lk-changes-short">{missedLine(pageLabel(page))}</p>)}
+      {lines.length > 0 && children}
+    </div>
+  );
+}
+
+/** One change. @param {{ entry: Head, onOpen: (id: string) => Promise<import('../../domain/changeLog/changeLog.js').Entry | null> }} props */
+function Change({ entry, onOpen }) {
+  const [state, setState] = useState(/** @type {{ open: boolean, things: Thing[] | null, failed: boolean }} */ ({ open: false, things: null, failed: false }));
   const id = useId();
-  const { entry } = line;
-  const more = !!(entry?.cards || entry?.along);
-  const turn = () => setOpen((o) => !o);
-  const words = entry ? sentenceOf(entry).map((p, i) => (typeof p === 'string' ? townPrinted(p)
-    : p.id ? <EntityLink key={i} id={p.id} fallback={p.name} verbatim style={LOOK_LINK_STYLE} /> : <span key={i}>{townPrinted(p.name)}</span>)) : W.created;
+  const ask = () => { onOpen(entry.id).then((found) => setState((s) => ({ ...s, things: found?.things ?? null, failed: !found?.things })), () => setState((s) => ({ ...s, failed: true }))); };
+  const turn = () => { if (!state.open && !state.things) ask(); setState((s) => ({ ...s, open: !s.open, failed: false })); };
+  const words = sentenceOf(entry).map((p, i) => (typeof p === 'string' ? p : p.id ? <EntityLink key={i} id={p.id} fallback={p.name} verbatim style={LOOK_LINK_STYLE} /> : <span key={i}>{p.name}</span>));
   return (
     <li className="lk-changes-line">
-      {/* the button is the way in for a keyboard and a screen reader; a press on the line's own words does the same */}
-      <p className={more ? 'lk-changes-said lk-changes-said--more' : 'lk-changes-said'} role="presentation"
-        onClick={more ? (e) => { if (!(/** @type {Element} */ (e.target).closest('a, button, [role="link"]'))) turn(); } : undefined}>
-        <time className="lk-changes-time" dateTime={line.at}>{timeOf(line.at)}</time>
-        <span className="lk-changes-words">{words}{more && <> <Verb onAction={turn} expanded={open} controls={id}>{open ? W.hide : W.show}</Verb></>}</span>
-      </p>
-      {more && open && entry && <More entry={entry} id={id} />}
+      <p className="lk-changes-said"><time className="lk-changes-time" dateTime={entry.at}>{timeOf(entry.at)}</time><span className="lk-changes-words">{words}</span></p>
+      <Own own={entry.own} />
+      <Beside entry={entry}>{!entry.open && <p className="lk-changes-turn"><Verb onAction={turn} expanded={state.open} controls={id}>{state.open ? W.hide : W.show}</Verb></p>}</Beside>
+      {state.open && (state.things || state.failed) && (
+        <div id={id} className="lk-changes-more">
+          {state.things ? pagesOf(state.things).map(({ page, things }) => (
+            <section key={page}><h4 className="lk-changes-page-name">{pageLabel(page)}</h4>{things.map((t, i) => <OneThing key={i} thing={t} />)}</section>
+          )) : <Failed onAgain={ask} />}
+        </div>
+      )}
     </li>
   );
 }
 
+/** @param {{ onAgain: () => void }} props */
+const Failed = ({ onAgain }) => <p className="lk-changes-none" role="status">{W.failed} <Verb onAction={onAgain}>{W.again}</Verb></p>;
+
 /** @param {{ save: any, played?: import('react').ReactNode }} props `played`: the old list of play, drawn, where an older settlement still holds one */
 export default function ChangeLogTab({ save, played = null }) {
-  const stored = save?.campaignState?.changeLog;
-  const log = useMemo(() => readChangeLog(stored), [stored]);
-  const created = createdAt(save);
-  const lines = useMemo(() => linesOfLog(log, created), [log, created]);
   const ids = useId();
+  const made = createdAt(save);
   const today = dayOf(new Date());
-  // null: not chosen yet, so the range goes on from the first line to today
+  // null: not chosen yet, so the range goes on from the settlement's first day to today, and nothing is left out by it
   const [range, setRange] = useState(/** @type {{ from: string | null, to: string | null }} */ ({ from: null, to: null }));
   const [kind, setKind] = useState(/** @type {import('../../domain/changeLog/changeLog.js').Kind | 'all'} */ ('all'));
-  const from = range.from ?? (lines.length ? dayOf(lines[lines.length - 1].at) : today);
-  const to = range.to ?? today;
-  const days = daysOf(lines, { from, to, kind });
+  const list = useChronicle(String(save?.id ?? ''), { from: range.from ?? '', to: range.to ?? '', kind });
+  const first = list.whole && made && chosen({ at: made, kinds: ['settlement'] }, list.choice) ? made : null;
+  const days = list.read ? daysOf(list.entries, first) : [];
   const field = (/** @type {'from' | 'to'} */ side, /** @type {string} */ value) => (
     <label htmlFor={`${ids}-${side}`} className="lk-changes-date">{W[side]} <input id={`${ids}-${side}`} type="date" className="lk-search lk-changes-field" value={value} aria-label={side === 'from' ? W.from : 'To'}
       onChange={(e) => { const picked = e.target.value; setRange((r) => ({ ...r, [side]: picked })); }} /></label>
@@ -97,19 +128,27 @@ export default function ChangeLogTab({ save, played = null }) {
     <>
       <Surface as="article" className="lk-page lk-changes-page">
         <p className="lk-changes-lead">{W.lead}</p>
-        <p className="lk-changes-range">{field('from', from)} {field('to', to)}</p>
+        <p className="lk-changes-range">{field('from', range.from ?? (made ? dayOf(made) : today))} {field('to', range.to ?? today)}</p>
         <p data-blot-set className="lk-ledger-filters">
           <FilterChoice chosen={kind === 'all'} onPick={() => setKind('all')}>{W.all}</FilterChoice>
           {KINDS.map((k) => <FilterChoice key={k} chosen={kind === k} onPick={() => setKind(k)}>{KIND_WORDS[k]}</FilterChoice>)}
         </p>
-        {days.length === 0 && <p className="lk-changes-none">{W.none}</p>}
-        {days.map((d) => (
-          <section key={d.day}>
-            <h3 className="lk-changes-day">{formatDate(d.lines[0].at)}</h3>
-            <ul className="lk-changes-list">{d.lines.map((line) => <Change key={line.id} line={line} />)}</ul>
-          </section>
-        ))}
-        {olderGone(log) && <p className="lk-changes-none">{W.older}</p>}
+        <div className="lk-changes-days" aria-busy={list.busy}>
+          {list.read && days.length === 0 && !list.failed && <p className="lk-changes-none">{W.none}</p>}
+          {days.map((d) => (
+            <Fragment key={`${d.day}${d.first ? '-first' : ''}`}>
+              {d.first && <p className="lk-changes-none">{W.before}</p>}
+              <section>
+                <h3 className="lk-changes-day">{formatDate(d.first || d.entries[0].at)}</h3>
+                <ul className="lk-changes-list">
+                  {d.entries.map((entry) => <Change key={entry.id} entry={entry} onOpen={list.open} />)}
+                  {d.first && <li className="lk-changes-line"><p className="lk-changes-said"><time className="lk-changes-time" dateTime={d.first}>{timeOf(d.first)}</time><span className="lk-changes-words">{W.created}</span></p></li>}
+                </ul>
+              </section>
+            </Fragment>
+          ))}
+          {list.failed ? <Failed onAgain={list.go} /> : list.more && <p className="lk-changes-turn"><Verb onAction={list.go} busy={list.busy}>{W.older}</Verb></p>}
+        </div>
       </Surface>
       {played}
     </>

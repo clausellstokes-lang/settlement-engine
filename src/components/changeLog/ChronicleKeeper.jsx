@@ -1,0 +1,28 @@
+import { useEffect } from 'react';
+import { useStore } from '../../store/index.js';
+import { viewerOf } from '../../store/lastChangeReads.js';
+import { waitingIn } from '../../lib/changesWaiting.js';
+import { resumeLines } from '../../store/lineAfter.js';
+import { handReader } from './pagesReader.js';
+
+/**
+ * changeLog/ChronicleKeeper.jsx: WHAT THE SITE'S OWN FRAME DOES FOR THE CHRONICLE (CHRONICLE 2): it hands the writer the reader of the pages, and
+ * once the account is known, and again when the connection comes back, whatever an earlier visit left in this browser is taken up: an entry not sent,
+ * a change whose pages were not read, a minute's quick presses. Where nothing waits nothing is asked for. It draws nothing.
+ */
+handReader(() => import('./readPages.jsx'));
+
+const waits = (/** @type {string | null} */ ownerId) => /** @type {const} */ (['sending', 'reading', 'gathering']).some((box) => waitingIn(box, ownerId).length > 0);
+
+export default function ChronicleKeeper() {
+  const ownerId = useStore((/** @type {any} */ s) => viewerOf(s));
+  const known = useStore((/** @type {any} */ s) => s.auth?.loading !== true);
+  useEffect(() => {
+    if (!known) return undefined;
+    const take = () => { if (waits(ownerId)) resumeLines(useStore.getState); };
+    take();
+    window.addEventListener('online', take);
+    return () => window.removeEventListener('online', take);
+  }, [ownerId, known]);
+  return null;
+}

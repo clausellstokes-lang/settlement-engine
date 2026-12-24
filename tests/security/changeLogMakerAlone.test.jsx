@@ -1,23 +1,27 @@
 /**
  * @vitest-environment jsdom
  *
- * tests/security/changeLogMakerAlone.test.jsx: THE MAKER'S CHANGE LOG REACHES NOBODY BUT THE MAKER (CHRONICLE 1, F 5; the owner's words of 2026-12-23,
- * "Chronicles does not show in shared"), on this side of the database (the server's half: changeLogMakerAlone.pglite.test.js).
+ * tests/security/changeLogMakerAlone.test.jsx: THE CHRONICLE REACHES NOBODY BUT THE MAKER (CHRONICLE 1, F 5, and CHRONICLE 2; the owner's words of
+ * 2026-12-23, "Chronicles does not show in shared"), on this side of the database (the server's half: changeLogMakerAlone.pglite.test.js).
  *
- * A settlement whose log holds a marked word in every place a log has one. The maker's own Notes print it; the Gallery's page and the private link (even
- * where an answer carried it), a shared map's member, the player view, an import of the Gallery's copy, what a narration is sent and what a usage event says do
- * not. A shared page and the player view have no "Chronicle" at all.
+ * A settlement whose Chronicle holds a marked word in every place an entry has one. The maker's own Notes ask the table and print it; the Gallery's page and
+ * the private link (even where an answer carried it), a shared map's member, the player view, what a narration is sent and what a usage event says do not, and
+ * none of them asks the table for anything. A shared page and the player view have no "Chronicle" at all.
  */
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-const mocks = vi.hoisted(() => ({ storeState: /** @type {any} */ ({ settlement: null, savedSettlements: [], userPrefs: {} }), saved: /** @type {any[]} */ ([]) }));
+const mocks = vi.hoisted(() => ({ storeState: /** @type {any} */ ({ settlement: null, savedSettlements: [], userPrefs: {} }), asked: /** @type {string[]} */ ([]), rows: /** @type {any[]} */ ([]) }));
 vi.mock('../../src/store/index.js', () => {
   const useStore = (/** @type {any} */ selector) => selector(mocks.storeState);
   useStore.getState = () => mocks.storeState;
   return { useStore };
 });
-vi.mock('../../src/lib/supabase.js', () => ({ supabase: { from: vi.fn(), rpc: vi.fn(async () => ({ data: [], error: null })) }, isConfigured: true }));
+vi.mock('../../src/lib/supabase.js', () => {
+  /** A read of any table: the Chronicle's rows stand in its own, every other is empty. @param {string} name */
+  const chain = (name) => new Proxy({}, { get: (_t, key) => (key === 'then' ? (/** @type {any} */ ok) => ok({ data: name === 'settlement_changes' ? mocks.rows : [], error: null }) : () => chain(name)) });
+  return { supabase: { from: (/** @type {string} */ name) => { mocks.asked.push(name); return chain(name); }, rpc: vi.fn(async (/** @type {string} */ name) => { mocks.asked.push(name); return { data: [], error: null }; }) }, isConfigured: true };
+});
 vi.mock('../../src/generators/aiLayer', () => ({ runTemplateNarrative: vi.fn() }));
 vi.mock('../../src/components/new/tabs/OverviewTab', () => ({ default: () => <div data-testid="overview-stub" /> }));
 
@@ -28,17 +32,24 @@ import { buildChronicleContextFromSave } from '../../src/store/aiChronicleContex
 import { extractSettlementFingerprint } from '../../src/lib/structuralFingerprint.js';
 
 const WORD = 'Quernmarrow';
-const CHANGE_LOG = [{ id: 'e1', at: '2026-12-23T10:00:00.000Z', kinds: ['people'], acts: [{ act: 'remove', of: 'person', id: `npc.${WORD}`, name: WORD }],
-  along: { added: [WORD] }, cards: [{ of: 'person', name: WORD, lines: [{ label: 'Wants', words: `${WORD} at rest.` }] }] }];
+const ACTS = [{ act: 'remove', of: 'person', id: `npc.${WORD}`, name: WORD }];
+const THINGS = [{ op: 'remove', page: 'npcs', name: WORD, lines: [{ label: 'Wants', was: `${WORD} at rest.` }] }];
+const HEAD = { acts: ACTS, own: [{ label: 'Wants', was: `${WORD} at rest.`, op: 'remove' }], more: { added: [WORD] } };
+/** The table's own row, as the maker's read has it. */
+const ROW = { entry_id: 'e1', at: '2026-12-23T10:00:00.000Z', kinds: ['people'], head: HEAD, things: THINGS };
+/** The same as an answer that carried it anywhere would. */
+const CARRIED = [{ id: 'e1', at: ROW.at, kinds: ROW.kinds, ...HEAD, things: THINGS }];
 const TOWN = () => ({ name: 'Ashford Weir', tier: 'village', population: 90, npcs: [], institutions: [] });
 const SAVE = () => ({ id: 'save-1', name: 'Ashford Weir', tier: 'village', createdAt: '2026-12-01T10:00:00.000Z', settlement: TOWN(), aiData: {}, versionHistory: [],
-  campaignState: { phase: 'canon', eventLog: [], changeLog: CHANGE_LOG } });
+  campaignState: { phase: 'canon', eventLog: [], changeLog: CARRIED } });
 /** An answer that carries the log in every place an answer could. */
-const ANSWER = () => ({ id: '1', public_slug: 's1', slug: 's1', name: 'Ashford Weir', tier: 'village', data: { ...TOWN(), changeLog: CHANGE_LOG, campaignState: SAVE().campaignState },
-  dossier: { ...TOWN(), changeLog: CHANGE_LOG, campaignState: SAVE().campaignState }, campaign_state: SAVE().campaignState, changeLog: CHANGE_LOG, chronicle: [{ id: 'x', narrativeSummary: WORD }],
+const ANSWER = () => ({ id: '1', public_slug: 's1', slug: 's1', name: 'Ashford Weir', tier: 'village', data: { ...TOWN(), changeLog: CARRIED, changes: CARRIED, settlement_changes: [ROW], campaignState: SAVE().campaignState },
+  dossier: { ...TOWN(), changeLog: CARRIED, changes: CARRIED, settlement_changes: [ROW], campaignState: SAVE().campaignState }, campaign_state: SAVE().campaignState, changeLog: CARRIED, changes: CARRIED, settlement_changes: [ROW], chronicle: [{ id: 'x', narrativeSummary: WORD }],
   published_at: '2026-01-01', view_count: 1 });
 
-beforeEach(() => { mocks.storeState = { settlement: null, savedSettlements: [SAVE()], userPrefs: {}, campaigns: [], auth: { user: null, tier: 'free' } }; });
+/** The Chronicle's table, or its one function, was asked for something. */
+const asked = () => mocks.asked.filter((name) => /settlement_change/.test(name));
+beforeEach(() => { mocks.asked = []; mocks.rows = [ROW]; mocks.storeState = { settlement: null, savedSettlements: [SAVE()], userPrefs: {}, campaigns: [], auth: { user: null, tier: 'free' } }; });
 afterEach(cleanup);
 
 /** Every word of a page, each of its tabs opened in turn. */
@@ -64,8 +75,11 @@ describe('the maker reads it, and only the maker', () => {
     render(<OutputContainer settlement={TOWN()} readOnly saveId="save-1" />);
     await act(async () => { fireEvent.click(await screen.findByText('Notes')); });
     await act(async () => { fireEvent.click(await screen.findByText('Chronicle')); });
-    expect(await screen.findByText('Every change you save, newest first. Only you see it.')).toBeTruthy();
+    expect(await screen.findByText('Every change to this settlement, newest first. Only you see it.')).toBeTruthy();
+    await screen.findByText(`Wants:`, { exact: false }).catch(() => null);
     expect(document.body.textContent).toContain(`Removed ${WORD}.`);
+    expect(document.body.textContent).toContain(`${WORD} at rest.`);
+    expect(asked()).toEqual(['settlement_changes']);
   });
   it('the player view of the same saved settlement: no "Chronicle", no "Versions", and the word on no tab', async () => {
     render(<OutputContainer settlement={TOWN()} readOnly saveId="save-1" playerView />);
@@ -74,6 +88,7 @@ describe('the maker reads it, and only the maker', () => {
     expect(page).toContain('Summary');
     expect(page).not.toContain(WORD); // anchored: the settlement's own words are found in the same reading
     for (const label of ['Chronicle', 'Versions', 'DM notes']) expect(page, label).not.toContain(`>${label}<`); // anchored: the settlement's own words are found in the same reading
+    expect(asked()).toEqual([]);
   });
   it('a settlement that is not saved has no "Chronicle"', async () => {
     render(<OutputContainer settlement={TOWN()} />);
@@ -83,7 +98,7 @@ describe('the maker reads it, and only the maker', () => {
   });
   for (const shareDm of [false, true]) {
     it(`the Gallery's page and the private link, an answer that carried it (everything shown: ${shareDm})`, async () => {
-      const page = await fetchPublicDossier(null, { answer: { ...ANSWER(), ...(shareDm ? { data: TOWN() } : {}), gallery_share_dm: shareDm } }); // the log never stands on the settlement's own record
+      const page = await fetchPublicDossier(null, { answer: { ...ANSWER(), ...(shareDm ? { data: TOWN() } : {}), gallery_share_dm: shareDm } }); // the Chronicle never stands on the settlement's own record
       const link = await fetchPartyLinkDossier(null, { answer: ANSWER() });
       for (const dossier of [page, link]) {
         expect(dossier?.name).toBe('Ashford Weir');
@@ -96,6 +111,7 @@ describe('the maker reads it, and only the maker', () => {
         expect(drawn).not.toContain('>Chronicle<'); // anchored: the settlement's own words are found in the same reading
         cleanup();
       }
+      expect(asked()).toEqual([]);
     });
   }
   it('a shared map\'s member', () => {

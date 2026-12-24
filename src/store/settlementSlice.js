@@ -93,7 +93,7 @@ import {
 // (applyEvent / undoLastEvent / recordSnapshot / revertToSnapshot /
 // destroySavedSettlement) return this SUPERSET shape. See src/store/actionResult.js
 // for the per-action before/after mapping and the C2/C3 loose-field TODOs.
-import { makeActionResult } from './actionResult.js'; import { lineAfter } from './lineAfter.js';
+import { makeActionResult } from './actionResult.js'; import { lineAfter } from './lineAfter.js'; import { noteStood } from './stoodBefore.js';
 import { clearSavedSettlementsCache, commitSavedSettlementsHydration } from './savedSettlementsHydration.js';
 import {
   appendEventNarrativeSnapshot,
@@ -618,7 +618,7 @@ export const createSettlementSlice = (set, get) => ({
     // below (otherwise it infers `null` and the C1 envelope's persist.campaignState
     // read narrows to `never`).
     /** @type {{settlement: any, campaignState: any, timestamp: string}|null} */
-    let persist = null;
+    let persist = null; noteStood(get, id);
     set(state => {
       const idx = state.savedSettlements.findIndex(s => String(s.id) === String(id));
       if (idx === -1) return;
@@ -666,7 +666,7 @@ export const createSettlementSlice = (set, get) => ({
         timestamp: now,
       };
     });
-    if (persist) lineAfter(persistSaveUpdate(id, persist), get, id, { act: 'remove', of: 'destroyed' }); // CHRONICLE 1: a line of the maker's log
+    if (persist) lineAfter(persistSaveUpdate(id, persist), get, id, { act: 'remove', of: 'destroyed' }, { own: reason && reason !== 'destroyed' ? [{ label: 'Cause', now: String(reason) }] : [] }); // CHRONICLE 2: an entry with its cause
     // Track K §C2 — ActionResult envelope. `receipts` carries an 'event'
     // Receipt derived from the DESTROY_SETTLEMENT eventLog entry this action
     // appended to the save's log. No current consumer reads the return, so both

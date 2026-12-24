@@ -40,10 +40,21 @@ function typedIn(record) {
   return out;
 }
 
-/** The page's record, before anything of it is printed. @param {unknown} record */
-export function keepAsTyped(record) {
-  const words = [...typedIn(record)].sort((a, b) => b.length - a.length).map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+/** The records whose words stand as typed: the open page's, and those a reader beside it has asked for. @type {{ page: unknown, beside: Set<unknown> }} */
+const held = { page: null, beside: new Set() };
+function patternOf() {
+  const words = [...new Set([held.page, ...held.beside].flatMap((record) => [...typedIn(record)]))].sort((a, b) => b.length - a.length).map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
   typed = words.length ? new RegExp(`(${words.join('|')})`) : null;
+}
+
+/** The page's record, before anything of it is printed. @param {unknown} record */
+export function keepAsTyped(record) { held.page = record; patternOf(); }
+/** The same for a record read beside the open page, until it is let go: the page's own words stand as they stood. @param {unknown} record @returns {() => void} */
+export function alsoAsTyped(record) {
+  const mine = { record };
+  held.beside.add(mine);
+  patternOf();
+  return () => { if (held.beside.delete(mine)) patternOf(); };
 }
 
 /** @template T @param {T} text @returns {T} anything that is no text comes back as it is */

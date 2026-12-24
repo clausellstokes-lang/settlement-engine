@@ -13,7 +13,12 @@ const BLOCKS = new Set(['P', 'DIV', 'SECTION', 'ARTICLE', 'HEADER', 'FOOTER', 'F
 /** No picture, no mark, no press and its help, nothing said to a screen reader alone. */
 const LEFT_OUT = 'svg, img, canvas, script, style, template, .ek-marks, .ek-room, .sr-only, .lk-visually-hidden, .lk-verbline, .lk-verb, .lk-verb__hint, .lk-ledger-filters, [hidden]';
 const NAMES = '.lk-entry__name, .lk-crisis-event';
-const LABELS = '.lk-entry__label, .lk-fields__label, .lk-comma__label, .lk-account__name, [data-testid="institution-face-label"]';
+const LABELS = '.lk-entry__label, .lk-fields__label, .lk-comma__label, .lk-account__name, [data-testid="institution-face-label"], .lk-power-label, .lk-rumors-truth__label';
+/** A mark beside a card's name is a line of the card, not of its name. */
+const NAME_MARKS = '.lk-houses-mark';
+/** A card that opens to more: its first part is the card. */
+const FOLD = '.lk-fold';
+const FOLD_HEAD = ':scope > .lk-fold__summary';
 const CARDS = '.lk-entry, [id^="dossier-"], [data-testid="crisis-section"]';
 const HEADS = 'h1, h2, h3, h4, h5';
 /** Leaving one of these, the words after it stand under the heading that stood before it. */
@@ -26,15 +31,15 @@ const parted = (said, next) => (/[^\s(“‘"'-]$/.test(said) && /^[\p{L}\p{N}]/
 /** A list the page draws as items in a row is a list with commas. @param {Element} el */
 const afterItem = (el) => el.matches('.lk-comma__item') && el.previousElementSibling?.matches('.lk-comma__item');
 
-/** The words of one element in one line. @param {Element} el @returns {string} */
-export function wordsOf(el) {
+/** The words of one element in one line. @param {Element} el @param {string} [without] what of it is told elsewhere @returns {string} */
+export function wordsOf(el, without = '') {
   let said = '';
   let apart = false;
   const walk = (/** @type {Node} */ node) => {
     if (node.nodeType === 3) { if (node.textContent) { if (apart) said += parted(said, node.textContent); apart = false; said += node.textContent; } return; }
     if (node.nodeType !== 1) return;
     const e = /** @type {Element} */ (node);
-    if (e.matches(LEFT_OUT)) return;
+    if (e.matches(LEFT_OUT) || (without && e.matches(without))) return;
     if (e.previousSibling?.nodeType === 1 || BLOCKS.has(e.tagName)) apart = true;
     e.childNodes.forEach(walk);
     if (BLOCKS.has(e.tagName)) apart = true;
@@ -50,7 +55,7 @@ function rowLines(row) {
   const named = first.querySelector('.lk-account__name, .lk-situation__name');
   const label = named ? wordsOf(named) : wordsOf(first);
   const beside = named ? plainWords(wordsOf(first).slice(label.length)).replace(/^· /, '') : '';
-  const words = [...rest.map(wordsOf), beside].filter(Boolean).join(' · ');
+  const words = [...rest.map((c) => wordsOf(c)), beside].filter(Boolean).join(' · ');
   return label && words ? [{ label, words }] : label || words ? [{ words: label || words }] : [];
 }
 
@@ -71,7 +76,7 @@ export function blocksRead(root) {
   let run = { label: '', text: '' };
   let apart = false;
   const end = () => {
-    const [label, words] = [plainWords(run.label).replace(/\s*:$/, ''), plainWords(run.text)];
+    const [label, words] = [plainWords(run.label).replace(/\s*:$/, ''), plainWords(run.text).replace(/^· (?=\S)/, '')];
     if (label || words) at.block.lines.push({ ...(label ? { label } : {}), words });
     run = { label: '', text: '' };
     apart = false;
@@ -89,11 +94,16 @@ export function blocksRead(root) {
     if (el.matches('.lk-group__count')) return;
     if (el.matches('textarea')) { end(); for (const l of String(/** @type {HTMLTextAreaElement} */ (el).value).split('\n')) if (plainWords(l)) at.block.lines.push({ words: plainWords(l) }); return; }
     const before = at;
-    const name = el.matches(CARDS) ? el.querySelector(NAMES) : null;
+    const top = el.matches(FOLD) ? el.querySelector(FOLD_HEAD) : null;
+    const name = top ? top.querySelector(NAMES) : el.matches(CARDS) ? el.querySelector(NAMES) : null;
     if (name && name !== at.name) {
-      const said = plainWords(wordsOf(name));
+      const said = wordsOf(name, NAME_MARKS);
+      const key = el.id || top?.querySelector(CARDS)?.id;
       // the heading over a run of cards, and not the card before
-      if (said) open({ head: headOver, ...(el.id ? { key: el.id } : {}), name: said, lines: [] }, name);
+      if (said) {
+        open({ head: headOver, ...(key ? { key } : {}), name: said, lines: [] }, name);
+        for (const mark of name.querySelectorAll(NAME_MARKS)) if (/\p{L}/u.test(wordsOf(mark))) at.block.lines.push({ words: wordsOf(mark) });
+      }
     }
     if (el.matches(HEADS) && !el.contains(at.name)) {
       end();
@@ -106,7 +116,11 @@ export function blocksRead(root) {
     if (block) end();
     if (el.tagName === 'TR') at.block.lines.push(...rowLines(el));
     else if (el.matches('.lk-roll')) {
-      const label = wordsOf(el.querySelector('.lk-roll__label') || el.ownerDocument.createElement('i'));
+      // a roll without a label of its own stands under the one before it
+      const over = at.block.lines[at.block.lines.length - 1];
+      const own = wordsOf(el.querySelector('.lk-roll__label') || el.ownerDocument.createElement('i'));
+      const label = own || (over?.label && !over.words ? headWords(over.label) : '');
+      if (!own && label && el.querySelector('.lk-roll__item')) at.block.lines.pop();
       for (const item of el.querySelectorAll('.lk-roll__item')) { const words = wordsOf(item); if (words) at.block.lines.push({ ...(label ? { label } : {}), words }); }
     } else if (el.matches(LABELS) && !run.text.trim()) run.label += wordsOf(el);
     else if (el.matches('strong, b') && !run.text.trim() && !run.label && /:\s*$/.test(el.textContent || '')) run.label += wordsOf(el);

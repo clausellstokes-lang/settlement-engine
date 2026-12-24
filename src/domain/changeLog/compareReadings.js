@@ -74,6 +74,27 @@ function pairs(a, b, least) {
   return { out, a: a.filter((x) => !taken.has(x)), b: b.filter((y) => !taken.has(y)) };
 }
 
+const SHORT = 60;
+/** What a short line keeps when its value moves: its letters without its figures, and the words before its colon. @type {ReadonlyArray<(words: string) => string>} */
+const SHAPES = Object.freeze([(words) => (/\d/.test(words) ? low(words).replace(/[^\p{L}\d]/gu, '').replace(/\d+/g, '#') : ''), (words) => low(/^([^:]{1,40}): /.exec(words)?.[1])]);
+/** One value for another, though they stand in a list: "6 members" and "7 members". @param {{ gone: string[], came: string[] } | null} moved */
+const oneValue = (moved) => moved?.gone.length === 1 && moved.came.length === 1 && SHAPES.some((shape) => shape(moved.gone[0]) !== '' && shape(moved.gone[0]) === shape(moved.came[0]));
+/** Short lines that share no word are still one line with another value: the same but for its figures, the same before its colon, or the one short line left on each side.
+ * @param {ReturnType<typeof pairs>} matched @returns {ReturnType<typeof pairs>} */
+function withShort({ out, a, b }) {
+  const [left, right] = [a, b].map((side) => side.filter(({ l }) => l.words.length <= SHORT));
+  const taken = new Set();
+  const more = [...out];
+  for (const shape of SHAPES) for (const x of left) {
+    const said = shape(x.l.words);
+    const y = said && !taken.has(x) ? right.find((r) => !taken.has(r) && shape(r.l.words) === said) : undefined;
+    if (y) { taken.add(x).add(y); more.push({ x, y, like: 0 }); }
+  }
+  const [p, q] = [left, right].map((side) => side.filter((z) => !taken.has(z)));
+  if (p.length === 1 && q.length === 1) { taken.add(p[0]).add(q[0]); more.push({ x: p[0], y: q[0], like: 0 }); }
+  return { out: more, a: a.filter((x) => !taken.has(x)), b: b.filter((y) => !taken.has(y)) };
+}
+
 /** @param {ReadLine} l @param {'was' | 'now'} side @returns {ThingLine} a line that stands on one side; a head with no words is told by its own letters */
 const oneSide = (l, side) => (l.words ? { ...(l.label ? { label: l.label } : {}), [side]: l.words } : { [side]: l.label || '' });
 
@@ -89,12 +110,12 @@ export function linesMoved(before, after) {
   for (const label of new Set([...b, ...a].map(({ l }) => l.label || ''))) {
     const [x, y] = [a, b].map((side) => side.filter(({ l }) => (l.label || '') === label && (label === '' || l.words)));
     const alone = label !== '' && x.length === 1 && y.length === 1;
-    const matched = alone ? { out: [{ x: x[0], y: y[0] }], a: [], b: [] } : pairs(x, y, label ? 0.3 : 0.45);
+    const matched = alone ? { out: [{ x: x[0], y: y[0] }], a: [], b: [] } : withShort(pairs(x, y, label ? 0.3 : 0.45));
     for (const { x: p, y: q } of matched.out) {
       if (headWords(p.l.words) === headWords(q.l.words)) continue; // a count alone
       const moved = listMoved(p.l.words, q.l.words);
       const named = label ? { label } : {};
-      const lines = moved ? [...(moved.gone.length ? [{ ...named, was: moved.gone.join(', ') }] : []), ...(moved.came.length ? [{ ...named, now: moved.came.join(', ') }] : [])]
+      const lines = moved && oneValue(moved) ? [{ ...named, was: moved.gone[0], now: moved.came[0] }] : moved ? [...(moved.gone.length ? [{ ...named, was: moved.gone.join(', ') }] : []), ...(moved.came.length ? [{ ...named, now: moved.came.join(', ') }] : [])]
         : [{ ...named, was: p.l.words, now: q.l.words }];
       out.push({ at: q.i, lines });
     }
@@ -245,11 +266,11 @@ export function compareReadings(before, after, { renames = [] } = {}) {
 /**
  * The lines the maker set themselves, marked: those that say what an own line says, in the card it was set on; and a card that came or went by the
  * maker's own press, whole.
- * @param {Thing[]} things @param {{ lines: ReadonlyArray<ThingLine & { name?: string }>, cards: ReadonlyArray<{ op: 'add' | 'remove', name: string }> }} own @returns {Thing[]}
+ * @param {Thing[]} things @param {{ lines: ReadonlyArray<ThingLine & { name?: string }>, cards: ReadonlyArray<{ op: 'add' | 'remove', name: string, page: string }> }} own @returns {Thing[]}
  */
 export function markOwn(things, { lines, cards }) {
   return things.map((t) => {
-    if (t.op !== 'change' && t.name && t.id && cards.some((c) => c.op === t.op && low(c.name) === low(t.name))) return { ...t, own: true };
+    if (t.op !== 'change' && t.name && cards.some((c) => c.op === t.op && c.page === t.page && low(c.name) === low(t.name))) return { ...t, own: true };
     const marked = t.lines.map((l) => (lines.some((o) => (o.was || '') === (l.was || '') && (o.now || '') === (l.now || '') && (!o.name || !t.name || low(o.name) === low(t.name))) ? { ...l, own: /** @type {const} */ (true) } : l));
     return marked.some((l) => l.own) ? { ...t, lines: marked } : t;
   });

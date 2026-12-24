@@ -13,7 +13,7 @@
  * the crisis-twin directive, and the crisisTripleSync structural pins assert
  * that the twin actions are referenced from settlementSlice itself.
  */
-import { deepClone } from '../domain/clone.js'; import { carryChangeLog } from '../domain/changeLog/carryChangeLog.js';
+import { deepClone } from '../domain/clone.js';
 import { inferSuccessors } from '../domain/entities/successors.js';
 import { inferImportance } from '../domain/entities/npcs.js';
 import { makeActionResult } from './actionResult.js';
@@ -205,8 +205,6 @@ export function pickleCampaignState(state, { now = null } = {}) {
     lastExportAt:  state.lastExportAt || null,
     narrativeDrift: null,
     exportState:   null,
-    // the maker's change log stands on the row alone, never in the live slice, and goes on with it (CHRONICLE 1)
-    ...carryChangeLog((state.savedSettlements || []).find((/** @type {any} */ row) => row && state.activeSaveId != null && String(row.id) === String(state.activeSaveId))?.campaignState),
   };
 }
 
