@@ -51,7 +51,7 @@ opened there alone; on a phone the form itself is not drawn). THE LIST IS DONE: 
 ## ELSEWHERE
 
 - 335, the lines under the services on a settlement's page and in the print are American still:
-  `src/components/new/tabs/servicesView.js:138`, `src/components/new/serviceComponents.jsx:59`,
+  `src/components/new/tabs/servicesView.js :: rowOf`, `src/components/new/serviceComponents.jsx:59`,
   `src/pdf/sections/Institutions.jsx:294`. `lineBritish` of `src/domain/display/servicesLineBritish.js` is ready for them.
 - 334 and 351, "Stress: Under Siege active", "Stress: Beast & Raider Threat active" in the archetypes' conditions:
   `src/domain/compendium/catalogData.js:39` and `:62`; `src/components/new/tabs/dailyLifeView.js:13` prints "Under Siege".

@@ -15,7 +15,8 @@
  *                                        it depends on the input
  *   rowMarkText, rowWordOf, rowStateOf   the one mark, the one word and the one state a row prints, a crisis's first and alone
  *   chainLineShown                       a chain as its card prints it: the chain, its state, its word, its mark
- *   supplyCountWords                     a head's count: "5 trade dependent, 2 short"
+ *   supplyInkOf                          the ink of a state's word: the second brown, or the red of what fails
+ *   supplyCounts, supplyCountWords       a head's count: "5 trade dependent, 2 short", and each part's ink
  *
  * WHERE IT COMES FROM. A settlement that keeps an account of goods (`fortuneLaw.js :: hasGoodsAccount`) stores the answer in
  * `economicState.supplyMarks` and in a chain's `supply`, and nothing else is read. One saved before is read by the facts it was saved with:
@@ -50,6 +51,18 @@ const arr = (v) => (Array.isArray(v) ? v : []);
 /** @param {unknown} v @returns {Rec} */
 const rec = (v) => (v && typeof v === 'object' ? /** @type {Rec} */ (v) : {});
 
+/** A chain at work, in a head's count. */
+const ACTIVE = 'active';
+/** The words that say all is well, or only where a thing comes from. */
+const QUIET_WORDS = new Set(/** @type {string[]} */ ([...Object.values(SUPPLY_WORDS), ONE_WORDS.bought, ACTIVE]));
+
+/**
+ * The ink a state's word stands in beside a name, on every page: "quiet" is the second brown, for "Trade dependent" and a chain that runs;
+ * "danger" is the red, for what fails ("Short of iron", "Stopped for lack of iron"). No page chooses it.
+ * @param {string | null | undefined} word @returns {'quiet' | 'danger' | null} null where there is no word
+ */
+export const supplyInkOf = (word) => (word ? (QUIET_WORDS.has(word) ? 'quiet' : 'danger') : null);
+
 /** The one word after a name that prints no line: stopped, curtailed, scarce or short; null where there is none.
  * @param {unknown} settlement @param {RowKind} kind @param {unknown} row @param {string[]} [crises] @returns {string | null} */
 export function rowWordOf(settlement, kind, row, crises) {
@@ -65,12 +78,14 @@ export function rowStateOf(settlement, kind, row, crises) {
 }
 
 /** The states in the order a head counts them. */
-const COUNT_ORDER = Object.freeze(['active', ONE_WORDS.bought, ONE_WORDS.short, 'curtailed', 'scarce', ONE_WORDS.stopped]);
+const COUNT_ORDER = Object.freeze([ACTIVE, ONE_WORDS.bought, ONE_WORDS.short, 'curtailed', 'scarce', ONE_WORDS.stopped]);
 
-/** A head's count of the states it is handed, nothing at nought: "8 active, 5 trade dependent, 2 short". @param {ReadonlyArray<string | null>} states @returns {string} */
-export function supplyCountWords(states) {
-  return COUNT_ORDER.map((word) => ({ word, n: states.filter((s) => s === word).length })).filter(({ n }) => n > 0).map(({ word, n }) => `${n} ${word}`).join(', ');
-}
+/** A head's count of the states it is handed, nothing at nought, each with its word's ink. @param {ReadonlyArray<string | null>} states */
+export const supplyCounts = (states) => COUNT_ORDER.map((word) => ({ word, n: states.filter((s) => s === word).length }))
+  .filter(({ n }) => n > 0).map(({ word, n }) => ({ words: `${n} ${word}`, ink: supplyInkOf(word) }));
+
+/** The same count as one text: "8 active, 5 trade dependent, 2 short". @param {ReadonlyArray<string | null>} states @returns {string} */
+export const supplyCountWords = (states) => supplyCounts(states).map(({ words }) => words).join(', ');
 
 // ── THE CHAIN ──
 

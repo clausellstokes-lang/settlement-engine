@@ -33,9 +33,10 @@
  */
 import { describe, expect, test } from 'vitest';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { olderSettlement } from '../helpers/olderSettlement.js'; // the marks held here are read from the facts
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
-import { rowMarkText } from '../../src/domain/display/crisisStoppedRow.js';
+import { SUPPLIED_LINE, rowMarkText } from '../../src/domain/display/crisisStoppedRow.js';
 import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
 import { projectShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { liveInstitutions } from '../../src/domain/institutions/institutionRoster.js';
@@ -73,17 +74,17 @@ const REQUIRED = /** @type {Record<string, [string, Record<string, unknown>]>} *
 const born = (seed) => {
   if (Object.prototype.hasOwnProperty.call(REQUIRED, seed)) {
     const [from, houses] = REQUIRED[seed];
-    return generateSettlementPipeline({ ...birthConfig({ ...DEFAULT_CONFIG, ...dials, settType: 'town' }), _institutionToggles: houses }, null, { seed: from, customContent: {} });
+    return generateSettlementPipeline(olderSettlement({ ...birthConfig({ ...DEFAULT_CONFIG, ...dials, settType: 'town' }), _institutionToggles: houses }), null, { seed: from, customContent: {} });
   }
   let m = /^r2r-(\w+)-\d+$/.exec(seed);
-  if (m) return generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...dials, settType: m[1] }), null, { seed, customContent: {} });
+  if (m) return generateSettlementPipeline(olderSettlement(birthConfig({ ...DEFAULT_CONFIG, ...dials, settType: m[1] })), null, { seed, customContent: {} });
   m = /^r2s-(\w+)-(\w+)-\d+$/.exec(seed);
-  if (m) return generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...dials, selectedStresses: [m[1]], selectedStressesRandom: false, settType: m[2] }), null, { seed, customContent: {} });
+  if (m) return generateSettlementPipeline(olderSettlement(birthConfig({ ...DEFAULT_CONFIG, ...dials, selectedStresses: [m[1]], selectedStressesRandom: false, settType: m[2] })), null, { seed, customContent: {} });
   // the wide read's arm (CENSUS-3 seedcfg.mjs's bar0- arm, as birthKindsLaw.test.js reads it)
   m = /^bar0-(\w+)-([a-z_+]+)-([a-z_]+)-\d+$/.exec(seed);
   if (!m) throw new Error(`not a census seed: ${seed}`);
   const st = m[2] === 'calm' ? [] : m[2].split('+'); const route = m[3] === 'rand' ? {} : { tradeRouteAccess: m[3] };
-  return generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...route, settType: m[1], selectedStressesRandom: false, selectedStresses: st, _randomizePriorities: true }), null, { seed, customContent: {} });
+  return generateSettlementPipeline(olderSettlement(birthConfig({ ...DEFAULT_CONFIG, ...route, settType: m[1], selectedStressesRandom: false, selectedStresses: st, _randomizePriorities: true })), null, { seed, customContent: {} });
 };
 /** @type {Map<string, any>} */
 const towns = new Map();
@@ -119,7 +120,9 @@ describe('L25 · SEAM-ECON\'s houses: short where the page says their good is no
         if (want && String(rowMarkText(s, 'house', h) ?? '').includes(want)) marked.push(`${seed} · ${h.name}`);
       }
     }), 'every census town is born and read');
-    expect(marked.sort(), 'the houses of the table marked short of their good').toEqual(['r2s-religious_conversion-town-2 · Apothecary (established)']); // RE-KEYED 2026-12-23 (RUN 20; the forge's figures set for the opening): 'r2r-town-54 · Butchers (3-8)' stood here too, that town stands no butchers now
+    expect(marked.sort(), 'the houses of the table marked short of their good').toEqual([
+      'r2s-mass_migration-town-2 · Butchers (3-8)', // 2026-12-24 (one set of words): on an isolated route the need filed for the butchers is not met, and their page says so
+      'r2s-religious_conversion-town-2 · Apothecary (established)']); // RE-KEYED 2026-12-23 (RUN 20; the forge's figures set for the opening): 'r2r-town-54 · Butchers (3-8)' stood here too, that town stands no butchers now
   }, 1_800_000);
 });
 
@@ -139,7 +142,7 @@ describe('L16 · the house that works only a surplus is short where the page\'s 
 });
 
 describe('M3 · the head line over a failed venture: no "marked short" sentence where no row is marked short', () => {
-  const SUPPLIED = 'A line marked short says what the house does when it is supplied.'; // row 537
+  const SUPPLIED = SUPPLIED_LINE; // row 537
   /** @param {any} s @returns {{ inst: boolean, svc: boolean }} whether each rendered tab prints the sentence */
   const printed = (s) => {
     const inst = render(React.createElement(InstitutionsTab, { settlement: s })).container.textContent || '';
@@ -150,12 +153,15 @@ describe('M3 · the head line over a failed venture: no "marked short" sentence 
   };
   // FAULTS-BIRTH (2026-11-18, R8: re-keyed by identity): r2s-politically_fractured-hamlet-0's dairy is no venture beside its common
   // pasture (FR8 (b)): the same claim on bar0-town-calm-rand-32, whose potter is a venture and its only mark
-  const VENTURE_ONLY = ['r2r-hamlet-26', 'r2r-hamlet-48', 'r2r-hamlet-57', 'r2r-town-13', 'r2r-town-18', 'r2s-infiltrated-town-1',
-    'bar0-town-calm-rand-32', 'r2s-under_siege-city-1', 'r2s-wartime-city-3'];
-  test('absent on both tabs in the nine towns whose only mark is a venture\'s; present in r2r-city-20 (a short mark) and r2r-hamlet-27 (the maltster\'s)', () => {
-    expectNoSeedFailures(collectSeedFailures([...VENTURE_ONLY, 'r2r-city-20', 'r2r-hamlet-27'], (seed) => {
+  const VENTURE_ONLY = ['r2r-hamlet-26', 'r2r-hamlet-48', 'r2r-hamlet-57', 'r2s-infiltrated-town-1', 'bar0-town-calm-rand-32'];
+  // 2026-12-24 (one set of words): these four hold a venture and an institution whose own filed need is not met ("Short of magic.", "Short of
+  // stone."): its card is marked, so the Institutions tab prints the sentence; no service row of theirs is marked short
+  const VENTURE_AND_A_NEED = ['r2r-town-13', 'r2r-town-18', 'r2s-under_siege-city-1', 'r2s-wartime-city-3'];
+  test('absent on both tabs in the five towns whose only mark is a venture\'s; on the Institutions tab alone in the four that hold an unmet need too; present in r2r-city-20 (a short mark) and r2r-hamlet-27 (the maltster\'s)', () => {
+    expectNoSeedFailures(collectSeedFailures([...VENTURE_ONLY, ...VENTURE_AND_A_NEED, 'r2r-city-20', 'r2r-hamlet-27'], (seed) => {
       const shown = printed(town(seed));
       if (VENTURE_ONLY.includes(seed)) expect(shown, `${seed}: the sentence on the Institutions and the Services tab`).toEqual({ inst: false, svc: false });
+      else if (VENTURE_AND_A_NEED.includes(seed)) expect(shown, `${seed}: the sentence over the marked card alone`).toEqual({ inst: true, svc: false });
       else {
         expect(shown.inst, `${seed}: the sentence on the Institutions tab, over its short mark`).toBe(true);
         // LEFT-KEYS K7 (2026-11-18): the positive reads the Services tab too, as the negative does

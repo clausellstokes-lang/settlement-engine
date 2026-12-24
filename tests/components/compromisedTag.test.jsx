@@ -54,7 +54,7 @@ describe('NPCInlineCard — Compromised tag', () => {
 
 describe('the Services row: no compromised marker', () => {
   it('an institution\'s row prints its name and its institution, and no compromised marker', () => {
-    render(<Service svc={{ name: 'Bakery', institution: 'Guild of Bakers' }} reads={{}} settlement={{ institutions: [{ name: 'Guild of Bakers', compromised: 'revealed' }] }} />);
+    render(<Service svc={{ name: 'Bakery', institution: 'Guild of Bakers' }} sets={{}} settlement={{ institutions: [{ name: 'Guild of Bakers', compromised: 'revealed' }] }} />);
     expect(screen.getByText('Bakery')).toBeTruthy();
     expect(screen.queryByText(/compromised/i)).toBeNull(); // anchored: the row itself stands on the line above
   });

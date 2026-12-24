@@ -52,9 +52,10 @@ import { DUTY_SERVICE_KINDS } from '../../src/domain/institutions/institutionTab
 // the corpus figure proved the script, and nothing tied the two together. The estate's idiom
 // is the walker importing the scanner, which is how the census's own readers arrive above.
 import {
-  deskReturns, economyDeskOptions, impairedInstitutionOf, pairMemberClass,
+  deskReturns, economyDeskOptions, pairMemberClass,
   tierSilences as tierSilencesOf,
 } from '../../scripts/prose-rate-corpus.mjs';
+import { impairedInstitutionOf } from '../../src/components/new/deskHostArgs.js'; // the pages' own reader, which the corpus asks too
 import { economyDeskRead } from '../../src/components/new/economyDeskRead.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { goldenCorpus, keyOf } from '../helpers/goldenMasterCorpus.js';

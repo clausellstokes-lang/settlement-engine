@@ -147,7 +147,7 @@ describe('F3 · the section list, second cut (sample pages only)', () => {
     }
     // The flows' and the shadow's printed heads carry a figure; their entries are the names alone.
     const city = partsOf('look-f3-economics-city').printed.map((h) => h.words);
-    expect(city.filter((w) => /\d/.test(w))).toEqual([expect.stringMatching(/^Supply chains \(\d+ active\)$/), expect.stringMatching(/^Shadow economy: \d+% of trade unrecorded$/)]);
+    expect(city.filter((w) => /\d/.test(w))).toEqual([expect.stringMatching(/^Supply chains \(\d+ active(?:, \d+ [a-z ]+)*\)$/), expect.stringMatching(/^Shadow economy: \d+% of trade unrecorded$/)]);
     expect(JUMP_LABEL).toBe('Jump to'); // the one new wording, on the owner's veto list
   });
 

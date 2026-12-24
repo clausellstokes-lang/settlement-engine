@@ -1,7 +1,7 @@
 /**
  * SupplyChainFlow: the supply chains of the Economics chapter, in the form of the settlement's page
  * (src/components/new/tabs/EconomicsTab.jsx :: LedgerFlows; row 1522). Each chain prints its name, its state in
- * words, what stops it, and the lines From, Via and Outputs; a colour says nothing, so there is no key. A town and
+ * words, what stops it, and the lines From, Via and Outputs; a colour says nothing the word does not, so there is no key. A town and
  * larger groups them by need, A to Z by the word printed, the chains A to Z in each.
  *
  * Behind the pdfVisualChains flag. Pure presentational: every reading is the page's own card's (the state and the
@@ -20,7 +20,7 @@ import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js'; // S
 import { NORMALLY_YIELDS, chainYieldRefused } from '../../domain/chainYield.js';
 import { chainPrintName } from '../../domain/display/chainPrintName.js';
 import { chainOutputsOnCard } from '../../domain/display/economicsCrisisMarks.js'; // LEFT-PDF L2: the tab card's outputs
-import { chainLineShown } from '../../domain/display/supplyShown.js';
+import { chainLineShown, supplyInkOf } from '../../domain/display/supplyShown.js';
 import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 31: the print in the order of its page
 import { printedGroupingOf } from '../../data/categoryVocabulary.js'; // LISTS W2: a chain's need as printed
 
@@ -50,13 +50,14 @@ export function FactLine({ label, value }) {
   );
 }
 
-/** An entry on the bare page: its name, the facts beside it, and what stands under them; a hairline closes it. */
-export function EntryBlock({ name, facts = [], children }) {
+/** An entry on the bare page: its name, the word for its supplies in that word's own ink, the facts beside it, and what stands under them; a hairline closes it. */
+export function EntryBlock({ name, state = '', facts = [], children }) {
   const beside = facts.filter(Boolean);
   return (
     <View wrap={false} style={{ paddingVertical: 3, borderBottom: `0.3pt solid ${palette.border}` }}>
       <Text style={{ ...type.body, fontSize: pt['9.5'], color: palette.second }}>
         <Text style={{ ...type.body_em, fontSize: pt['9.5'] }}>{safe(name)}</Text>
+        {state ? <Text style={{ color: supplyInkOf(state) === 'quiet' ? palette.muted : palette.bad }}>{safe(` · ${state}`)}</Text> : null}
         {beside.length > 0 ? safe(` · ${beside.join(' · ')}`) : ''}
       </Text>
       {children}
@@ -73,7 +74,7 @@ function ChainRow({ chain, word, mark, instNames, town }) {
     .map((inst) => `${nameMarkPrinted(institutionDisplayName(inst.name))}${inst.present ? '' : ' (missing)'}`);
   const outputs = (town ? chainOutputsOnCard(chain, town) : (chain.outputs || [])).slice(0, 3).map((o) => printedName(goodNamePrinted(o))); // no town, no page: the bare chain's own
   return (
-    <EntryBlock name={tokenCase(printedName(goodNamePrinted(String(shown.label || chain.chainId || ''))))} facts={[word]}>
+    <EntryBlock name={tokenCase(printedName(goodNamePrinted(String(shown.label || chain.chainId || ''))))} state={word}>
       {mark ? <Text style={{ ...type.body, fontSize: pt['9'], fontStyle: 'italic' }}>{safe(mark)}</Text> : null}
       <FactLine label="From" value={source ? `${printedName(goodNamePrinted(printedName(source)))}${chain.resourceDepleted ? ' (depleted)' : ''}` : ''} />
       <FactLine label="Via" value={houses.join(', ')} />
