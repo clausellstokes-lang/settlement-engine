@@ -49,11 +49,11 @@ const NAME_RED = [
 // N-96 (a); were Muluc Zuyua and Tao Hau)
 // RE-AIMED (RUN 8, 2026-12-23): Two Deer holds Religion since every major power stands (81215189b0, R126); the first city of
 // r2r-city-0..16 with a person who holds no power is r2r-city-3, its fortune teller
-const CELL_RED = [['r2r-city-3', 'Mammarion daughter of Kleitophon', '| Mammarion daughter of Kleitophon | the fortune teller | None | 1 |']];
+const CELL_RED = [['r2r-city-3', 'Mammarion daughter of Kleitophon', '| Mammarion daughter of Kleitophon | the fortune teller | None |']];
 /** KEEP: [seed, a row that prints before and after]. */
 const KEEP = [
   // MEASURED ON THE WORDS BASE (the births lane and the names lanes both moved this row): the same card, new name and label
-  ['r2r-city-16', '| Three House | the garrison commander | Military | 9 |'],
+  ['r2r-city-16', '| Three House | the garrison commander | Military |'],
 ];
 
 /** @type {Map<string, string>} */
