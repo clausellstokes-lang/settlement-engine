@@ -396,6 +396,14 @@ export const ENGINE_SHARED_DOMAIN_EXCISIONS = [
   '/src/domain/supply/supplyTownInputs.js',
   '/src/domain/supply/supplyLaws.js',
   '/src/domain/supply/supplyAccount.js',
+  // THE ACCOUNT OF GOODS AND SERVICES (2026-12-24): only the forge works it, at the end of `generateNarratives`, and a page reads the
+  // steps it stored (display/priceWords.js). Seeded by the derivation, it would bring its tables to the first page.
+  // @guarded-by tests/build/supplyTablesLazy.test.js.
+  '/src/domain/supply/settlePrices.js',
+  '/src/domain/supply/servicePrices.js',
+  '/src/domain/supply/goodsAccount.js',
+  '/src/domain/supply/goodsTownInputs.js',
+  '/src/domain/supply/resourceState.js',
   '/src/domain/townEdit/townWeight.js', // TOWN WEIGHT 2 (the chair's word of 12:59 UTC on 2026-12-19): the rule of weight, read by the simulator's final pass
   '/src/domain/townEdit/weightIncomeLines.js', // only, rode EAGER engine-core by the derivation and made the whole engine eager (first paint 1,325,518 -> 4,887,850 B raw);
   '/src/domain/townEdit/weightSizes.js', // excised AND PINNED to its own `town-weight` chunk below.

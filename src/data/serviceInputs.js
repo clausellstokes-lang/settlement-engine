@@ -239,10 +239,10 @@ export const GOOD_SHARE_ELSE = .1;
 export const MEAL_OF_ONE = .6;
 
 /**
- * What an entry that is itself a good is priced as, where its ware is no ware of goodsTable.js. An empty list: at the usual price.
+ * What an entry that is itself a good is priced as, where its ware is no ware of goodsTable.js or not all of it (offal is tallow, and it is eaten). An empty list: at the usual price.
  * @type {Readonly<Record<string, ReadonlyArray<string>>>}
  */
-export const PRICED_AS = frozen({ mead: ['honey'], preserved_meat: ['meat'], fish_oil: ['fish'], provisions: ['bread', 'meat'], produce: ['grain'], monster_components: [], religious_supplies: [], manufactured_goods: ['tools', 'clothing'], trade_goods: [], luxury_goods: ['incense', 'finished_cloth'], coin_blanks: ['precious_metals'], cut_gems: ['gems'], drainage_pipes: ['bricks'], optical_glass: ['glassware'], saddles: ['leather'], belts: ['leather'], rare_materials: ['reagents'] });
+export const PRICED_AS = frozen({ mead: ['honey'], preserved_meat: ['meat'], fish_oil: ['fish'], tallow: ['tallow', 'meat'], provisions: ['bread', 'meat'], produce: ['grain'], monster_components: [], religious_supplies: [], manufactured_goods: ['tools', 'clothing'], trade_goods: [], luxury_goods: ['incense', 'finished_cloth'], coin_blanks: ['precious_metals'], cut_gems: ['gems'], drainage_pipes: ['bricks'], optical_glass: ['glassware'], saddles: ['leather'], belts: ['leather'], rare_materials: ['reagents'] });
 
 /** What a kind of service brings a middle place in a year, in points for each head; SERVICE_WORTH_ELSE where none is given. @type {Readonly<Record<string, number>>} */
 export const SERVICE_WORTH = frozen({ rooms: 2, meals: 2, stabling: 1, trading: 2, exchange: 1.5, freight: 1.5, passage: 1, shows: 1, games: 0.7, pilgrimage: 1, healing: 1, teaching: 1, horses: 1, auctions: 1.5, loans: 1, storage: 1, fighters: 1, escorts: 1, magic_items: 1.5, spells: 1, shipwork: 1.5, made_to_order: 1, baths: 0.5, smuggling: 0.5, law: 0.3, scribes: 0.3 });

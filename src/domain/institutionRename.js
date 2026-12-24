@@ -158,6 +158,8 @@ export const INSTITUTION_RENAME_SURFACES = Object.freeze([
     why: `the house that provides this ${category} service: present on every generated entry, so a removal drops the entry rather than minting an absence` })),
   { path: 'economicState.tradeDependencies[].institution', match: 'exact', removal: 'drop-entry',
     why: 'the house whose supply the dependency row is about' },
+  { path: 'economicState.offerSteps[].institution', match: 'exact', removal: 'drop-entry',
+    why: 'the house whose derived entry has this price (domain/supply/settlePrices.js): with the house gone the row prices nothing' },
   { path: 'resourceAnalysis.gaps[].institution', match: 'exact', removal: 'delete-key',
     why: 'the processing house a gap row names, already absent on most rows, so a removal returns the row to a shape it carries' },
   { path: 'economicState.activeChains[].dependency.institution', match: 'exact', removal: 'delete-dependency-object',

@@ -77,20 +77,16 @@ function partEquipped(account, kind, parts) {
   return Math.max(NUM.leastWork, part);
 }
 
-/** Does an entry a crisis stops still have a price? In a siege nobody new comes, but rooms and stables are on offer. @param {unknown} kind */
-export const pricedThoughMarked = (kind) => kind === 'rooms' || kind === 'stabling';
-
 /**
  * The price of an entry against its usual one.
  * @param {GoodsAccount} account @param {string} name @param {string} house the institution that offers it
- * @param {{ stopped?: boolean }} [marked] stopped: the page marks the entry as stopped
  * @returns {number | null} null: it can't be had, nobody pays for it, or the institution pays
  */
-export function servicePriceOf(account, name, house, { stopped = false } = {}) {
+export function servicePriceOf(account, name, house) {
   const row = serviceKindOf(name, house);
-  if (!row) return stopped ? null : 1; // a maker's own
+  if (!row) return 1; // a maker's own
   const { kind, entry } = row;
-  if (nobodyPaysFor(name, house) || housePaysFor(name, house) || (stopped && !pricedThoughMarked(kind))) return null;
+  if (nobodyPaysFor(name, house) || housePaysFor(name, house)) return null;
   const { plan, goods } = account;
   if (kind === 'goods') {
     const own = entry.ware ? WARE_OF_GOOD.get(entry.ware) : undefined;
@@ -115,12 +111,12 @@ export function servicePriceOf(account, name, house, { stopped = false } = {}) {
 
 /**
  * What a row stores of its price (display/priceWords.js).
- * @param {GoodsAccount} account @param {string} name @param {string} house @param {{ stopped?: boolean }} [marked]
+ * @param {GoodsAccount} account @param {string} name @param {string} house
  * @returns {import('../display/priceWords.js').PriceStep | 'none' | null} null: nothing is stored, the price is the usual one or there is none to tell
  */
-export function storedPriceOf(account, name, house, marked) {
+export function storedPriceOf(account, name, house) {
   if (nobodyPaysFor(name, house) || housePaysFor(name, house)) return NO_PRICE;
-  const price = servicePriceOf(account, name, house, marked);
+  const price = servicePriceOf(account, name, house);
   const step = price === null ? 'usual' : stepOfPrice(price);
   return step === 'usual' ? null : step;
 }

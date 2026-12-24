@@ -86,7 +86,7 @@ const step = (label) => PROSPERITY_LABELS.indexOf(label);
 const POOR = PROSPERITY_LABELS[1];
 
 describe('(a) DARK: with no marker, every line computes exactly as under law 1 and under any garbage marker', () => {
-  const MARKERS = [DEFAULT_FORTUNE_LAW_VERSION, '2', Number.NaN, 3];
+  const MARKERS = [DEFAULT_FORTUNE_LAW_VERSION, '2', Number.NaN, 4];
   /** The trade counts around a size's expectation: thin, at it, deep. */
   const counts = (size) => {
     const e = FORTUNE_LAW_TUNING.depthExpectation[size];

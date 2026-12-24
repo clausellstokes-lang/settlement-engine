@@ -20,6 +20,8 @@ import { availableNativeResourceKeys } from '../../domain/resourceSemantics.js';
 import { fishBoughtIn } from '../../domain/facts/fishBoughtIn.js'; // FAULTS-ROWS (FR12 (3)): the swap's one fact, the atom `fish bought in`'s reader
 import { INSTITUTION_SERVICES } from '../../data/institutionServices.js';
 import { resolveServiceCatalogKey } from '../services/institutionServices.js';
+import { hasGoodsAccount } from '../../domain/fortune/fortuneLaw.js';
+import { pricesAtSeam } from '../economy/goodsAtSeam.js';
 
 /**
  * BAR8-FISH-ROWS (ruling BR24, 2026-11-17; auditor J's 11b.fish and 11b.fishTitle): WHERE THE FISH IS BOUGHT IN, a row that
@@ -181,6 +183,9 @@ registerStep('generateNarratives', {
       ],
     });
   }
+
+  // Last, once the imports and the rows of the services are final: what everything here costs.
+  if (hasGoodsAccount(effectiveConfig)) pricesAtSeam(ctx);
 
   return { settlementReason, resourceAnalysis, economicViability, history };
 });

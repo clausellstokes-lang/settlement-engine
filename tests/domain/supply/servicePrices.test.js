@@ -40,14 +40,15 @@ describe('with the goods', () => {
   const besieged = drawnTowns(60, { crises: ['under_siege'] }).map((town) => ({ town, account: goodsAccountOf(town) }));
   it('in a siege rooms and stables are at half, whatever food and fodder cost', () => {
     expectNoSeedFailures(collectSeedFailures(besieged, ({ account }) => {
-      for (const [name, house] of [['Lodging', 'Inn/Tavern'], ['Accommodation', 'Inn (multiple)'], ['Stabling', 'Inn/Tavern']]) expect(word(servicePriceOf(account, name, house, { stopped: true })), name).toBe('half');
+      for (const [name, house] of [['Lodging', 'Inn/Tavern'], ['Accommodation', 'Inn (multiple)'], ['Stabling', 'Inn/Tavern']]) expect(word(servicePriceOf(account, name, house)), name).toBe('half');
     }), 'besieged places');
   });
-  it('an entry the page marks as stopped has no price, but rooms and stables do', () => {
-    const account = quietGoods([]);
-    expect(servicePriceOf(account, 'Meals', 'Inn/Tavern', { stopped: true })).toBeNull();
-    expect(storedPriceOf(account, 'Meals', 'Inn/Tavern', { stopped: true })).toBeNull();
-    expect(servicePriceOf(account, 'Lodging', 'Inn/Tavern', { stopped: true })).toBe(1);
+  it('an entry a crisis stops has no price, and stores none', () => {
+    const account = quietGoods(['under_siege']);
+    const stopped = ENTRIES.filter(({ name, house }) => crisisActOn('under_siege', name, house, null)?.stops);
+    expect(stopped.length).toBeGreaterThan(5);
+    for (const { name, house } of stopped.filter((e) => !nobodyPaysFor(e.name, e.house) && !housePaysFor(e.name, e.house))) expect([servicePriceOf(account, name, house), storedPriceOf(account, name, house)], name).toEqual([null, null]);
+    expect(servicePriceOf(account, 'Lodging', 'Inn/Tavern')).toBeLessThan(1);
   });
   it('a letter by bird or by magic costs triple in a siege, however many carry them', () => {
     for (const messages of [0, 0.25, 1, 4]) {
@@ -58,6 +59,12 @@ describe('with the goods', () => {
       expect(told.map(({ name }) => name)).toEqual(expect.arrayContaining(['Bird message', 'Instant messaging']));
       for (const { name, house } of told) expect(word(servicePriceOf(a, name, house)), `${name}, ${messages} houses`).toBe('triple');
     }
+  });
+  it('offal is eaten: it costs more where meat does, though nobody buys the tallow', () => {
+    const a = quietGoods(['under_siege']);
+    a.goods.meat = { price: 3, there: 0.1 };
+    a.goods.tallow = { price: 0.5, there: 1 };
+    expect(servicePriceOf(a, 'Offal and by-products', 'Butcher')).toBeGreaterThan(1.5);
   });
   it('when food is dear, so is a night at the inn', () => {
     const a = quietGoods([]);
