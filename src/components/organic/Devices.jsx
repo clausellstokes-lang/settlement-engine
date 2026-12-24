@@ -278,13 +278,17 @@ export function Roll({ items, label = null }) {
   );
 }
 
-/** 7 · THE COMMA LINE. Plain words on one line, parted by commas (the words' own punctuation is not added to them). */
-export function CommaLine({ items, label = null }) {
+/**
+ * 7 · THE COMMA LINE. Plain words on one line, parted by commas (the words' own punctuation is not added to them). `inLine`: the words of a
+ * card's labelled line, which is a paragraph already, so no second one is drawn inside it.
+ */
+export function CommaLine({ items, label = null, inLine = false }) {
+  const Line = inLine ? 'span' : 'p';
   return curlyNode(
-    <p className="lk-comma">
+    <Line className="lk-comma">
       {label && <span className="lk-comma__label">{label}</span>}
       {items.map((it, i) => <span key={i} className="lk-comma__item">{named(it, true)}</span>)}
-    </p>
+    </Line>
   );
 }
 

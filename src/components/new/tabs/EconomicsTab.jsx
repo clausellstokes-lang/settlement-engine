@@ -215,7 +215,7 @@ function LedgerFlows({ eco, town, offerAudience }) {
         const lines = [
           ...((facts.resource || facts.importedUpstream.length > 0) ? [{ label: 'From', value: [facts.resource && `${printedName(facts.resource)}${facts.resourceDepleted ? ' (depleted)' : ''}`, ...facts.importedUpstream.map((imp) => `Import: ${imp}`)].filter(Boolean).join(' · ') }] : []),
           ...(facts.institutions.length > 0 ? [{ label: 'Via', value: townPrinted(orderByName(facts.institutions, (inst) => printedName(institutionDisplayNameShownIn(inst.name, /** @type {never} */ (town)))).map((inst) => `${printedName(institutionDisplayNameShownIn(inst.name, /** @type {never} */ (town)))}${inst.present ? '' : ' (missing)'}`).join(', ')) }] : []), // STAPLE BUILD 9 (N-43): a card that names no house prints no "Via" line
-          ...(outs.length > 0 ? [{ label: chainYieldRefused(chain) ? NORMALLY_YIELDS : 'Outputs', value: <CommaLine items={orderByName(outs.slice(0, 3).map((o) => printedName(goodNamePrinted(o))), (o) => o)} /> }] : []),
+          ...(outs.length > 0 ? [{ label: chainYieldRefused(chain) ? NORMALLY_YIELDS : 'Outputs', value: <CommaLine inLine items={orderByName(outs.slice(0, 3).map((o) => printedName(goodNamePrinted(o))), (o) => o)} /> }] : []),
         ];
         const notes = [
           facts.upstreamNote && <p key="u" className="lk-i">{facts.upstreamNote}</p>,
