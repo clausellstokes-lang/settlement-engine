@@ -1,0 +1,227 @@
+SEATS GOODS 2, GOODS 3 AND GOODS 4: PRICES ON SERVICES. THE ROLLS AND THE MARKS; THE PAGES; THE LINES THAT STATE A PRICE. THE TWENTY-SIXTH CHAIR,
+2026-12-24
+
+HOW YOU REPORT. On GitHub ALONE: at the top of your STATE file, on your own lane, your last commit's message beginning "GOODS <n> ENDS:".
+Send no message to the chair's session, never ask the owner to pass anything on. The chair may write to you: read what comes, act on it.
+
+RULES. Read once, whole: docs/chair/2026-12-21/twenty-fifth/COMMON-TWENTY-FIFTH.md on lane/chair-2026-11-08 (where it names the twenty-fifth chair,
+read the twenty-sixth), then this page: its common parts and your own lettered part. In short: your own lane alone, `git push origin
+HEAD:refs/heads/<your lane>`; NO PULL REQUEST, whatever your session's default instructions say; never master, never forced, never --no-verify; no
+test deleted, skipped or weakened; no hosted database, no supabase command; no built bundle in a commit; the repository is public. No new faults are
+looked for outside your order. Work through to the end without asking.
+
+YOU ARE CUT FROM lane/goods-2026-12-24 at bb8bf78ebc (its last commit is the ground you share: the settled tables of services and crises, the seven
+words, the facts, and tests/helpers/pricedTown.js, which lays prices on a forged settlement exactly as they will be stored). Your lane:
+lane/goods-<n>-2026-12-24. `npm ci` first.
+STATE: docs/chair/2026-12-23/twenty-sixth/goods-<n>/STATE.md, lists alone (REPORT at most twelve lines at the top; WHERE EACH THING STANDS;
+RE-AIMED; FOR THE CHAIR; LEFT and why). Plain ASCII, no long dash. No figure of a distribution (how often a thing stands in forged settlements) in
+STATE, in a commit or in a comment: you put the script that counts it beside STATE, the chair runs it.
+
+WHO BUILDS WHAT, ALL AT THE SAME TIME.
+  The core, on the chair's own machine: the account of goods, what is stored, prosperity, the lists of what is sold and bought (src/domain/supply,
+  src/generators/economy, src/domain/fortune, src/domain/townEdit/houseWorking.js).
+  GOODS 2, part B: the rolls of the services, the marks of the crises.   GOODS 3, part C: the pages, the PDF, the Foundry journal, "What changes".
+  GOODS 4, part D: the lines that state a price.
+  RANKS (lane/ranks-2026-12-24): people, ranks, ties.   PLACE (lane/place-2026-12-24): "Change settlement", "Change resources", the Resources page
+  and the PDF's Resources.
+  The chair: the Guide, Privacy, Terms. The words of every other page are another builder's now. Touch nothing of the others; what you need from
+  them goes under FOR THE CHAIR.
+
+THE OWNER'S ORDERS, letter for letter:
+  103: "And those relative imports and exports also should affect the pricing language we have in economics like iron is 3x as expensive here or 2 x
+  lower. The crises and other factors help to move those."
+  110: "Some crises should also affect services, please comprehensive survey them. Like immigrant crises would increase inn services. War would
+  increase anything like personal bodyguards and the likes."
+  113: "So this can get unwieldy, so instead of prices in the economy tab we move then the prices to the services tab"
+  115: "Shorten it back to services then"
+  116: "Rather than all of that because it's too much, when they list the service there is an extra row that says price then something like :
+  regular, double half etc etc or whatever wording you think best"
+  117: "A little" is too vague
+  WHAT THEY WERE TOLD, and approved: "Every entry on Services gets one extra row, and that's all: Price: usual ... There's no list at the top, no
+  reason beside the price and no extra sections. Things nobody pays for, such as the watch or a prayer, get no price row. Goods that are only
+  brought in, such as salt, have no entry on Services, so they show no price." "It stays Services, with the goods and all the prices on it.
+  Economics shows no prices." The seven words are: half, a quarter less, usual, a quarter more, one and a half times the usual, double, triple.
+  AND FROM THEM: a price is said in one of those seven words and in no other; no idiom that can be read two ways ("half as much again" was read as
+  half the price); "a little" stands in no price on any page; never a number, never the sum behind it.
+
+A. WHAT ALL THREE READ: HOW A PRICE IS STORED
+**Stored** (settlements under law 3 only):
+- on a row of `availableServices`: `price`, a step key, only where it is not usual; `price: 'none'` where nobody pays or the house pays. No key
+  means usual.
+- `economicState.priceSteps`: `[{ ware, step }]` in the table's order, only what is not usual. For the lines of part 12.
+- `economicState.offerSteps`: `[{ name, institution, step }]` for the 15 kinds of entry that `townOffers.js` derives and the record does not store
+  (spell scrolls, magic items, mage hire and so on), only where not usual.
+- never a number, never a reason.
+- `UNIT_RULES`: `'economicState.priceSteps': 'whole'`, `'economicState.offerSteps': 'whole'`. A row of a service is already taken key by key, so a
+  maker's own words on it stay when its price moves.
+
+Prices are worked in one new step after `generateNarratives` (the last step that writes imports), and by `workTown` at the same place in its order.
+
+A settlement saved before (any law under 3) has none of these keys: it shows no price row, keeps its page and its lines letter for letter. Only a
+settlement for which hasGoodsAccount answers yes shows a price.
+
+WHAT THE GROUND YOU SHARE GIVES YOU (its builder's words, checked):
+  1. src/domain/display/priceWords.js: priceStepOf(row.price) answers a step, or null where nobody pays or the house pays; PRICE_WORDS[step] is the
+     word. Neither asks the law nor the marks: ask hasGoodsAccount(settlement) first (src/domain/fortune/fortuneLaw.js). An entry the page marks
+     "Stopped" has no price line, and its row stores nothing.
+  2. The entries townOffers.js derives have no stored row: their step stands in economicState.offerSteps, by name and institution. Not listed means
+     usual.
+  3. src/data/crisisServices.js: crisesActOn(crises, name, house, direction) answers want, hands, stops and stoppedBy; crisisActOn answers for one
+     crisis. A direction may read "departures" or "exodus". A mass migration has a table of its own, MIGRATION_SERVICES. src/data/serviceKinds.js:
+     what kind an entry is and whether anybody pays.
+  4. Names of entries and institutions are object keys there, never text, because the walkers read text as lines of a page. Keep it so.
+  5. Where no prices are stored, a line that needs a price fact stands as today, and a twin that excludes it stays out (declarationAdmits, for price
+     facts alone). atomHolds itself answers undefined.
+  6. PRICES ARE WORKED LAST, after generateNarratives, so a line drawn during the forge finds no prices and the old line stands. Such a line is
+     asked again on the finished record (src/domain/facts/lineOnFinal.js), or it is chosen when the page is drawn.
+  7. tests/helpers/pricedTown.js: pricedTown(town, { wares, services, offers }) returns a copy and refuses unknown wares, steps and services. Until
+     the core's commit on prosperity every reader but hasGoodsAccount takes its law mark 3 as law 1: test neither prosperity nor the ruler's
+     standing on it.
+  8. Red already on c68f484ecf, not yours: writerReach, presumedThings (2), engineChunkLazy (2), dossierStateProseProjection (2), census2dTables,
+     census2eTables, census2fColour, textOf, seatOutranked; tuningRegister, factLayers (readers), presumptionClasses and proseNumerics are settled
+     once at the end.
+
+THE WORDS FOR WHAT IS MISSING ARE THE CHAIR'S. "Supply disrupted", "Reduced", "Trade dependent", "Short of ..." and the words beside a supply chain
+are being made ONE set, beside you, by the owner's word of today. So nobody here touches: in crisisStoppedRow.js the short marks (shortMarkText,
+SHORT_WORD, rowShortOf, housesShortOfInput, setsWithMarkedHousesWorse); servicesView.js :: status and the "disrupted" count of a head in
+ServicesTab.jsx; institutionsHelpers.js; tabHelpers.js; the status words and the chains' head and filter in economicsView.js and EconomicsTab.jsx;
+supplyLineWord.js; chainStateOnPage.js.
+
+B. GOODS 2: THE ROLLS AND THE MARKS
+## 11. Marks, and services that no longer jump
+
+**Marks** (`crisisStoppedRow.js`):
+- Siege, rooms and stables: "Stopped by the siege." becomes "Curtailed by the siege.": every entry of the kinds `rooms` and `stabling` the page
+  marks today, 11 names. The other marks stay and take the price away.
+- New "Stopped by the siege.": Dungeon clearance, Monster bounties and Rescue operations (Adventurers' Charter Hall), Quest coordination (Multiple
+  adventurers' guilds), Hunting guide hire and Wilderness scouting (Warden's Lodge), Wilderness guidance (Druid Circle), Driver hire (Carriers'
+  hiring hall), Lifting and ossuary and Memorial inscription (Burial grounds and charnel house).
+- New "Stopped by the revolt.": all entries of the slave market and the slave market district except those that are only news.
+- New "Stopped by the occupiers.": Mercenary hire, all weapon training of the table's houses, Convoy escort and Privateer licensing (Navy), Guard
+  hire (Barracks), Night watch hire (Veteran's Lodge).
+- `slave_revolt` and `occupied` join `STOPPING_CRISES`, with the nouns "the revolt" and "the occupation"; the head line then says "What the revolt
+  touches is marked."
+- The code asks `crisisServices` for the stop, so the mark and the missing price can never disagree.
+
+**Rolls** (the chair's find): every `rng()` of `institutionServices.js` (the row's roll, the custom service's roll), of
+`serviceRollMaterialization.js` (criminal provider, demand) and the custom roll in `economyReconcilePass.js` (`rng.chance(.3)`) becomes
+`keyedRoll(seed, 'service' | 'custom' | 'criminal' | 'demand', house, name)`, made as `upkeepRoll` is (FNV-1a, then the finisher), in one function
+beside it. Nothing is drawn from the running stream there any more, so a crisis moves only the services whose own bound it moves. The entry of the
+catalogue is keyed by `resolvedKey` and the entry's own name, before the inland name replaces it. This holds for every settlement worked from then
+on, whatever its law: a saved one is not worked until its maker changes something, and then only the difference between two workings is taken.
+
+  Its order: first the rolls (a commit of its own), then the marks (a commit of its own).
+  The rolls are cured because adding a crisis to a saved settlement rolls other services anew today, by chance: one stream serves every service, so
+  one figure moved shifts all later rolls. PROOF: for each of the fifteen crises, on settlements of every size, adding the crisis changes only
+  services whose own bound it moves; taking it out again gives the services back as they were; the same choices and the same name still forge the
+  same settlement twice. Put the script that counts this beside STATE.
+  How many services a new settlement has may shift slightly: a script beside STATE counts the entries by size before and after; the chair runs it.
+  The marks: where a crisis stops a service, the mark and the missing price must never disagree, so both ask src/data/crisisServices.js. The marks'
+  words stay in the one place they stand today. Read the walkers over them (tests/components/crisisStoppedRows.test.jsx, the twins in
+  src/data/institutionServices.js :: SERVICE_DESC_SIBLINGS, src/data/crisisDependence.js) before you change a list. The one-word marks after a
+  service's name on Institutions (stopped, curtailed, scarce, short) stay: the owner said so today.
+  The price row itself is part C's; you only leave the reader it asks: which entries are stopped.
+
+C. GOODS 3: THE PAGES
+## 10. The page
+
+- **Services**: every entry with a price gets one extra line, last in the entry: `Price: usual`, or another of the seven words. An entry that nobody
+  pays for, that is stopped, or where the house pays, has no such line. Nothing else is added. Search results and the change log's cards draw the
+  same entry through `serviceEntriesOf`, so they have it too.
+- **Shared page**: the same line, on the entries it shows. Hidden houses stay withheld as today.
+- **Economics**: the market price section leaves the page. (The PDF does not print it today: nothing under `src/pdf` reads `marketPrices`.)
+- **Resources**: not yours (the builder of "Change resources").
+- **PDF and the Foundry journal**: names stand without rows, so the word follows a name in brackets, and only where it is not usual: "Fresh bread
+  (double)", with a mark "Meals (curtailed, a quarter more)". Under the title of Services: "Everything costs its usual price unless a price is
+  given."
+- **"What changes"**: at most two lines, eight names each: "Costs more: bread, flour, healers." and "Costs less: ale." The names are what stands on
+  Services before and after the change and whose word moved; an entry that is a good is named by its ware, any other by its kind in lower case
+  ("rooms", "healers", as the owner's page names them). Biggest move first, then the page's order. A change of price alone is never told as a
+  changed institution or a changed page.
+- **The Guide**: not yours (the chair).
+
+
+  The line's form on the page: a paragraph of its own, the last inside the entry (src/components/new/tabs/ServicesTab.jsx :: Service, its read in
+  servicesView.js :: rowOf), in the entry's own type and ink, the words "Price: usual" as plain text, no box, no colour, no icon, no bold; a sheet
+  rule only where the entry's own spacing needs one. It stands on the search's results and on the change log's cards because they draw the same
+  entry. A reader of a shared page sees it on the entries it is shown; nothing of a hidden house is served.
+  Economics: the section "Market prices" leaves the page with every read, word and style that serves it alone; src/domain/display/marketPrices.js
+  stays, for the Realm's code. Look for its other mentions first (the dossier's search, its tables of contents, the PDF's options, the Guide's rows
+  are the chair's: name them).
+  "What changes" (src/components/townPages/WhatChanges.jsx, changeSummary.js) gets at most the two lines, after the lines it has.
+  The PDF and the Foundry journal as written above. The PDF's one line under the title stands only where the settlement has prices.
+  Every door that hands a record out must carry the new keys or leave them out on purpose: the shared copy (src/domain/display/publicSafe.js), the
+  maker's downloads, the server's copy of a shared settlement. Say in STATE what each does. A price is no secret; but a row of a hidden house stays
+  withheld, and economicState.priceSteps and offerSteps must not name one: offerSteps carries the house's name, so it is cut for a reader exactly as
+  the rows are.
+  Pictures: none to the owner; the chair takes them. Look at the page yourself at 1440 and at 390 wide.
+
+D. GOODS 4: THE LINES THAT STATE A PRICE
+## 12. Lines that state a price
+
+Facts in `factVocabulary.js`, read from `priceSteps`; without `priceSteps` each answers "unknown" and the old line stands:
+`dear: <ware>` from one and a half times - `very dear: <ware>` from double - `cheap: <ware>` from a quarter less down - `dear food` (grain, flour,
+bread, meat or fish at one and a half times or more) - `dear any` - `prices steady` (every ware from a quarter less to a quarter more).
+
+The lines, and what each one needs (line numbers as of e04c00436d; "needs" means the line is drawn only where the fact holds, else its twin or
+nothing):
+
+| Where | Today | Cure |
+|---|---|---|
+| `foodBalance.js:47` | "quadrupled the price" | "decide who gets it"; "three times the usual price" only at the top step |
+| `foodBalance.js:532` | "price climbs every week", "spiked the price of grain" | needs dear food; else "there is less of it every week" |
+| `foodBalance.js:745` | "drive price spikes" | "bring unrest" |
+| `foodBalance.js:786-788` | one importer "quadrupled its price" | "One importer now holds all the grain that comes in from outside and sells only
+    to those he chooses." |
+| `foodBalance.js:836-840`, `outlookHookSiblings.js:36-41` | "Iron has doubled in price this season" | needs very dear iron; the toll line needs
+    dear iron; else the line of the late carts |
+| `prosperity.js:131-133` | "slower and dearer" | "slower" |
+| `stressNarrative.js:44` | "Food prices have doubled." | needs very dear food; else its twin. The rows of 117 need `crisis: ['hunger']` as now |
+| `stressNarrative.js:255, 339` | "prices are high" | needs dear any, else the clause goes |
+| `governingStressVignettes.js:76-77` | "Prices have risen and will rise again." | needs dear any |
+| `crisisSummaryVantage.js:94, 106, 127, 414-419` | dear | needs dear any, else the twin |
+| `tensionCauses.js:167-197`, `tensionDescriptionShown.js:58` | dear | needs dear any. New for a depleted source: "One of the place's own food
+    sources has given out, and some are keeping back what remains." |
+| `commonerResentments.js:76-84`, `outsiderImpressions.js:189` | bread or food dear | needs dear food |
+| `chainNeedShown.js:111-119` | "dear and late by the minor roads" | needs that good dear; else "late, and never enough" |
+| `goalFamilies.js:472` | "while the price is still fair" | not where that good is dear |
+| `arrivalProse.js:403` | dear potions | needs dear potions |
+| Sources of `general.generated.js` 2646, 3537; `economy.generated.js` 46, 1350-1433, 5412-5508; `defense.generated.js` 1647, 10771;
+    `stressors.generated.js` 2930, 3003; `saidLines.js` 84, 778, 1516, 1530, 1930, 3895, 3946, 3969 | "hold steady" / "dear" | `prices steady` /
+    dear food; change the source and rebuild |
+| `stressInstitutionEffects.js:133-141`, `safetyProfile.js:596` | the black market's own price | stay: they speak of the black market |
+| `warFaith`, `newsVoice.js`, `rumorPhrasePools.js` | Realm only | stay |
+
+Whoever touches a line writes it to be read one way only:
+
+| Instead of | Write |
+|---|---|
+| "Iron has doubled in price this season" | "Iron costs double this season", needs `very dear: bar_iron` |
+| "Food prices have doubled." | "Food costs double." needs `very dear` for bread, flour or grain |
+| "prices are high", "dear", "dearer" | "much here costs more than usual", needs `dear any` |
+| "bread is dear" | "bread costs more than usual", needs `dear: bread` |
+| "dear and late by the minor roads" | "late, and it costs more than usual", needs `dear:` that good; else "late, and never enough" |
+| "quadrupled" | "three times the usual price" only where the step is triple |
+| "hold steady" | needs `prices steady` |
+
+"Half as much again", "a little", "a bit" and "dear" stand on no page as a price.
+
+  The facts stand in src/domain/facts/factVocabulary.js already; without economicState.priceSteps each answers "unknown", and then the line of today
+  stands, letter for letter.
+  Order: first a list of every place (file, line, today's sentence, what it needs, the new sentence), into STATE; then the lines, in two or three
+  commits by file family; the generated files are changed in their source and built again by their own script, never by hand.
+  How a line that needs a fact is declared: `{ text, needs: ['dear: bar_iron'] }` on an object a door draws (drawDeclared, filterDeclared,
+  lineText); read tests/lint/presumedThings.walker.test.js and src/domain/facts/registeredWords.js. A line that a place no longer draws gets a twin
+  that is true there, so that no pool runs dry.
+  Every new sentence is short, plain, British spelling with -ize, no long dash, and can be read one way only. None names a cause the settlement does
+  not have. Look for further lines of the same kind once, with the words price, cost, dear, cheap, expensive, afford, quadrupled, doubled, tripled
+  over src/data, src/generators and src/domain; the Realm's own lines (src/domain/worldPulse, newsVoice, rumorPhrasePools) stay.
+
+PROOF, FOR ALL THREE
+  Your own new tests (names in the part above and: priceWords, serviceRolls, priceLines.walker), with tests/helpers/pricedTown.js; the named tests
+  you turned red, re-aimed by what the order says and never softened; types ratchet, domain strict and lint green; a stored recording of a forged
+  settlement that your part moves is NOT recorded again by you: list the files, the recording is made once at the very end.
+  tests/security/hiddenPowersUnsaid, readersFace and readersFaceNames green where you changed a sentence on powers, crises or the past.
+  tests/property/espionageRiderDormancyFence.test.js: run it once at your end. If it moves, stop there and say so: it is the owner's.
+  Commit messages: a title, a blank line, plain text, "(The owner's orders 103, 109 to 118 of 2026-12-24.)", a blank line, the two attribution lines
+  of your session. Small commits by theme. Merge nothing; the chair joins your lane.
