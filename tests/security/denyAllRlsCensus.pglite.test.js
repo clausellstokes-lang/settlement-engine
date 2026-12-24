@@ -30,7 +30,8 @@ const M_157 = MIG('157', 'money_events');
 const M_137 = MIG('137', 'founder_seats');
 const M_194 = MIG('194', 'operator_messages');
 const M_263 = MIG('263', 'private_messages');
-const have = [M_041, M_036, M_160, M_081, M_157, M_137, M_194, M_263].every(existsSync);
+const M_265 = MIG('265', 'settlement_changes');
+const have = [M_041, M_036, M_160, M_081, M_157, M_137, M_194, M_263, M_265].every(existsSync);
 const rd = (f) => (existsSync(f) ? readFileSync(f, 'utf-8') : '');
 const SRC_041 = rd(M_041);
 const SRC_036 = rd(M_036);
@@ -40,6 +41,7 @@ const SRC_157 = rd(M_157);
 const SRC_137 = rd(M_137);
 const SRC_194 = rd(M_194);
 const SRC_263 = rd(M_263);
+const SRC_265 = rd(M_265);
 
 /** The deny-all targets: [table, migration-source]. RLS-on + zero policies = deny-all. */
 const TARGETS = [
@@ -72,6 +74,8 @@ const TARGETS = [
 const OWNER_SELECT = [
   ['money_events', () => SRC_157],
   ['founder_seat_buybacks', () => SRC_137],
+  // The Chronicle: a maker's own changes; add_settlement_change() of 265 is the only writer.
+  ['settlement_changes', () => SRC_265],
 ];
 
 /** Pull the `alter table public.<t> enable row level security;` statement. */
@@ -95,7 +99,7 @@ const relrowsecurity = async (table) =>
 const policyCount = async (table) =>
   (await db.query(`select count(*)::int c from pg_policies where schemaname = 'public' and tablename = $1`, [table])).rows[0].c;
 
-it('all census migrations (041/036/160/081/157/137/194/263) are present (suite is not vacuous)', () => {
+it('all census migrations (041/036/160/081/157/137/194/263/265) are present (suite is not vacuous)', () => {
   expect(have).toBe(true);
 });
 

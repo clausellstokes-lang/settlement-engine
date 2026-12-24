@@ -141,6 +141,8 @@
  * the wait, the key of the same words, the pause and its ticket: ten helpers, NOBODY, and two trigger functions, TRIGGER
  * (revoked from public, anon and authenticated).
  * list_gallery_by_maker_name, add_gallery_comment, reply_gallery_comment and list_ticket_thread keep their rows. NOBODY +10, TRIGGER +2.
+ * TABLES (2026-12-24), by hand, by the grants migration 265 states: add_settlement_change(uuid,jsonb), the one way into a maker's Chronicle, USER (revoked
+ * from public and anon, granted to authenticated by name), and in SIGNED_IN_ONLY. USER +1.
  */
 export const KEPT_OPEN_REASONS = Object.freeze({
   "operator_message_class_for_template(text)": "named in check operator_messages.operator_messages_template_class_check"
@@ -148,6 +150,7 @@ export const KEPT_OPEN_REASONS = Object.freeze({
 
 export const SIGNED_IN_ONLY = Object.freeze({
   "_gallery_world_snapshot_is_safe(jsonb)": "the invoker guard of saved_maps calls it as the writing user; 217 revokes it from anon and public",
+  "add_settlement_change(uuid,jsonb)": "one change written into the Chronicle: the maker alone, signed in; 265 revokes it from anon and public",
   "block_person_in_mail(uuid)": "a person's own private messages: signed in alone; 263 revokes it from anon and public",
   "find_person_to_write(text)": "a person's own private messages: signed in alone; 263 revokes it from anon and public",
   "get_my_mail_counts()": "a person's own private messages: signed in alone; 263 revokes it from anon and public",
@@ -503,6 +506,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "acknowledge_operational_obligation(text,text,uuid,text,boolean)": 'SERVER',
   "add_gallery_comment(uuid,text)": 'USER',
   "add_internal_note(uuid,uuid,text)": 'SERVER',
+  "add_settlement_change(uuid,jsonb)": 'USER', // 265
   "admin_billing_summary(uuid,uuid)": 'SERVER',
   "admin_diagnostic_bundle(uuid,uuid,boolean,text)": 'SERVER',
   "admin_grant_credits(uuid,integer,text)": 'NOBODY',
