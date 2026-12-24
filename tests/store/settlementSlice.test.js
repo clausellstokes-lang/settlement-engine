@@ -24,7 +24,7 @@
  * requires.
  */
 
-import { describe, test, expect, beforeEach } from 'vitest';
+import { describe, test, expect, beforeEach, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
@@ -605,7 +605,7 @@ describe('settlementSlice — active save regional integration', () => {
     expect(entry.campaignState.eventLog[0].event.id).toBe('active-save-1');
   });
 
-  test('canon route events queue regional impacts on the active campaign graph', () => {
+  test('canon route events queue regional impacts on the active campaign graph', async () => {
     const supplier = {
       id: 'supplier',
       name: 'Granary Ford',
@@ -654,8 +654,9 @@ describe('settlementSlice — active save regional integration', () => {
       cause: 'player_action',
     });
 
+    // what travels over the campaign's map comes with its own code, after the change itself
+    await vi.waitFor(() => expect(store.getState().campaigns[0].regionalGraph.queuedImpacts.length).toBeGreaterThan(0));
     const campaign = store.getState().campaigns[0];
-    expect(campaign.regionalGraph.queuedImpacts.length).toBeGreaterThan(0);
     expect(campaign.regionalGraph.queuedImpacts.some(i => i.targetSettlementId === 'buyer')).toBe(true);
   });
 });

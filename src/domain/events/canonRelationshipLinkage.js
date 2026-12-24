@@ -31,13 +31,13 @@ import {
   INFILTRATION_STRESSOR_TYPES,
   INFILTRATION_TARGET_RELATIONSHIPS,
 } from '../worldPulse/warStressorTypes.js';
-// The canonical edge-id mint. region/graph.js is ALREADY in the first-paint
-// closure (the eager store's campaignRegionalSlice statically imports
-// region/index.js), so this import adds zero eager bytes — and it makes the
+// The canonical edge-id mint, from its own leaf (region/graph.js, the campaign's
+// whole map, re-exports it): the first page reads this file and must not load
+// the map to name a link. It makes the
 // CREATE-case key IDENTICAL to the edge id deriveRegionalGraphFromSaves would
 // mint for the same pair (edge.<slug>.<slug>), so a ripple-created pulse edge
 // survives graph re-derivation instead of orphaning under a bespoke key.
-import { edgeIdFor } from '../region/graph.js';
+import { edgeIdFor } from '../region/edgeId.js';
 // The house deep-clone seam. clone.js is a ZERO-IMPORT leaf (structuredClone +
 // a DataCloneError-only JSON fallback, no deps), and it is ALREADY in the first-
 // paint closure (store/index.js → mapSlice.js → domain/clone.js), so importing it

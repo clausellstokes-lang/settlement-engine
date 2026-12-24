@@ -74,6 +74,7 @@ export function runAuthoritativeCanonEventFromSlice(input) {
               )
             : null;
           rippleEventThroughWorld({
+            get,
             afterState,
             campaign,
             event,

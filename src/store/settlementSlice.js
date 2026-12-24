@@ -1195,7 +1195,7 @@ export const createSettlementSlice = (set, get) => ({
     // Propagate the committed event into the campaign world engine — regional
     // graph, crisis-lifecycle twin, party-impact pipeline. See the helper for
     // the per-consumer rationale; all canon-only and best-effort + guarded.
-    rippleEventThroughWorld({ afterState, campaign, event, beforeEnvelope, beforeSave, activeSaveId, afterCampaignState });
+    rippleEventThroughWorld({ get, afterState, campaign, event, beforeEnvelope, beforeSave, activeSaveId, afterCampaignState });
 
     // Wave E1 — revealed preference: WHICH in-world event type DMs actually apply
     // (the C1 envelope's before.eventType, enum only). Fire-and-forget.

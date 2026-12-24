@@ -46,6 +46,7 @@ import {
   canonPhaseOf,
   durationBand,
   errorKindFromError,
+  loadOverlayVerifier,
   logHardViolations,
   reportVerifier,
   runOverlayVerifier,
@@ -151,20 +152,27 @@ export const createAiSlice = (set, get) => ({
   aiRefundNotice:   null,   // F1: { status, spendId, reason, supportNote } when a failed paid run's auto-refund ALSO failed
 
   // ── Actions ────────────────────────────────────────────────────────────────
-  setAiSettlement: (aiData) =>
+  setAiSettlement: (aiData) => {
     set(state => {
-      // Tier 6.5: run the canon-preservation verifier against the
-      // current raw settlement BEFORE committing. The overlay still
-      // commits regardless (display-only guard); the verification
-      // report is surfaced on state so UI/PDF can show warnings.
-      const verification = runOverlayVerifier(state.settlement, aiData);
-      logHardViolations(verification, 'setAiSettlement');
       state.aiSettlement = aiData;
       state.aiDataVersion = Date.now();
       state.aiSourceFingerprint = aiData ? settlementFingerprint(state.settlement) : null;
-      state.aiViolations = aiData ? verification : null;
-      if (aiData) reportVerifier('narrative', verification);
-    }),
+      state.aiViolations = null;
+    });
+    if (!aiData) return;
+    // Tier 6.5: the canon-preservation verifier reads the overlay against the
+    // raw settlement it was committed over. The overlay commits regardless
+    // (display-only guard); the verification report follows as soon as the
+    // checker has loaded, for this overlay alone, so UI/PDF can show warnings.
+    const { settlement } = get();
+    loadOverlayVerifier().then((checker) => {
+      if (get().aiSettlement !== aiData) return;
+      const verification = runOverlayVerifier(checker, settlement, aiData);
+      logHardViolations(verification, 'setAiSettlement');
+      set(state => { state.aiViolations = verification; });
+      reportVerifier('narrative', verification);
+    }).catch((error) => { console.error('[ai-overlay-verifier] not loaded', error); });
+  },
 
   clearAiSettlement: () =>
     set(state => {
@@ -360,6 +368,8 @@ export const createAiSlice = (set, get) => ({
     let refundNotice = null;
     /** @type {any} */
     let said = null;
+    /** @type {any} what checks a text against the settlement; here before the server is asked */
+    let checker = null;
     const savedBlob = (result, fingerprint, aiDailyLife = undefined) => buildAiDataBlob(get().savedSettlements.find(s => s.id === saveId)?.aiData, {
       aiSettlement:         result,
       aiDailyLife,
@@ -398,7 +408,7 @@ export const createAiSlice = (set, get) => ({
       // Tier 6.5: verify the final atomic result against the source
       // settlement so UI surfaces (and the upcoming PDF appendix) can
       // show violation warnings.
-      const verificationN = runOverlayVerifier(settlement, result);
+      const verificationN = runOverlayVerifier(checker, settlement, result);
       logHardViolations(verificationN, 'requestNarrative');
 
       set(state => {
@@ -487,11 +497,14 @@ export const createAiSlice = (set, get) => ({
         { generateNarrative },
         { buildChronicleContextFromSave },
         narrationWords,
+        overlayChecker,
       ] = await Promise.all([
         loadAiLib(),
         loadAiChronicleContext(),
         import('../lib/narrationWords.js'),
+        loadOverlayVerifier(), // before anything is asked or paid: a text that lands is checked in the same breath
       ]);
+      checker = overlayChecker;
       said = narrationWords;
       const { result, creditsRemaining, partialFailure, failedFields, refunded, mostMissing } =
         await generateNarrative('narrative', settlement, saveId, {
@@ -699,7 +712,7 @@ export const createAiSlice = (set, get) => ({
     let fieldsDone = 0;
 
     try {
-      const { generateNarrative } = await loadAiLib();
+      const [{ generateNarrative }, checker] = await Promise.all([loadAiLib(), loadOverlayVerifier()]);
       const { result, creditsRemaining, partialFailure, failedFields } =
         await generateNarrative('progression', settlement, saveId, {
           changeType,
@@ -745,7 +758,7 @@ export const createAiSlice = (set, get) => ({
 
       // Tier 6.5: verify the evolved narrative against the source
       // settlement (progression v1 only refines existing prose).
-      const verificationP = runOverlayVerifier(settlement, result);
+      const verificationP = runOverlayVerifier(checker, settlement, result);
       logHardViolations(verificationP, 'requestProgression');
 
       set(state => {
