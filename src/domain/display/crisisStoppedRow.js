@@ -65,6 +65,12 @@
  *        (`crisisDependence.js :: INCOME_TRADE_HOUSES`: "Stone Quarrying", the fish trades) whose every live house of that
  *        trade the leaf marks takes the mildest of their marks (the quarry "Stopped by the siege." and its share with it).
  *
+ * THE STOP IS THE SETTLED TABLE'S (the owner's orders 103, 109 to 118 of 2026-12-24). In a settlement whose services have
+ * prices (`fortuneLaw.js :: hasGoodsAccount`) a service row asks `data/crisisServices.js` first: what the table stops is
+ * stopped here, so the mark and the missing price never disagree (`serviceStopped` is the one reading of both). With it come
+ * the revolt's stop on the slave trade and the occupiers' on hired arms, and under a siege the rooms and the stables are
+ * curtailed, not stopped: they have a price. A settlement saved before keeps every mark it had, letter for letter.
+ *
  * Pure: no randomness, no clock, no write.
  */
 import { resourceGapLines } from './validationOnPage.js';
@@ -91,12 +97,17 @@ import {
   IRON, WORKING_ANIMALS, INPUT_IMPORTED_AS, INCOME_REMEDY_HOUSES, INCOME_CLOTH_HOUSES,
 } from '../../data/crisisDependence.js';
 import { canonImports } from '../canonicalAccessors.js';
+import { crisesActOn } from '../../data/crisisServices.js';
+import { serviceKindOf } from '../../data/serviceKinds.js';
+import { hasGoodsAccount } from '../fortune/fortuneLaw.js';
 
 /** The crises this leaf reads, in the order a row's mark takes them. @type {ReadonlyArray<string>} */
-export const STOPPING_CRISES = Object.freeze(['under_siege', 'plague_onset', 'famine', 'wartime']); // BAR5-MARKS (WM1): the war, last
+export const STOPPING_CRISES = Object.freeze(['under_siege', 'plague_onset', 'famine', 'wartime', 'slave_revolt', 'occupied']); // BAR5-MARKS (WM1): the war, after the first three
 
 /** The crisis as the page names it. VETOABLE wording. @type {Readonly<Record<string, string>>} */
 const CRISIS_NOUN = Object.freeze({ under_siege: 'the siege', plague_onset: 'the outbreak', famine: 'the famine', wartime: 'the war' });
+/** The two that stop services and nothing else, as the head line names them; no line on trade speaks of them. @type {Readonly<Record<string, string>>} */
+const SERVICE_CRISIS_NOUN = Object.freeze({ slave_revolt: 'the revolt', occupied: 'the occupation' });
 /** The crisis's noun as the page's lines name it ("the siege"), or null (BAR7-ECON item 6: the empty export line). @param {string} crisis @returns {string | null} */
 export const crisisNounOf = (crisis) => (Object.prototype.hasOwnProperty.call(CRISIS_NOUN, crisis) ? CRISIS_NOUN[/** @type {keyof typeof CRISIS_NOUN} */ (crisis)] : null);
 
@@ -113,6 +124,8 @@ const MARK_LINES = Object.freeze([
   Object.freeze({ text: 'Curtailed by the siege.', needs: Object.freeze(['crisis: under_siege']), kind: 'under_siege:curtailed' }),
   // WM1 (the chair's ruling, 2026-11-16; vetoable by the owner): what the page says the war took, curtailed and not stopped
   Object.freeze({ text: 'Curtailed by the war.', needs: Object.freeze(['crisis: wartime']), kind: 'wartime' }),
+  Object.freeze({ text: 'Stopped by the revolt.', needs: Object.freeze(['crisis: slave_revolt']), kind: 'slave_revolt' }),
+  Object.freeze({ text: 'Stopped by the occupiers.', needs: Object.freeze(['crisis: occupied']), kind: 'occupied' }),
 ]);
 
 /**
@@ -136,6 +149,12 @@ const PARTLY_STOPPED_KIND = Object.freeze({ under_siege: 'under_siege:curtailed'
  * @type {Readonly<Record<string, ReadonlyArray<string>>>}
  */
 export const CURTAILED_BY = Object.freeze({ under_siege: Object.freeze([FIELD_WORK, IMPORTED_INPUT]) }); // BAR4-SERVICES S1 (i): an imported input
+
+/** The kinds of service a crisis curtails where the row's own line reads it as stopped (`serviceKinds.js`). @type {Readonly<Record<string, ReadonlyArray<string>>>} */
+const CURTAILED_SERVICES = Object.freeze({ under_siege: Object.freeze(['rooms', 'stabling']) });
+
+/** The mark kinds that say "Stopped": such a row has no price. @type {ReadonlyArray<string>} */
+const STOPS = Object.freeze(['under_siege', 'slave_revolt', 'occupied']);
 
 /** A partial kind's crisis, a crisis's itself. @param {string} kind @returns {string} */
 export function crisisOfMarkKind(kind) {
@@ -163,7 +182,7 @@ export function crisisMarkText(settlement, crisis) {
 }
 
 /** The same, as one word after a service's name where no description prints (the Institutions tab's doors). VETOABLE. @type {Readonly<Record<string, string>>} */
-export const STOPPED_WORD = Object.freeze({ under_siege: 'stopped', plague_onset: 'curtailed', famine: 'scarce', 'under_siege:curtailed': 'curtailed', wartime: 'curtailed' });
+export const STOPPED_WORD = Object.freeze({ under_siege: 'stopped', plague_onset: 'curtailed', famine: 'scarce', 'under_siege:curtailed': 'curtailed', wartime: 'curtailed', slave_revolt: 'stopped', occupied: 'stopped' });
 
 /** The food a failed source names. @type {Readonly<Record<string, string>>} */
 const FOOD_OF_FAILED_SOURCE = Object.freeze({ grain: GRAIN, mill: GRAIN, livestock: LIVESTOCK, fish: FISH, game: GAME });
@@ -241,7 +260,8 @@ function noHerdsHere(settlement) {
  */
 export function stoppingCrisesOf(settlement) {
   const facts = crisisOf(settlement);
-  return STOPPING_CRISES.filter((kind) => facts.kinds.includes(kind));
+  const priced = hasGoodsAccount(settlement);
+  return STOPPING_CRISES.filter((kind) => facts.kinds.includes(kind) && (priced || !Object.hasOwn(SERVICE_CRISIS_NOUN, kind)));
 }
 
 /** A SERVICE'S CRISIS MARK IS READ BY ITS STORED NAME, NEVER BY THE NAME THE DOOR PRINTS (the chair's ruling of 09:34 UTC on
@@ -491,6 +511,31 @@ function isCrisisTwin(desc, kind) {
 const isCustom = (row) => row?.custom === true || row?.source === 'custom' || row?.isCustom === true;
 
 /**
+ * The crisis the settled table (`data/crisisServices.js`) says stops this service, the first of those handed; null where none
+ * does, and in a settlement whose services have no prices. An entry the table doesn't know is a maker's own: none stops it.
+ * @param {object | null | undefined} settlement @param {Record<string, unknown>} row @param {string[]} crises
+ * @returns {string | null}
+ */
+const stoppedByTable = (settlement, row, crises) => (hasGoodsAccount(settlement) ? crisesActOn(crises, storedNameOf(row), row.institution).stoppedBy : null);
+
+/** Does this crisis curtail the service where the row's own line reads it as stopped? @param {object | null | undefined} settlement @param {Record<string, unknown>} row @param {string} crisis */
+const curtailedService = (settlement, row, crisis) => hasGoodsAccount(settlement) && Object.hasOwn(CURTAILED_SERVICES, crisis)
+  && CURTAILED_SERVICES[crisis].includes(serviceKindOf(storedNameOf(row), row.institution)?.kind ?? '');
+
+/**
+ * IS THIS SERVICE STOPPED HERE, so that it has no price? The one reading the price's row asks, of a stored row and of one
+ * `townOffers.js` derives: the row wears a "Stopped" mark, or the table stops it and its own words say so in the mark's place
+ * (the crisis's twin). False wherever the settlement's services have no prices.
+ * @param {object | null | undefined} settlement @param {Record<string, unknown> | null | undefined} row { name, desc, institution }
+ * @param {string[]} [crises] the active stopping crises (read from the record when absent)
+ * @returns {boolean}
+ */
+export function serviceStopped(settlement, row, crises = stoppingCrisesOf(settlement)) {
+  if (!row || typeof row !== 'object' || isCustom(row) || crises.length === 0 || !hasGoodsAccount(settlement)) return false;
+  return stoppedByTable(settlement, row, crises) !== null || STOPS.includes(rowStoppedBy(settlement, 'service', row, crises) ?? '');
+}
+
+/**
  * The crisis that stops this row, or null; for a house the siege stops but for a row of its own that goes on, the
  * siege's partial kind (`under_siege:curtailed`, SV7), which the mark, the door word and the head line all read.
  * @param {object | null | undefined} settlement
@@ -504,9 +549,11 @@ export function rowStoppedBy(settlement, kind, row, crises = stoppingCrisesOf(se
   if (!row || typeof row !== 'object' || isCustom(row) || crises.length === 0) return null;
   const read = Object.prototype.hasOwnProperty.call(DEPENDENCE_OF, kind) ? DEPENDENCE_OF[kind] : null;
   if (!read) return null;
+  const desc = kind === 'service' ? storedDescOf(row) : typeof row.desc === 'string' ? row.desc : '';
+  const byTable = kind === 'service' ? stoppedByTable(settlement, row, crises) : null;
+  if (byTable && !isCrisisTwin(desc, byTable)) return byTable;
   const deps = read(row, settlement);
   if (deps.length === 0) return kind === 'income' ? incomeHouseKind(settlement, row, crises) : null;
-  const desc = kind === 'service' ? storedDescOf(row) : typeof row.desc === 'string' ? row.desc : '';
   /** @type {string | null} */
   let curtailed = null;
   for (const crisis of crises) {
@@ -518,6 +565,7 @@ export function rowStoppedBy(settlement, kind, row, crises = stoppingCrisesOf(se
       if (!curtailed && deps.some((d) => curtails.includes(d))) curtailed = PARTLY_STOPPED_KIND[crisis] ?? null;
       continue;
     }
+    if (kind === 'service' && curtailedService(settlement, row, crisis)) { curtailed ??= PARTLY_STOPPED_KIND[crisis]; continue; }
     if (kind === 'house' && Object.prototype.hasOwnProperty.call(PARTLY_STOPPED_KIND, crisis) && houseRowGoesOn(settlement, row, crisis, crises)) return PARTLY_STOPPED_KIND[crisis];
     return crisis;
   }
@@ -610,7 +658,9 @@ function houseRowGoesOn(settlement, house, crisis, crises) {
   const rows = byHouse.get(house.name) || [];
   // SV7b: a siege twin whose words say the service goes on, thinly, is a row on offer (`SIEGE_TWINS_ON_OFFER`)
   const onOffer = (/** @type {string} */ desc) => !isCrisisTwin(desc, crisis) || (crisis === 'under_siege' && SIEGE_TWINS_ON_OFFER.includes(asThePoolsSpell(desc)));
-  return rows.some((svc) => !isCustom(svc) && onOffer(typeof svc.desc === 'string' ? svc.desc : '') && rowStoppedBy(settlement, 'service', svc, crises) === null);
+  // with prices, a row that is curtailed goes on as well: it is had, at its price
+  const goesOn = hasGoodsAccount(settlement) ? (/** @type {string | null} */ mark) => !STOPS.includes(mark ?? '') : (/** @type {string | null} */ mark) => mark === null;
+  return rows.some((svc) => !isCustom(svc) && onOffer(typeof svc.desc === 'string' ? svc.desc : '') && goesOn(rowStoppedBy(settlement, 'service', svc, crises)));
 }
 
 /**
@@ -653,7 +703,7 @@ export const SUPPLIED_LINE = 'A line marked short says what the house does when 
  */
 export function ordinaryTimesLine(crises, shortMarked = false) {
   const named = crises.map(crisisOfMarkKind);
-  const nouns = STOPPING_CRISES.filter((k) => named.includes(k)).map((k) => CRISIS_NOUN[k]);
+  const nouns = STOPPING_CRISES.filter((k) => named.includes(k)).map((k) => CRISIS_NOUN[k] ?? SERVICE_CRISIS_NOUN[k]);
   const short = Array.isArray(shortMarked) ? shortMarked.some((m) => typeof m === 'string' && m !== '' && !isVentureMark(m)) : !!shortMarked;
   const supplied = short ? SUPPLIED_LINE : null;
   if (nouns.length === 0) return supplied;
