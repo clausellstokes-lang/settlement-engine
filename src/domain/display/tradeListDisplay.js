@@ -218,10 +218,12 @@ function ownCommodities(settlement) {
 /**
  * THE GOODS THE GAP ROWS SAY ARE BOUGHT IN (BAR8 J-INCOME item 3; the sixth chair's BRIEF-BAR8, 2026-11-17): each gap row of
  * kind `imported` ("<house> runs on imported X"), its good. The rows `crisisStoppedRow.js :: housesOnImportedInput` reads
- * (read, not changed). Display only.
+ * (read, not changed). Display only. Where an account of goods is kept, its own marks say which goods come from outside.
  * @param {unknown} settlement @returns {string[]}
  */
 function importedByGapRow(settlement) {
+  const told = goodsMarked(settlement, ['bought']);
+  if (told) return told;
   const res = /** @type {{ resourceAnalysis?: { gaps?: unknown } | null } | null | undefined} */ (settlement)?.resourceAnalysis;
   const gaps = Array.isArray(res?.gaps) ? /** @type {Array<{ kind?: unknown, chain?: unknown, institution?: unknown }>} */ (res.gaps) : [];
   return gaps.filter((g) => g && g.kind === 'imported' && typeof g.chain === 'string' && g.chain.trim() && typeof g.institution === 'string' && g.institution)
@@ -817,7 +819,8 @@ export function harvestScarceHere(settlement) {
 /** The crops of the field, the grove and the mill, by a word of the good's name (folded). */
 const HARVEST_CROP_GOOD = /\b(?:grain|wheat|barley|rye|oats|millet|rice|maize|dates?|flour|meal|harvest|palm sugar|produce)\b/;
 import { FAMINE_FAILED_FOOD, GRAIN, INCOME_DEPENDENCE, NONE, INPUT, houseDependenceOf } from '../../data/crisisDependence.js';
-import { housesShortOf } from '../facts/houseInputAtHand.js';
+import { housesShortOf, ventureHouseOf } from '../facts/houseInputAtHand.js';
+import { accountMarksOf, goodsMarked } from '../facts/accountMarks.js';
 
 /**
  * A GOOD THE RECORD'S HALF-WAY GAP DENIES IS NEITHER SENT OUT NOR MADE HERE (SEAM-ECON item 4, the chair's BRIEF-BAR6-SEAM
@@ -951,6 +954,12 @@ function everyMakerShort(good, roster, short, settlement) {
  */
 function everyMakerShortHere(settlement, good) {
   const live = liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (settlement));
+  // where an account of goods is kept, a house that is short works on with less, and its good is made: only one that has stopped, or a failed venture, makes none
+  const marks = accountMarksOf(settlement);
+  if (marks) {
+    const idle = new Set([...marks.filter(({ state }) => state === 'stopped').map(({ house }) => house), ventureHouseOf(/** @type {Parameters<typeof ventureHouseOf>[0]} */ (settlement))?.name].map(fold));
+    return everyMakerShort(good, live.map((i) => fold(i?.name)).filter(Boolean), idle, /** @type {Parameters<typeof localProductionAsPrinted>[0]} */ (settlement));
+  }
   // the page's own mark: a house of the short set whose dependence holds INPUT (`supplyLack.js :: housesShortOfInput`); the
   // set alone holds houses the page prints bare (a shepherd, a chandler, a stable district: no input dependence)
   const marked = new Set(live.filter((i) => houseDependenceOf(/** @type {{ name?: unknown }} */ (i)).includes(INPUT)).map((i) => fold(/** @type {{ name?: unknown }} */ (i)?.name)));
@@ -964,10 +973,13 @@ function everyMakerShortHere(settlement, good) {
  * THE NOUNS THE PAGE MARKS A LIVE HOUSE SHORT OF (FAULTS-NEED item 0): the page's own mark, read as `everyMakerShortHere`
  * reads it (a house of the short set whose dependence holds INPUT: `supplyLack.js :: housesShortOfInput`'s gate), the noun of
  * each ("livestock" for "Short of livestock."). Held to it on every town of the guard's populations
- * (`tests/generators/faultsNeed.test.js`). Display only.
+ * (`tests/generators/faultsNeed.test.js`). Display only. Where an account of goods is kept, every house it marks is marked on the page.
  * @param {unknown} settlement @returns {string[]}
  */
 function markedShortNouns(settlement) {
+  const venture = ventureHouseOf(/** @type {Parameters<typeof ventureHouseOf>[0]} */ (settlement))?.name;
+  const told = goodsMarked(settlement, ['stopped', 'short'], venture);
+  if (told) return [...told, housesShortOf(settlement).get(venture ?? '') ?? ''].filter(Boolean);
   const live = liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (settlement));
   const marked = new Set(live.filter((i) => houseDependenceOf(/** @type {{ name?: unknown }} */ (i)).includes(INPUT)).map((i) => String(/** @type {{ name?: unknown }} */ (i)?.name ?? '')));
   return [...housesShortOf(settlement)].filter(([house]) => marked.has(house)).map(([, noun]) => noun);

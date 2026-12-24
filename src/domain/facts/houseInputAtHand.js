@@ -43,6 +43,8 @@ import { institutionMatchesKeyword } from '../institutions/institutionCategory.j
 import { catalogIdForName } from '../../data/institutionalCatalog.js';
 import { resourceShortageImport } from '../resourceSemantics.js';
 import { SPENT_GROUND_YIELD, SPENT_GROUND_WORKERS, GROUNDS_WORKED_OFF_CHAIN, INPUT_GAP_HELD_EVERYWHERE, HOUSE_TRADE_INPUT, HOUSE_NEED_INPUT } from '../../data/crisisDependence.js';
+import { hasGoodsAccount } from '../fortune/fortuneLaw.js';
+import { accountMarksOf } from './accountMarks.js';
 import { warHoldsIron } from './warIronHook.js'; // BIRTH-3 (BR9): the iron hook's own predicate (EG1: import-free)
 import { BUYER_IMPORT_WORDS, BUYS_AND_WORKS, MATERIAL_OF, RUNS_ON_BOUGHT, TAKERS, isSourceHouse } from './houseKinds.js'; // BIRTH-1: an import-free leaf (EG1)
 import { groundGives, groundOfFamily, groundsKeptOf, impliedGroundsOf, impliedGroundsShown, sourceStoryOf, ventureOnPage, idOfHouse } from './supplyStory.js'; // BIRTH-2: the one reading of the grounds and the stories (EG1); BIRTH-3 (BR8): of the stored record alone
@@ -499,6 +501,8 @@ const SHORT_OF = new WeakMap();
  *   (ii) a house on a ground wholly spent (`housesOnSpentGround`, SV6);
  *   (iii) (BAR6-MARKS) a house whose trade is a good (`HOUSE_TRADE_INPUT`) that no gap of its own speaks of, where that good
  *        is not had (`housesWantingTradeInput`).
+ * A settlement that keeps an account of goods is read by its account alone, as every page reads it (`accountMarks.js`): the houses it
+ * marks stopped or short. The failed venture is short of its own good in both.
  * @param {unknown} record the settlement record
  * @returns {ReadonlyMap<string, string>} house name -> what it is short of (the input's noun)
  */
@@ -506,6 +510,50 @@ export function housesShortOf(record) {
   if (!record || typeof record !== 'object') return new Map();
   const cached = SHORT_OF.get(record);
   if (cached) return cached;
+  const marks = accountMarksOf(record);
+  const out = marks ? shortByAccount(record, marks) : shortByGaps(record);
+  if (marks || !hasGoodsAccount(/** @type {object} */ (record))) SHORT_OF.set(record, out); // one in the making has no account yet: asked again later
+  return out;
+}
+
+/** @param {object} record @param {ReadonlyArray<import('./accountMarks.js').AccountMark>} marks @returns {Map<string, string>} */
+function shortByAccount(record, marks) {
+  const out = new Map(marks.filter(({ state }) => state !== 'bought').map(({ house, nouns }) => [house, nouns.join(' and ') || 'its materials']));
+  const venture = ventureHouseOf(record);
+  const want = venture && gapNounsOf(record, arr(/** @type {InputRecord & { resourceAnalysis?: { gaps?: unknown } | null }} */ (record).resourceAnalysis?.gaps)
+    .filter((g) => /** @type {{ institution?: unknown } | null} */ (g)?.institution === venture.name));
+  if (venture && want) out.set(venture.name, want);
+  return out;
+}
+
+/** Whether one of the goods named is of a chain's input ("sawn timber" is timber). @param {ReadonlyArray<string>} nouns @param {string} key a chain key */
+const namesInput = (nouns, key) => nouns.some((noun) => (CHAIN_INPUTS[key]?.words ?? []).some((w) => holds(norm(noun), w)));
+
+/**
+ * How the good a trade works reaches the houses of that trade, by the account: the best any of them has it. Null where no account is
+ * stored, or where no house of the trade stands.
+ * @param {unknown} record @param {string} key the trade's good, a chain key of `HOUSE_TRADE_INPUT`
+ * @returns {'here' | 'bought' | 'short' | 'stopped' | null}
+ */
+export function tradeGoodByAccount(record, key) {
+  const marks = accountMarksOf(record);
+  if (!marks) return null;
+  const venture = ventureHouseOf(/** @type {InputRecord} */ (record));
+  const states = liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (record))
+    .filter((inst) => !isCustom(inst) && inst?.name !== venture?.name && /** @type {Record<string, string>} */ (HOUSE_TRADE_INPUT)[idOfHouse(/** @type {{ name?: unknown }} */ (inst))] === key)
+    .map(({ name }) => marks.find((m) => m.house === name && namesInput(m.nouns, key))?.state ?? 'here');
+  return /** @type {const} */ (['here', 'bought', 'short', 'stopped']).find((state) => states.includes(state)) ?? null;
+}
+
+/** The good a failed venture's own rows name. @param {object} record @param {ReadonlyArray<unknown>} rows @returns {string} */
+function gapNounsOf(record, rows) {
+  const names = rows.map((g) => str(/** @type {{ chain?: unknown }} */ (g).chain));
+  const keys = names.map((name) => CHAIN_KEY_OF_RAW.get(name)).filter((k) => typeof k === 'string' && !!CHAIN_INPUTS[k]);
+  return keys.length ? [...new Set(keys.map((key) => CHAIN_INPUTS[/** @type {string} */ (key)].noun))].join(' or ') : (names[0] || '').replace(/_/g, ' ');
+}
+
+/** @param {object} record @returns {Map<string, string>} */
+function shortByGaps(record) {
   const r = /** @type {Parameters<typeof houseInputAtHand>[0] & { resourceAnalysis?: { gaps?: unknown } | null }} */ (record);
   const gaps = /** @type {Array<{ institution: string, chain?: unknown }>} */ (arr(r?.resourceAnalysis?.gaps).filter((/** @type {unknown} */ x) => { const g = /** @type {{ institution?: unknown } | null | undefined} */ (x); return !!g && typeof g === 'object' && typeof g.institution === 'string' && !!g.institution; }));
   /** @type {Map<string, string>} */
@@ -524,7 +572,6 @@ export function housesShortOf(record) {
   if (venture && !out.has(venture.name)) { const row = gaps.find((g) => g.institution === venture.name); if (row) out.set(venture.name, str(row.chain).replace(/_/g, ' ')); }
   // BAR6-MARKS (iii): a house whose trade is a good no gap of its own speaks of, where that good is not had
   for (const [house, want] of housesWantingTradeInput(r)) if (want.reach === 'missing' && !out.has(house)) out.set(house, want.noun);
-  SHORT_OF.set(record, out);
   return out;
 }
 
@@ -876,6 +923,7 @@ export function neverHeldGroundsUsed(record) {
       // FR24 (2): a ground a live house keeps there (the common's pasture, `supplyStory.js :: groundsKeptOf`) is held: never spent here
       .concat(groundsKeptOf(/** @type {Parameters<typeof groundsKeptOf>[0]} */ (record)));
     const short = housesShortOf(record);
+    const byAccount = accountMarksOf(record) !== null; // its account names the ware: a buyer short of something else than its material tells no ground
     const spent = housesOnSpentGround(record);
     const venture = ventureHouseOf(record);
     for (const inst of liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (record))) {
@@ -883,9 +931,9 @@ export function neverHeldGroundsUsed(record) {
       if (!name || isCustom(inst) || !short.has(name) || spent.has(name) || venture?.name === name) continue;
       const id = idOfHouse(/** @type {{ name?: unknown }} */ (inst));
       const family = BUYS_AND_WORKS.has(id) && Object.prototype.hasOwnProperty.call(MATERIAL_OF, id) ? MATERIAL_OF[id] : '';
-      if (!family || held.some((g) => groundGives(g, family))) continue;
+      if (!family || held.some((g) => groundGives(g, family)) || (byAccount && !namesInput([short.get(name) ?? ''], family))) continue;
       const ground = groundOfFamily(family);
-      if (ground) out.add(ground);
+      if (ground && !(byAccount && ground === 'grain_fields')) out.add(ground); // what the fields bear is the food record's to say
     }
   }
   const list = Object.freeze([...out].sort());

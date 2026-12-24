@@ -14,10 +14,13 @@
  * THE THREE VIEWS (the owner's page, `toPublicSafe`, the share veil) read the grounds alike. Anchors: towns of the census's
  * 720 and the wide read's 150 whose supply story no seat of this round lifts, and constructed records; every seed loop collects
  * its failures; a negative stands beside each positive.
+ *
+ * The gap rows and what the page reads off them are the reading of settlements saved before the account of goods: every town here is born under the
+ * law before it. What a settlement with an account lacks is its account's answer (tests/domain/facts/oneFactForShort.test.js).
  */
 import { describe, expect, test } from 'vitest';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
-import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import * as HI from '../../src/domain/facts/houseInputAtHand.js';
 import { BIRTH_PICKS, groundOfFamily, idOfHouse, impliedGroundsOf, seedPicks, sourceStoryOf } from '../../src/domain/facts/supplyStory.js';
@@ -29,6 +32,7 @@ import { liveInstitutions } from '../../src/domain/institutions/institutionRoste
 import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
 import { projectShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
+import { birthConfigBefore as birthConfig } from '../helpers/bornUnderLawBefore.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import { chainCarrierOf } from '../../src/domain/facts/chainCarrier.js';
 import { generateResourceAnalysis } from '../../src/generators/resourceGenerator.js';

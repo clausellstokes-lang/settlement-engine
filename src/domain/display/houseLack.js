@@ -11,6 +11,7 @@ import { catalogIdForName } from '../../data/institutionalCatalog.js';
 import { CHAIN_INPUTS, CHAIN_RAW_INPUT, chainsOfHouse, houseInputAtHand } from '../facts/houseInputAtHand.js';
 import { SOURCE_GROUNDS, isSourceHouse } from '../facts/houseKinds.js';
 import { sourceStoryOf, ventureLineText } from '../facts/supplyStory.js';
+import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { availableNativeResourceKeys, resourceShortageImport } from '../resourceSemantics.js';
 import { institutionDisplayNameStraightIn } from './institutionDisplayNameShown.js';
 import { resourceDisplayName } from './resourceDisplayName.js';
@@ -92,7 +93,7 @@ const orList = (nouns) => (nouns.length < 2 ? nouns.join('') : `${nouns.slice(0,
  * @returns {string} "clay", "flax or wool"
  */
 export function gapNounOf(s, name, own) {
-  const inst = (s?.institutions || []).find((i) => i?.name === name) || { name };
+  const inst = liveInstitutions(s).find((i) => i?.name === name) || { name };
   const chains = chainsOfHouse(name, RESOURCE_CHAINS);
   if (chains.some(([key]) => inputAnswered(s, key, inst))) return '';
   const nouns = [...new Set(chains.map(([key]) => CHAIN_INPUTS[key]).filter(Boolean).map((x) => x.noun))];

@@ -20,7 +20,8 @@
  */
 import { beforeAll, describe, expect, test } from 'vitest';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
-import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { birthConfigWith } from '../helpers/bornUnderLawBefore.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { ARRIVAL_SENSES, ARRIVAL_TENSIONS } from '../../src/data/arrivalProse.js';
 import { POLITICAL_FLAVOR, PRESSURE_SENTENCES } from '../../src/generators/narrativeText.js';
@@ -37,6 +38,9 @@ import { createPRNG } from '../../src/kernel/prng.js';
 import { clearActiveRng, setActiveRng } from '../../src/kernel/rngContext.js';
 import { canonStressors } from '../../src/domain/canonicalAccessors.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
+
+/** The settlements of the law before (2026-12-24): each was picked for a line that the new law tells of other settlements. */
+const bornWith = birthConfigWith(['bar0-city-under_siege+famine-rand-45', 'bar0-city-under_siege+famine-rand-46', 'bar0-hamlet-calm-rand-45']);
 // RE-KEYED 2026-12-23 (RUN 14; the forge's figures were set for the opening, and every seed deals another settlement): C19722 bar0-metropolis-calm-rand-45 -> 13, the lowest whose fish market stands alone over a spent river fishery with its salted fish bought in (13 27 78 of 200)
 // RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: bar0-metropolis-calm-rand-29 -> bar0-metropolis-calm-rand-21
 
@@ -47,7 +51,7 @@ const born = (seed) => {
   if (!m) throw new Error(`no shape for ${seed}`);
   const st = m[2] === 'calm' ? [] : m[2].split('+');
   const route = m[3] === 'rand' ? {} : { tradeRouteAccess: m[3] };
-  return generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...route, settType: m[1], selectedStressesRandom: false, selectedStresses: st, _randomizePriorities: true }), null, { seed, customContent: {} });
+  return generateSettlementPipeline(bornWith({ ...DEFAULT_CONFIG, ...route, settType: m[1], selectedStressesRandom: false, selectedStresses: st, _randomizePriorities: true }, seed), null, { seed, customContent: {} });
 };
 /** @type {Map<string, any>} */
 const towns = new Map();

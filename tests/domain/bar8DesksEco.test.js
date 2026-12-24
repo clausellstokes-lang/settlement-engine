@@ -23,7 +23,8 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
-import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { birthConfigWith } from '../helpers/bornUnderLawBefore.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { factsOf } from '../../src/domain/facts/factsOf.js';
 import { atomHolds, declarationAdmits, declarationOf } from '../../src/domain/facts/factVocabulary.js';
@@ -37,6 +38,9 @@ import { TITLE_LINE_DECLARATIONS } from '../../src/data/people/titleSecretsPrese
 import { DOSSIER_STATE_PROSE_GENERAL } from '../../src/data/dossierStateProse/general.generated.js';
 import { DOSSIER_STATE_PROSE_ECONOMY } from '../../src/data/dossierStateProse/economy.generated.js';
 
+/** The settlements of the law before (2026-12-24): each was picked for a line that the new law tells of other settlements. */
+const bornWith = birthConfigWith(['bar0-town-occupied-rand-47']);
+
 const DESKS = /** @type {Record<string, any>} */ ({ general: DOSSIER_STATE_PROSE_GENERAL, economy: DOSSIER_STATE_PROSE_ECONOMY });
 
 /** a seed of the bar's reads (`bar0-<tier>-<crisis or calm>-rand-<n>`), born as PAGE-COPY births it (`seedcfg.mjs`, its bar0 arm) */
@@ -44,7 +48,7 @@ function bornBar(/** @type {string} */ seed) {
   const m = seed.match(/^bar0-(thorp|hamlet|village|town|city|metropolis)-([a-z_+]+)-rand-\d+$/);
   if (!m) throw new Error(`not a bar seed: ${seed}`);
   const st = m[2] === 'calm' ? [] : m[2].split('+');
-  return generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: m[1], selectedStressesRandom: false, selectedStresses: st, _randomizePriorities: true }), null, { seed, customContent: {} });
+  return generateSettlementPipeline(bornWith({ ...DEFAULT_CONFIG, settType: m[1], selectedStressesRandom: false, selectedStresses: st, _randomizePriorities: true }, seed), null, { seed, customContent: {} });
 }
 
 /** the census's own dials (PAGE-COPY `seedcfg.mjs`, the SECOND-WAVE-CENSUS births), so a seed is the town the census read */
@@ -56,7 +60,7 @@ function bornCensus(/** @type {string} */ seed) {
   if (!r && !c) throw new Error(`not a census seed: ${seed}`);
   const cfg = r ? { ...DEFAULT_CONFIG, ...DIALS, settType: r[1] }
     : { ...DEFAULT_CONFIG, ...DIALS, selectedStresses: [/** @type {RegExpMatchArray} */ (c)[1]], selectedStressesRandom: false, settType: /** @type {RegExpMatchArray} */ (c)[2] };
-  return generateSettlementPipeline(birthConfig(cfg), null, { seed, customContent: {} });
+  return generateSettlementPipeline(bornWith(cfg, seed), null, { seed, customContent: {} });
 }
 /** the brewers of the census's 720 that held the tavern secret with no tavern-kind house at the base (measured at f1ca75555) */
 // RE-AIMED 2026-12-23 (3d53e4737e: what stands where): was r2r-village-16, which keeps a tavern now; the lowest r2r-village with a brewer and no tavern-kind house
@@ -90,7 +94,7 @@ const EQUAL_SEEDS = Object.freeze([
 beforeAll(async () => {
   await loadGenerationLawPayloads();
   // A town on no road (`isolated`): no seat of this round lifts its marks, and nothing below reads its draw.
-  anchor = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: 'town', tradeRouteAccess: 'isolated', selectedStressesRandom: false, selectedStresses: [] }), null, { seed: 'bar8-desks-eco-anchor-town', customContent: {} });
+  anchor = generateSettlementPipeline(bornWith({ ...DEFAULT_CONFIG, settType: 'town', tradeRouteAccess: 'isolated', selectedStressesRandom: false, selectedStresses: [] }, 'bar8-desks-eco-anchor-town'), null, { seed: 'bar8-desks-eco-anchor-town', customContent: {} });
   anchorFacts = factsOf(anchor);
   for (const seed of [...EQUAL_SEEDS, BREWER_TAVERN]) born.set(seed, bornBar(seed));
   for (const seed of BREWER_NO_TAVERN) born.set(seed, bornCensus(seed));

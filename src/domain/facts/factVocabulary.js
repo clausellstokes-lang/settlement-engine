@@ -468,7 +468,8 @@ export const FACT_DIMENSIONS = Object.freeze({
   // BAR8-DESKS-2 (K's 15e; the chair's ruling BR34; vetoable by the owner, on the veto list as new vocabulary): `building`, a
   // house whose own service is building stands and is not short (`tradeAtWork.js :: BUILDING_HOUSE_IDS`, by catalogue id);
   // false where none stands. "Nothing new goes up" presumes its absence.
-  'trade at work': dim({ shape: 'presence', home: 'tradeAtWork', keys: ['fish', 'kilns', 'clay kilns', 'charcoal kilns', 'stone', 'arcane', 'dairy', 'cloth', 'ironwork', 'herbs', 'spice', 'cut stone', 'woodwork', 'leather', 'dyed cloth', 'ironwork in full', 'fish taken here', 'building'],
+  // `livestock`: a house that keeps, drives or slaughters animals has them, or their goods are sold: full pens presume it
+  'trade at work': dim({ shape: 'presence', home: 'tradeAtWork', keys: ['fish', 'kilns', 'clay kilns', 'charcoal kilns', 'stone', 'arcane', 'dairy', 'cloth', 'ironwork', 'herbs', 'spice', 'cut stone', 'woodwork', 'leather', 'dyed cloth', 'ironwork in full', 'fish taken here', 'building', 'livestock'],
     reader: (/** @type {FactsLike} */ f, /** @type {string|null} */ key) => (typeof f.tradeAtWork === 'function' && key ? f.tradeAtWork(key) : undefined) }),
   // FAULTS-ROWS (the sixth chair's rulings FR4 and FR12 (3), 2026-11-18; vetoable by the owner, on the veto list as new
   // vocabulary), beneath `trade at work`'s fish key: `fish bought in` = the town's fish ground is used up AND the imports hold

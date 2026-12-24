@@ -158,6 +158,10 @@ export const GOOD_TRADES = Object.freeze({
   // SEAM-SCENES (item 2, 2026-11-17; the chair's TW1): the tanning pits at work: a tanner's or a leatherworker's house with its
   // hides (the page's own "Short of hides."), or leather on the Exports (a saddler or a furrier sews or sells it)
   leather: Object.freeze({ houses: Object.freeze(['tanner', 'tannery', 'tanners', 'leatherwork']), listed: /\bleather\b/i }),
+  // full pens and herds on the road: a house that keeps, drives or slaughters animals and has them (the livestock sense's own house words),
+  // or their goods on the Exports. "Hurdles and holding pens ... full and noisy." printed beside a common marked "Short of livestock."
+  livestock: Object.freeze({ houses: Object.freeze(['livestock', 'cattle', 'stockyard', 'shambles', 'slaughter', 'shepherd', 'drover', 'dairy farmer', 'common grazing', 'herd']),
+    listed: /\b(livestock|cattle|sheep|raw wool|dairy|cheese|mutton|beef)\b/i }),
 });
 
 /**
