@@ -208,7 +208,8 @@ const KINDS_OF_SEAT = Object.freeze(/** @type {Record<string, readonly string[]>
 /**
  * WHO IS FIRST BY WHAT THEY ARE: the holder of the seat, a place given by hand, the one who stands for a power, a crisis's speaker, a
  * noble house's lord. Nobody is held twice. In a record of an older law, which stores no seat, the row that rules is the office and not
- * a power, and the power behind it is read from the first place of whoever holds it (seat/holderOfSeat.js): they lead that one too, and no other.
+ * a power, and the power behind it is read from the first place of whoever holds it (seat/holderOfSeat.js): they lead that one too, and no other;
+ * never a power the crisis itself brought, which nobody speaks for who leads elsewhere.
  * @param {Rec} settlement @param {Map<string, Standing[]>} lines @param {boolean} [birth] the first places, before anybody has one
  * @returns {Map<string, Standing>} by power
  */
@@ -231,7 +232,8 @@ function heldFirsts(settlement, lines, birth = false) {
   if (holder) {
     const home = homePlaceOf(holder)?.power;
     const own = placesOf(holder).find((m) => m.power !== governing && m.rank === 1)?.power ?? (birth && lines.get(home)?.[0].card === holder ? home : null);
-    if (own && own !== governing) { taken.delete(holder); hold(own, lines.get(own)?.find(({ card }) => card === holder)); }
+    const brought = own && stressPowerRowOf(settlement, factions.find((f) => nameOf(/** @type {any} */ (f)) === own));
+    if (own && own !== governing && (!brought || brought.appointed || brought.claimant)) { taken.delete(holder); hold(own, lines.get(own)?.find(({ card }) => card === holder)); }
     taken.add(holder);
   }
   for (const power of lines.keys()) hold(power, byHand(power));
