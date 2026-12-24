@@ -347,7 +347,8 @@ export function buildThreatAssessment(r) {
   // city hall, or the assembly: `defenseFacts.js :: COURT_RE`), so the court-without-gaol line says cases are heard, not
   // that "a court" stands where the roster lists a town hall.
   const court = courtHoldersOf(r).length > 0, prison = defenceOf(r).prison; if (court && prison) { // FR19 item 6: the Legal row's court and live prison, not `compound.inst`
-    intA += /^(?:Unsafe|Dangerous)$/.test(sl) ? 'Arrest, trial and gaol all work here, but there is more crime than they can deal with.' : 'Arrest, trial and gaol all work here.';
+    intA += 'Arrest, trial and gaol all work here.';
+    if (/^(?:Unsafe|Dangerous)$/.test(sl)) intA += ' Even so, there is more crime than they can deal with.';
   } else if (court) {
     intA += 'Cases are heard here, but there is almost nowhere to hold anyone.';
   } else if (prison) {

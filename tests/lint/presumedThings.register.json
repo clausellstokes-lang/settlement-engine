@@ -340,7 +340,6 @@
    ["market", "after-release", "Permanent markets in more than one square, each serving its own quarter.", "af054114be37117f"],
    ["market", "after-release", "Several standing market squares, one to a district.", "687c1bcad9cef34a"],
    ["market", "after-release", "Standing markets in more than one quarter, open every day.", "bd1e909c12300658"],
-   ["market", "after-release", "Takes waterfowl and game birds with nets, traps, and trained hunting birds, bringing ducks, geese, and pigeons to market", "5a182673e2ad622a"],
    ["market", "after-release", "Tests precious metal brought to market for purity, charging by the assay. Banking and minting depend on it.", "ec8ab65b1ece07bf"],
    ["market", "after-release", "The central plaza where the weekly market and the fairs are held.", "8992be6b64d98d3e"],
    ["market", "after-release", "The shambles and meat markets, closely regulated by the city.", "f52b8999bc41ba79"],
@@ -503,7 +502,6 @@
    ["mill", "after-release", "was established by a family granted mill rights by a distant lord who never visited", "4290e18751ad1830"]
   ],
   "src/data/npcData.js": [
-   ["bank", "after-release", "'s counting-house in daylight. That was never part of the arrangement.", "301b25ef3e08be33"],
    ["bank", "after-release", "Transform the lending business into a proper banking institution: legitimate, respectable", "67773d474a669a89"],
    ["guildhall", "after-release", "'s people at the guild hall. In return, ", "4f614b425774c135"],
    ["market", "after-release", "'s goods into markets the law keeps closed.", "0a6831485d7fc3e7"],
@@ -765,7 +763,6 @@
   ],
   "src/generators/narrative/settlementOriginProse.js": [
    ["docks", "after-release", "A port settlement whose wharves and navigable water define its trade.", "be7dd9778ae8e3d8"],
-   ["docks", "after-release", "A port: the wharves are why the place exists, and everything else grew up behind them.", "1e8ca35c59011c1f"],
    ["docks", "after-release", "A river port built around navigable inland water; barges, wharves, and seasonal river traffic shape its economy.", "c654f46293b19687"],
    ["docks", "after-release", "A river port whose wharves face a moving current; the year is divided by what the channel will allow.", "fd098e40e08e7513"],
    ["docks", "after-release", "A seaport. The tide sets the working day, and the harbour is the only asset that finally matters.", "a22ec669104f450e"]
@@ -874,7 +871,6 @@
    ["walls", "after-release", " The walls keep most trouble outside.", "add29d4ea7aa57b1"],
    ["war", "after-release", "The war has changed daily life: strangers are watched closely, ", "f75c0078d4805809"],
    ["watch", "after-release", " The watch responds to the worst incidents but cannot contest territorial control.", "d9a27a6e23a20023"],
-   ["watch", "after-release", "The watch is stretched far beyond its capacity.", "96b6b3cae1e46d41"],
    ["watch", "after-release", "The watch keeps the quarantine", "f4b3ff8ed617cc32"]
   ],
   "src/generators/servicesGenerator.js": [

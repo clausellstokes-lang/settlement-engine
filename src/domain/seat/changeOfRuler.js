@@ -14,7 +14,7 @@
  * nothing: the seat it had is laid again.
  *
  * THE ELDERS OR THE OFFICIALS stand on the list while they hold the seat (R-17): where the ranking decided the seat they come onto it at
- * their own weight and leave it when another power takes it. Under an occupation their row stays, for the seat goes back to them.
+ * their own weight and leave it when another power takes it.
  *
  * Pure: no clock, no store, no draw but that one keyed stream.
  * @enforced-by tests/domain/worldPulse/newHolderRollsOnce.test.js
@@ -238,14 +238,15 @@ export function seatHeldThrough(was, now, kinds) {
 
 /**
  * An occupation has taken the seat. The power that ruled until now stands beside it, with its way and its title, so that it comes back to
- * the seat when the occupation ends.
+ * the seat when the occupation ends. It keeps its row among the powers, but for the Elders and the Officials: as at a birth, they are on
+ * the list while they hold the seat, and wait on the seat's own record alone.
  * @param {SeatedPowerStructure} now @param {SeatedPowerStructure} was @param {SeatDecision} decision who ruled until now
  * @returns {SeatedPowerStructure}
  */
 function withOustedRuler(now, was, decision) {
   const { way, box, name, title, first, desc, modifier, modifiers, verdicts, power, kind, sex } = decision;
   const rows = /** @type {Row[]} */ (now.factions || []);
-  const own = /** @type {Row[]} */ (was.factions || []).find((f) => nameOf(f) === power);
+  const own = kind === 'government' ? null : /** @type {Row[]} */ (was.factions || []).find((f) => nameOf(f) === power);
   const { isGoverning: _mark, ...ousted } = own || {};
   const government = { way, box, name, title, ...(first !== undefined ? { first } : {}), desc, modifier, modifiers, verdicts };
   const seated = /** @type {SeatDecision} */ (decisionOf(now));

@@ -130,7 +130,7 @@ export const ORIGIN_POOLS = Object.freeze({
 
   'port.generic': Object.freeze([
     'A port settlement whose wharves and navigable water define its trade.',
-    'A port: the wharves stand at the front of the place, and everything else lies behind them.',
+    'A port: the waterside is the front of the place, and everything else lies behind it.',
     'It stands where the water runs deep enough to unload, and its trade comes in over the side of a boat.',
     'A working port: its wealth is the cargo it unloads, and its worry is a season when the cargo does not come.',
     'Built around a landing: what it trades comes in by boat, and the place is laid out around the unloading.',

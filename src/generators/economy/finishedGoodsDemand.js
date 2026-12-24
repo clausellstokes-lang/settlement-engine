@@ -11,7 +11,7 @@ import { goodsOfListName } from '../../domain/supply/listNameGoods.js';
 
 /**
  * The label a gap is bought in under, beside what the place sells: none where it sells every good the label means, under whatever
- * name; of "Incense and votive candles" the incense alone where it sells candles.
+ * name; of incense with candles the incense alone where it sells candles.
  * @param {string | undefined} wanted @param {readonly unknown[]} exports @returns {string}
  */
 function boughtInBeside(wanted, exports) {
@@ -19,7 +19,7 @@ function boughtInBeside(wanted, exports) {
   const goods = goodsOfListName(label) || [];
   const sold = new Set(exports.map(String).filter((name) => !/\(transit\)/i.test(name)).flatMap((name) => goodsOfListName(name) || []));
   if (goods.length && goods.every((good) => sold.has(good))) return '';
-  return label === 'Incense and votive candles' && sold.has('candles') ? 'Incense' : label;
+  return goods.length === 2 && goods.includes('incense') && sold.has('candles') ? 'Incense' : label;
 }
 
 // ── Finished goods demand-gap computation ────────────────────────────────────

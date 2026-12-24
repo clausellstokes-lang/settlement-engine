@@ -1211,12 +1211,12 @@ export const NPC_CRIMINAL_SECRETS_BY_HOLDER = {
     ],
     military: [
       {
-        secret: 'Was captured and released under terms they have never disclosed',
-        stakes: "The terms may mean they owe something to an enemy that they haven't paid yet",
+        secret: 'Was held captive once, far from here, and has never said what they promised to be let go',
+        stakes: 'They may still owe it, and whoever let them go knows where they live now',
       },
       {
-        secret: 'Knows that the decisive victory everyone celebrates was won through treachery, not skill',
-        stakes: 'Several people built careers on that victory; they would not appreciate the truth',
+        secret: 'Made their name in a fight far from here that was won by treachery, not by skill',
+        stakes: 'They won their post on the strength of that fight, and someone who was there could say so',
       },
     ],
     economic_betrayal: [

@@ -28,7 +28,7 @@ const change = (s, c) => {
 beforeAll(() => { towns = forgeTowns(); }, 600_000);
 
 describe('the goods kinds', () => {
-  it('add-export: the list holds it, the settings carry it, every line listed, left by code', () => {
+  it('add-export: the list holds it, the settings carry it, it earns its income, every line listed', () => {
     const s = town('village/hills/river');
     const r = change(s, { kind: 'add-export', label: 'Furs and pelts' });
     const eco = r.town.settlement.economicState;
@@ -38,10 +38,18 @@ describe('the goods kinds', () => {
       expect(r.town.settlement[home].customTradeGoods).toEqual({ exports: ['Furs and pelts'] });
       expect(r.delta).toContainEqual({ op: 'change', thing: { kind: 'part', name: home }, field: 'customTradeGoods', cause: 'maker_good' });
     }
-    expect(r.left).toContainEqual({ thing: { kind: 'export', label: 'Furs and pelts' }, cause: 'not_in_income' });
-    expect(r.left.map((l) => l.cause)).toEqual(['not_in_income']);
+    // a good that is added earns its income (the owner's order of 2026-12-23)
+    expect(r.delta).toContainEqual(expect.objectContaining({ op: 'change', field: 'incomeSources', cause: 'added_by_maker' }));
+    expect(eco.incomeSources.some((row) => /furs and pelts/i.test(`${row.source} ${row.desc}`))).toBe(true);
+    expect(r.left).toEqual([]);
     expect(r.town.settlement.history).toEqual(s.history);
     expect(r.town.settlement.npcs).toEqual(s.npcs);
+  });
+
+  it('add-export where no road reaches the place: it earns nothing, and that is left by code', () => {
+    const r = change(town('hamlet/forest/isolated'), { kind: 'add-export', label: 'Furs and pelts' });
+    expect(holds(r.town.settlement.economicState.primaryExports, 'Furs and pelts')).toBe(true);
+    expect(r.left).toEqual([{ thing: { kind: 'export', label: 'Furs and pelts' }, cause: 'not_in_income' }]);
   });
 
   it('remove-export and remove-import on each of the fourteen towns: gone, history held, R1', () => {
