@@ -13,6 +13,7 @@ import { TERRAIN_DATA } from '../data/geographyData.js';
 import { customDeps } from '../lib/dependencyEngine.js';
 import { nativeSemanticNames } from '../domain/content/customContentSemanticAuthority.js';
 import { availableNativeResourceKeys } from '../domain/resourceSemantics.js';
+import { resourceKeysOf, resourceStateOf } from '../domain/supply/resourceState.js';
 import { hasTradeRouteConnection, waterAccessKind } from '../domain/tradeRouteSemantics.js';
 import { hasMarketInstitution } from '../domain/facts/market.js';
 import { grownShareOf, hasImportProcessor, hinterlandShareOf } from './economy/foodBalance.js';
@@ -26,6 +27,22 @@ const CUSTOM_PRODUCER_CAPACITY_PER_ITEM = 0.15;
 const CUSTOM_PRODUCER_CAPACITY_CAP = 0.6;
 const CUSTOM_CONSUMER_NEED_PER_ITEM = 0.1;
 const CUSTOM_CONSUMER_NEED_CAP = 0.5;
+
+/**
+ * THE GRAIN LAND'S PART OF THE HARVEST. Grain fields and a fertile floodplain grow the grain, and the goods take their grain
+ * from this record alone, so what the maker or the years made of that land has to be felt here, at every size. A named grain
+ * land carries `GRAIN_LAND` of the capacity the terrain table counts in. Open it gives the whole of that, rich half as much
+ * again, spent a quarter: the parts every other ground gives in the goods' table (data/goodsTable.js :: GOODS_NUMBERS.yields;
+ * grainLandHarvest.test.js holds them together). A place with no such land lives from the ordinary ground of its terrain,
+ * which stands a quarter below a named one.
+ * In a thorp, a hamlet and a village somebody of the place has to work it (a farm, the common fields); from a town up the
+ * countryside around does, and no row of the roster stands for it.
+ */
+export const GRAIN_GROUNDS = Object.freeze(['grain_fields', 'fertile_floodplain']);
+const GRAIN_LAND = 1;
+/** @type {Readonly<Record<import('../domain/supply/resourceState.js').ResourceState | 'none', number>>} */
+export const GRAIN_LAND_PARTS = Object.freeze({ depleted: 0.25, none: 0.75, available: 1, abundant: 1.5 });
+const WORKS_ITS_OWN_FIELDS = Object.freeze(['thorp', 'hamlet', 'village']);
 
 /**
  * THE FOOD RECORD'S DIVERSITY LINE, DECLARED (COHERENCE-AGREE-3, the chair's Part B (i) ruling B, 2026-11-12). A
@@ -53,6 +70,16 @@ export const FOOD_RECORD_LINE_SIBLINGS = Object.freeze({
 // tier, the roster and the config's pre-economy facts (terrain, route, resources and their depletion, custom
 // content); it reads nothing the economy pass writes and draws no RNG. The year's fortune (the seeded crop
 // variance) and the stresses are NOT in it: they are the year's, applied by the writer on top.
+/**
+ * What became of the grain land near the settlement, the best of it: one open field feeds the place though another is spent.
+ * @param {Record<string, any>} config
+ * @returns {import('../domain/supply/resourceState.js').ResourceState | 'none'}
+ */
+export function grainLandState(config) {
+  const states = resourceKeysOf(config).filter((key) => GRAIN_GROUNDS.some((ground) => String(key).includes(ground))).map((key) => resourceStateOf(config, key));
+  return ['abundant', 'available', 'depleted'].find((state) => states.includes(/** @type {any} */ (state))) || 'none';
+}
+
 /**
  * The land's facts as the food writer reads them.
  * @param {string} tier
@@ -162,7 +189,9 @@ export function foodLandOf(tier, institutions, config, landRoute) {
   // 1.0 where geography reads 1.5, riverside 0.9 where it reads 1.3.
   const terrainAgri    = TERRAIN_DATA[/** @type {keyof typeof TERRAIN_DATA} */ (terrain)]?.agricultureCapacity ?? 1;
   let agriMod = 0;
-  if ((hasSubsistence || hasFarmland) && hasRes('grain_fields','fertile_floodplain')) agriMod += 0.25;
+  const grainLand = hasSubsistence || hasFarmland || !WORKS_ITS_OWN_FIELDS.includes(tier) ? grainLandState(config) : 'none';
+  const overOrdinary = (/** @type {keyof typeof GRAIN_LAND_PARTS} */ state) => GRAIN_LAND * (GRAIN_LAND_PARTS[state] - GRAIN_LAND_PARTS.none);
+  if (grainLand === 'available' || grainLand === 'abundant') agriMod += overOrdinary('available');
   if (hasFarmland && hasRes('fertile_floodplain'))  agriMod += 0.10;
   if (hasPastoral  && hasRes('grazing_land','alpine_pasture'))        agriMod += 0.10;
   if (fishSource)                                    agriMod += 0.09;
@@ -188,7 +217,9 @@ export function foodLandOf(tier, institutions, config, landRoute) {
     CUSTOM_CONSUMER_NEED_CAP,
   );
   agriMod += customProducerCapacityBonus;
-  const effectiveAgri = Math.min(terrainAgri + agriMod, 2.0);
+  // Rich or spent grain land is felt past the ceiling too: a place whose land already grows the most still gains or loses by it.
+  const richOrSpent = grainLand === 'abundant' ? overOrdinary('abundant') - overOrdinary('available') : grainLand === 'depleted' ? overOrdinary('depleted') : 0;
+  const effectiveAgri = Math.max(0, Math.min(terrainAgri + agriMod, 2.0) + richOrSpent);
 
 
   // THE LAND'S ORDINARY HARVEST, as a share of the place's ordinary need: what its own fields grow on
