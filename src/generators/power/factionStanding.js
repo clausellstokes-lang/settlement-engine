@@ -64,6 +64,8 @@ const isWeakPower = (f) => ['Minor', 'Suppressed'].includes(powerLabelOf(f.power
 const arcaneAheadSaid = (rival) => // TAIL-CLOSE-SRC-4 (SR4): named as its card names it, by the one grammar reader, as every power is
   powerNameWithArticle(rival.faction, true) + (pluralPowerName(powerSentenceName(rival.faction)) ? ' have' : ' has');
 
+/** Two powers of one figure, as the page prints it: neither is ahead of the other. @param {{ power?: number }} a @param {{ power?: number }} b @returns {boolean} */
+const standLevel = (a, b) => Math.round(Number(a.power)) === Math.round(Number(b.power));
 /** Does the governing row's name say a council? @param {ReadonlyArray<{ faction: string, isGoverning?: boolean }>} factions @returns {boolean} */
 const namedCouncil = (factions) => seatIsCouncil(factions.find((f) => f.isGoverning)?.faction);
 /** Does a council or an assembly govern? The seat's own way says it; where the record has none, the name of the governing row. @param {ReadonlyArray<{ faction: string, isGoverning?: boolean }>} factions @param {{ way?: unknown } | null} seat @returns {boolean} */
@@ -229,7 +231,7 @@ export const annotateFactionStanding = (factions, force = { body: 'garrison' }, 
             });
             if (craftGuildRival) {
               var craftGuildNote =
-                craftGuildRival.power > power
+                standLevel(craftGuildRival, faction) ? '' : craftGuildRival.power > power
                   ? 'The artisans currently carry more weight than they do, and the merchants are working to change that.'
                   : rulesHere(craftGuildRival) ? '' : craftGuildRival.power > power - 8 && !isWeakPower(craftGuildRival)
                     ? `The artisans are close behind, contesting every pricing and quality-standard decision they try to push through${councilSits(factions, seat) ? ' council' : ''}.`
@@ -243,7 +245,7 @@ export const annotateFactionStanding = (factions, force = { body: 'garrison' }, 
             });
             if (merchantRival) {
               var merchantNote =
-                rules && merchantRival.power > power ? '' : merchantRival.power > power + 8 || (merchantRival.power > power && isWeakPower(faction))
+                standLevel(merchantRival, faction) || (rules && merchantRival.power > power) ? '' : merchantRival.power > power + 8 || (merchantRival.power > power && isWeakPower(faction))
                   ? 'The merchants consistently outvote them on pricing and labour standards, so craft masters now win what they can by adding their own conditions to each deal.'
                   : merchantRival.power > power && !isWeakPower(faction)
                     ? 'Running close behind the merchants in a sustained dispute over who sets the terms for finished goods.'
@@ -353,7 +355,7 @@ export const annotateFactionStanding = (factions, force = { body: 'garrison' }, 
             });
             if (arcaneRival) {
               var religiousArcaneNote =
-                (arcaneRival.power > power ? rules : rulesHere(arcaneRival)) ? '' : arcaneRival.power > power
+                standLevel(arcaneRival, faction) || (arcaneRival.power > power ? rules : rulesHere(arcaneRival)) ? '' : arcaneRival.power > power
                   ? arcaneAheadSaid(arcaneRival) + ' more say right now, and the clergy cannot accept it.'
                   : "The arcane orders are present but operate in the clergy's shadow. Questions of what is sanctioned magic and what is heresy remain deliberately unresolved.";
               if (religiousArcaneNote) standing = standing ? standing + ' ' + religiousArcaneNote : religiousArcaneNote;
@@ -365,7 +367,7 @@ export const annotateFactionStanding = (factions, force = { body: 'garrison' }, 
             });
             if (religiousRival) {
               var arcaneReligiousNote =
-                rules && religiousRival.power > power ? '' : religiousRival.power > power
+                standLevel(religiousRival, faction) || (rules && religiousRival.power > power) ? '' : religiousRival.power > power
                   ? 'The clergy have more say in public affairs, so the arcane orders work around them and never challenge them openly.'
                   : 'Ahead of the religious authorities in current influence, which they hold carefully: too much visible power invites accusations that they prefer to avoid.';
               if (arcaneReligiousNote) standing = standing ? standing + ' ' + arcaneReligiousNote : arcaneReligiousNote;
