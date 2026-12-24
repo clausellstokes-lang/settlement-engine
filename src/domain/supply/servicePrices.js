@@ -129,7 +129,7 @@ export const servicePriceOf = (account, name, house) => pricedService(account, n
 /**
  * The price of an entry against its usual one, and its reason.
  * @param {GoodsAccount} account @param {string} name @param {string} house the institution that offers it
- * @returns {{ price: number, why: string | null } | null} null: it can't be had, nobody pays for it, or the institution pays
+ * @returns {{ price: number, why: string | null, ware?: string } | null} `ware`: the entry's own; null: it can't be had, nobody pays for it, or the institution pays
  */
 export function pricedService(account, name, house) {
   const row = serviceKindOf(name, house);
@@ -142,7 +142,8 @@ export function pricedService(account, name, house) {
     const wares = (entry.ware && PRICED_AS[entry.ware]) || (own ? [own] : []);
     if (!wares.length) return { price: 1, why: null };
     const price = wares.reduce((sum, w) => sum + goods[w].price, 0) / wares.length;
-    return { price, why: whyOfWare(goods[farthest(account, wares, price > 1)]) };
+    const moves = farthest(account, wares, price > 1);
+    return { price, why: whyOfWare(goods[moves]), ware: moves };
   }
   const act = crisesActOn(plan.crises, name, house, plan.direction);
   if (act.stops) return null;
@@ -172,11 +173,14 @@ export function pricedService(account, name, house) {
 /**
  * What a row stores of its price and of its reason (display/priceWords.js).
  * @param {GoodsAccount} account @param {string} name @param {string} house
+ * @param {boolean} [lacks] whether its institution is short of something: "more of it than needed" then names what it means
  * @returns {{ price: import('../display/priceWords.js').PriceStep | 'none', why?: string } | null} null: nothing is stored, the price is the usual one or there is none to tell
  */
-export function storedPriceOf(account, name, house) {
+export function storedPriceOf(account, name, house, lacks = false) {
   if (nobodyPaysFor(name, house) || housePaysFor(name, house)) return { price: NO_PRICE };
   const priced = pricedService(account, name, house);
   const step = priced ? stepOfPrice(priced.price) : 'usual';
-  return !priced || step === 'usual' ? null : { price: step, ...(priced.why ? { why: priced.why } : {}) };
+  if (!priced || step === 'usual') return null;
+  const why = lacks && priced.why === 'much' && priced.ware ? toldOf(priced.why, priced.ware) : priced.why;
+  return { price: step, ...(why ? { why } : {}) };
 }

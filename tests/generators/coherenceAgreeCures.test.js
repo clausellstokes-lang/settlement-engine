@@ -13,7 +13,7 @@ import { getInstFlags } from '../../src/generators/helpers.js';
 import { institutionsPoolKey } from '../../src/domain/display/stateProse/generalStateProse.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
-import { birthConfigWith } from '../helpers/bornUnderLawBefore.js';
+import { birthConfigBefore, birthConfigWith } from '../helpers/bornUnderLawBefore.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 
 /** The settlements of the law before (2026-12-24): each was picked for a line that the new law tells of other settlements. */
@@ -63,8 +63,10 @@ const birth = (seed) => generateSettlementPipeline(bornWith({ ...DEFAULT_CONFIG,
 
 describe('cure 4: the import list tells the food record\'s story', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
-  test('agree-town-0 and agree-town-13 grow nine tenths of their need or more and say how little grain they bring in', () => expectNoSeedFailures(collectSeedFailures(['agree-town-0', 'agree-town-13'], (seed) => {
-    const eco = birth(seed).economicState;
+  test('agree-town-13 and agree-town-26 grow nine tenths of their need or more and say how little grain they bring in', () => expectNoSeedFailures(collectSeedFailures(['agree-town-13', 'agree-town-26'], (seed) => {
+    // born under the law before the account of goods (2026-12-24): by the account a town that grows nearly all it eats buys no grain.
+    // agree-town-0 grows more than it eats: agree-town-26 stands in its place
+    const eco = generateSettlementPipeline(birthConfigBefore({ ...DEFAULT_CONFIG, ...DIALS, settType: 'town' }), null, { seed }).economicState;
     expect(eco.foodSecurity.foodRecord.grownPct).toBeGreaterThanOrEqual(90);
     expect(eco.primaryImports.filter((label) => /^(?:bulk )?grain(?: and foodstuffs)?$/i.test(label))).toEqual([]);
     expect(eco.primaryImports).toContain('Grain (a little, beside its own harvest)');

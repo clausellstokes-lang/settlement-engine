@@ -16,15 +16,12 @@
  * randomness, no clock, no write.
  */
 import { isMakersWords } from './makersWords.js';
-import { stoppingCrisesOf, rowStoppedBy, crisisMarkText, crisisOfRow, markedDescription, ordinaryTimesLine, STOPPED_WORD, crisisNounOf } from './crisisStoppedRow.js';
+import { stoppingCrisesOf, rowStoppedBy, crisisMarkText, markedDescription, ordinaryTimesLine, STOPPED_WORD, crisisNounOf } from './crisisStoppedRow.js';
 import { chainCardUnderCrisis, folded, kindsOfNamed, mildestKind } from './chainUnderCrisis.js';
-import { ONE_WORDS, SUPPLY_WORDS, chainLineShown, rowMarkText, supplyOfHouse, supplyOfRow } from './supplyShown.js';
+import { ONE_WORDS, SUPPLY_WORDS, chainLineShown, housesSay, rowMarkText, supplyOfHouse, supplyOfRow } from './supplyShown.js';
 import { isCriminalLine, criminalLineWords } from './incomeDisplayName.js'; // CRIME 7: the criminal line carries no house's mark or words
 import { liveHouseOf } from '../facts/presence.js'; // BAR3-LABELS-2 L3: the roster house a chain's catalogue house answers to
 import { serviceRowsOf } from '../dossier/entityLinks.js'; // BAR5-CHAINS CC1: the service rows as the Services and Institutions tabs read them
-
-/** The states of a card from the mildest: one that works, then trade dependent, short, stopped. @type {ReadonlyArray<string>} */
-const MILD_FIRST = Object.freeze(['bought', 'short', 'stopped']);
 
 /**
  * THE SERVICE ECONOMY'S CARD SAYS WHAT ITS INSTITUTIONS SAY (BAR6-ECON, LAW 8's rules 8d.export and 8e.svcOutput; the owner's order 124).
@@ -46,13 +43,9 @@ export function serviceCardShown(town, svc) {
   const names = new Set((Array.isArray(svc?.institutions) ? svc.institutions : []).map((n) => String(n).toLowerCase()));
   const houses = /** @type {Array<Record<string, unknown>>} */ (liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (town)))
     .filter((h) => typeof h?.name === 'string' && names.has(h.name.toLowerCase()));
-  const kinds = houses.map((h) => crisisOfRow(/** @type {Record<string, unknown>} */ (town), 'house', h, crises));
-  const lacks = houses.map((h) => supplyOfHouse(town, h.name));
-  if (houses.length > 0 && houses.every((_, i) => kinds[i] !== null || lacks[i] !== null)) {
-    const mild = MILD_FIRST.map((state) => lacks.find((l) => l?.state === state)).find(Boolean);
-    if (mild) return { state: mild.oneWord ?? ONE_WORDS.bought, word: mild.words, mark: null, exportStopped };
-    return marked(/** @type {string} */ (mildestKind(/** @type {string[]} */ (kinds))));
-  }
+  const say = housesSay(town, houses);
+  if (say?.kind) return marked(say.kind);
+  if (say?.lack) return { state: say.lack.oneWord ?? ONE_WORDS.bought, word: say.lack.words, mark: null, exportStopped };
   return { state: 'active', word: SUPPLY_WORDS.running, mark: null, exportStopped };
 }
 

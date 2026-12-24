@@ -57,14 +57,16 @@ describe('the others', () => {
     expect(marksOf(town(['mills_2_5', 'bakers_5_15', 'charcoal_burner'], { grown: 50 }))).toMatchObject({ mills_2_5: ['short', 'grain'], bakers_5_15: ['short', 'flour'] });
     expect(marksOf(town(['mills_2_5']))).toEqual({});
   });
-  it('a mine is short where every ground it could work is used up, and never where one still gives', () => {
-    const mine = (/** @type {any} */ grounds) => marksOf({ ...town(['mine']), grounds });
-    expect(mine({ iron_deposits: 'spent' })).toEqual({ mine: ['short', 'iron_ore'] });
-    expect(mine({ iron_deposits: 'half' })).toEqual({ mine: ['short', 'iron_ore'] });
-    for (const grounds of [{}, { iron_deposits: 'sound' }, { iron_deposits: 'spent', coal_deposits: 'sound' }]) expect(mine(grounds)).toEqual({});
+  it('a mine is short where every ground it could work is used up and the ore is wanting, and never where one still gives', () => {
+    const mine = (/** @type {any} */ grounds, road = 'none') => marksOf({ ...town(['mine', 'smelter', 'blacksmith', 'charcoal_burner'], { road }), grounds: { managed_forest: 'sound', ...grounds } }).mine;
+    expect(mine({ iron_deposits: 'spent' })).toEqual(['short', 'iron_ore']);
+    for (const grounds of [{}, { iron_deposits: 'sound' }, { iron_deposits: 'spent', coal_deposits: 'sound' }]) expect(mine(grounds)).toBeUndefined();
   });
-  it('a quarry is asked about its stone and never told to buy it', () => {
-    expect(marksOf({ ...town(['stone_quarry']), grounds: { stone_quarry: 'spent' } })).toEqual({ stone_quarry: ['short', 'stone'] });
+  it('one whose ground is used up lives by the road where most of its good comes by it, and lacks nothing where enough is still won here', () => {
+    const quarry = (/** @type {string} */ road, /** @type {string[]} */ more = []) => marksOf({ ...town(['stone_quarry', ...more], { road }), grounds: { stone_quarry: 'spent' } }).stone_quarry;
+    expect(quarry('open')).toEqual(['bought', 'stone']);
+    expect(quarry('none', ['stonemason', 'town_walls'])).toEqual(['short', 'stone']);
+    expect(marksOf({ ...town(['mine']), grounds: { iron_deposits: 'half' } })).toEqual({});
   });
   it('walls, a militia, a town hall and a midwife go on without: short, never stopped', () => {
     const marks = marksOf(town(['town_walls', 'citizen_militia', 'town_hall', 'midwife'], { road: 'none' }));
