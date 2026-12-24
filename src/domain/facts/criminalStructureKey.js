@@ -23,8 +23,18 @@ import { weighedRecord } from '../seat/governmentRecord.js';
  * @property {Array<{ name?: string }>} [institutions]
  * @property {{ safetyProfile?: { criminalInstitutions?: unknown[] }, activeChains?: Array<{ needKey?: unknown, status?: unknown, chainId?: unknown } | null>, incomeSources?: unknown }} [economicState]
  * @property {unknown} [availableServices] BAR4-SAFETY (F3): the services menu (its covert criminal rows)
- * @property {{ factions?: Array<{ category?: unknown } | null | undefined> }} [powerStructure]
+ * @property {{ factions?: Array<{ category?: unknown, isGoverning?: unknown, power?: unknown } | null | undefined> }} [powerStructure]
  */
+
+/** From how much of a place's power, in percent, a criminal power is strong enough to decide what crime goes on there. */
+const DECIDES_FROM = 5;
+
+/**
+ * Whether a power of crime decides what crime goes on: it governs, or it is strong enough. A record that holds no figure is not judged by it.
+ * @param {{ category?: unknown, isGoverning?: unknown, power?: unknown } | null | undefined} seat @returns {boolean}
+ */
+const decidesOnCrime = (seat) => seat?.category === 'criminal'
+  && (seat.isGoverning === true || typeof seat.power !== 'number' || !Number.isFinite(seat.power) || seat.power >= DECIDES_FROM);
 
 /**
  * The criminal structure's key, or null where there is no criminal infrastructure the record names.
@@ -67,7 +77,9 @@ export function criminalStructureKeyOf(settlement) {
   // printed "Diffuse, no gang" beside a criminal power on the Power tab (2 of the census's 720). A criminal power
   // is a hierarchy, the pool's own reading of one; the ladder answers only where no criminal power stands.
   // (The ladder is a reader of the crime fact: tests/lint/factLayers.walker.test.js counts it, family crime.)
-  const key = rivalRingsHere(r) ? 'semi-organized' : signal.powerNames.length ? 'organized'
+  // A criminal power too weak to decide what crime goes on is a band among others, unless its house says more.
+  const headed = ladder === 'organized' || (r.powerStructure?.factions || []).some(decidesOnCrime);
+  const key = rivalRingsHere(r) ? 'semi-organized' : signal.powerNames.length ? (headed ? 'organized' : 'semi-organized')
     : ladder ?? (signal.houses.length || listed ? 'semi-organized' : covertCrimeHeld(r) ? 'diffuse' : null); // BAR4-SAFETY (F3, C46446)
   return key;
 }

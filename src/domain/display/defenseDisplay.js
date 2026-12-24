@@ -928,6 +928,9 @@ function headedPowerAmongRivals(row, settlement) {
   const headed = (Array.isArray(people) ? people : []).some((p) => (Array.isArray(p?.memberships) ? p.memberships : [])
     .some((/** @type {{ power?: unknown, rank?: unknown } | null} */ m) => m?.power === name && m?.rank === 1));
   if (!name || !headed) return row;
+  if (!factsOf(/** @type {never} */ (/** @type {unknown} */ (settlement))).rivalRings) {
+    return Object.freeze({ ...row, note: `${powerNameWithArticle(name, true)} answers to one head, but it is too weak to decide what crime is allowed here.` });
+  }
   const held = /** @type {{ powerLabel?: unknown } | null | undefined} */ (rings[0])?.powerLabel === 'Suppressed' ? 'is held down, keeping what routes it can' : 'holds routes and territories';
   return Object.freeze({ ...row, note: `${powerNameWithArticle(name, true)} answers to one head and ${held}, but rival gangs contest its ground: nobody rules all the crime here.` });
 }
