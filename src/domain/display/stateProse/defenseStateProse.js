@@ -113,7 +113,7 @@ import { defenseStateProseCandidates } from './defenseStateProseCandidates.js';
 import { legibilityRung } from './legibilityRung.js';
 import { waterAccessKind } from '../../tradeRouteSemantics.js';
 import { wallsAnswered } from '../../defense/defenseFacts.js';
-import { crisisAnswered } from '../../crisis/crisisFacts.js';
+import { crisisAnswered } from '../../crisis/crisisFacts.js'; import { chainCrisisStateShown } from '../../facts/tradeAtWork.js';
 import { factsAnswered } from '../../facts/factsAnswered.js'; import { courtHoldersOf, defenceOf } from '../../facts/defence.js'; // BAR8-DESKS-2 (BR32 (4)): the Legal row's own court keys the internal row; FAULTS-WATCH item 5: and its live prison
 import { corpusAdmittingCrimeLines, crimeLineFactsOf } from './crimeLineDisqualifiers.js';
 import { corpusAdmittingPostureLines } from './postureLineDisqualifiers.js';
@@ -2157,7 +2157,8 @@ export function defenseMagicDependencyProse(settlement, options = {}) {
   // (`magicProvisionShown.js :: magicDependentChainsShown`, the list the Magic tab prints after "for"), never the record's first
   // chain with a magic note: "the usual work no longer yields enough baked goods" stood beside a row that named medical treatment
   // (REVIEW-WIDE-6 C128358 C158346; C14460). With none of them named the pool is not the NAMED one. The record is not touched.
-  const chains = settlement ? magicDependentChainsShown(settlement) : [];
+  // and never a chain the crisis has stopped or cut short: what it makes is not what the place now leans on magic for
+  const chains = settlement ? magicDependentChainsShown(settlement).filter((c) => chainCrisisStateShown(c, settlement) !== 'impaired') : [];
   const slots = {
     settlement: properFill(text(settlement?.name)),
     good: namedMagicChainGood(chains),

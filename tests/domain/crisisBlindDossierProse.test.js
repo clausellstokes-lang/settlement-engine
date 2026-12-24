@@ -326,7 +326,7 @@ describe('F12 · the crisis dimensions on the state-prose desks', () => {
           if (!poolDeniesFamily(pool, family, placeUnder(type), read)) continue;
           const slots = Object.fromEntries(pool.flatMap((v) => v.slots || []).map((slot) => [slot, 'X']));
           // Every other dimension the pool partitions by is answered at both values in turn.
-          const dims = { walls: 'no walls', ...crisisDimensionsOf(placeUnder(type)) };
+          const dims = { walls: 'no walls', deficit: 'deficit', ...crisisDimensionsOf(placeUnder(type)) }; // a cut-off place is short of food
           const eligible = eligibleVariants(pool, { slots, audience: 'dm', dimensions: dims, facts: factsForPool(pool, read, type), ...read });
           if (`${blockId} :: ${poolKey}` in SET_ASIDE) {
             if (eligible.length > 0) setAsideHeard.push(`${blockId} :: ${poolKey} :: ${family}`);

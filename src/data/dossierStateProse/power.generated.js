@@ -2399,6 +2399,10 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "unfolding",
+          "marks": [
+            "no crisis: under_siege",
+            "no crisis: occupied"
+          ],
           "text": "What the {seat} at {settlement} fears most is running out of money, and every decision is made with that in mind.",
           "slots": [
             "seat",
