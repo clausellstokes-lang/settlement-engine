@@ -243,6 +243,8 @@ export function factsOf(record, options = {}) {
     get causeHouses() { return causeHousesOf(record); },
     /** PAGE-7 (CAUSES-DATA addendum 4): goods pass through here on their way elsewhere, the economy's stored mark (`entrepot.js`) */
     get entrepot() { return entrepotOf(record); },
+    /** what costs more or less than usual, off the stored prices, or undefined where none are stored (`prices.js`) */
+    get prices() { return pricesOf(record); },
     /** DAILY-3 B3 L8 (the chair's E82): office key -> the governing row's form is one of the office's forms (`officeForms.js`, a lazy leaf) */
     get office() { return officesOf(record); },
   });
@@ -311,6 +313,7 @@ import { fishBoughtIn } from './fishBoughtIn.js'; // FAULTS-ROWS (FR12 (3)): at 
 import { causeHousesOf } from './causeHouses.js'; // PAGE-7 (CAUSES-DATA addendum 3): at the END, no line above moves
 import { entrepotOf } from './entrepot.js'; // PAGE-7 (CAUSES-DATA addendum 4): at the END, no line above moves
 import { officesOf } from './officeForms.js'; // DAILY-3 B3 L8 (the chair's E82): at the END, no line above moves
+import { pricesOf } from './prices.js'; // the prices the economy stores: at the END, no line above moves
 import { sickCareOf } from './sickCare.js'; // R24-A1 (CLOSE-7): at the END, no line above moves
 import { foodProductionOf } from './foodProduction.js'; // CLOSE-7 THE MIRROR (R24d): at the END, no line above moves
 import { nothingLaidByShown, deepReservesShown } from './nothingLaidBy.js';

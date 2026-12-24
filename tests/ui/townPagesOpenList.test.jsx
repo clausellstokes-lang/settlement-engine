@@ -50,7 +50,7 @@ async function draw(settlement, kind) {
   await waitFor(() => expect(container.querySelectorAll('[data-town-choice]').length).toBeGreaterThan(2));
   return container;
 }
-const RED_KEY = (town) => `An ink blot marks what ${town} has. Names in red are not normally forged here.`;
+const RED_KEY = (town) => `A black ink blot marks what ${town} has, a grey one what it had. Names in red would not normally be here.`;
 const CLASSES = ['Adventuring', 'Crafts', 'Criminal', 'Defence', 'Economy', 'Entertainment', 'Exotic', 'Government', 'Infrastructure', 'Magic', 'Religious'];
 const names = (root) => [...root.querySelectorAll('[data-town-choice]')].map((li) => li.getAttribute('data-town-choice'));
 const isRed = (b) => b.hasAttribute('data-town-red');
@@ -116,7 +116,7 @@ describe('F2 and F5: one run a group, no warning in it', () => {
         for (const b of all) {
           expect(b.tagName).toBe('BUTTON');
           expect(b.style.color === 'var(--_rubric)', b.textContent).toBe(isRed(b));
-          expect(b.getAttribute('aria-label')).toBe(isRed(b) ? `${b.textContent}, not normally forged here` : null);
+          expect(b.getAttribute('aria-label')).toBe(isRed(b) ? `${b.textContent}, not normally here` : null);
         }
         if (red.length) {
           fireEvent.focus(red[0]);

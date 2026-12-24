@@ -71,7 +71,7 @@ describe('About manifesto — the trust page', () => {
     const AboutPage = (await import('../../src/components/about/AboutWhatThisIs.jsx')).default;
     const { container } = render(<AboutPage />);
     const text = container.textContent;
-    expect(text).toContain('From that dossier, AI writes the narration: the same town, told for the table. You can remove it.');
+    expect(text).toContain('From the finished dossier, AI writes the narration: the same town, told for the table. You can remove it.');
     // RE-AIMED (THE LONG PAGES (the owner's words of 21:55 UTC on 2026-12-21)): the Surveyor's two sentences stand here once its tab is
     // drawn (lib/launchGate.js surveyorButtonShown); until then it is named once, under "When time passes".
     expect(text).toContain('and the Surveyor, the AI you ask about a settlement.');

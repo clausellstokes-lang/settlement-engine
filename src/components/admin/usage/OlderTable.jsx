@@ -2,7 +2,6 @@
 import { callAdmin } from '../../../lib/usageReports.js';
 import { useAsked, useUsage } from './UsageData.jsx';
 import UsageTable from './UsageTable.jsx';
-import { span } from './notes.js';
 
 /** @param {string} key */
 const headOf = (key) => { const t = key === 'n' ? 'times' : key.replace(/_/g, ' '); return t[0].toUpperCase() + t.slice(1); };
@@ -15,6 +14,6 @@ export default function OlderTable({ action, heading, columns, numbers, what, he
   return (
     <UsageTable id={action} heading={heading} loading={loading} error={error} rows={Array.isArray(data?.rows) ? data.rows : []}
       columns={columns.map((key) => ({ key, head: heads[key] || headOf(key), num: numbers.includes(key), ...(typeof data?.rows?.[0]?.[key] === 'boolean' ? { show: (/** @type {any} */ r) => (r[key] ? 'yes' : 'no') } : null) }))}
-      note={`${what} Only the dates above reach this table. ${span(choice)}`} />
+      note={`${what} Only the dates above reach this table.`} />
   );
 }

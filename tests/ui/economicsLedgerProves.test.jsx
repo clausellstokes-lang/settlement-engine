@@ -269,7 +269,7 @@ function liveFactsOf(container, visibleOnly) {
   };
 }
 
-/** The heads the ledger spells by the head case (its SectionFolds); MarketPricesSection is the live component, drawn as is. */
+/** The heads the ledger spells by the head case (its SectionFolds). */
 const LEDGER_HEADS = /^(Income Sources|Trade Profile|Food Security|Supply Chains|Shadow Economy|Custom Supply Chains|Live Trade Flow)/;
 /** The live Section primitive's heads: the title span in each fold's header button (src/components/new/Primitives.jsx). */
 const liveHeadsOf = (container) => [...container.querySelectorAll('button[aria-expanded] > span:first-child')].map((el) => el.textContent);
@@ -610,11 +610,16 @@ async function arithmeticOf(rec, props, voices) {
     const entries = () => [...flows.querySelectorAll('.lk-ledger-flow')];
     const wordOf = (e) => e.querySelector('.lk-word')?.textContent || null;
     const all = entries();
-    const impaired = all.filter((e) => wordOf(e) === 'Supply disrupted').length; // W3 (LOOK LEDGER 10)
-    const active = all.filter((e) => wordOf(e) && wordOf(e) !== 'Supply disrupted').length;
+    // the owner's number 124: the head counts the states the entries themselves say
+    const stateOf = (e) => {
+      const word = wordOf(e);
+      if (word) return word === 'Trade dependent' ? 'trade dependent' : /^Stopped for lack of /.test(word) ? 'stopped' : /^Short of /.test(word) ? 'short' : 'active';
+      return /^(Stopped|Curtailed|Scarce) (?:by|in) /.exec(e.querySelector('.lk-mark')?.textContent || '')?.[1].toLowerCase() ?? null;
+    };
     const head = flows.querySelector('.lk-secfold__summary h2').textContent;
-    const want = active > 0 ? ` (${active} active${impaired > 0 ? ` · ${impaired} disrupted` : ''})` : impaired > 0 ? ` (${impaired} disrupted)` : '';
-    if (head !== `Supply chains${want}`) misses.push(`flows head "${head}" over ${active} active, ${impaired} impaired`);
+    const counts = ['active', 'trade dependent', 'short', 'curtailed', 'scarce', 'stopped'].map((w) => [w, all.filter((e) => stateOf(e) === w).length]).filter(([, n]) => n > 0).map(([w, n]) => `${n} ${w}`).join(', ');
+    const want = counts ? ` (${counts})` : '';
+    if (head !== `Supply chains${want}`) misses.push(`flows head "${head}" over ${counts || 'none'}`);
     for (const button of [...flows.querySelectorAll('.lk-ledger-filter')]) {
       const m = /^(.*) \((\d+)\)$/.exec(button.textContent);
       await act(async () => { fireEvent.click(button); });
@@ -628,7 +633,7 @@ async function arithmeticOf(rec, props, voices) {
       }
       for (const [g, n] of under) if (g.querySelector('.lk-group__count')?.textContent !== `(${n})` || n === 0) misses.push(`filter "${button.textContent}": the label "${g.textContent}" over ${n} card(s)`);
       const services = shown.filter((e) => { let a = e.previousElementSibling; while (a && !a.classList.contains('lk-group')) a = a.previousElementSibling; return a?.querySelector('.lk-group__text')?.textContent === 'Service economy'; }).length;
-      const n = /^Service/.test(m[1]) ? services : /^All/.test(m[1]) ? shown.length : shown.length - (/^All/.test(m[1]) ? 0 : services);
+      const n = /^Service/.test(m[1]) ? services : shown.length;
       if (Number(m[2]) === n) continue;
       // RE-AIMED 2026-12-22 (RUN 2, ed390b7f59): the word is "Running" now and its filter shows what it counts, so the one known mismatch
       // ("Productive" counted fewer cards than it showed) is cured and its exception is gone: every filter is held.
@@ -825,7 +830,7 @@ describe('the transit key, in both of the owner\'s forms, on a hand-built view i
     expect(isTransit('Silk (transit)')).toBe(true);
     expect(isTransit('Silk')).toBe(false);
     expect(TRANSIT_KEYS.blue.words).toBe('Blue: re-exported transit goods');
-    expect(TRANSIT_KEYS.dagger).toEqual({ mark: '†', words: 're-exported transit goods' });
+    expect(TRANSIT_KEYS.dagger).toEqual({ mark: '†', words: 'Brought in and sold on' });
     const v = economicsViewOf({ settlement: { name: 'Probe', economicState: { prosperity: 'Modest', primaryExports: ['Silk (transit)'] } }, offerAudience: 'owner' });
     expect(v).not.toBeNull();
   });

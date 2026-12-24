@@ -4,6 +4,7 @@
  * Pin facet directions + envelope shape + no-mutation + smoke.
  */
 
+import { FORTUNE_LAW_CONFIG_KEY, GOODS_ACCOUNT_LAW_VERSION } from '../../src/domain/fortune/fortuneLaw.js';
 import { describe, it, expect } from 'vitest';
 import {
   deriveMagicProfile,
@@ -214,6 +215,13 @@ describe('summarizeMagic()', () => {
     for (const line of lines) {
       expect(line.length).toBeGreaterThan(0);
     }
+  });
+
+  it('says no price where the settlement states what its services cost', () => {
+    const older = summarizeMagic({ config: { magicLevel: 'moderate' } });
+    const priced = summarizeMagic({ config: { magicLevel: 'moderate', [FORTUNE_LAW_CONFIG_KEY]: GOODS_ACCOUNT_LAW_VERSION } });
+    expect(older.filter((line) => line.startsWith('Price: '))).toHaveLength(1);
+    expect(priced).toEqual(older.map((line) => line.replace(/^Price: [^.]+\. /, '')));
   });
 });
 

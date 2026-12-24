@@ -40,7 +40,8 @@ const services = (s) => Object.values(s.availableServices || {}).flat().map((r) 
 const BENCH = [
   ['r2r-town-0', 'Court + Prison', 'Council bench + Prison'], // RE-KEYED 2026-12-23 (3d53e4737e, what stands where): was r2r-town-1, where no prison stands now
   ['r2r-town-16', 'Court only', 'Council bench only'],
-  ['r2r-town-6', 'Court only', 'Town hall bench only'],
+  // RE-KEYED 2026-12-24 (GOODS 2: every service is rolled on its own key, orders 103, 109 to 118): was r2r-town-6; its town hall hears no cases now; the lowest of the family that shows it
+  ['r2r-town-10', 'Court only', 'Town hall bench only'],
   ['r2r-town-25', 'Court + Prison', 'Town hall bench + Prison'], // RE-KEYED 2026-12-23 (3d53e4737e, what stands where): was r2r-town-149, where no prison stands now
   // // RE-AIMED 2026-12-22 (the grid's law): was r2r-town-54
 ];
@@ -66,7 +67,7 @@ describe('V5: the campaign is the table\'s campaign', () => {
     // RE-AIMED (DOORS 27, row X4): the vintage sentence's value is the door's (the closed state is held by
     // tests/copy/doorsCuresSystemsHealthVintage.test.js, the opened by the one helper); its words are read where made.
     const copy = readFileSync(join(ROOT, 'src/copy/sectionHelp.js'), 'utf8');
-    expectAbsentWithAnchor(copy, 're-judged as the campaign advances', 'Food Security is re-judged as your campaign goes on.'); // RE-AIMED (WORDS 2, group B)
+    expectAbsentWithAnchor(copy, 're-judged as the campaign advances', 'Food security is re-judged as your campaign goes on.'); // RE-AIMED (WORDS 2, group B)
   });
 });
 

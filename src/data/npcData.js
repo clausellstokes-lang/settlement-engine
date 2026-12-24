@@ -100,7 +100,7 @@ export const MANNERISMS = [
   'laughs a beat late, after checking who else is laughing',
   'turns their back to think and turns round again with the answer',
   'keeps glancing at the same empty chair',
-  'bows their head a fraction to anyone older',
+  'bows their head a fraction to anyone of standing',
 ];
 
 export const SPEECH_PATTERNS = [
@@ -482,7 +482,7 @@ export const NPC_FEATURES = [
   'surprisingly soft hands',
   'eyes that are slightly different colours',
   'a jaw set permanently as if biting back words',
-  'hair prematurely grey for their apparent age',
+  'hair of two colours, parted where they meet',
   'an old injury that affects their gait',
   'a ring on every finger',
   'a branded mark they keep covered',
@@ -494,7 +494,7 @@ export const NPC_FEATURES = [
   'a network of small scars on their knuckles',
   'a habit of standing very still',
   'a slight accent',
-  'sun-darkened skin that suggests years outdoors',
+  'sun-darkened skin that suggests a life outdoors',
   'a perpetual half-smile',
   'a cough they suppress with visible effort',
   'unusually long fingers',
@@ -734,7 +734,7 @@ export const NPC_FACTION_GOALS = {
     },
     {
       short: "Identify which of their officers is on the thieves' guild payroll", // CENSUS-4b: NOT declared — F4's writer (npcGenerator, crimeSignalOf) rewrites the guild to 'a powerful outside interest' where no crime signal stands, so the printed line presumes nothing (tests/generators/npcCrimeSignalWriters.test.js soak1k-531)
-      long: 'Die old, in their own bed (an unusual ambition for the role)',
+      long: 'Die in their own bed (an unusual ambition for the role)',
       driven_by: 'personal',
     },
   ],
@@ -921,7 +921,7 @@ export const NPC_FACTION_GOALS = {
       colour: true,
     },
     {
-      short: 'Find an apprentice worth investing time in before they become too old to train anyone',
+      short: 'Find an apprentice worth investing time in, so that the craft does not end with them',
       long: 'Solve one genuinely unsolved theoretical question before they die',
       driven_by: 'knowledge',
       colour: true,
@@ -972,7 +972,7 @@ export const NPC_FACTION_GOALS = {
   'Tavern Owner': [
     {
       needs: ['hospital'], short: 'Manage the fallout from a brawl last week that left a local merchant hospitalized', // CENSUS-4b: the ledger's declaration (docs/census/declarations/npcData.NPC_FACTION_GOALS.json)
-      long: "Pay off the building and own it outright before they're too old to work it",
+      long: "Pay off the building and own it outright before the work wears them out",
       driven_by: 'wealth',
     },
     {
@@ -985,7 +985,7 @@ export const NPC_FACTION_GOALS = {
   'Sage/Scholar': [
     {
       short: 'Verify a specific historical claim before publishing it (one source contradicts all others)',
-      long: "Complete the comprehensive work they've spent thirty years building towards",
+      long: "Complete the comprehensive work they've spent half a lifetime building towards",
       driven_by: 'knowledge',
       colour: true,
     },
@@ -1449,7 +1449,7 @@ export const NPC_FACTION_LOYALTY = {
     'They owe their life to someone they have since been told to arrest.',
     'A family whose son died under their command sends them a gift on the same day every year, and this year sent a question instead.',
     'They have counted the people under their command three times this week and reached three different numbers.',
-    "Someone has been drilling young men in a field at dusk, well, and without anyone's leave.",
+    "Someone has been drilling men in a field at dusk, well, and without anyone's leave.",
     'They punished one of their own harshly to make an example, and have since learned the charge was false.',
     'A map they drew from memory for their superiors has turned up, copied, in the hands of a carter.',
     'Their people have started obeying their second a breath faster than they obey them.',
@@ -1505,7 +1505,7 @@ export const NPC_FACTION_LOYALTY = {
     "A business rival has offered them a partnership with terms so good it must be a trap. They can't find the trap.",
     { text: 'One of their most reliable suppliers has gone dark. The goods are still arriving. Someone else is sending them.', excludes: ['crisis: under_siege', 'route: isolated'] }, // TAIL-TIES, the chair's ruling (T3): goods arrive only by an open route (no siege; not isolated)
     { text: 'They have evidence of price-fixing across the whole market. Publishing it helps their competition as much as their customers.', needs: ['market'] }, // CENSUS-3e: the ledger's declaration
-    "A young trader has been undercutting them in ways that shouldn't be possible on their claimed capital.",
+    "A new trader has been undercutting them in ways that shouldn't be possible on their claimed capital.",
     "Someone is buying up their debts. Quietly. They don't know who, or why, or when they plan to call them in.",
     { text: 'A valuable cargo was reported lost at sea. The manifest has reappeared in a market two settlements away.', excludes: ['crisis: under_siege', 'route: isolated'] }, // TAIL-TIES-4, the chair's ruling (T18): a cargo comes only by an open route (no siege; not isolated); its twin, `NPC_HOOK_SIBLINGS`
     { text: "Their master craftsman is talking to a rival. They haven't confronted them. They're not sure what they'd do.", needs: ['tier: ≥ village'] }, // R2-CODE-A-6 (the chair's row of 2026-11-14 00:20): no thorp or hamlet keeps a master craftsman (every village and above that printed it holds a house of craft, 145 of 145)
@@ -1569,7 +1569,7 @@ export const NPC_FACTION_LOYALTY = {
     'They are holding goods for someone who has stopped answering, and the goods are beginning to draw attention.',
     'A rival crew has offered peace, and the offer arrived on the same day one of their people went missing.',
     'Someone in their own crew has been skimming, and the sum matches exactly what a rival is now spending.',
-    'A family they once ruined has a son who has just come of age, and he has started asking where they sleep.',
+    'A family they once ruined has a son who has just come home, and he has started asking where they sleep.',
     // HOOKS 1 (the owner's order of 2026-12-21: larger stores): the list doubled.
     'A lock they have opened a dozen times has been changed, and the old one has been left on their own table.',
     'Someone has been paying their informants more for silence than they pay for talk.',
@@ -1712,7 +1712,7 @@ export const NPC_FACTION_LOYALTY = {
     'Someone they turned away from their door on a bad night was found dead in the morning.',
     'They have paid a small sum every month for years for a reason nobody remembers, and the collector has just stopped coming.',
     'Two people have come to them separately to ask whether the other can be trusted.',
-    'A youth they once caught stealing and let go has grown up and come to thank them, a little too publicly.',
+    'A thief they once caught and let go has done well since and come to thank them, a little too publicly.',
     'They buried a keepsake in the wrong place years ago, and someone is about to dig there.',
     'The friend who always loses to them at dice has started winning, and smiling.',
     'They have been asked to speak at a burial for someone they could not stand.',
@@ -1736,7 +1736,7 @@ export const NPC_FACTION_LOYALTY = {
   small_settlement: [
     { text: 'Everyone in the settlement is behaving slightly differently towards a visitor from outside. Not unfriendly, careful.', excludes: ['crisis: under_siege', 'crisis: plague_onset'] }, // TAIL-TIES-2 (the inheritor of (T7)'s walk; the chair's ruling (T3)): an outsider comes only where the roads are open
     'There is a building no one talks about, goes into, or mentions. It is clearly maintained. No one will say by whom.',
-    'The oldest resident refuses to speak about a specific year. Others confirm the year exists. No one remembers what happened.',
+    'The one who has lived here longest refuses to speak about a specific year. Others confirm the year exists. No one remembers what happened.',
     'Something is left at the crossroads each new moon. No one admits to leaving it. It is always gone by morning.',
     'Two families who should be feuding are recently, unexpectedly civil. Neither will explain why.',
     'A child has been asking questions about a person no one has heard of, insisting this person lived here recently.',
@@ -1745,7 +1745,7 @@ export const NPC_FACTION_LOYALTY = {
     'The family that has always mended the common track says it is theirs to close, and has closed it.',
     "A cow belonging to one family was found dead in another family's field, and the two families no longer speak.",
     'Someone has been moving the boundary stones at night, a little each time, always in the same direction.',
-    'A young couple from two families who do not speak have been seen together, and both families have noticed.',
+    'A couple from two families who do not speak have been seen together, and both families have noticed.',
     { text: 'The person who settled every quarrel here has died, and two neighbours both expect to take their place.', needs: ['crisis: succession'] }, // TAIL-TIES, the chair's ruling (T3): the one who settled every quarrel is dead only where the seat stands open
     'A pedlar who comes every spring did not come this year, and the goods everyone ordered were paid for in advance.',
     'Someone has been taking eggs and bread from doorsteps, a little at a time, and nobody has caught them.',
@@ -1757,7 +1757,7 @@ export const NPC_FACTION_LOYALTY = {
     'One house keeps a place laid at table for someone, and the family gives a different name each time they are asked.',
     'Every household has been missing one small thing since the last feast, and nobody wants to be the first to accuse.',
     'A stone with a name cut in it was turned up in digging, and the name is that of someone still alive.',
-    'The two oldest neighbours have not spoken in forty years, and one has just sent the other a gift.',
+    'Two neighbours have not spoken in half a lifetime, and one has just sent the other a gift.',
     'Somebody has been mending things by night, a gate, a roof, a broken step, and nobody will own to it.',
     'The dogs here all bark at one doorway and nowhere else.',
     'A sum collected for the common need has been counted by three people, who reached three totals.',
@@ -2551,8 +2551,8 @@ export const STRESS_ECONOMIC_EFFECTS = {
         `${r.name} took ${s.name} in as an apprentice and taught them the trade, the clients, and the names worth knowing.`, colour: true, sharedTrade: true, // BAR3-PEOPLE (C22325): a trade taught is a trade shared; its twin where the pair shares none
         twin: (r, s) => `${r.name} took ${s.name} under their wing early and taught them the customs, the clients, and the names worth knowing.` },
       { line: (r, s) =>
-        `${s.name} learned the work at ${r.name}'s side for seven years. Half of ${s.name}'s clients first came through ${r.name}'s door.`, colour: true, sharedTrade: true, // BAR3-PEOPLE (C22325)
-        twin: (r, s) => `${s.name} spent seven years at ${r.name}'s side. Half of the people ${s.name} deals with first came through ${r.name}'s door.` },
+        `${s.name} learned the work at ${r.name}'s side for years. Half of ${s.name}'s clients first came through ${r.name}'s door.`, colour: true, sharedTrade: true, // BAR3-PEOPLE (C22325)
+        twin: (r, s) => `${s.name} spent years at ${r.name}'s side. Half of the people ${s.name} deals with first came through ${r.name}'s door.` },
       { line: (r, s) => `${r.name} vouched for ${s.name} when nobody else would. ${s.name}'s first post came from that word.`, colour: true },
       { line: (r, s) =>
         `${s.name} still uses ${r.name}'s methods and ${r.name}'s ledger format. Everyone who sees ${s.name}'s work recognizes the teacher.`, colour: true, sharedTrade: true, // BAR3-PEOPLE (C22325)
@@ -2798,7 +2798,7 @@ export const STRESS_ECONOMIC_EFFECTS = {
     ]),
     tension: pairProse('t', [
       { line: (r, s) => `An inheritance, a title or a secret is about to make the tie between ${r.name} and ${s.name} impossible to ignore.`, colour: true },
-      { line: (r, s) => `A younger relative has begun trading on the connection ${r.name} and ${s.name} both refuse to use.`, colour: true },
+      { line: (r, s) => `A relative has begun trading on the connection ${r.name} and ${s.name} both refuse to use.`, colour: true },
       { line: (r, s) => `The family has taken a side in a quarrel between ${r.name} and ${s.name}, and both of them think it is the wrong side.`, colour: true },
       { line: (r, s) => `${r.name}'s child wants to marry into ${s.name}'s household. Neither parent has given an answer.`, colour: true },
       { line: (r, s) =>
@@ -2829,7 +2829,7 @@ export const STRESS_ECONOMIC_EFFECTS = {
         `${r.name} and ${s.name} were partners until one of them emptied the shared account. Each says it was the other.`, colour: true, trust: 'none' },
       { line: (r, s) => `${r.name} blames ${s.name} for a death in ${r.name}'s family. ${s.name} has never denied it.`, colour: true, trust: 'none' },
       { line: (r, s) =>
-        `${r.name} and ${s.name} fought a duel in their youth. Both survived, and the scar is on ${s.name}'s face.`, colour: true, trust: 'none' },
+        `${r.name} and ${s.name} once fought a duel. Both survived, and the scar is on ${s.name}'s face.`, colour: true, trust: 'none' },
     ]),
     tension: pairProse('t', [
       { line: (r, s) => `What first broke ${r.name} and ${s.name} apart is happening again, and both of them know it.`, colour: true },

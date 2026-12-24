@@ -14,6 +14,8 @@
 import { flowDerivedDependency } from '../../domain/display/tradeFlowEconomics.js';
 import { deriveFoodBalance, deriveGranaryOutlook } from '../../domain/display/dossierViewModel.js';
 import { compareCodepoint } from '../../domain/deterministicSort.js';
+import { rowStoppedBy, stoppingCrisesOf } from '../../domain/display/crisisStoppedRow.js';
+import { supplyOfRow } from '../../domain/display/supplyShown.js';
 import { deriveCriminalStructure } from '../../domain/display/defenseDisplay.js';
 
 /**
@@ -47,21 +49,20 @@ export function economicsDeskArgs(settlement, opts = {}) {
 }
 
 /**
- * THE ONE IMPAIRED HOUSE THE DESK MAY NAME (DS-SUP-3's second lens), out of the services tab's
- * own impairment set (`computeChainSets(settlement).impaired`): the first institution, by
- * CODEPOINT (never localeCompare — THE PROMISE is cross-device stability), of a rendered
- * category's service whose house is impaired. A house in the set already makes its category's
- * impaired count non-zero, so no per-category count is needed to find it.
- * @param {Record<string, ReadonlyArray<any>>|null|undefined} services the tab's `availableServices`
- * @param {{has: (name: string) => boolean}} impaired
+ * THE ONE INSTITUTION THE DESK MAY NAME (DS-SUP-3's second lens): the first, by CODEPOINT (never localeCompare: THE PROMISE is
+ * cross-device stability), of a rendered category's service that the page marks short (`supplyShown.js`), or whose every
+ * service a siege has stopped (the lens's own second pool, `economyStateProse.js :: houseStoppedWhole`).
+ * @param {any} settlement @param {Record<string, ReadonlyArray<any>>|null|undefined} [services] the rows this reader is shown
  * @returns {string|null}
  */
-export function impairedInstitutionOf(services, impaired) {
-  return Object.keys(services || {})
-    .filter((cat) => services?.[cat]?.length)
-    .flatMap((cat) => (services?.[cat] || []).map((svc) => (typeof svc === 'object' ? svc?.institution || '' : '')))
-    .filter((inst) => inst && impaired.has(inst))
-    .sort(compareCodepoint)[0] || null;
+export function impairedInstitutionOf(settlement, services = settlement?.availableServices) {
+  const rows = Object.values(services || {}).flatMap((list) => list || []).filter((svc) => typeof svc === 'object' && svc?.institution);
+  const crises = stoppingCrisesOf(settlement);
+  const besieged = (/** @type {any} */ svc) => rowStoppedBy(settlement, 'service', svc, crises) === 'under_siege';
+  return [...new Set(rows.map((svc) => svc.institution))].sort(compareCodepoint).find((house) => {
+    const own = rows.filter((svc) => svc.institution === house);
+    return own.some((svc) => supplyOfRow(settlement, 'service', svc, crises)?.state === 'short') || own.every(besieged);
+  }) ?? null;
 }
 
 /**

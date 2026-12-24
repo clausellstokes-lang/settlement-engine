@@ -287,6 +287,8 @@ const NPC_FACTION_FIELDS = Object.freeze([
     why: 'the card\'s title, the same string as institution.title (M-1b: the role is the title too, and `role` is declared below)' },
   // PEOPLE-5B (M-7): `factionAffiliation`, `secondaryAffiliation`, `linkedFactionIds` and `factionGoal`
   // LEFT this list — a v2 card's ONE key row for its powers is `memberships[].power` above.
+  { parent: null, key: 'handPlaces', list: true, kind: 'key',
+    why: 'the powers in which the maker gave this person their place by hand (people/membership.js handPlacesOf)' },
   { parent: 'secret', key: 'what', kind: 'prose',
     why: 'the secret itself is faction-token prose (npcGenerator substitutes the faction token into it)' },
   { parent: 'secret', key: 'stakes', kind: 'prose',
@@ -388,6 +390,7 @@ export const FACTION_RENAME_SURFACES = Object.freeze([
   { path: 'relationships[].npc2Role', kind: 'prose', why: 'the second end\'s title on that same edge; it moves if and only if its twin does' },
   // POINT 124e U2 (the thirteenth chair's ruling 124e-3; READER 124b's census): the edge's tension line names a power in prose
   { path: 'relationships[].tension', kind: 'prose', why: 'the tension line of a relationship edge can name a power through an end\'s title (the relationship card and the plot hooks print it); it follows only inside the edge\'s own end titles (124e-7 (c)); not a DM-editable field' },
+  { path: 'townPlaces.unity[].power', kind: 'key', why: 'the points the unity of its people moved a power by, keyed by the power (people/unity.js)' },
   { path: 'interSettlementRelationships[].factionName', kind: 'key', why: 'this settlement side of a neighbour link' },
   { path: 'interSettlementRelationships[].partnerFactionName', kind: 'key', why: 'the neighbour side of a link naming this faction' },
   { path: `${ROSTER}.desc`, kind: 'prose', why: 'the faction blurb names the faction' },
@@ -1257,6 +1260,9 @@ export function applyFactionRenameToSettlement(settlement, oldName, newName, opt
       mark(`defenseProfile.institutions.${category}[].factionSource`, rewriteKey(institution, 'factionSource', oldName, newName));
     }
   }
+
+  // 7c. The points the unity of its people moved each power by (people/unity.js), keyed by the power.
+  for (const row of listOf(isRecord(settlement.townPlaces) ? settlement.townPlaces.unity : null) || []) if (isRecord(row)) mark('townPlaces.unity[].power', rewriteKey(row, 'power', oldName, newName));
 
   // 10-11. This save's own neighbour links.
   const links = listOf(settlement.interSettlementRelationships);

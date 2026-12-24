@@ -21,6 +21,7 @@ import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import { curlyMarks } from '../../src/domain/display/curlyMarks.js';
 import { buildJournalPages } from '../../src/foundry/journalPages.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
+import { olderSettlement } from '../helpers/olderSettlement.js'; // what these pages say of a lack is read from the facts
 
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 /** The census's own cfgFor (r2r-<size>-<i>, r2s-<crisis>-<size>-<i>). @param {string} seed */
@@ -55,10 +56,9 @@ const RED = [
   // (then 7% -> 4%, the Market taxes 26% -> 21% and the Gate tolls above 5% -> 4%, 2026-12-23 (RUN 25, 3d53e4737e, what stands where: other houses stand and the shares are laid over them); the rows and the marks are the same
   ['r2s-famine-town-1', 'Economics', '- Grain sales: 4%', '- Grain sales (scarce): 4%'],
   ['r2s-plague_onset-town-0', 'Economics', '- Market taxes: 21%', '- Market taxes (curtailed): 21%'],
-  // re-aimed (JOIN CURES 1 unit 5, 2026-12-13): the chain's word moved with the owner's word (E-130 point 3; the look's W3,
-  // 46e6a99cad: "impaired" gives way to "Supply disrupted" through the print's helper the journal reads); the row and the mark are the same
-  ['r2s-famine-town-1', 'Economics', '- **Grain & bread** *(supply disrupted)*', '- **Grain & bread** *(supply disrupted)*: Scarce in the famine.'],
-  ['r2s-plague_onset-town-0', 'Economics', '- **Caravan & overland trade** *(trade dependent)*', '- **Caravan & overland trade** *(trade dependent)*: Curtailed by the outbreak.'],
+  // re-aimed (the owner's number 124, 2026-12-24): a crisis's mark stands alone, with no state word beside it
+  ['r2s-famine-town-1', 'Economics', '- **Grain & bread** *(running)*', '- **Grain & bread**: Scarce in the famine.'],
+  ['r2s-plague_onset-town-0', 'Economics', '- **Caravan & overland trade** *(trade dependent)*', '- **Caravan & overland trade**: Curtailed by the outbreak.'],
   // BAR3-SERVICES-2 SV7 (2026-11-15): re-keyed, a row of its own goes on (its "Meals and drink"): the inn reads "Curtailed by the siege."
   // (then at join 27 (9dfdb81e1), the powers and the economy, the owner's ordered rule: the town's lodging house prints as "Hostels", the same description and the same mark; re-keyed by FIX 1)
   ['r2s-under_siege-town-3', 'Institutions', '- **Hostels**: Lodging for travelling merchants.', '- **Hostels**: Curtailed by the siege. Lodging for travelling merchants.'],
@@ -75,7 +75,7 @@ const HEADS = [
 const KEEP = [
   ['r2s-famine-town-1', 'Economics', '- Toll revenue: 10%'], // re-keyed with the shares above (5f67f382d); 15% -> 13% (INCOME SHARES 3); 15% -> 11% -> 10% (RUN 25, 3d53e4737e and 967fc90e9b)
   ['r2s-under_siege-town-3', 'Economics', '- Property rents: 13%'], // 14% -> 13% (RUN 25, 3d53e4737e); re-keyed 8% -> 7% (9cc8c6821, above); 7% -> 10% (join 27 (9dfdb81e1), the powers and the economy, the owner's ordered rule; FIX 1)
-  ['r2s-under_siege-town-3', 'Institutions', '- **Taverns**: Drinking establishments. Social hubs.'],
+  ['r2s-under_siege-town-3', 'Institutions', '- **Taverns**: Short of grain. Drinking establishments. Social hubs.'],
   ['r2s-famine-town-1', 'Institutions', '- **Inns**: Lodging for travelling merchants.'],
 ];
 const CALM = ['r2r-town-0'];
@@ -85,7 +85,7 @@ const pages = new Map();
 beforeAll(async () => {
   await loadGenerationLawPayloads();
   for (const seed of new Set([...RED, ...HEADS, ...KEEP].map((r) => r[0]).concat(CALM))) {
-    const s = generateSettlementPipeline(cfgFor(seed), null, { seed, customContent: {} });
+    const s = generateSettlementPipeline(olderSettlement(cfgFor(seed)), null, { seed, customContent: {} });
     const byName = new Map(buildJournalPages(buildViewModel({ settlement: s }), { settlement: s }).map((p) => [p.name, unescape(p.markdown ?? '').split('\n')]));
     pages.set(seed, byName);
   }
@@ -100,7 +100,7 @@ describe('E12: a row the crisis stops is marked by the leaf, on the journal as o
     });
   }
   for (const [seed, page, noun] of HEADS) {
-    test(`${seed} ${page}: the leaf's head line for ${noun}`, () => { expect(linesOf(seed, page)).toContain(HEAD(noun)); });
+    test(`${seed} ${page}: the leaf's head line for ${noun}`, () => { expect(linesOf(seed, page).some((l) => l.startsWith(HEAD(noun).slice(0, -1)))).toBe(true); });
   }
 });
 

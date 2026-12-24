@@ -83,21 +83,16 @@ const PRIORITY_LEVELS = Object.freeze(PRIORITY_BANDS.map((band) => Object.freeze
 })));
 
 /**
- * Supply-chain status — the states the SupplyChainsPanel shows on every chain chip
- * (src/components/new/SupplyChainsPanel.jsx STATUS). Readings paraphrase the canonical
- * status meanings authored as comments in src/domain/supplyChainState.js (honesty gate:
- * lifted, not invented; em-dash-free). No chain is ever shown as broken, so it has no entry.
+ * The states a supply chain can print (`domain/display/supplyShown.js :: chainLineShown`), all of them and no other; a good stands for
+ * the one a chain names ("Short of iron"). Held to that file by tests/domain/display/supplyShown.test.js.
  * @type {ReadonlyArray<BandLevel>}
  */
 const CHAIN_STATUS_LEVELS = Object.freeze([
   { name: 'Magically sustained', reading: 'Magic makes up for what the chain lacks.' },
-  { name: 'No supplier',         reading: 'The chain needs a good that nothing here makes and nothing brings in.' },
-  { name: 'On a substitute',     reading: 'The chain runs on a stand-in for the source it wants. It holds while the stand-in does.' },
   { name: 'Running',             reading: 'The chain has all it needs.' },
-  { name: 'Strained',            reading: 'The chain still runs, but not on all it needs.' },
-  { name: 'Supplier in trouble', reading: 'The chain still runs, but a chain that supplies it is disrupted.' },
-  { name: 'Supply disrupted',    reading: 'The chain is producing below its normal output.' },
-  { name: 'Trade dependent',     reading: 'The chain runs on a good that is brought in. A closed road, a siege or a blockade would disrupt its supply.' },
+  { name: 'Short of a good',     reading: 'The chain has some of the good it needs, but too little.' },
+  { name: 'Stopped for lack of a good', reading: 'The chain has none of the good it needs, so no work is done.' },
+  { name: 'Trade dependent',     reading: 'The chain works on a good that is brought in from outside.' },
   { name: 'Transit',             reading: 'The goods pass through the settlement and are not made here.' },
 ]);
 
@@ -229,9 +224,9 @@ const LADDER_META = Object.freeze([
   { id: 'food-security', concept: 'Food security', tab: 'economy', anchor: 'economy', levels: FOOD_SECURITY_LEVELS,
     blurb: 'How well a settlement is fed: what it grows, what it brings in and what magic adds, against what it needs. A famine or a severe shortage holds prosperity down, however strong the trade.' },
   { id: 'stability', concept: 'Health', tab: 'stress', anchor: 'stress', category: 'stability-band',
-    blurb: 'Your Library gives each settlement one word for its health. It follows the worst of four things: how well the settlement takes a blow, unrest inside it, danger outside it, and shortage.' },
+    blurb: 'Every settlement you save has one word for its health. It weighs five things: crime, prosperity, the ruler’s legitimacy, defence against the dangers of the region, and food. The weakest counts most. A crisis lowers it, and no settlement in a crisis is Stable.' },
   { id: 'strain', concept: 'Foundations', tab: 'stress', anchor: 'stress', category: 'strain-band',
-    blurb: 'The sixteen things a settlement stands on, as its Foundations page shows them. Thirteen carry one of five marks, from strong to collapsed; food security, public legitimacy and criminal opportunity have marks of their own.' },
+    blurb: 'The things a settlement stands on, as its Foundations page shows them. Most carry one of these five marks; food security, public legitimacy and criminal opportunity have marks of their own.' },
   { id: 'severity', concept: 'Severity', tab: 'stress', anchor: 'stress', category: 'severity',
     blurb: 'How hard a crisis strikes when you bring it on a settlement.' },
   { id: 'magnitude', concept: 'Grain relief', tab: 'stress', anchor: 'stress', category: 'magnitude',
@@ -239,7 +234,7 @@ const LADDER_META = Object.freeze([
   { id: 'safety', concept: 'Safety', tab: 'stress', anchor: 'stress', levels: SAFETY_LEVELS,
     blurb: 'How safe daily life is: how strong the law is against the criminals. In a crisis the word can be the crisis’s own, such as Tense or Quarantined.' },
   { id: 'defense-readiness', concept: 'Defence', tab: 'stress', anchor: 'stress', levels: DEFENSE_READINESS_LEVELS,
-    blurb: 'How ready a settlement was for each of five threats when it was forged: beasts and monsters, invasion and war, internal security, economic survival, and disasters and famine.' },
+    blurb: 'How ready a settlement is for each of five threats: beasts and monsters, invasion and war, internal security, economic survival, and disasters and famine.' },
   { id: 'legitimacy', concept: 'Public legitimacy', tab: 'power', anchor: 'power', levels: LEGITIMACY_LEVELS,
     blurb: 'How far the people accept whoever rules, out of 100. It is built from prosperity, safety, defence and food, and it falls when other powers outrank the one that rules.' },
   { id: 'capture', concept: 'Crime and the hall', tab: 'power', anchor: 'power', category: 'capture-rung',

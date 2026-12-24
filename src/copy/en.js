@@ -75,7 +75,7 @@ export const en = Object.freeze({
     // THE SCREEN'S WORDS RULED BY THE CHAIR ON THE OWNER'S QUESTION (CURES LOOK 3, unit (27), 10:18 UTC on 2026-12-16): the fresh
     // line names the day's allowance ({n}, the counter's own cap of full forges, never typed; the noun from v2's two town forms); the
     // note's {signin} is drawn as a link that opens the sign-in pop-up (HomeHero splits the sentence round it).
-    ctaSubline: 'No account needed: {n} {towns} a day, kept in this browser.',
+    ctaSubline: 'No account needed: {n} {towns} a day, kept in this browser for {hours} hours.',
     note:       'To choose any size, {signin}.',
     noteSignin: 'sign in',
     // ── Two-voice rewrite ───────────────────────────────────────────────
@@ -269,6 +269,7 @@ export const en = Object.freeze({
     // window is a scannable spec, so a digit is acceptable there.
     magic: {
       sent: 'Check {email} for a sign-in link. It works for one hour, and keeps you signed in on the device where you open it.',
+      sentAgain: 'The link was sent again.',
     },
     // Post sign-up email verification close. {email} is interpolated.
     // These power the /verify-email link-landing page, a thin status surface
@@ -363,9 +364,9 @@ export const en = Object.freeze({
       oauthFailed:      'Sign-in did not complete. Try again.',
       // The check that a person is there (lib/humanCheck.js), read only where it is on: its token refused, and its
       // script kept out. `{ways}` is the other ways in that the form draws.
-      humanCheck:       'The check that you are a person did not finish. Try again.',
-      humanCheckBlocked: 'Your browser or network blocks the check against bots (challenges.cloudflare.com). Allow it and press “Try again”.',
-      humanCheckBlockedWays: 'Your browser or network blocks the check against bots (challenges.cloudflare.com). Allow it and press “Try again”, or sign in with {ways}.',
+      humanCheck:       'The check against bots did not finish. Try again.',
+      humanCheckBlocked: 'The check against bots did not finish. Press “Try again”. If your browser or network blocks challenges.cloudflare.com, allow it first.',
+      humanCheckBlockedWays: 'The check against bots did not finish. Press “Try again”, or sign in with {ways}. If your browser or network blocks challenges.cloudflare.com, allow it first.',
     },
     // Under the press "Create account": the two slots are links, so the sentence stands in four parts.
     legal: {
@@ -434,7 +435,7 @@ export const en = Object.freeze({
     // by address, and behind a shared address other people can spend the limit.
     engineRateLimited: {
       rubric: 'Forge limit reached',
-      body:   'Too many settlements were forged from here. Wait a while, then forge again.',
+      body:   'Wait a while, then forge again.',
     },
     // Without an account: this address's number for the day, or the one count of everybody together, is used up (or that count is
     // closed). Signing in cures each: an account is counted by itself.
@@ -479,6 +480,11 @@ export const en = Object.freeze({
     rerollFailed: {
       rubric: 'Not regenerated',
       body:   'The settlement is unchanged. Try again.',
+    },
+    // The same act where the person's session has ended: trying again alone meets the same refusal.
+    rerollSignedOut: {
+      rubric: 'Not regenerated',
+      body:   'You are signed out. Sign in, then try again.',
     },
     // No price: the admin panel is not sold, so this sentence must not read as an
     // upgrade prompt. It says whose page it is; StaffOnlyPage ends it with one link
@@ -576,7 +582,7 @@ export const en = Object.freeze({
       cartographer: {
         name:        'Cartographer',
         priceLabel:  '$5.99',
-        priceSub:    'per month',
+        priceSub:    'a month',
         tagline:     'For a DM running a campaign.',
         cta:         'Subscribe',
         // NOTE: size is FREE (free accounts reach metropolis), so "capital size"
@@ -585,7 +591,7 @@ export const en = Object.freeze({
         // The first three are the lines a visitor reads on Forge (AnonTierTeaser.jsx).
         features: [
           'Unlimited saved settlements',
-          'Campaigns: link settlements into one Realm',
+          'Campaigns',
           '30 credits every month',
           'Custom content',
           'Import settlements from the Gallery',
@@ -995,7 +1001,7 @@ export const en = Object.freeze({
     emptyFilteredBody: 'No settlements match.',
     // "Only yours" and "Only private links" with nothing of one's own to show; a phone, which does not share, prints `emptyMine` alone.
     emptyMine:    'You have shared no settlements yet.',
-    emptyMineHow: 'Share one from its page, under Community, Sharing.',
+    emptyMineHow: 'Share one from its page, under “Community”, “Sharing”.',
     emptyPrivate: 'None of your settlements has a private link.',
     clearFilters: 'Clear filters',
     // A search or filters that find nothing: the one act clears both (GalleryList), named by its result (STRICT D, D67).
@@ -1006,7 +1012,7 @@ export const en = Object.freeze({
     backToList:   'Back to the Gallery',
     // What hiding does, said once on every screen where a share's eyes are set (the share veil's bar, the
     // fourteenth chair's record; adopted by the sixteenth chair, the owner's veto on wordings standing).
-    hidingIsNotProtection: 'A person, institution, power, past event or tension you hide keeps its name on the page. Someone who inspects the data may still find the rest.',
+    hidingIsNotProtection: 'A person, institution, power, past event or tension you hide keeps its name on the page.',
   },
 
   // ── The page not found (NOT FOUND 1, units (n1) and (n2); the owner's word of 2026-12-16, which replaces the
@@ -1094,12 +1100,13 @@ export const en = Object.freeze({
     referredByPlaceholder: 'SF-XXXXXXX',
     referredByRecord:      'Record referral',
     referredByRecording:   'Recording…',
-    referralRecorded:      'Referral recorded. The reward follows when you pay for your first month. If a code makes that month free, there is no reward.',
+    referralRecorded:      'Referral recorded. When you pay for your first month, your next one is free. If a code makes the first month free, the next one is not.',
     referralSelf:          'That is your own account ID. The referral was not recorded.',
     referralUnknown:       'No account has that ID. The referral was not recorded.',
     referralAlready:       'A referral is already recorded on this account.',
     referralCap:           'That account has reached its referral limit. The referral was not recorded.',
     referralInactive:      'This account is not active, so the referral was not recorded.',
+    referralTooMany:       'The referral was not recorded. Try again in an hour.',
     referralFailed:        'The referral was not recorded. Try again.',
   },
 
@@ -1156,7 +1163,7 @@ export const en = Object.freeze({
     commentsMoreFail:  'More comments did not load. Try again.',
     commentPostFail:   'The comment was not posted. Try again.',
     commentTooMany:    'The comment was not posted: too many this hour. Try again later.',
-    commentPaused:     "You can't comment until your ticket {ticket} is resolved. It's in your account, under \u201cSupport\u201d.",
+    commentPaused:     "You cannot comment until your ticket {ticket} is resolved. It is in Account, under “Support”.",
     replyPostFail:     'The reply was not posted. Try again.',
     replyUnread:       'Your reply was posted. Reload the page to see it.',
     commentDeleteFail: 'The comment was not deleted. Try again.',
@@ -1283,6 +1290,9 @@ export const en = Object.freeze({
     pageHint:     'Page',
     goTo:         'Go to {label}',
     emptyNoMatch: 'No page, settlement or NPC by that name.',
+    // Before the Library is read, no search answers with a no.
+    libraryLoading: 'Opening the Library…',
+    libraryFailed: 'The Library did not load. Check your connection, then reload the page.',
   },
 
   // ── Verb registry (P124 / C-1) ───────────────────────────────────────────
@@ -1769,7 +1779,7 @@ export const en = Object.freeze({
   accountFaq: {
     creditGrant: {
       q: 'What do credits pay for?',
-      a: 'Narrations and the Surveyor’s tasks. Each shows its price before you run it. Credits come with Cartographer each month, and packs are sold on the Pricing page.',
+      a: 'Narrations and the Surveyor’s tasks. Each shows its price before you run it. Credits come with Cartographer each month, and packs are on the Pricing page.',
     },
     cancelAnytime: {
       q: 'Can I cancel my subscription?',
@@ -1781,7 +1791,7 @@ export const en = Object.freeze({
     },
     founderLifetime: {
       q: 'What is a Founder chair?',
-      a: 'A place in the credits and Cartographer’s features, with no renewal. The Founders’ Hall holds {seats} chairs, given by invitation. Ask for one by letter in the Hall.',
+      a: 'A place in the Founders’ credits and Cartographer’s features, with no renewal. The Founders’ Hall holds {seats} chairs, given by invitation. Ask for one by letter in the Hall.',
     },
     galleryPrivacy: {
       q: 'Is my settlement private when I save it?',
@@ -1789,7 +1799,7 @@ export const en = Object.freeze({
     },
     aiOrSim: {
       q: "Does SettlementForge use AI to write my settlement?",
-      a: 'Not unless you narrate it. A settlement’s population, powers, supply chains, and hooks are worked out without AI. Narrating is optional, spends credits, and writes the prose with AI.',
+      a: 'Only when you narrate it. Its population, powers, supply chains and hooks are worked out from the conditions you set. Narrating is optional, spends credits, and writes the prose with AI.',
     },
   },
 

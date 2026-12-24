@@ -14,8 +14,9 @@ const CUT_AT_FRONT = /^(?:tis|twas|til|em|s)\b/i;
  * @returns {string}
  */
 export function curly(text) {
-  if (typeof text !== 'string' || !text.includes("'")) return text;
-  return text.replace(/'/g, (_mark, /** @type {number} */ at, /** @type {string} */ all) => {
+  if (typeof text !== 'string' || !/['"]/.test(text)) return text;
+  const said = text.replace(/"/g, (_mark, /** @type {number} */ at, /** @type {string} */ all) => ((at === 0 || /[\s([\u2018\u2014']/.test(all[at - 1])) && /[^\s.,;:!?)\]]/.test(all[at + 1] || '') ? '\u201C' : '\u201D'));
+  return said.replace(/'/g, (_mark, /** @type {number} */ at, /** @type {string} */ all) => {
     const before = at === 0 ? ' ' : all[at - 1];
     const opens = /[\s([\u201C\u2014"]/.test(before) && /[A-Za-z0-9]/.test(all[at + 1] || '') && !CUT_AT_FRONT.test(all.slice(at + 1));
     return opens ? '\u2018' : '\u2019';

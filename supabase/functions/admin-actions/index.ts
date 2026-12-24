@@ -219,6 +219,12 @@ function operatorMessageTemplate(
   return { template, messageClass: registeredClass };
 }
 
+/** The foot of a mail about a ticket: where it is read and answered, and who writes. */
+const TICKET_FOOT = () =>
+  `Read and reply in Account, under Support:\n${
+    (Deno.env.get("CLIENT_URL") || "https://settlementforge.com").replace(/\/$/, "")
+  }/account?section=support\n\nSettlementForge`;
+
 const OPERATOR_MESSAGE_RPCS = Object.freeze({
   direct: "create_operator_direct_message",
   queueBroadcast: "queue_operator_broadcast",
@@ -1950,7 +1956,7 @@ export async function handleAdminActions(
               ownerId,
               `Update on your support ticket ${ticketRow?.ticket_number ?? ""}`,
               `${NOTIFY_STATES[status]}${auditReason ? `\n\nNote: ${auditReason}` : ""}\n\n` +
-              `Read and reply in Account, under Support.`,
+              TICKET_FOOT(),
             );
           }
         }
@@ -1981,7 +1987,7 @@ export async function handleAdminActions(
             notified = await notifyTargetEmail(
               ownerId,
               `New reply on your support ticket ${ticketRow?.ticket_number ?? ""}`,
-              `Support replied to your ticket.\n\nRead and reply in Account, under Support.`,
+              `Support replied to your ticket.\n\n${TICKET_FOOT()}`,
             );
           }
         }

@@ -122,8 +122,9 @@ describe('TOWN WEIGHT 2: the rule of weight in the simulator\'s run', () => {
       // SIGNED BY THE SEAT (DIAL 1, 2026-12-22): the governments' record joined them (ONE 11, 11fcdc5a7b): the ruler's place read from it
       // RE-AIMED (DIAL 3, 2026-12-23): the one reader of what a criminal power is joined them (13d84f914e); it draws nothing
       // SIGNED BY THE SEAT (CRIME 4, step (iv) c): the defence profile's one writer and the standing keep joined them
+      // RE-AIMED 2026-12-24 (RANKS D): the unity of a power's people joined them (people/unity.js), which draws nothing either
       '../data/criminalPowerTuning.js', '../domain/crimeSignal.js', '../domain/facts/keep.js', '../domain/seat/governmentRecord.js', '../domain/townEdit/townWeight.js', './defenseGenerator.js', './economy/criminalPower.js', './economy/incomeLineSiblings.js', './economy/incomeShares.js',
-      './economy/prosperity.js', './narrativeGenerator.js', './pipeline.js', './safetyLineTruth.js',
+      './economy/prosperity.js', './narrativeGenerator.js', './people/unity.js', './pipeline.js', './safetyLineTruth.js',
     ]);
   });
 

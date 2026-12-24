@@ -20,7 +20,7 @@ import { foodwaysLineOf } from '../../domain/foodways.js';
 import { factsOf } from '../../domain/facts/factsOf.js';
 import { architecturalDetailRefused, resolveCultureProfileKey } from '../../data/cultureProfiles.js';
 import { foodWordPrinted } from '../../domain/display/townText.js'; import { foodWordShown } from '../../domain/display/foodWordShown.js';
-import { cultureOnPage } from '../lib/cultureOnPage.js';
+import { cultureOnPage } from '../lib/cultureOnPage.js'; import { crisisNamePrinted } from '../../domain/display/crisisNamePrinted.js';
 import { cultureScopeLine } from '../../domain/summary/settlementQuickGuide.js';
 import { deriveDailyLifeSlot, DAILY_LIFE_EMPTY_SLOT_TEXT, DAILY_LIFE_PAGE_SLOTS } from '../../domain/dailyLife.js';
 
@@ -41,7 +41,7 @@ export function IdentityDailyLife({ settlement, chapter = null, narrativeMode, v
   const facts = [
     foodWord ? `Food security: ${statusCase(foodWordPrinted(foodWord.label))}` : null,
     id.tradeAccess ? `Trade route: ${tokenCase(humanize(id.tradeAccess))}` : null,
-    a.activeStress?.length > 0 ? `Active crisis: ${orderByName(a.activeStress.map((s) => tokenCase(humanize(String(s)))), (w) => w).join(', ')}` : null,
+    a.activeStress?.length > 0 ? `${a.activeStress.length > 1 ? 'Active crises' : 'Active crisis'}: ${orderByName(a.activeStress.map((s) => { const said = crisisNamePrinted(String(s)); return said === String(s) ? tokenCase(humanize(said)) : said; }), (w) => w).join(', ')}` : null,
   ].filter(Boolean).join(' · ');
 
   return (
@@ -82,9 +82,6 @@ export function IdentityDailyLife({ settlement, chapter = null, narrativeMode, v
       {(dailyLines.length > 0 || d.hasPassages) && (
         <View style={{ marginTop: space.sm }}>
           <HairRule />
-          <Text style={{ ...type.label, color: accent, fontSize: pt['8'], marginBottom: 3 }}>
-            Daily life
-          </Text>
           {dailyLines.map((line, i) => (
             <Text key={`dl-${i}`} style={{ ...type.prose, fontSize: pt['9.5'], marginBottom: space.xs }}>
               {line}

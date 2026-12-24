@@ -76,12 +76,14 @@ export function usePairChoice({ saveId, address, record }) {
       const saved = list(base, String(id));
       const of = saved && [pair.key, 'from', 'to'].every((key) => pick[key] === saved[key]) ? '' : `${pick.from}>${pick.to}::${pick[pair.key]}`;
       lay({ pick, base, town, address: `card:${pair.card}:${now}`, of, told: toldOf(done, itself, base, town, summary), working: false, refused: held.current.refused });
-    }).catch(() => { drop(); lay({ ...NONE, refused: { code: 'page_unavailable' } }); });
+    }).catch(() => { drop(); lay({ ...NONE, refused: { code: 'refused' } }); });
     return line.current;
   }, [drop, get, set, saveId, id, lay, pair, list]);
 
   const from = state.base ?? record;
   const choices = useMemo(() => (list && id && from ? list(from, id, state.pick ?? {}) : null), [list, id, from, state.pick]);
+  /** The kind the saved card has: grey while another stands in its place. */
+  const own = useMemo(() => (list && id && from && pair ? list(from, id, {})?.[pair.key] ?? null : null), [list, id, from, pair]);
   const card = useMemo(() => (choices && pair ? partAt(state.town ?? record, state.address ?? address)?.part ?? null : null), [choices, pair, state.town, record, state.address, address]);
   const between = useMemo(() => (card && pair ? pair.between(card) : null), [card, pair]);
 
@@ -114,5 +116,5 @@ export function usePairChoice({ saveId, address, record }) {
     return { ok: /** @type {const} */ (false), address: to };
   }, [address, get, set, lay, work]);
 
-  return choices && pair ? { pair, between, choices, choose, rest, wake, save, changed: !!state.pick, town: state.town, address: state.address, of: state.of, told: state.told, working: state.working, refused: state.refused } : null;
+  return choices && pair ? { pair, between, choices, own, choose, rest, wake, save, changed: !!state.pick, town: state.town, address: state.address, of: state.of, told: state.told, working: state.working, refused: state.refused } : null;
 }

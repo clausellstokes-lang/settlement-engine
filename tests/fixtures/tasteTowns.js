@@ -106,9 +106,11 @@ export const INTERESTED_TOWNS = Object.freeze([
     // rate-15-0 -> rate-3-0 on 2026-12-23 (DIAL 7, the tuning deals the towns again): rate-15-0's treasury is kept by its Weekly
     // market now, and rate-3-0's by its Town hall. THE RULE OF CHOICE, unchanged: the first rateGrid town cell, uncaptured, a town,
     // interested on nothing, its Town hall keeping the treasury: rate-3-0 (index 12; random_trade/random_threat/arabic/riverside).
-    seed: 'rate-3-0',
+    // rate-3-0 -> rate-3-1 on 2026-12-24 (GOODS 2: every service is rolled on its own key, orders 103, 109 to 118): rate-3-0's Town
+    // hall collects no tax now, so nobody keeps its treasury. THE RULE OF CHOICE, unchanged: rate-3-1 (index 13; random_trade/random_threat/norse/desert).
+    seed: 'rate-3-1',
     config: Object.freeze({
-      settType: 'town', tradeRouteAccess: 'random_trade', monsterThreat: 'random_threat', culture: 'arabic', terrainOverride: 'riverside',
+      settType: 'town', tradeRouteAccess: 'random_trade', monsterThreat: 'random_threat', culture: 'norse', terrainOverride: 'desert',
     }),
   }),
 ]);

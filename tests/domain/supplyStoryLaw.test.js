@@ -72,6 +72,7 @@ import { hasTradeRouteConnection } from '../../src/domain/tradeRouteSemantics.js
 import { birthPicksOn, generateResourceAnalysis, importsBroughtAtBirth, resolveNearbyCommodities } from '../../src/generators/resourceGenerator.js';
 import { getTerrainType } from '../../src/generators/terrainHelpers.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
+import { olderSettlement } from '../helpers/olderSettlement.js'; // what these pages say of a lack is read from the facts
 
 await loadGenerationLawPayloads();
 
@@ -102,7 +103,7 @@ const configOf = (seed) => {
 };
 const towns = new Map();
 /** @param {string} seed @returns {any} */
-const town = (seed) => { if (!towns.has(seed)) towns.set(seed, generateSettlementPipeline(configOf(seed), null, { seed, customContent: {} })); return towns.get(seed); };
+const town = (seed) => { if (!towns.has(seed)) towns.set(seed, generateSettlementPipeline(olderSettlement(configOf(seed)), null, { seed, customContent: {} })); return towns.get(seed); };
 
 /** @param {unknown} x an import or a word: its bracketed reason struck, lower case */
 const struck = (x) => String(x ?? '').replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
@@ -115,8 +116,8 @@ const connectedIn = (s) => hasTradeRouteConnection(String(s.config?.tradeRouteAc
 /** The source houses of a town with their stories. @param {any} s */
 const storiesOf = (s) => liveInstitutions(s).filter((i) => !!i && typeof i.name === 'string' && !i.isCustom && Object.prototype.hasOwnProperty.call(SOURCE_GROUNDS, idOfHouse(i)))
   .map((inst) => ({ inst, id: idOfHouse(inst), story: sourceStoryOf(s, inst, resourceShortageImport) }));
-/** The noun the gap line names for a word ("Timber" -> timber). @param {string} line */
-const gapGood = (line) => /^No (.+?) reach(?:es)? /.exec(line)?.[1] ?? '';
+/** The goods a gap line names ("Short of timber and iron: the shipyard."). @param {string} line */
+const gapGoods = (line) => (/^Short of (.+?): /.exec(line)?.[1] ?? '').split(/, | and /).filter(Boolean);
 
 /** The besieged buyers the law read (its anchor). */
 const besiegedBuyers = { n: 0 };
@@ -142,7 +143,8 @@ function lawInstances(seed, s) {
     }
     if (story.story === 'idle') {
       if (!short.has(inst.name)) bad('L1 idle, unmarked', inst.name);
-      if (!/Short of /.test(mark)) bad('L1 idle, no short mark on its card (AMENDMENT 2 (B))', inst.name);
+      if (!/Short of | by the siege\.$/.test(mark)) bad( // a siege's mark stands first and alone (the owner's number 124, 2026-12-24)
+        'L1 idle, no short mark on its card (AMENDMENT 2 (B))', inst.name);
       if (!TAKERS.has(id) && RUNS_ON_BOUGHT[id] && listHolds(s, RUNS_ON_BOUGHT[id])) bad('L1 idle, its word on the imports', inst.name);
       if (story.ground && !depleted.has(story.ground)) bad('L1 idle, its ground not under Depleted', inst.name);
       if (!story.ground) bad('L2 never had it and buys nothing', inst.name);
@@ -185,14 +187,9 @@ function lawInstances(seed, s) {
     if (answer === 'missing') bad('L1 besieged buyer, its word bought and its input missing', inst.name);
     else if (houseDependenceOf(inst).includes(INPUT) && !/siege/.test(rowMarkText(s, 'house', inst) || '')) bad(`L1 besieged buyer, its word bought (${answer}) and no siege mark`, inst.name);
   }
-  // the pair: no gap line names a good beside the import of that same good's word
-  // (a taker on its used-up ground is worked out whatever the town buys for its buyers, BR4: its gap line is followed by its
-  // worked-out line, and that pair is true)
-  for (const line of lines) {
-    const good = gapGood(line);
-    const house = /^No .+? reach(?:es)? (.+)\.$/.exec(line)?.[1] ?? '';
-    const workedOut = !!house && lines.some((l) => l.startsWith(`${house.charAt(0).toUpperCase()}${house.slice(1)} is worked out.`));
-    if (good && !workedOut && (s.economicState?.primaryImports || []).some((/** @type {unknown} */ x) => struck(x) === good)) bad(`L1 "${line}" beside its import`, good);
+  // the pair: on a road that nothing shuts, no line calls short a good that comes in (a maltster, who works a surplus alone, is short wherever the food line is)
+  if (!besiegedIn(s) && connectedIn(s)) for (const line of lines) if (!/the maltster/.test(line)) for (const good of gapGoods(line)) {
+    if ((s.economicState?.primaryImports || []).some((/** @type {unknown} */ x) => struck(x) === good)) bad(`L1 "${line}" beside its import`, good);
   }
   return out;
 }
@@ -364,7 +361,7 @@ describe('BIRTH-2: the seed picks the supply story; every part of the page tells
     expect(SAMPLE.length, 'towns with an implied ground').toBe(12);
     expectNoSeedFailures(collectSeedFailures(SAMPLE, (seed) => {
       const a = town(seed);
-      const b = generateSettlementPipeline(configOf(seed), null, { seed, customContent: {} });
+      const b = generateSettlementPipeline(olderSettlement(configOf(seed)), null, { seed, customContent: {} });
       const tell = (/** @type {any} */ s) => JSON.stringify({ g: [...impliedGroundsOf(s).states], v: ventureHouseOf(s), st: storiesOf(s).map((x) => [x.inst.name, x.story]) });
       expect(tell(b), `${seed}: the same story twice`).toBe(tell(a));
       // the birth's site over a frozen config: it writes no field of the record's land (no implied ground is stored)

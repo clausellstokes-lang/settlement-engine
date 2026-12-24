@@ -12,6 +12,8 @@ import { institutionAbsorbs } from '../../src/domain/townEdit/institutionAbsorbs
 import { crisisChoices } from '../../src/domain/townEdit/crisisChoices.js';
 import { goodChoices } from '../../src/domain/townEdit/goodFit.js';
 import { importChoices } from '../../src/domain/townEdit/houseGoods.js';
+import { PLACE_TERRAINS, resourceStateOf } from '../../src/domain/townEdit/placeFit.js';
+import { RESOURCE_DATA } from '../../src/data/goods/identity.js';
 import { rulerChoicesOf } from '../../src/domain/townEdit/rulerChoose.js';
 import { CARD_KINDS, VEIL_OVERRIDE_KEY } from '../../src/domain/display/galleryVeil.js';
 import { galleryMemberKey } from '../../src/domain/display/galleryMemberKey.js';
@@ -48,6 +50,8 @@ export function changesOf(settlement) {
     { kind: 'remove-export', label: labels(primaryExports)[0] },
     { kind: 'add-import', label: importChoices().find((l) => !labels(primaryImports).includes(l)) },
     { kind: 'remove-import', label: labels(primaryImports)[0] },
+    { kind: 'change-place', size: settlement.tier === 'city' ? 'town' : 'city', population: 2207, terrain: PLACE_TERRAINS.find((t) => t !== settlement.config.terrainType) },
+    { kind: 'change-resource', key: Object.keys(RESOURCE_DATA).find((key) => resourceStateOf(settlement.config, key) === 'none'), state: 'abundant' },
   ];
   return changes;
 }

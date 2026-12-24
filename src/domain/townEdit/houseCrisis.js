@@ -36,8 +36,8 @@
  * THE SECOND UNIT (TOWN HOUSE 5, the town chair's ruling of 04:26 UTC on 2026-12-19): 5. the difference between the
  * forge's landing of the houses' memberships (castPowers.js :: landMemberships's house half, `landingOf`) over the
  * town before the change and after it is applied, draw-free, each person so moved listed `landing_moved` (field
- * `memberships`); a membership the landing never gave (the floor) is never touched; each power whose members moved
- * closes up its ranks with no draw (`rank_closed`), a raised power taking first the forge's FLOOR 2 landmark; 6. a gone
+ * `memberships`); a membership the landing never gave (the floor) is never touched; everybody's place is worked out
+ * again by the one sum (`rank_closed`, generators/people/settleStanding.js); 6. a gone
  * power's mint (`power_dropped`) and a removed crisis's temporary person (`crisis_removed`; one that still serves another
  * crisis keeps it, its `crisisIds` changed) leave by the people's own removal (removePerson.js), each with its lines; a
  * refusal of the removal refuses the change; a structural person stays. `power_faces_not_made` is listed only for a
@@ -234,10 +234,8 @@ const memberOf = (p, power) => list(p.memberships).find((m) => String(m.power) =
 /**
  * THE MEMBERSHIPS' DIFFERENCE (the town chair's ruling of 04:26 UTC, (1)): for each house face, the powers its house's
  * landing gives after the change and not before join it (rank null), the powers it gave before and not after leave it;
- * every other membership as it stands (the floor). Then each power whose members moved closes up its ranks with no draw
- * (removePerson.js's R-6: by old rank, then the unranked in cast order, the first three), a power the change raised
- * taking first the forge's FLOOR 2 landmark (the highest-weight member whose largest share lands on it; ties by share,
- * then cast order). Changes the people in place.
+ * every other membership as it stands (the floor). Then everybody's place is worked out again by the one sum
+ * (generators/people/settleStanding.js). Changes the people in place.
  * @param {Rec} before the record before the change @param {Rec} settlement the record after, its powers worked
  * @returns {{ lines: DeltaLine[], landing: Map<string, Landed[]> }}
  */
@@ -245,13 +243,10 @@ function moveLanding(before, settlement) {
   const was = landingOf(before);
   const now = landingOf(settlement);
   const factions = list(rec(settlement.powerStructure).factions);
-  const raised = new Set(factions.map((f) => String(f.faction ?? '')).filter((n) => !list(rec(before.powerStructure).factions).some((f) => f.faction === n)));
   const veiled = new Set(factions.filter((f) => isVeiledPower(f) || stressPowerRowOf(settlement, f)?.veiled === true).map((f) => String(f.faction ?? '')));
   /** @type {Map<string, Map<string, string>>} */
   const causes = new Map();
-  const touch = (/** @type {string} */ id, /** @type {string} */ cause) => { if (!causes.has(id)) causes.set(id, new Map()); const c = /** @type {Map<string, string>} */ (causes.get(id)); if (!c.has('memberships')) c.set('memberships', cause); };
-  /** @type {Set<string>} */
-  const moved = new Set();
+  const touch = (/** @type {string} */ id, /** @type {string} */ field, /** @type {string} */ cause) => { if (!causes.has(id)) causes.set(id, new Map()); const c = /** @type {Map<string, string>} */ (causes.get(id)); if (!c.has(field)) c.set(field, cause); };
   const people = list(settlement.npcs);
   for (const p of people) {
     const inst = rec(p.institution);
@@ -264,33 +259,12 @@ function moveLanding(before, settlement) {
     const held = list(p.memberships);
     const kept = held.filter((m) => !lost.includes(String(m.power)));
     if (kept.length === held.length && !gained.length) continue;
-    for (const m of held) if (lost.includes(String(m.power))) moved.add(String(m.power));
-    for (const g of gained) moved.add(String(g.power));
     p.memberships = [...kept, ...gained.map((g) => ({ power: g.power, rank: null, share: Math.round(Number(g.share) * 10000) / 10000, veiled: veiled.has(String(g.power)) }))];
-    touch(String(p.id), 'landing_moved');
+    touch(String(p.id), 'memberships', 'landing_moved');
   }
-  const order = new Map(people.map((p, i) => [p, i]));
-  for (const power of moved) {
-    if (!factions.some((f) => f.faction === power)) continue;
-    const members = people.filter((p) => memberOf(p, power));
-    const rankOf = (/** @type {Rec} */ p) => rec(memberOf(p, power)).rank;
-    const ranked = members.filter((p) => typeof rankOf(p) === 'number').sort((x, y) => Number(rankOf(x)) - Number(rankOf(y)));
-    let line = [...ranked, ...members.filter((p) => !ranked.includes(p))];
-    if (raised.has(power)) {
-      const landed = (/** @type {Rec} */ p) => list(now.get(String(rec(p.institution).key ?? ''))).find((x) => x.power === power);
-      const landmark = members.filter((p) => rec(p.institution).kind === 'house' && landed(p)?.largest && landed(p)?.weight != null)
-        .sort((x, y) => (Number(landed(y)?.weight) - Number(landed(x)?.weight)) || (Number(landed(y)?.share) - Number(landed(x)?.share)) || (Number(order.get(x)) - Number(order.get(y))))[0];
-      if (landmark) line = [landmark, ...line.filter((p) => p !== landmark)];
-    }
-    line.forEach((p, i) => {
-      const rank = i < 3 ? i + 1 : null;
-      const ms = list(p.memberships);
-      const at = ms.findIndex((m) => String(m.power) === power);
-      if (ms[at].rank === rank) return;
-      ms[at] = { ...ms[at], rank };
-      p.memberships = ms;
-      touch(String(p.id), 'rank_closed');
-    });
+  // everybody's place by the one sum; a power the crisis raises has its own face still to come, and the ties are asked at the step's end
+  for (const id of settleStanding(settlement, people, list(settlement.relationships), { follow: false, speakers: false }).places) {
+    for (const field of ['memberships', 'importance', 'structuralRank']) touch(id, field, 'rank_closed');
   }
   settlement.npcs = people;
   /** @type {DeltaLine[]} */
@@ -530,3 +504,4 @@ export const removeCrisis = { kind: REMOVE_CRISIS, apply: (/** @type {Rec} */ s,
 
 /** What a crisis change reads of a working beyond WORKED_PARTS: the parts it may move, the crises, each institution's words, the history and the notes. */
 const CRISIS_READS = Object.freeze([...CRISIS_PARTS, 'stress', 'institutions', 'history', 'coherenceNotes']);
+import { settleStanding } from '../../generators/people/settleStanding.js';

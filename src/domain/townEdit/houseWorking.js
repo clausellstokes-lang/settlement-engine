@@ -100,6 +100,8 @@ const LAND = Object.freeze([
   ['nearbyResourcesCustom', 'nearbyResourcesCustom'], ['nearbyResourceDefinitions', 'nearbyResourceDefinitions'],
   ['nearbyResourceDefinitionsDepleted', 'nearbyResourceDefinitionsDepleted'],
 ]);
+/** What the simulator settles in the settings from the size, the road and the land. */
+export const SETTLED_KEYS = Object.freeze(['_isolationSupport', '_magicTradeOnly']);
 /** The last step before the one that decides who holds the seat (steps/powerEconomyReconcilePass.js). */
 const SEAT_STEP = 'economyReconcilePass';
 /** The steps that would draw the crises again. */
@@ -160,7 +162,8 @@ function workedAnew(settlement, roster, opts = {}) {
       if (name === 'generateNarratives' && tradeLists) Object.assign(eco, copy(tradeLists));
       else tradeLists = { primaryExports: copy(eco.primaryExports), primaryImports: copy(eco.primaryImports) };
     }
-    if (name === 'resolveResources') for (const [key, from] of LAND) if (config[from] !== undefined) ctx[key] = copy(config[from]);
+    // the land is the record's in both its homes of the working: most readers take it from the working's own settings
+    if (name === 'resolveResources') for (const [key, from] of LAND) if (config[from] !== undefined) { ctx[key] = copy(config[from]); rec(ctx.effectiveConfig)[key] = copy(config[key] ?? config[from]); }
     if (CRISIS_STEPS.includes(name) && (opts.crisisAdd || opts.crisisDrop)) {
       const base = Array.isArray(settlement.stress) ? settlement.stress : settlement.stress ? [settlement.stress] : [];
       const type = opts.crisisAdd || opts.crisisDrop;
@@ -246,6 +249,9 @@ export const UNIT_RULES = Object.freeze({
   crisisHolds: 'whole',
   'economicState.incomeSources': 'whole',
   'economicState.activeChains': 'whole',
+  // one working's prices, together (domain/supply/settlePrices.js)
+  'economicState.priceSteps': 'whole',
+  'economicState.offerSteps': 'whole', 'economicState.supplyMarks': 'whole',
   // three whose figures add up among themselves (REMOVING 1): a figure of the record beside one of the working is no sum
   'powerStructure.publicLegitimacy': 'whole',
   'economicState.foodSecurity': 'whole',
@@ -344,6 +350,13 @@ function takeKeyed(s, a, b, l, path, rawKey, out) {
       const bItem = bm.get(k);
       const aItem = am.get(k);
       if (am.has(k) && sameJson(aItem, bItem)) { next.push(item); continue; }
+      const repriced = path[0] === 'availableServices' && am.has(k) ? priceAlone(item, aItem, bItem) : null;
+      if (repriced) {
+        const field = rec(aItem).price === rec(bItem).price ? 'why' : 'price'; // the reason alone may change
+        out.push({ path: [...path, field], key: k, op: 'change', late: rec(item)[field] !== rec(lm.get(k))[field], institution: null });
+        next.push(repriced);
+        continue;
+      }
       out.push({ path, key: k, op: 'change', late: !sameJson(item, lm.get(k)), institution: institutionOf(bItem) });
       next.push(copy(bItem));
     } else if (am.has(k)) {
@@ -364,6 +377,16 @@ function takeKeyed(s, a, b, l, path, rawKey, out) {
     at += 1;
   }
   return next;
+}
+
+/**
+ * A stored service whose price alone the two workings differ on: its own row with the new price and its reason, so that whatever else it holds stays.
+ * @param {unknown} stored @param {unknown} first @param {unknown} second @returns {Rec | null} null: they differ on more
+ */
+function priceAlone(stored, first, second) {
+  const [{ price: _stored, why: _storedWhy, ...item }, { price: _first, why: _firstWhy, ...a }, { price, why, ...b }] = [rec(stored), rec(first), rec(second)];
+  if (!sameJson(a, b)) return null;
+  return price === undefined ? item : { ...item, price, ...(why === undefined ? {} : { why }) };
 }
 
 /** A record's two homes of conflicts, where it has them. @param {Rec} s @returns {Array<Rec[] | null>} */
@@ -489,18 +512,19 @@ let book = null;
  * @returns {Rec}
  */
 export function workTown(settlement, roster, { reads = [], ...opts } = {}) {
-  if (!book) return workedAnew(settlement, roster, opts);
+  if (!book) return withoutUnity(workedAnew(settlement, roster, opts)); // a step works on figures without the unity of the powers (placesAnew.js)
   const held = book;
   if (!held.short && held.at < held.answers.length) return copy(held.answers[held.at++]);
   if (held.short || !held.mayWork()) {
     held.short = true;
     throw new Error('the book of workings is short');
   }
-  const worked = workedAnew(settlement, roster, opts);
+  const worked = withoutUnity(workedAnew(settlement, roster, opts));
   /** @type {Rec} */
   const kept = {};
   for (const part of new Set([...WORKED_PARTS, ...reads])) if (worked[part] !== undefined) kept[part] = worked[part];
-  kept.config = { stressTypes: rec(worked.config).stressTypes }; // whether a crisis ended is read off a working (`goesWithItsPower`)
+  // whether a crisis ended is read off a working (`goesWithItsPower`), and what a changed place settles of its settings (placeChange.js)
+  kept.config = Object.fromEntries(['stressTypes', ...SETTLED_KEYS].map((key) => [key, rec(worked.config)[key]]).filter(([, value]) => value !== undefined));
   held.answers.push(copy(kept));
   held.at += 1;
   return kept;
@@ -524,3 +548,32 @@ export function withWorkings(answers, mayWork, run) {
     return { answer, short: mine.short, workings: mine.answers };
   } finally { book = was; }
 }
+
+// CHANGE PLACE (2026-12-24): a trouble's hooks on the finished record, and what the forge draws for the land alone
+export { dealTroubleHooks } from '../../generators/generateSettlementPipeline.js';
+/** Every list of the land in the worked settings. */
+export const LAND_LISTS = Object.freeze(['nearbyResources', 'nearbyResourcesNative', 'nearbyResourcesDepleted', 'nearbyResourcesNativeDepleted',
+  'nearbyResourcesCustom', 'nearbyResourceDefinitions', 'nearbyResourceDefinitionsDepleted']);
+const DRAWN = Symbol('the resources are drawn');
+/**
+ * What the forge draws for these settings on this settlement's seed: its own first steps, up to the one that settles the resources.
+ * @param {Record<string, any>} settlement @param {Record<string, any>} settings @returns {Record<string, any>} the lists of the land
+ */
+export function landDrawn(settlement, settings) {
+  /** @type {Record<string, any>} */
+  let lists = {};
+  try {
+    generateSettlementPipeline(structuredClone(settings), undefined, /** @type {any} */ ({
+      seed: String(settlement._seed ?? settlement.id), customContent: {},
+      onStep: (/** @type {string} */ name, /** @type {Record<string, any>} */ ctx) => {
+        if (name !== 'resolveResources') return;
+        lists = structuredClone(Object.fromEntries(LAND_LISTS.map((key) => [key, ctx[key] ?? []])));
+        throw DRAWN;
+      },
+    }));
+  } catch (stop) {
+    if (stop !== DRAWN) throw stop;
+  }
+  return lists;
+}
+import { withoutUnity } from '../../generators/people/unity.js';

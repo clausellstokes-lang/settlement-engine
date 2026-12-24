@@ -47,7 +47,7 @@ describe('the doors closed: "At war" and "Has deity" are neither drawn nor appli
   test('no "Filters" press, and none of the chips that wait', () => {
     const chips = toolbar();
     for (const word of ['At war', 'Has deity', 'Has neighbours', 'Pending edits', 'In crisis']) {
-      expectAbsentWithAnchor(chips, word, 'Saved', 'the Library bar, doors closed');
+      expectAbsentWithAnchor(chips, word, 'Not canon', 'the Library bar, doors closed');
     }
     expect(chips.filter((c) => c.startsWith('Filters'))).toEqual([]);
   });

@@ -23,6 +23,7 @@ const PUBLISHED_URL = 'https://example.supabase.co/storage/v1/object/public/gall
 const NEW_URL = 'https://example.supabase.co/storage/v1/object/public/gallery-images/owner-1/new-cover.jpg';
 
 vi.mock('../../../src/lib/imageUpload.js', () => ({
+  PICTURES_FULL: 'You have reached the most pictures an account can hold. Remove one to add another.',
   validateImageFile: vi.fn(() => ({ ok: true })),
   uploadGalleryCover: vi.fn(async () => ({ url: NEW_URL, path: 'owner-1/new-cover.jpg' })),
   removeGalleryCover: vi.fn(async () => {}),

@@ -55,7 +55,7 @@ test.describe('"CHANGE SETTINGS" ON A MADE DRAFT (S4 (i), ruling (A))', () => {
     await page.locator('nav[aria-label="Primary"]').getByRole('button', { name: 'Forge', exact: true }).filter({ visible: true }).first().click();
     await expect(page.locator('[data-question]').getByText('Leave this draft?')).toBeVisible();
     await expect(page.locator('aside.lk-dr .lk-dr__verbs--draft')).toHaveCount(1);
-    await page.getByRole('button', { name: 'Discard and start new' }).click();
+    await page.getByRole('button', { name: 'Discard draft' }).click();
     await expect(page.locator('.lk-dr__verbs--draft')).toHaveCount(0, { timeout: 15_000 });
     await page.getByRole('button', { name: 'Designer mode', exact: true }).click();
     await expect(page.getByRole('button', { name: 'Mining colony', exact: true })).toHaveAttribute('aria-pressed', 'true');

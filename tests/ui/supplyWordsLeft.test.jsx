@@ -1,15 +1,14 @@
 /**
  * @vitest-environment jsdom
  *
- * supplyDisruptedWord.test.jsx: THE OWNER'S WORD "SUPPLY DISRUPTED" ON EVERY SURFACE (LOOK LEDGER 10, unit W3; the owner's word
- * of 2026-12-12, "change "impaired" to "supply lines disrupted" or a more appropriate term", as the chair ruled it: E-130 point
- * 3, E-131 point 3 (b)). No printed form of the word family (impaired, impair, impairs, impairment) stands on any surface:
- *   (1) the minted look pages;
+ * supplyWordsLeft.test.jsx: THE WORDS THAT HAVE LEFT THE PAGES (the owner's words of 2026-12-12 and 2026-12-24, order 124). No printed form of
+ * "impaired", and none of "Supply disrupted", "Reduced", "Strained", "Supplier in trouble", "No supplier" and "On a substitute", stands on:
+ *   (1) the minted look pages ("impaired" alone: they are of their day);
  *   (2) the tabs as the app mounts them (Economics and its twin, Services, Institutions, the Outlook, the Supply Chains panel's
  *       rows), on the two fixture towns and three crisis towns, on the owner's page and on the players' page at rest;
- *   (3) the print's flow and chain cards, the Compendium's ladder and its Economy card, the one function's words;
- * and the new words stand where the old ones stood (a chip, a count, the siege's list). Each clause has a plant (STATE,
- * LOOK LEDGER 10, W3). The record keeps its token and its sentences: nothing here reads a stored byte as changed.
+ *   (3) the print's flow and chain cards, the Compendium's ladder and its Economy card;
+ * and the words of `supplyShown.js` stand where the old ones stood (a card, a count, the siege's list). The record keeps its token and its
+ * sentences: nothing here reads a stored byte as changed.
  */
 import React from 'react';
 import { act } from 'react';
@@ -33,13 +32,13 @@ import InstitutionsTab from '../../src/components/new/tabs/InstitutionsTab.jsx';
 import { ViabilityTab } from '../../src/components/new/tabs/ViabilityTab.jsx';
 import { ChainRow } from '../../src/components/new/SupplyChainsPanel.jsx';
 import { EconomyTab } from '../../src/components/compendium/CatalogTabs.jsx';
-import { chainCardOnPage } from '../../src/pdf/lib/crisisMarksOnPage.js';
+import { chainLineShown } from '../../src/domain/display/supplyShown.js';
 import { SupplyChainFlow } from '../../src/pdf/sections/SupplyChainFlow.jsx';
 import { COMPENDIUM_DATA } from '../../src/domain/compendium/generated/compendiumData.generated.js';
-import { LINE_WORDS } from '../../src/domain/display/supplyLineWord.js';
 import { IMPAIRED_LIST, stressEffectsShown } from '../../src/domain/display/impairedListShown.js';
 
 const OLD = /\bimpair/i;
+const LEFT = /\bimpair|suppl(?:y|ies) disrupted|\bdisrupted\b(?= *[|)])|\|(?:Reduced|Strained)\||\d+ reduced\b|Supplier in trouble|No supplier|On a substitute/i;
 const PAGES_DIR = resolve(process.cwd(), 'docs', 'samples', 'organic-craft');
 const birthFixture = (settType, seed) => generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType }), null, { seed, customContent: {} });
 /** A crisis town as the crisis tests birth it (tests/components/economicsChainStateUnderCrisis.test.jsx). */
@@ -125,7 +124,7 @@ beforeAll(async () => {
     surfaces.push({ at: `${name} / owner / supply chains panel`, text: nodesText(rows.container) });
     cleanup();
     surfaces.push({ at: `${name} / print / flow`, text: leaves(SupplyChainFlow({ chains, instNames: [], tier: T.tier, town: T })).join('|') });
-    surfaces.push({ at: `${name} / print / chain cards`, text: chains.map((c) => chainCardOnPage(c, T).word).join('|') });
+    surfaces.push({ at: `${name} / print / chain cards`, text: `|${chains.map((c) => { const line = chainLineShown(T, c); return line.mark ?? line.word; }).join('|')}|` });
   }
   const compendium = await mount(<EconomyTab />, null, 'owner');
   surfaces.push({ at: 'compendium / economy card', text: nodesText(compendium.container) });
@@ -140,34 +139,29 @@ describe('(1) THE MINTED LOOK PAGES print no form of the word', () => {
   });
 });
 
-describe('(2) THE TABS AS THE APP MOUNTS THEM print no form of the word, on both faces', () => {
+describe('(2) THE TABS AS THE APP MOUNTS THEM print none of them, on both faces', () => {
   test('Economics and its twin, Services, Institutions, the Outlook, the panel\'s rows, the print', () => {
     expect(surfaces.length).toBe(TOWNS.length * (2 * 5 + 3) + 1);
-    expect(surfaces.filter((s) => OLD.test(s.text)).map((s) => `${s.at}: ${s.text.match(new RegExp(`.{0,90}${OLD.source}.{0,40}`, 'i'))?.[0]}`)).toEqual([]);
+    expect(surfaces.filter((s) => LEFT.test(s.text)).map((s) => `${s.at}: ${s.text.match(new RegExp(`.{0,90}(?:${LEFT.source}).{0,40}`, 'i'))?.[0]}`)).toEqual([]);
   });
-  test('anchored: the new state word stands where the old one stood (a chip on the tab, the twin and the print)', () => {
-    const on = (re) => surfaces.filter((s) => re.test(s.at) && s.text.includes('|Supply disrupted|')).map((s) => s.at.split(' / ')[0]);
+  test('anchored: the siege\'s mark stands where the old word stood (the page, its twin and the print)', () => {
+    const on = (re) => surfaces.filter((s) => re.test(s.at) && /\|(?:Stopped|Curtailed) by the siege\.\|/.test(s.text)).map((s) => s.at.split(' / ')[0]);
     for (const tab of [/owner \/ economics$/, /owner \/ ledger$/, /print \/ chain cards$/]) expect(on(tab), String(tab)).toContain('rw3-metropolis-under_siege-1');
   });
-  test('anchored: a count says "disrupted", with "supply" standing in the head\'s own words or not at all', () => {
+  test('anchored: a head counts the states in the same words', () => {
     const heads = surfaces.filter((s) => /owner \/ (economics|ledger)$/.test(s.at)).map((s) => s.text.match(/Supply chains \(([^)]*)\)/)?.[1] || '');
-    expect(heads.some((h) => /\b\d+ disrupted$/.test(h))).toBe(true);
+    expect(heads.filter((h) => h && !/^\d+ (?:active|trade dependent|short|curtailed|scarce|stopped)(?:, \d+ (?:trade dependent|short|curtailed|scarce|stopped))*$/.test(h))).toEqual([]);
+    expect(heads.some((h) => /\d+ (?:curtailed|stopped)/.test(h))).toBe(true);
   });
 });
 
 describe('(3) THE WORDS THEMSELVES', () => {
-  // RE-AIMED 2026-12-22 (RUN 2, rows 617 and 1287): "Feeder disrupted" reads "Supplier in trouble", as the Compendium's list has it
-  test('the one function\'s words: "Supplier in trouble" in the old word\'s place', () => {
-    expect(Object.values(LINE_WORDS).filter((w) => OLD.test(w))).toEqual([]);
-    expect(LINE_WORDS.feederImpaired).toBe('Supplier in trouble');
-  });
   test('the Compendium\'s ladder and its generated data', () => {
     const ladder = COMPENDIUM_DATA.bandLadders.find((l) => l.id === 'chain-status');
-    expect(JSON.stringify(ladder)).not.toMatch(OLD); // anchored: the next line asserts the same ladder holds the new state
-    expect(ladder.levels.map((l) => l.name)).toContain('Supply disrupted');
-    expect(surfaces.find((s) => s.at === 'compendium / economy card').text).toMatch(/would disrupt its supply/);
+    expect(ladder.levels.map((l) => l.name)).toContain('Stopped for lack of a good');
+    expect(JSON.stringify(ladder)).not.toMatch(/impair|disrupt|Reduced|Strained|substitute/); // anchored: the line above asserts the same ladder holds the new state
   });
-  test('the siege\'s list on the Outlook and the print: "N institutions with supply disrupted by siege: ..." (W3b)', () => {
+  test('the siege\'s list on the Outlook and the print: "The siege has cut off these N institutions\u2019 supplies: ..."', () => {
     const lines = [];
     for (const { rec } of records) {
       for (const issue of rec.economicViability?.issues || []) {
@@ -177,6 +171,6 @@ describe('(3) THE WORDS THEMSELVES', () => {
       }
     }
     expect(lines.length).toBeGreaterThan(0);
-    expect(lines.filter((l) => !/^(1 institution|\d+ institutions) with supply disrupted by siege: .+\.$/.test(l))).toEqual([]);
+    expect(lines.filter((l) => !/^The siege has cut off (this institution|these \d+ institutions)\u2019s? supplies: .+\.$/.test(l))).toEqual([]);
   });
 });

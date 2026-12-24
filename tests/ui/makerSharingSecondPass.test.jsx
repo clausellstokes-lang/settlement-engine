@@ -46,7 +46,7 @@ describe('what a phone prints', () => {
     S.phone = true;
     S.status = { shared: false };
     await mount(NEW);
-    expect(form().textContent).toBe('This settlement is not shared.');
+    expect(form().textContent).toBe('This settlement is not shared. To share it, use a tablet or larger screen.');
   });
   const SAID = 'This settlement is not shared.';
   const REFUSED = { refused: true };
@@ -61,7 +61,7 @@ describe('what a phone prints', () => {
       S.phone = phone; S.status = status;
       await mount(save);
       expect(form().textContent.includes(SAID), phone ? 'a phone' : 'a desk').toBe(stands);
-      if (phone && stands) expect(form().textContent).toBe(SAID);
+      if (phone && stands) expect(form().textContent).toBe(`${SAID} To share it, use a tablet or larger screen.`);
       cleanup();
     }
   });
@@ -172,11 +172,11 @@ test('on a phone a part with nothing in it is not drawn, and an empty title is t
   S.phone = true;
   await mount({ ...PUBLIC, gallery_description: '<p><br></p>' });
   const labels = () => [...form().querySelectorAll('.ms-label')].map((e) => e.textContent);
-  expect(labels()).toEqual(['Who can see this', 'Hide all secrets', 'Let others import a copy', 'Gallery title']); // MEND 2 (I): the import's part is never empty
+  expect(labels()).toEqual(['Who can see this', 'Hide all secrets', 'Gallery title']);
   expect(form().querySelector('#ms-part-title').nextElementSibling.textContent).toBe('Zq Town');
   cleanup();
   await mount({ ...PUBLIC, gallery_title: 'T', gallery_summary: 'S', gallery_description: '<p>D</p>' });
-  expect(labels()).toEqual(['Who can see this', 'Hide all secrets', 'Let others import a copy', 'Gallery title', 'Summary', 'Description']);
+  expect(labels()).toEqual(['Who can see this', 'Hide all secrets', 'Gallery title', 'Summary', 'Description']);
 });
 
 test('the row\'s Actions list shuts when a line of it is pressed (231)', async () => {

@@ -9,14 +9,14 @@
  * nothing when there are none. One leaf, read by the screen (SubstrateTab) and by print
  * (SystemStateSnapshot), so the two can never disagree on the words.
  */
-import { orderByName } from './nameOrder.js';
+import { orderByName } from './nameOrder.js'; import { crisisNamePrinted } from './crisisNamePrinted.js';
 import { deriveAllActiveConditions } from '../activeConditions.js';
 import { archetypeForStressor } from '../conditionPromotion.js';
 import { STRESS_TYPE_META } from '../../data/stressTypesMeta.js';
 import { canonStressors } from '../canonicalAccessors.js';
 
 /** The names of the site's crises, as the sentence prints them (lower case). */
-const CRISIS_WORDS = new Set(Object.values(STRESS_TYPE_META).map((t) => t.label.toLowerCase()));
+const CRISIS_WORDS = new Set(Object.values(STRESS_TYPE_META).map((t) => String(crisisNamePrinted(t.label)).toLowerCase()));
 
 /**
  * The names of the record's own crises that promote to one archetype (conditionPromotion.js's one mapping), in the
@@ -46,7 +46,7 @@ export function activeConditionWords(settlement) {
     const fromCrisis = c?.triggeredAt?.sourceEventType === 'GENERATION' ? crisisNamesFor(settlement, String(c.archetype || '')) : [];
     const names = fromCrisis.length ? fromCrisis : [String(c?.label || c?.archetype || '')];
     for (const name of names) {
-      const word = name.trim().toLowerCase();
+      const word = String(crisisNamePrinted(name.trim())).toLowerCase();
       if (!word || seen.has(word)) continue;
       seen.add(word);
       out.push(word);

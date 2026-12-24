@@ -4,7 +4,7 @@ import Pill from '../../primitives/Pill.jsx';
 import InPlaceQuestion from '../../primitives/InPlaceQuestion.jsx';
 import { ActionLine } from '../../organic/ActionLine.jsx';
 import { BODY, CARD_HDR, GOLD_SOFT, GOLD_TXT } from '../../theme.js';
-import { MAIL_WORDS as W, blockWords, byNameWords, deleteWords, refusalWords, waitsWords } from '../../../copy/privateMessages.js';
+import { MAIL_WORDS as W, blockWords, byNameWords, deleteWords, blockedWords, refusalWords, waitsWords } from '../../../copy/privateMessages.js';
 import { accountDate } from '../../../lib/accountDates.js';
 import { usedTool } from '../../../lib/usage.js';
 import { GHOST_LINE } from '../accountTheme.js';
@@ -83,7 +83,6 @@ export default function MailConversation({ mail, readSiteMessage, open, act, mes
       usedTool('messages', 'blocked');
       setShown((/** @type {any} */ now) => ({ ...now, blocked: true, canWrite: false }));
       setAnswering(false);
-      setSaid({ words: W.blockedSaid });
       onBlocked();
     } catch (caught) {
       console.error('Nobody was blocked:', caught);
@@ -148,7 +147,7 @@ export default function MailConversation({ mail, readSiteMessage, open, act, mes
     );
   }
 
-  const cannot = shown.blocked || paused ? null
+  const cannot = shown.blocked ? blockedWords(shown.name) : paused ? null
     : shown.waits ? waitsWords(shown.name)
       : !shown.canWrite ? refusalWords(messagesOn === false ? 'mail_off' : 'mail_closed') : null;
   return (

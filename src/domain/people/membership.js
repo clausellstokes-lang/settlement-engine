@@ -131,3 +131,10 @@ export function structuralStandingOf(card, powerOrder = []) {
   const standing = rank === 1 ? STANDING.head : (rank === 2 || rank === 3) ? STANDING.inner : STANDING.member;
   return { standing, power: first.power, rank };
 }
+
+/**
+ * The powers in which the maker gave this person their place by hand: kept beside the memberships (`handPlaces`), so that no reckoning of
+ * the places moves it (generators/people/standing.js). @param {unknown} memberships @returns {string[]}
+ */
+export const handPlacesOf = (memberships) => (Array.isArray(memberships) ? memberships : [])
+  .filter((m) => m && typeof m.power === 'string' && Number.isInteger(m.rank)).map((m) => m.power);

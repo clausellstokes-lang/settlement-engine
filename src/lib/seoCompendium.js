@@ -16,7 +16,7 @@
  * House voice: the copy authored here is crawler-facing, so it follows the
  * no-em-dash register even though the voiceMechanics guard does not scan lib/.
  */
-import { ORIGIN, SITE_NAME, VIEW_DESCRIPTIONS, upsertMeta, upsertJsonLd } from './seo.js';
+import { ORIGIN, SITE_NAME, VIEW_DESCRIPTIONS, upsertMeta, upsertJsonLd, cardTitleOf } from './seo.js';
 import { tabForSectionSlug } from './compendiumSections.js';
 
 /** The compendium's own hub — the DefinedTermSet every entry belongs to. */
@@ -87,11 +87,11 @@ export function setCompendiumEntryMeta(entry) {
   const h = compendiumEntryHead(entry);
   document.title = h.title;
   upsertMeta('name', 'description', h.description);
-  upsertMeta('property', 'og:title', h.title);
+  upsertMeta('property', 'og:title', cardTitleOf(h.title));
   upsertMeta('property', 'og:description', h.description);
   upsertMeta('property', 'og:type', h.ogType);
   upsertMeta('property', 'og:url', h.canonical);
-  upsertMeta('name', 'twitter:title', h.title);
+  upsertMeta('name', 'twitter:title', cardTitleOf(h.title));
   upsertMeta('name', 'twitter:description', h.description);
   let link = document.head.querySelector('link[rel="canonical"]');
   if (!link) {
@@ -123,9 +123,9 @@ export const COMPENDIUM_SECTION_META = Object.freeze({
   economy:      { title: 'Economy · Compendium · SettlementForge',
                   desc: 'How a settlement’s economy works: its prosperity, food, trade, and supply chains.' },
   power:        { title: 'Powers · Compendium · SettlementForge',
-                  desc: 'Every shape power can take in a settlement, such as Merchant Republic and Mage Theocracy, what brings each about, and how power changes hands.' },
+                  desc: 'Which powers can hold the seat in a settlement, how each of them governs, what makes its rule legitimate, and how far crime has a hold on it.' },
   arcane:       { title: 'Magic and religion · Compendium · SettlementForge',
-                  desc: 'How magic and religion shape a settlement: its gods, how much magic there is and whether it is lawful, heresy, theocracy, and culture.' },
+                  desc: 'How much magic there is in a settlement’s world, how the law treats it, what it can make up for, and its people’s cultural tradition.' },
   living:       { title: 'Living world · Compendium · SettlementForge',
                   desc: 'What happens in a campaign’s realm as time passes: the pressures on its settlements, the systems that run, and the presets that choose among them. Under development.' },
   stress:       { title: 'Crises and safety · Compendium · SettlementForge',
@@ -168,11 +168,11 @@ export function setCompendiumSectionMeta(slug) {
   if (!h) return;
   document.title = h.title;
   upsertMeta('name', 'description', h.description);
-  upsertMeta('property', 'og:title', h.title);
+  upsertMeta('property', 'og:title', cardTitleOf(h.title));
   upsertMeta('property', 'og:description', h.description);
   upsertMeta('property', 'og:type', h.ogType);
   upsertMeta('property', 'og:url', h.canonical);
-  upsertMeta('name', 'twitter:title', h.title);
+  upsertMeta('name', 'twitter:title', cardTitleOf(h.title));
   upsertMeta('name', 'twitter:description', h.description);
   let link = document.head.querySelector('link[rel="canonical"]');
   if (!link) {

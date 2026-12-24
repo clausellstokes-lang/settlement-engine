@@ -43,7 +43,9 @@ import { EconomicsTab } from '../../src/components/new/tabs/EconomicsTab.jsx';
 import { chainPrintName } from '../../src/domain/display/chainPrintName.js';
 import { chainOutputsOnCard, incomeDescShown } from '../../src/domain/display/economicsCrisisMarks.js';
 import { houseMakesGoodNamed, tradeListsAsPrinted } from '../../src/domain/display/tradeListDisplay.js';
-import { rowShortOf } from '../../src/domain/display/crisisStoppedRow.js';
+import { rowMarkText } from '../../src/domain/display/crisisStoppedRow.js';
+import { housesShortOfInput } from '../../src/domain/display/supplyLack.js';
+import { houseDependenceOf, INPUT } from '../../src/data/crisisDependence.js';
 import { institutionHouseLabel } from '../../src/domain/display/institutionDisplayName.js';
 import { chainAsShown } from '../../src/domain/display/chainStateShown.js';
 import { chainYieldRefused } from '../../src/domain/chainYield.js';
@@ -59,6 +61,7 @@ import { RESOURCE_DATA } from '../../src/data/goods/identity.js';
 import * as incomeLines from '../../src/generators/economy/incomeLineSiblings.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
+import { olderSettlement } from '../helpers/olderSettlement.js'; // what these pages say of a lack is read from the facts
 
 await loadGenerationLawPayloads();
 afterEach(() => cleanup());
@@ -78,13 +81,13 @@ const dials = { tradeRouteAccess: 'random_trade', culture: 'random_culture', mon
 /** PAGE-COPY seedcfg.mjs's r2r-, r2s- and bar0- arms, verbatim in shape. @param {string} seed */
 const born = (seed) => {
   let m = /^r2r-(\w+)-\d+$/.exec(seed);
-  if (m) return generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...dials, settType: m[1] }), null, { seed, customContent: {} });
+  if (m) return generateSettlementPipeline(olderSettlement(birthConfig({ ...DEFAULT_CONFIG, ...dials, settType: m[1] })), null, { seed, customContent: {} });
   m = /^r2s-(\w+)-(\w+)-\d+$/.exec(seed);
-  if (m) return generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...dials, selectedStresses: [m[1]], selectedStressesRandom: false, settType: m[2] }), null, { seed, customContent: {} });
+  if (m) return generateSettlementPipeline(olderSettlement(birthConfig({ ...DEFAULT_CONFIG, ...dials, selectedStresses: [m[1]], selectedStressesRandom: false, settType: m[2] })), null, { seed, customContent: {} });
   m = /^bar0-(thorp|hamlet|village|town|city|metropolis)-([a-z_+]+)-([a-z_]+)-(\d+)$/.exec(seed);
   if (!m) throw new Error(`not a seed of the three populations: ${seed}`);
   const route = m[3] === 'rand' ? {} : { tradeRouteAccess: m[3] };
-  return generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...route, settType: m[1], selectedStressesRandom: false, selectedStresses: m[2] === 'calm' ? [] : m[2].split('+'), _randomizePriorities: true }), null, { seed, customContent: {} });
+  return generateSettlementPipeline(olderSettlement(birthConfig({ ...DEFAULT_CONFIG, ...route, settType: m[1], selectedStressesRandom: false, selectedStresses: m[2] === 'calm' ? [] : m[2].split('+'), _randomizePriorities: true })), null, { seed, customContent: {} });
 };
 const towns = new Map();
 const town = (/** @type {string} */ seed) => { if (!towns.has(seed)) towns.set(seed, born(seed)); return towns.get(seed); };
@@ -160,7 +163,7 @@ function goodsOfShortMakers(s) {
   const everyMakerShort = (good) => {
     if (landGoods.has(fold(bare(good)))) return null;
     const makers = live.filter((/** @type {any} */ i) => houseMakesGoodNamed(bare(good), i.name, s));
-    return makers.length > 0 && makers.every((/** @type {any} */ i) => rowShortOf(s, 'house', i) !== null) ? makers.map((/** @type {any} */ i) => i.name).join(' + ') : null;
+    return makers.length > 0 && makers.every((/** @type {any} */ i) => housesShortOfInput(s).has(i.name) && houseDependenceOf(i).includes(INPUT)) ? makers.map((/** @type {any} */ i) => i.name).join(' + ') : null;
   };
   /** @type {string[]} */
   const out = [];
@@ -229,7 +232,7 @@ describe('LEFT-CHAIN: the chain card says who works the chain now, and its lists
       const mine = (s.institutions || []).find((/** @type {any} */ i) => idOfHouse(i) === 'mine' || idOfHouse(i) === 'mine_open_cast');
       expect(mine, `${seed}: the mine stands`).toBeTruthy();
       expect(['idle', 'bought'], `${seed}: the mine is worked out`).toContain(sourceStoryOf(s, mine, resourceShortageImport)?.story);
-      expect(rowShortOf(s, 'house', mine), `${seed}: the mine is marked`).not.toBeNull();
+      expect(rowMarkText(s, 'house', mine), `${seed}: the mine is marked`).toMatch(/^Short of /);
       const iron = (s.economicState?.activeChains || []).find((/** @type {any} */ c) => c?.label === 'Iron & Metalwork' && c?.resourceDepleted === true);
       expect(viaOf(s, iron), `${seed}: the mine is listed`).toContain(institutionHouseLabel(mine.name));
       expect(viaOnTab(s, printedName(chainPrintName(iron, s).label)), `${seed}: the rendered card names it`).toMatch(/\bMine\b/);
@@ -274,7 +277,7 @@ describe('LEFT-CHAIN: the chain card says who works the chain now, and its lists
       expect(chain, `${seed}: ${label}`).toBeTruthy();
       expect(chainOutputsOnCard(chain, s), `${seed}: ${label}'s outputs`).toContain(good);
       const makers = liveInstitutions(s).filter((/** @type {any} */ i) => houseMakesGoodNamed(good, i.name, s));
-      expect(makers.some((/** @type {any} */ i) => rowShortOf(s, 'house', i) === null), `${seed}: a maker of ${good} printed bare`).toBe(true);
+      expect(makers.some((/** @type {any} */ i) => !(housesShortOfInput(s).has(i.name) && houseDependenceOf(i).includes(INPUT))), `${seed}: a maker of ${good} printed bare`).toBe(true);
     });
     expectNoSeedFailures(failures, 'the three anchors');
   }, 600_000);

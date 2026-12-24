@@ -54,13 +54,13 @@ import { cardOfficeOf } from '../../../domain/people/cardPowers.js';
 import { connectionOf } from '../../../domain/people/seatKeeperDisplay.js';
 import { MentionText } from '../../ProseParagraph.jsx';
 import { FLUSH } from '../../../design/flush.js';
-import { STOPPED_WORD, SHORT_WORD, markedDescription, isVentureMark } from '../../../domain/display/crisisStoppedRow.js'; // BIRTH-3: no door word beside a failed venture's mark
-import { PROVENANCE_TONE, institutionBadge, houseStatus } from './institutionsHelpers.js';
+import { markedDescription } from '../../../domain/display/crisisStoppedRow.js'; import { rowWordOf, supplyOfHouse } from '../../../domain/display/supplyShown.js'; // BIRTH-3: no door word beside a failed venture's mark
+import { PROVENANCE_TONE, institutionBadge } from './institutionsHelpers.js';
 import { houseDescriptionLine } from '../../../domain/display/houseDescriptionLine.js';
-import { housesAndFabricOf, setsOf, rosterOf, marksOf, houseCardOf, serviceMarkWords, shownPowersOf } from './institutionsView.js';
+import { housesAndFabricOf, rosterOf, marksOf, houseCardOf, shownPowersOf } from './institutionsView.js';
 
-// The old tab's exports, under their names at their old path (T-19 point 2 (b)): four from the leaf, the fifth below.
-export { institutionBadge, institutionsWithServices, houseStatus, rosterPowerNames } from './institutionsHelpers.js';
+// The old tab's exports, under their names at their old path (T-19 point 2 (b)): three from the leaf, the fourth below.
+export { institutionBadge, institutionsWithServices, rosterPowerNames } from './institutionsHelpers.js';
 
 /**
  * The house's general description (X-35): the catalogue's own line for this instance when the
@@ -133,8 +133,8 @@ function RollBacksEditor({ label, powers, selected, authored, onDone, onRevert, 
 /** One house (InstitutionsTab :: InstitutionCard) as an entry. */
 export function House({ entry, ctx, kind, runAddress }) {
   const { inst, label, services, backs = [], authored = false, face = null, connections = [], fabric = false } = entry;
-  const { settlement, sets, marks, audience, shared = false, canAuthor, powers, roster } = ctx;
-  const card = houseCardOf(entry, { settlement, sets, crisisMark: marks.markOf(inst), audience, institutionDescription });
+  const { settlement, marks, audience, shared = false, canAuthor, powers, roster } = ctx;
+  const card = houseCardOf(entry, { settlement, crisisMark: marks.markOf(inst), audience, institutionDescription });
   const selfId = entityIdFor('institution', inst);
   const { ref: focusRef } = useEntityFocus(selfId);
   const backsQuill = useBacksQuillShown(); // TOWN SECOND 4, STEP 6: the Backs line's quill stands where the town's door does, wider than a phone
@@ -180,8 +180,8 @@ export function House({ entry, ctx, kind, runAddress }) {
       <span className="lk-houses-links" data-testid="institution-services">
         {services.map((svc, j) => {
           const entity = serviceEntityOf(svc);
-          const after = serviceMarkWords(svc, marks.serviceStoppedBy, marks.serviceShortBy);
-          return <React.Fragment key={`${entity.id}-${j}`}>{j > 0 && ', '}<span className="lk-houses-name"><EntityLink id={entityIdFor('service', entity)} type="service" fallback={institutionHouseLabelShownIn(svc.name, settlement)} style={LOOK_LINK_STYLE} />{after && <em>{after}</em>}</span></React.Fragment>;
+          const after = marks.wordOf(svc);
+          return <React.Fragment key={`${entity.id}-${j}`}>{j > 0 && ', '}<span className="lk-houses-name"><EntityLink id={entityIdFor('service', entity)} type="service" fallback={institutionHouseLabelShownIn(svc.name, settlement)} style={LOOK_LINK_STYLE} />{after && <em>{` (${after})`}</em>}</span></React.Fragment>;
         })}
       </span>
     ) });
@@ -201,7 +201,7 @@ export function House({ entry, ctx, kind, runAddress }) {
           : (card.badge.label && !(shared && card.badge.byHand) && <span className="lk-houses-mark" title={card.badge.title}>{card.badge.label}</span>)}{!editing && houseMarks}</>}
         kind={runAddress ? <span id={runAddress}>{printedGroupingOf(kind)}</span> : printedGroupingOf(kind)}
         todayStripe={card.isCustom ? GOLD_DEEP : shared && card.badge.byHand ? PROVENANCE_TONE.none : card.badge.color}
-        word={card.status ? card.status.label : null} lines={lines}>
+        word={marks.pillOf(inst)} lines={lines}>
         {card.description && <p data-testid="institution-desc"><RollMentions text={card.description} selfId={selfId} /></p>}
         <CardVoice kind="institution" id={institutionCardId(inst)} />
         {contact}
@@ -242,13 +242,12 @@ export function rollOf(entries, addressed = true) {
  */
 export function housesPageOf(settlement, { publicDossier = false, playerView = false, canAuthor = false } = {}) {
   const { entries, houses, fabric } = housesAndFabricOf(settlement, publicDossier || playerView ? 'player' : 'owner');
-  const sets = setsOf(settlement);
   const { powers, roster } = rosterOf(settlement);
   const marks = marksOf(settlement, entries);
   // E-27 point 3 (P1): a fabric card is handed what the live tab hands it (its house, category, label and services) and no
   // contact, backing or authored mark, so a person's card naming a fabric row prints nothing.
   const fabricRoll = fabric.map(({ inst, category, label, services }) => ({ inst, category, label, services, fabric: true }));
-  return { entries, houses, fabric, fabricRoll, ctx: { settlement, sets, marks, audience: publicDossier ? 'reader' : 'owner', work: !publicDossier && !playerView, shared: publicDossier || playerView, canAuthor, powers, roster } };
+  return { entries, houses, fabric, fabricRoll, ctx: { settlement, marks, audience: publicDossier ? 'reader' : 'owner', work: !publicDossier && !playerView, shared: publicDossier || playerView, canAuthor, powers, roster } };
 }
 
 /** The fabric's printed label (InstitutionsTab, X-46 car 3). */
@@ -306,11 +305,11 @@ function BacksEditor({ label, powers, selected, authored, onDone, onRevert, onCl
 /**
  * One institution: what it is, the powers it backs, then the doors to the services it renders
  * (X-35, X-40, X-45). Mounted by the tab and, through its own card, by the dossier search
- * (BUILD-W2-SEARCH U2). `sets` is the tab's chain-status reading (`computeChainSets`); `backs`
+ * (BUILD-W2-SEARCH U2). `backs`
  * is the house's list from `houseBacksShownOf`; `canAuthor` and `index` arm the editor. `fabric` (X-46
  * car 3) marks the place rather than a house: no Backs line and no editor.
  */
-export function InstitutionCard({ inst, category, label, services, sets, backs = [], authored = false, canAuthor = false, index = -1, powers = [], fabric = false, face = null, connections = [], seatFaced: seatFacedRow = false, settlement = null, crisisMark = null, serviceStoppedBy = null, serviceShortBy = null, audience = undefined }) {
+export function InstitutionCard({ inst, category, label, services, backs = [], authored = false, canAuthor = false, index = -1, powers = [], fabric = false, face = null, connections = [], seatFaced: seatFacedRow = false, settlement = null, crisisMark = null, audience = undefined }) {
   const mobile = useIsMobile();
   // COHERENCE-POWERS: a face that is not this house's own (the seat's house, faced by the dual-hat leader)
   const seatFaced = seatFacedRow && !!face && !!cardOfficeOf(face);
@@ -323,7 +322,7 @@ export function InstitutionCard({ inst, category, label, services, sets, backs =
   const selfId = entityIdFor('institution', inst);
   // TAIL-SERVICES (ruling S1): under a crisis that stops what the house lives on, its mark leads the description of ordinary times.
   const shownDesc = institutionDescription(inst, settlement, { audience }); const description = crisisMark ? markedDescription(crisisMark, shownDesc) : shownDesc; // SURVEY S-A
-  const status = houseStatus(services, sets);
+  const pill = supplyOfHouse(settlement, inst.name)?.pill ?? null;
   // X-45: the editor is offered to a viewer who may author, in edit mode, on a house the
   // roster can address (the NPC card's own gate, `authorEditMode`).
   const editMode = useStore((s) => s.editMode);
@@ -344,8 +343,8 @@ export function InstitutionCard({ inst, category, label, services, sets, backs =
           ? <span style={{ fontSize: chromeFontSize(FS.nano, mobile), fontWeight: 800, color: GOLD_DEEP, letterSpacing: '0.04em' }}>✦</span>
           : (badge.label && <span title={badge.title} style={{ fontSize: chromeFontSize(FS.nano, mobile), fontWeight: 800, color: badge.color, letterSpacing: '0.04em' }}>{badge.label}</span>)}
         {category && <span style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED }}>{tokenCase(printedGroupingOf(category))}</span>}
-        {/* THE HOUSE'S ONE TAG (X-41): the worst state across what it renders. */}
-        {status && <span data-testid="institution-status" style={{ fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 800, color: status.color, background: `${status.color}18`, padding: '0 5px', letterSpacing: '0.04em' }}>{status.label}</span>}
+        {/* THE HOUSE'S ONE TAG (X-41): "Trade dependent", or none (`supplyShown.js`); a mark stands with the description. */}
+        {pill && <span data-testid="institution-status" style={{ fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 800, color: swatch['#7A5010'], background: swatch['#F5E8C0'], padding: '0 5px', letterSpacing: '0.04em' }}>{pill}</span>}
       </div>
       {/* WHAT IT IS, FIRST (X-35): the house's general description leads every card. */}
       {description && (
@@ -410,7 +409,7 @@ export function InstitutionCard({ inst, category, label, services, sets, backs =
             return (
               <span key={`${entity.id}-${j}`} data-testid="institution-service" style={{ fontSize: FS['12.5'] }}>
                 <EntityLink id={entityIdFor('service', entity)} type="service" fallback={institutionHouseLabelShownIn(svc.name, /** @type {never} */ (settlement))} style={{ color: swatch.inkMag, fontWeight: 600 }} />
-                {(serviceStoppedBy?.get(svc) || (serviceShortBy?.get(svc) && !isVentureMark(serviceShortBy.get(svc)))) && <span data-testid="institution-service-stopped" style={{ color: MUTED, fontStyle: 'italic' }}> ({[serviceStoppedBy?.get(svc) ? STOPPED_WORD[serviceStoppedBy.get(svc)] : null, serviceShortBy?.get(svc) && !isVentureMark(serviceShortBy.get(svc)) ? SHORT_WORD : null].filter(Boolean).join(', ')})</span>}
+                {rowWordOf(settlement, 'service', svc) && <span data-testid="institution-service-stopped" style={{ color: MUTED, fontStyle: 'italic' }}> ({rowWordOf(settlement, 'service', svc)})</span>}
               </span>
             );
           })}

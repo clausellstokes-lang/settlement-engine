@@ -9,7 +9,7 @@
 //               with"), or a house's own gap line ("No X reaches the H.", `validationOnPage.js :: resourceGapLines`); a live
 //               craft house whose trade cannot go on without it (`law8.mjs :: GOODS`, the page form's own words) prints bare
 //   8a.mild     a house the leaf marks, whose card head still prints a milder state than Impaired
-//               (`tabHelpers.js :: computeChainSets` through `setsWithMarkedHousesWorse`, as both tabs print it)
+//               (`supplyShown.js :: supplyOfHouse`, as every page prints it)
 //   8b.extract  a mine or a quarry where EVERY GROUND OF ITS OWN KIND THE RECORD HOLDS IS SPENT; the house prints bare.
 //               RE-KEYED BY RULING BR10 (2) (the sixth chair, 2026-11-17; LEFT-MARKS item 1): before, every CHAIN listing the
 //               house on a spent ground; now the supply rule's own reading (BIRTH-3's AMENDMENT 2 (A)), read from the tables
@@ -22,11 +22,11 @@
 // `{ blind: true }` reads every row as bare (the positive control: the detector must find its rows with the marks hidden).
 // NAMED EXCLUSIONS: each is a row of EXCLUDED below with its reason.
 import { EXTRACTS, GOODS, everyOwnGroundSpent, ownGroundsOnRecord } from './law8.mjs';
-import { rowMarkText, rowStoppedBy, setsWithMarkedHousesWorse } from '../../../src/domain/display/crisisStoppedRow.js';
+import { rowMarkText, rowStoppedBy, supplyOfHouse } from '../../../src/domain/display/crisisStoppedRow.js';
 import { chainNeedLine } from '../../../src/domain/display/chainNeedShown.js';
 import { tradeListsAsPrinted } from '../../../src/domain/display/tradeListDisplay.js';
 import { resourceGapLines } from '../../../src/domain/display/validationOnPage.js';
-import { computeChainSets } from '../../../src/components/new/tabHelpers.js';
+import { lackOfHouse } from '../../../src/domain/display/supplyLack.js';
 import { liveInstitutions } from '../../../src/domain/institutions/institutionRoster.js';
 import { serviceRowsOf } from '../../../src/domain/dossier/entityLinks.js';
 import { crisisOf } from '../../../src/domain/facts/crisisKind.js';
@@ -60,7 +60,7 @@ export function goodsNotHadOnRecord(s) {
   }
   const hooks = Array.isArray(s?.economicViability?.plotHooks) ? s.economicViability.plotHooks : [];
   if (hooks.some((h) => /the smiths have nothing to mend tools with/.test(String(h?.hook ?? '')))) put('iron', 'war');
-  for (const l of resourceGapLines(s)) { const m = /^No (.+?) reaches the (.+?)\.$/.exec(String(l?.impact ?? '')); if (m) for (const k of goodOf(m[1])) put(k, 'gap', m[2]); }
+  for (const l of resourceGapLines(s)) { const m = /^(?:Short of|Stopped for lack of) (.+?): (.+)\.$/.exec(String(l?.impact ?? '')); if (m) for (const k of goodOf(m[1])) for (const h of m[2].split(', ')) put(k, 'gap', h.replace(/^the /, '')); }
   return out;
 }
 
@@ -96,10 +96,8 @@ export function law8MarksInstances(s, { blind = false } = {}) {
     }
   }
   // 8a.mild
-  const sets = computeChainSets(s);
-  const shown = blind ? sets : setsWithMarkedHousesWorse(s, sets); // blind: the head as the chain sets alone print it
   for (const h of houses) {
-    if (!(shown.vulnerable.has(h.name) || shown.degraded.has(h.name)) || shown.impaired.has(h.name)) continue;
+    if (!(blind ? lackOfHouse(s, h.name) : supplyOfHouse(s, h.name))?.pill) continue; // blind: the pill as the lack alone gives it
     if (rowMarkText(s, 'house', h) !== null) push('8a.mild', h.name, `${h.name} is marked "${rowMarkText(s, 'house', h)}" and its head prints a milder state`);
   }
   // 8b.extract

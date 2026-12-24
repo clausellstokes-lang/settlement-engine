@@ -16,7 +16,7 @@
  * ○ Operational" beside docks the Institutions tab marks impaired).
  *
  * The card's state reads `domain/display/chainStateShown.js` (the crisis home, the carrier home, the food record) and,
- * for a service, the Institutions tab's impaired houses (`tabHelpers.js :: computeChainSets`).
+ * for a service, the Institutions tab's short institutions (`supplyLack.js :: housesShortOfInput`).
  */
 import React from 'react';
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';

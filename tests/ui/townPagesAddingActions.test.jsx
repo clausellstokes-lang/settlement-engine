@@ -82,6 +82,9 @@ const PAGES = [
   ['npcs', 'person', 'Add NPC'],
   ['crisis', 'crisis', 'Change crises'],
   ['economics', 'trade', 'Change trade goods'],
+  // PLACE (the owner's orders 98 and 99 of 2026-12-24)
+  ['overview', 'place', 'Change settlement'],
+  ['resources', 'resources', 'Change resources'],
 ];
 const SAVED = { readOnly: true, saveId: 's1' };
 
@@ -111,8 +114,10 @@ describe('the adding action stands in the bookmark\'s "Actions", last, on its ow
       await waitFor(() => expect(screen.getByRole('heading', { level: 2, name: words })).toBeTruthy(), { timeout: 15_000 });
     });
   }
-  test('a page with no adding action (the Overview) draws none', async () => {
-    await draw(crisisTown(), { kit: 'maker', props: SAVED });
+  // RE-AIMED (PLACE, the owner's orders 98 and 99 of 2026-12-24): old, the Overview was the page with none; new, it holds "Change settlement"
+  test('a page with no adding action (Foundations) draws none', async () => {
+    const { container } = await draw(crisisTown(), { kit: 'maker', props: SAVED });
+    expect(await openTab(container, 'substrate')).not.toBeNull();
     expect(addingLines()).toEqual([]);
   });
 });

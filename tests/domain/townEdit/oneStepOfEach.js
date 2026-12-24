@@ -35,5 +35,7 @@ export function oneStepOfEach(s) {
     tie && { kind: 'set-tie', id: tie[0], from: tie[2].from, to: tie[2].to, tie: tie[2].kinds.find((k) => k.fits && k.key !== tie[1].archetypeKey).key },
     quarrel && { kind: 'set-quarrel', id: quarrel[0], from: quarrel[1].from, to: quarrel[1].to, about: quarrel[1].kinds.find((k) => k.fits && k.key !== quarrel[1].about).key },
     { kind: 'edit-rumours', rumours: { edits: {}, removed: [], added: [{ id: `${OWN_RUMOUR_PREFIX}1`, words: readyRumoursOf(s)[0]?.words ?? 'It is said.', truth: 'It is so.', place: '' }] } },
+    { kind: 'change-place', ...(s.population === 9000 ? { size: 'town', population: 700 } : { size: 'city', population: 9000 }) },
+    { kind: 'change-resource', key: s.config.nearbyResources.includes('coal_deposits') ? 'salt_flats' : 'coal_deposits', state: 'there' },
   ].filter(Boolean);
 }

@@ -56,6 +56,6 @@ export const CRISIS_TONE = 'crisis';
 export const TAB_CRISIS_MARK = Object.freeze({
   ground: swatch['#1B1408'], // the ink-black ground
   ink:    swatch['#C04040'], // the red, worn bold
-  muted:  swatch['#8A5050'], // the criminal card's muted red (serviceComponents.jsx)
+  muted:  swatch['#8A5050'], // the criminal card's muted red
   rule:   swatch['#3A1A1A'], // the criminal accent (tabConstants.js :: Ts.criminal)
 });

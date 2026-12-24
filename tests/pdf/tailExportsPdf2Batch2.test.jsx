@@ -29,6 +29,7 @@ import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
+import { olderSettlement } from '../helpers/olderSettlement.js'; // what these pages say of a lack is read from the facts
 
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true,
   selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
@@ -38,7 +39,7 @@ const birth = (seed) => {
   const s = seed.match(/^r2s-(\w+)-(thorp|hamlet|village|town|city|metropolis)-\d+$/);
   const cfg = r ? { ...DEFAULT_CONFIG, ...DIALS, settType: r[1] }
     : { ...DEFAULT_CONFIG, ...DIALS, selectedStresses: [/** @type {RegExpMatchArray} */ (s)[1]], selectedStressesRandom: false, settType: /** @type {RegExpMatchArray} */ (s)[2] };
-  return generateSettlementPipeline(birthConfig(cfg), null, { seed, customContent: {} });
+  return generateSettlementPipeline(olderSettlement(birthConfig(cfg)), null, { seed, customContent: {} });
 };
 /** @param {any} node @param {string[]} acc @returns {string[]} */
 const leaves = (node, acc = []) => {
@@ -71,7 +72,7 @@ const text = (seed, where) => {
   throw new Error(where);
 };
 
-const HEAD_SIEGE = /^The descriptions here are of ordinary times\. What the siege touches is marked\.$/m; // row 536
+const HEAD_SIEGE = /^The descriptions here are of ordinary times\. What the siege touches is marked\.(?: A line marked short or stopped for lack of a good says .*)?$/m; // row 536
 // BAR7-CARDS (2026-11-17, BRIEF-BAR7 item 4): E17/house and E17/pill RE-KEYED BY IDENTITY. The PDF is not wrong: at the joined
 // line's 7e4a64a19 its Institutions and Services chapters of r2s-under_siege-town-2 print the siege's head line, and the leaf
 // (`crisisStoppedRow.js :: ordinaryTimesLine`, the one the tabs print) now ends it with its second cause's sentence on the
@@ -79,7 +80,7 @@ const HEAD_SIEGE = /^The descriptions here are of ordinary times\. What the sieg
 // ruling E22). The `$` of HEAD_SIEGE made the anchor untrue. Measured at 7e4a64a19: no other siege town of the census's 720
 // (the 24 forced and the 7 drawn) prints the bare line beside a curtailed inn row or a stopped Accommodation pill, so the
 // claim stays on its own town, the line anchored whole as the leaf prints it there (the same literal form, ^…$).
-const HEAD_SIEGE_SUPPLIED = /^The descriptions here are of ordinary times\. What the siege touches is marked\. A line marked short says what the house does when it is supplied\.$/m;
+const HEAD_SIEGE_SUPPLIED = /^The descriptions here are of ordinary times\. What the siege touches is marked\. A line marked short or stopped for lack of a good says what is done there when it is supplied\.$/m;
 // [id, seed, surface, must NOT print, what prints instead (one or more; null: the slot is silent by design); the
 // chapter's head line is the leaf's (ordinaryTimesLine)]
 // RE-KEYED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a); each new town is the lowest of its family that prints the row's own
@@ -88,7 +89,7 @@ const HEAD_SIEGE_SUPPLIED = /^The descriptions here are of ordinary times\. What
 const NOT = [
   // E17: the chain rows of the worklist, marked by the leaf (crisisStoppedRow.js :: rowStoppedBy 'chain')
   // RE-KEYED BY IDENTITY (PDF-2 items 5 and 6, BRIEF-BAR8, 2026-11-17; rule R8): the Services card now reads the chain the
-  // tab's card renders (`crisisMarksOnPage.js :: chainCardOnPage`), which the famine leaves impaired with its yield refused,
+  // tab's card renders (`supplyShown.js :: chainLineShown`), which the famine leaves impaired with its yield refused,
   // so its outputs print as the tab's card prints them, under "Normally yields". The claim is kept: the false bare line is
   // not printed, and what prints instead is the famine's mark before the card's line.
   // RE-AIMED (rows 1522 and 1530): the chains print once, in Economics, each under its name with the mark on a line of its own
@@ -101,7 +102,8 @@ const NOT = [
   // RE-KEYED BY IDENTITY (BIRTH-3, 2026-11-17; the chair's AMENDMENT 1 (2), the trade catalog's one good): this town's Tanners and
   // Cobbler's guild now read their hides bought in with its "Wool, dairy, and livestock" (the livestock good's import), so no row
   // is short here and the siege's head line ends where it did before BAR7-CARDS (HEAD_SIEGE, as E17/income reads it)
-  ['E17/house', 'r2s-under_siege-town-6', 'institutions', /^Beds for merchants on the road\.$/m, [/^Curtailed by the siege\. Beds for merchants on the road\.$/m, HEAD_SIEGE]], // re-keyed BAR7-CARDS 2026-11-17 (above),
+  // RE-KEYED 2026-12-24 (GOODS 2: every service is rolled on its own key, orders 103, 109 to 118): was r2s-under_siege-town-6; no row of its inn goes on under the siege now; the lowest of the family that shows it
+  ['E17/house', 'r2s-under_siege-town-2', 'institutions', /^Beds for merchants on the road\.$/m, [/^Curtailed by the siege\. Beds for merchants on the road\.$/m, HEAD_SIEGE]], // re-keyed BAR7-CARDS 2026-11-17 (above),
   ['E17/service', 'r2s-famine-city-3', 'institutions', /^: Daily bread\./m, /^: Scarce in the famine\. Daily bread\./m],
   ['E17/pill', 'r2s-under_siege-town-2', 'services', /^Accommodation$/m, [/^Accommodation \(stopped\)$/m, HEAD_SIEGE]], // re-keyed BIRTH-3 2026-11-17 (above, E17/house) // re-keyed BAR7-CARDS 2026-11-17 (above),
   ['E17/income', 'r2s-under_siege-town-2', 'economics', /^Local ore feeds the smithy directly/m, [/^Curtailed by the siege\. Local ore feeds the smithy directly/m, HEAD_SIEGE]], // the income row this town prints under the seat law 3; the magical trade's is drawn by none of the census's sieges
@@ -144,7 +146,7 @@ const CALM_ROW = /** @type {Record<string, string>} */ ({
   economics: 'District-level duties on specialized goods', // an income share's description
 });
 /** The silent slot's sibling on its own surface: the crisis the cover names in its place (r2r-village-21). */
-const SILENT_SLOT_ANCHOR = /^Under Siege$/m;
+const SILENT_SLOT_ANCHOR = /^Under siege$/m;
 
 describe('TAIL-EXPORTS-PDF-2 batch 2: the crisis leaf on the PDF\'s rows, the cover\'s export, a criminal house by its label', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); }, 120000);

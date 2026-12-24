@@ -12,16 +12,16 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { applyTownChange } from '../../src/domain/townEdit/door.js';
 import { loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { ADDS_THAT_TAKE_IN, bornAs, changesOf, everyKind, savedRow, takesIn, underAnotherRuler } from '../helpers/townChangeRuns.js';
-import { doorAnswer, serverAnswer, wakeTheServer } from '../helpers/townChangeServer.js';
+import { askServer, doorAnswer, serverAnswer, wakeTheServer } from '../helpers/townChangeServer.js';
 
 beforeAll(async () => { await loadGenerationLawPayloads(); await wakeTheServer(); }, 120_000);
 
 describe('the server\'s answer to a change is the browser\'s door\'s own', () => {
-  it('all eight kinds in a thorp, a town, a city and a metropolis, with no book and with one cut after every working', async () => {
+  it('all ten kinds in a thorp, a town, a city and a metropolis, with no book and with one cut after every working', async () => {
     const failures = [];
     // seed-loop: collected; every kind runs at every size, and the roster is asserted once below
     const runs = ['thorp', 'town', 'city', 'metropolis'].flatMap((settType) => everyKind(bornAs({ settType }, `town-change-${settType}`)).map((run) => /** @type {const} */ ([settType, ...run])));
-    expect(runs).toHaveLength(32);
+    expect(runs).toHaveLength(40);
     for (const [settType, settlement, change] of runs) {
       const save = savedRow(settlement);
       const own = doorAnswer(save, change);
@@ -69,5 +69,23 @@ describe('the server\'s answer to a change is the browser\'s door\'s own', () =>
     }
     expect((await serverAnswer({ ...save, phase: 'canon' }, { kind: 'add-crisis', type: 'famine' })).answer).toEqual({ ok: false, code: 'canon_locked' });
     expect(applyTownChange(save, { kind: 'add-crisis', type: 'no-such-crisis' }).ok).toBe(false);
+  }, 60_000);
+
+  it('a place or a resource outside the closed lists or the limits is refused before the account is read and before any work', async () => {
+    const save = savedRow(bornAs({ settType: 'thorp' }, 'town-change-thorp'));
+    const place = (/** @type {object} */ fields) => ({ kind: 'change-place', ...fields });
+    const bad = [
+      [place({ size: 'thorp', population: 4 }), 'bad_population'], [place({ size: 'thorp', population: 31 }), 'bad_population'], [place({ size: 'metropolis', population: 1_000_001 }), 'bad_population'], [place({ size: 'town', population: '900' }), 'bad_population'],
+      [place({ size: 'town', population: 900.5 }), 'bad_population'], [place({ population: 900 }), 'bad_population'], [place({ size: 'town' }), 'bad_population'], [place({ size: 'capital', population: 900 }), 'bad_place'], [place({ size: ['town'], population: 900 }), 'bad_place'],
+      [place({ terrain: 'swamp' }), 'bad_place'], [place({ route: 'random_trade' }), 'bad_place'], [place({ threat: 'dire' }), 'bad_place'], [place({ terrain: 'hills', resources: 'both' }), 'bad_place'],
+      [place({ terrain: ['hills'] }), 'bad_place'], [place({}), 'nothing_changed'], [place({ resources: 'land' }), 'nothing_changed'],
+      [{ kind: 'change-resource', key: 'toString', state: 'there' }, 'bad_resource'], [{ kind: 'change-resource', key: 'coal_deposits', state: 'spent' }, 'bad_resource'], [{ kind: 'change-resource' }, 'bad_resource'],
+    ];
+    for (const [change, code] of bad) {
+      let clock = 0;
+      const { status, reply } = await askServer({ op: 'townChange', save, change }, { clock: () => { clock += 1; return 0; } });
+      expect([JSON.stringify(change), status, reply, clock]).toEqual([JSON.stringify(change), 400, { error: 'invalid_change', code }, 0]);
+      expect(applyTownChange(save, change)).toEqual({ ok: false, code });
+    }
   }, 60_000);
 });

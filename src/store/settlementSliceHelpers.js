@@ -138,7 +138,7 @@ export function saveEnvelopeFor(saveId, save, settlement, campaignState) {
   return {
     ...(save || {}),
     id: saveId || save?.id || settlement?.id || null,
-    name: save?.name || settlement?.name || 'Untitled Settlement',
+    name: save?.name || settlement?.name || 'Untitled settlement',
     tier: save?.tier || settlement?.tier || 'unknown',
     settlement,
     campaignState: campaignState || save?.campaignState || null,
@@ -330,6 +330,8 @@ export const SAVED_SETTLEMENT_PATCH_KEYS = Object.freeze([
   'gallery_member_overrides',
   // the editing page's Save lays the row's list of the maker's words (EDIT KIT 3, the chair's word of 23:49 UTC on 2026-12-18)
   'dossier_edits',
+  // the size on the shelf follows a settlement whose maker changed its number of people (townEditSession.js; the owner's orders 98 and 99 of 2026-12-24)
+  'tier',
 ]);
 
 /**

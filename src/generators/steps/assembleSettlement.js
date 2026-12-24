@@ -337,11 +337,20 @@ registerStep('assembleSettlement', {
   // Coherence mutates canonical NPC/faction mechanics. Give it a dedicated
   // stream so variable draw counts in pressure/arrival/defense presentation
   // cannot silently rewrite those mechanics.
+  // THE CONFLICTS (GS-2, below) are made from the ties, before the final ranks that read them (people/settleStanding.js), on
+  // their own named child stream wherever they are made.
+  const conflictsOf = (/** @type {any[]} */ ties, /** @type {any[]} */ npcs) => inAssemblySubstream(
+    rng,
+    'faction-conflicts',
+    () => generateConflicts(settlement.powerStructure?.factions || [], ties, effectiveConfig, settlement.institutions || [], npcs, settlement.defenseProfile, settlement.powerStructure?.seat ?? null, settlement.powerStructure?.factionRelationships || []),
+  );
+  /** @type {any[] | null} */
+  let conflictsMade = null;
   const coherenceUpdates = inAssemblySubstream(
     rng,
     'canonical-coherence',
     // FIX-PUBLIC-VEIL (the second seat): the record's seed salts a veiled mint's opaque id at the cast seam
-    coherenceRng => generateCoherence(settlement, coherenceRng, pins, ctx._seed),
+    coherenceRng => generateCoherence(settlement, coherenceRng, pins, ctx._seed, (ties, npcs) => { conflictsMade = conflictsOf(ties, npcs); return conflictsMade; }),
   );
   Object.assign(settlement, coherenceUpdates);
   // ALLEGIANCE-CAR1 (2026-11-08): the hidden allegiances' receipts, left by the coherence seam, recorded on the
@@ -398,6 +407,11 @@ registerStep('assembleSettlement', {
           settlement.npcs, { config: settlement.config || effectiveConfig, institutions: settlement.institutions || [], tier: settlement.tier, government: settlement.powerStructure?.government ?? null, ruler: seatedRulerOf(settlement.powerStructure), seated: settlement.powerStructure }, lateRng, { sources: late },
         )),
       ];
+      // those who came late stand by the same sum, over the ties and the conflicts as they are now
+      conflictsMade = conflictsOf(settlement.relationships, settlement.npcs || []);
+      const placed = /** @type {Record<string, any>} */ ({ ...settlement, _seed: ctx._seed, conflicts: conflictsMade });
+      settlement.relationships = settleStanding(placed, settlement.npcs || [], settlement.relationships).ties;
+      if (placed.townPlaces) settlement.townPlaces = placed.townPlaces;
     }
   }
 
@@ -415,11 +429,7 @@ registerStep('assembleSettlement', {
   // PEOPLE-LAND (M-2, the shim out): the NPC grouping `settlement.factions` is no longer built; a
   // card's powers are its memberships and the powers are `powerStructure.factions`. MERGE-CAR: CENSUS-4
   // R12's roster fitter, which ran here before the grouping, is retired (the chair's SC-1 ruling).
-  settlement.conflicts = inAssemblySubstream(
-    rng,
-    'faction-conflicts',
-    () => generateConflicts(settlement.powerStructure?.factions || [], settlement.relationships || [], effectiveConfig, settlement.institutions || [], settlement.npcs || [], settlement.defenseProfile, settlement.powerStructure?.seat ?? null, settlement.powerStructure?.factionRelationships || []),
-  );
+  settlement.conflicts = conflictsMade ?? conflictsOf(settlement.relationships || [], settlement.npcs || []);
   if (settlement.powerStructure) {
     settlement.powerStructure = { ...settlement.powerStructure, conflicts: settlement.conflicts };
   }
@@ -586,3 +596,4 @@ function settleCrisisBodyLines(pins, settlement) {
 import { CRISIS_BODY_SIBLINGS } from '../../data/powerSiblings.js'; // BIRTH-1 D7: at the END, as above (this file's writes are cited by LINE)
 import { conflictAtFinalPowers } from '../power/churchCourtLine.js'; // a church court needs a church's power; at the end, so no cited line moves
 import { seatedRulerOf } from '../../domain/seat/seatOffice.js'; // GOVERNMENT ONE 7: whose first the seat's person is; at the end, so no cited line moves
+import { settleStanding } from '../people/settleStanding.js'; // the one function that puts everybody in their place; at the end, so no cited line moves

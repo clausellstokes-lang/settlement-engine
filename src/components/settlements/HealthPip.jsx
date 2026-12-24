@@ -1,8 +1,7 @@
 /**
- * HealthPip — the 4-dim resilience band dot on a Library card (UX overhaul
- * Phase 3, plan §4.2). A single colored dot summarising the settlement's worst
- * health band (from deriveSystemState via healthPip()), paired with the
- * "Needs attention" sort key that floats strained/critical settlements up.
+ * HealthPip — the one word for a settlement's health on its Library row (UX overhaul
+ * Phase 3, plan §4.2), worked out by the formula in domain/state/healthWord.js (via
+ * healthPip()) and paired with the "Needs attention" sort that floats the worst up.
  *
  * DORMANCY-QUIET: the caller only renders this dot when the worst band reaches
  * the attention threshold (Vulnerable/Critical) — a peaceful, healthy town shows

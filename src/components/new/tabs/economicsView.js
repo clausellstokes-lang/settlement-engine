@@ -10,15 +10,14 @@
  *   1. `terrainCriticals` and `shownCriticals`, and the Imports pill's terrain and necessity tests (`t`, `n` in the
  *      Imports map): terrainCriticalsOf, shownCriticalsOf, isTerrainCritical, isNecessity;
  *   2. `foodSentence`, with `shareWords`, `GROWN_BANDS`, `BROUGHT_BANDS`, `shortWords` and `storesHeld`: foodSentenceOf;
- *   3. `flowHeaderCount` and `impairedHousesOf`: flowHeaderCountOf, impairedHousesOf;
- *   4. the flow filter counts and the filtered cards (`EconomicFlowsSection`: impairedCount … filtered): flowFiltersOf;
+ *   3. the flows' head count, in the words of `supplyShown.js`: flowCountWords;
+ *   4. the flow filter counts and the filtered cards (`EconomicFlowsSection`): flowFiltersOf;
  *   5. the Shadow Economy block's figure, its `scaleNote` and its criminal chains (the IIFE): shadowOf;
  *   6. `NeedsNotMet`'s name list: neededNamesOf;
  *   7. the trade-with-neighbours grouping (`byPartner`): tradeLinksByPartner;
- *   8. the custom chains' views and active count (`customChainViews`, `activeCustomChains`), the trade label
- *      (`tradeLabel`) and the market prices' memo body (`marketPrices`): customChainsOf, tradeLabelOf, marketPricesOf;
- *   and two words tables the old tab kept in its own scope: the flow cards' status words (`FLOW_STATUS[…].label`) and
- *   the export pill's transit test (`transit=e.includes('(transit)')`): FLOW_STATUS_WORDS, isTransit.
+ *   8. the custom chains' views and active count (`customChainViews`, `activeCustomChains`) and the trade label
+ *      (`tradeLabel`): customChainsOf, tradeLabelOf;
+ *   and the export pill's transit test (`transit=e.includes('(transit)')`): isTransit.
  * The desk reads (economyDeskRead, generalDeskLines, drawnAtMount) stay in the tab's component, where the mount walker
  * follows them to the folds that host them.
  * Row 1515 and 1514: derivations 2 and 6 (the food account and the needs' names) live in domain/display, where the
@@ -27,26 +26,20 @@
 import { foodStoresWords } from '../../../domain/summary/tonightSheet.js';
 import { foodwaysLineOf } from '../../../domain/foodways.js';
 import { deriveGranaryOutlook, deriveTreasuryGlance } from '../../../domain/display/dossierViewModel.js';
-import { deriveMarketPrices } from '../../../domain/display/marketPrices.js';
 import { customSupplyChainPresentation } from '../../../domain/content/customSupplyChainPresentation.js';
 import { tradeListsAsPrinted, tradeMarksOnPage } from '../../../domain/display/tradeListDisplay.js';
 import { upperFirst } from '../../../domain/display/labelCase.js';
 import { foodAccountOf } from '../../../domain/display/foodAccountShown.js';
-import { tradeStoppedHere, chainAsShown, serviceStateShown } from '../../../domain/display/chainStateShown.js';
+import { tradeStoppedHere } from '../../../domain/display/chainStateShown.js';
 import { shadowCaptureShown } from '../../../domain/display/shadowEconomyShown.js';
 import { factsOf } from '../../../domain/facts/factsOf.js';
 import { neededNamesOf } from '../../../domain/display/criticalImportsShown.js';
-import { setsWithMarkedHousesWorse } from '../../../domain/display/crisisStoppedRow.js';
-import { computeChainSets } from '../tabHelpers.js';
-import { chainCardUnderSiege, flowCrisisMarks, serviceCardShown } from '../../../domain/display/economicsCrisisMarks.js';
+import { incomeKindShown, serviceCardShown } from '../../../domain/display/economicsCrisisMarks.js';
+import { ONE_WORDS, SUPPLY_WORDS, chainLineShown, supplyCountWords } from '../../../domain/display/supplyShown.js';
 import { tradePillWord } from '../../../domain/display/tradePillWord.js';
+import { goodNamePrinted } from '../../../domain/display/goodNamesPrinted.js';
 import { orderByGroup, orderByName } from '../../../design/organic/lookOrder.js';
 
-/** EconomicsTab :: FLOW_STATUS, its words only (the ledger draws no colour), less the glyphs "✓" and "○" (MIRROR ROWS 2); a line's state by cause has no entry: its word is the one function's (W2, `supplyLineWord.js`). */
-export const FLOW_STATUS_WORDS = Object.freeze({
-  impaired: 'Supply disrupted', running: 'Running', entrepot: 'Transit',
-  magically_sustained: 'Magically sustained', operational: 'Running',
-});
 export { upperFirst };
 /** EconomicsTab :: the export pill's `transit` test. @param {string} e */
 export const isTransit = (e) => e.includes('(transit)');
@@ -70,51 +63,47 @@ export const isNecessity = (imp, eco) => !!eco.necessityImports?.some(x => imp.t
 // ── 2 · the food account (its rows, its unit and its sentence: domain/display/foodAccountShown.js, which the print reads too) ──
 export { FOOD_UNIT, foodSentenceOf } from '../../../domain/display/foodAccountShown.js';
 
-// ── 3 · the flows' head count (EconomicsTab :: flowHeaderCount, impairedHousesOf) ──
-/** @param {unknown} town @returns {Set<string>} */
-export function impairedHousesOf(town) {
-  return new Set([...setsWithMarkedHousesWorse(/** @type {any} */ (town), computeChainSets(/** @type {any} */ (town) || {})).impaired].map((h) => String(h).toLowerCase()));
-}
-/** EconomicsTab :: flowHeaderCount, unchanged. */
-export function flowHeaderCountOf(chains, services, impairedHouses, town = null) {
-  const svcImpaired = services.filter((v) => serviceCardShown(town, /** @type {any} */ (v), serviceStateShown(/** @type {any} */ (v)?.institutions, impairedHouses)).state === 'impaired').length;
-  const impaired = chains.filter((c) => c.status === 'impaired').length + svcImpaired;
-  const active = chains.filter((c) => c.status !== 'impaired' && c.status !== '').length + services.length - svcImpaired;
-  const words = active > 0 ? ` (${active} active${impaired > 0 ? ` · ${impaired} disrupted` : ''})` : impaired > 0 ? ` (${impaired} disrupted)` : '';
-  return { active, impaired, words };
+// ── 3 · the flows' head count ──
+/** The head's count of the chains' and the services' states: " (8 active, 5 trade dependent, 2 short)"; '' where none prints one. @param {ReadonlyArray<string | null>} states */
+export function flowCountWords(states) {
+  const words = supplyCountWords(states);
+  return words && ` (${words})`;
 }
 
 // ── 4 · the flows' cards, filters and counts (EconomicsTab :: EconomicFlowsSection) ──
-/** Does this card print "Running"? The filter's count and its list read this one rule (row 562). @param {any} c */
-const printsRunning = (c) => c.status !== '' && c.status !== 'vulnerable' && (FLOW_STATUS_WORDS[c.status] || FLOW_STATUS_WORDS.operational) === FLOW_STATUS_WORDS.running;
-
 /**
- * The cards as printed, the crisis marks, the counts and the filter words, for one filter.
+ * The cards as printed, each with its word or its mark (`supplyShown.js :: chainLineShown`), the counts and the filter words, for one filter.
  * @param {{ chains: any[], institutionalServices: any[], incomeSources: any[], town: any, flowFilter: string }} a
  */
 export function flowFiltersOf({ chains: chainsAsRead, institutionalServices = [], incomeSources = [], town = null, flowFilter = 'all' }) {
   const safeIncome = incomeSources.filter(inc => typeof inc?.source === 'string');
-  const chains = chainsAsRead.map(c => chainCardUnderSiege(town, c, chainAsShown(c, town)));
-  const crisisMarks = flowCrisisMarks(town, chainsAsRead, chains);
-  const impairedCount = chains.filter(c => c.status === 'impaired').length;
-  const vulnerableCount = chains.filter(c => c.status === 'vulnerable').length;
-  const entrepotCount = chains.filter(c => c.entrepot).length;
-  const running = chains.filter(printsRunning);
-  const impairedHouses = impairedHousesOf(town);
-  const flowCount = flowHeaderCountOf(chains, institutionalServices, impairedHouses, town);
-  const filtered = flowFilter === 'all' ? chains
-    : flowFilter === 'impaired' ? chains.filter(c => c.status === 'impaired' || c.status === 'vulnerable')
-      : flowFilter === 'productive' ? running
-        : flowFilter === 'magic' ? chains.filter(c => c.status === 'magically_sustained' || c.magicNote)
-          : chains.filter(c => c.entrepot);
+  const lines = chainsAsRead.map((chain) => chainLineShown(town, chain));
+  const services = institutionalServices.map((svc) => ({ svc, ...serviceCardShown(town, svc) }));
+  /** What a filter draws, the lines and the services alike: both print the same words. @param {(card: any) => boolean} test */
+  const drawn = (test) => ({ chains: lines.filter(test).map((line) => line.chain), services: services.filter(test).map(({ svc }) => svc) });
+  const sets = {
+    all: drawn(() => true),
+    impaired: drawn(({ state }) => state !== null && state !== 'active' && state !== ONE_WORDS.bought),
+    bought: drawn(({ state }) => state === ONE_WORDS.bought),
+    productive: drawn(({ word }) => word === SUPPLY_WORDS.running),
+    entrepot: drawn(({ chain }) => !!chain?.entrepot),
+    services: drawn(({ svc }) => !!svc),
+  };
+  const words = /** @type {Record<string, string>} */ ({
+    impaired: 'Stopped or short', bought: SUPPLY_WORDS.bought, productive: SUPPLY_WORDS.running, entrepot: 'Transit', services: SERVICE_ECONOMY,
+  });
+  const count = (/** @type {{ chains: any[], services: any[] }} */ set) => set.chains.length + set.services.length;
   // All first, then the words A to Z
-  const filters = [{ key: 'all', label: `All (${chains.length + institutionalServices.length})` }, ...orderByName([
-    impairedCount + vulnerableCount > 0 && { key: 'impaired', label: `Disrupted or at risk (${impairedCount + vulnerableCount})` },
-    running.length > 0 && { key: 'productive', label: `Running (${running.length})` },
-    entrepotCount > 0 && { key: 'entrepot', label: `Transit (${entrepotCount})` },
-    institutionalServices.length > 0 && { key: 'services', label: `${SERVICE_ECONOMY} (${institutionalServices.length})` },
-  ].filter(Boolean), (f) => f.label)];
-  return { safeIncome, chains, crisisMarks, impairedCount, impairedHouses, flowCount, filtered, filters };
+  const filters = [{ key: 'all', label: `All (${count(sets.all)})` }, ...orderByName(
+    Object.entries(words).map(([key, word]) => ({ key, word, n: count(sets[/** @type {keyof typeof sets} */ (key)]) })).filter(({ n }) => n > 0)
+      .map(({ key, word, n }) => ({ key, label: `${word} (${n})` })), (f) => f.label)];
+  const chosen = sets[/** @type {keyof typeof sets} */ (flowFilter)] ?? sets.all;
+  return {
+    safeIncome, chains: sets.all.chains, lineOf: new Map(lines.map((line) => [line.chain, line])), filtered: chosen.chains, services: chosen.services, filters,
+    lackingCount: count(sets.impaired),
+    countWords: flowCountWords([...lines, ...services].map(({ state }) => state)),
+    incomeStopped: (/** @type {any} */ income) => incomeKindShown(town, income) !== null,
+  };
 }
 
 // ── 5 · the Shadow Economy block (EconomicsTab :: the shadow IIFE) ──
@@ -146,7 +135,7 @@ export function tradeLinksByPartner(links) {
     .map(([partner, g]) => [partner, { imports: orderByName(g.imports, String), exports: orderByName(g.exports, String) }]);
 }
 
-// ── 8 · the custom chains, the trade label and the market prices (EconomicsTab :: customChainViews, tradeLabel, marketPrices) ──
+// ── 8 · the custom chains and the trade label (EconomicsTab :: customChainViews, tradeLabel) ──
 /** @param {any} eco */
 export function customChainsOf(eco) {
   const views = (eco.customChains || []).map(chain => ({ chain, presentation: customSupplyChainPresentation(chain) }));
@@ -154,14 +143,6 @@ export function customChainsOf(eco) {
 }
 /** @param {any} eco @returns {string} */
 export const tradeLabelOf = (eco) => (eco.tradeAccess || 'road').replace(/_/g, ' ');
-/** The live tab's `marketPrices` memo body, unchanged. */
-export function marketPricesOf({ s, eco, campaigns, saveId, flowDrift, offerAudience }) {
-  const sid = saveId != null ? String(saveId) : (s?.id != null ? String(s.id) : null);
-  if (!sid) return null;
-  const campaign = Array.isArray(campaigns) ? campaigns.find(c => (c?.settlementIds || []).map(String).includes(sid)) : null;
-  const lists = tradeListsAsPrinted({ ...s, economicState: eco }, { audience: offerAudience });
-  return deriveMarketPrices({ economicState: eco, worldState: campaign?.worldState || null, settlementId: sid, flowDrift, exportsShown: lists.exports, importsShown: lists.imports });
-}
 
 /** The service economy's label (the live tab's own words over its services). */
 export const SERVICE_ECONOMY = 'Service economy';
@@ -201,8 +182,8 @@ export function economicsViewOf({ settlement: s, economicState, offerAudience })
   return {
     eco, food, storesLine, foodwaysLine, terrainCriticals,
     // BY GROUP, THEN A TO Z (the owner's word of 2026-12-12): each roll A to Z by the word it prints.
-    shownExports: orderByName(shownExports, (e) => tradePillWord(e, 'exports')), shownImports: orderByName(shownImports, (imp) => tradePillWord(imp, 'imports')),
-    unmetNeeds, shownLocal: orderByName(shownLocal, (p) => upperFirst(String(p).replace(/_/g, ' '))),
+    shownExports: orderByName(shownExports, (e) => goodNamePrinted(tradePillWord(e, 'exports'))), shownImports: orderByName(shownImports, (imp) => goodNamePrinted(tradePillWord(imp, 'imports'))),
+    unmetNeeds, shownLocal: orderByName(shownLocal, (p) => upperFirst(String(goodNamePrinted(String(p).replace(/_/g, ' '))))),
     exportMarks: tradeMarksOnPage(shownExports),
     shownCriticals: shownCriticalsOf(terrainCriticals, shownImports),
     tradeStopped: tradeStoppedHere(s),

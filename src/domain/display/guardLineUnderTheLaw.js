@@ -138,7 +138,7 @@ function guardLineUnderTheBand(text, record) {
 import { criminalStructureKeyOf } from '../facts/criminalStructureKey.js';
 import { crimeWaveCoordinated } from '../facts/lawBand.js';
 import { orderForceOf } from '../facts/orderForce.js';
-import { rowMarkText } from './crisisStoppedRow.js';
+import { rowMarkText, supplyOfHouse } from './crisisStoppedRow.js';
 import { lineText } from '../facts/drawDeclared.js';
 
 /** The foothold clause the safety profile's Safe line draws (`safetyLineTruth.js :: footholdWord`). */
@@ -277,7 +277,7 @@ const PAY_CUT_TWINS = Object.freeze([
 
 /**
  * THE GUARD LINE READS THE FORCE THAT KEEPS ORDER (`facts/orderForce.js`): "exists on paper" only where every house of the
- * force carries a mark on the page (the card of a force that works prints none: C200637 C187260); a well-paid claim gives way
+ * force is stopped or curtailed by a crisis, a failed venture, or stopped for lack of what it needs (C200637 C187260; a force short of iron is at work); a well-paid claim gives way
  * where a person under arms says the pay of those keeping order is cut (C51048).
  * @param {string} text @param {unknown} record @returns {string}
  */
@@ -286,7 +286,7 @@ export function guardLineUnderTheForce(text, record) {
   const p = PAPER.exec(out);
   if (p) {
     const f = orderForceOf(record);
-    const working = f.houses.some((h) => !rowMarkText(/** @type {never} */ (record), 'house', /** @type {never} */ (h)));
+    const working = f.houses.some((h) => !rowMarkText(/** @type {never} */ (record), 'house', /** @type {never} */ (h)) || supplyOfHouse(record, h?.name)?.state === 'short');
     if (f.kept && working) {
       const many = / and /.test(p[1]);
       const kit = p[2] ? `${/ and |,/.test(p[2]) ? ',' : ' and'} ${p[2].charAt(0).toLowerCase()}${p[2].slice(1)}` : '';

@@ -46,8 +46,7 @@
 import { writeFileSync } from 'node:fs';
 
 import { coOccurringPairs, JS_METHOD_TAILS } from '../src/domain/prose/wiringCensus.js';
-import { computeChainSets } from '../src/components/new/tabHelpers.js';
-import { compareCodepoint } from '../src/domain/deterministicSort.js';
+import { impairedInstitutionOf } from '../src/components/new/deskHostArgs.js';
 import { deriveFoodBalance, deriveGranaryOutlook } from '../src/domain/display/dossierViewModel.js';
 import { CULTURES, TERRAIN_WEIGHTS } from '../src/generators/steps/resolveConfig.js';
 import { DEFAULT_CONFIG } from '../src/store/configSlice.js';
@@ -154,30 +153,6 @@ function harvestBare(node, out, depth = 0) {
   }
   if (!node || typeof node !== 'object' || depth > 8) return;
   for (const value of Object.values(node)) harvestBare(value, out, depth + 1);
-}
-
-/**
- * THE ONE IMPAIRED HOUSE THE ECONOMY DESK MAY NAME, derived exactly as `ServicesTab.jsx:100`
- * derives it: this tab's own impairment sets, the categories that are PRESENT, and the
- * codepoint order that keeps the same settlement naming the same house on every machine. It
- * is a caller reading, so an instrument that omits it composes a different world than the
- * shipped one — the taste sample's `{}`-readings hazard at the reading grain.
- * @param {object} settlement
- * @returns {string|null}
- */
-export function impairedInstitutionOf(settlement) {
-  const services = settlement?.availableServices || {};
-  const { impaired } = computeChainSets(settlement);
-  const catOrder = Object.keys(services).filter((k) => services[k]?.length).sort((a, b) => a.localeCompare(b));
-  const withImpairment = catOrder.filter((cat) => (services[cat] || []).some((svc) => {
-    const name = typeof svc === 'string' ? svc : svc?.name || '';
-    const inst = typeof svc === 'object' ? (svc?.institution || '') : '';
-    return impaired.has(name) || impaired.has(inst);
-  }));
-  return withImpairment
-    .flatMap((cat) => (services[cat] || []).map((svc) => (typeof svc === 'object' ? svc?.institution || '' : '')))
-    .filter((inst) => inst && impaired.has(inst))
-    .sort(compareCodepoint)[0] || null;
 }
 
 /**

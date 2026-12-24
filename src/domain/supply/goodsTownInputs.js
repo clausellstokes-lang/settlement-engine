@@ -1,0 +1,373 @@
+/**
+ * domain/supply/goodsTownInputs.js: A SETTLEMENT AS THE ACCOUNT OF GOODS READS IT, and the plan the account works.
+ *
+ *   goodsTownOf(record, quietFood)   the record, read as it stands after every change: size, institutions at work, resources,
+ *                                    roads, food, crises. Never the birth: what a maker moves reaches the account from here.
+ *   goodsPlanOf(town, { calm })      what people use, what each institution makes and asks for, what the land gives and what
+ *                                    the road can bring; `calm` leaves the crises out and takes the quiet food record.
+ *
+ * Institutions stand sorted by their catalogue id, so their order in the record moves nothing. One that isn't at work, that
+ * the catalogue doesn't know, or that is a maker's own counts for nothing here. What an institution offers is found by its
+ * catalogue id, never by a name a maker gave it.
+ *
+ * A record with no food record, or whose people need nothing, has its grain at the usual price; an unknown size reads as a
+ * village, an unknown road as an open one.
+ *
+ * Pure: no randomness, no clock, no write.
+ * @enforced-by tests/domain/supply/goodsAccount.test.js
+ */
+import { catalogIdForName, institutionalCatalog, INSTITUTION_TIERS } from '../../data/institutionalCatalog.js';
+import { detPow } from '../../kernel/detPow.js';
+import { TIER_ORDER } from '../../data/constants.js';
+import { INSTITUTION_SERVICES } from '../../data/institutionServices.js';
+import { SUPPLY_RECIPES, SUPPLY_GROUNDS } from '../../data/supplyRecipes.js';
+import { SERVICE_KINDS, serviceKindOf } from '../../data/serviceKinds.js';
+import { crisisActOnKind } from '../../data/crisisServices.js';
+import { CRISIS_GOODS, DUG_GROUNDS, GOODS_NUMBERS as NUM, GOODS_TABLE, MAGIC_TRADE, SMUGGLERS } from '../../data/goodsTable.js';
+import { SERVICE_GOODS, SERVICE_INPUTS, SERVICE_INPUTS_BESIDES, SERVICE_SHARES } from '../../data/serviceInputs.js';
+import { resolveServiceCatalogKey } from '../../generators/services/institutionServices.js';
+import { nativeResourceConditionRecords } from '../resourceSemantics.js';
+import { resourceStateOf } from './resourceState.js';
+import { isTradeRouteDisconnected } from '../tradeRouteSemantics.js';
+import { minorRoutesReach } from '../facts/tradeReach.js';
+import { tradeRouteOf } from '../facts/terrain.js';
+import { effectiveStatus, STATUS_ACTIVE } from '../entities/status.js';
+import { liveInstitutions } from '../institutions/institutionRoster.js';
+import { migrationDirectionOfConfig } from '../migrationDirection.js';
+import { offersFoodSurplus } from '../foodSurplus.js';
+import { chainMagicallySustained } from '../magicReliance.js';
+
+/**
+ * @typedef {'sound' | 'rich' | 'half' | 'spent'} GroundState
+ * @typedef {keyof typeof NUM.roads} Road
+ * @typedef {{ need: number, grown: number, carried: number, magic: number, surplus: boolean }} TownFood in any one unit
+ * A house's `name` is the catalogue's; `shown` is the one it has on the roster.
+ * @typedef {{ size: number, houses: Array<{ id: string, name: string, shown?: string }>, grounds: Record<string, GroundState>, road: Road, siegeRoad: Road,
+ *   food: TownFood, quietFood: TownFood, crises: string[], direction: string | null }} GoodsTown
+ * @typedef {{ any: ReadonlyArray<string>, amount: number, first?: boolean, house: string }} Ask first: before every other use of these wares
+ * @typedef {{ local: number, brought: number, over: number }} GrainShare parts of the need for grain
+ * @typedef {Record<string, number>} Points a ware to its points
+ * `home`: what small places make for themselves; `homeWhole`: the same in a year whose harvest is enough
+ * @typedef {{ size: number, crises: string[], direction: string | null, open: number, carriage: number, people: Points, home: Points, homeWhole: Points, usual: Points,
+ *   asks: Ask[], makes: Points, toOrder: Points, makers: Record<string, Array<{ house: string, points: number }>>, land: Points, thin: Points,
+ *   grain: GrainShare, surplus: boolean, mostWork: (ware: string, need: number) => number, grainFor: (ware: string) => number, arrives: (ware: string) => number,
+ *   smuggled: number, store: number, kinds: Points }} GoodsPlan
+ */
+
+/** The wares, from raw to finished. */
+export const WARES = Object.freeze(Object.keys(GOODS_TABLE));
+/** A good of supplyGoods.js -> the ware that counts it. @type {ReadonlyMap<string, string>} */
+export const WARE_OF_GOOD = new Map(WARES.flatMap((w) => [[w, w], ...(GOODS_TABLE[w].also || []).map((good) => /** @type {[string, string]} */ ([good, w]))]));
+/** The fuels: any of them warms a house. */
+export const FUELS = Object.freeze(WARES.filter((w) => GOODS_TABLE[w].fuel));
+
+/** @param {unknown} v @returns {any[]} */
+const arr = (v) => (Array.isArray(v) ? v : []);
+/** @param {string} x @param {string} y */
+const byCode = (x, y) => (x < y ? -1 : x > y ? 1 : 0);
+/** @param {Points} to @param {string} ware @param {number} points */
+const add = (to, ware, points) => { to[ware] = (to[ware] || 0) + points; };
+/** The wares these goods count as, each once. @param {Iterable<string>} goods @returns {string[]} */
+const waresOf = (goods) => [...new Set([...goods].flatMap((good) => WARE_OF_GOOD.get(good) ?? []))];
+/** A number by size; `none` where the row is missing or holds 0. @param {ReadonlyArray<number> | undefined} row @param {number} size @param {number} none */
+const bySize = (row, size, none) => row?.[size] || none;
+/** @template T @param {(key: string) => T} work @returns {(key: string) => T} the same, each key worked once */
+const once = (work) => {
+  /** @type {Map<string, T>} */
+  const kept = new Map();
+  return (key) => {
+    if (!kept.has(key)) kept.set(key, work(key));
+    return /** @type {T} */ (kept.get(key));
+  };
+};
+
+/** The sizes the catalogue writes an institution for, and the first name it gives it. @type {Map<string, { sizes: Set<number>, name: string }>} */
+const CATALOGUE = new Map();
+for (const tier of INSTITUTION_TIERS) {
+  for (const rows of Object.values(/** @type {Record<string, Record<string, object>>} */ (/** @type {any} */ (institutionalCatalog)[tier] || {}))) {
+    for (const name of Object.keys(rows)) {
+      const id = catalogIdForName(name);
+      if (!id) continue;
+      if (!CATALOGUE.has(id)) CATALOGUE.set(id, { sizes: new Set(), name });
+      CATALOGUE.get(id)?.sizes.add(TIER_ORDER.indexOf(tier));
+    }
+  }
+}
+
+/** How much an institution counts at this size: 1 where the catalogue writes it for the size. @param {string} id @param {number} size */
+export function houseWeight(id, size) {
+  const sizes = CATALOGUE.get(id)?.sizes;
+  if (!sizes || sizes.has(size)) return 1;
+  const biggest = Math.max(...sizes);
+  return biggest < size ? detPow(NUM.outgrown, size - biggest) : NUM.oversized;
+}
+
+/** The kinds of service an institution offers that somebody pays for, by its catalogue name. */
+export const kindsOfferedBy = once((name) => {
+  const key = resolveServiceCatalogKey(name);
+  /** @type {Set<string>} */
+  const kinds = new Set();
+  for (const entry of Object.keys((key && /** @type {Record<string, object>} */ (INSTITUTION_SERVICES)[key]) || {})) {
+    const row = serviceKindOf(entry, name);
+    if (row && row.kind !== 'goods' && SERVICE_KINDS[row.kind].priced && row.entry.priced !== false) kinds.add(row.kind);
+  }
+  return [...kinds];
+});
+
+/** The wares that services of a kind use. */
+const waresOfKind = once((kind) => {
+  const { shares, always, besides } = SERVICE_SHARES[kind] || {};
+  return new Set(Object.keys({ ...shares, ...always, ...besides }).flatMap((good) => {
+    const word = good in SERVICE_GOODS ? SERVICE_GOODS[good] : good;
+    if (word === 'warmth') return FUELS;
+    if (word === 'fire') return ['charcoal', 'coal'];
+    return word === null ? [] : WARE_OF_GOOD.get(word) ?? [];
+  }));
+});
+
+/**
+ * What an institution asks for besides what its own wares are made of: lines of wares, any one of which serves. Food isn't
+ * asked here (the food record counts it with the people's), nor a ware the institution makes itself, nor one an earlier line asks.
+ */
+export const linesAskedBy = once((id) => {
+  const recipe = SUPPLY_RECIPES[id];
+  /** @type {string[][]} */
+  const lines = [];
+  if (!recipe) return lines;
+  const made = waresOf([...recipe.makes, ...(recipe.toOrder || [])]);
+  const intoMade = new Set(made.flatMap((w) => (GOODS_TABLE[w].of || []).flatMap((input) => input.any)));
+  const own = SERVICE_INPUTS[id];
+  const written = own && (own.needs || own.wants)
+    ? [...(own.needs || []), ...(own.wants || [])]
+    : [...recipe.needs, ...(recipe.wants || []), ...(recipe.uses || []), ...(SERVICE_INPUTS_BESIDES[id] || [])];
+  for (const line of written) {
+    const all = waresOf(line);
+    const any = all.filter((w) => !GOODS_TABLE[w].food);
+    if (!any.length || (any.length < all.length && !any.includes('animal_feed'))) continue;
+    if (any.some((w) => intoMade.has(w) || made.includes(w) || lines.some((earlier) => earlier.includes(w)))) continue;
+    lines.push(any);
+  }
+  return lines;
+});
+
+/** Can this institution smelt the ore itself? */
+const takesOre = once((id) => !!SUPPLY_RECIPES[id]?.needs.some((line) => line.includes('iron_ore') && line.includes('bar_iron')));
+
+/**
+ * What a whole place of a size uses in a year, people, institutions and makers together. Only a yardstick for how much a maker or a
+ * ground gives. @type {ReadonlyArray<Readonly<Points>>}
+ */
+export const YEARS_USE = Object.freeze(TIER_ORDER.map((_, size) => {
+  /** @type {Points} */
+  const use = {};
+  for (const w of WARES) {
+    const { use: own, from, home, fuel, asked } = GOODS_TABLE[w];
+    const people = (size >= sizeFrom(from) ? own : 0) + (fuel ? NUM.warmth : 0);
+    use[w] = people * (1 - (home ? NUM.home[size] : 0)) + (asked || 0);
+  }
+  for (const w of [...WARES].reverse()) for (const { any, share } of GOODS_TABLE[w].of || []) for (const input of any) use[input] += use[w] * share;
+  return Object.freeze(use);
+}));
+
+/** @param {string | undefined} from the smallest size of a ware's use @returns {number} */
+function sizeFrom(from) { return from ? TIER_ORDER.indexOf(from) : 0; }
+
+/** @param {any} security a food security record (`foodGenerator.js :: generateFoodSecurity`) @returns {TownFood} */
+function townFood(security) {
+  const need = Number(security?.dailyNeed);
+  if (!(need > 0)) return { need: 1, grown: 1, carried: 0, magic: 0, surplus: false };
+  const of = (/** @type {unknown} */ v) => Math.max(0, Number(v) || 0);
+  return {
+    need, grown: of(security.dailyProduction), carried: of(security.importCoverage), magic: of(security.magicOffset),
+    surplus: !!security.foodRecord && offersFoodSurplus(security.foodRecord),
+  };
+}
+
+/** @param {any} record @param {any} config @returns {Record<string, GroundState>} */
+function townGrounds(record, config) {
+  const lines = arr(record?.economicState?.activeChains);
+  /** @type {Record<string, GroundState>} */
+  const grounds = {};
+  for (const { key } of nativeResourceConditionRecords(config)) {
+    const state = resourceStateOf(config, key);
+    const lifted = state === 'depleted' ? lines.filter((l) => l?.resourceKey === key && l.magicNote) : [];
+    if (state !== 'depleted') grounds[key] = state === 'abundant' ? 'rich' : 'sound';
+    else if (lifted.length) grounds[key] = lifted.some(chainMagicallySustained) ? 'sound' : 'half';
+    else grounds[key] = 'spent';
+  }
+  return grounds;
+}
+
+/**
+ * A settlement as the account reads it.
+ * @param {any} record the finished record, or a settlement in the making in its shape
+ * @param {any} quietFood the food security of the same place in calm times
+ * @returns {GoodsTown}
+ */
+export function goodsTownOf(record, quietFood) {
+  const config = record?.config && typeof record.config === 'object' ? record.config : {};
+  const size = TIER_ORDER.includes(record?.tier) ? TIER_ORDER.indexOf(record.tier) : TIER_ORDER.indexOf('village');
+  /** @type {GoodsTown['houses']} */
+  const houses = [];
+  for (const row of liveInstitutions(record)) {
+    if (row.custom || effectiveStatus(row) !== STATUS_ACTIVE) continue;
+    const shown = String(row.name ?? '');
+    const byName = catalogIdForName(shown);
+    const id = (typeof row.catalogId === 'string' && row.catalogId) || byName;
+    if (id) houses.push({ id, name: byName === id ? shown : CATALOGUE.get(id)?.name ?? shown, shown });
+  }
+  houses.sort((x, y) => byCode(x.id, y.id) || byCode(x.name, y.name));
+
+  const route = tradeRouteOf(record);
+  const magic = config.magicExists !== false && houses.some((h) => h.id in MAGIC_TRADE);
+  /** @type {Road} */
+  let road = 'open';
+  if (isTradeRouteDisconnected(route)) road = magic ? 'magic' : minorRoutesReach({ route, tier: TIER_ORDER[size] }) ? 'minor' : 'none';
+  else if (route === 'mountain_pass') road = 'mountain_pass';
+  return {
+    size, houses, grounds: townGrounds(record, config), road, siegeRoad: route === 'port' ? 'siege_sea' : magic ? 'siege_magic' : 'none',
+    food: townFood(record?.economicState?.foodSecurity), quietFood: townFood(quietFood),
+    crises: [...new Set([...arr(config.stressTypes), ...arr(config.intendedStressTypes)].filter((c) => typeof c === 'string'))].sort(byCode),
+    direction: migrationDirectionOfConfig(config),
+  };
+}
+
+/** What the crises of a place do to its wares together. @param {string[]} crises @param {string | null} direction */
+function crisisGoods(crises, direction) {
+  // Where people leave there is nobody new to feed and keep warm.
+  const rows = crises.filter((c) => Object.hasOwn(CRISIS_GOODS, c) && !(c === 'mass_migration' && direction === 'departures')).map((c) => CRISIS_GOODS[c]);
+  /** @param {(row: import('../../data/goodsTable.js').CrisisGoods) => number | undefined} read */
+  const times = (read) => rows.reduce((all, row) => all * (read(row) ?? 1), 1);
+  return {
+    land: times((r) => r.land),
+    household: times((r) => r.household),
+    makes: (/** @type {string} */ w) => times((r) => r.makes?.[w]),
+    people: (/** @type {string} */ w) => times((r) => r.people?.[w]),
+    army: (/** @type {string} */ w) => rows.reduce((sum, r) => sum + (r.army?.[w] || 0), 0),
+    arrives: (/** @type {string} */ w) => times((r) => r.arrivesAll) * times((r) => r.arrives?.[w]),
+  };
+}
+
+/** The wares a crisis makes dearer than their shortage alone: one word up, or only never as cheap as in quiet times. @param {GoodsTown} town */
+export function dearerInCrisis({ crises, direction }) {
+  const rows = crises.filter((c) => Object.hasOwn(CRISIS_GOODS, c) && !(c === 'mass_migration' && direction === 'departures')).map((c) => /** @type {const} */ ([c, CRISIS_GOODS[c]]));
+  /** @param {'wordUp' | 'aboveQuiet'} list @returns {Map<string, string>} a ware to the first crisis that names it */
+  const named = (list) => new Map([...rows].reverse().flatMap(([crisis, row]) => (row[list] || []).map((w) => /** @type {[string, string]} */ ([w, crisis]))));
+  return { wordUp: named('wordUp'), aboveQuiet: named('aboveQuiet') };
+}
+
+/**
+ * How much more of a line an institution asks for because a crisis sends people to the services that use it.
+ * @param {string[]} kinds @param {ReadonlyArray<string>} any @param {string[]} crises @param {string | null} direction
+ */
+function wantedMore(kinds, any, crises, direction) {
+  const wants = kinds.filter((kind) => any.some((w) => waresOfKind(kind).has(w))).map((kind) => crises.reduce((all, crisis) => {
+    const act = crisisActOnKind(crisis, kind, direction);
+    return act ? all * (act.stops ? 0 : act.want) : all;
+  }, 1));
+  return wants.length ? Math.max(...wants) : 1;
+}
+
+/** @param {TownFood} food @param {number} size @returns {GrainShare} */
+function grainOf(food, size) {
+  const carts = Math.min(food.carried, food.need * NUM.carts[size]);
+  const local = Math.min(1, (food.grown + carts + food.magic) / food.need);
+  return { local, brought: Math.min(1 - local, Math.max(0, food.carried - carts) / food.need), over: food.surplus ? Math.max(0, food.grown / food.need - 1) : 0 };
+}
+
+/**
+ * The plan the account works.
+ * @param {GoodsTown} town @param {{ calm?: boolean }} [how]
+ * @returns {GoodsPlan}
+ */
+export function goodsPlanOf(town, { calm = false } = {}) {
+  const { size, direction } = town;
+  const crises = calm ? [] : town.crises;
+  const siege = crises.includes('under_siege');
+  const does = crisisGoods(crises, direction);
+  const road = NUM.roads[siege ? town.siegeRoad : town.road];
+  const use = YEARS_USE[size];
+  // In a siege the road's own number already says that no cart comes through.
+  const carters = crises.reduce((all, crisis) => all * (crisis === 'under_siege' ? 1 : crisisActOnKind(crisis, 'freight', direction)?.hands ?? 1), 1);
+
+  /** @type {Points} */ const people = {};
+  /** @type {Points} */ const home = {};
+  /** The part a middle place of the size buys. @type {Points} */ const usual = {};
+  for (const w of WARES) {
+    const ware = GOODS_TABLE[w];
+    const own = size >= sizeFrom(ware.from) ? ware.use : 0;
+    people[w] = own * does.people(w) * does.household + does.army(w) * use[w];
+    // What small places make at home; in every one of them people gather their own firewood.
+    home[w] = ware.home ? own * NUM.home[size] : 0;
+    if (w === 'firewood') home[w] += NUM.warmth * NUM.home[size];
+    usual[w] = bySize(ware.bought, size, 0);
+  }
+
+  /** @type {Ask[]} */ const asks = [{ any: FUELS, amount: NUM.warmth * does.household, first: true, house: '' }];
+  /** @type {Points} */ const makes = {};
+  /** @type {Points} */ const toOrder = {};
+  /** @type {GoodsPlan['makers']} */ const makers = {};
+  /** @type {Points} */ const working = {};
+  /** @type {Points} */ const kinds = {};
+  let smuggled = 0;
+  /** @param {Points} to @param {string} ware @param {string} house @param {number} points */
+  const make = (to, ware, house, points) => { add(to, ware, points); (makers[ware] ||= []).push({ house, points }); };
+  /** @param {string} w @param {number} weight */
+  const givesOf = (w, weight) => weight * use[w] * NUM.makersMake * does.makes(w) / bySize(GOODS_TABLE[w].makers, size, 1);
+  for (const { id, name } of town.houses) {
+    const recipe = SUPPLY_RECIPES[id];
+    const weight = houseWeight(id, size);
+    const offered = kindsOfferedBy(name);
+    for (const kind of offered) add(kinds, kind, weight);
+    if (id in SMUGGLERS && offered.includes('smuggling')) smuggled += NUM.smuggled * weight;
+    if (!recipe) continue;
+    const made = waresOf(recipe.makes);
+    for (const w of made) make(makes, w, id, givesOf(w, weight));
+    for (const w of waresOf(recipe.toOrder || [])) if (!made.includes(w)) make(toOrder, w, id, givesOf(w, weight));
+    for (const ground of recipe.wins || []) if (ground in town.grounds) add(working, ground, weight);
+    for (const any of linesAskedBy(id)) {
+      const [first] = any;
+      const amount = (GOODS_TABLE[first].asked || NUM.askedElse) * weight * wantedMore(offered, any, crises, direction) / bySize(GOODS_TABLE[first].askers, size, 1);
+      asks.push({ any, amount, house: id });
+    }
+  }
+  // Where ore lies and nobody smelts, a smith who can take ore smelts what is needed here.
+  if (!makes.bar_iron && town.grounds.iron_deposits) {
+    for (const { id } of town.houses) if (takesOre(id)) make(toOrder, 'bar_iron', id, houseWeight(id, size) * use.bar_iron * NUM.makersMake);
+  }
+
+  /** @type {Points} */ const land = {};
+  /** @type {Points} */ const thin = {};
+  for (const ground of Object.keys(town.grounds).sort(byCode)) {
+    const state = town.grounds[ground];
+    const gives = waresOf(SUPPLY_GROUNDS[ground]?.gives || []).filter((w) => w !== 'grain'); // the food record counts the grain
+    const at = working[ground] || 0;
+    for (const w of gives) {
+      let points = ground in DUG_GROUNDS ? at * NUM.dug[size] / gives.length
+        : use[w] * (GOODS_TABLE[w].rare ? NUM.rareGround * Math.max(1, at) : at ? at * NUM.worked : NUM.unworked);
+      points *= does.land * does.makes(w) * NUM.yields[state];
+      if (state === 'spent') { points = Math.min(NUM.yields.spent * use[w], points); add(thin, w, points); }
+      add(land, w, points);
+    }
+  }
+
+  const food = calm ? town.quietFood : town.food;
+  const grain = grainOf(food, size);
+  const there = Math.min(1, grain.local + grain.brought);
+  const eaten = 1 - NUM.brewed;
+  const milled = Math.min(1, there / eaten);
+  const brewed = Math.min(1, Math.max(0, there - eaten) / NUM.brewed);
+  // Who grinds and brews at home needs the grain for it too.
+  const homeWhole = { ...home };
+  home.flour *= milled;
+  home.ale *= brewed;
+  /** The part of the grain asked for it that a ware of the harvest gets. @param {string} w */
+  const grainFor = (w) => (w === 'ale' || w === 'malt' ? brewed : milled);
+  const push = food.surplus ? Math.min(NUM.harvestPush, Math.max(1, food.grown / food.need)) : 1;
+  return {
+    size, crises, direction, open: road.fills, carriage: road.carriage, people, home, homeWhole, usual, asks, makes, toOrder, makers, land, thin, grain, surplus: food.surplus,
+    mostWork: (w, need) => (GOODS_TABLE[w].crop ? need * push * grainFor(w) : Infinity), grainFor,
+    arrives: (w) => Math.min(does.arrives(w), carters),
+    smuggled: Math.min(NUM.smuggledMost, smuggled), store: siege ? NUM.siegeStore : 0, kinds,
+  };
+}

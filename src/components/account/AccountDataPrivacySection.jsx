@@ -32,7 +32,7 @@ import { downloadAccountExport, exportFailureLine } from '../../lib/accountData.
 import { holdsAnyDossierEntitlement } from '../../lib/dossierEntitlements.js';
 import { getMyOperatorServiceExport } from '../../lib/operatorMessageExport.js';
 import { saves as savesService } from '../../lib/saves.js';
-import { t } from '../../copy/index.js';
+import { t } from '../../copy/index.js'; import { purchasesOpen } from '../../lib/launchGate.js';
 import { MAX_IMPORT_BYTES } from '../../lib/accountImport.js';
 import { activeSaveCount } from '../../lib/saveAccess.js';
 import { useStore } from '../../store/index.js';
@@ -351,6 +351,9 @@ export default function AccountDataPrivacySection({
     }
   };
 
+  // One settlement, or one campaign, is asked about in the Library's own words for one.
+  const wipeOne = (confirmWipe === 'settlements' ? settlementCount : campaignCount) === 1;
+
   // Remaining free slots, for the over-limit preview notice.
   const remainingSlots = Number.isFinite(maxSaves)
     ? Math.max(0, maxSaves - activeSaveCount(savedSettlements || []))
@@ -452,7 +455,7 @@ export default function AccountDataPrivacySection({
                     : remainingSlots === 1
                       ? 'Your Library has room for 1 more, so only the first is imported.'
                       : `Your Library has room for ${remainingSlots} more, so only the first ${remainingSlots} are imported.`}{' '}
-                  Cartographer has unlimited saved settlements.
+                  {purchasesOpen() ? 'Cartographer has unlimited saved settlements.' : 'Delete a saved settlement to make room for more.'}
                 </div>
               )}
               {importPreview.campaigns > 0 && auth?.tier !== 'premium' && (
@@ -509,7 +512,7 @@ export default function AccountDataPrivacySection({
                         {orderByName([
                           ...(importResult.settlementsSkipped || []),
                           ...(importResult.campaignsSkipped || []),
-                          ...(importResult.customContentSkipped || []),
+                          ...namedSkips,
                           ...(importResult.settlementContentWarnings || []),
                           ...(importResult.settlementRestoreNotices || []),
                           ...(importResult.campaignContentWarnings || []),
@@ -583,18 +586,21 @@ export default function AccountDataPrivacySection({
             <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm, paddingLeft: SP.md + 3 }}>
               {wipeError && <div role="alert" style={{ fontSize: FS['14'], color: swatch.danger, fontWeight: 700 }}>{wipeError}</div>}
               <div style={{ fontSize: FS['14'], color: swatch.danger, fontWeight: 700 }}>
+                {wipeOne ? (confirmWipe === 'settlements' ? 'Delete 1 settlement?' : 'Delete 1 campaign?') : <>
                 Delete all
-                {confirmWipe === 'settlements' ? ` ${settlementCount} settlement${settlementCount === 1 ? '' : 's'}` : ` ${campaignCount} campaign${campaignCount === 1 ? '' : 's'}`}?
-                {confirmWipe === 'settlements' && listed > 0 && (listed === 1
+                {confirmWipe === 'settlements' ? ` ${settlementCount} settlements` : ` ${campaignCount} campaigns`}?
+                </>}
+                {wipeOne && confirmWipe === 'settlements' && listed > 0 && ' Its page in the Gallery is deleted too, with its likes and comments.'}
+                {!wipeOne && confirmWipe === 'settlements' && listed > 0 && (listed === 1
                   ? ' 1 of them is in the Gallery: its page, likes and comments are deleted too.'
                   : ` ${listed} of them are in the Gallery: their pages, likes and comments are deleted too.`)}
-                {confirmWipe === 'settlements' && boughtPdf && ' Your right to download a PDF you bought goes with them.'}
-                {confirmWipe === 'settlements' && boughtPdf === null && ' If you bought a PDF, your right to download it goes with them.'}
-                {confirmWipe === 'campaigns' && ' The settlements in them stay in your Library.'}
-                {confirmWipe === 'campaigns' && mapsOrEvents && ' Their maps and events are deleted with them.'}
+                {confirmWipe === 'settlements' && boughtPdf && (wipeOne ? ' Your right to download its PDF goes with it.' : ' Your right to download a PDF you bought goes with them.')}
+                {confirmWipe === 'settlements' && boughtPdf === null && (wipeOne ? ' If you bought its PDF, your right to download it goes too.' : ' If you bought a PDF, your right to download it goes with them.')}
+                {confirmWipe === 'campaigns' && (wipeOne ? ' The settlements in it stay in your Library.' : ' The settlements in them stay in your Library.')}
+                {confirmWipe === 'campaigns' && mapsOrEvents && (wipeOne ? ' Its map and events are deleted with it.' : ' Their maps and events are deleted with them.')}
               </div>
               <div style={{ display: 'flex', gap: SP.sm }}>
-                <Button variant="danger" size="md" busy={wipeBusy} disabled={confirmWipe === 'settlements' && boughtPdf === undefined} onClick={runWipe}>Delete all</Button>
+                <Button variant="danger" size="md" busy={wipeBusy} disabled={confirmWipe === 'settlements' && boughtPdf === undefined} onClick={runWipe}>{wipeOne ? 'Delete' : 'Delete all'}</Button>
                 <Button variant="ghost" size="md" disabled={wipeBusy} onClick={() => { setConfirmWipe(null); setWipeError(null); }}>Cancel</Button>
               </div>
             </div>

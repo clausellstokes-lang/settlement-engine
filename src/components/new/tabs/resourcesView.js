@@ -18,6 +18,7 @@ import { orderByName } from '../../../design/organic/lookOrder.js';
 import { exploitationGroupsShown } from '../../../domain/display/validationOnPage.js';
 import { tradeStoppedHere } from '../../../domain/display/chainStateShown.js';
 import { impliedGroundsOnPage } from '../../../domain/facts/houseInputAtHand.js';
+import { saidAbundant } from '../../../domain/display/resourcesSaid.js';
 
 /** ResourcesTab :: valColor, unchanged (the value's colour, drawn only as a stripe under the accent that draws one). */
 export const valColor = (v) => (v === 'high' ? swatch['#1A5A28'] : v === 'medium' ? swatch['#A0762A'] : swatch['#6B5340']);
@@ -65,13 +66,15 @@ export function groundsOf(r) {
   const allRes = [...(r?.config?.nearbyResources || [])].sort();
   const implied = impliedGroundsOnPage(r);
   const depleted = [...new Set([...(r?.config?.nearbyResourcesDepleted || []), ...implied.used])].sort();
-  const abundant = allRes.filter((rk) => !depleted.includes(rk));
+  const held = allRes.filter((rk) => !depleted.includes(rk));
+  // where the maker has said which are abundant ("Change resources"), those alone are; the rest are simply there
+  const { abundant, there: simply } = saidAbundant(r?.config, held);
   const customSet = new Set(r?.config?.nearbyResourcesCustom || []);
   const fmtKey = (rk) => ((!customSet.has(rk) && Object.hasOwn(RESOURCE_DISPLAY_LABELS, rk)) ? RESOURCE_DISPLAY_LABELS[rk] : rk.replace(/_/g, ' ').replace(/\b./g, (c) => c.toUpperCase()));
   const besieged = tradeStoppedHere(r);
   const proven = implied.there.filter((rk) => !allRes.includes(rk)).sort();
   // Each roll A to Z by the name it prints (the owner's word of 2026-12-12); the live tab orders them by the record's key.
-  return { shown, depleted: orderByName(depleted, fmtKey), abundant: orderByName(abundant, fmtKey), proven: orderByName(proven, fmtKey), besieged, custom: customSet, fmtKey };
+  return { shown, depleted: orderByName(depleted, fmtKey), abundant: orderByName(abundant, fmtKey), there: orderByName(simply, fmtKey), proven: orderByName(proven, fmtKey), besieged, custom: customSet, fmtKey };
 }
 
 // ── 5 · the gap's colour (ResourcesTab :: gc) ──

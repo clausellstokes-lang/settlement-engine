@@ -52,8 +52,10 @@ describe('the fence names a tavern only where one stands', () => {
     expect((s.institutions || []).some((i) => i?.name === 'Fence (word of mouth)')).toBe(false);
     expect(fenceRows(s).map((r) => r.name)).toEqual(['Fencing stolen goods']);
   });
-  it('r2r-town-15 (the fence house stands): the row names no house, beside the house\'s own rows', () => {
-    const s = born('r2r-town-15', 'town');
+  // RE-KEYED 2026-12-24 (GOODS 2: every service is rolled on its own key, orders 103, 109 to 118): was r2r-town-15, whose fence
+  // sells nothing discreetly now; r2r-town-830 is the lowest of the family with the covert row beside both of the house's own
+  it('r2r-town-830 (the fence house stands): the row names no house, beside the house\'s own rows', () => {
+    const s = born('r2r-town-830', 'town');
     expect((s.institutions || []).some((i) => i?.name === 'Fence (word of mouth)')).toBe(true);
     expect(fenceRows(s).map((r) => r.name)).toEqual(['Fencing stolen goods']);
     expect((s.availableServices?.criminal || []).filter((r) => r.institution === 'Fence (word of mouth)').map((r) => r.name)).toEqual(['Contraband purchase', 'Discreet sale']);

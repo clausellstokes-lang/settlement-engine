@@ -17,6 +17,7 @@ vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) => {
 });
 import { SettlementCard } from '../../src/components/settlements/SettlementCard.jsx';
 import { EFFECT_CATEGORIES } from '../../src/lib/relationshipGraph.js';
+import { SECOND } from '../../src/components/theme.js';
 import { useStore } from '../../src/store/index.js';
 import { preloadCampaignRuntimeForStore } from '../../src/store/campaignRuntimeBridge.js';
 
@@ -48,8 +49,9 @@ describe('the card and the Realm\'s door', () => {
     '%s: the ink of the card\'s own line, no ground', (_n, props, words) => {
       M.open = true;
       said(props);
-      // RE-AIMED 2026-12-22 (RUN 2, row 789): the campaign's name left the card; the line of the card in the same ink is its phase word
-      const ink = screen.getByText('Saved').style.color;
+      // RE-AIMED 2026-12-22 (RUN 2, row 789): the campaign's name left the card; and in the Library every row is saved, so no word says it:
+      // the ink is the card's second ink by its own token
+      const ink = render(<i style={{ color: SECOND }}>the ink</i>).container.firstChild.style.color;
       expect(ink).toBeTruthy();
       const marks = words.map((w) => screen.getByText((_t, el) => el.tagName === 'SPAN' && el.textContent.trim() === w));
       expect(marks.map((m) => [m.style.color, m.style.background])).toEqual(words.map(() => [ink, '']));

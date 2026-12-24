@@ -22,7 +22,7 @@ vi.mock('../../src/store/index.js', () => {
 import { Services } from '../../src/pdf/sections/Services.jsx';
 import { Institutions } from '../../src/pdf/sections/Institutions.jsx';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
-import { rowShortOf, isVentureMark } from '../../src/domain/display/crisisStoppedRow.js';
+import { rowVentureMark } from '../../src/domain/display/supplyShown.js';
 import { ventureMarkText } from '../../src/domain/facts/supplyStory.js';
 import { serviceRowsOf } from '../../src/domain/dossier/entityLinks.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
@@ -53,9 +53,9 @@ function read(seed, size) {
   const town = birth(seed, size);
   const vm = buildViewModel({ settlement: town });
   const marks = [
-    ...serviceRowsOf(town.availableServices).map(({ svc }) => rowShortOf(town, 'service', svc)),
-    ...(town.institutions || []).map((/** @type {any} */ inst) => rowShortOf(town, 'house', inst)),
-  ].filter(isVentureMark);
+    ...serviceRowsOf(town.availableServices).map(({ svc }) => rowVentureMark(town, 'service', svc)),
+    ...(town.institutions || []).map((/** @type {any} */ inst) => rowVentureMark(town, 'house', inst)),
+  ].filter(Boolean);
   const pdf = [Services, Institutions].map((S) => leaves(S({ settlement: town, narrativeMode: false, vm, stateProse: null })).join('\n')).join('\n');
   return { name: town.name, marks, pdf };
 }

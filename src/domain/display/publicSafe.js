@@ -237,7 +237,7 @@ export function sanitizePublicValue(value, path = []) {
     }
     let sanitized = sanitizePublicValue(child, childPath);
     // 207 twin: a roster member's memberships, entry by entry, as the npcs[] projection's
-    if (isFactionMember && key === 'memberships') sanitized = publicMembershipsOf(sanitized);
+    if (isFactionMember && key === 'memberships') sanitized = publicMembershipsOf(sanitized); if (isFactionMember && key === 'physical') sanitized = looksWithoutAge(sanitized); // nobody's age (243's twin)
     if (sanitized !== undefined) out[key] = sanitized;
   }
   return out;
@@ -302,7 +302,7 @@ function publicNpc(npc) {
  */
 function publicCard(npc) {
   /** @type {Record<string, unknown>} */
-  const out = publicNpc(npc);
+  const out = publicNpc(npc); out.physical = looksWithoutAge(out.physical); // nobody's age (243's twin)
   for (const key of NPC_HOUSE_NAMED_KEYS) if (!isNpcKeyPublic(npc, key)) delete out[key];
   for (const key of NPC_HOUSE_KEYS) {
     if (!isNpcKeyPublic(npc, key) || !Object.prototype.hasOwnProperty.call(npc, key)) continue;
@@ -524,7 +524,7 @@ export function publicVeiledRecordOf(settlement) {
   }
   // D-10a: the stamp's and the preview's record follow a role rewrite as the projection does; then FIGURES: every share a
   // players' page prints is a share of its rows (the ruling "TITLES, THEN FIGURES")
-  followRoleEditTitles(out, src); withoutPushLines(out, src); return withPrintedFigures(out); // and no house's line of pushes (withoutPushLines)
+  followRoleEditTitles(out, src); withoutPushLines(out, src); return withOfferStepsAsServed(withPrintedFigures(out)); // and no house's line of pushes (withoutPushLines)
 }
 
 /**
@@ -682,7 +682,7 @@ export function toPublicSafe(settlement, { full = false, memberOverrides = null,
       if (Object.keys(compass).length) clone.aiSettlement = compass;
       else delete clone.aiSettlement;
     }
-    result = clone;
+    result = withoutAges(clone); // nobody's age leaves, the whole share included (243's twin)
   } else {
   // Default projection — FAIL CLOSED. Gate the settlement ROOT to the top-level
   // allowlist first: any key not on PUBLIC_TOPLEVEL_KEYS is dropped, so a future
@@ -743,7 +743,7 @@ export function toPublicSafe(settlement, { full = false, memberOverrides = null,
       ? unseenCaptureIds(maskHiddenNames(deepClone(srcNpcs), hiddenNames), hiddenNames, srcNpcs) : deepClone(srcNpcs));
     /** @type {Map<string, Record<string, unknown>>} */
     const fullByKey = new Map();
-    for (const npc of fullSource) fullByKey.set(galleryMemberKey(npc), npc);
+    for (const npc of fullSource) fullByKey.set(galleryMemberKey(npc), withoutAges(npc)); // nobody's age, on a person revealed either
     result.npcs = result.npcs
       .map(npc => {
         const key = galleryMemberKey(npc);
@@ -770,6 +770,7 @@ export function toPublicSafe(settlement, { full = false, memberOverrides = null,
   // before its root pass (above). `full: true` is untouched by rule.
   withoutPushLines(result, settlement); if (!full) { // a house's line of pushes is the maker's alone: served on no road, the whole share included (first, in both modes)
     pruneUserEdits(result, { bare: true });
+    result = withOfferStepsAsServed(result); // the prices of the entries no row stores, beside the houses this record serves
   }
 
   // ── THE CIVILITY VEIL (DESIGN_PROFILE_IMAGE.md §9, the VEIL mode) ───────────
@@ -1132,4 +1133,5 @@ export function dropCrisisParts(record) {
 export { closedEventNewsIds, withoutClosedEventNews } from './closedEventNews.js'; // 227 (C1): the twin's chronicle rule, served beside the page's door (at the end)
 import { faceOf, facedBeside, leftOfNames, readerFaceOf, readerFaceOverridesOf, readerSeat } from '../seat/readerFace.js'; // ONE 4: at the end, so no cited line moves
 export { READER_SEAT_KEYS } from '../seat/readerFace.js'; // the closed list of the seat's keys, beside the closed list of a power's
-import { galleryMemberKey } from './galleryMemberKey.js'; import { HIDDEN_POWER_MASK, doorSpeltNames, hiddenPowerNamesOf, longestFirst, maskText, powerRefName } from './hiddenPowerNames.js'; // the leaves the reader's face reads too (at the end, likewise)
+import { looksWithoutAge, withoutAges } from '../people/ageStaysHere.js'; import { galleryMemberKey } from './galleryMemberKey.js'; import { HIDDEN_POWER_MASK, doorSpeltNames, hiddenPowerNamesOf, longestFirst, maskText, powerRefName } from './hiddenPowerNames.js'; // the leaves the reader's face reads too (at the end, likewise)
+import { withOfferStepsAsServed } from './offerStepsServed.js'; // at the end, so no cited line moves

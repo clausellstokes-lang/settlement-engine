@@ -20,7 +20,7 @@
  *     read through the record's own fields — the economy's production, imports and exports,
  *     the nearby resources that are not depleted, the food record's sources and ordinary
  *     supply, the trade route — and never a match on an institution's name. A true gap is a
- *     fact about the place, in the house voice ("No clay reaches the potter.").
+ *     fact about the place, in the words of the institution's card ("Short of clay: the potter.").
  *  4. "has no dependable trade route" is said only where the record's route is disconnected
  *     (`viabilityIssueText`): a besieged crossroads town has a route that is cut.
  *
@@ -31,7 +31,7 @@
 import { printedName } from './printedNames.js';
 import { RESOURCE_CHAINS } from '../../data/goods/chains.js';
 import { RESOURCE_DATA } from '../../data/goods/identity.js';
-import { availableNativeResourceKeys, resourceShortageImport } from '../resourceSemantics.js';
+import { availableNativeResourceKeys } from '../resourceSemantics.js';
 import { isTradeRouteDisconnected } from '../tradeRouteSemantics.js';
 import { institutionDisplayNameStraightIn } from './institutionDisplayNameShown.js'; // the seam, read through the door (NAMES BUILD 4, unit 2)
 import { resourceDisplayName } from './resourceDisplayName.js';
@@ -39,12 +39,12 @@ import { compareCodepoint } from '../deterministicSort.js';
 import { exportsAsPrinted, houseMakesGoodNamed, tradeMarkOf } from './tradeListDisplay.js';
 import { chainModelsResource, chainWorksResource } from '../facts/chainWorking.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
-import { catalogIdForName, familyOfInstitution, institutionalCatalog } from '../../data/institutionalCatalog.js';
+import { familyOfInstitution, institutionalCatalog } from '../../data/institutionalCatalog.js';
 import { institutionLadderEvicts } from '../../data/institutionLadders.js';
 import { crisisOf } from '../facts/crisisKind.js';
-import { CHAIN_INPUTS, CHAIN_RAW_INPUT, chainsOfHouse, houseInputAtHand, tradeFinisherIn, ventureHouseOf } from '../facts/houseInputAtHand.js';
-import { FAMILY_NOUN, GROUND_YIELD, STORY_OF_RECORD, rowGoodOf, sourceStoryOf, ventureLineText } from '../facts/supplyStory.js';
-import { SOURCE_GROUNDS, isSourceHouse } from '../facts/houseKinds.js';
+import { CHAIN_INPUTS, tradeFinisherIn, ventureHouseOf } from '../facts/houseInputAtHand.js';
+import { houseWords, sourceGround, ventureLine } from './houseLack.js';
+import { supplyOfHouse } from './supplyShown.js'; // what an institution lacks: the one leaf, which stands below this file
 
 /** @typedef {{ chain: string|null, impact: string, severity: string }} GapLine */
 
@@ -98,68 +98,6 @@ const arr = (x) => /** @type {ArrOf<T>} */ (Array.isArray(x) ? x : []);
 const holds = (text, word) => text.includes(norm(word)) || text.includes(norm(`${word}s`));
 /** @param {string} x */
 const norm = (x) => ` ${x.toLowerCase().replace(/[_/()\-,.]+/g, ' ').replace(/\s+/g, ' ').trim()} `;
-
-/**
- * Whether the record answers a chain's input for this house: THE ONE READING the gap's writer reads
- * (`facts/houseInputAtHand.js :: houseInputAtHand`, BAR4-RECORD R1, the chair's K6 of BRIEF-BAR4, vetoable by the owner).
- * This reader searched the record's goods as one text (production, arrivals, EXPORTS, live resources) and so called a
- * sawmill answered by the grove's "Sacred wood" export or by the "Milled lumber" it is said to make, while the record
- * called it short (67 rows in 64 towns of the census's 720): a house's own output never answers its input.
- * @param {PageRecord} s @param {string} chainKey @param {unknown} inst
- */
-function inputAnswered(s, chainKey, inst) {
-  if (!CHAIN_INPUTS[chainKey]) return true; // a chain this reader cannot name prints nothing (never a rule sentence)
-  return houseInputAtHand(/** @type {Parameters<typeof houseInputAtHand>[0]} */ (s), chainKey, /** @type {Parameters<typeof houseInputAtHand>[2]} */ (inst), /** @type {Readonly<Record<string, Parameters<typeof houseInputAtHand>[3]>>} */ (RESOURCE_CHAINS)[chainKey]) !== 'missing';
-}
-
-/** @param {{ name?: unknown } | null | undefined} inst @param {unknown} record the record the page is handed (the door) @returns {string} the house as the sentence names it ("the potter"; "the sawmill" of a commercial one) */
-function houseWords(inst, record) {
-  // the house's prose name, its rung struck ("Sawmill (commercial)" is the sawmill: BAR4-RECORD R2), as proseHouseName reads it
-  const name = str(institutionDisplayNameStraightIn(inst, /** @type {Parameters<typeof institutionDisplayNameStraightIn>[1]} */ (record)) || inst?.name).replace(/^access to (?:an? )?/i, '').replace(/\s*\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
-  return `the ${name.charAt(0).toLowerCase()}${name.slice(1)}`;
-}
-
-/**
- * BIRTH-1 (R4): the spent ground of a house that is the source of its material and none of whose own grounds is live, by
- * the Depleted list's own label; '' for any other house, or where it has no spent ground of its own.
- * @param {PageRecord} s @param {{ name?: unknown, catalogId?: unknown } | null | undefined} inst @returns {string}
- */
-function sourceGround(s, inst) {
-  const id = str((typeof inst?.catalogId === 'string' && inst.catalogId) || catalogIdForName(str(inst?.name)) || '');
-  if (!isSourceHouse(id)) return '';
-  // BIRTH-3: the house's own story speaks first: idle on a used-up ground (a mine whose every chain works its spent seam,
-  // though iron lies near) reads that ground worked out, by the Depleted list's label
-  const told = sourceStoryOf(/** @type {Parameters<typeof sourceStoryOf>[0]} */ (s), /** @type {{ name?: unknown }} */ (inst), resourceShortageImport);
-  if (told?.story === 'idle' && told.ground) return str(resourceDisplayName(told.ground));
-  if (told?.story === 'abandoned') return '';
-  const grounds = SOURCE_GROUNDS[id];
-  const config = /** @type {{ nearbyResourcesDepleted?: unknown }} */ (s?.config || {});
-  const live = /** @type {string[]} */ (availableNativeResourceKeys(/** @type {Record<string, unknown>} */ (config)));
-  if (grounds.some((k) => live.includes(k))) return '';
-  const spent = arr(config.nearbyResourcesDepleted).map(str).find((k) => grounds.includes(k));
-  if (spent) return str(resourceDisplayName(spent));
-  // BIRTH-2 (BR4 (b), BR5): THE GROUND THE HOUSE PROVES, USED UP BY THE SEED, is the house's own ground too: the Depleted
-  // list prints it (`ResourcesTab.jsx`), and an idle house reads it worked out by the same label
-  const story = sourceStoryOf(/** @type {Parameters<typeof sourceStoryOf>[0]} */ (s), /** @type {{ name?: unknown }} */ (inst), resourceShortageImport);
-  return story?.story === 'idle' && story.ground ? str(resourceDisplayName(story.ground)) : '';
-}
-
-/**
- * BIRTH-3 (BR8 (2)): the failed venture's one line, as its stored row carries it (the record's own words), or as the leaf
- * words it. @param {import('../facts/supplyStory.js').Venture} v @param {{ name?: unknown }} inst @param {unknown} record @returns {string | null}
- */
-const ventureLine = (v, inst, record) => v.line || ventureLineText(v, houseWords(inst, record));
-
-/** The chain key of a stored row's raw good. @type {ReadonlyMap<string, string>} */
-const KEY_OF_RAW = new Map(Object.entries(CHAIN_RAW_INPUT).map(([key, raw]) => [raw, key]));
-/**
- * BIRTH-3: the good a stored row names, as a gap line names it ("animal hides" -> hides; "peat" as it is).
- * @param {string} raw @returns {{ noun: string, plural: boolean }}
- */
-function rowNoun(raw) {
-  const spec = KEY_OF_RAW.has(raw) ? CHAIN_INPUTS[/** @type {string} */ (KEY_OF_RAW.get(raw))] : null;
-  return spec ? { noun: spec.noun, plural: spec.plural === true } : { noun: raw.replace(/_/g, ' ').trim(), plural: false };
-}
 
 /** @param {string} x @returns {string} */
 const capFirst = (x) => x.charAt(0).toUpperCase() + x.slice(1);
@@ -462,9 +400,7 @@ export function exploitationGroupsShown(s) {
 /**
  * THE RESOURCE GAPS THE DM READS: only the gaps the record does not answer, in the house
  * voice, each once.
- *  - a house that works none of its inputs: "No clay reaches the potter." — only when the
- *    record holds none of the inputs the house could work (a smelter with iron ore coming in
- *    is not idle because it has no gold);
+ *  - an institution that lacks a good: "Short of clay: the potter.", in the words of its card (`supplyShown.js`);
  *  - a raw resource no house works: "No one here works the stone near Ashford." — unless
  *    the economy already exports it, or a chain works it (the chain leaf, `chainWorksResource`);
  *  - a chain worked part-way: "Work on the glass sand here stops half-way: no glassblower
@@ -476,8 +412,7 @@ export function exploitationGroupsShown(s) {
 export function resourceGapLines(s) {
   const ra = s?.resourceAnalysis;
   const gaps = arr(ra?.gaps);
-  if (!gaps.length && !ventureHouseOf(/** @type {Parameters<typeof ventureHouseOf>[0]} */ (s))) return [];
-  const institutions = arr(s?.institutions);
+  if (!s) return [];
   /** @type {GapLine[]} */
   const out = [];
   const said = new Set();
@@ -512,91 +447,24 @@ export function resourceGapLines(s) {
     }
   }
 
-  // The houses the generator calls short of an input, grouped by house: one line per idle house.
-  /** BAR8-J-ROWS (G1): the call is the page's mark reading one house alone (`crisisStoppedRow.js :: housesShortOfInput`). */
-  const markReadsAlone = !!s && typeof s === 'object' && Object.prototype.hasOwnProperty.call(s, STORY_OF_RECORD);
+  // What an institution lacks: the card's own word, read from the one leaf (`supplyShown.js`), the institutions of one word on one
+  // line. One whose own ground is worked out, or whose venture failed, has that line in its place.
   const venture = ventureHouseOf(/** @type {Parameters<typeof ventureHouseOf>[0]} */ (s));
-  /**
-   * BAR8-J-ROWS (G1): the house's own story lines (worked out; the failed venture's) and the materials they tell: a
-   * worked-out source house's every own ground is spent (`sourceGround`), so it tells each ground's good (its yield, and the
-   * row's own name of it: a peat cutter's peat); the venture tells its material. THE MARK'S OWN READING KEEPS THE GENERAL LINE:
-   * the page's mark (`crisisStoppedRow.js :: housesShortOfInput`) reads one house's rows alone, its record carried under
-   * `STORY_OF_RECORD` (the only caller that sets that key), and takes the noun of "Short of <noun>." off "No <noun> reaches
-   * …" (a worked-out peat cutter's marsh yields reeds; its mark says peat). That reading gets exactly the lines it got before
-   * (`markReadsAlone`); the print (the Resources tab, the PDF: the record itself) strikes the told goods.
-   * @param {{ name?: unknown, catalogId?: unknown }} inst @param {string} name @param {string} severity
-   * @returns {{ lines: GapLine[], nouns: Set<string> }}
-   */
-  const storyLines = (inst, name, severity) => {
-    /** @type {GapLine[]} */
-    const lines = [];
-    const nouns = new Set();
-    const id = str((typeof inst?.catalogId === 'string' && inst.catalogId) || catalogIdForName(str(inst?.name)) || '');
-    const ground = sourceGround(s, inst);
-    if (ground) {
-      lines.push({ chain: null, impact: `${capFirst(houseWords(inst, s))} is worked out.`, severity });
-      for (const k of arr(SOURCE_GROUNDS[id])) { if (GROUND_YIELD[k]) nouns.add(GROUND_YIELD[k]); const own = rowGoodOf(id, k); if (own) nouns.add(own); }
-    }
-    if (venture && venture.name === name) {
-      const why = ventureLine(venture, inst, s);
-      if (why) {
-        lines.push({ chain: null, impact: why, severity });
-        if (FAMILY_NOUN[venture.family]) nouns.add(FAMILY_NOUN[venture.family]);
-        const own = rowGoodOf(venture.id || id, venture.ground);
-        if (own) nouns.add(own); // a peat cutter's peat (`rowGoodOf`)
-      }
-    }
-    if (markReadsAlone) nouns.clear(); // the mark's reading: the general line kept, as before (above)
-    return { lines, nouns };
-  };
-  /** @type {Map<string, GapRow>} */
-  const flagged = new Map();
-  for (const g of gaps) if (g && typeof g === 'object' && g.institution) flagged.set(str(g.institution), g);
-  for (const [name, g] of flagged) {
-    const inst = institutions.find((i) => i?.name === name) || { name };
-    const chains = chainsOfHouse(name, RESOURCE_CHAINS); // R1/R2: the chains the writer asked this house of (a sawmill's rung too)
-    if (chains.some(([key]) => inputAnswered(s, key, inst))) continue;
-    const specs = chains.map(([key]) => CHAIN_INPUTS[key]).filter(Boolean);
-    const nouns = [...new Set(specs.map((x) => x.noun))];
-    if (!nouns.length) {
-      // BIRTH-3 (BR8 (2), (4)): A HOUSE NO CHAIN ASKS whose stored row says its material does not reach it (the birth writes
-      // one for a source house its story leaves idle and for the failed venture: a mine, a peat cutter, a cobbler's guild)
-      // has the same gap line, of the row's own good, and its cause after it
-      const own = gaps.filter((x) => x && typeof x === 'object' && x.institution === name && x.kind === 'missing');
-      const goods = [...new Set(own.map((x) => rowNoun(str(x?.chain))).filter((x) => !!x.noun).map((x) => JSON.stringify(x)))].map((x) => /** @type {{ noun: string, plural: boolean }} */ (JSON.parse(x)));
-      if (!goods.length) continue;
-      const told = storyLines(inst, name, str(g.severity) || 'high');
-      const left = goods.filter((x) => !told.nouns.has(x.noun));
-      if (left.length) push({ chain: null, impact: `No ${orList(left.map((x) => x.noun))} ${left.length === 1 && left[0].plural ? 'reach' : 'reaches'} ${houseWords(inst, s)}.`, severity: str(g.severity) || 'high' });
-      told.lines.forEach(push);
-      continue;
-    }
-
-    const plural = specs[specs.length - 1]?.plural === true && nouns.length === 1;
-    // BIRTH-1 (the chair's ruling BR2 of 2026-11-17, the audit's R4; vetoable by the owner): A SOURCE HOUSE ON ITS OWN SPENT
-    // GROUND IS WORKED OUT. "No stone reaches the stone quarry." said the stone was elsewhere beside "Dressed stone (local
-    // quarry depleted)" (45 quarries of the census's 720): the house that is the source of its material
-    // (`houseKinds.js :: SOURCE_GROUNDS`), none of whose own grounds is live and one of which the record holds spent, reads
-    // that ground, by the Depleted list's own label of it.
-    // The general line keeps its form ("No stone reaches the stone quarry.") for the page's mark, which reads its good off it
-    // (`crisisStoppedRow.js :: housesShortOfInput`, one house alone: `markReadsAlone`, above); on the printed page the
-    // worked-out line stands in its place (BAR8-J-ROWS G1, below).
-    // BAR8-J-ROWS (G1, the chair's item; LAW 11's 11g): ONE HOUSE, ONE MATERIAL, ONE LINE. Where the house's own story line
-    // follows (worked out on its own spent ground; the failed venture), the general line does not name that material too
-    // ("No iron ore reaches the mine." beside "The mine is worked out: …": no ore reaches a mine, the mine digs it). A
-    // material no story line tells keeps the general line; a row with no story line keeps it whole.
-    const told = storyLines(inst, name, str(g.severity) || 'high');
-    const left = nouns.filter((n) => !told.nouns.has(n));
-    if (left.length) push({ chain: null, impact: `No ${orList(left)} ${plural && left.length === nouns.length ? 'reach' : 'reaches'} ${houseWords(inst, s)}.`, severity: str(g.severity) || 'high' });
-    told.lines.forEach(push);
+  /** @type {Map<string, string[]>} */
+  const lacking = new Map();
+  /** @type {string[]} */
+  const stories = [];
+  for (const inst of liveInstitutions(s)) {
+    const name = str(inst?.name);
+    if (venture && venture.name === name) { const why = ventureLine(venture, inst, s); if (why) stories.push(why); continue; }
+    const lack = supplyOfHouse(s, name);
+    if (!lack || lack.state === 'bought') continue;
+    if (sourceGround(s, inst)) { stories.push(`${capFirst(houseWords(inst, s))} is worked out.`); continue; }
+    const named = lacking.get(lack.words) || [];
+    lacking.set(lack.words, [...named, houseWords(inst, s)]);
   }
-  // BIRTH-2 (BR6, the owner's fifth story): the failed venture's ONE line, after its gap line, or alone where no chain asks its
-  // house of an input (a mine, a peat cutter)
-  if (venture && !flagged.has(venture.name)) {
-    const inst = institutions.find((i) => i?.name === venture.name) || { name: venture.name };
-    const why = ventureLine(venture, inst, s);
-    if (why) push({ chain: null, impact: why, severity: 'high' });
-  }
+  for (const [words, houses] of lacking) push({ chain: null, impact: `${words}: ${[...new Set(houses)].join(', ')}.`, severity: 'high' });
+  for (const impact of stories) push({ chain: null, impact, severity: 'high' });
   return out;
 }
 

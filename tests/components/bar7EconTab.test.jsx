@@ -32,7 +32,9 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import * as marks from '../../src/domain/display/economicsCrisisMarks.js';
-import { rowMarkText, rowShortOf, SUPPLIED_LINE } from '../../src/domain/display/crisisStoppedRow.js';
+import { chainCardUnderCrisis } from '../../src/domain/display/chainUnderCrisis.js';
+import { rowMarkText, SUPPLIED_LINE } from '../../src/domain/display/crisisStoppedRow.js';
+import { housesShortOfInput } from '../../src/domain/display/supplyLack.js';
 import { housesShortOf } from '../../src/domain/facts/houseInputAtHand.js';
 import { houseDependenceOf, INPUT } from '../../src/data/crisisDependence.js';
 import { liveInstitutions } from '../../src/domain/institutions/institutionRoster.js';
@@ -43,6 +45,7 @@ import { chainAsShown } from '../../src/domain/display/chainStateShown.js';
 import { serviceRowsOf } from '../../src/domain/dossier/entityLinks.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
+import { olderSettlement } from '../helpers/olderSettlement.js'; // what these pages say of a lack is read from the facts
 
 const SIZE = '(thorp|hamlet|village|town|city|metropolis)';
 /** seedcfg.mjs's bar0- arm, verbatim in shape (tests/domain/bar6SeamEcon.test.js reads it the same way). @param {string} seed */
@@ -51,7 +54,7 @@ const born = (seed) => {
   if (!m) throw new Error(`no shape for ${seed}`);
   const st = m[2] === 'calm' ? [] : m[2].split('+');
   const route = m[3] === 'rand' ? {} : { tradeRouteAccess: m[3] };
-  return generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...route, settType: m[1], selectedStressesRandom: false, selectedStresses: st, _randomizePriorities: true }), null, { seed, customContent: {} });
+  return generateSettlementPipeline(olderSettlement(birthConfig({ ...DEFAULT_CONFIG, ...route, settType: m[1], selectedStressesRandom: false, selectedStresses: st, _randomizePriorities: true })), null, { seed, customContent: {} });
 };
 /** @type {Map<string, any>} */
 const towns = new Map();
@@ -65,7 +68,7 @@ const economics = (s) => {
   /** the smallest block whose text opens with this name and holds this word @param {string} name @param {string} word */
   const card = (name, word) => [...container.querySelectorAll('div')].map((d) => d.textContent || '')
     .filter((t) => t.startsWith(name) && t.includes(word)).sort((a, b) => a.length - b.length)[0] || null;
-  const cards = { alchemical: card('Alchemical Trade', 'Via') };
+  const cards = { alchemical: card('Alchemical trade', 'Via') };
   unmount();
   return { text, head, cards };
 };
@@ -138,7 +141,7 @@ describe('BAR7-ECON item 2 (8g): the service economy\'s card reads the leaf\'s w
     expect(shop && rowMarkText(s, 'house', shop), 'anchored: the alchemist shop carries a mark').toMatch(/^Short of /);
     const { cards } = economics(s);
     expect(cards.alchemical, 'anchored: the card prints').toBeTruthy();
-    expectAbsentWithAnchor(cards.alchemical, 'Operational', 'Alchemical Trade', 'the card prints its chain, and no Operational');
+    expectAbsentWithAnchor(cards.alchemical, 'Operational', 'Alchemical trade', 'the card prints its chain, and no Operational');
   }, 300000);
 });
 
@@ -171,7 +174,7 @@ describe('BAR7-ECON item 4 (8i.chainStopped, ruling CY1): a stopped chain names 
     const s = town('bar0-city-under_siege+famine-rand-15');
     const record = (s.economicState.activeChains || []).find((/** @type {any} */ c) => c.chainId === 'harbour_trade');
     expect(record?.outputs, 'anchored: the record\'s chain yields ship construction').toContain('Ship construction');
-    const shown = marks.chainCardUnderSiege(s, record, chainAsShown(record, s));
+    const shown = chainCardUnderCrisis(s, record, chainAsShown(record, s));
     const outs = marks.chainOutputsOnCard(shown, s);
     expect(outs).toContain('Ship construction');
     const row = serviceRowsOf(s.availableServices).map(({ svc }) => svc).find((svc) => svc.name === 'Ship construction');
@@ -289,7 +292,7 @@ describe('point (4): the lists\' short reading equals the page\'s mark, house fo
   const SAMPLE = ['bar0-city-under_siege+famine-rand-44', 'bar0-village-calm-rand-42', 'bar0-town-calm-rand-42', 'bar0-town-occupied-rand-43',
     'bar0-town-occupied-rand-44', 'bar0-metropolis-calm-rand-27', 'bar0-metropolis-calm-rand-39', 'bar0-metropolis-calm-rand-42',
     'bar0-hamlet-under_siege-rand-44', 'bar0-village-famine-rand-28'];
-  test('`everyMakerShortHere`\'s set (the fact, a house whose dependence holds INPUT) is `rowShortOf`\'s, in every town', () => {
+  test('`everyMakerShortHere`\'s set (the fact, a house whose dependence holds INPUT) is the input the page\'s mark names, in every town', () => {
     let read = 0;
     expectNoSeedFailures(collectSeedFailures(SAMPLE, (seed) => {
       const s = town(seed);
@@ -299,7 +302,7 @@ describe('point (4): the lists\' short reading equals the page\'s mark, house fo
         if (!name) continue;
         read++;
         const lists = fact.has(name) && houseDependenceOf(h).includes(INPUT);
-        expect(lists, `${seed}: ${name}`).toBe(rowShortOf(s, 'house', /** @type {any} */ (h)) !== null);
+        expect(lists, `${seed}: ${name}`).toBe(housesShortOfInput(s).has(name) && houseDependenceOf(h).includes(INPUT));
       }
     }), 'point (4): every town');
     expect(read, 'anti-vacuity: houses were read').toBeGreaterThan(200);

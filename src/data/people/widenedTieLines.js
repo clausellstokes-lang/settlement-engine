@@ -41,26 +41,26 @@ export const WIDENED_TIE_LINES = Object.freeze({
       (r, s) => `${r.name} has taken up a second client who does the same work as ${s.name}, and has not explained it.`,
     ]),
   }),
-  // K2 ({r} the elder)
+  // K2 ({r} the better placed; the stored key stays, so a stored tie prints as before)
   elder_counsel: Object.freeze({
-    label: "Elder's Counsel",
+    label: 'Trusted Counsel',
     type: 'respect',
     desc: Object.freeze([
       (r, s) => `${s.name} takes hard questions to ${r.name} before taking them to anyone else. ${r.name} answers plainly and charges nothing.`,
       (r, s) => `${r.name} has seen most of ${s.name}'s troubles before, in other people, and says how they ended. ${s.name} listens more often than not.`,
       (r, s) => `${s.name} calls on ${r.name} most weeks for no stated reason. Both of them know the reason is advice.`,
-      (r, s) => `${r.name} is old enough to tell ${s.name} the truth and has nothing to gain by it. ${s.name} values that above most friendships.`,
-      (r, s) => `${r.name} remembers how things were done before ${s.name}'s time, and ${s.name} is one of the few who asks.`,
+      (r, s) => `${r.name} tells ${s.name} the truth and has nothing to gain by it. ${s.name} values that above most friendships.`,
+      (r, s) => `${r.name} knows why things are done here the way they are, and ${s.name} is one of the few who asks.`,
       (r, s) => `${s.name} disagrees with ${r.name} about half the time and goes back to ask again all the same.`,
       (r, s) => `${r.name} never offers ${s.name} an opinion unasked. ${s.name} has learned to ask.`,
-      (r, s) => `${r.name} and ${s.name} are a generation apart and speak as equals. Neither of them does that with many people.`,
+      (r, s) => `${r.name} stands above ${s.name} here, and the two still speak as equals. Neither of them does that with many people.`,
     ]),
     tension: Object.freeze([
       (r, s) => `${r.name} has advised ${s.name} against a plan, and ${s.name} means to go ahead with it.`,
       (r, s) => `${s.name} followed ${r.name}'s advice last season and it went badly. Neither of them has raised it.`,
       (r, s) => `${s.name} has missed three weeks running. ${r.name} has not sent to ask why.`,
       (r, s) => `${r.name} told ${s.name} a truth last week that ${s.name} was not ready for. ${s.name} has not been back.`,
-      (r, s) => `Someone has told ${s.name} that ${r.name}'s advice is a generation out of date. ${s.name} has not decided whether it is true.`,
+      (r, s) => `Someone has told ${s.name} that ${r.name}'s advice is out of date. ${s.name} has not decided whether it is true.`,
       (r, s) => `${s.name} has asked ${r.name} to say in public what ${r.name} has only said in private. ${r.name} would rather not.`,
       (r, s) => `${r.name} has offered ${s.name} an opinion unasked, for the first time. ${s.name} is trying to work out what has changed.`,
       (r, s) => `${r.name} gave ${s.name}'s rival the same advice, word for word. ${s.name} has found out.`,
@@ -146,8 +146,8 @@ export const WIDENED_TIE_LINES = Object.freeze({
     label: 'Long Acquaintance',
     type: 'respect',
     desc: Object.freeze([
-      (r, s) => `${r.name} and ${s.name} are of an age and have known each other longer than either has known most people here.`,
-      (r, s) => `${r.name} and ${s.name} came up at the same time and have watched each other's fortunes ever since, without envy on most days.`,
+      (r, s) => `${r.name} and ${s.name} have known each other longer than either has known most people here.`,
+      (r, s) => `${r.name} and ${s.name} started out at the same time and have watched each other's fortunes ever since, without envy on most days.`,
       (r, s) => `${r.name} and ${s.name} can sit an hour together without speaking. Few others would be let off so lightly by either.`,
       (r, s) => `${r.name} knows what ${s.name} was like before ${s.name} had anything to lose, and ${s.name} knows the same of ${r.name}.`,
       (r, s) => `${r.name} and ${s.name} have been friends long enough to have quarrelled and mended it more than once.`,

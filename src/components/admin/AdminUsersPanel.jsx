@@ -10,7 +10,7 @@
  *   • Open a user → REDACTED summary from `admin_user_summary` (masked email,
  *     account age, tier, credits, settlement/gallery/campaign/ticket/warning
  *     counts, ban/disable status).
- *   • "Reveal full details" → prompts for a REASON (in-app TextInputDialog),
+ *   • "Show full email" → prompts for a REASON (in-app TextInputDialog),
  *     then calls `get_user_full` (highest role + reason + one audit row) to
  *     unmask the raw email.
  *   • The action set — each button invokes the matching edge action, which is
@@ -25,7 +25,7 @@
  *
  * `supportDesk` (T9) is the console the support desk gets, mirroring what
  * admin-actions grants `support`: search, the redacted summary, Issue warning,
- * Add note, Review billing and the redacted Export bundle. Every highest-role
+ * Add note, Review billing and the redacted summary to download. Every highest-role
  * control (full PII, notices, credits, disable, ban, the full debug copy, the
  * by-id moderation tools) is left out, so a support agent is never offered a
  * button the server refuses.
@@ -41,6 +41,10 @@ import {
   INK, MUTED, BODY, BORDER, BORDER2, CARD_HDR, RED, sans, serif_, SP, FS, swatch } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
+
+/** The names of the codes an account carries; a plain account's role has none. */
+const ROLE_NAMES = Object.freeze({ support: 'Support', admin: 'Admin', developer: 'Developer' });
+const TIER_NAMES = Object.freeze({ free: 'Wanderer', premium: 'Cartographer', founder: 'Founder' });
 
 /** Invoke an admin-actions edge action. Returns the data payload or throws. */
 async function callAdmin(body) {
@@ -79,6 +83,7 @@ export default function AdminUsersPanel({ supportDesk = false } = {}) {
   const [query, setQuery] = useState('');
   const [results, setResults] = useState([]);
   const [searching, setSearching] = useState(false);
+  const [nobody, setNobody] = useState(false);       // a search that went well and found no one
   const [selected, setSelected] = useState(null);   // redacted summary
   const [billing, setBilling] = useState(null);      // review_billing payload
   const [fullEmail, setFullEmail] = useState(null);  // unmasked email after reveal
@@ -94,12 +99,13 @@ export default function AdminUsersPanel({ supportDesk = false } = {}) {
   const [tk, setTk] = useState(null);                // { title, body, targetId, valueLabel?, valueHint?, buildBody, successMsg } | null
 
   const search = useCallback(async () => {
-    setSearching(true); setError(null);
+    setSearching(true); setError(null); setNobody(false);
     try {
       const data = await callAdmin({ action: 'list_users', metadata: { search: query.trim() } });
-      setResults(Array.isArray(data?.users) ? data.users : []);
+      const found = Array.isArray(data?.users) ? data.users : [];
+      setResults(found); setNobody(found.length === 0);
     } catch (e) {
-      setError(e?.message || 'Search failed'); setResults([]);
+      setError(e?.message || 'The search did not finish. Try again.'); setResults([]);
     } finally {
       setSearching(false);
     }
@@ -111,7 +117,7 @@ export default function AdminUsersPanel({ supportDesk = false } = {}) {
       const data = await callAdmin({ action: 'get_user_summary', userId: id });
       setSelected(data?.summary || null);
     } catch (e) {
-      setError(e?.message || 'Failed to load user');
+      setError(e?.message || 'This account did not load. Try again.');
     } finally {
       setBusy(false);
     }
@@ -132,7 +138,7 @@ export default function AdminUsersPanel({ supportDesk = false } = {}) {
       setSelected(data?.summary || null);
       return result;
     } catch (e) {
-      setError(e?.message || 'Action failed');
+      setError(e?.message || 'That did not finish. Open the account again before you try again.');
       return null;
     } finally {
       setBusy(false);
@@ -142,7 +148,7 @@ export default function AdminUsersPanel({ supportDesk = false } = {}) {
   /** Review billing — capture the summary payload and render it in the panel. */
   const reviewBilling = useCallback(async () => {
     setBilling(null);
-    const result = await runAction({ action: 'review_billing', userId: selected?.id }, 'Billing summary loaded.');
+    const result = await runAction({ action: 'review_billing', userId: selected?.id }, null);
     if (result?.billing) setBilling(result.billing);
   }, [runAction, selected]);
 
@@ -154,7 +160,7 @@ export default function AdminUsersPanel({ supportDesk = false } = {}) {
     const result = await runAction({ action: 'diagnostic_bundle', userId: selected?.id }, null);
     if (result?.bundle) {
       const name = downloadBundle(result.bundle, selected?.id, false);
-      setStatus(`Redacted bundle downloaded (${name}).`);
+      setStatus(`Downloaded as ${name}.`);
     }
   }, [runAction, selected]);
 
@@ -175,8 +181,8 @@ export default function AdminUsersPanel({ supportDesk = false } = {}) {
         try { await navigator.clipboard.writeText(json); copied = true; } catch { /* clipboard blocked */ }
       }
       setStatus(copied
-        ? `Full debug copy downloaded (${name}) and copied to clipboard (audited).`
-        : `Full debug copy downloaded (${name}) (audited).`);
+        ? `Downloaded as ${name}, and copied.`
+        : `Downloaded as ${name}.`);
     }
   }, [runAction, selected]);
 
@@ -184,8 +190,8 @@ export default function AdminUsersPanel({ supportDesk = false } = {}) {
   const revealFull = useCallback(() => {
     if (!selected?.id) return;
     setPrompt({
-      title: 'Reveal full details',
-      body: 'Revealing full details is audited. Enter a reason (e.g. "GDPR data request #42").',
+      title: 'Show full email',
+      body: 'Your account and your reason are recorded.',
       label: 'Reason',
       onSubmit: async (reason) => {
         if (!reason || !reason.trim()) return;
@@ -193,9 +199,9 @@ export default function AdminUsersPanel({ supportDesk = false } = {}) {
         try {
           const data = await callAdmin({ action: 'get_user_full', userId: selected.id, reason: reason.trim() });
           setFullEmail(data?.user?.email || null);
-          setStatus('Full details revealed (audited).');
+          setStatus(null);
         } catch (e) {
-          setError(e?.message || 'Reveal failed');
+          setError(e?.message || 'The email was not shown. Try again.');
         } finally {
           setBusy(false);
         }
@@ -245,7 +251,7 @@ export default function AdminUsersPanel({ supportDesk = false } = {}) {
     // Actions" <h2> and its body padding — a self-framed card-in-card here
     // would be a doubled boundary + doubled padding (the nested-card false
     // floor). The inner reveal-detail panels below keep their own frame.
-    <section aria-label="User management">
+    <section aria-label="Accounts">
 
       {/* In-app text prompt (replaces native window.prompt). */}
       <TextInputDialog
@@ -266,13 +272,13 @@ export default function AdminUsersPanel({ supportDesk = false } = {}) {
 
       <AdminDirectMessageDialog
         open={directMessageOpen}
-        recipientLabel={selected?.display_name || selected?.email_masked || 'selected user'}
+        recipientLabel={selected?.display_name || selected?.email_masked || 'this person'}
         onCancel={() => setDirectMessageOpen(false)}
         onSend={async (message) => {
           setDirectMessageOpen(false);
           await runAction(
             { action: 'send_operator_message', userId: id, ...message },
-            'Notice added to Account Messages; email delivery was attempted where eligible.',
+            'The message is in this person’s Messages.',
           );
         }}
       />
@@ -284,8 +290,8 @@ export default function AdminUsersPanel({ supportDesk = false } = {}) {
         background: swatch.white, border: `1px solid ${BORDER}`,
       }}>
         <input
-          type="text" aria-label="Search users by email, name or id"
-          placeholder="Search by email, name or id…"
+          type="text" aria-label="Search by email or display name"
+          placeholder="Search by email or display name"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && search()}
@@ -303,6 +309,10 @@ export default function AdminUsersPanel({ supportDesk = false } = {}) {
         <p style={{ fontSize: FS.sm, color: BODY, fontFamily: sans }}>{status}</p>
       )}
 
+      {nobody && (
+        <p role="status" style={{ fontSize: FS.sm, color: BODY, fontFamily: sans }}>No account matches. Check the spelling.</p>
+      )}
+
       {/* Results list */}
       {results.length > 0 && (
         <div role="table" aria-label="Search results"
@@ -313,7 +323,7 @@ export default function AdminUsersPanel({ supportDesk = false } = {}) {
             fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED, textTransform: 'uppercase', letterSpacing: '0.06em', fontFamily: sans,
           }}>
             <span role="columnheader" style={{ flex: 2, textAlign: 'left' }}>Name</span>
-            <span role="columnheader" style={{ flex: 2, textAlign: 'left' }}>Email (masked)</span>
+            <span role="columnheader" style={{ flex: 2, textAlign: 'left' }}>Email</span>
             <span role="columnheader" style={{ flex: 1, textAlign: 'left' }}>Role</span>
           </div>
           {results.map((u) => (
@@ -327,10 +337,10 @@ export default function AdminUsersPanel({ supportDesk = false } = {}) {
               <span role="cell" style={{ flex: 2, fontWeight: 600, textAlign: 'left', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                 {u.display_name || u.email_masked || u.id.slice(0, 8)}
               </span>
-              <span role="cell" title="Masked email" style={{ flex: 2, color: MUTED, textAlign: 'left', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              <span role="cell" title="Part of the address is hidden" style={{ flex: 2, color: MUTED, textAlign: 'left', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                 {u.email_masked || '–'}
               </span>
-              <span role="cell" style={{ flex: 1, color: MUTED, textTransform: 'uppercase', fontSize: chromeFontSize(FS.xxs, mobile), textAlign: 'left' }}>{u.role}</span>
+              <span role="cell" style={{ flex: 1, color: MUTED, textTransform: 'uppercase', fontSize: chromeFontSize(FS.xxs, mobile), textAlign: 'left' }}>{ROLE_NAMES[u.role] || ''}</span>
             </Button>
           ))}
         </div>
@@ -345,36 +355,35 @@ export default function AdminUsersPanel({ supportDesk = false } = {}) {
                 {selected.display_name || 'User'}
               </h4>
               <div style={{ fontSize: FS.sm, color: MUTED, fontFamily: sans }}>
-                <span title={fullEmail ? undefined : 'Masked email'}>
+                <span title={fullEmail ? undefined : 'Part of the address is hidden'}>
                   {fullEmail || selected.email_masked || '–'}
                 </span>
-                {' · '}{selected.role}{' · '}{selected.tier}
+                {[ROLE_NAMES[selected.role], selected.is_founder ? 'Founder' : TIER_NAMES[selected.tier]].filter(Boolean).map((name) => `, ${name}`).join('')}
                 {selected.banned && (
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, color: RED, fontWeight: 600 }}>
-                    {' · '}Banned
+                    ,{' '}banned
                   </span>
                 )}
                 {selected.disabled && (
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, color: RED, fontWeight: 600 }}>
-                    {' · '}Disabled
+                    ,{' '}disabled
                   </span>
                 )}
               </div>
             </div>
             {!supportDesk && (
               <Button variant="ghost" size="sm" onClick={revealFull} disabled={busy}>
-                Reveal full details
+                Show full email
               </Button>
             )}
           </div>
 
           {/* Redacted counters */}
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: SP.lg, padding: `${SP.md}px 0`, borderTop: `1px solid ${BORDER2}`, borderBottom: `1px solid ${BORDER2}`, marginBottom: SP.md }}>
-            <Stat size="sm" label="Account age" value={selected.account_age_days != null ? `${selected.account_age_days}d` : '–'} />
+            <Stat size="sm" label="Account age" value={selected.account_age_days != null ? `${selected.account_age_days} ${Number(selected.account_age_days) === 1 ? 'day' : 'days'}` : '–'} />
             <Stat size="sm" label="Credits" value={selected.credits == null ? '–' : selected.credits} />
             <Stat size="sm" label="Settlements" value={selected.settlements == null ? '–' : selected.settlements} />
             <Stat size="sm" label="Gallery" value={selected.gallery_items == null ? '–' : selected.gallery_items} />
-            <Stat size="sm" label="Campaigns" value={selected.campaigns == null ? '–' : selected.campaigns} />
             <Stat size="sm" label="Tickets" value={selected.tickets == null ? '–' : selected.tickets} />
             <Stat size="sm" label="Warnings" value={selected.warnings == null ? '–' : selected.warnings} />
           </div>
@@ -390,7 +399,7 @@ export default function AdminUsersPanel({ supportDesk = false } = {}) {
               <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
                 Billing
               </span>
-              <Stat size="sm" label="Tier" value={billing.tier || '–'} />
+              <Stat size="sm" label="Plan" value={billing.tier || '–'} />
               <Stat size="sm" label="Credits" value={billing.credits == null ? '–' : billing.credits} />
               <Stat size="sm" label="Founder" value={billing.is_founder ? 'Yes' : 'No'} />
               <Stat size="sm" label="Stripe customer" value={billing.customer_masked || 'None on file'} />
@@ -402,60 +411,60 @@ export default function AdminUsersPanel({ supportDesk = false } = {}) {
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: SP.sm }}>
             <Button variant="warning" size="sm" disabled={busy}
               onClick={() => ask(
-                { title: 'Issue warning', label: 'Warning reason', confirmLabel: 'Issue' },
+                { title: 'Send a warning', body: 'This person gets a message and an email: a minor warning, with your reason word for word.', label: 'Reason', confirmLabel: 'Send warning' },
                 (reason) => runAction(
                   { action: 'issue_warning', userId: id, severity: 'minor', reason },
-                  'Warning issued.',
+                  'Warning sent.',
                 ),
-              )}>Issue warning</Button>
+              )}>Send a warning</Button>
             <Button variant="ghost" size="sm" disabled={busy}
               onClick={() => ask(
-                { title: 'Add internal note', body: 'The user can never read this note.', label: 'Note', confirmLabel: 'Add' },
+                { title: 'Add a note', body: 'This person cannot read it.', label: 'Note', confirmLabel: 'Add note' },
                 (note) => runAction(
                   { action: 'add_internal_note', userId: id, note },
-                  'Internal note added.',
+                  'Note added.',
                 ),
               )}>Add note</Button>
             <Button variant="ghost" size="sm" disabled={busy} onClick={reviewBilling}>
               Review billing</Button>
             <Button variant="ghost" size="sm" disabled={busy} onClick={exportBundle}>
-              Export bundle</Button>
+              Download a summary</Button>
           </div>
           ) : (
           <>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: SP.sm }}>
             <Button variant="ghost" size="sm" disabled={busy}
-              onClick={() => setDirectMessageOpen(true)}>Send notice</Button>
+              onClick={() => setDirectMessageOpen(true)}>Send message</Button>
 
             <Button variant="warning" size="sm" disabled={busy}
               onClick={() => ask(
-                { title: 'Issue warning', label: 'Warning reason', confirmLabel: 'Issue' },
+                { title: 'Send a warning', body: 'This person gets a message and an email: a minor warning, with your reason word for word.', label: 'Reason', confirmLabel: 'Send warning' },
                 (reason) => runAction(
                   { action: 'issue_warning', userId: id, severity: 'minor', reason },
-                  'Warning issued.',
+                  'Warning sent.',
                 ),
-              )}>Issue warning</Button>
+              )}>Send a warning</Button>
 
             <Button variant="ghost" size="sm" disabled={busy}
               onClick={() => ask(
-                { title: 'Add internal note', body: 'The user can never read this note.', label: 'Note', confirmLabel: 'Add' },
+                { title: 'Add a note', body: 'This person cannot read it.', label: 'Note', confirmLabel: 'Add note' },
                 (note) => runAction(
                   { action: 'add_internal_note', userId: id, note },
-                  'Internal note added.',
+                  'Note added.',
                 ),
               )}>Add note</Button>
 
             <Button variant="ghost" size="sm" disabled={busy}
               onClick={() => openTwoKey({
-                title: 'Grant / refund credits',
-                body: 'Changes a paid entitlement. Retype the account id and your password to confirm.',
+                title: 'Change credits',
+                body: 'This adds credits to the account or takes them away. No money moves, and the person is not told.',
                 targetId: id,
-                valueLabel: 'Credits delta (positive grants, negative refunds, e.g. 50 or -10)',
-                valueHint: 'Enter a non-zero whole number.',
+                valueLabel: 'Credits to add, or with a minus to take away (50 or -10)',
+                valueHint: 'Enter a whole number other than 0.',
                 parseValue: (raw) => { const d = parseInt(raw, 10); return Number.isFinite(d) && d !== 0 ? d : null; },
                 buildBody: (typedTargetId, delta) => ({ action: 'grant_credits', userId: id, credits: delta, reason: 'admin adjustment', confirm: { typedTargetId } }),
-                successMsg: 'Credits adjusted.',
-              })}>Grant / refund</Button>
+                successMsg: 'Credits changed.',
+              })}>Change credits</Button>
 
             <Button variant="ghost" size="sm" disabled={busy} onClick={reviewBilling}>
               Review billing</Button>
@@ -463,69 +472,81 @@ export default function AdminUsersPanel({ supportDesk = false } = {}) {
             <Button variant="ghost" size="sm" disabled={busy}
               onClick={() => openTwoKey({
                 title: selected.disabled ? 'Enable account' : 'Disable account',
-                body: `${selected.disabled ? 'Re-enables' : 'Disables'} this account. Retype the account id and your password to confirm.`,
+                body: selected.disabled
+                  ? 'This person can sign in again, unless the account is also banned. They are not told.'
+                  : 'This person can no longer sign in or change anything. They are not told. What they shared stays shared.',
+                confirmLabel: selected.disabled ? 'Enable account' : 'Disable account',
                 targetId: id,
                 buildBody: (typedTargetId) => ({ action: 'set_account_disabled', userId: id, enabled: !!selected.disabled, reason: 'admin action', confirm: { typedTargetId } }),
                 successMsg: selected.disabled ? 'Account enabled.' : 'Account disabled.',
-              })}>{selected.disabled ? 'Enable' : 'Disable'}</Button>
+              })}>{selected.disabled ? 'Enable account' : 'Disable account'}</Button>
 
             <Button variant="danger" size="sm" disabled={busy}
               onClick={() => openTwoKey({
                 title: selected.banned ? 'Unban account' : 'Ban account',
-                body: `${selected.banned ? 'Lifts the ban on' : 'Bans'} this account. Retype the account id and your password to confirm.`,
+                body: selected.banned
+                  ? 'This person can sign in again, unless the account is also disabled. They are not told.'
+                  : 'This person can no longer sign in or change anything. They get an email with your reason. What they shared stays shared.',
+                confirmLabel: selected.banned ? 'Unban account' : 'Ban account',
+                // The reason is mailed to the banned person as it is typed; an unban tells nobody, so it asks for none.
+                ...(selected.banned ? {} : {
+                  valueLabel: 'Reason, as this person will read it',
+                  valueHint: 'Write the reason.',
+                  parseValue: (/** @type {string} */ raw) => raw.trim() || null,
+                }),
                 targetId: id,
-                buildBody: (typedTargetId) => ({ action: 'set_account_banned', userId: id, enabled: !!selected.banned, reason: 'admin action', confirm: { typedTargetId } }),
+                buildBody: (typedTargetId, reason) => ({ action: 'set_account_banned', userId: id, enabled: !!selected.banned, ...(reason ? { reason } : {}), confirm: { typedTargetId } }),
                 successMsg: selected.banned ? 'Account unbanned.' : 'Account banned.',
-              })}>{selected.banned ? 'Unban' : 'Ban'}</Button>
+              })}>{selected.banned ? 'Unban account' : 'Ban account'}</Button>
 
             <Button variant="ghost" size="sm" disabled={busy} onClick={exportBundle}>
-              Export bundle</Button>
+              Download a summary</Button>
 
             <Button variant="ghost" size="sm" disabled={busy}
               onClick={() => ask(
-                { title: 'Create full debug copy', body: 'A full debug copy is audited and includes raw PII. The copy downloads as a file and is placed on your clipboard.', label: 'Justification', confirmLabel: 'Create' },
+                { title: 'Download with full email', body: 'The file holds the full email address. It is downloaded and copied. Your account and your reason are recorded.', label: 'Reason', confirmLabel: 'Download' },
                 (reason) => fullDebugCopy(reason),
-              )}>Full debug copy</Button>
+              )}>Download with full email</Button>
           </div>
 
           {/* Settlement moderation (id-driven; soft-delete-first, reversible) */}
           <div style={{ marginTop: SP.md, paddingTop: SP.md, borderTop: `1px solid ${BORDER2}`, display: 'flex', flexWrap: 'wrap', gap: SP.sm, alignItems: 'center' }}>
-            <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans }}>Settlement moderation (by settlement id):</span>
+            <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans }}>A settlement, by its ID:</span>
             <Button variant="ghost" size="sm" disabled={busy}
               onClick={() => ask(
-                { title: 'Soft-delete settlement', body: 'Reversible: hides and unpublishes the settlement.', label: 'Settlement id', confirmLabel: 'Soft-delete' },
+                { title: 'Take down settlement', body: 'It leaves the Gallery, its links stop working, and its maker cannot share it. Its maker is not told. This page cannot undo it: a ban does the same and can be lifted.', label: 'Settlement ID', confirmLabel: 'Take down' },
                 (sid) => runAction(
                   { action: 'soft_delete_settlement', settlementId: sid, reason: 'moderation' },
-                  'Settlement soft-deleted (reversible).',
+                  'Settlement taken down.',
                 ),
-              )}>Soft-delete settlement</Button>
+              )}>Take down settlement</Button>
             <Button variant="ghost" size="sm" disabled={busy}
               onClick={() => ask(
-                { title: 'Remove gallery item', body: 'Reversible: unpublishes the public dossier.', label: 'Settlement id', confirmLabel: 'Remove' },
+                { title: 'Take out of the Gallery', body: 'It leaves the Gallery. Its maker keeps it, can share it again, and is not told.', label: 'Settlement ID', confirmLabel: 'Take out' },
                 (sid) => runAction(
                   { action: 'remove_gallery_item', settlementId: sid, reason: 'moderation' },
-                  'Removed from gallery (reversible).',
+                  'Taken out of the Gallery.',
                 ),
-              )}>Remove gallery item</Button>
+              )}>Take out of the Gallery</Button>
             <Button variant="ghost" size="sm" disabled={busy}
               onClick={() => ask(
-                { title: 'Revoke share link', body: 'Reversible: clears the share slug (re-sharing mints a new one).', label: 'Settlement id', confirmLabel: 'Revoke' },
+                { title: 'End its links', body: 'Every link to it stops working and it leaves the Gallery. Its maker can share it again, with a new link, and is not told.', label: 'Settlement ID', confirmLabel: 'End links' },
                 (sid) => runAction(
                   { action: 'revoke_share_link', settlementId: sid, reason: 'moderation' },
-                  'Share link revoked (reversible).',
+                  'Links ended.',
                 ),
-              )}>Revoke share link</Button>
+              )}>End its links</Button>
             <Button variant="danger" size="sm" disabled={busy}
               onClick={() => ask(
-                { title: 'Ban settlement', body: 'Reversible: unpublishes and blocks re-publishing until unbanned.', label: 'Settlement id', confirmLabel: 'Ban' },
+                { title: 'Ban settlement', body: 'It leaves the Gallery, its links stop working, and its maker cannot share it until you lift the ban. Its maker is not told.', label: 'Settlement ID', confirmLabel: 'Ban settlement' },
                 (sid) => runAction(
                   { action: 'set_content_banned', contentKind: 'settlement', settlementId: sid, banned: true, reason: 'moderation' },
-                  'Settlement banned (blocks re-publish).',
+                  'Settlement banned.',
                 ),
               )}>Ban settlement</Button>
             <Button variant="ghost" size="sm" disabled={busy}
               onClick={() => ask(
-                { title: 'Unban settlement', body: 'Reversible: lifts the moderation ban so the owner may re-publish.', label: 'Settlement id', confirmLabel: 'Unban' },
+                { title: 'Unban settlement', body: 'Its maker can share it again. It does not return to the Gallery by itself.', label: 'Settlement ID', confirmLabel: 'Unban settlement' },
                 (sid) => runAction(
                   { action: 'set_content_banned', contentKind: 'settlement', settlementId: sid, banned: false, reason: 'moderation' },
                   'Settlement ban lifted.',
@@ -535,18 +556,18 @@ export default function AdminUsersPanel({ supportDesk = false } = {}) {
 
           {/* Map / campaign moderation (a shared campaign is a saved_maps row) */}
           <div style={{ marginTop: SP.sm, display: 'flex', flexWrap: 'wrap', gap: SP.sm, alignItems: 'center' }}>
-            <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans }}>Map / campaign moderation (by map id):</span>
+            <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans }}>A map or campaign, by its ID:</span>
             <Button variant="ghost" size="sm" disabled={busy}
               onClick={() => ask(
-                { title: 'Soft-delete map', body: 'Reversible: hides and unpublishes the map or campaign.', label: 'Map id', confirmLabel: 'Soft-delete' },
+                { title: 'Take down map', body: 'It leaves the Gallery, its links stop working, and its maker cannot share it until you restore it. Its maker is not told.', label: 'Map ID', confirmLabel: 'Take down' },
                 (mid) => runAction(
                   { action: 'soft_delete_map', mapId: mid, reason: 'moderation' },
-                  'Map soft-deleted (reversible).',
+                  'Map taken down.',
                 ),
-              )}>Soft-delete map</Button>
+              )}>Take down map</Button>
             <Button variant="ghost" size="sm" disabled={busy}
               onClick={() => ask(
-                { title: 'Restore map', body: 'Reversible: clears the moderation soft-delete flag.', label: 'Map id', confirmLabel: 'Restore' },
+                { title: 'Restore map', body: 'Its maker can share it again. It does not return to the Gallery by itself.', label: 'Map ID', confirmLabel: 'Restore map' },
                 (mid) => runAction(
                   { action: 'soft_delete_map', mapId: mid, enabled: true, reason: 'moderation' },
                   'Map restored.',
@@ -554,23 +575,23 @@ export default function AdminUsersPanel({ supportDesk = false } = {}) {
               )}>Restore map</Button>
             <Button variant="ghost" size="sm" disabled={busy}
               onClick={() => ask(
-                { title: 'Set map private', body: 'Reversible: unpublishes the map or campaign without deleting it.', label: 'Map id', confirmLabel: 'Set private' },
+                { title: 'Make map private', body: 'It leaves the Gallery and its links stop working. Its maker keeps it, can share it again, and is not told.', label: 'Map ID', confirmLabel: 'Make private' },
                 (mid) => runAction(
                   { action: 'remove_gallery_map', mapId: mid, reason: 'moderation' },
-                  'Map set private (reversible).',
+                  'Map made private.',
                 ),
-              )}>Set map private</Button>
+              )}>Make map private</Button>
             <Button variant="danger" size="sm" disabled={busy}
               onClick={() => ask(
-                { title: 'Ban map', body: 'Reversible: unpublishes and blocks re-publishing until unbanned.', label: 'Map id', confirmLabel: 'Ban' },
+                { title: 'Ban map', body: 'It leaves the Gallery, its links stop working, and its maker cannot share it until you lift the ban. Its maker is not told.', label: 'Map ID', confirmLabel: 'Ban map' },
                 (mid) => runAction(
                   { action: 'set_content_banned', contentKind: 'map', mapId: mid, banned: true, reason: 'moderation' },
-                  'Map banned (blocks re-publish).',
+                  'Map banned.',
                 ),
               )}>Ban map</Button>
             <Button variant="ghost" size="sm" disabled={busy}
               onClick={() => ask(
-                { title: 'Unban map', body: 'Reversible: lifts the moderation ban so the owner may re-publish.', label: 'Map id', confirmLabel: 'Unban' },
+                { title: 'Unban map', body: 'Its maker can share it again. It does not return to the Gallery by itself.', label: 'Map ID', confirmLabel: 'Unban map' },
                 (mid) => runAction(
                   { action: 'set_content_banned', contentKind: 'map', mapId: mid, banned: false, reason: 'moderation' },
                   'Map ban lifted.',
@@ -580,18 +601,18 @@ export default function AdminUsersPanel({ supportDesk = false } = {}) {
 
           {/* Comment moderation (hidden comments render as an in-place tombstone) */}
           <div style={{ marginTop: SP.sm, display: 'flex', flexWrap: 'wrap', gap: SP.sm, alignItems: 'center' }}>
-            <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans }}>Comment moderation (by comment id):</span>
+            <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans }}>A comment, by its ID:</span>
             <Button variant="danger" size="sm" disabled={busy}
               onClick={() => ask(
-                { title: 'Remove comment', body: 'Reversible: the comment shows as a moderation tombstone in the thread.', label: 'Comment id', confirmLabel: 'Remove' },
+                { title: 'Remove comment', body: 'Readers see “Removed by moderation.” in its place. Its writer is not told. You can restore it.', label: 'Comment ID', confirmLabel: 'Remove comment' },
                 (cid) => runAction(
                   { action: 'moderate_comment', commentId: cid, reason: 'moderation' },
-                  'Comment removed (shows a tombstone).',
+                  'Comment removed.',
                 ),
               )}>Remove comment</Button>
             <Button variant="ghost" size="sm" disabled={busy}
               onClick={() => ask(
-                { title: 'Restore comment', body: 'Reversible: clears the moderation removal and restores the comment.', label: 'Comment id', confirmLabel: 'Restore' },
+                { title: 'Restore comment', body: 'Readers can read it again.', label: 'Comment ID', confirmLabel: 'Restore comment' },
                 (cid) => runAction(
                   { action: 'moderate_comment', commentId: cid, enabled: true, reason: 'moderation' },
                   'Comment restored.',
@@ -603,9 +624,9 @@ export default function AdminUsersPanel({ supportDesk = false } = {}) {
         </div>
       )}
 
-      {!selected && !searching && results.length === 0 && (
+      {!selected && !searching && !nobody && results.length === 0 && (
         <p style={{ fontSize: FS.sm, color: BODY, fontFamily: sans }}>
-          Search for a user to inspect their redacted profile and take action.
+          Search for a person to open their account. The tools for settlements, maps and comments open with it.
         </p>
       )}
     </section>

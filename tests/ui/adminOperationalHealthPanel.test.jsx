@@ -65,16 +65,16 @@ describe('AdminOperationalHealthPanel', () => {
 
     render(<AdminOperationalHealthPanel />);
 
-    expect(await screen.findByText('critical')).toBeTruthy();
+    expect(await screen.findByText('Something needs you')).toBeTruthy();
     expect(screen.getAllByText('Payment refund').length).toBeGreaterThan(0);
-    expect(screen.getAllByText('requires action').length).toBeGreaterThan(0);
-    expect(screen.getByText('2h')).toBeTruthy();
+    expect(screen.getAllByText('Needs action in Stripe').length).toBeGreaterThan(0);
+    expect(screen.getByText('2 hours')).toBeTruthy();
 
     fireEvent.change(
-      screen.getByLabelText('Operator note for Payment refund'),
+      screen.getByLabelText('Note on Payment refund'),
       { target: { value: 'Stripe support case opened' } },
     );
-    fireEvent.click(screen.getByRole('button', { name: 'Acknowledge' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Mark as seen' }));
 
     await waitFor(() => {
       expect(invoke).toHaveBeenCalledWith('admin-actions', {
@@ -96,10 +96,9 @@ describe('AdminOperationalHealthPanel', () => {
     invoke.mockResolvedValue(healthResponse([]));
     render(<AdminOperationalHealthPanel />);
 
-    expect(await screen.findByText('healthy')).toBeTruthy();
-    expect(screen.getByText(
-      'No obligation currently needs operator attention.',
-    )).toBeTruthy();
+    expect(await screen.findByText('All well')).toBeTruthy();
+    expect(screen.getAllByText('Nothing open.').length).toBeGreaterThan(0);
+    expect(screen.getByText('Read on 24 Jul 2026,', { exact: false })).toBeTruthy();
   });
 
   it('surfaces a failed operator read without inventing a healthy state', async () => {
@@ -110,7 +109,7 @@ describe('AdminOperationalHealthPanel', () => {
     render(<AdminOperationalHealthPanel />);
 
     expect((await screen.findByRole('alert')).textContent).toContain('network down');
-    expect(screen.queryByText('healthy')).toBeNull();
+    expect(screen.queryByText('All well')).toBeNull();
   });
 });
 
@@ -130,7 +129,7 @@ describe('AdminOperationalHealthPanel — clear and refusal (T7 survey)', () => 
       ? healthResponse([ackedRow])
       : { data: { success: true, acknowledged: false }, error: null }));
     render(<AdminOperationalHealthPanel />);
-    fireEvent.click(await screen.findByRole('button', { name: /^clear$/i }));
+    fireEvent.click(await screen.findByRole('button', { name: /^mark as not seen$/i }));
     await waitFor(() => expect(invoke).toHaveBeenCalledWith('admin-actions', { body: {
       action: 'acknowledge_operational_obligation', obligationSource: 'payment_refund', obligationKey: 'refund:1', note: null, clear: true,
     } }));
@@ -141,7 +140,7 @@ describe('AdminOperationalHealthPanel — clear and refusal (T7 survey)', () => 
       ? healthResponse([{ ...ackedRow, acknowledged_at: null, acknowledgement_note: null }])
       : { data: { error: 'Operational obligation is no longer active' }, error: null }));
     render(<AdminOperationalHealthPanel />);
-    fireEvent.click(await screen.findByRole('button', { name: /^acknowledge$/i }));
+    fireEvent.click(await screen.findByRole('button', { name: /^mark as seen$/i }));
     expect((await screen.findByRole('alert')).textContent).toMatch(/no longer active/i);
   });
 });

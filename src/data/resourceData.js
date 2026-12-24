@@ -14,7 +14,7 @@ import { TAG } from './entityTags.js';
 export const RESOURCE_DATA = {
   fishing_grounds: {
     label: "Fishing Grounds",
-    desc: "Deep-water or reef fishing close to shore; reliable fish and seafood supply",
+    desc: "Deep water or a reef close to shore. It gives a steady supply of fish and seafood.",
     commodities: ["fish", "salt"],
     instBoosts: { dock: 1.6, fishm: 2.0, salt: 1.5, fisher: 1.8, fish: 1.6 },
     tradeGoods: ["Salted fish", "Smoked seafood", "Fish oil"],
@@ -25,7 +25,7 @@ export const RESOURCE_DATA = {
   },
   salt_flats: {
     label: "Salt Flats",
-    desc: "Coastal evaporation pans or inland salt deposits; the settlement produces its own salt",
+    desc: "Salt pans on the coast, or salt in the ground inland. The settlement makes its own salt.",
     commodities: ["salt"],
     instBoosts: { salt: 2.5, merchant: 1.2 },
     tradeGoods: ["Sea salt", "Salt for preservation"],
@@ -36,7 +36,7 @@ export const RESOURCE_DATA = {
   },
   deep_harbour: {
     label: "Deep Natural Harbour",
-    desc: "A sheltered deepwater anchorage capable of hosting large vessels",
+    desc: "A deep, sheltered anchorage that takes large ships.",
     commodities: ["maritime_access"],
     instBoosts: { port: 1.8, dock: 1.8, shipyard: 2.2, warehouse: 1.4 },
     tradeGoods: ["Ship passage", "Maritime trade access"],
@@ -47,7 +47,7 @@ export const RESOURCE_DATA = {
   },
   shipbuilding_timber: {
     label: "Coastal Timber",
-    desc: "Dense timber stands near the coast suitable for shipbuilding and construction",
+    desc: "Dense timber near the coast, good for ships and buildings.",
     commodities: ["timber"],
     instBoosts: { shipyard: 2.0, carpenter: 1.4, sawmill: 1.5 },
     tradeGoods: ["Shipbuilding timber", "Milled lumber"],
@@ -58,7 +58,7 @@ export const RESOURCE_DATA = {
   },
   river_mills: {
     label: "Mill Sites",
-    desc: "Fast-flowing sections ideal for water-powered mills; grain and textile processing",
+    desc: "Fast water that turns mills for grain and cloth.",
     commodities: ["flour", "processed_textiles"],
     instBoosts: { mill: 2.2, weaver: 1.5, tanner: 1.4, fuller: 1.6 },
     tradeGoods: ["Milled flour", "Processed grain", "Fulled cloth"],
@@ -69,7 +69,7 @@ export const RESOURCE_DATA = {
   },
   river_clay: {
     label: "Clay Deposits",
-    desc: "Rich riverbank clay deposits suitable for brickmaking and pottery",
+    desc: "Rich clay along the river, good for bricks and pottery.",
     // Clay feeds ceramics and brickmaking; it is not quarried building stone.
     // The resource-analysis catalog has its own clay chain, so this no longer
     // needs the old "stone" proxy that activated masonry by accident.
@@ -83,7 +83,7 @@ export const RESOURCE_DATA = {
   },
   fertile_floodplain: {
     label: "Fertile Floodplain",
-    desc: "Annual flooding renews soil nutrients; exceptionally productive farmland",
+    desc: "The river floods every year and renews the soil. The farmland gives rich harvests.",
     commodities: ["grain", "livestock"],
     instBoosts: { farm: 1.8, granar: 1.6, mill: 1.4, market: 1.2 },
     tradeGoods: ["Grain surplus", "Agricultural surplus", "Livestock"],
@@ -94,7 +94,7 @@ export const RESOURCE_DATA = {
   },
   river_fish: {
     label: "River Fisheries",
-    desc: "Salmon runs, freshwater fish, and fishing weirs in the river",
+    desc: "Salmon runs, freshwater fish, and weirs in the river.",
     commodities: ["fish"], // D34 (the chair, 2026-11-15): a river fishery gives no salt
     instBoosts: { fishm: 1.6, dock: 1.2 },
     tradeGoods: ["River fish", "Freshwater catch"],
@@ -105,7 +105,7 @@ export const RESOURCE_DATA = {
   },
   hunting_grounds: {
     label: "Hunting Grounds",
-    desc: "Dense forest with abundant deer, boar, and smaller game; furs and meat available",
+    desc: "Dense forest with deer, boar, and small game. It gives furs and meat.",
     // Wild game is not livestock. Keeping those vocabularies distinct prevents
     // a hunting ground from satisfying herd, dairy, and caravan-animal chains.
     commodities: ["game meat", "animal hides", "furs"],
@@ -117,7 +117,7 @@ export const RESOURCE_DATA = {
   },
   managed_forest: {
     label: "Managed Woodland",
-    desc: "Sustainably harvested timber stands; reliable lumber and charcoal supply",
+    desc: "Woodland cut with care, so it never runs out. It gives timber and charcoal.",
     commodities: ["timber"],
     instBoosts: { sawmill: 1.8, carpenter: 1.6, charcoal: 1.5, smelter: 1.15 },
     tradeGoods: ["Milled timber", "Charcoal", "Hardwood beams"],
@@ -127,7 +127,7 @@ export const RESOURCE_DATA = {
   },
   foraging_areas: {
     label: "Wild Foraging Areas",
-    desc: "Mushrooms, berries, medicinal herbs, and wild plants; supports herbalists and alchemists",
+    desc: "Mushrooms, berries, medicinal herbs, and wild plants. Herbalists and alchemists use them.",
     commodities: ["honey", "medicinal_herbs"],
     instBoosts: { apoth: 2.2, alchemist: 1.5, healer: 1.3 },
     tradeGoods: ["Medicinal herbs", "Alchemical reagents", "Wild honey"],
@@ -137,7 +137,7 @@ export const RESOURCE_DATA = {
   },
   ancient_grove: {
     label: "Ancient Grove",
-    desc: "Old-growth forest with religious or mystical significance; attracts druids and pilgrims",
+    desc: "Old forest that people hold sacred. It draws druids and pilgrims.",
     commodities: ["medicinal_herbs", "honey"],
     instBoosts: { druid: 2, church: 1.3, shrine: 1.6, magic: 1.2 },
     tradeGoods: ["Sacred wood", "Ritual components"],
@@ -147,7 +147,7 @@ export const RESOURCE_DATA = {
   },
   grain_fields: {
     label: "Extensive Grain Fields",
-    desc: "Wide open farmland producing wheat, barley, and oats well beyond local needs",
+    desc: "Wide farmland that grows far more wheat, barley, and oats than the settlement needs.",
     commodities: ["grain", "flour"],
     instBoosts: { granar: 1.8, mill: 1.6, market: 1.3, farm: 1.5 },
     tradeGoods: ["Grain surplus", "Milled flour", "Bulk food exports"],
@@ -157,7 +157,7 @@ export const RESOURCE_DATA = {
   },
   grazing_land: {
     label: "Open Grazing Land",
-    desc: "Extensive pasture for cattle, sheep, and horses; wool, leather, and dairy production",
+    desc: "Wide pasture for cattle, sheep, and horses. It gives wool, leather, and dairy.",
     commodities: ["livestock", "wool", "dairy", "animal hides"],
     instBoosts: { weaver: 1.5, tanner: 1.5, market: 1.3, butcher: 1.4, dairy: 1.6 },
     tradeGoods: ["Raw wool", "Livestock", "Dairy products", "Leather goods"],
@@ -167,7 +167,7 @@ export const RESOURCE_DATA = {
   },
   crossroads_position: {
     label: "Strategic Crossroads",
-    desc: "Intersection of multiple trade routes; every caravan must pass through here",
+    desc: "Several trade routes meet here. Every caravan passes through.",
     commodities: ["trade_access"],
     instBoosts: { inn: 1.6, market: 1.8, guild: 1.3, warehouse: 1.5, stable: 1.6 },
     tradeGoods: ["Transit trade", "Toll revenue"],
@@ -181,7 +181,7 @@ export const RESOURCE_DATA = {
   },
   iron_deposits: {
     label: "Iron Ore Deposits",
-    desc: "Accessible iron ore veins; enables metalworking and weapon production locally",
+    desc: "Iron ore that is easy to reach. Smiths can make metalwork and weapons here.",
     commodities: ["iron", "metalwork"],
     instBoosts: { smith: 1.8, smelter: 2.2, mine: 2.5, specialized: 1.8 },
     tradeGoods: ["Iron ore", "Basic metalwork", "Weapons and armour"],
@@ -191,7 +191,7 @@ export const RESOURCE_DATA = {
   },
   stone_quarry: {
     label: "Stone quarry",
-    desc: "Accessible limestone, granite, or sandstone; reduces construction costs significantly",
+    desc: "Limestone, granite, or sandstone that is easy to reach. Building costs less here.",
     commodities: ["stone"],
     instBoosts: { mason: 1.8, quarry: 2.5, stonemason: 1.6 },
     tradeGoods: ["Quarried stone", "Building materials"],
@@ -201,7 +201,7 @@ export const RESOURCE_DATA = {
   },
   precious_metals: {
     label: "Precious Metal Veins",
-    desc: "Silver, gold, or copper deposits; attracts merchants and banking infrastructure",
+    desc: "Silver, gold, or copper in the rock. It draws merchants and banks.",
     commodities: ["luxury"], // D34: a precious-metal vein gives no gems (a gem deposit is its own resource)
     instBoosts: { jewel: 2, mint: 2.5, bank: 1.5, guild: 1.3, merchant: 1.4 },
     tradeGoods: ["Precious metals", "Coin minting", "Jewellery"],
@@ -211,7 +211,7 @@ export const RESOURCE_DATA = {
   },
   gemstone_deposits: {
     label: "Gemstone Deposits",
-    desc: "Crystals, semiprecious stones, or gems in the surrounding rock",
+    desc: "Crystals, semiprecious stones, or gems in the rock.",
     commodities: ["luxury"],
     instBoosts: { jewel: 2, merchant: 1.3, guild: 1.2, magic: 1.2 },
     tradeGoods: ["Raw gemstones", "Cut gemstones", "Luxury goods"],
@@ -221,7 +221,7 @@ export const RESOURCE_DATA = {
   },
   coal_deposits: {
     label: "Coal or Peat Deposits",
-    desc: "Surface-accessible fuel for forges, kilns, and domestic heating",
+    desc: "Fuel near the surface for forges, kilns, and homes.",
     // data-tables-5: coal deposits emit 'coal' (→ fuel category), not the stray 'timber'
     // token that made every coal settlement read as a timber producer. 'peat' is already
     // live via marshlands, so 'coal' keeps coal deposits distinct. Golden-shifting (G2).
@@ -234,7 +234,7 @@ export const RESOURCE_DATA = {
   },
   ancient_ruins: {
     label: "Ancient Ruins",
-    desc: "Ruins of a prior civilization; scholars, treasure-hunters, and curious adventurers arrive regularly",
+    desc: "Ruins of an older people. Scholars, treasure hunters, and adventurers come often.",
     commodities: ["trade_access"],
     instBoosts: { sage: 1.8, library: 1.5, guild: 1.2, adventurer: 1.8, magic: 1.3 },
     tradeGoods: ["Recovered artefacts", "Rare texts"],
@@ -244,7 +244,7 @@ export const RESOURCE_DATA = {
   },
   hot_springs: {
     label: "Hot Springs / Healing Waters",
-    desc: "Natural thermal springs with reputed healing properties; attracts pilgrims and the infirm",
+    desc: "Warm springs that are said to heal. They draw pilgrims and the sick.",
     commodities: [], // D34: hot springs give no medicinal herbs (a herb ground or a grove does)
     instBoosts: { healer: 2.0, church: 1.4, inn: 1.8 },
     tradeGoods: ["Healing waters (bottled)", "Pilgrim hospitality"],
@@ -254,7 +254,7 @@ export const RESOURCE_DATA = {
   },
   magical_node: {
     label: "Magical Ley Line Node",
-    desc: "Intersection of magical energy; draws practitioners and makes ritual work easier",
+    desc: "A place where magic gathers. It draws practitioners and makes rituals easier.",
     commodities: ["medicinal_herbs"],
     instBoosts: { wizard: 1.8, mage: 1.8, alchemist: 1.5, academy: 1.5, magic: 1.6, scroll: 1.4 },
     tradeGoods: ["Arcane reagents", "Magical services"],
@@ -264,7 +264,7 @@ export const RESOURCE_DATA = {
   },
   defended_pass: {
     label: "Mountain Pass",
-    desc: "The only viable route through surrounding terrain; all overland traffic must pass here",
+    desc: "The only way through the land around it. All traffic by land passes here.",
     commodities: ["trade_access"],
     instBoosts: { garrison: 1.6, inn: 1.5, stable: 1.4, merchant: 1.3 },
     tradeGoods: ["Toll revenue", "Pass transit trade"],
@@ -278,7 +278,7 @@ export const RESOURCE_DATA = {
   },
   marshlands: {
     label: "Marshlands",
-    desc: "Wetlands providing reeds, peat, waterfowl, and unusual plant materials; impassable to armies",
+    desc: "Wetland with reeds, peat, waterfowl, and rare plants. No army can cross it.",
     commodities: ["peat", "honey", "medicinal_herbs"],
     instBoosts: { thatcher: 1.5, apoth: 1.5, peat: 1.5 },
     tradeGoods: ["Reeds and thatch", "Peat fuel", "Waterfowl"],
@@ -289,7 +289,7 @@ export const RESOURCE_DATA = {
   oasis_water: {
     terrain: "desert",
     label: "Oasis and Water Rights",
-    desc: "Rare water access determines settlement survival and trade leverage. Controls caravan routes.",
+    desc: "Water in the desert. Whoever holds it controls the caravan routes.",
     commodities: ["water", "dates"],
     instBoosts: { market: 1.6, caravanserai: 2.8, merchant: 1.5, inn: 1.8 },
     tradeGoods: ["Water rights", "Date surplus", "Oasis provisions"],
@@ -300,7 +300,7 @@ export const RESOURCE_DATA = {
   date_palms: {
     terrain: "desert",
     label: "Date Palms and Orchards",
-    desc: "Productive desert agriculture: dates, figs, and drought-resistant crops in sufficient quantity to trade.",
+    desc: "Dates, figs, and other desert crops, enough to trade.",
     commodities: ["dates"], // R11 (RULING-R, the eleventh chair, 2026-11-27): the palms give dates, not grain
     instBoosts: { market: 1.4, farm: 1.6, granary: 1.5 },
     tradeGoods: ["Date harvest", "Dried fruit", "Pressed dates"],
@@ -311,7 +311,7 @@ export const RESOURCE_DATA = {
   glass_sand: {
     terrain: "desert",
     label: "Fine Glass Sand",
-    desc: "High-purity silica sand deposits ideal for glassblowing and fine ceramics.",
+    desc: "Very pure sand, good for glass and fine ceramics.",
     commodities: ["glass"],
     instBoosts: { glassblower: 2.5, craft: 1.3 },
     tradeGoods: ["Raw sand", "Glass blanks"],
@@ -322,7 +322,7 @@ export const RESOURCE_DATA = {
   desert_salt: {
     terrain: "desert",
     label: "Salt Pans",
-    desc: "Extensive salt deposits from ancient dried seabeds: major trade commodity across all desert routes.",
+    desc: "Thick salt from dried seabeds. It sells along every desert route.",
     commodities: ["salt"],
     instBoosts: { market: 1.6, merchant: 1.5 },
     tradeGoods: ["Rock salt", "Salt blocks", "Evaporated salt"],
@@ -333,7 +333,7 @@ export const RESOURCE_DATA = {
   camel_herds: {
     terrain: "desert",
     label: "Camel Herds",
-    desc: "Essential for desert trade and transport. Camel milk, leather, and wool also traded locally.",
+    desc: "Camels carry the desert's trade. Their milk, leather, and wool sell here too.",
     commodities: ["livestock", "dairy", "wool", "animal hides"],
     instBoosts: { market: 1.5, caravanserai: 2.5, stable: 1.8, inn: 1.6 },
     tradeGoods: ["Draft camels", "Camel leather", "Camel wool"],
@@ -344,7 +344,7 @@ export const RESOURCE_DATA = {
   alpine_pasture: {
     terrain: "mountain",
     label: "Alpine Pastures",
-    desc: "High summer pasture for sheep and goats: wool, cheese, and live animals traded at seasonal markets.",
+    desc: "High summer pasture for sheep and goats. Wool, cheese, and live animals go to the seasonal markets.",
     commodities: ["wool", "livestock", "dairy", "animal hides"],
     instBoosts: { market: 1.4, weaver: 1.5, farm: 1.3 },
     tradeGoods: ["Raw wool", "Mountain cheese", "Live sheep"],
@@ -355,7 +355,7 @@ export const RESOURCE_DATA = {
   mountain_timber: {
     terrain: "mountain",
     label: "Mountain Timber",
-    desc: "Dense evergreen forests at elevation: structural timber, fuel wood, and charcoal production.",
+    desc: "Dense evergreen forest high up. It gives timber, firewood, and charcoal.",
     commodities: ["timber"],
     instBoosts: { sawmill: 2.0, carpenter: 1.7, charcoal: 1.8 },
     tradeGoods: ["Hewn timber", "Pine planks", "Charcoal"],
@@ -366,7 +366,7 @@ export const RESOURCE_DATA = {
   hot_springs_mineral: {
     terrain: "mountain",
     label: "Mineral Hot Springs",
-    desc: "Medicinal thermal waters drawing pilgrims and wealthy travellers. Alum and sulphur deposits nearby.",
+    desc: "Warm springs that heal. They draw pilgrims and rich travellers. Alum and sulphur lie nearby.",
     commodities: [], // D34: as the hot springs above
     instBoosts: { alchemist: 1.8, apoth: 1.8, inn: 1.5 },
     tradeGoods: ["Mineral salts", "Alum", "Sulfur"],

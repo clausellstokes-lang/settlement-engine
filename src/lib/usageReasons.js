@@ -15,7 +15,7 @@ const oneOf = (list, code) => (list.includes(code) ? code : 'other');
 const LINES = Object.freeze(['save', 'canonize', 'send_to_realm', 'apply_event', 'session', 'edit', 'polish', 'regenerate', 'export', 'open_realm',
   'edit_generate', 'edit_regenerate', 'edit_stop', 'edit_revert', 'edit_phase', 'edit_session', 'edit_export', 'edit_buy',
   'remove_narration', 'marks', 'undo', 'ek_page_save', 'ek_page_cancel', 'town_page_save', 'town_page_cancel',
-  'town_add_institution', 'town_add_trade', 'town_add_crisis', 'town_add_person', 'town_add_rumours_add', 'town_add_powers',
+  'town_add_institution', 'town_add_trade', 'town_add_crisis', 'town_add_person', 'town_add_rumours_add', 'town_add_powers', 'town_add_place', 'town_add_resources',
   'ms_share', 'ms_stop', 'ms_preview', 'gv_import', 'gv_vote', 'gv_copy', 'other']);
 /** @param {string} id */
 export const lineCode = (id) => oneOf(LINES, asCode(id));
@@ -30,7 +30,7 @@ export const partCode = (kind) => oneOf(PARTS, asCode(kind));
 export const eyeCode = (read) => partCode(read?.kind ?? read?.type);
 
 /** The pages that add to a settlement or change it. */
-const TOWN_PAGES = Object.freeze(['institution', 'trade', 'crisis', 'person_new', 'person', 'rumour_new', 'rumour', 'powers', 'backs', 'other']);
+const TOWN_PAGES = Object.freeze(['institution', 'trade', 'crisis', 'person_new', 'person', 'rumour_new', 'rumour', 'powers', 'backs', 'place', 'resources', 'other']);
 /** @param {string} kind the page's key (townPages/TownAddingPage.jsx) */
 export function townPageCode(kind) {
   const key = String(kind);
@@ -41,7 +41,7 @@ export function townPageCode(kind) {
 
 /** The choices of the Forge form, by the settings they write. */
 const CHOICES = Object.freeze(['sett_type', 'population', 'culture', 'trade_route_access', 'terrain_override', 'monster_threat', 'magic_exists',
-  'selected_stresses', 'nearby_resources', 'nearby_resources_state', 'content_boundaries', 'settlement_age_mode', 'settlement_age_years',
+  'selected_stresses', 'nearby_resources', 'nearby_resources_state', 'content_profile', 'content_boundaries', 'settlement_age_mode', 'settlement_age_years',
   'priority_economy', 'priority_military', 'priority_magic', 'priority_religion', 'priority_criminal', 'custom_name', 'use_custom_content',
   'target_campaign_id', 'primary_deity_ref', 'other']);
 /** @param {string} key a setting of the form */

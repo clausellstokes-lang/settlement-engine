@@ -75,8 +75,9 @@ export { EDIT_KINDS };
  *  rev 15: five general events join (tool_used, action_ended, page_viewed, page_left,
  *  speed), and 34 names that no code sent leave the list.
  *  rev 16: suggestions_seen and names_picked join, and generation_completed says which fields
- *  were chosen by hand (chosen, age, content, neighbour, resources). Codes alone. */
-export const EVENTS_REV = 16;
+ *  were chosen by hand (chosen, age, content, neighbour, resources). Codes alone.
+ *  rev 17: place_changed joins (a saved change of a settlement's own place or of its resources). Codes alone. */
+export const EVENTS_REV = 17;
 
 export const EVENTS = Object.freeze({
   // ── Minimum 4-event funnel ─────────────────────────────────────────────
@@ -325,6 +326,10 @@ export const EVENTS = Object.freeze({
   // { kind ∈ {institution, good, crisis, government, ruler}, added[], removed[],
   // size, culture, terrain, trade_route, crises[] }. A name outside the catalogue is 'other'.
   NAMES_PICKED:                   'names_picked',
+  // One at each Save of "Change settlement" or "Change resources" (rev 17). Props: { parts[] of {name, size,
+  // population, terrain, route, threat, resources}, and of what was changed alone: size, terrain, route, threat,
+  // added[], removed[], abundant[], depleted[] (resources by their keys) }. Never the name, never the number of people.
+  PLACE_CHANGED:                  'place_changed',
 });
 
 /**

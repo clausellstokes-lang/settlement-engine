@@ -46,14 +46,14 @@ describe('AccountNav — the admin row for staff and the support desk (T9)', () 
     const onNavigateAdmin = vi.fn();
     render(<AccountNav section="profile" setSection={() => {}} isSupport onNavigateAdmin={onNavigateAdmin} />);
     const row = screen.getByRole('button', { name: /^Admin panel/ });
-    expect(row.textContent).toContain('Work the support queue');
+    expect(row.textContent).toContain('Support tickets, accounts and usage');
     row.click();
     expect(onNavigateAdmin).toHaveBeenCalledTimes(1);
   });
 
   it('staff get the same row, with theirs', () => {
     render(<AccountNav section="profile" setSection={() => {}} isElevated onNavigateAdmin={() => {}} />);
-    expect(screen.getByRole('button', { name: /^Admin panel/ }).textContent).toContain('Manage users, credits, roles');
+    expect(screen.getByRole('button', { name: /^Admin panel/ }).textContent).toContain('Accounts, reports, support tickets and usage');
   });
 
   it('a plain member gets no admin row', () => {

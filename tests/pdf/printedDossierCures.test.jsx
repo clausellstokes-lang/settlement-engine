@@ -41,8 +41,11 @@ describe('the people', () => {
     expect(`${book.join('\n')}${journal}`).not.toMatch(/called by/); // anchored: every tie's words are on this render, a line above
   });
 
-  test('1541: the line over the table says what the number is and who has a full entry', () => {
-    expect(lines(NPCQuickRef)).toContain('The number is each person’s influence, out of ten. The most influential have a full entry under NPCs.');
+  // re-aimed (RANKS A, the owner's order of 2026-12-24): the number of influence left the book, and its words with it
+  test('1541: the line over the table says who has a full entry, and no number stands in it', () => {
+    const table = lines(NPCQuickRef);
+    expect(table).toContain('The most influential have a full entry under NPCs.');
+    expect(table.filter((/** @type {string} */ l) => /^\d+$|influence, out of/i.test(l))).toEqual([]);
   });
 
   test('1542: a line of the last list ends on the power, with no bare number', () => {
@@ -82,7 +85,7 @@ describe('the ties and the hooks', () => {
 describe('daily life and the past', () => {
   test('1560: the chapter gives no third account of the food', () => {
     const printed = lines(IdentityDailyLife, { daily: { ...vm.daily, hasPassages: false, foodBalance: { deficit: 40, surplus: 0 } } });
-    expect(printed.filter((l) => l === 'Daily life')).toHaveLength(2); // the chapter's name and its part's
+    expect(printed.filter((l) => l === 'Daily life')).toHaveLength(1); // anchored: the chapter's one title stands on this render
     expect(printed.join('\n')).not.toMatch(/eat less than they need|FOOD BALANCE/); // anchored: the chapter's paragraphs are on this render
   });
 

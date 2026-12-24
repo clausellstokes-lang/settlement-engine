@@ -36,6 +36,7 @@ import { foodMagicShare } from '../../src/domain/display/magicProvisionShown.js'
 import { deriveMagicReliance, foodMagicShare as relianceFoodShare } from '../../src/domain/magicReliance.js';
 import { poolMemberTexts } from '../helpers/drawnProse.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
+import { olderSettlement } from '../helpers/olderSettlement.js'; // what these pages say of a lack is read from the facts
 
 const SIZE = '(thorp|hamlet|village|town|city|metropolis)';
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
@@ -45,7 +46,7 @@ const birth = (seed) => {
   const crisis = seed.match(new RegExp(`^r2s-(\\w+)-${SIZE}-(\\d+)$`));
   const cfg = calm ? { ...DEFAULT_CONFIG, ...DIALS, settType: calm[1] }
     : { ...DEFAULT_CONFIG, ...DIALS, selectedStresses: [/** @type {RegExpMatchArray} */ (crisis)[1]], selectedStressesRandom: false, settType: /** @type {RegExpMatchArray} */ (crisis)[2] };
-  return generateSettlementPipeline(birthConfig(cfg), null, { seed, customContent: {} });
+  return generateSettlementPipeline(olderSettlement(birthConfig(cfg)), null, { seed, customContent: {} });
 };
 /** @type {Map<string, any>} */ const towns = new Map();
 const town = (/** @type {string} */ seed) => { if (!towns.has(seed)) towns.set(seed, birth(seed)); return towns.get(seed); };
@@ -99,7 +100,7 @@ const NOT = /** @type {const} */ ([
   // besieged forge's card claims no share now, and its share prints the siege's mark (the share is still 2% on the record).
   // RE-AIMED 2026-12-22 (RUN 2, row 575): the income source's name in sentence case; the share is 3% of today's birth.
   // No besieged town of the 720 (31) or the 150 (30) prints "Contributes to Iron & Metalwork".
-  ['r2s-under_siege-metropolis-3', 'economics', { card: 'Iron & metalwork', line: 'Contributes 3% of income' }, 'silent: the siege curtails the card', 'Iron & metalwork Curtailed by the siege. Short of iron ore.'], // THE SWITCH: card-scoped (the line inside the Iron & Metalwork entry)
+  ['r2s-under_siege-metropolis-3', 'economics', { card: 'Iron & metalwork', line: 'Contributes 3% of income' }, 'silent: the card is short', 'Iron & metalwork Short of iron and charcoal'], // THE SWITCH: card-scoped (the line inside the Iron & Metalwork entry)
 ]);
 /** [seed, tab, the twin true in the state that made the old line false] (new or newly reached lines: red at the base by design) */
 const TWIN = /** @type {const} */ ([

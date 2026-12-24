@@ -36,8 +36,8 @@ describe('a condition promoted from the town\'s crisis is named by that crisis (
       stress: { type: 'monster_pressure', name: 'Beast & Raider Threat' },
       activeConditions: [generated('war_pressure', 'Wartime pressure')],
     });
-    expect(words).toEqual(['beast & raider threat']);
-    expect(conditionsSentence(words)).toBe('This reading includes the current crisis: beast & raider threat.');
+    expect(words).toEqual(['beast and raider threat']);
+    expect(conditionsSentence(words)).toBe('This reading includes the current crisis: beast and raider threat.');
   });
 
   it('two crises, each by its own name, in the record\'s condition order', () => {

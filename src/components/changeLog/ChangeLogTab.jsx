@@ -16,7 +16,7 @@ import '../../styles/organicChangeLog.css';
 import { KINDS, olderGone, readChangeLog } from '../../domain/changeLog/changeLog.js';
 import { townPrinted } from '../../domain/display/townPrinted.js';
 import { LOOK_LINK_STYLE } from '../../design/organic/lookLink.js';
-import { nowReads } from '../../copy/townPages.js';
+import { kindLines, nowReads } from '../../copy/townPages.js';
 import { formatDate } from '../gallery/galleryUtils.js';
 import { Surface } from '../organic/Manuscript.jsx';
 import { labelWords, Verb } from '../organic/Devices.jsx';
@@ -37,7 +37,7 @@ function More({ entry, id }) {
   const along = entry.along || {};
   const told = /** @type {Array<keyof typeof ALONG_WORDS>} */ (Object.keys(ALONG_WORDS)).flatMap((k) => {
     const v = along[k];
-    return v ? [{ k, words: townPrinted(Array.isArray(v) ? v.join(', ') : nowReads(v.was, v.now)) }] : [];
+    return v ? [{ k, words: townPrinted(Array.isArray(v) ? kindLines(v).join('; ') : nowReads(v.was, v.now)) }] : [];
   });
   return (
     <div id={id} className="lk-changes-more">
@@ -45,7 +45,7 @@ function More({ entry, id }) {
         <div key={i} className="lk-changes-card">
           <p className="lk-changes-day">{`${W.asItWas} ${formatDate(entry.at)}`}</p>
           <p className="lk-changes-name">{card.name}</p>
-          {card.lines.map((l, j) => <Labelled key={j} label={l.label}>{l.text}</Labelled>)}
+          {card.lines.map((l, j) => <Labelled key={j} label={l.label}>{l.words}</Labelled>)}
         </div>
       ))}
       {told.length > 0 && <div className="lk-changes-along">{told.map(({ k, words }) => <Labelled key={k} label={ALONG_WORDS[k]}>{words}</Labelled>)}</div>}

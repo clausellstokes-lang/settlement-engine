@@ -173,7 +173,7 @@ export default function CharacterPresetCard({ advanced = false } = {}) {
       )}
       {GROUPS_DRAWN.filter(g => magicExists || g.label !== 'Arcane').map(({ label, archetypes }) => (
         <div key={label} className="cr-groupbox">
-          <p className="sg-label cr-group">{label}</p>
+          <p className="sg-label cr-group" data-kind="">{label}</p>
           <div data-blot-set className="cr-chips">
             {archetypes.map(a => chip(a.key, active === a.key, () => apply(a.key), archetypeTitle(a), a.name))}
           </div>

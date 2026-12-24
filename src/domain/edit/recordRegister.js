@@ -22,14 +22,14 @@ export const RECORD_CLASSES = Object.freeze({
   // CONSTANT (4)
   id: 'CONSTANT', generatorVersion: 'CONSTANT', schemaVersion: 'CONSTANT',
   simulationVersion: 'CONSTANT',
-  // READING (25) — everything the seam does not hold; merged three-way, never recomputed.
+  // READING (26, `townPlaces` since 2026-12-24: what the ties were made as and what the unity of a power's people moved, RANKS) — everything the seam does not hold; merged three-way, never recomputed.
   activeConditions: 'READING', arrivalScene: 'READING', availableServices: 'READING',
   coherenceNotes: 'READING', culturalIdentity: 'READING', culturalNotes: 'READING',
   defenseProfile: 'READING', economicState: 'READING', economicViability: 'READING',
   generationCoherenceReceipt: 'READING', history: 'READING', isolationSupport: 'READING',
   neighborRelationship: 'READING', population: 'READING', pressureSentence: 'READING',
   prominentRelationship: 'READING', resourceAnalysis: 'READING', settlementReason: 'READING',
-  simulationTrace: 'READING', spatialLayout: 'READING', stress: 'READING', stressors: 'READING',
+  simulationTrace: 'READING', spatialLayout: 'READING', stress: 'READING', stressors: 'READING', townPlaces: 'READING',
   structuralSuggestions: 'READING', structuralViolations: 'READING', tier: 'READING',
   // AUTHORED (2 live) — the DM's and the clerk's words, untouched BY CLASS.
   userCanon: 'AUTHORED', aiOverlays: 'AUTHORED',
@@ -48,7 +48,7 @@ export const RECORD_CLASSES = Object.freeze({
   dmLayer: 'AUTHORED', decrees: 'AUTHORED',
 });
 
-/** The 40 a generated record carries. Arm A1 asserts this set exactly against the corpus.
+/** The 41 a generated record can carry (`townPlaces` only where a tie moved or a power's figure did). Arm A1 asserts this set exactly against the corpus.
  *  PEOPLE-5B (M-7): 41 -> 40, `factions` left (the grouping leaves the record). */
 export const GENERATED_KEYS = Object.freeze([
   '_config', '_seed', 'activeConditions', 'aiOverlays', 'arrivalScene', 'availableServices',
@@ -58,7 +58,7 @@ export const GENERATED_KEYS = Object.freeze([
   'neighborRelationship', 'npcs', 'population', 'powerStructure', 'pressureSentence',
   'prominentRelationship', 'relationships', 'resourceAnalysis', 'schemaVersion',
   'settlementReason', 'simulationTrace', 'simulationVersion', 'spatialLayout', 'stress',
-  'stressors', 'structuralSuggestions', 'structuralViolations', 'tier', 'userCanon',
+  'stressors', 'structuralSuggestions', 'structuralViolations', 'tier', 'townPlaces', 'userCanon',
 ]);
 /** Written only by the save path, the campaign, the pulse or the EDITOR — never by generation.
  *  ⭐ THE EDITOR'S TWO JOINED THIS CLASS AT THE OBSERVED-SHAPE REGISTER'S SCHEMA-23 RUNG, which
@@ -310,6 +310,8 @@ export const ATOMIC_COLLECTIONS = Object.freeze([
   'stressors[].cast.stakes',
   'structuralSuggestions',
   'structuralViolations',
+  'townPlaces.ties', // what each tie that moved was made as (RANKS C, 2026-12-24): read with the ties it stands beside
+  'townPlaces.unity', // parts of one hundred, laid together (RANKS D, 2026-12-24)
 ]);
 
 /** ⭐ Why two of those fifteen are atomic DESPITE carrying a sound key (design §22.3 item 3):
@@ -330,7 +332,8 @@ export const CROSS_ENTRY_TOTALS = Object.freeze({
  *  professional city watch is the watch only, so no city of the corpus lists more than one garrison house.
  *  2026-12-23 (DIAL 7): `activeConditions` and `generationCoherenceReceipt.repairs` LEAVE: the re-dealt corpus shows
  *  lists of more than one entry of both, and their keys hold. Four lists of the casts of a place under two crises JOIN,
- *  seen at one entry alone (11 -> 13). */
+ *  seen at one entry alone (11 -> 13).
+ *  2026-12-24 (RANKS): `townPlaces.ties` JOINS (13 -> 14), what a tie that moved was made as, seen at one entry alone. */
 export const KEY_UNPROVEN_AT_LENGTH_ONE = Object.freeze([
   'activeConditions[].causes',
   'defenseProfile.institutions.charter',
@@ -345,6 +348,7 @@ export const KEY_UNPROVEN_AT_LENGTH_ONE = Object.freeze([
   'stressors[].cast.absent',
   'stressors[].cast.levers',
   'structuralSuggestions',
+  'townPlaces.ties',
 ]);
 
 /** ⛔ Collections a reclassification may NOT merge without first proving a key. */

@@ -951,7 +951,7 @@ function everyMakerShort(good, roster, short, settlement) {
  */
 function everyMakerShortHere(settlement, good) {
   const live = liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (settlement));
-  // the page's own mark: a house of the short set whose dependence holds INPUT (`crisisStoppedRow.js :: rowShortOf`); the
+  // the page's own mark: a house of the short set whose dependence holds INPUT (`supplyLack.js :: housesShortOfInput`); the
   // set alone holds houses the page prints bare (a shepherd, a chandler, a stable district: no input dependence)
   const marked = new Set(live.filter((i) => houseDependenceOf(/** @type {{ name?: unknown }} */ (i)).includes(INPUT)).map((i) => fold(/** @type {{ name?: unknown }} */ (i)?.name)));
   const short = new Set([...housesShortOf(settlement).keys()].map(fold).filter((n) => marked.has(n)));
@@ -962,8 +962,8 @@ function everyMakerShortHere(settlement, good) {
 
 /**
  * THE NOUNS THE PAGE MARKS A LIVE HOUSE SHORT OF (FAULTS-NEED item 0): the page's own mark, read as `everyMakerShortHere`
- * reads it (a house of the short set whose dependence holds INPUT: `crisisStoppedRow.js :: rowShortOf`'s gate), the noun of
- * each ("livestock" for "Short of livestock."). Held to `rowShortOf` on every town of the guard's populations
+ * reads it (a house of the short set whose dependence holds INPUT: `supplyLack.js :: housesShortOfInput`'s gate), the noun of
+ * each ("livestock" for "Short of livestock."). Held to it on every town of the guard's populations
  * (`tests/generators/faultsNeed.test.js`). Display only.
  * @param {unknown} settlement @returns {string[]}
  */

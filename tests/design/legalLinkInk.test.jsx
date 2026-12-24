@@ -32,7 +32,9 @@ const PAGES = [
   // Re-pinned (the twenty-sixth chair, 2026-12-23) with Privacy's private messages, below. Before: 2991b765…6f52.
   // Re-pinned (the twenty-sixth chair, 2026-12-23) for the same words sent or posted in bulk, and the pause that follows
   // (legal-terms.txt, "What is not allowed"). Before: a35a816f…2bdd.
-  ['Terms', TermsPage, '1058b07530758caf691aa831729c1543450ebd07c2ddff99622377770f5150e9'],
+  // Re-pinned (the words, 2026-12-24): an address is confirmed only where the account is made with one (legal-terms.txt line 9).
+  // Before: 1058b075…50e9.
+  ['Terms', TermsPage, '33154f6443700c3d58e1b4ba9462a844ecb437f92086dd6de660c43e4e7e50d8'],
   // Privacy re-pinned at the fourth join (JOINER 11, 2026-12-08) for EIGHT characters, each a straight apostrophe curled
   // (the chair's ruling (a)); folded to one kind, the pin before and after are equal. Before: 2206269a…8bee.
   // Re-pinned (2026-12-14) for the two sentences the nineteenth chair ruled on a plan that lapses: PLAIN REST 1's

@@ -1,30 +1,33 @@
 /** @vitest-environment jsdom */
 
 /**
- * tests/ui/crierAsideOnPaper.test.jsx: CARDS 3, STEP 3 (e), THE ASIDES. The crier's line in the Market Prices section
- * (`MarketPricesSection.jsx`; the town's own prices, not the site's money) is written on the paper in the aside's form (the
- * chair's ruling of 06:56 UTC): the kit's Quotation (`.lk-quote`, indented italic lines, no rule at its left). Its words stay
- * letter for letter.
+ * tests/ui/crierAsideOnPaper.test.jsx: THE CRIER'S LINE OF PRICES IS ON NO PAGE (the owner's orders of 2026-12-24). CARDS 3 wrote the line on
+ * the paper as the kit's quotation, inside the section "Market prices" of Economics. The section has left the page, and the line with it:
+ * what a good costs is said on Services. `domain/display/marketPrices.js` still composes the line, for the Realm.
  */
 
 import { afterEach, describe, expect, test, vi } from 'vitest';
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, render } from '@testing-library/react';
 
 vi.mock('../../src/hooks/useIsMobile.js', () => ({ default: () => false }));
 
-import MarketPricesSection from '../../src/components/new/tabs/MarketPricesSection.jsx';
+import { EconomicsTab } from '../../src/components/new/tabs/EconomicsTab.jsx';
+import { deriveMarketPrices } from '../../src/domain/display/marketPrices.js';
+import { useStore } from '../../src/store/index.js';
 
-afterEach(() => cleanup());
+const initialCampaigns = useStore.getState().campaigns;
+afterEach(() => { cleanup(); useStore.setState({ campaigns: initialCampaigns }); });
 
-describe("the crier's aside is written on the paper as the kit's quotation", () => {
-  test('the crier\'s line in Market Prices', () => {
-    const prices = {
-      present: true, highlight: { id: 'salt', label: 'Salt', tag: 'dear', crierLine: 'Salt is dear this week!' },
-      exports: [{ id: 'salt', label: 'Salt', phrase: 'well above its usual price', movement: 'up', tag: 'dear' }], imports: [],
-    };
-    render(<MarketPricesSection prices={prices} />);
-    const line = screen.getByText((_, el) => el?.tagName === 'P' && el.textContent === '\u201CSalt is dear this week!\u201D');
-    expect(line.closest('blockquote.lk-quote'), 'the kit\'s quotation').toBeTruthy();
-    expect(line.style.borderLeft || '', 'no side bar').toBe('');
+describe("the crier's aside is on no page", () => {
+  test('a settlement of a campaign whose grain is dear: Economics draws, and neither the line nor its quotation stands on it', () => {
+    const eco = { prosperity: 'Modest', economicComplexity: 'a market town', tradeAccess: 'road', primaryExports: ['Grain', 'Timber'], primaryImports: ['Salt'], tradeDependencies: [], activeChains: [], incomeSources: [] };
+    const worldState = { spatialLedgers: { commodityStocks: { s1: { grain: 1 } } } };
+    const { highlight } = deriveMarketPrices({ economicState: eco, worldState, settlementId: 's1' });
+    expect(highlight?.crierLine, 'the Realm\'s reader still composes the line').toBeTruthy();
+    useStore.setState({ campaigns: [{ id: 'c1', settlementIds: ['s1'], worldState }] });
+    const { container } = render(<EconomicsTab economicState={eco} settlement={{ id: 's1', name: 'Forge Town', economicState: eco }} saveId="s1" />);
+    expect(container.textContent).toContain('Timber');
+    expect(container.textContent).not.toContain(highlight.crierLine); // anchored: toContain('Timber') on this render
+    expect([...container.querySelectorAll('blockquote.lk-quote')].filter((q) => /price/i.test(q.textContent))).toEqual([]);
   });
 });

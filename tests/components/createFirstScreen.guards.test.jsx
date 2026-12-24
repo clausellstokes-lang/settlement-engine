@@ -382,7 +382,7 @@ describe('one gold action on the first screen, with and without the note of an i
       const note = container.querySelector('[role="note"]');
       expect(note, 'the note of an interrupted save is drawn').toBeTruthy();
       expect(note.textContent.replace(/\s+/g, ' ')).toContain('A save was interrupted');
-      expect(note.textContent.replace(/\s+/g, ' ')).toContain('Your unsaved town "Mossgate" is still here.');
+      expect(note.textContent.replace(/\s+/g, ' ')).toContain('Your unsaved town “Mossgate” is still here.');
       // On the first screen's paper the note has no surface of its own (the owner's ruling of 2026-12-09).
       expect(note.style.backgroundColor, 'the note has no surface of its own on the paper').toBe('');
       const restore = getByRole('button', { name: 'Restore' });

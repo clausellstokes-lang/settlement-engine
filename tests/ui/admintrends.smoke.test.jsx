@@ -77,14 +77,14 @@ describe('the developer page: reads and refusals (what the Trends panel held)', 
   test('a refused report read is named above the figures that lack it', async () => {
     routeTrends({ actions: 'Admin action failed' });
     await openPage();
-    expect(await screen.findByText('Without these reports, which could not be loaded: actions.')).toBeTruthy();
+    expect(await screen.findByText('Some reports did not load, so this list may be short. Press “Reload”.')).toBeTruthy();
   });
 
   test('a refused read of one of the older reports is shown in its table, not as an empty table', async () => {
     routeTrends({ get_referral_funnel: 'Admin action failed' });
     await openPage('Money and AI');
     const table = screen.getByRole('region', { name: 'Referrals' });
-    expect(within(table).getByRole('alert').textContent).toBe('This could not be loaded: Admin action failed.');
+    expect(within(table).getByRole('alert').textContent).toBe('This report did not load. Press “Reload”.');
     // anchored: the refusal is found in this same table on the line above
     expect(table.textContent).not.toMatch(/nothing recorded/i);
   });
@@ -95,7 +95,7 @@ describe('the developer page: reads and refusals (what the Trends panel held)', 
     routeTrends({ forged: 'Admin action failed' });
     await act(async () => { fireEvent.change(screen.getByLabelText('Version'), { target: { value: 'aaaaaaaaaa' } }); });
     await waitFor(() => expect(trendCalls().some((b) => b.report === 'forged' && b.filter.version === 'aaaaaaaaaa')).toBe(true));
-    expect((await screen.findByRole('alert')).textContent).toBe('This could not be loaded: Admin action failed.');
+    expect((await screen.findByRole('alert')).textContent).toBe('This report did not load. Press “Reload”.');
   });
 });
 
@@ -120,7 +120,7 @@ describe('UsagePage in the place of the analytics dashboards: tab switch and ref
     routeTrends({ get_usage_report: 'Insufficient privileges' });
     const Page = (await import('../../src/components/admin/usage/UsagePage.jsx')).default;
     await act(async () => { render(<Page />); });
-    expect((await screen.findAllByText(/could not be loaded: insufficient privileges/i)).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText(/this report did not load/i)).length).toBeGreaterThan(0);
     expect(screen.queryByText(/nothing recorded in this time/i)).toBeNull();
   });
 });

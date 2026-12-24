@@ -93,7 +93,7 @@ import {
 // (applyEvent / undoLastEvent / recordSnapshot / revertToSnapshot /
 // destroySavedSettlement) return this SUPERSET shape. See src/store/actionResult.js
 // for the per-action before/after mapping and the C2/C3 loose-field TODOs.
-import { makeActionResult } from './actionResult.js';
+import { makeActionResult } from './actionResult.js'; import { lineAfter } from './lineAfter.js';
 import { clearSavedSettlementsCache, commitSavedSettlementsHydration } from './savedSettlementsHydration.js';
 import {
   appendEventNarrativeSnapshot,
@@ -666,7 +666,7 @@ export const createSettlementSlice = (set, get) => ({
         timestamp: now,
       };
     });
-    if (persist) persistSaveUpdate(id, persist);
+    if (persist) lineAfter(persistSaveUpdate(id, persist), get, id, { act: 'remove', of: 'destroyed' }); // CHRONICLE 1: a line of the maker's log
     // Track K §C2 — ActionResult envelope. `receipts` carries an 'event'
     // Receipt derived from the DESTROY_SETTLEMENT eventLog entry this action
     // appended to the save's log. No current consumer reads the return, so both

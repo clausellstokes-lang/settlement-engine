@@ -107,6 +107,14 @@ describe('JOIN CURES 1 unit 1: the supply tables stay off the first page (source
     expect(READERS.filter((r) => eagerRel.has(r) && !ADMITTED.has(r)), 'supply readers in the eager graph (an eager reader drags its tables into `data`)').toEqual([]);
   });
 
+  it('the account of goods and services (2026-12-24) stays off the first page: its tables, and the six files that read them', () => {
+    const own = ['src/data/goodsTable.js', 'src/data/serviceInputs.js', 'src/data/crisisServices.js',
+      ...['settlePrices', 'servicePrices', 'priceReasons', 'supplyMarks', 'goodsAccount', 'goodsTownInputs', 'resourceState'].map((f) => `src/domain/supply/${f}.js`)];
+    expect(own.filter((f) => !existsSync(join(ROOT, f))), 'a file that is gone proves nothing').toEqual([]);
+    expect(eagerRel.size).toBeGreaterThan(100);
+    expect(own.filter((f) => eagerRel.has(f))).toEqual([]);
+  });
+
   it('each fingerprint is minted in exactly its own table', () => {
     for (const [table, fp] of Object.entries(FINGERPRINTS)) {
       const hits = srcFiles().filter((f) => readFileSync(f, 'utf-8').includes(fp)).map((f) => relative(ROOT, f).split('\\').join('/'));

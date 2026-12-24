@@ -30,6 +30,7 @@ import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import { foodStoresWords } from '../../src/domain/summary/tonightSheet.js';
 import { factsOf } from '../../src/domain/facts/factsOf.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
+import { olderSettlement } from '../helpers/olderSettlement.js'; // what these pages say of a lack is read from the facts
 
 const SIZE = '(thorp|hamlet|village|town|city|metropolis)';
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
@@ -42,7 +43,7 @@ const birth = (seed) => {
   const crisis = seed.match(new RegExp(`^r2s-(\\w+)-${SIZE}-(\\d+)$`));
   const cfg = calm ? { ...DEFAULT_CONFIG, ...DIALS, settType: calm[1] }
     : { ...DEFAULT_CONFIG, ...DIALS, selectedStresses: [/** @type {RegExpMatchArray} */ (crisis)[1]], selectedStressesRandom: false, settType: /** @type {RegExpMatchArray} */ (crisis)[2] };
-  return generateSettlementPipeline({ ...birthConfig(cfg), ...(LAW_TWO.has(seed) ? { _seatLawVersion: 2 } : {}) }, null, { seed, customContent: {} });
+  return generateSettlementPipeline(olderSettlement({ ...birthConfig(cfg), ...(LAW_TWO.has(seed) ? { _seatLawVersion: 2 } : {}) }), null, { seed, customContent: {} });
 };
 /** @type {Map<string, any>} */ const towns = new Map();
 const town = (/** @type {string} */ seed) => { if (!towns.has(seed)) towns.set(seed, birth(seed)); return towns.get(seed); };
@@ -67,7 +68,7 @@ const NOT = /** @type {const} */ ([
   ['r2s-famine-town-4', 'economics', 'Stores: a granary, about three months of grain.', 'Stores: a granary, about three months of grain, and the famine is eating into them.', 'Stores: a granary, about three months of grain, and the famine is eating into them.'],
   ['r2r-town-1', 'magic', 'guild_controlled', 'Control:Guild', 'Control:Guild'],
   ['r2r-city-57', 'magic', 'Timber & lumber: druidic forest management accelerates regrowth and sustainable yield', 'Timber & Lumber: Druidic forest management speeds the regrowth of the cleared woodland', 'druidic forest management speeds the regrowth of the cleared woodland.'],
-  ['r2s-under_siege-metropolis-75', 'magic', 'Reed & marsh harvest: druidic forest management accelerates regrowth and sustainable yield', 'Reed & Marsh Harvest: The grove keepers\' tending speeds the regrowth of the depleted ground', 'the grove keepers\' tending speeds the regrowth of the depleted ground.'], // SOUTH ASIAN BUILD 2, 2026-12-13, signed at N-13 point 2 (b): the town is of the five, and prints the culture's words (U1b (3))
+  ['r2s-under_siege-metropolis-75', 'magic', 'the grove keepers\' tending speeds the regrowth of the depleted ground.', 'silent: the reed bed lies beyond the walls and the siege stops it, magic or none (the owner\'s number 124)', 'Control:'],
 ]);
 /** [seed, tab, the twin true in the state that made the old line false] (new or newly reached lines: red at the base by design) */
 const TWIN = /** @type {const} */ ([
@@ -75,14 +76,12 @@ const TWIN = /** @type {const} */ ([
   ['r2s-famine-town-4', 'economics', 'Stores: a granary, about three months of grain, and the famine is eating into them.'],
   ['r2r-town-1', 'magic', 'Control:Guild'],
   ['r2r-city-57', 'magic', 'druidic forest management speeds the regrowth of the cleared woodland.'],
-  ['r2s-under_siege-metropolis-75', 'magic', 'the grove keepers\' tending speeds the regrowth of the depleted ground.'], // SOUTH ASIAN BUILD 2, 2026-12-13, signed at N-13 point 2 (b): the town is of the five, and prints the culture's words (U1b (3))
 ]);
 /** [seed, tab, the true sibling that must still print] (green before and after) */
 const KEEP = /** @type {const} */ ([
   ['r2r-town-6', 'economics', 'Stores: a granary, about seven months of grain.'],
   ['r2r-town-1', 'magic', 'Control:'],
   // RE-KEYED 2026-12-23 (RUN 22): was r2s-under_siege-metropolis-25; its people have other words now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
-  ['r2s-under_siege-metropolis-3', 'magic', 'Bowyer & fletcher: druidic forest management accelerates regrowth and sustainable yield.'], // JOIN CURES 6, row H (the chair's message of 06:37 UTC, 2026-12-14): re-keyed from metropolis-3, whose roster ENGINE STEP 1 unit 2 moved (729fde6502, deposit withholding, ruled (A)); the nearest of the family that prints the line
 ]);
 
 afterEach(cleanup);

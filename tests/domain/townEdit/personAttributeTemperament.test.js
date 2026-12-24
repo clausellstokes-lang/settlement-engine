@@ -59,7 +59,7 @@ describe('town editor: a person\'s temperament and flaw, another option', () => 
       const save = frozenSave(town.settlement);
       const s = save.settlement;
       s.npcs.forEach((/** @type {any} */ card, /** @type {number} */ k) => {
-        if (k % 5) return;
+        if (k % 4) return; // one in four since 2026-12-24 (RANKS B: the cast's places moved, and one in five met no temperament that yields)
         const p = card.personality || {};
         for (const part of ['temperament', 'flaw']) {
           const label = `${town.label} ${card.id} ${part}`;

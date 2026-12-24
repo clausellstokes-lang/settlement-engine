@@ -23,7 +23,7 @@ import { powerNameWithArticle, powerVerb } from '../../data/people/powerSentence
 import { defenseFactsOf } from '../defense/defenseFacts.js';
 import { activeCrisisTypes } from '../facts/crisisKind.js';
 import { liveInstitutionNames } from '../facts/liveInstitutionNames.js';
-import { hasInstitution } from '../facts/institutions.js';
+import { hasInstitution } from '../facts/institutions.js'; import { waterOf } from '../facts/water.js';
 import { prosperityLabelOf } from '../prosperityRank.js';
 import { KIND_OF_POWER } from '../../data/governmentGrid.js';
 import { eventOfReason } from './pastReasons.js';
@@ -109,7 +109,7 @@ export function reasonHolds(s, reason) {
     case 'walls': return Boolean(defenseFactsOf(s).hasWalls) || house(/\bcitadel\b/i);
     case 'garrison': return Boolean(defenseFactsOf(s).hasGarrison);
     case 'monsters': return s?.config?.monsterThreat === 'plagued' || raided(s);
-    case 'port': return hasInstitution(s, 'docks') || house(/\bshipyard|\bnavy\b/i);
+    case 'port': return waterOf(s).navigable && (hasInstitution(s, 'docks') || house(/\bshipyard|\bnavy\b/i));
     case 'crossroads': return s?.config?.tradeRouteAccess === 'crossroads';
     case 'wealth': return ['Prosperous', 'Wealthy'].includes(prosperityLabelOf(s?.economicState?.prosperity));
     case 'academy': return stands(GREAT_HOUSES);

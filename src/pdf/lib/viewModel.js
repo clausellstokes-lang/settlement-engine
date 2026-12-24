@@ -37,7 +37,7 @@ import { choiceShown, outlookItemShown } from '../../domain/display/outlookShown
 import { criticalIssuesOf, stressEffectsOf, viabilityIssueText } from '../../domain/display/validationOnPage.js';
 // BAR7-CARDS (2026-11-17): the Outlook's impaired list and a person's house mark, read by the tabs' own leaves.
 import { stressEffectsShown } from '../../domain/display/impairedListShown.js';
-import { rowMarkText } from '../../domain/display/crisisStoppedRow.js';
+import { rowMarkText } from '../../domain/display/supplyShown.js';
 import { summarizeMagic, deriveMagicProfile } from '../../domain/magicProfile.js';
 import { magicRoleBandShown } from '../../domain/display/magicProvisionShown.js';
 import { humanize } from './format.js';
@@ -249,7 +249,7 @@ function summarySlice(active, ai, useAi, aiDailyLife) {
       active: true,
       chips: stress.map(x => ({
         // #29 (STYLE-RULINGS §1(c)): the cover prints the traveller's vantage; the crisis page keeps the full text.
-        icon: x?.icon, label: x?.label, summary: crisisSummaryForSurface(x, s?.name, 'cover', undefined, pickKeyOf(s, s?.name)), hook: crisisHookFor(s, x),
+        icon: x?.icon, label: x?.label, summary: crisisSummaryForSurface(x, s?.name, 'cover', undefined, pickKeyOf(s, s?.name), s), hook: crisisHookFor(s, x),
       })),
     } : { active: false, chips: [] },
     arrivalScene: useAi ? (ai?.arrivalScene || ai?.aiNarrative?.arrivalScene || null) : null,
@@ -305,7 +305,7 @@ function identitySlice(s, canonical = s) {
     dominantRace:   s?.dominantRace || s?.race || null,
     terrain:        terrainPrinted(s?.resourceAnalysis?.terrain || s?.terrain || null),
     layout:         s?.spatialLayout?.layout || null,
-    age:            s?.history?.age || null,
+    age:            s?.history?.age ?? null,
     tradeAccess:    s?.config?.tradeRouteAccess || null,
     governmentType: s?.powerStructure?.governmentType || s?.governmentType || null,
     government: governmentHeadOf(s, { audience: 'owner' })?.government || null,
@@ -354,7 +354,7 @@ function overviewSlice(active, ai, useAi) {
     icon:    x?.icon,
     label:   x?.label,
     // #29 (STYLE-RULINGS §1(c)): the Overview prints the local's vantage; the crisis page keeps the full text.
-    summary: crisisSummaryForSurface(x, s?.name, 'overview', undefined, pickKeyOf(s, s?.name)),
+    summary: crisisSummaryForSurface(x, s?.name, 'overview', undefined, pickKeyOf(s, s?.name), s),
     hook:    crisisHookFor(s, x),
   }));
   const tensions = (s?.history?.currentTensions || []).map(t => ({
@@ -679,7 +679,7 @@ function viabilitySlice(active) {
     // so exclude them here — they must not double-print as apparent defects.
     // READER-R1 ruling 1: the structural validator's rule text never prints on a DM surface.
     structuralViolations:  [],
-    stress:                stress.map(x => ({ label: x?.label || x?.icon, summary: x?.summary, hook: crisisHookFor(s, x) })),
+    stress:                stress.map(x => ({ label: x?.label || x?.icon, summary: pricedText(x?.summary, s), hook: crisisHookFor(s, x) })),
     stressConsequences:    stressConsequences.map(c => outlookItemShown(c)),
     magicDependency:       !!dp?.magicDependency,
     activeMagicChains:     v?.activeMagicChains?.length ? v.activeMagicChains : activeMagicChains,
@@ -700,7 +700,7 @@ function historySlice(active) {
     ? s.settlementReason
     : (s?.settlementReason?.primary || null);
   return {
-    age:                 h.age || null,
+    age:                 h.age ?? null,
     historicalCharacter: h.historicalCharacter || null,
     founding: {
       summary:          h?.founding?.summary || settlementReason || null,
@@ -795,7 +795,6 @@ function npcsSlice(active) {
       title: personShownOf(s, n)?.title || n?.role || n?.presentation || null,
       race: npcRace,
       gender: n?.gender || null,
-      age: n?.age || (n?.physical?.age) || null,
       factionAffiliation: firstPower || n?.faction || n?.category || null,
       factionLabel: factionRefName,
       // THE PEOPLE CAR (PEOPLE-1 CAST, 2026-11-07): the card's house and its ranked powers, the
@@ -1058,3 +1057,4 @@ function tiesInOrder(ties) {
   const run = (/** @type {T[]} */ list) => orderByGroup(list, { nameOf: (t) => t.withName || '', groupOf: (t) => t.kind || '' }).flatMap((g) => g.members);
   return [...run(ties.filter((t) => t.direction === 'own')), ...run(ties.filter((t) => t.direction !== 'own'))];
 }
+import { pricedText } from '../../domain/display/priceLines.js'; // at the end, so no cited line moves

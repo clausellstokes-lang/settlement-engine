@@ -18,7 +18,7 @@ import { institutionDescShown } from '../../domain/display/institutionDescShown.
 import { slugify } from '../../kernel/slugify.js';
 import { SIZE_LABEL } from '../../config/tierFacts.js';
 import { sizeSpan, PEOPLE_LABEL, peopleValue, ALL_SIZES, reasonSentence, takesInSentence, goodImportedSentence, crisisReasonSentence, goodReasonSentence, goodFactSentence, importReasonSentence, importFactSentence } from '../../copy/townFit.js';
-import { TOWN_PAGE_WORDS as W, exportLine, importLine, refusalLine, mayStopLine, goneAlready } from '../../copy/townPages.js';
+import { TOWN_PAGE_WORDS as W, goodTells, refusalLine, mayStopLine, goneAlready } from '../../copy/townPages.js';
 import '../../styles/editKit.css';
 import '../../styles/editKitPage.css';
 import './townPages.css';
@@ -27,17 +27,19 @@ import TownPersonPage from './TownPersonPage.jsx';
 import TownBacksPage from './TownBacksPage.jsx';
 import TownPowersPage from './TownPowersPage.jsx';
 import TownRumoursPage from './TownRumoursPage.jsx'; // RUMOURS EDIT 1
+import TownPlacePage from './TownPlacePage.jsx';
+import TownResourcesPage from './TownResourcesPage.jsx';
 import { institutionGroups, goodGroups, oneRun, saidOnce } from './addingGroups.js';
 import { Names, Told, RedKey } from './AddingNames.jsx';
 import { useTeller } from './useTeller.js';
-import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js';
+import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js'; import { tradeMarkOf } from '../../domain/display/tradeListDisplay.js';
 import { goodListed, heldGoods } from '../../domain/townEdit/goodsListed.js';
 import { reconcileTradeLists } from '../../domain/region/goodsCatalog.js';
 import { useChosenSteps, tellTogether } from './useChosenSteps.js';
 import { rankAddingRows, servicesOfInstitution, isHeldRow } from './addingSearch.js';
 import { institutionFit } from '../../domain/townEdit/institutionFit.js';
 import { heldEntries, heldTold } from './heldNames.js'; import { countPicked } from './pickedNames.js'; // REMOVING 1
-import WhatChanges, { ToldPart, toldOf } from './WhatChanges.jsx';
+import WhatChanges, { toldOf } from './WhatChanges.jsx';
 import { aToZ, crisisName, forItsSize, instName, summary } from './changeSummary.js';
 
 /**
@@ -59,8 +61,8 @@ import { aToZ, crisisName, forItsSize, instName, summary } from './changeSummary
  * THE PAGE CHANGES ITS KIND: IT ADDS AND IT TAKES OUT (REMOVING 1; the owner's words of about 07:56 UTC on 2026-12-22, "the same pages can
  * both add and remove institutions and see the net changes on the side ... It removes anything selected"). The settlement's own names
  * (heldNames.js) stand in the same list and are chosen when the page opens. A press on a name the settlement has takes it out, a press on any
- * other puts it in, a second press takes that press back: each press one step of the working copy. The column names what is put in under
- * "Add" and what is taken out under "Remove", above "What changes", which tells of both together.
+ * other puts it in, a second press takes that press back: each press one step of the working copy. What is taken out keeps a grey blot (the
+ * owner's words of about 05:05 UTC on 2026-12-24); "What changes" tells of both together.
  */
 
 const SIZES = Object.freeze(['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis']);
@@ -103,17 +105,13 @@ function factRows(choice) {
     [PEOPLE_LABEL, typeof people === 'number' ? peopleValue(people) : ''],
     ['Priority', f.priority ? cap(f.priority) : ''],
     // no share and no rank is printed beside these, so each run stands A to Z by the word printed
-    ['Backing', f.backing ? aToZ(f.backing.map((b) => cap(b.archetype))).join(', ') : ''],
+    ['Backs', f.backing ? aToZ(f.backing.map((b) => cap(b.archetype))).join(', ') : ''],
     ['Services', f.services ? aToZ(f.services.map((s) => institutionDisplayName(s))).join(', ') : ''],
     ['Flows into', f.flowsInto ? aToZ(f.flowsInto.map((good) => String(goodNamePrinted(good)))).join(', ') : ''],
   ].filter(([, value]) => value));
 }
 
 export { summary };
-
-/** The names pressed, as the column names them, A to Z: a good with its side, since both sides are one Save. @param {any[]} pressed @param {Map<string, any>} entryOf @param {boolean} held */
-const pressedNames = (pressed, entryOf, held) => aToZ(pressed.map((c) => entryOf.get(c.key)).filter((e) => e && !!e.held === held)
-  .map((e) => (e.side === 'export' ? exportLine(e.name) : e.side === 'import' ? importLine(e.name) : e.name)));
 
 /** Is this added or removed thing the choice itself? The column tells what follows from a choice, never the names the page already shows chosen. */
 const isChoice = (thing, change) => {
@@ -125,6 +123,9 @@ const isChoice = (thing, change) => {
   if (change.kind === 'add-crisis') return thing?.kind === 'crisis' && thing.type === change.type;
   return `add-${thing?.kind}` === change.kind && String(thing.label).toLowerCase() === String(change.label).toLowerCase();
 };
+
+/** The import that stands in an export's way, as a sentence names it. @param {string} label */
+const importNamed = (label) => { const said = String(goodNamePrinted(tradeMarkOf(label).label)); return `${said.charAt(0).toLowerCase()}${said.slice(1)}`; };
 
 /**
  * THE PAGE FOR A KIND: a person's one page (TOWN PAGES 4) for `person` (a new person, from the plus on the NPCs page) and
@@ -141,6 +142,8 @@ function PageOfKind(props) {
   const kind = String(props.kind || '');
   if (kind === 'rumours:add' || kind.startsWith('rumour:')) return <TownRumoursPage {...props} />; // RUMOURS EDIT 1, REMOVING 1: a new rumour, and one rumour from its quill
   if (kind === 'powers') return <TownPowersPage {...props} />; // TOWN SECOND 7, unit 6: the town's powers by name, from the quill on the Power tab
+  if (kind === 'place') return <TownPlacePage {...props} />; // the owner's orders 98 and 99 of 2026-12-24: the settlement itself, from its Overview
+  if (kind === 'resources') return <TownResourcesPage {...props} />; // the same orders: its resources
   if (kind.startsWith('backs:')) return <TownBacksPage {...props} />; // TOWN SECOND 4, STEP 6: who a house backs, from the quill on its Backs line
   return kind === 'person' || kind.startsWith('person:') ? <TownPersonPage {...props} summarize={summary} /> : <AddingPage {...props} />;
 }
@@ -196,7 +199,7 @@ function AddingPage({ kind, saveId, onClose }) {
     // THE LISTS (rows 408, 414 and 422): what can be carried, each good once
     const has = heldGoods(base);
     // AN EXPORT OF WHAT THE SETTLEMENT IMPORTS never enters the exports (row 416): the column says so of its name, which stands in red
-    const barred = (of, r) => of === 'export' && !reconcileTradeLists([r.label], has.imports).length;
+    const barred = (of, r) => (of === 'export' ? has.imports.find((held) => !reconcileTradeLists([r.label], [held]).length) || '' : '');
     const good = (of, r) => ({ key: `${of}:${r.label}`, name: String(goodNamePrinted(r.label)), fits: r.fit.fits && !barred(of, r), barred: barred(of, r), side: of, label: r.label, row: r, change: { kind: `add-${of}`, label: r.label } });
     return [...held, ...other([...goodChoices(base).groups.flatMap((g) => g.rows).filter((r) => goodListed(r.label, 'export', has.exports)).map((r) => good('export', r)),
       ...importChoices().filter((label) => goodListed(label, 'import', has.imports)).map((label) => ({ label, fit: importFit(base, label) })).filter((r) => !r.fit.reasons.some((x) => x.code === 'already-held')).map((r) => good('import', r))])];
@@ -244,6 +247,7 @@ function AddingPage({ kind, saveId, onClose }) {
     const pressed = new Set(chosen.map((c) => c.key));
     return new Set(entries.filter((e) => !!e.held !== pressed.has(e.key)).map((e) => e.key));
   }, [chosen, entries]);
+  const hadKeys = useMemo(() => new Set(entries.filter((e) => e.held).map((e) => e.key)), [entries]);
   const redChosen = chosen.some((c) => entryOf.get(c.key)?.fits === false);
   const refusalOf = (key) => {
     const r = refused[key];
@@ -291,7 +295,7 @@ function AddingPage({ kind, saveId, onClose }) {
     if (kind === 'crisis') return { name, desc: r.note, needs: saidOnce(r.fit.reasons.map((x) => crisisReasonSentence(x, { ...townFacts, crisis: r.type }))), notes: r.hook ? [`${W.atTable} ${r.hook}`] : [], facts: [] };
     if (kind === 'trade') {
       const [reason, fact] = entry.side === 'import' ? [importReasonSentence, importFactSentence] : [goodReasonSentence, goodFactSentence];
-      return { name, needs: saidOnce([...r.fit.reasons.map((x) => reason(x, townFacts)), entry.barred ? goodImportedSentence(town, name) : null]), notes: saidOnce((r.fit.facts || []).map((f) => fact(f, townFacts))), facts: [] };
+      return { name, desc: entry.fits ? goodTells(town, entry.side, false) : null, needs: saidOnce([...r.fit.reasons.map((x) => reason(x, townFacts)), entry.barred ? goodImportedSentence(town, importNamed(entry.barred)) : null]), notes: saidOnce((r.fit.facts || []).map((f) => fact(f, townFacts))), facts: [] };
     }
     return { name, desc: descOf(r), needs: saidOnce(oneLinePerFact(r.fit.reasons, fitContext(r)).map((x) => reasonSentence(x, fitContext(r)))),
       notes: saidOnce([r.required ? W.coreTitle : null, takesInSentence(r.absorbs.takesIn.filter((n) => !n.protected).map((n) => n.name), base, r.name)]), facts: factRows(r) };
@@ -344,7 +348,7 @@ function AddingPage({ kind, saveId, onClose }) {
               {groups.map((g) => (
                 <section key={g.id || 'one-run'} id={g.word ? `tp-class-${slugify(g.id)}` : 'tp-one-run'} data-lk-mark={g.word || heading} className="tp-class">
                   {g.word && <h3 className="tp-class__head">{g.word}</h3>}
-                  <Names entries={g.entries} chosen={chosenKeys} onPress={onPress} says={teller.says} />
+                  <Names entries={g.entries} chosen={chosenKeys} had={hadKeys} onPress={onPress} says={teller.says} />
                 </section>
               ))}
             </div>
@@ -352,14 +356,12 @@ function AddingPage({ kind, saveId, onClose }) {
           <aside className="tp-pick">
             <Told teller={teller} explain={explain} />
             <div className="tp-follows" aria-live="polite">
-              <ToldPart label={W.add} run={pressedNames(chosen, entryOf, false)} data-town-pressed="add" />
-              <ToldPart label={W.remove} run={pressedNames(chosen, entryOf, true)} data-town-pressed="remove" />
               <p className="tp-changes__head">{W.changes}</p>
               {Object.keys(refused).map((key) => <p key={key} className="tp-line" role="status" data-town-refusal={key}>{refused[key].name}: {refusalOf(key)}</p>)}
               {working && <p className="tp-changes__run" role="status" data-town-working="">{W.working}</p>}
               {!count && <p className="tp-changes__run" data-town-nothing-chosen="">{W.nothingChosen}</p>}
               {redChosen && <p className="tp-warning" data-town-may-stop="">{mayStopLine(town)}</p>}
-              {count > 0 && shown && <WhatChanges told={shown} />}
+              {count > 0 && shown && <WhatChanges told={shown} alone={!working && !redChosen && !Object.keys(refused).length} />}
             </div>
           </aside>
         </div>

@@ -20,6 +20,10 @@ import { TOWN_PAGE_WORDS as W } from '../../copy/townPages.js';
 import { crisisName, forItsSize, instName, summary } from '../townPages/changeSummary.js';
 import { rulersMoved } from '../townPages/heldNames.js';
 import { tellTogether } from '../townPages/tellTogether.js';
+import { placeShown } from '../townPages/placeShown.js';
+import { PLACE_PARTS } from '../../domain/changeLog/changeLog.js';
+import { resourceStateOf } from '../../domain/townEdit/placeFit.js';
+import { resourceDisplayName } from '../../domain/display/resourceDisplayName.js';
 
 /**
  * changeLog/changeFacts.js: WHAT A SAVED CHANGE DID, AS FACTS (CHRONICLE 1). From the halves of the one change the bookmark's "Undo" knows
@@ -166,6 +170,24 @@ export function actsOfSteps(half, edits = []) {
         put(`${kind}:${next}`, { act: removes ? 'remove' : 'change', of: kind, ...two });
         break;
       }
+      case 'change-place': {
+        const [was, now] = [before, after].map(placeShown);
+        for (const part of PLACE_PARTS) if (was[part] !== now[part]) {
+          const first = acts.get(`place:${part}`)?.was ?? was[part];
+          if (first === now[part]) acts.delete(`place:${part}`); else acts.set(`place:${part}`, { act: 'change', of: part, was: first, name: now[part] });
+        }
+        break;
+      }
+      case 'change-resource': {
+        const [was, now] = [half.before, after].map((s) => resourceStateOf(s?.config, String(c.key)));
+        const [there, state] = [`resource:${c.key}`, `state:${c.key}`];
+        const thing = /** @type {const} */ ({ of: 'resource', name: resourceDisplayName(String(c.key)) });
+        for (const key of [there, state]) acts.delete(key);
+        if (was === 'none' && now !== 'none') acts.set(there, { act: 'add', ...thing });
+        if (was !== 'none' && now === 'none') acts.set(there, { act: 'remove', ...thing });
+        if (now !== 'none' && now !== (was === 'none' ? 'there' : was)) acts.set(state, { act: 'change', ...thing, other: now });
+        break;
+      }
       default: break;
     }
     before = after;
@@ -208,9 +230,11 @@ export function editsAt(edits, halves, side) {
 /** Everything the maker did with one press. @param {ReadonlyArray<Half>} halves @param {any} row the saved row as it stands now @returns {Act[]} */
 export function actsOf(halves, row) {
   const steps = halves.filter((h) => h.road === 'record').flatMap((h) => actsOfSteps(/** @type {any} */ (h), editsAt(row?.dossier_edits, halves, 'before')));
-  if (steps.length || halves.some((h) => h.road === 'record' && h.steps.length)) return steps;
   const name = halves.find((h) => h.road === 'name');
-  if (name?.road === 'name') return name.before && name.after ? [{ act: 'rename', of: 'town', was: name.before, name: name.after }] : [];
+  const renamed = /** @type {Act[]} */ (name?.road === 'name' && name.before && name.after ? [{ act: 'rename', of: 'town', was: name.before, name: name.after }] : []);
+  // "Change settlement" writes the place and the new name with one press: each keeps its words
+  if (steps.length || halves.some((h) => h.road === 'record' && h.steps.length)) return [...steps, ...renamed];
+  if (name) return renamed;
   const notes = halves.find((h) => h.road === 'notes');
   if (notes?.road === 'notes') {
     const fields = ['aiGuidance', 'dmNotes'].filter((k) => notes.before[/** @type {'dmNotes'} */ (k)] !== notes.after[/** @type {'dmNotes'} */ (k)]);

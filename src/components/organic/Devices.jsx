@@ -1,5 +1,5 @@
 import '../../styles/a11yLazy.css';
-import { curlyNode } from './curlyNode.js';
+import { curlyNode } from './curlyNode.js'; import { townPrinted } from '../../domain/display/townPrinted.js';
 import { Children, useLayoutEffect, useRef } from 'react';
 import { DossierSelf, useDossierEntities } from '../dossier/DossierEntityContext.jsx';
 import Rule from './Rule.jsx';
@@ -626,7 +626,7 @@ export function Verb({ children, launch = false, href = '#', onAction = null, id
   const words = <span className="lk-verb__text">{children}</span>;
   if (!onAction) return <a className={cx('lk-verb', launch && 'lk-verb--launch')} href={href}>{words}</a>;
   const name = id || `verb-${slugify(typeof children === 'string' ? children : String(hint || note || 'verb'), { max: 48 })}`;
-  const parts = [cost && ['cost', cost], note && ['note', note], hint && ['hint', hint]].filter(Boolean);
+  const parts = [cost && ['cost', cost], note && ['note', note], hint && ['hint', typeof hint === 'string' ? townPrinted(hint) : hint]].filter(Boolean);
   const button = (
     <Button className={cx('lk-verb', 'lk-verb--act', launch && 'lk-verb--launch', main && 'lk-verb--main')} style={AS_DRAWN}
       onClick={onAction} disabled={disabled || busy} aria-pressed={pressed} aria-expanded={expanded}

@@ -50,7 +50,7 @@ export const TERRAIN_PLACES = Object.freeze(['today', 'particulars']);
  */
 export const TRANSIT_KEYS = Object.freeze({
   blue: Object.freeze({ mark: null, words: 'Blue: re-exported transit goods' }),
-  dagger: Object.freeze({ mark: '†', words: 're-exported transit goods' }),
+  dagger: Object.freeze({ mark: '†', words: 'Brought in and sold on' }),
 });
 
 /** The one new word the account may print, vetoable by the owner (roadmap 6.4). */

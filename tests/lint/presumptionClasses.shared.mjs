@@ -196,7 +196,9 @@ export const RECORD_FACT_POOLS = Object.freeze([
   { file: 'src/data/economicData.js', pool: 'TRADE_DEPENDENCY_NEEDS', classes: ['resource', 'goods'], reason: 'a house\'s needs: what it would draw on, a want and no presence' },
   { file: 'src/data/supplyLineTables.js', pool: 'UPSTREAM_IMPORT_LABELS', classes: ['goods', 'resource'], reason: 'the good a line buys where its feeder is missing: a want and no presence' }, // the chair's ruling on the stop at W1a (LOOK LEDGER 6, 2026-12-12)
   { file: 'src/data/supplyGoods.js', pool: 'SUPPLY_GOODS', classes: ['goods', 'resource', 'outside', 'plenty'], reason: 'a good\'s own names as today\'s tables write them: the keys by which the record\'s lines resolve to a good; no name is invented (the goods\' join test), and a good stands on a page only where the record places it' }, // the chair's ruling on SUPPLY 2's stop at the walker (2026-12-12)
+  { file: 'src/domain/display/wareNames.js', pool: 'WARE_NAMES', classes: ['goods', 'resource', 'outside', 'plenty', 'iron', 'animals'], reason: 'the noun of a ware, printed only beside what the record\'s own account of goods says of that ware (its price, or the want of it)' },
   { file: 'src/generators/structuralValidator.js', pool: 'FUNDED_EMBATTLED', classes: ['office'], reason: 'printed by settleFundingReasons only where the military gate reads funded (>= 1): "present and paid" is the record\'s own fact' },
+  { file: 'src/domain/display/printedNames.js', pool: 'OTHER_WORDS', classes: ['office'], reason: 'the printed form of an export\'s own name: the key is the line the record holds, written by economicState only where an armed house stands (a garrison, barracks, a professional guard, mercenaries)' }, // the twenty-sixth chair's ruling of 2026-12-24
   { file: 'src/domain/summary/settlementQuickGuide.js', pool: 'scopeAtSize', classes: ['size'], reason: 'scopeAtSize rewrites the phrase for a tiny or small place: the size words it keeps print at a town or larger' },
 ]);
 const recordFactRule = (file, pool, cls) => RECORD_FACT_POOLS.find((r) => r.file === file && pool.split('.')[0] === r.pool && r.classes.includes(cls)) || null;
@@ -453,6 +455,7 @@ export const NOT_PAGE = Object.freeze([
   ['src/components/settlement/eventComposer/', 'the event composer: authoring chrome'],
   ['src/components/HomeHero.jsx', 'the home screen'],
   ['src/components/HowToUse.jsx', 'the how-to screen'],
+  ['src/components/CompendiumPanel.jsx', "the compendium's screen: its one line of prose is the page's description for a search engine (the twenty-sixth chair's ruling of 2026-12-24)"],
   ['src/components/ConfigurationPanel.jsx', 'the generation form: configuration chrome'],
   ['src/components/GenerateWizard.jsx', "the generation form: the wizard's own chrome (the seventeenth chair's ruling T-40, 2026-12-08)"],
   ['src/data/roadmapLedger.js', "the public roadmap's lines, printed on /roadmap alone and in no town's text (the twenty-fifth chair's ruling of 2026-12-22)"],

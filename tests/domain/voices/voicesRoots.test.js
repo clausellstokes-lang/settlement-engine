@@ -9,7 +9,7 @@
  * isolated place has nearly none who came; nothing is written to the record.
  */
 import { beforeAll, describe, expect, it } from 'vitest';
-import { CHILD_AT_MOST, GROWN_AT, OLD_FAMILY_MIN_YEARS, ageLowerOf, ageUpperOf, familyNameOf, rootsLineOf, rootsOf, secretIsPast, yearsAgoWords } from '../../../src/domain/voices/roots.js';
+import { CHILD_AT_MOST, GROWN_AT, OLD_FAMILY_MIN_YEARS, ageLowerOf, ageUpperOf, familyNameOf, rootsLineOf, rootsOf, secretIsPast, whenWords } from '../../../src/domain/voices/roots.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../../helpers/seedFailures.js';
 import { readNameParts } from '../../../src/data/people/nameParts.js';
 
@@ -39,7 +39,8 @@ describe('a person\'s roots (way A: view time, keyed on the town)', () => {
     expect([ageLowerOf('early twenties'), ageLowerOf('mid-thirties'), ageLowerOf('late fifties'), ageLowerOf('seventies'), ageLowerOf('old')])
       .toEqual([20, 34, 57, 70, null]);
     expect([ageUpperOf('early twenties'), ageUpperOf('mid-thirties'), ageUpperOf('late fifties'), ageUpperOf('seventies')]).toEqual([23, 36, 59, 79]);
-    expect([yearsAgoWords(1), yearsAgoWords(11), yearsAgoWords(42), yearsAgoWords(120)]).toEqual(['a year ago', 'eleven years ago', 'forty-two years ago', '120 years ago']);
+    // re-aimed (RANKS A, 2026-12-24: a count of the years of a person's own life tells their age): no count is said
+    expect([whenWords(1), whenWords(2), whenWords(11), whenWords(120)]).toEqual(['not long ago', 'not long ago', 'years ago', 'years ago']);
   });
 
   it('the same person in the same town always has the same roots; nothing is written', () => {
@@ -104,16 +105,17 @@ describe('a person\'s roots (way A: view time, keyed on the town)', () => {
     expect(secretIsPast({ secret: { what: 'Hides a deserter in the lodge\'s back rooms', stakes: 'both will hang' } })).toBe(false);
   });
 
-  it('every told kind has a line; a line that tells years tells the stored years', () => {
+  it('every told kind has a line; a line that tells when one came agrees with the stored years and counts none', () => {
     expectNoSeedFailures(collectSeedFailures(born, ({ seed, s }) => {
       for (const n of s.npcs) {
         const r = rootsOf(s).get(n.id);
         if (!r || r.kind === 'withheld') continue;
         const line = rootsLineOf(s, n);
         expect(line, `${seed} ${n.name} ${r.kind}`).toMatch(/^[A-Z].*\.$/);
-        if (/years? ago/.test(/** @type {string} */ (line))) expect(line).toContain(yearsAgoWords(/** @type {number} */ (r.years)));
+        if (r.kind === 'came-grown' || r.kind === 'came-young') expect(line).toContain(whenWords(/** @type {number} */ (r.years)));
+        expect(line, `${seed} ${n.name}`).not.toMatch(/\d|\b(?:two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\w+ty(?:-\w+)?) years\b/); // anchored: the line is read a line above
       }
-    }), 'every told kind has a line with the stored years');
+    }), 'every told kind has a line that agrees with the stored years');
   });
 
   it('an isolated place has nearly none who came grown', () => {

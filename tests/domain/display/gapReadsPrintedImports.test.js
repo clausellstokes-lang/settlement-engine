@@ -18,10 +18,11 @@ import { DEFAULT_CONFIG } from '../../../src/store/configSlice.js';
 import { configOf } from '../../components/pageCensusWalk.shared.mjs';
 import { resourceGapLines } from '../../../src/domain/display/validationOnPage.js';
 import { importsAsPrinted } from '../../../src/domain/display/tradeListDisplay.js';
+import { olderSettlement } from '../../helpers/olderSettlement.js'; // what these pages say of a lack is read from the facts
 
 /** A gap whose missing good is named in a list. */
 const gapNames = (/** @type {string} */ gap, /** @type {string[]} */ list) => {
-  const m = gap.match(/^No (.+?) (?:reaches|reach) the (.+)\.$/);
+  const m = gap.match(/^Short of (.+?): (.+)\.$/);
   if (!m) return false;
   const text = list.join(', ').toLowerCase();
   return m[1].split(/, | or | and /).some((n) => text.includes(n.toLowerCase()));
@@ -31,7 +32,7 @@ const gapNames = (/** @type {string} */ gap, /** @type {string[]} */ list) => {
 const birth = (seed) => {
   const parts = seed.split('-');
   const size = parts.at(-2); const crisis = seed.startsWith('r2s-') ? parts.slice(1, -2).join('-') : null;
-  return generateSettlementPipeline(configOf({ size, crisis }, DEFAULT_CONFIG, birthConfig), null, { seed, customContent: {} });
+  return generateSettlementPipeline(olderSettlement(configOf({ size, crisis }, DEFAULT_CONFIG, birthConfig)), null, { seed, customContent: {} });
 };
 
 describe('the gap reader reads what trade brings; a need is not an import (pattern 6, F1)', () => {
@@ -40,10 +41,10 @@ describe('the gap reader reads what trade brings; a need is not an import (patte
   // RE-KEYED BY IDENTITY (BIRTH-1, 2026-11-17): the birth now brings clay in for a potter on a connected road no siege
   // shuts (`resourceGenerator.js :: importsBroughtAtBirth`); r2r-city-2's potter is fed. The same claim stands on a census
   // city on no road: r2r-city-20 (its potter's gap `missing`, its line printed, clay a need no trade meets).
-  test('r2r-city-20 (re-keyed from r2r-city-2): "No clay reaches the potter." prints, and clay is a need no trade meets', () => {
+  test('r2r-city-20 (re-keyed from r2r-city-2): "Short of clay: the potter." prints, and clay is a need no trade meets', () => {
     const town = birth('r2r-city-20');
     const gaps = resourceGapLines(town).map((g) => g.impact);
-    expect(gaps).toContain('No clay reaches the potter.');
+    expect(gaps).toContain('Short of clay: the potter.');
     // the record's own reading of the same house
     expect(town.resourceAnalysis.gaps.some((g) => g.institution === 'Potter' && g.kind === 'missing')).toBe(true);
     const { arriving, needed } = importsAsPrinted(town);

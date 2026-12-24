@@ -37,6 +37,7 @@ import { nativeSemanticName } from './content/customContentSemanticAuthority.js'
 // the aiGrounding edge bundle, rebuilt with this change).
 import { deityTemper } from './worldPulse/deityAxes.js';
 import { keepOf, buysLessMagic } from './facts/keep.js';
+import { hasGoodsAccount } from './fortune/fortuneLaw.js';
 
 const MAGIC_LEVEL_VALUES = Object.freeze({
   // Canonical bands the GENERATOR emits (getMagicLevel: 0=none, <=25 low, <=65 medium, else high).
@@ -557,7 +558,8 @@ export function summarizeMagic(settlement, bandShown = (_role, band) => band) {
     `Availability: ${m.availability}.`,
     `Legality: ${m.legality}.`,
     `Control: ${magicFacetShown('institutionalControl', m.institutionalControl)}.`,
-    `Price: ${magicFacetShown('cost', m.cost)}. Risk: ${m.risk}.`,
+    // a settlement that states what its services cost says it there alone
+    hasGoodsAccount(settlement) ? `Risk: ${m.risk}.` : `Price: ${magicFacetShown('cost', m.cost)}. Risk: ${m.risk}.`,
     `Religion: ${magicFacetShown('religiousAcceptance', m.religiousAcceptance)}.`,
     `Uses of magic. Economy: ${inUse('economic')}; Defence: ${inUse('military')}; Healing: ${inUse('medical')}; Infrastructure: ${inUse('infrastructure')}.`,
   ];

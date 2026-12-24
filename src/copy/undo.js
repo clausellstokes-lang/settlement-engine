@@ -7,5 +7,5 @@ export const UNDO_WORDS = Object.freeze({
   /** @param {string} page the page's own name */
   redoOn: (page) => `Redo the last change on ${page}`,
   notUndone: 'This was not undone. Try again.',
-  notRedone: 'This was not brought back. Try again.',
+  notRedone: 'This was not redone. Try again.',
 });

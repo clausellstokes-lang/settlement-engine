@@ -62,7 +62,6 @@ import { EconomicsTab } from '../../src/components/new/tabs/EconomicsTab.jsx';
 import { ViabilityTab } from '../../src/components/new/tabs/ViabilityTab.jsx';
 import { OverviewTab } from '../../src/components/new/tabs/OverviewTab.jsx';
 import SubstrateTab from '../../src/components/new/tabs/SubstrateTab.jsx';
-import MarketPricesSection from '../../src/components/new/tabs/MarketPricesSection.jsx';
 import { PowerSuccessionSection } from '../../src/components/dossier/EngineSections.jsx';
 import SessionMode from '../../src/components/session/SessionMode.jsx';
 import PlotHooksTab from '../../src/components/new/tabs/PlotHooksTab.jsx';
@@ -157,7 +156,6 @@ const TABS = [
   ['Overview', (s) => <OverviewTab settlement={s} />],
   ['Causes', (s) => <SubstrateTab settlement={s} />],
   ['Succession', (s) => <PowerSuccessionSection settlement={s} />],
-  ['MarketPrices', (s) => <MarketPricesSection prices={s.economicState?.marketPrices || { highlight: null, exports: [], imports: [] }} />],
   ['SessionMode', (s) => <SessionMode settlement={s} onClose={() => {}} />],
   // The World group's Daily Life strip (browser pass 3): it prints the readiness band on an
   // anchor fact, and no arm here had ever rendered it.

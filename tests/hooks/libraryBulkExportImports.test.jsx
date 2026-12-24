@@ -6,6 +6,7 @@
 import { describe, test, expect, afterEach, vi } from 'vitest';
 import { renderHook, act, cleanup } from '@testing-library/react';
 import { useLibraryBulkSelect } from '../../src/hooks/useLibraryBulkSelect.js';
+import { buildAccountExport } from '../../src/lib/accountData.js';
 import { validateAccountImport } from '../../src/lib/accountImport.js';
 
 afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
@@ -28,6 +29,23 @@ describe('the chosen settlements\' file', () => {
     const admitted = validateAccountImport(text);
     expect(admitted.ok).toBe(true);
     expect(admitted.value.settlements.map((s) => s.name)).toEqual(['Ashford']);
+  });
+
+  test('holds no change log, and the rest of the settlement\'s state; the account\'s own download keeps the log', async () => {
+    const changeLog = [{ id: 'e1', at: '2026-12-02T10:00:00.000Z', kinds: ['people'], acts: [{ act: 'remove', of: 'person', name: 'Josefine Kern' }], cards: [{ of: 'person', name: 'Josefine Kern', lines: [{ label: 'Secret', words: 'Quietword' }] }] }];
+    saves[0].campaignState = { phase: 'canon', eventLog: [{ id: 'x' }], changeLog };
+    let blob = null;
+    vi.stubGlobal('URL', { createObjectURL: (b) => { blob = b; return 'blob:x'; }, revokeObjectURL: () => {} });
+    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+    const hook = await bulkOver();
+    await act(async () => { hook.result.current.exportBulk(); });
+    const text = await new Promise((resolve) => { const r = new FileReader(); r.onload = () => resolve(r.result); r.readAsText(blob); });
+    expect(JSON.parse(text).settlements[0].campaignState).toEqual({ phase: 'canon', eventLog: [{ id: 'x' }] });
+    expect(text).not.toContain('Quietword'); // anchored: the account's file below holds the same word
+    expect(saves[0].campaignState.changeLog).toBe(changeLog);
+    const own = buildAccountExport({ savedSettlements: saves });
+    expect(own.settlements[0].campaignState.changeLog).toEqual(changeLog);
+    delete saves[0].campaignState;
   });
 
   test('when it cannot be made, the line says so', async () => {

@@ -37,9 +37,9 @@ vi.mock('../../src/store/index.js', () => ({
 
 import HomeHero from '../../src/components/HomeHero.jsx';
 
-/** The visitor's free line: the one <p> that ends "kept in this browser." */
+/** The visitor's free line: the one <p> that ends "kept in this browser for 24 hours." */
 const freeLine = (container) =>
-  Array.from(container.querySelectorAll('p')).find((p) => /kept in this browser\.$/.test(p.textContent));
+  Array.from(container.querySelectorAll('p')).find((p) => /kept in this browser for 24 hours\.$/.test(p.textContent));
 
 // RE-AIMED BY CURES LOOK 3, unit (27) (the chair's words of 10:18 UTC on 2026-12-16, shown to the owner old beside new): the free
 // line is one sentence and the money row's "Pricing" leaves it; the hero's one link is now the note's "Sign in", which opens the
@@ -54,7 +54,7 @@ describe('HomeHero: the visitor\'s free line carries no link; the note\'s "Sign 
     const { container } = render(<HomeHero onSignIn={onSignIn} onNavigate={onNavigate} />);
     const line = freeLine(container);
     expect(line, 'presence control: the free line prints').toBeTruthy();
-    expect(line.textContent).toBe(t('hero.ctaSubline', { n: 1, towns: t('hero.v2.townOne') }));
+    expect(line.textContent).toBe(t('hero.ctaSubline', { n: 1, hours: 24, towns: t('hero.v2.townOne') }));
     expect(line.querySelectorAll('a').length, 'no link in the free line').toBe(0);
     expect(container.querySelector('a[href="/pricing"]'), 'no link to the prices\' page in the hero').toBeNull();
     const links = container.querySelectorAll('a');

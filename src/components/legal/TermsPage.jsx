@@ -60,7 +60,7 @@ export default function TermsPage({ scrollToId = null } = {}) {
       <LegalSection heading="Your account" id="terms-account">
         <LegalP>
           You can forge settlements without an account. Saving them takes one, and so do some other features.
-          When you create an account, you confirm your email address. You may set recovery questions later, in
+          When you create an account with an email address, you confirm that address. You may set recovery questions later, in
           your account, in case you forget your password.
         </LegalP>
         <LegalP>
@@ -176,13 +176,13 @@ export default function TermsPage({ scrollToId = null } = {}) {
         <LegalP>
           Your first narration is free, unless you have chosen a fast model under “AI model” in your account.
           Every other narration spends credits, and you are only charged for narrations you actually receive.
-          If a narration fails, its credit is returned automatically, and you keep any text that had already
+          If a narration fails, its credits are returned automatically, and you keep any text that had already
           arrived.
         </LegalP>
         <LegalP>
-          There are two exceptions. The credit is spent if you leave the page, or your connection is lost, after
+          There are two exceptions. The credits are spent if you leave the page, or your connection is lost, after
           some of the text has arrived, or if the narration reached its end with at least half of it written. If
-          a credit that should come back does not, write to Support and we will correct the charge.
+          credits that should come back do not, write to Support and we will correct the charge.
         </LegalP>
         <h3>Dossier PDF</h3>
         <LegalP>

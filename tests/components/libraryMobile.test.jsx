@@ -118,7 +118,7 @@ describe('LibraryToolbar — mobile filter sheet', () => {
     expect(screen.getByTestId('library-filter-panel')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Needs attention' })).toBeTruthy();
     // The phase lens (a Segmented control) is in the sheet too.
-    expect(screen.getByRole('button', { name: 'Saved' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Not canon' })).toBeTruthy();
   });
 });
 

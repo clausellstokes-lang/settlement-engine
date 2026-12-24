@@ -112,7 +112,7 @@ const CONSUMER_SITES = Object.freeze({
     'src/pdf/sections/Traditions.jsx',
     'src/components/new/tabs/OverviewTab.jsx',
     'src/components/new/tabs/TraditionsTab.jsx',
-    'src/components/new/serviceComponents.jsx',
+    'src/components/new/tabs/ServicesTab.jsx',
     'src/components/settlement/faithPanelModel.js',
   ],
   economyReconcilePass: 'src/generators/steps/economyReconcilePass.js',

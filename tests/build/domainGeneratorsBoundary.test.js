@@ -75,6 +75,8 @@ const domainDir = resolve(repoRoot, 'src/domain');
 // SECOND LIST OF THE SAME DAY (2026-12-22, the last merge): the edit pages as the owner ordered them that afternoon (55ccbf557a), a tie's page
 // (823a4d303a) and a conflict's (e59118fc65) came in after the re-freeze. Every new edge lies inside the two editing folders and asks a writer or
 // a rule of the forge, none restates one; quarrel.js lost its three, for it now asks setQuarrel.js. Each new row bears its reason.
+// THIRD LIST, 2026-12-24 (the ranks, the unity and the crises' wants): every new edge lies inside src/domain/townEdit. A changed settlement's people take
+// their places, their unity and their wants by the very functions that gave a new one its own; none restates one.
 const BASELINE_EDGES = Object.freeze({
   'src/domain/coherence/checkDraftEdit.js': ['../../generators/structuralValidator.js'],
   // QUILLS 2, by its order (2026-12-22): the ready texts of a part are the engine's own sentences, read where a part is edited
@@ -99,23 +101,29 @@ const BASELINE_EDGES = Object.freeze({
   'src/domain/editKit/ready/tension.js': ['../../../generators/history/tensionByMemory.js', '../../../generators/history/troubleHooksOf.js', '../../../generators/historyGenerator.js', '../../../generators/historyTemplate.js'],
   'src/domain/editKit/ready/tie.js': ['../../../generators/power/relationshipArchetypes.js'],
   'src/domain/relationships/neighbourBackLink.js': ['../../generators/crossSettlementConflicts.js'],
-  'src/domain/townEdit/addPerson.js': ['../../generators/generationContext.js', '../../generators/helpers.js', '../../generators/narrativeGenerator.js', '../../generators/npc/factionLeaderSecret.js', '../../generators/npcGenerator.js', '../../generators/npcStructure.js', '../../generators/people/castPowers.js', '../../generators/people/dealingLinesOfTown.js', '../../generators/people/goals.js', '../../generators/people/nameMaker.js', '../../generators/people/poolMap.js', '../../generators/people/rareSecrets.js', '../../generators/people/representatives.js', '../../generators/people/ties.js', '../../generators/tradeCommodity.js'],
+  'src/domain/townEdit/addPerson.js': ['../../generators/generationContext.js', '../../generators/helpers.js', '../../generators/narrativeGenerator.js', '../../generators/npc/factionLeaderSecret.js', '../../generators/npcGenerator.js', '../../generators/npcStructure.js', '../../generators/people/castPowers.js', '../../generators/people/dealingLinesOfTown.js', '../../generators/people/goals.js', '../../generators/people/nameMaker.js', '../../generators/people/poolMap.js', '../../generators/people/rareSecrets.js', '../../generators/people/representatives.js', '../../generators/people/settleStanding.js', '../../generators/people/standing.js', '../../generators/people/ties.js', '../../generators/tradeCommodity.js'],
   'src/domain/townEdit/crimeRule.js': ['../../generators/weightPass.js'],
   'src/domain/townEdit/crisisFit.js': ['../../generators/stressNarrative.js'],
+  // crisisTensions.js: the tension a crisis leaves is named by the forge's own table (`STRESS_TO_TENSION`)
+  'src/domain/townEdit/crisisTensions.js': ['../../generators/history/historyPolicyData.js'],
   'src/domain/townEdit/crownHeir.js': ['../../generators/people/ties.js'],
   'src/domain/townEdit/goodFit.js': ['../../generators/computeActiveChains.js', '../../generators/economy/finishedGoodsDemand.js', '../../generators/economy/nativeEconomicInputs.js', '../../generators/generationContext.js'],
   'src/domain/townEdit/governmentChoose.js': ['../../generators/people/peopleKeyOf.js'],
   // gonePowers.js: the sentence on a power's standing, where it named a power that left, is the one the forge's own writer gives
-  'src/domain/townEdit/gonePowers.js': ['../../generators/power/rosterText.js'],
+  'src/domain/townEdit/gonePowers.js': ['../../generators/people/crisisWants.js', '../../generators/power/rosterText.js'],
   'src/domain/townEdit/heldSeat.js': ['../../generators/power/economyReconciliation.js'],
-  'src/domain/townEdit/houseCrisis.js': ['../../generators/people/castPowers.js'],
+  'src/domain/townEdit/houseCrisis.js': ['../../generators/people/castPowers.js', '../../generators/people/crisisWants.js', '../../generators/people/settleStanding.js'],
   'src/domain/townEdit/houseRemove.js': ['../../generators/people/goals.js', '../../generators/recordBatteryFindings.js'],
-  'src/domain/townEdit/houseWorking.js': ['../../generators/generateSettlementPipeline.js'],
-  'src/domain/townEdit/importFit.js': ['../../generators/computeActiveChains.js', '../../generators/demandProfile.js', '../../generators/economy/finishedGoodsDemand.js', '../../generators/priorityHelpers.js'],
+  'src/domain/townEdit/houseWorking.js': ['../../generators/generateSettlementPipeline.js', '../../generators/people/unity.js'],
+  'src/domain/townEdit/importFit.js': ['../../generators/computeActiveChains.js', '../../generators/demandProfile.js', '../../generators/economy/finishedGoodsDemand.js', '../../generators/people/unity.js', '../../generators/priorityHelpers.js'],
   'src/domain/townEdit/institutionFit.js': ['../../generators/generationContext.js', '../../generators/structuralValidator.js', '../../generators/threatDefensePolicy.js'],
   'src/domain/townEdit/personAttribute.js': ['../../generators/generationContext.js', '../../generators/narrativeGenerator.js', '../../generators/npc/factionLeaderSecret.js', '../../generators/npcGenerator.js', '../../generators/npcStructure.js', '../../generators/people/dealingLinesOfTown.js', '../../generators/people/goals.js', '../../generators/people/poolMap.js', '../../generators/people/rareSecrets.js', '../../generators/people/representatives.js', '../../generators/people/ties.js', '../../generators/powerGenerator.js'],
+  // placesAnew.js: after a change the people's places, the powers' unity and the words that follow from them are worked out by the forge's own hands
+  'src/domain/townEdit/placesAnew.js': ['../../generators/narrativeGenerator.js', '../../generators/people/castPowers.js', '../../generators/people/mintTitles.js', '../../generators/people/settleStanding.js', '../../generators/people/standing.js', '../../generators/people/unity.js'],
+  // placesMade.js: the mark of a maker's own tie or quarrel is the one the forge's ties read (`makersMarkOf`)
+  'src/domain/townEdit/placesMade.js': ['../../generators/people/tiesFollow.js'],
   'src/domain/townEdit/removeEntry.js': ['../../generators/factionDynamics.js', '../../generators/narrative/historyCoherence.js', '../../generators/people/representatives.js'],
-  'src/domain/townEdit/removePerson.js': ['../../generators/narrativeGenerator.js', '../../generators/people/representatives.js', '../../generators/people/ties.js', '../../generators/powerGenerator.js', '../../generators/stressGenerator.js'],
+  'src/domain/townEdit/removePerson.js': ['../../generators/narrativeGenerator.js', '../../generators/people/crisisWants.js', '../../generators/people/representatives.js', '../../generators/people/settleStanding.js', '../../generators/people/ties.js', '../../generators/people/tiesFollow.js', '../../generators/powerGenerator.js', '../../generators/stressGenerator.js'],
   'src/domain/townEdit/rulerChoose.js': ['../../generators/people/representatives.js', '../../generators/power/seatedRoster.js'],
   // setQuarrel.js: a conflict chosen by the maker is worded by the forge's own sentence, issues and hooks, and the note between the two powers follows
   'src/domain/townEdit/setQuarrel.js': ['../../generators/factionDynamics.js', '../../generators/generationContext.js', '../../generators/helpers.js', '../../generators/people/representatives.js', '../../generators/power/conflicts.js'],
@@ -125,7 +133,7 @@ const BASELINE_EDGES = Object.freeze({
   'src/domain/townEdit/typedWords.js': ['../../generators/people/nameMaker.js'],
   'src/domain/townEdit/weightSeam.js': ['../../generators/weightPass.js'],
   'src/domain/townEdit/weightWorking.js': ['../../generators/economy/localSupplyEvidence.js'],
-  'src/domain/townEdit/wordsAnew.js': ['../../generators/narrativeGenerator.js', '../../generators/npcGenerator.js', '../../generators/people/goals.js', '../../generators/people/rareSecrets.js', '../../generators/people/representatives.js'],
+  'src/domain/townEdit/wordsAnew.js': ['../../generators/narrativeGenerator.js', '../../generators/npcGenerator.js', '../../generators/people/crisisWants.js', '../../generators/people/goals.js', '../../generators/people/rareSecrets.js', '../../generators/people/representatives.js'],
   'src/domain/worldPulse/institutionLifecycle.js': ['../../generators/computeActiveChains.js'],
   'src/domain/worldPulse/resourceDynamicsKernel.js': ['../../generators/computeActiveChains.js', '../../generators/terrainHelpers.js'],
 });
@@ -222,7 +230,7 @@ describe('architecture boundary — domain → generators ratchet', () => {
     ).toEqual([]);
   });
 
-  it('baseline is exactly the 44 files and 117 known edges (cardinality guard)', () => {
+  it('baseline is exactly the 47 files and 136 known edges (cardinality guard)', () => {
     // A coarse second lock: even if the per-file diff above were somehow fooled,
     // the total count must match the documented baseline. Lower is fine (cycle
     // shrank); higher means an edge crept in.
@@ -231,7 +239,8 @@ describe('architecture boundary — domain → generators ratchet', () => {
     // BASELINE_EDGES: a changed settlement is forged by the same hands as a new one). 116 since the second list of that day: +16 -3, each
     // new edge named there with its reason; 43 files (setTie.js, setQuarrel.js and powerTie.js came, quarrel.js went).
     // 117 and 44 files since 2026-12-23 (SAMPLE CURES S2): gonePowers.js, named there with its reason.
-    expect(liveCount).toBeLessThanOrEqual(117);
+    // 136 and 47 files since 2026-12-24 (the third list): 19 edges inside src/domain/townEdit, three files new (crisisTensions, placesAnew, placesMade).
+    expect(liveCount).toBeLessThanOrEqual(136);
   });
 
   it('derives its repository root from this module URL, never the working directory', () => {

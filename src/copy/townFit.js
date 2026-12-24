@@ -270,7 +270,7 @@ export function goodReasonSentence(reason, ctx) {
 }
 
 /** AN EXPORT OF WHAT THE SETTLEMENT IMPORTS (row 416): the line in place of the warning and the press. @param {string} townName @param {string} good */
-export const goodImportedSentence = (townName, good) => `${townName} imports ${good}, so it cannot export it.`;
+export const goodImportedSentence = (townName, good) => `${townName} imports ${good}, so it would not normally export this.`;
 
 /**
  * THE SENTENCE OF A TRADE GOOD'S FACT: none of them stops an add.

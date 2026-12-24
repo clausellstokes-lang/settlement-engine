@@ -3,13 +3,10 @@
  * pdfCureInstitutionsStrip.test.jsx — PDF-CURE AR-16 (the fifteenth chair's ruling, 2026-12-04; ACCEPT A STOP-12):
  * THE 06 INSTITUTIONS STRIP PRINTS NO COUNT IT CANNOT READ. The strip printed "Impaired 0 · Degraded 0 · Vulnerable 0"
  * in every PDF: `servicesSlice` counts `inst.status`, a field no birth writes, while the owner's Institutions tab tags
- * each house from its services' chains (`InstitutionsTab.jsx :: houseStatus` over `tabHelpers.js :: computeChainSets`,
- * lifted by `crisisStoppedRow.js :: setsWithMarkedHousesWorse`). Palaiopetra (ACCEPT A w1-town-5) printed 0 / 0 / 0
+ * each house by what it lacks (`domain/display/supplyShown.js`). Palaiopetra (ACCEPT A w1-town-5) printed 0 / 0 / 0
  * beside a tab that marks houses Impaired and Vulnerable.
  *
- * THE FALLBACK (ruling item 2): the tab's reader is the tab's `houseStatus` AND the chain sets of `src/components`, which
- * the print may not import (tests/architecture/layerBoundaries.test.js), with the tab's per-house join beside them: more
- * than one function and its helper to move. So the strip printed "Total N · Categories N" and withheld the three counts;
+ * THE FALLBACK (ruling item 2): the strip printed "Total N · Categories N" and withheld the three counts;
  * row 1539 of the second pass then took the strip out whole: the chapter's first line and its groups' heads say both figures.
  */
 import { beforeAll, describe, expect, test, vi } from 'vitest';
@@ -24,9 +21,7 @@ vi.mock('../../src/store/index.js', () => {
 
 import { Institutions } from '../../src/pdf/sections/Institutions.jsx';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
-import { houseStatus, institutionsWithServices } from '../../src/components/new/tabs/InstitutionsTab.jsx';
-import { computeChainSets } from '../../src/components/new/tabHelpers.js';
-import { setsWithMarkedHousesWorse } from '../../src/domain/display/crisisStoppedRow.js';
+import { rowStateOf } from '../../src/domain/display/supplyShown.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
@@ -50,9 +45,8 @@ const findStrip = (node) => {
 
 /** The houses the owner's tab tags, by tag. @param {any} town */
 function tabTags(town) {
-  const sets = setsWithMarkedHousesWorse(town, computeChainSets(town));
   /** @type {Record<string, number>} */ const out = {};
-  for (const e of institutionsWithServices(town)) { const st = houseStatus(e.services, sets); if (st) out[st.label] = (out[st.label] || 0) + 1; }
+  for (const inst of town.institutions || []) { const state = rowStateOf(town, 'house', inst); if (state) out[state] = (out[state] || 0) + 1; }
   return out;
 }
 

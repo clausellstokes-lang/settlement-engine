@@ -6,7 +6,7 @@ import { BORDER, CARD, FS, INK, SECOND, SP, sans } from '../../theme.js';
 import { useReport } from './UsageData.jsx';
 import { dayAgo, fmtWhen, lastDays } from './usageMath.js';
 
-const ACCOUNTS = [['signed_out', 'Signed out'], ['free', 'Free'], ['cartographer', 'Cartographer'], ['founder', 'Founder']];
+const ACCOUNTS = [['signed_out', 'Signed out'], ['free', 'Wanderer'], ['cartographer', 'Cartographer'], ['founder', 'Founder']];
 const DEVICES = [['phone', 'Phone'], ['tablet', 'Tablet'], ['desktop', 'Desktop']];
 const SPANS = [7, 30, 90];
 const text = { fontFamily: sans, fontSize: FS.sm, color: INK };
@@ -70,8 +70,9 @@ export default function UsageFilterBar({ choice, onChange, onRefresh }) {
             {versions.rows.filter((v) => v.version && v.version !== 'unknown').map((v) => <option key={v.version} value={v.version}>{v.version} ({fmtWhen(v.first_seen).slice(0, 10)})</option>)}
           </select>
         </label>
-        {versions.error && <span style={{ ...text, color: SECOND }}>The versions could not be loaded.</span>}
-        <Button variant="ghost" size="sm" onClick={onRefresh}>Read again</Button>
+        {versions.error && <span style={{ ...text, color: SECOND }}>The versions did not load.</span>}
+        <span style={{ ...text, color: SECOND }}>Days are in UTC.</span>
+        <Button variant="ghost" size="sm" onClick={onRefresh}>Reload</Button>
       </div>
       <div style={row}>
         <Ticks legend="Account" options={ACCOUNTS} chosen={choice.account} onChange={(account) => onChange({ account })} />

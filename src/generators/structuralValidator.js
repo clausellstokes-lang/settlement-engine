@@ -625,7 +625,7 @@ export const checkStructuralValidity = (institutions, config = {}, stapleWithhel
       violations.push({
         type:        'structural_gap',
         institution: SETTLEMENT_DEFENSE,
-        reason:      `A ${tier} without a garrison or professional guard is indefensible. City-scale settlements require permanent military infrastructure: the walls require someone to man them.`,
+        reason:      `A ${tier} without a garrison or professional guard is indefensible. City-scale settlements require permanent military infrastructure${lowerNames.some((n) => /\bwalls?\b/.test(n)) ? ': the walls require someone to man them' : ''}.`,
         severity:    'error',
       });
     }

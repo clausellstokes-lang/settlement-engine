@@ -34,7 +34,7 @@ function cutAnswer(save, change) {
 }
 
 describe('the book of workings', () => {
-  it('each of the eight kinds: with a book, whole or cut after every working, the answer is the door\'s own', () => {
+  it('each of the ten kinds: with a book, whole or cut after every working, the answer is the door\'s own', () => {
     for (const [settlement, change] of everyKind(town)) {
       const save = savedRow(settlement);
       const own = JSON.stringify(applyTownChange(save, change));
@@ -69,11 +69,13 @@ describe('the book of workings', () => {
     const may = /** @type {any} */ (quarrelChoices(famine, id));
     const about = may.kinds.find((/** @type {any} */ k) => k.fits && k.key !== may.about).key;
     const theirs = must(famine, { kind: 'set-quarrel', id, from: may.from, to: may.to, about });
+    const parties = theirs.powerStructure.conflicts.map((/** @type {any} */ c) => c.parties);
+    expect(parties, 'the premise: one conflict, and a party of it leaves with the institution').toEqual([[expect.any(String), 'Artisans']]);
     const [save, change] = [savedRow(theirs), { kind: 'remove-institution', name: 'Charcoal burner' }];
     const own = /** @type {any} */ (applyTownChange(save, change));
     const { conflicts, factions } = own.town.settlement.powerStructure;
     expect(factions.map((/** @type {any} */ f) => f.faction)).not.toContain('Artisans'); // anchored: a party of the conflict that stands
-    expect(conflicts.map((/** @type {any} */ c) => c.parties)).toEqual([['Elders', 'Artisans']]);
+    expect(conflicts.map((/** @type {any} */ c) => c.parties)).toEqual(parties); // the other party moved with the ties' ranks (RANKS C), so it is read from the record
     expect(JSON.stringify(withWorkings([], () => true, () => applyTownChange(save, change)).answer)).toBe(JSON.stringify(own));
     expect(JSON.stringify(cutAnswer(save, change).answer)).toBe(JSON.stringify(own));
   }, 60_000);

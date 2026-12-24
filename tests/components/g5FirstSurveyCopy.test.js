@@ -94,7 +94,7 @@ describe('G5 first-survey framing — OverviewTab', () => {
     expect(src).not.toMatch(/SECTION_HELP/); // anchored: same source as the toMatch above
     expect(src).not.toMatch(/>Judged at the first survey/); // anchored: the help prop is asserted on this same source one line above
     const copy = read('src/copy/sectionHelp.js');
-    expect(copy).toMatch(/Food Security is re-judged as your campaign goes on\./); // RE-AIMED (WORDS 2, group B)
+    expect(copy).toMatch(/Food security is re-judged as your campaign goes on\./); // RE-AIMED (WORDS 2, group B)
     expect(src).not.toMatch(/See Viability tab/); // anchored: the same source carries the help prop matched above
   });
 

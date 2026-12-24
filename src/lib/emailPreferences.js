@@ -25,7 +25,7 @@ export const EMAIL_CATEGORIES = Object.freeze([
   {
     id: 'product_updates',
     label: 'Product updates',
-    description: 'Notes when a new feature ships.',
+    description: 'Emails about new features.',
   },
   // EP7 (ruled by message): the "Referral rewards" switch is cut from the list. Its column and every
   // stored value stay; nothing stored changes.

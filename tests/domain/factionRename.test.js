@@ -310,6 +310,7 @@ describe('faction rename — the declared surface set', () => {
       title: `the head of ${OLD}`,
       institution: { kind: 'power', key: OLD, family: null, title: `the head of ${OLD}` },
       memberships: [{ power: OLD, rank: 1, share: 1 }, { power: 'Militia', rank: null, share: 0.2 }],
+      handPlaces: [OLD, 'Militia'], // RANKS (2026-12-24): the powers the maker placed this person in
       // ALLEGIANCE-CAR1 (2026-11-08): the hidden allegiance names the criminal power it answers to (factionRename.js's new surface)
       allegiance: { power: OLD, house: 'Customs House', vector: 'greed', via: 'office', handler: null, share: 0.15, veiled: true, covert: true },
     });
@@ -357,6 +358,8 @@ describe('faction rename — the declared surface set', () => {
       // RUNG1B-F7: the crisis cast. A single crisis is an entry OBJECT, several an ARRAY;
       // this fixture holds the object at `stress` and the array at `stressors`, and the
       // mirror below holds the other two homes, so every declared home is exercised.
+      // RANKS (2026-12-24): what the unity of the power's people moved its figure by
+      townPlaces: { unity: [{ power: OLD, by: 1 }] },
       stress: { type: 'insurgency', cast: castFixture(OLD) },
       stressors: [{ type: 'insurgency', cast: castFixture(OLD) }],
     };

@@ -100,6 +100,19 @@ function graceDays(): number {
 const PROMISED_GRACE_DAYS = 7;
 const DELETION_CONFIRMATION_PHRASE = "CLOSE ACCOUNTS";
 
+/** The day a request filed at `requestedAt` closes the account, as its mail names it. */
+function closingDay(requestedAt: string): string {
+  const day = new Date(requestedAt);
+  day.setUTCDate(day.getUTCDate() + Math.max(graceDays(), PROMISED_GRACE_DAYS));
+  return day.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+}
+
+/** Where a ticket is read and answered. */
+function supportPage(): string {
+  const site = (Deno.env.get("CLIENT_URL") || "https://settlementforge.com").replace(/\/$/, "");
+  return `${site}/account?section=support`;
+}
+
 function errorMessage(err: unknown) {
   return err instanceof Error ? err.message : String(err);
 }
@@ -310,7 +323,8 @@ export async function handleAccountActions(
           `Support ticket ${ticket.ticket_number ?? ""} received`,
           `Your ticket ${ticket.ticket_number ?? ""} is open.\n\n` +
           `Subject: ${subject.trim()}\n\n` +
-          `Replies come by email, and in Account, under Support.`,
+          `Support answers in Account, under Support, and an email tells you when it has.\n\n` +
+          `${supportPage()}\n\nSettlementForge`,
         );
         return json({ success: true, ticket: data, notified });
       }
@@ -505,12 +519,13 @@ export async function handleAccountActions(
               body: JSON.stringify({
                 from: fromEmail,
                 to: [to],
-                subject: "Your account deletion request",
+                subject: "Your SettlementForge account will be deleted",
                 text:
-                  `You asked for your account to be deleted. After a ` +
-                  `${graceDays()}-day grace period it is closed, and your sign-in, ` +
-                  `email address and display name are removed. If this wasn’t you, ` +
-                  `or you change your mind, write to Support before then.`,
+                  `You asked for your SettlementForge account to be deleted. On ` +
+                  `${closingDay(requestedAt)} it is closed, any subscription ends, and your ` +
+                  `sign-in, email address and display name are removed. If this wasn’t you, ` +
+                  `or you change your mind, write to support@settlementforge.com before then.` +
+                  `\n\nSettlementForge`,
               }),
             });
           }

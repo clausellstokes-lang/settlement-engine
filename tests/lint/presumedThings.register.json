@@ -572,11 +572,8 @@
    ["temple", "after-release", "The church wants approval rights over market day activities. The village reeve disagrees.", "e836596fd75d7b87"]
   ],
   "src/data/resourceData.js": [
-   ["bank", "after-release", "Silver, gold, or copper deposits; attracts merchants and banking infrastructure", "09d73cd2d1fd589c"],
    ["docks", "after-release", "Deep Natural Harbour", "d31138a5ed637ae5"],
-   ["guildhall", "after-release", "Adventurers' guild hall", "a7a9600350f63dff"],
-   ["market", "after-release", "High summer pasture for sheep and goats: wool, cheese, and live animals traded at seasonal markets.", "a327f87ddcd4ade4"],
-   ["mill", "after-release", "Fast-flowing sections ideal for water-powered mills; grain and textile processing", "52e8377ea20a353f"]
+   ["guildhall", "after-release", "Adventurers' guild hall", "a7a9600350f63dff"]
   ],
   "src/data/roadsProse.js": [
    ["walls", "after-release", " is back within the walls of ", "315f8e54e068eee9"],
@@ -914,7 +911,6 @@
    ["temple", "after-release", "Parish churches (2-5)", "ca3e978daf7092bf"],
    ["temple", "after-release", "The cathedral bell tower is the first thing visible from this direction.", "b7bd00840f8cb71b"],
    ["temple", "after-release", "The great cathedral's spire is the tallest thing for miles.", "cae87124ccfda956"],
-   ["walls", "after-release", " without a garrison or professional guard is indefensible. City-scale settlements require permanent military infrastruct", "59b587809e82039e"],
    ["walls", "after-release", "City walls and gates", "dea0e5067d854ba9"],
    ["watch", "after-release", "professional city watch", "4fcdf8d8e07451d2"],
    ["watch", "after-release", "Professional city watch", "cc97a267a73f230a"]

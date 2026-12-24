@@ -29,7 +29,12 @@ const ROUTE_WORD = { road: 'Road', river: 'River', port: 'Port', crossroads: 'Cr
 const THREAT_WORD = { heartland: 'Safe heartland', frontier: 'Active frontier', plagued: 'Embattled region' };
 const THEME_WORD = { heroic: 'Heroic', grounded: 'Grounded', grim: 'Grim', custom: 'Custom' };
 const TERRAIN_WORD = { auto: 'From the trade route', plains: 'Farmland', forest: 'Forest', hills: 'Rolling hills', riverside: 'River valley', coastal: 'Coastal', mountain: 'Mountain', desert: 'Desert' };
-const AGE_WORD = { auto: 'Random', new: 'Newly founded', custom: 'Custom years' };
+const AGE_WORD = { auto: 'Random', new: 'Newly founded' };
+/** The typed years as the forge takes them: whole, from 0 to 5,000 (historyGenerator.js resolveSettlementAge). */
+function typedYears(v) {
+  const years = Math.max(0, Math.min(5000, Math.floor(Number(v ?? 0)) || 0));
+  return years === 0 ? AGE_WORD.new : `${years.toLocaleString('en-US')} ${years === 1 ? 'year' : 'years'}`;
+}
 function wordOf(map, v) {
   if (v == null || v === '' || /^random/i.test(String(v))) return humanize(v);
   return map[v] || humanize(v);
@@ -161,7 +166,7 @@ export function buildCloseoutSummary(config = {}, toggles = {}) {
       { label: 'Terrain',            value: wordOf(TERRAIN_WORD, config.terrainOverride || 'auto') },
       { label: 'Cultural tradition', value: config.culture === 'mixed' ? 'Mixed' : (CULTURE_PROFILES[config.culture]?.label || humanize(config.culture)) },
       { label: 'Themes',             value: wordOf(THEME_WORD, config.contentProfile || 'grounded') },
-      { label: 'Age',                value: wordOf(AGE_WORD, config.settlementAgeMode || 'auto') },
+      { label: 'Age',                value: config.settlementAgeMode === 'custom' ? typedYears(config.settlementAgeYears) : wordOf(AGE_WORD, config.settlementAgeMode || 'auto') },
       { label: 'Regional threat',    value: wordOf(THREAT_WORD, config.monsterThreat) },
       { label: 'Magic in the world', value: magicOff ? 'No' : 'Yes' },
       ...picked,

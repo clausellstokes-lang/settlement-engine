@@ -32,6 +32,7 @@ import {
   staticForbiddenRules,
 } from '../../src/domain/aiGrounding.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { FORTUNE_LAW_CONFIG_KEY, GOODS_ACCOUNT_LAW_VERSION } from '../../src/domain/fortune/fortuneLaw.js';
 import {
   magicAvailabilityBands,
   magicLegalityBands,
@@ -218,6 +219,13 @@ describe('buildAiGroundingPayload() — magic section', () => {
     expect(typeof p.magic.cost).toBe('string');
     expect(typeof p.magic.institutionalControl).toBe('string');
     expect(typeof p.magic.religiousAcceptance).toBe('string');
+  });
+
+  it('names no price of magic where the settlement states what its services cost', () => {
+    const own = { ...fixture(), config: { ...fixture().config, magicLevel: 'medium' } };
+    const { cost, ...rest } = buildAiGroundingPayload(own).magic;
+    expect(typeof cost).toBe('string');
+    expect(buildAiGroundingPayload({ ...own, config: { ...own.config, [FORTUNE_LAW_CONFIG_KEY]: GOODS_ACCOUNT_LAW_VERSION } }).magic).toEqual(rest);
   });
 
   it('carries bands ONLY — no contributor prose enters the payload', () => {

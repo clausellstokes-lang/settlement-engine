@@ -64,7 +64,7 @@ export function madePeopleOf(settlement, name) {
 /**
  * THE PERSON'S STEP of a removal: each person made for the institution leaves by TOWN PEOPLE 2's own removal
  * (removePerson.js), in the cast's order, changing the record in place. Its delta and its `left` come back each line
- * as given, but the people's `no_face` line for this institution, which leaves in the same change. A refusal of the
+ * as given, but the people's `no_face` and `lever_empty` lines for this institution, which leaves in the same change. A refusal of the
  * people's removal refuses the change, with its code. `made` defaults to `madePeopleOf` (the editor's own person of an
  * added institution is known by the institution's mark).
  * @param {Rec} settlement @param {string} name @param {Rec[]} [made]
@@ -79,7 +79,8 @@ export function madePersonLeaves(settlement, name, made = madePeopleOf(settlemen
     const r = removePersonKind.apply(settlement, { kind: 'remove-person', id: String(person.id) });
     if (!r.ok) return { ok: false, code: 'code' in r ? r.code : 'refused' };
     delta.push(...r.delta);
-    left.push(...(r.left ?? []).filter((l) => !(l.cause === 'no_face' && l.thing.kind === 'institution' && l.thing.name === name)));
+    left.push(...(r.left ?? []).filter((l) => !(l.cause === 'no_face' && l.thing.kind === 'institution' && l.thing.name === name)
+      && !(l.cause === 'lever_empty' && String(l.where).slice(String(l.where).indexOf(':') + 1) === name)));
   }
   return { ok: true, delta, left };
 }

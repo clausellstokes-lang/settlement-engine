@@ -166,5 +166,7 @@ export function gonePowerLines(kindMade, ended) {
 /** What a step leaves, less what its end put right: a membership of a power that left, a power with nobody of its own. @param {import('./delta.js').LeftLine[]} left @param {Rec} ended @returns {import('./delta.js').LeftLine[]} */
 export function stillLeft(left, ended) {
   const held = new Set(list(ended.npcs).flatMap((p) => list(p.memberships).map((m) => String(m.power))));
-  return left.filter((l) => l.cause === 'membership_power_gone' ? held.has(String(l.where)) : l.cause !== 'power_without_member' || !held.has(String(l.thing?.name)));
+  const stands = new Set(namesOf(ended));
+  return left.filter((l) => l.cause === 'membership_power_gone' ? held.has(String(l.where))
+    : l.cause === 'no_member' ? stands.has(String(l.thing?.name)) : l.cause !== 'power_without_member' || !held.has(String(l.thing?.name)));
 }

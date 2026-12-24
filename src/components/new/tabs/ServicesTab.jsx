@@ -18,48 +18,23 @@ import { drawnAtMount } from '../../../domain/display/stateProse/dossierMounts.j
 import { tierNounFor, weaveBlock } from '../../../domain/display/stateProse/weaveBlock.js';
 import { useEntityFocus } from '../../dossier/useEntityFocus.js';
 import { entityAnchor, entityIdFor, serviceEntityOf } from '../../../domain/dossier/entityLinks.js';
-import { servicesOf, billOf, impactPlanOf, rowOf } from './servicesView.js';
-import { computeChainDepthMap } from '../tabHelpers';
+import { servicesOf, billOf, rowOf } from './servicesView.js';
 
 /**
  * ServicesTab.jsx: THE SERVICES TAB, the organic kit's bill (LOOK HOUSES 2, 2026-12-11), SWITCHED IN PLACE on the owner's
  * word of 2026-12-14 (T-19 of the twentieth chair): the bill took the old tab's path and name, so the lazy table and the
- * router mount it unchanged, and the old tab's code left. `serviceChainDepthMap`, which the dossier search imports, is kept
- * here under its name, its code unchanged. Its reads are in servicesView.js beside it. It spells the tab's one mount id once.
+ * router mount it unchanged, and the old tab's code left. Its reads are in servicesView.js beside it. It spells the tab's one mount id once.
  * THE LINK'S FORM (E-28 point 6): the provider's live link and every mention a desk line links take the look's one
  * constant (`LOOK_LINK_STYLE`). THE BAND (E-29 point 2, as E-53 point 3 corrects it): the criminal services' black band,
  * drawn by the bill's own sheet in the live band's four colours wherever the live tab prints the criminal category.
  *
  * NOTHING OF THIS TAB WAS SHOWN TO THE OWNER, so no form is invented: each category is a fold as the Economics twin carries
  * one (SectionFold, open on first paint as the live category opens); each service an entry as the Institutions twin draws a
- * house (its name the lead-in, its status the clerk's word, its description, its provider's live link and its need
+ * house (its name the lead-in, its state the clerk's word, its description, its provider's live link and its price
  * beneath). The page draws no field of its own: the dossier's one search finds its rows (the owner's word of 02:22 UTC on
  * 2026-12-20, AA-8 point 6). Every part is handed what the live tab hands the same part, field by field (the chair's E-27
  * (P1)).
  */
-
-/**
- * Service -> chain depth lookup from the active chains, keyed by the lower-cased processing
- * institution. Hoisted verbatim from the tab body (BUILD-W2-SEARCH U2, no behaviour change) so
- * the dossier search hands a ServiceItem the same `chainDepth` this tab does.
- * @param {object} settlement
- * @returns {Map<string, number>}
- */
-export function serviceChainDepthMap(settlement) {
-  const chainDepthMap = computeChainDepthMap(settlement);
-  // Build service → chain depth lookup from active chains
-  const serviceChainDepth = new Map();
-  (settlement?.economicState?.activeChains||[]).forEach(chain => {
-    const depth = chainDepthMap.get(chain.chainId) || 1;
-    (chain.processingInstitutions||[]).forEach(inst => {
-      const key = inst.toLowerCase();
-      if (!serviceChainDepth.has(key) || serviceChainDepth.get(key) < depth) {
-        serviceChainDepth.set(key, depth);
-      }
-    });
-  });
-  return serviceChainDepth;
-}
 
 /** DS-SUP-3's position, bound once and spelled once, as the live tab binds it (drawn at two places). */
 const CATALOG_MOUNT = 'services.catalogStanding';
@@ -88,14 +63,14 @@ function BillLines({ mount, rungs, settlementName, tier }) {
 }
 
 /**
- * One service (ServiceItem) as an entry. Handed what the live tab hands its row: the row (its description marked where a
- * crisis stops it), whether it is criminal, the chain sets, the record (for the provider's link), its impact plan.
+ * One service as an entry. Handed what the live tab hands its row: the row (its description marked where a
+ * crisis stops it or it lacks what it needs), the bill's reads of it, the record (for the provider's link).
  * `kind` is the result's category word on the search's list (the live tab's span under the row), else none.
  */
-export function Service({ svc, sets, settlement, impactShown, kind }) {
+export function Service({ svc, reads, settlement, kind }) {
   const entity = serviceEntityOf(svc);
   const { ref: focusRef } = useEntityFocus(entityIdFor('service', entity));
-  const { displayName, desc, provider, isCustom, status, need } = rowOf(svc, sets, impactShown, settlement);
+  const { displayName, desc, provider, isCustom, status, price } = rowOf(svc, reads, settlement);
   return (
     <div ref={focusRef} className="lk-services-at" data-testid="service-row">
       <Entry id={entityAnchor('service', entity)} className="lk-services-entry"
@@ -103,12 +78,7 @@ export function Service({ svc, sets, settlement, impactShown, kind }) {
         word={status} {...(kind !== undefined ? { kind } : {})}>
         {desc && <p>{desc}</p>}
         {provider && <div className="lk-services-provider"><InstitutionLink name={provider} settlement={settlement} style={LOOK_LINK_STYLE} /></div>}
-        {need && (
-          <p className="lk-services-need">
-            <span data-testid="service-need">Needs <strong>{need.resource}</strong>{need.sentence ? '.' : ''}</span>
-            {need.sentence && <>{' '}<span data-testid="service-need-impact" className="lk-i">{need.sentence}</span></>}
-          </p>
-        )}
+        {price && <p className="lk-services-price">{price}</p>}
       </Entry>
     </div>
   );
@@ -116,17 +86,16 @@ export function Service({ svc, sets, settlement, impactShown, kind }) {
 
 /**
  * WHAT THE PAGE HANDS ITS SERVICES' ENTRIES, for one record and one audience: the rows this audience is handed, the bill's
- * reads and the chain sets. The one function the page and the dossier search's results both call, so that a service found
+ * reads. The one function the page and the dossier search's results both call, so that a service found
  * by the search is drawn exactly as this page draws it (the owner's word of about 02:08 UTC on 2026-12-20).
  * @param {any} settlement @param {'owner'|'player'} audience @param {any} [storedServices] the rows as the dossier hands the page
  */
 export function serviceEntriesOf(settlement, audience, storedServices = settlement?.availableServices) {
   const services = servicesOf(settlement, storedServices, audience);
   const hasServices = !!services && Object.values(services).some((v) => v?.length > 0);
-  if (!hasServices) return { services, hasServices, b: null, sets: null };
+  if (!hasServices) return { services, hasServices, b: null };
   const b = billOf(settlement, services);
-  const sets = { impaired: b.impaired, degraded: b.degraded, vulnerable: b.vulnerable, vulnerableNeeds: b.sets.vulnerableNeeds, depReasons: b.sets.depReasons };
-  return { services, hasServices, b, sets };
+  return { services, hasServices, b };
 }
 
 /**
@@ -141,7 +110,7 @@ export function ServicesTab({ services: storedServices, settlement, narrativeNot
   const root = useRef(null);
   const { hasServices } = entries;
   // A FOLD'S STATE, READ FROM THE PAGE: each category is a <details>; its toggle (which does not bubble) is caught on the
-  // way down, so the impact plan below reads the open categories as the live tab's `isOpen` does.
+  // way down, so what is said once a tab reads the open categories as the live tab's `isOpen` does.
   useEffect(() => {
     const el = root.current;
     if (!el) return undefined;
@@ -170,9 +139,8 @@ export function ServicesTab({ services: storedServices, settlement, narrativeNot
   }), [services]);
   if (!hasServices) return <Surface as="article" className="lk-page lk-services-page"><p className="lk-services-line">No services recorded.</p></Surface>;
 
-  const { b, sets } = entries;
+  const { b } = entries;
   const deskProse = economyDeskRead(settlement, { publicDossier, playerView, publicSite: 'economy:services', tier: settlement?.tier, impairedInstitution: b.impairedInstitution });
-  const plan = impactPlanOf(services, b.catOrder, (cat) => !closed.has(cat), sets, b.cmp);
   const failingAgain = b.failingSaidAbove((cat) => !closed.has(cat)); // X-50: a failing house's whole mark once a tab
   const missingWords = b.missing.map((k) => (Ts[k]?.label ? tokenCase(Ts[k].label) : null)).filter(Boolean).join(', ');
 
@@ -192,13 +160,13 @@ export function ServicesTab({ services: storedServices, settlement, narrativeNot
             if (!list?.length) return null;
             const meta = Ts[cat] || { label: cat };
             const cs = b.catStats[cat];
-            const head = <>{tokenCase(meta.label)} ({cs.total}){cs.imp > 0 ? <> <ClerksWord>{cs.imp} disrupted</ClerksWord></> : cs.deg > 0 ? <> <ClerksWord>{cs.deg} reduced</ClerksWord></> : null}</>;
+            const head = <>{tokenCase(meta.label)} ({cs.total}){cs.words && <> <ClerksWord>{cs.words}</ClerksWord></>}</>;
             return (
               <div key={cat} data-cat={cat} className="lk-services-cat">
                 <SectionFold head={head} id={`svc-cat-${cat}`}>
                   {[...list].sort(b.cmp).map((svc, i) => (
                     <React.Fragment key={i}>
-                      <Service svc={b.shown(svc, failingAgain)} sets={sets} settlement={settlement} impactShown={plan.get(svc)?.impactShown || false} />
+                      <Service svc={b.shown(svc, failingAgain)} reads={b} settlement={settlement} />
                       {deskProse.impairedService && b.impairedRow && b.impairedRow.cat === cat && b.impairedRow.svc === svc && (
                         <div data-testid="services-impaired-house-line">
                           <BillLines mount={CATALOG_MOUNT} settlementName={settlement?.name} tier={settlement?.tier} rungs={[deskProse.impairedService]} />

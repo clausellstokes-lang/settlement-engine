@@ -98,6 +98,9 @@ export default function CommandPalette({ onClose }) {
   const savedSettlementsLoaded = useStore((s) => s.savedSettlementsLoaded);
   const setSavedSettlements = useStore((s) => s.setSavedSettlements);
   const authUserId = useStore((s) => s.auth?.user?.id ?? null);
+  // A search says "no" only once the Library is read: whether a reading is under way, and for whom the last one failed.
+  const canRead = useStore((s) => captureSavedSettlementsHydration(s, authUserId) != null);
+  const [failedFor, setFailedFor] = useState(/** @type {string | null} */ (null));
   const [query, setQuery] = useState('');
   const [active, setActive] = useState(0);
   const listId = 'cmdk-results';
@@ -116,13 +119,17 @@ export default function CommandPalette({ onClose }) {
         setSavedSettlements(list || [], hydration);
       })
       .catch(() => {
-        // The palette is optional navigation chrome. The Library owns visible
-        // load errors, so a failed background warm-up leaves current results alone.
+        // A failed reading leaves the current results alone; a search without a hit then says that the Library did not load.
+        if (!cancelled) setFailedFor(authUserId);
       });
     return () => {
       cancelled = true;
     };
   }, [authUserId, savedSettlementsLoaded, setSavedSettlements]);
+
+  const unread = authUserId != null && !savedSettlementsLoaded;
+  const noHit = unread && failedFor === authUserId ? 'palette.libraryFailed'
+    : unread && canRead ? 'palette.libraryLoading' : 'palette.emptyNoMatch';
 
   const items = useMemo(() => buildItems(savedSettlements, authUserId != null), [savedSettlements, authUserId]);
   const q = searchLetters(query).trim();
@@ -257,7 +264,7 @@ export default function CommandPalette({ onClose }) {
           </div>
         ) : q ? (
           <div style={{ padding: `${SP.lg}px ${SP.md}px`, color: BODY, fontFamily: sans, fontSize: FS.sm, lineHeight: 1.5 }}>
-            {t('palette.emptyNoMatch')}
+            {t(noHit)}
           </div>
         ) : null}
       </div>

@@ -147,6 +147,14 @@
   }
 }
 
+/* WHAT IT HAD (the owner's words of about 05:05 UTC on 2026-12-24: "grey ink blot is how people visually tell what changed we had a system"):
+   on a page that changes a settlement, a name it has and that is pressed out or replaced (`data-blot-had`, AddingNames.jsx) keeps its blot in the
+   grey until it is pressed in again. It stands with no pointer near, on a tablet too, so it is outside the pointer's rules; the ink is the
+   button's own, so an ink beside it on the button (crChip.js) yields. In a set of one choice it stands beside the new one, and both keep the
+   calm outline each has alone, so that nothing jumps at the press. */
+.sf-blot[data-blot-had] { --blot-ink: var(--oc-btn-blotgrey) !important; --blot-words: var(--oc-btn-blotgreyink) !important; }
+[data-blot-set]:has([data-blot-had]) .sf-blot { --blot-rx: var(--blot-calm-rx); --blot-ry: var(--blot-calm-ry); --blot-shape: var(--blot-own-calm, var(--blot-calm)); }
+
 /* ==== THE GREY BLOT (BLOT 1; the owner's words of 2026-12-18: "Black means chosen but let's add grey. The point of grey is that
  * black will now also highlight buttons that the mouse pointer is over to also signify that it can be clicked. In such cases,
  * grey is what happens to anything that already is chosen"; the twenty-third chair's six points, Z-5 point 4) ====
@@ -206,6 +214,8 @@
       --sf-link-ink: var(--oc-btn-blotchosenink);
       color: var(--oc-btn-blotchosenink);
     }
+    /* (c) what the page's own thing had and will not have (below): under the pointer it is black again, which is what a press makes it */
+    .sf-blot[data-blot-had]:not(:disabled):hover { --blot-ink: var(--oc-btn-blotchosen) !important; --blot-words: var(--oc-btn-blotchosenink) !important; }
     /* (b) where several may stand chosen at once (`data-blot-each`, REMOVING 1): the grey is the chosen one's under the pointer, and no other's */
     [data-blot-each] .sf-blot[aria-pressed="true"]:not(:disabled):hover::before { background-color: var(--oc-btn-blotgrey); }
     /* (b) the grey: the chosen one of a set while another choice of it is under the pointer */

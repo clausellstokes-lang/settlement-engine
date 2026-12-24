@@ -27,12 +27,12 @@ describe('a campaign under a search', () => {
   });
   test('its delete question counts all four', () => {
     const { container } = folder();
-    fireEvent.click(screen.getByRole('button', { name: 'Delete campaign' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Delete The river campaign' }));
     expect(container.textContent).toContain('Its 4 settlements stay in your Library. This cannot be undone.');
   });
   test('an empty campaign asks without a count, and names the map and events only when it has them', () => {
     const { container } = folder({ allSettlements: [], campaign: { id: 'c1', name: 'x', mapState: {} } });
-    fireEvent.click(screen.getByRole('button', { name: 'Delete campaign' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Delete x' }));
     expect(container.textContent).toContain('Its map and its events are deleted with it. This cannot be undone.');
     // anchored: this file reads words that stand in this same rendering or source, so an empty one reds there.
     expect(container.textContent).not.toContain('settlements stay');

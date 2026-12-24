@@ -21,11 +21,11 @@ const [TOWN, SECOND_TOWN, ANNS_TOWN] = [901, 902, 903].map(id);
 const WORDS = '<p>Come and see my new shop, it opens on Friday.</p>';
 const PLAIN = 'Come and see my new shop, it opens on Friday.';
 const COMMENT = 'Come and see my new shop, it opens on Friday.';
-const REASON = 'If you had a good reason, reply here and tell us.';
-const STILL = "You can't send private messages until Support has looked at it and this ticket is resolved. You still receive messages and can read all of them.";
-const HIDDEN = "Those comments are hidden, and you can't write new ones, until Support has looked at it and this ticket is resolved.";
+const REASON = 'If there was a good reason, reply here.';
+const STILL = "You cannot send private messages until Support resolves this ticket. You still receive messages and can read all of them.";
+const HIDDEN = "Those comments are hidden, and you cannot write new ones, until Support resolves this ticket.";
 const toOne = (n, copy) => `An automatic check found the same private message sent to one person ${n} times within a day.\n\n${STILL}\n\n${REASON}\n\n${copy}`;
-const toMany = (n, copy) => `An automatic check found the same private message sent to ${n} people who hadn't answered you, within a day.\n\n${STILL}\n\n${REASON}\n\n${copy}`;
+const toMany = (n, copy) => `An automatic check found the same private message sent to ${n} people who had not answered you, within a day.\n\n${STILL}\n\n${REASON}\n\n${copy}`;
 const ofComments = (n, copy) => `An automatic check found the same comment posted ${n} times within a day.\n\n${HIDDEN}\n\n${REASON}\n\n${copy}`;
 const GONE = 'The copy of the message has been deleted.';
 
@@ -237,7 +237,7 @@ describe('263: the pause after the same words many times', () => {
       expect(await threadOf(ANN, t.id)).toHaveLength(1);
       for (const staff of [HELPER, STAFF]) {
         const seen = await threadOf(staff, t.id);
-        expect(seen).toMatchObject([opening, { author_role: 'automatic', kind: 'internal_note', visibility: 'internal', body: 'Opened by the automatic check. Resolved or Closed: this person can send private messages again.' }]);
+        expect(seen).toMatchObject([opening, { author_role: 'automatic', kind: 'internal_note', visibility: 'internal', body: 'Opened by the automatic check. Resolved or Closed: this person can send private messages again, and the copy of the message is deleted from this ticket.' }]);
         expect(seen).toHaveLength(2);
         for (const u of CROWD) expect(JSON.stringify(seen).includes(NAME[u]) || JSON.stringify(seen).includes(u) || JSON.stringify(seen).includes(account[u])).toBe(false);
       }
@@ -362,7 +362,7 @@ describe('263: the pause after the same words many times', () => {
       const [t] = await tickets();
       expect(t).toMatchObject({ user_id: ANN, subject: 'Your comments are paused', category: 'gallery', priority: 'high', status: 'new', metadata: { automatic: 'comments' },
         message: ofComments(3, 'The comment:\nCome and see my new shop, @BenOfTheHill: it opens on FRIDAY!') });
-      expect((await threadOf(HELPER, t.id))[1].body).toBe('Opened by the automatic check. Resolved: the hidden comments come back and this person can comment again. Closed: the comments stay hidden and this person can comment again.');
+      expect((await threadOf(HELPER, t.id))[1].body).toBe('Opened by the automatic check. Resolved: the hidden comments come back. Closed: they stay hidden. With either, this person can comment again and the copy of the comment is deleted from this ticket. The first of the two counts: choosing the other later changes nothing.');
       const line = `You can't comment until your ticket ${t.ticket_number} is resolved. It's in your account, under \u201cSupport\u201d.`;
       expect(await code(comment(ANN, 'Hello.'))).toBe(line);
       expect(await code(reply(ANN, other, 'Hello.'))).toBe(line);

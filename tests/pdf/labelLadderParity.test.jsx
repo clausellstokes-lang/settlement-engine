@@ -150,7 +150,7 @@ const SHOUTED_FIELD_NAMES = Object.freeze([
   // Plot-hook source chips. 'NPC' is deliberately in this list and is deliberately NOT a
   // defect — see LADDER_WORDS.
   'NPC', 'CONFLICT', 'UNDERWORLD', 'CRISIS', 'TENSION', 'RELATIONSHIP', 'HISTORY',
-  // The service-row status pill (`serviceComponents.jsx`), whose print twin
+  // The service-row status pill (`supplyShown.js`), whose print twin
   // (`Services.jsx`) already spoke these words while the screen shouted them.
   'IMPAIRED', 'REDUCED',
 ]);
@@ -795,7 +795,7 @@ describe('one fact, two surfaces, two rungs — the per-site arms', () => {
     );
   });
 
-  test('the institutions chapter says IMPAIRED, REDUCED and VULNERABLE at two registers, each correct, and not at the strip', () => {
+  test('the institutions chapter says IMPAIRED and VULNERABLE at two registers, and never REDUCED, each correct, and not at the strip', () => {
     // ⛔ THE SAME CLASS, ONE CHAPTER WIDE. `Institutions` prints these words two ways, and RUNG 2 names its figures:
     //   RUNG 2  the StatStrip's COLUMN NAMES: the strip left the chapter (row 1539).
     //           PDF-CURE AR-16 (the fifteenth chair's ruling, 2026-12-04): the strip's 'Impaired' / 'Degraded' /
@@ -805,10 +805,7 @@ describe('one fact, two surfaces, two rungs — the per-site arms', () => {
     //           below src/components.
     //   RUNG 3  the card's STATUS PILL (Institutions.jsx:~213) — `cap(status)` on
     //           `type.pill`, which declares no transform.
-    //   COUNT   the category header's tags — "1 impaired", "1 reduced", "1 vulnerable",
-    //           lower case inside a phrase. REDUCED lives ONLY here: it is the display
-    //           rename of the `degraded` count, which the StatStrip column still calls
-    //           'Degraded'. The two are different facts wearing one number.
+    //   COUNT   the category header's tags — "1 hampered", "1 vulnerable", lower case inside a phrase.
     // Rungs 2 and 3 print the SAME STRING, so no by-word verdict can separate them. They
     // are separated here by SITE and by CARDINALITY instead.
     const [town] = CASES[1];
@@ -880,19 +877,16 @@ describe('one fact, two surfaces, two rungs — the per-site arms', () => {
         + ' cannot tell which is which, which is why the sites are pinned here.',
       ).toBe(1);
     }
-    // THE COUNT REGISTER, and REDUCED's only home. 'Degraded' names the column; the tag
-    // beside it renames the same number 'reduced' for a reader, in lower case inside a
-    // phrase. Both spellings are deliberate and neither is the other's drift.
-    for (const tag of ['hampered', 'reduced', 'vulnerable']) { // W3: "1 hampered"
+    // THE COUNT REGISTER: a tag in lower case inside a phrase.
+    for (const tag of ['hampered', 'vulnerable']) { // W3: "1 hampered"; "reduced" left the heads (the owner's number 124)
       expect(
         countOf(bothWords, tag),
-        `the category header's "${tag}" count tag is gone — REDUCED in particular lives`
-        + ' nowhere else in this chapter, so losing it loses the word entirely',
+        `the category header's "${tag}" count tag is gone`,
       ).toBe(1);
     }
     expect(
-      countOf(bothWords, 'Reduced'),
-      'REDUCED grew a second, sentence-case register — it is a count tag, not a column name',
+      countOf(bothWords, 'Reduced') + countOf(bothWords, 'reduced'),
+      'REDUCED stands on no page',
     ).toBe(0);
 
     // ── SO THE BY-WORD WALKER COULD JOIN, AND WOULD CONVICT NOTHING ─────────────

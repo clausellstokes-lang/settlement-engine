@@ -1,11 +1,10 @@
 /** Combinations.jsx - "Most common combinations" of the settings: which to put together, and as they came out or as people chose them. */
 import Segmented from '../../primitives/Segmented.jsx';
 import { SP } from '../../theme.js';
-import { useUsage } from './UsageData.jsx';
 import UsageTable from './UsageTable.jsx';
 import { Tick } from './UsageFilterBar.jsx';
 import { FEW_NAME, FIELD_NAMES, TOGETHER, isFew, plain } from './usageMath.js';
-import { NO_DEVICE, span } from './notes.js';
+import { NO_DEVICE } from './notes.js';
 import { valueName } from './valueNames.js';
 
 const WAYS = [{ id: 'out', label: 'As they came out' }, { id: 'chosen', label: 'What people chose' }];
@@ -15,7 +14,6 @@ const printed = (field, value) => (value == null ? 'Left to the forge' : String(
 
 /** @param {{ combos: import('./UsageData.jsx').ReportState, together: { fields: string[], way: 'out'|'chosen' }, onChange: (next: { fields: string[], way: 'out'|'chosen' }) => void }} props held by the tab, so that a change of the bar leaves the ticks */
 export default function Combinations({ combos, together, onChange }) {
-  const { choice } = useUsage();
   const { fields, way } = together;
   const turn = (/** @type {string} */ f) => {
     const next = TOGETHER.filter((k) => (k === f ? !fields.includes(k) : fields.includes(k)));
@@ -24,7 +22,7 @@ export default function Combinations({ combos, together, onChange }) {
   const cell = (/** @type {string} */ field, /** @type {any} */ r) => (isFew(r.code) ? (field === fields[0] ? FEW_NAME : '–') : printed(field, r[field]));
   return (
     <UsageTable id="combinations" heading="Most common combinations" {...combos} sort={{ key: 'n', down: true }} rowKey={(r) => (isFew(r.code) ? 'few' : JSON.stringify(fields.map((f) => r[f])))}
-      note={`${NO_DEVICE} ${span(choice)}`}
+      note={NO_DEVICE}
       controls={(
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: SP.sm, margin: `${SP.xs}px 0` }}>
           <Segmented size="sm" ariaLabel="Combinations" options={WAYS} value={way} onChange={(id) => onChange({ fields, way: id === 'chosen' ? 'chosen' : 'out' })} />

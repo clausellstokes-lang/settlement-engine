@@ -83,6 +83,8 @@ const COMPLIANT_RE = /institutionRoster|_worldPulseInactive/;
 const RUIN_AGNOSTIC_EXEMPT = Object.freeze({
   // SURVEY S-A-2 (2026-11-28): a COPY of every house, ruins included, each carrying the description its page prints; aggregates nothing
   'src/domain/display/printRecord.js': 'display — the print copy of the roster (every house as stored, its description re-answered); no count, no provider read',
+  // THE ACCOUNT OF GOODS (2026-12-24)
+  'src/domain/seat/pricedHousesHere.js': 'withholding lookup (as playersFeedAtRest.js below): drops from a reader\'s copy the stored rows of the houses that copy does not list; it must see every house the copy lists, ruined or standing, as its twin on the server does (migration 264); it counts none and prices nothing; pinned by tests/domain/display/pricedHousesUnsaid.test.js (the ruined house)',
   'src/domain/display/playersFeedAtRest.js': 'withholding lookup (RULED EXEMPT BY THE CHAIR, 2026-12-05) — a file made for players is made from the same record as the players\' page at rest: a WITHHOLDING lookup must see every house the owner\'s record holds, ruined or standing, so that a ruined house\'s name is withheld as a standing one\'s is; pinned by tests/security/playerBookFeedAtRest.test.js (the ruined house)',
   'src/domain/display/institutionDescShown.js': 'name-lookup (RULED EXEMPT BY THE CHAIR, 2026-11-28, the category of impairedListShown.js and edit/pools.js) — S-A-5: finds the roster rows of the houses whose DM-edited description it reads (by catalogue id + name), so a copy of a house prints the DM\'s words; it sums nothing and credits no capacity; it counts a ruined house\'s identity too, which keeps the fail-closed rule (an identity two houses share, ruined or live, answers neither)',
   // ── CURES AFTER 20, R6 (the chair's ruling of 2026-12-20; the town merge's files) ──────────────────────────────────────────────
@@ -98,7 +100,11 @@ const RUIN_AGNOSTIC_EXEMPT = Object.freeze({
   'src/domain/seat/readerFace.js': 'withholding lookup: every house of the record whose name must be kept back on the reader\'s face, ruined or standing; filtering here would keep back less',
   'src/domain/editKit/namesPrinted.js': 'name-lookup: the printed names of the dossier index\'s houses, for finding a name in a text; a ruined house keeps its name in the words too; nothing is counted',
   'src/domain/townEdit/goneWords.js': 'mutation: gives each house\'s description its line without the crisis taken off and writes the whole roster back; counts nothing',
+  'src/domain/townEdit/placesAnew.js': 'explains what the record already holds: compares each institution\'s name and standing before and after a step to say whether the places are worked out again; counts nothing',
   'src/domain/townEdit/namesStanding.js': 'name-lookup: the longer names on the record, as shields, so that "Mill" removed is not found in "Water mill"; a ruined house keeps its name in the words too',
+  // PLACE (the owner's orders 98 and 99 of 2026-12-24): the rows themselves stand through a change of place, ruined ones too
+  'src/domain/townEdit/placeChange.js': 'mutation: keeps the record\'s own rows, ruined ones too, and lays on each the description a birth in the new place gives it; the working itself is workTown\'s; counts nothing',
+  'src/domain/townEdit/placeWords.js': 'mutation: tells the sentences of each row at the new size and writes the whole roster back, ruined ones too; counts nothing',
   // ── delegates: routes the roster through a helper that already filters ──────────
   'src/domain/worldPulse/navalStrength.js': 'delegates — navalLayer.isStanding filters _worldPulseInactive/status',
   'src/domain/worldPulse/tradeWar.js': 'delegates — institutionTolerance.institutionConscience skips !isStandingInstitution',
@@ -186,6 +192,7 @@ const RUIN_AGNOSTIC_EXEMPT = Object.freeze({
   // TAIL-TIES-10 (the chair's ruling T29 (3)): the crime fact's leaf. Its roster reads moved verbatim out of display/defenseDisplay.js
   // (T28), which this walker read as COMPLIANT file-granularly only because it imports liveInstitutions for its Legal row.
   'src/domain/facts/criminalStructureKey.js': 'penalty-side/name-lookup — criminalStructureKeyOf classifies the CRIMINAL structure by roster names (the thieves\' guild / syndicate / smuggling / fence ladder, THIEVES_GUILD_HOUSE) and hands the roster to crimeSignalOf / rivalRingsOf, and ringHousesOf (TAIL-CLOSE-SRC-5, SR5 (a): moved verbatim out of defenseDisplay.js :: ringWithoutSeat) names the same ladder\'s houses for the ring note; it credits no provider capacity. Moved verbatim (T28): it reads ruined rows exactly as the display did before the cut, so whether a ruined criminal house should key the structure is a behaviour question named for the owner, not this move\'s',
+  'src/domain/display/tensionDescriptionShown.js': 'name-lookup: hands the roster to the leaf that puts a house\'s printed name where a check\'s sentence holds its stored one; a ruined house keeps its name in the words too; nothing is counted',
   'src/domain/display/criminalHouseNameShown.js': 'name-lookup: finds the house a listed criminal operation is, on the roster handed in, to print the house\'s own name (row 1452); a ruined house still listed is still that house. Credits no provider capacity',
   // ALLEGIANCE-CAR1 (2026-11-08): the retired corruptionPass's roster read moved here with the deal (J-2), measured.
   'src/domain/people/allegiance.js': 'penalty-side — the allegiance deal reads the roster\'s CRIMINAL houses (isCriminalInstitution) for the corruption climate and organized-crime pressure (drag, not credit), as the retired corruptionPass did through corruption.js, and looks a card\'s house up by name (the handler pool, the `via` mark); it credits no provider capacity',
@@ -737,7 +744,12 @@ describe('ruin-filter roster ratchet (structural-prevention Pattern 2)', () => {
     // a name-lookup), townEdit/pushedPowers.js (81215189b, COMPLIANT), seat/crisisMovesUnsaid.js (b077d8c03, EXEMPT above) and institutions/houseBonds.js (81215189b), which reads the raw
     // roster and is neither: it is NOT exempted here, the arm above stays red on it until its read goes through the ruin filter.
     // DIAL 2 (2026-12-23, the chair's cure b): 150 -> 149, houseBonds.js reads no raw roster now, it asks liveInstitutions. Read from this arm's own failure ("expected 149 to be 150").
-    expect(readers.length).toBe(149);
+    // THE THIRD PASS OF THE WORDS (2026-12-24): 149 -> 150, src/domain/display/tensionDescriptionShown.js (EXEMPT above, a name-lookup).
+    // PLACE (2026-12-24): 150 -> 152, townEdit/placeChange.js and townEdit/placeWords.js (EXEMPT above, mutations).
+    // THE ACCOUNT OF GOODS (2026-12-24): 152 -> 153, seat/pricedHousesHere.js (EXEMPT above). supply/goodsTownInputs.js, supply/settlePrices.js and
+    // supply/supplyMarks.js read no raw roster: each asks liveInstitutions. Read from this arm's own failure.
+    // RANKS (2026-12-24): 153 -> 154, townEdit/placesAnew.js (EXEMPT above).
+    expect(readers.length).toBe(154);
   });
 
   test('exempt honesty: every exempt entry still reads .institutions and is not already compliant', () => {

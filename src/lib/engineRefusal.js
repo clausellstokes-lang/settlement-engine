@@ -101,6 +101,7 @@ const GENERATION_ONLY_REASONS = new Set([REFUSAL_REASONS.ENGINE_UNAVAILABLE]);
  *     unless that sentence is the generation's (`GENERATION_ONLY_REASONS`);
  *   - a refusal for size (`engine_refused` with HTTP 413, whatever its body) says
  *     REROLL_TOO_LARGE, because the general advice to try again is false for it;
+ *   - a session that has ended (HTTP 401 `sign_in_required`) says REROLL_SIGNED_OUT;
  *   - any other failure (another refusal, a reply that cannot be read, the service not
  *     reached, no code at all) says REROLL_FAILED.
  * Kept apart from `engineRefusalOf` on purpose: the size sentence speaks of a re-roll, and the
@@ -112,9 +113,12 @@ export function sectionRerollRefusalOf(error) {
   if (engineAccountInactive(error)) return { reason: REFUSAL_REASONS.ACCOUNT_INACTIVE_REROLL, vars: null };
   const own = engineRefusalOf(error);
   if (own && !GENERATION_ONLY_REASONS.has(own.reason)) return own;
-  const err = /** @type {{ code?: unknown, status?: unknown }|null|undefined} */ (error);
+  const err = /** @type {{ code?: unknown, status?: unknown, serverError?: unknown }|null|undefined} */ (error);
   if (err?.code === 'engine_refused' && err?.status === 413) {
     return { reason: REFUSAL_REASONS.REROLL_TOO_LARGE, vars: null };
+  }
+  if (err?.code === 'engine_refused' && err?.status === 401 && err?.serverError === 'sign_in_required') {
+    return { reason: REFUSAL_REASONS.REROLL_SIGNED_OUT, vars: null };
   }
   return { reason: REFUSAL_REASONS.REROLL_FAILED, vars: null };
 }
@@ -125,7 +129,7 @@ export function sectionRerollRefusalOf(error) {
  * among them as before, so a stale one is cleared as it was. @type {ReadonlyArray<string>}
  */
 export const SECTION_REROLL_REFUSAL_REASONS = Object.freeze([
-  ...ENGINE_REFUSAL_REASONS, REFUSAL_REASONS.REROLL_TOO_LARGE, REFUSAL_REASONS.REROLL_FAILED,
+  ...ENGINE_REFUSAL_REASONS, REFUSAL_REASONS.REROLL_TOO_LARGE, REFUSAL_REASONS.REROLL_FAILED, REFUSAL_REASONS.REROLL_SIGNED_OUT,
   REFUSAL_REASONS.ACCOUNT_INACTIVE_REROLL,
 ]);
 

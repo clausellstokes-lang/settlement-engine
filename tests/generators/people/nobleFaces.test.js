@@ -61,6 +61,9 @@ function missesOf(s, key) {
     if (!power || power === governing || backingArchetypeOf(f) !== 'noble' || isVeiledPower(f)) continue;
     const row = stressPowerRowOf(s, f);
     const first = firstOf(s, power);
+    // RE-AIMED 2026-12-24 (RANKS B): nobody leads two powers, so a body each of whose people leads another has no first and prints its line
+    const members = (s.npcs || []).filter((c) => (c.memberships || []).some((m) => m.power === power));
+    if (!first && members.length && members.every((c) => c.memberships.some((m) => m.rank === 1))) continue;
     if (!first) { out.push(`${key}: ${power} has no one on the page`); continue; }
     const minted = first.institution?.kind === 'power' && first.institution?.key === power;
     if (minted && faceOf(first) !== 'the lord') out.push(`${key}: ${power}'s minted face is "${first.title}"`);

@@ -149,7 +149,7 @@ export function legacyCompendiumTarget(search, hash, customShown = customContent
 // lib/seoCompendium.js (COMPENDIUM_SECTION_META), shared with the prerender.
 const LANDING_META = Object.freeze({
   title: 'Compendium · SettlementForge',
-  desc: 'Every list a settlement is forged from: its sizes, institutions, trade, powers, faiths, crises, and calamities.',
+  desc: 'What a settlement is forged from: its size, land, trade routes, institutions, powers, magic and crises, and what the words on its pages mean.',
 });
 
 export default function CompendiumPanel({ config, standalone=false, routeEntry, routeSection }) {

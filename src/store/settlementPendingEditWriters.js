@@ -12,6 +12,7 @@ import { validateNpcFacet } from '../domain/npc/npcFacetContract.js';
 import { recordCanonFlavorEntryImpl } from './settlementRenameHelpers.js';
 import { nameOf } from '../domain/rulingPower.js';
 import { stampMembershipsVeil, stampVeil } from '../domain/people/cardVeil.js';
+import { handPlacesOf } from '../domain/people/membership.js';
 
 const TABLE_SOURCE = 'table';
 // The CLOSED set of engine events a table record may reach. Closedness is the
@@ -130,6 +131,7 @@ export function applyNpcOp(get, set, edit) {
       const stamped = { ...target };
       if ('institution' in target) stamped.institution = stampVeil(target.institution, state.settlement);
       if ('memberships' in target) stamped.memberships = stampMembershipsVeil(target.memberships, state.settlement);
+      if ('memberships' in target) stamped.handPlaces = handPlacesOf(stamped.memberships); // a place the maker gave stays
       const hasChange = Object.entries(stamped).some(
         ([field, value]) => JSON.stringify(npc[field]) !== JSON.stringify(value),
       );

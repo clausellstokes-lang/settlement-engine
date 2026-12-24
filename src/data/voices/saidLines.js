@@ -81,7 +81,7 @@ export const SAID_LINES = deepFreeze({
     { id: 'SAID.inst.any-crisisunmarked.3', speaker: ['keeper', 'works-there'], slots: ['crisisNoun'],
       versions: {
         welcoming: { text: 'Keeping busy helps take the mind off it.' },
-        transactional: { text: 'Prices have gone up since the {crisisNoun}.' },
+        transactional: { text: 'Prices have gone up since the {crisisNoun}.', needs: ['dear any'] },
         cautious: { text: 'Things could still get worse.' },
         dismissive: { text: 'Just keep working.' },
       } },
@@ -174,16 +174,16 @@ export const SAID_LINES = deepFreeze({
     { id: 'SAID.inst.any-short.8', speaker: ['keeper', 'works-there'], slots: ['good'],
       versions: {
         welcoming: { text: 'An old friend sent some {good} and wouldn\'t take a coin.', cardNot: ['digs or grows its own'] },
-        transactional: { text: 'The price of {good} goes up every time there\'s any to buy.', cardNot: ['digs or grows its own'] },
+        transactional: { text: 'The price of {good} goes up every time there\'s any to buy.', needs: ['dear any', 'prices steady'], cardNot: ['digs or grows its own'] },
         cautious: { text: 'The {good} that does come in isn\'t the best.', cardNot: ['digs or grows its own'] },
-        dismissive: { text: 'Hardly any, and costly.' },
+        dismissive: { text: 'Hardly any, and costly.', needs: ['dear any', 'prices steady'] },
       } },
   ],
   'institution.care-ordinary': [
     { id: 'SAID.inst.care-ordinary.1', speaker: ['keeper', 'works-there'],
       versions: {
         welcoming: { text: 'Rest does more good than most medicine.', card: ['medicine'] },
-        transactional: { text: 'Medicines cost more every season, and people pay late.', card: ['medicine'] },
+        transactional: { text: 'Medicines cost more every season, and people pay late.', needs: ['dear: herbal_remedies'], card: ['medicine'] },
         cautious: { text: 'Rest usually works, if people stay in bed long enough.' },
         dismissive: { text: 'Nobody rests.' },
       } },
@@ -204,7 +204,7 @@ export const SAID_LINES = deepFreeze({
     { id: 'SAID.inst.care-ordinary.4', speaker: ['keeper', 'works-there'],
       versions: {
         welcoming: { text: 'There\'s always someone here to sit with the sick.' },
-        transactional: { text: 'Clean cloths and herbs cost more every season.', card: ['medicine'] },
+        transactional: { text: 'Clean cloths and herbs cost more every season.', needs: ['dear: herbs'], card: ['medicine'] },
         cautious: { text: 'It\'s hard to say which medicines really help.', card: ['medicine'] },
         dismissive: { text: 'Too many to look after.' },
       } },
@@ -264,7 +264,7 @@ export const SAID_LINES = deepFreeze({
     { id: 'SAID.inst.grain-ordinary.2', speaker: ['depends'],
       versions: {
         welcoming: { text: 'When the sacks are full, everyone\'s in a better mood.' },
-        transactional: { text: 'Bread stays at the usual price while the stores hold.', card: ['flour or bread'] },
+        transactional: { text: 'Bread stays at the usual price while the stores hold.', needs: ['prices steady'], card: ['flour or bread'] },
         cautious: { text: 'People glance in at the door to see how much is left.' },
         dismissive: { text: 'Sacks, sacks, sacks.', excludes: ['crisis: hunger', 'crisis: under_siege'] },
       } },
@@ -454,7 +454,7 @@ export const SAID_LINES = deepFreeze({
     { id: 'SAID.inst.market-ordinary.1', speaker: ['keeper', 'works-there'],
       versions: {
         welcoming: { text: 'Regulars get the best of the stock put aside for them.' },
-        transactional: { text: 'Everything costs a little more than it did last season.' },
+        transactional: { text: 'Everything costs a little more than it did last season.', needs: ['dear any', 'prices steady'] },
         cautious: { text: 'People always count their change here, carefully.' },
         dismissive: { text: 'Too noisy. Too crowded.' },
       } },
@@ -767,7 +767,7 @@ export const SAID_LINES = deepFreeze({
     { id: 'SAID.inst.workshop-ordinary.3', speaker: ['keeper', 'works-there'],
       versions: {
         welcoming: { text: 'The neighbours get small repairs for free, for their patience.' },
-        transactional: { text: 'Every order waits on materials that cost more each time.' },
+        transactional: { text: 'Every order waits on materials that cost more each time.', needs: ['dear any'] },
         cautious: { text: 'The materials may not come in time.' },
         dismissive: { text: 'Work starts at dawn and stops at dark.' },
       } },
@@ -775,7 +775,7 @@ export const SAID_LINES = deepFreeze({
       versions: {
         welcoming: { text: 'Customers bring their broken things in like old friends.' },
         transactional: { text: 'Repairs pay less than new work, but they keep the doors open.' },
-        cautious: { text: 'Prices are hard to guess these days.' },
+        cautious: { text: 'Prices are hard to guess these days.', needs: ['dear any'] },
         dismissive: { text: 'Rush jobs, always rush jobs.' },
       } },
     { id: 'SAID.inst.workshop-ordinary.5', speaker: ['keeper', 'works-there'],
@@ -1504,7 +1504,7 @@ export const SAID_LINES = deepFreeze({
     { id: 'SAID.tension.rule.8', speaker: ['anyone'],
       versions: {
         welcoming: { text: 'The old folk tell the young about better times.' },
-        transactional: { text: 'Things cost less under the last ones in charge.' },
+        transactional: { text: 'Things cost less under the last ones in charge.', needs: ['dear any'] },
         cautious: { text: 'The next ones in charge might be no better.' },
         dismissive: { text: 'They\'re all the same.' },
       } },
@@ -1513,7 +1513,7 @@ export const SAID_LINES = deepFreeze({
     { id: 'SAID.tension.threat.1', speaker: ['anyone'],
       versions: {
         welcoming: { text: 'People are checking on their old neighbours, just in case.' },
-        transactional: { text: 'Everyone\'s buying food to store, and prices are climbing.' },
+        transactional: { text: 'Everyone\'s buying food to store, and prices are climbing.', needs: ['dear food'] },
         cautious: { text: 'The news from outside keeps getting worse, if it\'s true.' },
         dismissive: { text: 'Trouble\'s coming, they say.' },
       } },
@@ -1527,7 +1527,7 @@ export const SAID_LINES = deepFreeze({
     { id: 'SAID.tension.threat.3', speaker: ['anyone'],
       versions: {
         welcoming: { text: 'Everyone\'s being kinder than usual, with the news from outside.' },
-        transactional: { text: 'Every rumour from outside sends prices up again.' },
+        transactional: { text: 'Every rumour from outside sends prices up again.', needs: ['dear any'] },
         cautious: { text: 'The danger may be closer than it looks.' },
         dismissive: { text: 'The news only gets worse.' },
       } },
@@ -1587,7 +1587,7 @@ export const SAID_LINES = deepFreeze({
     { id: 'SAID.tension.want.1', speaker: ['anyone'],
       versions: {
         welcoming: { text: 'People still share what little they have.' },
-        transactional: { text: 'Everything that\'s short costs more each week.' },
+        transactional: { text: 'Everything that\'s short costs more each week.', needs: ['dear any'] },
         cautious: { text: 'People keep their baskets covered these days.' },
         dismissive: { text: 'Nothing to buy.' },
       } },
@@ -1927,7 +1927,7 @@ export const SAID_LINES = deepFreeze({
     { id: 'SAID.crisis.siege.1', speaker: ['anyone'],
       versions: {
         welcoming: { text: 'Everyone\'s sharing what\'s left, house to house.' },
-        transactional: { text: 'Every day the stores are lower and the prices higher.' },
+        transactional: { text: 'Every day the stores are lower and the prices higher.', needs: ['dear food'] },
         cautious: { text: 'Nobody says how long the food will last.' },
         dismissive: { text: 'Nothing in. Nothing out.' },
       } },
@@ -2509,14 +2509,14 @@ export const SAID_LINES = deepFreeze({
     { id: 'SAID.person.roots-came-child.1', speaker: ['own-person'],
       versions: {
         welcoming: { text: 'My family brought me here when I was small, and it\'s home now.' },
-        transactional: { text: 'I came here young enough to learn the work from local hands.' },
+        transactional: { text: 'I came here as a child, and learned the work from local hands.' },
         cautious: { text: 'Children who came from elsewhere are still called newcomers years later.' },
-        dismissive: { text: 'Came here young. Stayed.' },
+        dismissive: { text: 'Came here as a child. Stayed.' },
       } },
     { id: 'SAID.person.roots-came-child.2', speaker: ['own-person'],
       versions: {
         welcoming: { text: 'I barely remember anywhere else.' },
-        transactional: { text: 'Coming young meant I learned the place before I learned to bargain.' },
+        transactional: { text: 'Coming as a child meant I learned the place before I learned to bargain.' },
         cautious: { text: 'Some here still ask where I\'m really from.' },
         dismissive: { text: 'Hardly remember before.' },
       } },
@@ -2530,7 +2530,7 @@ export const SAID_LINES = deepFreeze({
     { id: 'SAID.person.roots-came-child.4', speaker: ['own-person'],
       versions: {
         welcoming: { text: 'I grew up here, whatever anyone says about where I was born.' },
-        transactional: { text: 'Arriving young, I owe the place more than it owes me.' },
+        transactional: { text: 'Arriving as a child, I owe the place more than it owes me.' },
         cautious: { text: 'It took years before anyone here trusted my family.' },
         dismissive: { text: 'Close enough to local.' },
       } },
@@ -2862,7 +2862,7 @@ export const SAID_LINES = deepFreeze({
       } },
     { id: 'SAID.person.memory-told.4', speaker: ['own-person'], slots: ['event'],
       versions: {
-        welcoming: { text: 'I was too young to see {event}, but I\'ve heard it told a hundred times.' },
+        welcoming: { text: '{event} was before my time, but I\'ve heard it told a hundred times.' },
         transactional: { text: 'What my family remembers of {event} is mostly what it cost.' },
         cautious: { text: 'My family remembers {event} more darkly than most.' },
         dismissive: { text: 'My elders and their stories of {event}.' },
@@ -2872,7 +2872,7 @@ export const SAID_LINES = deepFreeze({
         welcoming: { text: 'My family were here for {event}, and they never let me forget it.' },
         transactional: { text: 'My family still argues over who did best out of {event}.' },
         cautious: { text: 'Whenever {event} comes up at home, the mood changes.' },
-        dismissive: { text: 'Too young for {event}.' },
+        dismissive: { text: 'Never saw {event}. Before my time.' },
       } },
   ],
   'person.memory-town': [
@@ -2892,7 +2892,7 @@ export const SAID_LINES = deepFreeze({
       } },
     { id: 'SAID.person.memory-town.3', speaker: ['own-person'], slots: ['event'],
       versions: {
-        welcoming: { text: 'The older folk love telling me about {event}.' },
+        welcoming: { text: 'Those who saw it love telling me about {event}.' },
         transactional: { text: 'Everyone here has a story about {event}, and wants me to hear it.' },
         cautious: { text: 'The stories of {event} don\'t all agree.' },
         dismissive: { text: 'Not my story, {event}.' },
@@ -2906,7 +2906,7 @@ export const SAID_LINES = deepFreeze({
       } },
     { id: 'SAID.person.memory-town.5', speaker: ['own-person'], slots: ['event'],
       versions: {
-        welcoming: { text: 'I like hearing the old ones talk about {event}.' },
+        welcoming: { text: 'I like hearing those who saw it talk about {event}.' },
         transactional: { text: 'I\'m told {event} still shapes who trusts whom.' },
         cautious: { text: 'I\'ve learned not to take sides when {event} comes up.' },
         dismissive: { text: 'Old story, {event}.' },
@@ -3454,7 +3454,7 @@ export const SAID_LINES = deepFreeze({
       } },
     { id: 'SAID.person.want-trade.4', speaker: ['own-person'],
       versions: {
-        welcoming: { text: 'I\'d like to pass on what I know to someone younger.' },
+        welcoming: { text: 'I\'d like to pass on what I know to someone new to it.' },
         transactional: { text: 'The better the work, the better the price.' },
         cautious: { text: 'I keep a careful eye on what comes in and goes out.' },
         dismissive: { text: 'Busy. Always.' },
@@ -3892,7 +3892,7 @@ export const SAID_LINES = deepFreeze({
     { id: 'SAID.person.economy-good.3', speaker: ['own-person'],
       versions: {
         welcoming: { text: 'It\'s a good place to live, these days.' },
-        transactional: { text: 'Prices are fair and work is steady.' },
+        transactional: { text: 'Prices are fair and work is steady.', needs: ['prices steady'] },
         cautious: { text: 'Wealth here draws the wrong kind of attention sometimes.' },
         dismissive: { text: 'Good enough.' },
       } },
@@ -3943,7 +3943,7 @@ export const SAID_LINES = deepFreeze({
     { id: 'SAID.person.economy-middling.5', speaker: ['own-person'],
       versions: {
         welcoming: { text: 'There\'s a decent living to be had, for those who want it.' },
-        transactional: { text: 'Prices hold steady, and so do wages.' },
+        transactional: { text: 'Prices hold steady, and so do wages.', needs: ['prices steady'] },
         cautious: { text: 'It wouldn\'t take much to make things hard here.' },
         dismissive: { text: 'It pays. Barely.' },
       } },
@@ -3966,7 +3966,7 @@ export const SAID_LINES = deepFreeze({
     { id: 'SAID.person.economy-hard.3', speaker: ['own-person'],
       versions: {
         welcoming: { text: 'It\'s a struggle, but this place has seen worse.' },
-        transactional: { text: 'Prices are high and work is scarce.' },
+        transactional: { text: 'Prices are high and work is scarce.', needs: ['dear any'] },
         cautious: { text: 'More people are leaving than arriving, I think.' },
         dismissive: { text: 'Hard. That\'s all.' },
       } },
@@ -4010,7 +4010,7 @@ export const SAID_LINES = deepFreeze({
     { id: 'SAID.person.stress-sickness.4', speaker: ['own-person'],
       versions: {
         welcoming: { text: 'We\'ll come through this together.' },
-        transactional: { text: 'Remedies cost twice what they did.' },
+        transactional: { text: 'Remedies cost twice what they did.', needs: ['very dear: herbal_remedies'] },
         cautious: { text: 'I\'ve buried enough this season.' },
         dismissive: { text: 'Too many sick.' },
       } },
@@ -4026,7 +4026,7 @@ export const SAID_LINES = deepFreeze({
     { id: 'SAID.person.stress-hunger.1', speaker: ['own-person'],
       versions: {
         welcoming: { text: 'We share what little we have.' },
-        transactional: { text: 'Food costs more every week.' },
+        transactional: { text: 'Food costs more every week.', needs: ['dear food'] },
         cautious: { text: 'Hunger makes people desperate, and I watch for it.' },
         dismissive: { text: 'Not enough to eat.' },
       } },
@@ -4114,7 +4114,7 @@ export const SAID_LINES = deepFreeze({
     { id: 'SAID.person.stress-fighting.3', speaker: ['own-person'],
       versions: {
         welcoming: { text: 'The fighting will end, and we\'ll rebuild.' },
-        transactional: { text: 'Everything\'s dearer while the fighting goes on.' },
+        transactional: { text: 'Everything\'s dearer while the fighting goes on.', needs: ['dear any', 'prices steady'] },
         cautious: { text: 'I don\'t trust strangers these days, no offence.' },
         dismissive: { text: 'Dangerous times.' },
       } },
@@ -5395,7 +5395,7 @@ export const SAID_LINES = deepFreeze({
     { id: 'SAID.person.likes-table-fish.1', speaker: ['own-person'],
       versions: {
         welcoming: { text: 'Nothing beats fish fresh out of the water.' },
-        transactional: { text: 'Fish is cheap and good.' },
+        transactional: { text: 'Fish is cheap and good.', needs: ['cheap: fish'] },
         cautious: { text: 'Fish keeps us fed when nothing else will.' },
         dismissive: { text: 'Good fish here.' },
       } },
@@ -5483,7 +5483,7 @@ export const SAID_LINES = deepFreeze({
     { id: 'SAID.person.likes-table-grain.3', speaker: ['own-person'],
       versions: {
         welcoming: { text: 'There\'s nothing like warm porridge on a cold morning.' },
-        transactional: { text: 'Grain fills a belly cheaply.' },
+        transactional: { text: 'Grain fills a belly cheaply.', needs: ['cheap: grain'] },
         cautious: { text: 'Grain keeps through a bad winter.' },
         dismissive: { text: 'Porridge. Good.' },
       } },
@@ -5593,7 +5593,7 @@ export const SAID_LINES = deepFreeze({
       } },
     { id: 'SAID.person.dislikes-table-game.3', speaker: ['own-person'],
       versions: {
-        welcoming: { text: 'Wild meat is tough on old teeth.' },
+        welcoming: { text: 'Wild meat is tough on the teeth.' },
         transactional: { text: 'A table that waits on the hunt is a table that waits.' },
         cautious: { text: 'Too much hangs on a good hunt.' },
         dismissive: { text: 'Gamey food.' },
@@ -5704,7 +5704,7 @@ export const SAID_LINES = deepFreeze({
       } },
     { id: 'SAID.person.likes-mix-old.3', speaker: ['own-person'],
       versions: {
-        welcoming: { text: 'There\'s comfort in growing old among people you\'ve known all your life.' },
+        welcoming: { text: 'There\'s comfort in living among people you\'ve known all your life.' },
         transactional: { text: 'Trust is easy where everyone\'s family goes back.' },
         cautious: { text: 'Here, everyone has a past you can check.' },
         dismissive: { text: 'Old families. Steady.' },
@@ -5829,7 +5829,7 @@ export const SAID_LINES = deepFreeze({
       } },
     { id: 'SAID.person.dislikes-mix-came.5', speaker: ['own-person'],
       versions: {
-        welcoming: { text: 'It doesn\'t feel as close as it did when I was young.' },
+        welcoming: { text: 'It doesn\'t feel as close as it once did.' },
         transactional: { text: 'Everything\'s new here, and new isn\'t always better.' },
         cautious: { text: 'A place that changes this much loses its memory.' },
         dismissive: { text: 'Not like it was.' },

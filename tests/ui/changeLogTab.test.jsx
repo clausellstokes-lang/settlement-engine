@@ -33,7 +33,7 @@ const TOWN = { name: 'Cnocmor', npcs: [{ id: 'n1', name: 'Ada Kern' }], institut
 const LOG = () => [
   entry(at(3, 9, 5), [add('institution', 'Mill', { id: 'institution.mill' })]),
   entry(at(5, 15, 45), [{ act: 'remove', of: 'person', id: 'npc.n9', name: 'Josefine Kern' }], { along: { removed: ['Chapel'], ruler: { was: 'Josefine Kern', now: 'Ada Kern' }, pages: ['NPCs', 'Power'] },
-    cards: [{ of: 'person', name: 'Josefine Kern', lines: [{ text: 'Miller' }, { label: 'Wants', text: 'A quiet winter, and the Mill.' }] }] }),
+    cards: [{ of: 'person', name: 'Josefine Kern', lines: [{ words: 'Miller' }, { label: 'Wants', words: 'A quiet winter, and the Mill.' }] }] }),
   entry(at(5, 16, 0), [{ act: 'change', of: 'notes', fields: ['dmNotes'] }]),
 ];
 const save = (/** @type {any} */ over = {}) => ({ id: 's', createdAt: at(1, 8, 30), settlement: TOWN, campaignState: { changeLog: LOG() }, ...over });
@@ -53,7 +53,7 @@ describe('the page', () => {
     const today = new Date();
     expect([from.type, from.value, to.type, to.value]).toEqual(['date', '2026-12-01', 'date', `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`]);
     expect(screen.getAllByRole('button', { pressed: true }).map((b) => b.textContent)).toEqual(['All']);
-    expect([...document.querySelectorAll('.lk-ledger-filters button')].map((b) => b.textContent)).toEqual(['All', 'Institutions', 'Trade goods', 'Crises', 'Powers', 'People', 'Texts']);
+    expect([...document.querySelectorAll('.lk-ledger-filters button')].map((b) => b.textContent)).toEqual(['All', 'Institutions', 'Trade goods', 'Crises', 'Powers', 'People', 'Settlement', 'Texts']);
     fireEvent.change(to, { target: { value: '' } }); // whatever today is
     expect(days()).toEqual(['5 Dec 2026', '3 Dec 2026', '1 Dec 2026']);
     expect(lines()).toEqual([['16:00', 'Changed the DM notes.'], ['15:45', 'Removed Josefine Kern.'], ['09:05', 'Added Mill.'], ['08:30', 'Created the settlement.']]);
@@ -100,6 +100,14 @@ describe('links, and what opens under a line', () => {
     expect(links.map((el) => el.textContent)).toEqual(['Mill']);
     fireEvent.click(links[0]);
     expect(navigate).toHaveBeenCalledWith('institution.mill');
+  });
+  it('what came and what went says each kind once, and a line kept before that reads as it did', () => {
+    const along = { added: ['Ada Kern, Miller', 'Mill', 'Power: Gentry', 'Exports: Cargo barges', 'Fish oil', 'Import: Timber'], removed: ['Barley as an export', 'Chapel'] };
+    draw({ save: save({ campaignState: { changeLog: [entry(at(5, 15, 45), [add('institution', 'Mill')], { along })] } }) });
+    fireEvent.change(screen.getByLabelText('To'), { target: { value: '' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Show' }));
+    expect([...document.querySelectorAll('.lk-changes-more p')].map((p) => p.textContent)).toEqual(
+      ['Also added: Ada Kern, Miller, Mill; Power: Gentry; Exports: Cargo barges, Fish oil; Import: Timber', 'Also removed: Barley as an export, Chapel']);
   });
   it('"Show" opens the kept card, then what came with the change, as plain words; a press on the line does the same', () => {
     draw({ save: save() });

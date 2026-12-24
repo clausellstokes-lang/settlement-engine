@@ -19,7 +19,7 @@ import { factsOf } from '../facts/factsOf.js'; import { guildHouseStands } from 
 import { atomHolds } from '../facts/factVocabulary.js';
 import { powerKindOf } from '../facts/powerKind.js'; // POINT 124b R1: a renamed power's stored guild and estate verdicts
 import { collectPlotHooks } from '../dossier/plotHooks.js';
-import { formatCount } from '../formatNumber.js';
+import { formatCount } from '../formatNumber.js'; import { stabilityPrinted } from '../display/stabilityWords.js';
 // NAMES BUILD 2, unit 2 (CN-4): the seat of government is named through the door, handed the guide's record.
 import { institutionDisplayNameShownIn } from '../display/institutionDisplayNameShown.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
@@ -591,7 +591,7 @@ function seatIntoPhrase(phrase, source) {
 export function governsLine(settlement) {
   const source = settlement && typeof settlement === 'object' ? settlement : {};
   const governing = cleanText(capitalGovernmentName(governmentNameOf(/** @type {Parameters<typeof governmentNameOf>[0]} */ (source)))); // ONE 4: the government, never the power in the seat
-  const stability = cleanText(source.powerStructure?.stability);
+  const stability = cleanText(stabilityPrinted(source.powerStructure?.stability));
   return [governing, stability].filter(Boolean).join(' · ');
 }
 
@@ -1128,7 +1128,7 @@ function composePressure(settlement) {
     : (Array.isArray(settlement.stress) ? settlement.stress : []);
   const stress = stressors.find(Boolean);
   const stressText = cleanText(
-    stress?.summary
+    pricedText(stress?.summary, settlement)
       || stress?.description
       || crisisHookFor(settlement, stress)
       || stress?.label
@@ -1306,3 +1306,4 @@ import { exportsAsPrinted, tradeListsAsPrinted } from '../display/tradeListDispl
 import { capitalGovernmentName } from '../../data/governmentNameAliases.js'; import { governmentNameOf } from '../seat/governmentRecord.js'; // ONE 4: at the end, so no cited line moves
 import { npcGoalShownOf } from '../display/npcInteriorityRead.js'; // FAITH-CURE D-3b: a saved town's crossed goal half withheld; at the end, so no cited line moves
 import { personShownOf } from '../../domain/seat/rulerTitleShown.js'; // R90: the ruler by the official title, never by the trade
+import { pricedText } from '../display/priceLines.js'; // at the end, so no cited line moves

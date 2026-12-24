@@ -36,7 +36,6 @@ import { isolationDeskRead, viabilityVerdictRead } from './viabilityDeskRead.js'
 import { flag } from '../../lib/flags.js';
 import { POWER_BLOC_RUNGS, governanceAccountShipped, powerDeskRead, powerDeskReadings, powerLadderRead, powerLadderRowsOf } from './powerDeskRead.js';
 import { populationTrendBand } from '../../domain/display/trendLens.js';
-import { computeChainSets } from './tabHelpers.js';
 import { isPhantomRecord } from '../../domain/edit/phantoms.js';
 import { publicVeiledRecordOf, toPublicSafe } from '../../domain/display/publicSafe.js';
 import { projectShareVeil, writeShareVeil } from '../../domain/display/galleryVeil.js'; // D-13: the party link's resting veil
@@ -62,7 +61,7 @@ export const PUBLIC_PROSE_SITES = Object.freeze(/** @type {PublicProseSite[]} */
   ['economy:economics', (s, publicDossier, ctx) => economyDeskRead(s, { publicDossier, playerView: true, tier: s?.tier, ...economicsDeskArgs(s), exportsFrom: ctx?.servedRecord, incomeFrom: ctx?.servedRecord })],
   ['economy:services', (s, publicDossier, ctx) => economyDeskRead(s, {
     publicDossier, playerView: true, tier: s?.tier, exportsFrom: ctx?.servedRecord, incomeFrom: ctx?.servedRecord,
-    impairedInstitution: impairedInstitutionOf(s?.availableServices, computeChainSets(s).impaired),
+    impairedInstitution: impairedInstitutionOf(s),
   })],
   ['economy:resources', (s, publicDossier, ctx) => economyDeskRead(s, { publicDossier, playerView: true, tier: s?.tier, exportsFrom: ctx?.servedRecord, incomeFrom: ctx?.servedRecord })],
   ['economy:daily_life', (s, publicDossier, ctx) => economyDeskRead(s, { publicDossier, playerView: true, tier: s?.tier, exportsFrom: ctx?.servedRecord, incomeFrom: ctx?.servedRecord })],
@@ -229,12 +228,12 @@ function liftedRumorRowsOf(settlement, memberOverrides) {
 import { guardLineToShip, withGuardLineShipped } from '../../domain/display/defenseDisplay.js'; // at the END, so no cited line moves
 
 /**
- * A ROSTER IN WHICH NO POWER CARRIES A STANDING, no figure and no word of the old save's shape, prints no power (`printedFigures.js`), so what
+ * A ROSTER IN WHICH NO POWER THE PAGE SHOWS CARRIES A STANDING, no figure and no word of the old save's shape, prints no power (`printedFigures.js`), so what
  * is composed for its page is composed as for a town of no powers. One standing in the roster, a figure or a word, and it is read as it stands.
  * @param {any} town the reader's face of the town @returns {any}
  */
 function withoutStandingless(town) {
   const rows = town?.powerStructure?.factions;
-  if (!Array.isArray(rows) || !rows.length || rows.some((row) => ['number', 'string'].includes(typeof row?.power))) return town;
+  if (!Array.isArray(rows) || !rows.length || rows.some((row) => row?.hidden !== true && ['number', 'string'].includes(typeof row?.power))) return town;
   return { ...town, powerStructure: { ...town.powerStructure, factions: [] } };
 }

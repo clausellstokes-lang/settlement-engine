@@ -73,10 +73,10 @@ const STACK = /** @type {const} */ ({ display: 'flex', flexDirection: 'column', 
 function AccountPanels({ supportOnly }) {
   return (
     <div style={STACK}>
-      <Section heading="User Management"><AdminUsersPanel supportDesk={supportOnly} /></Section>
-      {!supportOnly && <Section heading="Broadcast Messages"><AdminBroadcastPanel /></Section>}
-      {!supportOnly && <Section heading="Gallery Reports"><GalleryModerationPanel /></Section>}
-      <Section heading="Support Queue"><SupportQueuePanel /></Section>
+      <Section heading="Accounts"><AdminUsersPanel supportDesk={supportOnly} /></Section>
+      {!supportOnly && <Section heading="Messages to everyone"><AdminBroadcastPanel /></Section>}
+      {!supportOnly && <Section heading="Reports"><GalleryModerationPanel /></Section>}
+      <Section heading="Support tickets"><SupportQueuePanel /></Section>
     </div>
   );
 }
@@ -89,9 +89,9 @@ function AccountPanels({ supportOnly }) {
 function ServerPanels() {
   return (
     <div style={STACK}>
-      <Section heading="Operational Obligations"><AdminOperationalHealthPanel /></Section>
-      <Section heading="AI Pricing"><AiPricingResyncPanel /></Section>
-      <Section heading="Sim Tuning"><AdminSimTuningPanel /></Section>
+      <Section heading="Deletions, refunds and payments"><AdminOperationalHealthPanel /></Section>
+      <Section heading="AI prices"><AiPricingResyncPanel /></Section>
+      <Section heading="Realm balance"><AdminSimTuningPanel /></Section>
     </div>
   );
 }
@@ -131,9 +131,10 @@ export default function AdminPanel({ onBack }) {
         premiumCount: data?.premiumCount ?? 0,
         totalCredits: data?.totalCredits ?? 0,
       });
-      setStatsError(null);
+      setStatsError(false);
     } catch (e) {
-      setStatsError(e?.message || 'Request failed');
+      console.error('[admin] the figures did not load', e);
+      setStatsError(true);
     }
   }, []);
 
@@ -150,7 +151,7 @@ export default function AdminPanel({ onBack }) {
   if (!isElevated && !supportOnly) {
     return (
       <div style={{ textAlign: 'center', padding: '60px 20px', color: BODY, fontFamily: sans }}>
-        <p style={{ fontSize: FS.lg }}>Access denied. Developer or Admin role required.</p>
+        <p style={{ fontSize: FS.lg }}>Only the SettlementForge team can open this page.</p>
       </div>
     );
   }
@@ -164,11 +165,7 @@ export default function AdminPanel({ onBack }) {
           eyebrow over a serif title with the Back / Refresh actions in the
           corner slot. Refresh re-reads the audited get_stats KPI snapshot. */}
       <PageHeader
-        eyebrow="Operator console"
         title="Admin panel"
-        subtitle={supportOnly
-          ? 'Work the support queue, look up accounts, and read the usage dashboards.'
-          : 'Manage users, credits, and system settings.'}
         actions={(
           <>
             {onBack && (
@@ -177,7 +174,7 @@ export default function AdminPanel({ onBack }) {
               </Button>
             )}
             <Button variant="ghost" size="sm" onClick={fetchStats}>
-              Refresh
+              Reload the figures
             </Button>
           </>
         )}
@@ -189,14 +186,14 @@ export default function AdminPanel({ onBack }) {
           first-scan figure (P4 one focal value). */}
       {stats && (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: SP.md }}>
-          <Stat label="Total Users" value={stats.total} tone={GOLD_TXT} />
-          <Stat label="Premium" value={stats.premiumCount} />
-          <Stat label="Credits Pool" value={stats.totalCredits} />
+          <Stat label="Accounts" value={stats.total} tone={GOLD_TXT} />
+          <Stat label="Cartographer and Founder" value={stats.premiumCount} />
+          <Stat label="Credits on all accounts" value={stats.totalCredits} />
         </div>
       )}
       {statsError && (
         <p role="alert" style={{ margin: 0, fontFamily: sans, fontSize: FS.sm, color: RED }}>
-          The figures could not be loaded: {statsError}
+          The figures did not load. Press “Reload the figures”.
         </p>
       )}
 
@@ -208,10 +205,8 @@ export default function AdminPanel({ onBack }) {
       {isMobile ? (
         <div style={{ marginTop: SP.sm }}>
           <DesktopOnlyGate
-            title="Admin works best on desktop"
-            message={supportOnly
-              ? 'The support console covers the support queue, account lookup, and the usage dashboards. It is dense and needs the room a larger screen gives it. The figures above are a read-only snapshot. Open Admin on desktop to work the queue.'
-              : 'The operator console covers user management, gallery reports, the support queue, AI pricing, and the usage and simulation dashboards. It is dense and needs the room a larger screen gives it. The figures above are a read-only snapshot. Open Admin on desktop to manage users or work the queue.'}
+            title="Open on a wider screen to use the admin panel"
+            message="On a phone you see only the figures above."
           />
         </div>
       ) : (

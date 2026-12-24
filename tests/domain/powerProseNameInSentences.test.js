@@ -54,13 +54,16 @@ const LABEL = /Military\/Guard|Monster Hunters \/ Adventurers|\((?:Senior Line|R
 
 /** seed -> what the town printed at 30b03024f with the label: [goal, quarrel, quarrel hook, standing, crisis note] lines. */
 const TOWNS = {
-  'r2r-town-39': 'goal, quarrel, standing',
+  // RE-AIMED 2026-12-24 (RANKS: the quarrels and the goals follow the places): was r2r-town-39, whose quarrel no longer names the Guard; the lowest that shows all three
+  'r2r-town-15': 'goal, quarrel, standing',
   'r2s-wartime-metropolis-2': 'goal, quarrel, quarrel hook, standing (a war)',
   // RE-KEYED 2026-12-23 (RUN 20; the forge's figures set for the opening), each the lowest of its family whose sentences name the power: was
   // r2r-metropolis-8, goal and quarrel in one town; no r2r-metropolis of 0 to 199 holds claimants now, so the family is the one born
   // with no successor to the seat, and the goal and the quarrel are read in a town each
   'r2s-succession_void-metropolis-27': 'goal (Noble Claimant (Senior Line) / (Reform Line))',
-  'r2s-succession_void-metropolis-156': 'quarrel (Noble Claimant (Senior Line) / (Reform Line))',
+  // RE-AIMED 2026-12-24 (RANKS: a quarrel's two powers follow what the institutions give): was metropolis-156, and the family of the metropolis was searched without finding a
+  // claimant's quarrel; the lowest r2s-succession_void-city that has
+  'r2s-succession_void-city-55': 'quarrel (Noble Claimant (Senior Line) / (Reform Line))',
   'r2r-metropolis-60': 'goal (Crown Creditors (Noble Coalition))',
   // RE-ANCHORED 2026-12-21 (the births re-deal the same seed; the chair's ruling D): metropolis-0 no longer names the
   // Neutrals in a sentence; the first of r2s-politically_fractured-metropolis 0 to 119 that does is metropolis-48 (a quarrel)
@@ -142,7 +145,7 @@ const writtenAgain = (seed, born, s) => {
     setActiveRng(prev);
   }
 };
-const WRITTEN_AGAIN = new Set(['r2r-town-39']);
+const WRITTEN_AGAIN = new Set(['r2r-town-15']);
 
 /** @type {Record<string, any>} */
 const births = {};
@@ -201,8 +204,8 @@ describe('the births: every sentence of this lane names its power in the prose f
       expect(lines.filter((t) => forms.some((f) => t.toLowerCase().includes(f))).length, 'kept: the sentences still name the power').toBeGreaterThan(0);
     });
   }
-  it('the witness written again (r2r-town-39): its goal, quarrel and standing each name the Guard', () => {
-    const s = births['r2r-town-39'];
+  it('the witness written again (r2r-town-15): its goal, quarrel and standing each name the Guard', () => {
+    const s = births['r2r-town-15'];
     const kinds = {
       goal: (s.npcs || []).flatMap((/** @type {any} */ n) => [n.goal?.short, n.goal?.long]),
       quarrel: (s.powerStructure.conflicts || []).map((/** @type {any} */ c) => c.desc),

@@ -18,7 +18,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { EconomicsTab } from '../../src/components/new/tabs/EconomicsTab.jsx';
-import { pricesMoved } from '../../src/components/new/tabs/MarketPricesSection.jsx';
+import { deriveMarketPrices } from '../../src/domain/display/marketPrices.js';
 import { expectAbsentWithAnchor, expectPresentThenAbsent } from '../helpers/anchoredNegatives.js';
 import { drawnMembers } from '../helpers/drawnProse.js';
 import { crisisDimensionsOf } from '../../src/domain/crisis/crisisFacts.js';
@@ -1030,7 +1030,7 @@ describe('UX consolidation — the Economics page says each fact once', () => {
     const town = { ...SPEAKING, economicState: { ...SPEAKING.economicState, tradeAccess: 'mountain_pass' } };
     const { container } = render(e(EconomicsTab, { settlement: town, saveId: null, publicDossier: true }));
     expect(container.textContent).toContain('Trade');
-    expect(container.textContent).toContain('mountain pass');
+    expect(container.textContent).toContain('Mountain pass');
   });
 
   test('T2-3: ONE header paragraph — DS-ECO-1, and the legacy situationDesc lead on no view (SW-B7b)', () => {
@@ -1061,17 +1061,22 @@ describe('UX consolidation — the Economics page says each fact once', () => {
     expect(text).not.toContain('trade-dependent for food security'); // anchored: the words sentence is pinned PRESENT on this render
   });
 
-  test('T2-5: Market Prices renders only when a quote moved or the crier has a highlight', () => {
-    expect(pricesMoved(null)).toBe(false);
-    expect(pricesMoved({ highlight: null, exports: [{ movement: 'usual' }], imports: [{ movement: 'usual' }] })).toBe(false);
-    expect(pricesMoved({ highlight: null, exports: [{ movement: 'usual' }], imports: [{ movement: 'dear' }] })).toBe(true);
-    expect(pricesMoved({ highlight: { id: 'x' }, exports: [], imports: [] })).toBe(true);
-    useStore.setState({ campaigns: [] });
-    // Off-campaign every quote is `usual`, so the tab prints the chips and no price section.
-    const { container } = render(e(EconomicsTab, { economicState: ECO, settlement: SETTLEMENT, saveId: 'forge_town' }));
-    expect(container.textContent).toContain('Timber');
-    expect(container.textContent).not.toContain('Market Prices'); // anchored: toContain('Timber') on this render
-    expect(container.textContent).not.toContain('At their usual prices'); // anchored: toContain('Timber') on this render
+  // re-aimed by the owner's orders of 2026-12-24: the page states no market prices, where goods have moved as where none has
+  test('T2-5: the page states no market prices, whether goods have moved or not', () => {
+    const eco = { ...ECO, primaryImports: ['Iron'], primaryExports: ['Grain', 'Timber'] };
+    const worldState = { spatialLedgers: { commodityStocks: { forge_town: { grain: 1, iron: 40 } } } };
+    const moved = deriveMarketPrices({ economicState: eco, worldState, settlementId: 'forge_town' });
+    expect(moved.highlight?.tag, 'grain is dear in this campaign').toBe('dear');
+    for (const campaigns of [[], [{ id: 'c1', settlementIds: ['forge_town'], worldState }]]) {
+      useStore.setState({ campaigns });
+      const { container } = render(e(EconomicsTab, { economicState: eco, settlement: { ...SETTLEMENT, economicState: eco }, saveId: 'forge_town' }));
+      const text = container.textContent;
+      expect(text).toContain('Timber');
+      expect(text.toLowerCase()).not.toContain('market prices'); // anchored: toContain('Timber') on this render
+      expect(text).not.toContain('usual price'); // anchored: toContain('Timber') on this render
+      expect(text).not.toContain(String(moved.highlight?.crierLine)); // anchored: toContain('Timber') on this render
+      cleanup();
+    }
   });
 
   test('T2-6: Economic Flows is the ONE chain rendering and carries the diagram\'s four facts', () => {

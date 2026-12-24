@@ -166,7 +166,10 @@ describe('NAME FORMS: the maker on a handed table', () => {
       if (col.later === 'second') { expect(parts.particle).toBe(null); expect(parts.later[0]).toBe(parts.second.split(' ').pop()); }
       if (/ the (Younger|Elder)$/.test(m.name)) expect(parts.mark).toMatch(/^the (Younger|Elder)$/);
     }
-    expect(made.some((m) => / the Elder$/.test(m.name))).toBe(true);
+    // nobody's age is said (the owner's word of 2026-12-24): the mark of the old is dealt to nobody, and still read on a stored name
+    expect(made.some((m) => / the Younger$/.test(m.name))).toBe(true);
+    expect(made.filter((m) => / the Elder$/.test(m.name))).toEqual([]);
+    expect(readNameParts('Konrad Becker the Elder').mark).toBe('the Elder');
   });
 
   it('the maker is pure: the same input gives the same name, and it reads no stream', () => {

@@ -134,20 +134,13 @@ function SubHead({ children }) {
  * a paragraph inside its item (a closed-door mark's parent stays a P).
  */
 function Step({ children }) {
-  return (
-    <li>
-      <p>{children}</p>
-    </li>
-  );
+  return <li><p>{children}</p></li>;
 }
 
 /** A label and its line: one row of a ruled list (guidePage.css `.guide-rows`), today's two spans. */
 function Row({ label, children }) {
   return (
-    <div>
-      <span>{label}</span>
-      <span>{children}</span>
-    </div>
+    <div><span>{label}</span><span>{children}</span></div>
   );
 }
 
@@ -262,7 +255,7 @@ export const GUIDE_CONTROLS = Object.freeze({
   'Stop sharing': 'src/copy/sharing.js',
   'Make new link': 'src/copy/shareSettings.js',
   'Like': 'src/components/gallery/GalleryDetail.jsx',
-  'Report': ['src/components/gallery/GalleryDetail.jsx', 'src/components/gallery/GalleryComments.jsx'],
+  'Report': ['src/components/gallery/GalleryDetail.jsx', 'src/components/gallery/GalleryComments.jsx', 'src/copy/privateMessages.js'],
   'Add yours': 'src/components/gallery/ReadersSay.jsx',
   'Readers say': 'src/components/gallery/ReadersSay.jsx',
   'Good history': 'src/data/galleryReactionVocab.js',
@@ -296,6 +289,19 @@ export const GUIDE_CONTROLS = Object.freeze({
   'Delete account': 'src/components/account/AccountDeleteAccount.jsx',
   'Product updates': 'src/lib/emailPreferences.js',
   'Save and verify': 'src/components/account/AccountAiKeysSection.jsx',
+  'Hide marks': 'src/components/editKit/markedPages.js',
+  'Show marks': 'src/components/editKit/markedPages.js',
+  'Change institutions': 'src/copy/townPages.js',
+  'Change trade goods': 'src/copy/townPages.js',
+  'Change crises': 'src/copy/townPages.js',
+  'Sign out': 'src/components/account/AccountNav.jsx',
+  'Messages': 'src/components/account/AccountNav.jsx',
+  'Write a message': 'src/copy/privateMessages.js',
+  'Find': 'src/copy/privateMessages.js',
+  'Anyone': 'src/copy/privateMessages.js',
+  'People with my account ID': 'src/copy/privateMessages.js',
+  'No one': 'src/copy/privateMessages.js',
+  'Block': 'src/copy/privateMessages.js',
 });
 
 // THE LONG PAGES (the owner's words of 21:55 UTC on 2026-12-21): the whole text of the Guide, section by section, letter for
@@ -368,7 +374,7 @@ const unnamedTabs = () => [
 function ReadDossier() {
   return (
     <>
-      <p>Saved or not, a settlement opens as its dossier: pages in groups, beginning at <Q>Overview</Q>. Underlined names open the person, institution or power.</p>
+      <p>Saved or not, a settlement opens as its dossier: pages in groups, beginning at <Q>Overview</Q>. Underlined names open the person, institution or power. Your browser’s Back takes you to the page you came from.</p>
       <p>A bookmark hangs beside every page; on a smaller screen it is a row under the list of pages. <Q>Jump to</Q> lists the parts of a long page, and its first line, <Q>Pages</Q>, takes you back to the top. <Q>Actions</Q> holds what you can do there.</p>
       <p><Q>Search this dossier</Q> finds a person, an institution or a service. It knows everyday words too: type “pub” and it finds the alehouse.</p>
       <div className="guide-group">
@@ -394,10 +400,11 @@ function ChangeSettlement() {
   return (
     <>
       <p>On a tablet or larger screen, open the settlement by its name in the Library. A text you can change has a quill beside it; one you can <a href="#share-a-settlement">hide from readers</a> has an eye.</p>
+      <p>To read the pages without them, press <Q>Hide marks</Q> under <Q>Actions</Q>. <Q>Show marks</Q> brings them back.</p>
       <div className="guide-group">
         <SubHead>Take back a change</SubHead>
         <p>Under <Q>Actions</Q>, <Q>Undo</Q> takes back your last change. The line then reads <Q>Redo</Q> until you change something else. An eye is taken back by pressing it again.</p>
-        <p>To go back further, take a snapshot first.</p>
+        <p><Q>Undo</Q> lasts until you close or reload the site. To go back later, or further, take a snapshot first.</p>
         <ol className="guide-steps">
           <Step>Open <Q>Notes</Q>, then <Q>Versions</Q>, and press <Q>Take a snapshot</Q>.</Step>
           <Step>To go back, press <Q>Restore this snapshot</Q> there, then <Q>Restore</Q>. Going back leaves your own words, your notes and what you have hidden as they are now.</Step>
@@ -424,7 +431,6 @@ function ChangeSettlement() {
         </ol>
         <p>To delete an NPC, go to <Q>Delete</Q> at the foot of their page, press <Q>Yes</Q>, then <Q>Save</Q>. When a ruler goes, <Q>What changes</Q> names who takes the seat.</p>
         <p>To rename the settlement, press its name at the top of its page, type, and press Enter. A new name reaches every text that says the old one, your own words included.</p>
-        {POWERS_PAGE_OPEN && <p>To choose who rules, how they govern, or what a power is called, open <Q>Power</Q> and press <Q>Change powers</Q> under <Q>Actions</Q>. Press the ruler and the government you want, or write over a name, then press <Q>Save</Q>. A renamed power keeps its own name in brackets after the new one: “The Dawn Choir (Religion)”.</p>}
       </div>
       <div className="guide-group">
         <SubHead>Add an NPC or a rumour</SubHead>
@@ -439,15 +445,26 @@ function ChangeSettlement() {
         <SubHead>Change institutions, trade goods and crises</SubHead>
         <ol className="guide-steps">
           <Step>Open <Q>Institutions</Q>, <Q>Economics</Q> or <Q>Crisis</Q>.</Step>
-          <Step>Under <Q>Actions</Q>, press the line that begins &ldquo;Change&rdquo;.</Step>
+          <Step>Under <Q>Actions</Q>, press <Q>Change institutions</Q>, <Q>Change trade goods</Q> or <Q>Change crises</Q>.</Step>
           <Step>An ink blot marks what the settlement has. Press a marked name to remove it, or any other to add it.</Step>
           <Step>Read <Q>What changes</Q>, then press <Q>Save</Q>.</Step>
         </ol>
         <p>A name in red would not normally be here, and the page says why.</p>
-        <p>One change may bring others: a famine brings the Grain Holders, a power of its own, and the granary’s reeve goes with the granary.</p>
+        <p>One change may bring others: a famine brings the Grain Holders, a power of its own, and the granary’s keeper goes with the granary.</p>
         <p>What you remove and add again comes back new. To have the old one back, press <Q>Undo</Q> before you change anything else.</p>
         <p>With Cartographer, the quill on an institution’s <Q>Backs</Q> line sets how far it backs each power, and that can change who has the most influence.</p>
       </div>
+      {POWERS_PAGE_OPEN && (
+      <div className="guide-group">
+        <SubHead>Change who rules, or a power’s name</SubHead>
+        <ol className="guide-steps">
+          <Step>Open <Q>Power</Q>, and press <Q>Change powers</Q> under <Q>Actions</Q>.</Step>
+          <Step>Press the power that should rule and the government you want, then read <Q>What changes</Q>. To rename the government or a power, write over its name.</Step>
+          <Step>Press <Q>Save</Q>.</Step>
+        </ol>
+        <p>A renamed power keeps its own name in brackets after the new one: “The Dawn Choir (Religion)”.</p>
+      </div>
+      )}
     </>
   );
 }
@@ -467,7 +484,7 @@ function DesignNext() {
       <p>The size, the route, the terrain, the crises and the institutions you choose are certain. The priorities only tip the odds, and what you leave on <Q>Random</Q> is left to chance.</p>
       <div className="guide-group">
         <SubHead>Set the priorities</SubHead>
-        <p>An archetype sets the five <Q>Priorities</Q> (Economy, Military, Magic, Religion and Crime), and the <Q>Regional threat</Q> with them. Each priority makes institutions of its kind more likely, and raising one does not lower another.</p>
+        <p>An archetype sets the five <Q>Priorities</Q> (Crime, Economy, Magic, Military and Religion), and the <Q>Regional threat</Q> with them. Each priority makes institutions of its kind more likely, and raising one does not lower another.</p>
         <p>In <Q>Advanced</Q> you can move each one yourself, or let <Q>Random</Q>, under <Q>Archetype</Q>, draw them anew for each settlement.</p>
         <p>High Religion with low Magic can give you a settlement that hunts magic as heresy. High Crime with low Military can put crime where a government should be.</p>
       </div>
@@ -550,7 +567,7 @@ function ShareSettlement() {
       <div className="guide-group">
         <SubHead>Read what others have shared</SubHead>
         <p>Anyone can read what the Gallery lists. Signed in, press <Q>Like</Q> or <Q>Report</Q> under a settlement’s <Q>Actions</Q>, or <Q>Report</Q> on a comment.</p>
-        <p>Under <Q>Community</Q> you can write a comment, or see what else the same maker has listed. With <Q>Add yours</Q>, beside <Q>Readers say</Q>, you pick a short phrase for the settlement, such as <Q>Good history</Q>.</p>
+        <p>Under <Q>Community</Q> you can write a comment, or see what else the same maker has listed. Type @ in a comment to name the maker or someone who has commented: they are told. With <Q>Add yours</Q>, beside <Q>Readers say</Q>, you pick a short phrase for the settlement, such as <Q>Good history</Q>.</p>
         {purchasesOpen() && <p>With Cartographer, press <Q>Import</Q> on a settlement whose maker allows it, and a copy goes into your Library.</p>}
       </div>
     </>
@@ -591,14 +608,14 @@ function AtTheTable() {
 // GUIDE-2b: the Guide DELEGATES its reference lookups to the Compendium (design §6c): plain links to each section, each named
 // as the Compendium names that section, with one line of what it holds, and the door it waits for, if any.
 export const COMPENDIUM_TABS = Object.freeze([
-  ['tiers', 'Size and region', 'Sizes, trade routes, terrain and regional threats.'],
-  ['economy', 'Economy', 'Prosperity, food, supply chains, exports and imports.'],
-  ['power', 'Powers', 'The shapes power can take, what makes a government legitimate, and how power changes hands.'],
-  ['institutions', 'Institutions', 'Every institution and what it provides.'],
-  ['arcane', 'Magic and religion', 'How much magic there is and whether it is lawful, how gods rank, and the cultures.'],
   ['stress', 'Crises and safety', 'What each crisis does, and what the words for safety and defence mean.'],
-  ['neighbour', 'Neighbours', 'Each kind of tie between two settlements, and what it changes.', DOOR.REALM],
+  ['economy', 'Economy', 'Prosperity, food, supply chains, exports and imports.'],
+  ['institutions', 'Institutions', 'Every institution and what it provides.'],
   ['living', 'Living world', 'How a realm changes as time passes.', DOOR.REALM],
+  ['arcane', 'Magic and religion', 'How much magic there is, whether it is lawful, and the cultures.'],
+  ['neighbour', 'Neighbours', 'Each kind of tie between two settlements, and what it changes.', DOOR.REALM],
+  ['power', 'Powers', 'Which powers can rule, how each governs, and what makes its rule legitimate.'],
+  ['tiers', 'Size and region', 'Sizes, trade routes, terrain and regional threats.'],
 ]);
 
 function CompendiumLink({ tab, label, desc, door = null }) {
@@ -640,20 +657,21 @@ function Reference() {
 function Account() {
   return (
     <>
-      <p>Press your name or picture at the top of the page, then <Q>Account</Q>.</p>
+      <p>Press your name or picture at the top of the page, then <Q>Account</Q>. <Q>Sign out</Q> is at the foot of its list.</p>
       <Rows rows={[
         ['Profile', 'The public name and picture others see, and the display name only you see.'],
+        ...(surveyorButtonShown() ? [['AI provider and keys', <>With Cartographer, your own Anthropic key can run the Surveyor, the AI you ask about a settlement. <Q>Save and verify</Q> checks it.</>]] : []),
+        ['Data and privacy', <><Q>AI model</Q> sets which AI narrates your settlements; press <Q>Save</Q> to keep your choice. The switches there, on usage and research, are explained in the <a href="/privacy#privacy-consent">Privacy policy</a>.</>],
+        ['Delete your account', <>What you have saved or shared is not deleted with your account: delete your work, or stop sharing it, first. Then, under <Q>Data and privacy</Q>, press <Q>Delete account</Q>, type DELETE, and press <Q>Delete account</Q> again. The <a href="/privacy#privacy-deletion">Privacy policy</a> tells the rest.</>],
+        ['Messages', 'What other people and SettlementForge write to you, and the replies to your comments in the Gallery. No email tells you when a person has written: a number beside your name or picture does.'],
+        ['Send a private message', <>Under <Q>Messages</Q>, press <Q>Write a message</Q>, type the person’s public name or account ID and press <Q>Find</Q>. A person’s page in the Gallery has the same button, if they let anyone write to them. Someone you find by name gets one message from you until they answer.</>],
+        ['Who can write to you', <>At the foot of <Q>Messages</Q>, choose <Q>Anyone</Q>, <Q>People with my account ID</Q> or <Q>No one</Q>. To stop one person, open their message and press <Q>Block</Q>: they are not told. <Q>Report</Q> lets staff read the message.</>],
+        ['Preferences', <>Which side the bookmark is on, and the one optional email: <Q>Product updates</Q>, about new features.</>],
         ['Security', <>Change your password, or link Google or Discord to sign in with. When you sign in, <Q>Email me a sign-in link</Q> lets you in without a password. Signing in on your phone signs your computer out; if you lose a device, press <Q>Sign out everywhere</Q>.</>],
         ['Recovery questions', <>Set two now, under <Q>Security</Q>. If you forget your password, a right answer brings a reset link to your email; without them <Q>Reset password</Q> cannot help.</>],
         ['Subscription', <>Your plan, your credits and your receipts. On a paid plan, <Q>Manage subscription</Q> opens the billing page, where you change your card or cancel. <a href="/pricing">Pricing</a> answers the common questions.</>],
         ...(purchasesOpen() ? [['Redeem code', <>Before you buy, enter your code under <Q>Subscription</Q> and press <Q>Apply</Q>. It goes with the purchase you choose.</>]] : []),
-        ['Messages', 'What other people and SettlementForge write to you, and the replies to your comments in the Gallery. At the foot of the page you choose who can write to you.'],
-        ['Send a private message', 'Open Account, then Messages. Press Write a message, type the person’s public name or account ID and press Find. A person’s page in the Gallery has the same button.'],
         ['Support', <>Press <Q>New ticket</Q>. The answer comes here, and an email tells you when it has. Signed out, the <a href="/feedback">Support</a> page gives the address to write to.</>],
-        ['Data and privacy', <><Q>AI model</Q> sets which AI narrates your settlements; press <Q>Save</Q> to keep your choice. The switches there, on usage and research, are explained in the <a href="/privacy#privacy-consent">Privacy policy</a>.</>],
-        ['Delete your account', <>What you have saved or shared is not deleted with your account: delete your work, or stop sharing it, first. Then, under <Q>Data and privacy</Q>, press <Q>Delete account</Q>, type DELETE, and press <Q>Delete account</Q> again. The <a href="/privacy#privacy-deletion">Privacy policy</a> tells the rest.</>],
-        ['Preferences', <>Which side the bookmark is on, and the one optional email: <Q>Product updates</Q>, about new features.</>],
-        ...(surveyorButtonShown() ? [['AI provider and keys', <>With Cartographer, your own Anthropic key can run the Surveyor, the AI you ask about a settlement. <Q>Save and verify</Q> checks it.</>]] : []),
       ]} />
       <p>What is coming, and what is only a thought, is on the <a href="/roadmap">Roadmap</a>.</p>
     </>

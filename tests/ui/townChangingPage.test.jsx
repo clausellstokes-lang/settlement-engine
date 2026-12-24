@@ -66,6 +66,7 @@ function open(kind, settlement = town) {
 const saved = () => watch.store.getState().savedSettlements[0].settlement;
 const chosen = (page) => waitFor(() => { expect(page.act('Save').disabled).toBe(false); expect(page.q('.tp-changes')).toBeTruthy(); }, { timeout: 30_000 });
 const black = (page) => page.names().filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.dataset.townChoice);
+const grey = (page) => page.names().filter((b) => b.hasAttribute('data-blot-had')).map((b) => b.dataset.townChoice);
 const part = (page, at) => page.q(at)?.textContent ?? null;
 
 describe('the bookmark\'s line', () => {
@@ -90,7 +91,7 @@ describe('a page that changes its kind', () => {
     // RE-AIMED (the owner's order of 2026-12-23): was nothing under the heading; the one line that says where Save stands is there now
     expect(page.q('h2').nextElementSibling.textContent).toBe('Press a name to add or remove it. When you\u2019re done, press Save in the bookmark.');
     expect(page.q('h2').nextElementSibling.nextElementSibling).toBeNull();
-    expect(page.q('[data-town-red-key]').textContent).toBe(`An ink blot marks what ${town.name} has. Names in red are not normally forged here.`);
+    expect(page.q('[data-town-red-key]').textContent).toBe(`A black ink blot marks what ${town.name} has, a grey one what it had. Names in red would not normally be here.`);
     expect(black(page).sort()).toEqual(own);
     expect(page.names().length).toBeGreaterThan(own.length);
     expect(page.act('Save').disabled).toBe(true);
@@ -106,20 +107,22 @@ describe('a page that changes its kind', () => {
     const put = page.names().find((b) => b.getAttribute('aria-pressed') === 'false' && !b.hasAttribute('data-town-red')).dataset.townChoice;
     page.press(out);
     await chosen(page);
-    expect(part(page, '[data-town-pressed="remove"]')).toMatch(/^Remove\S/);
-    expect(part(page, '[data-town-pressed="add"]')).toBeNull();
+    // RE-AIMED (the owner's words of about 05:03 UTC on 2026-12-24): was the column's part "Remove"; the grey blot now says what is taken out
+    expect(grey(page)).toEqual([out]);
+    expect(page.told()).toMatch(/^What changes/);
     expect(part(page, '[data-town-also="removed"]')).toContain(person);
     page.press(put);
     await waitFor(() => expect(watch.store.getState().townEdit.steps).toHaveLength(2), { timeout: 30_000 });
     await chosen(page);
-    expect(part(page, '[data-town-pressed="add"]')).toMatch(/^Add\S/);
-    expect(page.told().indexOf('Add')).toBeLessThan(page.told().indexOf('What changes'));
+    expect(grey(page)).toEqual([out]);
+    expect(page.told()).toMatch(/^What changes/);
     expect(black(page)).toContain(put);
     expect(black(page)).not.toContain(out); // anchored: the same names are found to hold the one put in on the line above
     // a second press takes a press back
     page.press(out);
     await waitFor(() => expect(watch.store.getState().townEdit.steps).toHaveLength(1), { timeout: 30_000 });
     expect(black(page)).toContain(out);
+    expect(grey(page)).toEqual([]);
     page.press(out);
     await waitFor(() => expect(watch.store.getState().townEdit.steps).toHaveLength(2), { timeout: 30_000 });
     await chosen(page);
@@ -151,10 +154,11 @@ describe('a page that changes its kind', () => {
     expect(page.q('.tp-class__head')).toBeNull();
     page.press('under_siege');
     await chosen(page);
-    expect(part(page, '[data-town-pressed="remove"]')).toBe(`Remove${crisisNamePrinted([town.stress].flat()[0].label)}`);
+    expect(grey(page)).toEqual(['under_siege']);
+    expect(page.names().find((b) => b.dataset.townChoice === 'under_siege').getAttribute('aria-label')).toBe(`${crisisNamePrinted([town.stress].flat()[0].label)}, what it had`);
     expect(part(page, '[data-town-ruler-now="Government"]')).toBe(`GovernmentWar Council, now ${town.powerStructure.seat.name}`);
     expect(page.q('[data-town-ruler-now="Who rules"]')).toBeNull();
-    expect(part(page, '[data-town-left]')).toContain(`The history of ${town.name} stays as it was.`);
+    expect(part(page, '[data-town-left]')).toContain(`The past events of ${town.name} stay.`);
     expect(page.told()).toMatch(/\S/);
     expect(page.told()).not.toContain('One more thing stays as it was.'); // anchored: the same column is found to tell something on the line above
     fireEvent.click(page.act('Cancel'));
@@ -163,7 +167,7 @@ describe('a page that changes its kind', () => {
     expect([watch.writes, [saved().stress].flat()[0].type]).toEqual([[], 'under_siege']);
   }, 60_000);
 
-  test('trade goods: each side\'s own goods stand chosen; an export and an import taken out before one Save, each named with its side', async () => {
+  test('trade goods: each side\'s own goods stand chosen; an export and an import taken out before one Save, each grey on its side', async () => {
     const page = open('trade', atPeace);
     const first = black(page)[0];
     const { exports } = tradeListsAsPrinted(atPeace, { audience: 'owner' });
@@ -176,7 +180,9 @@ describe('a page that changes its kind', () => {
     page.press(second);
     await waitFor(() => expect(watch.store.getState().townEdit.steps).toHaveLength(2), { timeout: 30_000 });
     await chosen(page);
-    expect(part(page, '[data-town-pressed="remove"]')).toMatch(/as an export.*as an import|as an import.*as an export/);
+    expect(grey(page)).toEqual([second]);
+    fireEvent.click(page.getByText('Exports'));
+    expect(grey(page)).toEqual([first]);
     fireEvent.click(page.act('Save'));
     await waitFor(() => expect(page.onClose).toHaveBeenCalled());
     const eco = saved().economicState;

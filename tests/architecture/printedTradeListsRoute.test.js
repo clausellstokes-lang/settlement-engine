@@ -71,8 +71,9 @@ describe('MS-1 ROUTES: no printing surface reads the raw trade lists past their 
   });
   test('the three routes read the printed lists', () => {
     expect(readFileSync(join(ROOT, 'src/components/new/SummaryTab.jsx'), 'utf8')).toMatch(/Exports: \$\{exportsAsPrinted\(r\)/);
-    // ROUTES 3: the prices quote the printed imports too, and the killswitch cell reads the CARD's reader
-    expect(readFileSync(join(ROOT, 'src/components/new/tabs/economicsView.js'), 'utf8')).toMatch(/const lists = tradeListsAsPrinted\(\{ \.\.\.s, economicState: eco \}, \{ audience: offerAudience \}\);\n.*exportsShown: lists\.exports, importsShown: lists\.imports/);
+    // ROUTES 3: the page's exports and imports are the printed lists, and the killswitch cell reads the CARD's reader (re-aimed: the
+    // section of market prices, whose own read of the lists stood here, left the page with the owner's orders of 2026-12-24)
+    expect(readFileSync(join(ROOT, 'src/components/new/tabs/economicsView.js'), 'utf8')).toMatch(/const trade = tradeListsAsPrinted\(\{ \.\.\.s, economicState: eco \}, \{ audience: offerAudience \}\);\n.*exports: shownExports, arriving: shownImports.* = trade;/);
     expect(readFileSync(join(ROOT, 'src/pdf/sections/EconomicsTrade.jsx'), 'utf8')).toMatch(/chainOutputsOnCard\(printedChains\[i\], settlement\)/);
   });
   test('ROUTES 2: the leading export\'s homes read the printed first export, and the chain flow\'s mark reads no raw list', () => {

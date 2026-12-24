@@ -13,7 +13,7 @@
 .lk-services-page .lk-i { font-style: italic; }
 .lk-services-page .lk-services-mark { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 800; color: var(--_ink-secondary); margin-left: 0.35em; }
 .lk-services-page .lk-services-provider { font-size: var(--lk-t5); font-style: italic; color: var(--_ink-secondary); margin-top: 0.1rem; }
-.lk-services-page .lk-services-need { margin-top: 0.2rem; }
+.lk-services-page .lk-services-price { margin-top: 0.2rem; }
 /* Each entry stands in its own landing element (the link's focus): the hairline is given back between two entries, as
    the kit draws it between entries (the Institutions twin's own rule, LOOK HOUSES 1 commit 4). */
 .lk-services-page .lk-services-at + .lk-services-at > .lk-entry { border-top: 1px solid var(--_hairline); }

@@ -16,6 +16,9 @@ export const SHARE_SETTINGS = Object.freeze({
   choiceStopNote: 'Only you can open it until you share it again.',
   /** The same line where a private link is what ends (NEW WORDS 4, row 221). */
   choiceStopLinkNote: 'Its private link ends for good. Only you can open it until you share it again.',
+  /** The same two where an uploaded cover image stands: ending the share deletes its file (lib/galleryCovers.js). */
+  choiceStopCoverNote: 'Only you can open it until you share it again. Its cover image is deleted.',
+  choiceStopLinkCoverNote: 'Its private link ends for good, and its cover image is deleted. Only you can open it until you share it again.',
   /** The notes on a switch: a private link exists and Public is chosen; Public and Private link is chosen. */
   toPublicNote: 'Your private link stops working while the settlement is public.',
   toLinkNote: 'It leaves the Gallery, and its Gallery address stops working.',

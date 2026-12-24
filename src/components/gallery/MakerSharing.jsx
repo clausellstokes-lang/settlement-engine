@@ -51,7 +51,7 @@ import { validateDossier } from '../../domain/validation/consistency.js';
 import { useStore } from '../../store/index.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { switchDrawn, overridesAfterSwitch, secretsSwitchOf } from '../editKit/editKitState.js';
-import { t } from '../../copy/index.js';
+import { t } from '../../copy/index.js'; import { purchasesOpen } from '../../lib/launchGate.js'; import { isOwnGalleryUpload } from '../../lib/imageUpload.js';
 import { sanitizeGalleryHtml } from '../../lib/sanitizeGalleryHtml.js';
 import './makerSharing.css';
 import { liftedRumorIdsOf, keepRowHides } from '../../domain/display/rumorLift.js';
@@ -112,6 +112,9 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
   // held on the form and written by the press alone; a reader is never let in, nor told, before it. Off protects, so it acts at once
   // where the row allows (F2), as every hide does; and a Public press with Off drawn writes it whatever this page last knew (F1).
   const importStands = save?.gallery_importable === true;
+  // asked once readers can take a copy; where the row allowed it when this page opened, always, so that its maker can take it back
+  const [allowedAtOpen] = useState(importStands);
+  const importAsked = purchasesOpen() || allowedAtOpen || importStands;
   const [importable, setImportable] = useState(back && typeof back.importable === 'boolean' ? back.importable : importStands);
   const [importPending, setImportPending] = useState(false);
   // the narrated switch: as the row holds it (kept on the row by its own press; readers see it at the press)
@@ -407,14 +410,14 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
   const linkSlug = newSlug || save?.unlisted_slug || null;
   const slug = choice === 'public' ? (way === 'public' ? save.public_slug : null) : (way === 'private' ? linkSlug : null);
   const onPrivate = choice === 'private';
-  // the narration, by the old panel's own test (ShareToGallery.jsx :: hasNarrative), and the kinds of AI prose it names
+  // the narration, by the old panel's own test (ShareToGallery.jsx :: hasNarrative); `eyesOnly`: Off stands only because an eye is open
   const aiData = (saves || []).find((x) => x.id === saveId)?.aiData || null;
   const hasNarrative = !!aiData?.aiSettlement || aiData?.narrativeMode === 'narrated';
-  const aiKinds = [hasNarrative && 'narrative', !!aiData?.aiDailyLife && 'daily-life'].filter(Boolean).join(' and ');
+  const eyesOnly = pending === null && secretsSwitchOf(save) === true;
   // each line only where true: with the switch's value not known on Public, no narrated-on line is drawn
-  const narratedLine = !narrated ? W.narratedOff(aiKinds)
+  const narratedLine = !narrated ? W.narratedOff
     : onPrivate || hideAll === true ? W.narratedOnWithheld
-      : hideAll === false ? W.narratedOnOpen : null;
+      : hideAll === false ? (eyesOnly ? W.narratedOnEyes : W.narratedOnOpen) : null;
   const address = slug ? addressFor(slug) : null;
   const copy = () => {
     if (!address) return;
@@ -449,13 +452,16 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
 
   // THE SWITCH'S LINE, each where it is true (NEW WORDS 4, rows 199, 200, 217, 227): a private link's own; Off pressed; Off standing
   // only because the eye of a secret or a rumour is open (the stored switch still On); else On's
-  const eyesOnly = pending === null && secretsSwitchOf(save) === true;
   const switchLine = onPrivate ? W.privateWithholds
     : hideAll === false ? (eyesOnly ? W.hideAllEyesLine : phone ? W.hideAllOffLinePhone : W.hideAllOffLine)
       : phone && hideAll === true ? W.hideAllLinePhone : W.hideAllLine;
   // "NOT SHARED" (rows 196 and 207; the chair's condition (a)): where this settlement's own record holds no share and the server has
   // not answered that there is one, and wherever the server answers that it is not shared; a read that failed changes nothing
   const notShared = atServer ? !atServer.shared : way === 'none';
+
+  // what ending the share takes: a private link for good, and the file of an uploaded cover
+  const coverGoes = isOwnGalleryUpload(kept.imageUrl);
+  const stopNote = way === 'private' ? (coverGoes ? W.stopLinkCoverNote : W.stopLinkNote) : (coverGoes ? W.stopCoverNote : W.stopNote);
 
   // PHONE VIEW 1, AT A PHONE'S WIDTH: the page as it reads, each label with what is chosen under it in the values' own words and
   // every line the form prints beside it; no switch and no field
@@ -466,7 +472,7 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
     if (notShared || way === 'none') {
       return (
         <div className="ms-form" data-sharing-form="" data-sharing-read="">
-          {notShared && <p className="ms-status" role="status">{W.notShared}</p>}
+          {notShared && <p className="ms-status" role="status">{W.notSharedPhone}</p>}
           {atServer?.shared && atServer.way && (
             <div className="ms-group">
               <span className="ms-label" {...head('ms-who', W.whoCanSee)}>{W.whoCanSee}</span>
@@ -476,7 +482,7 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
           )}
           {error && <p className="ms-error" role="alert">{error}</p>}
           {way !== 'none' && asking === 'stop' && (
-            <Ask kind="stop" question={W.stopQuestion} note={way === 'private' ? W.stopLinkNote : W.stopNote} actWords={W.stop} onAct={stop} {...askProps} />
+            <Ask kind="stop" question={W.stopQuestion} note={stopNote} actWords={W.stop} onAct={stop} {...askProps} />
           )}
         </div>
       );
@@ -484,17 +490,17 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
     const value = (/** @type {string|null} */ v) => (v ? <div className="ms-value">{v}</div> : null);
     return (
       <div className="ms-form" data-sharing-form="" data-sharing-read="">
-        {current !== null && <p className="ms-status" role="status">{current ? W.upToDate : (fromBefore ? W.fromBeforePrivate : W.changes)}</p>}
+        {current !== null && <p className="ms-status" role="status">{current ? W.upToDate : (fromBefore ? W.fromBeforePrivate : W.changesPhone)}</p>}
         {error && <p className="ms-error" role="alert">{error}</p>}
         {way !== 'none' && asking === 'stop' && (
-          <Ask kind="stop" question={W.stopQuestion} note={way === 'private' ? W.stopLinkNote : W.stopNote} actWords={W.stop} onAct={stop} {...askProps} />
+          <Ask kind="stop" question={W.stopQuestion} note={stopNote} actWords={W.stop} onAct={stop} {...askProps} />
         )}
         <div className="ms-group">
           <span className="ms-label" {...head('ms-who', W.whoCanSee)}>{W.whoCanSee}</span>
           {value(onPrivate ? W.private : W.public)}
           <p className="ms-hint">{choice === 'public' ? W.publicHint : W.privateHint}</p>
           {wayNote && <p className="ms-hint ms-note" data-sharing-way-note="">{wayNote}</p>}
-          {choice === 'public' && <p className="ms-hint" data-sharing-chronicle="">{W.publicYouLine}</p>}
+          <p className="ms-hint" data-sharing-chronicle="">{choice === 'public' ? W.publicYouLine : W.privateYouLine}</p>
           {address && (
             <div className="ms-address">
               <span className="ms-address__text" title={address}>{address}</span>
@@ -512,7 +518,7 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
           <p className="ms-hint" data-sharing-switch-line="">{switchLine}</p>
           <p className="ms-hint" data-sharing-hiding="">{t('gallery.hidingIsNotProtection')}</p>
         </div>
-        {choice === 'public' && (
+        {choice === 'public' && importAsked && (
           <div className="ms-group">
             <span className="ms-label" {...head('ms-import', W.allowImport)}>{W.allowImport}</span>
             {value(importable ? W.yes : W.no)}
@@ -526,12 +532,9 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
             {narratedLine && <p className="ms-hint" data-sharing-narrated-line="">{narratedLine}</p>}
           </div>
         )}
-        <div className="ms-field">
-          <span className="ms-label" {...part('title', choice === 'public' ? W.galleryTitle : W.title)}>{choice === 'public' ? W.galleryTitle : W.title}</span>
-          {value(title || settlement?.name || null)}
-        </div>
         {choice === 'public' && (
           <>
+            <div className="ms-field"><span className="ms-label" {...part('title', W.galleryTitle)}>{W.galleryTitle}</span>{value(title || settlement?.name || null)}</div>
             {summary && <div className="ms-field"><span className="ms-label" {...part('summary', W.summary)}>{W.summary}</span>{value(summary)}</div>}
             {words.replace(/<[^>]*>|&nbsp;|\s/g, '') && <div className="ms-field"><span className="ms-label" {...part('description', W.description)}>{W.description}</span><div className="ms-value" dangerouslySetInnerHTML={{ __html: words }} /></div>}
           </>
@@ -546,7 +549,7 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
       {current !== null && <p className="ms-status" role="status">{current ? W.upToDate : (fromBefore ? (onPrivate ? W.fromBeforePrivate : W.fromBeforePublic) : W.changes)}</p>}
       {error && <p className="ms-error" role="alert">{error}</p>}
       {way !== 'none' && asking === 'stop' && (
-        <Ask kind="stop" question={W.stopQuestion} note={way === 'private' ? W.stopLinkNote : W.stopNote} actWords={W.stop} onAct={stop} {...askProps} />
+        <Ask kind="stop" question={W.stopQuestion} note={stopNote} actWords={W.stop} onAct={stop} {...askProps} />
       )}
       <div className="ms-group" role="group" aria-labelledby="ms-who">
         <span className="ms-label" {...head('ms-who', W.whoCanSee)}>{W.whoCanSee}</span>
@@ -556,8 +559,8 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
         </div>
         <p className="ms-hint">{choice === 'public' ? W.publicHint : W.privateHint}</p>
         {wayNote && <p className="ms-hint ms-note" data-sharing-way-note="">{wayNote}</p>}
-        {/* the line of privacy, while Public is chosen */}
-        {choice === 'public' && <p className="ms-hint" data-sharing-chronicle="">{W.publicYouLine}</p>}
+        {/* the line of privacy, each way's own */}
+        <p className="ms-hint" data-sharing-chronicle="">{choice === 'public' ? W.publicYouLine : W.privateYouLine}</p>
         {address && (
           <div className="ms-address">
             <span className="ms-address__text" title={address}>{address}</span>
@@ -589,7 +592,8 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
         {notSaved('hide')}
       </div>
 
-      {choice === 'public' && (
+      {/* whether a reader may take a copy: asked once readers can take one */}
+      {choice === 'public' && importAsked && (
         <div className="ms-group" role="group" aria-labelledby="ms-import">
           <span className="ms-label" {...head('ms-import', W.allowImport)}>{W.allowImport}</span>
           <p className="ms-hint" data-sharing-import-line="">{W.allowImportLine}</p>
@@ -612,15 +616,15 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
         </div>
       )}
 
-      <label className="ms-field" htmlFor="ms-title">
-        <span className="ms-label" {...part('title', choice === 'public' ? W.galleryTitle : W.title)}>{choice === 'public' ? W.galleryTitle : W.title}</span>
-        <span className="ms-hint" data-sharing-note="title">{SHARE_SETTINGS.galleryTitleNote}</span>
-        <input id="ms-title" className="ms-input" aria-label={choice === 'public' ? W.galleryTitle : W.title} value={title} maxLength={120} onChange={(e) => setTitle(e.target.value)} onBlur={() => keepFields()}
-          placeholder={settlement?.name || ''} />
-        {notSaved('title')}
-      </label>
-
       <div className="ms-public" hidden={choice !== 'public'}>
+        {/* the title of its Gallery page alone: a private link's page prints the settlement's own name */}
+        <label className="ms-field" htmlFor="ms-title">
+          <span className="ms-label" {...part('title', W.galleryTitle, choice === 'public')}>{W.galleryTitle}</span>
+          <span className="ms-hint" data-sharing-note="title">{SHARE_SETTINGS.galleryTitleNote}</span>
+          <input id="ms-title" className="ms-input" aria-label={W.galleryTitle} value={title} maxLength={120} onChange={(e) => setTitle(e.target.value)} onBlur={() => keepFields()}
+            placeholder={settlement?.name || ''} />
+          {notSaved('title')}
+        </label>
         <label className="ms-field" htmlFor="ms-summary">
           <span className="ms-label" {...part('summary', W.summary, choice === 'public')}>{W.summary}</span>
           <span className="ms-hint" data-sharing-note="summary">{SHARE_SETTINGS.summaryNote}</span>

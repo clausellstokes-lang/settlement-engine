@@ -37,6 +37,9 @@ const ADDING_OF = Object.freeze({
   // THE POWERS' PAGE (the owner's words of 08:21 UTC on 2026-12-22: "Change powers is a new one we'll add to action"): who rules, the
   // government and the powers' names; listed only while that page is open (powersPageOpen.js)
   ...(POWERS_PAGE_OPEN ? { power: ['powers', TOWN_PAGE_WORDS.actPowers] } : null),
+  // THE SETTLEMENT ITSELF AND ITS RESOURCES (the owner's orders 98 and 99 of 2026-12-24)
+  overview: ['place', TOWN_PAGE_WORDS.changeSettlement],
+  resources: ['resources', TOWN_PAGE_WORDS.changeResources],
 });
 
 /**

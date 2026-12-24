@@ -66,6 +66,7 @@ export default function MailList({ folder, list, act, onOpen }) {
   const [bad, setBad] = useState(false);
   const all = useRef(/** @type {HTMLInputElement|null} */ (null));
   const ticked = rows.filter((/** @type {any} */ r) => ticks.has(r.key));
+  const conversations = ticked.filter((/** @type {any} */ r) => r.source === 'person').length; // each is a whole conversation
   const every = rows.length > 0 && ticked.length === rows.length;
   useEffect(() => { if (all.current) all.current.indeterminate = ticked.length > 0 && !every; });
 
@@ -110,7 +111,7 @@ export default function MailList({ folder, list, act, onOpen }) {
           {W.selectAll}
         </label>
         {ticked.length > 0 && (asking ? (
-          <InPlaceQuestion tall {...deleteWords(ticked.length, ticked[0].source === 'person')} cancelLabel={W.cancel} confirmLabel={W.remove}
+          <InPlaceQuestion tall {...deleteWords(ticked.length, conversations === ticked.length || (conversations > 0 && 'some'))} cancelLabel={W.cancel} confirmLabel={W.remove}
             onCancel={() => setAsking(false)} onConfirm={() => run('deleted')} />
         ) : (
           <div className="mail-acts">

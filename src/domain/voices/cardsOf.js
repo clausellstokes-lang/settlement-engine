@@ -22,7 +22,7 @@
  *
  * THE WEIGHT (VOICES-CARDS' C-weight table, the owner's to sign with the numbers): `WEIGHTY` below, one predicate a kind.
  * Everything else is lesser. NAMED FOR THE CHAIR: C's institution row also counts an Impaired house weighty; the chain
- * sets that say "Impaired" are read by a component helper (`tabHelpers.js :: computeChainSets`) the domain may not import,
+ * sets that say "Impaired" are read by a component helper the domain may not import,
  * so this predicate reads the crisis role and the mark alone (88 houses of 34,407 on C were Impaired).
  *
  * A card's SPEAKERS are given as TIERS of people (the first tier is the card's own: the house's face and people, the
@@ -46,7 +46,7 @@ import { derivePowerStrata } from '../dossier/powerStrata.js';
 import { printedRuleNameOf } from '../seat/seatRead.js'; import { rulerInOneSeat } from '../seat/rulerOfOnePower.js';
 import { composeCrisisPage, stakeReasonShown } from '../crisis/crisisPage.js';
 import { STAKE_REASONS } from '../crisis/crisisCast.js';
-import { crisisNounOf, isVentureMark, rowShortOf, rowStoppedBy, stoppingCrisesOf } from '../display/crisisStoppedRow.js';
+import { crisisNounOf, rowStoppedBy, rowVentureMark, stoppingCrisesOf, supplyOfHouse } from '../display/crisisStoppedRow.js';
 import { shownTraditionsOf } from '../traditions/shownTraditions.js';
 import { describeTraditions } from '../traditions/traditionDescription.js';
 import { legitimacyCrisisOf } from '../facts/legitimacyCrisis.js';
@@ -286,9 +286,10 @@ export function cardsOf(settlement, options = {}) {
     if (isHideableHouse(inst)) return { family, silent: 'hideable', pools: [], state: '', fill: {}, marked: false };
     const stopped = rowStoppedBy(s, 'house', inst, stopping);
     if (stopped) return { family, silent: null, pools: ['institution.any-crisismarked'], state: 'crisismarked', fill: { crisisNoun: voiceCrisisNounOf(stopped) || crisisNoun }, marked: true };
-    const short = rowShortOf(s, 'house', inst);
-    if (short && isVentureMark(short)) return { family, silent: 'failing', pools: [], state: 'failing', fill: {}, marked: true };
-    if (short) return { family, silent: null, pools: ['institution.any-short'], state: 'short', fill: short.split(/\s+/).length <= 2 ? { good: short } : {}, marked: true };
+    if (rowVentureMark(s, 'house', inst)) return { family, silent: 'failing', pools: [], state: 'failing', fill: {}, marked: true };
+    const lack = supplyOfHouse(s, inst.name);
+    const good = lack?.nouns[0];
+    if (lack?.mark) return { family, silent: null, pools: ['institution.any-short'], state: 'short', fill: good && good.split(/\s+/).length <= 2 ? { good } : {}, marked: true };
     if (crises.length) return { family, silent: null, pools: [`institution.${family}-ordinary`, 'institution.any-crisisunmarked'], state: 'crisisunmarked', fill: { crisisNoun }, marked: false };
     return { family, silent: null, pools: [`institution.${family}-ordinary`], state: 'ordinary', fill: {}, marked: false };
   };

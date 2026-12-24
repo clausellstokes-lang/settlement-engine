@@ -24,9 +24,9 @@
  *      hooks, goals and secrets) so that none is used twice. A drawn name another person carries is drawn again.
  *      2a. THE POLITICAL OVERLAY (narrativeGenerator.js :: buildPoliticalNarrative), the forge's first step of the
  *      cast's enrichment: a secret and, on a roll, a presentation, the rest of the town's held.
- *   3. THE MEMBERSHIPS: the institution's backing, as the forge lands a face's (people/castPowers.js); the ranks the
- *      town's people hold are not dealt again. A3: the newcomer takes the rank after the last where the forge ranks
- *      every member of a power (fewer than three, all ranked), and the importance band of its best rank.
+ *   3. THE MEMBERSHIPS: the institution's backing, as the forge lands a face's (people/castPowers.js); the
+ *      newcomer's place is worked out by the one sum (people/settleStanding.js), with the band it gives; whoever
+ *      moves for them moves at the step's end (placesAnew.js).
  *   4. THE STANDING: the structural pass (npcStructure.js) over the town's people with the newcomer; only the
  *      newcomer's card is kept.
  *   5. THE TIE: people/ties.js :: drawTies with the newcomer alone as its source, every other person a target.
@@ -71,9 +71,10 @@ import { resolveGenerationWorldLaw } from '../../generators/generationContext.js
 import { drawCardHooks, onStream } from '../../generators/people/representatives.js';
 import { nameTakenInTown, townNamesOf } from '../../generators/people/nameMaker.js';
 import { hookPoolFor, POOL_BY_TITLE, poolFor, settleTitleLines } from '../../generators/people/poolMap.js';
-import { RANKS } from '../../generators/people/castPowers.js';
+import { guildPushOf } from '../../generators/people/castPowers.js';
+import { settleStanding } from '../../generators/people/settleStanding.js';
+import { importanceOf } from '../../generators/people/standing.js';
 import { assignHandlers, criminalHousesOf, dealAllegiances } from '../people/allegiance.js';
-import { RUNG_KEYS, rungBandsForTier } from '../density/densityRungs.js';
 import { boundReflexives, heldCardLine } from '../../data/people/personMention.js';
 import { enrichNPCsWithStructure } from '../../generators/npcStructure.js';
 import { drawTies } from '../../generators/people/ties.js';
@@ -291,8 +292,8 @@ export function addDrawnPerson(settlement, change) {
 }
 
 /**
- * A DRAWN PERSON JOINS THE TOWN, its memberships landed and its rank not dealt: the misfit secret, the hidden allegiance, the rank
- * after the last, the standing, the tie, the goal and the forge's last passes. The town's people and ties are written with the
+ * A DRAWN PERSON JOINS THE TOWN, its memberships landed and its rank not dealt: the misfit secret, the hidden allegiance, the
+ * place, the standing, the tie, the goal and the forge's last passes. The town's people and ties are written with the
  * newcomer's in them; no other person's card changes.
  * @param {Rec} settlement @param {Rec} card the newcomer @param {ReturnType<typeof personStream>} stream the newcomer's own
  * @returns {{ ties: Rec[], left: import('./delta.js').LeftLine[] }}
@@ -318,17 +319,11 @@ export function joinsTheTown(settlement, card, stream) {
   const crimHouseNames = new Set(criminalHousesOf(settlement).map((h) => String(rec(h).name || '')));
   const crimFaces = people.filter((p) => rec(p.institution).kind === 'house' && crimHouseNames.has(String(rec(p.institution).key || '')));
   dealAllegiances(settlement, [card, ...crimFaces], /** @type {import('../people/allegiance.js').DealStream} */ (/** @type {unknown} */ (stream.fork('allegiance'))));
+  if (card.allegiance) card.allegiance = { ...rec(card.allegiance), guildPush: guildPushOf(card, settlement) };
 
-  // 3b. A3 (the chair, 21:02 UTC on 2026-12-18): THE RANK AFTER THE LAST where the forge ranks every member of the power
-  // (castPowers.js :: rankPowers ranks three a power: a power whose members all hold a rank and number fewer than three
-  // takes the newcomer next; a power with no member left takes it first, so the seat is held again); every other power
-  // leaves it unranked. Then the importance band of its best rank, by rankPowers' own rule (draw-free)
-  for (const m of list(card.memberships)) {
-    const ranks = people.flatMap((p) => list(p.memberships).filter((x) => x.power === m.power).map((x) => x.rank));
-    if (ranks.length < RANKS && ranks.every((r) => Number.isInteger(r))) m.rank = ranks.length ? Math.max(...ranks.map(Number)) + 1 : 1;
-  }
-  const best = list(card.memberships).reduce((acc, m) => (Number.isInteger(m.rank) && (acc === null || Number(m.rank) < acc) ? Number(m.rank) : acc), /** @type {number|null} */ (null));
-  card.importance = best === null ? 'minor' : rungBandsForTier(tier)[/** @type {'head' | 'middle' | 'lowest'} */ (RUNG_KEYS[best - 1])];
+  // 3b. THE NEWCOMER'S PLACE, by the one sum over the town as it now stands (generators/people/settleStanding.js, draw-free), with the
+  // band it gives. Whoever moves for them is moved at the step's end (placesAnew.js)
+  takesAPlace(settlement, people, card, tier);
 
   // 3c. A1: the newcomer's handler by the allegiance's own rule (assignHandlers, the forge's A4, after the ranks), every
   // other person's allegiance put back as it was (the rule re-deals any allegiance whose handler is unset; copies, since
@@ -451,8 +446,7 @@ function apply(settlement, change) {
 }
 
 /**
- * THE MEMBERSHIPS AND THE RANK (castPowers.js :: landMemberships, one face; A3's rank after the last and its importance
- * band), free of draws; the card is written in place.
+ * THE MEMBERSHIPS AND THE PLACE (castPowers.js :: landMemberships, one face; the one sum and the band it gives), free of draws; the card is written in place.
  * @param {Rec} settlement @param {Rec} card @param {Rec | null} house @param {string | null} houseName @param {Rec[]} people @param {string} tier
  */
 function landMemberships(settlement, card, house, houseName, people, tier) {
@@ -466,12 +460,14 @@ function landMemberships(settlement, card, house, houseName, people, tier) {
       .filter((b) => Number(b.share) > 0 && powers.has(String(b.faction)))
       .map((b) => ({ power: b.faction, rank: null, share: Math.round(Number(b.share) * 10000) / 10000, veiled: veiled.has(String(b.faction)) }));
   }
-  for (const m of list(card.memberships)) {
-    const ranks = people.flatMap((p) => list(p.memberships).filter((x) => x.power === m.power).map((x) => x.rank));
-    if (ranks.length < RANKS && ranks.every((r) => Number.isInteger(r))) m.rank = ranks.length ? Math.max(...ranks.map(Number)) + 1 : 1;
-  }
-  const best = list(card.memberships).reduce((acc, m) => (Number.isInteger(m.rank) && (acc === null || Number(m.rank) < acc) ? Number(m.rank) : acc), /** @type {number|null} */ (null));
-  card.importance = best === null ? 'minor' : rungBandsForTier(tier)[/** @type {'head' | 'middle' | 'lowest'} */ (RUNG_KEYS[best - 1])];
+  takesAPlace(settlement, people, card, tier);
+}
+
+/** The newcomer's place in each power of theirs and the band it gives; the others are read, never written. @param {Rec} settlement @param {Rec[]} people @param {Rec} card @param {string} tier */
+function takesAPlace(settlement, people, card, tier) {
+  const cast = [...people.map((p) => ({ ...p })), card];
+  settleStanding(settlement, cast, list(settlement.relationships), { follow: false, speakers: false, bands: false });
+  card.importance = importanceOf(card, tier);
 }
 
 export default { kind: ADD_PERSON, apply };

@@ -20,12 +20,13 @@ import usePartyLiveRefresh from './usePartyLiveRefresh.js';
 import { t } from '../copy/index.js';
 import { DOOR, doorClosed } from '../lib/underDevelopment.js';
 
-// A SETTLEMENT THAT DOES NOT OPEN (GALLERY VISITOR 1, (55); the twenty-first chair's order of 12:21 UTC on 2026-12-16): one outcome on
-// every road (a miss, a refusal, a thrown error, a wait that never ends): the same words and the same page, never a word taken from
-// an error. While both share doors are closed, that state's own line stands for it.
+// A SETTLEMENT THAT DOES NOT OPEN (GALLERY VISITOR 1, (55); the twenty-first chair's order of 12:21 UTC on 2026-12-16): one page on
+// every road, never a word taken from an error: a miss and a refusal in the same words, a read that failed or never ended in its own. While both share doors are closed, that state's own line stands for it.
 export const NOT_AVAILABLE = 'This settlement is not available.';
 // (56): the page's title on every road on which a settlement does not open (the chair's order of 12:38 UTC on 2026-12-16)
 export const NOT_OPEN_TITLE = 'This settlement is unavailable';
+/** The title where the read itself failed or came too late: never told as a settlement that is not there, and no line about its maker. */
+export const READ_FAILED_TITLE = 'This settlement did not open';
 /** Under that title: the likeliest reasons, which send the reader to its maker; with the doors open it stands alone. */
 export const NOT_OPEN_WHY = 'Its maker may have stopped sharing it or made a new link.';
 export const SHARE_LINK_NOT_AVAILABLE = `${NOT_OPEN_WHY} Shared maps and campaigns are under development.`;
@@ -241,7 +242,7 @@ export function useGalleryPageState(routeSlug = null) {
     setActionNotice(null);
     if (!options.replace) navigate('gallery', { params: { slug } });
     try {
-      const next = await waited(fetchPublicDossier(slug));
+      const next = await waited(fetchPublicDossier(slug, { throwOnError: true }));
       if (dossierRequestGenRef.current !== requestGen) return;
       // V-25b — a settlement miss may be an unlisted CAMPAIGN party link. Resolve it
       // to its read-only player face before declaring the slug unavailable.
@@ -269,9 +270,9 @@ export function useGalleryPageState(routeSlug = null) {
       }
     } catch (err) {
       if (dossierRequestGenRef.current !== requestGen) return;
-      // (55): never a word taken from the error; the same outcome as a miss
+      // (55): never a word taken from the error; a read that failed or came too late says that it did not open
       console.error('[gallery] a settlement did not open', err);
-      setDossierError(notOpenLine());
+      setDossierError(READ_FAILED_TITLE);
       setDossier(null);
     } finally {
       if (dossierRequestGenRef.current === requestGen) setDossierLoading(false);

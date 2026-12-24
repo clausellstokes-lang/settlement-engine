@@ -72,7 +72,7 @@ const CHAIN_WORDS = {
   'Mountain Pass Control': 'Mountain pass control',
   'Mountain Pass': 'Mountain pass',
   'Defense & Security': 'Defence & security',
-  'Standing Garrison': 'Standing garrison',
+  'Standing Garrison': 'Standing garrison', 'Standing Watch': 'Standing watch',
   'Mercenary Forces': 'Mercenary forces',
   'Adventuring & Escort': 'Adventuring & escort',
   'Healing & Medicine': 'Healing & medicine',
@@ -101,6 +101,9 @@ const CHAIN_WORDS = {
   'Smuggling & Contraband': 'Smuggling & contraband',
   'Organised Crime': 'Organized crime',
   'Forced Labour Economy': 'Forced labour economy',
+  'Legal Services': 'Legal services', 'Medical Services': 'Medical services', 'Military Contracts': 'Military contracts', 'Port Revenue': 'Port revenue',
+  'Arcane Services': 'Arcane services', 'Religious Revenue': 'Religious revenue', 'Scholarly Revenue': 'Scholarly revenue', 'Alchemical Trade': 'Alchemical trade',
+  'Banking & Finance': 'Banking & finance', 'Education & Scholarship': 'Education & scholarship', 'Planar Commerce': 'Planar commerce',
   'River Toll': 'River toll',
   'Harbour Dues': 'Harbour dues',
 };
@@ -112,6 +115,8 @@ const OTHER_WORDS = {
   'Import/export bypass': 'Goods moved past customs',
   'Military services — standing army leasing, siege engineering, garrison contracts':
     'Military services (army hire, siege engineering, garrison contracts)',
+  'Military services — garrison contracts and armed escort': 'Military services (garrison contracts, armed escort)',
+  'Mercenary services — trained companies available for hire': 'Mercenary services (trained companies for hire)',
   "Jewelers' guild": 'Jewellers’ guild',
   "jewelers' guild": 'jewellers’ guild',
   'Partial processing - worked only to semi-finished goods': 'Worked here only as far as half-finished goods.',

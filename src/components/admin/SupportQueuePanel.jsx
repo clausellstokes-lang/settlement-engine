@@ -35,7 +35,7 @@ const STATUS_LABELS = {
   triage: 'Triage',
   assigned: 'Assigned',
   in_progress: 'In progress',
-  waiting_on_user: 'Waiting on user',
+  waiting_on_user: 'Waiting for their reply',
   resolved: 'Resolved',
   closed: 'Closed',
   reopened: 'Reopened',
@@ -48,13 +48,24 @@ const FAQ_SLUGS = [
 // Display labels for the FAQ <select>. The VALUE stays the raw slug (the wire
 // value for link_ticket_faq); only the visible text is prettified.
 const FAQ_LABELS = {
-  creditGrant: 'Credit grant',
-  cancelAnytime: 'Cancel anytime',
-  refundWindow: 'Refund window',
-  founderLifetime: 'Founder lifetime',
-  galleryPrivacy: 'Gallery privacy',
-  aiOrSim: 'AI or simulation',
+  creditGrant: 'What do credits pay for?',
+  cancelAnytime: 'Can I cancel my subscription?',
+  refundWindow: 'Can I get a refund?',
+  founderLifetime: 'What is a Founder chair?',
+  galleryPrivacy: 'Is my settlement private when I save it?',
+  aiOrSim: 'Does SettlementForge use AI to write my settlement?',
 };
+
+/** The subject as it is printed: a message sent from the Support page was stored under a name nobody pressed. */
+const subjectOf = (ticket) => (ticket.subject === 'In-app feedback' ? 'Message from the Support page' : ticket.subject);
+/** Who wrote a line of the ticket. */
+const writerOf = (role) => (!role || role === 'user' ? 'The person' : role === 'automatic' ? 'Automatic check' : 'Support');
+/** A change of status as the person reads it in Account, under the name this desk gives the status; a stored reason follows. */
+function statusLine(body) {
+  const m = /^Status changed to ([a-z_]+)(?:\s+\u2014\s+([\s\S]+))?$/.exec(String(body || ''));
+  if (!m || !STATUS_LABELS[m[1]]) return body;
+  return `This ticket is now “${STATUS_LABELS[m[1]]}”.${m[2] ? ` ${m[2]}` : ''}`;
+}
 
 /** Invoke an admin-actions edge action. Returns the data payload or throws. */
 async function callAdmin(body) {
@@ -68,6 +79,7 @@ export default function SupportQueuePanel() {
   const mobile = useIsMobile();
   const [filter, setFilter] = useState('');           // '' = all
   const [tickets, setTickets] = useState([]);
+  const [none, setNone] = useState(false);           // a reading that went well and found no ticket
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [status, setStatus] = useState(null);
@@ -86,16 +98,16 @@ export default function SupportQueuePanel() {
   const loadInto = useCallback(async () => {
     const data = await callAdmin({ action: 'list_ticket_pool', status: filter || undefined });
     const rows = Array.isArray(data?.tickets) ? data.tickets : [];
-    setTickets(rows);
+    setTickets(rows); setNone(rows.length === 0);
     return rows;
   }, [filter]);
 
   const load = useCallback(async () => {
-    setLoading(true); setError(null);
+    setLoading(true); setError(null); setNone(false);
     try {
       await loadInto();
     } catch (e) {
-      setError(e?.message || 'Failed to load queue'); setTickets([]);
+      setError(e?.message || 'The tickets did not load. Try again.'); setTickets([]);
     } finally {
       setLoading(false);
     }
@@ -107,7 +119,7 @@ export default function SupportQueuePanel() {
       const data = await callAdmin({ action: 'list_ticket_thread', ticketId: ticket.id });
       setEvents(Array.isArray(data?.events) ? data.events : []);
     } catch (e) {
-      setError(e?.message || 'Failed to load thread');
+      setError(e?.message || 'This ticket did not load. Open it again.');
     } finally {
       setBusy(false);
     }
@@ -138,7 +150,7 @@ export default function SupportQueuePanel() {
         return { ...prev, ...local, ...(fresh || {}) };
       });
     } catch (e) {
-      setError(e?.message || 'Action failed');
+      setError(e?.message || 'That did not finish. Open the ticket again before you try again.');
     } finally {
       setBusy(false);
     }
@@ -159,7 +171,7 @@ export default function SupportQueuePanel() {
     // and its body padding — a self-framed card here would be a doubled
     // boundary + doubled padding. The active-ticket detail panel below keeps
     // its own frame.
-    <section aria-label="Support ticket queue">
+    <section aria-label="Support tickets">
 
       <TextInputDialog
         open={!!prompt}
@@ -175,14 +187,14 @@ export default function SupportQueuePanel() {
       <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, marginBottom: SP.md }}>
         <label htmlFor="queue-status-filter" style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans }}>
           Status
-          <select id="queue-status-filter" value={filter} onChange={(e) => setFilter(e.target.value)}
+          <select id="queue-status-filter" value={filter} onChange={(e) => { setFilter(e.target.value); setNone(false); }}
             style={{ marginLeft: SP.xs, fontSize: FS.sm, padding: '4px 6px', border: `1px solid ${BORDER}` }}>
             <option value="">All</option>
             {STATUSES.map((s) => <option key={s} value={s}>{STATUS_LABELS[s] || s}</option>)}
           </select>
         </label>
         <Button variant="gold" size="sm" onClick={load} disabled={loading}>
-          Load queue
+          Show tickets
         </Button>
       </div>
 
@@ -191,7 +203,7 @@ export default function SupportQueuePanel() {
 
       {/* Queue list */}
       {tickets.length > 0 && (
-        <div role="table" aria-label="Ticket queue"
+        <div role="table" aria-label="Support tickets"
           style={{ maxHeight: 240, overflowY: 'auto', marginBottom: SP.md, border: `1px solid ${BORDER2}` }}>
           <div role="row" style={{
             display: 'flex', gap: SP.sm, padding: `${SP.xs}px ${SP.md}px`,
@@ -201,7 +213,7 @@ export default function SupportQueuePanel() {
             <span role="columnheader" style={{ minWidth: 72, textAlign: 'left' }}>Number</span>
             <span role="columnheader" style={{ minWidth: 84, textAlign: 'left' }}>Account ID</span>
             <span role="columnheader" style={{ flex: 2, textAlign: 'left' }}>Subject</span>
-            <span role="columnheader" style={{ flex: 1, textAlign: 'left' }}>Email (masked)</span>
+            <span role="columnheader" style={{ flex: 1, textAlign: 'left' }}>Email</span>
             <span role="columnheader" style={{ textAlign: 'left' }}>Priority</span>
             <span role="columnheader" style={{ textAlign: 'left' }}>Status</span>
           </div>
@@ -216,11 +228,11 @@ export default function SupportQueuePanel() {
               <span role="cell" style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED, minWidth: 72, textAlign: 'left' }}>{t.ticket_number}</span>
               <span role="cell" style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED, minWidth: 84, textAlign: 'left', fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace' }}>{t.account_number || '–'}</span>
               <span role="cell" style={{ flex: 2, fontWeight: 600, textAlign: 'left', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                {t.subject}
+                {subjectOf(t)}
               </span>
               <span role="cell" style={{ flex: 1, color: MUTED, textAlign: 'left', fontSize: chromeFontSize(FS.xxs, mobile) }}>{t.email_masked || '–'}</span>
               <span role="cell" style={{ color: MUTED, textTransform: 'uppercase', fontSize: chromeFontSize(FS.xxs, mobile) }}>{t.priority}</span>
-              <span role="cell" style={{ color: t.status === 'new' ? swatch['#8C6F32'] : MUTED, textTransform: 'uppercase', fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 700 }}>{t.status}</span>
+              <span role="cell" style={{ color: t.status === 'new' ? swatch['#8C6F32'] : MUTED, textTransform: 'uppercase', fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 700 }}>{STATUS_LABELS[t.status] || t.status}</span>
             </Button>
           ))}
         </div>
@@ -234,16 +246,16 @@ export default function SupportQueuePanel() {
             {active.account_number && (
               <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace' }}>{active.account_number}</span>
             )}
-            <h4 style={{ margin: 0, fontFamily: serif_, fontSize: FS.lg, color: INK, flex: 1 }}>{active.subject}</h4>
+            <h4 style={{ margin: 0, fontFamily: serif_, fontSize: FS.lg, color: INK, flex: 1 }}>{subjectOf(active)}</h4>
             <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED }}>{active.email_masked}</span>
-            <span style={{ fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 700, color: swatch['#8C6F32'], textTransform: 'uppercase' }}>{active.status}</span>
+            <span style={{ fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 700, color: swatch['#8C6F32'], textTransform: 'uppercase' }}>{STATUS_LABELS[active.status] || active.status}</span>
           </div>
 
           {/* Action set */}
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: SP.sm, marginBottom: SP.md }}>
             <Button variant="gold" size="sm" disabled={busy}
-              onClick={() => runAction({ action: 'claim_ticket', ticketId: id }, 'Ticket claimed.')}>
-              Claim
+              onClick={() => runAction({ action: 'claim_ticket', ticketId: id }, 'The ticket is assigned to you.')}>
+              Assign to me
             </Button>
 
             <label htmlFor="queue-set-status" style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans, display: 'flex', alignItems: 'center', gap: 4 }}>
@@ -264,28 +276,28 @@ export default function SupportQueuePanel() {
 
             <Button variant="ghost" size="sm" disabled={busy}
               onClick={() => ask(
-                { title: 'Reply to user', body: 'This reply is visible to the ticket owner.', label: 'Reply', confirmLabel: 'Send reply' },
+                { title: 'Reply to this person', body: 'It appears in their ticket, and they get an email about it.', label: 'Reply', confirmLabel: 'Send reply' },
                 (body) => runAction(
                   { action: 'post_ticket_reply', ticketId: id, body, visibility: 'user' },
-                  'Reply posted.',
+                  'Reply sent.',
                 ),
-              )}>Reply to user</Button>
+              )}>Reply</Button>
 
             <Button variant="ghost" size="sm" disabled={busy}
               onClick={() => ask(
-                { title: 'Add internal note', body: 'The ticket owner can never read this note.', label: 'Internal note', confirmLabel: 'Add note' },
+                { title: 'Add a note', body: 'Only the team can read it.', label: 'Note', confirmLabel: 'Add note' },
                 (body) => runAction(
                   { action: 'post_ticket_reply', ticketId: id, body, visibility: 'internal' },
-                  'Internal note added.',
+                  'Note added.',
                 ),
-              )}>Internal note</Button>
+              )}>Add note</Button>
 
             <label htmlFor="queue-link-faq" style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans, display: 'flex', alignItems: 'center', gap: 4 }}>
-              Link FAQ
+              Point to a question
               <select id="queue-link-faq" value={active.linked_faq || ''} disabled={busy}
                 onChange={(e) => { if (e.target.value) runAction(
                   { action: 'link_ticket_faq', ticketId: id, faq: e.target.value },
-                  'FAQ article linked.',
+                  'The ticket now points to this question.',
                 ); }}
                 style={{ fontSize: FS.sm, padding: '4px 6px', border: `1px solid ${BORDER}` }}>
                 <option value="">–</option>
@@ -294,12 +306,14 @@ export default function SupportQueuePanel() {
             </label>
           </div>
 
+          <p style={{ margin: `0 0 ${SP.md}px`, fontSize: FS.sm, color: BODY, fontFamily: sans, lineHeight: 1.5 }}>
+            The status changes as you choose it. The person gets an email when you choose Assigned, Waiting for their reply, Resolved, Closed or Reopened, and their reply opens a resolved or closed ticket again. If the automatic check opened the ticket, read its first note before you choose Resolved or Closed.
+          </p>
+
           {/* Thread (support sees ALL events, incl. internal notes) */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm, maxHeight: 300, overflowY: 'auto', borderTop: `1px solid ${BORDER2}`, paddingTop: SP.md }}>
             {busy && events.length === 0 ? (
-              <div style={{ textAlign: 'center', padding: SP.md, color: MUTED, fontSize: FS.sm }}>Loading…</div>
-            ) : events.length === 0 ? (
-              <div style={{ fontSize: FS.sm, color: MUTED }}>No events yet.</div>
+              <div style={{ textAlign: 'center', padding: SP.md, color: MUTED, fontSize: FS.sm }}>Loading this ticket…</div>
             ) : events.map((ev) => {
               const internal = ev.visibility === 'internal';
               return (
@@ -309,11 +323,10 @@ export default function SupportQueuePanel() {
                   border: `1px solid ${internal ? GOLD : BORDER2}`,
                 }}>
                   <div style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED, fontFamily: sans, marginBottom: 2 }}>
-                    {ev.author_role || 'user'}
-                    {internal ? ' · Internal note. The ticket owner can never read this.' : ''}
-                    {ev.kind === 'status_change' ? ' · update' : ''}
+                    {writerOf(ev.author_role)}
+                    {internal ? ', a note only the team can read' : ''}
                   </div>
-                  <div style={{ fontSize: FS.sm, color: INK, lineHeight: 1.5, whiteSpace: 'pre-wrap' }}>{ev.body}</div>
+                  <div style={{ fontSize: FS.sm, color: INK, lineHeight: 1.5, whiteSpace: 'pre-wrap' }}>{ev.kind === 'status_change' ? statusLine(ev.body) : ev.body}</div>
                 </div>
               );
             })}
@@ -321,11 +334,8 @@ export default function SupportQueuePanel() {
         </div>
       )}
 
-      {!active && !loading && tickets.length === 0 && (
-        <p style={{ fontSize: FS.sm, color: BODY, fontFamily: sans }}>
-          Load the queue to triage tickets. Claim a ticket, transition its status, reply to the user,
-          add internal notes, or link an FAQ article.
-        </p>
+      {none && !loading && (
+        <p role="status" style={{ fontSize: FS.sm, color: BODY, fontFamily: sans }}>No tickets with this status.</p>
       )}
     </section>
   );

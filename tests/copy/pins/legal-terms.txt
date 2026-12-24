@@ -6,7 +6,7 @@ The service
 SettlementForge is a tool for game masters. It forges settlements for tabletop role-playing games, each simulated from conditions such as its size and terrain.
 Two parts are optional. One is narration: AI writes it from what the simulator made. The other is the Realm, where time passes and your settlements change with it; it is under development.
 Your account
-You can forge settlements without an account. Saving them takes one, and so do some other features. When you create an account, you confirm your email address. You may set recovery questions later, in your account, in case you forget your password.
+You can forge settlements without an account. Saving them takes one, and so do some other features. When you create an account with an email address, you confirm that address. You may set recovery questions later, in your account, in case you forget your password.
 You are responsible for keeping your sign-in details and recovery answers secure, and for what is done under your account. If you believe someone has got into it without your permission, tell us promptly.
 Messages from us
 We may write to you about security, changes of policy, moderation, billing or the running of your account. We may do so under “Messages” in your account and at its email address. These are not marketing messages.
@@ -38,8 +38,8 @@ Cancelling your plan
 The Cartographer plan is billed monthly, and you can cancel it at any time from your account, under “Subscription”. Your access then continues to the end of the billing period you have already paid for, and you are not charged again. We do not generally refund part of a month, except where consumer law in your jurisdiction requires it.
 The Privacy policy says what becomes of your saved work after that.
 Narration
-Your first narration is free, unless you have chosen a fast model under “AI model” in your account. Every other narration spends credits, and you are only charged for narrations you actually receive. If a narration fails, its credit is returned automatically, and you keep any text that had already arrived.
-There are two exceptions. The credit is spent if you leave the page, or your connection is lost, after some of the text has arrived, or if the narration reached its end with at least half of it written. If a credit that should come back does not, write to Support and we will correct the charge.
+Your first narration is free, unless you have chosen a fast model under “AI model” in your account. Every other narration spends credits, and you are only charged for narrations you actually receive. If a narration fails, its credits are returned automatically, and you keep any text that had already arrived.
+There are two exceptions. The credits are spent if you leave the page, or your connection is lost, after some of the text has arrived, or if the narration reached its end with at least half of it written. If credits that should come back do not, write to Support and we will correct the charge.
 Dossier PDF
 One settlement’s dossier as a PDF is a one-time purchase. After payment you download it from the page you return to. If you are charged and the PDF never arrives, write to Support and we will make it right.
 The PDF stays yours to download again for as long as that settlement is saved. If you delete the settlement, your right to download its PDF goes with it.

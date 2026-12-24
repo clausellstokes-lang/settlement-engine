@@ -225,6 +225,23 @@ export const PROSPERITY_WORDS = Object.freeze(['subsistence', 'struggling', 'poo
 /** The food record's sources (`foodGenerator.js`), the four the vocabulary names as atoms. */
 const FOOD_SOURCE_ATOMS = Object.freeze(['fish', 'grain', 'game', 'livestock']);
 
+/**
+ * The goods a price is known of (the owner's order on prices of 2026-12-24): the wares of the account of goods, by key, in the
+ * account's order. `dear: bread`, `very dear: bar_iron`, `cheap: ale` name one of them.
+ */
+export const PRICE_WARE_WORDS = Object.freeze([
+  'grain', 'livestock', 'wool', 'flax', 'hops', 'animal_feed', 'raw_hides', 'tallow', 'beeswax', 'honey', 'furs', 'feathers',
+  'fish', 'herbs', 'dates', 'camels', 'pack_animals', 'timber', 'firewood', 'peat', 'coal', 'charcoal', 'clay', 'stone',
+  'glass_sand', 'iron_ore', 'precious_ore', 'gems', 'salt', 'yew_wood', 'reeds', 'sacred_wood', 'ritual_components',
+  'recovered_artefacts', 'rare_texts', 'healing_waters', 'mineral_salts', 'alum', 'sulfur', 'hunting_trophies', 'dyes',
+  'paper', 'incense', 'precious_metals', 'bar_iron', 'leather', 'linen', 'cloth', 'sawn_timber', 'cut_stone',
+  'finished_cloth', 'rope', 'malt', 'flour', 'bread', 'ale', 'meat', 'cheese', 'salted_fish', 'wine', 'vinegar', 'tools',
+  'clothing', 'boots', 'furniture', 'pottery', 'bricks', 'barrels', 'candles', 'soap', 'herbal_remedies', 'glassware',
+  'books', 'broadsheets', 'jewellery', 'decorative_items', 'arms', 'fine_arms', 'hunting_equipment', 'bows', 'reagents',
+  'potions', 'alchemical_products', 'trained_horses', 'hunting_dogs', 'trained_falcons', 'river_craft', 'ships', 'maps',
+  'extraplanar_goods',
+]);
+
 /** The trade-route kinds (`tradeRouteSemantics.js`). */
 export const ROUTE_WORDS = Object.freeze(['road', 'river', 'port', 'crossroads', 'isolated', 'mountain_pass']);
 
@@ -267,6 +284,7 @@ export const ROUTE_WORDS = Object.freeze(['road', 'river', 'port', 'crossroads',
  * @property {string} [prosperity]
  * @property {Readonly<Record<string, boolean>>} [office] DAILY-3 B3 L8: `officeForms.js :: officesOf`, office key -> holds
  * @property {'hunted'|'preached'|null} [heresy] FAITH-CURE AR-10: `heresyStance.js :: heresyStanceOf`
+ * @property {ReturnType<typeof import('./prices.js').pricesOf>} [prices] what costs more or less than usual (`prices.js`)
  * @property {boolean} [magicPractitioner] FAITH-CURE AR-15b: `magicReliance.js :: magicPractitioners`
  */
 /**
@@ -278,6 +296,8 @@ export const ROUTE_WORDS = Object.freeze(['road', 'river', 'port', 'crossroads',
  * @property {string} home the fact home that answers it (`factsOf(record).<home>`), or '' when none
  * @property {((facts: FactsLike, key: string|null, ctx: Record<string, unknown>) => unknown) | null} reader
  *   the ONE reader; `null` = no home yet, so the atom cannot be declared
+ * @property {boolean} [oldLineStands] where the record doesn't answer the atom, a line that needs it stands as it did before the atom was
+ *   written on it (and its twin, which excludes it, stays out); every other dimension refuses an unanswered atom
  * @property {string} [needsContext] the ctx field the reader needs (a per-line fact: `npc`; a pair's: `pair`)
  */
 
@@ -291,6 +311,9 @@ const bool = (v) => (typeof v === 'boolean' ? v : undefined);
 const dim = (d) => Object.freeze(d);
 /** BAR4-PEOPLE (TI1): a pair's fact the tie draw hands its lines (`people/ties.js :: withPairTies`); unanswered elsewhere. @param {unknown} read @param {Record<string, unknown> | null | undefined} ctx */
 const pairFact = (read, ctx) => (typeof read === 'function' && ctx && 'pair' in ctx ? read(ctx.pair) : undefined);
+
+/** @param {FactsLike} f @param {'dear'|'veryDear'|'cheap'} side @param {string|null} key @returns {boolean|undefined} */
+const priced = (f, side, key) => (f.prices && key ? f.prices[side].includes(key) : undefined);
 
 /**
  * THE VOCABULARY. Atom names are EXACTLY the design's §1 table and §3.2 lists.
@@ -678,6 +701,16 @@ export const FACT_DIMENSIONS = Object.freeze({
   // are present and paid" the second.
   force: dim({ shape: 'presence', home: 'orderForce', keys: ORDER_FORCE_WORDS,
     reader: (/** @type {FactsLike} */ f, /** @type {string|null} */ key) => (f.orderForce && typeof f.orderForce === 'object' && key ? bool(/** @type {Record<string, unknown>} */ (f.orderForce)[key]) : undefined) }),
+  // ── prices (the owner's order of 2026-12-24; `prices.js`, off the prices the economy stores): `dear: <ware>` from one and a half
+  // times the usual price, `very dear: <ware>` from double, `cheap: <ware>` from a quarter less down; `dear food` = grain, flour,
+  // bread, meat or fish is dear; `dear any` = some ware is; `prices steady` = every ware is from a quarter less to a quarter more.
+  // A settlement that stores no prices answers none of them, and there a line that needs one stands as it did (`oldLineStands`).
+  dear: dim({ shape: 'presence', home: 'prices', keys: PRICE_WARE_WORDS, oldLineStands: true, reader: (f, key) => priced(f, 'dear', key) }),
+  'very dear': dim({ shape: 'presence', home: 'prices', keys: PRICE_WARE_WORDS, oldLineStands: true, reader: (f, key) => priced(f, 'veryDear', key) }),
+  cheap: dim({ shape: 'presence', home: 'prices', keys: PRICE_WARE_WORDS, oldLineStands: true, reader: (f, key) => priced(f, 'cheap', key) }),
+  'dear food': dim({ shape: 'presence', home: 'prices', oldLineStands: true, reader: (f) => bool(f.prices?.dearFood) }),
+  'dear any': dim({ shape: 'presence', home: 'prices', oldLineStands: true, reader: (f) => bool(f.prices?.dearAny) }),
+  'prices steady': dim({ shape: 'presence', home: 'prices', oldLineStands: true, reader: (f) => bool(f.prices?.steady) }),
   // ── the crisis dimension (the inverse default) ──
   crisis: dim({ shape: 'crisis', home: 'crisis', reader: (f) => f.crisis }),
   // PAGE-7 (CAUSES-DATA addendum 3, item 2: the chair's ruling of 16:30; addendum 4 adds `caravans`; vetoable by the owner,
@@ -971,7 +1004,8 @@ export function crisisAdmits(values, facts, options = {}) {
 
 /**
  * THE ONE RULE. Is this declaration admitted by this record? `refused` names every atom the
- * record contradicts or that is unanswered (fail-closed), in the declaration's own spelling.
+ * record contradicts or that is unanswered (fail-closed), in the declaration's own spelling. One exception: a needed atom of a
+ * dimension marked `oldLineStands` that the record doesn't answer is no refusal.
  * @param {Readonly<Declaration>} decl
  * @param {FactsLike|null|undefined} facts
  * @param {{ crisisScoped?: boolean, ctx?: Record<string, unknown> }} [options]
@@ -979,7 +1013,10 @@ export function crisisAdmits(values, facts, options = {}) {
  */
 export function declarationAdmits(decl, facts, options = {}) {
   /** @type {string[]} */ const refused = [];
-  for (const a of decl.needs) if (atomHolds(a, facts, options.ctx) !== true) refused.push(a);
+  for (const a of decl.needs) {
+    const held = atomHolds(a, facts, options.ctx);
+    if (held !== true && !(held === undefined && FACT_DIMENSIONS[parseAtom(a)?.dimension ?? '']?.oldLineStands)) refused.push(a);
+  }
   for (const a of decl.excludes) if (atomHolds(a, facts, options.ctx) !== false) refused.push(`no ${a}`);
   if (crisisAdmits(decl.crisis, facts, options) !== true) refused.push(decl.crisis.length ? `crisis: ${decl.crisis.join(', ')}` : 'crisis: calm');
   return { admitted: refused.length === 0, refused };

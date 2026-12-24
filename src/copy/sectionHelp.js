@@ -21,7 +21,7 @@ import { DOOR, doorClosed } from '../lib/underDevelopment.js';
  * it; with the Realm closed there is nothing to say, and with it open the one true clause stands: the pulse re-judges
  * Food Security (`lib/underDevelopment.js`; N-52 point 4 (a), row X4).
  */
-export const SYSTEMS_HEALTH_VINTAGE = doorClosed(DOOR.REALM) ? '' : 'Food Security is re-judged as your campaign goes on.';
+export const SYSTEMS_HEALTH_VINTAGE = doorClosed(DOOR.REALM) ? '' : 'Food security is re-judged as your campaign goes on.';
 
 /** @type {Readonly<Record<string, string>>} */
 export const SECTION_HELP = Object.freeze({
