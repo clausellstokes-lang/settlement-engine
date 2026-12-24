@@ -1,4 +1,4 @@
-import { headWords, namesInLine, plainWords } from '../../domain/changeLog/compareReadings.js';
+import { headWords, namesInLine, PLACE, plainWords, QUOTED } from '../../domain/changeLog/compareReadings.js';
 
 /**
  * changeLog/pageRead.js: A DRAWN PAGE, READ OFF (CHRONICLE 1 and 2). Every word a page prints, in blocks and lines: under which heading it stands, on
@@ -25,6 +25,19 @@ const LED = '.lk-services-price, .lk-rumors-quiet';
 const LEADS = /^([^:.!?]{1,40}): (?=\S)/;
 /** A tie's line on a person's card. */
 const TIE = '[data-tie-direction]';
+/** A row that begins with its own name, in strong letters before the first dot. */
+const ROW_NAME = '.lk-power-dm-row > strong:first-child';
+/** A line about one power or one house, whose name it begins with, under a heading over several such lines. */
+const ABOUT = Object.freeze(['crisis-stake', 'crisis-lever']);
+/** What somebody says on a card, with who says it, and beneath it the DM's own word on it. */
+const VOICE = '[data-testid="card-voice"]';
+const SPEAKER = '[data-testid="card-voice-by"]';
+const VOICE_DM = '[data-testid="card-voice-dm"]';
+/** What stands beside the word of how a trade stands: its export. */
+const PARTS = '.lk-ledger-flow .lk-entry__parts';
+/** One place of the card, though the page draws it in more than one way: how a trade stands, and what it puts out. */
+const STATE = '.lk-ledger-flow .lk-entry__lead, [data-testid="flow-crisis-mark"]';
+const YIELDS = /^(?:Outputs|Normally yields)$/;
 /** The items of a list that stands in one line. */
 const ITEMS = '.lk-comma__item, .lk-houses-links > .lk-houses-name';
 /** What is said over a run of a card's names, beside their label. */
@@ -80,10 +93,13 @@ function rowLines(row) {
   return label && words ? [{ label, words }] : label || words ? [{ words: label || words }] : [];
 }
 
-/** A label that stands in a line of its own is the label of the words under it. @param {ReadLine[]} lines @returns {ReadLine[]} */
+/** A label that stands in a line of its own is the label of the words under it, and of every line of their sort that follows. @param {ReadLine[]} lines @returns {ReadLine[]} */
 const labelled = (lines) => lines.reduce((/** @type {ReadLine[]} */ out, l) => {
   const last = out[out.length - 1];
-  if (last?.label && !last.words && !l.label) out[out.length - 1] = { ...l, label: last.label }; else out.push(l);
+  if (last?.label && !last.words && !l.label) out[out.length - 1] = { ...l, label: last.label };
+  // several lines of one sort stand under it
+  else if (last?.label && !l.label && last.spot === l.spot && ABOUT.some((own) => l.spot === `${PLACE}${own}`)) out.push({ ...l, label: last.label });
+  else out.push(l);
   return out;
 }, []);
 
@@ -102,7 +118,15 @@ function itemReader(root) {
 function spotOf(node) {
   let el = node.parentElement;
   while (el?.parentElement && !BLOCKS.has(el.tagName)) el = el.parentElement;
-  return el ? el.getAttribute('data-testid') || [el.tagName, ...[...el.classList].filter((c) => !c.includes('--') && c !== 'ek-part')].join('.') : '';
+  if (el?.matches(STATE)) return `${PLACE}state`;
+  const own = el?.getAttribute('data-testid');
+  return own ? `${PLACE}${own}` : el ? [el.tagName, ...[...el.classList].filter((c) => !c.includes('--') && c !== 'ek-part')].join('.') : '';
+}
+
+/** What is said on a card, its speaker behind it, in one line; and the DM's word on it. @param {Element} el @returns {ReadLine[]} */
+function voiceLines(el) {
+  const [by, dm] = [SPEAKER, VOICE_DM].map((which) => { const part = el.querySelector(which); return part ? wordsOf(part) : ''; });
+  return [{ words: [wordsOf(el, `${SPEAKER}, ${VOICE_DM}`), by].filter(Boolean).join(' '), of: QUOTED, spot: `${PLACE}voice` }, ...(dm ? [{ words: dm, spot: `${PLACE}voice-dm` }] : [])].filter((l) => l.words);
 }
 
 /** Everything a drawn page prints. @param {Element} root @param {{ spots?: boolean }} [also] `spots`: each line with its place on the card, to compare by @returns {Block[]} */
@@ -113,7 +137,7 @@ export function blocksRead(root, { spots = false } = {}) {
   /** @type {{ block: Block, name: Element | null, second?: Element | null, rolled?: string }} `rolled`: the label its last list of names stood under */
   let at = { block: { head: '', lines: [] }, name: null };
   out.push(at.block);
-  const none = () => ({ label: '', text: '', items: /** @type {string[]} */ ([]), led: false, tie: false, spot: '' });
+  const none = () => ({ label: '', text: '', items: /** @type {string[]} */ ([]), led: false, tie: false, of: '', spot: '' });
   let run = none();
   let apart = false;
   const end = () => {
@@ -121,7 +145,10 @@ export function blocksRead(root, { spots = false } = {}) {
     const led = run.led && !label ? LEADS.exec(words) : null;
     if (led) [label, words] = [led[1], words.slice(led[0].length)];
     const listed = run.items.length > 0 && run.items.join(', ') === words;
-    if (label || words) at.block.lines.push({ ...(label ? { label } : {}), words, ...(listed ? { items: run.items } : {}), ...(run.tie ? { of: words.split(' holds a tie to them')[0] } : {}), ...(spots && run.spot ? { spot: run.spot } : {}) });
+    // one thing put out is a list of one
+    const items = listed ? run.items : YIELDS.test(label) && words ? [words] : null;
+    const of = run.tie ? words.split(' holds a tie to them')[0] : run.of;
+    if (label || words) at.block.lines.push({ ...(label ? { label } : {}), words, ...(items ? { items } : {}), ...(of ? { of } : {}), ...(run.spot ? { spot: YIELDS.test(label) ? `${PLACE}yields` : run.spot } : {}) });
     run = none();
     apart = false;
   };
@@ -167,8 +194,11 @@ export function blocksRead(root, { spots = false } = {}) {
     if (el.matches(LED)) run.led = true;
     if (el.matches(HOLDS) && el.parentElement?.querySelector(OVER_THEM)) run.label = wordsOf(/** @type {Element} */ (el.parentElement.querySelector(OVER_THEM)));
     if (el.matches(TIE)) run.tie = true;
+    if (ABOUT.includes(String(el.getAttribute('data-testid')))) run.of = plainWords(el.firstElementChild?.textContent);
+    if (el.matches(PARTS) && run.text.trim() && !/^\s*\u00b7/.test(el.textContent || '')) { run.text = `${run.text.trimEnd()} \u00b7 `; apart = false; }
     if (el.matches(ITEMS)) run.items.push(wordsOf(el));
-    if (el.tagName === 'TR') at.block.lines.push(...rowLines(el));
+    if (el.matches(VOICE)) at.block.lines.push(...voiceLines(el));
+    else if (el.tagName === 'TR') at.block.lines.push(...rowLines(el));
     else if (el.matches('.lk-roll')) {
       // a list without a label of its own stands under the one before it, with what is said over this run of it
       const over = at.block.lines[at.block.lines.length - 1];
@@ -183,7 +213,7 @@ export function blocksRead(root, { spots = false } = {}) {
       if (!(next?.matches(HOLDS) || (next?.matches('.lk-roll') && (at.rolled || at.block.lines.at(-1)?.label)))) run.label += wordsOf(el);
     } else if (el.matches(LABELS) && el.nextElementSibling?.matches(HOLDS)) { end(); }
     else if (el.matches(LABELS) && !run.text.trim()) run.label += wordsOf(el);
-    else if (el.matches('strong, b') && !run.text.trim() && !run.label && /:\s*$/.test(el.textContent || '')) run.label += wordsOf(el);
+    else if (el.matches('strong, b') && !run.text.trim() && !run.label && (/:\s*$/.test(el.textContent || '') || (el.matches(ROW_NAME) && /^\s*\u00b7/.test(el.nextSibling?.textContent || '')))) run.label += wordsOf(el);
     else { if (afterItem(el)) { run.text += ', '; apart = false; } el.childNodes.forEach(walk); }
     if (block) end();
     if (at !== before && (name || el.matches(HELD))) { end(); at = before; headOver = before.block.head; }
@@ -191,7 +221,7 @@ export function blocksRead(root, { spots = false } = {}) {
   let headOver = '';
   root.childNodes.forEach(walk);
   end();
-  for (const b of out) b.lines = labelled(b.lines);
+  for (const b of out) b.lines = labelled(b.lines).map(({ spot, ...l }) => (spots && spot ? { ...l, spot } : l));
   return out.filter((b) => b.head || b.name || b.lines.length);
 }
 

@@ -102,7 +102,7 @@ function clause(acts) {
       return ['changed ', ...run(PLACE_PARTS.flatMap((part) => acts.filter((a) => a.of === part)).map((a) => `${PLACE_WORDS[/** @type {keyof typeof PLACE_WORDS} */ (a.of)]} from ${a.was} to ${a.name}`))];
     case 'resource': {
       const state = (/** @type {string | undefined} */ s) => RESOURCE_WORDS[/** @type {keyof typeof RESOURCE_WORDS} */ (s)] || RESOURCE_WORDS.there;
-      return act.act === 'change' ? ['changed ', ...run(names), ` from ${state(act.was)} to ${state(act.other)}`] : [`${verb} `, ...run(names), ` ${act.act === 'add' ? 'to' : 'from'} the resources`];
+      return act.act === 'change' ? ['changed ', ...run(names), ` from ${state(act.was)} to ${state(act.other)}`] : [`${verb} `, ...run(names), ` ${act.act === 'add' ? 'to' : 'from'} the resources${act.act === 'add' && act.other ? `, as ${state(act.other)}` : ''}`];
     }
     case 'ruler': return act.was ? [`changed who rules from ${act.was} to `, nameOf(act)] : ['chose ', nameOf(act), ' to rule'];
     case 'government': return act.was ? [`changed the government from ${act.was} to `, nameOf(act)] : ['chose ', nameOf(act), ' as the government'];

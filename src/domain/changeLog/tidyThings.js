@@ -10,17 +10,22 @@
  */
 import { isSentence, namesInLine, sidesOf } from './compareReadings.js';
 
-/** Longer than this it is no name. */
+/** Longer than this it is no name, and neither is what says something of itself after a colon or a dot. */
 const NAME_MOST = 120;
+const SAYS = /: | \u00b7 /;
 /** The names that stand under one label on one side, in one line, at the place of the first.
  * @template {ThingLine & { name?: string, op?: string }} L @param {ReadonlyArray<L>} lines @returns {L[]} */
 export function linesJoined(lines) {
   /** @type {Map<string, L[]>} */
   const by = new Map();
   /** @param {L} l */
+  const oneOf = (l) => (l.was && l.now ? '' : l.was || l.now || '');
+  // where one line under the label says something of its name, each of them stands by itself
+  const apart = new Set(lines.flatMap((l) => (l.label && SAYS.test(oneOf(l)) ? [l.label] : [])));
+  /** @param {L} l */
   const keyOf = (l) => {
-    const words = l.was && l.now ? '' : l.was || l.now || '';
-    return l.label && words && words.length <= NAME_MOST && !isSentence(words) ? JSON.stringify([l.label, l.now ? 'now' : 'was', l.own || false, l.name || '', l.op || '']) : '';
+    const words = oneOf(l);
+    return l.label && words && words.length <= NAME_MOST && !isSentence(words) && !apart.has(l.label) ? JSON.stringify([l.label, l.now ? 'now' : 'was', l.own || false, l.name || '', l.op || '', l.also || []]) : '';
   };
   for (const l of lines) { const key = keyOf(l); if (key) by.set(key, [...(by.get(key) || []), l]); }
   return lines.flatMap((l) => {
@@ -31,7 +36,8 @@ export function linesJoined(lines) {
   });
 }
 
-const lineKey = (/** @type {ThingLine} */ l) => JSON.stringify([l.label || '', l.was || '', l.now || '']);
+const lineKey = (/** @type {ThingLine} */ l) => JSON.stringify([l.label || '', l.was || '', l.now || '', l.said || '']);
+const union = (/** @type {ReadonlyArray<string>} */ a, /** @type {ReadonlyArray<string>} */ b) => [...new Set([...a, ...b])];
 /** Every name a page prints, as a card. @param {Reading | undefined} reading @param {string} page */
 const namesOn = (reading, page) => new Set((reading?.pages.find((p) => p.id === page)?.blocks || []).flatMap((b) => (b.name ? [sidesOf(b.name)] : [])));
 
@@ -58,10 +64,16 @@ export function tidied(things, { was, now } = {}) {
     const stands = !!first.name && !first.own && first.op !== 'change' && (rest.some((t) => t.op !== first.op) || namesOn(other, first.page).has(sidesOf(first.name)));
     const op = stands ? 'change' : first.op;
     if (!rest.length) return op === first.op ? first : { ...first, op };
-    const also = [...new Set([first, ...rest].flatMap((t) => t.also || []))];
-    const told = new Set();
-    const lines = [first, ...rest].flatMap((t) => t.lines).filter((l) => { const key = lineKey(l); const seen = told.has(key); told.add(key); return !seen; });
-    return { ...first, op, ...(also.length ? { also } : {}), lines };
+    // pages that print all of it stand at its name, those that print a part of it at that part's lines
+    const [{ also: _also, ...held }, all] = [first, [first, ...rest]];
+    const one = all.every((t) => JSON.stringify(t.also || []) === JSON.stringify(first.also || []));
+    /** @type {Map<string, ThingLine>} */
+    const told = new Map();
+    for (const t of all) for (const l of t.lines) {
+      const also = union([...(told.get(lineKey(l))?.also || []), ...(l.also || [])], one ? [] : t.also || []);
+      told.set(lineKey(l), { ...(told.get(lineKey(l)) || l), ...(also.length ? { also } : {}) });
+    }
+    return { ...held, op, ...(one && first.also ? { also: first.also } : {}), lines: [...told.values()] };
   });
   /** @type {Map<Thing, string>} */
   const over = new Map();

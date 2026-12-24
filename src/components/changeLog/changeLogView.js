@@ -10,7 +10,7 @@
  * @typedef {{ from: string, to: string, kind: Kind | 'all' }} Choice `from`, `to`: days as a date field holds them, '' for none
  */
 import { CREATED_ID } from '../../domain/changeLog/changeLog.js';
-import { isSentence } from '../../domain/changeLog/compareReadings.js';
+import { isSentence, VALUE_MOST } from '../../domain/changeLog/compareReadings.js';
 import { tidied } from '../../domain/changeLog/tidyThings.js';
 import { nowReads } from '../../copy/townPages.js';
 import { CHRONICLE_WORDS as W } from './changeLogWords.js';
@@ -68,19 +68,29 @@ export function daysOf(entries, made) {
   return days;
 }
 
-/** Longer than this a value takes a paragraph of its own. */
-const LINE = 72;
+/** A label that says what is missing: of what came under it, or went, the word stands first. */
+const SAYS_MISSING = / missing here$/;
 /**
  * One line as it is printed: a label and words, or two paragraphs. What was and what is stand in one line where both are values, and neither is long.
  * @typedef {{ label?: string, words: string } | { label?: string, was: string, now: string }} Told
- * @param {Pick<Line, 'label' | 'was' | 'now' | 'op'>} line @param {boolean} [whole] it stands on a card that came or went, whose heading says so @returns {Told}
+ * @param {Pick<Line, 'label' | 'was' | 'now' | 'said' | 'op'>} line @param {boolean} [whole] it stands on a card that came or went, whose heading says so @returns {Told}
  */
-export function toldLine({ label, was = '', now = '', op }, whole = false) {
+export function toldLine({ label, was = '', now = '', said, op }, whole = false) {
   const named = label ? { label } : {};
-  if (was && now) return was.length > LINE || now.length > LINE || isSentence(was) || isSentence(now) ? { ...named, was, now } : { ...named, words: nowReads(was, now) };
+  // the same words under another label
+  if (was && now && said) return { label: nowReads(was, now), words: said };
+  if (was && now) return was.length > VALUE_MOST || now.length > VALUE_MOST || isSentence(was) || isSentence(now) || [was, now].some((w) => w.includes(': ')) || (!label && `${was}${now}`.includes(',')) ? { ...named, was, now } : { ...named, words: nowReads(was, now) };
   if (op || whole) return { ...named, words: now || was };
   const verb = now ? W.added : W.removed;
+  if (label && SAYS_MISSING.test(label)) return { label: verb, words: `${label}: ${now || was}` };
   return { label: label ? `${label}, ${verb.toLowerCase()}` : verb, words: now || was };
+}
+
+/** The lines under one label that follow each other, each a line of its own: the label stands once, over them. @template {Pick<Line, 'label' | 'was' | 'now' | 'op'>} L
+ * @param {ReadonlyArray<L>} lines @returns {Array<{ line: L, over?: true, under?: true }>} `over`: the first of several; `under`: it stands beneath the label */
+export function underOneLabel(lines) {
+  const one = (/** @type {L | undefined} */ a, /** @type {L | undefined} */ b) => !!a?.label && a.label === b?.label && [a, b].every((l) => !(l?.was && l?.now)) && !a.now === !b?.now;
+  return lines.map((line, i) => { const [after, more] = [one(lines[i - 1], line), one(line, lines[i + 1])]; return { line, ...(more && !after ? { over: true } : {}), ...(after || more ? { under: true } : {}) }; });
 }
 
 /**

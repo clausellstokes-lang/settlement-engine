@@ -89,7 +89,7 @@ async function printedOf(row) {
 /** Every text the page prints of an entry on one side. @param {any} entry @param {'was' | 'now'} side */
 function toldOf(entry, side) {
   const own = entry.own.flatMap((/** @type {any} */ l) => [l.name, l.label, l[side]]);
-  const things = entry.things.flatMap((/** @type {any} */ t) => [t.over, t.name || t.head, ...t.lines.flatMap((/** @type {any} */ l) => [l.label, l[side], l.label && l[side] ? `${l.label} ${l[side]}` : ''])]);
+  const things = entry.things.flatMap((/** @type {any} */ t) => [t.over, t.name || t.head, ...t.lines.flatMap((/** @type {any} */ l) => [l.label, l.said, l[side], l.label && l[side] ? `${l.label} ${l[side]}` : ''])]);
   const acts = entry.acts.flatMap((/** @type {any} */ a) => [a.name, a.was, a.other]);
   return [...own, ...things, ...acts].filter(Boolean).map(bare).join(' \u0001 ');
 }

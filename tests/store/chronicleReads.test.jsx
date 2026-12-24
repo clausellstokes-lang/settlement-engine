@@ -49,6 +49,7 @@ import { stateOfRow } from '../../src/store/stoodBefore.js';
 import { oneStepOfEach } from '../domain/townEdit/oneStepOfEach.js';
 import { lettersOf, pressSave, restore, rowOf, storeOf, versionCopy } from '../helpers/everyDoor.jsx';
 import { forged } from '../helpers/forgedTown.js';
+import { linesUntold } from '../helpers/linesUntold.js';
 import { bare, missingFrom, withLabels } from '../helpers/textsBeyond.js';
 
 const OUT = process.env.CHRONICLE_ENTRIES || '';
@@ -136,6 +137,9 @@ async function told(get, said, press) {
   const [a, b] = [was, now].map((side) => new Map(side.map((p) => [p.id, p.blocks.letters])));
   const whole = [...withLabels(all), ...entry.acts.flatMap((/** @type {any} */ x) => [x.name, x.was, x.other])].filter(Boolean).map(bare).join(' \u0001 ');
   expect(missingFrom(a, b, () => whole), `${about}: what differs and is not told`).toEqual([]);
+  // and where it stands: under its own page, its own card and its own label, a share or a rank as a sentence
+  const [had, has] = [was, now].map((side) => side.map((p) => ({ id: p.id, blocks: p.blocks.blocks })));
+  expect(linesUntold(had, has, entry.things), `${about}: a line that is not told where it stands`).toEqual([]);
 }
 
 /** @type {Array<{ size: string, crises: string[], kinds: string[], back?: string }>} `back`: the change after which the settlement is restored */
@@ -143,10 +147,11 @@ const PLACES = [
   { size: 'hamlet', crises: [], kinds: ['add-crisis', 'remove-institution', 'remove-import', 'edit-rumours', 'rename-powers', 'change-place'], back: 'add-crisis' },
   { size: 'village', crises: ['famine'], kinds: ['remove-crisis', 'add-institution', 'set-goal', 'set-person-attribute', 'add-export'] },
   { size: 'town', crises: [], kinds: ['change-resource'] },
+  { size: 'town', crises: ['under_siege'], kinds: ['remove-crisis', 'rename-powers'] },
 ];
-describe.each(PLACES)('$size', ({ size, crises, kinds, back }) => {
+describe.each(PLACES)('$size, in $crises.length crises', ({ size, crises, kinds, back }) => {
   it('each change is told in full, as a reader would tell it', async () => {
-    const settlement = await forged(size, `chronicle-reads-${size}`, crises);
+    const settlement = await forged(size, `chronicle-reads-${size}${crises.includes('under_siege') ? '-siege' : ''}`, crises);
     const steps = [...oneStepOfEach(settlement).map((s) => (s.kind === 'change-place' ? { ...s, size: 'village', population: 200 } : s)), { kind: 'set-person-attribute', goal: true, id: settlement.npcs[0].id, attribute: 'goal', ask: 0 }];
     for (const kind of kinds) {
       const { goal: _goal, ...change } = steps.find((s) => (kind === 'set-goal' ? s.goal : s.kind === kind && !s.goal)) || {};
@@ -163,4 +168,4 @@ describe.each(PLACES)('$size', ({ size, crises, kinds, back }) => {
     }
   }, 120_000);
 });
-afterAll(() => { expect(n, 'changes told').toBeGreaterThanOrEqual(12); });
+afterAll(() => { expect(n, 'changes told').toBeGreaterThanOrEqual(14); });

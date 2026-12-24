@@ -68,8 +68,8 @@ describe('a list in one line', () => {
   it('tells the items that came and went, not the line twice', () => {
     expect(linesMoved([L('grain, iron, wool', 'Exports')], [L('iron, wool, salt', 'Exports')])).toEqual([{ label: 'Exports', was: 'grain' }, { label: 'Exports', now: 'salt' }]);
     expect(linesMoved([L('6 members · first Ada')], [L('7 members · first Ada')])).toEqual([{ was: '6 members', now: '7 members' }]);
-    expect(listMoved('Grain and wool', 'Grain, wool and iron')).toEqual({ gone: [], came: ['iron'], inOne: false });
-    expect(listMoved('Bread and ale, salt', 'Salt, bread and ale, wool')).toEqual({ gone: [], came: ['wool'], inOne: false });
+    expect(listMoved('Grain and wool', 'Grain, wool and iron')).toEqual({ gone: [], came: ['iron'] });
+    expect(listMoved('Bread and ale, salt', 'Salt, bread and ale, wool')).toEqual({ gone: [], came: ['wool'] });
   });
   it('a sentence is no list, nor are two lines that share nothing', () => {
     expect(listMoved('He came, he saw. He left.', 'He came, he saw. He stayed.')).toBeNull();
@@ -83,7 +83,21 @@ describe('what several pages print', () => {
     const line = (/** @type {string} */ w) => L(w, 'Prosperity');
     const things = moved({ overview: [{ head: 'At a glance', lines: [line('Modest')] }], economics: [{ head: 'Standing', lines: [line('Modest')] }] },
       { overview: [{ head: 'At a glance', lines: [line('Poor')] }], economics: [{ head: 'Standing', lines: [line('Poor')] }] });
-    expect(things).toEqual([{ op: 'change', page: 'economics', head: 'Standing', also: ['overview'], lines: [{ label: 'Prosperity', was: 'Modest', now: 'Poor' }] }]);
+    expect(things).toEqual([{ op: 'change', page: 'economics', head: 'Standing', lines: [{ label: 'Prosperity', was: 'Modest', now: 'Poor', also: ['overview'] }] }]);
+  });
+  it('a value is one fact only under one label and one name: a share of one power is not the toll that moved alike, nor one rank the other', () => {
+    const at = (/** @type {string} */ share, /** @type {string} */ rank) => ({ economics: [{ head: 'Income sources', lines: [L(share, 'Gate tolls')] }], power: [{ head: 'Powers', name: 'Arcane', lines: [L(share)] }],
+      foundations: [{ head: 'Foundations', lines: [L(rank, 'Infrastructure condition')] }], defense: [{ head: 'Defence', name: 'Internal security', lines: [L(rank)] }] });
+    expect(moved(at('6%', 'Strong'), at('5%', 'Adequate')).map((t) => [t.page, t.name, t.lines])).toEqual([
+      ['economics', undefined, [{ label: 'Gate tolls', was: '6%', now: '5%' }]], ['power', 'Arcane', [{ was: '6%', now: '5%' }]],
+      ['foundations', undefined, [{ label: 'Infrastructure condition', was: 'Strong', now: 'Adequate' }]], ['defense', 'Internal security', [{ was: 'Strong', now: 'Adequate' }]]]);
+  });
+  it('the other page stands at the line it prints, and at the name only where it prints every line of that card', () => {
+    const text = (/** @type {string} */ w) => L(`People here say that the mill is ${w} this year.`);
+    const both = (/** @type {string} */ w) => ({ npcs: [card('Ada', [text(w), L(w, 'Mood')])], overview: [{ head: 'People', name: 'Ada', lines: [text(w), L(w, 'Mood')] }] });
+    expect(moved(both('good'), both('bad')).map((t) => [t.page, t.also, t.lines.map((l) => l.also)])).toEqual([['npcs', ['overview'], [undefined, undefined]]]);
+    const part = (/** @type {string} */ w) => ({ npcs: [card('Ada', [text(w), L(w, 'Mood')])], overview: [{ head: 'People', lines: [text(w)] }] });
+    expect(moved(part('good'), part('bad')).map((t) => [t.page, t.also, t.lines.map((l) => l.also)])).toEqual([['npcs', undefined, [['overview'], undefined]]]);
   });
   it('but two cards that moved alike are both told, and a second telling with more in it stays', () => {
     const both = moved({ a: [card('Ada', [L('rich', 'Purse')])], b: [card('Bo', [L('rich', 'Purse')])] }, { a: [card('Ada', [L('poor', 'Purse')])], b: [card('Bo', [L('poor', 'Purse')])] });
@@ -127,8 +141,8 @@ it('every line that stands on one side alone is told, whatever the two sides hol
   }
 });
 
-it('a count inside a heading or a line is no change; a card named by a whole sentence is known by its likeness', () => {
-  expect(moved({ s: [{ head: 'Civic (14) 3 disrupted', lines: [L('Behind this power (26)')] }] }, { s: [{ head: 'Civic (15) 4 disrupted', lines: [L('Behind this power (25)')] }] })).toEqual([]);
+it('a count inside a heading or a label is no change; a card named by a whole sentence is known by its likeness', () => {
+  expect(moved({ s: [{ head: 'Civic (14) 3 disrupted', lines: [L('A row')] }] }, { s: [{ head: 'Civic (15) 4 disrupted', lines: [L('A row')] }] })).toEqual([]);
   expect(moved({ s: [{ head: 'Civic (14) 1 scarce, 2 stopped', lines: [L('A row')] }] }, { s: [{ head: 'Civic (15) 3 trade dependent, 2 short', lines: [L('A row')] }] })).toEqual([]);
   const at = (/** @type {string} */ name) => ({ head: 'Tensions', name, lines: [L('Two sides', 'Sides')] });
   expect(moved({ o: [at('The right of the council to rule is questioned by all.')] }, { o: [at('The right of the council to rule is questioned by few.')] }).map((t) => [t.op, t.lines]))
@@ -175,9 +189,10 @@ describe('a list the page draws as items', () => {
     expect(linesMoved([list(['Iron', oils], 'Imports')], [list([candles, 'Iron'], 'Imports')])).toEqual([{ label: 'Imports', was: oils }, { label: 'Imports', now: candles }]);
     expect(linesMoved([list(['Iron', candles], 'Imports')], [list([candles, 'Iron'], 'Imports')])).toEqual([]);
   });
-  it('an item that took a word after it is one item changed; a list with nothing left of it says before and now', () => {
+  it('an item that took a word after it is one item changed; a list with nothing left of it tells what went and what came', () => {
     expect(linesMoved([list(['Fresh bread (scarce)', 'Ale'], 'Services')], [list(['Fresh bread', 'Ale'], 'Services')])).toEqual([{ label: 'Services', was: 'Fresh bread (scarce)', now: 'Fresh bread' }]);
-    expect(linesMoved([list(['Elders'], 'Backs')], [list(['Religion'], 'Backs')])).toEqual([{ label: 'Backs', was: 'Elders', now: 'Religion' }]);
+    expect(linesMoved([list(['Elders'], 'Backs')], [list(['Religion'], 'Backs')])).toEqual([{ label: 'Backs', was: 'Elders' }, { label: 'Backs', now: 'Religion' }]);
+    expect(linesMoved([list(['The Guard', 'Ale'], 'Backs')], [list(['The Quiet Hands', 'Ale'], 'Backs')], [['The Guard', 'The Quiet Hands']])).toEqual([{ label: 'Backs', was: 'The Guard', now: 'The Quiet Hands' }]);
   });
 });
 
@@ -192,6 +207,63 @@ describe('a card, once more', () => {
   });
 });
 
+describe('every letter of a line counts', () => {
+  it('a number in brackets, a capital, a name after an "and"', () => {
+    expect(linesMoved([L('The mill is haunted (3 ghosts).')], [L('The mill is haunted (5 ghosts).')])).toEqual([{ was: 'The mill is haunted (3 ghosts).', now: 'The mill is haunted (5 ghosts).' }]);
+    expect(linesMoved([L('the duke is the traitor')], [L('the Duke is the traitor')])).toEqual([{ was: 'the duke is the traitor', now: 'the Duke is the traitor' }]);
+    expect(linesMoved([L('Behind this power (26)')], [L('Behind this power (25)')])).toEqual([{ was: 'Behind this power (26)', now: 'Behind this power (25)' }]);
+    expect(moved({ npcs: [card('ada', [], { key: 'k' })] }, { npcs: [card('Ada', [], { key: 'k' })] })[0].lines).toEqual([{ label: 'Name', was: 'ada', now: 'Ada' }]);
+  });
+  it('a line that is no list is told whole, though a word of it went', () => {
+    const at = (/** @type {string} */ who) => L(`already at odds: in their own quarrel with ${who}`, 'Stakes');
+    expect(linesMoved([at('Religion and the Manor')], [at('Religion')])).toEqual([{ label: 'Stakes', was: 'already at odds: in their own quarrel with Religion and the Manor', now: 'already at odds: in their own quarrel with Religion' }]);
+    expect(linesMoved([L('Short of precious metals and iron')], [L('Short of precious metals')])).toEqual([{ was: 'Short of precious metals and iron', now: 'Short of precious metals' }]);
+    expect(linesMoved([L('Massive walls and fortifications, Citadel, Garrisons', 'Defence')], [L('Massive walls and fortifications, Garrisons', 'Defence')])).toEqual([{ label: 'Defence', was: 'Citadel' }]);
+  });
+  it('of the maker\'s notes no line is taken apart, and one that went from the one to the other is told in both', () => {
+    const notes = (/** @type {string[]} */ dm, /** @type {string[]} */ campaign) => ({ notes: [{ head: 'DM notes', lines: dm.map((w) => L(w)) }, { head: 'Campaign context', lines: campaign.map((w) => L(w)) }] });
+    expect(moved(notes(['The mill burns.', 'wolves, bears and goblins'], []), notes(['wolves and goblins'], ['The mill burns.'])).map((t) => [t.head, t.lines]))
+      .toEqual([['DM notes', [{ was: 'The mill burns.' }, { was: 'wolves, bears and goblins', now: 'wolves and goblins' }]], ['Campaign context', [{ now: 'The mill burns.' }]]]);
+  });
+});
+
+describe('what a line is about', () => {
+  it('a tie of two long names is no sentence: another tie is another card', () => {
+    const tie = (/** @type {string} */ name) => ({ head: 'Ties', name, lines: [L('Genuine Respect')] });
+    expect(moved({ relationships: [tie('Ah Tzam Cetz and Ah Kukil Pol')] }, { relationships: [tie('Ah Tzam Cetz and Ah Uooh May')] }).map((t) => [t.op, t.name])).toEqual([['remove', 'Ah Tzam Cetz and Ah Kukil Pol'], ['add', 'Ah Tzam Cetz and Ah Uooh May']]);
+  });
+  it('a stake is another only of the same power; a row keeps the part that says whose it is', () => {
+    const stake = (/** @type {string} */ of, /** @type {string} */ rest) => ({ label: 'Stakes', words: `${of} ${rest}`, of });
+    expect(linesMoved([stake('The Artisans', 'are split: they hold the stores'), stake('Religion', 'gains')], [stake('The Grain Holders', 'are split: they hold the stores'), stake('Religion', 'gains')]))
+      .toEqual([{ label: 'Stakes', was: 'The Artisans are split: they hold the stores' }, { label: 'Stakes', now: 'The Grain Holders are split: they hold the stores' }]);
+    const lever = (/** @type {string} */ who) => ({ label: 'What it turns on', words: `Garrisons \u00b7 held by ${who}`, of: 'Garrisons' });
+    expect(linesMoved([lever('Ada')], [lever('Bo')])).toEqual([{ label: 'What it turns on', was: 'Garrisons \u00b7 held by Ada', now: 'held by Bo' }]);
+    const head = (/** @type {string} */ words) => L(words, 'Head');
+    expect(linesMoved([head('Ada, the smith')], [head('Ada, the smith \u00b7 also second in the Officials')])).toEqual([{ label: 'Head', was: 'Ada, the smith', now: 'also second in the Officials' }]);
+    expect(linesMoved([head('Ada, the smith \u00b7 also third in the Merchants')], [head('Ada, the smith')])).toEqual([{ label: 'Head', was: 'Ada, the smith \u00b7 also third in the Merchants', now: 'Ada, the smith' }]);
+    expect(linesMoved([L('Elder Council \u00b7 Stable', 'Governed by')], [L('Elder Council \u00b7 Desperate (hunger)', 'Governed by')])).toEqual([{ label: 'Governed by', was: 'Elder Council \u00b7 Stable', now: 'Desperate (hunger)' }]);
+    expect(linesMoved([L('Ada, the smith (Forge) \u00b7 brings coin')], [L('Ada, the smith (Forge) \u00b7 brings news')], [], { rows: true })).toEqual([{ label: 'Ada, the smith (Forge)', was: 'brings coin', now: 'brings news' }]);
+  });
+  it('one place of the card with a name of its own is before and now, whatever its kind; a place that says other things beside it is not', () => {
+    const at = (/** @type {string} */ words, /** @type {string} */ spot, /** @type {any} */ rest = {}) => ({ words, spot, ...rest });
+    expect(linesMoved([at('Running', '@state')], [at('Scarce in the famine.', '@state')])).toEqual([{ was: 'Running', now: 'Scarce in the famine.' }]);
+    expect(linesMoved([at('Running', 'P.line')], [at('Scarce in the famine.', 'P.line')])).toEqual([{ was: 'Running' }, { now: 'Scarce in the famine.' }]);
+    const goods = (/** @type {string} */ label, /** @type {string[]} */ items) => ({ ...list(items, label), spot: '@yields' });
+    expect(linesMoved([goods('Outputs', ['Honey', 'Wax'])], [goods('Normally yields', ['Honey', 'Wax'])])).toEqual([{ was: 'Outputs', now: 'Normally yields', said: 'Honey, Wax' }]);
+    expect(linesMoved([goods('Outputs', ['Honey', 'Wax'])], [goods('Normally yields', ['Honey', 'Mead'])])).toEqual([{ was: 'Outputs', now: 'Normally yields', said: 'Honey' }, { label: 'Normally yields', was: 'Wax' }, { label: 'Normally yields', now: 'Mead' }]);
+  });
+  it('a price that is not there says none', () => {
+    expect(linesMoved([L('Bread')], [L('Bread'), L('usual', 'Price')])).toEqual([{ label: 'Price', was: 'none', now: 'usual' }]);
+    expect(linesMoved([L('double', 'Price')], [])).toEqual([{ label: 'Price', was: 'double', now: 'none' }]);
+  });
+  it('a heading and a label with a name the step gave anew are one heading and one label', () => {
+    const [was, now] = [['Manor', 'the Manor'], ['The Quiet Hands', 'the Quiet Hands']].map(([head, said]) => ({ npcs: [{ head, name: 'Ada', key: 'a', lines: [L(`third of ${said}`)] }], power: [{ head: 'Borrowed strength', lines: [L('a little stronger', head)] }] }));
+    const things = moved(was, now, { renames: [['Manor', 'The Quiet Hands']] });
+    expect(things.map((t) => [t.op, t.head, t.name, t.lines])).toEqual([['change', 'The Quiet Hands', undefined, [{ was: 'Manor', now: 'The Quiet Hands' }]], ['change', 'The Quiet Hands', 'Ada', [{ was: 'third of the Manor', now: 'third of the Quiet Hands' }]],
+      ['change', 'Borrowed strength', undefined, [{ was: 'Manor', now: 'The Quiet Hands', said: 'a little stronger' }]]]);
+  });
+});
+
 describe('what differs, put in order', () => {
   it('a heading that came or went stands before the first name under it, and is no thing of its own', () => {
     const things = tidied(moved({ npcs: [] }, { npcs: [card('Ada', [L('Smith')]), card('Bo', [])] }));
@@ -202,6 +274,11 @@ describe('what differs, put in order', () => {
     const lines = ['Blacksmiths', 'Inns'].map((was) => ({ label: 'Institutions behind this power', was }));
     expect(tidied([{ op: 'change', page: 'power', name: 'Artisans', lines: [...lines, { label: 'Imports', now: 'Oil, fine' }, { label: 'Imports', now: 'Salt' }] }])[0].lines)
       .toEqual([{ label: 'Institutions behind this power', was: 'Blacksmiths, Inns' }, { label: 'Imports', now: 'Oil, fine; Salt' }]);
+  });
+  it('names under one label stand in one line, but not where one of them says something of itself', () => {
+    const lines = ['Garrisons \u00b7 held by Ada', 'Town gates', 'Town walls'].map((now) => ({ label: 'What it turns on', now }));
+    expect(tidied([{ op: 'change', page: 'crisis', name: 'Siege', lines }])[0].lines).toEqual(lines);
+    expect(tidied([{ op: 'change', page: 'crisis', name: 'Siege', lines: lines.slice(1) }])[0].lines).toEqual([{ label: 'What it turns on', now: 'Town gates, Town walls' }]);
   });
   it('what is said of one name on one page is one block, at the place of the first', () => {
     const thing = (/** @type {any} */ op, /** @type {string} */ name, /** @type {any} */ line) => ({ op, page: 'power', name, lines: [line] });

@@ -19,6 +19,7 @@ import { formatCount } from '../../domain/formatNumber.js';
 import { sizeName } from '../townPages/placeShown.js';
 import { TOWN_PAGE_WORDS as W } from '../../copy/townPages.js';
 import { hooksNamed } from './pagesReader.js';
+import { powerSentenceName } from '../../domain/display/powerSentenceName.js';
 import { alsoAsTyped, townPrinted } from '../../domain/display/townPrinted.js';
 
 /** @type {{ state: State, reading: Reading, named: boolean } | null} */
@@ -85,6 +86,9 @@ function goodsRows(things, entry) {
   return { things: marked, own };
 }
 
+/** The step's new names, each old one in every form the pages print it: "Military/Guard" is "The Guard" in a sentence. @param {Sides['renames']} renames @returns {Sides['renames']} */
+const asPrinted = (renames) => renames.flatMap(([was, now]) => [...new Set([was, townPrinted(was), powerSentenceName(was)])].map((form) => /** @type {[string, string]} */ ([form, townPrinted(now)])));
+
 /** The entry with everything it changed. @param {Entry} entry @param {Sides} sides @param {ReadsPages} reads @returns {Promise<Entry>} */
 export async function fillEntry(entry, { before, after, renames, cards }, reads) {
   const letGo = alsoAsTyped([before.settlement, after.settlement]);
@@ -93,7 +97,7 @@ export async function fillEntry(entry, { before, after, renames, cards }, reads)
   /** @type {Reading} */
   let now;
   try { was = await readState(before, reads); now = await readState(after, reads); } finally { letGo(); }
-  const { things: found, missed } = compareReadings(was, now, { renames });
+  const { things: found, missed } = compareReadings(was, now, { renames: asPrinted(renames) });
   const { things: marked, own: rows } = goodsRows(markOwn(found, { lines: entry.own, cards }), entry);
   const things = tidied(marked, { was, now });
   const { open: _open, ...held } = entry;

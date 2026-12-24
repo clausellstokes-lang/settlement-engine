@@ -74,7 +74,27 @@ it('a price is a label and its words; what stands behind a dot in a card\'s name
 });
 it('a line is read with its place on the card only where it is asked for', () => {
   const page = document.createElement('div');
-  page.innerHTML = '<p class="lk-prose ek-part">One.</p><p data-testid="card-voice">Two.</p>';
+  page.innerHTML = '<p class="lk-prose ek-part">One.</p><p data-testid="institution-desc">Two.</p>';
   expect(blocksRead(page)[0].lines).toEqual([{ words: 'One.' }, { words: 'Two.' }]);
-  expect(blocksRead(page, { spots: true })[0].lines.map((l) => l.spot)).toEqual(['P.lk-prose', 'card-voice']);
+  expect(blocksRead(page, { spots: true })[0].lines.map((l) => l.spot)).toEqual(['P.lk-prose', '@institution-desc']);
+});
+it('a quotation and who says it are one line; the DM\'s word on it is another', () => {
+  const page = document.createElement('div');
+  page.innerHTML = `<section class="lk-entry"><p><span class="lk-entry__name">Elders</span></p><div data-testid="card-voice"><span>“People who cross them don’t get much help.”</span><div data-testid="card-voice-by"><span>Moritz Kern</span>, the priest</div><div data-testid="card-voice-dm"><span>DM</span> In truth, he lies.</div></div></section>`;
+  expect(blocksRead(page)[0].lines).toEqual([{ words: '“People who cross them don’t get much help.” Moritz Kern, the priest', of: '“' }, { words: 'DM In truth, he lies.' }]);
+});
+it('every line of one sort under a heading of a card carries it, with whom it is about', () => {
+  const page = document.createElement('div');
+  page.innerHTML = `<section data-testid="crisis-section"><p class="lk-crisis-event">Famine</p><h3>Stakes</h3><p data-testid="crisis-stake"><span>The Artisans</span><span> gain</span></p><p data-testid="crisis-stake"><span>Religion</span><span> loses</span></p>
+    <h3>What it turns on</h3><p data-testid="crisis-lever"><span>Mills</span></p><p data-testid="crisis-lever"><span>Granary</span><span> · held by Ada</span></p><p>People wait.</p></section>`;
+  expect(blocksRead(page)[0].lines).toEqual([{ label: 'Stakes', words: 'The Artisans gain', of: 'The Artisans' }, { label: 'Stakes', words: 'Religion loses', of: 'Religion' },
+    { label: 'What it turns on', words: 'Mills', of: 'Mills' }, { label: 'What it turns on', words: 'Granary · held by Ada', of: 'Granary' }, { words: 'People wait.' }]);
+});
+it('a row that begins with its own name has it for a label; how a trade stands and what it puts out are one place each', () => {
+  const page = document.createElement('div');
+  page.innerHTML = `<p class="lk-power-dm-row"><strong>Head</strong> · <span>Ada</span>, the reeve</p><p class="lk-power-dm-row"><strong>Living with the criminals</strong>. Nobody asks.</p>
+    <section class="lk-entry lk-ledger-flow"><p class="lk-entry__lead"><span class="lk-entry__name">Legal services</span> <span class="lk-word">Short of paper</span><span class="lk-entry__parts"><span> Export stopped</span></span></p>
+    <p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> Legal services</p></section><section class="lk-entry lk-ledger-flow"><p><span class="lk-entry__name">Inns</span></p><p data-testid="flow-crisis-mark">Stopped by the siege.</p></section>`;
+  expect(blocksRead(page, { spots: true }).map((b) => b.lines)).toEqual([[{ label: 'Head', words: 'Ada, the reeve', spot: 'P.lk-power-dm-row' }, { words: 'Living with the criminals. Nobody asks.', spot: 'P.lk-power-dm-row' }],
+    [{ words: 'Short of paper · Export stopped', spot: '@state' }, { label: 'Outputs', words: 'Legal services', items: ['Legal services'], spot: '@yields' }], [{ words: 'Stopped by the siege.', spot: '@state' }]]);
 });
