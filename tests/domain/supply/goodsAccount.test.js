@@ -97,10 +97,11 @@ describe('in every place', () => {
     expectNoSeedFailures(collectSeedFailures(everywhere, ({ town }) => {
       const { goods } = goodsAccountOf(town);
       for (const w of WARES) {
-        const { price, step: word, unknown: _u, ...amounts } = goods[w];
+        const { price, step: word, unknown: _u, root, pushes: _p, ...amounts } = goods[w];
         expect(price).toBeGreaterThanOrEqual(GOODS_NUMBERS.cheapest);
         expect(price).toBeLessThanOrEqual(GOODS_NUMBERS.dearest);
         expect(word).toBe(stepOfPrice(price));
+        expect(WARES).toContain(root);
         expect(Object.values(amounts).every((v) => Number.isFinite(v) && v >= 0), w).toBe(true);
       }
     }), 'places and crises');

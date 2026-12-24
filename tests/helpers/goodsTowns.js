@@ -3,6 +3,7 @@
  *
  *   smallWorld({ people, can, land, open, usual })  a plan of round numbers: 100 wanted, half made
  *   drawnTowns(count)                               places drawn from the catalogue: every size, every road, any resources
+ *   quietGoods(crises), wareAt(price)               an account by hand where every ware is at its usual price, and one ware that isn't
  */
 import { TIER_ORDER } from '../../src/data/constants.js';
 import { catalogIdForName, institutionalCatalog, INSTITUTION_TIERS } from '../../src/data/institutionalCatalog.js';
@@ -15,7 +16,7 @@ import { createPRNG } from '../../src/kernel/prng.js';
 export function smallWorld({ people = {}, can = {}, land = {}, asks = [], open = 0, carriage = GOODS_NUMBERS.roads.open.carriage } = {}) {
   const none = Object.fromEntries(WARES.map((w) => [w, 0]));
   return {
-    size: 0, crises: [], direction: null, open, carriage, people: { ...none, ...people }, home: none, usual: none, asks, makes: can, toOrder: {}, makers: {}, land, thin: {},
+    size: 0, crises: [], direction: null, open, carriage, people: { ...none, ...people }, home: none, homeWhole: none, usual: none, asks, makes: can, toOrder: {}, makers: {}, land, thin: {},
     grain: { local: 1, brought: 0, over: 0 }, surplus: true, mostWork: () => Infinity, grainFor: () => 1, arrives: () => 1, smuggled: 0, store: 0, kinds: {},
   };
 }
@@ -43,3 +44,12 @@ export function drawnTowns(count, { crises = [], road } = {}) {
     return { size, houses, grounds, road: own, siegeRoad: ['none', 'none', 'siege_sea', 'siege_magic'][n % 4], food, quietFood: food, crises, direction: null };
   });
 }
+
+/** A ware by hand. @param {number} price @param {number} [there] the part of it that is here @param {string} [why] what pushes its price @returns {any} */
+export const wareAt = (price, there = 1, why = price > 1 ? 'short' : 'much') => ({
+  price, there, root: '', pushes: { up: price > 1 ? { why, by: price } : null, down: price < 1 ? { why, by: 1 / price } : null },
+});
+/** An account where every ware is at its usual price and enough of it is there. @param {string[]} crises @param {any} [more] @returns {any} */
+export const quietGoods = (crises, more = {}) => ({
+  goods: Object.fromEntries(WARES.map((w) => [w, { ...wareAt(1), root: w }])), plan: { open: 1, crises, direction: null, kinds: {}, size: 3 }, ...more,
+});

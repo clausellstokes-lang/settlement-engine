@@ -25,7 +25,7 @@ import { lacksByHouse, settleLineSupply, supplyMarksOf } from './supplyMarks.js'
 /**
  * The steps of the entries a page may derive.
  * @param {GoodsAccount} account @param {any} record
- * @returns {Array<{ name: string, institution: string, step: string }>}
+ * @returns {Array<{ name: string, institution: string, step: string, why?: string }>}
  */
 function offerStepsOf(account, record) {
   const here = new Set((record.institutions || []).map((/** @type {Row} */ house) => house?.name));
@@ -33,8 +33,8 @@ function offerStepsOf(account, record) {
   return DERIVED_OFFERS.filter((offer) => magic || !offer.needsMagic)
     .flatMap(({ name, bearers, fallback = [] }) => [...bearers, ...fallback].filter((b) => here.has(b)).map((institution) => ({ name, institution })))
     .flatMap((row) => {
-      const step = storedPriceOf(account, row.name, row.institution);
-      return step ? [{ ...row, step }] : [];
+      const { price: step, ...why } = storedPriceOf(account, row.name, row.institution) || {};
+      return step ? [{ ...row, step, ...why }] : [];
     });
 }
 
@@ -51,9 +51,9 @@ export function settlePrices(record, quietFood) {
     if (!Array.isArray(rows)) continue;
     rows.forEach((row, i) => {
       if (!row || typeof row !== 'object' || row.custom || row.source === 'custom') return;
-      const { price: _was, ...rest } = row;
-      const price = storedPriceOf(account, String(row.name ?? ''), String(row.institution ?? ''));
-      if (price || _was !== undefined) rows[i] = price ? { ...rest, price } : rest;
+      const { price: _was, why: _wasWhy, ...rest } = row;
+      const priced = storedPriceOf(account, String(row.name ?? ''), String(row.institution ?? ''));
+      if (priced || _was !== undefined) rows[i] = { ...rest, ...priced };
     });
   }
   record.economicState.priceSteps = priceStepsOf(account);

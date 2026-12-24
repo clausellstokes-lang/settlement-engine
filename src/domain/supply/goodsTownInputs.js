@@ -46,7 +46,8 @@ import { chainMagicallySustained } from '../magicReliance.js';
  * @typedef {{ any: ReadonlyArray<string>, amount: number, first?: boolean, house: string }} Ask first: before every other use of these wares
  * @typedef {{ local: number, brought: number, over: number }} GrainShare parts of the need for grain
  * @typedef {Record<string, number>} Points a ware to its points
- * @typedef {{ size: number, crises: string[], direction: string | null, open: number, carriage: number, people: Points, home: Points, usual: Points,
+ * `home`: what small places make for themselves; `homeWhole`: the same in a year whose harvest is enough
+ * @typedef {{ size: number, crises: string[], direction: string | null, open: number, carriage: number, people: Points, home: Points, homeWhole: Points, usual: Points,
  *   asks: Ask[], makes: Points, toOrder: Points, makers: Record<string, Array<{ house: string, points: number }>>, land: Points, thin: Points,
  *   grain: GrainShare, surplus: boolean, mostWork: (ware: string, need: number) => number, grainFor: (ware: string) => number, arrives: (ware: string) => number,
  *   smuggled: number, store: number, kinds: Points }} GoodsPlan
@@ -248,8 +249,10 @@ function crisisGoods(crises, direction) {
 
 /** The wares a crisis makes dearer than their shortage alone: one word up, or only never as cheap as in quiet times. @param {GoodsTown} town */
 export function dearerInCrisis({ crises, direction }) {
-  const rows = crises.filter((c) => Object.hasOwn(CRISIS_GOODS, c) && !(c === 'mass_migration' && direction === 'departures')).map((c) => CRISIS_GOODS[c]);
-  return { wordUp: new Set(rows.flatMap((r) => r.wordUp || [])), aboveQuiet: new Set(rows.flatMap((r) => r.aboveQuiet || [])) };
+  const rows = crises.filter((c) => Object.hasOwn(CRISIS_GOODS, c) && !(c === 'mass_migration' && direction === 'departures')).map((c) => /** @type {const} */ ([c, CRISIS_GOODS[c]]));
+  /** @param {'wordUp' | 'aboveQuiet'} list @returns {Map<string, string>} a ware to the first crisis that names it */
+  const named = (list) => new Map([...rows].reverse().flatMap(([crisis, row]) => (row[list] || []).map((w) => /** @type {[string, string]} */ ([w, crisis]))));
+  return { wordUp: named('wordUp'), aboveQuiet: named('aboveQuiet') };
 }
 
 /**
@@ -354,13 +357,14 @@ export function goodsPlanOf(town, { calm = false } = {}) {
   const milled = Math.min(1, there / eaten);
   const brewed = Math.min(1, Math.max(0, there - eaten) / NUM.brewed);
   // Who grinds and brews at home needs the grain for it too.
+  const homeWhole = { ...home };
   home.flour *= milled;
   home.ale *= brewed;
   /** The part of the grain asked for it that a ware of the harvest gets. @param {string} w */
   const grainFor = (w) => (w === 'ale' || w === 'malt' ? brewed : milled);
   const push = food.surplus ? Math.min(NUM.harvestPush, Math.max(1, food.grown / food.need)) : 1;
   return {
-    size, crises, direction, open: road.fills, carriage: road.carriage, people, home, usual, asks, makes, toOrder, makers, land, thin, grain, surplus: food.surplus,
+    size, crises, direction, open: road.fills, carriage: road.carriage, people, home, homeWhole, usual, asks, makes, toOrder, makers, land, thin, grain, surplus: food.surplus,
     mostWork: (w, need) => (GOODS_TABLE[w].crop ? need * push * grainFor(w) : Infinity), grainFor,
     arrives: (w) => Math.min(does.arrives(w), carters),
     smuggled: Math.min(NUM.smuggledMost, smuggled), store: siege ? NUM.siegeStore : 0, kinds,

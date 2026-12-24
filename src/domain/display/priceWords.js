@@ -3,10 +3,11 @@
  *
  * WHAT A SETTLEMENT STORES (law 3 only, `fortuneLaw.js :: hasGoodsAccount`; an older one stores none of it and states no price):
  *   availableServices.<category>[i].price   a step's key; no key = the usual price; 'none' = nobody pays, or the institution pays
- *   economicState.priceSteps                [{ ware, step }], the goods not at their usual price; [] = every one is at it
- *   economicState.offerSteps                [{ name, institution, step }], the same for the entries `townOffers.js` derives, which
+ *   economicState.priceSteps                [{ ware, step, why }], the goods not at their usual price; [] = every one is at it
+ *   economicState.offerSteps                [{ name, institution, step, why }], the same for the entries `townOffers.js` derives, which
  *                                           have no stored row; an entry not listed is at its usual price
- *   Never a number, never a reason. A service the page marks "Stopped" has no price while the mark stands, whatever
+ *   `why`, beside every step but the usual one: the one reason that moves the price most, as a key (supply/priceReasons.js).
+ *   Never a number. A service the page marks "Stopped" has no price while the mark stands, whatever
  *   its row stores: the page asks its mark first.
  *
  * Pure. It imports nothing.

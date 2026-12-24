@@ -402,6 +402,7 @@ export const ENGINE_SHARED_DOMAIN_EXCISIONS = [
   '/src/domain/supply/settlePrices.js',
   '/src/domain/supply/servicePrices.js',
   '/src/domain/supply/supplyMarks.js',
+  '/src/domain/supply/priceReasons.js',
   '/src/domain/supply/goodsAccount.js',
   '/src/domain/supply/goodsTownInputs.js',
   '/src/domain/supply/resourceState.js',

@@ -4,11 +4,13 @@
  * it in a settlement of an older law, which is the same place otherwise, but for what reads a line's status. A change of a finished settlement works them anew.
  */
 import { describe, expect, it } from 'vitest';
+import { CRISIS_SERVICES } from '../../src/data/crisisServices.js';
 import { DERIVED_OFFERS } from '../../src/data/townOffers.js';
 import { TIER_ORDER } from '../../src/data/constants.js';
 import { loadLivingContentRoster } from '../../src/domain/content/livingContentSeam.js';
 import { birthConfig } from '../../src/domain/density/densityCreateBoundary.js';
-import { isPriceStep, NO_PRICE } from '../../src/domain/display/priceWords.js';
+import { isPriceStep, NO_PRICE, priceRankOf } from '../../src/domain/display/priceWords.js';
+import { WARE_NAMES } from '../../src/domain/display/wareNames.js';
 import { FORTUNE_LAW_CONFIG_KEY, hasGoodsAccount, SIZE_RELATIVE_FORTUNE_LAW_VERSION } from '../../src/domain/fortune/fortuneLaw.js';
 import { institutionMatchesProcessor } from '../../src/domain/institutions/processorMatch.js';
 import { settlePrices } from '../../src/domain/supply/settlePrices.js';
@@ -28,7 +30,7 @@ function forged(tier, seed, more = {}, law) {
 const crisis = (/** @type {string} */ type) => ({ selectedStresses: [type], stressType: type, selectedStressesRandom: false });
 /** What a record says of prices. @param {Town} town */
 const told = (town) => ({
-  rows: Object.values(town.availableServices).flat().map((/** @type {any} */ r) => [r.name, r.institution, r.price]),
+  rows: Object.values(town.availableServices).flat().map((/** @type {any} */ r) => [r.name, r.institution, r.price, r.why]),
   wares: town.economicState.priceSteps, offers: town.economicState.offerSteps, marks: town.economicState.supplyMarks,
   lines: town.economicState.activeChains.map((/** @type {any} */ c) => [c.chainId, c.status, c.supply]),
 });
@@ -36,7 +38,7 @@ const told = (town) => ({
 const rest = (town) => ({
   name: town.name, population: town.population, food: town.economicState.foodSecurity,
   people: town.npcs.map((/** @type {any} */ n) => [n.name, n.role]), houses: town.institutions,
-  services: Object.values(town.availableServices).flat().map((/** @type {any} */ { price: _, ...row }) => row),
+  services: Object.values(town.availableServices).flat().map((/** @type {any} */ { price: _, why: _why, ...row }) => row),
 });
 await loadLivingContentRoster();
 const TOWNS = [...TIER_ORDER.map((tier, i) => forged(tier, `prices-${i}`)), forged('town', 'prices-siege', crisis('under_siege')), forged('city', 'prices-famine', crisis('famine'))];
@@ -48,14 +50,34 @@ describe('what a settlement stores of its prices', () => {
       expect(hasGoodsAccount(town)).toBe(true);
       const { rows, wares, offers } = told(town);
       for (const [name, house, price] of rows) expect(price === undefined || price === NO_PRICE || (isPriceStep(price) && price !== 'usual'), `${name}, ${house}: ${price}`).toBe(true);
-      for (const { ware, step, ...rest } of wares) expect([typeof ware, isPriceStep(step) && step !== 'usual', rest]).toEqual(['string', true, {}]);
+      for (const { ware, step, why, ...rest } of wares) expect([typeof ware, isPriceStep(step) && step !== 'usual', typeof why, rest]).toEqual(['string', true, 'string', {}]);
       const roster = new Set(town.institutions.map((/** @type {any} */ h) => h.name));
-      for (const { name, institution, step, ...rest } of offers) {
-        expect([DERIVED_OFFERS.some((o) => o.name === name), roster.has(institution), step !== 'usual', rest], name).toEqual([true, true, true, {}]);
+      for (const { name, institution, step, why, ...rest } of offers) {
+        expect([DERIVED_OFFERS.some((o) => o.name === name), roster.has(institution), step !== 'usual', typeof why, rest], name).toEqual([true, true, true, 'string', {}]);
       }
       priced += rows.filter(([, , price]) => isPriceStep(price)).length + wares.length;
     }
     expect(priced, 'positive control').toBeGreaterThan(20);
+  });
+
+  it('a reason beside every step and beside nothing else: one that pushes the price the way it went, and never the ware itself', () => {
+    const every = [...TOWNS, ...Object.keys(CRISIS_SERVICES).map((type, i) => forged(TIER_ORDER[1 + (i % 5)], `reasons-${type}`, crisis(type)))];
+    const seen = new Set();
+    for (const town of every) {
+      const { rows, wares, offers } = told(town);
+      const priced = [...rows.map(([name, , price, why]) => ({ name, step: price === NO_PRICE ? undefined : price, why })), ...offers, ...wares.map((/** @type {any} */ w) => ({ ...w, name: w.ware }))];
+      for (const { name, step, why, ware } of priced) {
+        if (step === undefined) { expect(why, name).toBeUndefined(); continue; }
+        const [cause, of, more] = why.split(':');
+        seen.add(cause);
+        expect(priceRankOf(step) > priceRankOf('usual') ? ['short', 'makers', 'outside', 'few', 'want', 'fewer'] : ['much', 'many', 'idle', 'more'], `${name}: ${why}`).toContain(cause);
+        if (ware) expect([of, more], why).not.toContain(ware);
+        if (['want', 'idle', 'fewer', 'more'].includes(cause)) expect(town.config.stressTypes, `${name}: ${why}`).toContain(of);
+        else if (of) expect(Object.keys(WARE_NAMES), why).toContain(of);
+        if (more) expect(Object.keys(WARE_NAMES), why).toContain(more);
+      }
+    }
+    expect([...seen].sort(), 'positive control').toEqual(expect.arrayContaining(['few', 'idle', 'makers', 'many', 'much', 'outside', 'short', 'want']));
   });
 
   it('what an institution lacks: a row only for one that is here, and no line of supply that says otherwise', () => {
