@@ -2,8 +2,8 @@
  * THE ADDING ACTIONS IN THE BOOKMARK (TOWN SECOND 2, R1 and R2 of the twenty-fourth chair's word of 06:05 UTC on 2026-12-20; the
  * owner's words of about 05:38 UTC: "remove them and then add in the bookmark in the appropriate tab abd subtabs actions"; and of
  * about 05:19 UTC: at a phone's width a town is read, not changed). On the maker's own saved town, at 1440 by 900 (the box) and at
- * 820 by 1180 (the docked row's "Actions"), with Edit mode off and on: on each of the four pages ONE more line of the bookmark's
- * "Actions", a little apart: "Change institutions", "Add NPC", "Change crises", "Change trade goods"; pressed, it opens the page
+ * 820 by 1180 (the docked row's "Actions"), with Edit mode off and on: on each of the six pages ONE more line of the bookmark's
+ * "Actions", a little apart: "Change institutions", "Add NPC", "Change crises", "Change trade goods", "Change settlement", "Change resources"; pressed, it opens the page
  * that adds and takes out, under that page's own heading; nothing follows it but "Hide marks", the marks' own line; no plus is drawn anywhere on a settlement's pages. A made draft, a canon
  * town and a visitor draw none (another reader: tests/ui/townPagesAddingActions.test.jsx); at 390 by 844 none is drawn. In Edit mode the line is added to the verbs that stand
  * there (Stop Editing first), never in their place; in read mode, while purchases are closed, no other action stands.
@@ -21,6 +21,9 @@ const PAGES = [
   ['World', 'npcs', 'person', 'Add NPC', 'Add NPC'],
   ['Summary', 'crisis', 'crisis', 'Change crises', 'Change crises'],
   ['Systems', 'economics', 'trade', 'Change trade goods', 'Change trade goods'],
+  // PLACE (the owner's orders 98 and 99 of 2026-12-24): two more pages hold a line of their own
+  ['Summary', 'overview', 'place', 'Change settlement', 'Change settlement'],
+  ['Systems', 'resources', 'resources', 'Change resources', 'Change resources'],
 ];
 const DESK = { width: 1440, height: 900 };
 const TABLET = { width: 820, height: 1180 };
@@ -72,7 +75,7 @@ const drawnAdding = (page) => page.evaluate(() => [...document.querySelectorAll(
 const drawnPlus = (page) => page.evaluate(() => [...document.querySelectorAll('.ek-mark--add, [data-mark="plus"]')].filter((e) => e.getClientRects().length > 0).length);
 
 for (const viewport of [DESK, TABLET]) {
-  test(`at ${viewport.width} by ${viewport.height}: each of the four pages holds its adding action in "Actions", before "Hide marks" alone; pressed, it opens its adding page; no plus; Edit mode off and on`, async ({ page }) => {
+  test(`at ${viewport.width} by ${viewport.height}: each of the six pages holds its adding action in "Actions", before "Hide marks" alone; pressed, it opens its adding page; no plus; Edit mode off and on`, async ({ page }) => {
     test.setTimeout(300_000);
     await forge(page, viewport);
     const id = await save(page);
@@ -113,9 +116,10 @@ for (const viewport of [DESK, TABLET]) {
         await (await actions(page)).getByRole('button', { name: /^Cancel$/ }).click();
         await expect(page.getByRole('heading', { level: 2, name: heading })).toHaveCount(0);
       }
-      // a page with no adding action: the Overview
-      expect(await openTab(page, 'Summary', 'overview')).toBe(true);
-      expect(await drawnAdding(page), 'the Overview draws none').toBe(0);
+      // a page with no adding action: Foundations. RE-AIMED (PLACE, the owner's orders 98 and 99 of 2026-12-24): old, the Overview drew none;
+      // new, it holds "Change settlement" and is one of the pages above.
+      expect(await openTab(page, 'Summary', 'substrate')).toBe(true);
+      expect(await drawnAdding(page), 'Foundations draws none').toBe(0);
     }
   });
 }
@@ -162,7 +166,7 @@ test('none for a made draft, a canon town and a visitor (1440 by 900)', async ({
   }
 });
 
-test('at 390 by 844 no adding action is drawn on any of the four pages', async ({ page }) => {
+test('at 390 by 844 no adding action is drawn on any of the six pages', async ({ page }) => {
   test.setTimeout(240_000);
   await forge(page, PHONE);
   const id = await save(page);

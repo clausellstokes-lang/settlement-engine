@@ -27,6 +27,21 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   noCrisis: 'No crisis at present.',
   // THE RUMOURS TAB WITH NO RUMOUR SHOWN (the owner's words of 2026-12-21), as the crisis page with no crisis
   noRumours: 'No rumours at present.',
+  // THE SETTLEMENT ITSELF AND ITS RESOURCES (the owner's orders 98 and 99 of 2026-12-24): the lines in the Overview's and the Resources page's
+  // Actions and the headings of the two pages; the parts of the first, and the two states a resource may be set to
+  changeSettlement: 'Change settlement',
+  changeResources: 'Change resources',
+  savePlaceSettlement: 'Choose what to change.',
+  population: 'Population',
+  terrain: 'Terrain',
+  tradeRoute: 'Trade route',
+  regionalThreat: 'Regional threat',
+  resources: 'Resources',
+  tradeGoods: 'Trade goods',
+  keepResources: 'Keep the resources',
+  landResources: 'Take those of the new land',
+  abundant: 'Abundant',
+  depleted: 'Depleted',
   exports: 'Exports',
   imports: 'Imports',
   atTable: 'At the table:',
@@ -170,6 +185,11 @@ const PART_PAGE = Object.freeze({
   stress: 'Crisis',
   history: 'History',
   institutions: 'Institutions',
+  // what a change of the settlement itself works over beside them
+  arrivalScene: 'Overview',
+  culturalIdentity: 'Overview',
+  activeConditions: 'Overview',
+  isolationSupport: 'Outlook',
 });
 
 /** @param {string} part a part's name @returns {string | null} the page that shows it */
@@ -233,6 +253,14 @@ export const seatRiskLine = (word) => `The seat: now ${String(word).toLowerCase(
 export const outranksLine = (power) => `${power}: now above the ruler`;
 /** (6) @param {boolean} rises @param {string | null} word the new word where it changes */
 export const legitimacyLine = (rises, word) => `${rises ? PROJECTION_WORDS.legitimacyRises : PROJECTION_WORDS.legitimacyFalls}${word ? nowWord(word) : ''}`;
+
+/** WHY A LAND OR A ROUTE IS IN RED (the owner's orders 98 and 99): what the forge does not give a land, or a route. */
+const ON_LAND = Object.freeze({ coastal: 'on the coast', desert: 'in a desert', forest: 'in a forest', hills: 'in the hills', mountain: 'in the mountains', plains: 'on farmland', riverside: 'in a river valley' });
+const ON_ROUTE = Object.freeze({ crossroads: 'at a crossroads', isolated: 'in an isolated settlement', mountain_pass: 'at a mountain pass', port: 'at a port', river: 'on a river route', road: 'on a road' });
+/** @param {string} terrain */
+export const notInLandLine = (terrain) => `Not normally forged ${ON_LAND[/** @type {keyof typeof ON_LAND} */ (terrain)] || 'here'}.`;
+/** @param {string} route */
+export const notOnRouteLine = (route) => `Not normally forged ${ON_ROUTE[/** @type {keyof typeof ON_ROUTE} */ (route)] || 'here'}.`;
 
 /** A NAME IN RED AS SPOKEN: the colour's meaning in words (LISTS 1). @param {string} name */
 export const notForgedSpoken = (name) => `${name}, not normally here`;
@@ -367,6 +395,11 @@ export function refusalLine(code, town, detail) {
     case 'good_held': return `${town} already has this trade good.`;
     case 'good_not_held': return `${town} does not have this trade good.`;
     case 'bad_good': return 'This trade good is not in the Compendium.';
+    // THE SETTLEMENT ITSELF AND ITS RESOURCES (the owner's orders 98 and 99): the codes of townEdit/placeFit.js
+    case 'bad_population': return 'Enter a number from 10 to 1,000,000.';
+    case 'bad_place': return 'This cannot be chosen here. Choose another.';
+    case 'bad_resource': return 'This resource is not in the Compendium.';
+    case 'nothing_changed': return TOWN_PAGE_WORDS.nothingChosen;
     case 'custom_content_held': return TOWN_PAGE_WORDS.customContent;
     case 'canon_locked': return `${town} is canon and cannot be changed here.`;
     case 'saved_town_moved': return `${town} was changed somewhere else. Press \u201cCancel\u201d, then open this page again.`;

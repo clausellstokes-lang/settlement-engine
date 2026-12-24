@@ -28,6 +28,7 @@ import {
 import {
   TERRAIN_WEIGHTS as CANONICAL_TERRAIN_WEIGHTS,
   CULTURES as CANONICAL_CULTURES,
+  TERRAIN_ROUTE_POOLS,
 } from '../../data/worldFactOptions.js';
 
 // Re-exported under their existing names for the gallery facet-alignment
@@ -38,15 +39,14 @@ export const TERRAIN_WEIGHTS = CANONICAL_TERRAIN_WEIGHTS;
 // (culture facet vocabulary must match the generator's own list).
 export const CULTURES = CANONICAL_CULTURES;
 
-const TERRAIN_ROUTE_POOLS = {
-  plains:    ['crossroads','crossroads','road','road','river'],
-  hills:     ['road','road','crossroads','road','isolated'],
-  forest:    ['road','isolated','isolated','road','river'],
-  riverside: ['river','river','river','road','crossroads'],
-  coastal:   ['port','port','port','port','river'],
-  mountain:  ['road','road','road','isolated','isolated'],
-  desert:    ['crossroads','road','road','isolated','road'],
-};
+// THE ROUTES A LAND OFFERS (`TERRAIN_ROUTE_POOLS`) stand in data/worldFactOptions.js, beside the lands, since the page
+// "Change settlement" reads the same table (domain/townEdit/placeFit.js). The order and the repeats of each row are
+// this step's draw: a route named twice is drawn twice as often. The hubs a larger size counts again are below
+// (`hubsCountedAgain`).
+//
+// A road the maker chose is never read against the table here: what they asked for is what they get, and the pages
+// that say what does not go together say it.
+// (This note stands on the table's own lines: other files cite this one by line.)
 
 registerStep('resolveConfig', {
   deps: [],

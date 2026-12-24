@@ -52,6 +52,8 @@ const CENSUS_KEYS = [
   'gallery_member_overrides',
   // EDIT KIT 3 (the chair's word of 23:49 UTC on 2026-12-18): the editing page's Save lays the row's list of the maker's words
   'dossier_edits',
+  // PLACE (the owner's orders 98 and 99 of 2026-12-24): the size on the shelf follows a changed number of people
+  'tier',
 ];
 
 describe('updateSavedSettlement allowlist (VI.12 #163b)', () => {

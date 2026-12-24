@@ -39,12 +39,14 @@ function inOneRow(name) {
 
 /**
  * The names of one group, one run.
- * @param {{ entries: import('./addingGroups.js').Entry[], chosen: Set<string>, onPress: (entry: any, yes: boolean) => void, says: ReturnType<typeof import('./useTeller.js').useTeller>['says'], disabled?: boolean }} props
+ * @param {{ entries: import('./addingGroups.js').Entry[], chosen: Set<string>, onPress: (entry: any, yes: boolean) => void, says: ReturnType<typeof import('./useTeller.js').useTeller>['says'], disabled?: boolean,
+ *   beside?: (entry: any) => React.ReactNode }} props  `beside`: what stands beside a chosen name
  */
-export function Names({ entries, chosen, onPress, says, disabled = false }) {
+export function Names({ entries, chosen, onPress, says, disabled = false, beside }) {
+  const nameOf = (/** @type {any} */ entry) => <Name key={entry.key} entry={entry} on={chosen.has(entry.key)} onPress={onPress} says={says} disabled={disabled} />;
   return (
     <div className="tp-names">
-      {entries.map((entry) => <Name key={entry.key} entry={entry} on={chosen.has(entry.key)} onPress={onPress} says={says} disabled={disabled} />)}
+      {entries.map((entry) => (beside ? <div key={entry.key} className="tp-names__pair">{nameOf(entry)}{chosen.has(entry.key) && beside(entry)}</div> : nameOf(entry)))}
     </div>
   );
 }

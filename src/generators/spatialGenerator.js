@@ -275,7 +275,15 @@ export const generateSpatialLayout = (tier, institutions, tradeRoute, terrainTyp
           : { text: 'Great desert metropolis of white stone: the souk by the wells, caravansaries ringing the walls', needs: ['walls', 'market'] },
         mountain:  { text: 'Mountain capital in a high valley: tiered city climbing from the river floor to the fortress crown', needs: ['river'] },
       };
-      return textOf(metroLayouts[terrainType]) || 'Dense urban core with sprawling suburbs';
+      // CHANGE PLACE: a settlement grown past its walls holds none on its record; the rows that say walls or gates are said without them
+      const openMetroLayouts = {
+        riverside: { text: 'River delta metropolis: island districts and bridge-markets', needs: ['river', 'market'] },
+        plains:    'Sprawling imperial capital: vast suburban rings about the palace district',
+        desert:    hasCitadel
+          ? { text: 'Great desert metropolis of white stone: the citadel above the wells, the souk below', needs: ['market'] }
+          : { text: 'Great desert metropolis of white stone: the souk by the wells', needs: ['market'] },
+      };
+      return textOf((!defence.hasWalls && openMetroLayouts[terrainType]) || metroLayouts[terrainType]) || 'Dense urban core with sprawling suburbs';
     })(),
     city:        (() => {
       const cityLayouts = {
@@ -291,7 +299,15 @@ export const generateSpatialLayout = (tier, institutions, tradeRoute, terrainTyp
           ? 'Mountain city of terraced districts, the citadel at the summit, lower town in the valley'
           : { text: 'Mountain city of terraced districts, lower town in the valley', needs: ['population: > middling'] },
       };
-      return textOf(cityLayouts[terrainType] || { text: 'Walled core with some suburban growth', needs: ['walls'] });
+      // CHANGE PLACE: the same for a town grown into a city, which may stand unwalled
+      const openCityLayouts = {
+        coastal:   { text: 'Port city rising from the harbour, suburbs sprawling along the coast road', needs: ['coast', 'institution: docks'] },
+        plains:    'City with sprawling suburbs, the outlying wards still growing',
+        forest:    'City carved from the forest, timber yards and charcoal depots in the outer rings',
+        desert:    hasCitadel ? 'Desert city of pale stone, citadel above the wells' : 'Desert city of pale stone',
+      };
+      if (!defence.hasWalls && !cityLayouts[terrainType]) return 'Dense urban core with sprawling suburbs';
+      return textOf((!defence.hasWalls && openCityLayouts[terrainType]) || cityLayouts[terrainType] || { text: 'Walled core with some suburban growth', needs: ['walls'] });
     })(),
     town:        (() => {
       // F1 (rung 1B): a town's layout names walls only where walls stand on its record, and a

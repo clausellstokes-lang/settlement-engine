@@ -52,6 +52,12 @@ import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { governmentNameOf } from '../../src/domain/seat/governmentRecord.js';
 import { printedGovernmentName } from '../../src/data/governmentGrid.js';
+import { RESOURCE_DATA } from '../../src/data/goods/identity.js';
+import { formatCount } from '../../src/domain/formatNumber.js';
+import { resourceDisplayName } from '../../src/domain/display/resourceDisplayName.js';
+import { placeOf, PLACE_ROUTES, PLACE_TERRAINS, PLACE_THREATS, resourceStateOf } from '../../src/domain/townEdit/placeFit.js';
+import { routeName, terrainName, threatName } from '../../src/components/townPages/placeShown.js';
+import { savePlace } from '../../src/components/townPages/placeSave.js';
 import { oneStepOfEach } from '../domain/townEdit/oneStepOfEach.js';
 
 await loadGenerationLawPayloads();
@@ -117,11 +123,14 @@ const SAYS = {
   'remove-event': () => /^Removed the event .+\.$/,
   'remove-tension': () => /^Removed the tension .+\.$/,
   'edit-rumours': () => 'Added a rumour.',
+  'change-place': (w, n) => `Changed the population from ${formatCount(w.population)} to ${formatCount(n.population)}.`,
+  'change-resource': (_w, _n, c) => `Added ${resourceDisplayName(c.key)} to the resources.`,
 };
 const KIND_WORDS_OF = {
   institutions: ['add-institution', 'remove-institution', 'set-backs'], goods: ['add-export', 'remove-export', 'add-import', 'remove-import'], crises: ['add-crisis', 'remove-crisis'],
   powers: ['rename-powers', 'rename-government', 'choose-ruler', 'choose-government'],
   people: ['add-person', 'remove-person', 'set-person-attribute', 'remove-tie', 'set-tie', 'remove-quarrel', 'set-quarrel'], texts: ['remove-event', 'remove-tension', 'edit-rumours'],
+  settlement: ['change-place', 'change-resource'],
 };
 const CARD_OF = { 'remove-person': 'person', 'remove-institution': 'institution', 'remove-crisis': 'crisis', 'remove-event': 'event', 'remove-tension': 'tension' };
 
@@ -268,5 +277,58 @@ describe('a log that cannot be written', () => {
     expect(peekOps().filter((o) => o.kind !== OP_KIND_BARRIER)).toEqual([]);
     await save(get, set, [{ kind: 'add-institution', name: second }]);
     expect((await said(get)).map(sentenceText)).toEqual([`Added ${first}.`, `Added ${second}.`]);
+  });
+});
+
+describe('the settlement itself and its resources (the owner\'s orders 98 and 99 of 2026-12-24)', () => {
+  const [town] = TOWNS;
+  const at = placeOf(town);
+  const other = (/** @type {readonly string[]} */ list, /** @type {string} */ now) => String(list.find((x) => x !== now));
+  const [terrain, route, threat] = [other(PLACE_TERRAINS, at.terrain), other(PLACE_ROUTES, at.route), other(PLACE_THREATS, at.threat)];
+  const people = `the population from ${formatCount(at.population)} to 9,000`;
+  const land = `the terrain from ${terrainName(at.terrain)} to ${terrainName(terrain)}`;
+  const road = `the trade route from ${routeName(at.route)} to ${routeName(route)}`;
+  it.each([
+    ['its number of people', { population: 9000 }, people], ['its land', { terrain, resources: 'keep' }, land], ['its route', { route }, road],
+    ['its threat', { threat }, `the regional threat from ${threatName(at.threat)} to ${threatName(threat)}`],
+    ['three of them', { population: 9000, terrain, route, resources: 'keep' }, `${people}, ${land} and ${road}`],
+  ])('%s, in one sentence', async (_what, change, words) => {
+    const { get, set } = makeStore(town);
+    await save(get, set, [{ kind: 'change-place', ...change }]);
+    const [entry] = await said(get);
+    expect(sentenceText(entry)).toBe(`Changed ${words}.`);
+    expect(entry.kinds).toEqual(['settlement']);
+  });
+  it('a resource and its states', async () => {
+    const { get, set } = makeStore(town);
+    const key = String(Object.keys(RESOURCE_DATA).find((k) => resourceStateOf(town.config, k) === 'none'));
+    const step = (/** @type {string} */ state) => save(get, set, [{ kind: 'change-resource', key, state }]);
+    for (const state of ['there', 'depleted', 'abundant', 'there', 'none']) { await step(state); await said(get); }
+    const name = resourceDisplayName(key);
+    expect((await said(get)).map(sentenceText)).toEqual([`Added ${name} to the resources.`, `Set ${name} to depleted.`, `Set ${name} to abundant.`, `Set ${name} back to neither.`, `Removed ${name} from the resources.`]);
+  });
+  it('a new name goes with it as one press: one line, one "Undo", one "Redo", the shelf\'s size with them', async () => {
+    const { get, set } = makeStore(town);
+    set((/** @type {any} */ s) => { s.savedSettlements[0].tier = town.tier; });
+    const names = () => [rowOf(get).name, rowOf(get).settlement.name, rowOf(get).settlement.population, rowOf(get).tier];
+    expect(beginTownEdit(get, set, 'save-1')).toEqual({ ok: true });
+    expect(await applyTownEditChange(get, set, { kind: 'change-place', population: 9000 })).toMatchObject({ ok: true });
+    expect(await savePlace(get, set, 'save-1', 'Cnocmor')).toEqual({ ok: true });
+    expect(names()).toEqual(['Cnocmor', 'Cnocmor', 9000, 'city']);
+    const [entry, ...more] = await said(get);
+    expect(more).toEqual([]);
+    expect(sentenceText(entry)).toBe(`Changed ${people}, renamed the settlement from ${town.name} to Cnocmor.`);
+    expect(entry.kinds).toEqual(['settlement', 'texts']);
+    await pressLastChange(get, set); await said(get);
+    expect(names()).toEqual([town.name, town.name, town.population, town.tier]);
+    expect(rowOf(get).settlement.institutions).toEqual(town.institutions);
+    await pressLastChange(get, set); await said(get);
+    expect(names()).toEqual(['Cnocmor', 'Cnocmor', 9000, 'city']);
+  });
+  it('a new name alone is the rename that stands', async () => {
+    const { get, set } = makeStore(town);
+    expect(beginTownEdit(get, set, 'save-1')).toEqual({ ok: true });
+    expect(await savePlace(get, set, 'save-1', 'Cnocmor')).toEqual({ ok: true });
+    expect((await said(get)).map(sentenceText)).toEqual([`Renamed the settlement from ${town.name} to Cnocmor.`]);
   });
 });

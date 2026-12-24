@@ -391,6 +391,7 @@ export async function writeSavedRecord(get, set, row, settlement, also = {}) {
     adoptPublicProseAck(set, get, { id: saveId, settlement, aiSettlement: undefined,
       publicProse: { data: isRecord(landed.publicProse) ? landed.publicProse : null, ai: null } });
   }
+  if ((ok || landed) && settlement?.tier && settlement.tier !== row.settlement?.tier) sizeFollows(get, row.id, settlement.tier);
   if (ok || landed) { await wordsFollowTheirPowers(get, row, settlement); narrationFollows(get, row, settlement).catch(() => {}); return { ok: true }; }
   withdrawSaveUpdate(row.id, { settlement }, earlier);
   // LAID BACK ONLY WHERE THIS WRITE'S RECORD STILL STANDS: a change another writer made meanwhile is left as it is
@@ -411,7 +412,8 @@ export async function writeSavedRecord(get, set, row, settlement, also = {}) {
  * (`save_failed`) and leaves nothing of the write behind (`writeSavedRecord`); "Save" pressed again writes afresh.
  * @param {() => any} get
  * @param {(fn: (draft: any) => void) => void} set
- * @param {{ hides?: string[] }} [also] the hidden cards a deletion takes off with their eyes, so that "Undo" closes them again
+ * @param {{ hides?: string[], rename?: () => Promise<{ before: string, after: string } | null> }} [also] `hides`: the hidden cards a deletion takes off with their
+ *   eyes, so that "Undo" closes them again; `rename`: the settlement's own new name by its standing road, once the record has landed: one change with it
  * @returns {Promise<{ok: true, written: boolean, left: LeftLine[]} | {ok: false, code: string}>}
  */
 async function writeTownEdit(get, set, also = {}) {
@@ -441,7 +443,10 @@ async function writeTownEdit(get, set, also = {}) {
   });
   if (result.ok === false) return { ok: false, code: result.code };
   await asOneChange(async () => {
-    rememberChange(get, set, edit.saveId, { road: 'record', before: row.settlement, after: settlement, steps: edit.steps.map((s) => ({ change: s.change, town: s.town, delta: s.delta, left: s.left })), ...(also.hides?.length ? { hides: also.hides } : {}) });
+    // the name's half is laid first, both ways, so that the record's own letters stand last
+    const named = also.rename ? await also.rename() : null;
+    if (named) rememberChange(get, set, edit.saveId, { road: 'name', ...named });
+    rememberChange(get, set, edit.saveId, { road: 'record', before: row.settlement, after: (named && rowOf(get(), edit.saveId)?.settlement) || settlement, steps: edit.steps.map((s) => ({ change: s.change, town: s.town, delta: s.delta, left: s.left })), ...(also.hides?.length ? { hides: also.hides } : {}) });
     // R119: the maker's words beside the record take the names this Save moved, as halves of the same change
     if (Array.isArray(row.dossier_edits) && row.dossier_edits.length) {
       await (await import('../components/editKit/namesFollow.js')).wordsFollowTheSave(get, set, row, edit.steps.map((s) => s.town.settlement));
@@ -455,7 +460,7 @@ async function writeTownEdit(get, set, also = {}) {
  * "Save", counted by its end: a save with no step taken is no save.
  * @param {() => any} get
  * @param {(fn: (draft: any) => void) => void} set
- * @param {{ hides?: string[] }} [also]
+ * @param {Parameters<typeof writeTownEdit>[2]} [also]
  * @returns {ReturnType<typeof writeTownEdit>}
  */
 export async function saveTownEdit(get, set, also = {}) {
@@ -465,4 +470,10 @@ export async function saveTownEdit(get, set, also = {}) {
   if (result.ok === false) endedAction('save_changes', result.code === 'save_failed' ? 'failed' : 'refused', { reason: changeReason(result.code), ms });
   else if (result.written) { endedAction('save_changes', 'done', { ms }); tookTime('save_changes', ms); }
   return result;
+}
+
+/** THE SHELF'S OWN COLUMN OF THE SIZE follows a settlement that has another, once its record has landed. @param {() => any} get @param {string} id @param {string} tier */
+function sizeFollows(get, id, tier) {
+  get().updateSavedSettlement?.(id, { tier });
+  void persistSaveUpdate(id, { tier });
 }

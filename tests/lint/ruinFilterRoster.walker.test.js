@@ -99,6 +99,9 @@ const RUIN_AGNOSTIC_EXEMPT = Object.freeze({
   'src/domain/editKit/namesPrinted.js': 'name-lookup: the printed names of the dossier index\'s houses, for finding a name in a text; a ruined house keeps its name in the words too; nothing is counted',
   'src/domain/townEdit/goneWords.js': 'mutation: gives each house\'s description its line without the crisis taken off and writes the whole roster back; counts nothing',
   'src/domain/townEdit/namesStanding.js': 'name-lookup: the longer names on the record, as shields, so that "Mill" removed is not found in "Water mill"; a ruined house keeps its name in the words too',
+  // PLACE (the owner's orders 98 and 99 of 2026-12-24): the rows themselves stand through a change of place, ruined ones too
+  'src/domain/townEdit/placeChange.js': 'mutation: keeps the record\'s own rows, ruined ones too, and lays on each the description a birth in the new place gives it; the working itself is workTown\'s; counts nothing',
+  'src/domain/townEdit/placeWords.js': 'mutation: tells the sentences of each row at the new size and writes the whole roster back, ruined ones too; counts nothing',
   // ── delegates: routes the roster through a helper that already filters ──────────
   'src/domain/worldPulse/navalStrength.js': 'delegates — navalLayer.isStanding filters _worldPulseInactive/status',
   'src/domain/worldPulse/tradeWar.js': 'delegates — institutionTolerance.institutionConscience skips !isStandingInstitution',
@@ -739,8 +742,8 @@ describe('ruin-filter roster ratchet (structural-prevention Pattern 2)', () => {
     // roster and is neither: it is NOT exempted here, the arm above stays red on it until its read goes through the ruin filter.
     // DIAL 2 (2026-12-23, the chair's cure b): 150 -> 149, houseBonds.js reads no raw roster now, it asks liveInstitutions. Read from this arm's own failure ("expected 149 to be 150").
     // THE THIRD PASS OF THE WORDS (2026-12-24): 149 -> 150, src/domain/display/tensionDescriptionShown.js (EXEMPT above, a name-lookup).
-    // Read from this arm's own failure ("expected 150 to be 149").
-    expect(readers.length).toBe(150);
+    // PLACE (2026-12-24): 150 -> 152, townEdit/placeChange.js and townEdit/placeWords.js (EXEMPT above, mutations).
+    expect(readers.length).toBe(152);
   });
 
   test('exempt honesty: every exempt entry still reads .institutions and is not already compliant', () => {

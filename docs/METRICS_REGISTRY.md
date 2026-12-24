@@ -270,3 +270,6 @@ not a product funnel), **diagnostic** (health/latency/failure taxonomy), and
   tried and kept, and which catalogue names were added and removed (`EVENTS_REV` 16), in codes
   alone. The developer page reads them from the daily totals; promote them to a named metric
   when what people take of the suggested lines becomes a standing question.
+- `place_changed`, **awaiting-metric**: which parts of a saved settlement's place its maker changes, and
+  which resources they add, take out or set (`EVENTS_REV` 17), in codes alone; never the name, never the
+  number of people. Promote it to a named metric when what people change becomes a standing question.

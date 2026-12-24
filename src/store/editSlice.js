@@ -1001,8 +1001,8 @@ export function storedConfigFor(state, saveId, record) {
   const row = (state?.savedSettlements || [])
     .find((entry) => String(/** @type {{id?: unknown}} */ (entry)?.id ?? '') === saveId);
   const stored = isPlainObject(row) ? row.config : undefined;
-  const embedded = /** @type {{_config?: unknown}} */ (record)?._config;
-  const base = isPlainObject(stored) ? stored : (isPlainObject(embedded) ? embedded : {});
+  const embedded = /** @type {{_config?: Record<string, unknown>}} */ (record)?._config; // a place its maker changed stands in the record's alone (`placeWas`, townEdit/firstPlace.js)
+  const base = isPlainObject(stored) && !(isPlainObject(embedded) && embedded.placeWas) ? stored : (isPlainObject(embedded) ? embedded : {});
   // ⭐ POINT 124c (C) (the twelfth chair's rulings of 20:17 and 21:20 UTC on 2026-11-29; READER 124c's finding): THE READER
   //    CARRIES A NAME ONLY WHERE THE OWNER SET IT BY A RENAME. K2-11 amended carried the record's `name` always, so a generated
   //    town's first decree tick wrote its BORN name into `config` / `_config.customName`, and "Apply Saved Configuration &
