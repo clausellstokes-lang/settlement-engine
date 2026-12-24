@@ -33,6 +33,8 @@ vi.mock('../../src/lib/analytics.js', () => ({
 vi.mock('../../src/lib/flags.js', () => ({
   flag: (name) => name === 'settlementWorkbench',
 }));
+// the Workbench is closed by a constant (CHRONICLE 2): these cases open it by a double of that file
+vi.mock('../../src/components/dossier/settlementWorkbenchOpen.js', () => ({ workbenchOpen: () => true }));
 vi.mock('../../src/components/dossier/SettlementWorkbench.jsx', () => ({
   default: ({ readOnly }) => (
     <div data-testid="workbench-mode">{readOnly ? 'read-only' : 'authoring'}</div>

@@ -272,11 +272,11 @@ describe('prepareSettlementEntry — restore is OPT-IN (§359.10)', () => {
     for (const row of [without, { ...without, versionHistory: [] }]) expect(prepareSettlementEntry(row, { restoreLifecycle: true }).restoreNotices).toBeUndefined();
   });
 
-  it('stores a change log as its one reader reads it back, and an edit\'s time only where it is a text', () => {
+  it('brings no change log of an older file, and an edit\'s time only where it is a text', () => {
     const line = { id: 'e1', at: '2026-12-02T10:00:00.000Z', kinds: ['institutions'], acts: [{ act: 'add', of: 'institution', name: 'Mill' }] };
     const of = (state) => prepareSettlementEntry({ ...LIVED, campaignState: { ...LIVED.campaignState, ...state } }, { restoreLifecycle: true }).entry.campaignState;
-    const read = of({ editedAt: '2026-12-02T10:00:00.000Z', changeLog: [{ ...line, html: '<b>x</b>' }, { id: 'e2' }, { ...line, id: 'e3', at: '9999-01-01T00:00:00.000Z' }] });
-    expect([read.changeLog, read.editedAt, read.locks]).toEqual([[line], '2026-12-02T10:00:00.000Z', { npcs: true }]);
+    const read = of({ editedAt: '2026-12-02T10:00:00.000Z', changeLog: [line] });
+    expect([Object.hasOwn(read, 'changeLog'), read.editedAt, read.locks]).toEqual([false, '2026-12-02T10:00:00.000Z', { npcs: true }]);
     for (const [changeLog, editedAt] of [['x', 7], [[{ id: 'e2' }], { toString: 1 }], [{ 0: line }, null]]) {
       const bad = of({ changeLog, editedAt });
       expect([Object.hasOwn(bad, 'changeLog'), Object.hasOwn(bad, 'editedAt'), bad.phase]).toEqual([false, false, 'canon']);

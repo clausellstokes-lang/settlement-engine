@@ -1,14 +1,13 @@
 /**
  * @vitest-environment jsdom
  *
- * tests/store/changeLogCarried.test.js: THE MAKER'S CHANGE LOG GOES ON WITH ITS ROW (CHRONICLE 1, F 2). A saved row's campaign state is built afresh by
- * many writers; each of them carries the log as it stands, never an older one and never a loss. "Undo" and a restored snapshot are held in
- * changeLogWriter.test.jsx; an import of a Gallery copy, which starts with no log, in tests/security.
+ * tests/store/changeLogCarried.test.js: THE CHRONICLE STANDS THROUGH EVERYTHING THAT WRITES A SAVED ROW (CHRONICLE 1, F 2, and CHRONICLE 2). A saved row's
+ * campaign state is built afresh by many writers; the Chronicle is no part of it any more, so none of them carries it, none can lose it, and what each
+ * of them does leaves every entry as it stood. "Undo" and a restored snapshot are held in changeLogWriter.test.jsx.
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
-import { readFileSync } from 'node:fs';
 
 vi.hoisted(() => { globalThis.localStorage?.clear?.(); });
 const sent = vi.hoisted(() => /** @type {any[]} */ ([]));
@@ -23,19 +22,22 @@ import { campaignStateForRegionalImpact, campaignStateForWorldPulse } from '../.
 import { activateOutboxOwner, resetOutbox, setOutboxScheduler } from '../../src/store/outbox.js';
 import { saves } from '../../src/lib/saves.js';
 import { sentenceText } from '../../src/components/changeLog/changeLogWords.js';
+import { addChange, listChanges } from '../../src/lib/settlementChanges.js';
+import { forgetHeld } from '../../src/lib/changesWaiting.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 
-const LOG = [{ id: 'e1', at: '2026-12-02T10:00:00.000Z', kinds: ['institutions'], acts: [{ act: 'add', of: 'institution', name: 'Mill' }] }];
+const ENTRY = { id: 'e1', at: '2026-12-02T10:00:00.000Z', kinds: ['institutions'], acts: [{ act: 'add', of: 'institution', name: 'Mill' }], own: [] };
 const copy = (/** @type {any} */ v) => JSON.parse(JSON.stringify(v));
 await loadGenerationLawPayloads();
 const TOWN = copy(generateSettlementPipeline(birthConfig({ settType: 'village' }), null, { seed: 'carried-1', customContent: {} }));
 
 let id = '';
-/** The store with one saved settlement open, its log standing on the row alone. @param {any} [state] */
+/** The store with one saved settlement open and one entry in its Chronicle. @param {any} [state] */
 async function open(state = {}) {
-  localStorage.clear(); resetOutbox(); setOutboxScheduler(null); activateOutboxOwner('test-owner'); sent.length = 0;
-  id = String(await saves.save({ name: TOWN.name, tier: TOWN.tier, settlement: copy(TOWN), config: {}, campaignState: { phase: 'draft', eventLog: [], ...state, changeLog: LOG } }));
+  localStorage.clear(); forgetHeld(); resetOutbox(); setOutboxScheduler(null); activateOutboxOwner('test-owner'); sent.length = 0;
+  id = String(await saves.save({ name: TOWN.name, tier: TOWN.tier, settlement: copy(TOWN), config: {}, campaignState: { phase: 'draft', eventLog: [], ...state } }));
+  await addChange(id, /** @type {any} */ ({ ...ENTRY, things: [] }));
   const row = (await saves.list()).find((r) => String(r.id) === id);
   const store = create(immer((set, get) => ({ ...createSettlementSlice(set, get), savedSettlements: [row], campaigns: [], campaignsLoaded: true })));
   const get = /** @type {() => any} */ (store.getState);
@@ -43,15 +45,16 @@ async function open(state = {}) {
   return get;
 }
 const settle = async () => { for (let i = 0; i < 8; i += 1) await new Promise((r) => { setTimeout(r, 5); }); };
-/** The log on this device's row, in every write that held a campaign state, and on the row read again. */
+/** The entry stands as it was laid; and neither this device's row, nor any write of the row, nor the row read again holds a log of its own. */
 async function stands(/** @type {any} */ get, /** @type {string} */ what, writes = true) {
   await settle();
-  const states = sent.filter((p) => p.campaignState).map((p) => p.campaignState.changeLog);
+  const states = sent.filter((p) => p.campaignState).map((p) => p.campaignState);
   if (writes) expect(states.length, `${what}: it writes the state`).toBeGreaterThan(0);
-  for (const log of [...states, get().savedSettlements[0].campaignState.changeLog, (await saves.list()).find((r) => String(r.id) === id)?.campaignState.changeLog]) expect(log, what).toEqual(LOG);
+  for (const state of [...states, get().savedSettlements[0].campaignState, (await saves.list()).find((r) => String(r.id) === id)?.campaignState]) expect(Object.keys(state || {}), what).not.toContain('changeLog'); // anchored: the entry itself is read below
+  expect((await listChanges(id)).entries.filter((e) => e.id === 'e1'), what).toEqual([ENTRY]);
 }
 
-describe('the log goes on with the row', () => {
+describe('the Chronicle stands', () => {
   beforeEach(() => { vi.spyOn(console, 'warn').mockImplementation(() => {}); });
   it('a save as it is made, listed and read again', async () => { await stands(await open(), 'a save', false); });
   it('a rename, of a draft and of a canon settlement', async () => {
@@ -98,34 +101,24 @@ describe('the log goes on with the row', () => {
     const get = await open({ phase: 'canon' });
     get().destroySavedSettlement(id, 'fire', { confirmName: TOWN.name });
     await settle();
-    // the state it writes carries the log as it stood; then its own line is laid at the end
-    expect(sent.find((p) => p.settlement)?.campaignState.changeLog).toEqual(LOG);
-    const log = (await saves.list()).find((r) => String(r.id) === id)?.campaignState.changeLog;
-    expect(log.slice(0, -1)).toEqual(LOG);
-    expect(sentenceText(log.at(-1))).toBe('Destroyed the settlement.');
-    expect(get().savedSettlements[0].campaignState.changeLog).toEqual(log);
-    expect(JSON.stringify(log)).not.toContain('fire'); // anchored: the same log's line is read above
+    await stands(get, 'destroyed');
+    await vi.waitFor(async () => expect((await listChanges(id)).entries).toHaveLength(2));
+    const [entry] = (await listChanges(id)).entries;
+    expect([sentenceText(entry), entry.own, entry.kinds[0]]).toEqual(['Destroyed the settlement.', [{ label: 'Cause', now: 'fire' }], 'settlement']);
   });
-  it('the campaign\'s writers', () => {
-    const save = { id: 's', settlement: TOWN, campaignState: { phase: 'canon', eventLog: [], changeLog: LOG } };
+  it('the campaign\'s writers, and the open settlement\'s own, build a state without one', () => {
+    const save = { id: 's', settlement: TOWN, campaignState: { phase: 'canon', eventLog: [] } };
     for (const state of [{ activeSaveId: null }, { activeSaveId: 's', eventLog: [], phase: 'canon' }]) {
-      expect(campaignStateForRegionalImpact(state, save, null, 'now').changeLog).toEqual(LOG);
-      expect(campaignStateForWorldPulse(state, save, null, 'now', { tick: 1 }).changeLog).toEqual(LOG);
+      for (const made of [campaignStateForRegionalImpact(state, save, null, 'now'), campaignStateForWorldPulse(state, save, null, 'now', { tick: 1 })]) {
+        expect(made.phase).toBe('canon');
+        expect(Object.keys(made)).not.toContain('changeLog'); // anchored: the same state's phase is read above
+      }
     }
-  });
-  it('a settlement with no log has no such key, and an open settlement that is no saved row takes no other row\'s', () => {
-    expect(Object.keys(pickleCampaignState({ activeSaveId: 's', savedSettlements: [{ id: 's', campaignState: {} }] }))).not.toContain('changeLog'); // anchored: the next line finds the key where the row holds one
-    expect(pickleCampaignState({ activeSaveId: 's', savedSettlements: [{ id: 's', campaignState: { changeLog: LOG } }] }).changeLog).toEqual(LOG);
-    expect(pickleCampaignState({ activeSaveId: null, savedSettlements: [{ id: 's', campaignState: { changeLog: LOG } }] }).changeLog).toBeUndefined();
+    expect(Object.keys(pickleCampaignState({ activeSaveId: 's', savedSettlements: [save] }))).not.toContain('changeLog'); // anchored: as above
   });
   it('an older row of no phase, brought forward', async () => {
     localStorage.clear();
-    const made = String(await saves.save({ name: 'Old', tier: 'village', settlement: copy(TOWN), config: {}, campaignState: { changeLog: LOG } }));
-    expect((await saves.list()).find((r) => String(r.id) === made)?.campaignState).toMatchObject({ phase: 'draft', changeLog: LOG });
-  });
-  it('the settlement whose turn is taken back keeps the log it has now, not the one of that day', () => {
-    // the turn's undo lays the whole older state: its one line that carries the log is read here, the writer itself needing a whole campaign
-    const src = readFileSync('src/store/campaignWorldPulseDeferred.js', 'utf8');
-    expect(src).toMatch(/const restoredCampaignState = \{ \.\.\.cloneJson\(saved\.campaignState\), \.\.\.cloneJson\(carryChangeLog\(state\.savedSettlements\[savedIndex\]\?\.campaignState\)\) \};/);
+    const made = String(await saves.save({ name: 'Old', tier: 'village', settlement: copy(TOWN), config: {}, campaignState: {} }));
+    expect((await saves.list()).find((r) => String(r.id) === made)?.campaignState).toMatchObject({ phase: 'draft' });
   });
 });

@@ -59,7 +59,7 @@ const AuthModal     = lazy(() => import('./components/AuthModal.jsx'));
 // never first-paint critical — lazy so its code + icons stay off the entry's
 // static closure (first-paint byte budget).
 import StaleDeployNotice from './components/StaleDeployNotice.jsx';
-import SiteNotices, { Notice } from './components/SiteNotices.jsx';
+import SiteNotices, { Notice } from './components/SiteNotices.jsx'; import ChronicleKeeper from './components/changeLog/ChronicleKeeper.jsx';
 const CampaignSyncBanner = lazy(() => import('./components/CampaignSyncBanner.jsx'));
 const SessionEvictedBanner = lazy(() => import('./components/SessionEvictedBanner.jsx'));
 
@@ -991,7 +991,7 @@ export default function App() {
           Off the auth/checkout chrome; self-contained (reads the store, owns its
           open/submit state) so the mount is a one-liner. */}
       <Suspense fallback={null}>
-        <FloatingAffordances visible={allowsFloatingFeedback(view)} />
+        <FloatingAffordances visible={allowsFloatingFeedback(view)} /><ChronicleKeeper />
       </Suspense>
 
       {/* THE SAVE'S SLIP IS SAID BY ITS CONTROL (POP-UPS 6, unit (7), S1): "Saved to the Library as (name)." is printed under the

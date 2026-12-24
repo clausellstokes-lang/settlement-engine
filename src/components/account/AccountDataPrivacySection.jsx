@@ -250,11 +250,14 @@ export default function AccountDataPrivacySection({
       // fallback for narrow test/store adapters without setSavedSettlements.
       const state = useStore.getState();
       const loadedAccountState = loadedAccountExport.state;
+      const savedSettlements = state.savedSettlementsLoaded ? state.savedSettlements : loadedSaves;
+      const chronicles = savedSettlements?.length ? await import('../changeLog/chronicleText.js').then((m) => m.chroniclesAsText(useStore.getState, savedSettlements))
+        .catch((cause) => { throw stopped('account_export_chronicles', cause); }) : undefined;
+      if (String(useStore.getState().auth?.user?.id || '') !== String(authUserId || '')) throw stopped('account_changed');
       downloadAccountExport({
         auth: state.auth,
-        savedSettlements: state.savedSettlementsLoaded
-          ? state.savedSettlements
-          : loadedSaves,
+        savedSettlements,
+        chronicles,
         campaigns: loadedAccountState.campaigns || state.campaigns,
         customContent: loadedAccountState.customContent || state.customContent,
         customContentArchive: loadedAccountExport.customContentArchive,

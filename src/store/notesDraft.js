@@ -12,6 +12,7 @@
  */
 import { create } from 'zustand';
 import { heldStore, whenStoreHeld } from './heldStore.js';
+import { writeLine } from './lastChange.js';
 
 /** @typedef {{ dmNotes?: string, aiGuidance?: string }} Words */
 
@@ -82,6 +83,7 @@ function write(saveId) {
   const stored = row.aiData?.dossierNotes || {};
   const pair = { dmNotes: words.dmNotes ?? stored.dmNotes ?? '', aiGuidance: words.aiGuidance ?? stored.aiGuidance ?? '' };
   // A write that does not land keeps the words here as unsaved, under "Save notes"; the outbox retries it too.
+  writeLine(() => heldStore()?.getState(), id, [{ road: 'notes', before: { dmNotes: String(stored.dmNotes || ''), aiGuidance: String(stored.aiGuidance || '') }, after: pair }]);
   state.updateDossierNotes(row.id, pair).then(() => settleNotes(saveKeyOf(row.id), words)).catch(() => {});
 }
 

@@ -13,7 +13,9 @@ import { SHARING as W } from '../../copy/sharing.js';
 import { SHARE_SETTINGS, shareErrorWords } from '../../copy/shareSettings.js';
 import { isSaveActive } from '../../lib/saveAccess.js';
 import { useStore } from '../../store/index.js';
+import { shareAfter } from '../../store/lineAfter.js';
 import { stopSharingSettlement } from '../../lib/galleryUnlisted.js';
+import { COVER_LEFT } from '../../copy/sharing.js';
 import { wayOf } from './shareWay.js';
 
 /** Whether the door stands: a save the plan has locked that is shared either way. @param {any} save */
@@ -45,9 +47,10 @@ export function useLockedShareStop(save) {
   const stop = async () => {
     setBusy(true); setFailed(null);
     try {
-      await stopSharingSettlement(save.id);
+      const coverLeft = await stopSharingSettlement(save.id);
       setAsking(false); setEnded(true); usedTool('sharing', 'stopped');
       try { updateSavedSettlement?.(save.id, { is_public: false, visibility: 'public', unlisted_slug: null }); } catch { /* non-fatal */ }
+      shareAfter(useStore.getState, save.id, { act: 'remove', of: 'share' }, coverLeft === true ? COVER_LEFT : []);
     } catch (e) {
       setFailed(shareErrorWords(e, SHARE_SETTINGS.stopFailed));
     } finally {

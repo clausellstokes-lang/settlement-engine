@@ -503,6 +503,12 @@ export function waitingSaveUpdate(saveId, partial) {
 }
 
 /**
+ * Is a write whose first attempt answered false only waiting for the connection? It then lands later, and its entry of the Chronicle is told now.
+ * @param {unknown} ok the write's answer @param {string|number} saveId @param {Record<string, unknown>} partial its columns @returns {boolean}
+ */
+export const landedOrWaits = (ok, saveId, partial) => ok !== false || !!waitingSaveUpdate(saveId, partial);
+
+/**
  * Whether a write of this save's record (its town) from this device has not landed yet: an op of it that writes the record's
  * column, or the whole row, waits in the outbox. A waiting write of another column alone is not one.
  * @param {string|number} saveId @returns {boolean}

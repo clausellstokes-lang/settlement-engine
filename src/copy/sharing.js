@@ -96,3 +96,6 @@ export const SHARING = Object.freeze({
 /** THE PREVIEW ON THE SETTLEMENT'S OWN PAGE (EDIT PAGE 6, unit (V), (V8)): the owner's own two words, and no other. */
 export const PREVIEW_WORD = 'Preview';
 export const EXIT_PREVIEW = 'Exit preview';
+
+/** The Chronicle's line where a share that ended took its cover image with it. @type {import('../domain/changeLog/changeLog.js').Line[]} */
+export const COVER_LEFT = [{ now: 'Removed the cover image.', op: 'add' }];

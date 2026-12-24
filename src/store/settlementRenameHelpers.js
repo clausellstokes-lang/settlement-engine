@@ -44,7 +44,7 @@
  */
 import { cloneJson, persistSaveUpdate } from './settlementSliceHelpers.js'; import { renameTownInRecord, renameTownInCampaign, campaignOtherNames, renameTownInEventLog, townNameRewrite } from '../domain/townRename.js'; // point 124 K2; 124c K2-12, (A)
 import { saves as savesService } from '../lib/saves.js';
-import { persistCampaignState } from './campaignSliceShared.js'; // point 124c K2-12: the campaign row, saved in the same act
+import { landedOrWaits, persistCampaignState } from './campaignSliceShared.js'; // point 124c K2-12: the campaign row, saved in the same act
 
 // NO STATIC IMPORT OF ../domain/factionRename.js — see the FIRST-PAINT note on
 // renameFactionImpl. This module is reached from the EAGER settlementSlice, so a
@@ -74,7 +74,7 @@ import { persistCampaignState } from './campaignSliceShared.js'; // point 124c K
  * @param {Function} set  the slice's set() (Immer producer)
  * @param {string|number} id
  * @param {string} newName
- * @param {(landing: Promise<boolean>) => void} [told] handed the row's write as it is sent: whether it landed (UNDO 1)
+ * @param {(landing: Promise<boolean>, waits: () => boolean) => void} [told] handed the row's write as it is sent: whether it landed (UNDO 1)
  * @returns {boolean} true when a canon flavor entry was recorded.
  */
 export function renameSettlementImpl(get, set, id, newName, told) {
@@ -176,7 +176,7 @@ export function renameSettlementImpl(get, set, id, newName, told) {
   // nothing (a named limit: with the campaigns loaded, renaming the town back and forward once rewrites the old name).
   const pending = /** @type {{ saveId: unknown, oldName: string } | null} */ (deferredCampaignRename);
   if (pending) campaignsFollowWhenLoaded(get, set, pending.saveId, pending.oldName, trimmed);
-  if (persist && !get().flushSuppressPersist) { const landing = persistSaveUpdate(id, persist); told?.(landing); } if (renamed?.oldName) get().applyCosmeticRename?.({ saveId: renamed.saveId, oldName: renamed.oldName, newName: trimmed, kind: 'town' });
+  if (persist && !get().flushSuppressPersist) { const landing = persistSaveUpdate(id, persist); told?.(landing, () => landedOrWaits(false, id, persist)); } if (renamed?.oldName) get().applyCosmeticRename?.({ saveId: renamed.saveId, oldName: renamed.oldName, newName: trimmed, kind: 'town' });
   return recorded;
 }
 
