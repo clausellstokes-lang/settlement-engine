@@ -34,7 +34,7 @@ function stillNaming(settlement, person, others) {
   for (const [k, v] of Object.entries(settlement)) if (!['simulationTrace', 'generationCoherenceReceipt', 'config'].includes(k)) walk(v, k);
   return out;
 }
-const CAUSES = new Set(['removed', 'tie_of_removed', 'tie_redrawn', 'rank_closed', 'handler_of_removed', 'goal_named_removed', 'secret_named_removed', 'line_named_removed', 'cast_of_removed', 'crown_passed', 'tie_followed', 'people_of_power']);
+const CAUSES = new Set(['removed', 'tie_of_removed', 'tie_redrawn', 'rank_closed', 'handler_of_removed', 'goal_named_removed', 'secret_named_removed', 'line_named_removed', 'cast_of_removed', 'cast_drawn', 'crown_passed', 'tie_followed', 'people_of_power']);
 const remove = (s, id, over) => applyTownChange(frozenSave(s, over), { kind: 'remove-person', id });
 
 describe('town editor: remove a person', () => {

@@ -43,7 +43,7 @@ vi.mock('../../src/store/index.js', () => {
 });
 
 describe('About manifesto — the trust page', () => {
-  it('renders the six bands: hero, covenant, mechanism, AI, close', async () => {
+  it('renders its bands: the opening, who we are, the causes, how a settlement is forged, the close; none on the AI', async () => {
     const AboutPage = (await import('../../src/components/about/AboutWhatThisIs.jsx')).default;
     const { container } = render(<AboutPage />);
     const text = container.textContent;
@@ -60,25 +60,36 @@ describe('About manifesto — the trust page', () => {
     expect(text).not.toContain('The town map is drawn from the same settlement as the dossier.');
     expect(text).not.toContain('Every map renders');  // anchored: the narrowed line is asserted present just above
     expect(text).toContain('How a settlement is forged');
-    // RULED-2 AI-e/AI-h (2026-12-06): the eyebrow's words became the band's heading.
-    expect(text).toContain('Where the AI fits');
-    expect(text).not.toContain('Caged by mechanism');  // anchored: the band's new heading is asserted present just above
     expect(text).toContain('Check every cause');
+    // The owner, 21:23 UTC on 2026-12-24: "remove the AI section. Add a short who we are section to it".
+    expect([...container.querySelectorAll('h2')].map((h) => h.textContent)).toEqual(['Who we are', 'Built from causes', 'How a settlement is forged',
+      'Yours to keep and to change', 'When time passes', 'How SettlementForge compares', 'Check every cause']);
   });
 
-  // RE-AIMED (the strict pass, unit H, rows 41 to 43, ruled by the chair).
-  it('the AI band says what the AI does, and no more', async () => {
+  // THE OWNER'S OWN WORDS ON THEMSELVES (21:23 to 22:14 UTC on 2026-12-24): what they gave for this page is told, to the reader, and nothing else of them;
+  // "remove all quotes from that section": they ask the reader, and answer some of it further down.
+  it('who we are: the maker talks with the reader, and tells what they gave for the page and nothing private', async () => {
+    const AboutPage = (await import('../../src/components/about/AboutWhatThisIs.jsx')).default;
+    const { container } = render(<AboutPage />);
+    const who = container.querySelector('#who-we-are').textContent.replace(/\s+/g, ' ');
+    for (const told of ['you can call me First Chancellor', 'for more than ten years', 'on the east coast of the USA', 'environmental and climate change activist and lobbyist',
+      'no Matt Mercer or Brennan Lee Mulligan. I don’t try to be.', 'absolutely horrible at improvisation', 'a bit of a perfectionist', 'that’s rule number one', 'as few details as possible',
+      'for five or ten minutes', 'combat, roleplay and exploration', 'I mostly mean freedom', 'one thread can pull on another one, directly or indirectly', 'this was already here',
+      'the rumours and the markets and the secrets', 'since late 2025', 'let’s bring it to the world']) expect(who).toContain(told);
+    expect(who, 'the maker asks; nobody is quoted').not.toMatch(/[“”"]/); // anchored: the sentences above are asserted present
+    const [asked, answered] = ['Why would you flesh out a whole city if they might never look at it?', 'And yes, it fleshes out the whole city even if nobody ever looks at it'].map((line) => who.indexOf(line));
+    expect(asked, 'a question to the reader').toBeGreaterThan(-1);
+    expect(answered, 'answered further down').toBeGreaterThan(asked);
+    expect(who.split('?').length - 1, 'questions to the reader').toBeGreaterThanOrEqual(4);
+    expect(who).not.toMatch(/@|https?:|\d{3}[ .-]?\d{4}/); // anchored: the section's own sentences are asserted present just above
+  });
+
+  it('names the AI once, among what the paid plan holds, and links the list of operations', async () => {
     const AboutPage = (await import('../../src/components/about/AboutWhatThisIs.jsx')).default;
     const { container } = render(<AboutPage />);
     const text = container.textContent;
-    expect(text).toContain('From the finished dossier, AI writes the narration: the same town, told for the table. You can remove it.');
-    // RE-AIMED (THE LONG PAGES (the owner's words of 21:55 UTC on 2026-12-21)): the Surveyor's two sentences stand here once its tab is
-    // drawn (lib/launchGate.js surveyorButtonShown); until then it is named once, under "When time passes".
     expect(text).toContain('and the Surveyor, the AI you ask about a settlement.');
-    expect(text).not.toContain('The Surveyor is the AI you ask about a settlement. It answers from the settlement’s own facts.'); // anchored: its one mention is asserted present just above
-    expect(text).not.toContain('The AI writes from the settlement’s own dossier.'); // cut by the words pass of 2026-12-21; the band's other lines are asserted present beside it
-    expect(text).not.toContain('proposes');  // anchored: the band's three lines are asserted present just above
-    // Links to the op registry as the proof surface.
+    expect(text.match(/\bAI\b/g)).toHaveLength(1);
     const opLink = [...container.querySelectorAll('a')].some((a) => a.getAttribute('href') === '/compendium?tab=operations');
     expect(opLink, 'About must link to the operation registry').toBe(true);
   });
@@ -130,9 +141,15 @@ describe('About: the exact-town replay', () => {
       setRandomSliderMode: vi.fn(), clearNeighbour: vi.fn(), clearRefusal: vi.fn(), lastRefusal: null,
     });
     const AboutPage = (await import('../../src/components/about/AboutWhatThisIs.jsx')).default;
-    const { getByRole } = render(<AboutPage />);
-    fireEvent.click(getByRole('button', { name: 'Forge this exact village' }));
+    const { getAllByRole } = render(<AboutPage />);
+    // Twice on the page: after the granary's story (the owner, 2026-12-24) and at its foot. Both forge the same village.
+    const buttons = getAllByRole('button', { name: 'Forge this exact village' });
+    expect(buttons.map((b) => b.closest('section').id)).toEqual(['the-premise', 'examine-it']);
+    fireEvent.click(buttons[1]);
     await waitFor(() => expect(generateSettlement).toHaveBeenCalledTimes(1));
+    fireEvent.click(buttons[0]);
+    await waitFor(() => expect(generateSettlement).toHaveBeenCalledTimes(2));
+    expect(generateSettlement.mock.calls[0]).toEqual(generateSettlement.mock.calls[1]);
     expect(landingFixture.forge.randomSliderMode, 'the frozen birth rolled its priorities').toBe(true);
     expect(generateSettlement).toHaveBeenCalledWith(landingFixture.seed, { intent: GENERATION_INTENT_SAMPLE_FORK, config: landingFixture.forge.config, forkPriorities: FORK_PRIORITIES_ROLLED });
   });

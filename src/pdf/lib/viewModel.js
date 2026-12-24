@@ -52,7 +52,8 @@ import { governmentHeadOf } from '../../domain/display/governmentHead.js';
 import { blocLeansOn, blocsUnderTheirPowers } from '../../domain/seat/blocRows.js';
 import { powerNameListed } from '../../domain/display/powerOwnName.js';
 import { rulerNameShown } from '../../domain/seat/rulerTitleShown.js';
-import { cardHouseOf, cardPowerLine, firstPowerOf, governingNameOf, powerOrderOf } from '../../domain/people/cardPowers.js';
+import { foundingOriginShown } from '../../domain/display/foundingOriginShown.js';
+import { byPlace, cardHouseOf, cardPlaceOf, cardPowerLine, firstPowerOf, governingNameOf, powerOrderOf } from '../../domain/people/cardPowers.js';
 import { seatKeeperOf, seatedKeeperForm } from '../../domain/people/seatKeeper.js';
 import { cardStandingLine, cardFirstOfWeights } from '../../domain/display/cardStandingRead.js';
 import { ownerGenerationContracts } from './generationContracts.js';
@@ -446,7 +447,7 @@ function overviewSlice(active, ai, useAi) {
       initialChallenge:   s?.history?.founding?.initialChallenge || s?.history?.initialChallenge || null,
       overcoming:         s?.history?.founding?.overcoming || s?.history?.overcoming || null,
       stressNote:         s?.history?.founding?.stressNote || null,
-      origin:             s?.history?.founding?.origin || s?.history?.founding?.reason || s?.history?.origin || s?.history?.reason || null,
+      origin:             foundingOriginShown(s, s?.history?.founding?.origin || s?.history?.founding?.reason || s?.history?.origin || s?.history?.reason || null),
       summary:            s?.history?.founding?.summary || null,
     },
     prominentRelationship: s?.prominentRelationship || null,
@@ -704,7 +705,7 @@ function historySlice(active) {
     historicalCharacter: h.historicalCharacter || null,
     founding: {
       summary:          h?.founding?.summary || settlementReason || null,
-      origin:           h?.founding?.origin || h?.founding?.reason || h?.origin || h?.reason || null,
+      origin:           foundingOriginShown(s, h?.founding?.origin || h?.founding?.reason || h?.origin || h?.reason || null),
       foundedBy:        h?.founding?.foundedBy || h?.foundedBy || null,
       initialChallenge: h?.founding?.initialChallenge || h?.initialChallenge || null,
       overcoming:       h?.founding?.overcoming || h?.overcoming || null,
@@ -813,6 +814,7 @@ function npcsSlice(active) {
         ? n.memberships.map((m) => ({ power: m?.power || null, rank: m?.rank ?? null }))
         : [],
       powerLine: cardPowerLine(personShownOf(s, n), powerOrder, governingName, personShownOf(s, n) === n && !!keeper && keeper.id === n.id, personShownOf(s, n) === n ? { title: seatTitleOnCard(s, n), keeperForm: seatedKeeperForm(s) } : null) || null, // COHERENCE-POWERS: the leader's office (screen parity; F7: an empty seat's keeper)
+      place: cardPlaceOf(n, s),
       power: n?.power || 0,
       standingLine,
       firstOfLine,
@@ -822,8 +824,8 @@ function npcsSlice(active) {
       temperament: p && typeof p === 'object' ? p.dominant || null : null,
       flaw: p && typeof p === 'object' ? p.flaw || null : null,
       motivation: motivationStr,
-      // WIRING W3 C9 (R-W6): how the face deals with strangers, the birth-drawn `presentation.behaviour`.
-      dealing: typeof n?.presentation?.behaviour === 'string' ? n.presentation.behaviour.trim() || null : null,
+      // WIRING W3 C9 (R-W6): how the face deals with strangers, the birth-drawn `presentation.behaviour`, as the page reads it.
+      dealing: dealingShown(n, s) || null,
       secrets: cleanSecrets,
       plotHooks: cleanHooks(n?.plotHooks),
       // THE PEOPLE CAR (PEOPLE-4 TIES, R-P7): the card's OWN directed tie first, then the ties
@@ -839,7 +841,7 @@ function npcsSlice(active) {
   });
   return {
     all:      npcs,
-    sorted:   [...npcs].sort((a, b) => (b?.power || 0) - (a?.power || 0)),
+    sorted:   byPlace(npcs), // by the place each one's card prints
     factions: s?.powerStructure?.factions || [],
     npcRelationships: s?.npcRelationships || [],
   };
@@ -880,6 +882,7 @@ function hooksSlice(active) {
     hook: h.text,
     priority: hookPriorityBand(h.priority),
     category: h.category,
+    crisis: h.crisis, // a hook of the crisis now running stands under the page Crisis
   }));
   return {
     all,
@@ -1058,3 +1061,4 @@ function tiesInOrder(ties) {
   return [...run(ties.filter((t) => t.direction === 'own')), ...run(ties.filter((t) => t.direction !== 'own'))];
 }
 import { pricedText } from '../../domain/display/priceLines.js'; // at the end, so no cited line moves
+import { dealingShown } from '../../domain/display/dealingShown.js';

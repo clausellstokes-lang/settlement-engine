@@ -41,6 +41,7 @@ import { fileURLToPath } from 'node:url';
 import { RESOURCE_DATA } from '../../src/data/resourceData.js';
 import {
   RESOURCE_DISPLAY_LABELS,
+  RESOURCE_NAMES_PRINTED,
   resourceDisplayName,
 } from '../../src/domain/display/resourceDisplayName.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
@@ -202,9 +203,18 @@ describe('the resource label seam — the installation holds', () => {
 describe('the resource label seam — it does what it claims', () => {
   test('a catalogue key becomes its label, in one case', () => {
     expect(resourceDisplayName('camel_herds')).toBe('Camel herds');
-    expect(resourceDisplayName('hot_springs_mineral')).toBe('Mineral hot springs');
+    expect(resourceDisplayName('hot_springs_mineral')).toBe('Mineral springs');
     expect(resourceDisplayName('mountain_timber')).toBe('Mountain timber');
     expect(resourceDisplayName('desert_salt')).toBe('Salt pans');
+  });
+
+  test('the five names printed otherwise than the catalogue labels them: by key and by label alike, and none is stale', () => {
+    const labels = Object.values(RESOURCE_DISPLAY_LABELS).map((label) => label.toLowerCase());
+    for (const [label, printed] of Object.entries(RESOURCE_NAMES_PRINTED)) {
+      expect(labels).toContain(label);
+      const key = Object.keys(RESOURCE_DISPLAY_LABELS).find((k) => RESOURCE_DISPLAY_LABELS[k].toLowerCase() === label);
+      expect([resourceDisplayName(key), resourceDisplayName(label), resourceDisplayName(RESOURCE_DATA[String(key)].label), resourceDisplayName(printed)]).toEqual([printed, printed, printed, printed]);
+    }
   });
 
   test('a SPACED spelling of a key resolves to the same label, which is why the space rule exists', () => {

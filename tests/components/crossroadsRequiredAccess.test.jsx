@@ -14,7 +14,7 @@ import { checkStructuralValidity } from '../../src/generators/structuralValidato
 
 afterEach(cleanup);
 const WARNING = 'Only available at a crossroads';
-const crossroadsButton = () => screen.getAllByRole('button').find((b) => /strategic crossroads/i.test(b.textContent || ''));
+const crossroadsButton = () => screen.getAllByRole('button').find((b) => /^crossroads$/i.test(b.textContent || ''));
 
 describe('the crossroads position on a road (one datum, three readers)', () => {
   it('the wizard dims it on a road with the row\'s words, and it can still be forced', () => {

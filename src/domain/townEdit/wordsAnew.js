@@ -15,6 +15,7 @@ import { boundReflexives } from '../../data/people/personMention.js';
 import { generateCrimeLevel } from '../../generators/npcGenerator.js';
 import { genSettSummary } from '../../generators/narrativeGenerator.js';
 import { factsOf } from '../facts/factsOf.js';
+import { nameOf } from '../rulingPower.js';
 import { secretRows } from './personAttribute.js';
 
 /** @typedef {Record<string, unknown>} Rec */
@@ -31,6 +32,19 @@ const list = (v) => (Array.isArray(v) ? v.map(rec) : []);
 const text = (v) => (typeof v === 'string' ? v : '');
 
 /**
+ * The record as a goal is dealt on: a conflict keeps a power that left the list, by its name alone, and gives nobody a goal of it.
+ * @param {Rec} settlement @returns {Rec} the same object where every conflict stands between powers of the list
+ */
+function onWhoStands(settlement) {
+  const powers = rec(settlement.powerStructure);
+  const here = new Set(list(powers.factions).map((row) => String(nameOf(row))));
+  const stands = (/** @type {Rec} */ quarrel) => !Array.isArray(quarrel.parties) || quarrel.parties.every((party) => here.has(String(party)));
+  if (list(settlement.conflicts).every(stands) && list(powers.conflicts).every(stands)) return settlement;
+  const between = (/** @type {unknown} */ quarrels) => (Array.isArray(quarrels) ? list(quarrels).filter(stands) : quarrels);
+  return { ...settlement, conflicts: between(settlement.conflicts), powerStructure: { ...powers, conflicts: between(powers.conflicts) } };
+}
+
+/**
  * The goals of these people dealt again.
  * @param {Rec} settlement @param {ReadonlySet<string>} ids @param {any} stream
  */
@@ -39,8 +53,9 @@ export function goalsAnew(settlement, ids, stream) {
   const people = list(settlement.npcs);
   const relationships = list(settlement.relationships);
   const keep = new Set(people.map((p) => String(p.id)).filter((pid) => !ids.has(pid)));
-  const dealt = list(dealGoals(settlement, people, relationships, stream, { keep }));
-  const refused = list(refuseWantsBesideSecrets(settlement, dealt, relationships, { keep, receiptsOf: dealt }));
+  const view = onWhoStands(settlement);
+  const dealt = list(dealGoals(view, people, relationships, stream, { keep }));
+  const refused = list(refuseWantsBesideSecrets(view, dealt, relationships, { keep, receiptsOf: dealt }));
   settlement.npcs = refused.map((p) => (ids.has(String(p.id)) ? rec(boundReflexives(p)) : p));
   layCrisisWants(settlement, { may: (id) => ids.has(id) }); // whoever has a part in a crisis that stands wants something because of it still
 }

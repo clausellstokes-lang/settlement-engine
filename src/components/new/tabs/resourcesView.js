@@ -6,8 +6,7 @@
  *   1. the grade groups and their sort (`byRes`, `unexploited` … `famineFailed`): exploitationOf;
  *   2. the card's colours (the four `borderLeft` rules of `ResourceChainCard`, the siege's rule): cardStripeOf;
  *   3. the strengths' sort (the header's `economicStrengths` sort): strengthsOf;
- *   4. the grounds' sets (the Nearby Resources IIFE: allRes, implied, depleted, abundant, customSet, fmtKey, besieged,
- *      provenChips) and the section's own condition: groundsOf;
+ *   4. the grounds' sets (the Nearby Resources IIFE: abundant, available, depleted, customSet, fmtKey) and the section's own condition: groundsOf;
  *   5. the gap's colour by severity (`gc`): gapStripeOf;
  *   6. the exports' sort by value then good (`vOrder`) and the value's colour (`valColor`): exportsOf, valColor.
  */
@@ -16,9 +15,7 @@ import { RESOURCE_DISPLAY_LABELS, resourceDisplayName } from '../../../domain/di
 import { plainGoodName } from '../../../domain/display/tradeListDisplay.js';
 import { orderByName } from '../../../design/organic/lookOrder.js';
 import { exploitationGroupsShown } from '../../../domain/display/validationOnPage.js';
-import { tradeStoppedHere } from '../../../domain/display/chainStateShown.js';
-import { impliedGroundsOnPage } from '../../../domain/facts/houseInputAtHand.js';
-import { saidAbundant } from '../../../domain/display/resourcesSaid.js';
+import { resourcesByState } from '../../../domain/display/resourcesSaid.js';
 
 /** ResourcesTab :: valColor, unchanged (the value's colour, drawn only as a stripe under the accent that draws one). */
 export const valColor = (v) => (v === 'high' ? swatch['#1A5A28'] : v === 'medium' ? swatch['#A0762A'] : swatch['#6B5340']);
@@ -61,20 +58,12 @@ export const strengthsOf = (res) => (res.economicStrengths?.length > 0 ? orderBy
 /** @param {any} r */
 export function groundsOf(r) {
   const res = r?.resourceAnalysis;
-  const there = impliedGroundsOnPage(r);
-  const shown = r?.config?.nearbyResources?.length > 0 || res?.availableResources?.length > 0 || there.there.length > 0 || there.used.length > 0;
-  const allRes = [...(r?.config?.nearbyResources || [])].sort();
-  const implied = impliedGroundsOnPage(r);
-  const depleted = [...new Set([...(r?.config?.nearbyResourcesDepleted || []), ...implied.used])].sort();
-  const held = allRes.filter((rk) => !depleted.includes(rk));
-  // where the maker has said which are abundant ("Change resources"), those alone are; the rest are simply there
-  const { abundant, there: simply } = saidAbundant(r?.config, held);
+  const { abundant, available, depleted } = resourcesByState(r);
+  const shown = abundant.length + available.length + depleted.length > 0 || res?.availableResources?.length > 0;
   const customSet = new Set(r?.config?.nearbyResourcesCustom || []);
-  const fmtKey = (rk) => ((!customSet.has(rk) && Object.hasOwn(RESOURCE_DISPLAY_LABELS, rk)) ? RESOURCE_DISPLAY_LABELS[rk] : rk.replace(/_/g, ' ').replace(/\b./g, (c) => c.toUpperCase()));
-  const besieged = tradeStoppedHere(r);
-  const proven = implied.there.filter((rk) => !allRes.includes(rk)).sort();
+  const fmtKey = (rk) => ((!customSet.has(rk) && Object.hasOwn(RESOURCE_DISPLAY_LABELS, rk)) ? resourceDisplayName(rk) : rk.replace(/_/g, ' ').replace(/\b./g, (c) => c.toUpperCase()));
   // Each roll A to Z by the name it prints (the owner's word of 2026-12-12); the live tab orders them by the record's key.
-  return { shown, depleted: orderByName(depleted, fmtKey), abundant: orderByName(abundant, fmtKey), there: orderByName(simply, fmtKey), proven: orderByName(proven, fmtKey), besieged, custom: customSet, fmtKey };
+  return { shown, abundant: orderByName(abundant, fmtKey), available: orderByName(available, fmtKey), depleted: orderByName(depleted, fmtKey), custom: customSet, fmtKey };
 }
 
 // ── 5 · the gap's colour (ResourcesTab :: gc) ──

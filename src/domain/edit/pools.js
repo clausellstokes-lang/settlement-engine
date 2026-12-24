@@ -102,6 +102,7 @@ const CAUSE_REMOVE = Object.freeze(['burned', 'died', 'dissolved', 'left', 'seiz
  * @property {string[]} [maleNames]
  * @property {string[]} [femaleNames]
  * @property {string[]} [surnames]
+ * @property {string[]} [refusedTowns] the wholes no town of the culture bears
  */
 
 /**
@@ -212,7 +213,7 @@ export const POOLS = Object.freeze({
       const suffixes = bag.settlementSuffixes ?? [];
       return suffixes.length === 0
         ? prefixes
-        : prefixes.flatMap((prefix) => suffixes.map((suffix) => joinTownHalves(prefix, suffix)));
+        : prefixes.flatMap((prefix) => suffixes.map((suffix) => joinTownHalves(prefix, suffix))).filter((name) => !bag.refusedTowns?.includes(name));
     },
   },
   'name.npc': {

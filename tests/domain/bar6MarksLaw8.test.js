@@ -131,7 +131,7 @@ describe('EG1: the war read import-free answers as the crisis reader does', () =
 });
 
 // RULING CN1 (the chair, 2026-11-16; RECORD's 9d.isolated): an isolated village or larger still has a poor road
-// (`facts/tradeReach.js :: minorRoutesReach`): its need line says the goods come late by the minor roads, with their stored price; the
+// (`facts/tradeReach.js :: minorRoutesReach`): its need line says the goods come late by the minor roads; the
 // clause "no trade road reaches" is kept where no poor road reaches (the same record read as a hamlet)
 describe('CN1: the isolated need line reads the poor road', () => {
   test('r2r-town-9 (isolated, a town): the twin prints; read as a hamlet, the old clause prints (each way)', async () => {
@@ -140,7 +140,7 @@ describe('CN1: the isolated need line reads the poor road', () => {
     const lines = (/** @type {any} */ rec) => (rec.economicState?.activeChains || []).map((/** @type {any} */ c) => chainNeedLine(c, rec, true)).filter(Boolean);
     const asTown = lines(s), asHamlet = lines({ ...s, tier: 'hamlet' });
     expect(asTown.length, 'r2r-town-9 prints a need line').toBeGreaterThan(0);
-    expect(asTown.every((/** @type {string} */ l) => / late by the minor roads(?:, at more than the usual price|, and never enough)?\.$/.test(l)), `the twin: ${asTown.join(' | ')}`).toBe(true);
+    expect(asTown.every((/** @type {string} */ l) => / late by the minor roads\.$/.test(l)), `the twin: ${asTown.join(' | ')}`).toBe(true);
     expect(asHamlet.every((/** @type {string} */ l) => /: no trade road reaches /.test(l)), `the old clause: ${asHamlet.join(' | ')}`).toBe(true);
   }, 300_000);
 });

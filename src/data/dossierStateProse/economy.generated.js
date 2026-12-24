@@ -6574,7 +6574,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "Nothing more can be taken from the {resource} at {settlement} for the present, but not for good; given time, there will be something to take again.",
+          "text": "There is nothing left to sell from the {resource} at {settlement} for the present, but not for good; given time, there will be something to sell again.",
           "slots": [
             "resource",
             "settlement"
@@ -6600,7 +6600,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "Nothing more can be taken from the {resource} at {settlement}. Until somebody pays to open new workings, the hands that worked there are idle or gone elsewhere.",
+          "text": "There is nothing left to sell from the {resource} at {settlement}. Until somebody pays to open new workings, the hands that worked there are idle or gone elsewhere.",
           "slots": [
             "resource",
             "settlement"
@@ -8036,7 +8036,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
       "ONE EXPECTED CATEGORY MISSING": [
         {
           "angle": "ledger",
-          "text": "There is one thing a place of {settlement}'s size ought to provide and does not, and the absence is the same one every year.",
+          "text": "There is one thing a place of {settlement}'s size ought to provide and does not.",
           "slots": [
             "settlement"
           ],

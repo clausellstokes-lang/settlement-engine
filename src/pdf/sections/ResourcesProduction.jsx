@@ -22,7 +22,6 @@ import { resourceDisplayName, RESOURCE_DISPLAY_LABELS } from '../../domain/displ
 import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js'; // SPELLING 5 (E): a good's printed name, at the print site
 import { cap, label, humanize } from '../lib/format.js';
 import { ChapterPart, EntryBlock, FactLine } from './SupplyChainFlow.jsx';
-import { tradeStoppedHere } from '../../domain/display/chainStateShown.js'; // SURFACES-3 item 2 (r4): the tab's siege reader
 import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 31: the print in the order of its page
 
 /** The one position of this chapter's own paragraph, under the heading it speaks of (row 1469). */
@@ -40,7 +39,7 @@ function strategicValueLine(value) {
 }
 
 /** A ground's or a good's printed name, its first letter a capital (row 1521). */
-const groundName = (it) => cap(Object.hasOwn(RESOURCE_DISPLAY_LABELS, it) ? RESOURCE_DISPLAY_LABELS[it] : humanize(goodNamePrinted(label(it))));
+const groundName = (it) => cap(Object.hasOwn(RESOURCE_DISPLAY_LABELS, it) ? resourceDisplayName(it) : humanize(goodNamePrinted(label(it))));
 
 /** The terrain's two lists, side by side: its label, then the names. */
 function TerrainList({ title, tone, items }) {
@@ -65,7 +64,6 @@ function TerrainList({ title, tone, items }) {
 export function ResourcesProduction({ settlement, chapter = null, narrativeMode, vm, stateProse }) {
   const r = vm.resources;
   const worked = r.exploitationEntries || [];
-  const besieged = tradeStoppedHere(settlement);
   // Each good of an export's name by its printed name ("armor" prints "armour"), in the headline and in the entry alike.
   const sold = (r.exportPotential || []).map((e) => ({
     product: String((typeof e === 'string' ? e : e?.product || e?.good || e?.name) || '').split(', ').map((g) => printedName(goodNamePrinted(g))).join(', '), value: e?.value, why: printedName(e?.reason || e?.note) || '',
@@ -127,22 +125,12 @@ export function ResourcesProduction({ settlement, chapter = null, narrativeMode,
       </ChapterPart>
 
       {/* ── Nearby resources ───────────────────────────────────── */}
-      {(r.nearbyAbundant?.length > 0 || r.nearbyProven?.length > 0 || r.nearbyDepleted?.length > 0 || r.availableCommodities?.length > 0) && (
+      {(r.nearbyAbundant?.length > 0 || r.nearbyAvailable?.length > 0 || r.nearbyDepleted?.length > 0 || r.availableCommodities?.length > 0) && (
         <ChapterPart title="Nearby resources">
-          {/* SURFACES-3 item 2 (r4): under a siege in force the grounds print first, never as "Abundant":
-              the tab's reader (chainStateShown.js :: tradeStoppedHere, ResourcesTab.jsx's Nearby Resources). */}
-          {/* PDF-2 item 2: a ground a house proves (`nearbyProven`) prints beside them, with no word of plenty, under the
-              Resources page's own label for both. */}
-          {((besieged && r.nearbyAbundant?.length > 0) || r.nearbyProven?.length > 0) && (
-            <ResourceRow kicker="Also nearby" tone={r.nearbyProven?.length > 0 ? 'good' : 'muted'}
-              items={[...(besieged ? r.nearbyAbundant || [] : []), ...(r.nearbyProven || [])]} customNames={r.nearbyCustom} />
-          )}
-          {r.nearbyDepleted?.length > 0 && (
-            <ResourceRow kicker="Depleted" tone="bad" items={r.nearbyDepleted} customNames={r.nearbyCustom} />
-          )}
-          {!besieged && r.nearbyAbundant?.length > 0 && (
-            <ResourceRow kicker="Abundant" tone="good" items={r.nearbyAbundant} customNames={r.nearbyCustom} />
-          )}
+          {/* the Resources page's own three states, in its order (resourcesSaid.js) */}
+          {r.nearbyAbundant?.length > 0 && <ResourceRow kicker="Abundant" tone="good" items={r.nearbyAbundant} customNames={r.nearbyCustom} />}
+          {r.nearbyAvailable?.length > 0 && <ResourceRow kicker="Available" tone="muted" items={r.nearbyAvailable} customNames={r.nearbyCustom} />}
+          {r.nearbyDepleted?.length > 0 && <ResourceRow kicker="Depleted" tone="bad" items={r.nearbyDepleted} customNames={r.nearbyCustom} />}
           {r.availableCommodities?.length > 0 && (
             <ResourceRow kicker="Raw commodities" tone="muted" items={orderByName(r.availableCommodities, groundName)} />
           )}
@@ -239,7 +227,7 @@ function ResourceRow({ kicker, tone, items, customNames = [] }) {
   const customSet = new Set(customNames);
   return (
     <View style={{ marginBottom: 4 }} wrap={false}>
-      {/* RUNG 3: 'Depleted' and 'Abundant' are the resource's STATE, not a section name. */}
+      {/* RUNG 3: 'Abundant', 'Available' and 'Depleted' are the resource's STATE, not a section name. */}
       {kicker && <SafeText style={{ ...type.label_plain, color: tone === 'bad' ? palette.bad : palette.muted, marginBottom: 1 }}>{kicker}</SafeText>}
       <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
         {/* TAIL-DISPLAY-CIVIC-4 (V11): the catalogue's label, as the tab prints it; §14: a custom resource carries the

@@ -7,7 +7,8 @@
 import { orderByName } from '../../design/organic/lookOrder.js';
 import { TIER_LABELS } from '../new/design.js';
 import { CULTURE_LABELS, human, TERRAIN_LABELS } from './galleryUtils.js';
-import { resourceDisplayName } from '../../domain/display/resourceDisplayName.js';
+import { RESOURCE_NAMES_PRINTED, resourceDisplayName } from '../../domain/display/resourceDisplayName.js';
+import { stabilityPrinted } from '../../domain/display/stabilityWords.js';
 
 /** The first letter up, the rest as it stands. */
 const sentence = (words) => (words ? words.charAt(0).toUpperCase() + words.slice(1) : '');
@@ -18,14 +19,16 @@ export function magicWords(level) {
   return level === 'none' ? 'No magic' : sentence(`${human(level)} magic`);
 }
 
-/** A tag as printed: the program's own word for a size, a terrain or no magic by the page's word, else its own words. */
+/** A tag read as the store keeps one (lib/gallery.js, clampTags), so a stored tag and a fact meet. */
+const key = (words) => String(words || '').trim().toLowerCase().replace(/_/g, ' ').replace(/[^a-z0-9 -]+/g, '').replace(/ {2,}/g, ' ');
+/** A resource's name as a tag kept it before its printed name was made shorter, to the name printed today. */
+const RESOURCE_TAGS = new Map(Object.entries(RESOURCE_NAMES_PRINTED).map(([name, printed]) => [key(name), printed]));
+
+/** A tag as printed: the program's own word for a size, a terrain, a resource or no magic by the page's word, else its own words. */
 export function tagWords(tag) {
   const own = String(tag || '');
-  return TIER_LABELS[own] || TERRAIN_LABELS[own] || (own === 'none magic' ? magicWords('none') : sentence(human(own)));
+  return TIER_LABELS[own] || TERRAIN_LABELS[own] || RESOURCE_TAGS.get(key(own)) || (own === 'none magic' ? magicWords('none') : sentence(human(own)));
 }
-
-/** A tag read as the store keeps one (lib/gallery.js, clampTags), so a stored tag and a fact meet. */
-const key = (words) => String(words || '').trim().toLowerCase().replace(/_/g, ' ').replace(/[^a-z0-9 -]+/g, '');
 
 /**
  * The card's line of tags: the government, the magic, the stability and the resource, then the culture and any other tag that
@@ -35,7 +38,7 @@ const key = (words) => String(words || '').trim().toLowerCase().replace(/_/g, ' 
  */
 export function listingTags(item = {}) {
   const resource = item.primaryResource ? resourceDisplayName(item.primaryResource) : '';
-  const facts = [sentence(human(item.governmentType)), magicWords(item.magicLevel), sentence(human(item.stability)), resource,
+  const facts = [sentence(human(item.governmentType)), magicWords(item.magicLevel), sentence(human(stabilityPrinted(item.stability))), resource,
     item.culture ? (CULTURE_LABELS[item.culture] || sentence(human(item.culture))) : ''].filter(Boolean);
   const held = new Set([...facts, tagWords(item.tier), tagWords(item.terrain), item.primaryResource].map(key));
   const own = [];

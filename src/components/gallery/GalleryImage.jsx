@@ -1,6 +1,7 @@
 import { CARD_ALT, FS, GOLD, PARCH, serif_ } from '../theme.js';
 import { fallbackInitial } from './galleryUtils.js';
 import { settlementCardImage, tierStockImage } from '../../domain/display/tierStockImage.js';
+import { thorpePrinted } from '../../domain/display/thorpePrinted.js';
 import { t } from '../../copy/index.js';
 
 /**
@@ -26,7 +27,7 @@ export default function GalleryImage({ item, height = 170 }) {
       <img
         src={src}
         alt={stock
-          ? t('gallery.stockImageAlt', { tier: String(item?.tier || 'settlement').toLowerCase(), name: item?.name || 'this settlement' })
+          ? t('gallery.stockImageAlt', { tier: thorpePrinted(String(item?.tier || 'settlement').toLowerCase()), name: item?.name || 'this settlement' })
           : (item.imageAlt || item.name || 'Settlement image')}
         loading="lazy"
         style={{ width: '100%', height, objectFit: 'cover', display: 'block', background: CARD_ALT }}

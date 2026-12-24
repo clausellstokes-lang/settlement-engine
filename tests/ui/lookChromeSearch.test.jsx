@@ -139,6 +139,6 @@ describe.each(FACES)('the search on $name', (face) => {
     await waitFor(() => expect(screen.queryByRole('region', { name: /Search results/ })).toBeNull());
     fireEvent.change(field, { target: { value: 'zzqx vellum' } });
     const none = await screen.findByRole('region', { name: 'Search results for zzqx vellum' }, { timeout: 15000 });
-    expect(none.textContent).toBe('Nothing in this dossier matches “zzqx vellum”.');
+    expect(none.textContent).toBe('Nothing found for “zzqx vellum”.');
   });
 });

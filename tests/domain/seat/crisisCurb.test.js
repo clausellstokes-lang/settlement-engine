@@ -19,7 +19,7 @@ const ROWS = /** @type {Array<[string, number, string]>} */ ([['Officials', 20, 
 
 describe('the line on what the ruler cannot decide alone', () => {
   it('names what the power the crisis calls for has to be asked about', () => {
-    expect(curbLineOf(place(['under_siege'], ROWS))).toBe('Until the siege ends, nothing about the walls or the watch is decided without the Military.');
+    expect(curbLineOf(place(['under_siege'], ROWS))).toBe('Until the siege ends, nothing about the defence is decided without the Military.');
     const weaker = ROWS.map(([n, p, c]) => /** @type {[string, number, string]} */ ([n, n === 'Military' ? 15 : p, c]));
     expect(curbLineOf(place(['under_siege'], weaker))).toContain('without the Military'); // weaker than the ruler, and still asked
   });

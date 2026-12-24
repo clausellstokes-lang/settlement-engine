@@ -16,6 +16,7 @@ import { keepOneDominant, powerLabelOf } from '../factions/powerBands.js';
 import { isLiveInstitution } from '../institutions/institutionRoster.js';
 import { nameOf } from '../rulingPower.js';
 import { withEveryPower } from '../seat/majorPowers.js';
+import { namesAway } from './makersNames.js';
 
 /** @typedef {import('./backsFeed.js').Rec} Rec */
 /** @typedef {import('./backsFeed.js').FeedRow} FeedRow */
@@ -27,10 +28,11 @@ const fold = (v) => String(v ?? '').toLowerCase();
 /** @template {Rec} T @param {T} s @param {FeedRow[]} factions @returns {T} */
 const withRows = (s, factions) => /** @type {T} */ ({ ...s, powerStructure: { ...s.powerStructure, factions } });
 
-/** The rows the major powers that do not stand would stand as, by their names. @param {Rec} settlement @returns {FeedRow[]} */
+/** The rows the major powers that do not stand would stand as, by their names; one its maker renamed and that left since, by theirs. @param {Rec} settlement @returns {FeedRow[]} */
 function lackingRows(settlement) {
   const taken = new Set(rowsOf(settlement).map((f) => fold(nameOf(/** @type {never} */ (f)))));
-  return [...withEveryPower(settlement).lacking.values()].filter((row) => !taken.has(fold(row.faction)));
+  const away = new Map(namesAway(settlement).map((n) => [n.forge, n.row]));
+  return [...withEveryPower(settlement).lacking.values()].map((row) => (away.has(row.faction) ? { ...row, ...structuredClone(away.get(row.faction)) } : row)).filter((row) => !taken.has(fold(row.faction)));
 }
 
 /**

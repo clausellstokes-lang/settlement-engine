@@ -79,6 +79,7 @@ import {
   defenseMilitaryStatusProse, defensePostureProse, defenseStateProse,
   defenseSupportingProse, defenseThreatProse, defenseWallRationaleProse,
 } from './defenseStateProse.js';
+import { orderLineStandsBeside } from './orderLineBeside.js';
 import { flagDrivenPoolKey, notableConnectionPoolKey } from './generalStateProse.js';
 import { powerStateProse } from './powerStateProse.js';
 import { stressorsStateProse } from './stressorsStateProse.js';
@@ -547,7 +548,7 @@ export function buildPrintProse(settlement, ctx = {}) {
     beside('defense.postureHeader', posture.posture),
   ]);
   put('defense', 'defense.publicOrder', [
-    beside('defense.publicOrder', order.publicOrder),
+    orderLineStandsBeside(/** @type {{ economicState?: { safetyProfile?: any } }} */ (r).economicState?.safetyProfile) ? beside('defense.publicOrder', order.publicOrder) : null,
   ]);
   put('defense', 'defense.threatAssessment', [
     printed('defense.threatAssessment', threat.beasts),

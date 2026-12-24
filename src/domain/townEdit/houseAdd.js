@@ -58,6 +58,9 @@ import { seatCandidatesOf } from '../dossier/seatHolder.js';
 import { governingFactionOf, nameOf } from '../rulingPower.js';
 import { institutionAbsorbs } from './institutionAbsorbs.js';
 import { removeUnweighed } from './houseRemove.js'; // TOWN PAGES 3: one seam a change (the twenty-third chair, 10:33 UTC on 2026-12-19)
+import { createPRNG } from '../../kernel/prng.js';
+import { sameJson } from '../../kernel/sameJson.js';
+import { housePeopleBack, houseRowBack, withHousesKept, withoutGoneRow } from './houseKept.js';
 
 /** @typedef {import('./delta.js').DeltaLine} DeltaLine */
 /** @typedef {import('./delta.js').LeftLine} LeftLine */
@@ -121,13 +124,16 @@ export function seatInstitution(name, townSize) {
 
 /**
  * THE TWO ROSTERS of an add: the first as held, the second with the seated institution LAST, so that every other
- * institution draws at the same place in both workings.
- * @param {Rec[]} roster @param {Rec} seat
+ * institution draws at the same place in both workings; one that was taken out stands where it stood, and so does every other.
+ * @param {Rec[]} roster @param {Rec} seat @param {number} [at]
  * @returns {[Rec[], Rec[]]}
  */
-export function addRosters(roster, seat) {
-  return [roster, [...roster, seat]];
+export function addRosters(roster, seat, at = roster.length) {
+  return [roster, [...roster.slice(0, at), seat, ...roster.slice(at)]];
 }
+
+/** The root of an add's own streams: the settlement's seed forked `town-edit`, `add-institution` and the name. @param {Rec} settlement @param {string} name */
+const addRoot = (settlement, name) => createPRNG(String(settlement._seed ?? settlement.id ?? 'town-edit')).fork('town-edit').fork(ADD_INSTITUTION).fork(name);
 
 /**
  * @param {Rec} settlement @param {Rec} change
@@ -143,7 +149,9 @@ function apply(settlement, change) {
   if (ladder.takenInBy.length && change.keepApart !== true) {
     return { ok: false, code: 'larger_form_held', detail: ladder.takenInBy.map((n) => n.name) };
   }
-  const seat = ladder.takenInBy.length ? { ...found, [KEPT_APART_MARK]: true } : found;
+  // one that was taken out stands again as it stood, in its place (houseKept.js); beside a larger form it is a new one
+  const held = ladder.takenInBy.length ? null : houseRowBack(settlement, name);
+  const seat = ladder.takenInBy.length ? { ...found, [KEPT_APART_MARK]: true } : held?.row ?? found;
 
   const leftBefore = powersLeft(settlement);
   const seatHeld = Boolean(rec(seatCandidatesOf(settlement)[0]).id);
@@ -166,8 +174,8 @@ function apply(settlement, change) {
     absorbedLeft.push(...taken.left);
   }
   const roster = list(settlement.institutions);
-  const [firstRoster, secondRoster] = addRosters(roster, seat);
-  const { parts, units } = pairedWorking(settlement, firstRoster, secondRoster);
+  const [firstRoster, secondRoster] = addRosters(roster, seat, held?.at);
+  const { parts, units } = pairedWorking(settlement, firstRoster, secondRoster, undefined, !!held);
   const late = lateInstitutions(settlement);
   /** @type {Rec} */
   const stored = {};
@@ -176,6 +184,7 @@ function apply(settlement, change) {
 
   /** @type {DeltaLine[]} */
   const delta = [{ op: 'add', thing: { kind: 'institution', name }, cause: 'institution_added' }];
+  if (held && withoutGoneRow(settlement, name)) delta.push({ op: 'change', thing: { kind: 'part', name: 'goneInstitutions' }, cause: 'institution_added' });
   delta.push(...unitLines(stored, parts, units, 'institution_added', late));
 
   // THE PERSON, by TOWN PEOPLE 1's own add, where the simulator gives such an institution one
@@ -183,12 +192,19 @@ function apply(settlement, change) {
   /** @type {LeftLine[]} */
   const left = [...absorbedLeft];
   const face = faceOfInstitution(/** @type {{ name?: unknown }} */ (seat));
-  if (face) {
+  // who left with it comes back with it; one the settlement does not remember, or whose people cannot come back, is given its own
+  const back = housePeopleBack(settlement, name, addRoot(settlement, name), Object.hasOwn(stored, 'conflicts') ? stored.conflicts : settlement.conflicts);
+  if (back) {
+    delta.push(...back);
+    // conflicts that stand as they did are no change, whatever the working drew
+    if (Object.hasOwn(stored, 'conflicts') && sameJson(stored.conflicts, settlement.conflicts)) delta.splice(0, delta.length, ...delta.filter((l) => !(l.thing.kind === 'part' && (l.thing.name === 'conflicts' || (l.thing.name === 'powerStructure' && l.field === 'conflicts')))));
+  }
+  else if (face) {
     const made = addDrawnPerson(settlement, { kind: 'add-person', role: face, institution: name }); // the face drawn whole (PB, the twenty-third chair's ruling of 17:05 UTC)
     if (made.ok) {
       delta.push(...made.delta);
       const id = made.delta.find((l) => l.op === 'add' && l.thing.kind === 'person')?.thing.id;
-      if (id) settlement.institutions = [...roster, { ...seat, [FACE_MARK]: id }];
+      if (id) settlement.institutions = addRosters(roster, { ...seat, [FACE_MARK]: id }, held?.at)[1];
     }
     else left.push({ thing: { kind: 'institution', name }, cause: 'face_not_made', where: 'code' in made ? made.code : 'refused' });
   }
@@ -210,5 +226,5 @@ function apply(settlement, change) {
   return { ok: true, settlement, delta, left };
 }
 
-export default { kind: ADD_INSTITUTION, apply: (/** @type {any} */ s, /** @type {any} */ c) => { const was = structuredClone(s?.powerStructure?.factions ?? []); return weightSeam(apply(s, c), was); } /* TOWN PAGES 3: the seam of weight */ };
+export default { kind: ADD_INSTITUTION, apply: (/** @type {any} */ s, /** @type {any} */ c) => { const was = structuredClone(s?.powerStructure?.factions ?? []); return weightSeam(apply(s, c), was); } /* TOWN PAGES 3: the seam of weight */, atTheEnd: withHousesKept };
 import { weightSeam } from './weightSeam.js'; // TOWN PAGES 3: the seam of weight (the twenty-third chair, 09:52 UTC on 2026-12-19); at the end of the file, so no cited line moves

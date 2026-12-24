@@ -4,7 +4,7 @@
  * leverage sub-kinds are four archetype keys, 68 lines in all).
  *
  * Pins: (1) the seven keys, their labels, their styling types and the cell counts (6/6 ×3, 4/4 ×4);
- * (2) every row is the estate's shape (a closure, or `{ line, colour?, needs? }`) and returns a
+ * (2) every row is the estate's shape (a closure, or `{ line, colour?, needs?, excludes? }`) and returns a
  * non-empty string for two stand-in cards and the force words; (3) every line names BOTH cards
  * (`relationshipArchetypes.js :: bothNamedTensions` cycles an overflow tie through the tension lines
  * that name both, so every tension line must; the desc lines are held to the same); (4) no struck tic
@@ -35,7 +35,7 @@ const faultsOf = (/** @type {any} */ row) => {
   const fn = closureOf(row);
   if (typeof fn !== 'function') return ['not a closure or { line }'];
   if (typeof row === 'object') {
-    const extra = Object.keys(row).filter((k) => !['line', 'colour', 'needs'].includes(k));
+    const extra = Object.keys(row).filter((k) => !['line', 'colour', 'needs', 'excludes'].includes(k));
     if (extra.length) faults.push(`unknown fields ${extra.join(',')}`);
   }
   const text = fn(AGENT, HANDLER, FORCE);
@@ -108,4 +108,10 @@ describe('HANDLER_TIE_LINES (WRITE-PEOPLE, design §1.5)', () => {
     expect(faultsOf('a string')).toEqual(['not a closure or { line }']);
     expect(faultsOf((r, s) => `${r.name} owes ${s.name} more than anyone in this town.`)).toContain('tier noun town');
   });
+});
+
+it('nobody comes back to a settlement the siege has closed', () => {
+  const back = Object.values(HANDLER_TIE_LINES).flatMap((a) => [...a.desc, ...a.tension]).filter((row) => /has come back/.test(closureOf(row)(AGENT, HANDLER, FORCE)));
+  expect(back.length).toBeGreaterThan(0);
+  for (const row of back) expect(row.excludes).toEqual(['crisis: under_siege']);
 });

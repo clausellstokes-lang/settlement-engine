@@ -51,7 +51,9 @@ describe('a search on the Institutions page', () => {
   });
   it('one is no plural (row 1303)', () => {
     const { c, type } = page();
-    type('opera house');
+    type('opera house'); // itself, and the two whose goods it uses
+    expect(c.querySelector('.cx-lead').textContent).toBe('3 results');
+    type('planar embassy');
     expect(c.querySelectorAll('li[id^="inst-"]')).toHaveLength(1);
     expect(c.querySelector('.cx-lead').textContent).toBe('1 result');
     expect(seen(c.querySelector('.cx-lead'))).toBe(true);

@@ -87,6 +87,8 @@ const CFG = { settType: 'town', culture: 'germanic', terrain: 'grassland', trade
 const NEW = 'The Ashen Compact';
 const WORDS = 'They keep the second ledger under the mill floor.';
 const clone = (/** @type {any} */ v) => JSON.parse(JSON.stringify(v));
+/** The one person of the town the maker keeps, by their place in its list. */
+const KEPT = 6;
 /** @type {any} */ let town;
 /** @type {Awaited<ReturnType<typeof servedRoads>>} */ let served;
 beforeAll(async () => {
@@ -98,11 +100,11 @@ beforeAll(async () => {
   };
   const { generateSettlementPipeline } = await import('../../src/generators/generateSettlementPipeline.js');
   // a settlement of today: the power in its seat stands on the page by its own row, words and all
-  // RE-KEYED 2026-12-23 from pins-store-regen-5 (3d53e4737e, what stands where, re-dealt the houses: its kept person stays at their place) to the
-  // lowest pins-store-regen-# whose twelfth person moves under the pinned mint to the place of one who has a secret
-  town = clone(generateSettlementPipeline({ ...CFG, _seatLawVersion: 3 }, null, { seed: 'pins-store-regen-48', customContent: {} }));
+  // The lowest pins-store-regen-# with a person who moves, under the pinned mint, to the place of one who has a secret: the abbess, to the hospital's place.
+  // RE-KEYED 2026-12-24 from the twelfth person of -48 (who somebody is goes by their institution now, so most kept people keep their place)
+  town = clone(generateSettlementPipeline({ ...CFG, _seatLawVersion: 3 }, null, { seed: 'pins-store-regen-0', customContent: {} }));
   governingFactionOf(town).desc = WORDS;
-  town.npcs[11]._authored = true;
+  town.npcs[KEPT]._authored = true;
   activateOutboxOwner(OWNER);
 }, PGLITE_BOOT_TIMEOUT_MS * 2);
 beforeEach(() => { H.log.length = 0; H.count = {}; H.refuse = () => false; H.before = async () => {}; H.unseen = false; });
@@ -153,9 +155,9 @@ const at = (/** @type {any} */ rec, /** @type {string} */ key) => rec.npcs.find(
 
 describe('(1) the last write waits for the record', () => {
   // the kept person moves to another's place: until the record lands, that place is still the other's
-  const keeper = () => galleryMemberKey(town.npcs[11]);
+  const keeper = () => galleryMemberKey(town.npcs[KEPT]);
   const SHOWN = () => of({ [`field:npc:${keeper()}:secret`]: false });
-  const placeOf = (/** @type {any} */ t) => galleryMemberKey(t.store.getState().settlement.npcs.find((/** @type {any} */ n) => n.name === town.npcs[11].name));
+  const placeOf = (/** @type {any} */ t) => galleryMemberKey(t.store.getState().settlement.npcs.find((/** @type {any} */ n) => n.name === town.npcs[KEPT].name));
 
   it('the record refused: the closed set stands, and the one who holds the place is not shown', async () => {
     const t = await shared(SHOWN());
@@ -185,7 +187,7 @@ describe('(1) the last write waits for the record', () => {
     await settled();
     await vi.waitFor(() => expect(H.log.lastIndexOf('hides')).toBeGreaterThan(H.log.indexOf('record')), { timeout: 20_000 });
     const page = await t.page();
-    expect(at(page.data, placeOf(t)).name).toBe(town.npcs[11].name);
+    expect(at(page.data, placeOf(t)).name).toBe(town.npcs[KEPT].name);
     expect(at(page.data, placeOf(t)).secret).toBeTruthy();
   }, 120_000);
 
@@ -322,6 +324,7 @@ describe('(5) a tie and a rumour', () => {
     expect(!!now.tension).toBe(same);
   }, 120_000);
 
+  // A person of the version who had left stands hidden after the restore until the maker shows them again (change 266), and their ties with them.
   it.each([['joins two others', true], ['joins the same two', false]])('a version restored whose tie %s', async (_name, others) => {
     const id = town.relationships.find((/** @type {any} */ t) => t.tension && ![DEBT, 'political'].includes(t.type)).id;
     const rec = clone(town);
@@ -332,15 +335,16 @@ describe('(5) a tie and a rumour', () => {
     expect((await restoreTo(t, town)).told).toBe('done');
     await settled();
     const back = tieAt((await t.page()).data, id);
-    expect(back.npc1Name).toBe(tieAt(town, id).npc1Name);
-    expect(!!back.tension).toBe(!others);
+    expect(tieAt((await t.row()).data, id).npc1Name, 'the restore laid the tie of the version').toBe(tieAt(town, id).npc1Name);
+    if (others) expect(back).toBeUndefined();
+    else expect([back.npc1Name, back.tension]).toEqual([tieAt(town, id).npc1Name, tieAt(town, id).tension]);
   }, 120_000);
 
   it('a rumour shown: the one that comes back at its place about others is not served', async () => {
     const { generateSettlementPipeline } = await import('../../src/generators/generateSettlementPipeline.js');
     const { townRumorWordsOf, rumorLiftable } = await import('../../src/domain/rumors/rumorWords.js');
     const { composePublicProse } = await import('../../src/components/new/publicProseCompose.js');
-    const rec = clone(generateSettlementPipeline({ ...CFG, settType: 'village' }, null, { seed: 'zq-lift-94', customContent: {} })); // RE-KEYED 2026-12-23 from zq-lift-34 (3d53e4737e re-dealt its rumours): the lowest zq-lift-# whose rumour comes back at its place about others
+    const rec = clone(generateSettlementPipeline({ ...CFG, settType: 'village' }, null, { seed: 'zq-lift-107', customContent: {} })); // RE-KEYED 2026-12-24 from zq-lift-94 (its rumours were dealt anew): the lowest zq-lift-# whose rumour comes back at its place about others
     const { after } = await rolled(rec);
     const say = (/** @type {any} */ r) => new Map(townRumorWordsOf(r).filter((w) => rumorLiftable(r, w.id)).map((w) => [w.id, w.telling]));
     const [was, now] = [say(rec), say(after)];

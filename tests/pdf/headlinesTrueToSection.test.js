@@ -133,7 +133,7 @@ describe('AR-20: the Resources head names export potential as potential', () => 
   });
   it('Uaxachuitz (ACCEPT B W3-3): the goods and the depleted grounds, in the section\'s words', () => {
     expect(resourcesHeadline({ exportPotential: [{ product: 'bread, animal feed' }], nearbyDepleted: ['ancient_grove', 'marshlands', 'precious_metals'] }))
-      .toBe('Export potential: bread and animal feed. Three nearby resources are used up: ancient grove, marshlands and precious metals.');
+      .toBe('Export potential: bread and animal feed. Three nearby resources are depleted: ancient grove, marshlands and precious metals.');
   });
   it('no shape of input prints "It sends out"; a list the head is not handed names nothing', () => {
     for (const r of [{ exportPotential: [{ product: 'bread, beer, animal feed' }], nearbyDepleted: ['stone_quarry'] },

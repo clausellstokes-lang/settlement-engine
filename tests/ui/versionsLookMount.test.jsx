@@ -63,7 +63,7 @@ describe('Versions in the kit\'s devices, in each of its states', () => {
     h.list = [];
     const container = await page(SAVE);
     expectKitPage(container);
-    expect(lines(container)).toEqual([VERSIONS.lead, VERSIONS.restoreLine, VERSIONS.none]);
+    expect(lines(container)).toEqual([VERSIONS.lead, VERSIONS.none]);
   });
 
   it('an unsaved town: one line', async () => {

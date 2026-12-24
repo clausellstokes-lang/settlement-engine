@@ -19,7 +19,9 @@ import { INSTITUTION_FAMILIES, catalogIdForName, familyNamesByTier } from '../..
 import { TAG } from '../../data/entityTags.js';
 import { magicPractitioners } from '../../domain/magicReliance.js';
 import { rulingChainOf } from '../../domain/dossier/powerStrata.js'; // FAITH-CURE AR-13: the Power tab's "Seat held by" row, read once
-import { HOLDER_LINES } from './seatedRoster.js'; import { rowOfKind } from '../../domain/seat/majorPowers.js'; import { MERCHANTS_OF_LITTLE_WEIGHT_LARGE } from './militaryForceLine.js'; // FAITH-CURE AR-13c: two "little say" lines written outside this table
+import { HOLDER_LINES } from './seatedRoster.js';
+import { rowOfKind } from '../../domain/seat/majorPowers.js';
+import { MERCHANTS_OF_LITTLE_WEIGHT_LARGE } from './militaryForceLine.js'; // FAITH-CURE AR-13c: two "little say" lines written outside this table
 import { FACTION_DESC_SIBLINGS, TRADERS_UNDER_SIEGE } from '../../data/powerSiblings.js'; // FAITH-CURE AR-13c (its own line: F31, no packed lines)
 import { CLERGY_AT_MARGINS, CLERGY_WITH_WEIGHT, LABEL_RANK, settleClergyToFinalRoster } from '../../domain/factions/clergyLines.js'; // ENGINE-CURE 20: moved to a leaf
 export { settleClergyToFinalRoster };
@@ -43,8 +45,12 @@ const SEAT_WORDS = Object.freeze([
   ['and fund the council.', 'and fund the hall.'],
   ['and the council knows it.', 'and the hall knows it.'],
   ['the council works alongside them, not over them.', 'the hall works alongside them, not over them.'],
+  ['and reports to the council.', 'and reports to the hall.'],
+  ['present in council discussions through intermediaries', "present in the hall's discussions through intermediaries"],
   ['expect council access in return.', 'expect access to the hall in return.'],
 ]);
+/** The seat's words in a power's line as the way of ruling has them: "the council" where a council or an assembly sits, "the hall" anywhere else. @param {string} desc @param {boolean} council @returns {string} */
+export const inSeatWords = (desc, council) => SEAT_WORDS.reduce((d, [said, twin]) => (council ? d.replace(twin, said) : d.replace(said, twin)), desc);
 /** SEAT-10 U6 (CS12, condition 4): the archetype's "...and expect council access in return." in both its seat words, which a
  * row that HOLDS the form does not print; cut at its sentence's own boundary, so the claim before it closes ("The
  * established merchants fund civic works."). A gate only: no word is authored. */
@@ -112,10 +118,10 @@ const merchantRung = (_tier, ctx) => !MERCHANT_POWER.test(ctx.governing)
 /** A noble claim's Minor rung: "merchant capital" only where a merchant power stands (ahead of a town's gentry). @param {string} tier @param {RungContext} ctx */
 const nobleMinorRung = (tier, ctx) => tier === 'town'
   ? (merchantsBeside(ctx).some((m) => Number(m.power || 0) > Number(ctx.self.power || 0))
-    ? 'Gentry families with local landholdings; active in civic politics but outpaced by merchant capital in raw financial leverage.'
+    ? 'Gentry families with land nearby; active in local politics, but not as rich as the merchants.'
     : LESSER_LANDED)
   : (merchantsBeside(ctx).length
-    ? 'Noble families with hereditary land rights and traditional privileges; active in civic politics and competitive with merchant capital.'
+    ? 'Noble families with hereditary land rights and traditional privileges; active in local politics.'
     : LESSER_LANDED);
 /** The seat's respect lines and their twins under a legitimacy crisis (P4). @type {ReadonlyArray<readonly [string | RegExp, string]>} */
 const SEAT_UNDER_CRISIS = Object.freeze([

@@ -1,13 +1,13 @@
 /** copy/versions.js: THE WORDS OF THE PAGE "Versions", ITS BOOKMARK AND ITS PREVIEW (VERSIONS, 2026-12-24). Every displayed apostrophe is U+2019. */
 export const VERSIONS = Object.freeze({
   title: 'Versions',
-  lead: 'On every day you change the settlement, a version of it is kept at 9 a.m. Eastern. Each one stays for 30 days.',
-  restoreLine: 'Restore brings back everything you see in the preview. Your notes stay as they are. If your settlement is shared, some things may come back hidden from readers, and you can show them again.',
+  lead: 'Every day at 9 a.m. Eastern, a version is kept if the settlement has changed. Each one stays for 30 days.',
+  restoreLine: 'Restore brings back everything you see in the preview. Your notes stay as they are. If the settlement is shared, what comes back may be hidden from readers until you show it.',
   snapshot: 'Snapshot',
   name: 'Name',
-  none: 'No versions yet. The first one is kept on the morning after your next change.',
+  none: 'No versions yet.',
   unsaved: 'Versions are kept once the settlement is in your Library.',
-  unread: 'Couldn’t load the versions.',
+  unread: 'The versions did not load.',
   again: 'Try again',
   preview: 'Preview',
   opening: 'Opening…',
@@ -21,10 +21,10 @@ export const VERSIONS = Object.freeze({
 /** What a press that could not be carried out says, under its own line. */
 export const VERSION_REFUSALS = Object.freeze({
   waiting: 'Your last change is still being saved. Try again in a moment.',
-  not_opened: 'The preview didn’t open. Try again.',
-  not_taken: 'The snapshot wasn’t taken. Try again.',
-  not_restored: 'The settlement wasn’t restored. Try again.',
-  not_named: 'The name wasn’t saved. Try again.',
-  many: 'You’ve taken 100 snapshots of this settlement in 30 days. The next one is possible when the oldest is gone.',
-  fast: 'That’s a lot of snapshots in one hour. Try again later.',
+  not_opened: 'The preview did not open. Try again.',
+  not_taken: 'The snapshot was not taken. Try again.',
+  not_restored: 'The settlement was not restored. Try again.',
+  not_named: 'The name was not saved. Try again.',
+  many: 'You have taken 100 snapshots of this settlement in 30 days. You can take another when the oldest is gone.',
+  fast: 'Too many snapshots were taken. Try again later.',
 });

@@ -46,7 +46,7 @@ const rec = (v) => (v && typeof v === 'object' ? /** @type {Rec} */ (v) : {});
 /** @param {Rec} row */
 const isCustom = (row) => row.custom === true || row.source === 'custom' || row.isCustom === true;
 /** @param {ReadonlyArray<string>} nouns @returns {string} "iron", "iron and charcoal", "iron, charcoal and leather" */
-const spoken = (nouns) => (nouns.length < 2 ? nouns.join('') : `${nouns.slice(0, -1).join(', ')} and ${nouns[nouns.length - 1]}`);
+const spoken = (nouns) => (nouns.length < 2 ? nouns.join('') : `${nouns.slice(0, -1).join(', ')}${nouns.some((n) => n.includes(' and ')) ? ',' : ''} and ${nouns[nouns.length - 1]}`);
 
 /** @param {Lack | null} lack @returns {Supply | null} */
 export function said(lack) {

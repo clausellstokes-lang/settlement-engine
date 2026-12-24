@@ -1,4 +1,4 @@
-import React from 'react';
+import React from 'react'; import { usedTool } from '../../lib/usage.js';
 
 import { terrainPrinted } from '../../domain/display/printedNames.js';
 import { t } from '../../copy/index.js';
@@ -77,7 +77,7 @@ export default function GalleryDetail({
   const [shared, setShared] = React.useState(/** @type {'share'|'copy'|'no'|null} */ (null));
   const onShare = async () => {
     const r = await shareGalleryDossier({ slug: dossier?.slug, name: dossier?.name || dossier?.settlement?.name });
-    if (r.ok) { setShared(r.method); setTimeout(() => setShared(null), 1600); } else if (!r.cancelled) setShared('no');
+    if (r.ok) { usedTool('shared_page', 'link_passed'); setShared(r.method); setTimeout(() => setShared(null), 1600); } else if (!r.cancelled) { usedTool('shared_page', 'failed'); setShared('no'); }
   };
   // §4 — owner controls. The viewer owns this dossier iff one of their saved
   // settlements is published under this slug (saves carry public_slug). Pure

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useId, useState } from 'react';
+import { useCallback, useEffect, useId, useState } from 'react'; import { usedTool } from '../../lib/usage.js';
 
 import { supabase } from '../../lib/supabase.js';
 import {
@@ -13,7 +13,7 @@ import Button from '../primitives/Button.jsx';
 import { checkCivility } from '../../lib/civility.js';
 import { t } from '../../copy/index.js';
 import DeleteConfirmation from '../DeleteConfirmation.jsx';
-import { formatDate, REPORT_REASON_OPTIONS, REPORTS_GO, voteCountLabel } from './galleryUtils.js';
+import { formatDate, REPORT_REASONS_DRAWN, REPORTS_GO, voteCountLabel } from './galleryUtils.js';
 import { GALLERY_COMMENT_VOTES_ON } from '../../config/galleryCommentVotes.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
@@ -77,7 +77,7 @@ function ReportForm({ comment, onReport, onClose, onSent }) {
       {/* eslint-disable-next-line jsx-a11y/label-has-for -- associated via htmlFor/id */}
       <label htmlFor={reasonId} style={label}>Reason</label>
       <select id={reasonId} value={reason} onChange={e => setReason(e.target.value)} style={field}>
-        {REPORT_REASON_OPTIONS.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+        {REPORT_REASONS_DRAWN.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
       </select>
       {/* eslint-disable-next-line jsx-a11y/label-has-for -- associated via htmlFor/id */}
       <label htmlFor={notesId} style={label}>Notes</label>
@@ -270,19 +270,19 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
     // check runs server-side in add_gallery_comment (migration 195), so a
     // bypassed client is refused there. Both mirrors read one shared vector file.
     if (checkCivility(commentText).blocked) {
-      failAt('write', t('errors.civilityComment'));
+      failAt('write', t('errors.civilityComment')); usedTool('comments', 'refused');
       return;
     }
 
-    setBusy(true);
+    let posted = false; setBusy(true);
     setSaid(null);
     try {
-      await addGalleryComment(dossierId, commentText);
+      await addGalleryComment(dossierId, commentText); usedTool('comments', 'posted'); posted = true;
       setCommentText('');
       setDelta((d) => d + 1);
       await loadFirst();
     } catch (err) {
-      failAt('write', postFailWords(err, t('errors.commentPostFail')));
+      if (!posted) usedTool('comments', 'failed'); failAt('write', postFailWords(err, t('errors.commentPostFail')));
     } finally {
       setBusy(false);
     }
@@ -299,13 +299,13 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
     if (!auth?.user || !replyOpen || !replyText.trim() || busy) return;
     const at = `reply:${replyOpen.key}`;
     if (checkCivility(replyText).blocked) {
-      failAt(at, t('errors.civilityComment'));
+      failAt(at, t('errors.civilityComment')); usedTool('comments', 'refused');
       return;
     }
     setBusy(true);
     setSaid(null);
     try {
-      await replyToGalleryComment(replyOpen.id, replyText);
+      await replyToGalleryComment(replyOpen.id, replyText); usedTool('comments', 'replied');
       const threadId = replyOpen.threadId;
       setReplyOpen(null);
       setReplyText('');
@@ -313,7 +313,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
       // posted: a thread that cannot be read again is told as that, or the reader writes the reply a second time
       try { await reloadThread(threadId); } catch { tellAt(`thread:${threadId}`, t('errors.replyUnread')); }
     } catch (err) {
-      failAt(at, postFailWords(err, t('errors.replyPostFail')));
+      failAt(at, postFailWords(err, t('errors.replyPostFail'))); usedTool('comments', 'failed');
     } finally {
       setBusy(false);
     }
@@ -323,15 +323,15 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
   const repliesOf = (commentId) => Math.max(threadCounts[commentId] || 0, (threads[commentId] || []).length);
 
   const remove = async (commentId, at) => {
-    setBusy(true);
+    let gone = false; setBusy(true);
     setSaid(null);
     try {
-      await deleteGalleryComment(commentId);
+      await deleteGalleryComment(commentId); usedTool('comments', 'deleted'); gone = true;
       setConfirmingId(null);
       setDelta((d) => d - 1 - repliesOf(commentId));
       await loadFirst();
     } catch {
-      failAt(at, t('errors.commentDeleteFail'));
+      if (!gone) usedTool('comments', 'failed'); failAt(at, t('errors.commentDeleteFail'));
     } finally {
       setBusy(false);
     }
@@ -339,13 +339,13 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
 
   const setPin = async (comment, on, at) => {
     if (busy) return;
-    setBusy(true);
+    let moved = false; setBusy(true);
     setSaid(null);
     try {
-      if (on) await pinGalleryComment(comment.id); else await unpinGalleryComment(comment.id);
+      if (on) await pinGalleryComment(comment.id); else await unpinGalleryComment(comment.id); usedTool('comments', on ? 'pinned' : 'unpinned'); moved = true;
       await loadFirst();
     } catch {
-      failAt(at, on ? 'The comment was not pinned. Try again.' : 'The comment is still pinned. Try again.');
+      if (!moved) usedTool('comments', 'failed'); failAt(at, on ? 'The comment was not pinned. Try again.' : 'The comment is still pinned. Try again.');
     } finally {
       setBusy(false);
     }
@@ -375,10 +375,10 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
     try {
       const { data, error: vErr } = await supabase.rpc('toggle_gallery_comment_vote', { target_comment_id: commentId });
       if (vErr) throw new Error(vErr.message || 'Your like was not saved. Try again.');
-      const row = Array.isArray(data) ? data[0] : data;
+      usedTool('comments', 'liked'); const row = Array.isArray(data) ? data[0] : data;
       setVotes(v => ({ ...v, [commentId]: { count: Number(row?.vote_count) || 0, voted: !!row?.voted } }));
     } catch {
-      failAt(at, t('errors.commentLikeFail'));
+      failAt(at, t('errors.commentLikeFail')); usedTool('comments', 'failed');
     } finally {
       setVoteBusy(null);
     }
@@ -401,7 +401,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
     const { error: rErr } = await supabase.rpc('report_gallery_comment', {
       target_comment_id: commentId, report_reason: reason, report_body: body,
     });
-    if (rErr) throw new Error(rErr.message || t('errors.reportSendFail'));
+    usedTool('comments', rErr ? 'failed' : 'reported'); if (rErr) throw new Error(rErr.message || t('errors.reportSendFail'));
   }, []);
 
   /** The one line said at a place: a failure in the alert lines' ink, a result in the body's. */

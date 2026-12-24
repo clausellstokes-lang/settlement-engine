@@ -9,7 +9,9 @@
  * it live by what the road brings. A workshop does, where most of what
  * goes into its wares comes from outside: a smithy that buys its iron, not one that buys its charcoal.
  *
- * A house that wins from the ground is asked about its grounds, never about buying what it wins itself.
+ * A house that wins from the ground is asked about its grounds, never about buying what it wins itself. Where every one of them is used up it
+ * is short of what they gave only if the place is: where enough is there and most of it comes from outside the house lives by the road, and
+ * where most is still won here it lacks nothing.
  *
  * Pure: it writes nothing and draws nothing.
  * @enforced-by tests/domain/supply/supplyMarks.test.js
@@ -123,14 +125,17 @@ function lacksOf(account, grounds, id) {
   }
 
   // The grounds it works. One that magic has fully restored isn't used up.
+  let groundBought = false;
   const here = wins.filter((ground) => ground in grounds);
   if (here.length && here.every((ground) => grounds[ground] === 'spent' || grounds[ground] === 'half')) {
-    const [first] = here.flatMap((ground) => waresOf(SUPPLY_GROUNDS[ground]?.gives || []));
-    if (first) lacks.push({ ware: first, state: 'short' });
+    const gave = here.flatMap((ground) => waresOf(SUPPLY_GROUNDS[ground]?.gives || []));
+    const low = gave.find((w) => account.goods[w].there < NUM.scant);
+    if (low) lacks.push({ ware: low, state: 'short' });
+    else if (gave.length && gave.every((w) => account.goods[w].from > 1 - account.goods[w].from)) { lacks.push({ ware: gave[0], state: 'bought' }); groundBought = true; }
   }
   // It lives by the road where most of what goes into its wares comes by it, or, where it makes none, most of what it needs.
   const into = inputs.flat().map(({ share, parts }) => ({ asks: share, from: fromOutside(parts) }));
-  return !goesOn && livesByRoad(into.length ? into : beside) ? lacks : lacks.filter(({ state }) => state !== 'bought');
+  return groundBought || (!goesOn && livesByRoad(into.length ? into : beside)) ? lacks : lacks.filter(({ state }) => state !== 'bought');
 }
 
 /** The worst of several lines, with the wares behind it in the table's order. @param {ReadonlyArray<Lack>} lacks @returns {Supply | null} */

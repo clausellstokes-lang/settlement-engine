@@ -16,7 +16,7 @@
  * RPC enforces visibility, so there is nothing to hide client-side — the
  * thread payload simply doesn't contain them.
  */
-import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useRef, useState } from 'react'; import { usedTool } from '../../lib/usage.js';
 import { useScreenSteps } from '../../hooks/useScreenSteps.js';
 import { supabase } from '../../lib/supabase.js';
 import { t, tOptional } from '../../copy/index.js';
@@ -63,6 +63,8 @@ export function statusLine(body) {
 
 /** A failed act: what was thrown goes to the log, and the site's own line to the page (NEW WORDS 13, row 908). */
 const logged = (what, e) => console.error(`Support tickets, ${what}:`, e);
+/** Whether the server refused a ticket or a reply for its hour's limit (account-actions, 429): "Try again." would fail for an hour. */
+const tooMany = (e) => e?.context?.status === 429;
 /** As the box draws them: General first (the starting choice), A to Z by the words printed, Other last (LISTS 156). */
 const CATEGORIES_DRAWN = ['general', ...orderByName(CATEGORIES.filter((c) => c !== 'general' && c !== 'other'), (c) => CATEGORY_LABEL[c]), 'other'];
 
@@ -196,7 +198,7 @@ export default function AccountTickets({ operatorMessage = null }) {
 
   const submitCreate = useCallback(async () => {
     if (!subject.trim() || !message.trim()) return;
-    setCreating(true); setError(null);
+    let sent = false; setCreating(true); setError(null);
     try {
       const links = {
         ...(settlementIdIn(settlementId) ? { settlement_id: settlementIdIn(settlementId) } : {}),
@@ -211,14 +213,14 @@ export default function AccountTickets({ operatorMessage = null }) {
         subject: subject.trim(), message: message.trim(),
         category, priority, links,
         metadata,
-      });
+      }); usedTool('support', 'ticket_opened'); sent = true;
       setSubject(''); setMessage(''); setCategory('general'); setPriority('normal'); setSettlementId('');
       setLinkedOperatorMessageId(null);
       backToScreen('list');
       await loadTickets();
     } catch (e) {
-      logged('create', e);
-      setError(t('errors.ticketCreateFail'));
+      logged('create', e); if (!sent) usedTool('support', 'failed');
+      setError(t(tooMany(e) ? 'errors.ticketCreateTooMany' : 'errors.ticketCreateFail'));
     } finally {
       setCreating(false);
     }
@@ -228,11 +230,11 @@ export default function AccountTickets({ operatorMessage = null }) {
     if (!active || !replyBody.trim()) return;
     setReplying(true); setError(null);
     try {
-      await callAccount({ action: 'reply_ticket', ticketId: active.id, body: replyBody.trim() });
+      await callAccount({ action: 'reply_ticket', ticketId: active.id, body: replyBody.trim() }); usedTool('support', 'ticket_answered');
       setReplyBody('');
     } catch (e) {
-      logged('reply', e);
-      setError(t('errors.ticketReplyFail'));
+      logged('reply', e); usedTool('support', 'failed');
+      setError(t(tooMany(e) ? 'errors.ticketReplyTooMany' : 'errors.ticketReplyFail'));
       setReplying(false);
       return;
     }

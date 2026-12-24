@@ -271,6 +271,7 @@ export const SLOT_FILL_TABLES = Object.freeze({
 
 // RULING 122-B-2 (F7): the bare-common and proper fills live in the leaf `display/criticalImportRow.js` (so the scarcity
 // tension's helper reads the critical import without carrying this desk); this desk imports them back.
+import { resourceDisplayName } from '../resourceDisplayName.js';
 import { bareCommonFill, properFill, criticalImportRow, TERRAIN_ONLY_RE, slashInProse } from '../criticalImportRow.js';
 
 /**
@@ -586,7 +587,7 @@ export function hiddenHousePoolKey(row) {
  * @type {Readonly<Record<string, string>>}
  */
 const FOOD_SOURCE_WORDS = Object.freeze({
-  grain: 'grain harvest', livestock: 'herds', fish: 'fishing', mill: 'mill', game: 'hunting',
+  grain: 'grain harvest', livestock: 'livestock', fish: 'fishing', mill: 'mill', game: 'hunting',
 });
 
 /** The famine cut, banded: at or past this share of the harvest the pool says "most". */
@@ -1214,7 +1215,7 @@ export function economyStateProse(settlement, readings = {}, options = {}) {
   const hiddenSlots = hiddenKey ? { institution: properFill(text(hiddenRow?.name)) } : null;
   const famineSlots = famineKey ? { good: FOOD_SOURCE_WORDS[text(foodRecord?.failedSource)] } : null;
   const sourcesSlots = sourcesKey ? { good: FOOD_SOURCE_WORDS[text(recordSources?.[0])] } : null;
-  const conditionSlots = conditionKey ? { resource: bareCommonFill(text(depletedRow?.label).toLowerCase()) } : null;
+  const conditionSlots = conditionKey ? { resource: bareCommonFill(resourceDisplayName(text(depletedRow?.label)).toLowerCase()) } : null;
   const criticalSlots = criticalKey ? { good: slashInProse(criticalRow?.good), institution: criticalRow?.institution } : null; // RULING 122-B-3: a fill, said in prose
   const upstreamSlots = upstreamKey ? { chain: upstreamNoun } : null;
 

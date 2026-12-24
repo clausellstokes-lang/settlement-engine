@@ -4,7 +4,8 @@
  * the seat of government with no holder says so in `left`.
  */
 import { describe, it, expect } from 'vitest';
-import { takeUnits, sameJson } from '../../../src/domain/townEdit/houseWorking.js';
+import { takeUnits } from '../../../src/domain/townEdit/houseWorking.js';
+import { sameJson } from '../../../src/kernel/sameJson.js';
 import { applyTownChange } from '../../../src/domain/townEdit/door.js';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
 import { seatCandidatesOf } from '../../../src/domain/dossier/seatHolder.js';

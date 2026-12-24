@@ -1,7 +1,7 @@
 /** @vitest-environment jsdom */
 /**
  * ITEM 3′ (COHERENCE-AGREE-4, the chair's ruling of 2026-11-12): a chain card on the Economics tab prints its
- * table's outputs under "Outputs" only where the chain yields them. A chain the exporter refuses (impaired, or its
+ * table's outputs under "Outputs" where the chain works. A chain that stands still and that the exporter refuses (impaired, or its
  * primary input depleted: `domain/chainYield.js :: chainYieldRefused`, the exporter's own predicate) prints the
  * same outputs under "Normally yields": what it makes when whole, not what it makes now.
  */
@@ -10,6 +10,7 @@ import { cleanup, fireEvent, render } from '@testing-library/react';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { EconomicsTab } from '../../src/components/new/tabs/EconomicsTab.jsx';
 import { NORMALLY_YIELDS, chainYieldRefused } from '../../src/domain/chainYield.js';
+import { chainLineShown } from '../../src/domain/display/supplyShown.js';
 import { chainAsShown } from '../../src/domain/display/chainStateShown.js';
 import { chainOutputsOnCard } from '../../src/domain/display/economicsCrisisMarks.js'; import { chainCardUnderCrisis } from '../../src/domain/display/chainUnderCrisis.js';
 
@@ -32,9 +33,11 @@ beforeAll(() => {
     // (chainStateShown.js :: outputsShown) withholds the outputs a missing input leaves: four towns of the sample
     // (yield-label-2, -9, -17, -20: the leather and cloth chains) print a card with no outputs and so no header. The count
     // reads the outputs the card prints, as the card reads them; the claim (one word per card, by the card's refusal) holds.
-    const chains = (s.economicState?.activeChains || []).map((c) => chainCardUnderCrisis(s, c, chainAsShown(c, s)))
-      .filter((c) => chainOutputsOnCard(c, s).length > 0);
-    ROWS.push({ seed, text: container.textContent || '', refused: chains.filter((c) => chainYieldRefused(c)).length, whole: chains.filter((c) => !chainYieldRefused(c)).length, services: (s.economicState.institutionalServices || []).filter((x) => x.output).length }); // row 593: a service's output is labelled too
+    // re-aimed 2026-12-24: a card that works on used-up ground makes its goods, so only one that stands still says "Normally yields"
+    const chains = (s.economicState?.activeChains || []).map((c) => ({ card: chainCardUnderCrisis(s, c, chainAsShown(c, s)), still: chainLineShown(s, c).state === 'stopped' }))
+      .filter((c) => chainOutputsOnCard(c.card, s).length > 0);
+    const refuses = (c) => c.still && chainYieldRefused(c.card);
+    ROWS.push({ seed, text: container.textContent || '', atWork: chains.filter((c) => !c.still && chainYieldRefused(c.card)).length, refused: chains.filter(refuses).length, whole: chains.filter((c) => !refuses(c)).length, services: (s.economicState.institutionalServices || []).filter((x) => x.output).length }); // row 593: a service's output is labelled too
     cleanup();
   }
 }, 600000);
@@ -44,7 +47,8 @@ describe('item 3′: the chain card labels a refused chain\'s outputs as what it
   test('one "Normally yields" per refused chain, one "Outputs" per chain that yields', () => {
     const offenders = ROWS.filter((r) => countOf(r.text, NORMALLY_YIELDS) !== r.refused || countOf(r.text, 'Outputs') !== r.whole + r.services)
       .map((r) => `${r.seed}: yields ${countOf(r.text, NORMALLY_YIELDS)}/${r.refused}, outputs ${countOf(r.text, 'Outputs')}/${r.whole + r.services}`);
-    expect(ROWS.reduce((n, r) => n + r.refused, 0), 'no refused chain in the sample').toBeGreaterThan(5);
+    expect(ROWS.reduce((n, r) => n + r.refused, 0), 'no chain that stands still in the sample').toBeGreaterThan(0);
+    expect(ROWS.reduce((n, r) => n + r.atWork, 0), 'no chain at work on used-up ground in the sample').toBeGreaterThan(5);
     expect(offenders).toEqual([]);
   });
 });

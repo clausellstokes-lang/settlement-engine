@@ -4,6 +4,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { institutionalCatalog } from '../../../src/data/institutionalCatalog.js';
+import { HOUSE_NAMES_BY_CULTURE } from '../../../src/data/houseNamesByCulture.js';
 import { INSTITUTION_SERVICES } from '../../../src/data/institutionServices.js';
 import { institutionDisplayName, institutionHouseLabel, nameMarkPrinted } from '../../../src/domain/display/institutionDisplayName.js';
 import { institutionDisplayNameShownIn, institutionHouseLabelShownIn } from '../../../src/domain/display/institutionDisplayNameShown.js';
@@ -30,6 +31,12 @@ describe('row 336', () => {
       }
     }
     expect([institutionHouseLabelShownIn("Mages' guild", null), institutionDisplayNameShownIn("Mages' guild", null), houseNamePrinted("Mages' guild")]).toEqual([CURLED, CURLED, CURLED]);
+  });
+
+  it('and every name by a settlement\'s tradition', () => {
+    const own = [...new Set(Object.values(HOUSE_NAMES_BY_CULTURE).flatMap((row) => Object.values(row)))].filter((n) => n.includes("'"));
+    expect(own.length).toBeGreaterThan(40);
+    for (const name of own) expect(nameMarkPrinted(name)).toBe(name.replace(/'/g, '\u2019'));
   });
 
   it('a maker\'s own name is never changed', () => {

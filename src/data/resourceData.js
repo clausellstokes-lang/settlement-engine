@@ -25,7 +25,7 @@ export const RESOURCE_DATA = {
   },
   salt_flats: {
     label: "Salt Flats",
-    desc: "Salt pans on the coast, or salt in the ground inland. The settlement makes its own salt.",
+    desc: "Salt pans on the coast, or salt in the ground inland. With a salt works, the settlement makes its own salt.",
     commodities: ["salt"],
     instBoosts: { salt: 2.5, merchant: 1.2 },
     tradeGoods: ["Sea salt", "Salt for preservation"],
@@ -105,7 +105,7 @@ export const RESOURCE_DATA = {
   },
   hunting_grounds: {
     label: "Hunting Grounds",
-    desc: "Dense forest with deer, boar, and small game. It gives furs and meat.",
+    desc: "Wild country with deer, boar, and small game. It gives furs and meat.",
     // Wild game is not livestock. Keeping those vocabularies distinct prevents
     // a hunting ground from satisfying herd, dairy, and caravan-animal chains.
     commodities: ["game meat", "animal hides", "furs"],
@@ -117,7 +117,7 @@ export const RESOURCE_DATA = {
   },
   managed_forest: {
     label: "Managed Woodland",
-    desc: "Woodland cut with care, so it never runs out. It gives timber and charcoal.",
+    desc: "Woodland cut with care, so that it grows back. It gives timber and charcoal.",
     commodities: ["timber"],
     instBoosts: { sawmill: 1.8, carpenter: 1.6, charcoal: 1.5, smelter: 1.15 },
     tradeGoods: ["Milled timber", "Charcoal", "Hardwood beams"],
@@ -137,7 +137,7 @@ export const RESOURCE_DATA = {
   },
   ancient_grove: {
     label: "Ancient Grove",
-    desc: "Old forest that people hold sacred. It draws druids and pilgrims.",
+    desc: "Old trees that people hold sacred. They draw druids and pilgrims.",
     commodities: ["medicinal_herbs", "honey"],
     instBoosts: { druid: 2, church: 1.3, shrine: 1.6, magic: 1.2 },
     tradeGoods: ["Sacred wood", "Ritual components"],
@@ -147,7 +147,7 @@ export const RESOURCE_DATA = {
   },
   grain_fields: {
     label: "Extensive Grain Fields",
-    desc: "Wide farmland that grows far more wheat, barley, and oats than the settlement needs.",
+    desc: "Wide farmland that grows wheat, barley, and oats.",
     commodities: ["grain", "flour"],
     instBoosts: { granar: 1.8, mill: 1.6, market: 1.3, farm: 1.5 },
     tradeGoods: ["Grain surplus", "Milled flour", "Bulk food exports"],
@@ -191,7 +191,7 @@ export const RESOURCE_DATA = {
   },
   stone_quarry: {
     label: "Stone quarry",
-    desc: "Limestone, granite, or sandstone that is easy to reach. Building costs less here.",
+    desc: "Limestone, granite, or sandstone that is easy to reach, good for building.",
     commodities: ["stone"],
     instBoosts: { mason: 1.8, quarry: 2.5, stonemason: 1.6 },
     tradeGoods: ["Quarried stone", "Building materials"],

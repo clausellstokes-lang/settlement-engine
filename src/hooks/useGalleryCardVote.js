@@ -3,7 +3,7 @@
  * maker"; NEW WORDS 3, the second pass's rows 107 and 121). One behaviour: the press likes that settlement and moves its count,
  * a failure is told under the card that was pressed (`failedId`), and a signed-out press opens the sign-in.
  */
-import { useCallback, useState } from 'react';
+import { useCallback, useState } from 'react'; import { usedTool } from '../lib/usage.js';
 import { toggleGalleryVote } from '../lib/gallery.js';
 import { useStore } from '../store/index.js';
 
@@ -21,10 +21,10 @@ export function useGalleryCardVote(setItems) {
     setBusyId(item.id);
     setFailedId(null);
     try {
-      const result = await toggleGalleryVote(item.id);
+      const result = await toggleGalleryVote(item.id); usedTool('shared_page', 'liked');
       setItems((rows) => rows.map((row) => (row.id === item.id ? { ...row, netVotes: result.netVotes, voted: result.voted } : row)));
     } catch {
-      setFailedId(item.id);
+      setFailedId(item.id); usedTool('shared_page', 'failed');
     } finally {
       setBusyId(null);
     }

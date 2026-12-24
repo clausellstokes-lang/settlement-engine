@@ -207,8 +207,13 @@ describe('X-51: one Tonight sheet', () => {
   test('arm (d) holds by identity: a wrong temperament, or the temperament said as a want, is red', () => {
     // RE-KEYED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a): nobody of the sixty is voiced by temperament now; x51-tonight-112 is the
     // lowest of the family that voices one, born beside the sixty at its own size and culture (was x51-tonight-51).
+    // RE-KEYED 2026-12-24 (the goals' new words are short enough to voice): its ruler now voices a goal, and nobody of the family's
+    // first 700 is voiced by temperament. The same ruler, who keeps no secret, is read here without the goal.
     const seed = 'x51-tonight-112';
     const settlement = generateSettlementPipeline({ settType: TIERS[112 % TIERS.length], culture: CULTURES[112 % CULTURES.length] }, null, { seed, customContent: {} });
+    const ruler = composeTonightSheet(settlement).people.find((p) => p.why === 'seat');
+    expect(ruler.says).toBe('want');
+    settlement.npcs.find((n) => n.name === ruler.name).goal = null;
     const row = { seed, settlement, sheet: composeTonightSheet(settlement) };
     const voiced = row.sheet.people.find((p) => p.says === 'temperament');
     expect(voiced, 'x51-tonight-112 voices no one by temperament').toBeTruthy();

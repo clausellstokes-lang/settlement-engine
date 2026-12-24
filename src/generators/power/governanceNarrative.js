@@ -572,8 +572,7 @@ const buildSlaveRevoltNarrative = (institutionNames) => {
   return (
     `The revolt began ${revoltOrigin} and has not been put down. ` +
     'Those in charge were slow to act, because nobody wanted to admit how organized the rebels were. ' +
-    "The rebels' buildings are marked, and parts of the settlement are contested. " + // TAIL-POWERS-4 (21621): a thorp has no streets
-    'In public, those in charge say it is being handled; in private, they are scrambling.'
+    "The rebels' buildings are marked, and parts of the settlement are contested." // TAIL-POWERS-4 (21621): a thorp has no streets
   );
 };
 

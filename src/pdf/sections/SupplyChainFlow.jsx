@@ -17,10 +17,9 @@ import { tokenCase } from '../../domain/display/labelCase.js';
 import { institutionDisplayName, nameMarkPrinted } from '../../domain/display/institutionDisplayName.js';
 import { chainHousesOf, chainSourceOf } from '../../domain/display/chainHouses.js';
 import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js'; // SPELLING 5 (E): a good's printed name, at the print site
-import { NORMALLY_YIELDS, chainYieldRefused } from '../../domain/chainYield.js';
 import { chainPrintName } from '../../domain/display/chainPrintName.js';
 import { chainOutputsOnCard } from '../../domain/display/economicsCrisisMarks.js'; // LEFT-PDF L2: the tab card's outputs
-import { chainLineShown, supplyInkOf } from '../../domain/display/supplyShown.js';
+import { chainLineShown, supplyInkOf, yieldLabelOf } from '../../domain/display/supplyShown.js';
 import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 31: the print in the order of its page
 import { printedGroupingOf } from '../../data/categoryVocabulary.js'; // LISTS W2: a chain's need as printed
 
@@ -65,8 +64,8 @@ export function EntryBlock({ name, state = '', facts = [], children }) {
   );
 }
 
-/** @param {{ chain: any, word: string, mark: string | null, instNames: string[], town: any }} props the chain as the page's card renders it, and its state's word, or the crisis's mark in its place */
-function ChainRow({ chain, word, mark, instNames, town }) {
+/** @param {{ chain: any, word: string, mark: string | null, yieldsAs: string, instNames: string[], town: any }} props the chain as the page's card renders it, and its state's word, or the crisis's mark in its place; `yieldsAs` the label over its outputs */
+function ChainRow({ chain, word, mark, yieldsAs, instNames, town }) {
   const shown = chainPrintName(chain, town); // COHERENCE-AGREE-6 (F1): the name and the source print under the town's access
   const source = chainSourceOf(chain, shown); // R2-CODE-B round 3, ruling (d) (#804): no ground the record says is absent
   // The houses by the seam's house label, each once, handed the card and its town as the page's card is (PDF-2 item 1).
@@ -78,7 +77,7 @@ function ChainRow({ chain, word, mark, instNames, town }) {
       {mark ? <Text style={{ ...type.body, fontSize: pt['9'], fontStyle: 'italic' }}>{safe(mark)}</Text> : null}
       <FactLine label="From" value={source ? `${printedName(goodNamePrinted(printedName(source)))}${chain.resourceDepleted ? ' (depleted)' : ''}` : ''} />
       <FactLine label="Via" value={houses.join(', ')} />
-      <FactLine label={chainYieldRefused(chain) ? NORMALLY_YIELDS : 'Outputs'} value={outputs.join(', ')} />
+      <FactLine label={yieldsAs} value={outputs.join(', ')} />
     </EntryBlock>
   );
 }
@@ -91,7 +90,7 @@ function CategoryGroup({ needLabel, needKey, chains, instNames, town }) {
         {tokenCase(printedName(printedGroupingOf(safe(needLabel || needKey))))} ({chains.length})
       </Text>
       {chains.map((c, i) => (
-        <ChainRow key={c.chain.chainId || i} chain={c.chain} word={c.word} mark={c.mark} instNames={instNames} town={town} />
+        <ChainRow key={c.chain.chainId || i} chain={c.chain} word={c.word} mark={c.mark} yieldsAs={yieldLabelOf(c)} instNames={instNames} town={town} />
       ))}
     </>
   );
@@ -121,7 +120,7 @@ export function SupplyChainFlow({ chains, instNames = [], tier = 'village', town
   return (
     <>
       {list.map((c, i) => (
-        <ChainRow key={c.chain.chainId || i} chain={c.chain} word={c.word} mark={c.mark} instNames={instNames} town={town} />
+        <ChainRow key={c.chain.chainId || i} chain={c.chain} word={c.word} mark={c.mark} yieldsAs={yieldLabelOf(c)} instNames={instNames} town={town} />
       ))}
     </>
   );

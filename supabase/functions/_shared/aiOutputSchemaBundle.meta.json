@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-24T14:37:36.168Z",
+  "generatedAt": "2026-12-24T23:45:38.821Z",
   "entry": "src/domain/aiOutputSchema.js",
-  "sourceHash": "7e5fde854411e6e4",
+  "sourceHash": "e335fde6565d40b0",
   "inputs": [
     "node_modules/immer/dist/immer.mjs",
     "node_modules/seedrandom/seedrandom.js",

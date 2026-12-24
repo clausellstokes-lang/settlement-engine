@@ -49,6 +49,6 @@ describe('V11: the exports name a nearby resource by the catalogue\'s label', ()
   });
   test('the PDF\'s nearby tags read the same table', () => {
     const src = readFileSync(join(ROOT, 'src/pdf/sections/ResourcesProduction.jsx'), 'utf8');
-    expect(src).toMatch(/Object\.hasOwn\(RESOURCE_DISPLAY_LABELS, it\) \? RESOURCE_DISPLAY_LABELS\[it\]/);
+    expect(src).toMatch(/Object\.hasOwn\(RESOURCE_DISPLAY_LABELS, it\) \? resourceDisplayName\(it\)/);
   });
 });

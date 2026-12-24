@@ -28,11 +28,11 @@ export const COMPENDIUM_DATA = Object.freeze({
       {"id":"trade_connectivity","label":"Trade connectivity","description":"How well the settlement is tied to trade routes, and how freely goods come and go."},
       {"id":"healing_capacity","label":"Healing capacity","description":"How well its healers and temples can treat wounds and sickness."},
       {"id":"defense_readiness","label":"Defence readiness","description":"How well the settlement could withstand an attack, with the walls, garrison and militia it has."},
-      {"id":"criminal_opportunity","label":"Criminal opportunity","description":"How much room the settlement leaves for crime. Its marks run from negligible to rampant."},
+      {"id":"criminal_opportunity","label":"Criminal opportunity","description":"How much room the settlement leaves for crime. Its marks, from least to most, are negligible, contained, elevated, acute and rampant."},
       {"id":"religious_authority","label":"Religious authority","description":"How much say religion has in how the settlement is ruled and how its people live."},
       {"id":"housing_pressure","label":"Housing","description":"Whether there are homes enough for its people. Many newcomers at once crowd them."},
       {"id":"infrastructure_condition","label":"Infrastructure condition","description":"The state of its roads, bridges, walls and public works."},
-      {"id":"magical_stability","label":"Magical stability","description":"How steady its magic is. Much practice, and a power that oversees it, keep it so. Where there is no magic, a settlement’s page leaves this one out."},
+      {"id":"magical_stability","label":"Magical stability","description":"How steady its magic is. Much practice, and a power that oversees it, keep it so. In a world without magic, a settlement’s page leaves this one out."},
       {"id":"social_trust","label":"Social trust","description":"How far people trust one another and those who lead them. It frays under hardship, quarrels and betrayal."},
       {"id":"economic_capacity","label":"Economic capacity","description":"How strong its economy is, and on how many trades it rests."},
       {"id":"law_order","label":"Law & order","description":"How firmly the law holds from day to day. A court and a watch raise it, and crime lowers it."}
@@ -68,22 +68,27 @@ export const COMPENDIUM_DATA = Object.freeze({
     "count": 7
   },
   "bandLadders": [
-    {"id":"prosperity","concept":"Prosperity","blurb":"How well off a settlement is. It is not set by hand: it follows from the trade route, the Economy priority, the trades and crafts, food, safety, and any crisis.","tab":"economy","anchor":"economy","levels":[{"name":"Struggling","reading":"Chronically short. Basic needs are met unevenly and any shock is felt at once."},{"name":"Poor","reading":"Getting by. Essentials are covered but there is no surplus to build with or trade on."},{"name":"Moderate","reading":"Steady and ordinary. The settlement supports itself with a thin margin to spare."},{"name":"Comfortable","reading":"Reliable surplus. Trade and craft carry it well past subsistence, and reserves exist."},{"name":"Prosperous","reading":"Visibly well off. Surplus funds its institutions and defences across a broad web of trade."},{"name":"Wealthy","reading":"Abundant. The settlement commands wide trade and reserves deep enough to outlast most crises."}]},
+    {"id":"prosperity","concept":"Prosperity","blurb":"How well off a settlement is. It is not set by hand: it follows from the trade route, the regional threat, what the settlement sells and what it lacks, food, crime, and most crises. The Economy, Magic and Military priorities count too.","tab":"economy","anchor":"economy","levels":[{"name":"Struggling","reading":"Basic needs are met unevenly, and any shock is felt at once. A siege or a famine brings any settlement down to this."},{"name":"Poor","reading":"Getting by. Little is left to build with."},{"name":"Moderate","reading":"Steady and ordinary. The settlement supports itself with a thin margin to spare."},{"name":"Comfortable","reading":"Reliable surplus. Trade and craft carry it well past subsistence, and reserves exist."},{"name":"Prosperous","reading":"Visibly well off. Surplus funds its institutions and defences across a broad web of trade."},{"name":"Wealthy","reading":"Abundant. The settlement commands wide trade and has coin to spare."}]},
     {"id":"priority","concept":"Priorities","blurb":"The five priorities (economy, military, magic, religion, and crime) run from 5 to 95. Each says how much that side of life shapes a settlement. Magic also sets how much magic there is in the world.","tab":"power","anchor":"class-priorities","levels":[{"name":"Very low","reading":"Up to 15. Its institutions are unlikely, and it leaves little mark."},{"name":"Low","reading":"Up to 35. A few of its institutions may stand, but it does not steer the settlement."},{"name":"Medium","reading":"Up to 65. An ordinary part, and where every priority starts."},{"name":"High","reading":"Up to 85. A strong part: its institutions are expected, and leave their mark."},{"name":"Very high","reading":"Above 85. The leading part: its institutions stand in force and can define the settlement’s character."}]},
-    {"id":"chain-status","concept":"Supply chains","blurb":"Each supply chain on a settlement’s Economics page carries one of these words.","tab":"economy","anchor":"economy","levels":[{"name":"Magically sustained","reading":"Magic makes up for what the chain lacks."},{"name":"Running","reading":"The chain has all it needs."},{"name":"Short of a good","reading":"The chain has some of the good it needs, but too little."},{"name":"Stopped for lack of a good","reading":"The chain has none of the good it needs, so no work is done."},{"name":"Trade dependent","reading":"The chain works on a good that is brought in from outside."},{"name":"Transit","reading":"The goods pass through the settlement and are not made here."}]},
+    {"id":"chain-status","concept":"Supply chains","blurb":"Most supply chains on a settlement’s Economics page carry one of these words. Where a crisis has stopped or curtailed one, or made its goods scarce, the page says that instead.","tab":"economy","anchor":"economy","levels":[{"name":"Magically sustained","reading":"Magic makes up for what the chain lacks."},{"name":"Running","reading":"The chain has enough of what it needs."},{"name":"Short of a good","reading":"The chain has some of the good it needs, but too little."},{"name":"Stopped for lack of a good","reading":"The chain has next to none of the good it needs, so no work is done."},{"name":"Trade dependent","reading":"The chain works on a good that comes mostly from outside."},{"name":"Transit","reading":"The goods pass through the settlement and are not made here."}]},
     {"id":"coherence","concept":"Outlook","blurb":"Whether a settlement can survive as it stands. Its Outlook page gives the reasons.","tab":"economy","anchor":"economy","levels":[{"name":"Viable","reading":"Nothing critical stands in its way."},{"name":"Not viable","reading":"At least one critical issue threatens its survival."}]},
-    {"id":"food-security","concept":"Food security","blurb":"How well a settlement is fed: what it grows, what it brings in and what magic adds, against what it needs. A famine or a severe shortage holds prosperity down, however strong the trade.","tab":"economy","anchor":"economy","levels":[{"name":"Surplus","reading":"It grows over 40% more than it eats, which softens a bad season."},{"name":"Secure","reading":"It has the food it needs, grown here or brought in."},{"name":"Pressured","reading":"Up to 15% of its food is missing, even with what is brought in. A bad season would bite."},{"name":"Import-dependent","reading":"Up to 40% of its food is missing. It needs more from outside than it gets."},{"name":"Deficit","reading":"More than 40% of its food is missing, or more than 15% where nothing can be brought in. It cannot feed its people."},{"name":"Active famine","reading":"Food has failed outright."}]},
-    {"id":"stability","concept":"Health","blurb":"Every settlement you save has one word for its health. It weighs five things: crime, prosperity, the ruler’s legitimacy, defence against the dangers of the region, and food. The weakest counts most. A crisis lowers it, and no settlement in a crisis is Stable.","tab":"stress","anchor":"stress","levels":[{"name":"Stable","reading":"It takes a blow without falling into crisis."},{"name":"Strained","reading":"It holds, but it is stretched. A bad season would hurt."},{"name":"Vulnerable","reading":"One real shock away from failure."},{"name":"Critical","reading":"Already failing."}]},
+    {"id":"food-security","concept":"Food security","blurb":"How well a settlement is fed: what it grows, what it brings in and what magic adds, against what it needs. A famine or a severe shortage holds prosperity down, however strong the trade.","tab":"economy","anchor":"economy","levels":[{"name":"Surplus","reading":"It grows over 40% more than it eats, which softens a bad season."},{"name":"Secure","reading":"It has the food it needs, grown here or brought in."},{"name":"Pressured","reading":"Up to 15% of its food is missing, even with what is brought in. A bad season would bite."},{"name":"Import-dependent","reading":"Up to 40% of its food is missing. It needs more from outside than it gets."},{"name":"Deficit","reading":"More than 40% of its food is missing, or more than 15% where nothing can be brought in. It cannot feed its people."},{"name":"Active famine","reading":"Its largest source of food has failed."}]},
+    {"id":"resource-exploitation","concept":"Resource exploitation","blurb":"How far a settlement works each of its resources.","tab":"economy","anchor":"economy","levels":[{"name":"Unexploited","reading":"Nobody here works the resource."},{"name":"Partially exploited","reading":"The resource is worked, but more could be made of it."},{"name":"Fully exploited","reading":"The institutions here make all they can of the resource."},{"name":"Failed this year","reading":"The source of food that failed in the famine."}]},
+    {"id":"stability","concept":"Health","blurb":"In the Library every settlement has one word for its health. It weighs five things: crime, prosperity, the ruler’s legitimacy, defence against the dangers of the region, and food. The weakest counts most. A crisis lowers it, and no settlement in a crisis is Stable.","tab":"stress","anchor":"stress","levels":[{"name":"Stable","reading":"It takes a blow without falling into crisis."},{"name":"Strained","reading":"It holds, but it is stretched. A bad season would hurt."},{"name":"Vulnerable","reading":"One real shock away from failure."},{"name":"Critical","reading":"Already failing."}]},
     {"id":"strain","concept":"Foundations","blurb":"The things a settlement stands on, as its Foundations page shows them. Most carry one of these five marks; food security, public legitimacy and criminal opportunity have marks of their own.","tab":"stress","anchor":"stress","levels":[{"name":"Strong","reading":"It has something to spare."},{"name":"Adequate","reading":"It is enough, with little to spare."},{"name":"Strained","reading":"It still holds, but a shock would hurt."},{"name":"Critical","reading":"It is close to failing."},{"name":"Collapsed","reading":"It has failed."}]},
     {"id":"severity","concept":"Severity","blurb":"How hard a crisis strikes when you bring it on a settlement.","tab":"stress","anchor":"stress","levels":[{"name":"Minor","reading":"A strain the settlement can carry."},{"name":"Moderate","reading":"A serious crisis."},{"name":"Severe","reading":"A crisis that touches every part of life."}]},
     {"id":"magnitude","concept":"Grain relief","blurb":"How much of its spare grain a settlement sends when you have it help a neighbour.","tab":"stress","anchor":"stress","levels":[{"name":"Token","reading":"A quarter."},{"name":"Measured","reading":"Half."},{"name":"Generous","reading":"Most of it."}]},
-    {"id":"safety","concept":"Safety","blurb":"How safe daily life is: how strong the law is against the criminals. In a crisis the word can be the crisis’s own, such as Tense or Quarantined.","tab":"stress","anchor":"stress","levels":[{"name":"Very safe","reading":"The law is far stronger than the criminals."},{"name":"Safe","reading":"The law has the upper hand, and crime is kept down."},{"name":"Moderate","reading":"The law is present, and so is crime."},{"name":"Unsafe","reading":"Crime outruns the law."},{"name":"Dangerous","reading":"Organized crime has overwhelmed the watch."}]},
+    {"id":"safety","concept":"Safety","blurb":"How safe daily life is: how strong the law is against the criminals. In a crisis the word can be the crisis’s own, such as Tense or Quarantined. Where the garrison keeps order and takes its own cut for it, the word is Controlled.","tab":"stress","anchor":"stress","levels":[{"name":"Very safe","reading":"The law is far stronger than the criminals."},{"name":"Safe","reading":"The law has the upper hand, and crime is kept down."},{"name":"Moderate","reading":"The law is present, and so is crime."},{"name":"Unsafe","reading":"Crime outruns the law."},{"name":"Dangerous","reading":"Organized crime has overwhelmed the watch."}]},
     {"id":"defense-readiness","concept":"Defence","blurb":"How ready a settlement is for each of five threats: beasts and monsters, invasion and war, internal security, economic survival, and disasters and famine.","tab":"stress","anchor":"stress","levels":[{"name":"Strong","reading":"Well covered."},{"name":"Adequate","reading":"Covered, with little to spare."},{"name":"Weak","reading":"Thinly covered. A real threat would strain it."},{"name":"Very weak","reading":"As good as uncovered."}]},
     {"id":"legitimacy","concept":"Public legitimacy","blurb":"How far the people accept whoever rules, out of 100. It is built from prosperity, safety, defence and food, and it falls when other powers outrank the one that rules.","tab":"power","anchor":"power","levels":[{"name":"Endorsed","reading":"75 or more. The people stand behind whoever rules, and crime finds little room."},{"name":"Approved","reading":"60 to 74. The rulers are accepted, and a little stronger for it."},{"name":"Tolerated","reading":"45 to 59. People put up with the rulers, and no more."},{"name":"Contested","reading":"30 to 44. Acceptance is fraying: the rulers weaken, and crime gains ground."},{"name":"Legitimacy crisis","reading":"Below 30. The people no longer follow the rulers. The government can break apart, and crime moves in."}]},
     {"id":"capture","concept":"Crime and the hall","blurb":"How far criminals have a hold on whoever rules.","tab":"power","anchor":"power","levels":[{"name":"Not in criminal hands","reading":"Nobody who rules works for the criminals."},{"name":"Fighting the criminals","reading":"The criminals work against the rulers, and the rulers are ahead."},{"name":"Living with the criminals","reading":"The rulers let most of the crime go, and one of the lesser among them may serve the criminals."},{"name":"Partly in criminal hands","reading":"The head of those who rule, or the two next in rank, work for the criminals, or the rulers are criminals themselves."},{"name":"Run by the criminals","reading":"The head of those who rule and the second in rank work for the criminals, who give the orders."}]},
+    {"id":"power-strength","concept":"How strong a power is","blurb":"On a settlement’s Power page the power in the seat and its contenders carry one of these words. It follows from the power’s share, which stands there as a percentage.","tab":"power","anchor":"class-how-strong-a-power-is","levels":[{"name":"Dominant","reading":"35% or more. Only one power can be Dominant: a second one that large is called Strong, and so are two that tie."},{"name":"Strong","reading":"25% or more."},{"name":"Significant","reading":"18% or more."},{"name":"Minor","reading":"10% or more."},{"name":"Suppressed","reading":"Less than 10%."}]},
+    {"id":"contenders","concept":"The seat and its contenders","blurb":"The power that rules a settlement and up to three others that might take its place, as its Power page shows them. Organized Crime is never among the three.","tab":"power","anchor":"class-the-seat-and-its-contenders","levels":[{"name":"Contender","reading":"It might take the seat, and nothing binds it to the power that rules."},{"name":"Could contend","reading":"It might take the seat too, but it is bound to the power that rules, works with it or stands under it."}]},
     {"id":"pantheon-rank","concept":"A god’s rank","blurb":"It rises and falls with the number of settlements that have the god as their patron.","tab":"arcane","anchor":"faith","levels":[{"name":"Cult","reading":"One settlement or none. It has little authority."},{"name":"Minor","reading":"Two or three settlements. It gives religion some authority."},{"name":"Major","reading":"Four or more settlements. It gives religion great authority, and can make the law on magic stricter."}]},
     {"id":"magic-level","concept":"Magic level","blurb":"How much magic there is in the world. It follows from the Magic priority, and shapes how easy magic is to come by, what the law says of it, and its risk.","tab":"arcane","anchor":"magic","levels":[{"name":"None","reading":"There is no magic in the world."},{"name":"Low","reading":"Magic priority up to 25. Magic is rare and limited."},{"name":"Medium","reading":"Magic priority up to 65. Magic is an everyday presence."},{"name":"High","reading":"Magic priority above 65. Magic is everywhere."}]},
-    {"id":"magic-legality","concept":"Magic legality","blurb":"How the law treats magic. The more magic there is, the looser the law; a strong temple makes it stricter, and strong mages looser.","tab":"arcane","anchor":"magic","levels":[{"name":"Forbidden","reading":"Magic is outlawed; practising it is a crime."},{"name":"Restricted","reading":"Magic is tightly controlled, permitted only in narrow licensed forms."},{"name":"Regulated","reading":"Magic is legal but overseen, with rules on who may practise and how."},{"name":"Tolerated","reading":"Magic is accepted as an ordinary part of life."},{"name":"Celebrated","reading":"Magic is embraced and openly honoured."}]}
+    {"id":"magic-rows","concept":"Magic in a settlement","blurb":"Four rows of a settlement’s Magic page.","tab":"arcane","anchor":"magic","levels":[{"name":"Availability","reading":"How easy magic is to come by."},{"name":"Control","reading":"Who oversees magic. “Guild” is a great power of mages, “Divided” each institution of magic by itself, and “None” nobody."},{"name":"Religion","reading":"How the faith here looks on magic."},{"name":"Risk","reading":"How dangerous magic is."}]},
+    {"id":"magic-legality","concept":"Magic legality","blurb":"How the law treats magic. The more magic there is, the looser the law; a strong temple makes it stricter, and strong mages looser.","tab":"arcane","anchor":"magic","levels":[{"name":"Forbidden","reading":"Magic is outlawed; practising it is a crime."},{"name":"Restricted","reading":"Magic is tightly controlled, permitted only in narrow licensed forms."},{"name":"Regulated","reading":"Magic is legal but overseen, with rules on who may practise and how."},{"name":"Tolerated","reading":"Magic is accepted as an ordinary part of life."},{"name":"Celebrated","reading":"Magic is embraced and openly honoured."}]},
+    {"id":"magic-reliance","concept":"Reliance on magic","blurb":"How much in a settlement would fail without magic.","tab":"arcane","anchor":"magic","levels":[{"name":"None","reading":"No mage works here, and nothing depends on magic."},{"name":"Present","reading":"Somebody works magic, but nothing depends on it."},{"name":"Relied upon","reading":"Something depends on magic, such as the magical services or part of the food."},{"name":"Integral","reading":"Somebody works magic, and more depends on it than their own services. Where the magic level is High, any one thing is enough."}]}
   ],
   "operations": {
     "count": 158,
@@ -501,6 +506,98 @@ export const COMPENDIUM_DATA = Object.freeze({
     },
     "entries": []
   },
+  "crisisPrices": {
+    "famine": [
+      ["Costs more","Animal feed, bread, cheese, fish, flour, grain, meat, loans and others"],
+      ["Costs less","Baths, goods made to order, labourers, shows, builders, companionship, games, rooms"]
+    ],
+    "indebted": [
+      ["Costs more","Loans, auctions, forged papers, mending, notaries, pawnbrokers, safe houses, smugglers"],
+      ["Costs less","Builders, goods made to order, labourers, meals, shows, specialists, teachers"]
+    ],
+    "infiltrated": [],
+    "insurgency": [
+      ["Costs more","Forged papers, guards, mercenaries, safe houses, secret messages, secrets, assassins, escorts and others"],
+      ["Costs less","Builders, rooms, shows"]
+    ],
+    "mass_migration": [
+      ["When people arrive","Costs more: bread, cheese, firewood, fish, flour, grain, meat, builders and others. Costs less: labourers."],
+      ["When people leave","Costs more: animals for hire, auctions, escorts, freight, guards, labourers, notaries, passage and others. Costs less: builders, rooms."]
+    ],
+    "monster_pressure": [
+      ["Costs more","Arms, escorts, guards, insurance, mercenaries, monster hunters, animals for hire, enchanting and others"],
+      ["Costs less","Pilgrimage, rooms, shows"]
+    ],
+    "occupied": [
+      ["Costs more","Ale, bread, flour, grain, meat, forged papers, interpreters, permits and others"],
+      ["Costs less","Shows"],
+      ["Stops","Mercenaries, weapons training"]
+    ],
+    "plague_onset": [
+      ["Costs more","Herbal remedies, herbs, linen, burials, healers, child care, guards, labourers and others"],
+      ["Costs less","Baths, companionship, games, pilgrimage, rooms, shows, passage, stabling and others"]
+    ],
+    "politically_fractured": [
+      ["Costs more","Mediators, secrets, guards, loans, mercenaries, messengers, notaries, permits and others"],
+      ["Costs less","Builders"]
+    ],
+    "recently_betrayed": [
+      ["Costs more","Notaries, secret messages, secrets, dream magic, guards, loans, mediators, safekeeping and others"],
+      ["Costs less","Rooms"]
+    ],
+    "religious_conversion": [
+      ["Costs more","Builders, forged papers, mediators, notaries, printing, safe houses, scribes, secrets and others"],
+      ["Costs less","Pilgrimage"]
+    ],
+    "slave_revolt": [
+      ["Costs more","Forged papers, guards, labourers, mercenaries, safe houses, burials, escorts, healers and others"],
+      ["Costs less","Pilgrimage, rooms, shows"],
+      ["Stops","Slavers"]
+    ],
+    "succession_void": [
+      ["Costs more","Guards, mercenaries, secrets, assassins, loans, mediators, messengers, notaries and others"],
+      ["Costs less","Builders, letters of credit"]
+    ],
+    "under_siege": [
+      ["Costs more","Bread, charcoal, coal, firewood, fish, flour, grain, meat and others"],
+      ["Costs less","Brokers, rooms, stabling"],
+      ["Stops","Animals for hire, escorts, freight, insurance, letters of credit, messengers, passage, pilgrimage"]
+    ],
+    "wartime": [
+      ["Costs more","Arms, herbs, iron, iron ore, linen, tools, animals for hire, escorts and others"],
+      ["Costs less","Pilgrimage, shows"]
+    ]
+  },
+  "landText": "What the land around a settlement gives. An abundant resource gives half as much again as an ordinary one; a depleted one gives at most a quarter as much, and nothing of it is sold.",
+  "ties": [
+    {"id":"mil_crim_suppression","label":"Active suppression","reading":"One is out to break the other’s criminal business, and the other fights back."},
+    {"id":"mag_crim_market","label":"Arcane supplier","reading":"One makes magical goods and false papers in secret, for a criminal business."},
+    {"id":"econ_crim_blur","label":"Commercial complicity","reading":"An honest trader lends a criminal a good name, and both profit."},
+    {"id":"mil_crim_corruption","label":"Corrupt arrangement","reading":"One is paid to look away."},
+    {"id":"conscience_counsel","label":"Counsel of conscience","reading":"One asks the other what is right."},
+    {"id":"family_complication","label":"Family complication","reading":"They are family, and it suits neither of them."},
+    {"id":"gov_econ_dependence","label":"Financial dependence","reading":"One governs on money borrowed from the other, and can’t cross them."},
+    {"id":"genuine_respect","label":"Genuine respect","reading":"They argue, and trust each other’s judgement."},
+    {"id":"rel_crim_fraud","label":"Institutional cover","reading":"A place of worship hides a criminal’s money."},
+    {"id":"gov_mil_friction","label":"Jurisdictional tension","reading":"Both claim the right to give the orders."},
+    {"id":"long_acquaintance","label":"Long acquaintance","reading":"They have known each other for years, and get on."},
+    {"id":"mentor_legacy","label":"Mentor and successor","reading":"One taught the other, or made their career."},
+    {"id":"money_on_account","label":"Money on account","reading":"One owes the other money, for goods or a loan."},
+    {"id":"mutual_leverage","label":"Mutual leverage","reading":"Each holds something over the other."},
+    {"id":"old_debt","label":"Outstanding debt","reading":"One owes the other a great deal, in favours or in coin."},
+    {"id":"patron_favour","label":"Patron and client","reading":"One does the favours, and the other owes loyalty for them."},
+    {"id":"wary_alliance","label":"Pragmatic alliance","reading":"They work together because fighting would cost both more."},
+    {"id":"peer_rivalry","label":"Professional rivalry","reading":"They want the same thing, and compete for it."},
+    {"id":"econ_crim_exploitation","label":"Protection arrangement","reading":"One pays the other to be left alone."},
+    {"id":"precedence_rivals","label":"Rivals for precedence","reading":"Both want the higher place in the same power."},
+    {"id":"rel_mil_crusader","label":"Sacred commission","reading":"One preaches, and the other enforces it."},
+    {"id":"secret_between","label":"A secret between them","reading":"One knows what the other keeps hidden, and has told nobody."},
+    {"id":"econ_mil_contract","label":"Security contract","reading":"One pays the other’s armed people to keep their goods safe."},
+    {"id":"shared_allegiance","label":"Shared allegiance","reading":"They stand for the same power."},
+    {"id":"shared_calling","label":"Shared calling","reading":"They do the same kind of work."},
+    {"id":"elder_counsel","label":"Trusted counsel","reading":"One comes to the other for advice."},
+    {"id":"bitter_history","label":"Unresolved history","reading":"They fell out long ago, and neither has forgiven it."}
+  ],
   "institutions": {
     "tierCount": 6,
     "entryCount": 519,

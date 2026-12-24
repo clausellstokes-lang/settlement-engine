@@ -103,7 +103,7 @@ as $$
                 when 'crisis' then 'none under_siege famine occupied politically_fractured indebted recently_betrayed infiltrated plague_onset succession_void monster_pressure insurgency religious_conversion slave_revolt wartime mass_migration'
                 when 'dearer' then 'none under_10 10_to_24 25_to_49 50_or_more'
                 when 'cheaper' then 'none under_10 10_to_24 25_to_49 50_or_more'
-                when 'top_price' then 'usual quarter_more half_more double triple'
+                when 'top_price' then 'less usual quarter_more half_more double triple'
                 when 'stopped' then 'none 1 2 3_to_5 6_or_more'
                 when 'short' then 'none 1 2 3_to_5 6_or_more'
                 when 'bought' then 'none 1 2 3_to_5 6_or_more'

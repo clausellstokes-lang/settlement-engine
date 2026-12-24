@@ -99,7 +99,7 @@ function buildReadme({ name, moduleId, journalFile }) {
     `In your world, create a Journal Entry, right-click it in the sidebar → **Import Data**, and select \`data/${journalFile}\` from this zip.`,
     '',
     '## Importing again after a change',
-    'Delete the journal entry this module imported (or its folder), then reload the world.',
+    'Export the settlement again and extract the new zip into `Data/modules/`, over the old one. In your world, delete the journal entry this module imported (or its folder), then reload the world.',
     '',
     'Foundry VTT v11 to v13. Plain journal pages; no game system needed.',
     '',

@@ -70,8 +70,7 @@ function statusLine(body) {
 /** Invoke an admin-actions edge action. Returns the data payload or throws. */
 async function callAdmin(body) {
   const { data, error } = await supabase.functions.invoke('admin-actions', { body });
-  if (error) throw error;
-  if (data?.error) throw new Error(data.error);
+  throwIfFailed(error || data?.error);
   return data;
 }
 
@@ -341,3 +340,4 @@ export default function SupportQueuePanel() {
   );
 }
 import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 176; at the end of the file, so no cited line moves
+import { throwIfFailed } from './failedCall.js';

@@ -131,11 +131,11 @@ test('the page, the search, the prints and every shared copy give one reason for
   }
 });
 
-test('"What changes" draws what costs more and what costs less as two parts of their own, before the pages that change, and no part where no price moved', () => {
+test('"What changes" draws what costs more and what costs less as two parts of their own, with no list of pages, and no part where no price moved', () => {
   const told = { added: ['A mill'], changed: ['Services'], removed: [], left: ['A line.'], warn: [], rulers: [], prices: [['Costs more', 'Bread, flour'], ['Costs less', 'Ale']] };
   const { container, rerender } = render(<WhatChanges told={told} />);
   const parts = [...container.querySelector('.tp-changes').children].map((part) => [...part.querySelectorAll('p')].map((p) => p.textContent));
-  expect(parts).toEqual([['Also added', 'A mill'], ['Costs more', 'Bread, flour'], ['Costs less', 'Ale'], ['Pages that change', 'Services'], ['What is left', 'A line.']]);
+  expect(parts).toEqual([['Also added', 'A mill'], ['Costs more', 'Bread, flour'], ['Costs less', 'Ale'], ['What is left', 'A line.']]);
   rerender(<WhatChanges told={{ ...told, prices: [] }} />);
   expect([container.querySelector('[data-town-prices]'), container.querySelector('[data-town-left]') !== null]).toEqual([null, true]);
 });

@@ -6,6 +6,8 @@
 import React, { act } from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+const used = vi.hoisted(() => vi.fn()); // one press, one count
+vi.mock('../../src/lib/usage.js', async (orig) => ({ ...(await orig()), usedTool: used }));
 
 const S = vi.hoisted(() => ({ phone: false, status: null, refuse: {}, hold: null, sent: [] }));
 vi.mock('../../src/hooks/useIsMobile.js', () => ({ default: () => S.phone }));
@@ -117,13 +119,17 @@ describe('what a press answers', () => {
   test('the copy mark says "Link copied" beside the address (201), and what to do where the browser refuses (208)', async () => {
     clip(async () => {});
     await mount(PUBLIC);
+    used.mockClear();
     await press(copyMark());
     expect(form().querySelector('.ms-address [role="status"]').textContent).toBe('Link copied');
+    expect(used.mock.calls).toEqual([['shared_page', 'maker_copied']]);
     cleanup();
     for (const refused of [async () => { throw new Error('no'); }, null]) {
       clip(refused);
       await mount(PUBLIC);
+      used.mockClear();
       await press(copyMark());
+      expect(used.mock.calls).toEqual([['shared_page', 'failed']]);
       expect(form().querySelector('.ms-address [role="alert"]').textContent).toBe('The link was not copied. Select it and copy it.');
       cleanup();
     }

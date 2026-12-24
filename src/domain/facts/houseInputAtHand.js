@@ -54,7 +54,7 @@ import { groundGives, groundOfFamily, groundsKeptOf, impliedGroundsOf, impliedGr
  * the DM sentence names it. `words` answer from a live resource; `food` names the food record's sources that answer the
  * input; `staple` says an imported share of the staple answers it; `route` says a connected trade route brings it
  * (caravans bring camels; grapes and glass sand come by any route, TAIL-DEFECON-R M-V).
- * @type {Readonly<Record<string, { words: ReadonlyArray<string>, noun: string, raw?: string, plural?: boolean, food?: ReadonlyArray<string>, staple?: boolean, route?: boolean }>>}
+ * @type {Readonly<Record<string, { words: ReadonlyArray<string>, noun: string, raw?: string, printed?: string, plural?: boolean, food?: ReadonlyArray<string>, staple?: boolean, route?: boolean }>>}
  */
 export const CHAIN_INPUTS = Object.freeze({
   wool: { words: ['wool'], noun: 'wool' },
@@ -79,7 +79,7 @@ export const CHAIN_INPUTS = Object.freeze({
   desertGlass: { words: ['glass sand', 'glass'], noun: 'glass sand', raw: 'glass sand', route: true },
   camelCaravan: { words: ['camel', 'camels', 'camel herds'], noun: 'camels', plural: true, route: true },
   oasisDate: { words: ['dates', 'date palms', 'oasis water'], noun: 'dates', plural: true },
-  mineralHot: { words: ['hot springs', 'hot springs mineral', 'healing waters'], noun: 'water from the hot springs', raw: 'mineral hot springs' },
+  mineralHot: { words: ['hot springs', 'hot springs mineral', 'healing waters'], noun: 'water from the hot springs', raw: 'mineral hot springs', printed: 'mineral springs' },
 });
 
 /**

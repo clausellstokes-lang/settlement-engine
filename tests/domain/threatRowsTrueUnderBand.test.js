@@ -51,8 +51,8 @@ describe('the seventh seat\'s cells: the contradicted sentence does not print, a
     ['rv2-calm-town-7', 'Beasts & Monsters', 'nobody organized to meet it', 'Active frontier, with walls and a watch to meet what comes.'], // 44 + 16: a watch stands
     // TAIL-CORPUS-DEF-5, RE-KEYED BY IDENTITY: 7509b3794 (UPKEEP-13 P4, the chair's ruling (3) of 2026-11-14, people.
     // milPerHead 1) holds rv2-calm-hamlet-1 (34 people) to Weak, where the contradicted clause is true and prints; the
-    // nearest town of the same shape that reads Strong behind a palisade and armed townsfolk is rv2-calm-hamlet-12 (88).
-    ['rv2-calm-hamlet-20', 'Invasion & War', 'not enough against an army', 'A palisade and armed townsfolk who know how to hold it.'], // 28: Strong
+    // nearest town of the same shape that reads Strong behind a palisade and armed citizens is rv2-calm-hamlet-12 (88).
+    ['rv2-calm-hamlet-20', 'Invasion & War', 'not enough against an army', 'A palisade and armed citizens who know how to hold it.'], // 28: Strong
   ];
   test("each cell's town: its twin prints and the contradicted sentence does not", () => {
     for (const [seed, label, cured, twin] of ROWS) {

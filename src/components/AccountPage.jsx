@@ -11,7 +11,7 @@
  * OUR per-category email opt-out (migration 126). A single normal Sign Out stays
  * at the page foot (OUR header chip has no sign-out row).
  */
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react'; import { usedTool } from '../lib/usage.js';
 import { useStore } from '../store/index.js';
 import { isSupportRole } from '../lib/staffEntitlements.js';
 import {
@@ -219,13 +219,13 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
     // (migration 195) is the law. Both read one shared vector file.
     setNameError(null);
     if (checkCivility(nameInput.trim()).blocked) {
-      setNameError(t('errors.civilityName'));
+      setNameError(t('errors.civilityName')); usedTool('account', 'refused');
       return;
     }
 
-    setNameSaving(true);
+    let named = false; setNameSaving(true);
     try {
-      await authService.updateDisplayName(nameInput.trim());
+      await authService.updateDisplayName(nameInput.trim()); usedTool('account', 'name_saved'); named = true;
       setEditingName(false);
       // Force refresh auth state
       const result = await authService.getSession();
@@ -247,7 +247,7 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
       // Previously console-only: the spinner stopped and the user was told
       // nothing at all. With a refusal line already on this row, there is no
       // reason left for a save failure to be invisible.
-      console.error('Failed to update name:', e);
+      console.error('Failed to update name:', e); if (!named) usedTool('account', 'failed');
       // The server's words are never printed: the page has its own line for each refusal it
       // knows (the civility guard of update_display_name), and one line for any other failure.
       setNameError(t(/can[’']t be used/.test(e?.message || '') ? 'errors.civilityName' : 'errors.namingFail'));

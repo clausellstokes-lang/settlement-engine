@@ -64,6 +64,22 @@ const RENAMED_HEADS = Object.freeze({
   'Palace/government complex': 'Palace and government complex', 'Small prison/stocks': 'Small prison and stocks',
   'Warden\u2019s Lodge': 'Warden\u2019s lodge', 'Weavers/Textile workers': 'Weavers and textile workers',
 });
+/**
+ * RE-AIMED 2026-12-24 (the names of resources): five resources print under a shorter name, and their group stands A to Z by the
+ * name printed. Each stored name on the left must be there; every other row, and the number of rows, is the stored one.
+ */
+const RENAMED_GROUNDS = Object.freeze({
+  'Hot springs / healing waters': 'Hot springs', 'Magical ley line node': 'Ley line', 'Mineral hot springs': 'Mineral springs',
+  'Oasis and water rights': 'Oasis', 'Strategic crossroads': 'Crossroads',
+});
+const withRenamedGrounds = (rows) => {
+  const from = rows.findIndex((r) => r.name === 'Ancient grove');
+  const to = rows.findIndex((r) => r.name === 'Strategic crossroads');
+  const group = rows.slice(from, to + 1);
+  expect(Object.keys(RENAMED_GROUNDS).filter((name) => !group.some((r) => r.name === name)), 'every renamed resource was stored').toEqual([]);
+  const now = group.map((r) => (Object.hasOwn(RENAMED_GROUNDS, r.name) ? { ...r, name: RENAMED_GROUNDS[r.name], text: RENAMED_GROUNDS[r.name] } : r));
+  return [...rows.slice(0, from), ...now.sort((a, b) => compareNames(a.name, b.name)), ...rows.slice(to + 1)];
+};
 const withRenamedHeads = (rows) => {
   const isHead = (r) => r.kind === 'button' && / services$/.test(r.name) && / allowed\u25b4$|\d allowed/.test(r.text);
   const at = rows.findIndex(isHead);
@@ -101,7 +117,7 @@ describe('Create, Advanced at a desk: the census of the form (50/51 as drawn; 38
       expect(EXPECTED[tier].opened.filter(isHelpRow).length).toBe(6);
       expect(census(container, { advanced: true })).toEqual(held(EXPECTED[tier].folded.filter((r) => !isHelpRow(r))));
       openSections(container, (b) => !notAChoice(b));
-      expect(census(container, { advanced: true })).toEqual(withRenamedHeads(held(EXPECTED[tier].opened.filter((r) => !isHelpRow(r)))));
+      expect(census(container, { advanced: true })).toEqual(withRenamedGrounds(withRenamedHeads(held(EXPECTED[tier].opened.filter((r) => !isHelpRow(r))))));
     });
   }
 });

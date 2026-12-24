@@ -31,8 +31,7 @@ import { crisisSummaryForSurface } from '../../domain/crisis/crisisSummaryVantag
 import { deriveProsperityPosture } from '../../domain/display/dossierViewModel.js'; import { outputInWords } from '../../domain/display/outputInWords.js';
 import { foodBlockShown } from '../../domain/display/foodCarrier.js'; // TAIL-EXPORTS-PDF batch 1
 import { tradeListsAsPrinted } from '../../domain/display/tradeListDisplay.js'; // TAIL-EXPORTS-PDF batch 1
-import { impliedGroundsOnPage } from '../../domain/facts/houseInputAtHand.js'; // LEFT-PDF L19: the grounds the Resources tab reads
-import { saidAbundant } from '../../domain/display/resourcesSaid.js';
+import { resourcesByState } from '../../domain/display/resourcesSaid.js';
 
 // Pull the human resource name off an exploitation chain entry (engine stores
 // it as `rawResource`; tolerate a few legacy shapes + bare strings).
@@ -385,21 +384,10 @@ export function resourcesSlice(active) {
     }
   }
 
-  // Split nearby resources into depleted vs abundant
+  // The nearby resources by their state, through the Resources page's own reader (resourcesSaid.js), each A to Z by the name
+  // printed, in the PDF and in the module alike (LISTS 168). The stored record is untouched.
   const allNearby = ra.nearbyResources || cfg.nearbyResources || [];
-  // LEFT-PDF L19 (BRIEF-LEFT, the sixth chair, 2026-11-17; BIRTH-3's P6 item 1; vetoable by the owner): THE LAND LIST
-  // READS WHAT THE RESOURCES TAB READS. The tab reads the grounds the houses prove off the stored record
-  // (`houseInputAtHand.js :: impliedGroundsOnPage`, BIRTH-2's BR4 (b) and BR5): a ground used up joins "Depleted" (and
-  // leaves the grounds of plenty), a ground a house proves there that the record's list does not hold is printed under the
-  // list's own title, never as "Abundant" (`nearbyProven`). The PDF printed the stored lists alone (172 towns of the
-  // census's 720 at e0242a12a). The stored record is untouched.
-  const implied = impliedGroundsOnPage(s);
-  const depletedSet = new Set([...(cfg.nearbyResourcesDepleted || []), ...implied.used]);
-  // each A to Z by the name printed, in the PDF and in the module alike (LISTS 168)
-  const depleted  = byGroundName([...allNearby.filter(k => depletedSet.has(k)), ...[...depletedSet].filter(k => !allNearby.includes(k))]);
-  const said      = saidAbundant(cfg, allNearby.filter(k => !depletedSet.has(k))); // the maker's word on which are abundant, as the tab reads it
-  const abundant  = byGroundName(said.abundant);
-  const proven    = byGroundName([...said.there, ...[...new Set(implied.there)].filter(k => !allNearby.includes(k))]);
+  const said = resourcesByState(s);
 
   return {
     terrain:            ra.terrain || null,
@@ -410,9 +398,9 @@ export function resourcesSlice(active) {
     chainRows,
     exploitationEntries: exploitationEntriesOf(s), // row 1516: what the PDF's Resource exploitation prints
     nearbyResources:    allNearby,
-    nearbyDepleted:     depleted,
-    nearbyAbundant:     abundant,
-    nearbyProven:       proven,   // LEFT-PDF L19: the grounds the houses prove, printed under no word of plenty
+    nearbyAbundant:     byGroundName(said.abundant),
+    nearbyAvailable:    byGroundName(said.available),
+    nearbyDepleted:     byGroundName(said.depleted),
     nearbyCustom:       cfg.nearbyResourcesCustom || [],   // §14 — gold-tint these
     availableCommodities: commoditiesListed(s).map((c) => c.label), // the raw commodities, as the tab lists them
     // resourceAnalysis emits exports/gaps/priorityNotes (resourceGenerator); the
@@ -467,7 +455,7 @@ import { humanize as humanizeGround, label as groundLabel } from './format.js';
 
 /** Nearby grounds A to Z by the name both exports print. @param {string[]} keys @returns {string[]} */
 function byGroundName(keys) {
-  return orderByName(keys, (k) => (Object.hasOwn(RESOURCE_DISPLAY_LABELS, k) ? /** @type {Record<string, string>} */ (RESOURCE_DISPLAY_LABELS)[k] : humanizeGround(goodNamePrinted(groundLabel(k)))));
+  return orderByName(keys, (k) => (Object.hasOwn(RESOURCE_DISPLAY_LABELS, k) ? resourceDisplayName(k) : humanizeGround(goodNamePrinted(groundLabel(k)))));
 }
 import { fullCardWordUnderSiege } from '../../domain/display/economicsCrisisMarks.js';
 import { plainGoodName } from '../../domain/display/tradeListDisplay.js';

@@ -57,5 +57,6 @@ export function placeFaults(s, { own } = {}) {
 /** What a record says of its powers, but for the figures the unity of their people moves and the words those figures give. */
 export function butFigures(s) {
   const { publicLegitimacy: _l, stability: _s, ...ps } = s.powerStructure;
-  return { ...ps, factions: ps.factions.map(({ power: _p, powerLabel: _w, rawPower: _r, ...f }) => f), ...(ps.seat ? { seat: { ...ps.seat, part: null, share: null, why: null } } : {}) };
+  const pairs = Array.isArray(ps.factionRelationships) ? { factionRelationships: ps.factionRelationships.map((r) => ({ ...r, ratio: null })) } : {};
+  return { ...ps, ...pairs, factions: ps.factions.map(({ power: _p, powerLabel: _w, rawPower: _r, ...f }) => f), ...(ps.seat ? { seat: { ...ps.seat, part: null, share: null, why: null } } : {}) };
 }

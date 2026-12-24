@@ -43,8 +43,8 @@
     .lk-edit-tab[aria-selected="true"]::before {
       content: ''; position: absolute; z-index: -1; pointer-events: none; background-color: var(--oc-btn-blotchosen);
       inset: 0 calc(0px - var(--blot-tight-rx, 0px));
-      -webkit-mask: var(--blot-own-tight, var(--blot-tight-2, linear-gradient(transparent, transparent))) 0 0 / 100% 100% no-repeat;
-      mask: var(--blot-own-tight, var(--blot-tight-2, linear-gradient(transparent, transparent))) 0 0 / 100% 100% no-repeat;
+      -webkit-mask: var(--blot-own-tight, var(--blot-tight-2, linear-gradient(transparent, transparent))) var(--blot-wave-at, 0 0 / 100% 100%) no-repeat;
+      mask: var(--blot-own-tight, var(--blot-tight-2, linear-gradient(transparent, transparent))) var(--blot-wave-at, 0 0 / 100% 100%) no-repeat;
     }
   }
 }

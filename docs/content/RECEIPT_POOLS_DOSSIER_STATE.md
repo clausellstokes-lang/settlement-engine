@@ -1792,11 +1792,11 @@ their surface does render.
 3. `[visitor · colour]` A visitor finds little being taken from the {resource} around {settlement}: what was there has been worked out.
 4. `[unfolding · colour]` Little is being taken from the {resource} at {settlement} now, and what was taken is coming back on its own, in its own time.
 5. `[counterforce · colour]` Nobody at {settlement} needs to spend labour or money to bring the {resource} back; left alone, it returns.
-6. `[threshold · colour]` Nothing more can be taken from the {resource} at {settlement} for the present, but not for good; given time, there will be something to take again.
+6. `[threshold · colour]` There is nothing left to sell from the {resource} at {settlement} for the present, but not for good; given time, there will be something to sell again.
 
 **RESOURCE CONDITION: worked out, recovers only with work** *(condition `depleted`, recoveryMode `manual`)*
 1. `[ledger · colour]` {settlement} has worked out its {resource}, and it will not come back on its own: someone has to put labour and money into it before it yields again.
-2. `[street · colour]` Nothing more can be taken from the {resource} at {settlement}. Until somebody pays to open new workings, the hands that worked there are idle or gone elsewhere.
+2. `[street · colour]` There is nothing left to sell from the {resource} at {settlement}. Until somebody pays to open new workings, the hands that worked there are idle or gone elsewhere.
 
 ---
 
@@ -1960,7 +1960,7 @@ reading of the catalog itself.
 3. `[street · colour]` The town can answer what a town this size ought to answer, and does not think about it further.
 
 **ONE EXPECTED CATEGORY MISSING**
-1. `[ledger]` There is one thing a place of {settlement}'s size ought to provide and does not, and the absence is the same one every year.
+1. `[ledger]` There is one thing a place of {settlement}'s size ought to provide and does not.
 2. `[visitor · no crisis: under_siege]` Everything a traveller expects at {settlement} is here but one.
 3. `[threshold]` {settlement} lacks one house a place its size usually has.
 

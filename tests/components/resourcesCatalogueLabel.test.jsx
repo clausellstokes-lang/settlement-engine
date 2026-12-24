@@ -25,7 +25,7 @@ import { ResourcesTab } from '../../src/components/new/tabs/ResourcesTab.jsx';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
-import { RESOURCE_DISPLAY_LABELS } from '../../src/domain/display/resourceDisplayName.js';
+import { RESOURCE_DISPLAY_LABELS, resourceDisplayName } from '../../src/domain/display/resourceDisplayName.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
@@ -57,8 +57,8 @@ const chipsOf = (t) => {
 const NOT = /** @type {const} */ ([
   ['r2r-city-20', 'Defended Pass', 'Mountain pass'],
   ['r2r-thorp-1', 'Iron Deposits', 'Iron ore deposits'],
-  ['r2s-under_siege-thorp-0', 'Crossroads Position', 'Strategic crossroads'],
-  ['r2r-thorp-0', 'Hot Springs', 'Hot springs / healing waters'],
+  ['r2s-under_siege-thorp-0', 'Crossroads Position', 'Crossroads'],
+  ['r2r-thorp-0', 'Hot Springs', 'Hot springs'],
 ]);
 /** [seed, a chip whose catalogue label is the formatter's own word: it still prints] (green before and after) */
 const KEEP = /** @type {const} */ ([
@@ -100,8 +100,8 @@ describe('X26: the Nearby Resources chips print the catalogue\'s own label', () 
         expect(keys.length, `${seed}: the town has a catalogue ground`).toBeGreaterThan(0);
         const chips = chipsOf(t);
         for (const k of keys) {
-          if (fmtKey(k) !== RESOURCE_DISPLAY_LABELS[k]) expectAbsentWithAnchor(chips, fmtKey(k), RESOURCE_DISPLAY_LABELS[k], `${seed}: ${k}`);
-          else expect(chips, `${seed}: ${k}`).toContain(RESOURCE_DISPLAY_LABELS[k]);
+          if (fmtKey(k) !== resourceDisplayName(k)) expectAbsentWithAnchor(chips, fmtKey(k), resourceDisplayName(k), `${seed}: ${k}`);
+          else expect(chips, `${seed}: ${k}`).toContain(resourceDisplayName(k));
         }
       } finally { cleanup(); }
     }), 'every seed: every catalogue ground prints its label');

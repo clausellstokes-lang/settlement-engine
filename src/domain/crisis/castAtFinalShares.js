@@ -4,7 +4,8 @@
  * A crisis is cast before its houses give their last answer (`generators/power/crisisBonds.js :: settleCrisisMoves`), which moves the
  * powers' shares. "Already carries more weight than whoever holds the seat" is said of a rival's stake and of whoever acts for it: where
  * the final shares deny it, the stake keeps its side and names what is still true. Who is cast and what each power stands to win or lose
- * do not move. No roll.
+ * do not move. No roll. Under the grid's law the cast is then read once more, whole, on the finished record
+ * (`generators/people/crisisCastToday.js :: settleCastsToRecord`).
  */
 import { CAST_REASONS, STAKE_REASONS } from './crisisCast.js';
 import { powersAboveRulerOf } from '../dossier/powerStrata.js';
@@ -27,7 +28,7 @@ export function settleCastToFinalShares(settlement) {
       const its = row.kind === 'npc' ? membershipsOf(people.get(String(row.id)) || {}).map((m) => String(m.power)) : [String(row.name)];
       if (its.some((name) => above.has(name))) return row;
       if (its.some((name) => sideOf.get(name) === 'gains')) return { ...row, reason: CAST_REASONS.instigatorGains };
-      return its.some((name) => sideOf.get(name) === 'split') ? { ...row, reason: CAST_REASONS.waverer } : row;
+      return its.some((name) => sideOf.get(name) === 'split') ? { ...row, reason: row.kind === 'faction' ? CAST_REASONS.wavererPower : CAST_REASONS.waverer } : row;
     });
     entry.cast = { ...entry.cast, stakes, roles };
   }

@@ -45,7 +45,7 @@ export function standingForceOf(institutions) {
 
 /**
  * Each power's standing sentence on a roster, by name, and its rank there.
- * @param {RosterSeat[]} roster the standing roster (standingRosterOf) @param {{ body: string }} force @param {{ publicLegitimacy?: unknown, factionRelationships?: unknown } | null} [seat] its seat's legitimacy, for the coup reading (C14176); the record's relation rows, where a settle hands them (13G)
+ * @param {RosterSeat[]} roster the standing roster (standingRosterOf) @param {{ body: string }} force @param {{ publicLegitimacy?: unknown, factionRelationships?: unknown, way?: unknown } | null} [seat] its seat's legitimacy, for the coup reading (C14176); the record's relation rows, where a settle hands them (13G); the seat's way of ruling (`wayOf`)
  * @returns {Map<string, { standing: string, rank: number }>}
  */
 function standingsOf(roster, force, seat = null) {
@@ -80,17 +80,18 @@ const NO_STANDING = Object.freeze({ standing: '', rank: -1 });
  * A power whose description does not end in the old sentence (another step rewrote it) is left as it is. Returns the same object where nothing moves.
  * @template {{ factions?: Array<Record<string, any>> }} P
  * @param {P} powerStructure the final roster @param {RosterSeat[]} annotated @param {{ body: string }} force
+ * @param {unknown} [writtenOn] the relation rows the old sentences were written on, where those are not the roster's own
  * @returns {P}
  */
-export function settleStandingToRoster(powerStructure, annotated, force) {
+export function settleStandingToRoster(powerStructure, annotated, force, writtenOn = /** @type {{ factionRelationships?: unknown }} */ (powerStructure)?.factionRelationships) {
   const factions = Array.isArray(powerStructure?.factions) ? powerStructure.factions : null;
   if (!factions || !annotated.length) return powerStructure;
   const finalRoster = standingRosterOf(factions);
-  const before = standingsOf(annotated, force, { publicLegitimacy: /** @type {{ publicLegitimacy?: unknown }} */ (powerStructure)?.publicLegitimacy }); // BAR4-HISTORY C14176
-  const after = standingsOf(finalRoster, force, { publicLegitimacy: /** @type {{ publicLegitimacy?: unknown }} */ (powerStructure)?.publicLegitimacy, factionRelationships: /** @type {{ factionRelationships?: unknown }} */ (powerStructure)?.factionRelationships }); // 13G (N97): the AFTER read carries the record's rows (the tie read bought at the coherence seam), the BEFORE read the power step's
+  const before = standingsOf(annotated, force, { publicLegitimacy: /** @type {{ publicLegitimacy?: unknown }} */ (powerStructure)?.publicLegitimacy, way: wayOf(powerStructure) }); // BAR4-HISTORY C14176
+  const after = standingsOf(finalRoster, force, { publicLegitimacy: /** @type {{ publicLegitimacy?: unknown }} */ (powerStructure)?.publicLegitimacy, factionRelationships: /** @type {{ factionRelationships?: unknown }} */ (powerStructure)?.factionRelationships, way: wayOf(powerStructure) }); // 13G (N97): the AFTER read carries the record's rows (the tie read bought at the coherence seam), the BEFORE read the power step's
   const seated = Boolean(/** @type {{ seat?: unknown }} */ (powerStructure)?.seat);
   let moved = false;
-  const beside = seated ? standingsOf(annotated, force, { publicLegitimacy: /** @type {{ publicLegitimacy?: unknown }} */ (powerStructure).publicLegitimacy, factionRelationships: /** @type {{ factionRelationships?: unknown }} */ (powerStructure).factionRelationships }) : before; // the old list read beside the record's relation rows, as an earlier settle read it
+  const beside = seated ? standingsOf(annotated, force, { publicLegitimacy: /** @type {{ publicLegitimacy?: unknown }} */ (powerStructure).publicLegitimacy, factionRelationships: writtenOn, way: wayOf(powerStructure) }) : before; // the old list read beside the record's relation rows, as an earlier settle read it
   const next = factions.map((f) => {
     const name = String(f?.faction || '');
     // COHERENCE-POWERS-7 (#291): a density-law rival is minted as a copy of its host, its host's standing sentence included;
@@ -221,8 +222,8 @@ export function settleStandingToLegitimacy(powerStructure, previousLegitimacy, r
   if (!factions || previousLegitimacy === powerStructure?.publicLegitimacy) return powerStructure;
   const roster = standingRosterOf(factions);
   const force = standingForceOf(record?.institutions);
-  const before = standingsOf(roster, force, { publicLegitimacy: previousLegitimacy, factionRelationships: /** @type {{ factionRelationships?: unknown }} */ (powerStructure)?.factionRelationships }); // 13G (N97): BOTH reads carry the record's rows (the roster's settle already read them)
-  const after = standingsOf(roster, force, { publicLegitimacy: powerStructure?.publicLegitimacy, factionRelationships: /** @type {{ factionRelationships?: unknown }} */ (powerStructure)?.factionRelationships });
+  const before = standingsOf(roster, force, { publicLegitimacy: previousLegitimacy, factionRelationships: /** @type {{ factionRelationships?: unknown }} */ (powerStructure)?.factionRelationships, way: wayOf(powerStructure) }); // 13G (N97): BOTH reads carry the record's rows (the roster's settle already read them)
+  const after = standingsOf(roster, force, { publicLegitimacy: powerStructure?.publicLegitimacy, factionRelationships: /** @type {{ factionRelationships?: unknown }} */ (powerStructure)?.factionRelationships, way: wayOf(powerStructure) });
   let moved = false;
   const next = factions.map((f) => {
     const name = String(f?.faction || '');
@@ -254,7 +255,7 @@ export function settleStandingToLegitimacy(powerStructure, previousLegitimacy, r
  */
 export function standingToday(powerStructure, institutions, power) {
   return standingsOf(standingRosterOf(powerStructure?.factions || []), standingForceOf(institutions), {
-    publicLegitimacy: powerStructure?.publicLegitimacy, factionRelationships: powerStructure?.factionRelationships,
+    publicLegitimacy: powerStructure?.publicLegitimacy, factionRelationships: powerStructure?.factionRelationships, way: wayOf(powerStructure),
   }).get(String(power))?.standing || '';
 }
 
@@ -275,4 +276,9 @@ function raisedLines() {
 function standingHeld(desc, had, beside) {
   if (raisedLines().has(desc)) return NO_STANDING;
   return had && beside && !desc.endsWith(had.standing) && desc.endsWith(beside.standing) ? beside : had;
+}
+
+/** The way the seat rules, where the record keeps one (the grid's law): a council, an assembly, an office, a crown. @param {unknown} powerStructure @returns {unknown} */
+function wayOf(powerStructure) {
+  return /** @type {{ seat?: { way?: unknown } | null } | null | undefined} */ (powerStructure)?.seat?.way;
 }

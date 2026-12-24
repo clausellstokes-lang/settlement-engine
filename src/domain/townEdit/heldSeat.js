@@ -13,7 +13,7 @@
  * @enforced-by tests/domain/townEdit/removalKeepsTheSeat.test.js
  */
 import { decisionOf, layGovernment, seatPowerOf } from '../seat/governmentRecord.js';
-import { plainHolderOf, seatAfterCrisis } from '../seat/changeOfRuler.js';
+import { plainHolderOf, seatAfterCrisis, withCrisesRead } from '../seat/changeOfRuler.js';
 import { GOVERNMENT_BOXES, governmentOfCrisis } from '../../data/governmentGrid.js';
 import { projectPowerGenerationIntent } from '../../generators/power/economyReconciliation.js';
 
@@ -39,6 +39,17 @@ export function heldSeatOf(settlement, dropped = null) {
   return now ? { ...decision, crisis: { kind: now.kind, part: 0, government: now.government } } : decision;
 }
 
+/**
+ * The seat as the record holds it, under the crises that stand once a maker adds one: the same power by the same way (R89), with the government
+ * the crises give it where one of them is its own to raise. Null where the record names no seat, and where the Occupiers take it.
+ * @param {Rec} settlement @param {string} added the type of the crisis that comes @returns {SeatDecision | null}
+ */
+export function heldSeatUnder(settlement, added) {
+  const ps = settlement?.powerStructure;
+  if (added === 'occupied' || !ps?.seat || typeof ps.seat !== 'object') return null;
+  return decisionOf(withCrisesRead(ps, [...entriesOf(settlement.stress).map((e) => String(e.type ?? '')), added]));
+}
+
 /** A government's words with what the crises that stand say of whoever governs, in place of what was said. @param {Rec} government @param {{ modifiers: string[], tail: string }} said */
 function saidAnew(government, said) {
   const box = GOVERNMENT_BOXES.find((b) => b.key === government.box && String(government.desc ?? '').startsWith(b.line));
@@ -48,17 +59,18 @@ function saidAnew(government, said) {
 /**
  * Lay the held seat on the powers of a working under the grid's law, in place, before the pass that would decide.
  * @param {Rec} ctx the working's context @param {SeatDecision} held @param {boolean} anew read the crises' words about whoever governs again
+ * @param {unknown} [hall] how much of the hall the criminals had on the record: a seat that says the same has it from there, and the working says it anew (hallCapture.js)
  */
-export function holdTheSeat(ctx, held, anew) {
+export function holdTheSeat(ctx, held, anew, hall = null) {
   /** @type {Rec} */
-  let decision = held;
+  let decision = hall && /** @type {Rec} */ (held).captureState === hall ? { ...held, captureState: null } : held;
   if (anew) {
     /** @type {any} */ let told = null;
     projectPowerGenerationIntent(ctx.powerIntent, ctx.economicState, { told: (/** @type {any} */ t) => { told = t; } });
     // a seat that a maker filled is not empty again because the void still stands
     const modifiers = /** @type {string[]} */ (told?.said.modifiers ?? []).filter((m) => m !== 'vacant' || held.vacant);
     const said = { modifiers, tail: String(told?.said.tail ?? '') };
-    decision = { ...held, ...saidAnew(held, said), folk: saidAnew(held.folk, said), vacant: held.vacant && modifiers.includes('vacant') };
+    decision = { ...saidAnew(decision, said), folk: saidAnew(held.folk, said), vacant: held.vacant && modifiers.includes('vacant') };
   }
   // the Elders or the Officials stand on the list while they hold the seat, and only then; so does a lord whom the office alone put there
   const plain = plainHolderOf(ctx.tier);

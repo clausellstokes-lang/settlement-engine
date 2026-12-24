@@ -28,7 +28,8 @@ import { classOfRole } from '../../src/domain/roles/roleClass.js';
 // six words of six rows (organization twice, dependants, destabilizes, delegitimize, rationalizing), read row by row; was e33308e5...2c94
 // 2026-12-24, re-keyed by its cause: the two role-free rows of soldiers name a thing of their own past, far from here, never a war or a
 // victory this place's history does not hold (the owner's order of 2026-12-23 on causes); was 24843e65...a236
-const BASE_SHA = 'e22899af0b1bb3e3b2c593c9f50594366fb2c252130f9821dd05f65c9599ba04';
+// 2026-12-24, re-keyed by its cause: the same two rows, two secrets and one stake in plainer words, read row by row; was e22899af...ba04
+const BASE_SHA = 'ae525c3e57db3b356edd9efb0e5210ba47a7fc345594158d78016934ffa18df5';
 const secretsOf = (/** @type {Array<{secret: string}>} */ rows) => rows.map((r) => r.secret);
 
 describe('NPC_CRIMINAL_SECRETS keyed by the holder (R-AX)', () => {
@@ -55,8 +56,8 @@ describe('NPC_CRIMINAL_SECRETS keyed by the holder (R-AX)', () => {
       'Was ordered to commit an atrocity and complied, and has since risen in the organization that ordered it',
     ]);
     expect(secretsOf(NPC_CRIMINAL_SECRETS_BY_HOLDER.any.military)).toEqual([
-      'Was held captive once, far from here, and has never said what they promised to be let go',
-      'Made their name in a fight far from here that was won by treachery, not by skill',
+      'Was held captive once, far from here, and has never said what they promised for their release',
+      'Made their name in a fight far from here that was won by treachery',
     ]);
     // Only the two keyed types have role rows; every role key is a role class the reader produces.
     expect(Object.keys(CRIMINAL_SECRET_LEGACY_ORDER).sort()).toEqual(['military', 'religious']);

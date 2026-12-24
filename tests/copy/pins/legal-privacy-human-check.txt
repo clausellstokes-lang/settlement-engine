@@ -12,11 +12,14 @@ Your recovery answers, as one-way codes, so that you can get back in.
 Your public name is seen by everyone: on what you share, on your comments, and on a page of your own in the Gallery. Every account has that page, even with nothing shared. A picture you upload stands beside your name on the settlements you share in the Gallery. You can change both under “Profile” in your account.
 The first hundred accounts are also shown to every visitor, by public name and picture, on the page called “The First Hundred”.
 What you save to your account is stored so that you can open it again. What you share leaves out a settlement’s seed, the code it was forged from, and its private settings.
+We also keep versions of each settlement you save, and its Chronicle. A version is a copy. One is made every day at 9 a.m. Eastern if the settlement has changed since the last one, and one each time you take a snapshot. Each is deleted after 30 days. The Chronicle lists every change you make, with what stood there before, for as long as the settlement does. So what you remove from a settlement stays in them. On the site, only you can open them.
 How you use the site
-We record which features are used and where people get stuck. Each such record is a usage event; together they keep the site working and let us find and fix problems.
+We record which features are used and where people get stuck. That includes which pages you open and for how many seconds each is in sight, how long a step takes, and whether it works. Each such record is a usage event; together they keep the site working and let us find and fix problems.
 Each event is tied to a random code kept in your browser. When you are signed in, it may also be tied to an ID that is linked to your account without naming you.
-An event carries an ID for the visit and a country code. It also says whether you are signed in and on which plan, whether you use a phone, a tablet or a computer, and which browser. When you forge, change, save, narrate or export a settlement, the event also carries a summary of it, or a part of one: its size, age, culture, terrain, trade route, magic, regional threat, crises and prosperity, how its main measures stand, what its priorities lean towards, and counts, such as the number of its people. The summary names no place and no person, and holds nothing you wrote.
-When you forge, an event also says which settings you chose yourself and which you left to the forge. When you change a settlement, it says which of our suggested lines you were shown, which you tried and which you kept, and which names from our own lists, such as an institution or a trade good, you added or removed. Each is sent as a short code. If you used words of your own, the event says only that you did.
+An event carries its time, an ID for the visit and a country code. It also says whether you are signed in and on which plan, whether you use a phone, a tablet or a computer, and which browser. At the start of a visit, an event also says how many days ago your last visit was, and on which kind of page you came in.
+When you forge, change, save, narrate or export a settlement, the event also carries a summary of it, or a part of one: its size, age, culture, terrain, trade route, magic, regional threat, crises and prosperity, how its main measures, its prices and its powers stand, what its priorities lean towards, and counts, such as the number of its people. The summary names no place and no person, and holds nothing you wrote. Some events also carry the settlement’s ID, or a code made from its seed, so that we can tell which of them belong together.
+When you forge, an event also says which settings you chose yourself and which you left to the forge. When you change a settlement, it says what you changed, which of our suggested lines you were shown, which you tried and which you kept, and which names from our own lists, such as an institution or a trade good, you added or removed. Each is sent as a short code. If you used words of your own, the event says only that you did.
+An event can also say that you commented, liked, reported or shared something, or sent a private message. It can say that you blocked or unblocked someone, wrote to Support, or changed something in your account. It never holds the words or the names.
 Usage events are deleted after 90 days. The totals made from them are kept: they count actions and point to nobody.
 Your IP address is used to limit abuse. It is kept for that for about a month at most, and is not stored with the events.
 Separately, we count the views of each shared settlement, one a day for each visitor. To tell a second look from a new visitor, we keep a note for that day: your account or, without one, a one-way code made from your IP address. It is deleted the next day.
@@ -28,7 +31,7 @@ Three switches on your Account page, under “Data and privacy”, control these
 If your browser sends a Do Not Track signal, we honour it in full: no usage events and no research, whatever the switches say.
 Your choices are remembered. When you are signed in, your account keeps them too, so that an opt-out follows you to your other devices.
 Your account also keeps each change you make to these switches, as your consent history: which switch, its old and new setting, and the time. It is a lasting record, kept with your account, so that what you chose can be shown and checked without relying on analytics.
-Crash reports are separate, and neither the switches nor Do Not Track stops them. When the site fails, it sends the error, the page’s address, your browser’s name and the settlement’s seed. While “Product analytics” is on, it also sends the ID of your visit. A one-way code made from your IP address is kept with the report for 30 days.
+Crash reports are separate, and neither the switches nor Do Not Track stops them. When the site fails, it sends the error, the page’s address, your browser and system with their versions, and the settlement’s seed. While “Product analytics” is on, it also sends the ID of your visit. A one-way code made from your IP address is kept with the report for 30 days.
 What usage and research leave out, and what we do not sell
 Usage events and research never include your private campaign text, your NPCs’ secrets, your personal notes or your private messages. We do not sell your personal data.
 What goes to an AI
@@ -59,22 +62,25 @@ You can block a person. Neither of you can then write to the other, and they are
 Payments
 Your card details go to Stripe, not to us. We keep a record of what you bought, what it entitles you to, and the IDs that link your account to Stripe’s records, so that we can honour it.
 Cookies and your browser
-Our analytics use no cookies. The site keeps these in your browser’s local storage:
+Our analytics use no cookies. The site keeps these in your browser:
 Your sign-in, so that you stay signed in.
 Your settings, such as your choices on usage and research, and the notices you have already seen.
+The time of your last visit and, without an account, how often you forged that day.
+Without an account, also a note that you have forged here before, and a code that makes what you forge from a sample settlement differ from what others get.
 Work you have not saved to an account, for up to 24 hours.
 Changes to your saved work that have not reached our server yet, until they do, even after you sign out.
 Your campaigns, which stay there after you sign out, until you clear this site’s data in your browser.
 A dossier you are buying without an account: for up to 24 hours before you pay, and once paid until you move on from the page you return to. The proof of purchase stays for 14 days.
 The random code, and the usage events waiting to be sent.
+Until you close the tab, the ID of your visit, and what you were about to do when you were asked to sign in or pay.
 Exporting and deleting your data
-You can export your saved work on your Account page, under “Data and privacy”. The export also holds our messages to you with their receipts, your private messages, the people you have blocked and your consent history.
-At any time you can delete a settlement in your Library, or take a shared one down with “Stop sharing” on its own page. A shared map or campaign comes down on your Account page. What you delete or take down closes at once.
+You can export your saved work on your Account page, under “Data and privacy”. The export also holds the Chronicle of each settlement, our messages to you with their receipts, your private messages, the people you have blocked and your consent history. It leaves out versions.
+At any time you can delete a settlement in your Library, or take a shared one down with “Stop sharing” on its own page. A shared map or campaign comes down on your Account page. What you delete or take down closes at once. The versions and the Chronicle of a settlement are deleted with it.
 The preview that other sites and apps show under its link, with its name, your public name, its picture and a few words about it, may stay for up to two days more, and longer where an app keeps a copy of its own. A copy you let others import stays theirs. The file of a picture you uploaded for a map stays in our storage until you ask Support to remove it.
 Deleting your account
 Your saved settlements, maps and campaigns are not deleted with your account, and what you have shared stays shared under your public name. Delete them, and stop the sharing, first. If you do not want your public name and picture to stay as they are, change them too, under “Profile”.
 Then ask for the deletion on your Account page, under “Data and privacy”, or write to Support. Private messages stop, both ways, as soon as you ask on your Account page or Support has recorded your request.
-After 7 days, billing stops, and your sign-in, email address and display name are removed. The notices sent to you alone, your message receipts, your consent history and the usage events tied to your account go too. The totals made from those events stay. The profile is locked, and can never be signed in to or changed again.
+After 7 days, billing stops, and your sign-in, email address and display name are removed. The notices sent to you alone, your message receipts, your consent history, the versions and Chronicles of your settlements, and the usage events tied to your account go too. The totals made from those events stay. The profile is locked, and can never be signed in to or changed again.
 Every private conversation you had is deleted as well, for the other person too, and so is each copy of your messages that someone forwarded.
 Some things stay, among them:
 On the locked profile, the other names and the picture you entered or your sign-in provider passed on, and your account ID.

@@ -20,6 +20,8 @@ import { ResourcesTab } from '../../src/components/new/tabs/ResourcesTab.jsx';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import MagicTab from '../../src/components/new/tabs/MagicTab.jsx';
 import { CrisisSection, castRosterOf } from '../../src/components/new/tabs/CrisisTab.jsx';
+import { flowFiltersOf } from '../../src/components/new/tabs/economicsView.js';
+import { chipDirection } from '../../src/components/new/tabs/powerView.js';
 import { outlookOf } from '../../src/components/new/tabs/viabilityView.js';
 import { anchorFactsOf } from '../../src/components/new/tabs/dailyLifeView.js';
 import { conditionsSentence } from '../../src/domain/display/conditionWords.js';
@@ -128,6 +130,14 @@ describe('Part 9: Economics', () => {
     inOrder(grain, ['Blacksmith', 'Granary', 'Mill']);
     inOrder(flows.find((t) => t.startsWith('Lodging')), ['Inn', 'Tavern']);
   });
+  test('the filter "Transit" draws the cards that say Transit, and no other', () => {
+    const chain = { needKey: 'food_security', needLabel: 'Food', resource: null, processingInstitutions: [], outputs: ['Salt'], entrepot: true };
+    const chains = [{ ...chain, chainId: 'x', label: 'Goods passing through', status: 'entrepot' }, { ...chain, chainId: 'y', label: 'Salt', status: 'running' }];
+    const town = { id: 's', name: 'Mirefield', tier: 'town', npcs: [], institutions: [], economicState: { activeChains: chains } };
+    const shown = flowFiltersOf({ chains, town, flowFilter: 'entrepot' });
+    expect(shown.filters.map((f) => f.label)).toContain('Transit (1)');
+    expect(shown.filtered.map((c) => [c.label, shown.lineOf.get(c).word])).toEqual([['Goods passing through', 'Transit']]);
+  });
   test('a forged town: every card prints its outputs, three at most, A to Z', () => {
     const city = frozen(generateSettlementPipeline({ settType: 'city', terrain: 'riverside', tradeRouteAccess: 'road' }, null, { seed: 'lists-2-economics', customContent: {} }));
     const lines = [...draw(<EconomicsTab settlement={city} />).querySelectorAll('.lk-ledger-flow .lk-comma')].map((l) => words(l, '.lk-comma__item'));
@@ -140,13 +150,13 @@ describe('Part 10: Resources', () => {
   test('what a resource needs and draws on, and the rolls of the ground, A to Z', () => {
     const chain = { rawResource: 'iron_deposits', exportValue: 'high', intermediateGoods: [], finalProducts: [], processingInstitutions: ['Smelter', 'Blacksmith', "Goldsmiths' guild"], dependsOn: ['sand deposits', 'fuel'] };
     const town = frozen({ id: 's', name: 'Mirefield', tier: 'town', npcs: [], institutions: [],
-      config: { nearbyResources: ['iron_deposits', 'managed_forest'], nearbyResourcesState: { iron_deposits: 'depleted', managed_forest: 'abundant' }, nearbyResourcesDepleted: ['iron_deposits'] },
+      config: { nearbyResources: ['iron_deposits', 'managed_forest', 'grain_fields'], nearbyResourcesState: { iron_deposits: 'depleted', managed_forest: 'abundant' }, nearbyResourcesDepleted: ['iron_deposits'] },
       resourceAnalysis: { terrain: 'Hills', availableResources: ['Wool', 'Ale'], exploitation: { unexploited: [chain], partiallyExploited: [], fullyExploited: [] } } });
     const c = draw(<ResourcesTab settlement={town} />);
     const card = words(c, '.lk-entry').find((t) => t.includes('Unexploited'));
     inOrder(card.slice(card.indexOf('Needs')), ['Blacksmith', 'Smelter']);
     inOrder(card, ['Fuel', 'sand deposits']); // RE-AIMED (merge B): the line opens with a capital
-    inOrder(c.textContent.slice(c.textContent.indexOf('Nearby')), ['Abundant', 'Depleted', 'Raw commodities']);
+    inOrder(c.textContent.slice(c.textContent.indexOf('Nearby')), ['Abundant', 'Available', 'Depleted', 'Raw commodities']);
   });
 });
 
@@ -277,4 +287,14 @@ describe("Part 19: the maker's own pages", () => {
     expect(labels.slice(1)).toEqual([...labels.slice(1)].sort(compareNames));
     expect(new Set(RELATIONSHIP_CHOICES)).toEqual(new Set(RELATIONSHIP_SELECTIONS));
   });
+});
+
+test('the ties between the powers: a power that loses ground is no tension that eases, so its tie says nothing', () => {
+  expect(['escalating', 'declining', 'stable'].map((direction) => chipDirection({ pair: ['Gentry', 'Merchants'], direction }))).toEqual(['escalating', '', '']);
+});
+
+test('History, "Origin": the forge\u2019s clause without its "was"', () => {
+  const history = { age: 90, founding: { reason: 'was founded as a coastal trading port' }, historicalEvents: [], currentTensions: [], eventsTimeline: [] };
+  const c = draw(<HistoryTab history={history} settlement={frozen({ id: 's', name: 'M', tier: 'town', npcs: [], history })} />);
+  expect(c.textContent).toContain('Origin:founded as a coastal trading port');
 });

@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react';
-import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js'; import { curly } from '../../domain/display/townText.js';
+import { curly } from '../../domain/display/townText.js';
 import { orderByName } from '../../design/organic/lookOrder.js';
 import { getInstitutionalCatalog, getFullCatalogWithTierMeta } from '../../generators/lookups.js';
 // THE REGISTRY-RENDER LAW: tiers, archetypes and relationships all render from the
@@ -10,7 +10,9 @@ import { COMPENDIUM_DATA as CD } from '../../domain/compendium/generated/compend
 import Button from '../primitives/Button.jsx';
 import { SectionIndex, RollGroup, RollRow, RollFacts, NamedList, classAnchor, searchHolder } from './CompendiumRoll.jsx';
 import {
-  CRISES, CROSS_HEAD, CROSS_SYSTEMS, CULTURE_HEAD, EXPORTS_IMPORTS, GODS_HEAD, SIZE_READING, THREATS, TRADE_ROUTES, WORKS_HEAD, WORKS_TEXT, cap, landName,
+  CRISES, CROSS_HEAD, CROSS_SYSTEMS, CULTURE_HEAD, EXPORTS_IMPORTS, GODS_HEAD, GOODS_AND_SERVICES, PLACES_OF_PEOPLE, PRICES_HEAD, PRICES_TEXT, PRICE_MOVERS, RESOURCES, RESOURCES_HEAD,
+  RESOURCES_TEXT, SIZE_READING, THREATS, TIES_OF_PEOPLE, TRADE_ROUTES, WORKS_HEAD, WORKS_TEXT, cap, landName,
+  DEFENSIVE_POSTURE, MAGICAL_CAPABILITY,
   sizeName, sizePeople,
 } from '../../domain/compendium/sectionLists.js';
 import { REALM_LADDERS } from '../../domain/compendium/searchIndex.js';
@@ -21,7 +23,7 @@ import { institutionDisplayName, institutionHouseLabel, nameMarkPrinted, earlier
 import { descPrintedBritish } from '../../domain/display/institutionDescBritish.js';
 import { descForEveryCulture } from '../../domain/display/institutionDescPlain.js';
 import { institutionAnchor } from './institutionSearchEntries.js';
-import { institutionFacts } from '../../domain/compendium/institutionFacts.js';
+import { institutionFacts, backingNames } from '../../domain/compendium/institutionFacts.js';
 import { DOOR } from '../../lib/underDevelopment.js';
 import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
 import { institutionSizes } from '../../domain/townEdit/institutionSizes.js';
@@ -75,11 +77,18 @@ export function EconomyTab({ search = '' }) {
   const keeps = searchHolder(search);
   const ladders = laddersFor('economy').filter((l) => keeps(ladderPrinted(l)));
   const [eiHead, eiText] = EXPORTS_IMPORTS;
+  const [gsHead, gsTexts] = GOODS_AND_SERVICES;
+  // each resource by its own text, as an institution is kept; the head's line stays over them
+  const resources = RESOURCES.filter((r) => keeps(`${r.name}${r.desc}Land${r.land}${r.gives && `Gives${r.gives}`}`))
+    .map((r) => ({ id: r.id, name: r.name, reading: <><p>{r.desc}</p><RollFacts rows={[['Land', r.land], ['Gives', r.gives]]} /></> }));
   // The parts A to Z by heading, one list for the index and the page (LISTS 100). The states of a supply chain are kinds and no
   // scale: A to Z too (LISTS 101); every other ladder keeps its steps.
   const parts = orderByName([
     ...ladders.map((l) => ({ word: l.concept, text: l.blurb, levels: l.id === 'chain-status' ? orderByName(l.levels, (v) => v.name) : l.levels })),
     ...(keeps(`${eiHead}${eiText}`) ? [{ word: eiHead, text: eiText, levels: null }] : []),
+    ...(keeps(`${gsHead}${gsTexts.join('')}`) ? [{ word: gsHead, text: gsTexts, levels: null }] : []),
+    ...(keeps(`${PRICES_HEAD}${PRICES_TEXT}${PRICE_MOVERS.flat().join('')}`) ? [{ word: PRICES_HEAD, text: PRICES_TEXT, levels: PRICE_MOVERS.map(([name, reading]) => ({ name, reading })) }] : []),
+    ...(resources.length || keeps(`${RESOURCES_HEAD}${RESOURCES_TEXT}`) ? [{ word: RESOURCES_HEAD, text: RESOURCES_TEXT, levels: resources }] : []),
   ], (k) => k.word);
   return <>
     <div id="economy" />
@@ -87,11 +96,11 @@ export function EconomyTab({ search = '' }) {
     {parts.map((k) => (
       <section key={k.word}>
         <h2 id={classAnchor(k.word)}>{k.word}</h2>
-        <p>{k.text}</p>
+        {[k.text].flat().map((text) => <p key={text}>{text}</p>)}
         {k.levels && (
           <ul className="cx-roll">
             {k.levels.map((v) => (
-              <RollRow key={v.name} name={v.name}>{v.reading}</RollRow>))}
+              <RollRow key={v.name} id={v.id} name={v.name}>{v.reading}</RollRow>))}
           </ul>)}
       </section>))}
   </>;
@@ -113,6 +122,8 @@ const POWER_LISTS = () => [
   { head: 'When priorities combine', rows: named(CD.priorityTurns.entries), note: CD.priorityTurns.note },
   { head: 'The powers', id: 'factions', rows: CD.powers.rows, note: CD.powers.note },
   { head: 'Governments', rows: CD.governments.rows.map((r) => ({ ...r, reading: waysText(r), facts: waysOf(r) })), note: CD.governments.note },
+  { head: PLACES_OF_PEOPLE[0], rows: [], note: PLACES_OF_PEOPLE[1] },
+  { head: TIES_OF_PEOPLE[0], rows: CD.ties, note: TIES_OF_PEOPLE[1] },
   { head: 'Stability', rows: CD.governance.labels, note: CD.governance.note },
   { head: 'How corruption moves', rows: CD.corruption.vectors, note: CD.corruption.note },
   { head: 'How power changes hands', last: true, rows: CD.powerStructure.transferCauses, note: CD.powerStructure.note, doors: [DOOR.REALM] },
@@ -131,8 +142,8 @@ export function PowerTab_({ search='' }) {
   ], (g) => g.head);
   const parts = [...sorted.filter(isFirst), ...sorted.filter((g) => !isFirst(g)), ...lists.filter((g) => g.last)];
   return <>
-    <div className="sg-prose cx-note"><p>A power’s strength comes from the institutions that back it, and rises or falls with how the people see whoever rules.</p></div>
-    <SectionIndex label="Powers by class" items={parts.map((g) => ({ id: g.id, word: g.head, count: g.rows.length }))} />
+    <div className="sg-prose cx-note"><p>A power’s strength comes from the institutions that back it. It rises or falls with how the people see whoever rules, and a little with how well its own people stand together. In most crises some institutions turn part of their backing to another power, such as the Military in a siege.</p></div>
+    <SectionIndex label="Powers by class" items={parts.map((g) => ({ id: g.id, word: g.head, count: g.rows.length || null }))} />
     {/* id="power" stands on the ladder of crime and the hall, so the glossary's capture-rung lifeline lands on the ladder itself. */}
     {parts.map((g) => (
       <section key={g.id}>
@@ -195,7 +206,14 @@ export function ArcaneTab({ search='' }) {
   // The parts in an order that means something: what stands in every settlement first, the gods, which wait on a closed door, last.
   const parts = [
     ...ladders('magic-level').map((l) => ladderPart(l)),
+    ...ladders('magic-rows').map((l) => ladderPart(l)),
     ...ladders('magic-legality').map((l) => ladderPart(l)),
+    ...ladders('magic-reliance').map((l) => ladderPart(l)),
+    ...(holds(MAGICAL_CAPABILITY.join('')) ? [{ id: classAnchor(MAGICAL_CAPABILITY[0]), word: MAGICAL_CAPABILITY[0], count: null, body: (
+      <section key="capability">
+        <h2 id={classAnchor(MAGICAL_CAPABILITY[0])}>{MAGICAL_CAPABILITY[0]}</h2>
+        <p>{MAGICAL_CAPABILITY[1]}</p>
+      </section>) }] : []),
     ...(showMagic ? [{ id: 'magic', word: WORKS_HEAD, count: null, body: (
       <section key="magic">
         <h2 id="magic">{WORKS_HEAD}</h2>
@@ -235,11 +253,11 @@ export function ArcaneTab({ search='' }) {
 // heading, its line and its levels. "Foundations" holds the five marks a settlement's Foundations page prints and, after them, the
 // sixteen things themselves (second pass, rows 1272 and 1354), read from the list the engine keeps. UNDER A SEARCH a crisis and a
 // measure are shown by their own text, a scale whole by its text.
-const CRISES_LINE = 'Crises make each other worse. When a settlement is both politically fractured and in famine, its powers fight over the food.';
+const CRISES_LINE = 'A settlement in two crises at once bears the losses of both.';
 const CRISES_HEAD = 'Crises';
 export function StressTab({ search='' }) {
   const holds = searchHolder(search);
-  const shown = CRISES.filter((c) => holds(c.name) || holds(c.note) || holds(c.table));
+  const shown = CRISES.filter((c) => holds(c.name) || holds(c.note) || holds(c.table) || holds(CD.crisisPrices[c.id].flat().join('')));
   const showCrises = shown.length > 0 || holds(`${CRISES_HEAD}${CRISES_LINE}`);
   const measures = orderByName(CD.causal.variableEntries, (v) => v.label).filter((v) => holds(`${v.label}${v.description}`));
   // The parts A to Z by heading, one list for the index and the page (LISTS 114).
@@ -251,8 +269,13 @@ export function StressTab({ search='' }) {
         {shown.length > 0 && (
           <ul className="cx-roll">
             {shown.map((c) => (
-              <RollRow key={c.id} name={c.name}><p>{c.note}</p><p>At the table: {c.table}</p></RollRow>))}
+              <RollRow key={c.id} name={c.name}><p>{c.note}</p><p>At the table: {c.table}</p><RollFacts rows={CD.crisisPrices[c.id]} /></RollRow>))}
           </ul>)}
+      </section>) }] : []),
+    ...(holds(DEFENSIVE_POSTURE.join('')) ? [{ id: classAnchor(DEFENSIVE_POSTURE[0]), word: DEFENSIVE_POSTURE[0], count: null, body: (
+      <section key="posture">
+        <h2 id={classAnchor(DEFENSIVE_POSTURE[0])}>{DEFENSIVE_POSTURE[0]}</h2>
+        <p>{DEFENSIVE_POSTURE[1]}</p>
       </section>) }] : []),
     ...laddersFor('stress').filter((l) => holds(ladderText(l)) || (l.id === 'strain' && measures.length > 0)).map((l) => {
       const things = l.id === 'strain' ? measures : [];
@@ -310,13 +333,13 @@ export function NeighbourTab({ search='' }) {
 
 // H7 — what each institution card adds, every line READ from a registry
 // (domain/compendium/institutionFacts.js). A field a registry does not hold prints no line.
-// The owner's own nouns label the three: "Backs", "Services", "Flows into"; "Size" is the
+// The owner's own nouns label "Backs", "Services" and "Flows into", "Needs" and "Makes" stand before the last; "Size" is the
 // configuration panel's word, and "Priority" names one of the Forge's five.
 const tierLabel = (id) => SIZE_LABEL[id] || (CD.tiers.find((t) => t.id === id) || {}).label || null;
 // The facts as the field list of the entry's fold (CompendiumRoll.jsx `RollFacts`), in today's order.
 // The size is printed once, on the row under the roll's head "Size" (`RollRow`'s `fact`), not here.
 // An institution's text (its description) as the page prints it: for every culture, in plain words and the one spelling.
-const catalogText = (i) => descPrintedBritish(descForEveryCulture(i.desc || ''));
+const catalogText = (i) => curly(descPrintedBritish(descForEveryCulture(i.desc || '')));
 // TOWN FIT 1 (F4, the chair's ruling of 20:19 UTC on 2026-12-18): the row's "Size" prints the institution's span of
 // sizes from the catalogue (`institutionSizes`, worded by `copy/townFit.js :: sizeSpan`: "Village", "Town and larger",
 // "Hamlet to village"), and the fold's first fact line "People" prints the population a row asks, where it asks one.
@@ -335,24 +358,35 @@ function printedCardText(inst) {
     ['Size', spanOf(inst)],
     [PEOPLE_LABEL, peopleOf(inst)],
     ['Priority', f.priority],
-    ['Backs', f.backing && f.backing.map((b) => cap(b.archetype)).join(', ')],
+    ['Backs', f.backing && backingNames(f.backing).join(', ')],
     ['Services', f.services && f.services.map((n) => institutionDisplayName(n)).join(', ')],
-    ['Flows into', f.flowsInto && f.flowsInto.join(', ')],
+    ['Needs', f.needs],
+    ['Makes', f.makes],
+    ['Flows into', f.flowsInto && f.flowsInto.map((t) => t.printed).join(', ')],
   ].filter(([, v]) => v).map(([label, v]) => `${label}: ${v}`);
   return [institutionHouseLabel(inst), inst.required ? 'Core' : '', inst.category || '', catalogText(inst), ...lines].join('');
 }
+/** What an institution needs, makes and hands on, as its fold prints it: a search finds it by these words too. */
+const tradeWords = (inst) => { const f = institutionFacts(inst); return [f.needs, f.makes, ...(f.flowsInto || []).map((t) => t.printed)].filter(Boolean).join(', '); };
 // A service that bears another institution's printed name is a link to that institution's row (`addressOf`).
 function InstitutionFacts({ inst, addressOf }) {
   const f = institutionFacts(inst);
+  /** The row of one that takes what this one makes, by its own name, whatever marks its printed name carries; none for this one itself. */
+  const rowOfTaker = (n) => {
+    const to = institutionAnchor(f.flowsInto.find((t) => nameMarkPrinted(t.printed) === n).name);
+    return to === institutionAnchor(inst.name) ? null : to;
+  };
   return <RollFacts rows={[
     [PEOPLE_LABEL, peopleOf(inst)],
     // "Priority": the apple pass, row 104, ruled by the chair at 12:18 UTC on 2026-12-19 (the search's text above keeps its words)
     ['Priority', f.priority && cap(f.priority)],
     // The powers named, no figures (the owner, X-45: "just simply saying which ones they back in that row is plenty enough"); no
     // share is printed, so each run stands A to Z by the word printed (LISTS 1, rows 9 to 11)
-    ['Backs', f.backing && orderByName(f.backing.map((b) => cap(b.archetype)), (w) => w).join(', ')],
+    ['Backs', f.backing && backingNames(f.backing).join(', ')],
     ['Services', f.services && f.services.length > 0 && <NamedList names={orderByName(f.services.map((n) => institutionDisplayName(n)), (w) => w)} addressOf={(n) => addressOf(n, inst)} />],
-    ['Flows into', f.flowsInto && orderByName(f.flowsInto.map((good) => String(goodNamePrinted(good))), (w) => w).join(', ')],
+    ['Needs', f.needs],
+    ['Makes', f.makes],
+    ['Flows into', f.flowsInto && <NamedList names={f.flowsInto.map((t) => nameMarkPrinted(t.printed))} addressOf={rowOfTaker} />],
   ]} />;
 }
 
@@ -392,7 +426,7 @@ export function InstitutionsTab({ _config, search }) {
     // §934.13 — the DISPLAYED label is searchable too, or a reader who types the words
     // printed on the card in front of them gets no results. The raw key stays searchable
     // so a DM who knows the engine's spelling still finds the entry.
-    return pool.filter(i => holds(i.name) || holds(institutionDisplayName(i)) || holds(institutionHouseLabel(i)) || holds(catalogText(i)) || holds(i.category) || (i.tags||[]).some(holds) || earlierPrintedNames(i.name).some(holds));
+    return pool.filter(i => holds(i.name) || holds(institutionDisplayName(i)) || holds(institutionHouseLabel(i)) || holds(catalogText(i)) || holds(i.category) || holds(tradeWords(i)) || (i.tags||[]).some(holds) || earlierPrintedNames(i.name).some(holds));
   }, [pool, search]);
   // THE ROWS A SEARCH SHOWS (SITE-PAGE COMPENDIUM 10, unit 1): exactly the rows the page showed before its
   // rebuild. Then each institution was a card the panel's in-place filter kept only when the card's printed text

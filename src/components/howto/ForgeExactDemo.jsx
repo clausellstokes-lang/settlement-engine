@@ -26,7 +26,11 @@ import Button from '../primitives/Button.jsx';
 /** The village's size word, as the home page's button has it (home/LandingArtifacts.jsx SAMPLE_SIZE_WORD): one button, one set of words. */
 const SIZE_WORD = String(SIZE_LABEL[fixture.town.tier] || fixture.town.tier).toLowerCase();
 
-export default function ForgeExactDemo() {
+/**
+ * The button that forges the sample village, with a refusal under the one that raised it. About has it twice (the owner, 2026-12-24): after
+ * the story of the granary, where a reader first wants to try one, and at the foot of the page.
+ */
+export function ForgeExactButton() {
   const generate = useStore((s) => s.generateSettlement);
   // The lane owns the gate and records WHY it refused (ODQ §934.24(c)); this surface
   // renders it. The pre-flight that used to sit here was the third copy of the same
@@ -34,10 +38,12 @@ export default function ForgeExactDemo() {
   const lastRefusal = useStore((s) => s.lastRefusal);
   const clearRefusal = useStore((s) => s.clearRefusal);
   const [forging, setForging] = useState(false);
+  const [asked, setAsked] = useState(false);
 
   const forge = async () => {
     if (forging) return;
     clearRefusal?.();
+    setAsked(true);
     setForging(true);
     try {
       // ⛔ A CURATED REPLAY, ASKED AS ONE (chair ruling, 2026-10-30). The fixture is a
@@ -62,6 +68,20 @@ export default function ForgeExactDemo() {
     }
   };
 
+  return (
+    <>
+      <div className="sg-actions">
+        <Button variant="secondary" size="md" busy={forging} onClick={forge}>
+          {tl('brief.forgeExact', { size: SIZE_WORD })}
+        </Button>
+      </div>
+      {/* The refusal reads under the control that raised it. */}
+      {asked && lastRefusal && <RefusalNotice refusal={lastRefusal} />}
+    </>
+  );
+}
+
+export default function ForgeExactDemo() {
   // THE SITE GRAMMAR (SITE-PAGE ABOUT, 2026-12-08): what stood in a gold-striped,
   // parchment box is its heading (the grammar's h3) over its line in the reading prose,
   // and the product's own Button as it is drawn, in the grammar's action row; the
@@ -72,13 +92,7 @@ export default function ForgeExactDemo() {
       <p>
         <strong>{fixture.town.name}</strong> is a mountain village on a road, too small to keep a granary. Forge it, open “Economics” under “Systems”, and see what it lives on instead. Everyone gets the same village, the one on the home page.
       </p>
-      <div className="sg-actions">
-        <Button variant="secondary" size="md" busy={forging} onClick={forge}>
-          {tl('brief.forgeExact', { size: SIZE_WORD })}
-        </Button>
-      </div>
-      {/* The refusal reads under the control that raised it. */}
-      {lastRefusal && <RefusalNotice refusal={lastRefusal} />}
+      <ForgeExactButton />
     </>
   );
 }

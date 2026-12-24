@@ -21,6 +21,7 @@ import { describe, expect, test } from 'vitest';
 
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { birthConfigBefore } from '../helpers/bornUnderLawBefore.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { rowMarkText } from '../../src/domain/display/crisisStoppedRow.js';
 import { resourceGapLines } from '../../src/domain/display/validationOnPage.js';
@@ -57,6 +58,8 @@ const born = (seed) => {
 /** @type {Map<string, any>} */
 const towns = new Map();
 const town = (/** @type {string} */ seed) => { if (!towns.has(seed)) towns.set(seed, born(seed)); return towns.get(seed); };
+/** Born under the law before the account of goods (2026-12-24): by the account the thorp on its one used-up fishery still has its fish. */
+const thorpBefore = () => generateSettlementPipeline(birthConfigBefore({ ...DEFAULT_CONFIG, ...dials, selectedStresses: ['plague_onset'], selectedStressesRandom: false, settType: 'thorp' }), null, { seed: 'r2s-plague_onset-thorp-2', customContent: {} });
 const row = (/** @type {any} */ s, /** @type {string} */ name) => serviceRowsOf(s.availableServices).map(({ svc }) => svc).find((v) => v?.name === name);
 
 describe('the mark\'s promise (kind S1): no row on offer bare while the record says its need is cut', () => {
@@ -111,7 +114,7 @@ describe('the mark\'s promise (kind S1): no row on offer bare while the record s
   ];
   test('(c) in each town the row leads with its mark, or prints bare (every row)', () => {
     expectNoSeedFailures(collectSeedFailures(PAIRS, ([seed, name, mark]) => {
-      const s = town(/** @type {string} */ (seed));
+      const s = seed === 'r2s-plague_onset-thorp-2' ? thorpBefore() : town(/** @type {string} */ (seed));
       const svc = row(s, name);
       expect(svc, `${name} prints in ${seed}`).toBeTruthy();
       expect(rowMarkText(s, 'service', svc), `${seed}: ${name} leads with ${mark}`).toBe(mark);

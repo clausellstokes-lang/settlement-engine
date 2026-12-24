@@ -136,6 +136,7 @@ export const DESC_PLAIN = Object.freeze([
   ['Ancient wyrm living in city.', 'An ancient wyrm that lives in the city.'],
   ['High-level spellcaster residence. Multiple towers possible.', 'The home of a great spellcaster. A city may have several.'],
   ['Charter required. Major economic driver.', 'It needs a charter, and much of the town\'s trade depends on it.'],
+  ['Wells and springs throughout village.', 'Wells and springs throughout the settlement.'],
 ]);
 
 /**
@@ -150,6 +151,12 @@ export const DESC_EVERY_CULTURE = Object.freeze([
   ['Scores of parishes, from fifty to a hundred and more. The faith reaches every street of the city.', 'Scores of temples, from fifty to a hundred and more. The faith reaches every street of the city.'],
   ['Commercial, criminal, and ecclesiastical courts.', 'Commercial, criminal, and religious courts.'],
   ['Performs sacraments, collects tithes. Often only literate person.', 'Performs the rites and collects the offerings. Often the only person here who can read.'],
+  // a line that names one size beside an entry that spans two
+  ['Stolen goods move through this hamlet quietly. The contact is known by face, not name.', 'Stolen goods move through here quietly. The contact is known by face, not name.'],
+  ['Dug smuggling passages beneath the village.', 'Dug smuggling passages beneath the settlement.'],
+  ['Goods pass through here to avoid toll roads or customs checkpoints. The hamlet benefits from fees paid in kind.', 'Goods pass through here to avoid toll roads or customs checkpoints. The settlement benefits from fees paid in kind.'],
+  ['A lord\'s agent manages the hamlet\'s lands, collects rents, and enforces noble authority.', 'A lord’s agent manages the settlement’s lands, collects rents, and enforces noble authority.'],
+  ['Shared pasture for the hamlet\'s livestock.', 'Shared pasture for the settlement’s livestock.'],
 ]);
 
 /** @type {Map<string, Map<string, string>>} a settlement's size noun → the line as it is stored there → the line printed */

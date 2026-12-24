@@ -92,9 +92,9 @@ export const firstChoice = () => ({ ...lastDays(30), account: [], device: [], ve
 function closed(tool, act) {
   return tool.closed === true || list(tool.closedActs).includes(act);
 }
-const NO_USE = ['other', 'failed'];
+const NO_USE = ['other', 'failed', 'refused'];
 /**
- * Every tool and act of the registry without a row, less those marked closed and those that name no use: "other" and "failed".
+ * Every tool and act of the registry without a row, less those marked closed and those that name no use: "other", "failed" and "refused".
  * @param {UsageRow[]} rows the tools report
  * @returns {{ tool: string, act: string }[]}
  */

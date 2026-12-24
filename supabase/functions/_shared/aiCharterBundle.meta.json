@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-24T14:37:35.754Z",
+  "generatedAt": "2026-12-24T23:45:38.730Z",
   "entry": "src/domain/aiCharter.js",
-  "sourceHash": "2f4f5d6ac53d6a61",
+  "sourceHash": "4174327cdb305ad5",
   "inputs": [
     "node_modules/immer/dist/immer.mjs",
     "node_modules/seedrandom/seedrandom.js",

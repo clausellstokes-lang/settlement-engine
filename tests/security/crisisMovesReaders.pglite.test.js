@@ -52,13 +52,17 @@ describe('the houses\' moves in a crisis, on every road a reader takes', () => {
     expect(t).toEqual({ kinds: JSON.parse(JSON.stringify(unsaid.MOVE_KINDS)), powers: JSON.parse(JSON.stringify(unsaid.CRISIS_POWERS)) });
   });
 
-  it('with nothing closed every move stands on every road, and the houses that hold back are on none, the whole share among them', async () => {
+  it('with nothing closed every move stands on every road; the houses that hold back, and what the settlement remembers of its seats, are on none, the whole share among them', async () => {
+    const remembers = { ...siege, townPlaces: { ...siege.townPlaces, seats: [{ power: 'Religion', id: null }] } };
     const pass = async (/** @type {boolean} */ full) => {
-      const all = await sent(siege, [], full);
+      const all = await sent(remembers, [], full);
       for (const road of ROADS) {
         expect(movesOf(recordOf(all[road])), `${road} full ${full}`).toEqual(movesOf(siege));
-        // anchored: the settlement holds them (beforeAll asks for one that does), and the road sends its moves
-        expect(JSON.stringify(all[road]).includes('crisisHolds'), `${road} full ${full}`).toBe(false);
+        // anchored: the settlement holds both (beforeAll asks for one that holds back), and the road sends its moves
+        for (const own of ['crisisHolds', 'townPlaces']) {
+          expect(JSON.stringify(all[road]).includes(own), `${own}: ${road} full ${full}`).toBe(false);
+          expect(JSON.stringify(toPublicSafe(remembers, { full })).includes(own), `${own}: the page, full ${full}`).toBe(false);
+        }
       }
     };
     await pass(false);

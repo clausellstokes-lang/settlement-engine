@@ -16,7 +16,7 @@ import { describe, expect, it } from 'vitest';
 import { goldenCorpus } from '../../helpers/goldenMasterCorpus.js';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
 import { birth as birthToday, ensureLaws } from '../../../scripts/audit/soak-review/corpus.mjs';
-import { backingArchetypeOf, dealDoubledNiches, houseBacksOf, RULER_KINDS } from '../../../src/domain/dossier/powerSupport.js';
+import { backingArchetypeOf, dealDoubledNiches, dealtTo, houseBacksOf, RULER_KINDS } from '../../../src/domain/dossier/powerSupport.js';
 import { backingRowFor } from '../../../src/data/institutionBacking.js';
 import { faceOfInstitution, familyOfInstitution } from '../../../src/data/institutionalCatalog.js';
 import { FACTION_ARCHETYPES as A } from '../../../src/domain/factionArchetypes.js';
@@ -151,17 +151,30 @@ function assertPowers(s, label) {
 }
 
 describe('the people car — the powers\' people (step 3)', () => {
-  it('the snake deal: two military claimants split the archetype\'s houses by weight, alternately, the higher figure first (R-P3)', () => {
+  it('the deal moves only the house that comes or goes: the heaviest is the first claimant\'s, every other goes by its own name, and nobody is left without one', () => {
+    const houses = Array.from({ length: 14 }, (_, i) => `House ${i + 1}`);
+    const two = ['Merchants', 'The Merchant Bloc'];
+    const whole = dealtTo(houses, two);
+    expect(whole[0]).toBe(0);
+    expect(new Set(whole)).toEqual(new Set([0, 1]));
+    for (let gone = 1; gone < houses.length; gone += 1) expect(dealtTo(houses.filter((_, i) => i !== gone), two)).toEqual(whole.filter((_, i) => i !== gone));
+    for (let n = 2; n <= houses.length; n += 1) for (const claimants of [two, [...two, 'The Shield Compact'].slice(0, n)]) {
+      expect([n, new Set(dealtTo(houses.slice(0, n), claimants)).size]).toEqual([n, claimants.length]);
+    }
+    expect(dealtTo(['House 1'], two)).toEqual([0]);
+  });
+
+  it('two military claimants split the archetype\'s houses, the higher figure with the heaviest (R-P3)', () => {
     const before = houseBacksOf(FIXTURE);
     expect(landingsOf(before, 'Citadel')).toEqual(['Military/Guard:0.6', 'Elder Council:0.4']);
     expect(landingsOf(before, 'Barracks')).toEqual(['Military/Guard:1']);
     expect(landingsOf(before, "Veteran's lodge")).toEqual(['Military/Guard:1']);
     expect(landingsOf(before, 'The Shield Compact')).toEqual([]);
     const after = dealDoubledNiches(FIXTURE, before);
-    // weight order: Citadel 3, Barracks 2, Mercenary quarter 2 (roster order), Veteran's lodge 1
+    // the Citadel is the heaviest; of the others each goes by its own name (`dealtTo`)
     expect(landingsOf(after, 'Citadel')).toEqual(['Military/Guard:0.6', 'Elder Council:0.4']);
     expect(landingsOf(after, 'Barracks')).toEqual(['The Shield Compact:1']);
-    expect(landingsOf(after, 'Mercenary quarter')).toEqual(['Military/Guard:0.5', 'Elder Council:0.5']);
+    expect(landingsOf(after, 'Mercenary quarter')).toEqual(['The Shield Compact:0.5', 'Elder Council:0.5']);
     expect(landingsOf(after, "Veteran's lodge")).toEqual(['The Shield Compact:1']);
     // no double count: every house's shares still sum to one; the input map is untouched
     for (const house of FIXTURE.institutions.map((i) => i.name)) {
@@ -195,15 +208,15 @@ describe('the people car — the powers\' people (step 3)', () => {
     expect(landingsOf(before, 'Courthouse')).toEqual(['Elder Council:1']);
     expect(landingsOf(before, 'Town granary')).toEqual(['Elder Council:1']);
     const after = dealDoubledNiches(civic, before);
-    // weight order over the dealt houses (the seat's own house is kept out): Courthouse 2, Town granary 2 (roster), Small prison 1
+    // over the dealt houses (the seat's own house is kept out) the Courthouse is the heaviest (roster order), the ruler's; the others by name
     expect(landingsOf(after, 'Mayor and council')).toEqual(['Elder Council:1']);
     expect(landingsOf(after, 'Courthouse')).toEqual(['Elder Council:1']);
-    expect(landingsOf(after, 'Town granary')).toEqual(["People's Council:1"]);
-    // the prison (weight 1) is the third dealt house: the ruler's again (its lapsed military share merged by the fallback)
-    expect(landingsOf(after, 'Small prison/stocks')).toEqual(['Elder Council:1']);
+    expect(landingsOf(after, 'Town granary')).toEqual(['Elder Council:1']);
+    // the prison falls to the second civic power, so it has a house of its own (its lapsed military share merged by the fallback)
+    expect(landingsOf(after, 'Small prison/stocks')).toEqual(["People's Council:1"]);
   });
 
-  it('the ruler is its own kind\'s first claimant: a Church Council beside Religious Authorities is dealt the churches first, heaviest first (COHERENCE-POWERS, rule A)', () => {
+  it('the ruler is its own kind\'s first claimant: a Church Council beside Religious Authorities is dealt the heaviest church, and each other goes by its own name (COHERENCE-POWERS, rule A)', () => {
     const church = {
       tier: 'town',
       config: { culture: 'germanic' },
@@ -219,11 +232,11 @@ describe('the people car — the powers\' people (step 3)', () => {
     // row gives the seat no share owes it 0.05. Was: Religious Authorities 1.
     expect(landingsOf(before, 'Great cathedral')).toEqual(['Religious Authorities:0.95', 'Church Council:0.05']);
     const after = dealDoubledNiches(church, before);
-    // weight order: Great cathedral 3, Parish church 2 (roster first), Parish churches 2 — the ruler picks first
+    // the Great cathedral is the heaviest: the ruler's
     expect(landingsOf(after, 'Great cathedral')).toEqual(['Church Council:1']);
-    // POWER LAW (the same cause): the parish church left to the rival keeps the 0.05 it owes the seat. Was: Religious Authorities 1.
-    expect(landingsOf(after, 'Parish church')).toEqual(['Religious Authorities:0.95', 'Church Council:0.05']);
-    expect(landingsOf(after, 'Parish churches (2-5)')).toEqual(['Church Council:1']);
+    expect(landingsOf(after, 'Parish church')).toEqual(['Church Council:1']);
+    // POWER LAW (the same cause): the parish churches left to the rival keep the 0.05 they owe the seat. Was: Religious Authorities 1.
+    expect(landingsOf(after, 'Parish churches (2-5)')).toEqual(['Religious Authorities:0.95', 'Church Council:0.05']);
     expect(landingsOf(after, 'Mayor and council')).toEqual(['Church Council:1']);
     // a criminal ruler is not its kind's claimant (the veil; the chair's ruling of 2026-11-11)
     const corrupt = { ...church, powerStructure: { factions: [

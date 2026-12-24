@@ -1,3 +1,4 @@
+import { foundingOriginShown } from '../../../domain/display/foundingOriginShown.js';
 import { VoicesAudienceContext, useVoicesModule } from '../../primitives/CardVoice.jsx';
 import { tensionCardId } from '../../../domain/voices/cardIds.js';
 import React, { useContext, useMemo } from 'react';
@@ -204,7 +205,7 @@ export function HistoryTab({settlement:r, narrativeNote, onReroll, publicDossier
     {label:'Founded by', key:'foundedBy'},
     {label:'Early trial',key:'initialChallenge'},
     {label:'How it survived',key:'overcoming'},
-  ].map(f=>({...f, value:founding[f.key]})).filter(f=>f.value && stands(FOUNDING, [f.key]))
+  ].map(f=>({...f, value:f.key==='reason'?foundingOriginShown(r, founding[f.key]):founding[f.key]})).filter(f=>f.value && stands(FOUNDING, [f.key]))
     .map(({label,key,value})=>({label, value:<FieldWords part={FOUNDING} field={[key]}><HistoryMentions text={value}/></FieldWords>})) : [];
 
   return (

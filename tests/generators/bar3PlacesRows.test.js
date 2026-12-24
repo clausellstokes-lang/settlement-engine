@@ -283,7 +283,7 @@ describe('BAR3-PLACES-3: the compact and the guild war read the town', () => {
   /** [row, seed, must not print, what prints instead] */
   const CURED = /** @type {Array<[string, string, RegExp, RegExp]>} */ ([
     ['C54896 no shortage claimed where the food record holds none (a secure hamlet)', 'r2r-hamlet-17', /the current shortage makes that clause valuable/, /first refusal on grain sales, and in a lean year that clause is worth fighting over/],
-    ['the siege: no field work stopped where a part is still grown (a besieged town)', 'r2s-under_siege-town-0', /Field work and trade have stopped/, /Trade by road, gate and water has stopped, only part of the usual food is still produced here/],
+    ['the siege: no field work stopped where a part is still grown (a besieged town)', 'r2s-under_siege-town-0', /Field work and trade have stopped/, /Trade by road, gate and water has stopped, and only part of the usual food is still produced here/],
   ]);
   it('the flagged line no longer prints, and its slot says what the record bears (every row)', () => {
     expectNoSeedFailures(collectSeedFailures(CURED, ([id, seed, gone, instead]) => {

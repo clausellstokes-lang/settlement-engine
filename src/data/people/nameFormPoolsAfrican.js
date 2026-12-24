@@ -4,9 +4,11 @@
  * `docs/chair/2026-12-21/twenty-fifth/second/cultures-west/ROWS.md` and `cultures-east/ROWS.md` (each row names its two
  * sources); nothing derived, invented, or filled. ONE PEOPLE A TOWN: a culture of more than one people is a row of blocks,
  * one block a people, read by the town's birth (`nameFormRows.js`). A name's two parts come from one class (DATED or NOT
- * DATED), as the rows keep them apart. Data only.
+ * DATED), as the rows keep them apart. Data only. The halves of the towns' names grew on 2026-12-24 (one second half made nearly every
+ * town of a people the same), each word from two sources, a second reader over them.
  * @enforced-by tests/generators/people/culturesAfrican.test.js
  */
+import { joinTownHalves } from './townNameJoin.js';
 
 /** THE HAUSA (ROWS west, HAUSA). Men's given names, 23: the first four DATED (the Kano Chronicle), the rest NOT DATED. */
 const HAUSA_MEN_DATED = Object.freeze(['Umaru', 'Dauda', 'Abdulahi', 'Shekarau']);
@@ -27,10 +29,15 @@ const YORUBA_GIVEN_MEN = Object.freeze(['Ojo', 'Ajayi', 'Ige', 'Taiwo', 'Kẹhin
 const YORUBA_GIVEN_WOMEN = Object.freeze(['Aina', 'Ige', 'Taiwo', 'Kẹhinde', 'Talabi', 'Atinukẹ', 'Abẹni', 'Funkẹ', 'Motunrayọ', 'Taye',
   'Wuraọla', 'Abọsẹde']);
 
+/** The joined wholes of a table "first half: second halves". @param {Record<string, string>} rows @returns {ReadonlyArray<string>} */
+const wholesOf = (rows) => Object.freeze(Object.entries(rows).flatMap(([first, seconds]) => seconds.split(' ').map((second) => joinTownHalves(first, second))));
+
 /**
  * THE WEST-AFRICAN-INSPIRED CULTURE'S PEOPLES (the chair's rulings 1 and 7: the Hausa and the Yoruba; the Mande not wired).
  * `title`: the people's own word before a name, by office (ROWS west, Titles; TITLES.tsv's sizes); every other office the plain word.
- * `townHalves`: each half to its people. `refusedTowns`: a joined whole that is a real town's (research STATE, FOR THE BUILDER).
+ * `prefixes`, `suffixes`: the halves of a town's name, as the maps print them (two words among the Hausa and the highland people, a hyphen
+ * among the Yoruba); each word, its meaning and its two sources stand in `docs/chair/2026-12-24/twenty-sixth/place-words/WORDS.md`.
+ * `refusedTowns`: the joined wholes no town bears, a real place's name or two words that say nothing together, by first half (the same page).
  */
 export const WEST_AFRICAN_PEOPLES = Object.freeze({
   hausa: Object.freeze({
@@ -41,8 +48,21 @@ export const WEST_AFRICAN_PEOPLES = Object.freeze({
     ]),
     joiner: ', ', // "Umaru, son of Dauda" (OWNER-CULTURES.md, Hausa)
     titles: Object.freeze({ sovereign: 'Sarki' }), // "Sarki Dauda, son of Shekarau"; town and up
-    prefixes: Object.freeze(['Birnin-', 'Garin-', 'Tudun-', 'Rafin-', 'Gidan-', 'Unguwar-']),
-    suffixes: Object.freeze(['kuka', 'tsamiya', 'ruwa', 'dutse', 'dawa']),
+    prefixes: Object.freeze(['Birnin', 'Garin', 'Tudun', 'Rafin', 'Gidan', 'Unguwar', 'Kofar', 'Dutsen', 'Kasuwar', 'Rijiyar']),
+    suffixes: Object.freeze(['Kuka', 'Tsamiya', 'Ruwa', 'Dutse', 'Dawa', 'Kadanya', 'Giwa', 'Dorawa', 'Zaki', 'Rimi', 'Yamma', 'Gabas', 'Gawo', 'Kalgo', 'Giginya', 'Aduwa',
+      'Goriba', 'Kurna', 'Kirya', 'Gero', 'Zomo', 'Yashi']),
+    refusedTowns: wholesOf({
+      Birnin: 'Kuka Ruwa Zomo Kirya Dutse',
+      Garin: 'Kuka Dawa Dutse Giwa Zaki Gawo Gero Yamma Gabas Kurna',
+      Tudun: 'Kuka Ruwa Gabas Kirya',
+      Rafin: 'Kuka Dutse Tsamiya Giwa Gabas Gero Yashi Kalgo Kirya Rimi Ruwa',
+      Gidan: 'Kuka Dutse Dawa Ruwa Tsamiya Giwa Zaki Rimi Gawo Gero Zomo Dorawa Kalgo Aduwa Kirya Gabas Kadanya',
+      Unguwar: 'Kuka Dutse Dawa Tsamiya Ruwa Giwa Rimi Gabas Yamma Gawo Giginya Gero Kadanya Dorawa Kalgo Zomo',
+      Kofar: 'Ruwa Kuka Tsamiya Dawa Yamma Gabas',
+      Dutsen: 'Rimi Giginya Giwa Dorawa Dutse Yashi',
+      Kasuwar: 'Kuka Rimi',
+      Rijiyar: 'Zaki Tsamiya Dorawa Ruwa',
+    }),
   }),
   yoruba: Object.freeze({
     people: 'yoruba',
@@ -50,9 +70,18 @@ export const WEST_AFRICAN_PEOPLES = Object.freeze({
     praise: Object.freeze({ male: YORUBA_PRAISE_MEN, female: YORUBA_PRAISE_WOMEN }),
     // "Oba Ajayi" (the ruler), "Baale Idowu Adigun" (the headman), "Bashorun Kolade" (of the council); Ajele the governor
     titles: Object.freeze({ sovereign: 'Ọba', headman: 'Baalẹ', council: 'Bashọrun', appointed: 'Ajẹlẹ' }),
-    prefixes: Object.freeze(['Ile-', 'Oke-', 'Okiti-']),
-    suffixes: Object.freeze(['pupa']),
-    refusedTowns: Object.freeze(['Okiti-pupa']), // the real town Okitipupa (ROWS west, Yoruba place names)
+    prefixes: Object.freeze(['Ile-', 'Oke-', 'Okiti-', 'Abule-', 'Ilu-', 'Aba-', 'Isalẹ-', 'Ọja-']),
+    suffixes: Object.freeze(['pupa', 'nla', 'titun', 'odo', 'oke', 'okuta', 'apata', 'omi', 'iroko', 'ọpẹ', 'ọdan', 'erin', 'araba', 'iyanrin', 'amọ']),
+    refusedTowns: wholesOf({ // the first is the real town Okitipupa (ROWS west, Yoruba place names)
+      'Okiti-': 'pupa',
+      'Oke-': 'pupa nla odo oke okuta apata omi ọpẹ ọdan erin amọ',
+      'Isalẹ-': 'pupa nla titun odo oke apata',
+      'Ile-': 'nla titun odo oke iroko ọpẹ erin araba',
+      'Abule-': 'nla titun odo oke okuta apata iroko',
+      'Ilu-': 'nla titun araba',
+      'Aba-': 'nla titun odo oke iroko ọpẹ ọdan araba amọ',
+      'Ọja-': 'titun ọpẹ ọdan erin',
+    }),
   }),
 });
 
@@ -94,8 +123,19 @@ export const EAST_AFRICAN_PEOPLES = Object.freeze({
     titles: Object.freeze({ sovereign: Object.freeze({ city: 'Negus', metropolis: 'Negusa Nagast' }), military: 'Azmach' }),
     sovereignSizes: Object.freeze(['city', 'metropolis']),
     sovereignMenOnly: true,
-    prefixes: Object.freeze(['Adi', 'Amba', 'May', 'Enda']),
-    suffixes: Object.freeze(['gebeya']), // "Maygebeya" (May, water; gebeya, market)
+    prefixes: Object.freeze(['Adi', 'Amba', 'May', 'Enda', 'Ksad', 'Gobo', 'Ruba', 'Medri']),
+    suffixes: Object.freeze(['Gebeya', 'Tsada', 'Keyih', 'Tselim', 'Selam', 'Sagla', 'Daero', 'Seraw', 'Chea', 'Awlie', 'Nebri', 'Golgol', 'Emni', 'Agam', 'Beles', 'Tambuk',
+      'Harmaz', 'Anbesa', 'Meda', 'Gedel']), // "May Gebeya" (May, water; gebeya, market)
+    refusedTowns: wholesOf({
+      Adi: 'Tsada Keyih Selam Sagla Daero Seraw Nebri Golgol Agam Beles Harmaz Anbesa Meda',
+      May: 'Tsada Keyih Tselim Sagla Daero Chea Nebri Agam Tambuk Harmaz Anbesa',
+      Enda: 'Tsada Keyih Tselim Selam Nebri',
+      Amba: 'Daero Beles Anbesa',
+      Ksad: 'Daero',
+      Gobo: 'Golgol Meda',
+      Medri: 'Golgol Meda',
+      Ruba: 'Agam',
+    }),
   }),
 });
 

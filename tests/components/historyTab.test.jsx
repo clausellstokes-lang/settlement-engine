@@ -342,7 +342,8 @@ describe('HistoryTab — the scarcity tension names the good the record holds sh
       const stored = scarcityOf(town).description;
       expect([PAST, LIVE]).toContain(stored);
       render(<HistoryTab settlement={town} />);
-      const named = `A critical resource, grapes, ${stored.slice('A critical resource '.length)}.`;
+      // RE-AIMED 2026-12-24: the sentence names grapes, which cost no more than usual here, so it says nothing of a price another good asks
+      const named = 'A critical resource, grapes, is running short, and some are hoarding it while others go without.';
       expect(screen.getByText(named)).toBeTruthy();
       expectAbsentWithAnchor(document.body.textContent || '', stored, named, 'a good the stores do not hold is named');
     });

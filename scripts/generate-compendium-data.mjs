@@ -62,6 +62,9 @@ import {
 } from '../src/domain/worldPulse/simulationRules.js';
 import { ARCHETYPES, ARCHETYPES_LINE, PRIORITY_TURNS, PRIORITY_TURNS_LINE, REL_TYPES } from '../src/domain/compendium/catalogData.js';
 import { buildBandLadders } from '../src/domain/compendium/bandLadders.js';
+import { tieRows } from '../src/domain/compendium/tiesOfPeople.js';
+import { crisisPriceRows, landYieldText } from '../src/domain/supply/crisisPrices.js';
+import { STRESS_TYPE_MAP } from '../src/data/stressTypes.js';
 import { APPROVED_CORPUS, corpusCompendiumBlock } from '../src/domain/compendium/corpusStaging.js';
 import { institutionalCatalog } from '../src/data/institutionalCatalog.js';
 import { CULTURE_PROFILES, CULTURE_PROFILE_KEYS } from '../src/data/cultureProfiles.js';
@@ -144,11 +147,11 @@ const CAUSAL_VARIABLE_DESC = {
   trade_connectivity:       'How well the settlement is tied to trade routes, and how freely goods come and go.',
   healing_capacity:         'How well its healers and temples can treat wounds and sickness.',
   defense_readiness:        'How well the settlement could withstand an attack, with the walls, garrison and militia it has.',
-  criminal_opportunity:     'How much room the settlement leaves for crime. Its marks run from negligible to rampant.',
+  criminal_opportunity:     'How much room the settlement leaves for crime. Its marks, from least to most, are negligible, contained, elevated, acute and rampant.',
   religious_authority:      'How much say religion has in how the settlement is ruled and how its people live.',
   housing_pressure:         'Whether there are homes enough for its people. Many newcomers at once crowd them.',
   infrastructure_condition: 'The state of its roads, bridges, walls and public works.',
-  magical_stability:        'How steady its magic is. Much practice, and a power that oversees it, keep it so. Where there is no magic, a settlement’s page leaves this one out.',
+  magical_stability:        'How steady its magic is. Much practice, and a power that oversees it, keep it so. In a world without magic, a settlement’s page leaves this one out.',
   social_trust:             'How far people trust one another and those who lead them. It frays under hardship, quarrels and betrayal.',
   economic_capacity:        'How strong its economy is, and on how many trades it rests.',
   law_order:                'How firmly the law holds from day to day. A court and a watch raise it, and crime lowers it.',
@@ -597,6 +600,12 @@ export function buildCompendiumDataObject() {
     // until the owner commits approved candidates to corpusStaging.js). Staged/rejected
     // candidates live only in the runtime store and NEVER reach this artifact. ─────────
     corpus: corpusCompendiumBlock(APPROVED_CORPUS),
+
+    // What each crisis does to prices, and what an abundant and a depleted resource give: baked, for their tables stay off the first page.
+    crisisPrices: Object.fromEntries(Object.keys(STRESS_TYPE_MAP).sort().map((id) => [id, crisisPriceRows(id)])),
+    landText: landYieldText(),
+    // Every kind of tie between two people, under the engine's name for it.
+    ties: tieRows(),
 
     institutions: {
       tierCount: Object.keys(institutionalCatalog).length,

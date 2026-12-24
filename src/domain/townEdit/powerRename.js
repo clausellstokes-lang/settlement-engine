@@ -19,6 +19,7 @@
  * codes as a person's rename: the history, the receipts, the settings, the maker's words), the neighbour saves' links, and the save's
  * narrative copy (`leftOnRow`). The door changes one town's record only.
  */
+import { sameJson } from '../../kernel/sameJson.js';
 import { applyFactionRenameToSettlement } from '../factionRename.js';
 import { powerNameHeldBy } from '../powerNameHeld.js';
 import { nameOf } from '../rulingPower.js';
@@ -88,7 +89,7 @@ function apply(settlement, change) {
   /** @type {DeltaLine[]} */
   const delta = named.map(([, to]) => ({ op: 'change', thing: { kind: 'power', name: to }, field: 'name', cause: 'power_renamed' }));
   for (const key of new Set([...Object.keys(before), ...Object.keys(settlement)])) {
-    if (JSON.stringify(before[key]) !== JSON.stringify(settlement[key])) delta.push({ op: 'change', thing: { kind: 'part', name: key }, cause: 'name_followed' });
+    if (!sameJson(before[key], settlement[key])) delta.push({ op: 'change', thing: { kind: 'part', name: key }, cause: 'name_followed' });
   }
   /** @type {LeftLine[]} */
   const left = [];
@@ -96,8 +97,8 @@ function apply(settlement, change) {
     const test = wholeNameTest(from);
     if (!test) continue;
     for (const [path, str] of stringsAt(settlement, '', [])) {
-      if (!test.test(str) || /\.formerNames\[\d+\]$/.test(path)) continue;
       const key = path.split(/[.[]/)[0];
+      if (!test.test(str) || key === 'townPlaces' || /\.formerNames\[\d+\]$/.test(path)) continue;
       left.push({ thing: { kind: 'power', name: to }, cause: NAME_HELD[key] ?? 'still_names_old', where: path });
     }
     if (list(settlement.neighbourNetwork).length || list(settlement.interSettlementRelationships).length) left.push({ thing: { kind: 'power', name: to }, cause: 'neighbour_links_name_old', where: 'neighbourNetwork' });

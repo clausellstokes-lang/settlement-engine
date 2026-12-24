@@ -43,6 +43,7 @@ import { isCanonSave } from '../domain/campaign/canon.js'; import { changeReason
 import { persistSaveUpdate, waitingSaveUpdate, withdrawSaveUpdate } from './campaignSliceShared.js';
 import { adoptPublicProseAck } from './settlementSlice.js';
 import { saves } from '../lib/saves.js';
+import { sameJson } from '../kernel/sameJson.js';
 import { asOneChange, ordered, rememberChange, unstamped } from './lastChange.js';
 import { engineRemoteOpen, runRemoteTownChange } from '../lib/engineRemote.js';
 import { townChangeCode } from '../lib/townChangeRefusal.js';
@@ -183,6 +184,39 @@ export function beginTownEdit(get, set, saveId) {
 }
 
 /**
+ * One change asked of the door: the one handed in, else the real one, loaded at the first change. A refusal comes as a code.
+ * @param {() => any} get @param {Record<string, any>} town the row the change is asked of @param {unknown} change @param {{door?: TownDoor}} [opts]
+ * @returns {Promise<{ok: true, town: Record<string, any>, delta: DeltaLine[], left: LeftLine[]} | {ok: false, code: string, detail?: unknown}>}
+ */
+async function askedOf(get, town, change, opts) {
+  let door = opts && typeof opts.door === 'function' ? opts.door : null;
+  if (!door) {
+    try {
+      door = (await loadDoor()).applyTownChange;
+    } catch {
+      return { ok: false, code: 'door_unavailable' };
+    }
+  }
+  const result = await door(town, change);
+  // A session another device has claimed is the store's eviction to say, as for a re-roll (settlementRegenAction.js)
+  if (result?.code === 'session_superseded') get().evictSession?.();
+  if (result && result.ok) return result;
+  const code = result && typeof result.code === 'string' ? result.code : 'refused';
+  return result && result.detail !== undefined ? { ok: false, code, detail: result.detail } : { ok: false, code };
+}
+
+/**
+ * What the door says of a change that is not taken: no step, nothing written. For a page that tells what a choice changes before Save takes it; the
+ * answer is then handed to `applyTownEditChange` as its door, so nothing is worked twice.
+ * @param {() => any} get @param {unknown} change @param {Record<string, any>} town the row the change is asked of: the working copy's, or an earlier answer's
+ * @param {{door?: TownDoor}} [opts] the door, for a case
+ * @returns {ReturnType<typeof askedOf>}
+ */
+export async function askTownEditChange(get, change, town, opts) {
+  return editOf(get()) ? askedOf(get, town, change, opts) : { ok: false, code: 'no_edit' };
+}
+
+/**
  * Take one change through the door, on the town as the working copy now stands.
  * @param {() => any} get
  * @param {(fn: (draft: any) => void) => void} set
@@ -203,25 +237,12 @@ export async function applyTownEditChange(get, set, change, opts) {
   /** @type {any} */
   let result;
   try {
-    let door = opts && typeof opts.door === 'function' ? opts.door : null;
-    if (!door) {
-      try {
-        door = (await loadDoor()).applyTownChange;
-      } catch {
-        return { ok: false, code: 'door_unavailable' };
-      }
-    }
-    result = await door(town, change);
+    result = await askedOf(get, town, change, opts);
   } finally {
     // The copy may have been thrown away while the door was loading or at work: write only into the edit that asked.
     if (stands()) set((draft) => { draft[TOWN_EDIT_KEY].inFlight = false; });
   }
-  // A session another device has claimed is the store's eviction to say, as for a re-roll (settlementRegenAction.js)
-  if (result?.code === 'session_superseded') get().evictSession?.();
-  if (!result || !result.ok) {
-    const code = result && typeof result.code === 'string' ? result.code : 'refused';
-    return result && result.detail !== undefined ? { ok: false, code, detail: result.detail } : { ok: false, code };
-  }
+  if (!result.ok) return result;
   if (!stands()) return { ok: false, code: 'no_edit' };
   const step = {
     change: /** @type {Record<string, unknown>} */ (change),
@@ -305,8 +326,7 @@ function leftOfSteps(steps) {
 function stillTheSavedTown(row, base) {
   if (!row) return false;
   if (String(row.timestamp ?? '') !== String(base.timestamp ?? '')) return false;
-  if (row.settlement === base.settlement) return true;
-  return JSON.stringify(row.settlement) === JSON.stringify(base.settlement);
+  return sameJson(row.settlement, base.settlement);
 }
 
 /**
@@ -397,7 +417,7 @@ export async function writeSavedRecord(get, set, row, settlement, also = {}) {
   if (ok || landed) { await wordsFollowTheirPowers(get, row, settlement); narrationFollowing(row.id, narrationFollows(get, row, settlement)).catch(() => {}); return { ok: true }; }
   withdrawSaveUpdate(row.id, { settlement }, earlier);
   // LAID BACK ONLY WHERE THIS WRITE'S RECORD STILL STANDS: a change another writer made meanwhile is left as it is
-  const stands = (/** @type {unknown} */ held) => held === settlement || JSON.stringify(held) === JSON.stringify(settlement);
+  const stands = (/** @type {unknown} */ held) => sameJson(held, settlement);
   if (stands(rowOf(get(), saveId)?.settlement)) write(row.id, { settlement: row.settlement, timestamp: row.timestamp });
   set((draft) => {
     if (draft.activeSaveId != null && String(draft.activeSaveId) === saveId && stands(draft.settlement)) draft.settlement = state.settlement;

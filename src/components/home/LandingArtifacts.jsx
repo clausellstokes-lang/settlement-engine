@@ -55,6 +55,7 @@ import { tl } from '../../copy/landing.js';
 import { fixture } from './landingFixture.js';
 import { preferredImageExt } from '../../config/pageBackgrounds.js';
 import { SIZE_LABEL } from '../../config/tierFacts.js';
+import { curly } from '../../domain/display/townText.js';
 
 const MONO = fontFamily.mono;
 export const SCENE = (name) => `url('/backgrounds/landing/${name}-1400.jpg')`;
@@ -228,7 +229,7 @@ export function MiniDossierCard({ onNavigate }) {
         {/* The brief's final line fades out (deliberate incompleteness — the
             rest lives in the dossier the visitor forges). */}
         <p className="sf-landing-prose-fade" style={{ margin: '0 0 14px', fontFamily: serif_, fontStyle: 'italic', fontSize: FS.lg, lineHeight: 1.6, color: SECOND }}>
-          {town.pressure}
+          {curly(town.pressure)}
         </p>
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           {town.hooks.map((hook, i) => (
@@ -393,7 +394,7 @@ export function AdvanceTimeCard() {
                   <span style={{ fontFamily: sans, fontSize: FS['14'], fontWeight: 800, color: SECOND }}>{entry.headline}</span>
                 </div>
                 <span style={{ fontFamily: serif_, fontSize: FS.lg, lineHeight: 1.5, color: BODY }}>
-                  {entry.text}
+                  {curly(entry.text)}
                 </span>
               </div>
             ))}
@@ -501,7 +502,7 @@ export function RealmMapCard() {
                 <Chip>{entry.kind}</Chip>
                 <span style={{ fontFamily: sans, fontSize: FS['14'], fontWeight: 700, color: NOTE_INK }}>{entry.week}</span>
               </div>
-              <span style={{ fontFamily: serif_, fontSize: FS.lg, lineHeight: 1.5, color: BODY }}>{entry.text}</span>
+              <span style={{ fontFamily: serif_, fontSize: FS.lg, lineHeight: 1.5, color: BODY }}>{curly(entry.text)}</span>
             </div>
           ))}
         </div>

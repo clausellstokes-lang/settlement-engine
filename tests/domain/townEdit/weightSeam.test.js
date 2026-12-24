@@ -19,6 +19,7 @@ import { isCriminalInstitution } from '../../../src/domain/people/cardVeil.js';
 import { unlistedDifferences } from '../../helpers/townEditProof.js';
 import { institutionAbsorbs } from '../../../src/domain/townEdit/institutionAbsorbs.js';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
+import { withoutUnity } from '../../../src/generators/people/unity.js';
 import { frozenSave } from './townEditTowns.js';
 
 const forge = (tradeRouteAccess) => generateSettlementPipeline({ settType: 'village', terrainOverride: 'plains', tradeRouteAccess, culture: 'germanic', monsterThreat: 'moderate' },
@@ -53,7 +54,8 @@ describe('the seam of weight', () => {
     const rule = weighTown(simulatorsFigures(after)); // asked of the simulator's own figures for the roster, as the seam asks it
     expect(rule.institutions.find((x) => x.name === name)?.sizesAbove).toBe(1);
     expect(rule.institutions.find((x) => x.name === name)?.powerWeight).toBeGreaterThan(0);
-    expect(after.powerStructure.factions.map((f) => [f.faction, f.power])).toEqual(rule.powers.map((p) => [p.faction, p.power]));
+    // the unity of each power's people is laid after the rule (unity.js): taken off, the figures are the rule's own
+    expect(withoutUnity(after).powerStructure.factions.map((f) => [f.faction, f.power])).toEqual(rule.powers.map((p) => [p.faction, p.power]));
     expect(sum(after.powerStructure.factions, 'power')).toBe(100);
     expect(sum(after.economicState.incomeSources, 'percentage')).toBe(100);
     expect(after.powerStructure.factions.some((f) => f.own)).toBe(false); // one size: to the powers it backs, no power of its own

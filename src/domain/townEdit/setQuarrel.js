@@ -21,6 +21,7 @@
 import { QUARREL_KINDS, quarrelKindOf } from '../../data/readyLines/quarrels.js';
 import { createPRNG } from '../../kernel/prng.js';
 import { fnv1a32 } from '../../kernel/proseHash.js';
+import { sameJson } from '../../kernel/sameJson.js';
 import { withQuarrel, withoutQuarrel } from '../../generators/factionDynamics.js';
 import { createGenerationWorldLaw } from '../../generators/generationContext.js';
 import { getStressFlags } from '../../generators/helpers.js';
@@ -229,7 +230,7 @@ function apply(settlement, change) {
     delta.push(powers('conflicts'));
   }
   const noted = withQuarrel(withoutQuarrel(settlement.powerStructure, old, others), next, [...others, next]);
-  if (JSON.stringify(noted?.factionRelationships) !== JSON.stringify(settlement.powerStructure?.factionRelationships)) {
+  if (!sameJson(noted?.factionRelationships, settlement.powerStructure?.factionRelationships)) {
     settlement.powerStructure = noted;
     delta.push(powers('factionRelationships'));
   }

@@ -8,6 +8,7 @@
  * Pure: it reads two records and writes neither.
  * @enforced-by tests/domain/display/priceMoves.test.js
  */
+import { sameJson } from '../../kernel/sameJson.js';
 import { serviceKindOf } from '../../data/serviceKinds.js';
 import { SUPPLY_GOODS } from '../../data/supplyGoods.js';
 import { institutionDisplayNameShownIn } from './institutionDisplayNameShown.js';
@@ -16,6 +17,7 @@ import { pricesShownOf } from './priceShown.js';
 import { priceRankOf } from './priceWords.js';
 import { serviceLabel } from './servicesDisplay.js';
 import { servicesShownOf } from './townOffers.js';
+import { wareNameOf } from './wareNames.js';
 
 /** The most names one line tells. */
 export const NAMES_TOLD = 8;
@@ -30,8 +32,8 @@ export const KIND_WORDS = Object.freeze({
   killers: 'assassins', magic_travel: 'magical travel', seers: 'seers', fighters: 'mercenaries', training: 'weapons training',
   freight: 'freight', passage: 'passage', storage: 'storage', escorts: 'escorts', shipwork: 'shipyards', shows: 'shows',
   thieves: 'thieves', secrets: 'secrets', rackets: 'protection', monsters: 'monster hunters', secret_messages: 'secret messages',
-  pawn: 'pawnbrokers', slave_trade: 'slave dealers', auctions: 'auctions', guides: 'guides', minds: 'dream magic', animals: 'animal keepers',
-  smuggling: 'smugglers', guards: 'guards', mending: 'mending', birth: 'midwives', burial: 'burials', horses: 'horses for hire',
+  pawn: 'pawnbrokers', slave_trade: 'slavers', auctions: 'auctions', guides: 'guides', minds: 'dream magic', animals: 'animal handlers',
+  smuggling: 'smugglers', guards: 'guards', mending: 'mending', birth: 'midwives', burial: 'burials', horses: 'animals for hire',
   safe_houses: 'safe houses', company: 'companionship', building: 'builders', pilgrimage: 'pilgrimage', childcare: 'child care',
   scribes: 'scribes', skilled_hire: 'specialists', baths: 'baths', forged_papers: 'forged papers', interpreters: 'interpreters',
 });
@@ -45,7 +47,7 @@ const storedName = (row) => String(row.storedName ?? row.name);
 function toldAs(row, own) {
   const known = own ? null : serviceKindOf(storedName(row), row.institution);
   const ware = known?.entry.ware;
-  if (ware && Object.hasOwn(SUPPLY_GOODS, ware)) return SUPPLY_GOODS[ware].name.toLowerCase();
+  if (ware && Object.hasOwn(SUPPLY_GOODS, ware)) return wareNameOf(ware === 'arrows' ? 'bows' : ware) ?? SUPPLY_GOODS[ware].name.toLowerCase();
   if (known && Object.hasOwn(KIND_WORDS, known.kind)) return KIND_WORDS[known.kind];
   return own ? row.name : row.name.toLowerCase();
 }
@@ -96,6 +98,6 @@ export function priceMovesOf(before, after) {
  */
 export function onlyPricesMoved(before, after) {
   if (!pricesShownOf(after)) return false;
-  const unpriced = (/** @type {any} */ town) => JSON.stringify(town?.availableServices ?? null, (key, value) => (key === 'price' || key === 'why' ? undefined : value));
-  return unpriced(before) === unpriced(after);
+  const unpriced = (/** @type {any} */ town) => JSON.parse(JSON.stringify(town?.availableServices ?? null, (key, value) => (key === 'price' || key === 'why' ? undefined : value)));
+  return sameJson(unpriced(before), unpriced(after));
 }

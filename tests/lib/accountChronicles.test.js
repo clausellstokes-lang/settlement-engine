@@ -27,7 +27,7 @@ const get = () => state;
 
 beforeEach(async () => {
   localStorage.clear(); forgetHeld(); cap.bytes = 0;
-  await addChange('s1', { id: 'created', at: AT[0], kinds: ['settlement'], acts: [{ act: 'add', of: 'settlement' }], own: [{ now: 'Forged on the Create page.', op: 'add' }, { label: 'Size', now: 'Town', op: 'add' }], things: [] });
+  await addChange('s1', { id: 'created', at: AT[0], kinds: ['settlement'], acts: [{ act: 'add', of: 'settlement' }], own: [{ now: 'From a data file.', op: 'add' }, { label: 'Size', now: 'Town', op: 'add' }], things: [] });
   await addChange('s1', { id: 'b', at: AT[1], kinds: ['people'], acts: [{ act: 'change', of: 'person', id: 'p1', name: 'Fridwald' }], own: [{ label: 'Flaw', was: 'Proud', now: 'Greedy' }], things: [{ op: 'change', page: 'npcs', lines: [{ now: 'SEEN ONLY UNDER SHOW' }] }] });
   changeWaiting('sending', 'maker-1', () => [{ saveId: 's1', entry: { id: 'c', at: AT[2], kinds: ['sharing'], acts: [{ act: 'remove', of: 'share' }], own: [], things: [] } }]);
 });
@@ -41,7 +41,7 @@ describe('the data file', () => {
     expect(ash.chronicle).toEqual([
       `${momentWords(AT[2])}: Stopped sharing the settlement.`,
       `${momentWords(AT[1])}: Changed Fridwald.`, `    Flaw: ${nowReads('Proud', 'Greedy')}`,
-      `${momentWords(AT[0])}: Created the settlement.`, '    Forged on the Create page.', '    Size: Town',
+      `${momentWords(AT[0])}: Created the settlement.`, '    From a data file.', '    Size: Town',
     ]);
     expect(elm.chronicle, 'one older than its Chronicle tells the day it was made').toEqual([`${momentWords(saves[1].createdAt)}: Created the settlement.`]);
     expect(file.json).not.toContain('SEEN ONLY UNDER SHOW');

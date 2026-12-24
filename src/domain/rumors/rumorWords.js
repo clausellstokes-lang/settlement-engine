@@ -24,6 +24,7 @@
  */
 import { RUMOR_LINES } from '../../data/rumors/rumorLines.js'; import { RUMOR_LINE_DECLARATIONS } from '../../data/rumors/rumorLineDeclarations.js'; import { factsOf } from '../facts/factsOf.js'; import { declarationAdmits, declarationOf } from '../facts/factVocabulary.js';
 import { asThePoolsSpell } from '../display/poolSpelling.js'; import { townRumorsOf, rumorFactsOf, rumorAdmitted, rumorMattersOf, falseNoteOf, deadWrongDrawOf, rumorDrawOf, OPEN_MATTERS, POWER_MATTERS, FALSE_MATTERS, RUMOR_KINDS } from './townRumors.js';
+import { sameJson } from '../../kernel/sameJson.js';
 import { spokenNameOf } from '../voices/personGrounds.js';
 import { powerNameWithArticle } from '../display/powerSentenceName.js';
 import { institutionSentenceNoun } from '../display/institutionSentenceNoun.js';
@@ -495,7 +496,7 @@ export function readyRumoursOf(s, id = '') {
   /** @type {Array<{ words: string, truth: string, line?: number }>} */
   const out = readyWordsOf(s, id).filter((l) => l.text && !said.has(lineLettersOf(l.text))).map((l) => ({ words: l.text, truth: ownTruth, line: l.line }));
   // a matter some rumour of the set tells: every fact of it stands in that rumour
-  const tells = (/** @type {Record<string, any>} */ held) => set.some((r) => Object.entries(held).every(([k, v]) => JSON.stringify(/** @type {Record<string, any>} */ (r)[k]) === JSON.stringify(v)));
+  const tells = (/** @type {Record<string, any>} */ held) => set.some((r) => Object.entries(held).every(([k, v]) => sameJson(/** @type {Record<string, any>} */ (r)[k], v)));
   /** @param {Array<Record<string, any>>} bodies in the order they are to stand @returns {void} */
   const block = (bodies) => {
     const told = bodies.map((body, i) => {

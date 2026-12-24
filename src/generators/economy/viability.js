@@ -237,7 +237,7 @@ const generatePowerDynamics = (population, institutions, economicState, config =
     const evaluated = evaluateWaterDependency(config, institutions);
     // a siege stops the trade the crafts are supplied by, whatever its strength in other times
     const besieged = (config?.stressTypes || []).includes('under_siege') && !isTradeRouteDisconnected(config?.tradeRouteAccess || 'road');
-    const water = besieged ? { ...evaluated, note: 'Trade has stopped, so its crafts get no materials from outside.' } : evaluated;
+    const water = besieged ? { ...evaluated, note: 'The siege has cut the trade, so the crafts here are short of materials from outside.' } : evaluated;
     if (water.strength === 'strong') {
       suggestions.push({
         category: 'Economic Diversity',

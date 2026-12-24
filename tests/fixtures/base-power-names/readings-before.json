@@ -393,7 +393,7 @@
    },
    "standing": [
     "",
-    "The gap between them and the Religious Authorities is narrow. A single shift in patronage, scandal, or armed muscle could swap their positions. The craft guilds are present but outpaced; merchants set prices, craft masters object, and merchants win more often than not.",
+    "The gap between them and the Religious Authorities is narrow. A single shift in patronage, scandal, or armed muscle could swap their positions. The artisans are present but outpaced; merchants set prices, craft masters object, and merchants win more often than not.",
     "They are always at the table, but cannot set their own terms. The merchants have drawn ahead, and the noble families are using every law and every social tie they have to slow them down.",
     "",
     "They and the religious authorities both keep people in line. The garrison deals with bodies and the clergy with minds, and each wishes the other would keep quieter.",
@@ -898,16 +898,16 @@
     "lapsed": 8.881784197001252e-16
    },
    "standing": [
-    "The craft guilds are present but outpaced; merchants set prices, craft masters object, and merchants win more often than not.",
+    "The artisans are present but outpaced; merchants set prices, craft masters object, and merchants win more often than not.",
     "The gap between them and the Merchant Guilds is narrow. A single shift in patronage, scandal, or armed muscle could swap their positions. The arcane orders are present but operate in the clergy's shadow. Questions of what is sanctioned magic and what is heresy remain deliberately unresolved.",
     "Three powers stand almost level here, and no one leads; every council vote has to be bargained for. The merchants have drawn ahead, and the noble families are using every law and every social tie they have to slow them down.",
-    "The craft guilds are present but outpaced; merchants set prices, craft masters object, and merchants win more often than not.",
-    "A slow war with the guild: arrests are made, the gangs rebuild, deals are struck and quietly broken. They and the religious authorities both keep people in line. The garrison deals with bodies and the clergy with minds, and each wishes the other would keep quieter.",
+    "The artisans are present but outpaced; merchants set prices, craft masters object, and merchants win more often than not.",
+    "A slow war with the criminals: arrests are made, the gangs rebuild, deals are struck and quietly broken. They and the religious authorities both keep people in line. The garrison deals with bodies and the clergy with minds, and each wishes the other would keep quieter.",
     "The clergy have more say in public affairs, so the arcane orders work around them and never challenge them openly.",
     "",
     "The merchants consistently outvote them on pricing and labour standards, so craft masters now win what they can by adding their own conditions to each deal.",
     "",
-    "They are roughly even with the military: the garrison can arrest their people, and the guild can make every investigation costly."
+    "They are roughly even with the military: the garrison can arrest their people, and they can make every investigation costly."
    ]
   }
  },
@@ -1324,13 +1324,13 @@
    },
    "standing": [
     "",
-    "They operate in the shadow of the governing council, close enough to matter and too far behind to lead. The craft guilds are present but outpaced; merchants set prices, craft masters object, and merchants win more often than not.",
-    "They are always at the table, but cannot set their own terms. A slow war with the guild: arrests are made, the gangs rebuild, deals are struck and quietly broken. They and the religious authorities both keep people in line. The garrison deals with bodies and the clergy with minds, and each wishes the other would keep quieter.",
+    "They operate in the shadow of the governing council, close enough to matter and too far behind to lead. The artisans are present but outpaced; merchants set prices, craft masters object, and merchants win more often than not.",
+    "They are always at the table, but cannot set their own terms. A slow war with the criminals: arrests are made, the gangs rebuild, deals are struck and quietly broken. They and the religious authorities both keep people in line. The garrison deals with bodies and the clergy with minds, and each wishes the other would keep quieter.",
     "The arcane orders are present but operate in the clergy's shadow. Questions of what is sanctioned magic and what is heresy remain deliberately unresolved.",
     "The clergy have more say in public affairs, so the arcane orders work around them and never challenge them openly.",
     "The merchants have drawn ahead, and the noble families are using every law and every social tie they have to slow them down.",
     "The merchants consistently outvote them on pricing and labour standards, so craft masters now win what they can by adding their own conditions to each deal.",
-    "They are roughly even with the military: the garrison can arrest their people, and the guild can make every investigation costly."
+    "They are roughly even with the military: the garrison can arrest their people, and they can make every investigation costly."
    ]
   }
  },
@@ -1629,7 +1629,7 @@
    },
    "standing": [
     "",
-    "The gap between them and the governing council is narrow. A single shift in patronage, scandal, or armed muscle could swap their positions. The craft guilds are present but outpaced; merchants set prices, craft masters object, and merchants win more often than not.",
+    "The gap between them and the governing council is narrow. A single shift in patronage, scandal, or armed muscle could swap their positions. The artisans are present but outpaced; merchants set prices, craft masters object, and merchants win more often than not.",
     "Three powers stand almost level here, and no one leads; every council vote has to be bargained for.",
     "They and the religious authorities both keep people in line. The garrison deals with bodies and the clergy with minds, and each wishes the other would keep quieter.",
     "The merchants consistently outvote them on pricing and labour standards, so craft masters now win what they can by adding their own conditions to each deal.",

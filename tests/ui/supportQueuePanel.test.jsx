@@ -176,7 +176,7 @@ describe('A5 — SupportQueuePanel refusals and the customer-facing wire (T7 sur
     render(<Panel />);
     await openTicket();
     fireEvent.click(screen.getByRole('button', { name: /^assign to me$/i }));
-    expect((await screen.findByRole('alert')).textContent).toMatch(/admin action failed/i);
+    expect((await screen.findByRole('alert')).textContent).toBe('That did not finish. Open the ticket again before you try again.');
     expect(screen.queryByText('The ticket is assigned to you.')).toBeNull();
   });
 
@@ -185,7 +185,7 @@ describe('A5 — SupportQueuePanel refusals and the customer-facing wire (T7 sur
     const Panel = await importPanel();
     render(<Panel />);
     fireEvent.click(screen.getByRole('button', { name: /show tickets/i }));
-    expect((await screen.findByRole('alert')).textContent).toMatch(/insufficient privileges/i);
+    expect((await screen.findByRole('alert')).textContent).toBe('The tickets did not load. Try again.');
   });
 
   test('the status filter rides list_ticket_pool', async () => {

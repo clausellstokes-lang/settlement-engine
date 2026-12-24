@@ -49,15 +49,20 @@ describe("the crisis's second unit", () => {
     expect(powersOf(after)).toContain('Grain Holders');
   }, 600_000);
 
-  it("a gone power's mint leaves by the people's removal (power_dropped), its power's lines not left hanging", () => {
-    for (const [label, c] of [['thorp/plains/road', { kind: 'remove-crisis', type: 'indebted' }], ['town/riverside/road', { kind: 'add-crisis', type: 'under_siege' }]]) {
-      const r = change(town(label), c, label);
-      const gone = label.startsWith('thorp') ? 'npc_power_creditor_s_representative' : 'npc_power_gentry';
-      expect(person(r.town.settlement, gone), label).toBeUndefined();
-      expect(r.delta, label).toContainEqual({ op: 'remove', thing: { kind: 'person', id: gone }, cause: 'power_dropped' });
+  it("whoever stands for a power that only a crisis brings leaves with it (power_dropped); whoever stands for one of the settlement's own lives on without the office", () => {
+    const [creditor, lord] = [
+      ['thorp/plains/road', { kind: 'remove-crisis', type: 'indebted' }, 'npc_power_creditor_s_representative'],
+      ['town/riverside/road', { kind: 'add-crisis', type: 'under_siege' }, 'npc_power_gentry'],
+    ].map(([label, c, id]) => ({ id, was: town(label), r: change(town(label), c, label) }));
+    expect(person(creditor.r.town.settlement, creditor.id)).toBeUndefined();
+    expect(creditor.r.delta).toContainEqual({ op: 'remove', thing: { kind: 'person', id: creditor.id }, cause: 'power_dropped' });
+    expect(powersOf(person(lord.was, lord.id))).toEqual(['Gentry']);
+    expect(powersOf(person(lord.r.town.settlement, lord.id)), 'the Gentry gives way to the siege, the lord is there still').toEqual([]);
+    expect(change(lord.r.town.settlement, { kind: 'remove-crisis', type: 'under_siege' }).town.settlement.npcs).toEqual(lord.was.npcs);
+    for (const { id, r } of [creditor, lord]) {
       const powers = new Set(r.town.settlement.powerStructure.factions.map((f) => f.faction));
-      for (const l of r.left) if (l.thing.kind === 'power') expect(powers.has(l.thing.name), `${label} ${l.cause} ${l.thing.name}`).toBe(true);
-      expect(r.left.filter((l) => l.thing.id === gone), label).toEqual([]);
+      for (const l of r.left) if (l.thing.kind === 'power') expect(powers.has(l.thing.name), `${l.cause} ${l.thing.name}`).toBe(true);
+      expect(r.left.filter((l) => l.thing.id === id)).toEqual([]);
     }
   }, 600_000);
 

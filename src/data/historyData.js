@@ -1278,7 +1278,7 @@ export const HISTORICAL_EVENTS_DATA = [
     description: 'The young want to change how things are done, and the old will not let them',
     factions: ['Traditionalists', 'Progressives', 'Pragmatic middle'],
     lastingEffects: [
-      'Council seats now formally split between the old guard and the young',
+      'Offices in the hall are now split between the old guard and the young',
       'A youth assembly won a permanent advisory voice in the aftermath',
     ],
     plotHooks: [
@@ -1479,10 +1479,10 @@ export const HISTORICAL_EVENTS_DATA = [
           { text: 'Someone with power would rather the trade went elsewhere, and is quietly making it harder', excludes: ['crisis: under_siege'] },
           { text: 'A trader swears a rival is spreading rumours to drive the buyers away, and has the letters to prove it', excludes: ['crisis: under_siege'] },
           'An old contract obliges a distant partner to trade here, if anyone can enforce it',
-          { text: 'Someone with power is already bargaining in secret over who gets the trade when the siege ends', needs: ['crisis: under_siege'] },
+          { text: 'Someone with power is bargaining in secret over who gets the trade the siege cut off', needs: ['crisis: under_siege'] },
         ] },
       // the words while a siege stands (tensionByMemory's `besieged`): the trade has stopped, so nobody asks whether it is about to
-      besieged: { description: 'Who is to blame for the trade that has stopped is the quarrel of the day, and nobody agrees on what should have been done',
+      besieged: { description: 'The siege cut the trade the settlement lives on, and who should bear the loss is the quarrel of the day',
         factions: ['Traders who fear the buyers will not come back', 'Workers without wages', 'Those who hold the last goods'] } },
     severity: ['major'],
   },
@@ -1689,7 +1689,7 @@ export const HISTORICAL_EVENTS_DATA = [
     // TAIL-HISTORY Y13 (the chair's ruling, 2026-11-15: Y5 widened to every type; READ-ALL's aftermath shape): the words where the timeline holds no event of this type (generators/history/tensionByMemory.js :: tensionByMemory): a live quarrel, present tense, no past event (VETOABLE wording, the owner's)
     byMemory: { unanchored: { description: 'A dispute over the terms of trade with a partner settlement is souring, and it touches every merchant and every purse in the place',
         factions: ['Merchants who trade with the partner', 'Those who want new partners', 'Authorities caught between them'] },
-      besieged: { description: 'A dispute over the terms of trade with a partner settlement was still open when the roads closed, and the merchants go on arguing it inside' } },
+      besieged: { description: 'A dispute over the terms of trade with a partner settlement was still open when the roads closed, and the merchants go on arguing it among themselves' } },
     severity: ['minor', 'major'],
   },
 ]
@@ -2009,7 +2009,7 @@ export const HISTORY_DESC_SIBLINGS = Object.freeze({
   ]),
   "Tribute payments to the external creditor continue on a schedule": Object.freeze([
     Object.freeze({ text: "Tribute payments to the external creditor continue on a schedule", needs: Object.freeze(['crisis: indebted']) }),
-    Object.freeze({ text: "Tribute was paid to the creditor for many years before the debt was cleared", twinOf: "Tribute payments to the external creditor continue on a schedule", excludes: Object.freeze(['crisis: indebted']) }),
+    Object.freeze({ text: "The years of tribute to the creditor are still remembered", twinOf: "Tribute payments to the external creditor continue on a schedule", excludes: Object.freeze(['crisis: indebted']) }),
   ]),
   "Municipal borrowing now capped by a charter clause": Object.freeze([
     Object.freeze({ text: "Municipal borrowing now capped by a charter clause", needs: Object.freeze(['tier: ≥ town']) }),
@@ -2029,9 +2029,9 @@ export const HISTORY_DESC_SIBLINGS = Object.freeze({
     Object.freeze({ text: "Price ceilings on the affected goods still enforced in lean seasons", needs: Object.freeze(['market']) }),
     Object.freeze({ text: "In lean seasons the affected goods are still shared out by agreement, not sold to whoever pays most", twinOf: "Price ceilings on the affected goods still enforced in lean seasons", excludes: Object.freeze(['market']) }),
   ]),
-  "Council seats now formally split between the old guard and the young": Object.freeze([
-    Object.freeze({ text: "Council seats now formally split between the old guard and the young", needs: Object.freeze(['tier: ≥ town']) }),
-    Object.freeze({ text: "The old families and the young still quarrel over who speaks for the place", twinOf: "Council seats now formally split between the old guard and the young", needs: Object.freeze(['tier: ≤ village']) }),
+  "Offices in the hall are now split between the old guard and the young": Object.freeze([
+    Object.freeze({ text: "Offices in the hall are now split between the old guard and the young", needs: Object.freeze(['tier: ≥ town']) }),
+    Object.freeze({ text: "The old families and the young still quarrel over who speaks for the place", twinOf: "Offices in the hall are now split between the old guard and the young", needs: Object.freeze(['tier: ≤ village']) }),
   ]),
   "An oversight office was established to audit officials afterwards": Object.freeze([
     Object.freeze({ text: "An oversight office was established to audit officials afterwards", needs: Object.freeze(['tier: ≥ town']) }),

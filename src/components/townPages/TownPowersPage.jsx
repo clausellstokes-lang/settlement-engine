@@ -19,11 +19,12 @@ import SaveLine from './SaveLine.jsx';
 import { renameSaveCheck } from './renameHides.js';
 import { carryHides } from './carryHides.js';
 import { CHOOSE_GOVERNMENT, chosenGovernmentOf, governmentChoicesOf } from '../../domain/townEdit/governmentChoose.js';
-import { CHOOSE_RULER, occupiersRule, rulerChoicesOf } from '../../domain/townEdit/rulerChoose.js';
+import { CHOOSE_RULER, occupiersRule, rulerChoicesOf, withRulerSeated } from '../../domain/townEdit/rulerChoose.js';
 import { seatHeadOf } from '../../domain/dossier/seatHead.js';
 import { governmentOwnLabel, ownNameLabel, powerNameListed } from '../../domain/display/powerOwnName.js';
 import { InkKey, Names, Told } from './AddingNames.jsx';
 import { useTeller } from './useTeller.js'; import { countPicked, measureSaved } from './pickedNames.js';
+import { useAsked } from './useAsked.js';
 import { TOWN_PAGE_WORDS as W, refusalLine, comesBackLine, nowReads } from '../../copy/townPages.js';
 import '../../styles/editKit.css';
 import '../../styles/editKitPage.css';
@@ -68,8 +69,6 @@ const unstamped = (v) => {
 
 /** The fixed label at a line's end: which power it names, whatever is typed over the line. @param {{ own: string }} props */
 const OwnLabel = ({ own }) => <span className="tp-own" data-town-own="">{own}</span>;
-/** The town as a change would leave it through the one door, the end of the step with it; null where the door refuses. @param {any} town @param {any} change */
-const throughTheDoor = (town, change) => { const done = applyTownChange({ id: town.id ?? 'preview', settlement: town }, change); return done.ok ? done.town.settlement : null; };
 /** The old and the new of each thing a choice moves, as "What changes" prints them. @param {any} was @param {any} next @param {string | null} from @param {string | null} to @returns {Array<[string, string]>} */
 function whatMoves(was, next, from, to) {
   const [old, now] = [was, next].map((s) => { const g = chosenGovernmentOf(s); return { government: String(printedGovernmentName(g.name) || ''), title: String(printedGovernmentName(g.title || '') || ''), person: seatHeadOf(s)?.ruler?.name || '', leg: s.powerStructure.publicLegitimacy }; });
@@ -114,19 +113,24 @@ export default function TownPowersPage({ saveId, onClose }) {
   }, [town]);
   const renames = powers.filter((n) => typeof typed[n] === 'string' && settled(typed[n]) !== n).map((n) => [n, typed[n]]);
   const ruleStored = town?.powerStructure?.seat ? governmentNameOf(town) : '';
-  // THE GOVERNMENT CHOSEN (R82): the names the power in the seat can have here, A to Z, one of them black; the choice is laid on a copy to
-  // tell what changes, and is one step of the working copy at Save, before the names typed
+  // THE GOVERNMENT CHOSEN (R82): the names the power in the seat can have here, A to Z, one of them black; what the choice changes is asked of
+  // the door (useAsked.js), and the answer is one step of the working copy at Save, before the names typed
   // WHO RULES (R82), chosen first: the powers a maker may seat, A to Z; the governments offered are then those of the power chosen
   const rulers = useMemo(() => orderByName(ruleStored ? rulerChoicesOf(town) : [], (c) => c.name), [town, ruleStored]);
   const seated = rulers.find((c) => c.on)?.id ?? null;
   const pickedRuler = pickRuler !== null && pickRuler !== seated && rulers.some((c) => c.id === pickRuler) ? pickRuler : null;
-  const seatedTown = useMemo(() => (pickedRuler ? throughTheDoor(town, { kind: CHOOSE_RULER, power: pickedRuler }) ?? town : town), [town, pickedRuler]);
+  const seatedTown = useMemo(() => (pickedRuler ? withRulerSeated(town, pickedRuler) : town), [town, pickedRuler]);
   const choices = useMemo(() => orderByName(ruleStored ? governmentChoicesOf(seatedTown) : [], (c) => c.name), [seatedTown, ruleStored]);
   const entries = useMemo(() => choices.map((c) => ({ key: `government:${c.id}`, name: c.name, fits: true })), [choices]);
   const rulerEntries = useMemo(() => rulers.map((c) => ({ key: `ruler:${c.id}`, name: powerNameListed(town, c.name), fits: true })), [rulers, town]);
   const stands = choices.find((c) => c.on)?.id ?? null;
   const picked = pick !== null && pick !== stands && choices.some((c) => c.id === pick) ? pick : null;
-  const after = useMemo(() => (picked ? throughTheDoor(seatedTown, { kind: CHOOSE_GOVERNMENT, name: picked }) : pickedRuler ? seatedTown : null), [seatedTown, picked, pickedRuler]);
+  const chosen = [...(pickedRuler ? [{ kind: CHOOSE_RULER, power: pickedRuler }] : []), ...(picked ? [{ kind: CHOOSE_GOVERNMENT, name: picked }] : [])];
+  /** The choices that every answer stood for: where one is refused or not answered, the page goes back to them. */
+  const stood = useRef({ pick, pickRuler });
+  const { laid, waits } = useAsked(get, count ? steps[count - 1].town ?? null : held?.base ?? null, chosen, (why) => { setPickRuler(stood.current.pickRuler); setPick(stood.current.pick); setRefused(why); }, working);
+  useEffect(() => { if (!waits) stood.current = { pick, pickRuler }; }, [waits, pick, pickRuler]);
+  const after = chosen.length && !waits ? laid[chosen.length - 1].town.settlement : null;
   const chosenKeys = useMemo(() => new Set([...[picked ?? stands].filter((id) => id !== null).map((id) => `government:${id}`), ...[pickedRuler ?? seated].filter((id) => id !== null).map((id) => `ruler:${id}`)]), [picked, stands, pickedRuler, seated]);
   /** What the saved settlement has, one of each: grey while another stands in its place. */
   const hadKeys = useMemo(() => {
@@ -178,7 +182,7 @@ export default function TownPowersPage({ saveId, onClose }) {
   const finish = () => { clearGuard.current(); closedRef.current = true; onClose(); };
 
   const onSave = async () => {
-    if (working || (!moved && !count && !owedRef.current)) return;
+    if (working || waits || (!moved && !count && !owedRef.current)) return;
     setWorking(true);
     setSaving(true);
     setSaveFault(null);
@@ -205,15 +209,12 @@ export default function TownPowersPage({ saveId, onClose }) {
         const hold = powerNameHeldBy(after ?? town, after ? governmentNameOf(after) : ruleStored, settled(String(typedRule)), row?.aiData);
         if (hold) { stop({ code: `name_held_${String(hold.kind || 'text')}` }); return; }
       }
-      if (pickedRuler !== null) {
-        const taken = await applyTownEditChange(get, set, { kind: CHOOSE_RULER, power: pickedRuler });
+      // the answers that were told are the ones taken: nothing is worked again
+      for (const [i, change] of chosen.entries()) {
+        const taken = await applyTownEditChange(get, set, change, { door: () => ({ ok: true, ...laid[i] }) });
         if (!taken.ok) { stop({ code: taken.code, detail: taken.detail }); return; }
-        setPickRuler(null); usedTool('powers', 'ruler_chosen');
-      }
-      if (picked !== null) {
-        const taken = await applyTownEditChange(get, set, { kind: CHOOSE_GOVERNMENT, name: picked });
-        if (!taken.ok) { stop({ code: taken.code, detail: taken.detail }); return; }
-        setPick(null); usedTool('powers', 'government_chosen');
+        const ruler = change.kind === CHOOSE_RULER;
+        (ruler ? setPickRuler : setPick)(null); usedTool('powers', ruler ? 'ruler_chosen' : 'government_chosen');
       }
       if (renames.length) {
         const taken = await applyTownEditChange(get, set, { kind: 'rename-powers', renames });
@@ -298,7 +299,7 @@ export default function TownPowersPage({ saveId, onClose }) {
 
   const blocked = openFault;
   // THE PAGE'S ACTIONS ARE THE BOOKMARK'S: "Save", then "Cancel", as on every adding page; a page the door refuses lists Cancel alone
-  const saveOff = working || (!moved && !count && !owed) || !!blocked;
+  const saveOff = working || waits || (!moved && !count && !owed) || !!blocked;
   // THE QUESTION ASKED IN PLACE, as every page of this family asks it (row 450); where no bookmark stands, at the page's foot
   const ask = asking ? {
     key: 'town-leave', tone: 'warning', title: owed ? W.owedLeaveTitle : W.leaveTitle, body: owed ? W.owedLeaveBody : W.leaveBody,
@@ -310,7 +311,7 @@ export default function TownPowersPage({ saveId, onClose }) {
     ...(blocked ? [] : [{ id: 'town-page-save', words: saving ? W.saving : W.save, onAction: onSave, disabled: saveOff }]),
     { id: 'town-page-cancel', words: W.cancel, onAction: onCancel, disabled: working, ask },
   // eslint-disable-next-line react-hooks/exhaustive-deps -- the handlers read the state these name
-  ], [asking, saving, saveOff, working, count, held, blocked, moved, typed, typedRule, pick, pickRuler, owed]);
+  ], [asking, saving, saveOff, working, count, held, blocked, moved, typed, typedRule, pick, pickRuler, owed, after]);
   const inRail = useHandRailActions(acts);
 
   const heading = W.actPowers;
@@ -357,9 +358,10 @@ export default function TownPowersPage({ saveId, onClose }) {
           </div>
           <aside className="tp-pick" aria-live="polite">
             {rule && <Told teller={teller} explain={explain} />}
-            {after && (
+            {(waits || after) && (
               <div className="tp-changes" data-town-changes="">
                 <p className="tp-changes__head">{W.changes}</p>
+                {waits && <p className="tp-changes__run" role="status" data-town-working="">{W.working}</p>}
                 {changed.map(([label, line]) => (
                   <div key={label} className="tp-changes__part">
                     <p className="tp-changes__label">{label}</p>
@@ -368,7 +370,7 @@ export default function TownPowersPage({ saveId, onClose }) {
                 ))}
               </div>
             )}
-            {refused && !refused.at && <p className="tp-line" role="status" data-town-refusal={refused.code}>{refusalLine(refused.code, townName, refused.detail)}</p>}
+            {refused && !refused.at && <p className="tp-line" role="status" data-town-refusal={refused.code}>{refusalLine(refused.code, townName, refused.code === 'server_version' ? moved || count > 0 : refused.detail)}</p>}
           </aside>
         </div>
       )}

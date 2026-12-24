@@ -52,9 +52,10 @@
  */
 import { STRESS_TYPE_MAP } from '../../data/stressTypes.js';
 import { faceOfTitle } from '../../data/holderTitleForms.js';
-import { workTown, takeUnits, WORKED_PARTS, holdsCustomContent, sameJson } from './houseWorking.js';
+import { inOneOrder, sameJson } from '../../kernel/sameJson.js';
+import { workTown, takeUnits, WORKED_PARTS, holdsCustomContent } from './houseWorking.js';
 import { unitLines, powersLeft } from './houseLines.js';
-import { heldSeatOf } from './heldSeat.js';
+import { heldSeatOf, heldSeatUnder } from './heldSeat.js';
 import { crisisWordsLeave } from './goneWords.js';
 import { seatCandidatesOf } from '../dossier/seatHolder.js';
 import { governingFactionOf, nameOf } from '../rulingPower.js';
@@ -69,10 +70,13 @@ import { ownLeaderlessLineOf, stressPowerRowOf } from '../people/stressPowerFace
 import removePersonKind from './removePerson.js';
 import { tensionsOfToday } from './crisisTensions.js';
 import { joinsTheTown, personStream } from './addPerson.js';
-import { seatHeldThrough } from '../seat/changeOfRuler.js';
+import { rolesAfterTheSeat, seatHeldThrough } from '../seat/changeOfRuler.js';
+import { seatPowerOf } from '../seat/governmentRecord.js';
+import { withoutPowers } from './gonePowers.js';
+import { holderBack, ownPowerOfDeposed, seatMemoryOf, wordsBack } from './seatKept.js';
 import { ruledByTheGrid } from '../seat/seatLaw.js';
 import { raisedVoiceOf } from '../crisis/crisisCast.js';
-import { isPowerOfACrisis } from '../../data/governmentGrid.js';
+import { isPowerOfACrisis, CRISIS_ROWS } from '../../data/governmentGrid.js';
 import { bornNameOf } from '../../data/basePowerNames.js';
 
 /** @typedef {import('./delta.js').DeltaLine} DeltaLine */
@@ -228,6 +232,8 @@ export function landingOf(s) {
   return out;
 }
 
+/** What the seat's coming and going writes on a person. */
+const SEAT_FIELDS = Object.freeze(['memberships', 'institution', 'role', 'title']);
 /** @param {Rec} p @param {string} power */
 const memberOf = (p, power) => list(p.memberships).find((m) => String(m.power) === power);
 
@@ -248,25 +254,38 @@ function moveLanding(before, settlement) {
   const causes = new Map();
   const touch = (/** @type {string} */ id, /** @type {string} */ field, /** @type {string} */ cause) => { if (!causes.has(id)) causes.set(id, new Map()); const c = /** @type {Map<string, string>} */ (causes.get(id)); if (!c.has(field)) c.set(field, cause); };
   const people = list(settlement.npcs);
+  const rules = seatPowerOf(/** @type {any} */ (settlement));
   for (const p of people) {
     const inst = rec(p.institution);
     if (inst.kind !== 'house') continue;
     const key = String(inst.key ?? '');
     const a = list(was.get(key));
     const b = list(now.get(key));
-    const lost = a.filter((x) => !b.some((y) => y.power === x.power)).map((x) => String(x.power));
-    const gained = b.filter((y) => !a.some((x) => x.power === y.power) && !memberOf(p, String(y.power)));
+    const own = ownPowerOfDeposed(settlement, p); // who ruled at the birth keeps their place, and follows no other ruler
+    const lost = a.filter((x) => !b.some((y) => y.power === x.power) && x.power !== own).map((x) => String(x.power));
+    const gained = b.filter((y) => !a.some((x) => x.power === y.power) && !(own && y.power === rules) && !memberOf(p, String(y.power)));
     const held = list(p.memberships);
-    const kept = held.filter((m) => !lost.includes(String(m.power)));
+    const kept = withoutPowers(held, new Set(lost));
     if (kept.length === held.length && !gained.length) continue;
     p.memberships = [...kept, ...gained.map((g) => ({ power: g.power, rank: null, share: Math.round(Number(g.share) * 10000) / 10000, veiled: veiled.has(String(g.power)) }))];
     touch(String(p.id), 'memberships', 'landing_moved');
   }
+  settlement.npcs = people;
+  // the seat went to the Occupiers, or came back from them: the office's word goes and comes with it, and whoever held it holds it again (seatKept.js)
+  const [from, to] = [before, settlement].map((s) => seatPowerOf(/** @type {any} */ (s)));
+  if (rec(before.powerStructure).seat && from !== to) {
+    const saidOf = () => new Map(list(settlement.npcs).map((p) => [String(p.id), SEAT_FIELDS.map((field) => inOneOrder(p[field]))]));
+    const said = saidOf();
+    const seat = rec(rec(before.powerStructure).seat);
+    settlement.npcs = rolesAfterTheSeat(people, { power: from, title: typeof seat.title === 'string' ? seat.title : null });
+    const kept = seatMemoryOf(settlement, to);
+    wordsBack(settlement, kept, holderBack(settlement, kept));
+    for (const [id, now] of saidOf()) SEAT_FIELDS.forEach((field, i) => { if (now[i] !== said.get(id)?.[i]) touch(id, field, 'seat_passed'); });
+  }
   // everybody's place by the one sum; a power the crisis raises has its own face still to come, and the ties are asked at the step's end
-  for (const id of settleStanding(settlement, people, list(settlement.relationships), { follow: false, speakers: false }).places) {
+  for (const id of settleStanding(settlement, list(settlement.npcs), list(settlement.relationships), { follow: false, speakers: false }).places) {
     for (const field of ['memberships', 'importance', 'structuralRank']) touch(id, field, 'rank_closed');
   }
-  settlement.npcs = people;
   /** @type {DeltaLine[]} */
   const lines = [];
   for (const [id, fields] of causes) for (const [field, cause] of fields) lines.push({ op: 'change', thing: { kind: 'person', id }, field, cause });
@@ -305,10 +324,10 @@ function mintOnly(settlement, f, landing) {
 const namesIt = (v, key) => !!key && JSON.stringify(v ?? '').toLowerCase().includes(key);
 
 /**
- * @param {boolean} add @param {Rec} settlement @param {Rec} change
- * @returns {{ ok: true, settlement: Rec, delta: DeltaLine[], left: LeftLine[] } | { ok: false, code: string }}
+ * @param {boolean} add @param {Rec} settlement @param {Rec} change @param {Rec} [saved] the record as it was saved, the unity of the powers' people included
+ * @returns {{ ok: true, settlement: Rec, delta: DeltaLine[], left: LeftLine[], asItWas?: boolean } | { ok: false, code: string }}
  */
-function applyCrisis(add, settlement, change) {
+function applyCrisis(add, settlement, change, saved = settlement) {
   const type = typeof change.type === 'string' ? change.type : '';
   if (!Object.hasOwn(STRESS_TYPE_MAP, type)) return { ok: false, code: 'unknown_crisis' };
   if (settlement._seed == null && settlement.id == null) return { ok: false, code: 'no_seed' };
@@ -317,14 +336,18 @@ function applyCrisis(add, settlement, change) {
   const holds = held.some((e) => e.type === type);
   if (add && holds) return { ok: false, code: 'crisis_held' };
   if (!add && !holds) return { ok: false, code: 'crisis_not_held' };
+  // a settlement forged before today's seat law is, once its one crisis is over and nothing else was changed, as it was before it (firstPlace.js)
+  const was = rec(rec(saved._config)[CRISIS_WAS]);
+  const asItWas = !add && held.length === 1 && was.type === type ? asAtFirst(saved, CRISIS_WAS) : null;
+  if (asItWas) return { ok: true, settlement: asItWas, delta: linesBetween(saved, asItWas, () => 'crisis_removed'), left: [], asItWas: true };
 
   /** @type {Rec} */
   const changed = { ...settlement };
   writeCrisisSettings(changed, type, add);
   const roster = Array.isArray(settlement.institutions) ? settlement.institutions : [];
-  // a removal holds the seat, less what the crisis brought to it (heldSeat.js); an add asks who rules under the crisis
-  const first = workTown(settlement, roster, { reads: CRISIS_READS, ...(add ? {} : { holdSeat: heldSeatOf(settlement) }) });
-  const workChanged = () => workTown(changed, roster, { reads: CRISIS_READS, ...(add ? { crisisAdd: type } : { crisisDrop: type, holdSeat: heldSeatOf(settlement, type) }) });
+  // the seat is held in both (heldSeat.js): less what a crisis taken out brought to it; under an added one as it stands (R89), and the Occupiers alone take it
+  const first = workTown(settlement, roster, { reads: CRISIS_READS, holdSeat: heldSeatOf(settlement) });
+  const workChanged = () => workTown(changed, roster, { reads: CRISIS_READS, ...(add ? { crisisAdd: type, holdSeat: heldSeatUnder(settlement, type) } : { crisisDrop: type, holdSeat: heldSeatOf(settlement, type) }) });
   let second = workChanged();
   if (add && !crisesOf(second.stress).some((e) => e.type === type)) {
     broughtByHand(changed, type);
@@ -391,12 +414,18 @@ function applyCrisis(add, settlement, change) {
   const peopleLeft = [];
   /** @type {Set<string>} */
   const departed = new Set();
+  // whoever stands for a power that only a crisis brings leaves with it, in a settlement forged before the seat law too (it names the Occupiers
+  // otherwise); one who stood for a power of the settlement's own lives on here without the office, and has it back with the power
+  // (placesAnew.js :: landingsMoved, seatKept.js)
+  const seatThen = rec(rec(before.powerStructure).seat);
+  const occupier = seatThen.kind === 'occupation' ? seatPowerOf(/** @type {any} */ (before)) : null;
+  const brought = (/** @type {string} */ name) => name === occupier || isPowerOfACrisis(String(bornNameOf(name))) || (!seatThen.kind && CRISIS_ROWS.stays.includes(String(bornNameOf(name))));
   /** @type {Array<[string, string]>} */
   const leaving = [];
   for (const p of list(settlement.npcs)) {
     const inst = rec(p.institution);
     const key = String(inst.key ?? '');
-    if (inst.kind === 'power' && powersThen.has(key) && !powersNow.has(key)) leaving.push([String(p.id), 'power_dropped']);
+    if (inst.kind === 'power' && powersThen.has(key) && !powersNow.has(key) && brought(key)) leaving.push([String(p.id), 'power_dropped']);
     else if (!add && p.temporary === true && Array.isArray(p.crisisIds) && p.crisisIds.includes(type)) {
       const rest = p.crisisIds.filter((c) => c !== type);
       if (rest.length) {
@@ -448,10 +477,16 @@ function applyCrisis(add, settlement, change) {
     peopleLines.push(...words.lines);
     peopleLeft.push(...words.left);
   }
+  // the way back is laid at the step's end (`atTheEnd`), so its home is made here; a crisis more, or one gone, and it leads nowhere
+  const remembers = !!settlement._config && add && !held.length && !ruledByTheGrid(rec(settlement.config));
+  const forgets = !remembers && Object.hasOwn(rec(settlement._config), CRISIS_WAS);
+  if (remembers) settlement._config = { ...rec(settlement._config), [CRISIS_WAS]: { type } };
+  if (forgets) settlement._config = withoutMemory(settlement, CRISIS_WAS)._config;
   /** @type {Set<string>} */
   const seen = new Set();
   /** @type {DeltaLine[]} */
   const delta = [
+    ...(remembers || forgets ? [/** @type {DeltaLine} */ ({ op: 'change', thing: { kind: 'part', name: '_config' }, field: CRISIS_WAS, cause })] : []),
     ...containerLines(before.stress, settlement.stress, cause),
     // the powers as they stand: the seat held through the crisis weighs its own row again
     ...unitLines(storedParts, Object.hasOwn(parts, 'powerStructure') ? { ...parts, powerStructure: settlement.powerStructure } : parts, units, 'crisis_worked', []),
@@ -499,9 +534,11 @@ function applyCrisis(add, settlement, change) {
   return { ok: true, settlement, delta, left: left.filter((l) => !(l.thing.kind === 'person' && departed.has(String(l.thing.id)))) };
 }
 
-export const addCrisis = { kind: ADD_CRISIS, apply: (/** @type {Rec} */ s, /** @type {Rec} */ c) => applyCrisis(true, s, c) };
-export const removeCrisis = { kind: REMOVE_CRISIS, apply: (/** @type {Rec} */ s, /** @type {Rec} */ c) => applyCrisis(false, s, c) };
+const atTheEnd = (/** @type {Rec} */ before, /** @type {Rec} */ after) => withTheWayBack(before, after, CRISIS_WAS);
+export const addCrisis = { kind: ADD_CRISIS, apply: (/** @type {Rec} */ s, /** @type {Rec} */ c, /** @type {Rec} */ saved) => applyCrisis(true, s, c, saved), atTheEnd };
+export const removeCrisis = { kind: REMOVE_CRISIS, apply: (/** @type {Rec} */ s, /** @type {Rec} */ c, /** @type {Rec} */ saved) => applyCrisis(false, s, c, saved), atTheEnd };
 
 /** What a crisis change reads of a working beyond WORKED_PARTS: the parts it may move, the crises, each institution's words, the history and the notes. */
 const CRISIS_READS = Object.freeze([...CRISIS_PARTS, 'stress', 'institutions', 'history', 'coherenceNotes']);
 import { settleStanding } from '../../generators/people/settleStanding.js';
+import { asAtFirst, CRISIS_WAS, linesBetween, withoutMemory, withTheWayBack } from './firstPlace.js'; // an older settlement's way back; at the end, so no cited line moves

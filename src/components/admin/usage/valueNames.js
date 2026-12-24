@@ -15,7 +15,7 @@ const VALUES = Object.freeze({
   resources: { left: 'Left to the forge' },
   // how a settlement stands (forgedValues.js :: BALANCE_VALUES); a word without a row here is printed as the site prints it
   dearer: SHARES, cheaper: SHARES, stopped: COUNTS, short: COUNTS, bought: COUNTS, conflicts: COUNTS,
-  top_price: { quarter_more: 'A quarter more', half_more: 'One and a half times' },
+  top_price: { less: 'Less than usual', quarter_more: 'A quarter more', half_more: 'One and a half times' },
   food: { deficit_active_famine: 'Active famine', import_dependent: 'Import-dependent' },
   defence: { well_defended: 'Well-defended' }, strongest: { labor: 'Labour' },
   lead: { far: 'Far ahead', alone: 'The only one' },
@@ -35,7 +35,7 @@ const VALUES = Object.freeze({
 });
 /** The tables of "Balance", in their order. @type {Readonly<Record<string, string>>} */
 export const BALANCE_NAMES = Object.freeze({
-  dearer: 'Prices above the usual', cheaper: 'Prices below the usual', top_price: 'Highest price', stopped: 'Institutions stopped', short: 'Institutions short of something',
+  dearer: 'Share of prices above the usual', cheaper: 'Share of prices below the usual', top_price: 'Highest price', stopped: 'Institutions stopped', short: 'Institutions short of something',
   bought: 'Trade dependent institutions', prosperity: 'Prosperity', health: 'Health', food: 'Food security', safety: 'Safety', defence: 'Defence', legitimacy: 'Legitimacy',
   strongest: 'Strongest power', lead: 'Its lead over the second', unity: 'Its people’s unity', conflicts: 'Conflicts between powers',
 });
@@ -48,7 +48,7 @@ const JOBS = Object.freeze({
   'founder-transfer-due': 'Founders’ chairs due to pass on', 'operator-message-delivery-five-minute': 'Messages delivered', 'payment-refund-recovery-five-minute': 'Refunds recovered',
   'cleanup-ai-generate-rate-limits': 'Old AI limits cleared', 'cleanup-ai-spend-reservations': 'Old AI spending holds cleared', 'cleanup-dossier-verify-rate-limits': 'Old purchase check limits cleared',
   'cleanup-email-rate-limits': 'Old email limits cleared', 'cleanup-recovery-rate-limits': 'Old account recovery limits cleared', 'cleanup-token-buckets': 'Old request limits cleared',
-  'cleanup-user-action-rate-limits': 'Old limits on actions cleared', 'purge-dossier-purchases': 'Old settlement purchases deleted', 'purge-expired-plan-assets': 'What ended plans no longer hold deleted',
+  'cleanup-user-action-rate-limits': 'Old limits on actions cleared', 'purge-dossier-purchases': 'Old settlement purchases deleted', 'purge-expired-plan-assets': 'Old frozen settlements and campaigns deleted',
   'settlement-versions-daily': 'Versions of the day kept', 'pricing-resync-nightly': 'AI prices read again', 'retention-warning-nightly': 'Warnings before saved settlements are deleted',
 });
 

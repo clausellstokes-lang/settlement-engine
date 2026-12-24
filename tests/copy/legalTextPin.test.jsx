@@ -56,7 +56,7 @@ describe('the legal text is pinned to the character', () => {
     const added = on.filter((line) => !off.includes(line));
     expect(added.map((line) => line.split('. ')[0])).toEqual([
       'Settlements are forged on our server',
-      'Our server’s own record of each forging, and of each such change, is separate as well, and nothing here stops it',
+      'Our server’s own record of each forging, regeneration and change worked out there is separate as well, and nothing here stops it',
     ]);
     expect(on.filter((line) => !added.includes(line))).toEqual(off);
   });

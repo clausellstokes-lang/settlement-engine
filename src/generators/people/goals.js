@@ -41,6 +41,7 @@
  * DM-only by construction: `npcs[].goal` (and so `intent`) never reaches a public page (design §6.3).
  */
 
+import { sameJson } from '../../kernel/sameJson.js';
 import { GOAL_FAMILY_LINES, GOAL_LINE_MIN_MEMBERS, GOAL_LINE_NOT_ON_TIES, GOAL_RESERVE_LINES, PERSONALITY_CLUSTER_OF, TIE_TYPE_TO_GOAL_SUBKIND } from '../../data/people/goalFamilies.js'; import { facesInPower } from '../../domain/people/cardPowers.js'; // BAR8 K-PEOPLE (14h): the power's members as the Power tab counts them
 import { familyOfInstitution, isLawEnforcementInstitution, isNoPowerInstitution } from '../../data/institutionalCatalog.js';
 import { institutionDisplayName } from '../../domain/display/institutionDisplayName.js';
@@ -214,6 +215,9 @@ export function resourceFill(r) {
   if (!s || NOT_GOODS.test(s)) return '';
   return s.replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s*\+\s*/g, ' and ').replace(/\//g, ' and ').replace(/\s+/g, ' ').trim().toLowerCase();
 }
+
+/** A need that names more than goods, by its goods alone: nobody buys water power, or runs short of a store of "knowledge sources". @type {Readonly<Record<string, string>>} */
+const GOODS_ALONE = Object.freeze({ 'grain and water power': 'grain', 'paper and knowledge sources': 'paper and books' });
 
 /** `{import}`: a necessity import as goods, the parenthetical stripped. @param {unknown} i */
 const importFill = (i) => str(typeof i === 'string' ? i : rec(i).name || rec(i).resource || rec(i).item).replace(/\s*\([^)]*\)\s*/g, ' ').trim().toLowerCase();
@@ -631,7 +635,7 @@ export function familyCandidates(card, cards, ctx, vantage, held, opts = {}) {
         const rf = resourceFill(d.resource);
         if (!rf) continue;
         const unmet = ctx.needUnmet(d.resource);
-        push(cellCandidates('SUPPLY', 'dependency', vantage, { resource: rf, house: hf }, ctx, held, { target }).map((c) => (unmet ? { ...c, refused: true } : c)));
+        push(cellCandidates('SUPPLY', 'dependency', vantage, { resource: GOODS_ALONE[rf] ?? rf, house: hf }, ctx, held, { target }).map((c) => (unmet ? { ...c, refused: true } : c)));
         // LAST-VARIETY (item 2; LR2): where the good is needed and not brought in, the lines of a house that LACKS it (`want`);
         // LR6 (5): its {resource} names only the goods the need list prints, never the dependency's whole compound
         const wf = unmet ? resourceFill(ctx.needUnmetGoods(d.resource).join(' + ')) : '';
@@ -1121,7 +1125,7 @@ export function refuseWantsBesideSecrets(settlement, cast, relationships, option
       const families = DRAWN_FAMILIES.filter((f) => f !== 'PERSONALITY' && f !== other && by[f]?.length);
       let walk = [...withReserve(own.map((_, k) => own[(at + 1 + k) % own.length])), ...families.flatMap((f) => withReserve(by[f].map(refuse)))].filter((c) => !c.refused);
       if (named) {
-        const sameTarget = (/** @type {Candidate} */ c) => c.family === old.family && c.kind === old.kind && JSON.stringify(c.target ?? null) === JSON.stringify(old.target ?? null);
+        const sameTarget = (/** @type {Candidate} */ c) => c.family === old.family && c.kind === old.kind && sameJson(c.target ?? null, old.target ?? null);
         const aimsAtNamed = (/** @type {Candidate} */ c) => !!named && c.target?.kind === 'npc' && String(c.target.id) === String(named.id);
         walk = walk.some(sameTarget) ? walk.filter(sameTarget) : walk.filter((c) => !aimsAtNamed(c));
       }

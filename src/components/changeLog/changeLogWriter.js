@@ -20,6 +20,7 @@
  * @typedef {{ act: Act, was: string, now: string, own?: Line[], follows?: true }} Piece one quick press: what stood before it, what stands after, and the act
  *   it is; `own`: its own lines; `follows`: carried along by another press, so its line stands beneath that one's sentence
  */
+import { sameJson } from '../../kernel/sameJson.js';
 import { kindsOf } from '../../domain/changeLog/changeLog.js';
 import { rowOfSave, viewerOf } from '../../store/lastChangeReads.js';
 import { stateOfRow } from '../../store/stoodBefore.js';
@@ -99,7 +100,7 @@ const read = (get, ownerId) => inTurn('read', async () => {
   }
 });
 
-const same = (/** @type {unknown} */ a, /** @type {unknown} */ b) => a === b || JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+const same = (/** @type {unknown} */ a, /** @type {unknown} */ b) => sameJson(a ?? null, b ?? null);
 /** @param {State} a @param {State} b */
 const differ = (a, b) => !same(a.settlement, b.settlement) || !same(a.dossierEdits, b.dossierEdits) || !same(a.aiData, b.aiData);
 

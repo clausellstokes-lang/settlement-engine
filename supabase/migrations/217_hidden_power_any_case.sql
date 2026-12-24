@@ -2079,7 +2079,7 @@ as $$
       -- on a DM-full share).
       (j - 'aiData' - 'aiDailyLife' - 'aiSettlement'
          - 'dossierNotes' - 'dmNotes' - 'notes' - 'narrativeNotes'
-         - '_seed' - '_regenSeed' - '_config' - 'crisisHolds') -- nor the houses that hold back in a crisis: the maker's own
+         - '_seed' - '_regenSeed' - '_config' - 'crisisHolds' - 'townPlaces') -- nor the houses that hold back in a crisis, nor what the settlement remembers of its seats, ties and places: the maker's own
       || case
            when (select c from compass) <> '{}'::jsonb
              then jsonb_build_object('aiSettlement', (select c from compass))

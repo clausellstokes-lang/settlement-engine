@@ -31,21 +31,13 @@ export const SEAT_WHY_NOBODY_STRONGER = Object.freeze({
   old_order_over: '{power} {rules} because the {place} is used to it.',
 });
 
-/** The sentence that stands first while a crisis governs, by the crisis. @type {Readonly<Record<string, string>>} */
-export const CRISIS_WHY_LINES = Object.freeze({
-  under_siege: 'A war council governs until the siege is lifted.',
-  wartime: 'A war council governs until the war is over.',
-  plague_onset: 'A quarantine council governs until the sickness passes.',
-  succession_void: 'A regent governs until an heir is agreed.',
-});
-
 /**
  * What whoever rules cannot decide alone while a crisis lasts (R131), by the crisis: said where the power it calls for does not hold the seat and
  * can stand up to the one that does (`domain/seat/crisisCurb.js`). `{rival}` is that power with its article.
  * @type {Readonly<Record<string, string>>}
  */
 export const CRISIS_CURB_LINES = Object.freeze({
-  under_siege: 'Until the siege ends, nothing about the walls or the watch is decided without {rival}.',
+  under_siege: 'Until the siege ends, nothing about the defence is decided without {rival}.',
   wartime: 'Until the war ends, nothing about soldiers or supplies is decided without {rival}.',
   monster_pressure: 'Until the attacks stop, nothing about the watch or the roads is decided without {rival}.',
   plague_onset: 'Until the sickness passes, nothing about the sick or the dead is decided without {rival}.',
@@ -110,7 +102,7 @@ export const REASON_SPEAKS_FOR = Object.freeze({
 
 /** The words after "because". `{wall}` the walls, the palisade, the citadel; `{n}` years; `{event}` the event's name. */
 export const REASON_LINES = Object.freeze({
-  far_ahead: 'there is no one they must share it with',
+  far_ahead: 'there is no one they must share power with',
   near_equal: '{rival} {are} nearly as strong',
   near_equal_over: 'a power that strong cannot be left out',
   many_small: 'no power here is much stronger than the rest',

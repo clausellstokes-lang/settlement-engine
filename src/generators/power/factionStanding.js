@@ -14,9 +14,11 @@ import { isPowerOfACrisis } from '../../data/governmentGrid.js';
 import { coupContenders, coupRiskLabel } from '../../domain/rulingPowerCoup.js';
 import { inferFactionCategory } from './factionCategories.js';
 import { isCriminalPower } from '../../domain/people/allegiance.js';
-import { ruledByTheGrid, seatsByHolder } from '../../domain/seat/seatLaw.js'; import { GRID_POWER_OF_ROW } from '../../domain/seat/majorPowers.js'; // the power that rules, by its own row
+import { ruledByTheGrid, seatsByHolder } from '../../domain/seat/seatLaw.js';
+import { GRID_POWER_OF_ROW } from '../../domain/seat/majorPowers.js'; // the power that rules, by its own row
 import { whyTheRecordBears } from '../../domain/seat/whyThisGovernment.js'; // SEAT-10 U6 (E65): the final-record pass reads the record's own law
 import { membersByRank } from '../../domain/people/membership.js'; // FAITH-CURE AR-13b: and the form's roster (its own line: F31, no packed lines)
+import { defenseFactsOf, forceWordsOf } from '../../domain/defense/defenseFacts.js';
 
 // BAR8-K-POWERS (rule 13g, the audit's C21547; BRIEF-BAR8 K-POWERS 1): THE GUARD AND THE GUILD'S NOTE READS THEIR TIE. Where
 // the governing seat is itself a criminal power (a purchased council: "Shadow Senate", "Corrupt Council"), the hall-capture
@@ -62,6 +64,15 @@ const isWeakPower = (f) => ['Minor', 'Suppressed'].includes(powerLabelOf(f.power
 /** @param {{ faction: string }} rival @returns {string} */
 const arcaneAheadSaid = (rival) => // TAIL-CLOSE-SRC-4 (SR4): named as its card names it, by the one grammar reader, as every power is
   powerNameWithArticle(rival.faction, true) + (pluralPowerName(powerSentenceName(rival.faction)) ? ' have' : ' has');
+
+/** Two powers of one figure, as the page prints it: neither is ahead of the other. @param {{ power?: number }} a @param {{ power?: number }} b @returns {boolean} */
+const standLevel = (a, b) => Math.round(Number(a.power)) === Math.round(Number(b.power));
+/** Does the governing row's name say a council? @param {ReadonlyArray<{ faction: string, isGoverning?: boolean }>} factions @returns {boolean} */
+const namedCouncil = (factions) => seatIsCouncil(factions.find((f) => f.isGoverning)?.faction);
+/** Does a council or an assembly govern? The seat's own way says it; where the record has none, the name of the governing row. @param {ReadonlyArray<{ faction: string, isGoverning?: boolean }>} factions @param {{ way?: unknown } | null} seat @returns {boolean} */
+const councilSits = (factions, seat) => (seat?.way ? seat.way === 'council' || seat.way === 'assembly' : namedCouncil(factions));
+/** The force's word where nobody armed stands (defenseFacts.js :: forceWordsOf): then no guard deals with anybody. */
+const NOBODY_ARMED = forceWordsOf(defenseFactsOf({ institutions: [] })).body;
 
 // BAR6-POWERS (LAW 10f-weight, the audit's C110252, the chair's 10/c): the nobles' card said "The merchant guilds now have more
 // say" of the FIRST power whose name holds "Merchant", which may be the ruling Grand Merchant Oligarchy while the Merchant Guilds
@@ -113,7 +124,8 @@ const saysItsOwnWay = (f) => !!f.of && isPowerOfACrisis(String(bornNameOf(f.fact
  * settles after the coherence seam hand the record's rows (`rosterText.js`); a page reader over a served roster (the share
  * veil's) hands the served rows. A caller that passes no rows (the power step's first call, every caller before 13G) gets
  * today's lines, unchanged: the gate is `seatBoughtOf` alone.
- * @param {any[]} factions @param {{ body: string }} [force] @param {{ publicLegitimacy?: any, config?: any, factionRelationships?: unknown } | null} [seat]
+ * The grid's law marks a power, whose name says no council: there the seat's own `way` says whether one sits (`councilSits`).
+ * @param {any[]} factions @param {{ body: string }} [force] @param {{ publicLegitimacy?: any, config?: any, factionRelationships?: unknown, way?: unknown } | null} [seat]
  */
 export const annotateFactionStanding = (factions, force = { body: 'garrison' }, seat = null) => { // F1: `force` is `defenseFacts.js :: forceWordsOf`, the garrison's words by default
       var factionNames = factions.map(function (f) {
@@ -198,7 +210,7 @@ export const annotateFactionStanding = (factions, force = { body: 'garrison' }, 
           rank === 2 &&
             (gapAbove <= 5 && gapBelow <= 5
               ? (standing = topTwoGap <= 5 && levelCount >= 3
-                  ? `${LADDER.level[0]}${seatIsCouncil(factions.find((x) => x.isGoverning)?.faction) ? 'council vote' : 'decision'}${LADDER.level[1]}`.replace(/^Three/, LEVEL_COUNT_WORDS[Math.min(levelCount, LEVEL_COUNT_WORDS.length - 1)]) // TAIL-POWERS-B: a vote only where a council sits; TAIL-POWERS-B-4: their number
+                  ? `${LADDER.level[0]}${namedCouncil(factions) ? 'council vote' : 'decision'}${LADDER.level[1]}`.replace(/^Three/, LEVEL_COUNT_WORDS[Math.min(levelCount, LEVEL_COUNT_WORDS.length - 1)]) // TAIL-POWERS-B: a vote only where a council sits; TAIL-POWERS-B-4: their number
                   : LADDER.atTable[0])
               : gapAbove <= 10
                 ? (standing =
@@ -222,10 +234,10 @@ export const annotateFactionStanding = (factions, force = { body: 'garrison' }, 
             });
             if (craftGuildRival) {
               var craftGuildNote =
-                craftGuildRival.power > power
+                standLevel(craftGuildRival, faction) ? '' : craftGuildRival.power > power
                   ? 'The artisans currently carry more weight than they do, and the merchants are working to change that.'
                   : rulesHere(craftGuildRival) ? '' : craftGuildRival.power > power - 8 && !isWeakPower(craftGuildRival)
-                    ? 'The artisans are close behind, contesting every pricing and quality-standard decision they try to push through council.'
+                    ? `The artisans are close behind, contesting every pricing and quality-standard decision they try to push through${councilSits(factions, seat) ? ' council' : ''}.`
                     : 'The artisans are present but outpaced; merchants set prices, craft masters object, and merchants win more often than not.';
               if (craftGuildNote) standing = standing ? standing + ' ' + craftGuildNote : craftGuildNote;
             }
@@ -236,7 +248,7 @@ export const annotateFactionStanding = (factions, force = { body: 'garrison' }, 
             });
             if (merchantRival) {
               var merchantNote =
-                rules && merchantRival.power > power ? '' : merchantRival.power > power + 8 || (merchantRival.power > power && isWeakPower(faction))
+                standLevel(merchantRival, faction) || (rules && merchantRival.power > power) ? '' : merchantRival.power > power + 8 || (merchantRival.power > power && isWeakPower(faction))
                   ? 'The merchants consistently outvote them on pricing and labour standards, so craft masters now win what they can by adding their own conditions to each deal.'
                   : merchantRival.power > power && !isWeakPower(faction)
                     ? 'Running close behind the merchants in a sustained dispute over who sets the terms for finished goods.'
@@ -346,7 +358,7 @@ export const annotateFactionStanding = (factions, force = { body: 'garrison' }, 
             });
             if (arcaneRival) {
               var religiousArcaneNote =
-                (arcaneRival.power > power ? rules : rulesHere(arcaneRival)) ? '' : arcaneRival.power > power
+                standLevel(arcaneRival, faction) || (arcaneRival.power > power ? rules : rulesHere(arcaneRival)) ? '' : arcaneRival.power > power
                   ? arcaneAheadSaid(arcaneRival) + ' more say right now, and the clergy cannot accept it.'
                   : "The arcane orders are present but operate in the clergy's shadow. Questions of what is sanctioned magic and what is heresy remain deliberately unresolved.";
               if (religiousArcaneNote) standing = standing ? standing + ' ' + religiousArcaneNote : religiousArcaneNote;
@@ -358,7 +370,7 @@ export const annotateFactionStanding = (factions, force = { body: 'garrison' }, 
             });
             if (religiousRival) {
               var arcaneReligiousNote =
-                rules && religiousRival.power > power ? '' : religiousRival.power > power
+                standLevel(religiousRival, faction) || (rules && religiousRival.power > power) ? '' : religiousRival.power > power
                   ? 'The clergy have more say in public affairs, so the arcane orders work around them and never challenge them openly.'
                   : 'Ahead of the religious authorities in current influence, which they hold carefully: too much visible power invites accusations that they prefer to avoid.';
               if (arcaneReligiousNote) standing = standing ? standing + ' ' + arcaneReligiousNote : arcaneReligiousNote;
@@ -381,7 +393,7 @@ export const annotateFactionStanding = (factions, force = { body: 'garrison' }, 
           var religiousRivalForGuard = factions.find(function (member) {
             return bornNameOf(member.faction).toLowerCase().includes('religious');
           });
-          if (religiousRivalForGuard && Math.abs(religiousRivalForGuard.power - power) < 10) {
+          if (religiousRivalForGuard && force.body !== NOBODY_ARMED && Math.abs(religiousRivalForGuard.power - power) < 10) {
             var guardReligiousNote =
               `They and the religious authorities both keep people in line. The ${force.body} deals with bodies and the clergy with minds, and each wishes the other would keep quieter.`;
             standing = standing ? standing + ' ' + guardReligiousNote : guardReligiousNote;

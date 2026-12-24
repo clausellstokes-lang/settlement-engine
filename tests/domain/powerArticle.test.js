@@ -5,7 +5,7 @@
 import { describe, expect, test } from 'vitest';
 import { powerNameInSentence, withBornPowerLine } from '../../src/data/people/powerSentenceName.js';
 import { boostWords } from '../../src/data/people/dmPowerLines.js';
-import { composeCrisisPage, CRISIS_PAGE_COPY, STAKE_REASONS_MANY, stakeReasonShown, stakeWordOf } from '../../src/domain/crisis/crisisPage.js';
+import { andList, composeCrisisPage, CRISIS_PAGE_COPY, STAKE_REASONS_MANY, stakeReasonShown, stakeRowsOf, stakeWordOf } from '../../src/domain/crisis/crisisPage.js';
 import { STAKE_REASONS } from '../../src/domain/crisis/crisisCast.js';
 import { crisisHooksOf } from '../../src/domain/crisis/crisisHooks.js';
 
@@ -58,6 +58,15 @@ describe('row 1453: a stake row', () => {
     expect(page.stakes.map((k) => `${powerNameInSentence(k.factionId, true)} ${CRISIS_PAGE_COPY.stake[stakeWordOf(k.factionId, k.stake)]}: ${k.reason}`)).toEqual([
       'The Merchants lose: their own people feel the crisis first', 'The Grain Holders lose: their own people feel the crisis first',
       'The Military is split: it gains and loses by it at once', 'The Mages are split: they gain and lose by it at once']);
+  });
+  test('neighbours who lose for one reason share a row; others, and those the crisis has not touched, keep their own', () => {
+    const lost = (/** @type {string[]} */ ...names) => names.map((n) => stake(n, 'loses', STAKE_REASONS.loses));
+    const rows = (/** @type {any[]} */ stakes) => { const [page] = composeCrisisPage({ name: 'Ford', tier: 'town', stress: [{ type: 'famine', label: 'Famine', cast: cast([], stakes) }] });
+      return stakeRowsOf(page.stakes).map((r) => `${andList(r.names)} ${CRISIS_PAGE_COPY.stake[r.stake]}: ${r.reason}`); };
+    expect(rows(lost('Merchants', 'Military', 'Grain Holders'))).toEqual(['The Grain Holders, the Merchants and the Military lose: their own people feel the crisis first']);
+    expect(rows(lost('Military'))).toEqual(['The Military loses: its own people feel the crisis first']);
+    expect(rows([...lost('Mages', 'Merchants'), stake('Military', 'split', STAKE_REASONS.split)])).toEqual(['The Mages and the Merchants lose: their own people feel the crisis first', 'The Military is split: it gains and loses by it at once']);
+    expect(rows([stake('Mages', 'neutral', STAKE_REASONS.untouched), stake('Merchants', 'neutral', STAKE_REASONS.untouched)]).length).not.toBe(1);
   });
   test('no reason said of a plural name keeps an "it" of the power, and the stored words stay', () => {
     const its = Object.entries(STAKE_REASONS).filter(([k, r]) => /\bits\b|^it\b|\b(?:of|made|courting|costing|press) it\b/.test(r) && k !== 'untouched').map(([, r]) => r);

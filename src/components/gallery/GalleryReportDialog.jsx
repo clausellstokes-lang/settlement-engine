@@ -13,13 +13,9 @@ import {
 import Button from '../primitives/Button.jsx';
 import { ActionLine } from '../organic/ActionLine.jsx';
 import { t } from '../../copy/index.js';
-import { REPORT_REASON_OPTIONS, REPORTS_GO } from './galleryUtils.js';
-import { orderByName } from '../../design/organic/lookOrder.js';
+import { REPORT_REASONS_DRAWN, REPORTS_GO } from './galleryUtils.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
-
-// A to Z by the words printed, "Other" last (LISTS 137); the box opens on the same reason as before, by its key.
-const REASONS_DRAWN = [...orderByName(REPORT_REASON_OPTIONS.filter(([id]) => id !== 'other'), ([, label]) => label), ...REPORT_REASON_OPTIONS.filter(([id]) => id === 'other')];
 
 /**
  * `trigger` (GALLERY VISITOR 1): a host that draws the press itself (the Gallery settlement's box draws it as an action line) hands
@@ -123,7 +119,7 @@ export default function GalleryReportDialog({ dossier, auth, disabled, onReport,
                 padding: '8px 10px',
               }}
             >
-              {REASONS_DRAWN.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+              {REPORT_REASONS_DRAWN.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
             </select>
           </label>
           <label htmlFor="gallery-report-notes" style={{ display: 'grid', gap: 6, color: INK, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 900 }}>

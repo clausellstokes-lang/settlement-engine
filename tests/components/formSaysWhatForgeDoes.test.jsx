@@ -241,7 +241,7 @@ describe('Resources and crises', () => {
   test('a resource is printed by the name the town gives it, and one that does not fit says why in the form\'s words (318, 319, 331)', () => {
     render(<NearbyResourcesPanel config={{ tradeRouteAccess: 'mountain_pass', nearbyResourcesRandom: false, nearbyResources: [] }} updateConfig={() => {}} />);
     const names = screen.getAllByRole('button').map((b) => b.textContent);
-    for (const name of ['Coastal timber', 'Mill sites', 'Mountain pass', 'Magical ley line node']) expect(names).toContain(name);
+    for (const name of ['Coastal timber', 'Mill sites', 'Mountain pass', 'Ley line']) expect(names).toContain(name);
     const notes = screen.getAllByRole('button').map((b) => b.title).filter(Boolean);
     expect(notes.filter((n) => /_|override|compatible|riverside/.test(n))).toEqual([]);
     expect(notes).toContain('Only available in desert terrain');

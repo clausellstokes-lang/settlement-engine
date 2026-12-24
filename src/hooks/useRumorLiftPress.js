@@ -8,7 +8,7 @@
  * not show the latest changes, with the press's own failure line. The writers are reached by dynamic import, so a reader's
  * page that draws the tab carries none of them.
  */
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react'; import { usedTool } from '../lib/usage.js';
 import { useStore } from '../store/index.js';
 import { overridesAfterLift, keepRowHides } from '../domain/display/rumorLift.js';
 import { gatherAfter } from '../store/lineAfter.js';
@@ -49,7 +49,9 @@ export default function useRumorLiftPress({ saveId, save, settlement }) {
           if (live.current) { setStale(true); setError(W.updateFailed); }
         }
       }
+      usedTool('eyes', closing ? 'hide' : 'show', { part: 'rumour' });
     } catch (e) {
+      usedTool('eyes', 'failed', { part: 'rumour' });
       if (live.current) setError(shareErrorWords(e, SHARE_SETTINGS.saveFailed));
     } finally {
       if (live.current) setLifting(false);

@@ -29,6 +29,7 @@ import { buildInstitutionCatalog } from '../../domain/institutions/institutionCa
 import { buildStressorPickerItems } from '../../domain/stressorPicker.js';
 import { GOODS_MODIFIERS_BY_TIER } from '../../data/goods/chains.js';
 import { RESOURCE_DATA } from '../../data/goods/identity.js';
+import { resourceDisplayName } from '../../domain/display/resourceDisplayName.js';
 import { WAR_STRESSOR_TYPES, INFILTRATION_STRESSOR_TYPES } from '../../domain/worldPulse/warStressorTypes.js';
 import StaleNarrativeModal from '../StaleNarrativeModal.jsx';
 import { MUTED, BORDER, sans, FS, SP } from '../theme.js'; import { Surface } from '../organic/Manuscript.jsx'; // CARDS 3: the edit panels' own surface
@@ -204,7 +205,7 @@ export default function EventComposer({ onLink = null }) {
     const present = new Set(settlement?.config?.nearbyResources || []);
     return Object.entries(RESOURCE_DATA)
       .filter(([key]) => !present.has(key))
-      .map(([key, def]) => ({ id: key, name: def.label || key }))
+      .map(([key]) => ({ id: key, name: resourceDisplayName(key) }))
       .sort((a, b) => a.name.localeCompare(b.name));
   }, [settlement?.config?.nearbyResources]);
   // PROMOTE/DEMOTE_NPC — NPCs by FIRST-RANK power (PEOPLE-5A), powers of two or more only.

@@ -65,6 +65,21 @@ describe('(a) "no one leads" is refused where a leader stands clear', () => {
   }, 240_000);
 });
 
+describe('two powers of one figure: neither says it is ahead of the other', () => {
+  const said = (rows, ruler) => { const list = rows.map(([faction, power]) => ({ faction, power, desc: '', isGoverning: faction === ruler })); annotateFactionStanding(list); return Object.fromEntries(list.map((f) => [f.faction, f.desc])); };
+  const OF_EACH_OTHER = /The artisans (?:currently carry more|are close behind|are present but)|The merchants consistently outvote|Running close behind the merchants|Ahead of the (?:merchants|religious)|cannot accept it|in the clergy's shadow|The clergy have more say/;
+  it('the merchants and the artisans, the clergy and the mages, on the figures the page prints', () => {
+    for (const [one, other] of [['Merchants', 'Artisans'], ['Religion', 'Arcane']]) {
+      for (const [a, b] of [[24, 24], [6, 6], [14.2, 13.8]]) {
+        const cards = said([['Gentry', 40], [one, a], [other, b]], 'Gentry');
+        for (const name of [one, other]) expect(cards[name], `${name} at ${a} and ${b}`).not.toMatch(OF_EACH_OTHER);
+      }
+      const cards = said([['Gentry', 40], [one, 15], [other, 14]], 'Gentry');
+      for (const name of [one, other]) expect(cards[name], name).toMatch(OF_EACH_OTHER);
+    }
+  });
+});
+
 describe('(b) a rival of the density law carries its own standing, never its host\'s', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
   // 2026-11-18 BAR8-K-WATCH-2 (the chair's BR30 (1)): RE-ANCHORED BY IDENTITY, the same claim. The old anchor, The Garrison Bloc of

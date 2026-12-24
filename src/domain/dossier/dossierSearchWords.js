@@ -94,7 +94,7 @@ export const SEARCH_WORD_GROUPS = Object.freeze([
   row(['exorcist', 'exorcism'], ['Curse removal']),
   row(['wedding'], ['Marriage ceremony', 'Marriage and inheritance']),
   row(['mail', 'courier', 'messenger'], ['Post relay station', 'Message network', 'Bird message']),
-  row(['baths', 'spa', 'sauna'], ['Public bathhouse', 'Bathing', 'Hot springs', 'Mineral hot springs', 'Healing waters']),
+  row(['baths', 'spa', 'sauna'], ['Public bathhouse', 'Bathing', 'Hot springs', 'Mineral springs', 'Healing waters']),
   row(['well', 'fountain', 'cistern'], ['Water source', 'Multiple water sources', 'Aqueduct or water system', 'Clean water supply']),
   row(['sewer', 'drains'], ['Sewage system', 'Drainage pipe']),
   row(['herald', 'news'], ['Town crier', 'Civic announcements', 'Broadsheet publication']),

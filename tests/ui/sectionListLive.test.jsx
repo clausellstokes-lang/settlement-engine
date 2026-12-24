@@ -509,8 +509,8 @@ describe('THE SECTION LIST, LIVE: R7, R8 (what it is called, and where it is not
     // that one file is set aside; an import of the component or of its sheet, there or anywhere, is still a user.
     const REGISTRY = join('components', 'organic', 'samples', 'look', 'registry.jsx');
     // CURES AFTER 19, row 9 (the chair's ruling of 2026-12-20): the Guide's map of what each word of a surface points to names the file as a
-    // path STRING ('Pages' in components/HowToUse.jsx, `1b7e966dc9`); it imports and mounts nothing, so that one literal in that one file is set aside.
-    const GUIDE = join('components', 'HowToUse.jsx');
+    // path STRING ('Pages' in components/guideControls.js, `1b7e966dc9`); it imports and mounts nothing, so that one literal in that one file is set aside.
+    const GUIDE = join('components', 'guideControls.js'); // the map's own file since 2026-12-24
     const textOf = (p) => {
       const t = readFileSync(p, 'utf-8');
       if (p.endsWith(GUIDE)) return t.split("'src/components/organic/SectionList.jsx'").join('');

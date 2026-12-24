@@ -190,14 +190,14 @@ describe('the minute', () => {
     await vi.advanceTimersByTimeAsync(2_000);
     vi.useRealTimers();
     await turns();
-    expect((await listChanges('save-1')).entries.map(sentenceText)).toEqual(['Let others import a copy.']);
+    expect((await listChanges('save-1')).entries.map(sentenceText)).toEqual(['Turned on \u201cLet others import a copy\u201d.']);
 
     gatherAfter(get, 'save-1', (m) => m.switchPiece('import', true, false));
     await turns();
     forgetWaiting(); forgetHeld(); // the site is closed
     resumeLines(get);
     await turns();
-    expect((await listChanges('save-1')).entries.map(sentenceText)).toContain('No longer let others import a copy.');
+    expect((await listChanges('save-1')).entries.map(sentenceText)).toContain('Turned off \u201cLet others import a copy\u201d.');
   });
 
   it('another account in the same browser neither sees nor sends it', async () => {

@@ -42,7 +42,9 @@ import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { familyOfInstitution, institutionalCatalog } from '../../data/institutionalCatalog.js';
 import { institutionLadderEvicts } from '../../data/institutionLadders.js';
 import { crisisOf } from '../facts/crisisKind.js';
-import { CHAIN_INPUTS, tradeFinisherIn, ventureHouseOf } from '../facts/houseInputAtHand.js';
+import { idOfHouse } from '../facts/supplyStory.js';
+import { hasGoodsAccount } from '../fortune/fortuneLaw.js';
+import { CHAIN_INPUTS, housesOnSpentGround, tradeFinisherIn, ventureHouseOf, worksTheGround } from '../facts/houseInputAtHand.js';
 import { houseWords, sourceGround, ventureLine } from './houseLack.js';
 import { supplyOfHouse } from './supplyShown.js'; // what an institution lacks: the one leaf, which stands below this file
 
@@ -423,7 +425,7 @@ export function resourceGapLines(s) {
     if (!g || typeof g !== 'object' || g.institution) continue;
     const entry = chainFor(str(g.chain));
     const spec = entry ? CHAIN_INPUTS[entry[0]] : null;
-    const raw = (spec?.raw || str(resourceDisplayName(str(g.chain)))).toLowerCase().replace(/(\w)\/(\w)/g, '$1 and $2');
+    const raw = (spec?.printed || spec?.raw || str(resourceDisplayName(str(g.chain)))).toLowerCase().replace(/(\w)\/(\w)/g, '$1 and $2');
     const reading = resourceWorkReading(s, g.chain); // R3: asked of the good the line names
     if (reading.sold) continue; // the economy sells its raw good: someone works it (P1-b: the grade reads the same fact)
     // The houses the line names as missing are read by kind: a house of the roster that is the named one's own
@@ -448,8 +450,10 @@ export function resourceGapLines(s) {
   }
 
   // What an institution lacks: the card's own word, read from the one leaf (`supplyShown.js`), the institutions of one word on one
-  // line. One whose own ground is worked out, or whose venture failed, has that line in its place.
+  // line. One whose own ground is worked out, or whose venture failed, has that line in its place. In a settlement that keeps an account
+  // of its goods the ground is told where it lacks nothing either: enough may come from elsewhere, and the ground is used up all the same.
   const venture = ventureHouseOf(/** @type {Parameters<typeof ventureHouseOf>[0]} */ (s));
+  const accounted = hasGoodsAccount(s);
   /** @type {Map<string, string[]>} */
   const lacking = new Map();
   /** @type {string[]} */
@@ -458,8 +462,10 @@ export function resourceGapLines(s) {
     const name = str(inst?.name);
     if (venture && venture.name === name) { const why = ventureLine(venture, inst, s); if (why) stories.push(why); continue; }
     const lack = supplyOfHouse(s, name);
-    if (!lack || lack.state === 'bought') continue;
+    const usedUp = accounted && housesOnSpentGround(s).has(name) && worksTheGround(idOfHouse(inst));
+    if ((!lack || lack.state === 'bought') && !usedUp) continue;
     if (sourceGround(s, inst)) { stories.push(`${capFirst(houseWords(inst, s))} is worked out.`); continue; }
+    if (!lack || lack.state === 'bought') continue;
     const named = lacking.get(lack.words) || [];
     lacking.set(lack.words, [...named, houseWords(inst, s)]);
   }

@@ -193,8 +193,8 @@
       pointer-events: none;
       inset: calc(0px - var(--blot-tight-ry)) calc(0px - 2 * var(--blot-tight-rx));
       background-color: var(--blot-hover-ink);
-      -webkit-mask: var(--blot-own-tight, var(--blot-tight-2)) 0 0 / 100% 100% no-repeat;
-      mask: var(--blot-own-tight, var(--blot-tight-2)) 0 0 / 100% 100% no-repeat;
+      -webkit-mask: var(--blot-own-tight, var(--blot-tight-2)) var(--blot-wave-at, 0 0 / 100% 100%) no-repeat;
+      mask: var(--blot-own-tight, var(--blot-tight-2)) var(--blot-wave-at, 0 0 / 100% 100%) no-repeat;
     }
     /* the patch's reach: a line of words (no room of its own round its words) takes the tight outline past its box above and
        below by the outline's fade and at its sides by twice its reach, so the words stand on the full ink; a tab wears the
@@ -231,7 +231,17 @@
 @supports ((mask-image: none) or (-webkit-mask-image: none)) {
   @media (not (forced-colors: active)) and (hover: hover) and (prefers-reduced-motion: no-preference) {
     :is(.sf-btn[data-sf-words], .lk-act > .lk-act__press, .lk-dr .lk-sl-list a[href], .lk-tabs__sub, .lk-tabs__group, .lk-verb, .sf-gauge-station, .lk-edit-tab)::before {
-      transition: background-color var(--oc-motion-ink) var(--oc-ease-ink);
+      transition: --sf-wave-reach 600ms ease-out, background-color var(--oc-motion-ink) var(--oc-ease-ink);
+    }
+    /* THE WAVE IS THEIRS TOO (the owner, 2026-12-24): the black that comes under the pointer, and a chosen tab's, creep at their edge as
+       every blot that stands does (a11y.css, LINK REACH 1: its phase, its reach, its 2 px at the most, and what it leaves out). */
+    :is(.sf-btn[data-sf-words], .lk-tabs__sub, .lk-tabs__group, .lk-verb, .sf-gauge-station, .lk-edit-tab):not(.sf-blot, .is-launch, .lk-verb--launch, [data-sf-arrow-header] *, [data-sf-bottom-nav] *, .sg-signin-sheet *, [aria-labelledby="auth-modal-title"] *)::before {
+      --blot-wave-at: calc(var(--sf-wave-x, 0px) * var(--sf-wave-reach, 0)) calc(var(--sf-wave-y, 0px) * var(--sf-wave-reach, 0)) / calc(100% + var(--sf-wave-w, 0px) * var(--sf-wave-reach, 0)) calc(100% + var(--sf-wave-h, 0px) * var(--sf-wave-reach, 0));
+      animation: sf-blot-wave 3s ease-in-out infinite paused;
+    }
+    :is(.sf-btn[data-sf-words], .lk-tabs__sub, .lk-tabs__group, .lk-verb, .sf-gauge-station, .lk-edit-tab):not(.sf-blot, .is-launch, .lk-verb--launch, [data-sf-arrow-header] *, [data-sf-bottom-nav] *, .sg-signin-sheet *, [aria-labelledby="auth-modal-title"] *):is(:hover, :focus-visible):not(:disabled)::before {
+      animation-play-state: running;
+      --sf-wave-reach: 1;
     }
     /* the chosen option keeps the wave's own settling (a11y.css) beside the fade */
     :is([data-blot-set], [data-blot-each]) .sf-blot.sf-btn:is([aria-pressed], [aria-checked], [aria-selected]):not([data-skin='launch']):not(:disabled)::before {

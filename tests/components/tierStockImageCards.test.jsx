@@ -73,6 +73,11 @@ describe('the gallery card', () => {
     expect(img.getAttribute('loading'), 'the card image is not lazy').toBe('lazy');
   });
 
+  test('the smallest size is spelled as the site spells it', () => {
+    const { container } = render(<GalleryImage item={{ name: 'Oakmere', tier: 'thorp' }} />);
+    expect(container.querySelector('img').getAttribute('alt')).toBe('A painting of a typical thorpe, not of Oakmere.');
+  });
+
   test('the owner’s own image wins the moment they supply one', () => {
     const own = 'https://cdn.example/oakmere.jpg';
     const { container } = render(

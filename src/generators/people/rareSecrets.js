@@ -52,6 +52,7 @@ import { governingNameOf, powerNameOf } from '../../domain/people/cardPowers.js'
 import { criminalPowersOf } from '../../domain/people/allegiance.js';
 import { membersByRank, membershipIn, powerOrderOf, powersByRankOf } from '../../domain/people/membership.js';
 import { fnv1a32 } from '../../kernel/proseHash.js';
+import { inOneOrder } from '../../kernel/sameJson.js';
 import { resolveGenerationWorldLaw } from '../generationContext.js';
 import { cultureTrueFaceOfRole, cultureTrueFaceOfTitle } from '../../data/holderTitleForms.js'; // CULTURE-TRUE 127 (U3 (i))
 
@@ -117,7 +118,7 @@ const CRISIS_SECRET_PATTERNS = Object.freeze(Object.values(rec(STRESS_INSTITUTIO
   .map((t) => new RegExp(`^${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\\\{[a-zA-Z]+\\\}/g, '.+')}$`)));
 /** The presentation modes a secret's words draw (`getStressHistory`): a card holding one wears its secret's face. */
 const SECRET_BOUND_PRESENTATIONS = Object.freeze(['dangerous_presents_safe', 'compromised_presents_professional', 'significant_presents_ordinary']
-  .flatMap((k) => arr(rec(NPC_PRESENTATION_MODES)[k])).map((p) => JSON.stringify(p)));
+  .flatMap((k) => arr(rec(NPC_PRESENTATION_MODES)[k])).map(inOneOrder));
 
 /**
  * THE PAIRINGS TWO CARDS DENY (item 6): a row that names a person never names one the page ties to the holder by a tie
@@ -348,7 +349,7 @@ function exclusionOf(card, cards, keep) {
   const what = str(secret.what);
   if (!what) return 'no secret';
   if (ageBandOf(card) === null) return 'no age';
-  if (SECRET_BOUND_PRESENTATIONS.includes(JSON.stringify(card.presentation))) return 'presentation drawn from the secret';
+  if (SECRET_BOUND_PRESENTATIONS.includes(inOneOrder(card.presentation))) return 'presentation drawn from the secret';
   if (CRISIS_SECRET_PATTERNS.some((re) => re.test(what))) return "a crisis pool's secret";
   const name = str(card.name);
   if (name && cards.some((c) => c !== card && (str(rec(c.secret).what).includes(name) || str(rec(c.secret).stakes).includes(name)))) return "named in another card's secret";

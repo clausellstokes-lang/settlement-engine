@@ -42,6 +42,25 @@ export function rowNameOf(power, tier) {
   return Object.keys(BASE_POWER_WORDS).find((name) => GRID_POWER_OF_ROW[name] === power) ?? 'Officials';
 }
 
+/** The name the forge gives a power at a size, by its name at any size; another name as it is. @param {string} name @param {unknown} tier @returns {string} */
+export const nameAtSize = (name, tier) => (Object.hasOwn(GRID_POWER_OF_ROW, name) ? rowNameOf(GRID_POWER_OF_ROW[name], String(tier || 'town')) : name);
+
+/**
+ * The powers a settlement would call otherwise at a size, each as it is called and as it would be: the Manor of a village is the Gentry of a
+ * town, one and the same power. One its maker named goes by that name at every size.
+ * @param {any} settlement @param {unknown} tier @returns {Array<[string, string]>}
+ */
+export function calledOtherwiseAt(settlement, tier) {
+  const rows = rowsOf(settlement);
+  const stands = new Set(rows.map((row) => String(row.faction)));
+  return rows.filter((row) => !row.formerNames).map(({ faction }) => /** @type {[string, string]} */ ([String(faction), nameAtSize(String(faction), tier)])).filter(([, now]) => !stands.has(now));
+}
+/** The powers two records of one settlement call by two names, its size having changed between them. @param {any} before @param {any} after @returns {Array<[string, string]>} */
+export function calledAnewBetween(before, after) {
+  const stands = new Set(rowsOf(after).map((row) => String(row.faction)));
+  return calledOtherwiseAt(before, after?.tier).filter(([was, now]) => stands.has(now) && !stands.has(was));
+}
+
 /** The seven kinds (the backing catalogue's archetypes) -> the category their row carries. @type {Readonly<Record<string, string>>} */
 export const MAJOR_KINDS = Object.freeze({
   noble: 'noble', merchant: 'economy', craft: 'economy', military: 'military', religious: 'religious', arcane: 'magic', criminal: 'criminal',

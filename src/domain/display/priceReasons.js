@@ -17,13 +17,13 @@ export const KIND_NOUNS = Object.freeze({
   shows: 'performers', rooms: 'beds', stabling: 'room for animals', games: 'gaming houses', auctions: 'auctioneers and appraisers',
   smuggling: 'smugglers', passage: 'vessels', mending: 'menders', scribes: 'scribes', teaching: 'teachers', day_labor: 'labourers',
   shipwork: 'berths and boatyards', spells: 'spellcasters', building: 'builders', messages: 'messengers', thieves: 'thieves and fences',
-  secrets: 'sellers of secrets', fighters: 'mercenaries', seers: 'fortune tellers', meals: 'places to eat and drink', made_to_order: 'skilled makers',
+  secrets: 'sellers of secrets', fighters: 'mercenaries', seers: 'seers', meals: 'places to eat and drink', made_to_order: 'skilled makers',
   escorts: 'armed escorts', horses: 'animals for hire', exchange: 'assayers and money changers', mediation: 'mediators', monsters: 'monster hunters',
   guards: 'guards for hire', credit_letters: 'bankers', trading: 'traders', law: 'notaries', safe_houses: 'safe houses',
   smith_repairs: 'smiths and bowyers', rackets: 'hired muscle', training: 'trainers', wards: 'enchanters', skilled_hire: 'specialists for hire',
   magic_travel: 'teleportation circles', magic_items: 'dealers in magic', birth: 'midwives', pilgrimage: 'places of pilgrimage', loans: 'lenders',
   keeping: 'bankers', burial: 'gravediggers', baths: 'baths', company: 'companions for hire', printing: 'printers', pawn: 'pawnbrokers',
-  killers: 'hired killers', childcare: 'carers for children', secret_messages: 'ways to send secret messages', minds: 'dream parlours',
+  killers: 'assassins', childcare: 'carers for children', secret_messages: 'ways to send secret messages', minds: 'dream parlours',
   forged_papers: 'forgers', animals: 'animal handlers', insurance: 'insurers', interpreters: 'interpreters', slave_trade: 'slavers',
 });
 /** The noun of a kind that has none of its own. */
@@ -35,7 +35,7 @@ const CAUSES = Object.freeze({
   short: { alone: 'There is too little of it', ware: (noun) => `Short of ${noun}` },
   makers: { alone: 'Too few hands to make it' },
   much: { alone: 'More of it than needed', ware: (noun) => `More ${noun} than needed` },
-  outside: { alone: 'Brought in from outside', ware: (noun) => `Needs ${noun} from outside` },
+  outside: { alone: 'Some of it has to come from outside', ware: (noun) => `Needs ${noun} from outside` },
 });
 /** What a crisis does: its noun, and whether the verb after it takes an s. @type {Readonly<Record<string, (noun: string, s: string) => string>>} */
 const CRISIS_CAUSES = Object.freeze({
@@ -72,5 +72,5 @@ export const priceReasonLine = (why) => { const words = wordsOf(why); return wor
 /** As the prints say it inside brackets: "short of iron". @param {unknown} why @returns {string | null} */
 export const priceReasonInPrint = (why) => { const words = wordsOf(why); return words && words.charAt(0).toLowerCase() + words.slice(1); };
 
-/** The noun of the ware a reason calls short, else null. @param {unknown} why @returns {string | null} */
-export const wareCalledShort = (why) => (typeof why === 'string' && why.startsWith('short:') ? wareNameOf(why.slice('short:'.length)) : null);
+/** The noun of the ware a reason says is short, or has to come from outside; else null. @param {unknown} why @returns {string | null} */
+export const wareCalledShort = (why) => { const [cause, of] = typeof why === 'string' ? why.split(':') : []; return of && (cause === 'short' || cause === 'outside') ? wareNameOf(of) : null; };

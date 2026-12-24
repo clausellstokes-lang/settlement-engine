@@ -9,13 +9,15 @@
  *
  * WHAT ELSE FOLLOWS: a person the step brought into a power takes the shares their institution now gives, as at a birth; a goal of rank
  * that is no longer so is dealt again by its writer, on a stream of the step's own; the hold of the criminals on the hall is read again
- * where a place moved; the powers' words, the ruler's place and the seat's reason on the finished figures.
+ * where a place moved; the seat's title in the form of the one who holds it now; the powers' words, the ruler's place and the seat's
+ * reason on the finished figures.
  *
  * A step works on the powers' figures WITHOUT the unity of their people (`withoutUnity`, laid aside by the door before it), so nothing a
  * step works out counts it twice. Pure in the record: the settlement handed in is not written.
  * @enforced-by tests/domain/townEdit/placesAnew.test.js
  */
 import { createPRNG } from '../../kernel/prng.js';
+import { sameJson } from '../../kernel/sameJson.js';
 import { withHallCapture } from '../../generators/narrativeGenerator.js';
 import { settleStanding } from '../../generators/people/settleStanding.js';
 import { powerSlug } from '../../generators/people/castPowers.js';
@@ -28,8 +30,14 @@ import { isVeiledPower } from '../people/cardVeil.js';
 import { powerOrderOf, structuralStandingOf } from '../people/membership.js';
 import { stressPowerRowOf } from '../people/stressPowerFaces.js';
 import { nameOf } from '../rulingPower.js';
-import { settleSeatWhyToRecord } from '../seat/whyThisGovernment.js';
+import { seatPowerOf } from '../seat/governmentRecord.js';
+import { titleAsHeld } from '../seat/titleAsHeld.js';
+import { reasonHolds, settleSeatWhyToRecord } from '../seat/whyThisGovernment.js';
+import { castLines } from './crisisCastsAnew.js';
+import { houseLines } from './houseLinesAnew.js';
+import { weighedInCrisis } from './crisisWeighed.js';
 import { landingOf } from './houseCrisis.js';
+import { ownPowerOfDeposed, rememberSeat } from './seatKept.js';
 import { goalsAnew } from './wordsAnew.js';
 
 export { withoutUnity };
@@ -38,7 +46,7 @@ export { withoutUnity };
 /** @typedef {import('./delta.js').DeltaLine} DeltaLine */
 
 const list = (/** @type {unknown} */ v) => (Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : []);
-const same = (/** @type {unknown} */ a, /** @type {unknown} */ b) => a === b || JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+const same = (/** @type {unknown} */ a, /** @type {unknown} */ b) => sameJson(a ?? null, b ?? null);
 const rowsOf = (/** @type {Rec} */ s) => list(s?.powerStructure?.factions);
 const named = (/** @type {Rec} */ s) => new Map(rowsOf(s).map((f) => [String(nameOf(f)), f]));
 
@@ -50,18 +58,22 @@ const readsOf = (s) => [
 ];
 
 /**
- * Who belongs where, after a step that brought a power or took one away: a person whose institution gives to a power that came, or gave to one
- * that went, belongs to what it gives to now (as houseCrisis.js does for a crisis); where the same powers stand, everybody stays in theirs.
- * One seated by the step alone, to speak for a power that had nobody, gives way where its own institutions' people are back.
+ * Who belongs where, after a step that brought a power, took one away or put another in the seat: a person whose institution gives to a power
+ * that came, gave to one that went, or serves whoever governs, belongs to what it gives to now, as at a birth (and as houseCrisis.js does for a
+ * crisis). Who ruled at the birth keeps their place in their own power (seatKept.js). Whoever's institution gives to the same powers as before
+ * stays in theirs. One seated by the step alone, to speak for a power that had nobody, gives way where its own institutions' people are back.
  * @param {Rec} before @param {Rec} s its people are copies
  */
 function landingsMoved(before, s) {
-  const [stood, stand] = [before, s].map((x) => new Set(rowsOf(x).map((f) => String(nameOf(f)))));
-  if ([...stood].every((power) => stand.has(power)) && stood.size === stand.size) return;
+  const stood = new Set(rowsOf(before).map((f) => String(nameOf(f))));
+  const rules = s.powerStructure?.seat ? seatPowerOf(/** @type {any} */ (s)) : '';
   const [was, now] = [landingOf(before), landingOf(s)];
   const old = new Map(list(before.npcs).map((p) => [p.id, new Set(list(p.memberships).map((m) => m.power))]));
   const veiled = new Set(rowsOf(s).filter((f) => isVeiledPower(f) || stressPowerRowOf(s, f)?.veiled === true).map((f) => nameOf(f)));
   const landed = new Set();
+  // seated by the step alone, to speak for a power that had nobody
+  const ruling = nameOf(rowsOf(s).find((f) => f.isGoverning === true));
+  const stopgap = (/** @type {Rec} */ p, /** @type {Rec} */ m) => m.rank === 1 && !(Number(m.share) > 0) && m.power !== ruling && !old.get(p.id)?.has(m.power);
   // who was made to speak for a power that went (gonePowers.js took their office with it) speaks for it again where it comes back
   for (const f of rowsOf(s)) {
     const power = String(nameOf(f));
@@ -74,32 +86,35 @@ function landingsMoved(before, s) {
   for (const p of s.npcs) {
     if (p.institution?.kind !== 'house' || !old.has(p.id)) continue;
     const [gave, gives] = [was, now].map((landing) => list(landing.get(String(p.institution.key))).map((b) => b.power));
-    if (gave.every((power) => stand.has(power)) && gives.every((power) => stood.has(power))) continue;
-    const held = list(p.memberships);
-    const lost = gave.filter((power) => !gives.includes(power) && !(p.handPlaces ?? []).includes(power));
-    const won = gives.filter((power) => !held.some((m) => m.power === power));
+    const held = list(p.memberships).filter((m) => !(gives.includes(m.power) && !gave.includes(m.power) && stopgap(p, m)));
+    const own = ownPowerOfDeposed(s, p);
+    for (const m of held) if (!stood.has(m.power) && gives.includes(m.power)) landed.add(m.power); // the step itself has brought them back (houseCrisis.js)
+    const lost = gave.filter((power) => !gives.includes(power) && power !== own && !(p.handPlaces ?? []).includes(power));
+    const won = gives.filter((power) => !gave.includes(power) && !(own && power === rules) && !held.some((m) => m.power === power));
     for (const power of won) landed.add(power);
     if (won.length || held.some((m) => lost.includes(m.power))) p.memberships = [...held.filter((m) => !lost.includes(m.power)), ...won.map((power) => ({ power, rank: null, share: 0, veiled: veiled.has(power) }))];
   }
-  const ruling = list(s.powerStructure?.factions).find((f) => f.isGoverning === true);
   for (const p of s.npcs) {
-    const spare = (/** @type {Rec} */ m) => landed.has(m.power) && !(Number(m.share) > 0) && m.rank === 1 && m.power !== nameOf(ruling) && !old.get(p.id)?.has(m.power);
+    const spare = (/** @type {Rec} */ m) => landed.has(m.power) && stopgap(p, m);
     if (old.has(p.id) && list(p.memberships).some(spare)) p.memberships = p.memberships.filter((/** @type {Rec} */ m) => !spare(m));
   }
 }
 
-/** The shares of a person who joined a power, and their order, as their institution now lands them (one who left one has theirs closed up, gonePowers.js). @param {Rec} before @param {Rec} s its people are copies */
+/** The shares of a person who joined a power or left one, and their order, as their institution now lands them. @param {Rec} before @param {Rec} s its people are copies */
 function sharesAsLanded(before, s) {
   const was = new Map(list(before.npcs).map((p) => [p.id, new Set(list(p.memberships).map((m) => m.power))]));
-  const moved = list(s.npcs).filter((p) => p.institution?.kind === 'house' && was.has(p.id) && list(p.memberships).some((m) => !was.get(p.id)?.has(m.power)));
+  const moved = list(s.npcs).filter((p) => p.institution?.kind === 'house' && was.has(p.id) && (list(p.memberships).length !== was.get(p.id)?.size || list(p.memberships).some((m) => !was.get(p.id)?.has(m.power))));
   if (!moved.length) return;
   const landing = landingOf(s);
   for (const p of moved) {
     const lands = landing.get(String(p.institution.key)) ?? [];
-    // one who joined by another road (the first of a new ruler's power) keeps their shares, as does one whose house backs a power they are in no longer
     const [had, holds] = [was.get(p.id), new Set(list(p.memberships).map((m) => m.power))];
-    if (!lands.some((b) => !had?.has(b.power)) || lands.some((b) => !holds.has(b.power))) continue;
     const at = (/** @type {Rec} */ m) => { const i = lands.findIndex((b) => b.power === m.power); return i < 0 ? lands.length : i; };
+    // one who joined by another road (the first of a new ruler's power) keeps their shares, as does one whose house backs a power they are in
+    // no longer; one who left a power and has a part in one their house does not back keeps theirs, closed up (gonePowers.js)
+    const joined = lands.some((b) => !had?.has(b.power));
+    const left = [...(had ?? [])].some((power) => !holds.has(power)) && !list(p.memberships).some((m) => Number(m.share) > 0 && at(m) === lands.length);
+    if (!joined && !left || lands.some((b) => !holds.has(b.power))) continue;
     p.memberships = list(p.memberships).map((m) => (at(m) < lands.length ? { ...m, share: Math.round(lands[at(m)].share * 10000) / 10000 } : m)).sort((x, y) => at(x) - at(y));
   }
 }
@@ -127,19 +142,22 @@ const goalStands = (/** @type {Rec} */ card, /** @type {Rec} */ intent, /** @typ
 
 /**
  * @param {Rec} before the record at the step's start, its figures without the unity @param {Rec} after the record the step leaves, figures likewise
- * @param {{ own?: ReadonlySet<string>, stream?: string, laid?: boolean }} [opts] `own`: the ties the maker wrote words on; `stream`: the step's word;
- *   `laid`: the record held a unity when the step began, which the door laid aside
+ * @param {{ own?: ReadonlySet<string>, stream?: string, laid?: boolean, work?: boolean }} [opts] `own`: the ties the maker wrote words on; `stream`: the step's word;
+ *   `laid`: the record held a unity when the step began, which the door laid aside; `work`: the step is one the forge works (crisisWeighed.js)
  * @returns {Rec} the record with everybody in their place; its figures with the unity
  */
-export function placesAnew(before, after, { own = new Set(), stream = '', laid = false } = {}) {
+export function placesAnew(before, after, { own = new Set(), stream = '', laid = false, work = false } = {}) {
   if (!Array.isArray(after?.npcs)) return after;
   const s = { ...after };
   if (!same(readsOf(before), readsOf(after))) {
     s.npcs = list(after.npcs).map((p) => ({ ...p }));
+    rememberSeat(before, s);
     landingsMoved(before, s);
     sharesAsLanded(before, s);
     const { ties, places } = settleStanding(s, s.npcs, list(s.relationships), { own });
     if (Array.isArray(s.relationships)) s.relationships = ties;
+    weighedInCrisis(before, s, work);
+    titleAsHeld(s);
     bandsFollow(before, s);
     if (places.size) {
       if (s.powerStructure) {
@@ -152,18 +170,38 @@ export function placesAnew(before, after, { own = new Set(), stream = '', laid =
       if (stale.length && seed != null && seed !== '') goalsAnew(s, new Set(stale.map((/** @type {Rec} */ p) => String(p.id))), createPRNG(String(seed)).fork('town-edit').fork('places').fork(stream));
     }
   } else if (!laid) return after;
-  return withPowersWords(before, layUnity(s), laid);
+  return reasonsToday(before, withPowersWords(before, layUnity(s), laid));
 }
 
-/** The words of the figures, the ruler's place and the seat's reason, where a figure moved. @param {Rec} before @param {Rec} s @param {boolean} laid @returns {Rec} */
+/**
+ * The word for each figure, as at a birth's end; the ruler's place and the seat's reason where a figure moved. A step's own working may hand a
+ * power the word of a figure it no longer has, with no figure moved. @param {Rec} before @param {Rec} s @param {boolean} laid @returns {Rec}
+ */
 function withPowersWords(before, s, laid) {
-  if (!laid && !s.townPlaces?.unity && same(rowsOf(before).map((f) => f.power), rowsOf(s).map((f) => f.power))) return s;
   const factions = rowsOf(s).map((f) => ('powerLabel' in f && Number.isFinite(f.power) ? { ...f, powerLabel: powerLabelOf(f.power) } : f));
   keepOneDominant(factions.filter((f) => f.hidden !== true));
   if (!same(factions, rowsOf(s))) s.powerStructure = { ...s.powerStructure, factions };
+  if (!laid && !s.townPlaces?.unity && same(rowsOf(before).map((f) => f.power), rowsOf(s).map((f) => f.power))) return s;
   const cut = withRulerPlaceCut(s);
   settleSeatWhyToRecord(cut);
   return cut;
+}
+
+/**
+ * The reasons for the government that hold today, of those it was given for: one that no longer holds is remembered (`townPlaces.reasons`)
+ * and said again once it does. Another ruler or another government has reasons of its own. @param {Rec} before @param {Rec} s @returns {Rec}
+ */
+function reasonsToday(before, s) {
+  const [was, seat] = [before, s].map((x) => x.powerStructure?.seat);
+  const { reasons, ...rest } = s.townPlaces ?? {};
+  const stays = !!was?.why && !!seat?.why && was.box === seat.box && was.name === seat.name && was.way === seat.way && seatPowerOf(/** @type {any} */ (before)) === seatPowerOf(/** @type {any} */ (s));
+  const all = stays ? list(reasons ?? was.why.way) : list(seat?.why?.way);
+  const way = all.filter((r) => reasonHolds(s, /** @type {any} */ (r)));
+  const next = way.length < all.length ? { ...rest, reasons: all } : rest;
+  if (seat?.why && !same(way, seat.why.way)) s.powerStructure = { ...s.powerStructure, seat: { ...seat, why: { ...seat.why, way } } };
+  if (same(next, s.townPlaces ?? {})) return s;
+  if (Object.keys(next).length) s.townPlaces = next; else delete s.townPlaces;
+  return s;
 }
 
 /** The ids of the ties the maker wrote words on, from the saved row. @param {Rec} row @returns {Set<string>} */
@@ -194,6 +232,14 @@ export function withPlaceLines(stored, ended, placed, lines) {
   }
   const ties = new Map(list(ended.relationships).map((t) => [String(t.id), t]));
   for (const t of list(placed.relationships)) if (!same(ties.get(String(t.id)), t)) change({ kind: 'tie', id: String(t.id) }, null, 'tie_followed');
+  // a power that the last weighing of a crisis brings or takes (crisisWeighed.js), which the step itself could not tell yet
+  for (const name of new Set([...was.keys(), ...now.keys(), ...named(ended).keys()])) {
+    const op = was.has(name) === now.has(name) ? null : now.has(name) ? 'add' : 'remove';
+    const thing = /** @type {import('./delta.js').DeltaThing} */ ({ kind: 'power', name });
+    for (let i = out.length - 1; i >= 0; i -= 1) if (out[i].op !== 'change' && out[i].op !== op && same(out[i].thing, thing)) out.splice(i, 1);
+    if (op && !out.some((l) => l.op === op && same(l.thing, thing))) tell({ op, thing, cause: 'people_of_power' });
+  }
+  if (!same(ended.crisisHolds, placed.crisisHolds)) change({ kind: 'part', name: 'crisisHolds' }, null, 'people_of_power');
   for (const [name, f] of now) for (const field of FIGURES) if (was.has(name) && !same(was.get(name)?.[field], f[field])) change({ kind: 'power', name }, field, 'people_of_power');
   for (const field of new Set([...Object.keys(ended.powerStructure ?? {}), ...Object.keys(placed.powerStructure ?? {})])) {
     if (field !== 'factions' && !same(ended.powerStructure?.[field], placed.powerStructure?.[field])) change({ kind: 'part', name: 'powerStructure' }, field, 'people_of_power');
@@ -203,5 +249,7 @@ export function withPlaceLines(stored, ended, placed, lines) {
     for (const field of next ? new Set([...Object.keys(f), ...Object.keys(next)]) : []) if (!FIGURES.includes(field) && !same(f[field], next?.[field])) change({ kind: 'power', name }, field, 'people_of_power');
   }
   if (!same(stored.townPlaces, placed.townPlaces)) change({ kind: 'part', name: 'townPlaces' }, null, 'people_of_power');
+  houseLines(ended, placed).forEach((l) => change(l.thing, String(l.field), String(l.cause)));
+  castLines(ended, placed).forEach(tell);
   return out;
 }

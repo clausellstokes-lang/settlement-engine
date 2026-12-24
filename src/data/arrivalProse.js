@@ -81,11 +81,11 @@ export const ARRIVAL_SENSES = Object.freeze([
       // L2 (PAGE-2's lines, 2026-11-20; docs/chair/2026-11-20/content/page/L2-LINES.md): APPENDED. Each shows the forges' long
       // presence, not today's work, so it is true whether or not the iron comes: the smiths and the town its siblings declare, no twin
       { text: (n) => `Soot from the forges has darkened the house fronts of ${n} nearest the smithies.`, needs: ['institution: smith', 'tier: ≥ town'] },
-      { text: () => 'More than one person you pass has the burn-scarred hands of someone who works at a forge.', needs: ['institution: smith', 'tier: ≥ town'] },
+      { text: () => 'Years of cinders from the forges are trodden into the lanes outside their doors.', needs: ['institution: smith', 'tier: ≥ town'] },
       { text: () => 'Old horseshoes and broken tools lie in a pile behind a smithy, waiting to go back into the fire.', needs: ['institution: smith', 'tier: ≥ town'] },
       // A village or smaller has one forge: these twins say the same of it, so its first trade is not left out of the scene
       { text: (n) => `One smithy stands in ${n}, its front dark with soot.`, twinOf: 'Soot from the forges has darkened the house fronts of {name} nearest the smithies.', needs: ['institution: smith'], excludes: ['tier: ≥ town'] },
-      { text: () => 'The smith has old burn scars on both hands, and a nod for whoever passes.', twinOf: 'More than one person you pass has the burn-scarred hands of someone who works at a forge.', needs: ['institution: smith'], excludes: ['tier: ≥ town'] },
+      { text: () => 'Years of cinders from the smithy are trodden into the lane outside its door.', twinOf: 'Years of cinders from the forges are trodden into the lanes outside their doors.', needs: ['institution: smith'], excludes: ['tier: ≥ town'] },
       { text: () => 'Old horseshoes and broken tools lie in a pile behind the smithy, waiting to go back into the fire.', twinOf: 'Old horseshoes and broken tools lie in a pile behind a smithy, waiting to go back into the fire.', needs: ['institution: smith'], excludes: ['tier: ≥ town'] },
     ] },
   // ARMS speaks only where the settlement EXPORTS weapons or armour (no `lines`, so it is never a candidate on a

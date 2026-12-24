@@ -59,7 +59,7 @@ import { backingRowFor } from '../../data/institutionBacking.js'; import { baseC
 import { powerOfCrisis, sharesAfterMove } from '../institutions/crisisMoves.js'; // R128: what a house moves in a crisis
 import { FACE_SEAT, faceOfInstitution, familyOfInstitution, isFabricInstitution } from '../../data/institutionalCatalog.js';
 import { powerKindOf } from '../facts/powerKind.js'; // POINT 124b K3-2 (4): the stored craft verdict
-import { markIsThePower } from '../seat/governmentRecord.js';
+import { markIsThePower } from '../seat/governmentRecord.js'; import { fnv1a32 } from '../../kernel/proseHash.js';
 
 /**
  * The five reasons a house stands behind a power:
@@ -108,7 +108,7 @@ export const ALIGNED_BASIS = Object.freeze({
 });
 
 // The `founded` basis phrase (the exact factionSource signal).
-const FOUNDED_BASIS = 'Raised by this power';
+const FOUNDED_BASIS = 'Founded by this power';
 // The `crisis` basis has no phrase (`why` is empty): no page says how long a house stands behind a power (the owner, 2026-12-24).
 // The `default` basis phrase (X-45): a house of no power's own kind answers to the ruler.
 const DEFAULT_BASIS = 'Under the ruling power, with no power of its own kind here';
@@ -607,10 +607,10 @@ export const RULER_KINDS = /** @type {readonly string[]} */ (Object.freeze([A.RE
  * lands a share on the LEADING power of its archetype, so a doubled archetype's second claimant
  * (the density law's `doubledNiches` at city and metropolis, or any roster that seats two
  * powers of one archetype) backs nothing — PEOPLE-0 measured 264 of 313 zero-face powers in
- * cities and 307 of 381 in metropolises as the second of their archetype. The ruling: the
- * houses whose LARGEST share is the archetype are dealt between the claimants, in house-weight
- * order descending (ties in roster order), alternately, the higher-figure power picking first
- * — the first keeps the citadel, the second gets the barracks. The whole landing the leader
+ * cities and 307 of 381 in metropolises as the second of their archetype. The ruling: the houses
+ * whose LARGEST share is the archetype are dealt between the claimants (`dealtTo`), the heaviest to
+ * the higher figure, the others by name, not in turn: a house taken out moved every lighter one
+ * over, and its people stayed behind (COHERENCE, 2026-12-24). The whole landing the leader
  * held for that house moves to the dealt claimant: no share is counted twice, a house lands on
  * exactly one claimant, and every other landing (a founded mark, the DM's word, a fallback
  * share on another archetype) is untouched. Borrowing is refused by construction: a claimant
@@ -637,7 +637,7 @@ export function dealDoubledNiches(settlement, byHouse) {
   const institutions = Array.isArray(settlement?.institutions) ? settlement.institutions : [];
   const rulerEntry = governingFactionOf(settlement);
   const ruler = nameOf(rulerEntry) || null;
-  /** @type {Map<string, Array<{ name: string, power: number, at: number }>>} archetype -> the claimants */
+  /** @type {Map<string, Array<{ name: string, born: string, power: number, at: number }>>} archetype -> the claimants */
   const claimantsByArch = new Map();
   factions.forEach((f, at) => {
     const name = nameOf(f);
@@ -648,7 +648,7 @@ export function dealDoubledNiches(settlement, byHouse) {
     const archs = name === ruler ? [A.GOVERNMENT, ...(RULER_KINDS.includes(own) ? [own] : [])] : [own];
     for (const arch of archs) {
       const list = claimantsByArch.get(arch) || [];
-      if (!list.some((c) => c.name === name)) list.push({ name, power: name === ruler ? Infinity : (Number(f.power) || 0), at });
+      if (!list.some((c) => c.name === name)) list.push({ name, born: String(/** @type {any} */ (f).formerNames?.[0] ?? name), power: name === ruler ? Infinity : (Number(f.power) || 0), at });
       claimantsByArch.set(arch, list);
     }
   });
@@ -677,8 +677,9 @@ export function dealDoubledNiches(settlement, byHouse) {
       dealt.push({ key, weight: row.weight, at, list: /** @type {HouseBack[]} */ (list), landing });
     });
     dealt.sort((x, y) => (y.weight - x.weight) || (x.at - y.at));
+    const goes = dealtTo(dealt.map((house) => house.key), claimants.map((c) => c.born));
     dealt.forEach((house, i) => {
-      const to = claimants[i % claimants.length].name;
+      const to = claimants[goes[i]].name;
       if (to === leader) return;
       // a house the ruler already holds a share of (the seat's government share beside the kind's) merges
       // the dealt share into that one landing, the larger keeping its phrase, as `houseBacksOf` merges
@@ -872,3 +873,21 @@ export const CRAFT_SAID = /artisan|craft|maker/i;
  * @returns {string}
  */
 export const kindOnPageOf = (name, chip, row = null) => (chip === 'merchant' && (CRAFT_SAID.test(name) || (!!row && backingArchetypeOf(row) === 'craft')) ? 'craft' : chip);
+
+/**
+ * Which claimant each house of a doubled niche goes to: the heaviest to the first, every other to the one its own name falls to, so that a
+ * house that comes or goes moves no other. A claimant that would have none takes the house that leans to it most from one that has more.
+ * @param {string[]} houses the heaviest first @param {string[]} claimants by the names the forge gave them, the first claimant first
+ * @returns {number[]} a claimant's place for each house
+ */
+export function dealtTo(houses, claimants) {
+  const lean = (/** @type {number} */ house, /** @type {number} */ claimant) => fnv1a32(`${houses[house]}|${claimants[claimant]}`);
+  const places = claimants.map((_c, claimant) => claimant);
+  const to = houses.map((_h, house) => (house === 0 ? 0 : places.reduce((best, claimant) => (lean(house, claimant) > lean(house, best) ? claimant : best), 0)));
+  for (const claimant of places.slice(1)) {
+    if (to.includes(claimant)) continue;
+    const spare = houses.map((_h, house) => house).filter((house) => house > 0 && to.filter((c) => c === to[house]).length > 1);
+    if (spare.length) to[spare.reduce((best, house) => (lean(house, claimant) > lean(best, claimant) ? house : best))] = claimant;
+  }
+  return to;
+}

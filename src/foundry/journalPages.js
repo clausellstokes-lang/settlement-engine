@@ -36,12 +36,11 @@ import { crisisNameShown } from '../domain/display/defenseDisplay.js';
 import { criminalHouseShown, criminalPowerNamed } from '../domain/display/defenceWordsShown.js';
 import { gateFaithEvents } from '../domain/display/faithEventFilter.js';
 import { composeTonightSheet, personTagOf, printsAsWant, secretLeadOf, tonightHeadOf, TONIGHT_COPY } from '../domain/summary/tonightSheet.js';
-import { composeCrisisPage, CRISIS_PAGE_COPY, stakeWordOf } from '../domain/crisis/crisisPage.js';
+import { andList, composeCrisisPage, CRISIS_PAGE_COPY, stakeRowsOf } from '../domain/crisis/crisisPage.js';
 // ⛔ ONE HOME PER SENTENCE (STYLE-0 §3's keep-on rules, applied by STYLE-RULINGS-2 B4, 2026-11-09):
 // the crisis page's two print rules are the PDF's, from one module.
 import { castByRole, stakeLines, unprintedFacts } from '../pdf/lib/crisisPrint.js';
 // TAIL-CRISIS-7 (K26): a stake row is a sentence; its power takes its name from the one leaf ("The Guard split").
-import { powerNameInSentence } from '../domain/display/powerSentenceName.js';
 // ROUND THREE, ruling (a): every house this journal prints is printed by its label, the one display leaf.
 import { houseLabelsInTextShownIn, institutionDisplayNameShownIn, institutionHouseLabelShownIn } from '../domain/display/institutionDisplayNameShown.js'; // the seam, read through the door (NAMES BUILD 5, unit 2)
 import { tradeListsAsPrinted, revenuesOffTheLists, plainGoodName } from '../domain/display/tradeListDisplay.js';
@@ -110,12 +109,8 @@ const inCrisisRow = (v) => (has(v) ? `  - ${esc(v)}` : null);
 /** The italic section lede — emitted only when the headline has something to say. */
 const lede = (headline) => (headline ? `*${esc(headline)}*` : null);
 
-// NotableNPCs tiering rule (mirrors src/pdf/sections/NotableNPCs.jsx): the
-// top 3 by power, plus anyone at power ≥ 80, get their own page.
-const NOTABLE_POWER_FLOOR = 80;
-function notableNpcs(sorted) {
-  return sorted.filter((n, i) => i < 3 || (n?.power || 0) >= NOTABLE_POWER_FLOOR);
-}
+// The people the book calls the most influential get their own page: its one grouping, `influenceGroups`.
+const notableNpcs = (sorted) => influenceGroups(sorted).most;
 
 // ── page builders (each: vm → markdown string or null) ──────────────────────
 
@@ -196,7 +191,7 @@ function crisisJournalPage(settlement) {
     '', `### ${CRISIS_PAGE_COPY.cast}`,
     s.cast.length ? castByRole(s.cast, r => (r.kind === 'institution' ? institutionHouseLabelShownIn(r.name, settlement) : r.name)).map(r => `- **${esc(cap(r.roleLabel))}**: ${esc(r.kind === 'institution' ? institutionHouseLabelShownIn(r.name, settlement) : r.name)} · ${esc(r.reason)}`) : `- ${CRISIS_PAGE_COPY.nobody}`,
     s.stakes.length ? md('', `### ${CRISIS_PAGE_COPY.stakes}`,
-      orderByName(s.stakeLines.rows, k => powerNameInSentence(k.factionId, true)).map(k => `- **${esc(powerNameInSentence(k.factionId, true))}** ${CRISIS_PAGE_COPY.stake[stakeWordOf(k.factionId, k.stake)]}: ${esc(k.reason)}.`),
+      stakeRowsOf(s.stakeLines.rows).map(r => `- **${esc(andList(r.names))}** ${CRISIS_PAGE_COPY.stake[r.stake]}: ${esc(r.reason)}.`),
       s.stakeLines.untouched ? `- ${esc(s.stakeLines.untouched)}` : null) : null,
     s.castHeld || s.levers.length ? md('', `### ${CRISIS_PAGE_COPY.levers}`, s.levers.length ? orderByName(s.levers, l => institutionHouseLabelShownIn(l.institution, settlement)).map(l => `- ${esc(institutionHouseLabelShownIn(l.institution, settlement))}${l.holderName ? `, held by ${esc(l.holderName)}` : ''}`) : `- ${CRISIS_PAGE_COPY.noLevers}`) : null,
     s.seeFirst.length ? md('', `### ${CRISIS_PAGE_COPY.seeFirst}`, s.seeFirst.map(f => `- **${esc(f.label)}**: ${esc(f.text)}`)) : null,
@@ -210,11 +205,11 @@ function npcQuickRefPage(vm, record = vm.raw) {
   return md(
     lede(npcsHeadline(callingsShown(vm.npcs, record))),
     '',
-    '| Name | Role | Member of | Influence |',
-    '| --- | --- | --- | --- |',
+    '| Name | Role | Member of |',
+    '| --- | --- | --- |',
     // E5 (TAIL-EXPORTS-JOURNAL batch 2): a person who holds no power prints no empty "Member of" cell, which read as a
     // label cut from its value; the journal's own mark for an empty cell (the Exploitation table's) says there is none.
-    npcs.map(n => `| ${esc(n.name)} | ${esc(callingOf(n, record) || '')} | ${n.factionLabel ? esc(n.factionLabel) : 'None'} | ${esc(n.power || 0)} |`),
+    npcs.map(n => `| ${esc(n.name)} | ${esc(callingOf(n, record) || '')} | ${n.factionLabel ? esc(n.factionLabel) : 'None'} |`),
   );
 }
 
@@ -230,7 +225,6 @@ function notableNpcPage(n, record) {
     n.house && n.houseMark ? `  - *${esc(n.houseMark)}*` : null,
     // The power the person stands first of and its weight here are one fact, said once (row 1596).
     kv('Standing', standingOnce(n)),
-    kv('Influence', n.power),
     ...temperLines(n.personality),
     n.blurb ? md('', esc(n.blurb)) : null,
     n.motivation ? md('', '## Wants', esc(resourceKeysInLine(n.motivation))) : null, // PDF-CURE AR-25a: a raw resource key prints as its label
@@ -413,10 +407,9 @@ function resourcesPage(vm, settlement = vm.raw) {
     '',
     kv('Terrain', terrainPrinted(r.terrain)),
     kv('Strategic value', strategicValuePrinted(typeof r.strategicValue === 'object' ? (r.strategicValue?.label ?? r.strategicValue?.value) : r.strategicValue)),
-    // LEFT-PDF L19: the grounds the houses prove print under the list's own title, as the Resources tab prints them (the
-    // view row's `nearbyProven`; a ground used up is in `nearbyDepleted`)
-    kv('Nearby resources', orderByName([...(r.nearbyAbundant || []), ...(r.nearbyProven || [])].map((x) => goodNamePrinted(nearbyResourceName(x))), w => w).join(', ')),
-    kv('Depleted', (r.nearbyDepleted || []).map((x) => goodNamePrinted(nearbyResourceName(x))).join(', ')),
+    // the Resources page's own three states, in its order (resourcesSaid.js)
+    ...[['Abundant', r.nearbyAbundant], ['Available', r.nearbyAvailable], ['Depleted', r.nearbyDepleted]]
+      .map(([word, keys]) => kv(word, orderByName((keys || []).map((x) => goodNamePrinted(nearbyResourceName(x))), w => w).join(', '))),
     // Each ground as the page's entry gives it: its state and its worth, and for one nobody works what it needs and
     // what it would give (row 1598). The name through the tab's own leaf, the goods as printed.
     (r.chainRows || []).length ? md('', '## Resource exploitation', chainRowsInOrder(r.chainRows).map(c => groundEntry(c, settlement))) : null,
@@ -627,7 +620,7 @@ export function buildJournalPages(vm, { variant = 'canon_dossier', faithUnlocked
   if (inc('tonightAtTheTable'))   push(CRISIS_PAGE_COPY.tab, crisisJournalPage(vm.narrativeMode && vm.active ? vm.active : settlement)); // row 1457: the narrated paragraph, as the settlement's page Crisis prints it
   if (inc('npcQuickRef'))         push('NPC quick reference', narrated('npcs', npcQuickRefPage(vm, settlement)));
   if (inc('notableNpcs')) {
-    for (const n of notableNpcs(vm.npcs.sorted || [])) {
+    for (const n of /** @type {any[]} */ (notableNpcs(vm.npcs.sorted || []))) {
       push(n.name, notableNpcPage(n, settlement));
     }
   }
@@ -663,12 +656,12 @@ export default buildJournalPages;
 
 /**
  * TAIL-DISPLAY-CIVIC-4 (V11, the chair's ruling of 2026-11-15 03:17 UTC): a nearby resource's name has one home, the
- * catalogue's label (`resourceDisplayName.js :: RESOURCE_DISPLAY_LABELS`, which the Resources tab prints): "Mountain Pass",
+ * catalogue's label (`resourceDisplayName.js`, which the Resources tab prints): "Mountain Pass",
  * not the key through a formatter ("Defended Pass"). A key the table does not hold keeps the old words.
  * @param {string} x @returns {string}
  */
 function nearbyResourceName(x) {
-  return Object.hasOwn(RESOURCE_DISPLAY_LABELS, x) ? RESOURCE_DISPLAY_LABELS[x] : humanize(label(x) || x);
+  return Object.hasOwn(RESOURCE_DISPLAY_LABELS, x) ? resourceDisplayName(x) : humanize(label(x) || x);
 }
 import { RESOURCE_DISPLAY_LABELS } from '../domain/display/resourceDisplayName.js';
 import { resourceKeysInLine } from '../domain/display/resourceKeysInLine.js'; // PDF-CURE AR-25a
@@ -873,3 +866,4 @@ import { tokenizeProse } from '../lib/entityRefTokenizer.js'; // row 1456
 import { criminalHouseNameShown } from '../domain/display/criminalHouseNameShown.js'; // row 1452
 import { arrivalPassage, narratedPassage } from './heldPassages.js'; // rows 1458, 1488
 import { keepAsTyped, townPrinted } from '../domain/display/townPrinted.js'; // rows 472, 480: the pages' last step
+import { influenceGroups } from '../domain/people/cardPowers.js'; // the book's groups of people

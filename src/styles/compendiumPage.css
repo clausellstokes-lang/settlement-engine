@@ -100,6 +100,8 @@
 .sg .cx-count { font-family: 'Nunito', system-ui, sans-serif; font-variant-numeric: tabular-nums lining-nums; color: var(--oc-ink-secondary); margin-left: 0.4em; }
 .sg .cx-roll { list-style: none; margin: 0 0 var(--space-7); padding: 0; max-width: 44rem; }
 .sg .cx-roll > li { border-bottom: 1px solid var(--oc-ink-hairline); scroll-margin-top: calc(var(--sf-header-h) + var(--space-4)); }
+.sg .cx-body, .sg .cx-body p, .sg section:has(> .cx-roll) > p { text-wrap: pretty; } /* no word alone on a text's last line */
+.sg .cx-facts dd { text-wrap: balance; } /* nor on a run of names, too short for the line above to help */
 .sg .cx-roll > li:first-child { border-top: 1px solid var(--oc-ink-hairline); }
 .sg .cx-roll > li.cx-rollhead { border-top: 0; text-align: right; padding: 0 0 var(--space-1); padding-right: 1.5rem; color: var(--oc-ink-secondary); }
 .sg .cx-fold > summary { display: flex; align-items: baseline; list-style: none; cursor: pointer; padding: var(--space-2) 0; min-height: 44px; color: var(--oc-ink-strong); }

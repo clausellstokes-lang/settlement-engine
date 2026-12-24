@@ -1,6 +1,7 @@
 /**
  * governmentChoose.test.js: THE MAKER CHOOSES THE GOVERNMENT (R82). The way, the name, the line, the ruler's title and the verdicts move;
- * who rules, every figure and every institution stay; the reasons for the old way go; under a crisis the choice waits for it to pass.
+ * who rules and every institution stay; the reasons for the old way go; under a crisis the choice waits for it to pass. The powers are weighed
+ * again under the new way (choiceWeighed.js), where the settlement can be worked over: the hand-made ones here cannot, and keep their figures.
  */
 import { describe, expect, test } from 'vitest';
 import choose, { governmentChoicesOf } from '../../../src/domain/townEdit/governmentChoose.js';
@@ -49,7 +50,7 @@ describe('what is offered', () => {
 });
 
 describe('the choice', () => {
-  test('the way, the name, the line, the title and the verdicts move; who rules, the figures, the houses stay; the old reasons go', () => {
+  test('the way, the name, the line, the title and the verdicts move; who rules and the houses stay; the old reasons go', () => {
     const s = town();
     const was = structuredClone(s);
     expect(change(s, 'Wizard Lord').ok).toBe(true);

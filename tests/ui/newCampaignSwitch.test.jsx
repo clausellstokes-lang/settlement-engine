@@ -115,6 +115,26 @@ describe('"Add to campaign" in the Select bar', () => {
   });
 });
 
+describe('the lone "Select" of a Library of fewer than five', () => {
+  test('puts a settlement into the campaign there is', async () => {
+    const addToCampaign = vi.fn();
+    useStore.setState({ addToCampaign });
+    await library();
+    fireEvent.click(screen.getByRole('button', { name: 'Select' }));
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Select Ashford' }));
+    fireEvent.click(screen.getByRole('button', { name: /^Add to campaign/ }));
+    fireEvent.click(within(screen.getByRole('group', { name: 'Campaigns' })).getByRole('button', { name: 'The Reach' }));
+    expect(addToCampaign.mock.calls).toEqual([['c1', 's-out']]);
+  });
+  test('is not drawn where there is no campaign', async () => {
+    await library();
+    expect(screen.getByRole('button', { name: 'Select' }), 'anchor: it stands with one').toBeTruthy();
+    await act(async () => { useStore.setState({ campaigns: [] }); });
+    expect(screen.getByText('Ashford'), 'anchor: the settlements stand').toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Select' })).toBeNull();
+  });
+});
+
 describe('the Guide', () => {
   const guide = () => render(<HowToUse />).container.textContent;
   test('closed: no entry on grouping settlements, no paragraph on a campaign\'s books, and no sentence that names the link', () => {

@@ -205,7 +205,7 @@ describe('one press, one line', () => {
     await save(get, set, [{ kind: 'add-person', role: 'the fishmonger', institution: town.institutions[0].name }]);
     const log = await said(get);
     expect(log.map(sentenceText)).toEqual([`Changed ${town.npcs[0].name}.`, `Added ${rowOf(get).settlement.npcs.at(-1).name}.`]);
-    expect(log[0].own.map((l) => [l.label, l.now, !!l.was])).toEqual([['Wants now', 'Wants a quiet winter and no more visitors.', true], ['Secret', 'Keeps a second set of keys.', !!town.npcs[0].secret]]);
+    expect(log[0].own.map((l) => [l.label, l.now, !!l.was])).toEqual([['Wants', 'Wants a quiet winter and no more visitors.', true], ['Secret', 'Keeps a second set of keys.', !!town.npcs[0].secret]]);
   });
   it('a press laid back whole leaves no line', async () => {
     const { get, set } = makeStore(town);
@@ -259,6 +259,9 @@ describe('the other roads', () => {
     expect(log.map(sentenceText)).toEqual(['Renamed the settlement from Cnocby to Cnocmor.', 'Changed the DM notes.', 'Changed the DM notes and the campaign context.']);
     expect(log[1].own.map((l) => [l.was, l.now])).toEqual([[undefined, 'Quietword']]);
     expect(log[2].own.map((l) => [l.was, l.now])).toEqual([['Quietword', undefined], [undefined, 'Softword']]);
+    await later();
+    rememberChange(get, set, 'save-1', { road: 'notes', before: { dmNotes: 'The mill is haunted (3 ghosts).\nwolves, bears and goblins', aiGuidance: '' }, after: { dmNotes: 'The mill is haunted (5 ghosts).\nwolves and goblins', aiGuidance: '' } });
+    expect((await said(get))[3].own.map((l) => [l.was, l.now]), 'each paragraph whole').toEqual([['The mill is haunted (3 ghosts).', 'The mill is haunted (5 ghosts).'], ['wolves, bears and goblins', 'wolves and goblins']]);
   });
   it('"Undo" and "Redo" write a line each, and lay no older log back', async () => {
     const { get, set } = makeStore(town);
@@ -381,6 +384,12 @@ describe('the settlement itself and its resources (the owner\'s orders 98 and 99
     for (const state of ['there', 'depleted', 'abundant', 'there', 'none']) { await step(state); await said(get); }
     const name = resourceDisplayName(key);
     expect((await said(get)).map(sentenceText)).toEqual([`Added ${name} to the resources.`, `Changed ${name} from available to depleted.`, `Changed ${name} from depleted to abundant.`, `Changed ${name} from abundant to available.`, `Removed ${name} from the resources.`]);
+    // one that was not there is added as it is chosen, in one sentence
+    const { get: read, set: put } = makeStore(town);
+    await save(read, put, [{ kind: 'change-resource', key, state: 'depleted' }]); await said(read); await later();
+    await save(read, put, [{ kind: 'change-resource', key, state: 'none' }]); await said(read); await later();
+    await save(read, put, [{ kind: 'change-resource', key, state: 'abundant' }]);
+    expect((await said(read)).map(sentenceText).slice(-3)).toEqual([`Added ${name} to the resources as depleted.`, `Removed ${name} from the resources.`, `Added ${name} to the resources as abundant.`]);
   });
   it('a new name goes with it as one press: one line, one "Undo", one "Redo", the shelf\'s size with them', async () => {
     const { get, set } = makeStore(town);

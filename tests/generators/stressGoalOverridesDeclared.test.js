@@ -11,7 +11,7 @@ import { describe, expect, it } from 'vitest';
 import { familyCandidates, goalContextOf } from '../../src/generators/people/goals.js';
 import { withPresumptionLedger } from '../../src/domain/facts/presumptionLedger.js';
 
-const OVERRIDE = 'Determine which members of the watch are loyal to the institution and which are loyal to whoever is paying them';
+const OVERRIDE = 'Find out who in the watch is loyal, and who is in somebody\'s pay';
 const factions = [{ faction: 'Military/Guard', category: 'military', power: 30 }];
 
 /** @param {Array<{name: string, category?: string}>} institutions */

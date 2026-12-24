@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-24T14:37:35.324Z",
+  "generatedAt": "2026-12-24T23:45:38.621Z",
   "entry": "src/domain/aiGrounding.js",
-  "sourceHash": "c39d104718b6cd0b",
+  "sourceHash": "778a4ed090a34c4d",
   "inputs": [
     "node_modules/seedrandom/seedrandom.js",
     "src/data/bandLadders.js",
@@ -48,6 +48,7 @@
     "src/data/people/governmentPerson.js",
     "src/data/people/nameFormPoolsAfrican.js",
     "src/data/people/powerSentenceName.js",
+    "src/data/people/townNameJoin.js",
     "src/data/powerData.js",
     "src/data/resourceData.js",
     "src/data/serviceKinds.js",

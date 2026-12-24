@@ -3,7 +3,8 @@
  * holds the crises its record holds, none more and none fewer.
  */
 import { describe, it, expect } from 'vitest';
-import { workTown, WORKED_PARTS, sameJson } from '../../../src/domain/townEdit/houseWorking.js';
+import { workTown, WORKED_PARTS } from '../../../src/domain/townEdit/houseWorking.js';
+import { sameJson } from '../../../src/kernel/sameJson.js';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
 import { TOWN_SPECS } from './townEditTowns.js';
 

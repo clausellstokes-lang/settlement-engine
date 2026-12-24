@@ -6,7 +6,7 @@
  * followed, not frozen:
  *   (1) no PDF chain card (the Services chapter's card, the Economics chapter's flow row) lists a house the tab's card
  *       leaves off (`chainHouses.js :: chainHousesOf` handed the card and its town: ruling BR10 (3), amended);
- *   (2) the PDF's NEARBY RESOURCES prints every ground a house proves (the view model's `nearbyProven`, as the Resources
+ *   (2) the PDF's NEARBY RESOURCES prints every ground a house proves (the view model's `nearbyAvailable`, as the Resources
  *       tab and the journal's "Nearby resources" row print it);
  *   (5) no PDF chain card prints an output the tab's card withholds, and each says "Normally yields" where the tab's card
  *       does: the tab's card is `chainCardUnderCrisis(town, c, chainAsShown(c, town))` (EconomicsTab.jsx:119), and its
@@ -52,7 +52,7 @@ import { printedName } from '../../src/domain/display/printedNames.js';
 /** The name a card PRINTS (sheet 6 row 592: the leaf's name, in the printed words). @param {any} c @param {any} t */
 const chainPrintName = (c, t) => { const own = catalogueName(c, t); return { ...own, label: printedName(own.label) }; };
 import { chainYieldRefused } from '../../src/domain/chainYield.js';
-import { RESOURCE_DISPLAY_LABELS } from '../../src/domain/display/resourceDisplayName.js';
+import { RESOURCE_DISPLAY_LABELS, resourceDisplayName } from '../../src/domain/display/resourceDisplayName.js';
 import { SUPPLIED_LINE } from '../../src/domain/display/crisisStoppedRow.js';
 import { olderSettlement } from '../helpers/olderSettlement.js'; // a new settlement's stored answer: tests/ui/supplySaidOnce.test.jsx
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
@@ -198,10 +198,11 @@ describe('PDF-2 item 2: the PDF\'s NEARBY RESOURCES prints every ground a house 
       const at = x.res.indexOf('Nearby resources');
       const end = at < 0 ? -1 : x.res.slice(at + 1).findIndex((l) => /^(Export potential|Terrain effects|Gaps & opportunities)$/.test(l));
       const block = at < 0 ? [] : x.res.slice(at + 1, end < 0 ? x.res.length : at + 1 + end);
-      const want = (x.vm.resources?.nearbyProven || []).map((/** @type {string} */ g) => clean(Object.hasOwn(RESOURCE_DISPLAY_LABELS, g) ? /** @type {Record<string, string>} */ (RESOURCE_DISPLAY_LABELS)[g] : humanize(label(g))));
+      const near = x.t?.config?.nearbyResources || [];
+      const want = (x.vm.resources?.nearbyAvailable || []).filter((/** @type {string} */ g) => !near.includes(g)).map((/** @type {string} */ g) => clean(Object.hasOwn(RESOURCE_DISPLAY_LABELS, g) ? resourceDisplayName(g) : humanize(label(g))));
       proven += want.length;
       expect(want.filter((/** @type {string} */ w) => !block.includes(w)), `${seed}: proven grounds the chapter does not print`).toEqual([]);
-      expect(block.includes('Abundant') ? want.filter((/** @type {string} */ w) => block.indexOf(w) > block.indexOf('Abundant')) : [], `${seed}: a proven ground under "Abundant"`).toEqual([]);
+      expect(x.vm.resources?.nearbyAbundant || [], `${seed}: "Abundant" where no maker set it`).toEqual([]);
     }), 'every town');
     expect(proven, 'the grounds the houses prove in the sample').toBeGreaterThanOrEqual(5);
   });
@@ -222,8 +223,8 @@ describe('PDF-2 item 5: a PDF chain card prints the outputs of the chain the tab
         const printed = tokens(card.lines);
         for (const o of withheld) if (printed.has(o)) bad.push(`${card.kind} ${rec.chainId}: "${o}" the tab's card withholds`);
         if (onTab.size > 0) {
-          const tabRefused = chainYieldRefused(T);
-          if (tabRefused) refusedCards++;
+          if (chainYieldRefused(T)) refusedCards++;
+          const tabRefused = chainYieldRefused(T) && chainLineShown(x.t, rec).state === 'stopped'; // a card that works says "Outputs"
           if (card.lines.some((l) => l.includes('Normally yields')) !== tabRefused) bad.push(`${card.kind} ${rec.chainId}: the tab's card says ${tabRefused ? '"Normally yields"' : '"Outputs"'}`);
         }
       }
@@ -369,7 +370,7 @@ describe('PDF-2: the negatives print none of these faults, and agree', () => {
         expect(chainHousesOf(c.processingInstitutions, instNames, { chain: tabCard(x.t, c), town: x.t }).length, `${seed} ${c.chainId}: a house the tab's card leaves off`).toBe(chainHousesOf(c.processingInstitutions, instNames).length);
         expect(String(tabCard(x.t, c)?.status), `${seed} ${c.chainId}: the tab's card`).toBe(String(chainAsShown(c, x.t)?.status));
       }
-      expect(x.vm.resources?.nearbyProven || [], `${seed}: a proven ground`).toEqual([]);
+      expect((x.vm.resources?.nearbyAvailable || []).filter((/** @type {string} */ g) => !(x.t.config.nearbyResources || []).includes(g)), `${seed}: a proven ground`).toEqual([]);
     }), 'every negative');
   });
 });

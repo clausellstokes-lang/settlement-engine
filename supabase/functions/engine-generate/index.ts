@@ -15,12 +15,12 @@
  * THE TOWN CHANGE OP (EDIT SERVICE, 2026-12-23). `townChange` runs the whole of the town editor's one door
  * VERBATIM from the bundle — `applyTownChange(save, change)`, the call `src/store/townEditSession.js` makes
  * with a local engine — for a change whose kind works the town over (`WORKING_KINDS`: an institution, a
- * crisis, an export and an import, added or removed; the settlement's place; a resource) and for no other kind.
+ * crisis, an export and an import, added or removed; the settlement's place; a resource; who rules and by what government) and for no other kind.
  * A place's and a resource's values are held to their closed lists and limits before any work (`placeChangeFault`). `save` is the saved row's own
  * fields that the door reads (the settlement; what `isCanonSave` reads; `dossier_edits`;
  * `gallery_member_overrides`), and it answers the changed settlement, the difference and what is left, or the
  * door's own refusal. No seed and no config: the door works from the record. It keeps nothing of the settlement.
- * NO REQUEST COSTS MORE THAN A FORGING. One change works the town over up to five times, and three more for each
+ * NO REQUEST COSTS MORE THAN A FORGING. One change works the town over up to six times, and three more for each
  * smaller institution an added one takes in. The first working of
  * a request is always made; another is begun only while the time since the request's work began plus the time of
  * the last working stays within WORK_BUDGET_MS. A request that stops there answers `more`, the workings made
@@ -200,8 +200,8 @@ export const TOWN_CHANGE_RATE_LIMITS = Object.freeze({
  */
 export const WORK_BUDGET_MS = 1000;
 /**
- * The most workings a townChange may bring. The door makes up to five for one change and three more for each smaller institution an
- * added one takes in: twenty for the longest ladder of the catalogue (tests/domain/townEdit/bookOfWorkings.test.js).
+ * The most workings a townChange may bring. The door makes up to five for one change, three more for each smaller institution an added one
+ * takes in, and one at the end while a crisis stands: twenty-one for the longest ladder of the catalogue (tests/domain/townEdit/bookOfWorkings.test.js).
  */
 export const MAX_WORKINGS = 24;
 

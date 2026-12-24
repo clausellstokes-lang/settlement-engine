@@ -27,7 +27,7 @@
  * store slice, so that block is intentionally omitted (reported as an absent
  * back-end, not stubbed).
  */
-import { useCallback, useEffect, useRef, useState } from 'react'; import { endedAction } from '../../lib/usage.js';
+import { useCallback, useEffect, useRef, useState } from 'react'; import { endedAction, usedTool } from '../../lib/usage.js';
 import { downloadAccountExport, exportFailureLine } from '../../lib/accountData.js';
 import { holdsAnyDossierEntitlement } from '../../lib/dossierEntitlements.js';
 import { getMyOperatorServiceExport } from '../../lib/operatorMessageExport.js';
@@ -67,8 +67,8 @@ const listOf = (parts) => parts.flatMap((part, i) => {
 const IMPORT_INTRO = 'Add settlements, campaigns, and private custom content from an export file.';
 const IMPORT_INTRO_CUSTOM_CONTENT_CLOSED = 'Add settlements and campaigns from an export file.';
 // The export's line does the same by the same switch (NEW WORDS 13, row 984).
-const EXPORT_LINE = 'Download your saved settlements, campaigns, messages, and consent history as JSON. A very long history comes in a second file, which cannot be imported.'
-  + ' No versions of a settlement are in it.'; // VERSIONS: a file holds what stands today
+const EXPORT_LINE = 'Download your saved settlements with their Chronicles, your campaigns, messages, and consent history as JSON.'
+  + ' Versions are not included. A very long history comes in a file of its own, which cannot be imported.'; // VERSIONS: a file holds what stands today
 const EXPORT_LINE_CUSTOM_CONTENT_OPEN = EXPORT_LINE.replace('campaigns, ', 'campaigns, private custom content, ');
 
 export default function AccountDataPrivacySection({
@@ -371,7 +371,7 @@ export default function AccountDataPrivacySection({
     setWipeError(null);
     try {
       if (confirmWipe === 'settlements' && typeof onDeleteAllSettlements === 'function') {
-        await onDeleteAllSettlements();
+        await onDeleteAllSettlements(); usedTool('account', 'all_settlements_deleted');
       } else if (confirmWipe === 'campaigns' && typeof onDeleteAllCampaigns === 'function') {
         await onDeleteAllCampaigns();
       }
@@ -380,7 +380,7 @@ export default function AccountDataPrivacySection({
       // The handler throws when a server-side delete fails (a partial wipe must
       // not report a clean success on a privacy surface). Surface the message and
       // keep the confirm panel open so the user can retry.
-      setWipeError(e?.message || 'Not everything was deleted. Try again.');
+      if (confirmWipe === 'settlements') usedTool('account', 'failed'); setWipeError(e?.message || 'Not everything was deleted. Try again.');
     } finally {
       setWipeBusy(false);
     }
@@ -410,7 +410,7 @@ export default function AccountDataPrivacySection({
           </div>
           <p style={{ fontSize: FS['14'], color: BODY, margin: `${SP.xs}px 0 ${SP.sm}px`, lineHeight: 1.5 }}>
             {customContentOpen ? IMPORT_INTRO : IMPORT_INTRO_CUSTOM_CONTENT_CLOSED}{' '}
-            Nothing you have is overwritten.
+            Nothing you have is overwritten. Chronicles are not imported.
           </p>
 
           {importStage === 'idle' && (

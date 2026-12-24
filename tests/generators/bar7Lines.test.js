@@ -112,14 +112,14 @@ describe('BAR7-LINES: seven single writers, each in its own words', () => {
   it('6e: the war\'s requisition and the crier\'s proclamation name no crown', () => {
     const gov = STRESS_GOAL_OVERRIDES.wartime.gov;
     expect(`${gov.short} | ${gov.note}`.match(new RegExp(CROWN.source, 'gi')) ?? []).toEqual([]);
-    expectAbsentWithAnchor(`${gov.short} | ${gov.note}`, 'crown', "the army's requisition order", 'the war goal names the army, no crown');
+    expectAbsentWithAnchor(`${gov.short} | ${gov.note}`, 'crown', "Give the army what it demands", 'the war goal names the army, no crown');
     const crier = /** @type {Record<string, { desc: string }>} */ (/** @type {any} */ (INSTITUTION_SERVICES)['Town crier']);
     expect(crier['Official announcements'].desc.match(new RegExp(CROWN.source, 'gi')) ?? []).toEqual([]);
     expectAbsentWithAnchor(crier['Official announcements'].desc, 'royal', 'laws, decrees and official notices', 'the crier proclaims no royal decree');
     const war = BORN.get('bar0-city-wartime-rand-44');
     const goals = (war.npcs || []).map((/** @type {any} */ n) => `${n?.goal?.short ?? ''} ${n?.goal?.note ?? ''} ${n?.goal?.stressNote ?? ''}`);
     expect(goals.filter((g) => /crown requisition|crown's requisition/.test(g))).toEqual([]);
-    expect(goals.some((g) => /army's requisition order/.test(g)), 'C16768\'s card still wants the requisition met').toBe(true);
+    expect(goals.some((g) => /Give the army what it demands/.test(g)), 'C16768\'s card still wants the requisition met').toBe(true);
   });
 
   it('low.agree: a plural cause takes a plural verb', () => {

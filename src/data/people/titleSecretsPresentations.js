@@ -1660,7 +1660,7 @@ const ROWS = [
       "Will guide a hunt for a fee and a share of the kill."),
   ]],
   ["the camp foreman", 42, [
-    S("Has been cutting trees beyond the camp's bounds and selling the timber as their own",
+    S("Has been cutting trees beyond the woodcutters' bounds and selling the timber as their own",
       "The owner of that wood has found the stumps"),
     S("A cutter died under a falling tree last year, and the foreman said it was the cutter's own mistake",
       "The other cutters saw what happened, and they talk"),
@@ -2331,6 +2331,7 @@ export const TITLE_LINE_DECLARATIONS = Object.freeze({
     // it now is not dealt; every title keeps at least one admitted line (or a twin, below)
     "Sells yesterday's fish as this morning's, washed and packed in fresh ice, and has made people sick more than once": Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
     'Waves through certain carts without inspection in return for a share of what they carry': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
+    'Lets certain carts across at night without the toll, for a share of what they carry': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
     'Charges travellers more than the posted toll and keeps the difference': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
     'Overcharges travellers who do not know the fare, and keeps the difference': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
     'Assigns the best berths to ships that pay a little extra, and keeps the extra': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
@@ -2439,31 +2440,6 @@ export const TITLE_LINE_TWINS = Object.freeze({
       stakes: 'The households who buy the flour would turn on the miller at once, and none of them would forgive it',
     }),
   }),
-  presentation: Object.freeze({
-    'Cheerful in the cold and the stink of the market. Knows every regular by name and by order.': Object.freeze({
-      needs: Object.freeze(['trade at work: fish taken here']), excludes: Object.freeze(['crisis: under_siege']),
-      behaviour: 'Talks about the price of fish, where any can be had and who has been in today; a good ear for news.',
-    }),
-    // while a siege stands a title whose three lines all rest on a visitor keeps its look and says what is true at a shut gate
-    'Polite in a practised way. Every question has a fee attached to the answer.': Object.freeze({
-      excludes: Object.freeze(['crisis: under_siege']),
-      behaviour: 'Takes no duty while the gate is shut, but small favours still have small prices.',
-    }),
-    'Leaning on the gate with a cash box at their feet. Names the toll before you have stopped.': Object.freeze({
-      excludes: Object.freeze(['crisis: under_siege']),
-      behaviour: 'Takes no toll while the siege lasts, and remembers who used to pay and who argued.',
-    }),
-    'Weathered and slow-spoken, with arms like cables and a calm way of handling the boat.': Object.freeze({
-      excludes: Object.freeze(['crisis: under_siege']),
-      behaviour: 'Talks about the river and the people who used to cross it; the boat stays tied up for now.',
-    }),
-    'Cheerful and noisy, with news of every ship that has come and gone.': Object.freeze({
-      excludes: Object.freeze(['crisis: under_siege']),
-      behaviour: 'Talks about the ships that used to come and what they carried.',
-    }),
-    'Polite and careful; checks every name against a list before answering.': Object.freeze({
-      excludes: Object.freeze(['crisis: under_siege']),
-      behaviour: 'Asks who means to travel, and writes the names down for the first party out when the roads open.',
-    }),
-  }),
+  presentation: DEALING_TWINS,
 });
+import { DEALING_TWINS } from './dealingTwins.js'; // at the end of the file, so no cited line moves

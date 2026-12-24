@@ -100,7 +100,8 @@ const A_HOUSES_PART = /(?!_(?:guild|district|quarter|hall)(?:$|[._:]))/.source;
 /** The line an old event leaves of a strong merchant power, and the one it leaves where none is strong (generators/legacyGenerator.js). */
 const LEGACY_LINE = Object.freeze(['the merchants have mattered here ever since, and their power today was built up slowly over the years.', 'the merchants lost the place they held then, and have never won it back.']);
 /** Two pieces of the patterns below, as patterns and not as words: the words of one sentence, and what ends it. */
-const ANY_WORDS = /[^.!?]*/.source, SENTENCE_END = /[.!?]/.source;
+export const ANY_WORDS = /[^.!?]*/.source;
+const SENTENCE_END = /[.!?]/.source;
 /** Each a pattern both sides read alike: one power's row speaks of another in it, by the kind of the power it speaks of (generators/power/factionStanding.js); the server's twin is `_reader_rival_notes`. */
 export const RIVAL_NOTES = Object.freeze({
   merchant: Object.freeze([
@@ -119,6 +120,7 @@ export const RIVAL_NOTES = Object.freeze({
     'The artisans currently carry more weight than they do, and the merchants are working to change that\\.',
     'The craft guilds are close behind, contesting every pricing and quality-standard decision they try to push through council\\.',
     'The artisans are close behind, contesting every pricing and quality-standard decision they try to push through council\\.',
+    'The artisans are close behind, contesting every pricing and quality-standard decision they try to push through\\.', // where no council governs
     'The craft guilds are present but outpaced; merchants set prices, craft masters object, and merchants win more often than not\\.',
     'The artisans are present but outpaced; merchants set prices, craft masters object, and merchants win more often than not\\.',
     `${ANY_WORDS}[Cc]raft [Gg]uilds${ANY_WORDS}${SENTENCE_END}`,

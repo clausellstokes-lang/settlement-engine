@@ -1907,7 +1907,7 @@ export const DESC_VARIANT_SIBLINGS = Object.freeze({
   ]),
   "Merchants from abroad. Letters of credit are honoured.": Object.freeze([
     Object.freeze({ text: "Merchants from abroad. Letters of credit are honoured.", excludes: Object.freeze(["crisis: under_siege"]) }),
-    Object.freeze({ text: "Merchants from abroad in other years, and letters of credit honoured. None can come while the siege lasts.", twinOf: "Merchants from abroad. Letters of credit are honoured.", crisis: Object.freeze(["under_siege"]) }),
+    Object.freeze({ text: "In other years merchants come from abroad, and their letters of credit are honoured. None can come while the siege lasts.", twinOf: "Merchants from abroad. Letters of credit are honoured.", crisis: Object.freeze(["under_siege"]) }),
   ]),
   "A room above a stable and a common meal for travellers passing through. Exists because the road does.": Object.freeze([
     Object.freeze({ text: "A room above a stable and a common meal for travellers passing through. Exists because the road does.", excludes: Object.freeze(["crisis: under_siege"]) }),
@@ -2036,17 +2036,17 @@ export const DESC_VARIANT_SIBLINGS = Object.freeze({
   "Levies duties on goods entering and leaving via the port or main roads. Run by royal or municipal officials.": Object.freeze([
     Object.freeze({ text: "Levies duties on goods entering and leaving via the port or main roads. Run by royal or municipal officials.", needs: Object.freeze(["institution: docks"]), excludes: Object.freeze(["crisis: under_siege"]) }),
     Object.freeze({ text: "Levies duties on goods entering and leaving by the main roads. Run by royal or municipal officials.", twinOf: "Levies duties on goods entering and leaving via the port or main roads. Run by royal or municipal officials.", excludes: Object.freeze(["institution: docks", "crisis: under_siege"]) }),
-    Object.freeze({ text: "Levies duties on goods entering and leaving. Run by royal or municipal officials, who have little to levy while the siege lasts.", needs: Object.freeze(["crisis: under_siege"]) }), // no twin mark: reached where the two above are refused
+    Object.freeze({ text: "Levies duties on goods entering and leaving. Run by royal or municipal officials, who have little or nothing to levy while the siege lasts.", needs: Object.freeze(["crisis: under_siege"]) }), // no twin mark: reached where the two above are refused
   ]),
   "Duties are taken here on goods passing through the port or the main roads. Royal or municipal officers run it.": Object.freeze([
     Object.freeze({ text: "Duties are taken here on goods passing through the port or the main roads. Royal or municipal officers run it.", needs: Object.freeze(["institution: docks"]), excludes: Object.freeze(["crisis: under_siege"]) }),
     Object.freeze({ text: "Duties are taken here on goods passing along the main roads. Royal or municipal officers run it.", twinOf: "Duties are taken here on goods passing through the port or the main roads. Royal or municipal officers run it.", excludes: Object.freeze(["institution: docks", "crisis: under_siege"]) }),
-    Object.freeze({ text: "Duties on goods are taken here. Royal or municipal officers run it, and while the siege lasts there is little to take.", needs: Object.freeze(["crisis: under_siege"]) }), // no twin mark: reached where the two above are refused
+    Object.freeze({ text: "Duties on goods are taken here. Royal or municipal officers run it, and while the siege lasts there is little or nothing to take.", needs: Object.freeze(["crisis: under_siege"]) }), // no twin mark: reached where the two above are refused
   ]),
   "Levies charged on all trade in and out by road or harbour, collected by officials of crown or town.": Object.freeze([
     Object.freeze({ text: "Levies charged on all trade in and out by road or harbour, collected by officials of crown or town.", needs: Object.freeze(["institution: docks"]), excludes: Object.freeze(["crisis: under_siege"]) }),
     Object.freeze({ text: "Levies charged on all trade in and out by road, collected by officials of crown or town.", twinOf: "Levies charged on all trade in and out by road or harbour, collected by officials of crown or town.", excludes: Object.freeze(["institution: docks", "crisis: under_siege"]) }),
-    Object.freeze({ text: "Levies charged on trade in and out, collected by officials of crown or town. While the siege lasts there is little to collect.", needs: Object.freeze(["crisis: under_siege"]) }), // no twin mark: reached where the two above are refused
+    Object.freeze({ text: "Levies charged on trade in and out, collected by officials of crown or town. While the siege lasts there is little or nothing to collect.", needs: Object.freeze(["crisis: under_siege"]) }), // no twin mark: reached where the two above are refused
   ]),
   "Lends against pledged goods at high interest and asks no questions. The only credit open to labourers, journeymen, and anyone the banks turn away.": Object.freeze([
     Object.freeze({ text: "Lends against pledged goods at high interest and asks no questions. The only credit open to labourers, journeymen, and anyone the banks turn away.", needs: Object.freeze(["institution: bank"]) }),

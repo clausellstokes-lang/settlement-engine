@@ -879,7 +879,7 @@ export function townNameYielding(prefixes, suffixes, i, j, culture, cast, rows =
   if (own) { i %= own.prefixes.length; j %= own.suffixes.length; prefixes = own.prefixes; suffixes = own.suffixes; }
   const drawn = joinTownHalves(prefixes[i], suffixes[j]);
   const borne = originPlacesOf(culture, cast, rows);
-  for (const b of Object.values(rows[culture]?.blocks || {})) for (const whole of b.pools.refusedTowns || []) borne.add(whole.toLowerCase()); // a real town's whole (CULTURES WIRE 1)
+  for (const b of [rows[culture], ...Object.values(rows[culture]?.blocks || {})]) for (const whole of b?.pools?.refusedTowns || []) borne.add(whole.toLowerCase()); // a real town's whole (CULTURES WIRE 1); a row of one people has no blocks
   if (!borne.has(drawn.toLowerCase())) return drawn;
   const n = prefixes.length * suffixes.length;
   for (let k = 1; k < n; k += 1) {

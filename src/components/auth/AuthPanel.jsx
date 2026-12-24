@@ -38,11 +38,12 @@ import {
   // width:100%, variants primary/success/danger/ghost) — kept under an alias so
   // the design-system Button primitive above can own the canonical name.
   Input as PanelInput, Checkbox as PanelCheckbox, Button as PanelCTAButton, Alert as PanelAlert,
-  OAuthButton as PanelOAuthButton, OrDivider as PanelOrDivider, GoogleGlyph, DiscordGlyph,
+  OAuthButton as PanelOAuthButton, OrDivider as PanelOrDivider,
 } from './authUI.jsx';
 import {
   SheetInput, SheetCheckbox, SheetButton, SheetPlainButton, SheetAlert, SheetOAuthButton, SheetOrDivider,
 } from './sheetControls.jsx';
+import { DiscordMark, GoogleMark } from './providerMarks.jsx';
 import { chromeFontSize } from '../../design/proseScale.js';
 
 // AuthPanel's internal mode vocabulary → the public route view id its
@@ -393,7 +394,7 @@ export default function AuthPanel({
           <OrDivider label={t('auth.oauth.divider')} />
           {showDiscord && (
             <OAuthButton
-              glyph={<DiscordGlyph />}
+              glyph={<DiscordMark />}
               label="Discord"
               onClick={() => handleOAuth('discord')}
               disabled={loading || !isConfigured}
@@ -401,7 +402,7 @@ export default function AuthPanel({
           )}
           {showGoogle && (
             <OAuthButton
-              glyph={<GoogleGlyph />}
+              glyph={<GoogleMark />}
               label="Google"
               onClick={() => handleOAuth('google')}
               disabled={loading || !isConfigured}

@@ -67,7 +67,7 @@ describe('ROUND THREE · the Tonight sheet voices a cast person with the card\'s
   it('the three lines the reader read are gone, and the cards\' own goals print in their place', () => {
     const by = (seed, name) => composeTonightSheet(born[seed]).people.find((p) => p.name === name);
     // RE-AIMED 2026-12-23 (81215189b0: every major power that something supports stands): the same town's defender (was Beyrek of the Döger), and the village above (was Three Water)
-    expect(by('rpf-metropolis-wartime-13', 'Udret of the Döger')?.line).toBe('keep unit cohesion as conscription pulls away experienced soldiers and replaces them with frightened substitutes.');
+    expect(by('rpf-metropolis-wartime-13', 'Udret of the Döger')?.line).toBe('keep the soldiers together while the army takes the seasoned ones and leaves frightened recruits.');
     // RE-KEYED BY IDENTITY (TAIL-CRISIS-7): the same town's instigator. JOIN-4 · point 2 (65dc92af9, lane/upkeep-monotone at
     // 0ca0bbe94, the defence rating's rebuild, whose declared moves shift pins: its merge LISTS them) re-cast the town: its
     // instigator is now Publicola Maximus, and Drusilla Pacuvius is off the sheet. He prints his card's own goal in the

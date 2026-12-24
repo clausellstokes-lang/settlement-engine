@@ -153,9 +153,10 @@ const cardSaysOwes = (s, n) => {
 };
 /** @param {Record<string, unknown>} s @returns {Record<string, unknown>[]} the bonds and the bad blood between the town's powers */
 const powerTiesOf = (s) => recordsOf(rec(s.powerStructure)?.factionRelationships);
-/** @param {Record<string, unknown>} s @param {string} p @param {string} q @returns {boolean} the record holds bad blood between two powers */
+/** @param {Record<string, unknown>} s @param {string} p @param {string} q @returns {boolean} the record holds bad blood between two powers: their tie, or a conflict its pages list */
 const coldBetween = (s, p, q) => powerTiesOf(s)
-  .some((r) => Array.isArray(r.pair) && FAVOUR_OF[str(r.type)] === 'cold' && r.pair.map(str).includes(p) && r.pair.map(str).includes(q));
+  .some((r) => Array.isArray(r.pair) && FAVOUR_OF[str(r.type)] === 'cold' && r.pair.map(str).includes(p) && r.pair.map(str).includes(q))
+  || recordsOf(s.conflicts).some((c) => Array.isArray(c.parties) && c.parties.map(str).includes(p) && c.parties.map(str).includes(q));
 /** @param {Record<string, unknown>} s @returns {string[]} the town's powers, by name, in the record's order */
 const rosterOf = (s) => [...new Set(recordsOf(rec(s.powerStructure)?.factions).map((f) => str(f.faction)).filter(Boolean))];
 /**

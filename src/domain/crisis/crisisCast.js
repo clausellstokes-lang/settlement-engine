@@ -184,7 +184,7 @@ export const CAST_REASONS = Object.freeze({
   // its backing. A FIXED sentence: it names nobody (factionRename.js's law for this vocabulary), so no rename and no veil
   // reaches it. No draw.
   instigatorBacked: 'speaks for the power that gains from the crisis, from a house that power backs',
-  instigatorGains: 'its power gains from the crisis',
+  instigatorGains: 'stands to gain from the crisis',
   instigatorLinked: 'drawn from the house that bore the famine',
   targetSeat: 'holds the seat',
   targetSeatContested: 'holds the seat, and the right to it is already in dispute', // SW-6 second seat (B3): the rule's word "legitimacy" out
@@ -215,7 +215,7 @@ export const CAST_REASONS = Object.freeze({
   collaboratorCorrupt: 'corrupt, with ties to the underworld',
   collaboratorAmbition: 'the most ambitious of a power that gains',
   collaboratorLinked: "the famine's exploiter, first to deal with the occupier",
-  waverer: 'its power could go either way',
+  waverer: 'one of a power that could go either way', wavererPower: 'its power could go either way', // the second is said of a power itself (castAtFinalShares.js)
   face: 'leads the occupying power',
   nextInLine: 'next in line, the first choice already holding a role that contradicts this one',
   dm: "the DM's word",
@@ -257,7 +257,7 @@ export const STAKE_REASONS = Object.freeze({
   gainsRival: 'already carries more weight than whoever holds the seat', // SW-6 (B3 C4): R3's fact, without the echo of "gains"
   gainsClaim: 'a rival claim to govern gains by it',
   gainsHolds: 'holds what the crisis makes scarce',
-  gainsOccupier: 'the occupier gains by it',
+  gainsOccupier: 'the taxes now go to them',
   loses: 'its own people feel the crisis first', // SW-6 (B3 C4): "its base" was the rule's word
   losesSeat: 'the seat bears the blame',
   split: 'gains and loses by it at once',

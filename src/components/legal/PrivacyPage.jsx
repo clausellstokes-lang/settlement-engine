@@ -55,19 +55,28 @@ export default function PrivacyPage() {
           <LegalP>
             Settlements are forged on our server. When you forge, your choices go there, with the seed and any name
             you typed. When you regenerate the people or the history of a draft, the whole draft goes there. When
-            you add or remove an institution, a crisis or a trade good, the whole settlement goes there, with the
-            words you have written on it. The server sends the result back and keeps no copy.
+            you change what a settlement is, such as its size, terrain, resources, institutions, trade goods,
+            crises or ruler, the whole settlement goes there, with the names, people and rumours you have written
+            into it. The server sends the result back and keeps no copy.
           </LegalP>
         )}
         <LegalP>
           What you save to your account is stored so that you can open it again. What you share leaves out a
           settlement’s seed, the code it was forged from, and its private settings.
         </LegalP>
+        <LegalP>
+          We also keep versions of each settlement you save, and its Chronicle. A version is a copy. One is made every
+          day at 9 a.m. Eastern if the settlement has changed since the last one, and one each time you take a
+          snapshot. Each is deleted after 30 days. The
+          Chronicle lists every change you make, with what stood there before, for as long as the settlement does.
+          So what you remove from a settlement stays in them. On the site, only you can open them.
+        </LegalP>
       </LegalSection>
 
       <LegalSection heading="How you use the site" id="privacy-usage">
         <LegalP>
-          We record which features are used and where people get stuck. Each such record is a usage event;
+          We record which features are used and where people get stuck. That includes which pages you open and
+          for how many seconds each is in sight, how long a step takes, and whether it works. Each such record is a usage event;
           together they keep the site working and let us find and fix problems.
         </LegalP>
         <LegalP>
@@ -75,19 +84,29 @@ export default function PrivacyPage() {
           to an ID that is linked to your account without naming you.
         </LegalP>
         <LegalP>
-          An event carries an ID for the visit and a country code. It also says whether you are signed in and on
-          which plan, whether you use a phone, a tablet or a computer, and which browser. When you forge, change,
-          save, narrate or export a settlement, the event also carries a summary of it, or a part of one: its
-          size, age, culture, terrain, trade route, magic, regional threat, crises and prosperity, how its main
-          measures stand, what its priorities lean towards, and counts, such as the number of its people. The
-          summary names no place and no person, and holds nothing you wrote.
+          An event carries its time, an ID for the visit and a country code. It also says whether you are signed in and on
+          which plan, whether you use a phone, a tablet or a computer, and which browser. At the start of a
+          visit, an event also says how many days ago your last visit was, and on which kind of page you came in.
+        </LegalP>
+        <LegalP>
+          When you forge, change, save, narrate or export a settlement, the event also carries a summary of it, or
+          a part of one: its size, age, culture, terrain, trade route, magic, regional threat, crises and
+          prosperity, how its main measures, its prices and its powers stand, what its priorities lean towards, and
+          counts, such as the number of its people. The summary names no place and no person, and holds nothing you
+          wrote. Some events also carry the settlement’s ID, or a code made from its seed, so that we can tell which
+          of them belong together.
         </LegalP>
         <LegalP>
           When you forge, an event also says which settings you chose yourself and which you left to the forge.
-          When you change a settlement, it says which of our suggested lines you were shown, which you tried and
-          which you kept, and which names from our own lists, such as an institution or a trade good, you added
-          or removed. Each is sent as a short code. If you used words of your own, the event says only that you
-          did.
+          When you change a settlement, it says what you changed, which of our suggested lines you were shown,
+          which you tried and which you kept, and which names from our own lists, such as an institution or a
+          trade good, you added or removed. Each is sent as a short code. If you used words of your own, the event
+          says only that you did.
+        </LegalP>
+        <LegalP>
+          An event can also say that you commented, liked, reported or shared something, or sent a private
+          message. It can say that you blocked or unblocked someone, wrote to Support, or changed something in your
+          account. It never holds the words or the names.
         </LegalP>
         <LegalP>
           Usage events are deleted after 90 days. The totals made from them are kept: they count actions and
@@ -130,16 +149,17 @@ export default function PrivacyPage() {
         </LegalP>
         <LegalP>
           Crash reports are separate, and neither the switches nor Do Not Track stops them. When the site fails,
-          it sends the error, the page’s address, your browser’s name and the settlement’s seed. While “Product
+          it sends the error, the page’s address, your browser and system with their versions, and the settlement’s seed. While “Product
           analytics” is on, it also sends the ID of your visit. A one-way code made from your IP address is kept
           with the report for 30 days.
         </LegalP>
         {engineRemoteOpen() && (
           <LegalP>
-            Our server’s own record of each forging, and of each such change, is separate as well, and nothing here
-            stops it. It holds the time, how long the server took, whether it worked, and a one-way code made from
-            your account or, without one, from your IP address. We use it to see what the forge costs and to look
-            into abuse. It holds nothing of the settlement, and is deleted after 90 days.
+            Our server’s own record of each forging, regeneration and change worked out there is separate as well,
+            and nothing here stops it. It holds the time, which of these it was, the version of the forge, how long
+            the server took, whether it worked, and a one-way code made from your account or, without one, from
+            your IP address. We use it to see what the forge costs and to look into abuse. It holds nothing of the
+            settlement, and is deleted after 90 days.
           </LegalP>
         )}
       </LegalSection>
@@ -261,29 +281,33 @@ export default function PrivacyPage() {
 
       <LegalSection heading="Cookies and your browser" id="privacy-cookies">
         <LegalP>
-          Our analytics use no cookies. The site keeps these in your browser’s local storage:
+          Our analytics use no cookies. The site keeps these in your browser:
         </LegalP>
         <LegalList items={[
           'Your sign-in, so that you stay signed in.',
           'Your settings, such as your choices on usage and research, and the notices you have already seen.',
+          'The time of your last visit and, without an account, how often you forged that day.',
+          'Without an account, also a note that you have forged here before, and a code that makes what you forge from a sample settlement differ from what others get.',
           `Work you have not saved to an account, for up to ${ANON_DRAFT_HOURS} hours.`,
           'Changes to your saved work that have not reached our server yet, until they do, even after you sign out.',
           'Your campaigns, which stay there after you sign out, until you clear this site’s data in your browser.',
           'A dossier you are buying without an account: for up to 24 hours before you pay, and once paid until you move on from the page you return to. The proof of purchase stays for 14 days.',
           'The random code, and the usage events waiting to be sent.',
+          'Until you close the tab, the ID of your visit, and what you were about to do when you were asked to sign in or pay.',
         ]} />
       </LegalSection>
 
       <LegalSection heading="Exporting and deleting your data" id="privacy-export">
         <LegalP>
           You can export your saved work on your <LegalLink href="/account">Account page</LegalLink>, under
-          “Data and privacy”. The export also holds our messages to you with their receipts, your private
-          messages, the people you have blocked and your consent history.
+          “Data and privacy”. The export also holds the Chronicle of each settlement, our messages to you with
+          their receipts, your private messages, the people you have blocked and your consent history. It leaves
+          out versions.
         </LegalP>
         <LegalP>
           At any time you can delete a settlement in your Library, or take a shared one down with “Stop sharing”
           on its own page. A shared map or campaign comes down on your Account page. What you delete or take
-          down closes at once.
+          down closes at once. The versions and the Chronicle of a settlement are deleted with it.
         </LegalP>
         <LegalP>
           The preview that other sites and apps show under its link, with its name, your public name, its picture
@@ -306,9 +330,9 @@ export default function PrivacyPage() {
         </LegalP>
         <LegalP>
           After {DELETION_GRACE_DAYS} days, billing stops, and your sign-in, email address and display name are
-          removed. The notices sent to you alone, your message receipts, your consent history and the usage
-          events tied to your account go too. The totals made from those events stay. The profile is locked, and
-          can never be signed in to or changed again.
+          removed. The notices sent to you alone, your message receipts, your consent history, the versions and
+          Chronicles of your settlements, and the usage events tied to your account go too. The totals made from
+          those events stay. The profile is locked, and can never be signed in to or changed again.
         </LegalP>
         <LegalP>
           Every private conversation you had is deleted as well, for the other person too, and so is each copy of

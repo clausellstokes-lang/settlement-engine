@@ -5,7 +5,8 @@
  * moved the one roll. `whyLineOf` lays the words (`data/governmentWhyLines.js`) on the record AS IT NOW STANDS:
  *   - no line for a seat with no stored `why`: a folded old place, and a seat or a government that has changed since;
  *   - a reason the record no longer bears out is not said (the academy was taken out, the event is not printed, the
- *     printed shares deny it); with none left the way stands with its plain statement, so there is always a line;
+ *     printed shares deny it); with none left the line is the seat's reason alone;
+ *   - where no reason stands beside the way, the way alone is not said: the page's line above says how this government rules;
  *   - it never quotes the government's name, so a renamed government keeps its line.
  *
  * ANOTHER READER'S LINE is worked out on the reader's own record: hand in the served record (the reader's face laid,
@@ -15,7 +16,7 @@
  * Pure. No roll, no clock.
  */
 import {
-  CRISIS_WHY_LINES, FAVOURITE_WAY, LONG_AGO_YEARS, REASON_LINES, REASON_SPEAKS_FOR, SEAT_WHY_LINES, SEAT_WHY_NOBODY_STRONGER,
+  FAVOURITE_WAY, LONG_AGO_YEARS, REASON_LINES, REASON_SPEAKS_FOR, SEAT_WHY_LINES, SEAT_WHY_NOBODY_STRONGER,
   WAY_WHY_COMMON, WAY_WHY_LINES,
 } from '../../data/governmentWhyLines.js';
 import { basePowerWordsOf } from '../../data/basePowerNames.js';
@@ -231,8 +232,9 @@ export function whyLineOf(settlement, { audience = 'owner' } = {}) {
   const held = seat.way === 'steward' ? [] : (Array.isArray(why.way) ? why.way : []).filter((/** @type {WayReason} */ r) => reasonHolds(settlement, r)).slice(0, MOST_REASONS);
   const reasons = held.length ? reasonWords(settlement, held) : '';
   const favourite = !reasons && FAVOURITE_WAY[/** @type {keyof typeof FAVOURITE_WAY} */ (words)] === seat.way;
-  const second = `${plain}${reasons ? ` because ${reasons}` : favourite ? `, ${WAY_WHY_LINES[words].like}` : ''}.`;
-  return [seat.crisis ? CRISIS_WHY_LINES[seat.crisis.kind] : '', first, second].filter(Boolean).join(' ');
+  // the page has said how this government rules in the line above: the bare way is not said a second time
+  const second = first && !reasons && !favourite ? '' : `${plain}${reasons ? ` because ${reasons}` : favourite ? `, ${WAY_WHY_LINES[words].like}` : ''}.`;
+  return [first, second].filter(Boolean).join(' ');
 }
 
 /**

@@ -37,7 +37,7 @@ import { chooseOrPin } from '../pipeline.js';
 import { ruledByTheGrid } from '../../domain/seat/seatLaw.js';
 import { decisionOf } from '../../domain/seat/governmentRecord.js';
 import { heldSeatOf, layTheSeat } from './seatDecision.js';
-import { warPays } from '../stressNarrative.js';
+import { warPays, wartimeGoesWell } from '../stressNarrative.js';
 import { factsOf } from '../../domain/facts/factsOf.js';
 
 // v2: the neighbour-relationship slot was renamed off its old `tradeRoute`
@@ -162,6 +162,9 @@ export function createPowerGenerationIntent({
   return deepFreeze(snapshot);
 }
 
+/** The war's coin: as the birth rolled it; in a saved settlement, where only the sentence it chose is kept, as that sentence says. @param {any} e @returns {boolean | null} */
+const coinOf = (e) => (e.summaryRoll ? e.summaryRoll.profit === true : wartimeGoesWell(e));
+
 /**
  * The stress container as the power step reads it: one `{ type, direction?, profit? }` per entry (`profit`: the war's own coin), or
  * `null` when the caller handed none (a legacy caller; the config's kinds then govern).
@@ -176,7 +179,7 @@ function stressEntriesOf(stress) {
     .map((e) => ({
       type: e.type,
       ...(typeof e.direction === 'string' ? { direction: e.direction } : {}),
-      ...(e.type === 'wartime' && e.summaryRoll ? { profit: e.summaryRoll.profit === true } : {}),
+      ...(e.type === 'wartime' && coinOf(e) !== null ? { profit: coinOf(e) } : {}),
     }));
 }
 

@@ -14,6 +14,7 @@
  * whose place is changed back has its settings back as they were, and nothing is left of the memory (the rest: firstPlace.js).
  * No draw is moved: the forge's own two first steps are asked what they would draw, on the settlement's own seed.
  */
+import { sameJson } from '../../kernel/sameJson.js';
 import { LAND_LISTS, landDrawn } from './houseWorking.js';
 import { placeOf, resourceStateOf } from './placeFit.js';
 import { PLACE_WAS } from './firstPlace.js';
@@ -35,7 +36,7 @@ const EMBATTLED_FLOOR = 25;
 const rec = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? /** @type {Rec} */ (v) : {});
 /** @param {unknown} v @returns {any[]} */
 const list = (v) => (Array.isArray(v) ? v : []);
-const same = (/** @type {unknown} */ a, /** @type {unknown} */ b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+const same = (/** @type {unknown} */ a, /** @type {unknown} */ b) => sameJson(a ?? null, b ?? null);
 /** @param {Rec} settlement */
 const homesOf = (settlement) => SETTINGS_HOMES.filter((home) => settlement[home] && typeof settlement[home] === 'object' && !Array.isArray(settlement[home]));
 /** The keys of a bag that it holds. @param {Rec} from @param {readonly string[]} keys @returns {Rec} */
@@ -78,7 +79,9 @@ function editsFromTheLists(settlement, abundant) {
       recovered: stand.filter((key) => !spent.has(key) && usedUp.has(key)),
       abundant: [...abundant],
     };
-    for (const key of Object.keys(edits)) if (!edits[key].length) delete edits[key];
+    // an emptied list of the abundant stands beside the form's own word for it, which would speak again without the list
+    const formSays = Object.values(rec(bare.nearbyResourcesState)).includes('abundant');
+    for (const key of Object.keys(edits)) if (!edits[key].length && !(key === 'abundant' && formSays)) delete edits[key];
     settlement[home] = Object.keys(edits).length ? { ...bare, resourceEdits: edits } : bare;
   }
 }

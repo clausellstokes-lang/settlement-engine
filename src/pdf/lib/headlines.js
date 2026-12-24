@@ -14,9 +14,11 @@ import { coverageRatioPct } from './foodCoverage.js';
 import { stripViabilityToken, trimViabilitySummary } from '../../domain/display/viabilityFilter.js'; // AR-19: the verdict line as the chapter prints it
 import { institutionDisplayName, institutionDisplayNameShownIn } from '../../domain/display/institutionDisplayNameShown.js'; // NAMES BUILD 6 (CN-4): a house through the door
 import { isArcaneSupportRow } from '../../domain/display/defenseDisplay.js'; // AR-23: the Arcane Support row's one reader
+import { resourceDisplayName } from '../../domain/display/resourceDisplayName.js';
 import { plotHookSourcePage } from '../../domain/dossier/plotHooks.js';
 import { withPowerSentenceNames, powerNameInSentence } from '../../domain/display/powerSentenceName.js';
 import { basePowerWordsOf } from '../../data/basePowerNames.js';
+import { byPlace } from '../../domain/people/cardPowers.js';
 import { nameHoldsRole } from '../../domain/people/nameHoldsRole.js'; // point 124c K10: a name that already holds its role
 import { pickRendezvous } from '../../kernel/proseHash.js'; import { pickKeyOf } from '../../domain/display/pickKey.js';
 
@@ -103,9 +105,9 @@ export const ECONOMICS_HEADLINES = Object.freeze([
  */
 export const NPCS_HEADLINES = Object.freeze([
   // [official · S] who carries the weight
-  Object.freeze({ id: 'official', say: (/** @type {NpcsHeadlineSlots} */ s) => `${s.count} people worth knowing; ${s.named} carries the most weight.` }),
+  Object.freeze({ id: 'official', say: (/** @type {NpcsHeadlineSlots} */ s) => `${s.count} people worth knowing, ${s.named} among them.` }),
   // [newcomer · S] what you hear when you ask
-  Object.freeze({ id: 'newcomer', say: (/** @type {NpcsHeadlineSlots} */ s) => `Ask who matters here and you hear ${countWord(s.total)} names; ${s.named} comes first.` }),
+  Object.freeze({ id: 'newcomer', say: (/** @type {NpcsHeadlineSlots} */ s) => `Ask who matters here and you hear ${countWord(s.total)} names, ${s.named} among them.` }),
 ]);
 /** How much of a food gap imports close, in words (the per cent stays in the section's table). */
 function coverageWords(pct) {
@@ -402,14 +404,15 @@ export function resourcesHeadline(resources) {
     .flatMap((g) => String(g || '').replace(/_/g, ' ').split(/\s*,\s*/))
     .map((g) => plainName(g).toLowerCase())
     .filter(Boolean))].slice(0, 4);
-  const spent = depleted.map((k) => humanize(String(k)).toLowerCase()).filter(Boolean);
+  // named as the list under this line names them
+  const spent = depleted.map((k) => resourceDisplayName(String(k)).toLowerCase()).filter(Boolean);
   const bits = [];
   if (goods.length) bits.push(`Export potential: ${listOf(goods)}`);
   if (spent.length) {
     const plural = spent.length > 1 || /s$/.test(spent[0]);
     bits.push(spent.length > 2
-      ? `${capFirst(countWord(spent.length))} nearby resources are used up: ${listOf(spent)}`
-      : `The nearby ${listOf(spent)} ${plural ? 'are' : 'is'} used up`);
+      ? `${capFirst(countWord(spent.length))} nearby resources are depleted: ${listOf(spent)}`
+      : `The nearby ${listOf(spent)} ${plural ? 'are' : 'is'} depleted`);
   }
   if (!bits.length) return null;
   return bits.join('. ') + '.';
@@ -491,7 +494,7 @@ export function npcsHeadline(npcs) {
   if (!npcs) return null;
   const list = npcs.all || [];
   if (!list.length) return null;
-  const sorted = npcs.sorted || list.slice().sort((a, b) => (b.power || 0) - (a.power || 0));
+  const sorted = npcs.sorted || byPlace(list);
   const top = sorted[0];
   const total = list.length;
   if (!top) return null;
@@ -513,7 +516,7 @@ export function npcsHeadline(npcs) {
 /** The group a reader knows, by the page the chapter prints the hook under (plotHooks.js :: PLOT_HOOK_SOURCE_PAGES). */
 const HOOK_GROUP_PLAIN = Object.freeze({
   npcs: 'the people', relationships: 'the settlement’s ties', history: 'its history and its tensions',
-  traditions: 'its traditions', viability: 'its outlook', defense: 'its defence',
+  traditions: 'its traditions', viability: 'its outlook', defense: 'its defence', crisis: 'the crisis',
 });
 export function hooksHeadline(hooks) {
   if (!hooks) return null;
@@ -524,7 +527,7 @@ export function hooksHeadline(hooks) {
   // the page does not print). One hook per card since the people car, so the people's group is the cast.
   const byPage = {};
   for (const h of all) {
-    const id = plotHookSourcePage({ category: h?.category, source: h?.sourceName ?? h?.source }).id;
+    const id = plotHookSourcePage({ category: h?.category, source: h?.sourceName ?? h?.source, crisis: h?.crisis }).id;
     byPage[id] = (byPage[id] || 0) + 1;
   }
   const [topId, topCount] = Object.entries(byPage).sort((a, b) => b[1] - a[1])[0];

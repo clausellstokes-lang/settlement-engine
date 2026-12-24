@@ -172,7 +172,12 @@ the PII-redacting structured logger.
 ### Public unsubscribe boundary
 
 `unsubscribe` is intentionally `verify_jwt=false`: logged-out users and email
-clients have no Supabase JWT. GET is confirmation-only and performs no RPC. POST
+clients have no Supabase JWT. The link in the mail's text opens the site's own
+page `public/unsubscribe.html` (the function's host sends HTML as plain text),
+whose button posts the token to the function (the link carries the token behind
+a `#`, so the site's request log never holds it); the `List-Unsubscribe` header
+points at the function itself. Deploy the site before the functions that send
+the mail, or the link has no page. GET is confirmation-only and performs no RPC. POST
 validates the opaque UUID token and a closed category, then uses the edge-held
 service-role key to call the opt-out-only RPC. The database grants that RPC only
 to service role; possession of a link can disable a preference, never enable one

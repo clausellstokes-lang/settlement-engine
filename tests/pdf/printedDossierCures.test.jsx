@@ -12,6 +12,7 @@ import { FAITH_YOURS_LINE } from '../../src/domain/dossier/faithReading.js';
 import { buildJournalPages } from '../../src/foundry/journalPages.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { viabilityHeadline } from '../../src/pdf/lib/headlines.js';
+import { influenceGroups } from '../../src/domain/people/cardPowers.js';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import { AIAppendix } from '../../src/pdf/sections/AIAppendix.jsx';
 import { HistoryFounding } from '../../src/pdf/sections/HistoryFounding.jsx';
@@ -53,6 +54,33 @@ describe('the people', () => {
     const printed = lines(NotableNPCs, { npcs: { all: cast, sorted: cast } });
     expect(printed.slice(printed.indexOf('Person 8')).slice(0, 3)).toEqual(['Person 8', '· the master butcher', 'Officials']);
     expect(printed).not.toContain('2'); // anchored: the row is on this render, a line above
+  });
+
+  test('the people stand by the place their cards print: no first among everyone else, no lower rank of a power above a higher', () => {
+    expect(vm.npcs.sorted.map((/** @type {any} */ n) => n.place.rank)).toEqual(vm.npcs.sorted.map((/** @type {any} */ n) => n.place.rank).sort());
+    const { most, some, rest } = influenceGroups(vm.npcs.sorted);
+    const best = (/** @type {any} */ n) => Math.min(...n.powers.map((/** @type {any} */ m) => m.rank ?? 4), 5);
+    expect([...most, ...some, ...rest]).toEqual(vm.npcs.sorted);
+    expect(some.length).toBeGreaterThan(0);
+    expect([...some, ...rest].filter((n) => best(n) === 1)).toEqual([]);
+    expect(some.filter((n) => best(n) > 3)).toEqual([]);
+    expect(rest.filter((n) => best(n) <= 3)).toEqual([]);
+    const strength = (/** @type {any} */ n) => Math.max(...n.powers.filter((/** @type {any} */ m) => m.rank === 1).map((/** @type {any} */ m) => town.powerStructure.factions.find((/** @type {any} */ f) => f.faction === m.power)?.power ?? 0));
+    const firsts = most.filter((n) => best(n) === 1).map(strength);
+    expect(firsts).toEqual([...firsts].sort((a, b) => b - a));
+    const printed = lines(NotableNPCs);
+    const at = (/** @type {string} */ words) => printed.indexOf(curlyMarks(words));
+    expect(at('Others with influence')).toBeGreaterThan(at(most.at(-1).name));
+    expect(at(rest[0].name)).toBeGreaterThan(at('Everyone else'));
+    const pages = buildJournalPages(vm).map((/** @type {any} */ p) => p.name);
+    expect(pages.filter((/** @type {string} */ name) => vm.npcs.sorted.some((/** @type {any} */ n) => n.name === name))).toEqual(most.map((n) => n.name));
+  });
+
+  test('the Foundry file\u2019s table of people has three columns and no number', () => {
+    const table = buildJournalPages(vm).find((/** @type {any} */ p) => p.name === 'NPC quick reference').markdown.split('\n').filter((/** @type {string} */ l) => l.startsWith('|'));
+    expect(table.slice(0, 2)).toEqual(['| Name | Role | Member of |', '| --- | --- | --- |']);
+    expect(table).toHaveLength(town.npcs.length + 2);
+    for (const row of table.slice(2)) expect(row).not.toMatch(/\| \d+ \|$/); // anchored: the rows are counted a line above
   });
 
   test('1546: a secret and what would follow from it are two sentences', () => {
@@ -147,5 +175,22 @@ describe('a narrated settlement', () => {
     expect(printed).toEqual(expect.arrayContaining(['Red flags', 'Adventure hooks', 'If the session is dragging', 'Mira Voss and the Weavers',
       'Mira Voss reports to the Weavers, through the toll house']));
     expect(printed.filter((l) => l === 'Guidance')).toHaveLength(1); // the chapter's own name (row 1466) and no head under it; anchored: its three groups are on this render
+  });
+});
+
+describe('the founding', () => {
+  test('"Origin" gives the forge\u2019s clause without its "was", in the book and in the Foundry file; a maker\u2019s own words stand', () => {
+    const born = (/** @type {string} */ reason, more = {}) => ({ ...town, history: { ...town.history, founding: { reason } }, ...more });
+    const said = (/** @type {any} */ record) => {
+      const view = buildViewModel({ settlement: record });
+      return [printedLines(HistoryFounding({ settlement: record, narrativeMode: false, vm: view })).join('\n'), buildJournalPages(view).find((/** @type {any} */ p) => p.name === 'History').markdown];
+    };
+    for (const text of said(born('was founded as a coastal trading port'))) {
+      expect(text).toContain('founded as a coastal trading port');
+      expect(text).not.toContain('was founded as a coastal'); // anchored: the clause stands, a line above
+    }
+    for (const text of said(born('grew up round a ford'))) expect(text).toContain('grew up round a ford');
+    const own = 'was mine to begin with';
+    for (const text of said(born(own, { _userEdits: { 'history.founding.reason': { value: own } } }))) expect(text).toContain(own);
   });
 });

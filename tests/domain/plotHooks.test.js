@@ -9,6 +9,10 @@ import { describe, expect, test } from 'vitest';
 
 import { collectPlotHooks, groupPlotHooksBySourcePage, plotHookSourcePage } from '../../src/domain/dossier/plotHooks.js';
 import { hookTruthFindings } from '../../src/domain/coherence/hookTruthFindings.js';
+import { buildJournalPages } from '../../src/foundry/journalPages.js';
+import { hooksHeadline } from '../../src/pdf/lib/headlines.js';
+import { plotHookPrintGroups } from '../../src/pdf/lib/plotHookIndex.js';
+import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 
 describe('collectPlotHooks canonical input shapes', () => {
   test('keeps normalized {text} hooks and drops alias-only objects', () => {
@@ -111,6 +115,7 @@ describe('the source page of a hook (chair ruling X-2: Plot Hooks groups its car
     expect(page({ category: 'economics' })).toBe('viability');
     expect(page({ category: 'safety' })).toBe('defense');
     expect(page({ category: 'unknown-token' })).toBe('history');
+    expect(page({ category: 'tension', source: 'Famine', crisis: 'famine' })).toBe('crisis');
   });
 
   test('groups follow page order, keep collector order inside, and omit empty pages', () => {
@@ -155,6 +160,16 @@ describe('collectPlotHooks: a crisis\'s cast hooks come first', () => {
     });
     // the place's own hooks follow, in the order they always had: the count above them is a floor
     expect(hooks.slice(2).map((h) => h.text)).toEqual(OWN);
+  });
+
+  test('the hooks of the running crisis stand under Crisis, on the page, in the book and in the Foundry file', () => {
+    const groups = groupPlotHooksBySourcePage(collectPlotHooks(crisisTown()));
+    expect(groups.map((g) => [g.page.label, g.hooks.length])).toEqual([['Crisis', 2], ['NPCs', 2]]);
+    const vm = buildViewModel({ settlement: crisisTown() });
+    expect(plotHookPrintGroups(vm.hooks.all).map((g) => [g.page.label, g.list.length])).toEqual([['Crisis', 2], ['NPCs', 2]]);
+    const page = buildJournalPages(vm).find((p) => p.name === 'Plot hooks').markdown;
+    expect(page.match(/^## .+$/gm)).toEqual(['## Crisis', '## NPCs']);
+    expect(hooksHeadline({ all: vm.hooks.all.filter((h) => h.crisis) })).toBe('Two hooks to pull, all of them belonging to the crisis.');
   });
 
   test('a single (non-list) crisis entry is read too, and a calm place\'s list is exactly its own hooks', () => {

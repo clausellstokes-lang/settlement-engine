@@ -168,7 +168,7 @@ export const RARE_NATURES = f([
   f({ key: 'bloodFaint', what: 'Faints at the sight of blood, and has arranged never to be seen near it', stakes: 'The day someone is hurt in front of them, it will be known', holder: f({ notRoles: BLOOD_ROLES, notCategory: f(['military']) }) }),
   f({ key: 'foresees', magic: true, what: 'Dreams of things before they happen, and has stopped telling anyone', stakes: 'The last dream was about this place' }),
   f({ key: 'beastSpeech', magic: true, what: 'Understands what animals say, and wishes they did not', stakes: 'The dogs here know something' }),
-  f({ key: 'ageless', magic: true, what: 'Does not age at all, and moves on before people count', stakes: 'They have stayed here too long already', holder: f({ not: f(['elder', 'hereditary', 'knownFromBirth']) }) }),
+  f({ key: 'ageless', magic: true, what: 'Does not age at all, and moves on before anyone notices', stakes: 'They have stayed here too long already', holder: f({ not: f(['elder', 'hereditary', 'knownFromBirth']) }) }),
   f({ key: 'takes', what: 'Takes small things without meaning to, and returns most of them', stakes: 'One thing they took cannot be returned', holder: f({ deniedBy: f(['honest', 'incorruptible']) }) }),
   f({ key: 'laughs', what: 'Laughs when they are afraid, and has paid for it more than once', stakes: 'The next time will be the wrong time', holder: f({ deniedBy: f(['unflappable']) }) }),
   // AMENDMENT 1 (2026-11-17)

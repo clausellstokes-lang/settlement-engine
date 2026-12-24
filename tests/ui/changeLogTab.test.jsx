@@ -26,7 +26,7 @@ vi.mock('../../src/lib/settlementChanges.js', async (/** @type {any} */ importOr
 
 import ChangeLogTab from '../../src/components/changeLog/ChangeLogTab.jsx';
 import { tellEntry } from '../../src/components/changeLog/changeLogNews.js';
-import { cameAndWent } from '../../src/components/changeLog/changeFacts.js';
+import { cameAndWent, factsOf } from '../../src/components/changeLog/changeFacts.js';
 import { CHRONICLE_WORDS, sentenceText } from '../../src/components/changeLog/changeLogWords.js';
 import { DossierEntityContext } from '../../src/components/dossier/DossierEntityContext.jsx';
 import { buildDossierEntityIndex } from '../../src/domain/dossier/entityLinks.js';
@@ -52,7 +52,7 @@ const LOG = () => [
       { op: 'change', page: 'economics', name: 'Exports', also: ['services'], lines: [{ label: 'Income', was: 'High', now: 'Low' }, { label: 'Exports', was: 'Flour' }, { now: 'Hides' }] },
       { op: 'remove', page: 'institutions', name: 'Chapel', lines: [{ label: 'Backs', was: 'Religion' }] },
     ] }),
-  entry(at(5, 16, 0), [{ act: 'change', of: 'person', id: 'n1', name: 'Ada Kern' }], { own: [{ label: 'Flaw', was: 'greedy', now: 'proud' }, { label: 'Wants now', was: LONG, now: `${LONG} Or later.` }] }),
+  entry(at(5, 16, 0), [{ act: 'change', of: 'person', id: 'n1', name: 'Ada Kern' }], { own: [{ label: 'Flaw', was: 'greedy', now: 'proud' }, { label: 'Wants', was: LONG, now: `${LONG} Or later.` }] }),
 ];
 const save = (/** @type {any} */ over = {}) => ({ id: 's', createdAt: at(1, 8, 30), settlement: TOWN, campaignState: {}, ...over });
 const navigate = vi.fn();
@@ -80,22 +80,22 @@ describe('the page', () => {
     const today = new Date();
     expect([from.type, from.value, to.type, to.value]).toEqual(['date', '2026-12-01', 'date', `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`]);
     expect(screen.getAllByRole('button', { pressed: true }).map((b) => b.textContent)).toEqual(['All']);
-    expect([...document.querySelectorAll('.lk-ledger-filters button')].map((b) => b.textContent)).toEqual(['All', 'Settlement', 'Institutions', 'Trade goods', 'Crises', 'Powers', 'People', 'History', 'Texts', 'Sharing', 'Versions']);
+    expect([...document.querySelectorAll('.lk-ledger-filters button')].map((b) => b.textContent)).toEqual(['All', 'Settlement', 'Institutions', 'Trade goods', 'Crises', 'Powers', 'NPCs', 'History', 'Texts', 'Sharing', 'Versions']);
     expect(days()).toEqual(['5 Dec 2026', '3 Dec 2026', '1 Dec 2026']);
     expect(lines()).toEqual([['16:00', 'Changed Ada Kern.'], ['15:45', 'Removed Josefine Kern.'], ['09:05', 'Added Mill.'], ['08:30', 'Created the settlement.']]);
     expect(document.querySelectorAll('svg, table, img'), 'no icon, no table').toHaveLength(0);
-    expect(screen.getByText('Changes made before the Chronicle existed aren\u2019t listed.')).toBeTruthy();
+    expect(screen.getByText('Changes made before the Chronicle existed are not listed.')).toBeTruthy();
   });
   it('a settlement whose creation is told in the Chronicle has that entry, and no word of an earlier time', async () => {
-    await draw({ save: save() }, [...LOG(), entry(at(1, 8, 30), [{ act: 'add', of: 'settlement' }], { id: CREATED_ID, own: [{ now: 'Forged on the Create page.', op: 'add' }] })]);
+    await draw({ save: save() }, [...LOG(), entry(at(1, 8, 30), [{ act: 'add', of: 'settlement' }], { id: CREATED_ID, own: [{ now: 'From a data file.', op: 'add' }] })]);
     expect(said().at(-1)).toBe('Created the settlement.');
     expect(said().filter((s) => s === 'Created the settlement.')).toHaveLength(1);
-    expect(screen.getByText('Forged on the Create page.')).toBeTruthy();
-    expect(screen.queryByText('Changes made before the Chronicle existed aren\u2019t listed.')).toBeNull(); // anchored: the list is read above
+    expect(screen.getByText('From a data file.')).toBeTruthy();
+    expect(screen.queryByText('Changes made before the Chronicle existed are not listed.')).toBeNull(); // anchored: the list is read above
   });
   it('the kinds and the dates choose; where nothing stands it says so', async () => {
     await draw({ save: save() });
-    await pick('People');
+    await pick('NPCs');
     expect(said()).toEqual(['Changed Ada Kern.', 'Removed Josefine Kern.']);
     await pick('Crises');
     expect(lines()).toEqual([]);
@@ -119,7 +119,7 @@ describe('the page', () => {
   it('says where it could not be read, and reads it when asked again', async () => {
     table.fail = 1;
     await draw({ save: save() });
-    expect(screen.getByRole('status').textContent).toContain('Couldn\u2019t load the Chronicle.');
+    expect(screen.getByRole('status').textContent).toContain('The Chronicle did not load.');
     expect(lines()).toEqual([]);
     await pick('Try again');
     expect(said()).toHaveLength(4);
@@ -159,8 +159,8 @@ describe('what stands beneath a sentence, and what "Show" opens', () => {
   it('what the maker set stands open: old and new in one line, long words as two paragraphs, a deleted card whole; and what came with it in short lines', async () => {
     await draw({ save: save() });
     const own = [...document.querySelectorAll('.lk-changes-own')].map((el) => [...el.querySelectorAll('p')].map((p) => p.textContent));
-    expect(own).toEqual([['Flaw: greedy, now proud', 'Wants now:', `Before: ${LONG}`, `Now: ${LONG} Or later.`], ['Miller', `Wants: ${LONG}`]]);
-    expect([...document.querySelectorAll('.lk-changes-short')].map((p) => p.textContent)).toEqual(['Also added: Smith, Cooper, Weaver.', 'Also removed: Chapel.', 'Also changed: Economics (4), Defence (1).', 'Magic couldn\u2019t be read.']);
+    expect(own).toEqual([['Flaw: greedy, now proud', 'Wants:', `Before: ${LONG}`, `Now: ${LONG} Or later.`], ['Miller', `Wants: ${LONG}`]]);
+    expect([...document.querySelectorAll('.lk-changes-short')].map((p) => p.textContent)).toEqual(['Also added: Smith, Cooper, Weaver.', 'Also removed: Chapel.', 'Also changed: Economics (4), Defence (1).', 'Magic could not be read.']);
   });
   it('what came and what went says each kind once, before its first name, and a good of one name is told on either side', async () => {
     const state = (/** @type {any} */ of) => ({ settlement: { name: 'Cnocmor', institutions: [], npcs: [], powerStructure: { factions: [] }, economicState: { primaryExports: [], primaryImports: [] }, ...of }, dossierEdits: [] });
@@ -173,6 +173,16 @@ describe('what stands beneath a sentence, and what "Show" opens', () => {
     expect([...document.querySelectorAll('.lk-changes-short')].map((el) => el.textContent)).toEqual(
       ['Also added: Mill, Ada Kern; Power: Gentry; Exports: Timber, Fish oil; Import: Barley.', 'Also removed: Export: Barley; Import: Timber.']);
   });
+  it('a power that another size calls by another name is told once, by its two names, and is no power that came or went', () => {
+    const at = (/** @type {string} */ tier, /** @type {string[]} */ names) => ({ settlement: { name: 'Cnocmor', tier, institutions: [], npcs: [], powerStructure: { factions: names.map((faction) => ({ faction, power: 9 })) }, economicState: { primaryExports: [], primaryImports: [] } }, dossierEdits: [] });
+    const [was, now] = [at('village', ['Manor', 'Arcane']), at('town', ['Gentry', 'Merchants'])];
+    const halves = /** @type {any} */ ([{ road: 'record', before: was.settlement, after: now.settlement, steps: [{ change: { kind: 'set-size', tier: 'town' }, town: { settlement: now.settlement }, delta: [], left: [] }] }]);
+    const told = factsOf(halves, /** @type {any} */ (was), /** @type {any} */ (now));
+    expect(told.own).toContainEqual({ label: 'Power', was: 'Manor', now: 'Gentry' });
+    expect(told.renames).toEqual([['Manor', 'Gentry']]);
+    const { added, removed } = cameAndWent(/** @type {any} */ (was), /** @type {any} */ (now), [], told.renames);
+    expect([added, removed]).toEqual([['Power: Merchants'], ['Power: Arcane']]);
+  });
   it('"Show" opens everything page by page in the dossier\'s order, as plain words, without what stands beneath the sentence already', async () => {
     await draw({ save: save() });
     const shows = screen.getAllByRole('button', { name: 'Show' });
@@ -181,7 +191,7 @@ describe('what stands beneath a sentence, and what "Show" opens', () => {
     const more = /** @type {HTMLElement} */ (document.querySelector('.lk-changes-more'));
     expect([...more.querySelectorAll('h4, p')].map((p) => p.textContent)).toEqual([
       'Institutions', 'Chapel Removed', 'Backs: Religion',
-      'Economics', 'Exports Services', 'Income: High, now Low', 'Exports, removed: Flour', 'Added: Hides',
+      'Economics', 'Exports, also on Services', 'Income: High, now Low', 'Exports, removed: Flour', 'Added: Hides',
       'Defence', 'Public order', `Before: ${LONG}`, `Now: ${LONG} Or later.`]);
     expect(within(more).queryAllByRole('button')).toHaveLength(0); // anchored: its lines are read above
     expect(more.querySelectorAll('a, svg, img, [data-entity-type]')).toHaveLength(0);
@@ -189,11 +199,34 @@ describe('what stands beneath a sentence, and what "Show" opens', () => {
     await pick('Hide');
     expect(document.querySelector('.lk-changes-more')).toBeNull(); // anchored: it stood above
   });
+  it('a heading before the first name under it, one block to a name, names in one line, a sentence before and now, and the other pages named', async () => {
+    const things = [
+      { op: 'add', page: 'npcs', head: 'Elders', lines: [] }, { op: 'add', page: 'npcs', head: 'Elders', name: 'Ada', lines: [{ now: 'Smith' }] },
+      { op: 'change', page: 'npcs', name: 'Bo', lines: [{ label: 'Ties', was: 'Ada' }, { label: 'Ties', was: 'Cy' }] }, { op: 'change', page: 'npcs', name: 'Bo', also: ['overview', 'power'], lines: [{ was: 'Safe.', now: 'Dangerous.' }] },
+      { op: 'change', page: 'npcs', head: 'NPCs', also: ['power'], lines: [{ now: 'New.' }] },
+    ];
+    await draw({ save: save() }, [entry(at(2, 1, 1), [add('person', 'Ada')], { more: { changed: [{ page: 'npcs', n: 4 }] }, things })]);
+    await pick('Show');
+    expect([...document.querySelectorAll('.lk-changes-more p')].map((p) => p.textContent)).toEqual(['Elders: Ada Added', 'Smith',
+      'Bo', 'Ties, removed: Ada, Cy', 'Before: Safe.', 'Now: Dangerous. Also on Overview and Power', 'Also on Power', 'Added: New.']);
+  });
+  it('the other page behind the line it prints, one label over several lines, a label that changed, a name that changed, and what is missing', async () => {
+    const things = [
+      { op: 'change', page: 'economics', head: 'Power of trade', lines: [{ was: 'Trade', now: 'Power of trade' }, { label: 'Food', was: 'Secure', now: 'Low', also: ['power'] }, { was: 'Outputs', now: 'Normally yields', said: 'Honey, Wax' }] },
+      { op: 'change', page: 'crisis', name: 'Famine', lines: [{ label: 'Stakes', was: 'The Artisans gain: they sell' }, { label: 'Stakes', was: 'Religion loses: it gives' }, { label: 'Usual in a city, missing here', now: 'Information.' }, { was: 'Ada, the smith', now: 'Bo, the miller' }, { label: 'Stakes', was: 'The Manor is split: it gives', now: 'The Quiet Hands are split: they give' }] },
+      { op: 'change', page: 'crisis', name: 'The well is dry this year.', lines: [{ was: 'The well is low this year.', now: 'The well is dry this year.', also: ['power'] }] },
+    ];
+    await draw({ save: save() }, [entry(at(2, 1, 1), [add('person', 'Ada')], { more: { changed: [{ page: 'crisis', n: 4 }] }, things })]);
+    await pick('Show');
+    expect([...document.querySelectorAll('.lk-changes-more p')].map((p) => p.textContent)).toEqual(['Famine', 'Stakes, removed:', 'The Artisans gain: they sell', 'Religion loses: it gives', 'Added: Usual in a city, missing here: Information.', 'Before: Ada, the smith', 'Now: Bo, the miller', 'Stakes:', 'Before: The Manor is split: it gives', 'Now: The Quiet Hands are split: they give',
+      'The well is dry this year. Also on Power', 'Before: The well is low this year.',
+      'Trade, now Power of trade', 'Food: Secure, now Low, also on Power', 'Outputs, now Normally yields: Honey, Wax']);
+  });
   it('what it opens to could not be read: it says so and reads it when asked again', async () => {
     await draw({ save: save() });
     table.fail = 1;
     await pick('Show');
-    expect(screen.getByRole('status').textContent).toContain('Couldn\u2019t load the Chronicle.');
+    expect(screen.getByRole('status').textContent).toContain('The Chronicle did not load.');
     await pick('Try again');
     expect(document.querySelector('.lk-changes-more')?.textContent).toContain('Backs: Religion');
   });
@@ -208,8 +241,8 @@ describe('what stands beneath a sentence, and what "Show" opens', () => {
     await pick('Show older changes');
     expect(table.counted).toEqual([['chronicle', 'open'], ['chronicle', 'close'], ['chronicle', 'go'], ['chronicle', 'older']]);
     table.counted = [];
-    await pick('People');
-    await pick('People');
+    await pick('NPCs');
+    await pick('NPCs');
     await pick('All');
     await pick('All');
     expect(table.counted).toEqual([['chronicle', 'kind', { part: 'people' }], ['chronicle', 'clear']]);
@@ -253,14 +286,14 @@ describe('the sentences, letter for letter', () => {
     ['Added a rumour.', [p('add', 'rumour', { n: 1 })]], ['Changed a rumour.', [p('change', 'rumour', { n: 1 })]], ['Removed a rumour.', [p('remove', 'rumour', { n: 1 })]],
     ['Removed the event The Great Fire.', [p('remove', 'event', { name: 'The Great Fire' })]], ['Removed the tension Crime wave.', [p('remove', 'tension', { name: 'Crime wave' })]],
     ['Changed the size from Village to City and the population from 90 to 9,000.', [p('change', 'population', { was: '90', name: '9,000' }), p('change', 'size', { was: 'Village', name: 'City' })]],
-    ['Added Iron ore deposits to the resources.', [add('resource', 'Iron ore deposits')]], ['Changed Iron ore deposits from available to depleted.', [p('change', 'resource', { name: 'Iron ore deposits', was: 'there', other: 'depleted' })]],
+    ['Added Iron ore deposits to the resources.', [add('resource', 'Iron ore deposits')]], ['Added Iron ore deposits to the resources as abundant.', [add('resource', 'Iron ore deposits', { other: 'abundant' })]], ['Changed Iron ore deposits from available to depleted.', [p('change', 'resource', { name: 'Iron ore deposits', was: 'there', other: 'depleted' })]],
     ['Hid A, B and C from readers.', ['A', 'B', 'C'].map((name) => p('hide', 'eye', { name }))], ['Showed A to readers.', [p('show', 'eye', { name: 'A' })]],
     ['Hid Fridwald\u2019s secret from readers.', [p('hide', 'eye', { name: 'Fridwald', how: 'secret' })]], ['Hid a rumour from readers.', [p('hide', 'eye', { how: 'rumour' })]],
     ['Shared the settlement in the Gallery.', [p('add', 'share', { how: 'public' })]], ['Shared the settlement by private link.', [p('add', 'share', { how: 'private' })]],
     ['Updated the shared page.', [p('change', 'share')]], ['Stopped sharing the settlement.', [p('remove', 'share')]], ['Changed who can see it from Public to Private.', [p('change', 'way', { was: 'Public', name: 'Private' })]],
     ['Made a new link. The old one no longer works.', [p('again', 'share')]],
     ['Turned on \u201cHide all secrets\u201d.', [p('on', 'switch', { how: 'secrets' })]], ['Turned off \u201cHide all secrets\u201d.', [p('off', 'switch', { how: 'secrets' })]],
-    ['Let others import a copy.', [p('on', 'switch', { how: 'import' })]], ['No longer let others import a copy.', [p('off', 'switch', { how: 'import' })]], ['Shared the narration with readers.', [p('on', 'switch', { how: 'narration' })]],
+    ['Turned on \u201cLet others import a copy\u201d.', [p('on', 'switch', { how: 'import' })]], ['Turned off \u201cLet others import a copy\u201d.', [p('off', 'switch', { how: 'import' })]], ['Shared the narration with readers.', [p('on', 'switch', { how: 'narration' })]],
     ['Changed the title and the summary on the shared page.', [p('change', 'field', { how: 'title' }), p('change', 'field', { how: 'summary' })]],
     ['Added a cover image.', [p('add', 'cover')]], ['Replaced the cover image.', [p('change', 'cover')]], ['Removed the cover image.', [p('remove', 'cover')]],
     ['Added to the campaign The Vale.', [add('campaign', 'The Vale')]], ['Moved from the campaign The Vale to The Reach.', [p('change', 'campaign', { was: 'The Vale', name: 'The Reach' })]],

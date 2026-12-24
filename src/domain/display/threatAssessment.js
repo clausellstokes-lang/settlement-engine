@@ -304,16 +304,16 @@ export function buildThreatAssessment(r) {
     milLines = [[(palisade ? 'A palisade' : 'Walls')
       + ' and a professional garrison: enough to make raiders and most armies think twice, not enough for a long siege without full stores.', ['STRONG', 'ADEQUATE']]];
   } else if (hasWalls && hasMilitia) {
-    milLines = [[(palisade ? 'A palisade' : 'Walls') + ' and armed townsfolk: enough to turn raiders away, not enough against an army that brings siege gear.', ['ADEQUATE', 'WEAK']],
-      [palisade ? 'A palisade and armed townsfolk who know how to hold it.' : 'Walls and armed townsfolk who know how to hold them.', ['STRONG']]];
+    milLines = [[(palisade ? 'A palisade' : 'Walls') + ' and armed citizens: enough to turn raiders away, not enough against an army that brings siege gear.', ['ADEQUATE', 'WEAK']],
+      [palisade ? 'A palisade and armed citizens who know how to hold it.' : 'Walls and armed citizens who know how to hold them.', ['STRONG']]];
   } else if (hasWalls && !force) {
     // under a siege the townsfolk are on the walls, as the desk's lines above say
     if (crisis.has('under_siege')) milLines = [[palisade
-      ? 'The palisade stands, held by townsfolk nobody has trained. A determined attacker with ladders and time would take it.'
-      : 'Walls stand, held by townsfolk nobody has trained. A determined attacker with ladders and time would take them.', ['WEAK', 'CRITICAL']],
+      ? 'The palisade stands, held by people nobody has trained. A determined attacker with ladders and time would take it.'
+      : 'Walls stand, held by people nobody has trained. A determined attacker with ladders and time would take them.', ['WEAK', 'CRITICAL']],
     [palisade
-      ? 'The palisade stands, held by townsfolk nobody has trained: enough to turn away a raid, not a determined attack.'
-      : 'Walls stand, held by townsfolk nobody has trained: enough to turn away a raid, not a determined attack.', ['ADEQUATE']]];
+      ? 'The palisade stands, held by people nobody has trained: enough to turn away a raid, not a determined attack.'
+      : 'Walls stand, held by people nobody has trained: enough to turn away a raid, not a determined attack.', ['ADEQUATE']]];
     else milLines = [[palisade
       ? 'A palisade stands, but nobody is organized to man it. A determined attacker with ladders and time would take it.'
       : 'Walls stand, but nobody is organized to man them. A determined attacker with ladders and time would take them.', ['WEAK', 'CRITICAL']],

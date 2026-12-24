@@ -55,7 +55,7 @@ const makersOwn = (card) => (card.goal ? !card.goal.intent?.short : !card.tempor
  * Who has a part in this crisis; a power that holds one has its first person speak for it.
  * @param {Rec} settlement @param {Rec} entry @returns {Part[]}
  */
-function partsOf(settlement, entry) {
+export function partsInCrisis(settlement, entry) {
   const crisis = String(entry.type);
   const firstOf = (/** @type {unknown} */ power) => settlement.npcs.find((/** @type {Rec} */ p) => membershipsOf(p).some((m) => m.power === power && m.rank === 1))?.id;
   /** @type {Part[]} */
@@ -90,7 +90,7 @@ export function layCrisisWants(settlement, { crisis: one, may = () => true } = {
     const crisis = String(entry.type);
     const told = new Set(dealt);
     let own = 0;
-    for (const { part, id } of partsOf(settlement, entry)) {
+    for (const { part, id } of partsInCrisis(settlement, entry)) {
       const card = people.get(id);
       if (!card || (ITS_OWN.has(part) ? own : told.size) >= MOST_A_CRISIS || told.has(id) || !may(id)) continue;
       const family = card.goal?.intent?.short?.family;

@@ -98,6 +98,25 @@ export const RESOURCE_DISPLAY_LABELS = Object.freeze({
 });
 
 /**
+ * THE NAME PRINTED WHERE IT IS NOT THE CATALOGUE'S: the label in small letters, then the printed name. The table above stays the
+ * catalogue's own; nothing stored moves, and a label handed in for a key is printed the same way.
+ * @type {Readonly<Record<string, string>>}
+ */
+export const RESOURCE_NAMES_PRINTED = Object.freeze({
+  'strategic crossroads': 'Crossroads',
+  'hot springs / healing waters': 'Hot springs',
+  'magical ley line node': 'Ley line',
+  'oasis and water rights': 'Oasis',
+  'mineral hot springs': 'Mineral springs',
+});
+
+/** A resource's group as it is printed; the stored word stays. @param {unknown} group @returns {string} */
+export function resourceGroupPrinted(group) {
+  const words = String(group ?? '');
+  return words === 'subterranean' ? 'Underground' : words.charAt(0).toUpperCase() + words.slice(1);
+}
+
+/**
  * The key form of an arbitrary value: lower-cased, and SPACES READ AS UNDERSCORES.
  *
  * ⭐ THE SPACE RULE IS NOT COSMETIC, and it was measured before it was written. One
@@ -130,7 +149,9 @@ function keyForm(value) {
 export function resourceDisplayName(value) {
   if (typeof value !== 'string' || value.trim() === '') return '';
   const authored = RESOURCE_DISPLAY_LABELS[keyForm(value)];
-  return /** @type {string} */ (tokenCase(authored ?? value.trim()));
+  const name = authored ?? value.trim();
+  const printed = name.toLowerCase();
+  return Object.hasOwn(RESOURCE_NAMES_PRINTED, printed) ? RESOURCE_NAMES_PRINTED[printed] : /** @type {string} */ (tokenCase(name));
 }
 
 /**

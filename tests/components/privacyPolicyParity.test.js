@@ -112,7 +112,7 @@ describe('privacy policy ↔ shipped consent model parity', () => {
     expect(printed).toContain('as your consent history');
     expect(printed).toContain('We put no tracking pixels in the notices and announcements we email you');
     expect(printed).toContain('what a message says never enters analytics');
-    expect(printed).toContain('The notices sent to you alone, your message receipts, your consent history and the usage events tied to your account go too.');
+    expect(printed).toContain('The notices sent to you alone, your message receipts, your consent history, the versions and Chronicles of your settlements, and the usage events tied to your account go too.');
   });
 
   it('what it says of private messages is what 263 does (the owner\'s orders of 2026-12-23)', () => {

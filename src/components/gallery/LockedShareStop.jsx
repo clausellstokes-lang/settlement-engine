@@ -53,7 +53,7 @@ export function useLockedShareStop(save) {
       try { updateSavedSettlement?.(save.id, { is_public: false, visibility: 'public', unlisted_slug: null, ...(coverLeft === true ? { gallery_image_url: null } : null) }); } catch { /* non-fatal */ }
       shareAfter(useStore.getState, save.id, { act: 'remove', of: 'share' }, coverLeft === true ? COVER_LEFT : []);
     } catch (e) {
-      setFailed(shareErrorWords(e, SHARE_SETTINGS.stopFailed));
+      setFailed(shareErrorWords(e, SHARE_SETTINGS.stopFailed)); usedTool('shared_page', 'failed');
     } finally {
       setBusy(false);
     }
