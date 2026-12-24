@@ -9,15 +9,13 @@ import { GOODS_NUMBERS } from '../../../src/data/goodsTable.js';
 import { housePaysFor, nobodyPaysFor, SERVICE_KINDS } from '../../../src/data/serviceKinds.js';
 import { INSTITUTION_SERVICES } from '../../../src/data/institutionServices.js';
 import { goodsAccountOf, stepOfPrice } from '../../../src/domain/supply/goodsAccount.js';
-import { kindsOfferedBy, WARES } from '../../../src/domain/supply/goodsTownInputs.js';
+import { kindsOfferedBy } from '../../../src/domain/supply/goodsTownInputs.js';
 import { goodsInPrice, servicePriceOf, storedPriceOf } from '../../../src/domain/supply/servicePrices.js';
-import { drawnTowns } from '../../helpers/goodsTowns.js';
+import { drawnTowns, quietGoods, wareAt as ware } from '../../helpers/goodsTowns.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../../helpers/seedFailures.js';
 
 /** Every entry of the site, with its institution. */
 const ENTRIES = Object.entries(INSTITUTION_SERVICES).flatMap(([house, menu]) => Object.keys(menu).map((name) => ({ name, house })));
-/** An account where every ware is at its usual price and enough of it is there. @param {string[]} crises @param {any} [more] @returns {any} */
-const quietGoods = (crises, more = {}) => ({ goods: Object.fromEntries(WARES.map((w) => [w, { price: 1, there: 1 }])), plan: { open: 1, crises, direction: null, kinds: {}, size: 3 }, ...more });
 const word = (/** @type {number | null} */ price) => (price === null ? null : stepOfPrice(price));
 const kindOf = (/** @type {string} */ name) => Object.keys(SERVICE_KINDS).find((k) => name in SERVICE_KINDS[k].services);
 
@@ -62,13 +60,13 @@ describe('with the goods', () => {
   });
   it('offal is eaten: it costs more where meat does, though nobody buys the tallow', () => {
     const a = quietGoods(['under_siege']);
-    a.goods.meat = { price: 3, there: 0.1 };
-    a.goods.tallow = { price: 0.5, there: 1 };
+    a.goods.meat = ware(3, 0.1);
+    a.goods.tallow = ware(0.5);
     expect(servicePriceOf(a, 'Offal and by-products', 'Butcher')).toBeGreaterThan(1.5);
   });
   it('when food is dear, so is a night at the inn', () => {
     const a = quietGoods([]);
-    for (const w of ['bread', 'meat']) a.goods[w] = { price: 1.72, there: 0.5 };
+    for (const w of ['bread', 'meat']) a.goods[w] = ware(1.72, 0.5);
     expect(word(servicePriceOf(a, 'Lodging', 'Inn/Tavern'))).toBe('quarter_more');
   });
   it('one mill in a city doesn\'t make grinding dear: its flour says what is missing', () => {
@@ -90,19 +88,19 @@ describe('with the goods', () => {
     const cut = (/** @type {number} */ there, /** @type {number} */ price) => {
       const a = quietGoods([]);
       a.plan.open = 0;
-      a.goods.arms = { price, there };
+      a.goods.arms = ware(price, there);
       return word(servicePriceOf(a, 'Mercenary hire', 'Mercenary quarter'));
     };
     expect([cut(1, 1), cut(0.5, 1), cut(0.5, 1.78)]).toEqual(['usual', 'double', 'double']);
   });
-  it('what stands on a row: nothing at the usual price, `none` where nobody pays or the institution does, else the step', () => {
+  it('what stands on a row: nothing at the usual price, `none` where nobody pays or the institution does, else the step and its reason', () => {
     const a = quietGoods([]);
-    a.goods.bread = { price: 2, there: 0.5 };
+    a.goods.bread = ware(2, 0.5);
     expect(storedPriceOf(a, 'Stabling', 'Inn/Tavern')).toBeNull();
-    expect(storedPriceOf(a, 'Fresh bread', 'Bakery')).toBe('double');
+    expect(storedPriceOf(a, 'Fresh bread', 'Bakery')).toEqual({ price: 'double', why: 'short' });
     const free = ENTRIES.find(({ name, house }) => nobodyPaysFor(name, house));
     const pays = ENTRIES.find(({ name, house }) => housePaysFor(name, house));
-    for (const e of [free, pays]) expect(storedPriceOf(a, e?.name ?? '', e?.house ?? '')).toBe('none');
+    for (const e of [free, pays]) expect(storedPriceOf(a, e?.name ?? '', e?.house ?? '')).toEqual({ price: 'none' });
   });
   it('an entry of the maker\'s own is at the usual price', () => {
     expect(servicePriceOf(quietGoods(['famine']), 'Lantern blessing by the elder of the well', 'The Lantern House')).toBe(1);

@@ -198,7 +198,9 @@ export const GOODS_NUMBERS = frozen({
   leastWork: .01,
   /** What an institution asks for: with less than this part of it there it is stopped, with less than the next it is short; and where at
    * least this part of what is there came from outside, it depends on trade. A mark names so many wares at most. */
-  gone: .1, scant: .75, fromOutside: .5, waresNamed: 3,
+  gone: .1, scant: .75, fromOutside: .75, waresNamed: 3,
+  /** An input is why a ware is short where, with it whole, at least this part of the lack would be gone. */
+  rootFrom: .5,
 });
 
 /** The institutions of trade by magic, by catalogue id. */
@@ -221,14 +223,15 @@ export const DUG_GROUNDS = frozen({ iron_deposits: true, coal_deposits: true, st
  *   arrivesAll      what still comes by road; arrives: of one ware
  *   wordUp          one word dearer than its shortage alone makes it, and always dearer than in quiet times
  *   aboveQuiet      always dearer than in quiet times
+ *   failsHarvest    what is made of the harvest is dear because the harvest failed, not because people ask for more
  * @typedef {{ land?: number, makes?: Readonly<Record<string, number>>, household?: number, people?: Readonly<Record<string, number>>,
  *   army?: Readonly<Record<string, number>>, arrivesAll?: number, arrives?: Readonly<Record<string, number>>,
- *   wordUp?: ReadonlyArray<string>, aboveQuiet?: ReadonlyArray<string> }} CrisisGoods
+ *   wordUp?: ReadonlyArray<string>, aboveQuiet?: ReadonlyArray<string>, failsHarvest?: boolean }} CrisisGoods
  * @type {Readonly<Record<string, CrisisGoods>>}
  */
 export const CRISIS_GOODS = frozen({
   under_siege: { land: 0.3, wordUp: ['grain', 'flour', 'bread', 'meat', 'fish', 'salt', 'firewood', 'peat', 'coal', 'charcoal'] },
-  famine: { makes: { animal_feed: 0.4, hops: 0.4 }, people: { finished_cloth: 0.6, jewellery: 0.6, decorative_items: 0.6, wine: 0.6, cloth: 0.8, clothing: 0.8 }, arrives: { animal_feed: 0.5 }, wordUp: ['grain', 'flour', 'bread', 'meat', 'fish', 'cheese', 'animal_feed'] },
+  famine: { makes: { animal_feed: 0.4, hops: 0.4 }, people: { finished_cloth: 0.6, jewellery: 0.6, decorative_items: 0.6, wine: 0.6, cloth: 0.8, clothing: 0.8 }, arrives: { animal_feed: 0.5 }, wordUp: ['grain', 'flour', 'bread', 'meat', 'fish', 'cheese', 'animal_feed'], failsHarvest: true },
   wartime: { makes: { bar_iron: 1.5 }, army: { arms: 0.5, bows: 1, trained_horses: 0.5, linen: 0.5, herbal_remedies: 0.3 }, arrives: { bar_iron: 0.5, iron_ore: 0.5, arms: 0.5, tools: 0.7 }, wordUp: ['herbs', 'linen'], aboveQuiet: ['iron_ore', 'bar_iron', 'arms', 'tools'] },
   plague_onset: { people: { herbal_remedies: 2 }, arrivesAll: 0.7, wordUp: ['herbal_remedies', 'herbs', 'linen'] },
   occupied: { arrivesAll: 0.8, wordUp: ['grain', 'flour', 'bread', 'ale', 'meat'] },

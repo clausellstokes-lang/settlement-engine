@@ -349,7 +349,8 @@ function takeKeyed(s, a, b, l, path, rawKey, out) {
       if (am.has(k) && sameJson(aItem, bItem)) { next.push(item); continue; }
       const repriced = path[0] === 'availableServices' && am.has(k) ? priceAlone(item, aItem, bItem) : null;
       if (repriced) {
-        out.push({ path: [...path, 'price'], key: k, op: 'change', late: rec(item).price !== rec(lm.get(k)).price, institution: null });
+        const field = rec(aItem).price === rec(bItem).price ? 'why' : 'price'; // the reason alone may change
+        out.push({ path: [...path, field], key: k, op: 'change', late: rec(item)[field] !== rec(lm.get(k))[field], institution: null });
         next.push(repriced);
         continue;
       }
@@ -376,13 +377,13 @@ function takeKeyed(s, a, b, l, path, rawKey, out) {
 }
 
 /**
- * A stored service whose price alone the two workings differ on: its own row with the new price, so that whatever else it holds stays.
+ * A stored service whose price alone the two workings differ on: its own row with the new price and its reason, so that whatever else it holds stays.
  * @param {unknown} stored @param {unknown} first @param {unknown} second @returns {Rec | null} null: they differ on more
  */
 function priceAlone(stored, first, second) {
-  const [{ price: _stored, ...item }, { price: _first, ...a }, { price, ...b }] = [rec(stored), rec(first), rec(second)];
+  const [{ price: _stored, why: _storedWhy, ...item }, { price: _first, why: _firstWhy, ...a }, { price, why, ...b }] = [rec(stored), rec(first), rec(second)];
   if (!sameJson(a, b)) return null;
-  return price === undefined ? item : { ...item, price };
+  return price === undefined ? item : { ...item, price, ...(why === undefined ? {} : { why }) };
 }
 
 /** A record's two homes of conflicts, where it has them. @param {Rec} s @returns {Array<Rec[] | null>} */
