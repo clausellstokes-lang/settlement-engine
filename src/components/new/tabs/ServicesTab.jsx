@@ -19,6 +19,7 @@ import { tierNounFor, weaveBlock } from '../../../domain/display/stateProse/weav
 import { useEntityFocus } from '../../dossier/useEntityFocus.js';
 import { entityAnchor, entityIdFor, serviceEntityOf } from '../../../domain/dossier/entityLinks.js';
 import { servicesOf, billOf, rowOf } from './servicesView.js';
+import { supplyInkOf } from '../../../domain/display/supplyShown.js';
 
 /**
  * ServicesTab.jsx: THE SERVICES TAB, the organic kit's bill (LOOK HOUSES 2, 2026-12-11), SWITCHED IN PLACE on the owner's
@@ -75,7 +76,7 @@ export function Service({ svc, reads, settlement, kind }) {
     <div ref={focusRef} className="lk-services-at" data-testid="service-row">
       <Entry id={entityAnchor('service', entity)} className="lk-services-entry"
         name={<>{displayName}{isCustom && <span className="lk-services-mark">✦</span>}</>}
-        word={status} {...(kind !== undefined ? { kind } : {})}>
+        word={status} wordInk={supplyInkOf(status)} {...(kind !== undefined ? { kind } : {})}>
         {desc && <p>{desc}</p>}
         {provider && <div className="lk-services-provider"><InstitutionLink name={provider} settlement={settlement} style={LOOK_LINK_STYLE} /></div>}
         {price && <p className="lk-services-price">{price}</p>}

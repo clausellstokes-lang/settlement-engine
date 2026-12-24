@@ -228,7 +228,7 @@ function LedgerFlows({ eco, town, offerAudience }) {
         return (
           <Entry key={k} className="lk-ledger-flow" lines={lines}
             name={<>{chain.resourceIcon && <span>{chain.resourceIcon} </span>}<LedgerMentions text={printed} structural />{chain.needIcon && <span data-testid="flow-need-icon"> {chain.needIcon}</span>}</>}
-            word={line.word || null}>
+            word={line.word || null} wordInk={supplyInkOf(line.word)}>
             {notes.length > 0 ? notes : null}
           </Entry>
         );
@@ -251,7 +251,7 @@ function LedgerService({ svc, town }) {
   return (
     <Entry className="lk-ledger-flow" name={printedName(svc.label)}
       particulars={svc.exportable ? <span> {card.exportStopped ? EXPORT_STOPPED_TAG : 'Export'}</span> : null}
-      word={card.word || null}
+      word={card.word || null} wordInk={supplyInkOf(card.word)}
       lines={[{ label: 'Via', value: townPrinted(orderByName(svc.institutions.map((h) => printedName(institutionHouseLabelShownIn(rosterName(town, h), /** @type {never} */ (town)))), (h) => h).join(', ')) },
         ...(svc.output ? [{ label: 'Outputs', value: svc.output }] : [])]}>
       {card.mark && <p data-testid="flow-crisis-mark" className="lk-i">{card.mark}</p>}
@@ -430,3 +430,4 @@ import PartMarks, { FieldWords, useFieldStands } from '../../editKit/PartMarks.j
 import { curlyNode } from '../../organic/curlyNode.js'; import { goodNamePrinted } from '../../../domain/display/goodNamesPrinted.js'; // LISTS 2, Part 9; at the end of the file, so no cited line moves
 import { townPrinted } from '../../../domain/display/townPrinted.js'; // the mark turns as it is printed; at the end of the file, so no cited line moves
 import { thorpePrinted } from '../../../domain/display/thorpePrinted.js'; // row 1463: the smallest size's word as printed
+import { supplyInkOf } from '../../../domain/display/supplyShown.js'; // the ink of a chain's word; at the end of the file, so no cited line moves

@@ -28,7 +28,7 @@ import { edged } from '../../design/edgedBox.js';
 // the tabs' one leaf (domain/display/crisisStoppedRow.js), and the chapter says once that its descriptions are of
 // ordinary times. The words are the leaf's.
 import { markedOnPage, ordinaryTimesOnPage } from '../lib/crisisMarksOnPage.js';
-import { supplyOfHouse } from '../../domain/display/supplyShown.js';
+import { supplyInkOf, supplyOfHouse } from '../../domain/display/supplyShown.js';
 import { entityIdFor } from '../../domain/dossier/entityLinks.js';
 
 /** A group's printed word: the stored category through the one map ("Defence"). @param {string} cat @returns {string} */
@@ -222,7 +222,7 @@ function InstitutionCard({ inst, idx, entityIndex, services = [], backs = [], to
           )}
         </View>
         {status !== 'healthy' && <Pill tone={tone}>{status === 'impaired' ? 'Hampered' : cap(status)}</Pill>}{/* W3 (E-130 point 3 (d)): a house's own status is an event's mark, not its supply */}
-        {supply && <Pill tone="muted">{supply}</Pill>}
+        {supply && <Pill tone={supplyInkOf(supply) === 'quiet' ? 'muted' : 'bad'}>{supply}</Pill>}
       </View>
 
       {meta.length > 0 && <KeyValRow pairs={meta} />}

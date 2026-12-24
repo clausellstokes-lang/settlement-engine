@@ -54,7 +54,7 @@ import { cardOfficeOf } from '../../../domain/people/cardPowers.js';
 import { connectionOf } from '../../../domain/people/seatKeeperDisplay.js';
 import { MentionText } from '../../ProseParagraph.jsx';
 import { FLUSH } from '../../../design/flush.js';
-import { markedDescription } from '../../../domain/display/crisisStoppedRow.js'; import { rowWordOf, supplyOfHouse } from '../../../domain/display/supplyShown.js'; // BIRTH-3: no door word beside a failed venture's mark
+import { markedDescription } from '../../../domain/display/crisisStoppedRow.js'; import { rowWordOf, supplyInkOf, supplyOfHouse } from '../../../domain/display/supplyShown.js'; // BIRTH-3: no door word beside a failed venture's mark
 import { PROVENANCE_TONE, institutionBadge } from './institutionsHelpers.js';
 import { houseDescriptionLine } from '../../../domain/display/houseDescriptionLine.js';
 import { housesAndFabricOf, rosterOf, marksOf, houseCardOf, shownPowersOf } from './institutionsView.js';
@@ -201,7 +201,7 @@ export function House({ entry, ctx, kind, runAddress }) {
           : (card.badge.label && !(shared && card.badge.byHand) && <span className="lk-houses-mark" title={card.badge.title}>{card.badge.label}</span>)}{!editing && houseMarks}</>}
         kind={runAddress ? <span id={runAddress}>{printedGroupingOf(kind)}</span> : printedGroupingOf(kind)}
         todayStripe={card.isCustom ? GOLD_DEEP : shared && card.badge.byHand ? PROVENANCE_TONE.none : card.badge.color}
-        word={marks.pillOf(inst)} lines={lines}>
+        word={marks.pillOf(inst)} wordInk={supplyInkOf(marks.pillOf(inst))} lines={lines}>
         {card.description && <p data-testid="institution-desc"><RollMentions text={card.description} selfId={selfId} /></p>}
         <CardVoice kind="institution" id={institutionCardId(inst)} />
         {contact}
@@ -344,7 +344,7 @@ export function InstitutionCard({ inst, category, label, services, backs = [], a
           : (badge.label && <span title={badge.title} style={{ fontSize: chromeFontSize(FS.nano, mobile), fontWeight: 800, color: badge.color, letterSpacing: '0.04em' }}>{badge.label}</span>)}
         {category && <span style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED }}>{tokenCase(printedGroupingOf(category))}</span>}
         {/* THE HOUSE'S ONE TAG (X-41): "Trade dependent", or none (`supplyShown.js`); a mark stands with the description. */}
-        {pill && <span data-testid="institution-status" style={{ fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 800, color: swatch['#7A5010'], background: swatch['#F5E8C0'], padding: '0 5px', letterSpacing: '0.04em' }}>{pill}</span>}
+        {pill && <span data-testid="institution-status" style={{ fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 800, color: supplyInkOf(pill) === 'quiet' ? swatch.inkMag3 : swatch.danger, letterSpacing: '0.04em' }}>{pill}</span>}
       </div>
       {/* WHAT IT IS, FIRST (X-35): the house's general description leads every card. */}
       {description && (
