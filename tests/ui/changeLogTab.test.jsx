@@ -52,7 +52,7 @@ const LOG = () => [
       { op: 'change', page: 'economics', name: 'Exports', also: ['services'], lines: [{ label: 'Income', was: 'High', now: 'Low' }, { label: 'Exports', was: 'Flour' }, { now: 'Hides' }] },
       { op: 'remove', page: 'institutions', name: 'Chapel', lines: [{ label: 'Backs', was: 'Religion' }] },
     ] }),
-  entry(at(5, 16, 0), [{ act: 'change', of: 'person', id: 'n1', name: 'Ada Kern' }], { own: [{ label: 'Flaw', was: 'greedy', now: 'proud' }, { label: 'Wants now', was: LONG, now: `${LONG} Or later.` }] }),
+  entry(at(5, 16, 0), [{ act: 'change', of: 'person', id: 'n1', name: 'Ada Kern' }], { own: [{ label: 'Flaw', was: 'greedy', now: 'proud' }, { label: 'Wants', was: LONG, now: `${LONG} Or later.` }] }),
 ];
 const save = (/** @type {any} */ over = {}) => ({ id: 's', createdAt: at(1, 8, 30), settlement: TOWN, campaignState: {}, ...over });
 const navigate = vi.fn();
@@ -159,7 +159,7 @@ describe('what stands beneath a sentence, and what "Show" opens', () => {
   it('what the maker set stands open: old and new in one line, long words as two paragraphs, a deleted card whole; and what came with it in short lines', async () => {
     await draw({ save: save() });
     const own = [...document.querySelectorAll('.lk-changes-own')].map((el) => [...el.querySelectorAll('p')].map((p) => p.textContent));
-    expect(own).toEqual([['Flaw: greedy, now proud', 'Wants now:', `Before: ${LONG}`, `Now: ${LONG} Or later.`], ['Miller', `Wants: ${LONG}`]]);
+    expect(own).toEqual([['Flaw: greedy, now proud', 'Wants:', `Before: ${LONG}`, `Now: ${LONG} Or later.`], ['Miller', `Wants: ${LONG}`]]);
     expect([...document.querySelectorAll('.lk-changes-short')].map((p) => p.textContent)).toEqual(['Also added: Smith, Cooper, Weaver.', 'Also removed: Chapel.', 'Also changed: Economics (4), Defence (1).', 'Magic couldn\u2019t be read.']);
   });
   it('what came and what went says each kind once, before its first name, and a good of one name is told on either side', async () => {
@@ -181,13 +181,36 @@ describe('what stands beneath a sentence, and what "Show" opens', () => {
     const more = /** @type {HTMLElement} */ (document.querySelector('.lk-changes-more'));
     expect([...more.querySelectorAll('h4, p')].map((p) => p.textContent)).toEqual([
       'Institutions', 'Chapel Removed', 'Backs: Religion',
-      'Economics', 'Exports Services', 'Income: High, now Low', 'Exports, removed: Flour', 'Added: Hides',
+      'Economics', 'Exports, also on Services', 'Income: High, now Low', 'Exports, removed: Flour', 'Added: Hides',
       'Defence', 'Public order', `Before: ${LONG}`, `Now: ${LONG} Or later.`]);
     expect(within(more).queryAllByRole('button')).toHaveLength(0); // anchored: its lines are read above
     expect(more.querySelectorAll('a, svg, img, [data-entity-type]')).toHaveLength(0);
     expect(screen.getByRole('button', { name: 'Hide' }).getAttribute('aria-expanded')).toBe('true');
     await pick('Hide');
     expect(document.querySelector('.lk-changes-more')).toBeNull(); // anchored: it stood above
+  });
+  it('a heading before the first name under it, one block to a name, names in one line, a sentence before and now, and the other pages named', async () => {
+    const things = [
+      { op: 'add', page: 'npcs', head: 'Elders', lines: [] }, { op: 'add', page: 'npcs', head: 'Elders', name: 'Ada', lines: [{ now: 'Smith' }] },
+      { op: 'change', page: 'npcs', name: 'Bo', lines: [{ label: 'Ties', was: 'Ada' }, { label: 'Ties', was: 'Cy' }] }, { op: 'change', page: 'npcs', name: 'Bo', also: ['overview', 'power'], lines: [{ was: 'Safe.', now: 'Dangerous.' }] },
+      { op: 'change', page: 'npcs', head: 'NPCs', also: ['power'], lines: [{ now: 'New.' }] },
+    ];
+    await draw({ save: save() }, [entry(at(2, 1, 1), [add('person', 'Ada')], { more: { changed: [{ page: 'npcs', n: 4 }] }, things })]);
+    await pick('Show');
+    expect([...document.querySelectorAll('.lk-changes-more p')].map((p) => p.textContent)).toEqual(['Elders: Ada Added', 'Smith',
+      'Bo', 'Ties, removed: Ada, Cy', 'Before: Safe.', 'Now: Dangerous. Also on Overview and Power', 'Also on Power', 'Added: New.']);
+  });
+  it('the other page behind the line it prints, one label over several lines, a label that changed, a name that changed, and what is missing', async () => {
+    const things = [
+      { op: 'change', page: 'economics', head: 'Power of trade', lines: [{ was: 'Trade', now: 'Power of trade' }, { label: 'Food', was: 'Secure', now: 'Low', also: ['power'] }, { was: 'Outputs', now: 'Normally yields', said: 'Honey, Wax' }] },
+      { op: 'change', page: 'crisis', name: 'Famine', lines: [{ label: 'Stakes', was: 'The Artisans gain: they sell' }, { label: 'Stakes', was: 'Religion loses: it gives' }, { label: 'Usual in a city, missing here', now: 'Information.' }, { was: 'Ada, the smith', now: 'Bo, the miller' }, { label: 'Stakes', was: 'The Manor is split: it gives', now: 'The Quiet Hands are split: they give' }] },
+      { op: 'change', page: 'crisis', name: 'The well is dry this year.', lines: [{ was: 'The well is low this year.', now: 'The well is dry this year.', also: ['power'] }] },
+    ];
+    await draw({ save: save() }, [entry(at(2, 1, 1), [add('person', 'Ada')], { more: { changed: [{ page: 'crisis', n: 4 }] }, things })]);
+    await pick('Show');
+    expect([...document.querySelectorAll('.lk-changes-more p')].map((p) => p.textContent)).toEqual(['Famine', 'Stakes, removed:', 'The Artisans gain: they sell', 'Religion loses: it gives', 'Added: Usual in a city, missing here: Information.', 'Before: Ada, the smith', 'Now: Bo, the miller', 'Stakes:', 'Before: The Manor is split: it gives', 'Now: The Quiet Hands are split: they give',
+      'The well is dry this year. Also on Power', 'Before: The well is low this year.',
+      'Trade, now Power of trade', 'Food: Secure, now Low, also on Power', 'Outputs, now Normally yields: Honey, Wax']);
   });
   it('what it opens to could not be read: it says so and reads it when asked again', async () => {
     await draw({ save: save() });
@@ -253,7 +276,7 @@ describe('the sentences, letter for letter', () => {
     ['Added a rumour.', [p('add', 'rumour', { n: 1 })]], ['Changed a rumour.', [p('change', 'rumour', { n: 1 })]], ['Removed a rumour.', [p('remove', 'rumour', { n: 1 })]],
     ['Removed the event The Great Fire.', [p('remove', 'event', { name: 'The Great Fire' })]], ['Removed the tension Crime wave.', [p('remove', 'tension', { name: 'Crime wave' })]],
     ['Changed the size from Village to City and the population from 90 to 9,000.', [p('change', 'population', { was: '90', name: '9,000' }), p('change', 'size', { was: 'Village', name: 'City' })]],
-    ['Added Iron ore deposits to the resources.', [add('resource', 'Iron ore deposits')]], ['Changed Iron ore deposits from available to depleted.', [p('change', 'resource', { name: 'Iron ore deposits', was: 'there', other: 'depleted' })]],
+    ['Added Iron ore deposits to the resources.', [add('resource', 'Iron ore deposits')]], ['Added Iron ore deposits to the resources, as abundant.', [add('resource', 'Iron ore deposits', { other: 'abundant' })]], ['Changed Iron ore deposits from available to depleted.', [p('change', 'resource', { name: 'Iron ore deposits', was: 'there', other: 'depleted' })]],
     ['Hid A, B and C from readers.', ['A', 'B', 'C'].map((name) => p('hide', 'eye', { name }))], ['Showed A to readers.', [p('show', 'eye', { name: 'A' })]],
     ['Hid Fridwald\u2019s secret from readers.', [p('hide', 'eye', { name: 'Fridwald', how: 'secret' })]], ['Hid a rumour from readers.', [p('hide', 'eye', { how: 'rumour' })]],
     ['Shared the settlement in the Gallery.', [p('add', 'share', { how: 'public' })]], ['Shared the settlement by private link.', [p('add', 'share', { how: 'private' })]],

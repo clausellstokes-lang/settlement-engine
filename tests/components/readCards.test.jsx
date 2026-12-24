@@ -67,7 +67,8 @@ function seen(/** @type {Element} */ el) {
   return squeeze((name?.textContent || '') + copy.textContent);
 }
 const NAME = '.lk-entry__name, .lk-crisis-event';
-const wordsOf = (/** @type {any} */ card) => squeeze(card.name + card.lines.map((/** @type {any} */ l) => `${l.label || ''}${l.words}`).join(''));
+/** A label over several lines is printed once and carried by each of them. */
+const wordsOf = (/** @type {any} */ card) => squeeze(card.name + card.lines.map((/** @type {any} */ l, /** @type {number} */ i) => `${l.label && l.label !== card.lines[i - 1]?.label ? l.label : ''}${l.words}`).join(''));
 const words = (/** @type {string} */ part, /** @type {any[]} */ field, /** @type {string} */ html) => ({ part, field, html, font: 'body', size: 'm', ink: 'ink' });
 
 const PAGE_OF = { person: 'npcs', institution: 'institutions', power: 'power', crisis: 'crisis', event: 'history', tension: 'history' };

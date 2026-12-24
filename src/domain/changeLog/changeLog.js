@@ -70,9 +70,10 @@ function readAct(raw) {
 /** @param {unknown} raw @returns {Line[]} */
 const readLine = (raw) => {
   if (!isRecord(raw)) return [];
-  const line = texts(raw, ['name', 'label', 'was', 'now']);
+  const line = texts(raw, ['name', 'label', 'was', 'now', 'said']);
+  const also = names(raw.also);
   if (!line.was && !line.now) return [];
-  return [/** @type {Line} */ ({ ...line, ...(raw.op === 'add' || raw.op === 'remove' ? { op: raw.op } : {}), ...(raw.own === true ? { own: true } : {}) })];
+  return [/** @type {Line} */ ({ ...line, ...(raw.op === 'add' || raw.op === 'remove' ? { op: raw.op } : {}), ...(raw.own === true ? { own: true } : {}), ...(also.length ? { also } : {}) })];
 };
 /** @param {unknown} raw @returns {Counts | null} */
 function readCounts(raw) {
@@ -98,7 +99,7 @@ export function readHead(raw) {
 export const readThings = (raw) => list(raw).flatMap((t) => {
   if (!isRecord(t) || !text(t.page) || !['add', 'remove', 'change'].includes(text(t.op))) return [];
   const also = names(t.also);
-  return [/** @type {Thing} */ ({ op: t.op, page: t.page, ...texts(t, ['head', 'name', 'id']), ...(t.own === true ? { own: true } : {}), ...(also.length ? { also } : {}), lines: list(t.lines).flatMap(readLine) })];
+  return [/** @type {Thing} */ ({ op: t.op, page: t.page, ...texts(t, ['head', 'over', 'name', 'id']), ...(t.own === true ? { own: true } : {}), ...(also.length ? { also } : {}), lines: list(t.lines).flatMap(readLine) })];
 });
 
 /** An entry as the table takes it. @param {Entry} entry */

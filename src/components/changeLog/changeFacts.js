@@ -115,7 +115,7 @@ function rumoursMoved(before, after) {
 const PERSON_LINES = Object.freeze([
   ['temperament:temperament', W.temperament, (_t, c) => text(c.personality?.dominant)],
   ['temperament:flaw', W.flaw, (_t, c) => text(c.personality?.flaw)],
-  ['goal:short', W.wantsNow, (t, c) => text(npcGoalShownOf(t, c).goal?.short)],
+  ['goal:short', 'Wants', (t, c) => text(npcGoalShownOf(t, c).goal?.short)],
   ['goal:long', W.wantsInLife, (t, c) => text(npcGoalShownOf(t, c).goal?.long)],
   ['secret', W.secretHead, (_t, c) => withStop(typeof c.secret === 'string' ? c.secret : text(c.secret?.what))],
   ['presentation', W.dealing, (_t, c) => text(c.presentation?.behaviour)],
@@ -264,9 +264,9 @@ function factsOfSteps(half, was, now) {
         const [there, state] = [`resource:${c.key}`, `state:${c.key}`];
         const thing = /** @type {const} */ ({ of: 'resource', name: resourceDisplayName(String(c.key)) });
         for (const key of [there, state]) acts.delete(key);
-        if (old === 'none' && held !== 'none') acts.set(there, { act: 'add', ...thing });
+        if (old === 'none' && held !== 'none') acts.set(there, { act: 'add', ...thing, ...(held === 'there' ? {} : { other: held }) });
         if (old !== 'none' && held === 'none') acts.set(there, { act: 'remove', ...thing });
-        if (held !== 'none' && held !== (old === 'none' ? 'there' : old)) acts.set(state, { act: 'change', ...thing, was: old === 'none' ? 'there' : old, other: held });
+        if (old !== 'none' && held !== 'none' && held !== old) acts.set(state, { act: 'change', ...thing, was: old, other: held });
         break;
       }
       default: break;
@@ -314,7 +314,7 @@ function factsOfSteps(half, was, now) {
       else own.push(...moved('Between', joined(was, first), joined(now, next)), ...moved(label, kind(was, first), kind(now, next)), ...wordsMoved(wordsOn(was, address(first)), wordsOn(now, address(next))));
     }
   }
-  if (landed) own.push({ now: 'Took the land\u2019s own resources.', op: 'add' });
+  if (landed) own.push({ now: 'Took the resources of the new land.', op: 'add' });
   if (half.steps.some((s) => s.change?.kind === 'edit-rumours')) {
     const told = rumoursMoved(half.before, half.after);
     for (const act of told.acts) acts.set(`rumour:${act.act}`, act);
@@ -387,7 +387,7 @@ const paragraphs = (/** @type {unknown} */ v) => String(v || '').split(/\n+/).ma
 /** What of the maker's notes differs, paragraph by paragraph. @param {any} was @param {any} now the pair of either side */
 export function notesMoved(was, now) {
   const fields = /** @type {Array<keyof typeof NOTE_LABELS>} */ (['dmNotes', 'aiGuidance']).filter((k) => String(was?.[k] || '') !== String(now?.[k] || ''));
-  return { fields, own: fields.flatMap((k) => linesMoved(paragraphs(was?.[k]), paragraphs(now?.[k])).map((l) => ({ ...(fields.length > 1 ? { name: NOTE_LABELS[k] } : {}), ...l }))) };
+  return { fields, own: fields.flatMap((k) => linesMoved(paragraphs(was?.[k]), paragraphs(now?.[k]), [], { whole: true }).map((l) => ({ ...(fields.length > 1 ? { name: NOTE_LABELS[k] } : {}), ...l }))) };
 }
 
 /** Where a card of each sort stands. */

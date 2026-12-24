@@ -82,7 +82,7 @@ function drawing(PastDossier, state) {
 /**
  * Everything the dossier prints of a state, page by page. @param {State} state @param {{ take?: (place: Element) => any }} [asked] `take`: another eye on the same drawn page, for a case @returns {Promise<Reading>}
  */
-export async function readDossier(state, { take = blocksRead } = {}) {
+export async function readDossier(state, { take = (place) => blocksRead(place, { spots: true }) } = {}) {
   // the words that come with modules of their own stand before the first page is drawn
   const [{ default: PastDossier }, , { townRumorsOf }] = await Promise.all([import('../dossier/PastDossier.jsx'), loadVoices(), import('../../domain/rumors/townRumors.js'), import('../../domain/rumors/rumorWords.js')]);
   // what the people say is held by the record once it is worked out: in a slot of its own, or it falls into the one of the first card that quotes someone
