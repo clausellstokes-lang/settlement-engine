@@ -417,7 +417,7 @@ registerStep('assembleSettlement', {
   settlement.conflicts = inAssemblySubstream(
     rng,
     'faction-conflicts',
-    () => generateConflicts(settlement.powerStructure?.factions || [], settlement.relationships || [], effectiveConfig, settlement.institutions || [], settlement.npcs || [], settlement.defenseProfile, settlement.powerStructure?.seat ?? null),
+    () => generateConflicts(settlement.powerStructure?.factions || [], settlement.relationships || [], effectiveConfig, settlement.institutions || [], settlement.npcs || [], settlement.defenseProfile, settlement.powerStructure?.seat ?? null, settlement.powerStructure?.factionRelationships || []),
   );
   if (settlement.powerStructure) {
     settlement.powerStructure = { ...settlement.powerStructure, conflicts: settlement.conflicts };

@@ -98,14 +98,12 @@ export const generateSafetyProfile = (config = {}, tier = 'town', institutions =
     tier === 'thorp'  ? 1.5 :
     tier === 'hamlet' ? 1.5 :
     tier === 'village'? 1.5 :
-    tier === 'town'   ? 0.9 :  // a clean town reads Moderate at the least unless almost nobody guards it
-    tier === 'city'   ? 0.5 : 0;
+    tier === 'town'   ? 0.3 : 0; // beside its court below
 
-  // For settlements with criminal orgs but formal courts: a part of its own beside the force
-  // A court system actively suppresses crime even if not eliminating it
-  const hasFormatLaw = inst.hasCourtSystem || inst.hasPrison;
-  const courtOrderBonus =
-    hasCriminalOrg && hasFormatLaw && tierAtLeast(tier, 'town') ? 0.6 : 0;
+  // THE HOUSES OF ORDER of a town or larger, a part of their own beside the force and wherever they stand: a court keeps most
+  // quarrels off the streets; a gaol, and a watch beside a garrison, a little more. A gang that moves in adds nothing.
+  const courtOrderBonus = !tierAtLeast(tier, 'town') ? 0
+    : (inst.hasCourtSystem ? 0.5 : 0) + (inst.hasPrison ? 0.1 : 0) + (inst.hasWatch && inst.hasGarrison ? 0.1 : 0);
 
   // Effective safety score used for label assignment: the neighbours and the courts count BESIDE the
   // force, never instead of it, so the word follows the place and not its size alone

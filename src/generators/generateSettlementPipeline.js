@@ -627,7 +627,7 @@ export function regenNPCsPipeline(settlement, handedConfig, options = {}) {
     // pairs take the generator's own twin below (withConflictRelations): every echo names a quarrel the record holds.
     const { conflicts, drawn: drawnQuarrels } = carryBornQuarrels(
       settlement.conflicts,
-      generateConflicts(settlement.powerStructure?.factions || [], finalRelationships, config, settlement.institutions || [], roster),
+      generateConflicts(settlement.powerStructure?.factions || [], finalRelationships, config, settlement.institutions || [], roster, null, null, settlement.powerStructure?.factionRelationships || []),
     );
     // ALLEGIANCE-CAR4 (A9, the design §2): the regenerated cast's goals, dealt over the FINAL roster and its ties on this
     // regen's own keyed family, as birth deals them (people/goals.js); a preserved keeper's goal is the user's and is kept.
