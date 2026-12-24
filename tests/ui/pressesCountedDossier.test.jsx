@@ -95,12 +95,15 @@ describe('Founding Worlds', () => {
 });
 
 describe('the lists of the Forge form', () => {
-  test.each([['institutions', InstitutionalGrid], ['services', ServicesTogglePanel], ['goods', TradeDynamicsPanel]])('%s: a change counts once until the next forge, as every other choice of the form', async (part, Panel) => {
-    act(() => { useStore.setState((s) => ({ config: { ...s.config, settType: 'town' } })); choicesForged(); });
-    render(<Panel />);
-    await press(screen.getByRole('button', { name: 'Force all' })); counted(['forge_form', 'change', { part }]);
-    await press(screen.getByRole('button', { name: /^Exclude all/ })); counted();
-    choicesForged();
-    await press(screen.getByRole('button', { name: /^Exclude all/ })); counted(['forge_form', 'change', { part }]);
+  test('institutions, services and exports: a change counts once until the next forge, as every other choice of the form', async () => {
+    for (const [part, Panel] of [['institutions', InstitutionalGrid], ['services', ServicesTogglePanel], ['goods', TradeDynamicsPanel]]) {
+      act(() => { useStore.setState((s) => ({ config: { ...s.config, settType: 'town' } })); choicesForged(); });
+      const { unmount } = render(<Panel />);
+      await press(screen.getByRole('button', { name: 'Force all' })); counted(['forge_form', 'change', { part }]);
+      await press(screen.getByRole('button', { name: /^Exclude all/ })); counted();
+      choicesForged();
+      await press(screen.getByRole('button', { name: /^Exclude all/ })); counted(['forge_form', 'change', { part }]);
+      unmount();
+    }
   });
 });
