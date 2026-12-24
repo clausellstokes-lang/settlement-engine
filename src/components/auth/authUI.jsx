@@ -4,7 +4,7 @@
  * Extracted verbatim from AuthModal so the modal and the dedicated
  * /signin · /register · /reset-password pages render byte-identical
  * controls from one source. No logic lives here — just inputs, buttons,
- * alerts, the OAuth button + brand glyphs, and the page shell chrome.
+ * alerts, the OAuth button, and the page shell chrome.
  */
 import { useState, useId } from 'react';
 import {
@@ -18,29 +18,7 @@ import { navigate } from '../../hooks/useRoute.js';
 import { viewToPath } from '../../lib/routes.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
-
-// ── OAuth brand glyphs ──────────────────────────────────────────────────────
-// Inline SVG (vs. a brand-icon package) to control bundle size — each glyph
-// is ~100 bytes. The `fill="#…"` attributes are brand colours on <path>, not
-// inline-style objects, so the visual-budget no-raw-color rule doesn't apply.
-export function GoogleGlyph() {
-  return (
-    <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
-      <path fill="#EA4335" d="M12 5c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 1.62 14.94.5 12 .5 7.31.5 3.26 3.19 1.28 7.07l3.66 2.84C5.93 7.04 8.7 5 12 5z"/>
-      <path fill="#4285F4" d="M23.5 12.28c0-.85-.08-1.67-.21-2.45H12v4.65h6.46c-.28 1.5-1.13 2.78-2.41 3.63l3.55 2.75c2.08-1.92 3.27-4.74 3.27-8.07z"/>
-      <path fill="#FBBC05" d="M4.95 14.09a7.66 7.66 0 0 1 0-4.18L1.28 7.07a11.5 11.5 0 0 0 0 9.86l3.67-2.84z"/>
-      <path fill="#34A853" d="M12 23.5c3.24 0 5.96-1.07 7.95-2.91l-3.55-2.75c-.98.66-2.24 1.05-4.4 1.05-3.3 0-6.07-2.04-7.05-4.91L1.28 16.93C3.26 20.81 7.31 23.5 12 23.5z"/>
-    </svg>
-  );
-}
-
-export function DiscordGlyph() {
-  return (
-    <svg viewBox="0 0 24 24" width="14" height="14" fill="#5865F2" aria-hidden="true">
-      <path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.06.06 0 0 0-.031-.03zM8.02 15.331c-1.183 0-2.157-1.085-2.157-2.42 0-1.333.956-2.418 2.157-2.418 1.21 0 2.176 1.094 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.974 0c-1.183 0-2.156-1.085-2.156-2.42 0-1.333.955-2.418 2.156-2.418 1.211 0 2.176 1.094 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
-    </svg>
-  );
-}
+import { MARKED_ACTION } from './providerMarks.jsx';
 
 export function OAuthButton({ glyph, label, onClick, disabled, soonNote }) {
   const mobile = useIsMobile();
@@ -52,7 +30,7 @@ export function OAuthButton({ glyph, label, onClick, disabled, soonNote }) {
       onClick={onClick}
       disabled={disabled}
       title={soonNote || `Continue with ${label}`}
-      icon={glyph}
+      style={MARKED_ACTION}
       trailingIcon={soonNote && (
         <span style={{
           fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 800, letterSpacing: '0.06em',
@@ -64,6 +42,8 @@ export function OAuthButton({ glyph, label, onClick, disabled, soonNote }) {
         </span>
       )}
     >
+      {/* the mark stands among the words: the shared Button's `icon` is drawn on the Realm map alone */}
+      {glyph}
       <span>Continue with {label}</span>
     </DSButton>
   );

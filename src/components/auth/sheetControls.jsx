@@ -17,12 +17,17 @@ import { useState, useId } from 'react';
 import DSButton from '../primitives/Button.jsx';
 import { t } from '../../copy/index.js';
 import { refusalCopy } from '../primitives/RefusalNotice.jsx';
+import { MARKED_ACTION } from './providerMarks.jsx';
 
 // THE BOXES AGAIN (FIXES 5, unit (SG); the owner's word of about 18:16 UTC on 2026-12-19, "Also revert the sign in back to
 // its boxes and regular buttons. That is the only place it's allowed to be geometric"): the corner is asked once more, so
 // the shared Button reads the sheet's actions as a look of their own and draws each as the box it drew before the blots
 // (its fill, its line and its words, the house's variant pairs). These actions stand inside the sign-in pop-up alone.
 const SHEET_ACTION = Object.freeze({ borderRadius: 0, fontSize: 14 });
+// "Sign in with Discord" and "Sign in with Google" carry the company's mark (the owner's word of 2026-12-24): the same box,
+// white behind the mark (providerMarks.jsx says why). The mark stands among the words, because the shared Button draws its
+// `icon` on the Realm map alone.
+const SHEET_MARKED = Object.freeze({ ...SHEET_ACTION, ...MARKED_ACTION });
 const QUIET_REVEAL = Object.freeze({ color: 'var(--oc-ink-secondary)', fontWeight: 600 });
 
 /**
@@ -145,9 +150,9 @@ export function SheetOAuthButton({ glyph, label, onClick, disabled }) {
       fullWidth
       onClick={onClick}
       disabled={disabled}
-      icon={glyph}
-      style={SHEET_ACTION}
+      style={SHEET_MARKED}
     >
+      {glyph}
       <span>Sign in with {label}</span>
     </DSButton>
   );

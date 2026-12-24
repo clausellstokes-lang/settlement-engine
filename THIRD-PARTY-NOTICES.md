@@ -691,6 +691,7 @@ including the part of it we cannot account for.
 | `backgrounds/**` — **the undocumented cohort** | 17 + 6 `.orig.jpg` | **7,413,151** | **UNKNOWN** | **Nothing.** They entered on 2026-06-05 with no statement in the commit, no embedded metadata, and no notice. `public/BACKGROUND.md` documents which page shows which painting and says nothing about where any of them came from |
 | `evolution/*.jpg` | 6 | 837,563 | **AI-generated** | five of the six carry a Google credit string in the file itself; `village.jpg` carries none |
 | `textures/paper-grain-*.png` | 2 | 6,019 | **ours** — seeded generator | `scripts/gen-paper-grain.mjs`, deterministic noise |
+| `signin/google-g.webp` | 1 | 7,336 | **Google LLC** — its "G" logo, a trademark | Google's published logo file for its sign-in button, at half its size and otherwise unchanged; used only to mark "Sign in with Google". Discord's symbol beside "Sign in with Discord" is drawn in the page itself from Discord's published file, a trademark of Discord Inc., used only for that |
 | `public/` root — icons, OG images, sitemap, robots, and the status and notices pages | 12 | 213,273 | **ours** | `scripts/gen-organic-logo.mjs` (byte-goldened) for the imagery; the rest is authored here |
 
 **The gap this section exists to state plainly.** 7,413,151 bytes of page
