@@ -10,6 +10,8 @@ import { flushSync } from 'react-dom';
 import { cleanup, render } from '@testing-library/react';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 
+vi.unmock('../../src/domain/display/townPrinted.js'); // the letters as the site prints them, on both
+
 vi.mock('../../src/store/index.js', async () => {
   const { create } = await import('zustand');
   const useStore = create(() => ({ savedSettlements: [], campaigns: [], auth: { user: { id: 'u' }, tier: 'premium' }, focusedEntity: null, customContent: {} }));
@@ -81,6 +83,13 @@ const PAGES = [
   ['tension', (s) => <HistoryTab settlement={s} />, (s) => (printRecordOf(s, { audience: 'owner' }).history?.currentTensions || []).map((/** @type {any} */ e) => ({ of: 'tension', key: CARD_KINDS.tension.idOf(e) }))],
 ];
 
+/** A town's whole dossier, read once for every kind of card. @type {Map<any, ReturnType<typeof readDossier>>} */
+const READ = new Map();
+const readingOf = (/** @type {any} */ town, /** @type {any} */ edits) => {
+  if (!READ.has(town)) READ.set(town, readDossier({ settlement: town, dossierEdits: edits, aiData: {} }));
+  return /** @type {ReturnType<typeof readDossier>} */ (READ.get(town));
+};
+
 describe('the card read and the printed one hold the same words', () => {
   for (const [of, tab, cardsOf] of PAGES) {
     it(`every ${of}`, async () => {
@@ -89,7 +98,9 @@ describe('the card read and the printed one hold the same words', () => {
         const s = withHistoryShown(town);
         const edits = readEdits(s.powerStructure.factions.map((/** @type {any} */ f) => words(String(cardPartAddress('faction', f)), ['desc'], 'Mine, <b>in my own hand</b>.')));
         const cards = cardsOf(s);
-        const { pages: [read] } = await readDossier({ settlement: town, dossierEdits: edits, aiData: {} }, { pages: [PAGE_OF[/** @type {keyof typeof PAGE_OF} */ (of)]] });
+        const { pages } = await readingOf(town, edits);
+        const read = /** @type {any} */ (pages.find((p) => p.id === PAGE_OF[/** @type {keyof typeof PAGE_OF} */ (of)]));
+        expect(read?.failed ? 'failed' : 'read').toBe('read');
         const kept = read.blocks.filter((/** @type {any} */ b) => b.name && b.head === (HEAD_OF[of] ?? b.head));
         const root = page(s, edits, tab(s));
         root.querySelectorAll('details').forEach((d) => { d.open = true; });
