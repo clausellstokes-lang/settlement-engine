@@ -63,6 +63,8 @@ export function statusLine(body) {
 
 /** A failed act: what was thrown goes to the log, and the site's own line to the page (NEW WORDS 13, row 908). */
 const logged = (what, e) => console.error(`Support tickets, ${what}:`, e);
+/** Whether the server refused a ticket or a reply for its hour's limit (account-actions, 429): "Try again." would fail for an hour. */
+const tooMany = (e) => e?.context?.status === 429;
 /** As the box draws them: General first (the starting choice), A to Z by the words printed, Other last (LISTS 156). */
 const CATEGORIES_DRAWN = ['general', ...orderByName(CATEGORIES.filter((c) => c !== 'general' && c !== 'other'), (c) => CATEGORY_LABEL[c]), 'other'];
 
@@ -218,7 +220,7 @@ export default function AccountTickets({ operatorMessage = null }) {
       await loadTickets();
     } catch (e) {
       logged('create', e); if (!sent) usedTool('support', 'failed');
-      setError(t('errors.ticketCreateFail'));
+      setError(t(tooMany(e) ? 'errors.ticketCreateTooMany' : 'errors.ticketCreateFail'));
     } finally {
       setCreating(false);
     }
@@ -232,7 +234,7 @@ export default function AccountTickets({ operatorMessage = null }) {
       setReplyBody('');
     } catch (e) {
       logged('reply', e); usedTool('support', 'failed');
-      setError(t('errors.ticketReplyFail'));
+      setError(t(tooMany(e) ? 'errors.ticketReplyTooMany' : 'errors.ticketReplyFail'));
       setReplying(false);
       return;
     }

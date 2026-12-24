@@ -14,7 +14,7 @@ import { personOf } from '../new/tabs/peopleView.js';
 import { cardFirstOfWeights } from '../../domain/display/cardStandingRead.js';
 import { powerNameWithArticle } from '../../data/people/powerSentenceName.js';
 import { orderByName } from '../../design/organic/lookOrder.js';
-import { npcGoalShownOf } from '../../domain/display/npcInteriorityRead.js';
+import { npcGoalShownOf } from '../../domain/display/npcInteriorityRead.js'; import { dealingShown } from '../../domain/display/dealingShown.js';
 import { curly, withStop } from '../../domain/display/townText.js'; import { townPrinted } from '../../domain/display/townPrinted.js';
 import { TOWN_PAGE_WORDS as W, kindLines, namesEnd, refusalLine, personPartLine, newPersonLine, deleteQuestion, deletedOnSaveLine } from '../../copy/townPages.js';
 import { housesAndFabricOf } from '../new/tabs/institutionsView.js';
@@ -213,7 +213,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
       if (key === 'presentation') {
         // HOW THEY DEAL (row 434): read by its line, pressed by its row's own key; one choice for one printed line, the one in use before the rest
         const lineOf = (/** @type {string} */ o) => String(rowOf.get(o)?.behaviour || '');
-        const now = String(card.presentation?.behaviour || '');
+        const now = dealingShown(card, shownTown);
         stands = lineOf(listed.current) === now ? listed.current : ready.find((/** @type {string} */ o) => lineOf(o) === now) ?? null;
         const all = ready;
         ready = all.filter((/** @type {string} */ o, /** @type {number} */ i) => lineOf(o) && (o === stands || (lineOf(o) !== now && all.findIndex((/** @type {string} */ x) => lineOf(x) === lineOf(o)) === i)));
@@ -243,7 +243,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
     if (goalPart) return String(npcGoalShownOf(shownTown, card).goal?.[goalPart] || '');
     if (key === 'secret') return withStop(secretWordsOf(card)); // stored without its full stop, printed with it, as on their entry
     if (key === 'constraint' && older !== null) return older;
-    if (key === 'presentation') return String(card.presentation?.behaviour || '');
+    if (key === 'presentation') return dealingShown(card, shownTown);
     return String(listed.current || '');
   };
   // THE LEAVE GUARD: while a step is taken and not saved, or a line is being written, the site's own navigation asks once

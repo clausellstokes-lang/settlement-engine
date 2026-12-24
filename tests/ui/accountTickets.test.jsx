@@ -71,6 +71,9 @@ describe('A5 — Account Support section (FAQ-first + tickets)', () => {
     // "Your tickets" comes after the FAQ in document order.
     const faqHeading = screen.getByText(/frequently asked questions/i);
     const yourTickets = screen.getByText('Your tickets');
+    // What every account asks stands before what only a buyer does.
+    const asked = [...document.querySelectorAll('button[aria-expanded]')].map((b) => b.textContent.replace(/^\W+/, ''));
+    expect(asked.slice(0, 2)).toEqual(['Is my settlement private when I save it?', 'Does SettlementForge use AI to write my settlement?']);
     // compareDocumentPosition: FOLLOWING (4) means yourTickets is after faqHeading.
     expect(faqHeading.compareDocumentPosition(yourTickets) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
@@ -217,6 +220,33 @@ describe('a failed act prints the page\'s own line, never the program\'s words',
     fireEvent.change(screen.getByLabelText('Message'), { target: { value: 'There' } });
     fireEvent.click(screen.getByRole('button', { name: 'Create ticket' }));
     await said('Your ticket was not created. Try again.');
+  });
+});
+
+// The hour's limit (20 messages) is told as it is: "Try again." would fail for an hour.
+describe('the hour\'s limit is said as the limit', () => {
+  const LIMIT = Object.assign(new Error('Edge Function returned a non-2xx status code'), { context: { status: 429 } });
+  const limited = (action) => invoke.mockImplementation(async (fn, args) => (args.body.action === action
+    ? { data: null, error: LIMIT } : routeInvoke()(fn, args)));
+  beforeEach(() => { vi.spyOn(console, 'error').mockImplementation(() => {}); });
+  afterEach(() => { vi.restoreAllMocks(); });
+
+  test('a new ticket, and a reply', async () => {
+    const Section = await importSection();
+    limited('create_ticket');
+    const { unmount } = render(<Section />);
+    fireEvent.click(screen.getByRole('button', { name: 'New ticket' }));
+    fireEvent.change(screen.getByLabelText('Subject'), { target: { value: 'Hi' } });
+    fireEvent.change(screen.getByLabelText('Message'), { target: { value: 'There' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Create ticket' }));
+    expect((await screen.findByRole('alert')).textContent).toBe('Your ticket was not created: too many messages this hour. Try again later.');
+    unmount();
+    limited('reply_ticket');
+    render(<Section />);
+    fireEvent.click(await screen.findByText('My town vanished'));
+    fireEvent.change(await screen.findByLabelText('Your reply'), { target: { value: 'Hello' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Reply' }));
+    expect((await screen.findByRole('alert')).textContent).toBe('Your reply was not sent: too many messages this hour. Try again later.');
   });
 });
 

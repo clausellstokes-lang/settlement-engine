@@ -4,6 +4,7 @@ import { TERRAINS, CHOSEN_CULTURES as CANONICAL_CULTURES } from '../../domain/wo
 import { CULTURE_PROFILES } from '../../domain/cultureProfiles.js';
 import { TERRAIN_LABELS } from '../../config/tierFacts.js';
 import { formatCount } from '../../domain/formatNumber.js';
+import { orderByName } from '../../design/organic/lookOrder.js';
 
 // Facet vocabularies aligned to what the engine ACTUALLY persists AND what the
 // server list RPC filters on (migration 063/071). 'capital' is dropped — the
@@ -40,6 +41,8 @@ export const REPORT_REASON_OPTIONS = [
   ['copyright', 'Copyright concern'],
   ['other', 'Something else'],
 ];
+/** As both report forms draw them: A to Z by the words printed, "Something else" last (LISTS 137). A form opens on its own reason, by its key. */
+export const REPORT_REASONS_DRAWN = [...orderByName(REPORT_REASON_OPTIONS.filter(([id]) => id !== 'other'), ([, label]) => label), ...REPORT_REASON_OPTIONS.filter(([id]) => id === 'other')];
 
 export const GALLERY_RESPONSIVE_CSS = `
   .gallery-main-layout {

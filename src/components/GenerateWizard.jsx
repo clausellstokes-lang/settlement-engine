@@ -607,7 +607,7 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
               the re-roll error line uses; the toolbar's own box is the dark arrow
               band, where a clerk's note (ink on no wash) would not be readable. */}
           <RefusalNotice refusal={raisedHere(lastRefusal, REFUSAL_SURFACES.GENERATE_WIZARD) ? lastRefusal : null} style={{ maxWidth: PAGE_MAX, margin: '0 auto', width: '100%' }} />
-          {leaveQuestion && <div style={{ maxWidth: PAGE_MAX, margin: '0 auto', width: '100%' }}>{leaveQuestion}</div>}
+          {leaveQuestion && <div className="lk-question-on-sheet" style={{ maxWidth: PAGE_MAX, margin: '0 auto', width: '100%' }}>{leaveQuestion}</div>}
 
           <Suspense fallback={<div style={{ padding: 40, textAlign: 'center', color: MUTED, fontFamily: sans }}>Opening the settlement…</div>}>
             {/* P139 — cap the dossier body to the shared page width so it

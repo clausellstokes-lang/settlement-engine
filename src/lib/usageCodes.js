@@ -42,7 +42,7 @@ export const USAGE_CODES = Object.freeze({
         edit_phase: 'Change of phase, while editing', edit_session: 'Session mode, while editing', edit_export: 'Export, while editing', edit_buy: 'Buy, while editing',
         remove_narration: 'Remove narration', marks: 'Hide marks or Show marks', undo: 'Undo or Redo',
         ek_page_save: 'Save, on an editing page', ek_page_cancel: 'Cancel, on an editing page', town_page_save: 'Save, on an Add or Change page', town_page_cancel: 'Cancel, on an Add or Change page',
-        town_add_institution: 'Change institutions', town_add_trade: 'Change trade', town_add_crisis: 'Change crises', town_add_person: 'Add NPC',
+        town_add_institution: 'Change institutions', town_add_trade: 'Change trade goods', town_add_crisis: 'Change crises', town_add_person: 'Add NPC',
         town_add_rumours_add: 'Add rumour', town_add_powers: 'Change powers', town_add_place: 'Change settlement', town_add_resources: 'Change resources',
         ms_share: 'Share or Update', ms_stop: 'Stop sharing', ms_preview: 'Preview as reader',
         version_preview: 'Preview, on Versions', version_take: 'Take a snapshot', version_exit: 'Exit preview, of a version', version_restore: 'Restore',
@@ -60,7 +60,7 @@ export const USAGE_CODES = Object.freeze({
       name: 'Add and Change pages',
       acts: { open: 'Opened', save: 'Saved', cancel: 'Cancelled', name_rolled: 'Regenerate name', people_rolled: 'Regenerate population' },
       parts: {
-        institution: 'Change institutions', trade: 'Change trade', crisis: 'Change crises', person_new: 'Add NPC', person: 'NPC', rumour_new: 'Add rumour', rumour: 'Rumour',
+        institution: 'Change institutions', trade: 'Change trade goods', crisis: 'Change crises', person_new: 'Add NPC', person: 'NPC', rumour_new: 'Add rumour', rumour: 'Rumour',
         powers: 'Change powers', backs: 'Backs', place: 'Change settlement', resources: 'Change resources', other: 'Something else',
       },
     },
@@ -111,7 +111,7 @@ export const USAGE_CODES = Object.freeze({
         go: 'Went to the card an entry names',
       },
       parts: {
-        settlement: 'Settlement', institutions: 'Institutions', goods: 'Trade goods', crises: 'Crises', powers: 'Powers', people: 'People', history: 'History', texts: 'Texts',
+        settlement: 'Settlement', institutions: 'Institutions', goods: 'Trade goods', crises: 'Crises', powers: 'Powers', people: 'NPCs', history: 'History', texts: 'Texts',
         sharing: 'Sharing', versions: 'Versions', other: 'Something else',
       },
     },

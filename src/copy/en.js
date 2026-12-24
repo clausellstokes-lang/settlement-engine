@@ -1117,6 +1117,8 @@ export const en = Object.freeze({
     ticketLoadFail: 'This ticket did not load. Go back to tickets and open it again.',
     ticketCreateFail: 'Your ticket was not created. Try again.',
     ticketReplyFail: 'Your reply was not sent. Try again.',
+    ticketCreateTooMany: 'Your ticket was not created: too many messages this hour. Try again later.',
+    ticketReplyTooMany: 'Your reply was not sent: too many messages this hour. Try again later.',
     deletionSendFail: 'Your deletion request was not sent, and you are still signed in. Try again, or write to Support.',
     autoReloadSaveFail: 'Your auto-reload settings were not saved. Try again.',
     usageLoadFail: 'Your usage did not load. Reload the page.',

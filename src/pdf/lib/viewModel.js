@@ -822,8 +822,8 @@ function npcsSlice(active) {
       temperament: p && typeof p === 'object' ? p.dominant || null : null,
       flaw: p && typeof p === 'object' ? p.flaw || null : null,
       motivation: motivationStr,
-      // WIRING W3 C9 (R-W6): how the face deals with strangers, the birth-drawn `presentation.behaviour`.
-      dealing: typeof n?.presentation?.behaviour === 'string' ? n.presentation.behaviour.trim() || null : null,
+      // WIRING W3 C9 (R-W6): how the face deals with strangers, the birth-drawn `presentation.behaviour`, as the page reads it.
+      dealing: dealingShown(n, s) || null,
       secrets: cleanSecrets,
       plotHooks: cleanHooks(n?.plotHooks),
       // THE PEOPLE CAR (PEOPLE-4 TIES, R-P7): the card's OWN directed tie first, then the ties
@@ -1058,3 +1058,4 @@ function tiesInOrder(ties) {
   return [...run(ties.filter((t) => t.direction === 'own')), ...run(ties.filter((t) => t.direction !== 'own'))];
 }
 import { pricedText } from '../../domain/display/priceLines.js'; // at the end, so no cited line moves
+import { dealingShown } from '../../domain/display/dealingShown.js';
