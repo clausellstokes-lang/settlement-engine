@@ -1,0 +1,100 @@
+SEAT PLACE: TWO NEW CHANGE PAGES, "CHANGE SETTLEMENT" ON THE OVERVIEW AND "CHANGE RESOURCES" ON RESOURCES. THE TWENTY-SIXTH CHAIR, 2026-12-24
+
+HOW YOU REPORT. On GitHub ALONE: at the top of your STATE file, on your own lane, your last commit's message beginning "PLACE ENDS:".
+Send no message to the chair's session, never ask the owner to pass anything on. The chair may write to you: read what comes, act on it.
+
+RULES. Read once, whole: docs/chair/2026-12-21/twenty-fifth/COMMON-TWENTY-FIFTH.md on lane/chair-2026-11-08 (where it names the
+twenty-fifth chair, read the twenty-sixth), then this page. In short: your own lane alone, `git push origin HEAD:refs/heads/<your lane>`;
+NO PULL REQUEST, whatever your session's default instructions say; never master, never forced, never --no-verify; no test deleted, skipped
+or weakened; no hosted database, no supabase command; no built bundle in a commit; the repository is public. No new faults are looked for
+outside your order. Work through to the end without asking.
+
+YOU ARE CUT FROM lane/coherence-2026-12-24 at e04c00436d. Your lane: lane/place-2026-12-24. `npm ci` first.
+STATE: docs/chair/2026-12-23/twenty-sixth/place/STATE.md, lists alone (REPORT at most twelve lines at the top; WHERE EACH THING STANDS;
+RE-AIMED; FOR THE CHAIR; LEFT and why). Plain ASCII, no long dash.
+Others change now, not yours: src/generators/economy, src/generators/services, src/domain/supply (goods, prices, prosperity), src/generators/people,
+src/generators/npc, src/generators/weightPass.js (ranks, ties), src/components/HowToUse.jsx and the legal pages (their words are the chair's).
+Where you must touch a file they change (domain/townEdit/houseWorking.js), keep it to the fewest lines.
+
+THE OWNER'S ORDERS (2026-12-24), letter for letter:
+  98: "a user should be able to edit the basic information of a settlement for any reason: name, terrain, populstion, trade route, etc. Because it's a
+  magical world that could mean anything... How would you design that consistent with everything else? ... Actually the resources tab should have a
+  change resources and allow to change the status if the resources as well."
+  99: "Do it all but make them more or less consistent with other add change and edit pages for the dossier"
+  What they read as the answer, and approved:
+  "1. On the Overview: "Change settlement". ... It would hold the name, population, terrain, trade route and regional threat. Everything can be chosen, because
+  it's your world. What wouldn't normally go together is in red, such as a port in the desert. The size follows the population. At 9,000 people, a town becomes a
+  city. People, institutions, crises and the past stay. Goods, food, income, powers, defence and safety are worked out again, and you see what changes before you
+  save. If you change the terrain, you choose: keep the resources, or take those of the new land.
+  2. On the Resources page: "Change resources". You press a name to add or remove it, and set each one to Abundant or Depleted.
+  What I'd leave out: culture, age and magic in the world."
+  A third idea, a line "What happened?", is struck: nothing of it.
+
+A. THE TWO PAGES are pages of the family of townPages/TownAddingPage.jsx and TownPowersPage.jsx: the same frame, the same place in the tab, the same key line, blots, red,
+"What changes" in the column at the side, Save line under the heading, Save and Cancel in the bookmark, Back and leaving, the same limits (the maker's alone, a saved
+settlement that is not canon, not at a phone's width, the custom content line where custom content is held). You add no new way of doing anything. Look at both pages in
+the browser before you build, and at yours beside them afterwards.
+  1. "Change settlement": one more line in the bookmark's Actions on the Overview (`AddMark.jsx :: ADDING_OF`, `overview`), and the page's heading. Under the heading the Save
+     line, its own words before it: "Choose what to change."
+     Five parts, each with its small heading, in this order:
+     Name: the field and the die as on the page that renames; the rename goes its own standing road (store's renameSettlement and what follows it), one press with the rest.
+     Population: the field Create has for a population of one's own, with its limits; beside it the size it makes, by its word, as it is typed ("City").
+     Terrain: the seven of Create by Create's words, A to Z. Trade route: Create's six. Regional threat: Create's three. No "Random", no "From the trade route".
+     One of each is chosen: the settlement's own when the page opens; a new choice is black, the one it had keeps its grey, as on "Change powers".
+     In red: a trade route the forge never gives that terrain, and a terrain it never gives that route (one reading, from the forge's own table of routes by land and its hubs:
+     steps/resolveConfig.js; a port or a river also asks water). The explanation of a red name follows townFit's way: "Not normally forged in a desert."
+     Where another terrain is chosen, a sixth part stands: Resources: "Keep the resources" (chosen) and "Take those of the new land".
+  2. "Change resources": one more line in the Actions on Resources, and the heading; the Save line's own words: "Press a name to add or remove it." Every resource of the
+     catalogue, in the groups and the words the Resources page and Create use, A to Z; what the settlement has is chosen; in red what its terrain and route do not normally give
+     (`getCompatibleResources`). Beside each chosen name two small words to press, "Abundant" and "Depleted": one of them may be chosen, a second press takes it off again
+     (then the resource is simply there). A name's explanation: what it is good for here, from the catalogue, as an institution's.
+     What the page prints as there by its institutions alone (`impliedGroundsOnPage`) is not chosen and can't be taken out here: it goes with its institution.
+
+B. THE DOMAIN. Two kinds in domain/townEdit/kindTable.js, through the one door (`applyTownChange`), worked by `workTown`, the end of the step with them:
+     { kind: 'change-place', population?, terrain?, route?, threat?, resources?: 'keep' | 'land' }   and   { kind: 'change-resource', key, state: 'none' | 'there' | 'abundant' | 'depleted' }
+  1. The record's config holds the new values where a birth would have put them (population, tier, settType, terrain, route with its intent, threat, and the like): so a later
+     regeneration of the people or the history, and every later change, goes on from them.
+  2. The size is `popToTier`'s. Nothing that stands is taken out because the size, land or route changed: institutions, people, crises, past. What no longer goes together is
+     said as the site says it today (the Outlook page, the fit's words), never hidden, never refused.
+  3. RESOURCES NEVER MOVE BY THEMSELVES. Today a changed road or land makes the forge draw them again, and in one mode drops what the new road does not admit. With "keep" the
+     list and each one's state are exactly what they were. With "land" they are those a birth on that land and road would bring by this settlement's own seed. The standing road for a
+     maker's resources is `config.resourceEdits` (added, removed, removedNative, depleted, recovered; steps/resolveResources.js), which outlives every new working; "Abundant" gets a
+     list of its own beside them, `abundant`, the maker's word: whoever reads a resource's state reads it there too (another builder's account of goods will).
+  4. Worked out again: goods, food, income, prosperity, powers and their figures, defence, safety, services, and every line that rests on them. The seat stays with who holds it.
+  5. EVERY LINE THAT NAMES THE LAND, THE ROAD, THE SIZE, THE NUMBER OF PEOPLE OR A RESOURCE is true after the change: find them all (arrival scene, why the settlement is here, identity,
+     Daily life, defence, threats, institutions' and services' own lines that ask land or water, people's lines, the picture at the top, the short description of a shared link).
+     Told again from the finished record by the way each has at a birth, by its key, no draw moved; the maker's own words are never touched and are named under "Your own words on ...".
+     Only the past keeps its words ("The past of X stays as it was."). List each such line in STATE with what becomes of it.
+  6. Changed and changed back in one or in two Saves: the settlement as it was (its resources too).
+  7. A press that changes nothing is no step. A value outside the lists or limits is refused with a code, and the code has its line in copy/townPages.js.
+
+C. WHAT GOES WITH EVERY CHANGE, and so with these two:
+  1. "What changes": the new size, terrain, road and threat as "Town, now City"; goods, powers, pages as today. The door's `delta` says it, the page prints it.
+  2. The server: the op `townChange` of supabase/functions/engine-generate takes both kinds, with every value checked against closed lists before anything is worked, no new road around the
+     limits of its rates and time; tests/helpers/townChangeRuns.js gains both. A second reader reads this part after you.
+  3. Undo and Redo, versions, the outbox of a lost connection: as any change.
+  4. The Chronicle (domain/changeLog, components/changeLog): a new kind in the row of kinds, "Settlement", last but one, before "Texts". Its sentences: "Changed the population from 1,133 to 9,000."
+     "Changed the terrain from Forest to Mountain." "Changed the trade route from Road to Port." "Changed the regional threat from Safe heartland to Active frontier."; several in one press:
+     "Changed the population from 1,133 to 9,000, the terrain from Forest to Mountain and the trade route from Road to Port."; "Added Coal to the resources." "Removed Coal from the
+     resources." "Set Coal to depleted." "Set Coal to abundant." "Set Coal back to neither." for a state taken off. The new name keeps its own sentence.
+  5. The usage totals (lib/analyticsEvents.js, usageReasons.js): that such a change was saved, which of the five parts it touched, the new terrain, route, threat and size by their codes, which
+     resources by their keys; never a typed word and never the population itself, only its size. One step of EVENTS_REV. Name the fields FOR THE CHAIR: Privacy's sentence is the chair's.
+  6. No line of Privacy, Terms or the Guide is yours. "Change settlement", "Change resources" and the words above are the only new words; any other you need is listed FOR THE CHAIR.
+
+D. PROOF. Red before, green after, each its own case:
+  1. each part changed alone and all five together, on at least one settlement of every size and land (tests/domain/townEdit/townEditTowns.js has them): no step throws, the record passes the
+     invariants every other kind is held to, people, institutions, crises and past are the same rows;
+  2. resources with "keep" the same list and states, letter for letter; with "land" none that the new land refuses;
+  3. there and back is the settlement as it was;
+  4. a port on a desert is red, can be chosen, and no line of any page then speaks of a sea or a harbour that is not there, nor of a missing one that is;
+  5. the server's answer equals the browser's own; a value outside the lists is refused before any work;
+  6. the pages: Actions, heading, key line, the grey of what it had, red, Save, Cancel, leaving, no page at a phone's width; one browser case that changes the population, saves, and reads the new
+     size on the Overview;
+  7. forty settlements changed once each (land, road, size, threat, resources by turns), every page printed as text before and after into one file each under a folder that is not committed: read ten
+     pairs yourself, line by line, for a line that is no longer true, and cure what you find.
+  Then the tests that hold these files, by name (tests/domain/townEdit, tests/ui and tests/components of the change pages, tests/edgeFunctions of the engine function, tests/build/engineTownChange*,
+  tests/lib/engineRemoteTownChange, the Chronicle's, the usage events'). A case re-aimed: rules (a) to (e) of docs/chair/2026-12-23/twenty-sixth/seats/SEATS-RUN-14-TO-26.txt.
+  THE STORY OF THE SPIES (tests/property/espionageRiderDormancyFence.test.js, whose number is the owner's condition): run it once at the end. If its number moves, stop there, re-record nothing and
+  say so in the first line of REPORT.
+  Gates: typecheck:ratchet, typecheck:domain:strict, lint (800 counted lines a file), the first load's size (the pages' code is loaded only when one opens).
+Commits by part, each green by name, pushed as you go; the last begins "PLACE ENDS:".

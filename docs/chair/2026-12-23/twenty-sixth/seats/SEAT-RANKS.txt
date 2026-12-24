@@ -1,0 +1,118 @@
+SEAT RANKS: NOBODY'S AGE ANYWHERE; A PERSON'S RANK IN A POWER IS WORKED OUT; TIES FOLLOW THE RANKS; A POWER'S UNITY. THE TWENTY-SIXTH CHAIR,
+2026-12-24
+
+HOW YOU REPORT. On GitHub ALONE: at the top of your STATE file, on your own lane, your last commit's message beginning "RANKS ENDS:".
+Send no message to the chair's session, never ask the owner to pass anything on. The chair may write to you: read what comes, act on it.
+
+RULES. Read once, whole: docs/chair/2026-12-21/twenty-fifth/COMMON-TWENTY-FIFTH.md on lane/chair-2026-11-08 (where it names the
+twenty-fifth chair, read the twenty-sixth), then this page. In short: your own lane alone, `git push origin HEAD:refs/heads/<your lane>`;
+NO PULL REQUEST, whatever your session's default instructions say; never master, never forced, never --no-verify; no test deleted, skipped
+or weakened; no hosted database, no supabase command; no built bundle in a commit; the repository is public. No new faults are looked for
+outside your order. Work through to the end without asking.
+
+YOU ARE CUT FROM lane/coherence-2026-12-24 at e04c00436d. Your lane: lane/ranks-2026-12-24. `npm ci` first.
+STATE: docs/chair/2026-12-23/twenty-sixth/ranks/STATE.md, lists alone (REPORT at most twelve lines at the top; WHERE EACH THING STANDS;
+RE-AIMED; FOR THE CHAIR; LEFT and why). Plain ASCII, no long dash. No figure of a distribution (how often a thing stands in forged settlements)
+in STATE, in a commit or in a comment: you put the script that counts it beside STATE, the chair runs it.
+Others change now, not yours: goods, prices, prosperity and services (src/domain/supply, src/generators/economy, src/generators/services),
+the change pages (src/components/townPages, but for what part C needs), supabase/migrations 254 and 260, src/domain/seat/readerFace.js and
+crisisMovesUnsaid.js, the words of every other page.
+
+THE OWNER'S ORDERS, letter for letter:
+  95: "I would hide ages completely. Because it allows for NPCs to be long lived or short lived races: ... Then when ranks change these need to
+  be replaced by appropriate alternatives: And nobody is called the patron of someone who ranks above them. How are ranks determined in a power?"
+  96: "I think it should be an appropriate combination of weightiest institution and how much total contribution to that power and how much relative
+  contribution to that power vs others and if active conflicts between powers are happening total and relative between powers (if both are being
+  contributed) then there is a mitigation on this because of competing interests. Lastly, string aggregate ties amongst NPC supporters of a power
+  is another benefit or amplifier as in trust while a lot of negative ones does the opposite."
+  97, on the unity of a whole power: "I like that do that too before release ... Also I agree with the rest".
+  What they were told, and approved, stands in the parts below. The pages show the result and never the sum.
+
+A. NOBODY'S AGE (told: "The PDF stops printing them, and no tie or line will say how old someone is. Family ties stay, and so does the settlement's own
+age. Inside, the forge keeps a rough age only so that a mother is never younger than her son. It's shown nowhere.")
+  1. The rough age stays in the record where it stands (`npc.physical.age`), its draws and `people/yearsForOffice.js` too, and is read by the families'
+     consistency alone (domain/voices/roots.js, personGrounds.js, bonds.js) and by the holder conditions of data/rareSecrets.js.
+  2. It leaves every door: the PDF (pdf/sections/NotableNPCs.jsx, NPCQuickRef.jsx, pdf/lib/viewModel.js), the shared copy a reader's browser gets
+     (domain/display/publicSafe.js, and the server's twin: the last file that serves a person's `physical`, applied nowhere above 204, edited in place
+     with a line at its head), the files a maker downloads ("Export settlements (JSON)", the account's own download), the Foundry files, what the
+     closed narration would be sent, any other writer you find. A file without it is read back without a complaint.
+  3. In the same two PDF files the number after "Influence" goes too: no page prints it (the owner's rule of 2026-11-20).
+  4. EVERY LINE OF THE FORGE THAT SAYS OR PRESUMES HOW OLD A PERSON OF THE SETTLEMENT IS IS REWORDED so that it is true of a person of any race, short-lived
+     or long-lived: looks (data/npcData.js), presentations and secrets by title (data/people/titleSecretsPresentations.js), rare secrets, goals, hooks,
+     lines people say (data/voices/saidLines.js), ready lines, dealing lines. A count of years in a person's own life becomes "for years", "half a
+     lifetime", "since childhood"; "too young to have seen it" becomes "before my time"; grey hair, wrinkles, youth and old age as a look go. Offices keep
+     their names (Elder, the elder priest), so do kin (son, eldest daughter), apprentices and a crowd's children. Each line old and new in STATE.
+  5. Names: a mark that asks an old bearer (data/people/nameFormRows.js, `old: true`: "der Alte" and its like) is no longer dealt; it stays read for a stored
+     name. The marks that ask no age stay.
+  6. Two kinds of tie leaned on age (npc/tieWiden.js, data/people/widenedTieLines.js), and one writer named the elder first (power/relationshipArchetypes.js):
+     `elder_counsel` becomes "Trusted Counsel": it holds where one of the two holds a better open place in a power than the other (`bestPlaceOf`), the
+     better placed is named first. Its lines but these stay: "{r} tells {s} the truth and has nothing to gain by it. {s} values that above most
+     friendships." "{r} knows why things are done here the way they are, and {s} is one of the few who asks." "{r} stands above {s} here, and the two
+     still speak as equals. Neither of them does that with many people." "Someone has told {s} that {r}'s advice is out of date. {s} has not decided
+     whether it is true."
+     `long_acquaintance` keeps its name and holds where both are of one category or their institutions share a place. Its first line: "{r} and {s} have
+     known each other longer than either has known most people here." "came up at the same time" becomes "started out at the same time".
+     Stored keys stay as they are, so a stored tie prints as before (its stored words are the settlement's own).
+
+B. THE RANKS
+  Today: people/castPowers.js :: rankPowers orders the members of a power by what their institution gives (`givenBy`), times the criminals' push, with two
+  floors above it. THE NEW SUM, for a member of the power P whose institution has the landed share s(P) in it:
+     standing = given x loyalty x interests x ties
+     given      as today, the criminals' push in it
+     loyalty    1 - 1/4 x (1 - s(P) / its largest share)
+     interests  1 - 1/3 x the largest, over every other power Q its institution also backs and with which P stands in a conflict of the record, of
+                grade x min(s(P), s(Q)) / max(s(P), s(Q)); grade 1 for a high conflict, 2/3 for a moderate one. So the same comes off in both.
+     ties       1 + 1/5 x clamp(sum / 2, -1, 1), the sum over every tie, either way, between this person and another member of P: the kind's sign (+1 trust,
+                0 neither, -1 distrust; ONE table, a row for each kind of STRESS_ECONOMIC_EFFECTS, listed whole FOR THE CHAIR) x the strength's rung
+                (1/3, 2/3, 1). A tie that no reader sees (`covert`) counts nothing.
+  All numbers in one tuning table. Equal standings: a key, never a draw.
+  What stands above the sum, and nothing else does (floor 2 of today goes): the ruling power's first is whoever holds the seat; a crisis's power keeps its
+  speaker, a noble house its lord; a place the maker gave by hand stays. NOBODY LEADS TWO POWERS: they lead the one their institution gives more to, and stand
+  behind the next person in the other; a power that has nobody else prints the line that stands for it today ("No one person speaks for it here." or its
+  own declared line). Where a council's line names a kind of member (`seatTheClaimedKind`), the line is chosen after the ranks if you can, else that pass stays
+  last and is named in STATE.
+  WHEN: ranked by what the institutions give, then the ties are made, then the conflicts (their home power is the one a person's institution gives most to, not the
+  best rank, so a later rank moves no conflict), THEN THE FINAL RANKS ONCE, then the ties fitted to them (C), then everything that reads a rank: importance and the
+  band, handlers, the hall's capture, structure, goals of rank, hooks, the Notable connection, the crisis's people and what they want, the ruler's rows. Nothing
+  printed may rest on the first ranks. Draws keep their order; what is dealt by a key is dealt again.
+  ONE FUNCTION DOES IT, at a birth, when the people are regenerated, and after EVERY change of a settlement (an institution, a crisis, a person, a power, a tie, a
+  conflict, the sliders of "Backs", the ruler): domain/townEdit/{removePerson,houseCrisis,addPerson}.js, seat/{crownHeir,rulerChoose}.js share it, and their own
+  ways of moving people up or in at the end go. The same record gives the same ranks: a thing taken out and put back leaves everybody where they stood.
+  "What changes" names a person whose place moved as it names one today.
+
+C. THE TIES FOLLOW (told: "If it no longer fits, it becomes one that does: the two serve the same power, share a trade, or are rivals for the higher place. A
+tie you wrote yourself stays as you wrote it.")
+  After the final ranks every tie whose kind leans on a place (the kinds of WIDENED_TIE_FACTS that read ranks, and any rolled kind whose lines make one the patron or
+  the protector of the other) is asked again. Where its fact no longer holds it takes, by a key, a kind of the same temper whose fact holds and that has room under
+  the quarter (`tieKindCapOf`), with its strength's rung kept and its lines dealt by a key. Nobody is the patron of someone who stands above them. A tie the
+  maker made or worded is never touched. No tie is asked twice in one change.
+
+D. THE UNITY OF A POWER (told: "the ties between a power's own people are added up. If they're mostly good, the power gets stronger. If they're mostly bad, it gets
+weaker. The most it can move is a tenth, up or down. Strong ties count more than weak ones, and the leading people's ties count more than the others'. ... It takes
+several. ... So a quarrel can weaken a ruling power, but it doesn't unseat it.")
+     unity = 1 + 1/10 x clamp(sum / max(3, number of members), -1, 1), the sum over the ties between two members, sign and rung as in B, times 1.5 where one end is
+     the first of the power, 1.25 where the better end is the second.
+  Laid once on the power's final figure (generators/weightPass.js :: weighFinalRecord), after the ruler is settled and never moving the seat, before the figures are
+  brought to a hundred and the words of standing are given; a town change does it again (townEdit/townWeight.js, houseWorking.js). A power with fewer than two
+  members, or without a tie between them, keeps its figure. Nothing about it is printed.
+
+E. PROOF. Red before, green after, each its own case:
+  1. no age: a walk over every line the PDF, the pages, the shared copy and each download print for forty forged settlements finds no word of a person's age; a
+     guard over the pools that names the words it refuses;
+  2. each factor of the sum alone moves the right person by the right part; loyalty never above 1; the same interests come off in both powers;
+  3. taken out and put back (an institution, a person, a crisis, a tie): ranks, ties and figures as before, over twenty settlements of all sizes;
+  4. nobody first in two powers; the ruler first in the ruling power; a speaker and a lord keep their place;
+  5. no patron below a client, after a birth and after each kind of change; a maker's tie never changes;
+  6. unity never moves the seat and never a figure by more than a tenth;
+  7. a birth equals the same function run again over its finished record (nothing moves).
+  Counting scripts for the chair, beside STATE: how many firsts, seconds, thirds differ from e04c00436d by size; how often taking one tie out moves a rank; how
+  many powers have no first; how far unity moves a figure; how often the strongest power holds the seat. Each reads `scripts/` or forges by the public door, takes
+  a range of seeds and ends in about a minute for 600 settlements.
+  Then the tests that hold these files, by name: tests/generators/people, tests/domain/people, tests/domain/seat, tests/domain/townEdit, tests/generators (ties, goals,
+  conflicts, castPowers, councilSeatsOfTheKind), tests/pdf (NPC sections), tests/security (figurelessRosterReadsEmpty, hiddenPowersUnsaid, readersFace, readersFaceNames,
+  the shared copy's cases). A case re-keyed or re-aimed: rules (a) to (e) of docs/chair/2026-12-23/twenty-sixth/seats/SEATS-RUN-14-TO-26.txt. Stored test towns are not
+  recorded by you: name the files. `tests/domain/seat/seatOffice.test.js` "the DM's view" is red at your base (its seed's city changed): re-key it by rule (a).
+  THE STORY OF THE SPIES (tests/property/espionageRiderDormancyFence.test.js, whose number is the owner's condition): run it once at the end. If its number moves, stop there, re-record
+  nothing and say so in the first line of REPORT.
+  Gates: typecheck:ratchet, typecheck:domain:strict, lint (800 counted lines a file: castPowers.js stands at the limit, so the sum goes into a module of its own).
+Commits by part (A, B, C, D, E), each green by name, pushed as you go; the last begins "RANKS ENDS:".
