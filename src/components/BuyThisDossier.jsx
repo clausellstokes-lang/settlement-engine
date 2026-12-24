@@ -29,6 +29,7 @@ import { BUY_THIS_DOSSIER_ON } from '../config/buyThisDossier.js';
 import { useEffect, useState, useId } from 'react';
 import { Download, Save } from 'lucide-react';
 import { useStore } from '../store/index.js';
+import { createdAfter } from '../store/lineAfter.js';
 import { startCheckout } from '../lib/stripe.js';
 import { createDossierCheckoutToken, stashPendingDossier } from '../lib/pendingDossier.js';
 import { stashDossierClaim } from '../lib/dossierClaimStash.js';
@@ -200,6 +201,7 @@ function BuyThisDossierControl({ settlement, saveId = null, onSignIn, onSaveFirs
       // 'unpurchased' immediately — the save-first button is gone on re-render, so
       // there is no button left to double-insert with.
       if (typeof setActiveSaveId === 'function') setActiveSaveId(newSaveId);
+      createdAfter(useStore.getState, newSaveId, 'forged', minted);
       // (31): the Library's own read, so the saved row reaches the store without leaving the page (store/freshSaveListRead.js).
       import('../store/freshSaveListRead.js').then(({ readListAfterFreshSave }) => readListAfterFreshSave(newSaveId)).catch(() => {});
       setLocalSaveId(newSaveId);

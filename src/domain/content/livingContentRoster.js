@@ -68,16 +68,9 @@
  *     the same law the provenance receipt three lines above it obeys. Nothing
  *     reads the key for its CONTENT, which is the claim this bullet makes.
  *
- * ⚠ AND THE READER BULLET ABOVE NAMES ONE FILE WHERE THE TREE HAS TWO ASSIGNMENT
- * SITES (§912, from the skeptic pass's X8). `accountImportBody.js` writes this key
- * on the LIVE imported settlement and, since §912, again on every
- * `versionHistory[i].settlement` — because undo is a write path and restoring a
- * snapshot re-persists whatever it holds. Both sites obey the same remap-or-drop
- * law. Recorded here because `writerReach.walker` cannot see the second one: it
- * probes `read(row.writer)` for the register row's single declared writer, so a
- * green there says nothing about a second assignment site. The walker is NOT
- * widened for this — that is a separate instrument's car — and this sentence is
- * the interim record.
+ * ONE ASSIGNMENT SITE: `accountImportBody.js` writes this key on the imported
+ * settlement. No earlier version of it is brought in (VERSIONS, 2026-12-24), so
+ * nothing else a file holds can come back over the live record.
  *
  * ⛔ EVERY IMPORT BOUNDARY IS NOW CURED, AND HOW EACH ONE IS CURED DIFFERS BY
  * WHAT IT CAN RESOLVE (§912; this paragraph used to record the reconciliation gap

@@ -271,14 +271,14 @@ const SETTLEMENTS_DB_READ_COLUMNS = Object.freeze([
   'gallery_share_narrated', 'gallery_summary', 'gallery_tags', 'gallery_title', 'id',
   'inactive_reason', 'inactive_since', 'is_public', 'name', 'neighbour_links',
   'public_slug', 'reactivated_free_at', 'retention_expires_at', 'seed', 'tier',
-  'toggles', 'unlisted_slug', 'updated_at', 'version_history', 'visibility',
-]);
+  'toggles', 'unlisted_slug', 'updated_at', 'visibility',
+]); // RE-AIMED (VERSIONS, 2026-12-24): 'version_history' left both lists; no client reads or writes the old column
 
 /** Substrate B — every column the client WRITE paths assign (mutationRow /
  *  supabaseSave row literal / supabaseUpdate). */
 const SETTLEMENTS_DB_WRITER_COLUMNS = Object.freeze([
   'ai_data', 'campaign_state', 'config', 'data', 'id', 'name',
-  'neighbour_links', 'seed', 'tier', 'toggles', 'user_id', 'version_history',
+  'neighbour_links', 'seed', 'tier', 'toggles', 'user_id',
 ]);
 
 /** Written-but-never-selected columns that are NOT orphans, with the reason. */

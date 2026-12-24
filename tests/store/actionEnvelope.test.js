@@ -38,14 +38,13 @@ import { createSettlementSlice } from '../../src/store/settlementSlice.js';
 import { deriveSystemState } from '../../src/domain/state/deriveSystemState.js';
 
 // ── Checked-in adoption list (GROW-ONLY) ────────────────────────────────────
-// The five canon-path actions share the persistSaveUpdate seam C3 needs; they
-// were converted first. To convert another action: add its id here AND an
+// The canon-path actions share the persistSaveUpdate seam C3 needs; they were
+// converted first. (Two of the first five left the store with the snapshots it
+// used to keep: VERSIONS, 2026-12-24. An action that is gone returns nothing.) To convert another action: add its id here AND an
 // INVOKERS entry that drives it to success. NEVER remove an entry.
 const CONVERTED_ACTIONS = [
   'applyEvent',
   'undoLastEvent',
-  'recordSnapshot',
-  'revertToSnapshot',
   'destroySavedSettlement',
 ];
 
@@ -55,8 +54,6 @@ const CONVERTED_ACTIONS = [
 const C1_BASELINE = Object.freeze([
   'applyEvent',
   'undoLastEvent',
-  'recordSnapshot',
-  'revertToSnapshot',
   'destroySavedSettlement',
 ]);
 
@@ -130,18 +127,6 @@ const INVOKERS = {
     store.getState().canonize();
     store.getState().applyEvent(damageEvent('env-undo'));
     return store.getState().undoLastEvent();
-  },
-  recordSnapshot: () => {
-    const store = makeStore();
-    store.setState(s => { s.settlement = fixture(); });
-    return store.getState().recordSnapshot({ kind: 'manual', label: 'ratchet' });
-  },
-  revertToSnapshot: () => {
-    const store = makeStore();
-    store.setState(s => { s.settlement = fixture(); });
-    const snap = store.getState().recordSnapshot({ kind: 'manual', label: 'ratchet-base' });
-    store.setState(s => { s.settlement.name = 'Mutated'; });
-    return store.getState().revertToSnapshot({ snapshotId: snap.after.snapshotId });
   },
   destroySavedSettlement: () => {
     const store = makeStore();

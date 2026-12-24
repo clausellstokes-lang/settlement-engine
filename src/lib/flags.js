@@ -61,7 +61,7 @@ const FLAG_DESCRIPTIONS = Object.freeze({
   workshopNav: "P107 / CP-2: Workshop as top-level nav destination. PROMOTED default-on; flag retained as soak killswitch.",
   canonicalViewModel: "M0.1 / doc §1: route food balance + export posture + viability through the canonical display model (deriveDossierViewModel). PROMOTED default-on; flag retained as soak killswitch.",
   pdfVisualChains: "Render PDF supply chains as the web visual node-flow (SupplyChainFlow) instead of flat PROC/OUT/DEP rows. PROMOTED default-on; flag retained as killswitch.",
-  versionHistory: "P109 / E-5: per-settlement version timeline + diff + revert. Cartographer-gated. PROMOTED default-on after revert-mutation soak (P133).",
+  versionHistory: "P109 / E-5: the Versions page of a saved settlement: its kept versions, preview and restore. PROMOTED default-on; flag retained as killswitch.",
   mapDropPreview: "P111 / M-3: hover-tooltip during drag with terrain + trade-route context.",
   mapAutosave: "P112 / M-5: auto-save map state into the active campaign (rides the campaign cloud sync, so maps persist per account and across devices). PROMOTED default-on.",
   welcomeBack: "P115 / X-9: welcome-back hero variant on return visits + post-session check-in.",

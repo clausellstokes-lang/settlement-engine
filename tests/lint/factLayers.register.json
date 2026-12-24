@@ -68,14 +68,6 @@
   ]
  },
  "readers": {
-  "src/components/changeLog/changeFacts.js": {
-   "quarryMine": [
-    {
-     "line": "const kind = c.kind.endsWith('tie') ? 'tie' : 'quarrel';",
-     "reason": "another sense of the word (2026-12-23, read): 'quarrel' is what a change of a conflict is called in the maker's change log; no quarry is asked for"
-    }
-   ]
-  },
   "src/components/compendium/CatalogTabs.jsx": {
    "magic": [
     {
@@ -225,14 +217,6 @@
     {
      "line": "const arcane = profiles.find(p => p.archetype === 'arcane');",
      "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
-    }
-   ]
-  },
-  "src/domain/changeLog/changeLog.js": {
-   "quarryMine": [
-    {
-     "line": "on: ['card', 'place', 'tie', 'quarrel'].find((on) => on === raw.on) || '' }) });",
-     "reason": "another sense of the word (2026-12-23, read): 'quarrel' is what a rewritten text stands on, a conflict, in the maker's change log; no quarry is asked for"
     }
    ]
   },

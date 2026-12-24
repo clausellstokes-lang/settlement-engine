@@ -3,7 +3,7 @@
  *
  * The store keeps the action KEY (`generateSettlement`) on its literal and
  * delegates the body here through a dynamic import, the established idiom
- * (`recordSnapshot: (opts) => recordSnapshotAction(set, get, opts)`), so the
+ * (`queueEdit: (kind, payload) => queuePendingEditAction(set, get, kind, payload)`), so the
  * operation-registry walker still sees the action and the eager first-paint
  * closure no longer carries the lane.
  *
@@ -795,9 +795,9 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
   set(state => {
       // state-lifecycle-3: a fresh generation is a new identity — clear ALL
       // session-only residue through the single chokepoint FIRST (pendingEditsQueue,
-      // pendingSuccession, draftVersionHistory, generationId, …), then set this
+      // pendingSuccession, generationId, …), then set this
       // run's own lifecycle fields below. Without this, the prior settlement's
-      // queued edits / successor prompt / draft timeline survived onto the new town.
+      // queued edits / successor prompt survived onto the new town.
       // The retiring identity is read HERE, before the swap below installs the new
       // world, so the device can retire a slot still holding the world this
       // generation replaces (store/persistProjection.js).

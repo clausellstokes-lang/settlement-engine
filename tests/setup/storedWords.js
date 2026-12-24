@@ -7,4 +7,4 @@
  */
 import { vi } from 'vitest';
 
-vi.mock('../../src/domain/display/townPrinted.js', () => ({ townPrinted: (/** @type {unknown} */ text) => text, keepAsTyped: () => {} }));
+vi.mock('../../src/domain/display/townPrinted.js', () => ({ townPrinted: (/** @type {unknown} */ text) => text, keepAsTyped: () => {}, alsoAsTyped: () => () => {} }));

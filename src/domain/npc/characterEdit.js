@@ -58,8 +58,8 @@
  *
  * ── LIFECYCLE, WALKED (create / read / persist / regen / undo / import) ──────
  *
- * CREATE + READ: here. PERSIST + UNDO: `snapshotSettlement` is a deep JSON clone
- * with `versionHistory` stripped — carried. IMPORT: `normalizeSettlement` (the
+ * CREATE + READ: here. PERSIST + RESTORE: a version holds the whole record
+ * (domain/versions/layVersion.js) — carried. IMPORT: `normalizeSettlement` (the
  * settlementMigrations chain) carries unknown npc keys through untouched.
  * REGEN: finding 3. MIGRATE: nothing owed — the save row is
  * `data jsonb not null, -- full settlement JSON` (migration 001) with no

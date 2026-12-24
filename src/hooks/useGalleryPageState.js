@@ -537,7 +537,7 @@ export function useGalleryPageState(routeSlug = null) {
     setActionError(null);
     setActionNotice(null);
     try {
-      await useStore.getState().importGallerySettlement(slug);
+      await useStore.getState().importGallerySettlement(slug, item.maker?.name);
       setImportedSlugs(prev => new Set(prev).add(slug));
       setActionNotice('Imported to your Library.'); usedTool('gallery', 'import'); endedAction('import', 'done', { reason: 'gallery' });
     } catch (err) {

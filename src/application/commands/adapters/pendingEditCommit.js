@@ -57,7 +57,6 @@ export const pendingEditCommitSpec = Object.freeze({
         reason: 'partial',
         result,
         domainReceipt: result.receipts || null,
-        undoToken: result.undoToken || null,
         persistence,
       };
     }
@@ -83,7 +82,6 @@ export const pendingEditCommitSpec = Object.freeze({
       status: queued ? COMMAND_STATUS.QUEUED : COMMAND_STATUS.APPLIED,
       result,
       domainReceipt: result.receipts || null,
-      undoToken: result.undoToken || null,
       persistence,
     };
   },

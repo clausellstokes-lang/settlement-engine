@@ -34,12 +34,20 @@
       "keeps": "a limit of an hour or a day: trying again at once fails, so the act is later (the words of Messages, 2026-12-24)"
     },
     {
-      "rule": "customer-support",
-      "file": "src/components/AccountPage.jsx",
-      "text": "Customer Support",
-      "count": 2,
-      "unit": "G",
-      "keeps": "the strict pass, unit G (the Account and the sign-in’s family), cures it"
+      "rule": "try-again-forms",
+      "file": "src/copy/versions.js",
+      "text": "Your last change is still being saved. Try again in a moment.",
+      "count": 1,
+      "unit": "OUT",
+      "keeps": "a limit of an hour, or a change still on its way: trying again at once fails, so the act is later (the words of Versions, 2026-12-24)"
+    },
+    {
+      "rule": "try-again-forms",
+      "file": "src/copy/versions.js",
+      "text": "That’s a lot of snapshots in one hour. Try again later.",
+      "count": 1,
+      "unit": "OUT",
+      "keeps": "a limit of an hour, or a change still on its way: trying again at once fails, so the act is later (the words of Versions, 2026-12-24)"
     },
     {
       "rule": "tier",
@@ -48,30 +56,6 @@
       "count": 1,
       "unit": "C",
       "keeps": "the strict pass, unit C (Create), cures it"
-    },
-    {
-      "rule": "retry",
-      "file": "src/components/account/AccountEmailPreferencesSection.jsx",
-      "text": "Email preferences did not load. Press Retry.",
-      "count": 2,
-      "unit": "G",
-      "keeps": "the strict pass, unit G (the Account and the sign-in’s family), cures it"
-    },
-    {
-      "rule": "retry",
-      "file": "src/components/account/OperatorMessagesProvider.jsx",
-      "text": "Your messages did not load. Press Retry.",
-      "count": 2,
-      "unit": "G",
-      "keeps": "the strict pass, unit G (the Account and the sign-in’s family), cures it"
-    },
-    {
-      "rule": "retry",
-      "file": "src/components/account/OperatorMessagesProvider.jsx",
-      "text": "Earlier messages did not load. Press Retry.",
-      "count": 2,
-      "unit": "G",
-      "keeps": "the strict pass, unit G (the Account and the sign-in’s family), cures it"
     },
     {
       "rule": "retry",
@@ -178,18 +162,10 @@
       "keeps": "the strict pass, unit G (the Account and the sign-in’s family), cures it (auth.recovery)"
     },
     {
-      "rule": "generate",
-      "file": "src/copy/en.js",
-      "text": "Generate a town in seconds. Then run the region for years.",
-      "count": 2,
-      "unit": "B",
-      "keeps": "the strict pass, unit B (the plans’ page and the page after a purchase), cures it (pricing.pageSubtitle)"
-    },
-    {
       "rule": "narrative-layer",
       "file": "src/copy/en.js",
       "text": "30 narrative credits every month, then pay-per-use packs",
-      "count": 2,
+      "count": 1,
       "unit": "B",
       "keeps": "the strict pass, unit B (the plans’ page and the page after a purchase), cures it (pricing.tiers)"
     },

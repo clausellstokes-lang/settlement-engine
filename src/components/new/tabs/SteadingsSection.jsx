@@ -10,7 +10,7 @@
  * Display-lazy: mounted only from the lazy dossier tab chunk (the Overview's, which imports the kit's sheets).
  */
 import { useMemo } from 'react';
-import { useStore } from '../../../store/index.js';
+import { useLiveCampaigns } from '../../dossier/pastPage.js';
 import { swatch } from '../../theme.js';
 import { formatCount } from '../../../domain/formatNumber.js';
 import { generalDeskLines } from '../generalDeskRead.js'; // DS-GEN-8 · the general desk's ONE caller
@@ -23,7 +23,7 @@ const GRADE_LABEL = {
 
 export default function SteadingsSection({ settlement, publicDossier = false, playerView = false }) {
   const sid = settlement?.id != null ? String(settlement.id) : null;
-  const campaigns = useStore(s => (playerView || publicDossier ? null : s.campaigns)); // N-16: a reader's page reads no campaign of the store's
+  const campaigns = useLiveCampaigns(playerView || publicDossier); // N-16: a reader's page reads no campaign of the store's
 
   const steadings = useMemo(() => {
     if (!sid || !Array.isArray(campaigns)) return [];

@@ -79,21 +79,17 @@ const NAMED_SURVIVORS = Object.freeze({
   // older file still carries them). Readers: the certification desk
   // (domain/certification/behavioralContract.js, subsystemCertification.js), which reports the
   // receipt and generates nothing; the gallery veil hides the receipt block.
+  // (RE-AIMED, VERSIONS, 2026-12-24: the list shrank by three: no version of a file is brought in, so nothing planted in one
+  // survives, and a snapshot's neighbour list is no longer a place a realm's provisional id can stand in.)
   receipt: 'receipt',
   evidence: 'receipt',
-  snapReceipt: 'receipt',
   // The history reroll's last seed. Its writer is the reroll (settlementRegenAction.js); NO reader
   // generates from it (publicSafe.js deletes it from a share; the town-scene manifest lists it).
   regen: 'reroll-record',
-  snapRegen: 'reroll-record',
   // A stray root `seed` key on a TOWN record (generation writes `_seed`, never this). The one
   // reader of a record's root `seed` is the Forge, and only for a PHANTOM record
-  // (store/settlementGenerateAction.js); every phantom's seed is dropped, live and in snapshots.
+  // (store/settlementGenerateAction.js); every phantom's seed is dropped.
   strayRoot: 'unread-on-a-town',
-  // A realm's provisional id (`iw::<seed>::N`) inside a SNAPSHOT's neighbour list (the live list
-  // is reset on import). Read as an id for name and back-link lookups; parsed only by the export
-  // redaction (lib/exportSeedStrip.js); nothing generates from it.
-  realmId: 'id-only',
   // The record's `identity.seed` (ruling 129-S16 (3)). Its readers are the traditions' key
   // (domain/traditions/politics.js, genesis.js): `_seed ?? id ?? identity.seed`. The import drops
   // `_seed` and every imported record holds an id (normalization mints one), so the key is the id
@@ -196,7 +192,8 @@ describe('the planted-value walk (129-S10)', () => {
       campaignWrites,
       campaigns: store.getState().campaigns,
     };
-    expect(JSON.stringify(written).includes('Plantford (before)'), 'anchor: the walk reads the snapshot').toBe(true);
+    const all = JSON.stringify(written);
+    expect([all.includes('"Plantford"'), all.includes('(before)')], 'the walk reads the town, and no version of a file came in').toEqual([true, false]);
     const found = survivors(written);
     expect(placesOf(found), JSON.stringify(found, null, 1)).toEqual(Object.keys(NAMED_SURVIVORS).sort());
     // the traditions' key reaches `identity.seed` only on a record with no id: every imported town has one

@@ -18,7 +18,7 @@ import {
   Upload,
 } from 'lucide-react';
 import { useStore } from '../../store/index.js';
-import { MAX_IMPORT_BYTES } from '../../lib/accountImport.js';
+import { MAX_IMPORT_BYTES } from '../../lib/accountTransferContract.js';
 import { t } from '../../copy/index.js';
 import {
   admitExistingCampaignImport,

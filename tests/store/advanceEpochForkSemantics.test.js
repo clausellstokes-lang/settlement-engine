@@ -635,14 +635,15 @@ describe('EP-2 · undo, backtrack, and the lived-past law (§3c)', () => {
     // NON-VACUITY: the sequence really was written, so the equality above compares something.
     expect(Number(lit.getState().advanceSeqByCampaign?.['camp-1'] || 0)).toBeGreaterThan(0);
 
-    // §3c row 5: the per-settlement version-snapshot revert is the only durable
-    // per-entity walk-back in the product and it restores ONE settlement's dossier, never
-    // campaign.worldState — so it cannot carry an advance epoch. Asserted as a source
-    // negative so a later wave that hands it one reds here.
-    const doorSrc = readFileSync(join(ROOT, 'src/store/settlementVersionHistoryActions.js'), 'utf8');
-    // anchored: the door module is proven to be the real one, and non-empty, on the two lines below
-    expect(doorSrc.includes('advanceEpoch')).toBe(false);
-    expect(doorSrc).toContain('revertToSnapshot');
-    expect(doorSrc.length).toBeGreaterThan(200);
+    // §3c row 5 (RE-AIMED, VERSIONS, 2026-12-24): the restore of a version is the only durable per-entity walk-back in
+    // the product and it restores ONE settlement's dossier, never campaign.worldState — so it cannot carry an advance
+    // epoch. Asserted as a source negative so a later wave that hands it one reds here.
+    for (const [file, own] of [['src/store/wholeStateWrite.js', 'layWholeState'], ['src/domain/versions/layVersion.js', 'layVersion'], ['src/lib/saveRestoreState.js', 'restore_settlement_state']]) {
+      const doorSrc = readFileSync(join(ROOT, file), 'utf8');
+      // anchored: the door module is proven to be the real one, and non-empty, on the two lines below
+      expect(/advanceEpoch|worldState/.test(doorSrc), file).toBe(false);
+      expect(doorSrc).toContain(own);
+      expect(doorSrc.length).toBeGreaterThan(200);
+    }
   });
 });

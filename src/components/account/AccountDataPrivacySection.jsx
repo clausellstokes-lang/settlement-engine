@@ -33,7 +33,7 @@ import { holdsAnyDossierEntitlement } from '../../lib/dossierEntitlements.js';
 import { getMyOperatorServiceExport } from '../../lib/operatorMessageExport.js';
 import { saves as savesService } from '../../lib/saves.js';
 import { t } from '../../copy/index.js'; import { purchasesOpen } from '../../lib/launchGate.js';
-import { MAX_IMPORT_BYTES } from '../../lib/accountImport.js';
+import { MAX_IMPORT_BYTES } from '../../lib/accountTransferContract.js';
 import { activeSaveCount } from '../../lib/saveAccess.js';
 import { useStore } from '../../store/index.js';
 import PrivacySettings from '../PrivacySettings.jsx';
@@ -67,7 +67,8 @@ const listOf = (parts) => parts.flatMap((part, i) => {
 const IMPORT_INTRO = 'Add settlements, campaigns, and private custom content from an export file.';
 const IMPORT_INTRO_CUSTOM_CONTENT_CLOSED = 'Add settlements and campaigns from an export file.';
 // The export's line does the same by the same switch (NEW WORDS 13, row 984).
-const EXPORT_LINE = 'Download your saved settlements, campaigns, messages, and consent history as JSON. A very long history comes in a second file, which cannot be imported.';
+const EXPORT_LINE = 'Download your saved settlements, campaigns, messages, and consent history as JSON. A very long history comes in a second file, which cannot be imported.'
+  + ' No versions of a settlement are in it.'; // VERSIONS: a file holds what stands today
 const EXPORT_LINE_CUSTOM_CONTENT_OPEN = EXPORT_LINE.replace('campaigns, ', 'campaigns, private custom content, ');
 
 export default function AccountDataPrivacySection({
@@ -249,11 +250,14 @@ export default function AccountDataPrivacySection({
       // fallback for narrow test/store adapters without setSavedSettlements.
       const state = useStore.getState();
       const loadedAccountState = loadedAccountExport.state;
+      const savedSettlements = state.savedSettlementsLoaded ? state.savedSettlements : loadedSaves;
+      const chronicles = savedSettlements?.length ? await import('../changeLog/chronicleText.js').then((m) => m.chroniclesAsText(useStore.getState, savedSettlements))
+        .catch((cause) => { throw stopped('account_export_chronicles', cause); }) : undefined;
+      if (String(useStore.getState().auth?.user?.id || '') !== String(authUserId || '')) throw stopped('account_changed');
       downloadAccountExport({
         auth: state.auth,
-        savedSettlements: state.savedSettlementsLoaded
-          ? state.savedSettlements
-          : loadedSaves,
+        savedSettlements,
+        chronicles,
         campaigns: loadedAccountState.campaigns || state.campaigns,
         customContent: loadedAccountState.customContent || state.customContent,
         customContentArchive: loadedAccountExport.customContentArchive,

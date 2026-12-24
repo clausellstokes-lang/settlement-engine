@@ -274,7 +274,7 @@ describe('prerender — dist walk (the emitted files carry their own truth)', ()
       const file = distFileForPath(hub.path);
       expect(existsSync(file), `missing prerendered hub file for ${hub.path}`).toBe(true);
       const html = readFileSync(file, 'utf8');
-      expect(ogTitle(html), `${hub.id} og:title`).toBe(`${hub.title} · SettlementForge`);
+      expect(ogTitle(html), `${hub.id} og:title`).toBe(hub.title); // a card says the page's own name; the site's name stands beside it as og:site_name
       expect(canonical(html), `${hub.id} canonical`).toBe(`https://settlementforge.com${hub.path}`);
       expect(bootIntact(html), `${hub.id} SPA boot shell`).toBe(true);
     }

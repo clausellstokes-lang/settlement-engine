@@ -67,3 +67,20 @@ export function archetypePatch(key) {
     monsterThreat: a.threat,
   };
 }
+
+/**
+ * Infer which archetype (if any) the current sliders match — so reopening the
+ * panel shows the active character selected rather than always "Custom". Exact
+ * match on the five priority values; otherwise null ("Custom"). Where magic does
+ * not exist its own value is forged as none and is not read.
+ * @param {any} config
+ */
+export function activeArchetypeKey(config) {
+  return ARCHETYPES.find(a =>
+    (config.priorityEconomy ?? 50) === a.e &&
+    (config.priorityMilitary ?? 50) === a.m &&
+    (config.magicExists === false || (config.priorityMagic ?? 50) === a.mg) &&
+    (config.priorityReligion ?? 50) === a.r &&
+    (config.priorityCriminal ?? 50) === a.c,
+  )?.key || null;
+}

@@ -121,14 +121,6 @@
 .lk-edit-source__why { font-size: var(--lk-t5); color: var(--_ink-body); }
 .lk-edit-effects { margin-bottom: 0.8rem; }
 
-/* The versions' comparison (settlement/VersionDiffView.jsx): the two points beside the head; what was written the kit's
-   schedule, its field column a fifth of the width and its written cells keeping their paragraphs. */
-.lk-diff .lk-edit-headline .lk-sechead { flex: 0 0 auto; }
-.lk-diff__points { flex: 1 1 12rem; }
-.lk-diff__written { margin-top: 0.8rem; }
-.lk-diff .lk-schedule__lead { width: 22%; }
-.lk-diff .lk-schedule__td { white-space: pre-wrap; }
-
 /* The page of decrees (edit/DecreeRegistryPage.jsx, LOOK PANELS B 3): each status the kit's group label; each entry a
    ruled line, its parts one under the other in the old order, the author and the reality the clerk's word; each guard
    a line under it, its kind in the rubric capitals; the realm's rung and the notes as lines of words. */

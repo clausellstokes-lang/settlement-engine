@@ -187,13 +187,13 @@ function foundServiceNames(f, queries) {
  * piece with what that field handed a found row. Built without the search's results and without their renderers.
  */
 function pageServiceRows(f, names) {
-  const { b, sets } = serviceEntriesOf(f.page, f.publicDossier || f.playerView ? 'player' : 'owner');
+  const { b } = serviceEntriesOf(f.page, f.publicDossier || f.playerView ? 'player' : 'owner');
   if (!b) return [];
   const out = [];
   for (const name of names) {
     const q = String(name).trim().toLowerCase();
     for (const r of b.allServices.filter((s) => s.text.includes(q))) {
-      const { container, unmount } = render(<Service svc={b.shown(r.svc)} isCriminal={r.cat === 'criminal'} sets={sets} settlement={f.page} impactShown={false} audience={f.publicDossier ? 'reader' : 'owner'} kind={Ts[r.cat]?.label} />);
+      const { container, unmount } = render(<Service svc={b.shown(r.svc)} reads={b} settlement={f.page} kind={Ts[r.cat]?.label} />);
       out.push(...texts(container, '[data-testid="service-row"]'));
       unmount();
     }

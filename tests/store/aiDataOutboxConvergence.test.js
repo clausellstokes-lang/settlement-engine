@@ -5,7 +5,7 @@
  * chronicle, dossier notes, pin, unpin, cosmetic rename, revert; pin and unpin left with the pins, the owner's words of
  * 22:31 UTC on 2026-12-21, so the dossier notes drive these cases now) called
  * savesService.update DIRECTLY and swallowed the error in a local catch, while every
- * OTHER writer of the same save row (applyEvent, recordSnapshot, the pin remap) went
+ * OTHER writer of the same save row (applyEvent, the pin remap) went
  * through the durable outbox. Two consequences, both invisible in a green suite:
  *   (a) two ai_data writes for one save could RACE — a stale in-flight write could
  *       land after a fresher one, reverting prose the user had already replaced; and

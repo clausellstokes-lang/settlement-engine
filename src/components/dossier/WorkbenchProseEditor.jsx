@@ -4,7 +4,7 @@
  * Gives the 16 queue-wired EDITABLE_FIELDS prose paths their lever. Every edit
  * rides the ONE existing staged-change spine — queueEdit('edit-prose') →
  * review in the pending-changes bar → commit through the registered
- * applyUserEditAction writer → snapshot undo in the Change Dock. This panel
+ * applyUserEditAction writer → its receipt in the Change Dock. This panel
  * never writes domain state itself; the only direct store call is the
  * registered revertUserEditAction, the same revert the NPC secret card uses.
  *

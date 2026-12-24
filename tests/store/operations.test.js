@@ -17,7 +17,7 @@ import {
 import { makeActionResult } from '../../src/store/actionResult.js';
 import { OPERATIONS, operationFor } from '../../src/store/operationRegistry.js';
 
-const CANON = ['applyEvent', 'undoLastEvent', 'recordSnapshot', 'revertToSnapshot', 'destroySavedSettlement', 'charterUserRoute'];
+const CANON = ['applyEvent', 'undoLastEvent', 'destroySavedSettlement', 'charterUserRoute'];
 
 describe('Operation envelope (operations.js)', () => {
   test('makeOperation fills the silent default envelope', () => {
