@@ -9,7 +9,7 @@ import { beginTownEdit, applyTownEditChange, saveTownEdit, cancelTownEdit, TOWN_
 import { offeredPointsOf } from '../../domain/townEdit/pushedPowers.js';
 import SaveLine from './SaveLine.jsx';
 import { moveShare } from './backsSliders.js';
-import { backsProjection } from './backsProjection.js';
+import { backsProjection } from './backsProjection.js'; import { measureSaved } from './pickedNames.js';
 import { applyTownChange } from '../../domain/townEdit/door.js';
 import { getEditRecord } from '../../domain/userEdits.js';
 import { powerNameListed } from '../../domain/display/powerOwnName.js';
@@ -125,7 +125,7 @@ export default function TownBacksPage({ kind, saveId, onClose }) {
     setWorking(false);
     setSaving(false);
     if (!result.ok) { setSaveFault(result.code); return; }
-    clearGuard.current(); usedTool('town_page', 'save', { part: 'backs' }); usedTool('backing', 'saved');
+    clearGuard.current(); usedTool('town_page', 'save', { part: 'backs' }); usedTool('backing', 'saved'); measureSaved(get(), saveId);
     closedRef.current = true;
     onClose();
   };

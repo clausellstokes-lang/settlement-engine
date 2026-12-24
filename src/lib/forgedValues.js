@@ -36,7 +36,7 @@ const COUNTS = ['none', '1', '2', '3_to_5', '6_or_more'];
 export const BALANCE_VALUES = Object.freeze({
   dearer: SHARES,
   cheaper: SHARES,
-  top_price: ['usual', 'quarter_more', 'half_more', 'double', 'triple'],
+  top_price: ['less', 'usual', 'quarter_more', 'half_more', 'double', 'triple'],
   stopped: COUNTS,
   short: COUNTS,
   bought: COUNTS,

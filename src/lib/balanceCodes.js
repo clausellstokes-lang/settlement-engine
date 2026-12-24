@@ -48,7 +48,7 @@ function pricesOf(settlement) {
   return {
     dearer: shareBand(ranks.filter((r) => r > usual).length, ranks.length),
     cheaper: shareBand(ranks.filter((r) => r < usual).length, ranks.length),
-    top_price: BALANCE_VALUES.top_price[top - usual] ?? 'other',
+    top_price: top < usual ? 'less' : BALANCE_VALUES.top_price[top - usual + 1] ?? 'other',
   };
 }
 
