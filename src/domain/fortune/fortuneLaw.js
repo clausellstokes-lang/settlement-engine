@@ -198,13 +198,15 @@ const isBag = (value) => value !== null && typeof value === 'object';
  * @returns {number}
  */
 export function resolveFortuneLawVersion(configOrSettlement) {
-  if (!isBag(configOrSettlement)) return DEFAULT_FORTUNE_LAW_VERSION;
-  if (Object.hasOwn(configOrSettlement, FORTUNE_LAW_CONFIG_KEY)) {
-    return readFortuneLawVersion(configOrSettlement[FORTUNE_LAW_CONFIG_KEY]);
-  }
-  const { config, _config: echo } = configOrSettlement;
+  return readFortuneLawVersion(isBag(configOrSettlement) ? lawMarkOf(configOrSettlement) : undefined);
+}
+
+/** The mark as the world carries it, in the order above. @param {Record<string, unknown>} world @returns {unknown} */
+function lawMarkOf(world) {
+  if (Object.hasOwn(world, FORTUNE_LAW_CONFIG_KEY)) return world[FORTUNE_LAW_CONFIG_KEY];
+  const { config, _config: echo } = world;
   const bag = isBag(config) ? config : isBag(echo) ? echo : null;
-  return readFortuneLawVersion(bag?.[FORTUNE_LAW_CONFIG_KEY]);
+  return bag?.[FORTUNE_LAW_CONFIG_KEY];
 }
 
 /** Was this world born under the fortune law (fortune and standing read against its own size)?
@@ -212,6 +214,17 @@ export function resolveFortuneLawVersion(configOrSettlement) {
  *  @param {unknown} configOrSettlement @returns {boolean} */
 export function isSizeRelativeFortune(configOrSettlement) {
   return resolveFortuneLawVersion(configOrSettlement) === SIZE_RELATIVE_FORTUNE_LAW_VERSION;
+}
+
+/**
+ * Does a settlement of this law state what its goods and services cost? True of every version after the size-relative one, so from
+ * version 3 on. No world is minted under one yet: `FORTUNE_LAW_VERSIONS` doesn't list it, and the dial stands below it.
+ * @param {unknown} versionOrSettlement the version, or a config or settlement, whose own mark is read
+ * @returns {boolean}
+ */
+export function hasGoodsAccount(versionOrSettlement) {
+  const version = isBag(versionOrSettlement) ? lawMarkOf(versionOrSettlement) : versionOrSettlement;
+  return Number.isInteger(version) && /** @type {number} */ (version) > SIZE_RELATIVE_FORTUNE_LAW_VERSION;
 }
 
 /**

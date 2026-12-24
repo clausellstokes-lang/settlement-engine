@@ -43,6 +43,7 @@ import {
   FORTUNE_LAW_VERSIONS,
   NEW_SETTLEMENT_FORTUNE_LAW_VERSION,
   SIZE_RELATIVE_FORTUNE_LAW_VERSION,
+  hasGoodsAccount,
   isSizeRelativeFortune,
   newSettlementFortuneLaw,
   readFortuneLawVersion,
@@ -88,6 +89,16 @@ function objectsWithin(value, seen = []) {
   for (const child of Object.values(value)) objectsWithin(child, seen);
   return seen;
 }
+
+describe('the account of goods and services comes with version 3', () => {
+  it('is asked of a version or of a settlement; no world is minted under it yet', () => {
+    expect([1, 2, 3, 4, '3', NaN, undefined, null].map(hasGoodsAccount)).toEqual([false, false, true, true, false, false, false, false]);
+    expect(hasGoodsAccount({ config: { [FORTUNE_LAW_CONFIG_KEY]: 3 } })).toBe(true);
+    expect(hasGoodsAccount({ _config: { [FORTUNE_LAW_CONFIG_KEY]: 3 } })).toBe(true);
+    expect(hasGoodsAccount({ config: {} })).toBe(false);
+    expect(hasGoodsAccount(newSettlementFortuneLaw())).toBe(false);
+  });
+});
 
 describe('the fortune law (FS5) is WIRED and lands DARK', () => {
   it('the vocabulary: one key, two versions, the dial lit', () => {

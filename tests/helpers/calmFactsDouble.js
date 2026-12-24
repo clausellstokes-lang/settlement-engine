@@ -8,7 +8,7 @@
  * sweep measures exactly what it measured before any pool declared. A sweep that means to test
  * the gate itself births a real record and hands `factsOf(record)` instead.
  */
-import { ORDER_FORCE_WORDS } from '../../src/domain/facts/factVocabulary.js';
+import { PRICE_WARE_WORDS, ORDER_FORCE_WORDS } from '../../src/domain/facts/factVocabulary.js';
 
 const CALM = Object.freeze({
   types: Object.freeze([]), kinds: Object.freeze([]), conditionKinds: Object.freeze([]),
@@ -99,6 +99,8 @@ export const CALM_FACTS_ADMIT_ALL = Object.freeze({
   crimeWave: true,
   rivalRings: true,
   goodExported: () => true,
+  // the prices (`prices.js`): every presence holds here, so each ware is on every side at once
+  prices: Object.freeze({ dear: PRICE_WARE_WORDS, veryDear: PRICE_WARE_WORDS, cheap: PRICE_WARE_WORDS, dearFood: true, dearAny: true, steady: true }),
   growsMoreThanEats: true,
   legitimacyCrisis: true,
   orderForce: Object.freeze(Object.fromEntries(ORDER_FORCE_WORDS.map((k) => [k, true]))),
