@@ -286,7 +286,7 @@ export function leftPlace(cause, thing, town, where = '') {
     case 'lever_empty': return { left: `${where.slice(where.indexOf(':') + 1)}, still counted in the crisis, with nobody to speak for it` };
     case 'no_market': return { left: `${town} is left with no market.` };
     case 'no_civic_seat': return { left: `${town} is left with no house of government.` };
-    case 'history_held': return { left: `The history of ${town} stays as it was.` };
+    case 'history_held': return { left: `The past of ${town} stays as it was.` };
     case 'not_redealt': return { left: `The other NPCs of ${town} stay.` };
     case 'words_name_gone': return { left: thing ? `Some words on ${thing} still mention what you removed.` : 'Some words still mention what you removed.' };
     case 'makers_words_on_removed': return { left: `Your own words on ${thing || 'it'} are deleted too.` };

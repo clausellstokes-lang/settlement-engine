@@ -66,6 +66,7 @@ import { isVeiledPower } from '../people/cardVeil.js';
 import { isCriminalPower } from '../people/allegiance.js';
 import { ownLeaderlessLineOf, stressPowerRowOf } from '../people/stressPowerFaces.js';
 import removePersonKind from './removePerson.js';
+import { tensionsOfToday } from './crisisTensions.js';
 import { joinsTheTown, personStream } from './addPerson.js';
 import { seatHeldThrough } from '../seat/changeOfRuler.js';
 import { ruledByTheGrid } from '../seat/seatLaw.js';
@@ -460,6 +461,9 @@ function applyCrisis(add, settlement, change) {
       if (Array.isArray(roles)) roles.push({ ...voice });
     }
   }
+  const today = tensionsOfToday(settlement, first, second, type, add);
+  peopleLines.push(...today.lines);
+  peopleLeft.push(...today.left);
   // THE WORDS THE CRISIS LEFT (REMOVING 1, (e) and (g)): its goals, its secrets, its line of the founding, its notes, its descriptions
   if (!add) {
     const words = crisisWordsLeave(settlement, before, type, { first, second });
