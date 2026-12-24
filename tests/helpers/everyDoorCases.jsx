@@ -17,6 +17,7 @@ import { forgetReading } from '../../src/components/changeLog/fillEntry.js';
 import { sentenceText } from '../../src/components/changeLog/changeLogWords.js';
 import { forgetHeld } from '../../src/lib/changesWaiting.js';
 import { cardPartAddress } from '../../src/domain/editKit/partFields.js';
+import { wholeOf } from '../../src/domain/versions/layVersion.js';
 import { townPrinted } from '../../src/domain/display/townPrinted.js';
 import { applyTownChange } from '../../src/domain/townEdit/door.js';
 import { placeOf, PLACE_ROUTES, PLACE_TERRAINS, PLACE_THREATS } from '../../src/domain/townEdit/placeFit.js';

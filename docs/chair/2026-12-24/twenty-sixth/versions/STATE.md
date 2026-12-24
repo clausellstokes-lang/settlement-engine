@@ -2,9 +2,24 @@
 
 The page "Versions": its choices, its bookmark, a version's preview, Restore, Undo, Redo.
 
+## REPORT
+
+- Built, whole: the page Versions, its bookmark, the preview at its own address, Restore, Undo, Redo, the Guide's words, and the old snapshots gone (A to G of the order's part 5).
+- TABLES' lane (`c3a65156dd`) and CHRONICLE's (`7cce37e874`) are merged here; a restore, its Undo and its Redo are each an entry of the Chronicle.
+- One laying: the preview draws a state, Restore writes that same state in one write; Undo and Redo give back letter for letter.
+- What the maker closed stays closed across all three, tested on every migration, but for the one finding named last.
+- Counted: chosen, preview, preview_end, saved, restored and failed; `kept` is left out, because nothing is asked before a restore. The preview counts as the page `dossier_versions` alone.
+- In the browser at 1440, 820 and 390 px: snapshot, name, change, preview (17 pages), exit, restore, undo, redo. Pictures beside this page.
+- Both type checks and the lint are green. Of 752 neighbouring test files, none is red that was green before this lane.
+- Red until the chair lays `AT-THE-JOIN.patch`: 16 cases in two files under tests/security that press the old action. With the patch the sixteen are green.
+- Two landed rows of the packets' manifest (EM-B3e) name old case titles: `AT-THE-JOIN-PACKETS.patch`, which waits on a row of another's packet (EM-P0) that was red before.
+- Red on CHRONICLE's own head as well: tests/components/readCards.test.jsx, and the first page's count in tests/components/phoneChromeFloor.census.test.js.
+- Not run: the walkers that read every file under `tests/` (named under FOR THE CHAIR). Two slips of that kind are told below.
+- One finding on hides, older than this lane, is told in the seat's final answer alone.
+
 ## BUILT
 
-- A. The maker's own dossier drawn from ONE state: `src/components/dossier/PastDossier.jsx`. Commit "PAST PAGE STANDS:".
+- A. The maker's own dossier drawn from ONE state: `src/components/dossier/PastDossier.jsx`. `4499307aa1`.
 - B. The page and its bookmark: `src/components/settlement/VersionsTab.jsx`, `versionsView.js`, `src/lib/settlementVersions.js` (TABLES' table and two functions), `src/copy/versions.js`,
   `src/styles/organicVersions.css`. The dossier asks for the list each time the page is opened; a row's copy is read at "Preview" alone.
 - C. The preview at `/settlements/:id/version`: `versionPreview.js`, `VersionPreview.jsx`, `src/components/settlementDetail/useVersionPage.js`. A reload or a typed address opens the page
@@ -15,6 +30,7 @@ The page "Versions": its choices, its bookmark, a version's preview, Restore, Un
 - E. What the old snapshots leave: the store takes none, holds none, prints none and goes back to none (`src/store/settlementVersionHistoryActions.js` is gone, and with it the
   automatic snapshot before each commit). A file of the account carries none out, and one that holds some comes in without them, with the notice that is there today. The search inside a
   settlement stands behind the door of the page's own pages, so nothing can be queued from it.
+- By commit: B, C, D and the Guide: `2308ab63fd`. E: `1c95ef0c88`. TABLES joined: `3085faa20b`. CHRONICLE 2 joined: `42547a1b17`.
 
 ## THE FACE OF PastDossier (for CHRONICLE)
 
@@ -59,7 +75,7 @@ The page "Versions": its choices, its bookmark, a version's preview, Restore, Un
 - docs/implementation/PACKET_MANIFEST.json: two landed rows of EM-B3e name old case titles and are red until the join: the commit hook checks the whole manifest, and one row that was red
   before (EM-P0, `src/generators/power/conflicts.js`) stops every commit that touches it. The rows' `retiredBy` stands in `AT-THE-JOIN-PACKETS.patch`.
 
-## PROVED ON TABLES' FUNCTIONS (265 and 266, the hosted chain, not committed here: `AT-THE-JOIN.md` says where they go)
+## PROVED ON TABLES' FUNCTIONS (tests/store/versionsOnTheServer.pglite.test.jsx, tests/store/hidesAcrossARestore.pglite.test.jsx, on every migration)
 
 - Take a snapshot, name it, list it, read its copy, restore it, Undo, Redo: the record, the own words and the narration letter for letter; the time read is the time sent.
 - What readers see after a restore: nothing that was closed is open. A card that comes back closed stays closed.
@@ -76,6 +92,47 @@ The page "Versions": its choices, its bookmark, a version's preview, Restore, Un
 - `commitPendingEdits` advertises no way back of its own: the snapshot it named is no longer taken.
 - New rows are still made with an empty `versionHistory`, and the checks of an admitted row still know the old column: both go with the column itself.
 - A file's earlier versions are left out whole, with the notice of today; the settlement itself comes in as before.
+
+## IN THE BROWSER (own page server, own stand-in for the server; 1440, 820 and 390 px wide; pictures beside this page)
+
+- 1440 and 820: a snapshot taken and named, a text and an institution changed, the preview opened, all 17 of its pages walked, left again, the version restored, "Undo", "Redo": after each press
+  the row is what it should be, letter for letter. In the preview no eye, no quill, no adding word, no window.
+- 390: the list, "Preview" and "Exit preview" alone; the same 17 pages; no page wider than the screen.
+- The address of a preview typed by hand opens the page Versions. Back and forward keep the preview's own pages.
+- Seen, and there before this lane: at 820 px the picture in the site's head makes every page 76 px wider than the screen; the page Economics nests one paragraph in another.
+
+## COUNTED (the chair's addition of 08:35; seen in the browser at 1440 and 390 px in what the page sends)
+
+- `usageCodes.js`, tool `versions`: chosen, preview (was `previewed`), preview_end, saved, restored, failed, each sent where its press lands. No name, date or ID of a version is in any of them.
+- While the preview stands the open page is `dossier_versions`, its seconds run on, and none of its 17 pages is counted. Opened from the page Versions it is the same page, so no second view is sent.
+- RULE: `kept` has no place, for "Restore" asks nothing, and the walker refuses a code that nobody sends.
+- RULE: `failed` covers the preview, the snapshot and the restore. No reason is sent: no action of the registry fits one, and "Undo and Redo" sends none either.
+- RULE: a press on the line that is chosen already, and writing in the field for a name, are no choice. A "Restore" where the settlement stands so already is `preview_end`, for nothing was
+  written. Leaving by the browser's Back is no press and sends no act.
+- "Try again", where the list could not be read, has no code in the order and is not counted.
+
+## JOINED HERE
+
+- TABLES' lane to `c3a65156dd` and CHRONICLE's to `7cce37e874`. Conflicts: `SettlementsPanel.jsx` (CHRONICLE's line kept), `settlementVersionHistoryActions.js` (stays deleted),
+  tests/store/changeLogWriter.test.jsx (CHRONICLE's file; its one case of a restore takes the new road).
+- `src/lib/saves.js`: the two uses of `carryChangeLog` are out, and the empty file with them, as CHRONICLE asked.
+- What stays for the chair's hand: `AT-THE-JOIN.md`, `AT-THE-JOIN.patch`, `AT-THE-JOIN-PACKETS.patch`.
+
+## FOR CHRONICLE
+
+- Your lane went on to `b527273e99` after the join here. Merged now it conflicts in tests/helpers/everyDoorCases.jsx and tests/store/changeLogWriter.test.jsx, where both lanes re-aimed one case.
+  Take your side. That merge is not tested here.
+
+- Red on your head `7cce37e874`, and on `c66c99a9a6` before it: tests/components/readCards.test.jsx (six cases), tests/components/phoneChromeFloor.census.test.js (the first page's count,
+  107 to 305: the first page now reaches the drawing of the dossier).
+- tests/helpers/everyDoorCases.jsx: its case of an earlier state restored takes the new road; green over all four sizes.
+- A restore that puts back a text's own words is told on its page ("Overview"), but the entry does not stand under "Texts".
+
+## RED BY THIS LANE UNTIL `AT-THE-JOIN.patch` IS LAID
+
+- tests/security/hideGoesFirstRoads.pglite.test.jsx (the cases "H3", a snapshot restored) and tests/security/showingKeepsToItsOwn.pglite.test.jsx (the cases "a snapshot restored"): they press
+  the action that is gone. The files are on a guarded path and were not written. Ten and six cases; with the patch the sixteen are green. Two more cases of the second file ("the last write waits for the
+  record") are red on the untouched tree too.
 
 ## RED BEFORE THIS LANE, compared file by file with the untouched tree (same cases, same number)
 
@@ -101,11 +158,16 @@ The page "Versions": its choices, its bookmark, a version's preview, Restore, Un
 
 ## FOR THE CHAIR
 
+- The two patches of `AT-THE-JOIN.md`, and the row of EM-P0 in the packets' manifest, which stops every commit that touches that file.
+- One message of this seat to the chair was refused by the session's own controls and was not sent again; it is in the seat's final answer.
 - Not run here, because they read every file under `tests/`: tests/lint/{chainPrintSites, contractTestAntiVacuity, deadCodeDisposition, densityCreateBoundary, goldenFreeze,
   moduleScopeCwdRatchet, netCurrentExtractorAnchor, proseDrawnAnchors, proseWiringCensus, pulseKernelLineAddress, seedLoopTotality, sovereigntyLightingContract, testRatchet,
-  vitestShardMerge, worldGenerationClockSeam, pgliteHookTimeoutRatchet}.
+  vitestShardMerge, worldGenerationClockSeam, pgliteHookTimeoutRatchet}; tests/docs/enforcedByExists; tests/lint/sourceCitationIntegrity.walker (after the join).
+
+## NOT BUILT
+
+- Nothing of the order. The old column of the table itself goes with a migration of its own.
 
 ## RESUME PLAN
 
-1. Read the order (five messages of the chair's session of 2026-12-24) and this page.
-2. Units: B the page and its bookmark, C the preview and its address, D Restore, Undo, Redo, E what goes, F Guide and words, G proof in the browser and on the hosted chain.
+1. Nothing is open in this lane. A successor lays `AT-THE-JOIN.patch` where the chair says so.

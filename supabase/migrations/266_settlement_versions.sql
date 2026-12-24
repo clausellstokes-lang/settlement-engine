@@ -9,6 +9,8 @@
 --   1. public.settlement_versions: one row is one whole copy. `kind`: 'daily' (kept by the job), 'hand' (a snapshot its maker took), 'earlier' (a snapshot
 --      from before these versions). `copy` = { name, tier, data, dossier_edits, narration, closed }; an earlier one = { data }.
 --   2. public.settlement_version_marks: what the job saw of each settlement when it last looked: a time and a sum.
+--      public.settlement_hides_kept: the address of each card its maker had closed and that left the settlement, for 30 days. A trigger on
+--      public.settlements writes it.
 --   3. public.keep_daily_versions(), a pg_cron job: every morning at nine in New York, summer and winter, a copy of each settlement that changed since the
 --      last look. Nothing changed: none that day. Where nine o'clock was missed or the work is long, it goes on later that morning. It works about five
 --      seconds a minute until the day is finished. Its first morning marks what stands and copies nobody; for 30 days it brings the old snapshots over.
@@ -24,8 +26,8 @@
 --   The job never writes to public.settlements, so no date moves and nothing of a share.
 --   A copy holds no note, no campaign state and nothing of sharing but `closed`: the addresses its maker had closed at that moment.
 --   A RESTORE NEVER OPENS WHAT IS CLOSED. It writes the record as the maker's own save does, with every trigger; a card that comes back with it and was
---   closed at the time of that state is closed in the same step. Of an earlier snapshot, which cannot tell, every card that comes back is closed. A card
---   that stands today keeps today's eye. It writes nothing of a share: no copy, no link, no field of the Gallery but the eyes it closes.
+--   closed at the time of that state, or that its maker closed later and that then left the settlement, is closed in the same step. Of an earlier snapshot,
+--   which cannot tell, every card that comes back is closed. A card that stands today keeps today's eye. It writes nothing of a share: no copy, no link, no field of the Gallery but the eyes it closes.
 --   Nothing is lost on the way: where the row is no longer the one that was read, nothing is written. The maker's own words come back letter for letter, but
 --   for an entry the check of 259 refuses. A narration that stands today is never deleted by a state without one: it stays, put away. Notes, the event log,
 --   the phase and the Chronicle stay as they are.
@@ -48,11 +50,12 @@
 -- -- THE BLIND ORDER: before the page. A page that finds no table shows no versions.
 --
 -- @rollback: do $$ begin perform cron.unschedule(jobid) from cron.job where jobname = 'settlement-versions-daily'; exception when others then null; end $$;
+--   drop trigger settlements_hides_kept on public.settlements; drop function public._keep_hides_that_leave(), public._hide_card(text);
 --   run 263's purge_operator_records_on_profile_deletion again (with 265's table standing, keep the line for it); drop function
 --   public.restore_settlement_state(uuid, timestamptz, jsonb), public.name_settlement_version(uuid, text), public.take_settlement_snapshot(uuid),
 --   public.keep_daily_versions(timestamptz), public._settlement_versions_should_run(jsonb, timestamptz), public._settlement_version_hash(jsonb),
---   public._settlement_version_copy(public.settlements), public._settlement_closed(jsonb); drop table public.settlement_version_marks,
---   public.settlement_versions (DESTRUCTIVE: every version kept goes); delete from public.system_config where key = 'settlement_versions'.
+--   public._settlement_version_copy(public.settlements), public._settlement_closed(jsonb); drop table public.settlement_hides_kept,
+--   public.settlement_version_marks, public.settlement_versions (DESTRUCTIVE: every version kept goes); delete from public.system_config where key = 'settlement_versions'.
 -- -----------------------------------------------------------------------------
 
 set local lock_timeout = '5s';
@@ -84,9 +87,18 @@ create table if not exists public.settlement_version_marks (
   old_seen_updated_at timestamptz  -- the same, for the snapshots from before
 );
 
+create table if not exists public.settlement_hides_kept (
+  settlement_id uuid not null references public.settlements(id) on delete cascade,
+  address       text not null, -- of a card, or of a field of it, that was closed when its card left
+  gone_at       timestamptz not null, -- 30 days on: no version from before that day stands any more
+  primary key (settlement_id, address)
+);
+create index if not exists settlement_hides_kept_gone_idx on public.settlement_hides_kept (gone_at);
+
 alter table public.settlement_versions enable row level security;
 alter table public.settlement_version_marks enable row level security; -- no rule: the functions below alone
-revoke all on table public.settlement_versions, public.settlement_version_marks from public, anon, authenticated;
+alter table public.settlement_hides_kept enable row level security; -- no rule: the functions below alone
+revoke all on table public.settlement_versions, public.settlement_version_marks, public.settlement_hides_kept from public, anon, authenticated;
 grant select on table public.settlement_versions to authenticated;
 drop policy if exists "Makers read their own versions" on public.settlement_versions;
 create policy "Makers read their own versions" on public.settlement_versions
@@ -95,6 +107,7 @@ create policy "Makers read their own versions" on public.settlement_versions
 comment on table public.settlement_versions is
   'A settlement''s versions (266), each kept for 30 days. Read by the maker alone; written by keep_daily_versions() and take_settlement_snapshot() alone.';
 comment on table public.settlement_version_marks is 'What keep_daily_versions() saw of each settlement when it last looked (266). No client reads it.';
+comment on table public.settlement_hides_kept is 'What was closed when its card left the settlement (266), for 30 days: a restore closes it again. No client reads it.';
 
 insert into public.system_config (key, value)
 values ('settlement_versions', jsonb_build_object('enabled', true, 'timezone', 'America/New_York', 'hour', 9, 'lastFinishedOn', null, 'openedAt', now()))
@@ -116,6 +129,48 @@ as $$
            where e.key <> '$veil' and jsonb_typeof(e.value) = 'object' and (e.value -> 'revealDm') = 'false'::jsonb) as c;
 $$;
 revoke all on function public._settlement_closed(jsonb) from public, anon, authenticated;
+
+-- The card an address names, as `kind:id`: a card's own, or the one a field stands on.
+create or replace function public._hide_card(address text)
+returns text
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  select substring(address from '^(?:card|field):([^:]+):') || ':'
+         || coalesce(substring(address from '^card:[^:]+:(.+)$'), substring(address from '^field:[^:]+:(.+):[^:]+$'));
+$$;
+revoke all on function public._hide_card(text) from public, anon, authenticated;
+
+-- A hide that leaves the row: where its card is not in the record any more it went with the card, and is kept. Where the card stands its maker opened it,
+-- and nothing of it is kept.
+create or replace function public._keep_hides_that_leave()
+returns trigger
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  v_left text[] := array(select jsonb_array_elements_text(public._settlement_closed(old.gallery_member_overrides))
+                         except select jsonb_array_elements_text(public._settlement_closed(new.gallery_member_overrides)));
+  v_held text[];
+begin
+  if v_left = '{}' then return null; end if;
+  -- the cards by the ids of the record itself; the whole list, which is dear, only where one of these is not among them
+  v_held := array(select v.kind || ':' || public._gallery_veil_card_id(v.kind, v.card)
+                    from public._gallery_veil_cards(case when jsonb_typeof(new.data) = 'object' then new.data end) as v(kind, card));
+  if exists (select 1 from unnest(v_left) as l(a) where public._hide_card(l.a) = any(v_held) is not true) then v_held := public._card_ids_held(new.data); end if;
+  delete from public.settlement_hides_kept k where k.settlement_id = new.id and k.address = any(v_left) and public._hide_card(k.address) = any(v_held);
+  insert into public.settlement_hides_kept (settlement_id, address, gone_at)
+    select new.id, l.a, now() + interval '720 hours' from unnest(v_left) as l(a) where public._hide_card(l.a) <> all(v_held)
+    on conflict (settlement_id, address) do update set gone_at = excluded.gone_at;
+  return null;
+end;
+$$;
+revoke all on function public._keep_hides_that_leave() from public, anon, authenticated;
+drop trigger if exists settlements_hides_kept on public.settlements;
+create trigger settlements_hides_kept after update on public.settlements
+  for each row when (old.gallery_member_overrides is distinct from new.gallery_member_overrides) execute function public._keep_hides_that_leave();
 
 -- What the maker sees of a settlement, whole. The prose stamped for readers at a save is composed anew by the page and is left out.
 create or replace function public._settlement_version_copy(s public.settlements)
@@ -253,6 +308,7 @@ begin
     get diagnostics v_n = row_count;
     exit when v_n = 0;
   end loop;
+  delete from public.settlement_hides_kept where gone_at <= p_at;
 
   -- d. what changed since the last look. A settlement that has today's version is not looked at again today, so a change made meanwhile is tomorrow's.
   for r in
@@ -422,6 +478,7 @@ begin
 
   -- 1. the record and what goes with it, as the maker's own save writes them: the triggers carry each hide with its card and each word with its power
   v_held := public._card_ids_held(s.data);
+  delete from public.settlement_hides_kept k where k.settlement_id = s.id and public._hide_card(k.address) = any(v_held); -- it stands: today's eye holds
   update public.settlements t
      set data = case when p_state ? 'data' then p_state -> 'data' else t.data end,
          neighbour_links = case when p_state ? 'neighbour_links' then nullif(p_state -> 'neighbour_links', 'null'::jsonb) else t.neighbour_links end,
@@ -434,16 +491,17 @@ begin
    where t.id = s.id
   returning * into s;
 
-  -- 2. the maker's words and the eyes, once the record stands. A card that comes back is closed where that state had it closed; where it cannot tell, closed.
+  -- 2. the maker's words and the eyes, once the record stands. A card that comes back is closed where that state had it closed, or
+  -- where it was closed when it left; where that state cannot tell, closed.
   v_back := array(select unnest(public._card_ids_held(s.data) || public._card_ids_held(v_told -> 'aiSettlement')) except select unnest(v_held));
   v_eyes := s.gallery_member_overrides;
   for a in
     select 'card:' || b.x from unnest(v_back) as b(x) where v_shut is null
     union
     select c.x #>> '{}' from jsonb_array_elements(coalesce(v_shut, '[]'::jsonb)) as c(x)
-     where jsonb_typeof(c.x) = 'string'
-       and (substring(c.x #>> '{}' from '^(?:card|field):([^:]+):') || ':'
-            || coalesce(substring(c.x #>> '{}' from '^card:[^:]+:(.+)$'), substring(c.x #>> '{}' from '^field:[^:]+:(.+):[^:]+$'))) = any(v_back)
+     where jsonb_typeof(c.x) = 'string' and public._hide_card(c.x #>> '{}') = any(v_back)
+    union
+    select k.address from public.settlement_hides_kept k where k.settlement_id = s.id and public._hide_card(k.address) = any(v_back)
     order by 1
   loop
     v_eyes := public._eye_after(v_eyes, a, true);
@@ -488,6 +546,7 @@ begin
     delete from public.consent_change_records where user_id = new.id;
     perform public._purge_private_mail(new.id); -- 263
     delete from public.settlement_versions where user_id = new.id; -- 266
+    delete from public.settlement_hides_kept k using public.settlements t where t.id = k.settlement_id and t.user_id = new.id; -- 266
     delete from public.settlement_changes where user_id = new.id; -- 266
   end if;
   return new;
