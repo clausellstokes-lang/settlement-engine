@@ -18,6 +18,7 @@ import { ruledByTheGrid, seatsByHolder } from '../../domain/seat/seatLaw.js';
 import { GRID_POWER_OF_ROW } from '../../domain/seat/majorPowers.js'; // the power that rules, by its own row
 import { whyTheRecordBears } from '../../domain/seat/whyThisGovernment.js'; // SEAT-10 U6 (E65): the final-record pass reads the record's own law
 import { membersByRank } from '../../domain/people/membership.js'; // FAITH-CURE AR-13b: and the form's roster (its own line: F31, no packed lines)
+import { defenseFactsOf, forceWordsOf } from '../../domain/defense/defenseFacts.js';
 
 // BAR8-K-POWERS (rule 13g, the audit's C21547; BRIEF-BAR8 K-POWERS 1): THE GUARD AND THE GUILD'S NOTE READS THEIR TIE. Where
 // the governing seat is itself a criminal power (a purchased council: "Shadow Senate", "Corrupt Council"), the hall-capture
@@ -70,6 +71,8 @@ const standLevel = (a, b) => Math.round(Number(a.power)) === Math.round(Number(b
 const namedCouncil = (factions) => seatIsCouncil(factions.find((f) => f.isGoverning)?.faction);
 /** Does a council or an assembly govern? The seat's own way says it; where the record has none, the name of the governing row. @param {ReadonlyArray<{ faction: string, isGoverning?: boolean }>} factions @param {{ way?: unknown } | null} seat @returns {boolean} */
 const councilSits = (factions, seat) => (seat?.way ? seat.way === 'council' || seat.way === 'assembly' : namedCouncil(factions));
+/** The force's word where nobody armed stands (defenseFacts.js :: forceWordsOf): then no guard deals with anybody. */
+const NOBODY_ARMED = forceWordsOf(defenseFactsOf({ institutions: [] })).body;
 
 // BAR6-POWERS (LAW 10f-weight, the audit's C110252, the chair's 10/c): the nobles' card said "The merchant guilds now have more
 // say" of the FIRST power whose name holds "Merchant", which may be the ruling Grand Merchant Oligarchy while the Merchant Guilds
@@ -390,7 +393,7 @@ export const annotateFactionStanding = (factions, force = { body: 'garrison' }, 
           var religiousRivalForGuard = factions.find(function (member) {
             return bornNameOf(member.faction).toLowerCase().includes('religious');
           });
-          if (religiousRivalForGuard && Math.abs(religiousRivalForGuard.power - power) < 10) {
+          if (religiousRivalForGuard && force.body !== NOBODY_ARMED && Math.abs(religiousRivalForGuard.power - power) < 10) {
             var guardReligiousNote =
               `They and the religious authorities both keep people in line. The ${force.body} deals with bodies and the clergy with minds, and each wishes the other would keep quieter.`;
             standing = standing ? standing + ' ' + guardReligiousNote : guardReligiousNote;

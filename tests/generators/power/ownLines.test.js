@@ -64,6 +64,16 @@ describe('the sentences on a power\'s place', () => {
     expect(crime('Gentry')).toContain('enough to keep them down');
     expect(crime('Organized Crime')).toBe('');
   });
+  test('no guard deals with bodies where nobody armed stands', () => {
+    const at = (body) => { const list = [row('Religion', 20, { isGoverning: true }), row('Military', 14)]; annotateFactionStanding(list, { body }); return list[1].desc; };
+    expect(at('watch')).toContain('The watch deals with bodies and the clergy with minds');
+    expect(at('guard')).not.toMatch(/deals with bodies|both keep people in line/);
+    // and no birth says it
+    for (const s of BORN) {
+      const { watch, garrison, militia, mercenary } = defenceOf(s);
+      if (!(watch || garrison || militia || mercenary)) for (const f of s.powerStructure.factions) expect(f.desc, s.name).not.toMatch(/deals with bodies/);
+    }
+  });
   test('the ruler\'s own line is no claim that a small share lowers; the same line on another power is', () => {
     const rows = (governs) => [row('Merchants', 15, { powerLabel: 'Minor', isGoverning: governs, desc: HOLDER_LINES.merchants }), row('Religion', 40, { powerLabel: 'Dominant', isGoverning: !governs })];
     const ruling = rows(true); settleClaimsToLabel(ruling, 'town');
