@@ -108,7 +108,7 @@ export default function PlaceInRegionCard() {
             {orderByName(campaigns, realmNameOf).map(c => <option key={c.id} value={c.id}>{realmNameOf(c)}</option>)}
           </select>
           {campaigns.length === 0 && (
-            <span className="sg-help-line">No campaigns yet.{NEW_CAMPAIGN_SHOWN && ' Create one in the Library.'}</span>
+            <span className="sg-help-line">{NEW_CAMPAIGN_SHOWN ? 'No campaigns yet. Create one in the Library.' : 'No campaigns yet.'}</span>
           )}
         </label>
 
