@@ -38,8 +38,8 @@ class Fallen extends Component {
 
 const settled = (/** @type {Element} */ place) => plainWords(place.textContent) !== '' && !place.querySelector('[data-reading-waits]');
 
-/** One page of one state. @param {any} Dossier @param {State} state @param {string} page @returns {Promise<ReadPage>} */
-async function readPage(Dossier, state, page) {
+/** One page of one state. @param {any} Dossier @param {State} state @param {string} page @param {(place: Element) => any} take what is taken of it @returns {Promise<ReadPage>} */
+async function readPage(Dossier, state, page, take) {
   const place = document.createElement('div');
   /** @type {import('react-dom/client').Root | null} */
   let root = null;
@@ -61,7 +61,7 @@ async function readPage(Dossier, state, page) {
       if (now < 0 && Date.now() > until) return { id: page, failed: true, blocks: [] };
     }
     await freeMoment();
-    return { id: page, blocks: blocksRead(place) };
+    return { id: page, blocks: take(place) };
   } catch {
     return { id: page, failed: true, blocks: [] };
   } finally {
@@ -71,15 +71,15 @@ async function readPage(Dossier, state, page) {
 }
 
 /**
- * Everything the dossier prints of a state, page by page. @param {State} state @param {{ pages?: ReadonlyArray<string> }} [asked] @returns {Promise<Reading>}
+ * Everything the dossier prints of a state, page by page. @param {State} state @param {{ pages?: ReadonlyArray<string>, take?: (place: Element) => any }} [asked] `take`: another eye on the same drawn page, for a case @returns {Promise<Reading>}
  */
-export async function readDossier(state, { pages } = {}) {
+export async function readDossier(state, { pages, take = blocksRead } = {}) {
   const [{ default: Dossier }] = await Promise.all([import('./drawnDossier.jsx'), loadVoices()]);
   /** @type {ReadPage[]} */
   const out = [];
   for (const page of pages || DRAWN_PAGES.filter((p) => !p.when || p.when(state)).map((p) => p.id)) {
     await freeMoment();
-    out.push(await readPage(Dossier, state, page));
+    out.push(await readPage(Dossier, state, page, take));
   }
   return { pages: out };
 }
