@@ -724,7 +724,7 @@ export const generatePowerStructure = (
   // Apply multipliers before relationship computation (relationships use final powers)
   applyLegitimacyMultipliers(factions, publicLegitimacy, tier, { seatWeighed: grid }); // the grid's law: legitimacy is in the contest already
   settleClaimsToLabel(factions, tier, lowerInstNames, publicLegitimacy, seatHolderApartOf(factions, config)?.holder.faction ?? null, grid ? { council: seat?.way === 'council' || seat?.way === 'assembly' } : null); // SEAT-10 U6 (CS12, condition 4): the holder's own row; COHERENCE-POWERS-8 (POWERS-11: the roster read): no claim the label denies
-  annotateFactionStanding(factions, standingForce, { publicLegitimacy, config }); // SEAT-10 U6 (fault c): the born config, so the coup reading reads the world's seat law; SW-B1 (P51): on the power order the cards print, after the multipliers' re-sort; BAR4-HISTORY C14176 (FS2): the seat's legitimacy, for its coup reading
+  annotateFactionStanding(factions, standingForce, { publicLegitimacy, config, way: seat?.way }); // SEAT-10 U6 (fault c): the born config, so the coup reading reads the world's seat law; SW-B1 (P51): on the power order the cards print, after the multipliers' re-sort; BAR4-HISTORY C14176 (FS2): the seat's legitimacy, for its coup reading
 
   const safetyRatio = safetyRatioOf(instFlags);
   // ALLEGIANCE-CAR2 (2026-11-08, the allegiance design §3.4, J-13 — ONE writer): the hall-capture state is

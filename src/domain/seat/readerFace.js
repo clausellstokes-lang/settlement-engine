@@ -120,6 +120,7 @@ export const RIVAL_NOTES = Object.freeze({
     'The artisans currently carry more weight than they do, and the merchants are working to change that\\.',
     'The craft guilds are close behind, contesting every pricing and quality-standard decision they try to push through council\\.',
     'The artisans are close behind, contesting every pricing and quality-standard decision they try to push through council\\.',
+    'The artisans are close behind, contesting every pricing and quality-standard decision they try to push through\\.', // where no council governs
     'The craft guilds are present but outpaced; merchants set prices, craft masters object, and merchants win more often than not\\.',
     'The artisans are present but outpaced; merchants set prices, craft masters object, and merchants win more often than not\\.',
     `${ANY_WORDS}[Cc]raft [Gg]uilds${ANY_WORDS}${SENTENCE_END}`,

@@ -61,9 +61,10 @@ export function powerCardsAnew(before, after) {
   const kept = (/** @type {Rec} */ row) => typeof row.desc !== 'string' || isEdited(row, 'desc');
   const bare = withTrueOwnLines(after, rows.map((row) => (kept(row) ? row : { ...row, desc: row.isGoverning === true ? rulersLine(after, ownLineOf(row.desc)) : inSeatWords(ownLineOf(row.desc), council) })));
   settleClaimsToFinalLabel(bare, new Set(bare.filter((_row, i) => !kept(rows[i]))), String(after.tier || ''), nativeSemanticNames(houses).map((n) => String(n).toLowerCase()));
+  const own = bare.map((row) => (row.isGoverning === true ? row.desc : inSeatWords(String(row.desc), council))); // the line of a word names the seat by its way too
   const told = rows.map((row, i) => {
     if (kept(row)) return row;
-    const desc = [bare[i].desc, standingToday(after.powerStructure, houses, nameOf(/** @type {any} */ (row)))].filter(Boolean).join(' ');
+    const desc = [own[i], standingToday(after.powerStructure, houses, nameOf(/** @type {any} */ (row)))].filter(Boolean).join(' ');
     return desc === row.desc ? row : { ...row, desc };
   });
   return told.every((row, i) => row === rows[i]) ? after : { ...after, powerStructure: { ...after.powerStructure, factions: told } };

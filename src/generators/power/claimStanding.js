@@ -45,6 +45,8 @@ const SEAT_WORDS = Object.freeze([
   ['and fund the council.', 'and fund the hall.'],
   ['and the council knows it.', 'and the hall knows it.'],
   ['the council works alongside them, not over them.', 'the hall works alongside them, not over them.'],
+  ['and reports to the council.', 'and reports to the hall.'],
+  ['present in council discussions through intermediaries', "present in the hall's discussions through intermediaries"],
   ['expect council access in return.', 'expect access to the hall in return.'],
 ]);
 /** The seat's words in a power's line as the way of ruling has them: "the council" where a council or an assembly sits, "the hall" anywhere else. @param {string} desc @param {boolean} council @returns {string} */

@@ -64,6 +64,11 @@ const isWeakPower = (f) => ['Minor', 'Suppressed'].includes(powerLabelOf(f.power
 const arcaneAheadSaid = (rival) => // TAIL-CLOSE-SRC-4 (SR4): named as its card names it, by the one grammar reader, as every power is
   powerNameWithArticle(rival.faction, true) + (pluralPowerName(powerSentenceName(rival.faction)) ? ' have' : ' has');
 
+/** Does the governing row's name say a council? @param {ReadonlyArray<{ faction: string, isGoverning?: boolean }>} factions @returns {boolean} */
+const namedCouncil = (factions) => seatIsCouncil(factions.find((f) => f.isGoverning)?.faction);
+/** Does a council or an assembly govern? The seat's own way says it; where the record has none, the name of the governing row. @param {ReadonlyArray<{ faction: string, isGoverning?: boolean }>} factions @param {{ way?: unknown } | null} seat @returns {boolean} */
+const councilSits = (factions, seat) => (seat?.way ? seat.way === 'council' || seat.way === 'assembly' : namedCouncil(factions));
+
 // BAR6-POWERS (LAW 10f-weight, the audit's C110252, the chair's 10/c): the nobles' card said "The merchant guilds now have more
 // say" of the FIRST power whose name holds "Merchant", which may be the ruling Grand Merchant Oligarchy while the Merchant Guilds
 // stand Suppressed beneath the nobles: the clause names the power it weighed, in arcaneAheadSaid's form.
@@ -114,7 +119,8 @@ const saysItsOwnWay = (f) => !!f.of && isPowerOfACrisis(String(bornNameOf(f.fact
  * settles after the coherence seam hand the record's rows (`rosterText.js`); a page reader over a served roster (the share
  * veil's) hands the served rows. A caller that passes no rows (the power step's first call, every caller before 13G) gets
  * today's lines, unchanged: the gate is `seatBoughtOf` alone.
- * @param {any[]} factions @param {{ body: string }} [force] @param {{ publicLegitimacy?: any, config?: any, factionRelationships?: unknown } | null} [seat]
+ * The grid's law marks a power, whose name says no council: there the seat's own `way` says whether one sits (`councilSits`).
+ * @param {any[]} factions @param {{ body: string }} [force] @param {{ publicLegitimacy?: any, config?: any, factionRelationships?: unknown, way?: unknown } | null} [seat]
  */
 export const annotateFactionStanding = (factions, force = { body: 'garrison' }, seat = null) => { // F1: `force` is `defenseFacts.js :: forceWordsOf`, the garrison's words by default
       var factionNames = factions.map(function (f) {
@@ -199,7 +205,7 @@ export const annotateFactionStanding = (factions, force = { body: 'garrison' }, 
           rank === 2 &&
             (gapAbove <= 5 && gapBelow <= 5
               ? (standing = topTwoGap <= 5 && levelCount >= 3
-                  ? `${LADDER.level[0]}${seatIsCouncil(factions.find((x) => x.isGoverning)?.faction) ? 'council vote' : 'decision'}${LADDER.level[1]}`.replace(/^Three/, LEVEL_COUNT_WORDS[Math.min(levelCount, LEVEL_COUNT_WORDS.length - 1)]) // TAIL-POWERS-B: a vote only where a council sits; TAIL-POWERS-B-4: their number
+                  ? `${LADDER.level[0]}${namedCouncil(factions) ? 'council vote' : 'decision'}${LADDER.level[1]}`.replace(/^Three/, LEVEL_COUNT_WORDS[Math.min(levelCount, LEVEL_COUNT_WORDS.length - 1)]) // TAIL-POWERS-B: a vote only where a council sits; TAIL-POWERS-B-4: their number
                   : LADDER.atTable[0])
               : gapAbove <= 10
                 ? (standing =
@@ -226,7 +232,7 @@ export const annotateFactionStanding = (factions, force = { body: 'garrison' }, 
                 craftGuildRival.power > power
                   ? 'The artisans currently carry more weight than they do, and the merchants are working to change that.'
                   : rulesHere(craftGuildRival) ? '' : craftGuildRival.power > power - 8 && !isWeakPower(craftGuildRival)
-                    ? 'The artisans are close behind, contesting every pricing and quality-standard decision they try to push through council.'
+                    ? `The artisans are close behind, contesting every pricing and quality-standard decision they try to push through${councilSits(factions, seat) ? ' council' : ''}.`
                     : 'The artisans are present but outpaced; merchants set prices, craft masters object, and merchants win more often than not.';
               if (craftGuildNote) standing = standing ? standing + ' ' + craftGuildNote : craftGuildNote;
             }

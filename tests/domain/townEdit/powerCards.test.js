@@ -6,6 +6,7 @@ import { beforeAll, describe, expect, test } from 'vitest';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
 import { applyTownChange } from '../../../src/domain/townEdit/door.js';
 import { ownLineOf, powerCardsAnew } from '../../../src/domain/townEdit/powerCards.js';
+import { governmentChoicesOf } from '../../../src/domain/townEdit/governmentChoose.js';
 import { rulerChoicesOf } from '../../../src/domain/townEdit/rulerChoose.js';
 import { liveInstitutions } from '../../../src/domain/institutions/institutionRoster.js';
 import { applyUserEdit } from '../../../src/domain/userEdits.js';
@@ -86,6 +87,28 @@ describe('a card speaks of what stands here', () => {
     const next = change(forge(...SIZE_CARDS[0]), { kind: 'add-institution', name: 'Parish church' }).town.settlement;
     expect(cards(next).Religion).toMatch(/^The hamlet priest is the most educated person for miles;/);
   });
+  test('where neither a council nor an assembly governs no card speaks of the council, and back again it does', () => {
+    const ways = new Set();
+    for (const s of [TOWN, CITY]) {
+      expect(['council', 'assembly']).toContain(s.powerStructure.seat.way);
+      const spoken = Object.values(cards(s)).filter((desc) => /\bcouncil\b/.test(desc)).length;
+      expect(spoken, s.name).toBeGreaterThan(0);
+      for (const { id } of governmentChoicesOf(s).filter((c) => !c.on)) {
+        const next = change(s, { kind: 'choose-government', name: id }).town.settlement;
+        const { way } = next.powerStructure.seat;
+        const said = Object.values(cards(next)).filter((desc) => /\bcouncil\b/.test(desc));
+        if (['council', 'assembly'].includes(way)) expect(said.length, id).toBe(spoken); else expect(said, `${id} (${way})`).toEqual([]);
+        ways.add(way);
+        if (!['council', 'assembly'].includes(way)) expect(cards(change(next, { kind: 'choose-government', name: s.powerStructure.seat.name }).town.settlement), id).toEqual(cards(s));
+      }
+    }
+    expect(ways.size).toBeGreaterThan(1);
+  }, 120000);
+  test('the artisans who are close behind push their decisions through the council only where one sits', () => {
+    const at = (way) => { const rows = [['Merchants', 24], ['Artisans', 22], ['Gentry', 12]].map(([faction, power]) => ({ faction, power, desc: '', isGoverning: faction === 'Gentry' })); return standingToday({ factions: rows, seat: { way } }, [], 'Merchants'); };
+    for (const way of ['council', 'assembly']) expect(at(way)).toContain('decision they try to push through council.');
+    for (const way of ['crown', 'office', 'steward']) expect(at(way)).toMatch(/decision they try to push through\.$/);
+  });
 });
 
 describe('any other change', () => {
@@ -120,7 +143,7 @@ describe('the sentences on a power\'s place', () => {
     for (let i = 0; i < 600; i += 1) {
       const rows = names.map((faction) => ({ faction, power: Math.round(rng.random() * 40) + 1, desc: '', isGoverning: false })).sort((a, b) => b.power - a.power);
       rows[Math.floor(rng.random() * rows.length)].isGoverning = true;
-      annotateFactionStanding(rows, { body: 'watch' });
+      annotateFactionStanding(rows, { body: 'watch' }, { way: i % 2 ? 'council' : 'crown' });
       for (const f of rows) { expect(ownLineOf(`Its own line. ${f.desc}`), f.desc).toBe('Its own line.'); if (f.desc) met.add(f.desc); }
     }
     expect(met.size).toBeGreaterThan(60);
