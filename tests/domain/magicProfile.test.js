@@ -121,9 +121,10 @@ describe('institutionalControl', () => {
   });
 
   it('keeps current custom arcane and healing display names presentation-only', () => {
+    // a roster that stands and holds no house of magic: an empty one says nothing of the place, and reads as the world's own level
     const base = {
       config: { magicLevel: 'moderate' },
-      institutions: [],
+      institutions: [{ name: 'Town hall' }],
       powerStructure: { factions: [] },
     };
     const namesakes = [
@@ -139,11 +140,11 @@ describe('institutionalControl', () => {
     const baseline = deriveMagicProfile(base);
     const custom = deriveMagicProfile({
       ...base,
-      institutions: currentCustom,
+      institutions: [...base.institutions, ...currentCustom],
     });
     const legacy = deriveMagicProfile({
       ...base,
-      institutions: namesakes,
+      institutions: [...base.institutions, ...namesakes],
     });
 
     expect(custom.availability).toBe(baseline.availability);
