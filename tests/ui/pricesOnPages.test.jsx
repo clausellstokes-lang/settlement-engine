@@ -14,6 +14,7 @@ import WhatChanges from '../../src/components/townPages/WhatChanges.jsx';
 import { USUAL_UNLESS_GIVEN, pricesSaidOf } from '../../src/domain/display/priceShown.js';
 import { PRICE_STEPS, PRICE_WORDS } from '../../src/domain/display/priceWords.js';
 import { playersRecordAtRest } from '../../src/domain/display/playersRecordAtRest.js';
+import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
 import { Services } from '../../src/pdf/sections/Services.jsx';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import { buildJournalPages } from '../../src/foundry/journalPages.js';
@@ -115,6 +116,18 @@ describe('the prints', () => {
       expect(early).toContain('Fresh bread');
       expect(early).not.toContain(USUAL_UNLESS_GIVEN); // anchored: toContain('Fresh bread') on the same text
     });
+  }
+});
+
+test('the page, the search, the prints and every shared copy give one reason for one price', () => {
+  for (const [door, read] of Object.entries({ 'the readers\' record': playersRecordAtRest, 'the shared copy': toPublicSafe })) {
+    const copy = read(town);
+    const [mine, theirs] = [[town, 'owner'], [copy, 'player']].map(([record, audience]) => new Map(entriesOf(record, audience).map(({ row, el }) => [`${row.storedName ?? row.name}|${row.institution}`, el.querySelector('.lk-services-price')?.textContent ?? null])));
+    expect(theirs.size, door).toBeGreaterThan(10);
+    expect([...theirs].filter(([key, line]) => mine.get(key) !== line), door).toEqual([]);
+    for (const reason of ['Short of grain.', 'Short of healers.', 'Needs reagents from outside.']) expect([...theirs.values()].some((line) => line?.endsWith(reason)), `${door}: ${reason}`).toBe(true);
+    for (const [print, of] of Object.entries(PRINTS)) expect(of(copy), `${door}, ${print}`).toContain('Fresh bread (double, short of grain)');
+    cleanup();
   }
 });
 

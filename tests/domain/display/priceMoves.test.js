@@ -31,9 +31,11 @@ describe('what costs more and what costs less', () => {
     expect(priceMovesOf(after, usual)).toEqual({ more: ['stabling', 'tools'], less: ['healers', 'bread', 'meat', 'salted fish'] });
   });
 
-  test('an entry the page derives is told by its own name', () => {
-    const after = at({}, [{ name: 'Spell scrolls', institution: 'Scroll scribe', step: 'double' }]);
-    expect(priceMovesOf(usual, after)).toEqual({ more: ['spell scrolls'], less: [] });
+  test('an entry the page derives is told by its kind, and by its own name where it is of none', () => {
+    const scrolls = at({}, [{ name: 'Spell scrolls', institution: 'Scroll scribe', step: 'double' }]);
+    expect(priceMovesOf(usual, scrolls)).toEqual({ more: ['magic items'], less: [] });
+    const land = at({}, [{ name: 'Land sales', institution: 'Town hall', step: 'double' }]);
+    expect(priceMovesOf(usual, land)).toEqual({ more: ['land sales'], less: [] });
   });
 
   test('told is only what stands with a price on both sides', () => {
