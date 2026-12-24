@@ -99,16 +99,19 @@ export default function AboutManifesto() {
         <WholeLoopSchematic />
       </Plate>
 
-      {/* WHO STANDS BEHIND IT (the owner, 21:23 to 21:27 UTC on 2026-12-24: "make it emotional relatable, resonate, vulnerable and
-          appropriate", "in a conversation back and forth"): they talk with the reader, whose questions stand in quotation marks. Every fact
-          is one they gave for this page; no name, no address and no employer of theirs is said anywhere. */}
+      {/* WHO STANDS BEHIND IT (the owner, 21:23 to 21:27 and 22:03 UTC on 2026-12-24: "make it emotional relatable, resonate, vulnerable
+          and appropriate", "in a conversation back and forth"): they talk with the reader, whose questions stand in quotation marks at the
+          head of a paragraph. Every fact is one they gave for this page; the glassblower and the salt stand for whatever a player asks.
+          No name, no address and no employer of theirs is said anywhere. */}
       <Band id={anchorFor('who')} title="Who we are">
         <p>“So who’s behind all this?” I am, with my group beside me. You can call me First Chancellor. I’ve played tabletop role-playing games for more than ten years, on both sides of the screen. I’m a lifelong nerd on the east coast of the USA, and I work as an activist and lobbyist for the environment and the climate.</p>
-        <p>“And you’re one of the great game masters?” I wish. I wanted to give my players something amazing, but I’m no Matt Mercer or Brennan Lee Mulligan. I prepare in whatever hours life leaves over. You too? Then you know how it goes.</p>
-        <p>I once heard that our games stand on three pillars: combat, roleplay and exploration. Think back over your last few sessions. How much of them was exploration? In the games I’ve played and in the ones I’ve run, it’s the pillar that so often gets left behind. That isn’t because game masters are bad at it. We’re all juggling, and it’s the easiest one to drop.</p>
-        <p>“Can’t you just make a place up?” A roadside inn, yes. It’s small, and so is whatever your players set off there. But worlds turn on their cities, and on all that grows out from them, and a homebrew city is the hardest place of all to fill and to hold together. Your players may walk straight past it. Or they stop at the one door you never thought about, look up at you, and wait.</p>
-        <p>So in late 2025 I began to build something that would carry the city for me, so that my players and I could explore it down to the last door. My group’s insights have shaped it from the start.</p>
-        <p>Then I thought: let’s bring it to the world. You have a place like that too, haven’t you, one you love and never had the time to finish? This is for you.</p>
+        <p>“How did it begin?” With a question. As a player I’d ask things like: “Does this city have a glassblower?” In my head it made perfect sense. The game master’s mind was elsewhere, deep in the story, and often the answer was no.</p>
+        <p>“Did you argue?” Never. My question pulled them away from the story, and they were trying to run a fair and fun game for everyone. That’s rule number one. But the more I thought about it, the less the distraction seemed to be the trouble. They had no way to see how the city hung together. Even to say “Sure”, they’d have had to stop the game for five or ten minutes and work out how it all fits.</p>
+        <p>“And when you run the game?” I’m absolutely horrible at improvising. I’m also a bit of a perfectionist, so I make up for it by preparing, and then I prepare some more. I’m no Matt Mercer or Brennan Lee Mulligan, and I don’t try to be. I still want to give my players something amazing, in whatever hours life leaves over. You too? Then you know how it goes.</p>
+        <p>I once heard that our games stand on three pillars: combat, roleplay and exploration. The third is the one that so often gets left behind, and that isn’t because game masters are bad at it. We’re all juggling. To me it means freedom. Can we go to that shop? Does this town have a healer? What if we corner the market in salt, just to make the villain nervous? It’s a good plan, and it’s nowhere in your notes. Making up one answer on the spot is hard. Connecting it to everything else is harder.</p>
+        <p>“Can’t you just make a place up?” A roadside inn, yes. It’s small, and so is whatever your players set off there. But worlds turn on their cities, and a city should be packed with things to explore: people with ties to rumours, to markets, to secrets. You rarely see one like that, outside the few famous cities that have shelves of books about them.</p>
+        <p>So in late 2025 I began to build something that would carry the city for me, so that my players and I could explore it down to the last door. My group’s insights have shaped it from the start. Then I thought: let’s bring it to the world.</p>
+        <p>The next time someone at your table asks for a glassblower, I hope you can say “Sure”, tell them who runs the place, and play on.</p>
       </Band>
 
       <Band id={anchorFor('premise')} title="Built from causes">
