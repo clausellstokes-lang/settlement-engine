@@ -11,6 +11,7 @@
  */
 import { heldSeatOf } from './heldSeat.js';
 import { holdsCustomContent, takeUnits, workTown } from './houseWorking.js';
+import { givenTo } from './makersNames.js';
 
 /** @typedef {Record<string, any>} Rec */
 
@@ -26,7 +27,10 @@ export function weighedUnder(before, settlement) {
   if (powerStructure) { // the institutions' answers to a crisis go with the figures they made
     const { factions, publicLegitimacy, crisisMoves } = /** @type {Rec} */ (powerStructure);
     const { crisisMoves: _was, ...seated } = settlement.powerStructure;
-    settlement.powerStructure = { ...seated, ...(crisisMoves ? { crisisMoves } : {}), factions, publicLegitimacy };
+    // one that stands again with the choice is no row of the record before it, so what its maker wrote on it is laid on the row the working gives
+    const again = new Map(seated.factions.map((/** @type {Rec} */ row) => [row.faction, row]));
+    for (const { faction } of before.powerStructure.factions) again.delete(faction);
+    settlement.powerStructure = { ...seated, ...(crisisMoves ? { crisisMoves } : {}), factions: factions.map((/** @type {Rec} */ row) => (again.has(row.faction) ? { ...row, ...givenTo(again.get(row.faction)) } : row)), publicLegitimacy };
   }
   return Object.keys(parts);
 }

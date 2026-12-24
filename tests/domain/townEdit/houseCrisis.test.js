@@ -7,6 +7,7 @@
 import { describe, it, expect, beforeAll } from 'vitest';
 import { applyTownChange } from '../../../src/domain/townEdit/door.js';
 import { crisesOf } from '../../../src/domain/townEdit/houseCrisis.js';
+import { CRISIS_WAS, withoutMemory } from '../../../src/domain/townEdit/firstPlace.js';
 import { unlistedDifferences } from '../../helpers/townEditProof.js';
 import { forgeTowns, frozenSave } from './townEditTowns.js';
 import { expectPresentThenAbsent } from '../../helpers/anchoredNegatives.js';
@@ -107,7 +108,7 @@ describe('the crisis kinds', () => {
     expect(r.left).toContainEqual({ thing: { kind: 'power', name: 'War Council' }, cause: 'power_without_member' });
   });
 
-  it('an add and its removal, and a removal and its add back, leave the settings letter for letter', () => {
+  it('an add and its removal, and a removal and its add back, leave the settings letter for letter; only the way back is kept while the crisis stands', () => {
     const s = town('village/hills/river');
     const added = change(s, { kind: 'add-crisis', type: 'under_siege' }).town.settlement;
     const back = change(added, { kind: 'remove-crisis', type: 'under_siege' }).town.settlement;
@@ -116,7 +117,8 @@ describe('the crisis kinds', () => {
     const c = town('city/plains/crossroads');
     const removed = change(c, { kind: 'remove-crisis', type: 'under_siege' }).town.settlement;
     const again = change(removed, { kind: 'add-crisis', type: 'under_siege' }).town.settlement;
-    expect([again.config, again._config]).toEqual([c.config, c._config]);
+    expect(again._config[CRISIS_WAS]?.type).toBe('under_siege');
+    expect([again.config, withoutMemory(again, CRISIS_WAS)._config]).toEqual([c.config, c._config]);
   });
 
   it('refusals by code', () => {

@@ -41,6 +41,7 @@
  * DM-only by construction: `npcs[].goal` (and so `intent`) never reaches a public page (design §6.3).
  */
 
+import { sameJson } from '../../kernel/sameJson.js';
 import { GOAL_FAMILY_LINES, GOAL_LINE_MIN_MEMBERS, GOAL_LINE_NOT_ON_TIES, GOAL_RESERVE_LINES, PERSONALITY_CLUSTER_OF, TIE_TYPE_TO_GOAL_SUBKIND } from '../../data/people/goalFamilies.js'; import { facesInPower } from '../../domain/people/cardPowers.js'; // BAR8 K-PEOPLE (14h): the power's members as the Power tab counts them
 import { familyOfInstitution, isLawEnforcementInstitution, isNoPowerInstitution } from '../../data/institutionalCatalog.js';
 import { institutionDisplayName } from '../../domain/display/institutionDisplayName.js';
@@ -1124,7 +1125,7 @@ export function refuseWantsBesideSecrets(settlement, cast, relationships, option
       const families = DRAWN_FAMILIES.filter((f) => f !== 'PERSONALITY' && f !== other && by[f]?.length);
       let walk = [...withReserve(own.map((_, k) => own[(at + 1 + k) % own.length])), ...families.flatMap((f) => withReserve(by[f].map(refuse)))].filter((c) => !c.refused);
       if (named) {
-        const sameTarget = (/** @type {Candidate} */ c) => c.family === old.family && c.kind === old.kind && JSON.stringify(c.target ?? null) === JSON.stringify(old.target ?? null);
+        const sameTarget = (/** @type {Candidate} */ c) => c.family === old.family && c.kind === old.kind && sameJson(c.target ?? null, old.target ?? null);
         const aimsAtNamed = (/** @type {Candidate} */ c) => !!named && c.target?.kind === 'npc' && String(c.target.id) === String(named.id);
         walk = walk.some(sameTarget) ? walk.filter(sameTarget) : walk.filter((c) => !aimsAtNamed(c));
       }

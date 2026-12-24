@@ -15,13 +15,20 @@
  *      for, why it is here, how one arrives, how it eats;
  *   3. tells every line again that names the land, the road, the size, the number of people or a resource and is no longer true
  *      (placeWords.js).
+ *   4. calls a power that goes by another name at the new size (the Manor, the Gentry, the Nobility; the Elders, the Officials) by that
+ *      name, through the whole record: it is the same power, so its people, its ties, its words and its rule stay with it. One its maker
+ *      named goes by that name at every size (makersNames.js).
  * WHAT STAYS: the institutions, the people, the crises and the past, row for row. Listed by code: part `history` `history_held`; a
  * power no person is a member of, a membership whose power is gone (houseLines.js :: powersLeft).
  */
-import { holdsCustomContent, sameJson, dealTroubleHooks, SETTLED_KEYS, takeUnits, WORKED_PARTS, workTown } from './houseWorking.js';
+import { sameJson } from '../../kernel/sameJson.js';
+import { holdsCustomContent, dealTroubleHooks, SETTLED_KEYS, takeUnits, WORKED_PARTS, workTown } from './houseWorking.js';
 import { powersLeft } from './houseLines.js';
 import { getEditedPaths } from '../userEdits.js';
+import { applyFactionRenameToSettlement } from '../factionRename.js';
+import { calledOtherwiseAt } from '../seat/majorPowers.js';
 import { heldSeatOf } from './heldSeat.js';
+import { housesToldForSize } from './houseKept.js';
 import { tensionsOfToday } from './crisisTensions.js';
 import { CHANGE_PLACE, CHANGE_RESOURCE, PLACE_FIELDS, placeFault, placeOf, resourceFault, resourceStateOf } from './placeFit.js';
 import { asAtFirst, linesBetween, PLACE_WAS, withTheWayBack } from './firstPlace.js';
@@ -31,7 +38,7 @@ import { SETTINGS_HOMES, writePlace, writeResource } from './placeSettings.js';
 /** @typedef {import('./delta.js').DeltaLine} DeltaLine */
 /** @typedef {import('./delta.js').LeftLine} LeftLine */
 /** @typedef {Record<string, any>} Rec */
-/** @typedef {{ ok: true, settlement: Rec, delta: DeltaLine[], left: LeftLine[], asItWas?: boolean } | { ok: false, code: string }} Answer */
+/** @typedef {{ ok: true, settlement: Rec, delta: DeltaLine[], left: LeftLine[], asItWas?: boolean, renamed?: Array<[string, string]> } | { ok: false, code: string }} Answer */
 
 /** The parts a place's working may move. */
 const PLACE_PARTS = Object.freeze([...WORKED_PARTS, 'arrivalScene', 'pressureSentence', 'prominentRelationship', 'activeConditions', 'culturalIdentity', 'isolationSupport']);
@@ -86,7 +93,6 @@ function workedOver(settlement, saved, write) {
   const { parts } = takeUnits(settlement, first, second, first, PLACE_PARTS);
 
   const before = structuredClone(settlement);
-  const known = new Set(powersLeft(settlement).map((l) => JSON.stringify(l)));
   for (const [part, value] of Object.entries(parts)) settlement[part] = value;
   for (const key of ['tier', 'population', ...SETTINGS_HOMES]) if (Object.hasOwn(changed, key)) settlement[key] = changed[key];
   for (const key of SETTLED_KEYS) if (!sameJson(rec(first.config)[key], rec(second.config)[key])) settlement.config = { ...settlement.config, [key]: rec(second.config)[key] };
@@ -95,17 +101,22 @@ function workedOver(settlement, saved, write) {
     if (a === undefined || b === undefined || sameJson(a, b) || sameJson(inst.desc, b)) return inst;
     return { ...inst, desc: b };
   });
-  const today = [true, false].map((add) => tensionsOfToday(settlement, first, second, '', add));
+  const troubles = [true, false].map((add) => tensionsOfToday(settlement, first, second, '', add));
   tellAtItsSize(settlement, before.tier);
+  housesToldForSize(before, settlement);
   hooksDealtAgain(settlement);
   makersOwnStay(before, settlement);
+  const renamed = calledOtherwiseAt(settlement, settlement.tier);
+  for (const [name, now] of renamed) applyFactionRenameToSettlement(settlement, name, now);
+  const today = (/** @type {unknown} */ name) => renamed.find(([was]) => was === name)?.[1] ?? name;
+  const known = new Set(powersLeft(before).map((l) => JSON.stringify({ ...l, thing: l.thing.kind === 'power' ? { ...l.thing, name: today(l.thing.name) } : l.thing, ...(l.where ? { where: today(l.where) } : {}) })));
   // the way back is laid at the step's end (`atTheEnd`), so its home is named here
   const delta = [...linesOf(before, settlement).filter((l) => !(l.thing.name === '_config' && l.field === PLACE_WAS)), { op: /** @type {'change'} */ ('change'), thing: { kind: 'part', name: '_config' }, field: PLACE_WAS, cause: 'place_changed' }];
   /** @type {LeftLine[]} */
   const left = [];
   if (!sameJson(first.history, second.history)) left.push({ thing: { kind: 'part', name: 'history' }, cause: 'history_held' });
-  left.push(...powersLeft(settlement).filter((l) => !known.has(JSON.stringify(l))), ...today.flatMap((t) => t.left));
-  return { ok: true, settlement, delta, left };
+  left.push(...powersLeft(settlement).filter((l) => !known.has(JSON.stringify(l))), ...troubles.flatMap((t) => t.left));
+  return { ok: true, settlement, delta, left, ...(renamed.length ? { renamed } : {}) };
 }
 
 /** @param {Rec} settlement @param {Rec} asked @param {Rec} [saved] @returns {Answer} */

@@ -7,6 +7,7 @@
  * REFUSALS, the record untouched: `bad_change`; `not_an_option` (no seat on the record, nothing left, or the name it has); a typed name's
  * own (`powerRename.js :: typedName`); the rename guard's, `name_held_<kind>` (`powerNameHeld.js`): a power's or a person's name is theirs.
  */
+import { sameJson } from '../../kernel/sameJson.js';
 import { applyFactionRenameToSettlement } from '../factionRename.js';
 import { powerNameHeldBy } from '../powerNameHeld.js';
 import { governmentNameOf } from '../seat/governmentRecord.js';
@@ -32,7 +33,7 @@ function apply(settlement, change) {
   /** @type {import('./delta.js').DeltaLine[]} */
   const delta = [{ op: 'change', thing: { kind: 'part', name: 'powerStructure' }, field: 'government', cause: 'power_renamed' }];
   for (const key of Object.keys(settlement)) {
-    if (key !== 'powerStructure' && JSON.stringify(before[key]) !== JSON.stringify(settlement[key])) delta.push({ op: 'change', thing: { kind: 'part', name: key }, cause: 'name_followed' });
+    if (key !== 'powerStructure' && !sameJson(before[key], settlement[key])) delta.push({ op: 'change', thing: { kind: 'part', name: key }, cause: 'name_followed' });
   }
   return { ok: true, settlement, delta };
 }

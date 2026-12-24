@@ -28,7 +28,9 @@ import { seatOfficeOf } from '../seat/seatOffice.js';
 import { HOLDER_LINES } from '../../generators/power/seatedRoster.js';
 import { dualHatHouseOf } from '../../generators/people/representatives.js';
 import { GOVERNMENT_BOXES } from '../../data/governmentGrid.js';
+import { applyFactionRenameToSettlement } from '../factionRename.js';
 import { boxOfSeat, choiceDelta, governmentNameFollows, layBox, openBoxesOf } from './governmentChoose.js';
+import { namesAway, standsAgain } from './makersNames.js';
 import { holderBack, seatMemoryOf, weighedAgain, wordsBack } from './seatKept.js';
 import { weighedUnder } from './choiceWeighed.js';
 
@@ -50,8 +52,13 @@ export function rulerChoicesOf(settlement) {
   if (!settlement?.powerStructure?.seat || occupiersRule(settlement)) return [];
   const plain = plainHolderOf(settlement.tier);
   const listed = powersOf(settlement).map((row) => ({ id: nameOf(row), name: nameOf(row), line: String(row.desc || ''), on: row.isGoverning === true }));
-  return rowsOf(settlement).some((row) => isPlainHolder(row, plain)) ? listed : [...listed, { id: plain, name: plain, line: HOLDER_LINES.folk, on: false }];
+  if (rowsOf(settlement).some((row) => isPlainHolder(row, plain))) return listed;
+  const { own, row } = folkAway(settlement) ?? { own: plain, row: /** @type {Rec} */ ({}) };
+  return [...listed, { id: own, name: own, line: String(row.desc ?? HOLDER_LINES.folk), on: false }];
 }
+
+/** The Elders or the Officials as their maker left them, while they are away; undefined where nobody changed them. @param {Rec} settlement */
+const folkAway = (settlement) => namesAway(settlement).find((name) => name.forge === plainHolderOf(settlement.tier));
 
 /**
  * WHY THIS POWER HOLDS THE SEAT, from the facts as they stand: nobody else is here; nobody is stronger; another is as strong; or a stronger
@@ -89,6 +96,15 @@ export function seatAFirst(s, power) {
  */
 function seated(settlement, winner) {
   const before = structuredClone(settlement);
+  const away = folkAway(settlement);
+  if (away?.own === winner) { // they take the seat by the forge's name for them, and stand again as their maker left them
+    applyFactionRenameToSettlement(settlement, away.own, away.forge);
+    delete settlement.townPlaces.powers;
+    const done = seated(settlement, away.forge);
+    standsAgain(settlement, away);
+    settlement.townPlaces = { ...settlement.townPlaces, powers: before.townPlaces.powers };
+    return { ...done, before };
+  }
   const old = before.powerStructure.seat;
   const from = seatPowerOf(before);
   const plain = plainHolderOf(settlement.tier);

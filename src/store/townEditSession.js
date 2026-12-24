@@ -43,6 +43,7 @@ import { isCanonSave } from '../domain/campaign/canon.js'; import { changeReason
 import { persistSaveUpdate, waitingSaveUpdate, withdrawSaveUpdate } from './campaignSliceShared.js';
 import { adoptPublicProseAck } from './settlementSlice.js';
 import { saves } from '../lib/saves.js';
+import { sameJson } from '../kernel/sameJson.js';
 import { asOneChange, ordered, rememberChange, unstamped } from './lastChange.js';
 import { engineRemoteOpen, runRemoteTownChange } from '../lib/engineRemote.js';
 import { townChangeCode } from '../lib/townChangeRefusal.js';
@@ -325,8 +326,7 @@ function leftOfSteps(steps) {
 function stillTheSavedTown(row, base) {
   if (!row) return false;
   if (String(row.timestamp ?? '') !== String(base.timestamp ?? '')) return false;
-  if (row.settlement === base.settlement) return true;
-  return JSON.stringify(row.settlement) === JSON.stringify(base.settlement);
+  return sameJson(row.settlement, base.settlement);
 }
 
 /**
@@ -417,7 +417,7 @@ export async function writeSavedRecord(get, set, row, settlement, also = {}) {
   if (ok || landed) { await wordsFollowTheirPowers(get, row, settlement); narrationFollowing(row.id, narrationFollows(get, row, settlement)).catch(() => {}); return { ok: true }; }
   withdrawSaveUpdate(row.id, { settlement }, earlier);
   // LAID BACK ONLY WHERE THIS WRITE'S RECORD STILL STANDS: a change another writer made meanwhile is left as it is
-  const stands = (/** @type {unknown} */ held) => held === settlement || JSON.stringify(held) === JSON.stringify(settlement);
+  const stands = (/** @type {unknown} */ held) => sameJson(held, settlement);
   if (stands(rowOf(get(), saveId)?.settlement)) write(row.id, { settlement: row.settlement, timestamp: row.timestamp });
   set((draft) => {
     if (draft.activeSaveId != null && String(draft.activeSaveId) === saveId && stands(draft.settlement)) draft.settlement = state.settlement;

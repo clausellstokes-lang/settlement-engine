@@ -56,6 +56,9 @@ function tableAt(noun) {
   return table;
 }
 
+/** Where a thorp or a hamlet walks to the village nearby for what it lacks ("the nearest house of worship is the village's"), another place is named: in one that grew past that size it is the next village, and never the settlement itself. */
+const VILLAGE_NEARBY = /\bthe (?:next )?village(?= house of worship|['’]s must serve|['’]s lies usually|['’]s, (?:a walk of|usually) )/;
+
 /** Every text under a value told again, but those at the paths its maker wrote. @param {any} v @param {(line: string) => string} tell @param {string} at @param {ReadonlySet<string>} own @returns {any} */
 function toldIn(v, tell, at, own) {
   if (own.has(at)) return v;
@@ -71,30 +74,42 @@ const WORDS_OF_NOBODY = /^_|^(id|key|name|type|kind|faction|role|category|catalo
 const rowsTold = (rows, tell) => (Array.isArray(rows) ? rows.map((row) => toldIn(row, tell, '', new Set(getEditedPaths(row)))) : rows);
 
 /**
+ * How the rows of a settlement are told at another size than the one they were written at; null where both sizes go by one noun.
+ * @param {unknown} was @param {unknown} now @param {readonly string[]} names the institutions' names, which stay as they are
+ * @returns {{ tell: (line: string) => string, rows: (rows: any) => any, house: (inst: Rec) => Rec } | null} `house`: an institution, its description told; its maker's own stays
+ */
+export function tellerBetween(was, now, names) {
+  const [then, today] = [was, now].map((size) => tierNounFor(/** @type {any} */ (size)));
+  if (!then || !today || then === today) return null;
+  const tell = toldAtSize(then, today, names);
+  const known = tableAt(then);
+  const describe = (/** @type {string} */ desc) => {
+    if (VILLAGE_NEARBY.test(desc)) return desc.replace(VILLAGE_NEARBY, today === 'thorp' || today === 'hamlet' ? 'the village' : 'the next village');
+    const line = known.get(asThePoolsSpell(desc.trim()));
+    if (line === undefined) return tell(desc);
+    const spoken = speakTierNoun(line, today);
+    // a line of the tables that names a size of its own ("the city's trade") is told as it prints, for no table holds it at this size
+    return tell(spoken) === spoken ? spoken : tell(descPrintedBritish(spoken, today));
+  };
+  const stays = (/** @type {Rec} */ inst) => typeof inst.desc !== 'string' || inst.isCustom || inst.source === 'custom' || getEditedPaths(inst).includes('desc');
+  return { tell, rows: (rows) => rowsTold(rows, tell), house: (inst) => { const desc = stays(inst) ? inst.desc : describe(inst.desc); return desc === inst.desc ? inst : { ...inst, desc }; } };
+}
+
+/**
  * The lines that stay, told for the size the settlement has now; written in place on the record.
  * @param {Rec} settlement the record after the change @param {unknown} was the size before
  */
 export function tellAtItsSize(settlement, was) {
-  const [then, now] = [tierNounFor(/** @type {any} */ (was)), tierNounFor(settlement.tier)];
-  if (!then || !now || then === now) return;
   const institutions = Array.isArray(settlement.institutions) ? settlement.institutions.map(rec) : [];
-  const tell = toldAtSize(then, now, institutions.map((inst) => String(inst.name ?? '')));
-  const known = tableAt(then);
-  const describe = (/** @type {string} */ desc) => {
-    const line = known.get(asThePoolsSpell(desc.trim()));
-    if (line === undefined) return tell(desc);
-    const spoken = speakTierNoun(line, now);
-    // a line of the tables that names a size of its own ("the city's trade") is told as it prints, for no table holds it at this size
-    return tell(spoken) === spoken ? spoken : tell(descPrintedBritish(spoken, now));
-  };
+  const teller = tellerBetween(was, settlement.tier, institutions.map((inst) => String(inst.name ?? '')));
+  if (!teller) return;
+  const { tell } = teller;
   /** @type {Map<string, string>} */ const descs = new Map();
   if (institutions.length) {
     settlement.institutions = institutions.map((inst) => {
-      if (typeof inst.desc !== 'string' || inst.isCustom || inst.source === 'custom' || getEditedPaths(inst).includes('desc')) return inst;
-      const desc = describe(inst.desc);
-      if (desc === inst.desc) return inst;
-      descs.set(String(inst.name), desc);
-      return { ...inst, desc };
+      const told = teller.house(inst);
+      if (told !== inst) descs.set(String(inst.name), told.desc);
+      return told;
     });
   }
   // the defence holds copies of its institutions (S-A-5: a copy is the same house)

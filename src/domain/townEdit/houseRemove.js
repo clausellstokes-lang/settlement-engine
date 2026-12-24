@@ -28,7 +28,8 @@
  */
 import { createPRNG } from '../../kernel/prng.js';
 import { dealGoals } from '../../generators/people/goals.js';
-import { pairedWorking, lateInstitutions, sameJson, holdsCustomContent } from './houseWorking.js';
+import { sameJson } from '../../kernel/sameJson.js';
+import { pairedWorking, lateInstitutions, holdsCustomContent } from './houseWorking.js';
 import { unitLines, powersLeft, FACE_MARK, writeToggles, isAddToggle } from './houseLines.js';
 import { ADDED_PERSON_PREFIX } from './addPerson.js';
 import removePersonKind, { wholeNameTest } from './removePerson.js';

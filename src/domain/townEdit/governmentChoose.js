@@ -13,6 +13,7 @@
  * government the seat has); `name_held_power`, `name_held_person`: another already goes by that name.
  * @enforced-by tests/domain/townEdit/governmentChoose.test.js
  */
+import { sameJson } from '../../kernel/sameJson.js';
 import { applyFactionRenameToSettlement } from '../factionRename.js';
 import { powerNameHeldBy } from '../powerNameHeld.js';
 import { decisionOf, layGovernment, seatPowerOf, withoutCrisis } from '../seat/governmentRecord.js';
@@ -145,7 +146,7 @@ function powerLinesOf(before, after) {
     const [old, row] = [was.get(name), now.get(name)];
     const thing = /** @type {const} */ ({ kind: 'power', name });
     if (!old || !row) lines.push({ op: row ? 'add' : 'remove', thing, cause });
-    else for (const field of new Set([...Object.keys(old), ...Object.keys(row)])) if (JSON.stringify(old[field]) !== JSON.stringify(row[field])) lines.push({ op: 'change', thing, field, cause });
+    else for (const field of new Set([...Object.keys(old), ...Object.keys(row)])) if (!sameJson(old[field], row[field])) lines.push({ op: 'change', thing, field, cause });
   }
   const order = (/** @type {Map<string, Rec>} */ m, /** @type {Map<string, Rec>} */ other) => [...m.keys()].filter((name) => other.has(name)).join('|');
   if (order(was, now) !== order(now, was)) lines.push({ op: 'change', thing: { kind: 'part', name: 'powerStructure.factions' }, field: 'order', cause });
@@ -161,7 +162,7 @@ export function choiceDelta(before, after, field, weighed = []) {
   /** @type {import('./delta.js').DeltaLine[]} */
   const delta = [{ op: 'change', thing: { kind: 'part', name: 'powerStructure' }, field, cause: 'government_chosen' }, ...powerLinesOf(before, after)];
   for (const key of new Set([...Object.keys(before), ...Object.keys(after)])) {
-    if (key !== 'powerStructure' && JSON.stringify(before[key]) !== JSON.stringify(after[key])) delta.push({ op: 'change', thing: { kind: 'part', name: key }, cause: weighed.includes(key) ? 'government_chosen' : 'name_followed' });
+    if (key !== 'powerStructure' && !sameJson(before[key], after[key])) delta.push({ op: 'change', thing: { kind: 'part', name: key }, cause: weighed.includes(key) ? 'government_chosen' : 'name_followed' });
   }
   return delta;
 }

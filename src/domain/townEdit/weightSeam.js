@@ -20,6 +20,7 @@
  * town; `larger_hold_most` where the institutions' own powers hold more than half of the town's power.
  * Draws nothing; reads no store, browser, network or clock.
  */
+import { sameJson as same } from '../../kernel/sameJson.js';
 import { weighTown } from './townWeight.js';
 import { workTown } from './houseWorking.js';
 import { heldSeatOf } from './heldSeat.js';
@@ -31,7 +32,6 @@ import { layIncomeShares } from '../../generators/weightPass.js'; // INCOME SHAR
 const rec = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? /** @type {Rec} */ (v) : {});
 /** @param {unknown} v @returns {Rec[]} */
 const list = (v) => (Array.isArray(v) ? v.map(rec) : []);
-const same = (/** @type {unknown} */ a, /** @type {unknown} */ b) => JSON.stringify(a) === JSON.stringify(b);
 /** A power the rule laid: an institution's own. @param {Rec} f */
 const laid = (f) => f.own === true && typeof f.institution === 'string';
 /** The name its maker gave an institution's own power, with what a rename keeps beside it; nothing where nobody renamed it. @param {Rec[]} rows @param {unknown} institution @returns {Rec} */

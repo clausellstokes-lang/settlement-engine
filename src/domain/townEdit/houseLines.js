@@ -3,7 +3,7 @@
  * and the maker's toggles. Read by the add, the removal, the goods and the crises of a town's houses. A leaf: it imports
  * no kind, so that the add (which takes a smaller form out by the removal) and the removal make no ring of imports.
  */
-import { sameJson } from './houseWorking.js';
+import { sameJson } from '../../kernel/sameJson.js';
 
 /** @typedef {import('./delta.js').DeltaLine} DeltaLine */
 /** @typedef {import('./delta.js').LeftLine} LeftLine */

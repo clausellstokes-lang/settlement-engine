@@ -17,6 +17,7 @@
  * Every draw is on a stream of this step's own. The settlement handed in is not written; the same object comes back where nothing left.
  * @enforced-by tests/domain/townEdit/goneFromEveryLine.test.js
  */
+import { sameJson } from '../../kernel/sameJson.js';
 import { bornNameOf } from '../../data/basePowerNames.js';
 import { isPowerOfACrisis } from '../../data/governmentGrid.js';
 import { settleStandingToRoster, standingForceOf, standingRosterOf } from '../../generators/power/rosterText.js';
@@ -26,6 +27,7 @@ import { allegiancePowerFor } from '../people/allegiance.js';
 import { nameOf } from '../rulingPower.js';
 import { leavingStream, powerWordsLeave } from './goneWords.js';
 import { castsToday, crisesStanding } from '../../generators/people/crisisCastToday.js';
+import { rememberNames } from './makersNames.js';
 import { seatAFirst } from './rulerChoose.js';
 import { wholeNameTest } from './wholeName.js';
 
@@ -128,10 +130,11 @@ export function withoutGonePowers(before, after) {
     s.npcs = view.npcs;
   }
   for (const name of joined) seatAFirst(s, name);
+  rememberNames(before, s); // what its maker called it, for when it stands again
   return /** @type {T} */ (s);
 }
 
-const differs = (/** @type {unknown} */ a, /** @type {unknown} */ b) => JSON.stringify(a ?? null) !== JSON.stringify(b ?? null);
+const differs = (/** @type {unknown} */ a, /** @type {unknown} */ b) => !sameJson(a ?? null, b ?? null);
 
 /**
  * What `withoutGonePowers` changed, as the door lists it: a person's fields, the powers' own lines and notes, a crisis's cast.
