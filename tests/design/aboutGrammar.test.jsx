@@ -35,7 +35,7 @@ vi.mock('../../src/store/index.js', () => {
 
 // The page's published anchors, as literals (the public contract; tests/components/aboutSplit.test.jsx holds the
 // same list against the manifest). The opening section carries no heading of its own.
-const ANCHORS = ['what-this-is', 'the-premise', 'how-it-works', 'where-the-ai-fits', 'for-everyone-at-the-table',
+const ANCHORS = ['what-this-is', 'who-we-are', 'the-premise', 'how-it-works', 'for-everyone-at-the-table',
   'when-time-passes', 'how-we-compare', 'examine-it'];
 
 // Shared parts the page shows and does not draw: read apart, as they are drawn for every page.
@@ -91,8 +91,10 @@ describe('About in the site grammar (SITE-PAGE ABOUT)', () => {
       expect(s.querySelector(':scope > h2'), `#${id} under its heading`).toBeTruthy();
     }
     const plates = [...container.querySelectorAll('figure.sg-plate')];
-    expect(plates.length, 'the loop, as a plate').toBe(1);
-    for (const f of plates) {
+    expect(plates.length, 'the loop and one page of a dossier, as plates').toBe(2);
+    // the dossier's page is text (howto/AboutDossierPage.jsx), read on its own in tests/ui/aboutTown.test.jsx; the loop is a drawing
+    expect(plates.filter((f) => f.classList.contains('sg-dossier')).map((f) => f.closest('section')?.id)).toEqual(['how-it-works']);
+    for (const f of plates.filter((x) => !x.classList.contains('sg-dossier'))) {
       expect(f.querySelector('.sg-plate-ring svg[role="img"]'), 'the drawing in the plate\'s ring').toBeTruthy();
       expect(f.querySelector('figcaption')?.textContent.trim().length, 'its caption').toBeGreaterThan(20);
       expect(f.classList.contains('sg-plate--sheet'), 'at desk width the plate spans the sheet (styles/aboutPage.css)').toBe(true);

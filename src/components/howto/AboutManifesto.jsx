@@ -13,9 +13,10 @@
  *     here, or the redirect grammar and the rendered anchors could drift apart.
  *
  * THE LONG PAGES (the owner's words of 21:55 UTC on 2026-12-21): the whole text of the page, letter for letter from the
- * approved page, in this order: what this is, with the one drawing (the loop); built from causes; how a settlement is forged;
- * where the AI fits; yours to keep and to change; when time passes, under the page's one door mark; the comparison
- * (about/CompareSection.jsx); check every cause. What waits for a door stands behind that door's own switch.
+ * approved page, in this order: what this is, with the one drawing (the loop); who we are (the owner, 2026-12-24); built from causes,
+ * with the sample village's button and a picture of its dossier; how a settlement is forged; yours to keep and to change; when time
+ * passes, under the page's one door mark; the comparison (about/CompareSection.jsx); check every cause. What waits for a door stands
+ * behind that door's own switch.
  *
  * Voice: plain declarative sentences, concrete nouns (iA register). The staccato-
  * fragment style is retired except as the one deliberate blockquote handle. EVERY
@@ -27,7 +28,8 @@ import { ANCHOR_OFFSET } from '../theme.js';
 import { COMPENDIUM_DATA as CD } from '../../domain/compendium/generated/compendiumData.generated.js';
 import { supportMailto } from '../../copy/support.js';
 import { WholeLoopSchematic } from './aboutSchematics.jsx';
-import ForgeExactDemo from './ForgeExactDemo.jsx';
+import ForgeExactDemo, { ForgeExactButton } from './ForgeExactDemo.jsx';
+import AboutDossierPage from './AboutDossierPage.jsx';
 import FoundersRoll from './FoundersRoll.jsx';
 import HouseColophon from '../organic/HouseColophon.jsx';
 import CompareSection from '../about/CompareSection.jsx';
@@ -35,7 +37,6 @@ import { anchorFor } from '../../lib/aboutMapping.js';
 import { DOOR } from '../../lib/underDevelopment.js';
 import { shownOperations } from '../../lib/underDevelopmentOperations.js';
 import { compendiumOperationsShown } from '../../lib/compendiumOperationsGate.js';
-import { purchasesOpen, surveyorButtonShown } from '../../lib/launchGate.js';
 import { FREE_SAVE_LIMIT } from '../../config/tierFacts.js';
 import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx'; import { POWERS_PAGE_OPEN } from '../townPages/powersPageOpen.js';
 
@@ -98,11 +99,25 @@ export default function AboutManifesto() {
         <WholeLoopSchematic />
       </Plate>
 
+      {/* WHO STANDS BEHIND IT (the owner, 21:23 to 21:27 UTC on 2026-12-24: "make it emotional relatable, resonate, vulnerable and
+          appropriate", "in a conversation back and forth"): they talk with the reader, whose questions stand in quotation marks. Every fact
+          is one they gave for this page; no name, no address and no employer of theirs is said anywhere. */}
+      <Band id={anchorFor('who')} title="Who we are">
+        <p>“So who’s behind all this?” I am, with my group beside me. You can call me First Chancellor. I’ve played tabletop role-playing games for more than ten years, on both sides of the screen. I’m a lifelong nerd on the east coast of the USA, and I work as an activist and lobbyist for the environment and the climate.</p>
+        <p>“And you’re one of the great game masters?” I wish. I wanted to give my players something amazing, but I’m no Matt Mercer or Brennan Lee Mulligan. I prepare in whatever hours life leaves over. You too? Then you know how it goes.</p>
+        <p>I once heard that our games stand on three pillars: combat, roleplay and exploration. Think back over your last few sessions. How much of them was exploration? In the games I’ve played and in the ones I’ve run, it’s the pillar that so often gets left behind. That isn’t because game masters are bad at it. We’re all juggling, and it’s the easiest one to drop.</p>
+        <p>“Can’t you just make a place up?” A roadside inn, yes. It’s small, and so is whatever your players set off there. But worlds turn on their cities, and on all that grows out from them, and a homebrew city is the hardest place of all to fill and to hold together. Your players may walk straight past it. Or they stop at the one door you never thought about, look up at you, and wait.</p>
+        <p>So in late 2025 I began to build something that would carry the city for me, so that my players and I could explore it down to the last door. My group’s insights have shaped it from the start.</p>
+        <p>Then I thought: let’s bring it to the world. You have a place like that too, haven’t you, one you love and never had the time to finish? This is for you.</p>
+      </Band>
+
       <Band id={anchorFor('premise')} title="Built from causes">
         <p>Your players burn the granary. In most games nothing comes of it: the fire was a scene, and the scene is over.</p>
         <p>Here you know what the fire cost, because the dossier says what the granary was worth. It could feed the town for months behind a shut gate. Without it, the town has what is in its kitchens, and that lasts weeks.</p>
         <p>Now add a famine. The harvest fails, so the town grows poor and unsafe, until few still accept its council’s right to rule. The people who hold the last of the grain become a power of their own, the Grain Holders.</p>
         <p>Nobody wrote that chain. It falls out of the same rules that built the town.</p>
+        <p>Rather see one than read about it? This button forges a small mountain village, the same one for everyone. You need no account.</p>
+        <ForgeExactButton />
       </Band>
 
       <Band id={anchorFor('mechanism')} title="How a settlement is forged">
@@ -113,19 +128,15 @@ export default function AboutManifesto() {
         <p>Sometimes what comes out is not what you pictured. Play the settlement you were given, or forge another: force what must stand and exclude what must not.</p>
         <p>With a free account you can set all of this on a tablet or larger screen, or leave any of it to chance. On a phone you choose the size, and chance does the rest.</p>
         <h3>What follows from it</h3>
-        <p>Say you marked the town’s grain fields as depleted. The mill and the bakers run short, and the taverns live on what the carts bring in.</p>
+        <p>Say you marked the town’s grain fields as depleted. The mill and the taverns now depend on the grain that carts bring in.</p>
         <p>The town need not be poorer for all that, because the carts keep it fed. Its wealth comes from its road and its trades, from the weight you gave its economy, and from being fed and safe. So a comfortable town can rest on a fragile base, and this one rests on a road.</p>
         <p>Power is built the same way. Each power draws its strength from the institutions behind it, and the one that rules needs its standing as well. Poverty, crime, hunger and weak defences wear that standing down, which is how a failed harvest reached the council.</p>
         <h3>What you can trace back</h3>
         <p>Start at the tavern. On “Economics” the dossier says: “Meals, ale and lodging here depend on grain brought in, which a siege, a closed road or a blockade would cut off.”</p>
         <p>Follow the bread back, on the same page, and you come to “Grain fields (depleted)”. That was your doing.</p>
+        <AboutDossierPage />
         <p>“Power” does the same for the council: “Poverty and insecurity have cost the Town Council its standing.”</p>
         <p>Where magic stands in for a field or a road, the dossier marks it. Druids may coax a harvest from spent ground, and strong magic can supply a city that no road reaches. You can see what would fall if the magic failed.</p>
-      </Band>
-
-      <Band id={anchorFor('ai')} title="Where the AI fits">
-        <p>In the telling, and only if you ask. From the finished dossier, AI writes the narration: the same town, told for the table. You can remove it. The text as forged stays beside it, and you choose which to read and which to share.{purchasesOpen() ? '' : ' Narration opens at launch, when purchases do.'}</p>
-        {surveyorButtonShown() && <p>The Surveyor is the AI you ask about a settlement. It answers from the settlement’s own facts.</p>}
       </Band>
 
       <Band id={anchorFor('table')} title="Yours to keep and to change">
@@ -143,7 +154,7 @@ export default function AboutManifesto() {
         <UnderDevelopmentMark doors={[DOOR.REALM, DOOR.CUSTOM_CONTENT]} block />
         <p>On its own, a settlement stays as you left it. In the Realm, the map your settlements share, you can let time run and read what changed and why. Burn the granary there and food runs shorter, and so does trust in the council.</p>
         <p>Neighbours trade there, and quarrel. A war drains the economy, which weakens the settlement, which pushes it back towards peace. No named character dies of it: that story is yours to tell.</p>
-        <p>All of this comes with <A href="/pricing">Cartographer</A>, the paid plan. So do gods, guilds and goods of your own{surveyorButtonShown() ? '' : ', and the Surveyor, the AI you ask about a settlement'}. The <A href="/roadmap">Roadmap</A> says what else is being built.</p>
+        <p>All of this comes with <A href="/pricing">Cartographer</A>, the paid plan. So do gods, guilds and goods of your own, and the Surveyor, the AI you ask about a settlement. The <A href="/roadmap">Roadmap</A> says what else is being built.</p>
       </Band>
 
       <CompareSection />

@@ -32,3 +32,26 @@
    clear of what is above them, by the house's own steps. */
 .sg .sg-prose .sg-actions + p { margin-top: var(--space-4); }
 .sg .sg-prose > [data-under-development-mark] + p { margin-top: var(--space-2); }
+/* ONE PAGE OF A DOSSIER, DRAWN (howto/AboutDossierPage.jsx; the owner, 2026-12-24): the home page's bar and tabs over the lines of
+   "Economics", in the dossier's own faces and inks. Its foot dissolves into the paper: the page goes on below. */
+.sg .sg-dossier { margin: var(--space-6) 0; }
+.sg .sg-dossier p { margin: 0; font-family: 'Lora', 'Crimson Text', Georgia, serif; font-size: 16px; line-height: 1.5; color: var(--oc-ink-body); }
+.sg .sg-dossier .sf-home-mini-name { font-size: 24px; line-height: 1.25; color: var(--oc-field-entry); }
+.sg .sg-dossier .sg-dossier-line { font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; font-weight: 700; color: var(--oc-btn-blotwash); }
+@media (max-width: 600px) { .sg .sg-dossier .sf-home-mini-tabs > span { padding: 8px 6px; } }   /* the four stand in one row, as on a phone's dossier */
+.sg .sg-dossier-page {
+  padding-top: var(--space-4);
+  -webkit-mask-image: linear-gradient(to bottom, var(--oc-ink-deepest) calc(100% - 60px), transparent);
+          mask-image: linear-gradient(to bottom, var(--oc-ink-deepest) calc(100% - 60px), transparent);
+}
+.sg .sg-dossier .sg-dossier-head { font-size: 20px; font-weight: 700; color: var(--oc-ink-deepest); }
+.sg .sg-dossier-group { margin-top: var(--space-4); }
+.sg .sg-dossier-entry + .sg-dossier-entry { margin-top: var(--space-3); padding-top: var(--space-2); border-top: 1px solid var(--oc-ink-hairline); }
+.sg .sg-dossier .sg-dossier-label {
+  margin-bottom: var(--space-2); padding: var(--space-1) 0; border-top: 1px solid var(--oc-ink-hairline); border-bottom: 1px solid var(--oc-ink-hairline);
+  font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; font-weight: 700; color: var(--oc-rubric);
+}
+.sg .sg-dossier .sg-dossier-name { font-size: 18px; font-weight: 700; color: var(--oc-ink-deepest); }
+.sg .sg-dossier .sg-dossier-name span, .sg .sg-dossier b { font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; font-weight: 700; color: var(--oc-ink-secondary); }
+.sg .sg-dossier .sg-dossier-name span { margin-left: var(--space-1); }
+.sg .sg-dossier figcaption { margin-top: var(--space-4); font-size: 16px; text-align: center; }

@@ -368,6 +368,11 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://settlementforge.com/compendium/resource-crossroads-position</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://settlementforge.com/compendium/resource-date-palms</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
@@ -484,11 +489,6 @@
   </url>
   <url>
     <loc>https://settlementforge.com/compendium/resource-stone-quarry</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
-  </url>
-  <url>
-    <loc>https://settlementforge.com/compendium/resource-crossroads-position</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
