@@ -15,7 +15,8 @@
  * THE TOWN CHANGE OP (EDIT SERVICE, 2026-12-23). `townChange` runs the whole of the town editor's one door
  * VERBATIM from the bundle — `applyTownChange(save, change)`, the call `src/store/townEditSession.js` makes
  * with a local engine — for a change whose kind works the town over (`WORKING_KINDS`: an institution, a
- * crisis, an export and an import, added or removed) and for no other kind. `save` is the saved row's own
+ * crisis, an export and an import, added or removed; the settlement's place; a resource) and for no other kind.
+ * A place's and a resource's values are held to their closed lists and limits before any work (`placeChangeFault`). `save` is the saved row's own
  * fields that the door reads (the settlement; what `isCanonSave` reads; `dossier_edits`;
  * `gallery_member_overrides`), and it answers the changed settlement, the difference and what is left, or the
  * door's own refusal. No seed and no config: the door works from the record. It keeps nothing of the settlement.
@@ -160,6 +161,7 @@ import {
   generateSettlementPipeline,
   getStepMeta,
   loadGenerationLawPayloads,
+  placeChangeFault,
   regenHistoryPipeline,
   regenNPCsPipeline,
   runGenerationRequest,
@@ -619,6 +621,9 @@ export async function handleEngineGenerate(req: Request, deps: Deps = {}): Promi
     if (!isPlainObject(change) || typeof change.kind !== 'string' || !WORKING_KINDS.has(change.kind)) {
       return json({ error: 'invalid_change', kinds: [...WORKING_KINDS] }, 400, cors);
     }
+    // A value outside the closed lists or the limits of a place or a resource: refused here, before the account is read or anything is worked.
+    const fault = placeChangeFault(change);
+    if (fault) return json({ error: 'invalid_change', code: fault }, 400, cors);
     if (workings !== undefined && (!Array.isArray(workings) || workings.length > MAX_WORKINGS || !workings.every(isPlainObject))) {
       return json({ error: 'invalid_workings' }, 400, cors);
     }
