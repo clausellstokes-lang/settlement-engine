@@ -6,7 +6,8 @@
  *   economicState.priceSteps                [{ ware, step }], the goods not at their usual price; [] = every one is at it
  *   economicState.offerSteps                [{ name, institution, step }], the same for the entries `townOffers.js` derives, which
  *                                           have no stored row; an entry not listed is at its usual price
- *   Never a number, never a reason. A service the page marks "Stopped" has no price while the mark stands; its row stores nothing.
+ *   Never a number, never a reason. A service the page marks "Stopped" has no price while the mark stands, whatever
+ *   its row stores: the page asks its mark first.
  *
  * Pure. It imports nothing.
  * @enforced-by tests/domain/display/priceWords.test.js

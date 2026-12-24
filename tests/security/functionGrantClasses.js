@@ -417,6 +417,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_reader_holder_house_names(jsonb)": 'NOBODY', // 260
   "_reader_holder_houses()": 'NOBODY', // 260
   "_reader_houses_unsaid(jsonb,text[])": 'NOBODY', // 260
+  "_priced_houses_here(jsonb)": 'NOBODY', // 264
   "_reader_lives_by(jsonb,text[])": 'NOBODY', // 260
   "_reader_move_kinds()": 'NOBODY', // 260
   "_reader_moves_unsaid(jsonb,jsonb,jsonb,text[],boolean)": 'NOBODY', // 260

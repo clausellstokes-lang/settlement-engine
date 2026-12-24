@@ -1,0 +1,185 @@
+/**
+ * domain/supply/supplyMarks.js: WHAT AN INSTITUTION LACKS, read from the account of goods. For every institution it takes the lines it can't
+ * do without (what its recipe needs, and what goes into the wares it makes) and says of each how the ware is had here: made here (nothing
+ * to say), brought in from outside, too little of it, or none. What only serves its services beside isn't read: that lack is in the price.
+ *
+ * A house that makes several wares and has the input of one of them no longer still makes the others: that line counts as short, and as
+ * stopped only where nothing it makes can be made. What a house without such wares can't work without stops it. But a wall stands without new
+ * stone, and a watch, a court or a midwife goes on with less: whoever does such work is short of a thing and never stopped for it.
+ *
+ * A house that wins from the ground is asked about its grounds, never about buying what it wins itself.
+ *
+ * Pure: it writes nothing and draws nothing.
+ * @enforced-by tests/domain/supply/supplyMarks.test.js
+ */
+import { GOODS_NUMBERS as NUM, GOODS_TABLE, MANY_CRAFTS } from '../../data/goodsTable.js';
+import { SERVICE_INPUTS } from '../../data/serviceInputs.js';
+import { SUPPLY_CHAIN_NEEDS } from '../../data/supplyChainData.js';
+import { supplyGoodsOfName } from '../../data/supplyGoods.js';
+import { CHAIN_DEPS } from '../../data/supplyLineTables.js';
+import { SUPPLY_GROUNDS, SUPPLY_RECIPES } from '../../data/supplyRecipes.js';
+import { institutionMatchesProcessor } from '../institutions/processorMatch.js';
+import { chainMagicallySustained } from '../magicReliance.js';
+import { WARES, WARE_OF_GOOD } from './goodsTownInputs.js';
+
+/**
+ * @typedef {'stopped' | 'short' | 'bought'} SupplyState none is there; too little; it comes from outside
+ * @typedef {{ state: SupplyState, wares: string[] }} Supply the worst state, and the one to three wares behind it
+ * @typedef {{ house: string } & Supply} SupplyMark
+ * @typedef {{ ware: string, state: SupplyState }} Lack
+ * @typedef {import('./goodsAccount.js').GoodsAccount} GoodsAccount
+ * @typedef {import('./goodsAccount.js').LinePart} LinePart
+ * @typedef {import('./goodsTownInputs.js').GoodsTown} GoodsTown
+ */
+
+/** Worst first. @type {readonly SupplyState[]} */
+const WORST_FIRST = Object.freeze(/** @type {SupplyState[]} */ (['stopped', 'short', 'bought']));
+
+/** Work that goes on without its goods (`makes` of supplyRecipes.js). */
+const GOES_ON = new Set(['defence', 'governance', 'justice', 'worship', 'teaching', 'healing', 'entertainment', 'labour', 'crime']);
+
+/** The wares these goods count as, each once. @param {ReadonlyArray<string>} goods @returns {string[]} */
+const waresOf = (goods) => [...new Set(goods.flatMap((good) => WARE_OF_GOOD.get(good) ?? []))];
+
+/** @param {{ asked: number, there: number, brought: number }} line @returns {SupplyState | null} */
+function stateOf({ asked, there, brought }) {
+  const got = asked > NUM.nothing ? there / asked : 1;
+  if (got < NUM.gone) return 'stopped';
+  if (got < NUM.scant) return 'short';
+  return there > NUM.nothing && brought >= there * NUM.fromOutside ? 'bought' : null;
+}
+
+/** One line of what is asked: its state, and the ware it asks most of. @param {ReadonlyArray<LinePart>} parts @returns {Lack | null} */
+function lackOf(parts) {
+  const sum = { asked: 0, there: 0, brought: 0 };
+  let most = parts[0];
+  for (const part of parts) {
+    sum.asked += part.asked;
+    sum.there += part.there;
+    sum.brought += part.brought;
+    if (part.asked > most.asked) most = part;
+  }
+  const state = stateOf(sum);
+  return state && { ware: most.ware, state };
+}
+
+/** A line of wares nobody asked for in the account (food, or a house that is stopped): how the best supplied of them stands here. @param {GoodsAccount} account @param {string[]} any */
+function lackOfAny({ goods }, any) {
+  const ware = any.reduce((best, w) => (goods[w].there > goods[best].there ? w : best));
+  const { there, from } = goods[ware];
+  return lackOf([{ ware, asked: 1, there, brought: there * from }]);
+}
+
+/**
+ * What one institution lacks, line by line.
+ * @param {GoodsAccount} account @param {GoodsTown['grounds']} grounds @param {string} id the catalogue's
+ * @returns {Lack[]}
+ */
+function lacksOf(account, grounds, id) {
+  const recipe = SUPPLY_RECIPES[id];
+  if (!recipe) return [];
+  const wins = recipe.wins || [];
+  const won = waresOf(wins.flatMap((ground) => SUPPLY_GROUNDS[ground]?.gives || []));
+  const made = waresOf([...recipe.makes, ...(recipe.toOrder || [])]);
+  /** @type {Lack[]} */
+  const lacks = [];
+  const goesOn = id in MANY_CRAFTS || recipe.makes.some((work) => GOES_ON.has(work));
+  const keep = (/** @type {Lack | null} */ lack, /** @type {boolean} */ stops) => {
+    if (lack) lacks.push({ ware: lack.ware, state: lack.state === 'stopped' && (goesOn || !stops) ? 'short' : lack.state });
+  };
+
+  // What goes into the wares it makes.
+  const makings = made.map((w) => (account.inputs[w] || []).filter(({ any }) => !any.some((i) => won.includes(i))).map(({ parts }) => lackOf(parts))).filter((lines) => lines.length);
+  const stops = makings.every((lines) => lines.some((lack) => lack?.state === 'stopped'));
+  for (const lack of makings.flat()) keep(lack, stops);
+
+  // What it needs beside. Whoever makes wares goes on making them.
+  const intoMade = new Set(made.flatMap((w) => (GOODS_TABLE[w].of || []).flatMap(({ any }) => any)));
+  const asked = account.asks.filter(({ house }) => house === id);
+  for (const line of SERVICE_INPUTS[id]?.needs || recipe.needs) {
+    const any = waresOf(line);
+    if (!any.length || any.some((w) => intoMade.has(w) || made.includes(w) || won.includes(w))) continue;
+    const own = asked.find((ask) => ask.any.some((w) => any.includes(w)) && ask.parts.some((part) => part.asked > NUM.nothing));
+    keep(own ? lackOf(own.parts) : lackOfAny(account, any), !intoMade.size);
+  }
+
+  // The grounds it works. One that magic has fully restored isn't used up.
+  const here = wins.filter((ground) => ground in grounds);
+  if (here.length && here.every((ground) => grounds[ground] === 'spent' || grounds[ground] === 'half')) {
+    const [first] = here.flatMap((ground) => waresOf(SUPPLY_GROUNDS[ground]?.gives || []));
+    if (first) lacks.push({ ware: first, state: 'short' });
+  }
+  return lacks;
+}
+
+/** The worst of several lines, with the wares behind it in the table's order. @param {ReadonlyArray<Lack>} lacks @returns {Supply | null} */
+function worstOf(lacks) {
+  const state = WORST_FIRST.find((s) => lacks.some((lack) => lack.state === s));
+  if (!state) return null;
+  const wares = new Set(lacks.filter((lack) => lack.state === state).map(({ ware }) => ware));
+  return { state, wares: WARES.filter((w) => wares.has(w)).slice(0, NUM.waresNamed) };
+}
+
+/**
+ * What every institution here lacks, by the name it has on the roster: two of one name are one entry.
+ * @param {GoodsAccount} account @param {GoodsTown} town
+ * @returns {Map<string, Lack[]>} only those that lack something
+ */
+export function lacksByHouse(account, town) {
+  /** @type {Map<string, Lack[]>} */
+  const byHouse = new Map();
+  /** @type {Map<string, Lack[]>} */
+  const byId = new Map();
+  for (const { id, name, shown = name } of town.houses) {
+    if (!byId.has(id)) byId.set(id, lacksOf(account, town.grounds, id));
+    const lacks = byId.get(id) || [];
+    if (lacks.length) byHouse.set(shown, [...(byHouse.get(shown) || []), ...lacks]);
+  }
+  return byHouse;
+}
+
+/** The stored rows, in the order of the roster. @param {Map<string, Lack[]>} byHouse @param {any} record @returns {SupplyMark[]} */
+export function supplyMarksOf(byHouse, record) {
+  const names = [...new Set((record.institutions || []).map((/** @type {any} */ row) => String(row?.name ?? '')))];
+  return names.flatMap((house) => {
+    const worst = worstOf(byHouse.get(house) || []);
+    return worst ? [{ house, ...worst }] : [];
+  });
+}
+
+/** A line's definition by its id. @type {Map<string, any>} */
+const LINES = new Map(Object.values(/** @type {Record<string, any>} */ (SUPPLY_CHAIN_NEEDS)).flatMap(({ chains }) => chains.map((/** @type {any} */ chain) => [chain.id, chain])));
+/** The wares a ground gives, by the key a stored line carries. @param {string | null | undefined} ground */
+const givenBy = (ground) => (ground ? waresOf(SUPPLY_GROUNDS[ground]?.gives || []) : []);
+
+/** The wares that belong to a line: what its own resource gives, and what a line above it hands on. @param {any} chain a stored row @returns {Set<string>} */
+function waresOfLine(chain) {
+  const above = [...new Set([...(chain.upstreamChains || []), ...(CHAIN_DEPS[/** @type {keyof typeof CHAIN_DEPS} */ (chain.chainId)] || [])])];
+  return new Set([
+    ...givenBy(chain.resourceKey), ...givenBy(chain.resourceInputKey),
+    ...above.flatMap((id) => (LINES.get(id)?.outputs || []).flatMap((/** @type {string} */ name) => waresOf(supplyGoodsOfName(name) || []))),
+  ]);
+}
+
+/** The working state of a line that lacks nothing (computeActiveChains.js names the same three). @param {any} chain */
+function workingStatusOf(chain) {
+  if (chain.status !== 'vulnerable' && chain.status !== 'impaired') return chain.status;
+  return chain.activatedByResource ? 'running' : chain.entrepot ? 'entrepot' : 'operational';
+}
+
+/**
+ * Lay on every line what the institutions that work it lack of its own wares, and the status that agrees with it.
+ * @param {Map<string, Lack[]>} byHouse @param {any} record its lines are written
+ */
+export function settleLineSupply(byHouse, record) {
+  for (const chain of record.economicState.activeChains || []) {
+    // A line that a place cut off from trade can't work stays as it is, and so does a maker's own. One that magic holds up keeps its
+    // status, which is also how the account knows that its ground gives in full.
+    if (!chain || chain.status === 'unexploited' || chain.source === 'custom' || chain.custom) continue;
+    const own = waresOfLine(chain);
+    const workers = (record.institutions || []).filter((/** @type {any} */ row) => row && (chain.processingInstitutions || []).some((/** @type {string} */ p) => institutionMatchesProcessor(row, p)));
+    const worst = worstOf(workers.flatMap((/** @type {any} */ row) => byHouse.get(String(row.name ?? '')) || []).filter((/** @type {Lack} */ { ware }) => own.has(ware)));
+    if (worst) chain.supply = worst; else delete chain.supply;
+    if (!chainMagicallySustained(chain)) chain.status = worst ? (worst.state === 'bought' ? 'vulnerable' : 'impaired') : workingStatusOf(chain);
+  }
+}

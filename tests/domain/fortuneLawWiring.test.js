@@ -10,7 +10,7 @@
  * seat's law: it came at the flip of 2026-11-23, in the same commit as the seat's.
  *
  * THE ARMS, in the brief's order:
- *   1. CREATE (lit, the product path) — `_fortuneLawVersion: 2` on every birth (its own key only:
+ *   1. CREATE (lit, the product path) — `_fortuneLawVersion: 3` (2 until 2026-12-24) on every birth (its own key only:
  *      the one pin of `birthConfig(null)` is `tests/domain/generationLawsSavedPlace.test.js` (g),
  *      E61 (5), which holds the dark proof that birthConfig writes not one byte more than its mints).
  *   2. CREATE/CLAMP (lit) — an incoming `_fortuneLawVersion` (the Library-Load hop, walked) is
@@ -41,6 +41,7 @@ import {
   FORTUNE_LAW_CONFIG_KEY,
   FORTUNE_LAW_TUNING,
   FORTUNE_LAW_VERSIONS,
+  GOODS_ACCOUNT_LAW_VERSION,
   NEW_SETTLEMENT_FORTUNE_LAW_VERSION,
   SIZE_RELATIVE_FORTUNE_LAW_VERSION,
   hasGoodsAccount,
@@ -92,52 +93,54 @@ function objectsWithin(value, seen = []) {
 
 describe('the account of goods and services comes with version 3', () => {
   it('is asked of a version or of a settlement; no world is minted under it yet', () => {
-    expect([1, 2, 3, 4, '3', NaN, undefined, null].map(hasGoodsAccount)).toEqual([false, false, true, true, false, false, false, false]);
+    expect([1, 2, 3, 4, '3', NaN, undefined, null].map(hasGoodsAccount)).toEqual([false, false, true, false, false, false, false, false]);
     expect(hasGoodsAccount({ config: { [FORTUNE_LAW_CONFIG_KEY]: 3 } })).toBe(true);
     expect(hasGoodsAccount({ _config: { [FORTUNE_LAW_CONFIG_KEY]: 3 } })).toBe(true);
     expect(hasGoodsAccount({ config: {} })).toBe(false);
-    expect(hasGoodsAccount(newSettlementFortuneLaw())).toBe(false);
+    expect(hasGoodsAccount(newSettlementFortuneLaw())).toBe(true);
   });
 });
 
 describe('the fortune law (FS5) is WIRED and lands DARK', () => {
-  it('the vocabulary: one key, two versions, the dial lit', () => {
+  it('the vocabulary: one key, three versions, the dial at the newest', () => {
     expect(FORTUNE_LAW_CONFIG_KEY).toBe('_fortuneLawVersion');
-    expect([...FORTUNE_LAW_VERSIONS]).toEqual([1, 2]);
+    expect([...FORTUNE_LAW_VERSIONS]).toEqual([1, 2, 3]);
     expect(Object.isFrozen(FORTUNE_LAW_VERSIONS)).toBe(true);
     expect(DEFAULT_FORTUNE_LAW_VERSION).toBe(FORTUNE_LAW_VERSIONS[0]);
     expect(SIZE_RELATIVE_FORTUNE_LAW_VERSION).toBe(FORTUNE_LAW_VERSIONS[1]);
     expect(DEFAULT_FORTUNE_LAW_VERSION).toBe(1);
     expect(SIZE_RELATIVE_FORTUNE_LAW_VERSION).toBe(2);
-    // the lit dial (the flip, 2026-11-23): this arm pinned the default and a mint of {} until that day
+    expect([GOODS_ACCOUNT_LAW_VERSION, FORTUNE_LAW_VERSIONS[2]]).toEqual([3, 3]);
+    // the lit dial (the flip, 2026-11-23): this arm pinned the default and a mint of {} until that day, and 2 until the account of
+    // goods and services came (2026-12-24)
     expect(
       NEW_SETTLEMENT_FORTUNE_LAW_VERSION,
       'the fortune dial is not lit. It was lit at the flip (2026-11-23), never before the seat\'s law,'
       + ' and reverting it is the same one line that moves every born pin at once; revert this arm with it, never before.',
-    ).toBe(SIZE_RELATIVE_FORTUNE_LAW_VERSION);
-    expect(newSettlementFortuneLaw()).toEqual({ _fortuneLawVersion: 2 });
+    ).toBe(GOODS_ACCOUNT_LAW_VERSION);
+    expect(newSettlementFortuneLaw()).toEqual({ _fortuneLawVersion: 3 });
   });
 
   // ── 1. CREATE (lit) ──────────────────────────────────────────────────────────
-  it('1. CREATE (lit): birthConfig carries _fortuneLawVersion: 2 — its own key only, on a config, null and undefined', () => {
+  it('1. CREATE (lit): birthConfig carries _fortuneLawVersion: 3 — its own key only, on a config, null and undefined', () => {
     const born = birthConfig({ ...CONFIG });
     // the lit dial (the flip, 2026-11-23): this arm pinned the marker absent until that day
     expect(Object.hasOwn(born, FORTUNE_LAW_CONFIG_KEY)).toBe(true);
-    expect(born[FORTUNE_LAW_CONFIG_KEY]).toBe(SIZE_RELATIVE_FORTUNE_LAW_VERSION);
+    expect(born[FORTUNE_LAW_CONFIG_KEY]).toBe(GOODS_ACCOUNT_LAW_VERSION);
     expect(isSizeRelativeFortune(born)).toBe(true);
     // ⭐ THE WHOLE VALUE OF `birthConfig(null)` IS PINNED ONCE, NOT HERE (CLOSE-1 JOIN, the chair's E61 (5),
     // COMMON-RULES 14 (c)): `tests/domain/generationLawsSavedPlace.test.js` (g) pins it from every register row's own
     // mint, dark and lit. This arm keeps the fortune law's own key: present on every birth since its dial was lit
     // (absent while it was dark).
     for (const empty of [null, undefined]) {
-      expect(birthConfig(empty)[FORTUNE_LAW_CONFIG_KEY], `birthConfig(${empty})`).toBe(SIZE_RELATIVE_FORTUNE_LAW_VERSION);
+      expect(birthConfig(empty)[FORTUNE_LAW_CONFIG_KEY], `birthConfig(${empty})`).toBe(GOODS_ACCOUNT_LAW_VERSION);
     }
   });
 
   // ── 2. CREATE/CLAMP (lit) ────────────────────────────────────────────────────
-  it('2. CREATE (THE CLAMP, LIT): an incoming _fortuneLawVersion is clamped away and the dial mints 2 — an imported marker never decides a birth', () => {
+  it('2. CREATE (THE CLAMP, LIT): an incoming _fortuneLawVersion is clamped away and the dial mints 3 — an imported marker never decides a birth', () => {
     // THE LIT CLAMP (the flip, 2026-11-23): this arm drove an incoming 2 against the dark dial until that day. Lit, the
-    // mint re-adds 2, so the adversarial direction is now an imported LAW-1 world's marker (the living-content file's
+    // mint re-adds its own, so the adversarial direction is now an imported LAW-1 world's marker (the living-content file's
     // lit clamp arm's shape). Each hop of the Library-Load path is measured, so this arm cannot go green because the
     // path stopped existing: the saved config survives the migration with its marker, and the store's `updateConfig`
     // admits the underscore family by prefix.
@@ -156,11 +159,11 @@ describe('the fortune law (FS5) is WIRED and lands DARK', () => {
     expect(
       born[FORTUNE_LAW_CONFIG_KEY],
       'the incoming marker survived birthConfig — a birth\'s fortune law is no longer the dial\'s law',
-    ).toBe(SIZE_RELATIVE_FORTUNE_LAW_VERSION);
+    ).toBe(GOODS_ACCOUNT_LAW_VERSION);
     expect(isSizeRelativeFortune(born)).toBe(true);
-    expect(resolveFortuneLawVersion(born)).toBe(SIZE_RELATIVE_FORTUNE_LAW_VERSION);
-    // …and a marker for a version that HAS NOT SHIPPED loses too, the same rule a future v3 would arrive by.
-    expect(birthConfig(migrateSettlementConfig({ ...CONFIG, [FORTUNE_LAW_CONFIG_KEY]: 3 }))[FORTUNE_LAW_CONFIG_KEY]).toBe(SIZE_RELATIVE_FORTUNE_LAW_VERSION);
+    expect(resolveFortuneLawVersion(born)).toBe(GOODS_ACCOUNT_LAW_VERSION);
+    // …and a marker for a version that HAS NOT SHIPPED loses too, the same rule a future version would arrive by.
+    expect(birthConfig(migrateSettlementConfig({ ...CONFIG, [FORTUNE_LAW_CONFIG_KEY]: 4 }))[FORTUNE_LAW_CONFIG_KEY]).toBe(GOODS_ACCOUNT_LAW_VERSION);
     // The clamp takes the marker and NOTHING ELSE: every other incoming key is carried, and the
     // lit laws add exactly their own keys.
     expect(born).toEqual(birthConfig(migrateSettlementConfig({ ...CONFIG })));
@@ -175,8 +178,10 @@ describe('the fortune law (FS5) is WIRED and lands DARK', () => {
     expect(isSizeRelativeFortune({ config: { [FORTUNE_LAW_CONFIG_KEY]: 2 } })).toBe(true);
     expect(isSizeRelativeFortune({ _config: { [FORTUNE_LAW_CONFIG_KEY]: 2 } })).toBe(true);
 
+    expect([readFortuneLawVersion(3), isSizeRelativeFortune({ config: { [FORTUNE_LAW_CONFIG_KEY]: 3 } })]).toEqual([3, true]); // version 3 is version 2 with the account
+
     // FAIL CLOSED — absent, a string, an unshipped version, null, NaN, an empty bag.
-    const failClosed = [undefined, '2', 3, null, Number.NaN, {}];
+    const failClosed = [undefined, '2', '3', 4, null, Number.NaN, {}];
     for (const value of failClosed) {
       expect(readFortuneLawVersion(value), `readFortuneLawVersion(${String(value)})`).toBe(1);
       for (const shape of [
@@ -242,7 +247,7 @@ describe('the fortune law (FS5) is WIRED and lands DARK', () => {
       expect(minted).toEqual({ ...birthConfig({ ...CONFIG }), [FORTUNE_LAW_CONFIG_KEY]: 2 });
       // The mint is spread LAST, so an incoming dark (or unshipped) marker is overruled by the dial.
       expect(mod.birthConfig({ ...CONFIG, [FORTUNE_LAW_CONFIG_KEY]: 1 })[FORTUNE_LAW_CONFIG_KEY]).toBe(2);
-      expect(mod.birthConfig({ ...CONFIG, [FORTUNE_LAW_CONFIG_KEY]: 3 })[FORTUNE_LAW_CONFIG_KEY]).toBe(2);
+      expect(mod.birthConfig({ ...CONFIG, [FORTUNE_LAW_CONFIG_KEY]: 4 })[FORTUNE_LAW_CONFIG_KEY]).toBe(2);
       // READ (LIT dial): the real reader still reads a markerless world as 1 — the version comes
       // from the world's own config and never from the dial.
       expect(lit.resolveFortuneLawVersion({})).toBe(DEFAULT_FORTUNE_LAW_VERSION);

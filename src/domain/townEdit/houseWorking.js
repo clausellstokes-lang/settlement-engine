@@ -246,6 +246,9 @@ export const UNIT_RULES = Object.freeze({
   crisisHolds: 'whole',
   'economicState.incomeSources': 'whole',
   'economicState.activeChains': 'whole',
+  // one working's prices, together (domain/supply/settlePrices.js)
+  'economicState.priceSteps': 'whole',
+  'economicState.offerSteps': 'whole', 'economicState.supplyMarks': 'whole',
   // three whose figures add up among themselves (REMOVING 1): a figure of the record beside one of the working is no sum
   'powerStructure.publicLegitimacy': 'whole',
   'economicState.foodSecurity': 'whole',
@@ -344,6 +347,12 @@ function takeKeyed(s, a, b, l, path, rawKey, out) {
       const bItem = bm.get(k);
       const aItem = am.get(k);
       if (am.has(k) && sameJson(aItem, bItem)) { next.push(item); continue; }
+      const repriced = path[0] === 'availableServices' && am.has(k) ? priceAlone(item, aItem, bItem) : null;
+      if (repriced) {
+        out.push({ path: [...path, 'price'], key: k, op: 'change', late: rec(item).price !== rec(lm.get(k)).price, institution: null });
+        next.push(repriced);
+        continue;
+      }
       out.push({ path, key: k, op: 'change', late: !sameJson(item, lm.get(k)), institution: institutionOf(bItem) });
       next.push(copy(bItem));
     } else if (am.has(k)) {
@@ -364,6 +373,16 @@ function takeKeyed(s, a, b, l, path, rawKey, out) {
     at += 1;
   }
   return next;
+}
+
+/**
+ * A stored service whose price alone the two workings differ on: its own row with the new price, so that whatever else it holds stays.
+ * @param {unknown} stored @param {unknown} first @param {unknown} second @returns {Rec | null} null: they differ on more
+ */
+function priceAlone(stored, first, second) {
+  const [{ price: _stored, ...item }, { price: _first, ...a }, { price, ...b }] = [rec(stored), rec(first), rec(second)];
+  if (!sameJson(a, b)) return null;
+  return price === undefined ? item : { ...item, price };
 }
 
 /** A record's two homes of conflicts, where it has them. @param {Rec} s @returns {Array<Rec[] | null>} */
