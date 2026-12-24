@@ -70,8 +70,13 @@ describe('add-institution (H1)', () => {
       const before = t.save.settlement;
       const after = t.result.town.settlement;
       const added = new Set(t.result.delta.filter((l) => l.op === 'add' && l.thing.kind === 'person').map((l) => l.thing.id));
-      expect(after.npcs.filter((p) => !added.has(p.id)), t.label).toEqual(before.npcs);
-      expect(after.relationships.slice(0, before.relationships.length), t.label).toEqual(before.relationships);
+      // RE-AIMED 2026-12-24 (RANKS B, C): the newcomer may move another's place, and a tie that leaned on it follows; the delta names each
+      const named = new Set(t.result.delta.filter((l) => l.op === 'change' && ['person', 'tie'].includes(l.thing.kind)).map((l) => l.thing.id));
+      const others = (rows) => rows.filter((x) => !added.has(x.id) && !named.has(x.id));
+      expect(others(after.npcs), t.label).toEqual(others(before.npcs));
+      expect(after.npcs.filter((p) => !added.has(p.id)).map((p) => p.id), t.label).toEqual(before.npcs.map((p) => p.id));
+      for (const p of after.npcs.filter((x) => named.has(x.id))) expect(t.result.delta.filter((l) => l.thing.id === p.id).map((l) => l.field).filter((f) => !['memberships', 'importance', 'structuralRank', 'goal'].includes(f)), `${t.label} ${p.name}`).toEqual([]);
+      expect(others(after.relationships.slice(0, before.relationships.length)), t.label).toEqual(others(before.relationships));
     }
   });
 
@@ -196,7 +201,8 @@ describe('add-institution: the chair\'s word on (H1) of 23:04 UTC', () => {
     const after = r.town.settlement;
     expect(unlistedDifferences(before, after, r.delta), name).toEqual([]);
     const added = new Set(r.delta.filter((l) => l.op === 'add' && l.thing.kind === 'person').map((l) => l.thing.id));
-    expect(after.npcs.filter((p) => !added.has(p.id)), name).toEqual(before.npcs);
+    const named = new Set(r.delta.filter((l) => l.op === 'change' && l.thing.kind === 'person').map((l) => l.thing.id)); // whose place the newcomer moved (RANKS B)
+    expect(after.npcs.filter((p) => !added.has(p.id) && !named.has(p.id)), name).toEqual(before.npcs.filter((p) => !named.has(p.id)));
     expect(applyTownChange(t.save, { kind: 'add-institution', name }), name).toEqual(r);
     expect(sum(after.powerStructure.factions, 'power'), name).toBe(sum(before.powerStructure.factions, 'power'));
     expect(sum(after.economicState.incomeSources, 'percentage'), name).toBe(sum(before.economicState.incomeSources, 'percentage'));

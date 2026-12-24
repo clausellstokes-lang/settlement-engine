@@ -245,7 +245,7 @@ describe('both files carry no seed VALUE (ruling 129-S4)', async () => {
     };
     // RANKS A (2026-12-24): nobody's age leaves the record, so the file's people come back without it and the line's hold it
     expect(JSON.stringify(fromLine)).toMatch(/"physical":\{[^}]*"age":/);
-    expect(JSON.stringify(fromCut)).not.toMatch(/"physical":\{[^}]*"age":/);
+    expect(JSON.stringify(fromCut)).not.toMatch(/"physical":\{[^}]*"age":/); // anchored: the same record from the line is found to hold it on the line above, and the two are held equal but for it on the line below
     expect(lessSeeds(fromCut)).toEqual(withoutAges(lessSeeds(fromLine)));
     expect(JSON.stringify(fromCut).includes(towns[0].seed), 'the re-imported record carries the seed').toBe(false);
   });

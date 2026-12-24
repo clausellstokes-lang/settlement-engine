@@ -32,7 +32,7 @@ import {
   random as _rng,
   setActiveRng,
 } from '../kernel/rngContext.js';
-import { landMemberships, rankPowers } from './people/castPowers.js'; import { boundReflexives } from '../data/people/personMention.js'; import { dealingLinesOfTown } from './people/dealingLinesOfTown.js'; // E8b (WORDS-1, G20): the bound card lines' reflexive, resolved once the cards are final; E13b (G39): each pair's dealing lines in turn
+import { finishCast, landMemberships, rankPowers } from './people/castPowers.js'; import { boundReflexives } from '../data/people/personMention.js'; import { dealingLinesOfTown } from './people/dealingLinesOfTown.js'; // E8b (WORDS-1, G20): the bound card lines' reflexive, resolved once the cards are final; E13b (G39): each pair's dealing lines in turn
 import { assignHandlers, dealAllegiances, leaveAllegianceReceipts, payrollMisfitOf } from '../domain/people/allegiance.js';
 import { hallCaptureOf, writeHallCapture } from '../domain/people/hallCapture.js';
 import { captureClimateOf } from './power/rulingStructure.js'; import { captureSafetyRatioOf } from './economy/criminalPower.js'; // CRIME 4, step (vi): the rungs read the new sum
@@ -962,7 +962,19 @@ export const withHallCapture = (settlement, npcs, opts = {}) => {
  * poorer raw shape. [generators-domain-3]
  * @param {*} settlement  a settlement-shaped object carrying the target npcs plus
  *   powerStructure/institutions/tier/config and the live state enrichment reads.
+ *
+ * THE ORDER OF THE RANKS (the owner's word of 2026-12-24): the people stand first by what their institutions give, so that the ties and
+ * the conflicts can be made (`opts.between`); then the final ranks are laid once, by the one sum (people/settleStanding.js), and all
+ * that reads a rank is laid after them: the handlers, the ties that lean on a place, the bands, the hall's capture, the structure.
+ * @param {{ heldDealing?: Iterable<string>, displaced?: { has: (at: number) => boolean }, between?: (cards: Array<Record<string, any>>) => MadeBetween }} [opts]
  * @returns {Array} the enriched npc list
+ */
+/**
+ * What is made between the first ranks and the final ones: the people (a reroll seats the kept among them), their ties, the conflicts.
+ * `kept`: the people a reroll keeps as they are; `redraw`: the ties of those whose handler moved with the final ranks, null where the
+ * ties are held. `relationships` is written again with the final ties.
+ * @typedef {{ npcs: Array<Record<string, any>>, relationships: Array<Record<string, any>>, conflicts: Array<Record<string, any>>, kept: ReadonlySet<string>,
+ *   redraw: ((cards: Array<Record<string, any>>, sources: ReadonlySet<unknown>) => Array<Record<string, any>>) | null }} MadeBetween
  */
 export const enrichNpcCoherence = (settlement, opts = {}) => { // opts.heldDealing (POINT 128 U4, 128-S7 F2): the "How they deal" lines the people a reroll KEEPS hold, held first; opts.displaced (128-S12): the fresh slots the keepers take, which hold nothing
   const npcs = settlement.npcs || [];
@@ -996,12 +1008,52 @@ export const enrichNpcCoherence = (settlement, opts = {}) => { // opts.heldDeali
   const dealt = dealAllegiances(settlement, landed.all, rng);
   // (ALLEGIANCE-CAR4: the retired pass's compromised short goal is gone — the agent's goal is the ALLEGIANCE
   // family's, dealt at A9 with every other card's, people/goals.js :: dealGoals.)
-  const withPowers = rankPowers(settlement, landed);
-  assignHandlers(withPowers, settlement);
+  const firstRanked = rankPowers(settlement, landed);
+  const allegiances = new Map(firstRanked.filter((card) => card.allegiance).map((card) => [card.id, { ...card.allegiance }]));
+  assignHandlers(firstRanked, settlement);
+  settlement.powerStructure = withHallCapture(settlement, firstRanked); // the conflicts read the relations between the powers
+  // the ties are drawn over the cast in the order the page lists it
+  const listed = new Map(enrichNPCsWithStructure(structuredClone(firstRanked), settlement).map((card, at) => [card.id, at]));
+  firstRanked.sort((x, y) => (listed.get(x.id) ?? 0) - (listed.get(y.id) ?? 0));
+  const made = opts.between?.(firstRanked) ?? { npcs: firstRanked, relationships: [], conflicts: [], kept: new Set(), redraw: null };
+  const fresh = (/** @type {Record<string, any>} */ card) => !made.kept.has(String(card.id));
+  placeAtLast(settlement, made, allegiances, fresh);
   leaveAllegianceReceipts(settlement, dealt);
-  settlement.powerStructure = withHallCapture(settlement, withPowers); // A6 (car 2, J-13): the hall-capture state DERIVED, its ONE writer — after the ranks and handlers it reads, before the structural pass that reads it
-  return enrichNPCsWithStructure(withPowers, settlement);
+  finishCast(settlement, made.npcs, fresh);
+  if (made.redraw) made.relationships = tiesFollow(settlement, made.npcs, made.relationships).ties; // the ties that lean on a place are asked once, of the people as they now are
+  settlement.powerStructure = withHallCapture(settlement, made.npcs, { rederive: true }); // A6 (car 2, J-13): the hall-capture state DERIVED, its ONE writer: after the ranks and handlers it reads, before the structural pass that reads it
+  const asKept = new Map(made.npcs.filter((card) => !fresh(card)).map((card) => [card.id, { ...card }]));
+  return enrichNPCsWithStructure(made.npcs, settlement).map((card) => (asKept.has(card.id) ? { ...asKept.get(card.id), structuralRank: card.structuralRank } : card)); // a kept person's lines are the maker's
 };
+
+/**
+ * THE FINAL RANKS, and the handlers after them. An allegiance to a power its holder leads is withdrawn and a handler is dealt by the ranks,
+ * so a person whose handler moved is tied again; an open tie counts in the sum, so the places are laid again until no such tie moved.
+ * @param {*} settlement @param {MadeBetween} made @param {Map<unknown, Record<string, any>>} allegiances as they were dealt, before the first ranks, by the person's id
+ * @param {(card: Record<string, any>) => boolean} fresh whom a reroll does not keep
+ */
+function placeAtLast(settlement, made, allegiances, fresh) {
+  const town = { ...settlement, conflicts: made.conflicts };
+  const handlerOf = (/** @type {Record<string, any>} */ card) => card.allegiance?.handler ?? null;
+  const bands = (/** @type {Record<string, any>} */ card) => !fresh(card);
+  const dealtTo = made.npcs.filter((card) => fresh(card) && allegiances.has(card.id));
+  const keepTheirs = made.npcs.filter((card) => !fresh(card)).map((card) => ({ card, allegiance: card.allegiance && { ...card.allegiance } }));
+  const withdrawn = new Set();
+  for (let again = made.npcs.length; again > 0; again -= 1) {
+    const before = new Map(made.npcs.map((card) => [card, handlerOf(card)]));
+    for (const card of dealtTo) if (!withdrawn.has(card)) card.allegiance = { ...allegiances.get(card.id) };
+    settleStanding(town, made.npcs, made.relationships, { bands, follow: false });
+    assignHandlers(made.npcs, settlement);
+    for (const { card, allegiance } of keepTheirs) if (allegiance) card.allegiance = { ...allegiance };
+    for (const card of dealtTo) if (!card.allegiance) withdrawn.add(card);
+    const moved = new Set(made.npcs.filter((card) => before.get(card) !== handlerOf(card)).map((card) => card.id));
+    if (!moved.size || !made.redraw) break;
+    const drawn = new Map(made.redraw(made.npcs, moved).map((tie) => [tie.from, tie]));
+    const open = made.relationships.some((tie) => moved.has(tie.from) && !(tie.covert && drawn.get(tie.from)?.covert));
+    made.relationships = made.relationships.map((tie) => drawn.get(tie.from) ?? tie);
+    if (!open) break;
+  }
+}
 
 /**
  * Run one coherence concern on a stable child stream when the caller provides
@@ -1024,7 +1076,11 @@ function inCoherenceSubstream(rng, label, operation) {
   }
 }
 
-export const generateCoherence = (settlement, coherenceRng = null, pins = null, seed = null) => {
+/**
+ * @param {*} settlement @param {any} coherenceRng @param {any} pins @param {any} seed
+ * @param {(ties: Array<Record<string, any>>, npcs: Array<Record<string, any>>) => Array<Record<string, any>>} conflictsOf the conflicts these ties make, which the final ranks read
+ */
+export const generateCoherence = (settlement, coherenceRng = null, pins = null, seed = null, conflictsOf = () => []) => {
   if (!settlement) return settlement;
 
   // Each output owns a stable draw budget. Conditional work in NPC enrichment
@@ -1045,6 +1101,19 @@ export const generateCoherence = (settlement, coherenceRng = null, pins = null, 
   //
   // `pins` absent or null means today's behaviour EXACTLY: every existing caller keeps its
   // arity and `chooseOrPin` calls the thunk.
+  const tiesOf = (/** @type {Array<Record<string, any>>} */ cast, only = {}) => drawTies(
+    cast,
+    { config: settlement.config || {}, institutions: settlement.institutions || [], tier: settlement.tier, government: settlement.powerStructure?.government ?? null, ruler: seatedRulerOf(settlement.powerStructure), seated: settlement.powerStructure },
+    coherenceRng?.fork ? coherenceRng : getActiveRng(), only,
+  );
+  /** @type {MadeBetween | null} the ties and the conflicts, made between the first ranks and the final ones */
+  let made = null;
+  const between = (/** @type {Array<Record<string, any>>} */ cast) => {
+    let held = true;
+    const relationships = chooseOrPin(pins, 'relationships', () => { held = false; return tiesOf(cast); });
+    made = { npcs: cast, relationships, conflicts: conflictsOf(relationships, cast), kept: new Set(), redraw: held ? null : (cards, sources) => tiesOf(cards, { sources }) };
+    return made;
+  };
   const mergedNpcs = chooseOrPin(pins, 'npcs', () => inCoherenceSubstream(
     coherenceRng,
     'npc-enrichment',
@@ -1055,7 +1124,7 @@ export const generateCoherence = (settlement, coherenceRng = null, pins = null, 
       const lend = seed != null && settlement._seed == null;
       if (lend) settlement._seed = seed;
       try {
-        return enrichNpcCoherence(settlement);
+        return enrichNpcCoherence(settlement, { between });
       } finally {
         if (lend) delete settlement._seed;
       }
@@ -1070,11 +1139,9 @@ export const generateCoherence = (settlement, coherenceRng = null, pins = null, 
   // power") and the `other` mints — on the seam's own keyed family (`people-ties::<card id>`,
   // people/ties.js). The population step's pair-saturation writer is retired. A held
   // `relationships` key is the DM's and is not redrawn.
-  const relationships = chooseOrPin(pins, 'relationships', () => drawTies(
-    mergedNpcs,
-    { config: settlement.config || {}, institutions: settlement.institutions || [], tier: settlement.tier, government: settlement.powerStructure?.government ?? null, ruler: seatedRulerOf(settlement.powerStructure), seated: settlement.powerStructure },
-    coherenceRng?.fork ? coherenceRng : getActiveRng(),
-  ));
+  // THE RANKS ARE LAID AFTER THE TIES (2026-12-24), so the draw stands between the two (`between`, above); a held roster is
+  // not ranked here, and its ties are drawn over it as it stands.
+  const relationships = /** @type {MadeBetween | null} */ (made)?.relationships ?? chooseOrPin(pins, 'relationships', () => tiesOf(mergedNpcs));
   // ── A9, THE GOALS (the allegiance train, car 4; the design §2 and §6): every card's SHORT and LONG goal, drawn at the
   // END of the seam — after the ranks, the agents, the handlers and the ties the families bind — on the seam's own keyed
   // family (`people-goals::<card id>`, people/goals.js), from the families each card's record supports. A held `npcs`
@@ -1145,3 +1212,5 @@ import { officeAsHeld } from '../data/officeHolderForms.js'; // CULTURE-TRUE 127
 import { seatedRulerOf } from '../domain/seat/seatOffice.js'; // GOVERNMENT ONE 7: whose first the seat's person is; at the end, so no cited line moves
 import { prosperityRank01 } from '../domain/prosperityRank.js';
 import { personShownOf } from '../domain/seat/rulerTitleShown.js'; // R90: a sentence of a birth names the ruler by the official title
+import { settleStanding } from './people/settleStanding.js'; // the final ranks and what follows them; at the end, so no cited line moves
+import { tiesFollow } from './people/tiesFollow.js';

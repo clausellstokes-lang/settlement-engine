@@ -98,6 +98,7 @@ const RUIN_AGNOSTIC_EXEMPT = Object.freeze({
   'src/domain/seat/readerFace.js': 'withholding lookup: every house of the record whose name must be kept back on the reader\'s face, ruined or standing; filtering here would keep back less',
   'src/domain/editKit/namesPrinted.js': 'name-lookup: the printed names of the dossier index\'s houses, for finding a name in a text; a ruined house keeps its name in the words too; nothing is counted',
   'src/domain/townEdit/goneWords.js': 'mutation: gives each house\'s description its line without the crisis taken off and writes the whole roster back; counts nothing',
+  'src/domain/townEdit/placesAnew.js': 'explains what the record already holds: compares each institution\'s name and standing before and after a step to say whether the places are worked out again; counts nothing',
   'src/domain/townEdit/namesStanding.js': 'name-lookup: the longer names on the record, as shields, so that "Mill" removed is not found in "Water mill"; a ruined house keeps its name in the words too',
   // ── delegates: routes the roster through a helper that already filters ──────────
   'src/domain/worldPulse/navalStrength.js': 'delegates — navalLayer.isStanding filters _worldPulseInactive/status',
@@ -737,7 +738,8 @@ describe('ruin-filter roster ratchet (structural-prevention Pattern 2)', () => {
     // a name-lookup), townEdit/pushedPowers.js (81215189b, COMPLIANT), seat/crisisMovesUnsaid.js (b077d8c03, EXEMPT above) and institutions/houseBonds.js (81215189b), which reads the raw
     // roster and is neither: it is NOT exempted here, the arm above stays red on it until its read goes through the ruin filter.
     // DIAL 2 (2026-12-23, the chair's cure b): 150 -> 149, houseBonds.js reads no raw roster now, it asks liveInstitutions. Read from this arm's own failure ("expected 149 to be 150").
-    expect(readers.length).toBe(149);
+    // RANKS (2026-12-24): 149 -> 150, townEdit/placesAnew.js (EXEMPT above). Read from this arm's own failure ("expected 150 to be 149").
+    expect(readers.length).toBe(150);
   });
 
   test('exempt honesty: every exempt entry still reads .institutions and is not already compliant', () => {

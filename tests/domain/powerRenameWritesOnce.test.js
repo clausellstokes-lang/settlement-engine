@@ -102,7 +102,7 @@ const born = {};
 let storedTown14;
 beforeAll(async () => {
   await loadGenerationLawPayloads();
-  for (const [seed, settType] of [['dp-hamlet-0', 'hamlet'], ['dp-hamlet-97', 'hamlet'], ['dp-thorp-14', 'thorp'], ['dp-town-14', 'town']]) {
+  for (const [seed, settType] of [['dp-hamlet-0', 'hamlet'], ['dp-hamlet-25', 'hamlet'], ['dp-thorp-14', 'thorp'], ['dp-town-14', 'town']]) {
     born[seed] = generateSettlementPipeline({ ...birthConfig({ settType }), _seatLawVersion: 2 }, null, { seed, customContent: {} }); // its rule belongs to the seat law before the grid's
   }
   storedTown14 = asStoredBefore(born['dp-town-14']);
@@ -152,20 +152,22 @@ describe('(a) the four containing shapes, every power of three corpus births, th
 describe('(b) READER 124d\'s witnesses, word for word', () => {
   // RE-KEYED 2026-12-23 (RUN 20; the forge's figures set for the opening): was dp-hamlet-0 (the goal of Ulita Alexeyeva's name), where no Elder
   // Council stands now; the lowest plan-C hamlet where a goal wins people in the Elder Council
-  test('C dp-hamlet-97: "Elder Council" in a goal, under each shape', async () => {
-    const rec = born['dp-hamlet-97'];
+  // RE-AIMED 2026-12-24 (RANKS: the goals of rank follow the final places): was dp-hamlet-97, and no dp-hamlet of 260 draws that line on an Elder Council now;
+  // the lowest whose goal names the Elder Council, on another line of the same pool
+  test('C dp-hamlet-25: "Elder Council" in a goal, under each shape', async () => {
+    const rec = born['dp-hamlet-25'];
     const index = rec.powerStructure.factions.findIndex((/** @type {any} */ f) => f.faction === 'Elder Council');
     expect(index).toBeGreaterThanOrEqual(0);
-    const goalOf = (/** @type {any} */ r) => r.npcs.map((/** @type {any} */ n) => n.goal?.short).find((/** @type {any} */ g) => typeof g === 'string' && g.startsWith('Win two more people in the '));
+    const goalOf = (/** @type {any} */ r) => r.npcs.map((/** @type {any} */ n) => n.goal?.short).find((/** @type {any} */ g) => typeof g === 'string' && g.startsWith('Bring the '));
     // RE-AIMED (NAMES 2, the twenty-fifth chair's naming of 02:09 UTC on 2026-12-21, the owner's signing of 19:28:49 UTC on
     // 2026-12-20): the same card the goal names (`npc_dairy_farmer`), its name now drawn by the Slavic-inspired row's block (was
     // Hristina Lebedev)
-    expect(goalOf(rec)).toBe('Win two more people in the Elder Council over to their side before Jagoda notices.');
+    expect(goalOf(rec)).toBe('Bring the Elder Council a piece of news before anyone else does.');
     const want = {
-      'Old Elder Council': 'Win two more people in the Old Elder Council over to their side before Jagoda notices.',
-      'Elder Council II': 'Win two more people in the Elder Council II over to their side before Jagoda notices.',
-      [`Elder Council of ${rec.name}`]: `Win two more people in the Elder Council of ${rec.name} over to their side before Jagoda notices.`,
-      'The Elder Council': 'Win two more people in the Elder Council over to their side before Jagoda notices.',
+      'Old Elder Council': 'Bring the Old Elder Council a piece of news before anyone else does.',
+      'Elder Council II': 'Bring the Elder Council II a piece of news before anyone else does.',
+      [`Elder Council of ${rec.name}`]: `Bring the Elder Council of ${rec.name} a piece of news before anyone else does.`,
+      'The Elder Council': 'Bring the Elder Council a piece of news before anyone else does.',
     };
     for (const [to, sentence] of Object.entries(want)) expect(goalOf(await rename(storeWith(rec), index, to)), to).toBe(sentence);
   }, HEAVY);

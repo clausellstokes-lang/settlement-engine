@@ -790,6 +790,7 @@ function apply(settlement, change) {
     const next = taken ? ties.filter((_, k) => k !== at) : at >= 0 ? ties.map((t, k) => (k === at ? /** @type {Rec} */ (tie) : t)) : [...ties, /** @type {Rec} */ (tie)];
     settlement.relationships = next;
     delta.push(taken ? { op: 'remove', thing: { kind: 'tie', id: ownId }, cause: 'attribute_set' } : old ? { op: 'change', thing: { kind: 'tie', id: ownId }, cause: 'attribute_set' } : { op: 'add', thing: { kind: 'tie', id: ownId }, cause: 'attribute_set' });
+    if (tie) delta.push(...makersTie(settlement, tie));
     const oldTo = old ? people.find((p) => String(p.id) === String(old.to)) : null;
     if (target) asked.push(String(target.id));
     if (oldTo) asked.push(String(oldTo.id));
@@ -935,3 +936,4 @@ function leftOnRow(row, change) {
 export default { kind: SET_PERSON_ATTRIBUTE, apply, leftOnRow };
 import { liveInstitutions } from '../institutions/institutionRoster.js'; // TOWN SECOND 1, T9: a ruined house does not count for a new person (the chair's ruling of 05:25 UTC on 2026-12-20); at the end of the file, so no cited line moves
 import { seatedRulerOf } from '../seat/seatOffice.js'; // GOVERNMENT ONE 7: whose first the seat's person is; at the end, so no cited line moves
+import { makersTie } from './placesMade.js'; // the maker's own tie stays as they made it; at the end, so no cited line moves

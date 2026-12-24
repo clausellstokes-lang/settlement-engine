@@ -98,10 +98,12 @@ export function runTownChange(kinds, save, change) {
   const kind = kinds.get(word);
   if (!kind) return { ok: false, code: 'unknown_kind' };
 
+  // the step works on the powers' figures without the unity of their people, which is laid again at its end (placesAnew.js)
+  const bare = /** @type {Record<string, unknown>} */ (withoutUnity(settlement));
   /** @type {KindResult} */
   let result;
   try {
-    result = kind.apply(deepClone(settlement), /** @type {TownChange} */ (deepClone(change)));
+    result = kind.apply(deepClone(bare), /** @type {TownChange} */ (deepClone(change)));
   } catch (fault) {
     // D-1 (the chair, 21:02 UTC on 2026-12-18): a kind that throws is a refusal; the page does not fall with it
     return { ok: false, code: 'kind_failed', detail: fault instanceof Error ? fault.message : String(fault) };
@@ -115,7 +117,7 @@ export function runTownChange(kinds, save, change) {
   if (!result.settlement || typeof result.settlement !== 'object' || Array.isArray(result.settlement)) {
     return { ok: false, code: 'bad_delta' };
   }
-  if (WORKING_KINDS.has(word)) result.settlement = wordedQuarrelsStay(row, /** @type {Record<string, unknown>} */ (settlement), result.settlement);
+  if (WORKING_KINDS.has(word)) result.settlement = wordedQuarrelsStay(row, bare, result.settlement);
   const fault = deltaFault(result.delta);
   if (fault) return { ok: false, code: 'bad_delta', detail: fault };
   let left = result.left === undefined ? [] : result.left;
@@ -134,19 +136,21 @@ export function runTownChange(kinds, save, change) {
   const renamed = Array.isArray(/** @type {any} */ (result).renamed) ? /** @type {any} */ (result).renamed : null;
   // CRIME 5, step (vii): AN OLD TOWN MOVES AT ITS FIRST EDIT that works it over; the crime lane's rule laid before the step's end
   const ruled = WORKING_KINDS.has(word) ? crimeRuleAt(/** @type {any} */ (result.settlement)) : result.settlement;
-  const settled = stepEnd(/** @type {import('./backsFeed.js').Rec} */ (settlement), /** @type {import('./backsFeed.js').Rec} */ (ruled), renamed);
+  const ended = stepEnd(/** @type {import('./backsFeed.js').Rec} */ (bare), /** @type {import('./backsFeed.js').Rec} */ (ruled), renamed);
+  // EVERYBODY IN THEIR PLACE (the owner's word of 2026-12-24): the ranks, the ties that lean on them and the unity of the powers, by one function
+  const settled = /** @type {import('./backsFeed.js').Rec} */ (placesAnew(bare, ended, { own: wordedTiesOf(row), stream: word, laid: bare !== settlement }));
   // R119 (the owner, 17:01 UTC on 2026-12-22): a name that moved is followed by every word that links to it, the maker's own and the history's
   const followed = wordsFollowInRecord(settlement, settled);
-  const goneLines = gonePowerLines(ruled, settled);
+  const goneLines = gonePowerLines(ruled, ended);
   const lineKey = (/** @type {{ op: unknown, thing: unknown, field?: unknown }} */ l) => JSON.stringify([l.op, l.thing, l.field ?? null]);
   const listedKeys = new Set(result.delta.map(lineKey));
   /** @type {import('./delta.js').DeltaLine[]} */
   const more = [...crimeRuleLines(/** @type {any} */ (result.settlement), /** @type {any} */ (ruled)),
-    ...stepEndLines(/** @type {import('./backsFeed.js').Rec} */ (ruled), settled), ...goneLines.lines]
+    ...stepEndLines(/** @type {import('./backsFeed.js').Rec} */ (ruled), ended), ...goneLines.lines]
     .filter((l, i, all) => !listedKeys.has(lineKey(l)) && all.findIndex((x) => lineKey(x) === lineKey(l)) === i);
   for (const line of followLines(followed)) if (!listedKeys.has(lineKey(line)) && !more.some((l) => lineKey(l) === lineKey(line))) more.push(line);
   const told = new Set(followed.where);
-  return { ok: true, town: { ...row, settlement: followed.settlement }, delta: powersThatStayed(/** @type {import('./backsFeed.js').Rec} */ (settlement), settled, more.length ? [...result.delta, ...more] : result.delta), left: stillLeft([...left.filter((l) => !told.has(String(l.where))), ...goneLines.left], settled) };
+  return { ok: true, town: { ...row, settlement: followed.settlement }, delta: withPlaceLines(settlement, ended, settled, powersThatStayed(/** @type {import('./backsFeed.js').Rec} */ (bare), ended, more.length ? [...result.delta, ...more] : result.delta)), left: stillLeft([...left.filter((l) => !told.has(String(l.where))), ...goneLines.left], settled) };
 }
 
 /** @type {Map<string, TownChangeKind>|null} */
@@ -167,3 +171,4 @@ import { powersThatStayed, stepEnd, stepEndLines } from './backsFeed.js'; // TOW
 import { WORKING_KINDS, crimeRuleAt, crimeRuleLines } from './crimeRule.js'; // CRIME 5, step (vii): at the end, so no cited line moves
 import { followLines, wordsFollowInRecord } from '../editKit/wordsFollowNames.js'; // R119: at the end, so no cited line moves
 import { wordedQuarrelsStay } from './houseWorking.js'; // R121: a conflict its maker wrote words on stays; at the end, so no cited line moves
+import { placesAnew, withPlaceLines, withoutUnity, wordedTiesOf } from './placesAnew.js'; // everybody in their place at a step's end; at the end, so no cited line moves

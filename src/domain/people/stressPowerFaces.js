@@ -5,7 +5,7 @@
  */
 import { STRESS_POWER_FACES } from '../../data/stressPowerFaces.js';
 import { nameOf } from '../rulingPower.js';
-import { membersByRank } from './membership.js';
+import { membersByRank, rankIn } from './membership.js';
 import { dmFaceOf } from '../facts/powerKind.js';
 import { bornNameOf } from '../../data/basePowerNames.js'; // POWER LAW 5: a base power's new name reads as its old name
 import { seatOfRecord } from '../seat/seatRead.js';
@@ -78,6 +78,9 @@ export function faceRowsOfName(name) {
 /** What the page says of a major power that has nobody on it and no line of its own: one line for all of them. */
 export const NOBODY_SPEAKS_LINE = 'No one person speaks for it here.';
 
+/** Does anybody lead this power? Nobody leads two (the owner's word of 2026-12-24), so one with people on the page may have nobody first. */
+const hasAFirst = (/** @type {any[]} */ npcs, /** @type {string} */ power) => rankIn(membersByRank(npcs, power)[0], power) === 1;
+
 /**
  * What the page prints in place of a power's people: its own declared line, else, for a major power (never a bloc or a movement, which
  * lean on one), the one line for all of them. It is worked out from the record the page holds and from nothing else. A record whose
@@ -93,7 +96,7 @@ export function leaderlessLineOf(settlement, power) {
   if (faction.isGoverning === true && rulingBodyOf(/** @type {any} */ (settlement)) === false) return '';
   const listedNpcs = rec(settlement).npcs;
   const npcs = Array.isArray(listedNpcs) ? listedNpcs : [];
-  if (membersByRank(npcs, power).length) return ''; // somebody of it is on the page
+  if (hasAFirst(npcs, power)) return ''; // somebody speaks for it on the page
   return !npcs.length || npcs.some((card) => Array.isArray(rec(card).memberships)) ? NOBODY_SPEAKS_LINE : '';
 }
 
@@ -112,11 +115,11 @@ export function ownLeaderlessLineOf(settlement, power) {
   const row = faction ? stressPowerRowOf(settlement, faction) : null;
   if (!row?.leaderless) return '';
   if (!row.pointer) return row.leaderless;
-  // the line ONCE (the chair's ruling of 2026-11-12): among this row's powers with no one on the page, the stronger
+  // the line ONCE (the chair's ruling of 2026-11-12): among this row's powers with nobody first, the stronger
   // (its power, then the roster's order) prints it; each other points at the stronger by name
   const listedNpcs = rec(settlement).npcs;
   const npcs = Array.isArray(listedNpcs) ? listedNpcs : [];
-  const faceless = factions.filter((f) => stressPowerRowOf(settlement, f) === row && membersByRank(npcs, nameOfRow(rec(f))).length === 0);
+  const faceless = factions.filter((f) => stressPowerRowOf(settlement, f) === row && !hasAFirst(npcs, nameOfRow(rec(f))));
   if (!faceless.includes(faction)) return row.leaderless;
   const stronger = faceless.reduce((best, f) => (Number(rec(f).power) > Number(rec(best).power) ? f : best));
   return stronger === faction ? row.leaderless : row.pointer.replace('{power}', nameOfRow(rec(stronger)));

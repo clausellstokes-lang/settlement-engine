@@ -588,48 +588,65 @@ export function regenNPCsPipeline(settlement, handedConfig, options = {}) {
     // (the seam mints the `other` powers' faces; their ties to the seat are drawn by drawTies below —
     // MERGE-234, one tie writer — so the seam is handed no ties). MERGE-CAR: CENSUS-4 R12's roster fitter
     // is retired here (the chair's SC-1 ruling): a card's powers are its memberships, born by rank.
-    const view = { ...settlement, npcs, config };
-    const enrichedNpcs = enrichNpcCoherence(view, { heldDealing: keptDealingOf(/** @type {{npcs?: Array<Record<string, unknown>>}} */ (settlement).npcs, { mode: options.mode, locks: options.locks }), displaced: displacedSlotsOf(/** @type {{npcs?: Array<Record<string, unknown>>}} */ (settlement).npcs, npcs, { mode: options.mode, locks: options.locks }) }); // POINT 128 U4 (128-S7 F2; READER 128's finding 2): the guard is TOWN-scoped on this road too: the cards the DM keeps are seated AFTER this enrichment, so their "How they deal" lines are HELD first (read by the merge's own predicate) and the fresh cards deal around them; a kept card never changes; the trait lines are the town pass's below (`keep`). One line, so no cited line moves
+    const { townPlaces: _gone, ...stands } = /** @type {any} */ (settlement); // what the old ties were made as goes with them
+    const view = { ...stands, npcs, config };
+    /** @type {any[]} the people the user keeps through the reroll */
+    let preserved = [];
+    /** @type {any[]} */
+    let overflow = [];
+    /** @type {any[]} */
+    let conflicts = [];
+    /** @type {any[]} */
+    let drawnQuarrels = [];
+    /** @type {import('./narrativeGenerator.js').MadeBetween | null} */
+    let made = null;
+    // BETWEEN THE FIRST RANKS AND THE FINAL ONES (2026-12-24, people/settleStanding.js), as at a birth: the kept people seated, the
+    // ties drawn over the final roster, the conflicts they make. So the final ranks are laid once, over the kept and the new alike.
+    const between = (/** @type {any[]} */ enrichedNpcs) => {
+      // The user's canon rides OVER the finished roll rather than through it. Every
+      // draw above has already happened, so preservation cannot perturb a seeded
+      // run, and a settlement carrying no authored or locked NPC gets back exactly
+      // the roster it got before this tail existed.
+      //
+      // What an enrichment writes on a card is never written on a kept one: enrichNpcCoherence
+      // rewrites goal.short for its top-ranked NPCs, and goal.short is itself a
+      // user-editable field — enriching a preserved character would undo the very
+      // edit being preserved (`kept`).
+      const seated = mergePreservedNpcs(
+        /** @type {{npcs?: Array<Record<string, unknown>>}} */ (settlement).npcs,
+        enrichedNpcs,
+        { mode: options.mode, locks: options.locks },
+      );
+      ({ preserved, overflow } = seated);
+
+      // Write the displaced characters out of the prose BEFORE relinking, so the
+      // factions bind to the repaired objects rather than the ghosted ones.
+      const people = seated.displacements.length
+        ? refreshRosterProse(seated.npcs, seated.displacements, new Set(preserved.map(p => p.id)))
+        : seated.npcs;
+
+      // THE PEOPLE CAR (PEOPLE-4 TIES, R-P7): one outgoing tie per card, drawn over the FINAL roster
+      // (the memberships written, the user's canon merged in) on this regen's own keyed family — the
+      // pair-saturation writer that drew here before the enrichment is retired. A fresh tie names the
+      // cast as it stands, so no projection refresh.
+      const tiesOf = (/** @type {any[]} */ cast, only = {}) => drawTies(cast, { config, institutions: settlement.institutions || [], tier: settlement.tier, government: settlement.powerStructure?.government ?? null, ruler: seatedRulerOf(settlement.powerStructure), seated: settlement.powerStructure }, getActiveRng(), only);
+      const relationships = tiesOf(people);
+      // BAR3-CLOSE-SWEEP-B (2026-11-16, letter c; the chair's RG1c): the born quarrels are kept, the regen's draws join only
+      // for the pairs the born list does not name (conflicts.js :: carryBornQuarrels). Since BAR3-POWERS P3 (c0d013098) the
+      // relation rows echo the quarrels at any intensity, so the born rows' echoes stay true, and the rows of the newly drawn
+      // pairs take the generator's own twin below (withConflictRelations): every echo names a quarrel the record holds.
+      ({ conflicts, drawn: drawnQuarrels } = carryBornQuarrels(
+        settlement.conflicts,
+        generateConflicts(settlement.powerStructure?.factions || [], relationships, config, settlement.institutions || [], people, null, null, settlement.powerStructure?.factionRelationships || []),
+      ));
+      made = { npcs: people, relationships, conflicts, kept: new Set(preserved.map((p) => String(p.id))), redraw: (cards, sources) => tiesOf(cards, { sources }) };
+      return made;
+    };
+    const roster = enrichNpcCoherence(view, { between, heldDealing: keptDealingOf(/** @type {{npcs?: Array<Record<string, unknown>>}} */ (settlement).npcs, { mode: options.mode, locks: options.locks }), displaced: displacedSlotsOf(/** @type {{npcs?: Array<Record<string, unknown>>}} */ (settlement).npcs, npcs, { mode: options.mode, locks: options.locks }) }); // POINT 128 U4 (128-S7 F2; READER 128's finding 2): the guard is TOWN-scoped on this road too: the cards the DM keeps are seated AFTER this enrichment, so their "How they deal" lines are HELD first (read by the merge's own predicate) and the fresh cards deal around them; a kept card never changes; the trait lines are the town pass's below (`keep`). One line, so no cited line moves
+    const finalRelationships = /** @type {any} */ (made)?.relationships ?? [];
     // ALLEGIANCE-CAR1 (2026-11-08; the chair's ruling on the trace partition, the LIFECYCLE condition): the seam dealt
     // the regenerated cast's hidden allegiances; their receipts replace the record's `people-allegiance` run.
     const allegianceReceipts = takeAllegianceReceipts(view);
-
-    // The user's canon rides OVER the finished roll rather than through it. Every
-    // draw above has already happened, so preservation cannot perturb a seeded
-    // run, and a settlement carrying no authored or locked NPC gets back exactly
-    // the roster it got before this tail existed.
-    //
-    // Merging AFTER enrichment is the load-bearing detail: enrichNpcCoherence
-    // rewrites goal.short for its top-ranked NPCs, and goal.short is itself a
-    // user-editable field — enriching a preserved character would undo the very
-    // edit being preserved.
-    const { npcs: merged, preserved, displacements, overflow } = mergePreservedNpcs(
-      /** @type {{npcs?: Array<Record<string, unknown>>}} */ (settlement).npcs,
-      enrichedNpcs,
-      { mode: options.mode, locks: options.locks },
-    );
-
-    // Write the displaced characters out of the prose BEFORE relinking, so the
-    // factions bind to the repaired objects rather than the ghosted ones.
-    const roster = displacements.length
-      ? refreshRosterProse(merged, displacements, new Set(preserved.map(p => p.id)))
-      : merged;
-
-    // The NPC grouping is gone (PEOPLE-LAND, M-2: the shim out): a card's powers are its
-    // memberships, so there is no group to rebuild from the final roster.
-    // THE PEOPLE CAR (PEOPLE-4 TIES, R-P7): one outgoing tie per card, drawn over the FINAL roster
-    // (the memberships written, the user's canon merged in) on this regen's own keyed family — the
-    // pair-saturation writer that drew here before the enrichment is retired. Drawn last, so it
-    // moves no draw above it; a fresh tie names the cast as it stands, so no projection refresh.
-    const finalRelationships = drawTies(roster, { config, institutions: settlement.institutions || [], tier: settlement.tier, government: settlement.powerStructure?.government ?? null, ruler: seatedRulerOf(settlement.powerStructure), seated: settlement.powerStructure }, getActiveRng());
-    // BAR3-CLOSE-SWEEP-B (2026-11-16, letter c; the chair's RG1c): the born quarrels are kept, the regen's draws join only
-    // for the pairs the born list does not name (conflicts.js :: carryBornQuarrels). Since BAR3-POWERS P3 (c0d013098) the
-    // relation rows echo the quarrels at any intensity, so the born rows' echoes stay true, and the rows of the newly drawn
-    // pairs take the generator's own twin below (withConflictRelations): every echo names a quarrel the record holds.
-    const { conflicts, drawn: drawnQuarrels } = carryBornQuarrels(
-      settlement.conflicts,
-      generateConflicts(settlement.powerStructure?.factions || [], finalRelationships, config, settlement.institutions || [], roster, null, null, settlement.powerStructure?.factionRelationships || []),
-    );
     // ALLEGIANCE-CAR4 (A9, the design §2): the regenerated cast's goals, dealt over the FINAL roster and its ties on this
     // regen's own keyed family, as birth deals them (people/goals.js); a preserved keeper's goal is the user's and is kept.
     // SECRETS-1 (2026-11-17, ruling RS1): the very rare secrets beside the goals, on this regen's seed (no draw); a keeper keeps theirs
@@ -659,6 +676,7 @@ export function regenNPCsPipeline(settlement, handedConfig, options = {}) {
       npcs: wanting.npcs,
       relationships: finalRelationships, prominentRelationship,
       conflicts,
+      ...(view.townPlaces || _gone ? { townPlaces: view.townPlaces ?? {} } : {}),
       // the derived hall, returned so the record holds what a full generation of this cast holds (absent on a record
       // with no power structure, so its parts keep the key set they always had). FIX-SECTION-REGEN cause 2: the
       // conflicts are DUAL-WRITTEN as assembly writes them (steps/assembleSettlement.js, GS-2's seam fix), so the

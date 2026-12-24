@@ -19,7 +19,7 @@ import { resourceShortageImport } from '../resourceSemantics.js';
 import { exactGoodId } from '../region/goodsCatalog.js';
 import { IMPORT_WORD } from '../facts/houseKinds.js';
 import { exportWriterInputs } from './goodFit.js';
-import { weighedRecord } from '../seat/governmentRecord.js'; // GOVERNMENT ONE 3: a saved place is weighed as it was born
+import { withoutUnity } from '../../generators/people/unity.js'; import { weighedRecord } from '../seat/governmentRecord.js'; // GOVERNMENT ONE 3: a saved place is weighed as it was born
 
 /**
  * @typedef {{ code: string } & Record<string, unknown>} ImportReason
@@ -73,7 +73,7 @@ export function importFit(town, label, _options = {}) {
     ...asked,
     ...(['town', 'city', 'metropolis'].includes(w.tier) ? w.depletedResources.map((r) => resourceShortageImport(r)).filter(Boolean) : []),
     ...computeFinishedGoodsDemand(w.tier, w.tradeRoute, w.institutions, w.nearbyResources, [], []).nativeImportsAdded,
-    ...computeDemandImports(weighedRecord(town)?.powerStructure?.factions || [], w.config.culture, w.activeChains, w.tier, others, w.config),
+    ...computeDemandImports(weighedRecord(withoutUnity(town))?.powerStructure?.factions || [], w.config.culture, w.activeChains, w.tier, others, w.config),
   ].map(String);
   const isAsked = askedBy.some((a) => same(a, key));
   // The seed's pick of a house's input: its plain words, or the shortage words of the land spent here.

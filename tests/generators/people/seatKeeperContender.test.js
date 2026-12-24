@@ -96,6 +96,7 @@ describe('COHERENCE-POWERS-6 item 2: the keeper of a vacant seat heads no conten
     // RE-AIMED 2026-12-23 (every major power for every settlement, 81215189b0): a small place holds powers its few people cannot each
     // head, and where nobody else stands in one its rung stays with the keeper (domain/seat/rulerOfOnePower.js, the rule's own word):
     // five births, named here; everywhere else the keeper heads no contender
+    // RE-AIMED 2026-12-24 (RANKS B: nobody leads two powers): such a power has no first now and prints its line, so the keeper heads none anywhere
     const misses = []; const alone = [];
     for (const t of TIERS) for (let i = 0; i < 8; i += 1) {
       const seed = `pfu-void-${t}-${i}`; const s = born(t, seed); const keeper = seatKeeperOf(s);
@@ -106,6 +107,9 @@ describe('COHERENCE-POWERS-6 item 2: the keeper of a vacant seat heads no conten
       }
     }
     expect(misses).toEqual([]);
-    expect(alone).toEqual(['pfu-void-thorp-0: Merchants', 'pfu-void-thorp-6: Merchants', 'pfu-void-hamlet-2: Artisans', 'pfu-void-hamlet-3: Artisans', 'pfu-void-hamlet-7: Merchants']);
+    expect(alone).toEqual([]);
+    const thorp = born('thorp', 'pfu-void-thorp-0');
+    const own = seatKeeperOf(thorp)?.memberships.find((m) => m.power === 'Merchants');
+    expect([own?.rank, firstOf(thorp, 'Merchants')], 'NOT VACUOUS: the keeper is still a member of a body with nobody else').toEqual([2, null]);
   }, 300000);
 });

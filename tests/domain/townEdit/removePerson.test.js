@@ -12,6 +12,8 @@ import { unlistedDifferences } from '../../helpers/townEditProof.js';
 import { recordBatteryFindings } from '../../../src/generators/recordBatteryFindings.js';
 import { seatCandidatesOf } from '../../../src/domain/dossier/seatHolder.js';
 import { forgeTowns, frozenSave } from './townEditTowns.js';
+import { butFigures, placeFaults } from '../../helpers/placesHold.js';
+import { placesAnew, withoutUnity } from '../../../src/domain/townEdit/placesAnew.js';
 import { expectAbsentWithAnchor } from '../../helpers/anchoredNegatives.js';
 
 let towns;
@@ -32,7 +34,7 @@ function stillNaming(settlement, person, others) {
   for (const [k, v] of Object.entries(settlement)) if (!['simulationTrace', 'generationCoherenceReceipt', 'config'].includes(k)) walk(v, k);
   return out;
 }
-const CAUSES = new Set(['removed', 'tie_of_removed', 'tie_redrawn', 'rank_closed', 'handler_of_removed', 'goal_named_removed', 'secret_named_removed', 'line_named_removed', 'cast_of_removed']);
+const CAUSES = new Set(['removed', 'tie_of_removed', 'tie_redrawn', 'rank_closed', 'handler_of_removed', 'goal_named_removed', 'secret_named_removed', 'line_named_removed', 'cast_of_removed', 'crown_passed', 'tie_followed', 'people_of_power']);
 const remove = (s, id, over) => applyTownChange(frozenSave(s, over), { kind: 'remove-person', id });
 
 describe('town editor: remove a person', () => {
@@ -56,16 +58,17 @@ describe('town editor: remove a person', () => {
         // every quarrel stays letter for letter and none names the person
         expect(after.conflicts).toEqual(s.conflicts);
         expect(JSON.stringify(after.conflicts ?? [])).not.toContain(person.id); // anchored: the same conflicts are held equal to the stored ones on the line above
-        // R-6: each power the person stood in keeps its ranks unbroken, 1 up to at most 3
+        // R-6 (RE-AIMED 2026-12-24, RANKS B): everybody's place by the one sum; a power whose every member leads another has no first
+        expect(placeFaults(after), `${town.label} ${person.id}`).toEqual([]);
         for (const m of person.memberships || []) {
           const ranks = after.npcs.flatMap((n) => (n.memberships || []).filter((x) => x.power === m.power && typeof x.rank === 'number').map((x) => x.rank)).sort();
-          expect(ranks, `${town.label} ${person.id} ${m.power}`).toEqual(ranks.map((_, i) => i + 1));
+          expect(ranks, `${town.label} ${person.id} ${m.power}`).toEqual(ranks.map((_, i) => i + (ranks[0] === 2 ? 2 : 1)));
         }
         removals += 1;
       }
     }
-    expect(removals).toBe(495);
-    // T4 MADE STRICT (the chair, 22:42 UTC): over the 495, no line still names a removed person, listed or not
+    expect(removals).toBe(towns.reduce((n, t) => n + t.settlement.npcs.length, 0));
+    // T4 MADE STRICT (the chair, 22:42 UTC): over them all, no line still names a removed person, listed or not
     expect(stillListed).toBe(0);
   }, 300_000);
 
@@ -128,7 +131,8 @@ describe('town editor: remove a person', () => {
       if (cause === 'seat_passed') expect(seat[0].where).toBe(`${holder.id} > ${next.id}`);
       else expect(next).toBeUndefined();
       // never the succession crisis's mark
-      expect(JSON.stringify(after.powerStructure)).toBe(JSON.stringify(s.powerStructure));
+      // the powers stand as they did, but for what the unity of their people moves (RANKS D)
+      expect(butFigures(after)).toEqual(butFigures(s));
     }
   });
 
@@ -177,8 +181,10 @@ describe('town editor: remove a person', () => {
     const alone = removeKind.apply(structuredClone(s), { kind: 'remove-person', id });
     const door = remove(s, id);
     expect(alone.ok).toBe(true);
-    expect(JSON.stringify(alone.settlement)).toBe(JSON.stringify(door.town.settlement));
-    expect(alone.delta).toEqual(door.delta);
+    // RE-AIMED 2026-12-24 (RANKS B): the door then puts everybody in their place, once, whatever the change was (placesAnew.js)
+    const bare = withoutUnity(s);
+    expect(JSON.stringify(placesAnew(bare, removeKind.apply(structuredClone(bare), { kind: 'remove-person', id }).settlement, { stream: 'remove-person', laid: bare !== s }))).toBe(JSON.stringify(door.town.settlement));
+    expect(door.delta.slice(0, alone.delta.length)).toEqual(alone.delta);
     expect(alone.left).toEqual(door.left);
   });
 

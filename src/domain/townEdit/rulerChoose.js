@@ -21,7 +21,6 @@ import { settleClergyAfterTransfer } from '../factions/clergyLines.js';
 import { blocLeansOn } from '../seat/blocRows.js';
 import { crownedByHand, isPlainHolder, plainHolderOf, rolesAfterTheSeat, seatPassedTo } from '../seat/changeOfRuler.js';
 import { seatPowerOf } from '../seat/governmentRecord.js';
-import { rulerLeavesOtherFirsts } from '../seat/rulerOfOnePower.js';
 import { seatOfficeOf } from '../seat/seatOffice.js';
 import { HOLDER_LINES } from '../../generators/power/seatedRoster.js';
 import { dualHatHouseOf } from '../../generators/people/representatives.js';
@@ -110,7 +109,6 @@ function apply(settlement, change) {
 
   settlement.npcs = /** @type {any} */ (rolesAfterTheSeat(settlement.npcs, { power: from, title: old.title ?? null }));
   seatAFirst(settlement, winner);
-  rulerLeavesOtherFirsts(settlement); // the new ruler heads no other power while anybody else stands in it
   // the government the seat's move rolled, in this people's own words; what a crisis says of whoever governs is carried on
   const { seat } = settlement.powerStructure;
   const box = boxOfSeat(seat, openBoxesOf(settlement)) ?? GOVERNMENT_BOXES.find((b) => b.key === seat.box);
