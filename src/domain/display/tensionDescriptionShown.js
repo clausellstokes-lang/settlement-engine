@@ -75,5 +75,6 @@ export function tensionDescriptionShown(settlement, tension) {
   if (!STORED.has(description)) return withStop(description); // NEW WORDS 6, row 495: a sentence ends in its stop
   const imports = /** @type {{ resourceAnalysis?: { imports?: unknown } | null } | null | undefined} */ (settlement)?.resourceAnalysis?.imports;
   const good = criticalImportRow(/** @type {Parameters<typeof criticalImportRow>[0]} */ (imports))?.good;
-  return withStop(good && !storesHold(settlement, good) ? `A critical resource, ${slashInProse(good)}, ${description.slice(LEAD.length)}` : description);
+  return withStop(good && !storesHold(settlement, good) ? `A critical resource, ${slashInProse(good)}, ${pricedText(description, settlement).slice(LEAD.length)}` : pricedText(description, settlement));
 }
+import { pricedText } from './priceLines.js'; // the prices asked, on the stored prices

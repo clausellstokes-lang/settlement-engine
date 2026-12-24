@@ -110,13 +110,13 @@ export function chainNeedLine(chain, record, first = true) {
   if (r.economicState?.tradeAccess === 'isolated') {
     // BAR6-MARKS under RULING CN1 (the chair, 2026-11-16; vetoable by the owner; RECORD's 9d.isolated): an isolated village or
     // larger still has a poor road where no siege cuts it (`facts/tradeReach.js :: minorRoutesReach`, the food balance's own
-    // minor-route rates): there the goods come in dear and late by the minor roads; "no trade road reaches" is kept for the
+    // minor-route rates): there the goods come in late by the minor roads (`late`, below); "no trade road reaches" is kept for the
     // thorp, the hamlet and the siege
     const cfg = /** @type {{ config?: { tradeRouteAccess?: unknown } | null, tier?: unknown }} */ (record);
     if (minorRoutesReach({ route: cfg.config?.tradeRouteAccess, tier: cfg.tier, siege: tradeStoppedHere(record) })) {
       return dep.severity === 'critical'
-        ? `${Svcs} here depend on ${listed(goods, 'and')} that come in dear and late by the minor roads.`
-        : `${Svcs} here depend on ${listed(goods, 'and')} brought in by magic, or dear and late by the minor roads.`;
+        ? `${Svcs} here depend on ${listed(goods, 'and')} that come in ${late(goods, record)}.`
+        : `${Svcs} here depend on ${listed(goods, 'and')} brought in by magic, or ${late(goods, record)}.`;
     }
     return dep.severity === 'critical'
       ? `${Svcs} here run on stored ${listed(goods, 'and')}${first ? `: no trade road reaches ${name}` : ''}.`
@@ -129,6 +129,16 @@ export function chainNeedLine(chain, record, first = true) {
   return `${Svcs} here depend on ${listed(calm, 'and')} brought in${first ? ', which a siege, a closed road or a blockade would cut off' : ''}.`;
 }
 
+/**
+ * How goods come in by the minor roads: at more than their usual price only where each of them is, by the stored prices.
+ * @param {ReadonlyArray<string>} goods @param {unknown} record @returns {string}
+ */
+const late = (goods, record) => {
+  const dear = goods.map((good) => goodIsDear(good, record));
+  if (dear.includes(undefined)) return 'dear and late by the minor roads';
+  return dear.every(Boolean) ? 'late by the minor roads, and at more than their usual price' : 'late by the minor roads, and never enough of them';
+};
+
 /** The need's goods that are food (the census's 720: "grain", "livestock or game"). */
 const FOOD_GOOD = /^(?:grain|livestock|game|fish|flour|meat)\b/;
 
@@ -140,3 +150,4 @@ function foodBroughtIn(record) {
   const pct = /** @type {{ economicState?: { foodSecurity?: { importPct?: unknown } | null } | null }} */ (record).economicState?.foodSecurity?.importPct;
   return typeof pct !== 'number' || pct > 0;
 }
+import { goodIsDear } from './priceLines.js'; // at the end, so no cited line moves

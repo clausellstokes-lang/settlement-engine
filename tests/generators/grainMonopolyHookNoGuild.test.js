@@ -15,7 +15,7 @@ describe('the grain-monopoly hook presumes no guild (CENSUS-3e)', () => {
     const monopoly = plotHooks.find((h) => h.category === 'Trade Monopoly');
     // RE-KEYED BY IDENTITY (BAR7-LINES, 2026-11-17; BAR7-AUDIT-I's design point, C33342 C45848): the importer's hook says
     // "holds all the grain that comes in from outside" (was "brings in all the grain"); the same hook, the same towns, the same claim.
-    expect(monopoly?.hook).toBe('One importer now holds all the grain that comes in from outside and has quadrupled its price; the locals are arguing over whether to pay, find another supplier, or take the grain.');
+    expect(monopoly?.hook).toBe('One importer now holds all the grain that comes in from outside and sells only to those he chooses. The locals are arguing over whether to find another supplier or take the grain.');
     expect(monopoly?.hook).not.toMatch(/guild/i); // anchored: the exact hook text is pinned on the line above
   });
 });
