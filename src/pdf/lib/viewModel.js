@@ -37,7 +37,7 @@ import { choiceShown, outlookItemShown } from '../../domain/display/outlookShown
 import { criticalIssuesOf, stressEffectsOf, viabilityIssueText } from '../../domain/display/validationOnPage.js';
 // BAR7-CARDS (2026-11-17): the Outlook's impaired list and a person's house mark, read by the tabs' own leaves.
 import { stressEffectsShown } from '../../domain/display/impairedListShown.js';
-import { rowMarkText } from '../../domain/display/crisisStoppedRow.js';
+import { rowMarkText } from '../../domain/display/supplyShown.js';
 import { summarizeMagic, deriveMagicProfile } from '../../domain/magicProfile.js';
 import { magicRoleBandShown } from '../../domain/display/magicProvisionShown.js';
 import { humanize } from './format.js';

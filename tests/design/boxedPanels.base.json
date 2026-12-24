@@ -167,10 +167,6 @@
   "count": 3,
   "reason": "another lane's: the search's old cards (DossierSearchResults)"
  },
- "components/new/serviceComponents.jsx": {
-  "count": 1,
-  "reason": "another lane's: the search's old cards (DossierSearchResults)"
- },
  "components/new/tabs/InstitutionsTab.jsx": {
   "count": 1,
   "reason": "another lane's: the search's old cards (DossierSearchResults)"

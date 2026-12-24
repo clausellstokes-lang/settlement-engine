@@ -27,7 +27,7 @@ describe('an old record, one case for each kind of line', () => {
       .toBe('These 12 institutions live on what they have in store: A, B.');
     expect(line('Isolated: Stockpile Dependency', '1 institution supplied only irregularly over a poor road (isolated trade): A.').description)
       .toBe('This institution is supplied only now and then, over a poor road: A.');
-    expect(line('Siege: Supply Chain Disruption', '12 institutions with supply disrupted by siege: A, B.').description)
+    expect(line('Siege: Supply Chain Disruption', '12 institutions critically impaired by siege: A, B.').description)
       .toBe('The siege has cut off these 12 institutions\u2019 supplies: A, B.');
     expect(line('No Trade Infrastructure', 'Population of 3,100 without any markets or trade institutions.'))
       .toMatchObject({ title: 'No market', description: '3,100 people live here, and there is no market.', impact: 'so many cannot live without trade.' });

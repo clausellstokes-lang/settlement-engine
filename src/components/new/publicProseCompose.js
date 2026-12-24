@@ -36,7 +36,6 @@ import { isolationDeskRead, viabilityVerdictRead } from './viabilityDeskRead.js'
 import { flag } from '../../lib/flags.js';
 import { POWER_BLOC_RUNGS, governanceAccountShipped, powerDeskRead, powerDeskReadings, powerLadderRead, powerLadderRowsOf } from './powerDeskRead.js';
 import { populationTrendBand } from '../../domain/display/trendLens.js';
-import { computeChainSets } from './tabHelpers.js';
 import { isPhantomRecord } from '../../domain/edit/phantoms.js';
 import { publicVeiledRecordOf, toPublicSafe } from '../../domain/display/publicSafe.js';
 import { projectShareVeil, writeShareVeil } from '../../domain/display/galleryVeil.js'; // D-13: the party link's resting veil
@@ -62,7 +61,7 @@ export const PUBLIC_PROSE_SITES = Object.freeze(/** @type {PublicProseSite[]} */
   ['economy:economics', (s, publicDossier, ctx) => economyDeskRead(s, { publicDossier, playerView: true, tier: s?.tier, ...economicsDeskArgs(s), exportsFrom: ctx?.servedRecord, incomeFrom: ctx?.servedRecord })],
   ['economy:services', (s, publicDossier, ctx) => economyDeskRead(s, {
     publicDossier, playerView: true, tier: s?.tier, exportsFrom: ctx?.servedRecord, incomeFrom: ctx?.servedRecord,
-    impairedInstitution: impairedInstitutionOf(s?.availableServices, computeChainSets(s).impaired),
+    impairedInstitution: impairedInstitutionOf(s),
   })],
   ['economy:resources', (s, publicDossier, ctx) => economyDeskRead(s, { publicDossier, playerView: true, tier: s?.tier, exportsFrom: ctx?.servedRecord, incomeFrom: ctx?.servedRecord })],
   ['economy:daily_life', (s, publicDossier, ctx) => economyDeskRead(s, { publicDossier, playerView: true, tier: s?.tier, exportsFrom: ctx?.servedRecord, incomeFrom: ctx?.servedRecord })],

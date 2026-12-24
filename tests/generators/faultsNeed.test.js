@@ -3,7 +3,7 @@
 // the fixed towns the base printed it in (the seventh read's thirty, the 150, the census's 720); the counts before and after over
 // the whole populations are in docs/chair/2026-11-18/faults/FAULTS-NEED-HANDBACK.md.
 //   item 0   the need list never drops a need, by a live house's printed service row (J-INCOME-2's `NEED_DEALT_ROWS`), for a
-//            good a live house of the town is marked short of (`crisisStoppedRow.js :: rowShortOf`, the page's own mark): the
+//            good a live house of the town is marked short of (`supplyShown.js :: supplyOfHouse`, the page's own mark): the
 //            Dairy farmer's "Short of livestock." beside a shepherd's "Livestock management" (bar0-village-calm-rand-29,
 //            r2r-village-47) kept "Needed, and not brought in: livestock." (re-keyed by FR24 (1), 2026-11-18: the commons prove
 //            those pastures; the claim on r2r-town-54's Butchers and, after FR24 (2), bar0-town-calm-rand-29's Potter).
@@ -35,7 +35,7 @@ import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
 import { projectShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { GOAL_FAMILY_LINES } from '../../src/data/people/goalFamilies.js';
 import { WORKING_CHAIN_STATUSES } from '../../src/domain/facts/chainWorking.js';
-import { rowShortOf } from '../../src/domain/display/crisisStoppedRow.js';
+import { supplyOfHouse } from '../../src/domain/display/supplyShown.js';
 import { liveInstitutions } from '../../src/domain/institutions/institutionRoster.js';
 import { HOUSE_NEED_INPUT, HOUSE_TRADE_INPUT, INPUT, houseDependenceOf } from '../../src/data/crisisDependence.js';
 import { CHAIN_INPUTS } from '../../src/domain/facts/houseInputAtHand.js';
@@ -44,6 +44,7 @@ import { commoditiesShown } from '../../src/domain/display/commoditiesShown.js';
 import { FOOD_SOURCE_GROUND } from '../../src/domain/facts/tradeAtWork.js';
 import { CRISIS_KINDS, crisisOf } from '../../src/domain/facts/crisisKind.js';
 import { GEN_TO_PULSE_TYPE } from '../../src/domain/stressorPicker.js';
+import { olderSettlement } from '../helpers/olderSettlement.js'; // what these pages say of a lack is read from the facts
 // RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: r2s-religious_conversion-town-3 -> r2s-religious_conversion-town-0, bar0-town-occupied-rand-35 -> bar0-town-occupied-rand-13
 
 /** The towns each item is held in, with the items each one holds (the controls beside them). */
@@ -109,12 +110,12 @@ beforeAll(async () => {
   const { generateSettlementPipeline } = await import('../../src/generators/generateSettlementPipeline.js');
   const { DEFAULT_CONFIG } = await import('../../src/store/configSlice.js');
   await boundary.loadGenerationLawPayloads();
-  for (const seed of Object.keys(TOWNS)) BORN.set(seed, generateSettlementPipeline(boundary.birthConfig({ ...DEFAULT_CONFIG, ...configOf(seed) }), null, { seed, customContent: {} }));
+  for (const seed of Object.keys(TOWNS)) BORN.set(seed, generateSettlementPipeline(olderSettlement(boundary.birthConfig({ ...DEFAULT_CONFIG, ...configOf(seed) })), null, { seed, customContent: {} }));
 }, 600000);
 
 const seedsOf = (/** @type {string} */ rule) => Object.entries(TOWNS).filter(([, r]) => r.includes(rule)).map(([s]) => s);
-/** The nouns the page marks a live house short of (`rowShortOf`, the mark the Services and Institutions tabs print). @param {any} s */
-const markedNouns = (s) => liveInstitutions(s).map((i) => rowShortOf(s, 'house', i)).filter((m) => typeof m === 'string' && m && !/failed venture/.test(m));
+/** The nouns the page marks a live house short of (`supplyShown.js :: supplyOfHouse`, the mark the Services and Institutions tabs print). @param {any} s */
+const markedNouns = (s) => liveInstitutions(s).flatMap((i) => supplyOfHouse(s, i.name)?.nouns ?? []);
 /** The need list with no service row read: what the dealt-in rule may drop. @param {any} s */
 const neededWithoutRows = (s) => importsAsPrinted({ ...s, availableServices: {} }).needed;
 
@@ -155,7 +156,7 @@ describe('FAULTS-NEED item 0: the need list keeps a need a live house is marked 
       const s = BORN.get(seed);
       const { house, good, label } = SHORT[seed];
       const inst = liveInstitutions(s).find((i) => i?.name === house);
-      expect(inst && rowShortOf(s, 'house', inst), `${seed}: the ${house} is marked short of ${good} (the page's own mark)`).toBe(good);
+      expect(inst && supplyOfHouse(s, inst.name)?.mark, `${seed}: the ${house} is marked short of ${good} (the page's own mark)`).toBe(`Short of ${good}.`);
       expect(importsAsPrinted(s).needed, `${seed}: "${label}" stands on the need list beside it`).toContain(label);
       expect(needMetBy(label, good), `${seed}: the label names the good`).toBe(true);
     }));

@@ -80,8 +80,8 @@ export const hasNavigableWater = (s) => waterOf(s).navigable;
 const REQUIRES_ACCESS = /\brequires? ([a-z ]+?) access\b/;
 const NOT_COMPATIBLE = /\bis not compatible with\b/;
 const LACKS_ACCESS = /\bexists but lacks access to\b/;
-/** A gap line in either voice: the generator's ("X exists but lacks access to Y") or the house's ("No Y reaches the X."). */
-const GAP_LINE = /\bexists but lacks access to (.+?)\.?$|^No (.+?) reach(?:es)? the .+\.$/;
+/** A gap line in either voice: the generator's ("X exists but lacks access to Y") or the page's ("Short of Y: the X.", "Stopped for lack of Y: the X."). */
+const GAP_LINE = /\bexists but lacks access to (.+?)\.?$|^No (.+?) reach(?:es)? the .+\.$|^(?:Short of|Stopped for lack of) (.+?): .+\.$/;
 /** Words that name no good of their own. */
 const GAP_FILLER = new Set(['from', 'with', 'water', 'that', 'this', 'their', 'ore', 'access']);
 
@@ -136,7 +136,7 @@ export function validationOnPageFindings(s, surfaces) {
     if (gap) out.push({ surface, quote: gap, detail: `[gaps] ${lines.filter((x) => LACKS_ACCESS.test(x)).length} lines` });
     const answered = lines.filter((x) => {
       const m = x.match(GAP_LINE);
-      return m ? recordHoldsGood(s, str(m[1] ?? m[2])) : false;
+      return m ? recordHoldsGood(s, str(m[1] ?? m[2] ?? m[3])) : false;
     });
     if (answered.length) out.push({ surface, quote: answered[0], detail: `[gap-vs-record] ${answered.length} lines` });
   }

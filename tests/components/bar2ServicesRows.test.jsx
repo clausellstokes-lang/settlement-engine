@@ -27,6 +27,7 @@ import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { INSTITUTION_SERVICES } from '../../src/data/institutionServices.js';
 import { catalogIdForName } from '../../src/data/institutionalCatalog.js';
 import { HOUSE_DEPENDENCE, SERVICE_FREE_OF_HOUSE } from '../../src/data/crisisDependence.js';
+import { olderSettlement } from '../helpers/olderSettlement.js'; // what these pages say of a lack is read from the facts
 
 window.matchMedia = window.matchMedia || vi.fn((query) => ({ media: query, matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }));
 
@@ -37,7 +38,7 @@ const bornCensus = (seed) => {
   const calm = /^r2r-(thorp|hamlet|village|town|city|metropolis)-\d+$/.exec(seed);
   const tier = forced ? forced[2] : /** @type {RegExpExecArray} */ (calm)[1];
   const cfg = forced ? { ...DEFAULT_CONFIG, ...dials, settType: tier, selectedStressesRandom: false, selectedStresses: [forced[1]] } : { ...DEFAULT_CONFIG, ...dials, settType: tier };
-  return generateSettlementPipeline(birthConfig(cfg), null, { seed, customContent: {} });
+  return generateSettlementPipeline(olderSettlement(birthConfig(cfg)), null, { seed, customContent: {} });
 };
 
 const SIEGE = 'Stopped by the siege.';
@@ -66,6 +67,7 @@ const MARKED = [
   // is at work and its row prints bare, true. The same claim on r2r-town-12: its one seam, iron, spent; "Iron ore (local iron
   // mines exhausted)" bought in for its Blacksmiths and Smelter, not the crews.
   ['r2r-town-12', 'Ore cut underground by the crews and brought out by cart for sorting.', 'Short of iron ore.'], // C10682 (iron ore deposits depleted; the import feeds the smiths, not the crews)
+  ['r2r-town-12', 'Reforge broken tools, re-edge blades, mend ironwork. Often more valuable than new.', 'Short of iron and charcoal.'], // re-aimed (the owner's number 124, 2026-12-24): no road serves the town, so the smiths are short
   ['r2r-village-45', 'Fish sold daily from the morning catch. Selection varies by season.', 'Short of fish.'], // C23813, C8434 (fishing grounds depleted) // RE-KEYED 2026-11-17 (BAR8-FISH-ROWS, ruling BR24, R8): r2r-village-11's fish is bought in ("Salted fish (local sea fisheries exhausted)"), so its market sells "Preserved fish" and the catch row prints no more; the same claim on r2r-village-45, a village whose fishing grounds are spent and which brings in no fish (IDLE: the row and its mark kept)
   ['r2r-city-18', 'Dressed stone blocks for construction. Consistency and size matter for fortifications.', 'Short of stone.'], // the quarry's face exhausted
   ['r2r-hamlet-10', 'Catch of the day. Buy and cook same-day.', 'Short of fish.'], // the landing's grounds depleted
@@ -78,7 +80,6 @@ const KEEP = [
   ['r2s-under_siege-city-5', 'Performers, games, and live music at multiple venues nightly.'], // the inns' own music
   ['r2r-town-54', 'Experienced route planners select roads based on threat, season, and cargo type.'], // the planners, not the camels
   ['r2s-under_siege-town-1', 'Custom maps to order. Accurate, legible, and durably produced.'], // the cartographer's bench
-  ['r2r-town-12', 'Reforge broken tools, re-edge blades, mend ironwork. Often more valuable than new.'], // SV6: the smiths on a spent seam, fed by the iron ore the trade record brings in
 ];
 /** SV2, SV3: (seed, the old words that must not print, the words that print instead). */
 const REWORDED = [

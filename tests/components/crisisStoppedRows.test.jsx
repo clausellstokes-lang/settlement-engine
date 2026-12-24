@@ -34,11 +34,12 @@ import { SERVICE_DEPENDENCE, SERVICE_DEPENDENCE_BY_DESC, HOUSE_DEPENDENCE, CHAIN
 import { SUPPLY_CHAIN_NEEDS } from '../../src/data/supplyChainData.js';
 import { GOOD_SOLD_TITLES, HOUSE_OF_WORK_LABEL } from '../../src/generators/economy/incomeLineSiblings.js';
 import { CRIMINAL_INCOME_LABELS } from '../../src/domain/worldPulse/treasury.js';
-import { rowStoppedBy, stoppedRowMark } from '../../src/domain/display/crisisStoppedRow.js';
+import { rowStoppedBy, stoppedRowMark, SUPPLIED_LINE } from '../../src/domain/display/crisisStoppedRow.js';
 import { descPrintedBritish } from '../../src/domain/display/institutionDescBritish.js';
 import { serviceLinePrinted } from '../../src/domain/display/serviceLinePrinted.js';
 import fs from 'node:fs';
 import path from 'node:path';
+import { olderSettlement } from '../helpers/olderSettlement.js'; // what these pages say of a lack is read from the facts
 
 window.matchMedia = window.matchMedia || vi.fn((query) => ({ media: query, matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }));
 
@@ -49,7 +50,7 @@ const bornCensus = (seed) => {
   const calm = /^r2r-(thorp|hamlet|village|town|city|metropolis)-\d+$/.exec(seed);
   const tier = forced ? forced[2] : /** @type {RegExpExecArray} */ (calm)[1];
   const cfg = forced ? { ...DEFAULT_CONFIG, ...dials, settType: tier, selectedStressesRandom: false, selectedStresses: [forced[1]] } : { ...DEFAULT_CONFIG, ...dials, settType: tier };
-  return generateSettlementPipeline(birthConfig(cfg), null, { seed, customContent: {} });
+  return generateSettlementPipeline(olderSettlement(birthConfig(cfg)), null, { seed, customContent: {} });
 };
 
 const SIEGE = 'Stopped by the siege.';
@@ -94,7 +95,7 @@ const KEEP = [
 ];
 const MARKS = [SIEGE, OUTBREAK, FAMINE];
 
-const SUPPLIED = 'A line marked short says what the house does when it is supplied.'; // RE-AIMED (row 537)
+const SUPPLIED = SUPPLIED_LINE; // RE-AIMED (row 537)
 /** S5: (seed, tab, the description, the mark that must lead it). The worklist row each answers is named. */
 const SHORT_MARKED = [
   // RE-KEYED BY IDENTITY (BIRTH-3, 2026-11-17; the owner's supply rule, BR5 and BR8): r2s-famine-hamlet-2's dairy farmer now keeps the beasts

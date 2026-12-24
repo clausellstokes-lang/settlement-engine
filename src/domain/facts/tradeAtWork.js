@@ -468,6 +468,30 @@ export const FOOD_SOURCE_GROUND = Object.freeze({
   game: Object.freeze(['hunting_grounds']),
 });
 
+/** The chain that prints no state in a siege, as one worked only through a neighbour's house. */
+const ESCORT_CHAIN = 'adventuring_escort';
+
+/**
+ * The magic that works a ground outside the walls (game, woodland, fields, a water, diggings), by the note its writer leaves
+ * (`generators/chainMagicSubstitution.js`). Every other note is of stores, healing or making, which go on inside them.
+ * @type {ReadonlySet<string>}
+ */
+export const MAGIC_OF_A_GROUND = new Set(Object.keys({ // the notes are keys here, as in `magicSource.js`, and nothing prints them from here
+  'Druids call fish and bless the waters': true, 'Druidic beast-callers attract game to supplement depleted grounds': true,
+  'Sacred hive-tending and flower-calling maintains honey production': true, 'Druidic animal husbandry sustains the herd': true,
+  'Druidic cultivation supplements depleted farmland': true, 'Druidic forest management accelerates regrowth and sustainable yield': true,
+  'Temple fishing rites improve depleted catch': true, 'Conjured game produces fish; minor supplement': true,
+  'Arcane quickening of growth provides minor food supplement': true, 'Arcane fabrication and stone-shaping partially offset depleted extraction': true,
+}));
+
+/**
+ * Whether a siege in force cuts this chain's magic off from the ground it works: a port's own sea stays open to it.
+ * @param {{ magicNote?: unknown, resourceKey?: unknown, resourceInputKey?: unknown } | null | undefined} chain @param {unknown} record @returns {boolean}
+ */
+export function magicWorksOutside(chain, record) {
+  return tradeStoppedHere(record) && MAGIC_OF_A_GROUND.has(String(chain?.magicNote ?? '')) && !seaOpenTo(String(chain?.resourceInputKey ?? chain?.resourceKey ?? ''), record);
+}
+
 /** The states a card prints as working. */
 export const SHOWN_WORKING = new Set(['running', 'operational', 'entrepot']);
 
@@ -478,9 +502,13 @@ export const SHOWN_WORKING = new Set(['running', 'operational', 'entrepot']);
  */
 export function chainCrisisStateShown(chain, record) {
   const c = chain && typeof chain === 'object'
-    ? /** @type {{ status?: unknown, resourceInputKey?: unknown, entrepot?: unknown, needKey?: unknown }} */ (chain)
+    ? /** @type {{ status?: unknown, chainId?: unknown, magicNote?: unknown, resourceKey?: unknown, resourceInputKey?: unknown, entrepot?: unknown, needKey?: unknown }} */ (chain)
     : {};
   const status = String(c.status ?? '');
+  if (tradeStoppedHere(record)) {
+    if (c.chainId === ESCORT_CHAIN) return NO_STATE_SHOWN; // no one is escorted anywhere, and those who would fight are on the walls
+    if (status === 'magically_sustained' && magicWorksOutside(c, record)) return 'impaired';
+  }
   if (!SHOWN_WORKING.has(status) || !record || typeof record !== 'object') return status;
   const crisis = crisisOf(/** @type {object} */ (record));
   const carrier = chainCarrierOf(chain, record).kind;

@@ -7,7 +7,7 @@
  *   · RULING L1c: "Religious acceptance: hostile" (or wary) beside a religious house that supplies the magic says what the
  *     hostility is toward (`religiousAcceptanceShown`): both facts stand;
  *   · L3: under a siege a chain card whose every live house the Services tab marks stopped does not print a working
- *     word (`economicsCrisisMarks.js :: chainCardUnderSiege`);
+ *     word (`chainUnderCrisis.js :: chainCardUnderCrisis`);
  *   · item 4 (C6511): "Trade connectivity: Collapsed" where the Economics tab prints goods arriving reads "Critical"
  *     (`foundationBandShown.js :: tradeArrivesOnPage`);
  *   · item 5 (C20093): "Criminal money finds little purchase … its officials have little reason to sell" is disqualified
@@ -34,10 +34,11 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { chainAsShown } from '../../src/domain/display/chainStateShown.js';
-import { chainCardUnderSiege } from '../../src/domain/display/economicsCrisisMarks.js';
+import { chainCardUnderCrisis } from '../../src/domain/display/chainUnderCrisis.js';
 import { CRIME_LINE_DISQUALIFIERS, CRIME_LINE_FACTS, crimeLineFactsOf } from '../../src/domain/display/stateProse/crimeLineDisqualifiers.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
+import { olderSettlement } from '../helpers/olderSettlement.js'; // what these pages say of a lack is read from the facts
 
 const SIZE = '(thorp|hamlet|village|town|city|metropolis)';
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
@@ -50,7 +51,7 @@ const cfgFor = (seed) => {
 };
 /** @type {Map<string, any>} */ const towns = new Map();
 const town = (/** @type {string} */ seed) => {
-  if (!towns.has(seed)) towns.set(seed, generateSettlementPipeline(cfgFor(seed), null, { seed, customContent: {} }));
+  if (!towns.has(seed)) towns.set(seed, generateSettlementPipeline(olderSettlement(cfgFor(seed)), null, { seed, customContent: {} }));
   return towns.get(seed);
 };
 /** @param {any} t @returns {{ reliance: string, facets: string[] }} the Magic tab's reliance row and its envelope facets */
@@ -145,13 +146,13 @@ describe('BAR3-LABELS-2: the reliance row names its dependents; four labels say 
     const failures = collectSeedFailures(SIEGE_CHAINS.map((r) => r[0]), (seed) => {
       const [, id, not, instead] = /** @type {string[]} */ (SIEGE_CHAINS.find((r) => r[0] === seed));
       const chain = town(seed).economicState.activeChains.find((/** @type {any} */ c) => c.chainId === id);
-      const shown = chainCardUnderSiege(town(seed), chain, chainAsShown(chain, town(seed))).status;
+      const shown = chainCardUnderCrisis(town(seed), chain, chainAsShown(chain, town(seed))).status;
       expect(shown, `${seed} ${id}: "${instead}", not "${not}"`).toBe(instead);
     });
     expectNoSeedFailures(failures, 'the chain card reads the houses\' marks');
     for (const [seed, id, state] of SIEGE_KEEP) {
       const chain = town(seed).economicState.activeChains.find((/** @type {any} */ c) => c.chainId === id);
-      expect(chainCardUnderSiege(town(seed), chain, chainAsShown(chain, town(seed))).status, `${seed} ${id} keeps "${state}"`).toBe(state);
+      expect(chainCardUnderCrisis(town(seed), chain, chainAsShown(chain, town(seed))).status, `${seed} ${id} keeps "${state}"`).toBe(state);
     }
   }, 300_000);
 
@@ -160,12 +161,12 @@ describe('BAR3-LABELS-2: the reliance row names its dependents; four labels say 
       const [, id, not, instead] = /** @type {string[]} */ (CRISIS_CHAINS.find((r) => r[0] === seed));
       const chain = town(seed).economicState.activeChains.find((/** @type {any} */ c) => c.chainId === id);
       expect(chainAsShown(chain, town(seed)).status, `${seed} ${id}: the card as given reads "${not}"`).toBe(not);
-      expect(chainCardUnderSiege(town(seed), chain, chainAsShown(chain, town(seed))).status, `${seed} ${id}: "${instead}", not "${not}"`).toBe(instead);
+      expect(chainCardUnderCrisis(town(seed), chain, chainAsShown(chain, town(seed))).status, `${seed} ${id}: "${instead}", not "${not}"`).toBe(instead);
     });
     expectNoSeedFailures(failures, 'the chain card reads every crisis\'s marks');
     for (const [seed, id, state] of CRISIS_KEEP) {
       const chain = town(seed).economicState.activeChains.find((/** @type {any} */ c) => c.chainId === id);
-      expect(chainCardUnderSiege(town(seed), chain, chainAsShown(chain, town(seed))).status, `${seed} ${id} keeps "${state}"`).toBe(state);
+      expect(chainCardUnderCrisis(town(seed), chain, chainAsShown(chain, town(seed))).status, `${seed} ${id} keeps "${state}"`).toBe(state);
     }
   }, 300_000);
 

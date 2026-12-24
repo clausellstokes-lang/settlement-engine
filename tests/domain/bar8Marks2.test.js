@@ -34,6 +34,7 @@ import { ironWarState, warIronState } from '../../src/domain/facts/warIronHook.j
 import { houseInputAtHand, warIronHookOutsideWar } from '../../src/domain/facts/houseInputAtHand.js';
 import { subsumeTradeGoods } from '../../src/domain/region/goodsCatalog.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
+import { olderSettlement } from '../helpers/olderSettlement.js'; // what these pages say of a lack is read from the facts
 
 await loadGenerationLawPayloads();
 
@@ -41,13 +42,13 @@ const dials = { tradeRouteAccess: 'random_trade', culture: 'random_culture', mon
 /** CENSUS-3 seedcfg.mjs's r2r-, r2s- and bar0- arms, verbatim in shape (as leftMarks.test.js). @param {string} seed */
 const born = (seed) => {
   let m = /^r2r-(\w+)-\d+$/.exec(seed);
-  if (m) return generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...dials, settType: m[1] }), null, { seed, customContent: {} });
+  if (m) return generateSettlementPipeline(olderSettlement(birthConfig({ ...DEFAULT_CONFIG, ...dials, settType: m[1] })), null, { seed, customContent: {} });
   m = /^r2s-(\w+)-(\w+)-\d+$/.exec(seed);
-  if (m) return generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...dials, selectedStresses: [m[1]], selectedStressesRandom: false, settType: m[2] }), null, { seed, customContent: {} });
+  if (m) return generateSettlementPipeline(olderSettlement(birthConfig({ ...DEFAULT_CONFIG, ...dials, selectedStresses: [m[1]], selectedStressesRandom: false, settType: m[2] })), null, { seed, customContent: {} });
   m = /^bar0-(\w+)-([a-z_+]+)-([a-z_]+)-\d+$/.exec(seed);
   if (!m) throw new Error(`not a census seed: ${seed}`);
   const st = m[2] === 'calm' ? [] : m[2].split('+'); const route = m[3] === 'rand' ? {} : { tradeRouteAccess: m[3] };
-  return generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...route, settType: m[1], selectedStressesRandom: false, selectedStresses: st, _randomizePriorities: true }), null, { seed, customContent: {} });
+  return generateSettlementPipeline(olderSettlement(birthConfig({ ...DEFAULT_CONFIG, ...route, settType: m[1], selectedStressesRandom: false, selectedStresses: st, _randomizePriorities: true })), null, { seed, customContent: {} });
 };
 /** @type {Map<string, any>} */
 const towns = new Map();

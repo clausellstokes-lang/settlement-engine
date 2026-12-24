@@ -140,7 +140,6 @@ const audienceOf = (span) => {
     'src/components/generate/CharacterPresetCard.jsx': { a: [1, 'a preset'] },
     'src/components/new/dailyLifeLogic.js': { c: [1, 'a Daily Life row'] },
     'src/components/new/npcComponents.jsx': { c: [2, 'an NPC\'s tie or constraint'] },
-    'src/components/new/serviceComponents.jsx': { svc: [1, 'a service row'] },
     'src/components/new/tabs/DefenseTab.jsx': { i: [2, 'a force card\'s house: the presence test and the margin; the line prints through institutionDescShown'], ct: [2, 'a kind of crime of the safety record: its line, and whether it has one to change'] },
     'src/components/new/tabs/EconomicsTab.jsx': { r: [1, 'a revenue row'], src: [1, 'an income line: whether it has words to change; they print through incomeDescShown'] },
     // THE PROVING TWIN of EconomicsTab.jsx (F2; the chair's ruling of 2026-12-05 20:57 UTC: the live tab's classification for the same read).

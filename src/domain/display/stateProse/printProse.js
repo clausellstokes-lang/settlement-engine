@@ -380,7 +380,7 @@ export function buildPrintProse(settlement, ctx = {}) {
   // it, and DS-ECO-3's flow lens is written for a town whose flow has moved. A town with no
   // live flow draws nothing there on screen either.
   // ⚠ `impairedInstitution` IS NULL for the same class of reason: it is ServicesTab's own
-  // impairment SET (`computeChainSets`), assembled beside the chips so the sentence and the
+  // reading (`deskHostArgs.js`), assembled beside the chips so the sentence and the
   // chips can never name different houses. Re-deriving it here would be the fork that drifts;
   // DS-SUP-3's catalog lens prints, its impaired-house lens does not.
   const economy = economyDeskRead(r, {

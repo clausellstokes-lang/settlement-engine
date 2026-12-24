@@ -52,6 +52,7 @@ import { institutionDescription } from '../../src/components/new/tabs/Institutio
 import { catalogIdForName } from '../../src/data/institutionalCatalog.js';
 import { serviceRowsOf } from '../../src/domain/dossier/entityLinks.js';
 import { descPrintedBritish } from '../../src/domain/display/institutionDescBritish.js';
+import { olderSettlement } from '../helpers/olderSettlement.js'; // what these pages say of a lack is read from the facts
 
 window.matchMedia = window.matchMedia || vi.fn((query) => ({ media: query, matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }));
 
@@ -60,13 +61,13 @@ const dials = { tradeRouteAccess: 'random_trade', culture: 'random_culture', mon
 /** A census town (r2r-, r2s-) or a read town (bar0-), as the census's births make it. @param {string} seed */
 const born = (seed) => {
   let m = new RegExp(`^r2r-${SIZE}-\\d+$`).exec(seed);
-  if (m) return generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...dials, settType: m[1] }), null, { seed, customContent: {} });
+  if (m) return generateSettlementPipeline(olderSettlement(birthConfig({ ...DEFAULT_CONFIG, ...dials, settType: m[1] })), null, { seed, customContent: {} });
   m = new RegExp(`^r2s-(\\w+)-${SIZE}-\\d+$`).exec(seed);
-  if (m) return generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...dials, selectedStresses: [m[1]], selectedStressesRandom: false, settType: m[2] }), null, { seed, customContent: {} });
+  if (m) return generateSettlementPipeline(olderSettlement(birthConfig({ ...DEFAULT_CONFIG, ...dials, selectedStresses: [m[1]], selectedStressesRandom: false, settType: m[2] })), null, { seed, customContent: {} });
   m = new RegExp(`^bar0-${SIZE}-([a-z_+]+)-([a-z_]+)-\\d+$`).exec(seed);
   if (!m) throw new Error(`no configuration for ${seed}`);
   const st = m[2] === 'calm' ? [] : m[2].split('+'); const route = m[3] === 'rand' ? {} : { tradeRouteAccess: m[3] };
-  return generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...route, settType: m[1], selectedStressesRandom: false, selectedStresses: st, _randomizePriorities: true }), null, { seed, customContent: {} });
+  return generateSettlementPipeline(olderSettlement(birthConfig({ ...DEFAULT_CONFIG, ...route, settType: m[1], selectedStressesRandom: false, selectedStresses: st, _randomizePriorities: true })), null, { seed, customContent: {} });
 };
 
 const SIEGE = 'Stopped by the siege.';

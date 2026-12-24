@@ -28,6 +28,7 @@ import { edged } from '../../design/edgedBox.js';
 // the tabs' one leaf (domain/display/crisisStoppedRow.js), and the chapter says once that its descriptions are of
 // ordinary times. The words are the leaf's.
 import { markedOnPage, ordinaryTimesOnPage } from '../lib/crisisMarksOnPage.js';
+import { supplyOfHouse } from '../../domain/display/supplyShown.js';
 import { entityIdFor } from '../../domain/dossier/entityLinks.js';
 
 /** A group's printed word: the stored category through the one map ("Defence"). @param {string} cat @returns {string} */
@@ -130,7 +131,7 @@ function CategoryHeader({ cat, count, stats }) {
       </Text>
       <View style={{ flex: 1 }} />
       {stats.impaired > 0 && <Tag tone="bad">{stats.impaired} hampered</Tag>}
-      {stats.degraded > 0 && <Tag tone="warn">{stats.degraded} reduced</Tag>}
+      {stats.degraded > 0 && <Tag tone="warn">{stats.degraded} degraded</Tag>}
       {stats.vulnerable > 0 && <Tag tone="warn">{stats.vulnerable} vulnerable</Tag>}
     </View>
   );
@@ -172,6 +173,7 @@ function InstitutionCard({ inst, idx, entityIndex, services = [], backs = [], to
   const isCustom = String(inst.source || '').toLowerCase() === 'custom';
   // E17: the leaf's mark leads the description of ordinary times, as the Institutions tab's card prints it.
   const description = markedOnPage(town, 'house', raw, inst.description);
+  const supply = supplyOfHouse(town, raw?.name)?.pill ?? null; // "Trade dependent", as the Institutions page's entry says it
   const meta = [
     inst.subCategory ? { label: 'Type', value: humanize(inst.subCategory) } : null,
     inst.leader ? {
@@ -220,6 +222,7 @@ function InstitutionCard({ inst, idx, entityIndex, services = [], backs = [], to
           )}
         </View>
         {status !== 'healthy' && <Pill tone={tone}>{status === 'impaired' ? 'Hampered' : cap(status)}</Pill>}{/* W3 (E-130 point 3 (d)): a house's own status is an event's mark, not its supply */}
+        {supply && <Pill tone="muted">{supply}</Pill>}
       </View>
 
       {meta.length > 0 && <KeyValRow pairs={meta} />}

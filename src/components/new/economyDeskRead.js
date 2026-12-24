@@ -141,8 +141,8 @@ function publicEconomyDesk(settlement, site) {
  *   house's income row, and a mix counted off the owner's rows described earnings the players' page does not show (104 of
  *   600 births at the criminal dial). The lens keys on the leader's share as each row prints it, never on a remainder.
  *   Absent, the settlement's own.
- *   `impairedInstitution` is ONE house out of the impairment sets ServicesTab already builds
- *   with `computeChainSets`; it is passed in rather than re-derived here because that
+ *   `impairedInstitution` is ONE house that ServicesTab marks short
+ *   (`deskHostArgs.js :: impairedInstitutionOf`); it is passed in rather than re-derived here because that
  *   derivation is the services surface's and a second copy of it would drift from the chips.
  * @returns {Readonly<Record<string, object|null>>}
  */

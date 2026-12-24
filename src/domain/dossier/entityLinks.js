@@ -71,7 +71,7 @@ export function entityIdFor(kind, entity, fallback = '') {
  * hyperlink that is appropriate to the services tab"). A catalogue row has no id of its own, so its
  * identity is derived from the two facts that place it on the Services tab: the house that renders
  * it and its raw name. `service.<house>.<name>`, slugs of the engine's own spellings, so the
- * Institutions card, the index and the row itself (serviceComponents.jsx :: ServiceItem) compute
+ * Institutions card, the index and the row itself (ServicesTab.jsx :: Service) compute
  * the SAME id and anchor with no name-matching. Two houses rendering a service of one name are
  * two entities; one house listing one name twice collides and the index marks it non-interactive.
  * @param {unknown} svc  a catalogue row (`{ name, institution, … }`) or a bare name
