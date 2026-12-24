@@ -94,6 +94,15 @@ describe('H7 — the page', () => {
       .toEqual(['Size', 'Priority', 'Backs']);
     // The Mill's card names the institution its flour goes to, a link to that row.
     const mill = container.querySelector(`#${institutionAnchor('Mill')}`);
+    // every institution named under "Flows into" is a link to a row of the page, but the one whose row it is
+    for (const row of container.querySelectorAll('li[id^="inst-"]')) {
+      const fact = row.querySelector('[data-inst-fact="Flows into"] dd');
+      if (!fact) continue;
+      const own = row.querySelector('.cx-name').textContent;
+      const plain = [...fact.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join('').split(', ').map((w) => w.trim()).filter(Boolean);
+      expect(plain.filter((w) => w !== own), own).toEqual([]);
+      for (const a of fact.querySelectorAll('a')) expect(container.querySelector(`li[id="${a.getAttribute('href').slice(1)}"]`), `${own}: ${a.textContent}`).toBeTruthy();
+    }
     const taker = mill.querySelector('[data-inst-fact="Flows into"] a');
     expect(taker.textContent).toBe('Bakers');
     expect(container.querySelector(taker.getAttribute('href'))).not.toBeNull();
