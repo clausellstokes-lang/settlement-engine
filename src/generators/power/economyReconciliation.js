@@ -37,6 +37,8 @@ import { chooseOrPin } from '../pipeline.js';
 import { ruledByTheGrid } from '../../domain/seat/seatLaw.js';
 import { decisionOf } from '../../domain/seat/governmentRecord.js';
 import { heldSeatOf, layTheSeat } from './seatDecision.js';
+import { warPays } from '../stressNarrative.js';
+import { factsOf } from '../../domain/facts/factsOf.js';
 
 // v2: the neighbour-relationship slot was renamed off its old `tradeRoute`
 // misnomer. The intent is transient, so the version exists only to reject a
@@ -161,17 +163,21 @@ export function createPowerGenerationIntent({
 }
 
 /**
- * The stress container as the power step reads it: one `{ type, direction? }` per entry, or
+ * The stress container as the power step reads it: one `{ type, direction?, profit? }` per entry (`profit`: the war's own coin), or
  * `null` when the caller handed none (a legacy caller; the config's kinds then govern).
  * @param {unknown} stress the pipeline's `stress` (an entry, an array of entries, or nothing)
- * @returns {Array<{ type: string, direction?: string }> | null}
+ * @returns {Array<{ type: string, direction?: string, profit?: boolean }> | null}
  */
 function stressEntriesOf(stress) {
   if (stress == null) return null;
   const list = Array.isArray(stress) ? stress : [stress];
   return list
     .filter((e) => e && typeof e === 'object' && typeof e.type === 'string')
-    .map((e) => ({ type: e.type, ...(typeof e.direction === 'string' ? { direction: e.direction } : {}) }));
+    .map((e) => ({
+      type: e.type,
+      ...(typeof e.direction === 'string' ? { direction: e.direction } : {}),
+      ...(e.type === 'wartime' && e.summaryRoll ? { profit: e.summaryRoll.profit === true } : {}),
+    }));
 }
 
 /** The intent over the houses as they stand now. @param {any} intent @param {ReadonlyArray<any>} institutions */
@@ -222,7 +228,7 @@ function projectPower(
       intent.institutions,
       {
         ...(defenseLabel ? { defenseLabel } : {}), ...(militaryGate != null ? { militaryGate } : {}), ...(forces ? { forces } : {}), ...(sentenceInstitutions ? { sentenceInstitutions } : {}),
-        ...(Array.isArray(intent.stressEntries) ? { stressEntries: withSchismPicked(intent) } : {}),
+        ...(Array.isArray(intent.stressEntries) ? { stressEntries: crisesAsTold(intent, economicState) } : {}),
         ...(seat ? { seat } : {}), ...(told ? { told } : {}), // the grid's law: the decided seat, replayed; or the contest's telling
       },
     );
@@ -238,15 +244,26 @@ function projectPower(
 }
 
 /**
- * THE SCHISM'S STORY, UNDER THE GRID'S LAW: one number of a stream of its own, stored on the crisis's entry and read by both
- * writers (`stressFactions.js`, `governingStressVignettes.js`), which under the old laws read it off the length of the
- * governing name: a name that the last pass may still change. The intent's own stream is not touched.
- * @param {any} intent @returns {Array<any>}
+ * THE SCHISM'S STORY, UNDER THE GRID'S LAW: one number of a stream of its own, read by every writer that tells it (the powers, the
+ * way of ruling, the crisis's own summary). Under the old laws they read it off the length of a name: null here. The intent's own
+ * stream is not touched.
+ * @param {any} intent @returns {number | null}
  */
-function withSchismPicked(intent) {
-  if (!ruledByTheGrid(intent.config)) return intent.stressEntries;
-  return intent.stressEntries.map((e) => (e.type === 'religious_conversion'
-    ? { ...e, schism: createPRNG(`${intent.rngSeed}::schism`).randInt(0, 2) } : e));
+export const schismOf = (intent) => (intent?.rngSeed != null && ruledByTheGrid(intent.config) ? createPRNG(`${intent.rngSeed}::schism`).randInt(0, 2) : null);
+
+/**
+ * The crises as the powers' writers read them: the change of faith with its one story, the war with whether it pays the place, so
+ * that both are told one way on every page.
+ * @param {any} intent @param {any} economicState @returns {Array<any>}
+ */
+function crisesAsTold(intent, economicState) {
+  const schism = schismOf(intent);
+  return intent.stressEntries.map((/** @type {any} */ entry) => {
+    if (entry.type === 'religious_conversion' && schism !== null) return { ...entry, schism };
+    if (typeof entry.profit !== 'boolean') return entry;
+    const facts = factsOf({ tier: intent.tier, config: intent.config, institutions: intent.institutions, economicState });
+    return { ...entry, pays: warPays(entry, facts) };
+  });
 }
 
 function factionKeyCounts(factions, keyOf = factionIntentKey) {

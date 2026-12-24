@@ -643,7 +643,7 @@ const buildStressNarratives = ({ failedFoodSource = null, // BAR3-POWERS (C36418
     wartime: buildWartimeNarrative(
       institutionFlags,
       governingFactionName,
-      institutionNames, // COHERENCE-POWERS-7: the roster's names, for the independent polity's crown
+      institutionNames, seat?.warPays,
     ),
     religious_conversion:
       buildReligiousConversionNarrative(governingFactionName, seat?.schism),

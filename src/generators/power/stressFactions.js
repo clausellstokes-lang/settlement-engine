@@ -308,7 +308,7 @@ export const applyStressEventFactions = (factions, ke, P, S, config, institution
           }) || {}
         ).faction;
         const N = typeof getInstFlags == 'function' ? getInstFlags(config || {}, institutions || []) : {},
-          ye = warGoesWell(N),
+          ye = _stressEntries.find((e) => e?.type === 'wartime')?.pays ?? warGoesWell(N),
           // COHERENCE-POWERS-7 (cold list REVIEW-W2A-3 #709 #712): a town that governs itself as an independent polity
           // ("No higher lord, no external charter": the roster's City-state government) has no crown to appoint or command
           sovereign = (institutions || []).some((i) => /^city-state government$/i.test(String(i?.name || '')));

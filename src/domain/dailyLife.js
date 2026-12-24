@@ -246,6 +246,20 @@ const FARE_BOUNDS = Object.freeze({
 const PLENTY_FROM = 10;
 
 /**
+ * What the record says of the food over, of the word on safety and of the crises that stand.
+ * @param {DailyLifeSettlement} s @returns {{ foodOver: number, safety: string, crises: Set<string> }}
+ */
+function printedOf(s) {
+  const eco = /** @type {{ foodSecurity?: { foodRecord?: { surplusPct?: unknown } }, safetyProfile?: { safetyLabel?: unknown } } | undefined} */ (s.economicState);
+  const { stress } = /** @type {{ stress?: { type?: unknown } | Array<{ type?: unknown }> }} */ (s);
+  return {
+    foodOver: Number(eco?.foodSecurity?.foodRecord?.surplusPct),
+    safety: String(eco?.safetyProfile?.safetyLabel ?? '').trim(),
+    crises: new Set([stress].flat().map((crisis) => String(crisis?.type ?? ''))),
+  };
+}
+
+/**
  * THE FARE BAND (R24-A2, R24d): the production band, placed within the bound the page's printed food band sets. A place the page
  * calls fed eats its fill, and has plenty only where its own harvest stands `PLENTY_FROM` over its need.
  * @param {DailyLifeSettlement} s
@@ -258,8 +272,7 @@ function fareBandOf(s, ctx) {
   const at = FARE_LADDER.indexOf(band);
   if (!printed || at < 0) return band;
   if (printed === 'secure' || printed === 'surplus') {
-    const over = Number(s.economicState?.foodSecurity?.foodRecord?.surplusPct);
-    return at <= FARE_LADDER.indexOf('adequate') && over >= PLENTY_FROM ? 'surplus' : 'adequate';
+    return at <= FARE_LADDER.indexOf('adequate') && printedOf(s).foodOver >= PLENTY_FROM ? 'surplus' : 'adequate';
   }
   const [most, least] = FARE_BOUNDS[/** @type {keyof typeof FARE_BOUNDS} */ (printed)].map((b) => FARE_LADDER.indexOf(b));
   return FARE_LADDER[Math.min(Math.max(at, most), least)];
@@ -630,7 +643,7 @@ function deriveCommonerResentmentsDm(s, ctx) {
   /** @type {SlotReference[]} */
   const refs = [];
   const score = ctx.causal.scores.criminal_opportunity ?? 50;
-  const printedSafe = /^(?:Very )?Safe$/.test(String(s.economicState?.safetyProfile?.safetyLabel ?? '').trim());
+  const printedSafe = /^(?:Very )?Safe$/.test(printedOf(s).safety);
   // where the page calls the place safe, only the higher rung's crime is complained of
   const branch = CRIME_RUNGS.find(([rung, at]) => score >= at && !(printedSafe && rung === 'crime55'))?.[0];
   let text = '';
@@ -932,7 +945,7 @@ function deriveRecentChanges(s, ctx) {
   }
 
   const fresh = ctx.conditions.filter((c) => (c.duration?.elapsedTicks ?? 0) < 2);
-  const crises = new Set([s.stress].flat().map((crisis) => String(crisis?.type ?? '')));
+  const { crises } = printedOf(s);
   for (const c of fresh.slice(0, 2)) {
     if (c.triggeredAt?.sourceEventType === 'GENERATION' && SPEAKS_OF_ANOTHER[c.archetype]?.(crises)) continue;
     const branch = recentBranch(`condition.${c.archetype}`);

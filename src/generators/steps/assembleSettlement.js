@@ -18,7 +18,7 @@ import { generateConflicts } from '../powerGenerator.js'; import { resolveFactio
 import { renderStressSummary } from '../stressNarrative.js'; import { factsOf } from '../../domain/facts/factsOf.js'; import { resolveSibling } from '../../domain/facts/drawDeclared.js'; import { STRESS_TYPE_SIBLINGS } from '../../data/stressTypes.js'; // CENSUS-2c: one line, so no cited line moves (W2-FIX-DATA-7: the catalogue cells' declared sets join it)
 import { generatePressureSentence, generateArrivalScene, generateCoherence } from '../narrativeGenerator.js';
 import { generateDefenseProfile } from '../defenseGenerator.js';
-import { settleCrimeLinesToSignal } from '../safetyProfile.js';
+import { settleCrimeLinesToSignal } from '../safetyProfile.js'; import { schismOf } from '../power/economyReconciliation.js';
 // Faction-to-NPC coupling: synthesizes structural NPCs (high priestess,
 // watch captain, etc.) for any faction archetype that lacks them. Runs
 // at assembly so existing pipeline NPCs are deduplicated against.
@@ -234,7 +234,8 @@ registerStep('assembleSettlement', {
     for (const e of entries) {
       if (e && typeof e === 'object'
           && Object.prototype.hasOwnProperty.call(e, 'summaryRoll')) {
-        const kept = { roll: e.summaryRoll, crisisHook: e.crisisHook, viabilityNote: e.viabilityNote };
+        const schism = e.type === 'religious_conversion' ? schismOf(ctx.powerIntent) : null; // the one story of the change of faith
+        const kept = { roll: schism === null ? e.summaryRoll : { schism }, crisisHook: e.crisisHook, viabilityNote: e.viabilityNote };
         stressLateReads.set(e, kept);
         readStressEntry(e, kept);
         delete e.summaryRoll;

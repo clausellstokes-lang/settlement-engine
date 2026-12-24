@@ -798,7 +798,7 @@ export const MEANINGFUL_FOOD_GAP = 0.05;
  *                                 When it records a meaningful deficit, the isolated
  *                                 wording acknowledges the gap instead of seeding the
  *                                 AI pass with a self-sufficiency claim.
- * @param {{ hasDocks?: boolean, hasTravellerHouse?: boolean }} [roster] - #10: the roster's docks/wharf flag; an explicit false
+ * @param {{ hasDocks?: boolean, hasTravellerHouse?: boolean, prosperity?: string }} [roster] - #10: the roster's docks/wharf flag; an explicit false
  *                                 takes the terrain's arm, absent keeps the port arm.
  * @returns {string[]} Array of reason strings (shown as bullet list)
  */

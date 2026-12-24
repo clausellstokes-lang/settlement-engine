@@ -178,6 +178,12 @@ export function backingArchetypeOf(faction) {
   return arch === A.CIVIC ? A.GOVERNMENT : arch;
 }
 
+/** Whether a row of the roster is a bloc or a movement, which leans on a power (`blocRows.js`). @param {unknown} f @returns {boolean} */
+function isBloc(f) {
+  const of = /** @type {{ of?: unknown } | null | undefined} */ (f)?.of;
+  return typeof of === 'string' && of !== '';
+}
+
 /**
  * The roster read for the arithmetic: who leads each archetype, and who the seat is. The
  * seat takes the government share whatever its own tag says (with no seat marked, the leading
@@ -186,7 +192,6 @@ export function backingArchetypeOf(faction) {
  * council does not hoover up both halves of every market.
  * @param {SupportSettlement} settlement
  */
-const isBloc = (/** @type {any} */ f) => typeof f?.of === 'string' && f.of !== ''; // a bloc or a movement leans on a power (blocRows.js)
 function powerIndex(settlement) {
   const factions = Array.isArray(settlement?.powerStructure?.factions) ? settlement.powerStructure.factions : [];
   const ruler = nameOf(governingFactionOf(settlement)) || null;

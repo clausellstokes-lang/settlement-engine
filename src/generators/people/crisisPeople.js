@@ -31,6 +31,7 @@ import { createPRNG } from '../../kernel/prng.js';
 import { resolveGenerationWorldLaw } from '../generationContext.js';
 import { getInstFlags } from '../helpers.js';
 import { warGoesWell } from '../power/stressFactions.js';
+import { wartimeGoesWell } from '../stressNarrative.js';
 import { boundReflexives } from '../../data/people/personMention.js';
 import { raiseToOfficeBand } from './castPowers.js';
 import { dealGoals, refuseWantsBesideSecrets } from './goals.js';
@@ -47,7 +48,7 @@ import { seatedRulerOf } from '../../domain/seat/seatOffice.js';
  * One person of a crisis. `of`: the archetype of the power it is a member of where the crisis raises none of its own; `says`: its
  * line in the crisis's cast, null for the one who is never named there; `second`: made in a village or a larger place alone;
  * `where`: only where this holds.
- * @typedef {Readonly<{ face: Face, of?: string, says: string | null, second?: boolean, where?: (config: any, institutions: any[]) => boolean }>} Brought
+ * @typedef {Readonly<{ face: Face, of?: string, says: string | null, second?: boolean, where?: (config: any, institutions: any[], stress?: any) => boolean }>} Brought
  */
 
 /** The table's row of an `other` power's face, by the name it was born with. @param {string} power @returns {Face} */
@@ -67,7 +68,7 @@ export const PEOPLE_OF_A_CRISIS = Object.freeze({
     { face: faceOf("Newcomers' Settlement"), says: RAISED_VOICES.mass_migration.says, where: (config) => !leaving(config) },
     { face: { title: "the emigrants' spokesman", role: 'Spokesman', category: 'other', titleKey: 'elder' }, says: 'speaks for those who are leaving', where: leaving },
   ],
-  wartime: [{ face: faceOf('Peace Movement'), says: 'argues for peace', where: (config, institutions) => !warGoesWell(getInstFlags(config, institutions)) }],
+  wartime: [{ face: faceOf('Peace Movement'), says: 'argues for peace', where: (config, institutions, stress) => !(wartimeGoesWell(stress) ?? warGoesWell(getInstFlags(config, institutions))) }],
 });
 
 const SMALL = Object.freeze(['thorp', 'hamlet']);
@@ -105,7 +106,7 @@ export function peopleOfTheCrises(settlement, crises, people, seed, held = false
     const raised = raisedVoiceOf(settlement, crisis);
     if (raised) { made.push({ crisis, card: null, row: raised }); continue; }
     (PEOPLE_OF_A_CRISIS[crisis] || []).forEach((brought, at) => {
-      if ((brought.second && SMALL.includes(tier)) || (brought.where && !brought.where(config, institutions))) return;
+      if ((brought.second && SMALL.includes(tier)) || (brought.where && !brought.where(config, institutions, settlement.stress))) return;
       const power = brought.of ? factions.find((/** @type {any} */ f) => !f.of && factionArchetype(f) === brought.of && f.hidden !== true) : null;
       const hidden = brought.says === null;
       const slug = `crisis_${crisis}_${at + 1}`;
