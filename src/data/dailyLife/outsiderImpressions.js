@@ -186,7 +186,9 @@ export const OUTSIDER_IMPRESSIONS = Object.freeze({
   'services.food_production': frozen([
     { id: 'F0', text: 'Food is not plentiful, and a visitor is fed but not feasted.', needs: [] },
     { id: 'F1', text: 'A visitor notices that food is counted carefully here.', needs: [] },
-    { id: 'F2', text: 'Visitors find food dear here, and portions smaller than they expected.', needs: ['market'] },
+    // "dear" states a price: the pair of price facts keeps it to a settlement that stores no prices; F2P is its line where they are stored
+    { id: 'F2', text: 'Visitors find food dear here, and portions smaller than they expected.', needs: ['market', 'dear food', 'prices steady'] },
+    { id: 'F2P', text: 'Visitors find that food costs more than usual here, and that portions are small.', needs: ['market', 'dear food'], excludes: ['prices steady'] },
   ]),
   /** the defence lens strained: its own three lines, then the ORDER lines (LINES-2b § 3, folded in from the retired
    * `threat.unrest.order`, said only here). */
