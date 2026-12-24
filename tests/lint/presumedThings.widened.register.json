@@ -12927,12 +12927,6 @@
     "ddcd4f506d1ba3f6"
    ],
    [
-    "house: library",
-    "after-base: whole-copy-2026-12",
-    "Your Library gives each settlement one word for its health. It follows the worst of four things: how well the settlement",
-    "a40d346d592519fe"
-   ],
-   [
     "famine",
     "after-base: whole-copy-2026-12",
     "How ready a settlement was for each of five threats when it was forged: beasts and monsters, invasion and war, internal ",
@@ -13157,12 +13151,6 @@
     "after-base: whole-copy-2026-12",
     "How well a settlement is fed: what it grows, what it brings in and what magic adds, against what it needs. A famine or a",
     "ddcd4f506d1ba3f6"
-   ],
-   [
-    "house: library",
-    "after-base: whole-copy-2026-12",
-    "Your Library gives each settlement one word for its health. It follows the worst of four things: how well the settlement",
-    "a40d346d592519fe"
    ],
    [
     "watch",
