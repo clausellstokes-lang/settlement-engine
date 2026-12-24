@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react';
-import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js';
+import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js'; import { curly } from '../../domain/display/townText.js';
 import { orderByName } from '../../design/organic/lookOrder.js';
 import { getInstitutionalCatalog, getFullCatalogWithTierMeta } from '../../generators/lookups.js';
 // THE REGISTRY-RENDER LAW: tiers, archetypes and relationships all render from the
@@ -104,7 +104,7 @@ export function EconomyTab({ search = '' }) {
 // THE GOVERNMENTS (ONE 15): a power's ways of ruling A to Z, each with its names, the smaller size first. A way a power
 // never takes prints no line.
 // The two a crisis brings stand after the power's own ways, one line each.
-const waysOf = (row) => [...orderByName(row.ways, (w) => w.way).map((w) => [w.way, w.names.map((n) => `${n.name} (${sizeSpan(n)})`).join(', ')]),
+const waysOf = (row) => [...orderByName(row.ways, (w) => w.way).map((w) => [w.way, w.names.map((n) => `${curly(n.name)} (${sizeSpan(n)})`).join(', ')]),
   ...(row.crisis || []).map((c) => [c.name, c.when])];
 const waysText = (row) => waysOf(row).map(([way, names]) => `${way}${names}`).join('');
 const named = (entries) => entries.map((a) => ({ label: a.name, reading: a.desc }));
@@ -112,7 +112,7 @@ const POWER_LISTS = () => [
   { head: 'Archetypes', id: 'archetypes', rows: named(CD.archetypes.entries), note: CD.archetypes.note },
   { head: 'When priorities combine', rows: named(CD.priorityTurns.entries), note: CD.priorityTurns.note },
   { head: 'The powers', id: 'factions', rows: CD.powers.rows, note: CD.powers.note },
-  { head: 'Their governments', rows: CD.governments.rows.map((r) => ({ ...r, reading: waysText(r), facts: waysOf(r) })), note: CD.governments.note },
+  { head: 'Governments', rows: CD.governments.rows.map((r) => ({ ...r, reading: waysText(r), facts: waysOf(r) })), note: CD.governments.note },
   { head: 'Stability', rows: CD.governance.labels, note: CD.governance.note },
   { head: 'How corruption moves', rows: CD.corruption.vectors, note: CD.corruption.note },
   { head: 'How power changes hands', last: true, rows: CD.powerStructure.transferCauses, note: CD.powerStructure.note, doors: [DOOR.REALM] },
@@ -131,7 +131,7 @@ export function PowerTab_({ search='' }) {
   ], (g) => g.head);
   const parts = [...sorted.filter(isFirst), ...sorted.filter((g) => !isFirst(g)), ...lists.filter((g) => g.last)];
   return <>
-    <div className="sg-prose cx-note"><p>A power’s strength comes from the institutions it holds, and rises or falls with how the people see whoever rules.</p></div>
+    <div className="sg-prose cx-note"><p>A power’s strength comes from the institutions that back it, and rises or falls with how the people see whoever rules.</p></div>
     <SectionIndex label="Powers by class" items={parts.map((g) => ({ id: g.id, word: g.head, count: g.rows.length }))} />
     {/* id="power" stands on the ladder of crime and the hall, so the glossary's capture-rung lifeline lands on the ladder itself. */}
     {parts.map((g) => (
@@ -310,7 +310,7 @@ export function NeighbourTab({ search='' }) {
 
 // H7 — what each institution card adds, every line READ from a registry
 // (domain/compendium/institutionFacts.js). A field a registry does not hold prints no line.
-// The owner's own nouns label the three: "Backing", "Services", "Flows into"; "Size" is the
+// The owner's own nouns label the three: "Backs", "Services", "Flows into"; "Size" is the
 // configuration panel's word, and "Priority" names one of the Forge's five.
 const tierLabel = (id) => SIZE_LABEL[id] || (CD.tiers.find((t) => t.id === id) || {}).label || null;
 // The facts as the field list of the entry's fold (CompendiumRoll.jsx `RollFacts`), in today's order.
@@ -335,7 +335,7 @@ function printedCardText(inst) {
     ['Size', spanOf(inst)],
     [PEOPLE_LABEL, peopleOf(inst)],
     ['Priority', f.priority],
-    ['Backing', f.backing && f.backing.map((b) => cap(b.archetype)).join(', ')],
+    ['Backs', f.backing && f.backing.map((b) => cap(b.archetype)).join(', ')],
     ['Services', f.services && f.services.map((n) => institutionDisplayName(n)).join(', ')],
     ['Flows into', f.flowsInto && f.flowsInto.join(', ')],
   ].filter(([, v]) => v).map(([label, v]) => `${label}: ${v}`);
@@ -350,7 +350,7 @@ function InstitutionFacts({ inst, addressOf }) {
     ['Priority', f.priority && cap(f.priority)],
     // The powers named, no figures (the owner, X-45: "just simply saying which ones they back in that row is plenty enough"); no
     // share is printed, so each run stands A to Z by the word printed (LISTS 1, rows 9 to 11)
-    ['Backing', f.backing && orderByName(f.backing.map((b) => cap(b.archetype)), (w) => w).join(', ')],
+    ['Backs', f.backing && orderByName(f.backing.map((b) => cap(b.archetype)), (w) => w).join(', ')],
     ['Services', f.services && f.services.length > 0 && <NamedList names={orderByName(f.services.map((n) => institutionDisplayName(n)), (w) => w)} addressOf={(n) => addressOf(n, inst)} />],
     ['Flows into', f.flowsInto && orderByName(f.flowsInto.map((good) => String(goodNamePrinted(good))), (w) => w).join(', ')],
   ]} />;

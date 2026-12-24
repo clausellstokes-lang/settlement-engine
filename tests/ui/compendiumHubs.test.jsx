@@ -155,8 +155,8 @@ describe('Compendium — dashboard + registry hubs', () => {
         applyDocumentHead(replaced.view, replaced.params);
         expect(headHref('link[rel="canonical"]', 'href'), `${id} canonical`).toBe(`${ORIGIN}/compendium`);
         expect(headHref('meta[property="og:url"]', 'content'), `${id} og:url`).toBe(`${ORIGIN}/compendium`);
-        expect(headHref('meta[property="og:title"]', 'content'), `${id} og:title`).toBe(overviewHead.title);
-        expect(headHref('meta[name="twitter:title"]', 'content'), `${id} twitter:title`).toBe(overviewHead.title);
+        expect(headHref('meta[property="og:title"]', 'content'), `${id} og:title`).toBe(overviewHead.title.replace(' · SettlementForge', ''));
+        expect(headHref('meta[name="twitter:title"]', 'content'), `${id} twitter:title`).toBe(overviewHead.title.replace(' · SettlementForge', ''));
         expect(headHref('meta[property="og:description"]', 'content'), `${id} og:description`).toBe(overviewHead.description);
         unmount();
       }
