@@ -111,6 +111,9 @@ const declaredSet = (text, needs, twin) => Object.freeze([
   ...(twin === undefined ? [] : [Object.freeze({ text: twin, twinOf: text, excludes: Object.freeze(needs) })]),
 ]);
 
+/** The market-day traders while a siege stands: the same people, without their days. */
+export const TRADERS_UNDER_SIEGE = 'A few traders; they speak up in small disputes but carry little weight beyond them.';
+
 /**
  * DECLARED SIBLINGS, CARRIED (CENSUS-5b unit 2, 2026-11-05; the chair's ruling R-C): the base
  * roster's descriptions that presume a force or a market their branch does not guarantee (the
@@ -142,8 +145,11 @@ export const FACTION_DESC_SIBLINGS = Object.freeze({
     'City watch; it answers for keeping order and is growing more sure of its own authority.', ['watch']),
   'City watch; law enforcement and external defence, stretched between multiple responsibilities.': declaredSet(
     'City watch; law enforcement and external defence, stretched between multiple responsibilities.', ['watch']),
-  'A small group of traders who come on market days; they speak up in small disputes but carry little weight beyond them.': declaredSet(
-    'A small group of traders who come on market days; they speak up in small disputes but carry little weight beyond them.', ['market']),
+  // nobody comes on market days while a siege stands: the same traders, without their days
+  'A small group of traders who come on market days; they speak up in small disputes but carry little weight beyond them.': Object.freeze([
+    Object.freeze({ text: 'A small group of traders who come on market days; they speak up in small disputes but carry little weight beyond them.', needs: Object.freeze(['market']), excludes: Object.freeze(['crisis: under_siege']) }),
+    Object.freeze({ text: TRADERS_UNDER_SIEGE, twinOf: 'A small group of traders who come on market days; they speak up in small disputes but carry little weight beyond them.', needs: Object.freeze(['crisis: under_siege']) }),
+  ]),
 });
 
 /**

@@ -28,6 +28,7 @@ import * as TITLE_LINES from '../../src/data/people/titleSecretsPresentations.js
 import { truePersonHooks } from '../../src/generators/people/personHooks.js';
 import { settleTitleLines } from '../../src/generators/people/poolMap.js';
 import { tradeAtWorkOf } from '../../src/domain/facts/tradeAtWork.js';
+import { factsOf } from '../../src/domain/facts/factsOf.js';
 import { plotHookText } from '../../src/lib/proseSeams.js';
 
 /** BORN UNDER LAW 2 (the dial at 3, 2026-12-22): the towns named here were read under the law before the grid of governments. @param {any} c */
@@ -187,7 +188,7 @@ describe("FAULTS-PEOPLE FR5 · the fishmonger talks of the boats and the catch o
   }, 600_000);
 
   /** a constructed town whose catch is landed or not @param {boolean | undefined} landed */
-  const town = (landed) => ({ facts: /** @type {any} */ ({ water: { navigable: true }, tradeAtWork: (/** @type {string} */ k) => (k === 'fish taken here' ? landed : undefined) }), boundaries: {}, held: null });
+  const town = (landed) => ({ facts: /** @type {any} */ ({ crisis: factsOf(/** @type {any} */ ({ stress: [] })).crisis, water: { navigable: true }, tradeAtWork: (/** @type {string} */ k) => (k === 'fish taken here' ? landed : undefined) }), boundaries: {}, held: null });
 
   it('settleTitleLines on a constructed card: the twin in the slot where no catch is landed; the boats where it is', () => {
     const none = settleTitleLines({ presentation: { ...WELCOMING } }, FISHMONGER, town(false));

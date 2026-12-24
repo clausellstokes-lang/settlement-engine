@@ -214,12 +214,13 @@ function readOwnSentence(line, sources) {
  * BAR5-FOOD (LAW 3's `L3.foodLineStopped`): a catch the siege stops (`facts/catchStopped.js`, the mark leaf's own verdict
  * on the fish trade) is stopped the same way.
  * @param {string} line @param {{ foodSources?: unknown, failedSource?: unknown }} record
- * @param {boolean} [fishedOut] every fish water the place has is depleted, or the siege has stopped the catch
+ * @param {ReadonlyArray<FoodSource>} [halted] the sources that bring nothing in: the fish where every fish water the place has is
+ *   depleted or the siege has stopped the catch, the game while a siege keeps the hunters inside
  * @returns {string}
  */
-function fedLineOf(line, record, fishedOut = false) {
+function fedLineOf(line, record, halted = []) {
   const failed = stoppedBy(record.failedSource);
-  const stopped = fishedOut && !failed.includes('fish') ? [...failed, /** @type {FoodSource} */ ('fish')] : failed;
+  const stopped = [...failed, ...halted.filter((h) => !failed.includes(h))];
   if (!stopped.length || !sourcesNamedIn(line).some((s) => stopped.includes(s))) return line;
   const sources = /** @type {FoodSource[]} */ ((Array.isArray(record.foodSources) ? record.foodSources : []).filter((s) => s in SOURCE_PHRASES));
   // the line is composed over the sources a famine leaves (foodGenerator.js), and over all of them in an older save
@@ -255,11 +256,11 @@ function fedLineOf(line, record, fishedOut = false) {
  * @returns {string | null}
  */
 export function foodwaysLineOf(settlement) {
-  const s = /** @type {{ economicState?: { foodSecurity?: { foodRecord?: { foodwaysLine?: unknown, foodSources?: unknown, failedSource?: unknown, staple?: unknown } | null } | null, activeChains?: unknown } | null } | null | undefined} */ (settlement);
+  const s = /** @type {{ economicState?: { foodSecurity?: { hasSiege?: unknown, foodRecord?: { foodwaysLine?: unknown, foodSources?: unknown, failedSource?: unknown, staple?: unknown } | null } | null, activeChains?: unknown } | null } | null | undefined} */ (settlement);
   const record = s?.economicState?.foodSecurity?.foodRecord;
   const line = record?.foodwaysLine;
   if (!(typeof line === 'string' && line.trim())) return null;
-  const fed = farmedOneFrame(tilledOneFrame(fedLineOf(huntersGameOf(line.trim(), s), record || {}, fishedOut(s?.economicState?.activeChains) || catchStoppedBySiege(s)), s), s);
+  const fed = farmedOneFrame(tilledOneFrame(fedLineOf(huntersGameOf(line.trim(), s), record || {}, [...(fishedOut(s?.economicState?.activeChains) || catchStoppedBySiege(s) ? /** @type {const} */ (['fish']) : []), ...(s?.economicState?.foodSecurity?.hasSiege === true ? /** @type {const} */ (['game']) : [])]), s), s);
   // BAR4-HOUSES (H1 (iv), (v)): each culture sentence that presumes the market trading or a harvest in store is read
   // against the record it prints from (`data/foodwaysPrintSiblings.js`), its twin printed where refused.
   const printed = resolveSiblingSentences(fed, FOODWAYS_PRINT_SIBLINGS, {

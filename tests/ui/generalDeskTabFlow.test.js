@@ -1223,6 +1223,8 @@ const COUNTED = Object.freeze({
 const DIRECTION = drawnMember({
   leaf: 'general', blockId: 'DS-POP-3', poolKey: 'RISING-OPEN',
   seed: pickKeyOf(COUNTED, COUNTED._seed), slots: { settlement: 'Steinmark' },
+  // RISING-OPEN v1 answers for a siege, so the pool is read as the desk reads it: beside the crisis dimensions and the facts
+  dimensions: crisisDimensionsOf(COUNTED), facts: factsOf(COUNTED),
 });
 const LEVEL_LINES = poolMemberTexts({
   leaf: 'general', blockId: 'DS-POP-3', poolKey: 'LEVEL', slots: { settlement: 'Steinmark' },

@@ -20,7 +20,7 @@ import { TAG } from '../../data/entityTags.js';
 import { magicPractitioners } from '../../domain/magicReliance.js';
 import { rulingChainOf } from '../../domain/dossier/powerStrata.js'; // FAITH-CURE AR-13: the Power tab's "Seat held by" row, read once
 import { MERCHANTS_OF_LITTLE_WEIGHT_LARGE } from './militaryForceLine.js'; // FAITH-CURE AR-13c: two "little say" lines written outside this table
-import { FACTION_DESC_SIBLINGS } from '../../data/powerSiblings.js'; // FAITH-CURE AR-13c (its own line: F31, no packed lines)
+import { FACTION_DESC_SIBLINGS, TRADERS_UNDER_SIEGE } from '../../data/powerSiblings.js'; // FAITH-CURE AR-13c (its own line: F31, no packed lines)
 import { CLERGY_AT_MARGINS, CLERGY_WITH_WEIGHT, LABEL_RANK, settleClergyToFinalRoster } from '../../domain/factions/clergyLines.js'; // ENGINE-CURE 20: moved to a leaf
 export { settleClergyToFinalRoster };
 
@@ -229,7 +229,7 @@ export const NOBLE_STILL_AHEAD = 'Still ahead of merchant interests in real infl
 const LITTLE_SAY_LINES = Object.freeze([
   LEADING_LOCAL_MERCHANTS, MERCHANTS_AT_MARGINS, MERCHANTS_OF_LITTLE_WEIGHT_LARGE, CRAFT_AT_MARGINS, LESSER_LANDED, NOBLE_AT_MARGINS,
   NOBLE_RESIDUAL, CLERGY_AT_MARGINS, CLERGY_WITH_WEIGHT,
-  ...Object.keys(FACTION_DESC_SIBLINGS).filter((line) => line.includes('carry little weight')), // the siblings' one little-say line (the market-day traders), by its own clause
+  ...Object.keys(FACTION_DESC_SIBLINGS).filter((line) => line.includes('carry little weight')), TRADERS_UNDER_SIEGE, // the siblings' little-say lines (the market-day traders, and their twin under a siege), by their own clause
 ]);
 
 /**

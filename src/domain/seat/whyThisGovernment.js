@@ -120,6 +120,8 @@ export function reasonHolds(s, reason) {
 
 /** @param {any} s @returns {boolean} */
 const raided = (s) => activeCrisisTypes(s).includes('monster_pressure');
+/** A siege stands. @param {any} s @returns {boolean} */
+const besieged = (s) => activeCrisisTypes(s).includes('under_siege');
 
 /** The keys that say nobody is stronger: none of them stands where the printed shares show a stronger power. */
 const NOBODY_STRONGER_KEYS = Object.freeze(['alone', 'strongest', 'none_stronger', 'old_order']);
@@ -189,6 +191,7 @@ function reasonWords(s, reasons) {
     if (r.key === 'tyranny' || r.key === 'siege_held') line = aged(r.key);
     if ((r.key === 'walls' || r.key === 'garrison') && wallsAndSoldiers) line = REASON_LINES.walls_garrison;
     if (r.key === 'monsters' && raided(s)) line = REASON_LINES.monsters_raids;
+    if ((r.key === 'port' || r.key === 'crossroads') && besieged(s)) line = REASON_LINES[`${/** @type {'port' | 'crossroads'} */ (r.key)}_shut`];
     if (r.key === 'near_equal' && (others[0]?.share ?? 0) > (seat?.share ?? 0)) line = REASON_LINES.near_equal_over;
     if (!line) continue;
     const event = r.key === 'magic_disaster' ? eventOfReason(s?.history?.historicalEvents, r) : null;

@@ -21,7 +21,7 @@ import {
   POWER_MEANS, SIDE_MEANS, TENSION_SIDE_BY_SLOT, TENSION_SIDE_MEANINGS, TENSION_SIDE_TABLE_LINES,
 } from '../../src/data/tensionSideMeanings.js';
 
-const FORMS = /** @type {const} */ (['base', 'unanchored', 'dated']);
+const FORMS = /** @type {const} */ (['base', 'unanchored', 'dated', 'besieged']);
 
 /** @param {any} e @param {string} form */
 const sidesOf = (e, form) => (form === 'base' ? e.factions : e.byMemory?.[form]?.factions);

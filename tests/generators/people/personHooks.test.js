@@ -130,7 +130,10 @@ describe('the person hook pool BY TITLE (W7 HOOKS, WAVE-RULINGS item 15)', () =>
       expect(Object.keys(POOL_BY_TITLE), title).toContain(title);
       const lines = PERSON_HOOKS_BY_TITLE[title];
       expect(lines.length, title).toBeGreaterThanOrEqual(3);
-      for (const line of lines) {
+      // a line is plain text, or its text beside the crises that make it false; one at least is told in every crisis
+      expect(lines.filter((row) => typeof row === 'string').length, title).toBeGreaterThanOrEqual(1);
+      for (const row of lines) {
+        const line = typeof row === 'string' ? row : row.text;
         expect(typeof line, title).toBe('string');
         // anchored: `lines` is asserted non-empty above and `line` a string, so the match cannot run over nothing
         expect(line, `${title}: ${line}`).not.toMatch(/\b(?:guards?|soldiers?|garrisons?|barracks|watch(?:men|man)?|walls?|palisade|hospitals?|starv\w*|famine|banditry|magic\w*|wizards?|spells?|arcane|villagers?)\b/i);

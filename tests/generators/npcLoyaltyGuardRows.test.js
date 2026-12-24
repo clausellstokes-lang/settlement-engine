@@ -56,6 +56,9 @@ const DECLARED = {
   // the page names no thing the town lacks; JOIN-16 point 9) made three rows declare: the patron's post is an appointed one
   // (government#23), and the traveller's parcel and the buried 'traveller' are crisis-scoped lines that say `any` (other#31,
   // small_settlement#7). Measured against ee2bcd375: no other row moved.
+  // a line that asks for open roads, open fields or goods coming in is told in no siege
+  'economy#21': ['no crisis: under_siege'], 'military#14': ['no crisis: under_siege'], 'military#22': ['no crisis: under_siege'],
+  'military#37': ['no crisis: under_siege'], 'religious#13': ['no crisis: under_siege'],
   'government#23': ['appointed post'], 'other#31': ['crisis: any'], 'small_settlement#7': ['crisis: any'],
 };
 

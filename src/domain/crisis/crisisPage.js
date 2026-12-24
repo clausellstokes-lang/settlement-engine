@@ -18,7 +18,7 @@
  */
 
 import { crisisNamePrinted } from '../display/crisisNamePrinted.js';
-import { castReasonShown, crisisHookFor } from './crisisHooks.js'; import { churchLineShown } from '../display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
+import { castReasonShown, crisisHookFor, crisisNoteFor } from './crisisHooks.js'; import { churchLineShown } from '../display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { crisisContainer } from '../facts/crisisKind.js';
 import { CAST_ABSENCES, CRISIS_ROLE_LABEL, STAKE_REASONS, effectiveCastOf } from './crisisCast.js';
 import { composeTonightSheet } from '../summary/tonightSheet.js';
@@ -363,7 +363,7 @@ export function composeCrisisPage(settlement) {
       })),
       castHeld: 'cast' in entry,
       seeFirst: (entry.cast?.playersSeeFirst || []).flatMap((id) => facts.filter((f) => f.id === id).map((f) => ({ id: f.id, label: f.label, text: f.text }))),
-      ifNothingIsDone: thorpePrinted(churchLineShown(str(entry.viabilityNote), /** @type {never} */ (s))), // SOUTH ASIAN BUILD 1, U1
+      ifNothingIsDone: thorpePrinted(churchLineShown(crisisNoteFor(s, entry), /** @type {never} */ (s))), // SOUTH ASIAN BUILD 1, U1
     };
     return { section, rank: entry.cast?.rank || Number.MAX_SAFE_INTEGER };
   });

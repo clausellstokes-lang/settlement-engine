@@ -336,7 +336,8 @@ const KEEP = [
   // RE-KEYED BY IDENTITY 2026-11-28 (point 124: the desks key on the town's id; probed): v1 no longer draws at r2r-hamlet-25; r2r-hamlet-43 is the first town of its case where it does
   { seed: 'r2r-hamlet-43', pool: 'DS-ECO-10::POSTURE: none', keep: 1, text: /the town uses/, why: 'no occupation' },
   // RE-KEYED BY IDENTITY 2026-11-28 (point 124: the desks key on the town's id; probed): v3 no longer draws at r2r-hamlet-43; r2r-hamlet-0 is the first town of its case where it does
-  { seed: 'r2r-hamlet-0', pool: 'DS-ECO-10::POSTURE: none', keep: 3, text: /surplus there is stays/, why: 'no occupation' },
+  // re-keyed: r2r-hamlet-0 is besieged and draws the siege's own line; r2r-hamlet-4 sells nothing either, and no one holds it
+  { seed: 'r2r-hamlet-4', pool: 'DS-ECO-10::POSTURE: none', keep: 3, text: /surplus there is stays/, why: 'no occupation' },
   { seed: 'r2r-hamlet-49', pool: 'DS-ECO-9::PRESSURED', keep: 1, text: /every season the difference/, why: 'the stem' },
   { seed: 'r2s-slave_revolt-hamlet-3', pool: 'DS-ECO-9::IMPORT-DEPENDENT', keep: 1, text: /^A substantial part of what \{settlement\}/, why: 'the stem' },
   // RE-KEYED BY IDENTITY 2026-11-28 (point 124: the desks key on the town's id; probed): v3 no longer draws at r2r-village-50; r2s-plague_onset-thorp-0 is the first town of its case where it does

@@ -121,6 +121,9 @@ export const REASON_LINES = Object.freeze({
   monsters_raids: 'the raids leave no time for debate',
   port: 'the port brings in more business than one ruler can judge',
   crossroads: 'the crossroads brings in too many interests for one ruler',
+  // while a siege keeps the ships and the carts away: the reason holds, told of the trade there was
+  port_shut: 'the port brought in more business than one ruler could settle',
+  crossroads_shut: 'the crossroads brought in too many interests for one ruler',
   wealth: 'there is money enough here for many to want a say',
   tyranny: 'a tyrant ruled here {n} years ago',
   tyranny_year: 'a tyrant ruled here a year ago',

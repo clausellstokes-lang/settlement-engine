@@ -442,3 +442,16 @@ import { STRESS_TYPE_PRINT_SIBLINGS, OCCUPIED_COLLABORATOR_SENTENCE } from '../.
 
 import { titleWordKey } from '../../data/holderTitleForms.js'; // CULTURE-TRUE 127 (127-17 (3))
 import { crisisLinePrinted } from '../display/crisisLinePrinted.js';
+
+/**
+ * A stress entry's own note ("if nothing is done") as it prints: the stored text read again on the final record against its
+ * declared set, so a siege at a port says what the sea still brings, a crisis added after the birth included. Admitted, or with
+ * no twin admitted, as stored.
+ * @param {unknown} settlement @param {{ viabilityNote?: unknown } | null | undefined} entry @returns {string}
+ */
+export function crisisNoteFor(settlement, entry) {
+  const note = str(entry?.viabilityNote);
+  return note && settlement && typeof settlement === 'object'
+    ? String(resolveSibling(note, STRESS_TYPE_PRINT_SIBLINGS, { facts: () => factsOf(/** @type {never} */ (settlement)), poolId: 'stressTypes:STRESS_TYPE_PRINT_SIBLINGS', surface: 'crisis', drawKind: 'T' }) ?? note)
+    : note;
+}

@@ -62,6 +62,8 @@ const RULED = Object.freeze({
   succession_crisis: 9, outside_debt: 9, legitimacy_crisis: 8, corruption_scandal: 9, // HOOKS-FINISH (iv): legitimacy 9 struck
 });
 const KINDS = Object.keys(RULED);
+/** The crises that close the roads: a line of someone coming or going is told in neither. */
+const ROADS_CLOSED = ['crisis: under_siege', 'crisis: plague_onset'];
 const SIZES = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
 const N = 150;
 const KEPT = 3;
@@ -81,7 +83,11 @@ describe('HOOKS-BUILD arm 1: the pools are total', () => {
       const pool = POOLS[kind] || [];
       expect(pool.every((r) => typeof r.text === 'string' && r.text.length > 0), kind).toBe(true);
       expect(new Set(pool.map((r) => r.text)).size, `${kind} unique`).toBe(pool.length);
-      expect(pool.filter((r) => atomsOf(r).length === 0).length, `${kind} need-free`).toBeGreaterThanOrEqual(4);
+      const everyTown = (/** @type {string[]} */ closed) => pool.filter((r) => atomsOf(r).every((a) => closed.includes(a) && !(r.needs || []).includes(a))).length;
+      expect(everyTown(ROADS_CLOSED), `${kind} need-free where the roads are open`).toBeGreaterThanOrEqual(4);
+      expect(everyTown([]), `${kind} need-free in every crisis`).toBeGreaterThanOrEqual(kind === 'external_threat' ? 1 : KEPT);
+      const besieged = factsOf(/** @type {any} */ ({ stress: [{ type: 'under_siege' }] }));
+      expect(pool.filter((r) => !(r.needs || []).length && declarationAdmits(declarationOf(r), besieged).admitted).length, `${kind} need-free under a siege`).toBeGreaterThanOrEqual(KEPT);
     }
   });
   test('every need is an atom the vocabulary knows', () => {
@@ -109,7 +115,14 @@ describe('HOOKS-CURES A: a line the timeline still draws has one home', () => {
     expect(SNAPSHOT.from).toBe('7903d6bb7');
     expect(Object.keys(TABLE)).toEqual(Object.keys(SNAPSHOT.pools));
     for (const kind of Object.keys(SNAPSHOT.pools)) {
-      expect(typeof troubleHookPool === 'function' ? troubleHookPool(kind) : null, kind).toStrictEqual(SNAPSHOT.pools[kind]);
+      // element for element and in order, but for the crises that close the roads, which later lines declare beside what the snapshot holds
+      const stood = SNAPSHOT.pools[kind].map((/** @type {any} */ r) => r.text);
+      expect(typeof troubleHookPool === 'function' ? troubleHookPool(kind).map((/** @type {any} */ r, /** @type {number} */ i) => {
+        const was = SNAPSHOT.pools[kind][i]?.excludes || [];
+        const excludes = (r.excludes || []).filter((/** @type {string} */ a) => was.includes(a) || !ROADS_CLOSED.includes(a));
+        const { excludes: _now, ...rest } = r;
+        return excludes.length ? { ...rest, excludes } : rest;
+      }) : null, `${kind}: ${stood.length} rows`).toEqual(SNAPSHOT.pools[kind]);
     }
   });
   test("arm 1d: no line of TROUBLE_HOOKS is a timeline template's plotHooks line (the chair's rule 2, a literal has one home)", () => {

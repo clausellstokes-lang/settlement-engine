@@ -377,7 +377,7 @@ describe('FAULTS-NEED item 2 (11e.wantBuy): a dependency goal presumes a supply 
   const depGoals = (s) => (s.npcs || []).flatMap((c) => ['short', 'long'].map((v) => ({ card: String(c.name), text: String(c.goal?.[v] ?? '') })))
     .map((g) => { const m = DEP.map((re) => re.exec(g.text)).find(Boolean); return m ? { ...g, resource: m[1] } : null; }).filter(Boolean);
   it('the matchers read the cell (the lines carry their slot)', () => {
-    expect(DEP.length).toBe(12);
+    expect(DEP.length).toBe(13); // six a vantage, and the one a siege alone tells
     expect(DEP.some((re) => re.test('Buy stone and iron and grain at the market in bulk this season, while the price is still fair.'))).toBe(true);
   });
   it('a good the need list names refuses; a good brought in, or one of another family, not', () => {

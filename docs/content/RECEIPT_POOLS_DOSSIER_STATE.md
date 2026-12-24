@@ -811,17 +811,17 @@ the access.
 
 **COMBINATION C1: a high rung on a working approach** {crisis-scoped}
 1. `[visitor]` A {complexity} keeps everyone at {settlement} busy. Nobody here is waiting for work.
-2. `[ledger · crisis: any · no place debt]` {settlement} lives on a {complexity} and ends each year with money to spare.
+2. `[ledger · crisis: any · no place debt · no crisis: unrest · no crisis: threat · no crisis: hunger]` {settlement} lives on a {complexity} and ends each year with money to spare.
 3. `[street · no hunger · prices steady]` Nobody here talks about the price of bread. The town is well off, and the talk is about what to build next.
 4. `[ledger · crisis: indebted]` {settlement} earns well, but much of what it earns goes to the outside power it owes.
-5. `[counterforce · crisis: any · no crisis: indebted]` {settlement} is neither out of the way nor poor: its approach serves it, and the place does well on it.
+5. `[counterforce · crisis: any · no crisis: indebted · no crisis: under_siege]` {settlement} is neither out of the way nor poor: its approach serves it, and the place does well on it.
 6. `[threshold · crisis: any · no crisis: indebted]` {settlement} does well enough that a lean year would cost it comfort, not bread.
-7. `[unfolding · crisis: any · no place debt]` {settlement} goes on doing well, and nobody there counts the margin closely.
+7. `[unfolding · crisis: any · no place debt · no crisis: unrest · no crisis: threat · no crisis: hunger]` {settlement} goes on doing well, and nobody there counts the margin closely.
 
 **COMBINATION C2: a high rung on a narrow approach (`isolated` / `mountain_pass`)**
 1. `[visitor · stores: >= 6]` {settlement} is richer than its road suggests. Nothing reaches it easily, yet its stores are deep and its halls are finished.
 2. `[ledger · colour]` Hard as {settlement} is to reach, it does well all the same on a {complexity}.
-3. `[counterforce · colour]` A narrow way in has not kept {settlement} poor. Little comes in by the road, and the people there are comfortable all the same.
+3. `[counterforce · no crisis: under_siege]` A narrow way in has not kept {settlement} poor. Little comes in by the road, and the people there are comfortable all the same.
 
 **COMBINATION C3: the middle rungs** {crisis-scoped}
 1. `[street · crisis: any · no place debt]` With a little left over each year, {settlement} gets by on a {complexity}, and every year people argue over how to spend it.
@@ -833,15 +833,15 @@ the access.
 **COMBINATION C4: a low rung on a working approach**
 1. `[ledger · no crisis: under_siege · no crisis: plague_onset]` {settlement} sits on its {access} and stays poor all the same.
 2. `[street · no exports · no crisis: under_siege · no crisis: plague_onset]` Little that comes past {settlement} stops there. The town is poor, and its people say so to anyone who asks.
-3. `[visitor · market · no crisis: under_siege · no crisis: plague_onset]` {settlement}'s {access} is busy, and the town is poor all the same, and so are the traders at its market.
+3. `[visitor · market · no crisis: threat · no crisis: plague_onset]` {settlement}'s {access} is busy, and the town is poor all the same, and so are the traders at its market.
 4. `[ledger · crisis: under_siege]` With the siege closing the roads, {settlement} has lost what passing trade used to leave behind, and the town feels the loss.
 5. `[street · crisis: under_siege]` The siege has stopped {settlement}'s trade moving at all, and the money that trade brought in has stopped with it.
-6. `[visitor · no market · no exports · no crisis: under_siege · no crisis: plague_onset]` Whatever its {access} brings goes on past {settlement}, and the town stays poor.
+6. `[visitor · no market · no exports · no crisis: under_siege · no crisis: plague_onset · no crisis: monster_pressure]` Whatever its {access} brings goes on past {settlement}, and the town stays poor.
 7. `[ledger · crisis: under_siege]` Since the siege began, no passing traffic brings money into {settlement}, and nothing has taken its place.
 8. `[street · no crisis: under_siege · no crisis: plague_onset]` {settlement} is poor, and being well placed for trade has not changed that.
 
 **COMBINATION C5: a low rung on a narrow approach**
-1. `[visitor]` {settlement} is poor, and the road to it is long and hard. What the road does not bring in, the people here go without.
+1. `[visitor · no crisis: under_siege]` {settlement} is poor, and the road to it is long and hard. What the road does not bring in, the people here go without.
 2. `[ledger · food: ≥ secure · no crisis: under_siege]` {settlement} lives on a {complexity} that feeds it and no more, and the road in is too poor to bring anything extra.
 3. `[threshold]` {settlement} is poor and hard to reach, and nobody here expects either to change.
 
@@ -869,8 +869,8 @@ wants a sentence.
 **SLOTS.** `{settlement}` `{season}`
 
 **FOOD: deficit**
-1. `[ledger]` {settlement} does not grow enough to eat. Food comes in from outside every week, and the town pays for it every week.
-2. `[street · grain]` Bread here is bought, not simply had. The fields do not cover the town and everyone knows which day the carts come.
+1. `[ledger · no crisis: under_siege]` {settlement} does not grow enough to eat. Food comes in from outside every week, and the town pays for it every week.
+2. `[street · grain · no crisis: under_siege]` Bread here is bought, not simply had. The fields do not cover the town and everyone knows which day the carts come.
 3. `[visitor · institution: granary · grain]` The granary at {settlement} is filled from carts, not from the town's own fields.
 4. `[ledger · colour]` Set what {settlement} raises against what it eats and the place comes out short.
 5. `[unfolding · colour]` The gap between what {settlement} raises and what it eats is there every day, and every day it has to be filled.
@@ -954,9 +954,10 @@ already in register and stand as index 0 of their pools, quoted below.
 
 **ADEQUATE** {crisis-scoped}
 0. *(canonical)* `[colour]` Caravans keep to their rounds. Trade moves at its accustomed pace.
-1. `[ledger · crisis: any]` The traffic through {settlement} matches what the ledgers expect of it. Arrivals and departures come out even, week on week.
-2. `[street]` The carts come when the carts come. Nobody is watching the road for them.
-3. `[visitor · crisis: any]` Trade at {settlement} is ordinary: carts arrive and leave on their usual days.
+1. `[ledger · crisis: any · no crisis: under_siege]` The traffic through {settlement} matches what the ledgers expect of it. Arrivals and departures come out even, week on week.
+2. `[street · no crisis: threat]` The carts come when the carts come. Nobody is watching the road for them.
+3. `[visitor · crisis: any · no crisis: threat]` Trade at {settlement} is ordinary: carts arrive and leave on their usual days.
+4. `[ledger · crisis: under_siege]` Before the siege the roads to {settlement} carried about what the town needed. Little comes by them now.
 
 **SURPLUS × trade-dependent**
 0. *(canonical)* `[market · no crisis: under_siege]` The roads are busy. Caravans arrive thick and depart laden, and the markets are well-fed.
@@ -1098,7 +1099,7 @@ clause is licensed, and a variant that needs a dated depletion is marked
 **UPSTREAM LINK COVERED BY AN IMPORT**
 1. `[ledger]` {settlement} does not raise the {resource} its {chain} runs on. It buys it, and the line works exactly as long as the buying does.
 2. `[threshold]` {settlement}'s {institution} has everything it needs except the {resource}, which the town has to buy in.
-3. `[street]` What goes into the {chain} comes from elsewhere. The work is local; the material is not.
+3. `[street · no crisis: under_siege]` What goes into the {chain} comes from elsewhere. The work is local; the material is not.
 
 **RESOURCE DEPLETED**
 1. `[ledger]` The {resource} is worked out. The line above {institution} is still drawn on the rolls and there is nothing coming down it.
@@ -1106,9 +1107,9 @@ clause is licensed, and a variant that needs a dated depletion is marked
 3. `[unfolding]` What {institution} still works, it works on what is left. The {resource} is exhausted and the line is running down the last of it.
 
 **ENTREPÔT PASS-THROUGH (no workshop in the line)**
-1. `[ledger]` Nothing in this {chain} is made at {settlement}. Goods arrive finished and go on again, and the town is paid for the handling.
-2. `[visitor]` Follow {good} through {settlement} and you find no workshop at all: only a yard, a clerk, and the next road.
-3. `[street]` The town does not make it and does not use it. The town moves it.
+1. `[ledger · no crisis: under_siege]` Nothing in this {chain} is made at {settlement}. Goods arrive finished and go on again, and the town is paid for the handling.
+2. `[visitor · no crisis: under_siege]` Follow {good} through {settlement} and you find no workshop at all: only a yard, a clerk, and the next road.
+3. `[street · no crisis: under_siege]` The town does not make it and does not use it. The town moves it.
 
 **BLOCKED: nothing can be got away**
 1. `[ledger]` {settlement} has no way to move what its {chain} makes, so nothing is being made.
@@ -1291,7 +1292,7 @@ contradict** it (R-DST-C).
 3. `[unfolding · colour]` {settlement} will stay poor for as long as it stays hungry; the next good harvest matters more to its fortunes than any trade.
 
 **FOOD AND PROSPERITY: the cost of food weighs on the town** *(type penalty)*
-1. `[ledger · colour]` Feeding {settlement} costs it. The money spent bringing food in or making up the shortfall is money the town does not keep.
+1. `[ledger · no crisis: under_siege]` Feeding {settlement} costs it. The money spent bringing food in or making up the shortfall is money the town does not keep.
 2. `[street · colour]` A good part of what households at {settlement} earn goes on food, and that leaves the town a little poorer than its trades alone would make it.
 3. `[unfolding · colour]` As long as food costs {settlement} this much, the town's fortunes will sit a step lower than its work deserves.
 
@@ -1356,7 +1357,7 @@ sentence in two voices. **No named deaths.**
 **IMPORT-DEPENDENT**
 1. `[ledger · crisis: any · no crisis: under_siege]` A substantial part of what {settlement} needs to eat has to come from outside the town, and when it does not come, the town goes short.
 2. `[street · grain · crisis: any · no crisis: under_siege]` The carts feed this town as much as the fields do. Everybody knows what day they come and what it means if they do not.
-3. `[threshold · no hunger]` {settlement} cannot feed itself from its own land, and everything rests on what comes in from outside.
+3. `[threshold · no hunger · no crisis: under_siege]` {settlement} cannot feed itself from its own land, and everything rests on what comes in from outside.
 4. `[ledger · hunger · no crisis: under_siege]` A substantial part of what {settlement} eats is bought, and under the hunger the bought part comes short. The stores cover the gap and are drawn down to do it.
 5. `[ledger · crisis: under_siege]` Whatever {settlement} used to buy for its table, none of it has come by road since the siege began.
 6. `[street · crisis: under_siege]` The trade that fed {settlement} is shut out by the siege, and the town is finding out what it can live without.
@@ -1395,9 +1396,10 @@ sentence in two voices. **No named deaths.**
 3. `[unfolding · colour]` The loss of the {good} will be felt all through the season ahead: less on every table at {settlement} and less put by against the next bad year.
 
 **HOW THE NEED IS MET: much of it brought in**
-1. `[visitor · no crisis: plague_onset]` Food comes into {settlement} most days, and it matters: a good part of what the town eats is grown elsewhere and brought in.
-2. `[ledger · no crisis: plague_onset · no crisis: famine]` {settlement} grows only part of what it eats; the rest comes in from the farms around it and from trade.
-3. `[street · no crisis: plague_onset]` A good part of what {settlement} eats is brought in, and everyone knows when the next load is due.
+1. `[visitor · no crisis: plague_onset · no crisis: under_siege]` Food comes into {settlement} most days, and it matters: a good part of what the town eats is grown elsewhere and brought in.
+2. `[ledger · no crisis: plague_onset · no crisis: famine · no crisis: under_siege]` {settlement} grows only part of what it eats; the rest comes in from the farms around it and from trade.
+3. `[street · no crisis: plague_onset · no crisis: under_siege]` A good part of what {settlement} eats is brought in, and everyone knows when the next load is due.
+4. `[ledger · crisis: under_siege]` {settlement} grew only part of what it ate before the siege, and since then hardly any of the rest gets through.
 
 **HOW THE NEED IS MET: part of it by magic**
 1. `[ledger · colour]` Not all of {settlement}'s food is grown or bought: some of what the town eats is provided by spell or by prayer, and the town would go shorter without it.
@@ -1583,13 +1585,15 @@ note that carries it on the six wired surfaces.
 
 **POSTURE: `none`**
 1. `[ledger · no crisis: occupied]` {settlement} sells nothing outward. What the town makes, the town uses, and the accounts have no export column at all.
-2. `[visitor]` Nothing leaves {settlement} for trade. A merchant who came to buy in quantity has come to the wrong place.
+2. `[visitor · no crisis: under_siege]` Nothing leaves {settlement} for trade. A merchant who came to buy in quantity has come to the wrong place.
 3. `[street · no crisis: occupied]` There is no trade out. Whatever surplus there is stays, and is eaten or worn here.
+4. `[ledger · crisis: under_siege]` {settlement} had nothing to sell outward before the siege, and it has nothing now.
 
 **POSTURE: `limited`**
-1. `[ledger]` {settlement} exports one thing. The whole of the town's outward trade rests on {good} and there is nothing behind it.
-2. `[threshold]` The outward trade is single-stranded: {good} goes out, and if {good} stops the column is empty.
-3. `[visitor]` Ask what this town sells and you get one answer, given without hesitation and without a second item.
+1. `[ledger · no crisis: under_siege]` {settlement} exports one thing. The whole of the town's outward trade rests on {good} and there is nothing behind it.
+2. `[threshold · no crisis: under_siege]` The outward trade is single-stranded: {good} goes out, and if {good} stops the column is empty.
+3. `[visitor · no crisis: under_siege]` Ask what this town sells and you get one answer, given without hesitation and without a second item.
+4. `[ledger · crisis: under_siege]` {settlement} had one thing to sell before the siege, {good}, and nothing behind it.
 
 **POSTURE: `vulnerable`** *(structural only: the approach is unreliable by its nature)*
 1. `[ledger · no crisis: under_siege]` {settlement} has goods to sell and no dependable way to move them. The exports are real and the road they leave by is not.
@@ -1783,7 +1787,7 @@ R-DST-K forbids. The terrain and strengths pools above still stand, because
 their surface does render.
 
 **RESOURCE CONDITION: worked out, recovers in time** *(`resourceConditions[]` with condition `depleted` and recoveryMode `natural`; `conditionNotes` holds the same fact as the generator's sentence)*
-1. `[ledger · colour]` {settlement} has worked out its {resource}. Left alone, the ground will come back in time; until it does, the town buys what it used to take, or goes without.
+1. `[ledger · no crisis: under_siege]` {settlement} has worked out its {resource}. Left alone, the ground will come back in time; until it does, the town buys what it used to take, or goes without.
 2. `[street · colour]` Little is left worth taking from the {resource} at {settlement} this year, and it will be some seasons before there is more.
 3. `[visitor · colour]` A visitor finds little being taken from the {resource} around {settlement}: what was there has been worked out.
 4. `[unfolding · colour]` Little is being taken from the {resource} at {settlement} now, and what was taken is coming back on its own, in its own time.
@@ -1838,12 +1842,12 @@ shape.
 **INCOME MIX: two or three sources between them**
 1. `[ledger]` {settlement}'s biggest trade earns a real portion of its living, but none of its trades could carry the place alone.
 2. `[street]` Ask what {settlement} lives on and you will hear more than one trade named.
-3. `[counterforce]` No one trade earns half of what {settlement} makes, so a bad year in any one of them would hurt without ruining it.
+3. `[counterforce · no crisis: under_siege]` No one trade earns half of what {settlement} makes, so a bad year in any one of them would hurt without ruining it.
 
 **INCOME MIX: a broad spread, no leader**
 1. `[ledger]` {settlement} lives on many trades, and no one of them carries the town.
 2. `[visitor]` {settlement} is not known for any one trade; it lives on many small ones.
-3. `[threshold]` {settlement} would hardly notice losing one trade, but could not stand losing several at once.
+3. `[threshold · no crisis: hunger]` {settlement} would hardly notice losing one trade, but could not stand losing several at once.
 
 **INCOME MIX: a criminal line is present** *(every variant `dm-only`)*
 1. `[ledger · dm-only]` Some of {settlement}'s money is made by people who keep it off the tax lists, so the town collects nothing on it and honest traders carry the tax alone.
@@ -1900,10 +1904,10 @@ shape.
 **CRITICAL IMPORT: the land cannot give it** *(the `reasons` entry names the terrain alone)*
 1. `[ledger · colour]` The country around {settlement} does not give the town enough {good} for what the town needs of it.
 2. `[street · colour]` Not enough of the {good} that {settlement} needs comes from the country here.
-3. `[ledger · no imports]` The country around {settlement} does not give the town enough {good}, so the town must look elsewhere for the rest.
+3. `[ledger · no imports · no crisis: under_siege]` The country around {settlement} does not give the town enough {good}, so the town must look elsewhere for the rest.
 4. `[visitor · colour]` A visitor who asks at {settlement} about {good} is told that the country around never yields enough.
 5. `[counterforce · colour]` However the people of {settlement} work their land, it does not yield the {good} the place needs in full.
-6. `[threshold · colour]` {settlement} is short of {good} by its own land alone; whether the place goes short in fact depends on what it brings in.
+6. `[threshold · no crisis: under_siege]` {settlement} is short of {good} by its own land alone; whether the place goes short in fact depends on what it brings in.
 7. `[unfolding · colour]` {settlement}'s need for {good} keeps running ahead of what its own country yields.
 
 **INCOME WEIGHT: the religious houses** *(`compound.religionInfluence` high)*
@@ -2502,7 +2506,7 @@ and never an assertion that the feared thing is happening.
 **`merchant_league`** {colour}
 1. `[ledger · no crisis: occupied]` The {seat} at {settlement} is run by the houses that keep the account books, and it decides things the way a business does: by what pays.
 2. `[street]` The people who run {settlement} are also the people who trade in it, and they do not keep the two apart.
-3. `[unfolding]` What the {seat} at {settlement} fears most is running out of money, and every decision is made with that in mind.
+3. `[unfolding · no crisis: under_siege · no crisis: occupied]` What the {seat} at {settlement} fears most is running out of money, and every decision is made with that in mind.
 4. `[counterforce]` The {seat} at {settlement} has let quarrels drop that it could have won, because winning would have cost more than it was worth.
 
 **`criminal`** {colour}
@@ -2940,7 +2944,7 @@ supplies the ancestry.
 1. `[ledger · colour]` The country around {settlement} is thick with creatures, and the town keeps both a wall and people to hold it, and both are in use constantly.
 2. `[street · gate · no crisis: under_siege · no crisis: occupied · no crisis: monster_pressure · no crisis: wartime]` Defence at {settlement} is not an emergency arrangement, it is the week's work: the rotations run, the gates close on time, and nobody treats any of it as unusual.
 3. `[unfolding · colour]` {settlement}'s walls and fighters face the creatures season after season.
-4. `[visitor · colour]` {settlement} keeps its wall against the creatures, and nobody walks out past it unarmed.
+4. `[visitor · no crisis: under_siege]` {settlement} keeps its wall against the creatures, and nobody walks out past it unarmed.
 
 **`Beasts & Monsters`: `plagued`, perimeter but NO force to hold it**
 1. `[ledger · colour]` {settlement}'s duty list has names enough to man its wall for one night and no longer, and in this country the creatures do not come for one night only.
@@ -2987,8 +2991,9 @@ supplies the ancestry.
 
 **`Invasion & War`: walls with citizen militia** {colour}
 1. `[ledger]` Walls at {settlement} with townspeople behind them: credible against raiders, and inadequate against anybody who arrives professionally and brought siege gear.
-2. `[street]` Every household at {settlement} would send someone to the walls, and everyone knows that townsfolk with spears are no trained army.
+2. `[street · no crisis: under_siege]` Every household at {settlement} would send someone to the walls, and everyone knows that townsfolk with spears are no trained army.
 3. `[unfolding]` The walls and townsfolk of {settlement} would see off a raid but not a proper army, and nothing now under way will change that.
+4. `[street · crisis: under_siege]` Every household at {settlement} has someone under arms now, and everyone knows that townsfolk with spears are no trained army.
 
 **`Invasion & War`: walls with NO force** {colour}
 1. `[ledger · no watch · no mercenary · no crisis: under_siege · no crisis: occupied]` {settlement} has walls and nobody to put on them. A determined attacker takes this town with ladders and patience, and requires nothing else.
@@ -3072,7 +3077,7 @@ supplies the ancestry.
 2. `[street · guardPresence · prosperity: ≤ comfortable]` The people who would have to hold {settlement} through a long defence know there is nothing laid by to pay them for it.
 3. `[unfolding · prosperity: ≤ comfortable · crisis: calm]` {settlement}'s defence has been short of money for years, and each lean season leaves less to spend on it when a real crisis comes.
 4. `[ledger · no guardPresence · prosperity: ≤ comfortable]` {settlement} pays nobody to defend it, and could not find the wages if it had to hire someone in a hurry.
-5. `[street · no guardPresence · prosperity: ≤ comfortable]` If {settlement} ever had to hire people to defend it, it would have to borrow the money first.
+5. `[street · no guardPresence · prosperity: ≤ comfortable · no crisis: under_siege · no crisis: occupied · no crisis: wartime]` If {settlement} ever had to hire people to defend it, it would have to borrow the money first.
 6. `[ledger · prosperity: ≥ prosperous]` {settlement} is well off, but little of its wealth is set aside for its defence, and a long crisis would soon outrun what is.
 
 **`Economic Survival`: `CRITICAL`** {colour}
@@ -3104,11 +3109,12 @@ in about two towns in five that keep a force.
 
 **CHAIN: food trades working** {colour}
 1. `[ledger · no crisis: under_siege · no crisis: famine]` {settlement}'s food trades are working, and what they put by would give it something to fall back on if it were cut off.
-2. `[street · no crisis: under_siege]` The food trades at {settlement} are working, which would matter a great deal if the town were ever cut off.
-3. `[unfolding · no crisis: under_siege]` As long as {settlement}'s food trades keep working, the town has some provisions to fall back on if it is cut off.
+2. `[street · no crisis: under_siege · no crisis: famine]` The food trades at {settlement} are working, which would matter a great deal if the town were ever cut off.
+3. `[unfolding · no crisis: under_siege · no crisis: famine]` As long as {settlement}'s food trades keep working, the town has some provisions to fall back on if it is cut off.
 4. `[ledger · crisis: under_siege · food: > famine]` {settlement} is cut off now, and what its food trades put by before the siege is helping to keep the town fed.
 5. `[ledger · crisis: under_siege · food: famine]` {settlement} is cut off and already hungry, and what its food trades put by before the siege is being eked out.
 6. `[street · crisis: under_siege · food: famine]` The siege has brought hunger to {settlement}, and what its food trades put by is rationed now.
+7. `[ledger · crisis: famine · no crisis: under_siege]` What {settlement}'s food trades still bring in is eaten at once, and nothing is being put by.
 
 **CHAIN: food trades failing** {colour}
 1. `[ledger · no crisis: under_siege · stores: < 12 · food: ≤ pressured]` {settlement}'s food trades are failing, so less food is being put by than should be; if the town were cut off, it would have less to fall back on than it ought.
@@ -3496,7 +3502,7 @@ may not say the contract is failing unless the economic arm supplies that.
 
 **watch PRESENT**
 1. `[ledger · colour]` {settlement} keeps a watch, which is a matter of order rather than of war. It answers what happens inside the town and is not built for what arrives from outside it.
-2. `[street · gate]` There are people walking the town at {settlement} at night, and the town's sense of itself rests more on that than on anything at the gate.
+2. `[street · gate · no crisis: under_siege · no crisis: plague_onset]` There are people walking the town at {settlement} at night, and the town's sense of itself rests more on that than on anything at the gate.
 3. `[visitor · watch · no crisis: occupied · no crisis: wartime]` Anyone walking {settlement} late is watched, not stopped, and the watchmen make sure you know it.
 
 **NO organized force at all** {colour}
@@ -3711,9 +3717,10 @@ magical bypass channels (`teleport` / `airship`) are live-world state.
 3. `[counterforce · institution: granary · no crisis: hunger]` An interruption on the roads to {settlement} does not reach the table, and the granary is the reason rather than the roads.
 
 **`Logistics & Supply: No reserves, port open`**
-1. `[ledger · colour]` {settlement} keeps no granary and needs none while the port runs; the supply continues as long as the water does.
-2. `[counterforce · colour]` {settlement} keeps no granary and does not miss one, because boats bring food in faster than a store could.
-3. `[street · no crisis: hunger]` The town eats what the water brings at {settlement}, daily, and has no cause to wonder what it would do otherwise.
+1. `[ledger · no crisis: under_siege]` {settlement} keeps no granary and needs none while the port runs; the supply continues as long as the water does.
+2. `[counterforce · no crisis: under_siege]` {settlement} keeps no granary and does not miss one, because boats bring food in faster than a store could.
+3. `[street · no crisis: hunger · no crisis: under_siege]` The town eats what the water brings at {settlement}, daily, and has no cause to wonder what it would do otherwise.
+4. `[ledger · crisis: under_siege]` {settlement} has no store to fall back on, and while the siege lasts little comes in by water to make up for it.
 
 **`Logistics & Supply: No reserves, landlocked`** {colour}
 1. `[ledger]` {settlement} has no granary, only what its households keep. Any long interruption to supply becomes a survival question within the season.
@@ -3896,10 +3903,11 @@ street, the unfolding).
 4. `[street · dm-only · guardPresence]` The guards at {settlement} have started keeping secrets from each other; it is the only defence they have against a spy they cannot name.
 
 **override: QUARANTINE ACTIVE**
-1. `[ledger · guardPresence]` {settlement} is closed against the sickness, not an army: the guards turn back travellers and traders alike.
-2. `[street · colour]` Nobody comes into {settlement} and nobody leaves. The point now is to keep the sickness in, not an enemy out.
+1. `[ledger · guardPresence · no market]` {settlement} is closed against the sickness, not an army: the guards turn back travellers and traders alike.
+2. `[street · no market]` Nobody comes into {settlement} and nobody leaves. The point now is to keep the sickness in, not an enemy out.
 3. `[unfolding · colour]` Every week of quarantine costs {settlement} the trade and supplies the country would have brought.
-4. `[street · no guardPresence]` Nobody at {settlement} is paid to hold the quarantine, so households take turns at the edge of the place, turning travellers away.
+4. `[street · no guardPresence · no market]` Nobody at {settlement} is paid to hold the quarantine, so households take turns at the edge of the place, turning travellers away.
+5. `[ledger · guardPresence · market]` The guards at {settlement} stop everyone who comes in, and turn back anyone who looks sick.
 
 **override: SUCCESSION CONTESTED** {colour}
 1. `[ledger]` Nobody has the clear right to command {settlement}'s defence, so it is kept by people following the last ruler's orders.
@@ -3947,12 +3955,13 @@ street, the unfolding).
 **override active, viability threatened** {colour}
 1. `[unfolding]` The crisis could end {settlement}, and what it spends on its defence now goes to keeping it alive.
 2. `[ledger]` {settlement} may not come through this crisis, and what it spends on defence now only buys time.
-3. `[street]` Nobody at {settlement} argues about the defences any more. The talk now is whether there will be a place left to defend.
+3. `[street · no crisis: infiltrated]` Nobody at {settlement} argues about the defences any more. The talk now is whether there will be a place left to defend.
 
 **override active, viability intact** {colour}
-1. `[ledger]` {settlement} should come through this crisis if nothing else goes wrong, though it has had to change its ways to meet it.
-2. `[street · guardPresence · no crisis: occupied]` Life in the town goes on through the crisis: people work, eat and sleep, and the defence makes do with what is left over.
-3. `[visitor · no crisis: occupied]` {settlement} is shaken by this trouble, but it is still standing and means to stay that way.
+1. `[ledger · no crisis: infiltrated]` {settlement} should come through this crisis if nothing else goes wrong, though it has had to change its ways to meet it.
+2. `[street · guardPresence · no crisis: occupied · no crisis: infiltrated]` Life in the town goes on through the crisis: people work, eat and sleep, and the defence makes do with what is left over.
+3. `[visitor · no crisis: occupied · no crisis: infiltrated]` {settlement} is shaken by this trouble, but it is still standing and means to stay that way.
+4. `[street · crisis: infiltrated]` {settlement} goes about its work as before, and nothing in its defence looks out of place.
 
 **multiple stresses, one posture shown** {colour}
 1. `[ledger]` More than one crisis presses on {settlement} at once, and its defence has to answer all of them.
@@ -4004,7 +4013,7 @@ relied on by nothing.
 4. `[ledger · magic supply]` {settlement}'s own work does not lean on magic, but no trade road reaches it, and some of what it lives on is brought in by magic.
 5. `[visitor · no magic supply]` A visitor may meet magic at {settlement}, but nothing the place needs in order to live is waiting on it.
 6. `[threshold · no magic supply]` Without any magic at all, {settlement} would still keep its living.
-7. `[unfolding · no magic supply]` The work that keeps {settlement} fed and busy is done by ordinary labour, whatever magic is about the place.
+7. `[unfolding · no magic supply · no crisis: hunger]` The work that keeps {settlement} fed and busy is done by ordinary labour, whatever magic is about the place.
 8. `[ledger · no magic supply]` Set {settlement}'s trades against the help they draw on, and magic is not a thing any of them needs.
 
 **`magicDependency` false, availability absent** {colour}
@@ -6538,7 +6547,7 @@ unchanged.
 
 **`port`** {coast} — 1. `[visitor]` {settlement} shows you its water before it shows you its buildings. · 2. `[street]` Work in {settlement} runs on the tide rather than the sun, and the town's hours are strange to anyone from inland. · 3. `[ledger · institution: docks]` {settlement}'s wharves are the town's real ground; what happens on the land is arranged around what happens at the quay. · 4. `[counterforce]` {settlement} has a harbour and hardly uses it: empty moorings, few dock hands, and a strange sail draws a crowd to stare.
 
-**`river`** {river} *(includes the inland river-port resolution; W2-WRITE 2026-11-13: three lines for a river that meets the sea, declared `coast`)* — 1. `[visitor]` {settlement} is laid along its water rather than around a square, and you meet it lengthwise. · 2. `[street]` Everything in {settlement} is upstream or downstream of something else, and the town gives directions that way. · 3. `[ledger]` The barge traffic sets {settlement}'s calendar; what the river cannot carry in season, {settlement} does without. · 4. `[counterforce]` {settlement} sits on a river barges could use, but few tie up here; the landing is overgrown and the boats pass by. · 5. `[visitor · coast]` {settlement} stands where a river comes down to the sea, and its boats work the river more than the coast. · 6. `[street · coast]` In {settlement} the talk is of the river's moods more than the sea's, though the salt gets into everything. · 7. `[ledger · coast]` What {settlement} trades comes and goes by the river; the sea at its back carries less of it.
+**`river`** {river} *(includes the inland river-port resolution; W2-WRITE 2026-11-13: three lines for a river that meets the sea, declared `coast`)* — 1. `[visitor]` {settlement} is laid along its water rather than around a square, and you meet it lengthwise. · 2. `[street]` Everything in {settlement} is upstream or downstream of something else, and the town gives directions that way. · 3. `[ledger]` The barge traffic sets {settlement}'s calendar; what the river cannot carry in season, {settlement} does without. · 4. `[counterforce · no crisis: under_siege]` {settlement} sits on a river barges could use, but few tie up here; the landing is overgrown and the boats pass by. · 5. `[visitor · coast]` {settlement} stands where a river comes down to the sea, and its boats work the river more than the coast. · 6. `[street · coast]` In {settlement} the talk is of the river's moods more than the sea's, though the salt gets into everything. · 7. `[ledger · coast]` What {settlement} trades comes and goes by the river; the sea at its back carries less of it.
 
 **`smoke` (route `isolated` / `mountain_pass`)** {colour} — 1. `[visitor]` You see {settlement}'s smoke a long time before you see {settlement}. · 2. `[street]` {settlement} is a long way from anywhere, and it keeps its own stores and its own counsel. · 3. `[ledger]` What reaches {settlement} reaches it deliberately; nothing arrives here by passing through. · 4. `[counterforce]` {settlement} is remote but not cut off: the road is bad, and someone keeps it open.
 
@@ -6557,17 +6566,17 @@ unchanged.
 
 **`crossroads`** — 1. `[ledger · no deficit]` {settlement} is here because the roads are here; the town is what grew in the place where stopping made sense. · 2. `[street · no deficit]` Nobody chose {settlement}'s site; the roads met here, and the town grew where travellers stopped. · 3. `[ledger · deficit]` {settlement} sits where the roads meet and eats what the roads bring: the ground under the town was never the reason for the town. · 4. `[elder · deficit]` {settlement} has always eaten from the crossroads' trade more than from its own fields.
 
-**`port`** — 1. `[visitor · no deficit]` {settlement} exists because of the water, and nothing about the town makes sense without it. · 2. `[ledger · no deficit]` {settlement}'s living comes off the quay; the fields behind it are a convenience the town could manage without. · 3. `[ledger · deficit]` {settlement}'s food and its goods both come in by water; without the harbour the town would have no reason to be here. · 4. `[street · deficit · coast]` {settlement} looks seaward for everything, including dinner.
+**`port`** — 1. `[visitor · no deficit]` {settlement} exists because of the water, and nothing about the town makes sense without it. · 2. `[ledger · no deficit]` {settlement}'s living comes off the quay; the fields behind it are a convenience the town could manage without. · 3. `[ledger · deficit · no crisis: under_siege]` {settlement}'s food and its goods both come in by water; without the harbour the town would have no reason to be here. · 4. `[street · deficit · coast · no crisis: under_siege]` {settlement} looks seaward for everything, including dinner. · 5. `[ledger · deficit · crisis: under_siege]` {settlement} was put here for the water, and until the siege most of its food came in that way.
 
-**`river`** {river} *(W2-WRITE 2026-11-13: six lines for a river that meets the sea, declared `coast`)* — 1. `[ledger · no deficit]` {settlement} is built on its water because the water is the cheapest thing here to move goods on. · 2. `[street · no deficit]` Every decision {settlement} has ever made about where to put a building started with the river. · 3. `[ledger · deficit]` {settlement}'s ground gives less than the town needs and the river makes up the rest, which is why the town is on the river and not on better ground. · 4. `[elder · deficit]` {settlement} has too few fields and plenty of river traffic; it buys its food with what the boats bring. · 5. `[ledger · no deficit · coast]` {settlement} stands at a river's mouth because goods could go up the river and out to sea from the same landing. · 6. `[street · no deficit · coast]` {settlement} was put where the river meets the sea, and it has lived off both waters since. · 7. `[elder · no deficit · coast]` {settlement} began as a landing at the river's mouth, and the landing is still the reason for the place. · 8. `[ledger · deficit · coast]` {settlement}'s ground gives less than it needs, and what the river brings down and the sea brings in makes up the rest. · 9. `[visitor · deficit · coast]` {settlement} has few fields between the river and the sea, and it eats from the boats. · 10. `[street · deficit · coast]` Bread in {settlement} comes down the river or in from the sea, because the ground at the mouth was never good for grain.
+**`river`** {river} *(W2-WRITE 2026-11-13: six lines for a river that meets the sea, declared `coast`)* — 1. `[ledger · no deficit]` {settlement} is built on its water because the water is the cheapest thing here to move goods on. · 2. `[street · no deficit]` Every decision {settlement} has ever made about where to put a building started with the river. · 3. `[ledger · deficit · no crisis: under_siege]` {settlement}'s ground gives less than the town needs and the river makes up the rest, which is why the town is on the river and not on better ground. · 4. `[elder · deficit · no crisis: under_siege]` {settlement} has too few fields and plenty of river traffic; it buys its food with what the boats bring. · 5. `[ledger · no deficit · coast]` {settlement} stands at a river's mouth because goods could go up the river and out to sea from the same landing. · 6. `[street · no deficit · coast]` {settlement} was put where the river meets the sea, and it has lived off both waters since. · 7. `[elder · no deficit · coast]` {settlement} began as a landing at the river's mouth, and the landing is still the reason for the place. · 8. `[ledger · deficit · coast · no crisis: under_siege]` {settlement}'s ground gives less than it needs, and what the river brings down and the sea brings in makes up the rest. · 9. `[visitor · deficit · coast · no crisis: under_siege]` {settlement} has few fields between the river and the sea, and it eats from the boats. · 10. `[street · deficit · coast · no crisis: under_siege]` Bread in {settlement} comes down the river or in from the sea, because the ground at the mouth was never good for grain. · 11. `[ledger · deficit · crisis: under_siege]` {settlement}'s ground gives less than it needs, and until the siege the river made up the rest.
 
-**`isolated`** — 1. `[ledger · no deficit]` {settlement} is far from the trade roads, so it makes what it needs; nothing else will reach it. · 2. `[street · no deficit]` {settlement} produces what {settlement} uses, because the alternative is a long journey for it. · 3. `[ledger · deficit]` {settlement} is far from the trade roads and cannot feed itself; what the land does not give comes in late, or not at all. · 4. `[visitor · deficit · market · dear: bread]` {settlement} buys the food it cannot grow, and the market shows it: bread here costs what meat costs elsewhere.
+**`isolated`** — 1. `[ledger · no deficit]` {settlement} is far from the trade roads, so it makes what it needs; nothing else will reach it. · 2. `[street · no deficit]` {settlement} produces what {settlement} uses, because the alternative is a long journey for it. · 3. `[ledger · deficit · no crisis: under_siege]` {settlement} is far from the trade roads and cannot feed itself; what the land does not give comes in late, or not at all. · 4. `[visitor · deficit · market · dear: bread · no crisis: under_siege]` {settlement} buys the food it cannot grow, and the market shows it: bread here costs what meat costs elsewhere. · 5. `[ledger · deficit · crisis: under_siege]` {settlement} is far from the trade roads and cannot feed itself, and while the siege lasts little comes in to help.
 
 **`road`** — 1. `[ledger · no deficit]` {settlement} is on a road and lives off the road: goods in, goods out, people through. · 2. `[street · no deficit]` {settlement} is here because somebody, once, found this a reasonable distance from the last place. · 3. `[ledger · deficit]` What {settlement} cannot grow comes by road; if the road closes, the town goes hungry. · 4. `[visitor · deficit]` {settlement} is a road town that has outgrown its fields, and it is buying the difference.
 
 **`tier` overlay** *(composed after the route line, never instead of it)*
 - `metropolis` {colour} — 1. `[ledger]` Merchants, officials and petitioners from across the region all end up in {settlement} sooner or later. · 2. `[visitor]` {settlement} is so large that the roads, farms and villages around it all point towards it. · 3. `[street]` Nobody in {settlement} thinks of the region as somewhere else.
-- `city` — 1. `[ledger · no deficit]` {settlement} grows and makes most of what it uses; the caravans bring what it wants, not what it needs. · 2. `[ledger · deficit]` {settlement} is large enough that its appetites outrun its fields: what the city eats, the city cannot fully grow. · 3. `[visitor]` {settlement} is big enough to have quarters that do not know each other.
+- `city` — 1. `[ledger · no deficit · no crisis: under_siege]` {settlement} grows and makes most of what it uses; the caravans bring what it wants, not what it needs. · 2. `[ledger · deficit]` {settlement} is large enough that its appetites outrun its fields: what the city eats, the city cannot fully grow. · 3. `[visitor]` {settlement} is big enough to have quarters that do not know each other.
 - `thorp` / `hamlet` {colour} — 1. `[street]` {settlement} is small enough that every household knows its purpose, and surplus, where there is any, is modest. · 2. `[visitor]` {settlement} is a handful of roofs with a reason, and the reason is usually the ground. · 3. `[ledger]` {settlement}'s whole economy is a few fields and a few trades, and everyone knows them.
 - other tiers {colour} — 1. `[ledger]` {settlement} has grown as large as its fields and trade allow, and no larger. · 2. `[street]` {settlement} is big enough for a hall and small enough that most people know each other. · 3. `[visitor]` {settlement} is an ordinary town: a few trades, a hall, and nothing that stands out.
 
@@ -7212,7 +7221,7 @@ analogy. No variant carries a digit, an em dash or an exclamation point.*
 3. `[visitor · no crisis: under_siege · no route: isolated]` Fresh repairs show on {settlement}'s {defwork}; the town keeps its defences in working order against a real threat.
 
 **`WALLED-QUIET`** {crisis-scoped}
-1. `[visitor · no threat · no danger coming · crisis: any · no crisis: unrest]` Though the present peace asks nothing of its defences, {settlement} keeps its {defwork} in repair: mending costs less than building again.
+1. `[visitor · no threat · no danger coming · crisis: any · no crisis: unrest · no crisis: succession]` Though the present peace asks nothing of its defences, {settlement} keeps its {defwork} in repair: mending costs less than building again.
 2. `[elder · no threat · no danger coming · no unrest · crisis: any]` The older people of {settlement} say defences are easier to keep than to raise, so what the town built stands ahead of any present need.
 3. `[ledger · no threat · no danger coming · no unrest · crisis: any]` {settlement}'s accounts show little spent on its {defwork}, since built work needs little upkeep and the town asks little of its defences now.
 4. `[visitor · threat · crisis: any]` {settlement} kept its {defwork} through the quiet years, and that care is earning its keep now.
@@ -7296,7 +7305,7 @@ compass word, no real-world place, no named analogy.*
 **PROVENANCE:** **THIS BLOCK HAS NO CAUSE POOL, AND THE ABSENCE IS THE DESIGN.** `R-DST-B` rules that a configuration field licenses structure and never history; `DS-POP-2` rules that the band carries no provenance; `DS-POP-1` holds the migration ledger and the demographic receipt, which are the only fields in the estate that license a clause about why the roll moved, and it reads "the movement that produced it" already. What is left, and what is genuinely unowned, is the JOIN: a town's direction of travel means something different at the end of an easy road than at the end of a hard one, and that difference is entailed by the two standing fields alone. A narrow approach makes arrival costly, so arrival at a narrow-approach town is deliberate; an open approach makes arrival cheap, so an open-approach town's direction is not evidence of anything having been chosen. Not one variant below says where a person came from, where one went, or why. `R-DST-A`: `DS-POP-2` is the LADDER for this fact and `DS-POP-1` the movement SURFACE; this block is the why-frame for the pairing alone and composes BESIDE them, never over the same cell. In practice the pairing question is presently moot, since `DS-POP-2` is marked NO SURFACE and the dossier has no population-trend surface at all; when one lands, a composer draws at most one of the three. `R-DST-G` is satisfied: the rising pools carry more variants than the falling ones, not fewer.
 
 **`RISING-OPEN`**
-1. `[ledger]` {settlement} is growing and its roads are open; the town must find room for the newcomers who keep arriving.
+1. `[ledger · no crisis: under_siege]` {settlement} is growing and its roads are open; the town must find room for the newcomers who keep arriving.
 2. `[street]` Easy to reach, {settlement} has filled up; more people live here than used to.
 3. `[visitor]` More people live in {settlement} every year; it is easy to reach.
 
@@ -7564,7 +7573,7 @@ no compass word, no real-world place, no named analogy.*
 **`BOUGHT-IN`** {colour}
 1. `[ledger · no crisis: under_siege]` {settlement} brings in {good} from outside.
 2. `[visitor · market · no crisis: under_siege]` {settlement} buys in some of what it cannot make, and the trading keeps as many people busy as the making would.
-3. `[street]` {institution} at {settlement} eats what the carts bring; the town's crafts begin at the weighbeam, not the field.
+3. `[street · no crisis: under_siege]` {institution} at {settlement} eats what the carts bring; the town's crafts begin at the weighbeam, not the field.
 4. `[trade · no crisis: under_siege]` Ask where {settlement} gets its {good} and somebody will point you at the carts.
 5. `[local · guild · tier: ≥ village · no crisis: under_siege]` Much of the work in {settlement}'s workshops begins with unloading a cart.
 6. `[newcomer · market · no crisis: under_siege · no crisis: famine]` Anyone looking for work at {settlement} finds it in carrying, weighing and selling as often as in making.
@@ -7574,7 +7583,8 @@ no compass word, no real-world place, no named analogy.*
 
 **`UNWORKED`** {colour}
 1. `[counterforce]` No house at {settlement} makes a trade of the {resource} around it.
-2. `[visitor]` There is more to be had in the country around {settlement} than the town takes, and an outsider with money could make use of it.
+2. `[visitor · no crisis: under_siege]` There is more to be had in the country around {settlement} than the town takes, and an outsider with money could make use of it.
+3. `[street · crisis: under_siege]` Nobody works it now, and nobody will while the siege lasts.
 
 ---
 

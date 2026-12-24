@@ -26,10 +26,10 @@
  * the `plenty` class), with no need.
  */
 
-/** @typedef {{ readonly id: string, readonly text: string, readonly needs: ReadonlyArray<string> }} ResentmentDmLine */
+/** @typedef {{ readonly id: string, readonly text: string, readonly needs: ReadonlyArray<string>, readonly excludes?: ReadonlyArray<string> }} ResentmentDmLine */
 
-/** @param {ReadonlyArray<{ id: string, text: string, needs: string[] }>} lines @returns {ReadonlyArray<ResentmentDmLine>} */
-const frozen = (lines) => Object.freeze(lines.map((l) => Object.freeze({ ...l, needs: Object.freeze([...l.needs]) })));
+/** @param {ReadonlyArray<{ id: string, text: string, needs: string[], excludes?: string[] }>} lines @returns {ReadonlyArray<ResentmentDmLine>} */
+const frozen = (lines) => Object.freeze(lines.map((l) => Object.freeze({ ...l, needs: Object.freeze([...l.needs]), ...(l.excludes ? { excludes: Object.freeze([...l.excludes]) } : {}) })));
 
 /** The pools by branch (the deriver's ladder rung → its lines). */
 export const COMMONER_RESENTMENTS_DM = Object.freeze({
@@ -45,10 +45,10 @@ export const COMMONER_RESENTMENTS_DM = Object.freeze({
   /** criminal opportunity >= 55 and below 70: smugglers (only where a smuggling house stands; B3 F2) and wrongdoing pays
    * (the chair's three of 18:47). */
   crime55: frozen([
-    { id: 'K55_0', text: 'Commoners resent the smugglers who pay no tax while honest carts queue.', needs: ['house: smuggling', 'gate', 'route open'] },
-    { id: 'K55_1', text: 'Commoners resent the smugglers who slip goods past while honest traders pay their dues.', needs: ['house: smuggling', 'market'] },
-    { id: 'K55_2', text: 'People grumble that smuggled goods undercut honest sellers at the market.', needs: ['house: smuggling', 'market'] },
-    { id: 'K55_3', text: 'Honest carriers resent waiting their turn while smugglers come and go as they please.', needs: ['house: smuggling', 'route open'] },
+    { id: 'K55_0', text: 'Commoners resent the smugglers who pay no tax while honest carts queue.', needs: ['house: smuggling', 'gate', 'route open'], excludes: ['crisis: under_siege'] },
+    { id: 'K55_1', text: 'Commoners resent the smugglers who slip goods past while honest traders pay their dues.', needs: ['house: smuggling', 'market'], excludes: ['crisis: under_siege'] },
+    { id: 'K55_2', text: 'People grumble that smuggled goods undercut honest sellers at the market.', needs: ['house: smuggling', 'market'], excludes: ['crisis: under_siege'] },
+    { id: 'K55_3', text: 'Honest carriers resent waiting their turn while smugglers come and go as they please.', needs: ['house: smuggling', 'route open'], excludes: ['crisis: under_siege'] },
     { id: 'K55_4', text: 'People grumble that those who break the rules do better here than those who keep them.', needs: [] },
     { id: 'K55_5', text: 'Honest folk say that crime pays better here than work.', needs: [] },
     { id: 'K55_6', text: 'People resent how little is done about wrongdoing that everyone knows of.', needs: [] },
