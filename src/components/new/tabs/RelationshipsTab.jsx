@@ -18,6 +18,7 @@ import { churchLineShown } from '../../../domain/display/churchLinesElsewhere.js
 import { LOOK_LINK_STYLE } from '../../../design/organic/lookLink.js';
 import { orderByName } from '../../../design/organic/lookOrder.js';
 import { goodNamePrinted } from '../../../domain/display/goodNamesPrinted.js';
+import { tieKindShown } from '../../../domain/relationships/cardTies.js';
 import {
   REL_TYPES, relationshipsPageOf, filteredTiesOf, typeFilterCountOf, contactWordOf, engagementWordOf,
   neighbourWordsOf, connectionLinesOf, tieRoleLineOf, tieHasBody, conflictWordOf,
@@ -159,7 +160,7 @@ export function TieEntry({ rel, settlement, reader }) {
   const { editing } = useEditKit();
   const marks = address ? <PartMarks address={address} label={`${rel.npc1Name} and ${rel.npc2Name}`} eye quill={editable} /> : null;
   return (
-    <Entry className="lk-relationships-tie" name={<>{editing && marks}{person(rel.from, rel.npc1Name)}</>} word={rel.typeName || rel.type}
+    <Entry className="lk-relationships-tie" name={<>{editing && marks}{person(rel.from, rel.npc1Name)}</>} word={tieKindShown(rel.typeName || rel.type)}
       particulars={<span className="lk-relationships-second">{person(rel.to, rel.npc2Name)}{!editing && marks}</span>}>
       <p data-sf-chrome="" className="lk-relationships-roles">{roleLine}</p>
       {hasBody && <div className="lk-relationships-fold">

@@ -7,6 +7,7 @@
  * letter for letter.
  *
  *   pricedText(text, record)   a sentence on the record's prices
+ *   pricedText(text, record, { dear })   the same for a sentence that names one good
  *   goodIsDear(good, record)   whether a good, by its printed name, is dear
  * The sentences the forge stores are settled on the finished record by `generators/settlePriceLines.js`.
  *
@@ -161,12 +162,15 @@ const SENTENCES = Object.keys(PRICE_LINES);
 
 /**
  * The text on the prices the record holds; the text itself where it holds none.
- * @template T @param {T} text @param {unknown} record the settlement @returns {T}
+ * @template T @param {T} text @param {unknown} record the settlement
+ * @param {{ dear?: boolean }} [named] for a sentence that names one good: whether THAT good is dear, asked in place of "any"
+ * @returns {T}
  */
-export function pricedText(text, record) {
+export function pricedText(text, record, named) {
   if (typeof text !== 'string') return text;
-  const prices = pricesOf(record);
-  if (!prices) return text;
+  const held = pricesOf(record);
+  if (!held) return text;
+  const prices = named ? { ...held, dearAny: named.dear === true } : held;
   /** @type {string} */
   let out = text;
   for (const said of SENTENCES) {

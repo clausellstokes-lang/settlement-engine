@@ -1,6 +1,6 @@
 import { institutionDisplayNameShownIn } from '../../domain/display/institutionDisplayNameShown.js';
 import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js';
-import { tradeListsAsPrinted } from '../../domain/display/tradeListDisplay.js';
+import { tradeListsAsPrinted, tradeMarkOf } from '../../domain/display/tradeListDisplay.js';
 import { tradePillWord } from '../../domain/display/tradePillWord.js';
 import { crisisNamePrinted } from '../../domain/display/crisisNamePrinted.js';
 import { composeCrisisPage } from '../../domain/crisis/crisisPage.js';
@@ -97,7 +97,7 @@ function goneNames(before, after, altogether = false) {
   const gone = (was, now, keyOf) => { const held = new Set(list(now).map(keyOf)); return list(was).filter((x) => !held.has(keyOf(x))); };
   const standing = new Set(list(after?.npcs).map((p) => String(p?.name)));
   const goods = (side) => gone(before?.economicState?.[side], after?.economicState?.[side], plain).filter((label) => !kept(label))
-    .map((label) => ({ name: upperFirst(String(goodNamePrinted(tradePillWord(label, side === 'primaryExports' ? 'exports' : 'imports')))), words: [String(label).replace(/\s*\([^)]*\)\s*$/, '')], anyCase: true }));
+    .map((label) => ({ name: upperFirst(String(goodNamePrinted(tradePillWord(tradeMarkOf(label).label, side === 'primaryExports' ? 'exports' : 'imports')))), words: [String(label).replace(/\s*\([^)]*\)\s*$/, '')], anyCase: true }));
   return [
     ...gone(before?.npcs, after?.npcs, (p) => String(p?.id)).filter((p) => !standing.has(String(p.name))).map((p) => ({ name: String(p.name), words: [String(p.name).replace(/\s*\(.*\)$/, '')], anyCase: false })),
     ...gone(before?.institutions, after?.institutions, (i) => String(i?.name)).map((i) => ({ name: houseLabel(i.name, before), words: [...new Set([String(i.name), houseName(i.name, before)])], anyCase: false })),

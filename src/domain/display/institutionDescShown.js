@@ -26,7 +26,7 @@
 import { DESC_VARIANT_SIBLINGS } from '../../data/institutionDescVariants.js'; import { churchLineShown } from './churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { factsOf } from '../facts/factsOf.js'; import { asThePoolsSpell } from './poolSpelling.js';
 import { lineOnFinal } from '../facts/lineOnFinal.js';
-import { lineText, resolveSibling } from '../facts/drawDeclared.js';
+import { lineText, resolveDeclared, resolveSibling } from '../facts/drawDeclared.js';
 import { walkUserEdits } from '../userEdits.js';
 import { speakTierNoun } from './stateProse/stateProseKernel.js';
 import { tierNounFor } from './stateProse/weaveBlock.js';
@@ -86,6 +86,28 @@ export function institutionDescShown(inst, settlement, options = {}) {
   const shown = lineOnFinal(line0, { siblings: { [line0]: set }, keep: true, speak: (t) => speakTierNoun(t, noun) },
     () => factsOf(/** @type {never} */ (audience === 'reader' ? traditionFloorOf(settlement) : settlement)));
   return descPrintedBritish(churchLineShown(cultureWordsOf(typeof shown === 'string' ? shown.trim() : line0, settlement, audience), /** @type {never} */ (settlement)), noun); // SOUTH ASIAN BUILD 1, U1; SPELLING 3 (B), printed British
+}
+
+/** Does this member of a sibling set speak of the siege itself? @param {any} l @returns {boolean} */
+const saysSiege = (l) => (l?.crisis || []).includes('under_siege') || (l?.needs || []).includes('crisis: under_siege');
+
+/**
+ * THE LINE OF ORDINARY TIMES, for a page that prints a crisis's mark before it ("Stopped by the siege."): a shown line that itself
+ * tells of the siege gives way to the member of its set that would stand without the siege, by the same rule and the same facts
+ * (a customs house keeps its port, or its roads). Any other line, and one no table knows, is handed back as it came.
+ * @param {string} shown the description as `institutionDescShown` gave it
+ * @param {{ tier?: unknown } | null | undefined} settlement @param {{ audience?: 'owner' | 'reader' }} [options]
+ * @returns {string}
+ */
+export function descOfOrdinaryTimes(shown, settlement, { audience = 'owner' } = {}) {
+  if (!shown || !settlement) return shown;
+  const noun = tierNounFor(/** @type {never} */ (settlement.tier)) ?? '';
+  const said = (/** @type {unknown} */ l) => speakTierNoun(/** @type {string} */ (lineText(l)), noun).trim();
+  const set = /** @type {any[]} */ (indexOf(DESC_VARIANT_SIBLINGS, noun).get(asThePoolsSpell(shown)) || []);
+  if (!set.some((l) => saysSiege(l) && said(l) === asThePoolsSpell(shown))) return shown;
+  const calm = set.filter((l) => !saysSiege(l)).map((l) => ({ ...l, excludes: (l.excludes || []).filter((/** @type {string} */ x) => x !== 'crisis: under_siege') }));
+  const { line } = resolveDeclared(calm, { facts: factsOf(/** @type {never} */ (audience === 'reader' ? traditionFloorOf(settlement) : settlement)), poolId: 'institutionDescShown:ordinary', drawKind: 'T' });
+  return line == null ? shown : descPrintedBritish(churchLineShown(cultureWordsOf(said(line), settlement, audience), /** @type {never} */ (settlement)), noun);
 }
 
 /** @typedef {{ houses: Set<object>, byIdentity: Map<string, string>, byName: Map<string, string> }} EditedDescs */

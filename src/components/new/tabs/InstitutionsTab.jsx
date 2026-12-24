@@ -54,7 +54,7 @@ import { cardOfficeOf } from '../../../domain/people/cardPowers.js';
 import { connectionOf } from '../../../domain/people/seatKeeperDisplay.js';
 import { MentionText } from '../../ProseParagraph.jsx';
 import { FLUSH } from '../../../design/flush.js';
-import { markedDescription } from '../../../domain/display/crisisStoppedRow.js'; import { rowWordOf, supplyInkOf, supplyOfHouse } from '../../../domain/display/supplyShown.js'; // BIRTH-3: no door word beside a failed venture's mark
+import { markedDescription } from '../../../domain/display/crisisStoppedRow.js'; import { descOfOrdinaryTimes } from '../../../domain/display/institutionDescShown.js'; import { rowWordOf, supplyInkOf, supplyOfHouse } from '../../../domain/display/supplyShown.js'; // BIRTH-3: no door word beside a failed venture's mark
 import { PROVENANCE_TONE, institutionBadge } from './institutionsHelpers.js';
 import { houseDescriptionLine } from '../../../domain/display/houseDescriptionLine.js';
 import { housesAndFabricOf, rosterOf, marksOf, houseCardOf, shownPowersOf } from './institutionsView.js';
@@ -321,7 +321,7 @@ export function InstitutionCard({ inst, category, label, services, backs = [], a
   const { ref: focusRef } = useEntityFocus(entityIdFor('institution', inst));
   const selfId = entityIdFor('institution', inst);
   // TAIL-SERVICES (ruling S1): under a crisis that stops what the house lives on, its mark leads the description of ordinary times.
-  const shownDesc = institutionDescription(inst, settlement, { audience }); const description = crisisMark ? markedDescription(crisisMark, shownDesc) : shownDesc; // SURVEY S-A
+  const shownDesc = institutionDescription(inst, settlement, { audience }); const description = crisisMark ? markedDescription(crisisMark, descOfOrdinaryTimes(shownDesc || '', settlement, { audience })) : shownDesc; // SURVEY S-A
   const pill = supplyOfHouse(settlement, inst.name)?.pill ?? null;
   // X-45: the editor is offered to a viewer who may author, in edit mode, on a house the
   // roster can address (the NPC card's own gate, `authorEditMode`).

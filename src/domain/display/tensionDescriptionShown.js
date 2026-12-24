@@ -79,6 +79,8 @@ export function tensionDescriptionShown(settlement, tension) {
   }
   const imports = /** @type {{ resourceAnalysis?: { imports?: unknown } | null } | null | undefined} */ (settlement)?.resourceAnalysis?.imports;
   const good = criticalImportRow(/** @type {Parameters<typeof criticalImportRow>[0]} */ (imports))?.good;
-  return withStop(good && !storesHold(settlement, good) ? `A critical resource, ${slashInProse(good)}, ${pricedText(description, settlement).slice(LEAD.length)}` : pricedText(description, settlement));
+  if (!good || storesHold(settlement, good)) return withStop(pricedText(description, settlement));
+  // the sentence names one good, so its words on the price are that good's: not said where it costs no more than usual
+  return withStop(`A critical resource, ${slashInProse(good)}, ${pricedText(description, settlement, { dear: goodIsDear(slashInProse(good), settlement) }).slice(LEAD.length)}`);
 }
-import { pricedText } from './priceLines.js'; // the prices asked, on the stored prices
+import { goodIsDear, pricedText } from './priceLines.js'; // the prices asked, on the stored prices
