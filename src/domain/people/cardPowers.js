@@ -162,6 +162,41 @@ export function cardPowerNames(card, powerOrder = []) {
   return powersByRankOf(card, powerOrder).map((m) => m.power);
 }
 
+/**
+ * WHERE A CARD STANDS AMONG ALL THE PEOPLE: the place its line prints (1 first, 2 second, 3 third, 4 member, 5 in no power),
+ * and how strong the strongest power is in which it holds that place.
+ * @param {unknown} card @param {unknown} settlement @returns {{ rank: 1|2|3|4|5, strength: number }}
+ */
+export function cardPlaceOf(card, settlement) {
+  const strengthOf = (/** @type {string} */ name) => Number(powersOf(settlement).find((f) => powerNameOf(f) === name)?.power) || 0;
+  const parts = cardPowerParts(card);
+  if (!parts.length) return { rank: 5, strength: 0 };
+  const best = parts[0].rank;
+  return { rank: best ?? 4, strength: Math.max(...parts.filter((p) => p.rank === best).map((p) => strengthOf(p.power))) };
+}
+
+/**
+ * The people by their printed place, among equals the stronger power first, then in the record's order.
+ * @template {{ place?: { rank: number, strength: number } }} T @param {ReadonlyArray<T>} people each with its `cardPlaceOf` @returns {T[]}
+ */
+export function byPlace(people) {
+  const at = (/** @type {T} */ p) => p?.place ?? { rank: 5, strength: 0 };
+  return [...people].sort((a, b) => (at(a).rank - at(b).rank) || (at(b).strength - at(a).strength));
+}
+
+/**
+ * The book's three groups of people, by the printed place: whoever stands first of a power (and at least the first three people)
+ * are the most influential, the seconds and thirds have influence, and the rest are everyone else.
+ * @template {{ place?: { rank: number, strength: number } }} T @param {ReadonlyArray<T>} sorted as `byPlace` gives them
+ * @returns {{ most: T[], some: T[], rest: T[] }}
+ */
+export function influenceGroups(sorted) {
+  const rankOf = (/** @type {T} */ p) => p?.place?.rank ?? 5;
+  const most = sorted.filter((p, i) => i < 3 || rankOf(p) === 1);
+  const others = sorted.filter((p) => !most.includes(p));
+  return { most, some: others.filter((p) => rankOf(p) <= 3), rest: others.filter((p) => rankOf(p) > 3) };
+}
+
 /** True when the card holds a membership in `power` ("is this card in that power"). */
 export const cardInPower = holdsMembership;
 

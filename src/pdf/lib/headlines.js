@@ -18,6 +18,7 @@ import { resourceDisplayName } from '../../domain/display/resourceDisplayName.js
 import { plotHookSourcePage } from '../../domain/dossier/plotHooks.js';
 import { withPowerSentenceNames, powerNameInSentence } from '../../domain/display/powerSentenceName.js';
 import { basePowerWordsOf } from '../../data/basePowerNames.js';
+import { byPlace } from '../../domain/people/cardPowers.js';
 import { nameHoldsRole } from '../../domain/people/nameHoldsRole.js'; // point 124c K10: a name that already holds its role
 import { pickRendezvous } from '../../kernel/proseHash.js'; import { pickKeyOf } from '../../domain/display/pickKey.js';
 
@@ -493,7 +494,7 @@ export function npcsHeadline(npcs) {
   if (!npcs) return null;
   const list = npcs.all || [];
   if (!list.length) return null;
-  const sorted = npcs.sorted || list.slice().sort((a, b) => (b.power || 0) - (a.power || 0));
+  const sorted = npcs.sorted || byPlace(list);
   const top = sorted[0];
   const total = list.length;
   if (!top) return null;
@@ -515,7 +516,7 @@ export function npcsHeadline(npcs) {
 /** The group a reader knows, by the page the chapter prints the hook under (plotHooks.js :: PLOT_HOOK_SOURCE_PAGES). */
 const HOOK_GROUP_PLAIN = Object.freeze({
   npcs: 'the people', relationships: 'the settlement’s ties', history: 'its history and its tensions',
-  traditions: 'its traditions', viability: 'its outlook', defense: 'its defence',
+  traditions: 'its traditions', viability: 'its outlook', defense: 'its defence', crisis: 'the crisis',
 });
 export function hooksHeadline(hooks) {
   if (!hooks) return null;
@@ -526,7 +527,7 @@ export function hooksHeadline(hooks) {
   // the page does not print). One hook per card since the people car, so the people's group is the cast.
   const byPage = {};
   for (const h of all) {
-    const id = plotHookSourcePage({ category: h?.category, source: h?.sourceName ?? h?.source }).id;
+    const id = plotHookSourcePage({ category: h?.category, source: h?.sourceName ?? h?.source, crisis: h?.crisis }).id;
     byPage[id] = (byPage[id] || 0) + 1;
   }
   const [topId, topCount] = Object.entries(byPage).sort((a, b) => b[1] - a[1])[0];

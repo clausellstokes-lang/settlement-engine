@@ -179,8 +179,8 @@ describe('births: every surface prints the fact, never the band', () => {
       const vm = buildViewModel({ settlement: t });
       const rows = vm.npcs?.sorted || [];
       // every person as a FULL card (the PDF's card that prints the person's key-value row) and a notable page of the
-      // journal's: power raised to the major tier
-      const vmFull = { ...vm, npcs: { ...vm.npcs, sorted: rows.map((/** @type {any} */ r) => ({ ...r, power: 100 })) } };
+      // journal's: everybody placed first
+      const vmFull = { ...vm, npcs: { ...vm.npcs, sorted: rows.map((/** @type {any} */ r) => ({ ...r, place: { rank: 1, strength: 0 } })) } };
       /** @param {any} node @param {string[]} acc @returns {string[]} */
       const leaves = (node, acc = []) => {
         if (node == null || typeof node === 'boolean') return acc;
@@ -190,11 +190,11 @@ describe('births: every surface prints the fact, never the band', () => {
         return leaves(node.props?.children, acc);
       };
       const pdf = leaves(NotableNPCs({ settlement: t, narrativeMode: false, vm: vmFull })).join('\n');
-      // RE-AIMED 2026-12-22 (RUN 2, row 1548): the mark on a card reads "Influence 100", the figure's own name; no band follows the word
-      expect(/\bInfluence\b(?!\s*100$)/m.test(pdf), `${seed}: the PDF prints no influence band (its figure alone)`).toBe(false);
+      // re-aimed 2026-12-24: the number a person was born with is printed nowhere, so the word stands on neither
+      expect(/\bInfluence\b/.test(pdf), `${seed}: the PDF prints no influence`).toBe(false);
       const pages = buildJournalPages(vmFull);
       const journal = pages.map((/** @type {any} */ p) => String(p.markdown)).join('\n');
-      expect(/\*\*Influence:\*\* (?!\d+$)/m.test(journal), `${seed}: the journal prints no influence band (its figure alone, row 1593)`).toBe(false);
+      expect(/\bInfluence\b/.test(journal), `${seed}: the journal prints no influence, on a person's page or in the table`).toBe(false);
       for (const n of t.npcs || []) {
         const want = firstsOf(n, t).map((P) => [P, weightOf(t, P)]).filter(([, w]) => w);
         for (const [P, w] of want) {

@@ -72,7 +72,7 @@ describe('AR-25a: a person\'s motivation, on the PDF and in the Foundry journal'
     const pdf = leaves(NotableNPCs({ settlement: town, narrativeMode: false, vm })).join('\n');
     // The journal prints its three first people's wants (`journalPages.js :: notableNpcs`); the bearer of the goal need
     // not be among the three, so the journal's arm reads the same town with them first.
-    const first = { ...town, npcs: town.npcs.map((n) => (/mountain_timber/.test(n?.goal?.long || '') ? { ...n, power: 10 } : n)) };
+    const first = { ...town, npcs: town.npcs.map((n) => (/mountain_timber/.test(n?.goal?.long || '') ? { ...n, memberships: town.powerStructure.factions.map((f) => ({ power: f.faction, rank: 1 })) } : n)) };
     const journal = buildJournalPages(buildViewModel({ settlement: first, dmView: true }), { settlement: first }).map((p) => p.markdown).join('\n');
     for (const [where, text] of [['pdf', pdf], ['journal', journal]]) {
       expect([...text.matchAll(KEY)].map((m) => m[0]).filter(known), where).toEqual([]);
