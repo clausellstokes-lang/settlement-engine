@@ -19,6 +19,7 @@ import { chainPrintName } from '../../../domain/display/chainPrintName.js'; // C
 import { religiousAcceptanceUnderHeresy } from '../../../domain/facts/heresyStance.js'; // HR2 (BAR6-CULTURE): the row reads the heresy flag the Faith tab's line reads
 import { magicNoteShown } from '../../../domain/display/magicNoteShown.js'; import { magicRoleBandShown, magicRoleHeld, religiousAcceptanceShown } from '../../../domain/display/magicProvisionShown.js'; // X3 (TAIL-DISPLAY-ECON): the card's own note, one home
 import { magicFacetShown } from '../../../domain/magicProfile.js';
+import { hasGoodsAccount } from '../../../domain/fortune/fortuneLaw.js';
 import { statusCase } from '../../../domain/display/labelCase.js';
 import { magicHeadlineScope, magicRelyNamesPrinted, spokenList } from '../../../domain/display/magicMeasuresApart.js'; // PAGE-1 MAGIC: the reliance names and the headline caption, one home
 
@@ -36,6 +37,13 @@ export const FACET_LABEL = {
   risk: 'Risk',
   religiousAcceptance: 'Religion',
 };
+
+/**
+ * THE FACETS A PAGE LISTS. Where a settlement states what its services cost, the price of magic stands beside each service on
+ * Services and nowhere else, so the row "Price" is left out here; an older settlement, which states none, keeps it.
+ * @template {string} K @param {unknown} settlement @param {ReadonlyArray<K>} keys @returns {K[]}
+ */
+export const facetsShownOf = (settlement, keys) => keys.filter((key) => key !== 'cost' || !hasGoodsAccount(settlement));
 
 /**
  * WHETHER A ROLE ROW CAN PRINT (W2-C-LEAVES-SIDE item 7; BAR2-LABELS LB1): "absent" only where the record holds nothing

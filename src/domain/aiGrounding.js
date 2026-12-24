@@ -49,6 +49,7 @@
 import { deriveSimulationSpine } from './simulationSpine.js';
 import { deriveCausalState } from './causalState.js';
 import { deriveMagicProfile } from './magicProfile.js';
+import { hasGoodsAccount } from './fortune/fortuneLaw.js';
 import { deriveAllCapacities } from './capacityModel.js';
 import { deriveAllFactionProfiles } from './factionProfile.js';
 import { deriveAllSupplyChainStates } from './supplyChainState.js';
@@ -106,7 +107,7 @@ import { officeAsHeld } from '../data/officeHolderForms.js'; // CULTURE-TRUE 127
  * @property {string} availability
  * @property {string} legality
  * @property {string} institutionalControl
- * @property {string} cost
+ * @property {string} [cost] left out where the settlement states what its services cost
  * @property {string} risk
  * @property {string} religiousAcceptance
  * @property {Record<string, string>} roles
@@ -214,7 +215,8 @@ function magicGroundingFacets(settlement) {
     availability: m.availability,
     legality: m.legality,
     institutionalControl: m.institutionalControl,
-    cost: m.cost,
+    // a settlement that states what its services cost is told by its services alone
+    ...(hasGoodsAccount(settlement) ? {} : { cost: m.cost }),
     risk: m.risk,
     religiousAcceptance: m.religiousAcceptance,
     roles: { ...m.roles },
