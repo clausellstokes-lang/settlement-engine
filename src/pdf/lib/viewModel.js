@@ -39,6 +39,7 @@ import { criticalIssuesOf, stressEffectsOf, viabilityIssueText } from '../../dom
 import { stressEffectsShown } from '../../domain/display/impairedListShown.js';
 import { rowMarkText } from '../../domain/display/crisisStoppedRow.js';
 import { summarizeMagic, deriveMagicProfile } from '../../domain/magicProfile.js';
+import { magicRoleBandShown } from '../../domain/display/magicProvisionShown.js';
 import { humanize } from './format.js';
 import { buildPdfLiveWorld } from './liveWorld.js';
 import { directionalRelationshipLabel } from '../../domain/relationships/canonicalRelationship.js';
@@ -642,7 +643,7 @@ function viabilitySlice(active) {
         legality: magicProf.legality || null,
         availability: magicProf.availability || null,
         institutionalControl: magicProf.institutionalControl || null,
-        lines: magicProf.magicExists === false ? [] : summarizeMagic(s),
+        lines: magicProf.magicExists === false ? [] : summarizeMagic(s, (role, band) => String(magicRoleBandShown(s, role, band))),
       }
     : { exists: false, legality: null, availability: null, institutionalControl: null, lines: [] };
 

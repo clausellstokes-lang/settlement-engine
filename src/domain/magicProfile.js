@@ -58,6 +58,20 @@ const AVAILABILITY_BANDS = Object.freeze([
   'absent', 'rare', 'limited', 'moderate', 'common', 'broad', 'pervasive',
 ]);
 
+/** One person who works magic, not an institution of it. */
+const LONE_PRACTITIONER = /hedge wizard|druid circle|healer/i;
+/** The institutions that serve a whole town or more by themselves. */
+const GREAT_HOUSE_OF_MAGIC = /academy of magic|mages' district|teleportation circle/i;
+/** From how much of a place's power, in percent, a faith makes the rules without holding the seat. */
+const FAITH_MAKES_THE_RULES = 40;
+/** What magic costs by how easily it is had: easy is cheap, brought in is dear. */
+const COST_BY_AVAILABILITY = /** @type {Readonly<Record<string, { cost: string, reason: string }>>} */ (Object.freeze({
+  pervasive: { cost: 'cheap', reason: 'Magic is everywhere here: services cheap.' },
+  common: { cost: 'moderate', reason: 'Magic is easy to come by here: services priced moderately.' },
+  broad: { cost: 'moderate', reason: 'Magic is easy to come by here: services priced moderately.' },
+  moderate: { cost: 'costly', reason: 'Magic is not easy to come by here: services costly.' },
+}));
+
 const LEGALITY_BANDS = Object.freeze([
   'absent', 'forbidden', 'restricted', 'regulated', 'tolerated', 'celebrated',
 ]);
@@ -127,9 +141,31 @@ function deriveAvailability(settlement, contributors) {
       effect: 'arcane_present',
       reason: `${arcane.length} arcane institution(s) extend public availability.`,
     });
-    return buyable(settlement, upBand(AVAILABILITY_BANDS, tmpl.availability, 1), contributors);
+    // One wizard or healer serves few people. A shop, a guild or a tower serves more, a school, a mages' district, a teleportation
+    // circle or two institutions together the most.
+    const names = arcane.map((i) => nativeSemanticName(/** @type {MagicInstitution} */ (i))).filter((name) => !LONE_PRACTITIONER.test(name));
+    if (names.length === 0) return buyable(settlement, noMoreThan(tmpl.availability, 'moderate'), contributors);
+    const steps = names.length >= 2 || names.some((name) => GREAT_HOUSE_OF_MAGIC.test(name)) ? 2 : 1;
+    return buyable(settlement, upBand(AVAILABILITY_BANDS, tmpl.availability, steps), contributors);
+  }
+  // Nobody here works magic, so what there is comes from outside. A record without institutions doesn't say who lives there.
+  if (magic !== 'pervasive' && liveInstitutions(settlement).length > 0 && magicPractitioners(settlement).length === 0) {
+    contributors.push({ source: 'institutions', effect: 'nobody_practises', reason: 'Nobody here works magic: it has to be brought in.' });
+    const brought = noMoreThan(downBand(AVAILABILITY_BANDS, tmpl.availability, 1), 'limited');
+    return AVAILABILITY_BANDS.indexOf(brought) <= AVAILABILITY_BANDS.indexOf('rare') ? 'rare' : buyable(settlement, brought, contributors);
   }
   return buyable(settlement, tmpl.availability, contributors);
+}
+
+/** @param {MagicSettlement} settlement @returns {boolean} whether a power of faith holds the seat */
+function faithGoverns(settlement) {
+  const powers = /** @type {{ powerStructure?: { factions?: Array<{ category?: string, isGoverning?: boolean }> } }} */ (settlement).powerStructure?.factions;
+  return (powers || []).some((power) => power?.category === 'religious' && power.isGoverning === true);
+}
+
+/** @param {string} band @param {string} most @returns {string} the lower of the two */
+function noMoreThan(band, most) {
+  return AVAILABILITY_BANDS.indexOf(band) > AVAILABILITY_BANDS.indexOf(most) ? most : band;
 }
 
 /**
@@ -234,10 +270,17 @@ function deriveInstitutionalControl(settlement, profiles, contributors) {
 /**
  * @param {MagicSettlement} settlement
  * @param {MagicContributor[]} contributors
+ * @param {string} [availability] how easily magic is had here
  * @returns {string}
  */
-function deriveCost(settlement, contributors) {
+function deriveCost(settlement, contributors, availability = '') {
   const magic = settlement.config?.magicLevel || 'low';
+  // What this place has decides before the world's own level does.
+  const here = COST_BY_AVAILABILITY[availability === 'limited' && magic !== 'low' && magic !== 'rare' ? 'moderate' : availability];
+  if (here) {
+    contributors.push({ source: 'availability', effect: here.cost, reason: here.reason });
+    return here.cost;
+  }
   if (magic === 'pervasive')                    { contributors.push({ source: 'config.magicLevel', effect: 'cheap', reason: 'Pervasive magic: services cheap.' }); return 'cheap'; }
   if (magic === 'high' || magic === 'common')   { contributors.push({ source: 'config.magicLevel', effect: 'moderate', reason: 'Magic widespread: services priced moderately.' }); return 'moderate'; }
   if (magic === 'moderate' || magic === 'medium') { contributors.push({ source: 'config.magicLevel', effect: 'costly', reason: 'Moderate magic: services costly.' }); return 'costly'; }
@@ -304,6 +347,13 @@ function deriveReligiousAcceptance(settlement, profiles, contributors) {
   }
   const relPower = religious.power || 0;
   const arcPower = arcane?.power || 0;
+  // Open opposition needs somebody here who works magic, or a faith strong enough to make the rules.
+  const opposed = !!arcane || relPower >= FAITH_MAKES_THE_RULES || faithGoverns(settlement)
+    || liveInstitutions(settlement).length === 0 || magicPractitioners(settlement).length > 0;
+  if (relPower > arcPower + 20 && !opposed) {
+    contributors.push({ source: religious.id, effect: 'wary', reason: 'The faith is strong, but nobody here works magic: there is nothing to oppose.' });
+    return 'wary';
+  }
   if (relPower > arcPower + 20) {
     contributors.push({ source: religious.id, effect: 'hostile', reason: `${religious.name} dominates arcane influence. Opposition is open.` });
     return 'hostile';
@@ -471,13 +521,14 @@ export function deriveMagicProfile(settlement) {
   const capacity = deriveCapacityProfile('magical', /** @type {any} */ (settlement));
   /** @type {MagicContributor[]} */
   const contributors = [];
+  const availability = deriveAvailability(settlement, contributors);
 
   return {
     magicExists:          true,
-    availability:         deriveAvailability(settlement, contributors),
+    availability,
     legality:             deriveLegality(settlement, profiles, contributors),
     institutionalControl: deriveInstitutionalControl(settlement, profiles, contributors),
-    cost:                 deriveCost(settlement, contributors),
+    cost:                 deriveCost(settlement, contributors, availability),
     risk:                 deriveRisk(settlement, causal, contributors),
     religiousAcceptance:  deriveReligiousAcceptance(settlement, profiles, contributors),
     roles:                deriveRoles(settlement, profiles, capacity, contributors),
@@ -495,18 +546,20 @@ export function magicRoleBands()         { return [...ROLE_BANDS]; }
 /**
  * Human-readable summary.
  * @param {MagicSettlement | null | undefined} settlement
+ * @param {(role: string, band: string) => string} [bandShown] how a use of magic is said (the Magic page's own reader)
  * @returns {string[]}
  */
-export function summarizeMagic(settlement) {
+export function summarizeMagic(settlement, bandShown = (_role, band) => band) {
   const m = deriveMagicProfile(settlement);
   if (!m) return [];
+  const inUse = (/** @type {'economic' | 'military' | 'medical' | 'infrastructure'} */ role) => capped(bandShown(role, m.roles[role]));
   return [
     `Availability: ${m.availability}.`,
     `Legality: ${m.legality}.`,
     `Control: ${magicFacetShown('institutionalControl', m.institutionalControl)}.`,
     `Price: ${magicFacetShown('cost', m.cost)}. Risk: ${m.risk}.`,
     `Religion: ${magicFacetShown('religiousAcceptance', m.religiousAcceptance)}.`,
-    `Uses of magic. Economy: ${capped(m.roles.economic)}; Defence: ${capped(m.roles.military)}; Healing: ${capped(m.roles.medical)}; Infrastructure: ${capped(m.roles.infrastructure)}.`,
+    `Uses of magic. Economy: ${inUse('economic')}; Defence: ${inUse('military')}; Healing: ${inUse('medical')}; Infrastructure: ${inUse('infrastructure')}.`,
   ];
 }
 
