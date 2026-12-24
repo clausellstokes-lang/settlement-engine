@@ -389,7 +389,7 @@ describe('the settlement itself and its resources (the owner\'s orders 98 and 99
     await save(read, put, [{ kind: 'change-resource', key, state: 'depleted' }]); await said(read); await later();
     await save(read, put, [{ kind: 'change-resource', key, state: 'none' }]); await said(read); await later();
     await save(read, put, [{ kind: 'change-resource', key, state: 'abundant' }]);
-    expect((await said(read)).map(sentenceText).slice(-3)).toEqual([`Added ${name} to the resources, as depleted.`, `Removed ${name} from the resources.`, `Added ${name} to the resources, as abundant.`]);
+    expect((await said(read)).map(sentenceText).slice(-3)).toEqual([`Added ${name} to the resources as depleted.`, `Removed ${name} from the resources.`, `Added ${name} to the resources as abundant.`]);
   });
   it('a new name goes with it as one press: one line, one "Undo", one "Redo", the shelf\'s size with them', async () => {
     const { get, set } = makeStore(town);

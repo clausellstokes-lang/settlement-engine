@@ -48,7 +48,7 @@ const JOBS = Object.freeze({
   'founder-transfer-due': 'Founders’ chairs due to pass on', 'operator-message-delivery-five-minute': 'Messages delivered', 'payment-refund-recovery-five-minute': 'Refunds recovered',
   'cleanup-ai-generate-rate-limits': 'Old AI limits cleared', 'cleanup-ai-spend-reservations': 'Old AI spending holds cleared', 'cleanup-dossier-verify-rate-limits': 'Old purchase check limits cleared',
   'cleanup-email-rate-limits': 'Old email limits cleared', 'cleanup-recovery-rate-limits': 'Old account recovery limits cleared', 'cleanup-token-buckets': 'Old request limits cleared',
-  'cleanup-user-action-rate-limits': 'Old limits on actions cleared', 'purge-dossier-purchases': 'Old settlement purchases deleted', 'purge-expired-plan-assets': 'What ended plans no longer hold deleted',
+  'cleanup-user-action-rate-limits': 'Old limits on actions cleared', 'purge-dossier-purchases': 'Old settlement purchases deleted', 'purge-expired-plan-assets': 'Old frozen settlements and campaigns deleted',
   'settlement-versions-daily': 'Versions of the day kept', 'pricing-resync-nightly': 'AI prices read again', 'retention-warning-nightly': 'Warnings before saved settlements are deleted',
 });
 

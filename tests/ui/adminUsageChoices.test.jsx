@@ -20,7 +20,7 @@ import UsagePage from '../../src/components/admin/usage/UsagePage.jsx';
 import { codeOf, pickedNames } from '../../src/components/admin/usage/pickedNames.js';
 import { ALL_CATALOG_NAMES } from '../../src/domain/institutions/institutionCategory.js';
 import { NO_DEVICE } from '../../src/components/admin/usage/notes.js';
-import { BALANCE_NAMES, hasJobName, valueName } from '../../src/components/admin/usage/valueNames.js';
+import { BALANCE_NAMES, hasJobName, jobName, valueName } from '../../src/components/admin/usage/valueNames.js';
 import { ARCHETYPE_LABEL } from '../../src/components/new/tabs/powerView.js';
 import { FOOD_SECURITY_BANDS, LEGITIMACY_BANDS, READINESS_BANDS } from '../../src/data/bandLadders.js';
 import { STRESS_TYPE_MAP } from '../../src/data/stressTypes.js';
@@ -32,6 +32,9 @@ import { BALANCE_VALUES } from '../../src/lib/forgedValues.js';
 import { PART_KINDS } from '../../src/domain/editKit/partFields.js';
 import { asCode } from '../../src/lib/suggestionTally.js';
 import { partCode } from '../../src/lib/usageReasons.js';
+import { USAGE_CODES } from '../../src/lib/usageCodes.js';
+import { TOWN_PAGE_WORDS } from '../../src/copy/townPages.js';
+import { KIND_WORDS } from '../../src/components/changeLog/changeLogWords.js';
 
 const ANSWERS = {
   versions: [{ version: 'aaaaaaaaaa', first_seen: '2026-12-20T06:00:00Z', visits: 12 }],
@@ -174,7 +177,7 @@ describe('"Balance"', () => {
   test('a table for each field in its order, the values from low to high, with their share', async () => {
     answers = { ...ANSWERS, balance: STANDS };
     await open('Balance');
-    expect(screen.getByTestId('usage-tab-balance').textContent).toMatch(/^How the settlements people forge and change turn out\. Each counts once under every heading\./);
+    expect(screen.getByTestId('usage-tab-balance').textContent).toMatch(/^How the settlements people forge and change turn out\. Each forging and each Save of a change counts once under every heading\./);
     expect(screen.getAllByRole('table').map((t) => t.getAttribute('aria-label'))).toEqual(['Prices above the usual', 'Its people’s unity', 'Conflicts between powers']);
     expect(cells('Prices above the usual')).toEqual([['Under 10%', '2', '25%'], ['Half or more', '5', '63%'], ['Other', '1', '13%']]);
     expect(cells('Its people’s unity')).toEqual([['Loses by it', '5', '63%'], ['Gains by it', '3', '38%']]);
@@ -262,5 +265,15 @@ describe('the names behind the codes of a pick', () => {
     for (const name of ALL_CATALOG_NAMES) expect(names.get(`institution:${codeOf(name)}`), name).toBeTruthy();
     expect(names.get('ruler:organized_crime')).toBe('Organized Crime');
     expect(names.get('government:war_council')).toBe('War Council');
+  });
+});
+
+describe('a name on the staff page is the name on the site', () => {
+  test('the page "Change trade goods", its bookmark line, the Chronicle\'s kinds, and a job said plainly', () => {
+    const { tools } = USAGE_CODES;
+    expect([tools.town_page.parts.trade, tools.bookmark.acts.town_add_trade]).toEqual([TOWN_PAGE_WORDS.changeTrade, TOWN_PAGE_WORDS.changeTrade]);
+    expect(tools.chronicle.parts).toMatchObject(KIND_WORDS);
+    expect(KIND_WORDS.people).toBe('NPCs');
+    expect(jobName('purge-expired-plan-assets')).toBe('Old frozen settlements and campaigns deleted');
   });
 });
