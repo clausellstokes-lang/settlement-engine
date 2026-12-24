@@ -9,6 +9,10 @@ import { expect, vi } from 'vitest';
 import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
 import { createSettlementSlice } from '../../src/store/settlementSlice.js';
+import { rememberChange } from '../../src/store/lastChange.js';
+import { layWholeState } from '../../src/store/wholeStateWrite.js';
+import { layVersion } from '../../src/domain/versions/layVersion.js';
+import { saves } from '../../src/lib/saves.js';
 import { applyTownEditChange, beginTownEdit, saveTownEdit } from '../../src/store/townEditSession.js';
 import '../../src/components/changeLog/ChronicleKeeper.jsx'; // the site's frame, which hands the writer the reader of the pages
 import { logSettled } from '../../src/components/changeLog/changeLogWriter.js';
@@ -35,6 +39,20 @@ export async function pressSave(get, set, changes) {
   expect(beginTownEdit(get, set, 'save-1')).toEqual({ ok: true });
   for (const change of changes) expect(await applyTownEditChange(get, set, change), JSON.stringify(change)).toMatchObject({ ok: true });
   expect(await saveTownEdit(get, set)).toMatchObject({ ok: true });
+}
+/** A version's copy, as the server keeps it. @param {any} row */
+export const versionCopy = (row) => copy({ name: row.name, tier: row.settlement.tier, data: row.settlement, dossier_edits: row.dossier_edits });
+/** "Restore" on the preview of a version (components/settlement/VersionPreview.jsx), the server's laying of the state answered by the test's own row.
+ * @param {() => any} get @param {any} set @param {any} server @param {{ kept: any, at: string, name: string | null, kind: string }} version */
+export async function restore(get, set, server, { kept, ...version }) {
+  /** @type {any} */ (saves).restoreState = async (/** @type {any} */ _id, /** @type {any} */ _seen, /** @type {any} */ state) => {
+    server.row = { ...server.row, ...copy({ name: state.name, tier: state.tier, settlement: state.settlement, dossier_edits: state.dossierEdits, aiData: { ...server.row.aiData, ...state.aiData } }) };
+    return { row: copy(server.row) };
+  };
+  set((/** @type {any} */ s) => { s.auth = { user: { id: 'maker' }, tier: 'premium', role: 'user' }; });
+  const done = await layWholeState(get, set, 'save-1', (row) => layVersion(kept, row));
+  expect(done).toMatchObject({ told: 'done' });
+  rememberChange(get, set, 'save-1', /** @type {any} */ ({ road: 'version', before: done.before, after: done.after, version }));
 }
 
 // ── the eye ─────────────────────────────────────────────────────────────────

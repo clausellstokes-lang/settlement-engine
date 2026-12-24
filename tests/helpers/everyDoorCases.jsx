@@ -4,7 +4,7 @@
  * everyDoor.jsx :: pressed. Each size has a test file of its own, which mocks the save service at its edge, so that they run side by side.
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { copy, pressSave, pressed, rowFor, rowOf, storeOf } from './everyDoor.jsx';
+import { copy, pressSave, pressed, restore, rowFor, rowOf, storeOf, versionCopy } from './everyDoor.jsx';
 import { oneStepOfEach } from '../domain/townEdit/oneStepOfEach.js';
 import { resetOutbox, activateOutboxOwner, setOutboxClock, setOutboxScheduler } from '../../src/store/outbox.js';
 import { asOneChange, partEntriesOf, rememberChange } from '../../src/store/lastChange.js';
@@ -96,16 +96,17 @@ export function everyDoorOver(what, town, server, { without = [] } = {}) {
       expect(entry.own).toEqual([expect.objectContaining({ now: 'The mill is haunted.' })]);
     }, 90_000);
 
-    it('a crisis, then "Undo", then "Redo", then an earlier state restored', async () => {
+    it('a crisis, then "Undo", then "Redo", then an earlier state restored, undone and brought again', async () => {
       const { get, set } = storeOf(town, server);
-      expect(get().recordSnapshot({ saveId: 'save-1', kind: 'manual', label: 'Before' })?.ok).toBe(true);
+      const kept = versionCopy(rowOf(get));
       const crisis = oneStepOfEach(town).find((c) => c.kind === 'add-crisis');
       await pressed(get, 'crisis', () => pressSave(get, set, [crisis]));
       await pressed(get, 'Undo', () => pressLastChange(get, set));
       await pressed(get, 'Redo', () => pressLastChange(get, set));
-      const [snapshot] = rowOf(get).versionHistory;
-      const { entry } = await pressed(get, 'restore', () => get().revertToSnapshot({ saveId: 'save-1', snapshotId: snapshot.id }));
+      const { entry } = await pressed(get, 'restore', () => restore(get, set, server, { kept, at: '2026-12-01T10:00:00.000Z', name: 'Before', kind: 'hand' }));
       expect(sentenceText(entry)).toBe('Restored the snapshot \u201cBefore\u201d.');
+      expect(sentenceText((await pressed(get, 'the restore undone', () => pressLastChange(get, set))).entry)).toBe('Undone: restored the snapshot \u201cBefore\u201d.');
+      expect(sentenceText((await pressed(get, 'the restore redone', () => pressLastChange(get, set))).entry)).toBe('Redone: restored the snapshot \u201cBefore\u201d.');
     }, 120_000);
 
     it('its narration', async () => {
