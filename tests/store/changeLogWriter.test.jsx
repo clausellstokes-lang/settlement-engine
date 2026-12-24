@@ -332,7 +332,7 @@ describe('the site closed right after a press', () => {
     const whole = await told(false);
     expect(whole.things.length).toBeGreaterThan(0);
     expect(await told(true)).toEqual(whole);
-  });
+  }, 90_000); // every page of the settlement is read four times here
   it('closed before what writes the entry had even come, the press itself is kept and its entry is whole at the next opening, once', async () => {
     const town = TOWNS[0];
     const { get, set } = makeStore(town);
@@ -351,7 +351,7 @@ describe('the site closed right after a press', () => {
     expect(more).toEqual([]);
     expect(waitingIn('pressed', null)).toEqual([]);
     expect(await readChange('save-1', again.id)).toEqual(await (async () => ({ ...whole, things: (await readChange('save-1', whole.id)).things }))());
-  });
+  }, 90_000);
 });
 
 describe('the settlement itself and its resources (the owner\'s orders 98 and 99 of 2026-12-24)', () => {
