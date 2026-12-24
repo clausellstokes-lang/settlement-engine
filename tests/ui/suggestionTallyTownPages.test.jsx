@@ -2,7 +2,8 @@
 /**
  * THE PAGES THAT ADD AND CHANGE TELL WHICH SUGGESTED LINES WERE KEPT AND WHICH NAMES WERE PICKED (USAGE 2), by code alone: a rumour's page and an
  * NPC's at Save, at Cancel and when left, once; the names at a Save alone; nothing on somebody else's page, and nothing at a phone's width,
- * where nothing is edited; and an event that cannot be sent holds back no Save.
+ * where nothing is edited; how the settlement stands after a Save that changes its institutions or its powers, once, and never for a rumour or
+ * an NPC; and an event that cannot be sent holds back no Save.
  */
 import React, { useState } from 'react';
 import { afterEach, beforeAll, beforeEach, describe, expect, test, vi } from 'vitest';
@@ -10,7 +11,7 @@ import { act, cleanup, fireEvent, render, waitFor, within } from '@testing-libra
 
 const sent = vi.hoisted(() => ({ events: /** @type {any[]} */ ([]), fails: false }));
 vi.mock('../../src/lib/analytics.js', async (importOriginal) => ({ ...(await importOriginal()), track: (/** @type {string} */ name, /** @type {any} */ props) => {
-  if (name !== 'suggestions_seen' && name !== 'names_picked') return;
+  if (!['suggestions_seen', 'names_picked', 'settlement_measured'].includes(name)) return;
   if (sent.fails) throw new Error('no way out');
   sent.events.push({ name, ...props });
 } }));
@@ -37,6 +38,7 @@ import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density
 import { townRumorsOf } from '../../src/domain/rumors/townRumors.js';
 import { galleryMemberKey } from '../../src/domain/display/publicSafe.js';
 import { nameCode, namesOf, suggestionCode } from '../../src/lib/suggestionTally.js';
+import { balanceOf } from '../../src/lib/balanceCodes.js';
 import { comeTo, lineOf } from '../helpers/personSheet.js';
 
 /** @type {any} */ let TOWN;
@@ -85,6 +87,9 @@ const closed = (/** @type {HTMLElement} */ c) => waitFor(() => expect(c.querySel
 const lines = (/** @type {HTMLElement} */ c) => /** @type {HTMLElement[]} */ ([...c.querySelectorAll('#tp-rumour-ready .ek-ready__item button')]);
 const rumour = () => `rumour:${townRumorsOf(TOWN)[0].id}`;
 const seen = () => sent.events.filter((e) => e.name === 'suggestions_seen');
+/** How the settlement stands, as told: once at most. */
+const measured = () => sent.events.filter((e) => e.name === 'settlement_measured').map(({ name: _name, ...props }) => props);
+const standing = () => ({ moment: 'changed', ...balanceOf(/** @type {any} */ (useStore.getState()).savedSettlements[0].settlement) });
 const picked = () => sent.events.filter((e) => e.name === 'names_picked').map(({ kind, added, removed }) => ({ kind, added, removed }));
 
 describe('a rumour\'s page', () => {
@@ -96,6 +101,7 @@ describe('a rumour\'s page', () => {
     fireEvent.click(pressed(container, 'Save'));
     await closed(container);
     unmount();
+    expect(measured()).toEqual([]);
     expect(seen()).toHaveLength(1);
     expect(seen()[0]).toMatchObject({ field: 'rumour_words', page: 'rumour', end: 'kept', tried: [code(words[2])], kept: [code(words[2])], again: 0, size: 'town', culture: 'germanic' });
     expect([...seen()[0].shown].sort()).toEqual([...new Set(words.map(code))].sort());
@@ -154,6 +160,7 @@ describe('an NPC\'s page', () => {
     fireEvent.click(pressed(container, 'Save'));
     await closed(container);
     unmount();
+    expect(measured()).toEqual([]);
     expect(seen().map(({ field, page, end, tried, kept }) => ({ field, page, end, tried, kept }))).toEqual([{ field: 'npc_hook', page: 'person', end: 'kept', tried: [code(words[3])], kept: [code(words[3])] }]);
   }, 180_000);
   test('a page opened and left with no line come to tells nothing; one come to and left tells "unchanged"', async () => {
@@ -185,11 +192,14 @@ describe('the names a Save adds and removes', () => {
     fireEvent.click(pressed(container, 'Save'));
     await closed(container);
     expect(picked()).toEqual([{ kind: 'institution', added: [nameCode(put)], removed: [] }]);
+    await waitFor(() => expect(measured()).toHaveLength(1), { timeout: 60_000 });
+    expect(measured()[0]).toMatchObject({ size: 'town', ...standing() });
+    expect(Object.keys(standing()).length).toBeGreaterThan(12);
   }, 180_000);
 
   test('who rules and by what government, on the powers\' page', async () => {
     const seatRow = { v: 1, from: 'born', way: 'council', box: 'merchants.town.council', name: 'Merchant oligarchy', title: null, desc: null, modifier: null, modifiers: [], verdicts: null, kind: 'merchant', sex: null, officePart: 0 };
-    seat({ id: 'settlement.powers', name: 'Orderby', tier: 'town', population: 300, institutions: [{ name: 'Granary', category: 'Economy', desc: 'Grain in, grain out.' }],
+    seat({ id: 'settlement.powers', name: 'Orderby', tier: 'town', population: 300, config: { _fortuneLawVersion: 3 }, institutions: [{ name: 'Granary', category: 'Economy', desc: 'Grain in, grain out.' }],
       powerStructure: { governingName: 'Merchants', government: 'Merchant oligarchy', seat: seatRow,
         factions: [{ faction: 'Merchants', category: 'economy', power: 60, desc: 'They buy and sell.', isGoverning: true }, { faction: 'Religion', category: 'religious', power: 40, desc: 'They keep the feasts.' }] } });
     const { container } = render(<Live start="powers" />);
@@ -202,5 +212,8 @@ describe('the names a Save adds and removes', () => {
     await closed(container);
     expect(picked()).toEqual(expect.arrayContaining([{ kind: 'ruler', added: ['religion'], removed: ['merchants'] }]));
     expect(picked().filter((e) => e.kind === 'government')).toEqual([{ kind: 'government', added: [nameCode(name)], removed: ['merchant_oligarchy'] }]);
+    await waitFor(() => expect(measured()).toHaveLength(1), { timeout: 60_000 });
+    expect(measured()[0]).toMatchObject(standing());
+    expect(measured()[0]).toMatchObject({ lead: 'far' });
   }, 60_000);
 });

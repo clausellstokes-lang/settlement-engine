@@ -1,3 +1,4 @@
+import { rowOfSave } from '../../store/lastChangeReads.js';
 import { catalogIdForName } from '../../data/institutionalCatalog.js';
 import { ALL_GOVERNMENT_NAMES, CRISIS_ROWS, OLD_GOVERNMENT_NAMES } from '../../data/governmentGrid.js';
 import { BASE_POWER_RENAMES, BASE_POWER_WORDS } from '../../data/basePowerNames.js';
@@ -50,5 +51,13 @@ export function countPicked(before, changes) {
       else if (c?.kind === 'choose-government' || c?.kind === 'rename-government') by.government = { added: [c.kind === 'choose-government' ? PICKED_CODE.government(c.name) : OTHER], removed: [PICKED_CODE.government(governmentNameOf(before))] };
     }
     for (const [kind, { added, removed }] of Object.entries(by)) pickedNames(/** @type {any} */ (kind), added, removed, before);
+  } catch { /* counting never stands in a Save's way */ }
+}
+
+/** A settlement measured as it stands after a Save that changed it. Never throws and holds nothing back. @param {any} state the store's, after the Save @param {unknown} saveId */
+export function measureSaved(state, saveId) {
+  try {
+    const settlement = rowOfSave(state, saveId)?.settlement;
+    if (settlement) import('../../lib/balanceCodes.js').then(({ measured }) => measured('changed', settlement)).catch(() => {});
   } catch { /* counting never stands in a Save's way */ }
 }

@@ -283,6 +283,8 @@ Since `EVENTS_REV` 16 it holds `suggestions_seen` and `names_picked` (what peopl
 lines and of the catalogue, in codes alone), and `generation_completed` says which fields were chosen by hand.
 Since `EVENTS_REV` 17 it holds `place_changed` (a saved change of a settlement's name, size, number of people, terrain,
 trade route, regional threat or resources: which parts, and what was chosen, in codes alone).
+Since `EVENTS_REV` 18 it holds `settlement_measured` (how a settlement stands when it is forged and after each Save that changes it:
+its prices, what is stopped or short, its health, its powers; every value a code of a closed list, shares and counts as bands).
 
 - **58 new events** (+ 6 existing with extended props, + typed `edit_events` rows on the research plane).
 - Research-class events: exactly 3 — `world_stressor_transitions`,

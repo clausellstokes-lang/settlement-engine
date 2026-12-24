@@ -1,21 +1,23 @@
 /**
  * forgedCrisesEvent.test.js: what generation_completed says of the crises of a new settlement. It names kinds of the site's own closed
  * list and nothing else; a settlement without one says an empty list; and no choice is said by a word outside
- * its list. The real action and the real pipeline run on a real store.
+ * its list. Beside it one settlement_measured for each forge, and none for a sample. The real action and the real pipeline run on a real store.
  */
 import { describe, test, expect, vi, beforeEach } from 'vitest';
 import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
 
-const H = vi.hoisted(() => ({ /** @type {any[]} */ sent: [] }));
+const H = vi.hoisted(() => ({ /** @type {any[]} */ sent: [], /** @type {any[]} */ measured: [] }));
 vi.mock('../../src/lib/analytics.js', async (real) => {
   const all = /** @type {any} */ (await real());
-  return { ...all, track: (/** @type {string} */ event, /** @type {any} */ props) => { if (event === all.EVENTS.GENERATION_COMPLETED) H.sent.push(props); } };
+  return { ...all, track: (/** @type {string} */ event, /** @type {any} */ props) => { if (event === all.EVENTS.GENERATION_COMPLETED) H.sent.push(props); if (event === all.EVENTS.SETTLEMENT_MEASURED) H.measured.push(props); } };
 });
 
 import { createSettlementSlice } from '../../src/store/settlementSlice.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { CRISIS_KINDS } from '../../src/domain/facts/crisisKind.js';
+import { FORTUNE_LAW_CONFIG_KEY, GOODS_ACCOUNT_LAW_VERSION } from '../../src/domain/fortune/fortuneLaw.js';
+import { balanceOf } from '../../src/lib/balanceCodes.js';
 
 const stub = (config, more) => () => ({
   auth: { user: null, tier: 'free', loading: false },
@@ -30,11 +32,11 @@ async function forge(config, more = {}, options = undefined) {
   const store = create(immer((...a) => ({ ...stub(config, more)(), ...createSettlementSlice(...a) })));
   const settlement = await store.getState().generateSettlement('crises-of-a-forge-1', options);
   await vi.waitFor(() => expect(H.sent).toHaveLength(1), { timeout: 20_000 });
-  return { types: [settlement.stressors || []].flat().map((s) => s.type), crises: H.sent[0].crises, event: H.sent[0] };
+  return { settlement, types: [settlement.stressors || []].flat().map((s) => s.type), crises: H.sent[0].crises, event: H.sent[0] };
 }
 
 describe('the crises of a new settlement in generation_completed', () => {
-  beforeEach(() => { H.sent.length = 0; });
+  beforeEach(() => { H.sent.length = 0; H.measured.length = 0; });
 
   test('each kind once, by its code', async () => {
     const { types, crises } = await forge({ selectedStresses: ['famine', 'under_siege'] });
@@ -82,5 +84,14 @@ describe('the crises of a new settlement in generation_completed', () => {
     const { event } = await forge({ ...DEFAULT_CONFIG }, {}, { intent: 'sampleFork', config: { settType: 'town', culture: 'norse' } });
     expect(event).toMatchObject({ tier: 'town', sample: true });
     expect(event.chosen).toBeUndefined(); // anchored: the event itself is found above
+  });
+
+  test('how a new settlement stands is sent once for each forge, as it is handed back, and not for a sample', async () => {
+    const lawful = { [FORTUNE_LAW_CONFIG_KEY]: GOODS_ACCOUNT_LAW_VERSION };
+    await forge({ ...DEFAULT_CONFIG }, {}, { intent: 'sampleFork', config: { settType: 'town', culture: 'norse', ...lawful } });
+    H.sent.length = 0;
+    const { settlement } = await forge({ ...DEFAULT_CONFIG, settType: 'town', selectedStressesRandom: false, selectedStresses: ['famine'], ...lawful });
+    await vi.waitFor(() => expect(H.measured.length).toBeGreaterThan(0), { timeout: 20_000 });
+    expect(H.measured).toEqual([expect.objectContaining({ moment: 'forged', size: 'town', crises: ['famine'], ...balanceOf(settlement) })]);
   });
 });

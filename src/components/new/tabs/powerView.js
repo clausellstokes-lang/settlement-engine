@@ -19,7 +19,7 @@
  */
 import { orderByGroup, orderByName } from '../../../design/organic/lookOrder.js';
 import { headIn } from '../../../design/organic/deviceChoices.js';
-import { backingArchetypeOf } from '../../../domain/dossier/powerSupport.js';
+import { CRAFT_SAID, kindOnPageOf } from '../../../domain/dossier/powerSupport.js';
 import { institutionHouseLabelShownIn } from '../../../domain/display/institutionDisplayNameShown.js';
 
 // ── 1 · PowerTab :: CAPTURE, its labels ──
@@ -54,7 +54,7 @@ const KIND_SAID_BY = Object.freeze({
   merchant: /merchant|trade|commerc|market|grain holders/i,
   arcane: /arcane|mage|wizard|sorcer|alchem/i,
   noble: /nobl|nobil|gentry|peerage|highborn|aristocra|feudal|landed|manor/i,
-  craft: /artisan|craft|maker/i,
+  craft: CRAFT_SAID,
   criminal: /crime|criminal|thie|smuggl|assassin|underworld|cartel/i,
 });
 /**
@@ -66,8 +66,8 @@ const KIND_SAID_BY = Object.freeze({
  */
 export function kindWordOf(name, chip, row = null) {
   const printed = String(name ?? '');
-  const craft = chip === 'merchant' && (KIND_SAID_BY.craft.test(printed) || (!!row && backingArchetypeOf(/** @type {any} */ (row)) === 'craft'));
-  const kind = craft ? 'craft' : chip;
+  // a power of the crafts is never a Merchant
+  const kind = kindOnPageOf(printed, chip, /** @type {any} */ (row));
   if (!Object.hasOwn(KIND_SAID_BY, kind) || KIND_SAID_BY[kind].test(printed)) return '';
   return archetypeLabelOf(kind);
 }

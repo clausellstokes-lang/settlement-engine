@@ -862,3 +862,13 @@ export function institutionBackers(settlement) {
   }
   return byInstitution;
 }
+
+/** What a power of the crafts is named by, where no verdict is stored. */
+export const CRAFT_SAID = /artisan|craft|maker/i;
+/**
+ * A power's kind as the Power page says it: a power of the crafts is a Craft and never a Merchant (row 1080), by its name, and, on the
+ * maker's own page alone, by the row's stored verdict.
+ * @param {string} name as printed @param {string} chip the archetype the page reads @param {SupportFaction | null} [row] the row, on the maker's own page
+ * @returns {string}
+ */
+export const kindOnPageOf = (name, chip, row = null) => (chip === 'merchant' && (CRAFT_SAID.test(name) || (!!row && backingArchetypeOf(row) === 'craft')) ? 'craft' : chip);
