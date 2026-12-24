@@ -9,6 +9,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 vi.mock('../../src/lib/supabase.js', () => ({ supabase: {}, isConfigured: false }));
 
 import { useStore } from '../../src/store/index.js';
+import '../../src/domain/powerNameHidden.js'; // the Institutions page brings the reading; this file does it in the page's place
 
 const TOWN = () => ({
   name: 'Orderby', tier: 'village', population: 300,

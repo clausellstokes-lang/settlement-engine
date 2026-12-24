@@ -8,12 +8,12 @@
  */
 
 import { supabase, isConfigured } from './supabase.js';
-import {
-  admitCampaignContentBinding,
-} from '../domain/content/campaignContentBinding.js';
-import {
-  admitCampaignContentBindingHistory,
-} from '../domain/content/campaignContentBindingHistory.js';
+// The check of a campaign's content binding comes with the road that reads a campaign (`campaignBindingDoor.js`): this file is on the
+// first page, for the store sends and deletes through it, and the check is not.
+import { campaignBindingCheck } from '../domain/content/campaignBindingDoor.js';
+/** Brings the check, for a road that may wait. */
+const campaignBindingCheckReady = () => import('../domain/content/campaignBindingCheck.js');
+
 import { withLocalAuthorityLock } from './localAuthorityMutex.js';
 
 const LOCAL_KEY = 'sf_campaigns';
@@ -191,7 +191,7 @@ export function admitCampaignEntries(
 
     let admittedCampaign = campaign;
     if (campaign.contentBinding != null) {
-      const contentAdmission = admitCampaignContentBinding(campaign.contentBinding);
+      const contentAdmission = campaignBindingCheck().admitBinding(campaign.contentBinding);
       if (!contentAdmission.ok) {
         diagnostics.push(campaignRejection(
           index,
@@ -206,7 +206,7 @@ export function admitCampaignEntries(
       };
     }
     if (campaign.contentBindingHistory != null) {
-      const historyAdmission = admitCampaignContentBindingHistory(
+      const historyAdmission = campaignBindingCheck().admitHistory(
         campaign.contentBindingHistory,
       );
       if (!historyAdmission.ok) {
@@ -493,7 +493,7 @@ async function supabaseList() {
     .from('saved_maps')
     .select('id, name, map_seed, map_data, burg_settlement_map, supply_chain_config, access_state, inactive_reason, inactive_since, retention_expires_at, created_at, updated_at')
     .order('updated_at', { ascending: false });
-  if (error) throw error;
+  if (error) throw error; await campaignBindingCheckReady();
   const admitted = admitSupabaseCampaignRows(data || []);
   lastCampaignAdmissionDiagnostics.set('cloud', admitted.diagnostics);
   return admitted.entries;
@@ -702,11 +702,11 @@ async function supabaseDelete(id, expectedOwnerId = 'anon', isSessionCurrent = n
 }
 
 async function localList(ownerId = 'anon') {
-  return localLoad(ownerId);
+  await campaignBindingCheckReady(); return localLoad(ownerId);
 }
 
 async function localUpsert(campaign, ownerId = 'anon', isSessionCurrent = null) {
-  assertCampaignSessionCurrent(ownerId, isSessionCurrent, ownerId);
+  await campaignBindingCheckReady(); assertCampaignSessionCurrent(ownerId, isSessionCurrent, ownerId);
   const campaigns = localLoad(ownerId);
   const idx = campaigns.findIndex(item => String(item.id) === String(campaign.id));
   const next = { ...campaign, updatedAt: campaign.updatedAt || new Date().toISOString() };
@@ -724,7 +724,7 @@ async function localCompareAndSwapContentBinding(
 ) {
   const {
     applyLocalCampaignContentBindingCas,
-  } = await import('./campaignContentBindingCas.js');
+  } = await import('./campaignContentBindingCas.js'); await campaignBindingCheckReady();
   assertCampaignSessionCurrent(ownerId, isSessionCurrent, ownerId);
   const result = await withLocalAuthorityLock(
     'campaign-cache',
@@ -750,7 +750,7 @@ async function localWriteAll(campaigns, ownerId = 'anon', isSessionCurrent = nul
 }
 
 async function localDelete(id, ownerId = 'anon', isSessionCurrent = null) {
-  assertCampaignSessionCurrent(ownerId, isSessionCurrent, ownerId);
+  await campaignBindingCheckReady(); assertCampaignSessionCurrent(ownerId, isSessionCurrent, ownerId);
   localWrite(localLoad(ownerId).filter(campaign => String(campaign.id) !== String(id)), ownerId);
 }
 

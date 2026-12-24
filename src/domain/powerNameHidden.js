@@ -10,7 +10,7 @@
  * A LEAF beside the held-name leaf: the name is read through `rulingPower.js :: nameOf`, the one accessor. It is no matcher
  * of the cascade's and rewrites nothing.
  */
-import { nameOf } from './rulingPower.js';
+import { nameOf } from './rulingPower.js'; import { layHiddenNameReading } from './hiddenNameDoor.js';
 import { foldCase } from './display/caseFold.js'; // F3 (fold): the veil's case fold, read beside this leaf's own; from its leaf, never through the veil (the first load reads this file)
 
 /**
@@ -35,3 +35,5 @@ export function readsAsHiddenPowerName(settlement, own, asked, fold = (t) => t.t
     return !!label && label !== mine && read(label).some((r, i) => !!r && r === want[i]);
   });
 }
+
+layHiddenNameReading(readsAsHiddenPowerName); // the store asks it there: this file is not on the first page

@@ -424,7 +424,7 @@ import PartMarks from '../../editKit/PartMarks.jsx'; import { useEditKit } from 
 import AddMark from '../../townPages/AddMark.jsx'; import { TOWN_PAGE_WORDS } from '../../../copy/townPages.js'; // TOWN PAGES 1: the plus that opens the institutions' adding page (Edit mode, the maker's own page alone); at the end of the file, so no cited line moves
 import { printedGroupingOf } from '../../../data/categoryVocabulary.js'; // SPELLING 3 (J): the stored category printed through the one map; the stored word, its keys and comparisons stay
 import BacksQuill, { useBacksQuillShown } from '../../townPages/BacksQuill.jsx'; // TOWN SECOND 4, STEP 6: the Backs line's quill opens the house's page through the town's door; at the end of the file, so no cited line moves
-import { backsLineHoldsHidden } from '../../../domain/dossier/powerSupport.js'; // TOWN SECOND 4, STEP 6: the old inline editors' write passes the hidden powers' refusal; at the end of the file, so no cited line moves
+import { backsLineHoldsHidden } from '../../../domain/dossier/powerSupport.js'; import '../../../domain/powerNameHidden.js'; /* the reading the store asks before it writes a backs line */ // TOWN SECOND 4, STEP 6: the old inline editors' write passes the hidden powers' refusal; at the end of the file, so no cited line moves
 import { goodsNeeding, defenceKindOf } from '../../../domain/display/houseWork.js'; // LINKS 2, point B; at the end of the file, so no cited line moves
 import { townPrinted } from '../../../domain/display/townPrinted.js'; // the mark turns as it is printed; at the end of the file, so no cited line moves
 import { thorpePrinted } from '../../../domain/display/thorpePrinted.js'; // row 1463: the smallest size's word as printed

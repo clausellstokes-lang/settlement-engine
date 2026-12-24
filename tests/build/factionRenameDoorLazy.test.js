@@ -54,8 +54,9 @@ const DOOR = 'Rename this power';
 // note says "Commit it from the Change Dock.", so that literal is in BOTH
 // modules and the separation assertion below would red on its own copy. Picking
 // a fingerprint the other module cannot legitimately contain is the whole skill
-// of this test shape.
-const WORKBENCH_BODY = 'Undo last batch';
+// of this test shape. Re-keyed BY IDENTITY (2026-12-24): "Undo last batch" left the Workbench
+// with the old snapshots (Versions holds what stood before); this line of the same body stays.
+const WORKBENCH_BODY = 'An institution serving this settlement.';
 
 function staticImportSpecifiers(code) {
   const specs = new Set();

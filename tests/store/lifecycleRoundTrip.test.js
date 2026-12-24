@@ -84,7 +84,7 @@ vi.mock('../../src/lib/supabase.js', () => ({
 }
 
 import { saves } from '../../src/lib/saves.js';
-import { campaigns as campaignService } from '../../src/lib/campaigns.js';
+import { campaigns as campaignService } from '../../src/lib/campaigns.js'; import '../../src/domain/content/campaignBindingCheck.js'; // the site's load brings the check first (campaignHydration.js)
 import { migrateCampaign, createCampaignSlice } from '../../src/store/campaignSlice.js';
 import { createSettlementSlice } from '../../src/store/settlementSlice.js';
 import { createCampaignRegionalSlice } from '../../src/store/campaignRegionalSlice.js';

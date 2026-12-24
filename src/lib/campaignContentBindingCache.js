@@ -13,7 +13,7 @@ import {
 import {
   admitCampaignContentBindingHistory,
 } from '../domain/content/campaignContentBindingHistory.js';
-import { withLocalAuthorityLock } from './localAuthorityMutex.js';
+import { withLocalAuthorityLock } from './localAuthorityMutex.js'; import '../domain/content/campaignBindingCheck.js'; // it reads the kept campaigns through lib/campaigns.js
 
 /**
  * @typedef {Record<string, unknown>} CachedCampaign
