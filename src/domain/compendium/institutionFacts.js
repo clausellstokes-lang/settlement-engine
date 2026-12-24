@@ -22,6 +22,7 @@ import { backingRowFor } from '../../data/institutionBacking.js';
 import { INSTITUTION_SERVICES } from '../../data/institutionServices.js';
 import { getBaseChance } from '../../generators/institutionProbability.js';
 import { alternativesPrinted, institutionSupply } from '../supply/institutionSupply.js';
+import { compareCodepoint } from '../deterministicSort.js';
 
 /** lower-cased name -> the tier the catalogue places it at (first placement wins). */
 const TIER_BY_NAME = new Map();
@@ -57,6 +58,13 @@ function priorityLifting(name, category, tier) {
     .sort((a, b) => b.lifted - a.lifted || Number(OWN_GROUP[b.word] === category) - Number(OWN_GROUP[a.word] === category));
   return best.lifted > chance({}) ? best.word : null;
 }
+
+/** A backer by the name the Compendium's "The powers" prints for it; military and arcane are their own names. @type {Readonly<Record<string, string>>} */
+const BACKER_NAMES = Object.freeze({
+  government: 'Elders and Officials', noble: 'Nobility', merchant: 'Merchants', religious: 'Religion', criminal: 'Organized Crime', craft: 'Artisans', military: 'Military', arcane: 'Arcane',
+});
+/** The powers a "Backs" line names, A to Z by the name printed. @param {ReadonlyArray<{ archetype: string }>} backing @returns {string[]} */
+export const backingNames = (backing) => backing.map((b) => BACKER_NAMES[b.archetype] ?? b.archetype).sort(compareCodepoint);
 
 /**
  * @typedef {Object} InstitutionFacts

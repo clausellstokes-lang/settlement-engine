@@ -52,12 +52,12 @@ import { powerLabelOf } from '../factions/powerBands.js';
  * @type {Readonly<Record<string, string>>}
  */
 export const PROSPERITY_READINGS = Object.freeze({
-  Struggling:  'Chronically short. Basic needs are met unevenly and any shock is felt at once.',
-  Poor:        'Getting by. Essentials are covered but there is no surplus to build with or trade on.',
+  Struggling:  'Basic needs are met unevenly, and any shock is felt at once. A siege or a famine brings any settlement down to this.',
+  Poor:        'Getting by. Little is left to build with.',
   Moderate:    'Steady and ordinary. The settlement supports itself with a thin margin to spare.',
   Comfortable: 'Reliable surplus. Trade and craft carry it well past subsistence, and reserves exist.',
   Prosperous:  'Visibly well off. Surplus funds its institutions and defences across a broad web of trade.',
-  Wealthy:     'Abundant. The settlement commands wide trade and reserves deep enough to outlast most crises.',
+  Wealthy:     'Abundant. The settlement commands wide trade and has coin to spare.',
 });
 
 /** The base only an isolated thorp or hamlet is reckoned from: the label it prints is Struggling or Poor (`prosperity.js :: labelFromBase`). */
@@ -90,9 +90,9 @@ const PRIORITY_LEVELS = Object.freeze(PRIORITY_BANDS.map((band) => Object.freeze
  */
 const CHAIN_STATUS_LEVELS = Object.freeze([
   { name: 'Magically sustained', reading: 'Magic makes up for what the chain lacks.' },
-  { name: 'Running',             reading: 'The chain has all it needs.' },
+  { name: 'Running',             reading: 'The chain has enough of what it needs.' },
   { name: 'Short of a good',     reading: 'The chain has some of the good it needs, but too little.' },
-  { name: 'Stopped for lack of a good', reading: 'The chain has none of the good it needs, so no work is done.' },
+  { name: 'Stopped for lack of a good', reading: 'The chain has next to none of the good it needs, so no work is done.' },
   { name: 'Trade dependent',     reading: 'The chain works on a good that comes mostly from outside.' },
   { name: 'Transit',             reading: 'The goods pass through the settlement and are not made here.' },
 ]);
@@ -160,7 +160,7 @@ const FOOD_SECURITY_LEVELS = Object.freeze([
   { name: 'Pressured',        reading: 'Up to 15% of its food is missing, even with what is brought in. A bad season would bite.' },
   { name: 'Import-dependent', reading: 'Up to 40% of its food is missing. It needs more from outside than it gets.' },
   { name: 'Deficit',          reading: 'More than 40% of its food is missing, or more than 15% where nothing can be brought in. It cannot feed its people.' },
-  { name: 'Active famine',    reading: 'Food has failed outright.' },
+  { name: 'Active famine',    reading: 'Its largest source of food has failed.' },
 ]);
 
 /**
@@ -205,6 +205,48 @@ const DEFENSE_READINESS_LEVELS = Object.freeze([
   { name: 'Very weak', reading: 'As good as uncovered.' },
 ]);
 
+/**
+ * The words a Power page puts on the powers that might take the seat (domain/rulingPowerCoup.js, dossier/powerStrata.js).
+ * @type {ReadonlyArray<BandLevel>}
+ */
+const CONTENDER_LEVELS = Object.freeze([
+  { name: 'Contender',     reading: 'It might take the seat, and nothing binds it to the power that rules.' },
+  { name: 'Could contend', reading: 'It might take the seat too, but it is bound to the power that rules, works with it or stands under it.' },
+]);
+
+/**
+ * How far a resource is worked, as the Resources page marks it (generators/resourceGenerator.js, display/validationOnPage.js).
+ * @type {ReadonlyArray<BandLevel>}
+ */
+const RESOURCE_EXPLOITATION_LEVELS = Object.freeze([
+  { name: 'Unexploited',         reading: 'Nobody here works the resource.' },
+  { name: 'Partially exploited', reading: 'The resource is worked, but more could be made of it.' },
+  { name: 'Fully exploited',     reading: 'The institutions here make all they can of the resource.' },
+  { name: 'Failed this year',    reading: 'The source of food that failed in the famine.' },
+]);
+
+/**
+ * Four rows of a settlement's Magic page (domain/magicProfile.js).
+ * @type {ReadonlyArray<BandLevel>}
+ */
+const MAGIC_ROW_LEVELS = Object.freeze([
+  { name: 'Availability', reading: 'How easy magic is to come by.' },
+  { name: 'Control',      reading: 'Who oversees magic. “Guild” is a great power of mages, “Divided” each institution of magic by itself, and “None” nobody.' },
+  { name: 'Religion',     reading: 'How the faith here looks on magic.' },
+  { name: 'Risk',         reading: 'How dangerous magic is.' },
+]);
+
+/**
+ * Reliance on magic, as the Overview, Foundations and Magic pages print it (domain/magicReliance.js).
+ * @type {ReadonlyArray<BandLevel>}
+ */
+const MAGIC_RELIANCE_LEVELS = Object.freeze([
+  { name: 'None',        reading: 'No mage works here, and nothing depends on magic.' },
+  { name: 'Present',     reading: 'Somebody works magic, but nothing depends on it.' },
+  { name: 'Relied upon', reading: 'Something depends on magic, such as the magical services or part of the food.' },
+  { name: 'Integral',    reading: 'Somebody works magic, and more depends on it than their own services. Where the magic level is High, any one thing is enough.' },
+]);
+
 /** The least share, in whole points, that carries a word: read from the one ladder of the engine (factions/powerBands.js). @param {string} word */
 const leastShareOf = (word) => Array.from({ length: 101 }, (_, share) => share).find((share) => powerLabelOf(share) === word);
 /**
@@ -229,15 +271,17 @@ const POWER_STRENGTH_LEVELS = Object.freeze([
  */
 const LADDER_META = Object.freeze([
   { id: 'prosperity', concept: 'Prosperity', tab: 'economy', anchor: 'economy',
-    blurb: 'How well off a settlement is. It is not set by hand: it follows from the trade route, the Economy priority, what the settlement sells and what it lacks, food, safety, and any crisis.' },
+    blurb: 'How well off a settlement is. It is not set by hand: it follows from the trade route, the regional threat, what the settlement sells and what it lacks, food, crime, and most crises. The Economy, Magic and Military priorities count too.' },
   { id: 'priority', concept: 'Priorities', tab: 'power', anchor: 'class-priorities', levels: PRIORITY_LEVELS,
     blurb: 'The five priorities (economy, military, magic, religion, and crime) run from 5 to 95. Each says how much that side of life shapes a settlement. Magic also sets how much magic there is in the world.' },
   { id: 'chain-status', concept: 'Supply chains', tab: 'economy', anchor: 'economy', levels: CHAIN_STATUS_LEVELS,
-    blurb: 'Most supply chains on a settlement’s Economics page carry one of these words. Where a crisis has stopped or curtailed one, the page says that instead.' },
+    blurb: 'Most supply chains on a settlement’s Economics page carry one of these words. Where a crisis has stopped or curtailed one, or made its goods scarce, the page says that instead.' },
   { id: 'coherence', concept: 'Outlook', tab: 'economy', anchor: 'economy', levels: OUTLOOK_LEVELS,
     blurb: 'Whether a settlement can survive as it stands. Its Outlook page gives the reasons.' },
   { id: 'food-security', concept: 'Food security', tab: 'economy', anchor: 'economy', levels: FOOD_SECURITY_LEVELS,
     blurb: 'How well a settlement is fed: what it grows, what it brings in and what magic adds, against what it needs. A famine or a severe shortage holds prosperity down, however strong the trade.' },
+  { id: 'resource-exploitation', concept: 'Resource exploitation', tab: 'economy', anchor: 'economy', levels: RESOURCE_EXPLOITATION_LEVELS,
+    blurb: 'How far a settlement works each of its resources.' },
   { id: 'stability', concept: 'Health', tab: 'stress', anchor: 'stress', category: 'stability-band',
     blurb: 'In the Library every settlement has one word for its health. It weighs five things: crime, prosperity, the ruler’s legitimacy, defence against the dangers of the region, and food. The weakest counts most. A crisis lowers it, and no settlement in a crisis is Stable.' },
   { id: 'strain', concept: 'Foundations', tab: 'stress', anchor: 'stress', category: 'strain-band',
@@ -247,7 +291,7 @@ const LADDER_META = Object.freeze([
   { id: 'magnitude', concept: 'Grain relief', tab: 'stress', anchor: 'stress', category: 'magnitude',
     blurb: 'How much of its spare grain a settlement sends when you have it help a neighbour.' },
   { id: 'safety', concept: 'Safety', tab: 'stress', anchor: 'stress', levels: SAFETY_LEVELS,
-    blurb: 'How safe daily life is: how strong the law is against the criminals. In a crisis the word can be the crisis’s own, such as Tense or Quarantined.' },
+    blurb: 'How safe daily life is: how strong the law is against the criminals. In a crisis the word can be the crisis’s own, such as Tense or Quarantined. Where the garrison keeps order and takes its own cut for it, the word is Controlled.' },
   { id: 'defense-readiness', concept: 'Defence', tab: 'stress', anchor: 'stress', levels: DEFENSE_READINESS_LEVELS,
     blurb: 'How ready a settlement is for each of five threats: beasts and monsters, invasion and war, internal security, economic survival, and disasters and famine.' },
   { id: 'legitimacy', concept: 'Public legitimacy', tab: 'power', anchor: 'power', levels: LEGITIMACY_LEVELS,
@@ -255,13 +299,19 @@ const LADDER_META = Object.freeze([
   { id: 'capture', concept: 'Crime and the hall', tab: 'power', anchor: 'power', category: 'capture-rung',
     blurb: 'How far criminals have a hold on whoever rules.' },
   { id: 'power-strength', concept: 'How strong a power is', tab: 'power', anchor: 'class-how-strong-a-power-is', levels: POWER_STRENGTH_LEVELS,
-    blurb: 'The word beside each power on a settlement’s Power page. It follows from the power’s share, which stands there as a percentage.' },
+    blurb: 'On a settlement’s Power page the power in the seat and its contenders carry one of these words. It follows from the power’s share, which stands there as a percentage.' },
+  { id: 'contenders', concept: 'The seat and its contenders', tab: 'power', anchor: 'class-the-seat-and-its-contenders', levels: CONTENDER_LEVELS,
+    blurb: 'The power that rules a settlement and up to three others that might take its place, as its Power page shows them. Organized Crime is never among the three.' },
   { id: 'pantheon-rank', concept: 'A god’s rank', tab: 'arcane', anchor: 'faith', levels: PANTHEON_RANK_LEVELS,
     blurb: 'It rises and falls with the number of settlements that have the god as their patron.' },
   { id: 'magic-level', concept: 'Magic level', tab: 'arcane', anchor: 'magic', levels: MAGIC_LEVEL_LEVELS,
     blurb: 'How much magic there is in the world. It follows from the Magic priority, and shapes how easy magic is to come by, what the law says of it, and its risk.' },
+  { id: 'magic-rows', concept: 'Magic in a settlement', tab: 'arcane', anchor: 'magic', levels: MAGIC_ROW_LEVELS,
+    blurb: 'Four rows of a settlement’s Magic page.' },
   { id: 'magic-legality', concept: 'Magic legality', tab: 'arcane', anchor: 'magic', levels: MAGIC_LEGALITY_LEVELS,
     blurb: 'How the law treats magic. The more magic there is, the looser the law; a strong temple makes it stricter, and strong mages looser.' },
+  { id: 'magic-reliance', concept: 'Reliance on magic', tab: 'arcane', anchor: 'magic', levels: MAGIC_RELIANCE_LEVELS,
+    blurb: 'How much in a settlement would fail without magic.' },
 ]);
 
 /**

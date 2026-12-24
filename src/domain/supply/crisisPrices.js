@@ -82,4 +82,4 @@ const partInWords = (/** @type {number} */ part) => {
 };
 /** What the resources of the land give, the two figures from the goods table. @param {{ rich: number, spent: number }} [yields] @returns {string} */
 export const landYieldText = ({ rich, spent } = GOODS_NUMBERS.yields) =>
-  `What the land around a settlement gives. An abundant resource gives ${partInWords(rich)}. A depleted one gives ${partInWords(spent)}, and nothing of it is sold.`;
+  `What the land around a settlement gives. An abundant resource gives ${partInWords(rich)} as an ordinary one; a depleted one gives at most ${partInWords(spent)} as much, and nothing of it is sold.`;

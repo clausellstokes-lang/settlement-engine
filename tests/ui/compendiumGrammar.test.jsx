@@ -236,6 +236,8 @@ describe('the Institutions section in the sample\'s form', () => {
         come: ['inst-sage-s-quarter', 'inst-glassblower', 'inst-glassmakers', 'inst-printing-house', 'inst-smelter', 'inst-carriers-hiring-hall', 'inst-mine', 'inst-mine-open-cast', 'inst-major-monasteries-5-10', 'inst-multiple-monasteries', 'inst-monastery-or-friary'] },
       farm: { gone: [],
         come: ['inst-common-grazing-land', 'inst-shepherd', 'inst-shepherd-collective'] },
+      // two lines that named a village are said for the settlement
+      Village: { gone: ['inst-underground-network', 'inst-multiple-water-sources'], come: [] },
     };
     for (const [q, { gone, come }] of Object.entries(MOVED)) {
       for (const id of gone) expect(pinned[q], `${q}: ${id}`).toContain(id);
@@ -450,8 +452,8 @@ describe('the Economy section on the Institutions page\'s pattern', () => {
 
   it('under a search, shows the classes the page showed before its rebuild, each whole, its counts equal to its rows', () => {
     const before = {
-      trade: ['Exports and imports', 'Food security', 'Prosperity', 'Resources', 'Supply chains'],
-      food: ['Exports and imports', 'Food security', 'Prosperity', 'Resources'],
+      trade: ['Exports and imports', 'Food security', 'Goods and services', 'Prosperity', 'Resources', 'Supply chains'],
+      food: ['Exports and imports', 'Food security', 'Prosperity', 'Resource exploitation', 'Resources'],
       chain: ['Supply chains'],
       surplus: ['Food security', 'Prosperity'],
       stock: ['Resources'], // livestock
@@ -536,7 +538,7 @@ describe('the Powers section on the Institutions page\'s pattern', () => {
     });
     expect(heads[CLASSES.indexOf('The powers')].id).toBe('factions');
     expect(root.querySelector('[id="power"]').parentElement.querySelector('h2').textContent).toBe('Crime and the hall');
-    expect(root.querySelector('.sg-prose p')?.textContent).toBe('A power\u2019s strength comes from the institutions that back it. It rises or falls with how the people see whoever rules, and a little with how well its own people stand together.');
+    expect(root.querySelector('.sg-prose p')?.textContent).toBe('A power\u2019s strength comes from the institutions that back it. It rises or falls with how the people see whoever rules, and a little with how well its own people stand together. In most crises some institutions turn part of their backing to another power, such as the Military in a siege.');
     expect(root.querySelector('.cx-filters'), 'row 1388: the row of buttons is gone').toBeNull();
     expect(ownInlineBreaches(root)).toEqual([]);
   });
@@ -559,9 +561,9 @@ describe('the Powers section on the Institutions page\'s pattern', () => {
 
   it('under a search, shows the rows that hold the word, each roll in its order, open, its counts equal to its rows', () => {
     const before = {
-      trade: ['Criminal haven', 'Devout community', 'Mage city', 'Merchants\u2019 haven', 'Mining colony', 'Safe province capital', 'Trade crossroads', 'Merchants', 'Commercial Complicity', 'Magic fills the void', 'Merchant army', 'Merchant-criminal blur', 'State crime', 'Theocratic economy'],
+      trade: ['Criminal haven', 'Devout community', 'Mage city', 'Merchants\u2019 haven', 'Mining colony', 'Safe province capital', 'Trade crossroads', 'Merchants', 'Commercial complicity', 'Magic fills the void', 'Merchant army', 'Merchant-criminal blur', 'State crime', 'Theocratic economy'],
       military: ['Very low', 'Low', 'Medium', 'High', 'Very high', 'Military fortress', 'Military', 'Military', 'Ordered'],
-      crime: ['Very low', 'Low', 'Medium', 'High', 'Very high', 'Criminal haven', 'Holy sanctuary', 'Lawless frontier', 'Not in criminal hands', 'Fighting the criminals', 'Living with the criminals', 'Partly in criminal hands', 'Run by the criminals', 'Organized Crime', 'Endorsed', 'Approved', 'Tolerated', 'Contested', 'Legitimacy crisis', 'Unstable', 'Arcane black market', 'Crime fills the vacuum', 'Merchant-criminal blur', 'Religious fraud', 'State crime'],
+      crime: ['Very low', 'Low', 'Medium', 'High', 'Very high', 'Criminal haven', 'Holy sanctuary', 'Lawless frontier', 'Not in criminal hands', 'Fighting the criminals', 'Living with the criminals', 'Partly in criminal hands', 'Run by the criminals', 'Organized Crime', 'Endorsed', 'Approved', 'Tolerated', 'Contested', 'Legitimacy crisis', 'Contender', 'Could contend', 'Unstable', 'Arcane black market', 'Crime fills the vacuum', 'Merchant-criminal blur', 'Religious fraud', 'State crime'],
       coup: ['Coup'],
       legitimacy: ['Endorsed', 'Approved', 'Tolerated', 'Contested', 'Legitimacy crisis'],
       faith: ['Beset by creatures', 'Besieged holdout', 'Crusader chapter', 'Devout community', 'Holy sanctuary', 'Merchants\u2019 haven', 'Religion', 'Crusader synthesis', 'Heresy suppression', 'Mage theocracy', 'Magic fills the void', 'Religious fraud', 'Secular brutalism', 'Theocratic economy'],
@@ -595,7 +597,7 @@ describe('the Magic and Religion section on the Institutions page\'s pattern', (
   const shownEl = (el) => { for (let e = el; e; e = e.parentElement) { if (e.style && e.style.display === 'none') return false; } return true; };
   const L = (id) => CD.bandLadders.find((l) => l.id === id);
   // Row 1367: the parts in an order that means something; what waits on a closed door (the gods) last.
-  const CLASSES = ['Magic level', 'Magic legality', 'What magic can make up for', 'Cultural tradition', 'Gods', 'A god’s rank'];
+  const CLASSES = ['Magic level', 'Magic in a settlement', 'Magic legality', 'Reliance on magic', 'Magical capability', 'What magic can make up for', 'Cultural tradition', 'Gods', 'A god’s rank'];
   const rowsUnder = (h) => [...h.parentElement.querySelectorAll('ul.cx-roll > li[data-filter-entry]')].filter(shownEl);
   const names = (h) => rowsUnder(h).map((li) => li.querySelector('.cx-name').textContent);
 
@@ -614,7 +616,7 @@ describe('the Magic and Religion section on the Institutions page\'s pattern', (
     expect(rowsUnder(magic)).toHaveLength(0);
     heads.forEach((h, i) => {
       const count = ix.querySelectorAll('.cx-ix')[i].querySelector('.cx-count');
-      if (h === magic) expect(count, h.textContent).toBeNull();
+      if (h === magic || h === by('Magical capability')) expect(count, h.textContent).toBeNull();
       else expect(count.textContent, h.textContent).toBe(String(rowsUnder(h).length));
     });
     expect(names(faith)).toEqual(CD.faith.axes.map((a) => a.label));
@@ -622,7 +624,7 @@ describe('the Magic and Religion section on the Institutions page\'s pattern', (
     const faithPs = [...faith.parentElement.querySelectorAll(':scope > p')];
     expect(faithPs).toHaveLength(1);
     expect(faithPs[0].textContent.startsWith(CD.faith.authorship), 'the authorship line').toBe(true);
-    ['pantheon-rank', 'magic-level', 'magic-legality'].forEach((id) => {
+    ['pantheon-rank', 'magic-level', 'magic-rows', 'magic-legality', 'magic-reliance'].forEach((id) => {
       const h = by(L(id).concept);
       expect(h.parentElement.querySelector('p').textContent, id).toBe(L(id).blurb);
       expect(rowsUnder(h).map((li) => [li.querySelector('.cx-name').textContent, li.querySelector('.cx-body').textContent]), id)
@@ -638,13 +640,15 @@ describe('the Magic and Religion section on the Institutions page\'s pattern', (
     const LEVEL = ['None', 'Low', 'Medium', 'High'];
     const LEGAL = ['Forbidden', 'Restricted', 'Regulated', 'Tolerated', 'Celebrated'];
     // RE-AIMED (rows 1358 to 1365): every value of the same query, against the words the page prints now.
-    const ALL = [...LEVEL, ...LEGAL];
+    const ROWS = ['Availability', 'Control', 'Religion', 'Risk'];
+    const RELIANCE = ['None', 'Present', 'Relied upon', 'Integral'];
+    const ALL = [...LEVEL, ...ROWS, ...LEGAL, ...RELIANCE];
     const RANKS = ['Cult', 'Minor', 'Major'];
     const before = {
       magic: [...ALL, ...RANKS],
-      faith: [],
-      law: [...ALL, 'Law', 'Temperament', ...RANKS],
-      religion: RANKS,
+      faith: ROWS,
+      law: [...LEVEL, ...LEGAL, 'Law', 'Temperament', ...RANKS],
+      religion: [...ROWS, ...RANKS],
       black: [],
       latin: ['Latin-inspired'],
       the: [...ALL, 'Law', ...RANKS],
@@ -684,8 +688,8 @@ describe('the Stress section on the Institutions page\'s pattern', () => {
     const root = c.querySelector('[data-compendium-filter-root]');
     const ix = root.querySelector('nav.sg-index');
     // LISTS 114: one run of parts A to Z by heading, the crises among them; no heading stands over the scales.
-    const CLASSES = orderByName(['Crises', ...LADDERS.map((l) => l.concept)], (w) => w);
-    expect(CLASSES).toEqual(['Crises', 'Defence', 'Foundations', 'Grain relief', 'Health', 'Safety', 'Severity']);
+    const CLASSES = orderByName(['Crises', 'Defensive posture', ...LADDERS.map((l) => l.concept)], (w) => w);
+    expect(CLASSES).toEqual(['Crises', 'Defence', 'Defensive posture', 'Foundations', 'Grain relief', 'Health', 'Safety', 'Severity']);
     expect([...ix.querySelectorAll('a')].map((a) => a.textContent)).toEqual(CLASSES);
     const targets = [...root.querySelectorAll('section > h2')];
     expect(targets.map((h) => h.textContent)).toEqual(CLASSES);
@@ -694,8 +698,8 @@ describe('the Stress section on the Institutions page\'s pattern', () => {
     const crises = by('Crises');
     expect(crises.id).toBe('stress');
     expect([...ix.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual(targets.map((h) => `#${h.id}`));
-    targets.forEach((h, i) => expect(ix.querySelectorAll('.cx-count')[i].textContent, h.textContent).toBe(String(rowsUnder(h).length)));
-    expect(crises.parentElement.querySelector(':scope > p').textContent).toBe('Crises make each other worse. When a settlement is both politically fractured and in famine, its powers fight over the food.');
+    targets.forEach((h, i) => expect(ix.querySelectorAll('.cx-ix')[i].querySelector('.cx-count')?.textContent ?? '0', h.textContent).toBe(String(rowsUnder(h).length)));
+    expect(crises.parentElement.querySelector(':scope > p').textContent).toBe('A settlement in two crises at once bears the losses of both.');
     expect(CRISES).toHaveLength(15);
     expect(rowsUnder(crises).map((li) => [li.querySelector('.cx-name').textContent, ...[...li.querySelectorAll('.cx-body p')].map((p) => p.textContent)]))
       .toEqual(CRISES.map((k) => [k.name, k.note, `At the table: ${k.table}`]));
