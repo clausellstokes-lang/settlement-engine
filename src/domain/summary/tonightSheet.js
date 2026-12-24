@@ -33,13 +33,13 @@ import { institutionDisplayNameShownIn } from '../display/institutionDisplayName
 import { foodWordPrinted } from '../display/townText.js'; import { FOOD_SECURITY_BANDS } from '../../data/bandLadders.js';
 import { STRESS_INSTITUTION_EFFECTS } from '../../data/stressInstitutionEffects.js'; import { heldCardLine } from '../../data/people/personMention.js'; // E8b: a crisis secret matched as drawn
 import { CRISIS_ROLE_LABEL, effectiveCastOf } from '../crisis/crisisCast.js';
-import { pickRendezvous } from '../../kernel/proseHash.js';
 import { crisisSummaryForSurface } from '../crisis/crisisSummaryVantage.js'; import { pickKeyOf } from '../display/pickKey.js';
 import { factsOf } from '../facts/factsOf.js';
 import { CRISIS_NOUN, LINE_ROLE_CLAUSE } from '../crisis/crisisHooks.js';
-import { powerNameInProse } from '../display/governanceAccount.js';
+import { CAST_WANTS, castWantFactsOf, castWantOf } from '../crisis/castWants.js';
+export { CAST_WANTS, castWantFactsOf, castWantOf };
 import { firstRankMembershipOf, powerOrderOf } from '../people/membership.js';
-import { isSeatVacant, keeperFormOf, seatKeeperOf } from '../people/seatKeeper.js';
+import { keeperFormOf, seatKeeperOf } from '../people/seatKeeper.js';
 
 /**
  * THE ONE COPY CONSTANT for the sheet, on every surface that prints it.
@@ -62,123 +62,6 @@ export const TONIGHT_COPY = Object.freeze({
   open: 'Open Tonight',
   close: 'Close Tonight',
 });
-
-/**
- * WHAT A CAST ROLE WANTS (lane RUNG2-F13, 2026-11-04; the chair's ruling on rung 2 §3c): a person
- * voiced from the crisis cast wants what the ROLE wants, read after "Wants to". An instigator's
- * want fits an instigator, never the want of the people answering the crisis ("identify the
- * infiltrator", soak1k-1805); the seat-holder's want stays the seat's (the NPC's own goal). One
- * line per person, the rendezvous of the person, the crisis and the role with each line's id (`castWantOf`): no draw.
- * ROUND THREE (the chair's ruling): these lines are voiced ONLY for a cast person whose card carries no goal of its own
- * (`castWantOf`); a person with a goal wants what their card says they want.
- */
-/** @typedef {{ id: string, text: string }} CastWant  a role's want, by its own id (tonight.castWants; point 121: written once, never renumbered) */
-export const CAST_WANTS = Object.freeze(/** @type {Record<string, ReadonlyArray<CastWant>>} */ ({
-  // SW-6 CRISIS-SURFACES (STYLE-RULINGS-2 B3, A·T3; W4 PEOPLE #40, granted by the chair 12:5x): the wants read
-  // the crisis's scarce good ({scarce}), its noun ({noun}) and the person's own house ({people}: "the people of
-  // the Elder Council"; {house}: "the Elder Council"), filled by `castWantOf`; the struck tic "thanked rather
-  // than blamed" is gone.
-  instigator: Object.freeze([
-    Object.freeze({ id: 'instigator.1', text: 'keep the pressure on until the seat gives way, and keep their own hand out of sight.' }),
-    Object.freeze({ id: 'instigator.2', text: 'use this crisis to take the seat for themselves.' }),
-    Object.freeze({ id: 'instigator.3', text: 'be the one people turn to when the seat fails.' }),
-  ]),
-  brunt: Object.freeze([
-    Object.freeze({ id: 'brunt.1', text: 'get {people} a fair share of {scarce} before it runs out.' }),
-    Object.freeze({ id: 'brunt.2', text: 'be heard by the seat before the {noun} takes what {people} have left.' }),
-    Object.freeze({ id: 'brunt.3', text: 'hold {people} together through the {noun}, and remember who helped.' }),
-  ]),
-  lever: Object.freeze([
-    Object.freeze({ id: 'lever.1', text: 'decide who gets the {scarce}, and not be blamed by those who go without.' }),
-    Object.freeze({ id: 'lever.2', text: 'keep {house} working through the {noun}, whatever it costs them.' }),
-    Object.freeze({ id: 'lever.3', text: 'share out the {scarce} without being crushed between those who want it.' }),
-  ]),
-  exploiter: Object.freeze([
-    Object.freeze({ id: 'exploiter.1', text: 'sell {scarce} dear while others go without.' }),
-    Object.freeze({ id: 'exploiter.2', text: 'come out of the {noun} richer than they went in, without anyone tracing how.' }),
-  ]),
-  defender: Object.freeze([
-    Object.freeze({ id: 'defender.1', text: 'hold the line through the {noun} with fewer hands than the line needs.' }),
-    Object.freeze({ id: 'defender.2', text: 'keep {house} standing long enough for someone else to end the {noun}.' }),
-  ]),
-}));
-
-/** What each natural kind makes scarce, in one plain noun (the kind is read; nothing else). */
-const SCARCE_OF_KIND = Object.freeze(/** @type {Record<string, string>} */ ({
-  famine: 'food', plague_onset: 'medicine', mass_migration: 'shelter', monster_pressure: 'guards',
-  under_siege: 'food', wartime: 'arms',
-}));
-
-/**
- * THE SCARCE GOOD IS ONE THE TOWN HAS (R2-CODE-B-12, the chair's ruling (c) on H1-3 / H2-16: r2r-thorp-5, "Wants to
- * decide who gets the guards" beside the sheet's own "Defence: No walls and no standing force."). Guards are given out
- * only where a force stands (a garrison, a watch, a militia or a free company: `defenseFactsOf`); where none does, the
- * raids make shelter scarce, which every town has. @param {string} crisis @param {{ forceStands?: boolean }} facts
- * @returns {string}
- */
-function scarceOf(crisis, facts) {
-  if (crisis === 'monster_pressure' && !facts.forceStands) return 'shelter';
-  return SCARCE_OF_KIND[crisis] || 'help';
-}
-
-/**
- * The town's facts a cast want is read against, from one home for every caller (the sheet and the coherence battery's
- * re-derivation, crisisFactFindings.js): `seatEmpty` (people/seatKeeper.js :: isSeatVacant) and `forceStands` (a
- * garrison, a watch, a militia or a free company stands: defense/defenseFacts.js). Draw-free.
- * @param {unknown} source @returns {{ seatEmpty: boolean, forceStands: boolean }}
- */
-export function castWantFactsOf(source) {
-  const d = defenseFactsOf(/** @type {Parameters<typeof defenseFactsOf>[0]} */ (source));
-  return { seatEmpty: isSeatVacant(/** @type {never} */ (source)), forceStands: d.hasGarrison || d.hasWatch || d.hasMilitia || d.hasMercenary };
-}
-
-/**
- * The role wants that say the seat is still held (it can still "give way", it can still "fail"): false where the seat
- * stands empty (the increment's #303, rpf-city-succession_void+politically_fractured-13: "keep the pressure on until the
- * seat gives way" where the seat has given way). Read by the lines' own ids (point 121), so the pool's words stay its own.
- */
-const CAST_WANTS_HELD_SEAT = new Set(['instigator.1', 'instigator.3']);
-
-/**
- * Is this role want true of the person and the town (ROUND THREE, the chair's ruling on the increment's #176 #303
- * #856)? A line that names the person's house needs one (never "their house" for a person with none); a line that
- * says the seat is held needs a held seat; a line whose crisis noun takes a singular verb needs a singular noun
- * ("the raids takes"). @param {CastWant} want @param {string} house @param {string} noun @param {{ seatEmpty?: boolean }} facts
- * @returns {boolean}
- */
-function castWantAdmits(want, house, noun, facts) {
-  const line = want.text;
-  if (/\{house\}/.test(line) && !house) return false;
-  if (CAST_WANTS_HELD_SEAT.has(want.id) && facts.seatEmpty) return false;
-  if (/\{noun\} takes/.test(line) && /s$/.test(noun)) return false;
-  return true;
-}
-
-/**
- * The want a cast person WITH NO GOAL OF THEIR OWN voices (ROUND THREE, the chair's ruling: one home for what a person
- * wants is the person's own goal, as the card prints it; the role's line only where the card carries none, and only
- * where it is true of that person in that crisis): the role's own pool, the line of the highest rendezvous rank of
- * (`person|crisis|role`, the line's id) among those the town leaves true (`castWantAdmits`; point 121, TAIL-PICKS: a
- * line the town makes false never moves the pick; no draw); '' where none is admitted. Filled with the crisis's scarce good and noun and the person's own house
- * (their first-rank power; '' when they hold none). A role with no pool (never voiced today) falls back to `ownWant`.
- * @param {string} role @param {string} personId @param {string} crisis @param {string} ownWant @param {string} [house]
- * @param {{ seatEmpty?: boolean, forceStands?: boolean }} [facts] the town's facts a line is read against (`castWantFactsOf`)
- * @returns {string}
- */
-export function castWantOf(role, personId, crisis, ownWant, house = '', facts = {}) {
-  const pool = /** @type {Record<string, ReadonlyArray<CastWant>>} */ (CAST_WANTS)[role];
-  if (!pool || pool.length === 0) return ownWant;
-  const noun = /** @type {Record<string, string>} */ (CRISIS_NOUN)[crisis] || 'crisis';
-  const want = pickRendezvous(pool.filter((l) => castWantAdmits(l, house, noun, facts)), `${personId}|${crisis}|${role}`, (l) => l.id);
-  if (!want) return '';
-  const line = want.text;
-  const named = house ? powerNameInProse(house) : '';
-  return line
-    .replace(/\{people\}/g, named ? `the people of ${named}` : 'their own people')
-    .replace(/\{house\}/g, named)
-    .replace(/\{scarce\}/g, scarceOf(crisis, facts))
-    .replace(/\{noun\}/g, noun);
-}
 
 /**
  * Does the card carry a goal of its own (the goal the card prints after "Wants")? @param {TonightNpc} npc @returns {boolean}

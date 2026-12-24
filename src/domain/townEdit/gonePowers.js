@@ -20,6 +20,7 @@
 import { bornNameOf } from '../../data/basePowerNames.js';
 import { isPowerOfACrisis } from '../../data/governmentGrid.js';
 import { settleStandingToRoster, standingForceOf, standingRosterOf } from '../../generators/power/rosterText.js';
+import { layCrisisWants } from '../../generators/people/crisisWants.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { allegiancePowerFor } from '../people/allegiance.js';
 import { nameOf } from '../rulingPower.js';
@@ -51,12 +52,16 @@ function withoutPowers(memberships, gone) {
   return next;
 }
 
-/** A crisis without the powers that left: their stakes gone, their parts cast again. @param {Rec} settlement @param {ReadonlySet<string>} gone */
+/**
+ * A crisis without the powers that left: their stakes gone, their parts cast again.
+ * @param {Rec} settlement @param {ReadonlySet<string>} gone @returns {string[]} the crises it moved
+ */
 function crisesWithout(settlement, gone) {
   const names = (/** @type {Rec} */ row) => gone.has(String(row.factionId ?? '')) || (row.kind !== 'npc' && gone.has(String(row.id ?? '')));
   const holds = (/** @type {Rec} */ e) => [...list(e?.cast?.stakes), ...list(e?.cast?.roles)].some(names);
   const entries = list(Array.isArray(settlement.stress) ? settlement.stress : [settlement.stress]);
-  if (!entries.some(holds)) return;
+  const moved = entries.filter(holds).map((e) => String(e.type));
+  if (!moved.length) return moved;
   const now = castAsTheTownStands(settlement);
   const without = (/** @type {Rec} */ e) => {
     if (!holds(e)) return e;
@@ -72,6 +77,7 @@ function crisesWithout(settlement, gone) {
   const aliased = settlement.stressors === settlement.stress;
   settlement.stress = container(settlement.stress);
   if (Object.hasOwn(settlement, 'stressors')) settlement.stressors = aliased ? settlement.stress : container(settlement.stressors);
+  return moved;
 }
 
 /** The powers' own lines without the ones that left. @param {Rec} settlement @param {Rec} before @param {string[]} gone */
@@ -111,13 +117,14 @@ export function withoutGonePowers(before, after) {
       if (p.institution?.kind === 'power' && left.has(String(p.institution.key))) delete p.institution;
     }
     for (const p of list(s.npcs)) if (left.has(String(p.allegiance?.power ?? ''))) p.allegiance = { ...p.allegiance, power: allegiancePowerFor(list(s.npcs), String(p.allegiance.house ?? ''), s) };
-    crisesWithout(s, left);
+    const recast = crisesWithout(s, left);
     powersWithout(s, before, gone);
     // a conflict that keeps the power by name gives nobody a goal of it
     const stands = (/** @type {unknown} */ quarrels) => list(quarrels).filter((c) => !(Array.isArray(c.parties) && c.parties.some((/** @type {unknown} */ p) => left.has(String(p)))));
     /** @type {Rec} */
     const view = { ...s, conflicts: stands(s.conflicts), powerStructure: { ...s.powerStructure, conflicts: stands(s.powerStructure.conflicts) } };
     powerWordsLeave(view, gone, leavingStream(s, 'power-gone', gone.join('|')));
+    for (const crisis of recast) layCrisisWants(view, { crisis });
     s.npcs = view.npcs;
   }
   for (const name of joined) seatAFirst(s, name);

@@ -123,7 +123,8 @@ export const IMPORTED_POOLS = Object.freeze([
   ...['ACT_LEADS', 'ELEMENT_GLOSS', 'HOUSE_FRAMES', 'POWER_FRAMES', 'OWNER_FRAMES', 'KEEPER_FRAMES_TOO', 'CAUSE_FRAMES', 'ECONOMY_FRAMES'].map((t) => ({
     module: 'src/data/traditionDescriptionTable.js', export: t, scope: `traditionDescription.${t}`, layout: /** @type {'flat' | 'record'} */ (t === 'OWNER_FRAMES' ? 'flat' : 'record'), words: /** @type {'text'} */ ('text'),
   })),
-  { module: 'src/domain/summary/tonightSheet.js', export: 'CAST_WANTS', scope: 'tonight.castWants', layout: 'record', words: 'text' },
+  { module: 'src/domain/crisis/castWants.js', export: 'CAST_WANTS', scope: 'tonight.castWants', layout: 'record', words: 'text' },
+  { module: 'src/domain/crisis/castWants.js', export: 'CRISIS_CAST_WANTS', scope: 'crisis.castWants', layout: 'record', words: 'text' },
   { module: 'src/domain/display/defenseDisplay.js', export: 'ORGANIZED_RING_NOTES', scope: 'defense.organizedRing', layout: 'flat', words: 'text' },
   { module: 'src/pdf/lib/headlines.js', export: 'OVERVIEW_HEADLINES', scope: 'pdf.headlines.overview', layout: 'flat', words: 'say' },
   { module: 'src/pdf/lib/headlines.js', export: 'ECONOMICS_HEADLINES', scope: 'pdf.headlines.economics', layout: 'flat', words: 'say' },

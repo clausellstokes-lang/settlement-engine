@@ -62,6 +62,7 @@ import { backingArchetypeOf, dealDoubledNiches, houseOwnBacksOf } from '../dossi
 import { BACKING_ARCHETYPES } from '../../data/institutionBacking.js';
 import { familyOfInstitution, isNoPowerInstitution } from '../../data/institutionalCatalog.js';
 import { mintedFaceOf, NOBLE_BODY_FACE } from '../../generators/people/castPowers.js';
+import { layCrisisWants } from '../../generators/people/crisisWants.js';
 import { isVeiledPower } from '../people/cardVeil.js';
 import { isCriminalPower } from '../people/allegiance.js';
 import { ownLeaderlessLineOf, stressPowerRowOf } from '../people/stressPowerFaces.js';
@@ -464,6 +465,9 @@ function applyCrisis(add, settlement, change) {
   const today = tensionsOfToday(settlement, first, second, type, add);
   peopleLines.push(...today.lines);
   peopleLeft.push(...today.left);
+  // an added crisis is in what its people want, as at the birth
+  const newcomers = new Set(peopleLines.flatMap((l) => (l.op === 'add' && l.thing.kind === 'person' ? [l.thing.id] : [])));
+  if (add) for (const id of layCrisisWants(settlement, { crisis: type })) if (!newcomers.has(id)) peopleLines.push({ op: 'change', thing: { kind: 'person', id }, field: 'goal', cause: 'words_of_crisis' });
   // THE WORDS THE CRISIS LEFT (REMOVING 1, (e) and (g)): its goals, its secrets, its line of the founding, its notes, its descriptions
   if (!add) {
     const words = crisisWordsLeave(settlement, before, type, { first, second });

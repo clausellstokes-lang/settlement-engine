@@ -48,6 +48,7 @@
 import { createPRNG } from '../../kernel/prng.js';
 import { onStream } from '../../generators/people/representatives.js';
 import { drawTies } from '../../generators/people/ties.js';
+import { layCrisisWants } from '../../generators/people/crisisWants.js';
 import { goalsAnew, secretsAnew } from './wordsAnew.js';
 import { wholeNameTest } from './wholeName.js';
 import { rulerLeavesOtherFirsts } from '../seat/rulerOfOnePower.js';
@@ -289,6 +290,8 @@ function apply(settlement, change) {
       settlement.stressors = aliased ? settlement.stress : container(settlement.stressors);
       delta.push({ op: 'change', thing: { kind: 'part', name: 'stressors' }, cause: 'cast_of_removed' });
     }
+    for (const type of recast.keys()) for (const pid of layCrisisWants(settlement, { crisis: type })) touch(pid, 'goal', 'cast_of_removed');
+    people = list(settlement.npcs);
   }
 
   // R-7: the seat passes to whoever its own reader now reads, or stands empty with no mark

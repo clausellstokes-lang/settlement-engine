@@ -81,8 +81,10 @@ export function crisisWordsLeave(settlement, before, type, { first, second }) {
   const gone = anyOf(powerNamesOf(before).filter((name) => !now.has(name)));
   const table = linesOfCrisis(type);
   const stream = leavingStream(settlement, 'remove-crisis', type);
+  // a want another crisis gave its own people (`<crisis>:<part>`, crisisWants.js) stays with that crisis
+  const ofThisCrisis = (/** @type {Rec | null | undefined} */ i) => i?.family === 'CRISIS' && (!String(i.kind ?? '').includes(':') || String(i.kind).startsWith(`${type}:`));
   const { lines, left } = peopleSpeakAnew(settlement,
-    (p) => [p.goal?.intent?.short, p.goal?.intent?.long].some((i) => i?.family === 'CRISIS') || (!!gone && [p.goal?.short, p.goal?.long].some((w) => gone.test(String(w ?? '')))),
+    (p) => [p.goal?.intent?.short, p.goal?.intent?.long].some(ofThisCrisis) || (!!gone && [p.goal?.short, p.goal?.long].some((w) => gone.test(String(w ?? '')))),
     (secret) => [secret.what, secret.stakes].some((w) => table.some((re) => re.test(asThePoolsSpell(heldCardLine(w)))) || (!!gone && gone.test(String(w ?? '')))), stream, 'words_of_crisis');
 
   // the founding's one line about the crisis of today; the rest of the history is held

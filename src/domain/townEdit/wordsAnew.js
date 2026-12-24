@@ -10,6 +10,7 @@
 import { onStream } from '../../generators/people/representatives.js';
 import { dealGoals, refuseWantsBesideSecrets } from '../../generators/people/goals.js';
 import { dealRareSecrets, rareRowOf } from '../../generators/people/rareSecrets.js';
+import { layCrisisWants } from '../../generators/people/crisisWants.js';
 import { boundReflexives } from '../../data/people/personMention.js';
 import { generateCrimeLevel } from '../../generators/npcGenerator.js';
 import { genSettSummary } from '../../generators/narrativeGenerator.js';
@@ -41,6 +42,7 @@ export function goalsAnew(settlement, ids, stream) {
   const dealt = list(dealGoals(settlement, people, relationships, stream, { keep }));
   const refused = list(refuseWantsBesideSecrets(settlement, dealt, relationships, { keep, receiptsOf: dealt }));
   settlement.npcs = refused.map((p) => (ids.has(String(p.id)) ? rec(boundReflexives(p)) : p));
+  layCrisisWants(settlement, { may: (id) => ids.has(id) }); // whoever has a part in a crisis that stands wants something because of it still
 }
 
 /**

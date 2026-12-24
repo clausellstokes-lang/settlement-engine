@@ -226,6 +226,7 @@ export function generateSettlementPipeline(config = {}, importedNeighbour = null
   if (finalCtx.settlement?.powerStructure) finalCtx.settlement = settleRulerPlace(finalCtx.settlement, PLACE_SEAMS); settleSeatWhyToRecord(finalCtx.settlement); // the seat's reason on the finished list; POWER LAW (unit 3; the chair's rulings of 15:14 and 15:34 UTC on 2026-12-20): after the last write of a share, before the relation rows are read; with its tail (point 4 (b))
   // TAIL-POWERS-B-2 (P19): a pair the conflicts hold at HIGH, called symbiotic or dependent, names the quarrel (draw-free)
   if (finalCtx.settlement?.powerStructure) finalCtx.settlement.powerStructure = withConflictRelations(finalCtx.settlement.powerStructure, finalCtx.settlement.conflicts);
+  if (!Object.hasOwn(/** @type {{ pins?: Record<string, unknown> }} */ (options).pins ?? {}, 'npcs')) layCrisisWants(finalCtx.settlement); // a crisis in what its people want, on the finished record
   if (typeof options.onComplete === 'function') {
     try { options.onComplete(finalCtx); } catch (e) { console.warn('[pipeline] onComplete threw:', e); }
   }
@@ -651,8 +652,11 @@ export function regenNPCsPipeline(settlement, handedConfig, options = {}) {
       ? { simulationTrace: [...priorTrace.filter((/** @type {any} */ t) => t?.step !== 'people-allegiance'), ...allegianceReceipts]
         .map((t, ts) => ({ causes: [], downstreamEffects: [], ...t, ts })) }
       : {};
+    const wanting = { ...settlement, config, conflicts, npcs: goaledRoster, ...(powerStructure ? { powerStructure } : {}) };
+    const kept = new Set(preserved.map((p) => String(p.id)));
+    layCrisisWants(wanting, { may: (id) => !kept.has(id) }); // a crisis in what its people want, as at a birth
     return {
-      npcs: goaledRoster,
+      npcs: wanting.npcs,
       relationships: finalRelationships, prominentRelationship,
       conflicts,
       // the derived hall, returned so the record holds what a full generation of this cast holds (absent on a record
@@ -774,3 +778,4 @@ export function regenHistoryPipeline(settlement, handedConfig, options = {}) {
 import { seatedRulerOf } from '../domain/seat/seatOffice.js'; // GOVERNMENT ONE 7: whose first the seat's person is; at the end, so no cited line moves
 import { personShownOf } from '../domain/seat/rulerTitleShown.js'; // R90: a sentence of a birth names the ruler by the official title
 import { settleCastToFinalShares } from '../domain/crisis/castAtFinalShares.js'; // the cast's words on a power's weight; at the end, so no cited line moves
+import { layCrisisWants } from './people/crisisWants.js'; // what a crisis's people want because of it

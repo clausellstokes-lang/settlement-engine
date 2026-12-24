@@ -76,14 +76,23 @@ describe('ROUND THREE · the Tonight sheet voices a cast person with the card\'s
     // instigator as Severus Sabinus (the miller; Publicola Maximus is off the sheet), and the sheet voices his card's own
     // words (its secret), never the role's line (was: Publicola Maximus, /^do Iulia Laenas a favour /)
     // RE-AIMED 2026-12-22 (the grid's law): the two readers' towns above (was Severus Sabinus and Eudoxia Bryennios)
-    expect(by('rpf-city-succession_void+politically_fractured-1', 'Hierophon son of Herakleides')?.line).toBe('make sure every decision of Organized Crime this season goes out under their own name.');
-    // RE-KEYED BY IDENTITY 2026-12-23 (d4c98b156a, thirteen cultures: the village is of another people): the same instigator, the same goal, their names of today (were Eo Hyunji and Gil Yeonghwan)
-    expect(by('rpf-village-politically_fractured-2', 'Aina Ajikẹ')?.line).toBe('find one person willing to speak against Ilọri Ariyọ, and keep them safe until they do.');
+    // RE-AIMED 2026-12-24 (the owner's yes of 2026-12-23: the people a crisis hits hardest want something because of it): the instigator's
+    // card says it itself now, so the sheet and the card agree (was: 'make sure every decision of Organized Crime this season ...')
+    const instigator = 'Hierophon son of Herakleides';
+    expect(by('rpf-city-succession_void+politically_fractured-1', instigator)?.line).toBe('use this crisis to take the seat for himself.');
+    expect(npcNamed(born['rpf-city-succession_void+politically_fractured-1'], instigator).goal.short).toBe('Use this crisis to take the seat for himself.');
+    // RE-KEYED BY IDENTITY 2026-12-24 (63a3c7d1b1, a power's figure follows the institutions behind it): the village's instigator is the
+    // watch sergeant now, with a goal of the same kind (was Aina Ajikẹ, 'find one person willing to speak against Ilọri Ariyọ ...')
+    expect(by('rpf-village-politically_fractured-2', 'Ige Adigun')?.line).toBe('catch Ilọri Ariyọ with something from the underground network on them, in front of witnesses.');
   });
 
+  // RE-AIMED 2026-12-24 (the owner's yes of 2026-12-23): at a birth a stand-in's card wants it itself now; a settlement saved before then
+  // still holds stand-ins without a want, so the guard takes the want off the card and asks the sheet again
   it('GUARD: a cast person whose card carries no goal still voices the role\'s line, true of the role', () => {
     expectNoSeedFailures(collectSeedFailures(GUARDS, (seed) => {
-      const s = born[seed];
+      const own = born[seed].npcs.find((n) => n.temporary && hasOwnGoal(n));
+      expect(own, seed).toBeDefined();
+      const s = { ...born[seed], npcs: born[seed].npcs.map((n) => { const { goal: _own, ...bareCard } = n; return n === own ? bareCard : n; }) };
       const p = composeTonightSheet(s).people.find((x) => x.why === 'cast' && !hasOwnGoal(npcNamed(s, x.name)));
       expect(p, seed).toBeDefined();
       expect(p.says, seed).toBe('want');
@@ -91,6 +100,7 @@ describe('ROUND THREE · the Tonight sheet voices a cast person with the card\'s
       // no standing force, so its stand-in wants shelter, never guards (tests/domain/crisisStandInWords.test.js).
       const scarce = { 'r2s-plague_onset-thorp-0': 'medicine', 'r2s-monster_pressure-village-1': 'shelter' }[seed];
       expect(p.line, seed).toMatch(new RegExp(`^(decide who gets the|share out the) ${scarce}\\b`));
+      expect(bare(own.goal.short), seed).toMatch(new RegExp(`^(decide who gets the|share out the) ${scarce}\\b`));
     }), 'a goal-less cast person voices the role line');
   });
 
@@ -114,7 +124,7 @@ describe('ROUND THREE · a role\'s line is said only where the town leaves it tr
     for (const id of ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h']) {
       const lever = castWantOf('lever', id, 'famine', '', '');
       const defender = castWantOf('defender', id, 'under_siege', '', '');
-      expect(defender).toBe('hold the line through the siege with fewer hands than the line needs.');
+      expect(defender).toBe('hold the line through the siege with the people they have.');
       expect(lever).toMatch(/^(decide who gets the food|share out the food)/);
       // anchored: both lines are asserted to their exact admitted text on the two lines just above
       expect([lever, defender].join(' ')).not.toMatch(/their house|\{house\}/);
