@@ -49,6 +49,22 @@ describe('changed and changed back, the settlement is as it was', () => {
     }
   });
 
+  // the way back stands in the record, and a record can come from anywhere: a step may name only what the record itself holds
+  it.each([[['__proto__', 'touched']], [['constructor', 'prototype', 'touched']], [['constructor', 'touched']], [['config', '__proto__', 'touched']], [['config', 'nowhere', 'touched']], [[]]])(
+    'a way back that leads out of the record (%j) is not walked, and the place is given back by its settings', (out) => {
+      const { settlement } = byLabel('town/riverside/road');
+      const there = place(settlement, { size: 'city', population: 9000 });
+      expect(there._config[PLACE_WAS].back.steps.length, 'the control: a way back stands').toBeGreaterThan(0);
+      there._config[PLACE_WAS].back.steps.push([out, 'yes']);
+      try {
+        const back = place(there, { size: settlement.tier, population: settlement.population });
+        expect([({}).touched, Object.touched, Object.hasOwn(Object.prototype, 'touched')]).toEqual([undefined, undefined, false]);
+        expect(placeOf(back)).toEqual(placeOf(settlement));
+        expect(landOf(back)).toEqual(landOf(settlement));
+        expect(back._config[PLACE_WAS]).toBeUndefined();
+      } finally { delete Object.prototype.touched; delete Object.touched; }
+    });
+
   it('another change made between keeps what it did: the place is given back and the rest is worked over again', () => {
     const { settlement } = byLabel('town/riverside/road');
     const there = place(settlement, { size: 'city', population: 9000 });
