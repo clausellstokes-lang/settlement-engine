@@ -1,0 +1,1284 @@
+# SettlementForge: brand and style guide
+
+This guide says how SettlementForge looks and how it speaks. Part one is the look. Part two is the voice.
+Use it to build a page, a card, a mail or a picture that belongs to the site, and to check one that is there.
+
+Every value here is read from the code. `tests/docs/brandAndStyle.test.js` holds the tables against the
+token files, the style sheets and the pictures, and fails when one of them moves. When you change a value
+in the code, change it here in the same commit.
+
+**How to read the tables**
+
+- *Name in the code* is a CSS custom property (`--oc-ink-body`) or a constant (`CHROME.stickyTop`). Use the
+  name in new work, never the value.
+- *Rule* is the selector, then the declarations that hold the value, as they stand in the file named beside it.
+- Sizes are in CSS pixels at the browser's normal text size. 16 px is 1 rem.
+- "Desk" is a window wider than 600 px and "phone" is 600 px or less, unless a row says otherwise.
+- Contrast is the WCAG 2 ratio, rounded down to two places.
+
+**Contents**
+
+Part one, the look:
+[1 Name and marks](#1-name-and-marks) ·
+[2 The idea](#2-the-idea) ·
+[3 Colours](#3-colours) ·
+[4 Type](#4-type) ·
+[5 Space, lines and edges](#5-space-lines-and-edges) ·
+[6 Buttons, links and choices](#6-buttons-links-and-choices) ·
+[7 The parts of a page](#7-the-parts-of-a-page) ·
+[8 Pictures](#8-pictures) ·
+[9 Outside the site](#9-outside-the-site) ·
+[10 Movement](#10-movement) ·
+[11 Every reader](#11-every-reader) ·
+[12 Where it lives, and the list before a page goes out](#12-where-it-lives-and-the-list-before-a-page-goes-out)
+
+Part two: [the voice](#part-two-the-voice)
+
+---
+
+# Part one: the look
+
+## 1 Name and marks
+
+### The name
+
+The name is **SettlementForge**: one word, capital S, capital F. In running text it stands in the type of
+its sentence, with no other colour and no mark beside it. The address is `settlementforge.com`, in lower case.
+
+Do not write "Settlement Forge", "Settlementforge" or "SF". Do not set the name in capitals. The kicker of the
+sign-in form is the one place where a line in capitals would hold the name, and there the capitals are switched off
+(`src/styles/signinSheet.css`).
+
+### The marks
+
+All marks but one are cut from one painting, the arrow at the head of every page. Because they share a source, the
+wood, the brass and the red wax are the same everywhere.
+
+| File | Size | What it is | Where it stands |
+|---|---|---|---|
+| `public/brand/arrow/arrow-strip.webp` | 2133 × 182 | The arrow: feather, plaque, wood, six painted words, brass plate, head. The master. | The head of every page. |
+| `public/brand/arrow/arrow-filler.webp` | 372 × 70 | A piece of plain wood from the same painting. | Between the bindings, where a wide window needs a longer shaft. |
+| `public/brand/seal.png` | 256 × 256 | The seal: red wax with the house's sign pressed into it, an arc over a triangle on a line. Clear ground. | The foot of the page (20 px), the waiting page (40 px). |
+| `public/brand/plaque.png` | 782 × 126 | The plaque: the name in dark letters on a brass plate, with the seal as the o of Forge. | The card of a shared link. In the head it is part of the arrow. |
+| `public/brand/seal-hot-wax.png` | 268 × 336 | The seal in fresh wax, with two drips. | The end of a forging. |
+| `public/brand/ribbon/ribbon-body.png` | 216 × 96 | A crimson ribbon with a gold edge. | Kept for the bookmark. No page draws it today. |
+| `public/brand/ribbon/ribbon-shadow.png` | 216 × 96 | The ribbon's shadow. | With the ribbon. |
+| `public/favicon.ico` | 16 × 16 and 32 × 32 | The seal. | The browser tab. |
+| `public/favicon-32.png` | 32 × 32 | The seal. | The browser tab. |
+| `public/favicon-192.png` | 192 × 192 | The seal. | A shortcut on a phone. |
+| `public/favicon-512.png` | 512 × 512 | The seal. | A shortcut on a large screen. |
+| `public/apple-touch-icon.png` | 180 × 180 | The seal on the page's paper. | An Apple home screen. |
+| `public/og-craft.png` | 1200 × 630 | A dark band, and under it on paper the plaque with one line of text. | The card of a link to the site. |
+| `public/og-default.png` | 1200 × 630 | The same card with a second line. | Spare. Nothing links to it today. |
+
+One mark is drawn and not painted: the house device in `src/design/organic/logo.js`, a ring with a roofline, a
+triangle and one oxblood point. It is a vector for the printed dossier, where a painting would be too heavy at a small
+size. It does not stand on the site.
+
+### Room, ground and smallest size
+
+| Mark | Ground | Room to keep free | Smallest |
+|---|---|---|---|
+| Arrow | A painting or plain paper. The shadow under the shaft is part of the picture. | The page begins below the hanging head of the arrow. | The painted words are never drawn under 0.48 of their full size (`WORD_FLOOR` in `src/components/nav/arrowGeometry.js`). Below that the short arrow stands in. |
+| Seal | Paper or dark ink. | A quarter of its own width on each side. | 16 px, as the favicon. On a page 20 px. |
+| Plaque | Plain paper. Its edge fades out over a few pixels, so a painting behind it would show through. | Half its own height on each side. | 196 px wide. Under that the letters close up. |
+| Hot wax seal | The paper of the forging sheet. | Nothing beside it. | 67 × 84 px, the size it is used at. |
+
+### How the smaller marks are made
+
+`scripts/derive-brand-marks.mjs` cuts the seal, the plaque, every icon and both cards out of the arrow. Nobody redraws
+them by hand.
+
+| What | Value | Rule | File |
+|---|---|---|---|
+| Where the seal is cut | 44 px square of the strip | `SEAL_CROP = Object.freeze({ left: 365, top: 7, width: 44, height: 44 })` | `scripts/derive-brand-marks.mjs` |
+| Where the plaque is cut | 391 px by 63 px of the strip | `PLAQUE_CROP = Object.freeze({ left: 121, top: 0, width: 391, height: 63 })` | `scripts/derive-brand-marks.mjs` |
+| Seal, drawn at | 256 px | `SEAL_PX = 256` | `scripts/derive-brand-marks.mjs` |
+| Plaque, enlarged | twice | `PLAQUE_SCALE = 2` | `scripts/derive-brand-marks.mjs` |
+| Apple icon | 180 px, the seal in the inner 0.8 | `APPLE_TOUCH_PX = 180` `APPLE_TOUCH_SAFE = 0.8` | `scripts/derive-brand-marks.mjs` |
+| Seal in the print | 192 px | `PDF_SEAL_PX = 192` | `scripts/derive-brand-marks.mjs` |
+
+To change a mark, change the arrow, run the script, commit the pictures, then run it once more with `--record`. That
+writes `tests/fixtures/brand-derivatives.mint.json`: the fingerprint of every input and output, and the machine they
+were made on. Picture libraries pack the same pixels differently on different systems, so the record is made on Linux;
+`.github/workflows/brand-mint.yml` does it for anyone who works on another system. `tests/build/brandDerivatives.test.js`
+fails when a mark and the record disagree.
+
+### What is never done with a mark
+
+- No mark is recoloured, tilted, outlined, stretched or given a shadow of its own.
+- The arrow is made longer with plain wood. It is never scaled in one direction.
+- The seal carries no letters. The name stands beside it, or in the plaque.
+- The seal is the o of Forge in the plaque and nowhere else.
+- No mark stands in a round or square badge, except where Apple cuts its own corners.
+- Pressing a mark does one thing only: it leads home. The nock and the plaque of the arrow do, and so does the seal at the foot. Each
+  is called "SettlementForge home" for a screen reader. No other button wears a mark.
+- One mark is enough in one view, beside the arrow.
+
+## 2 The idea
+
+The page pretends to be a sheet of old paper lying on a painting. The painting shows the place the page is about. The
+paper is where you read and work: it has a torn or a faded edge, a faint grain, and no frame. The words are written in
+brown-black ink. What you press is a blot of that ink, and what you chose stays black. Red ink is the scribe's second
+pen, for headings in a table, for warnings and for deleting. Gold is the brass of the arrow and marks the main action.
+Dark bars are the wood or leather that holds the sheet: they carry the name of a settlement and the foot of the page.
+Wax seals a finished settlement. Nothing pretends to be glass, plastic or light.
+
+| Material | Stands for |
+|---|---|
+| Painting | The place. It is looked at, never read from. |
+| Paper | Reading and working. All text stands on it. |
+| Ink | Words, lines and choices. |
+| Red ink | A label, a warning, a deletion. |
+| Brass and gold | The main action, a name on a dark bar. |
+| Wood, dark leather | The frame: head, dark bar, foot. |
+| Wax | The house, and a settlement that is finished. |
+
+## 3 Colours
+
+There is one theme, on light paper. There is no dark theme. The tokens are in `src/design/tokens.js` (`--color-*`,
+`--sem-*`), the inks in `src/design/organic/ink.js` and the button inks in `src/design/organic/instruments.js`. The
+last two are written out to `src/styles/organicVars.css` and `src/styles/blot-inks.css` by
+`scripts/gen-organic-vars.mjs`.
+
+### Paper
+
+| Name in the code | Value | Used for |
+|---|---|---|
+| `--sem-page-bg` | `#FBF5E6` | The paper of every page. Words on a dark blot. |
+| `--color-parchment-50` | `#FBF5E6` | The same paper, under its old name. |
+| `--parchment-step-page` | `#FBF5E6` | The same paper, as the first of three steps. |
+| `--parchment-step-card` | `#F4EAD0` | The second step: a card on the paper. |
+| `--color-parchment-100` | `#F4EAD0` | The same tone. Links in the foot. |
+| `--sem-card-hover` | `#F4EAD0` | The same tone, for a row under the mouse. |
+| `--parchment-step-nested` | `#E8D9B0` | The third step: something inside a card. Rare. |
+| `--color-parchment-200` | `#E8D9B0` | The same tone. |
+| `--sem-card-bg` | `#FBF5E6` | A sheet laid over the page. |
+
+### Ink on paper
+
+| Name in the code | Value | Used for |
+|---|---|---|
+| `--oc-ink-deepest` | `#1B1408` | Headings, names, a link under the mouse, the black of a choice. |
+| `--color-ink-900` | `#1B1408` | The same ink. |
+| `--sem-text-primary` | `#1B1408` | The same ink. |
+| `--oc-ink-strong` | `#2C2210` | Field labels, row heads, what you typed. |
+| `--color-ink-800` | `#2C2210` | The same ink. |
+| `--sem-text-secondary` | `#2C2210` | The same ink. |
+| `--oc-ink-body` | `#4A3B22` | Running text, links at rest. |
+| `--color-ink-600` | `#4A3B22` | The same ink. |
+| `--sem-text-body` | `#4A3B22` | The same ink. |
+| `--oc-ink-secondary` | `#6B5340` | Column heads, dates, notes, help lines. The palest ink for words. |
+| `--oc-ink-hairline` | `#C8B89A` | Thin lines. Never words. |
+| `--sem-card-border` | `#C8B89A` | The same line. |
+| `--oc-rubric` | `#8B2E2E` | Red ink: labels of a fact, group heads, warnings, "What changes". |
+| `--oc-entry` | `#6A511F` | Gold ink for words: a first letter, the gold quill. |
+| `--color-gold-800` | `#6A511F` | The same ink. |
+| `--color-gold-900` | `#5C461B` | The words "Under development" on paper. |
+
+### Ink on a dark ground
+
+The dark bar, the foot, the bar at the foot of a phone and the editor's ground are dark. They have their own inks,
+because brown ink cannot be read there.
+
+| Name in the code | Value | Used for |
+|---|---|---|
+| `--oc-field-ground` | `#211B12` | A dark ground. |
+| `--oc-field-panel` | `#2C2416` | A lighter part of it. |
+| `--oc-field-ink` | `#ECE0C6` | Headings and words. |
+| `--oc-field-body` | `#D8C8A8` | Running text. |
+| `--oc-field-secondary` | `#C0AE8A` | Dates and notes. |
+| `--oc-field-faint` | `#9C8C6E` | The quietest words. |
+| `--oc-field-hairline` | `#5A4E38` | Thin lines. Never words. |
+| `--oc-field-rubric` | `#E8A860` | What is red on paper. |
+| `--oc-field-entry` | `#D9B566` | What is gold on paper. |
+| `--lk-db-ground` | `#1B1408` | The dark bar with a settlement's name. |
+| `--lk-db-gold` | `#D9B566` | The settlement's name on it. |
+| `--lk-db-ink` | `#F3E7C6` | Links and words on it. |
+| `--lk-db-quiet` | `#C0AE8A` | Its facts and dates. |
+| `--lk-bar-ground` | `#1B1408` | The same bar, inside a dossier page. |
+| `--lk-bar-gold` | `#D9B566` | Gold on it. |
+| `--lk-bar-ink` | `#F3E7C6` | Words on it. |
+| `--lk-bar-quiet` | `#C0AE8A` | Quiet words on it. |
+| `--lk-crisis-red` | `#E25A4F` | A crisis named on the dark bar. |
+
+### Gold
+
+| Name in the code | Value | Used for |
+|---|---|---|
+| `--color-gold-500` | `#C9A24C` | The brass: a rule, the current seat of the phone's bar, a vote that is on. Never words on paper. |
+| `--sem-cta-primary` | `#C9A24C` | The same gold. |
+| `--color-gold-400` | `#D9B566` | Gold words on dark. |
+| `--sem-cta-primary-hover` | `#D9B566` | The same gold. |
+| `--color-gold-700` | `#8C6F32` | Gold pressed down. A line. Too pale for small words. |
+| `--sem-cta-primary-active` | `#8C6F32` | The same gold. |
+| `--color-gold-100` | `#F3E7C6` | A pale gold fill. Words on dark. |
+| `--sf-focus` | `#A0762A` | The ring round what the keyboard is on. |
+| `--oc-btn-border` | `#A6863C` | The line under a field. |
+
+### Ink blots
+
+Each blot is a pair: the ink, and the words on it.
+
+| Name in the code | Value | Used for |
+|---|---|---|
+| `--oc-btn-blotgold` | `#AE8222` | The main action of a page. |
+| `--oc-btn-blotgoldink` | `#1B1408` | Words on it. |
+| `--oc-btn-blotsepia` | `#A08060` | Every other action that is drawn as a blot. |
+| `--oc-btn-blotsepiaink` | `#1B1408` | Words on it. |
+| `--oc-btn-blotred` | `#8B2E2E` | Deleting, and nothing else. |
+| `--oc-btn-blotredink` | `#FBF5E6` | Words on it. |
+| `--oc-btn-blotchosen` | `#1B1408` | What is chosen. What the mouse is on. |
+| `--oc-btn-blotchosenink` | `#FBF5E6` | Words on it. |
+| `--oc-btn-blotgrey` | `#706A5C` | What the settlement had, or what is chosen while the mouse is on another choice. |
+| `--oc-btn-blotgreyink` | `#FBF5E6` | Words on it. |
+| `--oc-btn-blotwash` | `#E6DBC6` | Thin ink: cannot be pressed now. |
+| `--oc-btn-blotwashink` | `#6B5340` | Words on it. |
+| `--oc-btn-blotai` | `#5A6E82` | An action on a passage written by AI. |
+| `--oc-btn-blotaiink` | `#FBF5E6` | Words on it. |
+| `--oc-btn-blotaisolid` | `#435463` | The main one of such actions. |
+| `--oc-btn-blotaisolidink` | `#FBF5E6` | Words on it. |
+| `--oc-btn-blotsuccess` | `#3F6831` | An action that confirms. Rare. |
+| `--oc-btn-blotsuccessink` | `#FBF5E6` | Words on it. |
+| `--oc-btn-blotwarning` | `#8A5212` | An action that needs care. Rare. |
+| `--oc-btn-blotwarningink` | `#FBF5E6` | Words on it. |
+| `--oc-btn-blotinfo` | `#2A3A7A` | An action that only tells. Rare. |
+| `--oc-btn-blotinfoink` | `#FBF5E6` | Words on it. |
+
+The plain boxes, where a blot is not drawn, use these.
+
+| Name in the code | Value | Used for |
+|---|---|---|
+| `--oc-btn-fill` | `#F4EAD0` | A box on paper. |
+| `--oc-btn-ink` | `#2C2210` | Words on it. |
+| `--oc-btn-primary` | `#C9A24C` | A gold box. |
+| `--oc-btn-primaryink` | `#1B1408` | Words on it. |
+| `--oc-field-btn-fill` | `#2C2416` | A box on a dark ground. |
+| `--oc-field-btn-ink` | `#ECE0C6` | Words on it. |
+| `--oc-field-btn-border` | `#907E56` | Its line. |
+| `--oc-field-btn-primary` | `#D9B566` | A gold box on a dark ground. |
+| `--oc-field-btn-primaryink` | `#1B1408` | Words on it. |
+
+### Slate, green, amber, blue
+
+These carry one meaning each. If the meaning is not there, the colour is not used.
+
+| Name in the code | Value | Used for |
+|---|---|---|
+| `--color-slate-500` | `#5A6E82` | Passages written by AI: lines and fills. |
+| `--sem-cta-ai` | `#5A6E82` | The same slate. |
+| `--color-slate-700` | `#435463` | Words of such a passage. |
+| `--sem-slate-dim` | `#435463` | The same slate. |
+| `--lk-slate` | `#435463` | The same slate, on a dossier page. |
+| `--lk-slate-rule` | `#9AA8B4` | The lines you write on in the AI notes. |
+| `--color-slate-100` | `#E4E9EE` | A ground for such a passage. |
+| `--sem-cta-ai-bg` | `#E4E9EE` | The same ground. |
+| `--sem-slate-light` | `#E4E9EE` | The same ground. |
+| `--color-green-600` | `#4A7A3A` | Something went well: a line or a sign. |
+| `--sem-success` | `#4A7A3A` | The same green. |
+| `--color-green-700` | `#3F6831` | The same in words. |
+| `--sem-success-bg` | `#F0FAF2` | Its ground in a notice. |
+| `--sem-success-border` | `#B0D8B0` | Its line. |
+| `--color-red-600` | `#A23434` | An error in a notice or a pop-up. |
+| `--sem-destructive` | `#A23434` | The same red. |
+| `--sem-operator-alert` | `#A23434` | The same red. |
+| `--color-red-100` | `#F4DEDE` | Its ground. |
+| `--sem-destructive-bg` | `#F4DEDE` | The same ground. |
+| `--sem-destructive-border` | `#E8B0B0` | Its line. |
+| `--color-amber-500` | `#D08020` | Take care: a line or a sign. Never words. |
+| `--sem-warning` | `#D08020` | The same amber. |
+| `--color-amber-700` | `#8A5212` | The same in words. |
+| `--color-amber-100` | `#FDF4EC` | Its ground. |
+| `--sem-warning-bg` | `#FDF4EC` | The same ground. |
+| `--sem-info` | `#2A3A7A` | A notice that only tells. |
+| `--sem-info-bg` | `#F0F4FF` | Its ground. |
+
+### In the code, but not for new work
+
+These are read by a few old parts. A new page uses none of them.
+
+| Name in the code | Value | What to use |
+|---|---|---|
+| `--color-muted-500` | `#9C8068` | `--oc-ink-secondary`. This brown is too pale for words. |
+| `--sem-text-chrome` | `#9C8068` | The same. |
+| `--sem-tint-gold-surface` | `rgba(201,162,76,0.12)` | Plain paper. |
+| `--sem-tint-violet-surface` | `rgba(124,58,237,0.06)` | Plain paper. |
+| `--sem-tint-violet-surface-hi` | `rgba(124,58,237,0.10)` | Plain paper. |
+| `--sem-tint-green-surface` | `rgba(42,122,42,0.06)` | Plain paper. |
+| `--sem-tint-amber-surface-hi` | `rgba(208,128,32,0.10)` | Plain paper. |
+| `--color-launch-100` | `#EFEAF8` | Violet is kept for something under development. |
+| `--color-launch-500` | `#6B4FB8` | The same. |
+| `--color-launch-700` | `#4A3A8C` | The same. |
+| `--color-launch-800` | `#2B2158` | The same. |
+| `--color-launch-900` | `#1C1540` | The same. |
+| `--color-launch-sheen` | `#3C3365` | The same. |
+| `--color-ring-blue-400` | `#5B8FD6` | A ring on one dark page. |
+| `--color-ring-mauve-400` | `#C86FB0` | A ring on one dark page. |
+
+`src/design/tokens.js` also holds a long list called `swatch`: old colours of old parts, kept so that nothing moved when
+they were gathered. Take nothing from it.
+
+### Contrast
+
+Words need 4.5 to 1. Large words (24 px, or 18.66 px bold), and lines and signs that mean something, need 3 to 1.
+
+| Text | On | Contrast | Good for |
+|---|---|---|---|
+| `--oc-ink-deepest` | `--sem-page-bg` | 16.78 | all words |
+| `--oc-ink-strong` | `--sem-page-bg` | 14.37 | all words |
+| `--oc-ink-body` | `--sem-page-bg` | 9.95 | all words |
+| `--oc-ink-secondary` | `--sem-page-bg` | 6.57 | all words |
+| `--oc-rubric` | `--sem-page-bg` | 7.63 | all words |
+| `--oc-entry` | `--sem-page-bg` | 6.87 | all words |
+| `--color-gold-900` | `--sem-page-bg` | 8.22 | all words |
+| `--color-slate-700` | `--sem-page-bg` | 7.18 | all words |
+| `--color-red-600` | `--sem-page-bg` | 6.27 | all words |
+| `--color-green-700` | `--sem-page-bg` | 5.96 | all words |
+| `--color-amber-700` | `--sem-page-bg` | 5.85 | all words |
+| `--sem-info` | `--sem-page-bg` | 9.72 | all words |
+| `--oc-ink-body` | `--parchment-step-card` | 9.03 | all words |
+| `--oc-ink-secondary` | `--parchment-step-card` | 5.96 | all words |
+| `--oc-rubric` | `--parchment-step-card` | 6.93 | all words |
+| `--oc-ink-secondary` | `--parchment-step-nested` | 5.10 | all words |
+| `--color-gold-700` | `--sem-page-bg` | 4.35 | large words, lines |
+| `--sf-focus` | `--sem-page-bg` | 3.77 | the ring |
+| `--sf-focus` | `--parchment-step-card` | 3.42 | the ring |
+| `--oc-btn-border` | `--sem-page-bg` | 3.16 | the line under a field |
+| `--color-gold-500` | `--sem-page-bg` | 2.20 | decoration only |
+| `--oc-ink-hairline` | `--sem-page-bg` | 1.79 | decoration only |
+| `--color-muted-500` | `--sem-page-bg` | 3.38 | no words |
+| `--oc-btn-blotgoldink` | `--oc-btn-blotgold` | 5.23 | all words |
+| `--oc-btn-blotsepiaink` | `--oc-btn-blotsepia` | 5.00 | all words |
+| `--oc-btn-blotredink` | `--oc-btn-blotred` | 7.63 | all words |
+| `--oc-btn-blotchosenink` | `--oc-btn-blotchosen` | 16.78 | all words |
+| `--oc-btn-blotgreyink` | `--oc-btn-blotgrey` | 4.94 | all words |
+| `--oc-btn-blotwashink` | `--oc-btn-blotwash` | 5.21 | all words |
+| `--oc-btn-blotaiink` | `--oc-btn-blotai` | 4.84 | all words |
+| `--oc-btn-blotaisolidink` | `--oc-btn-blotaisolid` | 7.18 | all words |
+| `--oc-btn-blotgold` | `--sem-page-bg` | 3.20 | the shape of the blot |
+| `--oc-btn-blotsepia` | `--sem-page-bg` | 3.35 | the shape of the blot |
+| `--oc-btn-blotgold` | `--parchment-step-card` | 2.91 | too little: no gold blot on a card |
+| `--lk-db-gold` | `--lk-db-ground` | 9.34 | all words |
+| `--lk-db-ink` | `--lk-db-ground` | 14.82 | all words |
+| `--lk-db-quiet` | `--lk-db-ground` | 8.40 | all words |
+| `--oc-field-body` | `--oc-field-ground` | 10.36 | all words |
+| `--oc-field-faint` | `--oc-field-ground` | 5.19 | all words |
+| `--color-gold-500` | `--color-ink-900` | 7.61 | all words |
+| `--color-parchment-100` | `--color-ink-900` | 15.23 | all words |
+
+### What the colours mean
+
+- **Black** is a choice: this one is on, or the mouse is on it.
+- **Grey** is what was there before: the settlement had it, and it will be gone or replaced.
+- **Red** is a label in a table, a warning, or deleting. A red *button* always deletes.
+- **Gold** is the main action, or a name on a dark bar. Each part of a page has one main action at most.
+- **Sepia** is any other action.
+- **Green** says that something was done. It is not used for "good" inside a settlement.
+- **Slate** belongs to passages written by AI.
+
+### What is never coloured
+
+- Running text. A word is not made red or gold to stand out: use its place, or bold.
+- A state in a settlement (healthy, poor, under siege) by colour alone. The word says it.
+- The paper behind a paragraph. There is no tinted box round an important line.
+- A drawing or a sign inside a sentence. It takes the ink of the sentence.
+
+## 4 Type
+
+### Families
+
+| Family | Files | Used for |
+|---|---|---|
+| Lora | `public/fonts/Lora-Regular.woff2`, `public/fonts/Lora-Italic.woff2`, `public/fonts/Lora-Bold.woff2`, `public/fonts/Lora-BoldItalic.woff2` | Everything that is read: headings, running text, names, descriptions. |
+| Nunito | `public/fonts/Nunito-Regular.woff2`, `public/fonts/Nunito-Italic.woff2`, `public/fonts/Nunito-Bold.woff2`, `public/fonts/Nunito-ExtraBold.woff2` | Everything that is used: buttons, labels, fields, tables, menus, captions. |
+
+Weights: Lora has 400 and 700. Nunito has 400, 700 and 800. A weight between them makes the browser choose the
+nearest file, so write only these. Each family has a TTF twin in `public/fonts/` for the printed dossier. The licence is
+`public/fonts/OFL.txt`.
+
+In the code the serif is called "Crimson Text" (`fontFamily.serif` in `src/design/tokens.js`). `src/index.css` points
+that name at the Lora files, so both names draw Lora. Write `'Lora', Georgia, serif` in a new sheet.
+
+While a font has not loaded, Georgia stands in for Lora and the system's own sans-serif for Nunito. The page shows its
+words at once and changes to the right font when it arrives (`font-display: swap`). No third font is loaded. Codes
+use the system's own monospace.
+
+Ligatures are off everywhere (`font-variant-ligatures: none`), because the letter pairs fi and fl of the files are not
+to be trusted.
+
+### Sizes on a page
+
+| What | Value | Rule | File |
+|---|---|---|---|
+| Title of a page (h1) | 32 px, line 1.2, 700 | `.sg h1` `font-size: 32px; line-height: 1.2; font-weight: 700` | `src/styles/siteGrammar.css` |
+| Title on a phone | 28 px | `.sg h1` `font-size: 28px` | `src/styles/siteGrammar.css` |
+| Line under the title | 18 px, italic, line 1.5 | `.sg .sg-deck` `font-size: 18px; font-style: italic; line-height: 1.5` | `src/styles/siteGrammar.css` |
+| Small line over the title | 14 px, capitals, spaced 0.08 em | `.sg .sg-kicker` `font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase` | `src/styles/siteGrammar.css` |
+| Section (h2) | 22 px, line 1.25, 700 | `.sg h2` `font-size: 22px; line-height: 1.25; font-weight: 700` | `src/styles/siteGrammar.css` |
+| Part of a section (h3) | 18 px, line 1.3, 700 | `.sg h3` `font-size: 18px; line-height: 1.3; font-weight: 700` | `src/styles/siteGrammar.css` |
+| Running text | 16 px, line 1.5 | `.sg .sg-prose p` `font-size: 16px; line-height: 1.5` | `src/styles/siteGrammar.css` |
+| Label, column head | 14 px, 700, capitals, spaced 0.04 em | `.sg .sg-label` `font-size: 14px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase` | `src/styles/siteGrammar.css` |
+| Label on a phone | 12 px | `.sg .sg-label` `font-size: 12px` | `src/styles/siteGrammar.css` |
+| Name of a field | 14 px, 700 | `.sg .sg-field .sg-field-label` `font-size: 14px; font-weight: 700` | `src/styles/siteGrammar.css` |
+| Table | 16 px | `.sg .sg-table` `font-size: 16px` | `src/styles/siteGrammar.css` |
+| Table on a phone | 14 px | `.sg .sg-table` `font-size: 14px` | `src/styles/siteGrammar.css` |
+| Button | 14 px, 800 | `.sg .sg-btn` `font-size: 14px; font-weight: 800` | `src/styles/siteGrammar.css` |
+| Help line, caption | 14 px, line 1.45 | `.sg .sg-help-line` `font-size: 14px; line-height: 1.45` | `src/styles/siteGrammar.css` |
+| What you type | 16 px | `.sg .sg-field select` `font-size: 16px` | `src/styles/siteGrammar.css` |
+
+### Sizes in a dossier
+
+A dossier page grows a little with the window. These sizes are fluid: they run from the first number to the second.
+
+| Name in the code | Value | Between | Used for |
+|---|---|---|---|
+| `--oc-type-displayXL` | `clamp(2.25rem, 1.4318rem + 3.6364vw, 4.25rem)` | 36 to 68 px | The largest title. Rare. |
+| `--oc-type-displayL` | `clamp(1.875rem, 1.3636rem + 2.2727vw, 3.125rem)` | 30 to 50 px | A large title. |
+| `--oc-type-displayM` | `clamp(1.5625rem, 1.2813rem + 1.25vw, 2.25rem)` | 25 to 36 px | The name of the settlement. |
+| `--oc-type-displayS` | `clamp(1.3125rem, 1.1591rem + 0.6818vw, 1.6875rem)` | 21 to 27 px | A section. |
+| `--oc-type-bodyLarge` | `clamp(1.0625rem, 0.9858rem + 0.3409vw, 1.25rem)` | 17 to 20 px | A longer introduction. |
+| `--oc-type-body` | `clamp(1rem, 0.9489rem + 0.2273vw, 1.125rem)` | 16 to 18 px | Running text, names, facts. |
+| `--oc-type-uiL` | `clamp(0.875rem, 0.8494rem + 0.1136vw, 0.9375rem)` | 14 to 15 px | Tabs, actions, notes. |
+| `--oc-type-uiM` | `clamp(0.8125rem, 0.7869rem + 0.1136vw, 0.875rem)` | 13 to 14 px | Small text of a tool. |
+| `--oc-type-mono` | `clamp(0.8125rem, 0.7997rem + 0.0568vw, 0.8438rem)` | 13 to 13.5 px | Codes. |
+
+`--oc-type-uiS` (labels, small notes) is 12 px and 14 px from a window of 640 px. `--oc-type-eyebrow` (the smallest line
+in capitals) is the same. Running text in a dossier has a line height of 1.55 and at most 34 em to a line
+(`src/styles/organicDevices.css`).
+
+### Type tokens of the shared parts
+
+Pop-ups, notices and other shared parts read `type` in `src/design/tokens.js`. Where these differ from the sizes on a page,
+the page's sizes are right for new work.
+
+| Name in the code | Value |
+|---|---|
+| `type.display-xl.size` | 40 |
+| `type.display-l.size` | 32 |
+| `type.display-m.size` | 22 |
+| `type.prose-l.size` | 18 |
+| `type.prose-m.size` | 16 |
+| `type.ui-l.size` | 13 |
+| `type.ui-m.size` | 14 |
+| `type.ui-s.size` | 12 |
+| `type.mono.size` | 13 |
+
+### Floors
+
+| What | Value | Rule | File |
+|---|---|---|---|
+| Words you can press, everywhere | 14 px | `PRESSED_FLOOR = 14` | `src/design/proseScale.js` |
+| Running text on a phone | 14 px | `PHONE_PROSE_FLOOR = 14` | `src/design/proseScale.js` |
+| Labels on a phone | 12 px | `PHONE_CHROME_FLOOR = 12` | `src/design/proseScale.js` |
+| Labels of a tool at a desk | 12 px | `DESK_CHROME_FLOOR = 12` | `src/design/proseScale.js` |
+
+On a page of the sheet kind nothing is under 14 px at a desk (`tests/design/siteGrammarSheet.test.js`).
+
+### Capitals, italics, figures
+
+- One capital at the start of a title, a button and a label. Never Every Word Like This.
+- Whole words in capitals only for labels: column heads, names of facts, group heads, the line over a title. The capitals
+  are made by the style sheet. The text itself is written normally, so that a screen reader reads words. Spacing 0.04 em
+  to 0.12 em goes with capitals and never with small letters.
+- Italic for the line under a title, for a quotation and for "Under development".
+- Bold for a name in a list and for the current entry of a menu. Not for a whole sentence, except a warning.
+- Figures in a column stand right-aligned and all equally wide (`tabular-nums lining-nums`). In running text they are
+  ordinary.
+- Thousands have a comma: 1,200.
+- Where a value is missing, the site prints the long dash held as `EMPTY_VALUE` in `src/components/theme.js`, the print a
+  shorter one. Better is to leave the line out.
+
+## 5 Space, lines and edges
+
+### The scale of spaces
+
+| Name in the code | Value | Used for |
+|---|---|---|
+| `--space-1` | `4px` | A label and its field. Room round a picture. |
+| `--space-2` | `8px` | Lines that belong together. |
+| `--space-3` | `12px` | Above and below a table row. |
+| `--space-4` | `16px` | Between paragraphs, between buttons. |
+| `--space-5` | `20px` | The sides of a page on a phone. Inside a card. |
+| `--space-6` | `24px` | Between columns, under a rule. |
+| `--space-7` | `32px` | Under a page's head. |
+| `--space-8` | `48px` | Between sections. The sides of a sheet. |
+| `--space-9` | `64px` | The foot of a sheet. |
+| `--space-10` | `96px` | Between page head and sheet. |
+| `--space-11` | `128px` | Large scenes only. |
+| `--space-12` | `160px` | Large scenes only. |
+
+The parts of a dossier use fluid spaces.
+
+| Name in the code | Value | Between |
+|---|---|---|
+| `--oc-space-xs` | `clamp(0.25rem, 0.2244rem + 0.1136vw, 0.3125rem)` | 4 to 5 px |
+| `--oc-space-sm` | `clamp(0.5rem, 0.4489rem + 0.2273vw, 0.625rem)` | 8 to 10 px |
+| `--oc-space-md` | `clamp(0.75rem, 0.6477rem + 0.4545vw, 1rem)` | 12 to 16 px |
+| `--oc-space-lg` | `clamp(1rem, 0.8466rem + 0.6818vw, 1.375rem)` | 16 to 22 px |
+| `--oc-space-xl` | `clamp(1.375rem, 1.1193rem + 1.1364vw, 2rem)` | 22 to 32 px |
+| `--oc-space-xxl` | `clamp(1.875rem, 1.4148rem + 2.0455vw, 3rem)` | 30 to 48 px |
+| `--oc-space-xxxl` | `clamp(2.75rem, 1.9318rem + 3.6364vw, 4.75rem)` | 44 to 76 px |
+
+Space says what belongs together: a heading stands nearer to its text than to the text before it.
+
+### Widths
+
+| What | Value | Rule | File |
+|---|---|---|---|
+| A page you read | 666 px | `.sg` `--sg-sheet-read: 666px` | `src/styles/siteGrammar.css` |
+| A page you work on or look across | 1040 px | `.sg` `--sg-sheet-work: 1040px` | `src/styles/siteGrammar.css` |
+| A line of running text | 552 px | `.sg` `--sg-read: 34.5rem` | `src/styles/siteGrammar.css` |
+| A form's column | 460 px | `.sg .sg-field` `max-width: 28.75rem` | `src/styles/siteGrammar.css` |
+| A table | 704 px | `.sg .sg-table` `max-width: 44rem` | `src/styles/siteGrammar.css` |
+| A dossier | 1200 px | `.lk-page` `max-width: 75rem` | `src/styles/organicDevices.css` |
+| The sign-in form | 572 px | `.sg .sg-sheet.sg-signin-sheet` `max-width: 35.75rem` | `src/styles/signinSheet.css` |
+| Sides of a sheet | 48 px, below 64 px | `.sg .sg-sheet` `padding: var(--space-8) var(--space-8) var(--space-9)` | `src/styles/siteGrammar.css` |
+| Sides on a phone | 20 px, above 32 px, below 48 px | `.sg .sg-sheet` `padding: var(--space-7) var(--space-5) var(--space-8)` | `src/styles/siteGrammar.css` |
+
+A sheet stands in the middle of the window. The text in it starts at the left, however wide the window is. On a phone the
+sheet runs from edge to edge. `src/config/pageBackgrounds.js` says which page is of which width and which painting lies
+under it.
+
+| Name in the code | Value | Used for |
+|---|---|---|
+| `layout.page` | 1200 | Old pages. A new page takes one of the two sheets above. |
+| `layout.prose` | 820 | Old pages. |
+| `layout.landing` | 720 | A column on the home page. |
+| `layout.form` | 460 | The sign-in form. |
+
+### Breakpoints
+
+| Window | What changes |
+|---|---|
+| 1280 px (80 rem) | The bookmark stands beside the dossier. Under it the bookmark is a row above the page. |
+| 1024 px | The whole arrow with its painted words. Under it the short arrow, and the bar at the foot of the window. |
+| 900 px | Cards stand in one column. |
+| 640 px | Buttons are 44 px high. The bar at the foot has five seats. |
+| 600 px | The page's phone form: smaller title, no side margins, labels over their values. |
+
+### Lines
+
+A line parts or carries something. It never frames a paragraph.
+
+| What | Value | Rule | File |
+|---|---|---|---|
+| Between two sections | 1 px, hairline | `.sg .sg-rule` `border-top: 1px solid var(--oc-ink-hairline)` | `src/styles/siteGrammar.css` |
+| Under a table row | 1 px, hairline | `.sg .sg-table td` `border-bottom: 1px solid var(--oc-ink-hairline)` | `src/styles/siteGrammar.css` |
+| Under a field | 1 px, brown gold | `.sg.sg .sg-field select` `border: 0; border-bottom: 1px solid var(--oc-btn-border)` | `src/styles/siteGrammar.css` |
+| Round a card | 1 px, hairline | `.sg .sg-card` `border: 1px solid var(--oc-ink-hairline)` | `src/styles/siteGrammar.css` |
+| Over a section of a dossier | 1 px, strong ink | `.lk-block` `border-top: 1px solid var(--_ink-strong)` | `src/styles/organicDevices.css` |
+| Under a dossier's head | 3 px, double | `.lk-head` `border-bottom: 3px double var(--_ink-strong)` | `src/styles/organicDevices.css` |
+| Over a sum | 3 px, double | `.lk-account__fig--total` `border-top: 3px double var(--_ink-strong)` | `src/styles/organicDevices.css` |
+| Over a crisis | 2 px, red ink | `.lk-entry--crisis` `border-top: 2px solid var(--_rubric)` | `src/styles/organicDevices.css` |
+| Left of an entry that belongs to a group | 3 px | `.lk-entry--striped` `border-left: 3px solid var(--lk-stripe)` | `src/styles/organicDevices.css` |
+| Round what the keyboard is on | 3 px, 2 px away | `.sg :focus-visible` `outline: 3px solid var(--sf-focus); outline-offset: 2px` | `src/styles/siteGrammar.css` |
+
+There are no vertical lines in a table, no dashed or dotted lines, and no line at the side of a warning.
+
+### Corners
+
+Every corner is square: buttons, fields, cards, pop-ups, pictures. Round are only things that are round: the grip of a
+slider, a portrait, the "?" for help, the dots that show the four inks in the editor. The torn edge of the paper is not a
+corner, and it is never imitated with a radius.
+
+| Name in the code | Value | Where it is still read |
+|---|---|---|
+| `--radius-sm` | `4px` | Old parts, the realm map. |
+| `--radius-md` | `6px` | Old parts. |
+| `--radius-lg` | `8px` | Notices that slide in. |
+| `--radius-xl` | `12px` | Old parts. |
+| `--radius-card` | `8px` | Nothing new. |
+| `--radius-input` | `6px` | Nothing new. |
+| `--radius-button` | `999px` | Nothing new. |
+
+### Shadows
+
+Paper on paper throws no shadow. The arrow's shadow is painted. What lies over the page (a pop-up) is told apart by the
+dimmed page behind it.
+
+| Name in the code | Value | Where it is still read |
+|---|---|---|
+| `--elevation-1` | `0 1px 3px rgba(27,20,8,0.08)` | Old parts, parts of the home page. |
+| `--elevation-2` | `0 4px 12px rgba(27,20,8,0.12)` | The same. |
+| `--elevation-3` | `0 12px 32px rgba(27,20,8,0.18)` | The same. |
+
+### Paper and painting
+
+| What | Value | Rule | File |
+|---|---|---|---|
+| The veil over a painting | 0.62 of the paper's colour, even everywhere | `.page-wash` `--wash-veil: 0.62` | `src/styles/siteWash.css` |
+| Paper beside the text of a page you read | 36 px beyond the text | `.page-wash[data-sheet="reading"] main#main-content` `--wash-m: calc(36px - var(--space-8))` | `src/styles/siteWash.css` |
+| Painting left free over the foot | 44 px | `.page-wash:not([data-sheet="dossier"]) main#main-content` `--wash-fband: 44px` | `src/styles/siteWash.css` |
+
+The edge of the paper is made in `src/design/paperEdge.js`. Partly it fades, partly it is torn. Each page's address deals
+its own edge, so no two pages have the same one and a page always looks the same. An edge is never straight and never
+regular. The grain is two small pictures laid over each other, `public/textures/parchment-hair.png` and
+`public/textures/parchment-clouds.png`. It must stay so faint that nobody sees it while reading.
+
+On a phone the painting lies whole across the head of the page, moves with the page and dissolves into the paper.
+
+### When something stands in a box
+
+A box is the exception. These have one:
+
+- a card in a row of cards on the paper,
+- a pop-up, a sheet from the foot of a phone, a notice that slides in,
+- the sign-in form with its fields and its buttons,
+- the chosen one of a dossier's main tabs, which is open at the foot and part of the page below.
+
+These never have one: a paragraph, a warning, a note, a table, a list, a picture, a heading, a field on a page, an
+action, a row of the Library or the Gallery, an empty page.
+
+## 6 Buttons, links and choices
+
+### Kinds
+
+`src/components/primitives/Button.jsx` draws every button. On a sheet the classes `sg-btn sg-btn--main` and
+`sg-btn sg-btn--plain` draw the same two blots.
+
+| Kind | Look | Use |
+|---|---|---|
+| `primary` | Gold blot, black words. | The one main action of a part of a page. |
+| `secondary`, `gold` | Sepia blot, black words. | Every other action that needs weight. |
+| `danger` | Red blot, paper words. | Deleting. |
+| `ghost` | Words alone. | A small action, a choice at rest. |
+| `ai`, `aiSolid` | Slate blot, paper words. | An action on a passage written by AI. |
+| `success`, `warning`, `info` | Green, brown, blue. | Rare. Ask first whether sepia would do. |
+| `launch` | Violet. | Kept for something under development. |
+
+| What | Value | Rule | File |
+|---|---|---|---|
+| Small | 32 px high | `sm: { fontSize: PRESSED_FLOOR, padding:` `icon: 12, minHeight: 32 }` | `src/components/primitives/Button.jsx` |
+| Middle | 40 px high | `md: { fontSize: PRESSED_FLOOR, padding:` `icon: 14, minHeight: 40 }` | `src/components/primitives/Button.jsx` |
+| Large | 44 px high | `lg: { fontSize: PRESSED_FLOOR, padding:` `icon: 16, minHeight: 44 }` | `src/components/primitives/Button.jsx` |
+| Every size on a phone | 44 px high | `isMobile ? Math.max(s.minHeight, 44) : s.minHeight` | `src/components/primitives/Button.jsx` |
+| Weight of the words | 800 | `fontWeight: 800` | `src/components/primitives/Button.jsx` |
+| On a sheet | 44 px high, sides 16 px | `.sg .sg-btn` `min-height: 44px; padding: var(--space-3) var(--space-4)` | `src/styles/siteGrammar.css` |
+| Between two buttons | 16 px | `.sg .sg-actions` `gap: var(--space-4)` | `src/styles/siteGrammar.css` |
+
+A button's words are never cut and never break. A button is as wide as its words, also on a phone, where buttons stand
+under each other at the left. The words are a verb, or a verb and its thing: "Save", "Create settlement". There is no
+picture beside them.
+
+### States
+
+| State | A coloured blot | Words alone | A choice |
+|---|---|---|---|
+| At rest | Its ink, fading out at an uneven edge. | Body ink. | Words in body ink over a very faint outline, like ink that dried long ago. |
+| Under the mouse | A step darker, and the edge moves a little. | Full ink, a hair bolder, underlined. As a button: a black blot, paper words. | Black blot, paper words. |
+| Held | One pixel lower and slightly smaller. | The same. | The same. |
+| Chosen | | | Black blot, paper words. |
+| With its question open | A clear step darker. | | |
+| Switched off | Thin ink, brown words, "not allowed" pointer. | Brown words. | Brown words. |
+| Waiting | Thin ink, a small turning wheel before the words. | The same. | The same. |
+| Keyboard | The ring, 3 px, 2 px away. The edge moves. | The ring, and the sign of a link. | The ring. |
+
+| What | Value | Rule | File |
+|---|---|---|---|
+| Darker under the mouse | 8 % | `color-mix(in srgb, var(--blot-ink), #1c1409 8%)` | `src/styles/blot.css` |
+| Darker while its question is open | 32 % | `color-mix(in srgb, var(--blot-ink), #1c1409 32%)` | `src/styles/blot.css` |
+| A blot under a button, past its box | 17 px at the sides, 10 px above and below | `--blot-calm-rx: 17px` `--blot-calm-ry: 10px` | `src/styles/blot/blot-outlines.css` |
+| The same beside another, and on a phone | 8 px and 9 px | `--blot-tight-rx: 8px` `--blot-tight-ry: 9px` | `src/styles/blot/blot-outlines.css` |
+
+### The ink blot
+
+A blot is one flat ink behind the words, full where the words stand and fading at its edge. `src/styles/blot.css` draws it as
+a layer under the button, cut by an outline. `src/lib/blotDeal.js` deals every button its own outline, so two beside each
+other never look stamped. A button keeps its outline.
+
+- A blot is never a rectangle, an oval or a splash with drops, and it has no line round it.
+- The whole blot reacts, not just the words. `src/lib/blotReach.js` measures it and parts two neighbours half way.
+- Where a browser cannot draw a blot, or the reader has set their own colours, a plain box stands in.
+- Nothing is a blot in the bookmark, in the painted head, in the bar at the foot of a phone or in the sign-in pop-up.
+
+### Black and grey
+
+1. **Black is chosen.** In a set where one thing holds, one is black. Where several may hold, each is.
+2. **Black under the mouse** says "this can be pressed". On a touch screen it does not appear, since it would stay after the
+   tap and look chosen.
+3. **While the mouse is on another choice of the set, the chosen one turns grey.** So there is one black at a time. When
+   the mouse leaves, it is black again.
+4. **On a page that changes a settlement, grey also stays.** What the settlement had, and what you have taken out or
+   replaced, keeps a grey blot until you press it in again. It needs no mouse, so a tablet shows it too.
+5. **Where several may be chosen, the chosen one turns grey under the mouse,** since a press takes it out.
+
+In the code a set carries `data-blot-set`, a set of many `data-blot-each`, and what the settlement had `data-blot-had`.
+The state is always told to a screen reader too: `aria-pressed`, `aria-checked`, `aria-selected` or `aria-current`.
+
+### The sign that something can be pressed
+
+Behind every choice at rest lies its own outline, a breath darker than the paper with a thin rim. Somebody who looks for a
+button finds it. Somebody who reads does not notice it. It is there on touch screens, it is stronger for readers who asked
+for more contrast, and it is not printed.
+
+### Links
+
+| What | Value | Rule | File |
+|---|---|---|---|
+| At rest in a text | Body ink, underlined 1 px, 0.15 em below | `.sg a:not(.sg-btn)` `color: var(--oc-ink-body); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em` | `src/styles/siteGrammar.css` |
+| Under the mouse | Full ink, 0.025 em bolder, 120 ms | `-webkit-text-stroke: 0.025em var(--sf-link-ink)` `transition: color 120ms ease-out` | `src/styles/a11y.css` |
+
+A link in a sentence is always underlined. A link in a menu or a list of names is not, and is underlined under the mouse.
+A visited link looks like any other. The bolder stroke changes no width, so nothing on the page moves. On a dark ground the
+link goes to the paper's colour.
+
+### Deleting
+
+Red is the last colour a reader meets on a page, and it means that something will be gone. A red blot reads "Delete". It
+asks its question in place, right under itself, with two answers (`src/components/primitives/InPlaceQuestion.jsx`,
+`src/styles/inPlaceQuestion.css`). Taking out something that can be put back is not deleting and is not red.
+
+### The sign-in buttons
+
+The pop-up for signing in is the one place with plain boxes: square corners, 14 px words, 44 px high. "Sign in with Google" and
+"Sign in with Discord" carry the company's own mark, unchanged, in the company's own colours, on the same ground as the
+other boxes. The mark is silent for a screen reader, since the words name the company.
+
+| What | Value | Rule | File |
+|---|---|---|---|
+| Google's mark | 18 px square | `<img src="/signin/google-g.webp" alt="" width="18" height="18"` | `src/components/auth/providerMarks.jsx` |
+| Discord's mark | 21 px by 16 px, `#5865F2` | `viewBox="0 0 126.644 96" width="21" height="16"` `fill="#5865F2"` | `src/components/auth/providerMarks.jsx` |
+| Room for either mark | 22 px wide | `justifyContent: 'center', width: 22` | `src/components/auth/providerMarks.jsx` |
+| Between mark and words | 10 px | `MARKED_ACTION = Object.freeze({ gap: 10 })` | `src/components/auth/providerMarks.jsx` |
+
+### The smallest size to touch
+
+| What | Value | Rule | File |
+|---|---|---|---|
+| Anything that can be pressed, at least | 24 px by 24 px | `[role="button"]` `min-height: 24px; min-width: 24px` | `src/styles/a11y.css` |
+| A row of a list on a phone | 44 px | `.sg .sg-roll li` `min-height: 44px` | `src/styles/siteGrammar.css` |
+| A tab of a dossier | 44 px | `.lk-tabs .lk-tabs__sub.lk-tabs__tab--act[tabindex]` `min-height: 2.75rem` | `src/styles/organicDevices.css` |
+| An eye, a quill, a die | 44 px | `.ek-mark` `inline-size: 2.75rem; block-size: 2.75rem` | `src/styles/editKit.css` |
+
+On a phone everything a finger presses has 44 px in height, except a link inside a sentence.
+
+## 7 The parts of a page
+
+### The head
+
+The arrow. At a desk it holds the plaque (home), six painted words (Forge, Library, Realm, Compendium, Gallery, About) and a
+brass plate for signing in or for your account. The words are part of the painting. Over each lies a control without a look of
+its own: under the mouse a soft light falls on the word, on a touch screen nothing does. The keyboard's ring has two colours
+there, dark outside and pale inside, because the wood is light in one place and dark in another.
+
+| What | Value | Rule | File |
+|---|---|---|---|
+| The painting | 2133 px by 182 px | `STRIP_W = 2133` `STRIP_H = 182` | `src/components/nav/arrowGeometry.js` |
+| Its shaft | 68 px | `BAND_H = 68` | `src/components/nav/arrowGeometry.js` |
+| What hangs below the shaft | 110 px | `HANG_H = 110` | `src/components/nav/arrowGeometry.js` |
+| Drawn at most at | 0.6 of its size | `S_MAX = 0.6` | `src/components/nav/arrowGeometry.js` |
+| The whole arrow from | 1024 px | `FULL_MIN_VIEWPORT = 1024` | `src/components/nav/arrowGeometry.js` |
+
+The feather hangs into the page and is shown only while the page is at its top.
+
+Below 1024 px a dark bar at the foot of the window carries the words. It has six seats, on a phone five: the realm map is not
+offered there. The current one is gold and bold. When the page has been scrolled, the last seat leads back to the top.
+
+### A page's own head
+
+Small line, title, line below, in this order. The small line and the line below may be missing, the title never. There is one
+title to a page. It names the page as the menu does.
+
+### A dossier's head
+
+A dark bar stands on the sheet and belongs to it. It carries the name of the settlement in gold, size and kind beside it with
+a dot between two facts, and the dates at the right end. The dark bar is not a button.
+
+### The bookmark
+
+A dossier has a bookmark beside the sheet with two parts: "Jump to", which lists the sections, and "Actions". Each action is one line
+of words, with its price or its state after it in quiet ink. A line is never cut. No blots, no pictures. It stays in view while
+the page moves, it can stand on either side, and it is not printed. In a narrower window it is a row above the page that
+unfolds.
+
+| What | Value | Rule | File |
+|---|---|---|---|
+| Its width | 192 px | `.lk-dossier-card` `--lk-bm-box: 12rem` | `src/components/organic/dossierRail.css` |
+| The row in a narrow window | 52 px high | `.lk-sl` `--lk-sl-row: 3.25rem` | `src/components/organic/sectionList.css` |
+| The current section | Deepest ink, 700 | `.lk-sl-list a[aria-current]` `color: var(--_ink); font-weight: 700` | `src/components/organic/sectionList.css` |
+
+### Tabs
+
+A dossier has two rows. The upper row names the parts, in capitals. The chosen one is a box open at its foot, so that the page
+seems to continue into it. The lower row names the pages of that part, with a black blot on the chosen one. When there are more
+than fit, the row fades at its end and can be pushed.
+
+### Lists and rows
+
+| Page | A row |
+|---|---|
+| Library | Picture, name, size, state, health, then "Visit" and a red "Delete". A hairline between two rows. No box. |
+| Gallery | Two columns: picture, name, who made it, three lines of its description, votes. No box, a hairline under each. |
+| Compendium | The hub shows pictures with an underlined name and a count. Inside, lists under headings. |
+| Account | A menu at the left, sections at the right, a hairline between two sections. |
+
+| What | Value | Rule | File |
+|---|---|---|---|
+| Picture in the Library | 144 px by 72 px | `desk: { width: 144, height: 72 }` | `src/components/settlements/SettlementPicture.jsx` |
+| The same on a phone | 104 px by 78 px | `phone: { width: 104, height: 78 }` | `src/components/settlements/SettlementPicture.jsx` |
+| Picture in the Gallery | 170 px high | `GalleryImage({ item, height = 170 })` | `src/components/gallery/GalleryImage.jsx` |
+| Library's text | 14 px | `.sg.lib-sheet` `font-size: 14px` | `src/styles/librarySheet.css` |
+| A group's name in the Library | 20 px, 700 | `.sg .lib-group` `font-size: 20px; line-height: 1.25; font-weight: 700` | `src/styles/librarySheet.css` |
+
+### Tables
+
+Hairlines under the rows, no lines between columns, no stripes. Column heads are labels in secondary ink. The first cell of a row
+is its name in strong ink. Numbers stand at the right. A tick is drawn in ink, and a screen reader hears "Included". On a phone a
+table with many columns turns into one block to a row, each value with its label before it.
+
+### Facts
+
+A list of facts puts the label at the left in red capitals and the value at the right. On a phone the label stands over the
+value.
+
+| What | Value | Rule | File |
+|---|---|---|---|
+| Column of the labels | 176 px | `.sg .sg-fields > div` `grid-template-columns: 11rem 1fr` | `src/styles/siteGrammar.css` |
+
+### Forms
+
+- The name of a field stands above it, always in view. An example inside the field never replaces it.
+- A field is a line with nothing round it. While you write, the line is 2 px thick in the ink of the words. There is no ring
+  round a field, since the thick line does its work.
+- Text in a field is 16 px, so that a phone does not zoom in.
+- Help stands under the field in one line. An error stands in the same place, in red ink, and says what to do.
+- Choices are blots in even columns. A long list of choices has a search field over it that stays in view.
+- A slider is a thin line with a round grip. Its value stands at the end of the line as a number and as a word.
+- A checkbox is the browser's own, in ink.
+
+| What | Value | Rule | File |
+|---|---|---|---|
+| The line while you write | 2 px | `box-shadow: inset 0 -2px 0 currentColor` | `src/styles/blot.css` |
+| Column of a choice | 168 px | `.sg .cr-chips` `grid-template-columns: repeat(auto-fill, 10.5rem)` | `src/styles/createForms.css` |
+| Grip of a slider | 14 px | `.ink-slider` `--_thumb: 0.875rem` | `src/styles/inkSlider.css` |
+| Height of a slider | 32 px | `.ink-slider` `height: 2rem` | `src/styles/inkSlider.css` |
+| Checkbox | 18 px | `.sg .sg-filters input[type="checkbox"]` `width: 18px; height: 18px; margin: 0; accent-color: var(--oc-ink-strong)` | `src/styles/siteGrammar.css` |
+
+### Folds
+
+A section that opens has its heading as the button and a small ▴ after it, ▾ when it is open. The whole line can be pressed.
+
+### Notes and warnings
+
+A note stands on the paper as a paragraph with a hairline under it. A warning is bold red ink on the same paper. It has no box, no
+tint, no line at its side and no sign. It says what will happen and stands beside the action it is about.
+
+### Help
+
+A "?" in a ring opens a short note in the text, right under the line it explains. It pushes the page down and covers nothing.
+
+### Pop-ups
+
+A pop-up is for one thing that cannot stand on the page: signing in, the settings of a share. Questions such as "Delete this?"
+are asked in place.
+
+| What | Value | Rule | File |
+|---|---|---|---|
+| Width | 460 px at most | `width: 'min(100%, 460px)'` | `src/components/primitives/Dialog.jsx` |
+| Height | 680 px at most | `maxHeight: 'min(90vh, 680px)'` | `src/components/primitives/Dialog.jsx` |
+| The page behind it | 58 % dark ink | `background: 'rgba(27,20,8,0.58)'` | `src/components/primitives/Dialog.jsx` |
+| Sheet from the foot of a phone | 85 % of the height at most | `maxHeight: '85vh'` | `src/components/primitives/BottomSheet.jsx` |
+
+It has square corners, a hairline round it, no shadow, and a button with the word "Close". The Escape key closes it. The keyboard stays inside
+it and goes back to where it was. The small menus that open from the head stand on their own piece of torn paper
+(`src/styles/paperPop.css`).
+
+### Notices that slide in
+
+For something that has just happened: "Saved." One line, at most 520 px wide, over the page. An error is read out at once by
+a screen reader, anything else when the reader pauses (`src/components/primitives/Toast.jsx`).
+
+### An empty page
+
+A heading that says what will stand here, one sentence on how to begin, one button. No picture of an empty box, no joke
+(`src/components/primitives/EmptyState.jsx`).
+
+### Waiting
+
+While a page opens, the seal stands still over the words "Opening the page…" (`src/AppViews.jsx`). While a button works it shows
+a small wheel and cannot be pressed a second time. Forging has a sheet of its own: every step is brushed onto a black blot and stays
+there, and at the end the wax falls and is stamped (`src/components/generate/PipelineReveal.jsx`). No bars that guess, and no
+percentages.
+
+### An error
+
+| Case | What stands there |
+|---|---|
+| No such page | A title, one sentence, a gold "Go to Home". Everything in the middle. |
+| The page broke | A title, a gold "Reload" and a sepia "Try again". Everything in the middle. |
+| An action failed | A sentence in red ink beside the action. What the reader wrote is kept. |
+| Something is not allowed | A short label in red capitals, then a plain sentence with the reason and the way on (`src/components/primitives/RefusalNotice.jsx`). |
+
+These pages of one moment are the only ones whose text stands in the middle.
+
+### A page that changes a settlement
+
+The pages for adding and removing (institutions, people, goods, crises, the settlement itself) are all built alike.
+
+- At the left the names, in even columns under their kinds. Black is in, no blot is out, grey is what the settlement had.
+- At the right a narrow column that stays in view. At its top stands what the mouse or the keyboard is on: its description, its
+  facts, its warning. When the mouse is on nothing, nothing stands there. On a touch screen a tap on a name explains it.
+- Under it "What changes", in red capitals over a hairline. It names what follows from your choice, in this order: warnings, who
+  rules now, "Also added", "Also removed", what costs more or less, what is left as it was. Lists are lines of text, not bullets.
+- "Save" and "Cancel" stand in the bookmark, under "Actions". A line under the heading says so. Nothing changes until "Save".
+- On a phone a settlement is read. The actions for changing one are not offered there.
+
+| What | Value | Rule | File |
+|---|---|---|---|
+| Columns of names | 148 px at least | `.tp-names` `grid-template-columns: repeat(auto-fill, minmax(9.25rem, 1fr))` | `src/components/townPages/townPages.css` |
+| The column at the right | 256 px | `.tp-body--names` `grid-template-columns: minmax(0, 1fr) minmax(0, 16rem); gap: 2rem` | `src/components/townPages/townPages.css` |
+| "What changes" | Capitals, spaced 0.06 em, red ink, 1 px under it | `.tp-changes__head` `letter-spacing: 0.06em; text-transform: uppercase; color: var(--_rubric)` `border-bottom: 1px solid var(--_hairline)` | `src/components/townPages/townPages.css` |
+
+### Editing words
+
+In a dossier that you may edit, an eye and a quill stand at the right of a passage: the eye keeps it off the page you share, the quill
+changes it. A closed eye and a gold quill stay afterwards: hidden, and changed by you. The editing page shows the passage as
+it will stand, over one hairline, with the tools in a row above. A maker may use two fonts (Lora, Nunito), three sizes and four inks: ink, sepia, red, slate (`src/styles/editKit.css`,
+`src/styles/editKitPage.css`).
+
+### Something under development
+
+The two words "Under development", in italics, in dark gold on paper or in light gold on a dark ground. No box, no sign, no date
+(`src/components/UnderDevelopmentMark.jsx`).
+
+### The foot
+
+The links stand in a row on dark ink, from A to Z, with a thin upright stroke between two; on a phone a space does. Under them the
+seal, then the name with the year and one line in italics, at 14 px. From 1024 px the row of links stays in view.
+
+### A page on paper
+
+Printed from the browser, a page keeps its words and tables and loses the painting, the veil, the edge of the paper, the faint outlines
+and the bookmark. The good way to print a settlement is its PDF, in section 9.
+
+## 8 Pictures
+
+### The three kinds
+
+1. **Paintings.** They are drawn with a fine pen and washed with thin colour, like the plates of an old travel book. They lie
+   under a page or stand for a settlement.
+2. **Drawings** in the ink of the words: small signs, a plan, the emblem of a settlement.
+3. **Pictures of makers**, which they upload for their settlement. They always win over ours.
+
+### How a painting is made
+
+- Thin brown pen lines, shaded by hatching, with thin colour over them on old paper. Muted greens, browns and blue-grey, and one
+  dark red at most. No photograph, no smooth computer light, no thick outline.
+- Three subjects. A settlement, seen from a hill outside it, with a river and a road leading in. A desk, with books, a map, seals and a
+  candle or a lantern. People at work in plain old clothes: a scribe, a crier, travellers at a fire.
+- One calm, empty part, usually in the middle or at the right, because paper or a title lies over it.
+- Light comes from the sky, a fire, a lantern or a candle.
+- The same kind of country comes back: a bend of the river, an oak in front, low hills behind.
+- What it never shows: words that can be read, the arms of a real house or country, a known person, a wound or a dead body, a weapon being
+  used, anything of our own time.
+- It stands for a size or for a kind of work. It never claims to be one settlement.
+
+One old picture breaks the rule about words: `public/backgrounds/settlement-progression.webp` on the About pages carries printed words.
+Its description says the same in full. Do not make another like it: words belong on the page.
+
+### The sizes of a settlement
+
+There are six sizes and three paintings for them. The same painting stands in the Library, in the Gallery, behind a shared settlement
+and on the card of its link (`src/domain/display/tierStockImage.js`).
+
+| File | Size | Stands for |
+|---|---|---|
+| `public/backgrounds/landing/thorpe-1400.jpg` | 1400 × 933 | thorpe and hamlet |
+| `public/backgrounds/landing/village-1400.jpg` | 1400 × 788 | village and town |
+| `public/backgrounds/landing/city-1400.jpg` | 1400 × 788 | city and metropolis |
+
+The home page has a picture of its own for each size, all six of one valley, so that one sees a place grow.
+
+| File | Size | Stands for |
+|---|---|---|
+| `public/evolution/thorp.jpg` | 800 × 446 | thorpe |
+| `public/evolution/hamlet.jpg` | 800 × 446 | hamlet |
+| `public/evolution/village.jpg` | 800 × 446 | village |
+| `public/evolution/town.jpg` | 800 × 446 | town |
+| `public/evolution/city.jpg` | 800 × 446 | city |
+| `public/evolution/metropolis.jpg` | 800 × 446 | metropolis |
+
+### Under the pages
+
+`src/config/pageBackgrounds.js` gives each page its painting. Each is there twice, as WebP and as JPEG, and the browser takes
+one.
+
+| File | Size | Lies under |
+|---|---|---|
+| `public/backgrounds/create.webp` | 1672 × 941 | Forge, and confirming a mail |
+| `public/backgrounds/settlements.webp` | 1672 × 933 | Library |
+| `public/backgrounds/compendium.webp` | 1672 × 933 | Compendium |
+| `public/backgrounds/gallery.webp` | 1672 × 933 | Gallery |
+| `public/backgrounds/pricing.webp` | 1672 × 941 | Pricing |
+| `public/backgrounds/account.webp` | 1672 × 941 | Account |
+| `public/backgrounds/about.webp` | 1672 × 933 | About, the Guide, a page that is not found |
+| `public/backgrounds/world-map.webp` | 1672 × 933 | Realm |
+| `public/backgrounds/thorpe.webp` | 1536 × 1024 | A small settlement being forged |
+| `public/backgrounds/village.webp` | 1672 × 941 | A middle one |
+| `public/backgrounds/city.webp` | 1672 × 933 | A large one |
+
+A picture at the head of a Compendium chapter is 800 × 320 px and lies in `public/backgrounds/compendium/`.
+
+### Weight
+
+- A painting under a page is at most 430 KB as WebP. The three of the sizes are at most 310 KB.
+- A picture lower down a page loads when the reader comes near it (`loading="lazy"`).
+- Width and height are always written, so that the page does not jump.
+- A picture is cut to its frame from the middle (`object-fit: cover`). It is never squeezed.
+- Every picture that a machine helped to make carries that in its own data. The list is `scripts/ai-media-provenance.json`.
+
+### Drawings and signs
+
+The site speaks in words. A sign stands alone only where a word cannot.
+
+| Sign | Means | File |
+|---|---|---|
+| Thumb, person, magnifying glass | A vote, who made it, search. Each beside its word or its field. | `src/styles/inkMark.css` |
+| Eye, quill | Hide a passage from those you share with, change it. | `src/components/editKit/editMarks.jsx` |
+| Die | Give me another name. | `src/components/townPages/DieMark.jsx` |
+| "?" in a ring | Help. | `src/styles/organicDevices.css` |
+| ▴ and ▾ | Shut and open. | `src/styles/organicDevices.css` |
+| Small boxes, filled or empty | A rating from one to five, always with its word. | `src/styles/organicDevices.css` |
+
+They are drawn with one line of even width, in the ink of the words beside them. No emoji. No icons from a collection on a page;
+only the realm map, which is under development, has pictograms.
+
+| What | Value | Rule | File |
+|---|---|---|---|
+| Line of a sign | 2.25 on a square of 24 | `stroke-width='2.25'` `viewBox='0 0 24 24'` | `src/styles/inkMark.css` |
+| Its size | As high as the letters, 1 em | `.sf-ink-mark` `width: 1em; height: 1em` | `src/styles/inkMark.css` |
+| Eye and quill | 20 px | `.ek-mark svg` `width: 1.25rem; height: 1.25rem` | `src/styles/editKit.css` |
+
+A settlement whose picture cannot be loaded shows its emblem, a small drawing made from its name
+(`src/design/organic/ornament/compose.js`).
+
+### Maps
+
+The map in a picture is drawn on the same paper in the same inks: brown coast, thin roads, names in Lora. It has no bright sea and no
+satellite look. The realm map itself is under development.
+
+### Words for someone who cannot see the picture
+
+| Picture | Its description |
+|---|---|
+| Our painting in the Gallery | "A painting of a typical village, not of Mossgate." It says that the painting is not the place. |
+| A sample settlement | "A village like Mossgate" |
+| A maker's picture | What the maker wrote, or the name of the settlement. |
+| Our painting beside the name and size in the same row | Empty. The words are there already. |
+| A painting under a page, a seal beside the name, any ornament | Empty. |
+| A picture that explains something | What it explains, in whole sentences. |
+
+A description says what is there. It does not begin with "Image of".
+
+## 9 Outside the site
+
+### The card of a shared link
+
+For a settlement the card shows, in this order: the picture its maker chose, our painting of its size, a drawn card, the house card
+`public/og-craft.png`. The title is "Name by maker". The text is what the maker wrote about it, at most 200 characters, or "Name, a village
+of 640 people. Forged and shared on SettlementForge." Nothing that is hidden from players ever reaches a card
+(`api/_galleryMeta.js`, `src/lib/sharedDossierLine.js`).
+
+Every other page shows the house card: a dark band with a gold rule under it, then on paper the plaque and the line "Living settlements for
+game masters".
+
+| What | Value | Rule | File |
+|---|---|---|---|
+| A card | 1200 px by 630 px | `CARD = Object.freeze({ w: 1200, h: 630 })` | `scripts/derive-brand-marks.mjs` |
+| Its dark band | 150 px high | `CARD_BAND_H = 150` | `scripts/derive-brand-marks.mjs` |
+| The gold rule under it | 4 px | `CARD_RULE_TOP_H = 4` | `scripts/derive-brand-marks.mjs` |
+| Ink of the band | `#2C2210` to `#1B1408` | `CARD_INK_TOP = '#2C2210'` `CARD_INK_BOTTOM = '#1B1408'` | `scripts/derive-brand-marks.mjs` |
+| Gold of the rule | `#D9B566` to `#C9A24C` | `CARD_GOLD_LEFT = '#D9B566'` `CARD_GOLD_RIGHT = '#C9A24C'` | `scripts/derive-brand-marks.mjs` |
+
+The drawn card (`supabase/functions/og-image/index.ts`) has the same band and the same rule, the name of the settlement large in
+Lora, and up to three facts in one row.
+
+What carries over: paper, inks, gold, both fonts, the marks. What does not: blots, torn edges, anything that can be pressed.
+
+### Mails
+
+A mail is plain text. It has no pictures, no colours, no buttons and no logo, so it reads the same in every program. The parts are a
+subject that says what happened, a short text, one full address on a line of its own, and the name with `https://settlementforge.com` as
+the signature. A date is written "4 January 2027". The texts are in `supabase/functions/send-email/index.ts` and its neighbours, and
+go out through `supabase/functions/_shared/mailAdapter.ts`.
+
+What carries over: the name and the voice. The look does not.
+
+### The printed dossier
+
+The PDF is a small book on cream paper, drawn by `src/pdf/`. Its colours are the site's, made darker where a thin ink would fade in print.
+
+| What | Value | Rule | File |
+|---|---|---|---|
+| Name on the cover | 56 pt | `fontFamily: 'Lora', fontSize: 56, fontWeight: 700` | `src/pdf/theme.js` |
+| Head of a chapter | 28 pt | `fontFamily: 'Lora', fontSize: 28, fontWeight: 700, color: palette.ink, lineHeight: 1.2` | `src/pdf/theme.js` |
+| Section | 18 pt | `fontFamily: 'Lora', fontSize: 18, fontWeight: 700` | `src/pdf/theme.js` |
+| Part of a section | 12 pt, 800, gold | `fontFamily: 'Nunito', fontSize: 12, fontWeight: 800, color: palette.gold` | `src/pdf/theme.js` |
+| Running text | 10 pt, line 1.45 | `fontFamily: 'Lora', fontSize: 10, color: palette.second, lineHeight: 1.45` | `src/pdf/theme.js` |
+| Longer prose | 10.5 pt, line 1.55 | `fontSize: 10.5, color: palette.second, lineHeight: 1.55` | `src/pdf/theme.js` |
+| Label | 8.5 pt | `fontFamily: 'Nunito', fontSize: 8.5, color: palette.muted, fontWeight: 700` | `src/pdf/theme.js` |
+| Smallest print | 8 pt | `'6.5': 8, '7': 8, '7.5': 8` | `src/pdf/theme.js` |
+| Margins on A4 | above 51 pt, below 62 pt, sides 45 pt | `size: 'A4',` `marginTop: 51, marginBottom: 62, marginH: 45` | `src/pdf/theme.js` |
+| Margins on US Letter | above 51 pt, below 62 pt, sides 48 pt | `size: 'LETTER', marginTop: 51, marginBottom: 62, marginH: 48` | `src/pdf/theme.js` |
+| Body ink | `#3D2B1A` | `second: '#3d2b1a'` | `src/pdf/theme.js` |
+| Quiet ink | `#6B5340` | `muted: '#6b5340'` | `src/pdf/theme.js` |
+| Gold | `#A0762A` | `gold: '#a0762a'` | `src/pdf/theme.js` |
+| Red | `#8B1A1A` | `bad: '#8b1a1a'` | `src/pdf/theme.js` |
+| Lines | `#E0D0B0` | `border: '#e0d0b0'` | `src/pdf/theme.js` |
+| Paper | `#FFFBF5` | `CARD: '#FFFBF5'` | `src/design/tokens.js` |
+
+Every page has the settlement's name at its upper left and "Settlement dossier" at its upper right, "SettlementForge" and "Page 3 of 12" at its
+foot. The cover carries the seal, the drawn device and the settlement's emblem. There is no green in print.
+
+What carries over: fonts, inks, hairlines, red labels, the double line under a sum. What does not: paintings, blots, torn edges, everything
+that can be pressed.
+
+### The Foundry export
+
+The module for Foundry VTT holds journal pages in plain Markdown (`src/foundry/journalPages.js`). The words, their order, the headings and the lists carry
+over. Fonts, colours and pictures do not: the journal takes the look that the table has chosen in Foundry. The module brings no
+style sheet.
+
+## 10 Movement
+
+Movement answers something the reader did, and is over quickly. Nothing moves by itself to be noticed.
+
+| Name in the code | Value | Used for |
+|---|---|---|
+| `--oc-motion-press` | `120ms` | A button gives way. A link takes its sign. |
+| `--oc-motion-ink` | `180ms` | Black comes and goes under the mouse. |
+| `--oc-motion-strike` | `300ms` | A line is struck through. |
+| `--oc-motion-settle` | `420ms` | A page or a sheet comes to rest. |
+| `--oc-motion-lay` | `640ms` | A page is laid down. The longest. |
+| `--oc-ease-ink` | `cubic-bezier(0.33, 0, 0.2, 1)` | Ink. |
+| `--oc-ease-settle` | `cubic-bezier(0.22, 1, 0.36, 1)` | Coming to rest. |
+| `--oc-ease-press` | `cubic-bezier(0.4, 0, 0.6, 1)` | Pressing. |
+
+`src/design/organic/motion.js` names twelve movements, and a page uses no other: laying a page down, unfolding, drawing a rule, darkening,
+pressing, a slip sliding in, turning a leaf, a seal being pressed, one pulse of ink, dimming the page behind a pop-up, a draft settling, striking
+out a line. Nothing bounces, swings or overshoots.
+
+A second table in `src/design/tokens.js` says how a whole part of a page arrives.
+
+| Name in the code | Value | Used for |
+|---|---|---|
+| `MOTION.none.durationMs` | 0 | Most things. |
+| `MOTION.settle.durationMs` | 320 | A part comes to rest. |
+| `MOTION.settle.translateYPx` | 6 | How far it rises. |
+| `MOTION.reveal.durationMs` | 640 | A solemn page. |
+
+| What moves | Value | Rule | File |
+|---|---|---|---|
+| The edge of a blot under the mouse | One round in 3 s, 2 px at most | `sf-blot-wave 3s ease-in-out infinite paused` `--sf-wave-w: 2px` | `src/styles/a11y.css` |
+| The same, coming to rest | 600 ms | `transition: --sf-wave-reach 600ms ease-out` | `src/styles/a11y.css` |
+| The wheel of a waiting button | One turn in 1.2 s | `sf-spin 1.2s linear infinite` | `src/index.css` |
+| The sheet, pulled down at the top of a page to show the painting | Back in 380 ms | `BACK_MS = 380` | `src/lib/topPicture.js` |
+
+The wave runs only while the mouse or the keyboard is on the blot. The fog on the home page moves only when the page is scrolled.
+
+**A reader who asked for less movement** (`prefers-reduced-motion`) gets every change at once: no wave, no fog, no rising page, no pull at the top.
+Everything that a movement showed is there without it. Test a new page both ways.
+
+## 11 Every reader
+
+| Reader | What a page must have |
+|---|---|
+| Everybody | Contrast as in section 3. Text that can be doubled in size without anything being cut or covered. A meaning never told by colour alone. |
+| With the keyboard | Everything can be reached and used. The order follows the page. The ring is always seen, also on the painted head. The first stop is a link that leads past the head. A pop-up holds the keyboard, closes with Escape and gives it back. |
+| With a screen reader | One title, headings in order. Real buttons and real links. A state told by its attribute. Pictures described as in section 8. Notices read out. Capitals made by the style sheet. |
+| With less movement | Section 10. |
+| With more contrast | A stronger outline behind each choice. |
+| With their own colours | Boxes in place of blots. The ring and the line under a field still show. |
+| On a tablet | Everything of the desk. Nothing depends on a mouse: what is explained under the mouse is also shown when a name is tapped. |
+| On a phone | Section 5's phone form. 44 px to press. Nothing scrolls sideways but a row of tabs. The foot bar never covers a control. |
+
+What a phone does not offer: changing a settlement (it is read there), and the realm map. A page says so in one plain sentence where a reader
+would look for it.
+
+| Name in the code | Value | Used for |
+|---|---|---|
+| `CHROME.bottomNav` | 57 | Height of the bar at the foot. |
+| `CHROME.mainPadMobile` | 100 | Room under a page on a phone, so that the bar covers nothing. |
+| `CHROME.footerPadMobile` | 88 | The same under the foot. |
+| `CHROME.stickyTop` | 12 | Room over something that stays in view. |
+
+`tests/design/contrast.test.js` holds the contrast of the tokens. The rules for ring, size to touch and less movement are in
+`src/styles/a11y.css`.
+
+## 12 Where it lives, and the list before a page goes out
+
+| Thing | File |
+|---|---|
+| Colours, type, spaces, times | `src/design/tokens.js` |
+| Inks | `src/design/organic/ink.js` |
+| Inks of buttons | `src/design/organic/instruments.js` |
+| The twelve movements | `src/design/organic/motion.js` |
+| Smallest sizes of text | `src/design/proseScale.js` |
+| Short names for old parts, measures of the frame | `src/components/theme.js` |
+| Fonts, page ground | `src/index.css` |
+| A sheet and its parts | `src/styles/siteGrammar.css` |
+| Paper over a painting | `src/styles/siteWash.css` |
+| Torn edges | `src/design/paperEdge.js` |
+| Which painting lies under which page | `src/config/pageBackgrounds.js` |
+| Ink blots | `src/styles/blot.css` |
+| Links, ring, sizes to touch, less movement | `src/styles/a11y.css` |
+| Buttons | `src/components/primitives/Button.jsx` |
+| Pop-ups | `src/components/primitives/Dialog.jsx` |
+| The arrow | `src/components/nav/arrowGeometry.js` |
+| The parts of a dossier | `src/styles/organicDevices.css` |
+| The dark bar | `src/components/organic/dossierBar.css` |
+| The bookmark | `src/components/organic/dossierRail.css` |
+| Forms and choices | `src/styles/createForms.css` |
+| Library | `src/styles/librarySheet.css` |
+| Gallery | `src/styles/galleryPage.css` |
+| Compendium | `src/styles/compendiumPage.css` |
+| Account | `src/styles/accountSheet.css` |
+| Pricing | `src/styles/pricingPage.css` |
+| Pages that change a settlement | `src/components/townPages/townPages.css` |
+| Editing words | `src/styles/editKitPage.css` |
+| Forging | `src/components/generate/pipelineReveal.css` |
+| Signing in | `src/styles/signinSheet.css` |
+| Marks | `public/brand/` |
+| How marks are made | `scripts/derive-brand-marks.mjs` |
+| The card of a shared link | `api/_galleryMeta.js` |
+| Mails | `supabase/functions/send-email/index.ts` |
+| The PDF | `src/pdf/theme.js` |
+| Foundry | `src/foundry/moduleBuilder.js` |
+
+### Before a page goes out
+
+Look
+
+- [ ] One of the two sheets, with the right painting under it.
+- [ ] One title. It names the page as the menu does.
+- [ ] Every colour, space and size comes from a token. No value written by hand.
+- [ ] One gold blot at most in each part of the page. A red button only for deleting.
+- [ ] No box, tint or shadow round something that is read. No round corner.
+- [ ] Nothing under 14 px at a desk, no pressed words under 14 px anywhere.
+- [ ] No sign where a word would do.
+
+Use
+
+- [ ] Every state is there: at rest, mouse, held, chosen, switched off, waiting, keyboard.
+- [ ] Empty, waiting and failed have each been looked at.
+- [ ] What is chosen is black, what the settlement had is grey.
+- [ ] Deleting asks in place, and the question says what will be gone.
+
+Readers
+
+- [ ] Used once with the keyboard alone.
+- [ ] Looked at 390 px, 820 px and 1440 px wide. Nothing moves sideways, nothing is cut.
+- [ ] Text doubled in size.
+- [ ] Less movement switched on.
+- [ ] Every picture has its description, or an empty one on purpose.
+- [ ] Printed once, if anybody might print it.
+
+Words
+
+- [ ] Read against part two.
+
+---
+
+# Part two: the voice
+
+The rules for words stand in [`VOICE_AND_TONE.md`](./VOICE_AND_TONE.md).

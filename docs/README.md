@@ -44,6 +44,8 @@ and a canonical doc disagree, the canonical doc wins.
 | [`analytics-event-taxonomy.md`](./analytics-event-taxonomy.md) | The analytics event contract (enforced by the gate). |
 | [`abuse-model.md`](./abuse-model.md) | Abuse / threat model. |
 | [`settlement-schema.md`](./settlement-schema.md) | Settlement-shape reference. |
+| [`BRAND_AND_STYLE.md`](./BRAND_AND_STYLE.md) | The brand and style guide: marks, colours, type, space, buttons, pictures, movement. Its tables are held against the code by `tests/docs/brandAndStyle.test.js`. |
+| [`UIUX_PRINCIPLES.md`](./UIUX_PRINCIPLES.md) | Principles of use and the two review checklists. |
 | [`azgaar-bridge.md`](./azgaar-bridge.md) | Azgaar FMG map bridge — setup. |
 | [`fmg-fork.md`](./fmg-fork.md) | FMG fork — upgrade/reconciliation procedure. |
 | [`email-lifecycle.md`](./email-lifecycle.md) | Transactional-email setup + lifecycle. |

@@ -2323,6 +2323,12 @@ check_caught "site-page-about each state of the Roadmap stands under the grammar
 perl -0pi -e "s/    reactivateFail:      'That settlement was not reactivated\. Try again\.',/    reactivateFail:      'That settlement could not be reactivated. Try again.',/" src/copy/en.js
 check_caught "words-build-c/RULED-7 S6 the reactivation refusal says Try again" src/copy/en.js "npx vitest run tests/copy/wordsBuildC.pins.test.js --no-file-parallelism" "RULED-7 S6: src/copy/en.js"
 
+# 171. THE STYLE GUIDE SAYS WHAT THE CODE HOLDS (docs/BRAND_AND_STYLE.md, 2026-12-24).
+#      The title of a page grows by one pixel; tests/docs/brandAndStyle.test.js must red, since the guide says 32 px.
+#      Measured in this checkout (2026-12-24): clean => 10 passed; planted => 1 red, 9 passed; restored => 10 passed.
+perl -0pi -e 's/font-size: 32px/font-size: 33px/' src/styles/siteGrammar.css
+check_caught "docs/the style guide says what the code holds" src/styles/siteGrammar.css "npx vitest run tests/docs/brandAndStyle.test.js --no-file-parallelism" "quotes rules that stand in the files it names"
+
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"
 for r in "${results[@]}"; do echo "  $r"; done
