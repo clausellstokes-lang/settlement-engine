@@ -9,6 +9,9 @@ import { withOfferStepsAsServed } from '../../../src/domain/display/offerStepsSe
 import { publicVeiledRecordOf, toPublicSafe } from '../../../src/domain/display/publicSafe.js';
 import { projectShareVeil, writeShareVeil } from '../../../src/domain/display/galleryVeil.js';
 import { cardPartAddress } from '../../../src/domain/editKit/partFields.js';
+import { saveEntryWithoutSeed } from '../../../src/lib/exportSeedStrip.js';
+import { scrubImportedConfig, scrubImportedEditState, scrubImportedSeeds, scrubImportedTreasury } from '../../../src/lib/importScrub.js';
+import { buildWorldExport } from '../../../src/lib/worldExport.js';
 import { pricedTown } from '../../helpers/pricedTown.js';
 import { forgedTown } from '../../helpers/forgedForPrices.js';
 
@@ -62,5 +65,18 @@ describe('the steps a reader is served', () => {
       expect(out.economicState.offerSteps, address).toEqual([]);
       expect(out.economicState.priceSteps, address).toEqual(town.economicState.priceSteps);
     }
+  });
+
+  test('the maker\'s own files keep every step, there and back; a file made for players is cut as their page is', () => {
+    const file = saveEntryWithoutSeed({ id: 's1', settlement: town }).settlement;
+    const back = scrubImportedSeeds(scrubImportedEditState(scrubImportedTreasury({ ...file, config: scrubImportedConfig(file.config) })));
+    for (const kept of [file, back]) {
+      expect(kept.economicState.offerSteps).toEqual([KEPT, GONE]);
+      expect(kept.economicState.priceSteps).toEqual(town.economicState.priceSteps);
+      expect(Object.values(kept.availableServices).flat().find((r) => r.name === 'Fresh bread').price).toBe('double');
+      expect(kept.config._fortuneLawVersion).toBe(3);
+    }
+    const [maker, players] = ['dm', 'player'].map((variant) => buildWorldExport({ name: 'Realm', settlements: [{ id: 's1', settlement: town }] }, { variant }).settlements[0].dossier);
+    expect([maker, players].map((d) => d.economicState.offerSteps)).toEqual([[KEPT, GONE], [KEPT]]);
   });
 });
