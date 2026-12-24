@@ -19,6 +19,7 @@ import {
 } from '../../store/savedSettlementsHydration.js';
 import { lineAfter } from '../../store/lineAfter.js';
 import { stateOfRow } from '../../store/stoodBefore.js';
+import { CHOSEN } from './rowError.js';
 import {
   canonPhaseOf, dayGapBand, hasAiData, lastEditedMs, computeBulkDelete,
 } from './helpers.js';
@@ -122,7 +123,8 @@ export function createLibraryBatchPersister({
           ? { ...previousDetail, saveData: previousDetail }
           : null);
       }
-      setPersistenceError(t('errors.persistFail'), touchedIds[0]);
+      // Said of what was to be deleted, never of a neighbour that only loses its link to it; for several, in the Select bar.
+      setPersistenceError(t('errors.persistFail'), options.errorAt ?? options.deletes?.[0] ?? touchedIds[0]);
       return false;
     }
   };
@@ -244,7 +246,7 @@ export function createLibraryDeleteHandlers({
   setPersistenceError,
   persistBatch,
 }) {
-  const runLocked = async (ids, operation) => {
+  const runLocked = async (ids, operation, errorAt = ids[0]) => {
     const hydration = captureSavedSettlementsHydration(useStore.getState(), ownerId);
     if (!hydration) return { ok: false, reason: 'auth_session_changed' };
     const lock = useStore.getState().withSettlementDeletionLock;
@@ -254,7 +256,7 @@ export function createLibraryDeleteHandlers({
       return { ok: false, reason: 'auth_session_changed' };
     }
     const message = result?.ok === false && deletionRefusalText(result.reason);
-    if (message) setPersistenceError(message, ids[0]);
+    if (message) setPersistenceError(message, errorAt);
     return result;
   };
 
@@ -347,7 +349,7 @@ export function createLibraryDeleteHandlers({
     ) {
       setDetail(null);
     }
-    const persisted = await persistBatch(remaining, modifiedIds, { deletes: ids });
+    const persisted = await persistBatch(remaining, modifiedIds, { deletes: ids, errorAt: CHOSEN });
     if (!isCurrentSavedSettlementsHydration(useStore.getState(), hydration)) {
       return { ok: false, reason: 'auth_session_changed' };
     }
@@ -357,7 +359,7 @@ export function createLibraryDeleteHandlers({
     const removed = await removeSuccessfulIds(ids, mutationToken);
     if (removed.ok) tellLostLinks(saves, remaining, modifiedIds);
     return removed;
-  });
+  }, CHOSEN);
 
   return { deleteConfirmed, bulkDeleteConfirmed };
 }

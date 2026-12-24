@@ -1,7 +1,7 @@
 /**
  * BulkActionBar: the Library's Select bar (UX overhaul Phase 3, plan §4.2). It stands while "Select" is on, says how many
  * settlements are chosen and offers what can be done with them: Add to campaign, Canonize, Export, Delete. It also owns its
- * own delete question and the line of an export that failed.
+ * own delete question and the line of an act on several that failed.
  *
  * ON THE PAPER: no ground and no frame. "Add to campaign" unfolds the campaigns as a row beneath the bar, in the page's flow
  * (hooks/useUnfold.js); "Delete" unfolds its question there, as on a settlement's line. One wrapping row at every width, the
@@ -31,15 +31,17 @@ import { usedTool } from '../../lib/usage.js';
  *   bulk: ReturnType<typeof import('../../hooks/useLibraryBulkSelect.js').useLibraryBulkSelect>,
  *   campaigns: Array<{ id: string, name: string }>,
  *   canManageCampaigns: boolean,
+ *   error?: string | null,
  * }} props
  */
-export default function BulkActionBar({ bulk, campaigns = [], canManageCampaigns }) {
+export default function BulkActionBar({ bulk, campaigns = [], canManageCampaigns, error = null }) {
   const phone = useIsMobile(601); // PHONE VIEW 1: at a phone's width (`max-width: 600px`) no town is moved or canonized
   const selectedCount = bulk.selectedIds.size;
+  const disabled = selectedCount === 0;
+  const asked = bulk.deleteConfirm && !disabled;
   // What the chosen ones lose turns on whether a PDF was bought, asked when the question opens (row 780).
   const chosenSaves = bulk.selectedSaves || [];
-  const bought = useBoughtAnswers(bulk.deleteConfirm ? chosenSaves.map(save => save.id) : []);
-  const disabled = selectedCount === 0;
+  const bought = useBoughtAnswers(asked ? chosenSaves.map(save => save.id) : []);
   const deleteBlocked = !!bulk.getDeleteBlock?.();
   const choice = useUnfold();
   const questionId = useId();
@@ -49,7 +51,7 @@ export default function BulkActionBar({ bulk, campaigns = [], canManageCampaigns
   const addable = canManageCampaigns && !phone && (campaigns.length > 0 || NEW_CAMPAIGN_SHOWN);
   const choosing = choice.open && !disabled;
   // The press asks, and a second one, like "Keep", folds the question again; counted as on a settlement's line.
-  const askOrKeep = () => { usedTool('library', bulk.deleteConfirm ? 'delete_kept' : 'delete'); bulk.setDeleteConfirm(!bulk.deleteConfirm); };
+  const askOrKeep = () => { usedTool('library', asked ? 'delete_kept' : 'delete'); bulk.setDeleteConfirm(!asked); };
 
   return (
     <div data-testid="bulk-action-bar" className="lib-bulk">
@@ -77,7 +79,7 @@ export default function BulkActionBar({ bulk, campaigns = [], canManageCampaigns
         </LaunchGatedExport>
 
         <span className="lib-bulk__end">
-          <DeletePress ref={deleteRef} asked={bulk.deleteConfirm} question={questionId} disabled={disabled || deleteBlocked}
+          <DeletePress ref={deleteRef} asked={asked} question={questionId} disabled={disabled || deleteBlocked}
             onClick={askOrKeep} />
           <Button variant="secondary" size="sm" onClick={bulk.clear}>Done</Button>
         </span>
@@ -98,7 +100,10 @@ export default function BulkActionBar({ bulk, campaigns = [], canManageCampaigns
       {/* A failed bulk export is not silent (P10); the choice is kept (the hook does not clear it on failure), so it can be tried again. */}
       {bulk.exportError && <div role="alert" style={{ fontSize: FS['14'], color: RED, fontFamily: sans }}>{bulk.exportError}</div>}
 
-      {bulk.deleteConfirm && (
+      {/* A deletion of several that failed is told here, beside the press, and not under one of their lines. */}
+      {error && <div role="alert" style={{ fontSize: FS['14'], color: RED, fontFamily: sans }}>{error}</div>}
+
+      {asked && (
         <div id={questionId}>
           <DeleteConfirmation
             entityName={`${selectedCount} settlement${selectedCount === 1 ? '' : 's'}`}

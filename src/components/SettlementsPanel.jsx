@@ -21,6 +21,7 @@ import {
 } from '../domain/relationships/canonicalRelationship.js';
 import { buildInterSettlementNPCs } from '../domain/relationships/neighbourBackLink.js';
 import { useLibraryBulkSelect } from '../hooks/useLibraryBulkSelect.js';
+import useLinesLeave from '../hooks/useLinesLeave.js';
 import useIsMobile from '../hooks/useIsMobile.js';
 import { useLibraryLiveWorld } from '../hooks/useLibraryLiveWorld.js';
 import LibraryToolbar, { applyLibraryFilters as _applyLibraryFilters } from './library/LibraryToolbar.jsx';
@@ -39,7 +40,8 @@ import {
   createLibraryDeleteHandlers,
 } from './settlements/libraryDeleteHandlers.js';
 import { renameClosesFirst, renameHidesFirst } from './settlements/libraryRenameHides.js';
-import { RowError } from './settlements/rowError.js';
+import { CHOSEN, RowError } from './settlements/rowError.js';
+import { SR_ONLY } from './settlements/LedgerHeads.jsx';
 import { LibraryNoMatch, LibraryOpening, AddressNotHeld } from './settlements/libraryListStates.jsx';
 import { SampleDashboard } from './settlements/SampleDashboard.jsx';
 import SaveQuotaMeter from './settlements/SaveQuotaMeter.jsx';
@@ -251,6 +253,7 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
 
   const [deleteId, setDeleteId] = useState(null);
   const [detail, setDetail] = useState(null);
+  const { said, leave, deleting } = useLinesLeave();
   const [linking, setLinking] = useState(false);
   const [_networkVersion, setNetworkVersion] = useState(0);
   const [editNamesOpen, setEditNamesOpen] = useState(false);
@@ -545,6 +548,9 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
     ownerId: authUser?.id ?? null, saves, detail, setDetail, setDeleteId,
     setSaves, setPersistenceError, persistBatch,
   });
+  const rowsOf = ids => saves.filter(s => ids.map(String).includes(String(s.id)));
+  const deleteLine = id => deleting(rowsOf([id]), () => deleteConfirmed(id));
+  const removeLine = (campaignId, id) => leave([id], () => removeFromCampaign(campaignId, id));
 
   // ── Link ────────────────────────────────────────────────────────────────
   const handleLink = (linkedSave, relType) => {
@@ -659,26 +665,6 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
     canonizeSavedSettlement(s.id);
   }, [canonizeSavedSettlement]);
 
-  const handleApplyRegionalImpact = useCallback((campaignId, impactId) => {
-    applyQueuedRegionalImpact(campaignId, impactId);
-  }, [applyQueuedRegionalImpact]);
-
-  const handleIgnoreRegionalImpact = useCallback((campaignId, impactId) => {
-    ignoreQueuedRegionalImpact(campaignId, impactId);
-  }, [ignoreQueuedRegionalImpact]);
-
-  const handleResolveRegionalImpact = useCallback((campaignId, impactId) => {
-    resolveRegionalImpact(campaignId, impactId);
-  }, [resolveRegionalImpact]);
-
-  const handleApplyAllRegionalImpacts = useCallback((campaignId) => {
-    applyAllQueuedRegionalImpacts(campaignId);
-  }, [applyAllQueuedRegionalImpacts]);
-
-  const handleIgnoreAllRegionalImpacts = useCallback((campaignId) => {
-    ignoreAllQueuedRegionalImpacts(campaignId);
-  }, [ignoreAllQueuedRegionalImpacts]);
-
   // P108 / E-6 — Library search + sort + filter state. Self-contained
   // here; LibraryToolbar is a controlled component. The filter pipeline
   // (applyLibraryFilters) is a pure function over the saves array.
@@ -707,13 +693,16 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
   const sortedShelf = useMemo(() => _applyLibraryFilters(saves, { sort: librarySort }), [saves, librarySort]);
 
   // ── Bulk multi-select (state + actions live in the extracted hook) ─────────
+  // What a failed deletion of several says stands in the Select bar, and goes when the bar is folded.
+  const forgetChosenError = useCallback(() => setPersistence(p => (p?.saveId === CHOSEN ? null : p)), []);
   const bulk = useLibraryBulkSelect({
     // The shelf's rows, never the raw array — a bulk action may only resolve a
     // selection against what the shelf can offer. See `shelfSaves` above.
     saves: shelfSaves,
     addToCampaign,
     canonizeSavedSettlement,
-    bulkDeleteConfirmed,
+    bulkDeleteConfirmed: ids => deleting(rowsOf(ids), () => bulkDeleteConfirmed(ids)),
+    onClosed: forgetChosenError,
     getCampaignMembershipBlock,
     getSettlementDeletionBlock,
     isActive: isSaveActive,
@@ -776,7 +765,8 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
   // ── List view ───────────────────────────────────────────────────────────
   // Row 798: an error stands under the settlement it speaks of, a plain red line with no box. At the head of the page
   // stand only a Library that did not load and an error whose row the list is not showing.
-  const rowShown = error => error?.saveId != null && filteredSaves.some(s => String(s.id) === String(error.saveId));
+  const barError = selectMode && persistence?.saveId === CHOSEN ? persistence : null; // of several at once: in the Select bar
+  const rowShown = error => error?.saveId != null && (error === barError || filteredSaves.some(s => String(s.id) === String(error.saveId)));
   const rowError = [reactivationError, persistence].find(rowShown) || null;
   const alertStyle = { color:swatch.danger, fontFamily:sans, fontSize:FS['14'] };
   return (
@@ -799,6 +789,7 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
         title="Library"
         titleStyle={{ fontFamily: "'Lora', Georgia, serif", fontSize: mobile ? FS['28'] : FS['32'], lineHeight: 1.2 }}
       />
+      <p aria-live="polite" style={SR_ONLY}>{said}</p>
       <AddressNotHeld routeId={routeId} signedIn={!!authUser} saves={shelfSaves} loading={savesLoading} />
 
       {/* Save-quota meter + funnel header (W4a) — COUNT limit, never a size cap.
@@ -831,7 +822,7 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
 
       {/* Bulk multi-select action bar + its delete confirm (W4a). */}
       {selectMode && shelfSaves.length > 0 && (
-        <BulkActionBar bulk={bulk} campaigns={activeCampaigns} canManageCampaigns={canManageCampaigns} />
+        <BulkActionBar bulk={bulk} campaigns={activeCampaigns} canManageCampaigns={canManageCampaigns} error={barError?.text} />
       )}
 
       {/* The old "Saved Settlements / Save Current Settlement / N of ∞ slots"
@@ -878,17 +869,17 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
               <CampaignFolder key={campaign.id} campaign={campaign} settlements={campSaves}
                 allSettlements={campAll} noSettlementSaved={shelfSaves.length === 0} showStatus={showStatus}
                 allModifiers={allModifiers} onViewSettlement={onViewSettlement}
-                deleteId={deleteId} setDeleteId={setDeleteId} deleteConfirmed={deleteConfirmed}
-                removeFromCampaign={removeFromCampaign}
+                deleteId={deleteId} setDeleteId={setDeleteId} deleteConfirmed={deleteLine}
+                removeFromCampaign={removeLine}
                 onDeleteCampaign={deleteCampaign} onRenameCampaign={renameCampaign}
                 toggleCollapsed={toggleCampaignCollapsed}
                 onDiscoverRegional={discoverCampaignRegionalChannels}
                 onConfirmRegionalChannel={(campaignId, channelId) => setRegionalChannelStatus(campaignId, channelId, 'confirmed')}
-                onApplyRegionalImpact={handleApplyRegionalImpact}
-                onIgnoreRegionalImpact={handleIgnoreRegionalImpact}
-                onResolveRegionalImpact={handleResolveRegionalImpact}
-                onApplyAllRegionalImpacts={handleApplyAllRegionalImpacts}
-                onIgnoreAllRegionalImpacts={handleIgnoreAllRegionalImpacts}
+                onApplyRegionalImpact={applyQueuedRegionalImpact}
+                onIgnoreRegionalImpact={ignoreQueuedRegionalImpact}
+                onResolveRegionalImpact={resolveRegionalImpact}
+                onApplyAllRegionalImpacts={applyAllQueuedRegionalImpacts}
+                onIgnoreAllRegionalImpacts={ignoreAllQueuedRegionalImpacts}
                 onReactivate={handleReactivateSave}
                 canReactivate={canReactivateInactive}
                 reactivatingId={reactivatingId}
@@ -914,7 +905,7 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
               saves={unassignedSaves} campaignsExist={campaigns.length > 0}
               total={shelfSaves.filter(s => !assignedIds.has(String(s.id))).length} showStatus={showStatus}
               allModifiers={allModifiers} onView={onViewSettlement}
-              deleteId={deleteId} setDeleteId={setDeleteId} deleteConfirmed={deleteConfirmed}
+              deleteId={deleteId} setDeleteId={setDeleteId} deleteConfirmed={deleteLine}
               onReactivate={handleReactivateSave} canReactivate={canReactivateInactive} reactivatingId={reactivatingId}
               onCanonize={handleCanonize} onNavigate={onNavigate}
               selectMode={selectMode} selectedIds={selectedIds} onToggleSelect={toggleSelect} />
