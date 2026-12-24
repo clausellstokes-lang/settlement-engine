@@ -14,17 +14,12 @@
 import { STRESS_ECONOMIC_EFFECTS, pairSharesTrade } from '../../data/npcData.js';
 import { TIE_WIDENS } from '../../data/people/widenedTieLines.js';
 import { fnv1a32 } from '../../kernel/proseHash.js';
-import { RARE_SECRET_AGE_YEARS } from '../../data/rareSecrets.js';
+import { pairOfOneHouse } from '../../domain/facts/pairPlace.js';
 
 /** @typedef {Record<string, any> | null | undefined} Card */
 
 /** A card's power as a number (NaN where it carries none). @param {Card} card */
 const powerOf = (card) => (typeof card?.power === 'number' ? card.power : Number.NaN);
-/** A card's age in years by its age words (`data/rareSecrets.js`); NaN where it has none the table knows. @param {Card} card */
-const ageOf = (card) => {
-  const words = String(card?.physical?.age ?? '').trim().toLowerCase();
-  return Object.hasOwn(RARE_SECRET_AGE_YEARS, words) ? /** @type {Record<string, number>} */ (RARE_SECRET_AGE_YEARS)[words] : Number.NaN;
-};
 /** The powers a card belongs to by a membership that is not veiled, each with its rank. @param {Card} card @returns {Map<string, unknown>} */
 const openPowersOf = (card) => new Map((Array.isArray(card?.memberships) ? card.memberships : [])
   .filter((/** @type {any} */ m) => m && m.power && m.veiled !== true).map((/** @type {any} */ m) => [String(m.power), m.rank]));
@@ -58,10 +53,10 @@ export const WIDENED_TIE_FACTS = Object.freeze({
       && (powerOf(a) > powerOf(b) ? standsAsPatron(a, b) : standsAsPatron(b, a)),
     leads: (/** @type {Card} */ a, /** @type {Card} */ b) => powerOf(a) > powerOf(b),
   }),
-  // K2: their ages stand twenty years or more apart; the elder is named first
+  // K2, "Trusted Counsel" (its stored key stays): one of the two holds a better open place in a power than the other, and is named first
   elder_counsel: Object.freeze({
-    holds: (/** @type {Card} */ a, /** @type {Card} */ b) => Math.abs(ageOf(a) - ageOf(b)) >= 20,
-    leads: (/** @type {Card} */ a, /** @type {Card} */ b) => ageOf(a) > ageOf(b),
+    holds: (/** @type {Card} */ a, /** @type {Card} */ b) => bestPlaceOf(a) !== bestPlaceOf(b),
+    leads: (/** @type {Card} */ a, /** @type {Card} */ b) => bestPlaceOf(a) < bestPlaceOf(b),
   }),
   // K3: they share a trade (the store's own rule, `npcData.js :: pairSharesTrade`); written as drawn
   shared_calling: Object.freeze({
@@ -76,9 +71,9 @@ export const WIDENED_TIE_FACTS = Object.freeze({
     holds: (/** @type {Card} */ a, /** @type {Card} */ b) => ranksOneApart(a, b) !== null,
     leads: (/** @type {Card} */ a, /** @type {Card} */ b) => { const r = ranksOneApart(a, b); return r !== null && r[0] < r[1]; },
   }),
-  // K6: their ages stand within five years (each card's age words); written as drawn
+  // K6: both are of one category, or their institutions share a place (`facts/pairPlace.js`: one family or one face); written as drawn
   long_acquaintance: Object.freeze({
-    holds: (/** @type {Card} */ a, /** @type {Card} */ b) => Math.abs(ageOf(a) - ageOf(b)) <= 5,
+    holds: (/** @type {Card} */ a, /** @type {Card} */ b) => (Boolean(a?.category) && a?.category === b?.category) || pairOfOneHouse(a, b),
   }),
   // K7: exactly one of them is of the religious category; the religious one is named first
   conscience_counsel: Object.freeze({

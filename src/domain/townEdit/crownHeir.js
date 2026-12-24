@@ -4,7 +4,8 @@
  *
  * UNDER A CROWN it goes to the person of the settlement who holds a tie of the kind `family` with the one removed: an inseparable tie
  * before a close one before a distant one, then A to Z by name. That person becomes the first of the power in the seat, at no share of
- * their own where they were no member, as a change of ruler seats its first (rulerChoose.js); the others keep their order after them.
+ * their own where they were no member, as a change of ruler seats its first (rulerChoose.js); the others stand after them by the one sum
+ * (generators/people/settleStanding.js).
  * A regent wears no crown, so a regent's place passes as every other. With no such person, and under every other way of ruling, the
  * power's next first follows by rule R-7 of removePerson.js.
  *
@@ -45,25 +46,15 @@ export function heirOf(settlement, goneId) {
 
 /**
  * The crown passes to the heir. @param {Rec} settlement @param {string} goneId
- * @returns {Array<[string, string]>} each person whose place in the power moved, with the cause
+ * @returns {Array<[string, string]>} the person the crown passed to, with the cause
  */
 export function crownPasses(settlement, goneId) {
   const heir = heirOf(settlement, goneId);
   if (!heir) return [];
   const power = seatPowerOf(settlement);
   if (!membershipOf(heir, power)) heir.memberships = [...(Array.isArray(heir.memberships) ? heir.memberships : []), { power, rank: null, share: 0, veiled: false }];
-  const rankOf = (/** @type {Rec} */ p) => membershipOf(p, power).rank ?? Infinity;
-  const members = settlement.npcs.filter((/** @type {Rec} */ p) => membershipOf(p, power));
-  const line = [heir, ...members.filter((/** @type {Rec} */ p) => p !== heir).sort((/** @type {Rec} */ a, /** @type {Rec} */ b) => (rankOf(a) === rankOf(b) ? 0 : rankOf(a) - rankOf(b)))];
-  /** @type {Array<[string, string]>} */
-  const moved = [];
-  line.forEach((p, i) => {
-    const rank = i < 3 ? i + 1 : null;
-    if (membershipOf(p, power).rank === rank) return;
-    p.memberships = p.memberships.map((/** @type {Rec} */ m) => (m.power === power ? { ...m, rank } : m));
-    moved.push([String(p.id), p === heir ? 'crown_passed' : 'rank_closed']);
-  });
-  return moved;
+  heir.memberships = heir.memberships.map((/** @type {Rec} */ m) => (m.power === power ? { ...m, rank: 1 } : m));
+  return [[String(heir.id), 'crown_passed']];
 }
 
 /**

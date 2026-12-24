@@ -386,14 +386,6 @@
     },
     {
       "kind": "tables",
-      "file": "src/domain/seat/rulerOfOnePower.js",
-      "exports": [
-        "RANKS"
-      ],
-      "note": "STRUCTURAL, indexed not a dial. RANKS, the ranks read on a card of a power. Unsuffixed, so the _TUNING glob cannot see it. Indexed by DIAL 1 (2026-12-22) by the chair's word of 13:31 UTC; no value changed."
-    },
-    {
-      "kind": "tables",
       "file": "src/domain/seat/seatContest.js",
       "exports": [
         "FOLK_WEIGHT",
@@ -3026,14 +3018,6 @@
       "band": null,
       "note": "ALLEGIANCE-CAR2 (2026-11-08, the allegiance design §3.4, J-13): the derived hall-capture state's dials — weight.1 / .2 / .3 (points, 3 / 2 / 1: an agent's weight by its rank in the ruling three), captureScore (points, 5: the lord and the second), corruptedScore (points, 3: the second and the third, or the lord alone), climateCap (rank, 2: the highest rung of CAPTURE_LADDER the strengths-only climate can reach, 'equilibrium'); registered as a draft the day the dial was born, not signed."
     },
-    "src/generators/people/castPowers.js#CAST_POWERS_TUNING": {
-      "role": null,
-      "status": "draft",
-      "signedAt": null,
-      "unit": null,
-      "band": null,
-      "note": "PEOPLE-1 CAST (2026-11-07, R-P5): the ranks a power seats (3) and the roll weight of a weight-0 house (0.5); registered as a draft the day the dial was born, not signed."
-    },
     "src/generators/people/castPowers.js#GUILD_PUSH_TUNING": {
       "role": null,
       "status": "draft",
@@ -3078,6 +3062,35 @@
       },
       "band": null,
       "note": "ALLEGIANCE-CAR4 (2026-11-09, the allegiance design §3.5, J-14): the law's pursuit — strengthFull (points, 30: a power's strength at which the pull is full); warrant.base / .enforcer / .guild / .min / .max (probability, 0.20 / 0.40 / 0.25 / 0.05 / 0.60: an open criminal face's warrant, up with the enforcer's power, down with the guild's); suspicion.base / .enforcer / .guild / .organized / .min / .max (probability, 0.10 / 0.30 / 0.20 / 0.10 / 0.02 / 0.40: a hidden allegiance's suspicion, up with both strengths and organized crime); exposure.open / .front / .office / .retainer (multiplier, 1.0 / 0.5 / 0.75 / 0.4: a target's weight by its link); importance.pillar / .key / .notable / .minor (multiplier, 4 / 3 / 2 / 1); registered as a draft the day the dial was born, not signed."
+    },
+    "src/generators/people/standing.js#STANDING_TUNING": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "ranks": "count",
+        "weightZeroHouse": "multiplier",
+        "loyalty": "fraction01",
+        "interests": "fraction01",
+        "gradeModerate": "fraction01",
+        "ties": "fraction01",
+        "tiesFull": "count"
+      },
+      "band": null,
+      "note": "The sum behind a place in a power: ranks (count, 3: how many places a power has), weightZeroHouse (multiplier, 0.5: what a house of no weight counts for), loyalty (part, 1/4: the most a loyalty elsewhere takes off), interests (part, 1/3: the most a competing interest takes off), gradeModerate (part, 2/3: the grade of a conflict that is not high), ties (part, 1/5: the most the ties move, up or down), tiesFull (count, 2: the sum of ties at which they count in full). ranks and weightZeroHouse came from CAST_POWERS_TUNING, no value changed. Registered DRAFT by RANKS (2026-12-24, the owner's word of that day), signed by none."
+    },
+    "src/generators/people/unity.js#UNITY_TUNING": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "most": "fraction01",
+        "first": "multiplier",
+        "second": "multiplier",
+        "fewest": "count"
+      },
+      "band": null,
+      "note": "What a power's people make of its figure: most (part, 1/10: the most it moves, up or down), first (multiplier, 1.5: a tie of the power's first), second (multiplier, 1.25: a tie whose better end is its second), fewest (count, 3: the fewest members it is reckoned against). Registered DRAFT by RANKS (2026-12-24, the owner's word of that day), signed by none."
     },
     "src/lib/townScene/adaptiveQuality.js#GOVERNOR_TUNING": {
       "role": null,
@@ -3868,16 +3881,6 @@
       },
       "band": null,
       "note": "STRUCTURAL, indexed not a dial. The most rumours a maker may add. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:31 UTC on the tuning), no value changed, signed by none, the owner's to sign."
-    },
-    "src/domain/seat/rulerOfOnePower.js#RANKS": {
-      "role": null,
-      "status": "draft",
-      "signedAt": null,
-      "unit": {
-        "value": "count"
-      },
-      "band": null,
-      "note": "STRUCTURAL, indexed not a dial. The ranks read on a card of a power. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:31 UTC on the tuning), no value changed, signed by none, the owner's to sign."
     },
     "src/domain/seat/seatContest.js#FOLK_WEIGHT": {
       "role": null,

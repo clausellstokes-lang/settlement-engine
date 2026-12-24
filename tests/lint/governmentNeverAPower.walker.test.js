@@ -230,7 +230,8 @@ describe('(e) the guard bites', () => {
   const planted = () => {
     // re-aimed old-seat-0 to old-seat-6 on 2026-12-23: the tuning weighs the first town's five powers above the council put back, and
     // the maker's prompt says the five strongest; here, a town in peace too, the council is among them
-    const s = copy(openSettlement(place('town', 6, 2)));
+    // re-aimed 2026-12-24 (RANKS D: a power's people move its figure) from old-seat-6, whose five strongest leave the council out now: the lowest of the family with it among them, in peace
+    const s = copy(openSettlement(place('town', 1, 2)));
     const ps = s.powerStructure;
     ps.factions[0].power -= 10;
     ps.factions.push({ faction: ps.government, power: 10, category: 'government', desc: 'A council.', powerLabel: 'Minor' });

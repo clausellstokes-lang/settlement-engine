@@ -191,6 +191,9 @@ const ROSTER = Object.freeze([
   // (copy-on-write, no draw), gated in the assembly body on `chooseOrPin(pins, 'powerStructure', …)`, so a held roster
   // is never re-merited. A MUTATOR.
   { symbol: 'settleMeritsOfRule', file: 'src/domain/fortune/fortuneMerits.js', cls: 'mutator', stream: SHARED, via: ASSEMBLY_STEP },
+  // RANKS (2026-12-24): `settleStanding` puts everybody in their place over the ties and the conflicts and lets a tie follow the place it leans on.
+  // In the assembly body it runs for the cards the pre-law appender adds, inside the same `chooseOrPin(pins, 'relationships', ...)` gate as their ties; no draw. A MUTATOR.
+  { symbol: 'settleStanding', file: 'src/generators/people/settleStanding.js', cls: 'mutator', stream: SHARED, via: ASSEMBLY_STEP },
 ]);
 
 /**
@@ -594,7 +597,7 @@ describe('EM-R1 — the writer census of every held key', () => {
       if (!cache.has(row.file)) cache.set(row.file, declaredSymbols(rawSource(row.file)));
       if (cache.get(row.file).get(row.symbol) !== 1) unresolved.push(`${row.file} :: ${row.symbol}`);
     }
-    expect(ROSTER).toHaveLength(23); // FORTUNE U5a (2026-11-20): 22 -> 23, settleMeritsOfRule (the assembly step's tail, measured at the assembly body); COHERENCE-POWERS-4 (2026-11-12): 20 -> 22, settleStandingToRoster and settleNarrativesToRoster (the third seat's F2, measured at the assembly body); ALLEGIANCE-CAR1 (2026-11-08): 17 -> 20, assignCastPowers -> landMemberships, rankPowers, dealAllegiances, assignHandlers (measured at the seam); 18 + 15 -> 17 (MERGE-CAR): the union of both sides less fitFactionRoster (CENSUS-4 R12, retired by the chair's SC-1 ruling): the car's 15 plus the rung-2 landing's resolveFactionLabelsAtClose and fishTradeTwinned; 16 -> 15 (PEOPLE-LAND): relinkFactionMembers and generateFactions left (M-2), truePersonHooks joined (lane 3's); with the grouping; 15 -> 16 (PEOPLE-4 TIES): drawTies; 11 -> 13 at the GS-2 merge (lane G2): generateFactions, generateConflicts; 13 -> 14 rung 1 N1 (2026-11-04): conserveSeatPower; 14 -> 15: storeTrueHooksOnly (lane RUNG1-TRUTH unit A; the union of both lanes' rows, composed on the window branch)
+    expect(ROSTER).toHaveLength(24); // RANKS (2026-12-24): 23 -> 24, settleStanding; FORTUNE U5a (2026-11-20): 22 -> 23, settleMeritsOfRule (the assembly step's tail, measured at the assembly body); COHERENCE-POWERS-4 (2026-11-12): 20 -> 22, settleStandingToRoster and settleNarrativesToRoster (the third seat's F2, measured at the assembly body); ALLEGIANCE-CAR1 (2026-11-08): 17 -> 20, assignCastPowers -> landMemberships, rankPowers, dealAllegiances, assignHandlers (measured at the seam); 18 + 15 -> 17 (MERGE-CAR): the union of both sides less fitFactionRoster (CENSUS-4 R12, retired by the chair's SC-1 ruling): the car's 15 plus the rung-2 landing's resolveFactionLabelsAtClose and fishTradeTwinned; 16 -> 15 (PEOPLE-LAND): relinkFactionMembers and generateFactions left (M-2), truePersonHooks joined (lane 3's); with the grouping; 15 -> 16 (PEOPLE-4 TIES): drawTies; 11 -> 13 at the GS-2 merge (lane G2): generateFactions, generateConflicts; 13 -> 14 rung 1 N1 (2026-11-04): conserveSeatPower; 14 -> 15: storeTrueHooksOnly (lane RUNG1-TRUTH unit A; the union of both lanes' rows, composed on the window branch)
     expect(unresolved, 'a roster row names a symbol its file no longer declares exactly once').toEqual([]);
 
     // (b) DISCOVERY, both directions, over the assembly step's OWN body.
@@ -683,7 +686,9 @@ describe('EM-R1 — the writer census of every held key', () => {
     expect(rawSource('src/generators/people/ties.js'), 'drawTies no longer forks its own family once')
       .toMatch(/const family = rng\.fork\(TIES_FORK_LABEL\);/);
     expect(rawSource(NARRATIVE_FILE), 'the seam\'s tie draw is no longer gated on the relationships pin')
-      .toMatch(/chooseOrPin\(pins, 'relationships', \(\) => drawTies\(/);
+      // RANKS (2026-12-24): the ties are drawn between the first places and the final ones, so the draw has a name of its own (`tiesOf`),
+      // called at two places of the seam, each under the pin
+      .toMatch(/const tiesOf = \([\s\S]{0,120}\) => drawTies\([\s\S]*chooseOrPin\(pins, 'relationships', \(\) => \{ held = false; return tiesOf\(cast\); \}\)[\s\S]*chooseOrPin\(pins, 'relationships', \(\) => tiesOf\(mergedNpcs\)\)/);
     expect(rawSource(ASSEMBLY_FILE).match(/'people-ties-late'/g) || [], 'the late tie child stream moved or multiplied').toHaveLength(1);
     expect(rawSource(ASSEMBLY_FILE), 'the late tie draw is no longer gated on the relationships pin')
       .toMatch(/chooseOrPin\(pins, 'relationships', \(\) => UNPINNED\) === UNPINNED\) \{[\s\S]{0,400}inAssemblySubstream\(rng, 'people-ties-late'/);
@@ -692,7 +697,7 @@ describe('EM-R1 — the writer census of every held key', () => {
     const shared = ROSTER.filter((row) => row.stream === SHARED).map((row) => row.symbol).sort();
     expect(shared).toEqual([
       'conserveSeatPower', 'ensureFactionStructuralNpcs', 'fishTradeTwinned', 'generateCoherence', 'generateSettlementName',
-      'reconcilePowerStructure', 'resizePoliticalRoster', 'resolveFactionLabelsAtClose', 'settleMeritsOfRule', 'settleNarrativesToRoster', 'settleStandingToRoster',
+      'reconcilePowerStructure', 'resizePoliticalRoster', 'resolveFactionLabelsAtClose', 'settleMeritsOfRule', 'settleNarrativesToRoster', 'settleStanding', 'settleStandingToRoster',
       'storeTrueHooksOnly', 'truePersonHooks',
     ]);
     // ⛔ generateSettlementName is the row this rule exists for: the mint draws on the assembly

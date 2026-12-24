@@ -90,9 +90,11 @@ function assertPowers(s, label) {
   for (const power of powers) {
     const ranked = cards.flatMap((c) => c.memberships.filter((m) => m.power === power && m.rank)).map((m) => m.rank).sort();
     expect(ranked.length, `${label}: ${power} ranks at most ${RANKS}`).toBeLessThanOrEqual(RANKS);
-    expect(ranked, `${label}: ${power} ranks are 1..n`).toEqual(ranked.map((_, i) => i + 1));
+    // RE-AIMED 2026-12-24 (RANKS B, the owner's word: nobody leads two powers): a power each of whose people leads another has no first, and its ranks start at the second
     const members = cards.filter((c) => c.memberships.some((m) => m.power === power));
-    expect(ranked.length, `${label}: ${power} ranks the faces it has`).toBe(Math.min(RANKS, members.length));
+    const noFirst = power !== governing && members.length > 0 && members.every((c) => c.memberships.some((m) => m.rank === 1 && m.power !== power && m.power !== governing));
+    expect(ranked, `${label}: ${power} ranks are 1..n`).toEqual(ranked.map((_, i) => i + (noFirst ? 2 : 1)));
+    expect(ranked.length, `${label}: ${power} ranks the faces it has`).toBe(Math.min(noFirst ? RANKS - 1 : RANKS, members.length));
   }
   // FLOOR 1 — the governing power's first is the dual-hat leader's face (COHERENCE-POWERS re-key: the house the
   // leader comes from, its office in `role`), else the seat's face as before (a government that sends its own man)
@@ -333,7 +335,8 @@ describe('the people car — the powers\' people (step 3)', () => {
  * arm below reds; the floor checker reds on a planted floor breach (its control).
  */
 describe('the guild\'s push (car 2): I-5 the floors hold under a maximal push; I-13 keyed', () => {
-  const SLICE = Array.from({ length: 240 }, (_, i) => i).filter((i) => i % 6 === 4 || i % 6 === 5);
+  // THE FLOOR STANDS, THE SAMPLE GROWS (2026-12-24, RANKS B: one floor to a power, where there were two): 480 births, was 240
+  const SLICE = Array.from({ length: 480 }, (_, i) => i).filter((i) => i % 6 === 4 || i % 6 === 5);
   /** @type {Map<number, any>} */
   const BORN = new Map();
   const born = async () => { await ensureLaws(); for (const i of SLICE) if (!BORN.has(i)) BORN.set(i, birth(i).settlement); return SLICE.map((i) => ({ i, s: BORN.get(i) })); };
@@ -373,16 +376,8 @@ describe('the guild\'s push (car 2): I-5 the floors hold under a maximal push; I
           && LANDED_FAMILIES.includes(String(familyOfInstitution({ name: m.card.institution.key })?.key || ''))) : null;
         if (landed) nobleFaced.push(power);
         if (f1 || landed) picks.push((f1 || landed).card.id);
-        // FLOOR 2: a ruler of a kind whose first is not of its kind seats its heaviest kind house; else the landmark
-        const kindOf = (m) => (m.card.institution?.kind === 'house' ? houseKindOf({ name: m.card.institution.key }) : null);
-        const rk = rulerRow ? backingArchetypeOf(rulerRow) : null;
-        const kin = isGov && RULER_KINDS.includes(rk) && !(f1 && kindOf(f1) === rk)
-          ? pool.filter((m) => m.weight !== null && kindOf(m) === rk && !m.card.institution?.veiled && !picks.includes(m.card.id))
-            .sort((x, y) => (y.weight - x.weight) || (y.share - x.share) || (x.at - y.at))[0]
-          : null;
-        const landmark = kin || pool.filter((m) => m.largest && m.weight !== null && !picks.includes(m.card.id))
-          .sort((x, y) => (y.weight - x.weight) || (y.share - x.share) || (x.at - y.at))[0];
-        if (landmark && picks.length < RANKS) picks.push(landmark.card.id);
+        // FLOOR 2 IS GONE (RE-AIMED 2026-12-24, RANKS B, the owner's word: a place is worked out, and only who holds the seat, speaks for a power or heads
+        // the noble house stands above the sum): the oracle asks for the first alone
         floors.set(power, picks);
       }
     }
@@ -417,6 +412,7 @@ describe('the guild\'s push (car 2): I-5 the floors hold under a maximal push; I
     }
     for (const [power, picks] of floors) picks.forEach((id, k) => {
       if (reDealt.has(power) && id === keeper) return; // the keeper left this power's lead (item 2)
+      if (power !== governing && id === (ranks.get(governing) || [])[0]) return; // whoever holds the seat leads no other power (RANKS B)
       if ((ranks.get(power) || [])[k] !== id) out.push(`${power} rank ${k + 1}: ${(ranks.get(power) || [])[k]} where the floor is ${id}`);
     });
     return out;
@@ -465,7 +461,7 @@ describe('the guild\'s push (car 2): I-5 the floors hold under a maximal push; I
     const rows = await born();
     const { i, s } = rows.find(({ s }) => (s.npcs || []).some((n) => n.allegiance));
     const { out, floors, view } = await redeal(s, i, MAXIMAL);
-    const [power, picks] = [...floors].find(([, p]) => p.length);
+    const [power, picks] = [...floors].find(([name, p]) => p.length && name === nameOf(governingFactionOf(view))); // the seat's own floor, which nothing excuses (RANKS B)
     const holder = out.find((c) => c.id === picks[0]);
     const other = out.find((c) => c.id !== picks[0] && (c.memberships || []).some((m) => m.power === power));
     const planted = out.map((c) => JSON.parse(JSON.stringify(c)));

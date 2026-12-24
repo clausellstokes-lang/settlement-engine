@@ -795,7 +795,6 @@ function npcsSlice(active) {
       title: personShownOf(s, n)?.title || n?.role || n?.presentation || null,
       race: npcRace,
       gender: n?.gender || null,
-      age: n?.age || (n?.physical?.age) || null,
       factionAffiliation: firstPower || n?.faction || n?.category || null,
       factionLabel: factionRefName,
       // THE PEOPLE CAR (PEOPLE-1 CAST, 2026-11-07): the card's house and its ranked powers, the

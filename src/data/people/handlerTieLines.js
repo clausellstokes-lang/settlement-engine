@@ -73,7 +73,7 @@ export const HANDLER_TIE_LINES = Object.freeze({
       { line: (r, s) =>
         `${r.name} owes everything to ${s.name}, and nobody who knows ${r.name} would believe it. ${s.name} has never asked for thanks, only for loyalty.`, colour: true },
       { line: (r, s) =>
-        `When ${r.name} was young and had no friends, ${s.name} paid the fees, settled the debts and found the first work. ${r.name} has not said ${s.name}'s name in public since.`, colour: true },
+        `When ${r.name} was starting out and had no friends, ${s.name} paid the fees, settled the debts and found the first work. ${r.name} has not said ${s.name}'s name in public since.`, colour: true },
       { line: (r, s) =>
         `${s.name} is the hand behind ${r.name}'s rise: the letters of introduction, the rival who withdrew, the deal that went the right way. ${r.name} answers to ${s.name} and, in truth, to nobody else.`, colour: true },
       { line: (r, s) =>
@@ -139,7 +139,7 @@ export const HANDLER_TIE_LINES = Object.freeze({
     type: 'debtor_creditor',
     desc: Object.freeze([
       { line: (r, s) =>
-        `${r.name} owes ${s.name} more than ${r.name} could repay in ten years. ${s.name} does not ask for the money; ${s.name} asks for favours, and each one is marked against the debt.`, colour: true },
+        `${r.name} owes ${s.name} more than ${r.name} could repay in half a lifetime. ${s.name} does not ask for the money; ${s.name} asks for favours, and each one is marked against the debt.`, colour: true },
       { line: (r, s) =>
         `${s.name} bought up ${r.name}'s debts when the lenders would wait no longer. Now ${r.name} pays in information every week, and the sum never seems to fall.`, colour: true },
       { line: (r, s) =>

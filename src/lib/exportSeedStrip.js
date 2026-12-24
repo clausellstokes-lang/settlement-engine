@@ -22,6 +22,7 @@
  */
 
 import { realmNameOf } from '../domain/display/realmName.js';
+import { withoutAges } from '../domain/people/ageStaysHere.js'; // RANKS A: no file carries a person's age
 
 const SEED_KEYS = Object.freeze(['seed', '_seed']);
 
@@ -300,7 +301,8 @@ function redactValues(value, long) {
 
 /**
  * THE TWO FILES' ONE DOOR: the saved towns and the campaigns a file carries, with every seed
- * key dropped and every seed value the exported records hold redacted wherever it travels.
+ * key dropped and every seed value the exported records hold redacted wherever it travels; and no person's age
+ * (`domain/people/ageStaysHere.js`).
  * @param {{ saves?: unknown[], campaigns?: unknown[] }} parts
  * @returns {{ saves: unknown[], campaigns: unknown[] }}
  */
@@ -313,8 +315,8 @@ export function filesWithoutSeeds({ saves = [], campaigns = [] } = {}) {
   const long = [...seeds]
     .sort((a, b) => b.length - a.length || (a < b ? -1 : a > b ? 1 : 0))
     .map((seed, i) => [seed, `redacted-${i + 1}`, compositeFormsOf(seed)]);
-  const strippedSaves = saves.map(saveEntryWithoutSeed);
-  const strippedCampaigns = campaigns.map(campaignWithoutSeed);
+  const strippedSaves = withoutAges(saves.map(saveEntryWithoutSeed));
+  const strippedCampaigns = withoutAges(campaigns.map(campaignWithoutSeed));
   if (long.length === 0) return { saves: strippedSaves, campaigns: strippedCampaigns };
   return {
     saves: strippedSaves.map((entry) => redactValues(entry, long)),

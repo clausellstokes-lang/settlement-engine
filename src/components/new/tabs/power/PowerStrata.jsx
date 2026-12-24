@@ -322,7 +322,7 @@ export function FactionRow({ settlement, r: row, i, last = false, isExp, onToggl
   const memberCount = members.length;
   const ranked = members.map((npc) => ({ npc, rank: rankIn(npc, r.name) })).filter((x) => x.rank).slice(0, 3);
   // COHERENCE-POWERS item 3: a power a stress brings that by its nature has no single voice says so in its one declared line
-  const leaderless = memberCount === 0 ? leaderlessLineOf(settlement, r.name) : '';
+  const leaderless = ranked.some((x) => x.rank === 1) ? '' : leaderlessLineOf(settlement, r.name); // nobody leads two powers: one may stand with members and no first
   // The crisis note as the dossier prints it (powerStrata.js :: crisisNoteFor), less any sentence the tab prints in another
   // block (X-50, BOILERPLATE ONCE: the legitimacy panel's fracture line has one home; the search mount passes none).
   const crisisNote = withoutShownSentences(crisisNoteFor(settlement, f), shownOnTab);
@@ -362,7 +362,7 @@ export function FactionRow({ settlement, r: row, i, last = false, isExp, onToggl
         </div>
       )}
 
-      {memberCount === 0 && leaderless && (
+      {leaderless && (
         <div style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '3px 9px 3px 24px', background: `${c}08`, borderLeft: `2px solid ${c}30` }}>
           <span style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: c }}>{'↳'}</span>
           <span style={{ fontSize: proseFontSize(FS.xxs, mobile), color: swatch.inkMag3 }}>{leaderless}</span>

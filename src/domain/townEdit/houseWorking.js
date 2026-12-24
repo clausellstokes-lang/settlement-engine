@@ -512,14 +512,14 @@ let book = null;
  * @returns {Rec}
  */
 export function workTown(settlement, roster, { reads = [], ...opts } = {}) {
-  if (!book) return workedAnew(settlement, roster, opts);
+  if (!book) return withoutUnity(workedAnew(settlement, roster, opts)); // a step works on figures without the unity of the powers (placesAnew.js)
   const held = book;
   if (!held.short && held.at < held.answers.length) return copy(held.answers[held.at++]);
   if (held.short || !held.mayWork()) {
     held.short = true;
     throw new Error('the book of workings is short');
   }
-  const worked = workedAnew(settlement, roster, opts);
+  const worked = withoutUnity(workedAnew(settlement, roster, opts));
   /** @type {Rec} */
   const kept = {};
   for (const part of new Set([...WORKED_PARTS, ...reads])) if (worked[part] !== undefined) kept[part] = worked[part];
@@ -576,3 +576,4 @@ export function landDrawn(settlement, settings) {
   }
   return lists;
 }
+import { withoutUnity } from '../../generators/people/unity.js';

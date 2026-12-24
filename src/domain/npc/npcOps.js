@@ -108,6 +108,7 @@ export function reassignNpc(settlement, npcIndex, target) {
   // the DM reassigned the card into.
   if ('institution' in target) nextNpc.institution = stampVeil(target.institution, settlement);
   if ('memberships' in target) nextNpc.memberships = stampMembershipsVeil(target.memberships, settlement);
+  if ('memberships' in target) nextNpc.handPlaces = handPlacesOf(nextNpc.memberships);
   // Record the reassignment as a declared facet-style provenance stamp (no free-text).
   nextNpc.reassignedTo = {
     institutionId: target.institutionId ?? null,
@@ -269,3 +270,4 @@ export function instantNpcFacetSummary(npc) {
     goal: npcFacetOf(npc, 'goal'),
   };
 }
+import { handPlacesOf } from '../people/membership.js'; // a place the maker gave stays; at the end, so no cited line moves

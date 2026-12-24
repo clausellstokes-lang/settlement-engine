@@ -805,7 +805,7 @@ describe('EP-0 · the closure record, re-run rather than transcribed', () => {
     expect({ lines, files: hits.length }).toEqual({ lines: 75, files: 32 });
   });
 
-  test('`createPRNG(` sites: 48 in src/domain, 67 whole-src; `generateSeed()` 11 hits / 8 call sites', () => {
+  test('`createPRNG(` sites: 49 in src/domain, 67 whole-src; `generateSeed()` 11 hits / 8 call sites', () => {
     const count = (pred, re) => ALL_FILES.filter(pred)
       .reduce((n, f) => n + read(f).split('\n').filter((l) => re.test(l)).length, 0);
     // ── RE-RECORDED 2026-08-30 BY TE-STRIP-4 (ODQ §725/§772): a SHRINK on both halves, TWICE,
@@ -857,7 +857,9 @@ describe('EP-0 · the closure record, re-run rather than transcribed', () => {
     // same at a birth, each stored once); townEdit, six: goneWords.js, removeEntry.js, setQuarrel.js (two), setTie.js and typedWords.js (the
     // settlement's seed, 'town-edit' and the change's own words); editKit/ready/handful.js, one (a ready line asked on its own key, the
     // stream that stood put back after).
-    expect(count((f) => f.startsWith('src/domain/'), /createPRNG\(/)).toBe(48);
+    // RE-RECORDED 2026-12-24 BY RANKS: 48 -> 49 in src/domain, one site, townEdit/placesAnew.js: the root of the stream on which a goal of rank that
+    // is no longer so is dealt again, createPRNG of the settlement's seed, forked 'town-edit', 'places' and the change's kind.
+    expect(count((f) => f.startsWith('src/domain/'), /createPRNG\(/)).toBe(49);
     // 45 → 46 on 2026-09-19: the store's size-gate draw (src/store/settlementGenerateAction.js,
     // lane 35 car 11) aims a capped account's 'random' size on its OWN stream —
     // createPRNG(`${seed}:size-gate`) — before the pipeline runs, so not one draw of the

@@ -41,7 +41,7 @@ export const TROUBLE_HOOKS = Object.freeze({
     { text: 'Two crews have been seen arguing over the same ground, and a fight between them looks a night away', needs: ['rival rings'] },
     { text: 'A thief caught in the act is being held in a cellar by the household that caught him, and nobody knows what to do with him next', needs: ['law: ≤ critical'] },
     { text: 'A cart left loaded overnight was emptied before dawn, and the carter wants to know who was awake', needs: [] },
-    { text: "An old woman's savings have gone from under her floor, and only her family knew where they were kept", needs: [] },
+    { text: "A widow's savings have gone from under her floor, and only her family knew where they were kept", needs: [] },
     { text: 'A pedlar is selling goods cheap that several households swear were taken from them', needs: [] },
     { text: 'Chalk marks have appeared on several doors overnight, and the households behind them are frightened', needs: [] },
   ]),

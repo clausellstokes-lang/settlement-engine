@@ -2509,14 +2509,14 @@ export const SAID_LINES = deepFreeze({
     { id: 'SAID.person.roots-came-child.1', speaker: ['own-person'],
       versions: {
         welcoming: { text: 'My family brought me here when I was small, and it\'s home now.' },
-        transactional: { text: 'I came here young enough to learn the work from local hands.' },
+        transactional: { text: 'I came here as a child, and learned the work from local hands.' },
         cautious: { text: 'Children who came from elsewhere are still called newcomers years later.' },
-        dismissive: { text: 'Came here young. Stayed.' },
+        dismissive: { text: 'Came here as a child. Stayed.' },
       } },
     { id: 'SAID.person.roots-came-child.2', speaker: ['own-person'],
       versions: {
         welcoming: { text: 'I barely remember anywhere else.' },
-        transactional: { text: 'Coming young meant I learned the place before I learned to bargain.' },
+        transactional: { text: 'Coming as a child meant I learned the place before I learned to bargain.' },
         cautious: { text: 'Some here still ask where I\'m really from.' },
         dismissive: { text: 'Hardly remember before.' },
       } },
@@ -2530,7 +2530,7 @@ export const SAID_LINES = deepFreeze({
     { id: 'SAID.person.roots-came-child.4', speaker: ['own-person'],
       versions: {
         welcoming: { text: 'I grew up here, whatever anyone says about where I was born.' },
-        transactional: { text: 'Arriving young, I owe the place more than it owes me.' },
+        transactional: { text: 'Arriving as a child, I owe the place more than it owes me.' },
         cautious: { text: 'It took years before anyone here trusted my family.' },
         dismissive: { text: 'Close enough to local.' },
       } },
@@ -2862,7 +2862,7 @@ export const SAID_LINES = deepFreeze({
       } },
     { id: 'SAID.person.memory-told.4', speaker: ['own-person'], slots: ['event'],
       versions: {
-        welcoming: { text: 'I was too young to see {event}, but I\'ve heard it told a hundred times.' },
+        welcoming: { text: '{event} was before my time, but I\'ve heard it told a hundred times.' },
         transactional: { text: 'What my family remembers of {event} is mostly what it cost.' },
         cautious: { text: 'My family remembers {event} more darkly than most.' },
         dismissive: { text: 'My elders and their stories of {event}.' },
@@ -2872,7 +2872,7 @@ export const SAID_LINES = deepFreeze({
         welcoming: { text: 'My family were here for {event}, and they never let me forget it.' },
         transactional: { text: 'My family still argues over who did best out of {event}.' },
         cautious: { text: 'Whenever {event} comes up at home, the mood changes.' },
-        dismissive: { text: 'Too young for {event}.' },
+        dismissive: { text: 'Never saw {event}. Before my time.' },
       } },
   ],
   'person.memory-town': [
@@ -2892,7 +2892,7 @@ export const SAID_LINES = deepFreeze({
       } },
     { id: 'SAID.person.memory-town.3', speaker: ['own-person'], slots: ['event'],
       versions: {
-        welcoming: { text: 'The older folk love telling me about {event}.' },
+        welcoming: { text: 'Those who saw it love telling me about {event}.' },
         transactional: { text: 'Everyone here has a story about {event}, and wants me to hear it.' },
         cautious: { text: 'The stories of {event} don\'t all agree.' },
         dismissive: { text: 'Not my story, {event}.' },
@@ -2906,7 +2906,7 @@ export const SAID_LINES = deepFreeze({
       } },
     { id: 'SAID.person.memory-town.5', speaker: ['own-person'], slots: ['event'],
       versions: {
-        welcoming: { text: 'I like hearing the old ones talk about {event}.' },
+        welcoming: { text: 'I like hearing those who saw it talk about {event}.' },
         transactional: { text: 'I\'m told {event} still shapes who trusts whom.' },
         cautious: { text: 'I\'ve learned not to take sides when {event} comes up.' },
         dismissive: { text: 'Old story, {event}.' },
@@ -3454,7 +3454,7 @@ export const SAID_LINES = deepFreeze({
       } },
     { id: 'SAID.person.want-trade.4', speaker: ['own-person'],
       versions: {
-        welcoming: { text: 'I\'d like to pass on what I know to someone younger.' },
+        welcoming: { text: 'I\'d like to pass on what I know to someone new to it.' },
         transactional: { text: 'The better the work, the better the price.' },
         cautious: { text: 'I keep a careful eye on what comes in and goes out.' },
         dismissive: { text: 'Busy. Always.' },
@@ -5593,7 +5593,7 @@ export const SAID_LINES = deepFreeze({
       } },
     { id: 'SAID.person.dislikes-table-game.3', speaker: ['own-person'],
       versions: {
-        welcoming: { text: 'Wild meat is tough on old teeth.' },
+        welcoming: { text: 'Wild meat is tough on the teeth.' },
         transactional: { text: 'A table that waits on the hunt is a table that waits.' },
         cautious: { text: 'Too much hangs on a good hunt.' },
         dismissive: { text: 'Gamey food.' },
@@ -5704,7 +5704,7 @@ export const SAID_LINES = deepFreeze({
       } },
     { id: 'SAID.person.likes-mix-old.3', speaker: ['own-person'],
       versions: {
-        welcoming: { text: 'There\'s comfort in growing old among people you\'ve known all your life.' },
+        welcoming: { text: 'There\'s comfort in living among people you\'ve known all your life.' },
         transactional: { text: 'Trust is easy where everyone\'s family goes back.' },
         cautious: { text: 'Here, everyone has a past you can check.' },
         dismissive: { text: 'Old families. Steady.' },
@@ -5829,7 +5829,7 @@ export const SAID_LINES = deepFreeze({
       } },
     { id: 'SAID.person.dislikes-mix-came.5', speaker: ['own-person'],
       versions: {
-        welcoming: { text: 'It doesn\'t feel as close as it did when I was young.' },
+        welcoming: { text: 'It doesn\'t feel as close as it once did.' },
         transactional: { text: 'Everything\'s new here, and new isn\'t always better.' },
         cautious: { text: 'A place that changes this much loses its memory.' },
         dismissive: { text: 'Not like it was.' },

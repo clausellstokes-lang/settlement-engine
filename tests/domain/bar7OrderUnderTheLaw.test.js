@@ -201,7 +201,8 @@ describe('BAR7-ORDER: the siege\'s order clause reads the law band at print; the
   // RE-AIMED 2026-12-22 (the grid's law): was r2r-hamlet-24, r2s-famine-hamlet-3, bar0-village-famine-rand-38 and -39,
   // bar0-hamlet-under_siege-rand-29
   // RE-AIMED 2026-12-23 (3d53e4737e: what stands where): were r2r-hamlet-82 and bar0-hamlet-under_siege-rand-11, whose hooks no longer hold the only families word; the lowest of each family not in the list where they do
-  const HOOK_ONLY_TOWNS = ['r2r-hamlet-0', 'r2r-hamlet-54', 'r2s-famine-hamlet-44', 'bar0-village-famine-rand-7', 'bar0-village-famine-rand-10', 'bar0-hamlet-under_siege-rand-30'];
+  // RE-AIMED 2026-12-24 (RANKS: the figures of the powers follow their people's unity): was r2r-hamlet-54, whose record names an old family beside the hook now; the lowest r2r-hamlet not in the list whose hook is the only one
+  const HOOK_ONLY_TOWNS = ['r2r-hamlet-0', 'r2r-hamlet-82', 'r2s-famine-hamlet-44', 'bar0-village-famine-rand-7', 'bar0-village-famine-rand-10', 'bar0-hamlet-under_siege-rand-30'];
   const PARTY_WORDS = /\bThe old families\b|\bthe oldest families\b/;
   /** The record with every tension's stored plot hooks taken away, nothing else. @param {any} t */
   const withoutHooks = (t) => {

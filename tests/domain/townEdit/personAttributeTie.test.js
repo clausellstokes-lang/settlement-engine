@@ -95,7 +95,11 @@ describe('town editor: a person\'s tie, another option', () => {
         expect(!!personAttributeOptions(s, card.id, 'tie').none, `${town.label} ${card.id}`).toBe(!own?.handler && card.institution?.kind !== 'power');
         if (!own || own.handler || card.institution?.kind === 'power') { refused += 1; expect(out.ok).toBe(false); continue; }
         gone += 1;
-        expect(out.town.settlement.relationships).toEqual(s.relationships.filter((/** @type {any} */ t) => t !== own));
+        // RE-AIMED 2026-12-24 (RANKS C): a tie that leaned on a place the missing tie moved follows, and is named; every other stands
+        const followed = new Set(out.delta.filter((/** @type {any} */ l) => l.cause === 'tie_followed').map((/** @type {any} */ l) => l.thing.id));
+        const others = (/** @type {any[]} */ rows) => rows.filter((t) => t !== own && !followed.has(t.id));
+        expect(others(out.town.settlement.relationships)).toEqual(others(s.relationships));
+        expect(out.town.settlement.relationships.map((/** @type {any} */ t) => t.id)).toEqual(s.relationships.filter((/** @type {any} */ t) => t !== own).map((/** @type {any} */ t) => t.id));
         expect(unlistedDifferences(s, out.town.settlement, out.delta)).toEqual([]);
       }
     }

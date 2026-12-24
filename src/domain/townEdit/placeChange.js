@@ -66,18 +66,19 @@ function hooksDealtAgain(settlement) {
 
 /**
  * The settlement worked over once its settings hold the change.
- * @param {Rec} settlement the record, written in place @param {(changed: Rec) => void} write lays the change on a copy of the record's own homes
+ * @param {Rec} settlement the record, written in place @param {Rec} saved the record as it was saved, the unity of the powers' people included
+ * @param {(changed: Rec) => void} write lays the change on a copy of the record's own homes
  * @returns {Answer}
  */
-function workedOver(settlement, write) {
+function workedOver(settlement, saved, write) {
   if (settlement._seed == null && settlement.id == null) return { ok: false, code: 'no_seed' };
   if (holdsCustomContent(settlement)) return { ok: false, code: 'custom_content_held' };
   // how the settlement lives where no road reaches it is asked again for the new place: the working holds what the record holds
   const { isolationSupport: _held, ...changed } = settlement;
   write(changed);
   // changed back to its first place, it is the settlement as it was
-  const asItWas = settlement._config && !changed._config?.[PLACE_WAS] ? asAtFirst(settlement) : null;
-  if (asItWas && asItWas !== settlement) return { ok: true, settlement: asItWas, delta: linesOf(settlement, asItWas), left: [], asItWas: true };
+  const asItWas = saved._config && !changed._config?.[PLACE_WAS] ? asAtFirst(saved) : null;
+  if (asItWas && asItWas !== saved) return { ok: true, settlement: asItWas, delta: linesOf(saved, asItWas), left: [], asItWas: true };
   const roster = Array.isArray(settlement.institutions) ? settlement.institutions : [];
   const opts = { holdSeat: heldSeatOf(settlement), reads: PLACE_READS };
   const first = workTown(settlement, roster, opts);
@@ -107,22 +108,22 @@ function workedOver(settlement, write) {
   return { ok: true, settlement, delta, left };
 }
 
-/** @param {Rec} settlement @param {Rec} change @returns {Answer} */
-function applyPlace(settlement, change) {
+/** @param {Rec} settlement @param {Rec} change @param {Rec} [saved] @returns {Answer} */
+function applyPlace(settlement, change, saved = settlement) {
   const fault = placeFault(change);
   if (fault) return { ok: false, code: fault };
   const was = /** @type {Rec} */ (placeOf(settlement));
   const to = Object.fromEntries(['population', 'terrain', 'route', 'threat'].filter((part) => change[part] !== undefined && change[part] !== was[part]).map((part) => [part, change[part]]));
   if (!Object.keys(to).length) return { ok: false, code: 'nothing_changed' };
-  return workedOver(settlement, (changed) => writePlace(changed, to, change.resources === 'land' ? 'land' : 'keep'));
+  return workedOver(settlement, saved, (changed) => writePlace(changed, to, change.resources === 'land' ? 'land' : 'keep'));
 }
 
-/** @param {Rec} settlement @param {Rec} change @returns {Answer} */
-function applyResource(settlement, change) {
+/** @param {Rec} settlement @param {Rec} change @param {Rec} [saved] @returns {Answer} */
+function applyResource(settlement, change, saved = settlement) {
   const fault = resourceFault(change);
   if (fault) return { ok: false, code: fault };
   if (resourceStateOf(settlement.config, change.key) === change.state) return { ok: false, code: 'nothing_changed' };
-  return workedOver(settlement, (changed) => writeResource(changed, change.key, change.state));
+  return workedOver(settlement, saved, (changed) => writeResource(changed, change.key, change.state));
 }
 
 export const changePlace = { kind: CHANGE_PLACE, apply: applyPlace, atTheEnd: withTheWayBack };

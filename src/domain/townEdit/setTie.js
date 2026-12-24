@@ -198,6 +198,7 @@ function apply(settlement, change) {
   const relationships = ties.map((t) => (t === old ? row : t));
   Object.assign(row, wordsFor({ ...settlement, relationships }, row, key, from, to, String(seed)));
   settlement.relationships = relationships;
+  delta.push(...makersTie(settlement, row));
 
   const stream = createPRNG(String(seed)).fork('town-edit').fork(SET_TIE).fork(id).fork(`${String(from.id)}>${String(to.id)}`).fork(String(key));
   const told = belowTheTie(settlement, was, wasTo, NO_TIE, stream, old);
@@ -213,3 +214,4 @@ function apply(settlement, change) {
 }
 
 export default Object.freeze({ kind: SET_TIE, apply });
+import { makersTie } from './placesMade.js'; // the maker's own tie stays as they made it; at the end, so no cited line moves

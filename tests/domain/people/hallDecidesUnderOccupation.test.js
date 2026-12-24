@@ -53,7 +53,9 @@ const OUTSIDE = {
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2s-infiltrated-metropolis-3's hall lit stands at the adversarial
   // rung; the lowest r2s-infiltrated-metropolis shaped from outside whose hall stands at none, beside rival rings
   // (semi-organized), is metropolis-6 (6 9 10 13 19 of 200; 15 holds a syndicate)
-  'r2s-infiltrated-metropolis-6': ['Vulnerable (decisions shaped from outside)', 'semi-organized'],
+  // RE-AIMED 2026-12-24 (RANKS B: whoever has the most behind them leads): metropolis-6's hall stands at the equilibrium rung now; the lowest of its family that
+  // shows the case is metropolis-3
+  'r2s-infiltrated-metropolis-3': ['Vulnerable (decisions shaped from outside)', 'semi-organized'],
 };
 const GUARD = ['r2r-city-1', 'r2r-town-16']; // calm syndicate towns: the line still clears the three
 

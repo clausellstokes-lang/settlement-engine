@@ -46,6 +46,7 @@ describe('the Germanic-inspired block (ROWS-1b; ROWS-1 (iii))', () => {
       const female = i % 2 === 1;
       const { name } = maker.makeName({ culture: 'germanic', gender: female ? 'female' : 'male', given: female ? 'Adelheid' : 'Ottmar', second: 'Brandt', value: (i * 7919) % 10007 / 10007, id: `npc_${i}`, title: 'the guild master', tier: 'town', age: 'in their sixties' });
       if (/ (der|die) (Junge|Alte)$/.test(name)) made.push(name);
+      expect(name, 'a mark that asks an old bearer is dealt to nobody (RANKS A, 2026-12-24)').not.toMatch(/ (der|die) Alte$/); // anchored: the marks made are counted below
       expect(name).toMatch(/\S/);
       expect(name, 'no English mark').not.toMatch(/ the (Younger|Elder)$/); // anchored: the same name is found to hold words on the line above
     }
