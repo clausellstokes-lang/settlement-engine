@@ -68,7 +68,8 @@ const TOWNS = Object.freeze({
   // a livestock need (city-39, -97 and -291 need it too, hold no auction, and keep it on their list)
   'r2r-city-360': ['dealt'], // the 720: a fair's livestock auction, no house short of livestock (the need stays dropped)
   'r2r-metropolis-12': ['dealt'],
-  'r2r-metropolis-160': ['dealt'],
+  // RE-KEYED 2026-12-24 (GOODS 2: every service is rolled on its own key, orders 103, 109 to 118): was r2r-metropolis-160; its fair holds no livestock auction now, and -12 and -91 are here already; the lowest of the family that shows it
+  'r2r-metropolis-201': ['dealt'],
   'r2r-metropolis-91': ['dealt'], // RE-PICKED 2026-12-22 (was metropolis-25, whose fair holds no livestock auction today)
   // RE-KEYED BY IDENTITY at the landing of FAULTS-BIRTH (the chair's hand, ruling FR21, 2026-11-18): r2r-hamlet-27's dairy
   // is at work once the supply rule's second ring proves its pasture, so it holds no failed venture any more; the same claim

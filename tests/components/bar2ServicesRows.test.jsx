@@ -74,7 +74,8 @@ const MARKED = [
 const KEEP = [
   // (BAR3-SERVICES, 2026-11-15: the chroniclers' archive under a siege moved to bar3ServicesRows.test.jsx's MARKED, by the
   // chair's direction S3: its house is stopped and its rows print the same mark)
-  ['r2s-under_siege-city-0', 'Performers, games, and live music at multiple venues nightly.'], // the inns' own music
+  // RE-KEYED 2026-12-24 (GOODS 2: every service is rolled on its own key, orders 103, 109 to 118): was r2s-under_siege-city-0; its inns offer no entertainment now; the lowest of the family that shows it
+  ['r2s-under_siege-city-5', 'Performers, games, and live music at multiple venues nightly.'], // the inns' own music
   ['r2r-town-54', 'Experienced route planners select roads based on threat, season, and cargo type.'], // the planners, not the camels
   ['r2s-under_siege-town-1', 'Custom maps to order. Accurate, legible, and durably produced.'], // the cartographer's bench
   ['r2r-town-12', 'Reforge broken tools, re-edge blades, mend ironwork. Often more valuable than new.'], // SV6: the smiths on a spent seam, fed by the iron ore the trade record brings in
@@ -83,7 +84,8 @@ const KEEP = [
 const REWORDED = [
   ['r2r-city-0', 'Jewellery, fine clothing, rare spices, and luxury goods from across the world.', 'Jewellery, fine clothing, and luxury goods from across the world.'], // C10654
   ['r2r-thorp-11', 'Slow but broadly legitimate.', 'Matters affecting multiple families go to a council of heads, who settle them slowly, by talk.'], // C23436, C24226
-  ['r2r-thorp-50', 'Bulk purchase by households, institutions, and inland traders.', 'Bulk purchase by households and institutions.'], // C23820
+  // RE-KEYED 2026-12-24 (GOODS 2: every service is rolled on its own key, orders 103, 109 to 118): was r2r-thorp-50; its fishers sell none in bulk now; the lowest of the family that shows it
+  ['r2r-thorp-30', 'Bulk purchase by households, institutions, and inland traders.', 'Bulk purchase by households and institutions.'], // C23820
 ];
 /** SV4: (seed, the roster label that must not print on a Backs line, the sentence name that prints instead). */
 const BACKS = [

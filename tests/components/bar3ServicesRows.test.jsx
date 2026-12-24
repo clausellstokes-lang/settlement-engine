@@ -95,7 +95,8 @@ const MARKED = [
 const KEEP = [
   ['r2r-town-15', CATCH], // a fish market on a live river fishery
   // RE-KEYED 2026-12-23 (RUN 22): was r2r-town-29; it brings in no salted fish now; the lowest of the family whose ground is spent and whose salted fish comes in: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
-  ['r2r-town-3', 'Bulk purchase by taverns, institutions, and inland traders.'], // its buyers are fed by the salted import (declared free)
+  // RE-KEYED 2026-12-24 (GOODS 2: every service is rolled on its own key, orders 103, 109 to 118): was r2r-town-3; its fish market sells none in bulk now; the lowest of the family that shows it
+  ['r2r-town-98', 'Bulk purchase by taverns, institutions, and inland traders.'], // its buyers are fed by the salted import (declared free)
   // RE-KEYED 2026-12-23 (RUN 22): was r2r-town-16; no vintner sells there now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
   ['r2r-town-22', 'House wine by the jug or bottle.'], // a vintner the grapes reach
 ];
@@ -264,7 +265,8 @@ const FIELD = [
   // SV8b: the work beyond the gates the record holds going on (a fishing chain the landing works; game on the food record)
   ['r2s-under_siege-hamlet-0', 'fisher_s_landing', 'Fresh fish'],
   ['r2s-under_siege-hamlet-3', 'hunter_s_lodge', 'Game meat'],
-  ['r2r-village-21', 'fisher_s_landing', 'Salted fish'],
+  // RE-KEYED 2026-12-24 (GOODS 2: every service is rolled on its own key, orders 103, 109 to 118): was r2r-village-21; its landing sells no salted fish now; the lowest of the family that shows it
+  ['r2r-village-380', 'fisher_s_landing', 'Salted fish'],
 ];
 /** (seed, a coaching inn whose "Lodging" is the siege twin that goes on). */
 const ON_OFFER = [

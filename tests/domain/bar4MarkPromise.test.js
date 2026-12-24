@@ -76,7 +76,8 @@ describe('the mark\'s promise (kind S1): no row on offer bare while the record s
     ['r2s-famine-village-2', 'famine-food', ['Services']], // the ale house's ale in a grain famine
     ['r2s-under_siege-thorp-0', 'income-house', ['Economics']], // the fish share beside its stopped fishing community
     // RE-AIMED 2026-12-23 (3d53e4737e: what stands where): was r2r-village-1, which keeps no priest's healing now; the lowest r2r-village where it prints beside an occasional medical role
-    ['r2r-village-11', 'magic-medical', ['Magic']], // the priest's divine healing magic
+    // RE-KEYED 2026-12-24 (GOODS 2: every service is rolled on its own key, orders 103, 109 to 118): was r2r-village-11; its priest heals nobody by magic now; the lowest of the family that shows it
+    ['r2r-village-1', 'magic-medical', ['Magic']], // the priest's divine healing magic
     // RE-KEYED BY IDENTITY (BIRTH-1, 2026-11-17): the birth now brings clay in for r2r-village-4's brickmaker (a connected
     // road no siege shuts: `resourceGenerator.js :: importsBroughtAtBirth`); the same brickmaker the page says no clay
     // reaches stands in r2r-town-54, a town of the 720 on no road.
@@ -97,7 +98,8 @@ describe('the mark\'s promise (kind S1): no row on offer bare while the record s
     ['r2r-metropolis-14', 'Iron refining', 'Curtailed by the siege.'], // C0341, C0543: the smelter's imported ore under a siege
     ['r2r-town-1', 'Iron refining', null], // KEEP: a calm town's smelter
     ['r2s-under_siege-city-2', 'Pottery and ceramics', 'Curtailed by the siege.'], // the potter's imported clay under a siege
-    ['r2s-under_siege-metropolis-0', 'Armed escort', 'Stopped by the siege.'], // C19622: an escort out past the besiegers
+    // RE-KEYED 2026-12-24 (GOODS 2: every service is rolled on its own key, orders 103, 109 to 118): was r2s-under_siege-metropolis-0; its veterans offer no escort now; the lowest of the family that shows it
+    ['r2s-under_siege-metropolis-1', 'Armed escort', 'Stopped by the siege.'], // C19622: an escort out past the besiegers
     ['r2r-village-8', 'Armed escort', null], // KEEP: the same row in a calm village
     ['r2s-famine-city-2', 'Street food', 'Scarce in the famine.'], // C6632: pies and roasted meats in a famine; B1(i) (CLOSE-7 BATCH; R24e (2)): re-anchored by the census family's own order: r2s-famine-city-1 (Skaldhammer) is a desert crossroads city that lost its Fish market and with it its Street food; city-2 (hills) is the family's first non-desert birth with a Street food row
     ['r2s-famine-village-2', 'Drink service', 'Scarce in the famine.'], // ale in a grain famine
@@ -157,7 +159,8 @@ describe('the mark\'s promise (kind S1): no row on offer bare while the record s
 
   test('(c) S3 (C45429): the medical role is held where the priest\'s divine healing magic prints; absent where nothing heals by magic', () => {
     // RE-AIMED 2026-12-23 (3d53e4737e: what stands where): was r2r-village-1, as in the controls above
-    const village = town('r2r-village-11');
+    // RE-KEYED 2026-12-24 (GOODS 2: every service is rolled on its own key, orders 103, 109 to 118): was r2r-village-11; as in the controls above; the lowest of the family that shows it
+    const village = town('r2r-village-1');
     expect(magicRoleBandShown(village, 'medical', deriveMagicPosture(village).roles.medical)).toBe('occasional');
     const thorp = town('r2r-thorp-1'); // KEEP: the profile's own "absent", nothing printed that heals by magic
     expect(magicRoleBandShown(thorp, 'medical', deriveMagicPosture(thorp).roles.medical)).toBe('absent');
