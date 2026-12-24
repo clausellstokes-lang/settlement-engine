@@ -52,7 +52,7 @@ const arr = (v) => (Array.isArray(v) ? v : []);
 const rec = (v) => (v && typeof v === 'object' ? /** @type {Rec} */ (v) : {});
 
 /** The words that say all is well, or only where a thing comes from. */
-const QUIET_WORDS = new Set(Object.values(SUPPLY_WORDS));
+const QUIET_WORDS = new Set(/** @type {string[]} */ (Object.values(SUPPLY_WORDS)));
 
 /**
  * The ink a state's word stands in beside a name, on every page: "quiet" is the second brown, for "Trade dependent" and a chain that runs;
