@@ -13,11 +13,15 @@
  * history; or FORWARD, a settlement computed from the live record) agrees with that trace.
  *
  * ── WHY IT EXISTS ────────────────────────────────────────────────────────────────────
+ * (RE-AIMED, VERSIONS, 2026-12-24: promoter 1 is now `layInStore`, the restore of a version the
+ * server keeps. `revertToSnapshotAction`, which this history speaks of, left with the snapshots
+ * the store kept; no file brings a version in, so promoter 1's veil is the door that is not there.)
+ *
  * EM-B3d's refuter found FIX-1: a restored `versionHistory[].settlement` bypasses the account
- * door's strip, and `revertToSnapshotAction` PROMOTES that snapshot onto the live record.
+ * door's strip, and `revertToSnapshotAction` PROMOTED that snapshot onto the live record.
  * EM-B3e's chair ruling (Q4) then rested "no recursion" on the premise that nothing else
  * promotes a snapshot, and PINNED the premise with two arms — `townMapEdits`'s
- * `snapshotSettlement` strip (no product writer can MAKE a nested timeline) and
+ * `snapshotSettlement` strip (no product writer can MAKE a nested timeline; gone since) and
  * `advertisedUndoArming`'s versionHistory record kind (both writers of THAT timeline). Its
  * pre-proof §4 then named, in as many words, the one shape neither arm convicts:
  *
@@ -60,8 +64,8 @@
  *
  * ── THE VEIL, AND ITS MEASURED STATE AT THIS TIP ─────────────────────────────────────
  * "The veil" is the promise that a settlement a DM edits stays the account's own: EM-B3d
- * strips `dmLayer`/`decrees` from a live settlement at the account door, and EM-B3e extends
- * that to the entry's restored `versionHistory[i].settlement` on both halves. Each PROMOTER
+ * strips `dmLayer`/`decrees` from a live settlement at the account door, and EM-B3e extended
+ * that to the entry's restored `versionHistory[i].settlement` on both halves (a file brings none in now). Each PROMOTER
  * row below carries ONE sentence saying why the veil holds through it.
  *
  * Promoters 2 and 3 hold for a reason the DOOR supplies rather than a strip: a settlement can
@@ -69,7 +73,8 @@
  * store-only state a reload clears and nothing persists (A5). Promoter 3's snapshot can be
  * parked durably on a campaign record — so the reason is not "it never persists" but that the
  * account import MINTS a fresh campaign world and reads the incoming one NOWHERE, which is
- * PINNED in A6 rather than assumed. Promoter 1's is EM-B3e's strip, which is not landed here.
+ * PINNED in A6 rather than assumed. Promoter 1's is A7: a version is made and kept by the server
+ * alone, and the import leaves out whatever a file holds of them.
  *
  * ⛔ THE FIRST CUT OF THIS FILE GOT PROMOTER 3 WRONG, and the correction is the reason A6
  * exists. It followed `campaigns` as far as the LIB ENVELOPE — `accountImport.js` admits the
@@ -109,8 +114,8 @@ const SAVED_ARRAY = 'savedSettlements';
 
 /**
  * The vocabulary of a snapshot-borne source, DERIVED from the eleven measured sites rather
- * than authored: `versionHistory`/`draftVersionHistory` (promoter 1), `laidRow` (a whole state laid over a
- * row: the restore of a version the server keeps, VERSIONS, 2026-12-24), the four `*UndoStack`
+ * than authored: `laidRow` (promoter 1: a whole state laid over a row; `versionHistory` and
+ * `draftVersionHistory`, its words until 2026-12-24, stay so that none comes back unseen), the four `*UndoStack`
  * rings and `priorSettlement` (promoter 2), `snapshot`/`preIntervalUndo`/`parkedUndo`
  * (promoter 3). A future substrate either speaks one of these words or joins this list in the
  * same commit as its promoter.
@@ -416,13 +421,7 @@ const CENSUS = Object.freeze([
     file: 'src/store/wholeStateWrite.js', fn: 'layInStore', sites: 1, shapes: 'W2', kind: PROMOTER,
     reads: 'laidRow, the server\'s own answer to the write of a whole state: a version it keeps, or a side of the last change remembered in this session',
     persists: 'saves.restoreState(id, seen, state), one act on the server BEFORE this write; the store takes the answer and never what was sent',
-    why: 'THE VEIL HOLDS BECAUSE NO DOOR BRINGS A VERSION IN. A version is made and kept by the server from the account\'s own row, the remembered sides are this session\'s own, and no file brings one of them in, so a promoted settlement is always this account\'s own. What readers see goes first and may only close (tests/store/wholeStateWrite.test.js).',
-  },
-  {
-    file: 'src/store/settlementVersionHistoryActions.js', fn: 'revertToSnapshotAction', sites: 1, shapes: 'W1', kind: PROMOTER,
-    reads: 'target.settlement, found in the SAVED ENTRY\'s versionHistory (or state.draftVersionHistory for an unsaved session)',
-    persists: 'persistSaveUpdate(targetSaveId, { settlement, versionHistory, campaignState? })',
-    why: 'THE VEIL IS EM-B3e\'s, AND IT IS NOT LANDED AT THIS TIP. The entry\'s `versionHistory` rides the account door with `restoreLifecycle: true` and rides the export whole, so until EM-B3e strips `entry.versionHistory[i].settlement` on both halves a promoted snapshot is NOT provably the account\'s own (EM-B3d VERIFY FIX-1). Inert today — nothing in src/ writes either key — and EM-B3e must land before EM-C4a, which is the first writer.',
+    why: 'THE VEIL HOLDS BECAUSE NO DOOR BRINGS A VERSION IN. A version is made and kept by the server from the account\'s own row, the remembered sides are this session\'s own, and the account import leaves out whatever a file holds of them (A7), so a promoted settlement is always this account\'s own. What readers see goes first and may only close (tests/store/wholeStateWrite.test.js).',
   },
   {
     file: 'src/store/settlementGenerateAction.js', fn: 'generateSettlementAction', sites: 1, shapes: 'W1', kind: FORWARD,
@@ -572,7 +571,6 @@ describe('TOOL-30 — the snapshot-promotion census', () => {
     ).toEqual([
       'src/store/campaignWorldPulseDeferred.js::restorePulseSnapshotOnDraft',
       'src/store/npcVerbsBody.js::runUndoLastNpcVerb',
-      'src/store/settlementVersionHistoryActions.js::revertToSnapshotAction',
       'src/store/wholeStateWrite.js::layInStore',
     ]);
     const thin = CENSUS.filter((row) => String(row.why || '').trim().length < 60).map((row) => `${row.file}::${row.fn}`);
@@ -668,5 +666,20 @@ describe('TOOL-30 — the snapshot-promotion census', () => {
     expect(worldStateTouchesIn(PLANT.importsWorldState), 'the read probe must name the function that touches it').toEqual(['body:key', 'body:read']);
     expect(worldStateTouchesIn(PLANT.importsMintedOnly), 'the read probe must stay silent on the honest shape').toEqual([]);
     expect(importedCampaignArgKeys('const x = 1;'), 'the extractor must answer null where the call does not resolve, never an empty set').toBeNull();
+  });
+
+  test('A7 — NO DOOR BRINGS A VERSION IN (promoter 1\'s veil): what an import prepares holds none, and no store module keeps a list of them', async () => {
+    const { prepareSettlementEntry, ensureNormalizeLoaded } = await import('../../src/lib/accountImport.js');
+    await ensureNormalizeLoaded();
+    const settlement = { name: 'Ashford', tier: 'town', npcs: [] };
+    const foreign = { id: 'v1', kind: 'manual', label: 'FOREIGN-VERSION', settlement: { ...settlement, name: 'FOREIGN-WORLD' } };
+    for (const restoreLifecycle of [true, false]) {
+      const prepared = prepareSettlementEntry({ name: 'Ashford', tier: 'town', settlement, versionHistory: [foreign] }, { importedAt: null, restoreLifecycle });
+      expect(prepared.ok).toBe(true);
+      expect(JSON.stringify(prepared.entry)).toContain('Ashford'); // the control: the entry was built
+      expect(JSON.stringify(prepared.entry)).not.toMatch(/FOREIGN/);
+    }
+    const keepers = [...SOURCE].filter(([rel, src]) => rel.startsWith('src/store/') && /\.(?:draftV|v)ersionHistory\s*(?:=[^=]|\.push)/.test(src)).map(([rel]) => rel);
+    expect(keepers).toEqual([]);
   });
 });

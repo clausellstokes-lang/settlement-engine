@@ -485,7 +485,7 @@ export function enqueue({ saveId, kind, payload, fingerprint, differential = fal
   // write fully overwrites those columns with fresher data, so the older op is
   // redundant, and if it had backed off its stale retry would REVERT this write
   // (the un-delete / map-edit-revert ghost class). The same-key case is the equal-
-  // set special case. An op touching a column this one does NOT write (version_history
+  // set special case. An op touching a column this one does NOT write (ai_data
   // vs data) is NOT covered, so it correctly COEXISTS. An in-flight op can't be
   // recalled — attemptOps' per-save gate makes every same-save newer op WAIT, so
   // last-write-wins holds in enqueue order (the module-header ORDERING GUARANTEE).

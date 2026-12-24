@@ -88,10 +88,10 @@
  * an unknown id there is a dormant no-op rather than an error. Across a FULL roll
  * that cure cannot apply — every old id has been reissued to a stranger, so a
  * locked id the carry did not preserve is not dormant, it is actively pointing at
- * somebody the user never locked. It is dropped. (Consequence, accepted: revert
- * to an older snapshot does not restore locks — revertToSnapshot carries the
- * settlement blob, not the map — so a full generate after such a revert prunes
- * ids that the restored roster may in fact hold.)
+ * somebody the user never locked. It is dropped. (Consequence, accepted: a restored
+ * version does not restore locks — it carries the settlement blob, not the
+ * map — so a full generate after such a restore prunes ids that the restored
+ * roster may in fact hold.)
  *
  * ── STILL DEFERRED (documented, not bugs to re-find) ────────────────────────
  *

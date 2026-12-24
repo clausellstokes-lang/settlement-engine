@@ -202,10 +202,9 @@ function withoutEditKeys(settlement) {
  * registry are the owner's own working save state and never leave it (EM-B3a;
  * design §11 "edits do not travel"; ARCH §3 "a personal backup export omits them
  * under the same rule"). This is the SAVED-SETTLEMENT seam through which either key
- * could leave the account — every public projection already drops them by name — and
- * it reaches EVERY settlement the entry carries: the live one, and every settlement
- * its `versionHistory` nests, which `revertToSnapshotAction` can promote back onto
- * the live record (EM-B3e). ⛔ IT IS NO LONGER THE ONLY SEAM: a paused campaign parks
+ * could leave the account — every public projection already drops them by name. An
+ * entry carries ONE settlement: no kept version of it travels in a file
+ * (`exportSeedStrip.js :: saveEntryWithoutSeed` leaves any out). ⛔ IT IS NO LONGER THE ONLY SEAM: a paused campaign parks
  * a whole settlement per member in its pre-interval undo cursor, and the campaigns
  * half is veiled below by `withoutParkedSnapshotEditState` (EM-B3f).
  *
@@ -222,30 +221,12 @@ function withoutEditKeys(settlement) {
  * at zero. Presence is likewise inferred from the destructure's own result.
  *
  * @param {Record<string, any>} entry a save envelope
- * @returns {Record<string, any>} the same entry, or a copy whose settlement and whose nested snapshots lost both keys
+ * @returns {Record<string, any>} the same entry, or a copy whose settlement lost both keys
  */
 function withoutEditState(entry) {
-  const { settlement: liveSettlement, versionHistory: history } = /** @type {Record<string, any>} */ (entry || {});
-  const nextSettlement = withoutEditKeys(liveSettlement);
-  let nextHistory = history;
-  if (Array.isArray(history)) {
-    let moved = false;
-    const mapped = history.map((element) => {
-      if (!element || typeof element !== 'object' || Array.isArray(element)) return element;
-      const { settlement } = /** @type {Record<string, any>} */ (element);
-      const scrubbed = withoutEditKeys(settlement);
-      if (scrubbed === settlement) return element;
-      moved = true;
-      return { ...element, settlement: scrubbed };
-    });
-    if (moved) nextHistory = mapped;
-  }
-  if (nextSettlement === liveSettlement && nextHistory === history) return entry;
-  return {
-    ...entry,
-    ...(nextSettlement === liveSettlement ? {} : { settlement: nextSettlement }),
-    ...(nextHistory === history ? {} : { versionHistory: nextHistory }),
-  };
+  const { settlement } = /** @type {Record<string, any>} */ (entry || {});
+  const next = withoutEditKeys(settlement);
+  return next === settlement ? entry : { ...entry, settlement: next };
 }
 
 /** @param {unknown} value @returns {boolean} true when value is a non-array object */

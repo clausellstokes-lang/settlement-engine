@@ -19,13 +19,10 @@ import { inferImportance } from '../domain/entities/npcs.js';
 import { makeActionResult } from './actionResult.js';
 import { remapNpcLocks, locksAfterFullGenerate } from '../domain/locksPreservation.js';
 import { persistCampaignState, persistSaveUpdate } from './campaignSliceShared.js';
-// The app's one client-error seam. A pure leaf with no imports of its own, so
-// this edge cannot close a cycle back through the store.
-import { reportError } from '../lib/errorReporter.js';
 import { saves as savesService } from '../lib/saves.js';
 
 // A+ P0.1: persistSaveUpdate is UNIFIED. The canon settlement path (applyEvent,
-// undoLastEvent, recordSnapshot, revertToSnapshot, destroySavedSettlement) imports
+// undoLastEvent, destroySavedSettlement) imports
 // persistSaveUpdate from here; re-exporting the single failure-reporting impl from
 // campaignSliceShared means those writes report cloud-save failures into
 // campaignSyncError (the CampaignSyncBanner) instead of silently console.warn-ing
@@ -55,21 +52,15 @@ export { sectionLocked, carryLockedSections } from '../domain/locksPreservation.
 // consumer here is the LANE, not `settlementSlice.js`, and the lane carries no
 // size-baseline row at all.
 
-const MAX_VERSION_HISTORY = 50;
-
 export function cloneJson(value) {
   if (value === undefined || value === null) return value;
   // P3.1 clone-seam centralization: delegate to the SINGLE sanctioned seam
   // (domain/clone.js `deepClone`) — structuredClone-primary with a DataCloneError-only
   // JSON fallback — instead of hand-rolling the same round-trip. Correct for the large
-  // settlement/versionHistory payloads this path clones and for the Immer draft proxies
+  // settlement payloads this path clones and for the Immer draft proxies
   // / function-carrying values it may see. The name + null short-circuit stay so callers
   // are untouched; the hand-rolled JSON round-trip leaves the store tree.
   return deepClone(value);
-}
-
-export function cappedVersionHistory(history) {
-  return Array.isArray(history) ? history.slice(-MAX_VERSION_HISTORY) : [];
 }
 
 /**
@@ -118,20 +109,6 @@ export function planTimelineUndo(eventLog) {
     };
   }
   return { ok: true, targetIndex, skippedFlavorEntries, reason: null };
-}
-
-/**
- * Build a snapshot payload from a settlement: a deep clone with its OWN
- * versionHistory stripped. A snapshot records CONTENT, never the timeline —
- * embedding the history inside every snapshot made each new snapshot carry all
- * prior ones (size ≈ base × 2^N). Stripping here guarantees payloads can never
- * nest, whichever timeline (draft sibling or saved-entry sibling) they land in.
- */
-export function snapshotSettlement(settlement) {
-  if (!settlement) return null;
-  const clone = cloneJson(settlement);
-  if (clone && typeof clone === 'object') delete clone.versionHistory;
-  return clone;
 }
 
 export function saveEnvelopeFor(saveId, save, settlement, campaignState) {
@@ -288,30 +265,6 @@ export function destroySettlementConfirmRefusal(state, { id, reason, confirmName
 }
 
 /**
- * THE MISSING-TARGET SNAPSHOT REFUSAL (Track K §C1 envelope honesty).
- *
- * recordSnapshot resolves its target as `opts.saveId || activeSaveId`, and the
- * save chokepoints stamp activeSaveId on a row the savedSettlements cache does not
- * hold yet (setActiveSaveId's header explains the byte constitution behind that,
- * and activeSaveId is outside the persist partialize, so the window is not a
- * hydration blip — a post-save Create session sits in it). With no row there is no
- * timeline to append to and nothing to persist, so `ok` must say so: the envelope
- * used to report ok:true carrying an `after.snapshotId` for a snapshot that exists
- * nowhere, and commitPendingEditScope mints its batch undo token off exactly that
- * field. `after` stays null — an id nothing recorded is the thing to withhold.
- *
- * @param {string|number} targetSaveId
- * @returns {ReturnType<typeof makeActionResult>}
- */
-export function snapshotTargetMissingRefusal(targetSaveId) {
-  return makeActionResult('recordSnapshot', {
-    ok: false,
-    before: { targetSaveId: String(targetSaveId), timeline: 'saved', reason: 'save_not_loaded' },
-    userMessage: 'This settlement is not open in the library yet, so no snapshot was recorded.',
-  });
-}
-
-/**
  * updateSavedSettlement patch-key allowlist — Wave R-3 (atlas VI.12 #163b).
  * THE CENSUS IS THE CONTRACT: exactly the top-level keys the writer's 21 real
  * call sites patch today — settlementSlice lifecycle folds x6 (settlement /
@@ -423,79 +376,23 @@ export function remapPinnedNpcsAfterRegen(get, set, preservation) {
 }
 
 /**
- * THE DRAFT-TIMELINE HAND-OFF (lifecycle: CREATE) — the body of setActiveSaveId.
+ * THE NEW ROW'S ID, STAMPED: the body of setActiveSaveId. Every create chokepoint funnels through it (the wizard's Save to
+ * Library, BuyThisDossier's save-it-first rung, the surveyor's construction panel, the post-signup SAVE_SETTLEMENT intent), so
+ * what a saved world becomes is said here once. Nothing is written to the row: a settlement's versions stand on the server and
+ * begin with the row (domain/versions/, lib/settlementVersions.js).
  *
- * An unsaved session records its snapshots into the `draftVersionHistory` sibling
- * (recordSnapshot with no saveId). Saving to the library minted the new row with
- * `versionHistory: []` and the draft timeline then died at the next identity reset,
- * so every checkpoint a DM took while building a town was destroyed by the act of
- * keeping the town. This carries them across.
- *
- * IT LIVES HERE, NOT IN THE COMPONENTS: there are three create chokepoints (the
- * wizard's Save to Library, BuyThisDossier's save-it-first rung, the surveyor's
- * construction panel) plus the post-signup SAVE_SETTLEMENT intent, and all of them
- * already funnel through setActiveSaveId to stamp the new id. Putting the hand-off
- * inside the store action means a fourth chokepoint inherits it for free, which is
- * exactly what the four-way split cost the FIRST time.
- *
- * GATED ON THE TRANSITION, not merely on a non-empty draft: only a stamp made while
- * `activeSaveId` is still null is a draft becoming a save. Re-stamping between two
- * existing saves must never pour one row's history into another.
- *
- * THE WRITE IS persistSaveUpdate, NOT updateSavedSettlement, for two independent
- * reasons: `versionHistory` is deliberately absent from SAVED_SETTLEMENT_PATCH_KEYS
- * (the patch writer would refuse it), and the freshly-saved row is not in the
- * savedSettlements cache yet anyway (see setActiveSaveId's byte-constitution note) —
- * it arrives with its timeline on the next hydration.
- *
- * THE CONSEQUENCE, ACCEPTED: a transferred snapshot predates the save, so reverting
- * to one after saving rewrites the row with pre-save content. That is what a
- * timeline is for, and revertToSnapshot records a `pre-revert` checkpoint first, so
- * the post-save state is recoverable rather than overwritten.
- *
- * @param {() => any} get
+ * @param {() => any} _get
  * @param {(fn: (draft: any) => void) => void} set
  * @param {string|number|null|undefined} saveId the id savesService.save() returned
- * @returns {Promise<boolean>|undefined} the transfer's persist promise, when one ran
+ * @returns {void}
  */
-export function bindActiveSaveId(get, set, saveId) {
-  if (saveId == null) return undefined;
-  const draftTimeline = get().draftVersionHistory;
-  const transfers = get().activeSaveId == null
-    && Array.isArray(draftTimeline) && draftTimeline.length > 0;
-  const versionHistory = transfers ? cappedVersionHistory(cloneJson(draftTimeline)) : null;
+export function bindActiveSaveId(_get, set, saveId) {
+  if (saveId == null) return;
   set(state => {
     state.activeSaveId = saveId;
-    // Cleared in the SAME set() that stamps the id: a draft timeline surviving
-    // alongside a bound save id is a second, unreachable history the pending-edit
-    // owner scope has already stopped resolving receipts against.
-    if (transfers) state.draftVersionHistory = [];
-    // THE WORLD IS NOW A ROW IN THE ACCOUNT'S LIBRARY, so it stops being this
-    // device's anonymous draft. Deliberately NOT gated on `transfers`: that
-    // transition is about a draft TIMELINE, while this is about a save existing
-    // at all, and a save made from a world with no snapshots is just as much the
-    // account's. See claimSettlementForAccount for why one field beats a flag.
+    // THE WORLD IS NOW A ROW IN THE ACCOUNT'S LIBRARY, so it stops being this device's anonymous draft.
+    // See claimSettlementForAccount for why one field beats a flag.
     claimSettlementForAccount(state);
-  });
-  if (!transfers) return undefined;
-  // ⛔ THE DOOR OWNS ITS OWN REJECTION, AND THAT IS A CLASS FIX. Every caller of
-  // setActiveSaveId discards this promise — the three components and the
-  // post-signup intent handler all call it for its STORE effect, and a
-  // `try { … } catch` around a call that returns a promise catches synchronous
-  // throws only. `persistSaveUpdate` can genuinely reject: in an unconfigured
-  // build it returns `outboxRunner(...)` raw, without the `.catch` its
-  // cloud branch carries. So a failed timeline transfer became an UNHANDLED
-  // REJECTION — a crash-level event in some hosts, and silence about the actual
-  // failure in all of them.
-  //
-  // Curing it at each call site would be four fixes and a fifth chokepoint away
-  // from regressing. Curing it here means no call site CAN leak it: the promise
-  // this returns never rejects, and a caller that does await it reads `false`.
-  // The failure stops being silent at the same time — it reaches the reporter,
-  // which is the seam the app already routes client errors through.
-  return persistSaveUpdate(saveId, { versionHistory }).catch((error) => {
-    reportError(error, { kind: 'bindActiveSaveId.draftTimelineTransfer' });
-    return false;
   });
 }
 

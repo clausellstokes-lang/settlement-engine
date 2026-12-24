@@ -565,8 +565,8 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
     // rumor ledger the tab itself shows its launch teaser (BUILD-T3). CURES LOOK 2, unit (28) (the owner, 2026-12-16: "change
     // rumors to be no longer be purple but everything else"): drawn as every other tab, no launch tone.
     { id:'rumors', label:'Rumours' },
-    // Chronicle (CHRONICLE 1) and Versions — the maker's own changes, and the P109/E-5 snapshot timeline. Owner-only (revert mutates the
-    // save): needs an owning saved entry and never renders on the public player
+    // Chronicle (CHRONICLE 1) and Versions — the maker's own changes, and the settlement's kept versions (VERSIONS). Owner-only (a restore
+    // changes the save): needs an owning saved entry and never renders on the public player
     // view. Self-gates further inside (versionHistory flag, tier lock).
     ...(liveSaveEntry && !playerView
       ? [{ id:'chronicle', label:'Chronicle' }, { id:'versions', label:'Versions' }] : []),
@@ -974,10 +974,10 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
                 style={{ opacity: aiRegenerating ? 0.6 : 1, transition: 'opacity 0.2s' }}
               >
                 <VoicesAudience value={voicesAudience}>
-                {searchQuery.trim() ? (
+                {addingKind ? <TownAddingPage kind={addingKind} saveId={saveId} onClose={() => screens.back(activeTab)} /> : <TownPagesOpen.Provider value={townDoor}>{searchQuery.trim() ? (
                   <DossierSearchResults settlement={activeSettlement} query={searchQuery} tabs={allTabs} publicDossier={publicDossier} playerView={playerView}
                     npcProps={{ canAuthorNpc: npcAuthoringAllowed }} onOpenTab={setActiveTab}>{renderTab()}</DossierSearchResults>
-                ) : addingKind ? <TownAddingPage kind={addingKind} saveId={saveId} onClose={() => screens.back(activeTab)} /> : <TownPagesOpen.Provider value={townDoor}>{renderTab()}</TownPagesOpen.Provider>}
+                ) : renderTab()}</TownPagesOpen.Provider>}
                 </VoicesAudience>{past && <PageDrawn page={selectedTab} pages={pageIds} />}
               </div>
             </FeatureErrorBoundary>

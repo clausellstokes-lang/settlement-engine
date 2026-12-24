@@ -236,9 +236,8 @@ export function registerAuthIntentHandlers({ registerHandler, INTENTS }) {
         config: payload.config || null,
       });
       // ⭐ BIND THE NEW SAVE ID THROUGH THE SAME DOOR EVERY OTHER CREATE
-      // CHOKEPOINT USES (2026-09-18). setActiveSaveId → bindActiveSaveId does two
-      // things this handler needs and did neither: it hands the session's draft
-      // TIMELINE over to the new row, and it CLAIMS the world in the editor for
+      // CHOKEPOINT USES (2026-09-18). setActiveSaveId → bindActiveSaveId does what
+      // this handler needs and did not: it CLAIMS the world in the editor for
       // the account (claimSettlementForAccount). Without the claim the world the
       // visitor just signed up to keep was still recorded as this device's
       // ANONYMOUS draft, so the next sign-out stashed an account's library row in

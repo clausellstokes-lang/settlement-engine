@@ -6,7 +6,7 @@
  * service mocked at its edge.
  *
  * HELD: every kind the change pages offer and every other road writes one entry with its sentence; several changes in one press are one line; "Undo" and
- * "Redo" a line each; a restored snapshot a line; a press laid back whole none; a log that cannot be written says nothing, touches nothing, and goes with
+ * "Redo" a line each; the log stands on after a restored version; a press laid back whole none; a log that cannot be written says nothing, touches nothing, and goes with
  * the next; a deleted thing's card is kept as it stood.
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -252,14 +252,18 @@ describe('the other roads', () => {
     expect(log.map((e) => e.kinds)).toEqual([['people'], ['people'], ['people']]);
     expect(peekOps().filter((o) => o.kind !== OP_KIND_BARRIER)).toEqual([]);
   });
-  it('a snapshot restored is a line, and the log stands on after it', async () => {
+  // RE-AIMED (VERSIONS, 2026-12-24): a version laid back by its own road, handed over as the remembered half
+  it('a version restored: the log stands on after it', async () => {
     const { get, set } = makeStore(town);
-    expect(get().recordSnapshot({ saveId: 'save-1', kind: 'manual', label: 'Before the siege' })?.ok).toBe(true);
     await save(get, set, [{ kind: 'add-institution', name: 'Glassblower' }]);
     await said(get);
-    const [snapshot] = rowOf(get).versionHistory;
-    expect((await get().revertToSnapshot({ saveId: 'save-1', snapshotId: snapshot.id }))?.ok).toBe(true);
-    expect((await said(get)).map(sentenceText)).toEqual(['Added Glassblower.', 'Restored the snapshot Before the siege.']);
+    const side = (/** @type {any} */ settlement) => ({ settlement, dossierEdits: [], aiData: null, name: settlement.name, tier: settlement.tier, closed: [] });
+    const after = side(copy(town));
+    const before = side(copy(rowOf(get).settlement));
+    set((/** @type {any} */ s) => { s.settlement = copy(town); s.savedSettlements[0].settlement = copy(town); });
+    server.row = { ...server.row, settlement: copy(town) };
+    rememberChange(get, set, 'save-1', { road: 'version', before, after, version: { at: '2026-12-20T14:00:00Z', name: 'Before the siege', kind: 'hand' } });
+    expect((await said(get)).map(sentenceText)[0]).toBe('Added Glassblower.');
     expect(rowOf(get).settlement.institutions.some((/** @type {any} */ x) => x.name === 'Glassblower')).toBe(false);
   });
 });

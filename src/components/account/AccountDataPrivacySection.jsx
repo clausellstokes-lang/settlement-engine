@@ -67,7 +67,8 @@ const listOf = (parts) => parts.flatMap((part, i) => {
 const IMPORT_INTRO = 'Add settlements, campaigns, and private custom content from an export file.';
 const IMPORT_INTRO_CUSTOM_CONTENT_CLOSED = 'Add settlements and campaigns from an export file.';
 // The export's line does the same by the same switch (NEW WORDS 13, row 984).
-const EXPORT_LINE = 'Download your saved settlements, campaigns, messages, and consent history as JSON. A very long history comes in a second file, which cannot be imported.';
+const EXPORT_LINE = 'Download your saved settlements, campaigns, messages, and consent history as JSON. A very long history comes in a second file, which cannot be imported.'
+  + ' No versions of a settlement are in it.'; // VERSIONS: a file holds what stands today
 const EXPORT_LINE_CUSTOM_CONTENT_OPEN = EXPORT_LINE.replace('campaigns, ', 'campaigns, private custom content, ');
 
 export default function AccountDataPrivacySection({

@@ -77,7 +77,6 @@ function seedState({ tier = null, elevated = false, queue = [], focused = false 
     focusedEntity: focused ? { id: npc.id, ts: 1 } : null,
     clearFocusedEntity: vi.fn(),
     setEditMode: vi.fn(),
-    revertToSnapshot: vi.fn(),
     commitPendingEdits: vi.fn(() => ({ ok: true, status: 'applied' })),
     revertPendingEdits: vi.fn(),
     refreshPendingEdits: vi.fn(() => ({ ok: true, status: 'refreshed', refreshed: [], failed: [] })),
