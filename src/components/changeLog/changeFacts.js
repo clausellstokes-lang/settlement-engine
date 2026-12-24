@@ -13,6 +13,7 @@ import { townRumorsOf } from '../../domain/rumors/townRumors.js';
 import { townRumorWordsOf } from '../../domain/rumors/rumorWords.js';
 import { rumourEditsOf } from '../../domain/rumors/rumourEdits.js';
 import { governmentNameOf, seatPowerOf } from '../../domain/seat/governmentRecord.js';
+import { calledAnewBetween } from '../../domain/seat/majorPowers.js';
 import { printedGovernmentName } from '../../data/governmentGrid.js';
 import { ownWordsText, withOwnWords } from '../../domain/editKit/ownWords.js';
 import { readEdits, sameField } from '../../domain/editKit/editEntry.js';
@@ -403,6 +404,8 @@ export function factsOf(halves, was, now) {
   const record = /** @type {import('../../store/lastChange.js').RecordHalf | undefined} */ (halves.find((h) => h.road === 'record' && h.steps.length > 0));
   /** @type {{ acts: Act[], own: Line[], renames: Array<[string, string]> }} */
   const told = record ? factsOfSteps(record, was, now) : { acts: [], own: [], renames: [] };
+  // a power that another size calls by another name (the Manor, the Gentry) is one power, told by its two names
+  if (record) for (const [old, said] of calledAnewBetween(was.settlement, now.settlement)) { told.own.push(...moved('Power', old, said)); told.renames.push([old, said]); }
   const name = halves.find((h) => h.road === 'name');
   if (name?.road === 'name' && name.before && name.after && name.before !== name.after) {
     told.acts.push({ act: 'rename', of: 'town', was: name.before, name: name.after });
