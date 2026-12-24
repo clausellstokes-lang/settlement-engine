@@ -18,7 +18,7 @@
  * WHAT STAYS: the institutions, the people, the crises and the past, row for row. Listed by code: part `history` `history_held`; a
  * power no person is a member of, a membership whose power is gone (houseLines.js :: powersLeft).
  */
-import { holdsCustomContent, sameJson, settleTroubleHooksToRecord, SETTLED_KEYS, takeUnits, WORKED_PARTS, workTown } from './houseWorking.js';
+import { holdsCustomContent, sameJson, dealTroubleHooks, SETTLED_KEYS, takeUnits, WORKED_PARTS, workTown } from './houseWorking.js';
 import { powersLeft } from './houseLines.js';
 import { getEditedPaths } from '../userEdits.js';
 import { heldSeatOf } from './heldSeat.js';
@@ -59,7 +59,7 @@ function makersOwnStay(before, settlement) {
 /** A trouble that holds a line the place no longer bears out ("a boat has come in") is dealt again by the forge's own order; the maker's own stay. @param {Rec} settlement */
 function hooksDealtAgain(settlement) {
   const was = list(rec(settlement.history).currentTensions);
-  settleTroubleHooksToRecord(settlement);
+  dealTroubleHooks(settlement);
   const own = (/** @type {Rec} */ t) => getEditedPaths(t).some((path) => path.startsWith('plotHooks'));
   if (was.some(own)) settlement.history = { ...settlement.history, currentTensions: list(rec(settlement.history).currentTensions).map((t, i) => (own(was[i]) ? was[i] : t)) };
 }

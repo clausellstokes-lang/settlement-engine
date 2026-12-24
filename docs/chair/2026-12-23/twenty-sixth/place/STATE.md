@@ -13,6 +13,8 @@
 
 - The pages: src/components/townPages/TownPlacePage.jsx and TownResourcesPage.jsx, on the family's frame, key line, names, column, Save and Cancel (ChangeFrame.jsx, useChangePage.js). tests/ui/townPlacePage, townResourcesPage.
 - "Change settlement" is one choice laid anew at each press (useChosenSteps.js): what is told is what Save writes. The new name goes its own standing road in the same press (placeSave.js): one "Undo", one line of the Chronicle.
+- A browser case: e2e/change-settlement.spec.js (the number of people changed, saved, the new size read on the Overview; a resource set; both after a reload; worked by the server). It is green on a built bundle, so it needs the bundles of the join.
+- The client that holds no forge had to know one name more of the forge's entry (lib/localEngine.absent.js); the browser case found it.
 - The maker's own words that still say the old place: ownPlaceWords.js, under "Left as it was".
 - The Chronicle: the kind "Settlement", the ordered sentences (changeFacts.js, changeLogWords.js; tests/store/changeLogWriter).
 - The size on the shelf (the row's own column) follows a changed number of people by a write of its own after the record's (townEditSession.js).
@@ -23,6 +25,7 @@
 - tests/domain/townEdit/bookOfWorkings.test.js: the title's count of kinds.
 - tests/store/changeLogWriter.test.jsx, tests/domain/townEdit/oneStepOfEach.js: rows for my two kinds; tests/helpers/townChangeRuns.js the same.
 - tests/store/updateSavedSettlementAllowlist.test.js: 'tier' joins the row's writable columns, for the shelf.
+- tests/ui/townPagesAddingActions.test.jsx, e2e/town-adding-actions.spec.js: two pages more hold an action; "a page with no adding action" is Foundations, it was the Overview, which holds "Change settlement" now.
 - tests/components/referralFunnelTelemetry.test.jsx: the events' revision 16 to 17, twice, and its title.
 
 ## EACH LINE THAT NAMES THE LAND, THE ROAD, THE SIZE, THE NUMBER OR A RESOURCE, AND WHAT BECOMES OF IT
@@ -61,4 +64,4 @@
 - Nothing yet.
 
 ## RESUME PLAN
-- The forty pairs once more, a browser case in e2e, the standing tests by name, the gates, the first load's size, the spies' fence, the last commit.
+- The standing tests by name, the gates, the first load's size, the spies' fence, the last commit.

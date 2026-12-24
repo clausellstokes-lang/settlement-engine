@@ -530,7 +530,7 @@ export function withWorkings(answers, mayWork, run) {
 }
 
 // CHANGE PLACE (2026-12-24): a trouble's hooks on the finished record, and what the forge draws for the land alone
-export { settleTroubleHooksToRecord } from '../../generators/generateSettlementPipeline.js';
+export { dealTroubleHooks } from '../../generators/generateSettlementPipeline.js';
 /** Every list of the land in the worked settings. */
 export const LAND_LISTS = Object.freeze(['nearbyResources', 'nearbyResourcesNative', 'nearbyResourcesDepleted', 'nearbyResourcesNativeDepleted',
   'nearbyResourcesCustom', 'nearbyResourceDefinitions', 'nearbyResourceDefinitionsDepleted']);
