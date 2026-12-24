@@ -61,7 +61,7 @@ describe('the grey blot, as the late sheet writes it', () => {
 
   it('(4) the fade: the ink time on the ink curve, only where more motion is not refused', () => {
     const fade = code.slice(code.indexOf('and (prefers-reduced-motion: no-preference) {'));
-    expect(fade).toContain('transition: background-color var(--oc-motion-ink) var(--oc-ease-ink);');
+    expect(fade).toMatch(/transition:[^;]*\bbackground-color var\(--oc-motion-ink\) var\(--oc-ease-ink\);/);
     expectAbsentWithAnchor(code.split('and (prefers-reduced-motion: no-preference)')[0], 'var(--oc-motion-ink)', "@import './blot-inks.css';");
   });
 
