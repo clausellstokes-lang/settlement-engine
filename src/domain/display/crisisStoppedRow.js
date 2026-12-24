@@ -68,6 +68,7 @@
  * Pure: no randomness, no clock, no write.
  */
 import { housesWantingTradeInput, impliedGroundsOnPage } from '../facts/houseInputAtHand.js'; // BAR4-SCENES-2 (HW1): the spent-ground reading's one home; BIRTH-2: the failed venture
+import { CRISIS_NOUN as BARE_NOUNS } from '../crisis/crisisNoun.js';
 import { FAMILY_NOUN, GROUND_YIELD } from '../facts/supplyStory.js';
 import { MATERIAL_OF } from '../facts/houseKinds.js'; // LEFT-MARKS M7: a house's material, by family // BIRTH-2: the failed venture's mark; BIRTH-3: the whole record's story
 import { crisisOf } from '../facts/crisisKind.js'; import { asThePoolsSpell } from './poolSpelling.js';
@@ -96,19 +97,13 @@ export const STOPPING_CRISES = Object.freeze(['under_siege', 'plague_onset', 'fa
 const CRISIS_NOUN = Object.freeze({ under_siege: 'the siege', plague_onset: 'the outbreak', famine: 'the famine', wartime: 'the war' });
 /** The crisis's noun as the page's lines name it ("the siege"), or null (BAR7-ECON item 6: the empty export line). @param {string} crisis @returns {string | null} */
 export const crisisNounOf = (crisis) => (Object.prototype.hasOwnProperty.call(CRISIS_NOUN, crisis) ? CRISIS_NOUN[/** @type {keyof typeof CRISIS_NOUN} */ (crisis)] : null);
-/** The nouns of the crises that move a price and stop nothing on a trade line. @type {Readonly<Record<string, string>>} */
-const OTHER_CRISIS_NOUN = Object.freeze({
-  slave_revolt: 'the revolt', occupied: 'the occupation', monster_pressure: 'the raids', politically_fractured: 'the split between the powers',
-  succession_void: 'the succession crisis', insurgency: 'the insurgency', religious_conversion: 'the conversion', recently_betrayed: 'the betrayal',
-  infiltrated: 'the infiltration', indebted: 'the debt crisis', mass_migration: 'the migration',
-});
 /**
  * Any crisis as a price's reason names it: its noun, whether the verb takes a plural, and the people it brings where it brings any. Null for no crisis.
  * @param {string | undefined} crisis @returns {{ noun: string, many: boolean, people?: string } | null}
  */
 export function crisisNamedOf(crisis) {
   if (!crisis) return null;
-  const noun = crisisNounOf(crisis) ?? (Object.hasOwn(OTHER_CRISIS_NOUN, crisis) ? OTHER_CRISIS_NOUN[crisis] : null);
+  const noun = crisisNounOf(crisis) ?? (Object.hasOwn(BARE_NOUNS, crisis) ? `the ${BARE_NOUNS[crisis]}` : null);
   return noun ? { noun, many: crisis === 'monster_pressure', ...(crisis === 'mass_migration' ? { people: 'newcomers' } : {}) } : null;
 }
 

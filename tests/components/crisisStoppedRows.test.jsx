@@ -353,7 +353,8 @@ describe('TAIL-SERVICES S1: a row of ordinary times under a crisis is marked, on
     // BAR6-MARKS (2026-11-16): re-keyed by identity from r2r-city-13, which holds a house short of its trade's good since the
     // mark reads it (`houseInputAtHand.js :: housesWantingTradeInput`): its tabs print the line, truly. Measured on the 720 at
     // the seat's tip: 13 towns and cities hold no row short; r2r-city-54 is one
-    for (const [seed, tab] of [['r2r-town-0', 'services'], ['r2r-town-0', 'institutions'], ['r2r-city-54', 'services'], ['r2r-city-54', 'institutions']]) if ((await tabText(seed, tab)).includes(SUPPLIED)) failures.push(`${seed} ${tab}: the line of a row marked short, with no row short`);
+    // RE-KEYED 2026-12-24 (one set of words for what an institution lacks): r2r-city-54 holds a guild short of magic, and its page says so and prints the line, truly
+    for (const [seed, tab] of [['r2r-town-0', 'services'], ['r2r-town-0', 'institutions'], ['r2r-city-4', 'services'], ['r2r-city-4', 'institutions']]) if ((await tabText(seed, tab)).includes(SUPPLIED)) failures.push(`${seed} ${tab}: the line of a row marked short, with no row short`);
     expect(failures).toEqual([]);
   }, 600_000);
 
