@@ -59,8 +59,8 @@ describe('a service, its reason', () => {
     expect(reason(at(['mass_migration'], {}, {}, { direction: 'arrivals' }), 'Labor hire', 'Mine (open cast)')).toBe('more:mass_migration');
   });
   it('how many offer it', () => {
-    expect(reason(at([], { healing: 1 }, {}, { size: 5 }), 'Healing', 'Hospital (small)')).toBe('few');
-    expect(reason(at([], { rooms: 6 }, {}, { size: 2 }), 'Lodging', 'Inn/Tavern')).toBe('many');
+    expect(reason(at([], { healing: 1 }, {}, { size: 5 }), 'Healing', 'Hospital (small)')).toBe('few:healing');
+    expect(reason(at([], { rooms: 6 }, {}, { size: 2 }), 'Lodging', 'Inn/Tavern')).toBe('many:rooms');
   });
   it('its goods, by the reason of the ware that moves it most', () => {
     expect(reason(at([], {}, { bread: wareAt(3, 0.3, 'short:grain') }), 'Fresh bread', 'Bakery')).toBe('short:grain');

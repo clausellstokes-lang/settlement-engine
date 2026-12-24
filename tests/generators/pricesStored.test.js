@@ -92,7 +92,7 @@ describe('what a settlement stores of its prices', () => {
   it('an institution given another name keeps its marks and the prices of its entries', () => {
     const town = structuredClone(TOWNS[3]);
     const [{ name: was }, { name: other }] = town.institutions;
-    const [steps, marks] = [(/** @type {string} */ house) => ({ name: 'Mage hire', institution: house, step: 'double', why: 'few' }), (/** @type {string} */ house) => ({ house, state: 'short', wares: ['paper'] })];
+    const [steps, marks] = [(/** @type {string} */ house) => ({ name: 'Mage hire', institution: house, step: 'double', why: 'few:spells' }), (/** @type {string} */ house) => ({ house, state: 'short', wares: ['paper'] })];
     Object.assign(town.economicState, { offerSteps: [was, other].map(steps), supplyMarks: [was, other].map(marks) });
     applyInstitutionRenameToSettlement(town, was, 'The Red Door');
     expect([town.economicState.offerSteps, town.economicState.supplyMarks]).toEqual([['The Red Door', other].map(steps), ['The Red Door', other].map(marks)]);
@@ -103,14 +103,15 @@ describe('what a settlement stores of its prices', () => {
     const seen = new Set();
     for (const town of every) {
       const { rows, wares, offers } = told(town);
-      const priced = [...rows.map(([name, , price, why]) => ({ name, step: price === NO_PRICE ? undefined : price, why })), ...offers, ...wares.map((/** @type {any} */ w) => ({ ...w, name: w.ware }))];
-      for (const { name, step, why, ware } of priced) {
+      const priced = [...rows.map(([name, institution, price, why]) => ({ name, institution, step: price === NO_PRICE ? undefined : price, why })), ...offers, ...wares.map((/** @type {any} */ w) => ({ ...w, name: w.ware }))];
+      for (const { name, institution, step, why, ware } of priced) {
         if (step === undefined || step === NO_PRICE) { expect(why, name).toBeUndefined(); continue; }
         const [cause, of, more] = why.split(':');
         seen.add(cause);
         expect(priceRankOf(step) > priceRankOf('usual') ? ['short', 'makers', 'outside', 'few', 'want', 'fewer'] : ['much', 'many', 'idle', 'more'], `${name}: ${why}`).toContain(cause);
         if (ware) expect([of, more], why).not.toContain(ware);
         if (['want', 'idle', 'fewer', 'more'].includes(cause)) expect(town.config.stressTypes, `${name}: ${why}`).toContain(of);
+        else if (['few', 'many'].includes(cause)) expect(of, `${name}: ${why}`).toBe(serviceKindOf(name, institution)?.kind);
         else if (of) expect(Object.keys(WARE_NAMES), why).toContain(of);
         if (more) expect(Object.keys(WARE_NAMES), why).toContain(more);
       }
