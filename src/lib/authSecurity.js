@@ -60,22 +60,23 @@ const PASSWORD_NOT_CHANGED = 'Your password was not changed. Try again.';
  * sign-in against the user's own email; signInWithPassword refreshes the
  * session for the SAME user, so it is safe mid-session and logs no one else in.
  * The signed-in person is told when it is the current password that is wrong (row 973); any other failure, no network
- * among them, says only that the password was not changed.
+ * among them, is told in `line`: that the password was not checked, or, where a change of password asks, that it was not changed.
  *
  * @param {string} currentPassword
  * @param {string} [captchaToken] the form's token when the check of a person is on; included only when present
+ * @param {string} [line] what is said of any other failure
  */
-async function supabaseReauthenticateWithPassword(currentPassword, captchaToken) {
+async function supabaseReauthenticateWithPassword(currentPassword, captchaToken, line = 'The password was not checked. Try again.') {
   const { data: { user } } = await supabase.auth.getUser();
   const email = user?.email;
-  if (!email || !currentPassword) throw told(PASSWORD_NOT_CHANGED);
+  if (!email || !currentPassword) throw told(line);
   const { error } = await supabase.auth.signInWithPassword({
     email, password: currentPassword,
     ...(captchaToken ? { options: { captchaToken } } : {}),
   });
   if (error) {
     const wrong = error.code === 'invalid_credentials' || (!error.code && /invalid login credentials/i.test(error.message || ''));
-    throw told(wrong ? 'That is not your current password. Check it and try again.' : PASSWORD_NOT_CHANGED, error);
+    throw told(wrong ? 'That is not your current password. Check it and try again.' : line, error);
   }
   // The password made a NEW session. It is claimed for the account before this answers (161), so
   // what the caller sends next goes out on the account's current session. Never throws.
@@ -90,7 +91,7 @@ async function supabaseReauthenticateWithPassword(currentPassword, captchaToken)
  * @param {{ currentPassword: string, newPassword: string, captchaToken?: string }} args
  */
 async function supabaseChangePassword({ currentPassword, newPassword, captchaToken }) {
-  await supabaseReauthenticateWithPassword(currentPassword, captchaToken);
+  await supabaseReauthenticateWithPassword(currentPassword, captchaToken, PASSWORD_NOT_CHANGED);
   const { error } = await supabase.auth.updateUser({ password: newPassword });
   if (error) throw told(isSamePasswordError(error) ? 'That is already your password. Choose another.' : PASSWORD_NOT_CHANGED, error);
 }

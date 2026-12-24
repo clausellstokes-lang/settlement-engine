@@ -41,6 +41,7 @@ import {
   INK, MUTED, BODY, BORDER, BORDER2, CARD_HDR, RED, sans, serif_, SP, FS, swatch } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
+import { throwIfFailed } from './failedCall.js';
 
 /** The names of the codes an account carries; a plain account's role has none. */
 const ROLE_NAMES = Object.freeze({ support: 'Support', admin: 'Admin', developer: 'Developer' });
@@ -49,8 +50,7 @@ const TIER_NAMES = Object.freeze({ free: 'Wanderer', premium: 'Cartographer', fo
 /** Invoke an admin-actions edge action. Returns the data payload or throws. */
 async function callAdmin(body) {
   const { data, error } = await supabase.functions.invoke('admin-actions', { body });
-  if (error) throw error;
-  if (data?.error) throw new Error(data.error);
+  throwIfFailed(error || data?.error);
   return data;
 }
 
@@ -399,7 +399,7 @@ export default function AdminUsersPanel({ supportDesk = false } = {}) {
               <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
                 Billing
               </span>
-              <Stat size="sm" label="Plan" value={billing.tier || '–'} />
+              <Stat size="sm" label="Plan" value={TIER_NAMES[billing.tier] || billing.tier || '–'} />
               <Stat size="sm" label="Credits" value={billing.credits == null ? '–' : billing.credits} />
               <Stat size="sm" label="Founder" value={billing.is_founder ? 'Yes' : 'No'} />
               <Stat size="sm" label="Stripe customer" value={billing.customer_masked || 'None on file'} />

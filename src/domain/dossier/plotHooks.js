@@ -90,6 +90,7 @@ export const PLOT_HOOK_SOURCE_PAGES = Object.freeze([
   Object.freeze({ id: 'traditions', label: 'Traditions' }),
   Object.freeze({ id: 'viability', label: 'Outlook' }),
   Object.freeze({ id: 'defense', label: 'Defence' }),
+  Object.freeze({ id: 'crisis', label: 'Crisis' }),
 ]);
 
 /** @type {Readonly<Record<string, string>>} */
@@ -103,12 +104,15 @@ const SOURCE_PAGE_OF_CATEGORY = Object.freeze({
 });
 
 /**
- * The source page of one hook, as an entry of PLOT_HOOK_SOURCE_PAGES.
- * @param {{ category?: unknown, source?: unknown, tradition?: unknown }|null|undefined} hook
+ * The source page of one hook, as an entry of PLOT_HOOK_SOURCE_PAGES. A hook read off the crisis now running stands under the
+ * page Crisis, whatever its category.
+ * @param {{ category?: unknown, source?: unknown, tradition?: unknown, crisis?: unknown }|null|undefined} hook
  * @returns {{ id: string, label: string }}
  */
 export function plotHookSourcePage(hook) {
-  const id = hook?.tradition === true || hook?.source === 'Traditions'
+  const id = hook?.crisis
+    ? 'crisis'
+    : hook?.tradition === true || hook?.source === 'Traditions'
     ? 'traditions'
     : (SOURCE_PAGE_OF_CATEGORY[String(hook?.category ?? '')] || 'history');
   return PLOT_HOOK_SOURCE_PAGES.find((page) => page.id === id) || PLOT_HOOK_SOURCE_PAGES[2];

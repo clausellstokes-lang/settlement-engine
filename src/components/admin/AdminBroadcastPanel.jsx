@@ -39,8 +39,7 @@ const fieldStyle = {
 
 async function callAdmin(body) {
   const { data, error } = await supabase.functions.invoke('admin-actions', { body });
-  if (error) throw error;
-  if (data?.error) throw new Error(data.error);
+  throwIfFailed(error || data?.error);
   return data;
 }
 
@@ -159,8 +158,10 @@ export default function AdminBroadcastPanel() {
             setBody('');
             await refresh();
           } catch (err) {
-            setError(err?.message || 'The message was not sent. Try again.');
-            throw err;
+            // the open dialog prints what it is handed: the same line, never that the password was not checked
+            const said = err?.message || 'The message was not sent. Try again.';
+            setError(said);
+            throw new Error(said, { cause: err });
           } finally {
             setBusy(false);
           }
@@ -235,6 +236,7 @@ export default function AdminBroadcastPanel() {
   );
 }
 import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 176; at the end of the file, so no cited line moves
+import { throwIfFailed } from './failedCall.js';
 
 /** The template the box opens on first, then A to Z by label. */
 const TEMPLATES_DRAWN = [['product_update', BROADCAST_TEMPLATES.product_update], ...orderByName(Object.entries(BROADCAST_TEMPLATES).filter(([key]) => key !== 'product_update'), ([, value]) => value.label)];

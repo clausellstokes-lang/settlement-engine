@@ -21,19 +21,19 @@ function key(text) {
  * The Plot Hooks chapter's groups as it prints them: one per source page, each list holding
  * only the hooks with text. The pages A to Z, the sources A to Z in each, a source's hooks in the collector's order (LISTS
  * 172), sorted here and not in the chapter, for the number the Tonight chapter prints is read here too.
- * @template {{ hook?: unknown, category?: unknown, sourceName?: unknown }} R
+ * @template {{ hook?: unknown, category?: unknown, sourceName?: unknown, crisis?: unknown }} R
  * @param {ReadonlyArray<R>} all  the view model's `hooks.all`
  * @returns {Array<{ page: { id: string, label: string }, list: R[] }>}
  */
 export function plotHookPrintGroups(all) {
-  return orderByName(groupPlotHooksBySourcePage((all || []).map((row) => ({ row, category: row.category, source: row.sourceName }))), (g) => g.page.label)
+  return orderByName(groupPlotHooksBySourcePage((all || []).map((row) => ({ row, category: row.category, source: row.sourceName, crisis: row.crisis }))), (g) => g.page.label)
     .map(({ page, hooks }) => ({ page, list: orderByName(hooks.map((m) => m.row).filter((h) => hookText(h?.hook).trim().length > 0), (h) => humanize(String(h?.sourceName ?? ''))) }))
     .filter((g) => g.list.length > 0);
 }
 
 /**
  * Where a hook's text prints in chapter 04: its group's label and its two-digit number there.
- * @param {ReadonlyArray<{ hook?: unknown, category?: unknown, sourceName?: unknown }>} all
+ * @param {ReadonlyArray<{ hook?: unknown, category?: unknown, sourceName?: unknown, crisis?: unknown }>} all
  * @param {unknown} text
  * @returns {{ label: string, number: string } | null}
  */

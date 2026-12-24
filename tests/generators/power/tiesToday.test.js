@@ -57,6 +57,8 @@ describe('a crisis tells one story', () => {
       expect(faithStoryTold(s.stress), s.stress.summary).toBe(at);
       expect(s.powerStructure.recentConflict).toMatch(TOLD[at]);
       expect(saidOfPowers(s).recentConflict).toBe(s.powerStructure.recentConflict);
+      // the seat that gave the order to convert has declared itself; in the two other stories it has not
+      expect(/Has so far avoided doing so/.test(String(s.powerStructure.seat.desc)), s.stress.summary).toBe(at !== 2);
       seen.add(at);
     }
     expect([...seen].sort()).toEqual([0, 1, 2]);
@@ -134,6 +136,12 @@ describe('the word for stability', () => {
 });
 
 describe('the quarrel over the levies', () => {
+  test('a pressure line that is the recent conflict is settled with it: the merchants do not stay away from their own sessions', () => {
+    const s = generateSettlementPipeline({ settType: 'town', _seatLawVersion: 3, _randomizePriorities: true }, null, { seed: 'levy-181', customContent: {} });
+    expect(rulerOf(s).faction).toBe('Merchants');
+    expect(s.pressureSentence).toBe(s.powerStructure.recentConflict);
+    expect(s.pressureSentence).toContain('The smaller traders say the rich ones');
+  });
   const said = 'The Town Mayor has been debating market levies for three months. The merchants have stopped attending the sessions. Both sides are now acting as if the other has already lost.';
   const at = (type, direction = 'stable') => [{ pair: ['Officials', 'Merchants'], type, direction }];
   test('the merchants stay away, argue, or rule themselves: each has its own sentence, there and back', () => {

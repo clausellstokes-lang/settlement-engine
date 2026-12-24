@@ -82,7 +82,7 @@ export function powerMarkOf(p, risk = null) {
 }
 
 /** How a tie is going, as the web's head prints it (row 1086); any other word as it stands. A tie that is not moving says nothing. */
-const DIRECTION_WORDS = Object.freeze({ escalating: 'tension rising', declining: 'tension easing' });
+const DIRECTION_WORDS = Object.freeze({ escalating: 'tension rising' });
 /** @param {string} direction */
 export const directionWordOf = (direction) => (Object.hasOwn(DIRECTION_WORDS, direction) ? DIRECTION_WORDS[/** @type {keyof typeof DIRECTION_WORDS} */ (direction)] : direction);
 
@@ -107,8 +107,8 @@ export function shareKnown(r) {
   return typeof power === 'number' && Number.isFinite(power);
 }
 
-/** The way a tie is moving; one that is not moving prints no word. @param {{ pair: string[], direction: string }} e */
-export const chipDirection = (e) => (e.direction === 'stable' ? '' : e.direction);
+/** The way a tie is moving; one that is not moving prints no word, nor one where a power is losing ground ("declining"), which its own line tells. @param {{ pair: string[], direction: string }} e */
+export const chipDirection = (e) => (e.direction === 'stable' || e.direction === 'declining' ? '' : e.direction);
 
 // ── 3 · WhoRunsThisTownPanel ──
 export const PANEL_PLACE = Object.freeze({ 1: 'Head', 2: 'Second', 3: 'Third', steward: 'Steward' });

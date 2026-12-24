@@ -24,7 +24,6 @@ import { tradeLabelOwnership } from '../../../domain/content/customTradeLabelOwn
 import { printedName } from '../../../domain/display/printedNames.js';
 import { revenuesOffTheLists, importsEmptyLineShown } from '../../../domain/display/tradeListDisplay.js';
 import { institutionDisplayNameShownIn, institutionHouseLabelShownIn } from '../../../domain/display/institutionDisplayNameShown.js'; // NAMES BUILD 2, unit 2 (CN-4): the two "Via" lines name each house through the door, handed the tab's settlement (the old tab's own calls)
-import { NORMALLY_YIELDS, chainYieldRefused } from '../../../domain/chainYield.js';
 import { chainPrintName } from '../../../domain/display/chainPrintName.js';
 import { chainNeedLine } from '../../../domain/display/chainNeedShown.js';
 import { prosperityInCrisisLine } from '../../../domain/display/prosperityInCrisis.js';
@@ -215,7 +214,7 @@ function LedgerFlows({ eco, town, offerAudience }) {
         const lines = [
           ...((facts.resource || facts.importedUpstream.length > 0) ? [{ label: 'From', value: [facts.resource && `${printedName(facts.resource)}${facts.resourceDepleted ? ' (depleted)' : ''}`, ...facts.importedUpstream.map((imp) => `Import: ${imp}`)].filter(Boolean).join(' · ') }] : []),
           ...(facts.institutions.length > 0 ? [{ label: 'Via', value: townPrinted(orderByName(facts.institutions, (inst) => printedName(institutionDisplayNameShownIn(inst.name, /** @type {never} */ (town)))).map((inst) => `${printedName(institutionDisplayNameShownIn(inst.name, /** @type {never} */ (town)))}${inst.present ? '' : ' (missing)'}`).join(', ')) }] : []), // STAPLE BUILD 9 (N-43): a card that names no house prints no "Via" line
-          ...(outs.length > 0 ? [{ label: chainYieldRefused(chain) ? NORMALLY_YIELDS : 'Outputs', value: <CommaLine inLine items={orderByName(outs.slice(0, 3).map((o) => printedName(goodNamePrinted(o))), (o) => o)} /> }] : []),
+          ...(outs.length > 0 ? [{ label: yieldLabelOf(line), value: <CommaLine inLine items={orderByName(outs.slice(0, 3).map((o) => printedName(goodNamePrinted(o))), (o) => o)} /> }] : []),
         ];
         const notes = [
           facts.upstreamNote && <p key="u" className="lk-i">{facts.upstreamNote}</p>,
@@ -430,4 +429,4 @@ import PartMarks, { FieldWords, useFieldStands } from '../../editKit/PartMarks.j
 import { curlyNode } from '../../organic/curlyNode.js'; import { goodNamePrinted } from '../../../domain/display/goodNamesPrinted.js'; // LISTS 2, Part 9; at the end of the file, so no cited line moves
 import { townPrinted } from '../../../domain/display/townPrinted.js'; // the mark turns as it is printed; at the end of the file, so no cited line moves
 import { thorpePrinted } from '../../../domain/display/thorpePrinted.js'; // row 1463: the smallest size's word as printed
-import { supplyInkOf } from '../../../domain/display/supplyShown.js'; // the ink of a chain's word; at the end of the file, so no cited line moves
+import { supplyInkOf, yieldLabelOf } from '../../../domain/display/supplyShown.js'; // the ink of a chain's word; at the end of the file, so no cited line moves

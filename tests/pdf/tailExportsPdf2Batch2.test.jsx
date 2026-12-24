@@ -90,11 +90,11 @@ const NOT = [
   // E17: the chain rows of the worklist, marked by the leaf (crisisStoppedRow.js :: rowStoppedBy 'chain')
   // RE-KEYED BY IDENTITY (PDF-2 items 5 and 6, BRIEF-BAR8, 2026-11-17; rule R8): the Services card now reads the chain the
   // tab's card renders (`supplyShown.js :: chainLineShown`), which the famine leaves impaired with its yield refused,
-  // so its outputs print as the tab's card prints them, under "Normally yields". The claim is kept: the false bare line is
+  // so its outputs print as the tab's card prints them, under "Outputs" (what is scarce is still made). The claim is kept: the false bare line is
   // not printed, and what prints instead is the famine's mark before the card's line.
   // RE-AIMED (rows 1522 and 1530): the chains print once, in Economics, each under its name with the mark on a line of its own
-  ['11357', 'r2s-famine-town-1', 'economics', / · [^\n]*\nFrom: Grain fields\nVia: Mills\n/, /^Scarce in the famine\.\nFrom: Grain fields\nVia: Mills\nNormally yields: Baked goods$/m],
-  ['11346', 'r2s-famine-town-23', 'economics', / · [^\n]*\nFrom: Grain fields\nVia: Brewery\n/, /^Scarce in the famine\.\nFrom: Grain fields\nVia: Brewery\nNormally yields: Ale/m],
+  ['11357', 'r2s-famine-town-1', 'economics', / · [^\n]*\nFrom: Grain fields\nVia: Mills\n/, /^Scarce in the famine\.\nFrom: Grain fields\nVia: Mills\nOutputs: Baked goods$/m],
+  ['11346', 'r2s-famine-town-23', 'economics', / · [^\n]*\nFrom: Grain fields\nVia: Brewery\n/, /^Scarce in the famine\.\nFrom: Grain fields\nVia: Brewery\nOutputs: Ale/m],
   ['25077', 'r2s-under_siege-metropolis-2', 'economics', / · [^\n]*\nFrom: Crossroads\nVia: Toll bridge/, /^Stopped by the siege\.\nFrom: Crossroads\nVia: Toll bridge/m],
   ['25075', 'r2s-plague_onset-city-0', 'economics', / · [^\n]*\nFrom: Crossroads\nVia: Relay inn/, /^Curtailed by the outbreak\.\nFrom: Crossroads\nVia: Relay inn/m], // the house prints as "Relay inn" since the houses were renamed
   // E17: a house, a service row with its description, a pill with none, an income share; and each chapter's head line

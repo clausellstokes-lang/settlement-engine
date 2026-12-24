@@ -86,7 +86,7 @@ export function flowFiltersOf({ chains: chainsAsRead, institutionalServices = []
     impaired: drawn(({ state }) => state !== null && state !== 'active' && state !== ONE_WORDS.bought),
     bought: drawn(({ state }) => state === ONE_WORDS.bought),
     productive: drawn(({ word }) => word === SUPPLY_WORDS.running),
-    entrepot: drawn(({ chain }) => !!chain?.entrepot),
+    entrepot: drawn(({ word }) => word === SUPPLY_WORDS.entrepot),
     services: drawn(({ svc }) => !!svc),
   };
   const words = /** @type {Record<string, string>} */ ({

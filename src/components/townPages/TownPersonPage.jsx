@@ -420,7 +420,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
     const at = namesEnd(all.added);
     const [others, kinds] = [all.added.slice(0, at), all.added.slice(at)];
     return { ...all, added: [...orderByName([...added, ...others.filter((w) => !newNames.has(w) && !machinery.has(w))], (w) => w), ...kinds],
-      changed: orderByName([...changed, ...all.changed.filter((w) => !machinery.has(w))], (w) => w) };
+      changed: orderByName(changed, (w) => w) };
   }, [count, steps, base, town, summarize, aside]);
   const deleted = useMemo(() => (aside && count ? toldOf(tellTogether(/** @type {any} */ (steps)), (l) => l.op === 'remove' && l.thing?.kind === 'person' && String(l.thing.id) === String(card?.id), base, town, summarize) : null),
     [aside, count, steps, base, town, summarize, card]);

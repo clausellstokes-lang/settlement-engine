@@ -233,7 +233,7 @@ const ARMS = [
     const m = /^(\S+) hooks? to pull/.exec(h);
     if (m && numberOf(m[1]) !== printed) return `${m[1]} vs ${printed} cards`;
     const byPage = {};
-    for (const x of t.vm.hooks.all) { const id = plotHookSourcePage({ category: x?.category, source: x?.sourceName ?? x?.source }).id; byPage[id] = (byPage[id] || 0) + 1; }
+    for (const x of t.vm.hooks.all) { const id = plotHookSourcePage({ category: x?.category, source: x?.sourceName ?? x?.source, crisis: x?.crisis }).id; byPage[id] = (byPage[id] || 0) + 1; }
     const [topId, topCount] = Object.entries(byPage).sort((a, b) => b[1] - a[1])[0] || [];
     const g = groups.find((x) => x.page.id === topId);
     const said = /\((\d+)\)\.$/.exec(h)?.[1];

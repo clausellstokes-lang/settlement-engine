@@ -92,7 +92,11 @@ describe('ROUND THREE · the crisis cast reads the empty seat, the roster and th
     const cast = { nature: 'social', rank: 1, roles: [{ role: 'instigator', kind: 'institution', id: 'Professional city watch', name: 'Professional city watch', reason: 'its power gains from the crisis', temporary: false }], absent: [], stakes: [], levers: [], ifNothingIsDone: { residualEffects: [] }, playersSeeFirst: [], links: [] };
     const texts = crisisHooksOf({ name: 'Albamunicipium', npcs: [], institutions: [] }, { type: 'insurgency', cast }).map((h) => h.text);
     expect(houseInProse('Professional city watch')).toBe('professional city watch');
-    expect(texts.join(' ')).toContain('the professional city watch is stirring it');
+    expect(texts.join(' ')).toContain('the professional city watch, which stands to gain from the crisis, is stirring it');
+    // said of the holder and in its number: a person by their power, a plural power in the plural; an old saved wording the same
+    const said = (row) => crisisHooksOf({ name: 'A', npcs: [], institutions: [] }, { type: 'insurgency', cast: { ...cast, roles: [{ ...cast.roles[0], ...row }] } }).map((h) => h.text).join(' ');
+    expect(said({ kind: 'npc', id: 'n1', name: 'Vera' })).toContain('Vera, whose power stands to gain from the crisis, is stirring it');
+    expect(said({ kind: 'faction', id: 'Merchants', name: 'Merchants', reason: CAST_REASONS.instigatorGains })).toMatch(/which stand to gain from the crisis, are stirring it/);
   });
   it('ruling (c): a PLURAL house holds no line-role clause (every clause verb is singular); the lever hook still stands', () => {
     const row = { role: 'instigator', kind: 'institution', id: 'Houses of worship (10-30)', name: 'Houses of worship (10-30)', reason: 'its power gains from the crisis', temporary: false };

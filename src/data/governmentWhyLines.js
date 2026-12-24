@@ -31,14 +31,6 @@ export const SEAT_WHY_NOBODY_STRONGER = Object.freeze({
   old_order_over: '{power} {rules} because the {place} is used to it.',
 });
 
-/** The sentence that stands first while a crisis governs, by the crisis. @type {Readonly<Record<string, string>>} */
-export const CRISIS_WHY_LINES = Object.freeze({
-  under_siege: 'A war council governs until the siege is lifted.',
-  wartime: 'A war council governs until the war is over.',
-  plague_onset: 'A quarantine council governs until the sickness passes.',
-  succession_void: 'A regent governs until an heir is agreed.',
-});
-
 /**
  * What whoever rules cannot decide alone while a crisis lasts (R131), by the crisis: said where the power it calls for does not hold the seat and
  * can stand up to the one that does (`domain/seat/crisisCurb.js`). `{rival}` is that power with its article.

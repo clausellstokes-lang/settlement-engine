@@ -91,8 +91,12 @@ describe('how they rule', () => {
     expect(whyLineOf(place({ way: 'office', institutions: [house('Town walls'), house('Garrison')], why: both }))).toContain('because the walls and the garrison need one commander.');
     expect(whyLineOf(place({ way: 'office', tier: 'village', institutions: [house('Palisade or earthworks')], why: both }))).toContain('because the palisade needs one commander.');
   });
-  test('while a crisis governs, one sentence stands before them', () => {
-    expect(whyLineOf(place({ way: 'steward', crisis: { kind: 'under_siege', part: 0.2 } }))).toMatch(/^A war council governs until the siege is lifted\. The Merchants rule /);
+  test('while a crisis governs, its own line stands above: this one begins with the power and says it no second time', () => {
+    for (const kind of ['under_siege', 'wartime', 'plague_onset', 'succession_void']) {
+      const line = whyLineOf(place({ way: 'steward', crisis: { kind, part: 0.2 } }));
+      expect(line, kind).toMatch(/^The Merchants rule /);
+      expect(line, kind).not.toMatch(/governs until/); // anchored: the line is shown to stand just above
+    }
   });
 });
 

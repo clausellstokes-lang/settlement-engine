@@ -2,20 +2,16 @@
  * NotableNPCs — chapter 09. Full NPC sheets with motivation and secrets; their plot hooks
  * print in the Plot Hooks chapter (X-2, VERIFIER N6).
  *
- * Tiered relative to the cast (so a low-power-mostly settlement still gets
- * full-card treatment for its three top figures):
- *   - The most influential: top 3 by influence → full card, all fields
- *   - Others with influence: next 4 → compact card
- *   - Everyone else: the remainder → a line of who they are
- *
- * If absolute power is high enough (≥80) we still pull the figure into the
- * top tier even past the 3-cap, so a settlement with eight 90+ power players
- * isn't artificially trimmed.
+ * The groups follow the place each card prints (`influenceGroups`), never a number:
+ *   - The most influential: whoever stands first of a power, and at least the first three people → full card, all fields
+ *   - Others with influence: the seconds and thirds of a power → compact card
+ *   - Everyone else: the members and those in no power → a line of who they are
  *
  * Every content text field is editable so the DM can adjust personalities,
  * and motivations per session.
  */
 import CardVoice, { CardRoots } from '../primitives/CardVoice.jsx'; import { houseNameShownIn, titleShownIn } from '../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
+import { influenceGroups } from '../../domain/people/cardPowers.js';
 import { personCardId } from '../../domain/voices/cardIds.js';
 import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
 import { PageChrome } from '../primitives/PageChrome.jsx';
@@ -57,27 +53,9 @@ function PersonLines({ npc, index = null, record = null, small = false }) {
 }
 
 export function NotableNPCs({ settlement, chapter = null, narrativeMode, vm, voices = null, lines = null }) {
-  const all = vm.npcs.sorted.map((n) => { const t = titleShownIn(n?.title, settlement, n?.gender); const h = n?.house ? nameMarkPrinted(houseNameShownIn(n.house, settlement)) : n?.house; return t === n?.title && h === (n?.house ? institutionHouseLabel(n.house) : n?.house) ? n : { ...n, title: t, house: h }; }); // already sorted desc by power; SOUTH ASIAN BUILD 1, U1: the title in the culture's words
+  const all = vm.npcs.sorted.map((n) => { const t = titleShownIn(n?.title, settlement, n?.gender); const h = n?.house ? nameMarkPrinted(houseNameShownIn(n.house, settlement)) : n?.house; return t === n?.title && h === (n?.house ? institutionHouseLabel(n.house) : n?.house) ? n : { ...n, title: t, house: h }; }); // already sorted by place; SOUTH ASIAN BUILD 1, U1: the title in the culture's words
   const index = vm.entityIndex; // Phase-D: id»card resolver (anchors + links)
-  // Relative tiering: top 3 (or any with power ≥ 8) → major; next 4 → notable.
-  // NPC power is a 1-10 scale (npcGenerator: high 8-10, mid 4-7, low 1-3); the
-  // old 80 threshold was 0-100 and could never promote anyone.
-  const majorMin = 3;
-  const notableMin = 4;
-  const HIGH_POWER = 8;
-  const major = [];
-  const notable = [];
-  const other = [];
-  for (const npc of all) {
-    const p = npc.power || 0;
-    if (major.length < majorMin || p >= HIGH_POWER) {
-      major.push(npc);
-    } else if (notable.length < notableMin) {
-      notable.push(npc);
-    } else {
-      other.push(npc);
-    }
-  }
+  const { most: major, some: notable, rest: other } = influenceGroups(all);
 
   return (
     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>

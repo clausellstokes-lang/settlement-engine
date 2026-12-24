@@ -149,7 +149,7 @@ describe('AdminBroadcastPanel — refusals (T7 survey)', () => {
     invoke.mockImplementation(async () => ({ data: { error: 'Insufficient privileges' }, error: null }));
     const Panel = await importPanel();
     render(<Panel />);
-    expect((await screen.findByRole('alert')).textContent).toMatch(/insufficient privileges/i);
+    expect((await screen.findByRole('alert')).textContent).toContain('The earlier messages did not load. Reload the page.');
   });
 
   test('a refused queue keeps the modal open with the error and shows it on the panel', async () => {
@@ -164,7 +164,9 @@ describe('AdminBroadcastPanel — refusals (T7 survey)', () => {
     fireEvent.change(within(dialog).getByLabelText(/type send to all/i), { target: { value: 'SEND TO ALL' } });
     fireEvent.change(within(dialog).getByLabelText(/your account password/i), { target: { value: 'pw' } });
     fireEvent.click(within(dialog).getByRole('button', { name: /^send to everyone$/i }));
-    await waitFor(() => expect(screen.getAllByRole('alert').some((n) => /admin action failed/i.test(n.textContent))).toBe(true));
+    await waitFor(() => expect(screen.getAllByRole('alert').length).toBeGreaterThan(1));
+    // the panel and the open dialog say the same: the message failed, not the check of the password, and never the server's words
+    expect([...new Set(screen.getAllByRole('alert').map((n) => n.textContent))]).toEqual(['The message was not sent. Try again.']);
     expect(screen.queryByText(/the message goes to/i)).toBeNull();
   });
 });
