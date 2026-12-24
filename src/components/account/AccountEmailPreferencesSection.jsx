@@ -11,7 +11,7 @@
  *
  * Styling uses this tree's theme vocabulary — no new raw colors.
  */
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react'; import { usedTool } from '../../lib/usage.js';
 import { GOLD, INK, BODY, MUTED, SP, FS, swatch } from '../theme.js';
 import { BLOT_CLEAR } from './accountTheme.js';
 import { EMAIL_CATEGORIES, getMyEmailPreferences, setMyEmailPreference } from '../../lib/emailPreferences.js';
@@ -111,7 +111,7 @@ export default function AccountEmailPreferencesSection() {
       if (!isAuthSessionFenceCurrent(sessionFence, useStore.getState().auth)) {
         return { staleSession: true };
       }
-      await setMyEmailPreference(category, next, sessionFence.ownerId);
+      await setMyEmailPreference(category, next, sessionFence.ownerId); usedTool('account', next ? 'email_on' : 'email_off');
       return { staleSession: false };
     });
     writeQueues.current.set(category, write);
@@ -138,6 +138,7 @@ export default function AccountEmailPreferencesSection() {
               }
             : current);
         }
+        usedTool('account', 'failed');
       })
       .finally(() => {
         if (writeQueues.current.get(category) === write) writeQueues.current.delete(category);

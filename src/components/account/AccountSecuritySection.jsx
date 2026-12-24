@@ -14,7 +14,7 @@
  *   • Sign out everywhere — signOut({ scope: 'global' }) to revoke all sessions.
  *   (RULED-8 SE11: the two-factor block is cut.)
  */
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useState } from 'react'; import { usedTool } from '../../lib/usage.js';
 import { auth as authService } from '../../lib/auth.js';
 import { t } from '../../copy/index.js';
 import { PASSWORD_MIN_LENGTH } from '../../lib/passwordRule.js';
@@ -146,11 +146,11 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
       return;
     }
     if (newPw.length < PASSWORD_MIN_LENGTH) {
-      setPwError(t('errors.pwTooShort'));
+      setPwError(t('errors.pwTooShort')); usedTool('account', 'refused');
       return;
     }
     if (newPw !== confirmPw) {
-      setPwError(t('errors.pwMismatch'));
+      setPwError(t('errors.pwMismatch')); usedTool('account', 'refused');
       return;
     }
     setPwBusy(true);
@@ -158,11 +158,11 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
       await check.run((captchaToken) => authService.changePassword({
         currentPassword: currentPw, newPassword: newPw, ...(captchaToken ? { captchaToken } : {}),
       }));
-      setPwDone(true);
+      setPwDone(true); usedTool('account', 'password_changed');
       setCurrentPw(''); setNewPw(''); setConfirmPw('');
       setPwOpen(false);
     } catch (e) {
-      setPwError(humanCheckLine(e, e?.userMessage || 'Your password was not changed. Try again.'));
+      usedTool('account', 'failed'); setPwError(humanCheckLine(e, e?.userMessage || 'Your password was not changed. Try again.'));
     } finally {
       setPwBusy(false);
     }
@@ -174,9 +174,9 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
     setResetError(null);
     try {
       await check.run((...token) => authService.resetPassword(auth.user.email, ...token));
-      setResetSent(true);
+      setResetSent(true); usedTool('account', 'reset_link_sent');
     } catch (e) {
-      console.error('Reset link failed:', e);
+      console.error('Reset link failed:', e); usedTool('account', 'failed');
       // Anti-enumeration doesn't apply here: the user is authenticated and the
       // address is their own, so a failure is a genuine one (network, outage,
       // rate limit). Surface it with a retry cue rather than a false "sent".
@@ -197,11 +197,11 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
     setIdentityError(null);
     setIdentityBusy(provider);
     try {
-      await authService.linkIdentity(provider);
+      await authService.linkIdentity(provider); usedTool('account', 'way_link_begun');
       // Real mode redirects away; mock mode returns immediately — refresh list.
       await readIdentities();
     } catch (e) {
-      setIdentityError(e?.userMessage || NOT_LINKED);
+      setIdentityError(e?.userMessage || NOT_LINKED); usedTool('account', 'failed');
     } finally {
       setIdentityBusy(null);
     }
@@ -211,24 +211,24 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
     setIdentityError(null);
     setIdentityBusy(identity.provider);
     try {
-      await authService.unlinkIdentity(identity);
+      await authService.unlinkIdentity(identity); usedTool('account', 'way_unlinked');
       await readIdentities();
     } catch (e) {
-      setIdentityError(e?.userMessage || 'This sign-in method was not unlinked. Try again.');
+      setIdentityError(e?.userMessage || 'This sign-in method was not unlinked. Try again.'); usedTool('account', 'failed');
     } finally {
       setIdentityBusy(null);
     }
   };
 
   const handleSignOutEverywhere = async () => {
-    setGlobalBusy(true);
+    let ended = false; setGlobalBusy(true);
     setGlobalFailed(false);
     try {
-      await authService.signOutEverywhere();
+      await authService.signOutEverywhere(); usedTool('account', 'signed_out_everywhere'); ended = true;
       // Clear local auth state too (same end-state as a normal sign-out).
       if (typeof onSignOut === 'function' && (await onSignOut()) === false) throw new Error('This browser is still signed in.');
     } catch (e) {
-      console.error('Sign out everywhere failed:', e);
+      console.error('Sign out everywhere failed:', e); if (!ended) usedTool('account', 'failed');
       setGlobalFailed(true);
       setGlobalBusy(false);
     }

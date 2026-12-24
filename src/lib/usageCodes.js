@@ -70,7 +70,7 @@ export const USAGE_CODES = Object.freeze({
       name: 'Private messages',
       acts: {
         sent: 'Message sent', answered: 'Message answered', forwarded: 'Message forwarded', switched_on: 'Turned on', switched_off: 'Turned off',
-        blocked: 'Person blocked', reported: 'Message reported',
+        blocked: 'Person blocked', reported: 'Message reported', unblocked: 'Person unblocked',
       },
     },
     comments: {
@@ -87,6 +87,17 @@ export const USAGE_CODES = Object.freeze({
         cover_set: 'Cover image chosen', failed: 'Was not carried out',
       },
     },
+    account: {
+      name: 'Account',
+      acts: {
+        name_saved: 'Name changed', public_name_saved: 'Public name changed', picture_saved: 'Profile image changed', picture_removed: 'Profile image removed',
+        password_changed: 'Password changed', reset_link_sent: 'Reset link sent', way_link_begun: 'Began to link a sign-in method', way_unlinked: 'Sign-in method unlinked',
+        signed_out_everywhere: 'Signed out everywhere', questions_saved: 'Recovery questions saved', email_on: 'Kind of email turned on', email_off: 'Kind of email turned off',
+        bookmarks_side: 'Side of the bookmarks chosen', id_copied: 'Account ID copied', deletion_asked: 'Asked for the account’s deletion', all_settlements_deleted: 'All settlements deleted',
+        refused: 'Was refused', failed: 'Was not carried out',
+      },
+    },
+    support: { name: 'Support', acts: { message_sent: 'Message sent', ticket_opened: 'Ticket opened', ticket_answered: 'Ticket answered', failed: 'Was not carried out' } },
     last_change: { name: 'Undo and Redo', acts: { undo: 'Undo', redo: 'Redo', failed: 'Was not carried out' } },
     dossier_search: { name: 'Search in a dossier', acts: { open: 'Began a search', found: 'Opened the best result', nothing_found: 'Nothing found' } },
     notes: { name: 'Notes', acts: { saved: 'Saved', failed: 'Not saved' } },

@@ -36,7 +36,7 @@
  * reaching it and being deleted. That is §3.4 as a property of where the work
  * happens.
  */
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react'; import { usedTool } from '../../lib/usage.js';
 
 import ImageCropper from '../gallery/ImageCropper.jsx';
 import Button from '../primitives/Button.jsx';
@@ -126,7 +126,7 @@ export default function AccountIdentitySection() {
    * would leave a live public avatar on a dead URL for every failure between the
    * two — and a failure here is a network blip, not an exotic case.
    */
-  const onCommit = useCallback(async (squarePngBlob) => {
+  const onCommit = useCallback(async (squarePngBlob) => { let kept = false;
     setBusy(true); setError(null);
     const previous = avatarUrl;
     try {
@@ -144,14 +144,14 @@ export default function AccountIdentitySection() {
         .from('profiles').update({ avatar_url: url }).eq('id', user.id);
       if (writeError) throw told(t('errors.avatarSaveFail'), writeError);
 
-      setAvatarUrl(url);
+      setAvatarUrl(url); usedTool('account', 'picture_saved'); kept = true;
       closeCropper();
 
       // Persisted — now, and only now, the old ladder is genuinely superseded.
       if (previous && previous !== url) await sweepAvatarLadder(previous);
     } catch (e) {
       console.error('Profile image:', e?.cause || e);
-      setError(e?.userMessage || t('errors.avatarUploadFail'));
+      setError(e?.userMessage || t('errors.avatarUploadFail')); if (!kept) usedTool('account', 'failed');
     } finally {
       setBusy(false);
     }
@@ -162,7 +162,7 @@ export default function AccountIdentitySection() {
    * The letter-circle is the PERMANENT fallback, so this is a complete, ordinary
    * end state and not a degraded one.
    */
-  const onRemove = useCallback(async () => {
+  const onRemove = useCallback(async () => { let gone = false;
     setBusy(true); setError(null);
     const previous = avatarUrl;
     try {
@@ -171,11 +171,11 @@ export default function AccountIdentitySection() {
       const { error: writeError } = await supabase
         .from('profiles').update({ avatar_url: null }).eq('id', user.id);
       if (writeError) throw told(t('errors.avatarRemoveFail'), writeError);
-      setAvatarUrl(null);
+      setAvatarUrl(null); usedTool('account', 'picture_removed'); gone = true;
       if (previous) await sweepAvatarLadder(previous);
     } catch (e) {
       console.error('Profile image:', e?.cause || e);
-      setError(e?.userMessage || t('errors.avatarRemoveFail'));
+      setError(e?.userMessage || t('errors.avatarRemoveFail')); if (!gone) usedTool('account', 'failed');
     } finally {
       setBusy(false);
     }

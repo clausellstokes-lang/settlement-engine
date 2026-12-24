@@ -37,7 +37,7 @@ export default function MailSettings({ settings, failed, retry, onChoose, blocks
   };
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(settings?.accountId || '');
+      await navigator.clipboard.writeText(settings?.accountId || ''); usedTool('account', 'id_copied');
       setCopied(true);
       clearTimeout(timer.current);
       timer.current = setTimeout(() => setCopied(false), 2000);
@@ -75,7 +75,7 @@ export default function MailSettings({ settings, failed, retry, onChoose, blocks
             {blocks.map((b) => (
               <li key={b.id}>
                 <span>{b.name}</span>
-                <Button variant="secondary" disabled={busy} aria-label={`${W.unblock} ${b.name}`} onClick={() => run('block', () => onUnblock(b.id))} style={TALL}>{W.unblock}</Button>
+                <Button variant="secondary" disabled={busy} aria-label={`${W.unblock} ${b.name}`} onClick={() => run('block', async () => { await onUnblock(b.id); usedTool('messages', 'unblocked'); })} style={TALL}>{W.unblock}</Button>
               </li>
             ))}
           </ul>

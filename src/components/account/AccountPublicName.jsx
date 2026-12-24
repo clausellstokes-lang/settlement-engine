@@ -5,7 +5,7 @@
  * where the name cannot be read, nothing is drawn. Every link to a person takes its name from the server as it is served, so a
  * changed name stands in them at their next reading.
  */
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react'; import { usedTool } from '../../lib/usage.js';
 import Button from '../primitives/Button.jsx';
 import { useStore } from '../../store/index.js';
 import { t } from '../../copy/index.js';
@@ -37,7 +37,7 @@ export default function AccountPublicName() {
     if (typed.trim() === name) { setEditing(false); setError(null); return; }
     setSaving(true); setError(null);
     const pressedFrom = form.current;
-    const answer = await changePublicName(typed);
+    const answer = await changePublicName(typed); usedTool('account', answer.ok ? 'public_name_saved' : 'failed');
     setSaving(false);
     if (answer.ok) { setOwn((now) => (now.userId === userId ? { userId, name: answer.name } : now)); setEditing(false); return; }
     if (pressedFrom === form.current) setError(t(`account.publicNameRefusal.${answer.why}`));

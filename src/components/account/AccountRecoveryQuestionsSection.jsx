@@ -18,7 +18,7 @@
  * Styling note: uses this tree's theme vocabulary (BODY/swatch),
  * no new raw colors, so the raw-color ratchet is untouched.
  */
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react'; import { usedTool } from '../../lib/usage.js';
 import { useStore } from '../../store/index.js';
 import { securityQuestionText } from '../../data/securityQuestions.js';
 import { t } from '../../copy/index.js';
@@ -109,17 +109,17 @@ export default function AccountRecoveryQuestionsSection() {
       setError(t('auth.security.error.bothRequired'));
       return;
     }
-    setBusy(true);
+    let kept = false; setBusy(true);
     try {
       // Raw answers go straight to the hashing RPC; nothing sensitive is kept.
-      await authSetSecurityAnswers({ q1, a1: a1.trim(), q2, a2: a2.trim() });
+      await authSetSecurityAnswers({ q1, a1: a1.trim(), q2, a2: a2.trim() }); usedTool('account', 'questions_saved'); kept = true;
       const list = await authGetSecurityQuestionIds();
       setCurrent(Array.isArray(list) ? list : []);
       setEditing(false);
       resetForm();
       setDone(true);
     } catch {
-      setError(t('auth.security.account.saveError'));
+      setError(t('auth.security.account.saveError')); if (!kept) usedTool('account', 'failed');
     } finally {
       setBusy(false);
     }

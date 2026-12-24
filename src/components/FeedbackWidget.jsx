@@ -23,7 +23,7 @@
  * sheet: no corner layer, no dialog, no torn paper, no Close (the way back is the page's). Self-contained (reads the
  * store, owns its submit state). Styling uses this tree's theme vocabulary only — no new raw colors.
  */
-import '../styles/siteGrammar.css';
+import '../styles/siteGrammar.css'; import { usedTool } from '../lib/usage.js';
 import '../styles/siteWash.css';
 import '../styles/wash/wash-terms.css'; // the paper its row of config/pageBackgrounds.js names (row 1010)
 import { t } from '../copy/index.js';
@@ -78,10 +78,10 @@ export default function FeedbackWidget() {
         generation_ref: generationRef,
       });
       if (insErr) throw insErr;
-      setSent(true);
+      setSent(true); usedTool('support', 'message_sent');
       setMessage('');
     } catch {
-      setError(t('errors.feedbackSendFail'));
+      setError(t('errors.feedbackSendFail')); usedTool('support', 'failed');
     } finally {
       setSending(false);
     }
