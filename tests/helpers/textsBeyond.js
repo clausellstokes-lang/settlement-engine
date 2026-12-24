@@ -16,8 +16,24 @@ function beyond(a, b) {
   return a.filter((w) => { const n = by.get(w) || 0; if (n) by.set(w, n - 1); return !n; });
 }
 
+/** The lines that explain a page to its reader and say nothing of the settlement: they are no change of it. */
+export const EXPLAINS = '.lk-dailylife-caption, [data-layer="dm"] .lk-power-caption, .lk-defense-caption, .lk-services-hint, .lk-houses-line.lk-i, [data-testid$="-ordinary-times"], [data-testid="substrate-conditions-note"], .lk-key';
+
+/** A change's printed lines, each with the label it stands under: "Price:" over "Before: usual" says "Price: usual", and so does "Price: usual, now double" of either side.
+ * @param {string[]} lines @returns {string[]} */
+export function withLabels(lines) {
+  let label = '';
+  return lines.flatMap((l) => {
+    const side = /^(?:Before|Now): (.*)$/is.exec(l);
+    if (side) return [l, `${label} ${side[1]}`];
+    label = l.endsWith(':') ? l : '';
+    const both = /^([^:]*:) .*, now (.*)$/s.exec(l);
+    return both ? [l, `${both[1]} ${both[2]}`] : [l];
+  });
+}
+
 /**
- * What of the pages' difference the entry does not hold, by page. A text that a new link only parts otherwise is the same text. A piece that is a list, or a sentence built of parts, is held where each of its parts
+ * What of the pages' difference the entry does not hold, by page. A text that a new link only parts otherwise is the same text. A piece that is a list, two sides against each other, or a sentence built of parts, is held where each of its parts
  * that the other side does not print is held.
  * @param {Map<string, string[]>} was @param {Map<string, string[]>} now @param {(side: 'was' | 'now') => string} toldOn every text the change tells on one side, `bare`
  */
@@ -32,7 +48,7 @@ export function missingFrom(was, now, toldOn) {
       const facing = beyond(others, pieces).map(bare).join(' \u0001 ');
       for (const piece of alone) {
         if (isCount(piece) || told.includes(bare(piece))) continue;
-        const parts = piece.split(/\s*[,;·]\s*|\s+and\s+/).map(bare).filter((p) => p && !isCount(p) && !facing.includes(p) && !told.includes(p));
+        const parts = piece.split(/\s*[,;·]\s*|\s+(?:and|against)\s+/).map(bare).filter((p) => p && !isCount(p) && !facing.includes(p) && !told.includes(p));
         if (parts.length) out.push(`${page} ${side}: ${piece}`);
       }
     }

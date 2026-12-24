@@ -23,7 +23,7 @@ import { Surface } from '../organic/Manuscript.jsx';
 import { labelWords, Verb } from '../organic/Devices.jsx';
 import FilterChoice from '../organic/FilterChoice.jsx';
 import EntityLink from '../primitives/EntityLink.jsx';
-import { CHRONICLE_WORDS as W, KIND_WORDS, missedLine, sentenceOf } from './changeLogWords.js';
+import { CHRONICLE_WORDS as W, alsoOn, KIND_WORDS, missedLine, sentenceOf } from './changeLogWords.js';
 import { chosen, createdAt, dayOf, daysOf, pagesOf, timeOf, toldLine } from './changeLogView.js';
 import { pageLabel } from './dossierPages.js';
 import { useChronicle } from './useChronicle.js';
@@ -32,8 +32,8 @@ import { useChronicle } from './useChronicle.js';
 /** @typedef {import('../../domain/changeLog/changeLog.js').Line} Line */
 /** @typedef {import('../../domain/changeLog/changeLog.js').Thing} Thing */
 
-/** A label and its words, to read and copy. @param {{ label?: string, children: import('react').ReactNode }} props */
-const Labelled = ({ label, children }) => <p className="lk-entry__line">{label && <><span className="lk-entry__label">{labelWords(label)}</span> </>}{children}</p>;
+/** A label and its words, to read and copy. @param {{ label?: string, under?: boolean, children: import('react').ReactNode }} props `under`: a side of what the label above names */
+const Labelled = ({ label, under = false, children }) => <p className={under ? 'lk-entry__line lk-changes-under' : 'lk-entry__line'}>{label && <><span className="lk-entry__label">{labelWords(label)}</span> </>}{children}</p>;
 
 /** One line of what changed. @param {{ line: Pick<Line, 'label' | 'was' | 'now' | 'op'>, whole?: boolean }} props */
 function Told({ line, whole = false }) {
@@ -42,8 +42,8 @@ function Told({ line, whole = false }) {
   return (
     <>
       {told.label && <p className="lk-entry__line"><span className="lk-entry__label">{labelWords(told.label)}</span></p>}
-      <Labelled label={W.was}>{told.was}</Labelled>
-      <Labelled label={W.now}>{told.now}</Labelled>
+      <Labelled label={W.was} under={!!told.label}>{told.was}</Labelled>
+      <Labelled label={W.now} under={!!told.label}>{told.now}</Labelled>
     </>
   );
 }
@@ -55,14 +55,24 @@ const Own = ({ own }) => own.length > 0 && (
   </div>
 );
 
-/** One thing a page printed otherwise. @param {{ thing: Thing }} props */
-function OneThing({ thing }) {
-  const name = thing.name || thing.head;
+/** One thing a page printed otherwise, under the page's name, which is not said a second time. @param {{ thing: Thing, page: string }} props */
+function OneThing({ thing, page }) {
   const word = thing.op === 'add' ? W.added : thing.op === 'remove' ? W.removed : '';
+  const said = thing.name || (thing.head === page && !word ? '' : thing.head) || '';
+  const also = thing.also?.length ? alsoOn(thing.also.map(pageLabel)) : '';
+  // a sentence that is the card's name, or a heading: what it says now is the line above
+  const [first, ...rest] = thing.lines;
+  const renamed = !!said && !!first?.was && !first.label && first.now === said;
   return (
     <div className="lk-changes-thing">
-      {(name || word) && <p className="lk-changes-name">{name}{name && word ? ' ' : ''}{word && <span className="lk-changes-op">{word}</span>}{thing.also?.length ? <span className="lk-changes-also"> {thing.also.map(pageLabel).join(', ')}</span> : null}</p>}
-      {thing.lines.map((line, i) => <Told key={i} line={line} whole={thing.op !== 'change'} />)}
+      {(said || word || also) && (
+        <p className="lk-changes-name">
+          {thing.over && <span className="lk-changes-over">{labelWords(thing.over)} </span>}{said}{said && word ? ' ' : ''}{word && <span className="lk-changes-op">{word}</span>}
+          {also && <span className="lk-changes-also">{said || word ? `, ${also}` : also.charAt(0).toUpperCase() + also.slice(1)}</span>}
+        </p>
+      )}
+      {renamed && <Labelled label={W.was}>{first.was}</Labelled>}
+      {(renamed ? rest : thing.lines).map((line, i) => <Told key={i} line={line} whole={thing.op !== 'change'} />)}
     </div>
   );
 }
@@ -101,7 +111,7 @@ function Change({ entry, onOpen }) {
       {state.open && (state.things || state.failed) && (
         <div id={id} className="lk-changes-more">
           {state.things ? pagesOf(state.things).map(({ page, things }) => (
-            <section key={page}><h4 className="lk-changes-page-name">{pageLabel(page)}</h4>{things.map((t, i) => <OneThing key={i} thing={t} />)}</section>
+            <section key={page}><h4 className="lk-changes-page-name">{pageLabel(page)}</h4>{things.map((t, i) => <OneThing key={i} thing={t} page={pageLabel(page)} />)}</section>
           )) : <Failed onAgain={ask} />}
         </div>
       )}

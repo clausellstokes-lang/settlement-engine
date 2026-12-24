@@ -10,6 +10,8 @@
  * @typedef {{ from: string, to: string, kind: Kind | 'all' }} Choice `from`, `to`: days as a date field holds them, '' for none
  */
 import { CREATED_ID } from '../../domain/changeLog/changeLog.js';
+import { isSentence } from '../../domain/changeLog/compareReadings.js';
+import { tidied } from '../../domain/changeLog/tidyThings.js';
 import { nowReads } from '../../copy/townPages.js';
 import { CHRONICLE_WORDS as W } from './changeLogWords.js';
 import { PAGE_ORDER } from './dossierPages.js';
@@ -69,13 +71,13 @@ export function daysOf(entries, made) {
 /** Longer than this a value takes a paragraph of its own. */
 const LINE = 72;
 /**
- * One line as it is printed: a label and words, or two paragraphs.
+ * One line as it is printed: a label and words, or two paragraphs. What was and what is stand in one line where both are values, and neither is long.
  * @typedef {{ label?: string, words: string } | { label?: string, was: string, now: string }} Told
  * @param {Pick<Line, 'label' | 'was' | 'now' | 'op'>} line @param {boolean} [whole] it stands on a card that came or went, whose heading says so @returns {Told}
  */
 export function toldLine({ label, was = '', now = '', op }, whole = false) {
   const named = label ? { label } : {};
-  if (was && now) return was.length > LINE || now.length > LINE ? { ...named, was, now } : { ...named, words: nowReads(was, now) };
+  if (was && now) return was.length > LINE || now.length > LINE || isSentence(was) || isSentence(now) ? { ...named, was, now } : { ...named, words: nowReads(was, now) };
   if (op || whole) return { ...named, words: now || was };
   const verb = now ? W.added : W.removed;
   return { label: label ? `${label}, ${verb.toLowerCase()}` : verb, words: now || was };
@@ -88,11 +90,11 @@ export function toldLine({ label, was = '', now = '', op }, whole = false) {
 export function pagesOf(things) {
   /** @type {Map<string, Thing[]>} */
   const by = new Map();
-  for (const t of things) {
-    // the crisis a maker added has only its name in the sentence
-    if (t.own && !(t.page === 'crisis' && t.op === 'add')) continue;
-    const lines = t.lines.filter((l) => !l.own);
-    if (!lines.length && t.lines.length) continue;
+  for (const t of tidied(things)) {
+    // the crisis a maker added has only its name in the sentence; a card of theirs that brought its heading, or took it along, is named under it
+    if (t.own && !t.over && !(t.page === 'crisis' && t.op === 'add')) continue;
+    const lines = t.own && t.page !== 'crisis' ? [] : t.lines.filter((l) => !l.own);
+    if (t.op === 'change' && !lines.length && t.lines.length) continue;
     by.set(t.page, [...(by.get(t.page) || []), { ...t, lines }]);
   }
   const place = (/** @type {string} */ page) => { const at = PAGE_ORDER.indexOf(page); return at < 0 ? PAGE_ORDER.length : at; };

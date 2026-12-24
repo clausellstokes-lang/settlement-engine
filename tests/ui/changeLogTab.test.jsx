@@ -181,13 +181,24 @@ describe('what stands beneath a sentence, and what "Show" opens', () => {
     const more = /** @type {HTMLElement} */ (document.querySelector('.lk-changes-more'));
     expect([...more.querySelectorAll('h4, p')].map((p) => p.textContent)).toEqual([
       'Institutions', 'Chapel Removed', 'Backs: Religion',
-      'Economics', 'Exports Services', 'Income: High, now Low', 'Exports, removed: Flour', 'Added: Hides',
+      'Economics', 'Exports, also on Services', 'Income: High, now Low', 'Exports, removed: Flour', 'Added: Hides',
       'Defence', 'Public order', `Before: ${LONG}`, `Now: ${LONG} Or later.`]);
     expect(within(more).queryAllByRole('button')).toHaveLength(0); // anchored: its lines are read above
     expect(more.querySelectorAll('a, svg, img, [data-entity-type]')).toHaveLength(0);
     expect(screen.getByRole('button', { name: 'Hide' }).getAttribute('aria-expanded')).toBe('true');
     await pick('Hide');
     expect(document.querySelector('.lk-changes-more')).toBeNull(); // anchored: it stood above
+  });
+  it('a heading before the first name under it, one block to a name, names in one line, a sentence before and now, and the other pages named', async () => {
+    const things = [
+      { op: 'add', page: 'npcs', head: 'Elders', lines: [] }, { op: 'add', page: 'npcs', head: 'Elders', name: 'Ada', lines: [{ now: 'Smith' }] },
+      { op: 'change', page: 'npcs', name: 'Bo', lines: [{ label: 'Ties', was: 'Ada' }, { label: 'Ties', was: 'Cy' }] }, { op: 'change', page: 'npcs', name: 'Bo', also: ['overview', 'power'], lines: [{ was: 'Safe.', now: 'Dangerous.' }] },
+      { op: 'change', page: 'npcs', head: 'NPCs', also: ['power'], lines: [{ now: 'New.' }] },
+    ];
+    await draw({ save: save() }, [entry(at(2, 1, 1), [add('person', 'Ada')], { more: { changed: [{ page: 'npcs', n: 4 }] }, things })]);
+    await pick('Show');
+    expect([...document.querySelectorAll('.lk-changes-more p')].map((p) => p.textContent)).toEqual(['Elders: Ada Added', 'Smith',
+      'Bo, also on Overview and Power', 'Ties, removed: Ada, Cy', 'Before: Safe.', 'Now: Dangerous.', 'Also on Power', 'Added: New.']);
   });
   it('what it opens to could not be read: it says so and reads it when asked again', async () => {
     await draw({ save: save() });

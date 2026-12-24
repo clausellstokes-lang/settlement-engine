@@ -31,6 +31,8 @@ export const CHRONICLE_WORDS = Object.freeze({
 /** The choice's words for each kind. */
 export const KIND_WORDS = Object.freeze({ settlement: 'Settlement', institutions: 'Institutions', goods: 'Trade goods', crises: 'Crises', powers: 'Powers', people: 'People', history: 'History',
   texts: 'Texts', sharing: 'Sharing', versions: 'Versions' });
+/** The other pages that print the same. @param {ReadonlyArray<string>} pages */
+export const alsoOn = (pages) => `also on ${pages.length > 1 ? `${pages.slice(0, -1).join(', ')} and ${pages[pages.length - 1]}` : pages[0]}`;
 /** A page that could not be read. @param {string} page */
 export const missedLine = (page) => `${page} couldn\u2019t be read.`;
 

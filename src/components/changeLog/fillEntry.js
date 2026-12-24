@@ -14,6 +14,7 @@
  * @typedef {{ before: State, after: State, renames: Array<[string, string]>, cards: import('./changeFacts.js').OwnCard[] }} Sides
  */
 import { compareReadings, headWords, markOwn } from '../../domain/changeLog/compareReadings.js';
+import { tidied } from '../../domain/changeLog/tidyThings.js';
 import { formatCount } from '../../domain/formatNumber.js';
 import { sizeName } from '../townPages/placeShown.js';
 import { TOWN_PAGE_WORDS as W } from '../../copy/townPages.js';
@@ -60,7 +61,7 @@ function countsOf(things, told) {
   /** @type {Map<string, number>} */
   const by = new Map();
   for (const t of things) {
-    if ((t.own && !isNewCrisis(t)) || (t.op !== 'change' && !t.own && t.name && told.some((name) => headWords(name).endsWith(headWords(t.name))))) continue;
+    if ((t.own && !isNewCrisis(t) && !t.over) || (t.op !== 'change' && !t.own && t.name && told.some((name) => headWords(name).endsWith(headWords(t.name))))) continue;
     const n = t.op === 'change' ? t.lines.filter((l) => !l.own).length : 1;
     if (n) by.set(t.page, (by.get(t.page) || 0) + n);
   }
@@ -93,7 +94,8 @@ export async function fillEntry(entry, { before, after, renames, cards }, reads)
   let now;
   try { was = await readState(before, reads); now = await readState(after, reads); } finally { letGo(); }
   const { things: found, missed } = compareReadings(was, now, { renames });
-  const { things, own: rows } = goodsRows(markOwn(found, { lines: entry.own, cards }), entry);
+  const { things: marked, own: rows } = goodsRows(markOwn(found, { lines: entry.own, cards }), entry);
+  const things = tidied(marked, { was, now });
   const { open: _open, ...held } = entry;
   const changed = countsOf(things, [...(entry.more?.added || []), ...(entry.more?.removed || [])]);
   const more = { ...entry.more, ...(changed.length ? { changed } : {}) };

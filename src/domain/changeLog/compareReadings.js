@@ -7,15 +7,17 @@
  * thing was not thought of, and nothing is said a second time. Pure: no page, no clock, no store.
  *
  * THE RULES (the order's): what only moved is no change; a card on one side alone is told whole; a card that kept its address or was renamed by the
- * step is one card changed; the same label with other words is `was` and `now`; lines without a label are paired by likeness; of a list in one line
- * the single items are told; what several pages print is told at the page it belongs to, with the others named; a bare count is no line.
+ * step is one card changed; the same label with other words is `was` and `now`; lines without a label are paired by likeness, and those left over in
+ * one place by their order there (`inPlace`), a value never with a sentence; of a list the single items are told, and of a row of parts the parts that
+ * differ; what several pages print is told at the page it belongs to, with the others named; a bare count is no line.
  *
- * @typedef {{ label?: string, words: string }} ReadLine
+ * @typedef {{ label?: string, words: string, items?: string[], of?: string, spot?: string }} ReadLine `items`: a list the page draws as items, each whole; `of`: a tie's line, and whom it ties to; `spot`: its place on the card
  * @typedef {{ head: string, key?: string, name?: string, lines: ReadLine[] }} Block `key`: a card's own address on its page; `name`: its printed name
  * @typedef {{ id: string, failed?: true, blocks: Block[] }} ReadPage
  * @typedef {{ pages: ReadPage[] }} Reading
  * @typedef {{ label?: string, was?: string, now?: string, own?: true }} ThingLine
- * @typedef {{ op: 'add' | 'remove' | 'change', page: string, head?: string, name?: string, id?: string, own?: true, also?: string[], lines: ThingLine[] }} Thing
+ * @typedef {{ op: 'add' | 'remove' | 'change', page: string, head?: string, over?: string, name?: string, id?: string, own?: true, also?: string[], lines: ThingLine[] }} Thing
+ *   `over`: the heading that came or went with it (`tidied`, domain/changeLog/tidyThings.js)
  */
 
 /** @param {unknown} v @returns {string} the letters as a reader reads them */
@@ -23,7 +25,13 @@ export const plainWords = (v) => String(v ?? '').replace(/\s+/g, ' ').trim();
 /** Words without their bare counts: "Institutions (23)" is "Institutions", "Civic (14) 2 trade dependent, 3 short" is "Civic". @param {unknown} v @returns {string} */
 export const headWords = (v) => { const said = plainWords(v); const bare = said.replace(/\s*\(\d[^()]*\)/g, ''); return plainWords(bare === said ? said : bare.replace(/(\S)\s+\d+ \p{L}+(?: \p{L}+)?(?:, \d+ \p{L}+(?: \p{L}+)?)*$/u, '$1')); };
 const low = (/** @type {unknown} */ v) => plainWords(v).toLocaleLowerCase('en');
-const lineKey = (/** @type {ReadLine} */ l) => `${l.label || ''}\u0000${l.words}`;
+const lineKey = (/** @type {ReadLine} */ l) => `${l.label || ''}\u0000${l.items ? l.items.map(low).sort().join('\u0001') : l.words}`;
+/** Does it hold a sentence, and not a value alone? @param {string} words */
+export const isSentence = (words) => /[.!?\u2026][)\]'"\u2019\u201d]*(\s|$)/.test(words);
+/** Names in one line; a semicolon parts them where one holds a comma. @param {ReadonlyArray<string>} names */
+export const namesInLine = (names) => names.join(names.some((n) => n.includes(',')) ? '; ' : ', ');
+/** A name of two sides, whichever stands first: "A against B" is "B against A". @param {unknown} name */
+export const sidesOf = (name) => { const said = low(name); const by = [' against ', ' and '].find((w) => said.includes(w)); return by ? said.split(by).sort().join(by) : said; };
 
 /** @param {string} words @returns {Map<string, number>} */
 function wordCounts(words) {
@@ -40,15 +48,14 @@ export function likeness(a, b) {
   return all ? (2 * shared) / all : 0;
 }
 
-const SENTENCE = /[.!?](\s|$)/;
 const ITEM_MOST = 80;
 /** A line with a full stop is a list only where its items are no more than names: of a sentence, never a clause alone is told. */
 const NAME_WORDS = 4;
-/** The items of a list that stands in one line, or null where the line is no list. @param {string} words @param {ReadonlySet<string>} other the items of the other side, small @returns {string[] | null} */
+/** The items of a list written out in one line, or null where the line is no list. @param {string} words @param {ReadonlySet<string>} other the items of the other side, small @returns {string[] | null} */
 function itemsOf(words, other) {
   const bare = words.replace(/[.]$/, '');
-  if (SENTENCE.test(bare)) return null;
-  const parts = bare.split(/\s*(?:,|;|·)\s+/).map(plainWords).filter(Boolean);
+  if (isSentence(bare)) return null;
+  const parts = bare.split(/\s*(?:,|;)\s+/).map(plainWords).filter(Boolean);
   const last = parts[parts.length - 1] || '';
   const at = last.lastIndexOf(' and ');
   // the last "and" parts two items, but not inside a name the other side holds whole
@@ -56,21 +63,50 @@ function itemsOf(words, other) {
   const stopped = bare !== words;
   return parts.length && parts.every((p) => p.length <= ITEM_MOST && (!stopped || p.split(' ').length <= NAME_WORDS)) ? parts : null;
 }
-/** What of a list came and went; null where the two lines are not one list. @param {string} was @param {string} now @returns {{ gone: string[], came: string[] } | null} */
+/** What of a run of items stands on one side alone, each as often as it does. @param {ReadonlyArray<string>} a @param {ReadonlyArray<string>} b */
+function alone(a, b) {
+  /** @param {ReadonlyArray<string>} from @param {ReadonlyArray<string>} others */
+  const less = (from, others) => { const left = others.map((o) => low(headWords(o))); return from.filter((i) => { const at = left.indexOf(low(headWords(i))); if (at < 0) return true; left.splice(at, 1); return false; }); };
+  return { gone: less(a, b), came: less(b, a) };
+}
+/** What of a written list came and went; null where the two lines are not one list. @param {string} was @param {string} now @returns {{ gone: string[], came: string[], inOne: boolean } | null} `inOne`: one item stands where another stood */
 export function listMoved(was, now) {
   const first = new Set((itemsOf(now, new Set()) || []).map(low));
   const a = itemsOf(was, first);
   const b = itemsOf(now, new Set((a || []).map(low)));
   if (!a || !b || a.length + b.length < 3) return null;
-  /** @param {string[]} from @param {string[]} others */
-  const less = (from, others) => { const left = others.map(low); return from.filter((i) => { const at = left.indexOf(low(i)); if (at < 0) return true; left.splice(at, 1); return false; }); };
-  const [gone, came] = [less(a, b), less(b, a)];
-  return gone.length === a.length ? null : { gone, came };
+  const { gone, came } = alone(a, b);
+  return gone.length === a.length ? null : { gone, came, inOne: gone.length === 1 && came.length === 1 && a.indexOf(gone[0]) === b.indexOf(came[0]) };
+}
+/** The word an item carries after it, as "(scarce)", is no part of its name. @param {string} item */
+const bareItem = (item) => low(item).replace(/(?:\s*\([^()]*\))+$/, '');
+/** The lines of a list's items: one that only took another word after it, or another name, is one item changed.
+ * @param {{ gone: string[], came: string[] }} moved @param {{ label?: string }} named @param {Renames} [renames] @returns {ThingLine[]} */
+function itemLines({ gone, came }, named, renames = []) {
+  const left = [...came];
+  /** @type {ThingLine[]} */
+  const same = [];
+  const went = gone.filter((g) => { const at = left.findIndex((c) => bareItem(c) === bareItem(g) || low(c) === follow(g, renames)); if (at >= 0) same.push({ ...named, was: g, now: left.splice(at, 1)[0] }); return at < 0; });
+  return [...same, ...went.map((was) => ({ ...named, was })), ...left.map((now) => ({ ...named, now }))];
 }
 
-/** The best pairs of two runs of lines, by likeness; what is left has no partner. @param {Array<{ l: ReadLine, i: number }>} a @param {Array<{ l: ReadLine, i: number }>} b @param {number} least */
+/** @typedef {ReadonlyArray<readonly [string, string]>} Renames what the step itself renamed */
+/** @typedef {{ l: ReadLine, i: number }} At a line and its place */
+/** What a line says before its colon, as a label does. @param {string} words */
+const lead = (words) => /^([^:.!?]{1,40}): (?=\S)/.exec(words)?.[1] || '';
+/** May the two lines be one line, before and after? A tie to one person is no tie to another, and a value is no sentence. @param {ReadLine} a @param {ReadLine} b */
+const oneSort = (a, b) => (a.of || b.of ? low(a.of) === low(b.of) : !!a.label || (!!lead(a.words) && low(lead(a.words)) === low(lead(b.words))) || isSentence(a.words) === isSentence(b.words));
+
+/** The step's new names, in words that hold an old one. @param {unknown} words @param {Renames} renames */
+const follow = (words, renames) => renames.reduce((said, [was, now]) => ` ${said} `.split(` ${low(was)} `).join(` ${low(now)} `).trim(), low(words));
+
+/** So many words are an opening. */
+const OPENING = 3;
+/** Two lines of one place of the page that open with the same words are one line. @param {ReadLine} a @param {ReadLine} b */
+const opensAlike = (a, b) => { const [x, y] = [a, b].map((l) => low(l.words).split(' ').slice(0, OPENING).join(' ')); return !!a.spot && a.spot === b.spot && x === y && x.split(' ').length === OPENING; };
+/** The best pairs of two runs of lines, by likeness; what is left has no partner. @param {At[]} a @param {At[]} b @param {number} least */
 function pairs(a, b, least) {
-  const all = a.flatMap((x) => b.map((y) => ({ x, y, like: likeness(x.l.words, y.l.words) }))).filter((p) => p.like >= least)
+  const all = a.flatMap((x) => b.filter((y) => oneSort(x.l, y.l)).map((y) => ({ x, y, like: x.l.of ? 1 : Math.max(likeness(x.l.words, y.l.words), opensAlike(x.l, y.l) ? least : 0) }))).filter((p) => p.like >= least)
     .sort((p, q) => q.like - p.like || Math.abs(p.x.i - p.y.i) - Math.abs(q.x.i - q.y.i));
   const taken = new Set();
   const out = all.filter(({ x, y }) => !taken.has(x) && !taken.has(y) && !!taken.add(x) && !!taken.add(y));
@@ -79,13 +115,13 @@ function pairs(a, b, least) {
 
 const SHORT = 60;
 /** What a short line keeps when its value moves: its letters without its figures, and the words before its colon. @type {ReadonlyArray<(words: string) => string>} */
-const SHAPES = Object.freeze([(words) => (/\d/.test(words) ? low(words).replace(/[^\p{L}\d]/gu, '').replace(/\d+/g, '#') : ''), (words) => low(/^([^:]{1,40}): /.exec(words)?.[1])]);
-/** One value for another, though they stand in a list: "6 members" and "7 members". @param {{ gone: string[], came: string[] } | null} moved */
-const oneValue = (moved) => moved?.gone.length === 1 && moved.came.length === 1 && SHAPES.some((shape) => shape(moved.gone[0]) !== '' && shape(moved.gone[0]) === shape(moved.came[0]));
-/** Short lines that share no word are still one line with another value: the same but for its figures, the same before its colon, or the one short line left on each side.
+const SHAPES = Object.freeze([(words) => (/\d/.test(words) ? low(words).replace(/[^\p{L}\d]/gu, '').replace(/\d+/g, '#') : ''), (words) => low(lead(words))]);
+/** One value for another, though they stand in a list: "6 members" and "7 members". @param {{ gone: string[], came: string[], inOne: boolean }} moved */
+const oneValue = (moved) => moved.inOne || (moved.gone.length === 1 && moved.came.length === 1 && SHAPES.some((shape) => shape(moved.gone[0]) !== '' && shape(moved.gone[0]) === shape(moved.came[0])));
+/** Short lines that share no word are still one line with another value: the same but for its figures, or the same before its colon.
  * @param {ReturnType<typeof pairs>} matched @returns {ReturnType<typeof pairs>} */
 function withShort({ out, a, b }) {
-  const [left, right] = [a, b].map((side) => side.filter(({ l }) => l.words.length <= SHORT));
+  const [left, right] = [a, b].map((side) => side.filter(({ l }) => l.words.length <= SHORT && !l.of));
   const taken = new Set();
   const more = [...out];
   for (const shape of SHAPES) for (const x of left) {
@@ -93,41 +129,111 @@ function withShort({ out, a, b }) {
     const y = said && !taken.has(x) ? right.find((r) => !taken.has(r) && shape(r.l.words) === said) : undefined;
     if (y) { taken.add(x).add(y); more.push({ x, y, like: 0 }); }
   }
-  const [p, q] = [left, right].map((side) => side.filter((z) => !taken.has(z)));
-  if (p.length === 1 && q.length === 1) { taken.add(p[0]).add(q[0]); more.push({ x: p[0], y: q[0], like: 0 }); }
   return { out: more, a: a.filter((x) => !taken.has(x)), b: b.filter((y) => !taken.has(y)) };
 }
 
-/** @param {ReadLine} l @param {'was' | 'now'} side @returns {ThingLine} a line that stands on one side; a head with no words is told by its own letters */
-const oneSide = (l, side) => (l.words ? { ...(l.label ? { label: l.label } : {}), [side]: l.words } : { [side]: l.label || '' });
+/**
+ * What stands in one place of the card and has no partner yet: between two lines that stayed, or an end, as many lines of one sort on either side are
+ * pairs in their order; a tie that took another label, too.
+ * @param {At[]} a @param {At[]} b @param {ReadonlyArray<readonly [number, number]>} stayed the places of the lines that have a partner @returns {Array<{ x: At, y: At }>}
+ */
+function inPlace(a, b, stayed) {
+  // the longest run of them that keeps its order on both sides
+  const held = [...stayed].sort((p, q) => p[0] - q[0]);
+  const run = held.map(() => ({ n: 1, from: -1 }));
+  held.forEach(([, j], k) => { for (let m = 0; m < k; m += 1) if (held[m][1] < j && run[m].n >= run[k].n) run[k] = { n: run[m].n + 1, from: m }; });
+  /** @type {Array<readonly [number, number]>} */
+  const fixed = [[Infinity, Infinity]];
+  for (let k = run.reduce((best, r, at) => (best < 0 || r.n > run[best].n ? at : best), -1); k >= 0; k = run[k].from) fixed.unshift(held[k]);
+  /** @type {Array<{ x: At, y: At }>} */
+  const out = [];
+  const sortOfLine = (/** @type {ReadLine} */ l) => `${l.label || ''}\u0000${l.of || ''}\u0000${isSentence(l.words)}`;
+  const sorts = [(/** @type {ReadLine} */ l) => (l.spot ? `${sortOfLine(l)}\u0000${l.spot}` : null), sortOfLine, (/** @type {ReadLine} */ l) => (l.label ? low(l.words) : null)];
+  let [i, j] = [-1, -1];
+  for (const [p, q] of fixed) {
+    let [here, there] = [a.filter((x) => x.i > i && x.i < p), b.filter((y) => y.i > j && y.i < q)];
+    for (const sortOf of sorts) for (const sort of new Set(here.map(({ l }) => sortOf(l)))) {
+      const [x, y] = [here, there].map((side) => side.filter(({ l }) => sort !== null && sortOf(l) === sort));
+      if (!x.length || x.length !== y.length) continue;
+      out.push(...x.map((one, k) => ({ x: one, y: y[k] })));
+      [here, there] = [here.filter((z) => !x.includes(z)), there.filter((z) => !y.includes(z))];
+    }
+    [i, j] = [p, q];
+  }
+  return out;
+}
 
-/** What differs between the lines of one block. @param {ReadonlyArray<ReadLine>} before @param {ReadonlyArray<ReadLine>} after @returns {ThingLine[]} */
-export function linesMoved(before, after) {
-  const rest = new Map();
-  for (const l of before) rest.set(lineKey(l), (rest.get(lineKey(l)) || 0) + 1);
-  const b = after.map((l, i) => ({ l, i })).filter(({ l }) => { const n = rest.get(lineKey(l)) || 0; if (n) rest.set(lineKey(l), n - 1); return !n; });
+const DOT = ' \u00b7 ';
+/** What of two words of one line differs. @param {string} was @param {string} now @param {{ label?: string }} named @returns {ThingLine[]} */
+function wordsMoved(was, now, named) {
+  if (headWords(was) === headWords(now)) return []; // a count alone
+  const said = lead(was);
+  if (!named.label && said && low(said) === low(lead(now)) && (said.split(' ').length <= 2 || ![was, now].some((w) => isSentence(w.slice(said.length + 2))))) return wordsMoved(was.slice(said.length + 2), now.slice(said.length + 2), { label: said });
+  const [figure, other] = [was, now].map((w) => /^([\p{L} ]+) (\d[\d.,]*%?)$/u.exec(w));
+  if (!named.label && figure && other && low(figure[1]) === low(other[1])) return [{ label: figure[1].charAt(0).toUpperCase() + figure[1].slice(1), was: figure[2], now: other[2] }];
+  // a row of parts: those that differ, each with the one that took its place
+  const parts = alone(was.split(DOT), now.split(DOT));
+  if (!parts.gone.length && !parts.came.length) return [];
+  if (parts.gone.length < was.split(DOT).length) {
+    if (parts.gone.length === parts.came.length) return parts.gone.flatMap((g, k) => wordsMoved(g, parts.came[k], named));
+    return [{ ...named, ...(parts.gone.length ? { was: parts.gone.join(DOT) } : {}), ...(parts.came.length ? { now: parts.came.join(DOT) } : {}) }];
+  }
+  const moved = listMoved(was, now);
+  if (!moved) return [{ ...named, was, now }];
+  return oneValue(moved) ? [{ ...named, was: moved.gone[0], now: moved.came[0] }] : itemLines(moved, named);
+}
+
+/** @param {ReadLine} l @param {'was' | 'now'} side @returns {ThingLine[]} a line that stands on one side, a list item by item; a head with no words is told by its own letters */
+const oneSide = (l, side) => (l.words ? (l.items?.length ? l.items : [l.words]).map((words) => ({ ...(l.label ? { label: l.label } : {}), [side]: words })) : [{ [side]: l.label || '' }]);
+
+/** Lists told by each good alone, though none of them stayed. */
+const BY_ITEM = Object.freeze(['exports', 'imports']);
+/** What differs between two lists the page draws as items. @param {ReadLine} was @param {ReadLine} now @param {Renames} renames @returns {ThingLine[]} */
+function listLines(was, now, renames) {
+  const named = was.label ? { label: was.label } : {};
+  const moved = alone(was.items || [], now.items || []);
+  const held = new Set(moved.came.map(bareItem));
+  const other = moved.gone.length === was.items?.length && moved.came.length === now.items?.length && !BY_ITEM.includes(low(was.label)) && !moved.gone.some((g) => held.has(bareItem(g)));
+  return other ? [{ ...named, was: was.words, now: now.words }] : itemLines(moved, named, renames);
+}
+
+/** Where what went stood, in the order of the side that is: after the last one before it that stayed. @param {ReadonlyArray<readonly [number, number]>} stayed */
+const wentAt = (stayed) => { const by = [...stayed].sort((p, q) => p[0] - q[0]); return (/** @type {number} */ i) => (by.filter(([p]) => p < i).at(-1)?.[1] ?? -1) + 0.5 + i / 1e4; };
+
+/** What differs between the lines of one block. @param {ReadonlyArray<ReadLine>} before @param {ReadonlyArray<ReadLine>} after @param {Renames} [renames] @returns {ThingLine[]} */
+export function linesMoved(before, after, renames = []) {
+  // "Connection" and "Connections" are one label, of one and of several
+  const labels = new Map(after.flatMap((l) => (l.label ? [/** @type {const} */ ([low(l.label).replace(/s$/, ''), l.label])] : [])));
+  before = before.map((l) => { const said = l.label && !after.some((m) => m.label === l.label) ? labels.get(low(l.label).replace(/s$/, '')) : undefined; return said ? { ...l, label: said } : l; });
+  /** @type {Map<string, number[]>} */
+  const at = new Map();
+  before.forEach((l, i) => at.set(lineKey(l), [...(at.get(lineKey(l)) || []), i]));
+  /** @type {Array<readonly [number, number]>} */
+  const stayed = [];
   // the first of several equal lines is the one that stays
-  const a = before.map((l, i) => ({ l, i })).reverse().filter(({ l }) => { const n = rest.get(lineKey(l)) || 0; if (n) rest.set(lineKey(l), n - 1); return n > 0; }).reverse();
+  const b = after.map((l, i) => ({ l, i })).filter(({ l, i }) => { const p = at.get(lineKey(l))?.shift(); if (p !== undefined) stayed.push([p, i]); return p === undefined; });
+  const kept = new Set(stayed.map(([p]) => p));
+  const a = before.map((l, i) => ({ l: l.of ? { ...l, of: follow(l.of, renames) } : l, i })).filter(({ i }) => !kept.has(i));
   /** @type {Array<{ at: number, lines: ThingLine[] }>} */
   const out = [];
+  const told = new Set();
+  const tell = (/** @type {At} */ x, /** @type {At} */ y) => {
+    told.add(x).add(y); stayed.push([x.i, y.i]);
+    const [p, q] = [x.l, y.l];
+    if ((p.label || '') !== (q.label || '')) { out.push({ at: y.i, lines: [{ was: `${p.label}: ${p.words}`, now: `${q.label}: ${q.words}` }] }); return; }
+    const named = p.label ? { label: p.label } : {};
+    out.push({ at: y.i, lines: p.items && q.items ? listLines(p, q, renames) : wordsMoved(p.words, q.words, named) });
+  };
   for (const label of new Set([...b, ...a].map(({ l }) => l.label || ''))) {
-    const [x, y] = [a, b].map((side) => side.filter(({ l }) => (l.label || '') === label && (label === '' || l.words)));
-    const alone = label !== '' && x.length === 1 && y.length === 1;
-    const matched = alone ? { out: [{ x: x[0], y: y[0] }], a: [], b: [] } : withShort(pairs(x, y, label ? 0.3 : 0.45));
-    for (const { x: p, y: q } of matched.out) {
-      if (headWords(p.l.words) === headWords(q.l.words)) continue; // a count alone
-      const moved = listMoved(p.l.words, q.l.words);
-      const named = label ? { label } : {};
-      const lines = moved && oneValue(moved) ? [{ ...named, was: moved.gone[0], now: moved.came[0] }] : moved ? [...(moved.gone.length ? [{ ...named, was: moved.gone.join(', ') }] : []), ...(moved.came.length ? [{ ...named, now: moved.came.join(', ') }] : [])]
-        : [{ ...named, was: p.l.words, now: q.l.words }];
-      out.push({ at: q.i, lines });
-    }
-    for (const { l, i } of matched.a) out.push({ at: i - 0.5, lines: [oneSide(l, 'was')] });
-    for (const { l, i } of matched.b) out.push({ at: i, lines: [oneSide(l, 'now')] });
+    const [x, y] = [a, b].map((side) => side.filter(({ l }) => (l.label || '') === label && l.words));
+    if (label !== '' && x.length === 1 && y.length === 1 && low(x[0].l.of) === low(y[0].l.of)) tell(x[0], y[0]);
+    else for (const { x: p, y: q } of withShort(pairs(x, y, label ? 0.3 : 0.45)).out) tell(p, q);
   }
-  // a head that has no words of its own
-  for (const { l, i } of a) if (l.label && !l.words) out.push({ at: i - 0.5, lines: [oneSide(l, 'was')] });
-  for (const { l, i } of b) if (l.label && !l.words) out.push({ at: i, lines: [oneSide(l, 'now')] });
+  const [x, y] = [a, b].map((side) => side.filter((z) => !told.has(z) && z.l.words));
+  for (const { x: p, y: q } of inPlace(x, y, stayed)) tell(p, q);
+  const place = wentAt(stayed);
+  for (const z of a) if (!told.has(z)) out.push({ at: place(z.i), lines: oneSide(z.l, 'was') });
+  for (const z of b) if (!told.has(z)) out.push({ at: z.i, lines: oneSide(z.l, 'now') });
   return out.sort((p, q) => p.at - q.at).flatMap((o) => o.lines);
 }
 
@@ -148,7 +254,7 @@ function blocksOf(page) {
 /** @param {string | undefined} name */
 const saidWhole = (name) => plainWords(name).split(' ').length > 6;
 
-/** Which block of the one side is which of the other. @param {Block[]} before @param {Block[]} after @param {ReadonlyArray<readonly [string, string]>} renames */
+/** Which block of the one side is which of the other. @param {Block[]} before @param {Block[]} after @param {Renames} renames */
 function matchBlocks(before, after, renames) {
   const [a, b] = [new Set(before), new Set(after)];
   /** @type {Array<[Block, Block]>} */
@@ -168,63 +274,98 @@ function matchBlocks(before, after, renames) {
       a.delete(x); b.delete(y); same.push([x, y]);
     }
   };
-  const newName = new Map(renames.map(([was, now]) => [low(was), low(now)]));
-  const named = (/** @type {Block} */ x) => (x.name ? low(x.name) : null);
-  const followed = (/** @type {Block} */ x) => (x.name ? newName.get(low(x.name)) || null : null);
+    const named = (/** @type {Block} */ x) => (x.name ? low(x.name) : null);
+  // the step's new names, in a name that holds the old one too; the old one may stand behind the new in brackets
+  const followed = (/** @type {Block} */ x) => { const next = follow(x.name, renames); return next === low(x.name) ? null : next; };
+  const unbracketed = (/** @type {Block} */ y) => named(y)?.replace(/ \([^()]*\)$/, '') ?? null;
+  const sided = (/** @type {Block} */ x) => (x.name ? sidesOf(x.name) : null);
   pass((x) => (x.key ? `${x.key}\u0000${named(x)}` : null), (y) => (y.key ? `${y.key}\u0000${named(y)}` : null));
   pass((x) => x.key || null, (y) => y.key || null);
   pass((x) => (x.name ? `${low(x.head)}\u0000${named(x)}` : null), (y) => (y.name ? `${low(y.head)}\u0000${named(y)}` : null));
   pass(named, named);
   pass(followed, named);
+  pass(followed, unbracketed);
+  pass((x) => (x.name ? `${low(x.head)}\u0000${sided(x)}` : null), (y) => (y.name ? `${low(y.head)}\u0000${sided(y)}` : null));
+  pass(sided, sided);
   // a card that has a whole sentence for its name is known by the likeness of it
   for (const y of [...b]) {
     if (!saidWhole(y.name)) continue;
     const near = [...a].filter((x) => saidWhole(x.name) && low(x.head) === low(y.head)).map((x) => ({ x, like: likeness(String(x.name), String(y.name)) })).sort((p, q) => q.like - p.like)[0];
-    if (near && near.like >= 0.5) { a.delete(near.x); b.delete(y); same.push([near.x, y]); }
+    if (near && near.like >= 0.6) { a.delete(near.x); b.delete(y); same.push([near.x, y]); }
   }
   const plain = (/** @type {Block} */ x) => (x.name || x.key ? null : `h\u0000${low(x.head)}`);
   pass(plain, plain);
   return { same, gone: before.filter((x) => a.has(x)), came: after.filter((y) => b.has(y)) };
 }
 
-/** A run of plain lines that went from under one heading to another only moved. @param {Thing[]} things */
-function withoutMoves(things) {
-  const plain = things.filter((t) => !t.name);
-  const said = (/** @type {'was' | 'now'} */ side) => { const by = new Map(); for (const t of plain) for (const l of t.lines) if (l[side] && !l[side === 'was' ? 'now' : 'was']) { const k = `${l.label || ''}\u0000${l[side]}`; by.set(k, (by.get(k) || 0) + 1); } return by; };
-  const [was, now] = [said('was'), said('now')];
-  for (const side of /** @type {const} */ (['was', 'now'])) {
-    const twin = new Map([...(side === 'was' ? was : now)].map(([k, n]) => [k, Math.min(n, (side === 'was' ? now : was).get(k) || 0)]));
-    for (const t of plain) t.lines = t.lines.filter((l) => { if (!l[side] || l[side === 'was' ? 'now' : 'was']) return true; const k = `${l.label || ''}\u0000${l[side]}`; const n = twin.get(k) || 0; if (n) twin.set(k, n - 1); return !n; });
+/** The plain lines of a page without those that only went from under one heading to another. @param {Block[]} a @param {Block[]} b @param {ReadonlyArray<readonly [Block, Block]>} same */
+function withoutMoves(a, b, same) {
+  const plain = (/** @type {Block} */ x) => !x.name && !x.key;
+  const partner = new Map(same.flatMap(([x, y]) => [[x, y], [y, x]]));
+  const counted = (/** @type {ReadonlyArray<ReadLine>} */ lines) => { const by = new Map(); for (const l of lines) by.set(lineKey(l), (by.get(lineKey(l)) || 0) + 1); return by; };
+  /** The lines that have no equal under their own heading on the other side. @param {Block} x */
+  const loose = (x) => { const by = counted(partner.get(x)?.lines || []); return x.lines.filter((l) => { const n = by.get(lineKey(l)) || 0; if (n) by.set(lineKey(l), n - 1); return !n; }); };
+  const [was, now] = [a, b].map((side) => new Map(side.filter(plain).map((x) => [x, loose(x)])));
+  for (const [mine, other] of [[was, counted([...now.values()].flat())], [now, counted([...was.values()].flat())]]) {
+    for (const [x, lines] of /** @type {Map<Block, ReadLine[]>} */ (mine)) {
+      const moved = new Set(lines.filter((l) => { const n = /** @type {Map<string, number>} */ (other).get(lineKey(l)) || 0; if (n) /** @type {Map<string, number>} */ (other).set(lineKey(l), n - 1); return n > 0; }));
+      if (moved.size) x.lines = x.lines.filter((l) => !moved.has(l));
+    }
   }
 }
 
-/** What differs on one page. @param {string} page @param {ReadPage | undefined} before @param {ReadPage | undefined} after @param {ReadonlyArray<readonly [string, string]>} renames @returns {Thing[]} */
+/** The headings of a page with their first blocks. @param {ReadonlyArray<Block>} side */
+const headsOf = (side) => new Map([...side].reverse().flatMap((x) => (x.head ? [/** @type {const} */ ([low(x.head), x])] : [])));
+/** The headings that say the same with another word, which is one heading changed; what stood under the old one stands under the new. @param {Block[]} a @param {Block[]} b */
+function headsRenamed(a, b) {
+  const [gone, came] = [[a, b], [b, a]].map(([side, other]) => { const held = headsOf(other); return [...headsOf(side)].flatMap(([key, x]) => (held.has(key) ? [] : [x])); });
+  /** @type {Array<{ was: string, now: string, first: Block }>} */
+  const out = [];
+  for (const x of gone) {
+    const was = String(x.head);
+    const y = came.filter((c) => !out.some((o) => o.first === c)).map((c) => ({ c, like: likeness(was, String(c.head)) })).sort((p, q) => q.like - p.like)[0];
+    if (!y || y.like < 0.6) continue;
+    out.push({ was, now: String(y.c.head), first: y.c });
+    for (const z of a) if (z.head === was) z.head = y.c.head;
+  }
+  return out;
+}
+
+/** What differs on one page. @param {string} page @param {ReadPage | undefined} before @param {ReadPage | undefined} after @param {Renames} renames @returns {Thing[]} */
 function pageMoved(page, before, after, renames) {
   const [a, b] = [blocksOf(before), blocksOf(after)];
+  const renamed = headsRenamed(a, b);
   const { same, gone, came } = matchBlocks(a, b, renames);
+  withoutMoves(a, b, same);
   /** @type {Array<{ at: number, thing: Thing }>} */
   const out = [];
   const about = (/** @type {Block} */ x) => ({ page, ...(x.head ? { head: x.head } : {}), ...(x.name ? { name: x.name } : {}), ...(x.key ? { id: x.key } : {}) });
+  /** @type {Set<string>} */
+  const saidHeads = new Set();
   for (const [x, y] of same) {
-    const lines = linesMoved(x.lines, y.lines);
-    if ((x.name || '') !== (y.name || '')) lines.unshift({ ...(saidWhole(y.name || x.name) ? {} : { label: 'Name' }), ...(x.name ? { was: x.name } : {}), ...(y.name ? { now: y.name } : {}) });
+    const lines = linesMoved(x.lines, y.lines, renames);
+    // a card that stands under another heading now
+    if (x.name && y.name && x.head && y.head && low(x.head) !== low(y.head) && follow(x.head, renames) !== low(y.head)) { lines.unshift({ was: x.head, now: y.head }); saidHeads.add(low(x.head)).add(low(y.head)); }
+    if (sidesOf(x.name) !== sidesOf(y.name)) lines.unshift({ ...(saidWhole(y.name || x.name) ? {} : { label: 'Name' }), ...(x.name ? { was: x.name } : {}), ...(y.name ? { now: y.name } : {}) });
     out.push({ at: b.indexOf(y), thing: { op: 'change', ...about(y), lines } });
   }
-  for (const x of gone) out.push({ at: a.indexOf(x) - 0.5, thing: { op: 'remove', ...about(x), lines: x.lines.map((l) => oneSide(l, 'was')) } });
-  for (const y of came) out.push({ at: b.indexOf(y), thing: { op: 'add', ...about(y), lines: y.lines.map((l) => oneSide(l, 'now')) } });
-  const things = out.sort((p, q) => p.at - q.at).map((o) => o.thing);
-  withoutMoves(things);
-  const kept = things.filter((t) => t.lines.length || (t.op !== 'change' && t.name));
-  // a heading that came or went, before what stood under it; a plain run is told by its own heading
-  const heads = [a, b].map((side) => new Map(side.filter((x) => x.head).map((x) => [low(x.head), x.head])));
-  for (const [op, mine, other] of /** @type {const} */ ([['remove', heads[0], heads[1]], ['add', heads[1], heads[0]]])) {
-    for (const [key, head] of mine) {
-      if (other.has(key) || kept.some((t) => !t.name && t.op === op && low(t.head) === key)) continue;
-      const under = kept.findIndex((t) => t.op === op && low(t.head) === key);
-      kept.splice(under < 0 ? kept.length : under, 0, { op, page, head, lines: [] });
+  const place = wentAt(same.map(([x, y]) => [a.indexOf(x), b.indexOf(y)]));
+  for (const x of gone) out.push({ at: place(a.indexOf(x)), thing: { op: x.head || x.name ? 'remove' : 'change', ...about(x), lines: x.lines.flatMap((l) => oneSide(l, 'was')) } });
+  for (const y of came) out.push({ at: b.indexOf(y), thing: { op: y.head || y.name ? 'add' : 'change', ...about(y), lines: y.lines.flatMap((l) => oneSide(l, 'now')) } });
+  const kept = out.filter(({ thing: t }) => t.lines.length || (t.op !== 'change' && t.name));
+  // a heading that came or went, at its own place; a plain run is told by its own heading
+  const heads = [a, b].map(headsOf);
+  for (const [op, side, mine, other] of /** @type {const} */ ([['remove', a, heads[0], heads[1]], ['add', b, heads[1], heads[0]]])) {
+    for (const [key, x] of mine) {
+      if (other.has(key) || saidHeads.has(key) || kept.some(({ thing: t }) => !t.name && t.op === op && low(t.head) === key)) continue;
+      kept.push({ at: (op === 'remove' ? place(side.indexOf(x)) : side.indexOf(x)) - 1e-5, thing: { op, page, head: x.head, lines: [] } });
     }
   }
-  return kept;
+  for (const { was, now, first } of renamed) {
+    const told = kept.find(({ thing: t }) => !t.name && t.op === 'change' && t.head === now);
+    if (told) told.thing.lines.unshift({ was, now }); else kept.push({ at: b.indexOf(first) - 1e-5, thing: { op: 'change', page, head: now, lines: [{ was, now }] } });
+  }
+  return kept.sort((p, q) => p.at - q.at).map((o) => o.thing);
 }
 
 /** The pages that say again what another page says first. */
@@ -242,11 +383,11 @@ function toldOnce(things) {
     /** @type {Set<Thing>} */
     const homes = new Set();
     const had = t.lines.length;
-    const twinOf = (/** @type {ThingLine} */ l) => (said.get(`${l.was || ''}\u0000${l.now || ''}`) || []).find((s) => s.t.page !== t.page && together(s.l.label, l.label) && together(s.t.name, t.name));
+    const twinOf = (/** @type {ThingLine} */ l) => (said.get(`${l.was || ''}\u0000${l.now || ''}`) || []).find((s) => s.t.page !== t.page && together(s.l.label, l.label) && together(sidesOf(s.t.name), sidesOf(t.name)));
     if (t.op === 'change') t.lines = t.lines.filter((l) => { const twin = twinOf(l); if (twin) homes.add(twin.t); return !twin; });
     else {
       // a card that came or went is told whole, once: a second page's telling goes only where the first holds every line of it
-      const home = t.name ? order.find((o) => o !== t && !empty.has(o) && o.op === t.op && o.page !== t.page && order.indexOf(o) < order.indexOf(t) && low(o.name) === low(t.name)
+      const home = t.name ? order.find((o) => o !== t && !empty.has(o) && o.op === t.op && o.page !== t.page && order.indexOf(o) < order.indexOf(t) && sidesOf(o.name) === sidesOf(t.name)
         && t.lines.every((l) => o.lines.some((m) => (m.was || '') === (l.was || '') && (m.now || '') === (l.now || '')))) : undefined;
       if (home) { homes.add(home); t.lines = []; }
     }
