@@ -35,7 +35,7 @@ const VALUES = Object.freeze({
 });
 /** The tables of "Balance", in their order. @type {Readonly<Record<string, string>>} */
 export const BALANCE_NAMES = Object.freeze({
-  dearer: 'Prices above the usual', cheaper: 'Prices below the usual', top_price: 'Highest price', stopped: 'Institutions stopped', short: 'Institutions short of something',
+  dearer: 'Share of prices above the usual', cheaper: 'Share of prices below the usual', top_price: 'Highest price', stopped: 'Institutions stopped', short: 'Institutions short of something',
   bought: 'Trade dependent institutions', prosperity: 'Prosperity', health: 'Health', food: 'Food security', safety: 'Safety', defence: 'Defence', legitimacy: 'Legitimacy',
   strongest: 'Strongest power', lead: 'Its lead over the second', unity: 'Its people’s unity', conflicts: 'Conflicts between powers',
 });
