@@ -53,7 +53,7 @@ describe('the page', () => {
     const today = new Date();
     expect([from.type, from.value, to.type, to.value]).toEqual(['date', '2026-12-01', 'date', `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`]);
     expect(screen.getAllByRole('button', { pressed: true }).map((b) => b.textContent)).toEqual(['All']);
-    expect([...document.querySelectorAll('.lk-ledger-filters button')].map((b) => b.textContent)).toEqual(['All', 'Institutions', 'Trade goods', 'Crises', 'Powers', 'People', 'Texts']);
+    expect([...document.querySelectorAll('.lk-ledger-filters button')].map((b) => b.textContent)).toEqual(['All', 'Institutions', 'Trade goods', 'Crises', 'Powers', 'People', 'Settlement', 'Texts']);
     fireEvent.change(to, { target: { value: '' } }); // whatever today is
     expect(days()).toEqual(['5 Dec 2026', '3 Dec 2026', '1 Dec 2026']);
     expect(lines()).toEqual([['16:00', 'Changed the DM notes.'], ['15:45', 'Removed Josefine Kern.'], ['09:05', 'Added Mill.'], ['08:30', 'Created the settlement.']]);

@@ -9,6 +9,7 @@
 - Changed back: firstPlace.js. The first change lays the way back in `_config.placeWas`; back at the first place the record is the first one, letter for letter.
 - The table of routes by land has one home, src/data/worldFactOptions.js :: TERRAIN_ROUTE_POOLS; steps/resolveConfig.js draws from it, the red is read from it.
 - The server: op `townChange` asks `placeChangeFault` of the change before the account is read (400 `invalid_change` with the code). No new road round the rates or the time.
+- A birth is untouched: 240 settlements of every size, land, route and threat, forged at the cut and now, are letter for letter the same.
 - Proof: tests/domain/townEdit/placeChange1 to 3, placeThereAndBack, placeFit, placeWords; tests/build/engineTownChange (ten kinds, the refusals).
 
 - The pages: src/components/townPages/TownPlacePage.jsx and TownResourcesPage.jsx, on the family's frame, key line, names, column, Save and Cancel (ChangeFrame.jsx, useChangePage.js). tests/ui/townPlacePage, townResourcesPage.
@@ -26,6 +27,9 @@
 - tests/store/changeLogWriter.test.jsx, tests/domain/townEdit/oneStepOfEach.js: rows for my two kinds; tests/helpers/townChangeRuns.js the same.
 - tests/store/updateSavedSettlementAllowlist.test.js: 'tier' joins the row's writable columns, for the shelf.
 - tests/ui/townPagesAddingActions.test.jsx, e2e/town-adding-actions.spec.js: two pages more hold an action; "a page with no adding action" is Foundations, it was the Overview, which holds "Change settlement" now.
+- tests/ui/changeLogTab.test.jsx: "Settlement" in the row of kinds, last but one.
+- tests/lint/ruinFilterRoster.walker.test.js: 149 to 151, my two files that write the settlement's own rows back, ruined ones too, exempt with their reason.
+- tests/domain/display/goodNamesPrinted.test.js: "Change resources" joins the files that print a good's name. src/domain/goods.schema.js: two rows of mine in the list of the catalogue's readers.
 - tests/components/referralFunnelTelemetry.test.jsx: the events' revision 16 to 17, twice, and its title.
 
 ## EACH LINE THAT NAMES THE LAND, THE ROAD, THE SIZE, THE NUMBER OR A RESOURCE, AND WHAT BECOMES OF IT
@@ -51,6 +55,8 @@
 
 ## FOR THE CHAIR
 - TO BE BUILT AT THE JOIN: the edge bundles (`npm run build:edge-shared`). Until then red by their age alone: tests/edgeFunctions/analyticsEventsBundle.freshness (2), edgeSharedBundleReproducibility (engineBundle, aiGroundingBundle, aiCharterBundle, aiOutputSchemaBundle), and the cases of the engine function that work my two kinds from the committed bundle.
+- RED AT THE LANE'S CUT AND NOW, THE SAME, not mine: tests/ui/townChangingPage (1), townPowersFreshRow (3), townPowersCanonElsewhere (1), dossierWordsHold (1); tests/domain/close7FoodFact (2), close7Mirror (2), dailyLifeOffice (2), supplyStoryLaw (2), rumors/rumourNames (1), seat/rulerBornChosenSent (1); tests/generators/coherenceAgreeCures (1); tests/components/bar3LabelWords3 (1); tests/lint/heldKeyWriterCensus A3 (1); tests/build/domainGeneratorsBoundary (2), vendorPdfLazy (the row of facts/houseInputAtHand.js; with a build the sizes, below).
+- THE FIRST LOAD: 1,303,476 bytes at the cut, 1,303,646 now (170 more; gzip 51 more, Brotli 86 more). The cut stands over its budget of 1,175,492 already. The pages' code is in the lazy part.
 - PRIVACY: `place_changed` holds `parts` (name, population, terrain, route, threat, resources), `size`, `terrain`, `route`, `threat`, and `added`, `removed`, `abundant`, `depleted` (resources by their keys). Never the name, never the number of people.
 - The developer page's daily totals count `place_changed` by its name; a breakdown by its fields needs a migration (usage totals, 262), which is not mine.
 - WORDS beyond the order: "Not normally forged on a road / at a port / ..." for each land and each route (after "Not normally forged in a desert."); "Enter a number from 10 to 1,000,000."; the lines for `bad_place`, `bad_resource`, `nothing_changed` (copy/townPages.js), which the pages never lead to; "Trade goods" as a label.
