@@ -12,6 +12,8 @@ import { STRESS_TYPE_MAP } from '../../src/data/stressTypes.js';
 import { STOPPED_WORD, STOPPING_CRISES, crisisNounOf, ordinaryTimesLine, rowStoppedBy, serviceStopped, stoppedRowMark, stoppingCrisesOf } from '../../src/domain/display/crisisStoppedRow.js';
 import { marksOf, serviceMarkWords } from '../../src/components/new/tabs/institutionsView.js';
 import { billOf, servicesOf } from '../../src/components/new/tabs/servicesView.js';
+import { houseStoppedBySiege } from '../../src/domain/facts/tradeAtWork.js';
+import { liveInstitutions } from '../../src/domain/institutions/institutionRoster.js';
 import { FORTUNE_LAW_CONFIG_KEY } from '../../src/domain/fortune/fortuneLaw.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
@@ -142,6 +144,22 @@ describe('on the page', () => {
     expect(ordinaryTimesLine(['under_siege:curtailed', 'occupied'])).toBe('The descriptions here are of ordinary times. What the siege and the occupation touch is marked.');
     expect([crisisNounOf('slave_revolt'), crisisNounOf('occupied')]).toEqual([null, null]);
   });
+
+  test('the trade at work reads the same stop of a house as the page', () => {
+    const wrong = [];
+    let stopped = 0; let inns = 0;
+    for (const [size, also] of [['hamlet', []], ['town', []], ['town', ['occupied']], ['city', ['slave_revolt']]]) {
+      const town = pricedTown(generateSettlementPipeline(birthConfig({ settType: size, selectedStressesRandom: false, selectedStresses: ['under_siege', ...also] }), null, { seed: `marks-work-${size}`, customContent: {} }));
+      for (const house of liveInstitutions(town)) {
+        const page = rowStoppedBy(town, 'house', house);
+        if (page === 'under_siege') stopped += 1;
+        if (page === 'under_siege:curtailed' && /\binns?\b/i.test(house.name)) inns += 1;
+        if (houseStoppedBySiege(town, house) !== (page === 'under_siege')) wrong.push(`${size} ${also} ${house.name}: ${page}`);
+      }
+    }
+    expect(wrong).toEqual([]);
+    expect([stopped > 0, inns > 0]).toEqual([true, true]);
+  }, 60_000);
 
   test('Services marks the entry before its description, Institutions after its name', () => {
     const town = forged('occupied', 'marks-1');
