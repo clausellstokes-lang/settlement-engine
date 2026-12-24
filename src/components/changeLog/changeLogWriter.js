@@ -23,7 +23,7 @@
 import { kindsOf } from '../../domain/changeLog/changeLog.js';
 import { rowOfSave, viewerOf } from '../../store/lastChangeReads.js';
 import { stateOfRow } from '../../store/stoodBefore.js';
-import { inHand, newId } from '../../store/pressKept.js';
+import { inHand, newId } from '../../store/pressIds.js';
 import { narrationFollowed } from '../../store/narrationFollows.js';
 import { alsoAsTyped, townPrinted } from '../../domain/display/townPrinted.js';
 import { addChange } from '../../lib/settlementChanges.js';
@@ -159,7 +159,7 @@ function sidesOf(row, halves, by, stood) {
 
 /**
  * One press of Save, or of "Undo" or "Redo": one entry, however many halves it has.
- * @param {() => any} get @param {import('../../store/pressKept.js').Change & { id: string }} press `row`: as it stood when the press had landed; `stood`: what its door noted before it
+ * @param {() => any} get @param {import('../../store/pressIds.js').Change & { id: string }} press `row`: as it stood when the press had landed; `stood`: what its door noted before it
  * @returns {Promise<void>}
  */
 function logChange(get, { id, saveId, halves, at, by, row, stood }) {
@@ -182,7 +182,7 @@ function logChange(get, { id, saveId, halves, at, by, row, stood }) {
 
 /**
  * One press, from its door (store/pressKept.js): its entry laid, and the press let go of. In another account's session it waits for its own.
- * @param {() => any} get @param {string | null} ownerId @param {import('../../store/pressKept.js').Press} press @returns {Promise<void>}
+ * @param {() => any} get @param {string | null} ownerId @param {import('../../store/pressIds.js').Press} press @returns {Promise<void>}
  */
 export async function takePress(get, ownerId, press) {
   if (viewerOf(get()) !== ownerId) return;
