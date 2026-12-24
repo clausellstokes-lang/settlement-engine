@@ -12,7 +12,7 @@
  * settlement; the common campaign-less case is answered synchronously with no chunk.
  */
 import { useEffect, useState } from 'react';
-import { useStore } from '../../store/index.js';
+import { useLiveCampaigns } from './pastPage.js';
 import { faithTabHasContent, rumorsTabHasContent, warTeaserSync } from '../../domain/dossier/launchTeasers.js';
 
 /**
@@ -22,7 +22,7 @@ import { faithTabHasContent, rumorsTabHasContent, warTeaserSync } from '../../do
  * @returns {{ war: boolean, rumors: boolean, faith: boolean }} true = the tab is a teaser
  */
 export default function useLaunchTones({ settlement, deityEmbed = null, saveId = null, playerView = false, publicDossier = false }) {
-  const campaigns = useStore(s => (playerView || publicDossier ? null : s.campaigns)); // N-16: a reader's page reads no campaign of the store's
+  const campaigns = useLiveCampaigns(playerView || publicDossier); // N-16: a reader's page reads no campaign of the store's
   const warQuick = warTeaserSync(settlement, { saveId, campaigns });
   const [warResolved, setWarResolved] = useState(null);
   // The DM truth band (the includeGroundTruth convention, WarTab verbatim): the view and the

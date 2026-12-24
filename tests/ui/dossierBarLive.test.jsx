@@ -408,7 +408,8 @@ describe('THE BAR, LIVE: (1) and (2), what it is handed and what it decides', ()
     expect(commit(live).length).toBeGreaterThan(0);
     expect(commit(code), 'the commit, as the live row commits').toBe(commit(live));
     const PUBLIC = 'const publicDossier = readOnly && !saveId;';
-    expect(OC).toContain(PUBLIC);
+    // the container's own takes the maker's past page out as well (dossier/PastDossier.jsx); the bar's stands as it was
+    expect(OC).toContain('const publicDossier = readOnly && !saveId && !past;');
     // THE FRAME'S SWITCH (LOOK FRAME 8): the band's gate `!playerView && !hideHeader && !publicDossier` is now the host's mount
     // (the hideHeader host mounts no bar) and the part's own expression below, the host handing it the face and the way back
     expect(OC).toContain('{hideHeader ? null : (');

@@ -27,7 +27,7 @@ import { RealmEntityContext } from './map/RealmEntityContext.jsx';
 import { useRealmEntityNav } from './map/useRealmEntityNav.js';
 import SettlementWorkbenchMount from './dossier/SettlementWorkbenchMount.jsx';
 import { viewerCanAuthor } from '../lib/viewerAuthority.js'; import { recordWithRoleTitlesFollowed } from '../domain/display/publicSafe.js'; import useIsMobile from '../hooks/useIsMobile.js'; // D-10a: the preview's title homes
-import NotesLeaveGuard from './dossier/NotesLeaveGuard.jsx';
+import NotesLeaveGuard from './dossier/NotesLeaveGuard.jsx'; import { usePastPage, PageDrawn } from './dossier/pastPage.js'; import BarePage from './dossier/BarePage.jsx';
 
 // P104 / X-4 — Welcome-credit gift card. Self-gates on signed-in +
 // first-saved + ledger-unspent state; renders nothing otherwise.
@@ -232,7 +232,7 @@ export function collectChronicle(saveEntry, settlement, campaignWorldState = nul
 }
 
 export default function OutputContainer({ settlement: propSettlement, readOnly = false, saveId = null, playerView = false, hideHeader = false, suppressNarrativeCta = false, onRenameSettlement = null, mapCanEdit = false, canAuthorNpc = false, rail = null, draft = null, narrated = null, chip = null, barVisit = null, barWord = null, barUpdated = null, barCreated = null }) {
-  const storeSettlement = useStore(s => s.settlement); const editKit = useEditKit(); const editingAddress = editKit.owner && !playerView ? editKit.openAddress : null; const [townAdding, setTownAdding] = useState(null); const phone = useIsMobile(601); const mayAdd = saveId != null && !playerView && !!editKit.owner; const addingKind = mayAdd && !phone ? townAdding : null; // EDIT KIT 2, K5: the editing page, on the maker's own page alone // TOWN PAGES 1: the adding page open, on the maker's own page alone, with or without Edit mode (TOWN SECOND 2, R1 (b))
+  const past = usePastPage(); /* A PAST PAGE (dossier/PastDossier.jsx): drawn from one state of the settlement; everything of today is off */ const storeSettlement = useStore(s => s.settlement); const editKit = useEditKit(); const editingAddress = editKit.owner && !playerView ? editKit.openAddress : null; const [townAdding, setTownAdding] = useState(null); const phone = useIsMobile(601); const mayAdd = saveId != null && !playerView && !!editKit.owner; const addingKind = mayAdd && !phone ? townAdding : null; // EDIT KIT 2, K5: the editing page, on the maker's own page alone // TOWN PAGES 1: the adding page open, on the maker's own page alone, with or without Edit mode (TOWN SECOND 2, R1 (b))
   const storeAi = useStore(s => s.aiSettlement);
   const storeSetAi = useStore(s => s.setAiSettlement);
   const _clearAiSettlement = useStore(s => s.clearAiSettlement);
@@ -294,7 +294,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   // AI narrative is now gated behind a saveId (AI-1): the ai_data has a
   // durable home on the saved settlement row. readOnly still controls
   // editing affordances (regen, setAi from local-dev mock) independently.
-  const narrativeEnabled = isConfigured ? !!saveId : true; // local-dev mock is ungated
+  const narrativeEnabled = !past && (isConfigured ? !!saveId : true); // local-dev mock is ungated
   // Only a PUBLIC gallery dossier (read-only AND no saveId) reads the narrated
   // layer off the passed settlement — it embeds its own (compass-only when shareDm)
   // and has no store context, so this prevents the viewer's own AI from bleeding
@@ -302,7 +302,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   // saved view which DOES pass a saveId) keeps reading the store, unchanged.
   const aiSettlement = playerView
     ? null
-    : (readOnly && !saveId ? (propSettlement?.aiSettlement ?? null) : storeAi);
+    : past ? past.aiSettlement : (readOnly && !saveId ? (propSettlement?.aiSettlement ?? null) : storeAi);
   const setAiSettlement = readOnly ? null : storeSetAi;
   const savedOnForge = useStore(s => s.activeSaveId != null); // MEND 2 (G): once saved, a section's dice would change the saved settlement at once, so they are drawn on an unsaved draft alone
   const onRegenerate = readOnly || savedOnForge ? null : storeRegenerate;
@@ -312,7 +312,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   const [tableViewHeld, setTableViewHeld] = useState(() => !!(playerView || (readOnly && !saveId)) && !!useStore.getState().userPrefs?.tableViewOpen); const tableViewOpen = useStore(s => s.userPrefs?.tableViewOpen) && !tableViewHeld; // N-75: on a reader's page what stands open at opening is the page's own choice, then the reader's
   const setUserPref = useStore(s => s.setUserPref);
   // EDIT PAGE 1 (U2): a made draft's "Share" opens the Community tab's Sharing once, as the page first stands
-  const screensOf = saveId != null ? `save:${saveId}` : `${hideHeader ? 'draft' : 'shared'}:${rawSettlement?._seed ?? rawSettlement?.id ?? rawSettlement?.name ?? ''}`; const [cameBackTo] = useState(() => screenHere('dossier', screensOf)?.at.split('|')[0]); const [activeTab, _setActiveTab] = useState(() => cameBackTo || rail?.visit?.arrive || 'overview');
+  const screensOf = past ? past.of : saveId != null ? `save:${saveId}` : `${hideHeader ? 'draft' : 'shared'}:${rawSettlement?._seed ?? rawSettlement?.id ?? rawSettlement?.name ?? ''}`; const [cameBackTo] = useState(() => (past?.bare ? undefined : screenHere('dossier', screensOf)?.at.split('|')[0])); const [tabStood, _setActiveTab] = useState(() => cameBackTo || past?.page || rail?.visit?.arrive || 'overview'); const activeTab = past?.bare ? past.page : tabStood;
   // Analytics: how the next resolved tab came to be selected. A direct tab-strip
   // click reports 'tab_click', a group click 'group_click'; the resolver falling
   // back to a different tab (or the initial mount) reports 'auto_select'. Read +
@@ -320,9 +320,9 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   const pendingTabViaRef = useRef('auto_select');
   const [searchQuery, setSearchQuery] = useState(''); // X-19b: the tab state is never touched while searching
   const setActiveTab = (id, via = 'tab_click', landing = false) => { // a person's press is a screen of its own for Back; the page's own landing is not
-    pendingTabViaRef.current = via; if (id !== activeTab) pagePressed(); setSearchQuery(''); // opening any tab ends a search
+    pendingTabViaRef.current = via; if (id !== activeTab && !past) pagePressed(); setSearchQuery(''); // opening any tab ends a search
     screens.go(id, { replace: landing || via === 'leave_question' || id === selectedTab });
-  }; const { open: openAdding, ...screens } = useDossierScreens({ of: screensOf, live: !!rawSettlement, draft: hideHeader, activeTab, adding: townAdding, setTab: _setActiveTab, setAdding: setTownAdding, onHistory: (tab) => { setSearchQuery(''); if (tab !== selectedTab) pendingTabViaRef.current = 'tab_click'; } }); const townDoor = React.useMemo(() => (mayAdd ? { saveId, open: (/** @type {string} */ kind) => { usedTool('town_page', 'open', { part: townPageCode(kind) }); openAdding(kind); } } : null), [mayAdd, saveId, openAdding]);
+  }; const { open: openAdding, ...screens } = useDossierScreens({ of: screensOf, live: !!rawSettlement && !past?.bare, draft: hideHeader, activeTab, adding: townAdding, setTab: _setActiveTab, setAdding: setTownAdding, onHistory: (tab) => { setSearchQuery(''); if (tab !== selectedTab) pendingTabViaRef.current = 'tab_click'; } }); const townDoor = React.useMemo(() => (mayAdd ? { saveId, open: (/** @type {string} */ kind) => { usedTool('town_page', 'open', { part: townPageCode(kind) }); openAdding(kind); } } : null), [mayAdd, saveId, openAdding]);
   const [pendingAiAction, setPendingAiAction] = useState(null);
   // Whether the first-save WelcomeCreditCard is currently showing. When it is, it
   // owns the single violet Narrate pitch in this region, so DossierActionBand
@@ -348,7 +348,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
 
   // Use store-based AI (credit-gated via edge function) when Supabase is configured,
   // fall back to the local template narrative engine for local dev
-  const aiLoading = isConfigured ? storeAiLoading : localAiLoading;
+  const aiLoading = !past && (isConfigured ? storeAiLoading : localAiLoading);
   const aiRegenerating = isConfigured && !playerView && !(readOnly && !saveId) ? storeAiRegenerating : false; // N-16 point 4 (a): a reader's page draws no session of the store's
   const aiError = isConfigured ? storeAiError : localAiError;
   const displayProgress = isConfigured ? storeAiProgress : aiProgress;
@@ -365,7 +365,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   // owner's saved-settlement + editor narrative views (full aiSettlement) are
   // unaffected.
   const aiIsFullSettlement = !!(aiSettlement && (aiSettlement.name || aiSettlement.npcs || aiSettlement.institutions));
-  const showNarrative = storeShowNarrative && aiIsFullSettlement;
+  const showNarrative = (past ? past.narrated : storeShowNarrative) && aiIsFullSettlement;
   const activeSettlementShown = withHistoryShown(showNarrative ? aiSettlement : rawSettlement); const activeSettlement = React.useMemo(() => (playerView ? recordWithRoleTitlesFollowed(activeSettlementShown) : activeSettlementShown), [playerView, activeSettlementShown]); // D-10a: the owner's preview of the players' page reads its cards' title homes as the projection serves them
   const dossierNotes = liveSaveEntry?.aiData?.dossierNotes || null;
   const aiGuidance = typeof dossierNotes?.aiGuidance === 'string' ? dossierNotes.aiGuidance.trim() : '';
@@ -440,7 +440,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   // ever surfaces what the gallery projection already made public — the Compass
   // is stripped from the payload unless the owner opted into shareDm, so this can
   // never reveal more than is already shared.
-  const publicDossier = readOnly && !saveId;
+  const publicDossier = readOnly && !saveId && !past; const session = !past && !publicDossier && !playerView; // a past page is the maker's own, and no session of today stands on it
   // THE VOICES' AUDIENCE (S-G1, the chair's ruling E28 point 12): the owner's own page hears the townspeople's quotes;
   // the shared page and the player view hear none. Given ONCE, here, with the record every card's slot reads.
   const voicesCustomTraditions = useStore(shownCustomTraditions);
@@ -618,7 +618,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
       const firstAvailable = group.tabs.find(tid => allTabs.some(t => t.id === tid));
       if (firstAvailable) setActiveTab(firstAvailable, 'group_click');
     }
-    Funnel.track(EVENTS.DOSSIER_GROUP_TAB_CLICKED, { group: gid });
+    if (!past) Funnel.track(EVENTS.DOSSIER_GROUP_TAB_CLICKED, { group: gid });
   };
 
   // Sub-tab order follows the group's DECLARED order in TAB_GROUPS (e.g. World
@@ -651,7 +651,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   // DOSSIER_TAB_VIEWED — fire once per resolved-tab change. `selectedTab` is the
   // resolver's output (handles auto-fallback), so this also covers auto_select.
   useEffect(() => {
-    if (!selectedTab) return;
+    if (!selectedTab || past) return;
     const via = pendingTabViaRef.current || 'auto_select';
     pendingTabViaRef.current = 'auto_select';
     readSessionRef.current.tabsViewed.add(selectedTab);
@@ -661,11 +661,11 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
       via,
       narrative_mode: narrativeModeRef.current,
     });
-  }, [selectedTab]);
+  }, [selectedTab, past]);
 
   // THE PAGE AND ITS SECONDS (hooks/usePageCount.js): the page is told when it opens, and
   // when it is left the seconds it was in sight, a reader's page apart from the maker's own.
-  useDossierPage(selectedTab, playerView || publicDossier);
+  useDossierPage(past ? '' : selectedTab, playerView || publicDossier); // a past page is not counted as read
 
   // DOSSIER_READ_SESSION_SUMMARY — on unmount (page leave) and when the dossier
   // switches to a different settlement (the reading session ends either way).
@@ -700,7 +700,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
       case 'traditions': return <TraditionsTab settlement={s} saveId={saveId} publicDossier={publicDossier} playerView={playerView} />;
       // The Table View trigger moved here when the DM Summary tab, which carried it, was
       // removed (X-5). A first dossier opens with no teaching card (site defects T, 2026-12-06).
-      case 'overview':   return <OverviewTab settlement={s} narrativeNote={null} onNavigateTab={setActiveTab} publicDossier={publicDossier} playerView={playerView} worldState={owningWorldState} onOpenTableView={SESSION_VIEW_SHOWN && flag('tableView') ? () => { setTableViewHeld(false); useStore.getState().setUserPref?.('tableViewOpen', true); } : undefined} />;
+      case 'overview':   return <OverviewTab settlement={s} narrativeNote={null} onNavigateTab={setActiveTab} publicDossier={publicDossier} playerView={playerView} worldState={owningWorldState} onOpenTableView={SESSION_VIEW_SHOWN && !past && flag('tableView') ? () => { setTableViewHeld(false); useStore.getState().setUserPref?.('tableViewOpen', true); } : undefined} />;
       case 'economics':  return <EconomicsTab settlement={s} narrativeNote={null} saveId={saveId} publicDossier={publicDossier} playerView={playerView} />;
       case 'services':   return <ServicesTab services={s.availableServices} settlement={s} narrativeNote={null} publicDossier={publicDossier} playerView={playerView} />;
       case 'institutions': return <InstitutionsTab settlement={s} canAuthor={npcAuthoringAllowed} publicDossier={publicDossier} playerView={playerView} />;
@@ -817,7 +817,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   // because this component owns the active settlement and the tab state. All
   // renderable tabs are passed (not the group-filtered `tabs`) so a link can
   // reach any tab across group boundaries; setActiveTab re-derives the group.
-  const entityNav = useDossierEntityNav(activeSettlement, setActiveTab, allTabs, { playerView, publicDossier, cameBack: !!cameBackTo }); const [focusAtOpening] = useState(focusedEntity);
+  const entityNav = useDossierEntityNav(activeSettlement, setActiveTab, allTabs, { playerView, publicDossier, cameBack: !!cameBackTo || !!past }); const [focusAtOpening] = useState(focusedEntity);
   // THE NEWS ADDRESS LAW, realm-wide (owner 2026-07-22). The dossier's own
   // Chronicle names entities that may live in OTHER settlements (cross-settlement
   // world-pulse refs). This provides the realm entity web + cross-settlement
@@ -830,11 +830,12 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   // CROSS-SETTLEMENT FOCUS (INSPECTOR-ADDRESS-WEB, owner 2026-07-22): land a Realm
   // Inspector link on the right tab + card once this dossier mounts. Extracted to
   // a hook (keeps this file under its line ceiling); see useCrossSettlementFocus.
-  useCrossSettlementFocus({ focusedEntity: playerView || publicDossier ? null : focusedEntity, index: entityNav.index, allTabs, saveId, activeTab, setActiveTab: (id, via) => setActiveTab(id, via, focusedEntity === focusAtOpening), held: cameBackTo ? focusAtOpening : null }); // N-55: a reader's page opens on its own choice and the reader's
+  useCrossSettlementFocus({ focusedEntity: session ? focusedEntity : null, index: entityNav.index, allTabs, saveId, activeTab, setActiveTab: (id, via) => setActiveTab(id, via, focusedEntity === focusAtOpening), held: cameBackTo ? focusAtOpening : null }); // N-55: a reader's page opens on its own choice and the reader's
 
   // Deferred null check (see comment near the top of this component).
   // All hooks are now committed; safe to early-exit.
-  if (earlyExitOnNoSettlement) return null;
+  if (earlyExitOnNoSettlement) return null; const pageIds = allTabs.map(t => t.id); const narrationBanner = <DossierNarrativeBanner showNarrative={showNarrative} aiSettlement={aiSettlement} publicDossier={publicDossier} rawSettlement={rawSettlement} selectedTab={selectedTab} aiRegenerating={aiRegenerating} />;
+  if (past?.bare) return <BarePage links={entityNav} realm={realmNav} voices={voicesAudience} page={activeTab} pages={pageIds}>{narrationBanner}{renderTab()}</BarePage>;
 
   return (
     <DossierEntityContext.Provider value={entityNav}>
@@ -851,7 +852,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
             allowRename={readOnly && !!saveId && typeof onRenameSettlement === 'function'} onRenameSettlement={onRenameSettlement}
             playerView={playerView} stage={lifecycleStage} onBack={() => navigate('settlements')} narrativeEnabled={narrativeEnabled}
             aiSettlement={aiSettlement} aiLoading={aiLoading} aiRegenerating={aiRegenerating} storeShowNarrative={storeShowNarrative} setShowNarrative={setShowNarrative} narrated={narrated} chip={chip} visit={barVisitLive} word={barWord} updated={barUpdated} created={barCreated} />
-        )}<NoticeHead />{!publicDossier && !playerView && <NotesLeaveGuard saveId={saveId} away={!!editingAddress} open={setActiveTab} />}{/* the site's notices, at the head of this paper (POP-UPS 6, unit (7); components/SiteNotices.jsx) */} {editingAddress ? <Suspense fallback={null}>{/* THE EDITING PAGE INSIDE THE BOOKMARK (EDIT TABS 6, unit (a)): its Save and Cancel are the bookmark's actions */}<DossierRail name={allTabs.find(t => t.id === selectedTab)?.label || ''} settlement={settlement} {...(rail || {})} draft={draft}><EditingPage address={editingAddress} saveId={saveId} /></DossierRail></Suspense> : (<>{/* THE WASH (EDIT KIT 2, K5): while a part is open on the editing page, the name bar above stays and the page stands in place of all below; inert but on the maker's own page (G-P1) */}
+        )}<NoticeHead />{session && <NotesLeaveGuard saveId={saveId} away={!!editingAddress} open={setActiveTab} />}{/* the site's notices, at the head of this paper (POP-UPS 6, unit (7); components/SiteNotices.jsx) */} {editingAddress ? <Suspense fallback={null}>{/* THE EDITING PAGE INSIDE THE BOOKMARK (EDIT TABS 6, unit (a)): its Save and Cancel are the bookmark's actions */}<DossierRail name={allTabs.find(t => t.id === selectedTab)?.label || ''} settlement={settlement} {...(rail || {})} draft={draft}><EditingPage address={editingAddress} saveId={saveId} /></DossierRail></Suspense> : (<>{/* THE WASH (EDIT KIT 2, K5): while a part is open on the editing page, the name bar above stays and the page stands in place of all below; inert but on the maker's own page (G-P1) */}
         {/* "HOW IT WAS MADE" LEAVES THE SHARED PAGES (M-ACT (2), the owner's words of 19:48 UTC on 2026-12-20, "And remove how it
             was made"; POP-UPS 3): the read-only public dossier mounts no band of it. dossier/PublicSimulationBand.jsx stays, undrawn. */}
         {/* P121 — Single chrome band below the header — collapses the old violet
@@ -890,7 +891,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
         )}
         {/* P106 / E-2 — Pending changes bar + cascade preview. Self-gates
             inside; renders nothing when no edits are queued. */}
-        {!workbenchOpen() && !publicDossier && !playerView && (
+        {!workbenchOpen() && session && (
           <Suspense fallback={null}><PendingChangesBar /></Suspense>
         )}
         {/* The dossier search (X-19b; its placeholder holds the row while the chunk loads), then the index of tabs (LOOK CHROME 1). */}
@@ -911,20 +912,13 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
               The partial-failure notice was lifted out of the thesis block so it
               surfaces on every tab (it's a session-level concern, not an
               identity-banner concern). */}
-          <DossierNarrativeBanner
-            showNarrative={showNarrative}
-            aiSettlement={aiSettlement}
-            publicDossier={publicDossier}
-            rawSettlement={rawSettlement}
-            selectedTab={selectedTab}
-            aiRegenerating={aiRegenerating}
-          />
+          {narrationBanner}
           {/* Session-level notices cluster — AI error (with a credits-recovery
               CTA), partial-refinement, verifier findings, and the regenerate
               delta — grouped as ONE spacing-grouped column. Self-gates to nothing
               when no notice is present so it never paints an empty band above the
               hero content. (B1.) */}
-          {!publicDossier && !playerView && <DossierSessionNotices /* N-16 point 4 (a): a reader's page draws no session of the store's */
+          {session && <DossierSessionNotices /* N-16 point 4 (a): a reader's page draws no session of the store's */
             showNarrative={showNarrative}
             aiError={aiError}
             aiErrorIsCredits={aiErrorIsCredits}
@@ -937,7 +931,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
           />}
           {/* ROW 476: on a desk the bookmark's own line says how the narration goes; at a phone's width, where that line stands inside the
               closed menu "Actions", one line of plain text at the head of the page says it (a first narration's too) */}
-          {phone && (aiRegenerating || (aiLoading && !playerView && !publicDossier)) && (
+          {phone && (aiRegenerating || (aiLoading && session)) && (
             <p role="status" data-narration-line="" style={{ margin: 0, padding: `${SP.sm}px ${SP.lg}px 0`, fontFamily: "'Lora', 'Crimson Text', Georgia, serif", fontSize: 'var(--oc-type-body)', lineHeight: 1.55, color: 'var(--oc-ink-body)' }}>
               {displayProgress || 'Narrating\u2026'}
             </p>
@@ -984,7 +978,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
                   <DossierSearchResults settlement={activeSettlement} query={searchQuery} tabs={allTabs} publicDossier={publicDossier} playerView={playerView}
                     npcProps={{ canAuthorNpc: npcAuthoringAllowed }} onOpenTab={setActiveTab}>{renderTab()}</DossierSearchResults>
                 ) : addingKind ? <TownAddingPage kind={addingKind} saveId={saveId} onClose={() => screens.back(activeTab)} /> : <TownPagesOpen.Provider value={townDoor}>{renderTab()}</TownPagesOpen.Provider>}
-                </VoicesAudience>
+                </VoicesAudience>{past && <PageDrawn page={selectedTab} pages={pageIds} />}
               </div>
             </FeatureErrorBoundary>
           </Suspense>
@@ -998,13 +992,13 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
           <style>{'@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }'}</style>
         </div></>)}
       </div>
-      <SettlementWorkbenchMount enabled={workbenchOpen() && !publicDossier && !playerView}
+      <SettlementWorkbenchMount enabled={workbenchOpen() && session}
         readOnly={readOnly && (!mapCanEdit || !npcAuthoringAllowed)} />
       {/* P142 / D-6 — Table View overlay. Rendered as a sibling of the dossier
           card so it takes over the full viewport. Gated on flag + the
           tableViewOpen pref so the lazy chunk only loads when actually opened. CURES AFTER 1 (A): held off the page,
           whatever the store holds, while the session view's switch (config/sessionView.js) is false. */}
-      {SESSION_VIEW_SHOWN && flag('tableView') && tableViewOpen && (
+      {SESSION_VIEW_SHOWN && !past && flag('tableView') && tableViewOpen && (
         <Suspense fallback={null}>
           <TableView
             settlement={activeSettlement} audience={publicDossier || playerView ? 'reader' : 'owner'}

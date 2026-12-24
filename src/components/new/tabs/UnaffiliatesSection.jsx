@@ -38,7 +38,7 @@
 
 import { useMemo } from 'react';
 
-import { useStore } from '../../../store/index.js';
+import { useStore } from '../../../store/index.js'; import { useLiveCampaigns, useLiveSaves } from '../../dossier/pastPage.js';
 import { viewerCanAuthor } from '../../../lib/viewerAuthority.js';
 import { formerTitle, unaffiliateRows, wanderersDoorOpen } from '../../map/heraldWanderers.js'; import { copiedRoleAsHeld } from '../../../data/copiedRoleAsHeld.js'; // 127-41: the ledger's role as the page's own card prints it
 import WandererVerbControls, { WandererUndoControl } from '../../map/WandererVerbControls.jsx';
@@ -77,8 +77,8 @@ function UnaffiliateEntry({ row, campaignId, seesSecrets, people }) {
 export default function UnaffiliatesSection({ saveId = null, settlement = null, playerView = false, publicDossier = false }) {
   const sid = saveId != null ? String(saveId)
     : (settlement?.id != null ? String(settlement.id) : null);
-  const campaigns = useStore(s => s.campaigns);
-  const savedSettlements = useStore(s => s.savedSettlements);
+  const campaigns = useLiveCampaigns();
+  const savedSettlements = useLiveSaves();
   // The covert READ keys on the render path alone; the verbs (world writes) add the ONE
   // SPELLING of the authoring authority (see the header).
   const seesCovert = !playerView && !publicDossier;

@@ -42,7 +42,7 @@ import { hasPantheon } from '../../map/PantheonPanel.jsx';
 import {
   FaithCreedLines, FaithGroundLines, FaithNicheGlance, FaithSeatLines, faithDeskReadings, warFaithDeskRungs,
 } from './WarFaithDesk.jsx';
-import { useStore } from '../../../store/index.js';
+import { useStore } from '../../../store/index.js'; import { useLiveCampaigns } from '../../dossier/pastPage.js';
 import NameColumns from '../../primitives/NameColumns.jsx';
 import { realmPantheonCampaign } from './faithView.js';
 
@@ -84,7 +84,7 @@ export default function FaithTab({ settlement, saveId = null, playerView = false
   const tier = useStore(s => s.auth?.tier);
   const elevated = useStore(s => (typeof s.isElevated === 'function' ? s.isElevated() : false));
   const isPremium = tier === 'premium' || elevated;
-  const campaigns = useStore(s => s.campaigns);
+  const campaigns = useLiveCampaigns();
 
   const model = useMemo(() => faithPanelModel(settlement), [settlement]);
 

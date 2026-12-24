@@ -208,7 +208,7 @@ describe('DS-DEF-9 at viability.magicDependency — the registry\'s first cross-
     // This car is what made the omission measurable: `ViabilityTab` was passed only
     // `settlement` and `narrativeNote` until it carried a mount row.
     const router = readFileSync(ROUTER_SRC, 'utf8');
-    expect(router).toContain('const publicDossier = readOnly && !saveId;');
+    expect(router).toContain('const publicDossier = readOnly && !saveId && !past;');
     const viabilityCase = router.split('\n').find((l) => l.includes("case 'viability':"));
     expect(viabilityCase, 'the router has no viability route').toBeTruthy();
     expect(viabilityCase).toContain('publicDossier={publicDossier}');
