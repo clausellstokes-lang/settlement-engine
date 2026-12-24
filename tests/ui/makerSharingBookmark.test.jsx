@@ -60,7 +60,7 @@ describe('U4-B: the list reads the parts the Sharing page prints', () => {
   test('on Public: the entries are the labels drawn, in order, each a link to its own part', async () => {
     await mount();
     const e = entries();
-    expect(e.map((x) => x.words)).toEqual([SHARING.whoCanSee, SHARING.hideAll, SHARING.allowImport /* RE-AIMED (MEND 2 (I)): one label more */, SHARING.galleryTitle, SHARING.summary, SHARING.description, SHARING.cover]);
+    expect(e.map((x) => x.words)).toEqual([SHARING.whoCanSee, SHARING.hideAll, SHARING.galleryTitle, SHARING.summary, SHARING.description, SHARING.cover]);
     expect(e.map((x) => x.words)).toEqual(drawn());
     for (const { words, href } of e) {
       const part = document.getElementById(href.slice(1));
@@ -70,10 +70,10 @@ describe('U4-B: the list reads the parts the Sharing page prints', () => {
     }
   });
 
-  test('on Private: the three parts Private draws; the parts folded away carry no address', async () => {
+  test('on Private: the two parts Private draws; the parts folded away carry no address', async () => {
     await mount();
     await pick(SHARING.private);
-    expect(entries().map((x) => x.words)).toEqual([SHARING.whoCanSee, SHARING.hideAll, SHARING.title]);
+    expect(entries().map((x) => x.words)).toEqual([SHARING.whoCanSee, SHARING.hideAll]);
     expect(entries().map((x) => x.words)).toEqual(drawn());
     expect(document.querySelectorAll('[hidden] [id^="ms-part-"], [hidden][id^="ms-part-"]')).toHaveLength(0);
   });

@@ -2,7 +2,7 @@
  * e2e/create-search-echo.spec.js: EVERY KEY'S ECHO COMES FIRST, in a real browser (SITE-PAGE CREATE P, unit 1,
  * 2026-12-11; the chair's ruling E-16 point 3).
  *
- * In Create's "Institutions, services and trade" (Designer mode, at a desk), a text in "Search institutions, services
+ * In Create's "Institutions, services and exports" (Designer mode, at a desk), a text in "Search institutions, services
  * and goods" opens every Institutions category and every Available Services house that holds a match (commit 4), and
  * Trade's two lists where they hold one (SITE-PAGE CREATE S, cure (b): its groups are read with the others). The
  * ruling: a key paints its letter, the folds' counts and the folds' own state first; the groups open after that paint

@@ -114,6 +114,8 @@ export const REFUSAL_REASONS = Object.freeze({
    * buttons to the page's global handler (ENGINE-CURE 3; the chair's T-3).
    */
   REROLL_FAILED: 'rerollFailed',
+  /** A section re-roll refused because the person's session has ended (the service's 401 `sign_in_required`). */
+  REROLL_SIGNED_OUT: 'rerollSignedOut',
   /**
    * A STAFF-ONLY destination reached by an account that is not staff (ODQ
    * §934.28). Not a paid gate and not an upgrade path — no tier buys it, so its

@@ -237,7 +237,7 @@ export const landing = {
     // tickCalendarLabel) — a fact, so it needs no copy key at all.
     derivedLine:   'Every change carries its cause.',
     clockLabel: 'Realm clock',
-    clockValue: 'Week {week}, Year 1',
+    clockValue: 'Week {week}, year 1',
     chronicleTitle: 'The Chronicle',
   },
 

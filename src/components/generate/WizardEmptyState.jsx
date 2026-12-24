@@ -78,7 +78,6 @@ export function WizardEmptyState({
     <div style={{ display: 'flex', flexDirection: 'column', gap: SP.xl, maxWidth: LANDING_MAX, margin: '0 auto', padding: onPaper ? 0 : `${SP.xl}px 0` }}>
       {merged ? (
         <section
-          aria-label="Forge a settlement"
           style={onPaper ? {
             maxWidth: LANDING_MAX, margin: '0 auto',
             fontFamily: sans,

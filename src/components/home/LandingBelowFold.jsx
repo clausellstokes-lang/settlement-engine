@@ -24,6 +24,7 @@ import '../../styles/wash/wash-home.css';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import Button from '../primitives/Button.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
+import AvailableAtLaunchMark from '../pricing/AvailableAtLaunchMark.jsx';
 import { purchasesOpen } from '../../lib/launchGate.js';
 import WelcomeJourneyBackdrop from './WelcomeJourneyBackdrop.jsx';
 import { fontFamily, radius } from '../../design/tokens.js';
@@ -129,7 +130,7 @@ const twoColGrid = (gap = 28) => ({ maxWidth: CONTENT_MAX, margin: `${SP.xl}px a
 // `dark` is the closer's marker alone, and it keeps the base's drawing (6fbd84e61): the round
 // pill on the dark ground, its round dot and its fading road segment. The owner struck the
 // square marker on the closer on 2026-12-09; the four stops before it keep theirs.
-function Waypoint({ pill, goldPill, dark = false, markDoors = null }) {
+function Waypoint({ pill, goldPill, dark = false, markDoors = null, atLaunch = false }) {
   return (
     // The road's line, its dot and the stop's labels are hidden from speech; the door's mark is not (the strict pass,
     // unit A, row D2: it is the one line of the stop that says the Realm is closed).
@@ -171,6 +172,9 @@ function Waypoint({ pill, goldPill, dark = false, markDoors = null }) {
           <span style={{ fontFamily: MONO, fontSize: FS['14'], lineHeight: 1.4 }}>
             <UnderDevelopmentMark doors={markDoors} ground={dark ? 'dark' : 'light'} />
           </span>
+        )}
+        {atLaunch && !purchasesOpen() && (
+          <span style={{ fontFamily: MONO, fontSize: FS['14'], lineHeight: 1.4 }}><AvailableAtLaunchMark /></span>
         )}
       </div>
     </div>
@@ -373,7 +377,7 @@ function GalleryCards({ onNavigate }) {
       : (
         // The rows' reserve holds the copy line's footprint too (unread: hidden and out of the tree's speech).
         <div data-testid="commons-awaiting-gallery" data-reserve="rows" aria-hidden="true">
-          <p style={{ ...COPY_LINE_STYLE, visibility: 'hidden' }}>{tl('commons.body')}</p>
+          {purchasesOpen() && <p style={{ ...COPY_LINE_STYLE, visibility: 'hidden' }}>{tl('commons.body')}</p>}
           <div style={{ maxWidth: CONTENT_MAX, margin: `${SP.xl}px auto 0`, minHeight: COMMONS_ROW_H }} />
         </div>
       );
@@ -396,7 +400,8 @@ function GalleryCards({ onNavigate }) {
   // draft for anyone, so over it no paragraph stands.
   return (
     <>
-    <p data-testid="commons-copy-line" style={COPY_LINE_STYLE}>{tl('commons.body')}</p>
+    {/* Importing opens with purchases, so its line waits for the same switch; the words stay in the registry. */}
+    {purchasesOpen() && <p data-testid="commons-copy-line" style={COPY_LINE_STYLE}>{tl('commons.body')}</p>}
     <div style={{
       maxWidth: CONTENT_MAX, margin: `${SP.xl}px auto 0`, display: 'grid',
       gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 18,
@@ -537,6 +542,9 @@ function TierStrip() {
         }}>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: SP.sm, marginBottom: 6, flexWrap: 'wrap' }}>
             <span style={{ fontFamily: serif_, fontSize: FS.xxl, fontWeight: 600, color: PARCH }}>{tier.name}</span>
+            {tier.name === 'Cartographer' && !purchasesOpen() && (
+              <span style={{ fontFamily: sans, fontSize: FS['14'] }}><AvailableAtLaunchMark ground="dark" /></span>
+            )}
             {/* Only the free plan carries a word here ("Free"); "Premium" and "AI" left with ruled lines 38 and 39.
                 Per-segment badge colour: the AI-channel band renders violet; a
                 'Premium' segment always renders gold; everything else follows
@@ -657,7 +665,7 @@ export default function LandingBelowFold({ isMobile, onNavigate, signedIn = fals
         // The two hairlines keep their pixel and draw nothing: the head is fog, not a line (THE FADED TAIL, above).
         style={{ ...pad, ...tail, borderTop: '1px solid transparent', borderBottom: '1px solid transparent' }}
       >
-        <Waypoint pill={tl('voice.waypoint')} />
+        <Waypoint pill={tl('voice.waypoint')} atLaunch />
         <div className={SHEET}>
           <div style={{ maxWidth: 640, margin: '0 auto', textAlign: 'center' }}>
             <h2 id="sf-voice-title" style={{ ...h2Style(isMobile), marginBottom: SP.md }}>{tl('voice.h2', { size: SAMPLE_SIZE_WORD })}</h2>
@@ -667,7 +675,8 @@ export default function LandingBelowFold({ isMobile, onNavigate, signedIn = fals
             </p>
           </div>
           <VoiceCards />
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: SP.md, marginTop: SP.xl, flexWrap: 'wrap' }}>
+          {/* Narrating opens with purchases: until then the control is not drawn. */}
+          {purchasesAreOpen && <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: SP.md, marginTop: SP.xl, flexWrap: 'wrap' }}>
             {/* ⛔ THE ASK IS A CONTROL WITH A REASON NOW (REVIEW-P F4). It used to be a
                 bare `onNavigate('generate')` that moved the reader off the landing with
                 nothing forged and nothing said; VoiceNarrateButton keeps the navigation
@@ -676,7 +685,7 @@ export default function LandingBelowFold({ isMobile, onNavigate, signedIn = fals
                 beside its sibling ForgeExactButton, which already carries this chunk's
                 store and notice imports, so this section gains no module of its own. */}
             <VoiceNarrateButton onNavigate={onNavigate} />
-          </div>
+          </div>}
         </div>
       </section>
 

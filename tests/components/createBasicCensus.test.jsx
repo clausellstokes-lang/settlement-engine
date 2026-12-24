@@ -90,7 +90,7 @@ describe("Create, Basic: the census of the form's controls (36; 42 unfolded)", (
         expect(rows).toEqual(balancedChosen(pressedRows(EXPECTED.folded.filter((r) => !isHelpRow(r)))));
         act(() => unfold(container));
         const open = census(container);
-        expect(open.length).toBe(36);
+        expect(open.length).toBe(35);
         expect(open).toEqual(balancedChosen(pressedRows(EXPECTED.unfolded.filter((r) => !isHelpRow(r)))));
       });
     }

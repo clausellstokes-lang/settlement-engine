@@ -43,13 +43,14 @@ export function ChangeModeBar({ mode, onChangeMode }) {
         variant="ghost"
         size="md"
         onClick={() => onChangeMode(null)}
-        aria-label="Forge, back to Forge"
+        aria-label="Back to Forge"
+        className="sf-wordlink"
         style={{ padding: 0, color: INK, fontWeight: 600 }}
       >
         Forge
       </Button>
       <span>·</span>
-      <span id={nameId}>Designer mode</span>
+      <span id={nameId} style={{ color: 'var(--oc-ink-strong)' }}>Designer mode</span>
       <div data-blot-set role="group" aria-labelledby={nameId} className="cr-modes-group">
         {MODE_OPTIONS.map((o) => (
           <Button

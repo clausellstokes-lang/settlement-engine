@@ -174,9 +174,9 @@ export function signInUnlocksCustomize() {
  */
 export function signInUnlocksClause() {
   const parts = [
-    signInUnlocksSizes() ? 'forge every size' : '',
+    signInUnlocksSizes() ? 'forge any size' : '',
     signInUnlocksCustomize() ? 'make your own choices' : '',
-    TIER_FACTS.free.saveLimit > 0 ? `save up to ${TIER_FACTS.free.saveLimit} drafts` : '',
+    TIER_FACTS.free.saveLimit > 0 ? `save up to ${TIER_FACTS.free.saveLimit} settlements` : '',
   ].filter(Boolean);
   return parts.length > 1 ? `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}` : parts.join('');
 }

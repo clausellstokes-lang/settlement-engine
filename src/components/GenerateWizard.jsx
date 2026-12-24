@@ -30,9 +30,10 @@ import '../styles/createForms.css';
 import { INK, MUTED, BORDER, CARD, sans, serif_, SP, FS, PAGE_MAX, CHROME, HEADER_H } from './theme.js';
 import { t } from '../copy/index.js';
 import RefusalNotice from './primitives/RefusalNotice.jsx';
-import { raisedHere, REFUSAL_SURFACES } from '../lib/refusalReasons.js';
+import { raisedHere, REFUSAL_REASONS, REFUSAL_SURFACES } from '../lib/refusalReasons.js';
 import InPlaceQuestion from './primitives/InPlaceQuestion.jsx';
 import { FORGE_FROM_BAR } from '../lib/forgeFromBar.js';
+import { anonFullAtCap } from '../lib/anonGenCounter.js';
 import { useScreenSteps, backToFirstScreen } from '../hooks/useScreenSteps.js';
 import Button from './primitives/Button.jsx';
 import { ChangeModeBar } from './generate/ChangeModeBar.jsx';
@@ -314,8 +315,10 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
 
   // THE UNSAVED-DRAFT QUESTION, IN PLACE (Q1): drawn while an exit is pending, its words letter for letter as the dialog's
   const leaveQuestion = settlement && pendingExit ? (
-    <InPlaceQuestion key={pendingExit} tone="warning" title="Leave this draft?" body="This draft is not saved and will be lost."
-      confirmLabel={pendingExit === 'back' ? 'Discard and go back' : 'Discard and start new'}
+    <InPlaceQuestion key={pendingExit} title="Leave this draft?"
+      body={`This draft is not saved and will be lost.${authTier === 'anon' && anonFullAtCap() ? ' You can forge another tomorrow.' : ''}`}
+      cancelLabel="Keep draft"
+      confirmLabel={pendingExit === 'back' ? 'Discard and go back' : 'Discard draft'}
       onConfirm={() => doExit(pendingExit)} onCancel={() => setPendingExit(null)} />
   ) : null;
 
@@ -505,7 +508,8 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
         {raisedHere(lastRefusal, REFUSAL_SURFACES.GENERATE_WIZARD) ? (
           <RefusalNotice
             refusal={lastRefusal}
-            actions={typeof onSignIn === 'function' ? (
+            // "Sign in" stands only where signing in cures the refusal
+            actions={typeof onSignIn === 'function' && (authTier === 'anon' || lastRefusal.reason === REFUSAL_REASONS.ENGINE_SIGNED_OUT_BUSY) ? (
               <Button type="button" variant="primary" size="sm" onClick={onSignIn} style={{ minHeight: 44 }}>
                 {t('auth.button.signIn')}
               </Button>
@@ -605,7 +609,7 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
           <RefusalNotice refusal={raisedHere(lastRefusal, REFUSAL_SURFACES.GENERATE_WIZARD) ? lastRefusal : null} style={{ maxWidth: PAGE_MAX, margin: '0 auto', width: '100%' }} />
           {leaveQuestion && <div style={{ maxWidth: PAGE_MAX, margin: '0 auto', width: '100%' }}>{leaveQuestion}</div>}
 
-          <Suspense fallback={<div style={{ padding: 40, textAlign: 'center', color: MUTED, fontFamily: sans }}>{`Laying out ${settlement.name || 'the dossier'}…`}</div>}>
+          <Suspense fallback={<div style={{ padding: 40, textAlign: 'center', color: MUTED, fontFamily: sans }}>Opening the settlement…</div>}>
             {/* P139 — cap the dossier body to the shared page width so it
                 doesn't sprawl edge-to-edge on wide screens; the sticky nav
                 toolbar above stays full-width.

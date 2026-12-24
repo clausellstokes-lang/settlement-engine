@@ -42,6 +42,7 @@ import {
   ANON_SIZES, SIZE_LADDER, signInUnlocksClause,
 } from '../config/tierFacts.js';
 import { TIER_ORDER, POPULATION_RANGES } from '../data/constants.js';
+import { ANON_DRAFT_TTL_MS } from '../store/persistMerge.js';
 
 // Sizes per audience. The signed-in ladder is read from config/tierFacts.js; order
 // matters, the picker renders left-to-right. A signed-out visitor gets one station.
@@ -220,7 +221,7 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false, beside = 
   // its number the counter's own cap of full forges (never typed) and its noun from the registry's two town forms. One forge
   // a day without an account (a1): after it the day is spent and the cap's block stands here, so no count of what is left
   // is ever printed.
-  const freeTodayLine = t('hero.ctaSubline', { n: DEFAULT_DAILY_FULL_CAP,
+  const freeTodayLine = t('hero.ctaSubline', { n: DEFAULT_DAILY_FULL_CAP, hours: ANON_DRAFT_TTL_MS / 3_600_000,
     towns: t(DEFAULT_DAILY_FULL_CAP === 1 ? 'hero.v2.townOne' : 'hero.v2.townMany') });
   // The note's "Sign in" is a link inside its sentence: the sentence is split round the link's place.
   const [noteBefore, noteAfter] = t('hero.note', { signin: '\u0000' }).split('\u0000');
@@ -370,7 +371,7 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false, beside = 
                 busy={generating}
                 style={mobile ? TITLE_FORGE_PHONE : TITLE_FORGE_DESK}
               >
-                {t('hero.v2.headline')}
+                {generating ? 'Forging…' : t('hero.v2.headline')}
               </Button>
             </h1>
           )}

@@ -108,11 +108,13 @@ export function census(root, opts = {}) {
  * campaigns stays a dropdown. The stored file is read as it stands.
  */
 export function pressedRows(stored) {
-  const words = { 'Allow human trafficking': 'Human trafficking', 'Allow slavery and forced labour': 'Slavery and forced labour', 'Allow torture': 'Torture', 'Allow hard-drug trade and use': 'Hard-drug trade and use' };
+  const words = { 'Allow human trafficking': 'Human trafficking', 'Allow slavery and forced labour': 'Slavery and forced labour', 'Allow hard-drug trade and use': 'Hard-drug trade and use' };
   // The second pass's words, rows 312, 344, 345 and 351: each a new word for the same control.
   const renamed = (o) => (o === 'Custom boundaries' ? 'Custom…' : o);
   const FOLDS = { '▴Resources and stress': '▴Resources and crises', '▴Exports and imports': '▴Exports' };
-  const rows = stored.map((r) => {
+  // WORDS 3: the way back says only where it leads; the choice of torture, which changed nothing that is forged, is gone.
+  const rows = stored.filter((r) => r.name !== 'Allow torture').map((r) => {
+    if (r.name === 'Forge, back to Forge') return { ...r, name: 'Back to Forge' };
     if (r.kind === 'select' && !r.name.startsWith('Campaign')) return { ...r, kind: 'choices', options: r.options.map(renamed), value: renamed(r.value) };
     if (r.name === 'Criminal' && r.valuetext) return { ...r, name: 'Crime', valuetext: r.valuetext.replace('Criminal', 'Crime') };
     if (FOLDS[r.name]) return { ...r, name: FOLDS[r.name], text: FOLDS[r.text] };

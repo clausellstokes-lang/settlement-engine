@@ -510,7 +510,7 @@ export function RealmMapCard() {
             <Chip key={i} rubric={rel.tone === 'danger'} style={{ whiteSpace: 'normal' }}>
               {/* Words, not arrow signs (no icon that is not a logo; the strict pass, part two, row R4). An incident says its
                   week: the town's weeks end on the two still bound as allies, and the incident came after. */}
-              {rel.from} and {rel.to} · {rel.type}{rel.week ? `, ${rel.week.toLowerCase()}` : ''}
+              {rel.from} and {rel.to} · {rel.type === 'trade partner' ? 'trade partners' : rel.type}{rel.week ? `, ${rel.week.toLowerCase()}` : ''}
             </Chip>
           ))}
         </div>

@@ -43,7 +43,7 @@ import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 // now; the page is mounted inside the bookmark (InRail) and each press found by its words there first (pressOf); every
 // assertion letter for letter but where a line below says otherwise.
 
-const PUBLIC_LINE = 'This page was shared before the sharing rules changed. It shows what it showed then, until you update it. Your next update hides every secret. To keep one showing, open its eye first. To keep them all, set Hide all secrets to Off.';
+const PUBLIC_LINE = 'This page was shared before the sharing rules changed. It shows what it showed then, until you update it. Your next update hides every secret. To keep one showing, open its eye first. To keep them all, set “Hide all secrets” to “Off”.';
 const PRIVATE_LINE = 'This page was shared before the sharing rules changed. It shows what it showed then, until you update it.';
 // RE-AIMED to the ruled line (row 59 of the apple pass, ruled by the chair at 12:18 UTC on 2026-12-19)
 const CHANGES = 'Your shared page does not show your latest changes.';

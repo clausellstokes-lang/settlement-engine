@@ -108,10 +108,10 @@ describe('What a choice opens stands right under its own group', () => {
     const root = draw();
     fireEvent.click(choices(group(root, 'Themes')).find((b) => b.textContent === 'Custom…'));
     const themes = () => choices(group(root, 'Themes allowed'));
-    expect(themes().map(nameOf)).toEqual(['Allow hard-drug trade and use', 'Allow human trafficking', 'Allow slavery and forced labour', 'Allow torture']);
-    expect(themes().map((b) => b.getAttribute('aria-pressed'))).toEqual(['true', 'false', 'false', 'false']);
-    fireEvent.click(themes()[2]); fireEvent.click(themes()[3]); fireEvent.click(themes()[0]);
-    expect(useStore.getState().config.contentBoundaries).toEqual({ human_trafficking: false, slavery: true, torture: true, hard_drugs: false });
-    expect(themes().map((b) => b.getAttribute('aria-pressed'))).toEqual(['false', 'false', 'true', 'true']);
+    expect(themes().map(nameOf)).toEqual(['Allow hard-drug trade and use', 'Allow human trafficking', 'Allow slavery and forced labour']);
+    expect(themes().map((b) => b.getAttribute('aria-pressed'))).toEqual(['true', 'false', 'false']);
+    fireEvent.click(themes()[2]); fireEvent.click(themes()[0]);
+    expect(useStore.getState().config.contentBoundaries).toEqual({ human_trafficking: false, slavery: true, torture: false, hard_drugs: false });
+    expect(themes().map((b) => b.getAttribute('aria-pressed'))).toEqual(['false', 'false', 'true']);
   });
 });

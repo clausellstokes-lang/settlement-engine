@@ -29,7 +29,6 @@ const DEFAULT_CONTENT_BOUNDARIES=Object.freeze({
 const CONTENT_BOUNDARY_OPTIONS=Object.freeze([
   ['human_trafficking','Human trafficking'],
   ['slavery','Slavery and forced labour'],
-  ['torture','Torture'],
   ['hard_drugs','Hard-drug trade and use'],
 ]);
 const CULTURAL_TRADITION_OPTIONS=Object.freeze(
@@ -224,7 +223,7 @@ export function NearbyResourcesPanel({config,updateConfig}){
               const ruledOut = !r.offered && !(route==='random_trade' && (!terrain || r.requires));
               return(
                 <Button key={r.key} disabled
-                  title={ruledOut?'Not available on this trade route.':'May be chosen at random'}
+                  title={ruledOut?(r.incompatibleReason||'Not available on this trade route'):'May be chosen at random'}
                   {...resChip(ruledOut?'incompatible':'random')}>
                   {resourceDisplayName(r.key)}
                 </Button>);
@@ -304,7 +303,7 @@ export default function ConfigurationPanel({ showFineTune = true } = {}){
         return (
           <div className="cr-groupbox">
             <div data-blot-each="" className="cr-chips">
-              <Button aria-pressed={on} onClick={()=>updateConfig({useCustomContent:!on})} {...crInkChip(on)}>Use my custom content</Button>
+              <Button aria-pressed={on} onClick={()=>updateConfig({useCustomContent:!on})} {...crInkChip(on)}>Use your custom content</Button>
             </div>
             <p className="sg-help-line">{customCount} item{customCount===1?'':'s'}: institutions, services, resources, trade, powers, crises and chains</p>
           </div>);
@@ -332,7 +331,8 @@ export default function ConfigurationPanel({ showFineTune = true } = {}){
         ]}>
           {config.settType==='custom'&&<div className="sg-field cr-opened">
             <p className="sg-label cr-group">Population</p>
-            <input type="number" aria-label="Population" min={10} value={config.population||1500} onChange={e=>updateConfig({population:Number(e.target.value)})}/>
+            <input type="number" aria-label="Population" min={5} value={config.population||1500} onChange={e=>updateConfig({population:Number(e.target.value)||1500})}/>
+            <p className="sg-help-line">5 or more</p>
           </div>}
         </ChoiceGroup>
       )}
@@ -345,7 +345,7 @@ export default function ConfigurationPanel({ showFineTune = true } = {}){
           ? {contentBoundaries:{...DEFAULT_CONTENT_BOUNDARIES}}
           : {}),
       })}>
-        <p className="sg-help-line">Grim allows themes of slavery, trafficking and torture.</p>
+        <p className="sg-help-line">Heroic leaves out hard drugs. Grim allows themes of slavery and trafficking.</p>
         {config.contentProfile==='custom'&&<div className="cr-opened">
           <ChoiceGroup label="Themes allowed" many options={BOUNDARY_CHOICES} chosen={key=>boundaries[key]===true}
             onPick={key=>updateConfig({contentBoundaries:{...boundaries,[key]:boundaries[key]!==true}})}/>
@@ -354,6 +354,7 @@ export default function ConfigurationPanel({ showFineTune = true } = {}){
       <ChoiceGroup label="Age" options={AGE_CHOICES} chosen={is(config.settlementAgeMode||'auto')} onPick={pick('settlementAgeMode')}>
         {config.settlementAgeMode==='custom'&&<div className="sg-field cr-opened">
           <input type="number" aria-label="Custom years" min={0} max={5000} value={config.settlementAgeYears||0} onChange={e=>updateConfig({settlementAgeYears:Number(e.target.value)})}/>
+          <p className="sg-help-line">Up to 5,000 years</p>
         </div>}
       </ChoiceGroup>
       <ChoiceGroup label="Regional threat" options={THREAT_CHOICES} chosen={is(config.monsterThreat||'random_threat')} onPick={pick('monsterThreat')}/>

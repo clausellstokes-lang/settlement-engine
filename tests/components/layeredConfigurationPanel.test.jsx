@@ -132,7 +132,7 @@ describe('LayeredConfigurationPanel — Create reorg', () => {
     expect(screen.getByTestId('configuration-panel').getAttribute('data-fine-tune')).toBe('true');
     // Deep-constraints group now leads with a keyword-first scent header (P1),
     // not the muted "Deep constraints" micro-cap.
-    expect(screen.getByText(/Institutions, services and trade/)).toBeTruthy();
+    expect(screen.getByText(/Institutions, services and exports/)).toBeTruthy();
     expect(screen.getByText('Institutions')).toBeTruthy();
     expect(screen.getByText('Services')).toBeTruthy();
     expect(screen.getByText('Exports')).toBeTruthy();
