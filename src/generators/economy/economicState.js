@@ -191,7 +191,8 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
   }
 
   // ── Toll revenue / gate tolls ──
-  if (!trulyIsolated && tradeRoute === 'crossroads') {
+  const takesTolls = defenceHome.hasTollGate || hasInst('toll', 'customs', 'gate', 'bridge'); // a toll needs somebody to take it
+  if (!trulyIsolated && tradeRoute === 'crossroads' && takesTolls) {
     incomeBuild.push({
       source: 'Toll Revenue',
       percentage: 20,
@@ -436,7 +437,7 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
       incomeBuild.push({
         source: 'Wool & Textile Trade',
         percentage: Math.max(8, Math.round(ecoInstFlags.economyOutput / 7)),
-        desc: hasNearbyResource('grazing_land')
+        desc: hasNearbyResource('grazing_land', 'alpine_pasture')
           ? WOOL_LOCAL_LINE
           : WOOL_BOUGHT_LINE,
       });
@@ -519,6 +520,12 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
           : MASONS_LINE,
       });
     }
+    const ownGoodLine = (/** @type {string} */ good) => ({
+      source: good + ' Trade',
+      percentage: Math.max(5, Math.round(ecoInstFlags.economyOutput / 12)),
+      desc: 'Revenue from locally produced ' + good.toLowerCase() + ' sold to merchants and neighbouring settlements.',
+    });
+    const earnsAlready = (/** @type {string} */ good) => incomeBuild.some((entry) => (entry.source || '').toLowerCase().includes(good.toLowerCase()));
     // Custom goods the caller has force-toggled on — one income line each.
     if (goodsToggles && Object.keys(goodsToggles).length > 0) {
       const goodTogglePattern = /_good_(.+)$/;
@@ -526,20 +533,14 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
         const match = entry[0].match(goodTogglePattern);
         if (!match || !entry[1].force || excludedHere(goodsToggles, tier, match[1])) return;
         const goodName = match[1];
-        if (
-          !hasIncomeSource(goodName) &&
-          !incomeBuild.some(function (existing) {
-            return (existing.source || '').toLowerCase().includes(goodName.toLowerCase());
-          })
-        ) {
-          incomeBuild.push({
-            source: goodName + ' Trade',
-            percentage: Math.max(5, Math.round(ecoInstFlags.economyOutput / 12)),
-            desc:
-              'Revenue from locally produced ' + goodName.toLowerCase() + ' sold to merchants and neighbouring settlements.',
-          });
-        }
+        if (!hasIncomeSource(goodName) && !earnsAlready(goodName)) incomeBuild.push(ownGoodLine(goodName));
       });
+    }
+    // The exports the maker added earn too, one line each, but for those they took out again.
+    const madeGoods = /** @type {{ exports?: unknown[], removed?: unknown[] }} */ (config.customTradeGoods || {});
+    const takenOut = new Set((madeGoods.removed || []).map((label) => String(label).toLowerCase()));
+    for (const good of (madeGoods.exports || []).map(String)) {
+      if (!takenOut.has(good.toLowerCase()) && !earnsAlready(good)) incomeBuild.push(ownGoodLine(good));
     }
   } { const work = houseOfWorkLine(tier, incomeBuild, instNamesLower, (config.stressTypes || []).includes('under_siege')); if (work) incomeBuild.push(work); } // #93 (UPKEEP-8): a small place's house of work earns too. ── Stage 3: Income normalization ──
   const incomeMultiplier = priorityToMultiplier(ecoInstFlags.economyOutput);

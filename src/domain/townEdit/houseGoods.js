@@ -194,7 +194,7 @@ function applyGood(spec, settlement, change) {
   const left = [];
   const now = labels(rec(settlement.economicState)[spec.list]);
   const thing = { kind: spec.thing, label };
-  if (spec.add && spec.thing === 'export') left.push({ thing, cause: 'not_in_income' });
+  if (spec.add && spec.thing === 'export' && !namesIt(rec(settlement.economicState).incomeSources, key)) left.push({ thing, cause: 'not_in_income' });
   if (spec.add && !now.some((l) => low(l) === key)) left.push({ thing, cause: foldedUnder(label, now) ? 'folded_under' : 'beyond_cap' });
   if (!spec.add && spec.thing === 'export' && namesIt(rec(settlement.economicState).incomeSources, key)) {
     left.push({ thing: { kind: 'part', name: 'economicState' }, cause: 'income_still_names', where: label });

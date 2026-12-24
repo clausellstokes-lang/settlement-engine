@@ -1405,6 +1405,7 @@ import { foodwaysLineOf, SOURCE_WORDS } from '../../foodways.js';
  * import and trade is not stopped (a siege has its own lines in the pool, of the ordinary trade it stopped), the posture is
  * read as the posture ladder reads a town that is no entrepôt (`exportPosture.js :: deriveExportPosture`'s other arms, over the
  * export list the page prints: none, an isolated approach, one export, or more), so the line names only the trade printed.
+ * The same holds where nothing on the page passes through: no export marked as transit, and no income from passing trade.
  * @param {string | null} key the posture pool key (`exportPosturePoolKey`)
  * @param {unknown} settlement @param {unknown} posture the derived posture (`deriveExportPosture`)
  * @returns {string | null}
@@ -1412,8 +1413,10 @@ import { foodwaysLineOf, SOURCE_WORDS } from '../../foodways.js';
 export function entrepotUnderNoImport(key, settlement, posture) {
   if (key !== 'POSTURE: entrepot' || !settlement || typeof settlement !== 'object' || tradeStoppedHere(settlement)) return key;
   const printed = tradeListsAsPrinted(/** @type {Parameters<typeof tradeListsAsPrinted>[0]} */ (settlement));
-  if (printed.imports.length > 0) return key;
   const sold = printed.exports.length;
+  const income = /** @type {{ economicState?: { incomeSources?: Array<{ source?: unknown }> } }} */ (settlement).economicState?.incomeSources || [];
+  const passesThrough = printed.exports.some((label) => /\(transit\)/i.test(String(label))) || (sold > 0 && income.some((row) => /^entrep/i.test(String(row?.source))));
+  if (printed.imports.length > 0 && passesThrough) return key;
   const p = /** @type {{ access?: unknown }} */ (posture || {});
   return sold === 0 ? 'POSTURE: none' : p.access === 'isolated' ? 'POSTURE: vulnerable' : sold === 1 ? 'POSTURE: limited' : 'POSTURE: established';
 }

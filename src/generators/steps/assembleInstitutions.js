@@ -269,10 +269,13 @@ function rowEnvironment(ctx) {
   };
 }
 
+/** Rows a place without a road never gets. They still take their draw, at no chance, so no later row's draw moves. */
+const DRAWN_THOUGH_SHUT = new Set(['Toll bridge', 'Customs house', "Carriers' guild"]);
+
 /**
  * Can this non-required catalog row roll here, and at what chance? Every gate the roll has
  * always applied, in its order, plus the registry's row guards (a stated population floor,
- * a named prerequisite). A row that cannot roll consumes no draw.
+ * a named prerequisite). A row that cannot roll consumes no draw, but for `DRAWN_THOUGH_SHUT`.
  * @param {RowEnvironment} env
  * @param {string} category @param {string} name @param {Record<string, any>} inst
  * @param {ReadonlyArray<{ name: string }>} institutions the roster so far
@@ -288,7 +291,8 @@ function rowRoll(env, category, name, inst, institutions, d) {
     const terrainOk = inst.terrainAccess && inst.terrainAccess.includes(terrainType);
     if (!routeOk && !terrainOk) return null;
   }
-  if (inst.forbiddenTradeRoutes && inst.forbiddenTradeRoutes.includes(tradeRoute)) return null;
+  const shut = Boolean(inst.forbiddenTradeRoutes && inst.forbiddenTradeRoutes.includes(tradeRoute));
+  if (shut && !DRAWN_THOUGH_SHUT.has(name)) return null;
   if (inst.terrainRequired && !inst.terrainRequired.includes(terrainType)) return null;
   // [D6 THE UNDERWAYS] geography-inconsistent-is-impossible: an institution may forbid
   // itself where a named nearby resource makes it physically impossible — the underways
@@ -316,7 +320,7 @@ function rowRoll(env, category, name, inst, institutions, d) {
   const drawn = d === 1
     ? baseChance * resourceMult > 0
     : getBaseChance(inst.baseChance, category, name, effectiveConfig, neighbour, goodsToggles) * resourceMult > 0;
-  return { baseChance, resourceMult, p: Math.min(1, baseChance * resourceMult), drawn };
+  return { baseChance: shut ? 0 : baseChance, resourceMult, p: shut ? 0 : Math.min(1, baseChance * resourceMult), drawn };
 }
 
 /**

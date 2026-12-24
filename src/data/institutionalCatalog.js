@@ -406,7 +406,7 @@ export const INSTITUTION_FAMILIES = Object.freeze([
       shared: { face: 'the carriers\' master', priorityCategory: 'economy' },
       at: {
         village: { name: "Carriers' hiring hall", baseChance: 0.3, forbiddenTradeRoutes: ['isolated', 'port', 'river'], desc: 'A yard where carters, teamsters, and pack-animal drivers can be hired for the road. Returning drivers share road conditions and bandit reports over a cup of ale. Transactional, not institutional.', tags: ['transport', 'trade'] },
-        town: { name: "Carriers' guild", baseChance: 0.65, desc: 'A guild of professional carters, teamsters, and pack-animal drivers who move goods overland for hire. They know every road, every toll, every seasonal closure, and they charge accordingly.', tags: ['transport', 'trade', 'guild'] },
+        town: { name: "Carriers' guild", baseChance: 0.65, forbiddenTradeRoutes: ['isolated'], desc: 'A guild of professional carters, teamsters, and pack-animal drivers who move goods overland for hire. They know every road, every toll, every seasonal closure, and they charge accordingly.', tags: ['transport', 'trade', 'guild'] },
       },
       ceiling: { tier: 'town', reason: 'City haulage is bonded through the caravan masters.' },
       successor: "Caravan masters' exchange",
@@ -499,7 +499,7 @@ export const INSTITUTION_FAMILIES = Object.freeze([
       },
     },
     {
-      shared: { front: 'prime', name: 'Toll bridge', face: 'the toll-keeper', desc: 'A bridge with a toll house. The keeper collects passage fees and performs basic maintenance. Minor but steady revenue.', tags: ['trade'], priorityCategory: 'government' },
+      shared: { front: 'prime', name: 'Toll bridge', face: 'the toll-keeper', forbiddenTradeRoutes: ['isolated'], desc: 'A bridge with a toll house. The keeper collects passage fees and performs basic maintenance. Minor but steady revenue.', tags: ['trade'], priorityCategory: 'government' },
       at: {
         village: { baseChance: 0.2 },
         town: { baseChance: 0.3 },
@@ -508,7 +508,7 @@ export const INSTITUTION_FAMILIES = Object.freeze([
       },
     },
     {
-      shared: { name: 'Customs house', face: 'the customs collector', desc: 'Levies duties on goods entering and leaving via the port or main roads. Run by royal or municipal officials.', tags: ['law_enforcement'], priorityCategory: 'government' },
+      shared: { name: 'Customs house', face: 'the customs collector', forbiddenTradeRoutes: ['isolated'], desc: 'Levies duties on goods entering and leaving via the port or main roads. Run by royal or municipal officials.', tags: ['law_enforcement'], priorityCategory: 'government' },
       at: {
         town: { baseChance: 0.35 },
         city: { baseChance: 0.55 },
