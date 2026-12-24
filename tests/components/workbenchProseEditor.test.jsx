@@ -95,8 +95,8 @@ const DOCK_OWNER_KEY = 'draft:town.bridgeford';
 
 /**
  * The minimum state under which ChangeDock actually renders: one un-reverted
- * queued edit (drives the PendingChangesBar half) and one applied receipt with a
- * snapshot undo token (drives the recent-results half). Shared verbatim by the
+ * queued edit (drives the PendingChangesBar half) and one applied receipt
+ * (drives the recent-results half). Shared verbatim by the
  * free and premium Dock cases so the only difference between them is the tier.
  */
 const DOCK_SEED = {
@@ -112,9 +112,7 @@ const DOCK_SEED = {
     intentId: 'intent-dock-1',
     status: 'applied',
     ownerRef: { id: DOCK_OWNER_KEY },
-    undoToken: { kind: 'snapshot', snapshotId: 'snap-1', saveId: null },
   }],
-  revertToSnapshot: vi.fn(),
 };
 
 afterEach(() => cleanup());

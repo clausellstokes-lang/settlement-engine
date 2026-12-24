@@ -298,7 +298,6 @@ describe('SettlementsPanel — the sample fork binds the row it just created', (
     state.settlement = null;
     state.draftOrigin = null;
     state.activeSaveId = null;
-    state.draftVersionHistory = [];
     state.generateSettlement = vi.fn(async () => {
       state.settlement = forkedWorld;
       return forkedWorld;

@@ -9,9 +9,12 @@ The page "Versions": its choices, its bookmark, a version's preview, Restore, Un
   `src/styles/organicVersions.css`. The dossier asks for the list each time the page is opened; a row's copy is read at "Preview" alone.
 - C. The preview at `/settlements/:id/version`: `versionPreview.js`, `VersionPreview.jsx`, `src/components/settlementDetail/useVersionPage.js`. A reload or a typed address opens the page
   Versions.
-- F (in part). The Guide's words on versions, Undo and the way back.
+- F. The Guide's words on versions, Undo and the way back; with E the line about earlier versions under "Load data file".
 - D. Restore, Undo, Redo: `src/domain/versions/{layVersion,wholeState}.js` (one laying: the preview draws it, Restore writes it), `src/store/wholeStateWrite.js` (the one road),
   `src/lib/saveRestoreState.js`, `src/store/{lastChange,lineAfter}.js`, `src/components/lastChange/takeBack.js`.
+- E. What the old snapshots leave: the store takes none, holds none, prints none and goes back to none (`src/store/settlementVersionHistoryActions.js` is gone, and with it the
+  automatic snapshot before each commit). A file of the account carries none out, and one that holds some comes in without them, with the notice that is there today. The search inside a
+  settlement stands behind the door of the page's own pages, so nothing can be queued from it.
 
 ## THE FACE OF PastDossier (for CHRONICLE)
 
@@ -36,6 +39,26 @@ The page "Versions": its choices, its bookmark, a version's preview, Restore, Un
 - tests/lint/oneList.register.json: two ordered sentences ending in a later act have their rows ("trying again at once fails"); eleven cured lines left it, and its ceiling falls 44 to 35.
 - New: tests/domain/versions/layVersion.test.js, tests/store/wholeStateWrite.test.js, tests/components/versionPreview.test.jsx, tests/lint/pastPageLiveReads.walker.test.js.
 
+- E, each file rewritten to the new form, and what holds its promise now:
+  - tests/store/versionHistory.test.js (going back brings the whole settlement, what is reckoned from it reckoned again, and can itself be undone): by the new road's own rows.
+  - tests/store/{draftTimelineTransfer,importedSnapshotSeeds,importPlantedSeedWalk,accountImportSlice}.test.js, tests/lib/{accountImport,editTravel,exportCarriesNoSeed}.test.js (no seed, no
+    edit state and no foreign name travels inside a snapshot): no snapshot travels at all, in or out; the other carriers are asked as before.
+  - tests/lib/{saves.smoke,saves.metaProjection}.test.js: a row is written and listed without the old column's content; a row kept on this device from before lists none either.
+  - tests/store/{actionEnvelope,operations,settlementSlice,wizardSaveBinding,editProseQueueSpine,factionRenameConvergence,lifecycleRoundTrip,advanceEpochForkSemantics,
+    aiDataOutboxConvergence}.test.js, tests/store/changeLogWriter.test.jsx (one case), tests/joins/userRouteProvenance.test.js: the same questions without the snapshot a commit took;
+    the way back is the restore of a version and "Undo".
+  - tests/store/advertisedUndoArming.walker.test.js: no operation names a snapshot as its way back; the arm for that kind now holds that no writer of it is left.
+  - tests/lint/snapshotPromotion.census.walker.test.js: the row of the old writer is out; a new arm: the one writer left is the new road's.
+  - tests/domain/townMapEdits.test.js: a version laid back carries the map's own edits. tests/build/versionDiffLazy.test.js: the preview and the write stay out of the first page.
+  - tests/components/{settlementWorkbench,settlementWorkbenchMount,pendingEditSingleRevert,receiptPrintsNoSeed,workbenchProseEditor,onePassFailureLines,settlementsPanelLibraryLoad}: a
+    batch tells its results and offers no undo of its own; the one "Undo" is the bookmark's (tests/ui/undoLine.test.jsx).
+  - tests/components/dossierPhoneFloorAllViews.test.jsx (the page Versions prints two lines more), tests/components/phoneChromeFloor.census.test.js (three counts fall by two),
+    tests/ui/compendiumGrammar.test.jsx (two operations fewer, so eight counts of its search).
+  - e2e/{phone-reads,phone-reads-pages}.spec.js: "Restore" stands among the words that a phone does not offer.
+  - New: a case in tests/ui/townPagesPersonQuill.test.jsx, that nothing is queued from the search's results.
+- docs/implementation/PACKET_MANIFEST.json: two landed rows of EM-B3e name old case titles and are red until the join: the commit hook checks the whole manifest, and one row that was red
+  before (EM-P0, `src/generators/power/conflicts.js`) stops every commit that touches it. The rows' `retiredBy` stands in `AT-THE-JOIN-PACKETS.patch`.
+
 ## PROVED ON TABLES' FUNCTIONS (265 and 266, the hosted chain, not committed here: `AT-THE-JOIN.md` says where they go)
 
 - Take a snapshot, name it, list it, read its copy, restore it, Undo, Redo: the record, the own words and the narration letter for letter; the time read is the time sent.
@@ -49,6 +72,10 @@ The page "Versions": its choices, its bookmark, a version's preview, Restore, Un
 - A library on this device alone keeps no versions: the empty list and no "Take a snapshot". The flag `versionHistory` still closes the page.
 - A preview never says who changed it since: the names of the maker's other settlements are today's.
 - The narration of a state is drawn where its maker read it then (`narrativeMode` narrated). The preview has no switch between the two texts.
+
+- `commitPendingEdits` advertises no way back of its own: the snapshot it named is no longer taken.
+- New rows are still made with an empty `versionHistory`, and the checks of an admitted row still know the old column: both go with the column itself.
+- A file's earlier versions are left out whole, with the notice of today; the settlement itself comes in as before.
 
 ## RED BEFORE THIS LANE, compared file by file with the untouched tree (same cases, same number)
 

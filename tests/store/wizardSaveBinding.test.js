@@ -35,7 +35,6 @@ import { staffUnlocksPaidFeatures } from '../../src/lib/staffEntitlements.js';
 function makeStore(initial = {}) {
   return create(immer(() => ({
     activeSaveId: null,
-    draftVersionHistory: [],
     savedSettlements: [],
     ...initial,
   })));

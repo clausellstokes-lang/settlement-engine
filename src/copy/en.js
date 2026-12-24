@@ -1243,8 +1243,6 @@ export const en = Object.freeze({
     avatarRemoveSignIn:  'Sign in to change the profile image.',
     avatarRemoveFail:    'The profile image was not removed. Try again.',
     notesSaveFail:       'Those notes were not saved. Your text is still here. Try again.',
-    snapshotRestoreFail: 'The settlement was not restored. Try again.',
-    snapshotRecordFail: 'The snapshot was not taken. Try again.',
     timelineUndoBlocked: 'The last event cannot be undone.',
     timelineUndoUnavailable: 'There is nothing to undo.',
     customContentSampleFail: 'The sample settlement could not be forged. Try again.',

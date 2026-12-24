@@ -54,8 +54,7 @@ import { validateNpcFacet } from './npc/npcFacetContract.js';
  *   attempt: number,
  *   baseRevision: string|null,
  *   sourceFingerprint: string|null,
- *   domainReceipt: unknown,
- *   undoToken: unknown
+ *   domainReceipt: unknown
  * }} PendingEditReceipt
  */
 /**
@@ -904,6 +903,5 @@ export function makePendingEditReceipt(intent, result, attempt) {
       ? null
       : String(intent.sourceFingerprint),
     domainReceipt: result.receipt || null,
-    undoToken: result.undoToken || null,
   });
 }

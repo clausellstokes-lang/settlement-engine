@@ -225,8 +225,7 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
         // being an UNBOUND draft. Everything keyed to the active save then read
         // the wrong answer about it — the exit dialog calls a saved world
         // unsaved, the AI lifecycle's `activeSaveId === saveId` guards never
-        // match the row, the durable-purchase rung does not advance, and a draft
-        // timeline made before the fork is never handed over to the new row.
+        // match the row, and the durable-purchase rung does not advance.
         //
         // `setActiveSaveId` → `bindActiveSaveId` also CLAIMS the world for the
         // account (claimSettlementForAccount), which matters on the anonymous
@@ -234,10 +233,6 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
         // signs in mid-generation reaches here with `draftOrigin` already
         // 'account' from the generate action, and the claim keeps the two
         // writers agreeing rather than depending on which ran last.
-        //
-        // No try/catch shape changes around it: `bindActiveSaveId` swallows its
-        // own persist rejection and reports it, so the promise it returns cannot
-        // reject and the discarded return value is not a leak.
         endedAction('save', 'done'); createdAfter(useStore.getState, newSaveId, 'sample', minted, sample.name); if (typeof setActiveSaveId === 'function') setActiveSaveId(newSaveId);
         // (31): the Library's own read, so the saved row reaches the store without leaving the page (store/freshSaveListRead.js).
         import('../store/freshSaveListRead.js').then(({ readListAfterFreshSave }) => readListAfterFreshSave(newSaveId)).catch(() => {});

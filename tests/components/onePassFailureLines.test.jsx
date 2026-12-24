@@ -8,6 +8,7 @@ import { refusalLine } from '../../src/copy/townPages.js';
 import { PAGE_WORDS } from '../../src/components/editKit/EditingPage.jsx';
 import { toFriendlyAiError } from '../../src/components/dossier/DossierAiConfirms.jsx';
 import { t } from '../../src/copy/index.js';
+import { VERSION_REFUSALS } from '../../src/copy/versions.js';
 
 describe('a settlement page\'s failure lines, in the approved form', () => {
   it('F1, F2: the town pages\' save and change', () => {
@@ -24,9 +25,10 @@ describe('a settlement page\'s failure lines, in the approved form', () => {
   it('F5: the notes', () => {
     expect(t('errors.notesSaveFail')).toBe('Those notes were not saved. Your text is still here. Try again.');
   });
-  it('F6, F7: the snapshots', () => {
-    expect(t('errors.snapshotRestoreFail')).toBe('The settlement was not restored. Try again.');
-    expect(t('errors.snapshotRecordFail')).toBe('The snapshot was not taken. Try again.');
+  // RE-AIMED (VERSIONS, 2026-12-24): the same two failures, in the new page's words
+  it('F6, F7: a version not restored, a snapshot not taken', () => {
+    expect(VERSION_REFUSALS.not_restored).toBe('The settlement wasn\u2019t restored. Try again.');
+    expect(VERSION_REFUSALS.not_taken).toBe('The snapshot wasn\u2019t taken. Try again.');
   });
   it('F8: a section\'s reroll', () => {
     expect(t('refusals.rerollFailed.body')).toBe('The settlement is unchanged. Try again.');

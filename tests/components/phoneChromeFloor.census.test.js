@@ -403,7 +403,7 @@ const ROUTE_BASELINE = Object.freeze({
   // 2026-12-06, SITE-DEFECTS B (the sixteenth chair's ruling): the first-visit teaching cards' file
   // (dossier/FirstDossierCallouts.jsx, row T) left the tree with its one `chromeFontSize(FS.micro, mobile)` site:
   // `floored` -1 on the three, 625 -> 624, 870 -> 869, 670 -> 669; `bare` unmoved; re-measured by this census.
-  '/forge':                 { roots: 1, files: 162, floored: 203, ruled: 3, bare: 97, owner: 'lane 28 — the create page + the tier picker' }, // 240 -> 203 (RUN 2, 2026-12-22); 292 -> 240 (FIX 1, re-banked on join 27: fell, no file collapsed and no bare rose)
+  '/forge':                 { roots: 1, files: 162, floored: 201, ruled: 3, bare: 97, owner: 'lane 28 — the create page + the tier picker' }, // 203 -> 201 (VERSIONS, 2026-12-24: the workbench's own undo left); 240 -> 203 (RUN 2, 2026-12-22); 292 -> 240 (FIX 1, re-banked on join 27: fell, no file collapsed and no bare rose)
   // /home ruled 4 -> 2 (SITE-PAGE LANDING 3, 2026-12-08): the landing stopped drawing the shared StateBadge and Badge.
   // /home floored 8 -> 7 (the same seat, step 6): the hero's scroll cue (desk only) is set at 14, no longer floored.
   '/home':                  { roots: 1, files: 19, floored: 5, ruled: 1, bare: 19, owner: 'lane 28 — the landing' },
@@ -478,7 +478,7 @@ const ROUTE_BASELINE = Object.freeze({
   // 2026-12-02, JOIN B (rulings JB-3 and the start file: re-measured ONCE on the final joined tree, never summed): 124e's
   // refusal sentence under the library's Edit Names field (124e-19, SettlementDetailEditNames.jsx) +1 and 124d's own +1 —
   // `floored` 866 -> 868 (each point's own tip reads 867 against the line's 866); `bare` holds at 0.
-  '/settlements':           { roots: 1, files: 206, floored: 293, ruled: 3, bare: 0 }, // 348 -> 293 (RUN 2, 2026-12-22); 480 -> 348 (FIX 1, re-banked on join 27: fell, no file collapsed and no bare rose);  481 -> 480: the Library detail's line under "Apply Saved Configuration & Regenerate" left with its button (CURES AFTER 11, C5; the owner, 2026-12-19)
+  '/settlements':           { roots: 1, files: 206, floored: 291, ruled: 3, bare: 0 }, // 293 -> 291 (VERSIONS, 2026-12-24: the workbench's own undo left); 348 -> 293 (RUN 2, 2026-12-22); 480 -> 348 (FIX 1, re-banked on join 27: fell, no file collapsed and no bare rose);  481 -> 480: the Library detail's line under "Apply Saved Configuration & Regenerate" left with its button (CURES AFTER 11, C5; the owner, 2026-12-19)
   // /compendium files 51 -> 50 with the same T6 cut: the size grid's one helper module left the
   // compendium's import closure when ConfigurationPanel stopped importing it; floored 211 -> 206.
   // floored 208 -> 206 (2026-11-10, COMPENDIUM-HUB H1, the owner's word "Rather than a horizontal
@@ -525,7 +525,7 @@ const ROUTE_BASELINE = Object.freeze({
   // unmoved; re-measured by this census at the build's tip.
   // 2026-11-20, PAGE-4's merge of CARD (-2) and MAGIC (+1): 666 -> 665, re-measured by this census at the merged tree.
   // 2026-11-20, PAGE-4's merge of OUTPUT (-1, its Output chip): 665 -> 664, re-measured by this census at the merged tree.
-  '/gallery':               { roots: 1, files: 151, floored: 220, ruled: 1, bare: 0 }, // 262 -> 220 (RUN 2, 2026-12-22); 279 -> 262 and 3 -> 1 (NEW WORDS 3, rows 140, 176 and 194: the Gallery's boxed notices and strips gone); 329 -> 279 (FIX 1, re-banked on join 27: fell, no file collapsed and no bare rose)
+  '/gallery':               { roots: 1, files: 151, floored: 218, ruled: 1, bare: 0 }, // 220 -> 218 (VERSIONS, 2026-12-24: the workbench's own undo left); 262 -> 220 (RUN 2, 2026-12-22); 279 -> 262 and 3 -> 1 (NEW WORDS 3, rows 140, 176 and 194: the Gallery's boxed notices and strips gone); 329 -> 279 (FIX 1, re-banked on join 27: fell, no file collapsed and no bare rose)
   // SITE-PAGE FOUNDERS 2 (2026-12-08): the Hall set in the site grammar; the page, its covenant, its rows and its
   // letterbox leave the phone-scale helpers for the grammar's stylesheet and the Hall's own: floored 8 -> 5.
   // NEW WORDS 2, row 29 (2026-12-22): the plate that unfolds takes the roll's own classes and 14 px lines, so its three
@@ -604,7 +604,7 @@ const ROUTE_BASELINE = Object.freeze({
   // (shell) floored 128 -> 135 (W2-SURVEYOR, the chair's ruling: the Interview keeps a way in
   // BY PHRASE, so the door mounts InterviewPanel again and its SEVEN floored sites return; the
   // U1 note's "eight" counted the shell's retired route hint with them). `bare` holds.
-  '(shell)':                { roots: 1, files: 328, floored: 305, ruled: 3, bare: 0 }, // 107 -> 305 and ruled 2 -> 3 (CHRONICLE 2, 2026-12-24): the frame hands the Chronicle the reader of the dossier's pages, which draws them where nobody sees them; no new line of the shell's own. 108 -> 107 (MESSAGES 2, 2026-12-23: the red circle of the unread number is gone, its sized line with it). 127 -> 108 (RUN 2, 2026-12-22); 130 -> 127 (FIX 1, re-banked on join 27: fell, no file collapsed and no bare rose)
+  '(shell)':                { roots: 1, files: 328, floored: 303, ruled: 3, bare: 0 }, // 305 -> 303 (the merge of VERSIONS, 2026-12-24: the workbench's own undo left); 107 -> 305 and ruled 2 -> 3 (CHRONICLE 2, 2026-12-24): the frame hands the Chronicle the reader of the dossier's pages, which draws them where nobody sees them; no new line of the shell's own. 108 -> 107 (MESSAGES 2, 2026-12-23: the red circle of the unread number is gone, its sized line with it). 127 -> 108 (RUN 2, 2026-12-22); 130 -> 127 (FIX 1, re-banked on join 27: fell, no file collapsed and no bare rose)
 });
 
 /**

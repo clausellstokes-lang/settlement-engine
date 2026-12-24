@@ -358,10 +358,8 @@ export function canonizeSavedSettlementImpl(get, set, id) {
  * writer needs the OLD name for its receipt.
  *
  * DELIBERATELY DEFERRED — documented, not a bug to re-find. UNDO IS
- * SINGLE-SAVE. When this rename is committed through the pending-edits queue,
- * the Change Dock's snapshot undo (revertToSnapshot, settlementSlice) reads ONE
- * save's versionHistory and restores ONE settlement. The neighbour rows this
- * function rewrote keep the NEW name after that undo, and the compensating
+ * SINGLE-SAVE. A restored version (store/wholeStateWrite.js) lays ONE
+ * settlement. The neighbour rows this function rewrote keep the NEW name after that undo, and the compensating
  * action is to rename back. Widening undo to span saves means a cross-save
  * snapshot, which is a persistence-shape change and owner-gated. This is not a
  * regression: the library lane cascaded to neighbours with no undo at all, so

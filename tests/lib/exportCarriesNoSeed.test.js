@@ -133,7 +133,7 @@ describe('the Library\'s "Export JSON" carries no seed', () => {
 });
 
 describe('the owner\'s own export still re-imports as it did', () => {
-  it('the file is admitted as before, and each settlement entry prepares to the same record (since 129-S10 the import drops a snapshot\'s seed itself)', async () => {
+  it('the file is admitted as before, and each settlement entry prepares to the same record (no kept version is in it, and the import brings none in)', async () => {
     await ensureNormalizeLoaded();
     const [{ json }] = planAccountExportDownloads(accountState());
     const admitted = validateAccountImport(json);
@@ -148,10 +148,11 @@ describe('the owner\'s own export still re-imports as it did', () => {
       const fromLine = prepareSettlementEntry(lineEntry, meta);
       const fromCut = prepareSettlementEntry(cutEntry, meta);
       expect(fromLine.ok && fromCut.ok).toBe(true);
-      // Until 129-S10 one difference was named here: a history snapshot brought the seed back
-      // in from the line's file. The import now drops a snapshot's seed itself, so the line's
-      // file and the cut's prepare to the SAME record.
-      expect(fromCut).toEqual(fromLine);
+      // RE-AIMED (VERSIONS, 2026-12-24): the line's file held an earlier version and the cut's holds none; the import brings
+      // none in, so both prepare to the SAME record, and only the first is told that something was left out.
+      expect(Object.hasOwn(cutEntry, 'versionHistory')).toBe(false);
+      expect(fromCut.entry).toEqual(fromLine.entry);
+      expect([fromCut.restoreNotices, (fromLine.restoreNotices || []).length]).toEqual([undefined, restoreLifecycle ? 1 : 0]);
       expect(JSON.stringify(fromLine).includes(TOWN_SEED), 'the line\'s file re-imports with no seed either').toBe(false);
       expect(JSON.stringify(fromCut).includes(TOWN_SEED), 'the re-imported record carries the seed').toBe(false);
       // and the live settlement was seedless on BOTH roads (the import's own drop).
