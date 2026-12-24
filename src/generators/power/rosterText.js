@@ -80,9 +80,10 @@ const NO_STANDING = Object.freeze({ standing: '', rank: -1 });
  * A power whose description does not end in the old sentence (another step rewrote it) is left as it is. Returns the same object where nothing moves.
  * @template {{ factions?: Array<Record<string, any>> }} P
  * @param {P} powerStructure the final roster @param {RosterSeat[]} annotated @param {{ body: string }} force
+ * @param {unknown} [writtenOn] the relation rows the old sentences were written on, where those are not the roster's own
  * @returns {P}
  */
-export function settleStandingToRoster(powerStructure, annotated, force) {
+export function settleStandingToRoster(powerStructure, annotated, force, writtenOn = /** @type {{ factionRelationships?: unknown }} */ (powerStructure)?.factionRelationships) {
   const factions = Array.isArray(powerStructure?.factions) ? powerStructure.factions : null;
   if (!factions || !annotated.length) return powerStructure;
   const finalRoster = standingRosterOf(factions);
@@ -90,7 +91,7 @@ export function settleStandingToRoster(powerStructure, annotated, force) {
   const after = standingsOf(finalRoster, force, { publicLegitimacy: /** @type {{ publicLegitimacy?: unknown }} */ (powerStructure)?.publicLegitimacy, factionRelationships: /** @type {{ factionRelationships?: unknown }} */ (powerStructure)?.factionRelationships }); // 13G (N97): the AFTER read carries the record's rows (the tie read bought at the coherence seam), the BEFORE read the power step's
   const seated = Boolean(/** @type {{ seat?: unknown }} */ (powerStructure)?.seat);
   let moved = false;
-  const beside = seated ? standingsOf(annotated, force, { publicLegitimacy: /** @type {{ publicLegitimacy?: unknown }} */ (powerStructure).publicLegitimacy, factionRelationships: /** @type {{ factionRelationships?: unknown }} */ (powerStructure).factionRelationships }) : before; // the old list read beside the record's relation rows, as an earlier settle read it
+  const beside = seated ? standingsOf(annotated, force, { publicLegitimacy: /** @type {{ publicLegitimacy?: unknown }} */ (powerStructure).publicLegitimacy, factionRelationships: writtenOn }) : before; // the old list read beside the record's relation rows, as an earlier settle read it
   const next = factions.map((f) => {
     const name = String(f?.faction || '');
     // COHERENCE-POWERS-7 (#291): a density-law rival is minted as a copy of its host, its host's standing sentence included;

@@ -26,6 +26,7 @@ import { faithStoryTold, wartimeGoesWell } from '../stressNarrative.js';
 import { conflictAtFinalPowers } from './churchCourtLine.js';
 import { governanceLabelRosterOf } from './governanceLabelRoster.js';
 import { buildGovernanceLabels } from './governanceNarrative.js';
+import { settleStandingToRoster, standingForceOf, standingRosterOf } from './rosterText.js';
 import { stabilityAsItStands } from './stabilityUnderLegitimacy.js';
 
 /** @typedef {Record<string, any>} Rec */
@@ -45,7 +46,10 @@ export function tiesOf(s) {
   const ps = s.powerStructure;
   const houses = liveInstitutions(s);
   const flags = getInstFlags(s.config || {}, houses);
-  const powers = rowsOf(s).map((row) => { const found = FOUND_BY[String(powerOfRow(row))]; return found ? { ...row, category: found } : row; });
+  const powers = rowsOf(s).map((row) => {
+    const found = FOUND_BY[String(powerOfRow(row))];
+    return found ? { ...row, category: found } : row;
+  });
   const rows = computeFactionRelationships(powers, s.tier,
     { ...flags.inst, economyOutput: flags.economyOutput, safetyRatio: flags.militaryEffective / Math.max(8, flags.criminalEffective) },
     ps.publicLegitimacy ?? {}, activeCrisisTypes(s), defenseFactsOf({ institutions: houses }), courtHoldersOf({ institutions: houses }).length > 0, s.config);
@@ -89,7 +93,8 @@ function labelsOf(s, ties) {
   const word = stabilityAsItStands(stability, { ...ps, factionRelationships: ties });
   if (typeof recentConflict !== 'string') return { stability: word, recentConflict };
   const opts = { facts: () => factsOf(s), poolId: 'powerSiblings:CRISIS_BODY_SIBLINGS', surface: 'power', drawKind: /** @type {const} */ ('T') };
-  const said = conflictAtFinalPowers(String(levySaid(s, recentConflict, ties)), ps).split(/(?<=[.!?])(\s+)/).map((part) => resolveSibling(part, CRISIS_BODY_SIBLINGS, opts)).join('');
+  const told = String(levySaid(s, recentConflict, ties));
+  const said = conflictAtFinalPowers(told, ps).split(/(?<=[.!?])(\s+)/).map((part) => resolveSibling(part, CRISIS_BODY_SIBLINGS, opts)).join('');
   return { stability: word, recentConflict: pricedText(atItsSize(said, s.tier), s) };
 }
 
@@ -108,6 +113,7 @@ export function powersAtTheEnd(s, { held = false } = {}) {
   const ps = s.powerStructure;
   if (held || !keepsTies(s)) return withConflictRelations(ps, s.conflicts);
   const ties = tiesOf(s);
-  const next = { ...ps, factionRelationships: ties };
+  // a card's word on arrests follows the ties as they are now: a ruler or a force the criminals have bought since the words were written hunts nobody
+  const next = settleStandingToRoster({ ...ps, factionRelationships: ties }, standingRosterOf(ps.factions), standingForceOf(s.institutions), ps.factionRelationships);
   return { ...next, stability: stabilityAsItStands(ps.stability, next), recentConflict: atItsSize(levySaid(s, ps.recentConflict, ties), s.tier) };
 }

@@ -19,7 +19,9 @@ import { INSTITUTION_FAMILIES, catalogIdForName, familyNamesByTier } from '../..
 import { TAG } from '../../data/entityTags.js';
 import { magicPractitioners } from '../../domain/magicReliance.js';
 import { rulingChainOf } from '../../domain/dossier/powerStrata.js'; // FAITH-CURE AR-13: the Power tab's "Seat held by" row, read once
-import { HOLDER_LINES } from './seatedRoster.js'; import { rowOfKind } from '../../domain/seat/majorPowers.js'; import { MERCHANTS_OF_LITTLE_WEIGHT_LARGE } from './militaryForceLine.js'; // FAITH-CURE AR-13c: two "little say" lines written outside this table
+import { HOLDER_LINES } from './seatedRoster.js';
+import { rowOfKind } from '../../domain/seat/majorPowers.js';
+import { MERCHANTS_OF_LITTLE_WEIGHT_LARGE } from './militaryForceLine.js'; // FAITH-CURE AR-13c: two "little say" lines written outside this table
 import { FACTION_DESC_SIBLINGS, TRADERS_UNDER_SIEGE } from '../../data/powerSiblings.js'; // FAITH-CURE AR-13c (its own line: F31, no packed lines)
 import { CLERGY_AT_MARGINS, CLERGY_WITH_WEIGHT, LABEL_RANK, settleClergyToFinalRoster } from '../../domain/factions/clergyLines.js'; // ENGINE-CURE 20: moved to a leaf
 export { settleClergyToFinalRoster };

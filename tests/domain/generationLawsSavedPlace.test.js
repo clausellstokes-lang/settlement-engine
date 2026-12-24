@@ -66,6 +66,11 @@ import { GENERATION_LAWS as TREE_LAWS } from '../../src/domain/density/densityCr
 /** The gallery's network door (`gallery.js :: fetchDossierForImport`'s RPC), answered here only while `open`. */
 const door = vi.hoisted(() => ({ open: false, rows: /** @type {Record<string, any>} */ ({}) }));
 
+// A press that deals the people or the past anew draws a fresh seed. The powers follow both now, so two walks are compared on the same fresh seeds.
+const fresh = vi.hoisted(() => ({ n: 0 }));
+vi.mock('../../src/kernel/prng.js', async (importOriginal) => ({
+  ...(/** @type {any} */ (await importOriginal())), generateSeed: () => `saved-place-fresh-${(fresh.n += 1)}`,
+}));
 vi.mock('../../src/lib/saves.js', () => ({
   saves: {
     update: vi.fn(() => Promise.resolve()),
@@ -441,6 +446,7 @@ async function importsOf(G, world, slug) {
  * world (or bare config) by label, in order, and each live step's positive control.
  */
 async function walk(G, row, formConfig, slug) {
+  fresh.n = 0;
   /** @type {Array<[string, any]>} */
   const steps = [];
   const saved = JSON.parse(JSON.stringify(row));
@@ -704,10 +710,20 @@ describe('SAVED-PLACE: a saved place keeps every generation law it was born unde
         expect(lit[name], `${label}: ${name} reads the lit place as the dark one`).not.toEqual(dark[name]);
       }
     }
-    // The re-derive re-ran the place UNDER ITS OWN LAWS: the lit birth's own readings, but for the one newcomer.
-    const withoutNewcomer = { ...run.rederived, npcs: run.rederived.npcs.filter((npc) => npc.id !== run.newcomer) };
-    expect(withoutNewcomer.npcs.length, 'the newcomer is not on the re-derived record').toBe(run.rederived.npcs.length - 1);
-    expect(movesOf(LIT, withoutNewcomer)).toEqual(movesOf(LIT, LIT_BORN));
+    // The re-derive re-ran the place UNDER ITS OWN LAWS: the lit birth's own readings, but for the one newcomer. Taken whole on the place as it was born.
+    const without = (world, newcomer) => ({ ...world, npcs: world.npcs.filter((npc) => npc.id !== newcomer) });
+    const asBorn = await rederiveByTick(LIT, openSave(LIT, JSON.parse(JSON.stringify(rowOf(LIT_BORN, 'save-lit-as-born'))), DARK_BORN._config), 'Wenna');
+    expect(asBorn.ran, 'the re-derive of the place as born did not run').toBe(true);
+    expect(without(asBorn.world, asBorn.newcomer).npcs.length, 'the newcomer is not on the re-derived record').toBe(asBorn.world.npcs.length - 1);
+    expect(movesOf(LIT, without(asBorn.world, asBorn.newcomer))).toEqual(movesOf(LIT, LIT_BORN));
+    // In the walk the people and the past had been dealt anew before it: a power's share, the government's standing and who contends follow both, so there
+    // every other reading is the birth's.
+    const heldWhole = (w) => {
+      const { density, seat, fortune: { legitimacy: _standing, ...fortune }, ...rest } = movesOf(LIT, w);
+      return { ...rest, fortune, named: density.named, powers: density.factionPower.map(([name]) => name).sort(), holder: seat.holder[0] };
+    };
+    expect(run.rederived.npcs.length, 'the walk\'s newcomer').toBe(LIT_BORN.npcs.length + 1);
+    expect(heldWhole(without(run.rederived, run.newcomer))).toEqual(heldWhole(LIT_BORN));
   }, LONG);
 
   // ── (d) BIRTHS ─────────────────────────────────────────────────────────────────────────────────────────────────

@@ -14,7 +14,8 @@ import { isPowerOfACrisis } from '../../data/governmentGrid.js';
 import { coupContenders, coupRiskLabel } from '../../domain/rulingPowerCoup.js';
 import { inferFactionCategory } from './factionCategories.js';
 import { isCriminalPower } from '../../domain/people/allegiance.js';
-import { ruledByTheGrid, seatsByHolder } from '../../domain/seat/seatLaw.js'; import { GRID_POWER_OF_ROW } from '../../domain/seat/majorPowers.js'; // the power that rules, by its own row
+import { ruledByTheGrid, seatsByHolder } from '../../domain/seat/seatLaw.js';
+import { GRID_POWER_OF_ROW } from '../../domain/seat/majorPowers.js'; // the power that rules, by its own row
 import { whyTheRecordBears } from '../../domain/seat/whyThisGovernment.js'; // SEAT-10 U6 (E65): the final-record pass reads the record's own law
 import { membersByRank } from '../../domain/people/membership.js'; // FAITH-CURE AR-13b: and the form's roster (its own line: F31, no packed lines)
 

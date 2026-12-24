@@ -5,18 +5,17 @@
  * size of the place after it: in a small place the church's power may not stay. There the line gives way to the devout households'
  * (`data/powerSiblings.js`), which asks for no church. No roll.
  */
-import { governmentMatchName } from '../../data/governmentNameAliases.js';
 import { BASELINE_CONFLICT_SIBLINGS } from '../../data/powerSiblings.js';
+import { inferFactionCategory } from './factionCategories.js';
 
 const HERESY_LINE = /^(?:The commander-prelate has declared a heresy investigation|The local priest has declared a neighbouring settlement heretical|A hedge wizard was dragged before the ecclesiastical court|The priest has summoned someone before the church court|The priest has been asking questions about a local family)/;
-const OF_FAITH = /theocra|relig|church|temple|clerg|eccles|priest|faith|holy/i;
 const WEIGHT = 25;
 
 /** The households' line, off the table that holds it. */
 const DEVOUT_LINE = String(Object.values(BASELINE_CONFLICT_SIBLINGS).flat().find((row) => 'twinOf' in row && /devout households/.test(row.text))?.text);
 
 /** @param {unknown} name */
-const namesFaith = (name) => OF_FAITH.test(governmentMatchName(String(name || '')));
+const namesFaith = (name) => inferFactionCategory(String(name || '')) === 'religious';
 
 /**
  * The conflict's line as the final powers bear it.
