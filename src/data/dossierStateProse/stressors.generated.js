@@ -144,7 +144,8 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         {
           "angle": "trade",
           "marks": [
-            "market"
+            "market",
+            "dear food"
           ],
           "text": "The market has grain at a price most families cannot pay, so they are eating the stores meant for {season}.",
           "slots": [
@@ -2927,6 +2928,9 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "trade",
+          "marks": [
+            "dear food"
+          ],
           "text": "A little food is reaching {settlement} again as the siege loosens, and its price has started to fall.",
           "slots": [
             "settlement"
@@ -2956,6 +2960,9 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "trade",
+          "marks": [
+            "dear food"
+          ],
           "text": "Food costs more in {settlement} each week, and there is less of it than the town needs.",
           "slots": [
             "settlement"
@@ -3000,6 +3007,9 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "trade",
+          "marks": [
+            "dear food"
+          ],
           "text": "More food is reaching {settlement} now, and its price has started to fall.",
           "slots": [
             "settlement"

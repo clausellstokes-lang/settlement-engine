@@ -41,7 +41,8 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         {
           "angle": "street",
           "marks": [
-            "no hunger"
+            "no hunger",
+            "prices steady"
           ],
           "text": "Nobody here talks about the price of bread. The town is well off, and the talk is about what to build next.",
           "slots": [],

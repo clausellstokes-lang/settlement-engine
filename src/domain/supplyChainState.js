@@ -325,14 +325,15 @@ function inferVictims(chain) {
 
 /**
  * @param {LegacyChain} chain
+ * @param {unknown} settlement
  * @returns {string}
  */
-function inferFailureConsequence(chain) {
+function inferFailureConsequence(chain, settlement) {
   // @ts-ignore -- an undefined needKey simply misses the table (yields undefined); the fallback branch below handles it.
   const h = NEED_HEURISTICS[chain.needKey];
   if (!h) return 'The settlement adapts; specifics depend on context.';
   // If we already have a strained or scarce status, soften the language.
-  return h.failureConsequence;
+  return pricedText(h.failureConsequence, settlement); // a price, on the stored prices
 }
 
 // ── Regional pressure inference ─────────────────────────────────────────
@@ -577,7 +578,7 @@ export function deriveSupplyChainState(chain, settlement) {
     substitutes:         inferSubstitutes(chain),
     beneficiaries:       inferBeneficiaries(chain),
     victims:             inferVictims(chain),
-    failureConsequences: appendRegionalFailureContext(inferFailureConsequence(chain), regionalPressures),
+    failureConsequences: appendRegionalFailureContext(inferFailureConsequence(chain, settlement), regionalPressures),
     regionalPressures,
 
     // Carry forward common legacy fields so consumers reading the
@@ -663,3 +664,4 @@ export function hasDisruptedChains(settlement) {
   }
   return false;
 }
+import { pricedText } from './display/priceLines.js'; // at the end, so no cited line moves

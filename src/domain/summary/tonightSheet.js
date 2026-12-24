@@ -302,7 +302,7 @@ function crisisOf(source) {
   // the label and the people; the crisis page keeps the full text. The place is named in that sentence, so
   // the head is the label alone. A crisis with no vantage line (an authored custom kind) keeps the old head.
   const lead = leadStressOf(source);
-  const official = lead && place ? crisisSummaryForSurface(lead, place, 'tonight', /** @type {Parameters<typeof crisisSummaryForSurface>[3]} */ (factsOf(source)), pickKeyOf(source, place)) : null;
+  const official = lead && place ? crisisSummaryForSurface(lead, place, 'tonight', /** @type {Parameters<typeof crisisSummaryForSurface>[3]} */ (factsOf(source)), pickKeyOf(source, place), source) : null;
   const said = official && official !== clean(lead?.summary) ? official : null;
   const head = said ? `${type}. ${said}` : place ? `${place}: ${type}` : type;
   const tail = castTail(persons);

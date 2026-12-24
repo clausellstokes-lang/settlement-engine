@@ -66,7 +66,7 @@ const NEW_LINES = [
   { slot: 'commoner_resentments', branch: 'legitimacy', id: 'L15', text: 'People put up with {gov}, but they expect little of {gov|it|them}.', needs: ['government named'] },
   { slot: 'commoner_resentments', branch: 'food', id: 'F9', text: 'Short rations are the talk of every household, and patience is wearing thin.', needs: [] },
   { slot: 'commoner_resentments', branch: 'food', id: 'F10', text: 'There is grumbling in every kitchen about how little there is to put on the table.', needs: [] },
-  { slot: 'commoner_resentments', branch: 'food', id: 'F11', text: 'People complain that a day\'s work does not buy a day\'s food.', needs: ['market'] },
+  { slot: 'commoner_resentments', branch: 'food', id: 'F11', text: 'People complain that a day\'s work does not buy a day\'s food.', needs: ['market', 'dear food'] },
   { slot: 'commoner_resentments', branch: 'food', id: 'F12', text: 'Going short at table is the complaint heard most often here.', needs: [] },
   { slot: 'commoner_resentments', branch: 'food', id: 'F13', text: 'Many households are eating less than they would like, and they say so.', needs: [] },
   // DRAFT-2 · recent_changes

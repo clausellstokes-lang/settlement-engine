@@ -130,7 +130,7 @@ const situationDescOf = (config, _tier, institutions, foodSecurity, prosperityLa
   if (primaryStress === 'plague_onset')
     return "Fear of the sickness and the quarantine have emptied the market, and everyday goods are hard to come by. Either trouble alone could be borne; together each makes the other worse.";
   if (primaryStress === 'politically_fractured')
-    return 'Trading now means picking a way between rival powers that did not exist a year ago. Some merchants have taken sides. Trade between the sides goes on, but it is slower and dearer than it should be.';
+    return 'Trading now means picking a way between rival powers that did not exist a year ago. Some merchants have taken sides. Trade between the sides goes on, but it is slower than it should be.';
 
   // The gap is the food record's (FOOD-1): what remains AFTER imports and magic, cut where
   // the band cuts it (a private 25 before), and said as what it is.

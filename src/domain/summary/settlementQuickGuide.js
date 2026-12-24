@@ -1128,7 +1128,7 @@ function composePressure(settlement) {
     : (Array.isArray(settlement.stress) ? settlement.stress : []);
   const stress = stressors.find(Boolean);
   const stressText = cleanText(
-    stress?.summary
+    pricedText(stress?.summary, settlement)
       || stress?.description
       || crisisHookFor(settlement, stress)
       || stress?.label
@@ -1306,3 +1306,4 @@ import { exportsAsPrinted, tradeListsAsPrinted } from '../display/tradeListDispl
 import { capitalGovernmentName } from '../../data/governmentNameAliases.js'; import { governmentNameOf } from '../seat/governmentRecord.js'; // ONE 4: at the end, so no cited line moves
 import { npcGoalShownOf } from '../display/npcInteriorityRead.js'; // FAITH-CURE D-3b: a saved town's crossed goal half withheld; at the end, so no cited line moves
 import { personShownOf } from '../../domain/seat/rulerTitleShown.js'; // R90: the ruler by the official title, never by the trade
+import { pricedText } from '../display/priceLines.js'; // at the end, so no cited line moves
