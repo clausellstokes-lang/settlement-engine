@@ -7,17 +7,18 @@
  *
  *   THE OWN LINE    the power that rules says what it is as the ruler (seatedRoster.js :: HOLDER_LINES); any other has a line that is so
  *                   beside the ruler (generators/power/ownLines.js); a claim that a weak power's word denies takes the line of that
- *                   word, and names a council only where one sits (claimStanding.js).
+ *                   word, and names a council only where one sits (claimStanding.js). None speaks of a watch, a church, a priest or a
+ *                   guild that is gone.
  *   THE SENTENCES   those true today (rosterText.js :: standingToday), in place of those it had.
  *
  * Under the grid's law alone, where the marked row is a power. A description its maker wrote stays, and so does every card where the step
- * moved no power, no word of strength and no seat. Pure and draw-free; the same record where nothing moves.
+ * moved no power, no word of strength, no seat and nothing the lines rest on (ownLines.js :: standsHere). Pure and draw-free; the same record where nothing moves.
  * @enforced-by tests/domain/townEdit/powerCards.test.js
  */
 import { gridPowerOf } from '../../data/governmentGrid.js';
 import { inSeatWords, settleClaimsToFinalLabel } from '../../generators/power/claimStanding.js';
 import { RANK_STANDINGS } from '../../generators/power/factionStanding.js';
-import { withTrueOwnLines } from '../../generators/power/ownLines.js';
+import { standsHere, withTrueOwnLines } from '../../generators/power/ownLines.js';
 import { standingToday } from '../../generators/power/rosterText.js';
 import { HOLDER_LINES } from '../../generators/power/seatedRoster.js';
 import { nativeSemanticNames } from '../content/customContentSemanticAuthority.js';
@@ -37,7 +38,7 @@ const SENTENCES = [...RANK_STANDINGS, SENT_IN, ...Object.values(RIVAL_NOTES).fla
 const list = (/** @type {unknown} */ v) => (Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : []);
 const rowsOf = (/** @type {Rec} */ s) => list(s?.powerStructure?.factions);
 /** What the cards are read from. @param {Rec} s */
-const readsOf = (s) => JSON.stringify([rowsOf(s).map((f) => [nameOf(f), f.power, f.powerLabel, f.isGoverning === true, f.desc]), s?.powerStructure?.seat?.kind, s?.powerStructure?.seat?.way, s?.powerStructure?.publicLegitimacy?.score, s?.powerStructure?.criminalCaptureState]);
+const readsOf = (s) => JSON.stringify([rowsOf(s).map((f) => [nameOf(f), f.power, f.powerLabel, f.isGoverning === true, f.desc]), s?.powerStructure?.seat?.kind, s?.powerStructure?.seat?.way, s?.powerStructure?.publicLegitimacy?.score, s?.powerStructure?.criminalCaptureState, s && standsHere(s)]);
 
 /** A description without its sentences on the power's place. @param {unknown} desc @returns {string} */
 export const ownLineOf = (desc) => SENTENCES.reduce((said, re) => said.replace(re, ''), String(desc ?? '')).replace(/\s+/g, ' ').trim();

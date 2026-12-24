@@ -58,7 +58,30 @@ describe('a change of ruler', () => {
 });
 
 describe('a card speaks of what stands here', () => {
+  const named = (s, kind) => liveInstitutions(s).map((h) => h.name).filter((name) => kind.test(name) && !/^access|tower/i.test(name));
+  const through = (s, kind, names) => names.reduce((now, name) => change(now, { kind, name }).town.settlement, s);
   const cards = (s) => Object.fromEntries(s.powerStructure.factions.map((f) => [f.faction, f.desc]));
+  test('the watch, the church or the garrison taken out: no card names it; put back: every card is as it was', () => {
+    let gone = 0;
+    for (const [size, seed] of SIZE_CARDS.slice(1)) {
+      const s = forge(size, seed);
+      for (const [power, kind, line] of [['Military', /watch/i, /^(?:Town|City) watch;/], ['Religion', /church|cathedral|monaster|priest/i, /church|\bpriest is\b|^Clergy|local clergy/i], ['Military', /garrison/i, /garrison/i]]) {
+        const names = named(s, kind);
+        if (!names.length || !rowOf(s, power) || rowOf(s, power).isGoverning === true) continue;
+        const without = through(s, 'remove-institution', names);
+        if (rowOf(without, power)) expect(rowOf(without, power).desc, `${seed} without ${names}`).not.toMatch(line);
+        cardsAreTrue(without);
+        expect(rowOf(through(without, 'add-institution', [...names].reverse()), power).desc, `${seed} with ${names} again`).toBe(rowOf(s, power).desc);
+        gone += line.test(rowOf(s, power).desc) ? 1 : 0;
+      }
+    }
+    expect(gone, 'their cards spoke of it before').toBeGreaterThan(5);
+  }, 120000);
+  test('a garrison put in where no watch stands: the card no longer says that nobody does', () => {
+    const s = forge('village', 'ch-village-0');
+    expect(cards(s).Military).toMatch(/^No watch or patrol stands here/);
+    expect(cards(change(s, { kind: 'add-institution', name: 'Garrison' }).town.settlement).Military).not.toMatch(/No watch or patrol/);
+  });
   test('a hamlet that gets a church has a hamlet priest', () => {
     const next = change(forge(...SIZE_CARDS[0]), { kind: 'add-institution', name: 'Parish church' }).town.settlement;
     expect(cards(next).Religion).toMatch(/^The hamlet priest is the most educated person for miles;/);
