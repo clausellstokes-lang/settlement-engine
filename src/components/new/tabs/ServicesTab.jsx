@@ -161,7 +161,7 @@ export function ServicesTab({ services: storedServices, settlement, narrativeNot
             if (!list?.length) return null;
             const meta = Ts[cat] || { label: cat };
             const cs = b.catStats[cat];
-            const head = <>{tokenCase(meta.label)} ({cs.total}){cs.words && <> <ClerksWord>{cs.words}</ClerksWord></>}</>;
+            const head = <>{tokenCase(meta.label)} ({cs.total}){cs.counts.map(({ words, ink }, n) => <span key={words}> <ClerksWord ink={ink}>{words}{n < cs.counts.length - 1 ? ',' : ''}</ClerksWord></span>)}</>;
             return (
               <div key={cat} data-cat={cat} className="lk-services-cat">
                 <SectionFold head={head} id={`svc-cat-${cat}`}>

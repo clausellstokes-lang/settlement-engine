@@ -26,7 +26,7 @@ import { SERVICE_PROVENANCE_SENTINELS } from '../../../domain/institutionRename.
 import { servicesShownOf } from '../../../domain/display/townOffers.js';
 import { impairedInstitutionOf } from '../deskHostArgs.js';
 import { stoppingCrisesOf, rowStoppedBy, markedDescription, ordinaryTimesLine } from '../../../domain/display/crisisStoppedRow.js';
-import { rowMarkText, rowStateOf, supplyCountWords, supplyOfRow } from '../../../domain/display/supplyShown.js';
+import { rowMarkText, rowStateOf, supplyCounts, supplyOfRow } from '../../../domain/display/supplyShown.js';
 import { VENTURE_MARKS } from '../../../domain/facts/supplyStory.js';
 
 /** The failing mark's own first word, for a later row of the same house on one tab (X-50). */
@@ -101,9 +101,9 @@ export function billOf(settlement, services) {
   );
   const missing = orderByName((J0[tier] || []).filter((k) => !services?.[k]?.length), (k) => Ts[k]?.label ?? '');
   const hasCustom = allServices.some((s) => typeof s.svc === 'object' && (s.svc.custom === true || s.svc.source === 'custom'));
-  /** @type {Record<string, { total: number, words: string }>} */
+  /** @type {Record<string, { total: number, counts: ReturnType<typeof supplyCounts> }>} */
   const catStats = Object.fromEntries(Object.entries(services || {}).map(([cat, list]) => [cat, {
-    total: list?.length || 0, words: supplyCountWords((list || []).map((svc) => rowStateOf(settlement, 'service', svc, crises))),
+    total: list?.length || 0, counts: supplyCounts((list || []).map((svc) => rowStateOf(settlement, 'service', svc, crises))),
   }]));
   const catOrder = orderByName(Object.keys(services || {}).filter((k) => services[k]?.length), categoryLabelOf);
   const impairedInstitution = impairedInstitutionOf(settlement, services);

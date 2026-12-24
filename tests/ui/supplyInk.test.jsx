@@ -21,7 +21,7 @@ vi.mock('../../src/store/index.js', () => {
 import { EconomicsTab } from '../../src/components/new/tabs/EconomicsTab.jsx';
 import { InstitutionsTab } from '../../src/components/new/tabs/InstitutionsTab.jsx';
 import { ServicesTab } from '../../src/components/new/tabs/ServicesTab.jsx';
-import { SUPPLY_WORDS, chainLineShown, supplyInkOf } from '../../src/domain/display/supplyShown.js';
+import { SUPPLY_WORDS, chainLineShown, supplyCounts, supplyInkOf } from '../../src/domain/display/supplyShown.js';
 import { serviceRowDependence } from '../../src/domain/display/crisisStoppedRow.js';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import { Institutions } from '../../src/pdf/sections/Institutions.jsx';
@@ -52,7 +52,7 @@ const PAGES = {
   Institutions: (t) => <InstitutionsTab settlement={t} />,
   Economics: (t) => <EconomicsTab settlement={t} economicState={t.economicState} />,
 };
-const LACK = /^(?:Trade dependent|Short of |Stopped for lack of )/;
+const LACK = /^(?:Trade dependent|\d+ trade dependent|Short of |Stopped for lack of )/;
 
 /** Every printed text with the colour it stands in, the nearest one above it. */
 function inked(node, colour = null, out = []) {
@@ -69,12 +69,22 @@ test('the word gives the ink: brown for what runs or is bought, red for what fai
   expect(['Short of iron', 'Stopped for lack of iron', '', null, undefined].map(supplyInkOf)).toEqual(['danger', 'danger', null, null, null]);
 });
 
+test("a head's count: each part in its own word's ink", () => {
+  expect(supplyCounts(['short', 'trade dependent', null, 'stopped', 'trade dependent', 'active'])).toEqual([
+    { words: '1 active', ink: 'quiet' }, { words: '2 trade dependent', ink: 'quiet' }, { words: '1 short', ink: 'danger' }, { words: '1 stopped', ink: 'danger' }]);
+});
+
 describe('the pages', () => {
+  test('Services: the count in a head stands in the second ink too', () => {
+    const counts = wordsOf(PAGES.Services(bought)).filter(({ word }) => /^\d+ trade dependent$/.test(word));
+    expect(counts.length).toBeGreaterThan(0);
+    expect(counts.filter(({ quiet }) => !quiet)).toEqual([]);
+  });
   for (const [name, page] of Object.entries(PAGES)) {
     test(`${name}: "Trade dependent" stands in the second ink, and every word for supplies in its own`, () => {
       const words = wordsOf(page(bought)).filter(({ word }) => LACK.test(word));
       expect(words.length).toBeGreaterThan(0);
-      expect(words.filter(({ word, quiet }) => word !== 'Trade dependent' || !quiet)).toEqual([]);
+      expect(words.filter(({ word, quiet }) => !/^(?:\d+ t|T)rade dependent$/.test(word) || !quiet)).toEqual([]);
       cleanup();
       expect(wordsOf(page(short)).filter(({ word, quiet }) => LACK.test(word) && quiet !== (supplyInkOf(word) === 'quiet'))).toEqual([]);
     });
