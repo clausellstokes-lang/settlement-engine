@@ -20,8 +20,8 @@
 
 /** @param {unknown} v @returns {string} the letters as a reader reads them */
 export const plainWords = (v) => String(v ?? '').replace(/\s+/g, ' ').trim();
-/** A heading without its bare count: "Institutions (23)" is "Institutions". @param {unknown} v @returns {string} */
-export const headWords = (v) => plainWords(v).replace(/\s*\(\d[\d,.]*\)$/, '');
+/** Words without their bare counts: "Institutions (23)" is "Institutions", "Civic (14) 3 disrupted" is "Civic". @param {unknown} v @returns {string} */
+export const headWords = (v) => { const said = plainWords(v); const bare = said.replace(/\s*\(\d[^()]*\)/g, ''); return plainWords(bare === said ? said : bare.replace(/(\S)\s+\d+ \p{L}+$/u, '$1')); };
 const low = (/** @type {unknown} */ v) => plainWords(v).toLocaleLowerCase('en');
 const lineKey = (/** @type {ReadLine} */ l) => `${l.label || ''}\u0000${l.words}`;
 
@@ -91,6 +91,7 @@ export function linesMoved(before, after) {
     const alone = label !== '' && x.length === 1 && y.length === 1;
     const matched = alone ? { out: [{ x: x[0], y: y[0] }], a: [], b: [] } : pairs(x, y, label ? 0.3 : 0.45);
     for (const { x: p, y: q } of matched.out) {
+      if (headWords(p.l.words) === headWords(q.l.words)) continue; // a count alone
       const moved = listMoved(p.l.words, q.l.words);
       const named = label ? { label } : {};
       const lines = moved ? [...(moved.gone.length ? [{ ...named, was: moved.gone.join(', ') }] : []), ...(moved.came.length ? [{ ...named, now: moved.came.join(', ') }] : [])]
@@ -120,6 +121,9 @@ function blocksOf(page) {
   return out;
 }
 
+/** @param {string | undefined} name */
+const saidWhole = (name) => plainWords(name).split(' ').length > 6;
+
 /** Which block of the one side is which of the other. @param {Block[]} before @param {Block[]} after @param {ReadonlyArray<readonly [string, string]>} renames */
 function matchBlocks(before, after, renames) {
   const [a, b] = [new Set(before), new Set(after)];
@@ -148,6 +152,12 @@ function matchBlocks(before, after, renames) {
   pass((x) => (x.name ? `${low(x.head)}\u0000${named(x)}` : null), (y) => (y.name ? `${low(y.head)}\u0000${named(y)}` : null));
   pass(named, named);
   pass(followed, named);
+  // a card that has a whole sentence for its name is known by the likeness of it
+  for (const y of [...b]) {
+    if (!saidWhole(y.name)) continue;
+    const near = [...a].filter((x) => saidWhole(x.name) && low(x.head) === low(y.head)).map((x) => ({ x, like: likeness(String(x.name), String(y.name)) })).sort((p, q) => q.like - p.like)[0];
+    if (near && near.like >= 0.5) { a.delete(near.x); b.delete(y); same.push([near.x, y]); }
+  }
   const plain = (/** @type {Block} */ x) => (x.name || x.key ? null : `h\u0000${low(x.head)}`);
   pass(plain, plain);
   return { same, gone: before.filter((x) => a.has(x)), came: after.filter((y) => b.has(y)) };
@@ -173,7 +183,7 @@ function pageMoved(page, before, after, renames) {
   const about = (/** @type {Block} */ x) => ({ page, ...(x.head ? { head: x.head } : {}), ...(x.name ? { name: x.name } : {}), ...(x.key ? { id: x.key } : {}) });
   for (const [x, y] of same) {
     const lines = linesMoved(x.lines, y.lines);
-    if ((x.name || '') !== (y.name || '')) lines.unshift({ label: 'Name', ...(x.name ? { was: x.name } : {}), ...(y.name ? { now: y.name } : {}) });
+    if ((x.name || '') !== (y.name || '')) lines.unshift({ ...(saidWhole(y.name || x.name) ? {} : { label: 'Name' }), ...(x.name ? { was: x.name } : {}), ...(y.name ? { now: y.name } : {}) });
     out.push({ at: b.indexOf(y), thing: { op: 'change', ...about(y), lines } });
   }
   for (const x of gone) out.push({ at: a.indexOf(x) - 0.5, thing: { op: 'remove', ...about(x), lines: x.lines.map((l) => oneSide(l, 'was')) } });

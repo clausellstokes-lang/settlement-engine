@@ -117,3 +117,10 @@ it('every line that stands on one side alone is told, whatever the two sides hol
     for (const w of y) if (!x.has(w)) expect(told('now'), `run ${run}: ${w} came untold`).toContain(w);
   }
 });
+
+it('a count inside a heading or a line is no change; a card named by a whole sentence is known by its likeness', () => {
+  expect(moved({ s: [{ head: 'Civic (14) 3 disrupted', lines: [L('Behind this power (26)')] }] }, { s: [{ head: 'Civic (15) 4 disrupted', lines: [L('Behind this power (25)')] }] })).toEqual([]);
+  const at = (/** @type {string} */ name) => ({ head: 'Tensions', name, lines: [L('Two sides', 'Sides')] });
+  expect(moved({ o: [at('The right of the council to rule is questioned by all.')] }, { o: [at('The right of the council to rule is questioned by few.')] }).map((t) => [t.op, t.lines]))
+    .toEqual([['change', [{ was: 'The right of the council to rule is questioned by all.', now: 'The right of the council to rule is questioned by few.' }]]]);
+});
