@@ -22,7 +22,8 @@
  */
 import { kindsOf } from '../../domain/changeLog/changeLog.js';
 import { rowOfSave, viewerOf } from '../../store/lastChangeReads.js';
-import { stateOfRow, takeStood } from '../../store/stoodBefore.js';
+import { stateOfRow } from '../../store/stoodBefore.js';
+import { inHand, newId } from '../../store/pressKept.js';
 import { narrationFollowed } from '../../store/narrationFollows.js';
 import { alsoAsTyped, townPrinted } from '../../domain/display/townPrinted.js';
 import { addChange } from '../../lib/settlementChanges.js';
@@ -40,7 +41,6 @@ const turn = { send: Promise.resolve(), read: Promise.resolve() };
 /** @type {Map<string, ReturnType<typeof setTimeout>>} */
 const clocks = new Map();
 
-const newId = () => (globalThis.crypto?.randomUUID?.() || `${Date.now().toString(36)}${Math.random().toString(36).slice(2)}`).replace(/-/g, '').slice(0, 20);
 /** @param {'send' | 'read'} of @param {() => Promise<void>} work @returns {Promise<void>} */
 const inTurn = (of, work) => { turn[of] = turn[of].then(work).catch(() => {}); return turn[of]; };
 const codeOf = (/** @type {any} */ error) => String(error?.code || '');
@@ -159,13 +159,10 @@ function sidesOf(row, halves, by, stood) {
 
 /**
  * One press of Save, or of "Undo" or "Redo": one entry, however many halves it has.
- * @param {() => any} get @param {string} saveId @param {ReadonlyArray<Half | VersionHalf>} halves @param {{ at: string, by?: 'undo' | 'redo' }} press when it landed
+ * @param {() => any} get @param {import('../../store/pressKept.js').Change & { id: string }} press `row`: as it stood when the press had landed; `stood`: what its door noted before it
  * @returns {Promise<void>}
  */
-export async function logChange(get, saveId, halves, { at, by }) {
-  const row = rowOfSave(get(), saveId);
-  const stood = takeStood(saveId);
-  if (!row) return;
+function logChange(get, { id, saveId, halves, at, by, row, stood }) {
   const version = /** @type {VersionHalf | undefined} */ (halves.find((h) => h.road === 'version'));
   const [before, after] = version ? [version.before, version.after] : sidesOf(row, /** @type {ReadonlyArray<Half>} */ (halves), by, stood);
   // what the maker typed is printed as typed, whatever page is open
@@ -179,8 +176,24 @@ export async function logChange(get, saveId, halves, { at, by }) {
     /** @type {Sides} */
     const sides = { before: undone ? after : before, after: undone ? before : after, renames: told.renames, cards: told.cards.map((c) => ({ ...c, op: undone ? (c.op === 'add' ? 'remove' : 'add') : c.op })) };
     if (undone) sides.renames = told.renames.map(([a, b]) => [b, a]);
-    layWith(get, String(saveId), { at, ...(by ? { by } : {}), acts, own: undone ? turnedLines(told.own) : told.own }, sides);
+    layWith(get, String(saveId), { id, at, ...(by ? { by } : {}), acts, own: undone ? turnedLines(told.own) : told.own }, sides);
   } finally { letGo(); }
+}
+
+/**
+ * One press, from its door (store/pressKept.js): its entry laid, and the press let go of. In another account's session it waits for its own.
+ * @param {() => any} get @param {string | null} ownerId @param {import('../../store/pressKept.js').Press} press @returns {Promise<void>}
+ */
+export async function takePress(get, ownerId, press) {
+  if (viewerOf(get()) !== ownerId) return;
+  if (press.do === 'change') logChange(get, press);
+  else if (press.do === 'act') await logAct(get, press.saveId, press.act, { id: press.id, ...press.said });
+  else {
+    const { createdLines } = await import('./createdLines.js');
+    if (viewerOf(get()) !== ownerId) return;
+    await logAct(get, press.saveId, { act: 'add', of: 'settlement' }, { id: 'created', at: press.at, own: createdLines(press.from, press.settlement, press.name) });
+  }
+  changeWaiting('pressed', ownerId, (list) => list.filter((p) => p.id !== press.id));
 }
 
 /** What the versions' page calls its two acts. @param {any} act @returns {Act} */
@@ -273,6 +286,7 @@ export const gatheredNow = (get, saveId) => endGathering(get, viewerOf(get()), S
 /** What an earlier visit left, or a lost connection, taken up. @param {() => any} get @returns {Promise<void>} */
 export async function resumeChronicle(get) {
   const ownerId = viewerOf(get());
+  for (const press of waitingIn('pressed', ownerId)) if (!inHand(press.id)) await takePress(get, ownerId, press).catch(() => {});
   for (const g of waitingIn('gathering', ownerId)) if (!clocks.has(`${ownerId ?? ''}|${g.saveId}`)) endGathering(get, ownerId, g.saveId);
   await send(get, ownerId);
   if (waitingIn('reading', ownerId).length) await read(get, ownerId);

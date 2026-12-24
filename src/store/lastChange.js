@@ -28,7 +28,7 @@
 import { isCanonSave } from '../domain/campaign/canon.js';
 import { readEdits } from '../domain/editKit/editEntry.js';
 import { rowInState } from '../domain/versions/wholeState.js';
-import { addressAt, rowOfSave, viewerOf } from './lastChangeReads.js';
+import { addressAt, rowOfSave, viewerOf } from './lastChangeReads.js'; import { tellWriter } from './pressKept.js'; import { takeStood } from './stoodBefore.js';
 export { addressAt, rowOfSave, viewerOf };
 
 export const LAST_CHANGE_KEY = 'lastChange';
@@ -102,13 +102,14 @@ export function rememberChange(get, set, saveId, half) {
 }
 
 /**
- * ONE LINE OF THE MAKER'S CHANGE LOG (CHRONICLE 1; components/changeLog/changeLogWriter.js, asked for by the first change): after the change has landed and
+ * ONE LINE OF THE MAKER'S CHANGE LOG (CHRONICLE 1; components/changeLog/changeLogWriter.js, by way of pressKept.js): after the change has landed and
  * beside it, waited for by nobody. A log that cannot be loaded or written says nothing, and the change stands as it is.
  * @param {() => any} get @param {string} saveId @param {ReadonlyArray<Half>} halves @param {'undo' | 'redo'} [by] @returns {void}
  */
 export function writeLine(get, saveId, halves, by) {
   const at = new Date().toISOString();
-  import('../components/changeLog/changeLogWriter.js').then((m) => m.logChange(get, saveId, halves, { at, by })).catch(() => {});
+  const row = rowOfSave(get(), saveId);
+  if (row) tellWriter(get, { do: 'change', saveId, halves, at, by, row: { name: row.name, tier: row.tier, settlement: row.settlement, aiData: row.aiData, dossier_edits: row.dossier_edits }, stood: takeStood(saveId) });
 }
 /** The line of the press that is being written as one change, told when the press has ended. @type {(() => void) | null} */
 let toLog = null;

@@ -50,9 +50,9 @@ describe('the maker\'s change log is loaded with its first change (CHRONICLE 1)'
     for (const path of ['changeLogWriter.js', 'changeFacts.js', 'changeLogWords.js', 'ChangeLogTab.jsx', 'readPages.jsx', 'fillEntry.js'].map(at).concat('src/lib/settlementChanges.js', 'src/domain/changeLog/changeLog.js')) {
       expectAbsentWithAnchor(eager, path, 'src/store/settlementSlice.js', `${path} rides first paint`);
     }
-    const last = readFileSync(resolve(ROOT, 'src/store/lastChange.js'), 'utf8');
-    expect(last).toMatch(/import\(\s*'\.\.\/components\/changeLog\/changeLogWriter\.js'\s*\)/);
-    expect(last).not.toMatch(/^\s*import\s[^(]*from\s+'[^']*changeLog\//m); // anchored: the same source is found to import the writer dynamically on the line above
+    const kept = readFileSync(resolve(ROOT, 'src/store/pressKept.js'), 'utf8');
+    expect(kept).toMatch(/import\(\s*'\.\.\/components\/changeLog\/changeLogWriter\.js'\s*\)/);
+    for (const door of ['pressKept.js', 'lastChange.js', 'lineAfter.js']) expect(readFileSync(resolve(ROOT, 'src/store', door), 'utf8'), door).not.toMatch(/^\s*import\s[^(]*from\s+'[^']*changeLog\//m); // anchored: the doors' one way to the writer is the dynamic import above
     const tabs = readFileSync(resolve(ROOT, 'src/components/dossier/dossierLazyTabs.js'), 'utf8');
     expect(tabs).toMatch(/import\(\s*'\.\.\/changeLog\/ChangeLogTab\.jsx'\s*\)/);
     expect(readFileSync(resolve(ROOT, 'src/components/changeLog/ChronicleKeeper.jsx'), 'utf8')).toMatch(/import\(\s*'\.\/readPages\.jsx'\s*\)/);

@@ -54,6 +54,7 @@ import { sentenceText } from '../../src/components/changeLog/changeLogWords.js';
 import { listChanges, readChange } from '../../src/lib/settlementChanges.js';
 import { forgetHeld, waitingIn } from '../../src/lib/changesWaiting.js';
 import { resumeLines } from '../../src/store/lineAfter.js';
+import { forgetWriter } from '../../src/store/pressKept.js';
 import { cardPartAddress } from '../../src/domain/editKit/partFields.js';
 import { applyTownChange } from '../../src/domain/townEdit/door.js';
 import * as KINDS_TABLE from '../../src/domain/townEdit/kindTable.js';
@@ -327,6 +328,25 @@ describe('the site closed right after a press', () => {
     const whole = await told(false);
     expect(whole.things.length).toBeGreaterThan(0);
     expect(await told(true)).toEqual(whole);
+  });
+  it('closed before what writes the entry had even come, the press itself is kept and its entry is whole at the next opening, once', async () => {
+    const town = TOWNS[0];
+    const { get, set } = makeStore(town);
+    server.reads = true;
+    forgetWriter();
+    expect(await save(get, set, [{ kind: 'remove-institution', name: town.institutions[0].name }])).toMatchObject({ ok: true });
+    const left = Object.entries(localStorage).filter(([key]) => key.startsWith('sf_chronicle_'));
+    expect(waitingIn('pressed', null)).toHaveLength(1);
+    const [whole] = await said(get);
+    expect(waitingIn('pressed', null)).toEqual([]);
+    // the browser as the closed site left it
+    localStorage.clear(); forgetWaiting(); forgetHeld(); forgetWriter();
+    for (const [key, words] of left) localStorage.setItem(key, words);
+    resumeLines(get);
+    const [again, ...more] = await said(get);
+    expect(more).toEqual([]);
+    expect(waitingIn('pressed', null)).toEqual([]);
+    expect(await readChange('save-1', again.id)).toEqual(await (async () => ({ ...whole, things: (await readChange('save-1', whole.id)).things }))());
   });
 });
 

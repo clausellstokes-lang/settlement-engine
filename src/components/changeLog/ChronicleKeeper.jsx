@@ -4,6 +4,7 @@ import { viewerOf } from '../../store/lastChangeReads.js';
 import { waitingIn } from '../../lib/changesWaiting.js';
 import { loadCampaignRuntimeView } from '../../store/campaignRuntimeView.js';
 import { resumeLines } from '../../store/lineAfter.js';
+import { writer } from '../../store/pressKept.js';
 import { handReader } from './pagesReader.js';
 
 /**
@@ -16,7 +17,7 @@ const campaignLazy = (importer) => () => loadCampaignRuntimeView(useStore, impor
 const readPages = campaignLazy(() => import('./readPages.jsx'));
 handReader(readPages);
 
-const waits = (/** @type {string | null} */ ownerId) => /** @type {const} */ (['sending', 'reading', 'gathering']).some((box) => waitingIn(box, ownerId).length > 0);
+const waits = (/** @type {string | null} */ ownerId) => /** @type {const} */ (['pressed', 'sending', 'reading', 'gathering']).some((box) => waitingIn(box, ownerId).length > 0);
 
 export default function ChronicleKeeper() {
   const ownerId = useStore((/** @type {any} */ s) => viewerOf(s));
@@ -28,5 +29,12 @@ export default function ChronicleKeeper() {
     window.addEventListener('online', take);
     return () => window.removeEventListener('online', take);
   }, [ownerId, known]);
+  // a settlement stands open: its maker may change it, so what tells a change is here before the first press
+  const open = useStore((/** @type {any} */ s) => s.settlement != null || s.activeSaveId != null);
+  useEffect(() => {
+    if (!open) return undefined;
+    const t = setTimeout(() => { Promise.all([writer(), import('./readerActs.js'), import('./createdLines.js')]).catch(() => {}); }, 1500);
+    return () => clearTimeout(t);
+  }, [open]);
   return null;
 }

@@ -1,13 +1,14 @@
 /**
- * lib/changesWaiting.js: WHAT OF THE CHRONICLE WAITS IN THIS BROWSER (CHRONICLE 2). Three lists, each under a key of its own for each account, so that
+ * lib/changesWaiting.js: WHAT OF THE CHRONICLE WAITS IN THIS BROWSER (CHRONICLE 2). Four lists, each under a key of its own for each account, so that
  * nothing of one account is read, sent or shown in another's session:
+ *   `pressed`    what was pressed before the Chronicle's writer had come (store/pressKept.js)
  *   `sending`    entries whose write has not landed, in the order they came
  *   `reading`    the two states of a change whose pages have not been read yet; taken away when its entry is filled in
  *   `gathering`  the eyes and sharing fields of the last minute, not yet one entry
  * A list this browser has no room for is held in memory for as long as the site stands open. Nothing here is sent anywhere.
  */
 
-/** @typedef {'sending' | 'reading' | 'gathering'} Box */
+/** @typedef {'pressed' | 'sending' | 'reading' | 'gathering'} Box */
 
 const PREFIX = 'sf_chronicle_';
 /** @type {Map<string, any[]>} */

@@ -10,9 +10,8 @@
  *   where the pages may print it otherwise since; the older one is what the door noted (stoodBefore.js) where it is not handed
  */
 import { rowOfSave } from './lastChangeReads.js';
+import { tellWriter, writer } from './pressKept.js';
 import { stateOfRow, takeStood } from './stoodBefore.js';
-
-const writer = () => import('../components/changeLog/changeLogWriter.js');
 
 /**
  * @param {unknown} landed the change's own write: false, or a promise of false, where it did not land
@@ -24,16 +23,14 @@ export function lineAfter(landed, get, saveId, act, said = {}) {
   const before = said.before ?? takeStood(saveId);
   const row = before ? rowOfSave(get(), saveId) : null;
   const after = said.after ?? (row?.settlement ? stateOfRow(row) : null);
-  Promise.resolve(landed).then((ok) => (ok === false ? null : writer().then((m) => m.logAct(get, String(saveId), act, { ...said, at, before, after })))).catch(() => {});
+  Promise.resolve(landed).then((ok) => { if (ok !== false) tellWriter(get, { do: 'act', saveId: String(saveId), act, said: { ...said, at, before, after } }); }).catch(() => {});
 }
 /**
  * The first entry of a settlement just saved: where it came from, and what was chosen for it. @param {() => any} get @param {unknown} saveId
  * @param {import('../components/changeLog/createdLines.js').Source} from @param {any} [settlement] as it was saved @param {string} [name] the sample's, or the maker's @returns {void}
  */
 export function createdAfter(get, saveId, from, settlement, name) {
-  const at = new Date().toISOString();
-  Promise.all([writer(), import('../components/changeLog/createdLines.js')])
-    .then(([m, { createdLines }]) => m.logAct(get, String(saveId), { act: 'add', of: 'settlement' }, { id: 'created', at, own: createdLines(from, settlement, name) })).catch(() => {});
+  tellWriter(get, { do: 'created', saveId: String(saveId), from, settlement: settlement && { _config: settlement._config }, name, at: new Date().toISOString() });
 }
 /** The presses of the eyes and of the sharing page, one after another. */
 let quick = Promise.resolve();
