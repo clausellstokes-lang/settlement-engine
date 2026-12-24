@@ -33,7 +33,7 @@ import {
   setActiveRng,
 } from '../kernel/rngContext.js';
 import { landMemberships, rankPowers } from './people/castPowers.js'; import { boundReflexives } from '../data/people/personMention.js'; import { dealingLinesOfTown } from './people/dealingLinesOfTown.js'; // E8b (WORDS-1, G20): the bound card lines' reflexive, resolved once the cards are final; E13b (G39): each pair's dealing lines in turn
-import { assignHandlers, dealAllegiances, leaveAllegianceReceipts } from '../domain/people/allegiance.js';
+import { assignHandlers, dealAllegiances, leaveAllegianceReceipts, payrollMisfitOf } from '../domain/people/allegiance.js';
 import { hallCaptureOf, writeHallCapture } from '../domain/people/hallCapture.js';
 import { captureClimateOf } from './power/rulingStructure.js'; import { captureSafetyRatioOf } from './economy/criminalPower.js'; // CRIME 4, step (vi): the rungs read the new sum
 import { withCaptureRelations } from './factionDynamics.js';
@@ -899,7 +899,7 @@ export const generatePressureSentence = settlement => {
   }
 
   // Relationship narrative
-  const relNarr = genRelNarrative(settlement);
+  const relNarr = genRelNarrative(settlement, false);
   if (relNarr?.phrasing && !sharesSentence(relNarr.phrasing, settlement.prominentRelationship?.phrasing)) return relNarr.phrasing; // BIRTH-1 D2b (the chair's G8 (3)): a line that shares a sentence with the notable connection's passes to the next candidate; the draw is taken either way
 
   // Fallback: generic pressure
@@ -992,7 +992,7 @@ export const enrichNpcCoherence = (settlement, opts = {}) => { // opts.heldDeali
   // rank deal → A4 the handlers, draw-free, after the ranks they read. The receipts are left for the
   // assembly step's trace (steps/assembleSettlement.js); a regeneration's are dropped, as before.
   const rng = getActiveRng();
-  const landed = landMemberships(settlement, rawMergedNpcs, rng, settlement?._seed ?? null); settleMisfitSecrets(landed.all, { carry: hasMarketInstitution(settlement.institutions || []) ? undefined : withoutMarketWords }); // S9 (PAGE-6, S9-POST.md): every card dealt (the births, the overlay, the mints), the misfit secrets settled draw-free before the temperament yield and the ranks read them; a town with no market carries a row as mergeNPCLists does; one line, so no cited line moves
+  const landed = landMemberships(settlement, rawMergedNpcs, rng, settlement?._seed ?? null); settleMisfitSecrets(landed.all, { carry: hasMarketInstitution(settlement.institutions || []) ? undefined : withoutMarketWords, refuses: payrollMisfitOf(settlement, landed.all) }); // S9 (PAGE-6, S9-POST.md): every card dealt (the births, the overlay, the mints), the misfit secrets settled draw-free before the temperament yield and the ranks read them; a town with no market carries a row as mergeNPCLists does; one line, so no cited line moves
   const dealt = dealAllegiances(settlement, landed.all, rng);
   // (ALLEGIANCE-CAR4: the retired pass's compromised short goal is gone — the agent's goal is the ALLEGIANCE
   // family's, dealt at A9 with every other card's, people/goals.js :: dealGoals.)

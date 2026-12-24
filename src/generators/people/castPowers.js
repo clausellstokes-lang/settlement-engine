@@ -519,6 +519,7 @@ export function rankPowers(settlement, landed, pushTuning = GUILD_PUSH_TUNING) {
     const best = card.memberships.reduce((acc, m) => (Number.isInteger(m?.rank) && (acc === null || m.rank < acc) ? m.rank : acc), null);
     card.importance = best === null ? 'minor' : bands[RUNG_KEYS[best - 1]];
   }
+  for (const card of all) yearsForOffice(card);
   return all;
 }
 
@@ -778,6 +779,7 @@ import { rulerLeavesOtherFirsts } from '../../domain/seat/rulerOfOnePower.js'; i
 /** The categories of the people of the power in the seat, by the seat's own kind (the claim a council's line made for it: powerStrata.js :: KIND_CLAIM_LINES). */
 const KINDS_OF_SEAT = Object.freeze(/** @type {Record<string, readonly string[]>} */ ({ arcane: ['magic'], merchant: ['economy'], military: ['military'], religious: ['religious'], craft: ['economy', 'crafts'] }));
 import { ruledByTheGrid } from '../../domain/seat/seatLaw.js'; // the function below; at the end, so no cited line moves
+import { yearsForOffice } from './yearsForOffice.js';
 
 /**
  * A MINTED LORD READS AT THE SETTLED STANDING OF HIS POWER (the chair's ruling of 15:01 UTC on 2026-12-22; the grid's law alone): the rule

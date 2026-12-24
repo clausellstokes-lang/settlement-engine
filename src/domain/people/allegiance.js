@@ -284,6 +284,25 @@ export function takeAllegianceReceipts(settlement) {
  * @typedef {{ fork: (label: string) => DealStream, chance: (p: number) => boolean, pick: (xs: string[]) => unknown }} DealStream
  */
 
+/** How a secret begins that says the criminals pay its holder. */
+const PAYROLL_SECRET = /^On the payroll of the (?:thieves|criminal|local underworld)/;
+
+/** Whether a card's own secret says the criminals pay it. @param {unknown} card @returns {boolean} */
+const onCriminalPayroll = (card) => PAYROLL_SECRET.test(str(rec(rec(card).secret).what));
+
+/**
+ * WHOEVER THE CRIMINALS PAY IS THEIR AGENT, so where a criminal house with a face stands the payroll secret goes from a card that
+ * cannot be one: no flaw that can be bought, or an open place among the criminals already. Where no such house stands nothing is
+ * refused. @param {Rec} settlement @param {Rec[]} cards @returns {(card: Rec) => boolean} true for a card whose secret must go
+ */
+export function payrollMisfitOf(settlement, cards) {
+  const houses = byName(criminalHousesOf(settlement));
+  if (!cards.some((card) => rec(rec(card).institution).kind === 'house' && houses.has(str(rec(rec(card).institution).key)))) return () => false;
+  const powers = new Set(criminalPowersOf(settlement).map((p) => nameOf(p)).filter(Boolean));
+  const openlyTheirs = (/** @type {Rec} */ card) => isCriminalFace(card, houses, powers) || membershipsOf(card).some((m) => powers.has(m.power));
+  return (card) => onCriminalPayroll(card) && (!npcCorruptibleFlaw(/** @type {any} */ (card)) || openlyTheirs(card));
+}
+
 /**
  * A2 — THE DEAL. Writes `allegiance` (no handler yet) onto the cards the roll turns (the seam rewrites
  * their short goal from CORRUPT_SHORT_GOAL, as the retired pass did), and returns the receipts' working rows (completed by
@@ -319,11 +338,13 @@ export function dealAllegiances(settlement, cards, rng) {
     if (!flaw) return;
     if (isCriminalFace(card, crimHouseNames, crimPowerNames)) return;
     const fork = family.fork(String(card.id));
-    if (!fork.chance(p)) return;
+    if (!onCriminalPayroll(card) && !fork.chance(p)) return; // whoever is on their payroll is their agent, by no chance
     const house = /** @type {string} */ (fork.pick(housePool));
     const vector = /** @type {AllegianceVector} */ (corruptionVectorForFlaw(flaw));
+    const power = allegiancePowerFor(cards, house, settlement);
+    if (power && membershipsOf(card).some((m) => m.power === power)) return; // nobody is a secret agent of a power they openly belong to
     card.allegiance = {
-      power: allegiancePowerFor(cards, house, settlement),
+      power,
       house,
       vector,
       via: viaOf(card, houseByName),

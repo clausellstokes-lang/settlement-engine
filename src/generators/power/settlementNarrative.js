@@ -247,21 +247,43 @@ export const genSuccessionNarr = (ctx) => {
 /** A tie's two ends, unordered (its card ids; a tie without ids by its two names). @param {any} rel @returns {string} */
 const tiePairKey = (rel) => [String(rel?.from ?? rel?.npc1Name ?? ''), String(rel?.to ?? rel?.npc2Name ?? '')].sort().join('\u0000');
 
-// genRelNarrative — pick the most salient relationship and render a rumour for it
-export const genRelNarrative = (input) => {
+/** How much each place in a power counts for how much its holder matters in the town. */
+const PLACE_COUNTS = Object.freeze({ 1: 1, 2: 0.6, 3: 0.4 });
+
+/**
+ * How much each person matters in the town, 0 to 1: the best of their open places, weighed by its power's figure against the
+ * strongest power's. @param {any} settlement @param {Map<unknown, any>} cards the people by id @returns {(id: unknown) => number}
+ */
+function mattersIn(settlement, cards) {
+  const powers = Array.isArray(settlement.powerStructure?.factions) ? settlement.powerStructure.factions : [];
+  const figures = new Map(powers.map((f) => [String(f?.faction ?? ''), Number(f?.power) || 0]));
+  const most = Math.max(1, ...figures.values());
+  const open = (/** @type {unknown} */ id) => (cards.get(id)?.memberships || []).filter((/** @type {any} */ m) => m?.veiled !== true);
+  return (id) => Math.max(0, ...open(id).map((/** @type {any} */ m) => (PLACE_COUNTS[m?.rank] ?? 0) * (figures.get(String(m?.power)) ?? 0) / most));
+}
+
+/**
+ * Picks one tie of the town and tells it as a rumour. THE NOTABLE CONNECTION is the tie of the people who matter most, and a town
+ * with an open tie always has one; what suits the crisis, and then the lot, only part near equals. The pressure line's caller
+ * (`notable` false) keeps the older pick, by the crisis and the lot, and may get none.
+ * @param {any} input the settlement, its people and ties @param {boolean} [notable] @returns {any}
+ */
+export const genRelNarrative = (input, notable = true) => {
   var firstStress, topScored;
   const { relationships = [], stress, config: _config = {} } = input;
-  if (!relationships.length || random01(0.4)) return null;
+  if (!relationships.length || (random01(0.4) && !notable)) return null;
+  const cards = new Map((Array.isArray(input.npcs) ? input.npcs : []).map((n) => [n?.id, n]));
+  const matters = mattersIn(input, cards);
   const primaryStressType =
       ((firstStress = (stress ? (Array.isArray(stress) ? stress : [stress]) : [])[0]) == null
         ? void 0
         : firstStress.type) || null,
     flavorTypes = primaryStressType ? STRESS_FLAVOR[primaryStressType] || [] : [],
     scored = relationships.map((rel) => {
-      let score = _rng() * 0.5;
-      if (flavorTypes.includes(rel.type)) score += 2;
-      if (rel.flagDriven) score += 1;
-      if (rel.tension && rel.tension.length > 30) score += 0.5;
+      const lot = _rng(), suits = flavorTypes.includes(rel.type);
+      const score = notable
+        ? matters(rel.from) + matters(rel.to) + (suits ? 0.1 : 0) + (rel.flagDriven ? 0.05 : 0) + lot * 0.01
+        : lot * 0.5 + (suits ? 2 : 0) + (rel.flagDriven ? 1 : 0) + (rel.tension && rel.tension.length > 30 ? 0.5 : 0);
       return {
         r: rel,
         score,
@@ -278,7 +300,6 @@ export const genRelNarrative = (input) => {
   const topRel = (topScored = scored.find((s) => s.r?.covert !== true && !covertPairs.has(tiePairKey(s.r)) && tieHasProse(s.r))) == null ? void 0 : topScored.r; // CL-5c: a tie served without its sentences (an imported public town) is no candidate; no draw moves
   const rumour = pickRandom2(STRESS_RUMORS);
   if (!topRel) return null;
-  const cards = new Map((Array.isArray(input.npcs) ? input.npcs : []).map((n) => [n?.id, n])); // BAR2-PEOPLE-2 (PP3b): the tie's two cards
   const phrasing = rumour(topRel, cards);
   // the tie's `from` end leads (`npc1`), its `to` end follows (`npc2`)
   return {
