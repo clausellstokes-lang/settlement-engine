@@ -7,13 +7,13 @@ Two database changes: 265 (the Chronicle's own table) and 266 (a settlement's ve
 1. 265 and 266 stand on lane/tables-2026-12-24, each with every register, head and count, 264's missing wave too. Applied nowhere: the owner applies both by hand.
 2. 265: every change of a settlement, one row each, read by its maker alone, written by one call, now with the chair's bounds for hour, day and size.
 3. 266: a version on every day a settlement changed, at nine in New York, and one for each snapshot, each for 30 days, read by its maker alone.
-4. Restore, Undo and Redo are one call. A card that comes back and was closed at that time comes back closed; where the row has moved, nothing is written.
+4. Restore, Undo and Redo are one call. A card that comes back and was closed at that time, or when it left, comes back closed; where the row has moved, nothing is written.
 5. The deletion of an account takes its versions and its Chronicle at once.
-6. Proof on the whole chain: 20 cases for 265, 38 for 266; 21 and 49 plants, each red, the copies without a plant green.
+6. Proof on the whole chain: 20 cases for 265, 43 for 266; 21 and 60 plants, each red, the copies without a plant green.
 7. The pages' face, with every refusal and its code: THE FACE OF 265 and THE FACE OF 266 below. How the open points were read: RULE.
 8. For VERSIONS: send the row's `updated_at` back as the server wrote it, and take every field from the answer, the eyes above all.
-9. NOT SENT: one finding on the closed addresses of a version, which wants a ruling. The message was refused; it stands in this session's last answer.
-10. Red before this lane and left so: mutationCoverageManifest (five files) and presumedThings.walker (three cases), all of other lanes' files.
+9. By the owner's word in this session, 266 also closes a returning card that its maker closed after that version and that then left the settlement. For the chair to read.
+10. Red and not this lane's: mutationCoverageManifest (five files), presumedThings.walker (three cases), readersFaceHides (one case: a count of born towns by name).
 11. Not run: three tests that read every file under tests/, the closed ones too. Not measured: a restore on a hosted database (about 2 seconds here at the largest).
 12. Pushed with the hook. No pull request, nothing on master, no hosted database touched.
 
@@ -45,6 +45,8 @@ Two database changes: 265 (the Chronicle's own table) and 266 (a settlement's ve
   campaign_state, dossier_edits, gallery_member_overrides.
 - `p_state`: any of name, tier, data, neighbour_links, narration, campaign_state, dossier_edits, closed. A key that is not named is not written. `closed` null or not named: a
   state that cannot tell, and every card that comes back is closed.
+- A card may come back closed that `closed` does not name: its maker closed it after that version, and it then left. The page needs to do nothing for it but read the answer.
+- The page's own order stands on this: a card is deleted by saving the record first and taking its eye off after. A page that opens the eye first tells the server the card was opened.
 - Take every field of the page from the answer, `gallery_member_overrides` above all: the server may have closed more than the page expects.
 - Refusals (`error.message`, `error.code`): SV401 version_signed_out, SV403 version_account, SV404 version_settlement, SV409 version_full (100 snapshots),
   SV413 version_too_big (4 MB), SV422 version_state, SV429 version_limit (snapshots 30 in one hour, 60 in one day; names and restores 120 in one hour).
@@ -54,6 +56,7 @@ Two database changes: 265 (the Chronicle's own table) and 266 (a settlement's ve
 - The largest of 24 forged metropolises under siege: 474,372 bytes as text (84 people, 93 institutions). Record and narrated copy, before and after: under 2 MB. The limit: 4 MB. A version's copy of it, with its narration: 0.8 MB.
 - 266 on that settlement, in the test database (slower than a hosted one), nothing else running: a restore that closes 78 cards at once, about 2 seconds. Under a load of three test
   runs beside it, from 3 to 8 seconds. Most of it is the older functions that list a record's cards. Not measured on a hosted database: worth one try at the rehearsal.
+- The trigger on settlements works only when the eyes move. Opening one eye there: about 0.03 seconds, 0.01 more than without it.
 
 ## RULE (a point the order leaves open, and how it was read)
 
@@ -77,18 +80,24 @@ Two database changes: 265 (the Chronicle's own table) and 266 (a settlement's ve
 - 266 a card that a state's narration names counts as a card that comes back. Where a hide stands today whose card is gone, the older rule of 228 holds at a restore as at every
   save: it closes more, never less.
 
+- 266 a hide that leaves the row while its card is gone went with its card, and is kept 30 days; one that leaves while the card stands is its maker opening it, and nothing is kept.
+  A card that stands open at the time of a restore is taken as open: its undo brings it back as it stood. A name's old address is kept like a card that left: closes more, never less.
+
 ## SIGNED BY THE SEAT (counts that move by exactly the rows added)
 
 - tests/ops/migrationRehearsal.test.js with scripts/ops/migrationRehearsalCore.mjs: head 263 -> 265, 142 -> 144, 63 -> 65; waves of their own for 264 and 265 (264 had none).
 - tests/security/hostedDefaultGrants.pglite.test.js: 25 -> 26; functionGrantClasses, denyAllRlsCensus, migrationRollbackDiscipline: 265's rows.
 
-- 266: migrationRehearsal 265 -> 266, 144 -> 145, 65 -> 66, one wave more; hostedDefaultGrants 26 -> 29; functionGrantClasses (USER +3, SERVER +2, NOBODY +3), denyAllRlsCensus,
+- 266: migrationRehearsal 265 -> 266, 144 -> 145, 65 -> 66, one wave more; hostedDefaultGrants 26 -> 29; functionGrantClasses (USER +3, SERVER +2, NOBODY +5), denyAllRlsCensus,
   migrationRollbackDiscipline: 266's rows. denyAllRlsCensus: its stand-in tables have a `gone_at`, since 266's rule asks it.
 
 ## PLANTS (each on a scratch copy, each red, the copy without a plant green)
 
 - 265: the row rule open to all; another's settlement; one taken down; a locked one; an inactive account; a kept change rewritten; no bound ahead; no bound back; a visitor may
   call; direct writes granted; no rate; no size.
+- What is kept of a hide, 11 more, all red, the control green (43 passed): nothing kept; kept though its card stands; an opening not heard; the restore does not ask; another
+  settlement's hides; an undo that closes what stood open; fields passed over; never over; over too soon; the table open; the account's stay.
+- Not provable by a case: the trigger reads the short list of cards first and the whole one where a card is not on it. No settlement tried has a card on the whole list alone.
 - The bounds, 13 more, all red, the control green: each of 265's four taken away; one key for hour and day; one key for the big ones; small ones counted as big; big from 512 KB;
   the old size; 266 without its day, without its hour, with one key for both, with the old size.
 
@@ -109,8 +118,10 @@ Two database changes: 265 (the Chronicle's own table) and 266 (a settlement's ve
 
 ## FOR THE CHAIR
 
-- NOT SENT: a finding on the closed addresses of a version. This session's controls refused the message to the chair's session, and nothing was sent. It is not written here; it
-  stands in full in this session's own last answer, for the owner to hand on. It wants a ruling; 266 is built as ruled.
+- THE FINDING, SETTLED. The message about it could not be sent (this session may not write to the chair's). The owner was asked here and said to build the seat's advice (2026-12-24):
+  what a maker closed never comes back open by a restore. Built into 266 before it is applied anywhere: a third table, settlement_hides_kept, one trigger on settlements, two helpers.
+  This changes one point of the ruling "open that day stays open": it holds, but for a card closed since.
+
 - Not run here, because they read every file under `tests/`, the closed ones too: netCurrentExtractorAnchor.walker, pgliteHookTimeoutRatchet,
   migrationRefIntegrity.meta. Both new files keep to their rules by
   hand (the boot's time is the constant the ratchet names; no file reads a function out of a migration).
@@ -118,9 +129,11 @@ Two database changes: 265 (the Chronicle's own table) and 266 (a settlement's ve
 - Red before this lane and left so (other lanes' files without a row in scripts/mutation-coverage-manifest.json; mutationCoverageManifest, TOTALITY): tests/data/crisisServices,
   tests/data/goodsTable, tests/generators/people/crisisWants, tests/generators/pricesStored, tests/lint/priceLines.walker. This lane's own files have their rows.
 
+- Red and not this lane's: readersFaceHides, "the towns born with a hidden power". It asks for more than six born towns by their names, counted before the database is asked; the towns
+  bear other names now. What the case asks of the hides themselves is empty, as it should be. Whoever keeps the births re-keys the four names.
 - Red before this lane and left so: presumedThings.walker, three cases (a literal without its row; a stale row; a strip). They name spatialGenerator, structuralValidator,
   crisisMovesUnsaid, landingFixture and TownPlacePage. This lane's one line under src/ (valueNames) is not among them.
 
 ## RESUME PLAN
 
-1. Nothing is open here. A ruling on the finding would be a small addition to 266 before it is applied.
+1. Nothing is open here.

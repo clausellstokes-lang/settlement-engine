@@ -661,6 +661,115 @@ describe('266: a settlement\'s versions', () => {
         expect(await shut()).toEqual(['card:event:e2']);
       });
 
+      const keptHides = async () => (await q('select address as a from public.settlement_hides_kept where settlement_id = $1 order by 1', [TOWN])).map((r) => r.a);
+
+      it('a card that was open that day, closed later and then deleted comes back closed', async () => {
+        await as(MAKER, 'select public.publish_settlement($1)', [TOWN]);
+        const { id: v } = await snapshot();
+        expect((await copyOf(v)).closed).toEqual([]);
+        for (const a of HIDDEN) await eye(a, true);
+        expect(await keptHides()).toEqual([]); // nothing left yet
+        await del();
+        expect(await keptHides()).toEqual([...HIDDEN].sort());
+        const bare = await stateNow();
+        await lay(await stateOf(v));
+        expect((await row()).data).toEqual(town());
+        expect(await shut()).toEqual([...HIDDEN].sort());
+        expect(told(await inMap())).toEqual([]);
+        await as(MAKER, 'select public.update_shared_page($1)', [TOWN]);
+        expect([told(await onPage()), (await onPage()).includes('Words of e2')]).toEqual([[], true]);
+        await lay(bare);
+        await as(MAKER, 'select public.update_shared_page($1)', [TOWN]);
+        await lay(await stateOf(v)); // a second time
+        expect(await shut()).toEqual([...HIDDEN].sort());
+      });
+
+      it('the shared page\'s update alone lets go of the hide, and it is kept all the same', async () => {
+        await as(MAKER, 'select public.publish_settlement($1)', [TOWN]);
+        const { id: v } = await snapshot();
+        for (const a of HIDDEN) await eye(a, true);
+        await save(without(town()));
+        await as(MAKER, 'select public.update_shared_page($1)', [TOWN]);
+        expect([await shut(), await keptHides()]).toEqual([[], [...HIDDEN].sort()]);
+        await lay(await stateOf(v));
+        expect(await shut()).toEqual([...HIDDEN].sort());
+      });
+
+      it('a person and their secret, closed later and gone with the person, come back closed', async () => {
+        const { id: v } = await snapshot();
+        await eye('card:npc:p2', true);
+        await eye('field:npc:p1:secret', true);
+        await save(town({ npcs: [] }));
+        for (const a of ['card:npc:p2', 'field:npc:p1:secret']) await eye(a, false);
+        await lay(await stateOf(v));
+        expect((await row()).data).toEqual(town());
+        expect(await shut()).toEqual(['card:npc:p2', 'field:npc:p1:secret']);
+      });
+
+      it('one its maker opened again is not kept, and an undo brings it back open', async () => {
+        const { id: v } = await snapshot();
+        await eye('card:event:e1', true);
+        await eye('card:event:e1', false); // opened by hand while it stands
+        expect(await keptHides()).toEqual([]);
+        await save(without(town()));
+        await lay(await stateOf(v));
+        expect(await shut()).toEqual([]);
+
+        // closed, gone, back, opened by hand, gone: the last word is open
+        await eye('card:event:e1', true);
+        await save(without(town()));
+        await eye('card:event:e1', false);
+        expect(await keptHides()).toEqual(['card:event:e1']);
+        await lay(await stateOf(v));
+        expect(await shut()).toEqual(['card:event:e1']);
+        await eye('card:event:e1', false);
+        expect(await keptHides()).toEqual([]);
+        await save(without(town()));
+        await lay(await stateOf(v));
+        expect(await shut()).toEqual([]);
+
+        // one that stands open today, however it came back, goes and returns with a restore and its undo as it stood
+        await eye('card:event:e1', true);
+        await save(without(town()));
+        const { id: few } = await snapshot();
+        await eye('card:event:e1', false);
+        await save(town());
+        const before = await stateNow();
+        await lay(await stateOf(few));
+        await lay(before);
+        expect(await shut()).toEqual([]);
+      });
+
+      it('what is kept of a hide is its settlement\'s alone, stays 30 days, and goes with the settlement and with the account', async () => {
+        const gone = async (/** @type {string} */ who, /** @type {string} */ t) => {
+          await as(who, 'select public.set_dossier_eye($1, $2, $3)', [t, 'card:event:e1', true]);
+          await save(without(town()), t);
+          if (who !== MAKER) await as(who, 'update public.settlements set data = $2::jsonb where id = $1', [t, JSON.stringify(without(town()))]);
+          await as(who, 'select public.set_dossier_eye($1, $2, $3)', [t, 'card:event:e1', false]);
+        };
+        const all = async () => (await q('select settlement_id as s from public.settlement_hides_kept order by 1')).map((r) => r.s);
+        const { id: v } = await snapshot(MAKER, TOWN);
+        await gone(MAKER, SECOND);
+        await gone(OTHER, THEIRS);
+        await save(without(town()));
+        await lay(await stateOf(v));
+        expect(await shut()).toEqual([]); // the other settlements' hides close nothing here
+        await gone(MAKER, TOWN);
+        expect(await all()).toEqual([TOWN, SECOND, THEIRS]);
+        for (const who of [MAKER, OTHER, null]) {
+          for (const sql of ['select * from', 'delete from']) expect(await refusal(as(who, `${sql} public.settlement_hides_kept`))).toMatch(/^42501 /);
+        }
+        await run(morning(29));
+        expect(await all()).toHaveLength(3);
+        await q('delete from public.settlements where id = $1', [TOWN]);
+        expect(await all()).toEqual([SECOND, THEIRS]);
+        await q('update public.profiles set deleted_at = now() where id = $1', [MAKER]);
+        expect(await all()).toEqual([THEIRS]);
+        await again();
+        await run(morning(32));
+        expect(await all()).toEqual([]);
+      });
+
       it('a secret and a person\'s own entry come back closed as they were', async () => {
         await eye('field:npc:p1:secret', true);
         await setTown("gallery_member_overrides = gallery_member_overrides || '{\"p2\": {\"revealDm\": false}}'");
