@@ -56,6 +56,8 @@ const birthCensus = (seed) => {
   const size = parts.at(-2); const crisis = seed.startsWith('r2s-') ? parts.slice(1, -2).join('-') : null;
   return generateSettlementPipeline(configOf({ size, crisis }, DEFAULT_CONFIG, birthConfig), null, { seed, customContent: {} });
 };
+/** What the made towns work with is brought in, so that none of their institutions is short of it: the half-way line is what is asked. */
+const MATERIALS = Object.freeze(['Animal hides', 'Medicinal herbs', 'Timber', 'Clay']);
 /** @param {any} town */
 const halfWay = (town) => resourceGapLines(town).map((g) => g.impact).filter((t) => t.includes('stops half-way'));
 
@@ -64,7 +66,7 @@ describe('the half-way line names only the houses the roster lacks by kind (item
 
   test('the unit: a house of the named one\'s family or ladder answers it; another kind does not', () => {
     const town = (/** @type {string[]} */ names, /** @type {string} */ chain, /** @type {string[]} */ missing) => ({
-      name: 'Testford', config: {}, economicState: { primaryExports: [] }, institutions: names.map((name) => ({ name })),
+      name: 'Testford', config: {}, economicState: { primaryExports: [], primaryImports: MATERIALS }, institutions: names.map((name) => ({ name })),
       resourceAnalysis: { gaps: [{ chain, missing, impact: 'Cannot produce final goods, limited to intermediate products', severity: 'medium' }] },
     });
     expect(familyOfInstitution({ name: 'Tannery' })?.key, 'anchored: the catalogue places the tannery').toBe(familyOfInstitution({ name: 'Tanners' })?.key);
@@ -127,7 +129,7 @@ describe('the half-way line names only the houses the roster lacks by kind (item
 describe('R1: a house of the missing house\'s trade finishes the work, and one finisher silences the line', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
   const town = (/** @type {string[]} */ names, /** @type {string} */ chain, /** @type {string[]} */ missing) => ({
-    name: 'Testford', config: {}, economicState: { primaryExports: [] }, institutions: names.map((name) => ({ name })),
+    name: 'Testford', config: {}, economicState: { primaryExports: [], primaryImports: MATERIALS }, institutions: names.map((name) => ({ name })),
     resourceAnalysis: { gaps: [{ chain, missing, impact: 'Cannot produce final goods, limited to intermediate products', severity: 'medium' }] },
   });
 

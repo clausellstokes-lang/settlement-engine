@@ -17,6 +17,7 @@
  */
 import { describe, expect, test } from 'vitest';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { olderSettlement } from '../helpers/olderSettlement.js'; // the four stories are read from the facts
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import * as HI from '../../src/domain/facts/houseInputAtHand.js';
@@ -50,7 +51,7 @@ const configOf = (seed) => {
 };
 const towns = new Map();
 /** @param {string} seed @returns {any} */
-const town = (seed) => { if (!towns.has(seed)) towns.set(seed, generateSettlementPipeline(configOf(seed), null, { seed, customContent: {} })); return towns.get(seed); };
+const town = (seed) => { if (!towns.has(seed)) towns.set(seed, generateSettlementPipeline(olderSettlement(configOf(seed)), null, { seed, customContent: {} })); return towns.get(seed); };
 /** @param {unknown} x */
 const j = (x) => JSON.stringify(x);
 

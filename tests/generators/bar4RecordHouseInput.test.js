@@ -9,7 +9,9 @@
 // the gap line that now prints, and the caravanserai the road feeds, silent by design.
 import { beforeAll, describe, expect, it } from 'vitest';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
+import { olderSettlement } from '../helpers/olderSettlement.js'; // one saved before is read by its gap rows
 import { houseInputSplits } from '../helpers/houseInputSplit.js';
+import { rowMarkText } from '../../src/domain/display/crisisStoppedRow.js';
 import { resourceGapLines } from '../../src/domain/display/validationOnPage.js';
 import { CHAIN_INPUTS } from '../../src/domain/facts/houseInputAtHand.js';
 
@@ -53,13 +55,13 @@ beforeAll(async () => {
   const { generateSettlementPipeline } = await import('../../src/generators/generateSettlementPipeline.js');
   const { DEFAULT_CONFIG } = await import('../../src/store/configSlice.js');
   await boundary.loadGenerationLawPayloads();
-  for (const seed of SEEDS) BORN.set(seed, generateSettlementPipeline(boundary.birthConfig({ ...DEFAULT_CONFIG, ...configOf(seed) }), null, { seed, customContent: {} }));
+  for (const seed of SEEDS) BORN.set(seed, generateSettlementPipeline(olderSettlement(boundary.birthConfig({ ...DEFAULT_CONFIG, ...configOf(seed) })), null, { seed, customContent: {} }));
 }, 600000);
 
-/** The gap line of a house, as the page's reader spells it from the chain table (never a literal sentence). */
-const gapLineOf = (/** @type {string} */ chainKey, /** @type {string} */ house) => {
-  const spec = CHAIN_INPUTS[chainKey];
-  return `No ${spec.noun} ${spec.plural ? 'reach' : 'reaches'} the ${house}.`;
+/** Whether the page says this house is short of this chain's input: one line a good names every institution short of it (ONE SET OF WORDS, 2026-12-24). */
+const saysShort = (/** @type {any} */ town, /** @type {string} */ chainKey, /** @type {string} */ house) => {
+  const head = `Short of ${CHAIN_INPUTS[chainKey].noun}: `;
+  return resourceGapLines(town).some((l) => l.impact.startsWith(head) && l.impact.slice(head.length, -1).split(', ').includes(`the ${house}`));
 };
 
 /** The page's line for a worked-out house (`display/validationOnPage.js`). @param {string} house */
@@ -108,29 +110,33 @@ describe('R1: a house the record calls short of its input is short on the page t
     // beside it struck (one house, one material, one line). No town of the 720 or the 150 prints the burner's general line alone
     // (every short burner is worked out), so the claim stays on this town, by the line the page now prints for the house.
     expect(resourceGapLines(BORN.get(BURNER_SHORT)).map((l) => l.impact)).toContain(workedOutLineOf('charcoal burner'));
-    expect(resourceGapLines(sawmillArrived()).map((l) => l.impact)).toContain(gapLineOf('timber', 'sawmill'));
-    // a siege shuts the road: the besieged caravanserai is short, and says so
-    expect(resourceGapLines(BORN.get('r2s-under_siege-town-1')).map((l) => l.impact)).toContain(gapLineOf('camelCaravan', "merchants' hostel"));
+    expect(saysShort(sawmillArrived(), 'timber', 'sawmill')).toBe(true);
+    // a siege shuts the road: the besieged caravanserai says the siege, first and alone, on its card, and no line beside it says a lack
+    const besieged = BORN.get('r2s-under_siege-town-1');
+    expect(rowMarkText(besieged, 'house', besieged.institutions.find((/** @type {{ name?: string }} */ i) => i?.name === 'Caravanserai'))).toBe('Stopped by the siege.');
+    expect(saysShort(besieged, 'camelCaravan', "merchants' hostel")).toBe(false);
   });
 
   it('KEEP: a commercial sawmill with no timber is short by its kind, its line names it as the sawmill', () => {
     const town = BORN.get(REKEYED.commercialSawmill);
     expect(town.institutions.some((/** @type {{ name?: string }} */ i) => i?.name === 'Sawmill (commercial)')).toBe(true);
     expect(town.resourceAnalysis.gaps.filter((/** @type {{ institution?: string, kind?: string }} */ g) => g.institution === 'Sawmill (commercial)').map((/** @type {{ kind?: string }} */ g) => g.kind)).toEqual(['missing', 'missing']);
-    expect(resourceGapLines(town).map((l) => l.impact)).toContain(gapLineOf('timber', 'sawmill'));
+    expect(saysShort(town, 'timber', 'sawmill')).toBe(true);
   });
 
-  it('POSITIVE CONTROL (the rung arm): a commercial sawmill with no timber whose gap rows are struck fires', () => {
+  it('POSITIVE CONTROL (the rung arm): a commercial sawmill with no timber whose gap rows are struck is still said to be short, and fires where the page is silent', () => {
     const town = structuredClone(BORN.get(REKEYED.commercialSawmill));
     town.resourceAnalysis.gaps = town.resourceAnalysis.gaps.filter((/** @type {{ institution?: string }} */ g) => g.institution !== 'Sawmill (commercial)');
-    expect(houseInputSplits(town).map((x) => x.house)).toEqual(['Sawmill (commercial)']);
+    expect(saysShort(town, 'timber', 'sawmill')).toBe(true);
+    expect(houseInputSplits(town)).toEqual([]);
+    expect(houseInputSplits(town, { silent: true }).map((x) => x.house)).toContain('Sawmill (commercial)');
   });
 
   it('KEEP: a caravanserai the connected road feeds has no gap row and no gap line (silent by design: the route is its trade)', () => {
     const town = BORN.get('r2r-hamlet-14');
     expect(town.resourceAnalysis.gaps.filter((/** @type {{ institution?: string }} */ g) => g.institution === 'Caravanserai')).toEqual([]);
     // the anchor: the house stands on the roster and its road is connected (what holds instead of the gap)
-    expect(resourceGapLines(town).map((l) => l.impact)).not.toContain(gapLineOf('camelCaravan', 'caravanserai')); // anchored: the roster and the road are matched on the lines below
+    expect(saysShort(town, 'camelCaravan', 'caravanserai')).toBe(false); // anchored: the roster and the road are matched on the lines below
     expect(town.institutions.some((/** @type {{ name?: string }} */ i) => i?.name === 'Caravanserai')).toBe(true);
     expect(town.config.tradeRouteAccess).toBe('road');
   });

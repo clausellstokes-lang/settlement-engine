@@ -10,6 +10,7 @@
 // The printed lines read are the record's arrival scene and the general desk's lines (the owner's read, every section),
 // the two writers of the kind. Measured at the base 8aef8e7d46 (the census's dump of the Overview): the counts are in
 // docs/chair/2026-11-16/bar4/BAR4-SCENES-HANDBACK.md.
+import { olderSettlement } from '../helpers/olderSettlement.js'; // the facts of a trade at work are read
 import { beforeAll, describe, expect, it } from 'vitest';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 import { scenePresumptionFindings, PRESUMES } from '../helpers/scenePresumption.js';
@@ -71,7 +72,7 @@ beforeAll(async () => {
   const { generalDeskLines } = await import('../../src/components/new/generalDeskRead.js');
   await boundary.loadGenerationLawPayloads();
   born0 = (/** @type {string} */ seed) => {
-    const town = generateSettlementPipeline(boundary.birthConfig({ ...DEFAULT_CONFIG, ...configOf(seed) }), null, { seed, customContent: {} });
+    const town = generateSettlementPipeline(olderSettlement(boundary.birthConfig({ ...DEFAULT_CONFIG, ...configOf(seed) })), null, { seed, customContent: {} });
     let desk = [];
     try { desk = stringsOf(generalDeskLines(town, { publicDossier: false, playerView: false, tier: town?.tier })); } catch { /* a desk that throws prints nothing */ }
     return { town, lines: [String(town.arrivalScene || ''), ...desk] };
