@@ -28,7 +28,7 @@ import { cardInstitutionDoorOf, cardRoleWordWithheldOf } from '../../domain/peop
 import { keeperFormOf, seatKeeperOf, seatedKeeperForm } from '../../domain/people/seatKeeper.js'; import { BORN_OPENS_LINE, bornToTheTitle, peopleShownOf, personShownOf, rulerNameShown, rulerTitleOn, seatTitleOnCard } from '../../domain/seat/rulerTitleShown.js'; import { seatPowerOf } from '../../domain/seat/governmentRecord.js'; import { governmentNamesOf } from '../../domain/dossier/governmentNames.js';
 import { shownHonorificOf } from '../../domain/people/seatKeeperDisplay.js';
 import { allegianceOf, handlerNameableOf } from '../../domain/people/allegiance.js';
-import { rowMarkText } from '../../domain/display/crisisStoppedRow.js'; import { officeAsHeld } from '../../data/officeHolderForms.js'; import { copiedRoleAsHeld, roleSearchWordsOf } from '../../data/copiedRoleAsHeld.js'; // CULTURE-TRUE 127 (127-33): the one print door
+import { rowMarkText } from '../../domain/display/crisisStoppedRow.js'; import { dealingShown } from '../../domain/display/dealingShown.js'; import { officeAsHeld } from '../../data/officeHolderForms.js'; import { copiedRoleAsHeld, roleSearchWordsOf } from '../../data/copiedRoleAsHeld.js'; // CULTURE-TRUE 127 (127-33): the one print door
 import {
   NPC_GOALS, NPC_ROLE_ARCHETYPES, npcFacetOf,
 } from '../../domain/npc/npcBank.js';
@@ -206,14 +206,10 @@ export function ConflictCard({conflict:c}) {
  * line matched twelve trade verbs ("How they deal Short of wool. Talks about who is weaving what ..."): every reader of the
  * sixth read read it as broken (25 LOW rows), and 1,589 lines of a marked house's keeper of the census's 720 carried none.
  * BAR7-CARDS item 1 (the chair's ruling CM1, 2026-11-17; vetoable by the owner): THE PERSON'S SENTENCES ARE LEFT AS
- * WRITTEN. "How they deal" prints the birth-drawn `presentation.behaviour` as drawn, nothing set in front of it; the
- * house's mark is the card's own line (`houseMarkShown`). Display only: no draw, no stored byte.
- * @param {Record<string, any>} npc @param {Record<string, any> | null} [_settlement] kept for the callers' form
- * @returns {string}
+ * WRITTEN. "How they deal" prints the birth-drawn `presentation.behaviour`, nothing set in front of it; the house's mark
+ * is the card's own line (`houseMarkShown`). Read through `domain/display/dealingShown.js`, as the print reads it.
  */
-export function dealingShown(npc, _settlement) {
-  return typeof npc?.presentation?.behaviour === 'string' ? npc.presentation.behaviour.trim() : '';
-}
+export { dealingShown };
 
 /**
  * BAR7-CARDS item 1 (the chair's ruling CM1, 2026-11-17; vetoable by the owner): A PERSON'S CARD SAYS ITS HOUSE'S STATE

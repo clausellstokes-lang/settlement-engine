@@ -22,13 +22,14 @@
  * BAR8 K-PEOPLE (LAW 13 rule 13b, C37891): the three lines that hold someone inside (the held friend, its tension, the
  * crewmate "the prisoner") presume a prison, what the Legal row prints: each DECLARES the existing atom `prison`
  * (`defenseFacts.js :: hasPrison`) in place of `colour`; where the town keeps none, the index is refused and the
- * archetype's other lines carry the tie (`relationshipArchetypes.js :: createTieProseDraw`).
+ * archetype's other lines carry the tie (`relationshipArchetypes.js :: createTieProseDraw`). In the same way the one line of
+ * someone who comes back to the place excludes a siege, when nobody comes in.
  */
 
 /** @typedef {{ name?: string }} TieCard */
 /** @typedef {Readonly<{ body: string, members: string, member: string }>} ForceWords */
 /** @typedef {(r: TieCard, s: TieCard, f: ForceWords) => string} TieLine */
-/** @typedef {TieLine | Readonly<{ line: TieLine, colour?: boolean, needs?: string[] }>} TieRow */
+/** @typedef {TieLine | Readonly<{ line: TieLine, colour?: boolean, needs?: string[], excludes?: string[] }>} TieRow */
 
 export const HANDLER_TIE_LINES = Object.freeze({
   // greed · hunger_for_status
@@ -87,7 +88,7 @@ export const HANDLER_TIE_LINES = Object.freeze({
       { line: (r, s) =>
         `${r.name}'s family has begun asking where the early money came from. ${s.name} has told ${r.name} that the questions must stop.`, colour: true },
       { line: (r, s) =>
-        `Someone from ${r.name}'s past has come back and remembers who paid the fees. ${s.name} wants to know what ${r.name} means to do about it.`, colour: true },
+        `Someone from ${r.name}'s past has come back and remembers who paid the fees. ${s.name} wants to know what ${r.name} means to do about it.`, excludes: ['crisis: under_siege'] },
       { line: (r, s) =>
         `${s.name} has asked ${r.name} to repay the old help with one large favour, the first in years. ${r.name} has not refused and does not want to agree.`, colour: true },
       { line: (r, s) =>
