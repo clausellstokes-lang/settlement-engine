@@ -19,6 +19,7 @@
 import { filterDeclared, lineText } from '../domain/facts/drawDeclared.js';
 import { factsOf } from '../domain/facts/factsOf.js';
 import { getActiveRng } from '../kernel/rngContext.js';
+import { createPRNG } from '../kernel/prng.js';
 import { migrationDirectionOfConfig } from '../domain/migrationDirection.js';
 import { FOOD_IMPORT_RATES, SIEGE_PRODUCTION_KEPT } from '../data/foodImportRates.js';
 import { FOOD_SECURITY_BANDS, FOOD_SECURITY_CUTS, foodSecurityFlagsOf } from '../data/bandLadders.js';
@@ -233,6 +234,7 @@ export function generateFoodSecurity(tier, institutions, config, storesShare = 1
   // would double-count). Golden-shifting (G2).
   if (stresses.includes('wartime'))        { productionMult  *= 0.85; }
   if (stresses.includes('slave_revolt'))   { productionMult  *= 0.80; }
+  if (stresses.includes('monster_pressure')) { productionMult *= 0.85; } // raids keep people from the outlying ground, as a war does
   // WIRING-W0 (R-W7 e): more mouths only where the record declares ARRIVALS (domain/migrationDirection.js).
   if (stresses.includes('mass_migration') && migrationDirectionOfConfig(config) !== 'departures') { consumptionMult *= 1.15; }
 
@@ -247,7 +249,8 @@ export function generateFoodSecurity(tier, institutions, config, storesShare = 1
   // number. Forked into an ISOLATED sub-stream so it never perturbs other
   // economy consumers' RNG; deterministic per seed; a flat 1.0 (no jitter) when
   // no seeded RNG is active (non-pipeline callers stay deterministic).
-  const _cropRng = getActiveRng()?.fork?.('food.cropFortune') || null;
+  // One harvest luck a seed: the food record and every later reading of it draw the same luck, on the stream the birth drew it from.
+  const _cropRng = config._fortuneSeed != null ? createPRNG(String(config._fortuneSeed)).fork('generateEconomy').fork('food.cropFortune') : getActiveRng()?.fork?.('food.cropFortune') || null;
   const cropFortune = _cropRng ? 1 + (_cropRng.random() * 2 - 1) * 0.08 : 1;
   // What the place grows itself: the share of its own need its fields cover, on the part of
   // its need it feeds itself. The hinterland's share (none for a hamlet, half for a

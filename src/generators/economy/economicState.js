@@ -32,6 +32,7 @@ import { GRAIN_OWN_FIELDS_LINE, GRAIN_SURPLUS_LINE, LOCAL_COAL_LINE, LOCAL_COAL_
 
 
 export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggles = {}, config = {}, cultureKeys = undefined, stapleWithheld = undefined, seed = undefined) => { const drawnRoster = stapleWithheld?.length ? [...institutions, ...stapleWithheld] : institutions; // STAPLE BUILD 6: `stapleWithheld`, the rows the staple withheld as the draw gave them; the food writer and the standing read the roster as drawn (A TOWN IS NOT POORER FOR A HOUSE ITS STAPLE DOES NOT NEED) // STAPLE BUILD 5, U5's second cut: `cultureKeys`, a blend's two culture keys, handed to the food writer whose record is stored (`_keptFoodSec`), for the staple's mix
+  if (seed != null) config = { ...config, _fortuneSeed: seed }; // the harvest's luck is the seed's (foodGenerator.js)
   // `tradeRoute` is this generator's own resolved-route argument and is the
   // authority for every route question asked below, world law included. The
   // pipeline's effective config repeats it, but a direct caller's config need
