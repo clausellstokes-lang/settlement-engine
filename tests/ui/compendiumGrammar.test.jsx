@@ -158,7 +158,7 @@ describe('the Institutions section in the sample\'s form', () => {
       expect(li.hasAttribute('data-filter-entry'), li.id).toBe(true);
       expect(li.querySelector(':scope > details.cx-fold > summary .cx-name')?.textContent.length, li.id).toBeGreaterThan(0);
       for (const dt of li.querySelectorAll('.cx-body dl.cx-facts dt')) {
-        expect(['People', 'Size', 'Priority', 'Backs', 'Services', 'Flows into'], li.id).toContain(dt.textContent); // RE-AIMED: row 104 of the apple pass (12:18 UTC on 2026-12-19) // TOWN FIT 1 (F4): "People", ruled by the chair at 20:19 UTC on 2026-12-18
+        expect(['People', 'Size', 'Priority', 'Backs', 'Services', 'Needs', 'Makes', 'Flows into'], li.id).toContain(dt.textContent); // RE-AIMED: row 104 of the apple pass (12:18 UTC on 2026-12-19) // TOWN FIT 1 (F4): "People", ruled by the chair at 20:19 UTC on 2026-12-18
       }
     }
     expect(c.querySelectorAll('ul.cx-roll .cx-core')).toHaveLength(c.querySelectorAll('ul.cx-roll [title="Stands in almost every settlement of its size."]').length);
@@ -214,7 +214,7 @@ describe('the Institutions section in the sample\'s form', () => {
       expect(sum, q).toBeLessThan(282);
       expect(shown, `${q}: a count is displayed`).toBeGreaterThan(0);
     }
-    expect(countsHold(c, RESULTS).shown, 'under "Magic" four counts are displayed').toBe(4);
+    expect(countsHold(c, RESULTS).shown, 'under "Magic" six counts are displayed').toBe(6);
   });
   // SITE-PAGE COMPENDIUM 10, unit 1 (the chair's ruling on the reader's R1-1): UNDER A SEARCH THE PAGE SHOWS EXACTLY
   // THE ROWS THE BASE SHOWED FOR THAT SEARCH, and every displayed count equals its displayed rows. The base's rows
@@ -222,18 +222,25 @@ describe('the Institutions section in the sample\'s form', () => {
   it('under a search, shows exactly the rows the page showed before its rebuild (pinned by id), its counts equal to them', () => {
     const pinned = JSON.parse(readFileSync('tests/ui/compendiumInstitutionsSearch.base.json', 'utf8')).rows;
     // Second pass, rows 1299 and 1306 to 1315: a text in new words holds a word it did not hold, or no longer holds one.
+    // What an institution needs, makes and flows into finds it as well since 2026-12-24 ("trade access", "Shepherd", "Craft guilds").
     const MOVED = {
-      trade: { gone: ['inst-craft-guilds-100-150', 'inst-smuggling-operation', 'inst-black-market'], come: ['inst-multiple-court-buildings', 'inst-district-markets-5-10', 'inst-slave-market-district'] },
-      Rel: { gone: [], come: ['inst-multiple-courthouses', 'inst-fighting-pits'] },
-      Magic: { gone: [], come: ['inst-gambling-district'] },
-      Guild: { gone: [], come: ['inst-carriers-hiring-hall'] },
+      trade: { gone: ['inst-salt-works', 'inst-craft-guilds-100-150', 'inst-black-market'],
+        come: ['inst-smuggling-waypoint', 'inst-annual-fair', 'inst-carriers-guild', 'inst-carriers-hiring-hall', 'inst-chroniclers-exchange', 'inst-common-grazing-land', 'inst-customs-house', 'inst-district-markets-5-10', 'inst-farmland', 'inst-harbour-master-s-office', 'inst-listening-post', 'inst-major-annual-fairs', 'inst-shepherd-collective', 'inst-slave-market-district', 'inst-stable-master', 'inst-subsistence-farming', 'inst-warehouse-district', 'inst-waystation', 'inst-multiple-court-buildings'] },
+      Rel: { gone: [],
+        come: ['inst-common-grazing-land', 'inst-farmland', 'inst-shepherd', 'inst-shepherd-collective', 'inst-stable-master', 'inst-subsistence-farming', 'inst-fighting-pits', 'inst-multiple-courthouses'] },
+      Magic: { gone: [],
+        come: ['inst-sage-s-quarter', 'inst-alchemist-quarter', 'inst-printing-house', 'inst-gambling-district', 'inst-major-monasteries-5-10', 'inst-multiple-monasteries', 'inst-monastery-or-friary'] },
+      Guild: { gone: ['inst-furrier-s-district'],
+        come: ['inst-sage-s-quarter', 'inst-glassblower', 'inst-glassmakers', 'inst-printing-house', 'inst-smelter', 'inst-carriers-hiring-hall', 'inst-mine', 'inst-mine-open-cast', 'inst-major-monasteries-5-10', 'inst-multiple-monasteries', 'inst-monastery-or-friary'] },
+      farm: { gone: [],
+        come: ['inst-common-grazing-land', 'inst-shepherd', 'inst-shepherd-collective'] },
     };
     for (const [q, { gone, come }] of Object.entries(MOVED)) {
       for (const id of gone) expect(pinned[q], `${q}: ${id}`).toContain(id);
       pinned[q] = [...pinned[q].filter((id) => !gone.includes(id)), ...come];
     }
     expect(Object.keys(pinned)).toEqual(expect.arrayContaining(['trade', 'Rel', 'Magic', 'Guild', 'Economy', 'farm']));
-    expect(pinned.trade).toHaveLength(30);
+    expect(pinned.trade).toHaveLength(46);
     const c = page();
     const field = c.querySelector('input.cx-search');
     // LISTS 110: the pinned rows, each class A to Z by the name printed: in the order they stand in at rest (held below).

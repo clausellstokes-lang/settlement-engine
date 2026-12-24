@@ -92,6 +92,11 @@ export function oneLinePerFact(reasons, ctx) {
     && !(r.code === 'land-withholds' && said('terrain-needed')));
 }
 
+/** The most names of a run printed here; the Compendium prints the whole run. */
+const NAMES_SHOWN = 8;
+/** @param {string[]} names */
+const firstNames = (names) => (names.length > NAMES_SHOWN ? `${names.slice(0, NAMES_SHOWN).join(', ')} and ${names.length - NAMES_SHOWN} more` : names.join(', '));
+
 /**
  * One institution's facts, its size first, then as the Compendium's fold prints them (its order and its labels), each with a value.
  * @param {any} choice a row of `institutionChoices`
@@ -107,7 +112,9 @@ function factRows(choice) {
     // no share and no rank is printed beside these, so each run stands A to Z by the word printed
     ['Backs', f.backing ? aToZ(f.backing.map((b) => cap(b.archetype))).join(', ') : ''],
     ['Services', f.services ? aToZ(f.services.map((s) => institutionDisplayName(s))).join(', ') : ''],
-    ['Flows into', f.flowsInto ? aToZ(f.flowsInto.map((good) => String(goodNamePrinted(good)))).join(', ') : ''],
+    ['Needs', f.needs ?? ''],
+    ['Makes', f.makes ?? ''],
+    ['Flows into', f.flowsInto ? firstNames(f.flowsInto.map((t) => t.printed)) : ''],
   ].filter(([, value]) => value));
 }
 

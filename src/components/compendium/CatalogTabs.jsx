@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react';
-import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js'; import { curly } from '../../domain/display/townText.js';
+import { curly } from '../../domain/display/townText.js';
 import { orderByName } from '../../design/organic/lookOrder.js';
 import { getInstitutionalCatalog, getFullCatalogWithTierMeta } from '../../generators/lookups.js';
 // THE REGISTRY-RENDER LAW: tiers, archetypes and relationships all render from the
@@ -310,7 +310,7 @@ export function NeighbourTab({ search='' }) {
 
 // H7 — what each institution card adds, every line READ from a registry
 // (domain/compendium/institutionFacts.js). A field a registry does not hold prints no line.
-// The owner's own nouns label the three: "Backs", "Services", "Flows into"; "Size" is the
+// The owner's own nouns label "Backs", "Services" and "Flows into", "Needs" and "Makes" stand before the last; "Size" is the
 // configuration panel's word, and "Priority" names one of the Forge's five.
 const tierLabel = (id) => SIZE_LABEL[id] || (CD.tiers.find((t) => t.id === id) || {}).label || null;
 // The facts as the field list of the entry's fold (CompendiumRoll.jsx `RollFacts`), in today's order.
@@ -337,10 +337,14 @@ function printedCardText(inst) {
     ['Priority', f.priority],
     ['Backs', f.backing && f.backing.map((b) => cap(b.archetype)).join(', ')],
     ['Services', f.services && f.services.map((n) => institutionDisplayName(n)).join(', ')],
-    ['Flows into', f.flowsInto && f.flowsInto.join(', ')],
+    ['Needs', f.needs],
+    ['Makes', f.makes],
+    ['Flows into', f.flowsInto && f.flowsInto.map((t) => t.printed).join(', ')],
   ].filter(([, v]) => v).map(([label, v]) => `${label}: ${v}`);
   return [institutionHouseLabel(inst), inst.required ? 'Core' : '', inst.category || '', catalogText(inst), ...lines].join('');
 }
+/** What an institution needs, makes and hands on, as its fold prints it: a search finds it by these words too. */
+const tradeWords = (inst) => { const f = institutionFacts(inst); return [f.needs, f.makes, ...(f.flowsInto || []).map((t) => t.printed)].filter(Boolean).join(', '); };
 // A service that bears another institution's printed name is a link to that institution's row (`addressOf`).
 function InstitutionFacts({ inst, addressOf }) {
   const f = institutionFacts(inst);
@@ -352,7 +356,9 @@ function InstitutionFacts({ inst, addressOf }) {
     // share is printed, so each run stands A to Z by the word printed (LISTS 1, rows 9 to 11)
     ['Backs', f.backing && orderByName(f.backing.map((b) => cap(b.archetype)), (w) => w).join(', ')],
     ['Services', f.services && f.services.length > 0 && <NamedList names={orderByName(f.services.map((n) => institutionDisplayName(n)), (w) => w)} addressOf={(n) => addressOf(n, inst)} />],
-    ['Flows into', f.flowsInto && orderByName(f.flowsInto.map((good) => String(goodNamePrinted(good))), (w) => w).join(', ')],
+    ['Needs', f.needs],
+    ['Makes', f.makes],
+    ['Flows into', f.flowsInto && <NamedList names={f.flowsInto.map((t) => nameMarkPrinted(t.printed))} addressOf={(n) => addressOf(n, inst)} />],
   ]} />;
 }
 
@@ -392,7 +398,7 @@ export function InstitutionsTab({ _config, search }) {
     // §934.13 — the DISPLAYED label is searchable too, or a reader who types the words
     // printed on the card in front of them gets no results. The raw key stays searchable
     // so a DM who knows the engine's spelling still finds the entry.
-    return pool.filter(i => holds(i.name) || holds(institutionDisplayName(i)) || holds(institutionHouseLabel(i)) || holds(catalogText(i)) || holds(i.category) || (i.tags||[]).some(holds) || earlierPrintedNames(i.name).some(holds));
+    return pool.filter(i => holds(i.name) || holds(institutionDisplayName(i)) || holds(institutionHouseLabel(i)) || holds(catalogText(i)) || holds(i.category) || holds(tradeWords(i)) || (i.tags||[]).some(holds) || earlierPrintedNames(i.name).some(holds));
   }, [pool, search]);
   // THE ROWS A SEARCH SHOWS (SITE-PAGE COMPENDIUM 10, unit 1): exactly the rows the page showed before its
   // rebuild. Then each institution was a card the panel's in-place filter kept only when the card's printed text
