@@ -15,6 +15,8 @@ import { WARE_NAMES } from '../../src/domain/display/wareNames.js';
 import { FORTUNE_LAW_CONFIG_KEY, hasGoodsAccount, SIZE_RELATIVE_FORTUNE_LAW_VERSION } from '../../src/domain/fortune/fortuneLaw.js';
 import { applyInstitutionRenameToSettlement } from '../../src/domain/institutionRename.js';
 import { institutionMatchesProcessor } from '../../src/domain/institutions/processorMatch.js';
+import { WARE_OF_GOOD } from '../../src/domain/supply/goodsTownInputs.js';
+import { goodsOfListName } from '../../src/domain/supply/listNameGoods.js';
 import { settlePrices } from '../../src/domain/supply/settlePrices.js';
 import { takeUnits, workTown } from '../../src/domain/townEdit/houseWorking.js';
 import { generateFoodSecurity } from '../../src/generators/foodGenerator.js';
@@ -71,6 +73,29 @@ describe('what a settlement stores of its prices', () => {
     expect(claims.length, 'positive control').toBeGreaterThan(0);
     expect(claims.every((o) => o.step === NO_PRICE && [...land.bearers, ...(land.fallback || [])].includes(o.institution))).toBe(true);
     expect(TOWNS.some((town) => town.economicState.offerSteps.some((/** @type {any} */ o) => isPriceStep(o.step))), 'and others have a price').toBe(true);
+  });
+  it('its lists say what its prices say: no ware is sold and bought, and nothing sold is dear for any other reason than a crisis that wants it', () => {
+    const waresOf = (/** @type {string} */ label) => (goodsOfListName(label) || []).flatMap((good) => WARE_OF_GOOD.get(good) ?? []);
+    let sales = 0;
+    for (const town of TOWNS) {
+      const { primaryExports, primaryImports, priceSteps } = town.economicState;
+      const steps = new Map(priceSteps.map((/** @type {any} */ row) => [row.ware, row]));
+      const dear = (/** @type {string} */ ware) => priceRankOf(steps.get(ware)?.step ?? 'usual') >= priceRankOf('half_more') && !steps.get(ware).why.startsWith('want:');
+      const own = primaryExports.filter((/** @type {string} */ label) => !/transit/i.test(label)).map(waresOf).filter((/** @type {string[]} */ wares) => wares.length);
+      for (const wares of own) expect(wares.every(dear), `${town.name}: ${wares}`).toBe(false);
+      sales += own.length;
+      const lacks = primaryImports.filter((/** @type {string} */ label) => !/luxury|silk|spice|exotic|wine/i.test(label)).flatMap(waresOf);
+      if (!town.config.stressTypes?.includes('under_siege')) expect(lacks.filter((/** @type {string} */ ware) => own.flat().includes(ware)), town.name).toEqual([]);
+    }
+    expect(sales, 'positive control').toBeGreaterThan(20);
+  });
+  it('no sentence on the income names a trade the lists do not hold', () => {
+    const trades = [[/salt fish are a major regional export/, 'primaryExports', /salt(?:ed)? fish/i], [/sold on to other towns/, 'primaryExports', /^coal/i],
+      [/Grain purchased from farming regions/, 'primaryImports', /grain/i], [/none is left to sell/, 'primaryExports', null]];
+    for (const { name, economicState } of TOWNS) for (const { desc } of economicState.incomeSources) for (const [says, list, good] of trades) {
+      if (!says.test(desc || '')) continue;
+      expect(economicState[list].some((/** @type {string} */ label) => (good || /grain|flour/i).test(label)), `${name}: ${desc}`).toBe(!!good);
+    }
   });
   it('a ruined institution makes nothing, serves nobody and has no price: the place is as if it had none', () => {
     const town = structuredClone(TOWNS[3]);

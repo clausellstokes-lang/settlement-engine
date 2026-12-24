@@ -86,7 +86,8 @@ const PROMISES = {
       { clause: 'a harbour town · tag Coastal trade', holds: (s) => s.tier === 'town' && s.config.terrainType === 'coastal' && s.config.tradeRouteAccess === 'port' },
       { clause: 'with docks and a harbour master', holds: (s) => hasInstitution(s, /^Docks\/port facilities$/) && hasInstitution(s, /^Harbour master's office$/) },
       { clause: 'the merchants and the church hold power (both among the three strongest) · tag Merchants and church', holds: (s) => ['Merchants', 'Religion'].every((name) => strongest(s, 3).includes(name)) && hasInstitution(s, /^Parish churches/) },
-      { clause: 'all the iron comes from elsewhere (Iron among the imports, no deposit, no ore or iron among its own goods) · tag Imported iron', holds: (s) => goodNames(s, 'primaryImports').includes('Iron') && conditionOf(s, 'iron_deposits') == null && !goodNames(s, 'localProduction').some((name) => /\b(?:iron|ore)\b/i.test(name)) },
+      // RE-AIMED 2026-12-24 (the account of goods): a town whose smith smelts for himself buys the ore and no iron, and that is iron from elsewhere too.
+      { clause: 'all the iron comes from elsewhere (Iron or Iron ore among the imports, no deposit, no ore or iron among its own goods) · tag Imported iron', holds: (s) => goodNames(s, 'primaryImports').some((name) => /^Iron(?: ore)?$/.test(name)) && conditionOf(s, 'iron_deposits') == null && !goodNames(s, 'localProduction').some((name) => /\b(?:iron|ore)\b/i.test(name)) },
     ],
   },
   'sample-blackcrag': {

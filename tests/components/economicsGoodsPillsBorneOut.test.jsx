@@ -21,19 +21,23 @@ vi.mock('../../src/hooks/useIsMobile.js', () => ({ default: () => false }));
 
 import { EconomicsTab } from '../../src/components/new/tabs/EconomicsTab.jsx';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
-import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { birthConfigWith } from '../helpers/bornUnderLawBefore.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { exportsAsPrinted } from '../../src/domain/display/tradeListDisplay.js';
 import { expectAbsentWithAnchor, expectPresentThenAbsent } from '../helpers/anchoredNegatives.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
+
+/** The settlements of the law before (2026-12-24): each was picked for a line that the new law tells of other settlements. */
+const bornWith = birthConfigWith(['rww-city-famine-1', 'rww-metropolis-famine-1', 'rr2s-hamlet-under_siege-rand-1']);
 
 /** The app's own shape, as the readers born their towns (rww-: render.rww.jsx; rr2s-: render.rr2s.jsx). @param {string} seed */
 const birthApp = (seed) => {
   const m = /** @type {RegExpMatchArray} */ (seed.match(/^(?:rww|rr2s|rr3w?)-(\w+)-([a-z_+]+)(?:-(rand|port|river|road|isolated|crossroads))?-\d+$/));
   const stresses = m[2] === 'calm' ? [] : m[2].split('+');
   const route = m[3] && m[3] !== 'rand' ? { tradeRouteAccess: m[3] } : {};
-  return generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...route, settType: m[1], selectedStressesRandom: false, selectedStresses: stresses,
-    _randomizePriorities: true }), null, { seed, customContent: {} });
+  return generateSettlementPipeline(bornWith({ ...DEFAULT_CONFIG, ...route, settType: m[1], selectedStressesRandom: false, selectedStresses: stresses,
+    _randomizePriorities: true }, seed), null, { seed, customContent: {} });
 };
 /** The pills under a heading of the Trade Profile, as printed. @param {any} town @param {string} heading */
 const pillsUnder = (town, heading) => {

@@ -92,18 +92,17 @@ describe('the words', () => {
 
 describe('in every place', () => {
   const CRISES = [[], ['under_siege'], ['famine'], ['wartime'], ['plague_onset', 'famine'], ['mass_migration'], ['monster_pressure', 'occupied']];
+  const KNOWN = new Set(WARES);
   const everywhere = TOWNS.flatMap((town, n) => CRISES.map((crises) => ({ town: { ...town, crises }, n })));
   it('every ware has a price within its bounds, a word that fits it, and amounts that are numbers', () => {
     expectNoSeedFailures(collectSeedFailures(everywhere, ({ town }) => {
       const { goods } = goodsAccountOf(town);
-      for (const w of WARES) {
+      // one verdict a place: an `expect` for each ware and each rule was most of what this case took
+      expect(WARES.filter((w) => {
         const { price, step: word, unknown: _u, root, pushes: _p, ...amounts } = goods[w];
-        expect(price).toBeGreaterThanOrEqual(GOODS_NUMBERS.cheapest);
-        expect(price).toBeLessThanOrEqual(GOODS_NUMBERS.dearest);
-        expect(word).toBe(stepOfPrice(price));
-        expect(WARES).toContain(root);
-        expect(Object.values(amounts).every((v) => Number.isFinite(v) && v >= 0), w).toBe(true);
-      }
+        const within = price >= GOODS_NUMBERS.cheapest && price <= GOODS_NUMBERS.dearest;
+        return !(within && word === stepOfPrice(price) && KNOWN.has(root) && Object.values(amounts).every((v) => Number.isFinite(v) && v >= 0));
+      })).toEqual([]);
     }), 'places and crises');
   });
   it('the same place gives the same account, in whatever order its institutions stand in the record', () => {

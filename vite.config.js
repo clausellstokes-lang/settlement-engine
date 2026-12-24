@@ -400,6 +400,8 @@ export const ENGINE_SHARED_DOMAIN_EXCISIONS = [
   // steps it stored (display/priceWords.js). Seeded by the derivation, it would bring its tables to the first page.
   // @guarded-by tests/build/supplyTablesLazy.test.js.
   '/src/domain/supply/settlePrices.js',
+  '/src/domain/supply/settleTradeLists.js',
+  '/src/domain/facts/chainWorking.js', // the trade lists ask it whether a ground is worked; no module of the first page does
   '/src/domain/supply/servicePrices.js',
   '/src/domain/supply/supplyMarks.js',
   '/src/domain/supply/priceReasons.js',

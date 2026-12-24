@@ -12,7 +12,8 @@
  *     · has its input (`resourceInputAvailable === true`: the town's own, live; measured over the lane's 4,141
  *       births, the flag and the record's live roster agree on every one of 28,298 chains that name an input), and
  *     · is working (`status` one of WORKING_CHAIN_STATUSES: running, operational, entrepôt, vulnerable, magically
- *       sustained; an impaired chain's input is spent, and an unexploited one has no one at it).
+ *       sustained; an impaired chain's input is spent, but where it is only short of something it works on, and an
+ *       unexploited one has no one at it).
  *
  * The income source itself is unchanged (the chair: "the income source stays as it is"). The lines that read this
  * leaf are the second wave's (lane/w2-a-leaves-2026-11-12, lane/w2-b-declare-2026-11-12).
@@ -24,9 +25,13 @@
 import { availableNativeResourceKeys } from '../resourceSemantics.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { RESOURCE_DATA } from '../../data/goods/identity.js';
+import { worksThoughShort } from '../chainYield.js';
 
 /** The chain states in which a chain is working its input (computeActiveChains.js :: the status ladder). */
 export const WORKING_CHAIN_STATUSES = Object.freeze(['running', 'operational', 'entrepot', 'vulnerable', 'magically_sustained']);
+
+/** Is this chain at work, though it may be short of something? @param {unknown} chain @returns {boolean} */
+export const chainAtWork = (chain) => WORKING_CHAIN_STATUSES.includes(String(/** @type {{ status?: unknown } | null} */ (chain)?.status)) || worksThoughShort(chain);
 
 /**
  * A CHAIN WORKS A RESOURCE ONLY THROUGH A HOUSE WHOSE TRADE IS TO EXTRACT OR PROCESS IT (W2-C-LEAVES R3, the chair's
@@ -131,7 +136,7 @@ export function chainsWorking(record, resourceKeys, good) {
     return c !== null
       && typeof c.resourceInputKey === 'string' && keys.has(c.resourceInputKey)
       && c.resourceInputAvailable === true
-      && WORKING_CHAIN_STATUSES.includes(String(c.status))
+      && chainAtWork(c)
       && !notWorkedThrough(c, good);
   }));
 }

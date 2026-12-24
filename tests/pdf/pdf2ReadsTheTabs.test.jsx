@@ -56,8 +56,12 @@ import { RESOURCE_DISPLAY_LABELS } from '../../src/domain/display/resourceDispla
 import { SUPPLIED_LINE } from '../../src/domain/display/crisisStoppedRow.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
-import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { birthConfigWith } from '../helpers/bornUnderLawBefore.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
+
+/** The settlements of the law before (2026-12-24): each was picked for a line that the new law tells of other settlements. */
+const bornWith = birthConfigWith(['r2r-town-45', 'r2r-metropolis-9', 'r2s-plague_onset-city-0']);
 
 const SIZE = '(thorp|hamlet|village|town|city|metropolis)';
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true,
@@ -65,11 +69,11 @@ const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', mon
 /** The census's births (r2r-/r2s-) and the wide read's (bar0-), as their instruments born them. @param {string} seed */
 const cfgFor = (seed) => {
   let m = seed.match(new RegExp(`^r2r-${SIZE}-\\d+$`));
-  if (m) return birthConfig({ ...DEFAULT_CONFIG, ...DIALS, settType: m[1] });
+  if (m) return bornWith({ ...DEFAULT_CONFIG, ...DIALS, settType: m[1] }, seed);
   m = seed.match(new RegExp(`^r2s-(\\w+)-${SIZE}-\\d+$`));
-  if (m) return birthConfig({ ...DEFAULT_CONFIG, ...DIALS, selectedStresses: [m[1]], selectedStressesRandom: false, settType: m[2] });
+  if (m) return bornWith({ ...DEFAULT_CONFIG, ...DIALS, selectedStresses: [m[1]], selectedStressesRandom: false, settType: m[2] }, seed);
   m = /** @type {RegExpMatchArray} */ (seed.match(new RegExp(`^bar0-${SIZE}-([a-z_+]+)-rand-\\d+$`)));
-  return birthConfig({ ...DEFAULT_CONFIG, settType: m[1], selectedStressesRandom: false, selectedStresses: m[2] === 'calm' ? [] : m[2].split('+'), _randomizePriorities: true });
+  return bornWith({ ...DEFAULT_CONFIG, settType: m[1], selectedStressesRandom: false, selectedStresses: m[2] === 'calm' ? [] : m[2].split('+'), _randomizePriorities: true }, seed);
 };
 
 const clean = (/** @type {unknown} */ t) => String(t).replace(/[\u200b-\u200d\u00ad\ufeff]/g, '').replace(/\s+/g, ' ').replace(/\u2019/g, "'").trim();

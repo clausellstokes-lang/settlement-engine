@@ -27,7 +27,8 @@ vi.mock('../../src/hooks/useIsMobile.js', () => ({ default: () => false }));
 
 import { ResourcesTab } from '../../src/components/new/tabs/ResourcesTab.jsx';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
-import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { birthConfigWith } from '../helpers/bornUnderLawBefore.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { chainOutputsShown } from '../../src/domain/display/tradeListDisplay.js';
 import { fullCardWordUnderSiege } from '../../src/domain/display/economicsCrisisMarks.js';
@@ -38,14 +39,17 @@ import { CRIME_LINE_DISQUALIFIERS, CRIME_LINE_FACTS, crimeLineFactsOf } from '..
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
+/** The settlements of the law before (2026-12-24): each was picked for a line that the new law tells of other settlements. */
+const bornWith = birthConfigWith(['r2s-under_siege-town-0', 'r2s-under_siege-town-9']);
+
 const SIZE = '(thorp|hamlet|village|town|city|metropolis)';
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 /** @param {string} seed */
 const cfgFor = (seed) => {
   let m = seed.match(new RegExp(`^r2r-${SIZE}-(\\d+)$`));
-  if (m) return birthConfig({ ...DEFAULT_CONFIG, ...DIALS, settType: m[1] });
+  if (m) return bornWith({ ...DEFAULT_CONFIG, ...DIALS, settType: m[1] }, seed);
   m = /** @type {RegExpMatchArray} */ (seed.match(new RegExp(`^r2s-(\\w+)-${SIZE}-(\\d+)$`)));
-  return birthConfig({ ...DEFAULT_CONFIG, ...DIALS, selectedStresses: [m[1]], selectedStressesRandom: false, settType: m[2] });
+  return bornWith({ ...DEFAULT_CONFIG, ...DIALS, selectedStresses: [m[1]], selectedStressesRandom: false, settType: m[2] }, seed);
 };
 /** @type {Map<string, any>} */ const towns = new Map();
 const town = (/** @type {string} */ seed) => {

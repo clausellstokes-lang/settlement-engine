@@ -21,7 +21,8 @@ vi.mock('../../src/hooks/useIsMobile.js', () => ({ default: () => false }));
 
 import { EconomicsTab } from '../../src/components/new/tabs/EconomicsTab.jsx';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
-import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { birthConfigWith } from '../helpers/bornUnderLawBefore.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { liveInstitutionNames } from '../../src/domain/facts/institutions.js';
 import { expectAbsentWithAnchor, expectPresentThenAbsent } from '../helpers/anchoredNegatives.js';
@@ -29,13 +30,16 @@ import { chainOutputsShown, exportsAsPrinted, localProductionAsPrinted } from '.
 import { servicesShownOf } from '../../src/domain/display/townOffers.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
+/** The settlements of the law before (2026-12-24): each was picked for a line that the new law tells of other settlements. */
+const bornWith = birthConfigWith(['r2s-under_siege-town-0']);
+
 /** The app's own shape (the readers' cfgFor). @param {string} seed */
 const birthApp = (seed) => {
   const m = /** @type {RegExpMatchArray} */ (seed.match(/^(?:rww|rr2s|fr4)-(\w+)-([a-z_+]+)(?:-(rand|port|river|road|isolated|crossroads))?-\d+$/));
   const stresses = m[2] === 'calm' ? [] : m[2].split('+');
   const route = m[3] && m[3] !== 'rand' ? { tradeRouteAccess: m[3] } : {};
-  return generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...route, settType: m[1], selectedStressesRandom: false, selectedStresses: stresses,
-    _randomizePriorities: true }), null, { seed, customContent: {} });
+  return generateSettlementPipeline(bornWith({ ...DEFAULT_CONFIG, ...route, settType: m[1], selectedStressesRandom: false, selectedStresses: stresses,
+    _randomizePriorities: true }, seed), null, { seed, customContent: {} });
 };
 /** @param {any} town @returns {string} the tab's text, the Economic Flows section opened */
 const tabText = (town) => {
@@ -56,15 +60,15 @@ const TOLD_IN_THE_FORM = { 'r2s-slave_revolt-village-0': {
 const birthAny = (seed) => {
   if (seed.startsWith('rr3-')) {
     const m = /** @type {RegExpMatchArray} */ (seed.match(/^rr3-(\w+)-([a-z_+]+)-([a-z_]+)-\d+$/));
-    return generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...(m[3] === 'rand' ? {} : { tradeRouteAccess: m[3] }), settType: m[1],
-      selectedStressesRandom: false, selectedStresses: m[2] === 'calm' ? [] : m[2].split('+'), _randomizePriorities: true }), null, { seed, customContent: {} });
+    return generateSettlementPipeline(bornWith({ ...DEFAULT_CONFIG, ...(m[3] === 'rand' ? {} : { tradeRouteAccess: m[3] }), settType: m[1],
+      selectedStressesRandom: false, selectedStresses: m[2] === 'calm' ? [] : m[2].split('+'), _randomizePriorities: true }, seed), null, { seed, customContent: {} });
   }
   const dials = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true,
     selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
   const m = /** @type {RegExpMatchArray} */ (seed.match(/^r2r-(\w+)-\d+$/) || seed.match(/^r2s-(\w+)-(\w+)-\d+$/));
   const cfg = seed.startsWith('r2r-') ? { ...DEFAULT_CONFIG, ...dials, settType: m[1] }
     : { ...DEFAULT_CONFIG, ...dials, selectedStresses: [m[1]], selectedStressesRandom: false, settType: m[2], ...(TOLD_IN_THE_FORM[seed] ? { _institutionToggles: TOLD_IN_THE_FORM[seed] } : {}) };
-  return generateSettlementPipeline(birthConfig(cfg), null, { seed, customContent: {} });
+  return generateSettlementPipeline(bornWith(cfg, seed), null, { seed, customContent: {} });
 };
 /** W2-C-LEAVES-12 ruling (3), at f9db28270: a card's output no house of its row stands for (a Mine and master-crafted weapons;
  * a Thatcher and milled lumber; Docks and ship construction with no shipyard), the reader's [11] and its MEDIUM pills. */

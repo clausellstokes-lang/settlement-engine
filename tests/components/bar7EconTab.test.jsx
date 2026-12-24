@@ -29,7 +29,8 @@ vi.mock('../../src/hooks/useIsMobile.js', () => ({ default: () => false }));
 import { EconomicsTab } from '../../src/components/new/tabs/EconomicsTab.jsx';
 import { ResourcesTab } from '../../src/components/new/tabs/ResourcesTab.jsx';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
-import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { birthConfigWith } from '../helpers/bornUnderLawBefore.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import * as marks from '../../src/domain/display/economicsCrisisMarks.js';
 import { rowMarkText, rowShortOf, SUPPLIED_LINE } from '../../src/domain/display/crisisStoppedRow.js';
@@ -44,6 +45,9 @@ import { serviceRowsOf } from '../../src/domain/dossier/entityLinks.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
+/** The settlements of the law before (2026-12-24): each was picked for a line that the new law tells of other settlements. */
+const bornWith = birthConfigWith(['bar0-city-calm-isolated-10', 'bar0-city-occupied-isolated-18', 'bar0-village-famine-rand-28', 'bar0-village-calm-rand-31', 'bar0-metropolis-calm-rand-42']);
+
 const SIZE = '(thorp|hamlet|village|town|city|metropolis)';
 /** seedcfg.mjs's bar0- arm, verbatim in shape (tests/domain/bar6SeamEcon.test.js reads it the same way). @param {string} seed */
 const born = (seed) => {
@@ -51,7 +55,7 @@ const born = (seed) => {
   if (!m) throw new Error(`no shape for ${seed}`);
   const st = m[2] === 'calm' ? [] : m[2].split('+');
   const route = m[3] === 'rand' ? {} : { tradeRouteAccess: m[3] };
-  return generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...route, settType: m[1], selectedStressesRandom: false, selectedStresses: st, _randomizePriorities: true }), null, { seed, customContent: {} });
+  return generateSettlementPipeline(bornWith({ ...DEFAULT_CONFIG, ...route, settType: m[1], selectedStressesRandom: false, selectedStresses: st, _randomizePriorities: true }, seed), null, { seed, customContent: {} });
 };
 /** @type {Map<string, any>} */
 const towns = new Map();
