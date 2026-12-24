@@ -66,15 +66,21 @@ describe('About manifesto — the trust page', () => {
       'Yours to keep and to change', 'When time passes', 'How SettlementForge compares', 'Check every cause']);
   });
 
-  // THE OWNER'S OWN WORDS ON THEMSELVES (21:23 to 21:27 and 22:03 UTC on 2026-12-24): what they gave for this page is told, to the reader, and nothing else of them.
+  // THE OWNER'S OWN WORDS ON THEMSELVES (21:23 to 22:14 UTC on 2026-12-24): what they gave for this page is told, to the reader, and nothing else of them;
+  // "remove all quotes from that section": they ask the reader, and answer some of it further down.
   it('who we are: the maker talks with the reader, and tells what they gave for the page and nothing private', async () => {
     const AboutPage = (await import('../../src/components/about/AboutWhatThisIs.jsx')).default;
     const { container } = render(<AboutPage />);
     const who = container.querySelector('#who-we-are').textContent.replace(/\s+/g, ' ');
-    for (const told of ['You can call me First Chancellor.', 'for more than ten years', 'on the east coast of the USA', 'activist and lobbyist for the environment and the climate',
-      'no Matt Mercer or Brennan Lee Mulligan, and I don’t try to be', 'absolutely horrible at improvising', 'a bit of a perfectionist', 'That’s rule number one',
-      'stop the game for five or ten minutes', 'combat, roleplay and exploration', 'To me it means freedom.', 'to rumours, to markets, to secrets', 'in late 2025', 'let’s bring it to the world']) expect(who).toContain(told);
-    expect(who.split('“').length - 1, 'the reader speaks too').toBeGreaterThanOrEqual(3);
+    for (const told of ['you can call me First Chancellor', 'for more than ten years', 'on the east coast of the USA', 'environmental and climate change activist and lobbyist',
+      'no Matt Mercer or Brennan Lee Mulligan. I don’t try to be.', 'absolutely horrible at improvisation', 'a bit of a perfectionist', 'that’s rule number one', 'as few details as possible',
+      'for five or ten minutes', 'combat, roleplay and exploration', 'I mostly mean freedom', 'one thread can pull on another one, directly or indirectly', 'this was already here',
+      'the rumours and the markets and the secrets', 'since late 2025', 'let’s bring it to the world']) expect(who).toContain(told);
+    expect(who, 'the maker asks; nobody is quoted').not.toMatch(/[“”"]/); // anchored: the sentences above are asserted present
+    const [asked, answered] = ['Why would you flesh out a whole city if they might never look at it?', 'And yes, it fleshes out the whole city even if nobody ever looks at it'].map((line) => who.indexOf(line));
+    expect(asked, 'a question to the reader').toBeGreaterThan(-1);
+    expect(answered, 'answered further down').toBeGreaterThan(asked);
+    expect(who.split('?').length - 1, 'questions to the reader').toBeGreaterThanOrEqual(4);
     expect(who).not.toMatch(/@|https?:|\d{3}[ .-]?\d{4}/); // anchored: the section's own sentences are asserted present just above
   });
 
