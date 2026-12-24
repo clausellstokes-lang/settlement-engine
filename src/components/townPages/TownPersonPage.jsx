@@ -16,7 +16,7 @@ import { powerNameWithArticle } from '../../data/people/powerSentenceName.js';
 import { orderByName } from '../../design/organic/lookOrder.js';
 import { npcGoalShownOf } from '../../domain/display/npcInteriorityRead.js';
 import { curly, withStop } from '../../domain/display/townText.js';
-import { TOWN_PAGE_WORDS as W, refusalLine, personPartLine, newPersonLine, deleteQuestion } from '../../copy/townPages.js';
+import { TOWN_PAGE_WORDS as W, kindLines, namesEnd, refusalLine, personPartLine, newPersonLine, deleteQuestion } from '../../copy/townPages.js';
 import { housesAndFabricOf } from '../new/tabs/institutionsView.js';
 import { isLiveInstitution } from '../../domain/institutions/institutionRoster.js';
 import { faceOfInstitution, FACE_SEAT } from '../../data/institutionalCatalog.js';
@@ -118,6 +118,8 @@ const LINES = Object.freeze([
   ['name', 'name', W.name], ['temperament', 'temperament', W.temperament], ['flaw', 'flaw', null], ['goal-short', 'goal', W.wants], ['goal-long', 'goal-long', null],
   ['secret', 'secret', W.secretHead], ['presentation', 'presentation', W.dealing], ['hook', 'hook', W.hook], ['constraint', 'constraint', W.constraint], ['tie', 'tie', W.tie],
 ]);
+/** What comes or goes, a line each: every name, then every kind of thing once. @param {string[]} words */
+const eachLine = (words) => [...words.slice(0, namesEnd(words)), ...kindLines(words.slice(namesEnd(words)))];
 /** A part's name, as its line and "What changes" say it. @param {string} key */
 const headOf = (key) => { const [, attribute, part] = /** @type {any} */ (PARTS.find(([k]) => k === key)); return String(PART_HEAD[part ? `${attribute}:${part}` : attribute] || ''); };
 
@@ -415,7 +417,9 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
     }
     const machinery = new Set(['NPCs', ...people.map((p) => p?.name).filter(Boolean)]);
     // each part A to Z as printed, the page's own lines among the rest (LISTS 1, row 8)
-    return { ...all, added: orderByName([...added, ...all.added.filter((w) => !newNames.has(w) && !machinery.has(w))], (w) => w),
+    const at = namesEnd(all.added);
+    const [others, kinds] = [all.added.slice(0, at), all.added.slice(at)];
+    return { ...all, added: [...orderByName([...added, ...others.filter((w) => !newNames.has(w) && !machinery.has(w))], (w) => w), ...kinds],
       changed: orderByName([...changed, ...all.changed.filter((w) => !machinery.has(w))], (w) => w) };
   }, [count, steps, base, town, summarize, aside]);
   const deleted = useMemo(() => (aside && count ? toldOf(tellTogether(/** @type {any} */ (steps)), (l) => l.op === 'remove' && l.thing?.kind === 'person' && String(l.thing.id) === String(card?.id), base, town, summarize) : null),
@@ -592,7 +596,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
                 <div className="tp-changes">
                   {shown.warn.length > 0 && <div className="tp-warn" role="note" data-town-warn="">{shown.warn.map((w) => <p key={w} className="tp-warning">{w}</p>)}</div>}
                   <p className="tp-changes__head">{W.changes}</p>
-                  {[[W.added, shown.added], [W.changed, shown.changed], [W.removed, shown.removed], [W.leftAsItWas, shown.left]].filter(([, list]) => list.length).map(([label, list]) => (
+                  {[[W.added, eachLine(shown.added)], [W.changed, shown.changed], [W.removed, eachLine(shown.removed)], [W.leftAsItWas, shown.left]].filter(([, list]) => list.length).map(([label, list]) => (
                     <div key={label} className="tp-changes__part">
                       <p className="tp-changes__label">{label}</p>
                       <ul className="tp-changes__list">{list.map((w) => <li key={w}>{w}</li>)}</ul>

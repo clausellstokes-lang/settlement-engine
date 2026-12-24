@@ -101,6 +101,14 @@ describe('links, and what opens under a line', () => {
     fireEvent.click(links[0]);
     expect(navigate).toHaveBeenCalledWith('institution.mill');
   });
+  it('what came and what went says each kind once, and a line kept before that reads as it did', () => {
+    const along = { added: ['Ada Kern, Miller', 'Mill', 'Power: Gentry', 'Exports: Cargo barges', 'Fish oil', 'Import: Timber'], removed: ['Barley as an export', 'Chapel'] };
+    draw({ save: save({ campaignState: { changeLog: [entry(at(5, 15, 45), [add('institution', 'Mill')], { along })] } }) });
+    fireEvent.change(screen.getByLabelText('To'), { target: { value: '' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Show' }));
+    expect([...document.querySelectorAll('.lk-changes-more p')].map((p) => p.textContent)).toEqual(
+      ['Also added: Ada Kern, Miller, Mill; Power: Gentry; Exports: Cargo barges, Fish oil; Import: Timber', 'Also removed: Barley as an export, Chapel']);
+  });
   it('"Show" opens the kept card, then what came with the change, as plain words; a press on the line does the same', () => {
     draw({ save: save() });
     fireEvent.change(screen.getByLabelText('To'), { target: { value: '' } });

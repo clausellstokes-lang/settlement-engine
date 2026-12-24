@@ -83,6 +83,8 @@ describe('"Change settlement"', () => {
     fireEvent.blur(people(page));
     for (const key of ['terrain:coastal', 'route:port', 'threat:frontier', 'resources:land']) { await saveReady(container); fireEvent.click(named(page, key)); }
     await waitFor(() => expect(nowOf(page)).toEqual({ Name: `${TOWN.name}, now Cnocmor`, Population: `${TOWN.population.toLocaleString('en-US')}, now 9,000`, Size: 'Town, now City', Terrain: 'Forest, now Coastal', 'Trade route': 'Road, now Port', 'Regional threat': 'Safe heartland, now Active frontier' }), { timeout: 20_000 });
+    // the rows follow the page (the chair, 07:20 UTC on 2026-12-24)
+    expect(Object.keys(nowOf(page))).toEqual(['Name', 'Size', 'Population', 'Terrain', 'Trade route', 'Regional threat']);
     await saveReady(container);
     expect(row().settlement.population).toBe(TOWN.population); // nothing is written before Save
     fireEvent.click(actOf(container, 'Save'));

@@ -16,7 +16,7 @@ import '../../styles/organicChangeLog.css';
 import { KINDS, olderGone, readChangeLog } from '../../domain/changeLog/changeLog.js';
 import { townPrinted } from '../../domain/display/townPrinted.js';
 import { LOOK_LINK_STYLE } from '../../design/organic/lookLink.js';
-import { nowReads } from '../../copy/townPages.js';
+import { kindLines, nowReads } from '../../copy/townPages.js';
 import { formatDate } from '../gallery/galleryUtils.js';
 import { Surface } from '../organic/Manuscript.jsx';
 import { labelWords, Verb } from '../organic/Devices.jsx';
@@ -37,7 +37,7 @@ function More({ entry, id }) {
   const along = entry.along || {};
   const told = /** @type {Array<keyof typeof ALONG_WORDS>} */ (Object.keys(ALONG_WORDS)).flatMap((k) => {
     const v = along[k];
-    return v ? [{ k, words: townPrinted(Array.isArray(v) ? v.join(', ') : nowReads(v.was, v.now)) }] : [];
+    return v ? [{ k, words: townPrinted(Array.isArray(v) ? kindLines(v).join('; ') : nowReads(v.was, v.now)) }] : [];
   });
   return (
     <div id={id} className="lk-changes-more">

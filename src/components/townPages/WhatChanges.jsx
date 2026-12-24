@@ -1,4 +1,4 @@
-import { TOWN_PAGE_WORDS as W } from '../../copy/townPages.js';
+import { TOWN_PAGE_WORDS as W, kindLines } from '../../copy/townPages.js';
 import { namesTold, rulersTold } from './heldNames.js';
 
 /**
@@ -47,8 +47,8 @@ export default function WhatChanges({ told, alone = false }) {
     <div className="tp-changes">
       {told.warn.length > 0 && <div className="tp-warn" role="note" data-town-warn="">{told.warn.map((w) => <p key={w} className="tp-warning">{w}</p>)}</div>}
       {told.rulers.map(([label, line]) => <ToldPart key={label} label={label} lines={[line]} data-town-ruler-now={label} />)}
-      <ToldPart label={W.alsoAdded} run={told.added} data-town-also="added" />
-      <ToldPart label={W.alsoRemoved} run={told.removed} data-town-also="removed" />
+      <ToldPart label={W.alsoAdded} lines={kindLines(told.added)} data-town-also="added" />
+      <ToldPart label={W.alsoRemoved} lines={kindLines(told.removed)} data-town-also="removed" />
       <ToldPart label={W.pagesChange} run={told.changed} />
       <ToldPart label={W.leftAsItWas} lines={told.left} data-town-left="" />
     </div>
