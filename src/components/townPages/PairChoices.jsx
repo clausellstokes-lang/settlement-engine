@@ -19,13 +19,14 @@ const QUIET = Object.freeze({ enter: nothing, leave: nothing, focus: nothing, bl
  *   `quiet`: a deletion stands chosen, which tells of its own changes
  */
 export default function PairChoices({ tie, record, hash, disabled, quiet }) {
-  const { choices, choose, pair, between } = tie;
+  const { choices, choose, pair, between, own } = tie;
   const { words } = pair;
   const ends = useMemo(() => pair.ends(record), [pair, record]);
   const among = (/** @type {string[]} */ ids) => ids.flatMap((id) => ends.get(id) ?? []);
   const stands = choices[pair.key];
   const kinds = useMemo(() => orderByName(choices.kinds.map(({ key, label, fits }) => ({ key, name: pair.kindShown(label), fits })), (k) => k.name), [choices, pair]);
   const black = useMemo(() => new Set(stands ? [stands] : []), [stands]);
+  const had = useMemo(() => new Set(own ? [own] : []), [own]);
   const kind = (/** @type {{ key: string }} */ entry, /** @type {boolean} */ yes) => { if (yes) choose({ take: undefined, [pair.key]: entry.key }); };
   return (
     <>
@@ -38,8 +39,8 @@ export default function PairChoices({ tie, record, hash, disabled, quiet }) {
       <section id="ek-kind" data-lk-mark={words.kind} aria-labelledby="ek-kind-head">
         <h3 className="ek-page__sub" id="ek-kind-head">{words.kind}</h3>
         <p className="tp-key" data-town-red-key="">{W.kindKeyBefore}<span className="tp-key__red">{W.redKeyRed}</span>{W.kindKeyAfter}</p>
-        <div data-blot-set=""><Names entries={kinds} chosen={black} onPress={kind} says={QUIET} disabled={disabled} /></div>
-        {!quiet && tie.told && anyTold(tie.told) && <div className="ek-told"><h4 className="tp-changes__head">{W.changes}</h4><WhatChanges told={tie.told} /></div>}
+        <div data-blot-set=""><Names entries={kinds} chosen={black} had={had} onPress={kind} says={QUIET} disabled={disabled} /></div>
+        {!quiet && tie.told && (anyTold(tie.told) || !tie.working) && <div className="ek-told"><h4 className="tp-changes__head">{W.changes}</h4><WhatChanges told={tie.told} alone /></div>}
       </section>
     </>
   );

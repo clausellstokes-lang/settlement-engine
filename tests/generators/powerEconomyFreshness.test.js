@@ -757,7 +757,8 @@ describe('EM-R3 — the power structure is final under a held pin', () => {
     expect(createPrngSites('src/domain')).toBe(48);
     // 2026-12-22 (the last merges, DIAL 1): 67 -> 69, src/domain unmoved: people/crisisPeople.js 2 -> 4, a crisis's person's hook drawn again where the
     // town tells it (RUN 3) and their one tie, both forked 'crisis-people' off the birth's own seed.
-    expect(createPrngSites('src')).toBe(69);
+    // 2026-12-24 (PLACE; the owner's order 126): 69 -> 70, src/domain unmoved: lib/formPeople.js 1, the number of people of a pressed size, a chance of the page's own.
+    expect(createPrngSites('src')).toBe(70);
   }, 180_000);
 
   test("A6 — the receipt stays the record's and the trace refresher is a measured no-op", () => {

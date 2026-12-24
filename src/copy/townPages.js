@@ -8,6 +8,7 @@
  */
 
 import { SHARING } from './sharing.js';
+import { formatCount } from '../domain/formatNumber.js';
 
 /** THE GOVERNMENT A MAKER CHOOSES (R82), under a crisis's own. @param {string} crisis the crisis government's name */
 export const comesBackLine = (crisis) => `The ${crisis} rules for now. What you choose here is the government that comes back after it.`;
@@ -40,8 +41,12 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   tradeGoods: 'Trade goods',
   keepResources: 'Keep the resources',
   landResources: 'Take those of the new land',
+  keepResourcesTells: 'Everything on Resources stays.',
+  landResourcesTells: 'What the new land gives takes the place of the resources it had.',
   abundant: 'Abundant',
   depleted: 'Depleted',
+  abundantTells: 'It gives half again as much.',
+  depletedTells: 'It gives little, and nothing to sell.',
   exports: 'Exports',
   imports: 'Imports',
   atTable: 'At the table:',
@@ -69,7 +74,8 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   yes: 'Yes',
   no: 'No',
   // THE NAMES IN RED, said once at the head of a page's names (LISTS 1); only the middle words are in red
-  redKeyBefore: 'An ink blot marks what {town} has. Names ',
+  inkKey: 'A black ink blot marks what {town} has, a grey one what it had.', // the owner's words of about 05:05 UTC on 2026-12-24
+  redKeyBefore: ' Names ',
   redKeyRed: 'in red',
   redKeyAfter: ' are not normally forged here.',
   // A TIE'S PAGE (R115; the owner's words of about 16:01 UTC on 2026-12-22: "which NPCs have what kind of relationship with who"): its second
@@ -85,6 +91,7 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   conflictSecond: 'Second power',
   sides: 'Exports or imports', // the spoken name of the row that picks the side of trade
   nothingChosen: 'Nothing changes yet.',
+  nothingElse: 'Nothing else changes.',
   alsoAdded: 'Also added',
   size: 'Size',
   coreTitle: 'Stands in almost every settlement of its size.',
@@ -158,6 +165,7 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   affiliation: 'Affiliation',
   unaffiliated: 'Unaffiliated',
   regenerateName: 'Regenerate name',
+  regeneratePopulation: 'Regenerate population',
   // "What changes" on a person's page (TOWN PAGES 4, the twenty-third chair's (4) of 12:11 UTC): the person and the part, never its words
   wantsNow: 'Wants now',
   wantsInLife: 'Wants in life',
@@ -256,6 +264,14 @@ export const notInLandLine = (terrain) => `Not normally forged ${ON_LAND[/** @ty
 /** @param {string} route */
 export const notOnRouteLine = (route) => `Not normally forged ${ON_ROUTE[/** @type {keyof typeof ON_ROUTE} */ (route)] || 'here'}.`;
 
+/** THE BOUNDS OF A SIZE (the owner's order 126 of 2026-12-24), read from the forge's own table. @param {string} size the size's name as printed @param {{ min: number, max: number }} bounds */
+export const peopleOfSizeLine = (size, { min, max }) => `A ${size.toLowerCase()} has ${formatCount(min)} to ${formatCount(max)} people.`;
+
+/** WHAT A TRADE GOOD'S NAME TELLS on "Change trade goods": of one the settlement has, and of one it has not and could. @param {string} town @param {'export' | 'import' | undefined} side @param {boolean} held */
+export const goodTells = (town, side, held) => (side === 'import' ? (held ? `${town} imports it.` : `${town} has a use for it.`) : held ? `${town} exports it.` : `${town} could export it.`);
+
+/** A NAME BEHIND THE GREY AS SPOKEN: what the settlement had and will not have. @param {string} name */
+export const hadSpoken = (name) => `${name}, what it had`;
 /** A NAME IN RED AS SPOKEN: the colour's meaning in words (LISTS 1). @param {string} name */
 export const notForgedSpoken = (name) => `${name}, not normally forged here`;
 /** Under "What changes", only while a name in red is chosen (LISTS 1). @param {string} town */
@@ -390,7 +406,7 @@ export function refusalLine(code, town, detail) {
     case 'good_not_held': return `${town} does not have this trade good.`;
     case 'bad_good': return 'This trade good is not in the Compendium.';
     // THE SETTLEMENT ITSELF AND ITS RESOURCES (the owner's orders 98 and 99): the codes of townEdit/placeFit.js
-    case 'bad_population': return 'Enter a number from 10 to 1,000,000.';
+    case 'bad_population':
     case 'bad_place': return 'This cannot be chosen here. Choose another.';
     case 'bad_resource': return 'This resource is not in the Compendium.';
     case 'nothing_changed': return TOWN_PAGE_WORDS.nothingChosen;

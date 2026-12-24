@@ -121,6 +121,9 @@ test("the other NPC's own name exchanges the two, and once more is no change; an
   await act(async () => { fireEvent.click(kind(other)); });
   await settled();
   expect([kind(other).getAttribute('aria-pressed'), document.getElementById('ek-kind')?.querySelectorAll('[aria-pressed="true"]').length]).toEqual(['true', 1]);
+  // the kind it had keeps the blot, in grey, until it is pressed in again
+  const had = () => [...(document.getElementById('ek-kind')?.querySelectorAll('[data-blot-had]') ?? [])].map((b) => b.getAttribute('data-town-choice'));
+  expect(had()).toEqual([tie.archetypeKey]);
   expect(words().textContent).not.toBe(was);
   expect(heading()).toBe(`${first} and ${second}`);
 }, 60_000);

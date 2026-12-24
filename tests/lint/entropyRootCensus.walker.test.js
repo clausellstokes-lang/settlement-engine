@@ -886,7 +886,9 @@ describe('EP-0 · the closure record, re-run rather than transcribed', () => {
     // steps/powerEconomyReconcilePass.js (the economy made over by its own steps' streams, once the grid's house joined).
     // 67 -> 69 on 2026-12-22 (the last merges): people/crisisPeople.js 2 -> 4: a crisis's person's hook drawn again where the town tells it, and
     // their one tie, both forked 'crisis-people' off the birth's own seed. No draw of the world's sequence is consumed.
-    expect(count(() => true, /createPRNG\(/)).toBe(69);
+    // 69 -> 70 on 2026-12-24, src/domain UNMOVED (PLACE; the owner's order 126): one site and nothing else, src/lib/formPeople.js, the root the number
+    // of people of a pressed size is drawn on, a chance of the page's own as the name's is. Not one draw of the world's sequence is consumed.
+    expect(count(() => true, /createPRNG\(/)).toBe(70);
     // ⚠ THE INSTRUCTIVE ONE: a bare hit count over a symbol that also appears in prose and in
     // its own definition over-reports by 60%. HITS and CALL SITES are recorded separately.
     const hits = ALL_FILES.reduce((n, f) => n + read(f).split('\n').filter((l) => l.includes('generateSeed()')).length, 0);
@@ -901,7 +903,8 @@ describe('EP-0 · the closure record, re-run rather than transcribed', () => {
     // exactly one entropy call site in this member's family, and it is in src/store.
     // 9/6 -> 11/8 on 2026-12-22 (FORM 1): the same file's two mints, the name's own seed and the seed the settlement of that
     // name is born of (src/lib, where the entropy primitives are allowed).
-    expect({ hits, calls }).toEqual({ hits: 11, calls: 8 });
+    // 11/8 -> 12/9 on 2026-12-24 (PLACE): the same file's one mint, the seed that number is drawn on.
+    expect({ hits, calls }).toEqual({ hits: 12, calls: 9 });
   });
 
   test('`hash01` CALLER modules = 16, and the figure is a caller count not a mention count', () => {

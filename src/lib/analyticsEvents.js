@@ -326,7 +326,7 @@ export const EVENTS = Object.freeze({
   // { kind ∈ {institution, good, crisis, government, ruler}, added[], removed[],
   // size, culture, terrain, trade_route, crises[] }. A name outside the catalogue is 'other'.
   NAMES_PICKED:                   'names_picked',
-  // One at each Save of "Change settlement" or "Change resources" (rev 17). Props: { parts[] of {name,
+  // One at each Save of "Change settlement" or "Change resources" (rev 17). Props: { parts[] of {name, size,
   // population, terrain, route, threat, resources}, and of what was changed alone: size, terrain, route, threat,
   // added[], removed[], abundant[], depleted[] (resources by their keys) }. Never the name, never the number of people.
   PLACE_CHANGED:                  'place_changed',

@@ -16,12 +16,13 @@ import { namesTold, rulersTold } from './heldNames.js';
  * @param {{ delta: any[], left: any[] }} steps the door's lines, laid together @param {(line: any) => boolean} isPressed is this line the press itself?
  * @param {any} before @param {any} after
  * @param {(step: { delta: any[], left: any[] }, before: any, after: any) => Omit<Told, 'rulers'>} summarize the pages' one summary of the door's lines
+ * @param {{ altogether?: boolean }} [how] `altogether`: only a good that is gone from the settlement altogether is one it left behind
  * @returns {Told}
  */
-export function toldOf(steps, isPressed, before, after, summarize) {
+export function toldOf(steps, isPressed, before, after, summarize, { altogether = false } = {}) {
   // where a name still stands is told with its page, so the door's bare line of it is not; a crisis's council that comes or goes is told by "Government"
   const all = summarize({ delta: steps.delta.filter((line) => !isPressed(line) && line.thing?.kind !== 'government'), left: steps.left.filter((line) => line.cause !== 'name_still_stands') }, before, after);
-  return { ...all, left: [...namesTold(before, after), ...all.left], rulers: rulersTold(before, after) };
+  return { ...all, left: [...namesTold(before, after, altogether), ...all.left], rulers: rulersTold(before, after) };
 }
 
 /** Whether there is anything to tell. @param {Told} told */
@@ -39,8 +40,9 @@ export function ToldPart({ label, run = [], lines = [], ...rest }) {
   );
 }
 
-/** @param {{ told: Told }} props */
-export default function WhatChanges({ told }) {
+/** @param {{ told: Told, alone?: boolean }} props `alone`: nothing else stands told of the choice, so that where nothing follows from it the column says so */
+export default function WhatChanges({ told, alone = false }) {
+  if (alone && !anyTold(told)) return <p className="tp-changes__run" data-town-nothing-else="">{W.nothingElse}</p>;
   return (
     <div className="tp-changes">
       {told.warn.length > 0 && <div className="tp-warn" role="note" data-town-warn="">{told.warn.map((w) => <p key={w} className="tp-warning">{w}</p>)}</div>}

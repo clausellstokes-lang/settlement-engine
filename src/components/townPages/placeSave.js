@@ -1,7 +1,6 @@
 import { asOneChange, rememberChange, rowOfSave } from '../../store/lastChange.js';
 import { cancelTownEdit, saveTownEdit, TOWN_EDIT_KEY } from '../../store/townEditSession.js';
-import { popToTier } from '../../data/constants.js';
-import { placeOf, resourceStateOf } from '../../domain/townEdit/placeFit.js';
+import { PLACE_FIELDS, placeOf, resourceStateOf } from '../../domain/townEdit/placeFit.js';
 import { EVENTS, track } from '../../lib/analytics.js';
 
 /**
@@ -54,8 +53,7 @@ export function countPlace(before, changes, renamed = false) {
     const more = (/** @type {string} */ list, /** @type {string} */ key) => { said[list] = [...(said[list] || []), key]; };
     for (const c of changes) {
       if (c.kind === 'change-place') {
-        for (const part of /** @type {const} */ (['population', 'terrain', 'route', 'threat'])) if (c[part] !== undefined && c[part] !== was[part]) { said.parts.push(part); if (part !== 'population') said[part] = c[part]; }
-        if (c.population !== undefined) said.size = popToTier(c.population);
+        for (const part of PLACE_FIELDS) if (c[part] !== undefined && c[part] !== was[part]) { said.parts.push(part); if (part !== 'population') said[part] = c[part]; }
         if (c.resources === 'land') said.parts.push('resources');
       } else if (c.kind === 'change-resource') {
         if (!said.parts.includes('resources')) said.parts.push('resources');

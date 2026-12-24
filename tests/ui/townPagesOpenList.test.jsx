@@ -50,7 +50,7 @@ async function draw(settlement, kind) {
   await waitFor(() => expect(container.querySelectorAll('[data-town-choice]').length).toBeGreaterThan(2));
   return container;
 }
-const RED_KEY = (town) => `An ink blot marks what ${town} has. Names in red are not normally forged here.`;
+const RED_KEY = (town) => `A black ink blot marks what ${town} has, a grey one what it had. Names in red are not normally forged here.`;
 const CLASSES = ['Adventuring', 'Crafts', 'Criminal', 'Defence', 'Economy', 'Entertainment', 'Exotic', 'Government', 'Infrastructure', 'Magic', 'Religious'];
 const names = (root) => [...root.querySelectorAll('[data-town-choice]')].map((li) => li.getAttribute('data-town-choice'));
 const isRed = (b) => b.hasAttribute('data-town-red');

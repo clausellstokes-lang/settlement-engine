@@ -75,7 +75,8 @@ describe('the server\'s answer to a change is the browser\'s door\'s own', () =>
     const save = savedRow(bornAs({ settType: 'thorp' }, 'town-change-thorp'));
     const place = (/** @type {object} */ fields) => ({ kind: 'change-place', ...fields });
     const bad = [
-      [place({ population: 9 }), 'bad_population'], [place({ population: 1_000_001 }), 'bad_population'], [place({ population: '900' }), 'bad_population'], [place({ population: 90.5 }), 'bad_population'],
+      [place({ size: 'thorp', population: 4 }), 'bad_population'], [place({ size: 'thorp', population: 31 }), 'bad_population'], [place({ size: 'metropolis', population: 1_000_001 }), 'bad_population'], [place({ size: 'town', population: '900' }), 'bad_population'],
+      [place({ size: 'town', population: 900.5 }), 'bad_population'], [place({ population: 900 }), 'bad_population'], [place({ size: 'town' }), 'bad_population'], [place({ size: 'capital', population: 900 }), 'bad_place'], [place({ size: ['town'], population: 900 }), 'bad_place'],
       [place({ terrain: 'swamp' }), 'bad_place'], [place({ route: 'random_trade' }), 'bad_place'], [place({ threat: 'dire' }), 'bad_place'], [place({ terrain: 'hills', resources: 'both' }), 'bad_place'],
       [place({ terrain: ['hills'] }), 'bad_place'], [place({}), 'nothing_changed'], [place({ resources: 'land' }), 'nothing_changed'],
       [{ kind: 'change-resource', key: 'toString', state: 'there' }, 'bad_resource'], [{ kind: 'change-resource', key: 'coal_deposits', state: 'spent' }, 'bad_resource'], [{ kind: 'change-resource' }, 'bad_resource'],

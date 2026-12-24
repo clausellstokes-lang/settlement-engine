@@ -5,7 +5,6 @@ import { describe, expect, it } from 'vitest';
 import { applyTownChange } from '../../../src/domain/townEdit/door.js';
 import { unlistedDifferences } from '../../helpers/townEditProof.js';
 import { landOf, newFindings, placeChanges, placeTowns, wire } from './placeTowns.js';
-import { popToTier } from '../../../src/data/constants.js';
 import { resourcesOfLand } from '../../../src/domain/townEdit/placeFit.js';
 
 const PART = 2;
@@ -19,10 +18,10 @@ describe('a changed place, on every size and land', () => {
     const [before, after] = [town.settlement, wire(result.town.settlement)];
     // R1: every difference is listed
     expect(unlistedDifferences(before, after, result.delta)).toEqual([]);
-    // the settings hold what was chosen, where a birth puts it, and the size follows the population
+    // the settings hold what was chosen, where a birth puts it, and the size is the one pressed
     const c = after.config;
-    expect([after.population, after.tier, c.tier]).toEqual(change.population ? [change.population, popToTier(change.population), popToTier(change.population)] : [before.population, before.tier, before.config.tier]);
-    if (change.population) expect([c.settType, c.population, after._config.settType, after._config.population]).toEqual(['custom', change.population, 'custom', change.population]);
+    expect([after.population, after.tier, c.tier]).toEqual(change.population ? [change.population, change.size, change.size] : [before.population, before.tier, before.config.tier]);
+    if (change.population) expect([c.settType, c.population, after._config.settType, after._config.population]).toEqual([change.size, change.population, change.size, change.population]);
     if (change.terrain) expect([c.terrainType, c.terrainOverride, after._config.terrainOverride]).toEqual([change.terrain, change.terrain, change.terrain]);
     if (change.route) expect([c.tradeRouteAccess, c._routeIntent, after._config.tradeRouteAccess]).toEqual([change.route, 'explicit', change.route]);
     if (change.threat) expect([c.monsterThreat, after._config.monsterThreat]).toEqual([change.threat, change.threat]);

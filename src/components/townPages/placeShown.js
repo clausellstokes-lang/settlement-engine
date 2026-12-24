@@ -20,5 +20,5 @@ export const sizeName = (value) => SIZE_LABEL[/** @type {keyof typeof SIZE_LABEL
 /** @param {any} settlement */
 export function placeShown(settlement) {
   const place = placeOf(settlement ?? {});
-  return { population: formatCount(place.population), size: sizeName(place.tier), terrain: terrainName(place.terrain), route: routeName(place.route), threat: threatName(place.threat) };
+  return { population: formatCount(place.population), size: sizeName(place.size), terrain: terrainName(place.terrain), route: routeName(place.route), threat: threatName(place.threat) };
 }

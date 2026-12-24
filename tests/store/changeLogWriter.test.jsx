@@ -56,7 +56,7 @@ import { RESOURCE_DATA } from '../../src/data/goods/identity.js';
 import { formatCount } from '../../src/domain/formatNumber.js';
 import { resourceDisplayName } from '../../src/domain/display/resourceDisplayName.js';
 import { placeOf, PLACE_ROUTES, PLACE_TERRAINS, PLACE_THREATS, resourceStateOf } from '../../src/domain/townEdit/placeFit.js';
-import { routeName, terrainName, threatName } from '../../src/components/townPages/placeShown.js';
+import { routeName, sizeName, terrainName, threatName } from '../../src/components/townPages/placeShown.js';
 import { savePlace } from '../../src/components/townPages/placeSave.js';
 import { oneStepOfEach } from '../domain/townEdit/oneStepOfEach.js';
 
@@ -123,7 +123,7 @@ const SAYS = {
   'remove-event': () => /^Removed the event .+\.$/,
   'remove-tension': () => /^Removed the tension .+\.$/,
   'edit-rumours': () => 'Added a rumour.',
-  'change-place': (w, n) => `Changed the population from ${formatCount(w.population)} to ${formatCount(n.population)}.`,
+  'change-place': (w, n) => `Changed ${w.tier === n.tier ? '' : `the size from ${sizeName(w.tier)} to ${sizeName(n.tier)} and `}the population from ${formatCount(w.population)} to ${formatCount(n.population)}.`,
   'change-resource': (_w, _n, c) => `Added ${resourceDisplayName(c.key)} to the resources.`,
 };
 const KIND_WORDS_OF = {
@@ -286,12 +286,13 @@ describe('the settlement itself and its resources (the owner\'s orders 98 and 99
   const other = (/** @type {readonly string[]} */ list, /** @type {string} */ now) => String(list.find((x) => x !== now));
   const [terrain, route, threat] = [other(PLACE_TERRAINS, at.terrain), other(PLACE_ROUTES, at.route), other(PLACE_THREATS, at.threat)];
   const people = `the population from ${formatCount(at.population)} to 9,000`;
+  const sizes = `the size from ${sizeName(at.size)} to City`;
   const land = `the terrain from ${terrainName(at.terrain)} to ${terrainName(terrain)}`;
   const road = `the trade route from ${routeName(at.route)} to ${routeName(route)}`;
   it.each([
-    ['its number of people', { population: 9000 }, people], ['its land', { terrain, resources: 'keep' }, land], ['its route', { route }, road],
+    ['its size', { size: 'city', population: 9000 }, `${sizes} and ${people}`], ['its land', { terrain, resources: 'keep' }, land], ['its route', { route }, road],
     ['its threat', { threat }, `the regional threat from ${threatName(at.threat)} to ${threatName(threat)}`],
-    ['three of them', { population: 9000, terrain, route, resources: 'keep' }, `${people}, ${land} and ${road}`],
+    ['three of them', { size: 'city', population: 9000, terrain, route, resources: 'keep' }, `${sizes}, ${people}, ${land} and ${road}`],
   ])('%s, in one sentence', async (_what, change, words) => {
     const { get, set } = makeStore(town);
     await save(get, set, [{ kind: 'change-place', ...change }]);
@@ -312,12 +313,12 @@ describe('the settlement itself and its resources (the owner\'s orders 98 and 99
     set((/** @type {any} */ s) => { s.savedSettlements[0].tier = town.tier; });
     const names = () => [rowOf(get).name, rowOf(get).settlement.name, rowOf(get).settlement.population, rowOf(get).tier];
     expect(beginTownEdit(get, set, 'save-1')).toEqual({ ok: true });
-    expect(await applyTownEditChange(get, set, { kind: 'change-place', population: 9000 })).toMatchObject({ ok: true });
+    expect(await applyTownEditChange(get, set, { kind: 'change-place', size: 'city', population: 9000 })).toMatchObject({ ok: true });
     expect(await savePlace(get, set, 'save-1', 'Cnocmor')).toEqual({ ok: true });
     expect(names()).toEqual(['Cnocmor', 'Cnocmor', 9000, 'city']);
     const [entry, ...more] = await said(get);
     expect(more).toEqual([]);
-    expect(sentenceText(entry)).toBe(`Changed ${people}, renamed the settlement from ${town.name} to Cnocmor.`);
+    expect(sentenceText(entry)).toBe(`Changed ${sizes} and ${people}, renamed the settlement from ${town.name} to Cnocmor.`);
     expect(entry.kinds).toEqual(['settlement', 'texts']);
     await pressLastChange(get, set); await said(get);
     expect(names()).toEqual([town.name, town.name, town.population, town.tier]);

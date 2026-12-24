@@ -1,6 +1,4 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
-import Button from '../primitives/Button.jsx';
-import { crInkChip } from '../generate/crChip.js';
 import { RESOURCE_DATA } from '../../data/goods/identity.js';
 import { getCompatibleResources } from '../../domain/resourceTerrainCompatibility.js';
 import { PLACE_ROUTES, placeOf, resourcesOfLand, resourceStateOf } from '../../domain/townEdit/placeFit.js';
@@ -8,8 +6,8 @@ import { selectTownEdit } from '../../store/townEditSession.js';
 import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js';
 import { resourceDisplayName } from '../../domain/display/resourceDisplayName.js';
 import { orderByGroup } from '../../design/organic/lookOrder.js';
-import { mayStopLine, notInLandLine, notOnRouteLine, personPartLine, refusalLine, TOWN_PAGE_WORDS as W } from '../../copy/townPages.js';
-import { Names, RedKey, Told } from './AddingNames.jsx';
+import { mayStopLine, notInLandLine, notOnRouteLine, refusalLine, TOWN_PAGE_WORDS as W } from '../../copy/townPages.js';
+import { Names, RedKey, SmallNames, Told } from './AddingNames.jsx';
 import ChangeFrame from './ChangeFrame.jsx';
 import { aToZ, summary } from './changeSummary.js';
 import { ownPlaceWords } from './ownPlaceWords.js';
@@ -17,7 +15,7 @@ import { countPlace, savePlace } from './placeSave.js';
 import { get, set, useChangeActs, useOpenTown } from './useChangePage.js';
 import { tellTogether, useChosenSteps } from './useChosenSteps.js';
 import { useTeller } from './useTeller.js';
-import WhatChanges, { ToldPart, toldOf } from './WhatChanges.jsx';
+import WhatChanges, { toldOf } from './WhatChanges.jsx';
 
 /**
  * townPages/TownResourcesPage.jsx: "CHANGE RESOURCES" (the owner's orders 98 and 99 of 2026-12-24: "the resources tab should have a change resources
@@ -30,11 +28,11 @@ import WhatChanges, { ToldPart, toldOf } from './WhatChanges.jsx';
  */
 
 /** @typedef {'none' | 'there' | 'abundant' | 'depleted'} State */
-/** The two states a chosen name may be set to, as printed. */
-const STATES = Object.freeze([/** @type {const} */ (['abundant', W.abundant]), /** @type {const} */ (['depleted', W.depleted])]);
+/** The two states a chosen name may be set to, as printed, and what each tells. */
+const STATES = Object.freeze([/** @type {const} */ (['abundant', W.abundant, W.abundantTells]), /** @type {const} */ (['depleted', W.depleted, W.depletedTells])]);
+/** A state's name on the page: the word, its resource and the state. @param {string} key @param {string} state */
+const stateKey = (key, state) => `state:${key}:${state}`;
 const cap = (/** @type {string} */ w) => w.charAt(0).toUpperCase() + w.slice(1);
-/** A small press beside a name: the Forge form's chip, less room about it. @param {boolean} on */
-const smallFace = (on) => { const { style, ...rest } = crInkChip(on); return { ...rest, style: { ...style, padding: '4px 10px' } }; };
 
 /** @param {{ saveId: string | number, onClose: () => void }} props */
 export default function TownResourcesPage({ saveId, onClose }) {
@@ -48,7 +46,7 @@ export default function TownResourcesPage({ saveId, onClose }) {
     picks.current = Object.fromEntries(laid.map((c) => [c.key, /** @type {State} */ (c.change.state)]));
     const after = selectTownEdit(get())?.town?.settlement;
     if (!laid.length || !after) { setShown(null); return; }
-    const told = toldOf(tellTogether(laid), () => false, base, after, (steps, a, b) => summary(steps, a, b, { withRole: true }));
+    const told = toldOf(tellTogether(laid), () => false, base, after, (steps, a, b) => summary(steps, a, b, { withRole: true }), { altogether: true });
     setShown({ ...told, left: [...ownPlaceWords(base, after, open.row?.dossier_edits), ...told.left] });
   });
 
@@ -62,6 +60,9 @@ export default function TownResourcesPage({ saveId, onClose }) {
   const stood = useCallback((/** @type {string} */ key) => /** @type {State} */ (resourceStateOf(base?.config, key)), [base]);
   const stateOf = (/** @type {string} */ key) => /** @type {State} */ (chosen.find((c) => c.key === key)?.change.state ?? stood(key));
   const stand = useMemo(() => new Set([...entryOf.keys()].filter((key) => (chosen.find((c) => c.key === key)?.change.state ?? stood(key)) !== 'none')), [entryOf, chosen, stood]);
+  const had = useMemo(() => new Set([...entryOf.keys()].flatMap((key) => (stood(key) === 'none' ? [] : [key, stateKey(key, stood(key))]))), [entryOf, stood]);
+  /** The two states beside each name, one of them at most chosen. */
+  const statesOf = useMemo(() => new Map([...entryOf.values()].map((of) => [of.key, STATES.map(([state, words]) => ({ key: stateKey(of.key, state), name: words, spoken: `${words}: ${of.name}`, fits: true, state, of }))])), [entryOf]);
 
   const lay = useCallback((/** @type {{ key: string, name: string }} */ entry, /** @type {State} */ state) => {
     picks.current = { ...picks.current, [entry.key]: state };
@@ -69,7 +70,7 @@ export default function TownResourcesPage({ saveId, onClose }) {
   }, [press, stood]);
   // a second press takes the first one back: a name the settlement has returns in the state it had
   const onPress = useCallback((/** @type {{ key: string, name: string }} */ entry, /** @type {boolean} */ yes) => lay(entry, !yes ? 'none' : stood(entry.key) === 'none' ? 'there' : stood(entry.key)), [lay, stood]);
-  const onState = (/** @type {{ key: string, name: string }} */ entry, /** @type {State} */ state) => lay(entry, (picks.current[entry.key] ?? stood(entry.key)) === state ? 'there' : state);
+  const onState = useCallback((/** @type {{ of: { key: string, name: string }, state: State }} */ { of, state }) => lay(of, (picks.current[of.key] ?? stood(of.key)) === state ? 'there' : state), [lay, stood]);
 
   const count = chosen.length;
   const save = async () => {
@@ -81,6 +82,8 @@ export default function TownResourcesPage({ saveId, onClose }) {
 
   /** What the column tells of one name: what it is good for, and why it stands in red. @param {string} key */
   const explain = (key) => {
+    const state = STATES.find(([id]) => key.startsWith('state:') && key.endsWith(`:${id}`));
+    if (state) return { name: state[1], desc: state[2], needs: [], notes: [], facts: [] };
     const entry = entryOf.get(key);
     if (!entry) return null;
     const { desc, tradeGoods } = /** @type {any} */ (RESOURCE_DATA)[key];
@@ -92,15 +95,11 @@ export default function TownResourcesPage({ saveId, onClose }) {
   const beside = (/** @type {{ key: string, name: string }} */ entry) => {
     const now = stateOf(entry.key);
     return (
-      <span className="tp-states" role="group" aria-label={entry.name} data-town-states={entry.key}>
-        {STATES.map(([state, words]) => <Button key={state} size="sm" {...smallFace(now === state)} aria-pressed={now === state} aria-label={`${words}: ${entry.name}`} data-town-state={state} disabled={page.saving} onClick={() => onState(entry, state)}>{words}</Button>)}
+      <span className="tp-states" data-blot-set="" role="group" aria-label={entry.name} data-town-states={entry.key}>
+        <SmallNames entries={statesOf.get(entry.key) ?? []} chosen={new Set([stateKey(entry.key, now)])} had={had} onPress={onState} says={teller.says} disabled={page.saving} />
       </span>
     );
   };
-  const named = (/** @type {(was: State, now: State) => boolean} */ of) => chosen.filter((c) => of(stood(c.key), /** @type {State} */ (c.change.state)));
-  const stateWord = (/** @type {State} */ state) => STATES.find(([id]) => id === state)?.[1];
-  /** A name with the state it is set to, or alone where a state is taken off. @param {{ key: string, name: string, change: Record<string, unknown> }} c */
-  const withState = (c) => { const word = stateWord(/** @type {State} */ (c.change.state)); return word ? personPartLine(c.name, word) : c.name; };
   const redChosen = chosen.some((c) => c.change.state !== 'none' && entryOf.get(c.key)?.fits === false);
   return (
     <ChangeFrame kind="resources" heading={W.changeResources} lead={W.savePlaceNames} open={open} page={page}>
@@ -111,7 +110,7 @@ export default function TownResourcesPage({ saveId, onClose }) {
             {groups.map((g) => (
               <section key={g.label} id={`tp-resources-${g.label}`} data-lk-mark={cap(g.label)} className="tp-class">
                 <h3 className="tp-class__head">{cap(g.label)}</h3>
-                <Names entries={g.members} chosen={stand} onPress={onPress} says={teller.says} disabled={page.saving} beside={beside} />
+                <Names entries={g.members} chosen={stand} had={had} onPress={onPress} says={teller.says} disabled={page.saving} beside={beside} />
               </section>
             ))}
           </div>
@@ -119,15 +118,12 @@ export default function TownResourcesPage({ saveId, onClose }) {
         <aside className="tp-pick">
           <Told teller={teller} explain={explain} />
           <div className="tp-follows" aria-live="polite">
-            <ToldPart label={W.add} run={aToZ(named((was, now) => was === 'none' && now !== 'none').map(withState))} data-town-pressed="add" />
-            <ToldPart label={W.remove} run={aToZ(named((was, now) => was !== 'none' && now === 'none').map((c) => c.name))} data-town-pressed="remove" />
-            <ToldPart label={W.changed} run={aToZ(named((was, now) => was !== 'none' && now !== 'none').map(withState))} data-town-pressed="change" />
             <p className="tp-changes__head">{W.changes}</p>
             {Object.entries(refused).map(([key, { name, code, detail }]) => <p key={key} className="tp-line" role="status" data-town-refusal={key}>{name}: {refusalLine(code, town, code === 'server_version' ? count > 0 : detail)}</p>)}
             {working && <p className="tp-changes__run" role="status" data-town-working="">{W.working}</p>}
             {!count && !working && <p className="tp-changes__run" data-town-nothing-chosen="">{W.nothingChosen}</p>}
             {redChosen && <p className="tp-warning" data-town-may-stop="">{mayStopLine(town)}</p>}
-            {count > 0 && shown && <WhatChanges told={shown} />}
+            {count > 0 && shown && <WhatChanges told={shown} alone={!working && !redChosen && !Object.keys(refused).length} />}
           </div>
         </aside>
       </div>

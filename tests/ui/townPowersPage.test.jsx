@@ -229,6 +229,8 @@ describe('who rules, and by what government (R82)', () => {
   const names = (part) => [...part.querySelectorAll('[data-town-choice]')].map((b) => b.textContent);
   const black = (part) => [...part.querySelectorAll('[data-town-choice][aria-pressed="true"]')].map((b) => b.textContent);
 
+  const grey = (part) => [...part.querySelectorAll('[data-town-choice][data-blot-had]')].map((b) => b.textContent);
+
   test('two choices in this order, A to Z, one name black in each; the explanation only while the mouse is on a name', async () => {
     const { page } = open();
     expect([...page.querySelectorAll('h3')].map((h) => h.textContent)).toEqual(['Who rules', 'Government', 'Names']);
@@ -236,6 +238,8 @@ describe('who rules, and by what government (R82)', () => {
     const [who, rule] = [page.querySelector('[data-town-ruler]'), page.querySelector('[data-town-government]')];
     expect(names(who)).toEqual(['Merchants', 'Officials', 'Religion']);
     expect(black(who)).toEqual(['Merchants']);
+    expect([...grey(who), ...grey(rule)]).toEqual([]);
+    expect(page.querySelector('[data-town-ink-key]').textContent).toBe('A black ink blot marks what Orderby has, a grey one what it had.');
     expect(names(rule)).toEqual([...names(rule)].sort());
     expect(black(rule)).toHaveLength(1);
     const told = () => page.querySelector('.tp-told').textContent;
@@ -253,6 +257,9 @@ describe('who rules, and by what government (R82)', () => {
     expect(page.querySelector('[data-town-changes]')).toBeNull();
     fireEvent.click(within(who).getByRole('button', { name: 'Religion' }));
     expect(black(who)).toEqual(['Religion']);
+    // who ruled keeps the blot, in grey, until it is pressed in again (the owner's words of about 05:05 UTC on 2026-12-24)
+    expect(grey(who)).toEqual(['Merchants']);
+    expect(within(who).getByRole('button', { name: 'Merchants, what it had' }).textContent).toBe('Merchants');
     expect(names(rule)).toContain('Temple Council');
     expect(page.querySelector('[data-town-changes]').textContent).toContain('Merchants, now Religion');
     const other = names(rule).find((n) => !black(rule).includes(n));
@@ -264,6 +271,19 @@ describe('who rules, and by what government (R82)', () => {
     await waitFor(() => expect(container.querySelector('[data-town-page="powers"]')).toBeNull());
     expect(watch.calls.map((c) => c.kind).slice(0, 2)).toEqual(['choose-ruler', 'choose-government']);
     expect(saved().powerStructure).toMatchObject({ governingName: 'Religion', government: other, seat: { kind: 'religious', name: other } });
+  });
+
+  test('another government of the same power: the one it had is grey, a third leaves the second plain, and pressed in again nothing is', () => {
+    const { page } = open();
+    const rule = page.querySelector('[data-town-government]');
+    const [own] = black(rule);
+    const [second, third] = names(rule).filter((n) => n !== own);
+    for (const pick of [second, third]) {
+      fireEvent.click(within(rule).getByRole('button', { name: pick }));
+      expect([black(rule), grey(rule)]).toEqual([[pick], [own]]);
+    }
+    fireEvent.click(within(rule).getByRole('button', { name: `${own}, what it had` }));
+    expect([black(rule), grey(rule)]).toEqual([[own], []]);
   });
 
   test('a fixed label at the end of every line says which power it names, from the start and while it is typed over', () => {

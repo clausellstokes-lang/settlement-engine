@@ -10,22 +10,22 @@ export const placeTowns = (part = 0, of = 1) => TOWN_SPECS.filter((_, i) => i % 
   return { ...spec, settlement, save: frozenSave(settlement) };
 });
 
-const OTHER_SIZE = { thorp: 900, hamlet: 9000, village: 30, town: 9000, city: 300, metropolis: 1500 };
+const OTHER_SIZE = { thorp: ['town', 900], hamlet: ['city', 9000], village: ['thorp', 30], town: ['city', 9000], city: ['village', 300], metropolis: ['town', 1500] };
 const after = (list, value, step) => list[(list.indexOf(value) + step) % list.length];
 /** Each part changed alone, with the land's two answers, and all of them together. */
 export function placeChanges(settlement, n = 0) {
   const { terrainType, tradeRouteAccess } = settlement.config;
-  const population = OTHER_SIZE[settlement.tier];
+  const [size, population] = OTHER_SIZE[settlement.tier];
   const terrain = after(PLACE_TERRAINS, terrainType, 1 + (n % 5));
   const route = after(PLACE_ROUTES, tradeRouteAccess, 1 + (n % 4));
   return {
-    population: { population }, terrain: { terrain }, 'terrain, its resources': { terrain, resources: 'land' }, route: { route }, threat: { threat: n % 2 ? 'plagued' : 'heartland' },
-    'all together': { population, terrain, route, threat: 'plagued', resources: 'land' },
+    population: { size, population }, terrain: { terrain }, 'terrain, its resources': { terrain, resources: 'land' }, route: { route }, threat: { threat: n % 2 ? 'plagued' : 'heartland' },
+    'all together': { size, population, terrain, route, threat: 'plagued', resources: 'land' },
   };
 }
 /** The way back from a change, part by part. */
 export function wayBack(settlement, change) {
-  const was = { population: settlement.population, terrain: settlement.config.terrainType, route: settlement.config.tradeRouteAccess, threat: settlement.config.monsterThreat };
+  const was = { size: settlement.tier, population: settlement.population, terrain: settlement.config.terrainType, route: settlement.config.tradeRouteAccess, threat: settlement.config.monsterThreat };
   return { kind: 'change-place', ...Object.fromEntries(Object.keys(change).filter((k) => k in was).map((k) => [k, was[k]])), ...(change.resources ? { resources: 'land' } : {}) };
 }
 export const landOf = ({ config }) => [config.nearbyResources, config.nearbyResourcesDepleted, config.nearbyResourcesNative ?? null, config.nearbyResourcesNativeDepleted ?? null];
