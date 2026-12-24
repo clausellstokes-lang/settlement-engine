@@ -606,7 +606,7 @@ export const generatePowerStructure = (
                 ? ['city', 'metropolis'].includes(tier)
                   ? (defenseFactsOf({ institutions: nativeInstitutions }).hasHospital ? 'Major church institutions hold structural influence. Land grants, hospital networks, and moral authority give them leverage across multiple civic domains.' : 'Major church institutions hold structural influence. Land grants, charity, and moral authority give them leverage across multiple civic domains.')
                   : ['hamlet', 'village'].includes(tier)
-                    ? 'The village priest is the most educated person for miles; moral authority and practical influence are inseparable at this scale.'
+                    ? 'The village priest is the most educated person for miles; moral authority and practical influence are inseparable at this scale.'.replace('village', tier) // a hamlet's is the hamlet's
                     : 'Church institutions are well-embedded in civic life; their opinion on appointments, taxation, and law is sought and usually influential.'
                 : religiousPower > 10
                   ? ['hamlet', 'village', 'thorp'].includes(tier)

@@ -15,6 +15,7 @@ import { annotateFactionStanding } from '../../../src/generators/power/factionSt
 import { standingToday } from '../../../src/generators/power/rosterText.js';
 import { createPRNG } from '../../../src/kernel/prng.js';
 
+const SIZE_CARDS = [['hamlet', 'hamlet-priest-0'], ['village', 'ch-village-0'], ['town', 'ch-town-2'], ['city', 'ch-city-0'], ['metropolis', 'ch-metro-0']];
 const copy = (x) => JSON.parse(JSON.stringify(x));
 const forge = (settType, seed) => copy(generateSettlementPipeline({ settType, _seatLawVersion: 3 }, null, { seed, customContent: {} }));
 const rowOf = (s, name) => s.powerStructure.factions.find((f) => f.faction === name);
@@ -53,6 +54,14 @@ describe('a change of ruler', () => {
     expect(listed).toEqual(moved);
     const back = change(there.town.settlement, { kind: 'choose-ruler', power: from }).town.settlement;
     expect(rowOf(back, from).desc).toBe(rowOf(TOWN, from).desc);
+  });
+});
+
+describe('a card speaks of what stands here', () => {
+  const cards = (s) => Object.fromEntries(s.powerStructure.factions.map((f) => [f.faction, f.desc]));
+  test('a hamlet that gets a church has a hamlet priest', () => {
+    const next = change(forge(...SIZE_CARDS[0]), { kind: 'add-institution', name: 'Parish church' }).town.settlement;
+    expect(cards(next).Religion).toMatch(/^The hamlet priest is the most educated person for miles;/);
   });
 });
 
