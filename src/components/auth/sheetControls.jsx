@@ -24,9 +24,8 @@ import { MARKED_ACTION } from './providerMarks.jsx';
 // the shared Button reads the sheet's actions as a look of their own and draws each as the box it drew before the blots
 // (its fill, its line and its words, the house's variant pairs). These actions stand inside the sign-in pop-up alone.
 const SHEET_ACTION = Object.freeze({ borderRadius: 0, fontSize: 14 });
-// "Sign in with Discord" and "Sign in with Google" carry the company's mark (the owner's word of 2026-12-24): the same box,
-// white behind the mark (providerMarks.jsx says why). The mark stands among the words, because the shared Button draws its
-// `icon` on the Realm map alone.
+// "Sign in with Discord" and "Sign in with Google" carry the company's mark (the owner's word of 2026-12-24) in the same box
+// and the same colour. The mark stands among the words, because the shared Button draws its `icon` on the Realm map alone.
 const SHEET_MARKED = Object.freeze({ ...SHEET_ACTION, ...MARKED_ACTION });
 const QUIET_REVEAL = Object.freeze({ color: 'var(--oc-ink-secondary)', fontWeight: 600 });
 

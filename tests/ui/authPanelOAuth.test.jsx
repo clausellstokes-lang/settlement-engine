@@ -121,7 +121,7 @@ describe('AuthPanel: each company\'s mark stands beside the words', () => {
       expect(mark.querySelector(drawn), `${provider}: the company's own drawing`).not.toBeNull();
       expect(mark.getAttribute('aria-hidden'), `${provider}: silent, the words say the name`).toBe('true');
       expect(button.firstElementChild, `${provider}: before the words`).toBe(mark);
-      expect(button.style.getPropertyValue('--sf-btn-bg'), `${provider}: on white, as Google's rules ask`).toBe('#ffffff');
+      expect(button.style.getPropertyValue('--sf-btn-bg'), `${provider}: the colour every other button here has`).toBe(buttons().at(-1).style.getPropertyValue('--sf-btn-bg'));
     }
   });
 

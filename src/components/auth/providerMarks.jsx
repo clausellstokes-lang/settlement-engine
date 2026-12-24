@@ -6,16 +6,13 @@
  * never showed. These stand among the button's own words and are drawn wherever the button is.
  *
  * EACH IS THE COMPANY'S OWN, UNCHANGED. Google's "G" is its published logo file in the standard colours, half its size
- * (public/signin/google-g.webp); its sign-in rules ask for a white ground, which the button gives (`MARKED_ACTION`).
- * Discord's symbol is the path of its published file in its own blue. Neither is recoloured, stretched or redrawn. The
- * project's list of the art it serves (section 6) says where each comes from.
+ * (public/signin/google-g.webp). Discord's symbol is the path of its published file in its own blue. Neither is
+ * recoloured, stretched or redrawn. The project's list of the art it serves (section 6) says where each comes from.
  *
  * Both are silent to a screen reader: the words beside them say the name already.
  */
-import { swatch } from '../theme.js';
-
-/** The look of a button that carries a mark: white behind it, and the room between the mark and the words. */
-export const MARKED_ACTION = Object.freeze({ '--sf-btn-bg': swatch.white, gap: 10 });
+/** The room between the mark and the words. The button keeps the colour every other one here has (the owner's word of 2026-12-24). */
+export const MARKED_ACTION = Object.freeze({ gap: 10 });
 
 /** One width for both, so that the two marks and the two lines of words stand under each other. */
 const BOX = Object.freeze({ flex: 'none', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 22 });
