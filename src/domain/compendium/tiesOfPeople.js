@@ -6,6 +6,7 @@
  */
 import { STRESS_ECONOMIC_EFFECTS } from '../../data/npcData.js';
 import { orderByName } from '../display/nameOrder.js';
+import { tieKindShown } from '../relationships/cardTies.js';
 
 /** @type {Readonly<Record<string, string>>} by the engine's key */
 export const TIE_READINGS = Object.freeze({
@@ -40,6 +41,6 @@ export const TIE_READINGS = Object.freeze({
 
 /** Every kind, A to Z by its printed name. @returns {Array<{ id: string, label: string, reading: string }>} */
 export const tieRows = () => orderByName(
-  Object.entries(/** @type {Record<string, { label: string }>} */ (STRESS_ECONOMIC_EFFECTS)).map(([id, { label }]) => ({ id, label, reading: TIE_READINGS[id] })),
+  Object.entries(/** @type {Record<string, { label: string }>} */ (STRESS_ECONOMIC_EFFECTS)).map(([id, { label }]) => ({ id, label: tieKindShown(label), reading: TIE_READINGS[id] })),
   (row) => row.label,
 );

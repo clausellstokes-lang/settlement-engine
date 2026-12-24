@@ -70,7 +70,7 @@ const ACCOUNT_KEPT = [
   // is a true crime sibling (a plain safety label keeps "crime"). Lit, r2r-city-0's cause is weak defences, and no r2r-city of
   // 200 nor census r2s town prints the form; r2r-hamlet-161 is the lowest r2r seed of 200 whose account prints it (161, 196)
   // (was r2r-city-0, 'Crime keeps Goraka from more than tolerating the Merchant City Council.')
-  ['r2r-hamlet-161', 'Crime keeps Adigebeya from more than tolerating the Headman\'s Authority.'],
+  ['r2r-hamlet-161', 'Because of crime, Adigebeya does no more than tolerate the Headman\'s Authority.'],
   ['r2r-city-1', 'The Merchant Guild Council governs Áthtráigh.'], // RE-AIMED 2026-12-22 (RUN 2, the owner's order on names and R92, their accents): the town's own name today (was Cluain Gof)
   ['r2r-city-11', 'The Merchant oligarchy governs Chinnaolu.'],
 ];

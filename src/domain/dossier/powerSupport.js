@@ -108,7 +108,7 @@ export const ALIGNED_BASIS = Object.freeze({
 });
 
 // The `founded` basis phrase (the exact factionSource signal).
-const FOUNDED_BASIS = 'Raised by this power';
+const FOUNDED_BASIS = 'Founded by this power';
 // The `crisis` basis has no phrase (`why` is empty): no page says how long a house stands behind a power (the owner, 2026-12-24).
 // The `default` basis phrase (X-45): a house of no power's own kind answers to the ruler.
 const DEFAULT_BASIS = 'Under the ruling power, with no power of its own kind here';

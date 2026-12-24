@@ -17,7 +17,7 @@ import { COMPENDIUM_DATA as CD } from './generated/compendiumData.generated.js';
 import {
   CALAMITY_SEVERITY, CALAMITY_SEVERITY_HEAD, CALAMITY_STRIKES, CRISES, CROSS_HEAD, CROSS_SYSTEMS, EXPORTS_IMPORTS, GOODS_AND_SERVICES,
   PLACES_OF_PEOPLE, PRICES_HEAD, PRICES_TEXT, PRICE_MOVERS, RESOURCES, RESOURCES_HEAD, RESOURCES_TEXT, TIES_OF_PEOPLE,
-  SECTION_LABELS, SIZE_READING, THREATS, TRADE_ROUTES, WORKS_HEAD, WORKS_TEXT, cap, classAnchor, landName, sizeName, sizePeople,
+  DEFENSIVE_POSTURE, MAGICAL_CAPABILITY, SECTION_LABELS, SIZE_READING, THREATS, TRADE_ROUTES, WORKS_HEAD, WORKS_TEXT, cap, classAnchor, landName, sizeName, sizePeople,
 } from './sectionLists.js';
 import { compareCodepoint } from '../deterministicSort.js';
 import { slugify } from '../../kernel/slugify.js';
@@ -116,7 +116,9 @@ export const COMPENDIUM_INDEX = Object.freeze(/** @type {CompendiumEntry[]} */ (
   entry('arcane', `arcane-${slug(WORKS_HEAD)}`, WORKS_HEAD, SECTION_LABELS.arcane, WORKS_TEXT, { anchor: 'magic' }),
   ...CD.cultures.values.map((c) => entry('arcane', `culture-${slug(c.id)}`, c.label, SECTION_LABELS.arcane, CD.cultures.note, { part: 'cultures' })),
   ...CD.faith.axes.map((a) => entry('arcane', `axis-${slug(a.id)}`, a.label, SECTION_LABELS.arcane, a.lines.join(' '), { part: 'faith', doors: GODS })),
+  entry('arcane', 'arcane-magical-capability', MAGICAL_CAPABILITY[0], SECTION_LABELS.arcane, MAGICAL_CAPABILITY[1], { anchor: classAnchor(MAGICAL_CAPABILITY[0]) }),
   // Crises and safety
+  entry('stress', 'stress-defensive-posture', DEFENSIVE_POSTURE[0], SECTION_LABELS.stress, DEFENSIVE_POSTURE[1], { anchor: classAnchor(DEFENSIVE_POSTURE[0]) }),
   ...CRISES.map((c) => entry('stress', `stress-${slug(c.id)}`, c.name, 'Crisis', `${c.note} At the table: ${c.table}`, { part: 'stress' })),
   ...CD.causal.variableEntries.map((v) => entry('stress', `measure-${slug(v.id)}`, v.label, foundationsWord(), v.description, { part: classAnchor(foundationsWord()) })),
   // The scales, each on its own section

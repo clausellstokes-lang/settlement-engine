@@ -8036,7 +8036,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
       "ONE EXPECTED CATEGORY MISSING": [
         {
           "angle": "ledger",
-          "text": "There is one thing a place of {settlement}'s size ought to provide and does not, and the absence is the same one every year.",
+          "text": "There is one thing a place of {settlement}'s size ought to provide and does not.",
           "slots": [
             "settlement"
           ],

@@ -65,8 +65,9 @@ export default function PrivacyPage() {
           settlement’s seed, the code it was forged from, and its private settings.
         </LegalP>
         <LegalP>
-          We also keep versions of each settlement you save, and its Chronicle. A version is a copy: one on every
-          day you change the settlement, and one each time you take a snapshot. Each is deleted after 30 days. The
+          We also keep versions of each settlement you save, and its Chronicle. A version is a copy. One is made every
+          day at 9 a.m. Eastern if the settlement has changed since the last one, and one each time you take a
+          snapshot. Each is deleted after 30 days. The
           Chronicle lists every change you make, with what stood there before, for as long as the settlement does.
           So what you remove from a settlement stays in them. On the site, only you can open them.
         </LegalP>
@@ -74,7 +75,8 @@ export default function PrivacyPage() {
 
       <LegalSection heading="How you use the site" id="privacy-usage">
         <LegalP>
-          We record which features are used and where people get stuck. Each such record is a usage event;
+          We record which features are used and where people get stuck. That includes which pages you open and
+          for how many seconds each is in sight, how long a step takes, and whether it works. Each such record is a usage event;
           together they keep the site working and let us find and fix problems.
         </LegalP>
         <LegalP>
@@ -82,16 +84,17 @@ export default function PrivacyPage() {
           to an ID that is linked to your account without naming you.
         </LegalP>
         <LegalP>
-          An event carries an ID for the visit and a country code. It also says whether you are signed in and on
-          which plan, whether you use a phone, a tablet or a computer, and which browser. The first event of a
-          visit also says roughly how long ago your last visit was, and on which kind of page you came in.
+          An event carries its time, an ID for the visit and a country code. It also says whether you are signed in and on
+          which plan, whether you use a phone, a tablet or a computer, and which browser. At the start of a
+          visit, an event also says how many days ago your last visit was, and on which kind of page you came in.
         </LegalP>
         <LegalP>
           When you forge, change, save, narrate or export a settlement, the event also carries a summary of it, or
           a part of one: its size, age, culture, terrain, trade route, magic, regional threat, crises and
           prosperity, how its main measures, its prices and its powers stand, what its priorities lean towards, and
           counts, such as the number of its people. The summary names no place and no person, and holds nothing you
-          wrote.
+          wrote. Some events also carry the settlement’s ID, or a code made from its seed, so that we can tell which
+          of them belong together.
         </LegalP>
         <LegalP>
           When you forge, an event also says which settings you chose yourself and which you left to the forge.
@@ -101,8 +104,9 @@ export default function PrivacyPage() {
           says only that you did.
         </LegalP>
         <LegalP>
-          An event can also say that you commented, liked, reported or shared something, wrote to Support, or
-          changed something in your account. It never holds the words or the names.
+          An event can also say that you commented, liked, reported or shared something, or sent a private
+          message. It can say that you blocked or unblocked someone, wrote to Support, or changed something in your
+          account. It never holds the words or the names.
         </LegalP>
         <LegalP>
           Usage events are deleted after 90 days. The totals made from them are kept: they count actions and
@@ -145,7 +149,7 @@ export default function PrivacyPage() {
         </LegalP>
         <LegalP>
           Crash reports are separate, and neither the switches nor Do Not Track stops them. When the site fails,
-          it sends the error, the page’s address, your browser’s name and the settlement’s seed. While “Product
+          it sends the error, the page’s address, your browser and system with their versions, and the settlement’s seed. While “Product
           analytics” is on, it also sends the ID of your visit. A one-way code made from your IP address is kept
           with the report for 30 days.
         </LegalP>
@@ -277,17 +281,19 @@ export default function PrivacyPage() {
 
       <LegalSection heading="Cookies and your browser" id="privacy-cookies">
         <LegalP>
-          Our analytics use no cookies. The site keeps these in your browser’s local storage:
+          Our analytics use no cookies. The site keeps these in your browser:
         </LegalP>
         <LegalList items={[
           'Your sign-in, so that you stay signed in.',
           'Your settings, such as your choices on usage and research, and the notices you have already seen.',
           'The time of your last visit and, without an account, how often you forged that day.',
+          'Without an account, also a note that you have forged here before, and a code that makes what you forge from a sample settlement differ from what others get.',
           `Work you have not saved to an account, for up to ${ANON_DRAFT_HOURS} hours.`,
           'Changes to your saved work that have not reached our server yet, until they do, even after you sign out.',
           'Your campaigns, which stay there after you sign out, until you clear this site’s data in your browser.',
           'A dossier you are buying without an account: for up to 24 hours before you pay, and once paid until you move on from the page you return to. The proof of purchase stays for 14 days.',
           'The random code, and the usage events waiting to be sent.',
+          'Until you close the tab, the ID of your visit, and what you were about to do when you were asked to sign in or pay.',
         ]} />
       </LegalSection>
 

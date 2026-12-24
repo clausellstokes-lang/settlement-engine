@@ -40,7 +40,7 @@ describe('the reason a house stands under a power, where the maker named it', ()
       expect(text).toContain('Granary');
       expect(text).not.toContain(SUPPORT_BASIS.authored); // anchored: the house it stands over on the maker's page is printed above
       // RE-AIMED 2026-12-22 (RUN 2, row 1081): the reasons by a power's kind left the page ("A commercial house of this power" among them);
-      // "Raised by this power" stays, and stands on every page over the house the power raised
+      // "Founded by this power" stays, and stands on every page over the house the power raised
       expect(text).toContain('Counting house');
       expect(text).toContain(SUPPORT_BASIS.founded);
     });

@@ -140,7 +140,7 @@ describe('the quarrel over the levies', () => {
     const settled = boycottReadsRelation(said, at('dependent'), 'Officials', 'Merchants');
     const theirs = boycottReadsRelation(said, [], 'Merchants', 'Merchants');
     expect(settled).toContain('have argued against every one of them');
-    expect(theirs).toContain('The smaller traders say the rich ones are sparing themselves');
+    expect(theirs).toContain('The smaller traders say the rich ones mean to pay the least');
     for (const line of [said, settled, theirs]) {
       expect(boycottReadsRelation(line, at('competitive', 'escalating'), 'Officials', 'Merchants')).toBe(said);
       expect(boycottReadsRelation(line, at('dependent'), 'Officials', 'Merchants')).toBe(settled);

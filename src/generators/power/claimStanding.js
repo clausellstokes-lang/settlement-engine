@@ -116,10 +116,10 @@ const merchantRung = (_tier, ctx) => !MERCHANT_POWER.test(ctx.governing)
 /** A noble claim's Minor rung: "merchant capital" only where a merchant power stands (ahead of a town's gentry). @param {string} tier @param {RungContext} ctx */
 const nobleMinorRung = (tier, ctx) => tier === 'town'
   ? (merchantsBeside(ctx).some((m) => Number(m.power || 0) > Number(ctx.self.power || 0))
-    ? 'Gentry families with local landholdings; active in civic politics but outpaced by merchant capital in raw financial leverage.'
+    ? 'Gentry families with land nearby; active in local politics, but not as rich as the merchants.'
     : LESSER_LANDED)
   : (merchantsBeside(ctx).length
-    ? 'Noble families with hereditary land rights and traditional privileges; active in civic politics and competitive with merchant capital.'
+    ? 'Noble families with hereditary land rights and traditional privileges; active in local politics.'
     : LESSER_LANDED);
 /** The seat's respect lines and their twins under a legitimacy crisis (P4). @type {ReadonlyArray<readonly [string | RegExp, string]>} */
 const SEAT_UNDER_CRISIS = Object.freeze([

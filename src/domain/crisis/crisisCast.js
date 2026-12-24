@@ -215,7 +215,7 @@ export const CAST_REASONS = Object.freeze({
   collaboratorCorrupt: 'corrupt, with ties to the underworld',
   collaboratorAmbition: 'the most ambitious of a power that gains',
   collaboratorLinked: "the famine's exploiter, first to deal with the occupier",
-  waverer: 'its power could go either way',
+  waverer: 'one of a power that could go either way', wavererPower: 'its power could go either way', // the second is said of a power itself (castAtFinalShares.js)
   face: 'leads the occupying power',
   nextInLine: 'next in line, the first choice already holding a role that contradicts this one',
   dm: "the DM's word",

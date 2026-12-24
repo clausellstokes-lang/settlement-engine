@@ -12,7 +12,7 @@ import { goodChoices } from '../../domain/townEdit/goodFit.js';
 import { importChoices } from '../../domain/townEdit/houseGoods.js';
 import { importFit } from '../../domain/townEdit/importFit.js';
 import { holdsCustomContent } from '../../domain/townEdit/houseWorking.js';
-import { institutionFacts } from '../../domain/compendium/institutionFacts.js';
+import { institutionFacts, backingNames } from '../../domain/compendium/institutionFacts.js';
 import { institutionDisplayName, institutionDisplayNameShownIn } from '../../domain/display/institutionDisplayNameShown.js';
 import { institutionDescShown } from '../../domain/display/institutionDescShown.js';
 import { slugify } from '../../kernel/slugify.js';
@@ -110,7 +110,7 @@ function factRows(choice) {
     [PEOPLE_LABEL, typeof people === 'number' ? peopleValue(people) : ''],
     ['Priority', f.priority ? cap(f.priority) : ''],
     // no share and no rank is printed beside these, so each run stands A to Z by the word printed
-    ['Backs', f.backing ? aToZ(f.backing.map((b) => cap(b.archetype))).join(', ') : ''],
+    ['Backs', f.backing ? backingNames(f.backing).join(', ') : ''],
     ['Services', f.services ? aToZ(f.services.map((s) => institutionDisplayName(s))).join(', ') : ''],
     ['Needs', f.needs ?? ''],
     ['Makes', f.makes ?? ''],

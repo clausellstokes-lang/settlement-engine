@@ -72,7 +72,7 @@ export const CHURCH_PHRASES_ELSEWHERE = Object.freeze([
   // the religious power's description (generators/power/rulingStructure.js; generators/power/factionStanding.js)
   phrase(/\bChurch institutions hold direct temporal power; tithes, land, and courts are all ecclesiastical\./g, 'Temple institutions hold direct temporal power; offerings, land, and courts are all the priests\'.', ['church', 'priest'], 'The faith holds direct temporal power; offerings and land are its own.'),
   phrase(/\bChurch holds substantial temporal power; tithes fund civic works and the clergy's opinion\b/g, 'The temples hold substantial temporal power; offerings fund civic works and the priests\' opinion', ['church', 'priest'], 'The faith holds substantial temporal power; offerings fund civic works and its opinion'),
-  phrase(/\bThey denounce the (guild|criminals) from the pulpit;/g, 'They denounce the $1 in the temples;', ['church'], 'They denounce the $1 openly;'),
+  phrase(/\bThey denounce the (guild|criminals) from the pulpit;/g, 'They denounce the $1 in the temples;', ['church'], 'They denounce the $1 in public;'),
   // the ties between two people and the faith's plot hook (data/npcData.js)
   phrase(/ is godparent to (.+?)'s eldest child\./g, ' stood witness at the naming of $1\'s eldest child.'),
   phrase(/ hears (.+?)'s confession each week\b/g, ' hears $1\'s troubles each week'), // U1b (2), E-157 point 4 (a): the one who hears keeps the other's secrets

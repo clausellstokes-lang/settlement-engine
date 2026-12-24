@@ -11,7 +11,7 @@
 
 /** A catalogue chain's card, group or source, as stored (key) and as printed. */
 const CHAIN_WORDS = {
-  'Food Security': 'Food security',
+  'Food Security': 'Food',
   'Grain & Bread': 'Grain & bread',
   'Livestock & Dairy': 'Livestock & dairy',
   'Salt & Preservation': 'Salt & preservation',

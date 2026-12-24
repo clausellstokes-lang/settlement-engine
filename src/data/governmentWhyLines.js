@@ -110,7 +110,7 @@ export const REASON_SPEAKS_FOR = Object.freeze({
 
 /** The words after "because". `{wall}` the walls, the palisade, the citadel; `{n}` years; `{event}` the event's name. */
 export const REASON_LINES = Object.freeze({
-  far_ahead: 'there is no one they must share it with',
+  far_ahead: 'there is no one they must share power with',
   near_equal: '{rival} {are} nearly as strong',
   near_equal_over: 'a power that strong cannot be left out',
   many_small: 'no power here is much stronger than the rest',

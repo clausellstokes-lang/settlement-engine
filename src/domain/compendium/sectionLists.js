@@ -94,8 +94,8 @@ export const EXPORTS_IMPORTS = Object.freeze(/** @type {const} */ ([
 export const GOODS_AND_SERVICES = Object.freeze(/** @type {const} */ ([
   'Goods and services',
   Object.freeze([
-    'What a settlement needs follows its size, and what it makes follows its institutions and its land. Its institutions turn one good into another: grain into flour, flour into bread. Where a good runs short, another can stand in for it, and several can add up: a smithy without charcoal burns coal. What is still missing comes in from outside if the road allows, and what is left over is sold.',
-    'A crisis can change both: what there is, and what people ask for.',
+    'What a settlement needs follows its size and its institutions, and what it makes follows its institutions and its land. Its institutions turn one good into another: grain into flour, flour into bread. Where a good runs short, another can stand in for it, and several can add up: a smithy without charcoal burns coal. What is still missing comes in from outside if the trade route allows, and what is left over is sold.',
+    'A crisis can change what there is and what people ask for.',
   ]),
 ]));
 
@@ -103,11 +103,11 @@ const COUNT_WORDS = Object.freeze(['no', 'one', 'two', 'three', 'four', 'five', 
 const PRICES = PRICE_STEPS.map((step) => PRICE_WORDS[step]);
 /** What a price is called, the words read from the one ladder (`display/priceWords.js`), and what moves it. */
 export const PRICES_HEAD = 'Prices';
-export const PRICES_TEXT = `On its Services page, a good or a service has its price beside it, unless the customer pays nothing for it or it can’t be had. The usual price is yours to set. There are ${COUNT_WORDS[PRICES.length]} words for it: ${PRICES.slice(0, -1).join(', ')} and ${PRICES[PRICES.length - 1]}.`;
+export const PRICES_TEXT = `On a settlement’s Services page, a good or a service has its price beside it, unless the customer pays nothing for it or it can’t be had. The usual price is yours to set. There are ${COUNT_WORDS[PRICES.length]} words for it: ${PRICES.slice(0, -1).join(', ')} and ${PRICES[PRICES.length - 1]}.`;
 /** @type {ReadonlyArray<readonly [string, string]>} */
 export const PRICE_MOVERS = Object.freeze(/** @type {const} */ ([
-  ['Dearer', 'There is too little of it, or too few offer it. More people want it, or it comes from outside. What it is made of is dear.'],
-  ['Cheaper', 'There is more of it than needed, or more offer it than needed. Fewer people want it.'],
+  ['Dearer', 'There is too little of it, too few offer it, more people want it than usual, it comes from outside, or what it is made of is dear.'],
+  ['Cheaper', 'There is more of it than needed, more offer it than needed, fewer people want it than usual, or what it is made of is cheap.'],
   ['The reason', 'Where the price isn’t the usual one, the page says why in one short line, such as “Short of iron.”'],
 ]));
 
@@ -140,11 +140,16 @@ export const PLACES_OF_PEOPLE = Object.freeze(/** @type {const} */ ([
 /** @type {readonly [string, string]} the kinds themselves are `CD.ties` */
 export const TIES_OF_PEOPLE = Object.freeze(/** @type {const} */ ([
   'Ties between people',
-  'A tie of trust with another of their power helps a person rise in it, and one of distrust holds them back.',
+  'A person who has at least two more ties of trust than of distrust with others of their power counts for more in it. One who has two more of distrust counts for less. Two powers can come into conflict where some of their people are rivals or enemies. One such pair makes the tension moderate, more make it high.',
 ]));
 
 // ── Magic and religion ──────────────────────────────────────────────────────
 
+/** The one word for a magical settlement's reach, on its Overview (generators/priorityHelpers.js). @type {readonly [string, string]} */
+export const MAGICAL_CAPABILITY = Object.freeze(/** @type {const} */ ([
+  'Magical capability',
+  'How much magic the settlement can call on. It follows from the magic in the world, its own institutions of magic, and what its land holds. A thorpe, hamlet or village without such an institution is Very weak.',
+]));
 export const WORKS_HEAD = 'What magic can make up for';
 export const WORKS_TEXT = 'Where a settlement runs short of food, timber or medicine, magic can supply part of it. Druids supply the most food and timber, temples some food and medicine, and mages a little food and timber. Under a siege a teleportation circle still brings food in, and an airship half as much.';
 export const CULTURE_HEAD = 'Cultural tradition';
@@ -165,6 +170,12 @@ export const CRISES = Object.freeze(orderByName(
   })),
   (c) => c.name,
 ));
+
+/** The defence word of a settlement (data/bandLadders.js). @type {readonly [string, string]} */
+export const DEFENSIVE_POSTURE = Object.freeze(/** @type {const} */ ([
+  'Defensive posture',
+  'A settlement’s defence in one word, from the best: Fortress, Well-defended, Defensible, Lightly defended, Vulnerable, Undefended. Only a place with neither walls nor armed people can be Undefended.',
+]));
 
 // ── Calamity ────────────────────────────────────────────────────────────────
 

@@ -56,8 +56,8 @@ describe('what the resources of the land give', () => {
   it('states the two figures of the table, and refuses one it has no words for', () => {
     const { rich, spent } = GOODS_NUMBERS.yields;
     expect([rich, spent]).toEqual([1.5, 0.25]);
-    expect(landYieldText()).toBe('What the land around a settlement gives. An abundant resource gives half as much again. A depleted one gives a quarter, and nothing of it is sold.');
-    expect(landYieldText({ rich: 2, spent: 0.5 })).toContain('gives twice as much. A depleted one gives half,');
+    expect(landYieldText()).toBe('What the land around a settlement gives. An abundant resource gives half as much again as an ordinary one; a depleted one gives at most a quarter as much, and nothing of it is sold.');
+    expect(landYieldText({ rich: 2, spent: 0.5 })).toContain('gives twice as much as an ordinary one; a depleted one gives at most half as much,');
     expect(() => landYieldText({ rich: 1.37, spent })).toThrow();
   });
 });

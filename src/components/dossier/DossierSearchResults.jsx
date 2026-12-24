@@ -315,7 +315,7 @@ export default function DossierSearchResults({ settlement, query, tabs, publicDo
     <Surface id={SEARCH_RESULTS_ID} role="region" aria-label={`Search results for ${q}`} className="lk-page lk-chrome-results"
       data-look-page="">
       {result.total === 0 && (
-        <p className="lk-chrome-none">{`Nothing in this dossier matches “${q}”.`}</p>
+        <p className="lk-chrome-none">{`Nothing found for “${q}”.`}</p>
       )}
       {result.groups.map((group) => (
         <FoundGroup key={`${q}:${group.tab}`} group={group} label={labelOf(group.tab)} ctx={ctx} onOpenTab={onOpenTab} />

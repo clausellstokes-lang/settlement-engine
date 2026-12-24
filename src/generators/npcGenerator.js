@@ -455,7 +455,7 @@ export const STRESS_GOAL_OVERRIDES = {
     },
     merchant: {
       needs: ['market'], short:
-        'Make good what the closed market has cost them, or put their money where no slaves are needed',
+        'Make good what the revolt has cost them, or put their money where no slaves are needed',
     },
   },
 };

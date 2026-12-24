@@ -104,9 +104,9 @@ export const ECONOMICS_HEADLINES = Object.freeze([
  */
 export const NPCS_HEADLINES = Object.freeze([
   // [official · S] who carries the weight
-  Object.freeze({ id: 'official', say: (/** @type {NpcsHeadlineSlots} */ s) => `${s.count} people worth knowing; ${s.named} carries the most weight.` }),
+  Object.freeze({ id: 'official', say: (/** @type {NpcsHeadlineSlots} */ s) => `${s.count} people worth knowing, ${s.named} among them.` }),
   // [newcomer · S] what you hear when you ask
-  Object.freeze({ id: 'newcomer', say: (/** @type {NpcsHeadlineSlots} */ s) => `Ask who matters here and you hear ${countWord(s.total)} names; ${s.named} comes first.` }),
+  Object.freeze({ id: 'newcomer', say: (/** @type {NpcsHeadlineSlots} */ s) => `Ask who matters here and you hear ${countWord(s.total)} names, ${s.named} among them.` }),
 ]);
 /** How much of a food gap imports close, in words (the per cent stays in the section's table). */
 function coverageWords(pct) {

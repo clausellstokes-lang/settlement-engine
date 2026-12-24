@@ -221,7 +221,7 @@ export const DOSSIER_TAB_GROUPS = Object.freeze([
     ['dm_notes', 'DM notes', 'Your own. No reader sees them, and no AI is sent them.'],
     ['ai_notes', 'Campaign context', 'What an AI should know of your campaign when it narrates a settlement in prose. It is sent with every narration, and may show in it.'],
     ['chronicle', 'Chronicle', 'Every change you make to the settlement, with its date and time.'],
-    ['versions', 'Versions', 'A version from every day you change the settlement, and the way back to each.'],
+    ['versions', 'Versions', 'The settlement as it was on earlier days, and the way back to each.'],
   ]},
 ]);
 
@@ -270,10 +270,10 @@ function ChangeSettlement() {
         <SubHead>Take back a change</SubHead>
         <p>Under <Q>Actions</Q>, <Q>Undo</Q> takes back your last change. The line then reads <Q>Redo</Q> until you change something else. An eye is taken back by pressing it again.</p>
         <p><Q>Undo</Q> lasts until you close or reload the site.</p>
-        <p>The <Q>Chronicle</Q> page of its <Q>Notes</Q> lists every change you have made, with what stood there before.</p>
-        <p>On every day you change a settlement, a version of it is kept at 9 a.m. Eastern, and each one stays for 30 days. You find them on the <Q>Versions</Q> page, beside the <Q>Chronicle</Q>. To keep one yourself, press <Q>Take a snapshot</Q> under <Q>Actions</Q> there.</p>
-        <p>Choose a version and press <Q>Preview</Q> to walk through the settlement as it was. <Q>Restore</Q> brings it back: every page, every person and your own words. Your notes stay as they are. If your settlement is shared, some things may come back hidden from readers, and you can show them again.</p>
-        <p>Changed your mind? <Q>Undo</Q> takes the restore back until you change something else or close the site.</p>
+        <p>Under <Q>Notes</Q>, the <Q>Chronicle</Q> lists every change you have made, with what stood there before.</p>
+        <p>Every day at 9 a.m. Eastern, a version is kept if the settlement has changed. Each one stays for 30 days. You find them on the <Q>Versions</Q> page, beside the <Q>Chronicle</Q>. To keep one yourself, press <Q>Take a snapshot</Q> under <Q>Actions</Q> there.</p>
+        <p>Choose a version and press <Q>Preview</Q> to walk through the settlement as it was. <Q>Restore</Q> brings it back: every page, every person and your own words. Your notes stay as they are. If the settlement is shared, what comes back may be hidden from readers until you show it.</p>
+        <p>Changed your mind? <Q>Undo</Q> takes a restore back like any other change.</p>
       </div>
       <div className="guide-group">
         <SubHead>Change a text</SubHead>
@@ -326,8 +326,8 @@ function ChangeSettlement() {
         </ol>
         <p>A name in red would not normally be here, and the page says why.</p>
         <p>Beside each resource the settlement has stand two more words, <Q>Abundant</Q> and <Q>Depleted</Q>. Press one to set it, and press it again to take it back.</p>
-        <p>One change may bring others: a famine brings the Grain Holders, a power of its own, and the granary’s keeper goes with the granary.</p>
-        <p>What you remove and add again comes back new. To have the old one back, press <Q>Undo</Q> before you change anything else.</p>
+        <p>One change may bring others, and <Q>What changes</Q> lists them. A famine brings the Grain Holders, a power of its own; the granary’s keeper goes with the granary.</p>
+        <p>Add back an institution you removed, and its people come back with it.</p>
         <p>With Cartographer, the quill on an institution’s <Q>Backs</Q> line sets how far it backs each power, and that can change who has the most influence.</p>
       </div>
       {POWERS_PAGE_OPEN && (
@@ -405,7 +405,7 @@ function KeepInOrder() {
     <>
       <p>What you save is kept in the <a href="/settlements">Library</a>: {FREE_SAVE_LIMIT} settlements on Wanderer, the free plan, and as many as you like with Cartographer.</p>
       <Rows rows={[
-        ['Find a settlement', <>Once you have saved five, <Q>Search this Library</Q> finds one by its name, its people or its powers.</>],
+        ['Find a settlement', <>With Cartographer, once you have saved five, <Q>Search this Library</Q> finds one by its name, its people or its powers.</>],
         ...(NEW_CAMPAIGN_SHOWN ? [['Group settlements', <>With Cartographer, press <Q>New campaign</Q>, name it and press <Q>Create</Q>. Then press <Q>Select</Q>, mark the settlements and press <Q>Add to campaign</Q>. A settlement belongs to one campaign at a time.</>]] : []),
         ['Keep a copy', <>In your account, under <Q>Data and privacy</Q>, <Q>Download JSON</Q> saves all your settlements to a file. <Q>Choose export file</Q>, then <Q>Import</Q>, brings back as many as your plan has room for, unshared and with nothing hidden. Their Chronicles and versions do not come back.</>],
         ['Delete a settlement', <>Without a copy nothing brings it back, and what you shared of it goes too. Press <Q>Delete</Q> on its row, then <Q>Delete</Q> again.</>],
@@ -577,7 +577,7 @@ export default function HowToUse() {
         <p className="sg-deck">{header.subtitle}</p>
       </div>
       <div className="sg-prose">
-        <p>On a phone you can forge, save, read and search. To design, change, group or share a settlement, use a tablet or larger screen. Where a line names <a href="/pricing">Cartographer</a>, it needs that paid plan; the rest is open to any account.</p>
+        <p>On a phone you can forge, save, read and search. To design, change or share a settlement, use a tablet or larger screen. Where a line names <a href="/pricing">Cartographer</a>, it needs that paid plan; the rest is open to any account.</p>
       </div>
       <SectionNav />
       <div className="sg-prose">

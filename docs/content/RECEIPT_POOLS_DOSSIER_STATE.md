@@ -1960,7 +1960,7 @@ reading of the catalog itself.
 3. `[street · colour]` The town can answer what a town this size ought to answer, and does not think about it further.
 
 **ONE EXPECTED CATEGORY MISSING**
-1. `[ledger]` There is one thing a place of {settlement}'s size ought to provide and does not, and the absence is the same one every year.
+1. `[ledger]` There is one thing a place of {settlement}'s size ought to provide and does not.
 2. `[visitor · no crisis: under_siege]` Everything a traveller expects at {settlement} is here but one.
 3. `[threshold]` {settlement} lacks one house a place its size usually has.
 
