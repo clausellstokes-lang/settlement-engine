@@ -45,6 +45,7 @@ export const USAGE_CODES = Object.freeze({
         town_add_institution: 'Change institutions', town_add_trade: 'Change trade', town_add_crisis: 'Change crises', town_add_person: 'Add NPC',
         town_add_rumours_add: 'Add rumour', town_add_powers: 'Change powers', town_add_place: 'Change settlement', town_add_resources: 'Change resources',
         ms_share: 'Share or Update', ms_stop: 'Stop sharing', ms_preview: 'Preview as reader',
+        version_preview: 'Preview, on Versions', version_take: 'Take a snapshot', version_exit: 'Exit preview, of a version', version_restore: 'Restore',
         gv_import: 'Import', gv_vote: 'Like', gv_copy: 'Share, on a shared page', other: 'Another line',
       },
       parts: { sections: 'Jump to', actions: 'Actions' },
@@ -75,7 +76,7 @@ export const USAGE_CODES = Object.freeze({
     last_change: { name: 'Undo and Redo', acts: { undo: 'Undo', redo: 'Redo', failed: 'Was not carried out' } },
     dossier_search: { name: 'Search in a dossier', acts: { open: 'Began a search', found: 'Opened the best result', nothing_found: 'Nothing found' } },
     notes: { name: 'Notes', acts: { saved: 'Saved', failed: 'Not saved' } },
-    versions: { name: 'Versions', acts: { saved: 'Saved a version', restored: 'Restored a version' } },
+    versions: { name: 'Versions', acts: { saved: 'Took a snapshot', previewed: 'Previewed a version', restored: 'Restored a version' } },
     sharing: { name: 'Sharing', acts: { private_link: 'Made a private link', public_link: 'Shared in the Gallery', updated: 'Updated the shared page', new_link: 'New link', stopped: 'Stop sharing' } },
     gallery: { name: 'Gallery', acts: { search: 'Searched', sort: 'Sorted', filter: 'Filtered', open: 'Opened a settlement', import: 'Imported a settlement' } },
     forge_form: {

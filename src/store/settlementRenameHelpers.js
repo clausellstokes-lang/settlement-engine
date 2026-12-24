@@ -174,17 +174,33 @@ export function renameSettlementImpl(get, set, id, newName, told) {
   // synchronous; the campaigns' rewrite is chained on `loadCampaigns()`'s own promise (the store's entry shares the load in flight,
   // `campaignEntryDelegates.js`), so renames made before it resolves reach the campaign in their order. A FAILED load writes
   // nothing (a named limit: with the campaigns loaded, renaming the town back and forward once rewrites the old name).
-  const pending = deferredCampaignRename; const loadCampaigns = get().loadCampaigns;
-  if (pending && get().auth?.tier !== 'anon' && typeof loadCampaigns === 'function') {
-    Promise.resolve(loadCampaigns()).then(() => {
-      if (get().campaignsLoaded !== true) return;
-      /** @type {unknown[]} */ let ids = [];
-      set((state) => { ids = renameTownInMemberCampaigns(state, pending.saveId, pending.oldName, trimmed); });
-      if (ids.length) persistCampaignState(get(), ids.length === 1 ? ids[0] : ids);
-    }).catch(() => {});
-  }
+  const pending = /** @type {{ saveId: unknown, oldName: string } | null} */ (deferredCampaignRename);
+  if (pending) campaignsFollowWhenLoaded(get, set, pending.saveId, pending.oldName, trimmed);
   if (persist && !get().flushSuppressPersist) { const landing = persistSaveUpdate(id, persist); told?.(landing, () => landedOrWaits(false, id, persist)); } if (renamed?.oldName) get().applyCosmeticRename?.({ saveId: renamed.saveId, oldName: renamed.oldName, newName: trimmed, kind: 'town' });
   return recorded;
+}
+
+/** The campaign half of a rename where the campaigns are not in memory yet. @param {Function} get @param {Function} set @param {unknown} saveId @param {string} oldName @param {string} newName */
+function campaignsFollowWhenLoaded(get, set, saveId, oldName, newName) {
+  const loadCampaigns = get().loadCampaigns;
+  if (get().auth?.tier === 'anon' || typeof loadCampaigns !== 'function') return;
+  Promise.resolve(loadCampaigns()).then(() => { if (get().campaignsLoaded === true) campaignsTakeName(get, set, saveId, oldName, newName); }).catch(() => {});
+}
+/** @param {Function} get @param {Function} set @param {unknown} saveId @param {string} oldName @param {string} newName */
+function campaignsTakeName(get, set, saveId, oldName, newName) {
+  /** @type {unknown[]} */ let ids = [];
+  set((/** @type {any} */ state) => { ids = renameTownInMemberCampaigns(state, saveId, oldName, newName); });
+  if (ids.length) persistCampaignState(get(), ids.length === 1 ? ids[0] : ids);
+}
+/**
+ * THE CAMPAIGNS TAKE A SETTLEMENT'S NAME where its row has it already (VERSIONS: a restored state brings its own name): the half of `renameSettlementImpl`
+ * above that is the campaigns', by the same rule and the same wait, and nothing of the row.
+ * @param {Function} get @param {Function} set @param {unknown} saveId @param {string} oldName @param {string} newName
+ */
+export function campaignsFollowTownName(get, set, saveId, oldName, newName) {
+  if (!oldName || !newName || oldName === newName) return;
+  if (get().campaignsLoaded === true) campaignsTakeName(get, set, saveId, oldName, newName);
+  else campaignsFollowWhenLoaded(get, set, saveId, oldName, newName);
 }
 
 /**

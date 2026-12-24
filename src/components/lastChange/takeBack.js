@@ -116,6 +116,13 @@ async function layName(get, set, row, half, to) {
   return false;
 }
 
+/** A restored version: the other side laid whole, by the road that restored it. @param {() => any} get @param {StoreSet} set @param {any} row @param {Half} half @param {Side} to */
+async function layVersionSide(get, set, row, half, to) {
+  const [{ layWholeState }, { layState }] = await Promise.all([import('../../store/wholeStateWrite.js'), import('../../domain/versions/layVersion.js')]);
+  const { told } = await layWholeState(get, set, row.id, (fresh) => layState(/** @type {import('../../store/lastChange.js').VersionHalf} */ (half)[to], fresh));
+  return told === 'done' || told === 'same';
+}
+
 /** @param {() => any} get @param {StoreSet} set @param {unknown} saveId @param {Half} half @param {Side} to @param {any} overrides */
 async function lay(get, set, saveId, half, to, overrides) {
   const row = rowOfSave(get(), saveId);
@@ -124,6 +131,7 @@ async function lay(get, set, saveId, half, to, overrides) {
     switch (half.road) {
       case 'record': return await layRecord(get, set, row, half, to, overrides);
       case 'part': return await layPart(get, row, half, to);
+      case 'version': return await layVersionSide(get, set, row, half, to);
       case 'name': return await layName(get, set, row, half, to);
       default: return await layNotes(get, row, half, to);
     }

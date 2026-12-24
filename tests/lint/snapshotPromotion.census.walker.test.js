@@ -109,13 +109,14 @@ const SAVED_ARRAY = 'savedSettlements';
 
 /**
  * The vocabulary of a snapshot-borne source, DERIVED from the eleven measured sites rather
- * than authored: `versionHistory`/`draftVersionHistory` (promoter 1), the four `*UndoStack`
+ * than authored: `versionHistory`/`draftVersionHistory` (promoter 1), `laidRow` (a whole state laid over a
+ * row: the restore of a version the server keeps, VERSIONS, 2026-12-24), the four `*UndoStack`
  * rings and `priorSettlement` (promoter 2), `snapshot`/`preIntervalUndo`/`parkedUndo`
  * (promoter 3). A future substrate either speaks one of these words or joins this list in the
  * same commit as its promoter.
  */
 const SNAPSHOT_VOCABULARY =
-  /versionHistory|UndoStack|undoStack|UndoRing|snapshot|Snapshot|priorSettlement|preIntervalUndo|parkedUndo/;
+  /laidRow|versionHistory|UndoStack|undoStack|UndoRing|snapshot|Snapshot|priorSettlement|preIntervalUndo|parkedUndo/;
 
 /** espree, because it is eslint's parser: a file the lint gate reads is a file this reads. */
 const PARSE_OPTIONS = Object.freeze({
@@ -412,6 +413,12 @@ const CENSUS = Object.freeze([
     why: '`domainDestroySettlement(save.settlement || {}, destroyEvent)` transforms the LIVE row forward into its destroyed shape; a destroy reads no prior state but the one it destroys.',
   },
   {
+    file: 'src/store/wholeStateWrite.js', fn: 'layInStore', sites: 1, shapes: 'W2', kind: PROMOTER,
+    reads: 'laidRow, the server\'s own answer to the write of a whole state: a version it keeps, or a side of the last change remembered in this session',
+    persists: 'saves.restoreState(id, seen, state), one act on the server BEFORE this write; the store takes the answer and never what was sent',
+    why: 'THE VEIL HOLDS BECAUSE NO DOOR BRINGS A VERSION IN. A version is made and kept by the server from the account\'s own row, the remembered sides are this session\'s own, and no file brings one of them in, so a promoted settlement is always this account\'s own. What readers see goes first and may only close (tests/store/wholeStateWrite.test.js).',
+  },
+  {
     file: 'src/store/settlementVersionHistoryActions.js', fn: 'revertToSnapshotAction', sites: 1, shapes: 'W1', kind: PROMOTER,
     reads: 'target.settlement, found in the SAVED ENTRY\'s versionHistory (or state.draftVersionHistory for an unsaved session)',
     persists: 'persistSaveUpdate(targetSaveId, { settlement, versionHistory, campaignState? })',
@@ -566,6 +573,7 @@ describe('TOOL-30 — the snapshot-promotion census', () => {
       'src/store/campaignWorldPulseDeferred.js::restorePulseSnapshotOnDraft',
       'src/store/npcVerbsBody.js::runUndoLastNpcVerb',
       'src/store/settlementVersionHistoryActions.js::revertToSnapshotAction',
+      'src/store/wholeStateWrite.js::layInStore',
     ]);
     const thin = CENSUS.filter((row) => String(row.why || '').trim().length < 60).map((row) => `${row.file}::${row.fn}`);
     expect(thin, 'a census row carries no written reason — the sentence IS the contract').toEqual([]);
@@ -578,7 +586,8 @@ describe('TOOL-30 — the snapshot-promotion census', () => {
       // The promotion is DURABLE, not merely in-memory: each promoter's file must still reach
       // the persistence layer. A promoter that stopped persisting is a different defect class
       // (a view that lies) and must be re-declared rather than quietly kept here.
-      if (!/persistSaveUpdate|persistUpdates|flushSaveWrites/.test(src)) {
+      // (`saves.restoreState` is the one write of a whole state: VERSIONS, 2026-12-24.)
+      if (!/persistSaveUpdate|persistUpdates|flushSaveWrites|saves\.restoreState\(/.test(src)) {
         unproven.push(`${row.file}::${row.fn}: no persistence writer left in the file — the declared \`persists\` is stale`);
       }
     }

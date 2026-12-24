@@ -19,12 +19,13 @@ import { setViewStateTitle } from '../lib/seo.js';
 import { flag } from '../lib/flags.js'; import { SESSION_VIEW_SHOWN } from '../config/sessionView.js';
 // The shared export seam (campaign assembly + faith premium gate) — one
 // resolver for BOTH export formats so PDF and Foundry can never drift.
-import { resolveExportSeam } from './settlementDetail/resolveExportSeam.js'; import { shareAskedOnArrival, forgetShareAsk } from './settlementDetail/shareOnArrival.js'; import { usePreviewPage } from './settlementDetail/usePreviewPage.js'; import ReaderPreview from './gallery/ReaderPreview.jsx';
+import { resolveExportSeam } from './settlementDetail/resolveExportSeam.js'; import { shareAskedOnArrival, forgetShareAsk } from './settlementDetail/shareOnArrival.js'; import { usePreviewPage } from './settlementDetail/usePreviewPage.js'; import ReaderPreview from './gallery/ReaderPreview.jsx'; import { useVersionPage } from './settlementDetail/useVersionPage.js'; import { VERSIONS } from '../copy/versions.js';
 import { viewerCanAuthor } from '../lib/viewerAuthority.js';
 import { useStore } from '../store/index.js'; import { marksHiddenOf } from '../store/displayPrefsSlice.js'; import { shownCustomTraditions } from '../lib/customContentDraw.js';
 
 // W-Session — the distraction-free run-of-play takeover. Lazy like TableView:
 // the chunk loads only when the DM actually opens it (zero first-paint bytes).
+const VersionPreview = lazy(() => import('./settlement/VersionPreview.jsx')); // VERSIONS: the whole dossier once more, loaded with the press
 const SessionMode = lazy(() => import('./session/SessionMode.jsx'));
 // The dossier body + phase-aware NextActionRail two-column dossier hero
 // (RESTORED @ S2r-a) is extracted to its own component to keep this surface
@@ -180,6 +181,7 @@ export default function SettlementDetail({
   // this, the OutputContainer's narrative chrome would show "Generate"
   // for a save that already has a narrative on disk.
   const saveId = detail?.saveData?.id || null;
+  const versionPage = useVersionPage(saveId); // VERSIONS: a version's preview stands where the page stood
   const previewPage = usePreviewPage(saveId); // EDIT PAGE 6, (V): the maker's preview stands where the page stood
   const hydrateAiFromSave = useStore(s => s.hydrateAiFromSave);
   const revertCurrentToRaw = useStore(s => s.revertCurrentToRaw);
@@ -288,6 +290,7 @@ export default function SettlementDetail({
   const editKit = React.useMemo(() => ((editMode || phone || marksHidden) && editKitState.editing ? { ...editKitState, editing: false, marksHidden } : editKitState), [editMode, phone, marksHidden, editKitState]);
   // THE HOOK THAT NAMES SOMEONE OF THE TOWN (the owner, 2026-12-21; HOOKS 2): drawn here, on the maker's own page alone, from the maker's own record; never stored, never served
   const hookNames = React.useMemo(() => hookNamesOf(currentSettlement), [currentSettlement]); useEffect(() => handHookNames(hookNamesOf), []);
+  const hookNamesThen = React.useMemo(() => (versionPage.shown ? hookNamesOf(versionPage.shown.state.settlement) : null), [versionPage.shown]); // in a version's preview, by its own record
   const network = currentSettlement?.neighbourNetwork || [];
   const chronicleEntries = liveSaveEntry?.aiData?.chronicle;
 
@@ -481,6 +484,7 @@ export default function SettlementDetail({
 
     // "PREVIEW AS READER" (EDIT PAGE 6, (V1), (V2)): the reader's page of the server's answer alone; the maker's page is not drawn
     if (previewPage.preview) return <ReaderPreview way={previewPage.preview.way} dossier={previewPage.preview.dossier} onExit={previewPage.exit} />;
+    if (versionPage.shown) return <Suspense fallback={<div role="status" style={{ padding: 20, textAlign: 'center' }}>{VERSIONS.opening}</div>}><VersionPreview shown={versionPage.shown} hookNames={hookNamesThen} onExit={versionPage.exit} /></Suspense>;
     return<EditKitContext.Provider value={editKit}><HookNamesContext.Provider value={hookNames}><div data-testid="settlement-detail" data-edit-kit={editKit.editing ? 'on' : undefined}>
       {/* Local keyframe so the export-button spinner animates even when
           OutputContainer (which also defines @keyframes spin) isn't mounted. */}
@@ -542,7 +546,7 @@ export default function SettlementDetail({
         // Owner order (2026-07-22): the relocated header verbs feed the Actions rail.
         openSessionMode={sessionModeShown ? () => setSessionOpen(true) : undefined}
         exportImage={handleExportImage}
-        arriveAt={saveId && (shareOnArrival || previewPage.toSharing) ? 'community_sharing' : null}
+        arriveAt={saveId && (shareOnArrival || previewPage.toSharing) ? 'community_sharing' : null} opensOn={versionPage.toVersions ? 'versions' : null}
         galleryPublished={!!liveSaveEntry?.is_public} listing={liveSaveEntry}
         exportAllowed={exportAccess.allowed}
         onRemoveNarration={removeNarration}

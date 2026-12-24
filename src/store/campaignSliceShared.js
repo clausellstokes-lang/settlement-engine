@@ -519,6 +519,14 @@ export function saveWriteWaiting(saveId) {
     && (op.kind === OP_KIND_SAVE_UPSERT || String(op.kind).split('+').includes(record)));
 }
 
+/**
+ * Whether any write of this save from this device has not landed yet, whatever it writes: a state laid over the whole settlement would be written over by it.
+ * @param {string|number} saveId @returns {boolean}
+ */
+export function anySaveWriteWaiting(saveId) {
+  return peekOps().some(op => op.kind !== OP_KIND_BARRIER && String(op.saveId) === String(saveId));
+}
+
 // ── World-pulse member-save flush: parallelism + differential persistence ────
 
 // FNV-1a 32-bit + length — the exact idiom campaignSync.js uses for its snapshot
