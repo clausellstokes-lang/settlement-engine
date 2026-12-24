@@ -227,7 +227,7 @@ function InstitutionCard({ inst, idx, entityIndex, services = [], backs = [], to
 
       {meta.length > 0 && <KeyValRow pairs={meta} />}
       {inst.source === 'faction_boost' && (
-        <Text style={{ ...type.caption, color: palette.ink, fontSize: pt['8'] }}>Raised by a power</Text>
+        <Text style={{ ...type.caption, color: palette.ink, fontSize: pt['8'] }}>Founded by a power</Text>
       )}
 
       {description && (

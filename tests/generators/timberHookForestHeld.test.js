@@ -28,7 +28,7 @@ import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 
 const TIMBER = /the forest the timber comes from/;
 /** Composed at the merge of the line (976db5b19): the timber branch draws the forest sentence or the line's rafts sentence by `pick` (population + institutions, no roll); a population of 801 beside one sawmill draws the forest one. */
-const TIMBER_HOOK = /the forest the timber comes from|The timber rafts stopped coming/;
+const TIMBER_HOOK = /the forest the timber comes from|The timber rafts are a month late/;
 const SAWMILL = [{ name: 'Sawmill', category: 'Crafts' }];
 const BALANCE = { deficit: 0, dailyProduction: 10, dailyNeed: 10 };
 const timberFor = (/** @type {any} */ config, balance = BALANCE) => deriveSupplyRiskAnalysis(801, { mustImport: ['timber'] }, SAWMILL, { tradeRouteAccess: 'road', terrainType: 'plains', tier: 'town', ...config }, balance)

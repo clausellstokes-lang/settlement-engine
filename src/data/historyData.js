@@ -1278,7 +1278,7 @@ export const HISTORICAL_EVENTS_DATA = [
     description: 'The young want to change how things are done, and the old will not let them',
     factions: ['Traditionalists', 'Progressives', 'Pragmatic middle'],
     lastingEffects: [
-      'Council seats now formally split between the old guard and the young',
+      'Offices in the hall are now split between the old guard and the young',
       'A youth assembly won a permanent advisory voice in the aftermath',
     ],
     plotHooks: [
@@ -2009,7 +2009,7 @@ export const HISTORY_DESC_SIBLINGS = Object.freeze({
   ]),
   "Tribute payments to the external creditor continue on a schedule": Object.freeze([
     Object.freeze({ text: "Tribute payments to the external creditor continue on a schedule", needs: Object.freeze(['crisis: indebted']) }),
-    Object.freeze({ text: "Tribute was paid to the creditor until the debt was cleared", twinOf: "Tribute payments to the external creditor continue on a schedule", excludes: Object.freeze(['crisis: indebted']) }),
+    Object.freeze({ text: "The years of tribute to the creditor are still remembered", twinOf: "Tribute payments to the external creditor continue on a schedule", excludes: Object.freeze(['crisis: indebted']) }),
   ]),
   "Municipal borrowing now capped by a charter clause": Object.freeze([
     Object.freeze({ text: "Municipal borrowing now capped by a charter clause", needs: Object.freeze(['tier: ≥ town']) }),
@@ -2029,9 +2029,9 @@ export const HISTORY_DESC_SIBLINGS = Object.freeze({
     Object.freeze({ text: "Price ceilings on the affected goods still enforced in lean seasons", needs: Object.freeze(['market']) }),
     Object.freeze({ text: "In lean seasons the affected goods are still shared out by agreement, not sold to whoever pays most", twinOf: "Price ceilings on the affected goods still enforced in lean seasons", excludes: Object.freeze(['market']) }),
   ]),
-  "Council seats now formally split between the old guard and the young": Object.freeze([
-    Object.freeze({ text: "Council seats now formally split between the old guard and the young", needs: Object.freeze(['tier: ≥ town']) }),
-    Object.freeze({ text: "The old families and the young still quarrel over who speaks for the place", twinOf: "Council seats now formally split between the old guard and the young", needs: Object.freeze(['tier: ≤ village']) }),
+  "Offices in the hall are now split between the old guard and the young": Object.freeze([
+    Object.freeze({ text: "Offices in the hall are now split between the old guard and the young", needs: Object.freeze(['tier: ≥ town']) }),
+    Object.freeze({ text: "The old families and the young still quarrel over who speaks for the place", twinOf: "Offices in the hall are now split between the old guard and the young", needs: Object.freeze(['tier: ≤ village']) }),
   ]),
   "An oversight office was established to audit officials afterwards": Object.freeze([
     Object.freeze({ text: "An oversight office was established to audit officials afterwards", needs: Object.freeze(['tier: ≥ town']) }),

@@ -188,7 +188,7 @@ describe('the composed governance paragraph', () => {
       + "Few in Polaovo still accept the Corrupt Council's right to rule. Poverty and crime have cost it its standing. "
       + "The Thieves' Guild has bought people inside the hall. "
       + 'The hall is at odds with the Religious Authorities. '
-      + "Its arrests and its offices are no longer the hall's own to give, though it still sits.",
+      + "Arrests and offices are no longer the hall's own to give, though it still sits.",
     );
     expect(g.text.startsWith('Polaovo is governed by the Corrupt Council. Boleslav Davydov')).toBe(true);
     expect(g.text, 'no connective joins the seat to the ruler or the band to its causes (SW-9)').not.toMatch(/, and Boleslav|, now that|, which governs|, earned by|, won over by|Until it is filled/); // anchored: g.text is asserted to open on the seat by name on the line above
@@ -244,7 +244,7 @@ describe('the composed governance paragraph', () => {
     const endorsed = governanceAccountOf(planted({ label: 'Endorsed', breakdown: { prosperity: 10, safety: 5, defense: 0, food: 0 } }));
     expect(endorsed.text).toContain('Prosperity and safety have won the Corrupt Council the backing of Polaovo.');
     const tolerated = governanceAccountOf(planted({ label: 'Tolerated', breakdown: { prosperity: 0, safety: -4, defense: 0, food: 0 } }));
-    expect(tolerated.text).toContain('Crime keeps Polaovo from more than tolerating the Corrupt Council.');
+    expect(tolerated.text).toContain('Because of crime, Polaovo does no more than tolerate the Corrupt Council.');
   });
 
   it('names read as prose carries them, and agree with their verbs', () => {
@@ -277,7 +277,7 @@ describe('the composed governance paragraph', () => {
     for (let i = 0; i < 24; i += 1) {
       const { text } = governanceAccountOf({ ...s, id: `settlement.trade-${i}` });
       expect(text).toMatch(/The Merchant Guilds bargain over their taxes instead of simply paying them\.|The hall has to bargain with the Merchant Guilds over taxes\./);
-      expect(text).toMatch(/The hall can ask for money, but it cannot simply order it paid\.|No tax is raised here until they have agreed to it\./);
+      expect(text).toMatch(/The hall can ask for money, but it cannot order them to pay\.|No tax is raised here until they have agreed to it\./);
       expect(text).not.toMatch(/no longer (?:answers?|takes?)|orders/);
       seen.add(text);
     }
@@ -287,7 +287,7 @@ describe('the composed governance paragraph', () => {
     // the gravest tie names the consequence
     const both = planted({ relationships: [trade, { pair: [COUNCIL, 'Religious Authorities'], type: 'tense' }] });
     expect(estrangedPowersOf(both, COUNCIL).map((e) => e.tie)).toEqual(['tense', 'trade']);
-    expect(governanceAccountOf(both).text).not.toMatch(/cannot simply order it paid|No tax is raised/);
+    expect(governanceAccountOf(both).text).not.toMatch(/cannot order them to pay|No tax is raised/);
   });
 
   it('under occupiers, who take the taxes, nothing is said of them', () => {

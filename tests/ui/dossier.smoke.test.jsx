@@ -306,7 +306,7 @@ describe('the dossier search bar: mount, results in the body, keyboard path, aud
 
     fireEvent.change(field, { target: { value: 'tithe ledger' } });
     const none = await findByRole('region', { name: 'Search results for tithe ledger' }, { timeout: 15000 });
-    expect(none.textContent).toBe('Nothing in this dossier matches “tithe ledger”.');
+    expect(none.textContent).toBe('Nothing found for “tithe ledger”.');
   });
 });
 

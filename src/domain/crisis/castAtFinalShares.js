@@ -28,7 +28,7 @@ export function settleCastToFinalShares(settlement) {
       const its = row.kind === 'npc' ? membershipsOf(people.get(String(row.id)) || {}).map((m) => String(m.power)) : [String(row.name)];
       if (its.some((name) => above.has(name))) return row;
       if (its.some((name) => sideOf.get(name) === 'gains')) return { ...row, reason: CAST_REASONS.instigatorGains };
-      return its.some((name) => sideOf.get(name) === 'split') ? { ...row, reason: CAST_REASONS.waverer } : row;
+      return its.some((name) => sideOf.get(name) === 'split') ? { ...row, reason: row.kind === 'faction' ? CAST_REASONS.wavererPower : CAST_REASONS.waverer } : row;
     });
     entry.cast = { ...entry.cast, stakes, roles };
   }

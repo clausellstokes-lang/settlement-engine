@@ -100,7 +100,7 @@ describe('the dossier\'s search', () => {
     const find = (query) => { const { container, unmount } = render(<Found record={record} edits={edits} query={query} tabs={tabs} Results={DossierSearchResults} />); const words = container.textContent; unmount(); return words; };
     expect(find('heron')).toContain('The heron pact');
     expect(find('kelp')).toContain('A wall of kelp came in.');
-    expect(find('gate toll')).toContain('Nothing in this dossier matches');
+    expect(find('gate toll')).toContain('Nothing found for');
   });
 });
 function Found({ record, edits, query, tabs, Results }) {

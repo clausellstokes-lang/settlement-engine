@@ -84,14 +84,14 @@ describe('the page', () => {
     expect(days()).toEqual(['5 Dec 2026', '3 Dec 2026', '1 Dec 2026']);
     expect(lines()).toEqual([['16:00', 'Changed Ada Kern.'], ['15:45', 'Removed Josefine Kern.'], ['09:05', 'Added Mill.'], ['08:30', 'Created the settlement.']]);
     expect(document.querySelectorAll('svg, table, img'), 'no icon, no table').toHaveLength(0);
-    expect(screen.getByText('Changes made before the Chronicle existed aren\u2019t listed.')).toBeTruthy();
+    expect(screen.getByText('Changes made before the Chronicle existed are not listed.')).toBeTruthy();
   });
   it('a settlement whose creation is told in the Chronicle has that entry, and no word of an earlier time', async () => {
     await draw({ save: save() }, [...LOG(), entry(at(1, 8, 30), [{ act: 'add', of: 'settlement' }], { id: CREATED_ID, own: [{ now: 'From a data file.', op: 'add' }] })]);
     expect(said().at(-1)).toBe('Created the settlement.');
     expect(said().filter((s) => s === 'Created the settlement.')).toHaveLength(1);
     expect(screen.getByText('From a data file.')).toBeTruthy();
-    expect(screen.queryByText('Changes made before the Chronicle existed aren\u2019t listed.')).toBeNull(); // anchored: the list is read above
+    expect(screen.queryByText('Changes made before the Chronicle existed are not listed.')).toBeNull(); // anchored: the list is read above
   });
   it('the kinds and the dates choose; where nothing stands it says so', async () => {
     await draw({ save: save() });
@@ -119,7 +119,7 @@ describe('the page', () => {
   it('says where it could not be read, and reads it when asked again', async () => {
     table.fail = 1;
     await draw({ save: save() });
-    expect(screen.getByRole('status').textContent).toContain('Couldn\u2019t load the Chronicle.');
+    expect(screen.getByRole('status').textContent).toContain('The Chronicle did not load.');
     expect(lines()).toEqual([]);
     await pick('Try again');
     expect(said()).toHaveLength(4);
@@ -160,7 +160,7 @@ describe('what stands beneath a sentence, and what "Show" opens', () => {
     await draw({ save: save() });
     const own = [...document.querySelectorAll('.lk-changes-own')].map((el) => [...el.querySelectorAll('p')].map((p) => p.textContent));
     expect(own).toEqual([['Flaw: greedy, now proud', 'Wants:', `Before: ${LONG}`, `Now: ${LONG} Or later.`], ['Miller', `Wants: ${LONG}`]]);
-    expect([...document.querySelectorAll('.lk-changes-short')].map((p) => p.textContent)).toEqual(['Also added: Smith, Cooper, Weaver.', 'Also removed: Chapel.', 'Also changed: Economics (4), Defence (1).', 'Magic couldn\u2019t be read.']);
+    expect([...document.querySelectorAll('.lk-changes-short')].map((p) => p.textContent)).toEqual(['Also added: Smith, Cooper, Weaver.', 'Also removed: Chapel.', 'Also changed: Economics (4), Defence (1).', 'Magic could not be read.']);
   });
   it('what came and what went says each kind once, before its first name, and a good of one name is told on either side', async () => {
     const state = (/** @type {any} */ of) => ({ settlement: { name: 'Cnocmor', institutions: [], npcs: [], powerStructure: { factions: [] }, economicState: { primaryExports: [], primaryImports: [] }, ...of }, dossierEdits: [] });
@@ -216,7 +216,7 @@ describe('what stands beneath a sentence, and what "Show" opens', () => {
     await draw({ save: save() });
     table.fail = 1;
     await pick('Show');
-    expect(screen.getByRole('status').textContent).toContain('Couldn\u2019t load the Chronicle.');
+    expect(screen.getByRole('status').textContent).toContain('The Chronicle did not load.');
     await pick('Try again');
     expect(document.querySelector('.lk-changes-more')?.textContent).toContain('Backs: Religion');
   });

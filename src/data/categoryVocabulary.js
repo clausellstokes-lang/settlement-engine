@@ -88,7 +88,7 @@ export const GROUPING_PRINTED = Object.freeze({
   'Arcane & Magical': 'Arcane and magical',
   'Defense & Security': 'Defence and security',
   'Entertainment & Culture': 'Entertainment and culture',
-  'Food Security': 'Food security',
+  'Food Security': 'Food',
   'Healing & Medicine': 'Healing and medicine',
   'Knowledge & Information': 'Knowledge and information',
   'Manufacturing & Crafts': 'Manufacturing and crafts',

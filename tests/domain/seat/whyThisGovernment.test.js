@@ -114,7 +114,7 @@ describe('a reason the record denies is not said', () => {
   });
   const far = { way: [{ key: 'far_ahead' }] };
   test('the printed shares', () => {
-    expect(whyLineOf(place({ way: 'crown', power: 60, others: [['Religion', 20]], why: far }))).toContain('because there is no one they must share it with');
+    expect(whyLineOf(place({ way: 'crown', power: 60, others: [['Religion', 20]], why: far }))).toContain('because there is no one they must share power with');
     expect(whyLineOf(place({ way: 'crown', power: 40, others: [['Religion', 30]], why: far }))).toMatch(/^The Merchants rule because no other power here is as strong\.$/);
   });
   test('no other power here could take the seat: only where none is listed, and true beside a bloc, which is no power', () => {
@@ -125,7 +125,7 @@ describe('a reason the record denies is not said', () => {
     expect(whyLineOf(place({ others: [['Religion', 46]], why: { seat: 'alone' } }))).toBe('The Merchants rule because the town is used to it, though Religion is stronger. They rule as a council, as merchants like it.');
   });
   test('a bloc is not counted among the powers', () => {
-    expect(whyLineOf(place({ way: 'crown', power: 60, others: [['Religion', 20], ['The Trade Compact', 50, 'merchant']], why: far }))).toContain('no one they must share it with');
+    expect(whyLineOf(place({ way: 'crown', power: 60, others: [['Religion', 20], ['The Trade Compact', 50, 'merchant']], why: far }))).toContain('no one they must share power with');
   });
   test('a house that is gone and an event the town does not print', () => {
     const why = { seat: 'strongest', way: [{ key: 'academy' }, { key: 'tyranny', years: 26 }] };
