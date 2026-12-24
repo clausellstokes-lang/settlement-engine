@@ -6,6 +6,7 @@
  * THE GUARANTEE, that of hideGoesFirst.pglite.test.jsx: the row holds the hides for the changed record before that record is sent,
  * so whichever write is refused, no press serves what the maker hid, and no showing passes to another person. A refused close
  * leaves the town as it was and is told by the road's own line; in the Library a neighbour refused stays and the others go on.
+ * A VERSION RESTORED IS ONE WRITE (266): the server closes in the act that lays the record, so there is no hide before it; what is guaranteed is the same.
  * The Library's page and the store's action run whole; each read and write of a row is laid on a migration-chain database.
  */
 import React, { act } from 'react';
@@ -74,7 +75,7 @@ vi.mock('../../src/components/SettlementDetail', () => ({ default: (/** @type {a
 const { createSettlementSlice } = await import('../../src/store/settlementSlice.js');
 const { activateOutboxOwner } = await import('../../src/store/outbox.js');
 const { layWholeState } = await import('../../src/store/wholeStateWrite.js');
-const { layVersion } = await import('../../src/domain/versions/layVersion.js');
+const { layState, layVersion } = await import('../../src/domain/versions/layVersion.js');
 const { writeShareVeil, readShareVeil, CARD_KINDS } = await import('../../src/domain/display/galleryVeil.js');
 const { applyFactionRenameToSettlement } = await import('../../src/domain/factionRename.js');
 const { saves: savesService } = await import('../../src/lib/saves.js');
@@ -127,7 +128,7 @@ async function shared(rec, overrides) {
   return { id, row, page };
 }
 /** A version in which nothing was closed, laid back by the page's own road (VERSIONS, 2026-12-24). @param {{ id: string, store: any }} t @param {any} then */
-const restoreTo = (t, then) => layWholeState(t.store.getState, (f) => t.store.setState(f), t.id, (row) => layVersion({ name: then.name, tier: then.tier, data: clone(then), dossier_edits: [], narration: null, closed: [] }, row));
+const restoreTo = (t, then) => layWholeState(t.store.getState, (f) => t.store.setState(f), t.id, (row) => layVersion({ name: then.name, tier: then.tier, data: clone(then), dossier_edits: [], narration: null, closed: [], closings: 0 }, row));
 /** Nothing more reaches the rows (and the record has, where the road sends it). */
 const settled = async (landed = false) => {
   if (landed) await vi.waitFor(() => expect(H.log.some((x) => x === 'record' || x === 'refused batch' || x === 'refused record')).toBe(true), { timeout: 20_000 });
@@ -324,53 +325,53 @@ describe('H3: a version restored', () => {
     expect([wordsIn(bare), !!at(bare.data).secret]).toEqual([true, true]);
   }, 180_000);
 
-  it('the restore closes first and lands: the restored name\'s hidden words absent, the restored person not shown', async () => {
+  it('the restore is one write and lands: the restored name\'s hidden words absent, the restored person not shown', async () => {
     const t = await open();
     const answer = await t.restore();
     await settled(true);
     expect(answer.told).toBe('done');
-    expect(H.log).toEqual(['read', 'hides', 'record']);
-    expect(hides((await t.row()).ov)).toEqual(expect.arrayContaining([hideOf(oldName()), hideOf(NEW)]));
+    expect(H.log).toEqual(['record']);
+    const { ov } = await t.row();
+    expect(hides(ov)).toEqual(expect.arrayContaining([hideOf(NEW), `card:faction:${CARD_KINDS.faction.idOf({ faction: oldName() })}`]));
+    expect(t.store.getState().savedSettlements[0].gallery_member_overrides).toEqual(ov);
     const page = await t.page();
-    expect(powerNames(page.data)).toContain(oldName());
+    expect(powerNames(page.data)).not.toContain(NEW);
     expect(at(page.data).name).toBe(town.npcs[0].name);
     expect([wordsIn(page), !!at(page.data).secret]).toEqual([false, false]);
   }, 180_000);
 
-  it.each(['read', 'hides'])('the first %s refused: nothing is restored, and the road says so', async (what) => {
+  it('"Undo": what stood is served as it was, and not the hidden words', async () => {
     const t = await open();
-    H.refuse = (w) => w === what;
-    const before = t.store.getState().savedSettlements;
-    expect((await t.restore()).told).toBe('refused');
-    await settled();
-    expect(H.log).toEqual(what === 'read' ? ['refused read'] : ['read', 'refused hides']);
-    expect(t.store.getState().savedSettlements).toBe(before);
-    expect(powerNames(t.store.getState().settlement)).toContain(NEW);
-    expect(powerNames((await t.row()).data)).toContain(NEW);
-    expect(wordsIn(await t.page())).toBe(false);
-  }, 180_000);
-
-  it('no write follows the record: were one refused, the restored town would be served the same, its hidden words absent and its person not shown', async () => {
-    const t = await open();
-    H.refuse = (w) => w === 'hides' && powerNames(t.store.getState().settlement).includes(oldName());
-    await t.restore();
-    await settled(true);
-    expect(H.log.at(-1)).toBe('record');
+    const { ov } = await t.row();
+    const done = await t.restore();
+    const back = await layWholeState(t.store.getState, (f) => t.store.setState(f), t.id, (row) => layState({ .../** @type {any} */ (done.before), over: done.after?.eyes }, row));
+    expect(back.told).toBe('done');
+    expect(H.log).toEqual(['record', 'record']);
+    expect((await t.row()).ov).toEqual(ov);
     const page = await t.page();
-    expect(powerNames(page.data)).toContain(oldName());
-    expect([wordsIn(page), !!at(page.data).secret]).toEqual([false, false]);
+    expect(powerNames(page.data)).toContain(NEW);
+    expect([wordsIn(page), !!at(page.data).secret]).toEqual([false, true]);
   }, 180_000);
 
-  it('the town moved while its row was written: it is read once more, the version laid over it as it stands then, and what was closed stays closed', async () => {
+  it('the town moved before the write: it is read once more, the version laid over it as it stands then, and what was closed stays closed', async () => {
     const t = await open();
     let moved = false;
-    H.before = async (w) => { if (w === 'hides' && !moved) { moved = true; await served.q("update public.settlements set data = jsonb_set(data, '{population}', '7') where id = $1", [t.id]); } };
+    H.before = async (w) => { if (w === 'record' && !moved) { moved = true; await served.q("update public.settlements set data = jsonb_set(data, '{population}', '7') where id = $1", [t.id]); } };
     const answer = await t.restore();
     await settled();
     expect([answer.told, answer.before?.settlement.population]).toEqual(['done', 7]);
-    expect(H.log.filter((x) => x === 'record')).toHaveLength(1);
+    expect(H.log).toEqual(['record', 'record']); // asked twice: the first wrote nothing
     const page = await t.page();
-    expect([powerNames(page.data).includes(oldName()), wordsIn(page), !!at(page.data).secret]).toEqual([true, false, false]);
+    expect([powerNames(page.data).includes(NEW), wordsIn(page), !!at(page.data).secret]).toEqual([false, false, false]);
+  }, 180_000);
+
+  it('an eye closed on another device just before the write: closed in what comes back', async () => {
+    const t = await open(of({ [`field:npc:${key()}:goals`]: true }), undefined, town);
+    await served.q('update public.settlements set data = jsonb_set(data, \'{arrivalScene}\', \'"Zq now."\') where id = $1', [t.id]);
+    let laid = false;
+    H.before = async (w) => { if (w === 'record' && !laid) { laid = true; await served.q('update public.settlements set gallery_member_overrides = $2::jsonb where id = $1', [t.id, JSON.stringify(hidden(oldName()))]); } };
+    expect((await t.restore()).told).toBe('done');
+    expect([laid, wordsIn(await t.page())]).toEqual([true, false]);
   }, 180_000);
 
   it('a power known by no earlier name, in a list whose length moved: the restored power is served without the hidden words', async () => {
@@ -381,18 +382,22 @@ describe('H3: a version restored', () => {
     expect((await t.restore()).told).toBe('done');
     await settled(true);
     const page = await t.page();
-    expect(powerNames(page.data)).toContain(oldName());
+    expect(powerNames(page.data)).not.toContain(NEW);
     expect(wordsIn(page)).toBe(false);
   }, 180_000);
 
-  it('the record refused: nothing is written after the closed set, and the store agrees with the row', async () => {
+  it('the record refused: nothing is restored, the road says so, the hidden words are not served, and the store agrees with the row', async () => {
     const t = await open();
     H.refuse = (w) => w === 'record';
-    await t.restore();
-    await vi.waitFor(() => expect(H.log).toContain('refused record'), { timeout: 20_000 });
+    const before = t.store.getState().savedSettlements;
+    expect((await t.restore()).told).toBe('refused');
     await settled();
-    expect(H.log.filter((x) => x === 'hides')).toHaveLength(1);
-    expect(readShareVeil(t.store.getState().savedSettlements[0].gallery_member_overrides).deltas).toEqual(readShareVeil((await t.row()).ov).deltas);
+    expect(H.log).toEqual(['refused record']);
+    expect(t.store.getState().savedSettlements).toBe(before);
+    const row = await t.row();
+    expect([powerNames(t.store.getState().settlement).includes(NEW), powerNames(row.data).includes(NEW)]).toEqual([true, true]);
+    expect(readShareVeil(before[0].gallery_member_overrides).deltas).toEqual(readShareVeil(row.ov).deltas);
+    expect(wordsIn(await t.page())).toBe(false);
   }, 180_000);
 
   it.each([
@@ -404,7 +409,7 @@ describe('H3: a version restored', () => {
     expect((await t.restore()).told).toBe('done');
     await settled(true);
     const page = await t.page();
-    expect(powerNames(page.data)).toContain(oldName());
+    expect(powerNames(page.data)).not.toContain(NEW);
     expect(wordsIn(page)).toBe(false);
     if (row()[`$veil`].deltas.some((/** @type {any} */ d) => d.address.endsWith(':personality'))) expect(at(page.data).personality).toBeFalsy();
   }, 180_000);

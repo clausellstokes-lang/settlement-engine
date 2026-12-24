@@ -84,7 +84,6 @@ export const OTHER_SHAPES = Object.freeze({
   // THE CENSUS OF 2026-12-22 (after the governments' join): the rows of EventComposer, CascadePreviewPanel, plotHooks, dossierSearch,
   // viewModel and cardsOf above are re-keyed by identity, each the same read on another line. The new rows, each read at its site:
   // the powers under another name of the variable (a power structure before, after or handed in), a tension's names, and the ladder.
-  'src/domain/display/veilRestore.js:23': 'the veil\'s own list of a record\'s power cards (galleryVeil.js :: CARD_KINDS.faction.lists, which holds an older record\'s second home), read so that a hidden one stays hidden',
   'src/domain/rulingPower.js:520': 'the powers: the power structure the seat passed to',
   'src/domain/seat/changeOfRuler.js:160': 'the powers: the power structure the seat passed to',
   'src/domain/seat/changeOfRuler.js:224': 'the powers: the power structure before', 'src/domain/seat/changeOfRuler.js:227': 'the powers: the power structure as worked',

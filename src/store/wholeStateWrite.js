@@ -8,8 +8,10 @@
  *
  * NOT WHILE ANOTHER CHANGE IS ON ITS WAY: a write of this settlement that waits on this device, of any column, would land over the state laid here.
  *
- * THE HIDES GO FIRST: where the row holds eyes, every hide the state calls for is written to the row and awaited before the state is sent
- * (shareVeilFirst.js, domain/display/veilRestore.js); refused, nothing is laid. Whatever fails after that leaves more closed, never less.
+ * WHAT READERS SEE OF IT IS SETTLED IN THE SAME ACT, by the server (266, restore_settlement_state): what the state brings back is open only where nobody
+ * can have hidden it, all else of it is closed with the write. So no hide goes before it: one laid here would count as laid by the maker's hand. Refused,
+ * nothing was written and nothing opened. `before` and `after` carry the server's own words of what was hidden, and "Undo" and "Redo" send them back;
+ * where the answer was lost they are not known, and what comes back then comes back closed.
  *
  * WHAT STANDS AFTERWARDS IS THE SERVER'S ANSWER, never what was sent: the library's row takes it, and the open settlement with it. A settlement that
  * is not open leaves the open one alone.
@@ -19,14 +21,12 @@
  */
 import { saves } from '../lib/saves.js';
 import { stateOfRow } from '../lib/saveRestoreState.js';
-import { carryVeilAcrossRestore } from '../domain/display/veilRestore.js';
 import { deriveSystemState } from '../domain/state/deriveSystemState.js';
 import { rowInState } from '../domain/versions/wholeState.js';
-import { returningClosed, wholeOf } from '../domain/versions/layVersion.js';
+import { wholeOf } from '../domain/versions/layVersion.js';
 import { anySaveWriteWaiting } from './campaignSliceShared.js';
 import { viewerOf } from './lastChangeReads.js';
 import { activateFaithIfEntitled } from './settlementLifecycleHelpers.js';
-import { closeShareFirst } from './shareVeilFirst.js';
 import { campaignsFollowTownName } from './settlementRenameHelpers.js';
 
 /** The settlements a state is being laid over. @type {Set<string>} */
@@ -44,26 +44,6 @@ function campaignStateNow(state) {
   if (!state || typeof state !== 'object') return undefined;
   const { systemState: _reckoned, ...rest } = state;
   return { ...rest, editedAt: new Date().toISOString() };
-}
-
-/** Does a row hold an eye of any card? @param {any} overrides */
-const holdsEyes = (overrides) => !!overrides && typeof overrides === 'object' && Object.keys(overrides).length > 0;
-
-/**
- * The hides the state calls for, on the row before it. @param {(fn: (draft: any) => void) => void} set @param {string} id @param {any} row
- * @param {Whole} state @returns {Promise<'stood' | 'closed' | 'refused'>} `closed`: the row was written, so it is read again
- */
-async function hidesFirst(set, id, row, state) {
-  const overrides = row.gallery_member_overrides;
-  if (!holdsEyes(overrides)) return 'stood';
-  const first = await closeShareFirst(id, overrides, (o) => carryVeilAcrossRestore(o, row.settlement, state.settlement));
-  if (!first.ok) return 'refused';
-  if (!first.closed) return 'stood';
-  set((draft) => {
-    const mine = (draft.savedSettlements || []).find((/** @type {any} */ r) => String(r?.id) === id);
-    if (mine) mine.gallery_member_overrides = first.closed;
-  });
-  return 'closed';
 }
 
 /** The server's row laid into the library, and into the open settlement where it is this one. @param {(fn: (draft: any) => void) => void} set @param {string} id @param {any} laidRow */
@@ -98,32 +78,16 @@ export async function layWholeState(get, set, saveId, make, { landed } = {}) {
   laying.add(id);
   try {
     for (let attempt = 0; attempt < 2; attempt += 1) {
-      let fresh = await saves.read(id);
+      const fresh = await saves.read(id);
       if (!fresh?.settlement || viewerOf(get()) !== owner) return { told: 'refused' };
-      let state = make(fresh);
+      const state = make(fresh);
       if (!state) return { told: 'refused' };
       const before = wholeOf(fresh);
       if (rowInState(fresh, state)) return { told: 'same', before, after: before };
       if (anySaveWriteWaiting(id)) return { told: 'waiting' };
-      const hides = await hidesFirst(set, id, fresh, state);
-      if (hides === 'refused' || viewerOf(get()) !== owner) return { told: 'refused' };
-      if (hides === 'closed') {
-        const seen = JSON.stringify(before.settlement);
-        fresh = await saves.read(id);
-        if (!fresh?.settlement) return { told: 'refused' };
-        if (JSON.stringify(wholeOf(fresh).settlement) !== seen) continue;
-        state = make(fresh);
-        if (!state) return { told: 'refused' };
-      }
-      if (anySaveWriteWaiting(id)) return { told: 'waiting' };
       /** @type {any} */ let answer;
       try {
-        answer = await saves.restoreState(id, fresh.timestamp, state, {
-          campaignState: campaignStateNow(fresh.campaignState),
-          closing: returningClosed(state, fresh),
-          overrides: fresh.gallery_member_overrides ?? null,
-          expectedOwnerId: owner,
-        });
+        answer = await saves.restoreState(id, fresh.timestamp, state, { campaignState: campaignStateNow(fresh.campaignState), expectedOwnerId: owner });
       } catch (error) {
         const now = await saves.read(id).catch(() => null);
         if (!now || now.timestamp === fresh.timestamp || !rowInState(now, state)) return { told: 'refused', error };
@@ -133,9 +97,9 @@ export async function layWholeState(get, set, saveId, make, { landed } = {}) {
       if (viewerOf(get()) !== owner) return { told: 'refused' };
       landed?.();
       layInStore(set, id, answer.row);
-      const after = wholeOf(answer.row);
+      const after = { ...wholeOf(answer.row), ...answer.after };
       if (after.name !== before.name) campaignsFollowTownName(get, set, id, before.name, after.name);
-      return { told: 'done', before, after };
+      return { told: 'done', before: { ...before, ...answer.before }, after };
     }
     return { told: 'moved' };
   } catch (error) {

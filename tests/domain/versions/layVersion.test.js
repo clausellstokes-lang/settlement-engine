@@ -3,10 +3,9 @@
  * it stands: what comes from the version, what is always today's, and what a version never held.
  */
 import { describe, expect, it } from 'vitest';
-import { closedOf, layState, layVersion, returningClosed, wholeOf } from '../../../src/domain/versions/layVersion.js';
+import { layState, layVersion, wholeOf } from '../../../src/domain/versions/layVersion.js';
 import { narrationOf, rowInState } from '../../../src/domain/versions/wholeState.js';
 import { openSave } from '../../../src/domain/openSettlement.js';
-import { writeShareVeil } from '../../../src/domain/display/galleryVeil.js';
 import { forgedTown } from '../../helpers/oldSeatTowns.js';
 
 const copyOf = (v) => JSON.parse(JSON.stringify(v));
@@ -26,7 +25,7 @@ const row = (over = {}) => {
   settlement.config = { ...settlement.config, _userRoutes: [{ to: 'new' }] };
   return { id: 'row-1', name: record.name, tier: record.tier, settlement, dossier_edits: [], aiData: { dossierNotes: { dmNotes: 'mine' }, ...told('now') }, gallery_member_overrides: null, ...over };
 };
-const version = (over = {}) => ({ name: 'Oldmoor', tier: 'town', data: then(), dossier_edits: WORDS, narration: told('then'), closed: [], ...over });
+const version = (over = {}) => ({ name: 'Oldmoor', tier: 'town', data: then(), dossier_edits: WORDS, narration: told('then'), closed: [], closings: 0, ...over });
 
 describe('a version laid over the settlement as it stands', () => {
   it('brings the record, the words, the narration, the name and the size', () => {
@@ -99,31 +98,17 @@ describe('there and back', () => {
   });
 });
 
-describe('what comes back closed', () => {
-  /** a house the defence's own lists do not hold beside the record's */
-  const guards = new Set(Object.values(record.defenseProfile?.institutions || {}).flat().map((i) => i?.name));
-  const gone = record.institutions.find((i) => !guards.has(i.name));
-  const without = () => { const r = row(); r.settlement.institutions = r.settlement.institutions.filter((i) => i.name !== gone.name); return r; };
-  const full = () => ({ ...version(), data: copyOf(record) });
-
-  it('a card the settlement does not hold today comes back closed where it was closed then', () => {
-    const all = returningClosed({ ...layVersion(full(), without()), closed: null }, without());
-    expect(all.length, 'NOT VACUOUS: a house comes back').toBeGreaterThan(0);
-    expect(all.every((a) => a.startsWith('card:')), gone.name).toBe(true);
-    expect(returningClosed({ ...layVersion(full(), without()), closed: [all[0]] }, without())).toEqual([all[0]]);
-    expect(returningClosed({ ...layVersion(full(), without()), closed: [] }, without())).toEqual([]);
-    const field = `${all[0].replace(/^card:/, 'field:')}:description`;
-    expect(returningClosed({ ...layVersion(full(), without()), closed: [field, 'section:war'] }, without()), 'a closed field of it too').toEqual([field]);
+describe('what was hidden', () => {
+  it('goes with a version as the server kept it, and one that does not say is told as one that cannot', () => {
+    expect(layVersion(version({ closed: ['card:event:e1'], closings: 7 }), row())).toMatchObject({ closed: ['card:event:e1'], closings: 7, eyes: null, over: null });
+    expect(layVersion({ data: then() }, row())).toMatchObject({ closed: null, closings: null });
+    expect(layVersion(version({ closings: '7' }), row()).closings).toBeNull();
   });
 
-  it('a card that stands today keeps the eye it has', () => {
-    const standing = returningClosed({ ...layVersion(full(), row()), closed: ['card:institution:any'] }, row());
-    expect(standing).toEqual([]);
-  });
-
-  it('the closed addresses of a row are read by the last writing of each', () => {
-    const shut = writeShareVeil(null, [{ address: 'card:event:e1', hidden: true }, { address: 'card:event:e2', hidden: true }, { address: 'card:event:e1', hidden: false }]);
-    expect(closedOf(shut)).toEqual(['card:event:e2']);
-    expect(closedOf(null)).toEqual([]);
+  it('of a side that stood goes back as it came; of a row the page says nothing of its own', () => {
+    const now = row({ gallery_member_overrides: { $veil: { v: 1, deltas: [{ address: 'card:event:e1', hidden: true }] } } });
+    expect(wholeOf(now)).toMatchObject({ closed: null, closings: null, eyes: null });
+    const said = { closed: ['card:event:e1'], closings: 7, eyes: { a: 1 } };
+    expect(layState({ ...wholeOf(now), ...said, over: { b: 1 } }, now)).toMatchObject({ ...said, over: { b: 1 } });
   });
 });

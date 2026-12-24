@@ -96,6 +96,7 @@ describe('on 266 itself', () => {
     await H.db.exec(`set test.uid = '${MAKER}'; set role authenticated;`);
     await sql('update public.settlements set data=$2::jsonb, name=$3 where id=$1', [ID, JSON.stringify(later), 'Newname']);
     await H.db.exec("reset role; set test.uid = '';");
+    const eyes = async () => (await row()).gallery_member_overrides;
     const changed = await row(); set((d) => { Object.assign(d.savedSettlements[0], clone(changed)); });
 
     const copy = await readVersionCopy(taken.id);
@@ -115,14 +116,31 @@ describe('on 266 itself', () => {
     await pressLastChange(get, set);
     expect(lastChangeOf(get())).toMatchObject({ undone: true, failed: false });
     expect(seen(await row())).toEqual(seen(changed));
+    expect(await eyes(), 'the list of hides, letter for letter').toEqual(changed.gallery_member_overrides);
     await pressLastChange(get, set);
     expect(lastChangeOf(get())).toMatchObject({ undone: false, failed: false });
     expect(seen(await row())).toEqual(seen(back));
+    expect(await eyes()).toEqual(back.gallery_member_overrides);
     expect(await closedNow()).toContain(card);
 
     // a row written elsewhere in between: read once more, and the state laid
     const again = await layWholeState(get, set, ID, (r) => layVersion(copy, r));
     expect(again.told).toBe('same');
+  }, 120_000);
+
+  it('the Chronicle holds one entry for the restore, one for "Undo" and one for "Redo"; its maker alone reads them', async () => {
+    const kept = async () => (await sql('select head from public.settlement_changes where settlement_id = $1 order by at, entry_id', [ID])).rows;
+    // everything each of them opens to is read off the pages: tests/store/chronicleEveryDoor.*.test.jsx
+    await vi.waitFor(async () => { expect(await kept()).toHaveLength(3); }, { timeout: 30_000, interval: 200 });
+    const all = await kept();
+    expect(all.map((e) => [e.head.by, e.head.acts.map((a) => [a.act, a.of])])).toEqual([undefined, 'undo', 'redo'].map((by) => [by, [['restore', 'version']]]));
+    const words = JSON.stringify(all);
+    for (const own of ['"closings"', '"eyes"', '$veil', '"closed"']) expect(words.includes(own), own).toBe(false);
+    for (const who of ['', 'c266c266-0000-4000-8000-000000000002']) {
+      await H.db.exec(`set test.uid = '${who}'; set role ${who ? 'authenticated' : 'anon'};`);
+      const rows = await sql('select 1 from public.settlement_changes').then((r) => r.rows.length, (e) => e.code).finally(() => H.db.exec("reset role; set test.uid = '';"));
+      expect(who ? rows : [0, '42501'].includes(rows), who || 'a visitor').toBe(who ? 0 : true);
+    }
   }, 120_000);
 
   it('an earlier snapshot, a record alone: today\'s words stay, and "Undo" gives it back', async () => {

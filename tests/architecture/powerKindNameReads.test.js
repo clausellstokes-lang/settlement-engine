@@ -65,7 +65,6 @@ const EXEMPT = Object.freeze({
   // and each a join keyed by a power's name (which power), none a kind read off it.
   'src/domain/display/unseenCaptureIds.js': { count: 1, reason: `${IDENTITY} (the hidden set's ids: a capture names the power it rides on, 81)` },
   'src/domain/display/regenerationShown.js': { count: 1, reason: 'not a power: the label of an entry of the regeneration\'s list (30): the test is of the entry\'s type, and the name is printed' },
-  'src/domain/display/veilRestore.js': { count: 1, reason: `${IDENTITY} (a power's former names joined to the powers a restore puts back, so a hidden one stays hidden, 66)` },
   'src/domain/editKit/ready/powerTie.js': { count: 1, reason: `${IDENTITY} (whether a tie's pair is the seat and its holder, by both names, 66)` },
   'src/domain/townEdit/addPerson.js': { count: 4, reason: `${IDENTITY} (a new person's ties kept to the powers the town holds and the veiled set, by name: 268, 269, 434, 435)` },
   'src/domain/townEdit/crownHeir.js': { count: 1, reason: 'not a power: the government\'s name against the two forms of its own box (77): is it still the grid\'s, or a maker\'s own, which is never touched' },

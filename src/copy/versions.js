@@ -2,7 +2,7 @@
 export const VERSIONS = Object.freeze({
   title: 'Versions',
   lead: 'On every day you change the settlement, a version of it is kept at 9 a.m. Eastern. Each one stays for 30 days.',
-  restoreLine: 'Restore brings back everything you see in the preview. Your notes, and what you share, stay as they are.',
+  restoreLine: 'Restore brings back everything you see in the preview. Your notes stay as they are. If your settlement is shared, some things may come back hidden from readers, and you can show them again.',
   snapshot: 'Snapshot',
   name: 'Name',
   none: 'No versions yet. The first one is kept on the morning after your next change.',

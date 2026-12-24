@@ -90,13 +90,13 @@ describe.each([['nothing closed then', []], ['a state that cannot tell', null]])
   ])('%s', async (_n, rec, row) => {
     const t = await shared(rec(), row());
     const store = create(immer((...a) => ({ ...createSettlementSlice(...a), savedSettlements: [{ id: t.id, name: town.name, settlement: rec() }], activeSaveId: t.id, settlement: rec(), auth: { user: { id: MAKER }, tier: 'premium' }, campaigns: [], campaignsLoaded: true })));
-    const copy = closed === null ? { data: town } : { name: town.name, tier: town.tier, data: town, dossier_edits: [], narration: null, closed };
+    const copy = closed === null ? { data: town } : { name: town.name, tier: town.tier, data: town, dossier_edits: [], narration: null, closed, closings: 0 };
     const done = await layWholeState(store.getState, (f) => store.setState(f), t.id, (r) => layVersion(copy, r));
     const page = await t.page();
     const say = { told: done.told, error: done.error?.message, restored: !powerNames(page.data).includes(NEW), words: wordsIn(page), secret: !!at(page.data)?.secret, personality: !!at(page.data)?.personality };
     expect(say).toMatchObject({ told: 'done', restored: true, words: false, secret: false });
     if (_n.startsWith('a part of a person')) expect(say.personality).toBe(false);
-    const back = await layWholeState(store.getState, (f) => store.setState(f), t.id, (r) => layState(done.before, r));
+    const back = await layWholeState(store.getState, (f) => store.setState(f), t.id, (r) => layState({ ...done.before, over: done.after.eyes }, r));
     const page2 = await t.page();
     expect([back.told, wordsIn(page2)]).toEqual(['done', false]);
   }, 60000);

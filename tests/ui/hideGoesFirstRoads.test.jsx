@@ -2,7 +2,7 @@
 /**
  * tests/ui/hideGoesFirstRoads.test.jsx: THE PLAIN ROADS OF H2 AND H3 (LIFT 3). A power renamed in the Library and a snapshot
  * * laid back (RE-AIMED, VERSIONS, 2026-12-24: a version restored by its own road), where the town holds no share overrides: no first
- * write; without a cloud, no road at all. And the preview's own part: a restore whose answer comes later is told by its line, one at a time.
+ * write; without a cloud, no road at all. A version restored has no first write at all: the server closes in the same act. And the preview's own part: a restore whose answer comes later is told by its line, one at a time.
  */
 import React, { act } from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
@@ -77,9 +77,9 @@ describe('a version restored', () => {
     seat(OV(), false);
     expect([(await restore()).told, power(), sent.length, H.closes]).toEqual(['refused', 'Zq New', 0, 0]);
   });
-  test('the control: overrides held and a cloud, the row is closed first; refused, nothing is sent and nothing restored', async () => {
+  test('share overrides held: one act alone, no row closed before it', async () => {
     seat(OV(), true);
-    expect([(await restore()).told, power(), sent.length, H.closes]).toEqual(['refused', 'Zq New', 0, 1]);
+    expect([(await restore()).told, power(), sent.length, H.closes]).toEqual(['done', 'Zq Old', 1, 0]);
   });
   test('the preview tells a later refusal by its own line, and presses once', async () => {
     const row = seat(null, true);
