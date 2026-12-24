@@ -240,11 +240,13 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
   // came from within.
   const fromInteractive = (e) => !!e.target.closest?.('[data-card-actions], [data-card-select], input, button, a');
   // What is pressed on a line is counted in the usage totals (lib/usageCodes.js, "Library"): the act alone, never whose it was.
-  const openByName = () => { usedTool('library', 'picture'); onView?.(s); };
+  // The second press of a double one opens nothing: when a line above goes, this one moves under the pointer, and the second
+  // press of its "Delete" would land here (`detail` counts the presses of one click; the keyboard's is 0).
+  const openByName = (e) => { if (e.detail > 1) return; usedTool('library', 'picture'); onView?.(s); };
   const handleCardActivate = (e) => {
-    if (!active || fromInteractive(e)) return;
+    if (!active || e.detail > 1 || fromInteractive(e)) return;
     if (selectMode) { onToggleSelect?.(s.id); return; }
-    openByName();
+    openByName(e);
   };
 
   // THE LIBRARY'S SHEET (LIBRARY SHEET 1, L3): a register on the paper has no coloured edge (the red rail of a crisis
@@ -340,7 +342,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
           {changes.length > 0 && <div className="lib-acts__row lib-acts__row--changes">{changes}</div>}
           <div className="lib-acts__row">
             {!tight && editPress}
-            {active && <Button variant="secondary" size="sm" onClick={() => { usedTool('library', 'visit'); onView(s); }} aria-label={`Visit ${s.name}`}>Visit</Button>}
+            {active && <Button variant="secondary" size="sm" onClick={(e) => { if (e.detail > 1) return; usedTool('library', 'visit'); onView(s); }} aria-label={`Visit ${s.name}`}>Visit</Button>}
             {deletePress}
           </div>
         </>
@@ -354,6 +356,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
           keyboard handler here would re-create a nested-interactive ARIA violation. */}
       <tr
         data-testid="settlement-card"
+        data-line={s.id}
         onClick={handleCardActivate}
         style={{ cursor: active ? 'pointer' : 'default', opacity: active || planInactive ? 1 : 0.68 }}
       >

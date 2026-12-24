@@ -22,6 +22,18 @@ export default function DeleteConfirmation({ entityName, details, onConfirm, onC
   // seem to do nothing. The page moves no further than it must.
   const at = useRef(/** @type {HTMLDivElement | null} */ (null));
   useEffect(() => { at.current?.scrollIntoView?.({ block: 'nearest' }); }, []);
+  // ESCAPE KEEPS, as the answer that keeps does: pressed inside the question, or on the press that opened it (the one that names
+  // it by `aria-controls`). Pressed anywhere else it is not the question's.
+  useEffect(() => {
+    /** @param {KeyboardEvent} e */
+    const onKey = (e) => {
+      if (e.key !== 'Escape' || e.defaultPrevented || !(e.target instanceof Element)) return;
+      const names = e.target.closest('[aria-controls]')?.getAttribute('aria-controls');
+      if (at.current?.contains(e.target) || (names && document.getElementById(names)?.contains(at.current))) onCancel();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [onCancel]);
   return (
     // WRITTEN ON THE PAPER (CARDS 1, the owner's word of 2026-12-20, AA-9 point 4: "I refuse any of those cards"): no ground,
     // no border, no side bar; the question in the danger ink, the line under it in the body ink, then the two answers.
