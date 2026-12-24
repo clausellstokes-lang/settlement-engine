@@ -756,7 +756,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   const openCommunity = (tab) => {
     if (!communityTabs.some((c) => c.id === tab)) return;
     setActiveTab(tab, 'bar_link');
-    // the index of tabs at the window's head, below the site's own header (6rem, the comments' own room)
+    // the index of tabs at the window's head, close under the site's own header (its scroll margin, styles/organicChrome.css)
     requestAnimationFrame(() => document.getElementById(`sf-tab-${tab}`)?.closest('.lk-tabs')?.scrollIntoView?.({ block: 'start' }));
   };
   const barVisitLive = barVisit && { ...barVisit, openTab: openCommunity };
@@ -946,7 +946,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
               draft's page (Create hands `draft`) the draft's own three controls (DRAFT ACTIONS 1). */}
           <DossierRail name={allTabs.find(t => t.id === selectedTab)?.label || ''} settlement={settlement} {...(rail || {})}
             {...(rail?.visit ? { visit: { ...rail.visit, few: communityTabs.some((c) => c.id === selectedTab) } } : null)} draft={draft} aiLoading={aiLoading}
-            aiRegenerating={aiRegenerating} displayProgress={displayProgress} onPages={() => setSearchQuery('')} narrativeEnabled={narrativeEnabled} isConfigured={isConfigured} getCost={getCost} own={!!addingKind} marks={!addingKind && MARKED_PAGES.includes(selectedTab)} adding={addingKind || phone ? null : addingActOf(selectedTab, crisisMarkShown ? townDoor : null)}>
+            aiRegenerating={aiRegenerating} displayProgress={displayProgress} onPages={searchQuery ? () => setSearchQuery('') : null} narrativeEnabled={narrativeEnabled} isConfigured={isConfigured} getCost={getCost} own={!!addingKind} marks={!addingKind && MARKED_PAGES.includes(selectedTab)} adding={addingKind || phone ? null : addingActOf(selectedTab, crisisMarkShown ? townDoor : null)}>
           <Suspense
             fallback={
               // Lightweight skeleton matching a tab's rough shape (a heading bar

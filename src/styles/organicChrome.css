@@ -9,6 +9,9 @@
 /* The index of tabs: a page of the kit that spans the dossier's width and keeps the page's side margins; the kit's tabs
    bring their own room above, and the tab's page below brings its own. */
 .lk-page.lk-chrome-index { max-width: none; margin: 0; padding-top: 0; padding-bottom: 0; }
+/* Brought to the top of the window (the list's first entry "Pages", organic/SectionList.jsx; an entry of a shared page's bar), it stands
+   close under the site's header, by its own room above, and the line of the search before it is out of sight behind the header. */
+.lk-page.lk-chrome-index .lk-tabs { scroll-margin-top: var(--sf-header-h, 0px); }
 
 /* The search (dossier/DossierSearchBar.jsx): the kit's ruled slip on a page of the kit that spans the dossier's width,
    the clear control beside it, its mark drawn here and never printed (the rebuilt Services tab's own clear, LOOK HOUSES). */

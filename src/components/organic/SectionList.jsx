@@ -53,9 +53,9 @@ import './sectionList.css';
 
 /** The label of the select (the sample's words, on the owner's veto list since DOSSIER-LOOK 6). */
 export const JUMP_LABEL = 'Jump to';
-/** The list's first entry, the page's very top (X-2 point 3 (b) (ii)): never the current entry. Its address is the one the
- * browser itself reads as the document's top (`#top`, no element carries it). Its words "Pages" (EDIT TABS 3, unit J5, by the owner's words of 2026-12-19, "And a common section link called Tabs which shoots it to the very top" and "Tabs should be renamed to pages";
- * was "Top"). */
+/** The list's first entry (X-2 point 3 (b) (ii)): never the current entry. Its address is the one the browser itself reads as the
+ * document's top (`#top`, no element carries it). Its words "Pages" (EDIT TABS 3, unit J5, by the owner's words of 2026-12-19, "And a common section link called Tabs which shoots it to the very top" and "Tabs should be renamed to pages";
+ * was "Top"); since 2026-12-24 it goes to what it names, the index of the pages, at the top of the window. */
 export const TOP_LABEL = 'Pages';
 export const TOP_HREF = '#top';
 /** R9 · a tab prints the list when it prints this many section heads (or group labels) or more. */
@@ -350,7 +350,7 @@ export default function SectionList({ name, names = null, rail = null, more = nu
 
   const onChoose = (e) => {
     const value = e.target.value;
-    if (value === TOP_HREF) { usedTool('bookmark', 'top'); onPages?.(); toTop(); return; }
+    if (value === TOP_HREF) { pressPages(); return; }
     if (tail && value === tail.href) { usedTool('bookmark', 'below'); toTail(); return; }
     const id = value.slice(1);
     const k = ids.indexOf(id);
@@ -363,20 +363,31 @@ export default function SectionList({ name, names = null, rail = null, more = nu
     setMarked(current());
   };
 
-  /** "Pages", the first entry: the page goes to its very top as the list's own jumps move (the page's own scroll behaviour, so reduced motion is
-   * honoured), the address unchanged, and the keyboard's focus goes to the selected tab of the panel the list stands in. */
-  const toTop = () => {
+  /** "Pages", the first entry: the index of the dossier's pages comes to the top of the window, close under the site's header (its own scroll margin,
+   * styles/organicChrome.css), as the list's own jumps move (the page's own scroll behaviour, so reduced motion is honoured); the address stays, and the
+   * keyboard's focus goes to the selected tab of the panel the list stands in. A page with no such index goes to its very top. */
+  const toPages = () => {
     st.current.pick = -1;
-    window.scrollTo(0, 0);
     const panel = rootRef.current?.closest('[role="tabpanel"]');
     const by = panel?.getAttribute('aria-labelledby');
     const tab = (by && document.getElementById(by))
       || (panel?.id && document.querySelector(`[role="tab"][aria-selected="true"][aria-controls="${panel.id}"]`))
       || document.querySelector('[role="tab"][aria-selected="true"]');
+    const index = tab?.closest('.lk-tabs');
+    // gone to by number: brought into view it would stand lower on a made draft, by the room Create keeps above every jump (GenerateWizard.jsx)
+    const room = index ? parseFloat(getComputedStyle(index).scrollMarginTop) || 0 : 0;
+    window.scrollTo(0, index ? index.getBoundingClientRect().top + window.scrollY - room : 0);
     tab?.focus({ preventScroll: true });
   };
-  // Row 460: while a search stands the pages are not drawn, so "Pages" ends the search and they stand there again.
-  const onTop = (e) => { e.preventDefault(); usedTool('bookmark', 'top'); onPages?.(); toTop(); };
+  // Row 460: while a search stands the pages are not drawn, so "Pages" ends the search first (`onPages`, handed while one stands). The index is gone
+  // to by the second frame, when it stands there again: the kit lets it fade back, and an unseen tab takes no focus.
+  const pressPages = () => {
+    usedTool('bookmark', 'top');
+    if (!onPages) { toPages(); return; }
+    onPages();
+    requestAnimationFrame(() => requestAnimationFrame(toPages));
+  };
+  const onTop = (e) => { e.preventDefault(); pressPages(); };
   /** The entry outside the page: its element brought into view, its focus taken where it can hold one. */
   const toTail = () => {
     st.current.pick = -1;
