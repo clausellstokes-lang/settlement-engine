@@ -2,6 +2,21 @@
 
 Two database changes: 265 (the Chronicle's own table) and 266 (a settlement's versions), with their registers and their proofs.
 
+## REPORT
+
+1. 265 and 266 stand on lane/tables-2026-12-24, each with every register, head and count, 264's missing wave too. Applied nowhere: the owner applies both by hand.
+2. 265: every change of a settlement, one row each, read by its maker alone, written by one call, now with the chair's bounds for hour, day and size.
+3. 266: a version on every day a settlement changed, at nine in New York, and one for each snapshot, each for 30 days, read by its maker alone.
+4. Restore, Undo and Redo are one call. A card that comes back and was closed at that time comes back closed; where the row has moved, nothing is written.
+5. The deletion of an account takes its versions and its Chronicle at once.
+6. Proof on the whole chain: 20 cases for 265, 38 for 266; 21 and 49 plants, each red, the copies without a plant green.
+7. The pages' face, with every refusal and its code: THE FACE OF 265 and THE FACE OF 266 below. How the open points were read: RULE.
+8. For VERSIONS: send the row's `updated_at` back as the server wrote it, and take every field from the answer, the eyes above all.
+9. NOT SENT: one finding on the closed addresses of a version, which wants a ruling. The message was refused; it stands in this session's last answer.
+10. Red before this lane and left so: mutationCoverageManifest (five files) and presumedThings.walker (three cases), all of other lanes' files.
+11. Not run: three tests that read every file under tests/, the closed ones too. Not measured: a restore on a hosted database (about 2 seconds here at the largest).
+12. Pushed with the hook. No pull request, nothing on master, no hosted database touched.
+
 ## BUILT
 
 - 265 `265_settlement_changes.sql`, with every register, head and count for 264 and 265. Commit "CHANGES TABLE STANDS:".
@@ -15,7 +30,8 @@ Two database changes: 265 (the Chronicle's own table) and 266 (a settlement's ve
 - Write: `rpc('add_settlement_change', { p_settlement, p_entry: { id, at, kinds, head, things } })`, answers the id.
 - Form: `id` a text of 1 to 160 characters; `kinds` a list of at most 64 texts of 1 to 64 (an empty list is taken); `head` an object; `things` an object, a list, or null.
 - Refusals (`error.message` is the word, `error.code` the number): SC401 change_signed_out, SC403 change_account, SC404 change_settlement, SC422 change_entry,
-  SC413 change_too_big, SC429 change_limit.
+  SC413 change_too_big (over 4 MB), SC429 change_limit (any bound).
+- One person's bounds: 600 changes in one hour, 4,000 in one day; of entries over 256 KB, 60 in one hour, 200 in one day. The clock's hour, the day in UTC.
 
 ## THE FACE OF 266 (for VERSIONS)
 
@@ -31,18 +47,22 @@ Two database changes: 265 (the Chronicle's own table) and 266 (a settlement's ve
   state that cannot tell, and every card that comes back is closed.
 - Take every field of the page from the answer, `gallery_member_overrides` above all: the server may have closed more than the page expects.
 - Refusals (`error.message`, `error.code`): SV401 version_signed_out, SV403 version_account, SV404 version_settlement, SV409 version_full (100 snapshots),
-  SV413 version_too_big (8 MB), SV422 version_state, SV429 version_limit (snapshots 30 in one hour; names and restores 120).
+  SV413 version_too_big (4 MB), SV422 version_state, SV429 version_limit (snapshots 30 in one hour, 60 in one day; names and restores 120 in one hour).
 
 ## MEASURED
 
-- The largest of 24 forged metropolises under siege: 474,372 bytes as text (84 people, 93 institutions). Record and narrated copy, before and after: under 2 MB. The limit: 8 MB.
+- The largest of 24 forged metropolises under siege: 474,372 bytes as text (84 people, 93 institutions). Record and narrated copy, before and after: under 2 MB. The limit: 4 MB. A version's copy of it, with its narration: 0.8 MB.
 - 266 on that settlement, in the test database (slower than a hosted one), nothing else running: a restore that closes 78 cards at once, about 2 seconds. Under a load of three test
   runs beside it, from 3 to 8 seconds. Most of it is the older functions that list a record's cards. Not measured on a hosted database: worth one try at the rehearsal.
 
 ## RULE (a point the order leaves open, and how it was read)
 
 - 265 "text only": an entry is JSON that is kept as it came and that no function reads; its id and its kinds must be texts. Numbers and yes or no inside `head` and `things` are taken.
-- 265 the rate: 3,600 calls in one hour for one person.
+- The bounds of 265 are the chair's, by message on 2026-12-24, after the first push. Each has a key of its own: the counter keeps one row for a person, a key and a window, and an
+  hour and a day begin together at midnight UTC. Its windows are fixed ones, so that two hours that touch can hold twice the number.
+- 266 the snapshots' bounds, the seat's numbers: 30 in one hour (as designed), 60 in one day, 100 standing of one settlement, 4 MB. They rest on an estimate (ten or twenty in an
+  evening), not on a count. Names and restores add no row and have the hour alone.
+- A call that fills in what is there already counts as a call; a refused one counts for nothing.
 - 265 "where `things` is null": what is kept is asked, not what comes. A second call without `things` lays its `head` and `kinds` too, as long as nothing is there.
 - 265 the time stays the first call's when the things are filled in.
 - One refusal for a settlement that is not there, another's, locked or taken down (SC404), so that no answer says of another person's settlement that it is there.
@@ -69,6 +89,8 @@ Two database changes: 265 (the Chronicle's own table) and 266 (a settlement's ve
 
 - 265: the row rule open to all; another's settlement; one taken down; a locked one; an inactive account; a kept change rewritten; no bound ahead; no bound back; a visitor may
   call; direct writes granted; no rate; no size.
+- The bounds, 13 more, all red, the control green: each of 265's four taken away; one key for hour and day; one key for the big ones; small ones counted as big; big from 512 KB;
+  the old size; 266 without its day, without its hour, with one key for both, with the old size.
 
 - 266: 45, all red, the control green (38 passed):
   - who reads and calls: the row rule without its maker; without its 30 days; the marks open; a visitor may take, name, restore; the job open to all;
@@ -96,7 +118,9 @@ Two database changes: 265 (the Chronicle's own table) and 266 (a settlement's ve
 - Red before this lane and left so (other lanes' files without a row in scripts/mutation-coverage-manifest.json; mutationCoverageManifest, TOTALITY): tests/data/crisisServices,
   tests/data/goodsTable, tests/generators/people/crisisWants, tests/generators/pricesStored, tests/lint/priceLines.walker. This lane's own files have their rows.
 
+- Red before this lane and left so: presumedThings.walker, three cases (a literal without its row; a stale row; a strip). They name spatialGenerator, structuralValidator,
+  crisisMovesUnsaid, landingFixture and TownPlacePage. This lane's one line under src/ (valueNames) is not among them.
+
 ## RESUME PLAN
 
-1. Read the order (three messages of the chair's session of 2026-12-24) and this page.
-2. Go on at the first line of BUILT that says "next".
+1. Nothing is open here. A ruling on the finding would be a small addition to 266 before it is applied.
