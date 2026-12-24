@@ -163,11 +163,13 @@ describe('in every place', () => {
       expect(goodsBalanceOf({ ...town, road: 'none' }).balance).toBeLessThanOrEqual(open + 1e-6);
     }), 'places');
   });
-  it('is worth at most a step of prosperity either way, more where more is sold, and the same in a crisis', () => {
+  it('is worth at most a step of prosperity either way beside the shift of the size, more where more is sold, and the same in a crisis', () => {
     expect(GOODS_NUMBERS.balanceMiddle).toHaveLength(6);
     expect(GOODS_NUMBERS.balanceHalfWidth.every((w) => w > 0)).toBe(true);
     const worth = TOWNS.map((town) => ({ size: town.size, balance: goodsBalanceOf(town).balance, term: goodsTermOf(town) }));
-    expect(worth.every(({ term }) => Math.abs(term) <= 1)).toBe(true);
+    const { balanceShift } = GOODS_NUMBERS;
+    expect(worth.every(({ size, term }) => Math.abs(term - balanceShift[size]) <= 1 + 1e-9)).toBe(true);
+    expect(balanceShift.map((shift, size) => (size < 2 ? shift < 0 : shift === 0)), 'only the smallest places turn less of it into wealth').toEqual(Array(6).fill(true));
     expect([worth.some(({ term }) => term > 0), worth.some(({ term }) => term < 0)], 'positive control').toEqual([true, true]);
     for (const a of worth) for (const b of worth) if (a.size === b.size && a.balance > b.balance) expect(a.term).toBeGreaterThanOrEqual(b.term);
     expectNoSeedFailures(collectSeedFailures(TOWNS, (town) => expect(goodsTermOf({ ...town, crises: ['under_siege'] })).toBeCloseTo(goodsTermOf(town), 9)), 'places');

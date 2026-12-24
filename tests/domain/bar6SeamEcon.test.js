@@ -11,7 +11,8 @@
  */
 import { beforeAll, describe, expect, test } from 'vitest';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
-import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { birthConfigWith } from '../helpers/bornUnderLawBefore.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { chainOutputsShown, exportsAsPrinted, harvestScarceHere, localProductionAsPrinted } from '../../src/domain/display/tradeListDisplay.js';
 import { incomeDependenceOf, rowStoppedBy, stoppingCrisesOf } from '../../src/domain/display/crisisStoppedRow.js';
@@ -21,19 +22,22 @@ import { generateEconomicViability } from '../../src/generators/economy/viabilit
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 import { expectAbsentWithAnchor, expectPresentThenAbsent } from '../helpers/anchoredNegatives.js';
 
+/** The settlements of the law before (2026-12-24): each was picked for a line that the new law tells of other settlements. */
+const bornWith = birthConfigWith(['r2r-metropolis-69']);
+
 const SIZE = '(thorp|hamlet|village|town|city|metropolis)';
 const dials = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 /** seedcfg.mjs's r2r-, r2s- and bar0- arms, verbatim in shape. @param {string} seed */
 const born = (seed) => {
   let m = new RegExp(`^r2r-${SIZE}-\\d+$`).exec(seed);
-  if (m) return generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...dials, settType: m[1] }), null, { seed, customContent: {} });
+  if (m) return generateSettlementPipeline(bornWith({ ...DEFAULT_CONFIG, ...dials, settType: m[1] }, seed), null, { seed, customContent: {} });
   m = new RegExp(`^r2s-(\\w+)-${SIZE}-\\d+$`).exec(seed);
-  if (m) return generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...dials, selectedStresses: [m[1]], selectedStressesRandom: false, settType: m[2] }), null, { seed, customContent: {} });
+  if (m) return generateSettlementPipeline(bornWith({ ...DEFAULT_CONFIG, ...dials, selectedStresses: [m[1]], selectedStressesRandom: false, settType: m[2] }, seed), null, { seed, customContent: {} });
   m = new RegExp(`^bar0-${SIZE}-([a-z_+]+)-([a-z_]+)-\\d+$`).exec(seed);
   if (!m) throw new Error(`no shape for ${seed}`);
   const st = m[2] === 'calm' ? [] : m[2].split('+');
   const route = m[3] === 'rand' ? {} : { tradeRouteAccess: m[3] };
-  return generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...route, settType: m[1], selectedStressesRandom: false, selectedStresses: st, _randomizePriorities: true }), null, { seed, customContent: {} });
+  return generateSettlementPipeline(bornWith({ ...DEFAULT_CONFIG, ...route, settType: m[1], selectedStressesRandom: false, selectedStresses: st, _randomizePriorities: true }, seed), null, { seed, customContent: {} });
 };
 /** @type {Map<string, any>} */
 const towns = new Map();

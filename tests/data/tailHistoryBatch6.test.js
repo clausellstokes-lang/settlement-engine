@@ -29,7 +29,7 @@ import { textOf } from '../../src/domain/facts/textOf.js';
 import { FISH_TAKEN_HERE } from '../../src/domain/facts/tradeAtWork.js';
 
 /** The settlements of the law before (2026-12-24): each was picked for a line that the new law tells of other settlements. */
-const bornWith = birthConfigWith(['r2r-town-157']);
+const bornWith = birthConfigWith(['r2r-town-157', 'r2s-under_siege-metropolis-33']);
 
 const dials = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 

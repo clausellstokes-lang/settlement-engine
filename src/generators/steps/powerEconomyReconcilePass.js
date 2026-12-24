@@ -16,7 +16,7 @@
  * government's name, and no step after it asks again. Before the roll the past is asked for (the same events the history
  * prints), and handed on as `ctx.past`. After it the house that fits the government may take another's place; the economy is
  * then worked out once more on its own stream, and the shares and the legitimacy projected over it with the seat HELD: the
- * way is not rolled again.
+ * way is not rolled again. A house takes another's place at the birth alone, never where a saved settlement is worked over.
  */
 
 import { chooseOrPin, registerStep } from '../pipeline.js';
@@ -90,8 +90,9 @@ function governTheBirth(ctx, pins) {
       return decideTheSeat({ told, tier, seed, config, institutions, economicState: ctx.economicState, crisis, past: past.reasons });
     },
   });
-  // a HELD power structure decided nothing here: no past was asked for and no house gives way; and HELD houses are the maker's: none is swapped
-  const housesHeld = chooseOrPin(pins, 'institutions', () => null) !== null;
+  // a HELD power structure decided nothing here: no past was asked for and no house gives way; and HELD houses are the maker's: none is swapped.
+  // A saved settlement worked over for a change holds its own (`_housesAreTheRecords`, domain/townEdit/houseWorking.js): the swap is the birth's alone
+  const housesHeld = ctx._housesAreTheRecords === true || chooseOrPin(pins, 'institutions', () => null) !== null;
   const decision = past && !housesHeld ? decisionOf(ctx.powerStructure) : null;
   const swap = decision ? fitTheHouse(institutions, decision, tier, ({ category, name }) => {
     const row = /** @type {any} */ (institutionalCatalog)[tier]?.[category]?.[name];

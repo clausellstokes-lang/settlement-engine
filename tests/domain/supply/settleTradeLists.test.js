@@ -59,6 +59,23 @@ describe('by hand', () => {
     expect(settled([], imports, accountOf({}), own).imports).toEqual(imports);
     expect(settled(['Salt', 'Books', 'Paper'], imports, accountOf({ salt: over(3), paper: over(3) }), own)).toEqual({ exports: ['Salt', 'Paper'], imports: [] });
   });
+  it('a place that feeds itself buys no grain on the road once its lists are settled; what a power wants, and a good of grain and something else, stay', () => {
+    const imports = ['Grain (a little, beside its own harvest)', 'Bulk grain (local grain fields depleted)', 'Salt'], account = accountOf({ salt: lacking(5) });
+    expect(settled([], imports, account).imports).toEqual(imports);
+    expect(settled([], imports, account, { feedsItself: true }).imports).toEqual(['Salt']);
+    expect(settled([], imports, account, { feedsItself: true, fill: false }).imports).toEqual(imports);
+    expect(settled([], ['Grain', 'Salted beef and grain'], account, { feedsItself: true, wanted: (/** @type {string} */ l) => l === 'Grain' }).imports).toEqual(['Grain', 'Salted beef and grain', 'Salt']);
+  });
+  it('a rich place from a town up buys luxuries, once, and not where the maker struck them out', () => {
+    const luxuries = 'Luxury textiles and exotic goods', rich = { rich: true };
+    expect(settled([], [], accountOf({}), rich).imports).toEqual([luxuries]);
+    expect(settled([], [], accountOf({})).imports).toEqual([]);
+    expect(settled([], [], accountOf({}, { size: 2 }), rich).imports).toEqual([]);
+    expect(settled([], [], accountOf({}, { open: 0 }), rich).imports).toEqual([]);
+    expect(settled([], ['Fine furs and pelts'], accountOf({}), rich).imports).toEqual(['Fine furs and pelts']);
+    expect(settled([], [], accountOf({}), { ...rich, struck: [luxuries] }).imports).toEqual([]);
+    expect(settled([], [], accountOf({}), { ...rich, fill: false }).imports).toEqual([]);
+  });
   it('nothing joins where a later step still adds to the lists', () => {
     expect(settled(['Rope'], [], accountOf({ wool: over(3), salt: lacking(5) }), { fill: false })).toEqual({ exports: [], imports: [] });
   });

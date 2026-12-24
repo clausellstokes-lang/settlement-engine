@@ -2,9 +2,11 @@
  * domain/supply/settleTradeLists.js: WHAT A SETTLEMENT SELLS AND BUYS, SETTLED BY ITS ACCOUNT OF GOODS, so that no list says otherwise than a price
  * or a mark does.
  *   a line sold     stays where something of one of its wares is left over that isn't dear here; grain, where the food record offers a surplus
- *   a line bought   stays where one of its wares is lacking and none of them is sold; grain stays as the food record has it
+ *   a line bought   stays where one of its wares is lacking and none of them is sold; grain stays as the food record has it, and leaves at the end
+ *                   where the place grows nearly all it eats: the little that is lacking comes in carts from the country around
  *   what is missing joins the end, the biggest first, up to the usual length of a list for the size, never a ware the other list names nor a
  *                   second word for one good
+ *   a luxury        joins what a town or a bigger place buys where it is Prosperous or better
  * Never touched: goods that only pass through, services, a line whose words name no ware, luxuries that are bought, and what the maker put there. A line
  * bought that names its cause, or that a power wants, leaves only where its ware is sold. What the maker struck out doesn't join. A place without a road keeps its lists, but for what is dear in it.
  *
@@ -23,9 +25,9 @@ import { goodsOfListName } from './listNameGoods.js';
 
 /** @typedef {import('./goodsAccount.js').GoodsAccount} GoodsAccount */
 /** @typedef {{ exports: ReadonlyArray<string>, imports: ReadonlyArray<string> }} TradeLists */
-/** @typedef {{ sold?: (label: string) => boolean, bought?: (label: string) => boolean, wanted?: (label: string) => boolean, unmade?: (label: string) => boolean, struck?: ReadonlyArray<string>, idle?: ReadonlyArray<string>, fill?: boolean }} MakersOwn the lines that stay whatever the account says, those a power wants, and the names that never join; `fill` false:
+/** @typedef {{ sold?: (label: string) => boolean, bought?: (label: string) => boolean, wanted?: (label: string) => boolean, unmade?: (label: string) => boolean, struck?: ReadonlyArray<string>, idle?: ReadonlyArray<string>, fill?: boolean, rich?: boolean, feedsItself?: boolean }} MakersOwn the lines that stay whatever the account says, those a power wants, and the names that never join; `fill` false:
  *   nothing joins yet, since a later step still adds to the lists; unmade: only a line that has stopped makes it, so it isn't sold; idle: the wares of a ground nobody
- *   digs, which nobody starts to sell */
+ *   digs, which nobody starts to sell; rich: its prosperity is one of the two highest words; feedsItself: it grows nearly all it eats */
 
 /** Goods that only pass through. */
 const PASSES = /transit/i;
@@ -33,13 +35,15 @@ const PASSES = /transit/i;
 const CAUSE_NAMED = /\(local [^)]+\)/i;
 /** Luxuries: they are bought because somebody can pay, not because something is lacking. */
 const LUXURY = /luxury|silk|spice|exotic|wine|furs and pelts|fine furs|olive|aromatic/i;
+/** What a place with coin to spare buys, beside what it lacks: the words a city's own list has for it (generators/computeActiveChains.js). */
+const LUXURIES = 'Luxury textiles and exotic goods';
 /** What a ware is called where it joins a list, if not by its own name. */
 const JOINS_AS = Object.freeze({ grain: 'Grain surplus', wool: 'Raw wool', dates: 'Dates and fruit' });
 /** From this step on a ware is dear, and nobody sells it out of the place. */
 const DEAR = priceRankOf('half_more');
 
 /** The wares a line names; none: it is a service, or its words name no ware. @param {string} label @returns {string[]} */
-const waresOfLabel = (label) => [...new Set((goodsOfListName(label) || []).flatMap((good) => WARE_OF_GOOD.get(good) ?? []))];
+export const waresOfLabel = (label) => [...new Set((goodsOfListName(label) || []).flatMap((good) => WARE_OF_GOOD.get(good) ?? []))];
 
 /**
  * The wares that only a mine or quarry nobody works gives here: the page says "No one here works the stone", so no stone starts to be sold.
@@ -83,10 +87,12 @@ export function settleTradeLists({ exports, imports }, { goods, plan }, own = {}
     if (!wares.length || own.bought?.(label)) return true;
     if (!road) return true;
     if (wares.some((w) => sold.has(w))) return false;
+    if (own.feedsItself && own.fill !== false && wares.every((w) => w === 'grain') && !own.wanted?.(label)) return false;
     return (CAUSE_NAMED.test(label) || own.wanted?.(label) || wares.some(lacksOf)) && names(bought, wares);
   });
   if (!road || own.fill === false) return { exports: kept, imports: brought };
 
+  if (own.rich && plan.size >= NUM.luxuriesFrom && !brought.some((label) => LUXURY.test(label)) && !own.unmade?.(LUXURIES) && !(own.struck || []).some((label) => LUXURY.test(label))) brought.push(LUXURIES);
   const struck = new Set((own.struck || []).flatMap(waresOfLabel));
   /** The list, or what was struck out, has a word for this good already ("Coal and fuel" for firewood). */
   const said = (/** @type {ReadonlyArray<string>} */ words, /** @type {string} */ name) => subsumeTradeGoods([...words, name]).length === subsumeTradeGoods([...words]).length;

@@ -31,6 +31,7 @@
  * no randomness, no clock, no write.
  * @enforced-by tests/generators/faultsNeed.test.js
  */
+import { goodsMarked } from './accountMarks.js';
 import { FAMILY_WORDS, familiesOf, meets, wordsOf } from './criticalImportBroughtIn.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { idOfHouse, impliedGroundsOf, ventureOnPage } from './supplyStory.js'; // NEED-ATOM: two more of its names (no new module)
@@ -191,14 +192,17 @@ function dealtInHere(record, gaps, critical, eco) {
   const rows = Array.isArray(av) ? av : av && typeof av === 'object' ? Object.values(av).flat() : [];
   if (!rows.length) return [];
   const live = new Set(liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (record)).map((i) => String(i?.name ?? '')).filter(Boolean));
-  const ventureFamily = fold(ventureOnPage(/** @type {Parameters<typeof ventureOnPage>[0]} */ (record))?.family);
+  const venture = ventureOnPage(/** @type {Parameters<typeof ventureOnPage>[0]} */ (record));
+  const ventureFamily = fold(venture?.family);
+  const told = goodsMarked(record, ['stopped', 'short'], venture?.name); // where an account of goods is kept, its marks are the houses that are short, and a failed venture's own row
   const short = /** @type {Array<{ kind?: unknown, chain?: unknown, institution?: unknown }>} */ (gaps)
-    .filter((g) => g && g.kind !== 'imported' && typeof g.chain === 'string' && live.has(String(g.institution ?? '')))
+    .filter((g) => g && g.kind !== 'imported' && typeof g.chain === 'string' && live.has(String(g.institution ?? '')) && (!told || g.institution === venture?.name))
     .map((g) => String(g.chain).replace(/_/g, ' '));
+  if (told) short.push(...told);
   const gapped = new Set(gaps.map((g) => String(/** @type {{ institution?: unknown } | null} */ (g)?.institution ?? '')).filter(Boolean));
   for (const inst of liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (record))) {
     const name = typeof inst?.name === 'string' ? inst.name : '';
-    if (!name || isCustom(inst) || gapped.has(name)) continue;
+    if (told || !name || isCustom(inst) || gapped.has(name)) continue;
     const id = idOfHouse(inst);
     const good = Object.prototype.hasOwnProperty.call(HOUSE_STOCK_COPY, id) ? HOUSE_STOCK_COPY[id] : '';
     if (good && critical.some((c) => wholeTokens(c, good)) && !stockHad(record, eco, good)) short.push(good);
@@ -278,7 +282,7 @@ export function needListOf(record) {
   const arriving = keptOnImports(primary, r, eco.primaryExports);
   const made = madeHere(r, eco);
   const gaps = arr(res?.gaps);
-  const gapGoods = importedByGapRow(gaps);
+  const gapGoods = goodsMarked(r, ['bought']) ?? importedByGapRow(gaps);
   const dealt = dealtInHere(r, gaps, critical, eco);
   const own = ownCommodities(r, eco);
   return keptOnImports(terrain, r, eco.primaryExports).filter((x) => !fromTrade.has(x)

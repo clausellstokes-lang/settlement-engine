@@ -20,6 +20,8 @@ import { createPRNG } from '../../src/kernel/prng.js';
 import { clearActiveRng, setActiveRng } from '../../src/kernel/rngContext.js';
 import { factsOf } from '../../src/domain/facts/factsOf.js';
 import { birthConfigWith } from '../helpers/bornUnderLawBefore.js';
+import { HOUSE_TRADE_INPUT } from '../../src/data/crisisDependence.js';
+import { idOfHouse } from '../../src/domain/facts/supplyStory.js';
 // RE-KEYED 2026-12-23 (RUN 14; the forge's figures were set for the opening, and every seed deals another settlement): r2r-hamlet-12 -> 81, the lowest whose arrival draws the saws' rasp line on the named stream (81 137 306 of 400); the four plain cloth lines are reached by two named towns beside the census's (below)
 
 const SIZES = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
@@ -59,6 +61,10 @@ const stringsOf = (v, out = []) => {
 // BAR4-SCENES-2 (2026-11-16, the chair's ruling HW1): EMPTY. The 16 towns of the 720 the remainder read after the join (and 11 of the
 // fresh 300) are cured: the scene's lines declare `trade at work: <trade>` (`facts/tradeAtWork.js`, on the one fact the page's mark
 // reads, `houseInputAtHand.js :: housesShortOf`) and the siege or the famine where the page marks a house stopped or scarce.
+/** The marks of a settlement's account with these houses in this state instead; undefined where it keeps none. @param {any} town @param {(name: string) => boolean} of @param {string} state @param {string} ware */
+const marked = (town, of, state, ware) => (town.economicState?.supplyMarks
+  ? [...town.economicState.supplyMarks.filter((/** @type {any} */ m) => !of(m.house)), ...town.institutions.filter((/** @type {any} */ i) => of(i.name)).map((/** @type {any} */ i) => ({ house: i.name, state, wares: [ware] }))]
+  : undefined);
 const HOUSE_AT_WORK_LEFT = Object.freeze(/** @type {string[]} */ ([]));
 
 /** @type {Map<string, { town: any, lines: string[] }>} */
@@ -153,6 +159,8 @@ describe('kind A1: no arrival or overview line shows what the town\'s present st
     const stripped = { ...b.town, config: { ...b.town.config, nearbyResources: [], nearbyResourcesNative: [], nearbyResourcesState: {} },
       economicState: { ...b.town.economicState, primaryImports: [], necessityImports: [], localProduction: [] },
       institutions: b.town.institutions.map((/** @type {any} */ i) => (/woodcutter/i.test(String(i?.name)) ? { ...i, _worldPulseInactive: true } : i)) };
+    // where an account of goods is kept, its marks say it of the houses that work timber
+    stripped.economicState.supplyMarks = marked(b.town, (/** @type {string} */ name) => /** @type {Record<string, string>} */ (HOUSE_TRADE_INPUT)[idOfHouse({ name })] === 'timber', 'stopped', 'timber');
     expect(factsOf(b.town).timberReachesSawmill).toBe(true);
     expect(factsOf(stripped).timberReachesSawmill).toBe(false);
     const before = scene(b.town); const after = scene(stripped);
@@ -208,7 +216,9 @@ describe('kind A1: no arrival or overview line shows what the town\'s present st
           const key2 = Object.keys(CHAIN_RAW_INPUT).find((k) => houseInputAtHand(base, k, h, { rawResource: CHAIN_RAW_INPUT[k] }) === 'missing');
           return key2 ? { chain: CHAIN_RAW_INPUT[key2], institution: h.name, kind: 'missing', impact: `${h.name} exists but lacks access to ${CHAIN_RAW_INPUT[key2]}`, severity: 'high' } : null;
         }).filter(Boolean);
-        return { ...base, resourceAnalysis: { ...base.resourceAnalysis, gaps: [...(base.resourceAnalysis?.gaps || []), ...gaps] } };
+        const short = houses.map((/** @type {any} */ h) => h.name);
+        return { ...base, economicState: { ...base.economicState, supplyMarks: marked(base, (/** @type {string} */ name) => short.includes(name), 'short', 'bar_iron') },
+          resourceAnalysis: { ...base.resourceAnalysis, gaps: [...(base.resourceAnalysis?.gaps || []), ...gaps] } };
       };
       const gappedTown = gapped(town);
       if (factsOf(gappedTown).tradeAtWork(key) === false) return gappedTown;
@@ -231,7 +241,9 @@ describe('kind A1: no arrival or overview line shows what the town\'s present st
         // BAR8-SCENES (2026-11-17, BR23 (1); re-keyed by identity): a twin that itself NEEDS the trade at work is the twin of another
         // state (the small working quarry: a thorp's or a hamlet's tier), never of the trade short; its reach is held by
         // `tests/generators/bar8Scenes.test.js`
-        : atoms.some((/** @type {string} */ a) => a.startsWith('trade at work')) && !(t.excludes || []).includes('enchanting') && !(t.needs || []).some((/** @type {string} */ a) => a.startsWith('trade at work')) && trade ? 'short' : null;
+        // A twin that NEEDS a failed source is that state's own, not the trade's (the half empty pens where the herds failed)
+        // One that EXCLUDES the market its original needs is the twin of a place with no market: no such place draws both (the herbs by a doorway)
+        : atoms.some((/** @type {string} */ a) => a.startsWith('trade at work')) && !['enchanting', 'market'].some((a) => (t.excludes || []).includes(a)) && !(t.needs || []).some((/** @type {string} */ a) => /^(trade at work|failed)\b/.test(a)) && trade ? 'short' : null;
       return state && (state !== 'siege' || sense.key === 'horses') ? { key: sense.key, trade: trade || sense.key, sense, field, pool: sense[field], original, twin: t, state } : null;
     }))).filter(Boolean);
     expect(twins.length, 'the twins of the trades at work').toBeGreaterThan(20);
@@ -243,7 +255,8 @@ describe('kind A1: no arrival or overview line shows what the town\'s present st
     const atWork = (/** @type {any} */ town, /** @type {string} */ key) => {
       const words = wordsOf(key);
       const of = (/** @type {any} */ g) => words.some((/** @type {string} */ w) => atStart(w, String(g?.institution).toLowerCase()));
-      return { ...town, config: { ...town.config, nearbyResourcesDepleted: [] }, resourceAnalysis: { ...town.resourceAnalysis, gaps: (town.resourceAnalysis?.gaps || []).filter((/** @type {any} */ g) => !of(g)) } };
+      const economicState = { ...town.economicState, supplyMarks: town.economicState.supplyMarks?.filter((/** @type {any} */ m) => !of({ institution: m.house })) };
+      return { ...town, economicState, config: { ...town.config, nearbyResourcesDepleted: [] }, resourceAnalysis: { ...town.resourceAnalysis, gaps: (town.resourceAnalysis?.gaps || []).filter((/** @type {any} */ g) => !of(g)) } };
     };
     const speaks = (/** @type {any[]} */ pool, /** @type {any} */ town, /** @type {string} */ scene0) => pool.some((l) => l && scene0.includes(String((typeof l === 'function' ? l : l.text)(town.name))));
     /** a town whose trade words are struck from its exports and income: its sense then speaks from the `lines` pool (`chooseSense`) */
