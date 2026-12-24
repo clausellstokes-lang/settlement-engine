@@ -196,6 +196,9 @@ export const GOODS_NUMBERS = frozen({
   askedByAll: 3,
   /** The least of a service that is left where what it can't do without is missing. */
   leastWork: .01,
+  /** What an institution asks for: with less than this part of it there it is stopped, with less than the next it is short; and where at
+   * least this part of what is there came from outside, it depends on trade. A mark names so many wares at most. */
+  gone: .1, scant: .75, fromOutside: .5, waresNamed: 3,
 });
 
 /** The institutions of trade by magic, by catalogue id. */
@@ -203,6 +206,9 @@ export const MAGIC_TRADE = frozen({ airship_docking_high_magic: true, planar_tra
 
 /** The institutions that bring goods in past a closed road, by catalogue id. */
 export const SMUGGLERS = frozen({ smuggling_network: true, smuggling_operation: true, smuggling_waypoint: true, underground_network: true, underground_city: true });
+
+/** The institutions that stand for many crafts together: no single ware stops them. By catalogue id. */
+export const MANY_CRAFTS = frozen({ craft_guilds_30_80: true, craft_guilds_100_150: true, luxury_goods_quarter: true, dungeon_delving_supply_district: true });
 
 /** The grounds that give only what is dug out of them. */
 export const DUG_GROUNDS = frozen({ iron_deposits: true, coal_deposits: true, stone_quarry: true, gemstone_deposits: true, precious_metals: true, salt_flats: true, desert_salt: true, glass_sand: true });

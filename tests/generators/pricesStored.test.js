@@ -1,7 +1,7 @@
 /**
- * tests/generators/pricesStored.test.js: WHAT A FORGED SETTLEMENT STORES OF ITS PRICES (domain/supply/settlePrices.js, laid at the end of
+ * tests/generators/pricesStored.test.js: WHAT A FORGED SETTLEMENT STORES OF ITS PRICES AND ITS WANTS (domain/supply/settlePrices.js, laid at the end of
  * `generateNarratives`). In the shape of display/priceWords.js; the same as the account of the finished settlement gives; and nothing of
- * it in a settlement of an older law, which is otherwise the same place. A change of a finished settlement works them anew.
+ * it in a settlement of an older law, which is the same place otherwise, but for what reads a line's status. A change of a finished settlement works them anew.
  */
 import { describe, expect, it } from 'vitest';
 import { DERIVED_OFFERS } from '../../src/data/townOffers.js';
@@ -10,6 +10,7 @@ import { loadLivingContentRoster } from '../../src/domain/content/livingContentS
 import { birthConfig } from '../../src/domain/density/densityCreateBoundary.js';
 import { isPriceStep, NO_PRICE } from '../../src/domain/display/priceWords.js';
 import { FORTUNE_LAW_CONFIG_KEY, hasGoodsAccount, SIZE_RELATIVE_FORTUNE_LAW_VERSION } from '../../src/domain/fortune/fortuneLaw.js';
+import { institutionMatchesProcessor } from '../../src/domain/institutions/processorMatch.js';
 import { settlePrices } from '../../src/domain/supply/settlePrices.js';
 import { takeUnits, workTown } from '../../src/domain/townEdit/houseWorking.js';
 import { generateFoodSecurity } from '../../src/generators/foodGenerator.js';
@@ -28,16 +29,15 @@ const crisis = (/** @type {string} */ type) => ({ selectedStresses: [type], stre
 /** What a record says of prices. @param {Town} town */
 const told = (town) => ({
   rows: Object.values(town.availableServices).flat().map((/** @type {any} */ r) => [r.name, r.institution, r.price]),
-  wares: town.economicState.priceSteps, offers: town.economicState.offerSteps,
+  wares: town.economicState.priceSteps, offers: town.economicState.offerSteps, marks: town.economicState.supplyMarks,
+  lines: town.economicState.activeChains.map((/** @type {any} */ c) => [c.chainId, c.status, c.supply]),
 });
-/** The same town without a word of its prices. @param {Town} town */
-function without(town) {
-  const s = structuredClone(town);
-  for (const rows of Object.values(s.availableServices)) for (const row of /** @type {any[]} */ (rows)) delete row.price;
-  delete s.economicState.priceSteps; delete s.economicState.offerSteps;
-  for (const bag of [s.config, s._config]) if (bag) delete bag[FORTUNE_LAW_CONFIG_KEY];
-  return s;
-}
+/** What the account doesn't touch. @param {Town} town */
+const rest = (town) => ({
+  name: town.name, population: town.population, food: town.economicState.foodSecurity,
+  people: town.npcs.map((/** @type {any} */ n) => [n.name, n.role]), houses: town.institutions,
+  services: Object.values(town.availableServices).flat().map((/** @type {any} */ { price: _, ...row }) => row),
+});
 await loadLivingContentRoster();
 const TOWNS = [...TIER_ORDER.map((tier, i) => forged(tier, `prices-${i}`)), forged('town', 'prices-siege', crisis('under_siege')), forged('city', 'prices-famine', crisis('famine'))];
 
@@ -58,6 +58,26 @@ describe('what a settlement stores of its prices', () => {
     expect(priced, 'positive control').toBeGreaterThan(20);
   });
 
+  it('what an institution lacks: a row only for one that is here, and no line of supply that says otherwise', () => {
+    const worse = ['bought', 'short', 'stopped'];
+    let lines = 0;
+    for (const town of TOWNS) {
+      const marks = new Map(town.economicState.supplyMarks.map((/** @type {any} */ m) => [m.house, m]));
+      expect(marks.size).toBe(town.economicState.supplyMarks.length);
+      for (const house of marks.keys()) expect(town.institutions.some((/** @type {any} */ h) => h.name === house), house).toBe(true);
+      for (const chain of town.economicState.activeChains) {
+        if (!chain.supply) { expect(['impaired', 'vulnerable']).not.toContain(chain.status); continue; }
+        lines += 1;
+        // A line that magic holds up keeps that status: it is how the account knows what its ground gives.
+        if (chain.status !== 'magically_sustained') expect(chain.status).toBe(chain.supply.state === 'bought' ? 'vulnerable' : 'impaired');
+        // One of those who work the line lacks at least as much.
+        const own = town.institutions.filter((/** @type {any} */ h) => chain.processingInstitutions.some((/** @type {string} */ p) => institutionMatchesProcessor(h, p))).map((/** @type {any} */ h) => marks.get(h.name)).filter(Boolean);
+        expect(Math.max(...own.map(({ state }) => worse.indexOf(state))), chain.chainId).toBeGreaterThanOrEqual(worse.indexOf(chain.supply.state));
+      }
+    }
+    expect(lines, 'positive control').toBeGreaterThan(3);
+  });
+
   it('they are what the account of the finished settlement gives', () => {
     for (const town of TOWNS) {
       const again = structuredClone(town);
@@ -67,12 +87,14 @@ describe('what a settlement stores of its prices', () => {
     }
   });
 
-  it('a settlement of the law before stores none, and is the same place', () => {
+  it('a settlement of the law before stores none, and is the same place with the same people', () => {
     expectNoSeedFailures(collectSeedFailures(/** @type {const} */ ([['village', 'prices-2', {}], ['town', 'prices-siege', crisis('under_siege')]]), ([tier, seed, more]) => {
       const old = forged(tier, seed, more, SIZE_RELATIVE_FORTUNE_LAW_VERSION);
       expect(told(old).rows.every(([, , price]) => price === undefined)).toBe(true);
-      expect([old.economicState.priceSteps, old.economicState.offerSteps]).toEqual([undefined, undefined]);
-      expect(without(old)).toEqual(without(TOWNS.find((t) => t._seed === seed)));
+      const { priceSteps, offerSteps, supplyMarks, activeChains } = old.economicState;
+      expect([priceSteps, offerSteps, supplyMarks]).toEqual([undefined, undefined, undefined]);
+      expect(activeChains.some((/** @type {any} */ c) => 'supply' in c)).toBe(false);
+      expect(rest(old)).toEqual(rest(TOWNS.find((t) => t._seed === seed)));
     }), 'a settlement of the law before');
   });
 });

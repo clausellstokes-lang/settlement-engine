@@ -175,10 +175,14 @@ export function workGoods(plan) {
     let part = 1; // of the work that the inputs allow
     let dearer = 0; // what the brought part of the inputs adds to the price of what is made
     inputs[w] = [];
+    /** Mills and bakers do only the work the harvest allows; their lines say what they would ask for in a good year. */
+    const gets = GOODS_TABLE[w].crop ? plan.grainFor(w) : 1;
     for (const { any, share, grain: ofGrain, parts } of lines[w]) {
       if (ofGrain) {
-        const whole = grain.local + grain.brought;
-        dearer += share * (grain.brought / (whole || 1)) * (carriage / usualOf('grain') - 1);
+        const from = grain.brought / (grain.local + grain.brought || 1);
+        dearer += share * from * (carriage / usualOf('grain') - 1);
+        const asked = share * (gets > NOTHING ? work[w] / gets : wish[w]);
+        if (asked > NOTHING) inputs[w].push({ any, share, parts: [{ ware: 'grain', asked, there: asked * gets, brought: asked * gets * from }] });
         continue;
       }
       const amount = work[w] * share;
@@ -191,7 +195,7 @@ export function workGoods(plan) {
         const brought = there * goods[i].from;
         got += there;
         extra += brought * (carriage / usualOf(i) - 1);
-        line.push({ ware: i, asked, there, brought });
+        line.push({ ware: i, asked: GOODS_TABLE[i].crop ? asked / gets : asked, there, brought });
       }
       // What is still missing is taken from any other ware that serves and that nobody asked for.
       for (const i of any) {

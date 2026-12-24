@@ -708,7 +708,7 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
     return outputs.length === (chain.outputs || []).length
       ? chain
       : { ...chain, outputs };
-  }).filter(chain => generationWorldLaw.allowsGeneratedContent(chain.label));
+  }).filter(chain => generationWorldLaw.allowsGeneratedContent(chain.label)); if (hasGoodsAccount(config)) lineSupplyAtSeam({ tier, institutions, roster: drawnRoster, config: { ...config, tradeRouteAccess: tradeRoute }, foodSecurity: _foodSec, activeChains: activeChainsList }); // what each line lacks, by the account of goods
   const chainStresses = (config.stressTypes || []).concat(config.intendedStressTypes || []);
   const chainExports = deriveExportsFromChains(
     activeChainsList,
@@ -886,7 +886,7 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
 import { speakTierNoun } from '../../domain/display/stateProse/stateProseKernel.js'; import { tierNounFor } from '../../domain/display/stateProse/weaveBlock.js'; // at the END on purpose: this file's writes are cited by LINE; the Gate Tolls line speaks the tier noun (lane TIER-NOUN-POOLS, tests/generators/tierNounPoolDraws.test.js)
 import { buildPrimaryTradeLists, dropLuxuryWhereNoCoin, keepServicesKnownAbroad, sayHowLittleGrain } from './primaryTradeLists.js'; // at the END for the same reason: the pre-chain trade lists, extracted for the cohesion ceiling (LANDING-3)
 import { excludedHere, seatForcedExports } from './forcedExports.js'; // at the END for the same reason
-import { keepOf, boughtShare } from '../../domain/facts/keep.js';
+import { keepOf, boughtShare } from '../../domain/facts/keep.js'; import { hasGoodsAccount } from '../../domain/fortune/fortuneLaw.js'; import { lineSupplyAtSeam } from './goodsAtSeam.js';
 import { goodsOnlyRefusedChainsMake } from '../../domain/chainYield.js'; // at the END for the same reason: COHERENCE-AGREE-6 (F2), the export bonus asks the one predicate
 
 // UPKEEP-12 (#115, the chair's step 3): an income line that names a house reads the roster. The Arcane Industry gate

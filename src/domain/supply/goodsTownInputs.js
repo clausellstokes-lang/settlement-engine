@@ -40,14 +40,15 @@ import { chainMagicallySustained } from '../magicReliance.js';
  * @typedef {'sound' | 'rich' | 'half' | 'spent'} GroundState
  * @typedef {keyof typeof NUM.roads} Road
  * @typedef {{ need: number, grown: number, carried: number, magic: number, surplus: boolean }} TownFood in any one unit
- * @typedef {{ size: number, houses: Array<{ id: string, name: string }>, grounds: Record<string, GroundState>, road: Road, siegeRoad: Road,
+ * A house's `name` is the catalogue's; `shown` is the one it has on the roster.
+ * @typedef {{ size: number, houses: Array<{ id: string, name: string, shown?: string }>, grounds: Record<string, GroundState>, road: Road, siegeRoad: Road,
  *   food: TownFood, quietFood: TownFood, crises: string[], direction: string | null }} GoodsTown
  * @typedef {{ any: ReadonlyArray<string>, amount: number, first?: boolean, house: string }} Ask first: before every other use of these wares
  * @typedef {{ local: number, brought: number, over: number }} GrainShare parts of the need for grain
  * @typedef {Record<string, number>} Points a ware to its points
  * @typedef {{ size: number, crises: string[], direction: string | null, open: number, carriage: number, people: Points, home: Points, usual: Points,
  *   asks: Ask[], makes: Points, toOrder: Points, makers: Record<string, Array<{ house: string, points: number }>>, land: Points, thin: Points,
- *   grain: GrainShare, surplus: boolean, mostWork: (ware: string, need: number) => number, arrives: (ware: string) => number,
+ *   grain: GrainShare, surplus: boolean, mostWork: (ware: string, need: number) => number, grainFor: (ware: string) => number, arrives: (ware: string) => number,
  *   smuggled: number, store: number, kinds: Points }} GoodsPlan
  */
 
@@ -211,7 +212,7 @@ export function goodsTownOf(record, quietFood) {
     const shown = String(row.name ?? '');
     const byName = catalogIdForName(shown);
     const id = (typeof row.catalogId === 'string' && row.catalogId) || byName;
-    if (id) houses.push({ id, name: byName === id ? shown : CATALOGUE.get(id)?.name ?? shown });
+    if (id) houses.push({ id, name: byName === id ? shown : CATALOGUE.get(id)?.name ?? shown, shown });
   }
   houses.sort((x, y) => byCode(x.id, y.id) || byCode(x.name, y.name));
 
@@ -355,10 +356,12 @@ export function goodsPlanOf(town, { calm = false } = {}) {
   // Who grinds and brews at home needs the grain for it too.
   home.flour *= milled;
   home.ale *= brewed;
+  /** The part of the grain asked for it that a ware of the harvest gets. @param {string} w */
+  const grainFor = (w) => (w === 'ale' || w === 'malt' ? brewed : milled);
   const push = food.surplus ? Math.min(NUM.harvestPush, Math.max(1, food.grown / food.need)) : 1;
   return {
     size, crises, direction, open: road.fills, carriage: road.carriage, people, home, usual, asks, makes, toOrder, makers, land, thin, grain, surplus: food.surplus,
-    mostWork: (w, need) => (!GOODS_TABLE[w].crop ? Infinity : need * push * (w === 'ale' || w === 'malt' ? brewed : milled)),
+    mostWork: (w, need) => (GOODS_TABLE[w].crop ? need * push * grainFor(w) : Infinity), grainFor,
     arrives: (w) => Math.min(does.arrives(w), carters),
     smuggled: Math.min(NUM.smuggledMost, smuggled), store: siege ? NUM.siegeStore : 0, kinds,
   };

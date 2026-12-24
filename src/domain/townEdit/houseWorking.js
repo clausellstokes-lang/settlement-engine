@@ -248,7 +248,7 @@ export const UNIT_RULES = Object.freeze({
   'economicState.activeChains': 'whole',
   // one working's prices, together (domain/supply/settlePrices.js)
   'economicState.priceSteps': 'whole',
-  'economicState.offerSteps': 'whole',
+  'economicState.offerSteps': 'whole', 'economicState.supplyMarks': 'whole',
   // three whose figures add up among themselves (REMOVING 1): a figure of the record beside one of the working is no sum
   'powerStructure.publicLegitimacy': 'whole',
   'economicState.foodSecurity': 'whole',

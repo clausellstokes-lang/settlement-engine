@@ -1,8 +1,11 @@
 /**
- * domain/supply/settlePrices.js: WHAT A SETTLEMENT STORES OF ITS PRICES (the shape: display/priceWords.js). The account is worked once on
+ * domain/supply/settlePrices.js: WHAT A SETTLEMENT STORES OF ITS PRICES AND ITS WANTS (the shape: display/priceWords.js). The account is worked once on
  * the finished economy, and laid on the record: a step on every service that isn't at its usual price, the wares that aren't, and the
  * steps of the entries a page derives (`data/townOffers.js`), which have no stored row. A step is stored for every institution here that
  * may give a derived entry, since a shared page derives from what it shows and may name another one than the maker's page does.
+ *
+ * From the same account comes what each institution lacks, and what the lines of supply lack for it (supplyMarks.js), so that a mark, a price
+ * and a list can't disagree.
  *
  * A maker's own service has no row in any table and stores nothing: its price is the usual one. Nor does an entry a crisis stops
  * (`data/crisisServices.js`). Whether a page marks a service as stopped is the page's to ask: there it prints no price.
@@ -14,6 +17,7 @@ import { DERIVED_OFFERS } from '../../data/townOffers.js';
 import { goodsAccountOf, priceStepsOf } from './goodsAccount.js';
 import { goodsTownOf } from './goodsTownInputs.js';
 import { storedPriceOf } from './servicePrices.js';
+import { lacksByHouse, settleLineSupply, supplyMarksOf } from './supplyMarks.js';
 
 /** @typedef {import('./goodsAccount.js').GoodsAccount} GoodsAccount */
 /** @typedef {Record<string, any>} Row */
@@ -41,7 +45,8 @@ function offerStepsOf(account, record) {
  * @returns {GoodsAccount}
  */
 export function settlePrices(record, quietFood) {
-  const account = goodsAccountOf(goodsTownOf(record, quietFood));
+  const town = goodsTownOf(record, quietFood);
+  const account = goodsAccountOf(town);
   for (const rows of Object.values(record.availableServices || {})) {
     if (!Array.isArray(rows)) continue;
     rows.forEach((row, i) => {
@@ -53,5 +58,8 @@ export function settlePrices(record, quietFood) {
   }
   record.economicState.priceSteps = priceStepsOf(account);
   record.economicState.offerSteps = offerStepsOf(account, record);
+  const lacks = lacksByHouse(account, town);
+  record.economicState.supplyMarks = supplyMarksOf(lacks, record);
+  settleLineSupply(lacks, record);
   return account;
 }

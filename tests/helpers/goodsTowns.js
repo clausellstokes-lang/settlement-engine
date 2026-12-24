@@ -16,7 +16,7 @@ export function smallWorld({ people = {}, can = {}, land = {}, asks = [], open =
   const none = Object.fromEntries(WARES.map((w) => [w, 0]));
   return {
     size: 0, crises: [], direction: null, open, carriage, people: { ...none, ...people }, home: none, usual: none, asks, makes: can, toOrder: {}, makers: {}, land, thin: {},
-    grain: { local: 1, brought: 0, over: 0 }, surplus: true, mostWork: () => Infinity, arrives: () => 1, smuggled: 0, store: 0, kinds: {},
+    grain: { local: 1, brought: 0, over: 0 }, surplus: true, mostWork: () => Infinity, grainFor: () => 1, arrives: () => 1, smuggled: 0, store: 0, kinds: {},
   };
 }
 

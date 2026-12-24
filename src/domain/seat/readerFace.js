@@ -28,7 +28,7 @@ import { veilCardId, veilCardsOf } from '../display/unseenCaptureIds.js';
 import { deepClone } from '../clone.js';
 import { slugify } from '../../kernel/slugify.js';
 import { governmentNameOf } from './governmentRecord.js';
-import { ruledByTheGrid } from './seatLaw.js'; import { FAITH_SIDE, closedMovesCut, eventsFaced, faithFaced, isTrade, movesUnsaid, shownPowers, tradeNotesBorne } from './crisisMovesUnsaid.js';
+import { ruledByTheGrid } from './seatLaw.js'; import { pricedHousesHere } from './pricedHousesHere.js'; import { FAITH_SIDE, closedMovesCut, eventsFaced, faithFaced, isTrade, movesUnsaid, shownPowers, tradeNotesBorne } from './crisisMovesUnsaid.js';
 
 /** @typedef {Record<string, unknown>} Rec */
 /** @typedef {{ way: string|null, box: string|null, name: string, title: string|null, first: string|null, desc: string|null, modifier: string|null, modifiers: string[], verdicts: unknown }} Folk */
@@ -944,7 +944,7 @@ function keptIds(s) {
  * twin is `_reader_houses_unsaid`. @param {Rec} s @param {Set<string>} names holdersHouses, of the record before its face @returns {Rec}
  */
 function housesUnsaid(s, names) {
-  if (!names.size) return s;
+  if (!names.size) return pricedHousesHere(s);
   const without = (/** @type {unknown} */ list, key = 'name') => (Array.isArray(list) ? list.filter((i) => !names.has(foldCase(str(isRec(i) ? i[key] : i)))) : list);
   const each = (/** @type {unknown} */ rec, /** @type {(v: unknown) => unknown} */ fn) => (isRec(rec) ? Object.fromEntries(Object.entries(rec).map(([k, v]) => [k, fn(v)])) : rec);
   /** @type {(rec: unknown, path: string[], fn: (v: unknown) => unknown) => unknown} */
@@ -954,7 +954,7 @@ function housesUnsaid(s, names) {
     [['availableServices'], (v) => each(v, (l) => without(l, 'institution'))], [['powerStructure', 'crisisMoves'], (v) => { const l = without(v, 'house'); return Array.isArray(l) && !l.length ? undefined : l; }], [['economicState', 'compound', 'inst', 'names'], (v) => without(v)],
     [['economicState', 'safetyProfile', 'compound', 'inst', 'names'], (v) => without(v)],
     [['spatialLayout', 'quarters'], (v) => (Array.isArray(v) ? v.map((q) => (isRec(q) && Array.isArray(q.landmarks) ? { ...q, landmarks: without(q.landmarks) } : q)) : v)]];
-  return /** @type {Rec} */ (cuts.reduce((/** @type {unknown} */ r, [path, fn]) => at(r, path, fn), s));
+  return pricedHousesHere(/** @type {Rec} */ (cuts.reduce((/** @type {unknown} */ r, [path, fn]) => at(r, path, fn), s)));
 }
 
 /**

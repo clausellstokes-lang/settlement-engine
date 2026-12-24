@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { TIER_ORDER } from '../../src/data/constants.js';
 import { catalogIdForName, institutionalCatalog, INSTITUTION_TIERS } from '../../src/data/institutionalCatalog.js';
 import { CRISIS_SERVICES } from '../../src/data/crisisServices.js';
-import { CRISIS_GOODS, DUG_GROUNDS, GOODS_NUMBERS, GOODS_TABLE, MAGIC_TRADE, SERVICE_MIDDLES, SMUGGLERS } from '../../src/data/goodsTable.js';
+import { CRISIS_GOODS, DUG_GROUNDS, GOODS_NUMBERS, GOODS_TABLE, MAGIC_TRADE, MANY_CRAFTS, SERVICE_MIDDLES, SMUGGLERS } from '../../src/data/goodsTable.js';
 import { PRICED_AS, SERVICE_GOODS, SERVICE_INPUTS, SERVICE_INPUTS_BESIDES, SERVICE_SHARES, SERVICE_WORTH } from '../../src/data/serviceInputs.js';
 import { SERVICE_KINDS } from '../../src/data/serviceKinds.js';
 import { CARRIED_KINDS, SUPPLY_GOODS } from '../../src/data/supplyGoods.js';
@@ -49,7 +49,7 @@ describe('goodsTable: the wares', () => {
 
 describe('goodsTable and serviceInputs: every name they use is one the site knows', () => {
   it('institutions', () => {
-    expect([SERVICE_INPUTS, SERVICE_INPUTS_BESIDES, MAGIC_TRADE, SMUGGLERS].flatMap((t) => Object.keys(t)).filter((id) => !HOUSES.has(id))).toEqual([]);
+    expect([SERVICE_INPUTS, SERVICE_INPUTS_BESIDES, MAGIC_TRADE, MANY_CRAFTS, SMUGGLERS].flatMap((t) => Object.keys(t)).filter((id) => !HOUSES.has(id))).toEqual([]);
     expect(Object.keys(MAGIC_TRADE).sort()).toEqual([...MAGICAL_TRADE_IDS].sort());
   });
   it('an institution whose recipe names no good has its own row, and only such a one', () => {
