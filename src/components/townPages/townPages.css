@@ -163,5 +163,8 @@
 .tp-page .tp-namerow > .tp-people { flex: 0 0 9rem; -webkit-appearance: textfield; appearance: textfield; font-variant-numeric: tabular-nums lining-nums; }
 .tp-people::-webkit-inner-spin-button { -webkit-appearance: none; appearance: none; margin: 0; }
 .tp-page[data-town-page='resources'] .tp-names { align-items: start; }
-.tp-names__pair { display: flex; flex-direction: column; align-items: center; min-width: 0; max-width: 100%; }
-.tp-states { display: inline-flex; flex: none; gap: 0.25rem; }
+/* the pair (the chair, 07:20 UTC on 2026-12-24): room between the two and under the name, a seat of one width each, and one outline and one reach, close
+   about the word, whether plain, hovered, black or grey: no ink runs into another and nothing jumps at a press */
+.tp-names__pair { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; min-width: 0; max-width: 100%; }
+.tp-states { display: grid; grid-template-columns: repeat(2, 4.375rem); flex: none; gap: 1rem; --blot-calm-rx: 9px; --blot-calm-ry: -2px; --blot-tight-rx: 9px; --blot-tight-ry: -2px; }
+.tp-states > * { --blot-own-calm: var(--blot-own-tight) !important; }

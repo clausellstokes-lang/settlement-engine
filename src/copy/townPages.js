@@ -233,8 +233,25 @@ export const deletedOnSaveLine = (kind, name) => {
 export const goneAlready = (town) => `This is no longer in ${town}.`;
 /** The people still listed in a power that is gone, one line a power (row 374). @param {string} power @param {number} n */
 export const powerGoneLine = (power, n) => `Still listed in ${power}, a power that is gone: ${n} ${n === 1 ? 'NPC' : 'NPCs'}.`;
-/** A power added or removed (row 395). @param {string} name */
-export const powerLine = (name) => `Power: ${name}`;
+/**
+ * WHAT COMES AND WHAT GOES, EACH KIND SAID ONCE (row 395; the chair, 07:20 UTC on 2026-12-24): institutions, people and crises by their names alone, then
+ * the powers, the exports and the imports, the kind before its first name: "Exports: Cargo barges, Fish oil".
+ */
+const KINDS_SAID = Object.freeze({ power: ['Power', 'Powers'], export: ['Export', 'Exports'], import: ['Import', 'Imports'] });
+/** The names of one kind in their order, the kind said before the first. @param {keyof typeof KINDS_SAID} kind @param {string[]} names @returns {string[]} */
+export const kindSaid = (kind, names) => names.map((name, i) => (i ? name : `${KINDS_SAID[kind][names.length === 1 ? 0 : 1]}: ${name}`));
+/** Where the names that say no kind end. @param {string[]} words @returns {number} */
+export const namesEnd = (words) => { const at = words.findIndex(opensKind); return at < 0 ? words.length : at; };
+const opensKind = (/** @type {string} */ words) => /^(?:Powers?|Exports?|Imports?): /.test(words);
+/** The same words as lines, one a kind; where a name holds a comma of its own, a semicolon parts the names of its line. @param {string[]} words @returns {string[]} */
+export function kindLines(words) {
+  /** @type {string[][]} */
+  const lines = [];
+  for (const word of words) {
+    if (lines.length && !opensKind(word)) lines[lines.length - 1].push(word); else lines.push([word]);
+  }
+  return lines.map((names) => names.join(names.some((name) => name.includes(',')) ? '; ' : ', '));
+}
 /** A person's step in "What changes": the person's name and the part's heading. @param {string} name @param {string} part */
 export const personPartLine = (name, part) => `${name}: ${part}`;
 /** A new person in "What changes": the name and the role. @param {string} name @param {string} role */
@@ -286,7 +303,7 @@ export const notForgedSpoken = (name) => `${name}, not normally here`;
 /** Under "What changes", only while a name in red is chosen (LISTS 1). @param {string} town */
 export const mayStopLine = (town) => `Parts of ${town} may stop adding up.`;
 
-// A good inside a run of names, as a reader would say it (LISTS 1)
+// A good in a sentence of its own under "Left as it was", as a reader would say it (LISTS 1)
 /** @param {string} label an export's printed name @returns {string} */
 export const exportLine = (label) => `${label} as an export`;
 /** @param {string} label an import's printed name @returns {string} */

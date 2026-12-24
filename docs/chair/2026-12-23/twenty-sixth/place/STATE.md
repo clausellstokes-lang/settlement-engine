@@ -1,15 +1,13 @@
 # PLACE: Change settlement, Change resources
 
 ## REPORT
-- Done: the seat order (A, B, C, D), the owner's order 126 (the row of sizes) and the chair's messages of 04:59 and 05:18 UTC; nothing is left.
-- "Change settlement": six sizes to press, each with people drawn for it, its bounds as one sentence, a die, red and no Save outside them. The change carries the size and its people together, in the browser and on the server.
-- The six change pages and a tie's kind: black is what the settlement will have, grey what it had, and it stays. The column holds what the pointer is on, else "What changes" at once. Every name tells.
-- "Change resources" stands in the family's columns; "Left as it was" on both pages names no good that is still made, sold or bought there.
-- The spies' number has not moved (run once more at the end, 9 passed).
-- Gates green: typecheck:ratchet, typecheck:domain:strict, lint. First load: 310 bytes over the cut, the Compendium's data not in it.
-- Every red left is red at the cut too, or by the age of the bundles alone (FOR THE CHAIR).
-- At the join: `npm run build:edge-shared`, then e2e/change-settlement.spec.js (2 cases) and tests/build/engineTownChange, green here on built bundles.
-- For the chair's eye: FOR STRIKING; "A thorpe" where the chair wrote "A thorp".
+- PLACE ENDS 2 (the chair, 07:20 UTC): all four are laid. One line a kind under "Also added" and "Also removed"; the rows of "Change settlement" follow the page; the small pair has air and nothing jumps; the 33 descriptions stand letter for letter.
+- Readers of `desc`: two pages print it; no record and no draw reads it. One reader parses words (resourceTaxonomy.js), and no catalogue description ever reaches it, so I did not stop (list below).
+- 240 settlements forged with the old words and with the new are the same; the spies' number has not moved (9 passed).
+- Green: typecheck:ratchet, typecheck:domain:strict, lint, the page tests. Every red left is red at the cut too, or by a register's row named below.
+- At the join: thirteen new sentences of the resources stand undeclared in the registers of presumed things (FOR THE CHAIR); the bundles, as before.
+- Before that: the seat order, the owner's order 126 and the messages of 04:59 and 05:18 UTC, all done; `npm run build:edge-shared`, then e2e/change-settlement.spec.js (2 cases) and tests/build/engineTownChange.
+- First load: 310 bytes over the cut at the last end; no page's code is in it. "A thorpe" stands where the chair wrote "A thorp".
 
 ## WHERE EACH THING STANDS
 - The two kinds: src/domain/townEdit/placeChange.js (`change-place`, `change-resource`), through the one door. Lists, limits, what goes together: placeFit.js.
@@ -39,7 +37,21 @@
 - "Left as it was" on the two pages: heldNames.js :: stillAtHand (the goods made, sold, bought, and what the work asks from outside).
 - Every name tells: tests/ui/changePagesEveryNameTells (six pages, a town and a village). The inks read in the browser: e2e/change-settlement.spec.js, second case.
 
+### The four small things (07:20 UTC)
+- The words of a kind: copy/townPages.js :: kindSaid ("Export: Fish oil", "Exports: Cargo barges, Fish oil"); the lines: kindLines. The order names, powers, exports, imports, A to Z in each: changeSummary.js. Drawn by WhatChanges.jsx, on a person's own page by TownPersonPage.jsx, in the Chronicle by ChangeLogTab.jsx.
+- `told.added` and `told.removed` stay flat lists, so whoever reads them reads on. `powerLine` is gone.
+- The rows Name, Size, Population, Terrain, Trade route, Regional threat: TownPlacePage.jsx.
+- The pair: townPages.css (`.tp-names__pair`, `.tp-states`). One outline and one reach for plain, hovered, black and grey; measured in the browser at 1280, looked at there and at 820: no box and no ink moves at a press.
+- WHO READS `desc` OF src/data/resourceData.js:
+  - printed: Create's list of resources (ConfigurationPanel) and "Change resources" (TownResourcesPage);
+  - copied with its row and read by nobody there: terrainHelpers.js :: getCompatibleResources, lib/customRegistry.js :: enumeratePrebuiltResources;
+  - parsed: domain/worldPulse/resourceTaxonomy.js :: textFor. All 33 resources are answered by resourceSemantics.js before the patterns are asked. A trap on every `desc`, over 8 spellings of each name, was read 0 times; the answers are the same with the old words and the new;
+  - not at all: the Compendium's data. The server bundles hold it by import alone.
+
 ## RE-AIMED (rules (a) to (e))
+- 07:20 UTC, ordered words: tests/ui/townPagesChanged.test.jsx ("Power: War Council" now after "Under siege", and three new cases: one and many of a kind, the order, the column's lines); tests/domain/townEdit/rulerListsThePowers.test.js (`powerLine` to `kindSaid`, the words the same); tests/ui/changeLogTab.test.jsx (one new case); tests/ui/townPlacePage.test.jsx (the rows' order, new).
+- By their own scripts (`--shrink`): presumedThings.register.json (4 rows out), presumedThings.widened.register.json (9 rows out), presumptionClasses.register.json (6 rows out, ceiling 2172 to 2166). All are the old descriptions' own rows, but two of the old line of structuralValidator.js, which I had changed before.
+- docs/census/declarations/resourceData.RESOURCE_DATA.json: the 33 texts, cut at 90 signs as they were; six notes that quote the old words quote the new. What each line needs and excludes is as it was.
 - tests/build/engineTownChange.test.js: 32 runs to 40, eight kinds to ten: my two kinds.
 - tests/domain/townEdit/bookOfWorkings.test.js: the title's count of kinds.
 - tests/store/changeLogWriter.test.jsx, tests/domain/townEdit/oneStepOfEach.js: rows for my two kinds; tests/helpers/townChangeRuns.js the same.
@@ -69,11 +81,17 @@
 - Layouts of a city and of a metropolis with no walls (spatialGenerator.js): the same lines without the wall. "Walled port city rising from the harbour" beside "Port city rising from the harbour", and so on.
 - structuralValidator.js: ": the walls require someone to man them" is said only where an institution's name says wall.
 
+- "Cargo barges as an export, Fish oil as an export" beside "Exports: Cargo barges, Fish oil" (the chair's words).
 - Under a chosen part where nothing at all is told: "Nothing else changes." also in the frame of a tie's and a conflict's kind.
 - On Change powers the key line stands at the head without its end in red (no name there is red), and only where there is a government.
 - Spoken for a resource's state: "Abundant: <name>, what it had".
 
 ## CHOICES
+- Under "Left as it was" a good is still "Fish oil as an export": the order names "Also added" and "Also removed" alone.
+- The Chronicle parts the kinds by "; ": "Also added: Mill; Exports: Cargo barges, Fish oil". A line kept before today reads as it did.
+- On a person's own page each name keeps its own line, as it stands today; then one line a kind.
+- A to Z is the site's own: "The Merchant Bloc" stands under M, so before "Nobility".
+- The pair stands 1rem apart, box to box, where two names have 0.5rem: its outline is closer about the word, and at 0.5rem the inks still touched. Under the name it has 0.5rem, not the names' own 0.125rem: the name's black ink reaches that far down.
 - "A thorpe has 5 to 30 people.": the size's word as `sizeName` prints it ("Thorpe").
 - The bounds turn red once the typing has rested (700 ms) or the field is left, not at each figure on the way.
 - The settlement's own size pressed brings its own number back; the size that stands chosen pressed again draws nothing (the die does).
@@ -87,8 +105,10 @@
 - The part "Resources" of "Change settlement" and its two choices stand with the terrain alone; a new route keeps the resources.
 
 ## FOR THE CHAIR
+- FOR THE JOIN, the registers of presumed things (the doors never add a row, and what a line needs is not mine to declare). Undeclared, in presumedThings.walker: salt_flats, river_mills, foraging_areas, ancient_grove, crossroads_position, iron_deposits, coal_deposits, magical_node, defended_pass, alpine_pasture; in presumptionClasses.walker: hot_springs, oasis_water, ancient_grove, hot_springs_mineral, crossroads_position. The old words of most of them were banked there. Beside them eight lines of mine from before: six layouts without walls (spatialGenerator.js), two of structuralValidator.js. Four more (crisisMovesUnsaid.js three, readyLines/powerOthers.js one) were there at the cut. The same cases are red at the cut.
 - TO BE BUILT AT THE JOIN: the edge bundles (`npm run build:edge-shared`). Until then red by their age alone: tests/edgeFunctions/analyticsEventsBundle.freshness (2), edgeSharedBundleReproducibility (engineBundle, aiGroundingBundle, aiCharterBundle, aiOutputSchemaBundle), and the cases of the engine function that work my two kinds from the committed bundle.
 - RED AT THE LANE'S CUT AND NOW, THE SAME, not mine: tests/ui/townChangingPage (1), townPowersFreshRow (3), compendiumInstitutionsPage (2), townPowersCanonElsewhere (1), dossierWordsHold (1); tests/domain/close7FoodFact (2), close7Mirror (2), dailyLifeOffice (2), supplyStoryLaw (2), rumors/rumourNames (1), seat/rulerBornChosenSent (1), townEdit/addPersonOverlay (1), townEdit/rulerChoose (1), townEdit/setQuarrel (1); tests/store/pairSave (1); tests/property/dmLayerGoldenIsolation A7 (1); negativeAssertionAnchor (1: guardLineShips, houseAbsorb), generationForkRegistry A2, editDeclarations A8, siteCoherenceRatchet C1, writerReach (10), nine in the files that read spatialGenerator.js and structuralValidator.js, troubleHooksPools arm 1c, dailyLifeOutsiderUnspokenRecent (1); tests/generators/coherenceAgreeCures (1), powerEconomyFreshness (6); tests/design/organicHousesTowns (2), organicPeopleTowns (2); tests/components/sectionSearch (3); tests/lint/observedShapeReaders (6), finalLinesPrintGate ARM 3b (1), partyPlacingLines (1), entropyRootCensus (1); tests/components/bar3LabelWords3 (1); tests/lint/heldKeyWriterCensus A3 (1); tests/build/domainGeneratorsBoundary (2), vendorPdfLazy (the row of facts/houseInputAtHand.js; with a build the sizes, below).
+- MORE OF THE SAME, met in the 07:20 UTC run (147 named test files) and red at the cut with the same figures: tests/components/leftChainCards (1); tests/data/colourMarks4h (1); tests/domain/editWorldFactResources (2), worldFactRederive (1), titleKeyDoor127 (1), facts/census2dTables (2), facts/census2eTables (2); tests/generators/tieProseDeclared (1); tests/lint/oneSpelling (2); tests/property/editCorpusRatchet (6), generatorGoldenMaster (1).
 - THE FIRST LOAD: 1,303,476 bytes at the cut, 1,303,786 now (310 more). The cut stands over its budget of 1,175,492 already. The pages' code and the Compendium's data are not in it.
 - PRIVACY: `place_changed` holds `parts` (name, population, terrain, route, threat, resources), `size`, `terrain`, `route`, `threat`, and `added`, `removed`, `abundant`, `depleted` (resources by their keys). Never the name, never the number of people.
 - The developer page's daily totals count `place_changed` by its name; a breakdown by its fields needs a migration (usage totals, 262), which is not mine.

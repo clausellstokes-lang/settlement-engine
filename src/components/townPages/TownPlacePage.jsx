@@ -14,7 +14,7 @@ import DieMark from './DieMark.jsx';
 import { countPlace, savePlace } from './placeSave.js';
 import { ownPlaceWords } from './ownPlaceWords.js';
 import { placeShown, routeName, sizeName, terrainName, threatName } from './placeShown.js';
-import { aToZ, summary } from './changeSummary.js';
+import { aToZ, summary, withNames } from './changeSummary.js';
 import { get, set, useChangeActs, useOpenTown } from './useChangePage.js';
 import { tellTogether, useChosenSteps } from './useChosenSteps.js';
 import { useTeller } from './useTeller.js';
@@ -75,8 +75,8 @@ export default function TownPlacePage({ saveId, onClose }) {
     const told = toldOf(tellTogether(laid), () => false, base, after, (steps, a, b) => summary(steps, a, b, { withRole: true }), { altogether: true });
     const land = (/** @type {string[]} */ of, /** @type {string[]} */ less) => of.filter((key) => !less.includes(key)).map(resourceDisplayName);
     setShown({
-      rows: /** @type {Array<[string, string, string]>} */ ([[W.population, old.population, now.population], [W.size, old.size, now.size], [W.terrain, old.terrain, now.terrain], [W.tradeRoute, old.route, now.route], [W.regionalThreat, old.threat, now.threat]]).filter(([, a, b]) => a !== b),
-      told: { ...told, added: aToZ([...told.added, ...land(has, had)]), removed: aToZ([...told.removed, ...land(had, has)]), left: [...ownPlaceWords(base, after, open.row?.dossier_edits), ...told.left] },
+      rows: /** @type {Array<[string, string, string]>} */ ([[W.size, old.size, now.size], [W.population, old.population, now.population], [W.terrain, old.terrain, now.terrain], [W.tradeRoute, old.route, now.route], [W.regionalThreat, old.threat, now.threat]]).filter(([, a, b]) => a !== b),
+      told: { ...told, added: withNames(told.added, land(has, had)), removed: withNames(told.removed, land(had, has)), left: [...ownPlaceWords(base, after, open.row?.dossier_edits), ...told.left] },
     });
   });
   const place = /** @type {Record<string, any>} */ (chosen[0]?.change ?? {});
@@ -117,7 +117,8 @@ export default function TownPlacePage({ saveId, onClose }) {
   const newName = name !== null && name.trim() && name.trim() !== town ? name.trim() : null;
   const roll = async () => {
     const { drawFormName } = await import('../../lib/formName.js');
-    setName(drawFormName(base?.config?.culture, newName ?? town).text);
+    const drawn = drawFormName(base?.config?.culture, newName ?? town);
+    setName(drawn.text);
   };
 
   const moved = chosen.length > 0 || !!newName || waiting;
