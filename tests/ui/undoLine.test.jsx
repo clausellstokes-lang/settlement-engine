@@ -20,7 +20,7 @@ vi.mock('../../src/store/index.js', async () => {
   return { useStore: watch.store };
 });
 
-import DossierRail from '../../src/components/organic/DossierRail.jsx';
+import DossierRail, { useHandRailActions } from '../../src/components/organic/DossierRail.jsx';
 import TownAddingPage from '../../src/components/townPages/TownAddingPage.jsx';
 import EditingPage from '../../src/components/editKit/EditingPage.jsx';
 import NotesTab from '../../src/components/new/tabs/NotesTab.jsx';
@@ -181,6 +181,32 @@ describe('a page that edits, adds or changes lists no "Undo" (the owner, 2026-12
     expect(area().className).toContain('ek-ink-red');
     area().innerHTML = 'Typed words.'; fireEvent.input(area());
     expect(lines()).toEqual(['Save', 'Cancel']);
+  });
+});
+
+describe('on a page that changes nothing itself and hands its actions (Versions)', () => {
+  const ACTS = [{ id: 'version-preview', words: 'Preview', onAction: () => {} }];
+  const Hands = (/** @type {{ keeps: boolean }} */ { keeps }) => { useHandRailActions(ACTS, null, { keepsUndo: keeps }); return <p>the page</p>; };
+  test('the line stays under them where the page keeps it, and takes the last change back; a page that does not keep it has none', async () => {
+    saveChange();
+    const { unmount } = render(<Rail name="Versions"><Hands keeps /></Rail>);
+    expect(lines()).toEqual(['Preview', 'Undo']);
+    expect(line().title).toMatch(/^Undo the last change on /);
+    await press();
+    await waitFor(() => expect(lines()).toEqual(['Preview', 'Redo']));
+    expect(watch.served.settlement.signs).toBeUndefined();
+    unmount();
+    render(<Rail name="Versions"><Hands keeps={false} /></Rail>);
+    expect(lines()).toEqual(['Preview']);
+  });
+  test('nothing to take back: the page\'s own lines alone; at a phone\'s width no such line', () => {
+    const { unmount } = render(<Rail name="Versions"><Hands keeps /></Rail>);
+    expect(lines()).toEqual(['Preview']);
+    unmount();
+    saveChange();
+    atWidth(390);
+    render(<Rail name="Versions"><Hands keeps /></Rail>);
+    expect(line()).toBeNull();
   });
 });
 

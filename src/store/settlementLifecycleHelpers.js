@@ -289,7 +289,6 @@ export function resetSettlementIdentity(state, { preservePendingEdits = false, r
   }
   state.pendingSuccession     = null;
   state.canonEventCommandFence = null;
-  state.draftVersionHistory   = [];
   // WHOSE SESSION PUT THE WORLD IN THE EDITOR (store/persistProjection.js reads it
   // to decide whether this device keeps the draft). A swap installs a DIFFERENT
   // world, so the previous answer is stale by definition — and nulling it here

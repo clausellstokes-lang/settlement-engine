@@ -90,10 +90,10 @@ import {
   uncanonizeTombstoneKey, destroySettlementConfirmRefusal, unknownSavedSettlementPatchKeys,
   planTimelineUndo, bindActiveSaveId, claimSettlementForAccount } from './settlementSliceHelpers.js';
 // Track K §C1 — the ActionResult envelope. The five canon-path actions below
-// (applyEvent / undoLastEvent / recordSnapshot / revertToSnapshot /
+// (applyEvent / undoLastEvent /
 // destroySavedSettlement) return this SUPERSET shape. See src/store/actionResult.js
 // for the per-action before/after mapping and the C2/C3 loose-field TODOs.
-import { makeActionResult } from './actionResult.js'; import { lineAfter } from './lineAfter.js';
+import { makeActionResult } from './actionResult.js'; import { lineAfter } from './lineAfter.js'; import { noteStood } from './stoodBefore.js';
 import { clearSavedSettlementsCache, commitSavedSettlementsHydration } from './savedSettlementsHydration.js';
 import {
   appendEventNarrativeSnapshot,
@@ -117,15 +117,11 @@ import { runAuthoritativeCanonEventFromSlice } from './canonEventCommandEntry.js
 import {
   renameSettlementImpl, canonizeSavedSettlementImpl, renameFactionImpl, renameNpcImpl,
 } from './settlementRenameHelpers.js';
-// THE DECOMPOSITION WAVE (lane D): the module-level lifecycle helpers and the
-// version-history action bodies moved to two companions. Every action KEY still
-// lives on the slice literal below — only the bodies relocated.
+// THE DECOMPOSITION WAVE (lane D): the module-level lifecycle helpers moved to a
+// companion. Every action KEY still lives on the slice literal below.
 import {
   _dimsSummary, rippleEventThroughWorld, activateFaithIfEntitled, resetSettlementIdentity, retiringDraftOf,
 } from './settlementLifecycleHelpers.js';
-import {
-  recordSnapshotAction, revertToSnapshotAction,
-} from './settlementVersionHistoryActions.js';
 export { DERIVED_CONFIG_KEYS, stripDerivedConfigKeys } from './settlementLifecycleHelpers.js';
 
 // ── Event-keyed narrative snapshots (Wave E1 · canon-history preservation) ──
@@ -302,63 +298,6 @@ export const createSettlementSlice = (set, get) => ({
   commitPendingEdits: (selection) => commitPendingEditsAction(set, get, selection),
   refreshPendingEdits: (selection) => refreshPendingEditsAction(set, get, selection),
 
-  // ── P133 / E-5 · Version history mutations ──────────────────────────
-  //
-  // Draft (unsaved) version-history timeline. A SIBLING to the live
-  // settlement — mirroring how a saved settlement keeps its versionHistory
-  // BESIDE the settlement on its savedSettlements entry, never inside it.
-  // Draft history used to live INSIDE settlement.versionHistory, so every
-  // snapshot (a full clone of the settlement) embedded all prior snapshots:
-  // size ≈ base × 2^N. Keeping the timeline as a sibling — and stripping
-  // versionHistory from every snapshot payload (snapshotSettlement) — makes
-  // growth linear and revert non-destructive (the timeline is no longer
-  // clobbered when the settlement content is restored). Session-only:
-  // excluded from the persist partialize allowlist (like pendingEditsQueue)
-  // and reset on hydrateFromSave.
-  draftVersionHistory: [],
-  //
-  // `recordSnapshot({ saveId?, kind, label, ts? })` appends a frozen
-  // snapshot of the live settlement (or a specified save) into the
-  // appropriate timeline sibling. Snapshots are immutable — the timeline
-  // never mutates an existing entry, and its payload never carries a nested
-  // versionHistory.
-  //
-  // `revertToSnapshot({ saveId, snapshotId })` finds the snapshot in the
-  // timeline and overwrites the live settlement (or the save's settlement
-  // payload) with the snapshot's content. The CURRENT state is auto-
-  // snapshotted FIRST so reverting is never destructive — the critique was
-  // explicit about that.
-  //
-  // Saved-settlement timelines persist immediately through the normal
-  // save service (`version_history` in Supabase, `versionHistory` locally).
-  //
-  // Unsaved draft timelines TRANSFER at the save-to-library transition (owner
-  // ruling, 2026-07-30 — this closed the deferral recorded here, which asked
-  // whether a pre-save snapshot may be reverted to after saving; it may, and
-  // revertToSnapshot's own pre-revert checkpoint keeps that non-destructive).
-  // Save-to-library still mints the row with `versionHistory: []` (lib/saves.js);
-  // the hand-off happens one step later, inside setActiveSaveId — the store
-  // action all four create chokepoints already call — so the timeline lands on
-  // the new row and `draftVersionHistory` is cleared in the same commit. The
-  // mechanism, its transition gate, and why it writes through persistSaveUpdate
-  // rather than the patch writer live on bindActiveSaveId in
-  // settlementSliceHelpers.js.
-  //
-  // What the hand-off deliberately does NOT carry: the draft's pending-edit undo
-  // receipts. Setting activeSaveId flips the pending-edit owner scope from
-  // `draft:` to `save:` (domain/pendingEditIntents.js), so a draft-owned receipt
-  // is filtered out rather than resolved — the affordance disappears, it never
-  // errors, and the snapshots it would have pointed at are now in the save's
-  // timeline where the Versions tab can reach them.
-
-  /** @param {{saveId?: string|null, kind?: string, label?: string, ts?: number}} opts */
-  recordSnapshot: (opts = {}) => recordSnapshotAction(set, get, opts),
-
-  /** Revert the live settlement (or a save) to a prior snapshot. Auto-
-   *  snapshots the CURRENT state first so the user can re-revert if
-   *  they meant the other thing. */
-  revertToSnapshot: (opts) => revertToSnapshotAction(set, get, opts),
-
   // Tier 5.1: structured delta from the most recent regenerate. UI
   // surfaces it via the RegenerationDeltaCard until dismissed.
   lastRegenerationDelta: null,
@@ -400,7 +339,7 @@ export const createSettlementSlice = (set, get) => ({
   // ── Generation ─────────────────────────────────────────────────────────────
   // ⭐ THE LANE IS NOT HERE. The action KEY stays on this literal (the
   // operation-registry walker's denominator counts an action that hands `set`
-  // to a lazily-loaded body, the established `recordSnapshot` idiom), and the
+  // to a lazily-loaded body, the established lazy-body idiom), and the
   // ~290-line generation lane lives in settlementGenerateAction.js, reached
   // only through the import() below. That keeps the lane, the anonymous-cap
   // counter and the content-runtime resolver out of the first-paint closure,
@@ -573,20 +512,16 @@ export const createSettlementSlice = (set, get) => ({
    * all three: the exit dialog stops mis-warning, the rung advances to
    * 'unpurchased', and the now-absent save-first button cannot be re-clicked.
    *
-   * IT IS ALSO THE DRAFT-TIMELINE HAND-OFF: a stamp made while activeSaveId is
-   * still null is a draft becoming a save, so the session's `draftVersionHistory`
-   * moves onto the new row and the draft sibling clears. bindActiveSaveId
-   * (settlementSliceHelpers.js) owns both halves — putting them in the action
-   * rather than in each caller is what makes a fourth create chokepoint inherit
-   * the behaviour instead of re-deciding it.
+   * It also claims the world for the account (bindActiveSaveId,
+   * settlementSliceHelpers.js).
    *
-   * DELIBERATELY MINIMAL (byte constitution): this stamps activeSaveId and hands
-   * the timeline over, and does NOT upsert a full savedSettlements cache row. The
+   * DELIBERATELY MINIMAL (byte constitution): this stamps activeSaveId and
+   * does NOT upsert a full savedSettlements cache row. The
    * full-row upsert the finding sketched would add ~500 B of eager store code
    * (this slice ships in the first-paint `index` chunk) and blow the closure
    * ratchet's ~80 B margin. The freshly-saved row still appears in the library on
-   * its next hydration (setSavedSettlements after savesService.list()) — carrying
-   * the timeline the hand-off persisted — so the only thing deferred is an instant
+   * its next hydration (setSavedSettlements after savesService.list()), so the only
+   * thing deferred is an instant
    * in-memory cache echo, not any correctness. See the in-caller notes in
    * SaveToLibraryButton/BuyThisDossier.
    *
@@ -618,7 +553,7 @@ export const createSettlementSlice = (set, get) => ({
     // below (otherwise it infers `null` and the C1 envelope's persist.campaignState
     // read narrows to `never`).
     /** @type {{settlement: any, campaignState: any, timestamp: string}|null} */
-    let persist = null;
+    let persist = null; noteStood(get, id);
     set(state => {
       const idx = state.savedSettlements.findIndex(s => String(s.id) === String(id));
       if (idx === -1) return;
@@ -666,7 +601,7 @@ export const createSettlementSlice = (set, get) => ({
         timestamp: now,
       };
     });
-    if (persist) lineAfter(persistSaveUpdate(id, persist), get, id, { act: 'remove', of: 'destroyed' }); // CHRONICLE 1: a line of the maker's log
+    if (persist) lineAfter(persistSaveUpdate(id, persist), get, id, { act: 'remove', of: 'destroyed' }, { own: reason && reason !== 'destroyed' ? [{ label: 'Cause', now: String(reason) }] : [] }); // CHRONICLE 2: an entry with its cause
     // Track K §C2 — ActionResult envelope. `receipts` carries an 'event'
     // Receipt derived from the DESTROY_SETTLEMENT eventLog entry this action
     // appended to the save's log. No current consumer reads the return, so both
@@ -1475,7 +1410,7 @@ export const createSettlementSlice = (set, get) => ({
   // store, which is how a registered op can look busy while being unreachable.
   // There is no out-of-band edit to recover from: every writer that changes the
   // settlement re-derives systemState in the same set() (generateSettlement,
-  // applyEvent, undoLastEvent, revertToSnapshot, hydrateFromSave). The harnesses
+  // applyEvent, undoLastEvent, hydrateFromSave). The harnesses
   // now call deriveSystemState directly, which is the real path and cannot rot
   // into a false consumer. Retiring it also drops the swallow-and-warn catch that
   // would have hidden a derivation throw from the one caller class that existed.
@@ -1520,9 +1455,8 @@ export const createSettlementSlice = (set, get) => ({
     // Reset identity-local UI residue through the single chokepoint. Owner-scoped
     // pending intents/receipts remain in session so returning to save A recovers
     // them, while the shared owner selector makes them invisible and unselectable
-    // on save B. Successor, draft-timeline, and pipeline residue still clear.
-    // draftVersionHistory is a sibling to the DRAFT settlement only — a loaded save
-    // uses its own entry.versionHistory. Milestones on a reloaded save re-derive a
+    // on save B. Successor and pipeline residue still clear.
+    // Milestones on a reloaded save re-derive a
     // stable generation id from the save's seed + generatedAt.
     // No `retiring` claim: this door always leaves a world IN the editor, and the
     // projection reads the claim only when the editor is empty, so one raised here

@@ -349,7 +349,7 @@ describe('saves — supabase backend round-trip (mocked)', () => {
     // v2 migration default-fills campaign_state on the way in
     expect(row.campaign_state).toBeDefined();
     expect(row.campaign_state.phase).toBe('draft');
-    expect(row.version_history).toEqual([{ id: 'snap-1', label: 'Before trouble', settlement: { name: 'Mock Town' } }]);
+    expect(Object.hasOwn(row, 'version_history')).toBe(false); // RE-AIMED (VERSIONS, 2026-12-24): nothing is written to the old column
   });
 
   test('list maps supabase rows back to entry shape with toggles spread', async () => {
@@ -393,7 +393,7 @@ describe('saves — supabase backend round-trip (mocked)', () => {
     expect(e.goodsToggles).toEqual({});
     expect(e.servicesToggles).toEqual({});
     expect(e.aiData).toEqual({ summary: 'Pre-cached AI text' });
-    expect(e.versionHistory).toEqual([{ id: 'snap-rt', label: 'Round trip', settlement: { name: 'Round Trip' } }]);
+    expect(Object.hasOwn(e, 'versionHistory')).toBe(false); // RE-AIMED (VERSIONS, 2026-12-24): the old column is read no more
     expect(e.campaignState.phase).toBe('canon');
     expect(e.campaignState.canonizedAt).toBe('2026-01-03');
   });
@@ -473,7 +473,7 @@ describe('saves — supabase backend round-trip (mocked)', () => {
     expect(mockState.lastUpdate.id).toBe('upd-1');
     expect(mockState.lastUpdate.partial.name).toBe('Updated');
     expect(mockState.lastUpdate.partial.campaign_state.phase).toBe('canon');
-    expect(mockState.lastUpdate.partial.version_history).toEqual([{ id: 'snap-upd', label: 'Updated snapshot' }]);
+    expect(Object.hasOwn(mockState.lastUpdate.partial, 'version_history')).toBe(false); // RE-AIMED (VERSIONS, 2026-12-24): nor written
     // tier wasn't passed → shouldn't appear in the update
     expect(mockState.lastUpdate.partial.tier).toBeUndefined();
     // settlement wasn't passed → no data/neighbour_links update

@@ -1,302 +1,103 @@
 /**
- * versionHistory.test.js — Contract over P133 / E-5 snapshot mutations.
+ * versionHistory.test.js: WHAT THE STORE KEEPS OF A SETTLEMENT'S VERSIONS (P133 / E-5; RE-AIMED WHOLE, VERSIONS, 2026-12-24).
  *
- * Pins the behavior of recordSnapshot + revertToSnapshot so a future
- * refactor (richer kind taxonomy, server-side compression, etc.) can't
- * silently break the version timeline.
+ * The old form kept snapshots in the settlement's own row: a snapshot recorded by the store, one before every commit and one before every restore, and
+ * a restore that read them. A version now stands on the server, is taken there and is laid back by one road. WHERE EACH OLD CASE IS HELD NOW:
+ *   a snapshot holds a frozen copy of the row as it stands     the server takes it from its own row (tests/components/versionsTab.test.jsx: the press)
+ *   a restore brings the state back, of the save asked for     tests/store/wholeStateWrite.test.js; the marks worked out again and the reload: here
+ *   a restore loses nothing: the state before it comes back    tests/store/wholeStateWrite.test.js ("Undo", "Redo", letter for letter)
+ *   no snapshot holds the others, no list grows on the row     here: no change writes a version, and the row has no list
+ *   no id is claimed for a snapshot that was not kept          tests/components/versionsTab.test.jsx (what the server refuses); here: a commit claims none
+ *   an unknown or an empty version restores nothing            here
  */
-
-import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
 
+const server = vi.hoisted(() => ({ row: /** @type {any} */ (null) }));
+const copy = (/** @type {any} */ v) => JSON.parse(JSON.stringify(v));
 vi.mock('../../src/lib/saves.js', () => ({
   saves: {
-    update: vi.fn(() => Promise.resolve()),
     isConfigured: false,
+    update: vi.fn(() => Promise.resolve()),
+    read: vi.fn(async () => copy(server.row)),
+    restoreState: vi.fn(async (_id, _seen, state, { campaignState }) => {
+      server.row = copy({ ...server.row, name: state.name, tier: state.tier, timestamp: 't1', settlement: state.settlement, dossier_edits: state.dossierEdits, campaignState });
+      return { row: copy(server.row) };
+    }),
   },
 }));
 
 import { saves } from '../../src/lib/saves.js';
 import { createSettlementSlice } from '../../src/store/settlementSlice.js';
+import { layWholeState } from '../../src/store/wholeStateWrite.js';
+import { layVersion } from '../../src/domain/versions/layVersion.js';
 import { deriveSystemState } from '../../src/domain/state/deriveSystemState.js';
 
-function makeStore() {
-  return create(immer((set, get, store) => createSettlementSlice(set, get, store)));
-}
+const TOWN = { name: 'Hightower\'s Reach', population: 4200, tier: 'town' };
 
-describe('version history mutations', () => {
-  let useStore;
-
+describe('what the store keeps of the versions', () => {
+  /** @type {any} */ let useStore;
   beforeEach(() => {
     vi.clearAllMocks();
-    useStore = makeStore();
-    useStore.setState({
-      settlement: {
-        name: 'Hightower\'s Reach',
-        population: 4200,
-        tier: 'town',
-      },
-      savedSettlements: [
-        {
-          id: 'save-1',
-          settlement: { name: 'Hightower\'s Reach', population: 4200, tier: 'town' },
-        },
-      ],
-    });
+    server.row = { id: 'save-1', name: TOWN.name, tier: 'town', timestamp: 't0', settlement: { ...TOWN }, dossier_edits: [], aiData: {}, gallery_member_overrides: null,
+      campaignState: { phase: 'draft', eventLog: [], systemState: { resilience: { value: 99 } } } };
+    useStore = create(immer((/** @type {any} */ set, /** @type {any} */ get, /** @type {any} */ api) => ({ auth: { user: { id: 'me' }, tier: 'premium' }, campaigns: [],
+      ...(/** @type {any} */ (createSettlementSlice)(set, get, api)) })));
+    useStore.setState({ settlement: { ...TOWN }, savedSettlements: [copy(server.row)] });
   });
 
-  it('recordSnapshot appends to the draftVersionHistory sibling when no saveId', () => {
-    const snap = useStore.getState().recordSnapshot({ kind: 'manual', label: 'After session 3' });
+  it('no action of the store takes or restores a snapshot, and it holds no list of them', () => {
     const state = useStore.getState();
-    // Draft timeline is a SIBLING to the settlement, never inside it.
-    expect(state.draftVersionHistory).toHaveLength(1);
-    // recordSnapshot returns a Track K §C1 ActionResult envelope; the snapshot
-    // id is surfaced on after.snapshotId (the raw snapshot rides in receipts[0]).
-    expect(state.draftVersionHistory[0].id).toBe(snap.after.snapshotId);
-    expect(state.draftVersionHistory[0].kind).toBe('manual');
-    expect(state.draftVersionHistory[0].label).toBe('After session 3');
-    expect(state.draftVersionHistory[0].settlement.name).toBe('Hightower\'s Reach');
-    // The settlement itself never carries a versionHistory key.
-    expect(state.settlement.versionHistory).toBeUndefined();
-    // And the snapshot payload never nests its own timeline.
-    expect(state.draftVersionHistory[0].settlement.versionHistory).toBeUndefined();
+    for (const key of ['recordSnapshot', 'revertToSnapshot', 'draftVersionHistory']) expect(key in state, key).toBe(false);
+    expect(typeof state.commitPendingEdits, 'the control: the slice is read').toBe('function');
   });
 
-  it('recordSnapshot writes onto the matching save when saveId is given', () => {
-    useStore.getState().recordSnapshot({ saveId: 'save-1', kind: 'manual', label: 'pre-session-4' });
-    const save = useStore.getState().savedSettlements.find(s => s.id === 'save-1');
-    expect(save.versionHistory).toHaveLength(1);
-    expect(save.versionHistory[0].label).toBe('pre-session-4');
-  });
-
-  it('recordSnapshot uses the saved settlement payload when saveId is given', () => {
-    useStore.setState(s => {
-      s.settlement.name = 'Different Live Town';
-      s.savedSettlements[0].settlement.name = 'Saved Hollowmere';
+  it.each([['an unsaved settlement', null], ['a saved one', 'save-1'], ['one the Library does not hold yet', 'save-not-hydrated']])(
+    '%s: a commit applies, writes no version and claims no way back of its own', async (_what, id) => {
+      useStore.setState((/** @type {any} */ s) => { s.activeSaveId = id; });
+      await useStore.getState().queueEdit('rename-settlement', { newName: 'New Name' });
+      expect(useStore.getState().pendingEditsQueue).toHaveLength(1);
+      const result = await useStore.getState().commitPendingEdits();
+      expect(useStore.getState().pendingEditsQueue).toHaveLength(0);
+      expect(useStore.getState().settlement.name).toBe('New Name');
+      const receipt = useStore.getState().pendingEditReceipts.at(-1);
+      expect(receipt.status).toBe('applied');
+      expect([result.undoToken ?? null, receipt.undoToken ?? null]).toEqual([null, null]);
+      const written = vi.mocked(saves.update).mock.calls.map((/** @type {any[]} */ c) => Object.keys(c[1])).flat();
+      expect([...written, ...Object.keys(useStore.getState().savedSettlements[0])].filter((k) => /version/i.test(k))).toEqual([]);
     });
 
-    useStore.getState().recordSnapshot({ saveId: 'save-1', kind: 'manual', label: 'saved copy' });
-
-    const save = useStore.getState().savedSettlements.find(s => s.id === 'save-1');
-    expect(save.versionHistory[0].settlement.name).toBe('Saved Hollowmere');
+  it('many changes leave nothing behind that grows', async () => {
+    const size = () => JSON.stringify(useStore.getState().savedSettlements).length + JSON.stringify(useStore.getState().settlement).length;
+    const before = size();
+    for (let i = 0; i < 12; i += 1) {
+      await useStore.getState().queueEdit('rename-settlement', { newName: `Reach v${i}` });
+      await useStore.getState().commitPendingEdits();
+    }
+    expect(useStore.getState().settlement.name).toBe('Reach v11');
+    expect(size()).toBeLessThan(before + JSON.stringify(TOWN).length * 3);
   });
 
-  it('recordSnapshot defaults to the active saved settlement and snapshots the live payload', () => {
-    useStore.setState(s => {
-      s.activeSaveId = 'save-1';
-      s.settlement.name = 'Edited Live Reach';
-      s.savedSettlements[0].settlement.name = 'Stored Reach';
-    });
-
-    useStore.getState().recordSnapshot({ kind: 'manual', label: 'active save checkpoint' });
-
-    const save = useStore.getState().savedSettlements.find(s => s.id === 'save-1');
-    expect(save.versionHistory).toHaveLength(1);
-    expect(save.versionHistory[0].label).toBe('active save checkpoint');
-    expect(save.versionHistory[0].settlement.name).toBe('Edited Live Reach');
-    expect(useStore.getState().settlement.versionHistory).toBeUndefined();
-  });
-
-  it('recordSnapshot freezes a deep copy — later mutations do not bleed into history', () => {
-    useStore.getState().recordSnapshot({ kind: 'manual', label: 'Before rename' });
-    useStore.setState(s => { s.settlement.name = 'Renamed Town'; });
-    const history = useStore.getState().draftVersionHistory;
-    expect(history[0].settlement.name).toBe('Hightower\'s Reach');
-    expect(useStore.getState().settlement.name).toBe('Renamed Town');
-  });
-
-  it('revertToSnapshot restores prior settlement state', () => {
-    const snap = useStore.getState().recordSnapshot({ kind: 'manual', label: 'Checkpoint' });
-    useStore.setState(s => { s.settlement.name = 'Mutated'; });
-    expect(useStore.getState().settlement.name).toBe('Mutated');
-    // revertToSnapshot returns a Track K §C1 ActionResult envelope on success.
-    const ok = useStore.getState().revertToSnapshot({ snapshotId: snap.after.snapshotId });
-    expect(ok.ok).toBe(true);
-    expect(useStore.getState().settlement.name).toBe('Hightower\'s Reach');
-  });
-
-  it('revertToSnapshot defaults to the active saved settlement timeline', () => {
-    useStore.setState(s => {
-      s.activeSaveId = 'save-1';
-      s.settlement.name = 'Before Active Revert';
-      s.savedSettlements[0].versionHistory = [{
-        id: 'snap-active',
-        kind: 'manual',
-        label: 'Active save target',
-        settlement: { name: 'Restored Saved Reach', population: 4200, tier: 'town' },
-      }];
-    });
-
-    const ok = useStore.getState().revertToSnapshot({ snapshotId: 'snap-active' });
-
-    expect(ok.ok).toBe(true);
-    expect(useStore.getState().settlement.name).toBe('Restored Saved Reach');
-    expect(useStore.getState().savedSettlements[0].settlement.name).toBe('Restored Saved Reach');
-  });
-
-  it('revertToSnapshot (draft) is genuinely non-destructive — pre-revert survives and re-revert works', () => {
-    // Snapshot A (the state we will roll back TO).
-    const snapA = useStore.getState().recordSnapshot({ kind: 'manual', label: 'Checkpoint A' });
-    // Mutate the live settlement away from A.
-    useStore.setState(s => { s.settlement.name = 'Mutated State'; });
-
-    // Revert to A. This auto-records a pre-revert snapshot of the CURRENT
-    // ('Mutated State') settlement into the sibling timeline, then restores A.
-    const ok = useStore.getState().revertToSnapshot({ snapshotId: snapA.after.snapshotId });
-    expect(ok.ok).toBe(true);
-    expect(useStore.getState().settlement.name).toBe('Hightower\'s Reach');
-
-    // The pre-revert snapshot SURVIVES in the sibling timeline (the old bug
-    // overwrote the whole object with the target's stale embedded history and
-    // discarded it). It captured the mutated state.
-    const preRevert = useStore.getState().draftVersionHistory.find(s => s.kind === 'pre-revert');
-    expect(preRevert).toBeTruthy();
-    expect(preRevert.settlement.name).toBe('Mutated State');
-    // Timeline holds both A and the pre-revert entry — nothing was destroyed.
-    expect(useStore.getState().draftVersionHistory).toHaveLength(2);
-
-    // Re-revert: rolling forward to the pre-revert snapshot restores the
-    // mutated state — proving the revert is reversible, not a dead end.
-    const ok2 = useStore.getState().revertToSnapshot({ snapshotId: preRevert.id });
-    expect(ok2.ok).toBe(true);
-    expect(useStore.getState().settlement.name).toBe('Mutated State');
-  });
-
-  it('revertToSnapshot re-derives systemState + persists campaignState — coherent in memory AND across reload (state-lifecycle-2)', () => {
-    useStore.setState(s => {
-      s.activeSaveId = 'save-1';
-      // A STALE systemState reflecting the reverted-AWAY settlement, mirrored into the
-      // persisted campaignState (hydrateFromSave prefers cs.systemState on reload).
-      s.systemState = { resilience: { value: 99 }, volatility: { value: 99 } };
-      s.savedSettlements[0].campaignState = {
-        phase: 'draft', eventLog: [], systemState: { resilience: { value: 99 } },
-      };
-      s.savedSettlements[0].versionHistory = [{
-        id: 'snap-x', kind: 'manual', label: 'target',
-        settlement: { name: 'Restored', population: 900, tier: 'thorp' },
-      }];
-    });
-
-    const ok = useStore.getState().revertToSnapshot({ snapshotId: 'snap-x' });
-    expect(ok.ok).toBe(true);
-
-    const st = useStore.getState();
-    // Live systemState was re-derived from the RESTORED settlement — the stale 99 is gone.
-    const expected = deriveSystemState(st.settlement);
-    expect(st.systemState).toEqual(expected);
-    expect(st.systemState).not.toEqual({ resilience: { value: 99 }, volatility: { value: 99 } });
-    // editedAt stamped by the revert.
-    expect(typeof st.editedAt).toBe('string');
-    // The active save's persisted campaignState.systemState now AGREES with the live
-    // view (previously it stayed stale, so the incoherence survived a restart).
-    expect(st.savedSettlements[0].campaignState.systemState).toEqual(expected);
-    // Reload round-trip: hydrating from the save entry reproduces the coherent state.
-    useStore.getState().hydrateFromSave(st.savedSettlements[0]);
+  it('a restore works the marks out again from what it brought back, in memory and across a reload (state-lifecycle-2)', async () => {
+    useStore.setState((/** @type {any} */ s) => { s.activeSaveId = 'save-1'; s.systemState = { resilience: { value: 99 }, volatility: { value: 99 } }; });
+    const done = await layWholeState(useStore.getState, useStore.setState, 'save-1', (row) => layVersion({ data: { name: 'Restored', population: 900, tier: 'thorp' } }, row));
+    expect(done.told).toBe('done');
+    const state = useStore.getState();
+    const expected = deriveSystemState(state.settlement);
+    expect(state.settlement).toMatchObject({ name: 'Restored', population: 900 });
+    expect(state.systemState).toEqual(expected);
+    expect(state.systemState).not.toMatchObject({ resilience: { value: 99 } });
+    expect(typeof state.editedAt).toBe('string');
+    expect(state.savedSettlements[0].campaignState).not.toHaveProperty('systemState'); // what was reckoned from the other record is not kept
+    useStore.getState().hydrateFromSave(state.savedSettlements[0]);
     expect(useStore.getState().systemState).toEqual(expected);
   });
 
-  it('draft snapshots grow LINEARLY, never exponentially (anti-2^N regression pin)', () => {
-    const N = 12;
-    for (let i = 0; i < N; i += 1) {
-      useStore.setState(s => { s.settlement.name = `Reach v${i}`; });
-      useStore.getState().recordSnapshot({ kind: 'auto-commit', label: `edit ${i}` });
-    }
-    const history = useStore.getState().draftVersionHistory;
-    // Exactly one entry per snapshot — the cap (50) is not hit at N=12.
-    expect(history).toHaveLength(N);
-    // No entry embeds its own timeline: payloads are pure content, so a
-    // snapshot can never contain prior snapshots (the 2^N nesting bug).
-    for (const entry of history) {
-      expect(entry.settlement.versionHistory).toBeUndefined();
-    }
-    // Per-entry byte cost is bounded by the fixture content, so total size is
-    // ~N × per-entry (LINEAR). Under the old nesting bug entry k embedded the
-    // k-1 prior entries, so total ≈ base × 2^N — orders of magnitude larger.
-    const perEntryBound = JSON.stringify(history[0]).length + 64; // + label/id slack
-    const totalLen = JSON.stringify(history).length;
-    expect(totalLen).toBeLessThan(N * perEntryBound);
-  });
-
-  it('recordSnapshot REFUSES a target save the cache does not hold — no phantom snapshot id', () => {
-    // Reachable, not a hydration blip: the save chokepoints stamp activeSaveId on
-    // a row savedSettlements only learns about at its NEXT hydration, and
-    // activeSaveId is outside the persist partialize, so a post-save Create
-    // session sits in this window indefinitely.
-    useStore.setState(s => { s.activeSaveId = 'save-not-hydrated'; });
-
-    const result = useStore.getState().recordSnapshot({ kind: 'manual', label: 'ghost' });
-
-    expect(result.ok).toBe(false);
-    expect(result.before.reason).toBe('save_not_loaded');
-    expect(result.before.targetSaveId).toBe('save-not-hydrated');
-    // The load-bearing half of the honesty fix: an id is withheld for a snapshot
-    // that exists nowhere. commitPendingEditScope mints its undo token off this
-    // exact field, so a truthy `after.snapshotId` here is a dead undo lever.
-    expect(result.after).toBeNull();
-    expect(result.persistenceOps).toEqual([]);
-    expect(typeof result.userMessage).toBe('string');
-    // Nothing landed in EITHER timeline — the draft sibling must not silently
-    // absorb a write that named a save.
-    expect(useStore.getState().draftVersionHistory).toEqual([]);
-    expect(saves.update).not.toHaveBeenCalled();
-  });
-
-  it('commitPendingEdits mints NO undo token when the pre-commit checkpoint refused', async () => {
-    useStore.setState(s => { s.activeSaveId = 'save-not-hydrated'; });
-
-    await useStore.getState().queueEdit('rename-settlement', { newName: 'Ghost Name' });
-    await useStore.getState().commitPendingEdits();
-
-    // The edit itself still applied — the checkpoint is a safety net, not a gate.
-    expect(useStore.getState().settlement.name).toBe('Ghost Name');
-    // But nothing was checkpointed, so the receipt makes no undo claim. Before the
-    // honesty fix the refused snapshot still handed back an id and this receipt
-    // advertised an undo that resolved against a timeline that does not exist.
-    const receipt = useStore.getState().pendingEditReceipts.at(-1);
-    expect(receipt.undoToken).toBeNull();
-    expect(useStore.getState().draftVersionHistory).toEqual([]);
-  });
-
-  it('revertToSnapshot returns false on an unknown snapshotId', () => {
-    expect(useStore.getState().revertToSnapshot({ snapshotId: 'nope' })).toBe(false);
-  });
-
-  it('revertToSnapshot returns false when version history is empty', () => {
-    expect(useStore.getState().revertToSnapshot({ snapshotId: 'any' })).toBe(false);
-  });
-
-  it('commitPendingEdits checkpoints before apply and exposes a working undo token', async () => {
-    // Queue a rename-settlement edit
-    await useStore.getState().queueEdit('rename-settlement', { newName: 'New Name' });
-    expect(useStore.getState().pendingEditsQueue).toHaveLength(1);
-    await useStore.getState().commitPendingEdits();
-    // Queue is empty
-    expect(useStore.getState().pendingEditsQueue).toHaveLength(0);
-    // Settlement renamed
-    expect(useStore.getState().settlement.name).toBe('New Name');
-    // Auto-snapshot exists in the sibling draft timeline (no active save) and
-    // contains the PRE-COMMIT value, not the already-renamed value.
-    const history = useStore.getState().draftVersionHistory || [];
-    const autoSnap = history.find(s => s.kind === 'auto-commit');
-    expect(autoSnap).toBeTruthy();
-    expect(autoSnap.settlement.name).toBe('Hightower\'s Reach');
-    // Version labels are user-facing; internal operation tokens must not leak
-    // into the dossier timeline.
-    expect(autoSnap.label).toBe('Dossier change');
-    // The commit's auto-snapshot never nests a timeline into its payload.
-    expect(autoSnap.settlement.versionHistory).toBeUndefined();
-
-    const receipt = useStore.getState().pendingEditReceipts.at(-1);
-    expect(receipt.undoToken).toEqual({
-      kind: 'snapshot',
-      snapshotId: autoSnap.id,
-      saveId: null,
-    });
-    const reverted = useStore.getState().revertToSnapshot({
-      snapshotId: receipt.undoToken.snapshotId,
-    });
-    expect(reverted.ok).toBe(true);
-    expect(useStore.getState().settlement.name).toBe('Hightower\'s Reach');
+  it.each([['none at all', null], ['one that holds no record', { name: 'x' }], ['one whose record is none', { data: [] }]])('%s: nothing is restored', async (_what, version) => {
+    useStore.setState((/** @type {any} */ s) => { s.activeSaveId = 'save-1'; });
+    expect((await layWholeState(useStore.getState, useStore.setState, 'save-1', (row) => layVersion(version, row))).told).toBe('refused');
+    expect(saves.restoreState).not.toHaveBeenCalled();
+    expect(useStore.getState().settlement).toEqual(TOWN);
   });
 });

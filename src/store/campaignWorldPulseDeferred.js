@@ -59,7 +59,7 @@ import {
 } from './campaignPulseHelpers.js';
 import { track, EVENTS } from '../lib/analytics.js';
 import { extractRegionalGraphSnapshot } from '../lib/regionalFingerprint.js';
-import { carryChangeLog } from '../domain/changeLog/carryChangeLog.js'; import { foldNow } from '../lib/settlementDoor.js'; // GOVERNMENT ONE 3: a stored settlement comes in folded
+import { foldNow } from '../lib/settlementDoor.js'; // GOVERNMENT ONE 3: a stored settlement comes in folded
 
 const AUTH_SESSION_CHANGED_RESULT = Object.freeze({
   ok: false,
@@ -654,7 +654,7 @@ function restorePulseSnapshotOnDraft(
     collectRetractedChronicleRefs(restoredSettlement?.decrees, liveDecrees, retractedChronicleRefs);
     const rewound = rewoundDecrees(restoredSettlement?.decrees, liveDecrees);
     if (rewound !== undefined && restoredSettlement) { restoredSettlement.decrees = rewound; rewoundBySave.set(String(saved.id), rewound); }
-    const restoredCampaignState = { ...cloneJson(saved.campaignState), ...cloneJson(carryChangeLog(state.savedSettlements[savedIndex]?.campaignState)) }; // the maker's change log is never laid back (CHRONICLE 1)
+    const restoredCampaignState = cloneJson(saved.campaignState);
     state.savedSettlements[savedIndex] = {
       ...state.savedSettlements[savedIndex],
       settlement: restoredSettlement,

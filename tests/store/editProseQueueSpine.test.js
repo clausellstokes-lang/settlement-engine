@@ -29,6 +29,7 @@ vi.mock('../../src/lib/saves.js', () => ({
 }));
 
 import { saves } from '../../src/lib/saves.js';
+import { layVersion } from '../../src/domain/versions/layVersion.js';
 import { createSettlementSlice } from '../../src/store/settlementSlice.js';
 import { COMMITTABLE_EDIT_KINDS } from '../../src/domain/pendingEdits.js';
 import { EDITABLE_FIELDS } from '../../src/domain/userEdits.js';
@@ -238,19 +239,17 @@ describe('edit-prose commit round-trip (one per wired entity kind)', () => {
     ]);
   });
 
-  test('the batch undo token genuinely restores the pre-edit text', async () => {
-    const before = store.getState().settlement.arrivalScene;
+  // RE-AIMED (VERSIONS, 2026-12-24): a commit mints no way back of its own; a version laid back does it (the whole road: tests/store/wholeStateWrite.test.js)
+  test('a version from before the edit brings the pre-edit text back, and its mark goes with it', async () => {
+    const before = JSON.parse(JSON.stringify(store.getState().settlement));
     const { result } = await queueAndCommit(store, {
       entityKind: 'settlement', entityIndex: -1, path: 'arrivalScene', value: 'Authored arrival.',
     });
-    expect(result.undoToken).toMatchObject({ kind: 'snapshot', saveId: SAVE_ID });
-    expect(store.getState().settlement.arrivalScene).toBe('Authored arrival.');
-    const reverted = store.getState().revertToSnapshot({
-      saveId: result.undoToken.saveId,
-      snapshotId: result.undoToken.snapshotId,
-    });
-    expect(reverted).toBeTruthy();
-    expect(store.getState().settlement.arrivalScene).toBe(before);
+    expect(result.undoToken ?? null).toBeNull();
+    const now = store.getState().settlement;
+    expect([now.arrivalScene, now._userEdits.arrivalScene !== undefined]).toEqual(['Authored arrival.', true]);
+    const laid = layVersion({ data: before }, { id: SAVE_ID, name: now.name, settlement: now }).settlement;
+    expect([laid.arrivalScene, laid._userEdits?.arrivalScene]).toEqual([before.arrivalScene, undefined]);
   });
 
   test('a stale review is refused, then re-review re-arms it (freshness spine)', async () => {

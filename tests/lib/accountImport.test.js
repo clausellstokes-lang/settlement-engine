@@ -248,14 +248,15 @@ describe('prepareSettlementEntry — restore is OPT-IN (§359.10)', () => {
   it('defaults to the distrust reset, so the reconciliation caller is unmoved', () => {
     // importReconciliationAdmission.js calls prepareSettlementEntry WITHOUT the
     // flag and declares campaignState / aiData / versionHistory unsupported on
-    // its own boundary; the default must therefore still be the reset triple.
+    // its own boundary; the default must therefore still be the reset pair.
     const { entry } = prepareSettlementEntry(LIVED, { importedAt: null });
     expect(entry.campaignState).toEqual({ phase: 'draft', eventLog: [] });
-    expect(entry.versionHistory).toEqual([]);
+    expect(JSON.stringify(entry)).not.toContain('Before the fire');
     expect(entry.aiData).toEqual({});
   });
 
-  it('restores all four lifecycle fields on the account surface', () => {
+  // RE-AIMED (VERSIONS, 2026-12-24): no earlier version is brought in, and the settlement is told of it
+  it('restores the three lifecycle fields on the account surface, and leaves earlier versions out', () => {
     const res = prepareSettlementEntry(LIVED, { restoreLifecycle: true });
     expect(res.ok).toBe(true);
     expect(res.entry.campaignState.phase).toBe('canon');
@@ -264,16 +265,18 @@ describe('prepareSettlementEntry — restore is OPT-IN (§359.10)', () => {
     expect(res.entry.campaignState.systemState).toEqual({ unrest: 3 });
     expect(res.entry.campaignState.locks).toEqual({ npcs: true });
     expect(res.entry.campaignState.canonizedAt).toBe('2026-01-15T00:00:00.000Z');
-    expect(res.entry.versionHistory).toEqual([{ id: 'snap-1', label: 'Before the fire' }]);
+    expect(JSON.stringify(res.entry)).not.toContain('Before the fire');
     expect(res.entry.aiData).toEqual({ aiSettlement: { summary: 'A salt-cured harbour town.' } });
-    expect(res.restoreNotices).toBeUndefined();
+    expect(res.restoreNotices).toEqual([{ field: 'versionHistory', reason: 'Its earlier versions were left out.' }]);
+    const { versionHistory: _none, ...without } = LIVED;
+    for (const row of [without, { ...without, versionHistory: [] }]) expect(prepareSettlementEntry(row, { restoreLifecycle: true }).restoreNotices).toBeUndefined();
   });
 
-  it('stores a change log as its one reader reads it back, and an edit\'s time only where it is a text', () => {
+  it('brings no change log of an older file, and an edit\'s time only where it is a text', () => {
     const line = { id: 'e1', at: '2026-12-02T10:00:00.000Z', kinds: ['institutions'], acts: [{ act: 'add', of: 'institution', name: 'Mill' }] };
     const of = (state) => prepareSettlementEntry({ ...LIVED, campaignState: { ...LIVED.campaignState, ...state } }, { restoreLifecycle: true }).entry.campaignState;
-    const read = of({ editedAt: '2026-12-02T10:00:00.000Z', changeLog: [{ ...line, html: '<b>x</b>' }, { id: 'e2' }, { ...line, id: 'e3', at: '9999-01-01T00:00:00.000Z' }] });
-    expect([read.changeLog, read.editedAt, read.locks]).toEqual([[line], '2026-12-02T10:00:00.000Z', { npcs: true }]);
+    const read = of({ editedAt: '2026-12-02T10:00:00.000Z', changeLog: [line] });
+    expect([Object.hasOwn(read, 'changeLog'), read.editedAt, read.locks]).toEqual([false, '2026-12-02T10:00:00.000Z', { npcs: true }]);
     for (const [changeLog, editedAt] of [['x', 7], [[{ id: 'e2' }], { toString: 1 }], [{ 0: line }, null]]) {
       const bad = of({ changeLog, editedAt });
       expect([Object.hasOwn(bad, 'changeLog'), Object.hasOwn(bad, 'editedAt'), bad.phase]).toEqual([false, false, 'canon']);
@@ -344,9 +347,8 @@ describe('admitRestoredLifecycle — fail closed PER FIELD (§359.10)', () => {
     expect(admitted.campaignState.eventLog).toEqual([]);
     expect(admitted.campaignState.phase).toBe('canon');
     expect(admitted.campaignState.systemState).toEqual({ unrest: 1 });
-    expect(admitted.versionHistory).toEqual([{ id: 'snap-1' }]);
     expect(admitted.notices.map(n => n.field).sort())
-      .toEqual(['aiData', 'campaignState.eventLog']);
+      .toEqual(['aiData', 'campaignState.eventLog', 'versionHistory']);
     for (const notice of admitted.notices) expect(notice.reason).toMatch(/\S/);
   });
 
@@ -367,13 +369,13 @@ describe('admitRestoredLifecycle — fail closed PER FIELD (§359.10)', () => {
     expect(admitted.notices).toEqual([]);
   });
 
-  it('resets a non-array versionHistory and restores the siblings whole', () => {
+  it('leaves out what is no list of versions as it leaves out one, and restores the siblings whole', () => {
     const admitted = admitRestoredLifecycle({
       aiData: { aiDailyLife: ['dawn'] },
       campaignState: { phase: 'canon', eventLog: [] },
       versionHistory: { nope: true },
     });
-    expect(admitted.versionHistory).toEqual([]);
+    expect(Object.hasOwn(admitted, 'versionHistory')).toBe(false);
     expect(admitted.aiData).toEqual({ aiDailyLife: ['dawn'] });
     expect(admitted.campaignState.phase).toBe('canon');
     expect(admitted.notices.map(n => n.field)).toEqual(['versionHistory']);
@@ -384,7 +386,6 @@ describe('admitRestoredLifecycle — fail closed PER FIELD (§359.10)', () => {
     expect(admitted).toEqual({
       aiData: {},
       campaignState: { phase: 'draft', eventLog: [] },
-      versionHistory: [],
       notices: [],
     });
   });

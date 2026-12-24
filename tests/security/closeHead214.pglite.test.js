@@ -158,7 +158,13 @@ it('PRESENCE: 214 exists and is the net-current body of the sanitizer and of the
   // in the place of 233's; 233 beside 217, below, as it stood
   const NEWEST = files.find((f) => f.startsWith('243_'));
   expect(lastDefiner('_gallery_sanitize_public_json')).toBe(NEWEST);
-  const [of233, of243] = [sanitizerOf(LAST), sanitizerOf(NEWEST)];
+  // RE-AIMED (2026-12-24): nobody's age is served. Its four lines stand once, together, and are read first; beside them 243 is as it stood
+  const AGE = ["      -- nobody's age is served (publicSafe.js :: publicNpc alike)", "      if is_npc_obj and key = 'physical' and jsonb_typeof(sanitized) = 'object' then",
+    "        sanitized := sanitized - 'age';", '      end if;'];
+  const [of233, laid] = [sanitizerOf(LAST), sanitizerOf(NEWEST)];
+  const from = laid.indexOf(AGE[0]);
+  expect(laid.slice(from, from + AGE.length), 'the four lines of the age').toEqual(AGE);
+  const of243 = laid.filter((_, i) => i < from || i >= from + AGE.length);
   expect(of243.filter((l) => !of233.includes(l)).map((l) => l.trim())).toEqual([
     "gathered jsonb[]; -- 243: a list's kept parts, laid down once",
     '-- 243: a value that holds nothing is itself (the last line of this function), and is not asked for',

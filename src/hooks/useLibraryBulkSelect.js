@@ -15,7 +15,6 @@
 
 import { useCallback, useState } from 'react';
 import { filesWithoutSeeds } from '../lib/exportSeedStrip.js';
-import { rowWithoutLog } from '../domain/changeLog/carryChangeLog.js';
 import { ACCOUNT_EXPORT_VERSION } from '../lib/accountTransferContract.js';
 
 /**
@@ -108,8 +107,8 @@ export function useLibraryBulkSelect({
       setExportError('');
       const blob = new Blob(
         // Point 129 (decision SEED-3, ruling 129-S4): the file carries no seed. It wears the account export's own
-        // envelope, so "Import data" in the Account takes it back (second pass, row 776). It is made to be handed on: no change log.
-        [JSON.stringify({ version: ACCOUNT_EXPORT_VERSION, exportedAt: new Date().toISOString(), settlements: filesWithoutSeeds({ saves: selectedSaves.map(rowWithoutLog) }).saves, campaigns: [] }, null, 2)],
+        // envelope, so "Import data" in the Account takes it back (second pass, row 776). It is made to be handed on: no Chronicle.
+        [JSON.stringify({ version: ACCOUNT_EXPORT_VERSION, exportedAt: new Date().toISOString(), settlements: filesWithoutSeeds({ saves: selectedSaves }).saves, campaigns: [] }, null, 2)],
         { type: 'application/json' },
       );
       const url = URL.createObjectURL(blob);

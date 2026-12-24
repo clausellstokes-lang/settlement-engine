@@ -2,13 +2,8 @@
  * proseFieldLabels.js — the one display-label vocabulary for the queue-wired
  * prose paths.
  *
- * WHY THIS IS A LEAF. The map was born inside WorkbenchProseEditor.jsx, which
- * is correct while it has one consumer and wrong the moment it has two: the
- * Versions-tab diff view (VersionDiffView.jsx) needs the same path-to-label
- * vocabulary to name a changed field in plain words, and a lazy leaf importing
- * the editor component would drag the whole authoring panel into the diff
- * chunk. Extracted here as pure frozen data with zero imports, so both
- * surfaces share ONE spelling and neither pulls the other's UI.
+ * WHY THIS IS A LEAF. Pure frozen data with zero imports, so a second reader of
+ * the labels shares ONE spelling without pulling the editor's own page.
  *
  * WorkbenchProseEditor re-exports PROSE_FIELD_LABELS so its existing importers
  * and its lockstep pin (tests/components/workbenchProseEditor.test.jsx, which

@@ -14,7 +14,8 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import { mutateSettlement } from '../../src/domain/events/mutate.js';
 import { scrubUndoneEvent } from '../../src/domain/events/undoEvent.js';
 import { stripDerivedConfigKeys } from '../../src/store/settlementSlice.js';
-import { snapshotSettlement, planTimelineUndo } from '../../src/store/settlementSliceHelpers.js';
+import { planTimelineUndo } from '../../src/store/settlementSliceHelpers.js';
+import { layVersion } from '../../src/domain/versions/layVersion.js';
 import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
 import {
   deriveUserRoutePath,
@@ -142,10 +143,13 @@ describe('the route mark survives every lifecycle path', () => {
     expect(entry).toMatchObject({ id: B, name: 'Beta', bidirectional: true });
   });
 
-  test('it survives a snapshot and restore', () => {
-    const routed = mutate(gen(BASE_CFG, SEED), routeEvent());
-    const snapshot = snapshotSettlement(routed);
-    expect(recordedUserRouteIds(snapshot)).toEqual(new Set([EDGE]));
+  // RE-AIMED (VERSIONS, 2026-12-24): its other half stands on another settlement, so a restore leaves the route as it stands today, both ways
+  test('it survives the restore of a version from before it, and none comes back with one that held it', () => {
+    const base = gen(BASE_CFG, SEED);
+    const routed = mutate(base, routeEvent());
+    const row = (settlement) => ({ id: 'a', name: settlement.name, settlement });
+    expect(recordedUserRouteIds(layVersion({ data: base }, row(routed)).settlement)).toEqual(new Set([EDGE]));
+    expect(recordedUserRouteIds(layVersion({ data: routed }, row(base)).settlement)).toEqual(new Set());
   });
 
   test('the domain undo removes BOTH marks, leaving no half a route behind', () => {

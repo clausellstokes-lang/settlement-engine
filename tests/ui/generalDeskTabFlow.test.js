@@ -629,7 +629,7 @@ describe('THE FIXTURE IS SHAPED LIKE A REAL TOWN (the desk law\'s trap 4)', () =
 
   test('the ROUTER threads the public condition to every tab this lane draws on', () => {
     const router = readFileSync(join(HERE, '../../src/components/OutputContainer.jsx'), 'utf8');
-    expect(router).toContain('const publicDossier = readOnly && !saveId;');
+    expect(router).toContain('const publicDossier = readOnly && !saveId && !past;');
     const overviewCase = router.split('\n').find((l) => l.includes("case 'overview':"));
     expect(overviewCase).toBeTruthy();
     expect(overviewCase).toContain('publicDossier={publicDossier}');

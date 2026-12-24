@@ -22,7 +22,6 @@ import { addressAt, holdsSide, rowOfSave, stillHeld, viewerOf } from '../../stor
 import { RENAME_STEP, renameSaveCheck } from '../townPages/renameHides.js';
 import { carryHides, hidesAsCards } from '../townPages/carryHides.js';
 import { closeCardEyes, moveRowHalf } from '../editKit/editKitState.js';
-import { carryChangeLog } from '../../domain/changeLog/carryChangeLog.js';
 
 /** @typedef {import('../../store/lastChange.js').Half} Half */
 /** @typedef {import('../../store/lastChange.js').Side} Side */
@@ -111,10 +110,17 @@ async function layName(get, set, row, half, to) {
   withdrawSaveUpdate(row.id, { name: '', settlement: {}, campaignState: {} });
   set((draft) => {
     const at = draft.savedSettlements.findIndex((/** @type {any} */ r) => String(r?.id) === String(row.id));
-    if (at >= 0) draft.savedSettlements[at] = { ...draft.savedSettlements[at], name: row.name, settlement: row.settlement, campaignState: { ...row.campaignState, ...carryChangeLog(draft.savedSettlements[at].campaignState) }, timestamp: row.timestamp };
+    if (at >= 0) draft.savedSettlements[at] = { ...draft.savedSettlements[at], name: row.name, settlement: row.settlement, campaignState: row.campaignState, timestamp: row.timestamp };
     if (draft.activeSaveId != null && String(draft.activeSaveId) === String(row.id)) for (const k of LIVE_KEYS) draft[k] = stood[k];
   });
   return false;
+}
+
+/** A restored version: the other side laid whole, by the road that restored it. @param {() => any} get @param {StoreSet} set @param {any} row @param {Half} half @param {Side} to */
+async function layVersionSide(get, set, row, half, to) {
+  const [{ layWholeState }, { layState }] = await Promise.all([import('../../store/wholeStateWrite.js'), import('../../domain/versions/layVersion.js')]);
+  const { told } = await layWholeState(get, set, row.id, (fresh) => layState(/** @type {import('../../store/lastChange.js').VersionHalf} */ (half)[to], fresh));
+  return told === 'done' || told === 'same';
 }
 
 /** @param {() => any} get @param {StoreSet} set @param {unknown} saveId @param {Half} half @param {Side} to @param {any} overrides */
@@ -125,6 +131,7 @@ async function lay(get, set, saveId, half, to, overrides) {
     switch (half.road) {
       case 'record': return await layRecord(get, set, row, half, to, overrides);
       case 'part': return await layPart(get, row, half, to);
+      case 'version': return await layVersionSide(get, set, row, half, to);
       case 'name': return await layName(get, set, row, half, to);
       default: return await layNotes(get, row, half, to);
     }

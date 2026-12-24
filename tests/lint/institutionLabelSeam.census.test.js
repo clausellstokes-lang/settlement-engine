@@ -91,10 +91,6 @@ const THREADED = Object.freeze({
  * @type {Readonly<Record<string, { count: number, why: string }>>}
  */
 const ALLOWED_RAW_READS = Object.freeze({
-  'src/components/changeLog/keptCards.jsx': {
-    count: 1,
-    why: 'finds the house a change removed among the page\'s own entries by the name it is stored under; the card it draws prints the name through the page\'s own seam',
-  },
   'src/components/primitives/InstitutionLink.jsx': {
     count: 1,
     why: 'resolveInstitutionByName LOOKS THE INSTITUTION UP in settlement.institutions, which stores the raw catalogue key',
@@ -255,7 +251,8 @@ describe('the institution label seam — the habitat is exactly the frozen one',
     // src/domain/compendium/institutionFacts.js, outside this census's trees; a shrink.
     // 4 -> 5 (2026-12-22, TownPersonPage.jsx): a presence test alone, its row above carries the reason; the name prints through the seam.
     // 5 -> 6 (2026-12-23, CHRONICLE 1): the change log finds a removed house by its stored name; its row above carries the reason.
-    expect(Object.keys(ALLOWED_RAW_READS)).toHaveLength(8);
+    // 8 -> 7 (2026-12-24, CHRONICLE 2): the Chronicle reads the page itself and finds no house by its stored name.
+    expect(Object.keys(ALLOWED_RAW_READS)).toHaveLength(7);
   });
 });
 

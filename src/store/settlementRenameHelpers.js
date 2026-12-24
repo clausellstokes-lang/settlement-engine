@@ -44,7 +44,7 @@
  */
 import { cloneJson, persistSaveUpdate } from './settlementSliceHelpers.js'; import { renameTownInRecord, renameTownInCampaign, campaignOtherNames, renameTownInEventLog, townNameRewrite } from '../domain/townRename.js'; // point 124 K2; 124c K2-12, (A)
 import { saves as savesService } from '../lib/saves.js';
-import { persistCampaignState } from './campaignSliceShared.js'; // point 124c K2-12: the campaign row, saved in the same act
+import { landedOrWaits, persistCampaignState } from './campaignSliceShared.js'; // point 124c K2-12: the campaign row, saved in the same act
 
 // NO STATIC IMPORT OF ../domain/factionRename.js — see the FIRST-PAINT note on
 // renameFactionImpl. This module is reached from the EAGER settlementSlice, so a
@@ -74,7 +74,7 @@ import { persistCampaignState } from './campaignSliceShared.js'; // point 124c K
  * @param {Function} set  the slice's set() (Immer producer)
  * @param {string|number} id
  * @param {string} newName
- * @param {(landing: Promise<boolean>) => void} [told] handed the row's write as it is sent: whether it landed (UNDO 1)
+ * @param {(landing: Promise<boolean>, waits: () => boolean) => void} [told] handed the row's write as it is sent: whether it landed (UNDO 1)
  * @returns {boolean} true when a canon flavor entry was recorded.
  */
 export function renameSettlementImpl(get, set, id, newName, told) {
@@ -174,17 +174,33 @@ export function renameSettlementImpl(get, set, id, newName, told) {
   // synchronous; the campaigns' rewrite is chained on `loadCampaigns()`'s own promise (the store's entry shares the load in flight,
   // `campaignEntryDelegates.js`), so renames made before it resolves reach the campaign in their order. A FAILED load writes
   // nothing (a named limit: with the campaigns loaded, renaming the town back and forward once rewrites the old name).
-  const pending = deferredCampaignRename; const loadCampaigns = get().loadCampaigns;
-  if (pending && get().auth?.tier !== 'anon' && typeof loadCampaigns === 'function') {
-    Promise.resolve(loadCampaigns()).then(() => {
-      if (get().campaignsLoaded !== true) return;
-      /** @type {unknown[]} */ let ids = [];
-      set((state) => { ids = renameTownInMemberCampaigns(state, pending.saveId, pending.oldName, trimmed); });
-      if (ids.length) persistCampaignState(get(), ids.length === 1 ? ids[0] : ids);
-    }).catch(() => {});
-  }
-  if (persist && !get().flushSuppressPersist) { const landing = persistSaveUpdate(id, persist); told?.(landing); } if (renamed?.oldName) get().applyCosmeticRename?.({ saveId: renamed.saveId, oldName: renamed.oldName, newName: trimmed, kind: 'town' });
+  const pending = /** @type {{ saveId: unknown, oldName: string } | null} */ (deferredCampaignRename);
+  if (pending) campaignsFollowWhenLoaded(get, set, pending.saveId, pending.oldName, trimmed);
+  if (persist && !get().flushSuppressPersist) { const landing = persistSaveUpdate(id, persist); told?.(landing, () => landedOrWaits(false, id, persist)); } if (renamed?.oldName) get().applyCosmeticRename?.({ saveId: renamed.saveId, oldName: renamed.oldName, newName: trimmed, kind: 'town' });
   return recorded;
+}
+
+/** The campaign half of a rename where the campaigns are not in memory yet. @param {Function} get @param {Function} set @param {unknown} saveId @param {string} oldName @param {string} newName */
+function campaignsFollowWhenLoaded(get, set, saveId, oldName, newName) {
+  const loadCampaigns = get().loadCampaigns;
+  if (get().auth?.tier === 'anon' || typeof loadCampaigns !== 'function') return;
+  Promise.resolve(loadCampaigns()).then(() => { if (get().campaignsLoaded === true) campaignsTakeName(get, set, saveId, oldName, newName); }).catch(() => {});
+}
+/** @param {Function} get @param {Function} set @param {unknown} saveId @param {string} oldName @param {string} newName */
+function campaignsTakeName(get, set, saveId, oldName, newName) {
+  /** @type {unknown[]} */ let ids = [];
+  set((/** @type {any} */ state) => { ids = renameTownInMemberCampaigns(state, saveId, oldName, newName); });
+  if (ids.length) persistCampaignState(get(), ids.length === 1 ? ids[0] : ids);
+}
+/**
+ * THE CAMPAIGNS TAKE A SETTLEMENT'S NAME where its row has it already (VERSIONS: a restored state brings its own name): the half of `renameSettlementImpl`
+ * above that is the campaigns', by the same rule and the same wait, and nothing of the row.
+ * @param {Function} get @param {Function} set @param {unknown} saveId @param {string} oldName @param {string} newName
+ */
+export function campaignsFollowTownName(get, set, saveId, oldName, newName) {
+  if (!oldName || !newName || oldName === newName) return;
+  if (get().campaignsLoaded === true) campaignsTakeName(get, set, saveId, oldName, newName);
+  else campaignsFollowWhenLoaded(get, set, saveId, oldName, newName);
 }
 
 /**
@@ -342,10 +358,8 @@ export function canonizeSavedSettlementImpl(get, set, id) {
  * writer needs the OLD name for its receipt.
  *
  * DELIBERATELY DEFERRED — documented, not a bug to re-find. UNDO IS
- * SINGLE-SAVE. When this rename is committed through the pending-edits queue,
- * the Change Dock's snapshot undo (revertToSnapshot, settlementSlice) reads ONE
- * save's versionHistory and restores ONE settlement. The neighbour rows this
- * function rewrote keep the NEW name after that undo, and the compensating
+ * SINGLE-SAVE. A restored version (store/wholeStateWrite.js) lays ONE
+ * settlement. The neighbour rows this function rewrote keep the NEW name after that undo, and the compensating
  * action is to rename back. Widening undo to span saves means a cross-save
  * snapshot, which is a persistence-shape change and owner-gated. This is not a
  * regression: the library lane cascaded to neighbours with no undo at all, so

@@ -1,286 +1,221 @@
-/** @vitest-environment jsdom */
 /**
- * versionsTab.test.jsx — P143 / X-7 fold-in contract.
+ * @vitest-environment jsdom
  *
- * Pins that the locked state of the Cartographer-gated Versions tab now
- * routes through the shared LockedDestination primitive (not the old
- * hand-rolled card), while paid users still get the timeline.
- *
- *   • Free tier + flag on → the LockedDestination pitch renders, not the
- *     timeline.
- *   • Paid tier + flag on → the timeline renders, not the locked pitch.
- *   • Flag off → the dev "flip the flag" notice.
- *
- * RE-KEYED BY CAUSE (lane TIER-PARITY-FIX V3, 2026-11-09, the owner's tier law; the chair's
- * ruling V3): version history is at parity, revert included — the locked pitch is struck and
- * the free owner gets the timeline and every lever. The two "free → locked pitch" arms are
- * re-keyed to the cause: the free owner reads the same timeline, snapshot, compare and revert.
+ * tests/components/versionsTab.test.jsx: THE PAGE "Versions" (VERSIONS, 2026-12-24): the page holds choices, the bookmark holds actions. Drawn inside
+ * the bookmark's own hand (the rail's context), against a stand-in of the server's face: the list, one copy, a snapshot, its name, each refusal.
  */
+import React from 'react';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { fireEvent, render, screen, cleanup } from '@testing-library/react';
-
-// Purchases OPEN for this file: these pins hold the post-launch behavior of the
-// upgrade CTA (enabled, clickable, exact name). The closed pre-launch state is
-// pinned in tests/components/launchLock.upsells.test.jsx.
-vi.mock('../../src/lib/launchGate.js', async (importOriginal) => ({ ...(await importOriginal()), purchasesOpen: () => true }));
-
-const flagMock = vi.fn(() => true);
-vi.mock('../../src/lib/flags.js', () => ({ flag: (...a) => flagMock(...a) }));
-
-vi.mock('../../src/lib/analytics.js', () => ({
-  Funnel: { track: vi.fn() },
-  EVENTS: { LOCKED_DESTINATION_SHOWN: 'locked_destination_shown' },
+const h = vi.hoisted(() => ({
+  phone: false, rail: null, lines: [], waiting: false, routes: [], used: [],
+  server: { list: null, copy: null, take: null, name: null },
 }));
-
-vi.mock('../../src/store/index.js', () => {
-  const data = {
-    auth: { tier: 'wanderer' },
-    setPurchaseModalOpen: vi.fn(),
-    revertToSnapshot: vi.fn(() => true),
-    recordSnapshot: vi.fn(() => ({ ok: true, after: { snapshotId: 'snap-new' } })),
-  };
-  function useStore(selector) { return selector(data); }
-  useStore.__set = (next) => Object.assign(data, next);
-  return { useStore };
-});
+vi.mock('../../src/lib/supabase.js', () => ({ isConfigured: true, supabase: {} }));
+vi.mock('../../src/lib/settlementVersions.js', async (load) => ({
+  ...(await load()), VERSIONS_KEPT: true,
+  listVersions: (id) => h.server.list(id), readVersionCopy: (id) => h.server.copy(id), takeSnapshot: (id) => h.server.take(id), nameVersion: (id, n) => h.server.name(id, n),
+}));
+vi.mock('../../src/hooks/useIsMobile.js', async (load) => ({ ...(await load()), default: () => h.phone }));
+vi.mock('../../src/hooks/useRoute.js', async (load) => ({ ...(await load()), navigate: (...a) => h.routes.push(a) }));
+vi.mock('../../src/lib/usage.js', async (load) => ({ ...(await load()), usedTool: (...a) => h.used.push(a.join('.')) }));
+vi.mock('../../src/store/wholeStateWrite.js', () => ({ changeOnItsWay: () => h.waiting }));
+vi.mock('../../src/store/lineAfter.js', () => ({ lineAfter: (_l, _g, id, fact) => h.lines.push([id, fact]) }));
+vi.mock('../../src/components/organic/DossierRail.jsx', () => ({ useHandRailActions: (acts, undo, also) => { h.rail = { acts, undo, also }; return true; } }));
 
 import VersionsTab from '../../src/components/settlement/VersionsTab.jsx';
 import { useStore } from '../../src/store/index.js';
+import { chosenBefore, enterVersion, forgetChosen, leaveVersion } from '../../src/components/settlement/versionPreview.js';
+import { formatTs } from '../../src/components/settlement/versionsView.js';
+import '../../src/domain/versions/layVersion.js'; // the page loads it with the press
+import { VERSIONS, VERSION_REFUSALS } from '../../src/copy/versions.js';
 
-describe('VersionsTab — X-7 locked-destination fold-in', () => {
-  beforeEach(() => {
-    flagMock.mockReturnValue(true);
-    useStore.__set({
-      auth: { tier: 'wanderer' },
-      setPurchaseModalOpen: vi.fn(),
-      revertToSnapshot: vi.fn(() => true),
-      recordSnapshot: vi.fn(() => ({ ok: true, after: { snapshotId: 'snap-new' } })),
-    });
-    try { sessionStorage.clear(); } catch { /* ignore */ }
+const DAILY = { id: 'v3', at: '2026-12-24T14:00:12Z', kind: 'daily', name: null };
+const HAND = { id: 'v2', at: '2026-12-22T19:30:00Z', kind: 'hand', name: null };
+const NAMED = { id: 'v1', at: '2026-12-20T09:30:00Z', kind: 'hand', name: 'Before the siege' };
+const RECORD = { name: 'Moor', tier: 'town', institutions: [], npcs: [], config: {} };
+const COPY = { name: 'Moor', tier: 'town', data: RECORD, dossier_edits: [], narration: null, closed: [] };
+
+const settle = () => act(async () => { await new Promise((r) => { setTimeout(r, 15); }); });
+const draw = async (save = { id: 's1' }) => { const seen = render(<VersionsTab save={save} />); await settle(); return seen; };
+const words = () => h.rail.acts.map((a) => a.words);
+const line = (id) => h.rail.acts.find((a) => a.id === id);
+const press = async (id) => { act(() => { line(id).onAction(); }); await settle(); await settle(); };
+const chosen = () => screen.getAllByRole('button').filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.textContent);
+
+beforeEach(() => {
+  Object.assign(h, { phone: false, rail: null, lines: [], waiting: false, routes: [], used: [] });
+  h.server = { list: async () => [DAILY, HAND, NAMED], copy: async () => COPY, take: async () => ({ id: 'v4', at: '2026-12-24T15:00:00Z', kind: 'hand', name: null }), name: async (_id, n) => n || null };
+  useStore.setState((s) => { s.savedSettlements = [{ id: 's1', name: 'Moor', tier: 'town', settlement: RECORD, dossier_edits: [], aiData: {} }]; });
+});
+afterEach(() => { cleanup(); leaveVersion(); forgetChosen(); });
+
+describe('the page holds the choices', () => {
+  it('the newest first, one line and one choice each, the newest chosen as the page opens', async () => {
+    await draw();
+    const set = screen.getByRole('group', { name: VERSIONS.title });
+    expect(set.getAttribute('data-blot-set')).toBe('');
+    expect(within(set).getAllByRole('button').map((b) => b.textContent)).toEqual([formatTs(DAILY.at), `${formatTs(HAND.at)}Snapshot`, `${formatTs(NAMED.at)}Before the siege`]);
+    expect(chosen()).toEqual([formatTs(DAILY.at)]);
+    expect(screen.getByText(VERSIONS.lead)).toBeTruthy();
+    expect(screen.getByText(VERSIONS.restoreLine)).toBeTruthy();
   });
-  afterEach(() => cleanup());
 
-  it('renders the timeline (never a locked pitch) for a free owner — version history is at parity', () => {
-    render(<VersionsTab save={{ name: 'Hollowmere', savedAt: Date.now() }} />);
-    expect(screen.getByText('Versions')).toBeTruthy();
-    expect(screen.queryByText('Cartographer · Version history')).toBeNull(); // anchored: the timeline heading above
-    expect(screen.queryByRole('button', { name: 'See Cartographer' })).toBeNull();
+  it('a press chooses that one alone, and the page itself holds no other button', async () => {
+    await draw();
+    fireEvent.click(screen.getByRole('button', { name: /Before the siege/ }));
+    expect(chosen()).toEqual([`${formatTs(NAMED.at)}Before the siege`]);
+    expect(screen.getAllByRole('button')).toHaveLength(3);
+    fireEvent.click(screen.getByRole('button', { name: /Before the siege/ }));
+    expect(h.used, 'counted once: the line that is chosen already is no new choice').toEqual(['versions.chosen']);
   });
 
-  it('renders the timeline (not the pitch) for paid users', () => {
-    useStore.__set({ auth: { tier: 'premium' }, setPurchaseModalOpen: vi.fn() });
-    render(<VersionsTab save={{ name: 'Hollowmere', savedAt: Date.now() }} />);
-    expect(screen.getByText('Versions')).toBeTruthy();
-    expect(screen.queryByText('Cartographer · Version history')).toBeNull();
+  it('after "Exit preview" the version that was looked at is the chosen one', async () => {
+    enterVersion({ saveId: 's1', version: HAND, copy: COPY, state: /** @type {any} */ ({}) });
+    leaveVersion();
+    expect(chosenBefore('s1')).toBe('v2');
+    await draw();
+    expect(chosen()).toEqual([`${formatTs(HAND.at)}Snapshot`]);
   });
 
-  it('shows the flag-off notice when the feature flag is off', () => {
-    flagMock.mockReturnValue(false);
-    render(<VersionsTab save={{ name: 'Hollowmere' }} />);
-    expect(screen.getByText('Under development')).toBeTruthy(); // RE-AIMED 2026-12-22 (RUN 2, the first pass's rows, group B, 583ca2c8f8)
-  });
-
-  it('reverts a paid user to a confirmed saved snapshot', () => {
-    const revertToSnapshot = vi.fn(() => true);
-    useStore.__set({
-      auth: { tier: 'premium' },
-      setPurchaseModalOpen: vi.fn(),
-      revertToSnapshot,
-    });
-
-    render(<VersionsTab save={{
-      id: 'save-1',
-      name: 'Hollowmere',
-      versionHistory: [
-        {
-          id: 'snap-1',
-          ts: '2024-03-10T12:00:00Z',
-          label: 'Before the siege',
-          settlement: { name: 'Hollowmere' },
-        },
-      ],
-    }} />);
-
-    fireEvent.click(screen.getByRole('button', { name: /Restore this snapshot/i }));
-    fireEvent.click(screen.getByRole('button', { name: 'Restore' }));
-
-    expect(revertToSnapshot).toHaveBeenCalledWith({ saveId: 'save-1', snapshotId: 'snap-1' });
+  it('none yet, not in the Library, and not to be read: each in one sentence, and "Preview" cannot be pressed', async () => {
+    h.server.list = async () => [];
+    await draw();
+    expect(screen.getByText(VERSIONS.none)).toBeTruthy();
+    expect(line('version-preview').disabled).toBe(true);
+    cleanup();
+    await draw(null);
+    expect(screen.getByText(VERSIONS.unsaved)).toBeTruthy();
+    cleanup();
+    let broken = true;
+    h.server.list = async () => { if (broken) throw new Error('down'); return [DAILY]; };
+    await draw();
+    expect(screen.getByRole('alert').textContent).toContain(VERSIONS.unread);
+    expect(screen.queryByText(VERSIONS.none)).toBeNull();
+    broken = false;
+    fireEvent.click(screen.getByRole('button', { name: VERSIONS.again }));
+    await settle();
+    expect(screen.queryByRole('alert')).toBeNull();
+    expect(chosen()).toEqual([formatTs(DAILY.at)]);
   });
 });
 
-// ── Queue #18 BUILD: the manual snapshot lever + the side-by-side comparison ──
-//
-// Both features were sold by the locked pitch and did not exist (Wave R-1
-// un-promised them; the owner then ruled BUILD). These pins hold the shipped
-// behavior so the pitch can never outrun the surface again.
-//
-// The snapshot payloads below use the shape the REAL store writer emits
-// (`{ id, ts, kind, label, settlement }`, settlementSlice.js#recordSnapshot),
-// not the legacy `snapshot` spelling the timeline builder used to read.
-// tests/components/versionDiffView.test.jsx proves that shape against the live
-// store rather than trusting this fixture.
-
-const paidStore = (over = {}) => ({
-  auth: { tier: 'premium' },
-  setPurchaseModalOpen: vi.fn(),
-  revertToSnapshot: vi.fn(() => true),
-  recordSnapshot: vi.fn(() => ({ ok: true, after: { snapshotId: 'snap-new' } })),
-  ...over,
-});
-
-const savedWith = (versionHistory) => ({
-  id: 'save-1',
-  name: 'Hollowmere',
-  versionHistory,
-});
-
-const SNAP_EARLY = {
-  id: 'snap-1',
-  ts: '2024-03-01T12:00:00Z',
-  kind: 'manual',
-  label: 'Before the siege',
-  settlement: { name: 'Hollowmere', population: 2000 },
-};
-const SNAP_LATE = {
-  id: 'snap-2',
-  ts: '2024-03-10T12:00:00Z',
-  kind: 'manual',
-  label: 'After the siege',
-  settlement: { name: 'Hollowmere', population: 1500 },
-};
-
-describe('VersionsTab — manual snapshot on demand (queue #18)', () => {
-  beforeEach(() => { flagMock.mockReturnValue(true); });
-  afterEach(() => cleanup());
-
-  it('dispatches recordSnapshot against the active save with the manual kind', () => {
-    const recordSnapshot = vi.fn(() => ({ ok: true, after: { snapshotId: 'snap-new' } }));
-    useStore.__set(paidStore({ recordSnapshot }));
-
-    render(<VersionsTab save={savedWith([])} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Take a snapshot' }));
-
-    expect(recordSnapshot).toHaveBeenCalledWith({
-      saveId: 'save-1',
-      kind: 'manual',
-      label: 'Snapshot',
-    });
+describe('the name of a snapshot taken by hand', () => {
+  it('stands beside those alone; to write there chooses the line; it is kept as the field is left, and once', async () => {
+    const kept = vi.fn(async (_id, n) => n);
+    h.server.name = kept;
+    await draw();
+    const fields = screen.getAllByLabelText(VERSIONS.name);
+    expect(fields.map((f) => f.value)).toEqual(['', 'Before the siege']);
+    fireEvent.change(fields[0], { target: { value: 'Two gates ' } });
+    expect(chosen()).toEqual([`${formatTs(HAND.at)}Snapshot`]);
+    expect(kept).not.toHaveBeenCalled();
+    fireEvent.keyDown(fields[0], { key: 'Enter' });
+    fireEvent.blur(fields[0]);
+    await settle();
+    expect(kept.mock.calls).toEqual([['v2', 'Two gates']]);
+    expect(chosen()).toEqual([`${formatTs(HAND.at)}Two gates`]);
+    expect(h.lines).toEqual([['s1', { act: 'snapshot-name', version: 'v2', taken: HAND.at, name: 'Two gates' }]]);
   });
 
-  it('passes the typed label through and clears the field', () => {
-    const recordSnapshot = vi.fn(() => ({ ok: true, after: { snapshotId: 'snap-new' } }));
-    useStore.__set(paidStore({ recordSnapshot }));
-
-    render(<VersionsTab save={savedWith([])} />);
-    const input = screen.getByLabelText(/Name this snapshot/i);
-    fireEvent.change(input, { target: { value: '  Before session 4  ' } });
-    fireEvent.click(screen.getByRole('button', { name: 'Take a snapshot' }));
-
-    expect(recordSnapshot).toHaveBeenCalledWith({
-      saveId: 'save-1',
-      kind: 'manual',
-      label: 'Before session 4',
-    });
-    expect(input.value).toBe('');
-  });
-
-  it('the recorded snapshot appears as a timeline row that can be reverted to and compared', () => {
-    useStore.__set(paidStore());
-    const { rerender } = render(<VersionsTab save={savedWith([])} />);
-    expect(screen.queryByText('Before the siege')).toBeNull();
-
-    // What the store hands back after the write.
-    rerender(<VersionsTab save={savedWith([SNAP_EARLY])} />);
-    expect(screen.getByText('Before the siege')).toBeTruthy();
-    expect(screen.getByRole('button', { name: /Restore this snapshot/i })).toBeTruthy();
-    // "Compare" is drawn only once there are two (sheet 10 row 1166).
-    expect(screen.queryByRole('button', { name: 'Compare' })).toBeNull(); // anchored: the row above
-    rerender(<VersionsTab save={savedWith([SNAP_EARLY, SNAP_LATE])} />);
-    expect(screen.getAllByRole('button', { name: 'Compare' })).toHaveLength(2);
-  });
-
-  it('surfaces the failure copy and takes no snapshot when the action refuses', () => {
-    useStore.__set(paidStore({ recordSnapshot: vi.fn(() => null) }));
-    render(<VersionsTab save={savedWith([])} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Take a snapshot' }));
-    expect(screen.getByText(/was not taken/i)).toBeTruthy();
-  });
-
-  it('withholds the lever on an unsaved settlement rather than writing where the tab cannot read', () => {
-    // recordSnapshot with no saveId appends to the DRAFT sibling, which this
-    // tab never reads. Offering the button there would look like a silent
-    // no-op, so the tab says what to do instead.
-    useStore.__set(paidStore());
-    render(<VersionsTab save={null} />);
-    expect(screen.queryByRole('button', { name: 'Take a snapshot' })).toBeNull();
-    expect(screen.getByText(/Save this settlement to start taking snapshots/i)).toBeTruthy();
-  });
-
-  it('the free owner gets every lever: snapshot, compare and revert (V3, at parity)', () => {
-    useStore.__set({ ...paidStore(), auth: { tier: 'free' } });
-    render(<VersionsTab save={savedWith([SNAP_EARLY, SNAP_LATE])} />);
-    expect(screen.queryByText('Cartographer · Version history')).toBeNull();
-    expect(screen.getByRole('button', { name: 'Take a snapshot' })).toBeTruthy();
-    expect(screen.getAllByRole('button', { name: 'Compare' })).toHaveLength(2);
-    expect(screen.getAllByRole('button', { name: /Restore this snapshot/i })).toHaveLength(2);
+  it('is kept as the page goes, and a name that was not kept says so', async () => {
+    const kept = vi.fn(async () => { throw new Error('down'); });
+    h.server.name = kept;
+    const { unmount } = await draw();
+    fireEvent.change(screen.getAllByLabelText(VERSIONS.name)[0], { target: { value: 'Lost' } });
+    fireEvent.blur(screen.getAllByLabelText(VERSIONS.name)[0]);
+    await settle();
+    expect(screen.getByRole('alert').textContent).toBe(VERSION_REFUSALS.not_named);
+    unmount();
+    await settle();
+    expect(kept).toHaveBeenCalledTimes(2);
+    expect(h.lines).toEqual([]);
   });
 });
 
-describe('VersionsTab — side-by-side comparison (queue #18)', () => {
-  beforeEach(() => { flagMock.mockReturnValue(true); });
-  afterEach(() => cleanup());
-
-  it('compares nothing on one pick, then renders the comparison of the two chosen snapshots', async () => {
-    useStore.__set(paidStore());
-    render(<VersionsTab save={savedWith([SNAP_EARLY, SNAP_LATE])} />);
-
-    const compareButtons = screen.getAllByRole('button', { name: 'Compare' });
-    expect(compareButtons).toHaveLength(2);
-
-    fireEvent.click(compareButtons[0]);
-    expect(screen.queryByText('Comparing two snapshots')).toBeNull();
-
-    fireEvent.click(screen.getAllByRole('button', { name: 'Compare' })[0]);
-    // The view is a lazy leaf, so it resolves asynchronously.
-    expect(await screen.findByText('Comparing two snapshots')).toBeTruthy();
-    // Known-different fixtures: population moved 2000 to 1500.
-    expect(await screen.findByText('Population')).toBeTruthy();
-    expect(screen.getByText('2,000')).toBeTruthy();
-    expect(screen.getByText('1,500')).toBeTruthy();
+describe('the bookmark holds the actions', () => {
+  it('"Preview" and "Take a snapshot", with "Undo" under them; at a phone\'s width "Preview" alone, and no field', async () => {
+    await draw();
+    expect(words()).toEqual([VERSIONS.preview, VERSIONS.take]);
+    expect(h.rail.also).toEqual({ keepsUndo: true });
+    cleanup();
+    h.phone = true;
+    await draw();
+    expect(words()).toEqual([VERSIONS.preview]);
+    expect(screen.queryByLabelText(VERSIONS.name)).toBeNull();
+    expect(screen.getAllByRole('button')).toHaveLength(3);
   });
 
-  it('orders the pair oldest-first no matter which was picked first', async () => {
-    useStore.__set(paidStore());
-    render(<VersionsTab save={savedWith([SNAP_EARLY, SNAP_LATE])} />);
-
-    // Timeline is newest-first, so index 0 is the LATER snapshot; pick it first.
-    fireEvent.click(screen.getAllByRole('button', { name: 'Compare' })[0]);
-    fireEvent.click(screen.getAllByRole('button', { name: 'Compare' })[0]);
-
-    expect(await screen.findByText(/Before the siege.*to.*After the siege/s)).toBeTruthy();
+  it('"Preview" reads the chosen version\'s copy, stands it in memory and goes to the address, which names no version', async () => {
+    const copy = vi.fn(async () => COPY);
+    h.server.copy = copy;
+    await draw();
+    fireEvent.click(screen.getByRole('button', { name: /Before the siege/ }));
+    await press('version-preview');
+    expect(copy.mock.calls).toEqual([['v1']]);
+    expect(h.routes).toEqual([['settlements', { params: { id: 's1', version: true } }]]);
+    expect(chosenBefore('s1')).toBe('v1');
+    expect(h.used).toEqual(['versions.chosen', 'versions.preview']);
   });
 
-  it('closing the comparison clears both picks', async () => {
-    useStore.__set(paidStore());
-    render(<VersionsTab save={savedWith([SNAP_EARLY, SNAP_LATE])} />);
-    fireEvent.click(screen.getAllByRole('button', { name: 'Compare' })[0]);
-    fireEvent.click(screen.getAllByRole('button', { name: 'Compare' })[0]);
-    fireEvent.click(await screen.findByRole('button', { name: 'Close comparison' }));
-
-    expect(screen.queryByText('Comparing two snapshots')).toBeNull();
-    expect(screen.getAllByRole('button', { name: 'Compare' })).toHaveLength(2);
+  it('a copy that is gone or cannot be read: it says so under its own line and nothing opens', async () => {
+    h.server.copy = async () => null;
+    await draw();
+    await press('version-preview');
+    expect(line('version-preview').reason).toBe(VERSION_REFUSALS.not_opened);
+    h.server.copy = async () => { throw new Error('down'); };
+    await press('version-preview');
+    expect(line('version-preview').reason).toBe(VERSION_REFUSALS.not_opened);
+    expect(h.routes).toEqual([]);
+    expect(h.used, 'each press that was not carried out').toEqual(['versions.failed', 'versions.failed']);
+    fireEvent.click(screen.getByRole('button', { name: /Before the siege/ }));
+    expect(line('version-preview').reason, 'another choice puts the sentence away').toBeNull();
   });
 
-  it('offers no comparison for a legacy entry that carries no stored settlement', () => {
-    useStore.__set(paidStore());
-    render(<VersionsTab save={savedWith([
-      { id: 'snap-bare', ts: '2024-03-02T00:00:00Z', label: 'Payload-free' },
-      SNAP_EARLY,
-      SNAP_LATE,
-    ])} />);
-    // Every row restores (a restore addresses by id); only those with content compare.
-    expect(screen.getAllByRole('button', { name: /Restore this snapshot/i })).toHaveLength(3);
-    expect(screen.getAllByRole('button', { name: 'Compare' })).toHaveLength(2);
+  it('a page left while the copy was on its way opens no preview', async () => {
+    let come = () => {};
+    h.server.copy = () => new Promise((r) => { come = () => r(COPY); });
+    const { unmount } = await draw();
+    act(() => { line('version-preview').onAction(); });
+    expect(line('version-preview')).toMatchObject({ words: VERSIONS.opening, disabled: true });
+    expect(line('version-take').disabled).toBe(true);
+    unmount();
+    come();
+    await settle(); await settle();
+    expect(h.routes).toEqual([]);
+  });
+
+  it('"Take a snapshot": the new line stands at the top and is chosen, and the record of changes gets one line', async () => {
+    await draw();
+    await press('version-take');
+    expect(chosen()).toEqual([`${formatTs('2026-12-24T15:00:00Z')}Snapshot`]);
+    expect(screen.getAllByLabelText(VERSIONS.name)).toHaveLength(3);
+    expect(h.lines).toEqual([['s1', { act: 'snapshot', version: 'v4', taken: '2026-12-24T15:00:00Z', name: '' }]]);
+    expect(h.used).toEqual(['versions.saved']);
+  });
+
+  it.each([
+    ['not taken', new Error('down'), 'not_taken'], ['a hundred of them', { message: 'version_full', code: 'SV409' }, 'many'],
+    ['thirty in one hour', { message: 'version_limit', code: 'SV429' }, 'fast'], ['a server that has none yet', { message: 'x', code: 'PGRST202' }, 'not_taken'],
+  ])('a refused snapshot, %s: its own sentence, and no line', async (_name, error, sentence) => {
+    h.server.take = async () => { throw error; };
+    await draw();
+    await press('version-take');
+    expect(line('version-take')).toMatchObject({ reason: VERSION_REFUSALS[sentence], disabled: false });
+    expect(h.lines).toEqual([]);
+    expect(h.used).toEqual(['versions.failed']);
+    expect(chosen()).toEqual([formatTs(DAILY.at)]);
+  });
+
+  it('a change still on its way refuses the snapshot before the server is asked', async () => {
+    h.waiting = true;
+    const take = vi.fn();
+    h.server.take = take;
+    await draw();
+    await press('version-take');
+    expect(take).not.toHaveBeenCalled();
+    expect(line('version-take').reason).toBe(VERSION_REFUSALS.waiting);
+    expect(h.used).toEqual(['versions.failed']);
   });
 });

@@ -16,7 +16,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { basename, join } from 'node:path';
 
 export const MIGRATION_TRAIN_BASE_HEAD = 121;
-export const MIGRATION_TRAIN_REPO_HEAD = 263;
+export const MIGRATION_TRAIN_REPO_HEAD = 266;
 
 const FORWARD_ONLY_REASON = [
   'No automatic schema rollback is admitted for this wave.',
@@ -1232,6 +1232,65 @@ export const MIGRATION_WAVES = Object.freeze([
       Object.freeze({ kind: 'table', name: 'public.sending_pauses' }),
       Object.freeze({ kind: 'function', name: '_start_pause' }),
       Object.freeze({ kind: 'function', name: '_refuse_site_like_name' }),
+    ]),
+  }),
+  Object.freeze({
+    id: 'a-house-unsaid-has-no-price',
+    from: 264,
+    to: 264,
+    purpose: '264: the prices and the wants a settlement stores by house go from a reader\'s copy with the house that copy does not list '
+      + '(_priced_houses_here, asked by 260\'s _reader_houses_unsaid and _closed_cards_cut). '
+      + 'DEPLOYMENT remains the owner\'s manual act (`supabase db push` plus the applied-head bump).',
+    rollback: Object.freeze({
+      mode: 'forward-only',
+      reason: [
+        FORWARD_ONLY_REASON,
+        'The file carries its own @rollback annotation: 260\'s two functions are run again and the new one dropped; no data moves either way.',
+      ].join(' '),
+    }),
+    expectedObjects: Object.freeze([
+      Object.freeze({ kind: 'function', name: '_priced_houses_here' }),
+    ]),
+  }),
+  Object.freeze({
+    id: 'settlement-changes',
+    from: 265,
+    to: 265,
+    purpose: '265: the Chronicle\'s own table (every change a maker made to a settlement, one row each, read by the maker alone) and the one '
+      + 'function that writes it, add_settlement_change. '
+      + 'DEPLOYMENT remains the owner\'s manual act (`supabase db push` plus the applied-head bump).',
+    rollback: Object.freeze({
+      mode: 'forward-only',
+      reason: [
+        FORWARD_ONLY_REASON,
+        'The file carries its own @rollback annotation: the function and the table are dropped, and every line kept there goes with them.',
+      ].join(' '),
+    }),
+    expectedObjects: Object.freeze([
+      Object.freeze({ kind: 'table', name: 'public.settlement_changes' }),
+      Object.freeze({ kind: 'function', name: 'add_settlement_change' }),
+    ]),
+  }),
+  Object.freeze({
+    id: 'settlement-versions',
+    from: 266,
+    to: 266,
+    purpose: '266: a settlement\'s versions (one on every day it changed, one for each snapshot, each for 30 days, read by the maker alone), the job '
+      + 'that keeps them at nine in New York and the maker\'s three calls, restore_settlement_state among them. '
+      + 'DEPLOYMENT remains the owner\'s manual act (`supabase db push` plus the applied-head bump).',
+    rollback: Object.freeze({
+      mode: 'forward-only',
+      reason: [
+        FORWARD_ONLY_REASON,
+        'The file carries its own @rollback annotation: the job, the trigger, the functions, the three tables and the settings go, and 263\'s purge is run again; every version kept there goes with them.',
+      ].join(' '),
+    }),
+    expectedObjects: Object.freeze([
+      Object.freeze({ kind: 'table', name: 'public.settlement_versions' }),
+      Object.freeze({ kind: 'table', name: 'public.settlement_version_marks' }),
+      Object.freeze({ kind: 'table', name: 'public.settlement_hides_kept' }),
+      Object.freeze({ kind: 'function', name: 'keep_daily_versions' }),
+      Object.freeze({ kind: 'function', name: 'restore_settlement_state' }),
     ]),
   }),
 ]);

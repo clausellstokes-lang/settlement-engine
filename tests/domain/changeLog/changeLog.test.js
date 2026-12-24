@@ -1,111 +1,59 @@
 /**
- * tests/domain/changeLog/changeLog.test.js: THE MAKER'S CHANGE LOG AS IT IS KEPT (CHRONICLE 1, F 3): the two limits and what goes first; the same text again
- * within the hour; two copies joined; and the one reader over a log that is broken, foreign or huge.
+ * tests/domain/changeLog/changeLog.test.js: AN ENTRY OF THE CHRONICLE AS IT IS READ BACK (CHRONICLE 1 and 2; the owner's words of 2026-12-24: "It is the
+ * complete documentation of everything that was changed."): nothing is cut and no list held to a number; the same text twice is two changes; what has
+ * not the form is left out and stops nothing; which kinds a change stands under; and what of an entry the table takes.
  */
 import { describe, expect, it } from 'vitest';
-import { CARDS_MOST, joinLogs, LOG_MOST, LOG_SIZE_MOST, olderGone, readChangeLog, SAME_TEXT_MS, withEntry } from '../../../src/domain/changeLog/changeLog.js';
+import * as entries from '../../../src/domain/changeLog/changeLog.js';
 
-const T0 = Date.parse('2026-12-23T10:00:00.000Z');
-const at = (/** @type {number} */ ms) => new Date(T0 + ms).toISOString();
-const line = (/** @type {number} */ i, /** @type {any} */ rest = {}) => ({ id: `e${i}`, at: at(i * 1000), kinds: ['institutions'], acts: [{ act: 'add', of: 'institution', name: `House ${i}` }], ...rest });
-const card = (/** @type {string} */ name) => ({ of: 'person', name, lines: [{ label: 'Wants', words: 'Peace.' }] });
-const words = (/** @type {number} */ i, /** @type {number} */ ms, /** @type {string} */ part) => ({ id: `w${i}`, at: at(ms), kinds: ['texts'], acts: [{ act: 'change', of: 'words', part, on: 'place', name: 'Founding' }] });
-const lay = (/** @type {any[]} */ entries) => entries.reduce((list, e) => withEntry(list, e), /** @type {any[]} */ ([]));
+const { CREATED_ID, KIND_OF, KINDS, kindsOf, readHead, readThings, storedEntry } = entries;
+const row = (/** @type {any} */ head = {}, /** @type {any} */ over = {}) => ({ id: 'e1', at: '2026-12-24T10:00:00.000Z', kinds: ['institutions'], head: { acts: [{ act: 'add', of: 'institution', name: 'Mill' }], own: [], ...head }, ...over });
 
-describe('the limits', () => {
-  it(`keeps the last ${LOG_MOST} changes, the oldest going first, and says that older ones have gone`, () => {
-    const full = lay(Array.from({ length: LOG_MOST }, (_, i) => line(i)));
-    expect([full.length, olderGone(full)]).toEqual([LOG_MOST, false]);
-    const over = lay(Array.from({ length: LOG_MOST + 3 }, (_, i) => line(i)));
-    expect([over.length, over[0].id, over.at(-1).id, olderGone(over)]).toEqual([LOG_MOST, 'e3', `e${LOG_MOST + 2}`, true]);
-    expect(olderGone(readChangeLog(JSON.parse(JSON.stringify(over))))).toBe(true);
+describe('nothing is cut, and nothing falls away', () => {
+  it('no limit of lines, of cards, of letters or of an hour stands in the entry\'s own module', () => {
+    expect(Object.keys(entries).filter((name) => /MOST|MAX|LIMIT|SAME_TEXT|withEntry|joinLogs|olderGone/.test(name))).toEqual([]);
+    expect(Object.keys(entries)).toContain('readHead');
   });
-  it(`keeps the last ${CARDS_MOST} deleted cards; a card goes before its line`, () => {
-    const list = lay(Array.from({ length: CARDS_MOST + 5 }, (_, i) => line(i, { cards: [card(`P${i}`)] })));
-    expect(list).toHaveLength(CARDS_MOST + 5);
-    expect(list.filter((e) => e.cards)).toHaveLength(CARDS_MOST);
-    expect(list.slice(0, 5).some((e) => e.cards)).toBe(false);
-    expect(olderGone(list)).toBe(false);
+  it('a sentence with a thousand names, a line with two hundred thousand letters and a thousand things are read back whole', () => {
+    const acts = Array.from({ length: 1000 }, (_, i) => ({ act: 'add', of: 'institution', name: `House ${i} ${'x'.repeat(400)}` }));
+    const long = 'word '.repeat(40_000);
+    const head = readHead(row({ acts, own: [{ label: long, was: long, now: `${long}.` }], more: { added: acts.map((a) => a.name) } }));
+    expect(head?.acts).toEqual(acts);
+    expect(head?.own).toEqual([{ label: long, was: long, now: `${long}.` }]);
+    expect(head?.more?.added).toHaveLength(1000);
+    const things = Array.from({ length: 1000 }, (_, i) => ({ op: 'remove', page: 'npcs', name: `P${i}`, lines: Array.from({ length: 50 }, (_x, k) => ({ was: `${k} ${long.slice(0, 5000)}` })) }));
+    expect(readThings(things)).toEqual(things);
   });
 });
 
-describe('the whole size', () => {
-  const lettersOf = (/** @type {any} */ list) => JSON.stringify(list).length;
-  const big = (/** @type {number} */ n) => ({ of: 'person', name: `P${n}`, lines: Array.from({ length: 10 }, () => ({ words: 'x'.repeat(4000) })) });
-  it('is never reached by a full log of the longest plain lines and cards measured', () => {
-    const longest = { of: 'person', name: 'Josefine Kern', lines: [{ words: 'x'.repeat(1430) }] };
-    const full = lay(Array.from({ length: LOG_MOST }, (_, i) => line(i, { acts: [{ act: 'change', of: 'words', name: 'x'.repeat(100), part: `${'x'.repeat(40)}${i}`, on: 'card' }], ...(i >= LOG_MOST - CARDS_MOST ? { cards: [longest] } : {}) })));
-    expect([full.length, full.filter((e) => e.cards).length, olderGone(full)]).toEqual([LOG_MOST, CARDS_MOST, false]);
-    expect(lettersOf(full)).toBeLessThan(LOG_SIZE_MOST);
+describe('a stored entry is not trusted', () => {
+  it('what is no entry is none', () => {
+    for (const v of [null, undefined, 7, 'x', [], {}, { id: 'x' }, row({}, { at: 'never' }), row({}, { id: '' })]) expect(readHead(v)).toBeNull();
+    for (const v of [null, undefined, 7, 'x', {}, { length: 3 }]) expect(readThings(v)).toEqual([]);
   });
-  it('lets the oldest lines go first, with their cards, and says so, as a line is written and as a log is read', () => {
-    const lines = Array.from({ length: 6 }, (_, i) => line(i, { cards: [big(i)] }));
-    for (const list of [lay(lines), readChangeLog(lines), joinLogs(/** @type {any} */ (lines), [])]) {
-      expect(list.map((e) => [e.id, e.cards?.length, !!e.older])).toEqual([['e4', 1, true], ['e5', 1, false]]);
-      expect(lettersOf(list)).toBeLessThanOrEqual(LOG_SIZE_MOST);
-    }
+  it('an act without the form is left out and the rest stands', () => {
+    const good = { act: 'add', of: 'institution', name: 'Mill' };
+    const read = readHead(row({ acts: [good, null, 'x', { act: 'burn', of: 'institution', name: 'X' }, { act: 'add', of: 'constructor' }, { act: 'add' }, { ...good, html: '<b>x</b>', n: 'many', fields: ['a', 4] }] }));
+    expect(read?.acts).toEqual([good, { ...good, fields: ['a'] }]);
   });
-  it('lets the first cards of the newest line go where that line alone is over it, and keeps the line', () => {
-    const list = lay([line(1, { cards: [1, 2, 3, 4].map(big), along: { added: ['A'] } })]);
-    expect(list.map((e) => [e.id, e.cards?.map((c) => c.name), e.along])).toEqual([['e1', ['P3', 'P4'], { added: ['A'] }]]);
-    expect(lettersOf(list)).toBeLessThanOrEqual(LOG_SIZE_MOST);
+  it('no key it does not know, no kind it does not know, no line without words', () => {
+    expect(readHead(row({ else: 1, own: [{ label: 'Flaw' }, { label: 'Flaw', was: 'greedy', now: 7 }, { now: 'proud', op: 'burn', src: 'x' }], more: { changed: [{ page: 'power', n: 0 }, { page: 'power', n: 2 }], other: 1 }, missed: ['economics', 3] }, { kinds: ['people', 'x'] }))).toEqual({
+      id: 'e1', at: '2026-12-24T10:00:00.000Z', kinds: ['people'], acts: [{ act: 'add', of: 'institution', name: 'Mill' }], own: [{ label: 'Flaw', was: 'greedy' }, { now: 'proud' }], more: { changed: [{ page: 'power', n: 2 }] }, missed: ['economics'] });
+    expect(readThings([{ op: 'burn', page: 'npcs' }, { op: 'add' }, { op: 'add', page: 'npcs', html: 'x', lines: [{ now: 'a' }, 'x'] }])).toEqual([{ op: 'add', page: 'npcs', lines: [{ now: 'a' }] }]);
   });
 });
 
-describe('the same text again', () => {
-  it('takes the new time within the hour, and is a line of its own after it, on another part, or with a change between', () => {
-    expect(lay([words(1, 0, 'a'), words(2, SAME_TEXT_MS - 1, 'a')])).toEqual([{ ...words(1, 0, 'a'), at: at(SAME_TEXT_MS - 1) }]);
-    expect(lay([words(1, 0, 'a'), words(2, SAME_TEXT_MS, 'a')])).toHaveLength(2);
-    expect(lay([words(1, 0, 'a'), words(2, 1000, 'b')])).toHaveLength(2);
-    expect(lay([words(1, 0, 'a'), line(1), words(2, 2000, 'a')])).toHaveLength(3);
-    expect(lay([line(1), { ...line(1), id: 'other', at: at(1500) }])).toHaveLength(2);
-  });
-  it('holds for the notes, whichever of the two was written', () => {
-    const notes = (/** @type {number} */ i, /** @type {string} */ field) => ({ id: `n${i}`, at: at(i * 1000), kinds: ['texts'], acts: [{ act: 'change', of: 'notes', fields: [field] }] });
-    expect(lay([notes(1, 'dmNotes'), notes(2, 'aiGuidance')])).toEqual([{ ...notes(1, 'dmNotes'), at: at(2000), acts: [{ act: 'change', of: 'notes', fields: ['aiGuidance', 'dmNotes'] }] }]);
+describe('the kinds', () => {
+  it('every sort of change stands under one of them, a change of several under each, in the choice\'s order, with what came beside it', () => {
+    expect([...new Set(Object.values(KIND_OF))].sort()).toEqual([...KINDS].sort());
+    const act = (/** @type {any} */ of) => ({ of });
+    expect(kindsOf([act('person'), act('institution'), act('person')], ['powers'])).toEqual(['institutions', 'powers', 'people']);
+    expect(['conflict', 'tie', 'link', 'resource', 'town', 'event', 'tension', 'narration', 'eye', 'version'].map((of) => kindsOf([act(of)])[0])).toEqual(['powers', 'people', 'settlement', 'settlement', 'settlement', 'history', 'history', 'texts', 'sharing', 'versions']);
   });
 });
 
-describe('two copies joined', () => {
-  it('loses no line of either, holds each once, by time', () => {
-    const [a, b, c] = [line(1), line(2), line(3)];
-    expect(joinLogs(/** @type {any} */ ([a, c]), /** @type {any} */ ([a, b])).map((e) => e.id)).toEqual(['e1', 'e2', 'e3']);
-    expect(joinLogs(/** @type {any} */ ([a]), /** @type {any} */ ([{ ...b, older: true }]))[0]).toMatchObject({ id: 'e1', older: true });
-  });
-});
-
-describe('a stored log is not trusted', () => {
-  it('anything that is no list is an empty log', () => {
-    for (const v of [null, undefined, 7, 'x', {}, { length: 3 }]) expect(readChangeLog(v)).toEqual([]);
-  });
-  it('drops what has not the form and keeps the rest', () => {
-    const good = line(1);
-    const bad = [null, 'text', 4, [], {}, { id: 'x' }, line(2, { at: 'never' }), line(3, { id: '' }), line(4, { acts: [] }), line(5, { acts: [{ act: 'burn', of: 'institution', name: 'X' }] }),
-      line(6, { acts: [{ act: 'add', of: 'constructor', name: 'X' }] }), line(7, { acts: [{ act: 'add', of: 'institution' }] }), line(8, { acts: [{ act: 'rename', of: 'power', name: 'X' }] }),
-      line(9, { acts: [{ act: 'remove', of: 'tie', name: 'A' }] }), { ...good }];
-    expect(readChangeLog([good, ...bad])).toEqual([good]);
-  });
-  it('drops a line dated more than a day ahead of now, and no other', () => {
-    const ahead = (/** @type {number} */ hours) => new Date(Date.now() + hours * 60 * 60 * 1000).toISOString();
-    expect(readChangeLog([line(1), line(2, { at: ahead(23) }), line(3, { at: ahead(25) }), line(4, { at: '9999-01-01T00:00:00.000Z' })]).map((e) => e.id)).toEqual(['e1', 'e2']);
-  });
-  it('keeps the two lines that are said without a name, and no name in them', () => {
-    const read = readChangeLog([line(1, { acts: [{ act: 'remove', of: 'destroyed', name: 'Quietword' }] }), line(2, { acts: [{ act: 'remove', of: 'link', n: 2, name: 'Quietword' }] }), line(3, { acts: [{ act: 'add', of: 'link' }] })]);
-    expect(read.map((e) => [e.kinds, e.acts])).toEqual([[[], [{ act: 'remove', of: 'destroyed' }]], [[], [{ act: 'remove', of: 'link', n: 2 }]]]);
-  });
-  it('keeps no key it does not know, and no kind it is told', () => {
-    const [read] = readChangeLog([line(1, { html: '<b>x</b>', kinds: ['people', 'x'], cards: [{ ...card('P'), src: 'x' }], along: { added: ['A', 4], ruler: { was: 'x' }, else: ['y'] } })]);
-    expect(read).toEqual({ ...line(1), cards: [card('P')], along: { added: ['A'] } });
-  });
-  it('caps every length', () => {
-    const long = 'a'.repeat(100_000);
-    const huge = Array.from({ length: 3 }, (_, i) => line(i, { acts: Array.from({ length: 500 }, () => ({ act: 'add', of: 'institution', name: long })), cards: Array.from({ length: 200 }, () => ({ of: 'person', name: long, lines: Array.from({ length: 300 }, () => ({ label: long, words: long })) })) }));
-    // all three are far over the whole size: the newest line alone stands, without its cards
-    const read = readChangeLog(huge);
-    expect(read.map((e) => [e.id, e.cards, e.older])).toEqual([['e2', undefined, true]]);
-    expect(JSON.stringify(read[0].acts).length).toBeLessThan(25_000);
-    const one = readChangeLog([line(1, { cards: [{ of: 'person', name: long, lines: [{ label: long, words: long }] }] })]);
-    expect(one[0].cards?.map((c) => [c.name.length, c.lines[0].label?.length, c.lines[0].words.length])).toEqual([[300, 80, 4000]]);
-    expect(readChangeLog(Array.from({ length: 5000 }, (_, i) => line(i)))).toHaveLength(LOG_MOST);
-  });
+it('the table takes the head apart from what an entry opens to', () => {
+  const entry = /** @type {any} */ ({ id: CREATED_ID, at: 'A', kinds: ['settlement'], acts: [{ act: 'add', of: 'settlement' }], own: [{ now: 'Forged on the Create page.' }] });
+  expect(storedEntry({ ...entry, things: [] })).toEqual({ id: 'created', at: 'A', kinds: ['settlement'], head: { acts: entry.acts, own: entry.own }, things: [] });
+  expect(storedEntry({ ...entry, things: undefined }).things).toBeNull();
 });

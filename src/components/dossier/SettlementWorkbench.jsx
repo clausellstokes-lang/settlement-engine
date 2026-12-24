@@ -20,8 +20,6 @@ import {
   Suspense,
   useEffect,
   useMemo,
-  useRef,
-  useState,
 } from 'react';
 import { useStore } from '../../store/index.js';
 import { nameTakenLine } from '../edit/personNameRefusal.js'; // CUT-3: the one wording of a refused name
@@ -148,10 +146,6 @@ function receiptValues(receipts) {
   return [];
 }
 
-function normalizedSaveId(value) {
-  return value == null || String(value).trim() === '' ? null : String(value);
-}
-
 function recordOf(value) {
   return value != null && typeof value === 'object' && !Array.isArray(value)
     ? value
@@ -193,36 +187,6 @@ function receiptExplanation(receipt) {
 function receiptNameLine(receipt) {
   const collision = recordOf(receipt?.domainReceipt).collision;
   return collision && typeof collision === 'object' ? nameTakenLine(/** @type {any} */ (collision), 'the name') : null;
-}
-
-function undoButtonLabel(status) {
-  if (status === 'working') return 'Undoing…';
-  if (status === 'succeeded') return 'Undone';
-  if (status === 'failed') return 'Try Undo again';
-  return 'Undo last batch';
-}
-
-/**
- * Resolve one undo token for the most recent successful batch in this exact
- * owner/save namespace. A commit emits one receipt per intent, but every intent
- * in that batch shares the same snapshot token; returning one token here keeps
- * Undo a batch action rather than falsely presenting per-item reversals.
- */
-function latestBatchUndo(receipts, ownerKey, saveId) {
-  const scopedSaveId = normalizedSaveId(saveId);
-  for (const receipt of receipts) {
-    if (receipt?.ownerRef?.id !== ownerKey) continue;
-    if (receipt.status !== 'applied' && receipt.status !== 'queued') continue;
-    const token = receipt.undoToken;
-    if (token?.kind !== 'snapshot' || !String(token.snapshotId || '').trim()) continue;
-    if (normalizedSaveId(token.saveId) !== scopedSaveId) continue;
-    return {
-      key: `${ownerKey}:${scopedSaveId || 'draft'}:${String(token.snapshotId)}`,
-      saveId: scopedSaveId,
-      snapshotId: String(token.snapshotId),
-    };
-  }
-  return null;
 }
 
 function EntityInspector({ readOnly = false }) {
@@ -449,55 +413,20 @@ function EntityInspector({ readOnly = false }) {
  * that mode the authoring levers upstream are closed but the viewer still owns
  * the intents they staged earlier (hydrateFromSave preserves save-scoped work
  * across navigation), and the commit path keeps all of its own defenses:
- * owner-namespace filtering, source-fingerprint staleness refusals, the
- * write-capability preflight, and a snapshot taken before any write.
+ * owner-namespace filtering, source-fingerprint staleness refusals and the
+ * write-capability preflight.
  */
 function ChangeDock({ readOnly = false }) {
   const mobile = useIsMobile();
   const queue = useStore(state => state.pendingEditsQueue || []);
   const receipts = useStore(state => state.pendingEditReceipts || []);
   const ownerKey = useStore(state => pendingEditOwnerScope(state).ownerKey);
-  const saveId = useStore(state => pendingEditOwnerScope(state).saveId);
-  const revertToSnapshot = useStore(state => state.revertToSnapshot);
-  const [undoState, setUndoState] = useState(null);
-  const undoInFlightRef = useRef(null);
-  const completedUndoKeysRef = useRef(new Set());
   const pending = activeEdits(selectPendingEditOwnerScope(queue, ownerKey));
   const ownerReceipts = selectPendingEditOwnerScope(
     receiptValues(receipts),
     ownerKey,
   );
   const recentReceipts = ownerReceipts.slice(-3).reverse();
-  const batchUndo = latestBatchUndo(recentReceipts, ownerKey, saveId);
-  const undoStatus = batchUndo && undoState?.key === batchUndo.key
-    ? undoState.status
-    : null;
-  const undoAvailable = batchUndo && typeof revertToSnapshot === 'function';
-
-  const undoLastBatch = async () => {
-    if (!undoAvailable
-      || undoInFlightRef.current === batchUndo.key
-      || completedUndoKeysRef.current.has(batchUndo.key)) return;
-    undoInFlightRef.current = batchUndo.key;
-    setUndoState({ key: batchUndo.key, status: 'working' });
-    try {
-      const result = await revertToSnapshot({
-        saveId: batchUndo.saveId,
-        snapshotId: batchUndo.snapshotId,
-      });
-      if (!result || result.ok === false) {
-        setUndoState({ key: batchUndo.key, status: 'failed' });
-        return;
-      }
-      completedUndoKeysRef.current.add(batchUndo.key);
-      setUndoState({ key: batchUndo.key, status: 'succeeded' });
-    } catch {
-      setUndoState({ key: batchUndo.key, status: 'failed' });
-    } finally {
-      undoInFlightRef.current = null;
-    }
-  };
-
   if (pending.length === 0 && recentReceipts.length === 0) return null;
 
   return (
@@ -580,28 +509,6 @@ function ChangeDock({ readOnly = false }) {
               );
             })}
           </ul>
-          {undoAvailable && (
-            <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, flexWrap: 'wrap', marginTop: SP.sm }}>
-              <Button
-                variant="secondary"
-                size="sm"
-                onClick={undoLastBatch}
-                disabled={undoStatus === 'working' || undoStatus === 'succeeded'}
-              >
-                {undoButtonLabel(undoStatus)}
-              </Button>
-              {undoStatus === 'succeeded' && (
-                <span role="status" style={{ color: swatch.inkMag2, fontSize: chromeFontSize(FS.xxs, mobile) }}>
-                  The last applied batch was undone. The settlement now reflects its earlier snapshot.
-                </span>
-              )}
-              {undoStatus === 'failed' && (
-                <span role="alert" style={{ color: swatch.danger, fontSize: chromeFontSize(FS.xxs, mobile) }}>
-                  Undo was not completed. The applied result remains on record; you can try again.
-                </span>
-              )}
-            </div>
-          )}
         </div>
       )}
     </section>

@@ -31,6 +31,7 @@ const JOBS = Object.freeze({
   'analytics-rollup-daily': 'Usage cohorts of the day', 'usage-totals-daily': 'Usage totals of the day', 'client-error-events-prune-daily': 'Old crash reports deleted', 'credit-balance-reconcile-daily': 'Credit balances checked',
   'founder-transfer-due': 'Founders’ chairs due to pass on', 'operator-message-delivery-five-minute': 'Messages delivered', 'payment-refund-recovery-five-minute': 'Refunds recovered',
   'pricing-resync-nightly': 'AI prices read again', 'retention-warning-nightly': 'Warnings before saved settlements are deleted',
+  'settlement-versions-daily': 'Versions of settlements kept',
 });
 
 /** @param {Readonly<Record<string, string>>|undefined} map @param {string} code */

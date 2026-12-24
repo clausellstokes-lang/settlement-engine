@@ -5,7 +5,7 @@
  *
  *   1. supabaseListMeta() is a metadata-ONLY projection: its SELECT string
  *      names none of the blob columns (data / config / toggles / ai_data /
- *      campaign_state / version_history / neighbour_links). Those are the
+ *      campaign_state / neighbour_links; the old version_history is read by no client). Those are the
  *      84–220 kB-per-row payloads (plus a 50-snapshot version history) that
  *      must NOT be fetched just to paint library cards. Both backends expose the
  *      same meta contract (blob fields nulled/emptied, `isMeta` flag).
@@ -93,7 +93,7 @@ describe('F42 — listMeta (local backend)', () => {
     expect(meta.config).toBeNull();
     expect(meta.aiData).toEqual({});
     expect(meta.campaignState).toBeNull();
-    expect(meta.versionHistory).toEqual([]);
+    expect(Object.hasOwn(meta, 'versionHistory')).toBe(false); // RE-AIMED (VERSIONS, 2026-12-24): no list of versions rides on a row
   });
 });
 
@@ -158,7 +158,7 @@ describe('F42 — listMeta + targeted neighbour query (supabase mocked)', () => 
     // Mapping nulls blob fields regardless of what a row happens to carry.
     expect(meta.settlement).toBeNull();
     expect(meta.campaignState).toBeNull();
-    expect(meta.versionHistory).toEqual([]);
+    expect(Object.hasOwn(meta, 'versionHistory')).toBe(false); // RE-AIMED (VERSIONS, 2026-12-24): no list of versions rides on a row
     expect(meta.name).toBe('Keeptown');
     expect(meta.isMeta).toBe(true);
   });

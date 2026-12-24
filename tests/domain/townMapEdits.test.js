@@ -9,8 +9,8 @@
  *     allowlisting can never SILENTLY STRIP a cosmetic key).
  *   • LIFECYCLE (blob-resident) — mapEdits survives the save/load boundary
  *     (normalizeSettlement passthrough + absent-stays-absent), export→import (a
- *     JSON round-trip), and the store's clone substrate (cloneJson /
- *     snapshotSettlement) that snapshot/revert/undo/persist all ride.
+ *     JSON round-trip), and the store's clone substrate (cloneJson) and a
+ *     kept version laid back (layVersion), which persist/undo/restore ride.
  *
  * (Purity — no Date/Math.random/localeCompare in mapEdits.js — is enforced by the
  * townMap domain source-scan in townMapModel.test.js, which globs the whole dir.)
@@ -29,7 +29,8 @@ import { validateBespokeStyle } from '../../src/domain/townMap/mapEdits.js';
 import { buildTownMapModel } from '../../src/domain/townMap/townMapModel.js';
 import { PRIVATE_KEY_RE } from '../../src/domain/display/publicSafe.js';
 import { normalizeSettlement } from '../../src/domain/normalizeSettlement.js';
-import { cloneJson, snapshotSettlement } from '../../src/store/settlementSliceHelpers.js';
+import { cloneJson } from '../../src/store/settlementSliceHelpers.js';
+import { layVersion } from '../../src/domain/versions/layVersion.js';
 import { makeTownFixture } from '../fixtures/townMapFixtures.js';
 
 const stable = (v) => JSON.stringify(v);
@@ -381,12 +382,12 @@ describe('mapEdits — lifecycle (blob-resident survival)', () => {
     expect(stable(roundTripped.mapEdits)).toBe(stable(edits));
   });
 
-  it('snapshot/revert/undo/persist substrate: cloneJson + snapshotSettlement carry the container', () => {
-    const s = { id: 'sm3-clone', name: 'Cloneton', versionHistory: [{ id: 'snap' }], mapEdits: structuredClone(edits) };
+  // RE-AIMED (VERSIONS, 2026-12-24): a kept version laid back in place of the old snapshot's clone
+  it('persist/undo/restore substrate: cloneJson and a version laid back carry the container', () => {
+    const s = { id: 'sm3-clone', name: 'Cloneton', mapEdits: structuredClone(edits) };
     expect(cloneJson(s).mapEdits).toEqual(edits);
-    const snap = snapshotSettlement(s);
-    expect(snap.mapEdits).toEqual(edits);      // the container rides the snapshot
-    expect(snap.versionHistory).toBeUndefined(); // …while the timeline is still stripped
+    const laid = layVersion({ data: structuredClone(s) }, { id: 'row', name: 'Cloneton', settlement: { name: 'Cloneton' } });
+    expect(laid.settlement.mapEdits).toEqual(edits); // the container rides the version
   });
 });
 

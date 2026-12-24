@@ -11,7 +11,7 @@
  */
 
 import { supabase, isConfigured } from './supabase.js';
-import { ACTIVE_SAVE_STATE, activeSaveCount, isSaveActive } from './saveAccess.js'; import { carryChangeLog } from '../domain/changeLog/carryChangeLog.js';
+import { ACTIVE_SAVE_STATE, activeSaveCount, isSaveActive } from './saveAccess.js';
 import { loadSettlementDoor } from './settlementDoor.js';
 
 const LOCAL_KEY = 'dnd_settlement_saves';
@@ -416,9 +416,6 @@ function mutationRow(entry, includeId = true, publicProse = null) {
   if (entry.seed !== undefined) row.seed = entry.seed;
   if (entry.aiData !== undefined) row.ai_data = aiDataWithPublicProse(entry.aiData, publicProse?.ai);
   if (entry.campaignState !== undefined) row.campaign_state = entry.campaignState;
-  if (entry.versionHistory !== undefined) {
-    row.version_history = Array.isArray(entry.versionHistory) ? entry.versionHistory : null;
-  }
   const toggles = bundleToggles(entry);
   if (toggles) row.toggles = toggles;
   return row;
@@ -468,7 +465,7 @@ function migrateSaveToV2(entry) {
       canonizedAt: null,
       lastExportAt: null,
       narrativeDrift: null,
-      exportState: null, ...carryChangeLog(entry.campaignState),
+      exportState: null,
     },
   };
 }
@@ -564,7 +561,6 @@ function saveEntryFromSupabaseRow(row) {
     gallery_image_alt: row.gallery_image_alt || '',
     gallery_tags: row.gallery_tags || [],
     campaignState: row.campaign_state || null,
-    versionHistory: row.version_history || [],
     accessState,
     inactiveReason: row.inactive_reason || null,
     inactiveSince: row.inactive_since || null,
@@ -603,12 +599,12 @@ function editsColumnMissing(error) {
 }
 
 /** The full read's columns less `dossier_edits`, for a table 225 has not reached (held equal to the read below, less that one, by tests/lib/saves.dossierEdits.test.js). */
-const LIST_COLUMNS_BEFORE_225 = 'id, name, tier, data, config, toggles, seed, neighbour_links, ai_data, gallery_share_narrated, gallery_share_dm, gallery_importable, gallery_member_overrides, is_public, public_slug, visibility, unlisted_slug, gallery_description, gallery_summary, gallery_title, gallery_image_url, gallery_image_alt, gallery_tags, campaign_state, version_history, access_state, inactive_reason, inactive_since, retention_expires_at, reactivated_free_at, created_at, updated_at';
+const LIST_COLUMNS_BEFORE_225 = 'id, name, tier, data, config, toggles, seed, neighbour_links, ai_data, gallery_share_narrated, gallery_share_dm, gallery_importable, gallery_member_overrides, is_public, public_slug, visibility, unlisted_slug, gallery_description, gallery_summary, gallery_title, gallery_image_url, gallery_image_alt, gallery_tags, campaign_state, access_state, inactive_reason, inactive_since, retention_expires_at, reactivated_free_at, created_at, updated_at';
 
 async function supabaseList() {
   const first = await supabase
     .from('settlements')
-    .select('id, name, tier, data, config, toggles, seed, neighbour_links, ai_data, gallery_share_narrated, gallery_share_dm, gallery_importable, gallery_member_overrides, is_public, public_slug, visibility, unlisted_slug, gallery_description, gallery_summary, gallery_title, gallery_image_url, gallery_image_alt, gallery_tags, dossier_edits, campaign_state, version_history, access_state, inactive_reason, inactive_since, retention_expires_at, reactivated_free_at, created_at, updated_at')
+    .select('id, name, tier, data, config, toggles, seed, neighbour_links, ai_data, gallery_share_narrated, gallery_share_dm, gallery_importable, gallery_member_overrides, is_public, public_slug, visibility, unlisted_slug, gallery_description, gallery_summary, gallery_title, gallery_image_url, gallery_image_alt, gallery_tags, dossier_edits, campaign_state, access_state, inactive_reason, inactive_since, retention_expires_at, reactivated_free_at, created_at, updated_at')
     .order('updated_at', { ascending: false });
   // THE MAKER'S READ SURVIVES A TABLE WITHOUT THE EDITS' COLUMN (EDIT KIT 2, K4b; Z-7 point 10 (e)): only on the database's
   // own answer that the column does not exist is the library read again without it, carrying no edits. The runbook still
@@ -660,8 +656,7 @@ async function supabaseReadForExport(id) {
  * F42: metadata-only projection for painting the library grid. Selects ONLY the
  * light columns needed for cards + access/gallery state — deliberately NONE of
  * the blob columns (data, config, toggles, ai_data, campaign_state,
- * version_history, neighbour_links), which on a full library run 84–220 kB per
- * row and carry a 50-snapshot version history. Returns the same envelope shape
+ * neighbour_links), which on a full library run 84–220 kB per row. Returns the same envelope shape
  * as list() with the blob-derived fields nulled/emptied and an `isMeta` flag, so
  * a caller can paint cards from meta and hydrate the full blob per-save when a
  * settlement is actually opened. Callers that genuinely need blobs in memory
@@ -708,7 +703,6 @@ async function supabaseListMeta() {
     gallery_image_alt: row.gallery_image_alt || '',
     gallery_tags: Array.isArray(row.gallery_tags) ? row.gallery_tags : [],
     campaignState: null,
-    versionHistory: [],
     accessState: row.access_state || ACTIVE_SAVE_STATE,
     inactiveReason: row.inactive_reason || null,
     inactiveSince: row.inactive_since || null,
@@ -722,8 +716,8 @@ async function supabaseListMeta() {
  * F42: fetch only the ACTIVE saves whose name matches `name`, with the full
  * settlement blob (the neighbour back-link needs the partner's npcs /
  * neighbourNetwork / interSettlementRelationships). Used to resolve a single
- * neighbour partner on save instead of pulling the ENTIRE library (every blob +
- * 50-snapshot version history) just to find one row. The `name` column is the
+ * neighbour partner on save instead of pulling the ENTIRE library (every
+ * blob) just to find one row. The `name` column is the
  * canonical save name (set from the settlement name on write), so an equality
  * filter on it mirrors findSaveByName's primary match without an egress blowup.
  */
@@ -789,7 +783,6 @@ async function supabaseSave(
     neighbour_links: settlement?.neighbourNetwork || null,
     ai_data:         aiDataWithPublicProse(aiData, publicProse?.ai),
     campaign_state:  v2.campaignState || null,
-    version_history: Array.isArray(v2.versionHistory) ? v2.versionHistory : null,
   };
 
   assertSaveSessionCurrent(ownerId, isSessionCurrent, ownerId);
@@ -862,7 +855,6 @@ async function supabaseUpdate(
   if (partial.seed   !== undefined) updates.seed = partial.seed;
   if (partial.aiData !== undefined) updates.ai_data = aiDataWithPublicProse(partial.aiData, publicProse?.ai);
   if (partial.campaignState !== undefined) updates.campaign_state = partial.campaignState;
-  if (partial.versionHistory !== undefined) updates.version_history = Array.isArray(partial.versionHistory) ? partial.versionHistory : null;
 
   const toggles = bundleToggles(partial);
   if (toggles) updates.toggles = toggles;
@@ -901,6 +893,16 @@ async function supabaseUpdate(
     );
   }
   return null;
+}
+
+/**
+ * A WHOLE STATE LAID OVER A SAVED ROW IN ONE ACT (VERSIONS; lib/saveRestoreState.js, loaded with the press).
+ * @param {string} id @param {string} seen @param {import('../domain/versions/wholeState.js').Whole} state @param {import('./saveRestoreState.js').With} how
+ */
+async function supabaseRestoreState(id, seen, state, how) {
+  const { restoreState } = await import('./saveRestoreState.js');
+  return restoreState({ ownerOf: assertExpectedSupabaseOwner, stillOurs: assertSaveSessionCurrent, publicProseForRow, withPublicProse,
+    aiDataWithPublicProse, admit: admitSupabaseSavedSettlementRows }, id, seen, state, how);
 }
 
 // ── Save persistence owner/session fence ─────────────────────────────────────
@@ -1055,13 +1057,13 @@ async function localRead(id) {
  * API symmetric for callers that opt into the metadata projection.
  */
 async function localListMeta() {
-  return (await localList()).map(entry => ({
+  // `versionHistory`: a row kept on this device before the versions had a place of their own can still hold them, each a whole settlement
+  return (await localList()).map(({ versionHistory: _old, ...entry }) => ({
     ...entry,
     settlement: null,
     config: null,
     aiData: {},
     campaignState: null,
-    versionHistory: [],
     isMeta: true,
   }));
 }
@@ -1193,6 +1195,8 @@ async function localDelete(id, expectedOwnerId = null, isSessionCurrent = null) 
     const saves = await localLoad();
     const existed = saves.some(save => String(save.id) === String(id));
     localWrite(saves.filter(save => String(save.id) !== String(id)));
+    // its Chronicle, kept beside it in this browser (lib/settlementChanges.js), goes with it
+    try { localStorage.removeItem(`sf_settlement_changes:${id}`); } catch { /* the browser's storage is closed: nothing of it was kept there */ }
     return existed ? id : null;
   });
 }
@@ -1307,6 +1311,8 @@ export const saves = {
   delete:   isConfigured ? supabaseDelete   : localDelete,
   count:    isConfigured ? supabaseCount    : localCount,
   reactivateFreeSettlement: isConfigured ? supabaseReactivateFreeSettlement : localReactivateFreeSettlement,
+  /** One whole state laid over a row in one act (VERSIONS); a library on this device alone keeps no versions. */
+  restoreState: isConfigured ? supabaseRestoreState : null,
   mutateBatch: isConfigured ? supabaseMutateBatch : localMutateBatch,
   /** Write entire saves array — only available in local mode. */
   writeAll: isConfigured ? null             : localWriteAll,

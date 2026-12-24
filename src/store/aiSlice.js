@@ -29,7 +29,7 @@
 // throws and never rejects — it resolves the FIRST attempt's outcome as a
 // boolean, so each site below reports `false` the way its old catch reported an
 // error, and the retry keeps running underneath.
-import { persistSaveUpdate } from './campaignSliceShared.js'; import { narrationReason } from '../lib/usageReasons.js'; import { endedAction } from '../lib/usage.js';
+import { persistSaveUpdate } from './campaignSliceShared.js'; import { layNarration } from './narrationLine.js'; import { narrationFollowing } from './narrationFollows.js'; import { narrationReason } from '../lib/usageReasons.js'; import { endedAction } from '../lib/usage.js';
 import { settlementFingerprint } from '../lib/settlementFingerprint.js';
 import { getAiCostForModel, isFastModelPreference } from '../config/pricing.js';
 import { freeNarrationModel, readFreeNarrationUnused } from '../lib/freeNarration.js';
@@ -393,7 +393,7 @@ export const createAiSlice = (set, get) => ({
       const stands = !!row.aiData?.aiSettlement;
       if (stands && !(isRegenerate && written && (row.aiData.narrativeGeneratedAt ?? null) === earlierMade)) return;
       const aiData = savedBlob(text, settlementFingerprint(settlement));
-      get().updateSavedSettlement(saveId, { aiData });
+      layNarration(get, saveId, aiData);
       await persistSaveUpdate(saveId, { aiData });
     };
 
@@ -454,7 +454,7 @@ export const createAiSlice = (set, get) => ({
       // local mirror commits FIRST and the outbox catches up, so what the user
       // just paid for is on screen in one frame and durable underneath.
       const aiData = savedBlob(result, sourceFingerprint, get().aiDailyLife);
-      get().updateSavedSettlement(saveId, { aiData });
+      layNarration(get, saveId, aiData);
       if (!(await persistSaveUpdate(saveId, { aiData }))) {
         set(state => { state.aiError = `${words ? `${words} ` : ''}The narrative is written, but it is not in your account yet. This browser keeps it and tries again.`; });
       }
@@ -795,7 +795,7 @@ export const createAiSlice = (set, get) => ({
         narrativeGeneratedAt: new Date().toISOString(),
         narrativeSourceFingerprint: sourceFingerprint,
       });
-      get().updateSavedSettlement(saveId, { aiData });
+      layNarration(get, saveId, aiData);
       if (!(await persistSaveUpdate(saveId, { aiData }))) {
         set(state => { state.aiError = 'Progression generated but save failed. It may not persist across sessions.'; });
       }
@@ -957,7 +957,7 @@ export const createAiSlice = (set, get) => ({
       persisted = persistSaveUpdate(saveId, { aiData: nextAiData });
     });
     cosmeticRenameTail.set(saveId, step.catch(() => {}));
-    return step.then(() => persisted).then(() => undefined);
+    narrationFollowing(saveId, step); return step.then(() => persisted).then(() => undefined);
   },
 
   /**
@@ -1016,7 +1016,7 @@ export const createAiSlice = (set, get) => ({
     // Local mirror first (it used to sit INSIDE the try, after the await, so a
     // failed cloud write left the cached row still carrying the reverted-away
     // prose while the durable write was queued to remove it — the two disagreed).
-    get().updateSavedSettlement(saveId, { aiData });
+    layNarration(get, saveId, aiData);
     if (!(await persistSaveUpdate(saveId, { aiData }))) {
       set(state => { state.aiError = 'The narrative is removed here, but not from your account yet. This browser tries again.'; });
     }

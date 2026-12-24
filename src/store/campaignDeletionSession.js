@@ -7,6 +7,7 @@
  * cannot open a validation-to-lock or owner-capture race.
  */
 
+import { tellMembers } from './campaignLines.js';
 import {
   campaignSessionChangedError,
   deletePersistedCampaignState,
@@ -48,6 +49,7 @@ export async function finishConfirmedCampaignDelete({
     campaignService.recordTombstone?.(campaign.id, session.ownerId);
     throw campaignSessionChangedError(campaign.id);
   }
+  const before = get().campaigns.find((/** @type {any} */ c) => String(c.id) === String(campaign.id));
   set(state => {
     if (!isCurrentCampaignSession(state, session)) return;
 
@@ -73,5 +75,6 @@ export async function finishConfirmedCampaignDelete({
     });
   });
 
+  tellMembers(/** @type {() => any} */ (get), before, (name) => ({ act: 'remove', of: 'campaign', name, how: 'deleted' }));
   return { ok: true, campaignId: campaign.id };
 }

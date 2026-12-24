@@ -174,7 +174,6 @@ const RING_VERBS = Object.freeze(new Set([
   'undoLastEvent',
   'undoLastPulse',
   'undoLastProposalApply',
-  'revertToSnapshot',
   'mapUndo',
   'mapRedo',
   'pushMapUndo',
@@ -186,7 +185,7 @@ const RING_VERBS = Object.freeze(new Set([
  * token that stops being used must be deleted here (the honesty half).
  */
 const MECHANISM_VOCABULARY = Object.freeze([
-  'auto-pre-revert-snapshot',
+  // 'auto-pre-revert-snapshot' DELETED HERE (VERSIONS, 2026-12-24): its one speaker, revertToSnapshot, left the registry with the snapshots the store kept.
   // ⚰ 'blob-time-travel' DELETED HERE (ODQ §763.2, Q-STYLE arm 2). It was `applyMapEdit`'s
   // undoState ref and applyMapEdit was its ONLY user, so retiring the verb made the spelling
   // dead. This list is exact-set precisely so a dead token cannot linger looking supported —
@@ -229,9 +228,8 @@ const ARMING = Object.freeze({
   // directly, the flavour row still lands in the eventLog, and undoLastEvent still
   // pops it as an ok:true no-op (the R-3 jam cure). What disappeared is the second,
   // never-called door onto it, not the behaviour this row described.
-  // ── versionHistory record → revertToSnapshot ───────────────────────────────
-  recordSnapshot: { kind: 'record', record: 'versionHistory', reader: 'revertToSnapshot' },
-  commitPendingEdits: { kind: 'record', record: 'versionHistory', reader: 'revertToSnapshot' },
+  // ROWS RETIRED (VERSIONS, 2026-12-24): `recordSnapshot` and `commitPendingEdits` armed the store's own snapshots. The
+  // first left the registry; the second takes none and advertises none (held below, beside the reader that is gone).
   // ── session rings ──────────────────────────────────────────────────────────
   advanceCampaignWorld: { kind: 'ring', ring: 'pulseUndoStack' },
   applyWorldPulseProposal: { kind: 'ring', ring: 'proposalUndoStack' },
@@ -595,21 +593,6 @@ describe('R-4 advertised-undo invariant — the map annotation ring, BOTH direct
 
 describe('R-4 advertised-undo invariant — records and the session tombstone', () => {
   const settlement = storeSource.get('settlementSlice.js') || '';
-  // THE DECOMPOSITION WAVE (lane D) moved recordSnapshot's + revertToSnapshot's
-  // bodies out of settlementSlice.js into settlementVersionHistoryActions.js, and
-  // the identity/ripple helpers into settlementLifecycleHelpers.js. The
-  // versionHistory probe below asks whether the record is really WRITTEN on this
-  // path — not whether one filename happens to contain a substring — so it reads
-  // the slice's whole module family. Left anchored on the single filename it would
-  // have gone vacuous on a pure relocation: green, guarding nothing. The tombstone
-  // probe keeps the narrower slice-only source on purpose; its writes are still
-  // there.
-  const SETTLEMENT_FAMILY = [
-    'settlementSlice.js',
-    'settlementLifecycleHelpers.js',
-    'settlementVersionHistoryActions.js',
-  ];
-  const settlementFamily = SETTLEMENT_FAMILY.map((f) => storeSource.get(f) || '').join('\n');
 
   test('the eventLog record kind: the reader exists and its refusal is typed', () => {
     for (const [name, arming] of Object.entries(ARMING)) {
@@ -632,19 +615,15 @@ describe('R-4 advertised-undo invariant — records and the session tombstone', 
     }
   });
 
-  test('the versionHistory record kind: both writers really write the timeline', () => {
-    const writers = Object.entries(ARMING)
-      .filter(([, a]) => a.record === 'versionHistory')
-      .map(([name]) => name);
-    expect(writers.sort()).toEqual(['commitPendingEdits', 'recordSnapshot']);
-    // The record the recovery verb reads must actually be written on this path.
-    // The family must resolve — a renamed/removed module would otherwise make the
-    // containment probe below trivially true-by-absence-of-check.
-    for (const f of SETTLEMENT_FAMILY) {
-      expect(storeSource.get(f), `${f} must exist in the store source map`).toBeTruthy();
-    }
-    expect(/versionHistory/.test(settlementFamily)).toBe(true);
-    expect(OPERATIONS.revertToSnapshot.undoState).toBe('external:auto-pre-revert-snapshot');
+  // RE-AIMED (VERSIONS, 2026-12-24): the record kind is gone whole: no writer, no reader, nobody who says so
+  test('the versionHistory record kind is gone: no row records it, reads it or advertises it, and no store module writes it', () => {
+    expect(Object.values(ARMING).filter((a) => /** @type {any} */ (a).record === 'versionHistory')).toEqual([]);
+    expect([OPERATIONS.recordSnapshot, OPERATIONS.revertToSnapshot]).toEqual([undefined, undefined]);
+    expect(OPERATIONS.commitPendingEdits).toMatchObject({ undoToken: null, undoState: 'none' });
+    expect(Object.values(OPERATIONS).filter((op) => /ToSnapshot|Snapshot$/.test(String(op.undoToken)) || /pre-revert/.test(op.undoState)).map((op) => op.opType)).toEqual([]);
+    const writers = [...storeSource].filter(([, src]) => /\.versionHistory\s*=[^=]/.test(src)).map(([file]) => file);
+    expect(writers).toEqual([]);
+    expect([...storeSource].some(([, src]) => /\.eventLog\s*=[^=]/.test(src)), 'the control: such a write is seen').toBe(true);
   });
 
   test('the canonize tombstone is captured on one side and restored on the other', () => {

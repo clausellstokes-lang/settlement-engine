@@ -6011,11 +6011,11 @@
     },
     "tests/security/changeLogMakerAlone.pglite.test.js": {
       "kind": "rationale",
-      "rationale": "CHRONICLE 1, D and F5 (2026-12-23; lane/chronicle-2026-12-23). WHAT IS GUARANTEED: a marked word in a settlement's change log, a plain line's and a kept card's, is in no answer another person has, on the whole migration chain. The catching power was EXECUTED by hand on the lane: with the listed read made to serve the log, six of its cases were red, and the plant was taken out. WHY RATIONALE, NOT kind:'mutation': it loads the real migration chain into PGlite and asserts by EXECUTION, and each boot is heavy; no standing plant for it stands in the sweep."
+      "rationale": "CHRONICLE 1, D and F5 (2026-12-23; lane/chronicle-2026-12-23), re-aimed at the Chronicle's own table by CHRONICLE 2 (2026-12-24). WHAT IS GUARANTEED: a marked word in every place of a settlement's Chronicle is in no answer another person has, on the whole migration chain. The catching power was EXECUTED by hand on the lane: with the listed read made to serve the log, six of its cases were red, and the plant was taken out. WHY RATIONALE, NOT kind:'mutation': it loads the real migration chain into PGlite and asserts by EXECUTION, and each boot is heavy; no standing plant for it stands in the sweep."
     },
     "tests/security/changeLogMakerAlone.test.jsx": {
       "kind": "rationale",
-      "rationale": "CHRONICLE 1, D and F5 (2026-12-23; lane/chronicle-2026-12-23), the browser's side. WHAT IS GUARANTEED: the maker's own saved page shows the log, and the player view, an unsaved settlement, a shared page handed an answer that carries one, a shared map's member, a narration's context and a usage event show and hold none of it. The catching power was EXECUTED by hand on the lane: with the tab's condition and the client door's rule undone, three of its cases were red, and the plant was taken out. WHY RATIONALE, NOT kind:'mutation': its plant needs two files changed together; no standing plant for it stands in the sweep."
+      "rationale": "CHRONICLE 1, D and F5 (2026-12-23; lane/chronicle-2026-12-23), the browser's side, re-aimed at the Chronicle's own table by CHRONICLE 2 (2026-12-24). WHAT IS GUARANTEED: the maker's own saved page shows the Chronicle, and the player view, an unsaved settlement, a shared page handed an answer that carries one, a shared map's member, a narration's context and a usage event show and hold none of it. The catching power was EXECUTED by hand on the lane: with the tab's condition and the client door's rule undone, three of its cases were red, and the plant was taken out. WHY RATIONALE, NOT kind:'mutation': its plant needs two files changed together; no standing plant for it stands in the sweep."
     },
     "tests/security/closedEventNewsLine.pglite.test.jsx": {
       "kind": "rationale",
@@ -6605,6 +6605,10 @@
       "kind": "rationale",
       "rationale": "migration 259 on the whole chain. WHERE A WRITE RENAMES A POWER, THE MAKER'S WORDS GO WITH IT in that write: the power's own, and those of a quarrel, a tie or an item that bears its name, there and back again; where none or more than one answers, they stay where they are and are laid nowhere. Introduced by commit 1d0f8e7c34 (2026-12-22: \"fix-9 (259): HELD for READER 4 and READER 1: the maker's words for every text of the one table reach readers in place of the forged words, held back a\"); the lane's record names it (docs/chair/2026-12-21/twenty-fifth/words-and-eyes/STATE.md). WHY RATIONALE, NOT kind:'mutation': it loads the real migration chain into PGlite and asserts by EXECUTION, and each boot is heavy; no standing plant for it stands in the sweep. Row written by DIAL 1 on 2026-12-22, where the whole copy was found without one."
     },
+    "tests/lint/pastPageLiveReads.walker.test.js": {
+      "kind": "rationale",
+      "rationale": "NO PAGE OF THE DOSSIER READS TODAY PAST ITS ONE DOOR (src/components/dossier/pastPage.js): the store's campaigns, other settlements and narrated daily life are asked for there alone, so that a page drawn from an older state prints nothing of today. WHY RATIONALE, NOT kind:'mutation': the walker carries its own plants, each read written out as source text and found by the same finder, and holds the list of files it walks not empty; no standing plant for it stands in the sweep. Row written by VERSIONS on 2026-12-24 with the file itself."
+    },
     "tests/lint/usageCodes.walker.test.js": {
       "kind": "rationale",
       "rationale": "THE REGISTRY OF THE USAGE CODES (src/lib/usageCodes.js) HELD AGAINST THE CALLS IN THE SOURCE: every code written in a call of the five helpers of src/lib/usage.js stands in the registry, and every code of the registry is handed somewhere. Introduced by commit d276726373 (2026-12-23: 'Telemetry (R118), part 3: what is counted, and the list of its names'). WHY RATIONALE, NOT kind:'mutation': it parses the real source on both sides of one list, so a code on one side alone reds it; no standing plant for it stands in the sweep. Row written by RUN 13 on 2026-12-23, where the joined copy was found without one."
@@ -6624,6 +6628,14 @@
     "tests/security/privateMessages.pglite.test.js": {
       "kind": "rationale",
       "rationale": "migration 263 on the WHOLE chain, called in the browser's own role: a third person reaches nothing by any function, a search answers one and the same whoever is not found, the limits, the block, the closed account, and staff read a reported message alone. Introduced by commit 973a55ff54 (PRIVATE MESSAGES, 2026-12-23). WHY RATIONALE, NOT kind:'mutation': it loads the real migration chain into PGlite and asserts by EXECUTION, and each boot is heavy; no standing plant for it stands in the sweep. Row written by RUN 13 on 2026-12-23, where the joined copy was found without one."
+    },
+    "tests/security/settlementChanges.pglite.test.js": {
+      "kind": "rationale",
+      "rationale": "migration 265 on the WHOLE chain, called in the browser's own role: a change is written for the signed-in maker alone and read by the maker alone, what was kept is not rewritten, the time of a change is held to its bounds, nothing is cut, each bound for the hour and the day counts alone, each refusal has a code of its own. Introduced by TABLES (2026-12-24, lane/tables-2026-12-24); the plants made on scratch copies are in the lane's STATE. WHY RATIONALE, NOT kind:'mutation': it loads the real migration chain into PGlite and asserts by EXECUTION, and each boot is heavy; no standing plant for it stands in the sweep."
+    },
+    "tests/security/settlementVersions.pglite.test.js": {
+      "kind": "rationale",
+      "rationale": "migration 266 on the WHOLE chain, called in the browser's own role: a version on every day a settlement changed, at nine in New York, and one for each snapshot, read by the maker alone and gone after 30 days; a restore, its undo and its redo give back letter for letter what stood, and what is closed stays closed. Introduced by TABLES (2026-12-24, lane/tables-2026-12-24); the plants made on scratch copies are in the lane's STATE. WHY RATIONALE, NOT kind:'mutation': it loads the real migration chain into PGlite and asserts by EXECUTION, and each boot is heavy; no standing plant for it stands in the sweep."
     },
     "tests/ui/compendiumEntryCensus.test.jsx": {
       "kind": "rationale",

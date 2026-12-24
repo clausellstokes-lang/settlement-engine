@@ -189,7 +189,7 @@ describe('every page a settlement\'s page opens', () => {
     const pages = {
       'the search\'s results': [<DossierSearchResults query="market" settlement={s} tabs={tabs} saveId="s1" onOpenTab={() => {}} />, '.lk-entry'],
       'a part\'s editing page': [<Editing settlement={s} />, '[data-edit-kit-page] [role="textbox"]'],
-      versions: [<VersionsTab save={row} />, 'button'],
+      versions: [<VersionsTab save={row} />, '.lk-versions-none'], // RE-AIMED (VERSIONS, 2026-12-24): a library without a server keeps none, and says so
       'what changed between two versions': [<RegenerationDeltaCard delta={DELTA} heading="What the world did between these points" />, '#regen-delta-body'],
       sharing: [inRail(s, <MakerSharing saveId="s1" save={row} settlement={s} auth={{ user: { id: 'm' } }} />), '[data-sharing-form]'],
       'the notices above the tabs': [<DossierSessionNotices showNarrative violations={FINDINGS} onDismissViolations={() => {}} regenDelta={DELTA} onDismissRegenDelta={() => {}} partialFailure={{ failedFields: ['history'] }} aiError="Save it first." />, '#ai-violations-body'],
