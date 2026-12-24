@@ -1019,6 +1019,19 @@ end;
 $$;
 revoke all on function public._reader_face_faith(jsonb, jsonb) from public, anon, authenticated;
 
+-- The names a power's row has and had, today's first (namesOf).
+create or replace function public._reader_power_names(f jsonb)
+returns text[]
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  select coalesce(public._gallery_power_name(f), '') || array(
+           select x.nm from jsonb_array_elements(case when jsonb_typeof(f -> 'formerNames') = 'array' then f -> 'formerNames' else '[]'::jsonb end) with ordinality as e(v, n)
+             cross join lateral (select public._gallery_power_name(jsonb_build_object('faction', e.v)) as nm) as x where x.nm <> '' order by e.n);
+$$;
+revoke all on function public._reader_power_names(jsonb) from public, anon, authenticated;
+
 -- The way of an old seizure of power each kind of power goes, in the birth's own order; a power of the trade goes the guilds' (wayOf).
 create or replace function public._reader_seized_way(name text, trade boolean)
 returns text
@@ -1026,20 +1039,21 @@ language sql
 immutable
 set search_path = public, pg_temp
 as $$
-  select case when name ~* 'merchant' then 'economic pressure' when name ~* 'military|garrison' then 'armed (?:negotiation|coercion)' when trade or name ~* 'guild|^(?:the )?artisans$' then 'guild coalition' end;
+  select case when name ~* 'merchant' then 'economic pressure' when name ~* 'military|garrison' then 'armed (?:negotiation|coercion)' when trade or name ~* 'guild|^(?:the )?(?:artisans|organi[sz]ed crime)$' then 'guild coalition' end;
 $$;
 revoke all on function public._reader_seized_way(text, boolean) from public, anon, authenticated;
 
 -- The history as one hidden power leaves it, the seat's holder or another (pastFaced): the way of an old seizure of power, what an event of faith left,
--- and what one of magic left. `name`, `category`, `trade`: the hidden power's own.
-create or replace function public._reader_face_past(rec jsonb, held jsonb, name text, category text, trade boolean)
+-- and what one of magic left. `names` (_reader_power_names), `category`, `trade`: the hidden power's own.
+create or replace function public._reader_face_past(rec jsonb, held jsonb, names text[], category text, trade boolean)
 returns jsonb
 language plpgsql
 immutable
 set search_path = public, pg_temp
 as $$
 declare
-  way constant text := public._reader_seized_way(name, trade);
+  name constant text := names[1];
+  way text;
   was constant text := 'set up ways of doing things that have since changed: the arcane houses still hold the standing in public affairs they were given then.';
   now constant text := 'left trouble that has never been put right: the mages and the settlement''s rulers have never settled which of them has the say.';
   k text;
@@ -1048,10 +1062,11 @@ declare
   at integer;
 begin
   if jsonb_typeof(rec -> 'history') is distinct from 'object' then return rec; end if;
-  -- an old seizure of power: the hidden one's own way is told only where a power that goes it leads the page's powers (eventsFaced)
-  if way is not null and (coalesce(rec #>> '{history,historicalEvents}', '') || coalesce(rec #>> '{history,currentTensions}', '')) ~ way
-     and (select case when not p.hidden then public._reader_seized_way(p.name, p.category = 'criminal' or p.name ~* '^(?:the )?(?:organi[sz]ed crime|thieves[''\u2019] guild)$') end
-            from public._reader_face_shown(rec, held) as p order by coalesce(p.share, 0) desc, p.n limit 1) is distinct from way then
+  -- an old seizure of power: the way the hidden one goes, by the name it has or by one it had, is told only where a power that goes it leads the page's powers (eventsFaced)
+  for way in select distinct w.t from unnest(names) as n(v) cross join lateral (select public._reader_seized_way(n.v, trade) as t) as w where w.t is not null loop
+    continue when (coalesce(rec #>> '{history,historicalEvents}', '') || coalesce(rec #>> '{history,currentTensions}', '')) !~ way
+     or (select case when not p.hidden then public._reader_seized_way(p.name, p.category = 'criminal' or p.name ~* '^(?:the )?(?:organi[sz]ed crime|thieves[''\u2019] guild)$') end
+            from public._reader_face_shown(rec, held) as p order by coalesce(p.share, 0) desc, p.n limit 1) is not distinct from way;
     foreach k in array array['historicalEvents', 'currentTensions'] loop
       continue when jsonb_typeof(rec #> array['history', k]) is distinct from 'array';
       rec := jsonb_set(rec, array['history', k], (
@@ -1060,7 +1075,7 @@ begin
                  else x.v end order by x.n), '[]'::jsonb)
           from jsonb_array_elements(rec #> array['history', k]) with ordinality as x(v, n)));
     end loop;
-  end if;
+  end loop;
   if trade then return rec; end if;
   if name ~* 'church|religio|clergy|temple' or category = 'religious' then rec := public._reader_face_faith(rec, held); end if;
   list := rec #> '{history,legacyAnnotations}';
@@ -1080,18 +1095,21 @@ begin
     select jsonb_agg(u.v order by u.n, u.own desc) from (select r.v, r.n, 0 as own from rest as r union all select line, p.n, 1 from put as p) as u));
 end;
 $$;
-revoke all on function public._reader_face_past(jsonb, jsonb, text, text, boolean) from public, anon, authenticated;
+revoke all on function public._reader_face_past(jsonb, jsonb, text[], text, boolean) from public, anon, authenticated;
 
 -- A town whose trade is hidden, without the lines that say the trade rules it, and its word on public order without the trade (tradeFaced). Where the
--- page shows another power of the trade, every line stands as born beside the seat (`seat` false), and in the seat that word alone keeps the trade.
-create or replace function public._reader_face_trade(rec jsonb, held jsonb, seat boolean)
+-- page shows another power of the trade, every line stands as born beside the seat (`seat` false), and in the seat that word alone keeps the trade; but
+-- where that word names a hidden power (`names`), a town the trade rules loses all of it together, the word and the safety line.
+create or replace function public._reader_face_trade(rec jsonb, held jsonb, seat boolean, names text[])
 returns jsonb
 language plpgsql
 immutable
 set search_path = public, pg_temp
 as $$
 declare
-  another constant boolean := exists (select 1 from public._reader_face_shown(rec, held) as p where not p.hidden and (p.category = 'criminal' or p.name ~* '^(?:the )?(?:organi[sz]ed crime|thieves[''\u2019] guild)$'));
+  another constant boolean := exists (select 1 from public._reader_face_shown(rec, held) as p where not p.hidden and (p.category = 'criminal' or p.name ~* '^(?:the )?(?:organi[sz]ed crime|thieves[''\u2019] guild)$'))
+    and not ((starts_with(public._reader_face_str(rec #> '{powerStructure,stability}'), E'Unstable \u2014 criminal governance') or starts_with(public._reader_face_str(rec #> '{economicState,safetyProfile,safetyDesc}'), 'The criminals are the government here.'))
+             and public._gallery_mask_text('Unstable (pervasive organized crime)', names) is distinct from 'Unstable (pervasive organized crime)');
   sp jsonb := rec #> '{economicState,safetyProfile}';
   k text;
   a text;
@@ -1142,7 +1160,43 @@ begin
   return rec;
 end;
 $$;
-revoke all on function public._reader_face_trade(jsonb, jsonb, boolean) from public, anon, authenticated;
+revoke all on function public._reader_face_trade(jsonb, jsonb, boolean, text[]) from public, anon, authenticated;
+
+-- The three lines that would be told in broken words where they name a hidden power (unnamed): the word on public order keeps its first word and loses
+-- its ending, the safety line loses the sentence, and the recent conflict is not told, as in a village that is born with none (nor by the pressure line,
+-- where that is the same line). `names`: every hidden power's; `beside`: those of the ones beside the seat, whose own is told by the folk's name.
+create or replace function public._reader_face_unnamed(rec jsonb, names text[], beside text[])
+returns jsonb
+language plpgsql
+immutable
+set search_path = public, pg_temp
+as $$
+declare
+  word constant text := E'^(.+?)(?: [(]| \u2014 |: ).*?(; monsters on the roads)?$';
+  a text := public._reader_face_str(rec #> '{powerStructure,stability}');
+  first text := (regexp_match(a, word))[1];
+begin
+  if first is not null and public._gallery_mask_text(substr(a, char_length(first) + 1), names) is distinct from substr(a, char_length(first) + 1) then
+    rec := jsonb_set(rec, '{powerStructure,stability}', to_jsonb(first || coalesce((regexp_match(a, word))[2], '')));
+  end if;
+  if jsonb_typeof(rec #> '{powerStructure,recentConflict}') = 'string' then
+    a := rec #>> '{powerStructure,recentConflict}';
+    if public._gallery_mask_text(a, beside) is distinct from a then
+      if (rec -> 'pressureSentence') = to_jsonb(a) then rec := jsonb_set(rec, '{pressureSentence}', 'null'::jsonb); end if;
+      rec := jsonb_set(rec, '{powerStructure,recentConflict}', 'null'::jsonb);
+    end if;
+  end if;
+  if jsonb_typeof(rec #> '{economicState,safetyProfile,safetyDesc}') = 'string' then
+    a := rec #>> '{economicState,safetyProfile,safetyDesc}';
+    if public._gallery_mask_text(a, beside) is distinct from a then
+      rec := jsonb_set(rec, '{economicState,safetyProfile,safetyDesc}', to_jsonb((select coalesce(string_agg(x.t, ' ' order by x.n), '')
+        from regexp_split_to_table(a, '(?<=[.!?]) +') with ordinality as x(t, n) where public._gallery_mask_text(x.t, beside) is not distinct from x.t)));
+    end if;
+  end if;
+  return rec;
+end;
+$$;
+revoke all on function public._reader_face_unnamed(jsonb, text[], text[]) from public, anon, authenticated;
 
 -- THE FACE OF A RECORD: { record, ids, holder }, and where its cards stand on it ({ stands, older }) where `cards` asks; null where the record may
 -- be read as it stands (readerFace.js :: faceOf, cardsFaced). An old hall's name alone has no holder.
@@ -1345,7 +1399,7 @@ begin
     end if;
     out := jsonb_set(out, '{economicState,safetyProfile}', sp);
   end if;
-  if crime then out := public._reader_face_trade(out, held, true); end if; -- the lines on the trade (tradeFaced)
+  if crime then out := public._reader_face_trade(out, held, true, '{}'); end if; -- the lines on the trade (tradeFaced)
 
   -- the tensions (tensionsFaced)
   if (h -> 'born') = 'true'::jsonb and jsonb_typeof(rec #> '{history,currentTensions}') = 'array' then
@@ -1370,7 +1424,7 @@ begin
   end if;
 
   -- and the rest of what the old events left, by the powers the page shows (pastFaced)
-  out := public._reader_face_past(out, held, h ->> 'own', lower(btrim(public._reader_face_str(r -> 'category')) collate "C"), crime);
+  out := public._reader_face_past(out, held, public._reader_power_names(r), lower(btrim(public._reader_face_str(r -> 'category')) collate "C"), crime);
   -- a note on what the trade holds is told only where the page shows a power that bears it (tradeNotesBorne)
   if crime then out := public._reader_face_notes(out, held); end if;
 

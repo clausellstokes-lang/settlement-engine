@@ -757,6 +757,10 @@
   "src/domain/seat/crisisMovesUnsaid.js": {
    "crime": [
     {
+     "line": "const rules = (isRec(ps) && str(ps.stability).startsWith(ORDER[0])) || (isRec(es) && isRec(es.safetyProfile) && str(es.safetyProfile.safetyDesc).startsWith('The criminals are the government here.'));",
+     "reason": "another sense of the word (2026-12-24, read): the birth's own stored words found to be laid in the reader's face; the seat's kind is asked elsewhere"
+    },
+    {
      "line": "if (Array.isArray(sp.crimeTypes)) sp.crimeTypes = sp.crimeTypes.filter((c) => !(isRec(c) && c.type === 'Criminal governance'));",
      "reason": "another sense of the word (2026-12-22, read): the birth's own stored words (a label, a type, a line, a name that is also an ordinary word) found to be laid in the reader's face; the seat's kind is asked elsewhere"
     },

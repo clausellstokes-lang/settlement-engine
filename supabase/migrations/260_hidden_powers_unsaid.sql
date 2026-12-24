@@ -16,7 +16,8 @@
 --   What each house gave in a crisis (powerStructure.crisisMoves) is told of nobody closed: a move of a house whose card is closed, and one
 --   to or from a power that is hidden or whose card is closed, leaves the list, by the page's rule (crisisMovesUnsaid.js).
 --   A note of the town's that rests on a power's share, what an old event left and the lines on the trade follow the powers the page shows (254's
---   _reader_face_notes, _reader_face_past, _reader_face_trade); with a power's card closed no such note is told (public._closed_notes_cut).
+--   _reader_face_notes, _reader_face_past, _reader_face_trade); with a power's card closed no such note is told (public._closed_notes_cut). The word on
+--   public order, the safety line and the recent conflict name no hidden power (254's _reader_face_unnamed).
 --
 -- -- WHAT THIS DOES NOT DO
 --   Every other sentence stands as it stood, byte for byte; a settlement that hides no power is read as before. The maker's own page and
@@ -258,6 +259,8 @@ declare
   t text;
   n integer;
   gone record;
+  shut text[];
+  beside text[];
 begin
   if jsonb_typeof(rec) is distinct from 'object' or jsonb_typeof(list) is distinct from 'array' then return rec; end if;
   names := array(select public._gallery_power_name(x.v) from unnest(array[list, held #> '{powerStructure,factions}']) as l(v)
@@ -268,13 +271,18 @@ begin
   rec := (select public._reader_moves_unsaid(rec, coalesce(jsonb_agg(f.v) filter (where f.shut), '[]'::jsonb), coalesce(jsonb_agg(f.v) filter (where not f.shut), '[]'::jsonb), '{}'::text[], false)
             from (select x.v, coalesce((x.v -> 'hidden') = 'true'::jsonb or public._gallery_power_name(x.v) = any(names), false) as shut from jsonb_array_elements(list) as x(v) where jsonb_typeof(x.v) = 'object') as f);
   -- nor by an old event, a note or a line on the trade (254's _reader_face_past, _reader_face_notes, _reader_face_trade; the page's hiddenUnsaid)
-  for gone in select r.name, r.category, r.category = 'criminal' or r.name ~* '^(?:the )?(?:organi[sz]ed crime|thieves[''\u2019] guild)$' as trade
-                from (select coalesce(public._gallery_power_name(x.v), '') as name, lower(btrim(public._reader_face_str(x.v -> 'category')) collate "C") as category, x.n
+  select public._gallery_door_spelt_names(coalesce(array_agg(n.v) filter (where n.v <> ''), '{}')), public._gallery_door_spelt_names(coalesce(array_agg(n.v) filter (where n.v <> '' and not r.seat), '{}')) into shut, beside
+    from (select x.v, coalesce((x.v -> 'isGoverning') = 'true'::jsonb or (public._gallery_power_name(x.v) <> '' and public._gallery_power_name(x.v) = public._gallery_power_name(jsonb_build_object('faction', rec #> '{powerStructure,governingName}'))), false) as seat
+            from jsonb_array_elements(list) as x(v) where jsonb_typeof(x.v) = 'object' and ((x.v -> 'hidden') = 'true'::jsonb or public._gallery_power_name(x.v) = any(names))) as r
+   cross join lateral unnest(public._reader_power_names(r.v)) as n(v);
+  for gone in select r.names, r.category, r.category = 'criminal' or r.names[1] ~* '^(?:the )?(?:organi[sz]ed crime|thieves[''\u2019] guild)$' as trade
+                from (select public._reader_power_names(x.v) as names, lower(btrim(public._reader_face_str(x.v -> 'category')) collate "C") as category, x.n
                         from jsonb_array_elements(list) with ordinality as x(v, n) where jsonb_typeof(x.v) = 'object' and ((x.v -> 'hidden') = 'true'::jsonb or public._gallery_power_name(x.v) = any(names))) as r
                order by r.n loop
-    rec := public._reader_face_past(rec, held, gone.name, gone.category, gone.trade);
-    if gone.trade then rec := public._reader_face_trade(public._reader_face_notes(rec, held), held, false); end if;
+    rec := public._reader_face_past(rec, held, gone.names, gone.category, gone.trade);
+    if gone.trade then rec := public._reader_face_trade(public._reader_face_notes(rec, held), held, false, shut); end if;
   end loop;
+  rec := public._reader_face_unnamed(rec, shut, beside); -- nor by its name in the three lines that would break (the page's unnamed)
   kinds := array(select distinct u.k from jsonb_array_elements(list) as x(v) cross join lateral unnest(public._reader_row_kinds(x.v) || public._reader_base_kind(x.v)) as u(k)
                   where u.k is not null and jsonb_typeof(x.v) = 'object' and ((x.v -> 'hidden') = 'true'::jsonb or public._gallery_power_name(x.v) = any(names)));
   -- where the base power of the kind is itself shown, the line is that power's

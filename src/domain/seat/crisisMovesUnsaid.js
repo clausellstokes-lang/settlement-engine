@@ -2,7 +2,7 @@
  * domain/seat/crisisMovesUnsaid.js: THE HOUSES' MOVES IN A CRISIS, ON A READER'S COPY (migration 260's half on the page). What is closed is
  * spoken of by no move: `readerFace.js` lays the rule for a power its maker hides, and the veil for a closed card.
  * And (2026-12-23) what the town's own notes and its history say by a power's share: told by the powers the reader's page shows, and by no
- * hidden one (`shownPowers`; migration 254's `_reader_face_shown`, `_reader_face_notes`, `_reader_face_past` and `_reader_face_trade`).
+ * hidden one (`shownPowers`; migration 254's `_reader_face_shown`, `_reader_face_notes`, `_reader_face_past`, `_reader_face_trade` and `_reader_face_unnamed`).
  * @enforced-by tests/domain/seat/crisisMovesUnsaid.test.js
  */
 import { BLOCS } from '../../data/blocNames.js';
@@ -12,6 +12,7 @@ import { UNRESOLVED_LEGACY_WORDINGS } from '../../data/legacyUnresolvedWordings.
 import { isCriminalSeat } from '../crimeSignal.js';
 import { sharesOfPrinted } from '../display/wholeShares.js';
 import { factionDisplayNameOf } from '../factionRefs.js';
+import { doorSpeltNames, maskText, powerRefName } from '../display/hiddenPowerNames.js';
 import { isOldPowerShape, powerLabelOf } from '../factions/powerBands.js';
 
 /** @typedef {Record<string, unknown>} Rec */
@@ -114,18 +115,25 @@ export function closedNotesCut(record, deltas) {
   return kept.length === record.coherenceNotes.length ? record : /** @type {T} */ ({ ...record, coherenceNotes: kept });
 }
 
+/** The names a power's row has and had: today's first. The server's twin is `_reader_power_names`. @param {Rec} f @returns {string[]} */
+const namesOf = (f) => [factionDisplayNameOf(f), ...listOf(f.formerNames).map(powerRefName).filter(Boolean)];
+/** Whether a text names one of those powers, as the mask of a hidden name reads it (display/hiddenPowerNames.js). @param {string} text @param {string[]} names @returns {boolean} */
+const holds = (text, names) => maskText(text, names) !== text;
+
 /** The way of an old seizure of power each kind of power goes, in the birth's own order, and the way every other goes (generators/history/historyEventStrands.js, generators/historyTemplate.js). @type {ReadonlyArray<readonly [RegExp, RegExp]>} */
-const SEIZED_WAYS = Object.freeze([[/merchant/i, /economic pressure/], [/military|garrison/i, /armed (?:negotiation|coercion)/], [/guild|^(?:the )?artisans$/i, /guild coalition/]]);
+const SEIZED_WAYS = Object.freeze([[/merchant/i, /economic pressure/], [/military|garrison/i, /armed (?:negotiation|coercion)/], [/guild|^(?:the )?(?:artisans|organi[sz]ed crime)$/i, /guild coalition/]]);
 const ANY_OTHERS_WAY = 'legal manoeuvring';
 /** The way a power goes; a power of the trade goes the guilds'. The server's twin is `_reader_seized_way`. @param {string} name @param {boolean} trade @returns {RegExp|null} */
 const wayOf = (name, trade) => (SEIZED_WAYS.find(([is]) => is.test(name)) ?? (trade ? SEIZED_WAYS[2] : null))?.[1] ?? null;
-/** The old events, and the quarrels that remember them, as the face has them: the holder's own way is told only where a power that goes it leads the page's powers. @param {unknown} list @param {HolderRead} h @param {ReturnType<typeof shownPowers>} shown @returns {unknown} */
+/** The old events, and the quarrels that remember them, as the face has them: the way the hidden power goes, by the name it has or by one it had, is told only where a power that goes it leads the page's powers. @param {unknown} list @param {HolderRead} h @param {ReturnType<typeof shownPowers>} shown @returns {unknown} */
 export function eventsFaced(list, h, shown) {
-  const way = wayOf(h.own[0], h.crime);
-  if (!way || !Array.isArray(list) || !list.some((e) => isRec(e) && way.test(str(e.description)))) return list;
+  if (!Array.isArray(list)) return list;
+  const ways = [...new Set(namesOf(h.row).map((n) => wayOf(n, h.crime)))].filter((way) => way !== null && list.some((e) => isRec(e) && way.test(str(e.description))));
+  if (!ways.length) return list;
   const first = shown.reduce((/** @type {typeof shown[number]|null} */ top, p) => (top === null || (p.share ?? 0) > (top.share ?? 0) ? p : top), null);
-  if (first && !first.hidden && wayOf(factionDisplayNameOf(first.row), isTrade(first.row)) === way) return list;
-  return list.map((e) => (isRec(e) && typeof e.description === 'string' ? { ...e, description: e.description.replace(way, ANY_OTHERS_WAY) } : e));
+  const leads = first && !first.hidden ? wayOf(factionDisplayNameOf(first.row), isTrade(first.row)) : null;
+  const goes = /** @type {RegExp[]} */ (ways.filter((way) => way !== leads));
+  return goes.length ? list.map((e) => (isRec(e) && typeof e.description === 'string' ? { ...e, description: goes.reduce((t, way) => t.replace(way, ANY_OTHERS_WAY), e.description) } : e)) : list;
 }
 
 const FAITHS_NAME = /church|religio|clergy|temple/i;
@@ -204,14 +212,17 @@ const ARRIVAL_LINES = Object.freeze([
 ]);
 /**
  * A town whose trade is hidden, without the lines that say the trade rules it, and its word on public order without the trade. Where the page shows another
- * power of it, all stands as born beside the seat, and in the seat that word alone keeps the trade. The server's twin is `_reader_face_trade`.
- * @param {Rec} s @param {ReturnType<typeof shownPowers>} shown @param {boolean} seat the hidden one holds the seat @param {boolean} small @returns {Rec}
+ * power of it, all stands as born beside the seat, and in the seat that word alone keeps the trade; but where that word names a hidden power, a town
+ * the trade rules loses all of it together, the word and the safety line. The server's twin is `_reader_face_trade`.
+ * @param {Rec} s @param {ReturnType<typeof shownPowers>} shown @param {boolean} seat the hidden one holds the seat @param {boolean} small
+ * @param {string[]} [names] the hidden powers' @returns {Rec}
  */
-export function tradeFaced(s, shown, seat, small) {
-  const another = shown.some((p) => !p.hidden && isTrade(p.row));
+export function tradeFaced(s, shown, seat, small, names = []) {
+  const { powerStructure: ps, economicState: es, availableServices: av, arrivalScene: scene } = s;
+  const rules = (isRec(ps) && str(ps.stability).startsWith(ORDER[0])) || (isRec(es) && isRec(es.safetyProfile) && str(es.safetyProfile.safetyDesc).startsWith(SAFETY_LEAD));
+  const another = shown.some((p) => !p.hidden && isTrade(p.row)) && !(rules && holds(ORDER[1], names));
   if (another && !seat) return s;
   const out = { ...s };
-  const { powerStructure: ps, economicState: es, availableServices: av, arrivalScene: scene } = s;
   if (isRec(ps) && typeof ps.stability === 'string') out.powerStructure = { ...ps, stability: another ? ps.stability.replace(ORDER[0], ORDER[1]) : ps.stability.replace(ORDER_OF_TRADE, 'Unstable') };
   if (isRec(es) && isRec(es.safetyProfile)) {
     const sp = { ...es.safetyProfile };
@@ -225,7 +236,32 @@ export function tradeFaced(s, shown, seat, small) {
   return out;
 }
 
-/** What a record says by the hidden powers (`gone`: their rows), in the seat or beside it: the notes, the history, the lines on the trade. @param {Rec} s @param {ReadonlyArray<Rec>} gone @param {unknown} held @param {string} seated @param {boolean} small @returns {Rec} */
+/** The word on public order: the word, its ending in brackets or after a dash or a colon, and what the birth writes after either. */
+const ORDER_WORD = /^(.+?)(?: \(| \u2014 |: ).*?(; monsters on the roads)?$/s;
+/**
+ * The three lines that would be told in broken words where they name a hidden power: the word on public order keeps its first word and loses its ending,
+ * the safety line loses the sentence, and the recent conflict is not told, as in a village that is born with none (nor by the pressure line, where that
+ * is the same line). The seat's own power is told by the folk's name in the last two (readerFace.js). The server's twin is `_reader_face_unnamed`; the same object where nothing leaves.
+ * @param {Rec} s @param {string[]} names every hidden power's @param {string[]} beside those of the ones beside the seat @returns {Rec}
+ */
+function unnamed(s, names, beside) {
+  const { powerStructure: ps, economicState: es } = s;
+  let out = s;
+  if (isRec(ps)) {
+    const word = ORDER_WORD.exec(str(ps.stability));
+    if (word && holds(str(ps.stability).slice(word[1].length), names)) out = { ...out, powerStructure: { ...ps, stability: `${word[1]}${word[2] ?? ''}` } };
+    if (typeof ps.recentConflict === 'string' && holds(ps.recentConflict, beside)) {
+      if (s.pressureSentence === ps.recentConflict) out = { ...out, pressureSentence: null };
+      out = { ...out, powerStructure: { .../** @type {Rec} */ (out.powerStructure), recentConflict: null } };
+    }
+  }
+  if (isRec(es) && isRec(es.safetyProfile) && typeof es.safetyProfile.safetyDesc === 'string' && holds(es.safetyProfile.safetyDesc, beside)) {
+    out = { ...out, economicState: { ...es, safetyProfile: { ...es.safetyProfile, safetyDesc: es.safetyProfile.safetyDesc.split(/(?<=[.!?]) +/).filter((t) => !holds(t, beside)).join(' ') } } };
+  }
+  return out;
+}
+
+/** What a record says by the hidden powers (`gone`: their rows), in the seat or beside it: the notes, the history, the lines on the trade, the lines that name them. @param {Rec} s @param {ReadonlyArray<Rec>} gone @param {unknown} held @param {string} seated @param {boolean} small @returns {Rec} */
 export function hiddenUnsaid(s, gone, held, seated, small) {
   const shown = shownPowers(s, held, seated);
   let out = s;
@@ -233,7 +269,11 @@ export function hiddenUnsaid(s, gone, held, seated, small) {
     const past = gone.reduce((/** @type {Rec} */ h, row) => pastFaced(h, { own: [factionDisplayNameOf(row)], crime: isTrade(row), row }, shown), s.history);
     if (past !== s.history) out = { ...out, history: past };
   }
-  if (!gone.some(isTrade)) return out;
-  if (Object.hasOwn(s, 'coherenceNotes')) out = { ...out, coherenceNotes: tradeNotesBorne(s, held, seated) };
-  return tradeFaced(out, shown, false, small);
+  const names = (/** @type {ReadonlyArray<Rec>} */ rows) => doorSpeltNames(rows.flatMap(namesOf).filter(Boolean));
+  const inSeat = (/** @type {Rec} */ f) => f.isGoverning === true || (seated !== '' && factionDisplayNameOf(f) === seated);
+  if (gone.some(isTrade)) {
+    if (Object.hasOwn(s, 'coherenceNotes')) out = { ...out, coherenceNotes: tradeNotesBorne(s, held, seated) };
+    out = tradeFaced(out, shown, false, small, names(gone));
+  }
+  return unnamed(out, names(gone), names(gone.filter((f) => !inSeat(f))));
 }
