@@ -9,6 +9,9 @@
  * Any other change in between breaks the seal: then the settings alone are given back (placeSettings.js) and the rest is worked anew.
  *
  * It stands under `_config.placeWas`, which no page reads and no share carries (lib/gallery.js takes `_config` out whole). Pure.
+ *
+ * A CRISIS THAT COMES AND GOES in a settlement forged before today's seat law leaves by the same way back (`_config.crisisWas`, houseCrisis.js):
+ * such a record holds no seat, so what the crisis moved of its ranks could not be told again.
  */
 import { fnv1a32 } from '../../kernel/proseHash.js';
 import { THING_KINDS } from './delta.js';
@@ -21,8 +24,11 @@ import { OWNER_NAME_MARK, renameTownInRecord } from '../townRename.js';
 /** The memory's key, in the settings as chosen, and the way back's in it. */
 export const PLACE_WAS = 'placeWas';
 
+/** The memory of a settlement without a crisis. */
+export const CRISIS_WAS = 'crisisWas';
+
 /** What a rename keeps for good, and the narration: no change of the settlement. */
-const UNSEALED = new Set([OWNER_NAME_MARK, 'customName', 'aiOverlays', PLACE_WAS]);
+const UNSEALED = new Set([OWNER_NAME_MARK, 'customName', 'aiOverlays', PLACE_WAS, CRISIS_WAS]);
 
 /** @param {unknown} v @returns {boolean} */
 const isBag = (v) => v !== null && typeof v === 'object';
@@ -41,10 +47,10 @@ function sealOf(record) {
   return [said, `${said.length}|${said}`].map((s) => fnv1a32(s).toString(36)).join('.');
 }
 
-/** A record without the memory. @param {Rec} record @returns {Rec} */
-export function withoutMemory(record) {
-  if (!record._config || !Object.hasOwn(record._config, PLACE_WAS)) return record;
-  const { [PLACE_WAS]: _was, ...chosen } = record._config;
+/** A record without the memory. @param {Rec} record @param {string} [key] which @returns {Rec} */
+export function withoutMemory(record, key = PLACE_WAS) {
+  if (!record._config || !Object.hasOwn(record._config, key)) return record;
+  const { [key]: _was, ...chosen } = record._config;
   return { ...record, _config: chosen };
 }
 
@@ -75,11 +81,11 @@ function walkedBack(record, steps) {
 }
 
 /**
- * The settlement as it was before its place was first changed, by its name of today; null where it cannot be told.
- * @param {Rec} settlement @returns {Rec | null}
+ * The settlement as it was before its place was first changed (or its crisis came), by its name of today; null where it cannot be told.
+ * @param {Rec} settlement @param {string} [key] whose memory @returns {Rec | null}
  */
-export function asAtFirst(settlement) {
-  const memory = settlement._config?.[PLACE_WAS];
+export function asAtFirst(settlement, key = PLACE_WAS) {
+  const memory = settlement._config?.[key];
   if (!memory) return settlement;
   const back = /** @type {WayBack | undefined} */ (memory.back);
   if (!back) return null;
@@ -87,21 +93,21 @@ export function asAtFirst(settlement) {
   const renamed = back.name !== now;
   const stood = renamed ? renameTownInRecord(settlement, now, back.name) : settlement;
   if (sealOf(stood) !== back.seal) return null;
-  const first = walkedBack(withoutMemory(stood), back.steps);
+  const first = walkedBack(withoutMemory(stood, key), back.steps);
   return first && renamed ? renameTownInRecord(first, back.name, now) : first;
 }
 
 /**
  * The record at a step's end with the way back laid in its memory, where it holds one.
- * @param {Rec} before the record before the change @param {Rec} after @returns {Rec}
+ * @param {Rec} before the record before the change @param {Rec} after @param {string} [key] whose memory @returns {Rec}
  */
-export function withTheWayBack(before, after) {
-  const memory = after._config?.[PLACE_WAS];
+export function withTheWayBack(before, after, key = PLACE_WAS) {
+  const memory = after._config?.[key];
   if (!memory) return after;
-  const first = asAtFirst(before);
+  const first = asAtFirst(before, key);
   const { back: _back, ...rest } = memory;
-  const laid = first ? { ...rest, back: { seal: sealOf(after), name: String(after.name ?? ''), steps: stepsBetween(withoutMemory(first), withoutMemory(after)) } } : rest;
-  return { ...after, _config: { ...after._config, [PLACE_WAS]: laid } };
+  const laid = first ? { ...rest, back: { seal: sealOf(after), name: String(after.name ?? ''), steps: stepsBetween(withoutMemory(first, key), withoutMemory(after, key)) } } : rest;
+  return { ...after, _config: { ...after._config, [key]: laid } };
 }
 
 /** The lists whose items a delta names one by one, by their key. */

@@ -21,18 +21,36 @@ const pairKey = (/** @type {Rec} */ row) => [...(Array.isArray(row?.pair) ? row.
 /** A loser's grudge (domain/rulingPower.js). */
 const GRUDGE = / moved for the seat and lost\. /;
 
-/** The marks of the ties whose words the maker wrote, from the saved row (editKit/kinds/power.js). @param {Rec} row @returns {Set<string>} */
-export const wordedPowerTiesOf = (row) => new Set((Array.isArray(row?.dossier_edits) ? row.dossier_edits : [])
-  .flatMap((/** @type {Rec} */ e) => /^item:powerStructure\.factionRelationships:(.+)$/.exec(String(e?.part ?? ''))?.[1] ?? []));
 const markOf = (/** @type {Rec} */ row) => (fnv1a32(`${row.pair?.[0]}|${row.pair?.[1]}`) >>> 0).toString(16).padStart(8, '0');
 
-/** Today's ties with those that stay: in the place of the same pair's, else behind them. @param {Rec} ps @param {Rec[]} ties @param {ReadonlySet<string>} own */
-function withThoseThatStay(ps, ties, own) {
+/**
+ * The marks of the ties whose words the maker wrote, from the saved row (editKit/kinds/power.js). A mark is made of the pair's two names, so a
+ * step that renames a power adds the mark its tie bears from now on.
+ * @param {Rec} row @param {Array<[string, string]> | null} [renamed] the step's own renames @returns {Set<string>}
+ */
+export function wordedPowerTiesOf(row, renamed = null) {
+  const own = new Set((Array.isArray(row?.dossier_edits) ? row.dossier_edits : [])
+    .flatMap((/** @type {Rec} */ e) => /^item:powerStructure\.factionRelationships:(.+)$/.exec(String(e?.part ?? ''))?.[1] ?? []));
+  const ties = row?.settlement?.powerStructure?.factionRelationships;
+  if (!own.size || !renamed?.length || !Array.isArray(ties)) return own;
+  const today = (/** @type {string} */ name) => renamed.reduce((now, [from, to]) => (now === from ? to : now), name);
+  for (const tie of ties) if (Array.isArray(tie?.pair) && own.has(markOf(tie))) own.add(markOf({ pair: tie.pair.map(today) }));
+  return own;
+}
+
+/**
+ * The ties with those that stay: in the place of the same pair's, else behind them. A step the forge works lays the whole list anew, so what
+ * stays is looked for in the list the step began with too.
+ * @param {Rec} was the powers at the step's start @param {Rec} ps the powers as the step leaves them @param {Rec[]} ties @param {ReadonlySet<string>} own
+ */
+function withThoseThatStay(was, ps, ties, own) {
   const stands = new Set(ps.factions.map(nameOf));
-  const stay = ps.factionRelationships.filter((/** @type {Rec} */ row) => row?.pair?.every((/** @type {string} */ name) => stands.has(name)) && (own.has(markOf(row)) || GRUDGE.test(`${row.narrative ?? ''} `)));
-  const by = new Map(stay.map((/** @type {Rec} */ row) => [pairKey(row), row]));
+  const stays = (/** @type {Rec} */ row) => row?.pair?.every((/** @type {string} */ name) => stands.has(name)) && (own.has(markOf(row)) || GRUDGE.test(`${row.narrative ?? ''} `));
+  const stay = [...was.factionRelationships, ...ps.factionRelationships].filter(stays);
+  // one for a pair: the maker's own before a grudge, the step's before the one it began with
+  const by = new Map([false, true].flatMap((makers) => stay.filter((row) => own.has(markOf(row)) === makers)).map((row) => [pairKey(row), row]));
   const written = new Set(ties.map(pairKey));
-  return [...ties.map((row) => { const kept = by.get(pairKey(row)); return kept && own.has(markOf(kept)) ? kept : row; }), ...stay.filter((/** @type {Rec} */ row) => !written.has(pairKey(row)))];
+  return [...ties.map((row) => { const kept = by.get(pairKey(row)); return kept && own.has(markOf(kept)) ? kept : row; }), ...[...by.values()].filter((row) => !written.has(pairKey(row)))];
 }
 
 /**
@@ -45,7 +63,7 @@ export function powerTiesAnew(before, after, own = new Set()) {
   const [was, now] = [before, after].map(saidOfPowers);
   const ps = after.powerStructure;
   const next = { ...ps };
-  if (!same(was.ties, now.ties)) next.factionRelationships = withThoseThatStay(ps, now.ties, own);
+  next.factionRelationships = withThoseThatStay(before.powerStructure, ps, same(was.ties, now.ties) ? ps.factionRelationships : now.ties, own);
   for (const field of /** @type {const} */ (['stability', 'recentConflict'])) if (!same(was[field], now[field]) && same(before.powerStructure[field], was[field])) next[field] = now[field];
   return same(next, ps) ? after : { ...after, powerStructure: next };
 }

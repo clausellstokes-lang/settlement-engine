@@ -138,13 +138,16 @@ export function runTownChange(kinds, save, change) {
   // THE STEP'S END (TOWN SECOND 5; the chair's ruling of 16:27 UTC on 2026-12-20): the feed, the pass where power moved, the income's place
   // TOWN SECOND 7 (the chair's ruling of 19:41 UTC, point 2): a kind that renames hands its pairs, and the step's end reads `before` through them
   const renamed = Array.isArray(/** @type {any} */ (result).renamed) ? /** @type {any} */ (result).renamed : null;
+  // what reads the record the step began with, to say what the step moved, reads it under the names that stand now: a new name alone moves nothing
+  const stood = renamed?.length ? throughRenames(/** @type {import('./backsFeed.js').Rec} */ (settlement), renamed) : settlement;
+  const bareThen = stood === settlement ? bare : /** @type {Record<string, unknown>} */ (withoutUnity(stood));
   // CRIME 5, step (vii): AN OLD TOWN MOVES AT ITS FIRST EDIT that works it over; the crime lane's rule laid before the step's end
   // a kind that hands the settlement back as it once stood (`asItWas`: firstPlace.js) hands it back whole: every step's end was laid on it then
   const asItWas = result.asItWas === true;
   const ruled = WORKING_KINDS.has(word) && !asItWas ? crimeRuleAt(/** @type {any} */ (result.settlement)) : result.settlement;
   const ended = /** @type {import('./backsFeed.js').Rec} */ (asItWas ? ruled : stepEnd(/** @type {import('./backsFeed.js').Rec} */ (bare), /** @type {import('./backsFeed.js').Rec} */ (ruled), renamed));
   // EVERYBODY IN THEIR PLACE (the owner's word of 2026-12-24): the ranks, the ties that lean on them and the unity of the powers, by one function
-  const settled = asItWas ? ended : /** @type {import('./backsFeed.js').Rec} */ (crisisCastsAnew(settlement, houseLinesAnew(settlement, powerCardsAnew(settlement, powerTiesAnew(settlement, placesAnew(bare, ended, { own: wordedTiesOf(row), stream: word, laid: bare !== settlement, work: WORKING_KINDS.has(word) }), wordedPowerTiesOf(row)))), word, renamed));
+  const settled = asItWas ? ended : /** @type {import('./backsFeed.js').Rec} */ (crisisCastsAnew(settlement, houseLinesAnew(stood, powerCardsAnew(stood, powerTiesAnew(stood, placesAnew(bareThen, ended, { own: wordedTiesOf(row), stream: word, laid: bare !== settlement, work: WORKING_KINDS.has(word) }), wordedPowerTiesOf(row, renamed)))), word, renamed));
   // R119 (the owner, 17:01 UTC on 2026-12-22): a name that moved is followed by every word that links to it, the maker's own and the history's
   const followed = wordsFollowInRecord(settlement, settled);
   const goneLines = gonePowerLines(ruled, ended);
@@ -159,7 +162,10 @@ export function runTownChange(kinds, save, change) {
   const whole = typeof kind.atTheEnd === 'function' ? kind.atTheEnd(/** @type {any} */ (settlement), /** @type {any} */ (followed.settlement)) : followed.settlement;
   const lines = more.length ? [...result.delta, ...more] : result.delta;
   // handed back as it stood, its own lines tell every difference
-  const delta = asItWas ? lines : withPlaceLines(/** @type {any} */ (settlement), ended, settled, powersThatStayed(/** @type {import('./backsFeed.js').Rec} */ (bare), ended, lines));
+  const placed = asItWas ? lines : withPlaceLines({ .../** @type {any} */ (stood), townPlaces: /** @type {any} */ (settlement).townPlaces }, ended, settled, powersThatStayed(/** @type {import('./backsFeed.js').Rec} */ (bareThen), ended, lines));
+  // a power its new size calls otherwise is one power under two names (placeChange.js): the record's list holds the one no more and the other now
+  const calledAnew = renamed && !asItWas ? result.delta.filter((l) => l.op !== 'change' && l.thing.kind === 'power' && renamed.some((/** @type {[string, string]} */ [from, to]) => l.thing.name === (l.op === 'add' ? to : from)) && !placed.some((x) => lineKey(x) === lineKey(l))) : [];
+  const delta = [...placed, ...calledAnew];
   return { ok: true, town: { ...row, settlement: whole }, delta, left: stillLeft([...left.filter((l) => !told.has(String(l.where))), ...goneLines.left], settled) };
 }
 
@@ -177,7 +183,7 @@ export function applyTownChange(save, change) {
   return runTownChange(realKinds, save, change);
 }
 import { gonePowerLines, stillLeft } from './gonePowers.js'; // a power that left the list; at the end, so no cited line moves
-import { powersThatStayed, stepEnd, stepEndLines } from './backsFeed.js'; // TOWN SECOND 5: the step's end; at the end of the file, so no cited line moves
+import { powersThatStayed, stepEnd, stepEndLines, throughRenames } from './backsFeed.js'; // TOWN SECOND 5: the step's end; at the end of the file, so no cited line moves
 import { WORKING_KINDS, crimeRuleAt, crimeRuleLines } from './crimeRule.js'; // CRIME 5, step (vii): at the end, so no cited line moves
 import { followLines, wordsFollowInRecord } from '../editKit/wordsFollowNames.js'; // R119: at the end, so no cited line moves
 import { wordedQuarrelsStay } from './houseWorking.js'; // R121: a conflict its maker wrote words on stays; at the end, so no cited line moves

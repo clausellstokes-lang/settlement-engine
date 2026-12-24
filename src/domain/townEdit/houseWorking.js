@@ -29,7 +29,7 @@ import { foldSeat } from '../seat/foldSeat.js';
 import { ruledByTheGrid } from '../seat/seatLaw.js';
 import { heldSeatOf, holdTheSeat, keepTheSeat, seatDiffers } from './heldSeat.js';
 import { CARD_KINDS } from '../display/cardKinds.js';
-import { decisionUnderForgeNames, makersNamesOf, underForgeNames, underMakersGovernment, underMakersNames } from './makersNames.js';
+import { decisionUnderForgeNames, makersNamesOf, namesAway, standsAgain, underForgeNames, underMakersGovernment, underMakersNames } from './makersNames.js';
 
 /** @typedef {Record<string, unknown>} Rec */
 
@@ -125,9 +125,13 @@ const homesOfQuarrels = (s) => [rec(s), rec(rec(s).powerStructure)].filter((home
  */
 function workedAnew(settlement, roster, opts = {}) {
   const names = makersNamesOf(settlement);
-  if (names.length) { // the powers go in by the forge's names and come back by their maker's (makersNames.js)
-    const bare = underForgeNames({ ...settlement, institutions: roster }, names);
-    return underMakersNames(workedAnew(bare, /** @type {unknown[]} */ (bare.institutions), { ...opts, ...(opts.holdSeat ? { holdSeat: decisionUnderForgeNames(opts.holdSeat, names) } : {}) }), names);
+  const away = namesAway(settlement);
+  if (names.length || away.length) { // the powers go in by the forge's names and come back by their maker's (makersNames.js), one that was away likewise
+    const all = [...names, ...away];
+    const bare = underForgeNames({ ...settlement, institutions: roster }, all);
+    const worked = workedAnew(bare, /** @type {unknown[]} */ (bare.institutions), { ...opts, ...(opts.holdSeat ? { holdSeat: decisionUnderForgeNames(opts.holdSeat, all) } : {}) });
+    for (const name of away) standsAgain(worked, name);
+    return underMakersNames(worked, names);
   }
   const config = rec(settlement.config);
   const receipt = rec(settlement.generationCoherenceReceipt);

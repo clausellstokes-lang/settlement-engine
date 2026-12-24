@@ -59,6 +59,7 @@ import { governingFactionOf, nameOf } from '../rulingPower.js';
 import { institutionAbsorbs } from './institutionAbsorbs.js';
 import { removeUnweighed } from './houseRemove.js'; // TOWN PAGES 3: one seam a change (the twenty-third chair, 10:33 UTC on 2026-12-19)
 import { createPRNG } from '../../kernel/prng.js';
+import { sameJson } from '../../kernel/sameJson.js';
 import { housePeopleBack, houseRowBack, withHousesKept, withoutGoneRow } from './houseKept.js';
 
 /** @typedef {import('./delta.js').DeltaLine} DeltaLine */
@@ -193,7 +194,11 @@ function apply(settlement, change) {
   const face = faceOfInstitution(/** @type {{ name?: unknown }} */ (seat));
   // who left with it comes back with it; one the settlement does not remember, or whose people cannot come back, is given its own
   const back = housePeopleBack(settlement, name, addRoot(settlement, name), Object.hasOwn(stored, 'conflicts') ? stored.conflicts : settlement.conflicts);
-  if (back) delta.push(...back);
+  if (back) {
+    delta.push(...back);
+    // conflicts that stand as they did are no change, whatever the working drew
+    if (Object.hasOwn(stored, 'conflicts') && sameJson(stored.conflicts, settlement.conflicts)) delta.splice(0, delta.length, ...delta.filter((l) => !(l.thing.kind === 'part' && (l.thing.name === 'conflicts' || (l.thing.name === 'powerStructure' && l.field === 'conflicts')))));
+  }
   else if (face) {
     const made = addDrawnPerson(settlement, { kind: 'add-person', role: face, institution: name }); // the face drawn whole (PB, the twenty-third chair's ruling of 17:05 UTC)
     if (made.ok) {

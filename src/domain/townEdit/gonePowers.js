@@ -27,6 +27,7 @@ import { allegiancePowerFor } from '../people/allegiance.js';
 import { nameOf } from '../rulingPower.js';
 import { leavingStream, powerWordsLeave } from './goneWords.js';
 import { castsToday, crisesStanding } from '../../generators/people/crisisCastToday.js';
+import { rememberNames } from './makersNames.js';
 import { seatAFirst } from './rulerChoose.js';
 import { wholeNameTest } from './wholeName.js';
 
@@ -129,6 +130,7 @@ export function withoutGonePowers(before, after) {
     s.npcs = view.npcs;
   }
   for (const name of joined) seatAFirst(s, name);
+  rememberNames(before, s); // what its maker called it, for when it stands again
   return /** @type {T} */ (s);
 }
 

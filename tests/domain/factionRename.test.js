@@ -360,7 +360,10 @@ describe('faction rename — the declared surface set', () => {
       // mirror below holds the other two homes, so every declared home is exercised.
       // RANKS (2026-12-24): what the unity of the power's people moved its figure by
       // and whose seat, and whose government, a change took
-      townPlaces: { unity: [{ power: OLD, by: 1 }], seats: [{ power: OLD, id: null }], governments: [{ power: OLD, id: null }] },
+      townPlaces: {
+        unity: [{ power: OLD, by: 1 }], seats: [{ power: OLD, id: null }], governments: [{ power: OLD, id: null }],
+        powers: [{ forge: 'Merchants', row: { faction: 'The Long Table', formerNames: ['Merchants'], desc: `They answer to the ${OLD}.` } }],
+      },
       stress: { type: 'insurgency', cast: castFixture(OLD) },
       stressors: [{ type: 'insurgency', cast: castFixture(OLD) }],
     };

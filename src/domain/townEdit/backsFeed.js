@@ -30,6 +30,7 @@ import { isLiveInstitution } from '../institutions/institutionRoster.js';
 import { keepOneDominant, powerLabelOf } from '../factions/powerBands.js';
 import { nameOf } from '../rulingPower.js';
 import { withOwnMoved } from '../seat/governmentRecord.js';
+import { GRID_POWER_OF_ROW } from '../seat/majorPowers.js';
 import { applyFactionRenameToSettlement } from '../factionRename.js'; // TOWN SECOND 7: a step's own renames, read through
 import { PLACE_BREAKDOWN_KEY, withRulerPlaceCut, withoutPlaceRow } from '../factions/legitimacyPlace.js';
 import { raisePushed, settlePushed } from './pushedPowers.js'; // a major power the sliders raise
@@ -220,12 +221,13 @@ function freshScore(before, after) {
 
 /**
  * THE RECORD BEFORE A STEP, READ THROUGH THE STEP'S OWN RENAMES (`rename-powers`, its `[from, to]` pairs in order): a copy of it with
- * each pair laid by the cascade the step ran (`factionRename.js :: applyFactionRenameToSettlement`, the stored kind and the former name).
+ * each pair laid by the cascade the step ran (`factionRename.js :: applyFactionRenameToSettlement`, the stored kind and the former name;
+ * neither where a new size alone calls the power otherwise, placeChange.js).
  * @param {Rec} before @param {Array<[string, string]>} renamed @returns {Rec}
  */
-function throughRenames(before, renamed) {
+export function throughRenames(before, renamed) {
   const was = structuredClone(before);
-  for (const [from, to] of renamed) applyFactionRenameToSettlement(was, from, to, { storeKind: true, keepFormer: true });
+  for (const [from, to] of renamed) applyFactionRenameToSettlement(was, from, to, GRID_POWER_OF_ROW[from] && GRID_POWER_OF_ROW[from] === GRID_POWER_OF_ROW[to] ? {} : { storeKind: true, keepFormer: true });
   return was;
 }
 
