@@ -13,7 +13,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
 
-const server = vi.hoisted(() => ({ row: /** @type {any} */ (null), refuseLog: 0, reads: true }));
+const server = vi.hoisted(() => ({ row: /** @type {any} */ (null), refuseLog: 0, reads: true, closed: false }));
 const copy = (/** @type {any} */ v) => JSON.parse(JSON.stringify(v));
 vi.mock('../../src/lib/saves.js', () => ({
   saves: {
@@ -29,10 +29,10 @@ vi.mock('../../src/lib/settlementChanges.js', async (/** @type {any} */ importOr
   const real = await importOriginal();
   return { ...real, addChange: async (/** @type {any[]} */ ...asked) => { if (server.refuseLog > 0) { server.refuseLog -= 1; throw new Error('offline'); } return real.addChange(...asked); } };
 });
-// the pages are drawn where a case asks what they print; everywhere else an entry opens to nothing (every page of every kind: tests/store/chronicleEveryDoor.test.jsx)
+// the pages are drawn where a case asks what they print; everywhere else an entry opens to nothing (every page of every kind: tests/store/chronicleEveryDoor.*.test.jsx)
 vi.mock('../../src/components/changeLog/readPages.jsx', async (/** @type {any} */ importOriginal) => {
   const real = await importOriginal();
-  return { ...real, readDossier: async (/** @type {any} */ state) => (server.reads ? real.readDossier(state) : { pages: [] }) };
+  return { ...real, readDossier: async (/** @type {any} */ state) => { if (server.closed) throw new Error('the site was closed'); return server.reads ? real.readDossier(state) : { pages: [] }; } };
 });
 vi.mock('../../src/lib/dossierEdits.js', () => ({
   saveDossierPart: vi.fn(async (_id, part, entries) => {
@@ -51,8 +51,9 @@ import { saveDossierPart } from '../../src/lib/dossierEdits.js';
 import '../../src/components/changeLog/ChronicleKeeper.jsx'; // the site's frame, which hands the writer the reader of the pages
 import { forgetWaiting, logSettled } from '../../src/components/changeLog/changeLogWriter.js';
 import { sentenceText } from '../../src/components/changeLog/changeLogWords.js';
-import { listChanges } from '../../src/lib/settlementChanges.js';
-import { forgetHeld } from '../../src/lib/changesWaiting.js';
+import { listChanges, readChange } from '../../src/lib/settlementChanges.js';
+import { forgetHeld, waitingIn } from '../../src/lib/changesWaiting.js';
+import { resumeLines } from '../../src/store/lineAfter.js';
 import { cardPartAddress } from '../../src/domain/editKit/partFields.js';
 import { applyTownChange } from '../../src/domain/townEdit/door.js';
 import * as KINDS_TABLE from '../../src/domain/townEdit/kindTable.js';
@@ -99,7 +100,7 @@ async function save(/** @type {any} */ get, /** @type {any} */ set, /** @type {a
 beforeEach(() => {
   localStorage.clear();
   setOutboxClock(() => 1_000_000); setOutboxScheduler(null); resetOutbox(); activateOutboxOwner('test-owner');
-  Object.assign(server, { refuseLog: 0, reads: false });
+  Object.assign(server, { refuseLog: 0, reads: false, closed: false });
   forgetWaiting(); forgetHeld();
   vi.spyOn(console, 'warn').mockImplementation(() => {});
 });
@@ -298,6 +299,34 @@ describe('an entry that cannot be written', () => {
     server.refuseLog = 0;
     await save(get, set, [{ kind: 'add-institution', name: second }]);
     expect((await said(get)).map(sentenceText)).toEqual([`Added ${first}.`, `Added ${second}.`]);
+  });
+});
+
+describe('the site closed right after a press', () => {
+  it('the entry stands with its sentence, and is whole at the next opening: everything the pages printed otherwise is in it', async () => {
+    const town = TOWNS[0];
+    const press = [{ kind: 'remove-institution', name: town.institutions[0].name }];
+    const told = async (/** @type {boolean} */ closed) => {
+      localStorage.clear();
+      Object.assign(server, { reads: true, closed });
+      const { get, set } = makeStore(town);
+      expect(await save(get, set, press)).toMatchObject({ ok: true });
+      const [first] = await said(get);
+      expect(sentenceText(first)).toMatch(/^Removed /);
+      expect((await readChange('save-1', first.id)).things === null, 'read before the site was closed').toBe(closed);
+      expect(waitingIn('reading', null).length).toBe(closed ? 1 : 0);
+      forgetWaiting(); forgetHeld(); // the site is closed, and opened again
+      server.closed = false;
+      resumeLines(get);
+      const entries = await said(get);
+      expect(entries.length).toBe(1);
+      expect(waitingIn('reading', null)).toEqual([]);
+      const { id: _id, at: _at, ...rest } = await readChange('save-1', entries[0].id);
+      return rest;
+    };
+    const whole = await told(false);
+    expect(whole.things.length).toBeGreaterThan(0);
+    expect(await told(true)).toEqual(whole);
   });
 });
 

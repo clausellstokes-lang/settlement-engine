@@ -87,7 +87,9 @@ const read = (get, ownerId) => inTurn('read', async () => {
     const { saveId, entry } = held;
     const [{ fillEntry }, reads] = await Promise.all([import('./fillEntry.js'), pagesReader()]);
     if (!reads) return; // nobody to read them yet: it waits for the next opening
-    const full = await fillEntry(entry, live.get(entry.id) || held.sides, reads);
+    // one that cannot be read now waits, and holds up none after it
+    const full = await fillEntry(entry, live.get(entry.id) || held.sides, reads).catch(() => null);
+    if (!full) continue;
     if (viewerOf(get()) !== ownerId) return;
     // what came to it while its pages were read (`followOn`) stands in it too
     const came = waitingIn('reading', ownerId).find((x) => x.entry?.id === entry.id)?.entry.own.slice(entry.own.length) || [];

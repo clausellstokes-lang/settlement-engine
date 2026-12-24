@@ -215,10 +215,14 @@ function pageMoved(page, before, after, renames) {
   const things = out.sort((p, q) => p.at - q.at).map((o) => o.thing);
   withoutMoves(things);
   const kept = things.filter((t) => t.lines.length || (t.op !== 'change' && t.name));
-  // a heading that came or went and that none of these names
+  // a heading that came or went, before what stood under it; a plain run is told by its own heading
   const heads = [a, b].map((side) => new Map(side.filter((x) => x.head).map((x) => [low(x.head), x.head])));
   for (const [op, mine, other] of /** @type {const} */ ([['remove', heads[0], heads[1]], ['add', heads[1], heads[0]]])) {
-    for (const [key, head] of mine) if (!other.has(key) && !kept.some((t) => t.op === op && low(t.head) === key)) kept.push({ op, page, head, lines: [] });
+    for (const [key, head] of mine) {
+      if (other.has(key) || kept.some((t) => !t.name && t.op === op && low(t.head) === key)) continue;
+      const under = kept.findIndex((t) => t.op === op && low(t.head) === key);
+      kept.splice(under < 0 ? kept.length : under, 0, { op, page, head, lines: [] });
+    }
   }
   return kept;
 }

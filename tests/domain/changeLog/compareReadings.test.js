@@ -22,10 +22,12 @@ describe('what is no change', () => {
 });
 
 describe('a card', () => {
-  it('on one side alone is told whole', () => {
+  it('on one side alone is told whole, and the heading that came or went with it', () => {
+    const over = (/** @type {'add' | 'remove'} */ op) => ({ op, page: 'npcs', head: 'NPCs', lines: [] });
     expect(moved({ npcs: [] }, { npcs: [card('Ada', [L('Smith'), L('greedy', 'Flaw')])] }))
-      .toEqual([{ op: 'add', page: 'npcs', head: 'NPCs', name: 'Ada', id: 'entity-npc-Ada', lines: [{ now: 'Smith' }, { label: 'Flaw', now: 'greedy' }] }]);
-    expect(moved({ npcs: [card('Ada', [L('Smith')])] }, {})).toEqual([{ op: 'remove', page: 'npcs', head: 'NPCs', name: 'Ada', id: 'entity-npc-Ada', lines: [{ was: 'Smith' }] }]);
+      .toEqual([over('add'), { op: 'add', page: 'npcs', head: 'NPCs', name: 'Ada', id: 'entity-npc-Ada', lines: [{ now: 'Smith' }, { label: 'Flaw', now: 'greedy' }] }]);
+    expect(moved({ npcs: [card('Ada', [L('Smith')])] }, {})).toEqual([over('remove'), { op: 'remove', page: 'npcs', head: 'NPCs', name: 'Ada', id: 'entity-npc-Ada', lines: [{ was: 'Smith' }] }]);
+    expect(moved({ npcs: [card('Bo', [L('Mason')])] }, { npcs: [card('Bo', [L('Mason')]), card('Ada', [L('Smith')])] }).map((t) => [t.op, t.name])).toEqual([['add', 'Ada']]);
   });
   it('renamed is one card changed, by its address or by the step', () => {
     const one = moved({ npcs: [card('Ada', [L('Smith')], { key: 'k' })] }, { npcs: [card('Eda', [L('Smith')], { key: 'k' })] });
@@ -86,7 +88,7 @@ describe('what several pages print', () => {
     const both = moved({ a: [card('Ada', [L('rich', 'Purse')])], b: [card('Bo', [L('rich', 'Purse')])] }, { a: [card('Ada', [L('poor', 'Purse')])], b: [card('Bo', [L('poor', 'Purse')])] });
     expect(both.map((t) => t.name)).toEqual(['Ada', 'Bo']);
     const more = moved({}, { npcs: [card('Ada', [L('Smith')])], power: [{ head: 'Hands', name: 'Ada', lines: [L('Smith'), L('Holds the keys')] }] });
-    expect(more.map((t) => [t.page, t.lines.length])).toEqual([['npcs', 1], ['power', 2]]);
+    expect(more.filter((t) => t.name).map((t) => [t.page, t.lines.length])).toEqual([['npcs', 1], ['power', 2]]);
   });
 });
 
