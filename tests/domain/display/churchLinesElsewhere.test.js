@@ -43,7 +43,8 @@ const STORED = Object.freeze([
   `Religious Authorities gains · ${STAKE_REASONS.gainsChurch}`,
   'Church institutions hold direct temporal power; tithes, land, and courts are all ecclesiastical. They govern through the High Temple Council.', // rulingStructure.js
   "Church holds substantial temporal power; tithes fund civic works and the clergy's opinion on appointments carries decisive weight. They are always at odds.",
-  'They denounce the guild from the pulpit; the guild gives openly to the poor and makes the denunciations look selective.', // factionStanding.js:362
+  'They denounce the guild from the pulpit; the guild gives openly to the poor and makes the denunciations look selective.', // a record made before 2026-12-24
+  'They denounce the criminals from the pulpit; the criminals give openly to the poor and make the denunciations look selective.', // factionStanding.js
   "Asha Rao is godparent to Vikram Iyer's eldest child. The tie was made before their careers set them against each other.", // npcData.js:2385
   "Asha Rao hears Vikram Iyer's confession each week and keeps Vikram Iyer's accounts each month. Neither duty is written down.", // npcData.js:1958
   'A parishioner confessed something to them three months ago. The information is dangerous. They cannot act on it.', // npcData.js:1226

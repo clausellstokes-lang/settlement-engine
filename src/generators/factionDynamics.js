@@ -451,13 +451,13 @@ export function withConflictRelations(powerStructure, conflicts) {
  * the pair's one home, so the boycott takes its twin, the same levy debate with no walk-out. Draw-free; text only.
  * @param {unknown} recentConflict @param {ReadonlyArray<any>} relations @param {unknown} seat @returns {any}
  */
-export function boycottReadsRelation(recentConflict, relations, seat) {
-  const BOYCOTT = 'The merchants have stopped attending the sessions. Both sides are now acting as if the other has already lost.';
-  if (typeof recentConflict !== 'string' || !recentConflict.includes(BOYCOTT) || !seat) return recentConflict;
+export function boycottReadsRelation(recentConflict, relations, seat, merchants = null) { // `merchants`: the grid's law, their power's own name; it read a tie before, or its own twins of a record that moved
+  const [BOYCOTT, ARGUED, SPARED] = LEVY_SENTENCES; const said = typeof recentConflict === 'string' ? [ARGUED, SPARED].reduce((/** @type {string} */ line, twin) => line.replace(twin, BOYCOTT), recentConflict) : '';
+  if (typeof recentConflict !== 'string' || !said.includes(BOYCOTT) || !seat) return recentConflict;
   const settled = (Array.isArray(relations) ? relations : []).some((row) => Array.isArray(row?.pair) && row.pair.includes(seat)
-    && row.pair.some((name) => name !== seat && /merchant/i.test(String(name)))
+    && row.pair.some((name) => name !== seat && (merchants ? name === merchants : /merchant/i.test(String(name))))
     && ['subordinate', 'symbiotic', 'dependent'].includes(row.type) && row.direction === 'stable');
-  return settled ? recentConflict.replace(BOYCOTT, 'The merchants have argued against every one of them, and nothing has been settled yet.') : recentConflict;
+  return said.replace(BOYCOTT, seat === merchants ? SPARED : settled ? ARGUED : BOYCOTT);
 }
 
 /**
@@ -1009,3 +1009,10 @@ export function trustInTheContest(publicLegitimacy, crises, economicState, defen
   const before = computePublicLegitimacy({ prosperity: economicState?.prosperityStanding ?? economicState?.prosperity }, defenseLabel, tier, fortuneLaw);
   return Math.max(publicLegitimacy.govMultiplier, before.govMultiplier);
 }
+
+/** The levy's quarrel with the merchants, who stay away; the same where their tie with the ruler is settled; and where they rule themselves (2026-12-24: nobody stays away from their own sessions). */
+const LEVY_SENTENCES = Object.freeze(/** @type {const} */ ([
+  'The merchants have stopped attending the sessions. Both sides are now acting as if the other has already lost.',
+  'The merchants have argued against every one of them, and nothing has been settled yet.',
+  'The smaller traders say the rich ones are sparing themselves, and nothing has been settled yet.',
+]));

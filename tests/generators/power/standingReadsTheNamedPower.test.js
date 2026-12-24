@@ -2,7 +2,7 @@
  * standingReadsTheNamedPower.test.js — TAIL-POWERS batch 2 (READ-ALL worklist POWERS; the chair's rulings P1 and P4 of
  * 2026-11-14): A POWER'S STANDING IN A SENTENCE READS THE POWER'S OWN STRENGTH, and THE SEAT'S LINE READS THE RECORD'S
  * LEGITIMACY. "Mages ... hold real influence" is not printed of a Minor or Suppressed arcane power; "The craft guilds are
- * close behind, contesting every ... decision" and "Running close behind the merchant guilds in a sustained dispute" not of
+ * close behind, contesting every ... decision" and "Running close behind the merchants in a sustained dispute" not of
  * a Minor or Suppressed craft guild; "a consistent civic presence" not of a Suppressed merchant power; "a persistent civic
  * voice that merchant houses must negotiate with" not of a Minor or Suppressed craft guild, "a reliable secondary presence"
  * not of a Suppressed one; "people follow them out of respect" and "Respected elders guide" not beside a legitimacy crisis.
@@ -36,9 +36,9 @@ const ELDERS = 'The oldest heads of the community decide things together; people
 const ELDERS_TWIN = 'The oldest heads of the community still decide things together, but fewer and fewer people accept their word.';
 const RESPECTED = 'Respected elders guide the community; authority is moral and traditional rather than formal.';
 const RESPECTED_TWIN = 'Elders guide the community by custom, not by formal authority, but fewer and fewer people accept their word.';
-const CLOSE = 'The craft guilds are close behind, contesting every pricing and quality-standard decision they try to push through council.';
-const OUTPACED = 'The craft guilds are present but outpaced; merchants set prices, craft masters object, and merchants win more often than not.';
-const RUNNING = 'Running close behind the merchant guilds in a sustained dispute over who sets the terms for finished goods.';
+const CLOSE = 'The artisans are close behind, contesting every pricing and quality-standard decision they try to push through council.';
+const OUTPACED = 'The artisans are present but outpaced; merchants set prices, craft masters object, and merchants win more often than not.';
+const RUNNING = 'Running close behind the merchants in a sustained dispute over who sets the terms for finished goods.';
 const OUTVOTED = 'The merchants consistently outvote them on pricing and labour standards, so craft masters now win what they can by adding their own conditions to each deal.';
 
 /** [the line born, its label, the legitimacy crisis?, governing?, the line that must print] */
@@ -108,19 +108,19 @@ describe('TAIL-POWERS batch 2 · the towns read: what each prints instead (birth
         "Magical practitioners are consulted but not formally empowered. Their influence is advisory, transactional, and quietly resented."
     ],
     "r2r-city-1": [
-        "The craft guilds are close behind, contesting every pricing and quality-standard decision they try to push through council.",
-        "The craft guilds are present but outpaced; merchants set prices, craft masters object, and merchants win more often than not."
+        "The artisans are close behind, contesting every pricing and quality-standard decision they try to push through council.",
+        "The artisans are present but outpaced; merchants set prices, craft masters object, and merchants win more often than not."
     ],
     "r2r-city-12": [
-        "The craft guilds are close behind, contesting every pricing and quality-standard decision they try to push through council.",
-        "The craft guilds are present but outpaced; merchants set prices, craft masters object, and merchants win more often than not."
+        "The artisans are close behind, contesting every pricing and quality-standard decision they try to push through council.",
+        "The artisans are present but outpaced; merchants set prices, craft masters object, and merchants win more often than not."
     ],
     "r2r-city-16": [
-        "Running close behind the merchant guilds in a sustained dispute over who sets the terms for finished goods.",
+        "Running close behind the merchants in a sustained dispute over who sets the terms for finished goods.",
         "The merchants consistently outvote them on pricing and labour standards, so craft masters now win what they can by adding their own conditions to each deal."
     ],
     "r2r-city-21": [
-        "Running close behind the merchant guilds in a sustained dispute over who sets the terms for finished goods.",
+        "Running close behind the merchants in a sustained dispute over who sets the terms for finished goods.",
         "The merchants consistently outvote them on pricing and labour standards, so craft masters now win what they can by adding their own conditions to each deal."
     ],
     "r2r-city-36": [

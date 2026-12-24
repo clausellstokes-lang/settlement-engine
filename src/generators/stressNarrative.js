@@ -310,6 +310,21 @@ export function wartimeGoesWell(stress) {
 }
 
 /**
+ * Which of the three stories of a change of faith the crisis's own summary tells (0, 1 or 2; `null` where none stands, or its maker wrote
+ * it): the number `schismOf` gave the birth (power/economyReconciliation.js), read back so that a later line tells the same one.
+ * @param {unknown} stress the record's `stress` (an entry or a list)
+ * @returns {number | null}
+ */
+export function faithStoryTold(stress) {
+  const entries = Array.isArray(stress) ? stress : stress ? [stress] : [];
+  const e = entries.find((x) => x && typeof x === 'object' && x.type === 'religious_conversion' && typeof x.summary === 'string');
+  if (!e) return null;
+  const told = [...RELIGIOUS_CONVERSION_VARIANTS('\n'), ...RELIGIOUS_CONVERSION_NO_HOUSE('\n')]
+    .find(({ text }) => { const [head, tail] = text.split('\n'); return e.summary.startsWith(head) && e.summary.endsWith(tail); });
+  return told ? told.id : null;
+}
+
+/**
  * Whether the war pays the place: the crisis's own coin, refused where the place is poor, has no market or lies off the roads.
  * @param {{ profit?: unknown } | null | undefined} roll @param {any} facts @returns {boolean}
  */

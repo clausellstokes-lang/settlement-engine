@@ -25,7 +25,7 @@ const birthConfig = (c) => ({ ...newBirth(c), _seatLawVersion: 2 });
 const COUNCIL = 'present in council discussions through intermediaries';
 const SHADOWS = 'Criminal network operating in shadows; controls illicit trade and profits from the gap between law and enforcement.';
 const LESSER = 'Minor landed families with limited political reach; present in civic life but rarely decisive.';
-const OUTPACED = 'Gentry families with local landholdings; active in civic politics but outpaced by merchant capital in raw financial leverage';
+const OUTPACED = 'Gentry families with local landholdings; active in civic politics but outpaced by merchant capital in raw financial leverage.';
 const COMPETITIVE = 'Noble families with hereditary land rights and traditional privileges; active in civic politics and competitive with merchant capital.';
 const LOCAL = 'Merchants with local reach; a consistent civic presence without yet being the dominant commercial voice.';
 const LEADING = 'Merchants with local reach; a consistent civic presence, though other powers set the course here.';

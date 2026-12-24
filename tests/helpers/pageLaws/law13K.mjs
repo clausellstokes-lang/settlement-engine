@@ -89,7 +89,7 @@ export function law13K(T, town) {
   // ---- 13g · a war of arrests, where the Web prints a working arrangement
   const pow = T.tabs[POW] || [];
   const arr = pow.findIndex((l) => /\bhave a working arrangement\b|\bhas bought key people\b|\bCertain arrests never happen\b/.test(l));
-  if (arr >= 0) for (const x of T.findSent(/\bA slow war with the guild\b|\bthe guild can make every investigation costly\b|\bcan arrest their people\b|\benough to keep it down but not to stamp it out\b/i, /^Systems\/Power$/)) {
+  if (arr >= 0) for (const x of T.findSent(/\bA slow war with the (?:guild|criminals)\b|\b(?:the guild|they) can make every investigation costly\b|\bcan arrest their people\b|\benough to keep (?:it|them) down but not to stamp (?:it|them) out\b/i, /^Systems\/Power$/)) {
     push('13g.tie', x, { tab: POW, i: arr, line: pow[arr] }, 'the card calls the tie to the guild a contest of arrests; the Web prints a corrupt working arrangement', 'guild',
       'src/generators/power/factionStanding.js (guard–thieves note by power alone; the relationship\'s type is not read)');
   }

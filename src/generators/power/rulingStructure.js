@@ -538,7 +538,7 @@ export const generatePowerStructure = (
                         ? 'Hereditary great families with land grants, court appointments, and dynastic marriage networks; structurally embedded in governance even when not formally in power.'
                         : tier === 'city'
                           ? 'Noble families with hereditary land rights and traditional privileges; active in civic politics and competitive with merchant capital.'
-                          : 'Gentry families with local landholdings; active in civic politics but outpaced by merchant capital in raw financial leverage'
+                          : 'Gentry families with local landholdings; active in civic politics but outpaced by merchant capital in raw financial leverage.'
                       : 'Minor landed families with limited political reach; present in civic life but rarely decisive.';
     factions.push({
       faction: nobleLabel,

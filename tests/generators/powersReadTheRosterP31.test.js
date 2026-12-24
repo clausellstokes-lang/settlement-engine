@@ -75,8 +75,8 @@ const CARD_ROWS = /** @type {Array<[string, string, string, string]>} */ ([
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2r-village-12's faith lit sits below Significant and behind the seat; the lowest r2r-village whose faith card draws
   // the margins slot at Significant or above, or level with the seat, is village-15 (Significant, 19 to 81: 15 26 72 151 of 200)
   ['r2r-village-26', 'Religion', CLERGY, CLERGY_TWIN],
-  ['r2s-wartime-town-28', "Thieves' Guild", WAR_MERCH, 'Shortage and requisition have pushed trade into the black market, where the guild takes its cut.'],
-  ['r2s-wartime-city-2', "Thieves' Guild", WAR_MERCH, 'Shortage and requisition have pushed trade into the black market, where the guild takes its cut.'],
+  ['r2s-wartime-town-28', "Thieves' Guild", WAR_MERCH, 'Shortage and requisition have pushed trade into the black market, where they take their cut.'],
+  ['r2s-wartime-city-2', "Thieves' Guild", WAR_MERCH, 'Shortage and requisition have pushed trade into the black market, where they take their cut.'],
 ]);
 /** KEEP: [town, a text that must still print]: a true sibling of each cured line */
 const KEEP = /** @type {Array<[string, string]>} */ ([
