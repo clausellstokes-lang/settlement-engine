@@ -264,13 +264,14 @@ function ReadDossier() {
 function ChangeSettlement() {
   return (
     <>
-      <p>On a tablet or larger screen, open the settlement by its name in the Library. A text you can change has a quill beside it; one you can <a href="#share-a-settlement">hide from readers</a> has an eye.</p>
+      <p>On a tablet or larger screen, press <Q>Visit</Q> beside the settlement in the Library. A text you can change has a quill beside it; one you can <a href="#share-a-settlement">hide from readers</a> has an eye.</p>
       <p>To read the pages without them, press <Q>Hide marks</Q> under <Q>Actions</Q>. <Q>Show marks</Q> brings them back.</p>
       <div className="guide-group">
         <SubHead>Take back a change</SubHead>
         <p>Under <Q>Actions</Q>, <Q>Undo</Q> takes back your last change. The line then reads <Q>Redo</Q> until you change something else. An eye is taken back by pressing it again.</p>
         <p><Q>Undo</Q> lasts until you close or reload the site.</p>
-        <p>On every day you change a settlement, a version of it is kept at 9 a.m. Eastern, and each one stays for 30 days. You find them on the <Q>Versions</Q> page of its <Q>Notes</Q>. To keep one yourself, press <Q>Take a snapshot</Q> under <Q>Actions</Q> there.</p>
+        <p>The <Q>Chronicle</Q> page of its <Q>Notes</Q> lists every change you have made, with what stood there before.</p>
+        <p>On every day you change a settlement, a version of it is kept at 9 a.m. Eastern, and each one stays for 30 days. You find them on the <Q>Versions</Q> page, beside the <Q>Chronicle</Q>. To keep one yourself, press <Q>Take a snapshot</Q> under <Q>Actions</Q> there.</p>
         <p>Choose a version and press <Q>Preview</Q> to walk through the settlement as it was. <Q>Restore</Q> brings it back: every page, every person and your own words. Your notes stay as they are. If your settlement is shared, some things may come back hidden from readers, and you can show them again.</p>
         <p>Changed your mind? <Q>Undo</Q> takes the restore back until you change something else or close the site.</p>
       </div>
@@ -406,7 +407,7 @@ function KeepInOrder() {
       <Rows rows={[
         ['Find a settlement', <>Once you have saved five, <Q>Search this Library</Q> finds one by its name, its people or its powers.</>],
         ...(NEW_CAMPAIGN_SHOWN ? [['Group settlements', <>With Cartographer, press <Q>New campaign</Q>, name it and press <Q>Create</Q>. Then press <Q>Select</Q>, mark the settlements and press <Q>Add to campaign</Q>. A settlement belongs to one campaign at a time.</>]] : []),
-        ['Keep a copy', <>In your account, under <Q>Data and privacy</Q>, <Q>Download JSON</Q> saves all your settlements to a file. <Q>Choose export file</Q>, then <Q>Import</Q>, brings back as many as your plan has room for, unshared and with nothing hidden. What you reworded does not come back: copy it out first.</>],
+        ['Keep a copy', <>In your account, under <Q>Data and privacy</Q>, <Q>Download JSON</Q> saves all your settlements to a file. <Q>Choose export file</Q>, then <Q>Import</Q>, brings back as many as your plan has room for, unshared and with nothing hidden. Their Chronicles and versions do not come back.</>],
         ['Delete a settlement', <>Without a copy nothing brings it back, and what you shared of it goes too. Press <Q>Delete</Q> on its row, then <Q>Delete</Q> again.</>],
         ['If your plan ends', <>Your settlements are frozen and do not open. <Q>Reactivate</Q>, on a settlement’s row, opens up to {FREE_SAVE_LIMIT} of them again. The rest can be exported for {RETENTION_MONTHS} months and are then deleted, except one whose PDF you bought.</>],
       ]} />
@@ -428,6 +429,7 @@ function ShareSettlement() {
         <Step>Press <Q>Share</Q>, also under <Q>Actions</Q>, then the copy mark beside the address.</Step>
       </ol>
       <p>A private link opens for anyone who has it, without an account. Your public name is on everything you share, and in the Gallery your picture too; both are yours to change <a href="/account?section=profile">in your account</a>.</p>
+      <p>Pasted in a chat, a link shows as a card with the settlement’s name, your public name and a painting for its size. A Gallery page’s card shows your <Q>Cover image</Q> and <Q>Summary</Q>, where you gave them.</p>
       <div className="guide-group">
         <SubHead>Choose what readers see</SubHead>
         <p>A shared page leaves out secrets, plot hooks, what people want, criminal institutions, debts and rumours. <Q>Notes</Q> and <Q>Crisis</Q> are never on it.</p>

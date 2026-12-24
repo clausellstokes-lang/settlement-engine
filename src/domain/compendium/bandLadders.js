@@ -229,7 +229,7 @@ const POWER_STRENGTH_LEVELS = Object.freeze([
  */
 const LADDER_META = Object.freeze([
   { id: 'prosperity', concept: 'Prosperity', tab: 'economy', anchor: 'economy',
-    blurb: 'How well off a settlement is. It is not set by hand: it follows from the trade route, the Economy priority, what the settlement sells and lacks, food, safety, and any crisis.' },
+    blurb: 'How well off a settlement is. It is not set by hand: it follows from the trade route, the Economy priority, what the settlement sells and what it lacks, food, safety, and any crisis.' },
   { id: 'priority', concept: 'Priorities', tab: 'power', anchor: 'class-priorities', levels: PRIORITY_LEVELS,
     blurb: 'The five priorities (economy, military, magic, religion, and crime) run from 5 to 95. Each says how much that side of life shapes a settlement. Magic also sets how much magic there is in the world.' },
   { id: 'chain-status', concept: 'Supply chains', tab: 'economy', anchor: 'economy', levels: CHAIN_STATUS_LEVELS,
@@ -239,7 +239,7 @@ const LADDER_META = Object.freeze([
   { id: 'food-security', concept: 'Food security', tab: 'economy', anchor: 'economy', levels: FOOD_SECURITY_LEVELS,
     blurb: 'How well a settlement is fed: what it grows, what it brings in and what magic adds, against what it needs. A famine or a severe shortage holds prosperity down, however strong the trade.' },
   { id: 'stability', concept: 'Health', tab: 'stress', anchor: 'stress', category: 'stability-band',
-    blurb: 'Every settlement you save has one word for its health. It weighs five things: crime, prosperity, the ruler’s legitimacy, defence against the dangers of the region, and food. The weakest counts most. A crisis lowers it, and no settlement in a crisis is Stable.' },
+    blurb: 'In the Library every settlement has one word for its health. It weighs five things: crime, prosperity, the ruler’s legitimacy, defence against the dangers of the region, and food. The weakest counts most. A crisis lowers it, and no settlement in a crisis is Stable.' },
   { id: 'strain', concept: 'Foundations', tab: 'stress', anchor: 'stress', category: 'strain-band',
     blurb: 'The things a settlement stands on, as its Foundations page shows them. Most carry one of these five marks; food security, public legitimacy and criminal opportunity have marks of their own.' },
   { id: 'severity', concept: 'Severity', tab: 'stress', anchor: 'stress', category: 'severity',

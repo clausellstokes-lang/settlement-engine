@@ -15,6 +15,8 @@ export const GUIDE_CONTROLS = Object.freeze({
   'Pages': 'src/components/organic/SectionList.jsx',
   'Search this dossier': 'src/components/dossier/DossierSearchBar.jsx',
   'Versions': 'src/components/OutputContainer.jsx',
+  'Chronicle': 'src/components/OutputContainer.jsx',
+  'Visit': 'src/components/settlements/SettlementCard.jsx',
   'Community': 'src/components/OutputContainer.jsx',
   'Save': ['src/components/account/AccountModelPreferenceField.jsx', 'src/copy/townPages.js'],
   'Notes': 'src/components/OutputContainer.jsx',
