@@ -220,8 +220,8 @@ function kindShownOf(settlement, name, archetype, reader) {
   return kindWordOf(name, readerChipOf(settlement, name, archetype, reader), reader ? null : row);
 }
 
-/** The reasons that are said over the houses they hold for (row 1081), what moved there in a crisis among them (R128: "Until the siege ends"); every other house stands under no caption, first. */
-const CAPTIONED = Object.freeze([SUPPORT_BASIS.founded, SUPPORT_BASIS.authored, ...Object.values(SUPPORT_BASIS.crisis)]);
+/** The reasons that are said over the houses they hold for (row 1081); every other house, one that a crisis moved there too, stands under no caption, first. */
+const CAPTIONED = Object.freeze([SUPPORT_BASIS.founded, SUPPORT_BASIS.authored]);
 /** PowerStrata :: groupSupportByBasis, less the captions that say no more than the heading. */
 function groupSupportByBasis(support) {
   const byBasis = new Map(support.some((edge) => !CAPTIONED.includes(edge.why)) ? [['', []]] : []);

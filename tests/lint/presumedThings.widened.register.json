@@ -24355,30 +24355,6 @@
     "word",
     "Held under this occupying power",
     "710a4f772026f68b"
-   ],
-   [
-    "siege",
-    "after-base: join-cause-2026-12",
-    "Until the siege ends",
-    "7cd2e9ba75d6e361"
-   ],
-   [
-    "war",
-    "after-base: join-cause-2026-12",
-    "Until the war ends",
-    "cb6be5101ee7d673"
-   ],
-   [
-    "famine",
-    "after-base: join-cause-2026-12",
-    "Until the famine ends",
-    "78c6337f241bd9b4"
-   ],
-   [
-    "occupation",
-    "after-base: join-cause-2026-12",
-    "Until the occupation ends",
-    "b0b45d4683ceda86"
    ]
   ],
   "src/domain/edit/directions.js": [
