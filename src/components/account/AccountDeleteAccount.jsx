@@ -15,6 +15,9 @@ import { GHOST_LINE, LINE_FIELD } from './accountTheme.js';
 
 const DELETE_PHRASE = 'DELETE';
 
+/** Each of the paragraphs above the button. */
+const LINE = { fontSize: FS['14'], color: BODY, margin: `${SP.xs}px 0 ${SP.sm}px`, lineHeight: 1.5 };
+
 /** @param {{ auth?: any, onSignOut?: () => any }} props */
 export default function AccountDeleteAccount({ auth, onSignOut }) {
   const [deleteOpen, setDeleteOpen] = useState(false);
@@ -59,12 +62,17 @@ export default function AccountDeleteAccount({ auth, onSignOut }) {
       ) : (
         <>
           {/* The lines stay in view while the word is typed (row 990). */}
-          <p style={{ fontSize: FS['14'], color: BODY, margin: `${SP.xs}px 0 ${SP.sm}px`, lineHeight: 1.5 }}>
-            This asks for your account to be deleted. After a {DELETION_GRACE_DAYS}-day grace period it is closed, any
-            subscription ends, and your sign-in, email address and display name are removed. Support can stop it before
-            then. Private messages stop as soon as you ask, and your conversations are deleted with the account, for the
-            other person too. Your saved settlements and campaigns are not deleted, and what you have shared stays shared
-            under your public name: delete them, and stop the sharing, first. The{' '}
+          <p style={LINE}>
+            Your saved settlements and campaigns are not deleted, and what you have shared stays shared under your public
+            name. Delete them, and stop the sharing, first.
+          </p>
+          <p style={LINE}>
+            After a {DELETION_GRACE_DAYS}-day grace period your account is closed, any subscription ends, and your
+            sign-in, email address and display name are removed. Support can stop it before then.
+          </p>
+          <p style={LINE}>
+            Private messages stop as soon as you ask, and your conversations are deleted with the account, for the other
+            person too. The{' '}
             <a
               href={viewToPath('privacy')}
               onClick={(e) => {

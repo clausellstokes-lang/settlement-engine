@@ -118,8 +118,8 @@ export default function AccountNav({
             {!isMobile && (
               <span className="acct-nav__line">
                 {supportDesk
-                  ? 'Work the support queue, look up accounts, and read the usage dashboards'
-                  : 'Manage users, credits, roles, and system configuration'}
+                  ? 'Support tickets, accounts and usage'
+                  : 'Accounts, reports, support tickets and usage'}
               </span>
             )}
           </Button>

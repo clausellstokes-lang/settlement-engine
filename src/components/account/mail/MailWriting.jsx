@@ -61,7 +61,7 @@ export default function MailWriting({ mail, thread = null, forward = null, begin
       if (!found) setNoOne(W.noOne);
     } catch (caught) {
       console.error('Nobody was looked up:', caught);
-      if (lookup.current === mine) setNoOne(refusalWords(/** @type {any} */ (caught)?.code, W.notChanged));
+      if (lookup.current === mine) setNoOne(refusalWords(/** @type {any} */ (caught)?.code, 'The search did not finish. Try again.'));
     } finally {
       if (lookup.current === mine) setFinding(false);
     }

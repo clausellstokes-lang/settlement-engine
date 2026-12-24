@@ -718,14 +718,14 @@ immutable
 set search_path = public, pg_temp
 as $$
   select case p_how
-           when 'many_people' then 'An automatic check found the same private message sent to ' || p_count || ' people who hadn''t answered you, within a day.'
+           when 'many_people' then 'An automatic check found the same private message sent to ' || p_count || ' people who had not answered you, within a day.'
            when 'one_person' then 'An automatic check found the same private message sent to one person ' || p_count || ' times within a day.'
            else 'An automatic check found the same comment posted ' || p_count || ' times within a day.' end
       || E'\n\n'
       || case when p_how = 'comments'
-              then 'Those comments are hidden, and you can''t write new ones, until Support has looked at it and this ticket is resolved.'
-              else 'You can''t send private messages until Support has looked at it and this ticket is resolved. You still receive messages and can read all of them.' end
-      || E'\n\nIf you had a good reason, reply here and tell us.\n\n'
+              then 'Those comments are hidden, and you cannot write new ones, until Support resolves this ticket.'
+              else 'You cannot send private messages until Support resolves this ticket. You still receive messages and can read all of them.' end
+      || E'\n\nIf there was a good reason, reply here.\n\n'
       || case when p_copy is null then 'The copy of the ' || case when p_how = 'comments' then 'comment' else 'message' end || ' has been deleted.'
               else 'The ' || case when p_how = 'comments' then 'comment' else 'message' end || E':\n' || p_copy end;
 $$;
@@ -751,8 +751,8 @@ begin
   insert into public.support_ticket_events (ticket_id, author_id, author_role, kind, visibility, body)
     values (v_ticket, null, 'automatic', 'internal_note', 'internal',
             case v_kind when 'comments'
-              then 'Opened by the automatic check. Resolved: the hidden comments come back and this person can comment again. Closed: the comments stay hidden and this person can comment again.'
-              else 'Opened by the automatic check. Resolved or Closed: this person can send private messages again.' end);
+              then 'Opened by the automatic check. Resolved: the hidden comments come back. Closed: they stay hidden. With either, this person can comment again and the copy of the comment is deleted from this ticket. The first of the two counts: choosing the other later changes nothing.'
+              else 'Opened by the automatic check. Resolved or Closed: this person can send private messages again, and the copy of the message is deleted from this ticket.' end);
   insert into public.sending_pauses (user_id, kind, ticket_id, how, count, forward_writer_id, started_at)
     values (p_user, v_kind, v_ticket, p_how, p_count, p_forward_writer, clock_timestamp())
     returning * into v_pause;

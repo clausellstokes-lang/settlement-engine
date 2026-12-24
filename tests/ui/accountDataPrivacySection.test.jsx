@@ -411,8 +411,8 @@ describe('AccountDataPrivacySection — a failure in one line, and what goes wit
 
   it('the lines about deleting the account stay in view while the word is typed, and name the days', () => {
     show();
-    const lines = () => screen.getByText(/^This asks for your account to be deleted\. After a 7-day grace period it is closed, any subscription ends,/);
-    expect(lines().textContent).toMatch(/The Privacy policy lists what is kept\.$/);
+    const lines = () => screen.getByText(/^After a 7-day grace period your account is closed, any subscription ends, and your/);
+    expect(document.body.textContent).toMatch(/The Privacy policy lists what is kept\./);
     fireEvent.click(screen.getByText('Delete account', { selector: 'button' }));
     expect(lines()).toBeTruthy();
     expect(screen.getByPlaceholderText('DELETE')).toBeTruthy();
@@ -474,19 +474,19 @@ describe('AccountDataPrivacySection — a failure in one line, and what goes wit
   it('the question about all campaigns names their maps and events, only where there are any', () => {
     show();
     fireEvent.click(screen.getByText('Delete all campaigns (1)'));
-    expect(screen.getByText(/^Delete all/, { selector: 'div' }).textContent).toBe('Delete all 1 campaign? The settlements in them stay in your Library.');
+    expect(screen.getByText(/^Delete 1 campaign/, { selector: 'div' }).textContent).toBe('Delete 1 campaign? The settlements in it stay in your Library.');
     cleanup();
     storeState.campaigns = [{ id: 'c1', mapState: { schemaVersion: 2 } }];
     show();
     fireEvent.click(screen.getByText('Delete all campaigns (1)'));
-    expect(screen.getByText(/^Delete all/, { selector: 'div' }).textContent).toBe(
-      'Delete all 1 campaign? The settlements in them stay in your Library. Their maps and events are deleted with them.');
+    expect(screen.getByText(/^Delete 1 campaign/, { selector: 'div' }).textContent).toBe(
+      'Delete 1 campaign? The settlements in it stay in your Library. Its map and events are deleted with it.');
   });
 
   it.each([
-    [2, 'Your Library is full, so no settlement is imported. Cartographer has unlimited saved settlements.'],
-    [3, 'Your Library has room for 1 more, so only the first is imported. Cartographer has unlimited saved settlements.'],
-    [4, 'Your Library has room for 2 more, so only the first 2 are imported. Cartographer has unlimited saved settlements.'],
+    [2, 'Your Library is full, so no settlement is imported. Delete a saved settlement to make room for more.'],
+    [3, 'Your Library has room for 1 more, so only the first is imported. Delete a saved settlement to make room for more.'],
+    [4, 'Your Library has room for 2 more, so only the first 2 are imported. Delete a saved settlement to make room for more.'],
   ])('a file with more than there is room for, the limit being %s', async (maxSaves, line) => {
     show({ canSave: true, onImport: vi.fn(), maxSaves });
     const file = JSON.stringify({ version: 3, settlements: ['a', 'b', 'c'].map((id) => ({ id, name: id, settlement: { name: id, tier: 'village' } })), campaigns: [] });

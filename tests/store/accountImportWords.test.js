@@ -23,7 +23,7 @@ describe('the import\'s words', () => {
     'It could not be imported.',
     'It could not be read, so it was left out.',
     'of its items cannot be used here, so none of it was imported.',
-    'of its settlements may still be in your Library. Delete them before you import it again.',
+    'of its settlements may still be in your Library. Delete ','then import the file again.',
   ])('%s', (line) => { expect(body).toContain(line); });
 
   test('no note ends in the program\'s own error', () => {
