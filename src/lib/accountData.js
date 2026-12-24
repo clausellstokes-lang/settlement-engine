@@ -565,13 +565,22 @@ export function buildAccountExport(state = {}) {
  * JSON. If export-only service history alone would cross the import safety cap,
  * the restorable account core and the complete non-importable service history
  * become two clearly named JSON files. No records are truncated.
+ *
+ * THE CHRONICLES (CHRONICLE 2) stand beside their settlements as plain text, `state.chronicles` by the settlement's id. No import reads them back, so they
+ * never stand in the way of one: where the file would be too large with them they go into a file of their own.
  */
 export function planAccountExportDownloads(state = {}) {
   const payload = buildAccountExport(state);
   const accountFilename = exportFilename(payload.profile?.email);
-  const combinedJson = JSON.stringify(payload, null, 2);
+  const told = chroniclesOf(state, payload);
+  const combinedJson = JSON.stringify(told ? { ...payload, settlements: told.beside } : payload, null, 2);
   if (accountTransferByteLength(combinedJson) <= MAX_IMPORT_BYTES) {
     return [{ filename: accountFilename, json: combinedJson, importable: true }];
+  }
+
+  if (told) {
+    return [...planAccountExportDownloads({ ...state, chronicles: null }), { filename: accountFilename.replace(/\.json$/, '-chronicles.json'), importable: false,
+      json: JSON.stringify({ format: 'settlementforge.chronicles', formatVersion: 1, exportedAt: payload.exportedAt, account: { email: payload.profile?.email || null }, settlements: told.alone }, null, 2) }];
   }
 
   const serviceFilename = accountFilename.replace(/\.json$/, '-service-records.json');
@@ -596,6 +605,17 @@ export function planAccountExportDownloads(state = {}) {
     { filename: accountFilename, json: accountJson, importable: true },
     { filename: serviceFilename, json: serviceJson, importable: false },
   ];
+}
+
+/** The settlements with their Chronicles beside them, and the Chronicles alone; null where there are none. @param {any} state @param {any} payload */
+function chroniclesOf(state, payload) {
+  const chronicles = /** @type {Record<string, string[]> | null | undefined} */ (state.chronicles);
+  if (!chronicles || !Object.values(chronicles).some((lines) => lines.length)) return null;
+  const of = (/** @type {any} */ entry) => chronicles[String(entry?.id)] || [];
+  return {
+    beside: payload.settlements.map((/** @type {any} */ entry) => (of(entry).length ? { ...entry, chronicle: of(entry) } : entry)),
+    alone: payload.settlements.filter((/** @type {any} */ entry) => of(entry).length).map((/** @type {any} */ entry) => ({ id: entry.id, name: entry.name, chronicle: of(entry) })),
+  };
 }
 
 /** Slugify an email into a safe filename stem. */
@@ -641,7 +661,7 @@ export function downloadAccountExport(state = {}) {
 export const DELETION_GRACE_DAYS = 7;
 
 /**
- * WHY NOTHING WAS EXPORTED, IN ONE OF SIX LINES (NEW WORDS 13, row 937): eleven sentences told one thing that did not happen. The
+ * WHY NOTHING WAS EXPORTED, IN ONE OF SEVEN LINES (NEW WORDS 13, row 937): eleven sentences told one thing that did not happen. The
  * program's own words stay on the error, for the log.
  * @param {any} error
  * @returns {string}
@@ -652,6 +672,7 @@ export function exportFailureLine(error) {
   if (code === 'custom_content' || /^account_export_content_/.test(code)) return 'Your custom content did not load, so nothing was exported. Try again.';
   if (code === 'account_export_messages') return 'Your messages did not load, so nothing was exported. Try again.';
   if (code === 'account_export_consents') return 'Your consent records did not load, so nothing was exported. Try again.';
+  if (code === 'account_export_chronicles') return 'Your Chronicles did not load, so nothing was exported. Try again.';
   if (error instanceof AccountExportPreflightError || code === 'account_export_too_large') return 'Your account could not be made into one file, so nothing was exported. Write to Support.';
   return 'Your saved settlements did not load, so nothing was exported. Try again.';
 }
