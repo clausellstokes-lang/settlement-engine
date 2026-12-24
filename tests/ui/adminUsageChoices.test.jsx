@@ -2,8 +2,11 @@
  * @vitest-environment jsdom
  *
  * tests/ui/adminUsageChoices.test.jsx - the developer page on what people choose: the combinations and the column
- * "Chosen by hand" on "Forged", and the tab "Suggestions" with its lines in words and "Added and removed".
+ * "Chosen by hand" on "Forged", the tab "Suggestions" with its lines in words and "Added and removed", the tab "Balance", what is changed
+ * in a settlement itself on "What people do", and a plain name for each job of the database.
  */
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 
@@ -17,7 +20,15 @@ import UsagePage from '../../src/components/admin/usage/UsagePage.jsx';
 import { codeOf, pickedNames } from '../../src/components/admin/usage/pickedNames.js';
 import { ALL_CATALOG_NAMES } from '../../src/domain/institutions/institutionCategory.js';
 import { NO_DEVICE } from '../../src/components/admin/usage/notes.js';
-import { valueName } from '../../src/components/admin/usage/valueNames.js';
+import { BALANCE_NAMES, hasJobName, valueName } from '../../src/components/admin/usage/valueNames.js';
+import { ARCHETYPE_LABEL } from '../../src/components/new/tabs/powerView.js';
+import { FOOD_SECURITY_BANDS, LEGITIMACY_BANDS, READINESS_BANDS } from '../../src/data/bandLadders.js';
+import { STRESS_TYPE_MAP } from '../../src/data/stressTypes.js';
+import { crisisNamePrinted } from '../../src/domain/display/crisisNamePrinted.js';
+import { statusCase } from '../../src/domain/display/labelCase.js';
+import { SAFETY_RUNG } from '../../src/domain/display/safetyShown.js';
+import { foodWordPrinted } from '../../src/domain/display/townText.js';
+import { BALANCE_VALUES } from '../../src/lib/forgedValues.js';
 import { PART_KINDS } from '../../src/domain/editKit/partFields.js';
 import { asCode } from '../../src/lib/suggestionTally.js';
 import { partCode } from '../../src/lib/usageReasons.js';
@@ -150,6 +161,84 @@ describe('"Suggestions"', () => {
     invoke.mockImplementation(async (_fn, { body }) => ({ data: body.report === 'picks' ? { error: 'Admin action failed' } : { rows: answers[body.report] || [] }, error: null }));
     await open('Suggestions');
     expect(within(screen.getByRole('region', { name: 'Added and removed' })).getByRole('alert').textContent).toBe('This report did not load. Press “Reload”.');
+  });
+});
+
+describe('"Balance"', () => {
+  const STANDS = [
+    { field: 'conflicts', value: '6_or_more', n: 2 }, { field: 'conflicts', value: 'none', n: 6 }, { field: 'dearer', value: '50_or_more', n: 5 }, { field: 'dearer', value: 'under_10', n: 2 },
+    { field: 'dearer', value: 'other', n: 1 }, { field: 'unity', value: 'gains', n: 3 }, { field: 'unity', value: 'loses', n: 5 }, { field: 'few', value: 'few', n: null },
+  ];
+  const chosen = (label, value) => act(async () => { fireEvent.change(screen.getByLabelText(label), { target: { value } }); });
+
+  test('a table for each field in its order, the values from low to high, with their share', async () => {
+    answers = { ...ANSWERS, balance: STANDS };
+    await open('Balance');
+    expect(screen.getByTestId('usage-tab-balance').textContent).toMatch(/^How the settlements people forge and change turn out\. Each counts once under every heading\./);
+    expect(screen.getAllByRole('table').map((t) => t.getAttribute('aria-label'))).toEqual(['Prices above the usual', 'Its people’s unity', 'Conflicts between powers']);
+    expect(cells('Prices above the usual')).toEqual([['Under 10%', '2', '25%'], ['Half or more', '5', '63%'], ['Other', '1', '13%']]);
+    expect(cells('Its people’s unity')).toEqual([['Loses by it', '5', '63%'], ['Gains by it', '3', '38%']]);
+    expect(cells('Conflicts between powers')).toEqual([['None', '6', '75%'], ['6 or more', '2', '25%']]);
+    expect(screen.getAllByText((t) => t.startsWith(NO_DEVICE) && t.includes('fewer than three people'))).toHaveLength(1);
+  });
+
+  test('its three choices, in words, reach the report alone; the bar\'s device and version do not', async () => {
+    answers = { ...ANSWERS, balance: STANDS };
+    await open('Balance');
+    const said = (label) => within(screen.getByLabelText(label)).getAllByRole('option').map((o) => o.textContent);
+    expect(said('Size')).toEqual(['All sizes', 'Thorpe', 'Hamlet', 'Village', 'Town', 'City', 'Metropolis']);
+    expect(said('When')).toEqual(['Forged and changed', 'Forged', 'Changed']);
+    expect(said('Crisis')).toEqual(['Any', 'None', ...Object.values(STRESS_TYPE_MAP).map((c) => statusCase(crisisNamePrinted(c.label))), 'Several']);
+    expect(asks('balance')[0].filter).toEqual({ account: null, device: null, version: null, staff: false });
+    await chosen('Size', 'city'); await chosen('Crisis', 'several'); await chosen('When', 'changed');
+    await act(async () => { fireEvent.click(screen.getByRole('checkbox', { name: 'Phone' })); });
+    expect(asks('balance').at(-1).filter).toEqual({ account: null, device: null, version: null, staff: false, size: 'city', crisis: 'several', moment: 'changed' });
+  });
+
+  test('nothing recorded and a refused read are said once', async () => {
+    await open('Balance');
+    expect(screen.getAllByText('Nothing recorded in this time.')).toHaveLength(1);
+    cleanup();
+    invoke.mockImplementation(async (_fn, { body }) => ({ data: body.report === 'balance' ? { error: 'Admin action failed' } : { rows: [] }, error: null }));
+    await open('Balance');
+    expect(screen.getAllByRole('alert').map((e) => e.textContent)).toEqual(['This report did not load. Press “Reload”.']);
+  });
+
+  test('every value reads as its page prints it', () => {
+    expect(Object.keys(BALANCE_NAMES)).toEqual(Object.keys(BALANCE_VALUES));
+    const held = (field, printed) => expect(new Set(BALANCE_VALUES[field].map((v) => valueName(field, v))), field).toEqual(new Set(printed));
+    const labels = (bands) => Object.values(bands).map((b) => b.label);
+    held('food', labels(FOOD_SECURITY_BANDS).map((l) => statusCase(foodWordPrinted(l))));
+    held('defence', labels(READINESS_BANDS).map(statusCase));
+    held('legitimacy', labels(LEGITIMACY_BANDS).map(statusCase));
+    held('safety', Object.keys(SAFETY_RUNG).map(statusCase));
+    for (const kind of BALANCE_VALUES.strongest) expect(valueName('strongest', kind)).toBe(ARCHETYPE_LABEL[kind]);
+    expect(['top_price', 'lead', 'unity', 'stopped', 'cheaper'].map((f) => BALANCE_VALUES[f].map((v) => valueName(f, v)))).toEqual([
+      ['Usual', 'A quarter more', 'One and a half times', 'Double', 'Triple'], ['Level', 'Slight', 'Clear', 'Far ahead', 'The only one'], ['Loses by it', 'Even', 'Gains by it'],
+      ['None', '1', '2', '3 to 5', '6 or more'], ['None', 'Under 10%', '10 to 24%', '25 to 49%', 'Half or more'],
+    ]);
+  });
+});
+
+describe('what is changed in a settlement itself, on "What people do"', () => {
+  test('each part with its new values in the order of its page, and the resources by what was done', async () => {
+    answers = { ...ANSWERS, place: [
+      { part: 'abundant', value: 'iron_deposits', n: 4 }, { part: 'added', value: 'iron_deposits', n: 9 }, { part: 'added', value: 'other', n: 3 }, { part: 'name', value: null, n: 12 }, { part: 'population', value: null, n: 5 },
+      { part: 'route', value: 'mountain_pass', n: 4 }, { part: 'size', value: 'thorp', n: 6 }, { part: 'terrain', value: 'hills', n: 7 }, { part: 'threat', value: 'plagued', n: 3 }, { part: 'few', value: 'few', n: null }] };
+    await open('What people do');
+    expect(cells('Changed in the settlement itself')).toEqual([['Size', 'Thorpe', '6'], ['Terrain', 'Hills', '7'], ['Trade route', 'Mountain pass', '4'], ['Regional threat', 'Embattled region', '3'],
+      ['Name', '–', '12'], ['People', '–', '5'], ['Fewer than three people', '–', '–']]);
+    expect(cells('Resources changed')).toEqual([['Iron ore deposits', '9', '–', '4', '–'], ['Other', '3', '–', '–', '–']]);
+    expect(asks('place').at(-1).filter).toEqual({ account: null, device: null, version: null, staff: false });
+  });
+});
+
+describe('the jobs of the database', () => {
+  test('every job a migration schedules has a plain name', () => {
+    const dir = join(process.cwd(), 'supabase/migrations');
+    const jobs = new Set(readdirSync(dir).flatMap((f) => [...readFileSync(join(dir, f), 'utf8').matchAll(/cron\.schedule\s*\(\s*'([^']+)'/g)].map((m) => m[1])));
+    expect(jobs.size).toBeGreaterThan(20);
+    expect([...jobs].filter((job) => !hasJobName(job))).toEqual([]);
   });
 });
 
