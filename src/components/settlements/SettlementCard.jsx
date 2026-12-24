@@ -571,8 +571,8 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
         </td>
         )}
 
-        {/* ── Health — the worst health-band word (Stable / Strained / Vulnerable
-            / Critical), each a click-to-learn glossary term via HealthPip. The
+        {/* ── Health — the one word for its health (Stable / Strained / Vulnerable
+            / Critical; domain/state/healthWord.js), via HealthPip. The
             bare dash previously swallowed every non-attention band (a Strained
             town read as blank); now a settlement with derivable state always
             carries its plain band word (legibility wave, 2026-07-22). The dash

@@ -66,10 +66,9 @@ export const SORT_OPTIONS = Object.freeze({
     const order = { thorp: 0, hamlet: 1, village: 2, town: 3, city: 4, capital: 5, metropolis: 6 };
     return (order[a.tier] ?? 99) - (order[b.tier] ?? 99);
   } },
-  // "Needs attention" — float strained/critical settlements up. The
-  // severity is the worst 4-dim health band (deriveSystemState via healthPip);
-  // higher severity = needs more attention = sorts first. Ties fall back to
-  // recency so the order stays stable.
+  // "Needs attention" — the worst health first. The severity is the rank of the
+  // word the row prints (domain/state/healthWord.js via healthPip); ties fall back
+  // to recency so the order stays stable.
   attention: { label: 'Needs attention', compare: (a, b) =>
     (attentionSeverity(b) - attentionSeverity(a)) ||
     (Number(b.savedAt || b.campaignState?.editedAt || 0) - Number(a.savedAt || a.campaignState?.editedAt || 0)) },
@@ -78,8 +77,8 @@ export const SORT_OPTIONS = Object.freeze({
 /** The sort box's choices as drawn: Recent (the starting choice), then A to Z by the words printed (LISTS 139). */
 const SORTS_DRAWN = [['recent', SORT_OPTIONS.recent], ...orderByName(Object.entries(SORT_OPTIONS).filter(([key]) => key !== 'recent'), ([, opt]) => opt.label)];
 
-/** Worst-band severity (0..3) for the "Needs attention" sort, off the settlement's
- *  own derived health. 0 (Stable) when absent — a healthy/sparse save sinks. */
+/** The rank (0..3) of the settlement's health word, for the "Needs attention" sort.
+ *  0 (Stable) when absent — a healthy/sparse save sinks. */
 function attentionSeverity(save) {
   const sett = save?.settlement;
   if (!sett) return 0;
@@ -162,8 +161,8 @@ export function applyLibraryFilters(saves, { query = '', sort = 'recent', filter
   if (filters.hasDeity && !withheld.has('hasDeity')) {
     out = out.filter(s => !!s.settlement?.config?.primaryDeitySnapshot?.name);
   }
-  // In crisis floats off the SAME health derivation as the "Needs attention" sort
-  // (deriveSystemState) — a strained/critical band. Pure function of the save.
+  // The filter "Needs attention" reads the SAME health word as the sort of that name:
+  // Vulnerable or Critical. Pure function of the save.
   if (filters.inCrisis) {
     // A town the canon records as destroyed is not in crisis — it is over. Without
     // this the same stale derivation that fed the sort would surface it here too.

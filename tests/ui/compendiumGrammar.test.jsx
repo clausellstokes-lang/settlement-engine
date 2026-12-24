@@ -693,7 +693,7 @@ describe('the Stress section on the Institutions page\'s pattern', () => {
     const SAFETY = ['Very safe', 'Safe', 'Moderate', 'Unsafe', 'Dangerous'];
     const before = {
       siege: ['Under siege'], // the measures say what rows 1317 and 1324 say: none names a siege now
-      food: ['Famine', 'Mass migration', 'Under siege', ...MARKS, 'Food security'],
+      food: ['Famine', 'Mass migration', 'Under siege', ...MARKS, 'Food security', 'Stable', 'Strained', 'Vulnerable', 'Critical'], // the Library's word for health weighs food, and its sentence says so
       trade: ['Beast and raider threat', 'Religious conversion', 'Under siege', 'Wartime', ...MARKS, 'Economic capacity', 'Trade connectivity'],
       safety: SAFETY,
       crisis: ['Stable', 'Strained', 'Vulnerable', 'Critical', ...SAFETY, 'Minor', 'Moderate', 'Severe'],

@@ -12,14 +12,13 @@
  *   - computeAggressiveness               (aggressive / pacifist chip)
  *   - the embedded config.primaryDeitySnapshot (faith pip — glyph + rank,
  *     alignment-colored, via describeDeityEffects-adjacent axis fields)
- *   - deriveSystemState                   (4-dim resilience → health pip)
+ *   - healthOf                            (the one word for its health, by a formula → health pip)
  *
  * SELF-GATING — the sacred invariant. `settlementSignals()` returns a model whose
  * `hasLiveWorld` is FALSE for a peaceful, non-campaign, deity-free settlement, so
  * the row renders NOTHING and the card looks exactly as it does today. The health
- * pip is always derivable (it is a pure function of the settlement, like the
- * dossier's promoted ReadSystemStateBar) but only floats a card up under the
- * "Needs attention" sort when a dimension is strained/critical.
+ * pip is always derivable (it is a pure function of the settlement), and floats a
+ * card up under the "Needs attention" sort by how bad its word is.
  *
  * PRESENTATION ONLY. Pure, rng-free, no store, no React, no wall clock. Tolerates
  * a null/absent settlement, worldState, or graph and never throws.
@@ -33,7 +32,7 @@ import {
   activeDeployments,
 } from '../../domain/display/warStatus.js';
 import { computeAggressiveness } from '../../domain/worldPulse/disposition.js';
-import { deriveSystemState } from '../../domain/state/deriveSystemState.js';
+import { healthOf } from '../../domain/state/healthWord.js';
 import { BAND_COLOR } from '../../domain/state/bands.js';
 import { INK } from '../theme.js';
 
@@ -49,24 +48,16 @@ const ALIGNMENT_STYLE = Object.freeze({
   neutral: { color: BAND_COLOR.Strained, glyph: '✦' },   // #8a5e10 (AA-vetted)
 });
 
-/** The bands that mean "this settlement needs a DM's attention". Every dimension
- *  is banded on ONE health scale by deriveSystemState (bands.js DIM_POLARITY
- *  orients the three lower-is-better dims at band time), so "Vulnerable" and
- *  "Critical" mean the same thing on all four and the sort + dot read one scale. */
+/** The words that mean "this settlement needs a DM's attention". */
 const ATTENTION_BANDS = new Set(['Vulnerable', 'Critical']);
 
+/** Badness of each word, for the "Needs attention" sort. */
+const BAND_RANK = Object.freeze({ Stable: 0, Strained: 1, Vulnerable: 2, Critical: 3 });
+
 /**
- * The worst (most-attention-needing) health band across the 4 dimensions, with a
- * numeric severity so the "Needs attention" sort can order strained-vs-critical.
- *
- * NO polarity work happens here, deliberately. This file used to declare a
- * per-dimension `higherIsBetter` flag, assert in one comment that it inverted the
- * band before ranking and in the next that no inversion was needed, and do
- * neither — while deriveSystemState handed it polarity-blind bands. The result:
- * a calm town and a crisis town returned the BYTE-IDENTICAL pip, so the Library's
- * "Needs attention" sort had no ordering information at all. The bands arriving
- * here are now oriented at the source, so ranking them directly is correct, and
- * the flag that was never read is gone rather than left as a trap.
+ * The settlement's health: its one word (`domain/state/healthWord.js`, the formula's home), in the word's own ink, with a
+ * rank for the "Needs attention" sort. It was the worst of `deriveSystemState`'s four measures until 2026-12-24, and one
+ * middling measure out of four kept almost every settlement from ever reading Stable.
  *
  * @param {any} settlement
  * @returns {{ band: string, color: string, severity: number, label: string } | null}
@@ -81,39 +72,14 @@ export function healthPip(settlement) {
   // every reader in the app asks the row and not the blob — SettlementCard.jsx's
   // `alreadyDestroyed`, heraldRegister.js's `isDestroyedRow`, LibraryToolbar's two
   // call sites. A bare settlement passed here has no library canon attached to ask.
-  let systemState;
+  let health;
   try {
-    systemState = settlement ? deriveSystemState(settlement) : null;
+    health = settlement ? healthOf(settlement) : null;
   } catch {
-    systemState = null;
+    health = null; // a record this old or this broken: the card shows its dash
   }
-  if (!systemState) return null;
-
-  const dims = [
-    { key: 'resilience', dim: systemState.resilience },
-    { key: 'volatility', dim: systemState.volatility },
-    { key: 'externalThreat', dim: systemState.externalThreat },
-    { key: 'resourcePressure', dim: systemState.resourcePressure },
-  ];
-
-  // Rank: Stable(0) < Strained(1) < Vulnerable(2) < Critical(3) — badness, on the
-  // one health scale every dimension is already banded to.
-  const BAND_RANK = { Stable: 0, Strained: 1, Vulnerable: 2, Critical: 3 };
-  let worst = null;
-  for (const d of dims) {
-    if (!d.dim || typeof d.dim.band !== 'string') continue;
-    const rank = BAND_RANK[d.dim.band] ?? 1;
-    if (!worst || rank > worst.rank) {
-      worst = { rank, band: d.dim.band, key: d.key };
-    }
-  }
-  if (!worst) return null;
-  return {
-    band: worst.band,
-    color: BAND_COLOR[worst.band] || BAND_COLOR.Strained,
-    severity: worst.rank,
-    label: worst.band,
-  };
+  if (!health) return null;
+  return { band: health.word, color: BAND_COLOR[health.word], severity: BAND_RANK[health.word], label: health.word };
 }
 
 /** Whether a settlement's health warrants the "Needs attention" float. */

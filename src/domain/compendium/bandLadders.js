@@ -229,7 +229,7 @@ const LADDER_META = Object.freeze([
   { id: 'food-security', concept: 'Food security', tab: 'economy', anchor: 'economy', levels: FOOD_SECURITY_LEVELS,
     blurb: 'How well a settlement is fed: what it grows, what it brings in and what magic adds, against what it needs. A famine or a severe shortage holds prosperity down, however strong the trade.' },
   { id: 'stability', concept: 'Health', tab: 'stress', anchor: 'stress', category: 'stability-band',
-    blurb: 'Your Library gives each settlement one word for its health. It follows the worst of four things: how well the settlement takes a blow, unrest inside it, danger outside it, and shortage.' },
+    blurb: 'Every settlement you save has one word for its health. It weighs five things: crime, prosperity, the ruler’s legitimacy, defence against the dangers of the region, and food. The weakest counts most. A crisis lowers it, and no settlement in a crisis is Stable.' },
   { id: 'strain', concept: 'Foundations', tab: 'stress', anchor: 'stress', category: 'strain-band',
     blurb: 'The things a settlement stands on, as its Foundations page shows them. Most carry one of these five marks; food security, public legitimacy and criminal opportunity have marks of their own.' },
   { id: 'severity', concept: 'Severity', tab: 'stress', anchor: 'stress', category: 'severity',
