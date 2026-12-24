@@ -23,6 +23,9 @@
 
 /** "Armed patrol …" (thorp, hamlet, village) where neither a militia nor a watch stands. */
 export const NO_PATROL_LINE = 'No watch or patrol stands here; those who would take up arms if trouble came speak for the settlement\'s defence.';
+/** The same where arms are already taken up: a siege, monsters about, a war (never an occupation, whose occupiers hold the arms). */
+export const NO_PATROL_ARMED_LINE = 'No watch or patrol stands here; those who have taken up arms speak for the settlement\'s defence.';
+const ARMS_TAKEN_UP = Object.freeze(['under_siege', 'monster_pressure', 'wartime']);
 /** "Significant military force / presence …" where no force of any kind stands. */
 export const NO_FORCE_LINE = 'No standing force is kept here, and the question of raising one comes up whenever civic business is discussed.';
 
@@ -41,12 +44,14 @@ const FORCE_LINES = Object.freeze([
  * The military description as the roster bears it: the line itself where the roster holds a force it names, else its twin.
  * @param {string} line the description the step chose
  * @param {ForceFacts | null | undefined} forces the SETTLED roster's defence atoms (`defenceOf(settlement)`), or none
+ * @param {ReadonlyArray<unknown>} [crises] the crises in force
  * @returns {string}
  */
-export function forceLineOf(line, forces) {
+export function forceLineOf(line, forces, crises = []) {
   const row = FORCE_LINES.find((r) => typeof line === 'string' && line.startsWith(r.opens));
   if (!row || !forces || typeof forces !== 'object') return line;
-  return row.needs.some((k) => forces[k] === true) ? line : row.twin;
+  if (row.needs.some((k) => forces[k] === true)) return line;
+  return row.twin === NO_PATROL_LINE && !crises.includes('occupied') && ARMS_TAKEN_UP.some((c) => crises.includes(c)) ? NO_PATROL_ARMED_LINE : row.twin;
 }
 
 // ── BAR6-POWERS (LAW 10: 10f-kind, 10f-tier; LAW 6: 6d-blurb): two more cards read here, beside rulingStructure.js (F31) ──
