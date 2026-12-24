@@ -14,7 +14,7 @@ import { isPowerOfACrisis } from '../../data/governmentGrid.js';
 import { coupContenders, coupRiskLabel } from '../../domain/rulingPowerCoup.js';
 import { inferFactionCategory } from './factionCategories.js';
 import { isCriminalPower } from '../../domain/people/allegiance.js';
-import { ruledByTheGrid, seatsByHolder } from '../../domain/seat/seatLaw.js';
+import { ruledByTheGrid, seatsByHolder } from '../../domain/seat/seatLaw.js'; import { GRID_POWER_OF_ROW } from '../../domain/seat/majorPowers.js'; // the power that rules, by its own row
 import { whyTheRecordBears } from '../../domain/seat/whyThisGovernment.js'; // SEAT-10 U6 (E65): the final-record pass reads the record's own law
 import { membersByRank } from '../../domain/people/membership.js'; // FAITH-CURE AR-13b: and the form's roster (its own line: F31, no packed lines)
 
@@ -170,7 +170,7 @@ export const annotateFactionStanding = (factions, force = { body: 'garrison' }, 
           lowerNeighbor = rank < factions.length - 1 ? factions[rank + 1] : null,
           gapAbove = higherNeighbor ? higherNeighbor.power - power : 0,
           gapBelow = lowerNeighbor ? power - lowerNeighbor.power : 99,
-          standing = '';
+          standing = '', rules = rulesHere(faction); // what is not so of a power that rules is not said on its card
         if (
           (rank === 1 &&
             !faction.isGoverning &&
@@ -223,11 +223,11 @@ export const annotateFactionStanding = (factions, force = { body: 'garrison' }, 
             if (craftGuildRival) {
               var craftGuildNote =
                 craftGuildRival.power > power
-                  ? 'The craft guilds currently carry more weight than they do, and the merchants are working to change that.'
-                  : craftGuildRival.power > power - 8 && !isWeakPower(craftGuildRival)
-                    ? 'The craft guilds are close behind, contesting every pricing and quality-standard decision they try to push through council.'
-                    : 'The craft guilds are present but outpaced; merchants set prices, craft masters object, and merchants win more often than not.';
-              standing = standing ? standing + ' ' + craftGuildNote : craftGuildNote;
+                  ? 'The artisans currently carry more weight than they do, and the merchants are working to change that.'
+                  : rulesHere(craftGuildRival) ? '' : craftGuildRival.power > power - 8 && !isWeakPower(craftGuildRival)
+                    ? 'The artisans are close behind, contesting every pricing and quality-standard decision they try to push through council.'
+                    : 'The artisans are present but outpaced; merchants set prices, craft masters object, and merchants win more often than not.';
+              if (craftGuildNote) standing = standing ? standing + ' ' + craftGuildNote : craftGuildNote;
             }
           }
           if (nameLower.includes('craft guild')) {
@@ -236,12 +236,12 @@ export const annotateFactionStanding = (factions, force = { body: 'garrison' }, 
             });
             if (merchantRival) {
               var merchantNote =
-                merchantRival.power > power + 8 || (merchantRival.power > power && isWeakPower(faction))
+                rules && merchantRival.power > power ? '' : merchantRival.power > power + 8 || (merchantRival.power > power && isWeakPower(faction))
                   ? 'The merchants consistently outvote them on pricing and labour standards, so craft masters now win what they can by adding their own conditions to each deal.'
                   : merchantRival.power > power && !isWeakPower(faction)
-                    ? 'Running close behind the merchant guilds in a sustained dispute over who sets the terms for finished goods.'
-                    : 'Ahead of the merchant guilds in current influence: an unusual position they intend to hold.';
-              standing = standing ? standing + ' ' + merchantNote : merchantNote;
+                    ? 'Running close behind the merchants in a sustained dispute over who sets the terms for finished goods.'
+                    : 'Ahead of the merchants in current influence: an unusual position they intend to hold.';
+              if (merchantNote) standing = standing ? standing + ' ' + merchantNote : merchantNote;
             }
           }
         }
@@ -252,12 +252,12 @@ export const annotateFactionStanding = (factions, force = { body: 'garrison' }, 
             });
             if (guardRival) {
               var thievesGuardNote =
-                guardRival.power > power + 10
+                rules && guardRival.power >= power - 10 ? '' : guardRival.power > power + 10
                   ? `The ${force.body} is far stronger. They survive by bribing the lower ranks and making it costly to arrest the wrong people.`
                   : guardRival.power < power - 10
                     ? 'They have more real pull than the military right now: officers on their payroll, and commanders who know better than to ask questions.'
                     : seatBought ? '' // BAR8-K-POWERS (13g): no contest of arrests where the guild has bought the seat
-                    : `They are roughly even with the military: the ${force.body} can arrest their people, and the guild can make every investigation costly.`;
+                    : `They are roughly even with the military: the ${force.body} can arrest their people, and they can make every investigation costly.`;
               if (thievesGuardNote) standing = standing ? standing + ' ' + thievesGuardNote : thievesGuardNote;
             }
           }
@@ -268,11 +268,11 @@ export const annotateFactionStanding = (factions, force = { body: 'garrison' }, 
             if (thievesRival) {
               var guardThievesNote =
                 thievesRival.power > power + 10
-                  ? 'The guild is stronger than they are. They can only make arrests where it is safe to, and everyone knows it.'
-                  : seatBought ? '' // BAR8-K-POWERS (13g): the relation row says the working arrangement; no war, no keeping it down
+                  ? 'The criminals are stronger than they are. They can only make arrests where it is safe to, and everyone knows it.'
+                  : seatBought || rulesHere(thievesRival) ? '' // BAR8-K-POWERS (13g): the relation row says the working arrangement; no war, no keeping it down (nor where the guild rules)
                   : thievesRival.power < power - 10
-                    ? 'They are stronger than the guild, enough to keep it down but not to stamp it out.'
-                    : 'A slow war with the guild: arrests are made, the gangs rebuild, deals are struck and quietly broken.';
+                    ? 'They are stronger than the criminals, enough to keep them down but not to stamp them out.'
+                    : 'A slow war with the criminals: arrests are made, the gangs rebuild, deals are struck and quietly broken.';
               if (guardThievesNote) standing = standing ? standing + ' ' + guardThievesNote : guardThievesNote;
             }
           }
@@ -284,8 +284,8 @@ export const annotateFactionStanding = (factions, force = { body: 'garrison' }, 
           if (thievesRivalForMerchant && thievesRivalForMerchant.power > 10) {
             var merchantThievesNote =
               thievesRivalForMerchant.power > power
-                ? 'The criminal network reaches further than the merchant guilds right now. Some merchants are paying for protection; others have become silent partners.'
-                : "They tolerate the guild's cut because fighting it costs more than paying it, and nobody says so aloud.";
+                ? 'The criminal network reaches further than the merchants right now. Some merchants are paying for protection; others have become silent partners.'
+                : "They tolerate the criminals' cut because fighting it costs more than paying it, and nobody says so aloud.";
             standing = standing ? standing + ' ' + merchantThievesNote : merchantThievesNote;
           }
         }
@@ -303,14 +303,14 @@ export const annotateFactionStanding = (factions, force = { body: 'garrison' }, 
           });
           if (merchantRivalForNoble) {
             var nobleMerchantNote =
-              merchantRivalForNoble.power > power + 12
-                ? (bornNameOf(merchantRivalForNoble.faction) === 'Merchant Guilds' ? 'The merchant guilds now have more say' : merchantAheadSaid(merchantRivalForNoble) + ' more say now') + ': the noble families keep their titles, their land and their precedence, but the money has moved.' // BAR6-POWERS (10f-weight, C110252): it names the power it weighed (the old words, byte for byte, where that is the Merchant Guilds)
+              rules && merchantRivalForNoble.power > power + 12 ? '' : merchantRivalForNoble.power > power + 12
+                ? (bornNameOf(merchantRivalForNoble.faction) === 'Merchant Guilds' ? 'The merchants now have more say' : merchantAheadSaid(merchantRivalForNoble) + ' more say now') + ': the noble families keep their titles, their land and their precedence, but the money has moved.' // BAR6-POWERS (10f-weight, C110252): it names the power it weighed (the old words, byte for byte, where that is the Merchant Guilds)
                 : merchantRivalForNoble.power > power
                   ? 'The merchants have drawn ahead, and the noble families are using every law and every social tie they have to slow them down.'
                   : merchantRivalForNoble.power === power
                     ? 'The merchants have drawn level, and the noble families are using every law and every social tie they have to slow them down.'
                     : NOBLE_STILL_AHEAD;
-            standing = standing ? standing + ' ' + nobleMerchantNote : nobleMerchantNote;
+            if (nobleMerchantNote) standing = standing ? standing + ' ' + nobleMerchantNote : nobleMerchantNote;
           }
         }
         if (hasFeudalSteward && hasNobility && (nameLower.includes('manor household') || nameLower.includes('landed gentry'))) {
@@ -346,10 +346,10 @@ export const annotateFactionStanding = (factions, force = { body: 'garrison' }, 
             });
             if (arcaneRival) {
               var religiousArcaneNote =
-                arcaneRival.power > power
+                (arcaneRival.power > power ? rules : rulesHere(arcaneRival)) ? '' : arcaneRival.power > power
                   ? arcaneAheadSaid(arcaneRival) + ' more say right now, and the clergy cannot accept it.'
                   : "The arcane orders are present but operate in the clergy's shadow. Questions of what is sanctioned magic and what is heresy remain deliberately unresolved.";
-              standing = standing ? standing + ' ' + religiousArcaneNote : religiousArcaneNote;
+              if (religiousArcaneNote) standing = standing ? standing + ' ' + religiousArcaneNote : religiousArcaneNote;
             }
           }
           if (nameLower.includes('arcane')) {
@@ -358,10 +358,10 @@ export const annotateFactionStanding = (factions, force = { body: 'garrison' }, 
             });
             if (religiousRival) {
               var arcaneReligiousNote =
-                religiousRival.power > power
+                rules && religiousRival.power > power ? '' : religiousRival.power > power
                   ? 'The clergy have more say in public affairs, so the arcane orders work around them and never challenge them openly.'
                   : 'Ahead of the religious authorities in current influence, which they hold carefully: too much visible power invites accusations that they prefer to avoid.';
-              standing = standing ? standing + ' ' + arcaneReligiousNote : arcaneReligiousNote;
+              if (arcaneReligiousNote) standing = standing ? standing + ' ' + arcaneReligiousNote : arcaneReligiousNote;
             }
           }
         }
@@ -373,7 +373,7 @@ export const annotateFactionStanding = (factions, force = { body: 'garrison' }, 
             var religiousThievesNote =
               thievesRivalForReligious.power > power
                 ? 'The criminal network is stronger than they are. The clergy preach against it loudly, and few people listen.'
-                : 'They denounce the guild from the pulpit; the guild gives openly to the poor and makes the denunciations look selective.' // TAIL-POWERS-B (22709): no charity house the town may not hold;
+                : 'They denounce the criminals from the pulpit; the criminals give openly to the poor and make the denunciations look selective.' // TAIL-POWERS-B (22709): no charity house the town may not hold;
             standing = standing ? standing + ' ' + religiousThievesNote : religiousThievesNote;
           }
         }
@@ -388,7 +388,7 @@ export const annotateFactionStanding = (factions, force = { body: 'garrison' }, 
           }
         }
         if (rank > 0 && !faction.isGoverning && isAppointedOccupier(faction)) standing = occupierStanding(factions.find((f) => f.isGoverning)); // BAR2-PEOPLE (PP10)
-        if (saysItsOwnWay(faction) && MANNERS.some((line) => standing.startsWith(line))) standing = '';
+        if (saysItsOwnWay(faction) && MANNERS.some((line) => standing.startsWith(line))) standing = ''; else if (rules) standing = withoutManner(standing);
         standing && (faction.desc = faction.desc ? faction.desc + ' ' + standing : standing);
       });
 };
@@ -452,4 +452,20 @@ export function settleSeatHolderToRecord(record) {
   const written = [...seatHolderLinesOf('standing', apart), ...seatHolderLinesOf('standingVacant', apart)].find((line) => desc.includes(line));
   const rankLine = RANK_STANDINGS.find((re) => re.test(desc));
   apart.holder.desc = written ? desc.replace(written, own) : rankLine ? desc.replace(rankLine, own) : desc ? `${desc} ${own}` : own;
+}
+
+/**
+ * THE POWER THAT RULES, under the grid's law: there the marked row is a power by its own name (an older settlement marks the government,
+ * whose lines stand as they were). Its card says nothing that only a power without the seat has: no manner of getting its way, no rival
+ * that outvotes it or has more say; and no other card says that it is outpaced, kept down or in somebody's shadow.
+ * @param {{ faction?: unknown, isGoverning?: boolean } | null | undefined} f @returns {boolean}
+ */
+function rulesHere(f) {
+  return f?.isGoverning === true && Object.hasOwn(GRID_POWER_OF_ROW, String(f.faction));
+}
+
+/** A ruler's standing without the rank line that opens it: those say how a power beside the seat gets its way, or that no one leads. @param {string} standing @returns {string} */
+function withoutManner(standing) {
+  const said = RANK_STANDINGS.map((re) => re.exec(standing)).find((found) => found?.index === 0);
+  return said ? standing.slice(said[0].length).trim() : standing;
 }

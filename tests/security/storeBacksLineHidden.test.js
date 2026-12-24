@@ -5,7 +5,7 @@
  *       case, in the spelt form, in the old form and in the pushed form: nothing is written.
  *   S2  a line of powers that stand openly is written as before, and "as recorded" still lets it go.
  *   S3  every other field the store writes by the same action is written as before.
- *   S4  the reading stands on the page that offers the powers, not on the first page; until it is here every line that names a power
+ *   S4  the reading stands on the page that offers the powers, not on the first page; until it is here a line that names a power
  *       is refused, an open power's too, and a line that names none is written.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -58,11 +58,12 @@ describe('the store\'s own write of a house\'s backs line is guarded as the door
     expect(house().desc).toBe(`Kept by ${HIDDEN}.`);
   });
 
-  it('S4 until the reading is here every line that names a power is refused, and the first page holds the door alone', async () => {
+  it('S4 until the reading is here a line that names a power is refused, an open power\'s too, and the first page holds the door alone', async () => {
     const { EAGER_FIRST_PAINT_MODULES } = await import('../../vite.config.js');
     const first = [...EAGER_FIRST_PAINT_MODULES].map((file) => file.replaceAll('\\', '/'));
     expect(first.some((file) => file.endsWith('src/domain/hiddenNameDoor.js'))).toBe(true);
-    for (const late of ['src/domain/powerNameHidden.js', 'src/domain/display/caseFold.js']) expect(first.some((file) => file.endsWith(late)), late).toBe(false);
+    expect(first.some((file) => file.endsWith('src/domain/powerNameHidden.js')), 'the reading').toBe(false);
+    expect(first.some((file) => file.endsWith('src/domain/display/caseFold.js')), 'the reading\'s table of letters').toBe(false);
     vi.resetModules();
     const { namesReadHidden } = await import('../../src/domain/hiddenNameDoor.js');
     expect(namesReadHidden(TOWN(), ['Town Council'])).toBe(true);

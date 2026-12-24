@@ -413,5 +413,5 @@ export function goodsBalanceOf(town) {
  */
 export function goodsTermOf(town) {
   const { balance } = goodsBalanceOf(town);
-  return Math.max(-1, Math.min(1, NUM.balanceTerm * (balance - NUM.balanceMiddle[town.size]) / NUM.balanceHalfWidth[town.size]));
+  return NUM.balanceShift[town.size] + Math.max(-1, Math.min(1, NUM.balanceTerm * (balance - NUM.balanceMiddle[town.size]) / NUM.balanceHalfWidth[town.size]));
 }

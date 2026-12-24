@@ -14,11 +14,16 @@
  * Status) fold INTO the settlement cell at phone width instead, so the row carries the same
  * facts in two columns rather than four, and the action cluster is allowed to wrap.
  *
+ * RE-AIMED (the Library's lines with their pictures, the owner's words of 2026-12-24): on a phone the
+ * health and the presses fold into that cell too, beside the picture and beneath the words, so the
+ * row is one column; over it, up to the width where the columns have room (800 px, and 900 with the
+ * column "Status"), the presses keep a column of their own at the line's end.
+ *
  * ⚠ WHAT THIS FILE CANNOT PROVE, SAID PLAINLY: jsdom computes no layout, so nothing here
  * measures 375 px of anything. What it proves is the WIRING that the measurement depends on —
- * the phone renders two data columns and not four, the head and the row agree on how many,
+ * the phone renders one column and not five, the head and the row agree on how many,
  * the folded facts are still on the page, the Open control is still rendered, and no site in
- * this ledger pins a width the viewport cannot hold. The pixel claim is the chair's re-walk.
+ * this ledger pins a width the viewport cannot hold. The pixels: e2e/library-lines.spec.js.
  */
 import React from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
@@ -29,13 +34,13 @@ import { TIER_LABELS } from '../../src/components/new/design.js';
 //    which `useIsMobile`'s shared store reads through). `useIsMobile` memoizes ONE store per
 //    breakpoint for the lifetime of the module, so the flag is installed before the first
 //    render in each test and the module is re-imported per test to pick it up.
-function installMatchMedia(matches) {
+function installMatchMedia(width) {
   const mqls = new Map();
   window.matchMedia = vi.fn((query) => {
     let mql = mqls.get(query);
     if (mql) return mql;
     mql = {
-      media: query, matches,
+      media: query, matches: width <= Number(/max-width:\s*(\d+)px/.exec(query)?.[1] ?? 0),
       addEventListener: () => {}, removeEventListener: () => {},
       addListener: () => {}, removeListener: () => {},
     };
@@ -66,16 +71,15 @@ const SAVE = {
   name: 'Hearthfell',
   tier: 'town',
   savedAt: 1758240000000,
-  settlement: { name: 'Hearthfell', tier: 'town', config: {}, npcs: [], factions: [], neighbourNetwork: [] },
+  settlement: { name: 'Hearthfell', tier: 'town', config: {}, npcs: [], factions: [], neighbourNetwork: [], economicState: { prosperity: 'Comfortable' } },
 };
 
 const LEDGER_PROPS = {
   saves: [SAVE], campaignsExist: false, allModifiers: new Map(),
   onView: () => {}, deleteId: null, setDeleteId: () => {}, deleteConfirmed: () => {},
-  campaigns: [], addToCampaign: () => {}, removeFromCampaign: () => {},
   onReactivate: () => {}, canReactivate: false, reactivatingId: null,
-  onCanonize: () => {}, onCreateCampaign: () => {}, onNavigate: () => {},
-  canManageCampaigns: false, selectMode: false, selectedIds: new Set(), onToggleSelect: () => {},
+  onCanonize: () => {}, onNavigate: () => {},
+  selectMode: false, selectedIds: new Set(), onToggleSelect: () => {},
 };
 
 afterEach(() => { cleanup(); vi.resetModules(); });
@@ -83,40 +87,57 @@ afterEach(() => { cleanup(); vi.resetModules(); });
 /** The widest phone this estate designs for is 480; the pass measured 375. */
 const PHONE_WIDTH = 375;
 
-async function renderLedger(matches) {
-  installMatchMedia(matches);
+async function renderLedger(width, props = {}) {
+  installMatchMedia(width);
   vi.resetModules();
   const { default: UnassignedLedger } = await import('../../src/components/settlements/UnassignedLedger.jsx');
-  return render(<UnassignedLedger {...LEDGER_PROPS} />);
+  return render(<UnassignedLedger {...LEDGER_PROPS} {...props} />);
 }
+const headsOf = (container) => [...container.querySelectorAll('thead th')].map((th) => (th.textContent || '').trim());
+const cellsOf = (container) => [...container.querySelectorAll('[data-testid="settlement-card"] > td')];
 
 describe('the library ledger at phone width', () => {
-  test('the row keeps its Open control, and the ledger drops to two data columns', async () => {
-    const { container } = await renderLedger(true);
+  test('the row keeps its Open control, and the ledger drops to one column', async () => {
+    const { container } = await renderLedger(PHONE_WIDTH);
 
-    // ⭐ THE CONTROL THE PASS FOUND OFF-SCREEN. It is the row's one primary.
-    expect(screen.getByRole('button', { name: /open/i })).toBeTruthy();
+    // ⭐ THE CONTROL THE PASS FOUND OFF-SCREEN, and the line's two presses beneath the words.
+    expect(screen.getByRole('button', { name: 'Open Hearthfell' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Visit Hearthfell' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Delete Hearthfell' })).toBeTruthy();
 
-    const heads = [...container.querySelectorAll('thead th')].map((th) => (th.textContent || '').trim());
-    expect(heads).toEqual(['Settlement', 'Health', 'Actions']);
-    // anchored: the exact head list above proves the table rendered its head at all.
-    expect(heads).not.toContain('Size');
-
+    expect(headsOf(container)).toEqual(['Settlement']);
     // The row agrees with the head — a colSpan drawn against the desktop count would
     // silently widen the table again.
-    const cells = [...container.querySelectorAll('[data-testid="settlement-card"] > td')];
-    expect(cells.length).toBe(heads.length);
+    expect(cellsOf(container)).toHaveLength(1);
 
     // ⭐ AND THE FOLDED FACTS ARE STILL ON THE PAGE. Collapsing a ledger is not dropping a
-    // column: the tier and the phase moved into the settlement cell.
-    const text = container.textContent || '';
+    // column: the tier, the health and the phase moved into the settlement cell.
     // RE-AIMED (CURES AFTER 1, L12): the cell prints the tier by its label (`TIER_LABELS`, "Town"), not the stored key.
-    expect(text).toContain(TIER_LABELS.town);
-    expect(text).toContain('Saved');
+    const facts = container.querySelector('.lib-facts');
+    expect(facts.textContent.startsWith(TIER_LABELS.town)).toBe(true);
+    expect(facts.querySelector('[data-testid="health-pip"]').textContent.trim()).toBeTruthy();
+  });
+
+  test('a canon town says so under its name, and a question spans the one column', async () => {
+    const canon = { ...SAVE, campaignState: { phase: 'canon' } };
+    const { container } = await renderLedger(PHONE_WIDTH, { saves: [canon], deleteId: 's1' });
+    expect(container.querySelector('.lib-facts').textContent).toMatch(/^Town, \w+, Canon$/);
+    expect(container.querySelector('td.lib-under').colSpan).toBe(1);
+  });
+
+  test('between a phone and the full width: the presses in a column of their own, the facts still under the name', async () => {
+    for (const [width, showStatus] of [[601, true], [899, true], [601, false], [799, false]]) {
+      const { container } = await renderLedger(width, { showStatus });
+      expect(headsOf(container), String(width)).toEqual(['Settlement', 'Actions']);
+      expect(cellsOf(container), String(width)).toHaveLength(2);
+      expect(container.querySelector('.lib-facts').textContent, String(width)).toContain(TIER_LABELS.town);
+      expect(cellsOf(container)[1].contains(screen.getByRole('button', { name: 'Visit Hearthfell' })), String(width)).toBe(true);
+      cleanup();
+    }
   });
 
   test('nothing in the ledger pins a width the phone cannot hold', async () => {
-    const { container } = await renderLedger(true);
+    const { container } = await renderLedger(PHONE_WIDTH);
     const tooWide = [];
     for (const el of container.querySelectorAll('*')) {
       for (const prop of ['minWidth', 'width']) {
@@ -131,12 +152,15 @@ describe('the library ledger at phone width', () => {
     expect(container.querySelectorAll('*').length).toBeGreaterThan(20);
   });
 
-  test('above the breakpoint the ledger is the four-column table it always was', async () => {
-    const { container } = await renderLedger(false);
-    const heads = [...container.querySelectorAll('thead th')].map((th) => (th.textContent || '').trim());
-    expect(heads).toEqual(['Settlement', 'Size', 'Status', 'Health', 'Actions']);
-    const cells = [...container.querySelectorAll('[data-testid="settlement-card"] > td')];
-    expect(cells.length).toBe(heads.length);
-    expect(screen.getByRole('button', { name: /open/i })).toBeTruthy();
+  test('above the breakpoint the ledger is the table it always was, each fact in its column and none said twice', async () => {
+    for (const [width, showStatus] of [[800, false], [900, true], [1440, false], [1440, true]]) {
+      const { container } = await renderLedger(width, { showStatus });
+      expect(headsOf(container), String(width)).toEqual(['Settlement', 'Size', ...(showStatus ? ['Status'] : []), 'Health', 'Actions']);
+      expect(cellsOf(container), String(width)).toHaveLength(showStatus ? 5 : 4);
+      expect(container.querySelector('.lib-facts'), String(width)).toBeNull();
+      expect(cellsOf(container)[1].textContent, String(width)).toBe(TIER_LABELS.town);
+      expect(screen.getByRole('button', { name: 'Open Hearthfell' })).toBeTruthy();
+      cleanup();
+    }
   });
 });

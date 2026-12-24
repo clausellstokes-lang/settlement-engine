@@ -13,3 +13,6 @@ export function birthConfigWith(seeds) {
   const before = new Set(seeds);
   return (config, seed) => ({ ...birthConfig(config), ...(before.has(seed) ? { [FORTUNE_LAW_CONFIG_KEY]: SIZE_RELATIVE_FORTUNE_LAW_VERSION } : {}) });
 }
+
+/** The config of a birth under the law before, for a file that tests a reading only its settlements have. @param {any} config @returns {any} */
+export const birthConfigBefore = (config) => ({ ...birthConfig(config), [FORTUNE_LAW_CONFIG_KEY]: SIZE_RELATIVE_FORTUNE_LAW_VERSION });

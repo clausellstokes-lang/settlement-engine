@@ -46,6 +46,30 @@ describe('a hide moves with its own card alone', () => {
   });
 });
 
+describe('a save closes all it carries in one writing', () => {
+  it('the hides are those that each eye, closed one after another, would leave', async () => {
+    const [OWNER, TOWN] = ['00000000-0000-0000-0000-000000002285', '00000000-0000-0000-0000-000000022851'];
+    await db.query('insert into auth.users (id) values ($1) on conflict do nothing', [OWNER]);
+    await db.exec('grant select, insert, update on public.settlements to authenticated');
+    const houses = Array.from({ length: 60 }, (_, i) => house(`House ${i}`, `the ${i}`));
+    const before = town(POWERS, houses);
+    const after = town(POWERS.map((c) => (c === POWERS[1] ? { ...c, faction: 'New Guild' } : c)), houses.map((h, i) => (i % 3 ? h : house(`Hall ${i}`, `other ${i}`))));
+    const eyes = { p1: { revealDm: false, note: 1 }, $veil: { v: 1, mode: 'live', deltas: [
+      { address: at('institution', { name: 'Hall 3' }), hidden: false }, { address: 'tab:notes', hidden: true }, { address: at('faction', POWERS[1]), hidden: true },
+      ...houses.slice(0, 6).map((h) => ({ address: at('institution', h), hidden: true })), { address: at('institution', { name: 'Hall 0' }), hidden: true }] } };
+    await db.query("insert into public.settlements (id, user_id, name, tier, data, gallery_member_overrides) values ($1, $2, 'Ford', 'town', $3::jsonb, $4::jsonb)", [TOWN, OWNER, JSON.stringify(before), JSON.stringify(eyes)]);
+    const closed = eyes.$veil.deltas.filter((d) => d.hidden && d.address.startsWith('card:')).map((d) => d.address);
+    let one = eyes;
+    for (const a of await carried(before, after, closed)) one = (await db.query('select public._eye_after($1::jsonb, $2, true) as r', [JSON.stringify(one), a])).rows[0].r;
+    await db.exec(`set test.uid = '${OWNER}'; set role authenticated;`);
+    try { await db.query('update public.settlements set data = $2::jsonb where id = $1', [TOWN, JSON.stringify(after)]); } finally { await db.exec("reset role; set test.uid = '';"); }
+    const got = (await db.query('select gallery_member_overrides as r from public.settlements where id = $1', [TOWN])).rows[0].r;
+    const sorted = (ov) => ({ ...ov, $veil: { ...ov.$veil, deltas: [...ov.$veil.deltas].sort((a, b) => a.address.localeCompare(b.address)) } });
+    expect(sorted(got)).toEqual(sorted(one));
+    expect(got.$veil.deltas.filter((d) => d.hidden)).toHaveLength(9 + 20); // the nine that stood, the new name of the guild, the nineteen new halls not yet closed
+  });
+});
+
 /** Every key the world's own writers lay on a power's or a house's card, read from their code. */
 function writtenOnCards() {
   const espree = createRequire(import.meta.url)('espree');

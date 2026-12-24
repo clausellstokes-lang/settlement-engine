@@ -27,7 +27,7 @@ vi.mock('../../src/lib/settlementChanges.js', async (/** @type {any} */ importOr
 import ChangeLogTab from '../../src/components/changeLog/ChangeLogTab.jsx';
 import { tellEntry } from '../../src/components/changeLog/changeLogNews.js';
 import { cameAndWent } from '../../src/components/changeLog/changeFacts.js';
-import { sentenceText } from '../../src/components/changeLog/changeLogWords.js';
+import { CHRONICLE_WORDS, sentenceText } from '../../src/components/changeLog/changeLogWords.js';
 import { DossierEntityContext } from '../../src/components/dossier/DossierEntityContext.jsx';
 import { buildDossierEntityIndex } from '../../src/domain/dossier/entityLinks.js';
 import ChronicleTab from '../../src/components/new/tabs/ChronicleTab.jsx';
@@ -128,6 +128,17 @@ describe('the page', () => {
     await draw({ save: save() });
     await act(async () => { tellEntry('s', /** @type {any} */ (entry(at(6, 1, 1), [add('institution', 'Cooper')], { open: true, things: null }))); tellEntry('other', /** @type {any} */ (entry(at(6, 1, 2), [add('institution', 'Tanner')]))); });
     expect(said().slice(0, 2)).toEqual(['Added Cooper.', 'Changed Ada Kern.']);
+  });
+  it('until its pages have been read an entry says that its details are not there yet, and has no "Show"; once they are read the words go', async () => {
+    await draw({ save: save() }, []);
+    const head = entry(at(6, 1, 1), [add('institution', 'Cooper')], { open: true, things: null });
+    await act(async () => { tellEntry('s', /** @type {any} */ (head)); });
+    expect(screen.getByText(CHRONICLE_WORDS.notYet)).toBeTruthy();
+    expect(screen.queryByRole('button', { name: CHRONICLE_WORDS.show })).toBeNull();
+    const { open: _open, ...full } = head;
+    await act(async () => { tellEntry('s', /** @type {any} */ ({ ...full, more: { changed: [{ page: 'economics', n: 2 }] }, things: [{ op: 'change', page: 'economics', name: 'Exports', lines: [{ label: 'Income', was: 'High', now: 'Low' }] }] })); });
+    expect(screen.queryByText(CHRONICLE_WORDS.notYet)).toBeNull();
+    expect(screen.getByRole('button', { name: CHRONICLE_WORDS.show })).toBeTruthy();
   });
   it('text is printed as text', async () => {
     await draw({ save: save() }, [entry(at(2, 1, 1), [add('person', '<img src=x>')], { own: [{ label: '<b>x</b>', now: '<img src=y>', op: 'add' }] })]);

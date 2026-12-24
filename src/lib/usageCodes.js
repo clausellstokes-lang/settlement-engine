@@ -90,6 +90,13 @@ export const USAGE_CODES = Object.freeze({
     },
     sharing: { name: 'Sharing', acts: { private_link: 'Made a private link', public_link: 'Shared in the Gallery', updated: 'Updated the shared page', new_link: 'New link', stopped: 'Stop sharing' } },
     gallery: { name: 'Gallery', acts: { search: 'Searched', sort: 'Sorted', filter: 'Filtered', open: 'Opened a settlement', import: 'Imported a settlement' } },
+    library: {
+      name: 'Library',
+      acts: {
+        visit: 'Visit', picture: 'Opened by the picture or the name', delete: 'Delete', delete_kept: 'Kept after all',
+        search: 'Searched', sort: 'Sorted', filter: 'Filtered', several: 'Chose several', move: 'Moved to a campaign or folder',
+      },
+    },
     forge_form: {
       name: 'Forge form',
       acts: { name_rolled: 'Regenerate name', change: 'Changed a choice', basic: 'Basic', advanced: 'Advanced' },

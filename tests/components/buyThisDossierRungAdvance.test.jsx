@@ -28,7 +28,8 @@ const { storeRef, saveMock } = vi.hoisted(() => ({
 // behaviour, so it runs with the control shown; nothing here is loosened.
 vi.mock('../../src/config/buyThisDossier.js', () => ({ BUY_THIS_DOSSIER_ON: true }));
 vi.mock('../../src/store/index.js', () => ({
-  useStore: (selector) => selector(storeRef.current),
+  // the save tells the Chronicle through the store's own reader, as the store answers it
+  useStore: Object.assign((selector) => selector(storeRef.current), { getState: () => storeRef.current }),
 }));
 vi.mock('../../src/lib/supabase.js', () => ({ isConfigured: true }));
 // Dynamic import target of runSaveFirst — intercept so no network is touched.

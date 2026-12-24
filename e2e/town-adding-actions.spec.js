@@ -35,7 +35,7 @@ async function actions(page) {
   const more = page.locator('.lk-dr-row__more');
   if (await more.isVisible()) {
     if (!(await more.evaluate((d) => d.open))) await more.locator('summary').click();
-    return more.locator('.lk-dr-row__menu');
+    return page.locator('.lk-dr-row__menu'); // RE-AIMED (2026-12-24): under the row in the page's flow, no longer inside its press
   }
   return page.locator('aside.lk-dr .lk-dr__actions');
 }

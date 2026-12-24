@@ -194,6 +194,7 @@ function workedAnew(settlement, roster, opts = {}) {
       ctx.generationRepairs = copy(Array.isArray(receipt.repairs) ? receipt.repairs : []);
     }
     if (ROSTER_STEPS.includes(name)) ctx.institutions = copy(roster);
+    if (name === SEAT_STEP) ctx._housesAreTheRecords = true; // the government a change brings about swaps no house of the settlement
     if (name === SEAT_STEP && opts.holdSeat && ruledByTheGrid(config)) holdTheSeat(ctx, opts.holdSeat, !!opts.crisisDrop);
   };
   const options = { seed: streamRoot(settlement) ?? 'town-edit', customContent: {}, pins, onStep: hold, ...(opts.unweighed === true ? { unweighed: true } : {}) };

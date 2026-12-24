@@ -49,7 +49,7 @@ const MENUS = [
   ['a house\'s name, whose press opens the house\'s page', '[data-institution-link]:not([aria-expanded]):not([aria-haspopup])'],
 ];
 /** THE BOOKMARK, the owner's one exception: its box on a desk, its row and the row's "Actions" on a tablet. */
-const BOOKMARK = '.lk-dr, .lk-dr-row__more';
+const BOOKMARK = '.lk-dr, .lk-dr-row__more, .lk-dr-row__menu';
 /** THE RUMOURS TAB'S TWO FOLDS are opened on a lane of their own; this row reads the tab's own source and is gone with them. */
 const RUMOURS_WAITS = readFileSync(join(process.cwd(), 'src/components/new/tabs/RumorsTab.jsx'), 'utf8').includes('<Fold summary="DM truth">');
 

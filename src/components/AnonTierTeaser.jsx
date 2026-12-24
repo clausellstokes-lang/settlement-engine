@@ -31,7 +31,7 @@ import { chromeFontSize } from '../design/proseScale.js';
 // THE DOORS (lib/underDevelopment.js, the owner's order of 2026-12-06): a bullet that sells a
 // closed thing wears the two words beside it while its door is closed.
 import UnderDevelopmentMark from './UnderDevelopmentMark.jsx';
-import { closedDoorsOf } from './pricing/closedLines.js';
+import { lineMarkOf } from './pricing/closedLines.js';
 import AvailableAtLaunchMark from './pricing/AvailableAtLaunchMark.jsx';
 
 export default function AnonTierTeaser() {
@@ -114,7 +114,7 @@ export default function AnonTierTeaser() {
                 {features.map((f, i) => (
                   <li key={i} style={{ fontSize: FS['14'], color: BODY, lineHeight: 1.4, marginBottom: 4 }}>
                     {f}
-                    {closedDoorsOf(f) && <UnderDevelopmentMark doors={closedDoorsOf(f)} />}
+                    {lineMarkOf(f) && <UnderDevelopmentMark {...lineMarkOf(f)} />}
                   </li>
                 ))}
               </ul>

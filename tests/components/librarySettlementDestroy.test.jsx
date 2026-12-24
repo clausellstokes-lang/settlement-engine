@@ -24,6 +24,11 @@
  *      `status === 'destroyed'` derivation that hides the affordance, and a
  *      standing row is untouched. Without this the promise was copy with no
  *      surface behind it (the state the fold-scope review found).
+ *
+ * RE-AIMED (the owner, 2026-12-24: "The problem with action is that it creates a box"): the row's
+ * menu is gone and the affordance is a press of the line itself. It follows the switch of its
+ * sister "Canonize" (config/bookmarkLines.js :: CANONIZE_LINE_SHOWN), closed for release: this file
+ * reads the row with the switch open, and one case holds that closed no row offers the act.
  */
 
 import { afterEach, beforeAll, beforeEach, describe, expect, test, vi } from 'vitest';
@@ -31,6 +36,10 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 
 vi.mock('../../src/lib/saves.js', () => ({
   saves: { update: vi.fn(() => Promise.resolve()), isConfigured: false },
+}));
+const SWITCH = vi.hoisted(() => ({ canonize: true }));
+vi.mock('../../src/config/bookmarkLines.js', () => ({
+  get CANONIZE_LINE_SHOWN() { return SWITCH.canonize; }, FULL_EDITOR_LINE_SHOWN: false, NEW_CAMPAIGN_SHOWN: false,
 }));
 
 import { SettlementCard } from '../../src/components/settlements/SettlementCard.jsx';
@@ -51,8 +60,6 @@ const baseProps = {
   deleteId: null,
   setDeleteId: vi.fn(),
   deleteConfirmed: vi.fn(),
-  campaigns: [],
-  addToCampaign: vi.fn(),
   removeFromCampaign: vi.fn(),
   onCanonize: vi.fn(),
   currentCampaignId: null,
@@ -75,9 +82,7 @@ function seedStore(save) {
   useStore.setState({ savedSettlements: save ? [structuredClone(save)] : [] });
 }
 
-const openMenu = () => fireEvent.click(screen.getByRole('button', { name: /^Actions for / }));
-
-beforeEach(() => { seedStore(null); });
+beforeEach(() => { seedStore(null); SWITCH.canonize = true; });
 afterEach(() => { cleanup(); seedStore(null); });
 
 describe('the destruction affordance appears only where the act is coherent', () => {
@@ -85,16 +90,23 @@ describe('the destruction affordance appears only where the act is coherent', ()
     const save = canonSave();
     seedStore(save);
     render(<SettlementCard s={save} {...baseProps} />);
-    openMenu();
-    expect(screen.getByRole('button', { name: /Record its destruction/ })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Record its destruction: The Doomed Save' })).toBeTruthy();
+  });
+
+  test('with its switch closed, as this build has it, no row offers it', () => {
+    SWITCH.canonize = false;
+    const save = canonSave();
+    seedStore(save);
+    render(<SettlementCard s={save} {...baseProps} />);
+    expect(screen.getByRole('button', { name: 'Visit The Doomed Save' }), 'the line stands').toBeTruthy();
+    expect(screen.queryByRole('button', { name: /Record its destruction/ })).toBeNull();
   });
 
   test('a draft does not (the act would open a canon timeline behind the GM)', () => {
     const save = canonSave({ campaignState: { phase: 'draft', eventLog: [] } });
     seedStore(save);
-    // RE-AIMED (CURES AFTER 15, C8 (a), the chair's ruling of 09:01 UTC on 2026-12-19: a card's menu that would hold no line draws no "Actions" control): this draft card had no campaign line, so its menu was empty; it is now one that may make a campaign (its menu holds "New campaign"), and every assertion stands as before.
-    render(<SettlementCard s={save} {...baseProps} canManageCampaigns />);
-    openMenu();
+    render(<SettlementCard s={save} {...baseProps} />);
+    expect(screen.getByRole('button', { name: 'Canonize The Doomed Save' }), 'its sister stands, so the switch is open').toBeTruthy();
     expect(screen.queryByRole('button', { name: /Record its destruction/ })).toBeNull();
   });
 
@@ -103,7 +115,7 @@ describe('the destruction affordance appears only where the act is coherent', ()
     save.settlement.status = 'destroyed';
     seedStore(save);
     render(<SettlementCard s={save} {...baseProps} />);
-    openMenu();
+    expect(screen.getByRole('button', { name: 'Visit The Doomed Save' }), 'the line stands').toBeTruthy();
     expect(screen.queryByRole('button', { name: /Record its destruction/ })).toBeNull();
   });
 });
@@ -137,7 +149,6 @@ describe('the library row carries the mark the confirm sentence promises', () =>
     const save = canonSave();
     seedStore(save);
     const { rerender } = render(<SettlementCard s={save} {...baseProps} />);
-    openMenu();
     fireEvent.click(screen.getByRole('button', { name: /Record its destruction/ }));
     await waitFor(() => screen.getByRole('button', { name: 'Record the destruction' }));
     fireEvent.change(screen.getByLabelText('Type its exact name'), { target: { value: 'Ashford' } });
@@ -149,7 +160,6 @@ describe('the library row carries the mark the confirm sentence promises', () =>
     expect(phaseCell().textContent).toBe('CanonDestroyed');
     // Same derivation, same repaint: the affordance is gone in the very render
     // that gained the mark.
-    openMenu();
     expect(screen.queryByRole('button', { name: /Record its destruction/ })).toBeNull();
   });
 });
@@ -157,7 +167,6 @@ describe('the library row carries the mark the confirm sentence promises', () =>
 describe('the control drives the real confirm-gated action', () => {
   async function openConfirm(save) {
     render(<SettlementCard s={save} {...baseProps} />);
-    openMenu();
     fireEvent.click(screen.getByRole('button', { name: /Record its destruction/ }));
     return waitFor(() => screen.getByRole('button', { name: 'Record the destruction' }));
   }

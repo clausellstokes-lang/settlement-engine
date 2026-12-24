@@ -52,7 +52,7 @@ async function seat(page, name) {
   await page.goto('/settlements');
   await page.waitForFunction(() => !document.querySelector('[data-sf-route-loading]'));
   await expect(page.getByRole('heading', { name: 'Library', exact: true })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Collapse campaign' })).toBeVisible();
+  await expect(page.getByRole('button', { name: `Collapse ${name}`, exact: true })).toBeVisible(); // RE-AIMED (2026-12-24): the fold names its campaign
 }
 
 /** The head's lines (its drawn children grouped by vertical overlap), its controls' boxes, the name's broken words. */
@@ -60,7 +60,7 @@ async function measureHead(page, name) {
   return page.evaluate((folderName) => {
     // The head is the row that holds the fold: since LIBRARY SHEET 1's row (L9) the fold stands in a span of its own at
     // the head's right end, so the head is the nearest div above the fold, not the fold's own parent.
-    const head = document.querySelector('button[aria-label="Collapse campaign"]').closest('div');
+    const head = [...document.querySelectorAll('button')].find((b) => b.getAttribute('aria-label') === `Collapse ${folderName}`).closest('div');
     const kids = [...head.children].map((el) => el.getBoundingClientRect()).filter((r) => r.height > 0)
       .sort((a, b) => a.top - b.top);
     const lines = [];

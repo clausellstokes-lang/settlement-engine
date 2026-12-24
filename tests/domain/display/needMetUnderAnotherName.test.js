@@ -10,15 +10,19 @@
 import { beforeAll, describe, expect, test } from 'vitest';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
+import { birthConfigWith } from '../../helpers/bornUnderLawBefore.js';
 import { DEFAULT_CONFIG } from '../../../src/store/configSlice.js';
 import { configOf } from '../../components/pageCensusWalk.shared.mjs';
 import { importsAsPrinted, needMetBy } from '../../../src/domain/display/tradeListDisplay.js';
+
+/** The settlements of the law before (2026-12-24): each was picked for a line that the new law tells of other settlements. */
+const bornWith = birthConfigWith(['r2r-village-20']);
 
 /** The census's shape. @param {string} seed */
 const birthCensus = (seed) => {
   const parts = seed.split('-');
   const size = parts.at(-2); const crisis = seed.startsWith('r2s-') ? parts.slice(1, -2).join('-') : null;
-  return generateSettlementPipeline(configOf({ size, crisis }, DEFAULT_CONFIG, birthConfig), null, { seed, customContent: {} });
+  return generateSettlementPipeline(configOf({ size, crisis }, DEFAULT_CONFIG, (/** @type {any} */ config) => bornWith(config, seed)), null, { seed, customContent: {} });
 };
 
 describe('a need an import meets under another name is not a need left unmet (item 4(b))', () => {

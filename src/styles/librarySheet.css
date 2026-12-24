@@ -7,12 +7,100 @@
    (src/styles/siteGrammar.css, `.sg` and `.sg-sheet`): one paper with the blotched edge, no box of its own.
    Imported by src/components/SettlementsPanel.jsx alone, so it arrives with the Library's chunk.
 
-   This sheet holds only what the grammar's root would otherwise change under the shelf: the register keeps today's
-   type (the house's sans at its own sizes, which every row sets inline), so the root's reading face is not inherited
-   by the rows. Nothing rounded, no shadow, no colour but a token, no !important. */
+   This sheet holds what the grammar's root would otherwise change under the shelf (the register keeps the house's sans,
+   so the root's reading face is not inherited by the rows) and the form of the register's lines. Nothing rounded, no
+   shadow, no colour but a token, no !important. */
 
 .sg.lib-sheet {
   font-family: 'Nunito', system-ui, sans-serif;
   font-size: 14px;
   line-height: 1.4;
+}
+
+/* THE REGISTER AND ITS LINES (settlements/SettlementCard.jsx, one <tr> to a settlement; which columns stand at which width is
+   settlements/ledgerColumns.js). On the paper, parted by a rule of ink, no ground and no frame. The picture stands at the
+   sheet's left edge, under the title and the search; the presses end at its right one; everything between is centred on the
+   picture, so a line reads as one calm row. */
+.sg .lib-table { width: 100%; border-collapse: collapse; }
+.sg .lib-table td { padding: var(--space-3) 0 var(--space-3) var(--space-5); border-top: 1px solid var(--oc-ink-hairline); vertical-align: middle; }
+.sg .lib-table th { padding: 0 0 var(--space-2) var(--space-5); text-align: left; vertical-align: bottom; white-space: nowrap;
+  font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--oc-ink-secondary); } /* the grammar's label voice */
+.sg .lib-table th:first-child, .sg .lib-table td:first-child { padding-left: 0; }
+.sg .lib-table .lib-heads--unseen th { padding: 0; line-height: 0; }
+.sg .lib-table td.lib-under { padding: 0 0 var(--space-3); border-top: 0; } /* a question or an error, right under its line */
+
+.sg .lib-line { display: flex; align-items: center; gap: var(--space-4); }
+.sg .lib-plate, .sg .lib-nopicture { flex: none; }
+.sg .lib-plate .sg-plate-ring { padding: 0; } /* the picture alone, as on the Gallery's cards */
+.sg .lib-nopicture { display: flex; align-items: center; justify-content: center; }
+.sg .lib-words { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
+.sg .lib-when { white-space: nowrap; }
+.sg .lib-words h3 { margin: 0; line-height: 1.25; overflow-wrap: anywhere; text-wrap: balance; }
+
+/* the columns take no more than their words need, and the same room in every register of the page, so that the sizes, the
+   healths and the presses of a campaign's folder stand under those of the unassigned */
+.sg .lib-table td.lib-size, .sg .lib-table td.lib-status, .sg .lib-table td.lib-health, .sg .lib-table td.lib-actcell { width: 1%; white-space: nowrap; }
+.sg .lib-size > span { display: inline-block; min-width: 68px; }
+.sg .lib-health > span { min-width: 74px; }
+
+/* THE PRESSES at the line's right end: "Visit" and "Delete" of one size, side by side, and what else a line has (a frozen one its
+   reactivation and its PDF, one in a campaign's folder the way out of it) before them. In one row where the sheet has its full
+   width; under it, or where the line has no room for it, that row stands above the pair, far enough from it that two blots never meet. */
+.sg .lib-acts { display: flex; justify-content: flex-end; align-items: center; gap: var(--space-4); }
+.sg .lib-acts__row { display: flex; align-items: center; gap: var(--space-4); }
+.sg .lib-acts__row > .sf-btn { min-width: 72px; }
+.sg .lib-acts--many { flex-direction: column; align-items: flex-end; }
+@media (max-width: 1100px) { .sg .lib-acts { flex-direction: column; align-items: flex-end; } }
+
+/* A TABLET: the columns take only what their words need and the gaps close up a little, so that a long name keeps its one line. */
+@media (max-width: 1000px) {
+  .sg .lib-table td, .sg .lib-table th { padding-left: 14px; }
+  .sg .lib-size > span, .sg .lib-health > span { min-width: 0; }
+  .sg .lib-acts__row { gap: var(--space-3); }
+  .sg .lib-acts__row--changes { flex-wrap: wrap; justify-content: flex-end; }
+  .sg .lib-acts__row > .sf-btn { min-width: 62px; }
+}
+
+.sg .lib-flush { margin-left: -9px; } /* a press drawn as words stands with its words on the edge of the lines it belongs to */
+.sg .lib-flush--end { margin-right: -9px; }
+
+/* THE SELECT BAR, on the paper: how many are chosen and what can be done with them, in one row that wraps, the two that end it
+   at its right end. */
+.sg .lib-bulk { display: flex; flex-direction: column; gap: var(--space-5); margin-bottom: var(--space-5); }
+.sg .lib-bulk__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); }
+.sg .lib-bulk__count { min-width: 80px; font-size: 14px; font-weight: 700; color: var(--oc-ink-strong); }
+.sg .lib-bulk__end { display: inline-flex; align-items: center; gap: var(--space-4); margin-left: auto; }
+.sg .lib-bulk__end > .sf-btn { min-width: 72px; }
+
+/* WHAT A PRESS UNFOLDS (hooks/useUnfold.js): the campaigns to add to, a campaign's books. A row of presses beneath it, in the
+   page's flow, no ground and no frame. */
+.sg .lib-unfold { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-4) var(--space-6); padding: var(--space-4) 0; }
+.sg .lib-bulk .lib-unfold { gap: var(--space-4) var(--space-5); padding: 0; }
+.sg .lib-unfold__item { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.sg .lib-unfold__line { margin: 0; font-size: 14px; color: var(--oc-ink-secondary); }
+.sg .lib-unfold__item > .lib-unfold__line { padding-left: 9px; } /* under the words of its press, which start 9 px inside their blot */
+
+/* THE GROUPS OF THE LIBRARY: a campaign by its name, and the settlements in none. One voice, a step above the names in them. */
+.sg .lib-group { margin: 0; font-family: 'Lora', Georgia, serif; font-size: 20px; line-height: 1.25; font-weight: 700; color: var(--oc-ink-deepest); overflow-wrap: anywhere; }
+.sg .lib-group--alone { margin-bottom: var(--space-4); }
+.sg .lib-count { margin-right: var(--space-2); font-size: 14px; color: var(--oc-ink-body); white-space: nowrap; } /* how many settlements a campaign holds */
+.sg .lib-table--infolder tbody > tr:first-child > td { border-top: 0; } /* the folder's own head closes with the hairline */
+
+/* in "Select" the mark stands before the picture */
+.sg .lib-table td.lib-tally { width: 1%; white-space: nowrap; }
+.sg .lib-table td.lib-tally + td { padding-left: var(--space-2); }
+
+/* the date keeps its one line wherever there is room for it; on a tablet, in a folder's line in "Select", there may be none */
+@media (min-width: 601px) and (max-width: 1000px) { .sg .lib-when { white-space: normal; } }
+
+/* A PHONE: the picture at the left, the words right of it from its head down, the two presses under the words. */
+@media (max-width: 600px) {
+  .sg .lib-table td { padding-top: var(--space-4); padding-bottom: var(--space-4); }
+  .sg .lib-line { align-items: flex-start; gap: var(--space-3); }
+  .sg .lib-table td.lib-tally { vertical-align: top; }
+  .sg .lib-tally label { min-height: 78px; } /* the picture's height: the mark beside its middle, and a place a finger finds */
+  .sg .lib-words h3 { font-size: 17px; } /* one step under the desk's 18, so that a name of twenty letters keeps its one line beside the picture */
+  .sg .lib-acts { flex-flow: row wrap; justify-content: flex-start; margin-top: var(--space-3); }
+  .sg .lib-acts__row { display: contents; } /* every press of the line in one row that wraps */
+  .sg .lib-acts__row > .sf-btn { min-width: 76px; }
 }

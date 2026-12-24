@@ -3,9 +3,11 @@
  * the page may read it at once; what opens a version stands in layVersion.js.
  *
  * @typedef {{ aiSettlement: any, aiDailyLife: any, narrativeMode: string, narrativeGeneratedAt: any, narrativeSourceFingerprint: any }} Narration
- * @typedef {{ settlement: any, dossierEdits: any[], aiData: Narration | null, name: string, tier: string | null, closed: string[] | null }} Whole
- *   as the past page draws it (components/dossier/PastDossier.jsx). `aiData` null: it held no narration. `closed`: the cards closed to readers
- *   then; null where that is not known
+ * @typedef {{ settlement: any, dossierEdits: any[], aiData: Narration | null, name: string, tier: string | null, closed: string[] | null,
+ *   closings: number | null, eyes: any, over?: any }} Whole
+ *   as the past page draws it (components/dossier/PastDossier.jsx). `aiData` null: it held no narration. What was
+ *   hidden from readers is the server's own word and goes back to it as it came: `closed`, the addresses closed then; `closings`, the number of the last
+ *   hide by then; `eyes`, the list of hides itself; each null where that is not known. `over`: the list that must still stand for `eyes` to be laid
  */
 
 /** The record's own keys that are never taken from another state: which settlement it is, and the ties whose other half stands elsewhere. */

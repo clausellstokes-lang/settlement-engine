@@ -166,12 +166,12 @@ describe('item 7 · the merchant guilds\' sentence prints only where a power nam
     return JSON.stringify(factions);
   };
   test('beside the Merchant Guilds it prints', () => {
-    expect(nobles('Merchant Guilds')).toMatch(/The merchant guilds now have more say/);
+    expect(nobles('Merchant Guilds')).toMatch(/The merchants now have more say/);
   });
   test('beside the Grand Merchant Oligarchy, the Merchant Council and the Merchant Princes it never prints', () => {
     expectNoSeedFailures(collectSeedFailures(['Grand Merchant Oligarchy', 'Merchant Council', 'Merchant Princes'], (rival) => {
       // the anchor: the money's sentence the same standing prints beside every rival
-      expectAbsentWithAnchor(nobles(rival), 'The merchant guilds now have more say', 'the noble families keep their titles, their land and their precedence, but the money has moved.', rival);
+      expectAbsentWithAnchor(nobles(rival), 'The merchants now have more say', 'the noble families keep their titles, their land and their precedence, but the money has moved.', rival);
     }), 'beside every other merchant power it never prints');
   });
 });

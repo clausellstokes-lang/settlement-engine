@@ -105,7 +105,13 @@ export default function HomeLanding({ isMobile, signedIn, onNavigate, onSignIn }
           // the two chromes at every phone height. The `.sf-landing-hero` 86vh rule in
           // index.css stays: an inline min-height wins over it, and it is still the
           // pre-hydration floor the eager sheet paints with.
-          minHeight: `calc(100vh - ${FOOTER_INSET} - ${BOTTOM_NAV_H})`,
+          //
+          // ON A PHONE THE PAINTING REACHES THE FOOT (2026-12-24): the page itself is never shorter
+          // than the window (`.app-route-main`), and with nothing below the hero its last 45 px, the
+          // bar's own height, stood bare between the painting and the foot. So there the hero is the
+          // whole window high and keeps the bar's height as room beneath its words, which stand
+          // where they stood: in the middle, between the header and the bar.
+          minHeight: isMobile ? '100vh' : `calc(100vh - ${FOOTER_INSET} - ${BOTTOM_NAV_H})`,
           // Lift the hero above the fixed film backdrop (zIndex 0, mounted in the
           // lazy below-fold): the hero owns its own eager still-0 paint (LCP), the
           // backdrop only shows through the transparent travel legs below.
@@ -113,7 +119,7 @@ export default function HomeLanding({ isMobile, signedIn, onNavigate, onSignIn }
           display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
           textAlign: 'center',
           paddingTop: `calc(${isMobile ? SP.xxl * 2 : 72}px + ${HEADER_H})`, paddingRight: `${isMobile ? SP.lg : 24}px`,
-          paddingBottom: `${isMobile ? SP.xxl : 48}px`, paddingLeft: `${isMobile ? SP.lg : 24}px`,
+          paddingBottom: isMobile ? `calc(${SP.xxl}px + ${BOTTOM_NAV_H})` : '48px', paddingLeft: `${isMobile ? SP.lg : 24}px`,
         }}
       >
         <div style={{ maxWidth: 880, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>

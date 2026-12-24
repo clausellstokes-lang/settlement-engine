@@ -5,13 +5,14 @@
  * CLOSED, the line is drawn nowhere in the bookmark's box nor in its docked row; OPENED, it is drawn as before, to the letter.
  * (A1) "Canonize for Campaign" (`detail.canonizeCta`). (A2) the paid editor's line "Full editor", for an account that may use the
  * paid editor and for one that may not, while "Stop Editing" is drawn whenever the paid editor's mode is on.
+ * The file's third switch, the Library's "New campaign", and every sentence that follows it: tests/ui/newCampaignSwitch.test.jsx.
  */
 import React from 'react';
 import { describe, it, expect, afterEach, beforeAll, vi } from 'vitest';
 import { render, cleanup, fireEvent, screen } from '@testing-library/react';
 const BL = vi.hoisted(() => ({ canonize: false, fullEditor: false }));
 vi.mock('../../src/config/bookmarkLines.js', () => ({
-  get CANONIZE_LINE_SHOWN() { return BL.canonize; }, get FULL_EDITOR_LINE_SHOWN() { return BL.fullEditor; },
+  get CANONIZE_LINE_SHOWN() { return BL.canonize; }, get FULL_EDITOR_LINE_SHOWN() { return BL.fullEditor; }, NEW_CAMPAIGN_SHOWN: false,
 }));
 import { useStore } from '../../src/store/index.js';
 import DossierRail from '../../src/components/organic/DossierRail.jsx';
@@ -46,10 +47,10 @@ function rail({ canEdit }) {
 }
 
 describe('the bookmark\'s two switches', () => {
-  it('both are closed in the code as it ships', async () => {
+  it('both are closed in the code as it ships, and so is the Library\'s', async () => {
     const real = await vi.importActual('../../src/config/bookmarkLines.js');
-    expect({ ...real }).toEqual({ CANONIZE_LINE_SHOWN: false, FULL_EDITOR_LINE_SHOWN: false });
-    expect(Object.keys(SWITCHES).sort()).toEqual(['CANONIZE_LINE_SHOWN', 'FULL_EDITOR_LINE_SHOWN']);
+    expect({ ...real }).toEqual({ CANONIZE_LINE_SHOWN: false, FULL_EDITOR_LINE_SHOWN: false, NEW_CAMPAIGN_SHOWN: false });
+    expect(Object.keys(SWITCHES).sort()).toEqual(['CANONIZE_LINE_SHOWN', 'FULL_EDITOR_LINE_SHOWN', 'NEW_CAMPAIGN_SHOWN']);
   });
 
   it('(A1) "Canonize for Campaign": closed, drawn in neither the box nor the docked row; opened, drawn first in both, as before', () => {
@@ -109,55 +110,41 @@ describe('the bookmark\'s two switches', () => {
     }
   });
 
-  it('(A1b) the Library card\'s menu line "Canonize": closed, not drawn; opened, drawn and pressed as before; a canon town as before', () => {
-    const props = { allModifiers: new Map(), onView: vi.fn(), deleteId: null, setDeleteId: vi.fn(), deleteConfirmed: vi.fn(), campaigns: [],
-      addToCampaign: vi.fn(), removeFromCampaign: vi.fn(), currentCampaignId: null };
+  // RE-AIMED (the owner, 2026-12-24: "The problem with action is that it creates a box", "change action to visit"): the line's menu
+  // is gone and what it held of a settlement's standing are presses of the line itself. "Canonize" follows this switch as it did; so
+  // does "Record its destruction", its sister; the canon mark the menu repeated is the Status column's own word.
+  it('(A1b) the Library line\'s "Canonize" and "Record its destruction": closed, not drawn; opened, drawn before "Visit" and pressed; the canon mark either way', async () => {
+    const props = { allModifiers: new Map(), onView: vi.fn(), deleteId: null, setDeleteId: vi.fn(), deleteConfirmed: vi.fn(),
+      removeFromCampaign: vi.fn(), currentCampaignId: null };
     const save = (phase) => ({ id: `s-${phase}`, name: 'Greenhollow', tier: 'town', timestamp: Date.now(), campaignState: { phase },
       settlement: { economicState: { prosperity: 'Comfortable' }, config: { monsterThreat: 'safe', tradeRouteAccess: 'road' },
         powerStructure: { factions: [{ faction: 'Council', power: 100 }] } } });
-    // RE-AIMED (CURES AFTER 15, C8 (a), the chair's ruling of 09:01 UTC on 2026-12-19): a card's menu that would hold no line draws
-    // no "Actions" control. This helper pressed the control on every card; it now answers null where none is drawn. Before, the
-    // closed switch's draft (no campaign line) opened an empty menu, and the last comparison was made on that card; it is now made
-    // on a draft that may make a campaign (its menu holds "New campaign" either way).
-    const menu = (s, onCanonize, more = {}) => {
-      render(<SettlementCard s={s} {...props} {...more} onCanonize={onCanonize} />);
-      const press = screen.queryByRole('button', { name: /^Actions for / });
-      if (!press) return null;
-      fireEvent.click(press);
-      return [...document.querySelectorAll('[role="menu"] button, [role="menu"] > div')].map((e) => e.textContent.trim());
+    const presses = (s, onCanonize) => {
+      const { container } = render(<table><tbody><SettlementCard s={s} {...props} onCanonize={onCanonize} /></tbody></table>);
+      expect(container.querySelector('[role="menu"]'), 'no menu on a line').toBeNull();
+      return [...container.querySelectorAll('[data-card-actions] button')].map((b) => b.textContent.trim());
     };
     for (const open of [false, true]) {
       BL.canonize = open;
       const onCanonize = vi.fn();
-      const lines = menu(save('draft'), onCanonize);
-      if (!open) expect(lines, 'a draft, switch closed, no campaign line: no "Actions" control').toBeNull();
-      else {
-        expect(document.querySelector('[role="menu"]'), 'anchored: the menu is open').not.toBeNull();
-        expect(lines.includes('Canonize'), `a draft, switch ${open}`).toBe(open);
-      }
-      if (open) { fireEvent.click(screen.getByText('Canonize', { selector: 'button' })); expect(onCanonize).toHaveBeenCalledTimes(1); }
+      expect(presses(save('draft'), onCanonize), `a draft, switch ${open}`).toEqual([...(open ? ['Canonize'] : []), 'Visit', 'Delete']);
+      if (open) { fireEvent.click(screen.getByRole('button', { name: 'Canonize Greenhollow' })); expect(onCanonize).toHaveBeenCalledTimes(1); }
       cleanup();
-      const canon = menu(save('canon'), vi.fn());
-      // RE-AIMED to the ruled line (row 118 of the apple pass, ruled by the chair at 12:18 UTC on 2026-12-19)
-      expect(canon.some((w) => /Canon: names locked/.test(w)), `a canon town keeps its mark, switch ${open}`).toBe(true);
-      expect(canon.includes('Canonize')).toBe(false);
+      expect(presses(save('canon'), vi.fn()), `a canon town, switch ${open}`).toEqual([...(open ? ['Record its destruction'] : []), 'Visit', 'Delete']);
+      expect(document.querySelector('.lib-status').textContent, `a canon town keeps its mark, switch ${open}`).toBe('Canon');
+      if (open) {
+        fireEvent.click(screen.getByRole('button', { name: 'Record its destruction: Greenhollow' }));
+        expect(await screen.findByRole('button', { name: 'Record the destruction' }), 'it opens the name to type, and records nothing yet').toBeTruthy();
+      }
       cleanup();
     }
-    BL.canonize = false;
-    const closed = menu(save('draft'), vi.fn(), { canManageCampaigns: true });
-    cleanup();
-    BL.canonize = true;
-    // RE-AIMED (the second pass, sheet 8, row 800): a line stands only between two groups, so the open switch adds the
-    // one line between "Canonize" and "New campaign" (the empty entry) and the closed menu has none.
-    expect(closed).toEqual(['New campaign']);
-    expect(menu(save('draft'), vi.fn(), { canManageCampaigns: true }), 'nothing else of the menu moves').toEqual(['Canonize', '', ...closed]);
   });
 
   it('(A1), in the Library\'s Select bar (MEND 2 (H)): closed, no "Canonize"; opened, drawn after "Add to campaign", as before', () => {
     const bulk = { selectedIds: new Set(['a', 'b']), addToCampaignBulk: vi.fn(), canonizeBulk: vi.fn(), exportBulk: vi.fn(),
       setDeleteConfirm: vi.fn(), clear: vi.fn(), confirmDelete: vi.fn(), deleteConfirm: false, exportError: null };
     const words = () => { render(<BulkActionBar bulk={bulk} campaigns={[{ id: 'c1', name: 'Ravens' }]} canManageCampaigns />);
-      const out = screen.getAllByRole('button').map((b) => (b.textContent || '').trim()); cleanup(); return out; };
+      const out = screen.getAllByRole('button').map((b) => (b.textContent || '').replace(/[▴▾]/, '').trim()); cleanup(); return out; };
     const closed = words();
     expect(closed, 'anchored: the bar\'s own acts are read').toEqual(expect.arrayContaining(['Add to campaign', 'Delete', 'Done']));
     expect(closed).not.toContain('Canonize'); // anchored: the same words are found to hold the bar's own acts on the line above

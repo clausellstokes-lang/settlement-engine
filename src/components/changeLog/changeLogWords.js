@@ -24,6 +24,8 @@ export const CHRONICLE_WORDS = Object.freeze({
   show: 'Show', hide: 'Hide',
   was: 'Before', now: 'Now', added: 'Added', removed: 'Removed',
   alsoAdded: 'Also added', alsoRemoved: 'Also removed', alsoChanged: 'Also changed',
+  // the pages are read after the change, and by the browser it was made in: until then the entry holds its own lines alone
+  notYet: 'The full details haven\u2019t been added yet.',
   all: 'All',
 });
 /** The choice's words for each kind. */

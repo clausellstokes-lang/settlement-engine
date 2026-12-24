@@ -179,12 +179,14 @@ test('on a phone a part with nothing in it is not drawn, and an empty title is t
   expect(labels()).toEqual(['Who can see this', 'Hide all secrets', 'Gallery title', 'Summary', 'Description']);
 });
 
+// RE-AIMED (2026-12-24): the row's lines stand beneath it, and its press unfolds them; they were its own, laid over the page
 test('the row\'s Actions list shuts when a line of it is pressed (231)', async () => {
   await mount(PUBLIC);
-  const list = document.querySelector('.lk-dr-row__more');
-  list.open = true;
+  const [row, list] = ['.lk-dr-row__more', '.lk-dr-row__menu'].map((q) => document.querySelector(q));
+  await press(row.querySelector('summary'));
+  expect([row.open, list.hidden], 'anchored: the press opens them').toEqual([true, false]);
   await press(within(list).getByRole('button', { name: 'Stop sharing' }));
-  expect(list.open).toBe(false);
+  expect([row.open, list.hidden]).toEqual([false, true]);
   expect(form().querySelector('[data-sharing-ask="stop"]')).toBeTruthy();
 });
 

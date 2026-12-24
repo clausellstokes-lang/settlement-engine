@@ -56,10 +56,9 @@ export function veilKeysMovedBy(before, after) {
  * where the card's old key writes that same part shown too, else it is taken out.
  * @param {unknown} memberOverrides the save row's `gallery_member_overrides`
  * @param {Map<string, Iterable<string>>} moved each moved card, `${kind}\u0000${oldId}` to its new ids
- * @param {{ showings?: boolean }} [opts] `showings` false carries the hides alone
  * @returns {unknown} the overrides (the same object where nothing moves)
  */
-export function carryWritingsTo(memberOverrides, moved, { showings = true } = {}) {
+export function carryWritingsTo(memberOverrides, moved) {
   const veil = readShareVeil(memberOverrides);
   if (!veil.deltas.length || !moved.size) return memberOverrides;
   const written = new Map(veil.deltas.map((d) => [d.address, d.hidden]));
@@ -79,7 +78,7 @@ export function carryWritingsTo(memberOverrides, moved, { showings = true } = {}
   const now = new Map(kept.map((d) => [d.address, d.hidden]));
   let changed = kept.length !== veil.deltas.length;
   for (const d of veil.deltas) {
-    const p = d.hidden || showings ? cardOf(d.address) : null;
+    const p = cardOf(d.address);
     if (!p) continue;
     for (const next of moved.get(`${p.kind}\u0000${p.id}`) || []) {
       const address = at(p, next);

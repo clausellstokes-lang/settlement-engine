@@ -4,23 +4,16 @@
  * `moved` where the time read is not the row's, the narration put away where the state had none.
  *
  * HELD: what was seen comes back, and back, and again, letter for letter; nothing is written while another change is on its way; a row that moved is
- * read once more, and then it is told; the hides the state calls for stand on the row before it; a write that failed moves nothing and is not queued; an answer that was lost is looked up; the open settlement
+ * read once more, and then it is told; what was hidden is told in the server's own words and no hide is written before it; a write that failed moves nothing and is not queued; an answer that was lost is looked up; the open settlement
  * and the Library take the server's answer; the campaigns take the name; one change is remembered, and none where nothing differed.
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
 
-const server = vi.hoisted(() => ({ row: /** @type {any} */ (null), tick: 0, sent: /** @type {any[]} */ ([]), on: /** @type {null | ((n: number) => void)} */ (null), lose: false, refuse: false, closes: /** @type {any[]} */ ([]), shut: false }));
+const server = vi.hoisted(() => ({ row: /** @type {any} */ (null), tick: 0, sent: /** @type {any[]} */ ([]), on: /** @type {null | ((n: number) => void)} */ (null), lose: false, refuse: false, eyes: /** @type {any} */ ({ closed: ['then'], closings: 3, eyes: { kept: true } }) }));
 const copy = (/** @type {any} */ v) => (v === undefined ? undefined : JSON.parse(JSON.stringify(v)));
-vi.mock('../../src/lib/gallery.js', () => ({
-  updateGalleryMetadata: vi.fn(async (_id, { memberOverrides }) => {
-    if (server.shut) throw new Error('offline');
-    server.closes.push(copy(memberOverrides));
-    server.tick += 1;
-    server.row = { ...server.row, timestamp: `t${server.tick}`, gallery_member_overrides: copy(memberOverrides) };
-  }),
-}));
+vi.mock('../../src/lib/gallery.js', () => ({ updateGalleryMetadata: vi.fn(async () => {}) }));
 vi.mock('../../src/lib/saves.js', () => ({
   readRowOverrides: vi.fn(async () => copy(server.row.gallery_member_overrides)),
   saves: {
@@ -28,26 +21,26 @@ vi.mock('../../src/lib/saves.js', () => ({
     read: vi.fn(async (id) => (String(id) === 's1' && server.row ? copy(server.row) : null)),
     update: vi.fn(async () => 's1'),
     restoreState: vi.fn(async (id, seen, state, how) => {
-      server.sent.push({ id, seen, state: copy(state), closing: how.closing });
+      server.sent.push({ id, seen, state: copy(state), how: Object.keys(how).sort() });
       server.on?.(server.sent.length);
       if (server.refuse) throw new Error('offline');
       if (seen !== server.row.timestamp) return { moved: true };
       server.tick += 1;
+      const before = copy(server.eyes);
+      server.eyes = { closed: ['now'], closings: 3, eyes: { laid: server.tick } };
       const narration = state.aiData ?? (server.row.aiData?.aiSettlement ? { narrativeMode: 'raw' } : {});
       server.row = copy({ ...server.row, timestamp: `t${server.tick}`, name: state.name, tier: state.tier, settlement: { ...state.settlement, publicProse: { stamp: server.tick } },
         dossier_edits: state.dossierEdits, aiData: { ...server.row.aiData, ...narration }, campaignState: how.campaignState,
-        gallery_member_overrides: how.closing.length ? { closed: how.closing } : server.row.gallery_member_overrides });
+        gallery_member_overrides: server.eyes.eyes });
       if (server.lose) throw new Error('the answer was lost');
       const { id: _id, ...row } = server.row;
-      return { row: copy(row) };
+      return { row: copy(row), before, after: copy(server.eyes) };
     }),
   },
 }));
 
 import { readRowOverrides, saves } from '../../src/lib/saves.js';
 import { updateGalleryMetadata } from '../../src/lib/gallery.js';
-import { applyFactionRenameToSettlement } from '../../src/domain/factionRename.js';
-import { CARD_KINDS, readShareVeil, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { createSettlementSlice } from '../../src/store/settlementSlice.js';
 import { layWholeState, changeOnItsWay } from '../../src/store/wholeStateWrite.js';
 import { layVersion } from '../../src/domain/versions/layVersion.js';
@@ -63,7 +56,7 @@ const WORDS = [{ part: 'part:history.founding', field: ['reason'], html: 'Then.'
 const told = (/** @type {string} */ words) => ({ aiSettlement: { ...TOWN, arrivalScene: words }, aiDailyLife: { morning: words }, narrativeMode: 'narrated', narrativeGeneratedAt: '2026-12-01T10:00:00.000Z', narrativeSourceFingerprint: words });
 const ROW = () => ({ id: 's1', name: TOWN.name, tier: 'town', timestamp: 't0', settlement: { ...TOWN, neighbourNetwork: [{ id: 'now' }] }, campaignState: { phase: 'canon', eventLog: [{ id: 'e' }], systemState: { old: true } },
   dossier_edits: [], gallery_member_overrides: { kept: true }, aiData: { dossierNotes: { dmNotes: 'mine' }, ...told('now') } });
-const VERSION = () => ({ name: 'Oldmoor', tier: 'village', data: { ...TOWN, name: 'Oldmoor', institutions: TOWN.institutions.slice(0, 3), neighbourNetwork: [{ id: 'gone' }] }, dossier_edits: WORDS, narration: told('then'), closed: [] });
+const VERSION = () => ({ name: 'Oldmoor', tier: 'village', data: { ...TOWN, name: 'Oldmoor', institutions: TOWN.institutions.slice(0, 3), neighbourNetwork: [{ id: 'gone' }] }, dossier_edits: WORDS, narration: told('then'), closed: ['card:event:e1'], closings: 2 });
 
 function makeStore(/** @type {any} */ more = {}) {
   const store = create(immer((set, get) => ({ ...createSettlementSlice(set, get), savedSettlements: [copy(server.row), { id: 's2', name: 'Else', settlement: { name: 'Else' } }], activeSaveId: 's1', settlement: copy(server.row.settlement),
@@ -85,7 +78,7 @@ beforeEach(() => {
   globalThis.localStorage = /** @type {any} */ ({ getItem: (/** @type {any} */ k) => (data.has(String(k)) ? data.get(String(k)) : null), setItem: (/** @type {any} */ k, /** @type {any} */ v) => { data.set(String(k), String(v)); },
     removeItem: (/** @type {any} */ k) => { data.delete(String(k)); }, clear: () => { data.clear(); } });
   setOutboxClock(() => 1_000_000); setOutboxScheduler(null); resetOutbox(); activateOutboxOwner('me');
-  Object.assign(server, { row: ROW(), tick: 0, sent: [], on: null, lose: false, refuse: false, closes: [], shut: false });
+  Object.assign(server, { row: ROW(), tick: 0, sent: [], on: null, lose: false, refuse: false, eyes: { closed: ['then'], closings: 3, eyes: { kept: true } } });
   for (const f of [saves.restoreState, readRowOverrides, updateGalleryMetadata]) vi.mocked(f).mockClear();
   vi.spyOn(console, 'warn').mockImplementation(() => {});
 });
@@ -160,67 +153,47 @@ describe('Restore, Undo, Redo', () => {
     expect(lastChangeOf(s.get())).toBeFalsy();
   });
 
-  it('a card that comes back is closed as the version had it, or where the version cannot tell', async () => {
-    server.row.settlement.institutions = server.row.settlement.institutions.slice(0, 2);
-    const s = makeStore();
-    await lay(s, /** @type {any} */ ({ data: TOWN }));
-    expect(server.sent[0].closing.length).toBeGreaterThan(0);
-    expect(s.get().savedSettlements[0].gallery_member_overrides).toEqual({ closed: server.sent[0].closing });
-  });
-
-  describe('the hides go first', () => {
-    const POWER = TOWN.powerStructure.factions[0];
-    const hideOf = (/** @type {string} */ name) => `field:faction:${CARD_KINDS.faction.idOf({ faction: name })}:description`;
-    const THEN = String(POWER.faction || POWER.name);
-    /** Today's row: the power bears another name, and its words are hidden under that one. */
-    const renamed = () => {
-      const row = ROW();
-      const settlement = copy(row.settlement);
-      applyFactionRenameToSettlement(settlement, THEN, 'The Ashen Compact', { storeKind: true, keepFormer: true });
-      server.row = { ...row, settlement, gallery_member_overrides: writeShareVeil(null, [{ address: hideOf('The Ashen Compact'), hidden: true }]) };
-    };
-    const hidden = (/** @type {any} */ ov) => readShareVeil(ov).deltas.filter((d) => d.hidden).map((d) => d.address);
-
-    it('a hide on a power that bore another name then is on the row under both before the state is sent', async () => {
-      renamed();
+  describe('what was hidden', () => {
+    const said = (/** @type {number} */ n) => { const { closed, closings, eyes, over } = server.sent[n].state; return { closed, closings, eyes, over }; };
+    it('goes with the version, and no hide is written or asked for before it, whatever the row holds', async () => {
       const s = makeStore();
-      server.on = () => { server.closes.push('sent'); };
       expect((await lay(s)).told).toBe('done');
-      expect(server.closes).toHaveLength(2);
-      expect(server.closes[1]).toBe('sent');
-      expect(hidden(server.closes[0])).toEqual(expect.arrayContaining([hideOf(THEN), hideOf('The Ashen Compact')]));
-      expect(server.sent[0].seen, 'the row as it stands after the hides').toBe('t1');
+      expect(said(0)).toEqual({ closed: ['card:event:e1'], closings: 2, eyes: null, over: null });
+      expect(server.sent[0]).toMatchObject({ seen: 't0', how: ['campaignState', 'expectedOwnerId'] });
+      expect([readRowOverrides, updateGalleryMetadata, saves.update].map((f) => vi.mocked(f).mock.calls.length)).toEqual([0, 0, 0]);
+      expect(s.get().savedSettlements[0].gallery_member_overrides, 'the server\'s answer').toEqual({ laid: 1 });
     });
 
-    it('refused: nothing is sent and nothing changes', async () => {
-      renamed(); server.shut = true;
-      const s = makeStore(); const before = s.get().settlement;
-      expect((await lay(s)).told).toBe('refused');
-      expect([server.sent.length, s.get().settlement === before]).toEqual([0, true]);
+    it('a version that cannot tell says so', async () => {
+      await lay(makeStore(), /** @type {any} */ ({ data: { ...TOWN, name: 'Oldmoor' } }));
+      expect(said(0)).toEqual({ closed: null, closings: null, eyes: null, over: null });
     });
 
-    it('the state refused after them: the closed set stands on the row and in the Library', async () => {
-      renamed(); server.refuse = true;
+    it('"Undo" and "Redo" send the server\'s own words of the side they lay, its list of hides, and the list it is laid over', async () => {
       const s = makeStore();
-      expect((await lay(s)).told).toBe('refused');
-      expect(hidden(s.get().savedSettlements[0].gallery_member_overrides)).toEqual(hidden(server.row.gallery_member_overrides));
-      expect(hidden(server.row.gallery_member_overrides)).toContain(hideOf(THEN));
+      const done = await restore(s);
+      expect([done.before, done.after]).toMatchObject([{ closed: ['then'], closings: 3, eyes: { kept: true } }, { closed: ['now'], closings: 3, eyes: { laid: 1 } }]);
+      await pressLastChange(s.get, s.set);
+      expect(said(1)).toEqual({ closed: ['then'], closings: 3, eyes: { kept: true }, over: { laid: 1 } });
+      await pressLastChange(s.get, s.set);
+      expect(said(2)).toEqual({ closed: ['now'], closings: 3, eyes: { laid: 1 }, over: { kept: true } });
     });
 
-    it('the settlement moved while they were written: the state is made again from the row as it stands then', async () => {
-      renamed();
+    it('an answer that was lost: what was hidden is not known, and "Undo" says so', async () => {
+      server.lose = true;
       const s = makeStore();
-      vi.mocked(updateGalleryMetadata).mockImplementationOnce(async (_id, /** @type {any} */ { memberOverrides }) => {
-        server.row = { ...server.row, timestamp: 'moved', settlement: { ...server.row.settlement, neighbourNetwork: [{ id: 'newer' }] }, gallery_member_overrides: copy(memberOverrides) };
-      });
-      expect((await lay(s)).told).toBe('done');
-      expect(server.row.settlement.neighbourNetwork).toEqual([{ id: 'newer' }]);
+      expect((await restore(s)).told).toBe('done');
+      server.lose = false;
+      await pressLastChange(s.get, s.set);
+      expect(said(1)).toEqual({ closed: null, closings: null, eyes: null, over: null });
     });
 
-    it('CONTROL: a row that holds no eyes is asked for none', async () => {
-      server.row.gallery_member_overrides = null;
-      expect((await lay(makeStore())).told).toBe('done');
-      expect([readRowOverrides, updateGalleryMetadata].map((f) => vi.mocked(f).mock.calls.length)).toEqual([0, 0]);
+    it('the state refused: nothing was written, and the Library holds the row as it was', async () => {
+      server.refuse = true;
+      const s = makeStore(); const [page, list] = [s.get().settlement, s.get().savedSettlements];
+      expect((await lay(s)).told).toBe('refused');
+      expect([s.get().settlement === page, s.get().savedSettlements === list]).toEqual([true, true]);
+      expect(server.row).toEqual(copy(ROW()));
     });
   });
 

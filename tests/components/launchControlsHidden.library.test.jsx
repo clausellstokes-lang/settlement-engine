@@ -5,7 +5,8 @@
  * "Books and export" menu, whose three export rows open only the launch dialog for a viewer whose exports are closed, would hold
  * one row; A MENU LEFT WITH ONE ROW IS NOT DRAWN, and its one row ("Import notes") stands in its place, the same act and word, in
  * the kind the menu's button wore. A staff account (exports open) and a build with the switch on keep the menu as before.
- * The prologue is exportLaunchTeaser.test.jsx's, the switch read from the same hoisted gate.
+ * RE-AIMED (the owner, 2026-12-24: "The problem with action is that it creates a box"): "Books and export" is no menu, it unfolds a
+ * row of buttons in the page's flow; the same rule and the same four acts, read as buttons. The prologue is exportLaunchTeaser.test.jsx's, the switch read from the same hoisted gate.
  */
 import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest';
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
@@ -66,8 +67,8 @@ function owner(staff) {
 
 const folder = () => render(<CampaignFolder campaign={{ id: 'c1', name: 'Realm', collapsed: true }} settlements={[{ id: 's1', name: 'A', settlement: SETTLEMENT }]} canManageCampaigns toggleCollapsed={() => {}} />);
 
-describe('row 4: the campaign menu, with the launch controls hidden', () => {
-  it('off, not staff: no "Books and export" menu; "Import notes" stands in its place, in the menu button\'s kind, and opens the import', () => {
+describe('row 4: a campaign\'s "Books and export", with the launch controls hidden', () => {
+  it('off, not staff: no "Books and export"; "Import notes" stands in its place, in the same kind, and opens the import', () => {
     owner(false);
     folder();
     expect(screen.getByRole('button', { name: 'Rename Realm' })).toBeTruthy();
@@ -108,22 +109,23 @@ describe('row 4: the campaign menu, with the launch controls hidden', () => {
     expect(document.activeElement).toBe(imp);
   });
 
-  it('off, staff (exports open): the menu stands with its four rows, as before', () => {
+  it('off, staff (exports open): it stands with its four, as before', () => {
     owner(true);
     folder();
     fireEvent.click(screen.getByRole('button', { name: /Books and export/ }));
     for (const name of ['World book', 'Player book', 'Campaign PDF', 'Import notes']) {
-      expect(screen.getByRole('menuitem', { name: new RegExp(`^${name}`) }), name).toBeTruthy();
+      expect(screen.getByRole('button', { name: new RegExp(`^${name}`) }), name).toBeTruthy();
     }
+    expect(screen.queryByRole('menu')).toBeNull();
   });
 
-  it('on: the menu stands, its three exports in the launch skin, as before', () => {
+  it('on: it stands, its three exports in the launch skin, as before', () => {
     gate.shown = true;
     owner(false);
     folder();
     fireEvent.click(screen.getByRole('button', { name: /Books and export/ }));
     for (const name of ['World book', 'Player book', 'Campaign PDF']) {
-      expect(screen.getByRole('menuitem', { name: new RegExp(`^${name}`) }).getAttribute('data-skin'), name).toBe('launch');
+      expect(screen.getByRole('button', { name: new RegExp(`^${name}`) }).getAttribute('data-skin'), name).toBe('launch');
     }
   });
 });

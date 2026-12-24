@@ -12,7 +12,7 @@
  *      (24) is narrow", its host's line (rw3-metropolis-under_siege-1). The rival is settled like any power, from its host's
  *      old sentence to its own (rosterText.js :: settleStandingToRoster).
  *  (c) The settle kept a power's old sentence wherever its rank did not change, though the figures did: the military's "A
- *      slow war with the guild" stayed after the density law removed the Thieves' Guild (rw3-metropolis-politically_
+ *      slow war with the criminals" (then "the guild") stayed after the density law removed the Thieves' Guild (rw3-metropolis-politically_
  *      fractured-1, rw3-city-wartime-1). A sentence that differs from the final roster's is settled.
  * No draw: the standing table is a pure function of the roster. Births in the reviewer's app shape; literal words.
  */
@@ -92,17 +92,17 @@ describe('(b) a rival of the density law carries its own standing, never its hos
     expect(String(host?.desc), 'premise: the host carries its own standing sentence').toContain(HOSTS);
     expectAbsentWithAnchor(String(circle.desc), HOSTS, 'The trades regulate their own production and apprenticeships; a reliable secondary presence in civic life',
       'the rival keeps its host\'s general description, never its host\'s standing');
-    expect(String(circle.desc), 'the rival\'s own settled standing').toContain('The craft guilds currently carry more weight than they do');
+    expect(String(circle.desc), 'the rival\'s own settled standing').toContain('The artisans currently carry more weight than they do');
   }, 60_000);
 });
 
 describe('(c) a standing settled to the final roster wherever its sentence changes, not only its rank', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
-  it('every seed: no "slow war with the guild" where no thieves\' guild stands', () => {
+  it('every seed: no "slow war with the criminals" where no thieves\' guild stands', () => {
     expectNoSeedFailures(collectSeedFailures(['rw3-metropolis-politically_fractured-1', 'rw3-city-wartime-1'], (seed) => {
     const s = born(seed);
     expect(s.powerStructure.factions.some((f) => /thieves/i.test(f.faction)), 'premise: no thieves\' guild on the roster').toBe(false);
-    expect(s.powerStructure.factions.filter((f) => String(f.desc || '').includes('A slow war with the guild')).map((f) => f.faction)).toEqual([]);
-  }), 'every seed: no "slow war with the guild" where no thieves\' guild stands');
+    expect(s.powerStructure.factions.filter((f) => String(f.desc || '').includes('A slow war with the criminals')).map((f) => f.faction)).toEqual([]);
+  }), 'every seed: no "slow war with the criminals" where no thieves\' guild stands');
   }, 120_000);
 });

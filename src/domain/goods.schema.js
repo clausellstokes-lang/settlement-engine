@@ -104,9 +104,9 @@
  * R | l | identity        | surface | src/components/townPages/TownResourcesPage.jsx
  * R | l | chains          | direct  | src/components/TradeDynamicsPanel.jsx
  * R | l | identity        | surface | src/copy/townFit.js
+ * R | l | chains          | direct  | src/data/serviceCatalogKey.js
  * R | l | chains          | direct  | src/domain/compendium/institutionFacts.js
  * R | l | none            | member  | src/domain/display/chainHouses.js
- * R | l | none            | member  | src/domain/display/crisisStoppedRow.js
  * R | l | chains          | surface | src/domain/display/houseLack.js
  * R | l | chains          | surface | src/domain/display/houseWork.js
  * R | l | none            | member  | src/domain/display/supplyLack.js
@@ -117,6 +117,9 @@
  * R | l | identity        | surface | src/domain/facts/houseInputAtHand.js
  * R | l | identity        | direct  | src/domain/facts/registeredWords.js
  * R | l | identity        | surface | src/domain/resourceSites.js
+ * R | l | none            | member  | src/domain/supply/goodsTownInputs.js
+ * R | l | none            | member  | src/domain/supply/resourceState.js
+ * R | l | chains          | direct  | src/domain/supply/supplyMarks.js
  * R | l | none            | member  | src/domain/supply/supplyTownInputs.js
  * R | l | none            | member  | src/domain/townEdit/addPerson.js
  * R | l | identity+chains | surface | src/domain/townEdit/goodFit.js
@@ -177,6 +180,9 @@
  *     the door to a table that is not goods, and the roster would stop meaning
  *     what it says. Their rows read `chains` because the tree says so, and
  *     `direct` because the surface correctly refuses to carry that symbol.
+ *   • `data/serviceCatalogKey.js` and `domain/supply/supplyMarks.js`: each reads
+ *     one table of the chains half and is read where the account of goods is
+ *     worked, so each names the table's own module and nothing beside it.
  *   • `components/TradeDynamicsPanel.jsx` — a landed guard names the physical
  *     module IN A SOURCE REGEX: F30's single-source-of-truth pin
  *     (`tests/components/tradeDynamicsGoodsSource.test.js`) asserts the panel
@@ -448,6 +454,51 @@
  * @property {string=} institution   legacy scalar alias
  * @property {string[]=} finalProducts
  */
+
+// ── What the account of goods stores ─────────────────────────────────────────
+
+/**
+ * THE SHAPES A SETTLEMENT KEEPS OF ITS ACCOUNT OF GOODS (written once, `domain/supply/settlePrices.js`), and where each stands:
+ *   economicState.priceSteps                  {@link StoredPriceStep}[]  the goods not at their usual price; [] = every one is at it
+ *   economicState.offerSteps                  {@link StoredOfferStep}[]  the same for the offers no stored row carries
+ *   economicState.supplyMarks                 {@link StoredSupplyMark}[] what each institution lacks or buys; [] = nothing to say
+ *   economicState.activeChains[].supply       {@link StoredSupply}       the same of a line of supply; no key = nothing to say
+ *   availableServices[category][].price, why  {@link StoredPrice}        a service not at its usual price; no key = at its usual one
+ * `ware` and `wares` hold keys of `data/goodsTable.js :: WARES`; a page says them by `display/wareNames.js`. A settlement saved before
+ * the account holds none of these keys, and every reader reads it as it always did. Renaming one here is a change of the saved form.
+ *
+ * @typedef {import('./display/priceWords.js').PriceStep} StoredStep
+ * @typedef {'stopped'|'short'|'bought'} StoredSupplyState  none is there and the work stands still; too little; it comes from outside
+ */
+
+/**
+ * @typedef {Object} StoredPrice
+ * @property {StoredStep|'none'} price   'none' = nobody pays, or the institution pays
+ * @property {string=} why              the one reason that moves the price most, as a key (`supply/priceReasons.js`)
+ */
+
+/**
+ * @typedef {Object} StoredPriceStep
+ * @property {string} ware
+ * @property {StoredStep} step
+ * @property {string=} why
+ */
+
+/**
+ * @typedef {Object} StoredOfferStep
+ * @property {string} name          the offer
+ * @property {string} institution   the house that offers it, by its stored name
+ * @property {StoredStep} step
+ * @property {string=} why
+ */
+
+/**
+ * @typedef {Object} StoredSupply
+ * @property {StoredSupplyState} state   the worst of the wares named
+ * @property {string[]} wares            one to three
+ */
+
+/** @typedef {{ house: string } & StoredSupply} StoredSupplyMark  `house` is the institution's stored name */
 
 // No runtime exports — this file is the goods namespace's JSDoc vocabulary only,
 // and staying export-free is what keeps it off every chunk graph.

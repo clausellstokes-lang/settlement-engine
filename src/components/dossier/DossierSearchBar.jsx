@@ -12,7 +12,7 @@
  *
  * Controlled: OutputContainer owns the query (its tab setter clears it, so opening any tab ends
  * the search). Lazy, like the palette's body: the container imports this file through
- * React.lazy. It imports no icon library (the icons-off law).
+ * React.lazy. It imports no icon library (the icons-off law): the glass at its left end is the site's own ink mark.
  *
  * THE NEW LOOK (LOOK CHROME 1, 2026-12-14): the field is the kit's ruled slip (`lk-search`) on a page of the kit, as
  * the rebuilt Services tab keeps its own; the clear control is the house Button with its box unset, its mark drawn by
@@ -24,6 +24,7 @@ import '../../styles/organicDevices.css';
 import '../../styles/organicChrome.css';
 import { Surface } from '../organic/Manuscript.jsx';
 import Button from '../primitives/Button.jsx';
+import InkMark from '../primitives/InkMark.jsx';
 import { useStore } from '../../store/index.js'; import { shownCustomTraditions } from '../../lib/customContentDraw.js';
 import { useDossierEntities } from './DossierEntityContext.jsx';
 import { searchDossier, isSearchActive, SEARCH_RESULTS_ID } from '../../domain/dossier/dossierSearch.js';
@@ -81,6 +82,7 @@ export default function DossierSearchBar({ query, onQueryChange, settlement, tab
 
   return (
     <Surface role="search" className="lk-page lk-chrome-search" data-look-page="">
+      <InkMark kind="glass" className="lk-chrome-glass" />
       <input
         type="text"
         className="lk-search"

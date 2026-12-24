@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-24T11:48:22.106Z",
+  "generatedAt": "2026-12-24T14:37:35.324Z",
   "entry": "src/domain/aiGrounding.js",
-  "sourceHash": "c7bd98a6036c3133",
+  "sourceHash": "c39d104718b6cd0b",
   "inputs": [
-    "../q3/node_modules/seedrandom/seedrandom.js",
+    "node_modules/seedrandom/seedrandom.js",
     "src/data/bandLadders.js",
     "src/data/basePowerNames.js",
     "src/data/blocNames.js",
@@ -106,6 +106,7 @@
     "src/domain/display/townVoiceBritish.data.js",
     "src/domain/display/verySafeLineShown.js",
     "src/domain/display/warStatus.js",
+    "src/domain/display/wareNames.js",
     "src/domain/display/wholeShares.js",
     "src/domain/districtProfile.js",
     "src/domain/dossier/faithReading.js",
@@ -115,6 +116,7 @@
     "src/domain/factions/clergyLines.js",
     "src/domain/factions/powerBands.js",
     "src/domain/factions/rulerPlace.js",
+    "src/domain/facts/accountMarks.js",
     "src/domain/facts/appointedPost.js",
     "src/domain/facts/causeHouses.js",
     "src/domain/facts/chainCarrier.js",

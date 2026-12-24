@@ -64,7 +64,7 @@ function configOf(seed) {
 }
 
 // the auditor's patterns (law13K.mjs 13g, law14K.mjs 14a and 14d, law15K.mjs 15b)
-const WAR_OF_ARRESTS = /\bA slow war with the guild\b|\bthe guild can make every investigation costly\b|\bcan arrest their people\b|\benough to keep it down but not to stamp it out\b/i;
+const WAR_OF_ARRESTS = /\bA slow war with the criminals\b|\bthey can make every investigation costly\b|\bcan arrest their people\b|\benough to keep them down but not to stamp them out\b/i;
 const ONE_BODY = /\b(body|committee|council|appointed|chartered|elected|watch|whoever controls|reserves|authority over)\b/i;
 const NOBLE_OVERSIGHT = /\bunder noble oversight\b/i;
 const GRAZING_QUARREL = /\bdispute over grazing rights\b|\bgrazing rights and water\b/i;

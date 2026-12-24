@@ -63,15 +63,21 @@ const OLD_HALL = /\b([Tt]he )?(?:Corrupt|Shadow(?:ed)?) (?:City )?(?:Council|Sen
 const FOLK_LINE = 'Ordinary residents trusted with the common business; they rule for no lord, guild or temple.';
 /** Where the seat stands on the list, in the one sentence its own row may have of it (generators/power/factionStanding.js :: LADDER). */
 const OWN_STANDING = /[A-Z][a-z]+ powers stand almost level here, and no one leads; every [a-z ]+ has to be bargained for\.|They are always at the table, but cannot set their own terms\.|Close enough to the two above that their support is worth buying; they play [^.;]+ against each other when they can\.|They have a say on only a few matters; on everything else they side with whoever will deal with them that week\./;
-/** What a power's row says of the trade beside it (generators/power/factionStanding.js), whole sentences. */
+/** What a power's row says of the trade beside it (generators/power/factionStanding.js), whole sentences; those of a record made before 2026-12-24 say "the guild". */
 const TRADE_NOTES = Object.freeze([
   'The guild is stronger than they are. They can only make arrests where it is safe to, and everyone knows it.',
+  'The criminals are stronger than they are. They can only make arrests where it is safe to, and everyone knows it.',
   'They are stronger than the guild, enough to keep it down but not to stamp it out.',
+  'They are stronger than the criminals, enough to keep them down but not to stamp them out.',
   'A slow war with the guild: arrests are made, the gangs rebuild, deals are struck and quietly broken.',
+  'A slow war with the criminals: arrests are made, the gangs rebuild, deals are struck and quietly broken.',
   'The criminal network reaches further than the merchant guilds right now. Some merchants are paying for protection; others have become silent partners.',
+  'The criminal network reaches further than the merchants right now. Some merchants are paying for protection; others have become silent partners.',
   "They tolerate the guild's cut because fighting it costs more than paying it, and nobody says so aloud.",
+  "They tolerate the criminals' cut because fighting it costs more than paying it, and nobody says so aloud.",
   'The criminal network is stronger than they are. The clergy preach against it loudly, and few people listen.',
   'They denounce the guild from the pulpit; the guild gives openly to the poor and makes the denunciations look selective.',
+  'They denounce the criminals from the pulpit; the criminals give openly to the poor and make the denunciations look selective.',
 ]);
 /** The side a tension of crime has where no such power is on the page (generators/historyGenerator.js), and the chain's own label. */
 const TRADE_SIDE = 'the criminal network';
@@ -100,7 +106,9 @@ export const RIVAL_NOTES = Object.freeze({
   merchant: Object.freeze([
     'The merchants consistently outvote them on pricing and labour standards, so craft masters now win what they can by adding their own conditions to each deal\\.',
     'Running close behind the merchant guilds in a sustained dispute over who sets the terms for finished goods\\.',
+    'Running close behind the merchants in a sustained dispute over who sets the terms for finished goods\\.',
     'Ahead of the merchant guilds in current influence: an unusual position they intend to hold\\.',
+    'Ahead of the merchants in current influence: an unusual position they intend to hold\\.',
     '[^.:]+ ha(?:s|ve) more say(?: now)?: the noble families keep their titles, their land and their precedence, but the money has moved\\.',
     ...['have drawn ahead', 'have drawn level', 'are closing the gap'].map((how) => `The merchants ${how}, and the noble families are using every law and every social tie they have to slow them down\\.`), // each a pattern of its own: a pattern is read back as ONE sentence
     'Still ahead of merchant interests in real influence, for now\\. They know the gap is narrowing and are arranging marriages accordingly\\.',
@@ -108,8 +116,11 @@ export const RIVAL_NOTES = Object.freeze({
   ]),
   craft: Object.freeze([
     'The craft guilds currently carry more weight than they do, and the merchants are working to change that\\.',
+    'The artisans currently carry more weight than they do, and the merchants are working to change that\\.',
     'The craft guilds are close behind, contesting every pricing and quality-standard decision they try to push through council\\.',
+    'The artisans are close behind, contesting every pricing and quality-standard decision they try to push through council\\.',
     'The craft guilds are present but outpaced; merchants set prices, craft masters object, and merchants win more often than not\\.',
+    'The artisans are present but outpaced; merchants set prices, craft masters object, and merchants win more often than not\\.',
     `${ANY_WORDS}[Cc]raft [Gg]uilds${ANY_WORDS}${SENTENCE_END}`,
   ]),
   religion: Object.freeze([
@@ -127,6 +138,7 @@ export const RIVAL_NOTES = Object.freeze({
     'The [^.]+ is far stronger\\. They survive by bribing the lower ranks and making it costly to arrest the wrong people\\.',
     'They have more real pull than the military right now: officers on their payroll, and commanders who know better than to ask questions\\.',
     'They are roughly even with the military: the [^.]+ can arrest their people, and the guild can make every investigation costly\\.',
+    'They are roughly even with the military: the [^.]+ can arrest their people, and they can make every investigation costly\\.',
     `${ANY_WORDS}[Mm]ilitary/[Gg]uard${ANY_WORDS}${SENTENCE_END}`,
     `${ANY_WORDS}[Mm]ilitary [Pp]arty${ANY_WORDS}${SENTENCE_END}`,
   ]),
@@ -141,12 +153,18 @@ export const RIVAL_NOTES = Object.freeze({
   ]),
   crime: Object.freeze([
     'The guild is stronger than they are\\. They can only make arrests where it is safe to, and everyone knows it\\.',
+    'The criminals are stronger than they are\\. They can only make arrests where it is safe to, and everyone knows it\\.',
     'They are stronger than the guild, enough to keep it down but not to stamp it out\\.',
+    'They are stronger than the criminals, enough to keep them down but not to stamp them out\\.',
     'A slow war with the guild: arrests are made, the gangs rebuild, deals are struck and quietly broken\\.',
+    'A slow war with the criminals: arrests are made, the gangs rebuild, deals are struck and quietly broken\\.',
     'The criminal network reaches further than the merchant guilds right now\\. Some merchants are paying for protection; others have become silent partners\\.',
+    'The criminal network reaches further than the merchants right now\\. Some merchants are paying for protection; others have become silent partners\\.',
     "They tolerate the guild's cut because fighting it costs more than paying it, and nobody says so aloud\\.",
+    "They tolerate the criminals' cut because fighting it costs more than paying it, and nobody says so aloud\\.",
     'The criminal network is stronger than they are\\. The clergy preach against it loudly, and few people listen\\.',
     'They denounce the guild from the pulpit; the guild gives openly to the poor and makes the denunciations look selective\\.',
+    'They denounce the criminals from the pulpit; the criminals give openly to the poor and make the denunciations look selective\\.',
   ]),
   nobility: Object.freeze([
     `${ANY_WORDS}[Nn]oble [Hh]ouses${ANY_WORDS}${SENTENCE_END}`,

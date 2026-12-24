@@ -4,7 +4,8 @@
  * ruled slip on a page of the kit, as the rebuilt Services tab keeps its own; the results are a page of the kit, each
  * found group a section the list reads (its head the tab's name, a press that opens the tab), the found cards their
  * tabs' own (X-19b). On three faces: the maker at a desk, a shared reader at a desk, the players on a phone.
- *   (1) the field: a slip of the kit (`input.lk-search`) inside a search region that is a page of the kit;
+ *   (1) the field: a slip of the kit (`input.lk-search`) inside a search region that is a page of the kit, the site's own magnifying
+ *       glass before it (2026-12-24: the line is seen at a glance), a drawing for the eye alone;
  *   (2) the results: a page of the kit; each group a block of the kit headed by a section head whose words are its tab's;
  *   (3) the clear control: its mark drawn by the sheet, not printed; a press empties the field and the results leave;
  *   (4) what the old search did: a group's head opens its tab and ends the search; Escape ends it; nothing found says so.
@@ -81,6 +82,9 @@ describe.each(FACES)('the search on $name', (face) => {
     expect(region.classList.contains('lk-page')).toBe(true);
     expect(region.classList.contains('oc-surface')).toBe(true);
     expect(region.hasAttribute('style')).toBe(false);
+    const glass = field.previousElementSibling;
+    expect(glass && [...glass.classList]).toEqual(['sf-ink-mark', 'sf-ink-mark--glass', 'lk-chrome-glass']);
+    expect([glass.getAttribute('aria-hidden'), glass.textContent]).toEqual(['true', '']);
   });
 
   test('(2) the results are a page of the kit; each group a block headed by its tab\'s name', async () => {

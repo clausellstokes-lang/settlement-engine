@@ -21,11 +21,14 @@
  * is marked again, so the reader still sees what the base saw and the cure is the birth's word.
  *
  * @enforced-by this file (the guard of `src/domain/facts/houseKinds.js` and `src/generators/resourceGenerator.js :: importsBroughtAtBirth`)
+ *
+ * The gap rows and what the page reads off them are the reading of settlements saved before the account of goods: every town here is born under the
+ * law before it. What a settlement with an account lacks is its account's answer (tests/domain/facts/oneFactForShort.test.js).
  */
 import { subsumeTradeGoods } from '../../src/domain/region/goodsCatalog.js';
 import { describe, expect, test } from 'vitest';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
-import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { housesOnSpentGround, housesShortOf } from '../../src/domain/facts/houseInputAtHand.js';
 import { housesShortOfInput } from '../../src/domain/display/supplyLack.js';
@@ -38,6 +41,7 @@ import { hasTradeRouteConnection } from '../../src/domain/tradeRouteSemantics.js
 import { generateResourceAnalysis, importsBroughtAtBirth, resolveNearbyCommodities } from '../../src/generators/resourceGenerator.js';
 import { getTerrainType } from '../../src/generators/terrainHelpers.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
+import { birthConfigBefore as birthConfig } from '../helpers/bornUnderLawBefore.js';
 
 await loadGenerationLawPayloads();
 

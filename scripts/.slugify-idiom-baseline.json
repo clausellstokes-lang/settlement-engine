@@ -12,7 +12,7 @@
   "src/domain/inferSupplyChains.js",
   "src/domain/npcProfile.js",
   "src/domain/regenerationMode.js",
-  "src/domain/region/graph.js",
+  "src/domain/region/edgeId.js",
   "src/domain/region/propagation.js",
   "src/domain/regionalGraph.js",
   "src/domain/supplyChainState.js",

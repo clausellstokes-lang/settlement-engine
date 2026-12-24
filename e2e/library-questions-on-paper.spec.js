@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { CANONIZE_LINE_SHOWN } from '../src/config/bookmarkLines.js';
 
 /**
  * e2e/library-questions-on-paper.spec.js: CARDS 1, STEP 3 (a). THE LIBRARY'S TWO OTHER QUESTIONS ARE WRITTEN ON THE PAPER, as
@@ -9,7 +10,13 @@ import { test, expect } from '@playwright/test';
  * (`DestroySettlementControl.jsx`) and the question that ends the share of a town the plan has locked (`LockedShareStop.jsx`,
  * drawn by the Sharing form's own `ShareAsk.jsx`): from the question's line up to the ledger's cell, and every block inside the
  * question but its answers and its typing fields, nothing draws a border, a ground or a shadow; the question's row stands under
- * the ledger's own rule; the answers stand as they did.
+ * its own line, no rule between them (RE-AIMED 2026-12-24: it unfolds right beneath the line it belongs to; the ledger's rule stands
+ * between settlements); the answers stand as they did.
+ *
+ * RE-AIMED (2026-12-24, by the owner's "The problem with action is that it creates a box"): the line's "Actions" menu is gone, and
+ * "Record its destruction" is a button of the line, behind the switch that hides the canon for release (config/bookmarkLines.js ::
+ * CANONIZE_LINE_SHOWN). While it is closed no line offers it at any width, which is what is read here; its question, opened by the
+ * switch, is held by tests/ui/libraryLinePresses.test.jsx and tests/components/librarySettlementDestroy.test.jsx.
  */
 
 test.skip(({ browserName }) => browserName !== 'chromium', 'Measured in Chromium');
@@ -74,28 +81,28 @@ function readAsk(line) {
 
 // RE-AIMED (2d17f23a96, PHONE VIEW 1, the owner's order of 2026-12-20: at a phone's width a town is read, not changed): at 390 the card draws no "Actions", so
 // the destruction's question is asked at a tablet's width and at a desk's, and not on a phone; the name still opens the town and "Delete" stays.
-test('390: the card offers no "Actions", so no destruction is recorded there', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await seat(page, [save({ id: 'canon-1', name: 'Ashford', extra: { campaignState: { phase: 'canon', eventLog: [], locks: {} } } })]);
-  await expect(page.getByRole('button', { name: 'Open Ashford' }), 'positive control: the card stands').toBeVisible();
-  await expect(page.getByRole('button', { name: 'Delete Ashford' })).toBeVisible();
-  await expect(page.getByRole('button', { name: /^Actions for / })).toHaveCount(0);
-});
+for (const [width, height] of CANONIZE_LINE_SHOWN ? [[390, 844]] : [[390, 844], [620, 900], [1440, 900]]) {
+  test(`${width}: the line offers no "Actions" and no "Record its destruction"`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await seat(page, [save({ id: 'canon-1', name: 'Ashford', extra: { campaignState: { phase: 'canon', eventLog: [], locks: {} } } })]);
+    for (const name of ['Open Ashford', 'Visit Ashford', 'Delete Ashford']) await expect(page.getByRole('button', { name }), 'positive control: the line stands').toBeVisible();
+    await expect(page.getByRole('button', { name: /^Actions for / })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: /^Record its destruction/ })).toHaveCount(0);
+  });
+}
 
-for (const [width, height] of [[620, 900], [1440, 900]]) {
+for (const [width, height] of CANONIZE_LINE_SHOWN ? [[620, 900], [1440, 900]] : []) {
   test(`${width}: the question that records a canon town's destruction is written on the paper`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await seat(page, [save({ id: 'canon-1', name: 'Ashford', extra: { campaignState: { phase: 'canon', eventLog: [], locks: {} } } })]);
-    await page.getByRole('button', { name: 'Actions for Ashford' }).click();
-    await page.getByRole('button', { name: 'Record its destruction' }).click();
+    await page.getByRole('button', { name: 'Record its destruction: Ashford' }).click();
     const line = page.getByText('Record the destruction of Ashford?', { exact: true });
     await expect(line).toBeVisible();
     const found = await line.evaluate(readAsk);
     expect(found.drawn, `${width}: no border, ground or shadow`).toEqual([]);
-    expect(found.cellRule, `${width}: its row stands under the ledger's rule`).toBeGreaterThanOrEqual(1);
+    expect(found.cellRule, `${width}: no rule parts it from its line`).toBe(0);
     expect(found.answers.length, `${width}: its answers stand`).toBe(2);
   });
-
 }
 
 for (const [width, height] of [[390, 844], [1440, 900]]) {
@@ -107,7 +114,7 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
     await expect(line).toBeVisible();
     const found = await line.evaluate(readAsk);
     expect(found.drawn, `${width}: no border, ground or shadow`).toEqual([]);
-    expect(found.cellRule, `${width}: its row stands under the ledger's rule`).toBeGreaterThanOrEqual(1);
+    expect(found.cellRule, `${width}: no rule parts it from its line`).toBe(0);
     expect(found.answers, `${width}: its answers stand`).toEqual(['Stop sharing', 'Cancel']);
   });
 }
