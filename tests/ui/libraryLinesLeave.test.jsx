@@ -3,7 +3,8 @@
  * libraryLinesLeave.test.jsx: WHAT THE LIBRARY DOES AROUND A DELETION. Held over the real panel and store: the Select bar's question
  * speaks of the choice it was asked about and goes with it; it is answered once; a deletion of several that fails says so in the
  * bar, and one settlement's under its own line; the bar counts what stands; Escape keeps; the second press of a double one opens
- * no other dossier; the keyboard's focus stays among the lines when one leaves, and the ear is told.
+ * no other dossier; the keyboard's focus stays among the lines when one leaves, and the ear is told; and the way back from a dossier
+ * leads to the place in the list it was opened from.
  */
 import React, { act } from 'react';
 import { afterEach, beforeAll, beforeEach, describe, expect, test, vi } from 'vitest';
@@ -226,5 +227,42 @@ describe('when a line leaves', () => {
     }
     fireEvent.click(line(), { detail: 1 });
     expect(screen.getByText('The dossier of Brindle')).toBeTruthy();
+  });
+});
+
+describe('the reader\'s place in the list', () => {
+  const at = (y) => { Object.defineProperty(window, 'scrollY', { value: y, configurable: true }); };
+  afterEach(() => at(0));
+
+  test('Back from a dossier leads to where it was opened from, once the lines stand again; the place is spent by that', async () => {
+    const page = await library();
+    at(3000);
+    press('Visit Cray');
+    expect(window.location.pathname).toBe('/settlements/s-Cray');
+    at(0);
+    page.rerender(<SettlementsPanel onNavigate={() => {}} routeId="s-Cray" />);
+    const drawn = [];
+    window.scrollTo = vi.fn((to) => drawn.push([to?.top, lines().length]));
+    window.history.back();
+    await settle();
+    expect(window.history.state.libraryPlace, 'anchor: the Library\'s own entry holds it').toBe(3000);
+    page.rerender(<SettlementsPanel onNavigate={() => {}} />);
+    await settle();
+    // twice: the browser's own answer, cut to the dossier's height, may come between (here the window never moves)
+    expect(drawn).toEqual([[3000, NAMES.length], [3000, NAMES.length]]);
+    expect(window.history.state).toEqual({});
+  });
+
+  test('the Library entered anew stands at its top, whatever a dossier was opened from', async () => {
+    const page = await library();
+    at(3000);
+    press('Visit Cray');
+    page.rerender(<SettlementsPanel onNavigate={() => {}} routeId="s-Cray" />);
+    window.scrollTo = vi.fn();
+    window.history.pushState(null, '', '/settlements');
+    page.rerender(<SettlementsPanel onNavigate={() => {}} />);
+    await settle();
+    expect(lines()).toHaveLength(NAMES.length);
+    expect(window.scrollTo).toHaveBeenCalledTimes(0);
   });
 });

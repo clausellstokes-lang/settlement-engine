@@ -21,6 +21,7 @@ import {
 } from '../domain/relationships/canonicalRelationship.js';
 import { buildInterSettlementNPCs } from '../domain/relationships/neighbourBackLink.js';
 import { useLibraryBulkSelect } from '../hooks/useLibraryBulkSelect.js';
+import useLibraryPlace from '../hooks/useLibraryPlace.js';
 import useLinesLeave from '../hooks/useLinesLeave.js';
 import useIsMobile from '../hooks/useIsMobile.js';
 import { useLibraryLiveWorld } from '../hooks/useLibraryLiveWorld.js';
@@ -253,6 +254,7 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
 
   const [deleteId, setDeleteId] = useState(null);
   const [detail, setDetail] = useState(null);
+  const keepPlace = useLibraryPlace(!detail);
   const { said, leave, deleting } = useLinesLeave();
   const [linking, setLinking] = useState(false);
   const [_networkVersion, setNetworkVersion] = useState(0);
@@ -748,6 +750,7 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
       save_count_band: saveCountBand(activeSlotsUsed),
       via: 'library',
     }, { subjectId: s.id });
+    keepPlace();
     setDetail({ ...s, saveData: s });
   };
 
