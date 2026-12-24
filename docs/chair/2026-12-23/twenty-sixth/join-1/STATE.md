@@ -1,11 +1,10 @@
 # JOIN 1, STATE
 
 ## REPORT
-- Under way. The forge is lane/forge-stands at f86e58faee. In: DIAL 7, RUN 14 to 26, CHRONICLE. Still to come: the forge's last tip that DIAL 5
-  waits for, DIAL 5 and 6, lane/words-3 (the pass over every word), each once.
-- Seen, not joined: lane/coherence-2026-12-24 (at e04c00436d, cut from this copy at 425e194af4). It moves forged settlements, no page names it as the
-  forge's last tip yet, and DIAL 5's recording must follow it. Also waited for: lane/visit-2026-12-23,
-  and by the seat pages of f742d5839b the seats RANKS and PLACE, both cut from the coherence lane and both moving what a settlement holds.
+- HOLDS, by AC-10 point 4: this lane takes in nothing more and signs nothing on the reader's face before the chair's word. In: the forge at
+  f86e58faee, DIAL 7, RUN 14 to 26 with their later cures, CHRONICLE. The security folder on this copy (all but the server-log file): no case red,
+  one file (enginePostedLists) cannot start before the server's bundle is built.
+- Waited for: the tip named on lane/forge-stands, DIAL 5 to 7 recorded on it, lane/words-3.
 - After them, once: the lists left to me, the bundles, the build with its limits, the validations, the wide runs.
 
 ## LANES (merged, tip, conflicts and how they were settled)
