@@ -15,8 +15,8 @@
  *   5. the Shadow Economy block's figure, its `scaleNote` and its criminal chains (the IIFE): shadowOf;
  *   6. `NeedsNotMet`'s name list: neededNamesOf;
  *   7. the trade-with-neighbours grouping (`byPartner`): tradeLinksByPartner;
- *   8. the custom chains' views and active count (`customChainViews`, `activeCustomChains`), the trade label
- *      (`tradeLabel`) and the market prices' memo body (`marketPrices`): customChainsOf, tradeLabelOf, marketPricesOf;
+ *   8. the custom chains' views and active count (`customChainViews`, `activeCustomChains`) and the trade label
+ *      (`tradeLabel`): customChainsOf, tradeLabelOf;
  *   and two words tables the old tab kept in its own scope: the flow cards' status words (`FLOW_STATUS[…].label`) and
  *   the export pill's transit test (`transit=e.includes('(transit)')`): FLOW_STATUS_WORDS, isTransit.
  * The desk reads (economyDeskRead, generalDeskLines, drawnAtMount) stay in the tab's component, where the mount walker
@@ -27,7 +27,6 @@
 import { foodStoresWords } from '../../../domain/summary/tonightSheet.js';
 import { foodwaysLineOf } from '../../../domain/foodways.js';
 import { deriveGranaryOutlook, deriveTreasuryGlance } from '../../../domain/display/dossierViewModel.js';
-import { deriveMarketPrices } from '../../../domain/display/marketPrices.js';
 import { customSupplyChainPresentation } from '../../../domain/content/customSupplyChainPresentation.js';
 import { tradeListsAsPrinted, tradeMarksOnPage } from '../../../domain/display/tradeListDisplay.js';
 import { upperFirst } from '../../../domain/display/labelCase.js';
@@ -146,7 +145,7 @@ export function tradeLinksByPartner(links) {
     .map(([partner, g]) => [partner, { imports: orderByName(g.imports, String), exports: orderByName(g.exports, String) }]);
 }
 
-// ── 8 · the custom chains, the trade label and the market prices (EconomicsTab :: customChainViews, tradeLabel, marketPrices) ──
+// ── 8 · the custom chains and the trade label (EconomicsTab :: customChainViews, tradeLabel) ──
 /** @param {any} eco */
 export function customChainsOf(eco) {
   const views = (eco.customChains || []).map(chain => ({ chain, presentation: customSupplyChainPresentation(chain) }));
@@ -154,14 +153,6 @@ export function customChainsOf(eco) {
 }
 /** @param {any} eco @returns {string} */
 export const tradeLabelOf = (eco) => (eco.tradeAccess || 'road').replace(/_/g, ' ');
-/** The live tab's `marketPrices` memo body, unchanged. */
-export function marketPricesOf({ s, eco, campaigns, saveId, flowDrift, offerAudience }) {
-  const sid = saveId != null ? String(saveId) : (s?.id != null ? String(s.id) : null);
-  if (!sid) return null;
-  const campaign = Array.isArray(campaigns) ? campaigns.find(c => (c?.settlementIds || []).map(String).includes(sid)) : null;
-  const lists = tradeListsAsPrinted({ ...s, economicState: eco }, { audience: offerAudience });
-  return deriveMarketPrices({ economicState: eco, worldState: campaign?.worldState || null, settlementId: sid, flowDrift, exportsShown: lists.exports, importsShown: lists.imports });
-}
 
 /** The service economy's label (the live tab's own words over its services). */
 export const SERVICE_ECONOMY = 'Service economy';

@@ -269,7 +269,7 @@ function liveFactsOf(container, visibleOnly) {
   };
 }
 
-/** The heads the ledger spells by the head case (its SectionFolds); MarketPricesSection is the live component, drawn as is. */
+/** The heads the ledger spells by the head case (its SectionFolds). */
 const LEDGER_HEADS = /^(Income Sources|Trade Profile|Food Security|Supply Chains|Shadow Economy|Custom Supply Chains|Live Trade Flow)/;
 /** The live Section primitive's heads: the title span in each fold's header button (src/components/new/Primitives.jsx). */
 const liveHeadsOf = (container) => [...container.querySelectorAll('button[aria-expanded] > span:first-child')].map((el) => el.textContent);
