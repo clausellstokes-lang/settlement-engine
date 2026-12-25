@@ -781,6 +781,10 @@
    ["size","none","A crew has started working their streets without paying the guild its share.","88b292d7b682b1c2"],
    ["size","none","Two houses in their district are fighting over the same workers, and both have asked them to settle it.","d773547e47a4f0ea"]
   ],
+  "src/data/powerPlaceNotes.js": [
+   ["sovereign","none","The steward rules in the lord's name, and the household is where that right comes from, but who signs what has become a ","9a28c07e2650ee74"],
+   ["threat","none","The guild is stronger than they are\\\\. They can only make arrests where it is safe to, and everyone knows it\\\\.","e7bdd216806f7431"]
+  ],
   "src/data/powerSiblings.js": [
    ["office","other","A guild\\'s private soldiers arrested a rival\\'s factor. The public watch is refusing to intervene in what they call a \\'","71401f621e05a45b"],
    ["resource","other","A dispute over grazing rights and water access has run for two seasons, and the families on each side no longer speak to","2d261b485c379f4f"],
@@ -2276,9 +2280,7 @@
    ["sovereign","none","The local lord's household; land rights and feudal obligation give them a formal claim to authority, though other powers","0765b566a013f7de"]
   ],
   "src/domain/seat/readerFace.js": [
-   ["sovereign","none","The steward rules in the lord's name, and the household is where that right comes from, but who signs what has become a ","9a28c07e2650ee74"],
-   ["threat","none","The guild is stronger than they are. They can only make arrests where it is safe to, and everyone knows it.","1775747a779825d8"],
-   ["threat","none","The guild is stronger than they are\\\\. They can only make arrests where it is safe to, and everyone knows it\\\\.","e7bdd216806f7431"]
+   ["threat","none","The guild is stronger than they are. They can only make arrests where it is safe to, and everyone knows it.","1775747a779825d8"]
   ],
   "src/domain/spatial/generosityEV.js": [
    ["plenty","none","LIVE (E1d, design A2): the MARKET TWIN, wired as the post-REFUSE BONDED FALL-THROUGH (\"you won\\'t give? I\\'ll pay\"). Gra","e4e5e2df5b15bbfa"],

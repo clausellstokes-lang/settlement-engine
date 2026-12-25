@@ -12,8 +12,8 @@
  * @enforced-by tests/domain/townEdit/powerCards.test.js
  */
 import { gridPowerOf } from '../../data/governmentGrid.js';
+import { ANY_WORDS, RIVAL_NOTES } from '../../data/powerPlaceNotes.js';
 import { liveInstitutions } from '../../domain/institutions/institutionRoster.js';
-import { ANY_WORDS, RIVAL_NOTES } from '../../domain/seat/readerFace.js';
 import { ruledByTheGrid } from '../../domain/seat/seatLaw.js';
 import { isEdited } from '../../domain/userEdits.js';
 import { RANK_STANDINGS } from './factionStanding.js';
