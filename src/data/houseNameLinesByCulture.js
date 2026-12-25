@@ -197,12 +197,12 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bNoble court circles\b/g, 'The governor\'s audience'),
     // Town council
     twin(/\ba council of prominent citizens\b/g, 'the town\'s notables'),
-    twin(/\bA council of prominent citizens sees to the (\w+)'s common affairs\b/g, 'The town\'s notables see to the $1\'s common affairs'), // a plural takes a plural's verb (row 526)
+    twin(/\bA council of prominent citizens sees to the (\w+)'s common affairs\b/g, 'The notables here see to the $1\'s common affairs'), // a plural takes a plural's verb (row 526)
     twin(/\bA council of prominent citizens\b/g, 'The town\'s notables'),
     twin(/\ba loose council of leading citizens\b/g, 'the town\'s leading notables'),
-    twin(/\bA loose council of leading citizens sees to the (\w+)'s common business\b/g, 'The town\'s leading notables see to the $1\'s common business'),
+    twin(/\bA loose council of leading citizens sees to the (\w+)'s common business\b/g, 'The leading notables here see to the $1\'s common business'),
     twin(/\bA loose council of leading citizens\b/g, 'The town\'s leading notables'),
-    twin(/\b(The town's leading notables see [^.]*\. )It answers to no one in particular\b/g, '$1They answer to no one in particular'), // row 526
+    twin(/\b(The leading notables here see [^.]*\. )It answers to no one in particular\b/g, '$1They answer to no one in particular'), // row 526
     twin(/\ban elected council\b/g, 'an elected body'),
     twin(/\bAn elected council\b/g, 'An elected body'),
     twin(/\bcouncil bench\b/g, 'notables\' sitting'),

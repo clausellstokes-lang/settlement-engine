@@ -22,7 +22,7 @@
 import { groundsStandingOf } from '../facts/groundsStanding.js';
 import { filterDeclared, lineText } from '../facts/drawDeclared.js';
 import { factsOf } from '../facts/factsOf.js';
-import { LUXURY_BAND, LUXURY_CLASS, NOT_A_GOOD } from '../../data/tradeListDeclarations.js';
+import { CAMELS_WANTED, LUXURY_BAND, LUXURY_CLASS, NOT_A_GOOD } from '../../data/tradeListDeclarations.js';
 import { goodBucketOf } from '../../data/goodBuckets.js';
 import { goodsOfListName } from '../supply/supplyLaws.js';
 import { REVENUE_HOMES } from '../../data/revenueHomes.js';
@@ -61,9 +61,10 @@ const LUXURY_BY_LABEL = new Map(LUXURY_CLASS.map((row) => [fold(row.text), row])
  * luxury by the goods' buckets (`data/goodBuckets.js`); an entry that names no good, a stored town's old label, keeps
  * today's label match (`LUXURY_CLASS`), so both forms are read.
  * @param {string} label the item's label, its trade mark struck
- * @returns {{ needs?: ReadonlyArray<string> } | null}
+ * @returns {{ needs?: ReadonlyArray<string>, excludes?: ReadonlyArray<string> } | null}
  */
 function luxuryRowOf(label) {
+  if (fold(label) === CAMELS_WANTED.text) return CAMELS_WANTED;
   const goods = goodsOfListName(label);
   if (goods) return goods.some((g) => goodBucketOf(g) === 'luxury') ? { needs: LUXURY_BAND } : null;
   return LUXURY_BY_LABEL.get(fold(label)) ?? null;
@@ -100,7 +101,7 @@ export function displayTradeList(list, settlement, options = {}) {
   const declared = kept.map((raw) => {
     const row = luxuryRowOf(tradeMarkOf(raw).label);
     if (exported && ARCANE_SUPPLIES.test(raw)) return { text: raw, needs: ['magic practitioner'] }; // nobody buys in what nobody here can use
-    return row ? { text: raw, needs: row.needs } : raw;
+    return row ? { text: raw, needs: row.needs, excludes: row.excludes } : raw;
   });
   return filterDeclared(declared, {
     facts: () => factsOf(settlement),

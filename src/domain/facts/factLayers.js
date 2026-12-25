@@ -101,6 +101,9 @@ export const LEAVES = Object.freeze({
   tier: home('tier', 1, ['tier']),
   populationBand: home('populationBand', 1, ['population']),
   hasInstitution: home('hasInstitution', 1, ['institutions'], { call: 'factsCall' }),
+  goodsByWater: home('goodsByWater', 1, ['config', 'institutions']),
+  severalSmithies: home('severalSmithies', 1, ['institutions']),
+  severalMills: home('severalMills', 1, ['institutions']),
   sacredHouse: home('sacredHouse', 1, ['institutions']),
   market: home('market', 1, ['institutions']),
   legalHouse: home('legalHouse', 2, ['availableServices', 'institutions']), // BAR5-THINGS (LAW 4): a house of written law (`legalHouse.js`); layer 2: it reads the services (CLOSE-SWEEP S2)

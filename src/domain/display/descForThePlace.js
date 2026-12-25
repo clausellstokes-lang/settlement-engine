@@ -16,6 +16,9 @@ import { DESC_NEEDS } from '../../data/institutionDescNeeds.js';
 import { declarationAdmits, declarationOf } from '../facts/factVocabulary.js';
 import { lineText } from '../facts/drawDeclared.js';
 import { hashKey, speakTierNoun } from './stateProse/stateProseKernel.js';
+import { asThePoolsSpell } from './poolSpelling.js';
+import { descPrintedBritish } from './descWordsBritish.js';
+import { saidAtItsSize } from './toldAtSize.js';
 
 /** @typedef {import('../facts/factVocabulary.js').FactsLike} FactsLike */
 /** @typedef {{ asks: ReadonlyArray<object>, late: ReadonlyArray<object>, plain: ReadonlyArray<{ asks: object, rows: ReadonlyArray<import('../../data/institutionDescNeeds.js').PlainLine> }>, pool: ReadonlyArray<string> }} Known */
@@ -52,8 +55,19 @@ const SPOKEN = new Map();
 /** @param {string} noun */
 function spokenAt(noun) {
   let table = SPOKEN.get(noun);
-  if (!table) SPOKEN.set(noun, (table = new Map([...knownLines().keys()].reverse().map((line) => [speakTierNoun(line, noun).trim(), line]))));
+  if (!table) {
+    const lines = [...knownLines().keys()].reverse();
+    // a change of size once stored a line as it was printed, told at the new size: that is the same line, found after the tables' own
+    const told = lines.map((line) => /** @type {[string, string]} */ ([saidAtItsSize(descPrintedBritish(speakTierNoun(line, noun).trim(), noun), noun), line]));
+    SPOKEN.set(noun, (table = new Map([...told, ...lines.map((line) => /** @type {[string, string]} */ ([speakTierNoun(line, noun).trim(), line]))])));
+  }
   return table;
+}
+
+/** A stored description as the tables hold it, in the size's own word; one that no table knows comes back as it is. @param {string} stored @param {string} noun @returns {string} */
+export function asTheTablesHoldIt(stored, noun) {
+  const line = asThePoolsSpell(stored), known = spokenAt(noun).get(line) ?? spokenAt(noun).get(stored);
+  return known === undefined ? line : speakTierNoun(known, noun).trim();
 }
 
 /** @param {unknown} asks @param {FactsLike} facts */
