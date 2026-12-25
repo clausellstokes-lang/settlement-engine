@@ -13,6 +13,8 @@ New files:
 - src/domain/display/chainWorkers.js: who works a chain here, on what ground, and what comes of it. Every page that prints a chain reads it, through chainsOnPage.js.
 - src/domain/display/exportPotentialShown.js: the note "half-finished" is not made of a good that is finished here.
 - src/domain/display/linesResaid.js: the stored lines that are said otherwise.
+- src/domain/display/wantOnPrices.js: a person's want on the prices of the day, moved out of priceLines.js. It and institutionSentenceNoun.js are pinned in
+  vite.config.js beside what they read: left to the derivation, five chunks waited for one another and the built site did not start.
 - src/domain/supply/broughtIn.js: whether a ware, or what it is made of, is on the list of imports.
 - tests/domain/coherence/slipsEconomy.test.js: the sweep, 29 births of every size. Red on the start commit.
 - tests/domain/coherence/slipsEconomyWords.test.js: one case for each fault.
@@ -23,7 +25,7 @@ New files:
 - 6: cured. The tension speaks of those who buy from the place, not of a trade it lives on. historyData.js.
 - 8: cured. "Workers afraid for their wages" became families who live by what is sold here; the voice "Wages late again." begins at a village. historyData.js, tensionSideMeanings.js, saidLines.js.
 - 13: left. The flock is there and is kept; a dozen people eat and wear what it gives, and a thing eaten at home is on no list of goods sold.
-- 26, 158, 240: cured. A place that sells grain of its own names its fields first in the food line; warehouses fill after the harvest only where grain is grown. foodways.js, foodSurplus.js, the annex.
+- 26, 158, 240: cured. A place that sells grain of its own names its fields first in the food line; warehouses fill after the harvest only where grain is grown. foodways.js, the annex.
 - 46, 71, 94: cured. The three drink lines and the lines like them say nothing of cheapness; the price below says it. institutionServices.js, serviceLinePrinted.js.
 - 48: cured. "Some of the work". The annex, economy.
 - 49, 91: cured. "Trade dependent" and "Needs X from outside" are said only where an import names the ware or what it is made of. supplyLack.js, supplyShown.js, priceReasons.js.
@@ -37,7 +39,7 @@ New files:
 - 90, 133: cured. "The work done here earns all that it should": it speaks of the work that is done, not of what the land could give. outputInWords.js.
 - 92: left. Honey is sold and fine wax is wanted: a place can have the first and too little of the second.
 - 98: cured. The carts on the road out hold cloth, not wool. arrivalProse.js.
-- 99: cured. Where trade is slow the keeper wants to keep the house going. priceLines.js.
+- 99: cured. Where trade is slow the keeper wants to keep the house going. wantOnPrices.js.
 - 102, 190: cured. A harvest from a ground that is worked out has no card, and a chain at work names no worked-out ground as its source. chainWorkers.js.
 - 103: cured. Leather goods and kept food come from the butcher, the dairy and the leather trades; horses from the stables. chainWorkers.js.
 - 134, 162: cured. The sentence says that some of the wool is sold raw, or that nobody works it. The annex, economy.
@@ -47,7 +49,7 @@ New files:
 - 138, 224: cured. A good of the ground that is made here and bought in as well carries the page's own star among the imports, "the land gives too little". economicsView.js, broughtIn.js.
 - 139: cured. An entry that stands whole inside a longer one is not listed twice. tradeListDisplay.js.
 - 140: left. The page says that gems lie near and never that they are dug, and it says so of every ground nobody works. A line that nobody works them would be a new row.
-- 160: cured. Where none is brought in, the want is to find someone who brings it. priceLines.js.
+- 160: cured. Where none is brought in, the want is to find someone who brings it. wantOnPrices.js.
 - 163, 193, 225, 242: cured. The powers around know what the ground is worth; that little of it stays is not said. The annex, economy, with outputInWords.js.
 - 174, 282: cured. The mine-master sells ore "when there is any to sell". A mine that is worked out is stopped for lack of ore, and no chain runs through it where somebody else does the work. titleSecretsPresentations.js, supplyLack.js, chainWorkers.js.
 - 191: cured. Where iron is in glut its carts are not late. priceLines.js.
@@ -105,8 +107,8 @@ Where it stands is in brackets.
 33. "Takes crude ore and refines it over charcoal fire into metal the smith can work." [institutionDescVariants.js]
 34. "Local flocks provide raw wool, and some of it is worked into cloth here." [incomeLineSiblings.js]
 35. "Carts of iron keep coming, and there is more of it here than anyone will buy. The carters want their pay all the same." [priceLines.js]
-36. "Keep {house} going until trade picks up, and put something by." [priceLines.js]
-37. "Find someone who will bring {good} here, and buy it in bulk." [priceLines.js]
+36. "Keep {house} going until trade picks up, and put something by." [wantOnPrices.js]
+37. "Find someone who will bring {good} here, and buy it in bulk." [wantOnPrices.js]
 38. "Too little {ware} here." [priceReasons.js]
 39. "Food costs more here." [priceReasons.js]
 40. The three drink lines and the rough stone and plain plates lines of institutionServices.js, without "Cheap.", "cheap" and "cheaply", and nothing added.
