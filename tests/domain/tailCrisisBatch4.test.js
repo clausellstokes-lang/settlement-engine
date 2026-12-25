@@ -62,7 +62,7 @@ const FALSE = [
   ['r2s-mass_migration-city-27', 'Merchant Guild Council no stake yet', 'The Merchant Guild Council must answer for it · it governs here'], // 13199
   ['r2s-mass_migration-city-3', 'Democratic assembly no stake yet', 'The Democratic assembly must answer for it · it governs here'], // 06464
   ['r2s-mass_migration-city-2', 'Merchant oligarchy no stake yet', 'The Merchant oligarchy must answer for it · it governs here'], // 13370
-  ['r2r-hamlet-32', "Creditor's Representative no stake yet", "The Creditor's Representative is split · it speaks for the creditor the hamlet owes"], // K12: the verb; re-keyed by identity, TAIL-CRISIS-6 (K25 (a)): the debt's own party has its stake
+  ['r2r-hamlet-32', "Creditor's Representative no stake yet", "The Creditor's Representative has a hand in it · it speaks for the creditor the hamlet owes"], // R1 CRISIS, class 8: the reason tells of no split; K12: the verb; re-keyed by identity, TAIL-CRISIS-6 (K25 (a)): the debt's own party has its stake
   ['r2r-village-57', 'Artisans no stake yet', 'The Merchants gain · a rival claim to govern gains by it'], // K12: the verb, agreeing; re-keyed by identity, TAIL-CRISIS-6 (K25 (c)): the untouched row is silent by design, the section's other rows print
   ['r2s-religious_conversion-metropolis-12', 'People listen now and then to the New Faith Community in the metropolis’s affairs.', 'The New Faith Community is suppressed in the metropolis.'], // 03046
   ['r2r-town-21', 'People listen now and then to Religion in the town’s affairs.', 'Religion is suppressed in the town.'], // 03046's shape (RE-AIMED 2026-12-21: "Religion" takes no article)
