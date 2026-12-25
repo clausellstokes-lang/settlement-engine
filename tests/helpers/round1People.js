@@ -16,6 +16,25 @@ const COMMAND = /garrison commander|watch commander|watch captain|watch sergeant
 const GREAT = new Set(['Jarl', 'Rājā', 'Rānī', 'Emir', 'Emira', 'Tlatoani', 'Daimyō']);
 const titleOf = (c) => String(c?.institution?.title || c?.title || '');
 
+const OPEN_RIVAL = /new trader keeps undercutting|business rival has offered|rival has matched their prices|rival has hired away|family they put out of business|prices are fixed across the whole market|competitor has not noticed|rival they ruined/;
+const TAKEN = /baker|butcher|fish|brew|alewife|maltster|vintner|inn|tavern|waystation|apothecary|healer|dairy|miller|grain|salt|beekeeper/;
+/** Round 2, met again: who holds what a crisis made scarce, a bad batch, and the ways into a place. @param {Record<string, any>} record @returns {Array<{ slip: string, of: string }>} */
+export function round2PeopleSlips(record) {
+  const s = printRecordOf(record, { audience: 'owner' });
+  /** @type {Array<{ slip: string, of: string }>} */ const out = [];
+  /** @type {string[]} */ const ways = [];
+  for (const c of s.npcs) {
+    const title = titleOf(c); const hook = String((c.plotHooks || [])[0] || '');
+    if (OPEN_RIVAL.test(hook) && (title === 'the grain factor' || (c.memberships || []).some((m) => m.rank === 1 && /Grain Holders|Quarantine|Occupiers/.test(m.power)))) out.push({ slip: 'an open rival of one who holds what is scarce', of: `${c.name}, ${title}: ${hook}` });
+    if (/fell sick from a batch/.test(hook) && !TAKEN.test(title)) out.push({ slip: 'a bad batch of one who sells none', of: `${c.name}, ${title}: ${hook}` });
+    ways.push(...((rootsLineOf(s, c) || '').match(/by (?:road|sea|the river)/g) || []));
+  }
+  const road = ['road', 'crossroads', 'mountain_pass'].includes(s.config?.tradeRouteAccess);
+  if (road && ways.length > 11 && !ways.includes('by road')) out.push({ slip: 'nobody came by the road, where roads meet', of: `${s.config.tradeRouteAccess}, ${s.config.terrainType}: ${ways.length} cards ${ways[0]}` });
+  if (!road && ways.includes('by road') && (/^(?:riverside|coastal)$/.test(String(s.config?.terrainType)) || ['port', 'river'].includes(s.config?.tradeRouteAccess))) out.push({ slip: 'one who came by a road that is not there', of: `${s.config.tradeRouteAccess}, ${s.config.terrainType}` });
+  return out;
+}
+
 /** @param {Record<string, any>} record a birth, or a stored settlement @returns {Array<{ slip: string, of: string }>} */
 export function round1PeopleSlips(record) {
   const s = printRecordOf(record, { audience: 'owner' });

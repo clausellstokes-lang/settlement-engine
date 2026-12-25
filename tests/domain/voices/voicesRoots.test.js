@@ -119,7 +119,8 @@ describe('a person\'s roots (way A: view time, keyed on the town)', () => {
   });
 
   it('an isolated place has nearly none who came grown', () => {
-    const iso = born.filter((b) => b.route === 'isolated').flatMap((b) => [...rootsOf(b.s).values()]);
+    // 2026-12-25 (R1 PEOPLE 7): one whose own name tells of another place ("Asmund of Vik") came from there, however hard the road; the law is of the others
+    const iso = born.filter((b) => b.route === 'isolated').flatMap(({ s }) => s.npcs.filter((n) => readNameParts(n.name).reads !== 'place').map((n) => rootsOf(s).get(n.id)).filter(Boolean));
     expect(iso.length).toBeGreaterThan(0);
     expect(iso.filter((r) => r.kind === 'came-grown').length / iso.length).toBeLessThan(0.15);
   });

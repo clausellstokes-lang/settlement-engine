@@ -53,6 +53,8 @@ export const ROOTS_TUNING = Object.freeze({
   oldOfStayed: 0.5,
   /** a bearer of a noble power: the share that is of old family where the town is old enough */
   oldOfNoble: 0.85,
+  /** where a place has a road as well as water: the share of the families that came by the road */
+  byRoad: 0.5,
   /** however many the size and the route give, no more than this share of the families came */
   cameAtMost: 0.9,
   /** of the families that came, the weights of why (posted only where a member holds a power that posts) */
@@ -150,7 +152,9 @@ function composeRoots(s) {
   const tier = str(s.tier) || str(config.settType);
   const route = str(config.tradeRouteAccess) || 'road';
   const water = waterAccessKind(config.terrainType, route);
-  const how = water === 'maritime' ? 'sea' : water === 'river' ? 'river' : 'road';
+  const byWater = water === 'maritime' ? 'sea' : water === 'river' ? 'river' : null;
+  // a place on the water with a road into it has two ways, and its newcomers came by one or the other; one with water alone has one way
+  const twoWays = byWater !== null && /^(?:road|crossroads|mountain_pass)$/.test(route);
   const age = Number(s.history?.age);
   const townYears = Number.isFinite(age) && age > 0 ? Math.floor(age) : null;
   const cameShare = Math.min(T.cameAtMost, (Object.hasOwn(T.cameByTier, tier) ? T.cameByTier[/** @type {keyof typeof T.cameByTier} */ (tier)] : T.cameByTier.town)
@@ -191,6 +195,7 @@ function composeRoots(s) {
       const years = Math.max(fewest, 1 + Math.floor(drawOf(`${fk}::years`) * maxYears));
       // nobody is posted anywhere before they are of an age to hold a post
       const weights = Object.entries(T.why).filter(([w]) => w !== 'posted' || (posts && eldest - years >= POSTED_AT));
+      const how = byWater && !(twoWays && drawOf(`${fk}::how`) < T.byRoad) ? byWater : 'road'; // those who came together came one way
       const total = weights.reduce((a, [, p]) => a + p, 0);
       let u = drawOf(`${fk}::why`) * total;
       let why = weights[weights.length - 1][0];

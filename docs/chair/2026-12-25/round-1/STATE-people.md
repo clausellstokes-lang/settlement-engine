@@ -43,13 +43,25 @@ majorPowers.js, blocNames.js and governmentGrid.js belong to the lane of power: 
 
 FORGE-AND-PRINT.md gives a printed settlement its own id now, as the order asks.
 
+## Round 2, met again (docs/chair/2026-12-25/round-2/again-people.md on lane/r2-after-2026-12-25)
+
+1. An open rival of one who holds what is scarce: cured by class 9, since the face of a power keeps no shop; and asked for by itself in linesThatFit.js
+   (OPEN_RIVAL, `holdsTheScarce`), so that it holds as well where the first of the Grain Holders, the Quarantine or the Occupiers keeps a house.
+2. A bad batch of one who sells none: the row asks for food, drink or a remedy (SELLS_WHAT_IS_TAKEN). The other rows of a ware were looked
+   through: each asks for one who sells or makes already.
+3. Everybody came by the river: a place on the water with a road into it has two ways, and a family came by one of them, drawn on the
+   settlement's key and the family's name, as its years and reason are, so that kin who came together came one way. A place with water alone
+   keeps its one way. The wordings are unchanged.
+
+All of round 1 and round 2 is read again after a change: crises laid and taken away, roads, sizes, rulers and one step of every other kind.
+
 ## What is next
 
 Nothing of this list is open.
 
 ## How to run the proof again
 
-- npx vitest run tests/domain/coherence/round1People.test.js tests/data/lordOfASmallPlace.test.js tests/components/powerWithoutAFirst.test.jsx
+- npx vitest run tests/domain/coherence/round1People.test.js tests/domain/coherence/round2People.test.js tests/data/lordOfASmallPlace.test.js tests/components/powerWithoutAFirst.test.jsx
 - The sweep reads births of every size as the Forge button sends them (tests/helpers/buttonBirths.js) and one under each crisis; what cannot stand
   together is in tests/helpers/round1People.js. It is red on 2ae8965e for every class but the first, which the component test holds.
 
@@ -59,7 +71,10 @@ Tests set to the new truth, each with its reason on the line or here:
 
 - tests/generators/power/claimRungReadsRoster.test.js, claimRungsCommanding.test.js, tests/generators/powerDescClaimLabel.test.js,
   nobleLineNamesTheSeat.test.js, tests/domain/townEdit/powerCards.test.js, powerRename.test.js: the sentences of class 12 as they are now said.
-RED_PLACE
+- tests/domain/voices/voicesRoots.test.js: one named for another place came, in an isolated place too; the law of few newcomers is asked of the others.
+
+What the lane moves in lists that only shrink, for the chair to close: see "What is red and why" in docs/chair/2026-12-25/slips/STATE-people.md; this list
+adds no new row to the scans of presumed things and classes. The goldens named there hold the words of births, the tempers of class 5 among them.
 
 ## New sentences, letter for letter
 

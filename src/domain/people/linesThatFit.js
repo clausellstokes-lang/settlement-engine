@@ -85,6 +85,8 @@ function readersOf(s) {
     inPublicOffice: (/** @type {Rec} */ c) => servesOffice(c) || rules(c) || memberships(c).some((m) => m.power === governing && typeof m.rank === 'number'),
     /** the power of trade a person belongs to openly, or '' */
     tradePower: (/** @type {Rec} */ c) => text(memberships(c).find((m) => m.veiled !== true && /^(?:economy|crafts)$/.test(kindOfPower.get(m.power) || ''))?.power),
+    /** the first of a power that a crisis raised over what is scarce or forbidden: the food, the ways in and out */
+    holdsTheScarce: (/** @type {Rec} */ c) => /\bgrain factor\b/.test(text(c?.institution?.title)) || memberships(c).some((m) => m.rank === 1 && /\b(?:grain holders|quarantine|occupiers|occupation)\b/i.test(text(m.power))),
     guildStands: names.some((n) => /\bguilds?\b/i.test(n)),
   };
 }
@@ -227,12 +229,14 @@ const HOOK_ASKS = Object.freeze([
   [/^There is a shipment in their warehouse|^One of their most reliable suppliers|^A valuable cargo|^A buyer has paid them in advance|^Two buyers are coming|^Their scales were found|^A buyer who always haggled|^Someone they cannot afford to refuse wants them to price|^They cannot work out why a rival has started praising their goods|keep the neighbour's tally|^Half the street bought on credit|^Both their price lists|^A supplier is providing|^They have quietly stopped paying a supplier/, (c, f) => sellsWares(c) && !f.rules(c)],
   [/their master craftsman|^Customers are blaming them|offered their apprentice|brought back a piece of their work|^They have made something flawed|^They have had an order that only they|^Someone is paying their workers to say|^Their apprentice talked/, (c) => makesThings(c)],
   [/whole business|the business was only ever lent/, (c, f) => hasCustomers(c) && !holdsPost(c) && !f.rules(c) && !f.bornToIt(c)],
-  [/^A business rival has offered|^They can prove that prices|^A new trader keeps|^A competitor has not noticed|^For years their bookkeeper|^A customer who fell sick|^A rival has hired away|^A lender has bought the note on their shop|^A family they put out of business|^For a month a rival|^A hand they took on|old customer's will|^Two of their oldest customers|^The child of a rival|^They were paid in false coin|^They hold a pledge|^The family of a customer|^Their best customer|^A customer paid them|^A regular customer/, (c, f) => hasCustomers(c) && !f.bornToIt(c) && !f.rules(c)],
+  [/^A business rival has offered|^They can prove that prices|^A new trader keeps|^A competitor has not noticed|^For years their bookkeeper|^A rival has hired away|^A lender has bought the note on their shop|^A family they put out of business|^For a month a rival|^A hand they took on|old customer's will|^Two of their oldest customers|^The child of a rival|^They were paid in false coin|^They hold a pledge|^The family of a customer|^Their best customer|^A customer paid them|^A regular customer/, (c, f) => hasCustomers(c) && !f.bornToIt(c) && !f.rules(c)],
   // a tower's or a school's strongroom, a front, a punishment
   [/^Someone got past the ward on their vaults/, (c) => /\b(?:tower|academy|college|mages|guild|archmage|chancellor)\b/i.test(`${text(c.title)} ${text(c.institution?.key)}`)],
   [/^A measurement they have taken|^Each time they measure|^An instrument they built/, (c) => !/^the scroll scribe$/.test(text(c.title))],
   [/one of their fronts by name/, (c) => isOfWork(c, 'gangs') || isOfWork(c, 'smuggling') || /network|guild.s master/.test(text(c.title))],
   [/^Someone they once punished/, (c, f) => isOfWork(c, 'law') || isOfWork(c, 'gaol') || isOfWork(c, 'ruling') || COMMANDS.test(text(c.title)) || f.rules(c)],
+  // a batch that made somebody sick: food, drink or a remedy, from one who sells it
+  [/^A customer who fell sick/, (c, f) => hasCustomers(c) && !f.bornToIt(c) && !f.rules(c) && SELLS_WHAT_IS_TAKEN.test(text(c.title) || text(c.institution?.title))],
   // an office
   [/judgement they have not yet given|has paid a fine they set|^A mistaken old ruling|^Every side in a quarrel wants them/, (c, f) => (isOfWork(c, 'law') && c.title !== 'the investigator') || isOfWork(c, 'ruling') || f.rules(c)],
   [/^One of their staff|^Nobody has seen their closest adviser|left in their office|a clerk in their office|ruined by an order they signed|a petition they set aside|collects fees in their name|to their deputy|promised the same post|a ledger they swore|people who need their signature|A rule they wrote|copy of their seal|counted it and signed the tally|promised the same strip|kept a name off a list|have settled by splitting|^Someone they turned away last year|a file on them/, (c, f) => f.inOffice(c)],
@@ -253,6 +257,10 @@ const OF_ANY_SOLDIER = /^They.ve noticed the same group|^An old comrade|^They si
 const YEARS_HERE = /\bfor (?:years|decades)\b|\byears (?:ago|past)\b|\bever since\b|\bevery (?:spring|month)\b|\beach (?:year|season)\b|\blast (?:year|winter|season|spring)\b|\bfor (?:a|two|three) years?\b|\ba year ago\b|\beighteen months\b|\boldest customers\b|\bold customer.s\b|\bold master\b|\bThis year there was no gift|^A mistaken old ruling|^Half the street bought on credit|^An auditor is coming|^Records lower duties|^Cuts stone beyond|\ba year.s takings\b/i;
 /** Such lines of a life before this place, or of what somebody else has long done: true of a newcomer too. */
 const OF_A_LIFE_BEFORE = /disowned relative|sibling.s serious crime|an atrocity|^Took the identity|^Took the money to kill|^Ran from a fight|arrived a decade ago|dead traveller.s purse|deep water years ago|to someone who died years ago|someone else.s debts|^A debt they paid off|^Someone is running up debts|^After years away|^A colleague who was declared dead|^Their spouse has been|^The only other person alive|^One of their staff|Collects the pensions of veterans/;
+/** A hook that supposes an open rival in the same goods. */
+const OPEN_RIVAL = /^A business rival has offered|^They can prove that prices|^A new trader keeps|^A competitor has not noticed|^A rival has hired away|^For a month a rival|^A family they put out of business|^They cannot work out why a rival|^A rival has offered their apprentice|^The child of a rival/;
+/** Those whose wares are eaten, drunk or taken as a remedy. */
+const SELLS_WHAT_IS_TAKEN = /baker|butcher|fishmonger|brew|alewife|maltster|vintner|innkeeper|inn keeper|tavern|waystation|apothecary|healer|dairy|miller|grain factor|granar|salt master|beekeeper/;
 const YEARS_BY_THEN = 24;
 /** Whether a line that looks back over years here can be this person's. @param {string} line @param {Rec} c @param {Facts} f */
 const yearsAllow = (line, c, f) => !YEARS_HERE.test(line) || OF_A_LIFE_BEFORE.test(line) || (!f.isNew(c) && f.aged(c, YEARS_BY_THEN));
@@ -266,6 +274,7 @@ export function hookFits(line, card, f) {
   if (home === 'criminal' && card.category !== 'criminal' && !OF_ANYBODY.test(line)) return false;
   if (home === 'military' && !COMMANDS.test(text(card.title) || text(card.institution?.title)) && !OF_ANY_SOLDIER.test(line)) return false;
   if (!yearsAllow(line, card, f)) return false;
+  if (OPEN_RIVAL.test(line) && f.holdsTheScarce(card)) return false;
   if (home === 'religious' && FAITH_WORDS.test(line) && !isOfWork(card, 'faith')) return false;
   const row = HOOK_ASKS.find(([re]) => re.test(line));
   return row ? row[1](card, f) : true;
