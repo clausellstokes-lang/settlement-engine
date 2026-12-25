@@ -62,13 +62,15 @@ const REFUSED = /** @type {Array<[string, string, (t: any) => string, string, st
   ['C27440', 'r2r-town-4', conflictOf, 'The merchants have stopped attending the sessions.', 'The merchants have argued against every one of them, and nothing has been settled yet.'],
   ['C36418', 'r2r-hamlet-28', conflictOf, 'The last harvest failed badly.', `The ${FAILED_SOURCE_WORDS.fish} failed badly this year.`],
   ['C36418', 'r2s-famine-thorp-1', conflictOf, 'The last harvest failed badly.', `The ${FAILED_SOURCE_WORDS.livestock} failed badly this year.`],
-  ['C21481', 'r2r-town-54', (t) => relationOf(t, 'Feudal Appointee', 'Religion'), 'Each props up the other.', 'but the two are now at odds over'],
+  // RE-PICKED 2026-12-25 (the people of a conflict, the ranks): was town-54, whose Religion is stronger than the seat now; the lowest of its family that holds the row
+  ['C21481', 'r2r-town-13', (t) => relationOf(t, 'Feudal Appointee', 'Religion'), 'Each props up the other.', 'but the two are now at odds over'],
   // the bargain may still be told, but it does not END the row: the quarrel follows it (' ‖' marks the row's end)
   ['C31100', 'r2s-occupied-hamlet-2', accountOf, 'Nothing large is settled in the hall without bargaining', 'Nothing large is settled in the hall until the occupiers have approved it.'],
   // RE-PICKED BY THE PREMISE (births (d) re-deal, 2026-12-21, the chair's ruling D): the births re-deal town-9's quarrels (its seat's
   // one quarrel is now with the Merchants, none with the Military); r2r-town-34 is the lowest r2r-town of 200 whose bargain row
   // "both are stronger for it" stands beside a conflict of its pair BELOW HIGH (the Guild Council ~ the Military, moderate)
-  ['C51168', 'r2r-town-86', (t) => `${relationOf(t, 'Guild Council', 'Military')} ‖`, 'and both are stronger for it. ‖', 'Even so, the two are now at odds over'],
+  // RE-PICKED 2026-12-25 likewise: was town-86 and its Guild Council, whose two are at odds no more
+  ['C51168', 'r2r-town-7', (t) => `${relationOf(t, 'Council of Notables', 'Military')} ‖`, 'and both are stronger for it. ‖', 'Even so, the two are now at odds over'],
 ]);
 /** KEEP: [row, town, what is read, the true sibling that still prints] */
 const KEEP = /** @type {Array<[string, string, (t: any) => string, string]>} */ ([

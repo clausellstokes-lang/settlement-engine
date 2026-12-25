@@ -12,7 +12,8 @@
  * THE PAIR: of all pairs at odds across the two powers, the best ranked by the places INSIDE the two powers (the worse place of the
  * two first, then the two together); open enemies and rivals before a tense tie at equal places; then the order of the roster.
  * AT ODDS: an open tie of type enemy or rival, or an open tie of a kind in TENSE_KINDS. Never a covert tie, never an ousted person.
- * WHERE NO PAIR AT ODDS STANDS: the first in rank of each side, standing null. A side with nobody answers nobody.
+ * WHERE NO PAIR AT ODDS STANDS: the first in rank of each side, standing null, never one whose side is the other power. A side with nobody
+ * answers nobody.
  *
  * Total over any input, draw-free, and free of the people's data tables (it stands in pages that are painted first).
  * @enforced-by tests/domain/people/pointPeople.test.js
@@ -27,9 +28,11 @@ import { membershipIn, membershipsOf } from './membership.js';
 /** @typedef {{ a: Card, b: Card, ranks: [number, number], standing: Standing, at: [number, number] }} PairAtOdds */
 
 /**
- * THE KINDS OF TIE WHOSE OWN NAME STATES A STRAIN between the two, beside enemies and rivals: the political kinds, the kinds of debt, and
- * the one family kind, which is a complication by its name. By the kind's key, with the name it prints (data/npcData.js and
- * data/people/widenedTieLines.js; tests/domain/people/pointPeople.test.js holds this table against them).
+ * THE KINDS OF TIE WHOSE OWN WORDS STATE A STRAIN between the two, beside enemies and rivals: the political kinds, the two kinds of debt that
+ * hold one under the other (a protection paid for, a treasury in a lender's hand), and the one family kind, a complication by its name. An
+ * old debt and money on account are not among them: their own lines tell of thanks and of patience (the chair's ruling of 2026-12-25).
+ * By the kind's key, with the name it prints (data/npcData.js and data/people/widenedTieLines.js; tests/domain/people/pointPeople.test.js
+ * holds this table against them).
  */
 export const TENSE_KINDS = Object.freeze({
   gov_mil_friction: 'Jurisdictional Tension',
@@ -37,8 +40,6 @@ export const TENSE_KINDS = Object.freeze({
   secret_between: 'A Secret Between Them',
   econ_crim_exploitation: 'Protection Arrangement',
   gov_econ_dependence: 'Financial Dependence',
-  old_debt: 'Outstanding Debt',
-  money_on_account: 'Money on Account',
   family_complication: 'Family Complication',
 });
 const TENSE_NAMES = new Set(/** @type {string[]} */ (Object.values(TENSE_KINDS)));
@@ -125,7 +126,8 @@ export function pairsAtOdds(people, ties, powerA, powerB) {
 }
 
 /**
- * The first in rank of a power among those who may stand for it: its own side's people before a member whose side is elsewhere.
+ * The first in rank of a power among those who may stand for it: its own side's people before a member whose side is a third power. A member
+ * whose side is the other power of the two never stands for this one, so who is named does not turn on the order of the parties.
  * @param {ReadonlyArray<Card>} roster @param {string} power @param {string} other @param {Card | null} [not] a person already standing
  * @returns {Card | null}
  */
@@ -133,8 +135,9 @@ function firstOf(roster, power, other, not = null) {
   /** @type {{ card: Card, own: number, place: number, at: number } | null} */
   let best = null;
   roster.forEach((card, at) => {
-    if (!stands(card) || card === not || !membershipIn(card, power)) return;
-    const row = { card, own: sideOf(card, power, other) === power ? 0 : 1, place: placeOf(card, power), at };
+    const side = sideOf(card, power, other);
+    if (!stands(card) || card === not || !membershipIn(card, power) || side === other) return; // whoever is on the other side stands for it, never for this one
+    const row = { card, own: side === power ? 0 : 1, place: placeOf(card, power), at };
     if (best === null || (row.own - best.own || row.place - best.place || row.at - best.at) < 0) best = row;
   });
   return best ? /** @type {{ card: Card }} */ (best).card : null;
@@ -166,9 +169,8 @@ export function pointPeopleOf(record, conflict) {
 
 /**
  * WHAT A READER'S PAGE MAY NAME: the same reading of the record the reader is served, and of it only the pair that no other pair could
- * stand before: the two who lead the two powers, at odds by a tie the served record shows. A served record does not say what it leaves
- * out, so of any lesser pair the page could not know that it is the maker's own; then the two powers stand alone. The first-in-rank
- * rule is the maker's alone.
+ * stand before: the two who lead the two powers, at odds. So the pair a reader's page names is the maker's own or nobody; of any lesser
+ * pair it names nothing, and the two powers stand alone. The first-in-rank rule is the maker's alone.
  * @param {Town | null | undefined} served the record the reader is served @param {Quarrel | null | undefined} conflict
  * @returns {{ people: [string | null, string | null], standing: Standing | null, pairs: number }}
  */
@@ -178,4 +180,20 @@ export function readerPointPeopleOf(served, conflict) {
   return best && best.ranks[0] === 1 && best.ranks[1] === 1
     ? { people: [String(best.a.id), String(best.b.id)], standing: best.standing, pairs: 1 }
     : { people: [null, null], standing: null, pairs: 0 };
+}
+
+/**
+ * PEACE MADE across a conflict's two powers between two records: two people stood at odds across them in the first, everybody who stood at
+ * odds is still there in the second, and two of them have no tie at odds left. Asked of a step's own end before a conflict is taken out
+ * (townEdit/peaceEnds.js), and by the page that tells what a change does (components/townPages/followsTold.js) of a conflict that went.
+ * @param {Town | null | undefined} before @param {Town | null | undefined} s @param {Quarrel} conflict @returns {boolean}
+ */
+export function peaceMadeIn(before, s, conflict) {
+  const parties = partiesOf(conflict);
+  if (!parties) return false;
+  const here = new Set(/** @type {Card[]} */ (list(s?.npcs)).filter(stands).map((p) => String(p.id)));
+  const atOdds = (/** @type {unknown} */ x, /** @type {unknown} */ y) => /** @type {Tie[]} */ (list(s?.relationships)).some((t) => oddsOfTie(t) !== null
+    && ((String(t.from) === String(x) && String(t.to) === String(y)) || (String(t.from) === String(y) && String(t.to) === String(x))));
+  const was = pairsAtOdds(before?.npcs, before?.relationships, parties[0], parties[1]);
+  return was.length > 0 && was.every((pair) => here.has(String(pair.a.id)) && here.has(String(pair.b.id))) && was.some((pair) => !atOdds(pair.a.id, pair.b.id));
 }

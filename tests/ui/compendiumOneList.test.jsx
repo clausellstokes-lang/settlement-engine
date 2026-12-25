@@ -15,7 +15,7 @@ import { render, cleanup, fireEvent, act } from '@testing-library/react';
 // names are held here with the switch set on before the list is built, so the guarantee stands for the day it is shown.
 vi.hoisted(() => { vi.stubEnv('VITE_COMPENDIUM_CALAMITY_SHOWN', 'true'); });
 import CompendiumPanel from '../../src/components/CompendiumPanel.jsx';
-import { matchCompendium } from '../../src/components/compendium/CompendiumGlobalSearch.jsx';
+import { matchCompendium } from '../../src/components/compendium/compendiumSearchList.js';
 import { compendiumGlobalSearchIndex } from '../../src/components/compendium/institutionSearchEntries.js';
 import { landingOf } from '../../src/components/compendium/CompendiumRoll.jsx';
 import { COMPENDIUM_INDEX } from '../../src/domain/compendium/searchIndex.js';

@@ -21,6 +21,7 @@ import { factsOf } from '../domain/facts/factsOf.js';
 import { getActiveRng } from '../kernel/rngContext.js';
 import { createPRNG } from '../kernel/prng.js';
 import { migrationDirectionOfConfig } from '../domain/migrationDirection.js';
+import { grainTakenOff } from '../domain/supply/goodsTownInputs.js';
 import { FOOD_IMPORT_RATES, SIEGE_PRODUCTION_KEPT } from '../data/foodImportRates.js';
 import { FOOD_SECURITY_BANDS, FOOD_SECURITY_CUTS, foodSecurityFlagsOf } from '../data/bandLadders.js';
 import { foodKindsGapOf } from '../data/foodKindsTerm.js';
@@ -197,7 +198,9 @@ export function generateFoodSecurity(tier, institutions, config, storesShare = 1
   const tierImportNeed = hinterlandShareOf(tier); // the hinterland share, one table (FOOD-2)
   // The advance loop's import dial (foodLedger.importDependency: what the trade channel can carry when the
   // world pulse runs), never a share a sentence prints: the ONE import share is `importPct` below (WIRING-W0).
-  const importDependency = Math.min(importCapacity, tierImportNeed + (hasMarket ? 0.04 : 0));
+  // A maker who takes grain off the imports has nothing of it brought in: no carts from the country around, no channel, in calm times or in a crisis.
+  const grainOff = grainTakenOff(config);
+  const importDependency = grainOff ? 0 : Math.min(importCapacity, tierImportNeed + (hasMarket ? 0.04 : 0));
 
   // ── Magic food supplement ─────────────────────────────────────────────────
   // Tier-scaled: negligible at thorp/hamlet, meaningful at town+, significant at metro
@@ -320,9 +323,10 @@ export function generateFoodSecurity(tier, institutions, config, storesShare = 1
     deriveIsolationSupport({ tier, tradeRoute: route, institutions, config }),
   );
   const ordinarySupply  = hinterlandSupply + (channelGap > 0 ? channelGap * importCoverageRate : 0);
-  const importCoverage  = isolationImportShare === null
+  const wouldCome       = isolationImportShare === null
     ? ordinarySupply
     : Math.min(ordinarySupply, dailyNeed * isolationImportShare);
+  const importCoverage  = grainOff ? 0 : wouldCome;
 
   // Magic food offset
   let magicOffset = 0;
@@ -473,6 +477,8 @@ export function generateFoodSecurity(tier, institutions, config, storesShare = 1
     // grows less than it needs, and the raw deficit is the need less the production.
     rawDeficit:      Math.max(0, pounds.need - pounds.production),
     importCoverage:  pounds.imported,
+    // What came in before the maker took grain off the imports: the account of goods asks how far flour and bread came then (supply/goodsAccount.js).
+    ...(grainOff ? { importCut: Math.round(wouldCome) } : {}),
     magicOffset:     pounds.magic,
     deficit:         pounds.uncovered,
     // The multiplier dailyProduction was actually computed with: terrain capacity

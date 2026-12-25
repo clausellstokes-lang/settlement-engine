@@ -93,6 +93,12 @@ test.describe('"Top", the section list\'s first entry (X-2 point 3 (b) (ii))', (
     await expect(page.getByRole('searchbox', { name: 'Search this dossier' })).toBeVisible({ timeout: 20_000 }); // its code comes after the page's
     const middles = () => page.evaluate(() => ['.lk-sl-jump .lk-dr-row__more[data-part="sections"] > .lk-dr-row__ctl', '.lk-sl-jump .lk-dr-row__more[data-part="actions"] > .lk-dr-row__ctl', '[role="search"] input'].map((q) => { const r = document.querySelector(q).getBoundingClientRect(); return (r.top + r.bottom) / 2; }));
     await expect.poll(async () => { const [j, a, field] = await middles(); return Math.max(Math.abs(j - field), Math.abs(a - field)); }, 'on the line of the search').toBeLessThanOrEqual(3);
+    const underTheRow = () => page.evaluate(() => {
+      const [row, tabs, head] = ['.lk-sl-jump', '.lk-chrome-index .lk-tabs', 'header'].map((q) => document.querySelector(q).getBoundingClientRect());
+      return { gap: Math.round(tabs.top - row.bottom), docked: Math.abs(row.top - head.bottom) <= 12, seen: tabs.bottom <= window.innerHeight };
+    });
+    const atRest = await underTheRow();
+    expect(atRest).toMatchObject({ docked: false, seen: true });
     await page.evaluate(() => window.scrollTo(0, 1500));
     await expect.poll(async () => (await indexAt(page)).under, 'positive control: read on, the index has left the window').toBeLessThan(-100);
     const under = await page.evaluate(() => document.querySelector('.lk-sl-jump').getBoundingClientRect().top - document.querySelector('header').getBoundingClientRect().bottom);
@@ -111,7 +117,8 @@ test.describe('"Top", the section list\'s first entry (X-2 point 3 (b) (ii))', (
     await expect(entries.first()).not.toHaveAttribute('aria-current', /.*/);
     await entries.first().click();
     await expect(entries, 'pressed, the list is folded').toHaveCount(0);
-    await expect.poll(() => indexAt(page), { timeout: 5_000 }).toEqual({ under: 0, seen: true });
+    // RE-AIMED 2026-12-25: the row of "Jump to" and "Actions" is docked under the header there, so the index stands right under that row, as it does at rest
+    await expect.poll(async () => { const now = await underTheRow(); return { ...now, gap: Math.abs(now.gap - atRest.gap) <= 1 }; }, { timeout: 5_000 }).toEqual({ gap: true, docked: true, seen: true });
     expect(await focusIsSelectedTab(page)).toBe(true);
   });
 });

@@ -1,29 +1,32 @@
 /**
  * domain/townEdit/peaceEnds.js: PEACE ENDS A CONFLICT (the owner's word of 2026-12-25: a conflict between two powers stems from people at
  * odds in them). Where a maker's step changes or removes ties so that no two people stand at odds across the two powers any more, and
- * two did before the step, the conflict ends: its note between the two powers is taken back first (factionDynamics.js :: withoutQuarrel),
- * it leaves both its homes, and the goals that spoke of it are dealt again as when a maker gives a conflict other powers (setQuarrel.js).
+ * two did before the step, the conflict ends: its note between the two powers is taken back first, it leaves both its homes, and the
+ * goals that spoke of it are dealt again as when a maker gives a conflict other powers (setQuarrel.js :: quarrelGone).
  *
- * NEVER ENDED: a conflict the maker wrote words on; one that had no two people at odds before the step (a conflict the maker chose between
- * powers whose people are not at odds, people made anew); one whose people at odds the step took away (a person removed or ousted: it
- * passes to the next pair at odds, else to the next in rank, by people/pointPeople.js alone); one whose people changed sides while their
- * tie stands. A settlement with no seed deals no goal, so nothing ends there.
+ * NEVER ENDED: a conflict whose two powers or whose cause the maker chose (setQuarrel.js :: isMakersQuarrel), or one the maker wrote words
+ * on; one that had no two people at odds before the step (people made anew); one whose people at odds the step took away (a person removed
+ * or ousted: it passes to the next pair at odds, else to the next in rank, by people/pointPeople.js alone); one whose people changed sides
+ * while their tie stands. A settlement with no seed deals no goal, so nothing ends there.
  *
- * AND NEVER WHERE THE END ITSELF WOULD SET TWO AT ODDS AGAIN: the places read the conflicts, so they are laid once more without the conflict,
- * and it ends only if nobody stands at odds across its two powers by those places either.
+ * AND THERE IT STOPS: the places read the conflicts, so they are laid once more without the conflict, and no further. Where those places set
+ * two other people at odds across its two powers, the conflict has ended all the same: a birth too leaves powers with people at odds and
+ * no conflict between them. A goal in a maker's own words that still names it is told to the maker (`left`).
  *
  * Asked once by placesAnew.js, after the places are laid and before a crisis is weighed. Draw-free but for the goals, which are dealt on a
  * stream of the step's own.
  * @enforced-by tests/domain/townEdit/peaceEnds.test.js
  */
 import { createPRNG } from '../../kernel/prng.js';
-import { withoutQuarrel } from '../../generators/factionDynamics.js';
 import { CARD_KINDS } from '../display/cardKinds.js';
-import { oddsOfTie, pairsAtOdds, partiesOf } from '../people/pointPeople.js';
-import { goalsOfQuarrelGone } from './setQuarrel.js';
+import { pairsAtOdds, partiesOf, peaceMadeIn } from '../people/pointPeople.js';
+import { goalOfQuarrelGone, isMakersQuarrel, quarrelGone } from './setQuarrel.js';
+
+export { goalOfQuarrelGone };
 
 /** @typedef {import('./setQuarrel.js').Rec} Rec */
 /** @typedef {import('./delta.js').DeltaLine} DeltaLine */
+/** @typedef {import('./delta.js').LeftLine} LeftLine */
 
 const list = (/** @type {unknown} */ v) => (Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : []);
 /** A conflict's card id, as its page prints it. @param {Rec} c @returns {string} */
@@ -38,48 +41,44 @@ const quarrelsOf = (s) => {
 export const wordedQuarrelsOf = (row) => new Set(list(row?.dossier_edits).flatMap((e) => /^card:conflict:(.+)$/.exec(String(e.part ?? ''))?.[1] ?? []));
 
 /**
- * THE CONFLICTS THAT END IN PEACE at a step: of those that stood before it and stand after it, the ones where two people stood at odds
- * across the two powers before, nobody does now, everybody who stood at odds is still there, and two of them have no tie at odds left.
+ * THE CONFLICTS THAT END IN PEACE at a step: of those that stood before it and stand after it, the ones where peace was made
+ * (people/pointPeople.js :: peaceMadeIn) and nobody stands at odds across the two powers at the step's end.
  * @param {Rec} before the record at the step's start @param {Rec} s the record the step leaves, its places laid
  * @param {{ worded?: ReadonlySet<string> }} [opts] `worded`: the conflicts the maker wrote words on, by id
  * @returns {Rec[]}
  */
 export function conflictsAtPeace(before, s, { worded = new Set() } = {}) {
   const stood = new Set(quarrelsOf(before).map(quarrelIdOf));
-  const here = new Set(list(s?.npcs).filter((p) => p.id != null && p.ousted !== true).map((p) => String(p.id)));
-  const atOdds = (/** @type {unknown} */ x, /** @type {unknown} */ y) => list(s?.relationships).some((t) => oddsOfTie(t) !== null
-    && ((String(t.from) === String(x) && String(t.to) === String(y)) || (String(t.from) === String(y) && String(t.to) === String(x))));
+  const makers = isMakersQuarrel(s);
   return quarrelsOf(s).filter((c) => {
     const parties = partiesOf(c);
-    if (!parties || !stood.has(quarrelIdOf(c)) || worded.has(quarrelIdOf(c))) return false;
-    const was = pairsAtOdds(before?.npcs, before?.relationships, parties[0], parties[1]);
-    if (!was.length || pairsAtOdds(s?.npcs, s?.relationships, parties[0], parties[1]).length) return false;
-    if (was.some((pair) => !here.has(String(pair.a.id)) || !here.has(String(pair.b.id)))) return false;
-    return was.some((pair) => !atOdds(pair.a.id, pair.b.id));
+    if (!parties || !stood.has(quarrelIdOf(c)) || worded.has(quarrelIdOf(c)) || makers(c)) return false;
+    return peaceMadeIn(before, s, c) && !pairsAtOdds(s?.npcs, s?.relationships, parties[0], parties[1]).length;
   });
 }
 
+/** A goal in a maker's own words that names a conflict which ended by itself: told as gone, never as removed (copy/townPages.js). */
+export const WORDS_NAME_ENDED = 'words_name_ended';
+
 /**
- * One conflict taken out of the record: the note between the two powers first, then both homes, then the goals that spoke of it.
+ * One conflict taken out of the record (setQuarrel.js :: quarrelGone: the note between the two powers first, then both homes, then the
+ * goals that spoke of it), on a stream of the step's own.
  * @param {Rec} s written: its lists are new lists, its people must be copies @param {Rec} quarrel @param {string} seed @param {string} stream the step's word
+ * @returns {LeftLine[]} what its going leaves for the maker
  */
 function takeOut(s, quarrel, seed, stream) {
-  const gone = (/** @type {Rec} */ c) => quarrelIdOf(c) === quarrelIdOf(quarrel);
-  const stand = quarrelsOf(s).filter((c) => !gone(c));
-  if (s.powerStructure) s.powerStructure = withoutQuarrel(s.powerStructure, quarrel, stand);
-  if (Array.isArray(s.conflicts)) s.conflicts = s.conflicts.filter((/** @type {Rec} */ c) => !c || typeof c !== 'object' || !gone(c));
-  if (Array.isArray(s.powerStructure?.conflicts)) s.powerStructure = { ...s.powerStructure, conflicts: s.powerStructure.conflicts.filter((/** @type {Rec} */ c) => !c || typeof c !== 'object' || !gone(c)) };
-  goalsOfQuarrelGone(s, quarrel, createPRNG(seed).fork('town-edit').fork('peace').fork(stream).fork(quarrelIdOf(quarrel)));
+  const { left } = quarrelGone(s, quarrel, createPRNG(seed).fork('town-edit').fork('peace').fork(stream).fork(quarrelIdOf(quarrel)));
+  return left.map((line) => (line.cause === 'words_name_gone' ? { ...line, cause: WORDS_NAME_ENDED } : line));
 }
 
 /**
- * THE CONFLICTS AT PEACE TAKEN OUT, each on its own: the conflict goes, the places (which read the conflicts) are laid once more without it, and
- * only if nobody stands at odds across its two powers by those places either does it end. Where the places laid without it set two people at
- * odds across its powers again, it stands as it stood. No loop: each conflict is asked once.
+ * THE CONFLICTS AT PEACE TAKEN OUT, each on its own: the conflict goes, and the places (which read the conflicts) are laid once more
+ * without it. There it stops: whoever those places set at odds, the conflict has ended. No loop: each conflict is asked once.
  * @param {Rec} before the record at the step's start @param {Rec} s the record the step leaves, its places laid; written where a conflict ends
  * @param {{ worded?: ReadonlySet<string>, stream?: string, settle: (town: Rec) => ReadonlySet<string> }} opts `stream`: the step's word; `settle`: lays the
  *   places of a record anew, writes its ties, and answers whose place moved
- * @returns {{ ended: Rec[], places: Set<string> }} the conflicts that ended, and whose place moved with them
+ * @returns {{ ended: Rec[], places: Set<string>, left: LeftLine[] }} the conflicts that ended, whose place moved with them, and what their
+ *   going leaves for the maker, each line once
  */
 export function endAtPeace(before, s, { worded = new Set(), stream = '', settle }) {
   const seed = String(s?._seed ?? s?.id ?? '');
@@ -87,19 +86,19 @@ export function endAtPeace(before, s, { worded = new Set(), stream = '', settle 
   const ended = [];
   /** @type {Set<string>} */
   const places = new Set();
-  if (seed === '') return { ended, places };
+  /** @type {Map<string, LeftLine>} */
+  const left = new Map();
+  if (seed === '') return { ended, places, left: [] };
   for (const quarrel of conflictsAtPeace(before, s, { worded })) {
     /** @type {Rec} */
     const trial = { ...s, npcs: list(s.npcs).map((p) => ({ ...p })) };
-    takeOut(trial, quarrel, seed, stream);
+    for (const line of takeOut(trial, quarrel, seed, stream)) left.set(JSON.stringify([line.thing, line.cause]), line);
     const moved = settle(trial);
-    const [a, b] = /** @type {[string, string]} */ (partiesOf(quarrel));
-    if (pairsAtOdds(trial.npcs, trial.relationships, a, b).length) continue;
     Object.assign(s, trial);
     ended.push(quarrel);
     for (const id of moved) places.add(id);
   }
-  return { ended, places };
+  return { ended, places, left: [...left.values()] };
 }
 
 /**

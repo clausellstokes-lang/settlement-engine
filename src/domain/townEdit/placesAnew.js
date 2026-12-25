@@ -143,11 +143,12 @@ const goalStands = (/** @type {Rec} */ card, /** @type {Rec} */ intent, /** @typ
 
 /**
  * @param {Rec} before the record at the step's start, its figures without the unity @param {Rec} after the record the step leaves, figures likewise
- * @param {{ own?: ReadonlySet<string>, ownQuarrels?: ReadonlySet<string>, stream?: string, laid?: boolean, work?: boolean }} [opts] `own`: the ties the maker wrote words on; `ownQuarrels`: the conflicts likewise; `stream`: the step's word;
- *   `laid`: the record held a unity when the step began, which the door laid aside; `work`: the step is one the forge works (crisisWeighed.js)
+ * @param {{ own?: ReadonlySet<string>, ownQuarrels?: ReadonlySet<string>, stream?: string, laid?: boolean, work?: boolean, left?: import('./delta.js').LeftLine[] }} [opts] `own`: the ties the maker wrote words on; `ownQuarrels`: the conflicts likewise; `stream`: the step's word;
+ *   `laid`: the record held a unity when the step began, which the door laid aside; `work`: the step is one the forge works (crisisWeighed.js);
+ *   `left`: the door's own list, which takes what a conflict that ended in peace leaves for the maker (peaceEnds.js)
  * @returns {Rec} the record with everybody in their place; its figures with the unity
  */
-export function placesAnew(before, after, { own = new Set(), ownQuarrels = new Set(), stream = '', laid = false, work = false } = {}) {
+export function placesAnew(before, after, { own = new Set(), ownQuarrels = new Set(), stream = '', laid = false, work = false, left = [] } = {}) {
   if (!Array.isArray(after?.npcs)) return after;
   const s = { ...after };
   if (!same(readsOf(before), readsOf(after))) {
@@ -165,6 +166,7 @@ export function placesAnew(before, after, { own = new Set(), ownQuarrels = new S
       return again.places;
     } });
     if (peace.ended.length) places = new Set([...places, ...peace.places]);
+    left.push(...peace.left);
     weighedInCrisis(before, s, work);
     titleAsHeld(s);
     bandsFollow(before, s);

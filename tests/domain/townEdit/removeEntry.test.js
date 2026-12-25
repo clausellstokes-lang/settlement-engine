@@ -149,7 +149,7 @@ describe('each kind, on every size', () => {
         for (const [k, p] of after.npcs.entries()) {
           if ([tie.from, tie.to].includes(p.id)) continue;
           const fields = Object.keys(p).filter((f) => JSON.stringify(p[f]) !== JSON.stringify(s.npcs[k][f]));
-          expect(fields.filter((f) => !['memberships', 'importance', 'structuralRank'].includes(f) && !(f === 'goal' && s.npcs[k].goal.intent && ['short', 'long'].some((v) => s.npcs[k].goal.intent[v]?.family === 'RANK'))), p.name).toEqual([]);
+          expect(fields.filter((f) => !['memberships', 'importance', 'structuralRank'].includes(f) && !(f === 'goal' && s.npcs[k].goal.intent && ['short', 'long'].some((v) => s.npcs[k].goal.intent[v]?.family === 'RANK')) && !(f === 'goal' && ended.size && ['short', 'long'].some((v) => s.npcs[k].goal?.intent?.[v]?.kind === 'conflict'))), p.name).toEqual([]); // a goal that spoke of a conflict that ended in peace is dealt again
         }
       }
     }

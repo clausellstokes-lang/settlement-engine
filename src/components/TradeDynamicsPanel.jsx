@@ -4,8 +4,9 @@ import { useStore } from '../store/index.js';
 import { selectTierForGrid } from '../store/selectors.js';
 import {GOODS_MODIFIERS_BY_TIER} from '../data/tradeGoodsData';
 import {TIER_ORDER} from '../generators/helpers';
+import { useSearchIdeas } from '../hooks/useSearchIdeas.js';
 import { useFoldState } from './generate/foldState.js';
-import { wordsOf, everyWord } from './generate/searchWords.js';
+import { RELATED_WORD, bestFirst, goodsFound } from './generate/searchWords.js';
 import { allowsGeneratedContent, resolveGenerationContentProfile } from '../domain/generationContentProfile.js';
 import { goodsChosen, withoutGoods } from './generate/goodsStanding.js';
 import { houseNamePrinted, linePrinted } from './generate/formNames.js';
@@ -112,11 +113,14 @@ function useGoodsOffered(tier) {
 // SITE-PAGE CREATE R, cures (f) and (j): a good matches when every word of the text is found, in any order, in its name,
 // its description or its category (searchWords.js).
 export function goodsMatching(goods, search) {
-  const words = wordsOf(search);
-  return search
-    ? goods.filter(g => everyWord(words, [g.name, goodNamePrinted(g.name), g.desc, linePrinted(g.desc), g.category]))
-    : goods;
+  return search ? goodsIn(goods, goodsFound(goods, kindOfGood, search).matches) : goods;
 }
+// The few that only belong to what was typed (SEARCH IDEAS): drawn last under "Related", never counted, never pressed by the bulk buttons.
+export function goodsRelated(goods, search) {
+  return search ? goodsIn(goods, goodsFound(goods, kindOfGood, search).related) : [];
+}
+const kindOfGood = (g) => catLabel(g.category);
+const goodsIn = (goods, found) => bestFirst(goods.filter((g) => found.has(g.name)), found, (g) => g.name);
 
 // A good's key and state as the panel reads them (GoodsPanel's getKey and getState, moved out unchanged for cure (c)).
 export function goodKeyOf(tier, name) {
@@ -145,8 +149,8 @@ export function goodsListed(tier, goodsToggles) {
 }
 
 // The goods the panel shows for a text and its filter, sorted (GoodsPanel's `sorted`, moved out unchanged for cure (c)).
-export function goodsShown(goods, search, filterMode, goodsToggles, tier) {
-  const sortedAll = [...goodsMatching(goods, search)].sort((a,b) => a.name.localeCompare(b.name));
+export function goodsShown(goods, search, filterMode, goodsToggles, tier, of = goodsMatching) {
+  const sortedAll = search ? of(goods, search) : [...of(goods, search)].sort((a,b) => a.name.localeCompare(b.name));
   return filterMode==='all' ? sortedAll
     : filterMode==='forced' ? sortedAll.filter(g => { const s=goodStateOf(goodsToggles, tier, g); return s.force&&!s.forceExclude; })
     : sortedAll.filter(g => goodStateOf(goodsToggles, tier, g).forceExclude);
@@ -161,6 +165,14 @@ export function useGoodsMatchCount(query, filterMode = 'all') {
   return goodsShown(goods, query, filterMode, goodsToggles, tier).length;
 }
 
+// Whether the fold holds a related good for a text (its line and its opening while none matches).
+export function useGoodsRelatedCount(query, filterMode = 'all') {
+  const tier = useStore(selectTierForGrid);
+  const goodsToggles = useStore(s => s.goodsToggles);
+  const goods = useGoodsOffered(tier);
+  return goodsShown(goods, query, filterMode, goodsToggles, tier, goodsRelated).length;
+}
+
 function GoodsPanel({ query = '' } = {}) {
   const tier = useStore(selectTierForGrid);
   const goodsToggles = useStore(s => s.goodsToggles);
@@ -171,6 +183,7 @@ function GoodsPanel({ query = '' } = {}) {
   const [showExport, setShowExport] = useFoldState('showExport', false);
   // The text is the section's one search (SITE-PAGE CREATE M, commit 2b), read in place of a box of the panel's own.
   const search = query;
+  const ideas = useSearchIdeas(!!search); // SEARCH IDEAS: asked anew once the table of themes is there
   const [filterMode, setFilterMode] = useFoldState('filterMode', 'all');
 
   const goods = useGoodsOffered(tier);
@@ -210,6 +223,7 @@ function GoodsPanel({ query = '' } = {}) {
     return byTier;
   }, [goods, tier]);
   const sorted = goodsShown(goods, search, filterMode, goodsToggles, tier);
+  const related = goodsShown(goods, search, filterMode, goodsToggles, tier, goodsRelated);
   // ONE LIST, "Exports" (MEND 1 (F5)): "Imports" was a second drawing of it with the same presses, and only exports change.
   // SITE-PAGE CREATE S, cure (b): THE LIST IS A GROUP. While a text stands it stands open where it holds a match
   // (a good it then shows), unless a person's hand (a press, Expand All, Collapse All) set it while the text stands; those
@@ -220,11 +234,11 @@ function GoodsPanel({ query = '' } = {}) {
   const [searching, setSearching] = useState(!!search);
   if (searching !== !!search) { setSearching(!!search); setHandOpen({}); }
   const settled = useDeferredValue(search, '');
-  const openedBy = useMemo(() => !!settled && goodsShown(goods, settled, filterMode, goodsToggles, tier).length > 0,
-    [goods, settled, filterMode, goodsToggles, tier]);
+  const openedBy = useMemo(() => !!settled && [goodsMatching, goodsRelated].some((of) => goodsShown(goods, settled, filterMode, goodsToggles, tier, of).length > 0),
+    [goods, settled, filterMode, goodsToggles, tier, ideas]);
   // SITE-PAGE CREATE S, cure (d): a list that stood open and holds a match (a good it shows under the text) stays open
   // through the key, from the key's own frame; a shut one opens a render later (openedBy), as before.
-  const exportOpen = search ? (handOpen.export ?? (openedBy || (showExport && sorted.length > 0))) : showExport;
+  const exportOpen = search ? (handOpen.export ?? (openedBy || (showExport && sorted.length + related.length > 0))) : showExport;
   const handAll = (open) => setHandOpen({ export: open });
   // SITE-PAGE CREATE R, cure (k): while the list is narrowed (a text, a filter, or both) the three act on the goods it
   // shows, a shut list counting as shown, grouped by tier as bulkTierData groups them; at rest on the whole list, as before.
@@ -271,11 +285,14 @@ function GoodsPanel({ query = '' } = {}) {
       <SectionHeader label="Exports" forced={forcedCount} allowed={allowedCount} total={goods.length} isOpen={exportOpen} onToggle={()=>(search ? setHandOpen(h=>({...h,export:!exportOpen})) : setShowExport(v=>!v))}/>
       {exportOpen && (
         <div className="cr-goods-list">
-          {sorted.length===0
+          {sorted.length + related.length===0
             ? <div className="cr-goods-none">No goods match.</div>
             // the kinds A to Z, the goods of a kind A to Z by the name printed; a good of no named kind last, after a group's gap
-            : orderByGroup(sorted, { nameOf: g => goodNamePrinted(g.name), groupOf: g => catLabel(g.category) }).map(({ label, members }) => (
-              <div key={label} className="cr-fine-group" style={label ? undefined : { marginTop: 'var(--space-4)' }}>
+            : [...orderByGroup(sorted, { nameOf: g => goodNamePrinted(g.name), groupOf: g => catLabel(g.category) })
+              // under a text a kind's goods stand best first, in the order the search found them
+              .map(({ label, members }) => ({ label, members: search ? sorted.filter((g) => members.includes(g)) : members })),
+              ...(related.length ? [{ label: RELATED_WORD, members: related, only: true }] : [])].map(({ label, members, only }) => (
+              <div key={label} data-related={only ? '' : undefined} className="cr-fine-group" style={label ? undefined : { marginTop: 'var(--space-4)' }}>
                 {label && <p className="sg-label">{label}</p>}
                 {members.map(g => <GoodCard key={g.name} good={g} state={getState(g)} onCycle={()=>cycleGood(g)}/>)}
               </div>

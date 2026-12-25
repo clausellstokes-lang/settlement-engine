@@ -11,9 +11,9 @@ import { institutionDisplayNameShownIn, institutionHouseLabelShownIn } from '../
 import { linkMentions } from '../../../src/domain/dossier/linkMentions.js';
 import { foldSearchText, matchScore } from '../../../src/domain/dossier/dossierSearch.js';
 import { institutionChoices } from '../../../src/domain/townEdit/institutionChoices.js';
-import { matchCompendium } from '../../../src/components/compendium/CompendiumGlobalSearch.jsx';
+import { matchCompendium } from '../../../src/components/compendium/compendiumSearchList.js';
 import { searchCompendium } from '../../../src/domain/compendium/searchIndex.js';
-import { everyWord, wordsOf } from '../../../src/components/generate/searchWords.js';
+import { housesFound } from '../../../src/components/generate/searchWords.js';
 import { houseNamePrinted } from '../../../src/components/generate/formNames.js';
 
 const CURLED = 'Mages\u2019 guild';
@@ -60,7 +60,7 @@ describe('row 336', () => {
     for (const typed of ["mages' guild", CURLED]) {
       expect(matchCompendium(typed, [{ term: CURLED, category: 'Institutions' }])).toHaveLength(1);
       expect(searchCompendium(typed, { index: /** @type {any} */ ([{ term: CURLED, category: 'Institutions', keywords: '' }]) })).toHaveLength(1);
-      expect(everyWord(wordsOf(typed), [CURLED])).toBe(true);
+      expect(housesFound({ Economy: { [CURLED]: { desc: '' } } }, typed).matches.has(CURLED)).toBe(true);
     }
   });
 

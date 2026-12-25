@@ -11,7 +11,7 @@ import LedgerHeads, { SR_ONLY } from './LedgerHeads.jsx';
  * presentational leaf — every value/handler arrives via props, no store reads.
  */
 export default function UnassignedLedger({
-  saves, campaignsExist, total = saves.length, showStatus = true,
+  saves, campaignsExist, total = saves.length, showStatus = true, word = '',
   allModifiers, onView, deleteId, setDeleteId, deleteConfirmed,
   onReactivate, canReactivate, reactivatingId,
   onCanonize, onNavigate,
@@ -22,6 +22,8 @@ export default function UnassignedLedger({
       {/* Unassigned settlements — a real <h2>, 'Unassigned (n)', printed only when
           campaigns exist (RULED-7 N6): with none, the toolbar above already gives the
           count, and the table keeps its caption for a screen reader. */}
+      {/* `word`: the one quiet word over a search's related settlements, in the look of the page's small labels (SEARCH IDEAS) */}
+      {word && <h2 className="sg-label lib-related">{word}</h2>}
       {campaignsExist && (
         <h2 className="lib-group lib-group--alone">
           Unassigned ({saves.length !== total ? `${saves.length} of ` : ''}{total})
