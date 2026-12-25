@@ -93,6 +93,22 @@ describe('the whole dossier', () => {
   });
 });
 
+describe('a small window has no second way to "Pages" (the owner\'s word of 2026-12-25 on the field "Jump to", "remove it")', () => {
+  test('at rest: no field and no option names it; the box\'s list alone does', async () => {
+    const { container } = await dossier();
+    expect([...container.querySelectorAll('a[href="#top"], option[value="#top"]')].map((el) => el.closest('.lk-dr') ? 'the box' : 'elsewhere')).toEqual(['the box']);
+    expect(container.querySelectorAll('.lk-sl-jump select')).toHaveLength(0);
+  });
+  test('while a search stands: the same', async () => {
+    const { container, field } = await dossier();
+    const query = String(TOWN.npcs[0].name).split(' ')[0];
+    fireEvent.change(field, { target: { value: query } });
+    await screen.findByRole('region', { name: `Search results for ${query}` }, { timeout: 15000 });
+    expect([...container.querySelectorAll('a[href="#top"], option[value="#top"]')].map((el) => el.closest('.lk-dr') ? 'the box' : 'elsewhere')).toEqual(['the box']);
+    expect(container.querySelectorAll('.lk-sl-jump select')).toHaveLength(0);
+  });
+});
+
 test('a page with no index goes to its very top', async () => {
   const { container } = render(<DossierRail name="Hand" names={null} settlement={{ name: 'Dunham', tier: 'town', population: 2400, config: {} }} save={null} handlers={null}><div className="lk-page"><p>.</p></div></DossierRail>);
   await act(async () => { fireEvent.click(container.querySelector('.lk-dr nav.lk-sl-list a')); });

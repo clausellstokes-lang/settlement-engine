@@ -1,37 +1,66 @@
 # WIDE DOSSIER, 2026-12-25: STATE
 
-Lane `lane/wide-dossier-2026-12-25`, cut from `lane/wide-pages-2026-12-25` at 95145dedf6.
+Lane `lane/wide-dossier-2026-12-25`, cut from `lane/wide-pages-2026-12-25` at 95145dedf6. All six points of the order stand.
 
 ## What stands
 
 1. One number carries the dossier on a wide screen: `--dossier-size` in the new `src/styles/dossierFrame.css`, the size of the root
-   letter while a dossier stands on the page. Up to 1440 px the reader's own size, then growing with the window to seven sixths at
-   2560 px. Every length of the dossier is written in rem, so paper, bookmark, right column and letters grow together. The paper's most
-   is `--dossier-max`, 79.25rem (1480 px at 2560), read through `src/components/dossier/dossierMax.js` by Create's draft, the saved
-   settlement, the Gallery's page and the party's link. Print is not touched.
-2. "Actions" takes no row of its own under 1280 px: its row is lifted to the line of the search, at the right end
-   (`liftRow` in `src/components/organic/DossierRail.jsx`, `sectionList.css`, `organicChrome.css`). While the page scrolls it docks under
-   the site's header on its own paper, as before; its lines unfold in the page's flow under the list of pages, as before.
-3. In Edit mode an entry or a part that holds no mark keeps no room for one (`src/styles/editKit.css`).
+   letter while a dossier stands on the page. Up to 1440 px it is the reader's own size, then it grows with the window to seven sixths
+   at 2560 px and stays. Paper, bookmark, right column, letters, fields and buttons grow together: letters 18 px at 1440, 19.3 at
+   1920, 21 from 2560; paper 992, 1358, 1478 and at most 1480 px. 1280 and 1440 are as they were. The paper's most is `--dossier-max`, read
+   through `src/components/dossier/dossierMax.js` by a draft in Create, a saved settlement, a Gallery page and a party's link. A
+   Gallery page and a party's link lost their own room at the sides, so their paper is as wide as the maker's. Print is not touched.
+2. No line of the dossier ends short with nothing beside it. Gone: the cap of `.lk-page`, of the Sharing form, of the session's column,
+   of the panels of pending changes; the empty column at the right of the pages that edit words, an NPC and a rumour (the names found
+   while one writes take it only while they stand there); in Edit mode the room for marks on a part that holds none.
+3. Under 1280 px "Actions" takes no row: its row is lifted to the line of the search, at the right end, or to the line of the heading
+   on a page that edits, adds or changes (`liftRow` in `src/components/organic/DossierRail.jsx`; `sectionList.css`, `organicChrome.css`,
+   `editKitPage.css`). While the page scrolls it docks under the site's header on its own paper, as before; its lines unfold in the
+   page's flow under the list of pages, as before.
+4. The paper's foot, the wait before the picture, "Back to top" and the opening at the top of the Overview: not touched.
+5. Read with the measure, all 24 pages of a maker's own settlement: village at 320, 390, 768, 1024, 1440, 1920, 2560 and 3440; thorp,
+   town and metropolis at 390, 768, 1024, 1440, 1920 and 2560; town also at 320, 360, 600 and 820. No short line, no sideways scroll,
+   nothing cut, no letter under the floors. The editing pages of the village at 1024, 1440 and 2560: the same.
+6. No list has more columns than at e604dbd5d4 (every grid of every page of a town compared at 1024, 1440 and 2560). Two rows gained a
+   label column in the base, not here: the roll beside its label on Resources and the facets on Magic.
 
 ## Shared files changed
 
 - `src/styles/siteWash.css`: three selectors, so that the row's own paper is drawn only while it is docked.
-- `e2e/support/paperSpace.js`: rows are counted from the letters' own boxes, and Edit mode's column of marks counts as something beside.
+- `src/styles/organicDevices.css`: the cap of `.lk-page` is gone.
+- `e2e/support/paperSpace.js`: rows are counted from the letters' own boxes; Edit mode's column of marks counts as something beside;
+  the gap it lets pass grows with the root letter (60 px on every other page, as before).
 
 ## What is next
 
-- The editing pages, a draft, a shared page and a party's link at every width; the four sizes of a settlement.
-- The browser test, the unit tests that name the old field, row and numbers, the Guide's sentence.
+Nothing of this order. For the chair to know:
+
+- The column of names beside the words comes in when a name is looked for, so the words above it break anew at that moment.
+- The lines of "Actions" unfold under the list of pages, while the word stands above it, on the search's line.
 
 ## What is red and why
 
-- Not yet read: the unit tests named in the order still expect the field "Jump to".
+No test is red that is green on the base (the same files run over 95145dedf6 in a second worktree, names compared). Red there and here:
+
+- Unit: `tests/ui/{bookmarkLinesSwitch,editModeVerbsInTheBox}` (the export's line, hidden from every bookmark on 2026-12-25),
+  `tests/ui/dossierFrameSwitch` (one case), `tests/design/{siteGrammarSheet,routeSheetFloors,deepCraftKillList,organicSamples}`, the tests of Create, the Guide,
+  the wash and the header that name the old widths and forms, and walkers under `tests/lint`.
+- Browser: `box-action-lines`, `corner-buttons-box`, `dossier-bookmarks` (one case), `dossier-ground` (the made page at 1440),
+  `draft-actions-box` (the export's choices), `frame-floating-panel` (one case), `bookmarks-one-spot` (the short window),
+  `phone-horizontal-overflow` (its second control), `town-changes-kept`, `top-picture` (two cases; a third, on the forge page, comes
+  and goes by a pixel on both trees).
+- `paper-edge-straightness` on Terms, Privacy, two pages of the Compendium and the landing's first sheet: red on both trees.
 
 ## The proof again
 
-- `npx vite --port 5191 --mode e2e`, then the browser test (to come).
+- `npx vite --port 5191 --mode e2e`, then `E2E_BASE_URL=http://localhost:5191 npx playwright test --project=chromium --trace off
+  e2e/dossier-uses-the-screen.spec.js` (every page at seven sizes, 200 percent zoom among them; the growth; the editing pages).
+- `e2e/{dossier-no-sideways,section-list-top,sharing-jump-field-phone,bookmarks-one-spot,quills-beside-words}.spec.js` in the same way.
+- Unit: the files the order names, with `npx vitest run <file>`; all green but the base's reds above.
 
 ## New sentences for a reader
 
-None so far.
+1. "On a smaller screen only Actions is shown, beside the search." The Guide, in the paragraph on the bookmark
+   (`src/components/HowToUse.jsx`), in place of "On a smaller screen only Actions is shown, under the list of pages."
+
+Not a new sentence: under 360 px the search's hint reads "Search this dossier" without its example, so that it stands whole.
