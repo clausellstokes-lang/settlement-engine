@@ -16,7 +16,7 @@
  * Pure: no draw, no clock, no write.
  */
 import { tradeStoppedHere, chainAsShown } from '../../../src/domain/display/chainStateShown.js';
-import { serviceCardShown, incomeKindShown } from '../../../src/domain/display/economicsCrisisMarks.js';
+import { serviceCardShown, incomeMarkShown } from '../../../src/domain/display/economicsCrisisMarks.js';
 import { chainCardUnderCrisis } from '../../../src/domain/display/chainUnderCrisis.js';
 import { rowStoppedBy, stoppingCrisesOf } from '../../../src/domain/display/crisisStoppedRow.js';
 import { serviceRowsOf } from '../../../src/domain/dossier/entityLinks.js';
@@ -62,7 +62,7 @@ export function econBar6Instances(town, { blind = false } = {}) {
     const impaired = (eco.activeChains || []).some((/** @type {any} */ c) => fold(chainPrintName(c, town)?.label) === title
       && String(chainCardUnderCrisis(town, c, chainAsShown(c, town))?.status ?? '') === 'impaired'
       && (['running', 'operational', 'entrepot', 'vulnerable'].includes(String(c.status)) || c.resourceDepleted === true)); // impaired by the siege, not by a cause of its own
-    const kind = blind ? rowStoppedBy(town, 'income', src, crises) : incomeKindShown(town, src, crises);
+    const kind = blind ? rowStoppedBy(town, 'income', src, crises) : incomeMarkShown(town, src, crises); // the mark itself: a trade that stopped for want of a good says so in the siege's place (ROUND 2, trade 1)
     if (title && impaired && kind === null) out.push({ rule: '8d.income', row: String(src.source) });
   }
   // 8e.open: a house whose every service row the siege stops
