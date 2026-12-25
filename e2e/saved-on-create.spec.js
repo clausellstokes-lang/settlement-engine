@@ -305,8 +305,7 @@ test('a slow save: while it is out the dice rest; answered after a discard and a
   await expect(die, 'while the save is out the die rests').toBeDisabled();
   // away from it before the answer: the form, then another settlement
   await site(page, 'Forge').click();
-  // a press waits ten seconds for a save that is out, then asks (generate/useLeavingCreate.js)
-  await page.getByRole('button', { name: 'Discard', exact: true }).click({ timeout: 20_000 });
+  // nothing is lost while the save is out, so nothing is asked (generate/useLeavingCreate.js)
   await forge();
   const second = await name();
   server.answer();

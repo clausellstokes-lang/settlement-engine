@@ -15,11 +15,10 @@
    and the dark bar (40), under the site's bar (50). */
 .lk-question-leave { position: sticky; top: var(--sf-header-h, 0px); z-index: 41; width: 100%; margin: 0 auto; }
 .lk-question-leave[data-pinned]::before { content: ''; position: absolute; inset: 0 0 -14px; z-index: -1; background: linear-gradient(to top, transparent, var(--sem-page-bg) 22px); pointer-events: none; }
+.lk-question-leave--film { position: fixed; left: 0; right: 0; z-index: 46; box-sizing: border-box; } /* over the forging screen (pipelineReveal.css, 45) */
+@media (min-width: 640px) { .lk-question-leave--film::before { mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent); } } /* its paper lies on the film, so its sides fade too */
 .lk-question-leave > .lk-question { padding-top: 0.75rem; padding-bottom: 0.75rem; }
 @container (min-width: 34rem) {
   .lk-question-leave > .lk-question { display: grid; grid-template-columns: fit-content(70%) auto; justify-content: start; column-gap: 2rem; row-gap: 0.15rem; align-items: center; }
   .lk-question-leave > .lk-question > .lk-question__answers { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
 }
-/* A press that waits for a save that is out (generate/useLeavingCreate.js): the control pressed, wherever it stands, is seen to be busy,
-   over the style it carries itself (the painted bar's seats). */
-:is(button, a)[aria-busy="true"]:not(:disabled) { cursor: progress !important; opacity: 0.6 !important; }

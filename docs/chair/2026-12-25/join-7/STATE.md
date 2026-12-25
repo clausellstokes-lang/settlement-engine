@@ -21,7 +21,7 @@ Branch lane/join-7-2026-12-25, cut from lane/last-checks-2026-12-25 at 9b75f00af
 | cards-true | a6b6760730 | nothing | |
 | saved-on-create | dcfa0894cd | GenerateWizard, DossierRail, freshSaveSharingPage, phoneChromeFloor | both: a new town opens at its top, and the change to the saved page moves nothing; /forge 202 lines, for it reaches the saved page's files |
 | last-checks (more commits) | 09438fcfc4 | nothing | |
-| leaving-create | 4e37297fda | GenerateWizard.jsx, LeaveQuestion.jsx | its form of the rule that a town opens at its top; the question as wide as the dossier (wide-dossier), its one press without a height of its own (account) |
+| leaving-create | 0b17468c9b | GenerateWizard.jsx, LeaveQuestion.jsx, InPlaceQuestion.jsx, sampleVisit.js, createFirstScreen.guards | its form of the rule that a town opens at its top; the question as wide as the dossier (wide-dossier), its one press without a height of its own (account) |
 | tonight | 2d353a052c | nothing | |
 | account | 2be9c2fbf7 | 32 files: the account's sections, the Guide, the Privacy page and its pins, the numbers of the migrations | account's presses and words with wide-forms' sizes and short fields; change 267's wave beside 268's; the Guide's rows keep their lasting ids, "Keep a copy" is gone |
 | wide-dossier | dd12a60da0 | GenerateWizard, GalleryDetail, makerSharing.css, AddingNames, townPages.css, editKitPage.css, two bookmark tests | 0.875rem with 4px 5px; the column of 16rem; see "For the chair" on the right column |
@@ -64,7 +64,7 @@ Branch lane/join-7-2026-12-25, cut from lane/last-checks-2026-12-25 at 9b75f00af
 ## What is next
 
 The lanes of point 15 as each ends: economics-true, conflict-people, trait-choices, then search-words last; cures h and j; then the wording pass.
-Also named by the chair: import-cures ("IMPORT CURES END:"); leaving-create once more; search-ideas and
+Also named by the chair: import-cures ("IMPORT CURES END:"); search-ideas and
 sample-words after search-words; words-registers at "WORDS REGISTERS END AGAIN:"; at the very end compendium-true and guide. After words-registers AND
 compendium-true: `npm run gen:compendium-data` once. After search-ideas: `npm run gen:site-search` once more.
 
@@ -82,7 +82,7 @@ compendium-true: `npm run gen:compendium-data` once. After search-ideas: `npm ru
 
 ## For the chair
 
-- leaving-create is in at 4e37297fda and wide-dossier at dd12a60da0, both before your word to wait. The later head of each is taken when it comes.
+- wide-dossier is in at dd12a60da0, before your word to wait; its later head is taken when it comes.
 - src/domain/townEdit/houseWorking.js asks generators/economy/goodsAtSeam.js (import-cut): a new edge from domain to generators, written into the list of
   tests/build/domainGeneratorsBoundary.test.js with its reason, as the lists before it were. That list is to shrink; strike it if you see another way.
 - The page /search lists the site's pages in two columns at a desk, as its lane built it.

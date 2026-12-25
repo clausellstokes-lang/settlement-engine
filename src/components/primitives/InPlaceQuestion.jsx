@@ -17,6 +17,7 @@ import '../../styles/inPlaceQuestion.css';
  * not a layer: no Tab is held inside it and Escape outside it does nothing to it.
  * WITH ONE ANSWER (`cancelLabel` null; the owner's order of 2026-12-25, a town left without saving and nothing else): the other
  * answer alone is drawn and takes the mark. Nothing says "no": the question goes when its reason is gone, or by Escape inside it.
+ * A key held from the press that raised it does nothing to it until it is let go. Its sentence is told with the group and the answer.
  * Going, it hands the mark back to what held it, unless the person has set it elsewhere since; the page is never scrolled for it.
  * Pinned in tests/ui/questionsInPlace.test.jsx.
  *
@@ -66,6 +67,12 @@ export default function InPlaceQuestion({
       if (one && how !== 'go') {
         const back = before instanceof HTMLElement && before !== document.body ? before : null;
          
+        if (heldMark.current && back) {
+          // drawn again in another place of the page in this same turn: the new one remembers what this one did
+          const mine = { restoreId, el: back };
+          handedOn = mine;
+          queueMicrotask(() => { if (handedOn === mine) handedOn = null; });
+        }
         if (heldMark.current && back) setTimeout(() => { if (back.isConnected && (!document.activeElement || document.activeElement === document.body)) back.focus({ preventScroll: true }); }, 0);
         return;
       }
@@ -92,12 +99,16 @@ export default function InPlaceQuestion({
   return (
     // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- Escape answers as the first answer does, as the dialog's did
     <div ref={rootRef} role="group" aria-labelledby={`${id}-q`} data-question="" className="lk-question"
-      onKeyDown={(e) => { if (e.key === 'Escape') { e.stopPropagation(); keep(); } }}>
+      aria-describedby={one && body ? `${id}-b` : undefined}
+      onKeyDown={(e) => {
+        if (e.key === 'Escape') { e.stopPropagation(); keep(); }
+        if (one && e.repeat && (e.key === 'Enter' || e.key === ' ')) e.preventDefault();
+      }}>
       <h2 id={`${id}-q`} className="lk-question__title">{title}</h2>
-      {body && <p className="lk-question__body">{body}</p>}
+      {body && <p id={one ? `${id}-b` : undefined} className="lk-question__body">{body}</p>}
       <div className="lk-question__answers">
         {!one && <Button ref={firstRef} variant="secondary" onClick={keep}>{cancelLabel}</Button>}
-        <Button ref={one ? firstRef : undefined} variant={tone === 'danger' ? 'danger' : 'primary'} onClick={go} disabled={confirmDisabled}>{confirmLabel}</Button>
+        <Button ref={one ? firstRef : undefined} variant={tone === 'danger' ? 'danger' : 'primary'} onClick={go} disabled={confirmDisabled} aria-describedby={one && body ? `${id}-b` : undefined}>{confirmLabel}</Button>
       </div>
     </div>
   );

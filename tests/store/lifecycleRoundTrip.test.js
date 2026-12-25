@@ -1476,7 +1476,7 @@ describe('E-C settings substrate — partialize blob ↔ rehydrate merge round-t
       expect(deviceWrite(visitor).anonDraft).toEqual({ settlement: world, lastSeed: 'sf-seed-1', generatedAt: expect.any(String) });
     });
 
-    test('a redirect sign-in door writes nothing to the device, and the return boot still has the draft', async () => {
+    test('a redirect sign-in door writes no town, only that the visitor will be back, and the return boot still has the draft', async () => {
       // ⛔ THE STASH IS GONE. OAuth and magic link navigate the browser AWAY, so
       // no store write survives them; the predecessor stashed the claim in
       // sessionStorage with a 30-minute TTL so the return boot could honour it.
@@ -1492,7 +1492,9 @@ describe('E-C settings substrate — partialize blob ↔ rehydrate merge round-t
         const store = bootFrom(anonBlob());
         expect(await store.getState().authOAuth('google')).toMatchObject({ mock: true });
         expect(await store.getState().authMagicLink('keeper@example.com')).toMatchObject({ sentTo: 'keeper@example.com' });
-        expect(writes).toEqual([]);
+        // since 2026-12-25 a town is gone once its page is left, so the door that leads back says so (store/tabDraft.js); here it was
+        // taken off again, for the mock leaves no page
+        expect(writes.map(([key]) => key)).toEqual(['sf:sign-in-trip']);
       } finally {
         if (previous) Object.defineProperty(globalThis, 'sessionStorage', previous);
         else delete globalThis.sessionStorage;

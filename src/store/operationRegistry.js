@@ -497,6 +497,7 @@ export const EXEMPT_OPERATIONS = Object.freeze({
   authResetPassword: { slice: 'authSlice', reason: 'store footprint is only the transient auth.error flag (send is external)' },
   authUpdatePassword: { slice: 'authSlice', reason: 'store footprint is only the transient auth.error flag (update is external)' },
   authMagicLink: { slice: 'authSlice', reason: 'store footprint is only the transient auth.error flag (session lands via listener)' },
+  authSignOut: { slice: 'authSlice', reason: 'its writes are clearAuth and clearSettlement, each registered; its own set only empties session residue of the person who leaves (last change, working copy)' },
   authOAuth: { slice: 'authSlice', reason: 'store footprint is only auth.loading/error; session lands via SIGNED_IN listener' },
   setMapReady: { slice: 'mapSlice', reason: 'runtime iframe-bridge ready flag; non-persisted' },
   setMapLoading: { slice: 'mapSlice', reason: 'runtime bridge loading flag; non-persisted' },
