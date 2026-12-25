@@ -18,10 +18,9 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { EVERY_SAMPLE } from '../src/data/sampleSettlements.js';
-import { visitOf } from '../src/lib/sampleVisit.js';
-import { FORK_PRIORITIES_ROLLED } from '../src/lib/generationIntent.js';
+import { birthOf } from '../src/lib/sampleVisit.js';
 import { DEFAULT_CONFIG } from '../src/store/configSlice.js';
-import { curatedForgeContentState, loadSettlementContentRuntimeOptions } from '../src/store/settlementContentRuntime.js';
+import { loadSettlementContentRuntimeOptions } from '../src/store/settlementContentRuntime.js';
 import { userContentTunableIntentForPatch } from '../src/domain/content/userContentTunableIntent.js';
 import { birthConfig, loadGenerationLawPayloads } from '../src/domain/density/densityCreateBoundary.js';
 import { foldSeat } from '../src/domain/openSettlement.js';
@@ -37,11 +36,11 @@ export const recordFileOf = (/** @type {{ name: string }} */ sample) => join(ROO
 /** The settlement a sample's own seed and settings make, on the store's own road. @param {any} sample @returns {Promise<any>} */
 export async function forgedAsTheSiteDoes(sample) {
   await loadGenerationLawPayloads(); // the create boundary's async edge, before the first birth, as the store's lane awaits it
-  const { seed, options } = visitOf(sample);
-  const config = { ...DEFAULT_CONFIG, ...options.config };
-  const content = await loadSettlementContentRuntimeOptions(curatedForgeContentState({}, config, userContentTunableIntentForPatch(options.config, {})));
+  const { seed, config: own, rolled } = birthOf(sample);
+  const config = { ...DEFAULT_CONFIG, ...own };
+  const content = await loadSettlementContentRuntimeOptions({ config, configExplicitFields: userContentTunableIntentForPatch(own, {}), activeCampaignId: null, customContent: {} }); // nobody's library, campaign or authored fields
   const fullConfig = birthConfig({ ...config, _institutionToggles: {}, _categoryToggles: {}, _goodsToggles: {}, _servicesToggles: {},
-    ...(options.forkPriorities === FORK_PRIORITIES_ROLLED ? { _randomizePriorities: true } : {}) });
+    ...(rolled ? { _randomizePriorities: true } : {}) });
   return JSON.parse(JSON.stringify(foldSeat(generateSettlementPipeline(fullConfig, null, { seed, ...content }))));
 }
 

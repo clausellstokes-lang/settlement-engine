@@ -22,7 +22,7 @@ import ForgeExactDemo, { VisitTheVillage } from '../../src/components/howto/Forg
 import FoundingWorlds from '../../src/components/generate/FoundingWorlds.jsx';
 import FoundingWorldsCards from '../../src/components/generate/FoundingWorldsCards.jsx';
 import SettlementsPanel from '../../src/components/SettlementsPanel.jsx';
-import { sampleOf, visitOf } from '../../src/lib/sampleVisit.js';
+import { birthOf, sampleOf } from '../../src/lib/sampleVisit.js';
 import { SAMPLE_SETTLEMENTS } from '../../src/data/sampleSettlements.js';
 import { SAMPLE_NAMES } from '../../src/data/samples/names.js';
 import { createdLines } from '../../src/components/changeLog/createdLines.js';
@@ -92,8 +92,8 @@ test('a page that holds work not saved is asked first', () => {
 
 test('a settlement is a sample by its seed; the mark of an older visit counts only beside a seed of that sample', () => {
   for (const sample of SAMPLE_SETTLEMENTS) {
-    const { seed, options } = visitOf(sample);
-    expect(sampleOf({ _seed: seed, _config: options.config })).toBe(sample);
+    const { seed, config } = birthOf(sample);
+    expect(sampleOf({ _seed: seed, _config: config })).toBe(sample);
     expect(sampleOf({ _seed: seed, _config: {} }), 'saved from a page that laid no mark').toBe(sample);
     // a sample opened before 2026-12-25 had its presser's own seed beside the mark
     expect(sampleOf({ _seed: `${sample.config.seed}-0a1b2c3d4e5f`, _config: { _forkedFromSample: sample.id } })).toBe(sample);

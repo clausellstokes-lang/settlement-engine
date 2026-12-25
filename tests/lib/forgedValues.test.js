@@ -112,12 +112,13 @@ describe('the values a new settlement may be counted under', () => {
       expect(chosenFields(sent({ terrainOverride: 'auto', settlementAgeMode: 'auto', culture: 'random_culture' }), { size: 'random' })).toEqual([]);
     });
 
-    test('a signed-out visitor chose nothing, a sample says that it is one, and rolled traits are nobody\'s choice', () => {
+    test('a signed-out visitor chose nothing, no settlement is called a sample, and rolled traits are nobody\'s choice', () => {
       const settings = sent({ settType: 'town', culture: 'norse' });
-      const asked = { size: 'town', rolledSliders: null, free: true, sample: false };
+      const asked = { size: 'town', rolledSliders: null, free: true };
       expect(saidOfChoices({ history: { age: 120 } }, settings, asked)).toEqual({ age: '50_to_199', content: 'grounded', neighbour: 'no', resources: 'left', chosen: ['size', 'culture'] });
       expect(saidOfChoices({}, settings, { ...asked, free: false }).chosen).toEqual([]);
-      expect(saidOfChoices({}, settings, { ...asked, sample: true })).toEqual({ sample: true });
+      // RE-AIMED 2026-12-25 (SAMPLE WORDS I8): was { sample: true } for a visit's own forge; there is none any more, so the word moves nothing.
+      expect(saidOfChoices({}, settings, { ...asked, sample: true })).toEqual(saidOfChoices({}, settings, asked));
       expect(saidOfChoices({}, { ...settings, tradeRouteAccess: 'port' }, { ...asked, traits: true }).chosen).toEqual(['trade_route']);
       expect(saidOfChoices({}, sent({ contentProfile: 'Lady Mirelle' }), asked).content).toBe('other');
     });

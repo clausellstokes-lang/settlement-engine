@@ -14,7 +14,7 @@ import { act, cleanup, render, waitFor } from '@testing-library/react';
 
 const held = vi.hoisted(() => ({ words: /** @type {any} */ (null) }));
 vi.mock('../../src/lib/sampleWordsLoad.js', () => ({
-  CNOCBY: 'sample-cnocby', isWritten: (/** @type {string} */ id) => !!id && !!held.words, wordsHere: () => held.words, askForWords: async () => held.words,
+  isWritten: (/** @type {string} */ id) => !!id && !!held.words, wordsHere: () => held.words, askForWords: async () => held.words,
 }));
 
 import { useStore } from '../../src/store/index.js';
@@ -48,7 +48,8 @@ async function pageOf(record, tab, drawn) {
   const { container } = render(drawn(record, tab));
   const panel = () => /** @type {HTMLElement} */ (container.querySelector(`#sf-panel-${tab}`));
   await waitFor(() => { if (!panel()?.textContent || container.querySelector('[aria-busy=true]')) throw new Error(`waiting for ${tab}`); }, { timeout: 20_000 });
-  await act(async () => { await new Promise((r) => setTimeout(r, 10)); });
+  // what a page fetches for itself (a townsperson's line) comes a moment later: it is read once two looks agree
+  for (let was = ''; was !== container.innerHTML;) { was = container.innerHTML; await act(async () => { await new Promise((r) => setTimeout(r, 25)); }); }
   const lines = [...panel().querySelectorAll('*')].filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent?.trim())).map((e) => String(e.textContent));
   const frame = [...panel().querySelectorAll('section, h2, h3, article, dt, .lk-entry')].map((e) => `${e.tagName}.${e.className}`);
   cleanup();
@@ -65,6 +66,8 @@ async function heldTogether(record, words, drawn) {
   const before = JSON.stringify(record);
   const told = new Set();
   const wasPrinted = new Set();
+  held.words = null;
+  await pageOf(record, 'institutions', drawn); // the townspeople's lines are fetched here once, so that no page below is read before they are there
   for (const tab of TABS) {
     held.words = null;
     const plain = await pageOf(record, tab, drawn);

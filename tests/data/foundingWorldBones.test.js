@@ -1,6 +1,6 @@
 /**
  * tests/data/foundingWorldBones.test.js — EVERY PROMISE ON A FOUNDING WORLD'S CARD IS
- * CARRIED BY ITS CANONICAL SEED AND BY THE TOWNS ITS VISITORS ACTUALLY GET.
+ * CARRIED BY THE SETTLEMENT ITS VISITORS SEE, BY ITS CANONICAL SEED AND BY ITS SETTINGS.
  *
  * src/data/sampleSettlements.js's own law (NARRATIVE PARITY, the owner's order of
  * 2026-07-21): each card is a REAL generation, its teaser written to the generated truth.
@@ -10,10 +10,9 @@
  * has merged, you need to regeenrate mossgate, cnocby, and black crag vwith the updated
  * system".
  *
- * ⛔ WHAT A VISITOR OPENS IS THE FIRST THING HELD (the owner, 2026-12-25: "Visit" opens the
- * sample's own settlement, the same for everybody; lib/sampleVisit.js). Before that day it forked
- * the card with a seed suffixed by who was forking (forkSeedFor); the forks stay measured, so a
- * card's promise is one of its settings and no accident of one seed. The chair's ruling N8
+ * ⛔ WHAT A VISITOR OPENS IS THE FIRST THING HELD: the sample's record (src/data/samples/<name>.record.json), the same for everybody, which its page in the
+ * Gallery shows. RE-AIMED 2026-12-25 (SAMPLE WORDS I8): was the settlement a press forged. Until that day a press grew the card's seed with its presser's own
+ * mark; the settlements of twenty such seeds stay measured, so a card's promise is one of its settings and no accident of one seed. The chair's ruling N8
  * (2026-11-10): every clause of every teaser and every tag HOLDS IN AT LEAST 19 OF 20
  * FORKS AT THE CARD'S DIALS, or is pinned by a real wizard dial, or leaves the card.
  * Measured that day, the guild government held in 1 of 20 Black Crag forks, Cnocby's
@@ -32,9 +31,8 @@
  */
 import { beforeAll, describe, expect, it } from 'vitest';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
-import { SAMPLE_SETTLEMENTS, forkConfigFor, forkSeedFor } from '../../src/data/sampleSettlements.js';
-import { visitOf } from '../../src/lib/sampleVisit.js';
-import { FORK_PRIORITIES_ROLLED } from '../../src/lib/generationIntent.js';
+import { SAMPLE_SETTLEMENTS, sampleConfigOf } from '../../src/data/sampleSettlements.js';
+import { readRecord } from '../../scripts/sample-records.mjs';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 
@@ -50,24 +48,14 @@ const card = (id) => {
 
 /** @param {any} sample @param {string} seed */
 const generateAt = (sample, seed) => generateSettlementPipeline(
-  birthConfig({ ...DEFAULT_CONFIG, ...forkConfigFor(sample) }),
+  birthConfig({ ...DEFAULT_CONFIG, ...sampleConfigOf(sample) }),
   null,
   { seed, customContent: {} },
 );
 
-/** The settlement "Visit <name>" opens, on the forge's own road. @param {any} sample */
-const visited = (sample) => {
-  const { seed, options } = visitOf(sample);
-  return generateSettlementPipeline(
-    birthConfig({ ...DEFAULT_CONFIG, ...options.config, ...(options.forkPriorities === FORK_PRIORITIES_ROLLED ? { _randomizePriorities: true } : {}) }),
-    null,
-    { seed, customContent: {} },
-  );
-};
-
-/** The fork seeds: forkSeedFor's own shape, with a fixed, spread-out forker per index. */
+/** Seeds grown from the card's own, as each presser's was until 2026-12-25, with a fixed, spread-out mark per index. */
 const forkSeeds = (/** @type {any} */ sample) => Array.from({ length: FORK_SAMPLE }, (_, i) =>
-  String(forkSeedFor(sample, `f${String(i).padStart(2, '0')}x${((i * 2654435761) >>> 0).toString(16)}`)));
+  `${sample.config.seed}-f${String(i).padStart(2, '0')}x${((i * 2654435761) >>> 0).toString(16)}`);
 
 /** @param {any} s @param {string} key */
 const conditionOf = (s, key) => (s.resourceAnalysis?.resourceConditions || []).find((/** @type {any} */ r) => r.key === key)?.condition;
@@ -126,7 +114,7 @@ beforeAll(async () => {
   await loadGenerationLawPayloads();
   for (const id of Object.keys(PROMISES)) {
     const sample = card(id);
-    towns[id] = { visit: visited(sample), canonical: generateAt(sample, sample.config.seed), forks: forkSeeds(sample).map((seed) => generateAt(sample, seed)) };
+    towns[id] = { visit: readRecord(sample), canonical: generateAt(sample, sample.config.seed), forks: forkSeeds(sample).map((seed) => generateAt(sample, seed)) };
   }
 }, 120_000);
 

@@ -216,10 +216,6 @@ export const REFUSAL_REASON_IDS = Object.freeze(Object.values(REFUSAL_REASONS));
 export const REFUSAL_SURFACES = Object.freeze({
   /** The landing + create-empty-state hero CTA (components/HomeHero.jsx). */
   HOME_HERO: 'homeHero',
-  /** The curated sample strip (components/generate/FoundingWorlds.jsx). */
-  FOUNDING_WORLDS: 'foundingWorlds',
-  /** §02's "Visit Cnocby" (components/home/LandingArtifacts.jsx). */
-  LANDING_ARTIFACTS: 'landingArtifacts',
   /** The wizard's own Generate + the dossier's Regenerate (components/GenerateWizard.jsx). */
   GENERATE_WIZARD: 'generateWizard',
   /**

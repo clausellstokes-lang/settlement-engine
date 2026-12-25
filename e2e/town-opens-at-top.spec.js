@@ -88,11 +88,12 @@ test('forged from the foot of the long form', async ({ page }) => {
   expect([...new Set(forging)], 'the forging screen is seen from its top').toEqual([0]);
 });
 
-test('"Visit Cnocby" pressed at the foot of the Forge page, whose address does not change', async ({ page }) => {
+// RE-AIMED 2026-12-25 (SAMPLE WORDS I): a visit leads to the sample's page in the Gallery; was a draft on Forge, whose address did not change.
+test('"Visit Cnocby" pressed at the foot of the Forge page', async ({ page }) => {
   await start(page);
   await page.setViewportSize({ width: 1440, height: 420 }); // a short window, so that the samples stand under the fold
   await page.goto('/forge');
-  const visit = page.getByRole('button', { name: 'Visit Cnocby', exact: true });
+  const visit = page.getByRole('link', { name: 'Visit Cnocby', exact: true });
   await expect(visit).toBeVisible({ timeout: 20_000 });
   await settle(page);
   await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
@@ -100,7 +101,7 @@ test('"Visit Cnocby" pressed at the foot of the Forge page, whose address does n
   expect(await y(page), 'control: the page was scrolled to its foot').toBeGreaterThan(300);
   await visit.click();
   await atTheTop(page);
-  await expect(page).toHaveURL(/\/forge$/);
+  await expect(page).toHaveURL(/\/gallery\/cnocby$/);
   await expect(page.getByRole('heading', { name: 'Cnocby' }).first(), 'and it is that settlement').toBeVisible();
 });
 

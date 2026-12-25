@@ -10,7 +10,7 @@
  *   - the anon ceiling string appears EXACTLY once across the page;
  *   - decorative chips (Save to Library / Fork / Advance time) stay plain
  *     spans, never buttons (§3.8) — while the ONE interactive artifact control
- *     ("Visit Cnocby") renders as a real button;
+ *     ("Visit Cnocby") renders as a real link to the village's page;
  *   - the hero primary CTA label equals landing.hero.cta for an anon visitor;
  *   - FIXTURE SHAPE: the frozen module carries non-empty derived artifacts
  *     (brief town + hooks, voice receipts + narration, why-trace deltas, the
@@ -43,9 +43,9 @@ import { SAMPLE_SETTLEMENTS } from '../../src/data/sampleSettlements.js';
 import { curly } from '../../src/domain/display/townText.js';
 import { BOTTOM_NAV_H, FOOTER_INSET, FS, SP } from '../../src/components/theme.js';
 
-/** A sample card's button on the road. The page's own "Visit Cnocby" stands in the brief (RE-AIMED 2026-12-25: both say "Visit" now), so the cards' are read in their section. */
+/** A sample card's way there on the road, a link in the button's look since SAMPLE WORDS I (2026-12-25). The page's own "Visit Cnocby" stands in the brief (RE-AIMED 2026-12-25: both say "Visit" now), so the cards' are read in their section. */
 const SAMPLE_BUTTON = /^Visit /;
-const sampleButtons = async () => within(await screen.findByRole('region', { name: 'Sample settlements' }, { timeout: 10_000 })).getAllByRole('button', { name: SAMPLE_BUTTON });
+const sampleButtons = async () => within(await screen.findByRole('region', { name: 'Sample settlements' }, { timeout: 10_000 })).getAllByRole('link', { name: SAMPLE_BUTTON });
 
 // Analytics is fire-and-forget (landing_funnel_used via the SM-5-pattern lazy
 // helper — lib/landingFunnelAnalytics.js imports track + EVENTS from this
@@ -211,7 +211,7 @@ describe('HomeLanding — scrollable landing', () => {
 
   // RE-AIMED by CURES LOOK 4 (h1)(c): the samples' dummy buttons ("Save to Library" with "Free account", "Advance time") are gone,
   // so no control-shaped thing on the road does nothing; the real controls stay real buttons.
-  test('the samples carry no dummy button; "Visit Cnocby" is a real button', async () => {
+  test('the samples carry no dummy button; "Visit Cnocby" is a real link', async () => {
     renderLanding();
     await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
     expect(screen.queryByText(landing.brief.save)).toBeNull();
@@ -219,8 +219,8 @@ describe('HomeLanding — scrollable landing', () => {
     expect(screen.queryByText('Advance time')).toBeNull();
 
     // The commons fallback's fork controls are the OPPOSITE case and belong in
-    // the same pin: they are REAL buttons, because they really forge (the Create
-    // page's own action). §3.8 forbids decorative chips that look like controls,
+    // the same pin: they are REAL controls: each leads to its sample's page (RE-AIMED 2026-12-25,
+    // SAMPLE WORDS I; they were buttons that forged). §3.8 forbids decorative chips that look like controls,
     // not controls that work.
     // Every sample has its one control, and a visitor is asked for no account (RE-AIMED 2026-12-25, the owner; from 2026-12-22 the city asked for one).
     const forks = await sampleButtons();
@@ -228,9 +228,9 @@ describe('HomeLanding — scrollable landing', () => {
 
     // The ONE interactive artifact control (owner addition W-L2/5).
     // RE-AIMED 2026-12-25 (the owner: "it should be a visit cnocby instead"): was "Forge this exact village".
-    const [visit, ...others] = screen.getAllByRole('button', { name: 'Visit Cnocby' }).filter((b) => !forks.includes(b));
+    const [visit, ...others] = screen.getAllByRole('link', { name: 'Visit Cnocby' }).filter((b) => !forks.includes(b));
     expect(others).toEqual([]);
-    expect(visit.tagName).toBe('BUTTON');
+    expect(visit.getAttribute('href')).toBe('/gallery/cnocby');
     expect(visit.textContent).toBe(`Visit ${fixture.town.name}`);
   });
 
@@ -927,60 +927,45 @@ describe("HomeLanding: the free line after its link left (ruling 4, site-page la
   });
 });
 
-// ── THE EXACT FORGE, ON THE LANDING AND ON THE GUIDE (the chair's ruling of 10:24 UTC on 2026-12-14) ──
-// The promise under the frozen sample, "Visit Cnocby": FOR A VISITOR WITH NO ACCOUNT AND FOR A
-// SIGNED-IN READER ALIKE, THE BUTTON'S OUTPUT EQUALS THE FROZEN ARTIFACT, OR THE BUTTON SAYS WHY NOT; THE
-// GUIDE'S DEMO (howto/ForgeExactDemo.jsx) ALIKE. Both replay `fixture.forge` whole as a curated fork, and
-// say from the fixture's own recorded mode that its frozen birth rolled its priorities (lib/generationIntent.js),
-// since a fork that says nothing keeps its stated priorities (N5b, narrowed by the same ruling). The landing
-// carries ONE sample with the button (MiniDossierCard, the frozen fixture), within a visitor's reach, so it must
-// forge: no sample of the landing meets the ceiling's refusal today. Run on the real store and the real lane.
-describe('the exact forge, on the landing and on the Guide: the frozen artifact for every reader', () => {
-  /** The frozen artifact as the page prints it: the town's name, tier and population, and its people with their goals. */
-  const frozen = () => ({
-    name: fixture.town.name, tier: fixture.town.tier, population: fixture.town.population,
-    people: fixture.town.hooks.filter((h) => h.kind === 'NPC').map((h) => `${h.lead.split(', ')[0]}${h.rest}`),
-  });
-  /** The same of the forged town, its people read by the names the artifact prints. */
-  const forgedAs = (town, names) => ({
-    name: town?.name, tier: town?.tier, population: town?.population,
-    people: names.map((n) => {
-      const npc = (town?.npcs || []).find((p) => p?.name === n);
-      // RE-AIMED (2026-12-23): the card's line lowers the goal's first letter alone, so a name in it keeps its capitals.
-      return npc ? `${n} · goal: ${npc.goal.short.replace(/\.$/, '').replace(/^./, (ch) => ch.toLowerCase())}.` : `${n}: not among the forged town's people`;
-    }),
-  });
-  // Both print "Visit Cnocby" (the owner, 2026-12-25).
-  const SURFACE_NAMES = {
-    'the landing\'s button': tl('brief.visit', { name: fixture.town.name }),
-    'the Guide\'s demo': tl('brief.visit', { name: fixture.town.name }),
-  };
+// ── THE EXACT VILLAGE, FROM THE LANDING AND FROM ABOUT (the chair's ruling of 10:24 UTC on 2026-12-14) ──
+// The promise under the frozen sample, "Visit Cnocby": FOR A VISITOR WITH NO ACCOUNT AND FOR A SIGNED-IN READER ALIKE, WHAT IT OPENS EQUALS THE FROZEN
+// ARTIFACT. RE-AIMED 2026-12-25 (SAMPLE WORDS I8): OLD the button replayed the artifact's seed through the forge; NEW it leads to the village's page, so the
+// page's settlement is compared with the artifact, with the words written for the village, which both wear.
+describe('the exact village, from the landing and from About: the frozen artifact for every reader', () => {
+  const lowered = (/** @type {string} */ text) => text.replace(/\.$/, '').replace(/^./, (ch) => ch.toLowerCase());
   const SURFACES = [
-    ['the landing\'s button', async () => (await import('../../src/components/home/LandingArtifacts.jsx')).MiniDossierCard],
-    ['the Guide\'s demo', async () => (await import('../../src/components/howto/ForgeExactDemo.jsx')).default],
+    ['the landing\'s own', async () => (await import('../../src/components/home/LandingArtifacts.jsx')).MiniDossierCard],
+    ['About\'s, at its foot', async () => (await import('../../src/components/howto/ForgeExactDemo.jsx')).default],
   ];
   for (const [surface, load] of SURFACES) {
-    test(`${surface}: a visitor with no account and a signed-in reader each forge the frozen artifact`, async () => {
-      const { fireEvent, waitFor } = await import('@testing-library/react');
+    test(`${surface}: a visitor with no account and a signed-in reader are each shown the frozen artifact`, async () => {
+      const { fireEvent } = await import('@testing-library/react');
       const { useStore } = await import('../../src/store/index.js');
+      const { sampleAt } = await import('../../src/lib/sampleAddress.js');
+      const { fetchSampleRecord } = await import('../../src/lib/sampleRecord.js');
+      const { narratedSample } = await import('../../src/lib/sampleWords.js');
+      const { default: words } = await import('../../src/data/samples/cnocby.words.json');
       const Surface = await load();
-      const want = frozen();
-      expect(want.people.length, 'the artifact names no one').toBeGreaterThan(0);
-      expect(['hamlet', 'village', 'town'], 'the sample is within a visitor\'s reach').toContain(want.tier);
-      const names = fixture.town.hooks.filter((h) => h.kind === 'NPC').map((h) => h.lead.split(', ')[0]);
+      const people = fixture.town.hooks.filter((h) => h.kind === 'NPC').map((h) => `${h.lead.split(', ')[0]}${h.rest}`);
+      expect(people.length, 'the artifact names no one').toBeGreaterThan(0);
+      window.scrollTo = () => {};
       for (const tier of ['anon', 'free']) {
-        window.localStorage.clear(); // a fresh day: the daily count is not under test here
         useStore.setState((s) => { s.auth.tier = tier; s.settlement = null; s.lastRefusal = null; });
-        expect(useStore.getState().auth.user).toBeNull();
-        render(<Surface onNavigate={() => {}} />);
-        fireEvent.click(screen.getByRole('button', { name: new RegExp(SURFACE_NAMES[surface]) }));
-        await waitFor(() => expect(useStore.getState().settlement).toBeTruthy(), { timeout: 80_000, interval: 250 });
-        expect(useStore.getState().lastRefusal, `${tier}: the button refused a sample within reach`).toBeNull();
-        expect(forgedAs(useStore.getState().settlement, names), `${surface}, ${tier}: another town than the frozen artifact`).toEqual(want);
+        window.history.replaceState(null, '', '/somewhere');
+        render(<Surface />);
+        fireEvent.click(screen.getByRole('link', { name: `Visit ${fixture.town.name}` }));
+        const sample = sampleAt(window.location.pathname.replace('/gallery/', ''));
+        const record = await fetchSampleRecord(sample.slug);
+        const town = narratedSample(record, words) ?? record; // nothing written yet: the record alone
+        expect({ name: town.name, tier: town.tier, population: town.population }, `${surface}, ${tier}`)
+          .toEqual({ name: fixture.town.name, tier: fixture.town.tier, population: fixture.town.population });
+        const told = town.npcs.map((n) => `${n.name} · goal: ${lowered(n.goal?.short ?? '')}.`);
+        for (const person of people) expect(told, `${surface}, ${tier}`).toContain(person);
+        expect(useStore.getState().settlement, 'something was forged').toBeNull();
         cleanup();
       }
       useStore.setState((s) => { s.auth.tier = 'anon'; });
-    }, 180_000);
+    });
   }
 });
 

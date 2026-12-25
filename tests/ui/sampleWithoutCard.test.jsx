@@ -16,7 +16,7 @@ vi.mock('../../src/data/sampleSettlements.js', async (real) => {
   return { ...mod, SAMPLES_WITHOUT_CARD: [mine], EVERY_SAMPLE: [...mod.SAMPLE_SETTLEMENTS, mine] };
 });
 vi.mock('../../src/lib/sampleWordsLoad.js', () => ({
-  CNOCBY: 'sample-cnocby', isWritten: (/** @type {string} */ id) => id === 'sample-reedham' && !!held.words, wordsHere: () => held.words, askForWords: async () => held.words,
+  isWritten: (/** @type {string} */ id) => id === 'sample-reedham' && !!held.words, wordsHere: () => held.words, askForWords: async () => held.words,
 }));
 
 import { useStore } from '../../src/store/index.js';

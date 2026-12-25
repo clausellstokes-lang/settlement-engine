@@ -19,8 +19,7 @@ import { basename, dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { generateSettlementPipeline } from '../src/generators/generateSettlementPipeline.js';
 import { EVERY_SAMPLE } from '../src/data/sampleSettlements.js';
-import { visitOf } from '../src/lib/sampleVisit.js';
-import { FORK_PRIORITIES_ROLLED } from '../src/lib/generationIntent.js';
+import { birthOf } from '../src/lib/sampleVisit.js';
 import { DEFAULT_CONFIG } from '../src/store/configSlice.js';
 import { birthConfig, loadGenerationLawPayloads } from '../src/domain/density/densityCreateBoundary.js';
 import { hasSampleWords, rowOf, textAt, textsOf, thingsOf } from '../src/lib/sampleWords.js';
@@ -43,9 +42,9 @@ const NAMES_FILE = join(HERE, 'names.js');
 
 /** The settlement a sample's own seed and settings make. @param {any} sample @returns {any} */
 export function forgeSample(sample) {
-  const { seed, options } = visitOf(sample);
+  const { seed, config, rolled } = birthOf(sample);
   const forged = generateSettlementPipeline(
-    birthConfig({ ...DEFAULT_CONFIG, ...options.config, ...(options.forkPriorities === FORK_PRIORITIES_ROLLED ? { _randomizePriorities: true } : {}) }),
+    birthConfig({ ...DEFAULT_CONFIG, ...config, ...(rolled ? { _randomizePriorities: true } : {}) }),
     null,
     { seed, customContent: {} },
   );

@@ -71,8 +71,7 @@ import { isConfigured as galleryBackendConfigured } from '../../lib/supabase.js'
 // records a byte hazard it already paid for once (MG-3f leak L8: importing the
 // saves-panel helpers dragged a helper set toward the first-paint closure, cured by
 // moving the one rule it needed into a dependency-free leaf). A static edge from
-// here would have charged the LANDING chunk for that whole closure — useStore, the
-// anon counter, SAMPLE_SETTLEMENTS and the config-migration leaf — on every visit,
+// here would have charged the LANDING chunk for that whole closure — SAMPLE_SETTLEMENTS among it — on every visit,
 // to render a strip most visitors never reach and, once the gallery has three
 // published towns, nobody reaches. The dynamic import keeps the two surfaces
 // single-sourced without making the landing pay for the create page's closure.
@@ -230,7 +229,7 @@ const creamTail = (isMobile) => ({ '--sf-tail': `${sectionTail(isMobile)}px` });
 //   • THREE OR MORE real published rows → render the real rows, up to six;
 //   • fewer than three → render the Create page's three curated Founding Worlds
 //     (Mossgate / Black Crag / Cnocby), with its heading, its copy and its
-//     real "Visit" buttons. They are real generations from real seeds,
+//     "Visit" links. They are real generations from real seeds,
 //     so the fallback offers the visitor something true to do instead of
 //     something false to look at.
 // The threshold is three because a one- or two-card grid reads as a broken strip;
@@ -389,8 +388,8 @@ function GalleryCards({ onNavigate }) {
   }
 
   // ⛔ THE COPY LINE PRINTS OVER THE PUBLISHED ROWS ALONE (X-3 4 (a) (i), 2026-12-15): copying into
-  // the Library is Cartographer's act on a published row; the curated strip's button forges a new
-  // draft for anyone, so over it no paragraph stands.
+  // the Library is Cartographer's act on a published row; the curated strip's cards lead to
+  // the samples' own pages, so over it no paragraph stands.
   return (
     <>
     {/* Importing opens with purchases, so its line waits for the same switch; the words stay in the registry. */}

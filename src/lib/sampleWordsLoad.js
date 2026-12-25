@@ -1,14 +1,11 @@
 /**
  * sampleWordsLoad.js: THE WORDS WRITTEN FOR A SAMPLE, FETCHED WHEN THEY ARE NEEDED (SAMPLE WORDS, 2026-12-25). Each sample's file is a chunk of
- * its own, asked for by the press on "Visit" (the forging takes longer than the fetch) and by a page that opens that settlement; never by the first
+ * its own, asked for by the sample's page while its row is on the way, and by a page that opens a saved one; never by the first
  * load, and never where nothing is written for it (data/samples/written.js). A fetch that fails is no error for the reader: the page stands with
  * the forge's own text, and the next opening asks again.
  */
 import { SAMPLE_NAMES } from '../data/samples/names.js';
 import { WRITTEN_SAMPLES } from '../data/samples/written.js';
-
-/** The sample the home page and About visit. */
-export const CNOCBY = 'sample-cnocby';
 
 /** Every words file that stands beside `samples/names.js`, each by a fetch of its own. @type {Record<string, () => Promise<{ default: any }>>} */
 // @ts-expect-error the build's own word (Vite), which the types of a plain module do not have

@@ -25,16 +25,12 @@
  * EACH ARM CARRIES ITS CONTROL: a real THROW must still reach `errors.forgeStart`, and
  * the purchase modal must still open for the one reason that has a door to sell.
  *
- * ⚠ ONE ARM IS NOT ABOUT SILENCE, and it is here because it is the same click. The
- * Library's fork also omitted the curated-seed INTENT (ODQ §934.24(b)) that its twin on
- * /create passes, so the same fork spent the day's allowance on one surface and was
- * exempt on the other. Pinned beside the refusal arms rather than in a file of its own:
- * one mount, one click, two properties of the same handler.
+ * THE LIBRARY'S ARM IS RE-AIMED (2026-12-25, SAMPLE WORDS I8): its samples forge nothing any more, so it holds that
+ * no refusal can arise there.
  */
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 
-import { GENERATION_INTENT_SAMPLE_FORK } from '../../src/lib/generationIntent.js';
 import { REFUSAL_REASONS, REFUSAL_SURFACES, refusalOf } from '../../src/lib/refusalReasons.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { refusalCopy } from '../../src/components/primitives/RefusalNotice.jsx';
@@ -211,54 +207,28 @@ describe('The exact-seed forge is removed (point 129), and with it its refusal s
   });
 });
 
-describe('The Library fork — a null is not always a price, and a fork is not a generation', () => {
-  async function renderPanel() {
-    const SettlementsPanel = (await import('../../src/components/SettlementsPanel.jsx')).default;
-    render(<SettlementsPanel onNavigate={() => {}} />);
-    return (await screen.findAllByRole('button', { name: /^Visit / }))[0];
+// RE-AIMED 2026-12-25 (SAMPLE WORDS I8): was "The Library fork", which held that a refusal of the forge was said there, opened no checkout and cost what the
+// same press cost on Create. An empty Library's "Visit" leads to the sample's page now: the forge is not asked, so nothing is refused and nothing is spent.
+describe('The Library\'s samples: a visit asks nothing of the forge, whatever it would refuse', () => {
+  for (const [what, reason, vars] of [
+    ['the day\'s allowance is spent', REFUSAL_REASONS.DAILY_CAP, null],
+    ['the size is above the account', REFUSAL_REASONS.TIER, { size: 'City', max: 'Town' }],
+  ]) {
+    test(`${what}: the sample opens, no notice is drawn and no checkout opens`, async () => {
+      const SettlementsPanel = (await import('../../src/components/SettlementsPanel.jsx')).default;
+      storeState.generateSettlement = refusesWith(reason, vars);
+      storeState.updateConfig.mockClear();
+      window.scrollTo = () => {};
+      window.history.replaceState(null, '', '/settlements');
+      render(<SettlementsPanel onNavigate={() => {}} />);
+      const links = await screen.findAllByRole('link', { name: /^Visit / });
+      expect(links).toHaveLength(3);
+      fireEvent.click(links[2]);
+      expect(window.location.pathname).toBe('/gallery/black-crag');
+      expect(storeState.generateSettlement).not.toHaveBeenCalled();
+      expect(storeState.updateConfig, 'the stored form was written').not.toHaveBeenCalled();
+      expect(storeState.setPurchaseModalOpen).not.toHaveBeenCalled();
+      expect(screen.queryByRole('alert')).toBeNull(); // anchored: the press moved the page, above
+    });
   }
-
-  test('a CAP refusal is said, and no checkout is opened', async () => {
-    storeState.generateSettlement = refusesWith(REFUSAL_REASONS.DAILY_CAP);
-    fireEvent.click(await renderPanel());
-
-    const said = (await screen.findByRole('alert')).textContent;
-    expect(said).toContain(capWords().rubric);
-    expect(
-      storeState.setPurchaseModalOpen,
-      'a spent daily allowance was answered with a checkout',
-    ).not.toHaveBeenCalled();
-  });
-
-  test('the fork declares its curated-seed INTENT, as the create strip already did', async () => {
-    // ⛔ THE SAME CLICK ON TWO SURFACES MUST COST THE SAME (ODQ §934.24(b)). FoundingWorlds
-    // has passed the intent since the ruling; this door had not, so forking Mossgate from
-    // the Library spent the day's allowance while forking it from /create did not.
-    storeState.generateSettlement = vi.fn(async () => ({ name: 'Forked', tier: 'town' }));
-    storeState.updateConfig.mockClear();
-    fireEvent.click(await renderPanel());
-
-    await waitFor(() => expect(storeState.generateSettlement).toHaveBeenCalledTimes(1));
-    const [seed, options] = storeState.generateSettlement.mock.calls[0];
-    expect(typeof seed, 'the seed is still the generation ARGUMENT').toBe('string');
-    expect(options, 'the Library fork is capped like an ordinary generation')
-      // RE-AIMED (MEND 2 (A)): the sample's own config is an argument of the forge, no patch of the stored form.
-      .toEqual({ intent: GENERATION_INTENT_SAMPLE_FORK, config: expect.objectContaining({ _forkedFromSample: expect.any(String) }), forkPriorities: 'rolled', at: REFUSAL_SURFACES.FOUNDING_WORLDS }); // RE-AIMED 2026-12-25: the Library's cards run the one act of every set (hooks/useSampleFork.js)
-    // …and it never rides the persisted config, where it would outlive the fork.
-    expect(storeState.updateConfig).not.toHaveBeenCalled();
-    const patch = options.config;
-    expect(Object.hasOwn(patch, 'intent'), 'the INTENT reached the persisted config').toBe(false);
-  });
-
-  // RE-AIMED (2026-12-21, POP-UPS 10, unit (e)): THE OWNER'S WORD on the "Buy credits" part, "Remove this entirely".
-  // OLD the TIER refusal opened the purchase dialog; NEW nothing opens and the refusal's own words stay.
-  test('CONTROL: the TIER refusal opens nothing and says its own words', async () => {
-    storeState.generateSettlement = refusesWith(REFUSAL_REASONS.TIER, { size: 'City', max: 'Town' });
-    window.history.replaceState(null, '', '/');
-    fireEvent.click(await renderPanel());
-
-    const alert = await screen.findByRole('alert');
-    expect(alert.textContent).toContain(refusalCopy(REFUSAL_REASONS.TIER, { size: 'City', max: 'Town' }).rubric);
-    expect(window.location.pathname).toBe('/');
-  });
 });

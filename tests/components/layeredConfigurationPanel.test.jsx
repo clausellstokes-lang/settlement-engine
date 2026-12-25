@@ -53,8 +53,8 @@ let __mobileFlag = false;
 vi.mock('../../src/hooks/useIsMobile.js', () => ({ default: () => __mobileFlag }));
 
 import LayeredConfigurationPanel from '../../src/components/generate/LayeredConfigurationPanel.jsx';
-import { FORK_SEED_MAX, forkIdentity } from '../../src/lib/anonForkSalt.js';
-import { SAMPLE_SETTLEMENTS, forkSeedFor } from '../../src/data/sampleSettlements.js';
+import { SAMPLE_SETTLEMENTS } from '../../src/data/sampleSettlements.js';
+import { birthOf } from '../../src/lib/sampleVisit.js';
 import { generateSeed, SEED_ENTROPY_LEN, SEED_SEQUENCE_LEN } from '../../src/kernel/prng.js';
 
 describe('LayeredConfigurationPanel — Create reorg', () => {
@@ -106,18 +106,11 @@ describe('LayeredConfigurationPanel — Create reorg', () => {
     expect(screen.getByText('Foundations')).toBeTruthy();
   });
 
-  it('the fork address ceiling admits every seed the product forks, and a minted seed is its own declared width', () => {
-    // ODQ §934.72's declared length outlives the field it was first read by: a minted
-    // or forked seed may never exceed the address ceiling lib/anonForkSalt.js derives.
-    for (const sample of SAMPLE_SETTLEMENTS) {
-      for (const who of [null, '7c9e6679-7425-40de-944b-e07fc1f90ae7']) {
-        const seed = forkSeedFor(sample, forkIdentity(who));
-        expect(seed.length, `${sample.id} would be clipped by the field`)
-          .toBeLessThanOrEqual(FORK_SEED_MAX);
-      }
-    }
+  it('every sample\'s seed is shorter than a minted one, and a minted seed is its own declared width', () => {
+    // RE-AIMED 2026-12-25 (SAMPLE WORDS I8): was the ceiling of a seed grown with its presser's own mark (ODQ §934.72); no such seed is made any more.
+    for (const sample of SAMPLE_SETTLEMENTS) expect(birthOf(sample).seed.length, sample.id).toBeLessThan(SEED_SEQUENCE_LEN + SEED_ENTROPY_LEN);
     // RE-AIMED 2026-12-22 (RUN 2, the chair's ruling THE MINT'S LENGTH, kernel/prng.js :: SEED_ENTROPY_LEN 26): a minted seed is
-    // longer than a fork's on purpose; its width is the clock's (eight or nine digits), the sequence and the entropy, no more.
+    // longer than a sample's on purpose; its width is the clock's (eight or nine digits), the sequence and the entropy, no more.
     const minted = generateSeed();
     expect(minted.length).toBe(Date.now().toString(36).length + SEED_SEQUENCE_LEN + SEED_ENTROPY_LEN);
   });

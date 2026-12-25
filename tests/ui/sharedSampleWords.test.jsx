@@ -12,7 +12,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testi
 
 const held = vi.hoisted(() => ({ words: /** @type {any} */ (null), open: false }));
 vi.mock('../../src/lib/sampleWordsLoad.js', () => ({
-  CNOCBY: 'sample-cnocby', isWritten: (/** @type {string} */ id) => id === 'sample-cnocby' && !!held.words, wordsHere: () => held.words, askForWords: async () => held.words,
+  isWritten: (/** @type {string} */ id) => id === 'sample-cnocby' && !!held.words, wordsHere: () => held.words, askForWords: async () => held.words,
 }));
 vi.mock('../../src/lib/launchGate.js', async (real) => ({ ...(/** @type {any} */ (await real())), purchasesOpen: () => held.open }));
 

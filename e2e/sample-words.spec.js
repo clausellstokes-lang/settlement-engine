@@ -1,9 +1,10 @@
 /**
- * WHAT IS WRITTEN FOR A SAMPLE SETTLEMENT, ON THE PAGE OF WHOEVER VISITS IT (SAMPLE WORDS, 2026-12-25).
+ * WHAT IS WRITTEN FOR A SAMPLE SETTLEMENT, ON ITS PAGE IN THE GALLERY AND ON THE PAGE OF WHOEVER SAVED IT (SAMPLE WORDS, 2026-12-25).
  *
- * The real app, its forge on the server as the site is released. The words are this file's own (tests/helpers/sampleWordsOfMine.js), laid in by the
+ * The real app. The words are this file's own (tests/helpers/sampleWordsOfMine.js), laid in by the
  * browser alone: the two modules that hold them are answered here, and nothing in the tree is changed. So the whole road is walked as it will be walked:
- * "Visit Cnocby" without an account, both words of the pair, another page, Back, a save, an institution removed, the Library, and a shared copy.
+ * "Visit Cnocby" without an account, both words of the pair, another page, Back; one saved from an older visit, an institution removed, the
+ * Library; and a shared copy. RE-AIMED the same day (SAMPLE WORDS I8): a visit was a draft on Create, saved from there; it is the sample's page now.
  *
  * TO LOOK AT IT: SAMPLE_WORDS_PICTURES=<folder> npx playwright test e2e/sample-words.spec.js --project chromium --trace off
  */
@@ -87,7 +88,7 @@ async function crowdsNothing(page) {
 /** "Visit Cnocby" pressed, without an account: on the home page at a desk, on Forge at a phone's width. */
 async function visit(/** @type {import('@playwright/test').Page} */ page, /** @type {string} */ at = (page.viewportSize()?.width ?? 0) < 600 ? '/forge' : '/') { // a phone's home page ends with its first screen
   await page.goto(at);
-  await page.getByRole('button', { name: 'Visit Cnocby' }).filter({ visible: true }).first().click();
+  await page.getByRole('link', { name: 'Visit Cnocby' }).filter({ visible: true }).first().click();
   await expect(arrival(page)).toBeVisible({ timeout: 40_000 });
 }
 const seated = (/** @type {import('@playwright/test').Page} */ page) => page.addInitScript(() => { try { localStorage.setItem('settlement_mock_auth', JSON.stringify({
@@ -141,14 +142,16 @@ test('saved, an institution removed, opened from the Library: what speaks of it 
   await seated(page);
   await layIn(page);
   await watch(page);
-  await visit(page, '/forge');
+  // a settlement saved from a visit before 2026-12-25, as the Library keeps it
+  await page.addInitScript((row) => { try { if (!localStorage.getItem('dnd_settlement_saves')) localStorage.setItem('dnd_settlement_saves', JSON.stringify([row])); } catch { /* private mode */ } },
+    { id: 'saved-cnocby', name: TOWN.name, tier: TOWN.tier, settlement: savedAs(TOWN), config: TOWN._config, seed: TOWN._seed, savedAt: '2026-12-24T10:00:00.000Z', timestamp: 1798106400000 });
+  await page.goto('/settlements/saved-cnocby');
+  await expect(arrival(page)).toContainText(TOLD, { timeout: 40_000 });
   await word(page, 'Simulated').click();
-  await page.locator('.lk-dr__verbs--draft').filter({ visible: true }).getByRole('button', { name: /^Save to Library$/ }).click();
-  await expect(page.locator('[data-saved-on-create]')).toBeVisible({ timeout: 20_000 });
-  await expect(word(page, 'Simulated'), 'the choice goes over with the reader').toHaveAttribute('aria-pressed', 'true');
+  await expect(arrival(page)).toContainText(FORGED);
   await word(page, 'Narrated').click();
   await expect(arrival(page)).toContainText(TOLD);
-  await picture(page, 'saved-on-create');
+  await picture(page, 'saved');
   expect(JSON.stringify(await saves(page))).not.toMatch(/Smoke comes first|keeps its own counsel|Nothing else will do/);
 
   await openTab(page, 'Systems', 'services');

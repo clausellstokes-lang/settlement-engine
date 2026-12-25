@@ -1,6 +1,6 @@
 /**
- * dossier/useSampleWords.js: A SAMPLE'S WRITTEN WORDS ON THE PAGE THAT SHOWS IT (SAMPLE WORDS, 2026-12-25). For a settlement that "Visit <name>" opened,
- * standing as a draft in Create or saved in the Library, with no narrated copy of its own: the words written for that sample, laid on what still stands
+ * dossier/useSampleWords.js: A SAMPLE'S WRITTEN WORDS ON THE PAGE THAT SHOWS IT (SAMPLE WORDS, 2026-12-25). For a sample
+ * settlement saved in the Library (from an older visit, or by the staff's press), with no narrated copy of its own: the words written for that sample, laid on what still stands
  * of it (lib/sampleWords.js), and the choice between them and the forge's own text.
  *
  * AT DISPLAY TIME ONLY. Nothing here writes: the store, the saved row and every road out of it (an export, a share, the player's view, a version, the
@@ -13,28 +13,24 @@
  * AND ON THE GALLERY'S PAGE OF A SAMPLE THAT IS SHARED WITH ITS SECRETS SHOWN (gallery/GalleryDetail.jsx hands `sample`): the same words, laid by the
  * same rule on the record as it is served, so a text that speaks of what the maker hid is left out. No other reader's page has them: a text may speak of
  * what a page with the secrets hidden withholds.
- *
- * THE BAR OF A MADE DRAFT is drawn above the dossier by another part (generate/WizardOutputToolbar.jsx), so the page tells its pair here (`tellPair`)
- * and that bar reads it (`usePairTold`).
  */
-import { createContext, useCallback, useContext, useEffect, useMemo, useSyncExternalStore } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { askForWords, isWritten, wordsHere } from '../../lib/sampleWordsLoad.js';
-import { sampleOf, sharedSampleOf, visitOf } from '../../lib/sampleVisit.js';
+import { birthOf, sampleOf, sharedSampleOf } from '../../lib/sampleVisit.js';
 import { standingWords } from '../../lib/sampleWords.js';
 import { withWritten } from '../../domain/display/writtenWords.js';
-import { useCarriedState } from './carriedOver.js';
 
 /** How long a page waits for the words before it stands without them. */
 export const WORDS_WAIT_MS = 700;
 
 /**
- * The sample a settlement is the very visit of, where something is written for it. An older settlement grown from a sample's seed is another
+ * The sample a settlement is the very record of, where something is written for it. An older settlement grown from a sample's seed is another
  * place under the same name, and nothing was written for it.
  * @param {any} settlement @returns {string | null}
  */
 export function writtenSampleOf(settlement) {
   const sample = settlement ? sampleOf(settlement) : null;
-  return sample && isWritten(sample.id) && String(settlement._seed) === visitOf(sample).seed ? sample.id : null;
+  return sample && isWritten(sample.id) && String(settlement._seed) === birthOf(sample).seed ? sample.id : null;
 }
 
 /** The same for a settlement served to a reader, which carries no seed. @param {any} served @returns {string | null} */
@@ -56,11 +52,9 @@ export function writtenSharedSampleOf(served) {
  */
 export function useSampleWords(settlement, page) {
   const id = useMemo(() => (page === 'mine' ? writtenSampleOf(settlement) : page === 'shared' ? writtenSharedSampleOf(settlement) : null), [page, settlement]);
-  // what this opening has: the sample it asked for, and its words or null; carried with the reader when a draft is saved in its place. A page that is not the
-  // maker's own (a version, a reading of the pages for the Chronicle) stands under a word of its own, so that it neither gives nor takes away
-  const own = page === 'mine' ? '' : `:${page ?? 'other'}`;
-  const [has, setHas] = useCarriedState(`sampleWords${own}`, /** @type {{ id: string | null, words: any }} */ ({ id: null, words: null }));
-  const [narrated, setNarrated] = useCarriedState(`sampleText${own}`, true);
+  // what this opening has: the sample it asked for, and its words or null
+  const [has, setHas] = useState(/** @type {{ id: string | null, words: any }} */ ({ id: null, words: null }));
+  const [narrated, setNarrated] = useState(true);
   const here = id && has.id !== id ? wordsHere(id) : null;
   const words = !id ? null : has.id === id ? has.words : here;
   const waiting = !!id && has.id !== id && !here;
@@ -91,16 +85,3 @@ export function useTelling(record) {
   const tell = useContext(TellingContext);
   return useMemo(() => tell(record), [tell, record]);
 }
-
-/** The pair of the draft that stands, for its bar. @type {Pair | null} */
-let told = null;
-/** @type {Set<() => void>} */
-const listeners = new Set();
-const subscribe = (/** @type {() => void} */ on) => { listeners.add(on); return () => { listeners.delete(on); }; };
-const say = (/** @type {Pair | null} */ pair) => { if (told !== pair) { told = pair; listeners.forEach((on) => on()); } };
-/** Tells a made draft's pair to the bar above it, while the draft stands. @param {Pair | null} pair */
-export function useTellPair(pair) {
-  useEffect(() => { say(pair); return () => { if (told === pair) say(null); }; }, [pair]);
-}
-/** @returns {Pair | null} */
-export const usePairTold = () => useSyncExternalStore(subscribe, () => told, () => null);
