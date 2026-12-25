@@ -148,7 +148,7 @@ const EXEMPT = [
   // another sense of the word (a party to a treaty, a side, gamblers, a holder)
   ["src/data/dossierCausalProse.generated.js", "another sense of the word (a party to a treaty, a side, gamblers, a holder)", "Terms were agreed at {settlement} for a place that had already changed hands, and the correction is still walking. The town will honour a clause about a town that no longer answers to the party that promised it."],
   ["src/data/dossierStateProse/warFaith.generated.js", "another sense of the word (a party to a treaty, a side, gamblers, a holder)", stateLine('warFaith', 'DS-WAR-4', 'Belligerent', 2)],
-  ["src/data/people/titleSecretsPresentations.js", "another sense of the word (a party to a treaty, a side, gamblers, a holder)", "The players who lost the most would want their money back, and some of them would want more than money"],
+  ["src/data/people/titleSecretsPresentations.js", "another sense of the word (a party to a treaty, a side, gamblers, a holder)", "The players who lost the most would want more than their money back"],
   ["src/domain/display/settlementRumors.js", "another sense of the word (a party to a treaty, a side, gamblers, a holder)", "a court opening its books to the party it signed with"],
   ["src/domain/worldPulse/habitForkRegistry.js", "another sense of the word (a party to a treaty, a side, gamblers, a holder)", "grade a compromised payer against whether the leverage it minted ever produced anything for the party that holds it - HBF-40\\'s question over a yielded will, word for word, so the two close together"],
   // addressed to the DM, never a line of the town (a caption, the AI desk, the tool)
@@ -166,7 +166,7 @@ const EXEMPT = [
 
 /** OWED (INBOX point 128b, the chair's scope (ii)): [file, span]. SHRINK-ONLY: strike a row when its line is cured; never add one. */
 const OWED = [
-  ["src/data/narrativeData.js", "The gates of ${r} are closed. There are people on the walls. This is not the relaxed watch of a settlement going about its day. These are people watching the treeline. A face shows at the grille of the small side gate, sees your group, and is gone."],
+  // the gate's line left on 2026-12-25: the face at the grille looks "you" over now, and names no group
   ["src/domain/hookEscalation.js", "Direct intervention by the players."],
 ];
 
@@ -199,9 +199,9 @@ const OWED_POOLS = [
   ["src/data/arrivalProse.js (every pool of the module)", () => secondPersonSpans(readFileSync(join(ROOT, 'src/data/arrivalProse.js'), 'utf8')), 42],
   ["src/data/dossierStateProse/*.generated.js, the rows of angle 'visitor'", () => Object.values(STATE_LEAVES)
     .flatMap((blocks) => Object.values(blocks || {})).flatMap((block) => Object.values(block?.pools || {})).flat()
-    .filter((row) => row?.angle === 'visitor' && SECOND_PERSON_RE.test(String(row.text || ''))).length, 72],
+    .filter((row) => row?.angle === 'visitor' && SECOND_PERSON_RE.test(String(row.text || ''))).length, 63], // 72 -> 63: nine lines cured by the pass over every sentence, 2026-12-25
   // the chair's 128-S14 (4): second person in 204 of 1,800 towns (READER 128 DELTA). OWED, not rebuilt: the voice is the owner's.
-  ["src/data/narrativeData.js :: STRESS_DESCS", () => secondPersonSpans(exportBlock('src/data/narrativeData.js', 'STRESS_DESCS')), 41],
+  ["src/data/narrativeData.js :: STRESS_DESCS", () => secondPersonSpans(exportBlock('src/data/narrativeData.js', 'STRESS_DESCS')), 32], // 41 -> 32: nine spans cured by the same pass
 ];
 
 describe('POINT 128 (128-S7 F4): the second-person arrival family is SEEN, pool by pool, and owed', () => {
