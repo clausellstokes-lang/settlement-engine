@@ -15,6 +15,10 @@
  * turning after it begins the slide, from nothing: a flick that is only dying away begins none, and a finger counts from where it is
  * when the pause is over. A page that has stood at its top for that long follows at once.
  *
+ * A FLICK'S LAST TURNS HOLD THE PICTURE HALF AS LONG AS THEY GO ON (the owner's order of 2026-12-25: "how long it stays with the
+ * background picture before it snaps back. that should be cut in half"). A trackpad goes on turning for a second or two after the hand
+ * has left it, each turn weaker than the last; the picture used to stay until the very last one.
+ *
  * NOTHING IS EVER PREVENTED: every listener is passive, so the browser's own pull to refresh, its scrolling and its zoom
  * are as they were. THE CLEAR PICTURE is a layer of its own (`.wash-clear`, styles/siteWash.css: the ground's painting
  * without the veil), made at the first pull and laid under the sheet; only its opacity and the sheet's `translate` change,
@@ -38,6 +42,11 @@ export const PAUSE_MS = 700;
 /** A hand goes on where its last turns, over this long, come to about what the ones before them came to. A flick dies away faster. */
 const DYING_MS = 150;
 const STEADY = 0.9;
+/** How weak a flick's turns are, over that long, when half their time is gone: they fade at an even rate, so that is about this many
+    times the root of their strongest. A wheel's notches and a hand that goes on never come so low; what was never stronger than FLICK
+    is a slow hand. */
+const HALF_GONE = 3;
+const FLICK = 30;
 const BACK_MS = 380;
 /** The sheet is where the hand has it by the time the hand's next word is due (after the last pause again, and a little), so a
     wheel's notches and Android's touch moves (one in 200 ms once its own gesture runs) make one even slide, not steps. */
@@ -134,6 +143,7 @@ export function startTopPicture() {
   let innerUntil = 0;
   let atTop = scrollY <= 0; let arrived = -Infinity; // whether the page stands at its top, and since when
   /** @type {[number, number][]} */ let turns = [];   // the wheel's last turns up: when, and how far
+  let strongest = 0; let out = false;                 // their strongest since they began, or since the sheet went out of the window
   let from = 0; let backAt = 0;     // the glide back
   let frame = 0; let before = 0;
   /** @type {{ x: number, y: number, on: boolean, base: number }|null} */ let finger = null;
@@ -157,7 +167,7 @@ export function startTopPicture() {
       parts.wash.removeAttribute('data-top-pull');
       for (const p of ['translate', 'will-change']) parts.sheet.style.removeProperty(p);
     }
-    parts = null; frame = 0; pull = 0; drawn = 0; offset = 0; held = false;
+    parts = null; frame = 0; pull = 0; drawn = 0; offset = 0; held = false; out = false;
   };
   const hear = (/** @type {number} */ latest) => {
     const now = performance.now();
@@ -172,6 +182,7 @@ export function startTopPicture() {
       const dt = Math.min(50, Math.max(1, now - before));
       drawn += (pull - drawn) * Math.min(0.6, dt / (Math.max(0, due - now) + dt));
       offset = slideFor(drawn, d, whole);
+      if (!out && drawn > 0.98 * whole) { out = true; strongest = 0; } // the picture's stay is counted from here
       if (!finger && now - heard > QUIET_MS) letGo();
     } else {
       const t = Math.min(1, Math.max(0, (now - backAt) / BACK_MS));
@@ -206,11 +217,14 @@ export function startTopPicture() {
   };
   /** Whether the page has only just come to its top. */
   const pausing = () => performance.now() - arrived < PAUSE_MS;
-  /** Whether this turn is a hand's that goes on, and not the end of a flick. */
-  const goesOn = (/** @type {number} */ now, /** @type {number} */ far) => {
+  /** This turn beside the ones before it: whether it is a hand's that goes on, and whether half of a flick is gone. */
+  const read = (/** @type {number} */ now, /** @type {number} */ far) => {
+    if (now - (turns.at(-1)?.[0] ?? -Infinity) > QUIET_MS) strongest = 0; // a new hand
     turns = [...turns.filter(([at]) => now - at < 2 * DYING_MS), [now, far]];
     const sum = (/** @type {boolean} */ late) => turns.reduce((all, [at, by]) => (now - at < DYING_MS === late ? all + by : all), 0);
-    return sum(true) >= STEADY * sum(false);
+    const late = sum(true);
+    strongest = Math.max(strongest, late);
+    return { goesOn: late >= STEADY * sum(false), halfGone: strongest > FLICK && late < HALF_GONE * Math.sqrt(strongest) };
   };
 
   const onWheel = (/** @type {WheelEvent} */ e) => {
@@ -218,16 +232,16 @@ export function startTopPicture() {
     if (e.defaultPrevented || e.deltaY >= 0 || e.ctrlKey || e.metaKey || e.shiftKey || Math.abs(e.deltaX) >= Math.abs(e.deltaY) || finger) return;
     const now = performance.now();
     const far = -e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1);
-    const on = goesOn(now, far);
+    const { goesOn, halfGone } = read(now, far);
     if (scrollY > 0) return;
     const target = /** @type {Element|null} */ (e.target);
     if (!parts) {
-      if (pausing() || !on) return;
+      if (pausing() || !goesOn) return;
       // a list that was going up under this same turn of the wheel keeps the rest of it
       if (innerCanGoUp(target)) innerUntil = now + QUIET_MS;
       if (now < innerUntil) { innerUntil = now + QUIET_MS; return; }
       if (!mayPull(target)) return;
-    }
+    } else if (halfGone) { letGo(); return; }
     if (!take('wheel')) return;
     hear(LATEST_MS.wheel);
     pull = Math.min(whole, pull + far);

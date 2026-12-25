@@ -102,6 +102,19 @@ describe('a pull at the top', () => {
       expect($('.wash-clear')).toBe(null);
     }
   });
+  it('a flick\'s last turns hold the picture half as long as they go on, and a hand that turns again takes it back', () => {
+    // a trackpad: the hand's turns, then the turns that go on by themselves, each weaker at an even rate (the owner, 2026-12-25)
+    let ends = 0; let back = 0; let dy = 90;
+    for (let i = 0; i < 40; i += 1) { wheel('#words', { deltaY: -90 }); run(16); }
+    expect(slide()).toBeGreaterThan(innerHeight - 2);
+    for (let ms = 16; dy > 1; ms += 16) { dy = 90 * Math.exp(-ms / 325); wheel('#words', { deltaY: -dy }); run(16); ends = ms; if (!back && slide() < innerHeight - 2) back = ms; }
+    expect(ends).toBeGreaterThan(1400);
+    expect(back / ends).toBeGreaterThan(0.4); expect(back / ends).toBeLessThan(0.6);
+    expect(slide() || 0).toBeLessThan(2); // and the turns that still come do not take it again
+    wheel('#words', { deltaY: -90 }); run(200); const from = slide() || 0;
+    for (let i = 0; i < 6; i += 1) { wheel('#words', { deltaY: -90 }); run(16); }
+    expect(slide()).toBeGreaterThan(from);
+  });
   it('a new pull on the way back goes on from where the sheet is', () => {
     for (let i = 0; i < 8; i += 1) { wheel('#words', { deltaY: -100 }); run(16); }
     run(300);
