@@ -120,6 +120,8 @@ const BASELINE_EDGES = Object.freeze({
   'src/domain/townEdit/gonePowers.js': ['../../generators/people/crisisCastToday.js', '../../generators/people/crisisWants.js', '../../generators/power/rosterText.js'],
   'src/domain/townEdit/heldSeat.js': ['../../generators/power/economyReconciliation.js'],
   'src/domain/townEdit/houseCrisis.js': ['../../generators/people/castPowers.js', '../../generators/people/crisisWants.js', '../../generators/people/settleStanding.js'],
+  // houseKept.js: how much an institution weighs, and which ties are the maker's own, asked by the names the forge gives them
+  'src/domain/townEdit/houseKept.js': ['../../generators/people/standing.js', '../../generators/people/tiesFollow.js'],
   'src/domain/townEdit/houseRemove.js': ['../../generators/people/goals.js', '../../generators/recordBatteryFindings.js'],
   'src/domain/townEdit/houseWorking.js': ['../../generators/generateSettlementPipeline.js', '../../generators/people/unity.js'],
   'src/domain/townEdit/importFit.js': ['../../generators/computeActiveChains.js', '../../generators/demandProfile.js', '../../generators/economy/finishedGoodsDemand.js', '../../generators/people/unity.js', '../../generators/priorityHelpers.js'],
@@ -241,7 +243,7 @@ describe('architecture boundary — domain → generators ratchet', () => {
     ).toEqual([]);
   });
 
-  it('baseline is exactly the 52 files and 149 known edges (cardinality guard)', () => {
+  it('baseline is exactly the 53 files and 150 known edges (cardinality guard)', () => {
     // A coarse second lock: even if the per-file diff above were somehow fooled,
     // the total count must match the documented baseline. Lower is fine (cycle
     // shrank); higher means an edge crept in.
@@ -255,7 +257,8 @@ describe('architecture boundary — domain → generators ratchet', () => {
     // 148 and 51 files with the fifth: a crisis's cast is made again by the hand that made it (crisisCastsAnew.js 2, one more each in
     // gonePowers.js and removePerson.js), and a seat's title takes the form of the one who holds it (seat/titleAsHeld.js 1).
     // 149 and 52 files with crisisWeighed.js (1): a step in a crisis asks the institutions again with everybody in place, as a birth ends.
-    expect(liveCount).toBeLessThanOrEqual(149);
+    // 150 and 53 files with houseKept.js (2; removePerson.js gave one back): what is taken out and put back stands as it stood.
+    expect(liveCount).toBeLessThanOrEqual(150);
   });
 
   it('derives its repository root from this module URL, never the working directory', () => {

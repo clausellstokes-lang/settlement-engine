@@ -609,12 +609,21 @@
 .page-wash .gv-ground.wash-clear { will-change: opacity; }
 .page-wash .gv-ground.wash-clear::after { content: none; }
 @media (max-width: 600px) {
-  /* the painting lies whole across the page's head (56vw tall and more), which the slide uncovers to its foot: there it dissolves
-     into the page's tone, so it ends on no line */
-  .page-wash > .wash-clear {
-    background: linear-gradient(to bottom, transparent 30vw, var(--sem-page-bg) 55vw), var(--page-bg, none) var(--wash-phone-pos, center top) / 100% auto no-repeat scroll, var(--sem-page-bg);
+  /* the painting lies whole across the page's head alone: this layer is the same painting at the size that fills the window (its
+     place, its size and its scale are topPicture.js's), from the head's size up to its own as the sheet goes down. The head's veil
+     lies on it and lifts; its foot dissolves, so it ends on no line, below the window when it is whole */
+  .page-wash[data-top-pull] { overflow: clip; } /* wider than the screen, it never widens the page */
+  .page-wash .wash-clear {
+    inset: 0 auto auto 0;
+    background: var(--page-bg, none) center top / cover no-repeat scroll;
+    -webkit-mask-image: linear-gradient(to bottom, currentColor 87%, transparent);
+    mask-image: linear-gradient(to bottom, currentColor 87%, transparent);
+    will-change: opacity, scale;
   }
-  .page-wash .gv-ground.wash-clear::after { content: ''; background: linear-gradient(to bottom, transparent 45vw, var(--sem-page-bg) 75vw); }
+  .page-wash > .wash-clear::after {
+    content: ''; position: absolute; inset: 0; opacity: calc(1 - var(--wash-lifted, 0));
+    background: color-mix(in srgb, var(--sem-page-bg) calc(var(--wash-veil) * 100%), transparent);
+  }
 }
 @media print { .page-wash .wash-clear { display: none; } }
 
