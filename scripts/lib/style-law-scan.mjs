@@ -231,7 +231,7 @@ export const ALLOW = Object.freeze({
   'src/data/serviceKinds.js': Object.freeze({ faction: Object.freeze(['secrets.services.Faction information']) }),
   'src/data/townOffers.js': Object.freeze({ faction: Object.freeze(['information_brokerage']) }),
   // 2026-12-25 (50201f277a): the owner's own order, "unofficial anecdotes of the clerk or personal inferences" for what the dossier's readers do not see
-  'src/copy/offTheRecord.js': Object.freeze({ 'the-record': Object.freeze(['text:Off the record', 'text:The clerk’s own inference, kept out of the record.']) }),
+  'src/copy/offTheRecord.js': Object.freeze({ 'the-record': Object.freeze(['text:Off the record']) }),
   'src/copy/en.js': Object.freeze({
     'the-engine': Object.freeze([
       'guidance.notes.realm.empty.a',
