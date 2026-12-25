@@ -19,3 +19,24 @@ export function visitOf(sample) {
   }
   return { seed: sample.config.seed, options: { config: { ...migrateSettlementConfig(forkConfigFor(sample)), ...mark } } };
 }
+
+/**
+ * THE SAMPLE AS THE VISIT FORGED IT: the same press opens the same settlement again at no cost, so nothing is lost by leaving it unchanged
+ * (generate/useLeavingCreate.js asks nothing then). Its text is remembered as one short number in the tab's own storage, so a reload keeps it; one
+ * character changed, and it is a settlement like any other.
+ */
+const VISITED = 'sf:sample-visited';
+const textMark = (/** @type {unknown} */ settlement) => {
+  const text = JSON.stringify(settlement) ?? '';
+  let h = 0x811c9dc5;
+  for (let i = 0; i < text.length; i += 1) h = Math.imul(h ^ text.charCodeAt(i), 0x01000193);
+  return `${text.length}.${(h >>> 0).toString(36)}`;
+};
+/** @param {unknown} settlement what the visit has just forged */
+export function noteVisited(settlement) {
+  try { sessionStorage.setItem(VISITED, textMark(settlement)); } catch { /* the tab does not remember: it is asked about */ }
+}
+/** Whether what stands is that sample, unchanged. @param {unknown} settlement */
+export function visitedAsForged(settlement) {
+  try { const mark = sessionStorage.getItem(VISITED); return !!settlement && mark !== null && mark === textMark(settlement); } catch { return false; }
+}

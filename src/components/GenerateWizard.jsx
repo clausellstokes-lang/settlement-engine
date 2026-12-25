@@ -13,7 +13,7 @@
  * Reads all state from the Zustand store — zero props.
  */
 import '../styles/organicMotion.css';
-import { useCallback, useState, useRef, useEffect, useLayoutEffect, lazy, Suspense } from 'react';
+import { useCallback, useState, useRef, useEffect, useLayoutEffect, useSyncExternalStore, lazy, Suspense } from 'react';
 import { leaveGuardNow } from '../hooks/useRoute.js';
 import { useStore } from '../store/index.js';
 import useIsMobile from '../hooks/useIsMobile.js';
@@ -49,6 +49,8 @@ import { readDraft, clearDraft } from '../lib/pendingSaveDraft.js';
 import { takeForgeAtOnce } from '../lib/forgeAtOnce.js';
 import { SIZE_LABEL } from '../config/tierFacts.js';
 import { heldDrawnName } from './generate/drawnName.js';
+import { isOut, onOut } from '../store/saveUnderWay.js';
+import { holdsEvictedSave } from '../store/evictedSaveMemory.js';
 import { useSavedOnCreate } from './generate/useSavedOnCreate.js';
 
 // Lazy-load OutputContainer — 457 kB chunk deferred until settlement is generated
@@ -126,7 +128,14 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
   // recover, the generated settlement is gone from the store (never persisted)
   // but a draft survives in localStorage. Read once at init; the restore banner
   // only renders in the empty state (no settlement), so no mount effect is needed.
-  const [restorableDraft, setRestorableDraft] = useState(() => readDraft());
+  // It is its owner's alone, and while the save is still out it was not interrupted: read again as either changes.
+  const readerId = useStore(s => s.auth.user?.id ?? null);
+  const saveOut = useSyncExternalStore(onOut, () => isOut('save'), () => false);
+  const restorableFor = `${readerId}|${saveOut}`;
+  const [restorable, setRestorable] = useState(() => ({ of: restorableFor, draft: saveOut ? null : readDraft(readerId) }));
+  if (restorable.of !== restorableFor) setRestorable({ of: restorableFor, draft: saveOut ? null : readDraft(readerId) });
+  const restorableDraft = restorable.draft;
+  const setRestorableDraft = useCallback((draft) => setRestorable((was) => ({ ...was, draft })), []);
   // THE HOME PAGE'S ONE PRESS (the owner, 2026-12-21): the intent is taken once, on arrival, whatever the page then shows, so it
   // is spent by this one visit; the hero answers it by calling its own forge, unless a kept draft stands here.
   const [forgeAtOnce, setForgeAtOnce] = useState(false);
@@ -151,10 +160,19 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
 
   // SAVED, AND FROM THEN ON THE SAVED SETTLEMENT'S OWN PAGE (SAVED ON CREATE, 2026-12-25; generate/useSavedOnCreate.js says when)
   const saved = useSavedOnCreate({ busy: generating || pipelineRevealActive });
-  const isSaved = activeSaveId != null || saved.id !== null;
+  // signed out from another device, a saved town keeps its save's memory and is not lost (store/evictedSaveMemory.js)
+  const isSaved = activeSaveId != null || saved.id !== null || holdsEvictedSave();
   // THE WAYS OUT OF A TOWN (generate/useLeavingCreate.js): a press is asked, the browser's Back is not, and what is not saved is gone
   const stands = !!settlement || saved.id !== null;
-  const { asking, ask, putQuestionAway, discard, putTownAway } = useLeavingCreate({ stands, unsaved: !!settlement && !isSaved, mode: wizardMode || '' });
+  const [formBack, setFormBack] = useState('');
+  const { asking, ask, putQuestionAway, discard, putTownAway } = useLeavingCreate({ stands, unsaved: !!settlement && !isSaved, mode: wizardMode || '', onForm: setFormBack });
+  // a new load of the tab forgets the form's mode; its history does not, and where it led back to the form, the form stands once the session is known
+  const authLoading = useStore(s => s.auth.loading);
+  useEffect(() => {
+    if (!formBack || authLoading) return;
+    if (!settlement && !phone && authTier !== 'anon') setWizardMode(formBack);
+    setFormBack('');
+  }, [formBack, authLoading, settlement, phone, authTier, setWizardMode]);
   // the home page's one press is spent once a town stands, so that Back to the forge page forges nothing by itself
   if (forgeAtOnce && settlement) setForgeAtOnce(false);
 
@@ -312,7 +330,7 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
   }, [settlement, isSaved, ask, doExit]);
 
   const leaveQuestion = settlement && asking
-    ? <LeaveQuestion name={settlement.name} turn={asking.turn} onDiscard={discard} onAway={putQuestionAway} />
+    ? <LeaveQuestion name={settlement.name} turn={asking.turn} overFilm={pipelineRevealActive} onDiscard={discard} onAway={putQuestionAway} />
     : null;
 
   // THE SITE BAR'S FORGE ON A MADE TOWN (M-ACT (3)): Start over's road, its question first wherever an unsaved town would be
@@ -320,7 +338,7 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
   useEffect(() => {
     const onBar = (/** @type {Event} */ e) => {
       if (!settlement || !showOutput) return;
-      if (!isSaved) { ask(() => doExit('new')); return; }
+      if (!isSaved) { e.preventDefault(); ask(() => doExit('new')); return; }
       // on the saved settlement's own page, what is written there and not saved asks its own question first, as it does in the Library
       const guard = leaveGuardNow();
       if (guard && guard(() => doExit('new')) === false) { e.preventDefault(); return; }
@@ -374,12 +392,12 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
     if (typeof setSettlement === 'function') setSettlement(restorableDraft.settlement);
     setShowOutput(true);
     setRestorableDraft(null);
-  }, [restorableDraft, setSettlement]);
+  }, [restorableDraft, setRestorableDraft, setSettlement]);
 
   const handleDismissDraft = useCallback(() => {
     clearDraft();
     setRestorableDraft(null);
-  }, []);
+  }, [setRestorableDraft]);
 
   // (The first-run coach's step tracking lived here until 2026-07-27. It drove
   // two data-onboard-highlight attributes that no CSS rule ever styled, so it

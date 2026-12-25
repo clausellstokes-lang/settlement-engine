@@ -22,7 +22,7 @@ import { useState } from 'react'; import { usedTool } from '../lib/usage.js';
 import { useStore } from '../store/index.js';
 import { GENERATION_INTENT_SAMPLE_FORK } from '../lib/generationIntent.js';
 import { raisedHere, REFUSAL_SURFACES } from '../lib/refusalReasons.js';
-import { visitOf } from '../lib/sampleVisit.js';
+import { noteVisited, visitOf } from '../lib/sampleVisit.js';
 
 /**
  * @param {{ onNavigate?: (view: string) => void }} props
@@ -45,7 +45,7 @@ export default function useSampleFork({ onNavigate }) {
       const forged = await generate(seed, { intent: GENERATION_INTENT_SAMPLE_FORK, ...options, at: REFUSAL_SURFACES.FOUNDING_WORLDS });
       // A refusal is already recorded by the gate that made it; rendering it is all
       // that is left, and NAVIGATING AWAY FROM IT is what left the reader with nothing.
-      if (!forged) return; usedTool('founding_worlds', 'visit');
+      if (!forged) return; noteVisited(forged); usedTool('founding_worlds', 'visit');
       onNavigate?.('generate');
     } catch {
       // The lane records the reason before it re-throws; the cards' notice renders it.
