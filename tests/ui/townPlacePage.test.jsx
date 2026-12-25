@@ -177,6 +177,7 @@ describe('"Change settlement"', () => {
     const { container, page } = await open();
     fireEvent.click(named(page, 'terrain:mountain'));
     await saveReady(container);
-    expect(page.querySelector('[data-town-left]').textContent).toContain('Your own words on History still name Forest.');
+    // the names that still stand have a heading of their own
+    expect(page.querySelector('[data-town-named]').textContent).toContain('Your own words on History still name Forest.');
   });
 });

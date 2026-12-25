@@ -207,6 +207,8 @@ const FROZEN_DEFERRED = {
     'Renders nothing: the names a "#" finds while the maker writes. It asks whether the record has an economy at all and takes the goods\' names from `tradeListsAsPrinted`; a name is no tally and claims no freshness.',
   'src/components/townPages/changeSummary.js':
     'Renders nothing: the word `economicState` is the name of the part whose page a changed trade good stands on (`partPage`); no value of the economy is read.',
+  'src/components/townPages/saidOnPages.js':
+    'Renders nothing: the words Economics, Outlook and Resources print, read by their own functions to ask which of them say a name; a name is no tally and claims no freshness.',
   'src/components/townPages/heldNames.js':
     'Renders nothing: the names of the goods a maker may take out, and of those a removal took, as Economics prints them; names, never a tally or a band.',
   'src/components/OutputContainer.jsx':

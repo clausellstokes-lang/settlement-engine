@@ -132,15 +132,18 @@ export function wordsFollowInRecord(before, after, follow = namesMoved(before, a
   return { settlement, where };
 }
 
+/** A place's field within its part, by the names alone ("currentTensions.plotHooks" of "history.currentTensions[0].plotHooks[1]"); '' where it is the part itself. @param {string} place */
+const fieldOf = (place) => place.replace(/\[\d+\]/g, '').split('.').slice(1).join('.');
+
 /**
- * What a page tells of them: the NPC, or the part of the record, each once (`townEdit/delta.js`).
+ * What a page tells of them: the NPC, or the part of the record with the field, each once (`townEdit/delta.js`).
  * @param {{ settlement: any, where: string[] }} followed @returns {import('../townEdit/delta.js').DeltaLine[]}
  */
 export function followLines({ settlement, where }) {
   const lines = where.map((place) => {
     const [, key, at, field] = /** @type {RegExpExecArray} */ (/^(\w+)(?:\[(\d+)\]\.(\w+))?/.exec(place));
     return key === 'npcs' ? { op: 'change', thing: { kind: 'person', id: String(settlement.npcs[Number(at)].id) }, field, cause: 'name_followed' }
-      : { op: 'change', thing: { kind: 'part', name: key === 'dmNotes' ? 'rumours' : key }, cause: 'name_followed' };
+      : { op: 'change', thing: { kind: 'part', name: key === 'dmNotes' ? 'rumours' : key }, ...(fieldOf(place) ? { field: fieldOf(place) } : {}), cause: 'name_followed' };
   });
   return /** @type {any} */ (lines.filter((line, i) => lines.findIndex((other) => JSON.stringify(other) === JSON.stringify(line)) === i));
 }

@@ -10,8 +10,9 @@ import { townPrinted } from '../../domain/display/townPrinted.js';
  */
 
 /**
- * @typedef {{ added: string[], changed: string[], removed: string[], left: string[], warn: string[], rulers: Array<[string, string]>, prices: Array<[string, string]>, follows?: import('./followsTold.js').Follows,
+ * @typedef {{ added: string[], changed: string[], removed: string[], left: string[], named?: string[], warn: string[], rulers: Array<[string, string]>, prices: Array<[string, string]>, follows?: import('./followsTold.js').Follows,
  *   things?: boolean, renamedOn?: string[] }} Told
+ *   `named`: the names that some words still say, each with its pages (heldNames.js, ownPlaceWords.js); `left`: what else stays, which names nothing;
  *   `follows`: what moves on the people's cards, and the ties, places, powers and crises that move with them (followsTold.js); `things`: the page adds things, so that whoever
  *   comes with one stands under "Also added"; `renamedOn`: the pages whose words took a new name along (toldWhole.js)
  */
@@ -20,14 +21,14 @@ import { townPrinted } from '../../domain/display/townPrinted.js';
  * What the steps change together, beyond the names the maker pressed.
  * @param {{ delta: any[], left: any[] }} steps the door's lines, laid together @param {(line: any) => boolean} isPressed is this line the press itself?
  * @param {any} before @param {any} after
- * @param {(step: { delta: any[], left: any[] }, before: any, after: any) => Omit<Told, 'rulers' | 'prices'>} summarize the pages' one summary of the door's lines
+ * @param {(step: { delta: any[], left: any[] }, before: any, after: any) => Omit<Told, 'rulers' | 'prices' | 'named'>} summarize the pages' one summary of the door's lines
  * @param {{ altogether?: boolean }} [how] `altogether`: only a good that is gone from the settlement altogether is one it left behind
  * @returns {Told}
  */
 export function toldOf(steps, isPressed, before, after, summarize, { altogether = false } = {}) {
   // where a name still stands is told with its page, so the door's bare line of it is not; a crisis's council that comes or goes is told by "Government"
   const all = summarize({ delta: steps.delta.filter((line) => !isPressed(line) && line.thing?.kind !== 'government'), left: steps.left.filter((line) => line.cause !== 'name_still_stands') }, before, after);
-  return { ...all, left: [...namesTold(before, after, altogether), ...all.left], rulers: rulersTold(before, after), prices: pricesTold(before, after) };
+  return { ...all, named: namesTold(before, after, altogether), rulers: rulersTold(before, after), prices: pricesTold(before, after) };
 }
 
 /** What costs more and what costs less after the change: a label and its names, each only where there are any. @param {any} before @param {any} after @returns {Array<[string, string]>} */
@@ -39,7 +40,7 @@ function pricesTold(before, after) {
 }
 
 /** Whether the column has a part to draw. @param {Told} told */
-export const anyDrawn = (told) => [told.added, told.removed, told.left, told.warn, told.rulers, told.prices, ...(told.follows ? [...Object.values(told.follows.cards), told.follows.parts] : []), told.renamedOn ?? []].some((l) => l.length > 0);
+export const anyDrawn = (told) => [told.added, told.removed, told.named ?? [], told.left, told.warn, told.rulers, told.prices, ...(told.follows ? [...Object.values(told.follows.cards), told.follows.parts] : []), told.renamedOn ?? []].some((l) => l.length > 0);
 /** Whether anything changes at all; a page that changes is told by no list, for none could name every page. @param {Told} told */
 export const anyTold = (told) => told.changed.length > 0 || anyDrawn(told);
 
@@ -85,6 +86,7 @@ export default function WhatChanges({ told, alone = false }) {
       {things && <ToldPart label={W.changed} lines={follows?.cards.changed} data-town-cards="changed" />}
       {things && parts}
       {told.prices.map(([label, line]) => <ToldPart key={label} label={label} lines={[line]} data-town-prices={label} />)}
+      <ToldPart label={W.stillNamed} lines={told.named} data-town-named="" />
       <ToldPart label={W.leftAsItWas} lines={told.left} data-town-left="" />
     </div>
   );

@@ -77,7 +77,7 @@ export default function TownPlacePage({ saveId, onClose }) {
     const land = (/** @type {string[]} */ of, /** @type {string[]} */ less) => of.filter((key) => !less.includes(key)).map(resourceDisplayName);
     setShown({
       rows: /** @type {Array<[string, string, string]>} */ ([[W.size, old.size, now.size], [W.population, old.population, now.population], [W.terrain, old.terrain, now.terrain], [W.tradeRoute, old.route, now.route], [W.regionalThreat, old.threat, now.threat]]).filter(([, a, b]) => a !== b),
-      told: { ...told, added: withNames(told.added, land(has, had)), removed: withNames(told.removed, land(had, has)), left: [...ownPlaceWords(base, after, open.row?.dossier_edits), ...told.left] },
+      told: { ...told, added: withNames(told.added, land(has, had)), removed: withNames(told.removed, land(had, has)), named: [...ownPlaceWords(base, after, open.row?.dossier_edits), ...(told.named ?? [])] },
     });
   });
   const place = /** @type {Record<string, any>} */ (chosen[0]?.change ?? {});
