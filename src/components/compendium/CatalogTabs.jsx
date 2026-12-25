@@ -378,7 +378,7 @@ function InstitutionFacts({ inst, addressOf }) {
   /** The row of one that takes what this one makes, by its own name, whatever marks its printed name carries; none for this one itself. */
   const rowOfTaker = (n) => {
     const to = institutionAnchor(f.flowsInto.find((t) => nameMarkPrinted(t.printed) === n).name);
-    return to === institutionAnchor(inst.name) ? null : to;
+    return to === institutionAnchor(nameOf(inst)) ? null : to;
   };
   return <RollFacts rows={[
     [PEOPLE_LABEL, peopleOf(inst)],

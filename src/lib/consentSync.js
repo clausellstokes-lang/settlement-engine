@@ -50,11 +50,14 @@ function isMirroredRow(row) {
   return Number.isFinite(v) && v > 0;
 }
 
+/** The switches that count only once a person has said yes. */
+const AGREED_ONLY = new Set(['research', 'market']);
+
 /** The switches an account's row has off. Research and market count only as a plain true, as the
  *  server's clamp counts them (supabase/functions/ingest-events); a row that is none has nothing off. */
 function offIn(row) {
   if (!row || typeof row !== 'object' || Array.isArray(row)) return [];
-  return CONSENT_TIERS.filter((tier) => (tier === 'research' || tier === 'market' ? row[tier] !== true : row[tier] === false));
+  return CONSENT_TIERS.filter((tier) => (AGREED_ONLY.has(tier) ? row[tier] !== true : row[tier] === false));
 }
 
 /**
