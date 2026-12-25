@@ -66,7 +66,7 @@ test.describe('at 390 by 844', () => {
     test.setTimeout(120_000);
     const { context, page } = await open(browser, '/create', 'body');
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.getByRole('button', { name: 'Designer mode', exact: true }).click({ timeout: 15_000 });
+    await page.getByRole('button', { name: 'Builder mode', exact: true }).click({ timeout: 15_000 });
     await page.getByRole('button', { name: 'Advanced', exact: true }).click({ timeout: 15_000 });
     const field = page.getByRole('textbox', { name: 'Search this section' });
     await field.waitFor({ timeout: 20_000 });

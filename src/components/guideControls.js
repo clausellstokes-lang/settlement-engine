@@ -39,7 +39,7 @@ export const GUIDE_CONTROLS = Object.freeze({
   'Rumours': 'src/components/OutputContainer.jsx',
   'Add NPC': 'src/copy/townPages.js',
   'Add rumour': 'src/copy/townPages.js',
-  'Designer mode': 'src/components/generate/WizardEmptyState.jsx',
+  'Builder mode': 'src/components/generate/WizardEmptyState.jsx',
   'Archetype': 'src/components/generate/CharacterPresetCard.jsx',
   'Balanced': 'src/components/generate/characterPresets.js',
   'Size': 'src/components/ConfigurationPanel.jsx',

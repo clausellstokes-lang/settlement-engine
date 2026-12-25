@@ -51,17 +51,21 @@
   background-repeat: no-repeat;
 }
 
-/* Scroll cue (hero → #forge). The gentle bounce is decorative; the global
-   reduced-motion rule in styles/a11y.css collapses it (animation-duration:1ms),
-   and this explicit override kills it outright — spec §9/§10. */
-@keyframes sf-cue-bounce {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(6px); }
+/* "Scroll down to see Forge": the last line of every paper of the home page but the last (home/ScrollCue.jsx; the owner, 2026-12-25).
+   Centred under the paper's text, still; the next paper's name in that paper's own label face. On the opening picture it stands in the
+   hero's bottom room, in the hero's light ink. */
+.sf-landing-cue, .sf-landing-cue:visited {
+  display: block; width: fit-content; margin: 40px auto 0; color: var(--oc-ink-body); text-decoration: none; text-align: center;
+  font-family: 'Nunito', system-ui, sans-serif; font-size: 16px; font-weight: 700; line-height: 24px;
 }
-.sf-landing-cue { animation: sf-cue-bounce 1.8s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) {
-  .sf-landing-cue { animation: none; }
+.sf-landing-cue-arrow { display: block; margin: 4px auto 0; }
+/* a pressed line brings the next paper's label clear of the bar */
+.sf-landing-scene-cream[id] { scroll-margin-top: 24px; }
+.sf-landing-cue:hover, .sf-landing-cue:focus-visible { color: var(--oc-ink-deepest); text-decoration: underline; text-underline-offset: 0.2em; }
+.sf-landing-cue--light, .sf-landing-cue--light:visited {
+  position: absolute; bottom: 40px; left: 0; right: 0; margin: 0 auto; color: rgba(251, 245, 230, 0.88); text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
 }
+.sf-landing-cue--light:hover, .sf-landing-cue--light:focus-visible { color: #FBF5E6; }
 
 /* 03 · The voice previously used `.sf-landing-voice` (#F7F0E4 opaque parchment).
    Walk W1 item 10 retired that in favour of the shared translucent

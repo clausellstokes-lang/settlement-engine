@@ -5,6 +5,7 @@
 // list (`RollFacts`).
 // The look is `src/styles/compendiumPage.css` (rule C); no element here carries a style of its own.
 import { Fragment } from 'react';
+import JumpTo from '../nav/JumpTo.jsx';
 import { classAnchor } from '../../domain/compendium/sectionLists.js';
 import { foldNameMarks } from '../../domain/display/nameMarks.js';
 import { searchLetters } from '../../lib/searchLetters.js';
@@ -26,18 +27,12 @@ export function searchHolder(search) {
 /**
  * The index: one link to each class's heading, in the page's order. An item's `count` (a figure the
  * section computes from its rows, never a literal) prints beside its link, as the sample prints it.
- * It is spoken "Jump to", as the same list on a settlement's page is. Its items narrow with the search, so it is kept by the
- * panel's in-place filter (`data-filter-keep`): its links and counts are already the search's. With no items it is not
- * kept, and the filter hides it as before.
+ * It is the site's own row of ways to a page's sections (nav/JumpTo.jsx). Its items narrow with the search, so it is kept by the
+ * panel's in-place filter (`data-filter-keep`): its links and counts are already the search's. With fewer than two it draws nothing.
  */
 export function SectionIndex({ items }) {
   return (
-    <nav className="sg-index" aria-label="Jump to" data-filter-keep={items.length ? '' : undefined}>
-      {items.map(({ id, word, count }) => (
-        <span key={id} className="cx-ix"><a href={`#${id}`}>{word}</a>
-          {count != null && <span className="cx-count">{count}</span>}</span>
-      ))}
-    </nav>
+    <JumpTo items={items} data-filter-keep="" />
   );
 }
 

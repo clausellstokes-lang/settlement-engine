@@ -82,7 +82,7 @@ describe('WizardEmptyState — Create-page demotion', () => {
     const card = container.querySelector('[data-testid="home-hero"]')?.closest('section');
     expect(card).toBeTruthy();
     expect(within(card).getByTestId('home-hero')).toBeTruthy();
-    expect(within(card).getByText('Designer mode')).toBeTruthy();
+    expect(within(card).getByText('Builder mode')).toBeTruthy();
     // A divider sits between the two sections…
     expect(card.querySelector('hr')).toBeTruthy();
     // …and the old SEPARATE mode-picker card is gone.

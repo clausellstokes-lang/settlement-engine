@@ -89,7 +89,7 @@ export default function FeedbackWidget() {
 
   return (
     <div className="sg">
-      <div className="sg-sheet sg-sheet--reading" style={{ display: 'flex', flexDirection: 'column', gap: SP.md }}>
+      <div className="sg-sheet" style={{ display: 'flex', flexDirection: 'column', gap: SP.md }}>
       <div className="sg-head">
         {/* K1: the panel's own name, now the page's heading */}
         <h1>Support</h1>

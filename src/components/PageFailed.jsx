@@ -4,7 +4,7 @@
  *
  * ONE SCREEN, TWO PLACES.
  * (i) The route's boundary in App.jsx: the page failed and the shell stands. The reading sheet in About's grammar
- *     (`.sg` > `.sg-sheet.sg-sheet--reading` > `.sg-head`), below the header strip with the room every sheet page has:
+ *     (`.sg` > `.sg-sheet` > `.sg-head`), below the header strip with the room every sheet page has:
  *     its heading, then its gold "Reload" and its sepia "Try again" (`onRetry`); no second line (the chair's ruling of
  *     13:11 UTC on 2026-12-16). App lays it on About's painting and paper outline while it shows (`onShown`), as the
  *     page not found; the grammar's and the wash's sheets are asked for here, since the failed page's own chunk (which
@@ -67,7 +67,7 @@ export default function PageFailed({ onRetry, onShown, ground = false, reload, c
   if (!ground) {
     return (
       <div role="alert" data-page-failed="" className="sg">
-        <div className="sg-sheet sg-sheet--reading">
+        <div className="sg-sheet">
           <div className="sg-head"><h1>{PAGE_FAILED_COPY.heading}</h1></div>
           <p className="sg-actions"><Presses reload={reload} onRetry={onRetry} /></p>
           {children}

@@ -41,7 +41,7 @@ import { RETENTION_MONTHS } from '../config/entitlementLadder.js';
 import { DEFAULT_DAILY_FULL_CAP } from '../lib/anonGenCounter.js';
 import { useFlag } from '../lib/flags.js';
 import LivingWorldTab from './howto/LivingWorldTab.jsx';
-import { anchorFor, publishedUnitsForView, isPublished, ABOUT_GUIDE_VIEW, ABOUT_UNITS } from '../lib/aboutMapping.js';
+import { anchorFor, jumpsForView, isPublished, ABOUT_GUIDE_VIEW, ABOUT_UNITS } from '../lib/aboutMapping.js'; import JumpTo from './nav/JumpTo.jsx';
 import { NAV } from '../lib/routes.js';
 import { t } from '../copy/index.js';
 import useAboutHashScroll from './about/useAboutHashScroll.js';
@@ -103,27 +103,10 @@ function GuideSection({ unit, children }) {
 }
 
 /**
- * THE IN-PAGE SECTION NAV — design §3's MAY, ruled BUILD: a ruled list of real
- * `#anchor` hrefs, one row a section, from the SAME manifest the sections' ids come
- * from, so the nav cannot list a section this page does not render, nor miss one it
- * does. STRICT I 1 (the strict pass, 2026-12-16; reader C3 and W1): the row is the
- * section's name alone. Each name is now a task that reads alone (G1), so the line
- * that stood beside it said the name again.
+ * THE IN-PAGE SECTION NAV (design §3's MAY, ruled BUILD): the site's own row of ways to a page's sections (nav/JumpTo.jsx), from the
+ * SAME manifest the sections' ids come from, so it cannot list a section this page does not render, nor miss one it does.
  */
-function SectionNav() {
-  return (
-    <nav aria-labelledby="guide-index-head" className="guide-block">
-      <p id="guide-index-head" className="guide-index-head">In this Guide</p>
-      <ul className="sg-roll guide-roll">
-        {publishedUnitsForView(ABOUT_GUIDE_VIEW).map((u) => (
-          <li key={u.id}>
-            <a href={`#${u.anchor}`}>{u.heading}</a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  );
-}
+const SectionNav = () => <JumpTo items={jumpsForView(ABOUT_GUIDE_VIEW)} />;
 
 /** A sub-heading inside a section — the h3 rung of the page's heading tree. */
 function SubHead({ children }) {
@@ -239,7 +222,7 @@ function ReadDossier() {
   return (
     <>
       <p>Saved or not, a settlement opens as its dossier: pages in groups, beginning at <Q>Overview</Q>. Underlined names open the person, institution or power. Your browser’s Back takes you to the page you came from.</p>
-      <p>A bookmark hangs beside every page; on a smaller screen it is a row under the list of pages. <Q>Jump to</Q> lists the parts of a long page, and its first line, <Q>Pages</Q>, takes you back to the list of pages. <Q>Actions</Q> holds what you can do there.</p>
+      <p>A bookmark hangs beside every page. <Q>Jump to</Q> lists the parts of a long page, and its first line, <Q>Pages</Q>, takes you back to the list of pages. <Q>Actions</Q> holds what you can do there. On a smaller screen only <Q>Actions</Q> is shown, under the list of pages.</p>
       <p><Q>Search this dossier</Q> finds a person, an institution or a service. It knows everyday words too: type “pub” and it finds the alehouse.</p>
       <div className="guide-group">
         <SubHead>Choose a page to read</SubHead>
@@ -350,7 +333,7 @@ function DesignNext() {
     <>
       <p>If you change the same thing every time, set it before you forge, on a tablet or larger screen.</p>
       <ol className="guide-steps">
-        <Step>Signed in, open <Q>Forge</Q> and press <Q>Designer mode</Q>.</Step>
+        <Step>Signed in, open <Q>Forge</Q> and press <Q>Builder mode</Q>.</Step>
         <Step>Choose an <Q>Archetype</Q>, the kind of place it is, or stay with <Q>Balanced</Q>.</Step>
         <Step>Keep the name you are given, type your own, or press the die for another.</Step>
         <Step>Choose a <Q>Size</Q>, a <Q>Trade route</Q>, a <Q>Terrain</Q> and a <Q>Cultural tradition</Q>. Only the tradition can’t be changed later.</Step>
@@ -571,7 +554,7 @@ export default function HowToUse() {
 
   return (
     <div className="sg">
-      <div className="sg-sheet sg-sheet--reading">
+      <div className="sg-sheet">
       <div className="sg-head">
         <h1>{header.title}</h1>
         <p className="sg-deck">{header.subtitle}</p>

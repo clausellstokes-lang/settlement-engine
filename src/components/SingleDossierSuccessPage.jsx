@@ -67,7 +67,7 @@ function Sheet({ children }) {
     <div className="sg">
       {/* ONE MOMENT, ONE THING TO DO (the consistency pass, rule (B), the chair's 18:10 UTC): words and buttons centred together,
           each button its own width. */}
-      <div className="sg-sheet sg-sheet--reading" style={{ fontFamily: sans, color: INK, textAlign: 'center' }}>{children}</div>
+      <div className="sg-sheet" style={{ fontFamily: sans, color: INK, textAlign: 'center' }}>{children}</div>
     </div>
   );
 }

@@ -16,7 +16,6 @@
   font-weight: 700;
   color: var(--oc-ink-strong);
 }
-.sg .guide-roll { max-width: var(--sg-read); }
 .sg .sg-roll.guide-roll li { display: block; }
 .sg .sg-roll.guide-roll a, .sg .sg-roll.guide-roll a:visited {   /* the row is the link: the name underlined, its line plain (outranks the grammar's link rule) */
   display: block;   /* STRICT I 1: the row is the section's name alone, across the whole measure */
@@ -31,7 +30,7 @@
 .sg .guide-steps > li > p + p { margin-top: var(--space-2); }
 .sg .guide-aside { font-style: italic; }
 .sg .guide-group { margin: 0 0 var(--space-6); }
-.sg .guide-rows { max-width: var(--sg-read); margin: 0 0 var(--space-4); }
+.sg .guide-rows { margin: 0 0 var(--space-4); }
 .sg .guide-rows > div {
   display: grid; grid-template-columns: 10rem 1fr; column-gap: var(--space-4);
   padding: var(--space-2) 0;

@@ -48,7 +48,7 @@ for (const viewport of [DESK, TABLET]) {
     await page.setViewportSize(viewport);
     await page.addInitScript((a) => { try { localStorage.setItem('settlement_mock_auth', JSON.stringify(a)); } catch { /* private mode */ } }, MAKER);
     await page.goto('/create');
-    await page.getByRole('button', { name: 'Designer mode' }).click();
+    await page.getByRole('button', { name: 'Builder mode' }).click();
     // RE-AIMED (c1b15737a0): old, the label over a field (`.sg-field-label`); new, the label over a group of choices, the group's own name
     const label = page.getByRole('group', { name: 'Size', exact: true }).locator('.cr-group').first();
     await expect(label, 'positive control: the Size field\'s label stands').toBeVisible({ timeout: 30_000 });

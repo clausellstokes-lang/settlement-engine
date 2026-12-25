@@ -181,7 +181,7 @@ test('a desk: Forge\'s first screen and the Designer form: Back returns to the f
   await signIn(page, DESK);
   await page.goto('/compendium');
   await page.goto('/create');
-  await page.getByRole('button', { name: 'Designer mode' }).click();
+  await page.getByRole('button', { name: 'Builder mode' }).click();
   const form = page.locator('[data-create-form]');
   await expect(form).toBeVisible();
   await history(page, -1);

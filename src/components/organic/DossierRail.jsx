@@ -32,7 +32,7 @@ import './dossierRail.css';
  * It wraps a tab's page as the section list does, and carries, in one rail at the left of a desk, TWO PARTS, EACH FOLDING BY
  * ITSELF (BOX FOLDS 1): THE SECTIONS, the head line "Jump to" over THE LIST (organic/SectionList.jsx, as it is); one hairline;
  * THE ACTIONS, the head line "Actions" over the actions, one line each and no box, by the kit's verb. Narrower than its container's 60rem it is the list's
- * docked row, "Jump to" at its left and one control "Actions" at its right. THE RAIL ASKS ITS OWN CONTAINER, never the window,
+ * docked row, which holds one control, "Actions", at its right. THE RAIL ASKS ITS OWN CONTAINER, never the window,
  * and holds the pin (dossierRail.css). THE BOOKMARKS OF THE DOSSIER (the owner's words of 2026-12-14 and 2026-12-15; FIRST SCREEN
  * 3): on a desk wide enough the rail is A BOX OUTSIDE THE DOSSIER'S SHEET, attached to its side and sticking out, AS SHORT AS WHAT
  * IT HOLDS, pinned under the dark bar's foot to the dossier's foot; the sheet stays whole. The frame says when the box stands
@@ -98,7 +98,7 @@ export function useHandRailActions(acts, undo = null, { keepsUndo = false } = {}
   useLayoutEffect(() => () => hand?.(null), [hand]);
   return !!hand;
 }
-/** Whether the bookmark stands as the row "Jump to ... Actions" (a phone, a narrow window), as it says to the page inside it (townPages/SaveLine.jsx). */
+/** Whether the bookmark stands as the row of "Actions" (a phone, a narrow window), as it says to the page inside it (townPages/SaveLine.jsx). */
 const RailAsRow = createContext(false);
 export const useRailAsRow = () => useContext(RailAsRow);
 
@@ -646,7 +646,7 @@ export default function DossierRail({ name, names = null, children, settlement, 
     <div className={`lk-dr-frame${box ? ' lk-dr-frame--box' : ''}${right ? ' lk-dr-frame--right' : ''}`} data-page-acts={handed ? '' : undefined} ref={frameEl}>
       <HandRailActs.Provider value={setHanded}>
       <RailAsRow.Provider value={box === false}>
-      <SectionList name={name} names={names} rail={rail} more={more} below={below} onPages={onPages} tail={visit?.tail ?? null} after={visit?.after ?? null} few={!!visit?.few} dossier pages={!bare} place={draft ? 'draft' : save ? 'saved' : 'visit'}>{children}</SectionList>
+      <SectionList name={name} names={names} rail={rail} more={more} below={below} onPages={onPages} tail={visit?.tail ?? null} after={visit?.after ?? null} few={!!visit?.few} dossier pages={!bare}>{children}</SectionList>
       </RailAsRow.Provider>
       </HandRailActs.Provider>
     </div>

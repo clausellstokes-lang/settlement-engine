@@ -44,8 +44,8 @@
 /* the colour in use can be seen on its black blot: a thin ring of the paper's colour round its dot (row 1220) */
 [aria-checked="true"] .ek-dot { box-shadow: 0 0 0 1px var(--_ground); }
 
-/* THE FIELDS: the words' column at the dossier's own measure, and beside it the names found while one writes. */
-.ek-page__body { display: grid; grid-template-columns: minmax(0, 38.25rem) minmax(0, 14rem); justify-content: space-between; gap: 2rem 3.5rem; padding-top: 2.125rem; } /* the gap holds the circle arrow */
+/* THE FIELDS: the words' column, as wide as the page leaves it, and beside it the names found while one writes. */
+.ek-page__body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 14rem); justify-content: space-between; gap: 2rem 3.5rem; padding-top: 2.125rem; } /* the gap holds the circle arrow */
 /* THE PAGE'S PARTS UNDER AND BESIDE THE WORDS (QUILLS 1): a name over each, as the adding pages have; the ready texts in the words' own
    face at the small size, a hairline between two of them */
 .ek-page__sub { font-family: var(--_serif); font-size: var(--lk-t3); font-weight: 700; color: var(--_ink); margin: 0 0 0.5rem; }

@@ -1,11 +1,10 @@
-/* THE PAGE'S CORNER BUTTONS GIVE WAY TO THE BOOKMARKS' BOX (NEXT STEPS 2, unit R7; the twenty-first chair's ruling of 2026-12-15).
-   The shell's two floating buttons (src/App.jsx: "Scroll to top", "Scroll to bottom") are not drawn while the dossier's bookmarks
-   stand as the box (the rail) on a settlement's page: the box's links and its first entry "Top" do their work there. The frame
-   carries `lk-dr-frame--box` exactly while the rail stands (organic/DossierRail.jsx, its own `standsAsRail`); everywhere else,
-   the phone included, the buttons stand as before. `!important` because the Button primitive draws its display inline.
+/* THE CORNER'S ONE BUTTON, "Back to top" (components/nav/BackToTop.jsx; the owner, 2026-12-25: "hidden until a mouse gets close to
+   that area", then it fades back). Where there is a mouse it is unseen at rest, and shows while the mouse is near (`data-near`) or the
+   keyboard stands on it; where there is none it stands as it is. The fade is still under reduced motion (styles/a11y.css).
+   It stands in the dossier too: the rule that hid it beside the bookmarks (2026-12-15) is gone at the same word.
    Loaded with the shell's lazy floating cluster (FloatingAffordances.jsx), so it adds nothing to the render-blocking sheet.
    Held by e2e/corner-buttons-box.spec.js. */
-:root:has(.lk-dr-frame--box) button[aria-label="Scroll to top"],
-:root:has(.lk-dr-frame--box) button[aria-label="Scroll to bottom"] {
-  display: none !important;
+@media (hover: hover) and (pointer: fine) {
+  .sf-back-to-top { opacity: 0; transition: opacity 0.2s; }
+  .sf-back-to-top[data-near], .sf-back-to-top:focus-within { opacity: 1; }
 }

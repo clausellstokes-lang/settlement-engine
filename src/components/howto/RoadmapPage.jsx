@@ -63,7 +63,7 @@ export default function RoadmapPage({ onNavigate }) {
 
   return (
     <div className="sg">
-      <div className="sg-sheet sg-sheet--reading">
+      <div className="sg-sheet">
         <div className="sg-head">
           <h1>Roadmap</h1>
           <p className="sg-deck">What is here today, what opens at launch with purchases, what is being built and, marked “Exploring”, what is only a thought. What is still to come has no date.</p>

@@ -14,7 +14,9 @@
  * PrivacyPage.jsx), so they arrive with the page's chunk and never with the
  * landing's first paint.
  */
+import { Children } from 'react';
 import { BODY } from '../theme.js';
+import JumpTo from '../nav/JumpTo.jsx';
 import useAboutHashScroll from '../about/useAboutHashScroll.js';
 import { POLICY_VERSION, POLICY_EFFECTIVE } from '../../lib/policyVersion.js';
 
@@ -23,7 +25,8 @@ import { POLICY_VERSION, POLICY_EFFECTIVE } from '../../lib/policyVersion.js';
 export const POLICY_EFFECTIVE_LABEL = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' })
   .format(new Date(`${POLICY_EFFECTIVE}T00:00:00Z`));
 
-/** A titled prose section, parted by space alone. Its id is the heading's (the /refunds address opens at one). */
+/** A titled prose section, parted by space alone. Its id is the heading's (the /refunds address opens at one). `short`: its name in the row
+ *  of ways to the sections, where the heading is too long for a button. */
 export function LegalSection({ heading, id, children }) {
   return (
     <section aria-labelledby={id} className="sg-prose sg-legal">
@@ -65,9 +68,10 @@ export function LegalList({ items }) {
 export default function LegalPage({ eyebrow, title, subtitle, children }) {
   // A link to a part of either page (/privacy#privacy-lapse) lands on that part.
   useAboutHashScroll();
+  const sections = Children.toArray(children).filter((c) => c.type === LegalSection).map(({ props }) => ({ id: props.id, word: props.short || props.heading }));
   return (
     <div className="sg">
-      <div className="sg-sheet sg-sheet--reading">
+      <div className="sg-sheet">
         <div className="sg-head">
           {eyebrow && <div className="sg-kicker">{eyebrow}</div>}
           <h1>{title}</h1>
@@ -79,6 +83,7 @@ export default function LegalPage({ eyebrow, title, subtitle, children }) {
           Last updated {POLICY_EFFECTIVE_LABEL}. Version {POLICY_VERSION}, a draft not yet reviewed by a lawyer.
         </div>
 
+        <JumpTo items={sections} />
         {children}
       </div>
     </div>

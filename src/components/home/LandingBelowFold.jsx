@@ -27,10 +27,11 @@ import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
 import AvailableAtLaunchMark from '../pricing/AvailableAtLaunchMark.jsx';
 import { purchasesOpen } from '../../lib/launchGate.js';
 import WelcomeJourneyBackdrop from './WelcomeJourneyBackdrop.jsx';
-import { fontFamily, radius } from '../../design/tokens.js';
+import ScrollCue from './ScrollCue.jsx';
+import { fontFamily } from '../../design/tokens.js';
 import {
-  INK, SECOND, BODY, GOLD, GOLD_TXT,
-  PARCH, PARCH_100, BORDER, CARD,
+  INK, SECOND, BODY, GOLD_TXT,
+  PARCH, PARCH_100,
   FS, SP, sans, serif_,
 } from '../theme.js';
 import { tl } from '../../copy/landing.js';
@@ -126,25 +127,14 @@ const capsLink = {
 // content box is 366px, and a bare 380px minimum pushed the page 2px sideways.
 const twoColGrid = (gap = 28) => ({ maxWidth: CONTENT_MAX, margin: `${SP.xl}px auto 0`, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(380px, 100%), 1fr))', gap, alignItems: 'center' });
 
-// ── The salt-road waypoint spine (spec §4) ───────────────────────────────────
-// `dark` is the closer's marker alone, and it keeps the base's drawing (6fbd84e61): the round
-// pill on the dark ground, its round dot and its fading road segment. The owner struck the
-// square marker on the closer on 2026-12-09; the four stops before it keep theirs.
+// ── The stop's label ─────────────────────────────────────────────────────────
+// The road's line and its square over every label are gone (the owner, 2026-12-25: "remove these lines and dots"); the label is
+// the paper's first line. `dark` is the closer's marker alone, on the dark picture: its word stands in a thin frame.
 function Waypoint({ pill, goldPill, dark = false, markDoors = null, atLaunch = false }) {
   return (
-    // The road's line, its dot and the stop's labels are hidden from speech; the door's mark is not (the strict pass,
-    // unit A, row D2: it is the one line of the stop that says the Realm is closed).
-    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-      <div aria-hidden="true" style={{
-        width: 1, height: 56,
-        background: dark ? 'linear-gradient(rgba(244,234,208,0), rgba(244,234,208,0.55))' : BORDER,
-      }} />
-      <div aria-hidden="true" style={{
-        width: 11, height: 11, background: GOLD,
-        border: dark ? '2px solid rgba(251,245,230,0.9)' : `2px solid ${CARD}`,
-        ...(dark ? { borderRadius: radius.button } : null), // the road's points round, without their shadow (LOOK SITE 1 unit 4; the chair's ruling of 02:56 UTC on 2026-12-16)
-        margin: `${SP.sm}px 0`,
-      }} />
+    // The stop's labels are hidden from speech; the door's mark is not (the strict pass, unit A, row D2: it is the one line of
+    // the stop that says the Realm is closed).
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', ...(dark ? { paddingTop: 40 } : { marginBottom: SP.lg }) }}>
       {/* The stop's label and its gold mark are words in spaced capitals, never pills (LOOK SITE 1, unit 4). */}
       <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, flexWrap: 'wrap', justifyContent: 'center' }}>
         <span aria-hidden="true" style={{
@@ -608,8 +598,8 @@ export default function LandingBelowFold({ isMobile, onNavigate, signedIn = fals
         className="sf-landing-scene-cream"
         style={{ ...pad, ...tail }}
       >
-        <Waypoint pill={tl('forge.waypoint')} />
         <div className={SHEET}>
+          <Waypoint pill={tl('forge.waypoint')} />
         <div style={{ ...twoColGrid(28), marginTop: 0 }}>
           <div style={panelStyle}>
             <h2 id="sf-forge-title" style={{ ...h2Style(isMobile), ...BALANCED }}>{sentenceLines(tl('forge.h2'), true)}</h2>
@@ -637,6 +627,7 @@ export default function LandingBelowFold({ isMobile, onNavigate, signedIn = fals
               is now "The visual". */}
           <MiniDossierCard onNavigate={onNavigate} />
         </div>
+        <ScrollCue to="voice" />
         </div>
       </section>
 
@@ -665,8 +656,8 @@ export default function LandingBelowFold({ isMobile, onNavigate, signedIn = fals
         // The two hairlines keep their pixel and draw nothing: the head is fog, not a line (THE FADED TAIL, above).
         style={{ ...pad, ...tail, borderTop: '1px solid transparent', borderBottom: '1px solid transparent' }}
       >
-        <Waypoint pill={tl('voice.waypoint')} atLaunch />
         <div className={SHEET}>
+          <Waypoint pill={tl('voice.waypoint')} atLaunch />
           <div style={{ maxWidth: 640, margin: '0 auto', textAlign: 'center' }}>
             <h2 id="sf-voice-title" style={{ ...h2Style(isMobile), marginBottom: SP.md }}>{tl('voice.h2', { size: SAMPLE_SIZE_WORD })}</h2>
             {/* AI disclosure: upfront, deliberately understated (owner). Its words are held for the owner (ruled line 20). */}
@@ -686,6 +677,7 @@ export default function LandingBelowFold({ isMobile, onNavigate, signedIn = fals
                 store and notice imports, so this section gains no module of its own. */}
             <VoiceNarrateButton onNavigate={onNavigate} />
           </div>}
+          <ScrollCue to="realm" />
         </div>
       </section>
 
@@ -698,8 +690,8 @@ export default function LandingBelowFold({ isMobile, onNavigate, signedIn = fals
         className="sf-landing-scene-cream"
         style={{ ...pad, ...tail }}
       >
-        <Waypoint pill={tl('realm.waypoint')} goldPill={tl('realm.waypointPill')} markDoors={REALM_STOP_DOORS} />
         <div className={SHEET}>
+          <Waypoint pill={tl('realm.waypoint')} goldPill={tl('realm.waypointPill')} markDoors={REALM_STOP_DOORS} />
         <div style={{ ...twoColGrid(28), marginTop: 0 }}>
           <div style={panelStyle}>
             <h2 id="sf-realm-title" style={{ ...h2Style(isMobile), ...BALANCED }}>{sentenceLines(tl('realm.h2'), true)}</h2>
@@ -732,6 +724,7 @@ export default function LandingBelowFold({ isMobile, onNavigate, signedIn = fals
           <AdvanceTimeCard />
         </div>
         <RealmMapCard />
+        <ScrollCue to="commons" />
         </div>
       </section>
 
@@ -742,12 +735,13 @@ export default function LandingBelowFold({ isMobile, onNavigate, signedIn = fals
 
       {/* ══ 05 · The commons — translucent cream (item 10) ══ */}
       <section id="commons" aria-labelledby="sf-commons-title" className="sf-landing-scene-cream" style={{ ...pad, ...tail }}>
-        <Waypoint pill={tl('commons.waypoint')} />
         <div className={SHEET}>
+          <Waypoint pill={tl('commons.waypoint')} />
           <div style={{ maxWidth: 640, margin: '0 auto', textAlign: 'center' }}>
             <h2 id="sf-commons-title" style={{ ...h2Style(isMobile), marginBottom: SP.md }}>{tl('commons.h2')}</h2>
           </div>
           <GalleryCards onNavigate={onNavigate} />
+          <ScrollCue to="closer" />
         </div>
       </section>
 

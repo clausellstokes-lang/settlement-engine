@@ -26,6 +26,16 @@
  */
 
 export const landing = {
+  // The last line of every paper but the last, naming the paper that follows by its own label (home/ScrollCue.jsx; the owner,
+  // 2026-12-25). It brings back a cue the strict pass had left out. A phone's page ends with the opening picture, so it has none.
+  scrollCue: {
+    forge: 'Scroll down to see Forge',
+    voice: 'Scroll down to see Narrate',
+    realm: 'Scroll down to see the Realm',
+    commons: 'Scroll down to see the Gallery',
+    closer: 'Scroll down to set out',
+  },
+
   // ── Hero ──────────────────────────────────────────────────────────────────
   // Owner amendment: the spec's eyebrow ("A SIMULATOR FOR DUNGEON MASTERS") is
   // removed entirely — no replacement — so the category framing doesn't exclude
@@ -40,7 +50,7 @@ export const landing = {
     // MECHANISM. "The town answers for it" is the thing the four stops below
     // actually demonstrate, in order, about one town: Cnocby.
     // The strict pass, unit A (the chair's ruled lines 2 to 6): the sub says what each settlement comes with; the
-    // second button ("Sign in", which the header offers), the pointer to prices and the cue to scroll are gone.
+    // second button ("Sign in", which the header offers) and the pointer to prices are gone.
     sub:       'Each comes with its economy, its people and the quarrel it is having this week.',
     cta:       'Forge your first settlement',
     // Signed in, the button says where it goes (the owner's words of 2026-12-21: "For signed in accounts the landing

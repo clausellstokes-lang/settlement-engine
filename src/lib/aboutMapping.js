@@ -167,6 +167,9 @@ export function publishedUnitsForView(view) {
   return unitsForView(view).filter((u) => isPublished(u.id));
 }
 
+/** The row of ways to a page's sections (components/nav/JumpTo.jsx): every section the page draws, in its order, by its own name. */
+export const jumpsForView = (view) => publishedUnitsForView(view).map(({ anchor, heading }) => ({ id: anchor, word: heading }));
+
 /**
  * Where a legacy About URL's QUERY STRING sends the reader. Wraps
  * destinationForLegacyTab with the `?tab=` parse so the redirect caller holds no

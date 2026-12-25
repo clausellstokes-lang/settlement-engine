@@ -46,7 +46,7 @@ export function WizardEmptyState({
   // its other caller under a made town) leave this screen: ONE plain button opens the form in Basic, exactly the old
   // "Basic" button's act (`setWizardMode('basic')`); the form's own Basic | Advanced switch (ChangeModeBar) is the
   // only place a mode is chosen. The words are the owner's own (2026-12-09, by the chair): the line "Set the details
-  // yourself." and the button "Designer mode". The heading over them left at the merge of 2026-12-15 (the chair's word:
+  // yourself." and the button "Builder mode". The heading over them left at the merge of 2026-12-15 (the chair's word:
   // a line the join removed for the plain surface stays removed, and the place the lane kept for it goes with it). The control is the product's Button in its plain face (`secondary`, as the note's
   // "Restore" on this screen; a new raw button is barred by the lint): the screen's one gold action stays the forge.
   // @enforced-by tests/components/createFirstOneControl.test.jsx
@@ -57,7 +57,7 @@ export function WizardEmptyState({
   // caller today) the screen is as it was.
   const designerButton = (
     <Button variant="secondary" size="lg" onClick={() => setWizardMode('basic')} style={{ minHeight: 44 }}>
-      Designer mode
+      Builder mode
     </Button>
   );
   const modeSection = (
