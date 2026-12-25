@@ -387,7 +387,7 @@ export const INSTITUTION_SERVICES = {
     "Dye materials": { on: false, p: 0.5, desc: "Raw dyes: mordants, plant matter, mineral pigments." }
   },
   "Potter": {
-    "Pottery and ceramics": { on: true, p: 1.0, desc: "Plain, cheap plates, jugs, and storage crocks." },
+    "Pottery and ceramics": { on: true, p: 1.0, desc: "Plain plates, jugs, and storage crocks." },
     "Fired brick": { on: true, p: 0.5, desc: "Kiln-fired clay bricks for construction." },
     "Custom pottery": { on: false, p: 0.6, desc: "Commissions accepted." }
   },
@@ -658,7 +658,7 @@ export const INSTITUTION_SERVICES = {
 
   "Stone quarry": {
     "Cut stone": { on: true,  p: 1.0, desc: "Dressed stone blocks for building. Fortifications need them large and all of a size." },
-    "Rubble and aggregate": { on: true,  p: 0.8, desc: "Rough stone for road beds and fill, sold cheaply in bulk." },
+    "Rubble and aggregate": { on: true,  p: 0.8, desc: "Rough stone for road beds and fill, sold in bulk." },
     "Millstone cutting": { on: false, p: 0.4, desc: "Millstones. Few can cut them, and they sell for a good deal each." }
   },
 
@@ -710,7 +710,7 @@ export const INSTITUTION_SERVICES = {
     "Experimental compounds": { on: false, p: 0.4, desc: "New or dangerous work, sometimes with money wanted in advance." }
   },
   "Ale house": {
-    "Drink service": { on: true,  p: 1.0, desc: "Ale, cider, and common spirits. Often home-brewed. Cheap." },
+    "Drink service": { on: true,  p: 1.0, desc: "Ale, cider, and common spirits. Often home-brewed." },
     "Basic food": { on: true, p: 0.7, desc: "Pottage, bread, and whatever was leftover from the household pot." },
     "Local gossip": { on: false, p: 0.9, desc: "Everyone talks here, and more so after the second ale." },
     "Dice games": { on: false, p: 0.5, desc: "Dice for low stakes, with loud arguments." }

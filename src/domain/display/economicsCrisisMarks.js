@@ -29,7 +29,7 @@ import { serviceRowsOf } from '../dossier/entityLinks.js'; // BAR5-CHAINS CC1: t
  * marks, alone. An output that names a service a crisis marks takes that mark. The EXPORT: where trade is stopped
  * (`chainStateShown.js :: tradeStoppedHere`) an exportable service's export is stopped, and its tag says so.
  * @param {object | null | undefined} town the settlement
- * @param {{ exportable?: unknown, output?: unknown, institutions?: unknown } | null | undefined} svc one service card's record
+ * @param {{ label?: unknown, exportable?: unknown, output?: unknown, institutions?: unknown } | null | undefined} svc one service card's record
  * @returns {{ state: string, word: string, mark: string | null, exportStopped: boolean }} `state` is the one a head counts
  */
 export function serviceCardShown(town, svc) {
@@ -40,7 +40,7 @@ export function serviceCardShown(town, svc) {
   const output = typeof svc?.output === 'string' ? [svc.output] : [];
   const named = mildestKind(crises.flatMap((crisis) => kindsOfNamed(town, crisis, output)));
   if (named) return marked(named);
-  const names = new Set((Array.isArray(svc?.institutions) ? svc.institutions : []).map((n) => String(n).toLowerCase()));
+  const names = new Set(serviceHousesOnCard(svc).map((n) => n.toLowerCase()));
   const houses = /** @type {Array<Record<string, unknown>>} */ (liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (town)))
     .filter((h) => typeof h?.name === 'string' && names.has(h.name.toLowerCase()));
   const say = housesSay(town, houses);
@@ -341,13 +341,24 @@ export function soldByInstitutions(patterns, town, options, stands = false) {
 /**
  * THE LINE OF A SERVICE CARD (E2, E3): the service it names where the settlement's Services page sells it, else what its own
  * institutions sell there; empty where they sell nothing.
- * @param {{ output?: unknown, institutions?: unknown } | null | undefined} svc a row of `economicState.institutionalServices`
+ * @param {{ label?: unknown, output?: unknown, institutions?: unknown } | null | undefined} svc a row of `economicState.institutionalServices`
  * @param {unknown} town @param {{ audience?: 'owner' | 'player' }} [options] @returns {string[]}
  */
 export function serviceOutputsOnCard(svc, town, options = {}) {
   if (typeof svc?.output !== 'string' || !svc.output) return [];
   if (!town || magicalGoodOfferedHere(svc.output, town, options)) return [svc.output];
-  return soldByInstitutions(svc.institutions, town, options);
+  return soldByInstitutions(serviceHousesOnCard(svc), town, options);
+}
+/** Who keeps the law and holds the walls: neither is for hire. */
+const NOT_FOR_HIRE = /city watch|garrison/i;
+/**
+ * The institutions a service card names under `Via`: swords are hired from a company that hires them out, not from the watch or the garrison the record
+ * files beside it. @param {{ label?: unknown, institutions?: unknown } | null | undefined} svc @returns {string[]}
+ */
+export function serviceHousesOnCard(svc) {
+  const all = (Array.isArray(svc?.institutions) ? svc.institutions : []).map(String);
+  const forHire = svc?.label === 'Military Contracts' ? all.filter((name) => !NOT_FOR_HIRE.test(name)) : all;
+  return forHire.length > 0 ? forHire : all;
 }
 import { magicalGoodOfferedHere } from './tradeListDisplay.js';
 import { servicesShownOf } from './townOffers.js';

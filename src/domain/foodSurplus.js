@@ -99,3 +99,15 @@ export const isFoodSurplusGood = (label) => FOOD_SURPLUS_GOODS.has(String(label)
 export const goodsHeldByFoodRecord = (goods, foodRecord) => (
   offersFoodSurplus(foodRecord) ? goods : goods.filter((good) => !isFoodSurplusGood(good))
 );
+
+/** The grain goods of `FOOD_SURPLUS_GOODS`: what the settlement's own fields give beyond its table. */
+const OWN_GRAIN_SOLD = new Set(['grain surplus', 'agricultural surplus', 'bulk food exports']);
+
+/**
+ * Whether the settlement sells grain of its own: a surplus of it stands on its exports, though its food record may name no field.
+ * @param {unknown} settlement @returns {boolean}
+ */
+export function sellsOwnGrain(settlement) {
+  const exports = /** @type {{ economicState?: { primaryExports?: unknown } | null } | null | undefined} */ (settlement)?.economicState?.primaryExports;
+  return Array.isArray(exports) && exports.some((x) => !/\(transit\)/.test(String(x)) && OWN_GRAIN_SOLD.has(String(x).replace(TRADE_SUFFIX, '').toLowerCase()));
+}

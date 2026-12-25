@@ -16,11 +16,13 @@ import { STORY_OF_RECORD, sourceStoryOf, ventureMarkText } from '../facts/supply
 import { hasGoodsAccount } from '../fortune/fortuneLaw.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { resourceShortageImport } from '../resourceSemantics.js';
+import { wareBroughtIn } from '../supply/broughtIn.js';
 import { entryMeetsName } from '../supply/listEntryGoods.js';
 import { hasTradeRouteConnection } from '../tradeRouteSemantics.js';
 import { carriersOf } from './foodCarrier.js';
 import { foodRowShown } from './foodRowShown.js';
-import { gapNounOf } from './houseLack.js';
+import { SOURCE_GROUNDS } from '../facts/houseKinds.js';
+import { gapNounOf, sourceGround } from './houseLack.js';
 import { wareNameOf } from './wareNames.js';
 
 /** @typedef {'stopped' | 'short' | 'bought'} SupplyState */
@@ -63,6 +65,16 @@ export function storedLack(stored) {
   const { state, wares } = rec(stored);
   if (state !== 'stopped' && state !== 'short' && state !== 'bought') return null;
   return { state, nouns: arr(wares).map(wareNameOf).filter((noun) => noun !== null) };
+}
+
+/**
+ * A stored answer as a page may say it: "from outside" stands only where the list of imports names a ware of it, or the ware it is made of. The
+ * account knows that a cobbler's leather comes from outside; a page whose list of imports has no leather and no hides can't say on what the
+ * cobbler depends. @param {Rec} s @param {unknown} stored @returns {Lack | null}
+ */
+export function storedLackSaid(s, stored) {
+  const lack = storedLack(stored), wares = arr(rec(stored).wares);
+  return lack?.state === 'bought' && wares.length > 0 && !wares.some((ware) => wareBroughtIn(s, ware)) ? null : lack;
 }
 
 // ── A SETTLEMENT SAVED BEFORE: THE NEEDS FILED FOR IT ──
@@ -221,10 +233,25 @@ export function ventureOf(s, name) {
   return venture && venture.name === name ? ventureMarkText(venture) : null;
 }
 
+/** The institutions that only dig: with their ground worked out they have nothing to sell. */
+const DIGGINGS = new Set(['mine', 'mine_open_cast', 'stone_quarry', 'peat_cutter']);
+/** What a digging house whose every ground is worked out used to dig, or null. @param {Rec} s @param {Rec} house @returns {string | null} */
+function diggingsSpent(s, house) {
+  const id = String((typeof house.catalogId === 'string' && house.catalogId) || catalogIdForName(house.name) || '');
+  if (!DIGGINGS.has(id) || isCustom(house) || !sourceGround(/** @type {any} */ (s), house)) return null;
+  const ground = arr(s.config?.nearbyResourcesDepleted).find((key) => SOURCE_GROUNDS[id]?.includes(key));
+  return /** @type {Record<string, string>} */ (SPENT_GROUND_YIELD)[ground] ?? 'ore';
+}
+
 /** @param {Rec} s @param {string} name @returns {Supply | null} what it lacks, before a crisis is asked */
 export function lackOfHouse(s, name) {
   const house = liveInstitutions(/** @type {any} */ (s)).find((h) => h?.name === name);
   if (!house || ventureOf(s, name)) return null;
-  if (hasGoodsAccount(/** @type {any} */ (s))) return said(storedLack(arr(s.economicState?.supplyMarks).find((m) => m?.house === name)));
+  if (hasGoodsAccount(/** @type {any} */ (s))) {
+    const lack = storedLackSaid(s, arr(s.economicState?.supplyMarks).find((m) => m?.house === name));
+    // the Resources page says "The mine is worked out." of it: it digs nothing, whatever the account finds elsewhere
+    const spent = lack?.state === 'stopped' ? null : diggingsSpent(s, house);
+    return said(spent ? { state: 'stopped', nouns: [spent] } : lack);
+  }
   return isCustom(house) ? null : said(olderLackOfHouse(s, house));
 }

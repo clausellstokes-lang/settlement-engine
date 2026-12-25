@@ -321,9 +321,9 @@ export const ECONOMY_FRAMES = Object.freeze({
     plain('ECON.chief.3', '{Town} takes in more from {income} than from anything else.'),
   ]),
   lesser: Object.freeze([
-    plain('ECON.lesser.1', 'A good share of what {town} takes in comes from {income}.'),
-    plain('ECON.lesser.2', '{Income} {is} one of the mainstays of {town}.'),
-    plain('ECON.lesser.3', '{Town} takes in a good part of its living from {income}.'),
+    plain('ECON.lesser.1', 'Part of what {town} takes in comes from {income}.'),
+    plain('ECON.lesser.2', '{Income} {brings} {town} money too.'),
+    plain('ECON.lesser.3', '{Town} makes part of its living from {income}.'),
   ]),
   only: Object.freeze([
     plain('ECON.only.1', 'All that {town} takes in comes from {income}.'),

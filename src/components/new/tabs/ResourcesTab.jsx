@@ -257,7 +257,7 @@ export function ResourcesTab({ settlement: r, narrativeNote, publicDossier = fal
   const groups = ledgerEntriesOf(r);
   const strengths = strengthsOf(res);
   const g = groundsOf(r);
-  const exportsShown = exportsOf(res);
+  const exportsShown = exportsOf(res, r);
   const any = groups.unexploited.length > 0 || groups.partial.length > 0 || groups.full.length > 0 || groups.failed.length > 0;
 
   return (

@@ -731,6 +731,13 @@ const WORD_CORRECTIONS = Object.freeze([
   { pool: 'DS-GEN-7 :: stress_economic: siege against trade income', vid: 2, from: '34e9bfe65e6d0c42f69d544a1f81bbb7af0792127cb9b3a89ba3d3bf6cf7f1a5', to: '04fc59094c161ede5abcbb5d3fe44178203e42b755c56b5d07fc90b8104d6f62', ruling: 'SIEGE-1, the twenty-fifth chair, 2026-12-22' },
   { pool: 'DS-GEN-18 :: STALLED', vid: 4, from: 'dc4a4dce8f04113058d7fb8d5ed619f58fbf88d4a3cfe3d6eec075b74c2377e6', to: '662040ae0e980b72bbeb949c86b6e65fd637c7d234b34ab91b245c00c0850e6b', ruling: 'SIEGE-1, the twenty-fifth chair, 2026-12-22' },
   { pool: 'DS-GEN-18 :: BOUGHT-IN', vid: 7, from: 'd967c5f3c1c1ab45cf76b9b9c13e44db0dd22e075071d70ad674f3ee0210f839', to: 'bcce0333a5b1e35d00a7319ceb577ac3947c044560f0361ef0f0d1a70128c5dd', ruling: 'SIEGE-1, the twenty-fifth chair, 2026-12-22' },
+  { pool: 'DS-ECO-9 :: FOOD SOURCES: one source', vid: 3, from: '647a5c0e7d828cca92b9b7ab2dd6861e8afe6306ad0328e4faddaa5ec5bdb7a0', to: 'ccc41be6b6b484537566c6f82a6263319b29748ead56743db77be657bd07bc67', ruling: 'SLIPS ECONOMY, the chair, 2026-12-25' },
+  { pool: "DS-ECO-11 :: STRATEGIC VALUE: the generator's assessment, framed", vid: 1, from: 'f3ab63598dc0468627d22fcdb646d2fd5ff74e7f2377454cdf21d5350fb92010', to: '688b00f1f7e0d57adb7e30959c75c9dc21a0170da4248d622c1d1e41ce83dc79', ruling: 'SLIPS ECONOMY, the chair, 2026-12-25' },
+  { pool: "DS-ECO-11 :: STRATEGIC VALUE: the generator's assessment, framed", vid: 4, from: '8df47ee1721592b131f665c011640e5d2a7ab9318184d1b4c668d202f33dc72d', to: '56f219964edf77899896786d8b28890925967b984d290373b88401dc9eac82a8', ruling: 'SLIPS ECONOMY, the chair, 2026-12-25' },
+  { pool: 'DS-ECO-11 :: EXPLOITATION: partiallyExploited', vid: 1, from: 'e50fd0005365fb8321d51730a9430ae1a78d5551befbf59d436436e41049fef3', to: '1baaf61fe64a2cd81257cbf6ae304e6e57ba51718ec68861a65a63ca9641f6eb', ruling: 'SLIPS ECONOMY, the chair, 2026-12-25' },
+  { pool: 'DS-ECO-11 :: EXPLOITATION: partiallyExploited', vid: 2, from: 'a5b540c4e36dea97d6ff91aac8128f8f776da1a6fc20d6be687e3be8874461a3', to: '5eb24c331adb9797b9e8f0d3f79819c20f2706bae72f029a7a9d3ae818a4291d', ruling: 'SLIPS ECONOMY, the chair, 2026-12-25' },
+  { pool: 'DS-ECO-11 :: EXPLOITATION: partiallyExploited, nothing exported', vid: 1, from: '601db961035973a121ebc1f32c4cdca407caabd357796aac4abbd2875a08f0a4', to: 'e677c1413d5aa2e695395bd0c3f565ce96260c94d14355c255b14c2878ed09d6', ruling: 'SLIPS ECONOMY, the chair, 2026-12-25' },
+  { pool: 'DS-GEN-18 :: BOUGHT-IN', vid: 5, from: 'cb676bfc1cb35cff8183fd09855ded54a76c12be037de0ca184a60db03f5651f', to: '3c443c4c6cddb9906f1f872a5ec3c6389d7076ad98e27126e9998d9cd9df0301', ruling: 'SLIPS ECONOMY, the chair, 2026-12-25' },
 ]);
 
 async function readNumberingBaseline() {

@@ -176,9 +176,9 @@ export function economicsViewOf({ settlement: s, economicState, offerAudience })
   const storesLine = eco?.foodSecurity?.foodRecord ? foodStoresWords(eco.foodSecurity.foodRecord, s ? factsOf(s).crisis : null) : '';
   const foodwaysLine = foodwaysLineOf(s ? { ...s, economicState: eco } : { economicState: eco });
   const { fb, food } = foodAccountOf(s, eco);
-  const terrainCriticals = terrainCriticalsOf(s);
   const trade = tradeListsAsPrinted({ ...s, economicState: eco }, { audience: offerAudience });
   const { exports: shownExports, arriving: shownImports, needed: unmetNeeds, local: shownLocal } = trade;
+  const terrainCriticals = [...terrainCriticalsOf(s), ...rawGoodsWonHereToo(shownImports, shownLocal)]; // a good of the ground on both lists: the ground gives too little of it
   return {
     eco, food, storesLine, foodwaysLine, terrainCriticals,
     // BY GROUP, THEN A TO Z (the owner's word of 2026-12-12): each roll A to Z by the word it prints.
@@ -198,3 +198,4 @@ export const neighbourLinksShown = (links, s, audience) => (links || []).filter(
 import { chainsOnPage } from '../../../domain/display/chainsOnPage.js';
 import { magicalGoodOfferedHere } from '../../../domain/display/tradeListDisplay.js';
 import { writtenFor } from '../../../domain/display/writtenWords.js'; // SAMPLE WORDS: a text written for a field stands where the page prints that field
+import { rawGoodsWonHereToo } from '../../../domain/supply/broughtIn.js';
