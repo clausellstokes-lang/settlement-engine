@@ -309,6 +309,7 @@ function ChangeSettlement() {
         <p>A name in red would not normally be here, and the page says why.</p>
         <p>Beside each resource the settlement has stand two more words, <Q>Abundant</Q> and <Q>Depleted</Q>. Press one to set it, and press it again to take it back.</p>
         <p>One change may bring others, and <Q>What changes</Q> lists them. A famine brings the Grain Holders, a power of its own; the granary’s keeper goes with the granary.</p>
+        <p>Take off an import, and what is made from it costs three times as much or is not sold, unless it can be had another way.</p>
         <p>Add back an institution you removed, and its people come back with it.</p>
         <p>With Cartographer, the quill on an institution’s <Q>Backs</Q> line sets how far it backs each power, and that can change who has the most influence.</p>
       </div>

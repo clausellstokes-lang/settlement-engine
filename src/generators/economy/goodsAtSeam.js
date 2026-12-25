@@ -7,7 +7,7 @@
  */
 import { goodsOnlyRefusedChainsMake } from '../../domain/chainYield.js';
 import { goodsAccountOf, goodsTermOf } from '../../domain/supply/goodsAccount.js';
-import { goodsTownOf, WARES, waresOfLabel } from '../../domain/supply/goodsTownInputs.js';
+import { goodsTownOf, struckLines, WARES, waresOfLabel } from '../../domain/supply/goodsTownInputs.js';
 import { settlePrices } from '../../domain/supply/settlePrices.js';
 import { GOODS_NUMBERS } from '../../data/goodsTable.js';
 import { SUPPLY_GOODS } from '../../data/supplyGoods.js';
@@ -106,7 +106,8 @@ export function tradeListsAtSeam(ctx, economicState, finished, resourceAnalysis)
 /** The sentences on the income name what is sold and bought: each was asked about everything else when it was written, and only that has moved since. @param {any} ctx @param {any} economicState */
 function incomeSentencesAtSeam(ctx, economicState) {
   const roster = ctx.institutions.map((/** @type {any} */ { name }) => String(name).toLowerCase());
-  const asked = { roster, besieged: false, imports: economicState.primaryImports, exports: economicState.primaryExports, chains: [], top: true, managedForest: true };
+  const asked = { roster, besieged: false, imports: economicState.primaryImports, exports: economicState.primaryExports, chains: [], top: true, managedForest: true,
+    struck: struckLines(ctx.effectiveConfig, economicState.primaryImports).filter(({ side }) => side !== 'exports').flatMap(({ wares }) => wares) };
   for (const row of economicState.incomeSources || []) row.desc = trueIncomeDesc(row.desc, asked);
 }
 

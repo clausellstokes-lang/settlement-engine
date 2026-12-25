@@ -164,11 +164,11 @@ export const INCOME_STATE_SIBLINGS = Object.freeze({
  * @param {string} desc the line the branch printed
  * @param {{ roster: ReadonlyArray<string>, besieged: boolean, imports: ReadonlyArray<unknown>, exports: ReadonlyArray<unknown>,
  *   chains: ReadonlyArray<{ chainId?: unknown, status?: unknown }>, top: boolean, source?: string, managedForest?: boolean,
- *   grainFailed?: boolean, fishFailed?: boolean, fisheryExhausted?: boolean }} f the roster's names lower-cased; the siege; the final trade lists; the chains with their
+ *   grainFailed?: boolean, fishFailed?: boolean, fisheryExhausted?: boolean, struck?: ReadonlyArray<string> }} f the roster's names lower-cased; the siege; the final trade lists; the chains with their
  *   states; whether the row is the largest source; its source label; whether the felling is managed (a managed forest,
  *   or a shipbuilding stand a woodcutter works: UPKEEP-16, the chair's ruling (b));
  *   whether the food record names grain as the source a famine failed; the same of fish; whether every fishery near
- *   the place is depleted
+ *   the place is depleted; the wares the maker took off the imports
  * @returns {string}
  */
 /** The chains of the metal trade and of the timber trade, by id (BAR7-ECON item 1). */
@@ -179,6 +179,7 @@ export function trueIncomeDesc(desc, f) {
   const forge = FORGE_HOUSE_WORDS.some((w) => f.roster.some((n) => n.includes(w)));
   // the first ten only: the economy's reconcile pass caps the import list at ten after this (steps/economyReconcilePass.js)
   const bought = (/** @type {RegExp} */ re) => f.imports.slice(0, 10).some((x) => re.test(String(x)));
+  const left = (/** @type {ReadonlyArray<string>} */ wares, /** @type {RegExp} */ re) => wares.some((w) => f.struck?.includes(w)) && !f.imports.some((/** @type {unknown} */ x) => re.test(String(x)));
   const sold = (/** @type {RegExp} */ re) => f.exports.some((x) => re.test(String(x)));
   const impaired = (/** @type {ReadonlyArray<string>} */ ids) => f.chains.some((c) => ids.includes(String(c?.chainId ?? '')) && c?.status === 'impaired'); // by the chain's id, not its printed name
   if (f.besieged && SIEGE_CLOSED_SOURCES.includes(String(f.source ?? ''))) return '';
@@ -222,13 +223,16 @@ export function trueIncomeDesc(desc, f) {
     case ENTREPOT_LINE: return has(/warehouse|toll|customs|caravan|depot/) ? desc : ENTREPOT_PLAIN_LINE;
     // TAIL-DEFECON-3 (#18655, X9 15745): "to regional builders" only where the place sells stone; else its own building.
     case QUARRY_LINE: return !has(/quarr/) || f.besieged ? '' : sold(/stone|marble|granite|slate/i) ? desc : QUARRY_OWN_LINE;
-    case MASONS_LINE: return has(/mason|stonecut/) && !f.besieged && bought(/stone|masonry|marble/i) ? desc : '';
+    case MASONS_LINE: return has(/mason|stonecut/) && !f.besieged && bought(/\b(?:stone|masonry|marble)\b/i) ? desc : '';
     case TITHES_RENTS_LINE: return f.top ? desc : TITHES_RENTS_PLAIN_LINE;
     // BAR2-LABELS LB6 (C16557): "managed felling" only where the managed woodland stands (the sibling's form); a sawmill
     // without it saws the timber and claims no sustained yield.
     // BAR7-ECON item 1 (8f.chain): an impaired timber chain is not described as working
     case TIMBER_LINE: return impaired(TIMBER_CHAINS) ? TIMBER_SHORT_LINE : has(/sawmill|lumber/) ? (f.managedForest ? desc : TIMBER_SAWN_LINE) : f.managedForest ? TIMBER_MANAGED_LINE : TIMBER_PLAIN_LINE;
-    case TIMBER_BOUGHT_LINE: case MARKET_DAY_LINE: return f.besieged ? '' : desc;
+    // a ware the maker took off the imports is bought in no more, unless another of them names it still
+    case FISH_BOUGHT_LINE: return f.besieged || left(['salted_fish'], /\bsalt(?:ed)? fish\b/i) ? '' : desc;
+    case TIMBER_BOUGHT_LINE: return f.besieged || left(['timber', 'sawn_timber'], /\b(?:timber|lumber)\b/i) ? '' : desc;
+    case MARKET_DAY_LINE: return f.besieged ? '' : desc;
     default: return desc;
   }
 }
