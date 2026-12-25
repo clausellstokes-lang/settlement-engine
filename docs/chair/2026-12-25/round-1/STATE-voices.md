@@ -1,6 +1,6 @@
 # STATE: round 1, voices (rumours, the clerk's answers, voices, the quote on a card, what every power says)
 
-Lane lane/r1-voices-2026-12-25, cut from 686072c3; lane/join-7-2026-12-25 is merged in at 14e1cbe8. The list is voices.md beside this file.
+Lane lane/r1-voices-2026-12-25, cut from 686072c3; lane/join-7-2026-12-25 is merged in at 5a4a0a8f. The list is voices.md beside this file.
 No birth moves: thirty-eight births laid side by side with the start commit are the same to the letter. Everything here is said where a page reads the record.
 
 ## The classes
