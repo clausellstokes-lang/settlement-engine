@@ -26,13 +26,13 @@ The work: eight cures of what a second reader found in "an import taken off is f
 8. Hooks that speak of a ware's carts being late stand as they are.
 
 ## Decided on the way (each can be struck)
-- Needs its ware: money changing, coin, bullion, loans, deposits, safekeeping of funds, investment, letters of credit (precious metals; the letters
+- Needs its ware: money changing, coin, bullion, loans, investment, letters of credit (precious metals; the letters
   paper too); a loan of grain (grain); insurance, permits and licences that are written, way-bills, forged papers, a written answer (paper);
   horses for hire, relay, parcels and dispatch (horses and fodder); a stable's board (fodder); beasts for sale (livestock); work in wood,
   stone, reeds, iron, cloth, leather, clay and glass (its own material, and fire at a forge); teleportation (reagents); a poured bath and a
   baker's oven (fuel); salting (salt, and meat or fish).
 - Goes on without it: mooring, storing, loading; training and healing a customer's beast; grooming a horse; weighing and testing a customer's
-  coin or metal; a strongbox; bringing investors together; reading a document; searching an archive of maps; advice on a road; fulling, tanning
+  coin or metal; a strongbox, a deposit, safekeeping; bringing investors together; reading a document; searching an archive of maps; advice on a road; fulling, tanning
   and grinding what the customer brings; mending clothes and splicing rope; restringing a bow; looking over a roof; a guild's mark of quality;
   a ship's clearance; a ruling of the faith; a market's stalls and tolls; an appraisal.
 - Where a poor road or a besieged harbour still brings a little, a service whose price does not count its ware is dearer by what is missing.
@@ -48,7 +48,11 @@ The work: eight cures of what a second reader found in "an import taken off is f
    it stood as "what it lacks and must bring in")
 2. "An import you take off no longer comes, and an export you take off is no longer sold." (the Compendium, Economy, Goods and services, the end)
 3. "Take off an import, and what is made from it costs three times as much or is not sold, unless it can be had another way." (the Guide, on
-   changing institutions, trade goods, resources and crises)
+   changing institutions, trade goods, resources and crises); it is true for grain too now
+4. "People here go short of part of the food they need each day. None is brought in, and the settlement has to share out what it grows." (Economics, the
+   sentences on the state of the economy, where grain was taken off; "much of" in place of "part of" where the gap is large)
+5. "Stopped for lack of grapes.", "Short of grapes.", "Short of luxury goods." (the marks and the reasons after a price; two new words for a ware)
+6. "Holds the seat while money is short." (an NPC's position, what is left of a longer sentence; point 5 of the second turn)
 
 ## Known, and left
 - An institution whose recipe does not name a ware has no mark for it, though one of its services costs three times as much for want of it: a
@@ -56,15 +60,56 @@ The work: eight cures of what a second reader found in "an import taken off is f
   the lack behind a service beside is in the price.
 - A good keeps the price of its ware, so that Economics and Services agree: a smith short of charcoal may ask three times as much for a repair and
   less for a tool, of which others are brought in.
-- Old, and outside this order: goods put back in another order after a crisis came in between can leave one income sentence and the list of what is
-  made here otherwise than one change at a time would; a guild of alchemists that its maker renames can read "stopped" where it read "short".
+- Old, and outside this order: goods put back in another order after a crisis or another change came in between can leave an income sentence, a share
+  or the order of a list otherwise than one change at a time would; a guild of alchemists that its maker renames can read "stopped" where it read "short".
 - The committed bundle of the engine is not built anew in a lane.
 
+## The second turn (on lane/join-7-2026-12-25)
+Where an older line above says otherwise, this section holds.
+1. Grain. "Grain", "Bulk grain" and "Grain and produce" taken off take what is brought in out of the food account (goodsTownInputs.js :: grainTakenOff;
+   generators/foodGenerator.js, importCoverage; goodsAccount.js, the grain and what is milled, baked and brewed of it). What the place grows stays, but for a
+   pound by rounding. Fodder goes with it unless a line of its own brings it. Flour, bread and ale come no further from outside than before. What came in is
+   kept beside the food record as `importCut`, for the account of goods alone. Food made by magic still fills what it can of a larger gap, by the old rule.
+   No line, hook or warning about a grain trade that is gone is written (economy/foodBalance.js).
+2. The potter. A good whose own making takes what its institution lacks is short of it, or not sold (servicePrices.js :: linesCut). The table of goods is
+   asked, so the same holds for every good of that shape.
+3. A crisis that only curtails gives way to the lack at an institution that is stopped for want of a ware, in every crisis, and at an entry whose own price
+   says triple for want of a good (crisisStoppedRow.js :: rowStoppedBy, dearForWant).
+4. Iron tools or weapons on the imports are no iron: the income says "Metal is smelted or worked here." (incomeLineSiblings.js :: trueIncomeDesc).
+5. People (npcInteriorityRead.js :: npcOnImportsOf): a constraint that names a good nothing brings in is left out at print, and of a position the half that
+   names it. The card stays as it is stored, and the line comes back with the good. The page where a maker writes the line still shows the stored words.
+6. Putting back, corrected. A good put back while others stay off, with no other kind of change in between, is worked from the settlement as it was before
+   the first of them, and is what taking off only the others gives, letter for letter (houseGoods.js :: othersStillOff; door.js, `anew`). It takes
+   longer the more goods are still off. Where a crisis or another change came in between, the older rule holds, with what stands under "Known, and left".
+7. Grapes are what wine and vinegar are made of, once they are taken off. In a birth they are counted nowhere and never listed (goodsTable.js, `ofCut` and
+   `beneath`).
+8. "Repair and refit" and "Dry dock" need iron and rope too, once the maker took one of them off; in a birth, a siege among them, timber as before.
+   A river boat's repair needs timber alone (serviceInputs.js :: SERVICE_NEEDS_STRUCK).
+9. The reason beside a good names the ware its institution's mark names (servicePrices.js :: asMarked), only where an import was taken off.
+10. Decisions changed: "Apprenticeship" does not stop for want of yew; "Deposit accounts" and "Safekeeping" need no precious metals; "Hide processing" is
+   short of hides. By this the price of "Deposit accounts" in some besieged and cut-off births is the usual one again. No other birth moves.
+11. Arrival. A line that shows salt, or a barrel of ale, as it is unloaded gives way to another of the same pool once that ware is off; no other line of the
+   scene moves (narrative/arrivalScene.js :: UNLOADED).
+12. "Luxury textiles and exotic goods" (and the line "Luxury goods"): on Services three entries come from them, "High-end retail" and "Exotic imports" at the
+   luxury goods quarter and "Exotic goods" at the annual fair. With no such line left they cost three times the usual, "Short of luxury goods."
+   Nothing else on Services, and no institution's own need, reads them.
+13. What passes through: see "For the join".
+
+## For the join
+Red on this lane by the order, and green with the cure named here:
+- tests/domain/townEdit/importCuresPassing.test.js, both cases ("Fine metalwork and jewelry (transit)" after Precious metals; "Wine (transit)" after Grapes
+  and must)
+- tests/domain/townEdit/importTakenOff.test.js, "whatever is taken off, no line joins anywhere", by the same "Wine (transit)": since the vintner now
+  stops, his wine would be said to pass
+The one place: src/domain/facts/passingHere.js :: passingTradeOf, which another lane is at work on. Once the institutions are known it must ask
+supply/goodsTownInputs.js :: struckLines(config, primaryImports), and answer null where a line that left the imports holds a ware of the row's `bought`,
+or one that waresBroughtBy names for its `from.goods`. This was tried here and taken out again.
+
 ## What is next
-Nothing of the order is open.
+Nothing of the order is open but the join above.
 
 ## What is red, and why
-Nothing by this lane. Red at the start commit too, by the same names of tests; none was touched:
+By this lane only what stands under "For the join". Red at the start commit too, by the same names of tests; none was touched:
 - tests/build/domainGeneratorsBoundary.test.js
 - tests/components/bar3ServicesRows.test.jsx
 - tests/components/crisisStoppedRows.test.jsx
@@ -97,4 +142,4 @@ Nothing by this lane. Red at the start commit too, by the same names of tests; n
 - of tests/build: the committed bundle of the engine, the size of the worker, the landing page's fixture
 
 ## How to run the proof again
-npx vitest run tests/domain/townEdit/importCures.test.js tests/domain/townEdit/importTakenOff.test.js tests/domain/supply tests/data/goodsTable.test.js
+npx vitest run tests/domain/townEdit/importCures.test.js tests/domain/townEdit/importTakenOff.test.js tests/domain/townEdit/importCuresPassing.test.js tests/domain/supply tests/data/goodsTable.test.js

@@ -18,7 +18,7 @@ import { isEdited, getOriginalValue } from '../../domain/userEdits.js';
 import { entityAnchor, entityIdFor, normalizeNpcTraits } from '../../domain/dossier/entityLinks.js';
 import { useEntityFocus } from '../dossier/useEntityFocus.js';
 import { describeCompromiseConjunction } from '../../domain/display/causeConjunctionContent.js';
-import { npcGoalShownOf, npcInteriority } from '../../domain/display/npcInteriorityRead.js';
+import { npcGoalShownOf, npcInteriority, npcOnImportsOf } from '../../domain/display/npcInteriorityRead.js';
 import { cardStandingLine } from '../../domain/display/cardStandingRead.js';
 // the card's house prints through churchLinesElsewhere.js :: houseNameShownIn (SOUTH ASIAN BUILD 2, U1b (3)); one line, so no cited line moves
 import { whereaboutsLine, whereaboutsBadge } from '../../domain/roads/whereaboutsDisplay.js';
@@ -286,6 +286,7 @@ export function NPCInlineCard({
   // misread at birth (88.6% of the chair's 300 towns' cards one dot). The Standing row below says the record's fact.
   const mobile = useIsMobile();
   const shownCategory = cardCategoryShownOf(npc, reader), color = catColor(shownCategory); // AR-4: the category as the page may print it (none where the card withholds its role)
+  const onImports = npcOnImportsOf(placeSettlement || settlement, npc); // their position and their constraint, with no good that nothing brings in any more
   const traits = normalizeNpcTraits(npcGoalShownOf(placeSettlement || settlement, npc)); // FAITH-CURE D-3b: the Goal trait through the one goal door
   // Bank edits declare a role archetype and goal facet. Preserve the NPC's richer
   // authored office/title while making the declared archetype visible, and only
@@ -516,12 +517,12 @@ export function NPCInlineCard({
               ))}
             </div>
           )}
-          {npc.structuralPosition && (
-            <p style={{fontSize:proseFontSize(FS.xs,mobile),color:swatch.inkMag3,margin:'4px 0',lineHeight:1.4,fontStyle:'italic'}}><MentionText text={npc.structuralPosition} selfId={entityIdFor('npc', npc)}/></p>
+          {onImports.structuralPosition && (
+            <p style={{fontSize:proseFontSize(FS.xs,mobile),color:swatch.inkMag3,margin:'4px 0',lineHeight:1.4,fontStyle:'italic'}}><MentionText text={onImports.structuralPosition} selfId={entityIdFor('npc', npc)}/></p>
           )}
-          {npc.activeConstraint && (
+          {onImports.activeConstraint && (
             <p style={{fontSize:proseFontSize(FS.xs,mobile),color:swatch.danger,margin:'4px 0',lineHeight:1.4}}>
-              <ConstraintWords npc={npc} lead={<span style={{fontWeight:700}}>Constraint: </span>}><MentionText text={npc.activeConstraint} selfId={entityIdFor('npc', npc)}/></ConstraintWords>
+              <ConstraintWords npc={npc} lead={<span style={{fontWeight:700}}>Constraint: </span>}><MentionText text={onImports.activeConstraint} selfId={entityIdFor('npc', npc)}/></ConstraintWords>
             </p>
           )}
           {(wants.length > 0 || disposition.length > 0 || standingWord || dealing) && (

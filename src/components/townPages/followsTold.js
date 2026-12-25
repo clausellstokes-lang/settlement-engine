@@ -3,7 +3,7 @@ import { powerOrderOf } from '../../domain/people/membership.js';
 import { listedPowersOf } from '../../domain/dossier/powerSupport.js';
 import { composeCrisisPage, CRISIS_PAGE_COPY } from '../../domain/crisis/crisisPage.js';
 import { tieKindShown } from '../../domain/relationships/cardTies.js';
-import { npcGoalShownOf } from '../../domain/display/npcInteriorityRead.js';
+import { npcGoalShownOf, npcOnImportsOf } from '../../domain/display/npcInteriorityRead.js';
 import { dealingShown } from '../../domain/display/dealingShown.js';
 import { upperFirst } from '../../domain/display/labelCase.js';
 import { throughRenames } from '../../domain/townEdit/backsFeed.js';
@@ -56,7 +56,7 @@ const CARD_PARTS = Object.freeze([
   [W.secretHead, (p) => words(typeof p.secret === 'string' ? p.secret : p.secret?.what)],
   [W.dealing, (p, town) => words(dealingShown(p, town))],
   [W.hook, (p) => (Array.isArray(p.plotHooks) ? p.plotHooks.map(words).filter(Boolean).join('\n') : '')],
-  [W.constraint, (p) => words(p.activeConstraint)],
+  [W.constraint, (p, town) => words(npcOnImportsOf(town, p).activeConstraint)],
 ]);
 /** Said of one who comes or goes in the same breath as their name. */
 const IN_THE_NAME = new Set([W.name, W.role]);

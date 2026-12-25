@@ -11,15 +11,16 @@ import { GOODS_NUMBERS } from '../../../src/data/goodsTable.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
 import { EXPORTS_IMPORTS, GOODS_AND_SERVICES } from '../../../src/domain/compendium/sectionLists.js';
 import { chainNeedLine } from '../../../src/domain/display/chainNeedShown.js';
-import { npcGoalShownOf } from '../../../src/domain/display/npcInteriorityRead.js';
+import { npcGoalShownOf, npcOnImportsOf } from '../../../src/domain/display/npcInteriorityRead.js';
 import { pricesSaidOf } from '../../../src/domain/display/priceShown.js';
 import { rowMarkText, supplyOfHouse } from '../../../src/domain/display/supplyShown.js';
 import { servicesShownOf } from '../../../src/domain/display/townOffers.js';
+import { PRICE_STEPS } from '../../../src/domain/display/priceWords.js';
 import { goodsPlanOf, bringsWareOf, struckLines, waresOfLabel } from '../../../src/domain/supply/goodsTownInputs.js';
 import { goesOnWithout, storedPriceOf } from '../../../src/domain/supply/servicePrices.js';
 import { supplyMarksOf } from '../../../src/domain/supply/supplyMarks.js';
 import { applyTownChange } from '../../../src/domain/townEdit/door.js';
-import { FISH_BOUGHT_LINE, TIMBER_BOUGHT_LINE, trueIncomeDesc } from '../../../src/generators/economy/incomeLineSiblings.js';
+import { FISH_BOUGHT_LINE, IRON_IMPORTED_LINE, METAL_WORKED_LINE, TIMBER_BOUGHT_LINE, trueIncomeDesc } from '../../../src/generators/economy/incomeLineSiblings.js';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
 import { DEFAULT_CONFIG } from '../../../src/store/configSlice.js';
 import { drawnTowns, quietGoods, wareAt } from '../../helpers/goodsTowns.js';
@@ -41,14 +42,26 @@ const entries = (s) => {
 };
 const needLines = (s) => s.economicState.activeChains.map((c) => chainNeedLine(c, s, false)).filter(Boolean);
 
-let city; let metropolis; let saltTown; let wishTown; let shareTown;
+/** An account in which nothing brings this ware any more. */
+const none = (ware, more = {}) => {
+  const a = quietGoods([], more);
+  a.plan.barred = new Set([ware]);
+  a.goods[ware] = { ...wareAt(3, 0), root: ware, cut: true };
+  return a;
+};
+const houseOf = (name) => Object.keys(INSTITUTION_SERVICES).find((h) => name in INSTITUTION_SERVICES[h]);
+/** The record without the settings and the memory of the goods. */
+const goodsBesides = ({ config: { customTradeGoods: _c, ...config }, _config: _k, ...rest }) => ({ ...rest, config });
+
+let city; let metropolis; let saltTown; let wishTown; let shareTown; let grainTown; let clayTown;
 beforeAll(async () => {
   await loadGenerationLawPayloads();
+  [grainTown, clayTown] = [born('metropolis', 'gr-2'), born('city', 'st-3')];
   [city, metropolis, saltTown, wishTown, shareTown] = [born('city', 'rv-0'), born('metropolis', 'rv-0'), born('town', 'zz-23'), born('town', 'zz-25'), born('town', 'or-4')];
 }, 600_000);
 
 describe('a service that can\'t be done without the ware', () => {
-  const COIN = ['Currency exchange', 'Large loans', 'Letters of credit', 'Deposit accounts', 'Credit letters', 'Loans', 'Coin production', 'Bullion exchange'];
+  const COIN = ['Currency exchange', 'Large loans', 'Letters of credit', 'Credit letters', 'Loans', 'Coin production', 'Bullion exchange'];
   it('a bank without precious metals sells nothing of the kind, or at three times the usual with its reason', () => {
     for (const s of [city, metropolis]) {
       const without = off(s, 'Precious metals');
@@ -91,17 +104,9 @@ describe('a service that can\'t be done without the ware', () => {
     }
   });
 
-  /** An account in which nothing brings this ware any more. */
-  const none = (ware, more = {}) => {
-    const a = quietGoods([], more);
-    a.plan.barred = new Set([ware]);
-    a.goods[ware] = { ...wareAt(3, 0), root: ware, cut: true };
-    return a;
-  };
-  const houseOf = (name) => Object.keys(INSTITUTION_SERVICES).find((h) => name in INSTITUTION_SERVICES[h]);
   it('each by its own need', () => {
     for (const [ware, names] of Object.entries({
-      precious_metals: ['Currency exchange', 'Coin production', 'Large loans', 'Deposit accounts', 'Letters of credit'], paper: ['Commissioned maps', 'Survey expeditions', 'Letter writing', 'Legal documents', 'Notary services', 'Letters of credit'],
+      precious_metals: ['Currency exchange', 'Coin production', 'Large loans', 'Letters of credit'], paper: ['Commissioned maps', 'Survey expeditions', 'Letter writing', 'Legal documents', 'Notary services', 'Letters of credit'],
       trained_horses: ['Horse hire', 'Message relay', 'Parcel forwarding'], livestock: ['Exotic animal sales', 'Beast acquisition'], timber: [],
     })) for (const name of names) expect([ware, name, storedPriceOf(none(ware), name, houseOf(name))]).toEqual([ware, name, { price: 'triple', why: `short:${ware}` }]);
     const noWood = none('sawn_timber');
@@ -111,7 +116,7 @@ describe('a service that can\'t be done without the ware', () => {
   it('what goes on without it is at its usual price, and its institution is short and not stopped', () => {
     for (const [ware, names] of Object.entries({
       sawn_timber: ['Vessel mooring', 'Cargo storage', 'Cargo loading and unloading'], trained_horses: ['Livery and boarding', 'Message receipt'], livestock: ['Animal training', 'Veterinary care'],
-      precious_metals: ['Coin appraisal', 'Safe deposit', 'Metal purity testing'], paper: ['Map archive access', 'Route consultation', 'Investment brokering'],
+      precious_metals: ['Coin appraisal', 'Safe deposit', 'Metal purity testing', 'Deposit accounts'], yew_wood: ['Apprenticeship'], paper: ['Map archive access', 'Route consultation', 'Investment brokering'],
     })) for (const name of names) {
       expect([ware, name, storedPriceOf(none(ware), name, houseOf(name))]).toEqual([ware, name, null]);
       expect([name, goesOnWithout(none(ware), name, houseOf(name), new Set())]).toEqual([name, true]);
@@ -220,7 +225,7 @@ describe('two lines that name one ware', () => {
       expect(waresOfLabel(own)).toEqual([]);
       expect([lines([plain], [own]), lines([own], [plain]), lines([plain, own], [])]).toEqual([[], [], [ware, ware]]);
     }
-    expect(lines(['Preserved provisions', 'Grapes and must', 'Luxury materials'], [])).toEqual([]);
+    expect(lines(['Preserved provisions', 'Luxury materials'], [])).toEqual([]);
     // a line of the exports is no line that comes in
     expect(struckLines({ customTradeGoods: { removed: ['Salt'], removedExports: ['Salt'] } }, ['Salt slabs'])).toEqual([{ wares: ['salt'], side: 'exports' }]);
   });
@@ -257,4 +262,92 @@ describe('what follows on other pages', () => {
     expect(GOODS_AND_SERVICES[1][1]).toBe('A crisis can change what there is and what people ask for. An import you take off no longer comes, and an export you take off is no longer sold.');
     expect(readFileSync('src/components/HowToUse.jsx', 'utf8')).toContain('<p>Take off an import, and what is made from it costs three times as much or is not sold, unless it can be had another way.</p>');
   });
+});
+
+describe('grain taken off: what is brought in leaves the food account, and all that is made of it follows', () => {
+  it('by any of its labels; what the place grows stays, flour and bread come no further for it, and put back it is the settlement as it was', () => {
+    for (const label of ['Grain', 'Bulk grain', 'Grain and produce']) expect([label, struckLines({ customTradeGoods: { removed: [label], removedImports: [label] } }, []).flatMap(({ wares }) => wares)]).toEqual([label, expect.arrayContaining(['grain'])]);
+    const s = grainTown;
+    const label = s.economicState.primaryImports.filter((l) => /grain/i.test(l));
+    const without = label.reduce(off, s);
+    const [was, now] = [s, without].map((x) => x.economicState.foodSecurity);
+    expect([now.importCoverage, now.dailyNeed]).toEqual([0, was.dailyNeed]);
+    expect(Math.abs(now.dailyProduction - was.dailyProduction)).toBeLessThanOrEqual(1); // whole pounds, so that the parts make the whole
+    expect(was.importCoverage).toBeGreaterThan(0);
+    expect(now.deficit).toBeGreaterThan(was.deficit);
+    const step = (x, ware) => PRICE_STEPS.indexOf(x.economicState.priceSteps.find((r) => r.ware === ware)?.step ?? 'usual');
+    for (const ware of ['grain', 'flour', 'bread', 'ale']) expect([ware, step(without, ware) > step(s, ware)]).toEqual([ware, true]);
+    expect([...label].reverse().reduce(back, without)).toEqual(s);
+  }, 120_000);
+});
+
+describe('the second reading', () => {
+  it('a potter without clay sells no brick, though the place has bricks from elsewhere', () => {
+    for (const s of [city, clayTown]) {
+      const without = off(s, 'Clay and raw materials');
+      const sold = entries(without).filter(({ house, name }) => /^(?:Potter|Brickmaker)$/.test(house) && /brick|tiles|pottery|pipe/i.test(name));
+      expect(sold.length).toBeGreaterThan(0);
+      for (const { name, house, said } of sold) if (said) expect([name, said.step, said.line]).toEqual([name, 'triple', expect.stringContaining('clay')]); else expect([name, rowMarkText(without, 'service', { name, institution: house })]).toEqual([name, 'Stopped for lack of clay.']);
+    }
+  }, 120_000);
+  it('in a war and in a plague an institution that lacks its ware says so, on its card and on every entry', () => {
+    for (const crisis of ['wartime', 'plague_onset']) {
+      const s = born('city', 'st-2', { selectedStresses: [crisis], selectedStressesRandom: false });
+      const without = s.economicState.primaryImports.filter((l) => /^iron|precious metals/i.test(l)).reduce(off, s);
+      const stopped = without.economicState.supplyMarks.filter((m) => m.state === 'stopped');
+      expect(stopped.length).toBeGreaterThan(0);
+      for (const { house } of stopped) {
+        expect([crisis, house, rowMarkText(without, 'house', without.institutions.find((i) => i.name === house))]).toEqual([crisis, house, expect.stringMatching(/^Stopped for lack of/)]);
+        for (const e of entries(without).filter((x) => x.house === house)) expect([crisis, house, e.name, e.said]).toEqual([crisis, house, e.name, null]);
+      }
+      for (const row of Object.values(servicesShownOf(without, { audience: 'owner' })).flat()) if (/^Price: triple\. Short of/.test(pricesSaidOf(without)(row)?.line ?? '')) expect([row.name, rowMarkText(without, 'service', row)]).not.toEqual([row.name, expect.stringMatching(/^Curtailed/)]);
+    }
+  }, 120_000);
+  it('iron tools still brought in are no iron: the income says only that metal is worked', () => {
+    const f = { roster: ['blacksmith'], besieged: false, exports: [], chains: [], top: false };
+    expect(trueIncomeDesc(IRON_IMPORTED_LINE, { ...f, imports: ['Iron', 'Quality iron tools and fittings'], struck: [] })).toBe(IRON_IMPORTED_LINE);
+    expect(trueIncomeDesc(IRON_IMPORTED_LINE, { ...f, imports: ['Quality iron tools and fittings'], struck: ['bar_iron'] })).toBe(METAL_WORKED_LINE);
+  });
+  it('nobody must buy in what nothing brings any more, and of a position only that half goes', () => {
+    const town = (primaryImports) => ({ economicState: { primaryImports } });
+    const card = { structuralPosition: 'Holds the seat while money is short, and stone must still be bought in at whatever it costs. Still the priestess as well.', activeConstraint: 'Must buy in salt like everyone else, at prices set somewhere else.' };
+    expect(npcOnImportsOf(town(['Salt slabs', 'Stone']), card)).toBe(card);
+    expect(npcOnImportsOf(town(['Wool']), card)).toEqual({ structuralPosition: 'Holds the seat while money is short. Still the priestess as well.', activeConstraint: '' });
+    const other = { activeConstraint: 'Must still buy in iron ore, and that comes first, before any repair or relief.' };
+    expect([npcOnImportsOf(town(['Iron ore']), other).activeConstraint, npcOnImportsOf(town([]), other).activeConstraint]).toEqual([other.activeConstraint, '']);
+  });
+  it('one good put back while another stays off is the settlement with only that other off', () => {
+    for (const s of [city, wishTown]) {
+      const [a, b] = [s.economicState.primaryImports[1], s.economicState.primaryImports[3]];
+      expect(goodsBesides(back(off(off(s, a), b), a))).toEqual(goodsBesides(off(s, b)));
+    }
+  }, 120_000);
+  it('no grapes, no wine at the vintner\'s; and no birth counts them', () => {
+    const s = born('city', 'st-1');
+    expect([s.institutions.some((i) => i.name === 'Vintner'), s.economicState.priceSteps.some((r) => r.ware === 'grapes')]).toEqual([true, false]);
+    const without = off(s, 'Grapes and must');
+    expect(supplyOfHouse(without, 'Vintner')?.mark).toBe('Stopped for lack of grapes.');
+    expect(without.economicState.priceSteps.map((r) => r.ware)).toEqual(expect.arrayContaining(['wine']));
+    expect(without.economicState.priceSteps.some((r) => r.ware === 'grapes')).toBe(false);
+  }, 120_000);
+  it('a ship\'s repair needs iron and rope, a boat\'s only timber; hides are what a tanner processes; the finest shops sell what comes from afar', () => {
+    for (const [ware, name, price] of [['bar_iron', 'Repair and refit', 'triple'], ['rope', 'Dry dock', 'triple'], ['bar_iron', 'Boat repair', undefined], ['raw_hides', 'Hide processing', 'triple'], ['foreign_luxuries', 'High-end retail', 'triple']]) {
+      expect([ware, name, storedPriceOf(none(ware), name, houseOf(name))?.price]).toEqual([ware, name, price]);
+    }
+  });
+  it('the reason beside a good names what the institution\'s mark names', () => {
+    const a = none('charcoal');
+    a.goods.tools = { ...a.goods.tools, price: 2, pushes: { up: { why: 'short:timber', by: 2 }, down: null } };
+    expect(storedPriceOf(a, 'Tool manufacture', 'Blacksmiths (3-10)')?.why).toBe('short:timber');
+    expect(storedPriceOf(a, 'Tool manufacture', 'Blacksmiths (3-10)', ['charcoal'])?.why).toBe('short:charcoal');
+  });
+  it('no salt is unloaded where none comes: another line stands in its place, and nothing else of the arrival moves', () => {
+    const s = born('hamlet', 'ar-4', { culture: 'west_african' });
+    expect(s.arrivalScene).toMatch(/slabs of salt/);
+    const without = off(s, 'Salt');
+    expect(without.arrivalScene).not.toMatch(/of salt/);
+    const [was, now] = [s, without].map((x) => x.arrivalScene.split(/(?<=\.) /));
+    expect(now.length).toBe(was.length);
+    expect(now.filter((line, i) => line !== was[i])).toHaveLength(1);
+  }, 120_000);
 });

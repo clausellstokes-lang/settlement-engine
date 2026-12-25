@@ -2,6 +2,7 @@
  * economy/foodBalance.js — food-balance analysis and food-supply / trade-disruption plot hooks for economic viability.
  */
 
+import { grainTakenOff, struckLines, waresOfLabel } from '../../domain/supply/goodsTownInputs.js';
 import { SEVERITY, tierAtLeast } from '../../data/constants.js';
 import { migrationDirectionOfConfig } from '../../domain/migrationDirection.js';
 import { FOOD_SECURITY_BANDS, FOOD_SECURITY_CUTS, foodSecurityBandKeyOf } from '../../data/bandLadders.js'; import { foodKindsGapOf } from '../../data/foodKindsTerm.js'; // STAPLE BUILD 2 U4: the kinds term, one line so the module stays under its ceiling
@@ -451,7 +452,8 @@ export const deriveFoodBalanceAnalysis = (population, terrain, institutions, con
   const siegeGap = (/** @type {number} */ lb) => Math.round(siegeShut && importCoverageFinal > 0 ? lb + importCoverageFinal : lb);
   // The viability verdicts cut the gap at the band's own points (FOOD-1: one set of cut-offs;
   // these were a private 50 and 20).
-  if (surplusFinal < 0) {
+  // Where the maker took grain off the imports the food account says what is short, and nothing here speaks of the trade that brought it.
+  if (surplusFinal < 0 && (disconnectedRoute || !grainTakenOff(config))) {
     if (deficitPercent > FOOD_SECURITY_CUTS.deficit) {
       if (disconnectedRoute) {
         // An uncovered deficit is a survival fact, not merely an economic
@@ -691,7 +693,7 @@ export function hasImportProcessor(institutions, resource, config) {
  * (tier-inverted). City+ only; mutates `warnings` in place.
  *
  * @param {Array<Object>} warnings  Warning list mutated in place.
- * @param {{ tier?: string, tradeRouteAccess?: string }} config
+ * @param {{ tier?: string, tradeRouteAccess?: string, customTradeGoods?: Record<string, unknown> }} config
  * @param {{ deficitPercent?: number }} [foodBalance]
  * @param {boolean} [hasExternalSupply]
  */
@@ -713,7 +715,7 @@ export function appendProvisioningAtScaleDeps(
   // > 20 here let the boundary cases through and double-counted.
   const foodDeficit = (foodBalance?.deficitPercent || 0) >= 20;
   const hasGrainDep = warnings.some(w => w.severity === SEVERITY.DEPENDENCY && /grain|food/i.test(`${w.title} ${w.category || ''}`));
-  if (!hasGrainDep && !foodDeficit) {
+  if (!hasGrainDep && !foodDeficit && !grainTakenOff(config)) {
     warnings.push({
       severity: SEVERITY.DEPENDENCY,
       category: PROVISIONING_AT_SCALE,
@@ -763,7 +765,9 @@ export const deriveSupplyRiskAnalysis = (population, terrain, institutions, conf
   const warnings = [];
   const hooks = [];
   const route = config?.tradeRouteAccess || 'isolated';
-  const hasDeficit = foodBalance.deficit > 0;
+  /** The wares the maker took off the imports: no line says that the settlement brings them in. */
+  const offList = new Set(struckLines(config).flatMap(({ side, wares }) => (side === 'exports' ? [] : wares)));
+  const hasDeficit = foodBalance.deficit > 0 && !offList.has('grain');
   // a siege shuts the road and the river to grain, whatever else may still bring food past it
   const besieged = siegeCutsImports(config, foodBalance) || (config?.stressTypes || []).includes('under_siege');
 
@@ -821,7 +825,8 @@ export const deriveSupplyRiskAnalysis = (population, terrain, institutions, conf
       if (liveMaterialFor(resource, availableNativeResourceKeys(config || {}))) return; // COHERENCE-AGREE: a live material is no import and no hook
       if (hasImportProcessor([...institutions, ...grainHeld], resource, config)) { // STAPLE BUILD 10, K5 (N-41 point 3 (d)): the dependency stands where the withheld mill read it
         if (!hasExternalSupply) return;
-        warnings.push({
+        const wares = waresOfLabel(String(resource));
+        if (!wares.length || !wares.every((w) => offList.has(w))) warnings.push({
           severity: SEVERITY.DEPENDENCY,
           category: 'Resource Import',
           title: `Imports ${resource}`,

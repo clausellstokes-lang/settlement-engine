@@ -553,9 +553,18 @@ export function serviceStopped(settlement, row, crises = stoppingCrisesOf(settle
  */
 export function rowStoppedBy(settlement, kind, row, crises = stoppingCrisesOf(settlement)) {
   const by = crisisOver(settlement, kind, row, crises);
-  // where the siege only curtails an institution that by the account of goods has nothing left to work with, the lack is said: it stands still
-  return by === PARTLY_STOPPED_KIND.under_siege && (kind === 'house' || kind === 'service') && hasGoodsAccount(settlement)
-    && storedStopped(settlement, houseOfRow(kind, rec(row))) ? null : by;
+  // where a crisis only curtails an institution that by the account of goods has nothing left to work with, the lack is said: it stands still. Nor does an entry
+  // say that a crisis curtails it beside a price that says it is had at three times the usual for want of a good
+  if (!by || STOPS.includes(by) || (kind !== 'house' && kind !== 'service') || !hasGoodsAccount(settlement)) return by;
+  return storedStopped(settlement, houseOfRow(kind, rec(row))) || (kind === 'service' && dearForWant(settlement, rec(row))) ? null : by;
+}
+
+/** Whether an entry is stored at three times its price because its institution is short of a good. @param {unknown} settlement @param {Rec} row */
+function dearForWant(settlement, row) {
+  const eco = rec(rec(settlement).economicState);
+  if (!Array.isArray(eco.supplyMarks) || !eco.supplyMarks.some((m) => m?.house === row.institution && m.state === 'short')) return false;
+  const own = row.price ? { step: row.price, why: row.why } : (Array.isArray(eco.offerSteps) ? eco.offerSteps : []).find((o) => o?.name === row.name && o.institution === row.institution);
+  return own?.step === 'triple' && String(own.why ?? '').startsWith('short');
 }
 
 /** Whether the settlement stores of this institution that it is stopped for lack of a good. @param {unknown} settlement @param {unknown} name */

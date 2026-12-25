@@ -214,10 +214,12 @@ export function chooseClosing(settlement, magicReal) {
  * @param {ReadonlyArray<any>} pool
  * `cleanOnly`: the caller's first line was already refused (the materialized built detail that names a market the
  * roster lacks), so the one draw is the redraw from the clean lines, as before.
- * @param {{ poolId: string, scoped: boolean, facts: () => object, speaks?: (line: any) => boolean, cleanOnly?: boolean }} opts
+ * @param {{ poolId: string, scoped: boolean, facts: () => object, speaks?: (line: any) => boolean, cleanOnly?: boolean, arrives?: (line: any) => boolean }} opts
+ * `arrives`: false for a line that shows a ware coming in that the maker took off the imports; another line that fits stands in its place, chosen without a
+ * draw, so that no other beat moves.
  * @returns {any}
  */
-function drawAdmitted(pool, { poolId, scoped, facts, speaks = () => true, cleanOnly = false }) {
+function drawAdmitted(pool, { poolId, scoped, facts, speaks = () => true, cleanOnly = false, arrives = () => true }) {
   const ok = (/** @type {any} */ line) => speaks(line)
     && declarationAdmits(declarationOf(line), /** @type {any} */ (facts()), { crisisScoped: scoped }).admitted;
   // R2-CODE-A-14 (the chair's ruling (s2)): A DRAW IS NOT MOVED: a refused line whose declared TWIN is admitted keeps
@@ -238,13 +240,17 @@ function drawAdmitted(pool, { poolId, scoped, facts, speaks = () => true, cleanO
     twin: twinOf,
     draw: (p) => {
       const first = cleanOnly ? null : pickRandom(p);
+      if (first != null && ok(first) && !arrives(first)) { const others = p.filter((l) => l !== first && typeof l?.twinOf !== 'string' && ok(l) && arrives(l)); return others.length ? others[fnv1a32(`${getActiveRng()?.seed ?? ''}:${poolId}`) % others.length] : null; }
       if (!cleanOnly && (first == null || ok(first) || twinAdmitted(first))) return first;
-      const clean = p.filter((l) => ok(l) || twinAdmitted(l));
+      const clean = p.filter((l) => (ok(l) || twinAdmitted(l)) && arrives(l));
       return clean.length ? pickRandom(clean) : null;
     },
     facts, poolId, key: `${getActiveRng()?.seed ?? ''}::${poolId}`, surface: 'overview', drawKind: 'R', crisisScoped: scoped, // R-AT (CENSUS-1i unit 5): the settlement's identity
   }).line;
 }
+
+/** The lines of the arrival scene that show a ware as it is brought in, and the ware. @type {ReadonlyArray<readonly [RegExp, string]>} */
+const UNLOADED = Object.freeze([[/\b(?:slabs|bars) of salt\b/i, 'salt'], [/\bbarrel thuds down from a cart\b/i, 'ale']]);
 
 /** @param {Readonly<Record<string, unknown>>} table @param {unknown} pool @returns {string | undefined} */
 const keyOfPool = (table, pool) => Object.keys(table).find((k) => table[k] === pool);
@@ -262,6 +268,8 @@ export function composeArrivalScene(settlement) {
     .filter((n) => !ABSENT_PREFIXES.some((prefix) => n.startsWith(prefix)));
   const magicReal = resolveGenerationWorldLaw(null, config)?.magicEnabled === true;
   /** @type {object | undefined} */ let held;
+  /** The wares the maker took off the imports. */
+  const struck = () => struckLines(config, settlement.economicState?.primaryImports).filter(({ side }) => side !== 'exports').flatMap(({ wares }) => wares);
   const facts = () => (held ??= factsOf(settlement)); // CENSUS-1f: read once, only when a drawn line declares
   const sensesScoped = new Set(ARRIVAL_CRISIS_SCOPED.ARRIVAL_SENSES);
 
@@ -307,7 +315,7 @@ export function composeArrivalScene(settlement) {
    * @param {ReadonlyArray<import('../../data/arrivalProse.js').ArrivalLine>} pool
    */
   const agreeingLine = (pool, /** @type {string} */ poolId, /** @type {boolean} */ scoped) => {
-    const line = drawAdmitted(pool, { poolId, scoped, facts, speaks: (l) => speaks(textOf(l)(name)) });
+    const line = drawAdmitted(pool, { poolId, scoped, facts, speaks: (l) => speaks(textOf(l)(name)), arrives: (l) => !UNLOADED.some(([re, ware]) => re.test(textOf(l)(name)) && struck().includes(ware)) });
     return line == null ? null : textOf(line)(name);
   };
   // SIGHT: a landmark the native institutions imply, else the culture's built detail.
@@ -365,3 +373,5 @@ export function composeArrivalScene(settlement) {
 
   return [hook, sight, senseLine, peopleLine, closingLine].filter(Boolean).join(' ');
 }
+import { struckLines } from '../../domain/supply/goodsTownInputs.js'; // what the maker took off the imports; at the end, so no cited line moves
+import { fnv1a32 } from '../../kernel/proseHash.js';

@@ -18,7 +18,7 @@ import { useEntityFocus } from '../../dossier/useEntityFocus.js';
 import { LOOK_LINK_STYLE } from '../../../design/organic/lookLink.js';
 import { personCardId } from '../../../domain/voices/cardIds.js';
 import { entityAnchor, entityIdFor } from '../../../domain/dossier/entityLinks.js';
-import { houseNameShownIn } from '../../../domain/display/churchLinesElsewhere.js';
+import { houseNameShownIn } from '../../../domain/display/churchLinesElsewhere.js'; import { npcOnImportsOf } from '../../../domain/display/npcInteriorityRead.js';
 import { tieKindShown } from '../../../domain/relationships/cardTies.js';
 import { slugify } from '../../../kernel/slugify.js';
 import { durableIdOf, groupsOf, personOf, uniqueIndexOf } from './peopleView.js';
@@ -128,7 +128,8 @@ export function Person({ npc, settlement, town, reader, placeNames, canAuthorNpc
   const address = cardPartAddress('npc', npc);
   const stands = useFieldStands();
   const editable = pageStands || (typeof npc.activeConstraint === 'string' && !!npc.activeConstraint); // TOWN PAGES 4: where the door stands every card asks the quill
-  const constrained = npc.activeConstraint && stands(address, ['activeConstraint']);
+  const onImports = npcOnImportsOf(settlement, npc); // with no good that nothing brings in any more
+  const constrained = onImports.activeConstraint && stands(address, ['activeConstraint']);
   const summary = (
     <>
       <p className="lk-entry__lead lk-people-line">
@@ -184,8 +185,8 @@ export function Person({ npc, settlement, town, reader, placeNames, canAuthorNpc
               {t.withId ? <EntityLink id={t.withId} type="npc" fallback={t.withName} style={LOOK_LINK_STYLE} /> : t.withName}{t.kind ? ` holds a tie to them: ${tieKindShown(t.kind)}` : ' holds a tie to them'}
             </p>
           )))}</div>}
-          {npc.structuralPosition && <p className="lk-entry__line lk-people-sentence"><PeopleMentions text={npc.structuralPosition} selfId={selfId} /></p>}
-          {constrained && <Line label="Constraint"><FieldWords part={address} field={['activeConstraint']}><PeopleMentions text={npc.activeConstraint} selfId={selfId} /></FieldWords></Line>}
+          {onImports.structuralPosition && <p className="lk-entry__line lk-people-sentence"><PeopleMentions text={onImports.structuralPosition} selfId={selfId} /></p>}
+          {constrained && <Line label="Constraint"><FieldWords part={address} field={['activeConstraint']}><PeopleMentions text={onImports.activeConstraint} selfId={selfId} /></FieldWords></Line>}
           {c.wants.length > 0 && (
             <Line label="Wants">{c.wants.map((want, i) => <Fragment key={`${want}-${i}`}>{i > 0 ? ' · ' : ''}<PeopleProse text={want} selfId={selfId} /></Fragment>)}</Line>
           )}
