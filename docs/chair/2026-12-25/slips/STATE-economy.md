@@ -2,7 +2,7 @@
 
 Lane: lane/slips-economy-2026-12-25, cut from lane/join-7-2026-12-25 at 83a364e4.
 The work: the 74 pairs of docs/chair/2026-12-25/slips/economy.md. No pull request, by the order.
-The joined copy is merged in at 148fa09c, which holds import-cures (45e8538559), and twice more since: d62a5540 and 3d721b8a. A second round followed, on dbfc1785 and then d969a7d9 (below); the last run stands on that one.
+The joined copy is merged in at 148fa09c, which holds import-cures (45e8538559), and twice more since: d62a5540 and 3d721b8a. A second round followed, on dbfc1785, d969a7d9 and 8bc7919b (below); the last run stands on that one.
 
 ## What stands
 An answer to each of the 74 numbers, below: cured, or left with its reason (13, 92, 140, 271, and a part of 60 and of 226). No draw was added, moved or taken away: the same seed gives the same people, institutions,
@@ -71,8 +71,8 @@ New files:
 - 297: cured. Where the seams are worked out the charcoal burner makes charcoal. chainWorkers.js.
 
 ## Second round
-Asked by the chair after two readers had read the lane. The joined copy is merged in first, at dbfc1785, and again at
-d969a7d9, which is where it still stood at the end.
+Asked by the chair after two readers had read the lane. The joined copy is merged in first, at dbfc1785, again at
+d969a7d9, and a last time at 8bc7919b, with the list of who rules in.
 1. Cured. A ware whose noun is counted has too few of it. The number stands beside the noun (wareNames.js, wareIsCounted); wareNames.test.js walks every ware.
 2. Cured. One reader says how much of a worked-out ground magic gives back (magicReliance.js, groundHeldByMagic): the account of goods asks it, and so does
    the one reader of what a mine, a quarry or a peat cutter lacks (houseInputAtHand.js, diggingLackOf). Held whole: the chain is "Magically sustained" and
@@ -98,6 +98,9 @@ d969a7d9: what is red here is red there, with the same message, so the round add
 - tests/generators: tollNamePrintedEverywhere, selfVouchReceipt; tests/components: bar3ServicesRows, dailyLifePageEight; tests/pdf: tailExportsPdf2Batch2;
 - tests/property: generatorGoldenMaster, espionageDormancyFence; tests/ui: safetyReaderBytes;
 - tests/architecture/engineWorkerDomFree: it takes the word "document" in historyBesideItself.js for the browser's own.
+After the last merge the tests that came in with it, those of the coherence, display, facts, daily life and architecture folders, and the closed lists were run on
+the lane, 274 files, and each red file on the joined copy at 8bc7919b: the same names are red there, with the same messages. Four came in with that copy:
+tests/architecture/powerKindNameReads, tests/generators/tailNarrativeRows, tests/generators/troubleHooksPools, tests/domain/display/historyBesideItself.
 The build is made and the built site starts. The rider fence is green, and its number has not moved.
 
 ## Every new sentence, letter for letter (straight marks here, curly on the page)
