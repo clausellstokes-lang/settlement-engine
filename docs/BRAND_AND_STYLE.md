@@ -49,7 +49,16 @@ Part one, the look:
 [11 Every reader](#11-every-reader) ·
 [12 Where it lives, and the list before a page goes out](#12-where-it-lives-and-the-list-before-a-page-goes-out)
 
-Part two: [the voice](#part-two-the-voice)
+Part two, the voice:
+[13 How the site speaks](#13-how-the-site-speaks) ·
+[14 What a page may say](#14-what-a-page-may-say) ·
+[15 How a sentence is made](#15-how-a-sentence-is-made) ·
+[16 One word for one thing](#16-one-word-for-one-thing) ·
+[17 Texts by place](#17-texts-by-place) ·
+[18 Spelling, signs, figures and dates](#18-spelling-signs-figures-and-dates) ·
+[19 What is never written](#19-what-is-never-written) ·
+[20 A settlement's own text](#20-a-settlements-own-text) ·
+[21 Where the words live, who guards them, and the list before they go out](#21-where-the-words-live-who-guards-them-and-the-list-before-they-go-out)
 
 ---
 
@@ -1483,4 +1492,341 @@ Words
 
 # Part two: the voice
 
-The rules for words stand in [`VOICE_AND_TONE.md`](./VOICE_AND_TONE.md).
+Part two is about words: what a page says, how a sentence is made, and which word is used for which thing.
+Every example is a line that the site prints. The file beside it says where the line stands, and
+`tests/docs/brandAndStyle.test.js` looks it up there. When a line changes, change it here in the same commit.
+
+## 13 How the site speaks
+
+### Who reads
+
+A game master, often in a hurry, sometimes with the players already at the table. Some have never run a game. Some
+read English as their second language. So the words are the usual ones, the sentences are short, and what they say is
+clear the first time.
+
+### Three voices
+
+| Voice | Where it speaks | How it sounds |
+|---|---|---|
+| The page | Everywhere you do something: Forge, the Library, the Gallery, the Compendium, the Account, and every page that changes a settlement | Plain. It names a thing, says how it stands, and offers what can be done next. |
+| The welcome | The home page and Pricing | It invites, by showing something out of a settlement. It says what you get and what it costs. It does not praise itself. |
+| The settlement | Whatever is told of a place: the dossier, the rumours, the arrival scene | Someone who knows the place tells you about it: who, what, where, and why. |
+
+| The site says | Voice | File |
+|---|---|---|
+| "No crisis at present." | The page | `src/copy/townPages.js` |
+| "Choose a name from the list." | The page | `src/copy/townPages.js` |
+| "Each comes with its economy, its people and the quarrel it is having this week." | The welcome | `src/copy/landing.js` |
+| "Free. No account needed." | The welcome | `src/copy/landing.js` |
+| "{settlement} has {institution} because of the {resource} all around it." | The settlement | `src/data/dossierStateProse/general.generated.js` |
+| "Storerooms are fuller than their owners admit, and purses are emptier" | The settlement | `src/data/readyLines/tensions.js` |
+
+The three are never mixed in one sentence. A button in a dossier is still the page. A line about a town on the home
+page is still the town.
+
+Two places go their own way. The Guide tells you how to do a task, one step after another. "Who we are" is one person's
+own account in the first person, and nobody changes it but the person who wrote it.
+
+### In all three
+
+- It is true: of this page, of this settlement, for this reader, now.
+- It is as short as it can be and still be clear.
+- It is said once.
+- It uses the word that a person would use when talking.
+- It leaves the reader to decide what to feel.
+
+## 14 What a page may say
+
+A page where you do something has six kinds of words. What is none of the six comes out.
+
+| Kind | What it does | The site says | File |
+|---|---|---|---|
+| A name | Says what a thing is | "Trade route" | `src/copy/townPages.js` |
+| An act | Says what a press does | "Take a snapshot" | `src/copy/versions.js` |
+| How it stands | Says what is so at this moment | "Your shared page is up to date." | `src/copy/sharing.js` |
+| What went wrong | Says what did not happen, then what to do | "Your reply was not sent. Try again." | `src/copy/en.js` |
+| What you can count on | One fact about what is kept, hidden or charged | "Credits bought in a pack do not expire." | `src/copy/pricingPage.js` |
+| A reason | One sentence beside something that is asked of you | "Answer your recovery question to confirm this account is yours." | `src/copy/en.js` |
+
+Beside the six:
+
+- **An instruction** stands in the Guide, or in the note behind a "?". A page that changes a settlement may have one line
+  of it, under the title, where a reader could not know what to press: "Press a name to add or remove it."
+- **An invitation** stands on the home page and on Pricing. No other page asks a reader to buy, to subscribe or to try
+  something. Nothing breaks into a task to sell, and nobody is asked for money before they have used the thing.
+- **A title** does not come back in the line under it, nor a picture in its caption.
+- **No sentence is about the page**: what it holds, how it is laid out, how to read it.
+- **A line that would be true on every page** stands on none.
+- **Where there is nothing to say**, nothing is said. An empty place is not filled with words.
+
+## 15 How a sentence is made
+
+| Do | Not |
+|---|---|
+| Put the thing first, then what it does. | A condition, a reason or a mood at the front. |
+| Give each sentence one idea. Past about 25 words, make two. | Two ideas held together by a dash or a semicolon. |
+| Keep a paragraph to one, two or three sentences. | A block that has to be worked through. |
+| Say what is. | Say what it is not, and then what it is. |
+| Write in the present. | "Will", for what happens at once. |
+| Call the reader "you". | "Users", "the user", "one". |
+| Name a control by the word that is on it: press "Save". | "This button", "the option above", "click here". |
+| Write "press". It is true of a mouse, a finger and a key. | "Click", "tap", "hit". |
+| Leave out who did it where that does not matter: "Your reply was not sent." | "We could not send your reply." |
+| Shorten as in speech: "When you’re done". Where something is refused, write it out: "cannot". | "Can’t" in a refusal. |
+| Let long and short sentences follow the matter. | Three short ones in a row, for effect. |
+| Stop when it has been said. | A last line that sums up, comforts or jokes. |
+
+Words that are left out: please, sorry, oops, just, simply, easily, of course, as you can see.
+
+"We", "us" and "our" do not stand where the site speaks of itself. The few lines that keep one are listed in
+`tests/lint/appVoice.register.json`, each with its reason, and the list only gets shorter.
+
+## 16 One word for one thing
+
+The same thing has the same name on every page, in the Guide, in the mails and in the print. The third column holds the
+words that turn up in drafts.
+
+### Settlements
+
+| The thing | The word | Not |
+|---|---|---|
+| What the site makes | settlement | world, place, map, project. "Town" is a size. |
+| To make one | forge | generate, create, build |
+| To have a part made again | regenerate | reroll, reforge, refresh |
+| Its pages, together | dossier | report, sheet, file |
+| One that is not saved | draft | temporary settlement |
+| One that is | saved settlement | save, slot |
+| How big it is | size: thorpe, hamlet, village, town, city, metropolis | tier, level, scale |
+| A trouble that lies on it | crisis | stress, stressor, disaster |
+| A house, a guild, a temple, a watch | institution | building, facility |
+| A group that has a say in it | power | faction |
+| A person in it | NPC | character |
+| Someone's standing against another | against | vs, versus |
+| What goes in and what goes out | imports, exports | inflow, outflow |
+| What comes out of the ground, the woods and the water | resource | raw material |
+| What must stand in it, and what must not | forced, excluded | required, banned |
+
+### Acts
+
+| The thing | The word | Not |
+|---|---|---|
+| To go into a settlement | Visit | View, Load |
+| To keep a change | Save | Submit, Apply, Confirm |
+| To take a part out of a settlement | Remove | Delete |
+| To end something for good | Delete, in red | Erase, Clear, Destroy |
+| To let go of what is not saved | Discard, in red | Abandon, Reset |
+| To take the last change back, and to make it again | Undo, Redo | Revert |
+| To keep a settlement as it stands now | Take a snapshot | Back up |
+| To go back to one | Restore | Roll back |
+| To bring in a settlement that somebody else shares | Import | Fork, Clone |
+| To look at your own page as others see it | Preview as reader | Public view |
+| To come in and to go out | Sign in, Sign out | Log in, Log out |
+| To put a setting on or off | On, Off | Enable, Disable |
+
+### Places and people
+
+| The thing | The word | Not |
+|---|---|---|
+| Where your settlements are | Library | My settlements, Dashboard |
+| Where other people's are | Gallery | Community, Marketplace |
+| The book of everything a settlement can hold | Compendium | Wiki, Encyclopedia |
+| How a thing is done | Guide | Help centre, Docs, Tutorial |
+| Where to write when something is wrong | Support | Customer service, Help desk |
+| The one who runs the game | DM. "Game master" where a page speaks to people who are new here | GM, referee, storyteller |
+| Those who play | the players. In a settlement's own story, the party | PCs, users |
+| What a person pays for | plan: Wanderer, Cartographer. A Founder has a chair | tier, package, seat |
+| What pays for narration | credits | tokens, coins |
+| Prose that an AI writes for a settlement | narration | AI content, enhancement |
+| The AI that answers questions about a settlement | the Surveyor | assistant, bot |
+| The map that settlements share | Realm | world, campaign |
+| What is not open yet | Available at launch, or under development | Coming soon, Beta |
+
+The names of the site's places, of the plans and of the Surveyor have a capital wherever they stand. The names of
+things in a settlement have none: institution, power, crisis.
+
+## 17 Texts by place
+
+| Place | Rule |
+|---|---|
+| Title of a page | The name that the menu gives it, one to three words. |
+| Name of a section | What is in it. Neither a sentence nor a question. It is clear without the text under it, and no word in it is cut short. |
+| Button | The act, one to three words, the verb first; a fourth where the object has to be named. Where several stand in a row, each says what it is for: "Visit" and the settlement's name. |
+| Label and value | Joined by a colon: "Price: double". |
+| Name of a field | One or two words over the field. What the field asks for is never only the pale text inside it, since that is gone at the first letter. |
+| Note at a field | What the entry must meet, before it is wrong. |
+| A wait | The step that is running, and "…". No word on how long it takes. |
+| Something failed | What did not happen, then the one thing to do. The code, if there is one, goes to the console. |
+| Something is refused | What cannot be done, and the way out. |
+| An empty page | What belongs there, and the act that puts it there, if there is one. |
+| Something worked | The result. Then nothing more. |
+| A question before a loss | It names what will be gone. The answers are acts, and the red one is the loss. "Yes" and "No" stand only right under the question that they answer. |
+| Signing in | One line on what an account is for. |
+| The note behind a "?" | Two sentences at most, on the matter and not on the page. |
+| Compendium entry | What the thing is, wherever it stands, and what a settlement needs to have it. |
+| Guide | The heading is the task and begins with a verb. The steps are numbered, one press to a step, eight to fifteen words, and name each control by the words on it. "If" stands only where something can go wrong. |
+| A list of named things | In groups, the groups A to Z and the names in each A to Z. What fits nowhere stands last. |
+| A list of changes | The newest first, each with its date, one plain sentence for each. |
+| Mail | The subject says what has happened or what will. The first line is the matter itself. One matter to a mail. |
+| Browser tab | The section, then the page, then the site, with a middle dot between them. |
+| Description of a picture | What is to be seen. Empty for a picture that is only there to be looked at. |
+| Print | The words of the page. |
+
+| The site says | Place | File |
+|---|---|---|
+| "What changes" | Name of a section | `src/copy/townPages.js` |
+| "Change trade goods" | Button | `src/copy/townPages.js` |
+| "Visit {name}" | Button, one of several | `src/copy/landing.js` |
+| "Terrain" | Name of a field | `src/copy/townPages.js` |
+| "At least eight characters." | Note at a field | `src/copy/en.js` |
+| "Taking a snapshot…" | A wait | `src/copy/versions.js` |
+| "The preview did not open. Try again." | Something failed | `src/copy/versions.js` |
+| "The Library is full. Delete a saved settlement, then save again." | Something is refused | `src/copy/en.js` |
+| "That comment cannot be posted. If this is wrong, write to Support." | Something is refused | `src/copy/en.js` |
+| "No versions yet." | An empty page | `src/copy/versions.js` |
+| "Your shared page is up to date." | Something worked | `src/copy/sharing.js` |
+| "This cannot be undone." | A question before a loss | `src/copy/en.js` |
+| "A free account saves your settlements and opens every size." | Signing in | `src/copy/en.js` |
+| "Your credits are low" | Subject of a mail | `src/lib/emailTemplates.js` |
+| "SettlementForge: living settlements for game masters" | Description of a picture | `src/lib/seo.js` |
+
+## 18 Spelling, signs, figures and dates
+
+| What | Rule |
+|---|---|
+| Spelling | British, with -ize: colour, defence, grey, neighbour, traveller, organize, recognize. A key in the code keeps the spelling that it has; the page prints the British one. |
+| Capitals | The first word and names, in a heading and on a button as in a sentence. No word is in capitals for weight. A label in small capitals is typed in ordinary letters; the style sheet does the rest. |
+| Full stop | After a sentence. None after a name, a button, a heading, or a row that is no sentence. |
+| Exclamation mark | None. |
+| Dash | No long dash. A short one stands only between two figures: 75–400. |
+| Colon | Between a name and its value, and before a list. |
+| Semicolon | Rare. Mostly it should be a full stop. |
+| Brackets | For what a reader may skip. Never for a rule or a price. |
+| Quotation marks and apostrophes | Curly: “ ” and ’. A control named in a sentence stands in them, and so does what somebody in a settlement says. |
+| "…" | Only for a wait. |
+| "and" | Written out. "&" stands in no sentence. |
+| Figures | In figures wherever the reader counts, compares or pays: 3 settlements, 14 days. In a settlement's own text a number is a word. |
+| Thousands | With a comma: 2,500. |
+| Money | The sign, the figure, then the time in words: $5.99 a month. The sum that will be charged is the largest figure, and stands beside the control that buys. |
+| Dates | 21 March 2027. In a narrow list the month may be cut to three letters. |
+| Short forms | DM, NPC, PDF and AI. Every other one is written out. |
+
+## 19 What is never written
+
+| Not | Why |
+|---|---|
+| The machinery: engine, pipeline, generator, server, seed, token, cache, database | The reader forges a settlement. How it is done is the maker's business. The Privacy policy may name what the law wants named. |
+| A pledge: always, never, forever, guaranteed, we promise | What is so is said once, as a fact, and holds as long as it is so. |
+| Praise of the site: powerful, seamless, immersive, rich, unique | It cannot be checked, and every other site says it. |
+| Another product, by name or by a nod | The site speaks for itself. |
+| How long a wait will be | It is wrong for somebody. |
+| What the site is not | Say what it is. |
+| A text that an AI wrote, without a word on it | The page says so beside the text: "AI writes the narration. You can remove it." |
+| Hurry or fear: last chance, don’t miss | A reader who is pushed stops trusting the rest. |
+| Something the site cannot do today: a safety that is not proved, a control that is not there, a next step that cannot be taken now | The first reader who tries it stops believing the page. |
+| Blame: invalid, illegal, you failed | Say what the entry has to be. |
+| How a person looks, how old they are, how they talk, what they fidget with | That is for the DM to decide. |
+| Districts and taverns of a settlement, and how its streets lie | There is no map yet that would hold them. |
+| A real people, faith or country, a name out of a published setting, a slur | A settlement belongs to no world but the DM's. |
+
+### Turns that say little
+
+They read smoothly and leave nothing behind. Most come in when a draft is polished once too often.
+
+| The turn | What to do |
+|---|---|
+| Not only one thing, but another | Say the other. |
+| Three of everything | Name as many as there are. |
+| A question, and the answer to it | Say the answer. |
+| A colon that holds its breath: "The result:" | Say the result. |
+| A tail with "-ing" that explains the sentence before it | Cut it, or make it a sentence that adds a fact. |
+| A last line with a moral | Cut it. |
+| Every heading of a page built alike, every entry with one shape | Let the matter decide. |
+| "From cellars to rooftops" | Name the two things that matter, or one. |
+| Delve, tapestry, testament to, nestled, bustling, vibrant, in the heart of | Name what is there. |
+| Quietly, subtly, deeply, truly | Cut the word, and see that nothing is missing. |
+| "Some say", "it is whispered" | Say who says it, or say it as a fact. |
+
+## 20 A settlement's own text
+
+One reader sees one line of a kind. A DM who forges ten settlements sees ten. A line has to hold for both.
+
+- **It is true of this settlement.** A line speaks only of what stands there: the institutions it has, the crisis it is
+  in, the road that reaches it. How a line says what it needs before it may be drawn is in
+  [`content/SOP_POOLS_AND_CONDITIONS.md`](./content/SOP_POOLS_AND_CONDITIONS.md).
+- **It gives a DM something to use at the table**: a name, a place, a reason, somebody who wants something.
+- **It names things.** A barrel of salt, a bridge, a debt. Not a mood.
+- **It gives the reason, plainly**: "because".
+- **It stands in ordinary order.** Who, did what, then the rest.
+- **Lines of one kind differ** in how they begin, how long they are and how they end. A few have nothing clever in them.
+- **It speaks of prices only as the Services page does**, with the words of `src/domain/display/priceWords.js`.
+- **It gives no figure** that no page of the settlement holds.
+- **It says the same as every other page.** A fact is worked out in one place, and each page reads it there.
+- **What people say** is marked as what people say, and what is true stands under "DM truth".
+- **Narration tells the same settlement again.** It adds no fact, changes none, and can be taken off. It wears slate, a
+  colour that nothing else wears, so that a reader sees which text an AI wrote.
+- **Names are printed as the site prints them.** The settlement goes by its own name, an institution by the name in the
+  Compendium, a person by the whole name at first.
+
+| The site says | Why it holds | File |
+|---|---|---|
+| "Nobody wants to pay for guards until there's trouble." | A person's view, in a person's words. | `src/data/voices/saidLines.js` |
+| "The cats are fed at common expense, because of the rats." | A thing one can see, and its reason. | `src/data/readyLines/income.js` |
+| "Nothing big has ever happened here, as far as anyone knows" | Plain, where there is nothing to tell. | `src/generators/narrativeText.js` |
+| "{settlement} is closed because of the sickness, and the guards turn back travellers and traders." | What the party meets at the gate, and why. | `src/data/dossierStateProse/defense.generated.js` |
+
+## 21 Where the words live, who guards them, and the list before they go out
+
+### Where they live
+
+| Words | File |
+|---|---|
+| Most pages: messages, errors, signing in, the Account, the Library, the Gallery | `src/copy/en.js` |
+| The home page | `src/copy/landing.js` |
+| Pricing | `src/copy/pricingPage.js` |
+| The pages that change a settlement | `src/copy/townPages.js` and `src/copy/townFit.js` |
+| Sharing | `src/copy/sharing.js` and `src/copy/shareSettings.js` |
+| Versions, and Undo | `src/copy/versions.js` and `src/copy/undo.js` |
+| Private messages | `src/copy/privateMessages.js` |
+| The foot of every page | `src/copy/footer.js` |
+| The mails | `src/lib/emailTemplates.js` |
+| The Guide | `src/components/HowToUse.jsx` |
+| Terms, Privacy, Refunds | `src/components/legal/` |
+| How a stored name is printed | `src/domain/display/printedNames.js` and the files beside it |
+| A settlement's lines | `docs/content/RECEIPT_POOLS_DOSSIER_STATE.md`, `src/data/` and `src/generators/` |
+
+A file whose name ends in `.generated.js` is made by a script from its source. Change the source.
+
+### Words that are held
+
+These are read by the owner of the site before they change, even by a comma: prices, plans and what they hold; the
+legal pages; what a shared page shows and hides; signing in, passwords and the end of an account; what is recorded
+about a reader, and how to stop it.
+
+### What a machine checks
+
+| It holds | Test |
+|---|---|
+| No long dash and no exclamation mark; no rulebook's own terms | `tests/copy/voiceMechanics.test.js` |
+| No key, code or placeholder on a page | `tests/copy/proseLeak.test.js` |
+| No machinery, no forecast of a wait, no "we", no old word for a new one | `tests/lint/appVoice.walker.test.js` |
+| One spelling for each word | `tests/lint/oneSpelling.walker.test.js` |
+| British names, services, contacts and labels | `tests/copy/houseNamesBritish.test.js`, `tests/copy/serviceNamesBritish.test.jsx`, `tests/copy/contactDescBritish.test.js`, `tests/copy/siteLabelsBritish.test.js` |
+| One address for Support | `tests/copy/oneSupportAddress.test.js` |
+| No word in green | `tests/lint/noGreenWords.test.js` |
+| A settlement's line speaks of nothing that may not be there | `tests/lint/presumedThings.walker.test.js` |
+| The Guide names each control by the words on it | `tests/components/doorsGuideHowToUse.test.jsx` |
+| Every example in this part stands in its file | `tests/docs/brandAndStyle.test.js` |
+
+What no machine checks: whether it is true, whether it is needed, and whether it is clear.
+
+### Before words go out
+
+- [ ] Each sentence is one of the six kinds, or stands where an instruction or an invitation may stand.
+- [ ] It is true for everyone who can see it: signed in or not, with each plan, on a phone.
+- [ ] Nothing on the page says it already.
+- [ ] The word for each thing is the one in chapter 16.
+- [ ] A control is named by the words that are on it today.
+- [ ] A failure says what did not happen, and what to do.
+- [ ] Read aloud once. Where the voice trips, the sentence is wrong.
+- [ ] Shown to someone who has not seen the page. What they ask is what is missing.
+- [ ] A held word has been read by the owner.

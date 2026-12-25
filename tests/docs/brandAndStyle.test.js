@@ -5,11 +5,12 @@
  * this test reads the tables and looks every value up where the code holds it. A value that moves in the code turns
  * this red until the guide says the same, and the other way round. A token that the guide does not name turns it red too.
  *
- * Four kinds of table are read, by the words at their heads:
+ * Five kinds of table are read, by the words at their heads:
  *   "Name in the code | Value"      a custom property or a constant, and its value; "Between" beside it, in px
  *   "Text | On | Contrast"          two names, and the WCAG ratio, rounded down to two places
  *   "What | Value | Rule | File"    a selector with its declarations (a style sheet), or the words as the file holds them
  *   "File | Size"                   a picture, and its pixels
+ *   "The site says | File"          a line that a reader meets, letter for letter as the file holds it
  * Beside them, every path the guide names has to exist.
  */
 import { existsSync, readFileSync, statSync } from 'node:fs';
@@ -240,12 +241,23 @@ describe('docs/BRAND_AND_STYLE.md says what the code holds', () => {
     expect(loose).toEqual([]);
   });
 
+  it('gives as an example only what the site says, in the file it names', () => {
+    const rows = rowsWith('The site says', 'File');
+    expect(rows.length).toBeGreaterThan(25);
+    const plain = (s) => oneLine(s
+      .replace(/\\u([0-9a-f]{4})/gi, (_, hex) => String.fromCharCode(parseInt(hex, 16)))
+      .replace(/\\(['"])/g, '$1')
+      .replace(/&(rsquo|ldquo|rdquo|hellip);/g, (_, name) => ({ rsquo: '\u2019', ldquo: '\u201c', rdquo: '\u201d', hellip: '\u2026' })[name]));
+    const wrong = rows.filter((row) => !plain(read(ticked(row.File)[0])).includes(plain(row['The site says'].replace(/^"|"$/g, ''))));
+    expect(wrong.map((row) => `${row['The site says']} | ${row.File}`)).toEqual([]);
+  });
+
   it('is written as the site is: no long dash, British spelling', () => {
-    // Part one only: the part on words may have to show a wrong spelling.
-    const [look, voice] = guide.split('\n# Part two');
-    expect(voice).toBeTruthy();
-    expect(look.match(/[\u2013\u2014]/g)).toBeNull();
-    const words = look.replace(/```[\s\S]*?```/g, ' ').replace(/`[^`]*`/g, ' ');
+    expect(guide).toContain('\n# Part two');
+    expect(guide.match(/\u2014/g)).toBeNull();
+    // A short dash stands between two figures and nowhere else.
+    expect(guide.replace(/\d\u2013\d/g, ' ').match(/\u2013/g)).toBeNull();
+    const words = guide.replace(/```[\s\S]*?```/g, ' ').replace(/`[^`]*`/g, ' ');
     expect(words.match(/\b(colors?|colored|gray|center(ed)?|organis\w+|recognis\w+)\b/gi)).toBeNull();
   });
 });
