@@ -29,7 +29,8 @@ import { SPILL_KEY, clearSpill } from '../../src/lib/analyticsQueueState.js';
 // THE BOOKMARK'S TWO SWITCHES (EDIT PAGE 6, (A); config/bookmarkLines.js, closed for release): OPENED here, so that every case
 // below holds the lines as before; both branches of each switch are held in tests/ui/bookmarkLinesSwitch.test.jsx.
 const BL = vi.hoisted(() => ({ canonize: true, fullEditor: true }));
-vi.mock('../../src/config/bookmarkLines.js', () => ({
+vi.mock('../../src/config/bookmarkLines.js', async (original) => ({
+  exportLineShown: (await original()).exportLineShown, // the export's line keeps its own rule: launch alone brings it
   get CANONIZE_LINE_SHOWN() { return BL.canonize; }, get FULL_EDITOR_LINE_SHOWN() { return BL.fullEditor; },
 }));
 vi.mock('../../src/lib/supabase.js', async () => (await import('./lookPatternGuard.js')).supabaseStub());
@@ -159,9 +160,11 @@ const goneOf = (r) => {
  * export's launch teaser) and, while purchases are not switched on, "Narrate with AI". Each returns by itself when the switch turns on.
  * RE-AIMED, row by row, from "the box draws every live row" (old) to this (new): the live rows are still read, whole; the box's are
  * held equal to them less exactly these.
+ * RE-AIMED 2026-12-25 (the owner: "the export dossier needs to be hidden from all bookmarks"): "Export dossier" waits for purchases for every reader, the staff
+ * included, whose line stood before.
  * @param {{ purchases: boolean }} k  the kind
  */
-const shownNow = (k) => (r) => r.state !== 'At launch' && !(r.words === 'Narrate with AI' && !k.purchases);
+const shownNow = (k) => (r) => r.state !== 'At launch' && !((r.words === 'Narrate with AI' || r.words === 'Export dossier') && !k.purchases);
 
 beforeAll(async () => { shim(); await loadPart(); });
 afterEach(() => { cleanup(); vi.unstubAllEnvs(); });

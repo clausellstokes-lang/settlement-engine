@@ -13,6 +13,7 @@
  * (5) WHAT A CONTROL OPENS FROM THE BOX stands in the box: the export's choices unfold under their press, their answers apart.
  */
 import { test, expect } from '@playwright/test';
+import { showExportLine } from './support/exportLine.js';
 import { BUY_THIS_DOSSIER_ON } from '../src/config/buyThisDossier.js';
 
 const AUTH = (o) => ({
@@ -110,6 +111,9 @@ test.describe('A MADE DRAFT\'S ACTIONS ARE THE BOOKMARKS\' ACTIONS', () => {
   // RE-AIMED: OLD the sheet a dialog over the page and the site's chrome; NEW a part of the page where its press stands, no dialog
   // (POP-UPS 7, unit (5), cff58ef4da: the sign-in is the one pop-up kept), its title marked, its answers apart and each reached.
   test('(5) at 1,440 the export\'s choices, opened from the box, unfold in the box under their press', async ({ page }) => {
+    // RE-AIMED 2026-12-25 (the owner: "the export dossier needs to be hidden from all bookmarks"): no bookmark draws the line before
+    // launch, for the staff either (the case below); what it opens stays proved, the rule struck in this browser alone.
+    await showExportLine(page);
     await madeDraft(page, DESK, STAFF);
     const box = page.locator('aside.lk-dr');
     const press = box.locator('.lk-dr__actions').getByRole('button', { name: /^Export dossier$/ });
@@ -132,6 +136,15 @@ test.describe('A MADE DRAFT\'S ACTIONS ARE THE BOOKMARKS\' ACTIONS', () => {
     await expect(part).toHaveCount(0);
     await expect(press, 'its press stands').toBeVisible();
   });
+
+  for (const [who, auth] of [['a free maker', FREE], ['a staff account', STAFF]]) {
+    test(`before launch no "Export dossier" in the box at 1,440: ${who} (the owner's order of 2026-12-25)`, async ({ page }) => {
+      await madeDraft(page, DESK, auth);
+      const actions = page.locator('aside.lk-dr .lk-dr__actions');
+      await expect(actions.getByRole('button', { name: /^Save/ }), 'positive control: the box\'s lines are drawn').toBeVisible();
+      await expect(actions.getByRole('button', { name: /Export/ })).toHaveCount(0);
+    });
+  }
 
   // ADDED BY THE CHAIR (T-38 point 3): at a phone's width each control is reached in the frame's phone form, folded and open.
   // RE-AIMED: at a phone's width no "Export dossier", for a staff account either (the owner's order of 2026-12-21, 0b580a3403)
