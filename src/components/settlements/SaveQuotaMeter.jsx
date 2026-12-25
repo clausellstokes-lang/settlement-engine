@@ -114,9 +114,9 @@ export default function SaveQuotaMeter({ tier, used, max, onUpgrade, planUnread 
             width: `${Math.min(100, max > 0 ? (used / max) * 100 : 0)}%`, height: '100%',
             // At-cap rides a second visual channel beyond the red/gold hue swap:
             // a diagonal hatch + high-contrast inset border so a near-full gold
-            // fill and the at-cap fill are distinguishable without color alone.
+            // fill and the at-cap fill are distinguishable without color alone. The hatch is the site's one red over the bar's own ground.
             background: used >= max
-              ? `repeating-linear-gradient(45deg, ${swatch['#8B1A1A']}, ${swatch['#8B1A1A']} 4px, ${swatch.danger} 4px, ${swatch.danger} 8px)`
+              ? `repeating-linear-gradient(45deg, ${swatch.danger}, ${swatch.danger} 4px, ${swatch['#E8D9B0']} 4px, ${swatch['#E8D9B0']} 6px)`
               : GOLD,
             boxShadow: used >= max ? `inset 0 0 0 1px ${INK}` : 'none',
             transition: 'width 200ms',

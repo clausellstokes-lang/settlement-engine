@@ -270,9 +270,9 @@ export const landing = {
     body: 'With Cartographer, import into your Library a settlement whose maker allows it.',
     // ⛔ The section ask ('Browse the gallery') is DELETED with the other two. The
     // gallery is still one click from this very section: every real published row
-    // in the strip carries its own 'Open' button (commons.open, below).
+    // in the strip carries its own 'Visit' button (commons.open, below).
     // The row's button names its row (the strict pass, unit A, row E7: up to six would read alike).
-    open: 'Open {name}',
+    open: 'Visit {name}', // the word of every door into a settlement (docs/BRAND_AND_STYLE.md, 16)
     // The Gallery's own like words (gallery/galleryUtils.js voteCountLabel): one word for one thing (row E5; "Like" for the
     // vote by the owner's word of 2026-12-16, GALLERY VISITOR 1 (44)).
     votes: '{n} likes',

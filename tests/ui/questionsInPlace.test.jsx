@@ -401,3 +401,20 @@ describe('the regenerate question is put away (cures 9 and 10)', () => {
     expect(h.onRegenerateAi).not.toHaveBeenCalled();
   });
 });
+
+describe('the ink of the act a question asks about (docs/BRAND_AND_STYLE.md, 6)', () => {
+  const inkOf = (name) => screen.getByRole('button', { name }).style.getPropertyValue('--blot-ink');
+  test('red is for what is lost for good; an act that can be taken back is brown, as "Cancel" beside it', async () => {
+    const { default: InPlaceQuestion } = await import('../../src/components/primitives/InPlaceQuestion.jsx');
+    await mount(<InPlaceQuestion title="Delete it?" confirmLabel="Delete" />);
+    expect(inkOf('Delete')).toBe('var(--oc-btn-blotred)');
+    cleanup();
+    await mount(<InPlaceQuestion title="Block Wren?" tone="plain" confirmLabel="Block" />);
+    expect(inkOf('Block')).toBe('var(--oc-btn-blotsepia)');
+    expect(inkOf('Block')).toBe(inkOf('Cancel'));
+  });
+  test('"Block" in a conversation asks without red', async () => {
+    const { readFileSync } = await import('node:fs');
+    expect(readFileSync('src/components/account/mail/MailConversation.jsx', 'utf8')).toMatch(/<InPlaceQuestion [^>]*tone="plain" \{\.\.\.blockWords/);
+  });
+});

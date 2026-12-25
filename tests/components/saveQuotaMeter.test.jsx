@@ -78,6 +78,15 @@ describe('SaveQuotaMeter — tier states', () => {
     expect(onUpgrade).toHaveBeenCalled();
   });
 
+  it('full → hatched in the one red of the site (docs/BRAND_AND_STYLE.md, 3), with the ink line round it', () => {
+    render(<SaveQuotaMeter tier="free" used={3} max={3} />);
+    const fill = /** @type {HTMLElement} */ (screen.getByTestId('quota-bar').firstChild);
+    const drawn = fill.getAttribute('style') || '';
+    expect(drawn).toContain('repeating-linear-gradient');
+    expect(drawn).toContain('rgb(139, 46, 46)');
+    expect(drawn).not.toContain('rgb(139, 26, 26)');
+  });
+
   it('premium → "Unlimited saved settlements", no meter, no upgrade CTA', () => {
     render(<SaveQuotaMeter tier="premium" used={12} max={Infinity} />);
     expect((screen.getByTestId('quota-label').textContent || '')).toMatch(/Unlimited saved settlements/i);

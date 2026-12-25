@@ -18,7 +18,8 @@ import '../../styles/inPlaceQuestion.css';
  * Pinned in tests/ui/questionsInPlace.test.jsx.
  *
  * @param {{ title: any, body?: any, cancelLabel?: string, confirmLabel?: string, tone?: string, confirmDisabled?: boolean,
- *   onCancel?: () => void, onConfirm?: () => void, restoreId?: string, tall?: boolean }} props `tall`: both answers a finger's height at every width (MESSAGES 2)
+ *   onCancel?: () => void, onConfirm?: () => void, restoreId?: string, tall?: boolean }} props `tone`: `danger`, red, for what is
+ *   lost for good; `plain`, brown, for an act that can be taken back; any other, gold. `tall`: both answers a finger's height at every width (MESSAGES 2)
  */
 // A QUESTION PUT AWAY UNANSWERED HANDS ON WHAT HELD THE MARK (POP-UPS 3, unit (a)): when another question takes its place (a
 // second Back while the first stands), the answer it took the mark from has left the page, so the new question would remember
@@ -26,6 +27,9 @@ import '../../styles/inPlaceQuestion.css';
 // the same turn, for the same line.
 /** @type {null | { restoreId?: string, el: HTMLElement }} */
 let handedOn = null;
+
+/** The other answer's ink, by the question's tone. @type {Record<string, 'danger' | 'secondary'>} */
+const ACT_OF = Object.freeze({ danger: 'danger', plain: 'secondary' });
 
 export default function InPlaceQuestion({
   title, body = null, cancelLabel = 'Cancel', confirmLabel = 'Confirm', tone = 'danger', confirmDisabled = false,
@@ -81,7 +85,7 @@ export default function InPlaceQuestion({
       {body && <p className="lk-question__body">{body}</p>}
       <div className="lk-question__answers">
         <Button ref={firstRef} variant="secondary" onClick={keep} style={height}>{cancelLabel}</Button>
-        <Button variant={tone === 'danger' ? 'danger' : 'primary'} onClick={go} disabled={confirmDisabled} style={height}>{confirmLabel}</Button>
+        <Button variant={ACT_OF[tone] ?? 'primary'} onClick={go} disabled={confirmDisabled} style={height}>{confirmLabel}</Button>
       </div>
     </div>
   );
