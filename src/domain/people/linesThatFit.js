@@ -27,6 +27,7 @@ import { GOAL_SECRET_REFUSAL_ROWS } from '../../data/people/goalSecretRefusals.j
 import { traitWords } from '../../data/people/traitWords.js';
 import { TITLE_LINE_DECLARATIONS, TITLE_SECRET_INSTEAD, TITLE_SECRETS } from '../../data/people/titleSecretsPresentations.js';
 import { hasCustomers, holdsPost, isOfWork, leastYearsOf, makesThings, sellsWares, servesOffice, workKnown, yearsBetween } from '../../data/people/workOf.js';
+import { titleWordKey } from '../../data/holderTitleForms.js';
 import { LINES_SAID_BEFORE } from '../../data/people/linesSaidBefore.js';
 import { boundReflexives, heldCardLine } from '../../data/people/personMention.js';
 import { tiePairPool } from '../../data/people/tiePairPool.js';
@@ -47,6 +48,8 @@ import { familyNameOf, headsOldFamily, rootsOf, secretIsPast } from '../voices/r
 /** @typedef {Record<string, any>} Rec */
 const list = (/** @type {unknown} */ v) => /** @type {Rec[]} */ (Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : []);
 const text = (/** @type {unknown} */ v) => (typeof v === 'string' ? v.trim() : '');
+/** The title of a person as a rule reads it: through the title door (`data/holderTitleForms.js`), never printed. */
+const titleKeyOf = (/** @type {Rec} */ c) => titleWordKey(text(c?.title));
 /** Where the card editor writes each line (`userEdits.js`). */
 const EDITED_AT = Object.freeze({
   hook: ['plotHooks'], secret: ['secret', 'secret.what', 'secret.stakes'], presentation: ['presentation', 'presentation.impression', 'presentation.behaviour'],
@@ -88,7 +91,7 @@ function readersOf(s) {
     everWed: (/** @type {Rec} */ c) => { const b = bonds.get(String(c?.id)); return b?.present?.kind === 'wed' || b?.past?.kind === 'late'; },
     bound: (/** @type {Rec} */ c) => Boolean(bonds.get(String(c?.id))?.present),
     /** born to their place: a lord, a lady, one who wears a crown, the head of an old family */
-    bornToIt: (/** @type {Rec} */ c) => headsOldFamily(c) || /^the (?:lord|lady|monarch)$/.test(text(c?.title)),
+    bornToIt: (/** @type {Rec} */ c) => headsOldFamily(c) || /^the (?:lord|lady|monarch)$/.test(titleKeyOf(c)),
     /** an office of the place, a post, the first of a power, or one of the first three of the power in the seat */
     inOffice: (/** @type {Rec} */ c) => servesOffice(c) || holdsPost(c) || rules(c) || memberships(c).some((m) => m.rank === 1 || (m.power === governing && typeof m.rank === 'number')),
     /** answers for public money or public orders */
@@ -249,10 +252,10 @@ const HOOK_ASKS = Object.freeze([
   [/whole business|the business was only ever lent/, (c, f) => hasCustomers(c) && !holdsPost(c) && !f.rules(c) && !f.bornToIt(c)],
   [/^A business rival has offered|^They can prove that prices|^A new trader keeps|^A competitor has not noticed|^For years their bookkeeper|^A rival has hired away|^A lender has bought the note on their shop|^A family they put out of business|^For a month a rival|^A hand they took on|old customer's will|^Two of their oldest customers|^The child of a rival|^They were paid in false coin|^They hold a pledge|^The family of a customer|^Their best customer|^A customer paid them|^A regular customer/, (c, f) => hasCustomers(c) && !f.bornToIt(c) && !f.rules(c)],
   // a tower's or a school's strongroom, a front, a punishment
-  [/^Someone got past the ward on their vaults/, (c) => /\b(?:tower|academy|college|mages|guild|archmage|chancellor)\b/i.test(`${text(c.title)} ${text(c.institution?.key)}`)],
-  [/^A measurement they have taken|^Each time they measure|^An instrument they built/, (c) => !/^the scroll scribe$/.test(text(c.title))],
-  [/one of their fronts by name/, (c) => isOfWork(c, 'gangs') || isOfWork(c, 'smuggling') || /network|guild.s master/.test(text(c.title))],
-  [/^Someone they once punished/, (c, f) => isOfWork(c, 'law') || isOfWork(c, 'gaol') || isOfWork(c, 'ruling') || COMMANDS.test(text(c.title)) || f.rules(c)],
+  [/^Someone got past the ward on their vaults/, (c) => /\b(?:tower|academy|college|mages|guild|archmage|chancellor)\b/i.test(`${titleKeyOf(c)} ${text(c.institution?.key)}`)],
+  [/^A measurement they have taken|^Each time they measure|^An instrument they built/, (c) => !/^the scroll scribe$/.test(titleKeyOf(c))],
+  [/one of their fronts by name/, (c) => isOfWork(c, 'gangs') || isOfWork(c, 'smuggling') || /network|guild.s master/.test(titleKeyOf(c))],
+  [/^Someone they once punished/, (c, f) => isOfWork(c, 'law') || isOfWork(c, 'gaol') || isOfWork(c, 'ruling') || COMMANDS.test(titleKeyOf(c)) || f.rules(c)],
   // a batch that made somebody sick: food, drink or a remedy, from one who sells it
   [/^A customer who fell sick/, (c, f) => hasCustomers(c) && !f.bornToIt(c) && !f.rules(c) && SELLS_WHAT_IS_TAKEN.test(text(c.title) || text(c.institution?.title))],
   // an office
@@ -572,7 +575,7 @@ function withRolesOfTheCulture(settlement) {
     let out = tie;
     for (const card of [people.get(String(tie?.from)), people.get(String(tie?.to))]) {
       const role = text(card?.role);
-      if (!/^the /.test(role) || !['description', 'tension'].some((k) => text(tie[k]).includes(role))) continue;
+      if (!/^the /.test(titleWordKey(role)) || !['description', 'tension'].some((k) => text(tie[k]).includes(role))) continue;
       const shown = titleShownIn(role, /** @type {any} */ (s), card?.gender);
       if (typeof shown !== 'string' || shown === role) continue;
       for (const k of ['description', 'tension']) {

@@ -61,6 +61,7 @@ Tests set to the new truth, each with its reason on the line:
 - tests/domain/rumors/rumourEdits.test.js: two rivals are rivals, not enemies, so the verdict on their bad blood is "Half right".
 - tests/generators/people/reflexiveSlot.test.js: the want of one who would serve the leaders of a power, as it is now said.
 - tests/lint/personMentionCase.walker.test.js: the "them" of sentence "never charges them for the answer" is classed by hand.
+- tests/domain/personRenameReachesSentences.test.js: the tie it renames says "envies ...'s friends" now, for nobody wants a post they could never hold.
 
 The ledgers docs/census/declarations/npcData.STRESS_ECONOMIC_EFFECTS.json and institutionDescVariants.INSTITUTION_DESC_VARIANTS.json
 hold the reworded lines letter for letter; no declaration in them moved. The compendium (generated) and the search say "Mentor and pupil"; the entry's address stands.
