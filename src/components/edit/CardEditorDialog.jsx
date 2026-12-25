@@ -216,7 +216,7 @@ export function faceCoverageReporter(declaration = null) {
           return (text) => faces.coverageAcross(text, wanted).uncovered;
         };
       })
-      .catch(() => { reporterForRole = null; });
+      .catch(() => { reporterForRole = null; facesRequested = null; });
   }
   return reporterForRole === null ? null : reporterForRole(roleOf(declaration));
 }

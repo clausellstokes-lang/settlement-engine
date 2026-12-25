@@ -1,0 +1,76 @@
+/**
+ * data/people/linesSaidBefore.js: THE LINES OF PEOPLE THAT WERE SAID ANEW, by what they said before, so that a settlement saved with
+ * the old words prints the new ones (`domain/people/linesThatFit.js`). For the lookup alone; what is printed is always the
+ * list's own line. Pure data.
+ */
+export const LINES_SAID_BEFORE = Object.freeze({
+  /** by a tie's kind: the numbers of the sentences (`desc`) and of what follows them (`tension`) that were worded anew
+   * @type {Readonly<Record<string, Readonly<{ desc?: ReadonlyArray<number>, tension?: ReadonlyArray<number> }>>>} */
+  ties: Object.freeze({
+    peer_rivalry: Object.freeze({ desc: Object.freeze([2, 8]), tension: Object.freeze([2, 7, 9]) }),
+    mutual_leverage: Object.freeze({ tension: Object.freeze([7]) }),
+    mentor_legacy: Object.freeze({ tension: Object.freeze([3, 4, 7]) }),
+    wary_alliance: Object.freeze({ tension: Object.freeze([2]) }),
+    old_debt: Object.freeze({ desc: Object.freeze([8]), tension: Object.freeze([8]) }),
+    family_complication: Object.freeze({ tension: Object.freeze([3]) }),
+    bitter_history: Object.freeze({ tension: Object.freeze([6]) }),
+  }),
+  /** a trade's secret, by its old words @type {Readonly<Record<string, string>>} */
+  secrets: Object.freeze({
+    'Thins the ale with water after it is sold by the barrel and charges the taverns for full strength': 'Thins the ale with water after it is sold by the barrel and charges for full strength',
+    'Owes the boats a month of fish and has told each one the others were paid first': 'Owes the boats for a month of fish and has told each one the others were paid first',
+  }),
+  /** the trade secrets that were given a condition of the place when this list was made @type {ReadonlyArray<string>} */
+  newlyDeclared: Object.freeze([
+    "Sells yesterday's fish as this morning's, washed and packed in fresh ice, and has made people sick more than once",
+    'Owes the boats for a month of fish and has told each one the others were paid first',
+  ]),
+  /** how a trade deals, by its old words @type {Readonly<Record<string, string>>} */
+  dealings: Object.freeze({
+    'Sells by the barrel to taverns and by the jug to anyone.': 'Sells by the barrel to anyone with a cellar and by the jug to anyone at all.',
+  }),
+  /** how a person looks at first, by its old words @type {Readonly<Record<string, string>>} */
+  looks: Object.freeze({
+    'A retired adventurer, loud and friendly, with stories ready for anyone who will listen.': 'A former adventurer, loud and friendly, with stories ready for anyone who will listen.',
+    'A retired adventurer, friendly and full of stories about the old days.': 'A former adventurer, friendly and full of stories.',
+    'Tired, after a long time in the job.': 'Tired, with more work than hours to do it in.',
+  }),
+  /** a place or a limit that names the guild, as it is said where no guild stands @type {Readonly<Record<string, string>>} */
+  withoutAGuild: Object.freeze({
+    'Runs one of the smaller houses in the guild.': 'Runs one of the smaller trading houses here.',
+    'Must deal with the guild on anything that touches prices or wages.': 'Must deal with the traders here on anything that touches prices or wages.',
+    "Must keep to the guild's rules on prices and hands, which the bigger houses mostly wrote.": 'Must keep to the common rules on prices and hands, which the bigger houses mostly wrote.',
+    'Must keep the smaller houses of the guild content.': 'Must keep the smaller trading houses content.',
+  }),
+  /** a want that names somebody: what stood before and after the name, and what stands there now @type {ReadonlyArray<readonly [string, string, string, string]>} */
+  wantsOfSomebody: Object.freeze([
+    ['Spend an evening with ', ' and talk over the work as they used to.', 'Spend an evening with ', ' and talk as they used to.'],
+    ['Make sure ', ' is not left behind by the changes in the work.', 'Make sure ', ' is not left behind as things change here.'],
+    ['Stay close to ', ' however the work and the years change them both.', 'Stay close to ', ' however the years change them both.'],
+    ['Be remembered alongside ', ' as one of the best at the work.', 'Be remembered alongside ', ', each to the credit of the other.'],
+  ]),
+  /** a want, by its old words @type {Readonly<Record<string, string>>} */
+  wants: Object.freeze({
+    "Carry the dragon's message to the person it named, and come back alive.": "Carry a message for a dragon to the person it named, and come back alive.",
+    "Collect the tribute the dragon demands before it comes to collect it itself.": "Collect the tribute a distant dragon demands before it comes for it itself.",
+    "Find the thing the dragon sent them to find, and tell no one why.": "Find the thing a dragon once sent them to look for, and tell no one why.",
+    "Learn where the dragon's old enemy is hiding, as they were told to.": "Learn where a dragon's old enemy is hiding, as the dragon told them to.",
+    "Keep the dragon's mark on them hidden from everyone here.": "Keep the mark a dragon once put on them hidden from everyone here.",
+    "Finish the dragon's errand and be rid of it.": "Finish the errand a dragon gave them and be rid of it.",
+    "Serve the great power well enough to earn its protection for life.": "Serve a great power well enough to earn its protection for life.",
+    "Find out why the dragon chose them out of everyone here.": "Find out why a dragon chose them out of everyone here.",
+    "Win the dragon's favour, and use it to change their own fortunes.": "Win a dragon's favour, and use it to change their own fortunes.",
+    "Bring the dragon's quarrel to an end without being destroyed by it.": "Bring a dragon's quarrel to an end without being destroyed by it.",
+    "Give the dragon what was promised, so it never calls on them again.": "Give a dragon what they once promised it, so it never calls on them again.",
+    "Bring the spirit the one gift it asked for, and ask for nothing more.": "Bring a spirit that once helped them the one gift it asked for, and ask for nothing more.",
+    "Win back what the spirit took from them.": "Win back what a spirit took from them.",
+    "Gather the last three things the being asked for before the moon turns.": "Gather the last three things a being beyond this world asked for, before the moon turns.",
+    "Take one thing the summoning needs from someone who would never sell it.": "Take one thing a summoning needs from someone who would never sell it.",
+    "Complete the summoning, and get what was promised in return.": "Complete a summoning, and get what was promised in return.",
+    "Gather everything the being demands, and then find out what it wants.": "Gather everything a being beyond this world demands, and then find out what it wants.",
+    "Win the cure the being promised for someone they love.": "Win the cure a being beyond this world promised for someone they love.",
+    "Keep the pact they made, so the being never comes to collect in its own way.": "Keep the pact they made with a being beyond this world, so it never comes to collect.",
+    "Become the one the being speaks through, in secret.": "Become the one a being beyond this world speaks through, in secret.",
+    "Make peace with the ghost, since it cannot be driven out.": "Make peace with the ghost in their house, since it cannot be driven out.",
+  }),
+});

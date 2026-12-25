@@ -143,48 +143,8 @@ const bothNamedTensions = (archetype) => {
   return indices;
 };
 
-/** @type {WeakMap<object, ReadonlyArray<Readonly<{ id: number, needs: string[], excludes: string[], crisis: string[], trust?: 'none' | 'full' }>>>} BAR2-PEOPLE (PP4): a row's trust */
-const pairPoolCache = new WeakMap();
-/**
- * An archetype's tie indices as one declared pool: index i declares what its desc row
- * (`desc.lines[i % n]`) and its tension row (`tension.lines[i % m]`) declare, together (pure;
- * cached per archetype; frozen, so `drawDeclared` caches whether it declares at all). No tie row
- * declares a crisis (CENSUS-4c's ledger), so the union is a plain union.
- * @param {any} archetype
- */
-/**
- * BAR2-PEOPLE (PP4, the chair's ruling of 2026-11-15, vetoable by the owner): ONE HOME FOR A PAIR'S TRUST. A line that
- * states the pair's trust declares it (`trust: 'none'` "neither trusts the other at all"; `trust: 'full'` "trust
- * completely", "trusts <B>'s word over any written contract"); a pair's later tie of another kind is admitted only where
- * its line agrees with what the pair's first trust line stated (Weihu: Tian Ma and Xiao Gao "cooperate efficiently and
- * neither trusts the other at all" and "disagree often and trust completely"). Draw-free: the refused index resolves
- * like a held one. @param {ReadonlyArray<any>} lines @param {number} i @returns {'none' | 'full' | undefined}
- */
-const trustOfRow = (lines, i) => {
-  const row = lines.length ? lines[i % lines.length] : null;
-  return row && typeof row === 'object' && (row.trust === 'none' || row.trust === 'full') ? row.trust : undefined;
-};
-export const tiePairPool = (archetype) => {
-  let pool = pairPoolCache.get(archetype);
-  if (!pool) {
-    const descLines = archetype.desc?.lines ?? [];
-    const tensionLines = archetype.tension?.lines ?? [];
-    /** @param {ReadonlyArray<any>} lines @param {number} i @param {'needs'|'excludes'|'crisis'} f @returns {string[]} */
-    const field = (lines, i, f) => {
-      const row = lines.length ? lines[i % lines.length] : null;
-      return row && typeof row === 'object' && Array.isArray(row[f]) ? row[f] : [];
-    };
-    pool = Object.freeze(Array.from({ length: archetype.tension.size }, (_, id) => Object.freeze({
-      id,
-      needs: [...field(descLines, id, 'needs'), ...field(tensionLines, id, 'needs')],
-      excludes: [...field(descLines, id, 'excludes'), ...field(tensionLines, id, 'excludes')],
-      crisis: [...field(descLines, id, 'crisis'), ...field(tensionLines, id, 'crisis')],
-      trust: trustOfRow(descLines, id) ?? trustOfRow(tensionLines, id),
-    })));
-    pairPoolCache.set(archetype, pool);
-  }
-  return pool;
-};
+// An archetype's lines as one declared pool, and each line's trust, live in `data/people/tiePairPool.js`: the pages ask it too.
+export { tiePairPool };
 /** @type {WeakMap<object, ReadonlyArray<any>>} */
 const headPoolCache = new WeakMap();
 /** GOALS-1 (GR3): the pool's first `head` rows (the pool itself where the reserve is empty; frozen, cached). @param {any} archetype */
@@ -339,8 +299,11 @@ export const createTieProseDraw = (force, facts = null) => {
     // round, is written in the first tie's order (the pair's direction has one home); its index and draw are untouched.
     const pairKey = `${archetypeKey ?? archetype?.label}::${[from, to].sort().join('\u0000')}`;
     if (!firstOfPair.has(pairKey)) firstOfPair.set(pairKey, `${from}>${to}`);
-    const pairReversed = from !== to && firstOfPair.get(pairKey) === `${to}>${from}`;
-    // A mentor's tie is written as it was drawn (RANKS A: nobody's age is read; it was written elder first before).
+    const drawnReversed = from !== to && firstOfPair.get(pairKey) === `${to}>${from}`;
+    // A mentor's tie is written the elder first, whichever of the two holds it, so that no one was raised by somebody
+    // years younger. The tie, its two ends and every draw stand; two of about one age keep the drawn order.
+    const elderBy = archetypeKey === 'mentor_legacy' ? yearsBetween(npc, partner) ?? 0 : 0;
+    const pairReversed = Math.abs(elderBy) >= 4 ? elderBy < 0 : drawnReversed;
     const [firstWritten, secondWritten] = pairReversed ? [partner, npc] : [npc, partner];
     // TIES 2 (the new kinds, `npc/tieWiden.js`): a new kind's lines name first the card its fact names (the greater, the
     // better placed, the higher rank); where that is the other card, the tie is written exchanged.
@@ -381,3 +344,5 @@ import { plainLetters } from '../../domain/display/plainLetters.js';
 import { widenedLeadsLast } from '../npc/tieWiden.js'; // TIES 2: who a new kind's lines name first
 import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (U3 (ii)): the tie draw's key reads the face; 127-35: the qualifier as printed
 import { traitWords } from '../../data/people/traitWords.js'; // TRAIT CHOICES: a line may hold several words; at the end of the file, so no cited line moves
+import { yearsBetween } from '../../data/people/workOf.js'; // who of the two is the elder; at the end of the file, so no cited line moves
+import { tiePairPool } from '../../data/people/tiePairPool.js'; // at the end of the file, so no cited line moves

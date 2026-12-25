@@ -169,7 +169,7 @@ let _rederiveLanePromise = null;
  * @returns {Promise<unknown>}
  */
 function reachRederiveLane() {
-  _rederiveLanePromise ||= import('./settlementRederiveAction.js').then(null, () => null);
+  _rederiveLanePromise ||= import('./settlementRederiveAction.js').then(null, () => { _rederiveLanePromise = null; return null; });
   return _rederiveLanePromise;
 }
 

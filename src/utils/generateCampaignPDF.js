@@ -536,7 +536,7 @@ function buildDigest(d, campaignName, settlements, pageN) {
     // Real settlement fields — characterSummary/description/overview were never
     // produced, so the OVERVIEW block was always blank.
     const reason = typeof st_.settlementReason === 'string' ? st_.settlementReason : st_.settlementReason?.primary;
-    const overview = firstSentence(st_.history?.historicalCharacter || st_.arrivalScene || st_.pressureSentence || reason || '');
+    const overview = firstSentence(st_.history?.historicalCharacter || churchLineShown(st_.arrivalScene, st_) || st_.pressureSentence || reason || '');
     d.setFont(BOOK_FAMILY,'normal');
     const ovLines = overview ? wrap(d, overview, colW, 7) : [];
 
@@ -938,7 +938,7 @@ export async function generateCampaignPDF(campaign, allSaves, opts = {}) {
     }
   } catch { /* analytics never breaks export */ }
 }
-import { titleShownIn } from '../domain/display/churchLinesElsewhere.js'; // row 1587: a calling by its name in the settlement's culture
+import { churchLineShown, titleShownIn } from '../domain/display/churchLinesElsewhere.js'; // row 1587: a calling by its name in the settlement's culture
 import { statusCase, tokenCase } from '../domain/display/labelCase.js';
 import { SIZE_LABEL } from '../config/tierFacts.js';
 import { CULTURE_PROFILES } from '../data/cultureProfiles.js';

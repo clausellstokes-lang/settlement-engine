@@ -98,7 +98,8 @@ const KEEP = /** @type {Array<[string, string]>} */ ([
   // RE-AIMED BY THE GROWN HEADS (TIES 3, the chair's ruling (a) of 2026-12-21, change (iii)): the lowest of its family that holds the claim now (was r2r-town-2)
   // MEASURED ON THE WORDS BASE (the ties lane and the names lanes both moved this witness): the lowest of its family that holds the claim on the merged tree (was r2r-town-94 on the ties lane)
   // RE-AIMED 2026-12-24 (RANKS: nobody's age is said, and the final places re-deal who is tied to whom): was r2r-town-65, Isidotos and Tito; the lowest of its family that prints the trade line on a mentor's tie
-  ['r2r-town-58', 'As Walatta Maryam daughter of Walda Gaber\'s apprentice Tsaga Zaab son of Takla Iyasus learned the trade'], // the pair shares a trade
+  // RE-AIMED 2026-12-25 (a trade is taught to one of the same work): was r2r-town-58, a watcher and a rookery boss; the lowest of its family that prints the trade line
+  ['r2r-town-462', 'As Taye Abẹbi\'s apprentice Taye Alakẹ learned the trade'], // the pair shares a trade
 ]);
 
 /** @type {Record<string, string>} */

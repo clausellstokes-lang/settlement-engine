@@ -105,7 +105,8 @@ const KEEP = [
   ['r2r-town-82', 'and run by guild and estate.'], // RE-KEYED 2026-12-25: town-17 -> town-82, why: 17's Merchants fell behind its Arcane at 63a3c7d1b1 (a power's figure follows its institutions); the lowest r2r-town that prints it
   ['r2r-village-36', 'and run by patronage and law.'],
   ['r2r-town-15', 'and run by civic association.'], // RE-AIMED 2026-12-22 (the grid's law): was r2r-town-8
-  ['r2s-plague_onset-village-1', 'held by clan and caravan.'], // READ-ALL 03974, struck: the Elder Council governs, the crossroads trades
+  // ROUND 1, wealth (2026-12-25): was r2s-plague_onset-village-1, which earns nothing by passing trade; the lowest village of the family that does and prints it
+  ['r2s-plague_onset-village-54', 'held by clan and caravan.'], // READ-ALL 03974, struck: the Elder Council governs, the crossroads trades
   ['r2r-town-9', 'built around the Assembly ground, on kin, oath and the assembly.'], // RE-AIMED 2026-12-22: the hall's Norse-inspired name
   ['r2r-metropolis-13', 'built around the agora and the harbour'],
   ['r2r-thorp-23', 'built in timber compounds'],

@@ -25,6 +25,7 @@ import { layerAuthoredDeltas } from '../domain/events/eventPipeline.js';
 import { withOrganicStressorResolution } from '../domain/worldPulse/stressorAftermath.js';
 import { deriveSystemState } from '../domain/state/deriveSystemState.js';
 import { cloneJson, campaignSettlements } from './campaignSliceShared.js';
+import { tellBroken } from '../lib/brokenDossier.js';
 
 export function campaignStateForRegionalImpact(state, save, systemState, now) {
   const isActive = state.activeSaveId && String(state.activeSaveId) === String(save.id);
@@ -138,7 +139,7 @@ export function applyWorldPulseResultToState(state, campaign, result, now, autho
     try {
       systemState = deriveSystemState(incoming.settlement);
     } catch (e) {
-      console.warn('[campaignSlice] deriveSystemState failed for lineage member birth', e);
+      console.warn('[campaignSlice] deriveSystemState failed for lineage member birth', e); tellBroken('state', e, null);
     }
     const campaignState = campaignStateForWorldPulse(
       state,
@@ -202,7 +203,7 @@ export function applyWorldPulseResultToState(state, campaign, result, now, autho
     try {
       systemState = deriveSystemState(nextSettlement);
     } catch (e) {
-      console.warn('[campaignSlice] deriveSystemState failed for world pulse', e);
+      console.warn('[campaignSlice] deriveSystemState failed for world pulse', e); tellBroken('state', e, null);
     }
     // Campaign-clock #4: a drained queued event's authored systemState deltas
     // (which deriveSystemState alone cannot reproduce — e.g. CUT_TRADE_ROUTE's

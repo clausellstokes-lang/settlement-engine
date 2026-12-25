@@ -12,6 +12,7 @@ import { isFixedConflictHook } from '../../domain/dossier/plotHooks.js';
 import { writtenField } from '../../domain/display/writtenWords.js';
 import { normalizePlotHook } from '../../lib/proseSeams.js';
 import { ordinaryIncomeLineOf } from '../../generators/economy/incomeLineSiblings.js';
+import { withPeopleShown } from '../../domain/people/linesThatFit.js';
 
 /**
  * editKit/printedWords.js: A PART'S FIELDS WITH THEIR WORDS AS THE SETTLEMENT'S PAGE PRINTS THEM (QUILLS 1, (c)): a name put in, a
@@ -39,9 +40,10 @@ const HOOKS = new Set(['plotHooks', 'hook', 'line']);
 /**
  * The part's fields (partFields.js), each with the words its page prints. A quarrel's two fixed hooks print as one drawn line: the
  * second is no field here, since its page has no such line.
- * @param {any} record @param {string} address @returns {ReturnType<typeof partFields>}
+ * @param {any} stored the settlement's record @param {string} address @returns {ReturnType<typeof partFields>}
  */
-export function printedFields(record, address) {
+export function printedFields(stored, address) {
+  const record = withPeopleShown(stored); // the people's lines and their ties' as every page prints them
   const found = partAt(record, address);
   const fields = partFields(record, address);
   if (!found) return fields;
