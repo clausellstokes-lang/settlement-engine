@@ -59,7 +59,7 @@ const FALSE = [
   ['r2r-village-21', 'run by its estates', 'built in timber and stone.'],
   ['r2s-under_siege-metropolis-6', 'run by guild and estate', 'Germanic-inspired, and it shows: built in timber and stone.'], // point 124 (the pick keys on the town's id): re-keyed by identity from r2s-under_siege-metropolis-0, probed
   ['r2s-under_siege-city-3', 'run by guild and estate', 'built in timber and stone.'],
-  ['r2r-thorp-45', 'run by its estates', 'built in timber and stone.'],
+  ['r2r-thorp-45', 'run by its estates', 'built in timber.'], // 2026-12-25: the smallest places' houses are timber or wattle, on the Institutions tab too
   // under an occupation: who holds the place (09628 B03858 18585 18583 18459 12540 10066 10049 10048)
   ['r2s-occupied-village-0', 'run by its estates', 'built in timber and stone, held, for now, by another power.'],
   ['r2s-occupied-city-14', 'run by guild and estate', 'held, for now, by another power.'],
@@ -99,7 +99,7 @@ const FALSE = [
 
 /** [seed, a true sibling that must still print] */
 const KEEP = [
-  ['r2r-thorp-14', 'built in timber and stone, and run by its estates.'], // a lord's or a landed power's town
+  ['r2r-thorp-14', 'built in timber, and run by its estates.'], // a lord's or a landed power's town
   ['r2r-town-17', 'and run by guild and estate.'],
   ['r2r-village-36', 'and run by patronage and law.'],
   ['r2r-town-15', 'and run by civic association.'], // RE-AIMED 2026-12-22 (the grid's law): was r2r-town-8

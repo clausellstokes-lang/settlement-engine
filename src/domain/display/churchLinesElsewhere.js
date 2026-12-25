@@ -232,8 +232,8 @@ function ofItsSize(name, record) {
   const tier = String(/** @type {{ tier?: unknown } | null | undefined} */ (record)?.tier ?? '').toLowerCase();
   return tier && tier !== 'village' ? withoutVillage(name) : name;
 }
-/** @param {string} name @returns {string} */
-const withoutVillage = (name) => name.replace(/^Village (\p{L})/u, (_, first) => first.toUpperCase());
+/** The two offices alone: a house a maker calls "Village green" keeps its name. @param {string} name @returns {string} */
+const withoutVillage = (name) => name.replace(/^Village (headman|militia)$/, (_, office) => office[0].toUpperCase() + office.slice(1));
 
 /** The house's name by the culture's table, whatever the place's size. @param {unknown} instOrName @param {Parameters<typeof resolveSettlementCulture>[0]} record @returns {string} */
 function houseNameInCulture(instOrName, record) {

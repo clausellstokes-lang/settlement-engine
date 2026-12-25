@@ -47,6 +47,15 @@ export function worshipHouseWords(record) {
 export const churchNameHeld = (record) => churchWordsHeld(record) && worshipHouseWords(record) === null;
 
 /**
+ * Does a stored description of a house of worship stand in this record's culture? The great house prints "Great temple" in every culture that
+ * has a name for itself (`institutionDisplayName.js`), so its lines say no cathedral there; the smaller houses' lines stand where the house
+ * keeps its church's name, and where the line names no church.
+ * @param {string} id the line's identity @param {string} line @param {Parameters<typeof resolveSettlementCulture>[0]} record @returns {boolean}
+ */
+export const houseLineHeld = (id, line, record) => (/cathedral/i.test(id) ? churchWordsHeld(record) && resolveSettlementCulture(record) == null
+  : churchNameHeld(record) || (churchWordsHeld(record) && !/church|parish/i.test(line)));
+
+/**
  * A line said in the temple's word, in the place's own: "the temple" is the shrine, the prayer hall or the sacred enclosure where the
  * house prints so. The great house keeps its own name (its cell of the same table), so a great, a grand and a chief temple stand.
  * @param {string} line @param {Parameters<typeof resolveSettlementCulture>[0]} record @returns {string}

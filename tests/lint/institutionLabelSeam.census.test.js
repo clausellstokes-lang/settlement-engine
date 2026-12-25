@@ -301,14 +301,10 @@ const ALLOWED_WORD_SITES = Object.freeze({
   },
   // SOUTH ASIAN BUILD 1, U1 (E-150): the church phrases a stored line carries, matched to print the culture's plain word in a town
   // of the five; the claim is pinned by tests/domain/display/churchLinesElsewhere.test.js.
-  // 2026-12-25 (the slips about the place): 3 -> 4, the filter that takes the rows which name the house itself; and two lookups beside it.
+  // 2026-12-25 (the slips about the place): 3 -> 4, the filter that takes the rows which name the house itself; and the lookups beside it.
   'src/domain/display/churchWordCultures.js': {
-    count: 1,
-    why: 'LOOKUP KEYS, never values: the stored names of the two houses of worship whose printed names the culture\'s table holds (tests/domain/display/placeLines.test.js)',
-  },
-  'src/domain/display/institutionDescShown.js': {
-    count: 1,
-    why: 'A MATCHER, never a value: a stored description that says the word is set beside the culture\'s own house (tests/domain/display/placeLines.test.js)',
+    count: 2,
+    why: 'LOOKUP KEYS and a MATCHER, never values: the stored names of the two houses of worship whose printed names the culture\'s table holds, and the test of a stored line that says the word (tests/domain/display/placeLines.test.js)',
   },
   'src/domain/display/churchLinesElsewhere.js': {
     count: 4,

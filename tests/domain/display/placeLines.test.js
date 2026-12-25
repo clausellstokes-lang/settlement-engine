@@ -13,6 +13,7 @@ import { churchNameHeld, inWorshipWords, worshipHouseWords } from '../../../src/
 import { institutionDescShown } from '../../../src/domain/display/institutionDescShown.js';
 import { eachSaidOfMany, saidOfMany } from '../../../src/domain/display/oneHouseOrMany.js';
 import { cultureScopeLine } from '../../../src/domain/summary/settlementQuickGuide.js';
+import { variantByVid } from '../../helpers/drawnProse.js';
 
 const SIZES = /** @type {const} */ (['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis']);
 const place = (/** @type {string} */ culture, /** @type {string} */ tier = 'town', /** @type {any[]} */ institutions = []) => /** @type {any} */ ({
@@ -41,6 +42,7 @@ describe('the words of a size', () => {
   test('a village\'s office is said without the village in a hamlet and in a town, and each form is known where a house is withheld', () => {
     expect(houseNameShownIn('Village headman', place('germanic', 'village'))).toBe('Village headman');
     expect(houseNameShownIn('Village headman', place('germanic', 'hamlet'))).toBe('Headman');
+    expect(houseNameShownIn('Village green', place('germanic', 'town'))).toBe('Village green'); // a maker's own name stands
     expect(houseNameShownIn('Citizen militia', place('east_asian', 'town'))).toBe('Militia');
     expect(houseNameFormsOf('Village headman')).toEqual(expect.arrayContaining(['Village headman', 'Headman']));
     expect(houseNameFormsOf('Citizen militia')).toEqual(expect.arrayContaining(['Village militia', 'Militia']));
@@ -102,24 +104,27 @@ describe('the house of worship has one name', () => {
 });
 
 describe('a house beside its services, one house or many', () => {
-  test('a trader lets animals out where the services say so', () => {
+  test('a trader\'s line says what it buys and sells, and never which service stands: a shared page may withhold one', () => {
     const trader = { name: 'Pack animal trader', desc: 'Trades in mules, donkeys, and draught horses. A traveller or a merchant can rent one for the road.' };
     const s = (/** @type {string[]} */ names) => ({ ...place('steppe', 'village', [trader]), availableServices: { transport: names.map((name) => ({ name, institution: 'Pack animal trader' })) } });
-    expect(institutionDescShown(trader, s(['Pack animal sales', 'Pack animal hire']), { audience: 'owner' })).toBe(trader.desc);
-    expect(institutionDescShown(trader, s(['Pack animal sales']), { audience: 'owner' })).toBe('Trades in mules, donkeys, and draught horses.');
+    for (const names of [['Pack animal sales', 'Pack animal hire'], ['Pack animal sales'], []]) {
+      for (const audience of ['owner', 'reader']) expect(institutionDescShown(trader, s(names), /** @type {never} */ ({ audience }))).toBe('Trades in mules, donkeys, and draught horses.');
+    }
   });
   test('several guilds are not one charter hall, and a town\'s hall stands', () => {
     const many = place('latin', 'city', [{ name: 'Multiple adventurers\' guilds' }]), one = place('latin', 'town', [{ name: 'Adventurers\' charter hall' }]);
-    /** @type {Array<[string, string]>} */ const lines = [
-      ['The charter hall handles anything beyond the garrison’s usual work.', 'The adventurers\' guilds handle anything beyond the garrison’s usual work.'],
-      ['Testholm keeps a chartered hall for trouble that ordinary arms cannot handle, and the hall is busy.', 'Testholm keeps adventurers\' guilds for trouble that ordinary arms cannot handle, and they are busy.'],
-      ['Testholm has walls. Testholm\'s charter hall is where the city finds people to take its contracts, and where they find the work.', 'Testholm has walls. The adventurers\' guilds at Testholm are where the city finds people to take its contracts, and where they find the work.'],
-      ['The charter hall at Testholm takes up only what is posted there. If nobody posts a trouble, the hall never hears of it.', 'The adventurers\' guilds at Testholm take up only what is posted there. If nobody posts a trouble, the guilds never hear of it.'],
-      ['Contracts go up at Testholm\'s charter hall and come down again as they are taken.', 'Contracts go up at the adventurers\' guilds at Testholm and come down again as they are taken.'],
-      ['Adventurers at Testholm take their contracts at the charter hall, and the city posts its worst problems there.', 'Adventurers at Testholm take their contracts at the adventurers\' guilds, and the city posts its worst problems there.'],
-    ];
-    for (const [stored, said] of lines) { expect(saidOfMany(stored, many)).toBe(said); expect(saidOfMany(stored, one)).toBe(stored); }
+    /** The pool's own line. @param {string} poolKey @param {number} vid */ const hall = (poolKey, vid) => variantByVid({ leaf: 'defense', blockId: 'DS-DEF-5', poolKey, vid, slots: { settlement: 'Testholm' } });
+    /** The pool's own line of a town's one hall, and what a city of several guilds says in its place: the whole sentence. */
+    const lines = /** @type {const} */ ([
+      ['The charter hall handles anything beyond the garrison’s usual work.', /^The adventurers' guilds handle anything beyond the garrison’s usual work\.$/],
+      [hall('charter hall PRESENT (specialist monster response)', 3), /^Testholm keeps adventurers' guilds for trouble that ordinary arms cannot handle, and they are busy\.$/],
+      [`Testholm has walls. ${hall('FIXTURE: charter hall', 4)}`, /^Testholm has walls\. The adventurers' guilds at Testholm are where the town finds people to take its contracts, and where they find the work\.$/],
+      [hall('FIXTURE: charter hall', 6), /^The adventurers' guilds at Testholm take up only what is posted there\. If nobody posts a trouble, the guilds never hear of it\.$/],
+      [hall('FIXTURE: charter hall', 5), /^Contracts go up at the adventurers' guilds at Testholm and come down again as they are taken\.$/],
+      [hall('FIXTURE: charter hall', 1), /^Adventurers at Testholm take their contracts at the adventurers' guilds, and the town posts its worst problems there\.$/],
+    ]);
+    for (const [stored, said] of lines) { expect(saidOfMany(stored, many)).toMatch(said); expect(saidOfMany(stored, one)).toBe(stored); }
     const desk = Object.freeze({ a: Object.freeze({ text: lines[0][0] }), n: 3 });
-    expect(eachSaidOfMany(desk, many)).toEqual({ a: { text: lines[0][1] }, n: 3 }); expect(eachSaidOfMany(desk, one)).toBe(desk);
+    expect(eachSaidOfMany(desk, many)).toEqual({ a: { text: saidOfMany(lines[0][0], many) }, n: 3 }); expect(eachSaidOfMany(desk, one)).toBe(desk);
   });
 });
