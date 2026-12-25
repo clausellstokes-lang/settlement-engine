@@ -71,10 +71,21 @@ The files after these in the sweep did not run.
   forging. What they add is printed whatever the draw or Services says; what they take off does not pass.
 - "Brought in" keeps a card only where a maker of the ware stands (a trader with nothing passing makes nothing).
 
+## The draw (E7 d)
+- `computeActiveChains.js :: passingTradeDrawn(seed, chainId, houses)`: `createPRNG(seed).fork('passingTrade.<chain id>')`, chance 0, 1/2, 3/4, 9/10 for
+  0, 1, 2, 3 or more right institutions (`PASSING_CHANCE`). The roll is fixed for the settlement, so one more right institution can only open a trade.
+- Asked only of a ware whose ground the settlement lacks, with no stand-in. The trading institutions now open the trade by themselves (furs pass through a
+  river town of merchant guilds with no hunter); before, one of the chain's own institutions had to stand as well.
+- Where the ware does not pass, its record says `entrepot: false` and only its makers keep the chain; a page prints it where what they work is brought in.
+- The forge's own seed is read from the active stream (a step runs on `<seed>::<step>`), since `economicState.js` is off limits; the two callers in
+  `src/domain/worldPulse` hand in the settlement's `_seed`. The new test holds the two to the same answer.
+- `tests/property/espionageRiderDormancyFence.test.js`: 9 of 9 on the base and 9 of 9 with the draw; its number did not move.
+- Test: `tests/generators/passingTradeDraw.test.js`.
+
 ## Not begun
 - E4's list for the chair (what Services lacks) with how often each happens. First candidates, from `friday-game`: a tavern that stables horses,
   temples that teach and give to the poor, a barracks that trains, a caravaneer's post that hires out pack animals. Nothing was added to any menu.
-- E7 d: the keyed draw in `src/generators/computeActiveChains.js`, the fence, the list of goldens that move.
+- The list of goldens that move by the draw.
 - The breaker agent, its second look, the last gates, the last commit "ECONOMICS ENDS:".
 
 ## Decisions taken
