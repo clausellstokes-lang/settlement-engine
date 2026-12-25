@@ -118,7 +118,9 @@ Heads before, each with a green hook: 4c59e06211 (with sample-words), 94e40af359
     writer of the notes between powers may have none for a pair (Religion at 0.48 of the ruler); the test holds that this is the only way a note goes.
   - editKit/readyTexts, the pressure line: no fault. That village is told no pressure line at all, its page prints none, and nothing is offered. Held by a test.
   - goodNamesPrinted (e) and voiceMechanics: a row each, with its reason.
-  - tests/security/dossierSearchPages (3) and dossierSearchWords, "long night": wait for search-ideas' second end.
+  - tests/security/dossierSearchPages (3) and dossierSearchWords, "long night": search-ideas did not touch them; cured here, both green. "tans" found "Charlatan fortune tellers"
+    by a slip in the matcher: a word that ends a compound must have four letters, and that was asked of what is typed and not of the word itself ("tan"). No feast is
+    called "long night"; the word left the table, since it stood in one watchman's line alone, which the pass reworded.
 - NOTHING BEGINS TO PASS AT A REMOVAL (the chair's ruling on economics-true's open point). The clause lies in src/domain/display/tradeListDisplay.js ::
   madeOfGoodsBroughtIn, which passingTradeOf's readers ask: goods the maker took off the imports count there as if they still came. No birth can move by it: a birth
   has no goods taken off. tests/domain/townEdit/importTakenOff.test.js, 24 of 24, with a case for Wine and for Fine metalwork and jewelry, on the maker's page and on the
@@ -146,6 +148,9 @@ Heads before, each with a green hook: 4c59e06211 (with sample-words), 94e40af359
 - At a38767e193, with economics-true's second turn: build green, boot-smoke PASS, no ring among 811 chunks and 14302 edges. src/domain/display/chainsOnPage.js no
   longer matches institutions by the first twelve letters of their names (the chair's cure); of tests/joins/labelJoins two files are left, the chair's own.
 
+- At e27ef4f742, with import-cures, search-ideas and conflict-people: build green, boot-smoke PASS, no ring among 817 chunks and 14836 edges; whatChangesFollows green, all six
+  sizes; the dormancy fence green, its number unmoved; the search's proofs green (searchIdeasProof, siteSearchProof, siteSearchIndex, siteSearchFreshness).
+
 ## What is next
 
 Each at the chair's word: chair-words, power-says, last-looks, sample-words, the five slips lanes, the audit's points.
@@ -157,7 +162,6 @@ institutions as they stand at rest, pixel for pixel; once the Forge page has its
 
 - 35 more of the recorded forgings move by economics-true's second turn (isEntrepot in 34, the income in 1): the chair renews every record once, at the very end.
 - tests/domain/rumors/rumourNames.test.js, "a rumour of two": the chair aims it anew in chair-late.
-- tests/security/dossierSearchPages (3) and tests/domain/dossier/dossierSearchWords, "long night": wait for search-ideas' second end.
 - The recorded settlements that economics-true's one draw moves, red over the start commit already, the chair's to record at the very end:
   tests/fixtures/generator-golden-master.json, generator-golden-master-lit.json and dossier-prose-manifest-golden.json,
   tests/pdf/__snapshots__/goldenViewModel.test.js.snap, tests/generators/generationForkCensus.test.js, tests/property/espionageDormancyFence.test.js.
