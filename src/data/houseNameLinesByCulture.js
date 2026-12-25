@@ -151,7 +151,7 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bThe sexton records who lies where, and is often asked when an inheritance is disputed\./g, 'The keeper of the ground records who was burned and when, and is often asked when an inheritance is disputed.'),
     twin(/^Guild plot$/g, 'Guild memorial'),
     twin(/\bA block of ground held by a trade for its members and their households\./g, 'A row of memorial places held by a trade for its members and their households.'),
-    twin(/\bEach congregation buries its own, and the sexton keeps\b/g, 'Each congregation burns its own, and the keeper of the ground keeps'),
+    twin(/\bEach congregation buries its own, and the sexton keeps\b/g, 'Each congregation burns its own dead, and the keeper of the grounds keeps'),
     twin(/\bGuilds buy plots together so their members lie among their trade\./g, 'Guilds buy memorial places together so their members are remembered among their trade.'),
     twin(/\bwho work the burial ground\./g, 'who work the burning ground.'),
     // Graveyard

@@ -18,6 +18,7 @@
  * the overrides come back as they came.
  */
 import { townRumorWordsOf } from '../rumors/rumorWords.js';
+import { withRumoursKept } from '../rumors/rumoursKept.js';
 import { CARD_KINDS, VEIL_OVERRIDE_KEY, parseVeilAddress, readShareVeil, writeShareVeil } from './galleryVeil.js';
 import { galleryMemberKey } from './publicSafe.js';
 import { keepSameWords, wordsOfCard } from './veilSameWords.js';
@@ -65,7 +66,7 @@ function pairAt(rec, id) {
 }
 
 /** What a rumour of the town says, or empty. @param {unknown} rec @param {string} id @returns {string} */
-const wordsAt = (rec, id) => (isRec(rec) ? townRumorWordsOf(rec).find((w) => w.id === id)?.telling || '' : '');
+const wordsAt = (rec, id) => (isRec(rec) ? townRumorWordsOf(withRumoursKept(rec, [id])).find((w) => w.id === id)?.telling || '' : '');
 
 /**
  * @param {unknown} memberOverrides_ the save row's `gallery_member_overrides`

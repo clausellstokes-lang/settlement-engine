@@ -604,14 +604,14 @@ export default /** @type {import('../../domain/display/powerSays.js').SpeakerLin
     ],
     'raised': [
       "We've had to find out how one addresses them. Nobody could tell us.",
-      "Nobody asked them to supper before the trouble. We're wondering whether we ought to now.",
+      "We never gave them a thought before. Now someone brings them up before the soup's cold.",
       "Grandmother says they'll be forgotten by the time her roses are out. She's been wrong about roses.",
     ],
   },
   // where the houses for the dead are named for burning (`domain/display/riteOfTheDead.js`), the line on the left is said as the one on the right
   burned: {
     "When they come about the graves we say yes before they've finished.": "When they come about the pyre ground we say yes before they've finished.",
-    "They've buried all our dead and never got a name wrong.": "They've seen off all our dead and never got a name wrong.",
+    "They've buried all our dead and never got a name wrong.": "They've said the words for all our dead and never got a name wrong.",
     "There's a few of us, and a great many graves with our name on.": "There's a few of us, and a great many stones with our name on.",
   },
 }));

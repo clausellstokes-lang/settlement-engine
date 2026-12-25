@@ -561,7 +561,7 @@ export default /** @type {import('../../domain/display/powerSays.js').SpeakerLin
   },
   // where the houses for the dead are named for burning (`domain/display/riteOfTheDead.js`), the line on the left is said as the one on the right
   burned: {
-    "They're in charge, as we tell everybody. We see that nobody troubles them, and they bury ours without asking how.": "They're in charge, as we tell everybody. We see that nobody troubles them, and they see off our dead without asking how.",
+    "They're in charge, as we tell everybody. We see that nobody troubles them, and they bury ours without asking how.": "They're in charge, as we tell everybody. We see that nobody troubles them, and they burn our dead without asking how they died.",
     "They bury us the same as anybody.": "We get the same last words from them as anybody.",
   },
 }));

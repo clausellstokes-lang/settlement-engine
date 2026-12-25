@@ -24,8 +24,7 @@
  * Pure: no randomness, no clock, no write.
  * @enforced-by tests/domain/rumors/rumourEdits.test.js
  */
-import { rumorFactsOf, FALSE_MATTERS, OPEN_MATTERS, POWER_MATTERS } from './townRumors.js';
-import { cardBearsOut } from './heldByTheCard.js';
+import { rumorFactsOf, OPEN_MATTERS, POWER_MATTERS } from './townRumors.js';
 import { TIE_GROUP } from '../voices/personGrounds.js';
 import { bondsOf } from '../voices/bonds.js';
 
@@ -60,27 +59,13 @@ const str = (v) => (typeof v === 'string' ? v.trim() : '');
  * @typedef {{ edits: Record<string, RumourChoice>, added: AddedRumour[], removed?: string[] }} RumourEdits
  */
 
-/**
- * A READY VERDICT CLEARS NOBODY: a truth taken from the ready ones before they spoke of the tale alone ("X holds the secret, not Y.") says what
- * they say now. Letter for letter such a line; one word changed and it is the maker's own. The record keeps what it holds.
- * @type {ReadonlyArray<readonly [RegExp, string]>}
- */
-const VERDICTS_BEFORE = Object.freeze([
-  [/^(Half right\. )(.+) holds the secret, not .+\.$/, "$1The secret in this tale is $2's."],
-  [/^(Half right\. )It is (.+); nothing ties .+ to the crime\.$/, '$1The crime in this tale belongs to $2.'],
-  [/^(Half right\. )(.+) is at odds with (.+), not with .+\.$/, '$1The bad blood in this tale is between $2 and $3.'],
-  [/^(Half right\. )The bad blood is between (.+) and (.+), not .+\.$/, '$1The bad blood in this tale is between $2 and $3.'],
-]);
-/** @param {string} truth @returns {string} */
-const verdictSaidAnew = (truth) => { const row = VERDICTS_BEFORE.find(([was]) => was.test(truth)); return row ? truth.replace(row[0], row[1]) : truth; };
-
 /** @param {unknown} raw @returns {RumourChoice | null} a choice read fail closed: a field of the wrong shape is left out */
 function choiceOf(raw) {
   const c = rec(raw);
   if (!c) return null;
   /** @type {RumourChoice} */ const out = {};
   if (typeof c.words === 'string' && c.words.trim()) out.words = c.words;
-  if (typeof c.truth === 'string' && c.truth.trim()) out.truth = verdictSaidAnew(c.truth);
+  if (typeof c.truth === 'string' && c.truth.trim()) out.truth = c.truth; // chosen or typed, printed as it is stored
   if (Number.isInteger(c.line) && c.line >= 0) out.line = c.line;
   const people = rec(c.people);
   if (people) {
@@ -172,9 +157,10 @@ export function rumourTruthOf(s, matter, ids, line = '') {
     if (with_) return { kind: 'false', so: 'so.true.bond', names: { person: a, other: with_ } };
     return { kind: 'false', so: 'so.false.nothing', names: { target: a } };
   }
-  // a dead wrong rumour's small matter: its note, as the set reads it (`townRumors.js :: composeRumors`)
+  // a dead wrong rumour's small matter: its note, as the set reads it (`townRumors.js :: composeRumors`). IT IS TRUE ONLY WHERE THE RECORD HOLDS THE THING
+  // ITSELF, somebody they are courting; the words of a card that speak of the like (`heldByTheCard.js`) pass a tale over and prove none
   const debtor = !!debtOf(a);
-  const held = FALSE_MATTERS.includes(matter) && npc && cardBearsOut(s, npc, matter);
+  const held = matter === 'sweetheart' && bondsOf(s).get(a)?.present?.kind === 'courting';
   return { kind: held ? 'true' : 'false', so: npc?.secret || debtor ? 'so.false.something' : 'so.false.nothing', names: { target: a } };
 }
 

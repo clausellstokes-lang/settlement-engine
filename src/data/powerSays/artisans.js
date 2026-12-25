@@ -554,13 +554,14 @@ export default /** @type {import('../../domain/display/powerSays.js').SpeakerLin
     ],
     'raised': [
       "Nobody in here talked about them before this started. Now it's all you hear at the bench.",
-      "They came up with the trouble. You get that with damp wood too.",
+      "They turned up when the trouble did, and we can't see them leaving before it.",
       "We'd like to know what they'll want when this is over. Somebody'll have to make it.",
     ],
   },
   // where the houses for the dead are named for burning (`domain/display/riteOfTheDead.js`), the line on the left is said as the one on the right
   burned: {
     "We put the tools down for a burying. Nobody's told us to.": "We put the tools down for a funeral. Nobody's told us to.",
+    "People want boxes made. We know what sort of boxes.": "People want biers made. We've stopped asking how many.",
     "The burying's left to them, and they do it right.": "The funerals are left to them, and they do it right.",
   },
 }));

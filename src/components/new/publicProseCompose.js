@@ -157,11 +157,12 @@ function withoutRungs(desk, keys) {
  * @returns {{v: string, law: number, blocks: Record<string, unknown>, ownWords?: Record<string, true>}|null} null with no record, or for a
  *   phantom stub
  */
-export function composePublicProse(settlement, { publicDossier = false, memberOverrides = null } = {}) {
+export function composePublicProse(settlement, { publicDossier = false, memberOverrides = null, stored = null } = {}) {
   if (!settlement || typeof settlement !== 'object' || Array.isArray(settlement)) return null;
   // A phantom counterparty is EM-F1's frozen five-key stub, not a dossier: nothing is shared
   // from it, so the save stamps nothing and its persisted shape stays the mint's.
   if (isPhantomRecord(settlement)) return null;
+  if (stored) madeFrom(settlement, stored); // a narrated copy's rumours are those of the settlement as it is stored
   // ONE 4: what is composed here is served, so every block is drawn from the reader's face of the town, the maker's hides with it
   const faced = withoutStandingless(readerFaceOf(settlement));
   const facedOverrides = readerFaceOverridesOf(memberOverrides, settlement);
@@ -196,7 +197,7 @@ export function composePublicProse(settlement, { publicDossier = false, memberOv
 import { ownWordsStampOf } from '../../domain/display/ownWords.js'; // S-D-Y1-e: the stamp's ownWords; at the END, so no cited line moves
 
 import { townRumorWordsOf, rumorLiftable, rumourNamesOf } from '../../domain/rumors/rumorWords.js'; // THE LIFT: at the END, so no cited line moves
-import { liftedRumorIdsOf } from '../../domain/display/rumorLift.js';
+import { liftedRumorIdsOf } from '../../domain/display/rumorLift.js'; import { withRumoursKept } from '../../domain/rumors/rumoursKept.js'; import { madeFrom } from '../../domain/display/storedRecord.js';
 import { readerFaceOf, readerFaceOverridesOf } from '../../domain/seat/readerFace.js'; // ONE 4: at the END, so no cited line moves
 
 /**
@@ -204,12 +205,13 @@ import { readerFaceOf, readerFaceOverridesOf } from '../../domain/seat/readerFac
  * FAILS CLOSED: a rumour is stamped only where the share lifts it, the one judge (`rumorWords.js :: rumorLiftable`) admits
  * it, and every person, power and house it names stands on the page the share serves (the share's own veil, at rest).
  * Its kind, what is so, its card and its id are never stamped.
- * @param {any} settlement the maker's record @param {unknown} memberOverrides the share's stored overrides
+ * @param {any} record the maker's record @param {unknown} memberOverrides the share's stored overrides
  * @returns {Array<{ telling: string, heard: string }> | null}
  */
-function liftedRumorRowsOf(settlement, memberOverrides) {
+function liftedRumorRowsOf(record, memberOverrides) {
   const lifted = liftedRumorIdsOf(memberOverrides);
   if (!lifted.size) return null;
+  const settlement = withRumoursKept(record, lifted); // one the share shows stays the one it was
   const page = /** @type {any} */ (projectShareVeil(toPublicSafe(settlement), memberOverrides));
   const named = (/** @type {any[]} */ list, /** @type {string} */ key) => new Set((Array.isArray(list) ? list : []).map((x) => x?.[key]).filter((v) => typeof v === 'string' && v));
   const people = named(page?.npcs, 'id');

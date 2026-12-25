@@ -279,7 +279,7 @@ export default /** @type {import('../../domain/display/powerSays.js').SpeakerLin
     ],
     'raised': [
       "Nobody had heard much of them before this trouble, and nobody talks of anything else now.",
-      "They've had to pick it all up as they went along, the same as us.",
+      "They've enough to do without us getting in the way, so we don't.",
       "We nod to them now. We weren't sure if we should.",
     ],
   },

@@ -76,7 +76,12 @@ describe('what every power says of another', () => {
   const line = (/** @type {any} */ x) => `${x.s._seed} ${x.name} of ${x.of}: ${x.text}`;
   test('one that a crisis raised is spoken of as that, never as any small or great power is', () => {
     const general = Object.entries(POWER_LINES).flatMap(([, f]) => [...(f.rest['other.more'] || []), ...(f.rest['other.less'] || [])]).concat(Object.values(POWER_LINES.general.pairs.anyone).flat());
-    const of = said.filter((x) => RAISED.test(x.of));
+    // who did not know it before: the old faith was everybody's, and the creditors came with the officials' own papers (the second reading of round 1)
+    const known = (/** @type {any} */ x) => x.of === 'The Old Faith' || (x.of === 'The Creditors' && x.name === 'Officials');
+    const of = said.filter((x) => RAISED.test(x.of) && !known(x));
+    const as = (/** @type {any} */ x) => Object.values(POWER_LINES).flatMap((f) => f.rest.raised).some((l) => x.text.startsWith(l));
+    expect(said.filter((x) => RAISED.test(x.of) && known(x) && as(x)).map(line)).toEqual([]);
+    expect(said.filter((x) => RAISED.test(x.of) && known(x)).length).toBeGreaterThan(5);
     expect(of.length).toBeGreaterThan(60);
     expect(of.filter((x) => general.some((l) => x.text.startsWith(l.replaceAll('{place}', x.s.tier)))).map(line)).toEqual([]);
     // every power still speaks of every other

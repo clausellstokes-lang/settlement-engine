@@ -21,8 +21,6 @@ import { changedInTurns } from '../../helpers/round1Changes.js';
 /** Of people laid in the ground. What is buried and is no person (a keepsake, a box, a secret), and a killing hidden in the ground, is another matter. */
 const GRAVES = /\b(?:bur(?:y|ied|ies|ying|ials?)|graves?|gravedigger|graveyard|coffins?|who lies where)\b/i;
 const NO_PERSON = /buried (?:something for a friend|a keepsake|the survey|the body without telling)|pay to bury it|burying their money|what was buried where/i;
-/** Who stands against whom is another builder's page (Active conflicts and their hooks). */
-const ANOTHERS = /^\W*[A-Z][^:]* against [^:]+:/;
 const PEOPLES = [...new Set(['germanic', 'latin', 'celtic', 'arabic', 'norse', 'slavic', 'east_asian', 'mesoamerican', 'south_asian', 'steppe', 'greek', 'west_african', ...Object.values(HOUSE_NAMES_BY_CULTURE).flatMap((row) => Object.keys(row))])].filter((c) => c !== 'plain');
 const DEAD_HOUSES = ['Burial ground', 'Graveyard', 'Parish burial grounds', 'Cemetery network', 'Burial grounds and charnel house'];
 
@@ -56,7 +54,7 @@ describe('a place that burns its dead', () => {
   });
   test('no line of its document, no quote and nothing a power says puts anybody in a grave', () => {
     expect(changed.filter((s) => deadHousesOf(s).length).length).toBeGreaterThan(20);
-    expect([...burning, ...changed].filter((s) => deadHousesOf(s).length).flatMap((s) => linesOf(s).filter((l) => GRAVES.test(l) && !NO_PERSON.test(l) && !ANOTHERS.test(l.replaceAll('*', ''))).map((l) => `${s._seed}: ${l.slice(0, 240)}`))).toEqual([]);
+    expect([...burning, ...changed].filter((s) => deadHousesOf(s).length).flatMap((s) => linesOf(s).filter((l) => GRAVES.test(l) && !NO_PERSON.test(l)).map((l) => `${s._seed}: ${l.slice(0, 240)}`))).toEqual([]);
   });
 });
 

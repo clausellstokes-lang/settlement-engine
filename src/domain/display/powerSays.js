@@ -26,7 +26,7 @@
  * Where a cell has nothing left, the next cell that is as true is asked (`LOOSER`).
  *
  * A POWER THAT A CRISIS RAISED IS SPOKEN OF AS THAT (`raised`, round 1 of 2026-12-25), as the occupiers are: what is said of any power of more
- * weight, or of less, was not true of those who hold the grain or the debt. AND TWO THAT SHARE A MEMBER ARE NO STRANGERS (`areNoStrangers`).
+ * weight, or of less, was not true of those who hold the grain or the debt. Only who did not know it before speaks of it as new (`KNOWN_TO`). AND TWO THAT SHARE A MEMBER ARE NO STRANGERS (`areNoStrangers`).
  *
  * Pure: no randomness, no clock, no write, no import of the generators.
  * @enforced-by tests/domain/display/powerSays.test.js
@@ -42,7 +42,6 @@ import { migrationDirectionOfStress } from '../migrationDirection.js';
 import { prosperityLabelOf } from '../prosperityRank.js';
 import { powerOfRow } from '../seat/majorPowers.js';
 import { stabilityBandOf } from './labelBands.js';
-import { bondsOf } from '../voices/bonds.js';
 import { mayBeSaidIn, saysTheyAreStrangers } from './powerSaysNeeds.js';
 import { burnsItsDead } from './riteOfTheDead.js';
 import { thorpePrinted } from './thorpePrinted.js';
@@ -178,19 +177,22 @@ export function placeCellOf(settlement, kind) {
 /** Whether a power is one that a crisis raised, by the name it was born with. @param {Power} p @returns {boolean} */
 const cameWithACrisis = (p) => p.kind === 'general' && Object.hasOwn(INSIDE, String(blocOldName(p.born)));
 
+/** Who knew a power before its crisis raised it: those of its own kind, or who have its trade. Everybody knew the old faith. @type {Readonly<Record<string, string>>} */
+const KNOWN_TO = Object.freeze({
+  'Underground Old Faith': 'everybody', 'Loyalist Noble Opposition': 'nobility', "Reform Stewards' Coalition": 'nobility', "Journeymen's League": 'artisans', "Creditor's Representative": 'officials',
+});
+/** @param {Power} me @param {Power} them @returns {boolean} */
+const knewBefore = (me, them) => { const known = KNOWN_TO[String(blocOldName(them.born))]; return known === 'everybody' || known === me.kind; };
+
 /**
- * Whether two powers know each other's people: somebody openly sits in both, or the heads of the two are married. Only what every copy of the
- * record shows is asked, so a hidden seat is never told by a line that is missing.
+ * Whether two powers know each other's people: somebody openly sits in both. Only what every copy of the record shows is asked, so a hidden
+ * seat is never told by a line that is missing, and a marriage, which the reader's face does not hold, is not asked.
  * @param {SaysRecord} settlement @param {string} a @param {string} b @returns {boolean}
  */
 function areNoStrangers(settlement, a, b) {
   const people = /** @type {Array<{ id?: unknown, memberships?: unknown } | null>} */ (list(settlement.npcs));
   const seatIn = (/** @type {{ memberships?: unknown } | null} */ n, /** @type {string} */ power) => /** @type {Array<{ power?: unknown, rank?: unknown, veiled?: unknown } | null>} */ (list(n?.memberships)).find((m) => m?.power === power && m?.veiled !== true);
-  if (people.some((n) => seatIn(n, a) && seatIn(n, b))) return true;
-  const headOf = (/** @type {string} */ power) => people.find((n) => seatIn(n, power)?.rank === 1);
-  const [one, two] = [headOf(a), headOf(b)];
-  const bond = one && two ? bondsOf(/** @type {Record<string, unknown>} */ (settlement)).get(String(one.id))?.present : null;
-  return !!bond && bond.other === String(two?.id);
+  return people.some((n) => seatIn(n, a) && seatIn(n, b));
 }
 
 /** The cells a speaker is asked for when it speaks of another power, the truest first. @param {Power} me @param {Power} them @param {SaysRecord} settlement @returns {Array<{ of: string | null, cell: string }>} `of`: the power spoken of in `pairs`, null in `rest` */
@@ -202,7 +204,7 @@ export function cellsAbout(me, them, settlement) {
     // LOOSER: a tie left unsaid is no untruth, and what is said of any power that counts for more, or for less, is true of this one
     return [...[...new Set([tie, 'none'])].map((each) => ({ of, cell: `${seat}.${weight}.${each}` })), ...(of === 'anyone' ? [] : [{ of: null, cell: `other.${weight}` }])];
   };
-  if (cameWithACrisis(them)) return [{ of: null, cell: 'raised' }];
+  if (cameWithACrisis(them) && !knewBefore(me, them)) return [{ of: null, cell: 'raised' }];
   if (me.kind === 'general') return pair('anyone');
   if (me.kind === them.kind) return [{ of: null, cell: me.second && !(them.second && me.at < them.at) ? 'own.second' : 'own.first' }];
   if (powerOfRow(them.row) === 'occupiers') return [{ of: null, cell: 'occupiers' }];

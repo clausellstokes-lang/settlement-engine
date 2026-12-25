@@ -237,10 +237,10 @@ export function burnsItsDead(settlement) {
   return burns;
 }
 
-/** A line that speaks of graves, as it is said where the dead are burned (`data/riteLines.js`); any other place says it as it stands. @param {string} line @param {unknown} record @returns {string} */
+/** A line that speaks of graves, as it is said where the dead are burned (`data/riteLines.js`); any other place says it as it stands. @template T @param {T} line @param {unknown} record @returns {T} */
 export function riteLineShown(line, record) {
-  if (!/\b(?:bur(?:y|ied|ies|ials?)|graves?|gravedigger|coffin|body|lie|ground|earth)\b/i.test(line) || !burnsItsDead(record)) return line;
-  return RITE_LINES.reduce((said, [was, now]) => said.replace(was, now), line);
+  if (typeof line !== 'string' || !/\b(?:bur(?:y|ied|ies|ying|ials?)|graves?|gravedigger|coffin|body|lie|ground|earth)\b/i.test(line) || !burnsItsDead(record)) return line;
+  return isMakersWords(record, line) ? line : /** @type {T} */ (/** @type {unknown} */ (RITE_LINES.reduce((said, [was, now]) => said.replace(was, now), String(line))));
 }
 
 /** A line read through a table of phrases, in this town. @param {ReadonlyArray<PhraseTwin>} table

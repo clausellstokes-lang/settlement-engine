@@ -1455,4 +1455,37 @@ describe('V-6-b (the chair\'s ruling V-8, 22:14 UTC): the stability case says V-
     expect(linkKinds.get('mouth') || 0, 'a mouth link stands').toBeGreaterThan(0);
     expect(linkKinds.get('cap') || 0, 'a cap link stands').toBeGreaterThan(0);
   }, 120_000);
+
+  // 2026-12-25 (the second reading of round 1): the sample's temper link went with the second tier of a power's card, so a made card with two tiers of
+  // speakers stands for it: whom it takes follows from the temper heard before it on its tab, within its first tier, and never out of it
+  it('a temper heard moves the speaker of a card with two tiers, within its first tier', async () => {
+    const s = [...born.values()].find((x) => x.npcs.filter((/** @type {any} */ n) => isLawfulSpeaker(n)).length > 12);
+    const people = s.npcs.filter((/** @type {any} */ n) => isLawfulSpeaker(n));
+    const [x, y] = [...new Set(people.map(temperOf))];
+    const [ofX, ofY] = [x, y].map((temper) => people.filter((/** @type {any} */ n) => temperOf(n) === temper));
+    expect(Math.min(ofX.length, ofY.length), 'three of one temper, two of another').toBeGreaterThanOrEqual(3);
+    const versions = Object.fromEntries(['welcoming', 'transactional', 'cautious', 'dismissive'].map((t) => [t, { text: `Said ${t}.` }]));
+    const made = (/** @type {string} */ id, /** @type {any[][]} */ tiers) => ({ kind: 'crisis', id, tab: 'crisis', label: id, state: 'made', pools: ['made.lines'], weight: 'weighty', silent: null, tiers, house: null, power: null, exclude: new Set(),
+      fill: {}, wrongedFit: [], npc: null, keeperTier0: null, catalogId: null, body: false, archetype: null, governments: [] });
+    const real = await import('../../../src/domain/voices/cardsOf.js');
+    const context = /** @type {any} */ (real.cardsOf(s)).context;
+    /** @type {any[]} */ let cards = [];
+    vi.resetModules();
+    vi.doMock('../../../src/domain/voices/cardsOf.js', () => ({ ...real, cardsOf: () => Object.assign([...cards], { context }) }));
+    vi.doMock('../../../src/data/voices/saidLines.js', () => ({ SAID_LINES: { 'made.lines': [1, 2, 3].map((n) => ({ id: `MADE.${n}`, speaker: ['anyone'], versions })) } }));
+    const edited = await import('../../../src/domain/voices/voicePlan.js');
+    vi.doUnmock('../../../src/domain/voices/cardsOf.js');
+    let moved = 0; let read = 0;
+    for (let i = 0; i < 160; i += 1) {
+      const town = { ...s, _seed: `made-${i}`, id: `made-${i}` };
+      const after = (/** @type {any} */ first) => { cards = [made('first', [[first]]), made('second', [[ofX[1], ofY[1]], [ofX[2], ofY[2]]])]; return edited.voicePlanOf({ ...town }, { audience: OWNER_AUDIENCE }); };
+      const [heardX, heardY] = [after(ofX[0]), after(ofY[0])];
+      if (![heardX, heardY].every((p) => p.order.join() === 'crisis:first,crisis:second')) continue;
+      read += 1;
+      expect([heardX, heardY].map((p) => p.speakers.get('crisis:second')), 'the first tier, by the temper not yet heard').toEqual([String(ofY[1].id), String(ofX[1].id)]);
+      moved += 1;
+    }
+    expect(read, 'both cards speak, the made one second').toBeGreaterThan(5);
+    expect(moved).toBe(read);
+  }, 60_000);
 });

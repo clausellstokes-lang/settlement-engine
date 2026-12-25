@@ -52,6 +52,7 @@ import { rootsOf } from '../voices/roots.js';
 import { bondsOf } from '../voices/bonds.js';
 import { isUneasyTie, smallTaleHeld } from './heldByTheCard.js';
 import { coldBetween } from './powersAtOdds.js';
+import { storedRecordOf } from '../display/storedRecord.js';
 import { cardHouseOf } from '../people/cardPowers.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { seedDrawOf } from '../display/seedDraw.js';
@@ -431,7 +432,9 @@ export function townRumorsOf(settlement) {
   if (!settlement || typeof settlement !== 'object') return Object.freeze([]);
   const held = SETS.get(settlement);
   if (held) return held;
-  const out = Object.freeze(composeRumors(settlement));
+  // every surface draws from the record as it is stored, whatever copy of it the surface prints (`display/storedRecord.js`)
+  const stored = storedRecordOf(settlement);
+  const out = stored === settlement ? Object.freeze(composeRumors(settlement)) : townRumorsOf(stored);
   SETS.set(settlement, out);
   return out;
 }
@@ -447,10 +450,10 @@ function tagOf(facts, kind, body) {
   return mark === null ? '' : `.${Math.floor(mark * 4294967296).toString(16).padStart(8, '0')}`;
 }
 
-/** The ids of the rumours their maker changed or deleted (`rumourEdits.js` reads the same store; it imports this file). @param {Record<string, unknown>} s @returns {Set<string>} */
+/** The ids of the rumours their maker changed, deleted, or shows a share's readers (`rumoursKept.js`; `rumourEdits.js` reads the same store and imports this file). @param {Record<string, unknown>} s @returns {Set<string>} */
 function handledIdsOf(s) {
   const stored = rec(rec(rec(s)?.dmNotes)?.rumours);
-  return new Set([...Object.keys(rec(stored?.edits) ?? {}), ...listOf(stored?.removed).map(str)].filter(Boolean));
+  return new Set([...Object.keys(rec(stored?.edits) ?? {}), ...listOf(stored?.removed).map(str), ...listOf(stored?.kept).map(str)].filter(Boolean));
 }
 
 /** @param {Record<string, unknown>} s @returns {Rumor[]} */

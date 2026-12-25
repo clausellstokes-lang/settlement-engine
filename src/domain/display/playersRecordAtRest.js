@@ -14,6 +14,7 @@
  * @enforced-by tests/security/playerFilesAtRest.test.js
  */
 import { toPublicSafe } from './publicSafe.js';
+import { withTiesLaid } from '../people/linesThatFit.js';
 import { projectShareVeil, writeShareVeil } from './galleryVeil.js';
 
 /**
@@ -22,5 +23,5 @@ import { projectShareVeil, writeShareVeil } from './galleryVeil.js';
  * @returns {Record<string, unknown>}
  */
 export function playersRecordAtRest(settlement) {
-  return projectShareVeil(toPublicSafe(settlement || {}), writeShareVeil({}, []));
+  return projectShareVeil(toPublicSafe(withTiesLaid(settlement || {})), writeShareVeil({}, []));
 }

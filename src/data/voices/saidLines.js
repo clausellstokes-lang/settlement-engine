@@ -300,7 +300,7 @@ export const SAID_LINES = deepFreeze({
       } },
     { id: 'SAID.inst.guild-ordinary.2', speaker: ['keeper', 'works-there'],
       versions: {
-        welcoming: { text: 'I know who\'s had a bad year, and I go easy on them.' },
+        welcoming: { text: 'I know who\'s waited longest, and I see them first.' },
         transactional: { text: 'Everybody wants to be seen first, and nobody wants to pay for it.' },
         cautious: { text: 'They lower their voices when I walk past. I notice.' },
         dismissive: { text: 'They can wait their turn.' },
@@ -323,7 +323,7 @@ export const SAID_LINES = deepFreeze({
       versions: {
         welcoming: { text: 'I like it best early, before the shouting starts.' },
         transactional: { text: 'They all want it done by tonight.' },
-        cautious: { text: 'One bad year and they\'d all be at the door at once.' },
+        cautious: { text: 'I count it all again at night. I sleep better.' },
         dismissive: { text: 'We close at dark.' },
       } },
   ],
@@ -998,7 +998,7 @@ export const SAID_LINES = deepFreeze({
       } },
     { id: 'SAID.power.seat-captured.6', speaker: ['member'],
       versions: {
-        welcoming: { text: 'I took this work to help people. I still try.' },
+        welcoming: { text: 'I wanted to help people here. I still try.' },
         transactional: { text: 'Some things are decided before we sit down.' },
         cautious: { text: 'I don\'t ask who came to see us last night.' },
         dismissive: { text: 'I sign what I\'m given.' },

@@ -47,15 +47,13 @@ describe('a verdict speaks of the tale and clears nobody', () => {
     expect(told.filter((x) => x.r.kind === 'half' && x.r.matter === 'cold-power' && quarrel(x.s, x.r.power, x.r.otherPower)).map(all)).toEqual([]);
     expect(told.filter((x) => x.r.kind === 'half' && x.r.matter === 'cold-tie' && cold(x.s, x.r.person, x.r.wrong)).map(all)).toEqual([]);
   });
-  test('a verdict its maker took from the ready ones before says what they say now; the maker\'s own words stand', () => {
+  test('a verdict its maker chose or typed is printed as it stands, a ready one of before too', () => {
     const s = structuredClone(births.find((b) => b.tier === 'town'));
     const id = townRumorsOf(s)[0].id;
-    const say = (/** @type {string} */ truth) => { const t = structuredClone(s); t.dmNotes = { rumours: { edits: { [id]: { words: 'A tale of the maker\'s.', truth } }, added: [] } }; return { so: townRumorWordsOf(t).find((w) => w.id === id)?.so, kept: t.dmNotes.rumours.edits[id].truth }; };
-    expect(say('Half right. Anna Bell holds the secret, not Otto Reed.')).toEqual({ so: 'Half right. The secret in this tale is Anna Bell\'s.', kept: 'Half right. Anna Bell holds the secret, not Otto Reed.' });
-    expect(say('Half right. It is the fence; nothing ties the inn to the crime.').so).toBe('Half right. The crime in this tale belongs to the fence.');
-    expect(say('Half right. Anna Bell is at odds with Otto Reed, not with Jan Hale.').so).toBe('Half right. The bad blood in this tale is between Anna Bell and Otto Reed.');
-    expect(say('Half right. The bad blood is between the Merchants and the Artisans, not the Military.').so).toBe('Half right. The bad blood in this tale is between the Merchants and the Artisans.');
-    expect(say('Anna Bell holds the secret, and Otto Reed knows it.').so).toBe('Anna Bell holds the secret, and Otto Reed knows it.');
+    for (const truth of ['Half right. Anna Bell holds the secret, not Otto Reed.', 'Half right. It is the fence; nothing ties the inn to the crime.', 'Anna Bell holds the secret, and Otto Reed knows it.']) {
+      const t = structuredClone(s); t.dmNotes = { rumours: { edits: { [id]: { words: 'A tale of the maker\'s.', truth } }, added: [] } };
+      expect(townRumorWordsOf(t).find((w) => w.id === id)?.so).toBe(truth);
+    }
   });
 });
 

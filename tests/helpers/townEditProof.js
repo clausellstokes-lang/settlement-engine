@@ -103,6 +103,8 @@ function collectionDifferences(spec, a, b, out) {
     if (!mb.has(k)) { out.push({ op: 'remove', thing: thing(k), at: `${name}[${k}]` }); continue; }
     const next = mb.get(k);
     for (const f of keysOf(item, next)) {
+      // the ledger's mark on a line of a person's card that its maker chose (src/domain/people/chosenLines.js) comes with the line, which the delta lists
+      if (spec.kind === 'person' && (f === '_userEdits' || f === '_authored') && keysOf(item, next).some((g) => !g.startsWith('_') && !sameJson(item[g], next[g]))) continue;
       if (!sameJson(item[f], next[f])) out.push({ op: 'change', thing: thing(k), field: f, at: `${name}[${k}].${f}` });
     }
   }

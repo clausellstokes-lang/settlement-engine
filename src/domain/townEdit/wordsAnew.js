@@ -17,6 +17,7 @@ import { genSettSummary } from '../../generators/narrativeGenerator.js';
 import { factsOf } from '../facts/factsOf.js';
 import { nameOf } from '../rulingPower.js';
 import { secretRows } from './personAttribute.js';
+import { unmark } from '../people/chosenLines.js';
 
 /** @typedef {Record<string, unknown>} Rec */
 /** @typedef {{ fork: (label: string) => any }} Stream */
@@ -30,6 +31,9 @@ const rec = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? /** @type 
 const list = (v) => (Array.isArray(v) ? v.map(rec) : []);
 /** @param {unknown} v @returns {string} */
 const text = (v) => (typeof v === 'string' ? v : '');
+
+/** A card whose lines at these paths the engine wrote again: no choice of its maker's stands on them. @param {Rec} card @param {string[]} paths @returns {Rec} */
+const unchosen = (card, paths) => { const own = { ...card }; for (const path of paths) unmark(own, path); return own; };
 
 /**
  * The record as a goal is dealt on: a conflict keeps a power that left the list, by its name alone, and gives nobody a goal of it.
@@ -56,7 +60,7 @@ export function goalsAnew(settlement, ids, stream) {
   const view = onWhoStands(settlement);
   const dealt = list(dealGoals(view, people, relationships, stream, { keep }));
   const refused = list(refuseWantsBesideSecrets(view, dealt, relationships, { keep, receiptsOf: dealt }));
-  settlement.npcs = refused.map((p) => (ids.has(String(p.id)) ? rec(boundReflexives(p)) : p));
+  settlement.npcs = refused.map((p) => (ids.has(String(p.id)) ? unchosen(rec(boundReflexives(p)), ['goal.short', 'goal.long']) : p));
   layCrisisWants(settlement, { may: (id) => ids.has(id) }); // whoever has a part in a crisis that stands wants something because of it still
 }
 
@@ -77,6 +81,7 @@ export function secretsAnew(settlement, stale, root) {
   const rare = asked.filter((p) => rareRowOf(p.secret));
   if (rare.length) {
     people = list(dealRareSecrets(settlement, people, list(settlement.relationships), { seed, keep: new Set(people.map((p) => String(p.id))) }));
+    for (const { id } of rare) { const at = people.findIndex((p) => p.id === id); people[at] = unchosen(people[at], ['secret.what', 'secret.stakes']); }
     settlement.npcs = people;
     touched.push(...rare.map((p) => String(p.id)));
   }
@@ -95,7 +100,7 @@ export function secretsAnew(settlement, stale, root) {
       const rows = secretRows(settlement, card).rows.filter((r) => !stale(r) && !held.has(r.what));
       if (rows.length) secret = { ...root.fork(String(card.id)).fork('birth').pick(rows) };
     }
-    people[at] = { ...card, secret: secret || null };
+    people[at] = unchosen({ ...card, secret: secret || null }, ['secret.what', 'secret.stakes']);
     touched.push(String(card.id));
     if (!secret) emptied.push(String(card.id));
   }
