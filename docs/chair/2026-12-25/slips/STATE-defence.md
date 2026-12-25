@@ -1,6 +1,6 @@
 # Slips, defence, order, law and magic: STATE
 
-Lane lane/slips-defence-2026-12-25, cut from lane/join-7-2026-12-25 at ccb8a3b1, with the join's 3d721b8a merged in. The list is defence.md beside this file.
+Lane lane/slips-defence-2026-12-25, cut from lane/join-7-2026-12-25 at ccb8a3b1, with the join's 0bde0185 merged in. The list is defence.md beside this file.
 
 ## What stands
 
@@ -25,9 +25,9 @@ The list's twelve settlements, Mossgate and Black Crag were forged and printed a
 | 295 | cured: crime does not stay small where it is organized | a mark on DS-DEF-3 |
 | 122 | cured: the round does not stop a patient thief, organized or not | safetyProfile.js, guardLineUnderTheLaw.js |
 | 181 | cured: beside a ring that puts down chance violence, the petty crime names none | safetyLineTruth.js, crimeKindsShown.js |
-| 186, 208 | cured: the crew is seldom caught. Left: that those who keep order choose not to look is what the crew relies on, and arrests may still come | npcStructure.js |
+| 186, 208 | cured: the crew is seldom caught. Left: that those who keep order choose not to look is what the crew relies on, and arrests may still come | npcStructure.js, linesSaidAnew.js |
 | 123, 274 | cured: where a watch or a garrison keeps its rounds, a visitor sees no place with next to nothing to keep order | outsiderImpressions.js |
-| 164 | cured: the commander's lines no longer say that nothing threatens or that the place is quiet | npcStructureVariants.js, npcStructure.js |
+| 164 | cured: the commander's lines no longer say that nothing threatens or that the place is quiet | npcStructureVariants.js, npcStructure.js, linesSaidAnew.js |
 | 177 | cured: the line about walking late holds with a curfew and without one | DS-DEF-5 |
 | 214, 237 | cured: in a crime wave the line of court and gaol says that there is more crime than they can deal with. Left: the marks "Strong" and "Strained" measure two things, and that sentence joins them | threatAssessment.js |
 | 124, 277 | cured: nowhere, on every line | threatAssessment.js, safetyProfile.js, guardLineUnderTheLaw.js |
@@ -77,9 +77,9 @@ Defence says only that nobody who works it stands with the defence.
 25. "A crew that is seldom caught makes some people curious." NPCs, a constraint.
 26. "Has to argue for every extra hand, though the place could afford it." NPCs, a constraint.
 27. "Finds it hard to argue for paying hired companies." NPCs, a constraint.
-28. "Commands those under arms; the work is the rounds, the roll and the pay." NPCs, a position.
-29. "Keeps those under arms ready, season after season." NPCs, a position.
-30. "Leads a squad on routine work." NPCs, a position.
+28. "Commands those under arms; the work is the rounds, the roll and the pay." NPCs, a position (the power lane has the same words).
+29. Taken back: the power lane's words for the same position stand ("Keeps those under arms ready for when they are needed.").
+30. "Leads a squad on routine work." NPCs, a position (the power lane has the same words).
 31. "The place where the disputed spell was cast is still closed off" History, a lasting effect.
 32. "Stage illusions, and tricks of the light." Services, Illusion shows.
 33. "The able-bodied poor receive shelter and food in exchange for hard work: textiles, grinding, construction. Anyone may leave, though few have anywhere to go." Institutions, the workhouse; the rest of its line stands.
@@ -94,8 +94,8 @@ Defence says only that nobody who works it stands with the defence.
 ## A settlement that is already saved
 
 Composed lines come out new. The guard's lines, the petty crime, the Military's line, the ward and the workhouse are said anew at the print step; the record keeps
-its own words, and what a maker wrote is never touched. The people's six lines (25 to 30) are written at the forge and have no print step in their file, so an older
-save keeps the older words there.
+its own words, and what a maker wrote is never touched. The people's lines (25 to 30) have their rows in linesSaidAnew.js,
+the power lane's table, so an older save prints the new words on a card as well.
 
 ## What is next
 
@@ -103,19 +103,19 @@ Nothing is open on this lane. For the chair: the recorded surfaces and the close
 
 ## What is red and why
 
-Every test file that names a touched file was run here and on the join's tip in a second worktree, and the failing names were laid side by side. No name is red
-here that is not red there.
+The test files that name a touched file were run here, every red one on the join's tip too in a second worktree, and the failing names were laid side by side. No name
+is red here that is not red there.
 
 Recorded surfaces that move by the cured words. They were red before this lane and are not recorded again:
 - tests/property/generatorGoldenMaster.test.js and tests/generators/generationForkCensus.test.js: the reworded lines of the guard, the crews, the commanders, the
   Military and the disputed spell.
 - tests/property/dossierProseManifest.test.js, tests/property/editCorpusRatchet.test.js and the counts of tests/domain/stateProseKernel.test.js: two lines more in the
-  corpus of Defence (sentences 1 and 2), three lines under new words, five marks more.
+  corpus of Defence (sentences 1 and 2), three lines under new words, four marks more. The same two lines are counted in dossierStateProseProjection.contract,
+  composeStateProse, proseComposed, proseEntryContradiction, proseMoveGrammar, proseWaveGate and proseWiringCensus, all red at the join's tip by their counts.
 - tests/property/espionageDormancyFence.test.js: its recorded hash, by the same words. The spies' own fence, tests/property/espionageRiderDormancyFence.test.js, is
   green, and its number did not move.
 - tests/ui/safetyReaderBytes.test.jsx: every row of it was already moved at the join's tip.
-- tests/domain/bar4CorpusDefKinds.test.js: old; the village it reads has no threat on its record any more, there or here.
-That only words moved is shown by the births above: the records were laid side by side leaf by leaf.
+- tests/lint/factLayers.walker.test.js: one file more on its list of readers, magicProvisionShown.js, for it asks where Services or Power speaks of magic.
 
 Closed lists, with the rows this lane moves. None of them was edited:
 - tests/lint/presumptionClasses.register.json. New: guardLineUnderTheLaw.js, two; threatAssessment.js, the line of walls and garrison; safetyProfile.js, "standard patrol
