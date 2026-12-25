@@ -141,10 +141,10 @@
     .lk-dr__actions > .lk-dr__head > summary { min-height: 1.5rem; margin: 0 0 0.25rem; }
     .lk-dr__actions:has(> .lk-dr__head:not([open])) { padding-bottom: 0; }
     /* A LOW WINDOW (LAST CHECKS 1): where the box, its list at three lines, does not fit at its spot, it gives up its spare room (the
-       part says so, `data-tight`), and the actions stand whole under a list that scrolls. */
+       part says so, `data-tight`), and the actions stand whole under a list that scrolls. The room under the last
+       action stays: the footer strip's torn head reaches into it. */
     .lk-dr[data-tight] { --lk-dr-pad: 0.25rem; padding-bottom: 0; }
     .lk-dr[data-tight] > .lk-dr__head > summary { min-height: 1.75rem; }
-    .lk-dr[data-tight] .lk-dr__actions { padding-bottom: 0.25rem; }
     .lk-dr[data-tight] .lk-dr__actions > .lk-dr__head > summary { margin-bottom: 0; }
 
     /* AT THE PAGE'S END THE BOX STAYS (the owner's order of 2026-12-23, in place of T-26 point 2 (e)'s fade over the last 9rem of

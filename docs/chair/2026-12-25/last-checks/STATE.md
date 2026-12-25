@@ -7,7 +7,9 @@ Branch: lane/last-checks-2026-12-25. Start commit: e604dbd528. No pull request, 
    at its spot, it gives up its spare room (`data-tight`); where a line of the list still does not fit (about 340 px high and less), list
    and actions scroll in one scroll and nothing runs out. src/components/organic/DossierRail.jsx, dossierRail.css.
    e2e/bookmarks-one-spot.spec.js: case 3 (the Power tab's long list) had its first turn and is green.
-2. e2e/top-picture.spec.js: nine turns, the bar as it was; the Gallery case run with the server on 5174. All seven green.
+2. e2e/top-picture.spec.js: nine turns, the bar as it was; the Gallery case run with the server on 5174. All seven green. Its two whole
+   pulls on the desk read the slide 9 px too early now and then (3 of 9 runs of the Gallery case on a busy machine): they turn
+   on until the sheet is gone and then read, the same bars; 20 of 20 since.
 3. e2e/dossier-bookmarks-box.spec.js: nine of nine green as it stood. It reads the box's place nowhere, so no rule moved; its head
    comment says where that place is held. Two pins of the sheet's text (tests/ui/dossierBookmarks.test.jsx, dossierBookmarksSide.test.jsx)
    were red since d39f2321bb and are set to the new place.
@@ -25,8 +27,16 @@ Branch: lane/last-checks-2026-12-25. Start commit: e604dbd528. No pull request, 
    the paper's own foot, the 6th deal: 116, 93 and 104 px at every height and width read. Its head and sides are as they were; the three other
    outlines are the same to the byte. src/design/paperEdge.js, scripts/generate-wash-outlines.mjs, src/styles/wash/wash-home.css.
 
+6. scripts/.observed-shape-readers-baseline.json: NOT MOVED BY THIS WORK, so not written. Scanned at the start commit and at this lane's
+   second commit, in a clone with the whole history: the same reads in all 601 files. The gate itself is red before and after, for the chair:
+   seven generated inputs moved since its last writing, and 66 files read otherwise than it froze (createdLines.js, changeFacts.js and
+   changeLogView.js among those it does not hold yet). New rows need the reasoned door, not the shrinking one.
+LOOKED AT, at 1440 by 900, 1920 by 1080, 390 by 844 and 1440 by 360: a made draft, "Change settlement", the Gallery's shared settlement, at
+   rest and further down, and pulled at 1440 by 900; the home page's fourth sheet at the three desk windows (a phone's home page draws no such sheet).
+   In the low window the last action keeps its room above the footer strip's torn head.
+
 ## Next
-6. scripts/.observed-shape-readers-baseline.json by its own door. The looks at all four windows. The type gates by the push.
+Nothing of this order is left.
 
 ## 10. FOR docs/BRAND_AND_STYLE.md (another builder's)
 - THE PULL AT THE TOP: At the top of a page that stands on the painting, a pull (the wheel, or a finger) slides the page's sheet down
@@ -39,6 +49,10 @@ Branch: lane/last-checks-2026-12-25. Start commit: e604dbd528. No pull request, 
 ## Red, and why
 - Old, the same over the start commit: 16 tests of 147 neighbouring files, among them tests/lint/writerReach.walker (its register),
   tests/copy/wordsBuildC.pins, tests/lint/oneList.walker, tests/ui/libraryLivingSurface.
+- Old, the same names and the same words over the start commit: 8 cases in 6 of the 31 guards of the tree run here (clampPrimitiveBaseline,
+  economyReadModelCoverage, mutationCoverageManifest, noGreenWords, sovereigntyLightingContract, styleLaw).
+- e2e/change-settlement.spec.js, its first case: red once with three browser files running at once (one request to the server more than it
+  counts, as the number is typed), green twice alone here and twice over the start commit. Not looked into further.
 - supabase/functions/_shared/engineBundle.js is older than the function that imports it, so the browser tests' engine server does not start
   from a fresh checkout. Here it was built locally (npm run build:edge-shared) to start the server, and the built files put back; none
   of them is in this branch.
