@@ -109,9 +109,9 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   endedConflicts: 'Ended conflicts',
   changedConflicts: 'Changed conflicts',
   sameInfluence: 'No power gains or loses influence.', // where people or conflicts move and no power's figure does
-  inInstitutions: 'NPCs in an institution',
-  placesInPowers: 'Places in the powers',
-  newNameOn: 'The new name is also on',
+  inInstitutions: 'Institutions',
+  placesInPowers: 'Places in powers',
+  newNameOn: 'Also renamed on',
   governmentLabel: 'Government', powersLabel: 'Powers', rulerLabel: 'Ruler', whoRules: 'Who rules', namesHeading: 'Names', legitimacyLabel: 'Legitimacy', occupiersRule: 'The Occupiers rule while the occupation lasts.', // GOVERNMENT ONE 8: the two groups of that page, the labels the Library's Edit Names has
   powersHeading: 'The powers', // TOWN SECOND 7: the town's powers page, the Power tab's own head
   // THE RUMOURS PAGE (RUMOURS EDIT 1; the owner's words of about 21:07 UTC on 2026-12-21), its words as the last wording pass left them
@@ -307,7 +307,7 @@ export const tieLine = (one, other, kind) => `${one} and ${other}: ${kind || TOW
 /** Two powers and what they fight over. @param {string} one @param {string} other @param {string} issue */
 export const conflictLine = (one, other, issue) => `${one} against ${other}${issue ? `: ${issue}` : ''}`;
 /** How many of the NPCs an institution has. @param {string} house @param {number} a @param {number} b */
-export const peopleInLine = (house, a, b) => `${house}: from ${a} to ${b}`;
+export const peopleInLine = (house, a, b) => `${house}: from ${a} to ${b} ${b === 1 ? 'NPC' : 'NPCs'}`;
 /** A place in a power ("first", "second", "third", or none of them). @param {string} word */
 const placeWord = (word) => (word === 'member' ? 'a member' : word);
 /** One person's place in one power: what comes, what moves, what goes. @param {string} power as a sentence names it @param {string | null} was @param {string | null} now */

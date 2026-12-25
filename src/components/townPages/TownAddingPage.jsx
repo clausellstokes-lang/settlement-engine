@@ -39,7 +39,8 @@ import { useChosenSteps, tellTogether } from './useChosenSteps.js';
 import { rankAddingRows, servicesOfInstitution, isHeldRow } from './addingSearch.js';
 import { institutionFit } from '../../domain/townEdit/institutionFit.js';
 import { heldEntries, heldTold } from './heldNames.js'; import { countPicked, measureSaved } from './pickedNames.js'; // REMOVING 1
-import WhatChanges, { toldOf } from './WhatChanges.jsx';
+import WhatChanges from './WhatChanges.jsx';
+import { toldWhole } from './toldWhole.js';
 import { aToZ, crisisName, forItsSize, instName, summary } from './changeSummary.js';
 
 /**
@@ -167,7 +168,7 @@ function AddingPage({ kind, saveId, onClose }) {
   const [openFault, setOpenFault] = useState(/** @type {null | string} */ (null));
   // THE SIZE SHOWN (NO FOLDS, F1): the town's own until a maker presses another; null is all sizes
   const [sizePressed, setSize] = useState(/** @type {string | null | undefined} */ (undefined));
-  const [shown, setShown] = useState(/** @type {null | ReturnType<typeof toldOf>} */ (null));
+  const [shown, setShown] = useState(/** @type {null | ReturnType<typeof toldWhole>} */ (null));
   const [saveFault, setSaveFault] = useState(/** @type {null | string} */ (null));
   const [saving, setSaving] = useState(false);
   const [asking, setAsking] = useState(/** @type {null | (() => void)} */ (null));
@@ -244,9 +245,9 @@ function AddingPage({ kind, saveId, onClose }) {
   // WHAT IS CHOSEN (NO FOLDS, G3): several at once, each a step of the working copy (useChosenSteps.js). What follows from them
   // together is told when every press is worked.
   const { chosen, refused, working, press } = useChosenSteps(get, set, (laid) => {
-    setShown(laid.length ? toldOf(tellTogether(laid), (line) => laid.some((c) => line.op === (String(c.change.kind).startsWith('remove') ? 'remove' : 'add') && isChoice(line.thing, c.change)),
+    setShown(laid.length ? toldWhole(tellTogether(laid), (line) => laid.some((c) => line.op === (String(c.change.kind).startsWith('remove') ? 'remove' : 'add') && isChoice(line.thing, c.change)),
       base, selectTownEdit(get())?.town?.settlement,
-      (told, before, after) => summary(told, before, after, { withRole: true, beside: laid.filter((c) => String(c.change.kind).endsWith('-institution')).map((c) => String(c.change.name)) })) : null);
+      (told, before, after) => summary(told, before, after, { withRole: true, beside: laid.filter((c) => String(c.change.kind).endsWith('-institution')).map((c) => String(c.change.name)) }), { things: true }) : null);
   });
   const count = chosen.length;
   // BLACK IS WHAT THE SETTLEMENT WILL HAVE: its own names but those pressed out, and those pressed in

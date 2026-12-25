@@ -62,6 +62,7 @@ function open(kind) {
     lines: (/** @type {string} */ at) => [...column().querySelectorAll(`${at} .tp-changes__run`)].map((p) => p.textContent) };
 }
 const BEFORE = 'What changesNothing changes yet.';
+const WORKING = 'What changesWorking out what changes\u2026';
 const quiet = async (/** @type {any} */ page) => waitFor(() => expect(page.column()?.textContent).toBe(BEFORE), { timeout: 30_000 });
 
 describe('a new NPC', () => {
@@ -98,7 +99,7 @@ describe('a new NPC', () => {
       act(() => { vi.advanceTimersByTime(300); });
     }
     expect(watch.asked).toEqual([]);
-    expect(page.column().textContent).toBe(BEFORE);
+    expect(page.column().textContent, 'one steady line from the first letter until the answer').toBe(WORKING);
     act(() => { vi.advanceTimersByTime(700); });
     vi.useRealTimers();
     await waitFor(() => expect(page.q('[data-town-refusal="name_taken"]')).not.toBeNull(), { timeout: 30_000 });
