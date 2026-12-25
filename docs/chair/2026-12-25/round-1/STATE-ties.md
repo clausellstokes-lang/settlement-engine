@@ -1,6 +1,6 @@
 # STATE: ties, wants, votes and debts
 
-Lane lane/r1-ties-2026-12-25, cut from 686072c3. The list is ties.md beside this file.
+Lane lane/r1-ties-2026-12-25, cut from 686072c3. The joined copy is merged in at 4d0642eb. The list is ties.md beside this file.
 
 ## What stands
 
@@ -28,14 +28,17 @@ Lane lane/r1-ties-2026-12-25, cut from 686072c3. The list is ties.md beside this
 5. The ruler's borrowed money: cured (ties.js, borrowedByRuler). The kind stands only where the one of the government rules or is the first
    of the power that does. The conflicts are drawn from the people at odds, and an institution's bonds from friends, kin and rivals, so a kind of
    either sort moved a conflict or a figure. The one kind of the ordinary list that moves neither takes its place: mutual leverage, or by a key of
-   the two the secret it widens into. In a settlement saved before the kind stays, and its lines say no public money.
+   the two the secret it widens into. In a settlement saved before the kind stays, and its lines say no public money and no council.
 6. Cousins on opposite sides: cured (TIE_LINE_ASKS, family_complication 4 and 7: no power and no house in common).
 8. "Only" and "nothing else": cured (wary_alliance 1 and 9: no second tie of the two).
 9. One event told of two people: cured (tiesThatFit, told): a person who has a line with one neighbour says the next with another, while the
-   list has one left.
+   list has one left that states as much trust. In the largest places a list runs out, and a line that tells no event may stand twice at one person
+   (sends people with hard questions to; gives advice now and then).
 10. Counsel given by the younger: cured (linesThatFit.js; tieWiden.js, so that a birth and a change of the places agree). Of two of an age the
    better placed gives it. "Stands above" is asked of the places.
-11. A tie that swears by a virtue the card denies: cured (keepsWord: how they deal, their flaw, a secret of a lie).
+11. A tie that swears by a virtue the card denies: cured (keepsWord: how they deal, their flaw, a secret of a lie). Lines the list missed, closed with it:
+   elder_counsel 0 and 3 (answers plainly, tells the truth), conscience_counsel 7, old_debt 9 (has kept every term). conscience_counsel 4 (they have not
+   spoken since) asks that the two have no second tie, as class 8 does.
 12. A house without a till: cured (wantsThatFit.js, NO_TILL): the customs of a small place, its watch and militia, which serve unpaid, its burial
    ground and common land, a druids' circle, and what a maker made on a shelf that takes no money. The want becomes one of the person's own
    nature or of a tie.
@@ -43,6 +46,7 @@ Lane lane/r1-ties-2026-12-25, cut from 686072c3. The list is ties.md beside this
 14. Good times at a house that is short: cured (wantOnPrices.js): short, stopped, or more hands than needed, and five lines go through the one door.
    A house is known by its own name too, where the page calls it by another noun.
 15. A want the tie has met: cured (WANTS_DENIED_BY_TIE, eleven lines). The one who speaks for a power in a conflict does not want to speak once.
+   A want offered to a maker to choose is one the page would say as it is (wantStandsOn, asked by personAttribute.js).
 16. The next blow under a truce: cured (TRUCE_LINES), read from the stored tie.
 
 ## Every new sentence
