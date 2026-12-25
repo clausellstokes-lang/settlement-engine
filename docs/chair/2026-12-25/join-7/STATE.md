@@ -56,7 +56,8 @@ Branch lane/join-7-2026-12-25, cut from lane/last-checks-2026-12-25 at 9b75f00af
 ## The proof after the first half
 
 - tests/property/espionageRiderDormancyFence.test.js: green after economics-true, its number unmoved.
-- tests/ui/whatChangesFollows.test.js (66 settlements): green after what-changes' second part, and after economics-true.
+- tests/ui/whatChangesFollows.test.js (66 settlements): green after what-changes' second part, after economics-true, and after import-cures, trait-choices and
+  wide-dossier together, all six sizes; the fence with it.
 
 ## The proof of the first half
 
