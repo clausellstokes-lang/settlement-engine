@@ -35,8 +35,8 @@ const HEALING_ONLY = /heal|priest|temple|church|monaster|friary|cathedral|worshi
 /** @param {unknown} house a house, or its name @returns {boolean} */
 export const healsAlone = (house) => HEALING_ONLY.test(String(/** @type {{ name?: unknown } | null} */ (house)?.name ?? house ?? ''));
 
-/** The houses in which several people work magic together. */
-const MANY_CASTERS = /mages[\u2019']? (?:guild|district)|academy of magic|arcane academy|magical academy/i;
+/** Whether several people work magic together in a house the census has already named: a guild or a quarter of mages, or an academy. @param {string} name @returns {boolean} */
+const holdsMany = (name) => /\b(?:guild|district|academy)\b/i.test(name);
 /** The houses that do heavy work, carry people or send word by magic. */
 const WORKS_BY_MAGIC = /golem|undead lab|teleport|message network|airship/i;
 /** The houses whose magic is no ward: they carry, trade or labour by it. */
@@ -45,6 +45,15 @@ const WARDS_NOTHING = /golem|undead lab|teleport|message network|airship|planar|
 /** The houses that work magic and are no healers' houses. @param {unknown} record @returns {Record<string, unknown>[]} */
 export const arcaneHouses = (record) => practisingInstitutions(sourceOf(record)).filter((inst) => !healsAlone(inst));
 
+/** One person's small magic, a shop, and the houses that carry, trade or labour by magic: no place of learning. */
+const NO_LEARNING = /hedge wizard|enchanter|golem|undead lab|teleport|network|airship|planar|dream parlo|dragon/i;
+/**
+ * Whether a house of learning in magic stands: a wizard's tower, a guild, a quarter or an academy of mages, or a scribe of spells. The line
+ * of the learned (DS-GEN-17 LETTERED) calls magic a trained trade.
+ * @param {unknown} record @returns {boolean}
+ */
+export const learnedHouseStands = (record) => arcaneHouses(record).some((inst) => nameOf(inst) !== '' && !NO_LEARNING.test(nameOf(inst)));
+
 /**
  * HOW MANY WORK MAGIC HERE, the healers apart: a guild, a district or an academy is several; any other house is one, with the person
  * who keeps it; a person of no such house is one more.
@@ -52,7 +61,7 @@ export const arcaneHouses = (record) => practisingInstitutions(sourceOf(record))
  */
 export function castersHere(record) {
   if (!record || !magicWorksAt({ settlement: record })) return 0;
-  const houses = arcaneHouses(record).reduce((sum, inst) => sum + (MANY_CASTERS.test(nameOf(inst)) ? 2 : 1), 0);
+  const houses = arcaneHouses(record).reduce((sum, inst) => sum + (holdsMany(nameOf(inst)) ? 2 : 1), 0);
   return houses + practisingPeople(sourceOf(record)).filter((npc) => !healsAlone(npc?.role)).length;
 }
 

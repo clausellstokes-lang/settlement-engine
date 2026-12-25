@@ -18,7 +18,7 @@ export const MAGIC_SOLD_QUIETLY = 'Magic is sold on the quiet: false faces, scry
 export const FORBIDDEN_MAGIC_SOLD = 'Forbidden components, illegal rituals and forgeries are for sale, and the forgeries pass for the real thing. Nobody will say who works the magic.';
 
 /** The lines of the forge that speak of several who practise. */
-const MISUSED = /^Practitioners misuse (?:tower resources|alchemical knowledge|magical ability) for money\. /;
+const MISUSED = /^Practitioners misuse [a-z ]+ for money\. They sell false faces, /;
 const SOLD_UNLAWFULLY = /^(?:Alchemists|Members of the mages' guild|Magical practitioners)\b.* working outside the law sell forbidden components, /;
 
 /**
