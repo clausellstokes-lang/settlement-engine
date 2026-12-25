@@ -30,12 +30,12 @@ describe('300 forged settlements', () => {
       for (const [name, rows] of says) {
         expect(rows.slice(2).map((r) => r.of), `${name} speaks of every other, the ruler first`).toEqual(listed.filter((other) => other !== name));
         expect(rows.slice(0, 2).map((r) => r.about)).toEqual(['self', 'place']);
-        for (const r of rows) { expect(r.text.trim(), `${name} of ${r.of}`).not.toBe(''); expect(r.text).not.toMatch(/[{}]|undefined|null/); }
+        for (const r of rows) expect(/\w/.test(r.text) && !/[{}]|undefined|null/.test(r.text), `${name} of ${r.of}: ${r.text}`).toBe(true);
         rowsRead += rows.length;
       }
       const sentences = [...says.values()].flat().flatMap((r) => r.text.split(/(?<=[.!?])\s+/));
       expect(sentences.filter((line, i) => sentences.indexOf(line) !== i), 'no sentence twice').toEqual([]);
-      for (const f of s.powerStructure.factions) expect(withoutRivalNotes(f.desc), 'a description keeps its own words').not.toBe('');
+      for (const f of s.powerStructure.factions) expect(withoutRivalNotes(f.desc).length, 'a description keeps its own words').toBeGreaterThan(0);
       expect(JSON.stringify(s), 'nothing is written').toBe(before);
     });
     expectNoSeedFailures(failures, `the fifty of the size ${settType}`);

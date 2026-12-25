@@ -29,7 +29,7 @@ describe('what the powers say is loaded late', () => {
     }
     // the walker cannot read the print's caller (a line comment of its own holds the two marks that open a block): read by its words
     const print = readFileSync(join(ROOT, 'src/utils/generateSettlementPDF.js'), 'utf8');
-    expect(print).toContain("from '../lib/powerSays.js'"); expect(print).not.toMatch(/from '[^']*(?:data|display)\/powerSays/);
+    expect(print).toContain("from '../lib/powerSays.js'"); expect(print).not.toMatch(/from '[^']*(?:data|display)\/powerSays/); // anchored: the same source names the door
     const code = readFileSync(door, 'utf8');
     expect([...moduleSpecifiers(code, FOLLOW_ALL)].filter((x) => /powerSays/.test(x)).sort()).toEqual(['../data/powerSays/index.js', '../domain/display/powerSays.js']);
   });
@@ -48,7 +48,9 @@ describe('the built site', () => {
     const chunks = readdirSync(ASSETS).filter((f) => f.endsWith('.js'));
     const own = chunks.filter((f) => /^power-says-lines-[\w-]+\.js$/.test(f));
     expect(own).toHaveLength(1);
-    expect(readFileSync(join(ROOT, 'dist/index.html'), 'utf8')).not.toContain(own[0]);
+    const html = readFileSync(join(ROOT, 'dist/index.html'), 'utf8');
+    expect(html).toContain('/assets/');
+    expect(html).not.toContain(own[0]); // anchored: the page names its chunks above
     const importers = chunks.filter((f) => f !== own[0] && new RegExp(`(?:from|import)\\s*"\\./${own[0].replaceAll('.', '\\.')}"`).test(readFileSync(join(ASSETS, f), 'utf8')));
     expect(importers).toEqual([]);
   });

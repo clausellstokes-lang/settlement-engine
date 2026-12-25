@@ -14,6 +14,8 @@ Branch lane/power-says-2026-12-25, cut from lane/join-7-2026-12-25 at dd9d892586
   forge's own writer over every note, both ways.
 - "Could contend, bound to the Artisans" in the seat's list and in the power's row (powerView.js :: powerMarkOf).
 - The search finds a power by what it says, at the rank of a word of the text, on the maker's page alone: its law is that a thing is found by the strings its card shows.
+- The Chronicle reads the maker's page off, so it reads these rows too, each whole, as it reads the quotes (changeLog/pageRead.js, readPages.jsx). A change that makes a power
+  say something else is told there as every other change of the page is.
 - tests/property/powerSaysForge.test.js: 300 forged settlements. tests/components/powerSaysRows.test.jsx: the page and the reader. tests/build/powerSaysLazy.test.js: the first paint and the worker.
 
 ## FOR WHOEVER WRITES THE LINES: how many a cell needs

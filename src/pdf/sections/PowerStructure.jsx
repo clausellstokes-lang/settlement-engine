@@ -182,7 +182,10 @@ function RuleAndSuccession({ lineage, occupied }) {
   );
 }
 
-/** @param {any} settlement @param {{ name: string, description: string | null }} faction @returns {string | null} */
+/** A power's card stands whole on one page; with more rows than these it would be taller than a page, and runs over. */
+const LONGEST_WHOLE = 24;
+
+/** What the description says beside the rows. @param {any} settlement @param {{ name: string, description: string | null }} faction @returns {string | null} */
 function descriptionBesideRows(settlement, faction) {
   const row = (settlement?.powerStructure?.factions || []).find((f) => (f?.faction || f?.name) === faction.name);
   if (!row || typeof row.desc !== 'string' || isMakersWords(settlement, row.desc)) return faction.description;
@@ -208,7 +211,7 @@ function FactionCard({ faction, index, entityIndex, voices = null, says = null, 
         borderRadius: 2,
         backgroundColor: palette.card,
       }}
-      wrap={rows.length > 0}
+      wrap={rows.length > LONGEST_WHOLE}
     >
       {/* row 1505: "Officials · Holds the seat · 47% · Strong"; the figures of a settlement add up to 100, so each is a share */}
       <Text style={{ ...type.body, fontSize: pt['9.5'], color: palette.muted, marginBottom: 3 }}>

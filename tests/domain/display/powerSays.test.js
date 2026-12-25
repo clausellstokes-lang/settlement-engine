@@ -190,7 +190,7 @@ describe('second groups, occupiers and the powers of a maker', () => {
   test('a power that the record does not hold is neither heard nor spoken of', () => {
     const says = saysOf(place({ factions: THREE.slice(0, 2), ties: [['Merchants', 'Organized Crime', 'tense']], conflicts: [['Artisans', 'Organized Crime']] }));
     expect([...says.keys()]).toEqual(['Artisans', 'Merchants']);
-    expect(JSON.stringify([...says])).not.toMatch(/Organized Crime|crime/);
+    expect(JSON.stringify([...says])).not.toMatch(/Organized Crime|crime/); // anchored: the two that stand are found to speak above
   });
 });
 

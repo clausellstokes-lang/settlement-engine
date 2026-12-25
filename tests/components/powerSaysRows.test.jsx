@@ -8,7 +8,8 @@ import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
 import { cleanup, render, screen, within } from '@testing-library/react';
 vi.mock('../../src/data/powerSays/index.js', async () => ({ POWER_LINES: (await import('../helpers/powerSaysStandIn.js')).standInLines(24) }));
 import PowerTab from '../../src/components/new/tabs/PowerTab.jsx';
-import { VoicesAudience } from '../../src/components/primitives/CardVoice.jsx';
+import { blocksRead } from '../../src/components/changeLog/pageRead.js';
+import { VoicesAudience, loadVoices } from '../../src/components/primitives/CardVoice.jsx';
 import { loadPowerSays, pageOrderOf } from '../../src/lib/powerSays.js';
 import { enumerateDossierObjects, rankDossierObjects, MATCH } from '../../src/domain/dossier/dossierSearch.js';
 import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
@@ -30,7 +31,7 @@ const rowsOf = (block) => [...block.querySelectorAll('dl > div')].map((row) => [
 
 let forged;
 beforeAll(async () => {
-  await loadGenerationLawPayloads();
+  await Promise.all([loadGenerationLawPayloads(), loadVoices()]);
   forged = generateSettlementPipeline(birthConfig({ settType: 'city' }), null, { seed: 'says-city', customContent: {} });
 }, 60_000);
 afterEach(cleanup);
@@ -51,7 +52,7 @@ describe('the maker\'s page', () => {
     const [block] = await screen.findAllByTestId('power-says');
     const words = screen.getByText('The established merchants.');
     expect(words.compareDocumentPosition(block) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(container.textContent).not.toContain('outpaced');
+    expect(container.textContent).not.toContain('outpaced'); // anchored: the description's own words are found on this page above
   });
   test('a description the maker wrote is never cut', async () => {
     const own = town(); own.makersWords = [own.powerStructure.factions[1].desc];
@@ -65,6 +66,14 @@ describe('the maker\'s page', () => {
     const names = pageOrderOf(forged);
     expect(blocks).toHaveLength(names.length);
     for (const block of blocks) expect(rowsOf(block)).toHaveLength(names.length + 1);
+  });
+  test('the Chronicle, which reads the page off, holds each row as one line: whom it is about, and the words whole', async () => {
+    const { container } = draw(town(), 'owner');
+    await screen.findAllByTestId('power-says');
+    const card = blocksRead(container).find((b) => b.name === 'Merchants' && b.head === 'The powers');
+    const at = card.lines.findIndex((l) => l.label === 'What they say');
+    expect(card.lines.slice(at + 1).map((l) => l.label)).toEqual(['Their own place', 'The town', 'Artisans', 'Organized Crime']);
+    for (const line of card.lines.slice(at + 1)) expect(line.words).toMatch(/^“merchants .*”$/);
   });
   test('the search finds a power by a word it says, at the rank of a word of the text', async () => {
     const s = town(); const powerSays = (await loadPowerSays())(s);
@@ -85,7 +94,8 @@ describe('a reader', () => {
     for (const s of [town(), forged]) for (const record of [s, toPublicSafe(s)]) {
       const { container } = draw(record, 'reader', props);
       await new Promise((done) => { setTimeout(done, 20); });
-      expect(container.innerHTML).not.toMatch(/What they say|power-says|Their own place| \d+\.”/);
+      expect(container.textContent).toContain('The powers');
+      expect(container.innerHTML).not.toMatch(/What they say|power-says|Their own place| \d+\.”/); // anchored: the same page's list of powers is found above
       cleanup();
     }
     expect(draw(town(), 'reader', props).container.textContent).toContain(NOTE);

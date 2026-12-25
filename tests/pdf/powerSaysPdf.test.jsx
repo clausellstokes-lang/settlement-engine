@@ -44,8 +44,8 @@ describe('the print', () => {
   test('handed no rows it prints as it did: no heading, no row, every description whole', () => {
     for (const none of [null, {}]) {
       const texts = printed(none);
-      expect(texts).not.toContain('What they say');
       expect(holdsNote(texts), 'the plant: a note stands in this city').toBe(true);
+      expect(texts).not.toContain('What they say'); // anchored: the same print is found to hold a note above
     }
   });
 });

@@ -330,7 +330,7 @@ export function PowerRow({ settlement, row, i, reader, rowRef, noShare = false, 
         <Unfolded summary={entry}>
           {described && <p><FieldWords part={address} field={['desc']} selfId={selfId}><RegisterMentions text={desc} selfId={selfId} /></FieldWords></p>}
           {crisisNote && <p className="lk-i"><RegisterMentions text={crisisNote} selfId={selfId} /></p>}
-          <PowerSays rows={says.rows} nameShown={(name) => townPrinted(houseNameShownOf(name, settlement))} Words={RegisterMentions} />
+          <PowerSays rows={says.rows} nameShown={(name) => townPrinted(houseNameShownOf(name, settlement))} selfId={selfId} Words={RegisterMentions} />
         </Unfolded>
       ) : entry}
     </div>
