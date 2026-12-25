@@ -245,13 +245,16 @@ revoke all on function public.list_support_pictures(uuid) from public, anon;
 grant execute on function public.list_support_pictures(uuid) to authenticated;
 
 -- -- 6. the files no message holds ---------------------------------------------------------------------------
+-- plpgsql, so that the file is applied where no storage stands (a rehearsal's bare database): its words are read when it is asked.
 create or replace function public.support_pictures_without_message(p_limit integer default 200)
 returns setof text
-language sql
+language plpgsql
 stable
 security definer
 set search_path = public, pg_temp
 as $$
+begin
+  return query
   select o.name
     from storage.objects o
    where o.bucket_id = 'support-pictures'
@@ -259,6 +262,7 @@ as $$
      and not exists (select 1 from public.support_pictures s where s.name = o.name)
    order by o.created_at
    limit greatest(1, least(coalesce(p_limit, 200), 1000));
+end;
 $$;
 revoke all on function public.support_pictures_without_message(integer) from public, anon, authenticated;
 grant execute on function public.support_pictures_without_message(integer) to service_role;

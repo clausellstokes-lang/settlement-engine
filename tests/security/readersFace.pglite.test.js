@@ -99,11 +99,11 @@ describe('254: the server\'s face is the browser\'s', () => {
 
   it('places born with another power in the seat, by every way of ruling: the same record and the same ids, word for word', async () => {
     const born = [['real-199', 'town', { priorityMilitary: 95 }], ['real-28', 'city', { priorityMagic: 95 }], ['real-28', 'city', { priorityEconomy: 95 }], ['real-170', 'village', { priorityReligion: 95 }],
-      ['real-2', 'hamlet', { priorityReligion: 95 }], ['real-0', 'village', { priorityReligion: 95 }], ['real-43', 'town', { priorityMilitary: 95 }], ['real-255', 'town', { priorityMagic: 95 }]].map(([seed, size, dials]) => hiddenHolder(seed, size, dials));
+      ['real-2', 'hamlet', { priorityReligion: 95 }], ['real-0', 'village', { priorityReligion: 95 }], ['real-43', 'town', { priorityMilitary: 95 }], ['real-4', 'town', { priorityMagic: 95 }]].map(([seed, size, dials]) => hiddenHolder(seed, size, dials));
     const places = [...born, ...hiddenHolders(14)];
     const ruler = (s) => s.npcs.find((c) => (c.memberships ?? []).some((m) => m.power === s.powerStructure.governingName && m.rank === 1));
     expect([...new Set(places.map((s) => s.powerStructure.seat.way))].sort()).toEqual(expect.arrayContaining(['council', 'crown', 'office', 'steward']));
-    expect(born.map((s) => ruler(s).id)).toEqual(['npc_seat', 'npc_royal_seat', 'npc_royal_seat', 'npc_seat', 'npc_seat', 'npc_parish_church', 'npc_town_watch', 'npc_lord_s_appointee']);
+    expect(born.map((s) => ruler(s).id)).toEqual(['npc_seat', 'npc_royal_seat', 'npc_royal_seat', 'npc_seat', 'npc_seat', 'npc_parish_church', 'npc_town_watch', 'npc_lord_s_appointee']); // the last is real-4 since 2026-12-25: the ruler of real-255 is of the hunter's lodge now and keeps that house on the page, as an honest place's does
     const apart = [];
     for (const [n, s] of places.entries()) {
       const want = readerFaceOf(s);
@@ -295,6 +295,20 @@ describe('254: the server\'s face is the browser\'s', () => {
     const { data } = await page(12);
     expect(JSON.stringify(data)).not.toMatch(/holder|regent/i); // anchored: the same sentences are read on the next line
     expect([data.pressureSentence, data.relationships[0].description, data.prominentRelationship.phrasing]).toEqual(["Face Ford's Mayor says nothing, and the Mayor who first saw it has gone quiet.", 'Ada and Bea have fallen out, and the mayor lies awake over it.', 'Ada wants more. The Mayor says so.']);
+  });
+
+  it('the ruler\'s ties that speak of the trade leave, with the tie the page leads with, as the browser has it; a name is no word of the trade', async () => {
+    const tie = (more) => ({ id: 't1', from: 'npc_den_1', to: 'npc_well_1', type: 'debtor_creditor', typeName: 'Money on Account', archetypeKey: 'money_on_account', npc1Name: 'Ada', npc2Name: 'Zang Gang', ...more });
+    const debt = tie({ description: 'Ada pays Zang Gang a little every month.', tension: 'Zang Gang has said nothing.' });
+    const bribe = tie({ typeName: 'Corrupt Arrangement', description: 'Ada takes a bribe from Zang Gang.', tension: 'Zang Gang wants more for it.' });
+    const led = (t) => ({ npc1: t.npc1Name, npc2: t.npc2Name, type: t.typeName, phrasing: t.tension, full: t.description, tension: t.tension });
+    const told = [];
+    for (const [ties, lead] of [[[debt], debt], [[bribe], bribe], [[bribe, debt], debt], [[debt, bribe], bribe], [[{ ...bribe, from: 'npc_well_1', to: 'npc_mill_1' }], bribe]]) {
+      const [server, browser] = await facedBoth(hidden('Nobility', 'noble', { way: 'crown' }, { relationships: ties, prominentRelationship: led(lead) }));
+      expect(server).toEqual(browser);
+      told.push([server.relationships.map((t) => t.typeName), 'prominentRelationship' in server]);
+    }
+    expect(told).toEqual([[['Money on Account'], true], [[], false], [['Money on Account'], true], [['Money on Account'], false], [['Corrupt Arrangement'], true]]);
   });
 
   it('the words, the lists of keys and the closed seats are the browser\'s', async () => {

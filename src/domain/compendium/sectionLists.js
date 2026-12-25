@@ -247,8 +247,8 @@ export const CALAMITY_SEVERITY_HEAD = 'Severity';
 export const CROSS_SYSTEMS = Object.freeze(/** @type {const} */ ([
   ['Conflicts', 'Quarrels between the two, over markets, borders or spies.'],
   ['Contacts', 'People of the two settlements who deal with each other.'],
-  ['Ending a link', 'Its contacts and conflicts leave both settlements.'],
-  ['Renaming', 'A person or a power that is renamed carries the new name in every linked settlement.'],
+  ['Ending a link', 'Delete one of the two settlements, and the contacts and conflicts between them leave the other.'],
+  ['Renaming', 'A person or a power that is renamed carries the new name in its own settlement only. A linked settlement keeps the old one.'],
 ]));
 /** The heading over them. */
 export const CROSS_HEAD = 'Between linked settlements';
