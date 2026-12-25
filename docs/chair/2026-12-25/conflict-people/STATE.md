@@ -183,6 +183,14 @@ Each case was run red with its cure taken out on the working tree and the file p
    tests/security/conflictPeopleServed.test.js (it was nought on those settlements); the one in tests/ui/conflictPointPeople.test.jsx
    asks for more than nought, which its settlements hold.
 10. This record says what is guaranteed for a reader, and nothing else of the reader's face.
+11. (The chair's point 11.) Where nobody is paid for the watch (the village's own rota; facts/guardPay.js reads 'unpaid'), the quarrel
+    "The cost of keeping the guard" hooked the month's wages or the tally of costs all the same. Each of the row's two hooks has a twin
+    there, in place, as the paid case has: no redraw, no draw moves (src/generators/power/conflicts.js :: buildConflictPlotHooks;
+    sentences 10 and 11 below). Both declare the watch they name. Cases: tests/joins/conflictsSeam.test.js, "the quarrel over the
+    guard's cost, where the watch is an unpaid rota" (the function for both twins, and the one village of its family that holds the
+    case); tests/domain/bar4SafetyKinds.test.js "F1 F2 F3" is green by it. The detectors stand as they were.
+12. (The chair's point 12.) docs/implementation/PACKET_MANIFEST.json quotes the first line of `generateConflicts` as it reads now;
+    `npm run validate:packets` is green. Nothing else in that file moved.
 
 ## WHAT IS NEXT
 
@@ -292,7 +300,7 @@ d) The pages in Chromium at 1440, 768 and 390, a village and a city: Overview an
 
 Run again:
 - The tests: GATE_MUTEX_TIER=shared sh scripts/gate-mutex.sh --run -- npx vitest run --maxWorkers=2 tests/domain/people/pointPeople.test.js
-  tests/domain/people/oustedPlace.test.js tests/domain/townEdit/setQuarrel.test.js
+  tests/domain/people/oustedPlace.test.js tests/domain/townEdit/setQuarrel.test.js tests/domain/bar4SafetyKinds.test.js
   tests/ui/conflictPointPeople.test.jsx tests/security/conflictPeopleServed.test.js tests/domain/townEdit/peaceEnds.test.js
   tests/joins/conflictsSeam.test.js tests/generators/conflictTouched.test.js tests/generators/conflictRulingIssue.test.js
   tests/domain/townEdit/placesAnew.test.js tests/domain/townEdit/setTie.test.js tests/store/pairSave.test.js
@@ -338,5 +346,13 @@ Under "Left as it was" (the same column), since the second turn:
    src/copy/townPages.js :: leftPlace, cause `words_name_ended`)
 9. "Some words still mention what is gone." (the same, where the line names nobody; the function's own second form, as the sentence
    beside it has one)
+
+A conflict's hook, wherever a conflict prints its hook, for the conflict "The cost of keeping the guard" in a settlement whose only
+watch is the unpaid rota (the chair's words, letter for letter):
+
+10. "The householders who take turns on the watch want to be paid for it, and neither side will say who should pay." (in place of
+    "The guard has not been paid this month, and some of them have started taking payment in kind.")
+11. "The roll of who has walked the watch, and how often, does not add up." (in place of "A tally of what the guard costs has been
+    drawn up, and the numbers on it do not add up.")
 
 A word that stood already and stands in a new place: "Low tension" on the Overview, for a conflict that is low.

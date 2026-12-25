@@ -17,7 +17,10 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import { extractFullContext } from '../../src/generators/aiLayer.js';
 import { extractSettlementContext } from '../../src/components/new/dailyLifeLogic.js';
 import { generateConflicts } from '../../src/generators/powerGenerator.js';
-import { gravityOf } from '../../src/generators/power/conflicts.js';
+import { GUARD_TALLY_HOOK, GUARD_TALLY_HOOK_ROTA_TWIN, UNPAID_GUARD_HOOK, UNPAID_GUARD_HOOK_PAID_TWIN, UNPAID_GUARD_HOOK_ROTA_TWIN, buildConflictPlotHooks, gravityOf } from '../../src/generators/power/conflicts.js';
+import { guardPayOf } from '../../src/domain/facts/guardPay.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { createPRNG } from '../../src/kernel/prng.js';
 import { clearActiveRng, setActiveRng } from '../../src/kernel/rngContext.js';
 
@@ -250,4 +253,32 @@ describe('GS-2: generateConflicts pairs power factions across people at odds', (
     // liveness: the real crossing still pairs
     expect(conflicts.map((c) => c.parties.join(' / '))).toEqual(['Merchant Guilds / Military/Guard']);
   });
+});
+
+// THE CHAIR'S POINT 11 of 2026-12-25: where nobody is paid for the watch (the village's own rota), the quarrel over the guard's cost speaks of
+// no month's wages and no tally of costs; each of its two hooks has a twin there, in place
+describe('the quarrel over the guard\'s cost, where the watch is an unpaid rota', () => {
+  const hookOf = (line, pay) => buildConflictPlotHooks({ name: 'Military' }, { name: 'Merchants' }, { issue: 'The cost of keeping the guard', hooks: [line] }, { criminalEffective: 0 }, {}, null, pay)[0];
+  test('each hook of the row has its twin there; a guard short of pay keeps both lines, a guard paid in full its own twin', () => {
+    expect([UNPAID_GUARD_HOOK, GUARD_TALLY_HOOK].every((line) => /\S/.test(line))).toBe(true);
+    expect(hookOf(UNPAID_GUARD_HOOK, 'unpaid')).toBe(UNPAID_GUARD_HOOK_ROTA_TWIN);
+    expect(hookOf(GUARD_TALLY_HOOK, 'unpaid')).toBe(GUARD_TALLY_HOOK_ROTA_TWIN);
+    expect(new Set([UNPAID_GUARD_HOOK, GUARD_TALLY_HOOK, UNPAID_GUARD_HOOK_PAID_TWIN, UNPAID_GUARD_HOOK_ROTA_TWIN, GUARD_TALLY_HOOK_ROTA_TWIN]).size).toBe(5);
+    for (const pay of ['short', null]) expect([hookOf(UNPAID_GUARD_HOOK, pay), hookOf(GUARD_TALLY_HOOK, pay)]).toEqual([UNPAID_GUARD_HOOK, GUARD_TALLY_HOOK]);
+    expect([hookOf(UNPAID_GUARD_HOOK, 'full'), hookOf(GUARD_TALLY_HOOK, 'full')]).toEqual([UNPAID_GUARD_HOOK_PAID_TWIN, GUARD_TALLY_HOOK]);
+  });
+  test('a village whose only watch is the rota prints one of the two, never the wages line (r2r-village-11)', async () => {
+    await loadGenerationLawPayloads();
+    const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
+    const village = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...DIALS, settType: 'village' }), null, { seed: 'r2r-village-11', customContent: {} });
+    expect(guardPayOf(village), 'the premise: nobody is paid for the watch').toBe('unpaid');
+    const quarrels = [village.conflicts, village.powerStructure.conflicts].map((home) => home.filter((c) => c.issue === 'The cost of keeping the guard'));
+    expect(quarrels.map((home) => home.length), 'the premise: the quarrel stands in both homes').toEqual([1, 1]);
+    for (const [quarrel] of quarrels) {
+      expect(quarrel.plotHooks).toHaveLength(1);
+      expect([UNPAID_GUARD_HOOK_ROTA_TWIN, GUARD_TALLY_HOOK_ROTA_TWIN]).toContain(quarrel.plotHooks[0]);
+    }
+    const page = JSON.stringify(village);
+    for (const line of [UNPAID_GUARD_HOOK, GUARD_TALLY_HOOK]) expect(page.includes(line), line).toBe(false);
+  }, 120_000);
 });

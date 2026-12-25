@@ -28,6 +28,17 @@ import { guardPayOf } from '../../domain/facts/guardPay.js'; // BAR4-SAFETY (F1,
 /** C6022's hook, read off its own row (the issue whose stakes are who pays for defence: its first hook), and its twin. */
 export const UNPAID_GUARD_HOOK = String(BASE_ISSUES.find((row) => row.stakes === 'Who pays for defence')?.hooks?.[0] ?? '');
 export const UNPAID_GUARD_HOOK_PAID_TWIN = String(lineText({ text: 'The guard is paid in full every month, and the other side wants to know whose purse it comes out of.', needs: ['guardPresence'] }));
+// WHERE NOBODY IS PAID FOR THE WATCH (the chair's ruling of 2026-12-25; `guardPayOf` reads 'unpaid': the village's own rota, householders taking
+// turns) no month's wages are owed and no tally of costs is kept, so each of the row's two hooks has a twin there, in place, no redraw. Each
+// names the watch and declares it: an unpaid rota is a watch on the roster (facts/guardPay.js :: watchIsUnpaidRota), so the need holds where it prints
+/** The same row's second hook: the tally of what the guard costs. */
+export const GUARD_TALLY_HOOK = String(BASE_ISSUES.find((row) => row.stakes === 'Who pays for defence')?.hooks?.[1] ?? '');
+export const UNPAID_GUARD_HOOK_ROTA_TWIN = String(lineText({ text: 'The householders who take turns on the watch want to be paid for it, and neither side will say who should pay.', needs: ['watch'] }));
+export const GUARD_TALLY_HOOK_ROTA_TWIN = String(lineText({ text: 'The roll of who has walked the watch, and how often, does not add up.', needs: ['watch'] }));
+/** A drawn hook of the quarrel over the guard's cost as the guard's pay lets it stand: itself, or its twin. @param {string} hook @param {unknown} pay */
+const guardHookAsPaid = (hook, pay) => (pay === 'full' && hook === UNPAID_GUARD_HOOK ? UNPAID_GUARD_HOOK_PAID_TWIN
+  : pay === 'unpaid' && hook === UNPAID_GUARD_HOOK ? UNPAID_GUARD_HOOK_ROTA_TWIN
+    : pay === 'unpaid' && hook === GUARD_TALLY_HOOK ? GUARD_TALLY_HOOK_ROTA_TWIN : hook);
 
 // buildConflictPlotHooks — the quarrel's plot hook (COHERENCE-QUARREL cure 2). One hook per
 // quarrel, as the dossier prints it (the chair's ruling 3): drawn from the issue's OWN hooks and
@@ -70,7 +81,7 @@ export const buildConflictPlotHooks = (factionA, factionB, conflict, instFlags, 
     });
     if (drawn.line != null) {
       const hook = String(lineText(drawn.line));
-      return [hook === UNPAID_GUARD_HOOK && pay === 'full' ? UNPAID_GUARD_HOOK_PAID_TWIN : hook]; // BAR4-SAFETY (F1, SF1 b): the twin in place, no redraw
+      return [guardHookAsPaid(hook, pay)]; // BAR4-SAFETY (F1, SF1 b): the twin in place, no redraw
     }
   }
   const govFacName = governmentMatchName(bornNameOf((instFlags == null ? void 0 : instFlags._govFacName) || '')), // CULTURE-TRUE 127 (127-13): the name through the one door (an old and a new government name read alike)
