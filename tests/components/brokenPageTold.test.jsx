@@ -11,8 +11,8 @@ import { Suspense } from 'react';
 import { readFileSync } from 'node:fs';
 import { catchReports } from '../helpers/reportsSent.js';
 
-const SEED = 'mbz1k2x4001a1b2c3d4e5f6g';
-const LAST = 'mbz1k2x4002a1b2c3d4e5f6g';
+const SEED = 'mox1k2x4001a1b2c3d4e5f6g';
+const LAST = 'mox1k2x4002a1b2c3d4e5f6g';
 /** @type {ReturnType<typeof catchReports>} */ let sent;
 /** @type {any} */ let Boundary; /** @type {any} */ let Whole; /** @type {any} */ let lazyAgain;
 beforeEach(async () => {

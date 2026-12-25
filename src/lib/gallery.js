@@ -520,15 +520,16 @@ async function servedDossier(slug, { throwOnError = false, link = true }) {
   if (!row.data) tellBroken('open.no_record', new Error('missing'), null);
 
   // THE SETTLEMENT OPENS WITH WHAT ITS ROW SAYS; its likes, its reactions and more by the same maker each come when they come, and one that
-  // fails or hangs keeps nothing else waiting. `beside`: each resolves to the fields it brings, or to nothing.
-  const quiet = (/** @type {Promise<Record<string, unknown>>} */ fact) => fact.catch(() => ({}));
+  // fails or hangs keeps nothing else waiting. `beside`: each resolves to the fields it brings. UNTIL THEY COME `voteState` and `reactionState`
+  // are null, and a signed-in reader's Like and phrases rest: a press turns over what stands. A failed read has a state of its own, free to press.
+  const quiet = (/** @type {Promise<Record<string, unknown>>} */ fact, /** @type {Record<string, unknown>} */ unread = {}) => fact.catch(() => unread);
+  const page = sanitizeDossier(row); const picksUnread = { counts: null, mine: {} }; // no count is known, which is never "none picked"
   const beside = [
-    quiet(fetchGalleryVoteState(row.id).then((voteState) => ({ netVotes: voteState.netVotes, voteState }))),
-    quiet(fetchGalleryReactionState(row.id).then((reactionState) => ({ reactionState }))),
+    quiet(fetchGalleryVoteState(row.id).then((voteState) => ({ netVotes: voteState.netVotes, voteState })), { voteState: { netVotes: page.netVotes, voted: false } }),
+    quiet(fetchGalleryReactionState(row.id).then((said) => ({ reactionState: said ?? picksUnread })), { reactionState: picksUnread }),
     quiet(fetchMoreByCreator(slug).then((tiles) => veilPublicPayload({ moreByCreator: tiles.map(sanitizeTile) }))),
   ];
-  const page = sanitizeDossier(row);
-  return { ...page, voteState: { netVotes: page.netVotes, voted: false }, reactionState: null, beside };
+  return { ...page, voteState: null, reactionState: null, beside };
 }
 
 /**

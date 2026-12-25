@@ -24,7 +24,7 @@ export const REPORT_KINDS = Object.freeze({
   'dossier.forge.record': 'Forged without one of its parts',
   'dossier.forge.check': 'Forged, but it does not hold together',
 
-  'dossier.edit.change': 'A change was not worked',
+  'dossier.edit.change': 'A change was not made',
   'dossier.edit.save': 'Saving changes',
   'dossier.edit.reroll': 'Regenerating one part',
   'dossier.edit.page': 'A page that changes a settlement',

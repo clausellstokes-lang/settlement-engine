@@ -200,8 +200,10 @@ function RumourSitting({ kind, saveId, onClose, onAgain }) {
   const onSave = async () => {
     if (working || !saveLive || hash.unfinished()) return;
     setWorking(true); setSaveFault(null); setRefused(null); const counted = tally.saving();
+    let due = !!owed;
+    /** The record holds what this page shows: what throws from here on makes nothing unsaved. */
+    let stands = false;
     try {
-      let due = !!owed;
       if (moved || recordOwed) {
         // what is written is always what the page shows now, whatever an earlier refused Save had taken
         const taken = await applyTownEditChange(get, set, { kind: EDIT_RUMOURS, rumours: next });
@@ -210,8 +212,10 @@ function RumourSitting({ kind, saveId, onClose, onAgain }) {
         // from the moment the library's row holds the rumour no more, its showing is owed; a refused Save laid back leaves the row holding it
         if (gone && noLongerHeld(rowNow()?.settlement, id)) { oweTakeBack(saveId); setOwed('take_back_failed'); due = true; }
         if (!result.ok) { setRecordOwed(result.code === 'save_failed'); setSaveFault(result.code); return; }
+        stands = true;
         setRecordOwed(false); counted(!gone);
       }
+      stands = true;
       // A REMOVED RUMOUR'S SHOWING TAKEN OUT IN THE SAME SAVE (the chair's ruling Q2), or what an earlier save left owed (F2)
       if (due) {
         const back = await takeBackRemoved({ saveId, save: rowNow(), onRow: (overrides) => {
@@ -226,7 +230,10 @@ function RumourSitting({ kind, saveId, onClose, onAgain }) {
       clearGuard.current(); usedTool('town_page', 'save', { part: townPageCode(kind) });
       close();
     } catch (error) {
-      setSaveFault('save_failed'); tellBroken('edit.page', error, base?._seed);
+      tellBroken('edit.page', error, base?._seed, stands ? ['after'] : []);
+      if (!stands) setSaveFault('save_failed');
+      else if (due) onAgain(); // as where the take-back is refused: the page begins again from the saved record and says what is owed
+      else { clearGuard.current(); close(); }
     } finally { setWorking(false); }
   };
   const onCancel = () => { usedTool('town_page', 'cancel', { part: townPageCode(kind) }); if (moved) setAsking(() => close); else close(); };

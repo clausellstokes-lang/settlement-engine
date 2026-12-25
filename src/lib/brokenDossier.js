@@ -4,7 +4,7 @@
  *   catch (error) { tellBroken('edit.change', error, settlement._seed); }
  *
  * The first word is a kind of lib/reportKinds.js without its 'dossier.'. What the visitor sees is the caller's own
- * matter: nothing here answers, waits or throws. A lost connection, a limit, an ended sign-in and a file gone after a new
+ * matter: nothing here answers, waits or throws. A lost or a slow connection, a limit, an ended sign-in and a file gone after a new
  * release are no fault of ours and are not told.
  */
 import { reportError } from './errorReporter.js';
@@ -19,7 +19,7 @@ export function noFaultOfOurs(error) {
   const e = /** @type {any} */ (error);
   if ((e?.code ?? e?.cause?.code) === '57014') return false; // the database took too long: no lost connection, though it says "timeout"
   return isChunkLoadError(e) || e?.name === 'AbortError' || e?.status === 401 || e?.code === 'auth_session_changed' || SIGNED_OUT.test(String(e?.message || ''))
-    || ['limit', 'offline', 'too_many'].includes(sendReason(e));
+    || e?.code === 'open_waited' || ['limit', 'offline', 'too_many'].includes(sendReason(e));
 }
 
 /**

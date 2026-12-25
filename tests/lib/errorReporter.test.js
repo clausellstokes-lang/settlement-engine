@@ -115,8 +115,8 @@ describe('the address a report goes to', () => {
 // ── WHICH SETTLEMENT ──────────────────────────────────────────────────────────
 // Set to the new truth on 2026-12-25: the tick and the flags are no longer sent. The Privacy page's sentence on
 // crash reports names a settlement's seed and neither of them, and the sink never stored them.
-const MINTED = 'mbz1k2x4001a1b2c3d4e5f6g7h8i9j0k1l2m3'.slice(0, 24);
-const OTHER = 'mbz1k2x4002z1b2c3d4e5f6g7h8i9j0k1l2m3'.slice(0, 24);
+const MINTED = 'mox1k2x4001a1b2c3d4e5f6g7h8i9j0k1l2m3'.slice(0, 24);
+const OTHER = 'mox1k2x4002z1b2c3d4e5f6g7h8i9j0k1l2m3'.slice(0, 24);
 
 describe("the settlement's seed, and nothing else of it", () => {
   /** @returns {any} the last body sent */
@@ -124,15 +124,15 @@ describe("the settlement's seed, and nothing else of it", () => {
 
   it('comes from the store when the caller names none', async () => {
     const { beacon, reportError, setCrashForensics } = await loadWithEndpoint();
-    setCrashForensics(() => ({ seed: 'harrowmoor-8823', tick: 137, flags_on: ['heirsEnabled'] }));
+    setCrashForensics(() => ({ seed: 'mossgate-004', tick: 137, flags_on: ['heirsEnabled'] }));
     reportError(errAt('crash in a known settlement'));
-    expect(last(beacon).forensics).toEqual({ seed: 'harrowmoor-8823' });
+    expect(last(beacon).forensics).toEqual({ seed: 'mossgate-004' });
     expect(last(beacon)).toHaveProperty('release');
   });
 
   it('comes from the caller when they hand it in: null too, and then the store is not asked', async () => {
     const { beacon, reportError, setCrashForensics } = await loadWithEndpoint();
-    const asked = vi.fn(() => ({ seed: 'harrowmoor-8823' }));
+    const asked = vi.fn(() => ({ seed: 'mossgate-004' }));
     setCrashForensics(asked);
     reportError(errAt('of this one'), { seed: MINTED });
     expect(last(beacon).forensics).toEqual({ seed: MINTED });
@@ -163,11 +163,12 @@ describe("the settlement's seed, and nothing else of it", () => {
 
   it("a seed somebody typed, a realm's and an object are none", async () => {
     const { beacon, reportError } = await loadWithEndpoint();
-    for (const seed of ['My typed name', 'typed', 'world-pulse:My typed name', { nested: 'obj' }, 42, '']) {
+    const typed = ['My typed name', 'typed', 'world-pulse:My typed name', { nested: 'obj' }, 42, '', 'greenhill-2024', 'thegreendragon', 'mountainvalley'];
+    for (const seed of typed) {
       reportError(errAt(`of ${JSON.stringify(seed)}`), { seed });
       expect(last(beacon).forensics, JSON.stringify(seed)).toEqual({});
     }
-    expect(beacon).toHaveBeenCalledTimes(6);
+    expect(beacon).toHaveBeenCalledTimes(typed.length);
   });
 
   it('a throwing or absent provider gives none, and the report still goes', async () => {

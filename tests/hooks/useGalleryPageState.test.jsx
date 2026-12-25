@@ -27,6 +27,7 @@ const mocks = vi.hoisted(() => ({
   },
   saves: { list: vi.fn() },
   nav: { navigate: vi.fn() },
+  reporter: { reportError: vi.fn() },
   storeState: {
     auth: { user: { id: 'user-1' } },
     savedSettlementsLoaded: true,
@@ -39,6 +40,7 @@ const mocks = vi.hoisted(() => ({
 vi.mock('../../src/lib/gallery.js', () => mocks.gallery);
 vi.mock('../../src/lib/saves.js', () => ({ saves: mocks.saves }));
 vi.mock('../../src/hooks/useRoute.js', () => mocks.nav);
+vi.mock('../../src/lib/errorReporter.js', async (actual) => ({ ...(await actual()), reportError: mocks.reporter.reportError }));
 vi.mock('../../src/store/index.js', () => ({
   useStore: Object.assign(
     selector => selector(mocks.storeState),
@@ -46,7 +48,7 @@ vi.mock('../../src/store/index.js', () => ({
   ),
 }));
 
-import { useGalleryPageState } from '../../src/hooks/useGalleryPageState.js';
+import { OPEN_WAIT_MS, useGalleryPageState } from '../../src/hooks/useGalleryPageState.js';
 
 beforeEach(() => {
   vi.useFakeTimers();
@@ -328,21 +330,53 @@ describe('useGalleryPageState: a press that needs an account, signed out', () =>
 describe('what stands beside a shared settlement comes when it comes', () => {
   test('the settlement is drawn before its likes, which then take their place; a like pressed meanwhile is newer than the answer on its way', async () => {
     let votes = (/** @type {any} */ _said) => {};
-    const page = { id: 'd-1', slug: 'fen-hollow', netVotes: 1, voteState: { netVotes: 1, voted: false }, reactionState: null, moreByCreator: [] };
+    const page = { id: 'd-1', slug: 'fen-hollow', netVotes: 1, voteState: null, reactionState: null, moreByCreator: [] };
     mocks.gallery.fetchPublicDossier.mockImplementation(async () => ({ ...page, beside: [new Promise((done) => { votes = done; }), Promise.resolve({ reactionState: { counts: {}, mine: {} } })] }));
     const { result } = renderHook(() => useGalleryPageState('fen-hollow'));
     await act(async () => { await vi.advanceTimersByTimeAsync(10); });
     expect(result.current.dossierLoading).toBe(false);
     expect(result.current.dossier).toMatchObject({ id: 'd-1', netVotes: 1, reactionState: { counts: {}, mine: {} } });
     expect(result.current.dossier).not.toHaveProperty('beside');
+    // until the reader's own like has come a press takes nothing away
+    await act(async () => { await result.current.voteOn(result.current.dossier); });
+    expect(mocks.gallery.toggleGalleryVote).not.toHaveBeenCalled();
     await act(async () => { votes({ netVotes: 5, voteState: { netVotes: 5, voted: true } }); });
     expect(result.current.dossier).toMatchObject({ netVotes: 5, voteState: { voted: true } });
 
     mocks.gallery.toggleGalleryVote.mockResolvedValue({ netVotes: 2, voted: true });
     const again = renderHook(() => useGalleryPageState('fen-hollow'));
     await act(async () => { await vi.advanceTimersByTimeAsync(10); });
-    await act(async () => { await again.result.current.voteOn(again.result.current.dossier); });
+    await act(async () => { await again.result.current.voteOn({ id: 'd-1' }); }); // from its card, which knows its own like
     await act(async () => { votes({ netVotes: 1, voteState: { netVotes: 1, voted: false } }); });
     expect(again.result.current.dossier).toMatchObject({ netVotes: 2, voteState: { voted: true } });
+  });
+});
+
+describe('an open that does not come', () => {
+  test('a slow line is no broken settlement, and an open that is no longer the current one is told to nobody; one that failed is', async () => {
+    const { reportError } = mocks.reporter;
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    reportError.mockClear();
+    mocks.gallery.fetchPublicDossier.mockImplementation(() => new Promise(() => {}));
+    const slow = renderHook(() => useGalleryPageState('fen-hollow'));
+    await act(async () => { await vi.advanceTimersByTimeAsync(OPEN_WAIT_MS + 10); });
+    expect(slow.result.current.dossierError).toBe('This settlement did not open');
+    expect(reportError).not.toHaveBeenCalled();
+    slow.unmount();
+
+    let fails = (/** @type {any} */ _e) => {};
+    mocks.gallery.fetchPublicDossier.mockImplementation(() => new Promise((_, no) => { fails = no; }));
+    const left = renderHook(({ slug }) => useGalleryPageState(slug), { initialProps: { slug: /** @type {string | null} */ ('fen-hollow') } });
+    await act(async () => { await vi.advanceTimersByTimeAsync(10); });
+    left.rerender({ slug: null });
+    await act(async () => { fails(new Error('x is broken')); });
+    expect(reportError).not.toHaveBeenCalled();
+    left.unmount();
+
+    mocks.gallery.fetchPublicDossier.mockRejectedValue(new Error('x is broken'));
+    renderHook(() => useGalleryPageState('fen-hollow'));
+    await act(async () => { await vi.advanceTimersByTimeAsync(10); });
+    expect(reportError.mock.calls.map(([, said]) => said)).toEqual([{ kind: 'dossier.open.shared', codes: undefined, seed: null }]);
+    log.mockRestore();
   });
 });

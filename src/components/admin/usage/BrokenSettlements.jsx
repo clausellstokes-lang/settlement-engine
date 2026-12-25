@@ -42,7 +42,7 @@ export default function BrokenSettlements() {
   return (
     <UsageTable id="broken" heading="Broken settlements" loading={loading} error={error || (data && !data.broken ? 'not read' : null)} rows={data?.broken || []}
       sort={{ key: 'time', down: true }} rowKey={(r) => String(r.id)} detail={(r) => <Detail row={r} />} nothing="No settlement broke in the last 30 days."
-      note="The last fifty reports of a settlement that broke, whatever the filters say. Press what broke for its seed and settings. A shared settlement and an older one have no seed to give."
+      note="The last fifty settlements that broke, each fault once, whatever the filters say. Press what broke for its seed and settings. A shared settlement and an older one have no seed to give."
       columns={[
         { key: 'kind', head: 'What broke', wide: true, value: (r) => kindWords(String(r.kind)), show: (r) => kindWords(String(r.kind)) },
         { key: 'time', head: 'When', show: (r) => fmtWhen(r.time) },

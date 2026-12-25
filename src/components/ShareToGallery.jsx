@@ -336,7 +336,7 @@ export default function ShareToGallery({
         });
       } catch { /* non-fatal */ }
     } catch (e) {
-      setError(shareErrorWords(e, W.shareFailed));
+      setError(shareErrorWords(e, W.shareFailed, settlement?._seed));
     } finally {
       setBusy(false);
     }
@@ -383,7 +383,7 @@ export default function ShareToGallery({
       // see GalleryDetail.) The dossier/settlement editor usages omit onSaved.
       onSaved?.();
     } catch (e) {
-      setError(shareErrorWords(e, W.saveFailed));
+      setError(shareErrorWords(e, W.saveFailed, settlement?._seed));
     } finally {
       setBusy(false);
     }
@@ -416,7 +416,7 @@ export default function ShareToGallery({
         updateSavedSettlement?.(saveId, { is_public: false, visibility: 'unlisted', unlisted_slug: newSlug, gallery_share_narrated: shareNarrated });
       } catch { /* non-fatal */ }
     } catch (e) {
-      setError(shareErrorWords(e, W.linkFailed));
+      setError(shareErrorWords(e, W.linkFailed, settlement?._seed));
     } finally {
       setBusy(false);
     }
@@ -431,7 +431,7 @@ export default function ShareToGallery({
       setSavedDetails(true);
       setTimeout(() => setSavedDetails(false), 1600);
     } catch (e) {
-      setError(shareErrorWords(e, W.saveFailed));
+      setError(shareErrorWords(e, W.saveFailed, settlement?._seed));
     } finally {
       setBusy(false);
     }
@@ -444,7 +444,7 @@ export default function ShareToGallery({
       setUnlistedSlug(newSlug);
       try { updateSavedSettlement?.(saveId, { unlisted_slug: newSlug }); } catch { /* non-fatal */ }
     } catch (e) {
-      setError(shareErrorWords(e, W.newLinkFailed));
+      setError(shareErrorWords(e, W.newLinkFailed, settlement?._seed));
     } finally {
       setBusy(false);
     }
@@ -461,7 +461,7 @@ export default function ShareToGallery({
       setChoice(null);
       try { updateSavedSettlement?.(saveId, { is_public: false, visibility: 'public', unlisted_slug: null }); } catch { /* non-fatal */ }
     } catch (e) {
-      setError(shareErrorWords(e, W.stopFailed));
+      setError(shareErrorWords(e, W.stopFailed, settlement?._seed));
     } finally {
       setBusy(false);
     }

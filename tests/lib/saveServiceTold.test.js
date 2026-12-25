@@ -22,7 +22,7 @@ vi.mock('../../src/lib/supabase.js', () => {
   };
 });
 
-const SEED = 'mbz1k2x4001a1b2c3d4e5f6g';
+const SEED = 'mox1k2x4001a1b2c3d4e5f6g';
 const TOWN = { name: 'Marlow Quill', tier: 'village', _seed: SEED };
 /** @type {ReturnType<typeof catchReports>} */ let sent;
 /** @type {any} */ let saves;

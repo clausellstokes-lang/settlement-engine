@@ -26,9 +26,10 @@ test('one that fails and one that hangs keep the settlement from nothing; what c
   db.rpc.get_gallery_reaction_state = () => new Promise(() => {});
   db.rpc.list_gallery_from_maker = async () => ({ data: [{ id: 'row-2', public_slug: 'other', name: 'Other', tier: 'town' }], error: null });
   const page = await gallery.fetchPublicDossier('kelder', { throwOnError: true });
-  expect(page).toMatchObject({ id: 'row-1', name: 'Kelder', netVotes: 4, voteState: { netVotes: 4, voted: false }, reactionState: null, moreByCreator: [] });
+  expect(page).toMatchObject({ id: 'row-1', name: 'Kelder', netVotes: 4, voteState: null, reactionState: null, moreByCreator: [] });
   const [votes, , more] = page.beside;
-  expect(await votes).toEqual({});
+  // a read that failed leaves the reader free to press, as it always did
+  expect(await votes).toEqual({ voteState: { netVotes: 4, voted: false } });
   expect((await more).moreByCreator.map((/** @type {any} */ tile) => tile.name)).toEqual(['Other']);
 });
 
@@ -39,6 +40,13 @@ test('the votes and the reactions as they come', async () => {
   expect(await page.beside[0]).toEqual({ netVotes: 7, voteState: { netVotes: 7, voted: true } });
   expect(await page.beside[1]).toEqual({ reactionState: { counts: {}, mine: {} } });
   expect(sent.wire).toEqual([]);
+});
+
+test('phrases that could not be read are said to be so, and never "none picked"', async () => {
+  db.rpc.get_gallery_reaction_state = async () => ({ data: null, error: { message: 'down' } });
+  expect(await (await gallery.fetchPublicDossier('kelder')).beside[1]).toEqual({ reactionState: { counts: null, mine: {} } });
+  db.rpc.get_gallery_reaction_state = () => Promise.reject(new Error('down'));
+  expect(await (await gallery.fetchPublicDossier('kelder')).beside[1]).toEqual({ reactionState: { counts: null, mine: {} } });
 });
 
 test('a row without its record is told, without a seed and without its name', async () => {

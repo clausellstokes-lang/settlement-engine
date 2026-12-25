@@ -62,12 +62,23 @@ export function setCrashForensics(provider) {
   _forensicsProvider = typeof provider === 'function' ? provider : null;
 }
 
-// The two forms of seed the sink stores (plainSeed of supabase/functions/log-client-error/index.ts).
-const SEED = /^(?:[0-9a-z]{14}|[0-9a-z]{17}|[0-9a-z]{24}|[0-9a-z]{37}|[a-z]{3,20}-\d[0-9a-z]{2,3}(?:-[0-9a-z]{4,12})?)$/;
+// The two kinds of seed that leave, as the sink stores them (supabase/functions/log-client-error/plainSeed.ts; tests/functions/plainSeed.test.js holds the two
+// to each other): a sample's own, by its list, less what a copy of it adds; and a minted one, by what it is made of (kernel/prng.js, generateSeed): the
+// moment of its minting, which lies between the site's first day and now, then a count within that moment, then chance (the oldest have no count). A digit
+// stands in each: a word has none.
+const SAMPLES = ['cnocby-033a', 'lf-033', 'mossgate-004', 'blackcrag-045'];
+const MINTED = /^(?=.*\d)[0-9a-z]{8}(?:[0-9a-z]{6}|00[0-9a-z](?:[0-9a-z]{6}|[0-9a-z]{13}|[0-9a-z]{26}))$/;
+/** @param {unknown} v @returns {string|undefined} */
+export function plainSeed(v) {
+  if (typeof v !== 'string' || !/^[0-9a-z-]+$/.test(v)) return undefined;
+  const minted = MINTED.test(v) && parseInt(v.slice(0, 8), 36);
+  // 2026-03-27, and a day for a clock that runs ahead
+  return minted && minted > 17745696e5 && minted < Date.now() + 864e5 ? v : SAMPLES.find((s) => v === s || v.startsWith(`${s}-`));
+}
 /** @param {any} context @returns {string|undefined} */
 function seedOf(context) {
   const seed = 'seed' in context ? context.seed : safe(() => /** @type {any} */ (_forensicsProvider?.())?.seed);
-  return typeof seed === 'string' && SEED.test(seed) ? seed : undefined;
+  return plainSeed(seed);
 }
 
 // The words an engine or a library says of itself. No other word of an error's text is sent.

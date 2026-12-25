@@ -54,7 +54,7 @@ export default function useRumorLiftPress({ saveId, save, settlement }) {
       usedTool('eyes', closing ? 'hide' : 'show', { part: 'rumour' });
     } catch (e) {
       usedTool('eyes', 'failed', { part: 'rumour' });
-      if (live.current) setError(shareErrorWords(e, SHARE_SETTINGS.saveFailed));
+      if (live.current) setError(shareErrorWords(e, SHARE_SETTINGS.saveFailed, settlement?._seed));
     } finally {
       if (live.current) setLifting(false);
     }

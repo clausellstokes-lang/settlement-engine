@@ -1,13 +1,15 @@
 /**
  * brokenSettlements.ts: the last reports of a settlement that broke, for "Broken settlements" on the staff page (get_client_error_dashboard).
  *
- * The reports are the rows of public.client_error_events (081, 262) whose kind begins with 'dossier.' (src/lib/reportKinds.js), at most fifty,
- * by the named columns alone. Beside a forge stand its settings: what the event of the SAME VISIT nearest to the report said of them, by the
+ * The reports are the rows of public.client_error_events (081, 262) whose kind begins with 'dossier.' (src/lib/reportKinds.js), the newest of
+ * each fault, at most fifty, by the named columns alone. Beside a forge stand its settings: what the event of the SAME VISIT nearest to the report said of them, by the
  * fields below alone, each a code (src/lib/forgedValues.js :: saidOfSettings). A report without a visit has none. Only reads.
  */
 
-/** The most reports one answer holds. */
+/** The most settlements one answer holds. */
 export const MOST = 50;
+/** The reports read for them: one lasting fault sends a report at every load of the site, and would push the others out of the fifty. */
+export const READ = 500;
 const HOUR = 3_600_000;
 /** How far from its report the event of a forge may lie. */
 const NEAR = 10 * 60_000;
@@ -38,16 +40,21 @@ function settingsOf(event: Row | undefined): Row | null {
 const FORGED = new Set(['dossier.forge.record', 'dossier.forge.check']);
 const eventOf = (kind: string) => (FORGED.has(kind) ? 'generation_completed' : 'generation_failed');
 
+/** One fault of one settlement: its kind and its seed; without a seed its kind, its message and its address. */
+const oneOf = (row: Row) => JSON.stringify(row.seed ? [row.kind, row.seed] : [row.kind, null, row.message, row.url]);
+
 /**
- * The reports, newest first, and how many settlements broke in the last hour: a settlement known by its seed counts once, a report without one by
- * itself.
+ * The newest report of each fault of each settlement, newest first, and how many settlements broke in the last hour: one known by its seed counts once,
+ * whatever broke in it; the reports without a seed count once for each fault.
  */
 export async function readBrokenSettlements(client: Client, now = Date.now()): Promise<{ broken: Row[]; lastHour: number }> {
   const { data, error } = await client.from('client_error_events')
     .select('id, created_at, kind, message, seed, release, page, url, browser, session_id')
-    .like('kind', 'dossier.%').order('created_at', { ascending: false }).limit(MOST);
+    .like('kind', 'dossier.%').order('created_at', { ascending: false }).limit(READ);
   if (error) throw error;
-  const rows = ((data ?? []) as Row[]).slice(0, MOST);
+  const all = (data ?? []) as Row[];
+  const seen = new Set<string>();
+  const rows = all.filter((row) => !seen.has(oneOf(row)) && seen.add(oneOf(row))).slice(0, MOST);
   const forged = rows.filter((row) => String(row.kind).startsWith('dossier.forge.') && row.session_id);
   let events: Row[] = [];
   if (forged.length) {
@@ -68,6 +75,6 @@ export async function readBrokenSettlements(client: Client, now = Date.now()): P
     page: row.page ?? null, address: row.url ?? null, browser: row.browser ?? null,
     settings: forged.includes(row) ? settingsOf(nearest(row)) : null,
   }));
-  const recent = rows.filter((row) => now - at(row) <= HOUR);
-  return { broken, lastHour: new Set(recent.map((row) => row.seed ?? `row ${row.id}`)).size };
+  const recent = all.filter((row) => now - at(row) <= HOUR);
+  return { broken, lastHour: new Set(recent.map((row) => row.seed ?? oneOf(row))).size };
 }

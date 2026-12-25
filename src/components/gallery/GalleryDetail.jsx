@@ -242,7 +242,7 @@ export default function GalleryDetail({
       ...(first ? [first] : []),
       ...saidUnder('import'),
       ...(dossier.fromRecord ? [] : [{ id: 'gv-vote', answersHere: true, words: <>Like<InkMark kind="thumb" className="gv-vote" /></>, state: String(votes), pressed: voted,
-        disabled: !!voteBusy, label: `${voteName} (${voteCountLabel(votes)})`, onAction: signedIn ? () => onVote?.(dossier) : signIn }]),
+        disabled: !!voteBusy || (signedIn && dossier.voteState === null), label: `${voteName} (${voteCountLabel(votes)})`, onAction: signedIn ? () => onVote?.(dossier) : signIn }]),
       ...saidUnder('like'),
       { id: 'gv-copy', answersHere: true, words: 'Share', state: shared === 'copy' ? 'Link copied' : shared === 'share' ? 'Shared' : null,
         reason: shared === 'no' ? <span role="alert">The link was not copied. Copy it from the address bar.</span> : null, onAction: onShare },

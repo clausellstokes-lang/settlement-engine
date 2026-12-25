@@ -83,7 +83,7 @@ export default function useGalleryShareControls({
       onSaved?.();
       written = true;
     } catch (e) {
-      setError(shareErrorWords(e, W.saveFailed));
+      setError(shareErrorWords(e, W.saveFailed, settlement?._seed));
     } finally {
       setBusy(false);
     }
@@ -97,7 +97,7 @@ export default function useGalleryShareControls({
     try {
       const row = await readRowOverrides(saveId);
       return row === undefined ? next : keepRowHides(at.overrides(row), memberOverrides, next);
-    } catch (e) { setError(shareErrorWords(e, W.saveFailed)); return null; }
+    } catch (e) { setError(shareErrorWords(e, W.saveFailed, settlement?._seed)); return null; }
   }
 
   async function handleMode(nextMode) {
@@ -131,13 +131,13 @@ export default function useGalleryShareControls({
       try {
         const row = await readRowOverrides(saveId);
         if (row !== undefined) nextOverrides = /** @type {any} */ (keepRowHides(at.overrides(row), memberOverrides, pageNext));
-      } catch (e) { setError(shareErrorWords(e, W.saveFailed)); return; }
+      } catch (e) { setError(shareErrorWords(e, W.saveFailed, settlement?._seed)); return; }
     }
     // L1c: a take-back saves FIRST, its stamp composed from the next overrides; refused, nothing is written
     if (closing && saveId && settlement) {
       setBusy(true);
       try { await saves.update(saveId, { settlement, memberOverrides: nextOverrides }); } catch (e) {
-        setError(shareErrorWords(e, W.saveFailed)); setBusy(false); return;
+        setError(shareErrorWords(e, W.saveFailed, settlement?._seed)); setBusy(false); return;
       }
       setBusy(false);
     }

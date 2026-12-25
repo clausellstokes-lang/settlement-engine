@@ -482,9 +482,11 @@ async function writeTownEdit(get, set, also = {}) {
   });
   if (result.ok === false) return { ok: false, code: result.code };
   // THE RECORD HAS LANDED: whatever is remembered of the change beside it, a throw there does not make it unsaved
+  let nameKept = true;
   await asOneChange(async () => {
     // the name's half is laid first, both ways, so that the record's own letters stand last
-    const named = also.rename ? await also.rename() : null;
+    // a renaming that throws leaves the name as it was, and the record's change is remembered all the same
+    const named = also.rename ? await also.rename().catch((error) => { nameKept = false; tellBroken('edit.save', error, settlement?._seed, ['rename']); return null; }) : null;
     if (named) rememberChange(get, set, edit.saveId, { road: 'name', ...named });
     rememberChange(get, set, edit.saveId, { road: 'record', before: row.settlement, after: (named && rowOf(get(), edit.saveId)?.settlement) || settlement, steps: edit.steps.map((s) => ({ change: s.change, town: s.town, delta: s.delta, left: s.left })), ...(also.hides?.length ? { hides: also.hides } : {}) });
     // R119: the maker's words beside the record take the names this Save moved, as halves of the same change
@@ -493,6 +495,8 @@ async function writeTownEdit(get, set, also = {}) {
     }
   }).catch((error) => { tellBroken('edit.save', error, settlement?._seed, ['after']); });
   set((draft) => { if (mine(draft)) draft[TOWN_EDIT_KEY] = null; });
+  // the record stands and the name does not: said by the line of a failed save, and Save pressed again writes the name alone (placeSave.js)
+  if (!nameKept) return { ok: false, code: 'save_failed' };
   return { ok: true, written: true, left: leftOfSteps(edit.steps) };
 }
 

@@ -1,8 +1,24 @@
 # REPORTS: when a settlement breaks, its owner is told which, where and why
 
-Lane `lane/reports-2026-12-25`, cut from `lane/join-7-2026-12-25` at 8bc7919b; join-7 is merged in again at 0bde0185 and at 14e1cbe8. No pull request, by the order.
+Lane `lane/reports-2026-12-25`, cut from `lane/join-7-2026-12-25` at 8bc7919b; join-7 is merged in again at 0bde0185, 14e1cbe8 and a8a84699b1. No pull request, by the order.
 All nine steps and the three faults A, B and C stand. Nothing of them reaches a visitor before the release, and the staff page's table fills only
 once the function `admin-actions` is deployed with the site. No database change is needed.
+
+## The second reading: eight cures, each with a test that is red without it
+1. On a shared settlement a signed-in reader's Like and phrases rest until their own have come; a press on a guess took an old like away. Where the
+   read failed they are free to press, as before. tests/lib/gallerySideFacts, tests/hooks/useGalleryPageState, tests/ui/readersSay, tests/ui/galleryVisitTruths.
+2. A typed seed of a minted shape ("greenhill-2024", fourteen letters) leaves no more: a minted seed is held to what it is made of, its moment between
+   2026-03-27 and now, its count, and a digit; a sample's own by the list of the four. The page and the function hold the same: tests/functions/plainSeed.
+   What is left: fourteen signs that begin like a moment of this year and hold a digit ("mountaincity99") cannot be told from the oldest minted seeds.
+3. A failed press of the share settings names its own settlement, never the one the store holds. tests/components/lockedShareStopTold.
+4. A new name that throws after the record landed: the change is kept for Undo, the page stays with the line of a failed save, and Save pressed again
+   writes the name alone. tests/store/editThrowTold, tests/store/changeLogWriter.
+5. A regeneration whose new part stands is not called failed, nor a removed rumour whose record is saved. tests/store/editThrowTold, tests/ui/townRumoursPage.
+6. An open that waited too long is no fault of the site, and nothing is told of an open the reader has left. tests/hooks/useGalleryPageState.
+7. One lasting fault no longer fills the fifty: 500 reports are read and the newest of each fault stands. tests/functions/brokenSettlements.
+8. "A change was not worked" reads "A change was not made".
+
+Owed before the Realm's door opens again: src/store/instantWorldBody.js :: runInstantWorld tells a refused save as a failed forge, without its seed.
 
 ## For the owner: what was silent, what is told now
 
@@ -27,7 +43,7 @@ copies both. The line above the tabs is red when one settlement or more broke in
 | Sharing, and updating the shared page | nobody was told | that, the seed |
 | The PDF, Foundry, the picture | the PDF gave its text alone, the others nothing | which one, the error's class and where in the code, the seed |
 
-Never told, for they are no fault of the site: a limit, a refusal, an ended sign-in, a lost connection, a file gone after a new release. They stay counts.
+Never told, for they are no fault of the site: a limit, a refusal, an ended sign-in, a lost or a slow connection, a file gone after a new release. They stay counts.
 
 ## Still silent, and why
 - The Realm, custom content and narration: outside "a settlement that breaks". Working out how a settlement stands inside a Realm's step is told.
@@ -54,7 +70,7 @@ settlement's seed. While "Product analytics" is on, it also sends the ID of your
 | kind, message, stack, componentStack | "the error" (kind: what broke, of a closed list; message: its class, its code, its known words, then codes of closed lists: the last step, the rule, the part) |
 | url, page | "the page's address" (a maker's page by its pattern, for its address is a name) |
 | ua, browser | "your browser and system with their versions" |
-| forensics.seed | "the settlement's seed" (only a minted one or a sample's) |
+| forensics.seed | "the settlement's seed" (only a minted one or a sample's, each held to what it is made of) |
 | sessionId | "the ID of your visit", only while usage events are on |
 | release | nothing of a visitor's: the site's own version |
 
@@ -110,7 +126,7 @@ For the proof below it was built by `node scripts/build-edge-shared.mjs` and put
 - tests/lib/errorReporter.test.js tests/lib/crashForensics.test.js tests/lib/crashForensicsBootTiming.test.js tests/lint/entropyRootCensus.walker.test.js
 - tests/lint/dossierReports.walker.test.js tests/lint/lateLoads.walker.test.js tests/lint/busyPages.walker.test.js
 - tests/store/forgeFailureTold.test.js tests/store/editThrowTold.test.js tests/lib/forgeFailure.test.js tests/lib/generationTelemetryNeighbour.test.js
-- tests/lib/saveServiceTold.test.js tests/lib/gallerySideFacts.test.js tests/components/brokenPageTold.test.jsx tests/functions/brokenSettlements.test.js
+- tests/functions/plainSeed.test.js tests/components/lockedShareStopTold.test.jsx tests/lib/saveServiceTold.test.js tests/lib/gallerySideFacts.test.js tests/components/brokenPageTold.test.jsx tests/functions/brokenSettlements.test.js
 
 In the browser: `node scripts/build-edge-shared.mjs`, then `npx playwright test e2e/broken-settlement-told.spec.js --project chromium --trace off`, then
 `git checkout -- supabase/functions/_shared`. One page, one forge, one edit and one opening are broken on purpose; each report is caught and read whole.

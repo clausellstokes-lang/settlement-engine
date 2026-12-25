@@ -20,8 +20,8 @@ vi.mock('../../src/lib/analytics.js', async (real) => {
   return { ...all, track: (/** @type {string} */ event, /** @type {any} */ props) => { H.events.push([event, props]); } };
 });
 
-const SEED = 'mbz1k2x4001a1b2c3d4e5f6g';
-const OLD = 'mbz1k2x4002a1b2c3d4e5f6g';
+const SEED = 'mox1k2x4001a1b2c3d4e5f6g';
+const OLD = 'mox1k2x4002a1b2c3d4e5f6g';
 const NAME = 'Marlow Quill';
 const GOOD = 'Moonberry Cheese';
 const SENTENCE = "The miller's daughter keeps the keys";

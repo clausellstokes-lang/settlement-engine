@@ -11,7 +11,7 @@ import { catchReports } from '../helpers/reportsSent.js';
 
 vi.mock('../../src/lib/saves.js', () => ({ saves: { update: vi.fn(() => Promise.resolve('save-1')), isConfigured: false } }));
 
-const SEED = 'mbz1k2x4001a1b2c3d4e5f6g';
+const SEED = 'mox1k2x4001a1b2c3d4e5f6g';
 const TOWN = () => ({ name: 'Marlow Quill', npcs: [{ id: 'npc_1', name: 'Wynn' }], _seed: SEED });
 /** @type {ReturnType<typeof catchReports>} */ let sent;
 /** @type {any} */ let edit;
@@ -24,7 +24,7 @@ beforeEach(async () => {
   edit = await import('../../src/store/townEditSession.js');
   copy = await import('../../src/copy/townPages.js');
   const made = create(immer((set, get) => ({ ...createSettlementSlice(set, get), savedSettlements: [{ id: 'save-1', name: 'Marlow Quill', timestamp: '2026-12-25T10:00:00.000Z', settlement: TOWN() }],
-    lastSeed: 'mbz1k2x4009z1b2c3d4e5f6g' })));
+    lastSeed: 'mox1k2x4009z1b2c3d4e5f6g' })));
   store = { get: made.getState, set: made.setState };
   edit.beginTownEdit(store.get, store.set, 'save-1');
 });
@@ -52,6 +52,29 @@ describe('an edit that throws', () => {
     expect(await edit.saveTownEdit(store.get, store.set)).toEqual({ ok: false, code: 'save_failed' });
     expect(edit.selectTownEdit(store.get())).toMatchObject({ inFlight: false, count: 1 });
     expect(sent.bodies().map((r) => [r.kind, r.forensics.seed])).toEqual([['dossier.edit.save', SEED]]);
+  });
+
+  test('a new name that throws after the record landed: the change is kept for Undo, and the answer says that it was not all saved', async () => {
+    await ask((/** @type {any} */ row) => ({ ok: true, town: { ...row, settlement: { ...row.settlement, signs: ['Inn'] } }, delta: [], left: [] }));
+    const saved = await edit.saveTownEdit(store.get, store.set, { rename: async () => { throw new TypeError('Marlow Quill'); } });
+    expect(saved).toEqual({ ok: false, code: 'save_failed' });
+    expect(store.get().savedSettlements[0].settlement.signs).toEqual(['Inn']);
+    const { lastChangeOf } = await import('../../src/store/lastChange.js');
+    expect(lastChangeOf(store.get())).toBeTruthy();
+    expect(sent.bodies().map((r) => [r.kind, r.forensics.seed])).toEqual([['dossier.edit.save', SEED]]);
+    expect(sent.wire[0]).not.toMatch(/Marlow|Quill/);
+  });
+
+  test('a re-roll whose new part stands is not called failed when something after it throws, and is told', async () => {
+    const fresh = { eras: ['new'] };
+    vi.doMock('../../src/lib/localPipeline.js', () => ({ loadLocalPipeline: async () => ({ regenHistoryPipeline: () => ({ history: fresh, _regenSeed: 'x' }) }) }));
+    store.set((/** @type {any} */ d) => { d.settlement = TOWN(); d.config = {}; d.auth = { tier: 'free' }; d.activeSaveId = 'save-1'; d.updateSavedSettlement = () => { throw new TypeError('x'); }; });
+    expect(await store.get().regenSection('history')).toBeUndefined();
+    expect(store.get().settlement.history).toEqual(fresh);
+    expect(store.get().lastRefusal ?? null).toBeNull();
+    const [only, ...more] = sent.bodies().filter((r) => r.message.endsWith('| after'));
+    expect([only.kind, only.forensics.seed, more]).toEqual(['dossier.edit.reroll', SEED, []]);
+    vi.doUnmock('../../src/lib/localPipeline.js');
   });
 
   test('a re-roll of one part that throws: the line that stands for a failed one, and one report', async () => {

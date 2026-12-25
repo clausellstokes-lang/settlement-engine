@@ -80,13 +80,14 @@ export const DESCRIPTION_LIMIT = 4000;
  * down reads as the page's own line, by whom and what to do; anything else shows the page's own error for that write.
  * @param {unknown} error  what the write threw
  * @param {string} fallback  the page's own error for that write (one of the four above)
+ * @param {unknown} seed  the seed of the settlement the write was about, null where it has none: a report names no other
  * @returns {string}
  */
-export function shareErrorWords(error, fallback) {
+export function shareErrorWords(error, fallback, seed) {
   const message = String((error && /** @type {{message?: string}} */ (error).message) || '');
   if (/summary is longer than 160/i.test(message)) return SHARE_SETTINGS.summaryTooLong;
   if (/description is longer than 4,000/i.test(message)) return SHARE_SETTINGS.descriptionTooLong;
   if (/taken down and cannot be shared/i.test(message)) return SHARE_SETTINGS.takenDown;
-  tellBroken('share.failed', error); // what no sentence of its own is for is a fault of ours, or a lost connection, which is not told
+  tellBroken('share.failed', error, seed ?? null); // what no sentence of its own is for is a fault of ours, or a lost connection, which is not told
   return fallback;
 }

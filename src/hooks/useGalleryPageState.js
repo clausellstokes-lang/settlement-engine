@@ -39,7 +39,7 @@ const notOpenLine = () => (doorClosed(DOOR.SHARE_MAPS) && doorClosed(DOOR.SHARE_
 /** A read that settles within OPEN_WAIT_MS or is refused. */
 const waited = (promise) => {
   let timer;
-  const late = new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('the open waited too long')), OPEN_WAIT_MS); });
+  const late = new Promise((_, reject) => { timer = setTimeout(() => reject(Object.assign(new Error('the open waited too long'), { code: 'open_waited' })), OPEN_WAIT_MS); });
   return Promise.race([promise, late]).finally(() => clearTimeout(timer));
 };
 
@@ -281,8 +281,8 @@ export function useGalleryPageState(routeSlug = null) {
         }
       }
     } catch (err) {
+      if (dossierRequestGenRef.current !== requestGen) return; // the reader is elsewhere: nothing is said of it, and nothing told
       if (globalThis.navigator?.onLine !== false) tellBroken('open.shared', err, null);
-      if (dossierRequestGenRef.current !== requestGen) return;
       // (55): never a word taken from the error; a read that failed or came too late says that it did not open
       console.error('[gallery] a settlement did not open', err);
       setDossierError(READ_FAILED_TITLE);
@@ -467,7 +467,7 @@ export function useGalleryPageState(routeSlug = null) {
       setAuthModalOpen?.(true); // a press that needs an account opens the sign-in, as on a settlement's own page
       return;
     }
-    if (!item?.id || voteBusyId) return;
+    if (!item?.id || voteBusyId || item.voteState === null) return; // null: the reader's own like has not come, and a press would turn it over
     setVoteBusyId(item.id);
     setVoteFailedId(null);
     setActionAt('like');
@@ -497,7 +497,7 @@ export function useGalleryPageState(routeSlug = null) {
       setActionNotice(null);
       return;
     }
-    if (!item?.id || !reactionKey || reactionBusyKey) return;
+    if (!item?.id || !reactionKey || reactionBusyKey || item.reactionState === null) return;
     setReactionBusyKey(`${item.id}:${reactionKey}`);
     setActionAt('pick');
     setActionError(null);

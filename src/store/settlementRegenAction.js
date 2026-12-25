@@ -199,12 +199,17 @@ export async function regenSectionAction(set, get, section, opts = {}) {
   /** @type {(answer: unknown) => void} */
   let landed = () => {};
   const record = new Promise((resolve) => { landed = resolve; });
+  /** The part as it stood: one that is another when something throws has landed. */
+  const partNow = () => /** @type {any} */ (get().settlement)?.[section];
+  const stood = partNow();
   try {
     return await regenSectionBody(set, get, section, opts, { record, landed });
   } catch (error) {
     // A THROW HERE IS SAID AS THE SERVICE'S FAILURES ARE (above), by the line that stands for them; it used to go past the two
     // buttons, which do not catch, to nobody
-    tellBroken('edit.reroll', error, get().settlement?._seed, [section]);
+    const stands = partNow() !== stood;
+    tellBroken('edit.reroll', error, get().settlement?._seed, stands ? [section, 'after'] : [section]);
+    if (stands) { clearSaidReroll(set); return undefined; } // the new part is on the page: what failed came after it, and the line would be false
     set((s) => { s.lastRefusal = refusalOf(REFUSAL_REASONS.REROLL_FAILED); });
     return makeActionResult('regenSection', { ok: false, before: { reason: REFUSAL_REASONS.REROLL_FAILED, section, code: null } });
   } finally { landed(false); }
