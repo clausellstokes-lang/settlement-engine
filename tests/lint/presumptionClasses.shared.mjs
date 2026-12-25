@@ -26,6 +26,7 @@
  * `tests/lint/presumptionClasses.register.json` (shrink-only) through `scripts/presumption-classes-door.mjs`.
  * Pure but for the reads of the tree it is pointed at.
  */
+import { POWER_SAYS_FILES } from './spokenFiles.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -469,7 +470,7 @@ export function listFiles(root) {
   const acc = [];
   const walk = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) { if (!/^(__tests__|__mocks__)$/.test(e.name)) walk(p); } else if (/\.(js|jsx|mjs)$/.test(e.name) && !/\.(test|spec)\./.test(e.name)) acc.push(path.relative(root, p).split(path.sep).join('/')); } };
   for (const r of ROOTS) if (fs.existsSync(path.join(root, r))) walk(path.join(root, r));
-  return acc.filter((rel) => !notPage(rel)).sort();
+  return acc.filter((rel) => !notPage(rel) && !POWER_SAYS_FILES.includes(rel)).sort(); // a speaker's word is no claim of the page
 }
 
 /**

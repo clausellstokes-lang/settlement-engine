@@ -24,6 +24,7 @@
  *     reads a finding's detail — or the exemption widens past its file, callee and argument position.
  * Every failure path is EXECUTED against planted source and a planted record in memory.
  */
+import { POWER_SAYS_FILES } from './spokenFiles.mjs';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -519,6 +520,11 @@ describe('ARM 1 — the source', () => {
    * literal in either file, or one gone, moves its count and reds here; a third file is never admitted by this arm. GOALS-3
    * R2 (the chair's ruling of 2026-11-20 16:04 UTC) admitted the third by name: the closed list of venal secrets, a matcher.
    */
+  test('what the powers say is left out by name, ten files and no other of their folder (the chair\'s ruling of 2026-12-25)', () => {
+    expect(POWER_SAYS_FILES).toHaveLength(10);
+    const read = listFiles(ROOT).filter((file) => file.startsWith('src/data/powerSays/'));
+    expect(read).toEqual(['src/data/powerSays/index.js']);
+  });
   test('the admitted instruments: each reads EXACTLY its named counts, and only these four are admitted', () => {
     // the third, the closed list of venal secrets, by the chair's ruling of 2026-11-20 16:04 UTC (GOALS-3, R2); the fourth,
     // the supply program's closed table of goods, by the eighteenth chair's ruling E-100 (2026-12-12)
