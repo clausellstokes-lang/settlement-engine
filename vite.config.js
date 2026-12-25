@@ -498,6 +498,10 @@ export const FIRSTPAINT2_LAZY_DOMAIN = [
   '/src/domain/people/linesThatFit.js',
   '/src/domain/voices/roots.js', // where a person comes from and whom they are married to: read by the lines of the people, by the lazy cards and the rumours
   '/src/domain/voices/bonds.js',
+  // ROUND 2, force (2026-12-25): the same cycle by three more leaves, each read by a birth and by the lazy pages, each a reader of the facts pinned here
+  '/src/domain/display/standsToday.js',
+  '/src/domain/display/moodOfPlace.js',
+  '/src/domain/seat/ownLineHolds.js',
   '/src/domain/dossier/powerStrata.js',
   '/src/domain/dossier/seatHolder.js',
   '/src/domain/entities/factionRoleCatalog.js',

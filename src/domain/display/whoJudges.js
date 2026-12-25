@@ -13,7 +13,7 @@
  * @enforced-by tests/domain/coherence/round2Force.test.js
  */
 import { seatOfRecord } from '../seat/seatRead.js';
-import { boxOfSeat } from '../seat/titleAsHeld.js';
+import { boxOfSeat } from '../seat/boxOfSeat.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { titleShownIn } from './churchLinesElsewhere.js';
 
