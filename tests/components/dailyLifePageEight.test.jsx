@@ -68,7 +68,7 @@ const E110 = ['outsider_impressions', 'dawn_work', 'food_culture', 'gathering_pl
 /** The three the page printed before this unit. */
 const OLD_THREE = ['dawn_work', 'gathering_places', 'child_warnings'];
 const OWNER_SLOT = 'commoner_resentments_dm';
-const MARK = 'The clerk’s own inference, kept out of the record.'; // RE-AIMED (the owner's words of 2026-12-25: "replace anything that says DM secret only or such immersion breaking language"): was 'For the DM only.'
+const MARK = 'The clerk’s own inference, kept quiet.'; // RE-AIMED (the owner's words of 2026-12-25: "replace anything that says DM secret only or such immersion breaking language"): was 'For the DM only.'
 
 const SIZES = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
 const N = 5;
