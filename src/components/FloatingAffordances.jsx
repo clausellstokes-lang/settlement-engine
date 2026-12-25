@@ -15,19 +15,22 @@
  * this wrapper just co-locates the mounts.
  */
 
-// The shell's corner buttons give way to the bookmarks' box (NEXT STEPS 2, R7): the rule rides this lazy chunk, off first paint.
+// The corner's one button, "Back to top", and its rule ride this lazy chunk, off first paint.
 import '../styles/cornerButtons.css';
+import '../styles/footerStrip.css'; // the ribbon's torn head on a page with no paper of its own
+import BackToTop from './nav/BackToTop.jsx';
 import { useEffect } from 'react';
 import SurveyorDoor from './surveyor/SurveyorDoor.jsx';
 // The picture behind shows at the top of a page (the owner's order of 2026-12-23): its listeners and its rule ride this lazy chunk too.
 import '../styles/topPicture.css';
 import { startTopPicture } from '../lib/topPicture.js';
 
-export default function FloatingAffordances({ visible = true }) {
+export default function FloatingAffordances({ visible = true, backToTop = false }) {
   useEffect(() => startTopPicture(), []);
   return (
     <>
       <SurveyorDoor visible={visible} />
+      <BackToTop shown={backToTop} />
     </>
   );
 }
