@@ -158,12 +158,12 @@ const CLERGY_CARE = 'Clergy dress wounds here, but can do less than a hospital.'
  * no-house twin names houses, not people: the outbreak's own stand-in ("Tends the sick", `crisisCast.js`) is a person,
  * and no house of care is kept.
  * @param {{ hasHospital: boolean, hasHealer: boolean, healerName: string|null }} facts @param {boolean} clergy
- * @param {boolean} outbreak @returns {string}
+ * @param {boolean} outbreak @param {string} [house] the hospital as the page names it (`sickHouseWord`) @returns {string}
  */
-export function careSentence(facts, clergy, outbreak) {
+export function careSentence(facts, clergy, outbreak, house = 'hospital') {
   if (outbreak) {
     return facts.hasHospital
-      ? 'The outbreak has come. The sick can be isolated in the hospital.'
+      ? `The outbreak has come. The sick can be isolated in the ${house}.`
       : facts.hasHealer
         ? `The outbreak has come, and ${healerSubject(facts.healerName).replace(/^\w/, (ch) => ch.toLowerCase())} treats the sick one at a time.`
         : clergy
@@ -171,7 +171,7 @@ export function careSentence(facts, clergy, outbreak) {
           : 'The outbreak has come, and no house here is kept to treat the sick.';
   }
   return facts.hasHospital
-    ? 'The hospital can isolate the sick and keep an outbreak from spreading.'
+    ? `The ${house} can isolate the sick and keep an outbreak from spreading.`
     : facts.hasHealer
       ? healerSubject(facts.healerName) + ' treats the sick one at a time, and could not keep up with an outbreak.'
       : clergy
@@ -301,8 +301,8 @@ export function buildThreatAssessment(r) {
   /** @type {Array<[string, ReadonlyArray<string>]>} */
   let milLines = [];
   if (hasWalls && hasGarrison) {
-    milLines = [[(palisade ? 'A palisade' : 'Walls')
-      + ' and a professional garrison make raiders and most armies think twice, but without full stores they could not last a long siege.', ['STRONG', 'ADEQUATE']]];
+    // SLIPS (17, 179): the siege clause reads the months the Food endurance line prints; where they carry a long siege it is not said
+    milLines = [[`${palisade ? 'A palisade' : 'Walls'} and a professional garrison make raiders and most armies think twice${longSiegeFed(r) ? '' : ', but the food would not last a long siege'}.`, ['STRONG', 'ADEQUATE']]];
   } else if (hasWalls && hasMilitia) {
     milLines = [[(palisade ? 'A palisade' : 'Walls') + ' and armed citizens can turn raiders away, but they are not enough against an army that brings siege gear.', ['ADEQUATE', 'WEAK']],
       [palisade ? 'A palisade and armed citizens who know how to hold it.' : 'Walls and armed citizens who know how to hold them.', ['STRONG']]];
@@ -356,13 +356,13 @@ export function buildThreatAssessment(r) {
   // that "a court" stands where the roster lists a town hall.
   const court = courtHoldersOf(r).length > 0, prison = defenceOf(r).prison; if (court && prison) { // FR19 item 6: the Legal row's court and live prison, not `compound.inst`
     intA += 'Arrest, trial and gaol all work here.';
-    if (/^(?:Unsafe|Dangerous)$/.test(sl)) intA += ' Even so, there is more crime than they can deal with.';
+    if (/^(?:Unsafe|Dangerous)$/.test(sl) || crimeWaveStands(r)) intA += ' Even so, there is more crime than they can deal with.';
   } else if (court) {
-    intA += 'Cases are heard here, but there is almost nowhere to hold anyone.';
+    intA += 'Cases are heard here, but there is nowhere to hold anyone.';
   } else if (prison) {
     intA += 'People are locked up without trial.';
   } else {
-    intA += 'No court and no gaol; order rests on whoever is armed.';
+    intA += 'There is no court and no gaol.';
   }
   result.push({
     label: 'Internal Security',
@@ -388,22 +388,27 @@ export function buildThreatAssessment(r) {
     // "Comfortable prosperity cushions shocks" stood beside "Money is already short" in 123 of 1,200 births); the same words
     ? atomHolds('prosperity: ≥ comfortable', /** @type {Parameters<typeof atomHolds>[1]} */ (factsOf(/** @type {Parameters<typeof factsOf>[0]} */ (r))))
     : false;
-  if (money === 'long') {
+  // SLIPS (9, 100, 125, 178, 285): one truth of the money. Below Adequate the desk's row above and the vocabulary's atom
+  // (`nothing laid by`) say that nothing is laid by, so no line here empties reserves; a rich place has a little (the row's
+  // own line there). Pay is "late" only where somebody is paid (`facts/orderForce.js`): volunteers are not.
+  const paid = orderForceOf(r).paid;
+  const kept = atomHolds('prosperity: \u2265 prosperous', /** @type {Parameters<typeof atomHolds>[1]} */ (factsOf(/** @type {Parameters<typeof factsOf>[0]} */ (r))));
+  const nothing = kept ? 'What is laid by would not last a long crisis' : 'Nothing is laid by for a long crisis';
+  if (money === 'long' && owesDebtShown(r)) {
+    econA = 'There is money for a long crisis, but the debt would have to be met from it too.';
+  } else if (money === 'long') {
     econA = `Money enough to ride out a long crisis${laidClause}: emergency measures can be paid for, and `
-      + (hasGarrison ? 'the garrison kept paid' : force ? 'the defenders kept paid' : 'the place kept going')
+      + (hasGarrison ? 'the garrison kept paid' : paid ? 'the defenders kept paid' : 'the place kept going')
       + ' while it lasts.';
   } else if (money === 'short') {
-    econA = `Money enough for a short crisis${laidClause}; a long one would start eating the reserves within months.`;
-  } else if (money === 'late' && !force) {
-    // EXPORTS-B1 (the chair's ruling C): where no force stands there are no defenders to pay late (new words: the owner's veto).
-    econA = wellOff ? 'A long crisis would empty the reserves.' : 'Money is already short; a long crisis would empty the reserves.'; // AR-7
+    econA = `Money enough for a short crisis${laidClause}; a long one would use up the reserves within months.`;
+  } else if (wellOff) {
+    econA = `${nothing}.`; // AR-7, AR-7b: no lead that denies the money beside a page that calls the place well off
   } else if (money === 'late') {
-    const lateLine = 'The defenders are already paid late; a long crisis would empty the reserves and '
-      + (hasGarrison ? 'wear out the garrison\'s patience.' : 'wear down the people who defend the place.');
-    const rest = lateLine.slice(lateLine.indexOf('; ') + 2); // AR-7b: the late pay withheld, the rest of the line kept
-    econA = wellOff ? `${rest.charAt(0).toUpperCase()}${rest.slice(1)}` : lateLine;
+    econA = paid ? 'The defenders are already paid late, and nothing is laid by for a long crisis.'
+      : 'Money is already short, and nothing is laid by for a long crisis.'; // EXPORTS-B1 (ruling C): no defenders to pay late where none is paid
   } else {
-    econA = wellOff ? 'A long crisis would empty the reserves.' : 'There is no money to meet a crisis, let alone a long one.'; // AR-7b: the fallback
+    econA = 'There is no money to meet a crisis, let alone a long one.';
   }
   result.push({
     label: 'Economic Survival',
@@ -415,7 +420,7 @@ export function buildThreatAssessment(r) {
   // "Do add storehouse months the economy tab."). Stored food is the Economy tab's, printed once
   // in months; this row speaks of who tends the sick, and of a famine by name (F9 unit 1).
   // Under an active famine the row's sentence names it first (F9 unit 1).
-  const care = careSentence(facts, clergyStand(r), crisis.has('plague_onset'));
+  const care = careSentence(facts, clergyStand(r), crisis.has('plague_onset'), sickHouseWord(r));
   const disA = inActiveFamine(r) ? `${FAMINE_SENTENCE} ${care}` : care;
   result.push({
     label: 'Disasters & Famine',
@@ -440,3 +445,53 @@ const THREAT_PRINTED = Object.freeze({
 export const threatLabelPrinted = (label) => THREAT_PRINTED[/** @type {keyof typeof THREAT_PRINTED} */ (label)] ?? label;
 /** The same reader, by the name the lists' lane gave it. */
 export const threatPrinted = threatLabelPrinted;
+
+// ── SLIPS (2026-12-25; docs/chair/2026-12-25/slips/defence.md) ── at the END, so no cited line above moves.
+import { orderForceOf } from '../facts/orderForce.js'; import { crimeWaveStands } from '../facts/lawBand.js';
+import { nothingLaidByShown, owesDebtShown } from './solvencyShown.js';
+import { INSTITUTION_KIND_PATTERNS } from '../facts/institutions.js'; import { liveInstitutions } from '../institutions/institutionRoster.js';
+import { institutionDisplayNameShownIn } from './institutionDisplayNameShown.js';
+
+/**
+ * WHETHER THE FOOD IN STORE CARRIES A LONG SIEGE (17, 179, 207, 238, 284): half a year or more at full rations, by the months the
+ * Food endurance line prints two lines below (`storesMonths.js`, the atom `stores`). The Invasion row's desk line ("a long siege
+ * would be another matter") declares the same atom, so the three speak of one store.
+ * @param {unknown} r @returns {boolean}
+ */
+export const longSiegeFed = (r) => atomHolds('stores: \u2265 6', /** @type {Parameters<typeof atomHolds>[1]} */ (factsOf(/** @type {Parameters<typeof factsOf>[0]} */ (r)))) === true;
+
+/**
+ * CAN THE PLACE SEE OFF A RAID (17, 32, 121)? The answer the Invasion & War row gives in every branch above: yes where its band is
+ * Adequate or better, and at Weak where a garrison, a militia or a hired company stands ("could turn raiders away", "would do well
+ * against raiders"). The posture's lines that say the place could not hold off a raid read it (`postureLineDisqualifiers.js`).
+ * @param {{ defenseProfile?: { scores?: { military?: unknown } | null } | null, institutions?: unknown } | null | undefined} r
+ * @returns {boolean}
+ */
+export function raidSeenOff(r) {
+  const score = r?.defenseProfile?.scores?.military;
+  if (typeof score !== 'number' || !Number.isFinite(score)) return false;
+  const band = scoreBand(score);
+  if (band === 'STRONG' || band === 'ADEQUATE') return true;
+  const f = standingDefenseForces(r);
+  return band === 'WEAK' && (f.garrison.present || f.militia.present || f.mercenary.present);
+}
+
+/**
+ * THE HOUSE THAT TENDS THE SICK, BY THE NAME THE PAGE GIVES IT (142): "hospital" where its printed name says so, else that name
+ * ("the healing temple"), as Institutions prints it.
+ * @param {unknown} r @returns {string}
+ */
+export function sickHouseWord(r) {
+  const names = liveInstitutions(/** @type {never} */ (r)).map((i) => String(/** @type {{ name?: unknown }} */ (i)?.name ?? '')).filter((n) => INSTITUTION_KIND_PATTERNS.hospital.test(n))
+    .map((n) => String(institutionDisplayNameShownIn(n, /** @type {never} */ (r)) || n));
+  if (!names.length || names.some((n) => /hospital/i.test(n))) return 'hospital';
+  return names[0].charAt(0).toLowerCase() + names[0].slice(1);
+}
+
+/**
+ * WHETHER THE PAGE SAYS THAT MONEY IS SHORT (178): the Economic Survival row reads Weak or Critical, and the page does not call the
+ * place well off (AR-7c's reading above). Elsewhere a row's shortfall is said without that lead.
+ * @param {unknown} r @returns {boolean}
+ */
+export const moneyShortShown = (r) => nothingLaidByShown(r)
+  && atomHolds('prosperity: \u2265 comfortable', /** @type {Parameters<typeof atomHolds>[1]} */ (factsOf(/** @type {Parameters<typeof factsOf>[0]} */ (r)))) !== true;

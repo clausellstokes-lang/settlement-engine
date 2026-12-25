@@ -11,7 +11,7 @@ import { generatePowerStructure } from '../../src/generators/power/rulingStructu
 import { withPresumptionLedger } from '../../src/domain/facts/presumptionLedger.js';
 
 // CENSUS-5c (the chair's ruling of 05:25): the militia line reworded to presume nothing about the guard (R-U).
-const PATROL = "Armed patrol of able-bodied residents; they are the first to be called when a quarrel turns violent.";
+const PATROL = "Able-bodied residents who take up arms; they are the first to be called when a quarrel turns violent."; // SLIPS (2026-12-25): a militia that cannot patrol every day is no patrol
 const TOWN_WATCH = 'Town watch; it enforces ordinances, manages disorder, and reports to the council.';
 const UNDER_A_MAYOR = 'Town watch; it enforces ordinances, manages disorder, and reports to the hall.';
 const config = { priorityMilitary: 50, priorityEconomy: 50, tradeRouteAccess: 'road' };

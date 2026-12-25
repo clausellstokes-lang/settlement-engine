@@ -2890,6 +2890,7 @@ margin *arm*. They are different fields on different rows and both are kept;
 7. `[threshold · crisis: any · no crisis: threat, unrest]` {settlement} is weakly defended. There is something to meet trouble with, but not much.
 8. `[visitor · crisis: any · no crisis: threat, unrest]` A visitor sees little at {settlement} that is kept for fighting.
 9. `[ledger · crisis: any · no crisis: threat, unrest]` Counted up, the people {settlement} could put under arms make a thin defence.
+10. `[unfolding · crisis: any]` {settlement} could turn away a raid, but nothing larger.
 
 **readiness `CRITICAL`** {crisis-scoped}
 1. `[ledger · crisis: any · no guardPresence]` {settlement} is all but undefended. Nothing in the town would stop a serious attack for long.
@@ -2991,7 +2992,7 @@ supplies the ancestry.
 6. `[visitor · threat · crisis: any · no crisis: under_siege · no crisis: occupied · no guardPresence]` With nothing organized against what has come out of the country, people at {settlement} are arming themselves with whatever is at hand.
 
 **`Invasion & War`: walls AND professional garrison** {colour}
-1. `[ledger · garrison · no crisis: under_siege · no crisis: occupied]` {settlement} keeps paid soldiers behind its walls, so raiders keep their distance and an army would pay dearly; a long siege would be another matter.
+1. `[ledger · garrison · stores: < 6 · no crisis: under_siege · no crisis: occupied]` {settlement} keeps paid soldiers behind its walls, so raiders keep their distance and an army would pay dearly; a long siege would be another matter.
 2. `[visitor · garrison · no crisis: under_siege · no crisis: occupied]` Approaching {settlement}, you see the walls and the soldiers who belong on them, and any attacker would think again about the cost.
 3. `[street · garrison · no crisis: occupied]` People at {settlement} believe the town could be held, and the soldiers on the walls give them good reason to.
 4. `[unfolding · garrison · crisis: under_siege]` Paid soldiers are holding {settlement}'s walls against the siege, and so far they have held.
@@ -3023,7 +3024,7 @@ supplies the ancestry.
 
 **`Invasion & War`: neither walls nor force** {crisis-scoped}
 1. `[ledger · crisis: any · no crisis: threat · no watch · no mercenary]` {settlement} has no line and no force, and could not resist an organized attack. It relies on distance, on diplomacy, or on not being noticed.
-2. `[counterforce · no threat · crisis: any · no mercenary]` If anyone came for {settlement}, nothing about the town would stop them.
+2. `[counterforce · no threat · crisis: any · no mercenary]` If an army came for {settlement}, nothing about the town would stop it.
 3. `[street · no threat · no danger coming · crisis: any]` The town's plan for an army is to not be interesting to one.
 4. `[counterforce · threat · crisis: any · no watch · no crisis: occupied · no mercenary]` Danger is close at hand, and {settlement} has no line and no force.
 5. `[street · threat · crisis: any · no watch · no crisis: under_siege · no crisis: occupied · no mercenary]` With trouble at hand, {settlement} has no wall to close and nobody trained to send, and each household is deciding for itself whether to stay.
@@ -3050,7 +3051,7 @@ supplies the ancestry.
 3. `[street]` {settlement} locks people up with no court to say why, and people have stopped asking who gave the order.
 
 **`Internal Security`: no legal infrastructure** {colour}
-1. `[ledger]` {settlement} keeps no court and no gaol, and no wrong done there is written down. Order is kept by whoever is armed and present.
+1. `[ledger]` {settlement} keeps no court and no gaol, and no wrong done there is written down.
 2. `[street]` The town settles things itself, quickly, and does not always settle them well.
 3. `[visitor]` If you are wronged at {settlement}, there is no court to take it to.
 4. `[counterforce]` No court sits at {settlement} to decide a quarrel, and the place gets along without one.
@@ -3082,7 +3083,7 @@ supplies the ancestry.
 **`Economic Survival`: `WEAK`** {colour}
 1. `[ledger · guardPresence · prosperity: ≤ comfortable]` {settlement} has nothing laid by to pay for a long defence.
 2. `[street · guardPresence · prosperity: ≤ comfortable]` The people who would have to hold {settlement} through a long defence know there is nothing laid by to pay them for it.
-3. `[unfolding · prosperity: ≤ comfortable · crisis: calm]` {settlement}'s defence has been short of money for years, and each lean season leaves less to spend on it when a real crisis comes.
+3. `[unfolding · guardPresence · prosperity: ≤ comfortable · crisis: calm]` {settlement}'s defence has been short of money for years, and each lean season leaves less to spend on it when a real crisis comes.
 4. `[ledger · no guardPresence · prosperity: ≤ comfortable]` {settlement} pays nobody to defend it, and could not find the wages if it had to hire someone in a hurry.
 5. `[street · no guardPresence · prosperity: ≤ comfortable · no crisis: under_siege · no crisis: occupied · no crisis: wartime]` If {settlement} ever had to hire people to defend it, it would have to borrow the money first.
 6. `[ledger · prosperity: ≥ prosperous]` {settlement} is well off, but little of its wealth is set aside for its defence, and a long crisis would soon outrun what is.
@@ -3202,14 +3203,15 @@ reading rather than a settled one.
 8. `[ledger · crime wave · crisis: any]` {settlement} is still a safe place by any fair count, but there has been more theft and trouble of late than people here are used to.
 
 **`Safe`** {crisis-scoped}
-1. `[street · crisis: any · no crisis: threat, unrest]` Things are taken now and then at {settlement}, but it stays small, because everyone knows who would make a habit of it.
+1. `[street · no organised crime · crisis: any · no crisis: threat, unrest]` Things are taken now and then at {settlement}, but it stays small, because everyone knows who would make a habit of it.
 2. `[ledger · guardPresence · no crime wave · court or gaol · crisis: any]` There is crime at {settlement}, but enforcement keeps it down and keeps it from growing, and the town's record of crimes stays short.
 3. `[ledger · guardPresence · crime wave · court or gaol · crisis: any]` The town's record of crimes at {settlement} is still short, but it grows longer each season, and enforcement is not keeping pace.
 4. `[visitor · guardPresence · crisis: any · no crisis: threat, unrest · no crime wave]` Visitors feel safe at {settlement}, and it is plain that somebody keeps it that way.
 5. `[ledger · no guardPresence · court or gaol · crisis: any]` Most of the crime at {settlement} is settled between neighbours, and little of it reaches the town's record of crimes.
-6. `[ledger · no prison · crisis: any · no crisis: threat, unrest]` {settlement} has no gaol, and has so far had little use for one.
+6. `[ledger · no prison · no crime wave · crisis: any · no crisis: threat, unrest]` {settlement} has no gaol, and has so far had little use for one.
 7. `[visitor · no guardPresence · no crime wave · crisis: any · no crisis: threat, unrest]` Visitors to {settlement} see nobody keeping watch, and come to no harm all the same.
 8. `[street · tier: ≤ village · crime wave · crisis: any · no crisis: threat, unrest]` At {settlement}, people who never used to bar their doors at night have started to.
+9. `[ledger · crime wave · crisis: any]` Theft is rising at {settlement}, though most days still pass without trouble.
 
 **`Moderate`**
 1. `[street · patrol · force: kept · law: > collapsed]` There is law at {settlement} and there is crime, and neither has the town to itself.
@@ -3510,7 +3512,7 @@ may not say the contract is failing unless the economic arm supplies that.
 **watch PRESENT**
 1. `[ledger · colour]` {settlement} keeps a watch. It deals with trouble inside the town, and it was never meant for war.
 2. `[street · gate · no crisis: under_siege · no crisis: plague_onset]` At night there are people out keeping watch at {settlement}, and that matters more to the town than anything at the gate.
-3. `[visitor · watch · no crisis: occupied · no crisis: wartime]` Nobody stops you walking {settlement} late, but the watchmen make sure you know you are watched.
+3. `[visitor · watch · no crisis: occupied · no crisis: wartime]` If you walk {settlement} late, the watchmen make sure you know you are watched.
 
 **NO organized force at all** {colour}
 1. `[ledger · no crisis: under_siege · no crisis: wartime · no crisis: occupied]` {settlement} has no organized force, only armed citizens with no training and nobody in command.

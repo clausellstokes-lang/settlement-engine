@@ -200,7 +200,7 @@ const VACUUM = ' has filled the power vacuum left by absent or failed civil auth
 const VACUUM_TWIN = " keeps its own order where the civil authority's reach fails, and extracts a price for it.";
 /** #14654: the background-crime line's lead, and its twin beside a criminal power. */
 const NO_DOMINANT = 'Petty theft, small frauds and chance violence go on all the time. No single dominant organization is behind them, only people who have too little.';
-const NO_DOMINANT_TWIN = 'Petty theft, small frauds and chance violence go on all the time, mostly the work of people who have too little.';
+const NO_DOMINANT_TWIN = 'Petty theft and small frauds go on all the time, mostly the work of people who have too little.';
 
 /**
  * The crime lines that read the FINAL power roster (`safetyProfile.js :: settleCrimeLinesToSignal`, at assembly):

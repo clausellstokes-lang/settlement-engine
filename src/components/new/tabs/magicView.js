@@ -18,7 +18,7 @@ import { drawnAtMount } from '../../../domain/display/stateProse/dossierMounts.j
 import { chainPrintName } from '../../../domain/display/chainPrintName.js'; // COHERENCE-AGREE-6 (F1): what a chain prints under
 import { religiousAcceptanceUnderHeresy } from '../../../domain/facts/heresyStance.js'; // HR2 (BAR6-CULTURE): the row reads the heresy flag the Faith tab's line reads
 import { magicNoteShown } from '../../../domain/display/magicNoteShown.js'; import { magicRoleBandShown, magicRoleHeld, religiousAcceptanceShown } from '../../../domain/display/magicProvisionShown.js'; // X3 (TAIL-DISPLAY-ECON): the card's own note, one home
-import { magicFacetShown } from '../../../domain/magicProfile.js';
+import { controlHeldBy, magicFacetShown } from '../../../domain/magicProfile.js';
 import { hasGoodsAccount } from '../../../domain/fortune/fortuneLaw.js';
 import { statusCase } from '../../../domain/display/labelCase.js';
 import { magicRelyNamesPrinted, spokenList } from '../../../domain/display/magicMeasuresApart.js'; // PAGE-1 MAGIC: the reliance names, one home
@@ -83,7 +83,7 @@ export function magicOf(settlement, { publicDossier, playerView }) {
 
 /** A facet's value (L1c, HR2: religious acceptance through its two readers). @param {any} settlement @param {any} posture @param {string} key */
 export const facetValueOf = (settlement, posture, key) => (key === 'religiousAcceptance'
-  ? religiousAcceptanceShown(settlement, religiousAcceptanceUnderHeresy(settlement, posture[key])) : posture[key]);
+  ? religiousAcceptanceShown(settlement, religiousAcceptanceUnderHeresy(settlement, posture[key])) : key === 'institutionalControl' ? controlHeldBy(posture) : posture[key]);
 
 /**
  * A facet's printed word, and whether the page capitalises it (the tab's `Facet`; TAIL-DISPLAY-ECON-3: a value naming

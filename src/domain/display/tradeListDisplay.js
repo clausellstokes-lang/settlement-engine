@@ -954,13 +954,18 @@ export function chainOutputsShown(chain, settlement, options = {}) {
   // SEAM-ECON item 8 (L3.outputs), read since LEFT-CHAIN L5 (2026-11-17) as the file's two other readers read it
   // (`everyMakerShortHere`: the page's own mark): the fact's wider short set held houses the page prints bare (193 of the
   // 720), and an output left the card beside a maker printed unmarked
+  const court = courtHoldersOf(/** @type {Parameters<typeof courtHoldersOf>[0]} */ (settlement)).length > 0;
   return withMagicRule(outputs.filter((o) => {
     const good = fold(tradeMarkOf(o).label).replace(/_/g, ' ');
+    if (!court && COURT_WORK.has(good)) return false; // SLIPS (101): Defence says that no court sits here, so no card offers a hearing
     if (!spare && (FOOD_EXPORT_OUTPUTS.has(good) || isFoodSurplusGood(good))) return false; // BAR3-LABELS-3 item 0
     return !NOT_A_GOOD_HERE.has(good) && ((chainMakesHere(chain, good, settlement, roster) && !everyMakerShortHere(settlement, good))
       || chainCarriesHere(chain, good, roster));
   }), settlement, options); // MS-1: a magical good prints only where the record offers it
 }
+
+/** The work of a court, as the law's chain lists it. */
+const COURT_WORK = new Set(['legal services', 'civil disputes', 'criminal trials']);
 
 /**
  * A RUNNING CHAIN LISTS NO OUTPUT THE PAGE MARKS SHORT (SEAM-ECON item 8, runB's L3.outputs; the chair's BRIEF-BAR6-SEAM,
@@ -1352,3 +1357,4 @@ function withPassingWares(list, settlement) {
 
 /** A good the maker put on the exports (`facts/passingHere.js :: makersGoodsOf`): their own choice, printed as they made it. @param {unknown} settlement @param {string} good folded @returns {boolean} */
 const addedByMaker = (settlement, good) => makersGoodsOf(settlement).added.some((name) => fold(name).replace(/_/g, ' ') === good);
+import { courtHoldersOf } from '../facts/defence.js'; // SLIPS (101): the court the Legal row names

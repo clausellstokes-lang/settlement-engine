@@ -36,7 +36,7 @@ import { institutionDisplayNameShownIn } from '../../domain/display/institutionD
 // Armed-forces groups, as on the page.
 const FORCE_GROUPS = [
   { key: 'fortifications', label: 'Fortifications' },
-  { key: 'standing', label: 'Standing forces' },
+  { key: 'standing', label: 'Local forces' },
   { key: 'contracted', label: 'Contracted forces' },
   { key: 'charter', label: 'Monster response' },
   { key: 'arcane', label: 'Arcane defence' },
