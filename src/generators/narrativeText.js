@@ -496,7 +496,7 @@ export const POLITICAL_FLAVOR = {
               ", ",
             )} and ${r[r.length - 1].name}`
         : majorNamesOf(r).length > 1 ? `The ${majorNamesOf(r)[0]} and the ${majorNamesOf(r)[1]} are the events people here still date things by` : r.some(isMajorEvent)
-          ? `The ${r.find(isMajorEvent).name} is the one event people here still date things by; the rest of its history is quieter`
+          ? `The ${r.find(isMajorEvent).name} ${eventVerb(r.find(isMajorEvent).name)} the one event people here still date things by; the rest of its history is quieter`
           : "Nothing big has ever happened here, as far as anyone knows", crisis: ['any'] },
     { text: (r) =>
       r.some((s) => s.type === "economic")
@@ -517,7 +517,7 @@ export const POLITICAL_FLAVOR = {
     // BAR8-SCENES (BR23 (2), 2026-11-17; a TWIN given by name, VETOABLE wording): under a live hard crisis, the past told without
     // calling the present steady; the branch of two great events is the original's own, true under any crisis
     { text: (r) =>
-      (majorNamesOf(r).length > 1 ? `It has come through the ${majorNamesOf(r)[0]} and the ${majorNamesOf(r)[1]}, and travellers still remember the place kindly` : r.some(isMajorEvent) ? `The ${r.find(isMajorEvent).name} is the one great event in its past, and what it faces now may be the second` : "No great event marks its past, and what it faces now may be the first"),
+      (majorNamesOf(r).length > 1 ? `It has come through the ${majorNamesOf(r)[0]} and the ${majorNamesOf(r)[1]}, and travellers still remember the place kindly` : r.some(isMajorEvent) ? `The ${r.find(isMajorEvent).name} ${eventVerb(r.find(isMajorEvent).name)} the one great event in its past, and what it faces now may be the second` : "No great event marks its past, and what it faces now may be the first"),
       twinOf: 'stable: long and steady', crisis: ['under_siege', 'famine', 'occupied', 'plague_onset', 'wartime'] },
   ],
   religious_heavy: [
@@ -571,3 +571,4 @@ export const POLITICAL_FLAVOR_SIBLINGS = Object.freeze({
     Object.freeze({ text: 'The settlement keeps more in reserve than its size explains: granaries a little too large, stores a little too deep.', twinOf: 'The settlement keeps more in reserve than its size explains: granaries a little too large, walls a little too strong.', excludes: Object.freeze(['walls']) }),
   ]),
 });
+import { eventVerb } from './narrative/siegeCapability.js'; // a plural event name takes "are"; at the end, so no cited line moves
