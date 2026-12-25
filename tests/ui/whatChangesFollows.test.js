@@ -2,7 +2,8 @@
  * WHAT FOLLOWS FROM A CHANGE OF THE PEOPLE, TRUE TO THE LETTER (WHAT CHANGES; the owner's words of 2026-12-25: "every add or edit page should have that what
  * changes column ... noting that adding then introduces things like new ties for NPCs").
  *
- * HELD, over sixty-six settlements of the six sizes, a third under a crisis and some occupied: for an NPC added, edited and deleted, a tie and a conflict given another kind or deleted, and a backing, the lines of
+ * HELD, over sixty-six settlements of the six sizes, a third under a crisis and some occupied: for an NPC added, edited and deleted, a tie and a conflict given another kind or deleted, a backing, an institution and
+ * a crisis added and removed, and another size, the lines of
  * the column (townPages/followsTold.js) are exactly the differences the stored record then shows, none missing and none that does not happen, worked out
  * by a reader that shares none of the column's code (tests/helpers/whatChangesRead.js). A change taken back gives the record as it was, and tells nothing.
  */
@@ -12,6 +13,8 @@ import { composeCrisisPage } from '../../src/domain/crisis/crisisPage.js';
 import { seatCandidatesOf } from '../../src/domain/dossier/seatHolder.js';
 import { rulersTold } from '../../src/components/townPages/heldNames.js';
 import { followsTold, saidOnce } from '../../src/components/townPages/followsTold.js';
+import { toldWhole } from '../../src/components/townPages/toldWhole.js';
+import { summary } from '../../src/components/townPages/changeSummary.js';
 import { changesOf, movedAsTold, movedBetween, SIZES, townsOf } from '../helpers/whatChangesRead.js';
 
 const TOWNS = 11;
@@ -61,6 +64,9 @@ describe('the lines are the record\'s own differences, no more and no less', () 
         for (const l of door.delta.filter((x) => x.thing.kind === 'power' && x.op !== 'change')) expect(powers.some((p) => p.startsWith(`${l.thing.name}: influence`)), at).toBe(false);
         if (door.left.some((l) => l.cause === 'lever_empty')) expect(told.parts.flatMap((p) => p.lines).some((l) => /held by .*, now nobody$/.test(l)), at).toBe(false);
         for (const part of told.parts) expect(new Set(part.lines).size, at).toBe(part.lines.length);
+        const whole = toldWhole(done, () => false, s, after, summary);
+        const ruled = whole.rulers.map(([, line]) => line);
+        expect(whole.follows.parts.flatMap((part) => part.lines).filter((line) => ruled.includes(line)), at).toEqual([]);
         seen[kind] = (seen[kind] ?? 0) + 1;
       }
     });

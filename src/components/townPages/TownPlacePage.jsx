@@ -114,6 +114,7 @@ export default function TownPlacePage({ saveId, onClose }) {
     return () => clearTimeout(timer);
   }, [typed, sound, people, lay]);
   const waiting = typed !== null && people !== at.population;
+  const rests = waiting && sound; // a number is typed and not worked yet: the column says so and nothing older
 
   const newName = name !== null && name.trim() && name.trim() !== town ? name.trim() : null;
   const roll = async () => {
@@ -204,11 +205,11 @@ export default function TownPlacePage({ saveId, onClose }) {
           <div className="tp-follows" aria-live="polite">
             <p className="tp-changes__head">{W.changes}</p>
             {Object.entries(refused).map(([key, { code, detail }]) => <p key={key} className="tp-line" role="status" data-town-refusal={code}>{refusalLine(code, town, code === 'server_version' ? moved : detail)}</p>)}
-            {(working || (waiting && sound)) && <p className="tp-changes__run" role="status" data-town-working="">{W.working}</p>}
+            {(working || rests) && <p className="tp-changes__run" role="status" data-town-working="">{W.working}</p>}
             {!moved && !working && <p className="tp-changes__run" data-town-nothing-chosen="">{W.nothingChosen}</p>}
             {red && <p className="tp-warning" data-town-may-stop="">{mayStopLine(town)}</p>}
-            {rows.map(([label, old, now]) => <ToldPart key={label} label={label} run={[nowReads(old, now)]} data-town-now={label} />)}
-            {chosen.length > 0 && shown && <WhatChanges told={shown.told} alone={!rows.length && !red && !working} />}
+            {!rests && rows.map(([label, old, now]) => <ToldPart key={label} label={label} run={[nowReads(old, now)]} data-town-now={label} />)}
+            {!rests && chosen.length > 0 && shown && <WhatChanges told={shown.told} alone={!rows.length && !red && !working} />}
           </div>
         </aside>
       </div>

@@ -519,7 +519,7 @@ export default function EditingPage({ address, saveId = null }) {
           <div className="tp-follows" aria-live="polite">
             <p className="tp-changes__head">{W.changes}</p>
             {(working || whole?.working || resting) && <p className="tp-changes__run" role="status" data-town-working="">{W.working}</p>}
-            {!changed && !working && <p className="tp-changes__run" data-town-nothing-chosen="">{W.nothingChosen}</p>}
+            {!changed && !working && !resting && <p className="tp-changes__run" data-town-nothing-chosen="">{W.nothingChosen}</p>}
             {whole?.yes ? whole.told && <WhatChanges told={whole.told} alone /> : !resting && (
               <>
                 {wordsMoved.map(([label, names]) => <ToldPart key={label} label={label} run={names} data-town-words={label} />)}

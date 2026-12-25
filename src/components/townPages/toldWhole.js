@@ -26,6 +26,9 @@ export function toldWhole(steps, isPressed, before, after, summarize, { altogeth
     const comes = new Set(follows.came.filter(({ name }) => told.added.some((w) => w === name || w.startsWith(`${name}, `))).map(({ line }) => line));
     follows.cards.added = follows.cards.added.filter((line) => !comes.has(line));
   }
+  // the ruling power that another size calls otherwise is told by "Who rules"
+  const byRule = new Set(told.rulers.map(([, line]) => line));
+  follows.parts = follows.parts.map((part) => (part.id === 'powers' ? { ...part, lines: part.lines.filter((line) => !byRule.has(line)) } : part)).filter((part) => part.lines.length);
   return { ...told, follows, things, renamedOn: renamed ? pagesRenamed(steps.delta) : [] };
 }
 
