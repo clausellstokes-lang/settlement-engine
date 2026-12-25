@@ -43,7 +43,7 @@ export function CalamityHub({ search = '' }) {
       <div className="sg-prose cx-note">
         <p>
           A calamity is a rare disaster. It ruins a few of a settlement’s lesser institutions, kills some of its people, and
-          drives others away. The land decides its kind, which changes only the telling: a flood and a fire do the same harm.
+          drives others away. The land decides its kind, but a flood and a fire do the same harm.
         </p>
         {/* only the Realm brings one */}
         <UnderDevelopmentMark doors={DOOR.REALM} block />

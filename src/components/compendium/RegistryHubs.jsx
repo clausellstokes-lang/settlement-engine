@@ -144,7 +144,7 @@ export function OperationsHub({ search = '' }) {
 // when shown); the pressures all or none, by the text of their block (its card and every pressure), as the panel's
 // in-place filter kept or hid that block whole.
 const PRESSURE_HEAD = 'Pressures';
-const PRESSURE_BODY = 'The strains that push a settlement to act, each with its own causes.';
+const PRESSURE_BODY = 'What pushes a settlement to act.';
 const SYSTEMS_HEAD = 'Systems';
 const PRESETS_HEAD = 'Presets';
 const LIFECYCLE_HEAD = 'Birth and death';

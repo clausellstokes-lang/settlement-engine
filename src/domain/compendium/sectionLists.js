@@ -74,7 +74,7 @@ export const TRADE_ROUTES = Object.freeze([
 /** @type {ReadonlyArray<readonly [string, string]>} */
 export const THREATS = Object.freeze([
   /** @type {const} */ (['Safe heartland', 'Monsters are a rumour. Few towns raise walls.']),
-  /** @type {const} */ (['Active frontier', 'The danger is real, and held at bay. Nearly every town has walls.']),
+  /** @type {const} */ (['Active frontier', 'There is danger, but it is held off. Nearly every town has walls.']),
   /** @type {const} */ (['Embattled region', 'Monsters or war press on the settlement. Even a village keeps a palisade and a militia.']),
 ]);
 /** A land under the name the Forge prints for it (ConfigurationPanel.jsx), where that is not the stored word. */

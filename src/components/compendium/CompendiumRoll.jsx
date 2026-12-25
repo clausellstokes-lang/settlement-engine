@@ -145,7 +145,7 @@ export function landOn(anchor) {
 
 /** The frame's per-section settings for a section rebuilt in this form: its sheet and its deck. */
 export const REBUILT_SECTIONS = {
-  institutions: { reading: true, deck: 'Every institution a settlement can hold: what calls for it, what it brings, and how it ties to the others.' },
+  institutions: { reading: true, deck: 'Every institution a settlement can hold, with the powers it backs, its services, and what it needs and makes.' },
   tiers: { reading: true },
   economy: { reading: true, deck: 'How a settlement makes its living, feeds itself, and trades.' },
   powers: { reading: true },
