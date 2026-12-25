@@ -101,7 +101,7 @@ const NUMBER_WORDS = Object.freeze(['zero', 'one', 'two', 'three', 'four', 'five
  */
 const STORES_LINE = /Stores: (?:a granary(?:,| of) )?(a few weeks|(?:about |less than )?(?:a|[a-z]+|\d+)(?: and a half)? (?:months?|weeks?|days?)(?: and a half)?)\b[^.]*\./gi;
 /** The words that say the stores are held back, not in hand. */
-const HELD = /\bwill not open\b|\bwithh(?:eld|olds?)\b|\bhoard/i;
+const HELD = /\bwill not open\b|\bkept back\b|\bwill not give it out\b|\bwithh(?:eld|olds?)\b|\bhoard/i;
 /** The months a famine's stores line may print without saying they are held. */
 export const FAMINE_STORES_HELD_MONTHS = 6;
 

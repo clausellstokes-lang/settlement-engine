@@ -53,7 +53,6 @@ import { SAMPLE_SETTLEMENTS } from '../../src/data/sampleSettlements.js';
 import { forgeSample, withNeeds } from '../../scripts/sample-words.mjs';
 import { emptyFile } from '../helpers/sampleWordsGuard.js';
 import { ARRIVAL, wordsOfMine } from '../helpers/sampleWordsOfMine.js';
-import { churchLineShown } from '../../src/domain/display/churchLinesElsewhere.js';
 
 /** @type {any} */ let TOWN;
 /** @type {any} */ let WORDS;
@@ -289,6 +288,8 @@ describe('5. the maker\'s own words', () => {
 
 describe('6. what reads the page, and what reads the record', () => {
   const told = () => withWritten(TOWN, standingWords(TOWN, WORDS)?.places ?? []);
+  /** The arrival as the page prints it, and Edit mode opens with (2026-12-25, a slip about the place: a village of roundhouses has no "newer halls"). */
+  const ARRIVAL_PRINTED = "There is nothing much to look at as you come into Cnocby: a mended fence, a painted door, a bench beside a house. Old earth banks still show between the houses. Cnocby has one smithy, and its front is dark with soot. People call greetings across the lane and ask after each other's families. An old woman points out where the fire stopped.";
 
   it('Edit mode opens with the words that stand on the page', async () => {
     const kit = /** @type {any} */ ({ ...keptKitOf(TOWN, []), owner: true, record: TOWN, openAddress: ARRIVAL });
@@ -297,7 +298,7 @@ describe('6. what reads the page, and what reads the record', () => {
     expect(document.querySelector('.ek-field__words')?.textContent).toMatch(/^Smoke comes first/);
     cleanup();
     page((r) => r);
-    expect(document.querySelector('.ek-field__words')?.textContent).toBe(churchLineShown(TOWN.arrivalScene, TOWN)); // 2026-12-25: a small norse place prints no halls (a slip about the place), and Edit mode opens with the words printed
+    expect(document.querySelector('.ek-field__words')?.textContent).toBe(ARRIVAL_PRINTED);
   }, 30_000);
 
   it('and the dossier hands it them: narrated while "Narrated" is chosen, the forge\'s own while "Simulated" is', async () => {
@@ -313,7 +314,7 @@ describe('6. what reads the page, and what reads the record', () => {
     await drawn('overview');
     await press('Simulated');
     rerender(page(ARRIVAL));
-    expect(await field()).toBe(churchLineShown(TOWN.arrivalScene, TOWN));
+    expect(await field()).toBe(ARRIVAL_PRINTED);
   }, 30_000);
 
   it('the search finds the words that stand, and not those they stand in the place of', () => {

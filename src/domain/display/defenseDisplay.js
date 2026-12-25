@@ -14,7 +14,7 @@
 import { choiceShown } from './outlookShown.js';
 import { organizedShown } from './defenceWordsShown.js';
 import { buildThreatAssessment, disasterReadinessScore, healerSubject } from './threatAssessment.js';
-import { HELD_STORES_WORDS, defenseFactsOf, foodEnduranceOf } from '../defense/defenseFacts.js';
+import { HELD_GRAIN_WORDS, defenseFactsOf, foodEnduranceOf } from '../defense/defenseFacts.js';
 import { scoreBand, scoreColor, SCORE_BAND_CUTS } from './defenseScoreBands.js';
 import { STRESS_TYPE_MAP } from '../../data/stressTypes.js';
 import { magicWorksAt } from '../worldPulse/magicWorksAt.js';
@@ -115,7 +115,9 @@ const DEFENSE_VULNERABILITY_RE = /fort|milit|wall|garrison|defen[cs]e|guard|stru
  */
 export function deriveGuardAssessment(settlement, options = {}) { // S-D-Y1-e: `options.audience`, the page's (a DM's own words by `display/ownWords.js`)
   const value = settlement?.economicState?.safetyProfile?.guardEffectivenessDesc;
-  return typeof value === 'string' && value.trim() ? saidOfMany(guardLineAsPrinted(value.trim(), settlement, options.audience, options.shipped), settlement) : null; // BAR5-SAFETY: below
+  if (typeof value !== 'string' || !value.trim()) return null;
+  const said = guardLineAsPrinted(value.trim(), settlement, options.audience, options.shipped); // BAR5-SAFETY: below
+  return isOwnWords(settlement, 'economicState.safetyProfile.guardEffectivenessDesc', options.audience) ? said : saidOfMany(said, settlement);
 }
 
 /**
@@ -644,7 +646,7 @@ export function foodEnduranceLine(settlement) {
   // The rung-2 window (F13 FAMINE-STORES): where an active famine holds the granary shut
   // (`storesHeld`), the line says so in the stores words' one home and never says the held
   // granary simply carries the place.
-  const held = end.storesHeld ? `, but ${HELD_STORES_WORDS} it` : '';
+  const held = end.storesHeld ? `, but ${HELD_GRAIN_WORDS}` : '';
   if (end.fullRationMonths === null) {
     before = `${lead}, but what the ${noun} still grows ${would ? 'would feed' : 'feeds'} it at full rations; `;
     door = end.hasGranary ? 'the stored grain' : 'its household stores'; // one granary in a town, several in a city (slip 180)

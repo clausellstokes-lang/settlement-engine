@@ -55,7 +55,7 @@ function byWeek(recs) {
 /** The mutationLog rendered as a provenance line (design §10) — count + recent causes. */
 function provenanceLine(rec, nameById = null) {
   const log = Array.isArray(rec.mutationLog) ? rec.mutationLog : [];
-  if (!log.length) return (rec.expression && typeof rec.expression.epithet === 'string') ? rec.expression.epithet : null;
+  if (!log.length) return epithetShown(rec);
   const causes = log.map((e) => mutationCausePrinted(e, (id) => nameById?.[id])).filter(Boolean).slice(-3);
   return `${log.length} ${log.length === 1 ? 'change' : 'changes'} recorded: ${causes.join('; ')}`;
 }
@@ -140,3 +140,4 @@ export function Traditions({ settlement, chapter = null, narrativeMode, voices =
 export default Traditions;
 import { mutationCausePrinted } from '../../domain/traditions/shownTraditions.js';
 import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 31: the print in the order of its page; at the end of the file, so no cited line moves
+import { epithetShown } from '../../domain/traditions/epithetShown.js'; // a rite of two weeks is no day; at the end

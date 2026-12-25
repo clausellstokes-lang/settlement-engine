@@ -43,7 +43,7 @@ import { buildDossierEntityIndex, neighbourIdFor, slugifyEntity } from './entity
 import { isLiveInstitution } from '../institutions/institutionRoster.js';
 import { collectPlotHooks } from './plotHooks.js';
 import { toPublicSafe } from '../display/publicSafe.js';
-import { institutionDisplayName, nameMarkPrinted, earlierPrintedNames } from '../display/institutionDisplayName.js'; import { churchLineShown, houseNameShownIn } from '../display/churchLinesElsewhere.js'; // U1b (3)
+import { institutionDisplayName, nameMarkPrinted, earlierPrintedNames } from '../display/institutionDisplayName.js'; import { churchLineShown, constraintShown, houseNameShownIn } from '../display/churchLinesElsewhere.js'; // U1b (3)
 import { resourceDisplayName } from '../display/resourceDisplayName.js';
 import { relationshipsDeskLists } from '../display/stateProse/relationshipsDeskRead.js';
 import { shownTraditionsOf, descriptionSetOf } from '../traditions/shownTraditions.js';
@@ -249,7 +249,7 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
       text: [
         npc.title, officeAsHeld(npc), npc.role, ...cardPowerNames(npc), ...(cardPowerNames(npc).includes(seatPower) ? governmentNames : []), cardHouseOf(npc), npcOnImportsOf(view, npc).structuralPosition, // 127-35 (5): the role as printed (the one print door) and as stored; read here, not through a shared helper (the observed-shape resolver unifies a shared helper's parameter across its callers); one line, so no cited line below moves
         ...traits.map((t) => (t ? toldTrait(npc, t.value) : '')),
-        ...(dmFieldsSearchable ? [churchLineShown(npcOnImportsOf(view, npc).activeConstraint, /** @type {never} */ (view)), toldTrait(npc, asRecord(npcGoalShownOf(view, npc).goal)?.short), textsOf(npcGoalShownOf(view, npc).goal).map((t) => toldTrait(npc, t))] : []), // FAITH-CURE D-3b
+        ...(dmFieldsSearchable ? [constraintShown(npcOnImportsOf(view, npc).activeConstraint, /** @type {never} */ (view)), toldTrait(npc, asRecord(npcGoalShownOf(view, npc).goal)?.short), textsOf(npcGoalShownOf(view, npc).goal).map((t) => toldTrait(npc, t))] : []), // FAITH-CURE D-3b
       ],
       kinds: [npc.title, officeAsHeld(npc), npc.role],
       prominence: dmFieldsSearchable ? rankOf(INFLUENCE_RANK, npc.influence) * 1000 + asNumber(npc.power) : 0, // no page prints either to a reader, so their order tells neither
@@ -261,10 +261,10 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
   // under it (every row names its real provider since lane REVIEW-INTAKE unit 2).
   /** @type {Map<string, Array<Record<string, unknown>>>} */
   const servicesByInstitution = new Map();
-  for (const { svc } of serviceRows(view.availableServices)) {
+  for (const { svc } of serviceRows(servicesShownOf(view, { audience: playerView || viewer.publicDossier === true ? 'player' : 'owner', stored: view.availableServices }))) { // each row in the words its page prints, a derived row with none of the institution's own left out below
     const row = asRecord(svc);
     const host = row ? asText(row.institution) : '';
-    if (!row || !host) continue;
+    if (!row || !host || row.derived === true) continue;
     const list = servicesByInstitution.get(host) || [];
     list.push(row);
     servicesByInstitution.set(host, list);
@@ -278,7 +278,7 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
     push({
       type: 'institution', key: `institution:${entry.id}:${objects.length}`, tab: entry.tab, id: entry.id,
       names: [nameMarkPrinted(houseNameShownIn(inst, /** @type {never} */ (source))), institutionDisplayName(inst), inst.name, ...earlierPrintedNames(asText(inst.name))], // SOUTH ASIAN BUILD 2, U1b (3) (N-6): the name as printed first
-      text: [tokenWords(inst.category), toldOf(inst, 'desc'), ...services.flatMap((s) => [institutionDisplayName(s.name), s.desc])], // a service's own name, no house's (NAMES BUILD 5)
+      text: [tokenWords(inst.category), writtenFor(inst, 'desc') ?? institutionDescShown(inst, view, { audience: dmFieldsSearchable ? 'owner' : 'reader' }), ...services.flatMap((s) => [institutionDisplayName(s.name), s.storedName ? institutionDisplayName(s.storedName) : '', s.desc])], // a service's own name, no house's (NAMES BUILD 5)
       kinds: [tokenWords(inst.category)],
       prominence: isLiveInstitution(inst) ? services.length : -1,
       raw: inst, meta: {},
@@ -309,7 +309,7 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
     push({
       type: 'faction', key: `faction:${entry.id}:${objects.length}`, tab: entry.tab, id: entry.id,
       names: [entry.currentName, ...asList(/** @type {{ printedNames?: unknown }} */ (entry).printedNames).map(asText)], // the power in the seat answers to its government's name too (GOVERNMENT ONE 6)
-      text: [says.length && !isMakersWords(source, faction.desc) && !writtenFor(faction, 'desc') ? withoutRivalNotes(faction.desc) : toldOf(faction, 'desc'), ...says.map((row) => row.text), faction.crisisNote, tokenWords(dmFieldsSearchable || !isVeiledPower(faction) ? faction.category : null), baseNameTwinOf(entry.currentName)], // AR-4 (A''): a reader's index carries no category word for a power the veil classes as veiled; BIRTHS 1 (e): a base power's other name (baseNameTwinOf, at the end)
+      text: [powerDescShownOf(view, faction, says.length && !isMakersWords(source, faction.desc) && !writtenFor(faction, 'desc') ? withoutRivalNotes(faction.desc) : faction.desc), ...says.map((row) => row.text), faction.crisisNote, tokenWords(dmFieldsSearchable || !isVeiledPower(faction) ? faction.category : null), baseNameTwinOf(entry.currentName)], // AR-4 (A''): a reader's index carries no category word for a power the veil classes as veiled; BIRTHS 1 (e): a base power's other name (baseNameTwinOf, at the end)
       kinds: [tokenWords(dmFieldsSearchable || !isVeiledPower(faction) ? faction.category : null)],
       prominence: dmFieldsSearchable ? asNumber(faction.power) : 0,
       raw: faction, meta: {},
@@ -338,7 +338,7 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
     push({
       type: 'tie', key: `tie:${i}`, tab: 'relationships', id: null,
       names: [rel.npc1Name, rel.npc2Name],
-      text: [rel.typeName || tokenWords(rel.type), tieKindShown(rel.typeName), rel.description, rel.tension, ...[[rel.from, rel.npc1Name, rel.npc1Role], [rel.to, rel.npc2Name, rel.npc2Role]].flatMap(([id, name, role]) => { const shown = copiedRoleAsHeld(titled, { id, name }, role); return titledAs(titled, id, name) ? [shown] : [shown, role]; })], // 127-35 (5): printed, and stored
+      text: [rel.typeName || tokenWords(rel.type), tieKindShown(rel.typeName), churchLineShown(rel.description, /** @type {never} */ (view)), churchLineShown(rel.tension, /** @type {never} */ (view)), ...[[rel.from, rel.npc1Name, rel.npc1Role], [rel.to, rel.npc2Name, rel.npc2Role]].flatMap(([id, name, role]) => { const shown = copiedRoleAsHeld(titled, { id, name }, role); return titledAs(titled, id, name) ? [shown] : [shown, role]; })], // 127-35 (5): printed, and stored
       kinds: [rel.typeName || tokenWords(rel.type), tieKindShown(rel.typeName)],
       prominence: 0,
       raw: rel, meta: { tieType: asText(rel.type) },
@@ -390,7 +390,7 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
       type: 'tradition', key: `tradition:${asText(rec.id) || i}:${i}`, tab: 'traditions', id: null,
       names: [rec.name],
       text: found.shared ? [rec.chip, description]
-        : [tokenWords(motif.element), tokenWords(motif.act), found.preview && !rec.custom ? null : asRecord(rec.expression)?.epithet, description], // the epithet where the page prints it (traditionsView.js)
+        : [tokenWords(motif.element), tokenWords(motif.act), found.preview && !rec.custom ? null : epithetShown(rec), description], // the epithet where the page prints it (traditionsView.js)
       kinds: found.shared ? [rec.chip] : [tokenWords(motif.act), tokenWords(motif.element)],
       prominence: 0,
       raw: rec, meta: { preview: found.preview, description, calendarLine: found.calendarLine },
@@ -617,7 +617,7 @@ import { servicesShownOf } from '../display/townOffers.js'; // SEARCH 5, S5 (A):
 import { MATCH, STEP, foldSearchText, matchScore, wholeWordsTier, wordsOfQuery, readingsOf, foldedOf, patternOf, wordsHeldBy } from './dossierSearchMatch.js';
 import { searchOwnWordsFor, searchQueryTwins, tableKey, unitOf, unitScore } from '../search/searchTable.js'; // the table's readers, one for every search of the site
 export { searchOwnWordsFor, searchQueryTwins };
-import { thingsOnPages } from './dossierSearchPages.js';
+import { thingsOnPages } from './dossierSearchPages.js'; import { powerDescShownOf } from './powerStrata.js'; import { institutionDescShown } from '../display/institutionDescShown.js'; import { epithetShown } from '../traditions/epithetShown.js';
 
 /** The words that ask who rules, folded once. @type {Set<string>|null} */
 let seatWords = null;

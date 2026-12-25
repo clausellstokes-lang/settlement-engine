@@ -20,7 +20,7 @@
  *
  * @enforced-by tests/domain/display/churchLinesElsewhere.test.js
  */
-import { churchNameHeld, churchWordsHeld, inWorshipWords, CHURCH_WORD_CULTURES } from './churchWordCultures.js'; import { HOUSES_BY_CULTURE, PLACE_LINES } from '../../data/placeLines.js'; import { isMakersWords } from './makersWords.js'; // QUILLS 1: a maker's own words as written
+import { churchNameHeld, churchWordsHeld, inWorshipWords, worshipHouseWords, CHURCH_WORD_CULTURES } from './churchWordCultures.js'; import { HOUSES_BY_CULTURE, PLACE_LINES } from '../../data/placeLines.js'; import { isMakersWords } from './makersWords.js'; // QUILLS 1: a maker's own words as written
 import { resolveSettlementCulture } from '../resolveCulture.js';
 import { resolveDeclared, lineText } from '../facts/drawDeclared.js';
 import { factsOf } from '../facts/factsOf.js';
@@ -63,8 +63,8 @@ export const CHURCH_PHRASES_ELSEWHERE = Object.freeze([
   // the Faith tab (domain/dossier/faithReading.js)
   phrase(/\bTithes are collected\./g, 'Offerings are received.'),
   // the services (data/institutionServices.js; generators/servicesGenerator.js)
-  phrase(/\bEvery parish served\./g, 'Every quarter served.'),
-  phrase(/\bsaid by the parish priest\b/g, 'said by the priest', ['priest'], 'said by an officiant'),
+  phrase(/\bEvery parish served\. The rites are open to all\b/g, 'Every quarter served. The rites are open to all'),
+  phrase(/\bFuneral rites, said by the parish priest, who comes or is sent for\b/g, 'Funeral rites, said by the priest, who comes or is sent for', ['priest'], 'Funeral rites, said by an officiant, who comes or is sent for'),
   phrase(/\bFormal church forgiveness, (?:delivered by clergy with flexible interpretations of canon|sold by clergy who read their canon loosely)\./g, 'Formal absolution, sold by priests who read the sacred law loosely.', ['priest'], 'Formal absolution, sold on a loose reading of the sacred law.'),
   phrase(/^Druidic consultation$/g, 'Counsel on the land'),
   // the crisis stake (domain/crisis/crisisCast.js)
@@ -77,8 +77,8 @@ export const CHURCH_PHRASES_ELSEWHERE = Object.freeze([
   phrase(/\bMajor church institutions hold structural influence\./g, 'The great houses of the faith hold structural influence.'),
   phrase(/\bClergy and church institutions exercise meaningful civic influence\b/g, 'The clergy and the houses of the faith exercise meaningful civic influence'),
   // a person's constraint (data/npcStructureVariants.js)
-  phrase(/\bHas no say over the church or its clergy, and can only ask\./g, 'Has no say over the clergy, and can only ask.'),
-  phrase(/\bThere is not enough coin for both the church's roof and the poor box\./g, 'There is not enough coin for both the temple\'s roof and the poor box.'),
+  phrase(/^Has no say over the church or its clergy, and can only ask\.$/g, 'Has no say over the clergy, and can only ask.'),
+  phrase(/^There is not enough coin for both the church's roof and the poor box\.$/g, 'There is not enough coin for both the temple\'s roof and the poor box.'),
   // the ties between two people and the faith's plot hook (data/npcData.js)
   phrase(/ is godparent to (.+?)'s eldest child\./g, ' stood witness at the naming of $1\'s eldest child.'),
   phrase(/ hears (.+?)'s confession each week\b/g, ' hears $1\'s troubles each week'), // U1b (2), E-157 point 4 (a): the one who hears keeps the other's secrets
@@ -134,6 +134,28 @@ export const CHURCH_PHRASES_ELSEWHERE = Object.freeze([
 const CHURCH_HOUSE_PHRASES = Object.freeze(CHURCH_PHRASES_ELSEWHERE.filter((p) => /church|cathedral|parish|pulpit/i.test(p.re.source)));
 /** The rows that name a cathedral: the great house prints "Great temple" in every culture, so they are read in every town that names one. */
 const CATHEDRAL_PHRASES = Object.freeze(CHURCH_PHRASES_ELSEWHERE.filter((p) => /cathedral/i.test(p.re.source)));
+
+/** The lines of a person's constraint that name a church, whole (`data/npcStructureVariants.js`). */
+const CONSTRAINT_PHRASES = Object.freeze(CHURCH_PHRASES_ELSEWHERE.filter((p) => /poor box|can only ask/.test(p.re.source)));
+
+/**
+ * A person's constraint as this town prints it. Only the writer's own two lines that name a church are said again, each matched whole: a
+ * constraint typed on the person's page carries no mark of its maker, and not a letter of it may move.
+ * @template T @param {T} line @param {Parameters<typeof churchWordsHeld>[0]} record @returns {T}
+ */
+export const constraintShown = (line, record) => (typeof line === 'string' && CONSTRAINT_PHRASES.some((p) => { p.re.lastIndex = 0; return p.re.test(line); }) ? churchLineShown(line, record) : line);
+
+/**
+ * A line read for the words of its place alone (`data/placeLines.js`), in every culture: the hooks of the history, which name no house of
+ * worship. @template T @param {T} line @param {unknown} record @returns {T}
+ */
+export const placeLineShown = (line, record) => (typeof line !== 'string' || !line || isMakersWords(record, line) ? line : /** @type {T} */ (/** @type {unknown} */ (phrasesShownIn(PLACE_LINES, line, record, PLACE_POOL))));
+
+/**
+ * The rows whose temple stands in a compound ("Temple offerings", "temple sway"): said of a prayer hall, a shrine or an enclosure they are no
+ * English, so such a place prints the row without a house.
+ */
+const COMPOUNDS = /^(?:Temple offerings|temple (?:sway|guidance)$)/;
 
 /** The church's set's pool. */
 const CHURCH_POOL = 'churchLinesElsewhere:CHURCH_PHRASES_ELSEWHERE';
@@ -198,7 +220,9 @@ function phrasesShownIn(table, line, record, poolId = CHURCH_POOL) {
     entry.re.lastIndex = 0;
     if (!entry.re.test(out)) continue;
     entry.re.lastIndex = 0;
-    const word = phraseWordIn(entry, record, poolId);
+    const drawn = phraseWordIn(entry, record, poolId);
+    const houseless = poolId === CHURCH_POOL && COMPOUNDS.test(drawn) && (worshipHouseWords(/** @type {never} */ (record))?.one ?? 'temple') !== 'temple';
+    const word = houseless ? lineText(entry.lines[1]) ?? drawn : drawn;
     out = out.replace(entry.re, poolId === CHURCH_POOL ? inWorshipWords(word, /** @type {never} */ (record)) : word);
   }
   return out;
@@ -220,7 +244,23 @@ const storedNameOf = (instOrName) => (typeof instOrName === 'string' ? instOrNam
  * @returns {string}
  */
 export function houseNameShownIn(instOrName, record) {
-  return ofItsSize(houseNameInCulture(instOrName, record), record);
+  const name = houseNameInCulture(instOrName, record);
+  return namedByItsMaker(instOrName, record) ? name : ofItsSize(name, record);
+}
+
+/** The catalogue's two houses whose printed name says a village. */
+const VILLAGE_OFFICES = Object.freeze(['Citizen militia', 'Village headman']);
+/**
+ * Is this a house its maker named? One the catalogue does not call so, and one of the maker's own making that happens to bear the
+ * catalogue's name: its row says so, and a bare name is asked of the roster. @param {unknown} instOrName @param {unknown} record @returns {boolean}
+ */
+function namedByItsMaker(instOrName, record) {
+  const stored = storedNameOf(instOrName);
+  if (!VILLAGE_OFFICES.includes(stored)) return true;
+  const roster = /** @type {{ institutions?: unknown } | null | undefined} */ (record)?.institutions;
+  const row = instOrName && typeof instOrName === 'object' ? instOrName : Array.isArray(roster) ? roster.find((h) => h?.name === stored) : null;
+  const h = /** @type {{ source?: unknown, isCustom?: unknown, custom?: unknown } | null | undefined} */ (row);
+  return h?.source === 'custom' || h?.isCustom === true || h?.custom === true;
 }
 
 /**

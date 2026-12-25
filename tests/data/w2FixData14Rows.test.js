@@ -41,7 +41,7 @@ describe('W2-FIX-DATA-14: the measured rows in the data lane\'s files', () => {
       for (const d of deps) expect(d.affectedServices, seed).toEqual(['cathedral repairs']);
       const lines = (town.economicState?.activeChains || []).map((/** @type {any} */ c) => chainNeedLine(c, town)).filter(Boolean);
       expect(lines.filter((l) => /religious services|pilgrimage|theological|diocesan/i.test(l)), seed).toEqual([]);
-      expect(lines.some((l) => /^(?:Cathedral|Temple) repairs here depend on stone/.test(l)), `${seed} keeps the cathedral's need line`) // 2026-12-25: the town's culture names the house, whose row prints "Great temple"
+      expect(lines.some((l) => /^Temple repairs here depend on stone/.test(l)), `${seed} keeps the cathedral's need line`) // 2026-12-25: the town's culture names the house, whose row prints "Great temple"
         .toBe(true);
     }), 'no cathedral need line names worship, pilgrimage or teaching');
   }, 240_000);
