@@ -41,7 +41,7 @@ import { RETENTION_MONTHS } from '../config/entitlementLadder.js';
 import { DEFAULT_DAILY_FULL_CAP } from '../lib/anonGenCounter.js';
 import { useFlag } from '../lib/flags.js';
 import LivingWorldTab from './howto/LivingWorldTab.jsx';
-import { anchorFor, publishedUnitsForView, isPublished, ABOUT_GUIDE_VIEW, ABOUT_UNITS } from '../lib/aboutMapping.js';
+import { anchorFor, jumpsForView, isPublished, ABOUT_GUIDE_VIEW, ABOUT_UNITS } from '../lib/aboutMapping.js'; import JumpTo from './nav/JumpTo.jsx';
 import { NAV } from '../lib/routes.js';
 import { t } from '../copy/index.js';
 import useAboutHashScroll from './about/useAboutHashScroll.js';
@@ -103,27 +103,10 @@ function GuideSection({ unit, children }) {
 }
 
 /**
- * THE IN-PAGE SECTION NAV — design §3's MAY, ruled BUILD: a ruled list of real
- * `#anchor` hrefs, one row a section, from the SAME manifest the sections' ids come
- * from, so the nav cannot list a section this page does not render, nor miss one it
- * does. STRICT I 1 (the strict pass, 2026-12-16; reader C3 and W1): the row is the
- * section's name alone. Each name is now a task that reads alone (G1), so the line
- * that stood beside it said the name again.
+ * THE IN-PAGE SECTION NAV (design §3's MAY, ruled BUILD): the site's own row of ways to a page's sections (nav/JumpTo.jsx), from the
+ * SAME manifest the sections' ids come from, so it cannot list a section this page does not render, nor miss one it does.
  */
-function SectionNav() {
-  return (
-    <nav aria-labelledby="guide-index-head" className="guide-block">
-      <p id="guide-index-head" className="guide-index-head">In this Guide</p>
-      <ul className="sg-roll guide-roll">
-        {publishedUnitsForView(ABOUT_GUIDE_VIEW).map((u) => (
-          <li key={u.id}>
-            <a href={`#${u.anchor}`}>{u.heading}</a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  );
-}
+const SectionNav = () => <JumpTo items={jumpsForView(ABOUT_GUIDE_VIEW)} />;
 
 /** A sub-heading inside a section — the h3 rung of the page's heading tree. */
 function SubHead({ children }) {
@@ -571,7 +554,7 @@ export default function HowToUse() {
 
   return (
     <div className="sg">
-      <div className="sg-sheet sg-sheet--reading">
+      <div className="sg-sheet">
       <div className="sg-head">
         <h1>{header.title}</h1>
         <p className="sg-deck">{header.subtitle}</p>

@@ -155,7 +155,7 @@
 /* THE SITE'S PAPER (the chair's ruling of 13:05 UTC, choice 53 struck): the paper in the page tone, opaque over the sheet's box and
    dissolving through the Gallery's own generated outline (styles/wash/wash-gallery.css :: --wash-mask) across the bands round it,
    as styles/siteWash.css draws the paper on every page that stands on a painting; its height by its text. */
-.gv-gone__wash { position: relative; isolation: isolate; max-width: var(--sg-sheet-read); margin: var(--wash-dt) auto calc(var(--wash-db) + var(--space-6)); }
+.gv-gone__wash { position: relative; isolation: isolate; max-width: var(--frame-max); margin: var(--wash-dt) auto calc(var(--wash-db) + var(--space-6)); }
 .gv-gone__wash::before {
   content: ''; position: absolute; z-index: -1; pointer-events: none;
   top: calc(0px - var(--wash-dt)); bottom: calc(0px - var(--wash-db)); left: calc(0px - var(--wash-dl)); right: calc(0px - var(--wash-dr));

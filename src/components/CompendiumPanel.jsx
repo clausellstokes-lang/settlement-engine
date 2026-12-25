@@ -493,7 +493,7 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
     const toSection = (e) => { e.preventDefault(); openSection(activeTab); };
     // A section rebuilt in the sample's form names its sheet and its deck (CompendiumRoll.jsx).
     const rebuilt = section ? REBUILT_SECTIONS[section.slug] : null;
-    const sheetClass = !section ? 'sg-sheet cx-hub' : rebuilt?.reading ? 'sg-sheet sg-sheet--reading' : 'sg-sheet';
+    const sheetClass = section ? 'sg-sheet' : 'sg-sheet cx-hub';
     return (
       <div className="sg">
         <div className={sheetClass}>

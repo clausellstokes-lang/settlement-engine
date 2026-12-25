@@ -70,7 +70,7 @@ export default function FirstHundredPage({ onNavigate }) {
 
   return (
     <div className="sg">
-      <div className="sg-sheet sg-sheet--reading">
+      <div className="sg-sheet">
         <div className="sg-head">
           <h1>The First Hundred</h1>
         </div>

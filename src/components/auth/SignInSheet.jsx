@@ -21,7 +21,7 @@ import { viewToPath } from '../../lib/routes.js';
 export default function SignInSheet({ title, subtitle, children, footer }) {
   return (
     <div className="sg">
-      <div className="sg-sheet sg-sheet--reading sg-signin-sheet">
+      <div className="sg-sheet sg-signin-sheet">
         <div className="sg-head sg-signin-head">
           <p className="sg-kicker sg-signin-name">
             <a

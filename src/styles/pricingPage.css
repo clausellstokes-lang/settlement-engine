@@ -14,7 +14,7 @@
 .sg .pr-fig { font-variant-numeric: tabular-nums lining-nums; }
 .sg .pr-plans thead th:not(:first-child) { color: var(--oc-ink-strong); }  /* the plan names, the columns' own heads */
 /* The realm sentence sits with the Simulation rows it explains (ruling 4): prose under the group's head. */
-.sg .pr-note td { padding: var(--space-3, 12px) 0; max-width: var(--sg-read); font-family: 'Lora', Georgia, serif; font-size: 16px; line-height: 1.5; color: var(--oc-ink-body); }
+.sg .pr-note td { padding: var(--space-3, 12px) 0; font-family: 'Lora', Georgia, serif; font-size: 16px; line-height: 1.5; color: var(--oc-ink-body); }
 
 /* B. The price row: the figure in the reading serif at display-m, its unit in the label face at 14. */
 .sg .pr-price { font-family: 'Lora', Georgia, serif; font-size: 22px; font-weight: 700; line-height: 1.25; color: var(--oc-ink-deepest); }
@@ -42,7 +42,6 @@
 .sg .pr-packs td, .sg .pr-packs th { vertical-align: middle; }
 
 /* D. Folded questions: the native details of device 9, its hairlines, with the question in the reading serif. */
-.sg .pr-faq { max-width: var(--sg-read); }
 .sg .pr-faq details { border-top: 1px solid var(--oc-ink-hairline); }
 .sg .pr-faq details:last-of-type { border-bottom: 1px solid var(--oc-ink-hairline); }
 .sg .pr-faq summary { display: list-item; cursor: pointer; min-height: 44px; padding: var(--space-3, 12px) 0; font-weight: 700; color: var(--oc-ink-strong); }
