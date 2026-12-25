@@ -5,7 +5,7 @@ The order: an active conflict between two powers stems from people at odds in th
 ## WHAT STANDS
 
 - The six lanes that worked in the same files are merged in, in this order: cards-true, import-cut, tonight, economics-true, search-words,
-  what-changes. No knot had to be untied by hand.
+  what-changes; once at the start and once more after steps 1 to 7. No knot had to be untied by hand either time.
 - STEP 1, the one function: src/domain/people/pointPeople.js :: `pointPeopleOf(record, conflict)`. It answers one person a side, by id, in
   the order of the conflict's parties, and how they stand ("enemies", "rivals", "tense" or null). It draws nothing and stores nothing: a
   conflict still holds its six fields and no person, id or name (held by tests/ui/conflictPointPeople.test.jsx).
@@ -17,6 +17,10 @@ The order: an active conflict between two powers stems from people at odds in th
   src/components/new/tabs/PointPeopleLine.jsx), so a rename follows by itself. Parties, issue, stakes and desc keep their text.
 - STEP 3, readers: `readerPointPeopleOf(served, conflict)` in the same file, asked of the record the reader is served. See "WHERE THE
   DESIGN COULD NOT STAND AS WRITTEN", point 1.
+- STEPS 4 AND 5: which pairs of powers come into conflict is chosen by the people at odds, the best places first; how grave a conflict
+  is, is read from their places. STEP 6: peace ends a conflict. STEP 7: "What changes" says who stands for a power now and which
+  conflict ends. Each has its own part below.
+- All seven steps are pushed; the tests named below are green; the pages are photographed.
 
 ## THE RULE OF THE PAIR, AS BUILT
 
@@ -121,8 +125,9 @@ chose other pairs: a crisis that came and left again left a conflict behind. The
 
 ## WHAT IS NEXT
 
-1. The proof over generated settlements (a to c), the remaining pictures (the player view, the search, a page of the PDF).
-2. The walkers compared by name once more, the type gates, the six merges once more, the last commit.
+1. The golden records that are red because of this lane, listed by name (the comparison with the same six merges and none of this
+   lane's work is running).
+2. The six merges once more, the last commit.
 
 ## RED AND WHY
 
@@ -132,10 +137,12 @@ Named tests, run over this lane and over the start commit (the six merges) in a 
 - tests/joins/conflictsSeam.test.js had two red on the start commit (a hand-made cast with no shares); both are green now.
 - tests/domain/townEdit/setQuarrel.test.js, "a goal aimed at the other side follows the conflict": red on the start commit too, the
   same name; not of this lane.
-- tests/lint (the walkers, but the one that is not to be run): after steps 1 to 3 the failing names were the same as on the start
-  commit, name for name. Inside two walkers that are red on the start commit this lane had added rows of its own (any-holes in two new
-  files; one unruled list): both are cured, and the count of any-holes is the start commit's again, file for file. To be compared
-  once more at the end.
+- tests/lint (the walkers, but the one that is not to be run), run once more on the joined tree and on the comparison tree (the start
+  with the same six merges and none of this lane's work): the failing names are the same, name for name. Two walkers flipped in a run
+  that lost a worker to memory (observedShapeReaders, writerReach); run alone, both fail by the same names on both trees. Inside
+  walkers that are red on both trees this lane had added rows of its own, all cured: any-holes in two new files (the count is the
+  comparison tree's again, file for file), one unruled list (ruled), one test title read as an unproven claim (said plainly), one
+  security test without its entry in scripts/mutation-coverage-manifest.json (entered, with the two plants that were executed).
 - Expected red because of this lane, and left for the final join: every golden record that holds a settlement's conflicts or a line
   made from them (both masters, the 360 fence, the world-fact digests, the engine bundle, the landing fixture, the censuses), and
   the PDF view model's golden record, which also holds the new field `pointPeople`. To be listed by name here.
@@ -157,9 +164,57 @@ Named tests, run over this lane and over the start commit (the six merges) in a 
 - tests/helpers/whatChangesRead.js: the second reader of "What changes" reads who stands for a power, and peace.
 - tests/lint/nameListColumns.walker.test.js: one ruling more, for the new line's two names.
 
-## HOW TO RUN THE PROOF AGAIN
+## THE PROOF, AND HOW TO RUN IT AGAIN
 
-GATE_MUTEX_TIER=shared sh scripts/gate-mutex.sh --run -- npx vitest run --maxWorkers=2 tests/domain/people/pointPeople.test.js tests/ui/conflictPointPeople.test.jsx tests/joins/conflictsSeam.test.js tests/generators/conflictTouched.test.js tests/generators/conflictRulingIssue.test.js tests/domain/townEdit/peaceEnds.test.js tests/domain/townEdit/placesAnew.test.js tests/domain/townEdit/setTie.test.js tests/store/pairSave.test.js tests/ui/whatChangesFollows.test.js tests/ui/whatChangesPages.test.jsx
+Figures are kept outside the checkout. What they showed, in words:
+
+a) Births, 40 quiet a size and 20 a size under one chosen crisis, six sizes, on this lane and on the start commit, read by one reading:
+   - Every conflict names a person on each side; no side is empty where its power has people; nobody stands on both sides; both homes
+     hold the same list.
+   - The count of conflicts is the start commit's, size for size, quiet and under a crisis.
+   - Conflicts whose two people both hold one of the first three places: measured, much more often than on the start commit, in
+     every size from the hamlet up.
+   - High, moderate and low: measured. High is far more common than on the start commit, low all but absent: the rule of step 5 gives
+     high to two leaders, and one step up wherever a second pair stands at odds, which with the tense kinds is most pairs of powers.
+   - The pair the page names is the pair the choice was made by, but for a very few conflicts, all in settlements under a crisis:
+     there the places are laid once more after the conflicts are made (generators/people/crisisPeople.js), and another pair at odds
+     then stands before the chosen one.
+b) The same births as a reader is served them at rest: where a pair is named it is the maker's own, in every case; no other pair in
+   any. A pair is named for about a quarter of the conflicts; the rest show the two powers alone.
+c) The maker's steps over 72 settlements: peace made tie by tie between the point pair (by a tie deleted and by a tie made friendly)
+   ended every conflict it was made for, and never while two still stood at odds; a point person removed ended none, and the conflict
+   passed to the next pair at odds or to the next in rank; an institution taken out and put in again left the conflicts as they stood,
+   every time; the door never wrote the record it was handed, so a step taken back lays the kept record back; the people made anew
+   kept every born conflict in both homes. After each step: both homes alike, and no goal, note, hook or sentence left that speaks of
+   a conflict that is gone. (What the record remembers of an institution that is out, to give it back, is kept in `townPlaces`, which
+   no page prints and no reader is served.)
+d) The pages in Chromium at 1440, 768 and 390, a village and a city: Overview and Relationships on the maker's page, the search for a
+   person's name, a shared page and a party's link (the backend answered from fixed data on this machine), and a page of the PDF. The
+   line stands at 14 to 15 px in the entry's own line form, both names doors, nothing wider than the window. On the city a reader sees
+   one pair where the maker sees two: the second pair stands at odds by a tie that is not served.
+
+Run again:
+- The tests: GATE_MUTEX_TIER=shared sh scripts/gate-mutex.sh --run -- npx vitest run --maxWorkers=2 tests/domain/people/pointPeople.test.js
+  tests/ui/conflictPointPeople.test.jsx tests/security/conflictPeopleServed.test.js tests/domain/townEdit/peaceEnds.test.js
+  tests/joins/conflictsSeam.test.js tests/generators/conflictTouched.test.js tests/generators/conflictRulingIssue.test.js
+  tests/domain/townEdit/placesAnew.test.js tests/domain/townEdit/setTie.test.js tests/store/pairSave.test.js
+  tests/ui/whatChangesFollows.test.js tests/ui/whatChangesPages.test.jsx
+- The births (a, b): docs/chair/2026-12-25/conflict-people/proof/dump.mjs, then analyse.mjs; each file's head says how. For the start
+  commit, run dump.mjs in a second worktree at that commit and read its files with this lane's analyse.mjs.
+- "The pair the choice was made by" is read with one line set after `const chosenPairs = ...` in a scratch copy of
+  src/generators/power/conflicts.js, never committed:
+  `globalThis.__probe?.({ chosen: chosenPairs.map((p) => p.factionA.name + '~' + p.factionB.name), best: chosenPairs.map((p) => (p.best ? p.best.a.id + '/' + p.best.b.id : 'none')) });`
+- The maker's steps (c): proof/proofC.mjs.
+
+## NOT TOUCHED, AND LISTED
+
+- The narration server's input reads `c.factions` of a conflict, which the record does not have (it has `parties`). Narration is closed;
+  left as it is.
+- The Summary tab (src/components/new/SummaryTab.jsx) prints conflicts with their two powers and "MOD" for anything not high. No page
+  mounts it (src/components/dossier/dossierLazyTabs.js), so it has no line and no low word.
+- The three highest hooks on Tonight: their rule is not changed. A conflict's own hook keeps the priority its gravity always gave it;
+  more conflicts are high now, so their hooks stand higher more often.
+- Narrated settlements, the campaign book and the world pulse: not looked at.
 
 ## EVERY NEW SENTENCE FOR A READER
 

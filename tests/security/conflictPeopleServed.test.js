@@ -1,6 +1,6 @@
 /**
  * conflictPeopleServed.test.js: WHO A READER'S PAGE NAMES FOR EACH POWER IN A CONFLICT (domain/people/pointPeople.js ::
- * readerPointPeopleOf), over generated settlements as a reader is served them: at rest, with every tie the maker may show shown, with a
+ * readerPointPeopleOf), over generated settlements as a reader is served them: at rest, with the ties the maker may show shown, with a
  * point person's card closed, and with the tie between the two closed. HELD: the pair a reader's page names is the maker's own pair or
  * nobody, never another; it is read from the served record alone; and nobody is named whose card, place or tie that record does not hold.
  */
@@ -56,7 +56,7 @@ describe('a reader is served the maker\'s own pair or nobody', () => {
     expect(conflicts).toBeGreaterThan(30);
     expect(named).toBeGreaterThan(5);
   });
-  test('with every tie the maker may show shown', () => {
+  test('with the ties the maker may show, shown', () => {
     let named = 0;
     for (const s of TOWNS) {
       const shown = s.relationships.filter((/** @type {any} */ t) => isHideableTie(t)).map((/** @type {any} */ t) => ({ address: cardPartAddress('relationship', t), hidden: false })).filter((/** @type {any} */ x) => x.address);
