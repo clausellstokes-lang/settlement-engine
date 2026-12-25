@@ -26,7 +26,6 @@ import { SECTION_LABELS, cap } from '../../domain/compendium/sectionLists.js';
 import { LED, RELATED_SHOWN, askSearchList, isListAsked, makeSearchList } from '../../domain/search/searchList.js';
 import { COMPENDIUM_SECTIONS } from '../compendiumSections.js';
 import { customContentShown, firstHundredShown, surveyorButtonShown } from '../launchGate.js';
-import { isPhantomSave } from '../../domain/edit/phantoms.js';
 import { NAV, redirectForView, routeLabelForView, viewToPath } from '../routes.js';
 import { VIEW_DESCRIPTIONS } from '../seo.js';
 import { COMPENDIUM_SECTION_META, compendiumEntryPath } from '../seoCompendium.js';
@@ -140,7 +139,6 @@ const compendiumPlace = (e) => place({
 /** A reader's settlements, by name alone. @param {ReadonlyArray<any>} saves @returns {SitePlace[]} */
 export function settlementPlaces(saves) {
   return (saves || []).flatMap((save) => {
-    if (isPhantomSave(save)) return []; // off the stage, and on no shelf (LibraryToolbar.jsx)
     const id = save?.id || save?.settlement?.id;
     const name = save?.name || save?.settlement?.name;
     if (!id || !name) return [];

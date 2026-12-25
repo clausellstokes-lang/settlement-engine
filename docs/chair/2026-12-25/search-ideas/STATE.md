@@ -65,8 +65,11 @@ its services 22.0 to 80.5, its exports 22.6 to 61.3; adding an institution 38.5 
    when the table of themes arrives. The aim was 100 ms at the first letter and 50 after. Create and the Library were timed outside a browser alone.
 4. In the Gallery "o'brien" typed with a straight mark does not find a name written with a curled one.
 5. "change money" puts Pricing before the Money changers on /search.
-6. The adding pages have unit tests and no browser case of their own.
-7. No finding of the second reader on /search came while this lane was open; none is taken in.
+6. /search lists a reader's off-stage settlement (a phantom) by its name, which the Library hides; older than this lane. The cure is one line in
+   siteIndex.js :: settlementPlaces (`isPhantomSave`), but tests/domain/phantoms.test.js (A12) and tests/store/phantomPromotion.test.js (C7) name
+   the only files that may read it, so a fifth reader is the chair's to grant.
+7. The adding pages have unit tests and no browser case of their own.
+8. No finding of the second reader on /search came while this lane was open; none is taken in.
 
 ## RED, AND WHY
 Mine: `node scripts/check-migration-head.mjs` says the numbering has gaps at 267 and 268. Those numbers belong to other lanes; it is green once they are joined.

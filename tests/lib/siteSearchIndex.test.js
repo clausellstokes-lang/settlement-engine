@@ -95,11 +95,10 @@ describe('the reader’s own settlements', () => {
     expect(own("king's ref")).toEqual(['/settlements/s-2']);
     expect(own('kings refuge')).toEqual(['/settlements/s-2']);
   });
-  test('two of one name are two, and one that is off the stage is none', () => {
-    const saves = [{ id: 'a', name: 'Bree', tier: 'town' }, { id: 'b', name: 'Bree', tier: 'town' }, { id: 'c', name: 'Ghostford', settlement: { name: 'Ghostford', kind: 'phantom' } }];
+  test('two of one name are two', () => {
+    const saves = [{ id: 'a', name: 'Bree', tier: 'town' }, { id: 'b', name: 'Bree', tier: 'town' }];
     const own = (/** @type {string} */ typed) => find(typed, { signedIn: true, saves }).find((g) => g.id === 'settlements')?.hits.map((h) => h.place.href) || [];
     expect(own('bree').sort()).toEqual(['/settlements/a', '/settlements/b']);
-    expect(own('ghostford')).toEqual([]);
   });
   test('nothing inside a dossier is searched, and a signed-out reader has none', () => {
     expect(hrefs(find('Quillfeather', { signedIn: true, saves: SAVES }))).toEqual([]);
