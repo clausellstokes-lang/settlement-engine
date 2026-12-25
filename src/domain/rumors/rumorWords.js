@@ -532,7 +532,7 @@ export function readyRumoursOf(s, id = '') {
   const every = readyWordsOf(s, id).filter((l) => l.text && !said.has(lineLettersOf(l.text))).map((l) => ({ words: l.text, truth: ownTruth(l.line), line: l.line }));
   const fitsOwn = own ? fitsTheStakes(s, own) : () => true;
   /** @type {Array<{ words: string, truth: string, line?: number }>} */
-  const out = every.filter(({ line }) => !ownPool[line] || fitsOwn(ownPool[line]));
+  const out = every.filter(({ line }) => { const told = line === undefined ? undefined : ownPool[line]; return !told || fitsOwn(told); });
   // a matter some rumour of the set tells: every fact of it stands in that rumour
   const tells = (/** @type {Record<string, any>} */ held) => set.some((r) => Object.entries(held).every(([k, v]) => sameJson(/** @type {Record<string, any>} */ (r)[k], v)));
   /** @param {Array<Record<string, any>>} bodies in the order they are to stand @returns {void} */

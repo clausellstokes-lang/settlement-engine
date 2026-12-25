@@ -302,7 +302,7 @@ export function cardsOf(settlement, options = {}) {
     const cause = new Set([...instigators, ...npcs.filter((n) => [...causePowers].some((p) => holdsMembership(n, p))).map((n) => str(n.id))]);
     const gains = group === 'seat' ? c.stakes.filter((k) => k.stake === 'gains').map((k) => str(k.factionId)) : [];
     const watched = group && WATCHED_CRISES.includes(group)
-      ? [...c.cast.filter((r) => r.kind === 'npc' && IN_THE_QUARREL.includes(String(r.role))).map((r) => str(r.id)), ...npcs.filter((n) => gains.some((p) => holdsMembership(n, p))).map((n) => str(n.id))] : [];
+      ? [...c.cast.filter((r) => r.kind === 'npc' && IN_THE_QUARREL.some((part) => part === r.role)).map((r) => str(r.id)), ...npcs.filter((n) => gains.some((p) => holdsMembership(n, p))).map((n) => str(n.id))] : [];
     push({
       kind: 'crisis', id: crisisCardId(c), tab: 'crisis', label: c.label, state: group || '', pools: group ? [`crisis.${group}`] : [],
       weight: 'weighty', silent: group ? null : 'no-pool', tiers: [/** @type {Record<string, unknown>[]} */ (cast), npcs],
