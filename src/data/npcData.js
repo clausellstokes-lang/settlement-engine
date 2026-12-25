@@ -1593,7 +1593,7 @@ export const NPC_FACTION_LOYALTY = {
   magic: [
     "They have sealed the results of an experiment that failed in a way that should not be possible.",
     "They still cannot answer a question a student asked them three weeks ago.",
-    { text: 'Each time they measure, something in the settlement is drawing in more magic.', needs: ['magic'] }, // CENSUS-3e: the ledger's declaration
+    { text: 'Each time they measure, something in their own house is drawing in more magic.', needs: ['magic'] }, // CENSUS-3e: the ledger's declaration
     "They've been approached by someone who knows things about their research that were never made public.",
     'A colleague who was declared dead six years ago has written to ask for a meeting.',
     { text: 'Someone got past the ward on their vaults who must have known how it was made.', needs: ['magic'] }, // CENSUS-3e: the ledger's declaration
@@ -2814,7 +2814,7 @@ export const STRESS_ECONOMIC_EFFECTS = {
       { line: (r, s) =>
         `${r.name} and ${s.name} cannot agree what to do with the money from a family property that must be sold.`, colour: true },
       { line: (r, s) =>
-        `${r.name}'s rivals have learned that ${s.name} is family, and have started asking ${s.name} questions.`, colour: true },
+        `${r.name}'s rivals have started asking ${s.name} questions, since the two are family.`, colour: true },
       { line: (r, s) =>
         `The family has asked ${r.name} and ${s.name} to end their quarrel before the next feast. Neither will apologize first.`, crisis: ['any'] }, // BAR5-THINGS (LAW 5): the next feast is a day of the calendar, which no crisis takes away
     ]),

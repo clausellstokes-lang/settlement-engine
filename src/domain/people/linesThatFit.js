@@ -255,9 +255,11 @@ export function hookFits(line, card, f) {
 
 /**
  * Each person's hook, true of them; else the next line, from its place on, of their own kind's list, then of the list for
- * anybody. @param {Rec} s @param {Rec[]} cards @param {Facts} f @param {() => any} facts @returns {Rec[]}
+ * anybody. @param {Rec} s @param {Rec[]} stored @param {Facts} f @param {() => any} facts @returns {Rec[]}
  */
-function hooksThatFit(s, cards, f, facts) {
+function hooksThatFit(s, stored, f, facts) {
+  const cards = stored.map((card) => (Array.isArray(card.plotHooks) && card.plotHooks.some((/** @type {unknown} */ h) => LINES_SAID_BEFORE.hooks[String(h)])
+    ? { ...card, plotHooks: card.plotHooks.map((/** @type {unknown} */ h) => (typeof h === 'string' && LINES_SAID_BEFORE.hooks[h] && !isMakersWords(s, h) && !isEdited(/** @type {never} */ (card), 'plotHooks') ? LINES_SAID_BEFORE.hooks[h] : h)) } : card));
   const homes = /** @type {Readonly<Record<string, ReadonlyArray<any>>>} */ (NPC_FACTION_LOYALTY);
   const held = new Set(cards.flatMap((c) => (Array.isArray(c.plotHooks) ? c.plotHooks : [])).filter((h) => typeof h === 'string'));
   return cards.map((card) => {
@@ -309,20 +311,28 @@ export const secretFits = (what, card, f) => { const row = workKnown(card) ? SEC
 /** @param {Readonly<{ needs?: readonly string[], excludes?: readonly string[], topic?: unknown }> | undefined} d @param {() => any} facts */
 const declared = (d, facts) => !d || (!d.topic && declarationAdmits(declarationOf({ needs: d.needs || [], excludes: d.excludes || [] }), facts()).admitted);
 
+/** A secret stored in words of its list that were since said anew, in the new ones. @param {Rec} s @param {Rec} card @returns {Rec} */
+function secretSaidAnew(s, card) {
+  const [what, stakes] = [heldCardLine(text(card.secret?.what)), heldCardLine(text(card.secret?.stakes))];
+  const said = { what: LINES_SAID_BEFORE.secrets[what] || card.secret?.what, stakes: LINES_SAID_BEFORE.stakes[stakes] || card.secret?.stakes };
+  if ((said.what === card.secret?.what && said.stakes === card.secret?.stakes) || isMakersWords(s, card.secret.what) || isEdited(/** @type {never} */ (card), 'secret')) return card;
+  return boundReflexives({ ...card, secret: { ...card.secret, ...said } });
+}
+
 /**
  * A person's secret, true of them; else the next of its own list, then of their trade's, then of the common one: one no
  * other card holds, that rests on nothing it does not name, and as silent as the first on the person's past and heart.
- * @param {Rec} s @param {Rec[]} cards @param {Facts} f @param {() => any} facts @returns {Rec[]}
+ * @param {Rec} s @param {Rec[]} stored @param {Facts} f @param {() => any} facts @returns {Rec[]}
  */
-function secretsThatFit(s, cards, f, facts) {
-  const before = /** @type {Readonly<Record<string, string>>} */ (LINES_SAID_BEFORE.secrets);
+function secretsThatFit(s, stored, f, facts) {
+  const cards = stored.map((c) => secretSaidAnew(s, c));
   const held = new Set(cards.map((c) => heldCardLine(text(c.secret?.what))).filter(Boolean));
   return cards.map((card) => {
     const what = heldCardLine(text(card.secret?.what)); // as its list has it: a final card says "herself" where the list says "themselves"
     if (!what || isMakersWords(s, card.secret.what) || isEdited(/** @type {never} */ (card), 'secret')) return card;
     const title = text(card.title);
     const trade = TITLE_SECRETS[/** @type {keyof typeof TITLE_SECRETS} */ (title)] || [];
-    const tradeAt = trade.findIndex((/** @type {any} */ r) => r.secret === what || before[what] === r.secret);
+    const tradeAt = trade.findIndex((/** @type {any} */ r) => r.secret === what);
     const refusedByTown = tradeAt >= 0 && LINES_SAID_BEFORE.newlyDeclared.includes(trade[tradeAt].secret) && !declared(/** @type {Record<string, any>} */ (TITLE_LINE_DECLARATIONS.secret)[trade[tradeAt].secret], facts);
     if (TRADE_NEWS.test(what)) {
       const power = f.tradePower(card);
@@ -330,13 +340,12 @@ function secretsThatFit(s, cards, f, facts) {
       if (own === what) return card;
       if (own && !held.has(own)) { held.add(own); return { ...card, secret: { ...card.secret, what: own } }; }
     }
-    const said = tradeAt >= 0 ? trade[tradeAt].secret : what;
-    if (!TRADE_NEWS.test(what) && !refusedByTown && secretFits(said, card, f)) return said === what ? card : boundReflexives({ ...card, secret: { ...card.secret, what: said, stakes: trade[tradeAt].stakes } });
+    if (!TRADE_NEWS.test(what) && !refusedByTown && secretFits(what, card, f)) return card;
     const home = SECRET_LISTS.find((rows) => rows.some((/** @type {any} */ r) => r.secret === what || (TRADE_NEWS.test(what) && /^Sold commercial information/.test(r.secret))));
     if (!home && tradeAt < 0) return card;
     const at = home ? home.findIndex((/** @type {any} */ r) => r.secret === what || /^Sold commercial information/.test(r.secret)) : -1;
     const after = (/** @type {readonly any[]} */ rows, /** @type {number} */ from) => rows.map((_, k) => rows[(from + 1 + k) % rows.length]);
-    const chain = [...(refusedByTown && Object.hasOwn(TITLE_SECRET_INSTEAD, said) ? [TITLE_SECRET_INSTEAD[said]] : []), ...(home ? after(home, at) : []), ...after(trade, tradeAt), ...NPC_CRIMINAL_SECRETS_BY_HOLDER.any.personal, ...NPC_CRIMINAL_SECRETS_BY_HOLDER.any.historical];
+    const chain = [...(refusedByTown && Object.hasOwn(TITLE_SECRET_INSTEAD, what) ? [TITLE_SECRET_INSTEAD[what]] : []), ...(home ? after(home, at) : []), ...after(trade, tradeAt), ...NPC_CRIMINAL_SECRETS_BY_HOLDER.any.personal, ...NPC_CRIMINAL_SECRETS_BY_HOLDER.any.historical];
     const kindOf = (/** @type {Rec} */ secret) => `${secretIsPast(/** @type {any} */ ({ secret }))}|${secretIsOfHeart(/** @type {any} */ ({ secret }))}`;
     const was = kindOf(card.secret);
     /** @type {RegExp[]} what the person's temper denies of any secret of theirs */
@@ -363,14 +372,27 @@ function looksThatFit(card, features) {
   return { ...card, physical: { ...card.physical, feature: next } };
 }
 
-/** A card's own sentences that were said anew, and those that speak of a guild where none stands. @param {Rec} card @param {Facts} f @returns {Rec} */
-function wordsSaidAnew(card, f) {
+/** The wants that name somebody or something, each as the words it is found by. */
+const WANTS_BEFORE = LINES_SAID_BEFORE.wantsOfSomebody.map(([was, now]) => ({
+  found: new RegExp(`^${was.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{(\w+)\}/g, '(?<$1>.+?)')}$`), now,
+}));
+/** @param {string} was @returns {string} a want that names somebody, in the words its list has now, or '' */
+function wantSaidAnew(was) {
+  for (const { found, now } of WANTS_BEFORE) {
+    const names = found.exec(was)?.groups;
+    if (names) return now.replace(/\{(\w+)\}/g, (_, name) => names[name]);
+  }
+  return '';
+}
+
+/** A card's own sentences that were said anew, and those that speak of a guild where none stands. @param {Rec} s @param {Rec} card @param {Facts} f @returns {Rec} */
+function wordsSaidAnew(s, card, f) {
   /** @type {Rec} */ let out = card;
   for (const end of ['short', 'long']) {
     const was = heldCardLine(text(card.goal?.[end]));
-    const named = LINES_SAID_BEFORE.wantsOfSomebody.find(([before, after]) => was.startsWith(before) && was.endsWith(after));
-    const said = named ? `${named[2]}${was.slice(named[0].length, -named[1].length)}${named[3]}` : LINES_SAID_BEFORE.wants[was];
-    if (said) out = { ...out, goal: { ...out.goal, [end]: said } };
+    const own = LINES_SAID_BEFORE.wantsOfThePriest.find(([line]) => was === line.replace('{own}', () => text(card.name)));
+    const said = own ? own[1] : LINES_SAID_BEFORE.wants[was] || wantSaidAnew(was);
+    if (said && !isMakersWords(s, card.goal[end]) && !isEdited(/** @type {never} */ (card), 'goal')) out = { ...out, goal: { ...out.goal, [end]: said } };
   }
   const deals = LINES_SAID_BEFORE.dealings[heldCardLine(text(card.presentation?.behaviour))];
   if (deals) out = { ...out, presentation: { ...out.presentation, behaviour: deals } };
@@ -406,7 +428,7 @@ export function peopleLinesThatFit(settlement, options = {}) {
   const { ties, said } = tiesThatFit(s, f, facts, narrated);
   const features = new Set(s.npcs.map((/** @type {Rec} */ c) => text(c?.physical?.feature)));
   const whole = s.npcs.every((/** @type {unknown} */ c) => c && typeof c === 'object');
-  const npcs = whole ? hooksThatFit(s, secretsThatFit(s, s.npcs, f, facts), f, facts).map((c) => wordsSaidAnew(looksThatFit(c, features), f)) : s.npcs;
+  const npcs = whole ? hooksThatFit(s, secretsThatFit(s, s.npcs, f, facts), f, facts).map((c) => wordsSaidAnew(s, looksThatFit(c, features), f)) : s.npcs;
   const peopleMoved = npcs.some((/** @type {Rec} */ c, /** @type {number} */ i) => c !== s.npcs[i]);
   /** @type {any} */ let out = s;
   if (peopleMoved || ties !== s.relationships) {

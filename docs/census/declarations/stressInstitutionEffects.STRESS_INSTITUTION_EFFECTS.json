@@ -235,7 +235,7 @@
     },
     {
       "id": "famine#1.secret",
-      "text": "Sold off the settlement's emergency stores three months ago and reported them destroyed in a flood",
+      "text": "Sold off the settlement's emergency stores three months ago and reported them lost to the damp",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -243,7 +243,7 @@
     },
     {
       "id": "famine#1.stakes",
-      "text": "The flood was real, but the reserves were already gone. One date is missing from the paperwork",
+      "text": "The damp was real, but the reserves were already gone. One date is missing from the paperwork",
       "needs": [],
       "excludes": [],
       "crisis": [],
