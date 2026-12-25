@@ -65,12 +65,12 @@ Class 5 of round 2, the last classes that are marked left above, the comparison,
 
 ## New sentences, letter for letter, with where they stand
 A number in braces or a word in braces stands for what the record puts there.
-242. (houseNameLinesByCulture.js) "The memorial places nearest the wall are spoken for generations ahead."
+242. (houseNameLinesByCulture.js) "The memorial places nearest the wall are spoken for generations ahead, and {...} who holds them."
 243. (houseNameLinesByCulture.js) "The seat of government: a palace, the chancery's offices, and audience halls."
 244. (houseNameLinesByCulture.js) "The seat of government: a great hall, with its audience halls and the hall's household."
 245. (institutionDescNeeds.js) "An inn with rooms, stabling, and a common meal, for the traders and travellers who pass."
 246. (institutionDescNeeds.js) "An inn with rooms, stabling, and a common meal. Few travellers come this way."
-247. (institutionDescNeeds.js) "Built of stone. Tithing is not optional."
+247. (institutionDescNeeds.js) "A house of worship built of stone."
 248. (institutionDescNeeds.js) "A full tannery with several vats, which makes good leather for shoes, armour, and saddlery."
 249. (institutionDescNeeds.js) "Carpenters, joiners, and furniture makers, for building and for fitting out."
 250. (institutionDescNeeds.js) "Several alchemical workshops, close together."
@@ -117,7 +117,7 @@ A number in braces or a word in braces stands for what the record puts there.
 291. (placeLines.js) "Craftspeople run the place for a guild elsewhere; prices, standards and apprenticeships come before other business."
 292. (placeLines.js) "The people who run the black market also run the place for an owner who lives elsewhere."
 293. (placeLines.js) "Residents trusted to run the place for an owner who lives elsewhere."
-294. (placeLines.js) "spoken for generations ahead."
+294. (placeLines.js) "spoken for generations ahead, and the book says who holds it."
 295. (placeLines.js) "Sworn officials run it."
 296. (placeLines.js) "Sworn officials run it, and while the siege lasts"
 297. (placeLines.js) "The merchants do their trade in its yard."

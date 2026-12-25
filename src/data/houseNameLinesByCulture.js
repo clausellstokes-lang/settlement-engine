@@ -159,8 +159,7 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bGrave markers and carved memorial stones\./g, 'Carved memorial stones.'),
     twin(/\bLook after family plots, paid for in advance\./g, 'Look after a family\'s memorial place, paid for in advance.'),
     twin(/\bto close it\./g, 'to lead the rite at the pyre.'),
-    twin(/\bThe ground nearest the wall is spoken for generations ahead, and everyone here can say who holds it\./g, 'The memorial places nearest the wall are spoken for generations ahead, and everyone here can say who holds them.'),
-    twin(/\bThe ground nearest the wall is spoken for generations ahead\./g, 'The memorial places nearest the wall are spoken for generations ahead.'),
+    twin(/\bThe ground nearest the wall is spoken for generations ahead, and (everyone here can say|the book says) who holds it\./g, 'The memorial places nearest the wall are spoken for generations ahead, and $1 who holds them.'),
     // Burial ground; Graveyard; Parish burial grounds; Burial grounds and charnel house; Cemetery network
     twin(/^Burial$/g, 'Funeral rites'),
     // Burial ground; Graveyard

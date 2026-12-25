@@ -218,7 +218,7 @@ export const DESC_NEEDS = Object.freeze([
   ], { needs: ['watch', 'garrison'], excludes: ['route: isolated'] }, 'Bowyers and fletchers under one guild. They make standard arrows by the sheaf and special broadheads, and composite bows to order.'),
   row([
     'Stone-built, and in the middle of everything. Tithing is not optional.',
-  ], { needs: ['tier: ≤ village'] }, 'Built of stone. Tithing is not optional.'),
+  ], { needs: ['tier: ≤ village'] }, 'A house of worship built of stone.'),
   row([
     'Keeps the stables and breaks horses to saddle and harness. Any settlement on a road needs one.',
   ], { excludes: ['route: isolated'] }),
@@ -241,7 +241,7 @@ export const DESC_NEEDS = Object.freeze([
   row([
     'Built of stone, at the centre of village life. The tithe is mandatory.',
     'Built in stone. Most of village life goes on in it or around it, and tithes are compulsory.',
-  ], { needs: ['tier: = village'] }),
+  ], { needs: ['tier: = village'] }, 'A house of worship built of stone.'),
   row([
     "Town rule belongs to the guilds; it is the guildmasters who fill the council's chairs.",
   ], { needs: ['tier: = town'] }),

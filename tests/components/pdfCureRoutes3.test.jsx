@@ -75,7 +75,7 @@ const cellsOf = (town) => leaves(EconomicsTrade({ settlement: town, narrativeMod
  * RE-AIMED 2026-12-22 (RUN 2, the owner's word of 02:25 UTC that day, lists A to Z; rows 164 to 173 of the lists, 6683048c09): the chains by their printed
  * names and each chain's goods by theirs. @param {any} town */
 // RE-KEYED (the economics-true order, E5): the chains are the ones a page prints, and the printed dossier is the owner's
-const cardsOf = (town) => orderByName(chainsOnPage(town).filter((/** @type {any} */ c) => chainPrintName(c, town).label), (/** @type {any} */ c) => chainPrintName(c, town).label)
+const cardsOf = (town) => orderByName(chainsOnPage(town).filter((/** @type {any} */ c) => chainPrintName(c, town).label), (/** @type {any} */ c) => printedName(chainPrintName(c, town).label)) // round 1 of 2026-12-25: a printed name may begin with another word than the stored one
   .map((/** @type {any} */ c) => orderByName(chainOutputsOnCard(c, town, { audience: 'owner' }).map((/** @type {any} */ o) => printedName(goodNamePrinted(label(o)))).filter(Boolean), (/** @type {string} */ o) => o).join(', ')).filter(Boolean); // re-aimed to the printed spelling, the chair's signing of 14:00 UTC on 2026-12-20
 /** The rail's text. @param {any} [settlement] */
 const railText = (settlement) => { const { container } = render(<PipelineRail settlement={settlement} />); const text = container.textContent || ''; cleanup(); return text; };

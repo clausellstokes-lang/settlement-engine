@@ -95,7 +95,7 @@ export const PLACE_LINES = Object.freeze([
   unless(/\bThe same people who run the black market decide what is allowed outside it\./g, 'The same people who run the black market decide what is allowed outside it.', ['a steward rules'], 'The people who run the black market also run the place for an owner who lives elsewhere.'),
   unless(/\bOrdinary residents trusted with the common business; they rule for no lord, guild or temple\./g, 'Ordinary residents trusted with the common business; they rule for no lord, guild or temple.', ['a steward rules'], 'Residents trusted to run the place for an owner who lives elsewhere.'),
   // the houses (data/institutionDescVariants.js)
-  where(/\bspoken for generations ahead, and everyone here can say who holds it\./g, 'spoken for generations ahead, and everyone here can say who holds it.', ['tier: ≤ village'], 'spoken for generations ahead.'), // round 2, again-place.md class 3
+  where(/\bspoken for generations ahead, and everyone here can say who holds it\./g, 'spoken for generations ahead, and everyone here can say who holds it.', ['tier: ≤ village'], 'spoken for generations ahead, and the book says who holds it.'), // round 2, again-place.md class 3
   said(/(?<=stopped\. )Run by royal or municipal officials\./g, 'Sworn officials run it.'), // class 12: the two lines of a siege
   said(/\bRoyal or municipal officers run it, and while the siege lasts\b/g, 'Sworn officials run it, and while the siege lasts'),
   said(/\bAny desert settlement on a caravan route does most of its trade in one\./g, 'The merchants do their trade in its yard.'),
