@@ -4,25 +4,48 @@ The order: on an NPC's page several temperaments and several flaws can be chosen
 
 ## WHAT STANDS
 
-- src/data/people/contraryTraits.js: the traits that do not go together, the chair's list, vetoable by the owner. No imports.
-- src/data/people/traitWords.js: a trait's line ("honest, pious") read by its words. No imports. One word reads as itself, so nothing born moves.
-- Every rule that looks a trait up by its word reads every word of the line (corruption, officials in pay, how they deal, wants, rare secrets, a secret's fit, ties, voices, the war's
-  books, the ladder, growth, disposition, momentum, the clergy's plane, roads and ransom, a crisis's cast, the bank's facet).
+- THE LIST: src/data/people/contraryTraits.js, the chair's, vetoable by the owner. No imports. Every word the forge's own, every pair of FLAWS_DENIED_BY_TEMPERAMENT in it.
+- THE READER: src/data/people/traitWords.js. A trait's line ("honest, pious") by its words. No imports. One word reads as itself.
+- EVERY RULE THAT LOOKS A TRAIT UP reads every word of the line: corruption.js, officialsInPay.js, npcData.js (how they deal), goals.js, rareSecrets.js, factionLeaderSecret.js,
+  relationshipArchetypes.js, personGrounds.js, warSeatBooks.js, npcLadderContest.js, npcLadderGoals.js, npcLadderChallenge.js, npcGrowthKernel.js, disposition.js, momentum.js, clergyTraitPlane.js,
+  roads/state.js, thirdPartyRansom.js, crisisCast.js, npcBank.js, personAttribute.js. Where the first word that names a family decides, the flaw's come before the temperament's.
+- THE DOOR (townEdit/personAttribute.js :: writeTraits): a line is written whole, one string where it always stood. The other line is never touched. How they deal, a want and its crisis
+  note are dealt again only where they fit none of the chosen words any more; where no chosen word speaks of them they stand. The lister leaves out what stands, what is contrary to a
+  word of either line, what the secret denies (temperament alone) and what finds no room. The bound is 120, eight of the longest words; a line written without spaces is not refused for them.
+- THE PAGE (TownPersonPage.jsx, TraitField.jsx, readyHand.js, ReadyTexts.jsx): a press adds, a press on a chosen one takes out; the five keep their places, one that becomes contrary gives
+  its very place to another; the die brings five others, none chosen, none contrary. The line is written in like any other: the mark behind its words, a letter right behind a finished word
+  begins a new one, a space and a comma go in as they are, the matches look for what is typed between two commas.
+- ONE LINE IS ONE STEP of the working copy, however often it is changed: it is laid where the line was first changed and what was done since is done again after it. So a word put in and
+  taken out again is no change, and nothing is dealt twice. Where something done since cannot be done again, the line is a step of its own at the end and nothing done is lost.
+- THE COUNT (lib/suggestionTally.js): each word is a suggestion of its own, kept where it stands in the line when the page is saved.
+- THE GUIDE: one sentence.
 
 ## WHAT IS NEXT
 
-1. The door: a trait's line written whole, the other line never touched, what still fits left as it is; the lister leaves out what is contrary; the bound.
-2. The page: the line with several words, the five that keep their places, the count, "What changes".
-3. The Guide's sentence. 4. The walk at 1440 and 390, the breaking look. 5. Last, births by the new list, a commit of its own.
+1. The wider tests, read against the start. 2. The push. 3. Last, births by the new list, in a commit of its own that can be left out.
 
-## RED AND WHY
+## CHOICES MADE HERE, FOR THE CHAIR
 
-Nothing known yet.
+1. Coming to a line that holds words, those are among the five from the start, first and on the black blot ("as many as are chosen"). Before, the one that stood was left out of the five.
+2. The die takes the chosen ones off the five (they stay in the line), as ordered: "none chosen".
+3. A word typed whole goes in when Enter is pressed or the line is left; before, a whole word went in at its last letter. So "vainglorious" can be written though "vain" is one of the forge's.
+4. A suggestion that ends the word being typed ("wis", then a press on "wise") takes its place.
+5. A flaw chosen beside a temperament no longer moves how they deal where that line still fits the temperament. Before, the flaw always won.
+6. Emptying a line moves how they deal or a want only where a word of the other line speaks of it and what stands does not fit it. Before, an emptied line never moved anything.
+7. At a phone's width, where the site opens none of these pages, "What changes" stands over the lines, so the lines move down by what it tells, as before this lane.
 
 ## THE PROOF
 
-npx vitest run tests/data/traitWords.test.js tests/data/contraryTraits.test.js
+- tests/data/traitWords.test.js, tests/data/contraryTraits.test.js, tests/domain/townEdit/personTraitLines.test.js, tests/ui/townPagesTraits.test.jsx
+- Run: npx vitest run <the four files>
+- 402 real births (67 of each of the six sizes, at war, 12,584 NPCs), this lane against the start: the same byte for byte.
+- In the browser (Chromium, 1440 by 900 and 390 by 844): empty Temperament beside "paranoid", three chosen, the die, a flaw line of eight words. No line moved at 1440 while words were chosen, nothing
+  was cut, no page wider than the window. Then a run of random presses, dice, typing, undoing and deleting: 525 acts, no contrary word offered, no press moved the other line.
 
 ## EVERY NEW SENTENCE FOR A READER
 
-None yet.
+1. "You can choose several for Temperament and Flaw." (the Guide, "Change an NPC or a name", behind "The die beside that heading brings others.")
+
+## RED AND WHY
+
+To be filled from the wider run.

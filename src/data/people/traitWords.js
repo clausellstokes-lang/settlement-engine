@@ -14,3 +14,6 @@ export const traitWords = (line) => {
   const words = line.toLowerCase().split(',').map((w) => w.trim());
   return words.length > 1 ? words.filter(Boolean) : words;
 };
+
+/** A line as it is stored: its words in the order chosen, a comma and a space between, each as it was written. @param {string} line @returns {string} */
+export const traitLine = (line) => line.split(',').map((w) => w.trim()).filter(Boolean).join(', ');
