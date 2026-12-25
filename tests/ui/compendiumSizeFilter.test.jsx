@@ -18,7 +18,7 @@ afterEach(cleanup);
 
 const rowsOf = (c) => [...c.querySelectorAll('ul.cx-roll > li[id^="inst-"]')];
 const countLine = (c) => Number(c.querySelector('.cx-lead strong').textContent);
-const indexSum = (c) => [...c.querySelectorAll('nav.sg-index .cx-ix')].reduce((sum, el) => sum + (Number((el.textContent.match(/(\d+)\s*$/) || [])[1]) || 0), 0);
+const indexSum = (c) => [...c.querySelectorAll('nav.sg-jump a')].reduce((sum, el) => sum + (Number((el.textContent.match(/\((\d+)\)$/) || [])[1]) || 0), 0);
 const press = (c, word) => fireEvent.click(within(c.querySelector('.cx-filters')).getByRole('button', { name: word }));
 
 describe('the size line and the people line', () => {

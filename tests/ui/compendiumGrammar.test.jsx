@@ -21,7 +21,8 @@ import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
 // (lib/compendiumOperationsGate.js compendiumOperationsShown; its HIDDEN branch is held by tests/ui/compendiumOperationsHidden.test.jsx).
 // This file reads the section drawn: the build's switch is set on before the modules load (the search index is built at
 // load), and again before each case where the file clears its stubs; every assertion is as it was.
-vi.hoisted(() => { vi.stubEnv('VITE_COMPENDIUM_OPERATIONS_SHOWN', 'true'); });
+// The Calamity section is hidden in the same way since 2026-12-25 (compendiumCalamityShown): it is read here drawn, by the same switch.
+vi.hoisted(() => { vi.stubEnv('VITE_COMPENDIUM_OPERATIONS_SHOWN', 'true'); vi.stubEnv('VITE_COMPENDIUM_CALAMITY_SHOWN', 'true'); });
 import { render, cleanup, fireEvent } from '@testing-library/react';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -38,10 +39,16 @@ import {
 // THE CUSTOM CONTENT SWITCH (src/lib/launchGate.js customContentShown; the owner, 2026-12-19: "Hide the custom content
 // button and page"): this file holds the Compendium as it is drawn when the build shows that page, its assertions as they
 // were; the hidden branch is held by tests/ui/compendiumCustomHidden.test.jsx.
-beforeEach(() => { vi.stubEnv('VITE_CUSTOM_CONTENT_SHOWN', 'true'); vi.stubEnv('VITE_COMPENDIUM_OPERATIONS_SHOWN', 'true'); });
+beforeEach(() => { vi.stubEnv('VITE_CUSTOM_CONTENT_SHOWN', 'true'); vi.stubEnv('VITE_COMPENDIUM_OPERATIONS_SHOWN', 'true'); vi.stubEnv('VITE_COMPENDIUM_CALAMITY_SHOWN', 'true'); });
 afterEach(() => { vi.unstubAllEnvs(); });
 
 const { default: CompendiumPanel } = await import('../../src/components/CompendiumPanel.jsx');
+
+// RE-AIMED (2026-12-25): every page stands on the one wide sheet (the narrow, "reading" one is gone), and a page's index is the row
+// "Jump to" (nav/JumpTo.jsx): a link's words carry its count, "Crafts (55)"; a page or a search with fewer than two parts draws no row.
+const linksOf = (root) => [...root.querySelectorAll('nav.sg-jump a')];
+const wordOf = (a) => a.textContent.replace(/ \(\d+\)$/, '');
+const countOf = (a) => /\((\d+)\)$/.exec(a.textContent)?.[1] ?? null;
 
 const BANNED = /font-size|border|radius|shadow|background|gradient/i;
 
@@ -131,10 +138,10 @@ describe('the Institutions section in the sample\'s form', () => {
 
   // RE-AIMED (CURES AFTER 14, C3 part two, the chair's order: one order on every section page): the product's line leaves the head and stands first
   // among the opening lines, every letter kept. Before, it read the line as the head's deck (`.sg-head .sg-deck`).
-  it('stands on the reading sheet with the product\'s line first among the opening lines', () => {
+  it('stands on the sheet with the product\'s line first among the opening lines', () => {
     const c = page();
-    const sheet = c.querySelector('.sg > .sg-sheet.sg-sheet--reading');
-    expect(sheet, 'the reading sheet').toBeTruthy();
+    const sheet = c.querySelector('.sg > .sg-sheet');
+    expect(sheet, 'the sheet').toBeTruthy();
     expect(sheet.querySelector('.sg-head .sg-deck')).toBeNull();
     expect(sheet.querySelector('[data-compendium-filter-root] > .cx-note')?.textContent)
       .toBe('Every institution a settlement can hold: what calls for it, what it brings, and how it ties to the others.');
@@ -142,13 +149,13 @@ describe('the Institutions section in the sample\'s form', () => {
 
   it('has an index by class whose every link lands on its class heading', () => {
     const c = page();
-    const nav = c.querySelector('nav.sg-index[aria-label="Jump to"]');
+    const nav = c.querySelector('nav.sg-jump[aria-label="Jump to"]');
     expect(nav).toBeTruthy();
     const links = [...nav.querySelectorAll('a')];
-    expect(links.map((a) => a.textContent)).toEqual(['Adventuring', 'Crafts', 'Criminal', 'Defence', 'Economy', 'Entertainment', 'Exotic', 'Government', 'Infrastructure', 'Magic', 'Religious']); // A to Z as printed (LISTS 110)
+    expect(links.map(wordOf)).toEqual(['Adventuring', 'Crafts', 'Criminal', 'Defence', 'Economy', 'Entertainment', 'Exotic', 'Government', 'Infrastructure', 'Magic', 'Religious']); // A to Z as printed (LISTS 110)
     for (const a of links) {
       const id = a.getAttribute('href').replace(/^#/, '');
-      expect(c.querySelector(`h2[id="${id}"]`)?.textContent, id).toBe(a.textContent);
+      expect(c.querySelector(`h2[id="${id}"]`)?.textContent, id).toBe(wordOf(a));
     }
   });
 
@@ -180,15 +187,18 @@ describe('the Institutions section in the sample\'s form', () => {
   // or not, adds to the count line's figure.
   const displayed = (el) => { for (let e = el; e; e = e.parentElement) if (e.style?.display === 'none') return false; return true; };
   const countsHold = (c, lineFor) => {
-    const marks = [...c.querySelectorAll('nav.sg-index .cx-ix')];
-    expect(marks.length).toBeGreaterThan(0);
+    const marks = linksOf(c);
     let sum = 0, shown = 0;
-    for (const ix of marks) {
-      const id = ix.querySelector('a').getAttribute('href').replace(/^#/, '');
-      const count = ix.querySelector('.cx-count');
-      const n = Number(count?.textContent);
+    if (!marks.length) { // a search that keeps one class draws no row (2026-12-25): the count line alone is held to its rows
+      expect(c.querySelectorAll('[data-compendium-filter-root] section > h2'), 'one class, so no row').toHaveLength(1);
+      sum = [...c.querySelectorAll('ul.cx-roll > li[data-filter-entry]')].filter(displayed).length;
+      expect(sum).toBeGreaterThan(0);
+    }
+    for (const a of marks) {
+      const id = a.getAttribute('href').replace(/^#/, '');
+      const n = Number(countOf(a));
       sum += n;
-      if (!displayed(count)) continue;
+      if (!displayed(a)) continue;
       shown += 1;
       const rows = [...c.querySelector(`h2[id="${id}"]`).parentElement.querySelectorAll('ul.cx-roll > li[data-filter-entry]')].filter(displayed);
       expect(n, id).toBe(rows.length);
@@ -214,7 +224,7 @@ describe('the Institutions section in the sample\'s form', () => {
       const { shown, sum } = countsHold(c, RESULTS);
       expect(sum, q).toBeGreaterThan(0);
       expect(sum, q).toBeLessThan(282);
-      expect(shown, `${q}: a count is displayed`).toBeGreaterThan(0);
+      expect(shown, `${q}: a count is displayed, where more classes than one stand`).toBe(c.querySelectorAll('[data-compendium-filter-root] section > h2').length > 1 ? c.querySelectorAll('[data-compendium-filter-root] section > h2').length : 0);
     }
     expect(countsHold(c, RESULTS).shown, 'under "Magic" six counts are displayed').toBe(6);
   });
@@ -301,10 +311,10 @@ describe('the entry page /compendium/tier-village in the sample\'s form', () => 
   afterEach(() => cleanup());
   const entry = () => render(<CompendiumPanel standalone routeEntry="tier-village" />).container;
 
-  it('stands on the reading sheet with Back, the path line to the entry and the section\'s title', () => {
+  it('stands on the sheet with Back, the path line to the entry and the section\'s title', () => {
     const c = entry();
-    const sheet = c.querySelector('.sg > .sg-sheet.sg-sheet--reading');
-    expect(sheet, 'the reading sheet').toBeTruthy();
+    const sheet = c.querySelector('.sg > .sg-sheet');
+    expect(sheet, 'the sheet').toBeTruthy();
     expect([...sheet.querySelectorAll('.cx-back button')].map((b) => b.textContent)).toEqual(['Back to the Compendium']);
     const path = sheet.querySelector('.sg-head ol.cx-path[aria-label="Path"]');
     expect([...path.querySelectorAll('li')].map((li) => li.textContent)).toEqual(['Compendium', 'Size and region', 'Village']);
@@ -322,7 +332,7 @@ describe('the entry page /compendium/tier-village in the sample\'s form', () => 
     const root = c.querySelector('[data-compendium-filter-root]');
     expect(root.querySelector(':scope > div.sg-prose.cx-note#tiers > p')?.textContent)
       .toBe('A settlement’s size sets its population and which institutions it can have.');
-    const lists = [...root.querySelectorAll(':scope > dl.sg-fields.cx-side')];
+    const lists = [...root.querySelectorAll(':scope > section > dl.sg-fields.cx-side')];
     expect(lists).toHaveLength(4);
     // the tiers: each its own landing, its word, its band under it in the label's column, its line
     const tiers = [...lists[0].children];
@@ -336,12 +346,13 @@ describe('the entry page /compendium/tier-village in the sample\'s form', () => 
     });
     // RE-AIMED (CURES AFTER 14, C3 part two, the chair's order: one order on every section page): a section's heading is the bare h2 every section
     // page uses. Before, it read `:scope > h2.cx-sec`.
-    expect([...root.querySelectorAll(':scope > h2:not([class])')].map((h) => [h.id, h.textContent]))
+    expect([...root.querySelectorAll(':scope > section > h2:not([class])')].map((h) => [h.id, h.textContent]))
       .toEqual([['sizes', 'Sizes'], ['trade-routes', 'Trade routes'], ['threat', 'Regional threat'], ['terrain', 'Terrain']]);
     expect([...lists[1].querySelectorAll(':scope > div > dt')].map((d) => d.textContent))
       .toEqual(['Crossroads', 'Mountain pass', 'Port', 'River', 'Road', 'Isolated']); // LISTS 98
-    // a label longer than the phone's label column stays above its value
-    expect([...lists[2].children].every((d) => d.classList.contains('cx-long'))).toBe(true);
+    // 2026-12-25: four parts, so the row "Jump to" stands over them, each link at its head with its count
+    expect(linksOf(root).map((a) => [a.getAttribute('href'), a.textContent]))
+      .toEqual([['#sizes', 'Sizes (6)'], ['#trade-routes', 'Trade routes (6)'], ['#threat', 'Regional threat (3)'], ['#terrain', `Terrain (${LANDS.length})`]]);
     expect([...lists[2].querySelectorAll(':scope > div > dt')].map((d) => d.textContent))
       .toEqual(['Safe heartland', 'Active frontier', 'Embattled region']); // STRICT E 2 (ruled 17:46 UTC): Create's words (old Title Case)
     expect([...lists[3].querySelectorAll(':scope > div > dt')].map((d) => d.textContent)).toEqual(LANDS.map(landName));
@@ -369,7 +380,10 @@ describe('the entry page /compendium/tier-village in the sample\'s form', () => 
   // cb1d721e76, where this pin was red (old 2,134 and 20c63e48..., the ground f914ff80...).
   // The second pass (rows 1390 to 1401) rewrote the page's words: 2,135 characters became 2,100.
   it('prints the words the pass ruled, to the character (2,100 characters)', () => {
-    const t = entry().querySelector('[data-compendium-filter-root]').textContent;
+    // The row "Jump to" (2026-12-25) is read above, in the case of the lists; every other word stands as it was, in its order.
+    const root = entry().querySelector('[data-compendium-filter-root]');
+    root.querySelector('nav.sg-jump').remove();
+    const t = root.textContent;
     expect(t.length).toBe(2100);
     expect(createHash('sha256').update(t).digest('hex')).toBe('71795a1a273ff2268a152e87a45fc5fc24a847e52133d046def83d5729d248df');
   });
@@ -380,20 +394,20 @@ describe('the entry page /compendium/tier-village in the sample\'s form', () => 
     expect([...c.querySelectorAll('[data-compendium-filter-root] [style]')].map((el) => el.getAttribute('style'))).toEqual([]);
   });
 
-  it('the page\'s own stylesheet carries the entry\'s rules: the band, the note, the heading, the anchor, and at 390 the label beside its value', () => {
+  it('the page\'s own stylesheet carries the entry\'s rules: the band, the note, the heading, the anchor, and a name above its text', () => {
     const css = readFileSync('src/styles/compendiumPage.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
     expect(css).toMatch(/\.sg \.cx-pop \{[^}]*display: block;[^}]*color: var\(--oc-ink-secondary\)/);
-    expect(css).toMatch(/\.sg \.cx-note \{[^}]*max-width: 34\.5rem;/);
+    // 2026-12-25: a note runs the paper's full length, as every text does (it stood at 34.5rem).
+    expect(css.match(/\.sg \.cx-note \{([^}]*)\}/)[1]).not.toMatch(/max-width/); // anchored: the match itself holds the rule
     // RE-AIMED (CURES AFTER 14, C3 part two, the chair's order: one order on every section page): the heading is the bare h2 and the room above it is
     // the roll's, left by the field list. Before, it read `.sg h2.cx-sec { margin-top: var(--space-8); }`.
     expect(css).not.toMatch(/h2\.cx-sec/); // anchored: the same sheet is found to hold the pop and note rules above
     expect(css).toMatch(/\.sg \.sg-fields\.cx-side \{[^}]*margin-bottom: var\(--space-7\);/);
     expect(css).toMatch(/\.sg \.sg-fields\.cx-side > div \{[^}]*scroll-margin-top: calc\(var\(--sf-header-h\) \+ var\(--space-4\)\);/);
-    // Row 1403: on a phone each name stands above its text, in all four lists.
-    const phone = css.match(/@media \(max-width: 600px\) \{\s*\.sg \.sg-fields\.cx-side > div \{([^}]*)\}\s*\}/);
-    expect(phone, 'the 390 rule').toBeTruthy();
-    expect(phone[1]).toMatch(/grid-template-columns: 1fr;/);
-    // anchored: the same phone rule is matched three lines above, so the sheet was read
+    // Row 1403 set each name above its text on a phone; since 2026-12-25 it stands so at every width, in every list and roll.
+    const above = css.match(/\n\.sg \.sg-fields\.cx-side > div \{ grid-template-columns: ([^;]*);/);
+    expect(above?.[1], 'one column, in no media query').toBe('minmax(0, 1fr)');
+    expect(css).toMatch(/\n\.sg \.cx-pair \{ display: grid; grid-template-columns: minmax\(0, 1fr\);/);
     expect(css).not.toMatch(/grid-template-columns: 112px/); // anchored: the same sheet is found to hold the pop and note rules above
   });
 });
@@ -415,22 +429,22 @@ describe('the Economy section on the Institutions page\'s pattern', () => {
   const CLASSES = orderByName([...LADDERS.map((l) => l.concept), 'Exports and imports', GOODS_AND_SERVICES[0], PRICES_HEAD, RESOURCES_HEAD], (w) => w);
   const shownEl = (el) => { for (let e = el; e; e = e.parentElement) { if (e.style && e.style.display === 'none') return false; } return true; };
 
-  it('stands on the reading sheet with its line as the deck, an index of its classes, a head and a roll a class', () => {
+  it('stands on the sheet with its line as the deck, an index of its classes, a head and a roll a class', () => {
     const c = page();
-    const sheet = c.querySelector('.sg > .sg-sheet.sg-sheet--reading');
-    expect(sheet, 'the reading sheet').toBeTruthy();
+    const sheet = c.querySelector('.sg > .sg-sheet');
+    expect(sheet, 'the sheet').toBeTruthy();
     // RE-AIMED (CURES AFTER 14, C3 part two, the chair's order: one order on every section page): the section's line leaves the head and stands first
     // among the opening lines, every letter kept. Before, it read the line as the head's deck (`.sg-head .sg-deck`).
     expect(sheet.querySelector('.sg-head .sg-deck')).toBeNull();
     const root = c.querySelector('[data-compendium-filter-root]');
     expect(root.querySelector(':scope > .cx-note')?.textContent).toBe('How a settlement makes its living, feeds itself, and trades.');
     expect(root.querySelectorAll('[id="economy"]'), 'the section\'s landing anchor').toHaveLength(1);
-    const ix = root.querySelector('nav.sg-index');
-    expect([...ix.querySelectorAll('a')].map((a) => a.textContent)).toEqual(CLASSES);
+    const ix = root.querySelector('nav.sg-jump');
+    expect(linksOf(root).map(wordOf)).toEqual(CLASSES);
     const heads = [...root.querySelectorAll('section > h2')];
     expect(heads.map((h) => h.textContent)).toEqual(CLASSES);
     expect([...ix.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual(heads.map((h) => `#${h.id}`));
-    expect([...ix.querySelectorAll('.cx-count')].map((n) => n.textContent)).toEqual(CLASSES.filter((k) => ROLLS[k]).map((k) => String(ROLLS[k])));
+    expect(linksOf(root).map(countOf).filter(Boolean)).toEqual(CLASSES.filter((k) => ROLLS[k]).map((k) => String(ROLLS[k])));
     LADDERS.forEach((l) => {
       const sec = heads.find((h) => h.textContent === l.concept).parentElement;
       expect(sec.querySelector('p')?.textContent, `${l.id} blurb`).toBe(l.blurb);
@@ -466,8 +480,7 @@ describe('the Economy section on the Institutions page\'s pattern', () => {
       const root = c.querySelector('[data-compendium-filter-root]');
       const heads = [...root.querySelectorAll('section > h2')].filter(shownEl);
       expect(heads.map((h) => h.textContent), q).toEqual(classes);
-      const ix = root.querySelector('nav.sg-index');
-      expect([...ix.querySelectorAll('a')].map((a) => a.textContent), q).toEqual(classes);
+      expect(linksOf(root).map(wordOf), q).toEqual(classes.length > 1 ? classes : []);
       // the resources are kept one by one, each by its own words, as the institutions are
       const kept = (k) => (k === RESOURCES_HEAD ? RESOURCES.filter((r) => `${r.name}${r.desc}Land${r.land}${r.gives && `Gives${r.gives}`}`.toLowerCase().includes(q)).length : ROLLS[k] ?? 0);
       for (const h of heads) {
@@ -476,8 +489,8 @@ describe('the Economy section on the Institutions page\'s pattern', () => {
         expect(rows.length, `${q}: ${h.textContent}`).toBe(kept(h.textContent));
         if (l) expect(rows.every((li) => !li.querySelector('details')), `${q}: nothing to press`).toBe(true);
       }
-      expect([...ix.querySelectorAll('.cx-count')].map((n) => n.textContent), q)
-        .toEqual(classes.filter(kept).map((k) => String(kept(k))));
+      expect(linksOf(root).map(countOf).filter(Boolean), q)
+        .toEqual(classes.length > 1 ? classes.filter(kept).map((k) => String(kept(k))) : []);
     }
   });
 });
@@ -519,16 +532,16 @@ describe('the Powers section on the Institutions page\'s pattern', () => {
 
   it('an index of its classes, a head and a roll a class, every row folding its own words; the anchors and the buttons kept', () => {
     const c = page();
-    expect(c.querySelector('.sg > .sg-sheet.sg-sheet--reading'), 'the reading sheet').toBeTruthy();
+    expect(c.querySelector('.sg > .sg-sheet'), 'the sheet').toBeTruthy();
     const root = c.querySelector('[data-compendium-filter-root]');
     for (const id of ['archetypes', 'power', 'factions']) expect(root.querySelectorAll(`[id="${id}"]`), `#${id}`).toHaveLength(1);
-    const ix = root.querySelector('nav.sg-index');
-    expect([...ix.querySelectorAll('a')].map((a) => a.textContent)).toEqual(CLASSES);
+    const ix = root.querySelector('nav.sg-jump');
+    expect(linksOf(root).map(wordOf)).toEqual(CLASSES);
     const heads = [...root.querySelectorAll('section > h2')];
     expect(heads.map((h) => h.textContent)).toEqual(CLASSES);
     expect([...ix.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual(heads.map((h) => `#${h.id}`));
     // a part with no rows of its own prints no count
-    expect([...ix.querySelectorAll('.cx-count')].map((n) => n.textContent)).toEqual(heads.map((h) => rowsUnder(h).length).filter(Boolean).map(String));
+    expect(linksOf(root).map(countOf).filter(Boolean)).toEqual(heads.map((h) => rowsUnder(h).length).filter(Boolean).map(String));
     PARTS.forEach((g, i) => {
       const h = heads[i];
       expect([...h.parentElement.querySelectorAll(':scope > p')].map((p) => p.textContent), g.head).toEqual([g.note]);
@@ -576,10 +589,9 @@ describe('the Powers section on the Institutions page\'s pattern', () => {
       const rows = [...root.querySelectorAll('li[data-filter-entry]')].filter(shownEl);
       expect(rows.map((li) => li.querySelector('.cx-name').textContent), q).toEqual(names);
       expect(rows.every((li) => !li.querySelector('details')), `${q}: nothing to press`).toBe(true);
-      const ix = root.querySelector('nav.sg-index');
-      for (const a of ix.querySelectorAll('a')) {
+      for (const a of linksOf(root)) {
         const h = root.querySelector(`h2[id="${a.getAttribute('href').slice(1)}"]`);
-        expect(a.parentElement.querySelector('.cx-count')?.textContent ?? '0', `${q}: ${a.textContent}`).toBe(String(rowsUnder(h).length));
+        expect(countOf(a) ?? '0', `${q}: ${a.textContent}`).toBe(String(rowsUnder(h).length));
       }
     }
   });
@@ -603,10 +615,10 @@ describe('the Magic and Religion section on the Institutions page\'s pattern', (
 
   it('an index of its classes, a head and a roll a class, its notes, its door\'s mark and its anchors kept', () => {
     const c = page();
-    expect(c.querySelector('.sg > .sg-sheet.sg-sheet--reading'), 'the reading sheet').toBeTruthy();
+    expect(c.querySelector('.sg > .sg-sheet'), 'the sheet').toBeTruthy();
     const root = c.querySelector('[data-compendium-filter-root]');
-    const ix = root.querySelector('nav.sg-index');
-    expect([...ix.querySelectorAll('a')].map((a) => a.textContent)).toEqual(CLASSES);
+    const ix = root.querySelector('nav.sg-jump');
+    expect(linksOf(root).map(wordOf)).toEqual(CLASSES);
     const heads = [...root.querySelectorAll('section > h2')];
     expect(heads.map((h) => h.textContent)).toEqual(CLASSES);
     expect([...ix.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual(heads.map((h) => `#${h.id}`));
@@ -615,9 +627,9 @@ describe('the Magic and Religion section on the Institutions page\'s pattern', (
     expect([faith.id, magic.id, cultures.id]).toEqual(['faith', 'magic', 'cultures']);
     expect(rowsUnder(magic)).toHaveLength(0);
     heads.forEach((h, i) => {
-      const count = ix.querySelectorAll('.cx-ix')[i].querySelector('.cx-count');
+      const count = countOf(linksOf(root)[i]);
       if (h === magic || h === by('Magical capability')) expect(count, h.textContent).toBeNull();
-      else expect(count.textContent, h.textContent).toBe(String(rowsUnder(h).length));
+      else expect(count, h.textContent).toBe(String(rowsUnder(h).length));
     });
     expect(names(faith)).toEqual(CD.faith.axes.map((a) => a.label));
     expect(rowsUnder(faith).map((li) => [...li.querySelectorAll('.cx-body p')].map((p) => p.textContent))).toEqual(CD.faith.axes.map((a) => a.lines));
@@ -660,10 +672,10 @@ describe('the Magic and Religion section on the Institutions page\'s pattern', (
       const root = c.querySelector('[data-compendium-filter-root]');
       const rows = [...root.querySelectorAll('li[data-filter-entry]')].filter(shownEl);
       expect(rows.map((li) => li.querySelector('.cx-name').textContent), q).toEqual(want);
-      for (const a of root.querySelector('nav.sg-index').querySelectorAll('a')) {
+      for (const a of linksOf(root)) {
         const h = root.querySelector(`h2[id="${a.getAttribute('href').slice(1)}"]`);
-        const count = a.parentElement.querySelector('.cx-count'); // the part of one paragraph carries none
-        if (count) expect(count.textContent, `${q}: ${a.textContent}`).toBe(String(rowsUnder(h).length));
+        const count = countOf(a); // the part of one paragraph carries none
+        if (count) expect(count, `${q}: ${a.textContent}`).toBe(String(rowsUnder(h).length));
       }
     }
   });
@@ -684,13 +696,13 @@ describe('the Stress section on the Institutions page\'s pattern', () => {
 
   it('an index of its parts; the crises a head, its line and a roll; the scales beside them; the sixteen things under Foundations', () => {
     const c = page();
-    expect(c.querySelector('.sg > .sg-sheet.sg-sheet--reading'), 'the reading sheet').toBeTruthy();
+    expect(c.querySelector('.sg > .sg-sheet'), 'the sheet').toBeTruthy();
     const root = c.querySelector('[data-compendium-filter-root]');
-    const ix = root.querySelector('nav.sg-index');
+    const ix = root.querySelector('nav.sg-jump');
     // LISTS 114: one run of parts A to Z by heading, the crises among them; no heading stands over the scales.
     const CLASSES = orderByName(['Crises', 'Defensive posture', ...LADDERS.map((l) => l.concept)], (w) => w);
     expect(CLASSES).toEqual(['Crises', 'Defence', 'Defensive posture', 'Foundations', 'Grain relief', 'Health', 'Safety', 'Severity']);
-    expect([...ix.querySelectorAll('a')].map((a) => a.textContent)).toEqual(CLASSES);
+    expect(linksOf(root).map(wordOf)).toEqual(CLASSES);
     const targets = [...root.querySelectorAll('section > h2')];
     expect(targets.map((h) => h.textContent)).toEqual(CLASSES);
     expect(root.querySelectorAll('h3')).toHaveLength(0);
@@ -698,7 +710,7 @@ describe('the Stress section on the Institutions page\'s pattern', () => {
     const crises = by('Crises');
     expect(crises.id).toBe('stress');
     expect([...ix.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual(targets.map((h) => `#${h.id}`));
-    targets.forEach((h, i) => expect(ix.querySelectorAll('.cx-ix')[i].querySelector('.cx-count')?.textContent ?? '0', h.textContent).toBe(String(rowsUnder(h).length)));
+    targets.forEach((h, i) => expect(countOf(linksOf(root)[i]) ?? '0', h.textContent).toBe(String(rowsUnder(h).length)));
     expect(crises.parentElement.querySelector(':scope > p').textContent).toBe('A settlement in two crises at once bears the losses of both.');
     expect(CRISES).toHaveLength(15);
     expect(rowsUnder(crises).map((li) => [li.querySelector('.cx-name').textContent, ...[...li.querySelectorAll('.cx-body p')].map((p) => p.textContent)]))
@@ -735,9 +747,9 @@ describe('the Stress section on the Institutions page\'s pattern', () => {
       const rows = [...root.querySelectorAll('li[data-filter-entry]')].filter(shownEl);
       expect(rows.map((li) => li.querySelector('.cx-name').textContent), q).toEqual(want);
       expect(rows.every((li) => !li.querySelector('details')), `${q}: nothing to press`).toBe(true);
-      for (const a of root.querySelector('nav.sg-index').querySelectorAll('a')) {
+      for (const a of linksOf(root)) {
         const h = root.querySelector(`[id="${a.getAttribute('href').slice(1)}"]`);
-        expect(a.parentElement.querySelector('.cx-count').textContent, `${q}: ${a.textContent}`).toBe(String(rowsUnder(h).length));
+        expect(countOf(a) ?? '0', `${q}: ${a.textContent}`).toBe(String(rowsUnder(h).length));
       }
     }
   });
@@ -760,16 +772,16 @@ describe('the Calamity section on the Institutions page\'s pattern', () => {
 
   it('the lead, an index of its classes, a head and a roll a class, each flavour at its address', () => {
     const c = page();
-    expect(c.querySelector('.sg > .sg-sheet.sg-sheet--reading'), 'the reading sheet').toBeTruthy();
+    expect(c.querySelector('.sg > .sg-sheet'), 'the sheet').toBeTruthy();
     const root = c.querySelector('[data-compendium-filter-root]');
     expect(root.querySelectorAll('[id="calamity"]')).toHaveLength(1);
     expect(root.querySelector('.sg-prose p').textContent).toBe('A calamity is a rare disaster. It ruins a few of a settlement’s lesser institutions, kills some of its people, and drives others away. The land decides its kind, which changes only the telling: a flood and a fire do the same harm.');
-    const ix = root.querySelector('nav.sg-index');
-    expect([...ix.querySelectorAll('a')].map((a) => a.textContent)).toEqual(CLASSES);
+    const ix = root.querySelector('nav.sg-jump');
+    expect(linksOf(root).map(wordOf)).toEqual(CLASSES);
     const heads = [...root.querySelectorAll('section > h2')];
     expect(heads.map((h) => h.textContent)).toEqual(CLASSES);
     expect([...ix.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual(heads.map((h) => `#${h.id}`));
-    heads.forEach((h, i) => expect(ix.querySelectorAll('.cx-count')[i].textContent, h.textContent).toBe(String(rowsUnder(h).length)));
+    heads.forEach((h, i) => expect(countOf(linksOf(root)[i]), h.textContent).toBe(String(rowsUnder(h).length)));
     expect(pairs(heads[0])).toEqual([['Great Fire', 'Strikes in forest and farmland.'], ['Great Flood', 'Strikes in river valleys.'], ['Great Quake', 'Strikes in mountains and rolling hills.'], ['Great Storm', 'Strikes on the coast and in the desert.']]);
     expect(rowsUnder(heads[0]).map((li) => li.id)).toEqual(orderByName(CAL.flavors, (f) => f.title).map((f) => `calamity-${f.key}`));
     expect(heads[1].parentElement.querySelector(':scope > p').textContent).toBe('When you bring on a calamity yourself, you choose how hard it strikes.');
@@ -793,9 +805,9 @@ describe('the Calamity section on the Institutions page\'s pattern', () => {
       const rows = [...root.querySelectorAll('li[data-filter-entry]')].filter(shownEl);
       expect(rows.map((li) => li.querySelector('.cx-name').textContent), q).toEqual(want);
       expect(rows.every((li) => !li.querySelector('details')), `${q}: nothing to press`).toBe(true);
-      for (const a of root.querySelector('nav.sg-index').querySelectorAll('a')) {
+      for (const a of linksOf(root)) {
         const h = root.querySelector(`[id="${a.getAttribute('href').slice(1)}"]`);
-        expect(a.parentElement.querySelector('.cx-count').textContent, `${q}: ${a.textContent}`).toBe(String(rowsUnder(h).length));
+        expect(countOf(a) ?? '0', `${q}: ${a.textContent}`).toBe(String(rowsUnder(h).length));
       }
     }
   });
@@ -818,7 +830,7 @@ describe('the Neighbours section on the Institutions page\'s pattern', () => {
 
   it('the relationship types a roll under the lead at `neighbours`; "Cross-Settlement Systems" a head and a roll', () => {
     const c = page();
-    expect(c.querySelector('.sg > .sg-sheet.sg-sheet--reading'), 'the reading sheet').toBeTruthy();
+    expect(c.querySelector('.sg > .sg-sheet'), 'the sheet').toBeTruthy();
     const root = c.querySelector('[data-compendium-filter-root]');
     const secs = [...root.querySelectorAll(':scope > section')];
     expect(secs).toHaveLength(2);
@@ -872,7 +884,7 @@ describe('the Operations section on the Institutions page\'s pattern', () => {
     const { shownOperations } = await import('../../src/lib/underDevelopmentOperations.js');
     const OPS = shownOperations(CD.operations.entries);
     const c = page();
-    expect(c.querySelector('.sg > .sg-sheet.sg-sheet--reading'), 'the reading sheet').toBeTruthy();
+    expect(c.querySelector('.sg > .sg-sheet'), 'the sheet').toBeTruthy();
     const root = c.querySelector('[data-compendium-filter-root]');
     expect(root.querySelectorAll('[id="operations"]')).toHaveLength(1);
     expect(root.querySelector('.cx-lead p').textContent).toBe(`${OPS.length} operations`);
@@ -880,14 +892,14 @@ describe('the Operations section on the Institutions page\'s pattern', () => {
     // stands in the index beside its link (asserted below). Before, it read 'Canon (5)', 'Macro (14)', 'Mechanical (60)' (STRICT E 2,
     // signed by the chair 07:17 UTC: 59 to 60, the one regenerated entry op-setbookmarksside (mechanical)).
     expect([...root.querySelectorAll('.cx-filters button')].map((b) => b.textContent)).toEqual(['All', 'Canon', 'Macro', 'Mechanical', 'Show keys']);
-    const ix = root.querySelector('nav.sg-index');
+    const ix = root.querySelector('nav.sg-jump');
     expect(ix.getAttribute('aria-label')).toBe('Jump to');
     const heads = [...root.querySelectorAll('section > h2')];
     expect(heads.map((h) => h.textContent)).toEqual(['Canon', 'Macro', 'Mechanical']);
     expect([...ix.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual(heads.map((h) => `#${h.id}`));
     heads.forEach((h, i) => {
       const want = orderByName(OPS.filter((o) => o.klass === h.textContent.toLowerCase()), (o) => o.label); // LISTS 121
-      expect(ix.querySelectorAll('.cx-count')[i].textContent).toBe(String(want.length));
+      expect(countOf(linksOf(root)[i])).toBe(String(want.length));
       expect(rowsUnder(h).map((li) => [li.id, li.querySelector('.cx-name').textContent, [...li.querySelectorAll('.cx-body p')].map((p) => p.textContent)]))
         .toEqual(want.map((o) => [`op-${o.opType.toLowerCase()}`, o.label, [o.description, o.undoToken ? 'Can be undone' : 'Cannot be undone']]));
     });
@@ -913,9 +925,9 @@ describe('the Operations section on the Institutions page\'s pattern', () => {
       const ids = shownIds(root);
       if (Array.isArray(want)) expect(ids, q).toEqual(want); else expect(ids.length, q).toBe(want);
       expect([...root.querySelectorAll('li[data-filter-entry]')].filter(shownEl).every((li) => !li.querySelector('details')), `${q}: nothing to press`).toBe(true);
-      for (const a of root.querySelector('nav.sg-index').querySelectorAll('a')) {
+      for (const a of linksOf(root)) {
         const h = root.querySelector(`[id="${a.getAttribute('href').slice(1)}"]`);
-        expect(a.parentElement.querySelector('.cx-count').textContent, `${q}: ${a.textContent}`).toBe(String(rowsUnder(h).length));
+        expect(countOf(a) ?? '0', `${q}: ${a.textContent}`).toBe(String(rowsUnder(h).length));
       }
     };
     for (const [q, want] of Object.entries(before)) { fireEvent.change(field, { target: { value: q } }); check(want, q); }
@@ -941,7 +953,7 @@ describe('the Living World section on the Institutions page\'s pattern', () => {
 
   it('the lead and its mark, an index of its classes; a head, a paragraph and a roll a class, anchors kept', () => {
     const c = page();
-    expect(c.querySelector('.sg > .sg-sheet.sg-sheet--reading'), 'the reading sheet').toBeTruthy();
+    expect(c.querySelector('.sg > .sg-sheet'), 'the sheet').toBeTruthy();
     const root = c.querySelector('[data-compendium-filter-root]');
     expect(root.querySelectorAll('[id="living-world"]')).toHaveLength(1);
     expect(root.querySelector('.cx-note p').textContent).toMatch(/^The living world is what happens in a campaign’s realm as time passes\./);
@@ -952,10 +964,10 @@ describe('the Living World section on the Institutions page\'s pattern', () => {
     expect(heads.map((h) => h.textContent)).toEqual(orderByName([PRESSURES, SYSTEMS, PRESETS, 'Birth and death', 'NPC goals'], (w) => w));
     const by = (word) => heads.find((h) => h.textContent === word);
     expect([PRESSURES, SYSTEMS, PRESETS, 'Birth and death', 'NPC goals'].map((w) => by(w).id)).toEqual(['pressures', 'systems', 'presets', 'lifecycle', 'npc-goals']);
-    const ix = root.querySelector('nav.sg-index');
+    const ix = root.querySelector('nav.sg-jump');
     expect(ix.getAttribute('aria-label')).toBe('Jump to');
     expect([...ix.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual(heads.map((h) => `#${h.id}`));
-    heads.forEach((h, i) => expect(ix.querySelectorAll('.cx-count')[i].textContent, h.textContent).toBe(String(rowsUnder(h).length)));
+    heads.forEach((h, i) => expect(countOf(linksOf(root)[i]), h.textContent).toBe(String(rowsUnder(h).length)));
     expect(names(by(PRESSURES))).toEqual(orderByName(CD.pressures.entries, (p) => p.label).map((p) => p.label));
     expect(rowsUnder(by(SYSTEMS)).map((li) => li.id)).toEqual(orderByName(CD.systems, (s) => s.label).map((s) => `system-${s.id.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`));
     expect(names(by(PRESETS))).toEqual(orderByName(CD.presets, (p) => p.label).map((p) => `${p.label}${p.isDefault ? ' (the default)' : ''}`));
@@ -979,9 +991,9 @@ describe('the Living World section on the Institutions page\'s pattern', () => {
       const root = c.querySelector('[data-compendium-filter-root]');
       if (Array.isArray(want)) expect(shownNames(), q).toEqual([...want].sort()); else expect(shownNames().length, q).toBe(want);
       expect([...root.querySelectorAll('li[data-filter-entry]')].filter(shownEl).every((li) => !li.querySelector('details')), `${q}: nothing to press`).toBe(true);
-      for (const a of root.querySelector('nav.sg-index').querySelectorAll('a')) {
+      for (const a of linksOf(root)) {
         const h = root.querySelector(`[id="${a.getAttribute('href').slice(1)}"]`);
-        expect(a.parentElement.querySelector('.cx-count').textContent, `${q}: ${a.textContent}`).toBe(String(rowsUnder(h).length));
+        expect(countOf(a) ?? '0', `${q}: ${a.textContent}`).toBe(String(rowsUnder(h).length));
       }
     };
     // RE-AIMED (rows 1316 to 1355): every value of the same query, against the words the page prints now.
@@ -1015,7 +1027,7 @@ describe('the A to Z section on the Institutions page\'s pattern', () => {
 
   it('an index of its letters with no figure, a head and a roll a letter, each row its link and its kind', () => {
     const c = page();
-    expect(c.querySelector('.sg > .sg-sheet.sg-sheet--reading'), 'the reading sheet').toBeTruthy();
+    expect(c.querySelector('.sg > .sg-sheet'), 'the sheet').toBeTruthy();
     const az = c.querySelector('[data-compendium-filter-root] > #az');
     const heads = [...az.querySelectorAll('section > h2')];
     const rows = heads.flatMap(rowsUnder);
@@ -1023,11 +1035,11 @@ describe('the A to Z section on the Institutions page\'s pattern', () => {
     expect(rows).toHaveLength(compendiumGlobalSearchIndex().length);
     expect(heads.map((h) => h.textContent).join('')).toMatch(/^[A-Z#]+$/);
     const ix = az.previousElementSibling;
-    expect(ix.matches('nav.sg-index'), 'the index stands before #az').toBe(true);
+    expect(ix.matches('nav.sg-jump'), 'the index stands before #az').toBe(true);
     expect(az.querySelector('nav')).toBeNull();
     expect(ix.getAttribute('aria-label')).toBe('Jump to');
     expect([...ix.querySelectorAll('a')].map((a) => [a.getAttribute('href'), a.textContent])).toEqual(heads.map((h) => [`#${h.id}`, h.textContent]));
-    expect(ix.querySelectorAll('.cx-count'), 'the letters alone (row 1264)').toHaveLength(0);
+    expect(linksOf(c).map(countOf).filter(Boolean), 'the letters alone (row 1264)').toHaveLength(0);
     expect([...az.querySelectorAll('section > ul')].every((ul) => ul.matches('.cx-roll.cx-roll--index')), 'two columns, as a book\'s index (row 1263)').toBe(true);
     // LISTS 126: a leading "The" is not counted: The Great Calamity stands under G; the names of a letter A to Z
     const nameOf = (li) => li.querySelector('.cx-name a').textContent;
@@ -1139,7 +1151,7 @@ describe('unit 5: the sections\' field draws no magnifier; a named entry with an
 describe('the index under a search: kept where it narrows, every link to a shown head', () => {
   afterEach(() => cleanup());
   const shownEl = (el) => { for (let e = el; e; e = e.parentElement) { if (e.style && e.style.display === 'none') return false; } return true; };
-  const SECTIONS = ['economy', 'powers', 'institutions', 'operations', 'magic-and-religion', 'living-world', 'stress', 'calamity'];
+  const SECTIONS = ['tiers', 'economy', 'powers', 'institutions', 'operations', 'magic-and-religion', 'living-world', 'stress', 'calamity'];
 
   it('wherever rows show, the index shows, and each of its links lands on a head the search shows', () => {
     for (const s of SECTIONS) {
@@ -1148,10 +1160,13 @@ describe('the index under a search: kept where it narrows, every link to a shown
       for (const q of ['the', 'war', 'trade', 'fire', 'market', 'stress', 'zzz']) {
         fireEvent.change(field, { target: { value: q } });
         const root = container.querySelector('[data-compendium-filter-root]');
-        const rows = [...root.querySelectorAll('li[data-filter-entry]')].filter(shownEl);
-        const ix = root.querySelector('nav.sg-index');
-        if (rows.length) expect(ix && shownEl(ix), `${s} "${q}": ${rows.length} rows, the index shown`).toBe(true);
-        for (const a of ix ? ix.querySelectorAll('a') : []) {
+        // the parts that stand: a shown head with something shown under it
+        const parts = [...root.querySelectorAll('section > h2')].filter((h) => shownEl(h) && [...h.parentElement.children].some((el) => el !== h && shownEl(el) && el.textContent.trim()));
+        const ix = root.querySelector('nav.sg-jump');
+        if (parts.length > 1) expect(ix && shownEl(ix), `${s} "${q}": ${parts.length} parts, the index shown`).toBe(true);
+        expect(linksOf(root).map((a) => a.getAttribute('href')), `${s} "${q}": every part that stands is offered, and no other`)
+          .toEqual(parts.length > 1 ? parts.map((h) => `#${h.id}`) : []);
+        for (const a of linksOf(root)) {
           const h = root.querySelector(`[id="${a.getAttribute('href').slice(1)}"]`);
           expect(h && shownEl(h), `${s} "${q}": ${a.textContent} lands on a shown head`).toBe(true);
         }

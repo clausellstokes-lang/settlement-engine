@@ -24,7 +24,7 @@ const page = (slug) => render(<CompendiumPanel standalone routeSection={slug} />
 const parts = (c) => [...c.querySelector('[data-compendium-filter-root]').children].map((el) => {
   if (el.matches('.cx-note')) return 'note';
   if (el.matches('.cx-lead')) return 'count';
-  if (el.matches('nav.sg-index')) return 'index';
+  if (el.matches('nav.sg-jump')) return 'index'; // RE-AIMED (2026-12-25): the index is the row "Jump to" (nav/JumpTo.jsx)
   if (el.matches('.cx-filters')) return 'filter';
   if (el.matches('section')) return 'list';
   if (el.matches('.cx-anchor, [id]') && !el.children.length) return null;

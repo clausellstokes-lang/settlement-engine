@@ -162,6 +162,7 @@ function sheetSizes() {
       if (!found) throw new Error(`STOP: the token ${tok[1]} is declared in no sheet under src/styles`);
       return resolve(found[1].trim());
     }
+    if (value === '1em') return 16; // 2026-12-25: the page's running text, which grows with the paper from 16 px (siteGrammar.css, --sg-text)
     const n = /^(\d+(?:\.\d+)?)px$/.exec(value);
     if (!n) throw new Error(`STOP: a size the arm cannot read as pixels: "${value}"`);
     return Number(n[1]);
