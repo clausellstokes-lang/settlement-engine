@@ -234,7 +234,7 @@ describe('BAR3-SERVICES-2 batch 2 (SV7): a house is "Stopped" only if every row 
       const tab = await institutionsText(seed);
       // THE CHAIR'S SIGNING at NAMES ROWS BUILD 10's seating (N-138 point 5): the tab prints the house's line as the town prints it, through the
       // door (a rung's signed twin where the culture renames the house); the PDF's and the Journal's expectations stand
-      // RE-AIMED 2026-12-25: a marked house was described by its line of the siege; it is by its line of ordinary times now, by 1a01cedf90
+      // RE-AIMED 2026-12-25: a marked house was described by its line of the siege; it is by its line of ordinary times now, by 1a01cedf9d
       const tabDesc = ordinaryOnTab(seed, inst);
       if (!tab.includes(`${CURTAILED} ${tabDesc}`)) failures.push(`${seed}: the Institutions tab does not print "${CURTAILED} ${tabDesc}" (${name})`);
       if (!tab.includes(row) || tab.includes(`${row} (stopped)`)) failures.push(`${seed}: ${name}'s "${row}" does not print on offer`);
@@ -253,7 +253,7 @@ describe('BAR3-SERVICES-2 batch 2 (SV7): a house is "Stopped" only if every row 
       if (!inst) { failures.push(`${seed}: no ${name} on the roster`); continue; }
       const desc = String(institutionDescription(inst) || '').trim();
       if (!desc) { failures.push(`${seed}: ${name} has no description to mark`); continue; }
-      // RE-AIMED 2026-12-25: the tab's line is the one of ordinary times, by 1a01cedf90 (as above)
+      // RE-AIMED 2026-12-25: the tab's line is the one of ordinary times, by 1a01cedf9d (as above)
       if (!(await institutionsText(seed)).includes(`${SIEGE} ${ordinaryOnTab(seed, inst)}`)) failures.push(`${seed}: ${name} does not read "${SIEGE}" on the tab`);
       if (markedOnPage(town(seed), 'house', inst, desc) !== `${SIEGE} ${desc}`) failures.push(`${seed}: ${name} does not read "${SIEGE}" in the PDF`);
     }

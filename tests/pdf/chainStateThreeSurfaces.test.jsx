@@ -69,7 +69,7 @@ const leaves = (node, acc = []) => {
   if (typeof node.type === 'function') return leaves(node.type(node.props), acc);
   return leaves(node.props?.children, acc);
 };
-/** The chain the tab's card renders. RE-AIMED 2026-12-25: `chainCardUnderCrisis` over `chainAsShown` -> the one reader the tab, the print and the journal ask since cdd74740ca (`economicsView.js`:
+/** The chain the tab's card renders. RE-AIMED 2026-12-25: `chainCardUnderCrisis` over `chainAsShown` -> the one reader the tab, the print and the journal ask since cdd74740c5 (`economicsView.js`:
  * `chainLineShown`), which also stops a chain whose institutions are stopped. @param {any} c @param {any} town */
 const tabCard = (c, town) => /** @type {any} */ (chainLineShown(town, c).chain);
 /** Every chain whose state a surface prints otherwise than the tab, as "<surface> <chain>: <printed> / <tab>". RE-KEYED BY

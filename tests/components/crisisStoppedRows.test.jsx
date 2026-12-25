@@ -123,7 +123,7 @@ const SHORT_KEEP = [
   // RE-KEYED 2026-12-25: r2r-town-11 -> town-18; no brick is sold there now; the joined lanes of 2026-12-24 and 25 (goods, trade and the people of a conflict) dealt the births anew; the lowest of the family that shows it
   ['r2r-town-18', 'services', 'Kiln-fired clay bricks for construction.'],
   // RE-KEYED 2026-12-22 (RUN 2, the law of the seat and the names re-dealt every birth): r2s-under_siege-village-3 makes no salt now; the first of the family that does
-  ['r2s-under_siege-village-74', 'services', 'Raw salt from evaporation, boiling, or mining, for keeping food.'], // RE-AIMED 2026-12-25: "Evaporation, boiling, or mining to produce raw salt." -> this line, by d3583ad1a8; // B06897: the page reads its salt as bought in (no gap line)
+  ['r2s-under_siege-village-74', 'services', 'Raw salt from evaporation, boiling, or mining, for keeping food.'], // RE-AIMED 2026-12-25: "Evaporation, boiling, or mining to produce raw salt." -> this line, by d3583ad1a2; // B06897: the page reads its salt as bought in (no gap line)
   // BAR5-CHAINS (2026-11-16, BRIEF-BAR5 (b), the chair's direction under HW1; re-keyed by identity, the assertion unchanged): the
   // record's fault S7 named is cured: a good the terrain's need list names ("Needed, and not brought in: grapes") is no longer
   // brought by the route alone, so r2r-city-44's vintner and r2s-famine-town-1's glassblower are short, truly (each beside its
@@ -185,7 +185,7 @@ const BATCH2_KEEP = [
 /** S6: (seed, kind, the record's key: a chain's `chainId` or an income source's `source`, the mark it must take). */
 const CHAIN_INCOME_MARKED = [
   ['r2s-under_siege-town-0', 'chain', 'crossroads_trade', SIEGE], // "Strategic Crossroads » Toll bridge + … » Transit trade profit"
-  // RE-KEYED 2026-12-25: r2s-under_siege-town-0 -> town-19, r2s-plague_onset-village-1 -> r2s-plague_onset-town-4 (no village of the first 150 takes tolls): a toll needs somebody to take it since b04432ed7a; the lowest of the family that shows it
+  // RE-KEYED 2026-12-25: r2s-under_siege-town-0 -> town-19, r2s-plague_onset-village-1 -> r2s-plague_onset-town-4 (no village of the first 150 takes tolls): a toll needs somebody to take it since b04432ed72; the lowest of the family that shows it
   ['r2s-under_siege-town-19', 'income', 'Toll Revenue', SIEGE], // "Toll Revenue: n%"
   // RE-KEYED 2026-12-23 (RUN 22): was r2s-under_siege-town-0; no caravans run there now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
   ['r2s-under_siege-town-1', 'chain', 'caravan_trade', SIEGE],

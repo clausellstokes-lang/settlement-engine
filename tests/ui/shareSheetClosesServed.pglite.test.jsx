@@ -85,7 +85,7 @@ describe('the ruler, the power in the seat and a quarrel of it, closed in the sh
     // RE-KEYED 2026-12-23 (RUN 25): the hidden holder is the first of its family, was the second, which has no conflict since the houses of a place were
     // tuned (3d53e4737e); the first is the lowest whose seat is in one.
     // RE-KEYED 2026-12-25: readers-face-27 -> -29, the lowest crime seat in a conflict, and the first hidden holder -> the fourth, the lowest whose seat is in one: which powers quarrel is dealt by their people since
-    // 3edef2db89
+    // 3edef2db85
     for (const [n, s] of [forged(29), hiddenHolders(4)[3]].entries()) {
       const row = seatRow(s);
       expect(s.conflicts.some((/** @type {any} */ c) => c.parties.includes(row.faction)), `premise: ${s.name}'s seat is in a conflict`).toBe(true);

@@ -40,7 +40,7 @@ const CASES = /** @type {const} */ ([['dp-town-134', 'Temple Council', 'Church C
 /** @param {string} line @param {string} name @returns {string} the line with the name, in every spelling, as one token */
 const canon = (line, name) => [name, name.toLowerCase(), name.toLowerCase().replace(/ /g, '_')]
   .reduce((x, n) => x.split(n).join('<GOV>'), line).replace(/\b[Aa]n? <GOV>/g, 'A <GOV>')
-  // RE-AIMED 2026-12-25: "the Council of Notables' right" beside "the Council of Aldermen's right", each right for its name, by 1eff59dd9b: the mark of what is theirs is part of the token
+  // RE-AIMED 2026-12-25: "the Council of Notables' right" beside "the Council of Aldermen's right", each right for its name, by 1eff59dd96: the mark of what is theirs is part of the token
   .replace(/<GOV>['\u2019]s?(?= )/g, '<GOV>\u2019s')
   // RE-AIMED 2026-12-22 (RUN 2; the owner's word on lists, 02:25 UTC): the powers a house backs and the sides of a quarrel stand A to Z by
   // their names, so the swapped name may take another place among the same ones: such a list is compared name by name, in one order.
@@ -78,7 +78,7 @@ describe('127-13: a renamed government\'s town and its old-named twin print the 
       const a = await pageOf(born); const b = await pageOf(twin);
       expect(Object.keys(a).length, 'anti-vacuity: the walk reached the tabs').toBeGreaterThanOrEqual(15);
       expect(JSON.stringify(a), 'anti-vacuity: the page prints the name').toContain(name);
-      // RE-AIMED 2026-12-25: what a power says ("What they say", by 59b80f109d) is chosen by the name a power of no known kind was first given, which is the one thing the twin has otherwise: the lines
+      // RE-AIMED 2026-12-25: what a power says ("What they say", by 59b80f1095) is chosen by the name a power of no known kind was first given, which is the one thing the twin has otherwise: the lines
       // may be others, so the page Power is held to as many of them, and each is one token below
       const spoken = (/** @type {string} */ l) => /^\u201c.+\u201d$/.test(l);
       const voices = (/** @type {Record<string, string[]>} */ page) => (page['Systems/Power'] || []).filter(spoken).length;

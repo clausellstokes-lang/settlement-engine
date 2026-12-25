@@ -40,7 +40,7 @@ export const DOOR_SITES = Object.freeze([
   { file: 'src/components/howto/AboutManifesto.jsx', doors: ['realm'], cure: 'marked', what: "the About page's section When time passes: the mark under its heading (U1, (g))" },
   { file: 'src/components/new/tabs/DefenseTab.jsx', doors: ['realm'], cure: 'withheld', what: "the threat caption leaves out its clause on re-judging as the campaign goes on, where its words are made (DOORS 27, X3)" },
   { file: 'src/pdf/sections/DefenseSecurity.jsx', doors: ['realm'], cure: 'withheld', what: "the PDF's threat caption leaves out the same clause, where its words are made (DOORS 27, X3)" },
-  // LEFT 2026-12-25: src/components/OutputContainer.jsx, the tab of an empty chronicle: the Chronicle stands on the maker's Notes tab since 92dbd4f13a, and the file asks nothing.
+  // LEFT 2026-12-25: src/components/OutputContainer.jsx, the tab of an empty chronicle: the Chronicle stands on the maker's Notes tab since 92dbd4f13d, and the file asks nothing.
   // LISTED 2026-12-22 (RUN 2): five files, four of them left that ask the registry since the second pass and MEND 1.
   { file: 'src/components/compendium/CompendiumGlobalSearch.jsx', doors: ['realm', 'custom-content'], cure: 'marked', what: "a found entry of a closed page: the mark after its name" },
   { file: 'src/components/settlements/CampaignFolder.jsx', doors: ['realm'], cure: 'withheld', what: "the campaign folder's links between settlements and its Import notes (MEND 1 (F8))" },

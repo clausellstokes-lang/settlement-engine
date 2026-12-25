@@ -122,7 +122,7 @@ describe('Create, Advanced at a desk: the census of the form (50/51 as drawn; 38
       const drawn = (r) => !isHelpRow(r) && !isNoCampaign(r);
       expect(census(container, { advanced: true })).toEqual(held(EXPECTED[tier].folded.filter(drawn)));
       openSections(container, (b) => !notAChoice(b));
-      // RE-AIMED 2026-12-25: one institution more offers a service, the Household levy, by b04432ed7a: its row stands after the Household elder's, and nothing else moved
+      // RE-AIMED 2026-12-25: one institution more offers a service, the Household levy, by b04432ed72: its row stands after the Household elder's, and nothing else moved
       const before = EXPECTED[tier].opened;
       const elder = before.findIndex((r) => r.kind === 'button' && r.name === 'Household elder services');
       expect([elder > 0, before.some((r) => /^Household levy/.test(r.name))], 'anchored: the stored census holds the one and not the other').toEqual([true, false]);

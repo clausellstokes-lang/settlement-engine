@@ -56,7 +56,7 @@ const CURED = [
   // three: 68, 77, 173; was r2s-occupied-town-66); r2r-city-1's pair stands, its council the Merchant Guild Council now
   ['r2s-occupied-town-68', 'Merchants~Artisansstable', 'Merchants~Artisansescalating'],
   // RE-KEYED 2026-12-25: r2r-city-1 -> city-35 and r2r-city-10 -> city-13, whose councils hold a high quarrel by this row's own predicate; the two before hold none of the pair, so "stable" is true there; which
-  // powers quarrel is dealt by their people since 3edef2db89; the lowest r2r-city of each form
+  // powers quarrel is dealt by their people since 3edef2db85; the lowest r2r-city of each form
   ['r2r-city-35', 'Merchant City Council↓Militarystable', 'Merchant City Council↓Military'],
   ['r2r-city-13', 'Merchant Guild Council↔Merchantsstable', 'Merchant Guild Council↔Merchantsescalating'],
 ];
@@ -70,7 +70,7 @@ const KEPT = [
   // at HIGH in 51 88 173 of 200; 51 and 88 are tense and subordinate rows)
   // RE-KEYED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a): no r2r-metropolis of 0..399 prints this line now; of the family's crisis arm
   // (r2s-<crisis>-metropolis, by number, then by the crisis's own order) r2s-under_siege-metropolis-18 is the first that does (was r2r-metropolis-173)
-  // RE-KEYED 2026-12-25: r2s-under_siege-metropolis-18 -> r2r-metropolis-234, the lowest r2r-metropolis again (the pair's quarrel is dealt by their people since 3edef2db89)
+  // RE-KEYED 2026-12-25: r2s-under_siege-metropolis-18 -> r2r-metropolis-234, the lowest r2r-metropolis again (the pair's quarrel is dealt by their people since 3edef2db85)
   ['r2r-metropolis-234', 'Nobility↔Royal Authorityescalating'],
   ['r2r-city-10', 'The Highborn Circle↔Merchant Guild Councildeclining'],
 ];

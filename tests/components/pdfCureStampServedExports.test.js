@@ -49,7 +49,7 @@ describe('D-13: the stamp\'s export posture counts the column the players\' page
 
   test('Nektarrema and Knockwell: a contraband transit the page does not print is not counted', () => {
     // RE-KEYED 2026-12-25: d13-create-438 and -330 send out no contraband now -> -240 (Rhodostoon), the lowest thorp of the measure that sends it beside one other good. No thorp of the first
-    // 1,400 sends out contraband alone any more (trade follows the houses and the land since b04432ed7a), so the empty column is the same thorp's with the other good taken off.
+    // 1,400 sends out contraband alone any more (trade follows the houses and the land since b04432ed72), so the empty column is the same thorp's with the other good taken off.
     // [the page's record, the owner's printed exports, the players' column]
     const towns = /** @type {Array<[any, number, number]>} */ ([[onlyContraband(birth(240)), 1, 0], [birth(240), 2, 1]]);
     const failures = collectSeedFailures(towns, ([owner, ownerCount, columnCount]) => {

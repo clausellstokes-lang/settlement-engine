@@ -30,7 +30,7 @@ vi.mock('../../src/lib/analytics.js', () => ({
 }));
 
 const PIN = JSON.parse(readFileSync(join(process.cwd(), 'tests/fixtures/sectionSearchBase.json'), 'utf8'));
-// RE-AIMED 2026-12-25: one institution more offers a service, the Household levy (Muster, by b04432ed7a), so the services' whole list holds one row more than the pin's: 265 -> 266, and 874 -> 875 services
+// RE-AIMED 2026-12-25: one institution more offers a service, the Household levy (Muster, by b04432ed72), so the services' whole list holds one row more than the pin's: 265 -> 266, and 874 -> 875 services
 for (const { services } of Object.values(PIN.texts)) { services.bulk.forceAll += 1; services.bulk.excludeAll += 1; }
 PIN.texts[''].services.rows.splice(PIN.texts[''].services.rows.indexOf('Household elder') + 1, 0, 'Household levy');
 PIN.texts[''].services.serviceRows += 1;
