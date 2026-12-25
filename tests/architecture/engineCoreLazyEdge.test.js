@@ -113,3 +113,14 @@ describe('engine-core never statically imports a lazily pinned module (FIRSTPAIN
     expect(bad, `engine-core (eager) statically imports a lazily pinned module; first paint swallows that chunk and the graph can close a cycle. Excise and pin the importer (vite.config.js FIRSTPAINT2_LAZY_DOMAIN):\n  ${bad.join('\n  ')}`).toEqual([]);
   });
 });
+
+// THE SAME CLASS, ONE CHUNK ON (2026-12-25): coherence-lazy imports `engine-shared-lazy`, directly and through data-lazy and fortune-merits, so a module
+// left to that chunk which reads one pinned to coherence-lazy closes the ring, and the built site does not start. Three rounds met it only at a build.
+describe('engine-shared-lazy never statically imports a module of the chunk that waits for it', () => {
+  const shared = walk(SRC).filter((f) => manualChunks(f) === 'engine-shared-lazy');
+  it('no edge runs from engine-shared-lazy into coherence-lazy', () => {
+    expect(shared.length).toBeGreaterThan(20);
+    const bad = shared.flatMap((f) => importsOf(f).filter((dep) => manualChunks(dep) === 'coherence-lazy').map((dep) => `${rel(f)} -> ${rel(dep)}`));
+    expect(bad, `pin the importer beside what it reads (vite.config.js FIRSTPAINT2_LAZY_DOMAIN):\n  ${bad.join('\n  ')}`).toEqual([]);
+  });
+});

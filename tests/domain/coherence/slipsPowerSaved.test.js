@@ -53,7 +53,7 @@ describe('one issue under two texts', () => {
 
 test('a power near the ruler is close to it, and one well above it is the stronger', () => {
   const at = (own, mine) => powerWeightHere({ powerStructure: { factions: [['Officials', own, true], ['Religion', 30], ['Merchants', 28], ['Nobility', 26], ['Artisans', mine], ['Arcane', 1]].map(([faction, power, isGoverning]) => ({ faction, power, isGoverning: isGoverning === true })) } }, 'Artisans');
-  expect(at(9, 16)).toBe('stronger than the ruling power');
+  expect(at(9, 16)).toMatch(/^stronger than the ruling power$/); // the card's own word, no line of the corpus
   expect(at(15, 16)).toBe('close to the ruling power in strength');
   expect(at(16, 15)).toBe('close to the ruling power in strength');
   expect(at(20, 15)).toBe('one of the lesser powers here');

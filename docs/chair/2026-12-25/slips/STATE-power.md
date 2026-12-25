@@ -48,6 +48,9 @@ two lists of houses) met no birth of the sweep; settlements made for them hold t
   `houseWorking.js`, which took a conflict saved under an old text for one its maker had made. CLOSED: `readyLines/quarrels.js :: issueAsNow`, one table of the two texts that a test holds to the forge's. The same for a person's limits (`personAttribute.js`).
 - 12. CLASS: the search reads the stored line where the page prints another. MEMBERS: ties, limits, powers, troubles, and every other text with a line said anew. CLOSED: `dossierSearch.js` says each text
   as the page does before it is searched.
+- THE BUILD. CLASS: a module that a generator reads rides `engine-shared-lazy`, and when it reads a module pinned to `coherence-lazy` the two chunks wait for each other and the built site does not
+  start. MEMBERS: `seat/ownLineHolds.js` alone; the commits 270e81b7, 813f7c3d and d84c1be1 of this lane carry the fault, so none of them is to be built. CLOSED: it is pinned beside
+  `powerStrata.js` (`vite.config.js`), the built site boots, and `tests/architecture/engineCoreLazyEdge.test.js` has a case that sees the class from the source, without a build.
 Left, with the reason:
 - `conflicts.js :: carryBornQuarrels` compares causes by their stored text, so a conflict saved under an old text could stand beside its new one after a forging again; that file is not this lane's.
 - "Trade is brisk, and the coffers fill steadily" (`economy/prosperity.js`) may stand beside a dispute over trade in the quick guide; the line and its readers are the economy's.
@@ -76,16 +79,18 @@ Left:
 - A maker's own list of a settlement's houses, and the examples in `src/data/samples`, are as they were.
 
 ## What is red and why
-Of the tests nearest to the files (some 600 files run by name against dbfc1785 and, before it, d62a5540), nothing is red that is not red there by the same name.
+Of the tests nearest to the files (677 files, and those of `tests/build` and `tests/architecture`, run by name against 14e1cbe8, the name of each red case and its message compared), nothing is red that
+is not red there by the same name. `powerKindNameReads.test.js`, red there, is green here: three joins by a power's name are listed.
 - The recorded settlements move by the cured words, and are not recorded again: `generator-golden-master.json`, `dossier-prose-manifest-golden.json`, the snapshot of
   `goldenViewModel`. That only words moved is shown by the 330 births above, field by field.
-- The lists that only shrink are not touched. The words above move rows of `presumptionClasses.register.json` and `presumedThings.widened.register.json` where they quote an old line.
+- The lists that only shrink are not touched. The words above move rows of `presumptionClasses.register.json` and `presumedThings.widened.register.json` where they quote an old line;
+  the second round adds seven and eleven such lines to the two counts, all of them old texts kept so that a settlement saved before is read (`quarrels.js`, `seatedRoster.js`, `linesSaidAnew.js`).
 - Set to the new truth, with the reason in the file: `houseNameCells.data.js`, `samenessHideable.houseReadings.json` (four rows), `trouble-hooks-pools.snapshot.json` (two lines), and the cases that quoted
   an old line. `docs/content/wiring-census.json` is taken anew, as the prose's own door asks.
 - `supabase/functions/_shared/engineBundle.js` is built from the forge; it is for the joining to build again.
 
-- The build stands and boots; the first page's limit holds. Two limits of late parts are over, here and at dbfc1785 alike (`vendorPdfLazy.test.js`: the engine's part and the
-  data's); this lane adds 366 bytes to the data's.
+- The build stands and boots; the first page's limit holds. Three limits of late parts are over, here and at 14e1cbe8 alike (`vendorPdfLazy.test.js`: the engine's part and the
+  data's; `generationWorkerLazy.test.js`); the second round adds 913 bytes to the data's and 698 to the engine's.
 - The spies' fence is green, its number as it was. Types, strict types and lint are green by the push hook.
 - The twelve settlements of the list were forged again on the merged tree, their pages printed and the place of each number read; Mossgate and Black Crag were read by their records and lines.
 
@@ -93,7 +98,12 @@ Of the tests nearest to the files (some 600 files run by name against dbfc1785 a
   fence and the tests of the touched files were run again (77 files): ten cases are red, in `proseWiringCensus.walker` and `dossierProseManifest`, the same ten as on that lane alone.
   The 330 births were compared with that lane again, field by field: nothing but words differs, and in four of them the waverer of a crisis.
 
+- The second round on the merged tree: the 330 births compared with 14e1cbe8 field by field differ in words, and in the reason why a government rules in four of them; the sweep's rules hold over all of them,
+  and over the same 330 forged at 14e1cbe8 and only opened here. The pages of twelve were printed, forged on each side.
+
 ## How to run the proof again
+- The second round: `npx vitest run tests/domain/coherence/slipsPowerSecond.test.js tests/domain/coherence/slipsPowerSaved.test.js tests/domain/seat/ownLineHolds.test.js
+  tests/domain/display/tieLineShown.test.js`, half a minute.
 - `npx vitest run tests/domain/coherence/slipsPower.test.js`: forty-two births, forty pairs, about 15 seconds. On the start commit 38 of the pairs are red; 79 and 267 have no
   town in the sweep, and their own tests hold them (`linesSaidAnew.test.js`, `seatLineDisqualifiers.test.js`).
 - Beside it: `tests/domain/seat/seatState.test.js`, `tests/domain/display/stateProse/seatLineDisqualifiers.test.js`, `tests/domain/display/linesSaidAnew.test.js`,
