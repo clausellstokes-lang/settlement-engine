@@ -76,6 +76,11 @@ claim of the four pin files held, so nothing else hides in them. Do it once, whe
 
 The registers of presuming lines (tests/lint/presumedThings, presumptionClasses) were read before and after the first three cures: the same rows, none new, none stale by them.
 
+The proof: the list on the join at d969a7d97a: 14 red cases, the 13 of this section and "Left" 1; the spies' fence green, its number unmoved; types, strict types and
+lint green in the push hook. 121 neighbour files of the cures were run too: what is red in them stands on other lists, and the four closest were compared with the join's own
+head case by case and are the same. The build has no ring among its chunks and the first page keeps its budget; three size ceilings (the worker, the engine, the data) are over
+by far on the whole release.
+
 ## Findings of a lesser kind
 
 - generationCoherence.js knows the peace's iron hooks by their first words alone; the sentence as it is said on the prices ("Iron costs at least double this season ...",
