@@ -92,9 +92,11 @@ describe('the smithies of the arrival are the ones that stand (class 4)', () => 
 
 describe('a position on the road goes with the road (class 5)', () => {
   it('no resource near the place is a road, a water or a land that is not there', () => {
+    // a landing at work proves the water it fishes, whatever road leads there: the river's fish on a river, the sea's at the sea
+    const FISHED = (/** @type {Read} */ r, /** @type {string} */ key) => (key === 'river_fish' ? r.f.water.river : key === 'fishing_grounds' && r.f.water.coast) && r.town.institutions.some((i) => /^(?:Fisher's landing|Fishing community)$/.test(i.name));
     const STANDS = { crossroads_position: (f) => f.route === 'crossroads', deep_harbour: (f) => f.terrain === 'coastal' && f.route === 'port', river_mills: (f) => f.terrain === 'riverside' && ['river', 'port'].includes(f.route),
       river_fish: (f) => f.terrain === 'riverside' && f.route !== 'isolated', fishing_grounds: (f) => f.terrain === 'coastal' && f.route !== 'isolated', defended_pass: (f) => f.terrain === 'mountain', oasis_water: (f) => f.terrain === 'desert' };
-    const wrong = read.flatMap((r) => { const said = resourcesByState(r.town); return [...said.available, ...said.abundant].filter((key) => STANDS[key]?.(r.f) === false).map((key) => `${r.key} | ${key}`); });
+    const wrong = read.flatMap((r) => { const said = resourcesByState(r.town); return [...said.available, ...said.abundant].filter((key) => STANDS[key]?.(r.f) === false && !FISHED(r, key)).map((key) => `${r.key} | ${key}`); });
     expect(wrong).toEqual([]);
   });
   it('nothing is a trade hub or takes the toll of a crossroads where no roads cross', () => {

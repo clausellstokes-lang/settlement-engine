@@ -40,7 +40,8 @@ The question stands in `institutionDescShown.js`, through `src/domain/display/de
    Left: the bells over one church, since one church can have several.
 5. Cured by the one reader (above). The pages read it, a stored toll chain and "Central trade hub" leave the page with the road (`chainStandingOf`,
    `strengthsShown.js`), and a landing proves the river's fish on any river, the sea's fishing grounds at the sea, and none where the water is gone (`houseInputAtHand.js`).
-   Narrower than the list in one point: river fish and sea fishing stay by a road, since the forge itself gives them there; they go where no road reaches.
+   Narrower than the list in one point: river fish and sea fishing stay by a road, since the forge itself gives them there; they go where no road reaches,
+   unless a landing still works the river or the sea that lies there.
 6. Cured (`tollTaken.js`, asked by the income, by the chain and by the page). A hub where nobody takes a toll runs no toll chain. The row opens on a river, at a port
    and over a pass wherever a toll is taken, with the figure the toll row had. Rows at docks stand as they were.
    Left: a plain road with a toll bridge or a customs house and no gate. No toll chain runs there, so no page contradicts another, and opening the row
@@ -179,6 +180,8 @@ In `src/generators/economy/economicState.js`:
 - `tests/domain/coherence/pageCensusFindings.test.js`, `tests/domain/coherence/slipsEconomyWords.test.js`: fishing grounds count at the sea alone, so the made towns lie there.
 - `tests/domain/resourceSites.test.js`: the planted crossroads lies where roads cross; on hills the ship timber shows the tie to the sea, since the fishing grounds have no site there.
 - `tests/ui/townResourcesPage.test.jsx`: the resource put in is one that this land can hold.
+- `tests/data/w2FixDataDescs.test.js` (the customs house: docks at water), `tests/data/w2FixData3Round.test.js` (the smithies that stand, not the size),
+  `tests/domain/display/institutionDescPlain.test.js` (six plain lines more).
 - `tests/lint/legacyFactionReaders/noLegacyFactionReaders.core.mjs`: one line number in a citation.
 
 ## The built site
@@ -188,7 +191,8 @@ Without the three pins two chunks import each other and the built site does not 
 ## What is red, and why
 Read against a copy of the start commit with r1-wealth and join-7 merged in and nothing of this lane. Every test below is red there too.
 - The recorded goldens: `generator-golden-master.json` and those that read it (`generatorGoldenMaster`, `pipelinePinnedMode`, `pipelinePinnedChoosers`, `dmLayerGoldenIsolation`,
-  `powerEconomyFreshness`, `rosterFinalUnderHeldRoster`, `nameHeldThroughAssembly`, `institutionBudgetPromise`, `x46NpcBand`) and `dossier-prose-manifest-golden.json`. Not recorded anew.
+  `powerEconomyFreshness`, `rosterFinalUnderHeldRoster`, `nameHeldThroughAssembly`, `institutionBudgetPromise`, `x46NpcBand`), `generator-golden-master-lit.json`, the `goldenViewModel` snapshot, the pins of `safetyReaderBytes`, the committed engine bundle
+  (`engineBundleReplay`; its rebuild, `npm run build:edge-shared`, belongs to the close), and `dossier-prose-manifest-golden.json`. Not recorded anew.
   This lane moves a row of the first in class 6 alone: a toll chain closes where nobody takes a toll (a town by a river or at a port, whose income rows stay
   figure for figure), or the toll row opens over a pass (the shares are laid anew). It moves words alone in the second.
 - The registers that only shrink. Not edited. This lane adds to what they read: `presumptionClasses` (the keys of `institutionDescNeeds.js` repeat the tables' lines, the plain
@@ -197,7 +201,7 @@ Read against a copy of the start commit with r1-wealth and join-7 merged in and 
 - Red for other lanes' lines alone: `proseWiringCensus`, `proseComposed`, `proseNumerics`, `proseEntryContradiction`, `proseMoveGrammar`, `proseWaveGate`, `proseCorpusBytes`,
   `proseDrawnAnchors`, `samenessCensus`, `samenessHideable`, `observedShapeReaders`, `presumedThings`, `ruinFilterRoster`, `sovereigntyLightingContract`, `tuningRegister`,
   `sourceCitationIntegrity` (arm 2), `domainAnyCastBaseline`, `contractTestAntiVacuity`, `seedLoopTotality`, `siteCoherenceRatchet`, `spBandFamilies`, `appVoice`,
-  `settlementMapSurfaceAllowlist`, `pageClashCensus` (the pages print less than its register), `titleKeyDoor127`, `generationForkRegistry`, `generationForkCensus`, `mergeLadderHeldKeys`,
+  `settlementMapSurfaceAllowlist`, `pageClashCensus` (the pages print less than its register), `poolDominance`, `builderModeName`, `styleLaw`, `usageCodes`, `seedNeverRendered`, `labelJoins`, `titleKeyDoor127`, `generationForkRegistry`, `generationForkCensus`, `mergeLadderHeldKeys`,
   `powerKindNameReads`, `pdfCureIncomeMixServed`, `editWorldFactResources`, `worldFactRederive`, `faultsNeed`, `bar4HousesPresumptions` (d), `finalRecordCensus`,
   `institutionsInverted`, `searchResultsAsPage` (one tie on a shared page), `styleShorthandLonghand`.
 Two tests with a time limit of their own (`powerCards`, `ordering`) can pass it on a crowded machine; run alone they are green.
