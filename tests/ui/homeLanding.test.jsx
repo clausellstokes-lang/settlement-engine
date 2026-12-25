@@ -510,9 +510,11 @@ describe('HomeLanding — scrollable landing', () => {
     expect(screen.getByText('1 like')).toBeTruthy();
     expect(screen.queryByText('1 likes')).toBeNull();
     expect(screen.getByText('Population: 1,840')).toBeTruthy();
-    expect(screen.getAllByRole('button', { name: /^Open / })).toHaveLength(3);
+    // The row's word is "Visit", the word of every door into a settlement (docs/BRAND_AND_STYLE.md, 16): the three rows and the page's own sample.
+    expect(screen.getAllByRole('button', { name: /^Visit / })).toHaveLength(4);
+    expect(screen.queryByRole('button', { name: /^Open / })).toBeNull();
     for (const row of galleryRows.items) {
-      expect(screen.getByRole('button', { name: `Open ${row.name}` })).toBeTruthy();
+      expect(screen.getByRole('button', { name: `Visit ${row.name}` })).toBeTruthy();
     }
     // ...and the curated trio yields to them: the samples are the FALLBACK, not a
     // permanent strip. (queryByRole returns null, so this negative carries its own

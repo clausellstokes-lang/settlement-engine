@@ -189,10 +189,10 @@ export function ConflictCard({conflict:c}) {
     <div style={{background:swatch['#FAF8F4'],border:'1px solid #e8c0c0',borderLeft:'3px solid #8b1a1a',padding:'12px 14px',marginBottom:10}}>
       <div style={{display:'flex',alignItems:'baseline',gap:8,marginBottom:6}}>
         <span style={{fontSize:chromeFontSize(FS.micro, mobile),fontWeight:800,color:d.color,background:`${d.color}18`,padding:'1px 6px',letterSpacing:'0.05em'}}>{d.label}</span>
-        {/* ROUND THREE (the cut's #389 "Moderate tensionMilitary Council vs …"): a space the copied text keeps between the
+        {/* ROUND THREE (the cut's #389 "Moderate tensionMilitary Council against …"): a space the copied text keeps between the
             pill and the parties; a whitespace text node between flex items does not move the layout. */}
         {' '}
-        <span style={{...serif,fontSize: FS['14'],fontWeight:600,color:swatch.inkMag}}><MentionText text={c.parties?.[0]} structural/> vs <MentionText text={c.parties?.[1]} structural/>{c.issue?` · ${c.issue}`:''}</span>
+        <span style={{...serif,fontSize: FS['14'],fontWeight:600,color:swatch.inkMag}}><MentionText text={c.parties?.[0]} structural/> against <MentionText text={c.parties?.[1]} structural/>{c.issue?` · ${c.issue}`:''}</span>
       </div>
       {!c.issue&&(c.desc||c.description)&&<p style={{fontSize:proseFontSize(FS.md,mobile),color:swatch.inkMag2,lineHeight:1.5,margin:'0 0 6px'}}><MentionText text={c.desc||c.description}/></p>}
       {c.stakes&&<div style={{fontSize:proseFontSize(FS.xs,mobile),color:MUTED}}><strong>At stake:</strong> <MentionText text={c.stakes}/></div>}

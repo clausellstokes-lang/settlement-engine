@@ -1,5 +1,7 @@
 # THE DEEP CRAFT WAVE — per-page design annex
 
+How the site looks and how it speaks is decided by [`BRAND_AND_STYLE.md`](BRAND_AND_STYLE.md). Where this file says otherwise, the guide is right.
+
 > Owner-commissioned 2026-07-18 ("page by page, design it"). This annex is the
 > buildable spec for the deep composition wave: every route's composition,
 > the three foundation additions, the hero moments, and the enforcement.

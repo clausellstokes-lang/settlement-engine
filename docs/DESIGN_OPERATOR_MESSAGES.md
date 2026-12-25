@@ -1,5 +1,7 @@
 # DESIGN — OPERATOR MESSAGES (mass dispatches + direct notices; one substrate)
 
+How the site looks and how it speaks is decided by [`BRAND_AND_STYLE.md`](BRAND_AND_STYLE.md). Where this file says otherwise, the guide is right.
+
 ## Fable 5 architecture, 2026-08-02, from owner dictation ("messaging, both private
 ## and mass... mass goes to email where available and a new Account section...
 ## also lets developers and admin message individual users regarding concerns —
