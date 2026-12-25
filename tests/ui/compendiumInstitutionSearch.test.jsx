@@ -44,11 +44,13 @@ afterEach(() => { cleanup(); window.history.replaceState(null, '', '/'); });
 describe('H6 — institutions in the global search', () => {
   it('the index carries every distinct institution, and the per-entry pages do not move', () => {
     const index = compendiumGlobalSearchIndex();
-    const inst = index.filter((e) => e.category === 'Institution');
+    // RE-AIMED (COMPENDIUM TRUE, 2026-12-25): where two print one name the word beside it holds the size, "Institution, town".
+    const inst = index.filter((e) => /^Institution(, |$)/.test(e.category));
+    expect(inst.filter((e) => e.category !== 'Institution')).toHaveLength(21);
     expect(inst).toHaveLength(CD.institutions.distinctNames);
     expect(distinctInstitutions()).toHaveLength(CD.institutions.distinctNames);
     // Search targets only: the committed index (prerender + sitemap) has none.
-    expect(COMPENDIUM_INDEX.filter((e) => e.category === 'Institution')).toEqual([]);
+    expect(COMPENDIUM_INDEX.filter((e) => /^Institution(, |$)/.test(e.category))).toEqual([]);
     // RE-AIMED (MEND 2 (L)): OLD the whole committed index is offered; NEW less the four names no section prints.
     expect(COMPENDIUM_INDEX.filter((e) => e.offered === false).map((e) => e.term)).toEqual([]); // the four are entries no more (NEW WORDS 18, row 1260)
     expect(index.length).toBe(COMPENDIUM_INDEX.length + CD.institutions.distinctNames);

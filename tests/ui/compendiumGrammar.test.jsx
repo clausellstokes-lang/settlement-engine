@@ -33,7 +33,7 @@ import { formatCount } from '../../src/domain/formatNumber.js';
 import { matchCompendium } from '../../src/components/compendium/CompendiumGlobalSearch.jsx';
 import { compendiumGlobalSearchIndex } from '../../src/components/compendium/institutionSearchEntries.js';
 import {
-  CRISES, GOODS_AND_SERVICES, PLACES_OF_PEOPLE, PRICES_HEAD, PRICES_TEXT, PRICE_MOVERS, RESOURCES, RESOURCES_HEAD, TIES_OF_PEOPLE,
+  CRISES, GOODS_AND_SERVICES, PLACES_OF_PEOPLE, POWERS_AFTER, TIES_OF_POWERS, TIES_OF_POWERS_AFTER, TIES_OF_POWERS_HEAD, TIES_OF_POWERS_NOTE, WORKS_TEXT, PRICES_HEAD, PRICES_TEXT, PRICE_MOVERS, RESOURCES, RESOURCES_HEAD, TIES_OF_PEOPLE,
 } from '../../src/domain/compendium/sectionLists.js';
 
 // THE CUSTOM CONTENT SWITCH (src/lib/launchGate.js customContentShown; the owner, 2026-12-19: "Hide the custom content
@@ -245,8 +245,22 @@ describe('the Institutions section in the sample\'s form', () => {
       for (const id of gone) expect(pinned[q], `${q}: ${id}`).toContain(id);
       pinned[q] = [...pinned[q].filter((id) => !gone.includes(id)), ...come];
     }
+    // COMPENDIUM TRUE (2026-12-25): the shepherds make no feed and no dairy, one that flows into another shares a size with it, and the
+    // fish market speaks of a village: the rows that hold a word by those lines alone move with them.
+    const TRUE = {
+      trade: { gone: ['inst-shepherd-collective'], come: [] },
+      Rel: { gone: ['inst-common-grazing-land', 'inst-farmland', 'inst-shepherd', 'inst-shepherd-collective', 'inst-stable-master', 'inst-subsistence-farming'], come: [] },
+      Magic: { gone: ['inst-multiple-monasteries', 'inst-monastery-or-friary'], come: [] },
+      Guild: { gone: ['inst-glassblower', 'inst-mine-open-cast', 'inst-major-monasteries-5-10'], come: ['inst-dungeon-delving-supply-district', 'inst-apothecary-district', 'inst-tanners'] },
+      farm: { gone: ['inst-shepherd-collective'], come: [] },
+      Village: { gone: [], come: ['inst-fish-market'] },
+    };
+    for (const [q, { gone, come }] of Object.entries(TRUE)) {
+      for (const id of gone) expect(pinned[q], `${q}: ${id}`).toContain(id);
+      pinned[q] = [...pinned[q].filter((id) => !gone.includes(id)), ...come];
+    }
     expect(Object.keys(pinned)).toEqual(expect.arrayContaining(['trade', 'Rel', 'Magic', 'Guild', 'Economy', 'farm']));
-    expect(pinned.trade).toHaveLength(44);
+    expect(pinned.trade).toHaveLength(43);
     const c = page();
     const field = c.querySelector('input.cx-search');
     // LISTS 110: the pinned rows, each class A to Z by the name printed: in the order they stand in at rest (held below).
@@ -371,10 +385,11 @@ describe('the entry page /compendium/tier-village in the sample\'s form', () => 
   // cb1d721e76, where this pin was red (old 2,134 and 20c63e48..., the ground f914ff80...).
   // The second pass (rows 1390 to 1401) rewrote the page's words: 2,135 characters became 2,100.
   // 2026-12-25 (every sentence said plainly): the page's words moved and the length stood; the sha moves with them (old 71795a1a...).
-  it('prints the words the pass ruled, to the character (2,100 characters)', () => {
+  // COMPENDIUM TRUE (2026-12-25): the threat and three lands say what the forge does: 2,101 characters (old 2,100 and 5df72d08...).
+  it('prints the words the pass ruled, to the character (2,101 characters)', () => {
     const t = entry().querySelector('[data-compendium-filter-root]').textContent;
-    expect(t.length).toBe(2100);
-    expect(createHash('sha256').update(t).digest('hex')).toBe('5df72d08317ca01b6adff1362e982f78f5c026c56e674678797fb7c5087ba261');
+    expect(t.length).toBe(2101);
+    expect(createHash('sha256').update(t).digest('hex')).toBe('c802ba1cdfe7dafdd214e90b953b47db806688fe03bbbcbda2a11c5523294f8d');
   });
 
   it('no element of the page\'s own carries an inline size, stripe, corner, shadow, fill or colour (one colour for the tiers)', () => {
@@ -412,10 +427,10 @@ describe('the Economy section on the Institutions page\'s pattern', () => {
   const page = () => render(<CompendiumPanel standalone routeSection="economy" />).container;
   // LISTS 100: the parts A to Z by heading; 101: the states of a supply chain A to Z, every other ladder in its steps.
   const LADDERS = orderByName(CD.bandLadders.filter((l) => l.tab === 'economy'), (l) => l.concept)
-    .map((l) => (l.id === 'chain-status' ? { ...l, levels: orderByName(l.levels, (v) => v.name) } : l));
+    .map((l) => ({ ...l, levels: [...(l.id === 'chain-status' ? orderByName(l.levels, (v) => v.name) : l.levels), ...(l.after || [])] })); // the rows behind the steps, 2026-12-25
   // The goods, their prices and the resources joined on 2026-12-24.
   const ROLLS = { ...Object.fromEntries(LADDERS.map((l) => [l.concept, l.levels.length])), [PRICES_HEAD]: PRICE_MOVERS.length, [RESOURCES_HEAD]: RESOURCES.length };
-  const CLASSES = orderByName([...LADDERS.map((l) => l.concept), 'Exports and imports', GOODS_AND_SERVICES[0], PRICES_HEAD, RESOURCES_HEAD], (w) => w);
+  const CLASSES = orderByName([...LADDERS.map((l) => l.concept), 'Exports and imports', GOODS_AND_SERVICES[0], PRICES_HEAD, RESOURCES_HEAD, 'Shadow economy'], (w) => w);
   const shownEl = (el) => { for (let e = el; e; e = e.parentElement) { if (e.style && e.style.display === 'none') return false; } return true; };
 
   it('stands on the reading sheet with its line as the deck, an index of its classes, a head and a roll a class', () => {
@@ -441,7 +456,7 @@ describe('the Economy section on the Institutions page\'s pattern', () => {
       expect(rows.map((d) => d.querySelector('.cx-name').textContent), l.id).toEqual(l.levels.map((v) => v.name));
       expect(rows.map((d) => d.querySelector('.cx-body').textContent), l.id).toEqual(l.levels.map((v) => v.reading));
     });
-    expect(heads.find((h) => h.textContent === 'Exports and imports').parentElement.querySelector('p')?.textContent).toMatch(/^Exports are what a settlement makes beyond its own needs; imports are what it lacks/);
+    expect(heads.find((h) => h.textContent === 'Exports and imports').parentElement.querySelector('p')?.textContent).toMatch(/^Exports are what a settlement sells: what it makes beyond its own needs, and goods that only pass through\. Imports are what it lacks/);
     const part = (word) => heads.find((h) => h.textContent === word).parentElement;
     expect([...part(GOODS_AND_SERVICES[0]).querySelectorAll('p')].map((p) => p.textContent)).toEqual([...GOODS_AND_SERVICES[1]]);
     expect(part(PRICES_HEAD).querySelector('p').textContent).toBe(PRICES_TEXT);
@@ -455,7 +470,7 @@ describe('the Economy section on the Institutions page\'s pattern', () => {
 
   it('under a search, shows the classes the page showed before its rebuild, each whole, its counts equal to its rows', () => {
     const before = {
-      trade: ['Exports and imports', 'Food security', 'Goods and services', 'Prosperity', 'Resources', 'Supply chains'],
+      trade: ['Exports and imports', 'Food security', 'Goods and services', 'Prosperity', 'Resource exploitation', 'Resources', 'Shadow economy', 'Supply chains'],
       food: ['Exports and imports', 'Food security', 'Prosperity', 'Resource exploitation', 'Resources'],
       chain: ['Supply chains'],
       surplus: ['Food security', 'Prosperity'],
@@ -503,9 +518,10 @@ describe('the Powers section on the Institutions page\'s pattern', () => {
   const SORTED = [
     ...orderByName([
       ...LADDERS.map((l) => ({ head: l.concept, note: l.blurb, rows: l.levels.map((v) => ({ label: v.name, reading: v.reading })) })),
+      { head: TIES_OF_POWERS_HEAD, note: TIES_OF_POWERS_NOTE, rows: [...byLabel(TIES_OF_POWERS), ...TIES_OF_POWERS_AFTER] }, // 2026-12-25
       { head: 'Archetypes', note: CD.archetypes.note, rows: byLabel(named(CD.archetypes.entries)) },
       { head: 'When priorities combine', note: CD.priorityTurns.note, rows: byLabel(named(CD.priorityTurns.entries)) },
-      { head: 'The powers', note: CD.powers.note, rows: byLabel(CD.powers.rows) },
+      { head: 'The powers', note: CD.powers.note, rows: [...byLabel(CD.powers.rows), ...POWERS_AFTER] },
       { head: 'Governments', note: CD.governments.note, rows: byLabel(CD.governments.rows), governments: true },
       { head: 'Stability', note: CD.governance.note, rows: byLabel(CD.governance.labels) },
       { head: 'How corruption moves', note: CD.corruption.note, rows: byLabel(CD.corruption.vectors) },
@@ -564,12 +580,12 @@ describe('the Powers section on the Institutions page\'s pattern', () => {
 
   it('under a search, shows the rows that hold the word, each roll in its order, open, its counts equal to its rows', () => {
     const before = {
-      trade: ['Criminal haven', 'Devout community', 'Mage city', 'Merchants\u2019 haven', 'Mining colony', 'Safe province capital', 'Trade crossroads', 'Merchants', 'Commercial complicity', 'Mages in place of priests', 'Merchant army', 'Merchant crime', 'State crime', 'Temple economy'],
+      trade: ['Criminal haven', 'Devout community', 'Mage city', 'Merchants\u2019 haven', 'Mining colony', 'Safe province capital', 'Trade crossroads', 'Merchants', 'Crooked trade', 'Rivals', 'Mages in place of priests', 'Merchant army', 'Merchant crime', 'State crime', 'Temple economy'],
       military: ['Very low', 'Low', 'Medium', 'High', 'Very high', 'Military fortress', 'Military', 'Military', 'Ordered'],
       crime: ['Very low', 'Low', 'Medium', 'High', 'Very high', 'Criminal haven', 'Holy sanctuary', 'Lawless frontier', 'Not in criminal hands', 'Fighting the criminals', 'Living with the criminals', 'Partly in criminal hands', 'Run by the criminals', 'Organized Crime', 'Endorsed', 'Approved', 'Tolerated', 'Contested', 'Legitimacy crisis', 'Contender', 'Could contend', 'Unstable', 'Arcane black market', 'Crime in charge', 'Merchant crime', 'Religious fraud', 'State crime'],
       coup: ['Coup'],
       legitimacy: ['Endorsed', 'Approved', 'Tolerated', 'Contested', 'Legitimacy crisis'],
-      faith: ['Beset by creatures', 'Besieged holdout', 'Crusader chapter', 'Devout community', 'Holy sanctuary', 'Merchants\u2019 haven', 'Religion', 'Faith and arms', 'Heresy suppression', 'Mage theocracy', 'Mages in place of priests', 'Religious fraud', 'Rule by force', 'Temple economy'],
+      faith: ['Beset by creatures', 'Besieged holdout', 'Crusader chapter', 'Devout community', 'Holy sanctuary', 'Merchants\u2019 haven', 'Religion', 'Powers of a crisis', 'Faith and arms', 'Heresy suppression', 'Mage theocracy', 'Mages in place of priests', 'Religious fraud', 'Rule by force', 'Temple economy'],
     };
     const c = page();
     const field = c.querySelector('input.cx-search');
@@ -633,7 +649,7 @@ describe('the Magic and Religion section on the Institutions page\'s pattern', (
       expect(rowsUnder(h).map((li) => [li.querySelector('.cx-name').textContent, li.querySelector('.cx-body').textContent]), id)
         .toEqual(L(id).levels.map((v) => [v.name, v.reading]));
     });
-    expect(magic.parentElement.querySelector('p').textContent).toBe('Where a settlement runs short of food, timber or medicine, magic can supply part of it. Druids supply the most food and timber, temples some food and medicine, and mages a little food and timber. Under a siege a teleportation circle still brings food in, and an airship half as much.');
+    expect(magic.parentElement.querySelector('p').textContent).toBe(WORKS_TEXT);
     expect(cultures.parentElement.querySelector('p').textContent).toBe(CD.cultures.note);
     expect(names(cultures)).toEqual([...orderByName(CD.cultures.values.map((v) => v.label).filter((w) => w !== 'Mixed'), (w) => w), 'Mixed']);
     expect(ownInlineBreaches(root)).toEqual([]);
@@ -643,7 +659,7 @@ describe('the Magic and Religion section on the Institutions page\'s pattern', (
     const LEVEL = ['None', 'Low', 'Medium', 'High'];
     const LEGAL = ['Forbidden', 'Restricted', 'Regulated', 'Tolerated', 'Celebrated'];
     // RE-AIMED (rows 1358 to 1365): every value of the same query, against the words the page prints now.
-    const ROWS = ['Availability', 'Control', 'Religion', 'Risk'];
+    const ROWS = ['Availability', 'Control', 'Religion', 'Risk', 'Uses of magic'];
     const RELIANCE = ['None', 'Present', 'Relied upon', 'Integral'];
     const ALL = [...LEVEL, ...ROWS, ...LEGAL, ...RELIANCE];
     const RANKS = ['Cult', 'Minor', 'Major'];
@@ -683,7 +699,7 @@ describe('the Stress section on the Institutions page\'s pattern', () => {
   const page = () => render(<CompendiumPanel standalone routeSection="stress" />).container;
   const shownEl = (el) => { for (let e = el; e; e = e.parentElement) { if (e.style && e.style.display === 'none') return false; } return true; };
   const LADDERS = CD.bandLadders.filter((l) => l.tab === 'stress');
-  const rowsUnder = (h) => [...h.parentElement.querySelectorAll(':scope > ul.cx-roll > li[data-filter-entry]')].filter(shownEl);
+  const rowsUnder = (h) => [...h.parentElement.querySelectorAll('ul.cx-roll > li[data-filter-entry]')].filter(shownEl);
 
   it('an index of its parts; the crises a head, its line and a roll; the scales beside them; the sixteen things under Foundations', () => {
     const c = page();
@@ -692,11 +708,12 @@ describe('the Stress section on the Institutions page\'s pattern', () => {
     const ix = root.querySelector('nav.sg-index');
     // LISTS 114: one run of parts A to Z by heading, the crises among them; no heading stands over the scales.
     const CLASSES = orderByName(['Crises', 'Defensive posture', ...LADDERS.map((l) => l.concept)], (w) => w);
-    expect(CLASSES).toEqual(['Crises', 'Defence', 'Defensive posture', 'Foundations', 'Grain relief', 'Health', 'Safety', 'Severity']);
+    expect(CLASSES).toEqual(['Criminal structure', 'Crises', 'Defence', 'Defensive posture', 'Foundations', 'Grain relief', 'Health', 'Safety', 'Severity']);
     expect([...ix.querySelectorAll('a')].map((a) => a.textContent)).toEqual(CLASSES);
     const targets = [...root.querySelectorAll('section > h2')];
     expect(targets.map((h) => h.textContent)).toEqual(CLASSES);
-    expect(root.querySelectorAll('h3')).toHaveLength(0);
+    // RE-AIMED (COMPENDIUM TRUE, 2026-12-25): one heading stands under a scale, over the words a crisis puts in place of the five.
+    expect([...root.querySelectorAll('h3')].map((h) => h.textContent)).toEqual(['In a crisis']);
     const by = (word) => targets.find((h) => h.textContent === word);
     const crises = by('Crises');
     expect(crises.id).toBe('stress');
@@ -715,16 +732,16 @@ describe('the Stress section on the Institutions page\'s pattern', () => {
       expect(line.textContent, l.id).toBe(realm ? `${l.blurb}Under development` : l.blurb);
       expect(line.querySelectorAll('[data-under-development-mark]'), l.id).toHaveLength(realm ? 1 : 0);
       expect(rowsUnder(by(l.concept)).map((li) => [li.querySelector('.cx-name').textContent, li.querySelector('.cx-body').textContent]), l.id)
-        .toEqual([...l.levels.map((v) => [v.name, v.reading]), ...(l.id === 'strain' ? MEASURES : [])]);
+        .toEqual([...[...l.levels, ...(l.after || [])].map((v) => [v.name, v.reading]), ...(l.id === 'strain' ? MEASURES : [])]);
     });
     expect(ownInlineBreaches(root)).toEqual([]);
   });
 
   it('under a search, shows the rows that hold the word, its counts equal to its rows', () => {
     const MARKS = ['Strong', 'Adequate', 'Strained', 'Critical', 'Collapsed'];
-    const SAFETY = ['Very safe', 'Safe', 'Moderate', 'Unsafe', 'Dangerous'];
+    const SAFETY = ['Very safe', 'Safe', 'Moderate', 'Unsafe', 'Dangerous', 'Tense', 'Strained', 'Suspicious', 'Volatile', 'Desperate', 'Restricted', 'Quarantined', 'Critical', 'Controlled'];
     const before = {
-      siege: ['Under siege'], // the measures say what rows 1317 and 1324 say: none names a siege now
+      siege: ['Under siege', ...SAFETY], // "Desperate" is a siege's word; the measures say what rows 1317 and 1324 say: none names a siege now
       food: ['Famine', 'Mass migration', 'Under siege', ...MARKS, 'Food security', 'Stable', 'Strained', 'Vulnerable', 'Critical'], // the Library's word for health weighs food, and its sentence says so
       trade: ['Beast and raider threat', 'Religious conversion', 'Under siege', 'Wartime', ...MARKS, 'Economic capacity', 'Trade connectivity'],
       safety: SAFETY,

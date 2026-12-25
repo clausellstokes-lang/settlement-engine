@@ -5,7 +5,7 @@
  * Compendium has one entry for all of them, so an entry whose first text is true of one size alone says this instead. Beside
  * `institutionFacts.js`, which reads the rest of the entry.
  *
- * Pure data and one pure function.
+ * Pure data and two pure functions.
  * @enforced-by tests/domain/compendium/compendiumTrueLists.test.js (each name stands in the catalogue, and at more than one size)
  */
 import { allowsGeneratedContent, GENERATION_CONTENT_PROFILES } from '../generationContentProfile.js';
@@ -19,6 +19,18 @@ export const INSTITUTION_TEXTS = Object.freeze({
   'Sewage system': 'Underground drainage. Places that have it are healthier.',
   Mine: 'A shaft or excavation for ore, coal, stone or gemstones. A thorpe could not pay for one, but a village near deposits can.',
 });
+
+/**
+ * One whose stored text is true of a world with magic alone: a settlement without magic is told another line at its birth
+ * (`data/institutionDescVariants.js :: DESC_VARIANT_SIBLINGS`), and the Compendium says which world it speaks of.
+ * @type {Readonly<Record<string, string>>}
+ */
+export const WORLD_TEXTS = Object.freeze({
+  'Gambling district': 'A quarter of gaming houses. In a world with magic, spells that compel the truth keep the play honest.',
+});
+
+/** The Compendium's own line for an institution, or null where its stored text serves. @param {string} name @returns {string | null} */
+export const ownTextOf = (name) => (Object.hasOwn(INSTITUTION_TEXTS, name) ? INSTITUTION_TEXTS[name] : Object.hasOwn(WORLD_TEXTS, name) ? WORLD_TEXTS[name] : null);
 
 const THEMES_LINE = 'It stands only where the Themes chosen in Create allow it.';
 /**

@@ -8,12 +8,13 @@ import { kindLabelOf, directionWordOf } from '../../../src/components/new/tabs/p
 import { compendiumGlobalSearchIndex, distinctInstitutions } from '../../../src/components/compendium/institutionSearchEntries.js';
 import { COMPENDIUM_DATA as CD } from '../../../src/domain/compendium/generated/compendiumData.generated.js';
 import { institutionFacts } from '../../../src/domain/compendium/institutionFacts.js';
-import { INSTITUTION_TEXTS, themesLineOf } from '../../../src/domain/compendium/institutionTexts.js';
+import { INSTITUTION_TEXTS, WORLD_TEXTS, themesLineOf } from '../../../src/domain/compendium/institutionTexts.js';
 import { COMPENDIUM_INDEX } from '../../../src/domain/compendium/searchIndex.js';
 import { CRISIS_NOTES, POWERS_AFTER, SHADOW_ECONOMY, TIES_OF_POWERS, TIES_OF_POWERS_AFTER } from '../../../src/domain/compendium/sectionLists.js';
 import { backingRowFor } from '../../../src/data/institutionBacking.js';
 import { INSTITUTION_SERVICES } from '../../../src/data/institutionServices.js';
 import { resolveServiceCatalogKey } from '../../../src/data/serviceCatalogKey.js';
+import { DESC_VARIANT_SIBLINGS, INSTITUTION_DESC_VARIANTS } from '../../../src/data/institutionDescVariants.js';
 import { BLOCS, blocNameAtBirth } from '../../../src/data/blocNames.js';
 import { CRISIS_ROWS } from '../../../src/data/governmentGrid.js';
 import { STRESS_POWER_FACES } from '../../../src/data/stressPowerFaces.js';
@@ -126,6 +127,17 @@ describe('the institutions', () => {
     for (const name of Object.keys(INSTITUTION_TEXTS)) {
       expect(rows.some((i) => i.name === name), name).toBe(true);
       expect(institutionSizes(name).sizes.length, name).toBeGreaterThan(1);
+    }
+  });
+  it('the gaming quarter: each of its three stored lines is told without compelled truth where magic does not exist', () => {
+    expect(Object.keys(WORLD_TEXTS)).toEqual(['Gambling district']);
+    const lines = [rows.find((i) => i.name === 'Gambling district').desc, ...INSTITUTION_DESC_VARIANTS['metropolis|Entertainment|Gambling district']];
+    expect(lines).toHaveLength(3);
+    for (const line of lines) {
+      const [told, twin] = DESC_VARIANT_SIBLINGS[line];
+      expect([told.text, [...told.needs]]).toEqual([line, ['magic']]);
+      expect([twin.twinOf, [...twin.excludes]]).toEqual([line, ['magic']]);
+      expect(twin.text).not.toMatch(/truth|magic|spell/i);
     }
   });
   it('the Themes leave out four, and those four say so', () => {

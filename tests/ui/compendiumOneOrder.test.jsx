@@ -48,7 +48,7 @@ describe('C3: one order on every section page', () => {
     const notes = [...c.querySelectorAll('[data-compendium-filter-root] > .cx-note')].map((n) => n.textContent);
     expect(notes).toEqual([
       'Every institution a settlement can hold, with the powers it backs, the services it can offer, and what it needs and makes.',
-      'A Core institution stands in almost every settlement of its size. Where a priority is named, raising it makes the institution likelier.',
+      'A Core institution stands in almost every settlement of its size. Only a mill can be missing, where people live on fish, game, their herds or maize. Where a priority is named, raising it makes the institution likelier.',
     ]);
     expect(c.querySelector('.cx-lead').textContent).toBe('282 institutions');
     expect(runs(parts(c))).toEqual(['note', 'count', 'index', 'filter', 'list']);

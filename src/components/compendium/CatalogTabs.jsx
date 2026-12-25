@@ -24,7 +24,7 @@ import { descPrintedBritish } from '../../domain/display/institutionDescBritish.
 import { descForEveryCulture } from '../../domain/display/institutionDescPlain.js';
 import { institutionAnchor } from './institutionSearchEntries.js';
 import { institutionFacts, backingNames } from '../../domain/compendium/institutionFacts.js';
-import { INSTITUTION_TEXTS, themesLineOf } from '../../domain/compendium/institutionTexts.js';
+import { ownTextOf, themesLineOf } from '../../domain/compendium/institutionTexts.js';
 import { DOOR } from '../../lib/underDevelopment.js';
 import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
 import { institutionSizes } from '../../domain/townEdit/institutionSizes.js';
@@ -191,12 +191,13 @@ function LadderClass({ l, doors, own, children }) {
         {l.levels.map((v) => (
           <RollRow key={v.name} name={v.name}>{v.reading}</RollRow>))}
       </ul>
-      {l.after && (<>
+      {/* one block, so that the panel's in-place filter keeps the scale whole */}
+      {l.after && (<div>
         {l.afterHead && <h3>{l.afterHead}</h3>}
         <ul className="cx-roll">
           {l.after.map((v) => <RollRow key={v.name} name={v.name}>{v.reading}</RollRow>)}
         </ul>
-      </>)}
+      </div>)}
       {children}
     </section>
   );
@@ -347,7 +348,7 @@ const tierLabel = (id) => SIZE_LABEL[id] || (CD.tiers.find((t) => t.id === id) |
 // The size is printed once, on the row under the roll's head "Size" (`RollRow`'s `fact`), not here.
 // An institution's text (its description) as the page prints it: for every culture, in plain words and the one spelling.
 // One whose stored text speaks of one size says the Compendium's own line (`institutionTexts.js`); one the Themes can leave out says so after it.
-const catalogText = (i) => [INSTITUTION_TEXTS[i.name] || curly(descPrintedBritish(descForEveryCulture(i.desc || ''))), themesLineOf(i)].filter(Boolean).join(' ');
+const catalogText = (i) => [ownTextOf(i.name) || curly(descPrintedBritish(descForEveryCulture(i.desc || ''))), themesLineOf(i)].filter(Boolean).join(' ');
 // TOWN FIT 1 (F4, the chair's ruling of 20:19 UTC on 2026-12-18): the row's "Size" prints the institution's span of
 // sizes from the catalogue (`institutionSizes`, worded by `copy/townFit.js :: sizeSpan`: "Village", "Town and larger",
 // "Hamlet to village"), and the fold's first fact line "People" prints the population a row asks, where it asks one.

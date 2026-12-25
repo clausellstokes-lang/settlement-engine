@@ -158,8 +158,6 @@ export const DESC_EVERY_CULTURE = Object.freeze([
   ['Scores of parishes, from fifty to a hundred and more. The faith reaches every street of the city.', 'Scores of temples, from fifty to a hundred and more. The faith reaches every street of the city.'],
   ['Commercial, criminal, and ecclesiastical courts.', 'Commercial, criminal, and religious courts.'],
   ['Performs sacraments, collects tithes. Often only literate person.', 'Performs the rites and collects the offerings. Often the only person here who can read.'],
-  // a line that is true of a world with magic alone
-  ['Concentrated gaming houses. Play kept honest by compelled truth.', 'A quarter of gaming houses. In a world with magic, spells that compel the truth keep the play honest.'],
   // a line that names one size beside an entry that spans two
   ['Stolen goods move through this hamlet quietly. The contact gives no name, though people know the face.', 'Stolen goods move through here quietly. The contact gives no name, though people know the face.'],
   ['Dug smuggling passages beneath the village.', 'Dug smuggling passages beneath the settlement.'],
