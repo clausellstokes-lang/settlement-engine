@@ -240,6 +240,27 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
   });
 }
 
+test("the staff's desk: a ticket's pictures, small, each opening whole in its place", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const sign = (n) => `https://${MOCK_HOST}/storage/v1/object/sign/support-pictures/${USER.id}/${n}.jpg?token=t`;
+  await signIn(page, { role: 'admin', events: [
+    { id: 't1', author_role: 'user', kind: 'user_reply', visibility: 'user', body: 'The map stays blank.', pictures: [sign(1)] },
+    { id: 'e1', author_role: 'user', kind: 'user_reply', visibility: 'user', body: 'And here.', pictures: [sign(2), sign(3)] }] });
+  await page.goto('/admin');
+  await page.getByRole('button', { name: 'Accounts and support' }).click();
+  await page.getByRole('button', { name: 'Show tickets' }).click();
+  await page.getByRole('row', { name: /The map is blank/ }).click();
+  await page.getByRole('button', { name: 'Picture 1 of 1' }).click();
+  const whole = page.getByRole('img', { name: /, whole$/ });
+  await expect(whole).toHaveAttribute('src', sign(1));
+  // one at a time: the next opened puts the first away
+  await page.getByRole('button', { name: 'Picture 2 of 2' }).click();
+  await expect(whole).toHaveCount(1);
+  await expect(whole).toHaveAttribute('src', sign(3));
+  expect(await whole.evaluate((img) => { const box = img.closest('[style*="overflow-y"]'); return box.scrollHeight - box.clientHeight; })).toBeLessThanOrEqual(1);
+  await page.screenshot({ path: test.info().outputPath('desk.png') });
+});
+
 test('with no picture the message takes the road it took before', async ({ page }) => {
   const state = await signIn(page);
   await page.goto('/feedback');

@@ -5,7 +5,7 @@
  * pictures up, hands their names to `write` and lets them go once it has answered; where either fails it throws, and all of them stand.
  */
 import { useEffect, useRef, useState } from 'react';
-import { t } from '../copy/index.js';
+import { PICTURE_WORDS } from '../copy/supportPictures.js';
 import { MOST_PICTURES, PICTURE_TYPES, remakePicture, uploadPictures } from '../lib/supportPictures.js';
 
 const filesOf = (transfer) => [...(transfer?.files ?? [])];
@@ -25,12 +25,12 @@ export function useSupportPictures() {
   const take = async (files) => {
     let refused = null;
     for (const file of files) {
-      if (held.current.length >= MOST_PICTURES) { refused = t('supportPictures.tooMany'); break; }
-      if (!PICTURE_TYPES.includes(file.type)) { refused ??= t('supportPictures.wrongKind', { name: file.name }); continue; }
+      if (held.current.length >= MOST_PICTURES) { refused = PICTURE_WORDS.tooMany; break; }
+      if (!PICTURE_TYPES.includes(file.type)) { refused ??= PICTURE_WORDS.wrongKind(file.name); continue; }
       try {
         const blob = await remakePicture(file);
         hold([...held.current, { id: crypto.randomUUID(), name: file.name, blob, url: URL.createObjectURL(blob) }]);
-      } catch { refused ??= t('supportPictures.notRead', { name: file.name }); }
+      } catch { refused ??= PICTURE_WORDS.notRead(file.name); }
     }
     setProblem(refused);
   };

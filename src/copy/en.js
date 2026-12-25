@@ -1110,20 +1110,6 @@ export const en = Object.freeze({
     referralFailed:        'The referral was not recorded. Try again.',
   },
 
-  // ── The pictures of a message to Support (components/support) ─────────────
-  supportPictures: {
-    add: 'Add pictures',
-    hint: 'Optional, up to four. You can also drop or paste them here.',
-    chosen: 'Picture {n}, {name}',
-    remove: 'Remove',
-    removeNamed: 'Remove {called}',
-    tooMany: 'A message can carry four pictures.',
-    wrongKind: '“{name}” is not a PNG, JPEG or WebP picture.',
-    notRead: '“{name}” could not be read as a picture.',
-    sent: 'Picture {n} of {count}',
-    whole: '{called}, whole',
-  },
-
   // ── Errors (user-facing only — internal logs stay in console) ────────────
   errors: {
     // The Account page's own failures (NEW WORDS 13, rows 907, 908, 914, 918, 936, 990).
@@ -1133,7 +1119,6 @@ export const en = Object.freeze({
     ticketReplyFail: 'Your reply was not sent. Try again.',
     ticketCreateTooMany: 'Your ticket was not created: too many messages this hour. Try again later.',
     ticketReplyTooMany: 'Your reply was not sent: too many messages this hour. Try again later.',
-    supportPicturesFail: 'Nothing was sent, because the pictures did not go through. Try again, or remove them.',
     deletionSendFail: 'Your deletion request was not sent, and you are still signed in. Try again, or write to Support.',
     autoReloadSaveFail: 'Your auto-reload settings were not saved. Try again.',
     usageLoadFail: 'Your usage did not load. Reload the page.',

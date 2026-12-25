@@ -27,6 +27,7 @@ import '../styles/siteGrammar.css'; import { usedTool } from '../lib/usage.js';
 import '../styles/siteWash.css';
 import '../styles/wash/wash-terms.css'; // the paper its row of config/pageBackgrounds.js names (row 1010)
 import { t } from '../copy/index.js';
+import { PICTURE_WORDS } from '../copy/supportPictures.js';
 import { SUPPORT_EMAIL, supportMailto } from '../copy/support.js';
 import { viewToPath } from '../lib/routes.js';
 import { navigate } from '../hooks/useRoute.js';
@@ -83,7 +84,7 @@ export default function FeedbackWidget() {
       setSent(true); usedTool('support', 'message_sent');
       setMessage('');
     } catch (e) {
-      setError(t(e?.pictures ? 'errors.supportPicturesFail' : 'errors.feedbackSendFail')); usedTool('support', 'failed');
+      setError(e?.pictures ? PICTURE_WORDS.notSent : t('errors.feedbackSendFail')); usedTool('support', 'failed');
     } finally {
       setSending(false);
     }

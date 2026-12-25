@@ -3,7 +3,7 @@
  * open (`open`, a number or null), so one stands open at a time and the thread can give it room.
  */
 import { useEffect, useRef } from 'react';
-import { t } from '../../copy/index.js';
+import { PICTURE_WORDS } from '../../copy/supportPictures.js';
 import Button from '../primitives/Button.jsx';
 import { BORDER, SP } from '../theme.js';
 
@@ -13,7 +13,7 @@ export default function SentPictures({ pictures = [], open, onOpen }) {
   // The thread's box gives way as a picture opens: what was pressed for is brought into sight.
   useEffect(() => { if (open !== null) shown.current?.scrollIntoView?.({ block: 'nearest' }); }, [open]);
   if (!pictures.length) return null;
-  const called = (i) => t('supportPictures.sent', { n: i + 1, count: pictures.length });
+  const called = (i) => PICTURE_WORDS.sent(i + 1, pictures.length);
   return (
     <div style={{ marginTop: SP.sm }}>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: SP.sm }}>
@@ -24,7 +24,7 @@ export default function SentPictures({ pictures = [], open, onOpen }) {
         ))}
       </div>
       {open !== null && pictures[open] && (
-        <img ref={shown} src={pictures[open]} alt={t('supportPictures.whole', { called: called(open) })}
+        <img ref={shown} src={pictures[open]} alt={`${called(open)}, whole`}
           style={{ display: 'block', maxWidth: '100%', height: 'auto', marginTop: SP.sm }} />
       )}
     </div>
