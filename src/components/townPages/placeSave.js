@@ -3,6 +3,7 @@ import { cancelTownEdit, saveTownEdit, TOWN_EDIT_KEY } from '../../store/townEdi
 import { PLACE_FIELDS, placeOf, resourceStateOf } from '../../domain/townEdit/placeFit.js';
 import { EVENTS, track } from '../../lib/analytics.js';
 import { noteStood } from '../../store/stoodBefore.js';
+import { tellBroken } from '../../lib/brokenDossier.js';
 
 /**
  * townPages/placeSave.js: ONE SAVE OF "CHANGE SETTLEMENT" (the owner's orders 98 and 99 of 2026-12-24). The place goes by the working copy's
@@ -44,7 +45,8 @@ export function savePlace(get, set, saveId, name) {
       if (halves) rememberChange(get, set, saveId, { road: 'name', ...halves });
     }
     const landed = /** @type {Awaited<ReturnType<typeof rename>>} */ (named);
-    if (landed) await (await import('../editKit/namesFollow.js')).wordsFollowTheTown(get, set, saveId, landed.under, landed.before, landed.after);
+    if (landed) await (await import('../editKit/namesFollow.js')).wordsFollowTheTown(get, set, saveId, landed.under, landed.before, landed.after)
+      .catch((/** @type {unknown} */ error) => { tellBroken('edit.save', error, landed.under?._seed, ['after']); }); // both halves have landed: what follows them makes neither unsaved
     return { ok: true };
   });
 }

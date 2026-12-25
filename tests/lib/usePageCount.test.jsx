@@ -1,11 +1,12 @@
 /** @vitest-environment jsdom */
 /** usePageCount.test.jsx - one page is open at a time, and its seconds are those it was in sight. */
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
+import { lazy, Suspense } from 'react';
 import { act, cleanup, render } from '@testing-library/react';
 
 const told = vi.hoisted(() => /** @type {any[]} */ ([]));
 vi.mock('../../src/lib/usage.js', () => ({
-  viewedPage: (...a) => told.push(['viewed', ...a]), leftPage: (page, s, on) => told.push(['left', page, Math.round(s), on]), tookTime: () => {},
+  viewedPage: (...a) => told.push(['viewed', ...a]), leftPage: (page, s, on) => told.push(['left', page, Math.round(s), on]), tookTime: (what, ms) => { if (what === 'dossier_page') told.push(['drawn', Math.round(ms)]); },
 }));
 
 let clock = 0;
@@ -69,4 +70,31 @@ test('the seconds are sent before a listener of the window hears of it', async (
   sight = 'hidden'; document.dispatchEvent(new Event('visibilitychange', { bubbles: true }));
   expect(atFlush).toBe(2);
   window.removeEventListener('visibilitychange', flush);
+});
+
+test('a page is timed as drawn when it stands: never while its file is on its way, and never where it broke', async () => {
+  vi.stubGlobal('requestAnimationFrame', (/** @type {() => void} */ fn) => { fn(); return 1; });
+  vi.spyOn(console, 'error').mockImplementation(() => {});
+  const { default: FeatureErrorBoundary } = await import('../../src/components/FeatureErrorBoundary.jsx');
+  let arrive = (/** @type {any} */ _m) => {};
+  const Late = lazy(() => new Promise((done) => { arrive = done; }));
+  const Broken = () => { throw new Error('boom'); };
+  const pages = { overview: <i />, power: <Late />, history: <Broken />, npcs: <i /> };
+  const { useDossierPage, pagePressed, pageBroke, PageTimed } = mod;
+  const Dossier = ({ tab }) => {
+    useDossierPage(tab, false);
+    return <Suspense fallback={null}><FeatureErrorBoundary onBreak={pageBroke} resetKeys={[tab]}>{pages[tab]}<PageTimed page={tab} /></FeatureErrorBoundary></Suspense>;
+  };
+  const drawn = () => told.filter(([what]) => what === 'drawn');
+  const site = render(<Dossier tab="overview" />); await turn();
+  expect(drawn()).toEqual([]); // nobody pressed
+  clock = 1000; pagePressed(); site.rerender(<Dossier tab="power" />); await turn();
+  clock = 1400;
+  expect(drawn()).toEqual([]); // its file is on its way
+  await act(async () => { arrive({ default: () => <i /> }); });
+  expect(drawn()).toEqual([['drawn', 400]]);
+  clock = 2000; pagePressed(); site.rerender(<Dossier tab="history" />); await turn();
+  clock = 2100; pagePressed(); clock = 2150; site.rerender(<Dossier tab="npcs" />); await turn();
+  expect(drawn()).toEqual([['drawn', 400], ['drawn', 50]]); // the one that broke is not among them
+  vi.unstubAllGlobals();
 });
