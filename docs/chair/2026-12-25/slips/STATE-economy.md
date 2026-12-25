@@ -2,7 +2,9 @@
 
 Lane: lane/slips-economy-2026-12-25, cut from lane/join-7-2026-12-25 at 83a364e4.
 The work: the 74 pairs of docs/chair/2026-12-25/slips/economy.md. No pull request, by the order.
-The joined copy is merged in at 148fa09c, which holds import-cures (45e8538559), and twice more since: d62a5540 and 3d721b8a. A second round followed, on dbfc1785, d969a7d9 and 8bc7919b (below); the last run stands on that one.
+The joined copy is merged in at 148fa09c, which holds import-cures (45e8538559), and twice more since: d62a5540 and 3d721b8a. A second round followed, on dbfc1785, d969a7d9 and 8bc7919b, and a third, on 14e1cbe8 (both below).
+The third round is written and merged, and NOT YET MEASURED in full: the wide run against 14e1cbe8, the build with its boot, the types and the comparison of births are still to
+come, and "What is red, and why" below is the second round's.
 
 ## What stands
 An answer to each of the 74 numbers, below: cured, or left with its reason (13, 92, 140, 271, and a part of 60 and of 226). No draw was added, moved or taken away: the same seed gives the same people, institutions,
@@ -117,6 +119,8 @@ E2. The class: a gap, a surplus or a shortfall is read as "more than nothing".
    through one leaf, src/domain/facts/foodGap.js. Two copies of it are gone (narrativeGenerator.js, generalStateProse.js).
    Who asks it: the food account, its sentence, its label on every page, the stores under a siege, the viability line, the outlook's hooks, the origin, the crisis notes, the
    daily fare, the marks of who sells food, the resilience lines, the printed book's heads. Pounds that are rounding are counted with what is brought in, so the account adds up.
+   A small gap still counts where the ladder itself sets the place low, as it does for a place of few kinds of food: the label, the line "Short" and the sentence then all say
+   so together. Where such a place is short of nothing, the sentence says why its label is not "Secure" (62).
    Asked of a settlement saved before too: nothing stored is moved. "Pressured" beside a stored "Secure" was the older answer to the same fault; the gap it answered is no gap now.
 E3. The class: a chain is filed under an institution that cannot do the work, while the one that can stands here.
    Closed: chainWorkers.js, BY_NATURE: whose work each such chain is, read off the roster, in eighteen chains: dues and tolls by the road, the river or the harbour, storage, brewing, fishing, reeds,
@@ -137,7 +141,12 @@ E6. The class: a good is called late, short, held by one hand or cut off, while 
    institution is marked short of one, and elsewhere tells of the same trouble while the good still comes. A tension that names a critical resource asks the same. The collector of hooks
    asks it too, so a settlement saved before is said right.
 No draw moved: no price, name, count or step differs for the same seed; the stored outlook hooks and crisis titles of a new birth follow the rules above.
-Set to the new truth, each with its reason in the test: listed under "Tests" below.
+Tests set to the new truth, each with its reason in the file:
+- what is asked is new: slipsEconomyWords, pageCensusFindings, priceLines, generalStateProseDesk, foodCrisisHeadingReadsRecord, foodModelSingleWriter, foodMagicChannelPrint, bar4CorpusEcoKinds,
+  bar3LabelWords2, dailyLifeFoodTileBand, displayEconCrisisMarks, displayEconShortWords, economicsFoodBalanceRowOneHome, historyTab, magicRoleFoodProvision, tonightSheetOnce, and the
+  helpers corpusEcoKinds.js and tests/setup/storedWords.js;
+- the same question asked of another settlement, since the old one has no gap or no want now: bar3Defecon2Lines, bar7DesksLines, bar8Scenes, close7FoodFact, corpusEcoTailGuards (one row), leftMarks,
+  oppositeSentencePairs, tailCorpusDefGuards, tailDefeconBatch3Lines, tailDefeconDisplayLines, viabilityRenderedPage, viabilityTruePage.
 
 ## Every new sentence, letter for letter (straight marks here, curly on the page)
 Where it stands is in brackets.
@@ -204,6 +213,8 @@ Where it stands is in brackets.
     for a loaf, "a hearth" for an oven, and the whole phrases of its first table.
 61. The realm's lines with "food", "grain" or "cook" for "bread", "barley" and "baker": commercialReceiptPools.js, warReceiptPools.js, heraldDeeds.js, magicSubstitution.js, newsVoice.js,
     the two pools of rumours and factionRelationshipUpdate.js.
+62. "What is grown here covers each day's food, though it is of few kinds." and, where the stores are low, "though it is of few kinds and little is put by against a bad year."
+    [foodAccountShown.js]
 
 ## Neighbours cured by the same cures
 - A quarry, a hunting ground or a vein that is worked out gives no stone, no furs and no precious metals on a card, though its institutions work on with goods that are bought.
