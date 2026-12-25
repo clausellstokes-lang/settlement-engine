@@ -36,7 +36,7 @@ describe('the war-contracts secret needs a town the war made rich', () => {
   });
   beforeAll(async () => { await loadGenerationLawPayloads(); });
   it('a town below comfortable carries no such secret (every row)', () => {
-    expectNoSeedFailures(collectSeedFailures([['rw3-city-wartime-1'], ['r2s-wartime-town-0'], ['r2s-wartime-village-1'], ['r2s-wartime-city-0']], ([seed]) => {
+    expectNoSeedFailures(collectSeedFailures([['rw3-city-wartime-1'], ['r2s-wartime-town-0'], ['r2s-wartime-village-1'], ['r2s-wartime-city-2']], ([seed]) => {
       const s = born(seed);
       expect(['Struggling', 'Poor', 'Moderate'], `${seed}: below comfortable (a band of the record's ladder)`).toContain(s.economicState.prosperity);
       // anchored: the line above shows this prosperity is a live band of the ladder, below comfortable
@@ -47,8 +47,9 @@ describe('the war-contracts secret needs a town the war made rich', () => {
   // RE-PICKED BY THE PREMISE (THE FLIP, CLOSE-6 F-FORTUNE, 2026-11-23): lit (the fortune law on), r2s-wartime-city-0 reads
   // Moderate. Re-scanned r2s-wartime-city-0..99 lit for the case's own predicate (the label Comfortable): 6 13 53 59 ...; 6
   // is the first (was r2s-wartime-city-0)
-  it('r2s-wartime-city-6: a comfortable town keeps it', () => {
-    const s = born('r2s-wartime-city-6');
+  // RE-KEYED 2026-12-25: 6 -> 0, the first now, and below comfortable r2s-wartime-city-0 -> 2, the first there (the account of goods weighs prosperity, 16d4381ac3)
+  it('r2s-wartime-city-0: a comfortable town keeps it', () => {
+    const s = born('r2s-wartime-city-0');
     expect(s.economicState.prosperity).toBe('Comfortable');
     expect(holders(s).length).toBe(1);
   });
