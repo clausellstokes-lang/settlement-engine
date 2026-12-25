@@ -87,7 +87,7 @@ const journalFoodRow = (town) => {
   return lines.find((l) => /^- \*\*Food( security| deficit| surplus)?:\*\*/.test(l)) ?? null;
 };
 
-const SEEDS = ['r2r-thorp-32', 'r2s-famine-thorp-0', 'r2s-under_siege-city-2', 'r2s-under_siege-metropolis-0', 'r2s-occupied-town-0', 'r2r-town-44'];
+const SEEDS = ['r2r-thorp-32', 'r2s-famine-thorp-0', 'r2s-under_siege-city-2', 'r2s-under_siege-metropolis-0', 'r2s-occupied-town-0', 'r2r-town-9']; // RE-KEYED 2026-12-25: r2r-town-44 (no magic feeds it now) -> town-9, the guard town with an import and a provision; the joined lanes of 2026-12-24 and 25 (goods, trade and the people of a conflict) dealt the births anew; the lowest of the family that shows it
 /** @type {Record<string, any>} */ const TOWNS = {};
 
 describe('the food figures are one fact on the tab and the PDF; the journal prints the food word (SURFACES-3 item 1)', () => {
@@ -107,7 +107,7 @@ describe('the food figures are one fact on the tab and the PDF; the journal prin
   });
 
   test('the guard town keeps its import and its provision on the PDF', () => {
-    const pdf = pdfBlock(TOWNS['r2r-town-44']);
+    const pdf = pdfBlock(TOWNS['r2r-town-9']);
     expect(pdf.imported).toBeGreaterThan(0);
     expect(pdf.provision).toBeGreaterThan(0);
   });

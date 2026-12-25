@@ -161,6 +161,8 @@ describe('MS-1 ROUTES 3: each twin of a card reads the card\'s reader; the impor
     expect(src('src/components/organic/DraftActions.jsx')).toMatch(/DraftActions/);
     expect(src('src/components/organic/DraftActions.jsx')).not.toMatch(/<SimulationDrawer\b/); // anchored: the same source is read and found to name its own component on the line above
     expect(src('src/components/PipelineRail.jsx')).toMatch(/const exportsShown = settlementProp \? exportsAsPrinted\(settlementProp\) : null;/);
-    expect(src('src/pdf/sections/EconomicsTrade.jsx')).toMatch(/chainYieldRefused\(printedChains\[i\]\)/);
+    // RE-AIMED 2026-12-25: `chainYieldRefused(printedChains[i])` -> the label's one reader, asked of the chain as the page draws it, by c8e0549f97 (`supplyShown.js :: yieldLabelOf`)
+    expect(src('src/pdf/sections/EconomicsTrade.jsx')).toMatch(/yieldLabelOf\(chainLineShown\(settlement, printedChains\[i\]\)\) === NORMALLY_YIELDS/);
+    expect(src('src/domain/display/supplyShown.js')).toMatch(/export const yieldLabelOf = [^;]*chainYieldRefused\(line\.chain\)/);
   });
 });

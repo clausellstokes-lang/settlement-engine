@@ -51,7 +51,7 @@ export const saysPrinted = (settlement, of) => of && new Map([...of(settlement)]
 const NOTHING_SAID = Object.freeze({ stands: false, rows: /** @type {any[]} */ ([]) });
 const ON_ITS_WAY = Object.freeze({ stands: true, rows: /** @type {any[]} */ ([]) });
 
-/** `Words` prints a line with the page's own links; `selfId`: the speaker, whose own name in its line is no link.
+/** `Words` prints a line, and the name of whom it is about, with the page's own links; `selfId`: the speaker, whose own name in its line is no link.
  * @param {{ rows: import('../../../../domain/display/powerSays.js').SaidRow[], nameShown: (name: string) => string, selfId: string, Words: import('react').ComponentType<{ text: string, selfId: string }> }} props */
 export function PowerSays({ rows, nameShown, selfId, Words }) {
   if (!rows.length) return null;
@@ -61,7 +61,7 @@ export function PowerSays({ rows, nameShown, selfId, Words }) {
       <dl className="lk-power-says__rows">
         {rows.map((row) => (
           <div className="lk-power-says__row" key={`${row.about}:${row.of}`}>
-            <dt className="lk-power-says__of">{saysLabelOf(row, nameShown)}</dt>
+            <dt className="lk-power-says__of"><Words text={saysLabelOf(row, nameShown)} selfId={selfId} /></dt>
             <dd className="lk-power-says__words">{'“'}<Words text={row.text} selfId={selfId} />{'”'}</dd>
           </div>
         ))}

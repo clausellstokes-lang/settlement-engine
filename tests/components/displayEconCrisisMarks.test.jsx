@@ -72,7 +72,8 @@ const NOT = /** @type {const} */ ([
   // line, and a line none of whose houses works goes): the same town, whose circle and closed road stand as before, prints no row of magical
   // trade at all, bare or marked (none of the 200 first besieged towns of the family does); the row the siege does mark there prints instead.
   ['r2s-under_siege-town-2', 'Magical trade revenue', 'Iron and metalwork Curtailed by the siege. Local ore feeds the smithy, so metalwork here does not depend on the trade route.'],
-  ['r2s-plague_onset-thorp-2', 'Toll revenue Tolls taken on the roads that cross here.', 'Toll revenue Curtailed by the outbreak. Tolls taken on the roads that cross here.'],
+  // RE-KEYED 2026-12-25: r2s-plague_onset-thorp-2 -> town-4, and r2r-hamlet-0 below -> r2s-under_siege-town-19: a toll needs somebody to take it since b04432ed7a, so no thorp, hamlet or village of the first 150 takes one; the lowest of the family that shows it
+  ['r2s-plague_onset-town-4', 'Toll revenue Tolls taken on the roads that cross here.', 'Toll revenue Curtailed by the outbreak. Tolls taken on the roads that cross here.'],
   // PINNED 2026-11-18 (LEFT-KEYS K3, the chair's rulings BR11 and BR12): the TRUE claim on the anchor of the retired KEEP row
   // below. Under a siege the town's own ground is curtailed too, and so are the houses that work its material (BR11), so the
   // besieged forge's share prints the siege's mark. Measured on the census: of the 720's 31 besieged towns 15 print the
@@ -84,7 +85,7 @@ const NOT = /** @type {const} */ ([
 /** [seed, the twin true in the state that made the unmarked row false] (red at the base by design) */
 const TWIN = /** @type {const} */ ([
   ...NOT.map(([seed, , instead]) => [seed, instead]),
-  ['r2r-hamlet-0', 'Toll revenue Stopped by the siege.'], // a share the siege closes prints no description: the mark alone
+  ['r2s-under_siege-town-19', 'Toll revenue Stopped by the siege.'], // a share the siege closes prints no description: the mark alone
   ['r2s-under_siege-town-1', 'The descriptions here are of ordinary times. What the siege touches is marked.'],
   ['r2r-town-37', 'The descriptions here are of ordinary times. What the outbreak touches is marked.'],
   ['r2s-famine-hamlet-0', 'The descriptions here are of ordinary times. What the famine touches is marked.'],
