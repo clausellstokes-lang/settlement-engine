@@ -96,6 +96,8 @@ import { canonImports } from '../canonicalAccessors.js';
 import { crisesActOn } from '../../data/crisisServices.js';
 import { serviceKindOf } from '../../data/serviceKinds.js';
 import { hasGoodsAccount } from '../fortune/fortuneLaw.js';
+import { struckLines } from '../supply/goodsTownInputs.js';
+import { GOODS_TABLE } from '../../data/goodsTable.js';
 import { isDigging, lackOfHouse, said, serviceDepends, supplyToldShort, ventureOf } from './supplyLack.js';
 
 /** The crises this leaf reads, in the order a row's mark takes them. @type {ReadonlyArray<string>} */
@@ -562,13 +564,10 @@ export function rowStoppedBy(settlement, kind, row, crises = stoppingCrisesOf(se
 }
 
 const WAR_OR_OUTBREAK = Object.freeze(['wartime', 'plague_onset']);
-/** The lines the maker took off the imports, as they were written there. @param {unknown} settlement @returns {string[]} */
-export function importsTakenOff(settlement) {
-  const { removedImports } = rec(rec(rec(settlement).config).customTradeGoods);
-  return Array.isArray(removedImports) ? removedImports.map(String) : [];
-}
-/** Whether a line of food is among them. @param {unknown} settlement */
-const foodTakenOff = (settlement) => importsTakenOff(settlement).some((label) => /\b(?:grain|flour|bread|ale|malt|livestock|meat|fish)\b/i.test(label));
+/** The wares the maker took off the imports that no line there brings any more. @param {unknown} settlement @returns {string[]} */
+export const importsTakenOff = (settlement) => struckLines(rec(rec(settlement).config), rec(rec(settlement).economicState).primaryImports).flatMap(({ wares, side }) => (side === 'imports' ? wares : []));
+/** Whether food, or the herds it comes of, is among them. @param {unknown} settlement */
+const foodTakenOff = (settlement) => importsTakenOff(settlement).some((ware) => GOODS_TABLE[ware].food || ware === 'livestock');
 
 /** Whether an entry is stored at three times its price for want of a good. @param {unknown} settlement @param {Rec} row */
 function dearForWant(settlement, row) {

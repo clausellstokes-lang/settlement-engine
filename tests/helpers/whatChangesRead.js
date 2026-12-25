@@ -16,6 +16,8 @@ import { tieChoices } from '../../src/domain/townEdit/setTie.js';
 import { quarrelChoices } from '../../src/domain/townEdit/setQuarrel.js';
 import { CARD_KINDS } from '../../src/domain/display/galleryVeil.js';
 import { unityOf } from '../../src/generators/people/unity.js';
+import { rowMarkText } from '../../src/domain/display/supplyShown.js';
+import { institutionHouseLabelShownIn } from '../../src/domain/display/institutionDisplayNameShown.js';
 import { statusCase } from '../../src/domain/display/labelCase.js';
 import { tieKindShown } from '../../src/domain/relationships/cardTies.js';
 import { powerNameWithArticle } from '../../src/data/people/powerSentenceName.js';
@@ -170,6 +172,21 @@ function standFor(s, c) {
 /** A power as a sentence names it, for the names the settlements of this proof hold. @param {string} power */
 const inSentence = (power) => powerNameWithArticle(power);
 
+/** The words an institution's own mark opens with where it lacks a good, and those of one that lacks it no more. */
+const LACKS = /^(?:Stopped for lack of|Short of|No longer (?:stopped for lack of|short of)) /;
+/** What the marks on the cards of the institutions that stand on both sides say of a lack that they did not say, or say no more. @param {any} a @param {any} b @returns {string[]} */
+function lacksBetween(a, b) {
+  const out = new Set();
+  for (const h of list(b.institutions).filter((x) => list(a.institutions).some((o) => o.name === x.name))) {
+    const [was, now] = [a, b].map((s) => rowMarkText(s, 'house', list(s.institutions).find((x) => x.name === h.name)));
+    const lack = (mark) => (mark && LACKS.test(mark) ? mark.replace(/\.$/, '') : null);
+    const name = institutionHouseLabelShownIn(h.name, b) || h.name;
+    if (lack(now) && now !== was) out.add(`${lack(now)}: ${name}`);
+    else if (lack(was) && !now) out.add(`No longer ${was[0].toLowerCase()}${was.slice(1, -1)}: ${name}`);
+  }
+  return [...out].sort();
+}
+
 /** What moved, from the stored fields. @param {any} a @param {any} b */
 export function movedBetween(stood, b) {
   // a power that another size calls otherwise is one power: the earlier record read under the later name
@@ -217,6 +234,7 @@ export function movedBetween(stood, b) {
       const [was, is] = [standFor(a, c).people, standFor(b, c).people];
       return is.flatMap((id, i) => (id && id !== was[i] ? [`${nameOf(id)} now stands for ${inSentence(c.parties[i])} in the conflict over ${words(c.issue).charAt(0).toLowerCase()}${words(c.issue).slice(1)}.`] : []));
     }), ...fights.moved].sort(),
+    lacks: lacksBetween(a, b),
     houses: list(b.institutions).filter((h) => list(a.institutions).some((o) => o.name === h.name) && at(a, h.name) !== at(b, h.name)).map((h) => `from ${at(a, h.name)} to ${at(b, h.name)}`).sort(),
     /** the people whose place in some power moved, and how many places */
     places: ids.map((id) => {
@@ -253,7 +271,8 @@ export function movedAsTold(told, crises = []) {
   }
   return {
     tiesNew: [...of('ties-new')].sort(), tiesEnded: [...of('ties-ended')].sort(), tiesChanged: [...of('ties-changed')].sort(), conflictsChanged: [...of('conflicts-changed')].sort(), conflictsNew: [...of('conflicts-new')].sort(), conflictsEnded: [...of('conflicts-ended')].sort(),
-    houses: of('institutions').map((l) => l.slice(l.lastIndexOf(': ') + 2).replace(/ NPCs?$/, '')).sort(),
+    houses: of('institutions').filter((l) => !LACKS.test(l)).map((l) => l.slice(l.lastIndexOf(': ') + 2).replace(/ NPCs?$/, '')).sort(),
+    lacks: of('institutions').filter((l) => LACKS.test(l)).flatMap((l) => { const at = l.indexOf(': '); const names = l.slice(at + 2); return names.split(names.includes('; ') ? '; ' : ', ').map((name) => `${l.slice(0, at)}: ${name}`); }).sort(),
     places: of('places').map((l) => { const at = l.indexOf(': '); return `${l.slice(0, at)} ${l.slice(at + 2).split('; ').length}`; }).sort(),
     influence: powers.filter((l) => / influence from /.test(l)).map((l) => l.replace(/, now .*$/, '')).sort(),
     unity: powers.filter((l) => /: unity /.test(l)).sort(),

@@ -6,6 +6,7 @@
  * cut off leaves a smuggling house less than a good road does, and more than nothing.
  */
 // RE-KEYED 2026-12-23 (RUN 16; the forge's figures set for the opening): town-10 holds no criminal house and earns nothing in peace; the lowest town of its own dials (n % 4 = 2) that earns in peace is town-2
+// RE-KEYED 2026-12-25: town-2 -> town-6, the next of its dials: the lord of town-2 answers to the guild in peace, and under the siege another heads the hall (the rung rises in 27 of 80 pairs, falls in this one)
 import { describe, expect, it } from 'vitest';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { criminalTakeOf, INCOME_SHARE_SETTINGS, poolCurve, sizeCount } from '../../src/generators/economy/incomeShares.js';
@@ -18,7 +19,7 @@ import { CAPTURE_LADDER } from '../../src/domain/people/hallCapture.js';
 
 const DIALS = [{}, { priorityCriminal: 60, priorityMilitary: 45 }, { priorityCriminal: 78, priorityMilitary: 35 }, { priorityCriminal: 92, priorityMilitary: 25 }];
 /** The places the measure found falling on the base, and two that stood. */
-const PLACES = ['town-30', 'town-39', 'city-20', 'town-2', 'town-16', 'town-11', 'city-23', 'metropolis-7'];
+const PLACES = ['town-30', 'town-39', 'city-20', 'town-6', 'town-16', 'town-11', 'city-23', 'metropolis-7'];
 const forge = (/** @type {string} */ id, /** @type {any} */ extra) => {
   const [tier, n] = id.split('-');
   return /** @type {any} */ (generateSettlementPipeline({ settType: tier, selectedStressesRandom: false, selectedStresses: [], ...DIALS[Number(n) % 4], ...extra }, null, { seed: `siege1-${id}`, customContent: {} }));
