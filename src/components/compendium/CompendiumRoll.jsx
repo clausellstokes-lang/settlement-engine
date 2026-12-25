@@ -145,11 +145,12 @@ export function landingOf(anchor) {
   return row ? row.closest('li, .sg-fields > div') : part;
 }
 
-/** Opens the page at an entry, its text in view. @param {string} anchor */
+/** Opens the page at an entry, its text in view: at once, as every arrival at a part (about/useAboutHashScroll.js). A slow scroll ran on after
+ * a Back pressed in its middle, and the page gone back to lost the reader's place. @param {string} anchor */
 export function landOn(anchor) {
   const el = landingOf(anchor);
   revealFold(el);
-  if (el && typeof el.scrollIntoView === 'function') el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (el && typeof el.scrollIntoView === 'function') el.scrollIntoView({ block: 'start' });
 }
 
 /** The frame's per-section settings for a section rebuilt in this form: its deck. */
