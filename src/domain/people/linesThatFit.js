@@ -230,8 +230,8 @@ const HOOK_ASKS = Object.freeze([
   [/^A business rival has offered|^They can prove that prices|^A new trader keeps|^A competitor has not noticed|^For years their bookkeeper|^A customer who fell sick|^A rival has hired away|^A lender has bought the note on their shop|^A family they put out of business|^For a month a rival|^A hand they took on|old customer's will|^Two of their oldest customers|^The child of a rival|^They were paid in false coin|^They hold a pledge|^The family of a customer|^Their best customer|^A customer paid them|^A regular customer/, (c, f) => hasCustomers(c) && !f.bornToIt(c) && !f.rules(c)],
   // a tower's or a school's strongroom, a front, a punishment
   [/^Someone got past the ward on their vaults/, (c) => /\b(?:tower|academy|college|mages|guild|archmage|chancellor)\b/i.test(`${text(c.title)} ${text(c.institution?.key)}`)],
-  [/^A measurement they have taken|^Each time they measure|^An instrument they built/, (c) => c.title !== 'the scroll scribe'],
-  [/one of their fronts by name/, (c) => isOfWork(c, 'gangs') || isOfWork(c, 'smuggling') || /network|guild's master/.test(text(c.title))],
+  [/^A measurement they have taken|^Each time they measure|^An instrument they built/, (c) => !/^the scroll scribe$/.test(text(c.title))],
+  [/one of their fronts by name/, (c) => isOfWork(c, 'gangs') || isOfWork(c, 'smuggling') || /network|guild.s master/.test(text(c.title))],
   [/^Someone they once punished/, (c, f) => isOfWork(c, 'law') || isOfWork(c, 'gaol') || isOfWork(c, 'ruling') || COMMANDS.test(text(c.title)) || f.rules(c)],
   // an office
   [/judgement they have not yet given|has paid a fine they set|^A mistaken old ruling|^Every side in a quarrel wants them/, (c, f) => (isOfWork(c, 'law') && c.title !== 'the investigator') || isOfWork(c, 'ruling') || f.rules(c)],
@@ -248,11 +248,11 @@ const HOOK_ASKS = Object.freeze([
 /** Those who command people under arms. */
 const COMMANDS = /^the (?:garrison commander|watch commander|watch captain|watch sergeant|castellan|militia captain|company captain|blade captain|warden)$/;
 /** The soldiers' lines that ask no command: an old comrade, a wager, a life saved. */
-const OF_ANY_SOLDIER = /^They've noticed the same group|^An old comrade|^They signed for supplies|^To settle a wager|^They owe their life|^Someone they trained now|^Someone has been drilling men|^One of their best people|^One of their people came back|^Two of their people swear/;
+const OF_ANY_SOLDIER = /^They.ve noticed the same group|^An old comrade|^They signed for supplies|^To settle a wager|^They owe their life|^Someone they trained now|^Someone has been drilling men|^One of their best people|^One of their people came back|^Two of their people swear/;
 /** A hook or a secret that looks back over years, or to last year, in this place: never one who came not long ago, nor the very young. */
-const YEARS_HERE = /\bfor (?:years|decades)\b|\byears (?:ago|past)\b|\bever since\b|\bevery (?:spring|month)\b|\beach (?:year|season)\b|\blast (?:year|winter|season|spring)\b|\bfor (?:a|two|three) years?\b|\ba year ago\b|\beighteen months\b|\boldest customers\b|\bold customer's\b|\bold master\b|\bThis year there was no gift|^A mistaken old ruling|^Half the street bought on credit|^An auditor is coming|^Records lower duties|^Cuts stone beyond|\ba year's takings\b/i;
+const YEARS_HERE = /\bfor (?:years|decades)\b|\byears (?:ago|past)\b|\bever since\b|\bevery (?:spring|month)\b|\beach (?:year|season)\b|\blast (?:year|winter|season|spring)\b|\bfor (?:a|two|three) years?\b|\ba year ago\b|\beighteen months\b|\boldest customers\b|\bold customer.s\b|\bold master\b|\bThis year there was no gift|^A mistaken old ruling|^Half the street bought on credit|^An auditor is coming|^Records lower duties|^Cuts stone beyond|\ba year.s takings\b/i;
 /** Such lines of a life before this place, or of what somebody else has long done: true of a newcomer too. */
-const OF_A_LIFE_BEFORE = /disowned relative|sibling's serious crime|an atrocity|^Took the identity|^Took the money to kill|^Ran from a fight|arrived a decade ago|dead traveller's purse|deep water years ago|to someone who died years ago|someone else's debts|^A debt they paid off|^Someone is running up debts|^After years away|^A colleague who was declared dead|^Their spouse has been|^The only other person alive|^One of their staff|Collects the pensions of veterans/;
+const OF_A_LIFE_BEFORE = /disowned relative|sibling.s serious crime|an atrocity|^Took the identity|^Took the money to kill|^Ran from a fight|arrived a decade ago|dead traveller.s purse|deep water years ago|to someone who died years ago|someone else.s debts|^A debt they paid off|^Someone is running up debts|^After years away|^A colleague who was declared dead|^Their spouse has been|^The only other person alive|^One of their staff|Collects the pensions of veterans/;
 const YEARS_BY_THEN = 24;
 /** Whether a line that looks back over years here can be this person's. @param {string} line @param {Rec} c @param {Facts} f */
 const yearsAllow = (line, c, f) => !YEARS_HERE.test(line) || OF_A_LIFE_BEFORE.test(line) || (!f.isNew(c) && f.aged(c, YEARS_BY_THEN));
