@@ -11,6 +11,7 @@
  *   (4) a players' page prints the word of the record that page is handed.
  */
 import React from 'react';
+import { chainsOnPage } from '../../src/domain/display/chainsOnPage.js';
 import { act } from 'react';
 import { beforeAll, describe, expect, test, vi } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';
@@ -53,7 +54,8 @@ const FACES = {
 const born = (settType, seed) => generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType }), null, { seed, customContent: {} });
 
 /** The words the record's own chains print on its page, and the service economy's cards. */
-const chainWords = (rec) => (rec.economicState?.activeChains || []).map((c) => chainLineShown(rec, c).word).filter(Boolean);
+// RE-KEYED (the economics-true order, E5): the words of the chains a page prints
+const chainWords = (rec) => chainsOnPage(rec).map((c) => chainLineShown(rec, c).word).filter(Boolean);
 const expectedWords = (rec) => counted([...chainWords(rec), ...(rec.economicState?.institutionalServices || []).map((svc) => serviceCardShown(rec, svc).word).filter(Boolean)]);
 /** The text nodes of an element, each its own item, joined by "|" (spans run together in textContent). */
 const nodesText = (el) => {
@@ -187,10 +189,10 @@ describe('(2) EVERY SURFACE PRINTS FOR ONE LINE THE ONE WORD', () => {
   test('the print\'s flow: each line says its state\'s word beside its name, as often as the page has it', () => {
     const faults = [];
     for (const p of pages) {
-      const chains = p.rec.economicState?.activeChains || [];
+      const chains = chainsOnPage(p.rec);
       const text = leaves(SupplyChainFlow({ chains, instNames: [], tier: p.settType, town: p.rec }));
       const got = counted(text.filter((t) => t.startsWith(' \u00b7 ')).map((t) => t.slice(3)).filter((t) => STATE.test(t)));
-      const want = counted(chainWords({ ...p.rec, economicState: { ...p.rec.economicState, activeChains: chains.filter((c) => c && c.status !== 'unexploited') } }));
+      const want = counted(chains.filter((c) => c && c.status !== 'unexploited').map((c) => chainLineShown(p.rec, c).word).filter(Boolean));
       if (got !== want) faults.push(`${p.at}: ${got} / ${want}`);
     }
     expect(faults).toEqual([]);

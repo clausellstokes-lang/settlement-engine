@@ -283,7 +283,7 @@ export function computeActiveChains(institutions = [], resources = [], tier = 'v
       const druidsIdle = magicPriority <= 0 && (needKey === 'food_security' || needKey === 'defense_security');
       // E7: a ware the settlement neither has the ground for nor a stand-in is one that passes through, or nothing. The
       // institutions that TRADE or CARRY it open that trade, and the draw says whether it runs; its makers open none.
-      const wareOfNoGround = Boolean(PASSING_TRADE[chain.id]) && !substituteActive && (!chain.resource || primaryCondition === 'absent');
+      const wareOfNoGround = Boolean(PASSING_TRADE[chain.id]) && !substituteActive && (resourceAvailable || primaryCondition === 'absent');
       const passingHouses = wareOfNoGround ? passingHousesOf(chain.id, insts, tradeRoute) : [];
       const passes = wareOfNoGround && passingTradeDrawn(seed, chain.id, passingHouses.length);
       const workingInsts = processingPatterns.filter(pattern =>
@@ -770,7 +770,7 @@ export function strikeExcludedGood(list, key, val) {
 }
 
 /** Whether a chain of the record is a ware on its way through: a trade the draw opened, on no ground of the settlement's own. @param {any} c */
-const passesOnly = (c) => c.entrepot === true && Boolean(PASSING_TRADE[c.chainId]) && !c.substituteActive && (!c.resource || c.resourceCondition === 'absent');
+const passesOnly = (c) => c.entrepot === true && Boolean(PASSING_TRADE[c.chainId]) && !c.substituteActive && (!c.resourceKey || c.resourceCondition === 'absent');
 /**
  * An export list with every ware that passes through on it, each by its own name with the transit mark, once, after the goods of the place.
  * None under a siege; taxed where the exports are; none the maker excluded before the forging or took off since.

@@ -1330,7 +1330,7 @@ function withPassingWares(list, settlement) {
   const passing = chains.filter((c) => chainStandingOf(c, settlement) === 'passes' && atWork(c)).flatMap((c) => passingWaresShown(c, settlement)).filter(fresh).map((ware) => `${ware} (transit)`);
   // a ware made here of goods brought in, whose trade the draw and the market institutions open, leaves the place as its own
   const made = chains.filter((c) => chainStandingOf(c, settlement) === 'bought' && madeOfGoodsBroughtIn(String(/** @type {{ chainId?: unknown }} */ (c).chainId), settlement) && atWork(c))
-    .flatMap((c) => passingTradeOf(c, settlement)?.wares ?? []).filter(fresh);
+    .flatMap((c) => passingTradeOf(c, settlement)?.wares ?? []).filter((ware) => !everyMakerShortHere(settlement, fold(ware))).filter(fresh);
   return [...list, ...[...made, ...passing].map((ware) => `${ware}${taxed}`)];
 }
 
