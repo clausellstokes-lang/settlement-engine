@@ -425,11 +425,11 @@ export function savedFaceHonorific(face, storedTitle, seed) {
 
 /**
  * THE LORD OF A SMALL PLACE bears no great lord's word: where a culture's word for "the lord" is the one its seats keep for a town
- * (`cultureSeatTitles.js`, '*.crown'), a thorp, a hamlet and a village read that ladder's small word.
+ * (`cultureSeatTitles.js`, '*.crown'), a thorp, a hamlet and a village read that ladder's small word. A Norse place's lord and headman read
+ * "Jarl" at every size: the owner's own choice.
  * @type {Readonly<Record<string, Honorific>>}
  */
 export const LORD_OF_A_SMALL_PLACE = Object.freeze({
-  norse: Object.freeze({ male: 'Höfdingi', female: 'Húsfreyja' }),
   arabic: Object.freeze({ male: 'Sheikh', female: 'Sheikha' }),
   mesoamerican: Object.freeze({ male: 'Tecuhtli', female: 'Cihuatecuhtli' }),
   south_asian: Object.freeze({ male: 'Thākur', female: 'Thakurānī' }),

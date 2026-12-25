@@ -21,8 +21,8 @@ temper of a person whose secret denies it (class 5), with the wants and manners 
    (src/data/people/deedsOfSecrets.js: sells people out, cheats those who pay, robs those in their care), and SECRETS_DENIED_BY_TEMPERAMENT
    refuses kinds. Principled, fair-minded, equitable, conscientious and dependable have rows now. At a birth the temper yields; in a saved
    settlement the secret is said as the next of its list, since what the maker may have typed is the temper.
-6. A great lord's word for the lord of a small place: cured in src/data/faceHonorifics.js. Five peoples read the small word of their own
-   ladder in a thorp, a hamlet or a village. The Norse headman stays a jarl: that word was chosen by hand and tests/data/faceHonorifics.test.js holds it.
+6. A great lord's word for the lord of a small place: cured in src/data/faceHonorifics.js. Four peoples read the small word of their own
+   ladder in a thorp, a hamlet or a village. A Norse lord and headman read Jarl at every size: that word was chosen by hand, and the chair has ruled it stays.
 7. Where a person comes from, against name or post: cured in roots.js. Those who speak for the newcomers came not long ago; one whose name
    tells of another place came, unless they were born to their seat. The draws for years and reason are the same.
 8. A council of the oldest with members who are not: the sentence is the chair's (src/data/governmentGrid.js), and nobody of the Elders is told as
@@ -54,11 +54,6 @@ FORGE-AND-PRINT.md gives a printed settlement its own id now, as the order asks.
    keeps its one way. The wordings are unchanged.
 
 All of round 1 and round 2 is read again after a change: crises laid and taken away, roads, sizes, rulers and one step of every other kind.
-
-## For the chair to weigh
-
-Class 6 gives the lord of a small Norse place the small word of the ladder, as the list asks. An older word chosen by hand says that a Norse place's lord
-and headman read "Jarl" (the test named above). To take the lord's back: the row `norse` of LORD_OF_A_SMALL_PLACE in src/data/faceHonorifics.js.
 
 ## What is next
 

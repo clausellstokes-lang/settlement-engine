@@ -13,7 +13,7 @@ const UPRIGHT = new Set(['incorruptible', 'principled', 'fair-minded', 'equitabl
 const WRONG_DONE = /false weights|under weight|at full price|watered the milk|Waters the ale|Sells word of|Sold the details of|feeding secrets to outsiders|hand over authority|Opens letters for people|pensions of veterans|food meant for the inmates|the fee is the hall's|as seasoned|as costly|feeds the children less/;
 const YEARS_IN_PLACE = /false weights in the shop for years|done so for years|every spring so no one|sold it for years|for years past the indenture|watered the milk for years|bay of their own stock last winter|from every flock each year|^For years their bookkeeper|performed for years|every day for years|paid for years to keep quiet|oldest customers|old master's heir|ruined last year/;
 const COMMAND = /garrison commander|watch commander|watch captain|watch sergeant|castellan|militia captain|company captain|blade captain|warden/;
-const GREAT = new Set(['Jarl', 'Rājā', 'Rānī', 'Emir', 'Emira', 'Tlatoani', 'Daimyō']);
+const GREAT = new Set(['Rājā', 'Rānī', 'Emir', 'Emira', 'Tlatoani', 'Daimyō']);
 const titleOf = (c) => String(c?.institution?.title || c?.title || '');
 
 const OPEN_RIVAL = /new trader keeps undercutting|business rival has offered|rival has matched their prices|rival has hired away|family they put out of business|prices are fixed across the whole market|competitor has not noticed|rival they ruined/;

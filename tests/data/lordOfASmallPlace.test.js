@@ -8,7 +8,7 @@ import { FACE_HONORIFICS_BY_CULTURE, LORD_OF_A_SMALL_PLACE, honorificOfTitle } f
 import { CULTURE_SEAT_TITLES } from '../../src/data/cultureSeatTitles.js';
 
 /** The people of a culture whose words its table of faces speaks. */
-const LADDER = { norse: 'norse', arabic: 'arabic', mesoamerican: 'nahua', south_asian: 'south_asian', east_asian: 'japanese' };
+const LADDER = { arabic: 'arabic', mesoamerican: 'nahua', south_asian: 'south_asian', east_asian: 'japanese' };
 
 describe('the lord of a small place', () => {
   test('each word is the small word of the ladder, and the one it stands for is the word of a town', () => {
@@ -21,8 +21,9 @@ describe('the lord of a small place', () => {
     }
   });
   test('a village reads it, a town does not, and a culture without a row reads as before', () => {
-    expect(honorificOfTitle('the lord', 'male', 'x', { culture: 'norse', tier: 'village' })).toBe('Höfdingi');
-    expect(honorificOfTitle('the lord', 'male', 'x', { culture: 'norse', tier: 'town' })).toBe('Jarl');
+    expect(honorificOfTitle('the lord', 'male', 'x', { culture: 'east_asian', tier: 'village' })).toBe('Ryōshu');
+    expect(honorificOfTitle('the lord', 'male', 'x', { culture: 'east_asian', tier: 'town' })).toBe('Daimyō');
+    for (const tier of ['thorp', 'village', 'city']) expect(honorificOfTitle('the lord', 'male', 'x', { culture: 'norse', tier })).toBe('Jarl'); // the owner's own word, at every size
     expect(honorificOfTitle('the lord', 'female', 'x', { culture: 'arabic', tier: 'hamlet' })).toBe('Sheikha');
     expect(honorificOfTitle('the lord', 'male', 'x', { culture: 'slavic', tier: 'thorp' })).toBe('Boyar');
     expect(honorificOfTitle('the headman', 'male', 'x', { culture: 'norse', tier: 'hamlet' })).toBe('Jarl'); // the owner's own word for a Norse headman
