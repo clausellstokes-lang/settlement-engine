@@ -21,7 +21,10 @@ const [{ generateSettlementPipeline }, { foldSeat }, { DEFAULT_CONFIG }, { print
 const { default: React } = await import('react');
 const { renderToStaticMarkup } = await import('react-dom/server');
 
-const birth = (seed, settType, st = []) => printRecordOf(foldSeat(generateSettlementPipeline({ ...DEFAULT_CONFIG, settType, ...(st.length ? { stressTypes: st, selectedStresses: st, selectedStressesRandom: false } : {}) }, null, { seed, customContent: {} })), { audience: 'owner' });
+// a settlement is born as the Forge button makes it: the laws' payloads once, and the birth's laws round the form's own config
+const { birthConfig, loadGenerationLawPayloads } = await L('src/domain/density/densityCreateBoundary.js');
+await loadGenerationLawPayloads();
+const birth = (seed, settType, st = []) => printRecordOf(foldSeat(generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType, ...(st.length ? { selectedStresses: st, selectedStressesRandom: false } : {}) }), null, { seed, customContent: {} })), { audience: 'owner' });
 const governmentName = (s) => [s.powerStructure?.governmentType, s.powerStructure?.government, s.powerStructure?.governingName].flat().map((x) => (typeof x === 'string' ? x : JSON.stringify(x ?? ''))).join(' | ');
 const plain = (t) => String(t ?? '').replace(/\u2019/g, "'").replace(/\s+/g, ' ');
 const htmlText = (h) => plain(h.replace(/<[^>]+>/g, ' ').replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>'));

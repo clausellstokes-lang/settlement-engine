@@ -171,7 +171,7 @@ function tonightPage(settlement, audience) {
     crisis ? md(`## ${crisis.head}`, esc(crisis.line)) : null,
     urgent ? md(crisis ? '' : null, `## ${urgent.head}`, urgent.tensions.map(tensionLine), urgent.tensions.length && urgent.line ? '' : null, urgent.line ? esc(urgent.line) : null) : null,
     sheet.people.length ? md('', `## ${TONIGHT_COPY.people}`, sheet.people.map(p =>
-      `- **${esc(p.name)}** (${esc(personTagOf(p))})${p.line || p.reason ? ':' : ''}${p.reason ? ` ${esc(reasonLineOf(p))}` : ''}${p.line ? ` ${!printsAsWant(p) ? esc([secretLeadOf(p), p.line].filter(Boolean).join(' ')) : p.sameAs ? `${TONIGHT_COPY.wantsSame} ${esc(p.sameAs)}.` : `${TONIGHT_COPY.wants} ${esc(p.line)}`}` : ''}${more(p)}`)) : null,
+      `- **${esc(p.name)}** (${esc(personTagOf(p))})${p.line || p.reason || moreLinesOf(p).length ? ':' : ''}${p.reason ? ` ${esc(reasonLineOf(p))}` : ''}${p.line ? ` ${!printsAsWant(p) ? esc([secretLeadOf(p), p.line].filter(Boolean).join(' ')) : p.sameAs ? `${TONIGHT_COPY.wantsSame} ${esc(p.sameAs)}.` : `${TONIGHT_COPY.wants} ${esc(p.line)}`}` : ''}${more(p)}`)) : null,
     sheet.facts.length ? md('', `## ${TONIGHT_COPY.facts}`, sheet.facts.map(f => `- **${esc(f.label)}**: ${esc(f.text)}`)) : null,
     sheet.hooks.length ? md('', `## ${TONIGHT_COPY.hooks}`, sheet.hooks.map(hookLine)) : null,
   ) || null;

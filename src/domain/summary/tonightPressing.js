@@ -63,7 +63,6 @@ export const TONIGHT_REASONS = Object.freeze({
   leads: 'Leads {x}, one side in {it}.',
   belongs: 'Belongs to {x}, one side in {it}.',
   stands: 'Stands with {x}, one side in {it}.',
-  named: 'Is named above.',
   keeper: 'Is hiding something about {it}.',
   want: 'Has plans that involve {x}.',
   life: 'Has hopes that involve {x}.',
@@ -270,6 +269,33 @@ export function namedPeopleOf(settlement, people) {
   const said = clean(recordOf(settlement).pressureSentence);
   const names = namesOf(settlement);
   return people.filter((row) => namedIn(said, { kind: 'person', forms: [clean(row.npc.name)], said: '' }, names, true));
+}
+
+/**
+ * The tie of each of these people to another of them, else to one who stands on the page: the tie's own sentence, once; the
+ * second of a pair says whom they are tied to. '' where the record holds no tie between them.
+ * @param {unknown} settlement @param {PersonRow[]} named @param {PersonRow[]} standing @returns {Map<PersonRow, { reason: string, tie: string }>}
+ */
+export function namedTiesOf(settlement, named, standing) {
+  const ties = listOf(recordOf(settlement).relationships).map(recordOf);
+  const names = namesOf(settlement);
+  /** @type {Map<PersonRow, { reason: string, tie: string }>} */
+  const out = new Map();
+  const said = new Set();
+  for (const row of named) {
+    for (const other of [...named, ...standing]) {
+      if (other.npc === row.npc) continue;
+      const anchor = personAnchorsOf(settlement, other)[0];
+      const words = tieWordsOf(settlement, ties, row.npc, anchor, [{ row: other }]);
+      if (!words) continue;
+      const own = said.has(words) ? '' : words;
+      said.add(words);
+      const reason = own ? tieReasonOf(row.npc, 'tie', anchor, own, names) : reasonOf('tie', { x: anchor.said });
+      out.set(row, { reason, tie: own && reason !== withStop(own) ? own : '' });
+      break;
+    }
+  }
+  return out;
 }
 
 /** @typedef {'want' | 'secret' | 'life' | 'tie' | 'hook'} TieKind */

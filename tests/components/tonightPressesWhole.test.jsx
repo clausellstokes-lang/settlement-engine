@@ -15,6 +15,7 @@ vi.mock('../../src/store/index.js', () => {
 });
 
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { foldSeat } from '../../src/domain/openSettlement.js';
 import { printRecordOf } from '../../src/domain/display/printRecord.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
@@ -37,9 +38,10 @@ function deepText(node, out = []) {
 const plain = (t) => String(t).replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]|&quot;/g, '"').replace(/\\([\\`*_{}[\]()#+\-.!|>~])/g, '$1').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ');
 const CASES = [['thorp'], ['hamlet'], ['village'], ['town'], ['city'], ['metropolis'], ['town', ['famine']], ['metropolis', ['under_siege', 'plague_onset']]];
 const ROWS = [];
-beforeAll(() => {
+beforeAll(async () => {
+  await loadGenerationLawPayloads(); // every settlement is born as the Forge button makes it
   CASES.forEach(([settType, st], i) => {
-    const s = printRecordOf(foldSeat(generateSettlementPipeline({ ...DEFAULT_CONFIG, settType, ...(st ? { stressTypes: st, selectedStresses: st, selectedStressesRandom: false } : {}) }, null, { seed: `tonight-whole-${i}`, customContent: {} })), { audience: 'owner' });
+    const s = printRecordOf(foldSeat(generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType, ...(st ? { selectedStresses: st, selectedStressesRandom: false } : {}) }), null, { seed: `tonight-whole-${i}`, customContent: {} })), { audience: 'owner' });
     const overview = plain(render(<OverviewTab settlement={s} publicDossier={false} playerView={false} />).container.textContent); cleanup();
     ROWS.push({ s, overview, sheet: composeTonightSheet(s, { audience: 'owner' }), vm: buildViewModel({ settlement: s }) });
   });
@@ -78,7 +80,7 @@ describe('Tonight says what the Overview says', () => {
     for (const { s, sheet, vm } of ROWS) {
       const table = plain(render(<TableView settlement={s} onClose={() => {}} />).container.querySelector('[data-tonight-sheet]').textContent); cleanup();
       for (const page of [pdfOf(s, vm, undefined), pdfOf(s, vm, 'players'), table]) {
-        for (const p of sheet.people) expect(page).not.toContain(plain(p.reason));
+        for (const p of sheet.people.filter((x) => x.reason)) expect(page).not.toContain(plain(p.reason));
         for (const t of sheet.tensions) expect(page).not.toContain(`${TONIGHT_COPY.sides}: ${plain(t.sides.join(' · '))}`);
         expect(page).not.toContain(TONIGHT_COPY.safety);
         expect(page).toContain(plain(composeTonightSheet(s).opening));
