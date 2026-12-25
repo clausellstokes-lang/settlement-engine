@@ -47,12 +47,13 @@ const cultureWordsOf = (line, settlement, audience, sets = DESC_CHURCH_TWIN_SETS
   const id = twinIdentityOf(line);
   if (id === null) return line;
   if (houseLineHeld(id, line, /** @type {never} */ (settlement))) return line;
-  if (audience === 'reader') return twinPresumingNothing(id) ?? line;
+  const noun = tierNounFor(/** @type {never} */ (/** @type {{ tier?: unknown }} */ (settlement).tier));
+  if (audience === 'reader') { const twin = twinPresumingNothing(id); return typeof twin === 'string' ? speakTierNoun(twin, noun) : line; }
   const shown = resolveSibling(id, sets, {
     facts: () => factsOf(/** @type {never} */ (settlement)),
     poolId: 'institutionDescChurchTwins:DESC_CHURCH_TWIN_SETS', surface: 'institutions', drawKind: 'H',
   });
-  return typeof shown === 'string' && shown !== id ? inWorshipWords(speakTierNoun(shown, tierNounFor(/** @type {never} */ (/** @type {{ tier?: unknown }} */ (settlement).tier))), /** @type {never} */ (settlement)) : line;
+  return typeof shown === 'string' && shown !== id ? inWorshipWords(speakTierNoun(shown, noun), /** @type {never} */ (settlement)) : line;
 };
 
 /**
@@ -80,6 +81,7 @@ export function institutionDescShown(inst, settlement, options = {}) {
   const noun = tierNounFor(/** @type {never} */ (settlement.tier)) ?? '';
   const line0 = asThePoolsSpell(own), set = indexOf(DESC_VARIANT_SIBLINGS, noun).get(line0); // THE POOLS' SPELLING: a line stored in the older spelling is the same line
   if (!set) { // SPELLING 3 (B): the one spelling printed for a line the tables know; a custom house's words print as stored
+    if (ofItsMaker(inst) && !isKnownDescLine(own, noun)) return own;
     const line = churchLineShown(cultureWordsOf(isKnownDescLine(own, noun) ? line0 : own, settlement, audience), /** @type {never} */ (settlement)); // SOUTH ASIAN BUILD 1, U1
     return isKnownDescLine(own, noun) ? asOffered(descPrintedBritish(line, noun), /** @type {{ name?: unknown } | null} */ (inst)) : line;
   }
@@ -89,6 +91,9 @@ export function institutionDescShown(inst, settlement, options = {}) {
     () => factsOf(/** @type {never} */ (audience === 'reader' ? traditionFloorOf(settlement) : settlement)));
   return descPrintedBritish(churchLineShown(cultureWordsOf(typeof shown === 'string' ? shown.trim() : line0, settlement, audience), /** @type {never} */ (settlement)), noun); // SOUTH ASIAN BUILD 1, U1; SPELLING 3 (B), printed British
 }
+
+/** Is this a house of the maker's own making? @param {unknown} inst @returns {boolean} */
+const ofItsMaker = (inst) => { const h = /** @type {{ source?: unknown, isCustom?: unknown, custom?: unknown } | null} */ (inst); return h?.source === 'custom' || h?.isCustom === true || h?.custom === true; };
 
 /** The three lines' words for letting an animal out. */
 const LETS_ANIMALS = / Rents animals to travellers and merchants with a load to carry\.$|, and hires them out to travellers and merchants who need something to carry a load down the road(?=\.$)| A traveller or a merchant can rent one for the road\.$/;

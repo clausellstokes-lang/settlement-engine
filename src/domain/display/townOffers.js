@@ -315,7 +315,8 @@ function cultureWordsOfServices(services, record) {
     let moved = false;
     const out = list.map((row) => {
       if (!row || typeof row !== 'object') return row;
-      const r = /** @type {{ name?: unknown, desc?: unknown }} */ (row);
+      const r = /** @type {{ name?: unknown, desc?: unknown, custom?: unknown, source?: unknown }} */ (row);
+      if (r.custom === true || r.source === 'custom') return row; // a service of the maker's own making is printed as its maker wrote it
       const name = churchLineShown(r.name, /** @type {never} */ (record)); const desc = churchLineShown(r.desc, /** @type {never} */ (record));
       if (name === r.name && desc === r.desc) return row;
       moved = true;

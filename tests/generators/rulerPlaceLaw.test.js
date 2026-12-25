@@ -50,12 +50,13 @@ describe('the law of the ruler\'s place on the settled record', () => {
       expect(body.indexOf(step)).toBeLessThan(call);
     }
     // the chair's ruling of 15:34 UTC, point 4 (d): BEFORE the tail's readers of the relation rows
-    expect(body.indexOf('withConflictRelations(')).toBeGreaterThan(call);
+    // RE-AIMED 2026-12-25: the relation rows are read by powersAtTheEnd, which calls withConflictRelations or lays the ties of today (tiesToday.js; 1eff59dd96)
+    expect(body.indexOf('powersAtTheEnd(')).toBeGreaterThan(call);
     // after the call the powers are written once more, by the relation rows alone; no share is written
     const after = body.slice(body.lastIndexOf('\n', call), body.indexOf('return finalCtx.settlement;'));
     expect(after.split('powerStructure =').length - 1).toBe(1);
     expect(after).toMatch(/finalCtx\.settlement = settleRulerPlace\(/);
-    expect(after).toMatch(/powerStructure = withConflictRelations\(/);
+    expect(after).toMatch(/powerStructure = powersAtTheEnd\(/);
     expect(after).not.toMatch(/\.power\s*=|factions\s*=/); // anchored: the same slice is found to hold the two writes on the lines above
   });
 });

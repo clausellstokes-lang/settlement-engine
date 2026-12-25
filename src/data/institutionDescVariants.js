@@ -758,7 +758,7 @@ const PAIRS = [
   ],
   [
     "A loose council of leading citizens sees to the town's common business. It answers to no one in particular, but the work gets done.",
-    "The town's notables gather, unelected, and settle its common business by consensus. They are steady at it.",
+    "The town's notables gather, unelected, and settle its common business by consensus.",
   ],
   [
     "The town's leadership, whether elected or named to office.",

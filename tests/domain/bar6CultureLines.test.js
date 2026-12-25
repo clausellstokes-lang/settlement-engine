@@ -115,7 +115,8 @@ describe('BAR6-CULTURE: positive controls (the wide read\'s real rows, built as 
 
   test('6d-court (C161931): the visible-governance line declares the court the record keeps', () => {
     const pool = DS_GEN_17.pools.ADMINISTERED;
-    const hall = pool.find((v) => /hall of justice/.test(v.text));
+    // RE-AIMED 2026-12-25 (slips-place, 36d644362e: one court or several, so no line names a hall of justice): the pool's line that claims a court of the town's own
+    const hall = pool.find((v) => /keeps its own court/.test(v.text));
     expect(COURT_CLAIM.test(filled(hall, { settlement: 'The town' })), 'POSITIVE CONTROL: the line claims a court').toBe(true);
     expect(hall.marks, 'and declares it').toEqual(expect.arrayContaining(['court sits', 'prison']));
     expect(pool.some((v) => (v.marks || []).includes('no court sits')), 'a gaol without a court has a line of its own').toBe(true);

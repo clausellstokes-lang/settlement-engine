@@ -1,6 +1,6 @@
 import { withConflictRelations } from './factionDynamics.js'; import { powersAtTheEnd } from './power/tiesToday.js'; import { wordsAtFinalShares } from './density/applyDensityLaw.js'; import { settleInsurgencyToRecord } from './stressNarrative.js'; import { settleSeatWhyToRecord } from '../domain/seat/whyThisGovernment.js'; // P19; the powers' words after the last move of a share
 import { settleArcaneToPractitioners, settleClergyToFinalRoster } from './power/claimStanding.js'; // TAIL-POWERS-B-4 P31 (1); TAIL-CONTENT-CLOSE-1
-import { settleConstraintsToRecord } from './npcStructure.js'; import { settleTroubleHooksToRecord } from './history/troubleHooksOf.js'; import { mintedLordsAtStanding } from './people/castPowers.js'; import { settleSeatHolderToRecord } from './power/factionStanding.js'; // SEAT-10 U6 (E65): the final-record pass
+import { settleCardPlacesToRecord, settleConstraintsToRecord } from './npcStructure.js'; import { settleTroubleHooksToRecord } from './history/troubleHooksOf.js'; import { mintedLordsAtStanding } from './people/castPowers.js'; import { settleSeatHolderToRecord } from './power/factionStanding.js'; // SEAT-10 U6 (E65): the final-record pass
 import { settleStandingToRoster, standingForceOf, standingRosterOf } from './power/rosterText.js'; import { settleCrisisMoves } from './power/crisisBonds.js';
 import { seatPassingWares } from './computeActiveChains.js';
 import { weighedProsperityOf, weighFinalRecord, withoutForcedToggles } from './weightPass.js'; // TOWN WEIGHT 2: the rule of weight on the final record
@@ -233,7 +233,7 @@ export function generateSettlementPipeline(config = {}, importedNeighbour = null
   const conflictBefore = finalCtx.settlement?.powerStructure?.recentConflict;
   if (finalCtx.settlement?.powerStructure) finalCtx.settlement.powerStructure = powersAtTheEnd(finalCtx.settlement, { held: Object.hasOwn(/** @type {{ pins?: Record<string, unknown> }} */ (options).pins ?? {}, 'powerStructure') }); // and the grid's law: every tie, the word for stability and the levy's sentence on the finished record (power/tiesToday.js)
   if (conflictBefore && finalCtx.settlement.pressureSentence === conflictBefore) finalCtx.settlement.pressureSentence = finalCtx.settlement.powerStructure.recentConflict; // a pressure line that is the recent conflict follows it
-  settleCastsToRecord(finalCtx.settlement); if (!Object.hasOwn(/** @type {{ pins?: Record<string, unknown> }} */ (options).pins ?? {}, 'npcs')) layCrisisWants(finalCtx.settlement); // who a crisis touches, and that crisis in what they want, on the finished record
+  settleCastsToRecord(finalCtx.settlement); if (!Object.hasOwn(/** @type {{ pins?: Record<string, unknown> }} */ (options).pins ?? {}, 'npcs')) { layCrisisWants(finalCtx.settlement); settleCardPlacesToRecord(finalCtx.settlement); } // who a crisis touches, and that crisis in what they want, on the finished record
   settlePriceLines(finalCtx.settlement); // the stored sentences that state a price, on the stored prices; after the prices are worked
   seatPassingWares(finalCtx.settlement?.economicState, finalCtx.settlement?.config, finalCtx.goodsToggles); // what passes through, last of all: nothing counts it, and the maker can take it off
   if (typeof options.onComplete === 'function') {
@@ -669,7 +669,8 @@ export function regenNPCsPipeline(settlement, handedConfig, options = {}) {
     // own seam and ONE writer (narrativeGenerator.js :: withHallCapture → hallCapture.js :: writeHallCapture), from the
     // RECORD's power structure, re-reading the writer's own birth seed (`rederive`) — draw-free, so it moves no draw.
     const anew = { ...settlement, config, npcs: goaledRoster }; titleAsHeld(anew); const hallStructure = withHallCapture(anew, goaledRoster, { rederive: true });
-    const powerStructure = hallStructure ? withConflictRelations(hallStructure, drawnQuarrels) : hallStructure;
+    const united = hallStructure ? layUnity({ ...withoutUnity({ ...settlement, powerStructure: hallStructure }), npcs: goaledRoster, relationships: finalRelationships, ...(view.townPlaces ? { townPlaces: view.townPlaces } : {}) }) : null; if (united) wordsAtFinalShares(united); // the powers' figures by the unity of these people, not of those who are gone
+    const powerStructure = united ? withConflictRelations(united.powerStructure, drawnQuarrels) : hallStructure;
     /* SAMPLE CURES S6: the prominent tie is dealt anew among the people who stand, on a child stream of its own as at a birth; a phrase the maker wrote stays theirs */ const dealtTie = onStream(getActiveRng().fork('prominent-relationship'), () => genRelNarrative({ ...settlement, config, npcs: goaledRoster, relationships: finalRelationships })) ?? null; const ownPhrase = /** @type {any} */ (settlement)._userEdits?.['prominentRelationship.phrasing']; const prominentRelationship = ownPhrase && 'value' in ownPhrase ? { ...dealtTie, phrasing: ownPhrase.value } : dealtTie;
     // the record's trace keeps every other step's run; the subject's run is the regeneration's (re-stamped on the
     // trace's own clock, ts = position). Dormant: a record with no allegiance before or after carries no new key.
@@ -685,7 +686,7 @@ export function regenNPCsPipeline(settlement, handedConfig, options = {}) {
       npcs: wanting.npcs,
       relationships: finalRelationships, prominentRelationship,
       conflicts,
-      ...(view.townPlaces || _gone ? { townPlaces: view.townPlaces ?? {} } : {}),
+      ...((united ?? view).townPlaces || _gone ? { townPlaces: (united ?? view).townPlaces ?? {} } : {}),
       // the derived hall, returned so the record holds what a full generation of this cast holds (absent on a record
       // with no power structure, so its parts keep the key set they always had). FIX-SECTION-REGEN cause 2: the
       // conflicts are DUAL-WRITTEN as assembly writes them (steps/assembleSettlement.js, GS-2's seam fix), so the
@@ -808,3 +809,4 @@ import { settleCastToFinalShares } from '../domain/crisis/castAtFinalShares.js';
 import { layCrisisWants } from './people/crisisWants.js'; // what a crisis's people want because of it
 import { settlePriceLines } from './settlePriceLines.js'; // the sentences that state a price; at the end, so no cited line moves
 export const dealTroubleHooks = settleTroubleHooksToRecord; // a changed place deals a trouble's hooks again (domain/townEdit/houseWorking.js)
+import { layUnity, withoutUnity } from './people/unity.js'; // a power's figure by the unity of its people, laid again where the people are

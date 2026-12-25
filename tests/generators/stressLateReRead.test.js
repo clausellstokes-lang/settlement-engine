@@ -67,13 +67,14 @@ const PLAIN = 'Some in {name} have stopped obeying the government. They pay no t
 // rule: RIVAL r2r-metropolis-26 -> r2r-metropolis-51, NEVER r2r-metropolis-51 -> r2r-metropolis-26
 // 2026-12-23 (the summary is read once more on the finished record, `stressNarrative.js :: settleInsurgencyToRecord`): r2s-insurgency-metropolis-5 comes
 // over from NEVER; its rival of standing was there at the end all along, and only the reading before the last shares missed it
-const RIVAL = ['r2r-thorp-60','r2s-insurgency-village-1', 'r2s-insurgency-city-2', 'r2r-metropolis-51', 'r2s-insurgency-metropolis-5'];
+// RE-KEYED 2026-12-25, the lowest of each family again: RIVAL r2s-insurgency-metropolis-5 -> 0, NEVER r2r-metropolis-26 -> 62 and r2s-insurgency-metropolis-2 -> 5 (5 7 16 20 of 40)
+const RIVAL = ['r2r-thorp-60','r2s-insurgency-village-1', 'r2s-insurgency-city-2', 'r2r-metropolis-51', 'r2s-insurgency-metropolis-0'];
 /** No rival of standing at the end, though the roster held one when the summary was first rendered (lost in the resize). */
 const LOST_IN_RESIZE = ['r2r-thorp-142', 'r2r-thorp-29', 'r2r-thorp-52', 'r2s-insurgency-thorp-0', 'r2s-insurgency-thorp-1', 'r2s-insurgency-thorp-2', 'r2s-insurgency-hamlet-0', 'r2s-insurgency-hamlet-1', 'r2s-insurgency-hamlet-2', 'r2s-insurgency-hamlet-3'];
 /** No rival of standing at any point. */
 // ENGINE-CURE 19 (the chair's ruling of 00:52 UTC, 2026-12-14): was r2s-insurgency-metropolis-1, whose premise was the stale word; the first r2s-insurgency-metropolis to hold it now
 // 2026-12-23: r2s-insurgency-metropolis-5 -> 2, the lowest of the family (2 7 11 13 18 20 of 60) with no rival at the end
-const NEVER = ['r2r-metropolis-26', 'r2s-insurgency-metropolis-2'];
+const NEVER = ['r2r-metropolis-62', 'r2s-insurgency-metropolis-5'];
 /** monster_pressure: a defence that exists keeps "built for quieter times"; none takes the twin. */
 const DEFENDED = ['r2r-hamlet-10', 'r2s-monster_pressure-thorp-2', 'r2s-monster_pressure-metropolis-3'];
 const UNDEFENDED = ['r2r-thorp-5', 'r2s-monster_pressure-village-3'];

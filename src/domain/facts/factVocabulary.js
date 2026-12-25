@@ -274,6 +274,7 @@ export const ROUTE_WORDS = Object.freeze(['road', 'river', 'port', 'crossroads',
  * @property {ReadonlyArray<unknown>} [exports] @property {string|null} [culture] @property {string} [crime]
  * @property {string} [lawBand] BAR5-SAFETY: `lawBand.js :: lawBandOf`
  * @property {boolean} [growsMoreThanEats] BAR6-DEFDESK: `growsMoreThanEats.js`
+ * @property {boolean} [foodBroughtIn] `foodBroughtIn.js :: foodBroughtInOf`
  * @property {boolean} [monsterFrontier] BAR6-DEFDESK: `monsterFrontier.js`
  * @property {boolean} [crimeWave] BAR6-CRIME: `lawBand.js :: crimeWaveStands`
  * @property {boolean} [rivalRings] BAR7-DESKS: `rivalRings.js :: rivalRingsStand`
@@ -677,6 +678,8 @@ export const FACT_DIMENSIONS = Object.freeze({
   // the town grows more than it eats (`growsMoreThanEats.js`, the food record's flag the Economics tab prints). "An ordinary year
   // leaves nothing over" presumes its absence; the printed band does not carry it (such towns print Secure).
   'food surplus': dim({ shape: 'presence', home: 'growsMoreThanEats', reader: (/** @type {FactsLike} */ f) => bool(f.growsMoreThanEats) }),
+  // food comes from outside (`foodBroughtIn.js`, the food record's own pounds): a line that says food is bought or carted in needs it
+  'food brought in': dim({ shape: 'presence', home: 'foodBroughtIn', oldLineStands: true, reader: (/** @type {FactsLike} */ f) => bool(f.foodBroughtIn) }),
   // CLOSE-7 THE MIRROR (the chair's RULING-R24 R24d of 2026-11-24; vetoable by the owner, on the veto list as new vocabulary),
   // beside `food`: the place's OWN production band, the food capacity as the capacity model writes it (production against need,
   // imports not counted; `foodProduction.js`), read off the capacity profile handed as the context (`ctx.capacities`: the

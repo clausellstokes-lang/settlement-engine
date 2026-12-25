@@ -266,11 +266,13 @@ export function defenceRoleGate(settlement) {
  * The stores words' one home for a HELD granary (the rung-2 window, the chair's ruling on F13
  * FAMINE-STORES): under an active famine a granary still holding six months or more is held
  * shut (`foodBalance.js :: deriveFoodRecord`, `foodRecord.storesHeld`). The Economy row
- * (`tonightSheet.js :: foodStoresWords`, "Stores: a granary of N months that the hall will not
- * open.") and the Food endurance line (`defenseDisplay.js :: foodEnduranceLine`) speak this
- * one clause.
+ * (`foodStoresWords.js :: foodStoresWords`, "Stores: N months of grain, kept back by the hall.")
+ * and the Food endurance line (`defenseDisplay.js :: foodEnduranceLine`, "..., but the hall will
+ * not give it out.") say it of the grain, each in its own sentence's form.
  */
-export const HELD_STORES_WORDS = 'the hall will not open';
+export const HELD_STORES_WORDS = 'kept back by the hall';
+/** The same fact at the end of the Food endurance line. */
+export const HELD_GRAIN_WORDS = 'the hall will not give it out';
 
 /**
  * @typedef {object} FoodEndurance

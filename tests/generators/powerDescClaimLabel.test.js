@@ -43,7 +43,7 @@ describe('COHERENCE-POWERS-8 · the claim read against the label', () => {
     settleClaimsToLabel(f, 'village');
     expect(f[0].desc).toBe('The local clergy serve a real pastoral role; their moral authority has limited political reach but is genuinely respected. Behind the ruler.');
     expect(f[1].desc).toBe('Magical practitioners are consulted but not formally empowered. Their influence is advisory, transactional, and quietly resented.');
-    expect(f[2].desc).toBe('A local protection operation tolerated because the alternative is open conflict with people who know the terrain better.');
+    expect(f[2].desc).toBe('A local protection operation; its people know the ground better than anyone sent after them.'); // SLIPS POWER 2026-12-25: not tolerated beside a tie that hunts it
     expect(f[3].desc).toBe('Dominant commercial class; their capital and networks give them leverage even formal institutions must respect.');
   });
   it('rw3-city-infiltrated-1 (#639): Religious Authorities, Minor, no longer "hold direct temporal power"', async () => {

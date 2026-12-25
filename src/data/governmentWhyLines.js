@@ -104,8 +104,9 @@ export const REASON_SPEAKS_FOR = Object.freeze({
 export const REASON_LINES = Object.freeze({
   far_ahead: 'there is no one they must share power with',
   near_equal: '{rival} {are} nearly as strong',
-  near_equal_over: 'a power that strong cannot be left out',
+  near_equal_over: '{rival} {are} too strong to ignore',
   many_small: 'no power here is much stronger than the rest',
+  many_small_over: 'no power here is strong enough to rule alone',
   walls: '{wall} {need} one commander',
   walls_garrison: '{wall} and the garrison need one commander',
   garrison: 'the garrison takes its orders from one person',

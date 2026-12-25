@@ -21,8 +21,11 @@
  * its own, so a hidden power is neither counted nor named).
  */
 import { powerNameWithArticle } from '../../data/people/powerSentenceName.js';
+import { sharesOf } from '../seat/seatState.js';
 import { cardPowerParts, powersOf, powerNameOf, powerNamesOf, powerOrderOf } from '../people/cardPowers.js';
 
+/** From this part of the seat's share a power is told as near it (`generators/factionDynamics.js`, the tie "about as strong as"). */
+const NEAR_THE_SEAT = 0.85;
 /** The ordinal words of the three strongest places. */
 const ORDINAL = Object.freeze(/** @type {Record<number, string>} */ ({ 1: '', 2: 'second ', 3: 'third ' }));
 
@@ -47,6 +50,9 @@ export function powerWeightHere(settlement, powerName) {
   }
   const joint = tie ? 'joint ' : '';
   if (above < 3) return `the ${joint}${ORDINAL[above + 1]}strongest power here`;
+  // the Power page calls a power within a fifth of the ruler's strength about as strong: the card says no less of it (SLIPS POWER)
+  const { seat } = sharesOf(settlement);
+  if (seat && seat.name !== me.name && me.v >= seat.share * NEAR_THE_SEAT) return 'close to the ruling power in strength';
   if (below === 0) return `the ${joint}weakest power here`;
   return 'one of the lesser powers here';
 }

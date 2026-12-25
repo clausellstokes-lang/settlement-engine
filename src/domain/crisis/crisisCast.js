@@ -25,7 +25,7 @@
  * Pure: no store, no React, no I/O, no rng.
  */
 
-import { STRESSOR_CATALOG } from '../worldPulse/stressorsCore.js';
+import { STRESSOR_CATALOG } from '../worldPulse/stressorsCore.js'; import { waverersApartFrom } from './castApart.js';
 import { GEN_TO_PULSE_TYPE } from '../stressorPicker.js';
 import { factionArchetype, FACTION_ARCHETYPES } from '../factionArchetypes.js';
 import { governingFactionOf } from '../rulingPower.js';
@@ -122,7 +122,7 @@ export const CONTRADICTORY_ROLE_PAIRS = Object.freeze(/** @type {Array<readonly 
   Object.freeze(/** @type {const} */ (['instigator', 'target'])),
   Object.freeze(/** @type {const} */ (['defender', 'collaborator'])),
   Object.freeze(/** @type {const} */ (['profiteer', 'brunt'])),
-  Object.freeze(/** @type {const} */ (['scapegoat', 'instigator'])),
+  Object.freeze(/** @type {const} */ (['scapegoat', 'instigator'])), Object.freeze(/** @type {const} */ (['waverer', 'instigator'])), // who stirs the crisis is not still undecided about it
 ]));
 
 /** The roles a crisis of each nature must try to fill (external varies by kind; see below). */
@@ -210,7 +210,7 @@ export const CAST_REASONS = Object.freeze({
   // R2-CODE-B item 4 (the cold list REVIEW-W2A-3 #855: "Zuma Kanil · a merchant" for the master smith):
   // "a merchant" is said of the person, so only of one whose own role is trade (TRADE_ROLE); any other
   // member of the merchant power is named by the power, not by a trade the record does not give them.
-  treaterMerchantMember: "a member of the merchants' power, with the seat itself in dispute",
+  treaterMerchantMember: 'a member of a power that lives by trade, with the seat itself in dispute', // the crafts are counted with the trade, and are no merchants
   treaterSeat: 'holds the seat',
   collaboratorCorrupt: 'corrupt, with ties to the underworld',
   collaboratorAmbition: 'the most ambitious of a power that gains',
@@ -1269,7 +1269,7 @@ export function deriveCrisisCast(settlement, entries, seed, options = {}) {
       else if (role === 'profiteer') row = take('profiteer', exploiterCandidates(settlement, stakes, 'profiteer'));
       else if (role === 'scapegoat') row = take('scapegoat', scapegoatCandidates(settlement, stakes, leverRow));
       else if (role === 'collaborator') row = take('collaborator', collaboratorCandidates(settlement, stakes), linkedRow('collaboratorFromExploiter'));
-      else row = take('waverer', wavererCandidates(settlement, stakes));
+      else row = take('waverer', waverersApartFrom(roles.find((r) => r.role === 'instigator'), wavererCandidates(settlement, stakes), factionsOf(settlement).map((f) => ({ name: factionName(f), members: membersOf(settlement, factionName(f)).map((n) => npcRow(n, 'waverer', '')) }))));
       if (row && role in caps) capUsed[role] = (capUsed[role] || 0) + 1;
     }
 

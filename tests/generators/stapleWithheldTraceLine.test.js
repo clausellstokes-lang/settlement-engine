@@ -47,7 +47,10 @@ describe('a withheld Bakers row leaves its line, the roster step\'s and the casc
     ['r2r-town-36', 'assembleInstitutions', 'This town lives on maize, which it grinds at home.'],
     ['r2r-city-9', 'assembleInstitutions', 'This city lives on rice, and bakes little bread.'],
     ['r2s-occupied-city-3', 'cascadePass', 'This city lives on maize, which it grinds at home.'],
-    ['r2s-politically_fractured-city-3', 'cascadePass', 'This city lives on rice, and bakes little bread.'],
+    // RE-AIMED 2026-12-25: this city's Bakers are drawn by the roster step now. No place that eats rice has its Bakers from the cascade in several thousand births (its mills
+    // stand, so little calls for them), so the cascade's second witness is plague_onset-city-3; the rice sentence is read at the roster step, twice
+    ['r2s-politically_fractured-city-3', 'assembleInstitutions', 'This city lives on rice, and bakes little bread.'],
+    ['r2s-plague_onset-city-3', 'cascadePass', 'This city lives on maize, which it grinds at home.'],
   ])('%s', (seed, step, sentence) => {
     const s = birth(seed);
     expect(s.institutions.some((i) => i.name === 'Bakers (5-15)')).toBe(false);

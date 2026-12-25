@@ -329,7 +329,8 @@ describe('F3: every member of the guard has a live subject in arm 2', () => {
     'a rolled resource with an access law': (s) => s.config?.nearbyResourcesRandom !== false && (s.resourceAnalysis?.availableResources || []).includes('crossroads_position'),
     'an active chain on a resource with an access law': (s) => (s.economicState?.activeChains || []).some((c) => c.resourceKey === 'crossroads_position'),
     'a hook naming war': (s) => (s.economicViability?.plotHooks || []).some((h) => /\b(?:war|armies|siege)\b/i.test(String(h?.hook || ''))),
-    'a peacetime iron hook': (s) => (s.economicViability?.plotHooks || []).some((h) => /iron road|metal dear|iron merchants/i.test(String(h?.hook || ''))),
+    // RE-AIMED 2026-12-25: the events in the words that print now, the late carts among them (outlookHookSiblings.js; said on the stored prices, b6e5e3277d)
+    'a peacetime iron hook': (s) => (s.economicViability?.plotHooks || []).some((h) => /iron road|iron carts|Iron costs at least double/i.test(String(h?.hook || ''))),
     'a hook naming a material': (s) => (s.economicViability?.plotHooks || []).some((h) => /\b(?:iron|metal|timber)\b/i.test(String(h?.hook || ''))),
     'an income line naming a local resource': (s) => (s.economicState?.incomeSources || []).some((e) => /^Local (?:ore|forest|quarry|flocks)\b/.test(String(e?.desc || ''))),
     'a refused chain beside a trade list': (s) => (s.economicState?.activeChains || []).some((c) => c?.status === 'impaired' || c?.resourceInputCondition === 'depleted') && (s.economicState?.primaryExports || []).length > 0,

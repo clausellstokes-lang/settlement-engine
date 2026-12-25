@@ -2,7 +2,7 @@
 /**
  * slipsPlace.test.js: THE HOUSES, THE PLACE, ITS HISTORY AND THE WORDS OF ITS SIZE, read against each other over thirty births (the slips of
  * 2026-12-25, docs/chair/2026-12-25/slips/place.md: every number below is a pair of that list). Each settlement is printed whole, by the
- * journal's own pages with the services, the rumours, the desk's lines, the culture's first line and the feasts beside them, and no pair that was cured may stand in
+ * journal's own pages with the services, the rumours, the general desk's and the defence desk's lines, the PDF's prose, the lines a shared page prints of its institutions, the culture's first line and the feasts beside them, and no pair that was cured may stand in
  * one settlement. THE SCAN AT THE END reads every sentence of every size for a word that calls the place larger or smaller than it is.
  */
 import { beforeAll, describe, expect, test } from 'vitest';
@@ -16,6 +16,10 @@ import { cultureScopeLine } from '../../../src/domain/summary/settlementQuickGui
 import { deriveFoundingTraditions } from '../../../src/domain/traditions/genesis.js';
 import { describeTraditions } from '../../../src/domain/traditions/traditionDescription.js';
 import { printRecordOf } from '../../../src/domain/display/printRecord.js';
+import { toPublicSafe } from '../../../src/domain/display/publicSafe.js';
+import { institutionDescShown } from '../../../src/domain/display/institutionDescShown.js';
+import { buildPrintProse } from '../../../src/domain/display/stateProse/printProse.js';
+import { defenseDeskRead } from '../../../src/components/new/defenseDeskRead.js';
 import { servicesShownOf } from '../../../src/domain/display/townOffers.js';
 import { townRumorWordsOf } from '../../../src/domain/rumors/rumorWords.js';
 import { resolveSettlementCulture } from '../../../src/domain/resolveCulture.js';
@@ -26,13 +30,15 @@ const LISTED = ['city:sl-city-1', 'city:sl-city-2', 'hamlet:sl-hamlet-1', 'hamle
   'town:sl-town-1', 'town:sl-town-2', 'town:sl-town-3', 'village:sl-village-1', 'village:sl-village-2', 'village:sl-village-3'];
 const BIRTHS = [...LISTED, ...SIZES.flatMap((size) => [0, 1, 2].map((i) => `${size}:pl-${size}-${i}`))].map((x) => x.split(':'));
 
-/** @typedef {{ seed: string, town: any, lines: string[], feasts: Array<{ weeks: number, text: string }>, services: any[], scope: string }} Printed */
+/** @typedef {{ seed: string, town: any, lines: string[], feasts: Array<{ weeks: number, text: string }>, services: any[], scope: string, force: string[], print: string[], shared: string[] }} Printed */
 /** @type {Printed[]} */ let printed = [];
 
 const plain = (/** @type {string} */ s) => s.replace(/<[^>]+>/g, '\n').replace(/&#0?39;|&rsquo;|&lsquo;|’|‘/g, "'").replace(/&amp;/g, '&').replace(/&quot;|“|”/g, '"').replace(/[*_]{1,3}/g, '');
 const sentencesOf = (/** @type {string} */ s) => plain(s).split(/\n+|(?<=[.!?;:])\s+/).map((x) => x.trim()).filter(Boolean);
-/** @param {unknown} v @returns {string[]} every string a desk's answer holds */
-const stringsOf = (v) => (typeof v === 'string' ? [v] : v && typeof v === 'object' ? Object.values(v).flatMap(stringsOf) : []);
+/** Where a line comes from, which no page prints. */
+const NO_WORDS = new Set(['provenance', 'poolKey', 'blockId', 'spineKey', 'key', 'id']);
+/** @param {unknown} v @returns {string[]} every string a desk's answer prints */
+const stringsOf = (v) => (typeof v === 'string' ? [v] : v && typeof v === 'object' ? Object.entries(v).flatMap(([k, x]) => (NO_WORDS.has(k) ? [] : stringsOf(x))) : []);
 
 beforeAll(async () => {
   await loadGenerationLawPayloads();
@@ -45,7 +51,11 @@ beforeAll(async () => {
     const services = Object.values(servicesShownOf(town, { audience: 'owner' }) || {}).flat();
     const rumours = townRumorWordsOf(town).map((w) => `${w.telling} ${w.heard}`);
     const scope = plain(cultureScopeLine(town));
-    return { seed, town, scope, feasts, services, lines: [...pages, ...services.map((/** @type {any} */ s) => String(s?.desc ?? '')), ...rumours, ...stringsOf(generalDeskLines(town, { tier: town.tier })), ...feasts.map((f) => f.text), scope].flatMap(sentencesOf) };
+    const force = stringsOf(defenseDeskRead(town, { tier: town.tier }).forces);
+    const print = stringsOf(buildPrintProse(shown)); // the PDF's own prose
+    const copy = toPublicSafe(town);
+    const shared = copy.institutions.map((/** @type {any} */ i) => institutionDescShown(i, copy, { audience: 'reader' }));
+    return { seed, town, scope, feasts, services, force, print, shared, lines: [...pages, ...force, ...print, ...shared, ...services.map((/** @type {any} */ s) => String(s?.desc ?? '')), ...rumours, ...stringsOf(generalDeskLines(town, { tier: town.tier })), ...feasts.map((f) => f.text), scope].flatMap(sentencesOf) };
   });
 }, 120000);
 
@@ -58,7 +68,8 @@ const event = (/** @type {Printed} */ p, /** @type {string} */ name) => (p.town.
 describe('no cured pair stands in one settlement', () => {
   test('the thirty print every size, at length', () => {
     expect(printed.map((p) => p.town.tier)).toEqual(expect.arrayContaining(SIZES));
-    for (const p of printed) expect(p.lines.length, p.seed).toBeGreaterThan(80);
+    for (const p of printed) { expect(p.lines.length, p.seed).toBeGreaterThan(80); expect(p.print.length, p.seed).toBeGreaterThan(12); expect(p.shared.filter(Boolean).length, p.seed).toBeGreaterThan(1); }
+    expect(printed.filter((p) => p.force.length > 0).length).toBeGreaterThan(15);
   });
 
   test('11, 44, 95, 141, 159, 206: the first line of a culture and the houses are built of one thing', () => {

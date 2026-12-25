@@ -10107,7 +10107,7 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
             "market",
             "guild"
           ],
-          "text": "The guilds are a power at {settlement}, and anyone trading at its market reckons with them.",
+          "text": "Those who make and sell things are a power at {settlement}, and anyone trading at its market reckons with them.",
           "slots": [
             "settlement"
           ],

@@ -2,11 +2,12 @@
 
 Branch lane/join-7-2026-12-25, cut from lane/last-checks-2026-12-25 at 9b75f00afb. No pull request, by the order.
 
-THE HEAD THAT STANDS: the commit this line stands in, with every lane of the table below in it; the newest are old-reds-lists, old-reds-facts, old-reds-domain, slips-place and slips-economy.
-Green on it: typecheck 167, domain-strict 1113, lint, npm run build, boot-smoke, no ring (827 chunks, 14654 edges), the fence with its number unmoved, gen:site-search --check,
-validate:packets, the migrations (270, contiguous). The named tests over these lanes are still running; what they find comes in the next head.
+THE HEAD THAT STANDS: the commit this line stands in, with every lane of the table below in it; the newest are import-cures 2e9fa6c185, old-reds-forge-2 cd47ef2a36, slips-power 3ee045d0f9,
+slips-economy 4663e8aa4a and slips-place 39368a12d9. Green on it: typecheck 167, domain-strict 1113, lint, npm run build, boot-smoke, no ring (829 chunks, 14761 edges), the fence with its
+number unmoved, gen:site-search --check, validate:packets, the migrations (270, contiguous). The tests these five touched are read, and so are the
+files that name what they changed, 399 of them on 4d0642ebc6 itself: no new red stands but those named under "What is red".
 Heads before, each with a green hook: 4c59e06211 (with sample-words), 94e40af359 and bc09b96a62 (with the words), a38767e193 and 83a364e42f (with economics-true),
-96e5bc3c21 (import-cures' second turn), e27ef4f742 and 148fa09c80 (conflict-people's second turn), 3b47c1b1e5 (chair-words), 3d721b8ad3 (power-says' first turn and the audit), dbfc17851b (chair-small's first turn), ba8463c666 (last-looks, sample-words' third turn, three old-reds lanes).
+96e5bc3c21 (import-cures' second turn), e27ef4f742 and 148fa09c80 (conflict-people's second turn), 3b47c1b1e5 (chair-words), 3d721b8ad3 (power-says' first turn and the audit), dbfc17851b (chair-small's first turn), ba8463c666 (last-looks, sample-words' third turn, three old-reds lanes), d969a7d97a (three more, slips-place and slips-economy), 8bc7919bb0 (slips-power), d64e82af05 and 0bde018568 (import-cures' third turn, old-reds-forge-2, slips-economy), 4d0642ebc6 (slips-place).
 
 ## The lanes that are in
 
@@ -34,7 +35,7 @@ Heads before, each with a green hook: 4c59e06211 (with sample-words), 94e40af359
 | chair-cures | 8faf307069 | topPicture.js, draftActionsInTheBox, five Compendium tests | the wheel reads the page's place at each turn, and lets go when half of a flick is gone; its export rule in the bookmark tests |
 | chair-late | dfc6d4ff0a (five turns) | home-scroll-cue.spec.js | both cases of a low window; both cures of it hold together, six of six in the browser. Also the slow fade at every paper's sides (e2e/paper-edge-straightness.spec.js is the chair's again), and Black Crag visited without an account. Its last head: the paper ends with its last line beside a longer bookmark too, so the least height in siteWash.css is gone, as you said; and a short page of a settlement has as much painting under its paper as over it |
 | economics-true | e9df6d86eb, then a0859fa4bf | nothing; tailDefeconBatch3Lines.test.js | . Second turn: the village its row takes now, with the new words of its line; and nothing begins to pass at a removal (below) |
-| import-cures | fc1510df45, then 45e8538559 | nothing; second turn: dossierSearch.js | the site's search made anew with its sentences. Second turn: a person's line is searched as written for a sample, and without a good that nothing brings in; three patterns follow the new sentences (below) |
+| import-cures | 2e9fa6c185 then 45e8538559 | nothing; second turn: dossierSearch.js | the site's search made anew with its sentences. Second turn: a person's line is searched as written for a sample, and without a good that nothing brings in; three patterns follow the new sentences (below) |
 | trait-choices | 50606ede07 | TownPersonPage.jsx, crisisCast.js | a line of Temperament or Flaw counts as written by its words, and what follows is told while it is written (what-changes); a refusal goes with the next letter |
 | conflict-people | edbf1beca9, then 01b5382cea | nothing (its own last merges had settled followsTold.js); second turn: removeEntry.test.js, powersReadTheRosterP31.test.js | a conflict of a power its maker hid is told by nobody, as what-changes has it. The search guard's planted good stands now where an institution trades it (economics-true). Second turn: one reading of a conflict that ends in peace, the stricter of the two, with their case for a goal dealt again; their town with today's sentence |
 | search-words | b364d04b05 | nothing | it came inside conflict-people, whose lane held it; its three security tests were green on the trial copy before |
@@ -56,8 +57,10 @@ Heads before, each with a green hook: 4c59e06211 (with sample-words), 94e40af359
 | old-reds-lists | 42a07dce4a | src/copy/searchPage.js | "Ask Support" by its new name; the line "Opening" stays gone, by sample-words |
 | old-reds-facts | c4e6575e4f | nothing | |
 | old-reds-domain | d2c309a584 | nothing | |
-| slips-place | 665801834f | historyTab, templeTithesWhereRowStands127, churchLinesElsewhere, tailCrisisBatch2 (tests) | the old-reds lanes' towns with the slips' sentences; "Prayer hall offerings and rents", the slips' word with last-looks' "and" |
-| slips-economy | b451050856 | generate-dossier-state-prose.mjs, EconomicsTab.jsx, wiring-census.json | both lists of reworded lines; both cures of the export card; the census made anew from both |
+| slips-place | 39368a12d9 | historyTab, templeTithesWhereRowStands127, churchLinesElsewhere, tailCrisisBatch2 (tests) | the old-reds lanes' towns with the slips' sentences; "Prayer hall offerings and rents", the slips' word with last-looks' "and" |
+| slips-economy | 4663e8aa4a | generate-dossier-state-prose.mjs, EconomicsTab.jsx, wiring-census.json | both lists of reworded lines; both cures of the export card; the census made anew from both |
+| slips-power | 3ee045d0f9 | generate-dossier-state-prose.mjs, npcStructureVariants.js, churchLinesElsewhere.js, townPrinted.js, powerProseNameInSentences.test.js, wiring-census.json | both lists; an old line is said anew by both tables of reworded lines, one after the other, where it is printed; both towns re-aimed; the census made anew |
+| old-reds-forge-2 | cd47ef2a36 | tailNarrativeRows.test.js | its towns, with slips-power's sentence "changed who has a say here" |
 
 ## Cures that are the join's own
 
@@ -183,13 +186,15 @@ Heads before, each with a green hook: 4c59e06211 (with sample-words), 94e40af359
 
 ## What is next
 
-Each at the chair's word: import-cures' third turn, conflict-people's third turn (seatKept waits for it), browser-cases, the slips lanes power, defence and people and the second round of place and economy, old-reds-forge-2, dark.
+Each at the chair's word: slips-people (it strikes the row "proseVariant on relationships" of scripts/lib/writer-dark-register.mjs), slips-defence, slips-economy and
+slips-power once more, the five r1 lanes, conflict-people's third turn (seatKept waits for it), browser-cases, reports; last of all the dark look and the changing edges.
 What "cure j" is: the tenth of the ten cures a to j in the order this join was seated with. e2e/fixtures/createSearchHeldRest.json holds the boxes and the keyboard order of Create's
 institutions as they stand at rest, pixel for pixel; once the Forge page has its last form it is to be recorded again by e2e/create-search-held.spec.js itself
 (CREATE_SEARCH_HELD_RECORD=<path>). Until then that spec's first case may be red.
 
 ## What is red and why
 
+- tests/edgeFunctions/aiGroundingBundle.freshness.test.js: the server's bundle in the record is older than the source it is built from; the chair builds it anew at the very end.
 - THE THREE RECORDED EXAMPLES. `node scripts/sample-records.mjs --check` is red since the two slips lanes: they reword sentences the forge writes, and Black Crag's services and people move with them.
   The records are the chair's to make anew at the very end; the pages /gallery/cnocby, /mossgate and /black-crag show the recorded words until then.
 - The run over the files that name a town by its seed, 333 files in nine parts at ad7bff3717, is read to its end: what it found beside the old reds is cured, but for supplyAtSeam below.
@@ -217,6 +222,8 @@ institutions as they stand at rest, pixel for pixel; once the Forge page has its
 
 ## For the chair
 
+- "Incense" stands on the record beside "Incense and votive candles", and the page leaves the shorter one out while the longer stands (slips-economy). Take the longer off the imports, and
+  "Incense" appears: it was always brought in. Left as it is; tests/domain/townEdit/importPairs.test.js says so in a line.
 - THE NEWS CONTRACT (tests/lint/newsVoiceContract.walker.test.js), the frozen counts not touched. It asks 404 introductions, 0 retirements, 404 entries, 44 homes.
   Read commit by commit with the contract's own reader (introductions, retirements, entries, homes):
   854831d659, where the counts were frozen: 404, 0, 404, 44. The start commit e604dbd5d4: 401, 0, 401, 38, so the file was red before any lane; it dies in its set-up, and no case is named.
