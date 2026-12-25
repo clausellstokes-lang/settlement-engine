@@ -146,8 +146,8 @@ describe('the Defense tab carries one Food endurance line, and it is a door to t
       // anchored: the line is on the page (toContain just above) and is a non-empty sentence
       expect(line.sentence, `${seed}: a figure printed as digits`).not.toMatch(/\d/);
       expect(line.sentence, seed).toMatch(/\bfull rations\b/);
-      // The granary is named only where one stands; where none does, the line says so.
-      expect(/\bthe granary\b/.test(line.sentence), seed).toBe(recordOf(s).hasGranary === true);
+      // The stored grain is named only where a granary stands; where none does, the line says so. 2026-12-25: a city has several, so the line counts none.
+      expect(/\bthe stored grain\b/.test(line.sentence), seed).toBe(recordOf(s).hasGranary === true);
       expect(line.sentence.startsWith('No granary: '), seed).toBe(recordOf(s).hasGranary !== true);
     }), 'one Food endurance line per place');
   });

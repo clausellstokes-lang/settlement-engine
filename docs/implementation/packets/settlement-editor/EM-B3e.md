@@ -1,5 +1,7 @@
 # Settlement editor / train EM-T10 — EM-B3e: the veil reaches the snapshots — every settlement a saved entry can nest passes the SAME strip its live settlement does, on the account import (`prepareSettlementEntry`) and on the account export (`withoutEditState`), before the first writer of `dmLayer` exists
 
+> HISTORICAL (a landed packet, a record of its day): its file and line addresses are of the tree it was built on.
+
 - **Status:** `LANDED`
   - Compiled 2026-09-21 by an Opus COMPILE lane (lane COMPILE-EM-B3e) at the read tip `429141e2d1c21cb5ee9dd5005ed1a77bbc9b3cd8`, on the chair's launch ruling (judgment 80) and the INTAKE RULE: the verifier's FIX-1, FIX-1b and FIX-2 on EM-B3d are slotted in the turn they arrived.
   - READY-able. **All four of §13's questions are RULED** (the chair, judgment 85); Q2 and Q4 are DISCHARGED IN THIS DOCUMENT by version 2's two edits. The §3 budget is inside every cap, so no override is requested.

@@ -56,9 +56,9 @@ describe('a relation row says only what the powers\' strengths hold', () => {
     const royal = { faction: 'Royal Authority', category: 'government', isGoverning: true, power: 40 };
     const nobles = { faction: 'Noble Families', category: 'noble', power: 10 };
     const craft = { faction: 'Craft Guilds', category: 'economy', power: 7 };
-    expect(row([royal, nobles, craft], 'Noble Families', 'Royal Authority')).toBe('The Noble Families still have their titles, but the hall\'s offices have taken most of their power.'); // NAMES-1 (CN1): the article
+    expect(row([royal, nobles, craft], 'Noble Families', 'Royal Authority')).toBe('The Noble Families still have their titles, but the Royal Authority has taken most of their power.'); // NAMES-1 (CN1): the article
     const merchants = { faction: 'Merchant Guilds', category: 'economy', power: 20 };
-    expect(row([royal, nobles, merchants], 'Noble Families', 'Royal Authority')).toBe('The Noble Families still have their titles, but merchant money and the hall\'s offices have taken most of their power.'); // NAMES-1 (CN1): the article
+    expect(row([royal, nobles, merchants], 'Noble Families', 'Royal Authority')).toBe('The Noble Families still have their titles, but merchant money and the Royal Authority have taken most of their power.'); // SLIPS POWER 2026-12-25: who governs is named, for a hall with offices need not stand; NAMES-1 (CN1): the article
     const same = row([religious, church], 'Church Council', 'Religious Authorities'); // the record orders its powers by strength
     expect([same].filter((n) => /same people/.test(String(n)))).toEqual([]);
     expect(typeof same).toBe('string');

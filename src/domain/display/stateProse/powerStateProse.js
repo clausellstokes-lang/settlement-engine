@@ -87,7 +87,7 @@ import { crisisAnswered } from '../../crisis/crisisFacts.js';
 import { factsAnswered } from '../../facts/factsAnswered.js';
 import { weighedRows } from '../../seat/governmentRecord.js';
 import { printedRuleNameOf, ruleSaidOf, seatOfRecord } from '../../seat/seatRead.js'; import { withRulerPronouns } from './rulerPronouns.js';
-import { corpusAdmittingCrimeLines, crimeLineFactsOf } from './crimeLineDisqualifiers.js';
+import { corpusAdmittingCrimeLines, crimeLineFactsOf } from './crimeLineDisqualifiers.js'; import { corpusAdmittingSeatLines } from './seatLineDisqualifiers.js';
 
 /**
  * The desk's corpus, typed at the import boundary. The generated leaves stay PURE DATA
@@ -1078,7 +1078,7 @@ export function powerStateProse(settlement, readings = {}, options = {}) {
   // anchored liveness drops them without costing a pool.
   /** @param {string|null} poolKey */
   const line5 = (poolKey) => numbered(poolKey
-    ? composeStateProse(CORPUS, 'DS-POW-5', {
+    ? composeStateProse(corpusAdmittingSeatLines(CORPUS, 'DS-POW-5', settlement), 'DS-POW-5', {
       ...options,
       slots: { settlement: town, seat: governingSeat },
       spineKey: poolKey,
@@ -1110,7 +1110,7 @@ export function powerStateProse(settlement, readings = {}, options = {}) {
   // MEASURED, not assumed — DESK-TIMEBAND 2026-09-05.
   /** @param {string|null} poolKey */
   const line4 = (poolKey) => numbered(poolKey
-    ? composeStateProse(CORPUS, 'DS-POW-4', {
+    ? composeStateProse(corpusAdmittingSeatLines(CORPUS, 'DS-POW-4', settlement), 'DS-POW-4', {
       ...options,
       slots: { settlement: town, seat: governingSeat, faction: governing, counterpart: challenger },
       spineKey: poolKey,

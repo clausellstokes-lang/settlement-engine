@@ -23,7 +23,9 @@ const birth = (seed) => {
 // RE-AIMED 2026-12-22 (the grid's law renamed the seeds): was rv2-famine-thorp-0, -12, rv2-famine-village-0, -6, -18, rv2-succession_void-hamlet-33
 // RE-KEYED 2026-12-23 (RUN 19; d4c98b156a, the cultures): rv2-famine-thorp-58 is Endagebeya now, on a plain capital; the next thorp of its family on a capital outside A-Z
 // (after -134, already here) is rv2-famine-thorp-185
-const SIX = ['rv2-famine-thorp-185', 'rv2-famine-thorp-134', 'rv2-famine-village-33', 'rv2-famine-village-38', 'rv2-famine-village-78', 'rv2-succession_void-hamlet-65'];
+// RE-KEYED 2026-12-25: rv2-famine-village-78 -> -103, why: 78 is Lightly Defended beside a Strong bar now, where the posture is silent by design (L2, defensePostureAgainstItsFacts); the next village of
+// its family on such a capital
+const SIX = ['rv2-famine-thorp-185', 'rv2-famine-thorp-134', 'rv2-famine-village-33', 'rv2-famine-village-38', 'rv2-famine-village-103', 'rv2-succession_void-hamlet-65'];
 const TOWNS = {};
 beforeAll(async () => {
   await loadGenerationLawPayloads();

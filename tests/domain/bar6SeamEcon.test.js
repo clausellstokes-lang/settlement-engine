@@ -50,7 +50,8 @@ describe('SEAM-ECON item 1 (8c.export): a crop the scarce harvest denies is not 
   // [seed, a crop the record exports, a sibling that still prints]
   const GONE = [
     ['bar0-village-famine-rand-27', 'Pressed dates', 'Sacred wood'], // the crops failed (no source named): "Harvest Scarce in the famine." (R11: the palms' good, "Desert grain" before)
-    ['bar0-village-famine-rand-38', 'Milled flour', 'Sacred wood'], // the herds failed; the mark reads the harvest's grain scarce with them
+    // RE-KEYED 2026-12-25: rand-38 -> rand-66, why: 38 mills no flour for sale now (befb22eda6: a harvest follows its grain land); the lowest of its family with another crop than the row above
+    ['bar0-village-famine-rand-66', 'Dates and fruit', 'Sacred wood'], // was -38: the herds failed; the mark reads the harvest's grain scarce with them
   ];
   test('each town: the record exports the crop, the page does not; its sibling prints (every row)', () => {
     expectNoSeedFailures(collectSeedFailures(GONE, ([seed, crop, still]) => {
@@ -64,7 +65,7 @@ describe('SEAM-ECON item 1 (8c.export): a crop the scarce harvest denies is not 
   }, 300000);
   // the reading equals the mark's own over every famine town of the census's 720 and the two above
   const FAMINE = [...['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'].flatMap((z) => [0, 1, 2, 3].map((i) => `r2s-famine-${z}-${i}`)),
-    'bar0-village-famine-rand-27', 'bar0-village-famine-rand-38', 'r2r-village-0', 'r2r-town-0'];
+    'bar0-village-famine-rand-27', 'bar0-village-famine-rand-38', 'bar0-village-famine-rand-66', 'r2r-village-0', 'r2r-town-0'];
   test('harvestScarceHere equals the page mark (rowStoppedBy on a grain share) in every town of the sample (every row)', () => {
     let scarce = 0;
     expectNoSeedFailures(collectSeedFailures(FAMINE, (seed) => {
@@ -113,7 +114,10 @@ describe('SEAM-ECON item 8 (L3.outputs): a running card lists no output every ma
 describe('SEAM-ECON item 4 (6c-arms): the Exports and the made list read the card\'s half-way iron', () => {
   test('r2r-town-63: ore worked half-way for want of a smelter: no tools or blades exported or made; its remedies stay; r2r-town-58 keeps its fine arms', () => {
     // RE-AIMED 2026-12-23 (3d53e4737e: what stands where): was r2r-town-57, whose record exports no fine arms now; the lowest r2r-town of the half-way iron that exports both and sells remedies
-    const s = town('r2r-town-63');
+    // RE-KEYED BY IDENTITY 2026-12-25: the same town as a settlement forged before ea2fd379b6 (what a place sells and buys), with the two goods on its export list, why: the account of goods lists no such export
+    // over a half-way ore any longer (0 of 200 r2r-towns), while its made list still holds both
+    const born63 = town('r2r-town-63');
+    const s = { ...born63, economicState: { ...born63.economicState, primaryExports: [...born63.economicState.primaryExports, 'Quality tools and weapons', 'Advanced weapons and armor'] } };
     expect(s.economicState.primaryExports, 'anchored: the record exports the fine arms').toContain('Advanced weapons and armor');
     expect((s.resourceAnalysis?.gaps || []).some((/** @type {any} */ g) => g.chain === 'iron ore' && (g.missing || []).includes('Smelter')), 'anchored: the half-way gap').toBe(true);
     const ex = exportsAsPrinted(s), made = localProductionAsPrinted(s);

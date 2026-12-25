@@ -92,7 +92,7 @@ export const RUMOR_LINES = deepFreeze({
     { id: "RUM.tell.cold-power.2", text: "There is no love lost between {power} and {otherPower}." },
     { id: "RUM.tell.cold-power.3", text: "{power} would like to see {otherPower} brought down a peg." },
     { id: "RUM.tell.cold-power.4", text: "Folk say {power} and {otherPower} are close to an open quarrel." },
-    { id: "RUM.tell.cold-power.5", text: "{power} will stand against anything {otherPower} might want." },
+    { id: "RUM.tell.cold-power.5", text: "{power} will not let {otherPower} come out ahead in anything." },
   ],
   "tell.debt": [
     { id: "RUM.tell.debt.1", text: "{person} has been in {other}'s debt for a long while." },

@@ -147,10 +147,11 @@ describe('PAGE-2 T1 · a tension\'s spare wordings, used always', () => {
     let quotes = 0;
     const requoted = (b, now) => {
       const line = b.history?.siegeNarrative;
-      const said = `: ${b.history?.currentTensions?.[0]?.description}.`;
+      // RE-AIMED 2026-12-25: "...: the tension" -> "... The tension", a sentence of its own, by 4e0a43a12
+      const said = ` ${b.history?.currentTensions?.[0]?.description}.`;
       if (typeof line !== 'string' || !line.endsWith(said)) return b;
       quotes++;
-      return { ...b, history: { ...b.history, siegeNarrative: `${line.slice(0, -said.length)}: ${now.history.currentTensions[0].description}.` } };
+      return { ...b, history: { ...b.history, siegeNarrative: `${line.slice(0, -said.length)} ${now.history.currentTensions[0].description}.` } };
     };
     const mask = (s) => JSON.parse(JSON.stringify({ ...s, history: { ...s.history,
       currentTensions: (s.history?.currentTensions || []).map((t) => ({ ...t, description: '<masked>' })) } }));

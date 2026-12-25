@@ -858,10 +858,25 @@ export function deriveFactionSupport(settlement) {
 export function institutionBackers(settlement) {
   /** @type {Map<string, string[]>} */
   const byInstitution = new Map();
-  for (const [name, list] of houseBacksShownOf(settlement)) { // BAR6-POWERS (10f-backs): the page's reading
+  for (const [name, list] of houseBacksOnPageOf(settlement)) {
     if (list.length) byInstitution.set(name, list.map((b) => b.faction));
   }
   return byInstitution;
+}
+
+/**
+ * ONE READING FOR THE TWO LISTS (SLIPS POWER, 2026-12-25): the Institutions page printed the power in the seat behind nearly every
+ * house, by the tenth each owes whoever governs, and the Power page's own list left those out. So the powers a house is printed
+ * behind are those whose list on the Power page holds it, in the house's own order; a house its maker emptied keeps its empty list.
+ * @param {SupportSettlement} settlement @returns {Map<string, HouseBack[]>}
+ */
+export function houseBacksOnPageOf(settlement) {
+  const shown = houseBacksShownOf(settlement);
+  const support = deriveFactionSupport(settlement);
+  if (!support.size) return shown;
+  /** @type {Map<string, Set<string>>} */ const listed = new Map();
+  for (const [power, edges] of support) for (const edge of edges) listed.set(edge.name, (listed.get(edge.name) || new Set()).add(power));
+  return new Map([...shown].map(([name, list]) => [name, list.filter((back) => listed.get(name)?.has(back.faction))]));
 }
 
 /** What a power of the crafts is named by, where no verdict is stored. */

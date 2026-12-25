@@ -14,6 +14,7 @@ import { GOVERNMENT_BOXES } from '../../data/governmentGrid.js';
 import { seatTitleOf } from '../../data/seatTitles.js';
 import { peopleKeyOf } from '../../generators/people/peopleKeyOf.js';
 import { resolveSettlementCulture } from '../resolveCulture.js';
+import { seatPowerOf } from './governmentRecord.js';
 
 /** @typedef {Record<string, any>} Rec */
 /** @typedef {import('../../data/governmentGrid.js').GovernmentBox} GovernmentBox */
@@ -26,8 +27,8 @@ export function boxOfSeat(government, among = GOVERNMENT_BOXES) {
 }
 
 /** The one who sits in the seat: the first of the power in it. @param {Rec} town @param {Rec[]} people @returns {Rec | undefined} */
-const holderOf = (town, people) => people.find((p) => !p?.ousted && Array.isArray(p?.memberships)
-  && p.memberships.some((/** @type {Rec} */ m) => m?.power === town.powerStructure.governingName && m?.rank === 1));
+const holderOf = (town, people, power = seatPowerOf(town)) => people.find((p) => !p?.ousted && Array.isArray(p?.memberships)
+  && p.memberships.some((/** @type {Rec} */ m) => m?.power === power && m?.rank === 1));
 
 /**
  * The titles of the seat, and of the folk's government beside it, as the one in the seat bears them; and the words of their card that say it.

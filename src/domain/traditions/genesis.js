@@ -284,6 +284,15 @@ function actWeight(act, el, id, founding) {
   return w;
 }
 
+/** The culture words that name a season's weather, with the seasons they fit (slip 87: a Frost Fair at Seedtime). @type {Readonly<Record<string, ReadonlyArray<string>>>} */
+const SEASON_WORDS = Object.freeze({ Frost: Object.freeze(['autumn', 'winter']), Monsoon: Object.freeze(['summer', 'autumn']) });
+
+/** The drawn culture word, or the culture's first word that fits the rite's season (no draw). @param {string} word @param {string} season @param {ReadonlyArray<string>} flavor @returns {string} */
+const inSeason = (word, season, flavor) => {
+  const fits = (/** @type {string} */ w) => !Object.hasOwn(SEASON_WORDS, w) || SEASON_WORDS[w].includes(season);
+  return fits(word) ? word : flavor.find(fits) ?? word;
+};
+
 /**
  * Compose a display name from element × act × culture flavour, unique within the
  * running set. Deterministic bounded retry on collision.
@@ -298,14 +307,14 @@ function composeName(rng, el, act, culture, used) {
     const r = rng.fork(`name:${attempt}`);
     const template = r.pick(TRADITION_NAME_TEMPLATES) || TRADITION_NAME_TEMPLATES[0];
     const adj = r.pick(TRADITION_ADJECTIVES) || TRADITION_ADJECTIVES[0];
-    const cadj = r.pick(flavor) || flavor[0];
+    const cadj = inSeason(r.pick(flavor) || flavor[0], el.season, flavor);
     const name = template
       .replace('{En}', el.noun).replace('{Eg}', el.genitive).replace('{An}', act.noun)
       .replace('{Adj}', adj).replace('{Cadj}', cadj);
     if (!used.has(name)) { used.add(name); return name; }
   }
   // Deterministic last-resort disambiguation (culture epithet + genitive).
-  const cadj = (rng.fork('name:final').pick(flavor) || flavor[0]);
+  const cadj = inSeason(rng.fork('name:final').pick(flavor) || flavor[0], el.season, flavor);
   let name = `The ${cadj} ${act.noun} of ${el.genitive}`;
   let n = 2;
   while (used.has(name)) { name = `The ${cadj} ${act.noun} of ${el.genitive} (${n})`; n += 1; }

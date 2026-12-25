@@ -1940,7 +1940,7 @@
     },
     {
       "id": "Potter|Pottery and ceramics",
-      "text": "Plain, cheap plates, jugs, and storage crocks.",
+      "text": "Plain plates, jugs, and storage crocks.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3222,7 +3222,7 @@
     },
     {
       "id": "Stone quarry|Rubble and aggregate",
-      "text": "Rough stone for road beds and fill, sold cheaply in bulk.",
+      "text": "Rough stone for road beds and fill, sold in bulk.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3446,7 +3446,7 @@
     },
     {
       "id": "Ale house|Drink service",
-      "text": "Ale, cider, and common spirits. Often home-brewed. Cheap.",
+      "text": "Ale, cider, and common spirits. Often home-brewed.",
       "needs": [],
       "excludes": [],
       "crisis": [],

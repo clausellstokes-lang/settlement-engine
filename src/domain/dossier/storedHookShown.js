@@ -26,6 +26,7 @@ import { lineOnFinal } from '../facts/lineOnFinal.js';
 import { factsOf } from '../facts/factsOf.js';
 import { plotHookText } from '../../lib/proseSeams.js';
 import { collectPlotHooks } from './plotHooks.js';
+import { withHistoryShown } from '../display/historyShown.js';
 
 /** each event template's hook pool, by the template's type (a stored event's own `type` is its category, not this key) */
 const EVENT_POOLS = HISTORICAL_EVENTS_DATA.filter((d) => Array.isArray(d.plotHooks) && d.plotHooks.length).map((d) => ({ type: d.type, pool: d.plotHooks }));
@@ -90,5 +91,5 @@ export function storedHookGate(settlement) {
  * @returns {ReturnType<typeof collectPlotHooks>}
  */
 export function collectPlotHooksShown(settlement, options = {}) {
-  return collectPlotHooks(settlement, { ...options, gate: storedHookGate(settlement) });
+  return collectPlotHooks(withHistoryShown(settlement), { ...options, gate: storedHookGate(settlement) }); // the history as every page prints it
 }

@@ -104,7 +104,7 @@ export const WIDENED_TIE_LINES = Object.freeze({
       (r, s) => `${r.name} and ${s.name} have backed the same people for years and shared in what that backing won.`,
       (r, s) => `${r.name} and ${s.name} sit on the same side and split its work between them: ${r.name} does the talking and ${s.name} keeps the count.`,
       (r, s) => `${r.name} and ${s.name} owe their standing to the same friends, and both would defend them.`,
-      (r, s) => `In every quarrel this place has, ${r.name} and ${s.name} are on the same side, and they seldom need to ask.`,
+      (r, s) => `In most quarrels here, ${r.name} and ${s.name} are on the same side, and they seldom need to ask.`,
     ]),
     tension: Object.freeze([
       (r, s) => `Last week ${r.name} said one thing and ${s.name} another. The people they speak for have asked which is right.`,

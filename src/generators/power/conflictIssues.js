@@ -131,7 +131,7 @@ export const BASE_ISSUES = Object.freeze(/** @type {Array<Omit<ConflictIssue, 'i
     'The promise was made in writing, and the paper is now in the hands of someone who wants a price for it.',
     'The man who made the promise says that somebody told him to break it.',
   ] },
-  { issue: 'Who speaks for the place to outsiders', stakes: 'Outside influence', flag: null, cast: [], hooks: [
+  { id: 'Who speaks for the place to outsiders', issue: 'What outsiders are told about the place', stakes: 'Outside influence', flag: null, cast: [], hooks: [
     ...bySiege('A visitor from a neighbouring place has been given two different answers, and wants to know which one is true.',
       'A visitor caught here when the roads closed has been given two different answers, and wants to know which one is true.'),
     'The two sides have written opposite things to the same neighbour.',

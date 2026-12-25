@@ -249,7 +249,7 @@ function derivedOffersOf(record, stored, audience) {
     printed.add(def.key);
     out.push(Object.freeze({
       name: def.name,
-      desc: def.desc,
+      desc: def.descAt?.[bearer] ?? def.desc,
       institution: bearer,
       category: def.category,
       families: offerFamiliesOfService(def.name),

@@ -36,7 +36,7 @@ export const QUARREL_KINDS = Object.freeze({
     ['An alarm raised for nothing', 'Being believed next time', 'The alarm was raised by someone who swears that there was something out there, and will pay for company to go and look.'],
   ]),
   authority: kind('Authority', [
-    'Succession to a council seat', 'Who speaks for the place to outsiders', 'A ruling that one power refuses to obey',
+    'Succession to a council seat', 'What outsiders are told about the place', 'A ruling that one power refuses to obey',
     'A privilege that one side says has lapsed', 'The upkeep of the roads', 'The legitimacy of those in charge',
     'Opening secret talks with the insurgents', 'The registration of new arrivals',
     'Dealing with the leaders of the revolt', 'Blame for what led to the revolt',

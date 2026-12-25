@@ -6,6 +6,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../../src/store/configSlice.js';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
+import { chainAsWorkedHere } from '../../../src/domain/display/chainWorkers.js';
 import { chainsOnPage, incomeSharesOnPage, townWithChainsOnPage } from '../../../src/domain/display/chainsOnPage.js';
 import { chainOutputsOnCard, incomeShareOfChain, serviceOutputsOnCard } from '../../../src/domain/display/economicsCrisisMarks.js';
 import { chainStandingOf, tradeListsAsPrinted } from '../../../src/domain/display/tradeListDisplay.js';
@@ -103,7 +104,9 @@ describe('every settlement', () => {
       const shown = chainsOnPage(town);
       for (const chain of town.economicState.activeChains) {
         const on = shown.some((c) => c.chainId === chain.chainId && c.needKey === chain.needKey);
-        expect(on).toBe(chainStandingOf(chain, town) !== 'off');
+        // a harvest whose ground is worked out, and news that nobody prints or cries, have no card either (the slips list, 62 and 102)
+        const standing = chainStandingOf(chain, town);
+        expect(on, `${town.name}: ${chain.chainId}`).toBe(standing === 'passes' || (standing !== 'off' && chainAsWorkedHere(chain, town) !== null));
         if (!on) left += 1;
       }
       expect(townWithChainsOnPage(town).economicState.activeChains.length).toBe(shown.length);

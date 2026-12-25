@@ -11,6 +11,7 @@ import { keepsTies, powersAtTheEnd, saidOfPowers, tiesOf } from '../../../src/ge
 import { standingToday } from '../../../src/generators/power/rosterText.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
 import { GRID_POWER_OF_ROW, powerOfRow } from '../../../src/domain/seat/majorPowers.js';
+import { collectSeedFailures, expectNoSeedFailures } from '../../helpers/seedFailures.js';
 
 const SIZES = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
 const copy = (x) => JSON.parse(JSON.stringify(x));
@@ -51,14 +52,14 @@ describe('a card and a tie of the same two powers say the same', () => {
   test('soldiers whom the criminals have bought hunt nobody, on the card as in the tie', async () => {
     await loadGenerationLawPayloads();
     const HUNTS = /enough to keep them down|A slow war with the criminals|roughly even with the military/;
-    for (const seed of ['bought-24', 'bought-57', 'bought-69']) {
+    expectNoSeedFailures(collectSeedFailures(['bought-24', 'bought-57', 'bought-69'], (seed) => {
       const s = copy(generateSettlementPipeline({ ...birthConfig({ settType: 'town', selectedStresses: [], selectedStressesRandom: false }), _seatLawVersion: 3 }, null, { seed, customContent: {} }));
       const ps = s.powerStructure;
       expect(tie(ps.factionRelationships, 'Military', 'Organized Crime').narrative, seed).toMatch(/have a working arrangement/);
       // on the ties of a hall that nobody bought, the same powers would be at odds
       expect(ps.factions.map((f) => standingToday({ ...ps, factionRelationships: [] }, s.institutions, f.faction)).join(' '), seed).toMatch(HUNTS);
       for (const f of ps.factions) expect(f.desc, `${seed}: ${f.faction}`).not.toMatch(HUNTS);
-    }
+    }), 'soldiers whom the criminals have bought hunt nobody');
   });
 });
 

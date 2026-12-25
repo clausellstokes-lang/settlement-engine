@@ -39,7 +39,7 @@ describe('COHERENCE-POWERS-8 · the head of its power is not under its leaders',
     const s = born('rr2s-city-calm-rand-4');
     const mage = s.npcs.find((/** @type {any} */ c) => c.name === 'Murakami Yukio');
     const boss = s.npcs.find((/** @type {any} */ c) => c.name === 'Kudō Yuzuru');
-    expect(mage.structuralPosition).toBe('Heads the casters in a quiet season, with ordinary charms and wards to make.');
+    expect(mage.structuralPosition).toBe('Heads the casters, with ordinary charms and wards to make.');
     expect(boss.structuralPosition).toBeUndefined(); // the first of a lesser criminal power: no row (the refusal's rule)
   }, 60000);
   // RE-PICKED 2026-12-22 (names by people, the grid of governments): city 48 -> 4, metropolis 1 -> 3, the lowest of today that hold the case

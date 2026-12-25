@@ -235,7 +235,7 @@ export const GOAL_FAMILY_LINES = Object.freeze({
         'Be the one {above} sends whenever something must be done for {power}.',
         'Fix a problem {above} left standing in {power}, and let people know who fixed it.',
         'Speak for {power} in one dispute this season where {above} would usually speak.',
-        'Let the rest of {power} see {above} get something wrong.',
+        'Let people see {above} get something wrong.',
       ]),
       long: cell([
         "Lead {power} one day, whether {above} likes it or not.",
@@ -250,7 +250,7 @@ export const GOAL_FAMILY_LINES = Object.freeze({
     defend: Object.freeze({
       short: cell([
         'Keep {below} too busy with work for {power} to gather friends of their own.',
-        'Find out whether {below} has been meeting anyone from {power} in private.',
+        'Find out who {below} has been meeting in private.',
         'Give {below} a task that will show whether they can be trusted.',
         'Settle one quarrel inside {power} before {below} can settle it and take the credit.',
         'Put their own name on every decision of {power} this season.',

@@ -53,7 +53,7 @@ tell.cold-power	{power} and {otherPower} are scheming against each other, for al
 tell.cold-power	There is no love lost between {power} and {otherPower}.
 tell.cold-power	{power} would like to see {otherPower} brought down a peg.
 tell.cold-power	Folk say {power} and {otherPower} are close to an open quarrel.
-tell.cold-power	{power} will stand against anything {otherPower} might want.
+tell.cold-power	{power} will not let {otherPower} come out ahead in anything.
 tell.debt	{person} has been in {other}'s debt for a long while.
 tell.debt	{other} has a hold on {person} because of money owed.
 tell.debt	{person} still has not paid {other} back.

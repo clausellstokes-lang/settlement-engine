@@ -81,7 +81,7 @@ export const OUTSIDER_IMPRESSIONS = Object.freeze({
     { id: 'V2', text: 'Several powers carry weight here, and it is hard to tell which of them matters most.', needs: [] },
     { id: 'V3', text: 'You will have to knock on more than one door before anything is decided here.', needs: [] },
     { id: 'V4', text: 'Power here does not sit in one pair of hands, and it is best to ask around.', needs: [] },
-    { id: 'V5', text: 'With no single master here, getting anything done means winning over several sides.', needs: [] },
+    { id: 'V5', text: 'Getting anything done here means winning over several sides.', needs: [] },
   ]),
   /** a Leadership-void condition (`dominant_npc_removed`) raised as an unrest threat. */
   'threat.unrest.void': frozen([
@@ -163,15 +163,15 @@ export const OUTSIDER_IMPRESSIONS = Object.freeze({
   /** the healing lens strained. R24-A1 (CLOSE-7; the chair's RULING-R24 and R24a of 2026-11-24): the five that say no healer
    * stands here (H2, H3, H7, H8, H9) exclude `sick care` (`facts/sickCare.js`: a sick house by name, or a resident service
    * whose row tends the sick), not `sick house` alone: "no healer to send for" was printed beside "Healing · Priest
-   * (resident)". Where care is here and short, H4, H5 and H6 stay true; H0 and H1 stay on `sick house` (no new words). */
+   * (resident)". Where care is here and short, H4, H5 and H6 stay true, but for a place with a sick house of its own (a hospital, an apothecary's district), whose other pages print healing as adequate: there H0 and H1 speak; H0 and H1 stay on `sick house` (no new words). */
   'services.healing': frozen([
     { id: 'H0', text: 'Anyone who falls ill here waits a long while to be seen.', needs: ['sick house'] },
     { id: 'H1', text: 'The healers have more sick to see than they can manage.', needs: ['sick house'] },
     { id: 'H2', text: 'There is no healer here, and the sick are nursed at home.', needs: [], excludes: ['sick care'] },
     { id: 'H3', text: 'Nobody here heals by trade, and a visitor who falls ill must make do.', needs: [], excludes: ['sick care'] },
-    { id: 'H4', text: 'Care for the sick is short here, and people know better than to fall ill.', needs: [] },
-    { id: 'H5', text: 'The sick are not well provided for here.', needs: [] },
-    { id: 'H6', text: 'Those who fall ill here cannot count on much care.', needs: [] },
+    { id: 'H4', text: 'Care for the sick is short here, and people know better than to fall ill.', needs: [], excludes: ['sick house'] },
+    { id: 'H5', text: 'The sick are not well provided for here.', needs: [], excludes: ['sick house'] },
+    { id: 'H6', text: 'Those who fall ill here cannot count on much care.', needs: [], excludes: ['sick house'] },
     { id: 'H7', text: 'Anyone who falls ill here is nursed by family, for there is no healer to send for.', needs: [], excludes: ['sick care'] },
     { id: 'H8', text: 'A visitor who falls sick here will find no healer to call on.', needs: [], excludes: ['sick care'] },
     { id: 'H9', text: 'Sickness is something people here deal with at home, as best they can.', needs: [], excludes: ['sick care'] },

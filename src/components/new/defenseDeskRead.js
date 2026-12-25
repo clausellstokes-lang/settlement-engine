@@ -16,6 +16,7 @@
  * @enforced-by tests/lint/dossierMountRegistry.walker.test.js (ARM 2 + ARM 3)
  * @enforced-by tests/components/publicProseEquality.test.jsx (`defense:*`)
  */
+import { eachSaidOfMany } from '../../domain/display/oneHouseOrMany.js';
 import { wallAfterBeasts } from '../../domain/display/stateProse/wallYield.js';
 import {
   defenseCriminalProse, defenseForcesProse, defenseMilitaryStatusProse, defensePostureProse,
@@ -81,7 +82,7 @@ export function defenseDeskRead(settlement, options = {}) {
   // ⛔ EVERY GATE IS IN ITS READ'S OWN STATEMENT (ARM 3), the economy desk's idiom verbatim.
   const state = options.publicDossier ? publicLens(r, 'state') : defenseStateProse(r, deskOpts);
   const threat = options.publicDossier ? publicLens(r, 'threat') : defenseThreatProse(r, deskOpts);
-  const forces = options.publicDossier ? publicLens(r, 'forces') : defenseForcesProse(r, deskOpts);
+  const forces = eachSaidOfMany(options.publicDossier ? publicLens(r, 'forces') : defenseForcesProse(r, deskOpts), r); // the one charter hall, or a city's several guilds
   const posture = options.publicDossier ? publicLens(r, 'posture') : defensePostureProse(r, deskOpts);
   const status = options.publicDossier ? publicLens(r, 'status') : defenseMilitaryStatusProse(r, deskOpts);
   const wall = options.publicDossier ? publicLens(r, 'wall') : wallAfterBeasts(defenseWallRationaleProse(r, deskOpts), threat?.beasts); // G6 #9: one no-wall line

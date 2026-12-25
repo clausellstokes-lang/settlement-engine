@@ -20,7 +20,7 @@
  *
  * @enforced-by tests/domain/display/churchLinesElsewhere.test.js
  */
-import { churchWordsHeld, CHURCH_WORD_CULTURES } from './churchWordCultures.js'; import { isMakersWords } from './makersWords.js'; // QUILLS 1: a maker's own words as written
+import { churchNameHeld, churchWordsHeld, inWorshipWords, CHURCH_WORD_CULTURES } from './churchWordCultures.js'; import { HOUSES_BY_CULTURE, PLACE_LINES } from '../../data/placeLines.js'; import { isMakersWords } from './makersWords.js'; import { lineSaidAnew } from './linesSaidAnew.js'; // QUILLS 1: a maker's own words as written
 import { resolveSettlementCulture } from '../resolveCulture.js';
 import { resolveDeclared, lineText } from '../facts/drawDeclared.js';
 import { factsOf } from '../facts/factsOf.js';
@@ -70,9 +70,15 @@ export const CHURCH_PHRASES_ELSEWHERE = Object.freeze([
   // the crisis stake (domain/crisis/crisisCast.js)
   phrase(/\bthe church gains while the seat struggles\b/g, 'the temple gains while the seat struggles', ['church'], 'the faith gains while the seat struggles'),
   // the religious power's description (generators/power/rulingStructure.js; generators/power/factionStanding.js)
-  phrase(/\bChurch institutions hold direct temporal power; tithes, land, and courts are all ecclesiastical\./g, 'Temple institutions hold direct temporal power; offerings, land, and courts are all the priests\'.', ['church', 'priest'], 'The faith holds direct temporal power; offerings and land are its own.'),
+  phrase(/\bChurch institutions hold direct temporal power; tithes, land, and courts are all ecclesiastical\./g, 'The houses of the faith hold direct temporal power; offerings, land, and courts are all the priests\'.', ['church', 'priest'], 'The faith holds direct temporal power; offerings and land are its own.'),
   phrase(/\bChurch holds substantial temporal power; tithes fund civic works and the clergy's opinion\b/g, 'The temples hold substantial temporal power; offerings fund civic works and the priests\' opinion', ['church', 'priest'], 'The faith holds substantial temporal power; offerings fund civic works and its opinion'),
   phrase(/\bThey denounce the (guild|criminals) from the pulpit;/g, 'They denounce the $1 in the temples;', ['church'], 'They denounce the $1 in public;'),
+  phrase(/\bThere are clergy here, but the church has little say\b/g, 'There are clergy here, but they have little say'),
+  phrase(/\bMajor church institutions hold structural influence\./g, 'The great houses of the faith hold structural influence.'),
+  phrase(/\bClergy and church institutions exercise meaningful civic influence\b/g, 'The clergy and the houses of the faith exercise meaningful civic influence'),
+  // a person's constraint (data/npcStructureVariants.js)
+  phrase(/\bHas no say over the church or its clergy, and can only ask\./g, 'Has no say over the clergy, and can only ask.'),
+  phrase(/\bThere is not enough coin for both the church's roof and the poor box\./g, 'There is not enough coin for both the temple\'s roof and the poor box.'),
   // the ties between two people and the faith's plot hook (data/npcData.js)
   phrase(/ is godparent to (.+?)'s eldest child\./g, ' stood witness at the naming of $1\'s eldest child.'),
   phrase(/ hears (.+?)'s confession each week\b/g, ' hears $1\'s troubles each week'), // U1b (2), E-157 point 4 (a): the one who hears keeps the other's secrets
@@ -83,6 +89,8 @@ export const CHURCH_PHRASES_ELSEWHERE = Object.freeze([
   phrase(/\bThe tithe is split\b/g, 'The offerings are split'),
   // the arrival scene (generators/structuralValidator.js)
   phrase(/\bA stone cathedral (?:anchors|stands on) the high ground\./g, 'A stone temple stands on the high ground.', ['church'], 'The high ground is built up in stone.'),
+  phrase(/\bThe great cathedral's spire is the tallest thing for miles\b/g, 'The great temple\'s spire is the tallest thing for miles'),
+  phrase(/\bA cathedral stands over the settlement, larger than anything else in it\b/g, 'A great temple stands over the settlement, larger than anything else in it'),
   phrase(/\bThe cathedral bell tower is the first thing visible\b/g, 'The great temple\'s tower is the first thing visible', ['church'], 'A tower is the first thing visible'),
   // the crime and the plot hook (generators/safetyProfile.js)
   phrase(/\b(?:People's trust in the church is cover for fraud: fake relics, forged dispensations, and corrupt clergy who are in it for the money|The church's moral authority provides cover for sophisticated fraud\. Fake relics, forged dispensations, and corrupt clergy who treat their position as a commercial opportunity)\./g, 'People\'s trust in the temple is cover for fraud: fake relics, forged grants, and corrupt priests who are in it for the money.', ['church', 'priest'], 'People\'s faith is cover for fraud: fake relics, forged grants, and sellers of blessings who are in it for the money.'),
@@ -121,12 +129,20 @@ export const CHURCH_PHRASES_ELSEWHERE = Object.freeze([
   phrase(/\btithes on one side, debts and contracts on the other\. Church land exemptions and the church's rules on lending are a standing grievance with the merchants\./g, 'offerings on one side, debts and contracts on the other. The temples\' land exemptions and their rules on lending are a standing grievance with the merchants.', ['church'], 'offerings on one side, debts and contracts on the other. The faith\'s land exemptions and its rules on lending are a standing grievance with the merchants.'),
 ]);
 
+/** The rows above that speak of the house itself: a church, a cathedral, a parish. They are read too in the four cultures of the six whose
+ * house of worship prints by another word (`churchWordCultures.js :: churchNameHeld`), beside whose temples no church stands. */
+const CHURCH_HOUSE_PHRASES = Object.freeze(CHURCH_PHRASES_ELSEWHERE.filter((p) => /church|cathedral|parish|pulpit/i.test(p.re.source)));
+/** The rows that name a cathedral: the great house prints "Great temple" in every culture, so they are read in every town that names one. */
+const CATHEDRAL_PHRASES = Object.freeze(CHURCH_PHRASES_ELSEWHERE.filter((p) => /cathedral/i.test(p.re.source)));
+
 /** The church's set's pool. */
 const CHURCH_POOL = 'churchLinesElsewhere:CHURCH_PHRASES_ELSEWHERE';
 /** The names' set's pool (`data/houseNameLinesByCulture.js`). */
 const HOUSE_LINES_POOL = 'houseNameLinesByCulture:HOUSE_NAME_LINES_BY_CULTURE';
 /** The names' role words' pool (`data/houseRoleWordsByCulture.js`). */
 const HOUSE_ROLES_POOL = 'houseRoleWordsByCulture:HOUSE_ROLE_WORDS_BY_CULTURE';
+/** The pool of the lines that presumed more than the place holds (`data/placeLines.js`). */
+const PLACE_POOL = 'placeLines:PLACE_LINES';
 
 /** The phrase's word in this town: its declared set drawn through the door on the record (the culture's line where the
  * record admits it, else its twin). @param {PhraseTwin} entry @param {unknown} record @param {string} [poolId]
@@ -165,10 +181,14 @@ const namesCellOf = (set, key) => (key != null && Object.hasOwn(set, key) ? set[
  */
 export function churchLineShown(line, record) {
   if (typeof line !== 'string' || !line || isMakersWords(record, line)) return line;
-  const houseLines = namesCellOf(HOUSE_NAME_LINES_BY_CULTURE, namesKeyOf(record));
-  const named = houseLines ? phrasesShownIn(houseLines, line, record, HOUSE_LINES_POOL) : line;
-  if (churchWordsHeld(record)) return /** @type {T} */ (/** @type {unknown} */ (named));
-  return /** @type {T} */ (/** @type {unknown} */ (phrasesShownIn(CHURCH_PHRASES_ELSEWHERE, named, record)));
+  const said = String(lineSaidAnew(line)); // a stored line another line of the same settlement denied (SLIPS POWER)
+  const key = namesKeyOf(record);
+  const placed = phrasesShownIn([...PLACE_LINES, ...(namesCellOf(HOUSES_BY_CULTURE, key) || [])], said, record, PLACE_POOL);
+  const houseLines = namesCellOf(HOUSE_NAME_LINES_BY_CULTURE, key);
+  const named = houseLines ? phrasesShownIn(houseLines, placed, record, HOUSE_LINES_POOL) : placed;
+  const rows = !churchWordsHeld(record) ? CHURCH_PHRASES_ELSEWHERE : !churchNameHeld(record) ? CHURCH_HOUSE_PHRASES
+    : resolveSettlementCulture(record) == null ? [] : CATHEDRAL_PHRASES;
+  return /** @type {T} */ (/** @type {unknown} */ (phrasesShownIn(rows, named, record)));
 }
 
 /** A line read through a table of phrases, in this town. @param {ReadonlyArray<PhraseTwin>} table
@@ -179,7 +199,8 @@ function phrasesShownIn(table, line, record, poolId = CHURCH_POOL) {
     entry.re.lastIndex = 0;
     if (!entry.re.test(out)) continue;
     entry.re.lastIndex = 0;
-    out = out.replace(entry.re, phraseWordIn(entry, record, poolId));
+    const word = phraseWordIn(entry, record, poolId);
+    out = out.replace(entry.re, poolId === CHURCH_POOL ? inWorshipWords(word, /** @type {never} */ (record)) : word);
   }
   return out;
 }
@@ -200,6 +221,23 @@ const storedNameOf = (instOrName) => (typeof instOrName === 'string' ? instOrNam
  * @returns {string}
  */
 export function houseNameShownIn(instOrName, record) {
+  return ofItsSize(houseNameInCulture(instOrName, record), record);
+}
+
+/**
+ * A village's office in a place that is no village (the slips on the words of a size, 2026-12-25): "Village headman" and "Village militia"
+ * are said without the village in a hamlet, where "the village" is another place a few miles off, and in a town.
+ * @param {string} name @param {unknown} record @returns {string}
+ */
+function ofItsSize(name, record) {
+  const tier = String(/** @type {{ tier?: unknown } | null | undefined} */ (record)?.tier ?? '').toLowerCase();
+  return tier && tier !== 'village' ? withoutVillage(name) : name;
+}
+/** The two offices alone: a house a maker calls "Village green" keeps its name. @param {string} name @returns {string} */
+const withoutVillage = (name) => name.replace(/^Village (headman|militia)$/, (_, office) => office[0].toUpperCase() + office.slice(1));
+
+/** The house's name by the culture's table, whatever the place's size. @param {unknown} instOrName @param {Parameters<typeof resolveSettlementCulture>[0]} record @returns {string} */
+function houseNameInCulture(instOrName, record) {
   const label = institutionHouseLabel(instOrName);
   const culture = label ? resolveSettlementCulture(record) : null;
   if (culture == null) return label;
@@ -209,7 +247,9 @@ export function houseNameShownIn(instOrName, record) {
 }
 
 /** @type {Readonly<Record<string, readonly string[]>>} a house's culture cells as they read before their capitals changed */
-const EARLIER_CELL_FORMS = Object.freeze({ 'Druid Circle': Object.freeze(['Grove Circle']) });
+const EARLIER_CELL_FORMS = Object.freeze({ 'Druid Circle': Object.freeze(['Grove Circle']),
+  // the halls that were a governor's or an overseer's where neither rules (SLIPS POWER)
+  'Town hall': Object.freeze(["Governor's hall", "Overseer's hall"]), 'City hall': Object.freeze(["Governor's palace", "Governor's hall"]) });
 
 /** Every culture key a town can carry: the six, the five, the chosen (CULTURES WIRE 1), and the blend. */
 const EVERY_CULTURE = Object.freeze([...CHURCH_WORD_CULTURES, 'arabic', 'east_asian', 'mesoamerican', 'south_asian', 'steppe', 'west_african', 'east_african', 'mixed']); // CULTURES WIRE 1
@@ -227,7 +267,8 @@ export function houseNameFormsOf(instOrName) {
   // and where the label itself was respelled (rows 533 and 535), the stored name it printed as before
   const stored = storedNameOf(instOrName);
   const earlier = [institutionEarlierLabel(instOrName), ...(Object.hasOwn(HOUSE_LABEL_WORDS, stored) ? [stored] : []), ...(EARLIER_CELL_FORMS[stored] || []), ...earlierPrintedNames(stored)];
-  return [...new Set([label, ...earlier, ...Object.values(row), ...EVERY_CULTURE.map((culture) => houseNameShownIn(instOrName, { config: { culture } }))])];
+  const forms = [label, ...earlier, ...Object.values(row), ...EVERY_CULTURE.map((culture) => houseNameShownIn(instOrName, { config: { culture } }))];
+  return [...new Set([...forms, ...forms.map(withoutVillage)])]; // and as a hamlet and a town print a village's office
 }
 
 /**

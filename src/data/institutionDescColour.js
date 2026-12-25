@@ -19,8 +19,8 @@
 const COLOUR = Object.freeze({ colour: true });
 
 export const DESC_VARIANT_COLOUR_DECLARATIONS = Object.freeze({
-  "Every household works just enough land to stay alive.": COLOUR,
-  "Each family tills a small holding, all of it for the table.": COLOUR,
+  "Every household works its own land, and eats from it first.": COLOUR,
+  "Each family tills a small holding, and fills its own table first.": COLOUR,
   "A shared cellar where the thorp keeps grain, roots, and preserved food in case a harvest fails.": COLOUR,
   "Grain, roots, and preserves, kept in a common underground store for a bad year.": COLOUR,
   "Nets, traps, and racks for drying. Whoever fishes the water here keeps them.": COLOUR,

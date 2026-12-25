@@ -1,6 +1,6 @@
 /**
- * data/rumors/rumorLineDeclarations.js: THE RUMOUR LINES THAT SPEAK OF SOMEONE COMING OR GOING, or of someone whose work needs a water or
- * a gate, each with what it needs and the crises it is not told in: nobody carts goods in or passes through while a siege stands or a sickness keeps the place closed. Keyed by the line's id in
+ * data/rumors/rumorLineDeclarations.js: THE RUMOUR LINES THAT SPEAK OF SOMEONE COMING OR GOING, or of someone whose work needs a water, a
+ * gate or a bell, each with what it needs and the crises it is not told in: nobody carts goods in or passes through while a siege stands or a sickness keeps the place closed. Keyed by the line's id in
  * `rumorLines.js` (a generated file, so the declarations stand beside it). `domain/rumors/rumorWords.js` passes a refused line
  * over for the next of its pool; the line stays in the pool, so no keyed place moves.
  */
@@ -20,6 +20,7 @@ export const RUMOR_LINE_DECLARATIONS = Object.freeze({
   'RUM.teller.inn.2': COMES_AND_GOES,
   'RUM.teller.inn.5': COMES_AND_GOES,
   'RUM.teller.temple.2': COMES_AND_GOES,
+  'RUM.teller.temple.3': Object.freeze({ needs: Object.freeze(['church']), excludes: Object.freeze([]) }), // a bell-ringer where a house of worship stands: a burial ground alone has no bell
   'RUM.teller.grain.2': COMES_AND_GOES,
   // those who work a boat are met where a boat can go, and a gatekeeper where there is a gate
   'RUM.teller.water.1': BY_THE_WATER,

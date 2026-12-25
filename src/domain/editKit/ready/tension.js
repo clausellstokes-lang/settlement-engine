@@ -6,7 +6,7 @@
  *                where the timeline's memory gives the kind hooks of its own (no fire on the timeline: no arsonist), those in the list's stead
  * After each of them the house's own lines of the kind (data/readyLines/tensions.js), true whatever the timeline remembers.
  */
-import { HISTORICAL_EVENTS_DATA, historyDescVariantsOf, legitimacyHeldTensions, placedTensionTokens, tensionDescription } from '../../../data/historyData.js';
+import { HISTORICAL_EVENTS_DATA, historyDescVariantsOf, legitimacyHeldTensions, placedTensionTokens, ruleIsAccepted, tensionDescription } from '../../../data/historyData.js';
 import { sizedHistoryText } from '../../../generators/historyGenerator.js';
 import { buildCurrentTensionTokens, renderHistoryTemplate } from '../../../generators/historyTemplate.js';
 import { tensionByMemory } from '../../../generators/history/tensionByMemory.js';
@@ -38,7 +38,7 @@ export function ready({ settlement, houses, address, field }) {
   const remembered = memory.description;
   const canonical = tensionDescription(/** @type {any} */ (template), config);
   const only = remembered !== template.description || Boolean(template.descriptionByDirection)
-    || (template.type === 'legitimacy_crisis' && settlement.powerStructure?.publicLegitimacy?.isApproved === true);
+    || (template.type === 'legitimacy_crisis' && ruleIsAccepted(settlement.powerStructure?.publicLegitimacy));
   const said = remembered !== template.description ? [remembered] : [canonical, ...(only ? [] : historyDescVariantsOf(template.type))];
   const tokens = placedTensionTokens(buildCurrentTensionTokens(context), template.type, timeline);
   // the shortage's stock sentence names the good the record holds short, as the page prints it

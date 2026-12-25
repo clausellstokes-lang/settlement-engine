@@ -8,6 +8,7 @@
 //   2. The genuine history-generation data (AGE_BY_TIER, HISTORICAL_EVENTS_DATA,
 //      EVENT_TYPE_NAMES) consumed by historyGenerator.js.
 
+import { LEGITIMACY_HELD_TWINS, ruleIsAccepted } from './legitimacyHeld.js';
 import { HISTORY_DESC_VARIANTS } from './historyDescVariants.js';
 import { historyDescsBefore } from './historyDescBefore.js';
 import { pickVariant } from '../kernel/proseHash.js'; import { migrationDirectionOfConfig } from '../domain/migrationDirection.js'; import { resolveSibling } from '../domain/facts/drawDeclared.js';
@@ -1144,7 +1145,8 @@ export const HISTORICAL_EVENTS_DATA = [
     ],
     plotHooks: [
       "A would-be heir approaches outsiders to investigate a rival's past",
-      { text: 'The ailing ruler wants a final errand completed before naming a successor', excludes: ['ruler: council', 'ruler: elder', 'ruler: occupier', 'crisis: succession_void'] }, // CENSUS-3d unit 6; W2-FIX-DATA-5 (ww-544): no living ruler while the seat stands empty; W2-FIX-DATA-HISTORY item G (pf-160): an elders' council has no one ruler to name a successor
+      // it stays without " is ", " has " and their like: a past event's teller rolls once more for a line that has one (historyGenerator.js), and no roll may move
+      { text: 'Someone who hopes to lead next wants an errand done quietly before people choose', excludes: ['ruler: council', 'ruler: elder', 'ruler: occupier', 'crisis: succession_void'] }, // CENSUS-3d unit 6; W2-FIX-DATA-5 (ww-544): no living ruler while the seat stands empty; W2-FIX-DATA-HISTORY item G (pf-160): an elders' council has no one ruler to name a successor
       { text: 'Someone is poisoning the ruler slowly, and someone in the household knows', excludes: ['ruler: council', 'ruler: elder', 'ruler: occupier', 'crisis: succession_void'] }, // CENSUS-3d unit 6; W2-FIX-DATA-5 (ww-545's sibling): the same; W2-FIX-DATA-HISTORY item G: the twin carries its sibling's conditions
     ],
     // TAIL-HISTORY Y13 (the chair's ruling, 2026-11-15: Y5 widened to every type; READ-ALL's aftermath shape): the words where the timeline holds no event of this type (generators/history/tensionByMemory.js :: tensionByMemory): a live quarrel, present tense, no past event (VETOABLE wording, the owner's)
@@ -1248,7 +1250,7 @@ export const HISTORICAL_EVENTS_DATA = [
     ],
     plotHooks: [
       'The crime wave is coordinated by someone who needs a pretext',
-      { text: 'A guard captain is on the payroll of the criminal network', needs: ['watch'] }, // CENSUS-3d unit 6; W2-FIX-DATA: a captain of the guard needs a watch, not a household levy (c04)
+      { text: 'One of the watch is on the payroll of the criminal network', needs: ['watch'] }, // CENSUS-3d unit 6; W2-FIX-DATA: a captain of the guard needs a watch, not a household levy (c04)
       'The vigilantes have begun to punish innocent people on bad information',
     ],
     // TAIL-HISTORY Y13 (the chair's ruling, 2026-11-15: Y5 widened to every type; READ-ALL's aftermath shape): the words where the timeline holds no event of this type (generators/history/tensionByMemory.js :: tensionByMemory): a live quarrel, present tense, no past event (VETOABLE wording, the owner's)
@@ -1469,13 +1471,13 @@ export const HISTORICAL_EVENTS_DATA = [
     description: 'The {route_type} trade that had built the settlement failed, and within a few hard years the money was gone',
     factions: ['Displaced traders', 'Workers left without wages', 'Rivals who profited from the diversion'],
     plotHooks: [
-      { text: 'The route could be reopened, but someone with power prefers it stay closed', excludes: ['crisis: under_siege'] },
+      { text: 'An old trade route could be reopened, but someone with power prefers it stay closed', excludes: ['crisis: under_siege'] },
       'A caravan master swears the collapse was arranged, and kept the correspondence to prove it',
       'An old contract still obliges a distant partner to trade here, if anyone can enforce it',
     ],
     // TAIL-HISTORY Y5 (the chair's ruling, 2026-11-15; READ-ALL's aftermath shape): the words where the timeline holds no event of this type (generators/history/tensionByMemory.js :: tensionByMemory): a live quarrel, present tense, no past event (VETOABLE wording, the owner's)
-    byMemory: { unanchored: { description: 'Some here say that the trade the settlement lives on is about to fail and that buyers are going elsewhere, and others say it is only rumour',
-        factions: ['Traders who fear the buyers are going elsewhere', 'Workers afraid for their wages', 'Rivals who would gain if the trade moved'],
+    byMemory: { unanchored: { description: 'Some here say that the people who buy from this place are going elsewhere, and others say it is only rumour',
+        factions: ['Traders who fear the buyers are going elsewhere', 'Families who live by what is sold here', 'Rivals who would gain if the trade moved'],
         plotHooks: [
           { text: 'Someone with power would like the trade to go elsewhere, and is making things hard for the merchants', excludes: ['crisis: under_siege'] },
           { text: 'A trader swears a rival is spreading rumours to drive the buyers away, and has the letters to prove it', excludes: ['crisis: under_siege'] },
@@ -1483,7 +1485,7 @@ export const HISTORICAL_EVENTS_DATA = [
           { text: 'Someone with power is bargaining in secret over who gets the trade the siege cut off', needs: ['crisis: under_siege'] },
         ] },
       // the words while a siege stands (tensionByMemory's `besieged`): the trade has stopped, so nobody asks whether it is about to
-      besieged: { description: 'The siege cut the trade the settlement lives on, and people are arguing about who should bear the loss',
+      besieged: { description: 'The siege cut off the trade there was, and people are arguing about who should bear the loss',
         factions: ['Traders who fear the buyers will not come back', 'Workers without wages', 'Those who hold the last goods'] } },
     severity: ['major'],
   },
@@ -2065,14 +2067,7 @@ export const HISTORY_DESC_SIBLINGS = Object.freeze({
  * approved or endorsed (`powerStructure.publicLegitimacy.isApproved`, true of every endorsed seat), each takes its twin,
  * which says what is true there: most accept the seat, and the quarrel is a minority's. VETOABLE wording (the owner's).
  */
-export const LEGITIMACY_HELD_TWINS = Object.freeze({
-  'The right of the current authority to rule was openly and widely questioned, and no one could agree on who, if anyone, held a legitimate claim':
-    'The right of the current authority to rule was openly questioned, and though most here came to accept it, the doubters never quite let the question drop',
-  'The right of the current authority to rule is openly and widely questioned, and no one can agree on who, if anyone, holds a legitimate claim':
-    "Most here accept the current authority's right to rule, but some question it openly and will not let the question drop",
-  'Those in power are paying people to speak for them at the gatherings, because no one will do it for free':
-    'Those in power are paying people to speak for them at the gatherings, so that their backers sound louder than the doubters',
-});
+export { LEGITIMACY_HELD_TWINS, ruleIsAccepted };
 /** Each twin back to its form (a seat the record does not call approved). */
 const LEGITIMACY_HELD_FORMS = Object.freeze(Object.fromEntries(Object.entries(LEGITIMACY_HELD_TWINS).map(([form, twin]) => [twin, form])));
 /**
@@ -2081,11 +2076,11 @@ const LEGITIMACY_HELD_FORMS = Object.freeze(Object.fromEntries(Object.entries(LE
  * moves. Read at the history step and its section regeneration (`historyGenerator.js :: generateHistory`, the power
  * structure it is handed) and again at assembly, where the legitimacy is final (`power/rosterText.js :: settleTensionsToRoster`).
  * @template {Record<string, any>} T
- * @param {T[]} tensions @param {{ publicLegitimacy?: { isApproved?: boolean } } | null | undefined} powerStructure @returns {T[]}
+ * @param {T[]} tensions @param {{ publicLegitimacy?: { isApproved?: boolean, label?: unknown } } | null | undefined} powerStructure @returns {T[]}
  */
 export const legitimacyHeldTensions = (tensions, powerStructure) => {
   /** @type {Readonly<Record<string, string>>} */
-  const swap = powerStructure?.publicLegitimacy?.isApproved === true ? LEGITIMACY_HELD_TWINS : LEGITIMACY_HELD_FORMS;
+  const swap = ruleIsAccepted(powerStructure?.publicLegitimacy) ? LEGITIMACY_HELD_TWINS : LEGITIMACY_HELD_FORMS;
   let moved = false;
   const next = tensions.map((t) => {
     if (t?.type !== 'legitimacy_crisis') return t;

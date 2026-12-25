@@ -80,7 +80,8 @@ describe('who the ruler is', () => {
 describe('a place whose government is named for the one who rules', () => {
   // RE-AIMED 2026-12-23 (81215189b0, R128 to R132: under a siege the houses decide whom they back): was the city pick-45, whose Military no longer
   // holds the seat; no besieged city of 410 of this family is a queen's, and this is the first town that is a warrior lady's
-  const QUEENS = forge('town', 'pick-142', { culture: 'germanic', ...struck('under_siege') });
+  // RE-KEYED 2026-12-25: pick-142 -> pick-155, the lowest besieged town of a born Warrior Lady; the forge was changed on purpose since and the towns moved
+  const QUEENS = forge('town', 'pick-155', { culture: 'germanic', ...struck('under_siege') });
   const person = [...PLACES, QUEENS].map((s) => ({ s, words: ruleSaidOf(s, () => '').person })).filter(({ words }) => words);
 
   test('the account names the ruler in one sentence and never says "it" of them', () => {
@@ -122,12 +123,12 @@ describe('a place whose government is named for the one who rules', () => {
 
   test('the besieged town of a born lady, word for word; under an occupation she answers to the occupiers', () => {
     const queen = rulerOf(QUEENS);
-    expect([QUEENS.name, QUEENS.powerStructure.government, queen.name]).toEqual(['Königsbeck', 'Warrior Lady', 'Cunigund Unterberger']);
+    expect([QUEENS.name, QUEENS.powerStructure.government, queen.name]).toEqual(['Großenland', 'Warrior Lady', 'Augard Vogt']);
     const say = (/** @type {any} */ s) => governanceAccountOf(s)?.text;
-    expect(say(QUEENS)).toMatch(/^Cunigund Unterberger, Herzogin, rules Königsbeck\. Poverty and insecurity have cost the Warrior Lady her standing\. Few in Königsbeck still accept her right to rule\. /);
-    expect(say({ ...QUEENS, stress: [{ type: 'occupied' }] })).toMatch(/^Cunigund Unterberger, Herzogin, answers to the occupiers of Königsbeck\. /);
+    expect(say(QUEENS)).toMatch(/^Augard Vogt, Herzogin, rules Großenland\. Poverty and insecurity have cost the Warrior Lady her standing\. Few in Großenland still accept her right to rule\. /);
+    expect(say({ ...QUEENS, stress: [{ type: 'occupied' }] })).toMatch(/^Augard Vogt, Herzogin, answers to the occupiers of Großenland\. /);
     const seen = entry(QUEENS, queen);
-    expect([seen.shownName, seen.titled, seen.born, seen.cardDoor, seen.cardPowerTail]).toEqual(['Cunigund Unterberger', 'Herzogin', 'born to the title', null, 'first of the Military']);
+    expect([seen.shownName, seen.titled, seen.born, seen.cardDoor, seen.cardPowerTail]).toEqual(['Augard Vogt', 'Herzogin', 'born to the title', null, 'first of the Military']);
     expect(rootsOf(QUEENS).get(String(queen.id))?.kind).toBe('old-family');
   });
 

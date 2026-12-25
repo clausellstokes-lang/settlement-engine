@@ -357,7 +357,7 @@ export const POLITICAL_FLAVOR = {
     // second point" was false in all 4 towns that print it (legitimacy Approved or Endorsed in three, one power in the
     // fourth): the line keeps its event and claims neither a contested right nor a plurality of powers.
     (r) =>
-      `The ${pickRandom2(r.filter((s) => s.type === "political"))?.name || "this event"} decided who holds power here, and every household still tells it the way its own side remembers it`,
+      `The ${pickRandom2(r.filter((s) => s.type === "political"))?.name || "this event"} changed who has a say here, and every household still tells it the way its own side remembers it`,
     (r) =>
       `People still ask in private whether the ${pickRandom2(r.filter((s) => s.type === "political"))?.name || "this event"} gave the present rulers any right to rule, and nobody in charge wants the question asked aloud`,
   ],

@@ -57,7 +57,7 @@ const frozen = (lines) => Object.freeze(lines.map((l) => Object.freeze({
 export const DAWN_WORK = Object.freeze({
   /** `food`: the food capacity is critical or collapsed. */
   food: frozen([
-    { id: 'F0', text: 'Foragers leave before light, and there is a queue at the granary before the ovens are warm.', needs: ['institution: granary'], excludes: ['crisis: under_siege'] },
+    { id: 'F0', text: 'Foragers leave before light, and there is a queue for grain before the ovens are warm.', needs: ['institution: granary'], excludes: ['crisis: under_siege'] },
     { id: 'F1', text: 'People are out looking for food before it is light.', needs: [] },
     { id: 'F2', text: 'Those who fish are out before light, and people eat whatever they bring back.', needs: ['fish'], excludes: ['crisis: under_siege'] },
     { id: 'F3', text: 'Hunters are out before light, and the rest of the day waits on what they bring home.', needs: ['game'], excludes: ['crisis: under_siege'] },
@@ -128,7 +128,7 @@ export const DAWN_WORK = Object.freeze({
     { id: 'B12', text: 'At {inn}, breakfast is already being served to those who mean to set out early.', needs: ['institution: tavern', 'route open'], excludes: ['crisis: under_siege', 'crisis: plague_onset'] },
     { id: 'B13', text: 'At first light the beasts are driven out to graze on the common.', needs: ['institution: commonGrazing', 'tier: ≤ village'], excludes: ['crisis: under_siege'] },
     { id: 'B14', text: 'The first boats are being unloaded at {docks} as it grows light.', needs: ['docks', 'navigable'], excludes: ['crisis: under_siege', 'crisis: plague_onset'] },
-    { id: 'B15', text: 'The granary is opened, and the first grain goes out to be ground.', needs: ['institution: granary', 'institution: mill'] },
+    { id: 'B15', text: 'The stores are opened, and the first grain goes out to be ground.', needs: ['institution: granary', 'institution: mill'] },
     { id: 'B16', text: 'The fires under {bathhouse} are lit before dawn, so the water is hot when the first bathers come.', needs: ['institution: bathhouse'] },
     { id: 'B17', text: 'The night\'s guard comes down off the walls at first light, and the day\'s guard goes up.', needs: ['walls', 'guardPresence'] },
     { id: 'B18', text: 'People walk the fields first to see how they stand.', needs: ['institution: farmland', 'tier: ≤ village'], excludes: ['crisis: under_siege'] },

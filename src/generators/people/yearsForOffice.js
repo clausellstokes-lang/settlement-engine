@@ -3,6 +3,8 @@
  * card (`physical.age`) stays inside and only keeps a family straight: a parent is older than their child. An office people
  * come to late in life never falls to somebody in their twenties, so an elder is not the child of a younger neighbour.
  */
+import { cultureTrueFaceOfRole, cultureTrueFaceOfTitle } from '../../data/holderTitleForms.js';
+
 /** @type {ReadonlyArray<Readonly<{ held: RegExp, tooYoung: RegExp, years: string }>>} the offices, by the words of a card's role or title */
 const LATE_OFFICES = Object.freeze([
   Object.freeze({ held: /\b(?:elder|eldest|headman|headwoman)\b/i, tooYoung: /twenties|thirties|forties/, years: 'fifties' }),
@@ -16,6 +18,6 @@ const LATE_OFFICES = Object.freeze([
 export function yearsForOffice(card) {
   const age = card?.physical?.age;
   if (typeof age !== 'string') return;
-  const office = LATE_OFFICES.find((row) => row.held.test(`${card.role || ''} | ${card.title || ''}`));
+  const office = LATE_OFFICES.find((row) => row.held.test(`${cultureTrueFaceOfRole(card) || ''} | ${cultureTrueFaceOfTitle(card) || ''}`)); // through the door: a dean is a dean where the culture says "the senior priest"
   if (office && office.tooYoung.test(age)) card.physical = { ...card.physical, age: age.replace(office.tooYoung, office.years) };
 }

@@ -16,6 +16,7 @@
  *
  * Pure: no randomness, no clock.
  */
+import { liveInstitutionNames } from './liveInstitutionNames.js';
 import { institutionalCatalog } from '../../data/institutionalCatalog.js';
 import { nativeSemanticName } from '../content/customContentSemanticAuthority.js';
 import { isLiveInstitution } from '../institutions/institutionRoster.js';
@@ -74,3 +75,9 @@ export function hasMarketInstitution(institutions) {
 export function marketOf(record) {
   return hasMarketInstitution(/** @type {ReadonlyArray<unknown>} */ (record?.institutions));
 }
+
+/**
+ * Whether a house stands here that a reader would call the bank: money changers are none.
+ * @param {unknown} record the settlement @returns {boolean}
+ */
+export const bankByName = (record) => liveInstitutionNames(/** @type {Parameters<typeof liveInstitutionNames>[0]} */ (record)).some((name) => /\bbank|counting.?house|stock exchange/i.test(name));

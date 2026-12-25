@@ -38,7 +38,10 @@ describe('a settlement that keeps an account of goods: the stored answer, and no
   test('each state in its words', () => {
     expect(said(mark('stopped', ['iron_ore']))).toEqual(STOPPED('iron ore'));
     expect(said(mark('short', ['iron_ore']))).toEqual(SHORT('iron ore'));
-    expect(said(mark('bought', ['iron_ore']))).toEqual(BOUGHT);
+    // the word is an import's: said where the list of imports names the ware or what it is made of, and nowhere else (the slips list, 49)
+    const bought = [{ house: SMITH, state: 'bought', wares: ['iron_ore'] }];
+    expect(said(townOf({ marks: bought, imports: ['Iron ore'] }))).toEqual(BOUGHT);
+    expect(said(townOf({ marks: bought, imports: ['Salt'] }))).toBeNull();
     expect(said(townOf())).toBeNull();
     expect(said(mark('short', ['iron_ore']), 'Tavern')).toBeNull();
     expect(said(mark('short', ['iron_ore']), 'No such place')).toBeNull();
@@ -54,7 +57,7 @@ describe('a settlement that keeps an account of goods: the stored answer, and no
     expect(said(town)).toBeNull();
   });
   test('a chain says its own stored supply', () => {
-    const at = (status, state, wares) => { const c = line({ status, supply: { state, wares } }); return wordOf(townOf({ chains: [c] }), c); };
+    const at = (status, state, wares) => { const c = line({ status, supply: { state, wares } }); return wordOf(townOf({ chains: [c], imports: ['Iron ore'] }), c); }; // the import bears "Trade dependent" out
     expect(at('vulnerable', 'bought', ['iron_ore'])).toEqual({ word: 'Trade dependent', mark: null, state: 'trade dependent' });
     expect(at('impaired', 'short', ['iron_ore'])).toEqual({ word: 'Short of iron ore', mark: null, state: 'short' });
     expect(at('impaired', 'stopped', ['iron_ore'])).toEqual({ word: 'Stopped for lack of iron ore', mark: null, state: 'stopped' });
@@ -73,7 +76,7 @@ describe('a chain says at least what its institutions say', () => {
   const FLETCHER = 'Bowyers & fletchers (guild)';
   /** @param {any[]} marks @param {any} [more] of the chain @param {any} [given] of the settlement */
   const cardOf = (marks, more = {}, given = {}) => {
-    const town = townOf({ marks, ...given });
+    const town = townOf({ marks, imports: ['Iron ore', 'Feathers'], ...given }); // what is bought is on the list of imports
     town.institutions.push({ name: FLETCHER, category: 'Crafts' });
     const card = chainLineShown(town, line({ processingInstitutions: [SMITH, FLETCHER], ...more }));
     return [card.word || card.mark, card.state, card.chain.status];

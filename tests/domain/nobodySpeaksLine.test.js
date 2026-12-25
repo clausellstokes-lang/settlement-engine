@@ -19,10 +19,13 @@ describe('the line of a power with nobody on the page', () => {
     for (const r of ROWS) expect(leaderlessLineOf(town([row(r)]), r[0]), r[0]).toBe(NOBODY_SPEAKS_LINE);
   });
 
-  it('is not said where somebody of the power is on the page, whatever their rank', () => {
+  // RE-AIMED 2026-12-25: old, nobody of whatever rank on the page; new, nobody who is first, by 7b38d8bb43 (RANKS: nobody leads two powers, so one with people on the page may have nobody first)
+  it('is not said where the first of the power is on the page, and is said where only others of it are', () => {
     const s = town([row(ROWS[5]), row(ROWS[4])]);
     s.npcs.push({ id: 'b', name: 'Bo', memberships: [{ power: 'Religion', rank: null }] });
     expect(leaderlessLineOf(s, 'Military')).toBe(NOBODY_SPEAKS_LINE); // anchored: said of the other power of the same record
+    expect(leaderlessLineOf(s, 'Religion')).toBe(NOBODY_SPEAKS_LINE);
+    s.npcs[s.npcs.length - 1].memberships[0].rank = 1;
     expect(leaderlessLineOf(s, 'Religion')).toBe('');
   });
 
