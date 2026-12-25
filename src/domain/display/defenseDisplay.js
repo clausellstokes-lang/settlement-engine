@@ -502,7 +502,7 @@ const READINESS_GATE_FOR = Object.freeze({
  */
 export function deriveDefenseReadiness(settlement) {
   const r = settlement || {};
-  const scores = r.defenseProfile?.scores || {};
+  const scores = defenceAsManned(r)?.scores || {}; // ROUND 2 (6)
   const gates = r.defenseProfile?.economicGates || {};
   /** @type {Record<string, number>} */
   const scoreFor = {
@@ -1108,3 +1108,4 @@ function ringNoteAsTheLawStands(row, settlement) {
   if (row.key === 'organized' && row.note !== RING_AMONG_RIVAL_GANGS_NOTE && /violence|streets quiet/i.test(row.note) && !lawFearedHere(settlement)) return Object.freeze({ ...row, note: RING_WITH_NO_LAW_NOTE });
   return row.key === 'semi-organized' && row.note === CRIM_STRUCTURE_DATA['semi-organized'].note && smallDealingOnly(settlement) ? Object.freeze({ ...row, note: SMALL_DEALING_NOTE }) : row;
 }
+import { defenceAsManned } from '../facts/worksManned.js'; // ROUND 2 (6)

@@ -490,7 +490,7 @@ export function beastsRowPoolKey(monsterThreat, perimeter, force) {
  * @type {ReadonlySet<string>}
  */
 const HELD_PERIMETER_POOLS = new Set(['Beasts & Monsters: plagued, perimeter AND organized force', 'Beasts & Monsters: frontier, credible deterrence']);
-/** @param {string|null} poolKey @param {boolean} watchOnly @returns {string|null} */
+/** @param {string|null} poolKey @param {boolean} watchOnly or too few people for the works (ROUND 2, 6) @returns {string|null} */
 const noHeldPerimeterByAWatch = (poolKey, watchOnly) => (poolKey && watchOnly && HELD_PERIMETER_POOLS.has(poolKey) ? null : poolKey);
 
 /**
@@ -715,7 +715,7 @@ function chainArm(chainModifiers, arm) {
 export function defenseThreatProse(settlement, options = {}) {
   // F10 + F12: the walls and the five crisis dimensions answered once, from the defence and crisis readers (stateProseKernel law 5).
   options = factsAnswered(settlement, crisisAnswered(settlement, wallsAnswered(settlement, options)));
-  const dp = settlement?.defenseProfile || {};
+  const dp = defenceAsManned(settlement) || {}; // ROUND 2 (6): the marks as the people there are could man the works
   // FAULTS-WATCH item 5: this desk reads no stamped `compound.inst` flag; the internal row's court and prison are the live roster's
   const slots = { settlement: properFill(text(settlement?.name)) };
 
@@ -782,9 +782,9 @@ export function defenseThreatProse(settlement, options = {}) {
   };
 
   return Object.freeze({
-    beasts: rung(noHeldPerimeterByAWatch(beastsRowPoolKey(settlement?.config?.monsterThreat, walls, force), watchOnly)),
+    beasts: rung(noHeldPerimeterByAWatch(beastsRowPoolKey(settlement?.config?.monsterThreat, walls, force), watchOnly || tooFewHands(settlement).any)),
     invasion: rungWith(
-      withinTheBar(watchOnly ? null : invasionRowPoolKey(walls, garrison || contracted, militia), dp.scores?.military),
+      withinTheBar(watchOnly || (tooFewHands(settlement).any && (garrison || militia || contracted)) ? null : invasionRowPoolKey(walls, garrison || contracted, militia), dp.scores?.military),
       noSupplyUnderACrisis(defenceSupplyPoolKey(settlement?.defenseProfile?.chainModifiers, force), settlement?.stress),
     ),
     // ⛔ THE KEY READS THE LEGAL ROW'S OWN COURT (BAR8-DESKS-2, 2026-11-18; the chair's ruling BR32 (4), the reader's M1):
@@ -1019,7 +1019,7 @@ export function defensePostureProse(settlement, options = {}) {
   // F10 + F12: the walls and the five crisis dimensions answered once, from the defence and crisis readers (stateProseKernel law 5).
   options = factsAnswered(settlement, crisisAnswered(settlement, wallsAnswered(settlement, options)));
   const slots = { settlement: properFill(text(settlement?.name)) };
-  const terrain = settlement?.resourceAnalysis?.terrain;
+  const terrain = settlement?.resourceAnalysis?.terrain, manned = defenceAsManned(settlement); // ROUND 2 (6)
   // THE DM'S FIELD ALL THREE LENSES SIT BESIDE. Read through the projection's own path
   // reader so this desk cannot spell the path differently from the registry that declares it.
   const dmField = readProsePath(settlement, DM_FIELD_FRAMED_BY_BLOCK['DS-DEF-1']), corpus1 = corpusAdmittingDefenceLines(CORPUS, 'DS-DEF-1', settlement); // ROUND 1 (3, 4, D2)
@@ -1040,8 +1040,8 @@ export function defensePostureProse(settlement, options = {}) {
   };
 
   return Object.freeze({
-    posture: projected(withinTheBar(noStrongBesideAWeakBar(silentUnderAnOccupation(posturePoolKey(settlement?.defenseProfile?.readiness?.score), settlement?.stress),
-      settlement?.defenseProfile?.readiness?.score, settlement?.defenseProfile?.scores?.military), settlement?.defenseProfile?.scores?.military,
+    posture: projected(withinTheBar(noStrongBesideAWeakBar(silentUnderAnOccupation(posturePoolKey(manned?.readiness?.score), settlement?.stress),
+      manned?.readiness?.score, manned?.scores?.military), manned?.scores?.military,
     ), corpusAdmittingPostureLines(corpus1, settlement)),
     terrain: projected(terrainDefencePoolKey(terrain)),
     prize: projected(strategicPrizePoolKey(terrain)),
@@ -1375,7 +1375,7 @@ function stressList(stress) {
  * @param {unknown} stress @returns {StressEntry|null}
  */
 export function activeDefenceStress(stress) {
-  return stressList(stress).find((entry) => DEFENSE_STRESS_STATUS[text(entry?.type)]) || null;
+  return leadingCrisisOf(stressList(stress).filter((entry) => DEFENSE_STRESS_STATUS[text(entry?.type)])); // ROUND 2 (5): by rank, never by the list's order
 }
 
 /**
@@ -2427,4 +2427,4 @@ export const DEF10_FACT_SPOKEN_AT = Object.freeze({
   posture: 'defense.militaryStatus',
   badge: 'defense.threatAssessment',
   overall: 'defense.postureHeader',
-});
+}); import { leadingCrisisOf } from '../crisesShown.js'; import { defenceAsManned, tooFewHands } from '../../facts/worksManned.js'; // ROUND 2 (5, 6)

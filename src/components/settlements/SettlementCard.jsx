@@ -26,6 +26,7 @@ import { ledgerColumns, ledgerFold, LEDGER_PHONE, LEDGER_TIGHT } from './ledgerC
 import { useStore } from '../../store/index.js'; import { shownCustomTraditions } from '../../lib/customContentDraw.js';
 import { t } from '../../copy/index.js';
 import { relColor } from '../../domain/display/relationshipColors.js';
+import { leadingCrisisOf } from '../../domain/display/crisesShown.js'; // ROUND 2 (5): the crisis that leads, by rank
 import { track, EVENTS } from '../../lib/analytics.js';
 import { purchasesOpen } from '../../lib/launchGate.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
@@ -228,9 +229,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
   // dossier header consumes (OutputContainer's stressObj derivation feeds
   // DossierHeaderRow, which renders stressObj.label). Read-only projection over the
   // live settlement blob; a settlement with no active stressor shows no memo-line.
-  const stressObj = s.settlement?.stress
-    ? (Array.isArray(s.settlement.stress) ? s.settlement.stress[0] : s.settlement.stress)
-    : null;
+  const stressObj = leadingCrisisOf(s.settlement?.stress);
   // A crisis's name is written with one capital (row 795).
   const memoLine = stressObj?.label ? stressObj.label.charAt(0) + stressObj.label.slice(1).toLowerCase() : null;
 

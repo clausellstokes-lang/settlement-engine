@@ -7,13 +7,24 @@ Lane lane/r2-force-2026-12-25, cut at 72c291af. Merged in: lane/slips-defence-20
 - 1: cured. lawBand.js holds the band at "weak" at most where nobody enforces the law and the safety word is below Moderate, and at "strained" at most where a crisis has split the rule or the seat stands empty. The clause, the Foundations row and the lines that ask the band read it. No score moves.
 - 2: cured. src/domain/display/whoJudges.js is the one reader of who settles a quarrel where no court sits: the government's own box, the reeve's house, or a card that says so. The lines ask it where they are printed (defenceTruths.js, guardLineUnderTheLaw.js).
 
+- 3: cured. forceTruths.js names organized crime only where the page says that crime is organized; the chair's line stands letter for letter.
+- 4: cured. Under a siege, an occupation or a press of creatures the threats say what is (forceTruths.js :: invasionNow, beastsNow). The pool lines in the conditional carry the marks no crisis: under_siege, occupied, and five plain lines speak in a siege.
+- 5: cured at the print (crisesShown.js): the Defence page, the book and the journal name every crisis; the head of a dossier, the Library's line and the desk take the one that leads by rank. src/components/map is left alone, and so are the forge's readers.
+- 6: cured in print. facts/worksManned.js asks whether the people there are could man the works; where they could not, the badge reads "Lightly defended" at most and the marks for creatures and war Weak at most. The record is not written and no score moves.
+- 7: cured. The hireling hall is out of the safety lines, the card of military contracts and "for hire". The scores read what they read. Left: a mercenary quarter still asks for a hireling hall before it (spatialData.js), the ladder of the halls, and whom a crisis moves (crisisMoves.js): none of them says that the hall fights.
+- 8: cured. people/linesOfVolunteers.js holds one twin for every line of a paid force, chosen by orderForceOf after the same draw, and asked again at the print. No pay is cut where nobody is paid.
+- 9, 10: cured by marks alone.
+- 11: most of it stood cured by lane/slips-place-2026-12-25; the lines of the safety profile are now written whole for the many, and one that had no row ("Offenders the hall catches") has one. The rows stand in oneHouseOrMany.js, which that lane holds.
+- 12: cured, the one label.
+- 13: cured by the threat's line, and the desk's line gives way in a siege.
+
 ## What is next
 
-Classes 3 to 13, the sweep tests/domain/coherence/round2Force.test.js, the tests of the touched files against the start commit.
+The sweep tests/domain/coherence/round2Force.test.js, the tests of the touched files against the start commit, the look at a phone's width.
 
 ## What is red and why
 
-- tests/domain/bar5LawBandFloor.test.js and bar5SafetyLawBand.test.js: the ground of class 1 changed on purpose; they are set to the new truth in the next step.
+- Being read now against the start commit.
 
 ## How to run the proof again
 

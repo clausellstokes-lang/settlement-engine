@@ -47,7 +47,7 @@ describe('THE ONE ROW on the maker\'s own page', () => {
     const words = leaves(container);
     // positive controls: the name, the threat's and the stress's words, the chip and the count are printed
     expect(container.querySelector('.lk-db__name').textContent).toBe('Erdenkul');
-    expect(words).toEqual(expect.arrayContaining(['Embattled', 'Famine', 'Canon']));
+    expect(words).toEqual(expect.arrayContaining(['Embattled region', 'Famine', 'Canon']));
     expect(words.join(' ')).not.toContain('hand edit'); // anchored: the same row is found to hold its words on the line above (RE-AIMED, row 459)
     for (const w of NOT_IN_THE_ROW) expect(words, w).not.toContain(w); // anchored: the same row is found to hold its words above
     expect(container.textContent).not.toMatch(/population|Raw|\b633\b/); // anchored: the same container is found to hold the name "Erdenkul" above
@@ -162,7 +162,7 @@ describe('A GALLERY VISITOR\'S BAR KEEPS ITS WORDS, ITS ROWS AND ITS HEIGHT', ()
       visit={{ name: 'Erdenkul', facts: ['Hills'], end: ['Shared Dec 1, 2026', '4 views'] }} />);
     const words = leaves(container);
     expect(container.querySelector('.lk-db__tier').textContent).toBe('Village'); // RE-AIMED (NEW WORDS 4, row 258): the dot stands before the next fact
-    expect(words).toEqual(expect.arrayContaining(['population 633', 'River', 'Hills', 'Embattled', 'Famine']));
+    expect(words).toEqual(expect.arrayContaining(['population 633', 'River', 'Hills', 'Embattled region', 'Famine']));
     expect(container.querySelector('.lk-db__id--row')).toBeNull();
     expect(Number(container.querySelector('.lk-db__seal svg').getAttribute('width'))).toBe(38);
   });

@@ -111,7 +111,7 @@ export const GUARD_LAW_FRAMES = Object.freeze([
  * @returns {string}
  */
 export function guardLineUnderTheLaw(text, record) {
-  return quarrelGoesToItsJudge(familiesUnheld(guardLineUnderTheBand(noWatchAmongNewcomers(courtSaidByItsName(guardLineSaidNow(text), record), record), record), record), record); // BAR7-ORDER (low.hook-party): the party, after the band
+  return quarrelGoesToItsJudge(familiesUnheld(guardLineUnderTheBand(noWatchAmongNewcomers(courtSaidByItsName(hallAsItStands(guardLineSaidNow(text), record), record), record), record), record), record); // BAR7-ORDER (low.hook-party): the party, after the band
 }
 
 /**
@@ -179,7 +179,7 @@ export const MILITIA_TURNS_OUT = lineText({ text: 'The militia turns out when ca
  * @param {string} text the stored line @param {unknown} record the settlement @returns {string}
  */
 export function safetyLineAsPrinted(text, record) {
-  let out = strangersKnownByNobody(courtSaidByItsName(String(text ?? ''), record), record);
+  let out = strangersKnownByNobody(courtSaidByItsName(crimeNamedAsItStands(hallAsItStands(String(text ?? ''), record), record), record), record);
   const m = FOOTHOLD.exec(out);
   if (m) {
     const key = criminalStructureKeyOf(/** @type {never} */ (record)) ?? 'none';
@@ -420,6 +420,7 @@ export function gatesAndTheWater(text, record) {
 // ── ROUND 2 (2026-12-25; docs/chair/2026-12-25/round-2/force.md, class 2) ── at the END, so no cited line above moves.
 import { quarrelJudgeOf } from './whoJudges.js';
 import { casesHeardHere } from './defenceTruths.js';
+import { crimeNamedAsItStands, hallAsItStands } from './forceTruths.js'; // classes 3 and 7
 
 /**
  * THE NO-WATCH LINES NAME WHO SETTLES A QUARREL AS THE POWER PAGE DOES: "the heads of the oldest families" (or "of households") where the

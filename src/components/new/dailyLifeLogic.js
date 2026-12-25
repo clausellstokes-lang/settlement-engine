@@ -1,5 +1,6 @@
 // dailyLifeLogic.js — Pure settlement-context extraction for DailyLifeTab.
 import { textOf } from '../../domain/facts/textOf.js';
+import { defenceAsManned } from '../../domain/facts/worksManned.js'; // ROUND 2 (6): the defence as the people there are could man it
 import { TIER_LABELS } from './design';
 import { computeEffectiveMagicPresence } from '../../generators/priorityHelpers.js';
 import { factsOf } from '../../domain/facts/factsOf.js';
@@ -22,7 +23,7 @@ export function extractSettlementContext(s) {
   const cfg      = s.config || {};
   const eco      = s.economicState   || {};
   const via      = s.economicViability || {};
-  const dp       = s.defenseProfile   || {};
+  const dp       = defenceAsManned(s) || {};
   const scores   = dp.scores          || {};
   const sp       = eco.safetyProfile  || {};
   const ps       = s.powerStructure   || {};

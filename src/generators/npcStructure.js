@@ -21,7 +21,7 @@
  * activeGoal replaces the existing goal.short field on enriched NPCs so
  * the DM sees one coherent goal derived from the current situation.
  */
-import { cardPlaceShown } from '../domain/people/cardPlaceShown.js';
+import { cardPlaceShown } from '../domain/people/cardPlaceShown.js'; import { lineOfTheForce } from '../domain/people/linesOfVolunteers.js';
 import { resolveDeclared, lineText, filterDeclared } from '../domain/facts/drawDeclared.js';
 import { factsOf } from '../domain/facts/factsOf.js';
 import { declarationAdmits, declarationOf } from '../domain/facts/factVocabulary.js';
@@ -797,12 +797,13 @@ export function enrichNPCsWithStructure(npcs, settlement) {
 
     // activeGoal replaces goal.short on enriched NPCs so the DM sees one coherent goal.
     // The settlement-derived goal is more specific than the generic role goal.
-    const held = heldByOthers(goalsNow, idx).has(String(lineText(tmpl.goal) ?? '').trim()); // REVIEW-INTAKE-4 + MERGE-R2: the held test reads the text the record stores
+    const goalLine = lineOfTheForce(lineText(tmpl.goal), settlement); // ROUND 2, force (8): the row's twin where the force is volunteers, after the same draw
+    const held = heldByOthers(goalsNow, idx).has(String(goalLine ?? '').trim()); // REVIEW-INTAKE-4 + MERGE-R2: the held test reads the text the record stores
     const updatedGoal = held
       ? npc.goal
       : npc.goal
-        ? { ...npc.goal, short: lineText(tmpl.goal) }
-        : { short: lineText(tmpl.goal), long: lineText(tmpl.goal) }; // CENSUS-1e: a field may become `{ text, … }` (R-C); the record stores the text
+        ? { ...npc.goal, short: goalLine }
+        : { short: goalLine, long: goalLine }; // CENSUS-1e: a field may become `{ text, … }` (R-C); the record stores the text
     goalsNow[idx] = updatedGoal?.short;
     const position = pooledLineOf(POSITION_VARIANTS, 'structuralPosition', looked, tmpl.position, npc, settlement, /** @type {ReturnType<typeof factsOf>} */ (facts), {}, said.position); // PEOPLE-1 B1: the row's pool; index 0 is the row's own line
 
@@ -812,7 +813,7 @@ export function enrichNPCsWithStructure(npcs, settlement) {
       structuralPosition: isHolder && holderHouseLineOf(npc) ? `${position} ${holderHouseLineOf(npc)}` : positionForStanding(npc, position), // BAR5-POWERS (1c-npc): the low-standing twin maps index 0 alone
       // PEOPLE-1 B1b: the row's constraint pool, keyed apart from the position; the old families' wordings only on a card whose
       // category IS `other` (the chair's (d)): a card that falls to that row keeps index 0
-      activeConstraint:   looked === OTHER_STABLE_DOMINANT && cat !== 'other' ? lineText(tmpl.constraint) : pooledLineOf(CONSTRAINT_VARIANTS, 'activeConstraint', looked, tmpl.constraint, npc, settlement, /** @type {ReturnType<typeof factsOf>} */ (facts), CONSTRAINT_ROW_GATES, said.constraint),
+      activeConstraint:   lineOfTheForce(looked === OTHER_STABLE_DOMINANT && cat !== 'other' ? lineText(tmpl.constraint) : pooledLineOf(CONSTRAINT_VARIANTS, 'activeConstraint', looked, tmpl.constraint, npc, settlement, /** @type {ReturnType<typeof factsOf>} */ (facts), CONSTRAINT_ROW_GATES, said.constraint), settlement),
       settlementCondition: condition,
       structuralRank:     standing.standing,
     };
@@ -833,7 +834,7 @@ export function constraintLinesOf(npc, settlement) {
   const own = String(lineText(post.tmpl.constraint) ?? '');
   if (post.looked === OTHER_STABLE_DOMINANT && post.cat !== 'other') return own ? [own] : [];
   const { candidates, slotsOf } = pooledRowsOf(CONSTRAINT_VARIANTS, post.looked, post.tmpl.constraint, npc, settlement, facts, CONSTRAINT_ROW_GATES);
-  return [...new Set(candidates.map(({ row, at }) => (at === 0 ? own : String(fillLine(row.text, slotsOf(row)) ?? ''))).filter(Boolean))];
+  return [...new Set(candidates.map(({ row, at }) => (at === 0 ? own : String(fillLine(row.text, slotsOf(row)) ?? ''))).filter(Boolean).map((line) => lineOfTheForce(line, settlement)))];
 }
 
 /** The pooled wordings that hold a condition and name no thing of the town, by their text. */

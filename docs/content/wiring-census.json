@@ -5,7 +5,7 @@
       "src/domain/display/stateProse/generalStateProse.js": "778418cb7eb37987f3f14863fda8b43dffcef24b2e3c6e91b60b5a8fd4bc7f25",
       "src/domain/display/stateProse/powerStateProse.js": "1b660e761a674405b8f5736b6b16c7e5bcdf099092134c9af1179a21a5c14617",
       "src/domain/display/stateProse/economyStateProse.js": "5dd84403e69b5a4bee79535ee63ab4f16d9148dc6270da03bed33ac2b0e2ab65",
-      "src/domain/display/stateProse/defenseStateProse.js": "52e3c28470b379e023cbc6c88d9f5e49aa57ed6bb4808e6b4cee4c4eb6ec0430",
+      "src/domain/display/stateProse/defenseStateProse.js": "7118a025271593216ef720af924db1ec51aa78e7a1822ed5451a88e92a89d726",
       "src/domain/display/stateProse/stressorsStateProse.js": "d7285fc93c9530ce6707394c3b18d2df4dbadf1a780797fef3edd9fa6d67e080",
       "src/domain/display/stateProse/warFaithStateProse.js": "e3c17afb8e07d402d4fb8b3a342d9d2c03bc958151b3bb3e0bcbe199eaedeac9",
       "src/domain/display/stateProse/dossierMounts.js": "66dc430305a530d9ea275c83aec18acd3ba0a7512bc687363369144fbcbed1ad"
@@ -18,12 +18,12 @@
       "src/domain/display/stateProse/stressorsStateProseCandidates.js": "ee0548fc8b662da76e4bf85a1fae30433e9f738277c774e16c6a7abd7fb93552",
       "src/domain/display/stateProse/warFaithStateProseCandidates.js": "b5b193dd2a2c83d077da5f82fd4a5fc5f5ad15a3b6a214725daf41ede442324b"
     },
-    "producerIndexFiles": 1899
+    "producerIndexFiles": 1904
   },
   "totals": {
     "pools": 861,
     "blocks": 69,
-    "variants": 3222,
+    "variants": 3226,
     "resolved": 492,
     "unresolved": 369,
     "resolvedWithPredicate": 321,
@@ -212,7 +212,7 @@
       ],
       "slotsWithoutProvider": [],
       "hasBag": true,
-      "variants": 4,
+      "variants": 5,
       "grammars": 1,
       "predicate": [
         {
@@ -261,7 +261,8 @@
       },
       "declares": [],
       "lineDeclares": {
-        "no crisis: occupied": 3,
+        "crisis: under_siege": 1,
+        "no crisis: occupied, under_siege": 3,
         "no crisis: threat, unrest": 1
       },
       "undeclared": 0,
@@ -278,7 +279,7 @@
       ],
       "slotsWithoutProvider": [],
       "hasBag": true,
-      "variants": 10,
+      "variants": 11,
       "grammars": 2,
       "predicate": [
         {
@@ -328,9 +329,14 @@
       "declares": [],
       "lineDeclares": {
         "crisis: any": 10,
+        "crisis: under_siege": 1,
         "law: = collapsed": 1,
         "law: > collapsed": 1,
+        "no crisis: occupied, under_siege": 3,
         "no crisis: threat, unrest": 7,
+        "no gate": 1,
+        "no guardPresence": 1,
+        "no walls": 1,
         "walls": 1
       },
       "undeclared": 0,
@@ -347,7 +353,7 @@
       ],
       "slotsWithoutProvider": [],
       "hasBag": true,
-      "variants": 4,
+      "variants": 5,
       "grammars": 2,
       "predicate": [
         {
@@ -397,11 +403,12 @@
       "declares": [],
       "lineDeclares": {
         "crisis: any": 4,
+        "crisis: under_siege": 1,
         "guardPresence": 1,
-        "no crisis: occupied, under_siege": 1,
+        "no crisis: occupied, under_siege": 3,
         "no crisis: threat, unrest": 1,
         "no guardPresence": 1,
-        "no walls": 1
+        "no walls": 2
       },
       "undeclared": 0,
       "crisisScoped": true
@@ -1225,7 +1232,8 @@
       "lineDeclares": {
         "crisis: under_siege": 1,
         "garrison": 5,
-        "no crisis: occupied": 4,
+        "no crisis: occupied": 3,
+        "no crisis: occupied, under_siege": 1,
         "no crisis: under_siege": 3,
         "stores: < 6": 1
       },
@@ -1298,7 +1306,7 @@
       "declares": [],
       "lineDeclares": {
         "crisis: under_siege": 1,
-        "no crisis: under_siege": 1
+        "no crisis: under_siege, occupied": 3
       },
       "undeclared": 0,
       "crisisScoped": false
@@ -1387,7 +1395,7 @@
       ],
       "slotsWithoutProvider": [],
       "hasBag": true,
-      "variants": 3,
+      "variants": 4,
       "grammars": 1,
       "predicate": [
         {
@@ -1438,7 +1446,10 @@
         "twoSource": false
       },
       "declares": [],
-      "lineDeclares": {},
+      "lineDeclares": {
+        "crisis: under_siege": 1,
+        "no crisis: under_siege, occupied": 3
+      },
       "undeclared": 0,
       "crisisScoped": false
     },
@@ -1507,7 +1518,8 @@
       },
       "declares": [],
       "lineDeclares": {
-        "militia": 1
+        "militia": 1,
+        "no crisis: under_siege, occupied": 2
       },
       "undeclared": 0,
       "crisisScoped": false
@@ -2075,6 +2087,7 @@
       "declares": [],
       "lineDeclares": {
         "crisis: calm": 1,
+        "force: paid": 1,
         "guardPresence": 3,
         "no crisis: occupied": 1,
         "no crisis: under_siege": 1,
@@ -5275,10 +5288,13 @@
       },
       "declares": [],
       "lineDeclares": {
-        "colour": 5,
+        "colour": 4,
+        "crisis: any": 1,
         "garrison": 1,
         "gate": 1,
-        "no crisis: under_siege": 1
+        "no crisis: under_siege": 1,
+        "no danger coming": 1,
+        "no threat": 1
       },
       "undeclared": 0,
       "crisisScoped": false
@@ -5455,11 +5471,10 @@
       },
       "declares": [],
       "lineDeclares": {
-        "colour": 1,
         "gate": 1,
         "no crisis: occupied": 1,
         "no crisis: plague_onset": 1,
-        "no crisis: under_siege": 1,
+        "no crisis: under_siege": 2,
         "no crisis: wartime": 1,
         "watch": 1
       },
@@ -7433,7 +7448,8 @@
         "coast": 1,
         "crisis: any": 3,
         "institution: granary": 1,
-        "no crisis: threat": 1
+        "no crisis: threat": 1,
+        "no crisis: under_siege": 1
       },
       "undeclared": 0,
       "crisisScoped": true
@@ -56416,7 +56432,7 @@
         "DS-DEF-2 :: Invasion & War: militia only",
         "DS-DEF-2 :: Invasion & War: neither walls nor force"
       ],
-      "variants": 32,
+      "variants": 33,
       "grammars": 15,
       "blocks": [
         "DS-DEF-2"
@@ -56551,7 +56567,7 @@
         "DS-DEF-1 :: readiness WEAK",
         "DS-DEF-1 :: readiness CRITICAL"
       ],
-      "variants": 27,
+      "variants": 30,
       "grammars": 7,
       "blocks": [
         "DS-DEF-1"
@@ -67673,7 +67689,7 @@
         "readinessBandOf(readinessScore).label (via POSTURE_POOL_OF_BADGE in defenseStateProse.js)"
       ],
       "readingFunction": "POSTURE_POOL_OF_BADGE",
-      "count": "4 variant(s) · 1 grammar(s) · slots {settlement}"
+      "count": "5 variant(s) · 1 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -67683,7 +67699,7 @@
         "readinessBandOf(readinessScore).label (via POSTURE_POOL_OF_BADGE in defenseStateProse.js)"
       ],
       "readingFunction": "POSTURE_POOL_OF_BADGE",
-      "count": "10 variant(s) · 2 grammar(s) · slots {settlement}"
+      "count": "11 variant(s) · 2 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -67693,7 +67709,7 @@
         "readinessBandOf(readinessScore).label (via POSTURE_POOL_OF_BADGE in defenseStateProse.js)"
       ],
       "readingFunction": "POSTURE_POOL_OF_BADGE",
-      "count": "4 variant(s) · 2 grammar(s) · slots {settlement}"
+      "count": "5 variant(s) · 2 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -67843,7 +67859,7 @@
         "invasionRowSituation(walls, garrison, militia) (via INVASION_ROW_POOL in defenseStateProse.js)"
       ],
       "readingFunction": "INVASION_ROW_POOL",
-      "count": "3 variant(s) · 1 grammar(s) · slots {settlement}"
+      "count": "4 variant(s) · 1 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",

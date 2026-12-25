@@ -127,7 +127,7 @@ export function legitimacyCausesOf(breakdown, adverse, safetyLabel = null) {
 
 // TAIL-TIES-7 (ruling T25 (b)): `pluralPowerName` moved verbatim to the pure leaf `./pluralPowerName.js` (so
 // `dossier/faithReading.js` reaches no `factsOf` through this file); re-exported here for every caller of this path.
-import { pluralPowerName } from './pluralPowerName.js';
+import { pluralPowerName } from './pluralPowerName.js'; import { leadingCrisisOf } from './crisesShown.js';
 import { seatPowerOf } from '../seat/governmentRecord.js';
 import { ruleSaidOf, seatOfRecord } from '../seat/seatRead.js';
 import { powerKindOf } from '../facts/powerKind.js'; // POINT 124b R1: a renamed power's stored occupier verdict
@@ -561,7 +561,7 @@ export function governanceAccountOf(settlement, opts = {}) {
   // ("two … have stopped coming to meetings") and the unstressed baseline line are the ones the names
   // replace: they print only as the fallback, where no estranged power is named.
   const vignette = churchLineShown(text(s.powerStructure?.recentConflict), /** @type {never} */ (s)); // SOUTH ASIAN BUILD 1, U1
-  const primary = typeof opts?.primaryStress === 'string' ? opts.primaryStress : (stressTypes[0] ?? null);
+  const primary = typeof opts?.primaryStress === 'string' ? opts.primaryStress : (leadingCrisisOf(stressTypes.map((type) => ({ type })))?.type ?? null); // ROUND 2 (5): by rank where the caller names none
   const eventVignette = !!primary && primary !== 'politically_fractured';
   const fallback = estranged.length === 0 && blocs.names.length === 0 && !!vignette;
   const account = sentences.join(' ');

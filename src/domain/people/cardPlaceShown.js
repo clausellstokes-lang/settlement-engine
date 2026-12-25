@@ -17,6 +17,7 @@ import { pickVariantMixed } from '../../kernel/proseHash.js';
 import { pickKeyOf } from '../display/pickKey.js';
 import { sharesOf } from '../seat/seatState.js';
 import { lineSaidAnew } from '../display/linesSaidAnew.js';
+import { lineOfTheForce } from './linesOfVolunteers.js';
 
 /** @typedef {{ power?: unknown, rank?: unknown }} Membership */
 /** @typedef {{ id?: unknown, name?: unknown, structuralPosition?: unknown, memberships?: unknown, _userEdits?: Record<string, unknown> | null }} PlacedCard */
@@ -64,7 +65,7 @@ export function cardPlaceShown(card, settlement, taken = new Set()) {
   const c = /** @type {PlacedCard} */ (card && typeof card === 'object' ? card : {});
   const line = typeof c.structuralPosition === 'string' ? c.structuralPosition : '';
   if (!line || (c._userEdits && Object.hasOwn(c._userEdits, 'structuralPosition'))) return line;
-  const said = lineSaidAnew(line);
+  const said = lineOfTheForce(lineSaidAnew(line), settlement); // ROUND 2, force (8): a commander of volunteers is short of no pay
   const power = firstOf(c);
   if (power && SMALLER_HOUSE.test(said)) {
     // a trade's head bears one id in most places, so the settlement's own key tells the places apart

@@ -204,7 +204,7 @@ function heartlandUnderArms(c) {
  * Do not reintroduce the slot: tests/lint/copyCorruption.test.js SIG 1 bans it.
  */
 export function buildThreatAssessment(r) {
-  const d = r?.defenseProfile || {};
+  const d = defenceAsManned(r) || {}; // ROUND 2 (6)
   const scores = d.scores || {};
   // FR19 item 6: this assessment reads no stamped `compound.inst` flag (the internal line reads the live roster)
   const threat = r?.config?.monsterThreat || 'frontier';
@@ -288,7 +288,7 @@ export function buildThreatAssessment(r) {
         ['Quiet country, but there is no organized defence at all.', ['WEAK', 'CRITICAL']]];
     }
   }
-  const mon = trueUnder(monLines, monBand);
+  const mon = beastsNow(r) ?? (threat === 'heartland' ? null : beastsTooFew(r)) ?? trueUnder(monLines, monBand); // ROUND 2 (4, 6)
   result.push({
     label: 'Beasts & Monsters',
     color: monColor,
@@ -307,21 +307,15 @@ export function buildThreatAssessment(r) {
     milLines = [[(palisade ? 'A palisade' : 'Walls') + ' and armed citizens can turn raiders away, but they are not enough against an army that brings siege gear.', ['ADEQUATE', 'WEAK']],
       [palisade ? 'A palisade and armed citizens who know how to hold it.' : 'Walls and armed citizens who know how to hold them.', ['STRONG']]];
   } else if (hasWalls && !force) {
-    // under a siege the townsfolk are on the walls, as the desk's lines above say
-    if (crisis.has('under_siege')) milLines = [[palisade
-      ? 'The palisade stands, held by people nobody has trained. A determined attacker with ladders and time would take it.'
-      : 'Walls stand, held by people nobody has trained. A determined attacker with ladders and time would take them.', ['WEAK', 'CRITICAL']],
-    [palisade
-      ? 'The palisade stands, held by people nobody has trained. They could turn away a raid, but not a determined attack.'
-      : 'Walls stand, held by people nobody has trained. They could turn away a raid, but not a determined attack.', ['ADEQUATE']]];
-    else milLines = [[palisade
+    // under a siege the townsfolk are on the walls (`forceTruths.js :: invasionNow`, ROUND 2 (4))
+    milLines = [[palisade
       ? 'A palisade stands, but nobody is organized to man it. A determined attacker with ladders and time would take it.'
       : 'Walls stand, but nobody is organized to man them. A determined attacker with ladders and time would take them.', ['WEAK', 'CRITICAL']],
     [palisade
       ? 'There is a palisade, but nobody is organized to man it. It would slow a raid and no more.'
       : 'There are walls, but nobody is organized to man them. They would slow a raid and no more.', ['ADEQUATE']]];
   } else if (hasWalls && standingDefenseForces(r).watch.present && !hasGarrison && !hasMilitia) {
-    milLines = [[palisade ? 'A palisade, and a watch to keep it.' : 'Walls, and a watch to keep them.', BANDS]];
+    milLines = [[palisade ? 'A palisade stands, and the watch would have to hold it.' : 'Walls stand, and the watch would have to hold them.', BANDS]]; // ROUND 2 (13): the watch was never meant for war
   } else if (hasGarrison) {
     milLines = [['A professional garrison can deal with raiders, but without walls it could not stand a siege.', ['ADEQUATE', 'WEAK']]];
   } else if (hasMilitia) {
@@ -330,9 +324,9 @@ export function buildThreatAssessment(r) {
   } else if (!hasWalls) {
     const armyHere = crisis.has('under_siege') || crisis.has('occupied') || crisis.has('wartime');
     milLines = [[armyHere ? 'No walls, and no force that could keep an army out.' : `No walls and no garrison. An army could not be kept out${whyPassedBy(r)}.`, ['WEAK', 'CRITICAL']],
-      [someoneArmed(r) ? 'No walls or garrison. There is enough here to turn away raiders, but not an army.' : unarmedLine(r), ['ADEQUATE']]];
+      [armyHere ? 'No walls, and no force that could keep an army out.' : someoneArmed(r) ? 'No walls or garrison. There is enough here to turn away raiders, but not an army.' : unarmedLine(r), ['ADEQUATE']]]; // ROUND 2 (4)
   }
-  const mil = trueUnder(milLines, milBand);
+  const mil = invasionNow(r) ?? (crisis.has('under_siege') ? null : invasionTooFew(r)) ?? trueUnder(milLines, milBand); // ROUND 2 (4, 6)
   result.push({
     label: 'Invasion & War',
     color: milColor,
@@ -349,7 +343,7 @@ export function buildThreatAssessment(r) {
   // label that names its cause after a dash ("Dangerous — Monster Threat", "— Plague Conditions") has named it, and
   // "organised crime" beside it named another (the governance account's law, `governanceAccount.js :: adverseSafetyWord`).
   if (sl.includes('Dangerous') && !/\s—\s/.test(sl)) {
-    intA += 'Violence and organized crime are the main danger here. ';
+    intA += organizedCrimeStands(r) ? 'Violence and organized crime are the main danger here. ' : 'Violence and theft are the main danger here. '; // ROUND 2 (3)
   }
   // TAIL-DISPLAY-CIVIC-2 (READ-ALL-3 28629): the court fact is a house that hears cases (a courthouse, or the town or
   // city hall, or the assembly: `defenseFacts.js :: COURT_RE`), so the court-without-gaol line says cases are heard, not
@@ -470,7 +464,7 @@ export const longSiegeFed = (r) => atomHolds('stores: \u2265 6', /** @type {Para
  * @returns {boolean}
  */
 export function raidSeenOff(r) {
-  const score = r?.defenseProfile?.scores?.military;
+  const score = defenceAsManned(r)?.scores?.military;
   if (typeof score !== 'number' || !Number.isFinite(score)) return false;
   const band = scoreBand(score);
   if (band === 'STRONG' || band === 'ADEQUATE') return someoneArmed(r);
@@ -507,7 +501,7 @@ import { courtOfLaw, judgesByNameOf, openHarbour, someoneArmed, whyPassedBy } fr
  * @param {Parameters<typeof raidSeenOff>[0]} r @returns {boolean}
  */
 export function raidGetsThrough(r) {
-  const score = r?.defenseProfile?.scores?.military;
+  const score = defenceAsManned(r)?.scores?.military;
   const high = typeof score === 'number' && Number.isFinite(score) && ['STRONG', 'ADEQUATE'].includes(scoreBand(score));
   return !raidSeenOff(r) && !high;
 }
@@ -535,3 +529,5 @@ function careBesideTheMark(care, r) {
   if (band === 'STRONG' && care === CLERGY_CARE) return `Sickness is the weak point: ${care.charAt(0).toLowerCase()}${care.slice(1)}`;
   return !good && / can isolate the sick and keep an outbreak from spreading\.$/.test(care) ? care.replace(/ and keep an outbreak from spreading\.$/, ', but a bad harvest would be harder to meet.') : care;
 }
+import { defenceAsManned } from '../facts/worksManned.js';
+import { beastsNow, beastsTooFew, invasionNow, invasionTooFew, organizedCrimeStands } from './forceTruths.js'; // ROUND 2 (force.md beside docs/chair/2026-12-25/round-2/ORDER.md)

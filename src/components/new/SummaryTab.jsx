@@ -1,4 +1,5 @@
 import React, { useState } from 'react'; import { churchLineShown } from '../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
+import { defenceAsManned } from '../../domain/facts/worksManned.js'; // ROUND 2 (6): the defence as the people there are could man it
 import { FS, swatch, MUTED, EMPTY_VALUE, ANCHOR_OFFSET } from '../theme.js';
 import { formatCount } from '../../domain/formatNumber.js';
 import { TIER_LABELS, catColor } from './design';
@@ -134,7 +135,7 @@ function SummaryTab({ settlement:r }) {
   const prosperityInCrisis=prosperityInCrisisLine(r); // ruling 1(a): the crisis-lowered label's ordinary-years sentence, or null
   const _topIssue=via?.issues?.[0];
   const topNPCs=[...(w||[])].sort((a,b)=>(b.power||0)-(a.power||0)).slice(0,6).map(n=>npcGoalShownOf(r,n)); // FAITH-CURE D-3b: through the one goal door
-  const dp=r.defenseProfile||{};
+  const dp=defenceAsManned(r)||{};
   const allHooks=collectPlotHooks(r);
   const hookCounts=countPlotHookCategories(allHooks);
 

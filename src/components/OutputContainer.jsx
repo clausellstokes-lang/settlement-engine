@@ -769,8 +769,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   const settlement = rawSettlement;
   // Optional chaining: the null-settlement early-exit is deliberately deferred to
   // after all hooks (line ~567), so this runs even when settlement is null.
-  const stressObj = settlement?.stress
-    ? (Array.isArray(settlement.stress) ? settlement.stress[0] : settlement.stress) : null;
+  const stressObj = leadingCrisisOf(settlement?.stress); // the crisis that leads, by rank (ROUND 2, force, 5)
 
   // Lifecycle spine stage — pure derivation from selectors already in scope, no
   // new store fields. saveId present ⇒ saved; phase 'canon' ⇒ canonized; a
@@ -1022,5 +1021,6 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
 import { withHistoryShown } from '../domain/display/historyShown.js'; // the history's stored lines as every page prints them; at the end of the file, so no cited line moves
 import { keepAsTyped } from '../domain/display/townPrinted.js'; import { screenHere } from '../hooks/useScreenSteps.js'; import { useDossierScreens } from './dossier/useDossierScreens.js'; import useTownPlace from '../hooks/useTownPlace.js'; import useStaysOpen from '../hooks/useStaysOpen.js'; import { useStandsOnCreate } from './settlementDetail/savedPlace.js'; import { isOut, onOut, outWhile } from '../store/saveUnderWay.js'; import { carried, carry, carrying, useCarriedState } from './dossier/carriedOver.js'; // at the end of the file, so no cited line moves
 import { useSampleWords, TellingContext } from './dossier/useSampleWords.js'; import SampleTextPair from './dossier/SampleTextPair.jsx'; // SAMPLE WORDS; at the end of the file, so no cited line moves
+import { leadingCrisisOf } from '../domain/display/crisesShown.js';
 import { withVeilMarksOf } from '../domain/display/galleryVeil.js'; // what a page prints of a served record keeps that record's marks
 import { withPeopleShown } from '../domain/people/linesThatFit.js'; // the people's stored lines as every page prints them; at the end of the file, so no cited line moves

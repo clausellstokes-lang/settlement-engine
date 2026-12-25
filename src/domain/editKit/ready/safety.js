@@ -13,6 +13,7 @@ import { DEFENSE_HOOK_LINES } from '../../../data/readyLines/defenseHooks.js';
 import { GUARD_LINES } from '../../../data/readyLines/guard.js';
 import { ORDER_CRISIS_LINES, ORDER_LINES } from '../../../data/readyLines/publicOrder.js';
 import { defenceOf } from '../../facts/defence.js';
+import { defenseFactsOf } from '../../defense/defenseFacts.js';
 import { itemAt } from './past.js';
 import { asWords, linesHere, saidOver, seedOf } from './handful.js';
 
@@ -46,7 +47,7 @@ function guardLines(settlement, houses, stands) {
   const label = String(stands.safetyLabel ?? '');
   const crisis = conditionsOf(label);
   const force = has.garrison ? (has.watch ? 'garrison and watch' : 'garrison') : has.watch ? 'watch' : has.militia ? 'militia'
-    : has.mercenary ? 'mercenary' : inst.hasCharterHall ? 'charter hall' : inst.hasMilitaryInst ? 'local guard' : 'nobody';
+    : has.mercenary ? 'mercenary' : defenseFactsOf({ institutions: houses }).hasCharter ? 'charter hall' : inst.hasMilitaryInst ? 'local guard' : 'nobody';
   const of = (/** @type {string} */ key) => linesOf(settlement, GUARD_LINES, key);
   if (crisis.includes('Occupation Curfew')) return of(force === 'nobody' ? 'nobody, occupied' : 'a force, occupied');
   if (force === 'nobody') return of(force);

@@ -43,7 +43,7 @@ import { wantOnPrices } from './wantOnPrices.js';
 import { waresBroughtBy } from '../supply/goodsTownInputs.js';
 import { houseWordsPrinted } from './printedNames.js';
 import { allegianceOf, handlerNameableOf } from '../people/allegiance.js'; // ALLEGIANCE-CAR1: the hidden allegiance's one reader (J-1); FAITH-CURE D-3b: AR-28's belt
-import { cardPlaceShown } from '../people/cardPlaceShown.js';
+import { cardPlaceShown } from '../people/cardPlaceShown.js'; import { cardLineOfTheForce } from '../people/linesOfVolunteers.js';
 
 // ⛔ NO STANDING WORD FROM `influence` (PAGE-1 CARD, F4, 2026-11-20). "commanding", "established" and "marginal" were
 // the stored `influence` band in words, and that band is a keyword misread at birth (npcGenerator.js:59-76; 88.6% of the
@@ -332,7 +332,7 @@ export function npcGoalShownOf(settlement, npc) {
   const goal = card && card.goal && typeof card.goal === 'object' ? /** @type {Record<string, unknown>} */ (card.goal) : null;
   if (!goal) return npc;
   const withheld = crossedGoalHalvesOf(settlement).get(String(card?.id ?? ''));
-  const short = houseWordsPrinted(wantOnPrices(goal.short, settlement));
+  const short = houseWordsPrinted(wantOnPrices(cardLineOfTheForce(goal.short, settlement, card, 'goal.short'), settlement)); // ROUND 2, force (8): by who bears the arms
   const long = houseWordsPrinted(goal.long);
   if (!withheld?.size && short === goal.short && long === goal.long) return npc;
   /** @type {Record<string, unknown>} */
@@ -369,6 +369,7 @@ export function npcOnImportsOf(settlement, npc) {
   const over = {};
   if (position !== stored) over.structuralPosition = position;
   if (half && !comesIn(half[1], settlement)) over.structuralPosition = String(position).replace(HOLDS_AND_BUYS_IN, '.');
+  const limit = cardLineOfTheForce(constraint, settlement, card, 'activeConstraint'); if (limit !== constraint) over.activeConstraint = limit; // ROUND 2, force (8)
   if (whole && !comesIn(whole[1], settlement)) over.activeConstraint = '';
   return Object.keys(over).length ? /** @type {T} */ ({ ...card, ...over }) : npc;
 }

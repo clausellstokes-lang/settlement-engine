@@ -1,0 +1,118 @@
+/**
+ * domain/display/forceTruths.js: WHAT THE LINES ON ORDER AND DEFENCE PRESUME OF A FORCE, READ ONCE (ROUND 2, force, 2026-12-25;
+ * docs/chair/2026-12-25/round-2/force.md). A line that names organized crime, or a hall that sends out fighters, asks one of these where it
+ * is printed. Each reads the record as the page is handed it, so a page that withholds a house names nothing by it.
+ *
+ * Pure: no randomness, no clock, no write. The stored lines stay as drawn.
+ * @enforced-by tests/domain/coherence/round2Force.test.js
+ */
+import { criminalStructureKeyOf } from '../facts/criminalStructureKey.js';
+import { standingDefenseForces } from '../institutions/defenseInstitutionBuckets.js';
+import { crisisOf } from '../facts/crisisKind.js';
+import { defenseFactsOf } from '../defense/defenseFacts.js';
+import { tooFewHands } from '../facts/worksManned.js';
+
+// ── 3: IS CRIME HERE ORGANIZED ──
+/** Whether the page says that crime here is organized, in one ring or loosely; chance thieves and a lone fence are not. @param {any} r @returns {boolean} */
+export const organizedCrimeStands = (r) => ['organized', 'semi-organized'].includes(String(criminalStructureKeyOf(r)));
+
+/** The stored sentences that presume a ring, and what each says where none stands. @type {ReadonlyArray<readonly [string, string]>} */
+const NAMES_A_RING = Object.freeze([
+  Object.freeze(/** @type {const} */ (['Residents protect themselves through community networks or tribute paid to whoever controls their street.', 'Residents protect themselves through community networks.'])),
+  Object.freeze(/** @type {const} */ (['Residents protect themselves through their neighbours, or by paying whoever is strongest.', 'Residents protect themselves through their neighbours.'])),
+  Object.freeze(/** @type {const} */ (['The mercenary company behaves like one more gang.', 'The mercenary company behaves like a gang.'])),
+  Object.freeze(/** @type {const} */ ([' With a working court, organized crime treads carefully.', ' There is a working court, and thieves know it.'])),
+]);
+/** And the one that says no ring has taken hold, beside one that has. */
+const NO_HOLD = ' Offenders are tried at the court, and that keeps organized crime from taking hold.';
+const HOLD_TAKEN = ' Offenders are tried at the court, though that has not kept organized crime out.';
+
+/** @template T @param {T} text @param {any} r @returns {T} */
+export function crimeNamedAsItStands(text, r) {
+  if (typeof text !== 'string') return text;
+  /** @type {string} */ let out = text;
+  if (out.includes(NO_HOLD)) return /** @type {T} */ (/** @type {unknown} */ (organizedCrimeStands(r) ? out.replace(NO_HOLD, HOLD_TAKEN) : out));
+  if (NAMES_A_RING.some(([was]) => out.includes(was)) && !organizedCrimeStands(r)) for (const [was, is] of NAMES_A_RING) out = out.replace(was, is);
+  return /** @type {T} */ (/** @type {unknown} */ (out));
+}
+
+// ── 7: A HALL THAT SENDS OUT FIGHTERS ──
+/** The clauses that name a charter hall, said only where one stands: a hireling hall hires out torchbearers and porters. */
+const HALL_CLAUSES = Object.freeze([
+  / The adventurers' charter hall handles threats the watch cannot\./, / The adventurers' charter hall takes the jobs that need hunters\./,
+  / The charter hall deals with threats from outside and leaves this alone\./,
+]);
+/** The guard's line where the hall was taken for the force that keeps order, whatever the purse made of it. */
+const HALL_KEEPS_ORDER = /^The adventurers' charter hall (?:sends people out against threats\. It deals with monsters and serious trouble, but seldom with ordinary crime\.|takes [^.]+\.)/;
+/** The writer's own line of a place with no force. */
+const NOBODY_KEEPS_ORDER = 'There is no watch and nobody in charge of order; people look after themselves and their own.';
+
+/** @template T @param {T} text @param {any} r @returns {T} */
+export function hallAsItStands(text, r) {
+  if (typeof text !== 'string' || !/charter hall/.test(text) || standingDefenseForces(r).charter.present) return text;
+  const out = HALL_CLAUSES.reduce((said, re) => said.replace(re, ''), text).replace(HALL_KEEPS_ORDER, NOBODY_KEEPS_ORDER)
+    .replace(/\bOffenders the adventurers' charter hall catches\b/, 'Offenders who are caught');
+  return /** @type {T} */ (/** @type {unknown} */ (out));
+}
+
+// ── 4: THE DANGER IN FORCE, SAID AS IT IS ──
+/** The body that would meet a danger, as a sentence names it, the paid before the unpaid; null where nobody is under arms. @param {any} r @returns {string | null} */
+function defendersOf(r) {
+  const f = standingDefenseForces(r);
+  return f.garrison.present ? 'the garrison' : f.militia.present ? 'the militia' : f.watch.present ? 'the watch' : f.mercenary.present ? 'a hired company' : null;
+}
+/** @param {string} s @returns {string} */
+const headed = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+/** The walls as the page calls them. @param {any} r @returns {{ stand: boolean, name: string, many: boolean }} */
+function worksOf(r) {
+  const palisade = defenseFactsOf(r).wallKind === 'palisade';
+  return { stand: standingDefenseForces(r).walls.present, name: palisade ? 'palisade' : 'walls', many: !palisade };
+}
+
+/**
+ * INVASION AND WAR, WHILE THE SIEGE OR THE OCCUPATION IS IN FORCE: what stands against it now, never what an army would find. Null where neither
+ * is in force, and where a siege meets an open place with nobody under arms (the row's own line says so).
+ * @param {any} r @returns {string | null}
+ */
+export function invasionNow(r) {
+  const crisis = crisisOf(r);
+  const w = worksOf(r);
+  if (crisis.has('under_siege')) {
+    const who = defendersOf(r);
+    if (!who) return w.stand ? `The ${w.name} ${w.many ? 'are' : 'is'} held against the siege by people nobody has trained.` : null;
+    if (!w.stand) return `There are no walls, so ${who} has to hold off the siege in the open.`;
+    return `${headed(who)} is holding the ${w.name} against the siege${tooFewHands(r).walls ? `, with too few people for ${w.many ? 'their' : 'its'} length` : ''}.`;
+  }
+  if (crisis.has('occupied')) return w.stand ? `The occupiers already hold the place, and the ${w.name} with it.` : 'The occupiers already hold the place.';
+  return null;
+}
+
+/** BEASTS AND MONSTERS, WHILE CREATURES PRESS ON THE PLACE: who meets them, and where. Null where no such crisis is in force. @param {any} r @returns {string | null} */
+export function beastsNow(r) {
+  if (!crisisOf(r).has('monster_pressure')) return null;
+  const w = worksOf(r);
+  const who = defendersOf(r);
+  const hall = standingDefenseForces(r).charter.present;
+  const met = who ? (w.stand ? `${headed(who)} meets them from the ${w.name}.` : `There are no walls, so ${who} has to meet them in the open.`)
+    : w.stand ? `The ${w.name} ${w.many ? 'stand' : 'stands'}, but nobody is organized to man ${w.many ? 'them' : 'it'}.`
+      : hall ? 'There are no walls.' : 'There are no walls, and nobody is organized to meet them.';
+  return `Creatures are pressing on the place now. ${met}${hall ? ' The charter hall sends specialists against the worst of them.' : ''}`;
+}
+
+// ── 6 AND 13: COULD THE PEOPLE HERE MAN THE WORKS ──
+/** Invasion and war, where the walls or the garrison are too great for the people there are; null where they are not. @param {any} r @returns {string | null} */
+export function invasionTooFew(r) {
+  const few = tooFewHands(r);
+  if (!few.any) return null;
+  const w = worksOf(r);
+  if (few.walls && w.stand) return `There are walls${few.soldiers && standingDefenseForces(r).garrison.present ? ' and a garrison' : ''}, but too few people live here to man walls of this length.`;
+  if (!few.soldiers || !standingDefenseForces(r).garrison.present) return null;
+  return w.stand ? `There ${w.many ? 'are walls' : 'is a palisade'} and a garrison, but too few people live here to fill the garrison\u2019s posts.` : 'There is a garrison, but too few people live here to fill its posts.';
+}
+/** Beasts and monsters, the same question. @param {any} r @returns {string | null} */
+export function beastsTooFew(r) {
+  const few = tooFewHands(r);
+  if (!few.any) return null;
+  return few.walls && worksOf(r).stand ? 'There are walls against the creatures, but too few people live here to watch their whole length.'
+    : few.soldiers && standingDefenseForces(r).garrison.present ? 'There is a garrison against the creatures, but too few people live here to fill its posts.' : null;
+}
