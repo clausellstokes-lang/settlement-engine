@@ -2,11 +2,11 @@
 
 Branch lane/join-7-2026-12-25, cut from lane/last-checks-2026-12-25 at 9b75f00afb. No pull request, by the order.
 
-THE HEAD THAT STANDS: the commit this line stands in, with every lane of the table below in it; the newest are old-reds-lists, old-reds-facts, old-reds-domain, slips-place and slips-economy.
-Green on it: typecheck 167, domain-strict 1113, lint, npm run build, boot-smoke, no ring (827 chunks, 14654 edges), the fence with its number unmoved, gen:site-search --check,
-validate:packets, the migrations (270, contiguous). The named tests over these lanes are still running; what they find comes in the next head.
+THE HEAD THAT STANDS: the commit this line stands in, with every lane of the table below in it; the newest is slips-power 59d73b3204.
+Green on it: typecheck 167, domain-strict 1113, lint, npm run build, boot-smoke, no ring (827 chunks, 14657 edges), the fence with its number unmoved, gen:site-search --check,
+validate:packets, the migrations (270, contiguous). The named tests over the newest lanes are still running; what they find comes in the next head.
 Heads before, each with a green hook: 4c59e06211 (with sample-words), 94e40af359 and bc09b96a62 (with the words), a38767e193 and 83a364e42f (with economics-true),
-96e5bc3c21 (import-cures' second turn), e27ef4f742 and 148fa09c80 (conflict-people's second turn), 3b47c1b1e5 (chair-words), 3d721b8ad3 (power-says' first turn and the audit), dbfc17851b (chair-small's first turn), ba8463c666 (last-looks, sample-words' third turn, three old-reds lanes).
+96e5bc3c21 (import-cures' second turn), e27ef4f742 and 148fa09c80 (conflict-people's second turn), 3b47c1b1e5 (chair-words), 3d721b8ad3 (power-says' first turn and the audit), dbfc17851b (chair-small's first turn), ba8463c666 (last-looks, sample-words' third turn, three old-reds lanes), d969a7d97a (three more, slips-place and slips-economy).
 
 ## The lanes that are in
 
@@ -58,6 +58,7 @@ Heads before, each with a green hook: 4c59e06211 (with sample-words), 94e40af359
 | old-reds-domain | d2c309a584 | nothing | |
 | slips-place | 665801834f | historyTab, templeTithesWhereRowStands127, churchLinesElsewhere, tailCrisisBatch2 (tests) | the old-reds lanes' towns with the slips' sentences; "Prayer hall offerings and rents", the slips' word with last-looks' "and" |
 | slips-economy | b451050856 | generate-dossier-state-prose.mjs, EconomicsTab.jsx, wiring-census.json | both lists of reworded lines; both cures of the export card; the census made anew from both |
+| slips-power | 59d73b3204 | generate-dossier-state-prose.mjs, npcStructureVariants.js, churchLinesElsewhere.js, townPrinted.js, powerProseNameInSentences.test.js, wiring-census.json | both lists; an old line is said anew by both tables of reworded lines, one after the other, where it is printed; both towns re-aimed; the census made anew |
 
 ## Cures that are the join's own
 
@@ -183,7 +184,8 @@ Heads before, each with a green hook: 4c59e06211 (with sample-words), 94e40af359
 
 ## What is next
 
-Each at the chair's word: import-cures' third turn, conflict-people's third turn (seatKept waits for it), browser-cases, the slips lanes power, defence and people and the second round of place and economy, old-reds-forge-2, dark.
+Each at the chair's word: slips-people (it strikes the row "proseVariant on relationships" of scripts/lib/writer-dark-register.mjs), slips-defence, the second rounds of slips-place and
+slips-economy, import-cures' and conflict-people's third turns (seatKept waits for it), browser-cases, old-reds-forge-2; last of all the dark look and the changing edges.
 What "cure j" is: the tenth of the ten cures a to j in the order this join was seated with. e2e/fixtures/createSearchHeldRest.json holds the boxes and the keyboard order of Create's
 institutions as they stand at rest, pixel for pixel; once the Forge page has its last form it is to be recorded again by e2e/create-search-held.spec.js itself
 (CREATE_SEARCH_HELD_RECORD=<path>). Until then that spec's first case may be red.
