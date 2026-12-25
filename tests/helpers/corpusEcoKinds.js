@@ -163,7 +163,8 @@ export function calmFalse(record) {
   if (hunger.length) return `hunger: ${hunger.join(',')}`;
   const food = record?.economicState?.foodSecurity;
   const types = activeCrisisTypes(record);
-  if (types.length && Number(food?.deficitPct) > 0) return `${types.join(',')} over a ${food.deficitPct}% shortfall`;
+  if (types.length && Number(food?.deficitPct) > 5) // SLIPS ECONOMY E2, 2026-12-25: under it the gap is rounding (facts/foodGap.js)
+    return `${types.join(',')} over a ${food.deficitPct}% shortfall`;
   return null;
 }
 

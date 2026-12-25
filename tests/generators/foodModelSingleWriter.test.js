@@ -59,7 +59,7 @@ describe('generators-domain-4 — single-writer food model', () => {
       // the writer's per cent, which the writer itself lets read 0 beside a few pounds of a large need (STOP-1 below).
       const row = foodRowShown(s, true);
       expect(fb.deficit || 0, `${settType}|${terrainOverride}|${tradeRouteAccess} deficit disagreement with the tab's row`)
-        .toBe(row?.fb.deficit ?? 0);
+        .toBe((row?.fb.deficit ?? 0) || (fb.deficit <= fb.dailyNeed * 0.05 ? fb.deficit || 0 : 0)); // SLIPS ECONOMY E2, 2026-12-25: a gap that is rounding stands in the record and in no row (facts/foodGap.js)
       // Magnitude: foodBalance is a view — production & need equal foodSecurity's.
       expect(fb.dailyProduction).toBe(fs.dailyProduction);
       expect(fb.dailyNeed).toBe(fs.dailyNeed);
@@ -168,7 +168,7 @@ describe('generators-domain-4 — single-writer food model', () => {
         // Desert: since FOOD-2 plains rarely leave a residual to compare.
         const s = gen({ settType, terrainOverride: 'desert', tradeRouteAccess }, 'pct-seed');
         const fb = s.economicViability?.metrics?.foodBalance;
-        if (!fb || !(fb.deficit > 0)) continue;
+        if (!fb || !(fb.deficit > fb.dailyNeed * 0.05)) continue; // SLIPS ECONOMY E2, 2026-12-25: a gap that is rounding is no gap on any surface
         compared++;
         expect(deriveFoodBalance(s).deficitPct, `${settType}|${tradeRouteAccess}`).toBe(fb.deficitPercent);
       }

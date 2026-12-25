@@ -2,13 +2,14 @@
 
 Branch lane/join-7-2026-12-25, cut from lane/last-checks-2026-12-25 at 9b75f00afb. No pull request, by the order.
 
-THE HEAD THAT STANDS: the commit this line stands in, with every lane of the table below in it; the newest are last-small 55dbfc9a58, slips-place 6051b62eac and r1-wealth 1bb1b79ff2.
-Green on it: typecheck 167, domain-strict 1113, lint, npm run build, boot-smoke, no ring (832 chunks, 14884 edges), the fence with its number unmoved, gen:site-search --check,
-validate:packets, the migrations (270, contiguous); the whole of tests/domain/coherence with the three round1Wealth sweeps, historyOfToday, placeSecondRound, historyBesideItself, every test the
-three changed and the 71 that name what two of them touch. Read by eye: Economics and History at 1440x900, Daily life at 390x844, nothing cut. Measured alone, the three at the other
-sizes of 390x844, 820x1180, 1440x900 and 2560x1440: no sideways scroll. Since the build only one test and this record changed.
+THE HEAD THAT STANDS: the commit this line stands in, with every lane of the table below in it; the newest are last-small 55dbfc9a58, slips-place 6051b62eac, r1-wealth 1bb1b79ff2,
+r1-ties 70c2f3097c and slips-economy 7b458bf4e2.
+Green on it: typecheck 167, domain-strict 1113, lint, npm run build, boot-smoke, no ring (832 chunks, 14890 edges), the fence with its number unmoved, gen:site-search --check,
+validate:packets, the migrations (270, contiguous); the whole of tests/domain/coherence with every sweep of the slips and round 1, tests/domain/people, and every test the five changed. Read by eye:
+Economics, History and NPCs at 1440x900, Daily life and Relationships at 390x844, nothing cut. Measured alone, those and Defence and Resources in 390x844, 820x1180, 1440x900 and
+2560x1440: no sideways scroll. Since the build only tests and this record changed. The wider list, 553 files that name what r1-ties and slips-economy changed, is still running.
 Heads before, each with a green hook: 4c59e06211 (with sample-words), 94e40af359 and bc09b96a62 (with the words), a38767e193 and 83a364e42f (with economics-true),
-96e5bc3c21 (import-cures' second turn), e27ef4f742 and 148fa09c80 (conflict-people's second turn), 3b47c1b1e5 (chair-words), 3d721b8ad3 (power-says' first turn and the audit), dbfc17851b (chair-small's first turn), ba8463c666 (last-looks, sample-words' third turn, three old-reds lanes), d969a7d97a (three more, slips-place and slips-economy), 8bc7919bb0 (slips-power), d64e82af05 and 0bde018568 (import-cures' third turn, old-reds-forge-2, slips-economy), 4d0642ebc6 and 14e1cbe85d (slips-place), a8a84699b1 and 5a4a0a8f3f (slips-defence, browser-cases), 666032f135 (reports).
+96e5bc3c21 (import-cures' second turn), e27ef4f742 and 148fa09c80 (conflict-people's second turn), 3b47c1b1e5 (chair-words), 3d721b8ad3 (power-says' first turn and the audit), dbfc17851b (chair-small's first turn), ba8463c666 (last-looks, sample-words' third turn, three old-reds lanes), d969a7d97a (three more, slips-place and slips-economy), 8bc7919bb0 (slips-power), d64e82af05 and 0bde018568 (import-cures' third turn, old-reds-forge-2, slips-economy), 4d0642ebc6 and 14e1cbe85d (slips-place), a8a84699b1 and 5a4a0a8f3f (slips-defence, browser-cases), 666032f135 (reports), d86fb4d29c (last-small, slips-place, r1-wealth).
 
 ## The lanes that are in
 
@@ -59,7 +60,7 @@ Heads before, each with a green hook: 4c59e06211 (with sample-words), 94e40af359
 | old-reds-facts | c4e6575e4f | nothing | |
 | old-reds-domain | d2c309a584 | nothing | |
 | slips-place | 6051b62eac | historyTab, templeTithesWhereRowStands127, churchLinesElsewhere, tailCrisisBatch2 (tests) | the old-reds lanes' towns with the slips' sentences; "Prayer hall offerings and rents", the slips' word with last-looks' "and" |
-| slips-economy | 4663e8aa4a | generate-dossier-state-prose.mjs, EconomicsTab.jsx, wiring-census.json | both lists of reworded lines; both cures of the export card; the census made anew from both |
+| slips-economy | 7b458bf4e2 | generate-dossier-state-prose.mjs, EconomicsTab.jsx, wiring-census.json | both lists of reworded lines; both cures of the export card; the census made anew from both |
 | slips-power | 3ee045d0f9 | generate-dossier-state-prose.mjs, npcStructureVariants.js, churchLinesElsewhere.js, townPrinted.js, powerProseNameInSentences.test.js, wiring-census.json | both lists; an old line is said anew by both tables of reworded lines, one after the other, where it is printed; both towns re-aimed; the census made anew |
 | old-reds-forge-2 | cd47ef2a36 | tailNarrativeRows.test.js | its towns, with slips-power's sentence "changed who has a say here" |
 | slips-defence | 95f4d61c8e | nothing | |
@@ -67,6 +68,7 @@ Heads before, each with a green hook: 4c59e06211 (with sample-words), 94e40af359
 | reports | 4a5c6055c5 | nothing | it had taken the join in itself |
 | last-small | 55dbfc9a58 | nothing | |
 | r1-wealth | 1bb1b79ff2 | historyShown.js, wiring-census.json | an old event's lasting effect is asked by the place first and by the wealth after it (see "Where one cure gave way"); the census made anew |
+| r1-ties | 70c2f3097c | generateSettlementPipeline.js, wiring-census.json | both steps: the incomes are settled first, the lines of the people last; the census made anew |
 
 ## Cures that are the join's own
 
@@ -192,8 +194,8 @@ Heads before, each with a green hook: 4c59e06211 (with sample-words), 94e40af359
 
 ## What is next
 
-Each at the chair's word, in this order as they end: r2-trade, r2-persons, r2-force, r2-road, r2-after, slips-defence, slips-power, slips-economy, slips-people (it strikes the row
-"proseVariant on relationships" of scripts/lib/writer-dark-register.mjs), r1-ties, r1-voices, r1-crisis, r1-magic, conflict-people (seatKept waits for it), edges, dark.
+Each at the chair's word, in this order as they end: r2-trade, r2-persons, r2-force, r2-road, r2-after, slips-defence, slips-power, slips-economy ("R1 ECONOMY END:"), slips-people (it strikes
+the row "proseVariant on relationships" of scripts/lib/writer-dark-register.mjs), r1-voices, r1-crisis, r1-magic, conflict-people (seatKept waits for it), edges, dark.
 What "cure j" is: the tenth of the ten cures a to j in the order this join was seated with. e2e/fixtures/createSearchHeldRest.json holds the boxes and the keyboard order of Create's
 institutions as they stand at rest, pixel for pixel; once the Forge page has its last form it is to be recorded again by e2e/create-search-held.spec.js itself
 (CREATE_SEARCH_HELD_RECORD=<path>). Until then that spec's first case may be red.
@@ -230,6 +232,9 @@ institutions as they stand at rest, pixel for pixel; once the Forge page has its
 
 ## Where one cure gave way to another
 
+- Places where two lanes met and nothing gave way: src/domain/display/defenseDisplay.js (slips-defence says a shortfall as the page says it of the money; slips-economy asks that it be more than
+  rounding); src/domain/display/economicsCrisisMarks.js (r1-wealth leaves out the harvest's second sentence, slips-economy the claim of a large income, one after the other);
+  src/domain/display/linesResaid.js (one pattern with the hints of both).
 - src/domain/display/historyShown.js, a lasting effect of an old event (slips-place and r1-wealth, the same eight stored lines). The place asks first whether the thing stands today (a granary, a
   guard, an archive, a market with a court) and says a habit of the people where it does not; only a line that passes is asked by the wealth, which says "for some years" where the page
   denies that it is still kept up. Both conditions hold. Four of the wealth's sentences print no longer, for the place never lets their line through:

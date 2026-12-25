@@ -100,7 +100,8 @@ describe('the food word is one fact on every surface (SURFACES-2 item 1)', () =>
   afterEach(cleanup);
 
   test('an occupied thorp whose stored label is not the band (r2r-thorp-24): every surface prints the band', () => {
-    const town = birth720('r2r-thorp-24');
+    const town = structuredClone(birth720('r2r-thorp-24'));
+    town.economicState.foodSecurity.foodRecord.gapPct = 8; // LAID 2026-12-25: its own gap is no more than five parts in a hundred, which is none (facts/foodGap.js), and no birth stores "Secure" over more; a record saved so still may
     expect(town.economicState.foodSecurity.label, 'anchored: the record stores "Secure"').toBe('Secure');
     expect(foodWordShown(town)?.label, 'anchored: the band reads "Pressured" (a share of the need goes unmet)').toBe('Pressured');
     expect(disagreements(town)).toEqual([]);
