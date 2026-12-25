@@ -77,7 +77,7 @@ describe('FaithTab — the constitutional gate (free/anon see NO deity names)', 
     // THE non-negotiable guarantee: no latent deity / cult name reaches the DOM.
     expect(container.textContent).not.toContain(LATENT_NAME);
     expect(container.textContent).not.toContain('Whispering Ash');
-    expect(container.textContent).toMatch(/no single creed holds sway/i);
+    expect(container.textContent).toMatch(/They share no creed, and the shrines name no god/);
   });
 
   it('FREE + a latent-pantheon town also shows only the teaser (never the latent name)', () => {
@@ -105,8 +105,8 @@ describe('FaithTab — the constitutional gate (free/anon see NO deity names)', 
     const { container } = render(<FaithTab settlement={{ name: 'Quietford', config: {} }} />);
     expect(screen.queryByTestId('faith-section')).toBeNull();
     // LANE FAITH (2026-11-03): the line is read off the one faith reading; a town with
-    // nothing of a church keeps the quiet-observances line.
-    expect(screen.getByTestId('faith-line').textContent).toMatch(/quiet observances/);
+    // nothing of a church keeps the own-way line (the words of 2026-12-25).
+    expect(screen.getByTestId('faith-line').textContent).toMatch(/People here worship in their own way\. They share no creed/);
     expect(screen.queryByTestId('faith-desk-teaser')).toBeNull(); // anchored: the faith line above is on this page, printed once
     expect(screen.queryByTestId('faith-upsell')).toBeNull(); // anchored: the same teaser rendered its line above
     expect(container.textContent.length).toBeGreaterThan(0);

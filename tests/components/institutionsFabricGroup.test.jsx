@@ -43,7 +43,7 @@ describe('X-46 car 3 — the fabric of the place, its own group at the foot of t
     expect(village.institutions.filter((i) => !isFabricInstitution(i)).length).toBeGreaterThan(4);
   });
 
-  it('lists houses only in the houses\' stack, and the fabric in its own group headed "The fabric of the settlement", last, with no Backs row', () => {
+  it('lists houses only in the houses\' stack, and the fabric in its own group headed "Everyday needs", last, with no Backs row', () => {
     const { container } = render(<InstitutionsTab settlement={village} />);
     const heads = [...container.querySelectorAll('h3.lk-group')];
     expect(heads.map((h) => h.textContent)).toEqual(['Everyday needs']);

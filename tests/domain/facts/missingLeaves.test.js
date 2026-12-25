@@ -17,7 +17,7 @@ describe('the founder (pattern 7a: one founder, the "Founded by" row is its home
   test('the kind table classes EVERY line of the founder tables, and nothing else', () => {
     const src = readFileSync(join(process.cwd(), 'src/generators/narrativeGenerator.js'), 'utf8');
     const block = src.slice(src.indexOf('const FOUNDERS_BY_TIER = {'), src.indexOf('};', src.indexOf('const FOUNDERS_BY_TIER = {')));
-    const lines = [...block.matchAll(/^\s+'([^']+)',$/gm)].map((m) => m[1]);
+    const lines = [...block.matchAll(/^\s+'((?:[^'\\]|\\.)+)',$/gm)].map((m) => m[1].replace(/\\'/g, "'")); // a line may hold an apostrophe (2026-12-25)
     expect(lines.length).toBeGreaterThan(20);
     expect(Object.keys(FOUNDER_KIND).sort()).toEqual([...new Set(lines)].sort());
     for (const kind of Object.values(FOUNDER_KIND)) expect(FOUNDER_KINDS).toContain(kind);

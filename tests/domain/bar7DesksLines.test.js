@@ -91,7 +91,7 @@ describe('items 1 and 2 · the plenty lines declare the band that denies them, o
   });
   test('DS-DEF-12 ample v1, v2 and v3 are refused where the food word is Pressured or a hunger holds; the Pressured twins read the stores', () => {
     const v1 = theLine(DEF, /it keeps itself supplied with room to spare, even in a bad year\.$/);
-    const v2 = theLine(DEF, /has more put by than a bad year would take, so having no road costs it little\.$/);
+    const v2 = theLine(DEF, /has more put by than a bad year would take, so it can do without a dependable road\.$/);
     const v3 = theLine(DEF, /the town has more than enough to get through a hard year\.$/);
     // every Pressured line names its stores band; each is admitted exactly where the town's stores meet it
     const pressuredLines = DEF.filter((x) => x.pool === 'CAPACITY: ample' && (x.v.marks || []).includes('food: pressured'));
@@ -126,7 +126,7 @@ describe('items 1 and 2 · the plenty lines declare the band that denies them, o
     const said = (/** @type {object} */ f) => ample.filter((x) => admitsFacts(x, f)).map((x) => x.v.vid).sort((a, b) => a - b);
     // THE TOTALITY TABLE (the second reader's third pass): every food band × hunger × stores cell keeps a line, and each line
     // claims no more than its floor bears (v2 cites the stores count: three months; v7 "more than it needed": three; v9
-    // "can make up what its own food falls short by": two, a Pressured gap being up to 1.8 months of a year)
+    // "its stores can make up the rest": two, a Pressured gap being up to 1.8 months of a year)
     expect(said(plant(calm, { storesMonths: 0.5 }))).toEqual([10]);
     expect(said(plant(calm, { storesMonths: 1.5 }))).toEqual([5, 6]);
     expect(said(plant(calm, { storesMonths: 4 }))).toEqual([5, 6, 9]);
@@ -148,7 +148,7 @@ describe('items 1 and 2 · the plenty lines declare the band that denies them, o
   });
   test('the static half\'s other strong food lines declare their band, or name the trade they mean', () => {
     expect(theLine(ECO, /eats well below what it raises\./).v.marks).toContain('no hunger');
-    expect(theLine(ECO, /^Full stores help \{settlement\}'s fortunes\./).v.marks).toContain('food surplus');
+    expect(theLine(ECO, /^With food to spare and a granary to keep it in, \{settlement\} has more to trade/).v.marks).toContain('food surplus');
     expect(theLine(ECO, /grows more food than it eats, and what it sells of the surplus/).v.marks).toContain('food surplus');
     expect(ECO.some((x) => /^Plenty passes here\./.test(x.v.text))).toBe(false);
     theLine(ECO, /^A great deal of trade passes here\. Not much of it stops\.$/);
@@ -260,7 +260,7 @@ describe('item 6 · the turf war declares the rings it asserts (the new atom `ri
 });
 
 describe('item 7 · the twelve free-seat lines of the power desk are refused under an occupation', () => {
-  const FREE = /\b(one audience with the \{seat\} gets a decision|the answer comes quickly|can plan a season ahead on its word|knows who decides, and nobody expects that to change|Every decision about \{settlement\} is taken by|what it decides carries in most quarters|make an unpopular decision and still be obeyed|there is nobody else to be sent to|decides things the way a business does|what the hall decides is decided by that combination|Soldiers carry out the \{seat\}'s orders|rules by its faith: every decision)\b/;
+  const FREE = /\b([Oo]ne audience with the \{seat\} (?:gets a decision|at \{settlement\} is enough to get a decision)|the answer comes quickly|Nobody at \{settlement\} waits long for an answer|can plan a season ahead on its word|knows who decides, and nobody expects that to change|Every decision about \{settlement\} is taken by|what it decides carries in most quarters|make an unpopular decision and still be obeyed|there is nobody else to be sent to|decides things the way a business does|what the hall decides is decided by that combination|Soldiers carry out the \{seat\}'s orders|rules by its faith(?:: |, and )every decision)\b/;
   test('twelve lines, each declaring no occupation, each refused in the three occupied towns (C40850)', () => {
     const free = POW.filter((x) => FREE.test(x.v.text) && !(x.v.marks || []).includes('dm-only'));
     expect(free.length).toBe(12);

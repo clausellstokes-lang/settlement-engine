@@ -112,7 +112,7 @@ const BREWER_TOWNS = ['r2r-town-39', 'r2r-city-1', 'r2r-metropolis-3'];
 // RE-AIMED 2026-12-23 (the forge's figures set for the opening): r2r-town-38's hall leaves its underworld alone and r2r-metropolis-11's is bought by it; the
 // lowest whose hall hunts at that rung, its only quarrel, are r2r-town-8 and r2r-metropolis-2
 const HUNTED_TOWNS = ['bar0-metropolis-calm-rand-4', 'r2r-town-8', 'r2r-city-16', 'r2r-metropolis-2'];
-const HOLD_ALONE = /make its orders hold alone|can no longer make them hold alone/;
+const HOLD_ALONE = /can no longer enforce (?:its orders|them|it) alone/;
 /** @param {any} s */
 const brewerStands = (s) => (s.institutions || []).some((/** @type {any} */ i) => /^brew/i.test(String(i?.name || '')));
 /** @param {any} s */

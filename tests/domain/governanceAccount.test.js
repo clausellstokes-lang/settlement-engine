@@ -276,7 +276,7 @@ describe('the composed governance paragraph', () => {
     const seen = new Set();
     for (let i = 0; i < 24; i += 1) {
       const { text } = governanceAccountOf({ ...s, id: `settlement.trade-${i}` });
-      expect(text).toMatch(/The Merchant Guilds bargain over their taxes instead of simply paying them\.|The hall has to bargain with the Merchant Guilds over taxes\./);
+      expect(text).toMatch(/The Merchant Guilds bargain over their taxes instead of paying what is asked\.|The hall has to bargain with the Merchant Guilds over taxes\./);
       expect(text).toMatch(/The hall can ask for money, but it cannot order them to pay\.|No tax is raised here until they have agreed to it\./);
       expect(text).not.toMatch(/no longer (?:answers?|takes?)|orders/);
       seen.add(text);
@@ -308,13 +308,13 @@ describe('the composed governance paragraph', () => {
     }
   });
 
-  it('"gives them still" follows the sentence on the orders and no other', () => {
+  it('"can still give an order" follows the sentence on the orders and no other', () => {
     const orders = { pair: [COUNCIL, 'Religious Authorities'], type: 'competitive' };
     const alone = new Set(); const between = new Set();
     for (let i = 0; i < 24; i += 1) {
       const at = (relationships) => governanceAccountOf({ ...planted({ relationships }), id: `settlement.orders-${i}` }).text;
-      alone.add(/gives them still/.test(at([orders])));
-      between.add(/gives them still/.test(at([orders, { pair: [COUNCIL, "Thieves' Guild"], type: 'tense' }])));
+      alone.add(/The hall can still give an order/.test(at([orders])));
+      between.add(/The hall can still give an order/.test(at([orders, { pair: [COUNCIL, "Thieves' Guild"], type: 'tense' }])));
     }
     expect([...alone].sort()).toEqual([false, true]);
     expect([...between]).toEqual([false]);

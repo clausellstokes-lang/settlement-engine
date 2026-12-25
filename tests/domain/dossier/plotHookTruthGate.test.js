@@ -110,7 +110,7 @@ describe('the plot hooks check the place before they speak — food', () => {
 });
 
 describe('the plot hooks check the place before they speak — the thing must exist', () => {
-  const SOLDIERS = "Someone is paying their soldiers more than their salary. The soldiers aren't saying who.";
+  const SOLDIERS = "Their soldiers will not say who is paying them extra.";
 
   test('no soldiers where the defence roster holds no force', () => {
     const none = collectPlotHooks(record({ tier: 'village', roster: { walls: [], garrison: [], militia: [] }, hooks: [SOLDIERS] }));

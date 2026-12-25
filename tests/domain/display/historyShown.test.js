@@ -20,15 +20,15 @@ describe('an old record, its names and sentences put right where they are printe
     historicalCharacter: "Older residents still distinguish. The Plague Years is where that line falls",
     historicalEvents: [
       event({ name: 'The Plague Years', templateType: 'plague_years', type: 'disaster', description: 'The pestilence lingered 2 seasons, thinning the families it reached' }),
-      event({ name: 'The Heresy Trials', templateType: 'heresy_trial', type: 'religious', description: 'A charge of heresy' }),
-      event({ name: 'The Economic Divide', templateType: 'economic_disparity', type: 'economic', description: 'The merchant class prospers while common laborers fall behind, and the bitterness spreads' }),
+      event({ name: 'The Heresy Trials', templateType: 'heresy_trial', type: 'religious', description: 'First the faithful and then the secular powers took sides when a well-known figure was charged with heresy' }),
+      event({ name: 'The Economic Divide', templateType: 'economic_disparity', type: 'economic', description: 'Common laborers are bitter that the merchants prosper while they fall behind' }),
       event({}),
     ],
     eventsTimeline: [{ name: 'The Plague Years', type: 'disaster', yearsAgo: 92 }],
     legacyAnnotations: [{ eventName: 'The Heresy Trials', yearsAgo: 92, annotation: 'the Heresy Trials (92 years ago) set up ways of doing things' }],
     currentTensions: [
       { type: 'population_friction', description: 'Newcomers and long-settled residents disliked each other for years without coming to blows', factions: ['a'], plotHooks: [] },
-      { type: 'economic_disparity', description: 'The merchant class prospers while common laborers fall behind, and the bitterness spreads', factions: ['a'], plotHooks: [] },
+      { type: 'economic_disparity', description: 'Common laborers are bitter that the merchants prosper while they fall behind', factions: ['a'], plotHooks: [] },
     ],
   });
   const before = JSON.stringify(old);
@@ -46,7 +46,7 @@ describe('an old record, its names and sentences put right where they are printe
   });
   it('a past event is told as past; a tension of today keeps, or takes, the present', () => {
     expect(h.historicalEvents[2].description).toBe('Common labourers were bitter that the merchants prospered while they fell behind');
-    expect(h.currentTensions[1].description).toBe('The merchant class prospers while common labourers fall behind, and the bitterness spreads');
+    expect(h.currentTensions[1].description).toBe('Common labourers are bitter that the merchants prosper while they fall behind');
     expect(h.currentTensions[0].description).toBe('Newcomers and long-settled residents dislike each other, though it has not come to blows');
     expect(h.historicalEvents[3].description).toBe(old.history.historicalEvents[3].description);
   });

@@ -4,7 +4,7 @@
  *   K18 `domain/crisis/crisisSummaryVantage.js`: an insurgency's vantage does not hide a quarrel the record holds in the open
  *       (every insurgency's safety profile carries its political violence and its loyalty testing).
  *   K19 `domain/summary/settlementQuickGuide.js :: scopeAgainstRecord`: a culture phrase names only what stands (the tank a
- *       water work, the bazaar a market, a pastoral life herds or pasture).
+ *       water work, the bazaar a market, a herding life herds or pasture).
  *   K20 `domain/crisis/crisisCast.js :: CAST_REASONS`: the brunt's stored reason says the person's place in a power that
  *       loses by the crisis, never "the house the crisis hits" (a declared move of stored text).
  * One collected test on births of the census's own seeds (CENSUS-3 seedcfg.mjs, the r2r-/r2s- arms, copied): each FALSE pair
@@ -63,17 +63,17 @@ const cast = (s) => [].concat(s.stress || []).filter(Boolean)
 
 /** [seed, surface, words that must NOT print, what prints in their place] */
 const FALSE = [
-  // K18: beside "Street-level confrontations between insurgent supporters and the watch" (Dangerous — Insurgency)
+  // K18: beside "Street-level confrontations between rebel supporters and the watch" (Dangerous — Insurgency)
   ['r2r-thorp-52', vantages, 'you would not see the quarrel over who is really in charge', 'A traveller cannot stay neutral long in {name}.'], // point 124 (the vantage keys on the town's id): re-keyed by identity from r2r-thorp-22, probed
   ['r2r-thorp-52', vantages, 'Nobody in {name} fights in the open', 'In {name} both the government and those who defy it press people to say which side they are on, and those watching count who has stopped obeying.'], // point 124 (the vantage keys on the town's id): re-keyed by identity from r2r-thorp-22, probed
   ['r2r-thorp-75', vantages, 'There is no fighting in {name}', 'In {name} the quarrel over who is in charge has turned to violence, and orders go unheeded and dues unpaid.'], // point 124 (the vantage keys on the town's id): re-keyed by identity from r2r-thorp-25, probed
   ['r2r-thorp-75', vantages, '{name} looks calm', 'In {name} orders go unanswered, and some of its people have turned against those in charge.'], // point 124 (the vantage keys on the town's id): re-keyed by identity from r2r-thorp-25, probed
   ['r2r-village-29', vantages, 'grows quietly', 'The defiance of {name}\'s government grows, and those watching it count who still obeys and who has stopped.'], // point 124 (the vantage keys on the town's id): re-keyed by identity from r2r-village-26, probed
-  // K19: the tank (wells and springs only), the pastoral life (no herds, no pasture: a coastal port fed by its fish)
+  // K19: the tank (wells and springs only), the herding life (no herds, no pasture: a coastal port fed by its fish)
   ['r2r-town-7', scope, 'the tank and the bazaar', 'built around the bazaar, in quarters by trade, under temple and guild'],
   ['r2r-village-1', scope, 'the tank and the bazaar', 'built around the bazaar, under the temple'],
-  ['r2r-hamlet-41', scope, 'pastoral life', 'built on clan lines, held by clan and caravan'],
-  ['r2r-thorp-21', scope, 'pastoral life', 'built on clan lines.'],
+  ['r2r-hamlet-41', scope, 'herding life', 'built on clan lines, held by clan and caravan'],
+  ['r2r-thorp-21', scope, 'herding life', 'built on clan lines.'],
   // K20: the brunt's reason, on the cast and in the hook
   ['r2r-thorp-17', cast, 'the only one in the house the crisis hits', 'the only one named here of a power that loses by the crisis'],
   ['r2r-hamlet-16', cast, 'the one with the least say in the house the crisis hits', 'the one with the least say in a power that loses by the crisis'],

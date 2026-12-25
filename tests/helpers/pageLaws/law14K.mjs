@@ -88,8 +88,8 @@ export function law14K(T, town) {
   }
 
   // ---- 14c · "the whole <seat>" of a seat of one
-  for (const x of T.findSent(/\bgoes to the whole ([^,]+),/i)) {
-    const seat = x.s.match(/\bgoes to the whole ([^,]+),/i)[1].trim();
+  for (const x of T.findSent(/\bgoes (?:to|before) the whole ([^,]+),/i)) {
+    const seat = x.s.match(/\bgoes (?:to|before) the whole ([^,]+),/i)[1].trim();
     const p = T.powers.find((q) => q.name.replace(/[◆●▲▼▴▾↑↓]/g, '').trim() === seat);
     if (p && p.members === 1) push('14c.whole', x, { tab: POW, i: p.idx, line: `${seat} · ${p.members} member` }, `"the whole ${seat}" of a seat the page prints with one member`, seat,
       'src/data/dossierStateProse/power.generated.js (pools > council: no ruler: lord)');

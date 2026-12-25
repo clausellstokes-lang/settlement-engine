@@ -33,9 +33,9 @@ function richHistorySettlement() {
       founding: {
         age: 261,
         reason: 'began as a place to collect tolls, and became a permanent post',
-        foundedBy: 'military veterans given land grants',
+        foundedBy: 'military veterans who were granted land here and brought their skills with them',
         initialChallenge: 'rival claimants to the land',
-        overcoming: 'through determination and cooperation',
+        overcoming: 'by sticking at it and helping one another',
       },
       historicalEvents: [
         {
@@ -108,7 +108,7 @@ describe('deriveHistoryBeats()', () => {
 
   it('foundingCause composes reason + foundedBy + challenge', () => {
     const b = deriveHistoryBeats(richHistorySettlement());
-    expect(b.foundingCause.text).toContain('toll collection point');
+    expect(b.foundingCause.text).toContain('a place to collect tolls');
     expect(b.foundingCause.text).toContain('military veterans');
     expect(b.foundingCause.text).toContain('rival claimants');
   });

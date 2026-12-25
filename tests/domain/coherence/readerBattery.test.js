@@ -149,7 +149,7 @@ describe('reader:relation-types', () => {
 
 // ── 4. tension-memory
 describe('reader:tension-memory', () => {
-  const desc = 'A previous occupation ended, but collaborators and resisters continued to live side by side, their history unresolved';
+  const desc = 'An earlier occupation ended, but collaborators and resisters continued to live side by side';
   const s = (yearsAgo) => rec({ history: {
     currentTensions: [{ type: 'occupation_legacy', description: desc, factions: ['Former collaborators', 'Former resistance'] }],
     historicalEvents: [{ yearsAgo, name: 'The Occupation', description: desc, templateType: 'occupation_legacy' }],
@@ -215,7 +215,7 @@ describe('reader:tonight-wants', () => {
     expect(rows[1].quote).toMatch(/^Wants to convert governance instability/);
   });
   test('negative control: a concrete want, and the cast wants, read clean', () => {
-    expect(R.tonightWantsFindings(rec(), { tonight: 'Wants to get the old toll right back before the council notices.\nWants to keep the pressure on until the seat gives way, and keep their own hand out of sight.\nWants the same as Gerlinde.' })).toEqual([]);
+    expect(R.tonightWantsFindings(rec(), { tonight: 'Wants to get the old toll right back before the council notices.\nWants to keep pressing until the seat gives way, and not be seen doing it.\nWants the same as Gerlinde.' })).toEqual([]);
   });
 });
 

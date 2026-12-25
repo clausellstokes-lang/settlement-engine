@@ -132,8 +132,8 @@ describe('MS-1 ROUTES 3: each twin of a card reads the card\'s reader; the impor
     const town = birth('pdfcure-thorp-82', 'thorp');
     const guide = JSON.stringify(composeSettlementQuickGuide(town));
     expect(town.economicState.primaryExports, 'the record trades (non-vacuity)').toContain('Transit trade');
-    expect(guide).toContain('half-settled and half-moving, held by clan.');
-    expectAbsentWithAnchor(guide, 'held by clan and caravan', 'half-settled and half-moving', 'the guide');
+    expect(guide).toContain('half settled and half on the move, held by clan.');
+    expectAbsentWithAnchor(guide, 'held by clan and caravan', 'half settled and half on the move', 'the guide');
   }, 60000);
 
   test('"It survives by": the players\' rail names the exports its page prints; the owner\'s reading stays the record\'s (Maghworth)', () => {

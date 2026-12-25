@@ -216,7 +216,7 @@ const DRAWS_PAY = /\bdraws pay\b|\bnames that never\b|\bon the roster\b.*\bpay\b
 const NOBODY_PAID = /\bNobody is paid\b|\bno one is paid\b|\bunpaid\b|\bserve without pay\b/i;
 const WELL_PAID = /\bwell paid\b/i;
 /** PRECISION (720, seed 1016): "unpaid wages" of an old commission is no pay of the watch (EXPLAINED): only the forces' own pay. */
-const PAY_CUT = /\bcuts the pay of those sent to stop it\b|\bthe pay for stopping it shrinks\b|\b(?:watch|guards?|garrison|soldiers)(?:'s|’s)? pay (?:is|has been) cut\b/i;
+const PAY_CUT = /\bcuts the pay of those sent to stop it\b|\bpeople whose pay has been cut\b|\bthe pay for stopping it shrinks\b|\bKeeps order on less pay than before\b|\b(?:watch|guards?|garrison|soldiers)(?:'s|’s)? pay (?:is|has been) cut\b/i;
 /** C31450 (temperament against its own secret), C200774 (secret against its house card), C51048 (pay claim). */
 export function law10e({ record, tabs, town }) {
   const out = []; if (!record) return out;

@@ -237,7 +237,7 @@ describe('deriveViability — isolated import-channel wording matrix', () => {
     // are real (EconomicsTab shows 'Trade covers N% of gap'), so the clause
     // must not deny them.
     const r = deriveViability(isolated({ importCoverage: 120 }));
-    expect(r.summary).toMatch(/comes in from outside/);
+    expect(r.summary).toMatch(/pays for food from outside/);
     // anchored: the summary names the import on the line above, so it does not deny it here
     expect(r.summary).not.toMatch(/nothing from outside makes up|Nothing reliable reaches/);
     expect(r.summary).not.toMatch(/magic/); // anchored: same summary
@@ -287,8 +287,8 @@ describe('deriveBlockadeRelief (Wave 8 — blockadeBypass gains its reader)', ()
   it('an airship bypass reads as hampered relief, not a free pass', () => {
     const b = deriveBlockadeRelief(withStockpile({ blockaded: true, blockadeBypass: 'airship' }));
     expect(b.bypass).toBe('airship');
-    expect(b.display).toMatch(/Airships run the blockade/);
-    expect(b.display).toMatch(/hampered/);
+    expect(b.display).toMatch(/Airships still get through/);
+    expect(b.display).toMatch(/the enemy hinders them/);
   });
 
   it('no channel: the display says the blockade is biting', () => {

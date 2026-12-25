@@ -67,7 +67,7 @@ const bare = (/** @type {string} */ n) => String(n || '').replace(/^the\s+/i, ''
 export const SHAPING_CLAIMS = Object.freeze([
   ...CHARACTER_SHAPING_CLAIMS.map((re) => new RegExp(re.source.replace(/^\^/, ''))),
   /Much of what stands in .+? now was built after the (?<ev>[A-Za-z][\w' -]+?), and that legacy/,
-  /In the wake of the (?<ev>[A-Za-z][\w' -]+?), .+? settled into a shape that still holds/,
+  /(?:In the wake of|After) the (?<ev>[A-Za-z][\w' -]+?), .+? settled into a shape that (?:is .+? now and )?still holds/,
   /still keeps the shape the \w+ took after the (?<ev>[A-Za-z][\w' -]+?), and that shape/,
   /Nobody now in .+? saw the (?<ev>[A-Za-z][\w' -]+?), and everybody here lives in the town that time made/,
 ]);

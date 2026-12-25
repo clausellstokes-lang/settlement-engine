@@ -298,6 +298,6 @@ describe('(e) "game from the woods" only where the record holds woodland', () =>
     const s = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: 'thorp', _randomizePriorities: true }), null, { seed: 'dp-thorp-80', customContent: {} });
     expect([s.config.terrainType, s.config.nearbyResources]).toEqual(['plains', ['hunting_grounds', 'crossroads_position', 'stone_quarry']]);
     expect(s.economicState.foodSecurity.foodRecord.foodwaysLine).toContain('game from the woods');
-    expect(foodwaysLineOf(s)).toBe('Each holding grows for its own table, and beyond that its food is the hunters\' game. Fermentation, careful use of water, and intensive garden plots shape the food supply.');
+    expect(foodwaysLineOf(s)).toBe('Each holding grows for its own table, and beyond that its food is the hunters\' game. Small garden plots are carefully watered, and much of what they give is fermented.');
   }, 120000);
 });

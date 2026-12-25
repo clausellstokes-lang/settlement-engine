@@ -77,13 +77,13 @@ const CENSUS_720 = [
 
 // ── the auditors' claim words, by rule (law7.mjs, law9.mjs; copied, not narrowed) ──
 const NO_THREAT = /\b(nothing threatens it|nothing presses [A-Z][\w'-]* at present|raiders and rivals look elsewhere|nothing here to fear|no threat (to|worth))\b/i;
-const ORDINARY_DEFENCE = /\bdefended in the ordinary way\b/i;
+const ORDINARY_DEFENCE = /\bdefended in the ordinary way\b|\blooks well enough defended, though only just\b/i;
 const KEPT_WORKING = /\b(fresh repairs show on|keeps its defences in working order)\b/i;
 const CRIME_KEPT_DOWN = /\b(enforcement keeps it down and keeps it from growing|keeps the streets quiet because trouble brings the law|Crime exists but is well-managed)\b/;
 const THEFT_DROPPED = /\b(ordinary theft has dropped|Thieves are scarce now)\b/;
-const NO_ORG = /\b(organized crime has found no foothold|comes from lone thieves, not a gang|there is no boss to threaten or to bribe|with no gang behind it|with nothing to threaten and nobody to buy)\b/;
-const LAW_PRESENT = /\bkeeps a working balance: the law is present\b/;
-const PUT_BY = /\bless (food )?is being put by\b|\bless was put by than\b|\bwhat they fail to put by\b/;
+const NO_ORG = /\b(organized crime has found no foothold|comes from lone thieves, not a gang|There is no gang at .+?, only lone thieves|The thieves at .+? work alone|there is no boss to threaten or to bribe|with no gang behind it|with nothing to threaten and nobody to buy|with nobody in charge to threaten or buy off)\b/;
+const LAW_PRESENT = /\bkeeps a working balance: the law is present\b|\bThere is law at .{1,60} and there is crime, and neither has the town to itself\b/;
+const PUT_BY = /\b(?:less (?:food )?|not enough |too little )is being put by\b|\btrades are not putting by\b|\bless was put by than\b|\bwhat they fail to put by\b/;
 const NOTHING_OVER = /\bleaves nothing over in an ordinary year\b|\ban ordinary year leaves nothing over\b/;
 const COURT_HEARS = /\bthere is a court to hear it and a cell\b/;
 

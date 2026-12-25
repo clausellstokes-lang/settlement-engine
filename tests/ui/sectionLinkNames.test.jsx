@@ -125,7 +125,7 @@ describe('UNIT (d): A SECTION LINK SHOWS THE SECTION\'S NAME AND NOTHING ELSE', 
 
 /**
  * UNIT (e) (the chair, 10:38 UTC; EDIT TABS 7): on the dossier's own Institutions page the bookmark named "Infrastructure" twice (a
- * run's first card printing its category, and the roll "The fabric of the settlement" printing its first card's class again). Each
+ * run's first card printing its category, and the roll "Everyday needs" printing its first card's class again). Each
  * name once; the link goes to the first place that name heads, in page order. No word changed.
  */
 describe('UNIT (e): EACH NAME ONCE ON THE INSTITUTIONS PAGE, THE LINK TO THE FIRST PLACE IT HEADS', () => {

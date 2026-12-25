@@ -7,8 +7,15 @@ No sentence a person reads is changed here.
 ## What stands
 1. The exact quotes: a literal in a test that was a whole old text with one new text now holds the new text (114 places, 49 files).
 
+2. The quotes of a part of an old text, by hand, and the quotes that the places tool cannot see because the old text still
+   stands in a made bundle or in a sample settlement (about 170 more).
+3. tests/helpers and tests/helpers/pageLaws: the readers that find a claim by its words know the new words beside the old ones.
+   Without this they would have gone blind and stayed green.
+4. docs/census/declarations: the texts of ten tables that tests/domain/facts reads are the new texts (the ledger is held word for
+   word). FOR THE OTHER BUILDERS: the other tables of that folder still hold old texts.
+
 ## What is next
-The quotes of a part of an old text, by hand; then the files run by name; then the red names from the whole run.
+The reds of tests/domain in work; then the folders not yet run; then the red names from the whole run.
 
 ## Sentences of the pass held to be wrong
 1. A LOST CONDITION, cured here (src/generators/power/ownLines.js, RESTS_ON): three lines of the religious power are found by

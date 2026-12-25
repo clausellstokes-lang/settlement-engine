@@ -250,7 +250,7 @@ describe('SEAM-CULTURE: the declarations the culture seat left', () => {
     const fs = await import('node:fs');
     const table = JSON.parse(fs.readFileSync('docs/chair/2026-11-16/bar6/AUDIT/tables/G.exclusions.BAR6-CULTURE.json', 'utf8'));
     const texts = new Set(table.map((/** @type {any} */ r) => r.text));
-    for (const t of ['storehouses and caravan yards stand between the houses and the seasonal camp', 'Lord/Lady of the Manor']) expect(texts.has(t), t).toBe(false);
+    for (const t of ['storehouses and caravan yards mark the boundary between settlement and seasonal encampment', 'Lord/Lady of the Manor']) expect(texts.has(t), t).toBe(false);
     for (const t of table.map((/** @type {any} */ r) => r.text)) expect(/rival lord/.test(t) ? t : null, 'a rival lord is left by name, not reasoned away').toBe(null);
   });
 });
