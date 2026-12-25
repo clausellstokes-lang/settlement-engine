@@ -70,7 +70,7 @@ const grid = (c) => c.querySelector('nav[aria-label="Compendium sections"]');
 const backButton = (c) => [...c.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Back to the Compendium');
 
 describe('H2 — a box opens its section page, pushed; Back returns', () => {
-  it('clicking the Institutions box pushes /compendium/institutions, and Back pushes /compendium', async () => {
+  it('clicking the Institutions box pushes /compendium/institutions, and Back goes back to the front page that is behind it', async () => {
     const { container } = await mountHost('/compendium');
     const box = [...grid(container).querySelectorAll('a')].find((a) => a.getAttribute('href') === '/compendium/institutions');
     const before = window.history.length;
@@ -79,8 +79,14 @@ describe('H2 — a box opens its section page, pushed; Back returns', () => {
     expect(window.history.length).toBe(before + 1);
     expect(grid(container)).toBeNull();
     expect(container.querySelector('h1').textContent).toBe('Institutions');
-    await act(async () => { fireEvent.click(backButton(container)); });
+    // RE-AIMED (2026-12-25): the button pushed a second front page, and the browser's Back then led into the section again; it goes back.
+    await act(async () => {
+      const back = new Promise((done) => { window.addEventListener('popstate', done, { once: true }); });
+      fireEvent.click(backButton(container));
+      await back;
+    });
     expect(here()).toBe('/compendium');
+    expect(window.history.length).toBe(before + 1);
     expect(grid(container)).not.toBeNull();
   });
 });

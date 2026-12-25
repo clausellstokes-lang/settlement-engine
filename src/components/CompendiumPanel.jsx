@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { INK, MUTED as MUT, BORDER as BOR, CARD, PARCH, sans, FS, PAGE_MAX, PROSE_MAX } from './theme.js';
+import { INK, MUTED as MUT, BORDER as BOR, CARD, PARCH, sans, FS, PAGE_MAX } from './theme.js';
 // Icons reuse the set already bundled in the eager vendor-icons chunk (List rides
 // in via HowToUse) — no NEW lucide icon is introduced, so first paint is unmoved.
 import { Search, Layers, Coins, Shield, Sparkles, AlertTriangle, Link2, Building2, Globe, List, ChevronLeft } from 'lucide-react';
@@ -16,6 +16,7 @@ import CompendiumGlobalSearch from './compendium/CompendiumGlobalSearch.jsx';
 import { TiersTab, EconomyTab, PowerTab_, ArcaneTab, StressTab, NeighbourTab, InstitutionsTab } from './compendium/CatalogTabs.jsx';
 import { REBUILT_SECTIONS, landOn, landingOf, revealFold } from './compendium/CompendiumRoll.jsx';
 import { OperationsHub, SystemsHub } from './compendium/RegistryHubs.jsx';
+import { useFrontPageBehind } from './compendium/frontPageBehind.js';
 import { CalamityHub } from './compendium/CatalogHubs.jsx';
 import { CompendiumHubGrid, AtoZIndex } from './compendium/CompendiumDashboard.jsx';
 // The site grammar and the Compendium's own rules (SITE-PAGE COMPENDIUM): imported here, so they arrive
@@ -331,11 +332,14 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
 
   // Open a section's page (pushed, so the browser's Back returns), optionally at an
   // anchor inside it. Used by the landing grid, the A–Z index and the global search.
+  const frontPage = useFrontPageBehind(standalone);
   const openSection = (tab, anchor) => {
     if (!standalone) { setLocalTab(tab); return; }
     const slugFor = sectionSlugForTab(tab);
     if (!slugFor) return;
+    const from = window.location.href;
     navigate('compendium', { params: { section: slugFor }, hash: anchor ? `#${anchor}` : '', scroll: !anchor });
+    if (window.location.href !== from) frontPage.opened(!section);
     if (!anchor) return;
     setTimeout(() => {
       if (typeof document !== 'undefined') landOn(anchor);
@@ -343,7 +347,7 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
   };
   const backToLanding = () => {
     if (!standalone) { setLocalTab(null); return; }
-    navigate('compendium');
+    if (!frontPage.back()) navigate('compendium');
   };
 
   const renderTab = () => {
@@ -372,13 +376,9 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
     openSection(entry.tab, entry.anchor);
   };
 
-  // P139 / CP-3 — content width. The grid/wide sections fill the frame (flow into
-  // more columns); the prose sections keep a comfortable reading measure.
-  const WIDE_TABS = new Set(['power', 'institutions', 'operations', 'living', 'calamity', 'az']);
-  const gridTab = !activeTab || WIDE_TABS.has(activeTab);
-  const contentColumn = standalone
-    ? { maxWidth: gridTab ? '100%' : PROSE_MAX, marginLeft: 'auto', marginRight: 'auto' }
-    : { maxWidth: 760, marginLeft: 'auto', marginRight: 'auto' };
+  // Every section page runs its paper's full length (the owner's law of space, 2026-12-25; styles/siteGrammar.css); the panel
+  // drawn inside another page keeps its own column.
+  const contentColumn = standalone ? undefined : { maxWidth: 760, marginLeft: 'auto', marginRight: 'auto' };
 
   const searchBar = (label, placeholder) => (
     <div style={{ display:'flex', alignItems:'center', gap:8, padding:'8px 14px', background:PARCH, borderBottom:`1px solid ${BOR}`, minHeight:36 }}>
@@ -491,7 +491,7 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
     // Compendium's field, the painted tiles. A section page (the sections' common frame): Back, the title, the section's own field, then the section's body as it stands.
     const toLanding = (e) => { e.preventDefault(); backToLanding(); };
     const toSection = (e) => { e.preventDefault(); openSection(activeTab); };
-    // A section rebuilt in the sample's form names its sheet and its deck (CompendiumRoll.jsx).
+    // A section rebuilt in the sample's form names its deck (CompendiumRoll.jsx).
     const rebuilt = section ? REBUILT_SECTIONS[section.slug] : null;
     const sheetClass = section ? 'sg-sheet' : 'sg-sheet cx-hub';
     return (

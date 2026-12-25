@@ -23,11 +23,8 @@ import { shortLines } from './support/paperSpace.js';
 const WIDTHS = [[320, 568], [768, 1024], [1440, 900], [2560, 1440]];
 const PAPER = '.sg-sheet, .sf-home-sheet';
 
-/** Pages other builders are still fitting, each with its reason. The list is emptied when their work is joined. */
-const STILL_BEING_FITTED = [
-  [/^\/compendium\/./, 'the Compendium\'s sections and entries: their lists stand in columns that end short of the paper'],
-  [/^\/(verify|confirm)-email$/, 'the pages a mail leads to stand on the sheet of sign-in, which has a width of its own'],
-];
+/** Pages still being fitted, each with its reason: none, since every page's work was joined (2026-12-25). A page listed here is not read. */
+const STILL_BEING_FITTED = [];
 const beingFitted = (path) => STILL_BEING_FITTED.some(([page]) => page.test(path));
 
 const paths = (urls) => urls.map((u) => new URL(u.loc).pathname);
@@ -35,16 +32,18 @@ const ENTRIES = paths(compendiumEntryUrls());
 /** On the local site: the site map's pages, then what it leaves out. */
 const PAGES = [
   ...paths(staticUrls()).filter((p) => !p.startsWith('/gallery')),
-  '/create?mode=basic', '/create?mode=advanced', '/refunds', '/feedback', '/verify-email', '/confirm-email', '/checkout/success', '/screen', '/no-such-page-here',
+  '/create?mode=basic', '/create?mode=advanced', '/refunds', '/feedback', '/verify-email', '/confirm-email', '/set-new-password', '/checkout/success', '/screen', '/no-such-page-here',
   '/settlements', '/first-hundred', '/founders',
 ].filter((p, i, all) => all.indexOf(p) === i);
 /** On the site with a backend, its Gallery answered from fixed data. */
-const GALLERY = ['/gallery', ...paths(galleryHubUrls()), '/gallery/no-such-town'];
+const GALLERY = ['/gallery', ...paths(galleryHubUrls()), '/gallery/by/Wren%20of%20the%20Vale', '/gallery/no-such-town'];
 /** Signed in: the Library with nothing saved, with six settlements and at an address it does not hold, and the Account. */
 const SIGNED_IN = [['/settlements', []], ['/settlements', ['Ashford', 'Brindle', 'Coldwater', 'Dunmere', 'Eastmere', 'Fallowby']],
   ['/settlements/not-held-here', ['Ashford', 'Brindle']], ['/account', []]];
-/** The worked pages whose words fill the paper at 1440 (the measure of the rule before). */
-const FILLED = [['/create'], ['/create?mode=basic'], ['/create?mode=advanced'], ['/settlements', AUTH.paid], ['/pricing'], ['/account', AUTH.paid], ['/compendium']];
+/** The pages of running text and of the Compendium whose words fill the paper at 1440, as the worked pages' do. */
+const READ = ['/terms', '/privacy', '/refunds', '/about/what-this-is', '/about/guide', '/roadmap', '/compendium/institutions', '/compendium/economy', '/compendium/tier-thorp'];
+/** The worked pages whose words fill the paper at 1440 (the measure of the rule before), and the pages that are read. */
+const FILLED = [...READ.map((path) => [path]), ['/create'], ['/create?mode=basic'], ['/create?mode=advanced'], ['/settlements', AUTH.paid], ['/pricing'], ['/account', AUTH.paid], ['/compendium']];
 const FILLED_GALLERY = ['/gallery', '/gallery/tier/village'];
 
 const paperWidth = (w) => (w <= 600 ? w : Math.min(Math.max(1040, Math.min(0.64 * w, 1480)), w - 48));
@@ -177,7 +176,7 @@ async function fills(page, path) {
   expect(from, `${path}: its words start at the paper's left`).toBeLessThanOrEqual(256);
   expect(to, `${path}: its words reach the paper's right`).toBeGreaterThanOrEqual(1144);
 }
-test.describe('a worked page fills its paper from edge to edge, at 1440', () => {
+test.describe('a worked page, and a page that is read, fills its paper from edge to edge, at 1440', () => {
   for (const [path, auth] of FILLED.filter(([p]) => !beingFitted(p))) {
     test(`${path}${auth ? ', signed in' : ''}`, async ({ page }) => {
       test.setTimeout(120_000);
