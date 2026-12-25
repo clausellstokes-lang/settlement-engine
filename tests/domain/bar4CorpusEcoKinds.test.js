@@ -204,7 +204,8 @@ describe('THE POSITIVE CONTROL: on a record in the kind\'s state, a line of the 
     const structural = printed(/** @type {any} */ (REASSURANCE.find((w) => /does not empty/.test(w.text))));
     expect(detectE2(record({ economicState: { foodSecurity: { foodRecord: { band: 'deficit', foodSources: ['grain', 'fish'] } } } }), [structural]).map((h) => h.kind)).toEqual(['E2']);
     const calm = printed(/** @type {any} */ (REASSURANCE.find((w) => w.calm && /raises unprompted/.test(w.text))));
-    const wartime = record({ stress: [{ type: 'wartime' }], stressors: [{ type: 'wartime' }], economicState: { foodSecurity: { deficitPct: 3, foodRecord: { band: 'secure', foodSources: ['grain'] } } } });
+    // 2026-12-25: a shortfall of 8, not 3: the site's one threshold (facts/foodGap.js) counts none of 5 or less
+    const wartime = record({ stress: [{ type: 'wartime' }], stressors: [{ type: 'wartime' }], economicState: { foodSecurity: { deficitPct: 8, foodRecord: { band: 'secure', foodSources: ['grain'] } } } });
     expect(detectE2(wartime, [calm]).map((h) => h.kind)).toEqual(['E2']);
   });
   it('E3: a minor share with a line that calls it large', () => {

@@ -77,7 +77,7 @@ const foundations = (t) => {
 
 // [seed, what the reliance row names] (the smallest size, the largest, a siege)
 const RELIANCE_NAMES = [
-  ['r2r-thorp-34', ' · for food (magical provision)'],
+  ['r2r-thorp-54', ' · for food (magical provision)'], // RE-KEYED 2026-12-25 (SLIPS ECONOMY E1): magic makes 2 parts in a hundred of r2r-thorp-34's food, and nothing leans on that; a quarter of this one's
   ['r2r-hamlet-27', ' · for alchemy and reagents'],
   ['r2s-under_siege-town-0', ' · for food (divine provision) and hunting and trapping'],
   // RE-AIMED 2026-12-23 (RUN 22), the same settlement: more of its chains lean on magic now, each named from its own record's note: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)

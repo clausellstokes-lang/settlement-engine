@@ -203,7 +203,7 @@ describe('IdentityDailyLife — the food balance reads as a tri-state, not a bin
     const settlement = {
       name: 'Balanceford', tier: 'town', population: 900,
       economicViability: { metrics: { foodBalance: SURPLUS } },
-      economicState: { foodSecurity: { label: 'Secure', foodRecord: { band: 'secure', gapPct: 3, normalImportPct: 10 } } },
+      economicState: { foodSecurity: { label: 'Secure', foodRecord: { band: 'secure', gapPct: 8, normalImportPct: 10 } } }, // 2026-12-25: 8, not 3: a gap of five or less is none (facts/foodGap.js)
     };
     const text = collectText(IdentityDailyLife({ settlement, vm: buildViewModel({ settlement }) })).join(' ');
     expect(text).toContain('Food security: Pressured');

@@ -37,7 +37,8 @@ function censusBirth(seed) {
 // RECORDED AGAIN 2026-12-25: a year has one harvest luck (7277e8227d) and the harvest follows the grain land (83840ab7b7); both homes still print one figure:
 // succession_void-metropolis-3 6330 -> 2034, wartime-metropolis-2 20519 -> 29209, city-20 1033 -> 690, under_siege-town-3 3202 -> 3331
 const R3_GONE = [
-  ['r2s-succession_void-metropolis-3', 2034, 0],
+  // RE-KEYED 2026-12-25: succession_void-metropolis-3 -> -1, why: the shortfall of -3 is no more than five parts in a hundred of its need, which is none (facts/foodGap.js); the lowest of its family that falls short
+  ['r2s-succession_void-metropolis-1', 6354, 0],
   ['r2s-wartime-metropolis-2', 29209, 19232],
   ['r2s-under_siege-hamlet-2', 65, 66],
 ];
