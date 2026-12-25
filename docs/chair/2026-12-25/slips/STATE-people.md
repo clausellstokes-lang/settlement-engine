@@ -42,6 +42,7 @@ Tests set to the new truth, each with its reason on the line:
 - tests/generators/faultsPeople.test.js: a castellan and a watch commander with a seat among the merchants have no shop; the masters of a trade keep the trade's lines.
 - tests/generators/tailTiesBatch2.test.js: the captain's file is a line of the criminals, read on another town.
 - tests/domain/bar8DesksEco.test.js: the brewer's secret as it is now said; its declaration stands.
+- tests/domain/bar4PeopleKinds.test.js: a teacher's line is written the elder first, so one row says it the other way round and one witness moved.
 - tests/lint/personMentionCase.walker.test.js: the "them" of sentence "never charges them for the answer" is classed by hand.
 
 The ledgers docs/census/declarations/npcData.STRESS_ECONOMIC_EFFECTS.json and institutionDescVariants.INSTITUTION_DESC_VARIANTS.json
