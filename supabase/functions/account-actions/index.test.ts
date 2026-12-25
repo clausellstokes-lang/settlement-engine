@@ -37,6 +37,7 @@
  */
 import { assertEquals } from 'https://deno.land/std@0.224.0/assert/mod.ts';
 import { installScopedTestEnv } from '../_shared/scopedTestEnv.ts';
+import { pictureStorage } from '../_shared/pictureStorageStub.ts';
 
 const scopedEnv = installScopedTestEnv({
   SUPABASE_URL: 'https://stub.supabase.co',
@@ -113,7 +114,7 @@ const req = (body: unknown, headers: Record<string, string> = {}) =>
 
 /** RPCs that constitute an actual ticket WRITE (must never run for a banned actor). */
 function writeRpcRan(rpc: Array<{ fn: string }>): boolean {
-  return rpc.some((c) => c.fn === 'create_ticket' || c.fn === 'post_ticket_reply');
+  return rpc.some((c) => ['create_ticket', 'post_ticket_reply', 'create_ticket_with_pictures', 'post_ticket_reply_with_pictures'].includes(c.fn)); // 268 adds two
 }
 
 scopedEnv.test('a BANNED actor is rejected 403 on create_ticket and NO write RPC runs', async () => {
@@ -207,6 +208,8 @@ function makeDeletionAdmin(
         }),
       }),
     }),
+    // 268: the pictures an account sent to Support go with it, so the client of a deletion holds a storage
+    storage: pictureStorage().storage,
     auth: {
       admin: {
         updateUserById: () => {
@@ -734,4 +737,56 @@ scopedEnv.test('claim_dossier_purchase surfaces a save_not_found business reject
   );
   assertEquals(res.status, 400);
   assertEquals((await res.json()).reason, 'save_not_found');
+});
+
+// ── THE PICTURES OF A MESSAGE (268) ─────────────────────────────────────────────────────────────
+const NAMES = ['u1/a.jpg', 'u1/b.jpg'];
+const asUser = (body: Record<string, unknown>, admin = makeAdminClient(true)) => {
+  const user = makeUserClient({ id: 'u1', email: 'u@x.com' });
+  return handleAccountActions(req(body, { Authorization: 'Bearer jwt' }), { userClient: user.userClient, adminClient: admin.adminClient })
+    .then(async (res) => ({ status: res.status, body: await res.json(), wrote: admin.rpc.filter((c) => /ticket/.test(c.fn)) }));
+};
+
+scopedEnv.test('a ticket and a reply with pictures are written by the one call that keeps both, for the verified account', async () => {
+  const ticket = await asUser({ action: 'create_ticket', subject: ' s ', message: ' m ', pictures: NAMES });
+  assertEquals([ticket.status, ticket.wrote.map((c) => c.fn)], [200, ['create_ticket_with_pictures']]);
+  assertEquals(ticket.wrote[0].args, {
+    p_actor: 'u1', p_subject: 's', p_message: 'm', p_email: 'u@x.com', p_category: 'general', p_priority: 'normal', p_links: {}, p_metadata: {}, p_pictures: NAMES,
+  });
+  const reply = await asUser({ action: 'reply_ticket', ticketId: 't1', body: ' r ', pictures: NAMES });
+  assertEquals([reply.status, reply.wrote], [200, [{ fn: 'post_ticket_reply_with_pictures', args: { p_actor: 'u1', p_id: 't1', p_body: 'r', p_pictures: NAMES } }]]);
+});
+
+scopedEnv.test('with no picture, the calls are the ones that stood before', async () => {
+  assertEquals((await asUser({ action: 'create_ticket', subject: 's', message: 'm' })).wrote.map((c) => c.fn), ['create_ticket']);
+  assertEquals((await asUser({ action: 'reply_ticket', ticketId: 't1', body: 'r', pictures: [] })).wrote,
+    [{ fn: 'post_ticket_reply', args: { p_actor: 'u1', p_id: 't1', p_body: 'r', p_visibility: 'user' } }]);
+});
+
+scopedEnv.test('five pictures, or what is no list of names, are refused and nothing is written; a blocked account sends none', async () => {
+  for (const pictures of [['a', 'b', 'c', 'd', 'e'], 'a.jpg', [1]]) {
+    const out = await asUser({ action: 'create_ticket', subject: 's', message: 'm', pictures });
+    assertEquals([out.status, out.wrote], [400, []]);
+  }
+  const blocked = await asUser({ action: 'create_ticket', subject: 's', message: 'm', pictures: NAMES }, makeAdminClient(false));
+  assertEquals([blocked.status, blocked.wrote], [403, []]);
+});
+
+scopedEnv.test("the caller's thread carries its pictures, asked under the caller's own sign-in", async () => {
+  const files = pictureStorage(NAMES);
+  const own: string[] = [];
+  // deno-lint-ignore no-explicit-any
+  const userClient = (): any => ({
+    auth: { getUser: () => Promise.resolve({ data: { user: { id: 'u1' } }, error: null }) },
+    rpc: (fn: string) => {
+      own.push(fn);
+      return Promise.resolve({ data: fn === 'list_ticket_thread' ? [{ id: 't1', body: 'words' }] : NAMES.map((name) => ({ message_id: 't1', name })), error: null });
+    },
+  });
+  const admin = makeAdminClient(true);
+  // deno-lint-ignore no-explicit-any
+  const adminClient = (): any => ({ ...(admin.adminClient() as any), storage: files.storage });
+  const res = await handleAccountActions(req({ action: 'list_ticket_thread', ticketId: 't1' }, { Authorization: 'Bearer jwt' }), { userClient, adminClient });
+  assertEquals((await res.json()).events, [{ id: 't1', body: 'words', pictures: NAMES.map((n) => `https://files/${n}?token=t`) }]);
+  assertEquals(own, ['list_ticket_thread', 'list_support_pictures']);
 });

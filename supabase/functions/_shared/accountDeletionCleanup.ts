@@ -7,13 +7,15 @@
  * Migration 175 owns the queue, leases, checkpoints, and finalization RPCs.
  * This module owns the single implementation of the external effects:
  * irreversible GoTrue soft deletion (user-id anonymization with a hashed
- * identity shell) and a fully paginated Stripe customer sweep.
+ * identity shell), a fully paginated Stripe customer sweep, and the removal of
+ * the pictures the account sent to Support (268).
  *
  * Database linkage is never cleared directly here. The completion RPC clears it
- * transactionally with job/request completion only after both external stages
- * have succeeded.
+ * transactionally with job/request completion only after every external stage
+ * has succeeded.
  */
 import Stripe from "https://esm.sh/stripe@14.14.0?target=deno";
+import { type PictureStorage, removeAccountPictures } from "./supportPictures.ts";
 
 export type StripeSubscriptionsApi = {
   customers: {
@@ -89,6 +91,7 @@ export type AccountDeletionAdminClient = {
     fn: string,
     args: Record<string, unknown>,
   ) => PromiseLike<{ data: unknown; error: AdminOperationError }>;
+  storage: PictureStorage;
   auth: {
     admin: {
       updateUserById: (
@@ -672,9 +675,9 @@ async function checkpointCleanupFailure(
 /**
  * Process one leased job in irreversible-effect order.
  *
- * Auth and billing are independent obligations, so billing continues after an
- * auth failure. Finalization remains conjunctive: both must be proved complete
- * under the same live lease and exact billing generation.
+ * Auth, the pictures and billing are independent obligations, so each continues
+ * after another's failure. Finalization remains conjunctive: all must be proved
+ * complete under the same live lease and exact billing generation.
  */
 async function processOneJob(
   adminClient: AdminClient,
@@ -690,6 +693,12 @@ async function processOneJob(
     failures,
     summary,
   );
+
+  try {
+    await removeAccountPictures(adminClient.storage, job.user_id);
+  } catch (error) {
+    failures.push(`support_pictures: ${errorMessage(error)}`);
+  }
 
   // Billing proceeds even when auth failed because stopping future charges is
   // independently urgent. Linkage remains until both obligations succeed.

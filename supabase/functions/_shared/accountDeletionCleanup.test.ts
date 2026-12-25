@@ -14,6 +14,7 @@ import {
   listAllDeletionSubscriptionIds,
   processAccountDeletionCleanupQueue,
 } from "./accountDeletionCleanup.ts";
+import { pictureStorage } from "./pictureStorageStub.ts";
 
 const makeJob = (
   overrides: Partial<DeletionCleanupJob> = {},
@@ -42,6 +43,7 @@ function makeAdmin(
     markResult?: boolean;
     completeResult?: boolean;
     checkpointThrow?: unknown;
+    files?: ReturnType<typeof pictureStorage>;
   } = {},
 ) {
   const calls: Array<{ fn: string; args: Record<string, unknown> }> = [];
@@ -66,6 +68,8 @@ function makeAdmin(
   const softDeletes: Array<{ userId: string; shouldSoftDelete: boolean }> = [];
   // deno-lint-ignore no-explicit-any
   const client: any = {
+    // 268: the pictures an account sent to Support go with it, so the client of a deletion holds a storage
+    storage: (options.files ?? pictureStorage()).storage,
     auth: {
       admin: {
         updateUserById: () => {
@@ -679,4 +683,22 @@ Deno.test("completion refusal becomes a durable retry instead of a false done", 
     admin.calls.some((call) => call.fn === "fail_account_deletion_cleanup_job"),
     true,
   );
+});
+
+Deno.test("the pictures the account sent to Support are removed before the job is done, and no other account's (268)", async () => {
+  const files = pictureStorage(["user-1/a.jpg", "user-1/b.jpg", "user-2/c.jpg"]);
+  const admin = makeAdmin([[makeJob({ stripe_subscription_id: null, stripe_customer_id: null })]], { files });
+  const summary = await processAccountDeletionCleanupQueue(admin.client, { stripeClient: null, maxJobs: 1, log: () => {} });
+  assertEquals([summary.completed, summary.failed], [1, 0]);
+  assertEquals(files.held(), ["user-2/c.jpg"]);
+});
+
+Deno.test("pictures that could not be removed keep the job open for another run; the sign-in is ended all the same (268)", async () => {
+  const files = pictureStorage(["user-1/a.jpg"], { remove: "storage is down" });
+  const admin = makeAdmin([[makeJob({ stripe_subscription_id: null, stripe_customer_id: null })]], { files });
+  const summary = await processAccountDeletionCleanupQueue(admin.client, { stripeClient: null, maxJobs: 1, log: () => {} });
+  assertEquals([summary.completed, summary.failed, summary.sessionsRevoked], [0, 1, 1]);
+  assertEquals(admin.calls.some((call) => call.fn === "complete_account_deletion_cleanup_job"), false);
+  const retry = admin.calls.find((call) => call.fn === "fail_account_deletion_cleanup_job");
+  assertEquals(retry?.args.p_error, "support_pictures: storage is down");
 });

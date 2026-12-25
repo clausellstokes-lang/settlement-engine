@@ -145,6 +145,9 @@
  * from public and anon, granted to authenticated by name), and in SIGNED_IN_ONLY. USER +1.
  * TABLES (2026-12-24), by hand, by the grants migration 266 states: the maker's three calls on a settlement's versions, USER (revoked from public and
  * anon, granted to authenticated by name), each in SIGNED_IN_ONLY; the job and its guard, SERVER; the nine helpers, NOBODY. USER +3, SERVER +2, NOBODY +9.
+ * SUPPORT PICTURES (2026-12-25), by hand, by the grants migration 268 states: the Support page's call, its half that keeps the pictures, the list
+ * and the storage rule's question, USER (revoked from public and anon, granted to authenticated by name), each in SIGNED_IN_ONLY; the two calls of
+ * account-actions and the worker's list, SERVER; the one helper, NOBODY; the trigger function, TRIGGER. USER +4, SERVER +3, NOBODY +1, TRIGGER +1.
  */
 export const KEPT_OPEN_REASONS = Object.freeze({
   "operator_message_class_for_template(text)": "named in check operator_messages.operator_messages_template_class_check"
@@ -152,6 +155,7 @@ export const KEPT_OPEN_REASONS = Object.freeze({
 
 export const SIGNED_IN_ONLY = Object.freeze({
   "_gallery_world_snapshot_is_safe(jsonb)": "the invoker guard of saved_maps calls it as the writing user; 217 revokes it from anon and public",
+  "_support_picture_may_be_added(text)": "the storage rule asks it as the account that adds the file; 268 revokes it from anon and public",
   "add_settlement_change(uuid,jsonb)": "one change written into the Chronicle: the maker alone, signed in; 265 revokes it from anon and public",
   "block_person_in_mail(uuid)": "a person's own private messages: signed in alone; 263 revokes it from anon and public",
   "find_person_to_write(text)": "a person's own private messages: signed in alone; 263 revokes it from anon and public",
@@ -159,8 +163,10 @@ export const SIGNED_IN_ONLY = Object.freeze({
   "get_my_mail_export()": "a person's own private messages: signed in alone; 263 revokes it from anon and public",
   "get_my_mail_settings()": "a person's own private messages: signed in alone; 263 revokes it from anon and public",
   "get_my_mail_thread(uuid)": "a person's own private messages: signed in alone; 263 revokes it from anon and public",
+  "keep_my_support_pictures(uuid,text[])": "a message to Support with pictures: signed in alone; 268 revokes it from anon and public",
   "list_my_mail(text,text,integer,timestamp with time zone,text)": "a person's own private messages: signed in alone; 263 revokes it from anon and public",
   "list_my_mail_blocks()": "a person's own private messages: signed in alone; 263 revokes it from anon and public",
+  "list_support_pictures(uuid)": "the pictures of a ticket, for whoever may read it: signed in alone; 268 revokes it from anon and public",
   "name_settlement_version(uuid,text)": "a settlement's versions: the maker alone, signed in; 266 revokes it from anon and public",
   "press_dossier_eyes(uuid,text[],boolean)": "one press of several eyes: the maker alone, signed in; 228 revokes it from anon and public",
   "preview_shared_page(uuid,text)": "Preview as reader: the maker alone, signed in; 225 revokes it from anon and public",
@@ -169,6 +175,7 @@ export const SIGNED_IN_ONLY = Object.freeze({
   "restore_settlement_state(uuid,timestamp with time zone,jsonb)": "a settlement's versions: the maker alone, signed in; 266 revokes it from anon and public",
   "save_dossier_part(uuid,text,jsonb)": "one part's words saved: the maker alone, signed in; 225 revokes it from anon and public",
   "send_private_message(uuid,text,text,uuid,text,text,uuid)": "a person's own private messages: signed in alone; 263 revokes it from anon and public",
+  "send_support_message(text,text,text,text,text,text[])": "a message to Support with pictures: signed in alone; 268 revokes it from anon and public",
   "set_curated(uuid,boolean,integer)": "staff call it signed in from the browser; 213 revokes it from anon and public",
   "set_dossier_eye(uuid,text,boolean)": "one eye moved: the maker alone, signed in; 225 revokes it from anon and public",
   "set_featured(uuid,boolean,integer)": "staff call it signed in from the browser; 213 revokes it from anon and public",
@@ -339,6 +346,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_import_campaign_members(jsonb)": 'NOBODY',
   "_import_campaign_shape(jsonb)": 'NOBODY',
   "_import_patch_campaign_members(jsonb,uuid,boolean,timestamp with time zone)": 'NOBODY',
+  "_keep_support_pictures(uuid,uuid,uuid,text[])": 'NOBODY', // 268
   "_log_founder_transfer_event(uuid,text,text,jsonb)": 'SERVER',
   "_mail_body_ok(text)": 'NOBODY', // 263
   "_mail_conversations(uuid)": 'NOBODY', // 263
@@ -467,6 +475,8 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_shared_veil_whole_as_laid(jsonb,jsonb,jsonb,settlements)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_stamped_texts_cut(jsonb,jsonb,boolean)": 'NOBODY', // 259
   "_start_pause(uuid,text,integer,text,uuid)": 'NOBODY', // 263
+  "_support_picture_may_be_added(text)": 'USER', // 268: the rule on storage.objects asks it as the account that adds the file
+  "_support_pictures_go_with_account()": 'TRIGGER', // 268
   "_text_repeats(jsonb,text[],text[])": 'NOBODY', // 259
   "_text_repeats_cut(jsonb,text[],jsonb,jsonb,jsonb)": 'NOBODY', // 259
   "_without_push_lines(jsonb,text[])": 'NOBODY', // 227 (F1; likewise)
@@ -602,6 +612,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "create_operator_direct_message(uuid,uuid,text,text,text,text)": 'SERVER',
   "create_route_envelope_violation(jsonb,jsonb)": 'NOBODY',
   "create_ticket(uuid,text,text,text,text,text,jsonb,jsonb)": 'SERVER',
+  "create_ticket_with_pictures(uuid,text,text,text,text,text,jsonb,jsonb,text[])": 'SERVER', // 268
   "current_user_has_premium_access()": 'USER',
   "current_user_has_role(text[])": 'USER',
   "current_user_is_highest()": 'USER',
@@ -680,6 +691,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "issue_warning(uuid,uuid,text,text,boolean)": 'NOBODY',
   "issue_warning_with_message(uuid,uuid,text,text,text,text)": 'SERVER',
   "keep_daily_versions(timestamp with time zone)": 'SERVER', // 266
+  "keep_my_support_pictures(uuid,text[])": 'USER', // 268
   "link_ticket_faq(uuid,uuid,text)": 'SERVER',
   "list_curated_dossiers()": 'SERVER', // 253
   "list_featured_dossiers()": 'ANYONE',
@@ -707,6 +719,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "list_open_report_targets()": 'USER',
   "list_operational_obligation_attention(integer,integer)": 'SERVER',
   "list_operator_broadcasts(integer)": 'SERVER',
+  "list_support_pictures(uuid)": 'USER', // 268
   "list_ticket_pool(text,integer)": 'USER',
   "list_ticket_thread(uuid)": 'USER',
   "load_sim_metrics(jsonb)": 'SERVER',
@@ -731,6 +744,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "pick_recovery_question(text)": 'SERVER',
   "pin_gallery_comment(uuid)": 'USER',
   "post_ticket_reply(uuid,uuid,text,text)": 'SERVER',
+  "post_ticket_reply_with_pictures(uuid,uuid,text,text[])": 'SERVER', // 268
   "press_dossier_eyes(uuid,text[],boolean)": 'USER', // 228 (CHAIN 3, the chair's ruling of 2026-12-21)
   "preview_shared_page(uuid,text)": 'USER', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "process_account_deletions(uuid,integer,integer)": 'SERVER',
@@ -822,6 +836,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "run_retention_warning_nightly()": 'SERVER',
   "save_dossier_part(uuid,text,jsonb)": 'USER', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "send_private_message(uuid,text,text,uuid,text,text,uuid)": 'USER', // 263
+  "send_support_message(text,text,text,text,text,text[])": 'USER', // 268
   "service_adjust_credits(uuid,uuid,integer,text)": 'SERVER',
   "service_set_credits(uuid,uuid,integer,text)": 'SERVER',
   "service_update_profile_metadata(uuid,uuid,jsonb,text)": 'SERVER',
@@ -848,6 +863,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "shared_page_status(uuid)": 'USER', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "spend_credits(text,text,text)": 'USER',
   "stop_sharing_settlement(uuid)": 'USER',
+  "support_pictures_without_message(integer)": 'SERVER', // 268
   "support_ticket_assign_number()": 'TRIGGER',
   "support_ticket_touch()": 'TRIGGER',
   "surveyor_byok_clear(text)": 'USER',
