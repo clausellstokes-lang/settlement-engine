@@ -17,7 +17,7 @@
 /** @type {Readonly<Record<string, string>>} */
 export const INCOME_DISPLAY_NAMES = Object.freeze({
   'Church Tithes': 'Temple tithes',
-  'Church Tithes & Rents': 'Temple tithes & rents',
+  'Church Tithes & Rents': 'Temple tithes and rents',
 });
 
 /** The catalogue's other income rows, in the sentence case every list of the page is in (row 575). Print only. */
@@ -30,7 +30,7 @@ const INCOME_SENTENCE_CASE = Object.freeze(Object.fromEntries([
   'Security Contracts', 'Spellcasting Services', 'Stone Quarrying', 'Subsistence Production', 'Timber Trade',
   'Toll Revenue', 'Wool & Textile Trade',
   'Fish & Maritime Produce', 'Fish & Preserved Produce', 'Local Trades', // three the table lacked (row 575)
-].map((name) => [name, name === 'Entrepôt Trade' ? 'Transit trade' : name.charAt(0) + name.slice(1).toLowerCase()])));
+].map((name) => [name, name === 'Entrepôt Trade' ? 'Transit trade' : (name.charAt(0) + name.slice(1).toLowerCase()).replace(' & ', ' and ')])));
 
 /** THE CRIMINAL LINE'S ONE NAME, whatever criminal house fills it (CRIME 7; the owner's words of 2026-12-21: "should just be
  * named underground economy"). The row keeps the name its house gave it: the reader's hides and the treasury match that one. */

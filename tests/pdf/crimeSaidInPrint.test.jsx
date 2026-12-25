@@ -2,7 +2,7 @@
 /**
  * HOW SAFE THE STREETS ARE, AND EACH KIND OF CRIME, SAID IN PRINT AS ON THE PAGE (row 1508): the
  * printed chapter Defence carried one word for order and the bare names of the crimes. It prints the
- * page's paragraph first under "Crime & public order", and each kind of crime with the page's lines.
+ * page's paragraph first under "Crime and public order", and each kind of crime with the page's lines.
  *
  * AND WHAT THE MAKER HIDES STAYS HIDDEN: printed from a copy whose criminal architecture is hidden,
  * the chapter names no structure, kind of crime, criminal house or criminal power, and its
@@ -60,7 +60,7 @@ describe('the print says what the page says of order and crime', () => {
       const want = page(town, { publicDossier: false, playerView: false });
       const got = print(town);
       expect(want.order.length, `${seed}: the page prints one paragraph on order`).toBe(1);
-      expect(got[got.indexOf('Crime & public order') + 1], seed).toBe(curlyMarks(want.order[0]));
+      expect(got[got.indexOf('Crime and public order') + 1], seed).toBe(curlyMarks(want.order[0]));
       expect(want.kinds.length, seed).toBe(town.economicState.safetyProfile.crimeTypes.length);
       for (const kind of want.kinds) {
         const at = got.indexOf(curlyMarks(cap(kind.type)));
@@ -83,7 +83,7 @@ describe('what the maker hides is not in the print', () => {
       expect(isVeiled(veiled, 'block:defense.criminalStructure'), seed).toBe(true);
       const open = print(town).join('\n');
       const shut = print(veiled).join('\n');
-      expect(shut, `${seed}: the chapter is drawn`).toContain('Crime & public order');
+      expect(shut, `${seed}: the chapter is drawn`).toContain('Crime and public order');
       const sp = town.economicState.safetyProfile;
       const shownKinds = buildViewModel({ settlement: town }).defense.crimeKinds;
       const secrets = ['Criminal structure', 'Kinds of crime', 'Active criminal operations', 'Underworld',

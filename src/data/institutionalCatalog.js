@@ -138,7 +138,7 @@ export const INSTITUTION_FAMILIES = Object.freeze([
     {
       shared: { name: 'Subsistence farming', face: null, required: true, tags: ['essential', 'agriculture'], priorityCategory: 'economy' },
       at: {
-        thorp: { desc: 'Each household farms just enough land to feed itself.' },
+        thorp: { desc: 'Each household farms its own land, and feeds itself first.' },
         hamlet: { desc: 'Strip farming in open fields.' },
         village: { name: 'Farmland', desc: 'Open-field agriculture with crop rotation.' },
       },

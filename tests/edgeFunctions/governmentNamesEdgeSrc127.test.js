@@ -17,6 +17,7 @@ import { buildAiGroundingPayload } from '../../src/domain/aiGrounding.js';
 import { formKindOf } from '../../src/domain/seat/seatTable.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
 const PLAN_V = 'docs/chair/2026-11-28/twelfth/rename-tail/tools/plans/plan-V.json';
 // RE-KEYED 2026-12-23 (RUN 25): dp-town-26 to dp-town-13. Since the houses of a place were tuned (3d53e4737e) no Temple Council rules -26; -13 is the
@@ -34,13 +35,13 @@ describe('127-7 (b): the AI grounding entry, from src, grounds an old-named town
   beforeAll(async () => {
     await loadGenerationLawPayloads();
     const rows = JSON.parse(readFileSync(PLAN_V, 'utf8'));
-    for (const [seed, name, oldName] of CASES) {
+    expectNoSeedFailures(collectSeedFailures(CASES, ([seed, name, oldName]) => {
       const row = rows.find((/** @type {any} */ r) => r.seed === seed);
       // BORN UNDER LAW 2 (the dial at 3, 2026-12-22): these two were read under the law before the grid of governments
       const now = generateSettlementPipeline({ ...birthConfig(row.config), _seatLawVersion: 2 }, null, { seed: row.seed, customContent: {} });
       expect(now.powerStructure.factions.find((/** @type {any} */ f) => f.isGoverning)?.faction, `premise: ${seed} is ruled by it`).toBe(name);
       towns.push({ seed, name, oldName, now, old: JSON.parse(JSON.stringify(now).split(name).join(oldName)) });
-    }
+    }), 'each case town is ruled by the government it names');
   });
 
   test('each way: the new name grounds, and the old name grounds the same (the name read as one token)', () => {

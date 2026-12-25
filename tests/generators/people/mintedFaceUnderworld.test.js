@@ -82,10 +82,12 @@ describe('COHERENCE-POWERS-7 leftover 1 · the four minted faces of the census\'
     // r2r-metropolis-39 (law 1) nor r2r-metropolis-213 keeps a minted face drawing the payroll line; scanned lit, r2r-city 0..299
     // then r2r-metropolis 0..699, the first towns with no thieves' or criminal guild whose minted face reads the cured line (written
     // by withTownsOwnUnderworld alone) are r2r-city-243 and r2r-city-246, each its lord (then r2r-city-279)
-    ['r2r-city-243', 'the lord', false],
+    // RE-KEYED 2026-12-25: r2r-city-243, r2s-indebted-city-0 and r2r-city-486 -> the first town, city and metropolis of the succession's births whose lord reads the
+    // cured line: none of r2r-city 0..508 and r2s-indebted-city 0..399 has such a lord today, so the file's next family
+    ['r2s-succession_void-town-14', 'the lord', false],
     ['r2s-politically_fractured-city-1', "the bloc's speaker", false],
-    ['r2s-indebted-city-0', 'the lord', false],
-    ['r2r-city-486', 'the lord', false],
+    ['r2s-succession_void-city-68', 'the lord', false],
+    ['r2s-succession_void-metropolis-25', 'the lord', false],
   ], ([seed, title, lawOne]) => {
     const s = born(seed, lawOne);
     expect(hasGuild(s)).toBe(false);

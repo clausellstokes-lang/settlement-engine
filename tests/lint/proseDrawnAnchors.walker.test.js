@@ -174,8 +174,25 @@ const FROZEN_LITERAL_ANCHORS = Object.freeze({
   'tests/domain/demographicReading.test.js': 1,
   'tests/domain/settlementLifecycleFirstClass.test.js': 1,
   'tests/lint/economyReadModelCoverage.walker.test.js': 1,
-  // Two HEADINGS of a page that happen to match drawn prose, no sentence of it (the twenty-sixth chair, 2026-12-23):
-  'tests/components/whoRunsThisTownPanel.test.jsx': 1, // "The hall and the criminals"
+  // 2026-12-25: SIXTEEN FILES, each literal read in its test and looked for in the source: none pins a line of the state prose. The pass over every sentence
+  // (e604dbd5d4..a923510b5d) gave the corpus shorter, plainer runs of words, and these align with one by chance. What each quotes instead:
+  'tests/data/voicesLines.test.js': 1, // a line of the voices (data/voices/saidLines.js)
+  'tests/domain/bar3CorpusGuards.test.js': 2, // the NAME of a pool, a case's address
+  'tests/domain/coherence/pageCensusFindings.test.js': 2, // the name of a pool, and a heading of Power ("The hall and the criminals")
+  'tests/domain/compendium/compendiumEngineRows.test.js': 1, // a name the assertion gives itself
+  'tests/domain/corpusCureGuards.test.js': 4, // the name of a pool, a case's address
+  'tests/domain/display/whoRunsShown.test.js': 1, // a heading of Power
+  'tests/domain/readerContradictionFindings.test.js': 1, // an old wording handed to the reader of contradictions, which must still find it
+  'tests/generators/bar8People.test.js': 1, // a name the assertion gives itself
+  'tests/generators/narrativeArrival.test.js': 1, // an old wording of the arrival, asked not to come back
+  'tests/generators/power/seatNamedAsItSits.test.js': 2, // the forge's lines of a ruler (generators/power/claimStanding.js)
+  'tests/generators/tailDefeconSafetyLines.test.js': 2, // the forge's line of safety (generators/safetyProfile.js)
+  'tests/generators/tailTies4Batch2.test.js': 1, // the end of a secret (data/npcData.js)
+  'tests/joins/supplyRecipes.test.js': 1, // a case's own title
+  'tests/lint/priceLines.walker.test.js': 1, // an allowance of that walker, which must quote the line it allows
+  'tests/ui/everyNameIsALink.test.jsx': 1, // the opening of a conflict
+  'tests/ui/heldNamesWhole.test.js': 2, // the opening of a conflict, twice in one line
+  // A HEADING of a page that happens to match drawn prose, no sentence of it (the twenty-sixth chair, 2026-12-23):
   'tests/ui/listsClosedDoorsOrder.test.jsx': 1, // "Religious authority"
 });
 

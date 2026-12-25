@@ -35,6 +35,7 @@ import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { defencePartsOf, defenceExactOf, defenceWillHoldOf } from '../../src/generators/defenseGenerator.js';
+import { computeEffectiveMagicPresence } from '../../src/generators/priorityHelpers.js';
 import { crimeReadingAt } from '../../src/generators/economy/crimeReading.js';
 import { CRIMINAL_POWER_TUNING as CT, CRIME_READER_FROM_OWN_PART } from '../../src/data/criminalPowerTuning.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
@@ -175,6 +176,12 @@ const DROPS = new WeakMap();
 /** @param {any} s */
 const dropsOf = (s) => { if (!DROPS.has(s)) DROPS.set(s, dropEach(s)); return /** @type {ReturnType<typeof dropEach>} */ (DROPS.get(s)); };
 
+/** The magic presence at its top over a roster: two more of the mightiest houses add nothing to it. @param {any} s @param {any[]} roster */
+const atTop = (s, roster) => {
+  const score = (/** @type {any[]} */ houses) => computeEffectiveMagicPresence(houses, s.config).score;
+  return score(roster) > 0 && score(roster) === score([...roster, { name: 'Planar embassy', category: 'exotic' }, { name: 'Message network', category: 'exotic' }]);
+};
+
 /** Of the parts, the pairs that feed one score: score → the parts. @param {string[]} ids @param {Record<string, string[]>} feeds */
 const sharedScores = (ids, feeds) => {
   /** @type {Record<string, string[]>} */
@@ -188,6 +195,7 @@ const isNamedTwoJobs = (inst, ids) => Object.hasOwn(TWO_JOBS, String(inst?.name)
 describe('count once, on the design\'s own law (ruling W1)', () => {
   test('RED-FIRST: the magic part reads the whole roster: a magic house, dropped alone, moves the magic part', () => {
     let held = 0;
+    let moves = 0;
     const bad = [];
     for (const { seed, s } of births) {
       if (SMALL.has(s.tier)) continue; // a small place's magic part also waits on a magic house standing at all
@@ -195,10 +203,14 @@ describe('count once, on the design\'s own law (ruling W1)', () => {
         if (!MAGIC_HOUSES.some((h) => lc(inst).includes(h))) continue;
         if (!partsOf(s).some((p) => p.id === 'magic')) continue;
         held += 1;
-        if (!moved.includes('magic')) bad.push([seed, inst.name, moved.join('+')]);
+        // 2026-12-25: a presence that stands at its top with the house and without it (the dial's ceiling, or the most the houses count for) has no room to move: the cap at work, not a
+        // house left out (3 of this corpus today). At the top two more mighty houses add nothing either
+        if (!moved.includes('magic') && !(atTop(s, s.institutions) && atTop(s, s.institutions.filter((/** @type {any} */ i) => i !== inst)))) bad.push([seed, inst.name, moved.join('+')]);
+        if (moved.includes('magic')) moves += 1;
       }
     }
     expect(held, 'anchored: the corpus holds magic houses beside a magic part').toBeGreaterThan(10);
+    expect(moves, 'anchored: the magic part does move for a house').toBeGreaterThan(10);
     expect(bad).toEqual([]);
   });
 

@@ -56,7 +56,7 @@ export function economicsDeskArgs(settlement, opts = {}) {
  * @returns {string|null}
  */
 export function impairedInstitutionOf(settlement, services = settlement?.availableServices) {
-  const rows = Object.values(services || {}).flatMap((list) => list || []).filter((svc) => typeof svc === 'object' && svc?.institution);
+  const rows = Object.values(services || {}).flatMap((list) => list || []).filter((svc) => typeof svc === 'object' && svc?.institution && !/^access to /i.test(svc.institution)); // another place's house has no doors here
   const crises = stoppingCrisesOf(settlement);
   const besieged = (/** @type {any} */ svc) => rowStoppedBy(settlement, 'service', svc, crises) === 'under_siege';
   return [...new Set(rows.map((svc) => svc.institution))].sort(compareCodepoint).find((house) => {

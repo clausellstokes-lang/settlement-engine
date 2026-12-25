@@ -27,7 +27,7 @@ export const ALL_EC = {
 
 // Tension type colors + labels
 export const TENSION_META = {
-  crime_wave:          {color:'#8b1a1a',label:TENSION_NAMES.crime_wave},
+  crime_wave:          {color:'#8b2e2e',label:TENSION_NAMES.crime_wave},
   economic_disparity:  {color:'#7a5010',label:TENSION_NAMES.economic_disparity},
   guild_conflict:      {color:'#8a4010',label:TENSION_NAMES.guild_conflict},
   infiltration_fear:   {color:'#3a1a6a',label:TENSION_NAMES.infiltration_fear},
@@ -36,7 +36,7 @@ export const TENSION_META = {
   occupation_legacy:   {color:'#1a2a5a',label:TENSION_NAMES.occupation_legacy},
   outside_debt:        {color:'#6b4010',label:TENSION_NAMES.outside_debt},
   resource_scarcity:   {color:'#7a4010',label:TENSION_NAMES.resource_scarcity},
-  succession_crisis:   {color:'#8b1a1a',label:TENSION_NAMES.succession_crisis},
+  succession_crisis:   {color:'#8b2e2e',label:TENSION_NAMES.succession_crisis},
 };
 
 // Sort 6 (N-105 point 5): a span of years in words, "13 years ago", "1 year ago".

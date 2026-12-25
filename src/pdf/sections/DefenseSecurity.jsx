@@ -192,7 +192,7 @@ export function DefenseSecurity({ settlement, chapter = null, narrativeMode, vm,
 
       {/* ── Armed forces & fortifications ────────────────────────── */}
       <View>
-        <PartHeading title="Armed forces & fortifications">{prose('forces')}</PartHeading>
+        <PartHeading title="Armed forces and fortifications">{prose('forces')}</PartHeading>
         {orderByName(FORCE_GROUPS, (group) => group.label).map(group => {
           const forces = orderByName(d.armedForces?.[group.key] || [], nameOfForce);
           if (!forces.length) return null;
@@ -222,7 +222,7 @@ export function DefenseSecurity({ settlement, chapter = null, narrativeMode, vm,
       {(d.criminalStructure || d.criminalOps?.length > 0 || d.crimeKinds?.length > 0 || namedCriminals || d.safetyLine || has('crime')) && (
         <View>
           {/* How safe the streets are, in the page's paragraph, first under the heading (row 1508). */}
-          <PartHeading title="Crime & public order">
+          <PartHeading title="Crime and public order">
             {d.safetyLine && <Text style={{ ...type.body, fontSize: pt['9.5'], marginBottom: 4 }}>{safe(d.safetyLine)}</Text>}
           </PartHeading>
           {prose('crime')}

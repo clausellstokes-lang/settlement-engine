@@ -95,8 +95,9 @@ describe('the half-way line names only the houses the roster lacks by kind (item
     expect(halfWay(famine).filter((t) => /medicinal herbs/i.test(t)), 'R1: the apothecary finishes the herbs').toEqual([]);
   }, 120000);
 
-  test('a true half-way line still prints: r2r-hamlet-16, a stone quarry and no masons', () => {
-    expect(halfWay(birthCensus('r2r-hamlet-16'))).toEqual(["Work on the stone here stops half-way: no stonemasons' guild finishes it."]);
+  // RE-KEYED 2026-12-25: r2r-hamlet-16 -> -104, the lowest hamlet whose quarry lacks its masons; the forge was changed on purpose since and the towns moved
+  test('a true half-way line still prints: r2r-hamlet-104, a stone quarry and no masons', () => {
+    expect(halfWay(birthCensus('r2r-hamlet-104'))).toEqual(["Work on the stone here stops half-way: no stonemasons' guild finishes it."]);
   }, 60000);
 
   test('H23: on the census\'s towns, no gap row and no half-way line names as missing a house the roster holds by family or by ladder', () => {
@@ -146,17 +147,18 @@ describe('R1: a house of the missing house\'s trade finishes the work, and one f
       .toEqual(["Work on the animal hides here stops half-way: no leatherworkers' guild finishes it."]);
   });
 
+  // RE-KEYED 2026-12-25: r2r-city-20 -> r2r-city-3, the lowest city with a tanner beside a cobbler and a furrier that is not listed; city-20 rightly prints a line today: it has weavers and no fulling mill
   test('the reader\'s towns: no half-way line beside the house that finishes the work (REVIEW-R2-STAGES finding 1)', () => {
-    const seeds = ['r2r-town-39', 'r2r-city-20', 'r2r-metropolis-43', 'r2r-city-27', 'r2s-under_siege-city-1', 'r2s-insurgency-city-2'];
+    const seeds = ['r2r-town-39', 'r2r-city-3', 'r2r-metropolis-43', 'r2r-city-27', 'r2s-under_siege-city-1', 'r2s-insurgency-city-2'];
     expectNoSeedFailures(collectSeedFailures(seeds, (seed) => {
       expect(halfWay(birthCensus(seed)), seed).toEqual([]);
     }), 'a half-way line prints beside its finisher');
   }, 240000);
 
   // RE-KEYED 2026-12-23 (RUN 19; 3d53e4737e, what stands where): a finisher stands in both towns now, and the page rightly prints nothing; the lowest of each family with the Tanners alone:
-  // r2r-town-49 -> -115, r2s-mass_migration-town-0 -> -75
-  test('the four true lines still print (Tanners alone): r2r-town-115, r2s-mass_migration-town-75', () => {
-    for (const seed of ['r2r-town-115', 'r2s-mass_migration-town-75']) {
+  // r2r-town-49 -> -115, r2s-mass_migration-town-0 -> -75 -> -116 (RE-KEYED 2026-12-25)
+  test('the four true lines still print (Tanners alone): r2r-town-115, r2s-mass_migration-town-116', () => {
+    for (const seed of ['r2r-town-115', 'r2s-mass_migration-town-116']) {
       expect(halfWay(birthCensus(seed)), seed).toEqual(["Work on the animal hides here stops half-way: no leatherworkers' guild finishes it."]);
     }
   }, 120000);

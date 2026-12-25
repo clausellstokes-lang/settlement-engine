@@ -31,7 +31,8 @@ const CURED = [
   ['r2s-plague_onset-thorp-0', 'Disasters & Famine', 'a plague would run until it burned out', 'The outbreak has come, and no house here is kept to treat the sick.'],
   ['r2s-plague_onset-town-1', 'Disasters & Famine', 'keep an outbreak from spreading', 'The outbreak has come. The sick can be isolated in the healing temple.'], // SLIPS (2026-12-25): the house by the name Institutions gives it
   // RE-KEYED 2026-12-23 (3d53e4737e, what stands where): was city-0, which keeps a hospital now
-  ['r2s-plague_onset-city-10', 'Disasters & Famine', 'could not keep up with an outbreak', 'The outbreak has come, and the monastic infirmary treats the sick one at a time.'],
+  // RE-KEYED 2026-12-25: was city-10, which keeps no infirmary now; the lowest of its family whose row names one
+  ['r2s-plague_onset-city-11', 'Disasters & Famine', 'could not keep up with an outbreak', 'The outbreak has come, and the monastic infirmary treats the sick one at a time.'],
   // RE-KEYED BY IDENTITY 2026-11-18 (FAULTS-WATCH FR19 item 6): the internal line reads the Legal row's court (`courtHoldersOf`);
   // r2s-famine-town-2's Legal row reads "None" (its town hall holds no court), so the court-without-gaol claim stands on
   // r2s-famine-town-0 ("Court only"), the same shape and crisis

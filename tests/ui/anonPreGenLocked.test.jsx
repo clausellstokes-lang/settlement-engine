@@ -56,11 +56,10 @@ import { immer } from 'zustand/middleware/immer';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { TIER_GATE, createAuthSlice } from '../../src/store/authSlice.js';
 import { accountHolderPhrase, ANON_SIZES, SIZE_LABEL, SIZE_LADDER } from '../../src/config/tierFacts.js';
-import { SAMPLE_SETTLEMENTS, forkConfigFor } from '../../src/data/sampleSettlements.js';
+import { SAMPLE_SETTLEMENTS, sampleConfigOf } from '../../src/data/sampleSettlements.js';
 import { fixture as landingFixture } from '../../src/components/home/landingFixture.js';
 import { refusalCopy } from '../../src/components/primitives/RefusalNotice.jsx';
 import { REFUSAL_REASONS } from '../../src/lib/refusalReasons.js';
-import { GENERATION_INTENT_SAMPLE_FORK } from '../../src/lib/generationIntent.js';
 
 /** The gate's own predicate, driven without the store: rank in [minTier, maxTier]. */
 const RANK = { thorp: 0, hamlet: 1, village: 2, town: 3, city: 4, capital: 5, metropolis: 5 };
@@ -308,52 +307,28 @@ describe('THE LANE — what an anonymous forge actually generates', () => {
     expect(sent()?.settType).toBe('metropolis');
   });
 
-  // ⛔ THE FOUNDING WORLDS ARE EXEMPT (chair ruling, 2026-10-30): a curated fixed-seed
-  // sample is a showcase, not the forge's size selector, so a signed-out visitor forks it
-  // at the card's own tier. The exemption is read off the call's INTENT, never off the
-  // persisted `_forkedFromSample` stamp, which outlives the fork that wrote it.
-  test('a sample fork carrying _forkedFromSample is forged at the sample\'s own tier', async () => {
-    const store = laneStore('anon', 'village');
-    store.state.config = { ...DEFAULT_CONFIG, settType: 'village', culture: 'celtic', _forkedFromSample: 'cnocby' };
-    await runLane(store, { intent: GENERATION_INTENT_SAMPLE_FORK });
-    expect(sent()?.settType, 'the curated village was clamped to a Town').toBe('village');
-    expect(sent()?.culture, 'the curated dials were rolled').toBe('celtic');
-  });
-
-  // ⛔ A VISIT TO A SAMPLE MEETS NO SIZE (RE-AIMED 2026-12-25; the owner: "remove the requirement for black crag needing
-  // an account to visit"). From 2026-10-30 a sample passed the floor and never the ceiling, so the city was refused. The
-  // anonymous range is still Town alone for a visitor's own forge: the same city asked for without the sample's intent is a Town.
-  test('the three samples, visited without an account: Cnocby a village, Mossgate a town, Black Crag a city', async () => {
+  // ⛔ NOTHING OPENS THE SIZE FOR A VISITOR (RE-AIMED 2026-12-25, SAMPLE WORDS I8). OLD (chair ruling, 2026-10-30; the owner, 2026-12-25) a sample's visit was
+  // forged at its own tier, asked for by an intent of the call. NEW a sample is not forged: its page stands in the Gallery, open to all, and the lane has no
+  // exemption for anybody.
+  test('the old visit\'s options and stamp open nothing: each sample\'s own settings are a Town for a visitor, its dials rolled', async () => {
     const byTier = Object.fromEntries(SAMPLE_SETTLEMENTS.map((sample) => [sample.tier, sample]));
-    expect(Object.keys(byTier).sort(), 'the Founding Worlds fixture moved').toEqual(['city', 'town', 'village']);
-    for (const tier of ['village', 'town', 'city']) {
-      const sample = byTier[tier];
-      const store = laneStore('anon', tier);
-      store.state.config = { ...DEFAULT_CONFIG, ...forkConfigFor(sample), _forkedFromSample: sample.id };
-      const forged = await runLane(store, { intent: GENERATION_INTENT_SAMPLE_FORK });
-      expect(forged, `${sample.name} was refused for an anonymous visitor`).toBeTruthy();
+    expect(Object.keys(byTier).sort(), 'the samples moved').toEqual(['city', 'town', 'village']);
+    for (const sample of SAMPLE_SETTLEMENTS) {
+      const store = laneStore('anon', sample.tier);
+      store.state.config = { ...DEFAULT_CONFIG, ...sampleConfigOf(sample), _forkedFromSample: sample.id };
+      expect(await runLane(store, { intent: 'sampleFork', config: sampleConfigOf(sample) })).toBeTruthy();
       expect(store.state.lastRefusal).toBeNull();
-      expect(sent()?.settType, `${sample.name} was not forged at its own tier`).toBe(tier);
+      expect(sent()?.settType, `${sample.name} was forged at its own size for a visitor`).toBe('town');
+      expect(sent()?.customName, `${sample.name}: the visitor's stored settings were read`).toBe(DEFAULT_CONFIG.customName);
     }
-    const crag = byTier.city;
-    const store = laneStore('anon', 'city');
-    store.state.config = { ...DEFAULT_CONFIG, ...forkConfigFor(crag), _forkedFromSample: crag.id };
-    await runLane(store);
-    expect(sent()?.settType, 'the city was forged for a visitor who did not press the sample').toBe('town');
   });
 
-  test('the exact-town replay (lf-033, a village) reaches the engine as the fixture recorded it', async () => {
-    // components/howto/ForgeExactDemo.jsx writes the fixture's config and asks as a
-    // curated fork; a signed-out visitor must get the identical town, not a Town clamp.
+  test('the home page\'s own village, asked for as it was born, is a Town for a visitor too', async () => {
     const store = laneStore('anon', landingFixture.forge.config.settType);
     store.state.config = { ...DEFAULT_CONFIG, ...landingFixture.forge.config };
-    expect(await runLane(store, { intent: GENERATION_INTENT_SAMPLE_FORK })).toBeTruthy();
-    expect(store.state.lastRefusal).toBeNull();
-    const forged = sent();
-    expect(forged.settType).toBe('village');
-    for (const [key, value] of Object.entries(landingFixture.forge.config)) {
-      expect(forged[key], `the replay lost the fixture's ${key}`).toEqual(value);
-    }
+    expect(await runLane(store)).toBeTruthy();
+    expect(landingFixture.forge.config.settType).toBe('village');
+    expect(sent()?.settType).toBe('town');
   });
 
   test('a free-form anonymous village is still a Town, floor or no floor', async () => {
@@ -414,7 +389,7 @@ describe('THE LANE — what an anonymous forge actually generates', () => {
     expect(sent.culture).toBe(DEFAULT_CONFIG.culture);
   });
 
-  test('the generation lane forces it there, and exempts the curated sample fork', async () => {
+  test('the generation lane forces it there, and exempts nobody', async () => {
     const { readFileSync } = await import('node:fs');
     const src = readFileSync('src/store/settlementGenerateAction.js', 'utf8');
     // The guard reads the store's selector rather than re-deriving the rule…
@@ -426,11 +401,10 @@ describe('THE LANE — what an anonymous forge actually generates', () => {
       expect(src, `${bag} is not neutralised for an anonymous forge`)
         .toMatch(new RegExp(`const ${bag} = canCustomize \\? stored`));
     }
-    // …and leaves a CURATED SAMPLE FORK alone, which would otherwise have been handed a
-    // random town under a curated town's name.
-    expect(src).toMatch(/canCustomize = isSampleFork \|\|/);
+    // …with no way round it: RE-AIMED 2026-12-25 (SAMPLE WORDS I8), was the exemption of a sample's visit, which forges nothing now.
+    expect(src).toMatch(/const canCustomize = typeof state\.canCustomizePreGeneration === 'function'/);
     // …and the capability read FAILS CLOSED when the store cannot be asked (the arm above
     // drives it; this is the spelling that makes it so, pinned beside the others).
-    expect(src, 'the capability read fails OPEN again').toMatch(/canCustomizePreGeneration\(\) === true\s*\n\s*: false\);/);
+    expect(src, 'the capability read fails OPEN again').toMatch(/canCustomizePreGeneration\(\) === true\s*\n\s*: false;/);
   });
 });

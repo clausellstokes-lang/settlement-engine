@@ -380,7 +380,8 @@ function scopeAtSize(phrase, source) {
   const noMarket = roster && factsOf(/** @type {Parameters<typeof factsOf>[0]} */ (source)).market === false;
   let out = phrase;
   if (tiny) {
-    out = out.replace('built in masonry around a civic square, and run by', 'run by')
+    out = out.replace('built in timber and stone', 'built in timber') // the smallest places' houses are timber or wattle (institutionalCatalog.js)
+      .replace('built in masonry around a civic square, and run by', 'run by')
       .replace('built around a plaza for rites and public business, on tribute and the ritual calendar', 'built on tribute and the ritual calendar')
       .replace('built around a plaza for rites and public business, on tribute, a market and waterworks', 'built on tribute, a market and waterworks');
   }

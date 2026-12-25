@@ -1,5 +1,7 @@
 # PHONE VIEW 1: STATE (the lane `lane/phone-view-2026-12-20`, made at `9ba59548ee643c7d70ff034a61b32255bb25b89f`; kept current at every push)
 
+> HISTORICAL (a closed seat's record of its day): its file and line addresses are of the tree it read, not of today's.
+
 Seated by the twenty-fourth chair's message of 06:05 UTC on 2026-12-20; start file
 `docs/chair/2026-12-19/twenty-fourth/prompts/START-PHONE-VIEW-1.txt` on the record at `83384eff6e65`, sha256 matched.
 The order: AA-9 point 2 of the chair's file. Look work, on the fast track.

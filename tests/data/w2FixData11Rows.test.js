@@ -30,7 +30,7 @@ describe('W2-FIX-DATA-11: the bar\'s rows in the data lane\'s files', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); }, 120_000);
 
   test('REVIEW-BAR-0 #185: the two smelter variants stand "between the mine and the smithy" only where both stand (r2r-town-1, r2r-town-9 no mine; r2r-town-92 no smith); r2r-town-11 keeps it', () => {
-    const BETWEEN = /The mine sends its ore here, and the smithy buys the metal|Takes crude ore from the mine/;
+    const BETWEEN = /raw ore to refined metal, and the smithy buys the metal|over charcoal fire into metal the smith can work/;
     // RE-KEYED 2026-12-23 (RUN 24; the forge's figures set for the opening, SAMPLE CURES S1 to S18 and the six commits of the tuning): r2r-town-38 -> r2r-town-92, the lowest
     // r2r-town whose Smelter stands with no smith
     expectNoSeedFailures(collectSeedFailures(['r2r-town-1', 'r2r-town-9', 'r2r-town-92'], (seed) => {
@@ -39,9 +39,10 @@ describe('W2-FIX-DATA-11: the bar\'s rows in the data lane\'s files', () => {
       expect(smelter, `${seed} holds a Smelter`).toBeDefined();
       const lacks = seed === 'r2r-town-92' ? /smith|forge|metalwork/i : /\bmines?\b|mining/i;
       expect((town.institutions || []).filter((/** @type {any} */ i) => lacks.test(i.name)).map((/** @type {any} */ i) => i.name), `premise: ${seed} lacks its mine or its smith`).toEqual([]);
-      expect(String(smelter.desc), seed).toMatch(/by the bar|in bars for whoever will buy them/);
-      // anchored: the same description is shown directly above to print its by-the-bar reword
-      expect(String(smelter.desc), seed).not.toMatch(BETWEEN);
+      // since the slips list (243) the two variants name no mine, so they may stand without one; they still name the smith, and never stand without one
+      if (seed === 'r2r-town-92') expect(String(smelter.desc), seed).toMatch(/by the bar|in bars for whoever will buy them/);
+      expect(String(smelter.desc), `${seed}: neither what it lacks`).toMatch(/ore/);
+      expect(String(smelter.desc), seed).not.toMatch(seed === 'r2r-town-92' ? BETWEEN : /\bmines?\b|mining/i); // anchored: the same description is matched just above
     }), 'no mine or no smith: the smelter names neither');
     expect(String(instOf(bornCensus('r2r-town-11'), 'Smelter').desc)).toMatch(BETWEEN);
   }, 120_000);

@@ -445,7 +445,8 @@ export function resourceGapLines(s) {
       if (worked) continue;
       push({ chain: null, impact: `No one here works the ${raw} near ${str(s?.name) || 'the place'}.`, severity: str(g.severity) || 'low' });
     } else if (missing.length && !modelledIdle) {
-      push({ chain: null, impact: `Work on the ${raw} here stops half-way: no ${orList(missing)} finishes it.`, severity: str(g.severity) || 'medium' });
+      // where weavers, dyers and tailors work the wool and only the fulling is lacking, the work goes on to clothes: the line says what is lacking and no more
+      push({ chain: null, impact: raw === 'wool' && missing.join() === 'fulling mill' ? 'Wool is woven here, and there is no fulling mill for the cloth.' : `Work on the ${raw} here stops half-way: no ${orList(missing)} finishes it.`, severity: str(g.severity) || 'medium' });
     }
   }
 

@@ -1,9 +1,10 @@
 /**
- * WHAT IS WRITTEN FOR A SAMPLE SETTLEMENT, ON THE PAGE OF WHOEVER VISITS IT (SAMPLE WORDS, 2026-12-25).
+ * WHAT IS WRITTEN FOR A SAMPLE SETTLEMENT, ON ITS PAGE IN THE GALLERY AND ON THE PAGE OF WHOEVER SAVED IT (SAMPLE WORDS, 2026-12-25).
  *
- * The real app, its forge on the server as the site is released. The words are this file's own (tests/helpers/sampleWordsOfMine.js), laid in by the
+ * The real app. The words are this file's own (tests/helpers/sampleWordsOfMine.js), laid in by the
  * browser alone: the two modules that hold them are answered here, and nothing in the tree is changed. So the whole road is walked as it will be walked:
- * "Visit Cnocby" without an account, both words of the pair, another page, Back, a save, an institution removed, the Library, and a shared copy.
+ * "Visit Cnocby" without an account, both words of the pair, another page, Back; one saved from an older visit, an institution removed, the
+ * Library; and a shared copy. RE-AIMED the same day (SAMPLE WORDS I8): a visit was a draft on Create, saved from there; it is the sample's page now.
  *
  * TO LOOK AT IT: SAMPLE_WORDS_PICTURES=<folder> npx playwright test e2e/sample-words.spec.js --project chromium --trace off
  */
@@ -12,11 +13,16 @@ import { test, expect } from '@playwright/test';
 import { SAMPLE_SETTLEMENTS } from '../src/data/sampleSettlements.js';
 import { forgeSample } from '../scripts/sample-words.mjs';
 import { wordsOfMine } from '../tests/helpers/sampleWordsOfMine.js';
+import { saidRowsOf } from '../tests/helpers/sampleWordsGuard.js';
+import { savedAs } from '../tests/helpers/sampleSaved.js';
+import { writeShareVeil } from '../src/domain/display/galleryVeil.js';
 import { CONFIGURED_URL } from '../playwright.config.js';
 import { prepare, settle } from './support/pageProof.js';
 
 const TOWN = forgeSample(SAMPLE_SETTLEMENTS[0]);
 const WORDS = wordsOfMine(TOWN);
+const [FIRST_ROW] = saidRowsOf(TOWN);
+const SAID = WORDS.powers[FIRST_ROW.speaker].self.text;
 const TOLD = 'Smoke comes first, then the roofs.';
 const FORGED = TOWN.arrivalScene.slice(0, 60);
 const DESK = { width: 1440, height: 900 };
@@ -85,7 +91,7 @@ async function crowdsNothing(page) {
 /** "Visit Cnocby" pressed, without an account: on the home page at a desk, on Forge at a phone's width. */
 async function visit(/** @type {import('@playwright/test').Page} */ page, /** @type {string} */ at = (page.viewportSize()?.width ?? 0) < 600 ? '/forge' : '/') { // a phone's home page ends with its first screen
   await page.goto(at);
-  await page.getByRole('button', { name: 'Visit Cnocby' }).filter({ visible: true }).first().click();
+  await page.getByRole('link', { name: 'Visit Cnocby' }).filter({ visible: true }).first().click();
   await expect(arrival(page)).toBeVisible({ timeout: 40_000 });
 }
 const seated = (/** @type {import('@playwright/test').Page} */ page) => page.addInitScript(() => { try { localStorage.setItem('settlement_mock_auth', JSON.stringify({
@@ -121,6 +127,16 @@ for (const viewport of [DESK, { width: 820, height: 1180 }, PHONE]) {
     await expect(page.locator('#sf-panel-npcs')).not.toContainText('Nothing else will do.');
     await word(page, 'Narrated').click();
     await expect(page.locator('#sf-panel-npcs')).toContainText('Nothing else will do.');
+    // what the powers say, on the page Power and in the search
+    await openTab(page, 'Systems', 'power');
+    await expect(page.locator('#sf-panel-power')).toContainText(SAID);
+    await page.getByText(SAID).first().scrollIntoViewIfNeeded();
+    await picture(page, 'power');
+    await word(page, 'Simulated').click();
+    await expect(page.locator('#sf-panel-power')).toContainText(FIRST_ROW.was.replaceAll("'", '\u2019'));
+    await expect(page.locator('#sf-panel-power')).not.toContainText(SAID);
+    await word(page, 'Narrated').click();
+    await expect(page.locator('#sf-panel-power')).toContainText(SAID);
     await openTab(page, 'World', 'daily_life');
     await expect(page.locator('#sf-panel-daily_life')).toContainText('One lamp burns longer than the rest.');
     await openTab(page, 'Summary', 'dm_compass');
@@ -139,14 +155,16 @@ test('saved, an institution removed, opened from the Library: what speaks of it 
   await seated(page);
   await layIn(page);
   await watch(page);
-  await visit(page, '/forge');
+  // a settlement saved from a visit before 2026-12-25, as the Library keeps it
+  await page.addInitScript((row) => { try { if (!localStorage.getItem('dnd_settlement_saves')) localStorage.setItem('dnd_settlement_saves', JSON.stringify([row])); } catch { /* private mode */ } },
+    { id: 'saved-cnocby', name: TOWN.name, tier: TOWN.tier, settlement: savedAs(TOWN), config: TOWN._config, seed: TOWN._seed, savedAt: '2026-12-24T10:00:00.000Z', timestamp: 1798106400000 });
+  await page.goto('/settlements/saved-cnocby');
+  await expect(arrival(page)).toContainText(TOLD, { timeout: 40_000 });
   await word(page, 'Simulated').click();
-  await page.locator('.lk-dr__verbs--draft').filter({ visible: true }).getByRole('button', { name: /^Save to Library$/ }).click();
-  await expect(page.locator('[data-saved-on-create]')).toBeVisible({ timeout: 20_000 });
-  await expect(word(page, 'Simulated'), 'the choice goes over with the reader').toHaveAttribute('aria-pressed', 'true');
+  await expect(arrival(page)).toContainText(FORGED);
   await word(page, 'Narrated').click();
   await expect(arrival(page)).toContainText(TOLD);
-  await picture(page, 'saved-on-create');
+  await picture(page, 'saved');
   expect(JSON.stringify(await saves(page))).not.toMatch(/Smoke comes first|keeps its own counsel|Nothing else will do/);
 
   await openTab(page, 'Systems', 'services');
@@ -199,7 +217,7 @@ test('words that come too late, or not at all, leave the forge\'s own text stand
 });
 
 for (const viewport of [DESK, PHONE]) {
-  test(`${viewport.width}: a shared copy shows the forge's own text and no pair`, async ({ browser }) => {
+  test(`${viewport.width}: a shared copy with its secrets hidden, and a private link, show the forge's own text and no pair`, async ({ browser }) => {
     const page = await (await browser.newContext({ viewport })).newPage();
     await layIn(page);
     for (const slug of ['dunham', 'party-dunham']) {
@@ -210,6 +228,34 @@ for (const viewport of [DESK, PHONE]) {
       await expect(page.getByText(TOLD)).toHaveCount(0);
       await expect(page.locator('[data-sample-text]')).toHaveCount(0);
     }
+    await page.close();
+  });
+}
+
+/** The Gallery's row of the sample as its server answers it: its secrets shown, its maker named, read and commented on. */
+const SHARED = { id: 'srv-cnocby', public_slug: 'cnocby', name: TOWN.name, tier: TOWN.tier, data: savedAs(TOWN), gallery_share_dm: true, pressed: true, gallery_member_overrides: writeShareVeil({}, []),
+  published_at: '2026-11-30T10:00:00Z', view_count: 1204, comment_count: 128, maker_name: 'The Keeper of the Maps' };
+for (const viewport of [DESK, { width: 820, height: 1180 }, PHONE]) {
+  test(`${viewport.width}: shared with its secrets shown, it stands narrated in the Gallery, and the pair crowds nothing`, async ({ browser }) => {
+    const page = await (await browser.newContext({ viewport })).newPage();
+    await layIn(page);
+    await watch(page);
+    await prepare(page, { server: 'configured' }, TOWN, `sample-words-gallery-${viewport.width}`);
+    await page.route(/\/rpc\/get_gallery_dossier/, (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify([SHARED]) }));
+    await page.goto(`${CONFIGURED_URL}/gallery/cnocby`, { waitUntil: 'load', timeout: 45_000 });
+    await settle(page);
+    await expect(arrival(page)).toContainText(TOLD, { timeout: 30_000 });
+    expect(await arrivals(page), 'the forge\'s own text was never seen first').toEqual([TOLD.slice(0, 30)]);
+    await expect(page.getByText('128 comments')).toBeVisible();
+    await picture(page, 'gallery-narrated');
+    await crowdsNothing(page);
+    const [end, comments] = await Promise.all(['[data-dark-bar]', '[data-dark-bar] .lk-db__endlink:last-child'].map(async (at) => page.locator(at).last().boundingBox()));
+    expect((comments?.x ?? 0) + (comments?.width ?? 0), 'the count of comments stands inside the bar').toBeLessThanOrEqual((end?.x ?? 0) + (end?.width ?? 0) - 16);
+    await word(page, 'Simulated').click();
+    await expect(arrival(page)).toContainText(FORGED);
+    await word(page, 'Narrated').click();
+    await openTab(page, 'Summary', 'dm_compass');
+    await expect(page.locator('#sf-panel-dm_compass')).toContainText('A door that is never locked is locked tonight.');
     await page.close();
   });
 }

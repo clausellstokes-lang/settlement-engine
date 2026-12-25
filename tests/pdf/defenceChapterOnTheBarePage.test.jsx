@@ -33,10 +33,10 @@ const headings = (node) => { const out = []; walk(node, (n) => { if (n?.type ===
 const MOUNTS = {
   'defense.postureHeader': 'Guard assessment',
   'defense.threatAssessment': 'Threat assessment',
-  'defense.armedForces': 'Armed forces & fortifications',
-  'defense.wallRationale': 'Armed forces & fortifications',
-  'defense.publicOrder': 'Crime & public order',
-  'defense.criminalStructure': 'Crime & public order',
+  'defense.armedForces': 'Armed forces and fortifications',
+  'defense.wallRationale': 'Armed forces and fortifications',
+  'defense.publicOrder': 'Crime and public order',
+  'defense.criminalStructure': 'Crime and public order',
   'defense.supportingCapabilities': 'Supporting capabilities',
   'defense.militaryStatus': 'Active crisis',
 };
@@ -70,7 +70,7 @@ describe('the settlement\'s own paragraphs stand under the page\'s headings', ()
     const bare = { ...vm, defense: { threatReadiness: [], armedForces: {} } };
     expect(headOf(chapter(PLANTED, bare))).toEqual(MOUNTS);
     // anchored: the same call with the paragraphs prints all eight headings
-    expect(headings(chapter(null, bare))).toEqual(['Threat assessment', 'Armed forces & fortifications']);
+    expect(headings(chapter(null, bare))).toEqual(['Threat assessment', 'Armed forces and fortifications']);
   });
 
   test('a position this chapter has no heading for still prints, once', () => {

@@ -80,3 +80,23 @@ describe('the filter by size', () => {
     expect(indexSum(container)).toBe(both.length);
   });
 });
+
+// The owner's word of 2026-12-25 on every search of the site: what is found stands "sorted appropriately by relevance".
+describe('the classes under a search', () => {
+  const jumps = (c) => [...c.querySelectorAll('nav.sg-jump a')].map((a) => a.textContent.replace(/\s*\(\d+\)$/, ''));
+  it('the class that holds the best match stands first, on the page and in the row of links; at rest they stand from A to Z', () => {
+    const rest = render(<InstitutionsTab search="" />).container;
+    expect(jumps(rest)).toEqual([...jumps(rest)].sort((a, b) => a.localeCompare(b, 'en')));
+    expect(jumps(rest).length).toBeGreaterThan(5);
+    cleanup();
+    for (const [typed, first] of [['thieves', 'Criminal'], ['temple', 'Religious'], ['blacksmith', 'Crafts']]) {
+      const { container } = render(<InstitutionsTab search={typed} />);
+      expect(jumps(container)[0], typed).toBe(first);
+      expect(jumps(container).length, `${typed}: more than one class`).toBeGreaterThan(1);
+      const found = rowsOf(container);
+      const best = found[0].querySelector('.cx-name, strong, b, h3')?.textContent || found[0].textContent;
+      expect(best.toLowerCase(), typed).toContain(typed === 'thieves' ? 'thieves' : typed);
+      cleanup();
+    }
+  });
+});

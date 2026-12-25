@@ -101,7 +101,7 @@ const NOT = /** @type {const} */ ([
   // besieged forge's card claims no share now, and its share prints the siege's mark (the share is still 2% on the record).
   // RE-AIMED 2026-12-22 (RUN 2, row 575): the income source's name in sentence case; the share is 3% of today's birth.
   // No besieged town of the 720 (31) or the 150 (30) prints "Contributes to Iron & Metalwork".
-  ['r2s-under_siege-metropolis-3', 'economics', { card: 'Iron & metalwork', line: 'Contributes 3% of income' }, 'silent: the card is short', 'Iron & metalwork Short of iron and charcoal'], // THE SWITCH: card-scoped (the line inside the Iron & Metalwork entry)
+  ['r2s-under_siege-metropolis-3', 'economics', { card: 'Iron and metalwork', line: 'Contributes 3% of income' }, 'silent: the card is short', 'Iron and metalwork Short of iron and charcoal'], // THE SWITCH: card-scoped (the line inside the Iron & Metalwork entry)
 ]);
 /** [seed, tab, the twin true in the state that made the old line false] (new or newly reached lines: red at the base by design) */
 const TWIN = /** @type {const} */ ([
@@ -130,7 +130,7 @@ const KEEP = /** @type {const} */ ([
   // 'Contributes to Iron & Metalwork - 2% of income'] claimed a besieged forge at work, which no besieged town can bear under
   // BR11. Its true claim is pinned on the same anchor among the NOT rows above; the same line keeps its KEEP row in a state
   // that cuts no supply and stops no forge: r2r-city-6, no crisis, its iron its own (none bought in).
-  ['r2r-city-6', 'economics', { card: 'Iron & metalwork', line: 'Contributes 4% of income' }], // RE-AIMED 2026-12-23 (RUN 22): 3% -> 4%, today's shares: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23); // 4% -> 3%, today's birth, and row 575 (RUN 2, 2026-12-22); THE SWITCH: card-scoped, the NOT row's positive; 5% -> 3% (INCOME SHARES 3, the ordered rule); 3% -> 4% at the powers' join (2026-12-21: the same ordered rules, the lanes together)
+  ['r2r-city-6', 'economics', { card: 'Iron and metalwork', line: 'Contributes 4% of income' }], // RE-AIMED 2026-12-23 (RUN 22): 3% -> 4%, today's shares: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23); // 4% -> 3%, today's birth, and row 575 (RUN 2, 2026-12-22); THE SWITCH: card-scoped, the NOT row's positive; 5% -> 3% (INCOME SHARES 3, the ordered rule); 3% -> 4% at the powers' join (2026-12-21: the same ordered rules, the lanes together)
 ]);
 
 afterEach(cleanup);

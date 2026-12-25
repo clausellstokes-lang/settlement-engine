@@ -69,6 +69,13 @@ function luxuryRowOf(label) {
 }
 const NOT_A_GOOD_SET = new Set(NOT_A_GOOD.map(fold));
 
+/** The goods one line of a list names: "Incense, ritual oil and sacred texts" is three. @param {string} raw @returns {string[]} */
+const itemsOf = (raw) => fold(tradeMarkOf(raw).label).replace(/\s*\([^)]*\)/g, '').split(/\s*,\s*(?:and\s+)?|\s+and\s+/).map((x) => x.trim()).filter(Boolean);
+/** Whether a longer line names every good of a shorter one, and more: the shorter one says the same thing twice. @param {string} longer @param {string} shorter */
+const namesAllOf = (longer, shorter) => { const [a, b] = [itemsOf(longer), itemsOf(shorter)]; return b.length > 0 && a.length > b.length && b.every((x) => a.includes(x)); };
+/** What a ley line gave while it lasted. */
+const ARCANE_SUPPLIES = /^arcane reagents and energy\b/i;
+
 /**
  * One list, as the page prints it.
  * @param {ReadonlyArray<unknown> | null | undefined} list the record's list (raw strings)
@@ -86,11 +93,12 @@ export function displayTradeList(list, settlement, options = {}) {
     const label = fold(tradeMarkOf(raw).label);
     if (NOT_A_GOOD_SET.has(label)) return false;
     if (exported && exported.has(label)) return false;
-    return true;
+    return !(exported && !raw.includes('(') && items.some((other) => other !== raw && namesAllOf(other, raw)));
   });
   // The declared rows: a luxury item carries its band; every other item is a bare line.
   const declared = kept.map((raw) => {
     const row = luxuryRowOf(tradeMarkOf(raw).label);
+    if (exported && ARCANE_SUPPLIES.test(raw)) return { text: raw, needs: ['magic practitioner'] }; // nobody buys in what nobody here can use
     return row ? { text: raw, needs: row.needs } : raw;
   });
   return filterDeclared(declared, {
@@ -655,7 +663,7 @@ const MADE_GOOD_ROWS = Object.freeze([
   [['lodging'], /\btavern|\binns?\b|alehouse|ale house|caravanserai|waystation|hostel/],
   [['stabling'], /\btavern|\binns?\b|\bstable|caravanserai|waystation/],
   [['hiring hall', 'gambling'], /\btavern|\binns?\b|alehouse|ale house|gambl/],
-  [['message relay'], /\btavern|\binns?\b|post relay|message network|cartograph|\bcrier|courier/],
+  [['message relay'], /\btavern|\binns?\b|post relay|message network|\bcrier|courier/],
   [['ale (barrel)', 'beer (barrel)', 'malt'], /\bbrew|alehouse|ale house|maltster/], // a mill mills: it brews nothing (ruling 2b)
   [['mead'], /\bbrew|alehouse|ale house|\bmead|beekeep/],
   // food kept and caught: a cooper makes the barrel, not what goes in it; a fish market sells the catch, it renders no oil
@@ -697,11 +705,11 @@ const MADE_GOOD_ROWS = Object.freeze([
   [['information brokerage'], /thieves|street gang|\bsage|post relay|listening post|whisper|informant/],
   [['guild protection', 'contract killing', 'intimidation services', 'comprehensive black market'], /thieves|street gang|syndicate|assassin/],
   [['forced labour services', 'domestic servants', 'agricultural labour', 'mine labour'], /slave|workhouse|labour/],
-  // news, maps, letters and learning
-  [['news and information'], /cartograph|librar|\bcrier|message network|post relay|\bprint|herald/],
+  // news, maps, letters and learning: a mapmaker makes maps, and prints and cries nothing
+  [['news and information'], /librar|\bcrier|message network|post relay|\bprint|herald/],
   [['maps and charts'], /cartograph|librar|navigator/],
-  [['broadsheets'], /\bprint|cartograph/],
-  [['public proclamations'], /\bcrier|herald|town hall|city hall|cartograph/],
+  [['broadsheets'], /\bprint/],
+  [['public proclamations'], /\bcrier|herald|town hall|city hall/],
   [['long-distance messages'], /post relay|message network|courier|caravaneer/],
   [['intelligence services'], /post relay|listening post|\bsage|\bspy|spies/],
   [['divination and scrying'], /\bscry|\bseer|oracle/], // + an arcane house of its own chain
@@ -767,7 +775,8 @@ const LAND_GOOD_ROWS = Object.freeze([
   [['wild honey'], /beekeep|subsistence|\bforag/],
   [['alchemical reagents'], /\balchemist|apothecar|herbalist/],
   [['grain surplus', 'agricultural surplus', 'bulk food exports'], /\bfarm|granary|(?:^|[^a-z])mills?\b/], // a sawmill is no mill
-  [['precious metals', 'coin minting'], /\bmint\b|\bmetalwork|\bjewel|goldsmith|silversmith|\bassay|\bsmelt|\bmines?\b/],
+  [['coin minting'], /\bmint\b/], // a jeweller works gold; only a mint strikes coin
+  [['precious metals'], /\bmint\b|\bmetalwork|\bjewel|goldsmith|silversmith|\bassay|\bsmelt|\bmines?\b/],
   [['iron ore'], /\bmines?\b|\bminer/],
   [['coal'], /\bmines?\b|collier/], // a charcoal burner burns charcoal, not coal
   [['peat fuel'], /\bpeat/],

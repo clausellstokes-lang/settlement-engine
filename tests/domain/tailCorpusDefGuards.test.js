@@ -73,11 +73,13 @@ const KEEP = [
   { batch: 4, seed: 'r2s-occupied-city-3', pool: 'DS-CND-1::DIRECTION: stable · CRISIS: occupied', vid: 4, why: 'an occupied city with a market: merchants pay the occupiers their share' },
   { batch: 4, seed: 'r2s-succession_void-city-0', pool: 'DS-CND-1::DIRECTION: stable · CRISIS: succession_void', vid: 3, why: 'a succession void in a city with a market: merchants deal season to season' },
   { batch: 5, seed: 'r2r-city-34', pool: 'DS-DEF-2::Beasts & Monsters: plagued, perimeter AND organized force', vid: 2, why: 'a plagued walled city at peace: the defence is the week\'s work' },
-  { batch: 5, seed: 'r2r-town-16', pool: 'DS-DEF-2::Economic Survival: STRONG', vid: 8, why: 'a secure food record, no crisis: a lean year would not frighten it' },
+  // RE-KEYED 2026-12-25 (three rows): town-16 -> -2, town-4 -> -16, town-6 -> -9, why: 16's food is not secure, 4 and 6 are Very Safe with neither court nor gaol now (ea2fd379b6, 63a3c7d1b1);
+  // the lowest r2r-town of each case
+  { batch: 5, seed: 'r2r-town-2', pool: 'DS-DEF-2::Economic Survival: STRONG', vid: 8, why: 'a secure food record, no crisis: a lean year would not frighten it' },
   { batch: 6, seed: 'r2r-hamlet-1', pool: 'DS-DEF-11::UNWALLED-SMALL', vid: 4, why: 'an unwalled hamlet at peace, no threat and no war' },
   // RE-AIMED 2026-12-23 (d55ba39def: a new settlement is born under the grid of governments): was r2r-town-10; the lowest r2r Safe town the line is admitted in is -4
-  { batch: 6, seed: 'r2r-town-4', pool: 'DS-DEF-3::Safe', vid: 2, why: 'a Safe town with a watch: enforcement keeps crime down' },
-  { batch: 6, seed: 'r2r-town-6', pool: 'DS-DEF-3::Very Safe', vid: 3, why: 'a Very Safe town with its defenders: enforcement outweighs the criminals' },
+  { batch: 6, seed: 'r2r-town-16', pool: 'DS-DEF-3::Safe', vid: 2, why: 'a Safe town with a watch: enforcement keeps crime down' },
+  { batch: 6, seed: 'r2r-town-9', pool: 'DS-DEF-3::Very Safe', vid: 3, why: 'a Very Safe town with its defenders: enforcement outweighs the criminals' },
 ];
 /**
  * The REWORDED rows name the member by its STABLE id (`vid`) and the OLD claim (`gone`) that must be out of its words. The
@@ -114,7 +116,7 @@ const REWORDED = [
   { batch: 6, pool: 'DS-DEF-11::UNWALLED-SMALL', vid: 4, gone: /nothing has yet come against it/, rows: 'C18 UNWALLED: 27 of 78 towns hold a past Occupation or Siege' },
   { batch: 6, pool: 'DS-DEF-5::garrison PRESENT', vid: 3, gone: /Everyone entering/, rows: 'C18 garrison: 17 of 64 towns keep an underground house reached by passages under the town' },
   { batch: 6, pool: 'DS-DEF-4::structure semi-organized', vid: 1, gone: /not coordinated enough to have a head/, rows: 'C18 structure: 14 of 53 towns hold a criminal power among the powers' },
-  { batch: 6, pool: 'DS-DEF-3::Moderate', vid: 5, gone: /keeps order well enough by itself/, rows: 'C18 Moderate: 22 of 36 towns read Law & order Critical or Collapsed' },
+  { batch: 6, pool: 'DS-DEF-3::Moderate', vid: 5, gone: /keeps order well enough by itself/, rows: 'C18 Moderate: 22 of 36 towns read Law and order Critical or Collapsed' },
   { batch: 6, pool: 'DS-DEF-3::Moderate', vid: 6, gone: /no great need of anyone yet/, rows: 'v5\'s sibling: 23 of 34 towns, the same' },
   { batch: 6, pool: 'DS-DEF-8::override: INTERNAL PRESSURE (famine)', vid: 1, gone: /The guards' rations/, rows: 'C18 DS-DEF-8: a militia only (r2s-famine-village-1)' },
   { batch: 6, pool: 'DS-DEF-11::WALLED-STRAINED', vid: 1, gone: /defences are sound/, rows: 'C18 WALLED: readiness Vulnerable beside "sound"' },

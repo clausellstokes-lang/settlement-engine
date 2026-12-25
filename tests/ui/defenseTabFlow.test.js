@@ -179,7 +179,9 @@ describe('DS-DEF-9 at viability.magicDependency — the registry\'s first cross-
     // would leave a third of an authored block permanently unreachable.
     // A settlement whose magic nothing depends on: the port with its supply chains set aside,
     // so the one reliance reading is not relied-upon and the desk reads the FALSE pool.
-    const unrelied = { ...port, economicState: { ...port.economicState, activeChains: [] } };
+    // RE-AIMED 2026-12-25: this port's food comes in some part by magic now, which it relies on beside its chains, so that part is set aside too
+    const food = port.economicState.foodSecurity;
+    const unrelied = { ...port, economicState: { ...port.economicState, activeChains: [], foodSecurity: { ...food, magicOffset: 0, magicSupplement: 0, magicNote: null, foodRecord: { ...food.foodRecord, magicPct: 0 } } } };
     expect(magicRelianceDeskSettlement(unrelied).defenseProfile.magicDependency).toBe(false);
     const drawn = defenseMagicDependencyProse(magicRelianceDeskSettlement(unrelied), opts(unrelied));
     expect(drawn.arcaneReliance.provenance.poolKey).toBe('magicDependency false');
@@ -320,7 +322,7 @@ describe('UX consolidation — Defense (T2-20..T2-23)', () => {
   const openIfShut = (container, title) => openSection(container, title);
   const dmText = (s) => {
     const { container } = render(e(DefenseTab, { settlement: s, narrativeNote: null }));
-    openIfShut(container, 'Crime & public order');
+    openIfShut(container, 'Crime and public order');
     openIfShut(container, 'Supporting Capabilities');
     return container.textContent;
   };
@@ -425,8 +427,8 @@ describe('T2-24 — magic does not function: no arcane provision, no magic-depen
     const { container } = render(e(DefenseTab, { settlement: s, narrativeNote: null }));
     // SPELLING 1 (the owner, 2026-12-19, "Do British spelling everywhere"; the chair's ruling of 17:09 UTC): the word moved to its British form.
     expectPresentThenAbsent(liveText, container.textContent, 'Arcane defence', 'the arcane force group where magic does not function');
-    const toggle = [...container.querySelectorAll('.lk-secfold__summary')].find((b) => /Armed forces & fortifications/.test(b.textContent)); // the head's line (C7: no summary)
-    expect(toggle.textContent).toContain('Armed forces & fortifications');
+    const toggle = [...container.querySelectorAll('.lk-secfold__summary')].find((b) => /Armed forces and fortifications/.test(b.textContent)); // the head's line (C7: no summary)
+    expect(toggle.textContent).toContain('Armed forces and fortifications');
     expect(toggle.textContent).not.toMatch(/\d+ arcane/); // anchored: the forces header is on this render
     expect(container.textContent, 'the forces body opens by default').toContain('Local forces'); // SLIPS (2026-12-25): the heading claims no standing force
     expect(container.textContent).not.toContain('Arcane defence'); // anchored: the open forces body is on this render
@@ -450,7 +452,7 @@ describe('F11 / X-2 — Defense prints no plot-hook text', () => {
     expect(collectPlotHooks(s).some((h) => h.text === hook && h.category === 'safety'), 'the Plot Hooks tab keeps it').toBe(true);
     const { container } = render(e(DefenseTab, { settlement: s, narrativeNote: null }));
     const marker = () => /Criminal structure:|No organized criminal infrastructure/.test(container.textContent || '');
-    if (!marker()) openSection(container, 'Crime & public order');
+    if (!marker()) openSection(container, 'Crime and public order');
     expect(marker(), 'the criminal-architecture body is open on this render').toBe(true);
     expect(container.textContent).not.toContain(hook); // anchored: the section body is asserted open above
     expect(container.textContent).not.toContain('Order & crime plot hooks'); // anchored: same render
@@ -467,7 +469,7 @@ describe('F11 / X-2 — Defense prints no plot-hook text', () => {
 describe('DefenseTab — a veiled criminal architecture says nothing (W2-VEIL-B)', () => {
   const CRIME_RE = /Criminal structure:|No organized criminal infrastructure|Criminal power:|Criminal institutions|Kinds of crime/;
   const openCriminal = (view) => {
-    const head = view.queryAllByText('Crime & public order')[0];
+    const head = view.queryAllByText('Crime and public order')[0];
     if (head && !CRIME_RE.test(view.container.textContent)) fireEvent.click(head);
   };
   test('the public copy reads the block; the veiled copy of the same town does not (port and inland)', () => {
@@ -483,7 +485,7 @@ describe('DefenseTab — a veiled criminal architecture says nothing (W2-VEIL-B)
       openCriminal(view);
       // anchored: isVeiled proved the veil applied three lines above, and openCriminal proved the block mounted
       expect(view.container.textContent).not.toMatch(CRIME_RE);
-      expect(view.container.textContent).toContain('Crime & public order');
+      expect(view.container.textContent).toContain('Crime and public order');
       cleanup();
     }
   });

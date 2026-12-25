@@ -115,7 +115,7 @@ const DEFENSE_VULNERABILITY_RE = /fort|milit|wall|garrison|defen[cs]e|guard|stru
  */
 export function deriveGuardAssessment(settlement, options = {}) { // S-D-Y1-e: `options.audience`, the page's (a DM's own words by `display/ownWords.js`)
   const value = settlement?.economicState?.safetyProfile?.guardEffectivenessDesc;
-  return typeof value === 'string' && value.trim() ? guardLineAsPrinted(value.trim(), settlement, options.audience, options.shipped) : null; // BAR5-SAFETY: below
+  return typeof value === 'string' && value.trim() ? saidOfMany(guardLineAsPrinted(value.trim(), settlement, options.audience, options.shipped), settlement) : null; // BAR5-SAFETY: below
 }
 
 /**
@@ -651,7 +651,7 @@ export function foodEnduranceLine(settlement) {
   const held = end.storesHeld ? `, but ${HELD_STORES_WORDS} it` : '';
   if (end.fullRationMonths === null) {
     before = `${lead}, but what the ${noun} still grows ${would ? 'would feed' : 'feeds'} it at full rations; `;
-    door = end.hasGranary ? 'the granary' : 'its household stores';
+    door = end.hasGranary ? 'the stored grain' : 'its household stores'; // one granary in a town, several in a city (slip 180)
     const stand = would ? 'would stand' : end.hasGranary ? 'stands' : 'stand'; // the line's verb (W2-A-LEAVES), read by this lane's `would`
     after = end.hasGranary ? ` ${stand} in reserve${held}.` : ` ${stand} in reserve.`;
   } else {
@@ -662,7 +662,7 @@ export function foodEnduranceLine(settlement) {
     const stretched = end.keptShare > 0 && end.halfRationMonths !== null
       ? `, and what is still harvested ${would ? 'would stretch' : 'stretches'} ${them} further` : '';
     before = `${lead}; `;
-    door = end.hasGranary ? 'the granary' : 'household stores';
+    door = end.hasGranary ? 'the stored grain' : 'household stores';
     const carries = end.storesHeld || would ? 'would carry' : end.hasGranary ? 'carries' : 'carry';
     after = ` ${carries} the ${noun} for ${spanInWords(end.storedMonths)} at full rations${half}${stretched}${held}.`;
   }
@@ -1021,7 +1021,7 @@ function guardLineAsPrinted(text, settlement, audience, shipped = false) {
 export function deriveSafetyLine(settlement, options = {}) {
   const value = /** @type {{ safetyDesc?: unknown } | undefined} */ (settlement?.economicState?.safetyProfile)?.safetyDesc;
   if (typeof value !== 'string' || !value) return null;
-  return /** @type {string} */ (isOwnWords(settlement, 'economicState.safetyProfile.safetyDesc', options.audience) ? safetyLineKeptAsWritten(value, settlement, options.audience) : organizedShown(safetyClausesAsShown(verySafeLineShown(safetyLineAsPrinted(/** @type {string} */ (footholdAsShown(value, settlement, options.audience)), settlement), settlement, options), settlement, options.audience))); // S-D-Y1: the Very Safe sentence, read on the record by the audience stated
+  return /** @type {string} */ (isOwnWords(settlement, 'economicState.safetyProfile.safetyDesc', options.audience) ? safetyLineKeptAsWritten(value, settlement, options.audience) : saidOfMany(organizedShown(safetyClausesAsShown(verySafeLineShown(safetyLineAsPrinted(/** @type {string} */ (footholdAsShown(value, settlement, options.audience)), settlement), settlement, options), settlement, options.audience)), settlement)); // S-D-Y1: the Very Safe sentence, read on the record by the audience stated
 }
 /**
  * (f) LAW 8's 8e.crime (C8633): AN OPERATION THE DEFENSE BLOCK LISTS READS ITS HOUSE'S MARK. The block lists the safety
@@ -1090,3 +1090,4 @@ function guardLineShippedOf(settlement, stored) {
   const line = GUARD_CARRIERS.map((k) => lens?.[k]?.field).find((f) => typeof f === 'string' && f.trim());
   return typeof line === 'string' && line.trim() !== stored ? line.trim() : null;
 }
+import { saidOfMany } from './oneHouseOrMany.js';

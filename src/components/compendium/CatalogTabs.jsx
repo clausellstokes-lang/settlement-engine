@@ -139,9 +139,12 @@ const POWER_LISTS = () => [
   { head: 'How power changes hands', last: true, rows: CD.powerStructure.transferCauses.map((r) => ({ ...r, id: `transfer-${slug(r.id)}` })), note: CD.powerStructure.note, doors: [DOOR.REALM] },
 ].map((g) => ({ ...g, rows: [...orderByName(g.rows, (r) => r.label), ...(g.after || [])] }));
 
+/** What a government's row prints besides its names: each way of ruling, the sizes it holds for and when a crisis brings it. */
+const GOVERNMENT_PRINTED = new Map(CD.governments.rows.map((r) => [`government-${slug(r.id)}`, waysOf(r).flat()]));
+
 export function PowerTab_({ search='' }) {
   const all = useMemo(() => POWER_LISTS().map((g) => ({ ...g, entry: g.entry || `head-${slug(g.head)}` })), []);
-  const find = sectionSearch('power', search, all.filter((g) => g.entry.startsWith('head-')).map((g) => ({ id: g.entry, name: g.head, text: g.note })));
+  const find = sectionSearch('power', search, all.filter((g) => g.entry.startsWith('head-')).map((g) => ({ id: g.entry, name: g.head, text: g.note })), GOVERNMENT_PRINTED);
   const ladders = laddersFor('power').filter(find.scale);
   const lists = all.map((g) => ({ ...g, id: g.id || classAnchor(g.head), rows: find.rows(g.rows, (r) => r.id) }))
     .filter((g) => g.rows.length || find.has(g.entry));
@@ -378,7 +381,7 @@ function InstitutionFacts({ inst, addressOf }) {
   /** The row of one that takes what this one makes, by its own name, whatever marks its printed name carries; none for this one itself. */
   const rowOfTaker = (n) => {
     const to = institutionAnchor(f.flowsInto.find((t) => nameMarkPrinted(t.printed) === n).name);
-    return to === institutionAnchor(inst.name) ? null : to;
+    return to === institutionAnchor(nameOf(inst)) ? null : to;
   };
   return <RollFacts rows={[
     [PEOPLE_LABEL, peopleOf(inst)],
@@ -431,7 +434,7 @@ export function InstitutionsTab({ _config, search }) {
   const related = useMemo(() => { const here = new Set(pool.map((i) => institutionAnchor(i.name))); return find.related.filter((e) => here.has(e.id)).map((e) => ({ ...e, text: institutionLine(e.id) })); }, [pool, find]);
   // A catalog-load failure (no data AND nothing was searched) is a real error,
   // not an empty result — surface it as such with a reload affordance (P10).
-  // The classes in the catalog's order, each with its rows (the sample's index and headings).
+  // The classes from A to Z, each with its rows (the sample's index and headings); under a search the best match's class first.
   const classes = useMemo(() => {
     const by = new Map();
     for (const inst of shown) {
@@ -439,8 +442,9 @@ export function InstitutionsTab({ _config, search }) {
       if (!by.has(word)) by.set(word, []);
       by.get(word).push(inst);
     }
-    return orderByName([...by.entries()], ([word]) => printedGroupingOf(word)).map(([word, rows]) => ({ word, id: classAnchor(word), rows }));
-  }, [shown]);
+    const kept = [...by.entries()]; // under a search the class that holds the best match stands first, as its rows do (the owner's word of 2026-12-25: "sorted appropriately by relevance")
+    return (find.on ? kept : orderByName(kept, ([word]) => printedGroupingOf(word))).map(([word, rows]) => ({ word, id: classAnchor(word), rows }));
+  }, [shown, find.on]);
   // The index's count beside each class is the number of rows the page prints under that heading now
   // (the chair's ruling, 2026-12-08): at rest the class's whole count; under a search the rows the
   // search keeps in that class, so the counts add up to the count line's figure.

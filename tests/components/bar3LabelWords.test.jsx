@@ -8,7 +8,7 @@
  *   · L1 C18609 C36799 C4414: "Integral" needs two SEPARATE things held up by magic below the top band; a town's own magic
  *     trade (spellcasting, enchanting, alchemy) counts once (`relianceDepth`);
  *   · L1 C12975 C53812: "Healing capacity" is not printed above "strained" where the defence's Medical Readiness is None;
- *   · L2 C15810 C21298: "Law & order" and "Criminal opportunity" are not printed above "strained" under a crime wave;
+ *   · L2 C15810 C21298: "Law and order" and "Criminal opportunity" are not printed above "strained" under a crime wave;
  *   · L2 C39624: "Labor capacity" is not printed above "strained" where the crisis says conscription took the hands
  *     (`domain/display/foundationBandShown.js`).
  * Births of the census's own seeds (CENSUS-3 seedcfg.mjs, the r2r- and r2s- arms). Each NOT pair is red at the batch's
@@ -92,15 +92,15 @@ const FOUNDATIONS = [
   ['r2r-thorp-4', 'Healing capacityAdequate', 'Healing capacityStrained'],
   ['r2r-hamlet-1', 'Healing capacityAdequate', 'Healing capacityStrained'],
   ['r2s-under_siege-hamlet-0', 'Healing capacityAdequate', 'Healing capacityStrained'],
-  ['r2r-city-1', 'Law & orderStrong', 'Law & orderStrained'], // RE-AIMED 2026-12-22 (RUN 2, row 503): the highest mark of every row but Food is "Strong", here and below
+  ['r2r-city-1', 'Law and orderStrong', 'Law and orderStrained'], // RE-AIMED 2026-12-22 (RUN 2, row 503): the highest mark of every row but Food is "Strong", here and below
   // RE-KEYED 2026-12-23 (RUN 22): was r2r-town-15; no crime wave stands in it now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
-  ['r2r-town-10', 'Law & orderAdequate', 'Law & orderStrained'],
+  ['r2r-town-10', 'Law and orderAdequate', 'Law and orderStrained'],
   // RE-ANCHORED AT POINT 116 (the trouble law lit, 2026-11-25; LAND-116, the chair's ruling B): r2s-occupied-city-1 lit holds no crime wave and
   // no r2s-occupied city does; the first r2s city of the census's order with a crime wave whose row bands Adequate without
   // it (the crime wave set aside in scratch) is r2s-indebted-city-2.
   // RE-KEYED 2026-12-22 (RUN 2, the law of the seat and the names re-dealt every birth): r2s-indebted-city-2 holds no crime wave over an Adequate row;
   // the first of the family that does.
-  ['r2s-indebted-city-4', 'Law & orderAdequate', 'Law & orderStrained'],
+  ['r2s-indebted-city-4', 'Law and orderAdequate', 'Law and orderStrained'],
   // RE-KEYED 2026-12-23 (RUN 22): was r2r-thorp-1; its criminal opportunity reads otherwise now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
   ['r2r-thorp-6', 'Criminal opportunityContained', 'Criminal opportunityElevated'],
   // RE-ANCHORED AT POINT 116 (the trouble law lit, 2026-11-25; LAND-116, the chair's ruling B): r2r-metropolis-1 lit holds no crime wave and no
@@ -114,7 +114,7 @@ const FOUNDATIONS = [
 const FOUNDATIONS_KEEP = [
   ['r2r-village-0', 'Healing capacityAdequate'], // a healer or clergy kept
   // RE-KEYED 2026-12-23 (RUN 22): was r2r-town-10; a crime wave stands in it now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
-  ['r2r-town-25', 'Law & orderStrong'], // no crime wave
+  ['r2r-town-25', 'Law and orderStrong'], // no crime wave
 ];
 
 describe('BAR3-LABELS batch 1: the magic words and the Foundations labels say what the record holds (L1, L2)', () => {

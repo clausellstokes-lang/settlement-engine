@@ -678,7 +678,7 @@
     },
     {
      "lineId": "ARRIVAL_SENSES.cloth.dominant[1]",
-     "text": "Bolts of cloth and bales of wool fill the carts waiting on the road out.",
+     "text": "Bolts of cloth fill the carts waiting on the road out.",
      "needs": [],
      "excludes": [
       "crisis: under_siege"

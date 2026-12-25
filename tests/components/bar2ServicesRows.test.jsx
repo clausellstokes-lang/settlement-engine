@@ -53,7 +53,7 @@ const MARKED = [
   // RE-KEYED 2026-12-23 (RUN 22): was r2s-under_siege-metropolis-4; its row says the siege and the short stone together; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
   ['r2s-under_siege-metropolis-11', 'Dressed stone blocks for building. Fortifications need them large and all of a size.', SIEGE], // C13957 (the quarry beyond the walls)
   // RE-KEYED 2026-12-23 (RUN 22): was r2s-under_siege-metropolis-6; it sells no rubble now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
-  ['r2s-under_siege-metropolis-11', 'Rough stone for road beds and fill, sold cheaply in bulk.', SIEGE], // C13957's rubble
+  ['r2s-under_siege-metropolis-11', 'Rough stone for road beds and fill, sold in bulk.', SIEGE], // C13957's rubble
   ['r2s-under_siege-city-0', 'Great shows, contests, and public pageants.', SIEGE], // C3997 (the fairs stopped)
   ['r2s-famine-city-3', 'Pies, tarts, and pastries, for those who can afford them.', FAMINE], // C4138 (the grain failed)
   ['r2s-under_siege-town-0', 'Fish sold daily from the morning catch. What there is depends on the season.', SIEGE], // the fish market under a siege

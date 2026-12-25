@@ -130,6 +130,8 @@ const BAND_READERS = Object.freeze({
   'src/generators/foodGenerator.js :: tierDefaultPop': 'roll: the band midpoint as a default population',
   'src/generators/lookups.js :: getPopulationRanges': 'roll: the generator lookup accessor for the whole table',
   'src/data/institutionBudget.js :: band': 'roll: the institution budget reads the band midpoint',
+  'src/lib/formPeople.js :: drawFormPeople': 'roll: the form draws the number of people of the pressed size from that size\'s own band, as the forge does',
+  'src/domain/townEdit/placeFit.js :: peopleOfSize': 'own band: the bounds a maker\'s number of people must keep for the size chosen with it (size and number go together); no crossing',
   'src/components/ConfigurationPanel.jsx :: r': 'display: the band printed in the configuration dropdown',
   'src/components/HomeHero.jsx :: r': 'display: the band printed on the gauge',
 });

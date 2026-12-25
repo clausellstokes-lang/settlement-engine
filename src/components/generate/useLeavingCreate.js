@@ -5,7 +5,6 @@
  *     with its one answer, "Discard". Saved, or gone on in the town, or Escape: the question goes and nothing has moved.
  *     While a save is out the town is not lost, for the save mostly lands: the press waits for the answer, and the control pressed is busy. Landed,
  *     it goes where it led with no question; failed, or not answered in ten seconds, the question stands.
- *     A sample left as its visit forged it (lib/sampleVisit.js) loses nothing, for the same press opens it again: it is not asked about.
  *   THE BROWSER'S BACK asks nothing. The town's pages are entries of their own over the screen it was forged from (hooks/useScreenSteps.js);
  *     Back from the first of them lands there and the town is gone. An entry of a town that is gone leads back to that same screen.
  *   ANOTHER SITE, and back again: gone. What a new load of the tab finds is said by store/tabDraft.js.
@@ -19,8 +18,6 @@ import { resolveLocation } from '../../lib/routes.js';
 import { clearDraft, readDraft } from '../../lib/pendingSaveDraft.js';
 import { saveWaitsForSignIn, signInTripStands, spendSignInTrip } from '../../store/tabDraft.js';
 import { isOut, onOut } from '../../store/saveUnderWay.js';
-import { draftKeyOf, useNotesDraft } from '../../store/notesDraft.js';
-import { visitedAsForged } from '../../lib/sampleVisit.js';
 import { forgetCreateSave, keepCreateSave } from './createSave.js';
 import { useGoingOnInTown } from './goingOnInTown.js';
 
@@ -43,13 +40,6 @@ function enterTown(mode) {
     window.history.replaceState({ ...here, screens: { ...here?.screens, create: { of: '', at: mode, n: 0 } } }, '');
   }
   window.history.pushState(nextEntry({ town: true }), '');
-}
-
-/** A sample's own settlement as its visit forged it, with nothing written on it or to it. */
-function leavesNothingBehind() {
-  const s = useStore.getState();
-  return visitedAsForged(s.settlement) && !s.aiSettlement && !(s.eventLog?.length) && !(s.pendingEditsQueue?.length)
-    && !useNotesDraft.getState().drafts[draftKeyOf(s.settlement)];
 }
 
 /** The town leaves the store, and the save that waited for a sign-in goes with it. */
@@ -84,7 +74,6 @@ export function useLeavingCreate({ stands, unsaved, mode, onForm }) {
   const raise = useCallback((/** @type {() => void} */ run) => { setWaiting(null); setAsking((was) => ({ run, turn: (was?.turn ?? 0) + 1 })); }, []);
   /** Raise the question, or wait for a save that is out; `run` is what "Discard" does. */
   const ask = useCallback((/** @type {() => void} */ run, /** @type {() => void} */ onward = run) => {
-    if (leavesNothingBehind()) { setAsking(null); run(); return; }
     if (!isOut('save')) { raise(run); return; }
     setAsking(null);
     setWaiting({ run, onward, control: pressedNow() });

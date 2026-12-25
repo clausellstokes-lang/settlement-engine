@@ -1042,7 +1042,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
       "Invasion & War: walls with citizen militia": [
         {
           "angle": "ledger",
-          "text": "{settlement} has walls and townspeople to man them, which would do against raiders but not against professionals with siege gear.",
+          "text": "{settlement} has walls and people to man them, which would do against raiders but not against professionals with siege gear.",
           "slots": [
             "settlement"
           ],
@@ -1061,7 +1061,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "unfolding",
-          "text": "The walls and townsfolk of {settlement} would see off a raid but not a proper army.",
+          "text": "The walls and people of {settlement} would see off a raid but not a proper army.",
           "slots": [
             "settlement"
           ],
@@ -1072,7 +1072,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
           "marks": [
             "crisis: under_siege"
           ],
-          "text": "Every household at {settlement} has someone under arms now, but they are townsfolk with spears and no training.",
+          "text": "Every household at {settlement} has someone under arms now, but they are ordinary people with spears and no training.",
           "slots": [
             "settlement"
           ],
@@ -1157,7 +1157,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
             "no mercenary",
             "crisis: under_siege"
           ],
-          "text": "{settlement} had nobody to put on its walls until the siege came; the people on them now are townsfolk who have never held a wall before.",
+          "text": "{settlement} had nobody to put on its walls until the siege came; the people on them now have never held a wall before.",
           "slots": [
             "settlement"
           ],
@@ -1221,7 +1221,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "visitor",
-          "text": "The armed townspeople you meet at {settlement} are capable on their own ground and have never stood in a line with anyone.",
+          "text": "The people you meet under arms at {settlement} are capable on their own ground and have never stood in a line with anyone.",
           "slots": [
             "settlement"
           ],
@@ -4624,10 +4624,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "street",
-          "marks": [
-            "tier: ≥ village"
-          ],
-          "text": "Everyone at {settlement} knows someone takes a cut, but who it is changes by street and by season.",
+          "text": "Everyone at {settlement} knows someone takes a cut, but who it is changes with the season.",
           "slots": [
             "settlement"
           ],
@@ -8259,7 +8256,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
       "override: UNDER OCCUPATION": [
         {
           "angle": "ledger",
-          "text": "The occupiers command {settlement}'s defence now. The arms in the town are theirs, and the townsfolk could raise very little against them.",
+          "text": "The occupiers command {settlement}'s defence now. The arms in the town are theirs, and the people here could raise very little against them.",
           "slots": [
             "settlement"
           ],

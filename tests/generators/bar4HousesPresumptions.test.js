@@ -80,8 +80,8 @@ describe('BAR4-HOUSES H1: a house\'s description and the foodways line presume n
     ['answers', town({ institutions: [{ name: 'Town council', desc: COUNCIL }], stress: [{ type: 'occupied' }] }), {},
       town({ institutions: [{ name: 'Town council', desc: COUNCIL }] }), {}],
     ['market', town({ stress: [{ type: 'under_siege' }] }), { foodwaysLine: VENDORS }, town(), { foodwaysLine: VENDORS }],
-    ['source', town({ institutions: [{ name: 'Subsistence farming', desc: 'Each family tills a small holding, all of it for the table.' }], economicState: { activeChains: [], foodSecurity: { foodRecord: { band: 'secure', foodSources: ['game'] } } } }), { foodwaysLine: 'Its own food is game from the woods.' },
-      town({ institutions: [{ name: 'Subsistence farming', desc: 'Each family tills a small holding, all of it for the table.' }], economicState: { activeChains: [], foodSecurity: { foodRecord: { band: 'secure', foodSources: ['grain'] } } } }), { foodwaysLine: 'Its own food is bread from the home fields.' }],
+    ['source', town({ institutions: [{ name: 'Subsistence farming', desc: 'Each family tills a small holding, and fills its own table first.' }], economicState: { activeChains: [], foodSecurity: { foodRecord: { band: 'secure', foodSources: ['game'] } } } }), { foodwaysLine: 'Its own food is game from the woods.' },
+      town({ institutions: [{ name: 'Subsistence farming', desc: 'Each family tills a small holding, and fills its own table first.' }], economicState: { activeChains: [], foodSecurity: { foodRecord: { band: 'secure', foodSources: ['grain'] } } } }), { foodwaysLine: 'Its own food is bread from the home fields.' }],
     ['store', town({ economicState: { activeChains: [], foodSecurity: { foodRecord: { band: 'famine', foodSources: ['grain'] } } } }), { foodwaysLine: HARVEST },
       town(), { foodwaysLine: HARVEST }],
   ]);
@@ -95,7 +95,7 @@ describe('BAR4-HOUSES H1: a house\'s description and the foodways line presume n
 
   it('(d) the surfaces agree (the chair\'s FW1b): the tab\'s call, the PDF\'s and Foundry\'s call and the stored identity print one line', () => {
     // a constructed record: a thorp of game, a Subsistence farming house, no grain (C33207's state)
-    const rec = { tier: 'thorp', institutions: [{ name: 'Subsistence farming', desc: 'Each family tills a small holding, all of it for the table.' }], npcs: [],
+    const rec = { tier: 'thorp', institutions: [{ name: 'Subsistence farming', desc: 'Each family tills a small holding, and fills its own table first.' }], npcs: [],
       economicState: { activeChains: [], foodSecurity: { foodRecord: { band: 'secure', foodSources: ['game'], failedSource: null, foodwaysLine: 'Its own food is game from the woods.' } } } };
     const tab = foodwaysLineOf({ ...rec, economicState: rec.economicState }); // EconomicsTab.jsx: `s ? { ...s, economicState: eco } : …`
     const pdfAndFoundry = foodwaysLineOf(rec); // IdentityDailyLife.jsx, journalPages.js: the record

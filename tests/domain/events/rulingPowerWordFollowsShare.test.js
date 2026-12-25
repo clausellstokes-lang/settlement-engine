@@ -44,7 +44,7 @@ const SIZES = ['town', 'city', 'metropolis'];
 const SEED = 'golden-master-v3';
 // RE-AIMED 2026-12-22: no faith card of the reader's towns loses its weight line under any target now, so one city more, the first
 // of the seeds golden-master-v3-<n> in which a change of power takes a weighty faith's standing down, walks beside them for the way back
-const TOWNS = [...SIZES.map((size) => [SEED, size]), [`${SEED}-29`, 'city']];
+const TOWNS = [...SIZES.map((size) => [SEED, size]), [`${SEED}-83`, 'city']]; // RE-KEYED 2026-12-25: -29 -> -83, the first city found by the same search (every faith's card of -29 keeps its line now)
 /** @param {Record<string, unknown>} cfg */
 const stubSlice = (cfg) => () => ({
   auth: { user: { id: 'u1' }, tier: 'premium', loading: false }, canCustomizePreGeneration: () => true, config: cfg, institutionToggles: {}, categoryToggles: {}, goodsToggles: {}, servicesToggles: {},
@@ -123,7 +123,7 @@ beforeAll(async () => {
 
 describe('ENGINE-CURE 20 · after a change of ruling power, the word is the band of the share', () => {
   it('the reader\'s ten targets, under both causes, are all walked', () => {
-    expect(walks.filter((w) => w.seed === SEED).length).toBe(22); // TAKEN AGAIN 2026-12-23 (RUN 19; 3d53e4737e, what stands where): was 24; eleven targets stand today (12 on 2026-12-22, 10 before)
+    expect(walks.filter((w) => w.seed === SEED).length).toBe(24); // TAKEN AGAIN 2026-12-25: was 22; twelve targets stand again, each under both causes, by the powers of today. TAKEN AGAIN 2026-12-23 (RUN 19; 3d53e4737e, what stands where): was 24; eleven targets stand today (12 on 2026-12-22, 10 before)
   });
   it('every power\'s stored word is the band of its stored share, the one-Dominant rule after', () => {
     const off = walks.flatMap((w) => {
@@ -212,7 +212,7 @@ describe('ENGINE-CURE 20 · after a change of ruling power, the word is the band
     expect(wayBack).toBeGreaterThan(0);
   });
   it('undo, in canon, restores the roster whole (every target)', () => {
-    expect(undone.filter((u) => u.seed === SEED).length).toBe(11); // TAKEN AGAIN 2026-12-23 (RUN 19; 3d53e4737e, what stands where): was 12
+    expect(undone.filter((u) => u.seed === SEED).length).toBe(12); // TAKEN AGAIN 2026-12-25: was 11. TAKEN AGAIN 2026-12-23 (RUN 19; 3d53e4737e, what stands where): was 12
     const off = undone.filter((u) => JSON.stringify(u.back?.powerStructure?.factions) !== JSON.stringify(u.before.powerStructure.factions)).map((u) => `${u.size} ${u.target}`);
     expect(off).toEqual([]);
   });

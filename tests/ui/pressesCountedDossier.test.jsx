@@ -21,7 +21,7 @@ const { EditKitContext, INERT_KIT } = await import('../../src/components/editKit
 const { RelationshipsTab } = await import('../../src/components/new/tabs/RelationshipsTab.jsx');
 const { default: EconomicsTab } = await import('../../src/components/new/tabs/EconomicsTab.jsx');
 const { default: useRumorLiftPress } = await import('../../src/hooks/useRumorLiftPress.js');
-const { default: useSampleFork } = await import('../../src/hooks/useSampleFork.js');
+const { default: VisitSample } = await import('../../src/components/primitives/VisitSample.jsx');
 const { default: InstitutionalGrid } = await import('../../src/components/InstitutionalGrid.jsx');
 const { default: ServicesTogglePanel } = await import('../../src/components/ServicesTogglePanel.jsx');
 const { default: TradeDynamicsPanel } = await import('../../src/components/TradeDynamicsPanel.jsx');
@@ -85,11 +85,12 @@ describe('the eye of a rumour', () => {
 });
 
 describe('Founding Worlds', () => {
-  test('a visit counts; one refused does not', async () => {
-    const forge = vi.fn(async () => ({ name: 'New' })); useStore.setState({ generateSettlement: forge });
-    const fork = async () => { const { result } = renderHook(() => useSampleFork({ onNavigate: () => {} })); await act(async () => { await result.current.forkSample(SAMPLE_SETTLEMENTS[0])(); }); };
-    await fork(); counted(['founding_worlds', 'visit']);
-    h.used.mockClear(); forge.mockResolvedValue(null); await fork(); counted();
+  // RE-AIMED 2026-12-25 (SAMPLE WORDS I8): was "a visit counts; one refused does not"; a visit is a link now and cannot be refused.
+  test('a visit counts once, and nothing is forged by it', async () => {
+    const forge = vi.fn(); useStore.setState({ generateSettlement: forge }); window.scrollTo = () => {};
+    render(<VisitSample name={SAMPLE_SETTLEMENTS[0].name} />);
+    await press(screen.getByRole('link', { name: 'Visit Cnocby' })); counted(['founding_worlds', 'visit']);
+    expect(forge).not.toHaveBeenCalled();
   });
 });
 

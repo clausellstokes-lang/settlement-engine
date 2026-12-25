@@ -97,7 +97,7 @@ const MUST_NOT = [
   ['r2s-under_siege-metropolis-33', /A money changer sits at his table with coins from many mints/, /A money changer sits at his table with little to do, counting the same coins from many mints again\./],
   ['r2s-under_siege-metropolis-50', /A money changer sits at his table with coins from many mints/, /A money changer sits at his table with little to do/],
   ['r2s-under_siege-town-26', /has a loom going behind it/, /Here and there someone works cloth behind a shutter in .+, though little of it goes out these days\./], // BAR6-SCENES (2026-11-16, LAW 6 rule 6b; re-keyed by identity): the siege twin reworded to name no loom
-  ['r2s-under_siege-metropolis-67', /has a loom going behind it/, /Bolts of cloth and bales of wool are stacked in the shops, and none of it is going anywhere\./], // BAR6-SCENES (2026-11-16, LAW 6 rule 6b; re-keyed by identity): the first draw is the road out, refused by the siege; its twin (reworded, held to no route) now keeps the slot, so no redraw lands on the looms
+  ['r2s-under_siege-metropolis-67', /has a loom going behind it/, /Bolts of cloth are stacked in the shops, and none of it is going anywhere\./], // BAR6-SCENES (2026-11-16, LAW 6 rule 6b; re-keyed by identity): the first draw is the road out, refused by the siege; its twin (reworded, held to no route) now keeps the slot, so no redraw lands on the looms
   ['r2s-under_siege-thorp-1', /creditor's agent is in town/i, SILENT, 'r2r-thorp-28'],
   ['r2r-thorp-0', /Price ceilings on the affected goods/, /In lean seasons the affected goods are still shared out by agreement/],
   ['r2r-hamlet-16', /Price ceilings on the affected goods/, /In lean seasons the affected goods are still shared out by agreement/],

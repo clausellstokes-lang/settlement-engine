@@ -65,7 +65,7 @@ export const GUIDE_CONTROLS = Object.freeze({
   'Excluded': 'src/components/InstitutionalGrid.jsx',
   'Required': 'src/components/InstitutionalGrid.jsx',
   'Allowed': 'src/components/InstitutionalGrid.jsx',
-  'Magic in the world': 'src/components/ConfigurationPanel.jsx',
+  'Magic': 'src/components/ConfigurationPanel.jsx',
   'Foundations': 'src/components/generate/LayeredConfigurationPanel.jsx',
   'No': 'src/components/ConfigurationPanel.jsx',
   'Services': ['src/components/generate/LayeredConfigurationPanel.jsx', 'src/components/OutputContainer.jsx'],

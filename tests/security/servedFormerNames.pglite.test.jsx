@@ -170,7 +170,10 @@ async function caseSet() {
   }
   {
     const born = clone(generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'veil-18-0', customContent: {} }));
-    const old = nameOf(born.powerStructure.factions.find((f) => !f.isGoverning) || born.powerStructure.factions[1]);
+    // RE-KEYED 2026-12-25: the first power that does not govern -> the first of them whose name is its own: Religion stands first in this town now, and its name is
+    // the page's own word for other things too, so no form of it could tell the power's earlier name apart
+    const own = (f) => { const rec = clone(born); applyFactionRenameToSettlement(rec, nameOf(f), 'Ashen Circle', { storeKind: true }); return formsOf({ after: rec, earlier: [nameOf(f)] }).length > 0; };
+    const old = nameOf(born.powerStructure.factions.find((f) => !f.isGoverning && own(f)));
     const r = await storeRenames(born, [[old, 'Ashen Circle']]);
     out.push({ label: 'born, then the store', before: born, after: r.rec, earlier: [old], now: 'Ashen Circle', news: [], narrated: r.narrated });
   }

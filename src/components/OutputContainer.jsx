@@ -231,8 +231,8 @@ export function collectChronicle(saveEntry, settlement, campaignWorldState = nul
   return feed;
 }
 
-export default function OutputContainer({ settlement: propSettlement, readOnly = false, saveId = null, playerView = false, hideHeader = false, suppressNarrativeCta = false, onRenameSettlement = null, mapCanEdit = false, canAuthorNpc = false, rail = null, draft = null, narrated = null, chip = null, barVisit = null, barWord = null, barUpdated = null, barCreated = null }) {
-  const past = usePastPage(); /* A PAST PAGE (dossier/PastDossier.jsx): drawn from one state of the settlement; everything of today is off */ const storeSettlement = useStore(s => s.settlement); const editKit = useEditKit(); const editingAddress = editKit.owner && !playerView ? editKit.openAddress : null; const [townAdding, setTownAdding] = useState(null); const phone = useIsMobile(601); const mayAdd = saveId != null && !playerView && !!editKit.owner; const addingKind = mayAdd && !phone ? townAdding : null; // EDIT KIT 2, K5: the editing page, on the maker's own page alone // TOWN PAGES 1: the adding page open, on the maker's own page alone, with or without Edit mode (TOWN SECOND 2, R1 (b))
+export default function OutputContainer({ settlement: propSettlement, readOnly = false, saveId = null, playerView = false, hideHeader = false, suppressNarrativeCta = false, onRenameSettlement = null, mapCanEdit = false, canAuthorNpc = false, rail = null, draft = null, narrated = null, chip = null, sampleShared = false, barVisit = null, barWord = null, barUpdated = null, barCreated = null }) {
+  const past = usePastPage(); /* A PAST PAGE (dossier/PastDossier.jsx): drawn from one state of the settlement; everything of today is off */ const storeSettlement = useStore(s => s.settlement); const editKit = useEditKit(); const editingAddress = editKit.owner && !playerView ? editKit.openAddress : null; const [townAdding, setTownAdding] = useState(null); const phone = useIsMobile(601); const mayAdd = saveId != null && !playerView && !!editKit.owner; const addingKind = useStaysOpen(mayAdd ? townAdding : null, phone); // EDIT KIT 2, K5: the editing page, on the maker's own page alone // TOWN PAGES 1: the adding page open, on the maker's own page alone, with or without Edit mode (TOWN SECOND 2, R1 (b))
   const storeAi = useStore(s => s.aiSettlement); const storeAiDay = useStore(s => s.aiDailyLife);
   const storeSetAi = useStore(s => s.setAiSettlement);
   const _clearAiSettlement = useStore(s => s.clearAiSettlement);
@@ -366,8 +366,8 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   // unaffected.
   const aiIsFullSettlement = !!(aiSettlement && (aiSettlement.name || aiSettlement.npcs || aiSettlement.institutions));
   const showNarrative = (past ? past.narrated : storeShowNarrative) && aiIsFullSettlement;
-  const sample = useSampleWords(rawSettlement, !past && !playerView && !storeAi && !storeAiDay && (hideHeader || saveId != null)); const tellSample = sample.tell; useTellPair(hideHeader ? sample.pair : null); // SAMPLE WORDS: what is written for a sample settlement, on the maker's own page of it
-  const activeSettlementShown = withHistoryShown(showNarrative ? aiSettlement : rawSettlement); const activeSettlement = React.useMemo(() => (playerView ? recordWithRoleTitlesFollowed(activeSettlementShown) : tellSample(rawSettlement, activeSettlementShown)), [playerView, rawSettlement, activeSettlementShown, tellSample]); // D-10a: the owner's preview of the players' page reads its cards' title homes as the projection serves them
+  const sample = useSampleWords(rawSettlement, past || playerView ? null : sampleShared ? (rawSettlement?.aiSettlement || rawSettlement?.thesis ? null : 'shared') : !storeAi && !storeAiDay && saveId != null ? 'mine' : null); const tellSample = sample.tell; // SAMPLE WORDS: what is written for a sample settlement, on the maker's own page of it and on the Gallery's of one shared with its secrets shown
+  const activeSettlementShown = withHistoryShown(showNarrative ? aiSettlement : rawSettlement); const activeSettlement = React.useMemo(() => withVeilMarksOf(rawSettlement, playerView ? recordWithRoleTitlesFollowed(activeSettlementShown) : tellSample(rawSettlement, activeSettlementShown)), [playerView, rawSettlement, activeSettlementShown, tellSample]); // D-10a: the owner's preview of the players' page reads its cards' title homes as the projection serves them
   const dossierNotes = liveSaveEntry?.aiData?.dossierNotes || null;
   const aiGuidance = typeof dossierNotes?.aiGuidance === 'string' ? dossierNotes.aiGuidance.trim() : '';
   const chronicle = React.useMemo(
@@ -442,13 +442,14 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   // is stripped from the payload unless the owner opted into shareDm, so this can
   // never reveal more than is already shared.
   const publicDossier = readOnly && !saveId && !past; const session = !past && !publicDossier && !playerView; // a past page is the maker's own, and no session of today stands on it
-  // THE VOICES' AUDIENCE (S-G1, the chair's ruling E28 point 12): the owner's own page hears the townspeople's quotes;
-  // the shared page and the player view hear none. Given ONCE, here, with the record every card's slot reads.
+  // THE VOICES' AUDIENCE (S-G1, the chair's ruling E28 point 12, widened by the chair's order of 2026-12-25): the maker's own page hears the
+  // townspeople's quotes, and so does a page shared with its secrets shown (`PublicDossierView` hands `playerView` false there alone): from the record as it
+  // is served, and nothing of the visitor's own library. Secrets hidden, a private link and the player view hear none. Given ONCE, with the record every card's slot reads.
   const voicesCustomTraditions = useStore(shownCustomTraditions);
   const voicesAudience = React.useMemo(() => ({
-    audience: !playerView && !publicDossier ? 'owner' : 'reader',
+    audience: playerView ? 'reader' : 'owner',
     settlement: withHistoryShown(rawSettlement),
-    customTraditions: voicesCustomTraditions,
+    customTraditions: publicDossier ? undefined : voicesCustomTraditions, shared: publicDossier,
   }), [playerView, publicDossier, rawSettlement, voicesCustomTraditions]);
   // THE LAUNCH TONE (the owner, 2026-11-01, ODQ §934.103): the World tabs that are still
   // "Available at launch" teasers wear a purple hue in the strip (dossier/useLaunchTones.js).
@@ -1019,5 +1020,6 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   );
 }
 import { withHistoryShown } from '../domain/display/historyShown.js'; // the history's stored lines as every page prints them; at the end of the file, so no cited line moves
-import { keepAsTyped } from '../domain/display/townPrinted.js'; import { screenHere } from '../hooks/useScreenSteps.js'; import { useDossierScreens } from './dossier/useDossierScreens.js'; import useTownPlace from '../hooks/useTownPlace.js'; import { useStandsOnCreate } from './settlementDetail/savedPlace.js'; import { isOut, onOut, outWhile } from '../store/saveUnderWay.js'; import { carried, carry, carrying, useCarriedState } from './dossier/carriedOver.js'; // at the end of the file, so no cited line moves
-import { useSampleWords, useTellPair, TellingContext } from './dossier/useSampleWords.js'; import SampleTextPair from './dossier/SampleTextPair.jsx'; // SAMPLE WORDS; at the end of the file, so no cited line moves
+import { keepAsTyped } from '../domain/display/townPrinted.js'; import { screenHere } from '../hooks/useScreenSteps.js'; import { useDossierScreens } from './dossier/useDossierScreens.js'; import useTownPlace from '../hooks/useTownPlace.js'; import useStaysOpen from '../hooks/useStaysOpen.js'; import { useStandsOnCreate } from './settlementDetail/savedPlace.js'; import { isOut, onOut, outWhile } from '../store/saveUnderWay.js'; import { carried, carry, carrying, useCarriedState } from './dossier/carriedOver.js'; // at the end of the file, so no cited line moves
+import { useSampleWords, TellingContext } from './dossier/useSampleWords.js'; import SampleTextPair from './dossier/SampleTextPair.jsx'; // SAMPLE WORDS; at the end of the file, so no cited line moves
+import { withVeilMarksOf } from '../domain/display/galleryVeil.js'; // what a page prints of a served record keeps that record's marks

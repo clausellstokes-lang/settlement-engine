@@ -67,7 +67,10 @@ export default /** @type {import('../../domain/display/powerSays.js').SpeakerLin
         "We gave the order for the new roof, and they prayed for rain.",
         "When we put the dues up they're round at everybody's bedside saying what a shame it is.",
       ],
-      'we.more.none': ["We may give the orders, but when somebody dies it's their door people knock at."],
+      'we.more.none': [
+        "We may give the orders, but when somebody dies it's their door people knock at.",
+        "We say who mends the road. Who gets forgiven, people would sooner hear from them.",
+      ],
       'we.less.friends': ["We don't chase them for the dues. They turn up anyway, with something wrapped in a cloth."],
       'we.less.rivals': ["We went on sanding while they told us how the {place} ought to be run."],
       'we.less.none': [

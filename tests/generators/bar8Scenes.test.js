@@ -71,14 +71,16 @@ beforeAll(async () => { await loadGenerationLawPayloads(); }, 120000);
 
 describe('BAR8-SCENES item 1a (11e.stalls): a house the siege leaves bare with every chain Impaired is not at work', () => {
   const pool = () => sense('arcane').dominant;
-  test('C5157, bar0-city-under_siege+famine-rand-47: the Wizard\'s tower, every reagent chain Impaired: no stalls of reagents', () => {
-    const s = town('bar0-city-under_siege+famine-rand-47');
-    // the premise, held by the record: a siege; the tower stands, unmarked by the leaf, and every chain it runs prints Impaired
+  // RE-KEYED 2026-12-25: rand-47 and its Wizard's tower -> rand-65 and its Enchanter's shop: since the goods account of 2026-12-24 (ab02afaf09, 1a13ff4fbe, c2b45fb3c5)
+  // a tower that lacks something carries the mark itself; the lowest of the family where an arcane house stands unmarked, every chain it runs prints Impaired, and no other is at work
+  test('C5157, bar0-city-under_siege+famine-rand-65: the Enchanter\'s shop, every chain of its Impaired: no stalls of reagents', () => {
+    const s = town('bar0-city-under_siege+famine-rand-65');
+    // the premise, held by the record: a siege; the shop stands, unmarked by the leaf, and every chain it runs prints Impaired
     expect(crisisOf(s).has('under_siege')).toBe(true);
-    const [tower] = housesNamed(s, /^Wizard's tower$/);
-    expect(tower).toBeTruthy();
-    expect(rowMarkText(s, 'house', tower)).toBe(null);
-    const chains = s.economicState.activeChains.filter((/** @type {any} */ c) => (c.processingInstitutions || []).includes(tower.name));
+    const [shop] = housesNamed(s, /^Enchanter's shop$/);
+    expect(shop).toBeTruthy();
+    expect(rowMarkText(s, 'house', shop)).toBe(null);
+    const chains = s.economicState.activeChains.filter((/** @type {any} */ c) => (c.processingInstitutions || []).includes(shop.name));
     expect(chains.length).toBeGreaterThan(0);
     for (const c of chains) expect(chainStateShown(c, s), c.chainId).toBe('impaired');
     expect(tradeAtWorkOf(s, 'arcane')).toBe(false);

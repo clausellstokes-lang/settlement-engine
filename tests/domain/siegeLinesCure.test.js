@@ -93,7 +93,7 @@ const LINES = Object.freeze([
   ['the recent changes', recentChanges, 'is overrun with beasts', 'under_siege'],
   ['the trouble hooks', troubleHooks, 'A carter offers to fetch what is short', 'under_siege'],
   ['the trouble hooks', troubleHooks, 'A carter offers to fetch what is short', 'plague_onset'],
-  ['the history\'s tensions', historyData, 'The route could be reopened', 'under_siege'],
+  ['the history\'s tensions', historyData, 'An old trade route could be reopened', 'under_siege'],
   ['the quarrels', conflictIssues, 'Mooring rights at the quay', 'under_siege'],
   ['the arrival lines', arrivalProse, 'A poet is telling a long story to a small crowd by the well', 'plague_onset'],
   ['the wants', goalFamilies, 'Find a new supply for {house} before the season is out', 'under_siege'],
@@ -173,15 +173,15 @@ describe('a sentence built in code reads the crisis', () => {
   });
   test('the quarrel over trade: while a siege stands the trade has stopped already', () => {
     const template = Object.values(historyData).flatMap((v) => (Array.isArray(v) ? v : [])).find((t) => t?.type === 'trade_collapse' && t.byMemory);
-    expect(String(tensionByMemory(template, []).description)).toContain('is about to fail');
-    expect(String(tensionByMemory(template, [], true).description)).toContain('The siege cut the trade the settlement lives on');
+    expect(String(tensionByMemory(template, []).description)).toContain('are going elsewhere');
+    expect(String(tensionByMemory(template, [], true).description)).toContain('The siege cut off the trade there was');
   });
 });
 
 /** What no page of a besieged settlement says: people or goods coming in openly, or a trade told as running. */
 const NEVER_UNDER_SIEGE = Object.freeze([
   /any ship can sail in/, /come on market days/, /the (?:port brings|crossroads brings) in/, /The timber (?:rafts|carts) stopped coming a month ago/,
-  /The road trade is steady/, /Port trade is strong/, /sustained by strong \w+ trade/, /the trade the settlement lives on is about to fail/, /the place lives by being far away/, /held only by townsfolk who would/,
+  /The road trade is steady/, /Port trade is strong/, /sustained by strong \w+ trade/, /the people who buy from this place are going elsewhere/, /the place lives by being far away/, /held only by townsfolk who would/,
   /Mooring rights at the quay/, /The upkeep of the roads/, /International merchants\. Letters of credit accepted\./, /Merchants from abroad\. Letters of credit are honoured\./, /works? well enough: order kept and its own way paid/,
 ]);
 

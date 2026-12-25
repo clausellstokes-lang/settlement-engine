@@ -1469,13 +1469,13 @@ export const HISTORICAL_EVENTS_DATA = [
     description: 'The {route_type} trade that had built the settlement failed, and within a few hard years the money was gone',
     factions: ['Displaced traders', 'Workers left without wages', 'Rivals who profited from the diversion'],
     plotHooks: [
-      { text: 'The route could be reopened, but someone with power prefers it stay closed', excludes: ['crisis: under_siege'] },
+      { text: 'An old trade route could be reopened, but someone with power prefers it stay closed', excludes: ['crisis: under_siege'] },
       'A caravan master swears the collapse was arranged, and kept the correspondence to prove it',
       'An old contract still obliges a distant partner to trade here, if anyone can enforce it',
     ],
     // TAIL-HISTORY Y5 (the chair's ruling, 2026-11-15; READ-ALL's aftermath shape): the words where the timeline holds no event of this type (generators/history/tensionByMemory.js :: tensionByMemory): a live quarrel, present tense, no past event (VETOABLE wording, the owner's)
-    byMemory: { unanchored: { description: 'Some here say that the trade the settlement lives on is about to fail and that buyers are going elsewhere, and others say it is only rumour',
-        factions: ['Traders who fear the buyers are going elsewhere', 'Workers afraid for their wages', 'Rivals who would gain if the trade moved'],
+    byMemory: { unanchored: { description: 'Some here say that the people who buy from this place are going elsewhere, and others say it is only rumour',
+        factions: ['Traders who fear the buyers are going elsewhere', 'Families who live by what is sold here', 'Rivals who would gain if the trade moved'],
         plotHooks: [
           { text: 'Someone with power would like the trade to go elsewhere, and is making things hard for the merchants', excludes: ['crisis: under_siege'] },
           { text: 'A trader swears a rival is spreading rumours to drive the buyers away, and has the letters to prove it', excludes: ['crisis: under_siege'] },
@@ -1483,7 +1483,7 @@ export const HISTORICAL_EVENTS_DATA = [
           { text: 'Someone with power is bargaining in secret over who gets the trade the siege cut off', needs: ['crisis: under_siege'] },
         ] },
       // the words while a siege stands (tensionByMemory's `besieged`): the trade has stopped, so nobody asks whether it is about to
-      besieged: { description: 'The siege cut the trade the settlement lives on, and people are arguing about who should bear the loss',
+      besieged: { description: 'The siege cut off the trade there was, and people are arguing about who should bear the loss',
         factions: ['Traders who fear the buyers will not come back', 'Workers without wages', 'Those who hold the last goods'] } },
     severity: ['major'],
   },

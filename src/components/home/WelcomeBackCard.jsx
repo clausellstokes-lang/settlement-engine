@@ -63,7 +63,7 @@ export default function WelcomeBackCard({ onOpen }) {
           size="md"
           onClick={handleOpen}
         >
-          {t('hero.welcomeBack.openCta', { settlementName }) || `Open ${settlementName}`}
+          {t('hero.welcomeBack.openCta', { settlementName }) || `Visit ${settlementName}`}
         </Button>
         <Button
           variant="ghost" size="sm"

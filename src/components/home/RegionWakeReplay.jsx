@@ -30,7 +30,7 @@ import {
 
 // No semantic violet/crimson token exists; keep these as swatch lookups.
 const SLATE = swatch['#5A6E82'];
-const CRIMSON = swatch['#8B1A1A'];
+const CRIMSON = swatch.danger;
 
 function StepDot({ active, done }) {
   return (

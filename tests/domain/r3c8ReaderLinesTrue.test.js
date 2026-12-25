@@ -33,7 +33,8 @@ const cfgFor = (seed) => {
   return birthConfig({ ...DEFAULT_CONFIG, ...DIALS, selectedStresses: [c[1]], selectedStressesRandom: false, settType: c[2] });
 };
 // RE-AIMED 2026-12-23 (the forge's figures set for the opening): r2s-under_siege-metropolis-0 names nothing of sixty to ninety years now; the lowest that does is -3
-const READER_TOWNS = ['r2r-city-44', 'r2r-thorp-41', 'r2r-town-19', 'r2s-under_siege-village-2', 'r2s-under_siege-metropolis-3'];
+// RE-KEYED 2026-12-25: r2s-under_siege-metropolis-3 -> -5, why: 3 names nothing of sixty to ninety years now; the lowest of its family that does
+const READER_TOWNS = ['r2r-city-44', 'r2r-thorp-41', 'r2r-town-19', 'r2s-under_siege-village-2', 'r2s-under_siege-metropolis-5'];
 /** L05's: the famine thorp, the reader's four other livestock towns, and towns whose rows keep the claim. */
 const CHAIN_TOWNS = ['r2s-famine-thorp-1', 'r2r-thorp-37', 'r2r-thorp-14', 'r2r-town-29', 'r2r-city-11', 'r2s-famine-village-0', 'r2r-metropolis-0', 'r2r-city-0', 'r2r-metropolis-3', 'r2s-famine-city-3', 'r2s-infiltrated-thorp-3'];
 /** The record's elder age words at their oldest year (npcData.js, the elder band). */

@@ -425,7 +425,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
       </p>}
 
       {/* ── CRIMINAL ARCHITECTURE & PUBLIC ORDER ─────────────────────────── */}
-      <SectionFold head="Crime & public order" id="defense-crime"
+      <SectionFold head="Crime and public order" id="defense-crime"
         open={orderElevated||crimStructure==='organized'||!!safetyShown.qualifier}>
 
           {/* Public order: the safety reading, the DM's own safetyDesc and the DS-DEF-3 line
@@ -520,7 +520,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
       </SectionFold>
 
       {/* ── ARMED FORCES & FORTIFICATIONS: a section fold kept open on first paint, its head carrying the tally. ── */}
-      <SectionFold id="defense-forces" head={headIn('Armed Forces & Fortifications')}>
+      <SectionFold id="defense-forces" head={headIn('Armed Forces and Fortifications')}>
           {forceGroups.map(({label,members,after})=><React.Fragment key={label}>
             {members.length>0&&<ForceGroup label={label} members={members} settlement={r} audience={publicDossierPassed ? 'reader' : 'owner'} at={forceAddressOf(label)}/>}
             {after}

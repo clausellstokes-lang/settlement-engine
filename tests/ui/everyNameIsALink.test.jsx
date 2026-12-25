@@ -50,6 +50,12 @@ describe('the linker\'s two added forms and its one-link-a-paragraph rule', () =
   test('a one-word name links in its capital form alone, and never as a piece of a title', () => {
     expect(links('The Merchants hold the Mine.')).toEqual(['Merchants', 'Mine']);
     expect(links('merchants and a mine; the Mine-Master; Old Mine; Mine & quarry')).toEqual([]);
+    // the site's own titles of two parts, with "and" written out (2026-12-25); beside another name "and" parts two names
+    const mark = /** @type {any} */ ({ institutions: [e('Taverns', 'institution')], factions: [e('Religion', 'faction')] });
+    const marked = (/** @type {string} */ text) => linkMentions(text, mark).filter((s) => s.type === 'link').map((s) => s.value);
+    expect(marked('Religion and civic')).toEqual([]);
+    expect(marked('Taverns and social life')).toEqual([]);
+    expect(marked('Religion and Artisans are at odds.')).toEqual(['Religion']);
   });
   test('a base power\'s plain word at a sentence\'s start speaks of ordinary people; with its article, beside another name or as a label it is the power', () => {
     expect(links('Merchants from abroad. Letters of credit are honoured.')).toEqual([]);

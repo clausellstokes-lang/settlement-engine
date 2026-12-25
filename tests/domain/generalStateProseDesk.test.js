@@ -1579,7 +1579,9 @@ describe('the notable connection', () => {
     );
     let towns = 0; let carried = 0;
     for (const seed of ['sf-test-2026-04', 'gen2-a', 'gen2-b']) {
-      for (const settType of ['hamlet', 'town', 'city', 'metropolis']) {
+      // RE-KEYED 2026-12-25: a thorp beside the four sizes, why: since 84e9ec1682 the notable connection is the tie of the people who matter most, so it stands wherever two people are tied (all twelve
+      // of the four sizes) and nowhere else: two of the three thorps tie nobody
+      for (const settType of ['thorp', 'hamlet', 'town', 'city', 'metropolis']) {
         const s = generateSettlementPipeline(
           { settType, culture: 'germanic', tradeRouteAccess: 'road' }, null, { seed, customContent: {} },
         );
@@ -2210,8 +2212,9 @@ describe('R7: the contradiction pool prints only beside a contradiction the Outl
     expect(listed(s).map((i) => i.title)).toEqual(['Uncovered Local Food Deficit']);
     expect(printed(s)).toBe(1);
   }, 120000);
-  it('C dp-thorp-28 (the measure\'s worked example): count 0 and the battery\'s "needs review" alone: the pool is silent', () => {
-    const s = bornC('dp-thorp-28');
+  // RE-KEYED 2026-12-25: dp-thorp-28 -> -105, why: the battery passes 28 now; the lowest C thorp it asks to review with no critical issue
+  it('C dp-thorp-105 (the measure\'s worked example was -28): count 0 and the battery\'s "needs review" alone: the pool is silent', () => {
+    const s = bornC('dp-thorp-105');
     expect(s.economicViability.metrics.criticalIssueCount).toBe(0);
     expect(battery(s)).toBe('needs_review');
     // anchored: the guard above prints the pool through the same reader, so a silence here is the key's, not the desk's

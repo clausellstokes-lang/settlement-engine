@@ -38,6 +38,7 @@ export const INSTITUTION_DEFAULT_CATEGORY = {
   'Gladiatorial school': 'employment',
   'Beast trainers': 'employment',
   'Citizen militia': 'employment',
+  'Household levy': 'employment',
   'Village watch': 'employment', // DEFENCE-ROWS: the village's own watch (a row of the window), filed with the Town watch.
   'Town watch': 'employment',
   'Professional city watch': 'employment',

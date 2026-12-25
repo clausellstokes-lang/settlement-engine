@@ -398,11 +398,11 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
             <SettlementPicture s={s} phone={phone} />
             <div className="lib-words">
               {/* The name is a real heading so screen-reader users navigate row-by-row.
-                  THE NAME OPENS IT (LIBRARY SHEET 1, L4): the settlement's name is a link, spoken "Open" and the name. A long
+                  THE NAME OPENS IT (LIBRARY SHEET 1, L4): the settlement's name is a link, spoken "Visit" and the name, as the press beside it. A long
                   one wraps, inside a word if it must, so no line runs past the sheet at any width. */}
               <h3>
                 {active
-                  ? <Button variant="ghost" size="sm" onClick={openByName} aria-label={`Open ${s.name}`}
+                  ? <Button variant="ghost" size="sm" onClick={openByName} aria-label={`Visit ${s.name}`}
                       style={{ display:'inline', padding:0, border:0, minHeight:0, maxWidth:'100%', whiteSpace:'normal', overflowWrap:'anywhere', textAlign:'left', fontFamily:serif_, fontSize:'inherit', fontWeight:'inherit', lineHeight:'inherit', color:INK, textDecorationLine:'underline', textDecorationColor:BORDER, textDecorationThickness:'1px', textUnderlineOffset:'0.2em' }}>{s.name}</Button>
                   : s.name}
               </h3>

@@ -413,7 +413,7 @@ function WhoRunsThisTown({ settlement }) {
         <GroupLabel>{WHO_RUNS_HEADS.answers}</GroupLabel>
         {view.answers.map((g) => (
           <div key={g.guild} className="lk-power-dm-group" data-testid="dm-answers-group">
-            <p className="lk-power-dm-row"><strong><RegisterMentions text={g.guild} structural /></strong>{g.strength && ` · ${g.strength}`}</p>
+            <p className="lk-power-dm-row"><strong><RegisterMentions text={g.guild} structural /></strong>{inWords(g.strength)}</p>
             {g.handled.map((h, i) => (
               <div key={h.through?.id || i} className="lk-power-dm-in">
                 {h.through && <p className="lk-power-dm-row">{'through '}<FaceAt face={h.through} settlement={settlement} /></p>}
@@ -439,7 +439,7 @@ function WhoRunsThisTown({ settlement }) {
         <GroupLabel>{WHO_RUNS_HEADS.serves}</GroupLabel>
         {view.serves.map((s) => (
           <div key={s.powerName} className="lk-power-dm-group" data-testid="dm-serves">
-            <p className="lk-power-dm-row"><strong><RegisterMentions text={s.powerName} structural /></strong>{s.strength && ` · ${s.strength}`}</p>
+            <p className="lk-power-dm-row"><strong><RegisterMentions text={s.powerName} structural /></strong>{inWords(s.strength)}</p>
             {s.lines.map((line) => <p key={line} className="lk-power-dm-line"><RegisterMentions text={line} /></p>)}
           </div>
         ))}
@@ -566,3 +566,6 @@ import { thorpePrinted } from '../../../domain/display/thorpePrinted.js'; // row
 import { statusCase } from '../../../domain/display/labelCase.js'; import { townPrinted } from '../../../domain/display/townPrinted.js'; // the mark turns as it is printed; at the end of the file, so no cited line moves
 import { PowerSays, useHearsPowers, usePowerSays } from './power/PowerSays.jsx'; import { withoutRivalNotes } from '../../../domain/display/rivalNotes.js'; import { isMakersWords } from '../../../domain/display/makersWords.js'; // what each power says; at the end of the file, so no cited line moves
 import { writtenFor } from '../../../domain/display/writtenWords.js'; // SAMPLE WORDS: a text written for a field stands where the page prints that field
+
+/** What stands after a power's name, in words and never a figure (whoRunsShown.js: "a little stronger than its own members make it"). @param {string} words */
+function inWords(words) { return words ? ` · ${words}` : ''; }

@@ -220,7 +220,7 @@ export const OFFER_FAMILIES = Object.freeze({
  * @typedef {{ key: string, name: string, desc: string, category: string, family: string,
  *   bearers: ReadonlyArray<string>, needsMagic: boolean, soldAs?: ReadonlyArray<string>,
  *   needs?: ReadonlyArray<string>, notWhere?: ReadonlyArray<OfferHold>, yieldsTo?: string,
- *   fallback?: ReadonlyArray<string> }} DerivedOffer
+ *   fallback?: ReadonlyArray<string>, descAt?: Readonly<Record<string, string>> }} DerivedOffer
  */
 
 /**
@@ -329,6 +329,8 @@ export const DERIVED_OFFERS = Object.freeze([
   }),
   Object.freeze({
     key: 'land_claims', name: 'Land claims', desc: 'Claim unworked ground by clearing it. First to work it holds it.',
+    // the common is held in common, so nobody takes it by clearing it (slips 59 and 89)
+    descAt: Object.freeze({ 'Common grazing land': "Claim unworked ground beyond the common by clearing it, with the households' leave." }),
     category: 'legal', family: 'land_claims',
     bearers: namesOf({ 'Village headman': 1, 'Village elder': 1, 'Informal elder consensus': 1, 'Household elder': 1, 'Head-of-household consensus': 1 }),
     needsMagic: false, notWhere: holds('underSiege', 'occupied'),

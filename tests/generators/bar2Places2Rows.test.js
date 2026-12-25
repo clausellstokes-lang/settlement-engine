@@ -78,7 +78,8 @@ describe('BAR2-PLACES-2: the rows read the town', () => {
       expect(row?.reason.startsWith(CAST_REASONS.exploiterPower)).toBe(false);
     });
     it('KEEP r2s-famine-town-3 (exploiter) and r2s-under_siege-city-3 (profiteer): the one ranked first in a power that gains is still "the strongest figure"', () => {
-      expectNoSeedFailures(collectSeedFailures([['r2s-famine-town-7', 'exploiter'], ['r2s-under_siege-city-34', 'profiteer']], ([seed, role]) => {
+      // RE-KEYED 2026-12-25: r2s-under_siege-city-34 -> 49, the forge moved on 2026-12-24 and 2026-12-25 and the profiteer of 34 is one of a power now, not its first; the lowest whose profiteer is (49 51 56 162 of 300)
+      expectNoSeedFailures(collectSeedFailures([['r2s-famine-town-7', 'exploiter'], ['r2s-under_siege-city-49', 'profiteer']], ([seed, role]) => {
         const s = born(seed);
         const row = gainerRows(s).find((x) => x.row.role === role)?.row;
         expect(row?.reason.startsWith(CAST_REASONS.exploiterPower)).toBe(true);

@@ -157,7 +157,7 @@ export function settlementBrief({ settlement, worldState = null, tick = 0 } = {}
     sections: [
       section('table', 'At the table', SOURCE.NPC_TABLE, table),
       blocArr.length
-        ? section('blocs', 'Powers & conspiracies', SOURCE.POLITICS_COVERT, blocArr)
+        ? section('blocs', 'Powers and conspiracies', SOURCE.POLITICS_COVERT, blocArr)
         : null,
       cred ? section('credibility', 'Standing', SOURCE.CREDIBILITY, [cred]) : null,
       section('rumors', 'What they say (vs. what is)', SOURCE.RUMORS_TRUTH, rumors),
@@ -264,7 +264,7 @@ export function regionalBrief({ worldState = null, settlements = [], tick = 0 } 
     audience: 'dm',
     sections: [
       heg.spheres.length ? section('spheres', 'Spheres of influence', SOURCE.HEGEMONY, heg.spheres) : null,
-      wars.length ? section('wars', 'Wars & fraying peace', SOURCE.WAR_CAUSAL, wars) : null,
+      wars.length ? section('wars', 'Wars and fraying peace', SOURCE.WAR_CAUSAL, wars) : null,
       cred.length ? section('credibility', 'Standings', SOURCE.CREDIBILITY, cred) : null,
     ],
   });
@@ -293,7 +293,7 @@ export function weeklyDigest({ worldState = null, settlements = [], tick = 0 } =
     audience: 'dm',
     sections: [
       heg.spheres.length ? section('spheres', 'Spheres this week', SOURCE.HEGEMONY, heg.spheres) : null,
-      politics.length ? section('blocs', 'Blocs & conspiracies', SOURCE.POLITICS_COVERT, politics) : null,
+      politics.length ? section('blocs', 'Blocs and conspiracies', SOURCE.POLITICS_COVERT, politics) : null,
       wars.length ? section('wars', 'The wars', SOURCE.WAR_CAUSAL, wars) : null,
       cred.length ? section('credibility', 'Standings', SOURCE.CREDIBILITY, cred) : null,
     ],

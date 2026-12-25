@@ -453,9 +453,8 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
             forgeAtOnce={forgeAtOnce && !restorableDraft}
             onPaper
           />
-          {/* R-2 CURATED FIRST SEEDS — offered on the create landing (forges a real
-              world whose opening years tell a story; claims-parity-proven). */}
-          <FoundingWorldsCards onNavigate={onNavigate} onPaper />
+          {/* THE SITE'S OWN SAMPLES, offered on the first page: each opens its page in the Gallery. */}
+          <FoundingWorldsCards onPaper />
         </div>
       </div>
     );

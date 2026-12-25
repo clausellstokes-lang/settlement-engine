@@ -25,11 +25,13 @@ export const REGISTER_REL = 'tests/lint/factLayers.register.json';
 export const POOL_TABLE_REL = 'tests/lint/factLayers.poolTable.json';
 
 // ── THE GRID ─────────────────────────────────────────────────────────────────────────────────────
-/** Six sizes, calm and each under one crisis; fixed, so the trace is the same on every run. */
+/** Six sizes, calm and each under one crisis; fixed, so the trace is the same on every run. The third word is the birth's number, where it is not its place. */
 export const GRID = Object.freeze([
   ['thorp', null], ['hamlet', null], ['village', null], ['town', null], ['city', null], ['metropolis', null],
   ['thorp', 'famine'], ['hamlet', 'under_siege'], ['village', 'wartime'], ['town', 'occupied'], ['city', 'plague_onset'], ['metropolis', 'insurgency'],
   ['village', 'monster_pressure'], ['town', 'succession_void'], ['city', 'mass_migration'], ['town', 'infiltrated'],
+  // RE-KEYED 2026-12-25: 16 -> 17 births: no birth above has its ironwork whole under a war any more, so none read what the war takes (`tradeAtWork.js :: warTakesIron`); 22 is the lowest town that does
+  ['town', 'wartime', 22],
 ]);
 
 /** The grid's births: `[seed, record]`, born as the census births them. */
@@ -39,7 +41,8 @@ export async function gridBirths() {
   const { DEFAULT_CONFIG } = await import(join(SRC, 'store/configSlice.js'));
   await loadGenerationLawPayloads();
   const dials = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
-  return GRID.map(([size, crisis], i) => {
+  return GRID.map(([size, crisis, number], place) => {
+    const i = number ?? place;
     const seed = `layer-grid-${size}-${crisis || 'calm'}-${i}`;
     const cfg = birthConfig({ ...DEFAULT_CONFIG, ...dials, settType: size, ...(crisis ? { selectedStresses: [crisis], selectedStressesRandom: false } : {}) });
     return /** @type {[string, Record<string, unknown>]} */ ([seed, generateSettlementPipeline(cfg, null, { seed, customContent: {} })]);

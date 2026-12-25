@@ -145,7 +145,7 @@ export function FaithWar({ settlement, chapter = null, narrativeMode, vm, stateP
     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
       <ChapterBand
         chapter={chapter}
-        title="Faith & war"
+        title="Faith and war"
         accent={narrativeMode ? palette.ai : palette.bad}
       />
       {lw.atWar && <ChapterHeadline tone="bad">This settlement is at war.</ChapterHeadline>}

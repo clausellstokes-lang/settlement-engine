@@ -43,9 +43,9 @@ import { DEFAULT_CONFIG } from '../../../src/store/configSlice.js';
 import { createPRNG } from '../../../src/kernel/prng.js';
 import { NAME_SLOTS, TEMPLATES, wordingOf } from '../../helpers/goalWording.mjs';
 
-/** The holdings of a dealt cast, in roster order, short then long, with each card's receipt. @param {any[]} cast */
-function holdingsOf(cast) {
-  const receipts = new Map(goalReceiptsOf(cast).map((r) => [r.id, r]));
+/** The holdings of a dealt cast, in roster order, short then long, with each card's receipt. @param {any[]} cast @param {(cast: any[]) => any[]} [receiptsOf] the deal's own reader of them */
+function holdingsOf(cast, receiptsOf = goalReceiptsOf) {
+  const receipts = new Map(receiptsOf(cast).map((r) => [r.id, r]));
   const out = [];
   for (const c of cast) {
     const r = receipts.get(String(c.id));
@@ -270,29 +270,36 @@ describe('GR1 for goals: a reserve line is taken, never drawn', () => {
 });
 
 /**
- * (f) THE COUNT ON THE BASE, read once by this file's own counter (`repeatsOf(holdingsOf(...)).length` over the deal of (a))
- * run against an archive copy of 84a8606b9, where the reserve is empty: gr1-city-1 held 5 repeated wordings there and
- * gr1-metropolis-0 held 29 (the metropolis seed searched once, gr1-metropolis-0 … -2: the first whose repeats fall).
+ * (f) THE COUNT ON THE BASE: this file's own counter (`repeatsOf(holdingsOf(...)).length`) over the same towns dealt on the same
+ * stream with the reserve emptied, as it was at 84a8606b9 (the metropolis seed searched once, gr1-metropolis-0 … -2).
+ * RE-KEYED 2026-12-25: gr1-city-1 -> gr1-city-0, the lowest city whose deal takes a reserve line (gr1-city-1's 15 repeats all find a free line of their
+ * own cell today); and the base's figures, 5 and 29 as read on the births of 84a8606b9, are read on the towns of the same run.
  */
-const REPEATS_AT_84A8606B9 = Object.freeze({ 'gr1-city-1': 5, 'gr1-metropolis-0': 29 });
+const RESERVE_TOWNS = Object.freeze(['gr1-city-0', 'gr1-metropolis-0']);
 
 describe('GR1 for goals: the real reserve lowers the repeats (f)', () => {
-  /** @type {Map<string, { town: any, cast: any[] }>} */ const towns = new Map();
+  /** @type {Map<string, { town: any, cast: any[], base: number }>} */ const towns = new Map();
   beforeAll(async () => {
     await loadGenerationLawPayloads();
-    for (const seed of Object.keys(REPEATS_AT_84A8606B9)) {
+    vi.resetModules();
+    vi.doMock('../../../src/data/people/goalFamilies.js', async (importOriginal) => ({ .../** @type {any} */ (await importOriginal()), GOAL_RESERVE_LINES: Object.freeze({}) }));
+    const bare = await import('../../../src/generators/people/goals.js');
+    vi.doUnmock('../../../src/data/people/goalFamilies.js');
+    vi.resetModules();
+    for (const seed of RESERVE_TOWNS) {
       const town = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: seed.split('-')[1] }), null, { seed, customContent: {} });
       const cards = town.npcs.filter((/** @type {any} */ c) => !c.temporary).map((/** @type {any} */ c) => ({ ...c, goal: null }));
-      towns.set(seed, { town, cast: dealGoals(town, cards, town.relationships, createPRNG(`gr1::${seed}`)) });
+      const base = repeatsOf(holdingsOf(bare.dealGoals(town, cards, town.relationships, createPRNG(`gr1::${seed}`)), bare.goalReceiptsOf)).length;
+      towns.set(seed, { town, cast: dealGoals(town, cards, town.relationships, createPRNG(`gr1::${seed}`)), base });
     }
   }, 240_000);
 
-  for (const seed of Object.keys(REPEATS_AT_84A8606B9)) {
+  for (const seed of RESERVE_TOWNS) {
     it(`(f) ${seed}: the template repeats fall below the base's count, and (a)'s law holds`, () => {
-      const { town, cast } = /** @type {{ town: any, cast: any[] }} */ (towns.get(seed));
+      const { town, cast, base } = /** @type {{ town: any, cast: any[], base: number }} */ (towns.get(seed));
       const holdings = holdingsOf(cast);
       expect(holdings.length, 'anti-vacuity').toBeGreaterThan(60);
-      expect(repeatsOf(holdings).length, `${seed}: repeats with the reserve`).toBeLessThan(/** @type {any} */ (REPEATS_AT_84A8606B9)[seed]);
+      expect(repeatsOf(holdings).length, `${seed}: repeats with the reserve`).toBeLessThan(base);
       // RE-AIMED 2026-12-23 (every major power for every settlement, 81215189b0): in gr1-metropolis-0 a card earlier in the cast now takes, at
       // 'twice', a wording a later card drew first, so the marks are counted by the wording and not by the place in the cast
       const unmarked = unmarkedBeyondOne(holdings);

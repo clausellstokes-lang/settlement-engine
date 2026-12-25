@@ -27,8 +27,9 @@ const CURED = [
   // RE-KEYED 2026-12-23 (3d53e4737e, 3d544685b9, d4c98b156a: what stands, how a place is ruled, the cultures): the lowest city and metropolis whose
   // account would name Organized Crime so without the truce (the premise below) are city-3 and metropolis-8 (were city-12 and metropolis-44); city-72 stands, renamed
   ['r2r-city-3', 'Organized Crime is at odds with it.', 'The City Assembly governs Panporos.'],
-  ['r2r-metropolis-8', 'Organized Crime is at odds with it.', 'No one holds the seat at Bischofsbeuern.'],
-  ['r2r-city-72', 'Organized Crime is at odds with it.', 'The Guild Council governs Rafin-dawa.'], // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the owner's order, one people a town): the same three towns by seed, were Spitzgate, Tallchowk and Dongcheng; point 124: the arrangement the town's id draws
+  // RE-KEYED 2026-12-25: metropolis-8 -> -10, city-72 -> -30, why: their halls keep no truce with it now; the lowest of each family not yet here that do
+  ['r2r-metropolis-10', 'Organized Crime is at odds with it.', 'The Royal Authority governs Botnhaug.'],
+  ['r2r-city-30', 'Organized Crime is at odds with it.', 'Dolnoskakavitsa is governed by the Merchant Council.'], // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the owner's order, one people a town): the same three towns by seed, were Spitzgate, Tallchowk and Dongcheng; point 124: the arrangement the town's id draws
 ];
 const KEPT = [['r2r-village-13', 'The Military and Religion are at odds with it.']]; // RE-AIMED 2026-12-23 (81215189b0): the Military stands beside Religion there now (was "Religion is at odds with it.")
 // // RE-AIMED 2026-12-22 (the grid's law): was r2r-thorp-27 and its Occupation Authority, which holds the seat itself now

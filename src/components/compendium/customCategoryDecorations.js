@@ -11,7 +11,7 @@ export const CUSTOM_CATEGORY_COLORS = Object.freeze({
   institutions: '#1a3a7a',
   services: '#0e7c86',
   resources: swatch.inkMag,
-  stressors: '#8b1a1a',
+  stressors: '#8b2e2e',
   tradeGoods: '#a0762a',
   deities: '#7c3aed',
   traditions: swatch['#8A5A1A'],

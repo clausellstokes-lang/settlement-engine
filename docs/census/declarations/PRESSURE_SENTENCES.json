@@ -903,7 +903,7 @@
         },
         {
           "lineId": "PRESSURE_SENTENCES.insurgency(street)[1]",
-          "text": "The streets of ${name} are quiet. ${govFaction} ${agree(govFaction, 'gives', 'give')} orders that are not obeyed, and every one of them makes ${agree(govFaction, 'it', 'them')} look weaker.",
+          "text": "The streets of ${name} are quiet. ${govFaction} ${agree(govFaction, 'gives', 'give')} orders that are not obeyed, and ${agree(govFaction, 'looks', 'look')} weaker with every one of them.",
           "needs": [
             "population: ≥ middling"
           ],
@@ -1022,7 +1022,7 @@
         },
         {
           "lineId": "PRESSURE_SENTENCES.mass_migration(strongeconomy)[2]",
-          "text": "Newcomers have built a second, poorer town at the edges of ${name}, and ${govFaction} has not decided whether it governs it; until it does, the outer town keeps its own rules.",
+          "text": "Newcomers have built a second, poorer town at the edges of ${name}, and ${govFaction} has not decided whether to govern it; until that is settled, the outer town keeps its own rules.",
           "needs": [],
           "excludes": [],
           "crisis": [
@@ -1068,7 +1068,7 @@
         },
         {
           "lineId": "PRESSURE_SENTENCES.mass_migration(weakeconomy)[1]",
-          "text": "Every season brings more households to ${name} and no more work. The newcomers camp where they can, and ${govFaction} is counting heads it has no plan for.",
+          "text": "Every season brings more households to ${name} and no more work. The newcomers camp where they can, and ${govFaction} is counting heads without a plan for them.",
           "needs": [],
           "excludes": [],
           "crisis": [
@@ -1184,7 +1184,7 @@
       "lines": [
         {
           "lineId": "PRESSURE_SENTENCES.wartime(losing)[0]",
-          "text": "${name} is losing people and resources to a war it had no say in. Conscription has taken some of its skilled hands. ${govFaction} signed a requisition order last week that ${agree(govFaction, 'it', 'they')} cannot afford and could not refuse. The settlement is loyal, but it is running thin.",
+          "text": "${name} is losing people and resources to a war it had no say in. Conscription has taken some of its skilled hands. ${govFaction} signed a requisition order last week that could not be refused, and that the place cannot afford. The settlement is loyal, but it is running thin.",
           "needs": [],
           "excludes": [
             "legitimacy crisis"

@@ -1,6 +1,6 @@
 /**
- * domain/display/townPrinted.js: THE ONE PRINTING HELPER OF A SETTLEMENT'S OWN WORDS (rows 468, 471, 472, 480 and 534): the site's one
- * spelling, then its curly mark. It is the last thing before the page: what a reader may not see was taken out, and every name and
+ * domain/display/townPrinted.js: THE ONE PRINTING HELPER OF A SETTLEMENT'S OWN WORDS (rows 468, 471, 472, 480 and 534): an older
+ * line in today's words (`linesResaid.js`), the site's one spelling, then its curly mark. It is the last thing before the page: what a reader may not see was taken out, and every name and
  * link was found, by the stored words. WHAT THE MAKER TYPED IS PRINTED AS TYPED: the page hands its record here first
  * (`keepAsTyped`), and those words stand as they are wherever a sentence holds them.
  *
@@ -9,10 +9,11 @@
  */
 import { curly } from './townText.js';
 import { townVoiceBritish } from './townVoiceBritish.js';
+import { lineResaid } from './linesResaid.js';
 import { isMaterializedCustomContent } from '../content/customContentSemanticAuthority.js';
 
 /** @param {string} text */
-const turned = (text) => curly(townVoiceBritish(text));
+const turned = (text) => curly(townVoiceBritish(lineResaid(text)));
 
 /** The maker's words on the open page that would turn, as one pattern, or null. @type {RegExp | null} */
 let typed = null;

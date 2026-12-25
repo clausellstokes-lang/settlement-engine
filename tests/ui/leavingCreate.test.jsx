@@ -20,7 +20,6 @@ import { markSignInTrip, signInTripStands } from '../../src/store/tabDraft.js';
 import { draftKeyOf, useNotesDraft } from '../../src/store/notesDraft.js';
 import { forgetEvictedSave, rememberEvictedSave } from '../../src/store/evictedSaveMemory.js';
 import { sendForgeFromBar } from '../../src/lib/forgeFromBar.js';
-import { noteVisited } from '../../src/lib/sampleVisit.js';
 import { forgetCreateSave, useCreateSave } from '../../src/components/generate/createSave.js';
 import { clearDraft, writeDraft } from '../../src/lib/pendingSaveDraft.js';
 import { INTENTS, clearPending, readPending, setPending } from '../../src/lib/authIntents.js';
@@ -96,7 +95,6 @@ test('a saved settlement asks nothing', async () => {
 
 describe('what is asked about, and what is not', () => {
   const QUESTION = 'Leave without saving?';
-  const away = async () => { act(() => navigate('gallery')); await waitFor(() => expect(window.location.pathname).toBe('/gallery')); expect(screen.queryByText(QUESTION)).toBeNull(); expect(town()).toBeNull(); };
 
   test('Back while a save is out: should it fail, its copy is offered again, to its owner alone', async () => {
     useStore.setState((s) => ({ draftOrigin: 'account', auth: { ...s.auth, tier: 'free', user: { id: 'u-1' } } }));
@@ -113,9 +111,14 @@ describe('what is asked about, and what is not', () => {
     expect(screen.queryByText('A save was interrupted'), 'never to another account').toBeNull();
   });
 
-  test('a visited sample as its visit forged it goes with no question; with a word written on it, or a part changed, it is asked about', async () => {
-    noteVisited(TOWN);
+  // RE-AIMED 2026-12-25 (SAMPLE WORDS I8): was "a visited sample as its visit forged it goes with no question"; no visit forges on Create any more, so the mark
+  // an older visit left in the tab spares nothing, and every settlement here is asked about alike.
+  test('a settlement forged here is asked about, untouched, with a word written on it, or a part changed; an old visit\'s mark spares nothing', async () => {
+    sessionStorage.setItem('sf:sample-visited', 'an older visit');
     await create();
+    act(() => navigate('gallery'));
+    expect(screen.getByText(QUESTION)).toBeTruthy();
+    fireEvent.keyDown(screen.getByRole('button', { name: 'Discard' }), { key: 'Escape' });
     useNotesDraft.setState({ drafts: { [draftKeyOf(TOWN)]: { dmNotes: 'mine' } } });
     act(() => navigate('gallery'));
     expect(screen.getByText(QUESTION)).toBeTruthy();
@@ -125,8 +128,8 @@ describe('what is asked about, and what is not', () => {
     act(() => navigate('gallery'));
     expect(screen.getByText('Renamed is lost if you leave now.')).toBeTruthy();
     fireEvent.keyDown(screen.getByRole('button', { name: 'Discard' }), { key: 'Escape' });
-    act(() => { useStore.setState({ settlement: { ...TOWN } }); });
-    await away();
+    expect(window.location.pathname).not.toBe('/gallery');
+    sessionStorage.removeItem('sf:sample-visited');
   });
 
   test('a saved settlement after a sign-out from another device is not lost, and nothing is asked', async () => {
