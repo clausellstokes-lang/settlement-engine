@@ -32,7 +32,7 @@ import {
   ACCOUNT_SHARES as W, controlLabel, endQuestion, removeQuestion,
 } from '../../copy/accountShares.js';
 import Button from '../primitives/Button.jsx';
-import { INK, BODY, SP, FS, swatch } from '../theme.js';
+import { INK, BODY, SP, swatch } from '../theme.js'; import { FS } from './accountTheme.js';
 
 /** @typedef {{ id: string, name: string, campaign: boolean, listed: boolean, linked: boolean }} SharedRow */
 /** @typedef {'unlist'|'unlink'} Act */

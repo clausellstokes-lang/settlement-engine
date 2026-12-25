@@ -30,8 +30,8 @@ import { supabase } from '../../lib/supabase.js';
 import { useStore } from '../../store/index.js';
 import Button from '../primitives/Button.jsx';
 import { HALL_BIO_MIN, HALL_BIO_MAX, validateChairBio, HALL_CIVILITY_GUARD } from '../../lib/foundersHall.js';
-import { MUTED, SECOND, SP, FS, serif_ } from '../theme.js';
-import { LINE_FIELD, PART_NAME } from './accountTheme.js';
+import { MUTED, SECOND, SP, serif_ } from '../theme.js';
+import { FS, LINE_FIELD, PART_NAME } from './accountTheme.js';
 
 /** Why a band-failed bio was refused — plainly, without moralizing or echoing. */
 function refusal(reason) {

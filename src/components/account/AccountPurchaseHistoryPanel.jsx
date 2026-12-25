@@ -14,7 +14,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import Section from './AccountSection.jsx';
 import Button from '../primitives/Button.jsx';
-import { INK, BODY, MUTED, SECOND, BORDER, SP, FS, swatch } from '../theme.js';
+import { INK, BODY, MUTED, SECOND, BORDER, SP, swatch } from '../theme.js'; import { FS } from './accountTheme.js';
 
 // The word beside an item that was paid back or is in dispute, in the date's quiet ink (NEW WORDS 13, row 1009).
 const STATUS_WORDS = { refunded: 'Refunded', disputed: 'In dispute', reversed: 'Reversed' };

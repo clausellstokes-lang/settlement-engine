@@ -14,8 +14,8 @@
  */
 import { Suspense, lazy, useEffect, useState } from 'react';
 import { useAccountSurveyorGate } from './useAccountSurveyorGate.js';
-import { INK, BODY, MUTED, GOLD, RED, AMBER, CARD_ALT, SP, R, FS, sans, swatch } from '../theme.js';
-import { BLOT_CLEAR, GHOST_LINE, LINE_FIELD } from './accountTheme.js';
+import { INK, BODY, MUTED, GOLD, RED, AMBER, CARD_ALT, SP, R, sans, swatch } from '../theme.js';
+import { BLOT_CLEAR, FS, GHOST_LINE, LINE_FIELD } from './accountTheme.js';
 import Button from '../primitives/Button.jsx';
 import {
   keyPrefixHint, getByokStatus, setByokKey, clearByokKey, verifyByokKey, probeByokKey,

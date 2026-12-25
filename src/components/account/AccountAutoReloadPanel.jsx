@@ -14,8 +14,8 @@ import { t } from '../../copy/index.js';
 import Button from '../primitives/Button.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
 import { launchControlsShown, purchasesOpen } from '../../lib/launchGate.js';
-import { INK, BODY, MUTED, BORDER, SP, FS, swatch } from '../theme.js';
-import { BLOT_CLEAR, LINE_FIELD } from './accountTheme.js';
+import { INK, BODY, MUTED, BORDER, SP, swatch } from '../theme.js';
+import { BLOT_CLEAR, FS, LINE_FIELD } from './accountTheme.js';
 import { AUTO_RELOAD_DEFAULTS, AUTO_RELOAD_LIMITS } from '../../lib/autoReloadClient.js';
 
 const clampInt = (v, min, max, dflt) => {

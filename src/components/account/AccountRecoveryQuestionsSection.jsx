@@ -23,7 +23,7 @@ import { useStore } from '../../store/index.js';
 import { securityQuestionText } from '../../data/securityQuestions.js';
 import { t } from '../../copy/index.js';
 import Button from '../primitives/Button.jsx';
-import { INK, BODY, MUTED, BORDER, SP, FS, swatch } from '../theme.js';
+import { INK, BODY, MUTED, BORDER, SP, swatch } from '../theme.js'; import { FS } from './accountTheme.js';
 import Section from './AccountSection.jsx';
 import SecurityQuestionsFields from '../auth/SecurityQuestionsFields.jsx';
 

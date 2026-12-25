@@ -75,11 +75,11 @@ export function WizardEmptyState({
   // FIRST 4): no plate of its own. The hero renders `bare` and the merged card keeps its sections and its gold rule
   // with no fill, no border and no padding; the column keeps its width. Every other caller keeps the plate.
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: SP.xl, maxWidth: LANDING_MAX, margin: '0 auto', padding: onPaper ? 0 : `${SP.xl}px 0` }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: SP.xl, maxWidth: onPaper ? 'none' : LANDING_MAX, margin: '0 auto', padding: onPaper ? 0 : `${SP.xl}px 0` }}>
       {merged ? (
         <section
           style={onPaper ? {
-            maxWidth: LANDING_MAX, margin: '0 auto',
+            margin: 0,
             fontFamily: sans,
             textAlign: 'center',
           } : {

@@ -22,8 +22,8 @@ import FounderCreditToggle from './FounderCreditToggle.jsx';
 import FounderChairBio from './FounderChairBio.jsx';
 import PublicAvatar from '../primitives/PublicAvatar.jsx';
 import AccountIdentitySection from './AccountIdentitySection.jsx';
-import { INK, SLATE_DEEP, serif_, SP, FS, swatch } from '../theme.js';
-import { LINE_FIELD, PART_NAME } from './accountTheme.js';
+import { INK, SLATE_DEEP, serif_, SP, swatch } from '../theme.js';
+import { FS, LINE_FIELD, PART_NAME, SHORT_FIELD } from './accountTheme.js';
 import Section from './AccountSection.jsx';
 
 // A role the badge does not know renders NO badge. It used to fall back to the
@@ -84,10 +84,10 @@ export default function AccountProfileSection({
         {/* THE PICTURE IS A CIRCLE (CURES LOOK B 3, unit (62); the chair's order of 11:18 UTC on 2026-12-16): the uploaded
             picture and the letter standing in for it take the shared avatar's own circle (the `square` tile went). */}
 
-        <div style={{ flex: 1 }}>
+        <div style={{ flex: 1, minWidth: 0 }}>
           {/* The two names stand on one page, so each says which it is, and who sees it (NEW WORDS 13, row 953). */}
           <span style={{ ...PART_NAME, display: 'block', marginBottom: SP.xs }}>{t('account.displayName')}</span>
-          <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, marginBottom: SP.xs }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: SP.sm, marginBottom: SP.xs }}>
             {editingName ? (
               <>
                 <input
@@ -96,7 +96,7 @@ export default function AccountProfileSection({
                   onChange={e => setNameInput(e.target.value)}
                   onKeyDown={e => e.key === 'Enter' && handleSaveName()}
                   style={{
-                    ...LINE_FIELD, flex: '1 1 0', minWidth: 0,
+                    ...LINE_FIELD, ...SHORT_FIELD, flex: '1 1 12rem', width: 0, minWidth: 0,
                     fontSize: FS.lg, fontFamily: serif_, fontWeight: 600,
                   }}
                   // eslint-disable-next-line jsx-a11y/no-autofocus -- focus the inline name editor when it opens

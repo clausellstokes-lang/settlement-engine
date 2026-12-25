@@ -16,7 +16,7 @@
  */
 import { useStore } from '../../store/index.js';
 import {
-  INK, SECOND, BODY, BORDER, sans, SP, FS, swatch } from '../theme.js';
+  INK, SECOND, BODY, BORDER, sans, SP, swatch } from '../theme.js'; import { FS } from './accountTheme.js';
 import Section from './AccountSection.jsx';
 import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
 

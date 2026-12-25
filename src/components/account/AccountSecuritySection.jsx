@@ -25,8 +25,8 @@ import useIsMobile from '../../hooks/useIsMobile.js';
 import CaptchaGate from '../perimeter/CaptchaGate.jsx';
 import useHumanCheck, { humanCheckLine } from '../perimeter/useHumanCheck.js';
 import {
-  INK, SECOND, BODY, sans, SP, FS, swatch } from '../theme.js';
-import { BLOT_CLEAR, LINE_FIELD } from './accountTheme.js';
+  INK, SECOND, BODY, sans, SP, swatch } from '../theme.js';
+import { BLOT_CLEAR, FS, LINE_FIELD, SHORT_FIELD } from './accountTheme.js';
 import Section from './AccountSection.jsx';
 import { accountDate } from '../../lib/accountDates.js';
 
@@ -45,7 +45,7 @@ function PasswordField({ label, help, value, onChange, autoComplete }) {
     <div>
       <span id={id} style={{ display: 'block', fontSize: FS['14'], fontWeight: 700, color: SECOND, fontFamily: sans, marginBottom: SP.xs }}>{label}</span>
       <input aria-labelledby={id} type="password" value={value} onChange={e => onChange(e.target.value)} autoComplete={autoComplete}
-        aria-describedby={help ? `${id}-help` : undefined} style={{ ...LINE_FIELD, width: '100%' }} />
+        aria-describedby={help ? `${id}-help` : undefined} style={{ ...LINE_FIELD, ...SHORT_FIELD, width: '100%' }} />
       {help && <p id={`${id}-help`} style={{ margin: `${SP.xs}px 0 0`, fontSize: FS['14'], color: BODY, lineHeight: 1.5 }}>{help}</p>}
     </div>
   );

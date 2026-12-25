@@ -161,7 +161,7 @@ export default function FeedbackWidget() {
             </div>
           )}
 
-          <Button variant="primary" size="md" fullWidth busy={sending} disabled={!canSubmit} onClick={handleSubmit}>
+          <Button variant="primary" size="md" style={{ alignSelf: 'flex-start' }} busy={sending} disabled={!canSubmit} onClick={handleSubmit}>
             {sending ? 'Sending…' : 'Send'}
           </Button>
         </>

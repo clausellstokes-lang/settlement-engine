@@ -28,8 +28,8 @@ import Button from '../primitives/Button.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
 import { purchasesOpen } from '../../lib/launchGate.js';
 import {
-  GOLD_TXT, BODY, SECOND, BORDER, SP, FS, AMBER_DEEP } from '../theme.js';
-import { BLOT_CLEAR, LINE_FIELD, PART_NAME, TINT_GOLD } from './accountTheme.js';
+  GOLD_TXT, BODY, SECOND, BORDER, SP, AMBER_DEEP } from '../theme.js';
+import { BLOT_CLEAR, FS, LINE_FIELD, PART_NAME, SHORT_FIELD, TINT_GOLD } from './accountTheme.js';
 
 /**
  * Referral pitch + the reader's own account ID with copy-to-clipboard.
@@ -188,7 +188,7 @@ export function RedeemBlock({ onNavigatePricing }) {
             autoComplete="off"
             spellCheck={false}
             style={{
-              ...LINE_FIELD, flex: '1 1 180px', minWidth: 180, minHeight: 44,
+              ...LINE_FIELD, ...SHORT_FIELD, flex: '1 1 180px', minWidth: 180, minHeight: 44,
             }}
           />
           <Button

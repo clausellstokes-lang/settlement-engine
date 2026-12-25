@@ -15,7 +15,7 @@
 import { useCallback, useEffect, useId, useState } from 'react';
 import { supabase } from '../../lib/supabase.js';
 import { useStore } from '../../store/index.js';
-import { MUTED, SECOND, SP, FS, swatch } from '../theme.js';
+import { MUTED, SECOND, SP, swatch } from '../theme.js'; import { FS } from './accountTheme.js';
 
 export default function FounderCreditToggle() {
   const isFounder = useStore((s) => s.isFounder?.() ?? false);

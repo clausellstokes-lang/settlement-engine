@@ -110,7 +110,7 @@ function GaugeStation({ value, label, active, onClick, onHover, alone = false })
         // A visitor's one size stands alone, as wide as its words, so its blot never spans the row (unit (36)(g)).
         flex: alone ? '0 0 auto' : (mobile ? '0 0 calc((100% - 2 * 8px) / 3)' : '1 1 0'), minWidth: mobile && !alone ? 0 : 'max-content',
         boxSizing: 'border-box', minHeight: 44,
-        padding: `${SP.xs}px ${SP.sm}px`,
+        padding: `${SP.xs}px ${mobile ? SP.xs / 2 : SP.sm}px`,
         // `backgroundColor` in both states, never `background`: a size that is left would keep the browser's own grey box
         backgroundColor: 'transparent', border: '1px solid transparent',
         cursor: 'pointer',
@@ -135,7 +135,7 @@ function GaugeStation({ value, label, active, onClick, onHover, alone = false })
       <div style={{
         // The station's population band ("20–100") is the figure the reader compares
         // the sizes BY. Chrome, not prose: it is a figure under a label.
-        fontSize: FS['14'], color: 'inherit', marginTop: 1,
+        fontSize: `clamp(12px, 3.7vw, ${FS['14']}px)`, color: 'inherit', marginTop: 1,
         fontVariantNumeric: 'oldstyle-nums', letterSpacing: '0.01em', whiteSpace: 'nowrap',
       }}>
         {popFigure(value)}
@@ -477,7 +477,7 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false, beside = 
           // recap to a quiet subhead. Tier facts stay config-derived
           // (TIER_FACTS/SINGLE_DOSSIER_PRICE) so they can never drift from the cap.
           <>
-            <div style={{ maxWidth: 460, margin: '0 auto', textAlign: 'center' }}>
+            <div style={{ textAlign: 'center' }}>
               <div style={{ fontSize: FS['14'], color: BODY, marginBottom: SP.sm }}>
                 {t('hero.anonCap.spent')}
               </div>
@@ -569,7 +569,7 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false, beside = 
       {/* Not at the day's cap (w9): there the unlock sentence carries the link. */}
       {isAnon && !atCap && (
         <p style={{
-          margin: `${SP.lg}px auto 0`, maxWidth: 480,
+          margin: `${SP.lg}px auto 0`,
           fontSize: FS['14'], color: BODY, lineHeight: 1.5,
         }}>
           {noteBefore}

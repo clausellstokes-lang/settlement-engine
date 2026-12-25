@@ -10,7 +10,7 @@
  */
 import { useEffect, useState } from 'react';
 import { t } from '../../copy/index.js';
-import { INK, BODY, MUTED, BORDER, GOLD, SP, FS, sans, swatch } from '../theme.js';
+import { INK, BODY, MUTED, BORDER, GOLD, SP, sans, swatch } from '../theme.js'; import { FS } from './accountTheme.js';
 import { modelNameOf } from '../../config/pricing.js';
 import { tp } from '../../copy/pricingPage.js';
 import { getUsageEvents, getPriceEstimates, estimateUsd } from '../../lib/surveyorByok.js';

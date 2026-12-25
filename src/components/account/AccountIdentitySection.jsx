@@ -51,8 +51,8 @@ import {
   validateAvatarDimensions, validateAvatarFile,
 } from '../../lib/avatarUpload.js';
 import { AVATAR_RUNGS } from '../../lib/publicIdentity.js';
-import { MUTED, RED, SP, FS, swatch } from '../theme.js';
-import { GHOST_LINE, PART_NAME } from './accountTheme.js';
+import { MUTED, RED, SP, swatch } from '../theme.js';
+import { FS, GHOST_LINE, PART_NAME } from './accountTheme.js';
 
 /**
  * The crop hands back a LOSSLESS PNG square; the rungs are then encoded to WebP

@@ -13,7 +13,7 @@ import { getTierDisplayName } from '../../config/pricing.js';
 import { isConfigured, supabase } from '../../lib/supabase.js';
 import { CREDITS_UNREAD } from '../../store/creditsSlice.js';
 import { t } from '../../copy/index.js';
-import { BODY, MUTED, serif_, SP, FS, swatch, AMBER } from '../theme.js';
+import { BODY, MUTED, serif_, SP, swatch, AMBER } from '../theme.js'; import { FS } from './accountTheme.js';
 import Section from './AccountSection.jsx';
 import Button from '../primitives/Button.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';

@@ -10,8 +10,8 @@ import { t } from '../../copy/index.js';
 import { navigate } from '../../hooks/useRoute.js';
 import { viewToPath } from '../../lib/routes.js';
 import Button from '../primitives/Button.jsx';
-import { BODY, SP, FS, swatch } from '../theme.js';
-import { GHOST_LINE, LINE_FIELD } from './accountTheme.js';
+import { BODY, SP, swatch } from '../theme.js';
+import { FS, GHOST_LINE, LINE_FIELD, SHORT_FIELD } from './accountTheme.js';
 
 const DELETE_PHRASE = 'DELETE';
 
@@ -104,7 +104,7 @@ export default function AccountDeleteAccount({ auth, onSignOut }) {
                 value={deletePhrase}
                 onChange={e => setDeletePhrase(e.target.value)}
                 placeholder={DELETE_PHRASE}
-                style={LINE_FIELD}
+                style={{ ...LINE_FIELD, ...SHORT_FIELD }}
               />
               <div style={{ display: 'flex', gap: SP.sm }}>
                 <Button
