@@ -14,7 +14,7 @@ import { PLACE_PARTS } from '../../domain/changeLog/changeLog.js';
 
 /** The page's own words. */
 export const CHRONICLE_WORDS = Object.freeze({
-  lead: 'Every change to this settlement, newest first. Only you see it.',
+  lead: `Every change to this settlement, newest first. ${OFF_THE_RECORD}.`,
   from: 'From', to: 'to',
   none: 'No changes here.',
   before: 'Changes made before the Chronicle existed are not listed.',
@@ -165,3 +165,4 @@ export function sentenceOf(entry) {
 }
 /** The same as plain words. @param {Pick<Head, 'acts' | 'by'>} entry @returns {string} */
 export const sentenceText = (entry) => sentenceOf(entry).map((p) => (typeof p === 'string' ? p : p.name)).join('');
+import { OFF_THE_RECORD } from '../../copy/offTheRecord.js'; // at the end of the file, so no cited line moves
