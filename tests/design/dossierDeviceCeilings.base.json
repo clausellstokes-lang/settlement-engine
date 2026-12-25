@@ -5,7 +5,7 @@
       "crisis": [0,0,0,0,0,["base","var(--oc-type-uiL)"]],
       "substrate": [0,0,0,0,0,["base"]],
       "plot_hooks": [0,0,0,0,0,["base"]],
-      "institutions": [0,0,0,0,0,["base","var(--oc-type-uiL)","var(--oc-type-uiS)"]],
+      "institutions": [0,0,0,0,0,["base","var(--oc-type-uiL)"]],
       "services": [0,0,0,0,0,["base"]],
       "economics": [0,0,0,0,0,["base"]],
       "resources": [0,0,0,0,0,["base"]],

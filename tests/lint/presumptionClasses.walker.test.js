@@ -31,6 +31,7 @@
  *     rows than its ceiling, or the ceiling rises over the count banked at the base.
  * Every arm is EXECUTED against planted source in memory.
  */
+import { POWER_SAYS_FILES } from './spokenFiles.mjs';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -38,7 +39,7 @@ import { beforeAll, describe, expect, test } from 'vitest';
 
 import {
   BOUND_CLASSES, SPEAKER_CLASSES, VOICE_ROOT, CLASS_DIMS, CLASS_FAMILIES, CLASS_IDS, NAMED_ATOMS, NOT_PAGE, RECORD_FACT_POOLS, REGISTER_REL, ROOTS, STOCK_STATUSES,
-  bankedKeys, classesOf, gateAtomsOfPoolKey, hitsOf, knownDimension, notPage, rowKey, scanAnnex, scanSource, scanTree,
+  bankedKeys, classesOf, gateAtomsOfPoolKey, hitsOf, knownDimension, listFiles, notPage, rowKey, scanAnnex, scanSource, scanTree,
 } from './presumptionClasses.shared.mjs';
 import { VOICES_FILES, unnamedVoicesFiles } from '../../scripts/gen-voices-lines.mjs';
 
@@ -212,6 +213,11 @@ describe('the five arms, planted', () => {
     expect(st(block(['no threat', 'tier: ≥ village']))).toEqual([]);
     expect(st(block(['colour']))).toEqual(['size:colour', 'threat:colour']);
     expect(st(block([], { crisisScoped: true }))).toEqual(['size:none']);
+  });
+  test('what the powers say is left out by name, ten files and no other of their folder (the chair\'s ruling of 2026-12-25)', () => {
+    expect(POWER_SAYS_FILES).toHaveLength(10);
+    const read = listFiles(ROOT).filter((file) => file.startsWith('src/data/powerSays/'));
+    expect(read).toEqual(['src/data/powerSays/index.js']);
   });
   test('the scope is the four roots, less the surfaces that are no town page (by rule, each present in the tree)', () => {
     expect(ROOTS).toEqual(['src/data', 'src/generators', 'src/domain', 'src/components']);
