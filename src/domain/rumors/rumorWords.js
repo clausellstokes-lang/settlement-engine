@@ -203,13 +203,14 @@ export function townRumorWordsOf(settlement) {
 function tell(s, r, said) {
   const facts = rumorFactsOf(s);
   const pick = pickerOf(s, r.id), tellable = tellableIn(s);
+  let toldLine = '';
   /** a line of the pool, from its keyed place on, whose words the town has not yet said @returns {string} */
   const fresh = (/** @type {string} */ pool, /** @type {string} */ what, /** @type {Record<string, string>} */ values, /** @type {number} */ from = -1) => {
     const lines = RUMOR_LINES[pool] || [];
     const at = from >= 0 ? from : Math.floor(rumorDrawOf(facts, `rumors.${what}::${r.id}`) * lines.length);
     for (let k = 0; k < lines.length; k += 1) {
       const line = lines[(at + k) % lines.length], text = tellable(line) ? put(line.text, values) : '';
-      if (text && !said.has(text)) { said.add(text); return text; }
+      if (text && !said.has(text)) { said.add(text); if (what === 'line') toldLine = line.id; return text; }
     }
     return '';
   };
@@ -225,7 +226,7 @@ function tell(s, r, said) {
   const tellers = place ? `teller.${str(place.family)}` : 'teller.none';
   const heard = fresh(place ? 'heard' : 'heard.none', 'heard', { place: place ? houseWhere(str(place.name), s) : '', teller: pick(tellers, 'teller') });
   // THE MAKER'S FOLD
-  const { kind, so } = soOf(r, fill);
+  const { kind, so } = soOf(s, r, fill, toldLine);
   const card = /** @type {{ kind: string, id: string }} */ (r.card);
   const cardName = card.kind === 'person' ? person(card.id) : card.kind === 'power' ? str(card.id)
     : card.kind === 'house' ? institutionDisplayNameShownIn(houseOf(card.id) || str(card.id), s) : capital(good);
@@ -234,14 +235,24 @@ function tell(s, r, said) {
 
 /**
  * WHAT IS SO of a rumour, for the maker alone: its kind in a word or two, and the town's fact. A dead wrong rumor of a matter with a line of its own
- * says what is so of that matter (RUMORS REDESIGN 2; T-6 point 3 (c)). @param {Record<string, any>} r @param {Record<string, string>} fill the right fill
- * @returns {{ kind: string, so: string }}
+ * says what is so of that matter (RUMORS REDESIGN 2; T-6 point 3 (c)). THE WORD READS WHAT WAS SAID: a debt is answered by what its
+ * tie holds beside what the telling says (`rumourEdits.js :: debtTruthOf`), and a trouble said to profit a power that loses by it
+ * is false, not half right. @param {Record<string, unknown>} s @param {Record<string, any>} r @param {Record<string, string>} fill the right fill
+ * @param {string} [line] the telling's id @returns {{ kind: string, so: string }}
  */
-function soOf(r, fill) {
+function soOf(s, r, fill, line = '') {
   const matter = str(r.matter);
+  if (matter === 'debt' && r.kind !== 'false') return truthWordsOf(s, matter, { person: str(r.person), other: str(r.other) }, line) || { kind: '', so: '' };
+  // bad blood is so only where the tie of the two says so: the verdict reads the tie's own kind (`rumourEdits.js`)
+  const between = matter === 'cold-tie' && r.kind !== 'false' ? coldBetweenTwo(/** @type {Record<string, any>[]} */ (Array.isArray(s.relationships) ? s.relationships.filter((t) => rec(t)) : []), str(r.person), str(r.other)) : null;
+  if (between && between !== 'enemies') return { kind: label(r.kind === 'half' ? 'kind.false' : 'kind.half'), so: put(label(r.kind === 'half' ? `so.cold.half.${between}` : `so.cold.${between}`), fill) };
+  if (matter === 'cold-power' && r.kind !== 'false') {
+    const { held, fits } = coldBetweenPowers(s, str(r.power), str(r.kind === 'half' ? r.rightPower : r.otherPower), line);
+    if (held !== 'hostile') return { kind: label(r.kind === 'half' ? (fits ? 'kind.half' : 'kind.false') : fits ? 'kind.true' : 'kind.half'), so: put(label(`so.cold-powers.${r.kind === 'half' ? 'half.' : ''}${held}`), fill) };
+  }
   const pool = r.kind === 'false' ? (label(`so.false.${matter}`) ? `so.false.${matter}` : `so.false.${r.so === 'something' ? 'something' : 'nothing'}`)
     : `so.${r.kind}.${matter.startsWith('crime.') ? 'crime' : matter}`;
-  return { kind: label(`kind.${r.kind}`), so: put(label(pool), fill) };
+  return { kind: label(r.kind === 'half' && matter === 'trouble' ? 'kind.false' : `kind.${r.kind}`), so: put(label(pool), fill) };
 }
 
 /**
@@ -307,8 +318,8 @@ function heardAt(s, id, name) {
  * rumourTruthOf`), so a choice that makes it untrue says so. @param {Record<string, unknown>} s @param {string} matter
  * @param {Record<string, string>} ids @returns {{ kind: string, so: string, card: { tab: string, name: string } } | null}
  */
-function truthWordsOf(s, matter, ids) {
-  const t = rumourTruthOf(/** @type {Record<string, any>} */ (s), matter, ids);
+function truthWordsOf(s, matter, ids, line = '') {
+  const t = rumourTruthOf(/** @type {Record<string, any>} */ (s), matter, ids, line);
   if (!t) return null;
   const facts = rumorFactsOf(s);
   const names = Object.fromEntries(Object.entries(t.names).map(([k, id]) => [k, spokenNameOf(facts.people.get(id))]));
@@ -349,7 +360,8 @@ function layRumourEdits(s, made) {
       return { ...w, telling, heard, kind: '', so: e.truth || '', card };
     }
     if (e.truth) return { ...w, telling, heard, kind: '', so: e.truth }; // the maker's truth of a rumour told as the settlement tells it
-    const truth = e.people && frame ? truthWordsOf(s, matterOfPool(frame.pool), { ...toldIdsOf(r), ...e.people }) : null;
+    // another line of the pool says another thing: what is so is read beside the line that is told
+    const truth = e.people && frame ? truthWordsOf(s, matterOfPool(frame.pool), { ...toldIdsOf(r), ...e.people }, lines[at]?.id) : e.line !== undefined && lines[at] ? soOf(s, r, fillOf(s, r).fill, lines[at].id) : null;
     return { ...w, telling, heard, ...(truth || {}) };
   });
   for (const a of added) {
@@ -359,12 +371,12 @@ function layRumourEdits(s, made) {
     const line = (RUMOR_LINES[a.pool] || [])[a.line ?? -1];
     const telling = a.words || (line ? put(line.text, names(a.people)) : '');
     if (!telling) continue;
-    const truth = a.words ? { kind: '', so: a.truth || '', card: cardOf(namedBesideWords(s, a, a.pool)) } : truthWordsOf(s, matterOfPool(a.pool), a.people || {});
+    const truth = a.words ? { kind: '', so: a.truth || '', card: cardOf(namedBesideWords(s, a, a.pool)) } : truthWordsOf(s, matterOfPool(a.pool), a.people || {}, line?.id);
     if (truth) out.push({ id: a.id, telling, heard, ...truth, ...(a.truth ? { kind: '', so: a.truth } : {}) });
   }
   return out;
 }
-import { rumourEditsOf, rumourTruthOf, toldIdsOf, matterOfPool, OWN_RUMOUR_PREFIX, PERSON_SLOTS, RUMOUR_WORDS_MAX, RUMOUR_TRUTH_MAX } from './rumourEdits.js'; // RUMOURS EDIT 1: at the end, so no cited line moves
+import { coldBetweenPowers, coldBetweenTwo, rumourEditsOf, rumourTruthOf, toldIdsOf, matterOfPool, OWN_RUMOUR_PREFIX, PERSON_SLOTS, RUMOUR_WORDS_MAX, RUMOUR_TRUTH_MAX } from './rumourEdits.js'; // RUMOURS EDIT 1: at the end, so no cited line moves
 import { houseFamilyOf } from '../voices/houseFamily.js';
 
 /**
@@ -504,11 +516,12 @@ export function readyRumoursOf(s, id = '') {
   const facts = rumorFactsOf(s);
   const set = townRumorsOf(s);
   const said = new Set(townRumorWordsOf(s).filter((w) => w.id !== id).map((w) => lineLettersOf(w.telling)));
-  const truthOf = (/** @type {Record<string, any>} */ r, /** @type {Record<string, string>} */ fill) => { const { kind, so } = soOf(r, fill); return kind && so ? `${kind}. ${so}` : ''; };
+  const truthOf = (/** @type {Record<string, any>} */ r, /** @type {Record<string, string>} */ fill, /** @type {string} */ line = '') => { const { kind, so } = soOf(s, r, fill, line); return kind && so ? `${kind}. ${so}` : ''; };
   const own = set.find((r) => r.id === id);
-  const ownTruth = own ? truthOf(own, fillOf(s, own).fill) : '';
+  const ownPool = own ? RUMOR_LINES[rumorFrameOf(s, own)?.pool || ''] || [] : [];
+  const ownTruth = (/** @type {number} */ line) => (own ? truthOf(own, fillOf(s, own).fill, ownPool[line]?.id) : '');
   /** @type {Array<{ words: string, truth: string, line?: number }>} */
-  const out = readyWordsOf(s, id).filter((l) => l.text && !said.has(lineLettersOf(l.text))).map((l) => ({ words: l.text, truth: ownTruth, line: l.line }));
+  const out = readyWordsOf(s, id).filter((l) => l.text && !said.has(lineLettersOf(l.text))).map((l) => ({ words: l.text, truth: ownTruth(l.line), line: l.line }));
   // a matter some rumour of the set tells: every fact of it stands in that rumour
   const tells = (/** @type {Record<string, any>} */ held) => set.some((r) => Object.entries(held).every(([k, v]) => sameJson(/** @type {Record<string, any>} */ (r)[k], v)));
   /** @param {Array<Record<string, any>>} bodies in the order they are to stand @returns {void} */
@@ -520,13 +533,14 @@ export function readyRumoursOf(s, id = '') {
       if (!frame) return null;
       const { fill, told: speaks } = fillOf(s, r);
       const lines = RUMOR_LINES[frame.pool].map((l) => put(l.text, speaks));
-      return lines.some((l) => said.has(lineLettersOf(l))) ? null : { lines, truth: truthOf(r, fill) };
+      return lines.some((l) => said.has(lineLettersOf(l))) ? null : { lines, truths: RUMOR_LINES[frame.pool].map((l) => truthOf(r, fill, l.id)) };
     }).filter((x) => x !== null);
     let left = READY_OF_A_SOURCE;
     const longest = Math.max(0, ...told.map((x) => x.lines.length));
     for (let turn = 0; turn < longest && left > 0; turn += 1) {
-      told.forEach(({ lines, truth }, i) => {
+      told.forEach(({ lines, truths }, i) => {
         const words = lines[(i + turn) % lines.length];
+        const truth = truths[(i + turn) % lines.length];
         if (left <= 0 || turn >= lines.length || !words || !truth || words.length > RUMOUR_WORDS_MAX || truth.length > RUMOUR_TRUTH_MAX || out.some((x) => x.words === words)) return;
         out.push({ words, truth });
         left -= 1;

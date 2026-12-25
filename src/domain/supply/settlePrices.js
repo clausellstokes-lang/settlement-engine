@@ -61,6 +61,8 @@ function goesOnHere(account, town, record, lacking) {
  */
 export function settlePrices(record, quietFood) {
   const town = goodsTownOf(record, quietFood);
+  const months = Number(record.economicState.foodSecurity?.storageMonths);
+  if (months > 0) town.food = { ...town.food, stored: months / 12 }; // what the food record says is laid by; the account asks it under a siege alone
   const account = goodsAccountOf(town);
   const lacks = lacksByHouse(account, town);
   const lacking = (/** @type {string} */ house) => (lacks.get(house) || []).flatMap(({ state, ware }) => (state === 'bought' ? [] : [ware]));

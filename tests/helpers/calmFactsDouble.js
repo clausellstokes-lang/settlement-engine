@@ -25,6 +25,9 @@ export const CALM_FACTS_ADMIT_ALL = Object.freeze({
   famine: Object.freeze({ famine: false, starvingAllowed: false, band: 'secure' }),
   magic: Object.freeze({ functions: true, level: 'medium' }),
   hasInstitution: () => true,
+  goodsByWater: true,
+  severalSmithies: true,
+  severalMills: true,
   warState: 'peace',
   hasOtherNpc: () => true,
   // R2-CODE-A-14 (the chair's ruling (s1)): the pair atom `shared power`; "every presence atom holds".
@@ -103,6 +106,7 @@ export const CALM_FACTS_ADMIT_ALL = Object.freeze({
   prices: Object.freeze({ dear: PRICE_WARE_WORDS, veryDear: PRICE_WARE_WORDS, cheap: PRICE_WARE_WORDS, dearFood: true, dearAny: true, steady: true }),
   growsMoreThanEats: true,
   foodBroughtIn: true,
+  loweredByCrisis: false, // a TROUBLE, read like `danger coming`: no crisis has lowered a calm place
   legitimacyCrisis: true,
   orderForce: Object.freeze(Object.fromEntries(ORDER_FORCE_WORDS.map((k) => [k, true]))),
   tradeAtWork: () => true,

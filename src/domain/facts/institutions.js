@@ -80,6 +80,18 @@ export function hasInstitution(record, kind) {
   return liveInstitutionNames(record).some((n) => !ACCESS_ONLY.test(n) && re.test(n));
 }
 
+/** A house's name that stands for several of its kind: a range ("Blacksmiths (3-10)"), or the plural. */
+const SEVERAL = /\(\d|\b(?:black)?smiths\b|\bsmithies\b|\bforges\b|\bmills\b/i;
+/**
+ * Do several houses of a kind stand here (round 2 of 2026-12-25, road.md class 4)? One house whose name carries a range or the plural, or
+ * two houses. A line that says "the forges" asks this, and never the size of the place.
+ * @param {{ institutions?: unknown } | null | undefined} record @param {'smith' | 'mill'} kind @returns {boolean}
+ */
+export function severalStand(record, kind) {
+  const names = liveInstitutionNames(record).filter((n) => !ACCESS_ONLY.test(n) && INSTITUTION_KIND_PATTERNS[kind].test(n));
+  return names.length > 1 || names.some((n) => SEVERAL.test(n));
+}
+
 /**
  * A GRAIN mill's name, lower-cased (a Mill, Mills (2-5)): a sawmill saws and a maltster malts, and neither grinds flour;
  * an "access to external" row is a neighbour's (TAIL-CLOSE-SRC-4: moved verbatim from `generators/computeActiveChains.js

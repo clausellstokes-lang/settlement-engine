@@ -187,8 +187,31 @@ so.true.cold-tie	{person} and {other} are at odds.
 so.half.cold-tie	{person} is at odds with {other}, not with {wrong}.
 so.true.cold-power	There is bad blood between {power} and {otherPower}.
 so.half.cold-power	The bad blood is between {power} and {rightPower}, not {otherPower}.
+so.cold.rivals	{person} and {other} are rivals.
+so.cold.orders	{person} and {other} are at odds over who gives the orders.
+so.cold.hold	{person} and {other} have a hold on each other.
+so.cold.secret	There is a secret between {person} and {other}.
+so.cold.half.rivals	{person} is a rival of {other}, not of {wrong}.
+so.cold.half.orders	{person} is at odds with {other} over who gives the orders, not with {wrong}.
+so.cold.half.hold	{person} and {other} have a hold on each other. {wrong} has no part in it.
+so.cold.half.secret	There is a secret between {person} and {other}. {wrong} has no part in it.
+so.cold-powers.tense	{power} and {otherPower} are at odds.
+so.cold-powers.competitive	{power} and {otherPower} compete.
+so.cold-powers.half.tense	The trouble is between {power} and {rightPower}, not {otherPower}.
+so.cold-powers.half.competitive	The rivalry is between {power} and {rightPower}, not {otherPower}.
 so.true.debt	{person} owes {other}.
 so.half.debt	It runs the other way: {other} owes {person}.
+so.debt.favour	{person} owes {other} a favour.
+so.debt.favour-not-money	{person} owes {other} a favour. No money is owed.
+so.debt.secret	{other} holds a secret over {person}. There is no debt.
+so.debt.hold	{other} has a hold on {person}. There is no debt.
+so.debt.between	There is a debt: {other} owes {person}.
+so.debt.between-favour	There is a debt: {other} owes {person} a favour.
+so.debt.back-favour	It runs the other way, and it is a favour: {other} owes {person}.
+so.debt.back-secret	There is no debt. {person} holds a secret over {other}.
+so.debt.back-hold	There is no debt. {person} has a hold on {other}.
+so.debt.is-owed	The debt is owed to {person}, by {other}.
+so.debt.is-owed-favour	A favour is owed to {person}, by {other}.
 so.true.bond	{person} and {other} are a pair.
 so.true.want	The powers here want {good}.
 so.false.something	What {target} has to hide is on their card.

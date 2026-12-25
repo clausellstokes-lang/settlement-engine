@@ -1,0 +1,360 @@
+# STATE: people, their ties, wants, secrets, hooks and rumours
+
+Lane lane/slips-people-2026-12-25, cut from lane/join-7-2026-12-25 at ccb8a3b1; that lane is merged in at d64e82af5. The list is people.md beside this file.
+
+## What stands
+
+One place lays each line beside the people it speaks of: src/domain/people/linesThatFit.js. It reads what a person does
+(src/data/people/workOf.js: one work, a post, customers, wares, things made), their years, where they come from and when
+(src/domain/voices/roots.js), whom they are married to (src/domain/voices/bonds.js), what place they hold and whether they rule.
+A line that cannot be true of them gives way to the next line of the same list that can. Nothing is drawn: the people, the ties,
+their kinds, their strengths and every number stand as the seed gives them.
+
+- A birth ends with it (src/generators/generateSettlementPipeline.js).
+- Every page, the print, the exports, the search and "What changes" read a stored settlement through it
+  (withPeopleShown: OutputContainer.jsx, printRecord.js, changeFacts.js, editKit/printedWords.js), so a settlement saved before is
+  said right and its record is not written anew. A reader's copy carries nobody's years, so no line is judged by them there.
+- A line the maker wrote is never touched. A copy told anew by the narrator keeps its own words.
+- Where one work or a post is asked of the two, the row in the list of ties has a second saying (`asks` and `twin` in
+  src/data/npcData.js and src/data/people/widenedTieLines.js), chosen by the row itself, as its neighbours are.
+- A mentor's tie is written the elder first, whichever of the two holds it (src/generators/power/relationshipArchetypes.js).
+- A rumour of a debt is answered by what the tie holds (money, a favour, a secret, another hold) and by what the rumour says
+  (src/domain/rumors/rumourEdits.js, debtTruthOf).
+- A final card says "herself" where the list says "themselves"; a secret, a want and a manner are read as the list has them.
+- The kind of tie is called "Mentor and pupil" on the page, in the compendium and in the search.
+- What was said anew is looked up by its old words or its number in src/data/people/linesSaidBefore.js.
+
+## What is next
+
+Nothing of this list is open. The chair closes the registers and the goldens named under "What is red and why".
+
+## How to run the proof again
+
+- npx vitest run tests/domain/people/linesThatFit.test.js tests/domain/coherence/slipsPeople.test.js
+- The sweep reads births of every size as the Forge button sends them, and one under each crisis, by tests/helpers/slipsPeople.js,
+  which has lists of its own. It is red on ccb8a3b1 for the first list, and on 75b4234d for each of the six classes below.
+- FORGE-AND-PRINT.md beside this file forges the settlements of the list and prints their pages.
+
+## What is red and why
+
+Each red file was laid beside the join lane, first at 148fa09c and then at ba8463c66, test name by test name. What is not named here was red there with the same names.
+
+Tests set to the new truth, each with its reason on the line:
+
+- tests/generators/bar2People2Trade.test.js: a line on contracts, on clients or on a shared training asks one work of the two, so three witnesses moved to other towns.
+- tests/generators/faultsPeople.test.js: a castellan and a watch commander with a seat among the merchants have no shop; the masters of a trade keep the trade's lines.
+- tests/generators/informantNoThievesGuild.test.js: who enforces a public order holds a place in what rules, so one witness moved.
+- tests/generators/tailTiesBatch2.test.js: the captain's file is a line of the criminals, read on another town.
+- tests/domain/bar8DesksEco.test.js: the brewer's secret as it is now said; its declaration stands.
+- tests/generators/bar3PeopleTies.test.js: a trade is taught to one of the same work, so one witness moved.
+- tests/generators/pdfCureMentorElderFirst.test.js: the elder of two is named as the mentor again, which the chair has ruled stays.
+- tests/generators/people/standing.test.js is green again by a cure, not by the test: a tie that the record remembers another way
+  (src/generators/people/tiesFollow.js) keeps the line it says, and what is remembered follows it.
+- tests/lint/presumedThings.shared.mjs: the count of goalSecretRefusals.js, two fewer, since the brewer's line names no taverns.
+- tests/lint/boundCardLinesReaders.walker.test.js: linesThatFit.js is one more reader through the helper it asks for.
+- tests/domain/bar4PeopleKinds.test.js: a teacher's line is written the elder first, so one row says it the other way round and one witness moved.
+- tests/data/contraryTraits.test.js: births ask the one table, and no temper stands beside a flaw it denies.
+- tests/domain/rumors/rumourEdits.test.js: two rivals are rivals, not enemies, so the verdict on their bad blood is "Half right".
+- tests/generators/people/reflexiveSlot.test.js: the want of one who would serve the leaders of a power, as it is now said.
+- tests/lint/personMentionCase.walker.test.js: the "them" of sentence "never charges them for the answer" is classed by hand.
+
+The ledgers docs/census/declarations/npcData.STRESS_ECONOMIC_EFFECTS.json and institutionDescVariants.INSTITUTION_DESC_VARIANTS.json
+hold the reworded lines letter for letter; no declaration in them moved. The compendium (generated) and the search say "Mentor and pupil"; the entry's address stands.
+
+For the chair to close, the lane has not touched them:
+
+- The goldens hold the words of births: generator-golden-master.json, generator-golden-master-lit.json, dossier-prose-manifest-golden.json, the
+  goldenViewModel snapshot, the frozen towns of the sample pages, and the number in tests/property/espionageDormancyFence.test.js. All were
+  red on the join lane. Two sets of births laid side by side, the lane's and the join's, differ in words only (and in the number of the line a tie
+  says, and what the record remembers of that number): no person, tie, kind, strength or figure moved. tests/property/espionageRiderDormancyFence.test.js is green and its number stands.
+- The records of the three samples (src/data/samples) and the home page's village (src/components/home/landingFixture.js) hold the words of
+  the forge before this lane, so tests/data/sampleRecords.test.js is red on it. scripts/sample-records.mjs and
+  scripts/generate-landing-fixture.mjs lay them again at the close. Until then their pages say the right lines through the print's door.
+- supabase/functions/_shared/engineBundle.js is older than the source, as on the join lane: it is built anew where the lanes meet.
+- scripts/lib/writer-dark-register.mjs: the row "proseVariant on relationships" is to be struck. Every page now reads the number of a tie's line
+  through linesThatFit.js. Until it is struck tests/lint/writerReach.walker.test.js stops as it loads.
+- tests/domain/storedTitleHonorific127.test.js: src/domain/people/linesThatFit.js reads `gender` twice (a beard on a woman's card; the title in the culture's words, handed to titleShownIn).
+- tests/lint/factLayers.walker.test.js: one reader more, src/domain/people/linesThatFit.js.
+- tests/lint/domainAnyCastBaseline.test.js: one file more, src/domain/people/linesThatFit.js.
+- tests/lint/tuningRegister.walker.test.js: one named number more, POSTED_AT in src/domain/voices/roots.js, and the numbers of roots.js and bonds.js have one more dependent.
+- tests/lint/presumedThings.register.json and presumedThings.widened.register.json hold nine rows with nothing behind them now. Four are of
+  lines said anew: the go-between of the hamlet (its new words want the row, for the same reason) and three on the brewer's taverns. Five are
+  of lines that stand unchanged and had their declarations already, which the scan counts now that linesThatFit.js reads them: the caravans and
+  coaches told of on the road, the driftwood of the mill, the game sold in the market. One more strip site: the index in linesThatFit.js that
+  says which list a hook stands in; it prints nothing.
+- The generation worker's file is past its ceiling, as on the join lane; the lane adds about one part in a hundred. What the first page loads is no larger.
+
+## The six classes, each closed as a rule
+
+The sweep is tests/domain/coherence/slipsPeople.test.js; the detectors are `classSlipsOf` and `rumourSlipsOf` in tests/helpers/slipsPeople.js.
+
+1. A danger only one person knows of. The class: a line of one person's own (a want, a limit, a secret and what it would cost, a hook, a
+   rumour, a look) tells of a danger to the whole place, or of a disaster of its past, that no page of the place holds. All lines of these
+   lists were read. Members stood in the wants of an errand and of an omen (goalFamilies.js), in one hook of the magic list (npcData.js),
+   in one secret of a famine (stressInstitutionEffects.js), in one of the warden (titleSecretsPresentations.js) and in five rare secrets
+   (rareSecrets.js). The rumours and the ready lines hold none. Closed: each says the person's own danger. A lord's natural child stays as
+   written: a lord rules there, so there were lords before.
+2. A verdict that the tie denies. The class: a line reads "bad blood" out of the mere fact that two are tied. Members stood in the verdict on
+   a rumour of two people, in the one on two powers, and in the voices, where a person speaks ill of a rival. Closed: one reader of what
+   lies between two (`betweenThemOf` in src/domain/voices/personGrounds.js); "True" only for enemies, else "Half right" and what the tie
+   says. The words of the rumour itself stand, since they must not tell a table which rumours are true.
+3. A want for what the person already knows. The class: a want asks who, which, why or how, and the person's own card, tie, post or house
+   may hold the answer. Members stood in the wants about a rival power, another house, those who lead, a patron, an heir, a lender and a
+   cause (goalFamilies.js). Closed at the words: each now wants a thing that no card can hold, so no holder has to be refused. One that
+   sends to the first of the faith is said otherwise where that person is the one who wants it (linesThatFit.js).
+4. News that is no news. The class: a line tells as found out what the same page says openly. Every line of ties, hooks, secrets and
+   rumours with such words was read. One member stood, among the lines of a family. What the others tell as hidden, the page tells as hidden too.
+5. A flaw against the temper. The class: births and the editor asked two tables. Closed: one table, FLAWS_CONTRARY_TO in
+   src/data/people/contraryTraits.js. The flaw stands and the temper yields, every draw is kept, and only the temper and what follows it move.
+   A settlement saved before keeps such a pair: its record does not say whether the forge or the maker put the two words there.
+6. One sentence on many cards. The class: a line is drawn for each card alone. Members stood in a person's roots (roots.js), in the first
+   looks (npcData.js, `NPC_PLOT_HOOKS`) and, more seldom, in a person's place and limit (npcStructure.js, cardPlaceShown.js). Closed: a
+   wording is given out again only when every other true one of its kind is used. Roots have more wordings of each kind. Looks go on to
+   the next of the same manner, first of the same kind of work, then of anybody's. A saved settlement prints its roots and looks so; its
+   places and limits stand as stored, since each is true. The dealings, features, hooks, wants and secrets looked at their neighbours
+   already. The pages of Institutions and Resources repeat no sentence, only marks such as a price or what a siege has stopped.
+
+What was said before these six is looked up in src/data/people/linesSaidBefore.js, so a saved settlement prints the new words.
+
+## For the chair to weigh
+
+A person who sits in two powers may want one of them to beat the other, the one they lead included. Two lines that asked for what such a person
+knows are said anew under 3. The others are left: a divided loyalty is a want a person can have. If the first of a power should never want its fall,
+the place is the POWER wants in src/generators/people/goals.js, marked refused as the charters are, with no draw moved.
+
+## Every number of the list
+
+Cured. In brackets: where.
+
+- 1: a dead wrong rumour of a sweetheart passes over one whose card says they are courting (townRumors.js).
+- 2: a place above them both is spoken of only where the first of the two has somebody above them and neither rules (linesThatFit.js, precedence_rivals 6).
+- 3: a place somebody expected is never one a person was born to, and never expected by one who rules or came lately (the same row).
+- 18, 252, 253: a line that looks back over years needs both to have been here (bothLongHere in linesThatFit.js).
+- 25: the hamlet knows the go-between, and does not say so to a stranger (institutionDescVariants.js).
+- 33, 75, 202: the elder is the mentor (relationshipArchetypes.js, linesThatFit.js). 222: the one who has seen it all before is the elder (elder_counsel 1).
+- 55, 83, 170: "taught everything" asks one work; nobody makes the career of one born to a title; two of one age say another line; the kind is printed "Mentor and pupil" (npcData.js, linesThatFit.js, cardTies.js).
+- 56, 111, 150, 291: a post is taken, offered or wanted only where it is a post and the other could fill it (npcData.js, `asks`).
+- 57: what the two rivals match is favour here (npcData.js).
+- 72: the brewer sells to anyone with a cellar (titleSecretsPresentations.js).
+- 74, 109, 256: the favour was not asked back until this season (npcData.js, old_debt 8).
+- 76: the unwritten rule stands between the two (npcData.js, peer_rivalry).
+- 78, 192, 209, 245: a morning's catch and a debt to boats need a water a boat can go on and fish taken here; else the fishmonger's own line on salt fish stands there (titleSecretsPresentations.js, TITLE_SECRET_INSTEAD).
+- 82: the head of an old family is of an old family here (roots.js). 280: nobody is posted here before they could hold a post (roots.js).
+- 105: three years in a place need three years here (linesThatFit.js).
+- 106, 293, 294: one married into a family has a marriage on the card, and no father's name in common; half-siblings are of one generation and one origin (linesThatFit.js, family_complication).
+- 107: a patron who paid for somebody's start is not the younger (linesThatFit.js, handler_patron).
+- 110: one of a gang casts no vote (npcData.js, voteUnheld).
+- 112, 113: public money is an office's; trade news told is of the person's own power (linesThatFit.js, secrets).
+- 114, 203: a being is met in the sentence itself (goalFamilies.js).
+- 115, 171, 175, 197, 199, 218, 278: a hook asks a trade, an office, a marriage or a shrine of its person (linesThatFit.js, HOOK_ASKS).
+- 117: a trouble said to profit one who loses by it is false (rumorWords.js).
+- 130, 172, 196, 236, 300: the debt's answer reads what the tie holds and what was said (rumourEdits.js). 130 also: "written down everything he has promised", where it was "what he owes" (npcData.js).
+- 149, 157, 198, 223, 258, 261, 262: one work is one trade, not one category (workOf.js; the rows' second sayings).
+- 168, 254: no child to marry, and none to apprentice, is spoken of (npcData.js).
+- 169: a former adventurer, with stories and no old days (titleSecretsPresentations.js).
+- 210: a rower and a boatman are met where a boat can go (rumorLineDeclarations.js); a gatekeeper likewise where there is a gate.
+- 227, 259: a false hand beside a lost finger, a beard on a woman: the next feature (linesThatFit.js).
+- 235: a house whose keeper is of the ring is no wrong house of a rumour (townRumors.js).
+- 257: the precaution is told in two sentences, and a tie names a person by the word the page gives them (npcData.js; withRolesOfTheCulture).
+- 292: a quarrel nobody remembers needs two who are old enough (linesThatFit.js, bitter_history 2).
+- Also seen: "Must deal with the guild" where no guild stands says the traders (linesSaidBefore.js, withoutAGuild).
+
+Left, and why.
+
+- 108: a grown child of a father who bears a younger man's name. Many share a name in such a place, no page says that the two are kin, and
+  no page prints a year. To lift the one's years would move where he comes from and whom he is married to.
+- A rivalry between two of unlike trades keeps its kind and its label ("Professional rivalry"): the kind is drawn. Its lines now
+  speak of favour, friends and good names.
+
+## Every new sentence
+
+{r} is the one the line names first, {s} the other.
+
+src/data/npcData.js, rivals:
+1. Whatever favour {r} wins here, {s} has matched within the season.
+2. {r} and {s} have each been told that the other is the better of the two.
+3. {r} envies {s}'s friends, and {s} would like {r}'s good name.
+4. Being rivals has made both {r} and {s} better, though neither would tell the other.
+5. {s} is thinking of breaking an unwritten rule between them, as {r} already has.
+6. At midsummer something they both want will go to {r} or to {s}.
+7. {s} has been telling people that {r} cannot be relied on. Two of them have repeated it to {r}.
+8. {r} has learned who cast the single vote that settled the last question in {s}'s favour.
+9. {r} has not yet found a way to ask for {s}'s help with something that has nothing to do with their rivalry.
+
+Mentors:
+10. {r} taught {s} most of what {s} knows about people, and how to get the better of {r}.
+11. {s} has agreed to something {r} turned down on principle.
+12. {s} has heard that {r}'s new pupil is being taught things {s} never was.
+13. {s} has begun giving out {r}'s advice as {s}'s own.
+
+Leverage, alliance, respect, debt, family, old quarrels:
+14. {s} has written down everything {r} has promised and left a sealed copy with a third party.
+15. {s} has found out about a precaution that {r} took and meant to keep quiet. It was against {s}.
+16. {r} sends people with hard questions to {s}, and {s} never charges them for the answer.
+17. People who want {r} gone have asked {s} to help them.
+18. {s} once spoke up for {r}, which cost {s} something. {r} was never asked for anything in return until this season.
+19. {s} has now asked {r} to speak up for someone else, as {s} once spoke up for {r}.
+20. {s} has been asked to settle a quarrel in the family, and {r} does not trust the answer {s} will give.
+21. {s} got the house {r} had been promised. {r} has treated {s} as an enemy from that day.
+22. Someone of {s}'s household has asked {r} for work. {r} has not refused.
+
+src/data/people/widenedTieLines.js, a shared calling of two unlike trades:
+23. {r} and {s} know enough of each other's work to speak up for it.
+24. {r} and {s} meet the same kind of trouble in their work, and each asks the other how it was settled last time.
+25. {r} and {s} have never stood in each other's way, and each speaks well of the other to anyone who asks.
+26. {s} was asked about {r}'s work last week and gave an answer that has got back to {r}.
+27. {r} took {s}'s advice this month and has been sorry since.
+28. Someone has asked {r} to speak against {s}, and {r} has not refused.
+
+src/data/people/goalFamilies.js, wants:
+29. Carry a message for a dragon to the person it named, and come back alive.
+30. Collect the tribute a distant dragon demands before it comes for it itself.
+31. Find the thing a dragon once sent them to look for, and tell no one why.
+32. Learn where a dragon's old enemy is hiding, as the dragon told them to.
+33. Keep the mark a dragon once put on them hidden from everyone here.
+34. Finish the errand a dragon gave them and be rid of it.
+35. Serve a great power well enough to earn its protection for life.
+36. Find out why a dragon chose them out of everyone here.
+37. Win a dragon's favour, and use it to change their own fortunes.
+38. Bring a dragon's quarrel to an end without being destroyed by it.
+39. Give a dragon what they once promised it, so it never calls on them again.
+40. Bring a spirit that once helped them the one gift it asked for, and ask for nothing more.
+41. Win back what a spirit took from them.
+42. Gather the last three things a being beyond this world asked for, before the moon turns.
+43. Take one thing a summoning needs from someone who would never sell it.
+44. Complete a summoning, and get what was promised in return.
+45. Gather everything a being beyond this world demands, and then find out what it wants.
+46. Win the cure a being beyond this world promised for someone they love.
+47. Keep the pact they made with a being beyond this world, so it never comes to collect.
+48. Become the one a being beyond this world speaks through, in secret.
+49. Make peace with the ghost in their house, since it cannot be driven out.
+50. Spend an evening with {other} and talk as they used to.
+51. Make sure {other} is not left behind as things change here.
+52. Stay close to {other} however the years change them both.
+53. Be remembered alongside {other}, each to the credit of the other.
+
+src/data/people/titleSecretsPresentations.js and npcData.js, secrets and looks:
+54. Thins the ale with water after it is sold by the barrel and charges for full strength
+55. The buyers would get their ale somewhere else
+56. Sells by the barrel to anyone with a cellar and by the jug to anyone at all.
+57. Owes the boats for a month of fish and has told each one the others were paid first
+58. A former adventurer, loud and friendly, with stories ready for anyone who will listen.
+59. A former adventurer, friendly and full of stories.
+60. Tired, with more work than hours to do it in.
+
+src/data/people/linesSaidBefore.js, where no guild stands:
+61. Runs one of the smaller trading houses here.
+62. Must deal with the traders here on anything that touches prices or wages.
+63. Must keep to the common rules on prices and hands, which the bigger houses mostly wrote.
+64. Must keep the smaller trading houses content.
+
+src/data/institutionDescVariants.js and institutionDescColour.js, the fence of a hamlet:
+65. Stolen property passes through the hamlet without fuss. Everyone knows the go-between, and nobody mentions it to a stranger.
+
+src/domain/relationships/cardTies.js and src/generators/power/settlementNarrative.js, the kind of a tie:
+66. Mentor and pupil
+67. {r} and {s} are teacher and pupil.
+
+src/data/rumors/rumorLines.js (from R1-rumor-lines.tsv), what is so of a debt, for the maker alone:
+68. {person} owes {other} a favour.
+69. {person} owes {other} a favour. No money is owed.
+70. {other} holds a secret over {person}. There is no debt.
+71. {other} has a hold on {person}. There is no debt.
+72. There is a debt: {other} owes {person}.
+73. There is a debt: {other} owes {person} a favour.
+74. It runs the other way, and it is a favour: {other} owes {person}.
+75. There is no debt. {person} holds a secret over {other}.
+76. There is no debt. {person} has a hold on {other}.
+77. The debt is owed to {person}, by {other}.
+78. A favour is owed to {person}, by {other}.
+
+src/data/rumors/rumorLines.js (from R1-rumor-lines.tsv), what is so of two said to be at odds, for the maker alone:
+
+79. {person} and {other} are rivals.
+80. {person} and {other} are at odds over who gives the orders.
+81. {person} and {other} have a hold on each other.
+82. There is a secret between {person} and {other}.
+83. {person} is a rival of {other}, not of {wrong}.
+84. {person} is at odds with {other} over who gives the orders, not with {wrong}.
+85. {person} and {other} have a hold on each other. {wrong} has no part in it.
+86. There is a secret between {person} and {other}. {wrong} has no part in it.
+87. {power} and {otherPower} are at odds.
+88. {power} and {otherPower} compete.
+89. The trouble is between {power} and {rightPower}, not {otherPower}.
+90. The rivalry is between {power} and {rightPower}, not {otherPower}.
+
+src/data/people/goalFamilies.js, wants:
+
+91. Pay the tribute they promised a distant dragon, before it sends for them.
+92. Keep those they love safe from what the omen warns of.
+93. Find out what proof {handler} has, and where it is kept.
+94. Have {power} ready for whatever {rival} may do next.
+95. Find out how many members of {power} are still friendly with {rival}.
+96. Be in the room the next time {power} and {rival} agree on something in private.
+97. Get {rival} to name terms over {issue} in public.
+98. Find out what it would cost to buy {otherHouse}.
+99. Learn what it would take to put new people in charge of {otherHouse}.
+100. Put right what went wrong at {house}, and see that it stays right.
+101. Have {resource} brought in for {house} season after season.
+102. Make {self} useful to one of those who lead {power}.
+103. Learn how to sway {power} when there is something to decide.
+104. Stay at the head of {power} until they choose to step down.
+105. Hand {power} on to somebody other than {below}.
+106. Make sure that someone stronger will protect them if trouble comes.
+107. Bring together those here who believe as they do.
+108. Ask {other} outright what would settle the debt.
+109. Learn what {other} says about them when they are not there.
+
+src/data/people/linesSaidBefore.js, a want of the first of the faith, said of themselves:
+
+110. Bless their own house before the next new moon.
+111. Find an exorcist who can do what they could not.
+112. Read the omen that came to them, and do what it says.
+
+In the file named with each:
+
+113. Each time they measure, something in their own house is drawing in more magic. (src/data/npcData.js, a hook)
+114. {A}'s rivals have started asking {B} questions, since the two are family. (src/data/npcData.js, a tie of family)
+115. Sold off the settlement's emergency stores three months ago and reported them lost to the damp (src/data/stressInstitutionEffects.js)
+116. The damp was real, but the reserves were already gone. One date is missing from the paperwork (src/data/stressInstitutionEffects.js)
+117. The travellers who were robbed on the road are still asking how the raiders got through (src/data/people/titleSecretsPresentations.js)
+118. The last dream was of their own funeral (src/data/rareSecrets.js)
+119. It has begun to call them by name (src/data/rareSecrets.js)
+120. Twice since, it has come to their own door at night (src/data/rareSecrets.js)
+121. Went out alone and killed the thing that used to follow them home at night (src/data/rareSecrets.js)
+122. Pulled three children out of deep water years ago and let another take the credit (src/data/rareSecrets.js)
+
+src/domain/voices/roots.js, where a person comes from; {how} is by road, by the river or by sea, {when} is not long ago or years ago, {why} is as before:
+
+123. From one of the old families here.
+124. Comes of old local stock.
+125. The family was here before most others.
+126. Born into an old family of the place.
+127. From here by birth.
+128. A native of the place.
+129. Born here, and still here.
+130. Has been here since birth.
+131. Not born here, but raised here.
+132. Has been here since childhood.
+133. Came from another place {when}.
+134. Moved here {when}.
+135. Came when the place was founded.
+136. Has been here from the first.
+137. Not born here; came {how} {why}, {when}.
+138. From another place; came {how} {when}, {why}.
+139. Moved here {when} {why}, and came {how}.
+140. There was work to be had here. Came {how} {when}.
+141. Came {how} {when}, looking for work.
+142. Work brought them here {when}, {how}.
+143. Left another place {when} to start again here.
+144. Came {how} {when} to begin again.
+145. Wanted a new start, and came here {how} {when}.
+146. Followed someone here {when}, {how}.
+147. Came {how} {when}, after someone who had come before.
+148. Came here {when} because of someone who had already come.
+149. Was posted here {when}, and came {how}.
+150. Sent here {when} to take up a post.
+151. A posting brought them here {when}, {how}.
+152. Had trouble in another place, and came here {how} {when}.
+153. Came {how} {when}, to get away from trouble elsewhere.
+154. Left somewhere else in a hurry {when}, and came here {how}.

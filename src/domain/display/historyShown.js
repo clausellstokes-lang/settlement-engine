@@ -23,13 +23,14 @@ import { historyDescsBefore } from '../../data/historyDescBefore.js';
 import { eventIdFor } from '../dossier/entityLinks.js';
 import { characterBeside, effectBeside, eventAtItsMoment, eventHookBeside, eventLineBeside, legacyNoteBeside, trialBeside } from './historyBesideItself.js'; import { standsToday } from './standsToday.js';
 import { sidesBeside, tensionHookBeside } from './tensionOfToday.js';
+import { effectOfToday } from './effectsOfToday.js';
 import { isEdited } from '../userEdits.js'; import { isMakersWords } from './makersWords.js'; import { asThePoolsSpell } from './poolSpelling.js';
 
 /** @typedef {Record<string, unknown>} Row */
 
 /** The two plural names, and the name each prints by. @type {Readonly<Record<string, string>>} */
 export const EVENT_NAMES_SHOWN = Object.freeze({ 'The Plague Years': 'The Plague', 'The Heresy Trials': 'The Heresy Trial' });
-const NAMES_RE = /\b(Plague) Years\b|\b(Heresy Trial)s\b/g;
+const NAMES_RE = /\b(Plague) Years\b( are\b)?|\b(Heresy Trial)s\b( are\b)?/g; // with the verb the plural name took, which follows the name to one thing (generators/narrative/siegeCapability.js :: eventVerb)
 
 /** The forged lines in another spelling, each by enough of its words to be that line and no other. */
 /** @type {ReadonlyArray<readonly [RegExp, string]>} */
@@ -49,7 +50,7 @@ const SMALL_NUMBERS = Object.freeze(['', 'one', 'two', 'three', 'four', 'five', 
 
 /** @param {string} line @returns {string} the line spelled as the site spells, an event by its one name */
 function spelled(line) {
-  let out = line.replace(NAMES_RE, (_, plague, trial) => plague || trial);
+  let out = line.replace(NAMES_RE, (_, plague, are, trial, their) => `${plague || trial}${are || their ? ' is' : ''}`);
   for (const [from, to] of SPELLINGS) out = out.replace(from, to);
   return out.replace(/\b(for|lingered) ([1-9]) seasons\b/gi, (_, lead, n) => `${lead} ${SMALL_NUMBERS[Number(n)]} season${n === '1' ? '' : 's'}`);
 }
@@ -187,7 +188,7 @@ function eventShown(event, h, s) {
   const row = turned(event, (line, key) => {
     if (isMakersWords(s, line)) return line;
     const said = spelled(line);
-    if (key === 'lastingEffects') return effectBeside(said, event, standsToday(s));
+    if (key === 'lastingEffects') return effectOfToday(effectBeside(said, event, standsToday(s)), s);
     return key === 'description' ? eventAtItsMoment(eventLineBeside(EVENT_TOLD_AS_PAST[EVENT_SAID_BEFORE[said] || said] || said, event, h), event, standsToday(s)) : said;
   }, (key) => isEdited(/** @type {never} */ (event), key));
   return row.name === event.name ? row : { ...row, id: eventIdFor(/** @type {never} */ (event)) };

@@ -21,7 +21,7 @@ import { crisisOf } from './crisisKind.js';
 import { siegeMotionOf } from './siegeMotion.js'; // BAR4-SAFETY (F2)
 import { storesMonthsOf } from './storesMonths.js';
 import { courtHoldersOf, defenceOf } from './defence.js';
-import { waterOf, waterOfKind } from './water.js';
+import { goodsByWaterOf, waterOf, waterOfKind } from './water.js';
 import { marketOf } from './market.js';
 import { famineOf } from './famine.js';
 import { magicOf } from './magic.js';
@@ -35,7 +35,7 @@ import { rulingBodyOf } from './rulingBody.js';
 import { sovereignOf } from './sovereign.js'; // BAR6-HOUSES (SV1)
 import { migrationOf } from './migration.js';
 import { warStateOf } from './warState.js';
-import { hasInstitution, liveInstitutionNames } from './institutions.js';
+import { hasInstitution, liveInstitutionNames, severalStand } from './institutions.js';
 import { populationBandOf } from './populationBand.js';
 import { rivalPowerOf } from './rivalPower.js';
 import { crisisBodyOf } from './crisisBody.js'; // BIRTH-1 D7 (G18)
@@ -113,6 +113,8 @@ export function factsOf(record, options = {}) {
     get growsMoreThanEats() { return growsMoreThanEatsOf(record); },
     /** some food comes from outside (`foodBroughtIn.js`) */
     get foodBroughtIn() { return foodBroughtInOf(record); },
+    /** a crisis in force has lowered the word for prosperity (`display/prosperityInCrisis.js`) */
+    get loweredByCrisis() { return loweredByCrisisOf(record); },
     /** fact 3: walls / gate / watch / militia / garrison / hospital / healer */
     get defence() { return defenceOf(record); },
     /** the ONE composite (the vocabulary rulings §3): watch ∨ garrison ∨ militia ∨ hired company */
@@ -161,6 +163,11 @@ export function factsOf(record, options = {}) {
     get warState() { return warStateOf(record, options); },
     /** fact 11: a live institution of a kind */
     hasInstitution: (/** @type {string} */ kind) => hasInstitution(record, kind),
+    /** goods come and go by water (`water.js :: goodsByWaterOf`) */
+    get goodsByWater() { return goodsByWaterOf(this.route, this.water.navigable, hasInstitution(record, 'docks')); },
+    /** several smiths' houses, or several mills, stand here (`institutions.js :: severalStand`) */
+    get severalSmithies() { return severalStand(record, 'smith'); },
+    get severalMills() { return severalStand(record, 'mill'); },
     /** R-AE (CENSUS-1f): THE ONE composite sacred house — a temple-kind house (church, cathedral, shrine, chapel, abbey) ∨ a monastery-kind house (monastery, friary), as the roster names them; `temple` stays narrow */
     get sacredHouse() { return hasInstitution(record, 'temple') || hasInstitution(record, 'monastery'); },
     /** CENSUS-4b (the chair's answer 4): a live non-criminal guild on the roster ∨ a guild power (`guild.js`) */
@@ -321,3 +328,4 @@ import { foodProductionOf } from './foodProduction.js'; // CLOSE-7 THE MIRROR (R
 import { nothingLaidByShown, deepReservesShown } from './nothingLaidBy.js';
 export { withSurvivalBand } from './nothingLaidBy.js'; // S-D: re-exported for the guard assessment's purse lines (safetyProfile.js) // SURVEY S-B (S-B-1): at the END, no line above moves
 import { foodBroughtInOf } from './foodBroughtIn.js'; // at the END, no line above moves
+import { loweredByCrisisOf } from '../display/prosperityInCrisis.js'; // at the END, no line above moves

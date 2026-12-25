@@ -27,6 +27,8 @@
  * @enforced-by tests/domain/bar4CorpusEcoKinds.test.js
  */
 
+import { groundsStandingOf } from './groundsStanding.js';
+
 /** Each home food source's ground keys on the resource record (`foodLand.js`'s `hasRes` keys for each source). */
 export const SOURCE_GROUND_KEYS = Object.freeze({
   fish: Object.freeze(['fishing_grounds', 'river_fish']),
@@ -45,11 +47,19 @@ export function leadingSourceSpentOf(record) {
   if (!record || typeof record !== 'object') return undefined;
   const r = /** @type {{ economicState?: { foodSecurity?: { foodRecord?: { foodSources?: unknown } | null } | null } | null, config?: { nearbyResources?: unknown, nearbyResourcesDepleted?: unknown } | null }} */ (record);
   const sources = r.economicState?.foodSecurity?.foodRecord?.foodSources;
-  const keys = Array.isArray(sources) ? /** @type {Record<string, ReadonlyArray<string>>} */ (SOURCE_GROUND_KEYS)[String(sources[0])] : undefined;
+  return Array.isArray(sources) ? sourceSpentOf(r, sources[0]) : false;
+}
+
+/**
+ * The same reading of one source by name: it has grounds among the place's resources, and every one of them is spent.
+ * @param {{ config?: { nearbyResources?: unknown, nearbyResourcesDepleted?: unknown } | null }} r @param {unknown} source @returns {boolean}
+ */
+export function sourceSpentOf(r, source) {
+  const keys = /** @type {Record<string, ReadonlyArray<string>>} */ (SOURCE_GROUND_KEYS)[String(source)];
   if (!keys) return false;
   const config = r.config && typeof r.config === 'object' ? r.config : {};
   const depleted = new Set((Array.isArray(config.nearbyResourcesDepleted) ? config.nearbyResourcesDepleted : []).map(String));
-  const grounds = (Array.isArray(config.nearbyResources) ? config.nearbyResources : []).map(String)
+  const grounds = groundsStandingOf(config).map(String)
     .filter((/** @type {string} */ key) => keys.some((k) => key.includes(k)));
   return grounds.length > 0 && grounds.every((/** @type {string} */ key) => depleted.has(key));
 }

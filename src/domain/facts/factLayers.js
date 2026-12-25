@@ -101,6 +101,9 @@ export const LEAVES = Object.freeze({
   tier: home('tier', 1, ['tier']),
   populationBand: home('populationBand', 1, ['population']),
   hasInstitution: home('hasInstitution', 1, ['institutions'], { call: 'factsCall' }),
+  goodsByWater: home('goodsByWater', 1, ['config', 'institutions']),
+  severalSmithies: home('severalSmithies', 1, ['institutions']),
+  severalMills: home('severalMills', 1, ['institutions']),
   sacredHouse: home('sacredHouse', 1, ['institutions']),
   market: home('market', 1, ['institutions']),
   legalHouse: home('legalHouse', 2, ['availableServices', 'institutions']), // BAR5-THINGS (LAW 4): a house of written law (`legalHouse.js`); layer 2: it reads the services (CLOSE-SWEEP S2)
@@ -144,6 +147,7 @@ export const LEAVES = Object.freeze({
   ownPlots: home('ownPlots', 2, ['economicState', 'institutions']),
   storesMonths: home('storesMonths', 2, ['economicState']),
   foodBroughtIn: home('foodBroughtIn', 2, ['economicState']), // the food record's pounds from outside
+  loweredByCrisis: home('loweredByCrisis', 2, ['economicState', 'config', 'stress', 'stressors', 'activeConditions']), // the two words for prosperity, and the crises in force
   growsMoreThanEats: home('growsMoreThanEats', 2, ['economicState']), // BAR6-DEFDESK (9c.nothing-over): the food record's flag
   imports: home('imports', 2, ['economicState']),
   exports: home('exports', 2, ['economicState']),

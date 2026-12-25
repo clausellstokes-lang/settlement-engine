@@ -12228,7 +12228,7 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
           7,
           8
         ],
-        "readsCount": 5,
+        "readsCount": 6,
         "attach": [],
         "colour": true
       },
@@ -12245,7 +12245,7 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
           2,
           3
         ],
-        "readsCount": 5,
+        "readsCount": 6,
         "attach": [],
         "colour": true
       },
@@ -12274,7 +12274,7 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
           8,
           9
         ],
-        "readsCount": 5,
+        "readsCount": 6,
         "attach": [],
         "colour": true
       },
@@ -12291,7 +12291,7 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
           2,
           3
         ],
-        "readsCount": 5,
+        "readsCount": 6,
         "attach": [],
         "colour": true
       }

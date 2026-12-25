@@ -980,7 +980,7 @@
     },
     {
       "id": "hamlet|Criminal|Fence (word of mouth)#0",
-      "text": "Stolen property passes through the hamlet without fuss. People know the go-between by sight but not by name.",
+      "text": "Stolen property passes through the hamlet without fuss. Everyone knows the go-between, and nobody mentions it to a stranger.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2461,7 +2461,7 @@
       "id": "town|Economy|Customs house#0",
       "text": "Duties are taken here on goods passing through the port or the main roads. Royal or municipal officers run it.",
       "needs": [
-        "institution: docks"
+        "goods by water"
       ],
       "excludes": [],
       "crisis": [],
@@ -2472,7 +2472,7 @@
       "id": "town|Economy|Customs house#1",
       "text": "Levies charged on all trade in and out by road or harbour, collected by officials of crown or town.",
       "needs": [
-        "institution: docks"
+        "goods by water"
       ],
       "excludes": [],
       "crisis": [],

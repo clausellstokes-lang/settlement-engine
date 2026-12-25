@@ -202,7 +202,7 @@ reg('government','food_crisis',
 reg('government','economic_stress',
   { position:  'Holds the seat, and is blamed for everything it can no longer pay for.',
     goal:      'Win the people back with things that cost nothing: fair hearings and quick answers.',
-    constraint:'There is no coin for the repairs and relief that people are asking for.' },
+    constraint:'Cannot pay for all the repairs and relief that people are asking for.' },
   { position:  'Holds an office whose purse shrinks with everyone else\'s.',
     goal:      'Become the one person who signs off on every coin the seat still spends.',
     constraint:'Every office is after the same few coins, so whatever this one gets, another loses.' }
@@ -663,18 +663,24 @@ const CONSTRAINT_ROW_GATES = Object.freeze({
  * @param {string | Readonly<{ text: string }>} line the `T` row's own line, as the row declares it (index 0)
  * @param {Record<string, any>} npc @param {Record<string, any>} settlement @param {ReturnType<typeof factsOf>} facts
  * @param {Readonly<Record<string, (npc: Record<string, any>, settlement: Record<string, any>) => boolean>>} [gates] rows the record refuses
+ * @param {Set<string>} [said] the lines of this field the cards before have: one of them is taken only where every other is
  * @returns {string}
  */
-function pooledLineOf(pools, field, looked, line, npc, settlement, facts, gates = {}) {
+function pooledLineOf(pools, field, looked, line, npc, settlement, facts, gates = {}, said = new Set()) {
   const canonical = /** @type {string} */ (lineText(line));
   const seed = settlement?._seed;
   if (!pools[POSITION_POOL_OF[looked] || looked] || !seed || npc?.id == null || npc.id === '') return canonical;
   const { candidates, notes, slotsOf } = pooledRowsOf(pools, looked, line, npc, settlement, facts, gates);
   if (candidates.length < 2) return canonical;
-  const chosen = /** @type {{ row: Readonly<{ text: string, house?: string }>, at: number }} */ (pickVariantMixed(candidates, `${seed}::npcStructure.${field}::${npc.id}`));
+  /** @typedef {{ row: Readonly<{ text: string, house?: string }>, at: number }} Chosen */
+  const drawn = /** @type {Chosen} */ (pickVariantMixed(candidates, `${seed}::npcStructure.${field}::${npc.id}`));
+  const textOf = (/** @type {Chosen} */ c) => (c.at === 0 ? canonical : String(fillLine(c.row.text, slotsOf(c.row))));
+  const from = candidates.indexOf(drawn);
+  const chosen = /** @type {Chosen} */ (candidates.map((_, k) => candidates[(from + k) % candidates.length]).find((c) => !said.has(textOf(/** @type {Chosen} */ (c)))) ?? drawn);
+  said.add(textOf(chosen));
   if (chosen.at === 0) return canonical;
   for (const n of notes) if (n.lineId === chosen.at) notePresumption(/** @type {any} */ (n));
-  return /** @type {string} */ (fillLine(chosen.row.text, slotsOf(chosen.row)));
+  return textOf(chosen);
 }
 
 /**
@@ -766,6 +772,7 @@ export function enrichNPCsWithStructure(npcs, settlement) {
   const goalsNow = scored.map(({ npc }) => npc?.goal?.short);
   const holder = seatHolderAmong(npcs, settlement); // COHERENCE-POWERS-5 (N1): the seat's row is the holder's, office first
 
+  const said = { position: new Set(), constraint: new Set() }; // a line of either field stands on two cards only where every other true one is used
   let unminted = 0; // item 3: each card's place among the cards the cast was dealt
   return scored.map(({ npc, standing }, idx) => {
     const isHolder = npc === holder;
@@ -797,7 +804,7 @@ export function enrichNPCsWithStructure(npcs, settlement) {
         ? { ...npc.goal, short: lineText(tmpl.goal) }
         : { short: lineText(tmpl.goal), long: lineText(tmpl.goal) }; // CENSUS-1e: a field may become `{ text, … }` (R-C); the record stores the text
     goalsNow[idx] = updatedGoal?.short;
-    const position = pooledLineOf(POSITION_VARIANTS, 'structuralPosition', looked, tmpl.position, npc, settlement, /** @type {ReturnType<typeof factsOf>} */ (facts)); // PEOPLE-1 B1: the row's pool; index 0 is the row's own line
+    const position = pooledLineOf(POSITION_VARIANTS, 'structuralPosition', looked, tmpl.position, npc, settlement, /** @type {ReturnType<typeof factsOf>} */ (facts), {}, said.position); // PEOPLE-1 B1: the row's pool; index 0 is the row's own line
 
     return {
       ...npc,
@@ -805,7 +812,7 @@ export function enrichNPCsWithStructure(npcs, settlement) {
       structuralPosition: isHolder && holderHouseLineOf(npc) ? `${position} ${holderHouseLineOf(npc)}` : positionForStanding(npc, position), // BAR5-POWERS (1c-npc): the low-standing twin maps index 0 alone
       // PEOPLE-1 B1b: the row's constraint pool, keyed apart from the position; the old families' wordings only on a card whose
       // category IS `other` (the chair's (d)): a card that falls to that row keeps index 0
-      activeConstraint:   looked === OTHER_STABLE_DOMINANT && cat !== 'other' ? lineText(tmpl.constraint) : pooledLineOf(CONSTRAINT_VARIANTS, 'activeConstraint', looked, tmpl.constraint, npc, settlement, /** @type {ReturnType<typeof factsOf>} */ (facts), CONSTRAINT_ROW_GATES),
+      activeConstraint:   looked === OTHER_STABLE_DOMINANT && cat !== 'other' ? lineText(tmpl.constraint) : pooledLineOf(CONSTRAINT_VARIANTS, 'activeConstraint', looked, tmpl.constraint, npc, settlement, /** @type {ReturnType<typeof factsOf>} */ (facts), CONSTRAINT_ROW_GATES, said.constraint),
       settlementCondition: condition,
       structuralRank:     standing.standing,
     };
@@ -854,6 +861,7 @@ export function settleConstraintsToRecord(settlement) {
  */
 export function settleCardPlacesToRecord(settlement) {
   const cards = /** @type {any[]} */ (settlement?.npcs || []);
-  const placed = cards.map((c) => { const line = c?.structuralPosition ? cardPlaceShown(c, settlement) : null; return line && line !== c.structuralPosition ? { ...c, structuralPosition: line } : c; });
+  const taken = new Set(cards.map((c) => c?.structuralPosition).filter(Boolean));
+  const placed = cards.map((c) => { const line = c?.structuralPosition ? cardPlaceShown(c, settlement, taken) : null; if (line) taken.add(line); return line && line !== c.structuralPosition ? { ...c, structuralPosition: line } : c; });
   if (placed.some((c, i) => c !== cards[i])) settlement.npcs = placed;
 }

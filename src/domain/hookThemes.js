@@ -360,7 +360,7 @@ const AUTHORED_HOOK_THEMES = Object.freeze(/** @type {ReadonlyArray<readonly [st
   // ── magic (8) ──
   ["They have sealed the results of an experiment that failed in a way that should not be possible.", 'forbidden_knowledge'],
   ['They still cannot answer a question a student asked them three weeks ago.', 'forbidden_knowledge'],
-  ['Each time they measure, something in the settlement is drawing in more magic.', 'looming_threat'],
+  ['Each time they measure, something in their own house is drawing in more magic.', 'looming_threat'],
   ["They've been approached by someone who knows things about their research that were never made public.", 'blackmail'],
   ['A colleague who was declared dead six years ago has written to ask for a meeting.', 'vanished_person'],
   ['Someone got past the ward on their vaults who must have known how it was made.', 'betrayal'],

@@ -5,7 +5,7 @@
  *   lost"; the gloss "are rivals in the same line of work") prints only where the pair shares a trade (one house family,
  *   or one category that is not the catch-all `other`: `npcData.js :: pairSharesTrade`); elsewhere THE DESCRIPTION'S TEXT
  *   TAKES ITS TWIN. THE DRAW IS NOT MOVED: the same index for the same pair, so the tension line beside it still prints;
- *   a line of a shared PAST ("trained together") keeps its text for any pair.
+ *   a line of a shared PAST ("trained together") keeps its text for a pair of one work (2026-12-25; for any pair before).
  * RED AT THE BASE (923f2b159): every refused pair; KEEP pairs green before and after.
  */
 import { beforeAll, describe, expect, it } from 'vitest';
@@ -43,17 +43,20 @@ const KEEP = /** @type {Array<[string, string]>} */ ([
   // now (was r2r-village-54, Genji Luo and Xin Ma)
   // MEASURED ON THE WORDS BASE (the ties lane and the names lanes both moved this witness): the lowest of its family that holds the claim on the merged tree (was r2r-village-148 on the ties lane)
   // RE-AIMED 2026-12-24 (RANKS: the final places re-deal who is tied to whom): the lowest r2r-hamlet that prints it now (was r2r-hamlet-20, Ása and Thorvör)
-  ['r2r-hamlet-64', 'Oighrig Fharranta and Anmchadh bid for the same contracts, and each keeps count of what the other wins.'], // the pair shares a trade
+  // RE-AIMED 2026-12-25 (the line asks one work of the two, not one kind of card): the lowest r2r-village that prints it; no r2r-hamlet of 400 does (was r2r-hamlet-64, a go-between and a fence)
+  ['r2r-village-105', 'Sufyān ibn Bashshār and Jalhama ibn Usāma bid for the same contracts, and each keeps count of what the other wins.'], // the pair shares a trade
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2r-town-15's rivalry lit no longer draws the shared-trade line; the lowest r2r-town whose rival pair draws it
   // is town-95 (95 125 129 144 151 171 of 200)
   // RE-AIMED BY THE NEW KINDS (TIES 3): the lowest r2r-town of 200 that prints it now is town-13 (was r2r-town-95, Lei Tang and Yang Dong)
   // MEASURED ON THE WORDS BASE (the ties lane and the names lanes both moved this witness): the lowest of its family that holds the claim on the merged tree (was r2r-town-13 on the ties lane)
   // RE-AIMED 2026-12-23 (a town one person rules draws no council's tie, `people/ties.js`): the lowest r2r-town of 700 that prints it now (was r2r-town-53, Qulan Bayan and Shirindari of the Ildurgin)
   // RE-KEYED 2026-12-25 (the towns had moved before the pass over every sentence): the lowest r2r-town that prints it (was r2r-town-101)
-  ['r2r-town-14', 'Every client Dunyā al-Ribātiyya wins is one that Amjad al-Humaydī has lost'], // the pair shares a trade
+  // RE-AIMED 2026-12-25 (clients are asked of two of one work): the lowest r2r-town that prints it (was r2r-town-14, a smuggler and a pit boss)
+  ['r2r-town-66', 'Every client Motunrayọ Ajikẹ wins is one that Abọsẹde Alakẹ has lost'], // the pair shares a trade
   // MEASURED ON THE WORDS BASE (the ties lane and the names lanes both moved this witness): the lowest of its family that holds the claim on the merged tree (was r2r-hamlet-33 on the ties lane)
   // RE-KEYED 2026-12-25 (the towns had moved before the pass over every sentence): the lowest r2r-hamlet that prints it (was r2r-hamlet-12)
-  ['r2r-hamlet-20', 'Beni inn snarfari and Thorvör trained together and have competed ever since.'], // a shared past: any pair
+  // RE-AIMED 2026-12-25 (two who trained together do one work): the lowest r2r-hamlet that prints it (was r2r-hamlet-20, a smuggler and a horse-coper)
+  ['r2r-hamlet-283', 'Finna and Hródthjód trained together and have competed ever since.'], // a shared past: two of one work
   // RE-KEYED 2026-12-25 (the towns had moved before the pass over every sentence): the lowest r2r-hamlet that prints it (was r2r-hamlet-4)
   ['r2r-hamlet-1', "Isidor Miroslavov has hired away Egor Tverdislavov's best assistant."], // the draw is not moved: the same index's tension
   // RE-AIMED 2026-12-24 (RANKS: the final places re-deal who is tied to whom): the lowest r2r-hamlet that prints it now (was r2r-hamlet-1, the same two)

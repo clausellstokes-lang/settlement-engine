@@ -1514,7 +1514,7 @@
     },
     {
       "id": "peer_rivalry.desc#2",
-      "text": "Whatever {A} gains, {B} has matched within the season.",
+      "text": "Whatever favour {A} wins here, {B} has matched within the season.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1562,7 +1562,7 @@
     },
     {
       "id": "peer_rivalry.desc#8",
-      "text": "The contest has made both {A} and {B} better, though neither would tell the other.",
+      "text": "Being rivals has made both {A} and {B} better, though neither would tell the other.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1594,7 +1594,7 @@
     },
     {
       "id": "peer_rivalry.tension#2",
-      "text": "{B} is thinking of breaking an unwritten rule of the contest, as {A} already has.",
+      "text": "{B} is thinking of breaking an unwritten rule between them, as {A} already has.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1639,7 +1639,7 @@
     },
     {
       "id": "peer_rivalry.tension#7",
-      "text": "{A} has learned who cast the single vote that gave {B} the last contract.",
+      "text": "{A} has learned who cast the single vote that settled the last question in {B}'s favour.",
       "needs": [
         "ruling body"
       ],
@@ -1660,7 +1660,7 @@
     },
     {
       "id": "peer_rivalry.tension#9",
-      "text": "{A} has not yet found a way to ask for {B}'s help with something outside the contest.",
+      "text": "{A} has not yet found a way to ask for {B}'s help with something that has nothing to do with their rivalry.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1780,7 +1780,7 @@
     },
     {
       "id": "mentor_legacy.tension#3",
-      "text": "{B} has taken on a client {A} turned away on principle.",
+      "text": "{B} has agreed to something {A} turned down on principle.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1788,7 +1788,7 @@
     },
     {
       "id": "mentor_legacy.tension#4",
-      "text": "{B} has heard that {A}'s new apprentice is being taught things {B} never was.",
+      "text": "{B} has heard that {A}'s new pupil is being taught things {B} never was.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1812,7 +1812,7 @@
     },
     {
       "id": "mentor_legacy.tension#7",
-      "text": "{B} has begun teaching {A}'s methods as {B}'s own.",
+      "text": "{B} has begun giving out {A}'s advice as {B}'s own.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2019,7 +2019,7 @@
     },
     {
       "id": "mutual_leverage.tension#7",
-      "text": "{B} has written down what {A} owes and left a sealed copy with a third party.",
+      "text": "{B} has written down everything {A} has promised and left a sealed copy with a third party.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2188,7 +2188,7 @@
     },
     {
       "id": "wary_alliance.tension#2",
-      "text": "{B} has found out about a precaution that {A} took against {B} and meant to keep from {B}.",
+      "text": "{B} has found out about a precaution that {A} took and meant to keep quiet. It was against {B}.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2485,7 +2485,7 @@
     },
     {
       "id": "old_debt.desc#8",
-      "text": "{B} once spoke up for {A}, which cost {B} something. {A} has never been asked for anything in return.",
+      "text": "{B} once spoke up for {A}, which cost {B} something. {A} was never asked for anything in return until this season.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2570,7 +2570,7 @@
     },
     {
       "id": "old_debt.tension#8",
-      "text": "{B} has asked {A} to speak up for someone else, as {B} once spoke up for {A}.",
+      "text": "{B} has now asked {A} to speak up for someone else, as {B} once spoke up for {A}.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2682,7 +2682,7 @@
     },
     {
       "id": "family_complication.tension#3",
-      "text": "{A}'s child wants to marry into {B}'s household. Neither parent has given an answer.",
+      "text": "{B} has been asked to settle a quarrel in the family, and {A} does not trust the answer {B} will give.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2706,7 +2706,7 @@
     },
     {
       "id": "family_complication.tension#6",
-      "text": "{A}'s rivals have learned that {B} is family, and have started asking {B} questions.",
+      "text": "{A}'s rivals have started asking {B} questions, since the two are family.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2853,7 +2853,7 @@
     },
     {
       "id": "bitter_history.tension#6",
-      "text": "{B}'s child has asked to apprentice with {A}. {A} has not refused.",
+      "text": "Someone of {B}'s household has asked {A} for work. {A} has not refused.",
       "needs": [],
       "excludes": [],
       "crisis": [],
