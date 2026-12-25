@@ -1,35 +1,34 @@
-# Pick up here: the twenty-seventh chair's page (08:05 UTC on 2026-12-25)
+# Pick up here: the twenty-seventh chair's page (10:50 UTC on 2026-12-25)
 
 Read `docs/OPERATING_STANDARD.md` on master, then the last entry of `CHAIR-HANDOFF-TWENTY-SEVENTH.md` beside this file. What is private is with the owner and
 is never pushed. The page of the chair before stands at `docs/chair/2026-12-23/twenty-sixth/PICK-UP-HERE.md`.
 
 ## Where everything stands
 
-THE JOINED COPY: `lane/join-7-2026-12-25`, twenty-three lanes at 30028e4d53. Its own page `docs/chair/2026-12-25/join-7/STATE.md` says what clashed, how it was settled,
+THE JOINED COPY: `lane/join-7-2026-12-25`, thirty-one lanes at bc09b96a62. Its own page `docs/chair/2026-12-25/join-7/STATE.md` says what clashed, how it was settled,
 what is red and why. It ends with "JOIN 7 ENDS:".
 The tip the older lanes are cut from: `lane/coherence-2026-12-24` (= `lane/join-6-2026-12-24`, e604dbd5d4). Every lane keeps a page of its own,
 `docs/chair/2026-12-25/<name>/STATE.md`.
 
-| Lane (`-2026-12-25` unless said) | What it does | State at 08:05 UTC |
+| Lane (`-2026-12-25` unless said) | What it does | State at 10:50 UTC |
 |---|---|---|
-| `wide-pages`, `wide-site`, `wide-forms`, `wide-text`, `wide-compendium`, `chair-tests`, `visit-tests`, `guidelines-2026-12-24`, `import-cut-2026-12-24`, `support-pictures`, `site-search`, `cards-true-2026-12-24`, `saved-on-create`, `last-checks`, `tonight`, `account`, `chair-cures`, `leaving-create`, `import-cures` | see AD-1 and AD-2 | ended, read a second time, joined |
-| `what-changes` (7f31791187), `wide-dossier` (46bf1e6360), `chair-late` (6a9f7607f5) | see AD-2 and AD-3 | joined at an older head; the head named here carries the last cures |
-| `economics-true` | Economics names what is sold, what the place has, and what passes through | joined at e9df6d86eb; eight points are cured on it, "ECONOMICS ENDS AGAIN:" |
-| `trait-choices` (059de5319c), `search-words` (b364d04b05), `guide` (d894a2c292), `words-registers` (9419e8243a), `compendium-true` (ae3eaf089e) | see their own pages | ended, not yet joined; the last two after the other wording lanes |
-| `conflict-people` | every open conflict has its people on both sides | runs |
-| `search-ideas` (holds `search-words` and `site-search`) | every search finds other words and related ideas, best answer first; database change 269 | runs |
-| `sample-words` | the machinery for the finished prose of the example settlements, on Create, in the Library and on a shared copy in the Gallery | runs |
-| `power-says` | what every power says of every other, of itself and of the place | runs; its lines come on `power-says-lines` |
-| `words-forge`, `words-pages` | the tests of the last pass over every sentence (`words-6`) | run; the red names of its full run: `reds-after-the-wording/` |
+| `chair-late` (12aae5b55b), `guide` (d894a2c292), `economics-true` (a0859fa4bf) | see AD-4; the style guide set to the site; what Economics names | ended, told to the join, not yet in |
+| `import-cures` | an import taken off is felt by everything downstream; thirteen points of its second reading | runs, "IMPORT CURES END AGAIN:" |
+| `conflict-people` | every open conflict has its people on both sides; eleven points of its second reading | runs, "CONFLICT PEOPLE END AGAIN:" |
+| `search-ideas` (holds `search-words` and `site-search`) | every search finds other words and related ideas, best answer first; database change 269 | runs, "SEARCH IDEAS END AGAIN:" |
+| `sample-words` | the finished prose of the example settlements (H, ended at 162dfa95bb), and "Visit" opens their page in the Gallery (I; database change 270) | runs, "SAMPLE WORDS END AGAIN:" |
+| `power-says` | what every power says of every other, of itself and of the place | stands but for the lines, which come on `power-says-lines` |
+| all the others of AD-1 to AD-3 | see there | ended, read a second time where large, joined |
 
 Waiting for the forge's last change: `lane/dial-5-2026-12-23`, `lane/dial-6-2026-12-23`, `lane/dial-7-2026-12-23`. The release's head (merge request 75, open, a draft):
 `lane/join-2026-11-14`. The checking branch for early runs is the one the chair's environment names.
 
 ## In this order
 
-1. The join's second half: what ends, as it ends, `power-says` with its lines and `search-ideas` late, then the three wording lanes, then `compendium-true` and `guide`.
-   Then one builder for the small things left over (the list is in the chair's private notes and in the STATE of `guide`, "what breaks the guide on the site").
-2. The wording pass is held dry over the joined tree; the style guide is set to the joined site.
+1. The join's end: the six lanes above, `sample-words`, `search-ideas` and `power-says` with its lines last. A second reader over `economics-true` and `import-cures` together,
+   on the joined copy, and one over `sample-words`. Then one builder for the small things left over (the list is in the chair's private notes and in the STATE of `guide`,
+   "what breaks the guide on the site").
+2. The style guide is set to the joined site (the wording pass is held, AD-4, point 3). What the powers say comes before the example settlements are forged again (the owner's order).
 3. The three example settlements and the film's village are forged again on the joined forge, their prose enhanced without changing a fact; the home page's record with them.
 4. Nothing new is built. The server's bundles, the example settlements, the landing fixture, the goldens and the size ceilings are made once; one full run; what it finds is cured.
 5. Every line on money, sign-in, consent and law is read by the chair; the Privacy policy's version is raised once; the three signings, a commit each, last.

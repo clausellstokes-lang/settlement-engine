@@ -83,3 +83,36 @@
 
 5. NEXT: PICK-UP-HERE.md, "In this order".
 
+
+## AD-4 (10:50 UTC, 2026-12-25). Power says each fact once; the wording pass is held over the joined copy; the lines on money and law are read
+
+1. THE JOIN: thirty-one lanes stand in it at bc09b96a62, all but four of the program. Told to it since: `chair-late` at 12aae5b55b, `guide` at d894a2c292, and
+   `economics-true` at a0859fa4bf, its second turn (eight cures, read whole by the chair). It waits for the chair's word on `search-ideas`, `power-says`, `sample-words`
+   (parts H and I together) and on the second turns of `import-cures` and `conflict-people`.
+
+2. THE OWNER'S WISHES since AD-3, on `chair-late`:
+   - The page Power says each fact once. The first three of the ruling power stand in its own row; "Who really runs this town" names a ruler again only where they answer to
+     criminals or belong to another power as well, and each criminal leader stands once, beside the people they control.
+   - The conflicts between the powers stand on Power alone, in a section of their own before "Ties between the powers", worst first, each with a person on both sides.
+     Relationships keeps the neighbours, the ties to other settlements and the ties between people.
+   - What the maker alone sees is said as the clerk would say it ("Off the record", "The clerk's own inference, kept out of the record."), everywhere but in the panel for
+     sharing. "DM notes" and the marks that hide something keep their plain words.
+   - "Jump to" stands beside "Actions" on every page of a settlement, and on a phone the arrow to the top floats at the lower right.
+   - The waiting page is centred on a phone. Every other page was looked at at that size.
+   - Two printed slips cured: a rumour is heard at the priest's, no longer "at the priest"; the sides of a tension open alike.
+   On `sample-words`: "Visit" on Cnocby, Mossgate and Black Crag opens their page in the Gallery; nothing is forged for it (part I runs; database change 270).
+
+3. THE WORDING PASS is held dry over the joined copy (point 2 of "In this order"): every approved sentence stands, or a later wording of it from the lanes. Two were left as they
+   were on purpose: one arrival scene (no "you" there) and one hook (its second sentence would stand twice on a page).
+
+4. MONEY, SIGN-IN, CONSENT AND LAW: every changed line up to bc09b96a62 is read by the chair and holds. At the end only what changed after that head is left to read.
+
+5. RULED BY THE CHAIR, to be struck by the owner at will:
+   - An import taken off never makes a ware pass through that did not pass before: what was made from it stays "made here", short or stopped.
+   - A conflict is grave where the two who stand for it are enemies; a mere strain between them makes it lighter. A conflict whose words, powers or cause the maker chose
+     never ends by itself.
+   - The search's tables of words are read by the search alone and printed nowhere, so the walkers of printed claims leave them out by name. So with what the powers say.
+
+6. FOUND BY THE RUNS: a village whose only watch is its own unpaid rota could print "The guard has not been paid this month". It gets two lines of its own (`conflict-people`).
+
+7. NEXT: PICK-UP-HERE.md, "In this order".
