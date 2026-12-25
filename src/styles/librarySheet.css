@@ -106,7 +106,7 @@
   .sg .lib-words h3 { font-size: 17px; } /* one step under the desk's 18, so that a name of twenty letters keeps its one line beside the picture */
   .sg .lib-acts { flex-flow: row wrap; justify-content: flex-start; margin-top: var(--space-3); }
   .sg .lib-acts__row { display: contents; } /* every press of the line in one row that wraps */
-  .sg .lib-acts__row > .sf-btn, .sg .lib-pair > .sf-btn { min-width: 76px; }
+  .sg .lib-acts__row > .sf-btn, .sg .lib-pair > .sf-btn { min-width: 72px; } /* the desk's own: at 76 a line in "Select" was a pixel wider than a sheet of 320 */
   .sg .lib-pair { gap: var(--space-4); }
 }
 

@@ -38,7 +38,8 @@ async function signedIn(page, path) {
   await page.goto(path);
 }
 async function measured(page) {
-  await page.waitForFunction(() => document.querySelectorAll('[data-blot-hit]').length > 0, null, { timeout: 20_000 });
+  // the page's own presses, not the header's, which stand before the page's part has come
+  await page.waitForFunction(() => document.querySelectorAll('main [data-blot-hit]').length > 0, null, { timeout: 20_000 });
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(1200); // the late sheet and a frame of measuring
 }

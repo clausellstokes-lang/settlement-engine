@@ -132,13 +132,14 @@ test.describe('THE BOX\'S ACTIONS AS LINES (X-2 point 3 (c))', () => {
       await page.goto(`/settlements/${encodeURIComponent(id)}`);
       // RE-AIMED (FIX 2): "Share" left the reading pages (EDIT TABS 6 unit (c), e9741f017d, the owner's standard (viii)). RE-AIMED AGAIN
       // (6cc78bf585, the owner's order of about 15:18 UTC on 2026-12-22): old, with purchases closed the saved page held no line; new, it
-      // holds one, "Hide marks", read below as every line is
+      // holds one, "Hide marks", read below as every line is. AND AGAIN (2026-12-24): "Change settlement" stands first in it, for the page is
+      // the Overview, and a saved page's changes begin there
       await expect(page.locator('aside.lk-dr .lk-dr__actions .lk-act').first()).toBeVisible({ timeout: 30_000 });
       await layHeads(page);
       await page.mouse.move(0, 0);
       const saved = (await read('its saved page')).lines.map((l) => l.words);
       if (PURCHASES_OPEN) expect(saved.length, 'positive control: the saved page draws its actions').toBeGreaterThan(2);
-      else expect(saved, 'the saved page\'s one line while purchases are closed').toEqual(['Hide marks']);
+      else expect(saved, 'the saved page\'s two lines while purchases are closed').toEqual(['Change settlement', 'Hide marks']);
       expect(given, 'no action\'s words are cut').toEqual([]);
       expect(faults).toEqual([]);
     });
@@ -243,9 +244,9 @@ test.describe('THE BOX\'S ACTIONS AS LINES (X-2 point 3 (c))', () => {
     const id = await page.evaluate(() => String(JSON.parse(localStorage.getItem('dnd_settlement_saves') || '[]')[0]?.id ?? ''));
     await page.goto(`/settlements/${encodeURIComponent(id)}`);
     // RE-AIMED (FIX 2): "Share" left the reading pages (EDIT TABS 6 unit (c), e9741f017d, the owner's standard (viii)). RE-AIMED AGAIN
-    // (6cc78bf585): with purchases closed the page holds one line, "Hide marks", which carries no quiet word
+    // (6cc78bf585): with purchases closed the page holds two lines, "Change settlement" (2026-12-24) and "Hide marks", and neither carries a quiet word
     await expect(page.locator('aside.lk-dr .lk-dr__actions .lk-act').first()).toBeVisible({ timeout: 30_000 });
-    if (!PURCHASES_OPEN) await expect(page.locator('aside.lk-dr .lk-dr__actions .lk-act__press')).toHaveText(['Hide marks']);
+    if (!PURCHASES_OPEN) await expect(page.locator('aside.lk-dr .lk-dr__actions .lk-act__press')).toHaveText(['Change settlement', 'Hide marks']);
     await layHeads(page);
     // the box held narrow by a sheet of the case's own (the part re-hands its width as the box changes size), so that the real
     // lines that carry a quiet word cannot hold it
