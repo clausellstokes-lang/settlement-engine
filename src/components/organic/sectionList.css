@@ -39,22 +39,11 @@
    comes back with it (styles/blot.css keeps every press inside the bookmark without one). */
 .lk-sl-list a[aria-current] { color: var(--_ink); font-weight: 700; }
 
-/* R5 · the "Jump to" row: in the flow at the tab's head; it alone docks under the site's header once the head has gone. */
+/* R5 · the row of "Actions" (no list on a small screen: the owner's word of 2026-12-25): in the flow at the tab's head; it alone docks under
+   the site's header once the head has gone. */
 .lk-sl-jump {
   position: sticky; top: var(--lk-sl-dock); z-index: 2; display: flex; align-items: center; box-sizing: border-box;
   height: var(--lk-sl-row); padding: 0 clamp(1rem, 4cqi, 2.5rem); background-color: var(--_ground); border-bottom: 1px solid var(--_hairline);
-}
-.lk-sl-jump__row { display: flex; flex: 1 1 auto; align-items: center; gap: 0.75rem; min-width: 0; }
-.lk-sl-jump__label { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--_ink-secondary); white-space: nowrap; }
-.lk-sl-jump__field { position: relative; flex: 1 1 auto; min-width: 0; }
-.lk-sl-jump__field::after {
-  content: '▴'; position: absolute; right: 0; top: 50%; transform: translateY(-50%); pointer-events: none;
-  font-family: var(--_sans); font-size: var(--lk-t5); color: var(--_ink-secondary);
-}
-.lk-sl-select {
-  appearance: none; -webkit-appearance: none; display: block; width: 100%; box-sizing: border-box; min-height: 2.75rem; margin: 0;
-  padding: 0.4rem 1.4rem 0.4rem 0; border: 0; border-radius: 0; box-shadow: none;
-  background: transparent; font-family: var(--_serif); font-size: 16px; color: var(--_ink); text-overflow: ellipsis;
 }
 
 /* R3 · the desk form, by THE LIST'S OWN CONTAINER. NO MARGIN AND NO COLUMN IS KEPT FOR THE LIST, ON ANY FACE, WITH A LIST OR

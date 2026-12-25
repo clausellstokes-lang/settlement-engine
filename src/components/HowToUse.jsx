@@ -222,7 +222,7 @@ function ReadDossier() {
   return (
     <>
       <p>Saved or not, a settlement opens as its dossier: pages in groups, beginning at <Q>Overview</Q>. Underlined names open the person, institution or power. Your browser’s Back takes you to the page you came from.</p>
-      <p>A bookmark hangs beside every page; on a smaller screen it is a row under the list of pages. <Q>Jump to</Q> lists the parts of a long page, and its first line, <Q>Pages</Q>, takes you back to the list of pages. <Q>Actions</Q> holds what you can do there.</p>
+      <p>A bookmark hangs beside every page. <Q>Jump to</Q> lists the parts of a long page, and its first line, <Q>Pages</Q>, takes you back to the list of pages. <Q>Actions</Q> holds what you can do there. On a smaller screen only <Q>Actions</Q> is shown, under the list of pages.</p>
       <p><Q>Search this dossier</Q> finds a person, an institution or a service. It knows everyday words too: type “pub” and it finds the alehouse.</p>
       <div className="guide-group">
         <SubHead>Choose a page to read</SubHead>

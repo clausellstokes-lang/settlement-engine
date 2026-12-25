@@ -23,8 +23,8 @@
    at the desk), under the row here and in the box beside its links (below); the line's own sheet (actionLine.css) is unchanged. */
 .lk-dr-row__menu .lk-act__press, .lk-dr-row__menu .lk-act__press.sf-btn { font-size: var(--oc-type-uiL); }
 
-/* NARROWER THAN 60rem: THE DOCKED ROW (the list's own row). "Jump to" at its left; at its right one control, "Actions", a word,
-   which unfolds every action beneath the row. With no list the row holds "Actions" alone, at its right. */
+/* NARROWER THAN 60rem: THE DOCKED ROW. At its right one control, "Actions", a word (no list there: the owner's word of 2026-12-25),
+   which unfolds every action beneath the row. */
 .lk-dr-row__more { flex: none; margin-left: auto; }
 .lk-dr-row__ctl {
   list-style: none; cursor: pointer; display: inline-flex; align-items: center; min-width: 2.75rem; min-height: 2.75rem;
