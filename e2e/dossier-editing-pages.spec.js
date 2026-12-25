@@ -180,7 +180,8 @@ for (const width of [390, 1024, 1440]) {
       await expect(page.getByRole('tab', { name: tab, exact: true })).toHaveAttribute('aria-selected', 'true');
       const card = page.locator('[data-lands]').last();
       await expect(card).toBeVisible({ timeout: 15_000 });
-      await page.waitForTimeout(800);
+      // until the page has come to rest: the way there is a glide
+      await page.evaluate(async () => { for (let last = -1, still = 0; still < 6;) { await new Promise((r) => { setTimeout(r, 100); }); still = scrollY === last ? still + 1 : 0; last = scrollY; } });
       const at = await card.evaluate((el) => {
         const row = document.querySelector('.lk-sl-jump')?.getBoundingClientRect(); const head = document.querySelector('header').getBoundingClientRect().bottom;
         return { card: el.getBoundingClientRect().top, clear: Math.max(head, row && row.height ? row.bottom : 0), end: scrollY + innerHeight >= document.documentElement.scrollHeight - 2 };
