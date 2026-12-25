@@ -98,7 +98,7 @@ export const GOODS_AND_SERVICES = Object.freeze(/** @type {const} */ ([
   'Goods and services',
   Object.freeze([
     'What a settlement needs follows its size and its institutions, and what it makes follows its institutions and its land. Its institutions turn one good into another: grain into flour, flour into bread. Where a good runs short, another can stand in for it, and several can add up: a smithy without charcoal burns coal. What is still missing comes in from outside if the trade route allows, and what is left over is sold.',
-    'A crisis can change what there is and what people ask for. An import you take off no longer comes, and an export you take off is no longer sold.',
+    'A crisis can change what there is and what people ask for. An export you take off is no longer sold.',
   ]),
 ]));
 

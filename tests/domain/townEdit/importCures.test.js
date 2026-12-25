@@ -254,7 +254,7 @@ describe('what follows on other pages', () => {
   }, 120_000);
   it('the Compendium and the Guide say it', () => {
     expect(EXPORTS_IMPORTS[1]).toContain('imports are what it lacks and brings in.');
-    expect(GOODS_AND_SERVICES[1][1]).toBe('A crisis can change what there is and what people ask for. An import you take off no longer comes, and an export you take off is no longer sold.');
+    expect(GOODS_AND_SERVICES[1][1]).toBe('A crisis can change what there is and what people ask for. An export you take off is no longer sold.');
     expect(readFileSync('src/components/HowToUse.jsx', 'utf8')).toContain('<p>Take off an import, and what is made from it costs three times as much or is not sold, unless it can be had another way.</p>');
   });
 });

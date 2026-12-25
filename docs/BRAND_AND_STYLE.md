@@ -476,7 +476,7 @@ headings do.
 
 | What | Value | Rule | File |
 |---|---|---|---|
-| Title of the home page | 58 px, 34 px on a phone | `fontSize: isMobile ? FS['34'] : FS['58']` | `src/components/HomeLanding.jsx` |
+| Title of the home page | 58 px, smaller in a low window, 34 px on a phone | `isMobile ? FS['34'] :` `min(${FS['58']}px, 9.5vh)` | `src/components/HomeLanding.jsx` |
 | Heading of a paper on it | 32 to 42 px | `fontSize: isMobile ? FS['26'] : 'calc(2 * var(--sg-text))'` | `src/components/home/LandingBelowFold.jsx` |
 | Its last heading | 44 to 54.6 px | `'max(44px, calc(2.6 * var(--sg-text)))'` | `src/components/home/LandingBelowFold.jsx` |
 
@@ -492,7 +492,7 @@ same page, seen nearer.
 
 | What | Value | Rule | File |
 |---|---|---|---|
-| 1 rem on a dossier page | 16 to 18.7 px, 16 px at 1440 | `:root:has(.lk-dossier-card)` `--dossier-size: clamp(1rem, 0.7859rem + 0.2378vw, 1.1667rem)` | `src/styles/dossierFrame.css` |
+| 1 rem on a dossier page | 16 to 18.7 px, 16 px at 1440 | `:root:has(.page-wash[data-sheet="dossier"])` `--dossier-size: clamp(1rem, 0.7859rem + 0.2378vw, 1.1667rem)` | `src/styles/dossierFrame.css` |
 
 The sizes below are fluid as well, from the first number to the second, and are given at 16 px to 1 rem. So in the widest
 window each is a sixth larger than its second number, and so is every measure of a dossier in this guide.
@@ -962,7 +962,7 @@ another page.
 | Cream over the film | 0.9 of the paper's colour | `.sf-landing-scene-cream` `background-color: rgba(251, 245, 230, 0.9)` | `src/styles/siteLate.css` |
 | Room inside a paper | 32 px above and below, 36 px at the sides | `.sf-home-sheet` `padding: 32px 36px` | `src/styles/siteLate.css` |
 | The line to the next paper | 16 px, 700, 40 px under the text | `.sf-landing-cue` `font-size: 16px; font-weight: 700; margin: 40px auto 0` | `src/styles/siteLate.css` |
-| Its arrow | 20 px, a line 2 px thick | `size={20} strokeWidth={2}` | `src/components/home/ScrollCue.jsx` |
+| Its arrow | 20 px, a line 2 px thick | `width="20" height="20"` `strokeWidth="2"` | `src/components/home/ScrollCue.jsx` |
 | The same line on the opening picture | 40 px over its foot | `.sf-landing-cue--light` `bottom: 40px` | `src/styles/siteLate.css` |
 
 ### The link past the head
