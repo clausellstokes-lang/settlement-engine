@@ -48,7 +48,7 @@ export const PLACE_LINES = Object.freeze([
   said(/\bA guild of shoemakers turning out boots, shoes, and sandals for the townsfolk\b/g, 'A guild of shoemakers turning out boots, shoes, and sandals for the people here'),
   said(/\bthey still adapt\. Some tend gardens in the city, or groves hidden within it\b/g, 'they still adapt. Some tend gardens in cities, or groves hidden within them'),
   // the income, the ties between the powers, the scenes (generators/economy/incomeLineSiblings.js, generators/factionDynamics.js, data/arrivalProse.js, data/narrativeData.js)
-  where(/\bDuties on goods sold in each district, one of the largest sources of public money\./g, 'Duties on goods sold in each district, one of the largest sources of public money.', ['tier: ≥ town'], 'Duties on goods sold in each market square, one of the largest sources of public money.'),
+  where(/\bDuties on goods sold in each district\b/g, 'Duties on goods sold in each district', ['tier: ≥ town'], 'Duties on goods sold in each market square'),
   said(/\bCoal is dug here and sold to other towns, so what it earns depends on the trade route\b/g, 'Coal is dug here and sold elsewhere, so what it earns depends on the trade route'),
   said(/\bknows the streets and the people better\. Those who go into hiding come back\b/g, 'knows the place and its people better. Those who go into hiding come back'),
   said(/\bHerders are showing their animals to townsfolk at the edge of the settlement\b/g, 'Herders are showing their animals to buyers at the edge of the settlement'),

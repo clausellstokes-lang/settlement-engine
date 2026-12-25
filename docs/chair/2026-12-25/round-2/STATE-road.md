@@ -54,7 +54,8 @@ The same holds over the corpus of the golden master: every row that moves is one
 
 ## Lines changed in files of other lanes
 `src/data/houseNameLinesByCulture.js` (the council's notables and the ward heads), `src/data/dailyLife/dawnWork.js` (one line), `src/domain/display/tradeListDisplay.js` and
-`src/domain/facts/needNotBroughtIn.js` (the camels, the reader of the grounds, the toll chain), `src/domain/display/chainNeedShown.js` (one service's name). Merged in: lane/join-7 and lane/r1-wealth.
+`src/domain/facts/needNotBroughtIn.js` (the camels, the reader of the grounds, the toll chain), `src/domain/display/chainNeedShown.js` (one service's name). Merged in: lane/join-7 at be706a27f1 (r1-ties, slips-place and slips-economy with it) and lane/r1-wealth at 1bb1b79ff2.
+Where r1-ties and slips-people met in `src/domain/people/linesThatFit.js`, both are kept: the looks in turn first, then the wants beside the ties.
 
 ## Seen beside, and left for the lanes that hold it
 - What a person's own title says of their work still names the old land: the keeper of a caravanserai with camels in the courtyard, a collier's woods
@@ -142,7 +143,7 @@ In `src/data/placeLines.js` (services, an income, stored arrivals):
 71. Last rites, and a place in one of the grounds here.
 72. Runs the offices and officers of the (size).
 73. The congregations settle feast days and shared observances between them.
-74. Duties on goods sold in each market square, one of the largest sources of public money.
+74. Duties on goods sold in each market square
 75. Hammering from the forge carries (all over the place).
 76. The forge at (the place) is short of iron or charcoal, and quiet (more often than not).
 77. (Forge smoke lies over the whole place,) and the anvil rings all day long.
@@ -189,7 +190,8 @@ In `src/generators/economy/economicState.js`:
 Without the three pins two chunks import each other and the built site does not start; no unit test sees it, `node scripts/boot-smoke.mjs --dist dist` does.
 
 ## What is red, and why
-Read against a copy of the start commit with r1-wealth and join-7 merged in and nothing of this lane. Every test below is red there too.
+Read against a copy of the start commit with r1-wealth (1bb1b79ff2) and join-7 (666032f135) merged in and nothing of this lane. After the last join the sweeps, `tests/domain/coherence`,
+`tests/domain/townEdit`, the spies' fence, types, strict types, lint, build and boot smoke were run again; the long list of older tests was not. Every test below is red there too.
 - The recorded goldens: `generator-golden-master.json` and those that read it (`generatorGoldenMaster`, `pipelinePinnedMode`, `pipelinePinnedChoosers`, `dmLayerGoldenIsolation`,
   `powerEconomyFreshness`, `rosterFinalUnderHeldRoster`, `nameHeldThroughAssembly`, `institutionBudgetPromise`, `x46NpcBand`), `generator-golden-master-lit.json`, the `goldenViewModel` snapshot, the pins of `safetyReaderBytes`, the committed engine bundle
   (`engineBundleReplay`; its rebuild, `npm run build:edge-shared`, belongs to the close), and `dossier-prose-manifest-golden.json`. Not recorded anew.

@@ -75,6 +75,13 @@ describe('the word for the size (class 3)', () => {
       ...r.town.economicState.incomeSources.map((row) => incomeDescShown(r.town, row)), ...chainsOnPage(r.town).map((c) => chainNeedLine(c, r.town))].filter((line) => /\bdistricts?\b|city-wide|city defence|the ward is/i.test(line)).map((line) => `${r.key} | ${line}`));
     expect(others).toEqual([]);
   });
+  it('the duties of the markets name no district in a small place, whether they are among the largest sources or not', () => {
+    const small = read.find((r) => r.town.tier === 'village')?.town, desc = 'Duties on goods sold in each district, one of the largest sources of public money.';
+    const others = ['A', 'B', 'C'].map((source) => ({ source, percentage: 30, desc: '' }));
+    const said = [[], others].map((before) => { const row = { source: 'Market Taxes', percentage: 10, desc }; return incomeDescShown({ ...small, economicState: { ...small.economicState, incomeSources: [...before, row] } }, row); });
+    for (const line of said) { expect(line).toMatch(/goods sold in each market square/); expect(line).not.toMatch(/district/); }
+    expect(said[0]).not.toBe(said[1]);
+  });
 });
 
 describe('the smithies of the arrival are the ones that stand (class 4)', () => {
