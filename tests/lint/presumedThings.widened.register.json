@@ -24071,18 +24071,6 @@
   ],
   "src/domain/dossier/dossierSearchWords.js": [
    [
-    "house: tavern",
-    "after-base: whole-copy-2026-12",
-    "Inns and taverns",
-    "8a0b6b8f4ee31adf"
-   ],
-   [
-    "house: coaching inn",
-    "after-base: whole-copy-2026-12",
-    "Coaching Inn Keeper",
-    "631caa161e772a08"
-   ],
-   [
     "house: academy",
     "after-base: whole-copy-2026-12",
     "Academy of magic",
@@ -24155,12 +24143,6 @@
     "fde6767c00d96f9c"
    ],
    [
-    "resource: hot_springs_mineral",
-    "after-base: whole-copy-2026-12",
-    "Mineral hot springs",
-    "c36fc91d807b3b93"
-   ],
-   [
     "house: masters' exchange",
     "after-base: whole-copy-2026-12",
     "Caravan masters' exchange",
@@ -24201,12 +24183,6 @@
     "after-base: whole-copy-2026-12",
     "Dungeon delving supply district",
     "d71f2b4d9d1ff1a2"
-   ],
-   [
-    "resource: grain_fields",
-    "after-base: whole-copy-2026-12",
-    "Extensive grain fields",
-    "328c19b87ddb4667"
    ],
    [
     "house: common grazing",

@@ -23,7 +23,7 @@ import { generateRepresentatives, onStream } from './people/representatives.js';
 import { dealGoals, refuseWantsBesideSecrets } from './people/goals.js'; // GOALS-2: the want refused beside the secret, a post-pass (twice)
 import { dealRareSecrets } from './people/rareSecrets.js'; // SECRETS-1: the very rare secrets, beside the goals
 import { generateConflicts, genRelNarrative } from './powerGenerator.js';
-import { carryBornQuarrels } from './power/conflicts.js';
+import { carryBornQuarrels, placesForChoice } from './power/conflicts.js';
 import { generateHistory } from './historyGenerator.js';
 import { enrichNpcCoherence, withHallCapture } from './narrativeGenerator.js'; // MERGE-CAR: CENSUS-4 R12's fitFactionRoster retired (the chair's SC-1 ruling: superseded by construction — memberships born by rank)
 import { enrichHistoryCoherence } from './narrative/historyCoherence.js';
@@ -642,7 +642,7 @@ export function regenNPCsPipeline(settlement, handedConfig, options = {}) {
       // pairs take the generator's own twin below (withConflictRelations): every echo names a quarrel the record holds.
       ({ conflicts, drawn: drawnQuarrels } = carryBornQuarrels(
         settlement.conflicts,
-        generateConflicts(settlement.powerStructure?.factions || [], relationships, config, settlement.institutions || [], people, null, null, settlement.powerStructure?.factionRelationships || []),
+        generateConflicts(settlement.powerStructure?.factions || [], relationships, config, settlement.institutions || [], people, null, null, settlement.powerStructure?.factionRelationships || [], placesForChoice(view, people, relationships)),
       ));
       made = { npcs: people, relationships, conflicts, kept: new Set(preserved.map((p) => String(p.id))), redraw: (cards, sources) => tiesOf(cards, { sources }) };
       return made;

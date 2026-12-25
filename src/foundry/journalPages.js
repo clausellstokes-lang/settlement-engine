@@ -277,7 +277,7 @@ function powerPage(vm, houses = [], settlement = vm.raw) {
       // The tension's key in words ("Resource scarcity"), no severity range ("minor / major").
       `- **${esc(tn.label ? tensionNameOf(tn.label) : 'Tension')}**${tn.description ? `: ${esc(houseLabelsInTextShownIn(tn.description, houses, settlement))}` : ''}`)) : null,
     p.conflicts.length ? md('', '## Active conflicts', worstFirst(p.conflicts).map(c =>
-      `- **${esc((c.parties || []).join(' against '))}**${c.intensity ? ` (${esc(c.intensity)})` : ''}${c.issue ? `: ${esc(fullStop(c.issue))}` : ''}${c.stakes ? ` At stake: ${esc(fullStop(c.stakes))}` : ''}`)) : null,
+      `- **${esc((c.parties || []).join(' against '))}**${c.intensity ? ` (${esc(c.intensity)})` : ''}${c.issue ? `: ${esc(fullStop(c.issue))}` : ''}${c.stakes ? ` At stake: ${esc(fullStop(c.stakes))}` : ''}${c.pointPeople ? ` ${esc(c.pointPeople)}` : ''}`)) : null,
     whoRunsLines(vm.dm, settlement),
   );
 }

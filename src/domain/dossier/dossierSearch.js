@@ -19,11 +19,12 @@
  * hold (ties, conflicts, tensions, traditions, hooks, services, worked resources) are read
  * from the same fields their tabs read.
  *
- * RANKING (X-19, kept by X-19b): an exact name, then a name prefix, then a word in the name,
- * then the name containing the query anywhere, then the text containing it. Ties break by
- * prominence (influence, power share, service count, severity, priority), then by the order
- * the tab itself lists them. Results group under their owning tab; the groups run by their
- * best object, and a tie runs in SEARCH_TAB_ORDER (the strip's own tab order, X-25c).
+ * RANKING (X-19, kept by X-19b; the steps since 2026-12-25 in the head of dossierSearchMatch.js): the thing itself, by its
+ * name, its office or its kind, then what the table's own words find, then a text that only mentions the word. Who rules is
+ * read from the record (`seat`, dossierSearchPages.js) and stands first where the words ask for it. A plot hook never stands
+ * before the person, the house or the power it is about. Ties break by prominence (influence, power share, service count,
+ * severity, priority), then by the order the tab itself lists them. Results group under their owning tab; the groups run by
+ * their best object, and a tie runs in SEARCH_TAB_ORDER (the strip's own tab order, X-25c).
  *
  * AUDIENCE (X-19: "no DM secret in a public or player-view result"):
  *   playerView     the whole settlement is projected through `toPublicSafe` before anything
@@ -49,7 +50,6 @@ import { shownTraditionsOf, descriptionSetOf } from '../traditions/shownTraditio
 import { describeTradition } from '../traditions/traditionDescription.js';
 import { compareCodepoint } from '../deterministicSort.js';
 import { cardPowerNames, cardHouseOf } from '../people/cardPowers.js';
-import { searchLetters } from '../../lib/searchLetters.js';
 import { seatPowerOf } from '../seat/governmentRecord.js';
 import { governmentNamesOf } from './governmentNames.js';
 
@@ -63,6 +63,7 @@ import { governmentNamesOf } from './governmentNames.js';
  * @property {string|null} id     the entity-index id, when the family is indexed
  * @property {string[]} names     the strings the object is NAMED by
  * @property {string[]} text      the other strings its card shows the reader
+ * @property {string[]} [kinds]   those of its strings that say WHAT it is: an office, a role, a kind of tie or of feast
  * @property {number} prominence  the tiebreak within one match tier
  * @property {number} order       the order its tab lists it in
  * @property {unknown} raw        the record its tab's component renders
@@ -90,12 +91,11 @@ export function isSearchActive(query) {
  *  tests/ui/dossier.smoke.test.jsx. */
 export const SEARCH_TAB_ORDER = Object.freeze([
   // THE OWNER, 2026-11-01 (ODQ §934.103): Institutions first, then Services, as the strip runs.
-  'plot_hooks', 'institutions', 'services', 'resources', 'power',
-  'npcs', 'relationships', 'traditions', 'history',
+  'overview', 'crisis', 'plot_hooks', 'institutions', 'services', 'economics', 'resources', 'power', 'defense',
+  'npcs', 'relationships', 'traditions', 'history', 'rumors',
 ]);
 
-/** Match tiers, best first. */
-export const MATCH = Object.freeze({ EXACT: 5, PREFIX: 4, WORD: 3, NAME: 2, TEXT: 1, NONE: 0 });
+export { MATCH, foldSearchText, matchScore, wholeWordsTier }; // the one matcher (dossierSearchMatch.js), read through this door
 
 /** @param {unknown} v @returns {Record<string, unknown>|null} */
 function asRecord(v) {
@@ -128,47 +128,6 @@ function textsOf(v) {
  *  @param {unknown} v @returns {string} */
 function tokenWords(v) {
   return asText(v).replace(/[_-]+/g, ' ').trim();
-}
-
-/**
- * The one fold both sides of a match pass through: case, accents and runs of space.
- * @param {unknown} value
- * @returns {string}
- */
-export function foldSearchText(value) {
-  return searchLetters(asText(value).normalize('NFKC'))
-    .normalize('NFKD')
-    .replace(/[̀-ͯ]/g, '')
-    .replace(/\u2019/g, "'") // a printed name's curled mark and the typed one are one (row 336)
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
-/** @param {string} s @returns {string} */
-function escapeRegExp(s) {
-  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
-
-/**
- * How well one object answers a folded query (MATCH tiers). Names outrank text.
- * @param {Pick<SearchObject, 'names'|'text'>} object
- * @param {string} q  an already-folded query
- * @returns {number}
- */
-export function matchScore(object, q) {
-  if (!q) return MATCH.NONE;
-  const wordStart = new RegExp(`(^|[^a-z0-9])${escapeRegExp(q)}`);
-  let best = /** @type {number} */ (MATCH.NONE);
-  for (const name of object.names) {
-    const n = foldSearchText(name);
-    if (!n) continue;
-    if (n === q) return MATCH.EXACT;
-    if (n.startsWith(q)) best = Math.max(best, MATCH.PREFIX);
-    else if (wordStart.test(n)) best = Math.max(best, MATCH.WORD);
-    else if (n.includes(q)) best = Math.max(best, MATCH.NAME);
-  }
-  if (best > MATCH.NONE) return best;
-  return object.text.some((t) => foldSearchText(t).includes(q)) ? MATCH.TEXT : MATCH.NONE;
 }
 
 const INFLUENCE_RANK = Object.freeze({ high: 3, moderate: 2, low: 1 });
@@ -245,8 +204,8 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
   const source = asRecord(settlement);
   if (!source) return { settlement: {}, objects: [] };
   // THE PLAYER GATE: the projection is the payload a player view is served, so nothing the
-  // projection strips can be found, and nothing found can carry it into a rendered card.
-  const view = playerView ? toPublicSafe(source) : source;
+  // projection strips can be found, and nothing found can carry it into a card. A shared page is HANDED that payload, veiled: it is searched as it is.
+  const view = playerView && viewer.publicDossier !== true ? toPublicSafe(source) : source;
   const index = buildDossierEntityIndex(view);
   // An event's index id: the entry that wraps this very record (an authored id), else the
   // name key the index gives a generated, id-less event.
@@ -255,12 +214,14 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
   const eventId = (evt) => eventIds.get(evt) ?? index.resolve(eventNameKey(evt))?.id ?? null;
   /** @type {SearchObject[]} */
   const objects = [];
-  /** @param {Omit<SearchObject, 'order'|'names'|'text'> & { names: unknown[], text: unknown[] }} o */
+  /** @param {Omit<SearchObject, 'order'|'names'|'text'|'kinds'> & { names: unknown[], text: unknown[], kinds?: unknown[] }} o */
   const push = (o) => {
+    const text = o.text.flatMap(textsOf); const kinds = (o.kinds || []).map(asText).filter(Boolean);
     objects.push({
       ...o,
       names: o.names.map(asText).filter(Boolean),
-      text: o.text.flatMap(textsOf),
+      text: [...text, ...kinds.filter((k) => !text.includes(k))], // a kind is a string of the thing's own, so it is of its text too
+      kinds,
       order: objects.length,
     });
   };
@@ -283,7 +244,8 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
         ...traits.map((t) => (t ? t.value : '')),
         ...(dmFieldsSearchable ? [npc.activeConstraint, asRecord(npcGoalShownOf(view, npc).goal)?.short, npcGoalShownOf(view, npc).goal] : []), // FAITH-CURE D-3b
       ],
-      prominence: rankOf(INFLUENCE_RANK, npc.influence) * 1000 + asNumber(npc.power),
+      kinds: [npc.title, officeAsHeld(npc), npc.role],
+      prominence: dmFieldsSearchable ? rankOf(INFLUENCE_RANK, npc.influence) * 1000 + asNumber(npc.power) : 0, // no page prints either to a reader, so their order tells neither
       raw: card, meta: npc === card ? {} : { shown: npc },
     });
   });
@@ -310,6 +272,7 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
       type: 'institution', key: `institution:${entry.id}:${objects.length}`, tab: entry.tab, id: entry.id,
       names: [nameMarkPrinted(houseNameShownIn(inst, /** @type {never} */ (source))), institutionDisplayName(inst), inst.name, ...earlierPrintedNames(asText(inst.name))], // SOUTH ASIAN BUILD 2, U1b (3) (N-6): the name as printed first
       text: [tokenWords(inst.category), inst.desc, ...services.flatMap((s) => [institutionDisplayName(s.name), s.desc])], // a service's own name, no house's (NAMES BUILD 5)
+      kinds: [tokenWords(inst.category)],
       prominence: isLiveInstitution(inst) ? services.length : -1,
       raw: inst, meta: {},
     });
@@ -321,6 +284,7 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
     const name = row ? asText(row.name) : asText(svc);
     if (!name) continue;
     push({
+
       type: 'service', key: `service:${category}:${i}`, tab: 'services', id: null,
       names: [institutionDisplayName(name), name], // a service's own name, no house's (NAMES BUILD 5)
       text: row ? [row.desc, houseNameShownIn(row.institution, /** @type {never} */ (source)), institutionDisplayName(row.institution)] : [], // the host house, its name as printed first (NAMES BUILD 5, unit 2)
@@ -338,7 +302,8 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
       type: 'faction', key: `faction:${entry.id}:${objects.length}`, tab: entry.tab, id: entry.id,
       names: [entry.currentName, ...asList(/** @type {{ printedNames?: unknown }} */ (entry).printedNames).map(asText)], // the power in the seat answers to its government's name too (GOVERNMENT ONE 6)
       text: [faction.desc, faction.crisisNote, tokenWords(dmFieldsSearchable || !isVeiledPower(faction) ? faction.category : null), baseNameTwinOf(entry.currentName)], // AR-4 (A''): a reader's index carries no category word for a power the veil classes as veiled; BIRTHS 1 (e): a base power's other name (baseNameTwinOf, at the end)
-      prominence: asNumber(faction.power),
+      kinds: [tokenWords(dmFieldsSearchable || !isVeiledPower(faction) ? faction.category : null)],
+      prominence: dmFieldsSearchable ? asNumber(faction.power) : 0,
       raw: faction, meta: {},
     });
   });
@@ -350,6 +315,7 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
       type: 'neighbour', key: `neighbour:${id || objects.length}`, tab: 'relationships', id,
       names: [row.neighbourName, row.name],
       text: [tokenWords(row.relationshipType), row.description, row.summary],
+      kinds: [tokenWords(row.relationshipType)],
       prominence: 0,
       raw: row, meta: {},
     });
@@ -365,6 +331,7 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
       type: 'tie', key: `tie:${i}`, tab: 'relationships', id: null,
       names: [rel.npc1Name, rel.npc2Name],
       text: [rel.typeName || tokenWords(rel.type), rel.description, rel.tension, ...[[rel.from, rel.npc1Name, rel.npc1Role], [rel.to, rel.npc2Name, rel.npc2Role]].flatMap(([id, name, role]) => { const shown = copiedRoleAsHeld(titled, { id, name }, role); return titledAs(titled, id, name) ? [shown] : [shown, role]; })], // 127-35 (5): printed, and stored
+      kinds: [rel.typeName || tokenWords(rel.type)],
       prominence: 0,
       raw: rel, meta: { tieType: asText(rel.type) },
     });
@@ -374,7 +341,7 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
     if (!conflict) return;
     push({
       type: 'conflict', key: `conflict:${i}`, tab: 'relationships', id: null,
-      names: asList(conflict.parties),
+      names: [...asList(conflict.parties), ...(pointLineOf(view, conflict, { reader: !dmFieldsSearchable })?.sides.map((side) => side.name) ?? [])], // and by who stands for each power, as its entry prints them for this reader
       text: [conflict.issue, conflict.stakes, conflict.issue ? '' : conflict.desc],
       prominence: rankOf(INTENSITY_RANK, conflict.intensity),
       raw: conflict, meta: {},
@@ -388,7 +355,7 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
     if (!evt) return;
     push({
       type: 'event', key: `event:${i}`, tab: 'history', id: eventId(evt),
-      names: [evt.name, tokenWords(evt.type)],
+      names: [evt.name, dmFieldsSearchable ? tokenWords(evt.type) : null], // the stored kind is printed nowhere: a reader's page is not searched by it
       text: [evt.description, ...asList(evt.lastingEffects)],
       prominence: severityRank(evt.severity),
       raw: evt, meta: {},
@@ -399,7 +366,7 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
     if (!tension) return;
     push({
       type: 'tension', key: `tension:${i}`, tab: 'history', id: null,
-      names: [tensionNameOf(tension.type), tokenWords(tension.type)],
+      names: [tensionNameOf(tension.type), dmFieldsSearchable ? tokenWords(tension.type) : null],
       text: [tension.description],
       prominence: 0,
       raw: tension, meta: {},
@@ -415,7 +382,8 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
       type: 'tradition', key: `tradition:${asText(rec.id) || i}:${i}`, tab: 'traditions', id: null,
       names: [rec.name],
       text: found.shared ? [rec.chip, description]
-        : [tokenWords(motif.element), tokenWords(motif.act), asRecord(rec.expression)?.epithet, description],
+        : [tokenWords(motif.element), tokenWords(motif.act), found.preview && !rec.custom ? null : asRecord(rec.expression)?.epithet, description], // the epithet where the page prints it (traditionsView.js)
+      kinds: found.shared ? [rec.chip] : [tokenWords(motif.act), tokenWords(motif.element)],
       prominence: 0,
       raw: rec, meta: { preview: found.preview, description, calendarLine: found.calendarLine },
     });
@@ -456,6 +424,11 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
   pushChains('unexploited', exploitation.unexploited);
   pushChains('partial', exploitation.partiallyExploited);
   pushChains('full', exploitation.fullyExploited);
+
+  // THE OTHER PAGES (S2, S4 of 2026-12-25): who rules, the goods of the trade lists, what defends the settlement, the crisis
+  // and the rumours, each as its own page prints it for this reader (dossierSearchPages.js): read off the very record the page is
+  // handed, by the page's own functions told that a reader reads, and never off a second projection of it, which would answer otherwise.
+  for (const thing of thingsOnPages(source, viewer)) push(thing);
 
   // THE SHIPPED PROSE (STYLE-RULINGS-2 B10(a), SW-B7b item 3) — PLAYER VIEW ONLY. The blocks the
   // owner's save composed as text (`publicProse`), one object per shipped site keyed by its
@@ -552,6 +525,9 @@ function printedProseOf(shipped) {
  * owning tab, the groups by their best object then SEARCH_TAB_ORDER, the objects by match tier then
  * prominence then the tab's own order.
  *
+ * THE READINGS (dossierSearchMatch.js :: readingsOf): the words as typed first; a question's own words are taken off only
+ * where the reading before found no thing by its name, its office or its kind; and the words one by one come last.
+ *
  * @param {SearchEnumeration} enumeration
  * @param {unknown} query
  * @param {{ tabs?: ReadonlyArray<string>|null }} [options]  the tab ids the viewer has; a
@@ -562,14 +538,36 @@ export function rankDossierObjects(enumeration, query, options = {}) {
   if (!isSearchActive(query)) return { total: 0, groups: [] };
   const q = foldSearchText(query);
   const allowed = Array.isArray(options.tabs) ? new Set(options.tabs) : null;
-  const typed = searchQueryTwins(q); // SEARCH 1 (W4): the query, and the query in its other spelling, matched alike
-  const ownWords = [...new Set(typed.flatMap(searchOwnWordsFor))]; // SEARCH 1 (W2): the own words of every group the query names
+  const objects = allowed ? enumeration.objects.filter((o) => allowed.has(o.tab)) : enumeration.objects;
+  const placeWords = new Set(wordsOfQuery(foldSearchText(enumeration.settlement?.name)).flatMap((w) => [w, `${w}'s`, `${w}s`]));
+  const seat = objects.find((o) => o.type === 'seat') || null;
+  const reading = readingsOf(q, placeWords);
+  /** @type {Map<SearchObject, number>} */
+  const scores = new Map();
+  let thing = false; // whether a thing was found by its name, its office or its kind
+  const keep = (/** @type {SearchObject} */ object, /** @type {number} */ score) => {
+    if (score > (scores.get(object) || 0)) scores.set(object, score);
+    if (score >= MATCH.NAME && object.type !== 'hook') thing = true;
+  };
+  if (seat && asksForTheSeat(q, placeWords)) for (const object of objects) keep(object, seatScore(object, seat));
+  for (let i = 0; i < reading.phrases.length && !(thing && i > 0); i += 1) {
+    const unit = unitOf(reading.phrases[i], [], i > 0 && reading.asked);
+    for (const object of objects) keep(object, unitScore(object, unit));
+  }
+  if (!thing && reading.words.length > 1) {
+    const holder = seat ? foldSearchText(seat.meta.holder) : '';
+    const units = reading.words.slice(0, 6).map((word) => unitOf(word, holder && asksForTheSeat(word, placeWords) ? [holder] : []));
+    for (const object of objects) {
+      let least = /** @type {number} */ (STEP.OWN);
+      for (const unit of units) { least = Math.min(least, unitScore(object, unit)); if (least === MATCH.NONE) break; }
+      keep(object, least);
+    }
+  }
+  holdHooksBack(scores);
   /** @type {Map<string, SearchHit[]>} */
   const byTab = new Map();
-  for (const object of enumeration.objects) {
-    if (allowed && !allowed.has(object.tab)) continue;
-    const direct = Math.max(...typed.map((t) => matchScore(object, t)));
-    const score = direct !== MATCH.NONE ? direct : ownWordScore(object, ownWords); // what the typed word finds keeps its place
+  for (const object of objects) {
+    const score = scores.get(object) || MATCH.NONE;
     if (score === MATCH.NONE) continue;
     const list = byTab.get(object.tab) || [];
     list.push({ ...object, score });
@@ -605,33 +603,43 @@ import { isVeiledPower } from '../people/cardVeil.js'; // AR-4 (A''); at the end
 import { npcGoalShownOf } from '../display/npcInteriorityRead.js'; // FAITH-CURE D-3b: a saved town's crossed goal half withheld; at the end, so no cited line moves
 /** FAITH-CURE D-3b: the goal halves the door withholds on this card (the index's Goal trait reads the record). @param {unknown} view @param {unknown} npc @returns {string[]} */
 const goalWithheld = (view, npc) => { const g = asRecord(asRecord(npc)?.goal) || {}; const shown = asRecord(asRecord(npcGoalShownOf(view, npc))?.goal) || {}; return ['short', 'long'].filter((k) => g[k] && shown[k] !== g[k]).map((k) => String(g[k])); };
-import { SEARCH_WORD_GROUPS } from './dossierSearchWords.js'; // SEARCH 1 (AA-2 point 8 (i)): the table of common words; at the end of the file, so no cited line moves
+import { SEARCH_WORD_GROUPS, SEARCH_SEAT_WORDS, SEARCH_HELD_ROWS } from './dossierSearchWords.js'; // SEARCH 1 (AA-2 point 8 (i)): the table of common words; at the end of the file, so no cited line moves
 import { SEARCH_SPELLING_PAIRS } from './dossierSearchSpellings.js'; // SEARCH 1 (W4): the spelling pairs
 import { servicesShownOf } from '../display/townOffers.js'; // SEARCH 5, S5 (A): the Services page's own rows for a reader; at the end of the file, so no cited line moves
 
-/** @type {Array<{ common: string[], own: string[] }>|null} the table, folded once on first use */
-let foldedWordGroups = null;
+import { MATCH, STEP, foldSearchText, escapeRegExp, matchScore, wholeWordsTier, ownWordScore, ownWordsOf, singularOf, stemsOf, wordsOfQuery, readingsOf, foldedOf, patternOf, wordsHeldBy } from './dossierSearchMatch.js';
+import { thingsOnPages } from './dossierSearchPages.js';
+
+/** @type {Map<string, string[]>|null} each common word (in the singular) to its rows' own words, folded once on first use */
+let ownWordsByCommon = null;
 /** @type {Map<string, string>|null} each spelling to its twin, both ways, folded once on first use */
 let spellingTwins = null;
 
+/** A folded phrase as the table is looked up by: its last word in the singular. @param {string} q @returns {string} */
+const tableKey = (q) => q.replace(/[a-z0-9]+$/, (w) => singularOf(w));
+
 /**
  * THE COMMON WORDS (SEARCH 1, the chair's AA-2 point 8 (i), and its rulings of 00:16, about 00:56 and 01:14 UTC on
- * 2026-12-20): the own words of every group of the table of which the folded query is a common word, WHOLE, or one
- * with an "s" added at its end; a query that is only part of a common word names no group. Each own word is then matched through `matchScore` over the same names and text as the typed
- * word, so a common word finds nothing its group's own words, typed in full, would not find on the same page for the
- * same reader (tests/security/dossierSearchWords.test.js).
+ * 2026-12-20): the own words of every row of the table of which the folded query is a common word, WHOLE, in the singular or
+ * the plural, or, for one word that is none, a common word it is a form of ("gambling" is "gamble"); a query that is only
+ * part of a common word names no row. The own words stand in their row's order, the best answer first. Each is then matched
+ * over the same names and text as the typed word, so a common word finds nothing its row's own words, typed in full, would
+ * not find on the same page for the same reader (tests/security/dossierSearchWords.test.js).
  * @param {string} q  an already-folded query
  * @returns {string[]}  folded own words, each once
  */
 export function searchOwnWordsFor(q) {
   if (!q) return [];
-  foldedWordGroups ??= SEARCH_WORD_GROUPS.map((g) => ({ common: g.common.map(foldSearchText), own: g.own.map(foldSearchText) }));
-  /** @type {Set<string>} */
-  const out = new Set();
-  for (const g of foldedWordGroups) {
-    if (g.common.some((c) => c === q || `${c}s` === q)) for (const w of g.own) if (w !== q) out.add(w);
+  if (!ownWordsByCommon) {
+    ownWordsByCommon = new Map();
+    for (const g of SEARCH_WORD_GROUPS) for (const c of g.common) {
+      const key = tableKey(foldSearchText(c));
+      ownWordsByCommon.set(key, [...new Set([...(ownWordsByCommon.get(key) || []), ...g.own.map(foldSearchText)])]);
+    }
   }
-  return [...out];
+  const table = /** @type {Map<string, string[]>} */ (ownWordsByCommon);
+  const own = table.get(tableKey(q)) || stemsOf(q).map((s) => table.get(s)).find(Boolean) || [];
+  return own.filter((w) => !patternOf(q).whole.test(w)); // an own word that holds the typed word is what the typed word finds itself
 }
 
 /**
@@ -662,52 +670,87 @@ export function searchQueryTwins(q) {
   return out;
 }
 
+/** @typedef {{ typed: string[], own: import('./dossierSearchMatch.js').OwnWords, asked: boolean }} Unit  one phrase or word of a query, as it is matched */
 /**
- * SEARCH 1 (the ruling of 00:16, point 3): how an own word stands in one folded string, as WHOLE WORDS only (a
- * plural's s allowed on either side), never inside a longer word: the whole string (MATCH.EXACT), its beginning
- * (MATCH.PREFIX), a word of it (MATCH.WORD), or not at all (MATCH.NONE).
- * @param {string} s  a folded string @param {string} w  a folded own word @returns {number}
+ * One phrase of a query: itself in both spellings, and the own words of the rows it names.
+ * @param {string} phrase  folded @param {string[]} [more]  folded strings it also stands for here
+ * @param {boolean} [asked]  whether a question left it alone ("where can we hide"): then what the table answers stands before
+ *   a service or a good that only holds the word ("Hide processing") @returns {Unit}
  */
-export function wholeWordsTier(s, w) {
-  if (!s || !w) return MATCH.NONE;
-  const base = w.endsWith('s') && !w.endsWith('ss') ? w.slice(0, -1) : w;
-  const m = new RegExp(`(^|[^a-z0-9])${escapeRegExp(base)}s?(?![a-z0-9])`).exec(s);
-  if (!m) return MATCH.NONE;
-  if (m.index === 0 && !m[1] && m[0].length === s.length) return MATCH.EXACT;
-  return m.index === 0 && !m[1] ? MATCH.PREFIX : MATCH.WORD;
+function unitOf(phrase, more = [], asked = false) {
+  const typed = searchQueryTwins(phrase);
+  return { typed, own: ownWordsOf([...new Set([...more, ...typed.flatMap(searchOwnWordsFor)])]), asked: asked && !phrase.includes(' ') };
+}
+/** @param {SearchObject} object @param {Unit} unit @returns {number} the better of the typed word and the table's own words */
+function unitScore(object, unit) {
+  let best = 0;
+  for (const t of unit.typed) best = Math.max(best, matchScore(object, t));
+  if (best === STEP.TEXT_PART && unit.own.patterns.length) best = MATCH.NONE; // a word of the table is typed whole: "quest" is no "question"
+  if (unit.asked && best === STEP.NOUN) return STEP.ASKED; // "hear any rumours" asks for the rumours before the inn they are heard in
+  if ((best >= STEP.OWN && !unit.asked) || heldBack(object)) return best;
+  const own = ownWordScore(object, unit.own);
+  return Math.max(best, unit.asked && own > MATCH.TEXT ? own + STEP.ASKED_MORE : own);
 }
 
-/**
- * A person's role, title and office as the search already reads them into the person's text (the enumeration's
- * people), off the record the reader's own page holds; a value the person's text does not hold is not read.
- * @param {SearchObject} object @returns {string[]}
- */
-function personRolesOf(object) {
-  if (object.type !== 'npc') return [];
-  const npc = asRecord(asRecord(object.meta)?.shown) || asRecord(object.raw) || {};
-  return [npc.title, officeAsHeld(npc), npc.role].map(asText).filter((v) => v && object.text.includes(v));
+/** THE HELD ROWS take no word of the table: their houses, what those give, and their good (dossierSearchWords.js :: SEARCH_HELD_ROWS). */
+const HELD_NAME = new RegExp(`\\b(?:slaves?|enslaved|${SEARCH_HELD_ROWS.houseNames.map((n) => escapeRegExp(foldSearchText(n))).join('|')})\\b`);
+/** @param {SearchObject} object @returns {boolean} */
+function heldBack(object) {
+  if (object.type !== 'institution' && object.type !== 'service' && object.type !== 'good') return false;
+  return foldedOf(object).names.some((n) => HELD_NAME.test(n)) || (object.type === 'service' && HELD_NAME.test(foldSearchText(asRecord(object.raw)?.institution)));
 }
 
+/** The words that ask who rules, folded once. @type {Set<string>|null} */
+let seatWords = null;
+/** What a question about the seat may also say: the place, and the small words. */
+const SEAT_ASIDE = new Set('the a an of on this that our your their here there now town city village settlement place hamlet thorp around local really actually'.split(' '));
 /**
- * THE ORDER OF RELEVANCE (SEARCH 1, W3, as the ruling of 00:16 corrected it): a thing the typed word does not find,
- * found by a group's own word through the one matcher and kept only where the own word stands as whole words: in a
- * NAME, or a person's role, title or office, by the name's steps (1.5 the whole, 1.4 its beginning, 1.3 a word of it),
- * which stand under every name the typed word finds (MATCH.NAME, 2) and above the typed word in the text
- * (MATCH.TEXT, 1); else in the text (0.5). Never MATCH.EXACT, so a thing found this way never opens as a typed name does.
- * @param {SearchObject} object @param {string[]} ownWords @returns {number}
+ * WHETHER THE WORDS ASK WHO RULES (S2): a word or a question of the one list (`SEARCH_SEAT_WORDS`), with the place's own name
+ * and the small words aside.
+ * @param {string} q  a folded query @param {ReadonlySet<string>} placeWords @returns {boolean}
  */
-function ownWordScore(object, ownWords) {
-  if (!ownWords.length) return MATCH.NONE;
-  const named = [...object.names, ...personRolesOf(object)].map(foldSearchText);
-  let best = /** @type {number} */ (MATCH.NONE);
-  let inText = false;
-  for (const w of ownWords) {
-    if (matchScore(object, w) === MATCH.NONE) continue; // the one matcher first: the guarantee stands on it
-    for (const n of named) best = Math.max(best, wholeWordsTier(n, w));
-    if (!inText && object.text.some((t) => wholeWordsTier(foldSearchText(t), w) !== MATCH.NONE)) inText = true;
+function asksForTheSeat(q, placeWords) {
+  const plainly = (/** @type {string} */ said) => wordsOfQuery(said).map((w) => w.replace(/'/g, '')).filter((w) => !SEAT_ASIDE.has(w)).join(' ');
+  seatWords ??= new Set(SEARCH_SEAT_WORDS.map((w) => plainly(foldSearchText(w))));
+  const asks = (/** @type {string} */ plain) => !!plain && [plain, tableKey(plain), plain.replace(/^(?:who is|whos|who are|where is|wheres) /, '')].some((s) => /** @type {Set<string>} */ (seatWords).has(s));
+  const plain = plainly(q);
+  // the place's own name aside, but for a place called after a ruler ("Lord Harbour"): there the word itself still asks
+  return asks(plain) || asks(plain.split(' ').filter((w) => !placeWords.has(w)).join(' ').replace(/ in$/, ''));
+}
+/**
+ * Who holds the seat, then what the Power page's head says of it, then the power that rules, each as the page names it to
+ * this reader (the seat's own `meta`); never MATCH.EXACT, so none opens as a typed name does.
+ * @param {SearchObject} object @param {SearchObject} seat @returns {number}
+ */
+function seatScore(object, seat) {
+  if (object === seat) return STEP.SEAT - 100;
+  if (object.type === 'npc') return seat.meta.holder && object.names.includes(asText(seat.meta.holder)) ? STEP.SEAT : MATCH.NONE;
+  return object.type === 'faction' && seat.meta.power && object.names.includes(asText(seat.meta.power)) ? STEP.SEAT - 200 : MATCH.NONE;
+}
+
+/** What a plot hook can be about, by the name its heading or its words say. */
+const HOOK_IS_ABOUT = new Set(['npc', 'institution', 'faction', 'event', 'tension', 'crisis', 'conflict', 'neighbour']);
+/**
+ * A PLOT HOOK NEVER STANDS BEFORE WHO OR WHAT IT IS ABOUT (S5): where a found hook names a found person, house or power, the
+ * hooks, which stand together under their page, are held under the least of them.
+ * @param {Map<SearchObject, number>} scores
+ */
+function holdHooksBack(scores) {
+  // a hook asked for as a hook ("quest", "plot hook") is the thing itself, found by the word for its family
+  const asked = (/** @type {number} */ score) => score >= MATCH.NAME && score <= STEP.ASKED;
+  const hooks = [...scores.keys()].filter((o) => o.type === 'hook' && !asked(/** @type {number} */ (scores.get(o))));
+  if (!hooks.length) return;
+  const words = hooks.map(wordsHeldBy).join(' \u0001 ');
+  let least = Infinity;
+  for (const [object, score] of scores) {
+    if (score >= least || !HOOK_IS_ABOUT.has(object.type)) continue;
+    if (foldedOf(object).names.some((n) => n.length > 2 && words.includes(n) && patternOf(n).whole.test(words))) least = score;
   }
-  if (best !== MATCH.NONE) return MATCH.TEXT + best / 10;
-  return inText ? MATCH.TEXT / 2 : MATCH.NONE;
+  for (const hook of hooks) {
+    const score = /** @type {number} */ (scores.get(hook));
+    // the hooks under it keep their own order: a held score is a hundredth of its own below the bar
+    scores.set(hook, score < least ? score : least - 20 + score / 1000);
+  }
 }
 import { basePowerNameAtBirth, bornNameOf } from '../../data/basePowerNames.js'; // BIRTHS 1 (e); at the end of the file, so no cited line moves
 /**
@@ -725,3 +768,4 @@ function baseNameTwinOf(name) {
 }
 import { peopleShownOf, personShownOf } from '../seat/rulerTitleShown.js';
 import { copiedRoleAsHeld } from '../../data/copiedRoleAsHeld.js'; // R90: the ruler by the official title, never by the trade
+import { pointLineOf } from '../display/pointPeopleLine.js'; // who stands for each power in a conflict; at the end of the file, so no cited line moves
