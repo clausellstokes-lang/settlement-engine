@@ -56,7 +56,7 @@ const markOf = (r, v, goal) => (/^\w+:\w+$/.test(goal?.intent?.[v]?.kind ?? '') 
 /** (u)'s rule: the goals with no mark that are not the line their card drew. @param {ReadonlyArray<Held>} held @returns {string[]} */
 const unmarkedMovers = (held) => held.filter((h) => !h.mark && h.wording !== h.drawn)
   .map((h) => `${h.seed} ${h.id}.${h.v}: drew "${h.drawn}", prints "${h.wording}", and its receipt marks neither a repeat nor a refusal`);
-/** RE-AIMED 2026-12-25: a want to buy "while the price is still fair" -> said over where the settlement's own prices have the good dear (e2b5ab2ea): it is read as
+/** RE-AIMED 2026-12-25: a want to buy "while the price is still fair" -> said over where the settlement's own prices have the good dear (2162e3583d): it is read as
  * the line the card drew, only where the record's prices make that very sentence of it. @param {string} goal @param {any} town @returns {string} */
 const beforeItsPrice = (goal, town) => {
   const fair = goal.replace(/, before it costs even more\.$/, ', while the price is still fair.');
