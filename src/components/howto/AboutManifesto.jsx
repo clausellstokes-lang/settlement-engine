@@ -28,7 +28,7 @@ import { ANCHOR_OFFSET } from '../theme.js';
 import { COMPENDIUM_DATA as CD } from '../../domain/compendium/generated/compendiumData.generated.js';
 import { supportMailto } from '../../copy/support.js';
 import { WholeLoopSchematic } from './aboutSchematics.jsx';
-import ForgeExactDemo, { ForgeExactButton } from './ForgeExactDemo.jsx';
+import ForgeExactDemo, { VisitTheVillage } from './ForgeExactDemo.jsx';
 import AboutDossierPage from './AboutDossierPage.jsx';
 import FoundersRoll from './FoundersRoll.jsx';
 import HouseColophon from '../organic/HouseColophon.jsx';
@@ -119,7 +119,7 @@ export default function AboutManifesto() {
         <p>Now add a famine. The harvest fails, so the town grows poor and unsafe, until few still accept its council’s right to rule. The people who hold the last of the grain become a power of their own, the Grain Holders.</p>
         <p>All of it comes from the same rules that built the town.</p>
         <p>This button forges a small mountain village, the same one for everyone. You need no account.</p>
-        <ForgeExactButton />
+        <VisitTheVillage />
       </Band>
 
       <Band id={anchorFor('mechanism')} title="How a settlement is forged">

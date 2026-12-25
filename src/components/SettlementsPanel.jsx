@@ -27,7 +27,6 @@ import useIsMobile from '../hooks/useIsMobile.js';
 import { useLibraryLiveWorld } from '../hooks/useLibraryLiveWorld.js';
 import LibraryToolbar, { applyLibraryFilters as _applyLibraryFilters } from './library/LibraryToolbar.jsx';
 import SettlementDetail from './SettlementDetail';
-import useSampleFork from '../hooks/useSampleFork.js';
 import {
   migrateConfig, applySavedConfigOf, findSaveById, saveCountBand, dayGapBand,
   canonPhaseOf, lastEditedMs, hasAiData,
@@ -48,7 +47,6 @@ import BulkActionBar from './settlements/BulkActionBar.jsx';
 import NewCampaign from './settlements/NewCampaign.jsx';
 import { useOwnerScopedSaves } from '../hooks/useOwnerScopedSaves.js';
 import Button from './primitives/Button.jsx';
-import RefusalNotice from './primitives/RefusalNotice.jsx';
 // THE LIBRARY'S SHEET (LIBRARY SHEET 1; X-5 point 2 (i)): the shelf stands on the site's wash at the working width, in
 // the grammar's sheet, as the Gallery and the Compendium do; the register's own rules are in librarySheet.css.
 import '../styles/siteGrammar.css';
@@ -76,7 +74,6 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
   const isElevated = useStore(s => s.isElevated());
   const authUser = useStore(s => s.auth.user);
   const applyCosmeticRename = useStore(s => s.applyCosmeticRename);
-  const clearLoadedFromSave = useStore(s => s.clearLoadedFromSave);
 
   // Campaign store
   const campaigns = useStore(s => s.campaigns);
@@ -119,12 +116,6 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
     if (data.settlement) { setSettlement(data.settlement); setLoadedFromSave({ name: data.settlement.name, tier: data.settlement.tier }); }
     onNavigate?.('generate');
   };
-
-  // A sample's "Visit" in an empty Library: the one act of every set of these cards. It opens the sample's own settlement and saves
-  // nothing; "Save to Library" stands on its page (hooks/useSampleFork.js).
-  const { forkSample, busyId: forkingId, refusal: sampleRefusal } = useSampleFork({
-    onNavigate: (view) => { clearLoadedFromSave(); onNavigate?.(view); },
-  });
 
   const [deleteId, setDeleteId] = useState(null);
   const [detail, setDetail] = useState(null);
@@ -721,8 +712,7 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
         <div style={{ marginTop:SP.xl }}>
           {/* The reason, above the cards the reader clicked — FoundingWorlds' idiom, and
               the only thing that was missing here when a fork came back null. */}
-          <RefusalNotice refusal={sampleRefusal} style={{ marginBottom: SP.md }} />
-          <SampleDashboard onFork={(sample) => forkSample(sample)()} forkingId={forkingId} tier={authTier} />
+          <SampleDashboard tier={authTier} />
         </div>
       ) : (filteredSaves.length === 0 && shelfSaves.length > 0) ? (
         // The library has saves, but none survive the active search/filters.

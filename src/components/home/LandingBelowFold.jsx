@@ -383,7 +383,7 @@ function GalleryCards({ onNavigate }) {
   if (real.length < COMMONS_MIN_REAL) {
     return (
       <Suspense fallback={<FoundingWorldsReserve />}>
-        <FoundingWorlds onNavigate={onNavigate} face="landing" />
+        <FoundingWorlds face="landing" />
       </Suspense>
     );
   }
@@ -629,7 +629,7 @@ export default function LandingBelowFold({ isMobile, onNavigate, signedIn = fals
               Cnocby sample-draft card (MiniDossierCard), relocated from §02. The
               drawn-town map sub-block that used to sit below moved into §02, which
               is now "The visual". */}
-          <MiniDossierCard onNavigate={onNavigate} />
+          <MiniDossierCard />
         </div>
         <ScrollCue to="voice" />
         </div>
@@ -676,9 +676,7 @@ export default function LandingBelowFold({ isMobile, onNavigate, signedIn = fals
                 bare `onNavigate('generate')` that moved the reader off the landing with
                 nothing forged and nothing said; VoiceNarrateButton keeps the navigation
                 for a reader who HAS a town and raises the registered reason where the
-                click happened for a reader who does not. It lives in LandingArtifacts
-                beside its sibling ForgeExactButton, which already carries this chunk's
-                store and notice imports, so this section gains no module of its own. */}
+                click happened for a reader who does not. It lives in LandingArtifacts. */}
             <VoiceNarrateButton onNavigate={onNavigate} />
           </div>}
           <ScrollCue to="realm" />

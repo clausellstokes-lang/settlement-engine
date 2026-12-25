@@ -4,11 +4,10 @@
  * The same three sample towns as generate/FoundingWorlds.jsx (src/data/sampleSettlements.js), drawn in
  * the grammar (src/styles/siteGrammar.css under `.sg`, with this strip's own rules in
  * src/styles/foundingWorldsCards.css). Every word is the old component's, to the character. The act of
- * "Visit <name>" is NOT here: it is hooks/useSampleFork.js, the one act for every set of these cards
- * (the seventeenth chair's ruling 1), held on every mount by tests/components/createFirstScreen.guards.test.jsx.
+ * "Visit <name>" is NOT here: it is primitives/VisitSample.jsx, the one way for every set of these cards.
  *
- * SELF-CONTAINED, SO ANOTHER PAGE MOUNTS IT AS IT IS: it takes `{ onNavigate }` and nothing else, reads the
- * store only through the hook, and depends on no page's class (it brings its own `.sg` root and both
+ * SELF-CONTAINED, SO ANOTHER PAGE MOUNTS IT AS IT IS: it takes nothing but `onPaper`, reads no
+ * store, and depends on no page's class (it brings its own `.sg` root and both
  * stylesheets). Today it stands on Create's first screen (GenerateWizard.jsx); the landing's commons keep
  * the old component until a lane moves them.
  *
@@ -26,18 +25,14 @@
 import '../../styles/siteGrammar.css';
 import '../../styles/foundingWorldsCards.css';
 import { CARD } from '../theme.js';
-import Button from '../primitives/Button.jsx';
-import RefusalNotice from '../primitives/RefusalNotice.jsx';
-import useSampleFork from '../../hooks/useSampleFork.js';
+import VisitSample from '../primitives/VisitSample.jsx';
 import { SAMPLE_SETTLEMENTS } from '../../data/sampleSettlements.js';
 import { tierStockImage } from '../../domain/display/tierStockImage.js';
 
 /** The old component's SAMPLE_PLATE_IMAGE_H (generate/FoundingWorlds.jsx), held equal to it by the test above. */
 const SAMPLE_PLATE_IMAGE_H = 120;
 
-export default function FoundingWorldsCards({ onNavigate, onPaper = false }) {
-  const { forkSample, busyId, refusal } = useSampleFork({ onNavigate });
-
+export default function FoundingWorldsCards({ onPaper = false }) {
   if (!SAMPLE_SETTLEMENTS.length) return null;
 
   const body = (
@@ -45,8 +40,6 @@ export default function FoundingWorldsCards({ onNavigate, onPaper = false }) {
       <div className="sg-head">
         <h2>Sample settlements</h2>
       </div>
-      {/* The refusal sits under the lead, above the cards the reader clicked, announced as well as shown. */}
-      <RefusalNotice refusal={refusal} style={{ marginBottom: 'var(--space-6)' }} />
       <ul className="sg-cards">
         {SAMPLE_SETTLEMENTS.map((sample) => (
           <li key={sample.id}>
@@ -67,9 +60,7 @@ export default function FoundingWorldsCards({ onNavigate, onPaper = false }) {
                 {sample.tags.map((tag) => <li key={tag}>{tag}</li>)}
               </ul>
               <div className="sg-fw-foot">
-                <Button variant="secondary" size="sm" busy={busyId === sample.id} onClick={forkSample(sample)}>
-                  {busyId === sample.id ? 'Opening…' : `Visit ${sample.name}`}
-                </Button>
+                <VisitSample name={sample.name} size="sm" />
               </div>
             </article>
           </li>
