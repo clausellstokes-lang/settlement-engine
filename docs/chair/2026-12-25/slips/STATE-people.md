@@ -20,6 +20,8 @@ their kinds, their strengths and every number stand as the seed gives them.
 - A mentor's tie is written the elder first, whichever of the two holds it (src/generators/power/relationshipArchetypes.js).
 - A rumour of a debt is answered by what the tie holds (money, a favour, a secret, another hold) and by what the rumour says
   (src/domain/rumors/rumourEdits.js, debtTruthOf).
+- A final card says "herself" where the list says "themselves"; a secret, a want and a manner are read as the list has them.
+- The kind of tie is called "Mentor and pupil" on the page, in the compendium and in the search.
 - What was said anew is looked up by its old words or its number in src/data/people/linesSaidBefore.js.
 
 ## What is next
@@ -44,6 +46,9 @@ Tests set to the new truth, each with its reason on the line:
 - tests/domain/bar8DesksEco.test.js: the brewer's secret as it is now said; its declaration stands.
 - tests/generators/bar3PeopleTies.test.js: a trade is taught to one of the same work, so one witness moved.
 - tests/generators/pdfCureMentorElderFirst.test.js: see "For the chair to weigh" below.
+- tests/generators/people/standing.test.js is green again by a cure, not by the test: a tie that the record remembers another way
+  (src/generators/people/tiesFollow.js) keeps the line it says, and what is remembered follows it.
+- tests/lint/presumedThings.shared.mjs: the count of goalSecretRefusals.js, two fewer, since the brewer's line names no taverns.
 - tests/lint/boundCardLinesReaders.walker.test.js: linesThatFit.js is one more reader through the helper it asks for.
 - tests/domain/bar4PeopleKinds.test.js: a teacher's line is written the elder first, so one row says it the other way round and one witness moved.
 - tests/lint/personMentionCase.walker.test.js: the "them" of sentence "never charges them for the answer" is classed by hand.
@@ -62,8 +67,13 @@ For the chair to close, the lane has not touched them:
   through linesThatFit.js. Until it is struck tests/lint/writerReach.walker.test.js stops as it loads.
 - tests/domain/storedTitleHonorific127.test.js: src/domain/people/linesThatFit.js reads `gender` twice (a beard on a woman's card; the title in the culture's words, handed to titleShownIn).
 - tests/lint/factLayers.walker.test.js: one reader more, src/domain/people/linesThatFit.js.
+- tests/lint/domainAnyCastBaseline.test.js: one file more, src/domain/people/linesThatFit.js.
 - tests/lint/tuningRegister.walker.test.js: one named number more, POSTED_AT in src/domain/voices/roots.js, and the numbers of roots.js and bonds.js have one more dependent.
-- tests/lint/presumedThings.widened.register.json holds two old lines (the go-between of the hamlet, the brewer's taverns).
+- tests/lint/presumedThings.register.json and presumedThings.widened.register.json hold nine rows with nothing behind them now. Four are of
+  lines said anew: the go-between of the hamlet (its new words want the row, for the same reason) and three on the brewer's taverns. Five are
+  of lines that stand unchanged and had their declarations already, which the scan counts now that linesThatFit.js reads them: the caravans and
+  coaches told of on the road, the driftwood of the mill, the game sold in the market. One more strip site: the index in linesThatFit.js that
+  says which list a hook stands in; it prints nothing.
 - The generation worker's file is past its ceiling, as on the join lane; the lane adds about one part in a hundred. What the first page loads is no larger.
 
 ## For the chair to weigh
