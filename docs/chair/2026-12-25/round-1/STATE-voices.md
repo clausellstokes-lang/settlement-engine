@@ -13,7 +13,7 @@ No birth moves: thirty-eight births laid side by side with the start commit are 
   (src/domain/rumors/rumorWords.js, fitsTheStakes). A line the maker chose stands.
 - 3, cured. The rookery stands for the trade in secrets (src/domain/voices/houseFamily.js); its rumours keep their ids and the maker's words on them.
 - 4, cured. A house in a sentence has no bracket: beside a rumour, in a crisis hook, in "held by" of the book and the export, in the house that tends the
-  sick (src/domain/display/houseNamedPlainly.js). A list of houses keeps the bracket, which tells two of one name apart. A maker's own name stands.
+  sick (src/domain/display/houseNamedPlainly.js). A maker's own name stands. For the lists see R2 4 below.
 - 5, cured. A power's card quotes its own people only; on a seat's card those of the seat (src/domain/voices/cardsOf.js). A doubted and a captured seat had no line
   its own could say and have three each now. The outsiders' lines stay in their pools, unsaid.
 - 6, cured. A power that a crisis raised is spoken of as that, by all ten speakers (the cell `raised`, src/domain/display/powerSays.js). Ten lines of
@@ -36,6 +36,28 @@ No birth moves: thirty-eight births laid side by side with the start commit are 
   the same rule as the five the list names.
 - 16, cured. The quote about the second, or about the head, is left out where the card's want, secret or hook names them, or the two have a cold tie or trouble
   in the family; another ground speaks (src/domain/voices/personGrounds.js).
+
+## Met again after a change (docs/chair/2026-12-25/round-2/again-voices.md on lane/r2-after-2026-12-25)
+
+The sixteen classes above hold after each kind of change as well: the watch, the church, a mill or an import taken out, a siege or a famine laid, a crisis over, another
+ruler or government, a person gone, a size made larger or smaller, the road cut (tests/helpers/round1Changes.js, through the one door). One member came to light so: a town made a
+city said of its burning ground who lies there (src/data/riteLines.js, two rows).
+
+- R2 1, cured. Where no garrison, watch, militia or hired company stands, what the Military says and what is said of it passes over every line of rounds, nights,
+  pay, posts, searches and arrests, and the next line of the cell or the next cell speaks (speaksOfKeptForce in src/domain/display/powerSaysNeeds.js). The words decide, so a
+  line written later is held too; two lists name the lines that say it in other words and those where the night or the pay is somebody else's. No line is rewritten.
+  A test reads every line of the pools against it. Every power keeps all its rows.
+- R2 2, cured. Two powers are cleared of bad blood only where they have no cold tie, no quarrel on the list, and, for the faith and those who work magic, where the page
+  Magic does not say Hostile (src/domain/rumors/powersAtOdds.js). The quarrels were asked already. "{trouble} does not profit {power}" stays: the stakes are what the
+  crisis page itself prints, and nothing else on a page says who gains.
+- R2 3, cured. The half right tale of a debt passes over one who is owed and owes somebody too, by a tie or by their card (src/domain/rumors/townRumors.js).
+- R2 2 and 3, what a maker wrote. A rumour its maker changed or deleted keeps its id and its place, whatever the deal round it is now: the places they wrote on are taken
+  from the deal as it stood before the other pages were asked (dealtOf). This takes the place of the narrower rule of the first round, under which a rumour beside a
+  cured one could lose its maker's words.
+- R2 4, cured. The bracket of the established apothecary and tanner, the official mint, the resident priest and the bowyers' guild is printed only beside another house of that name, in
+  the singular or the plural, and in a list of what may be added (withoutItsGrade in src/domain/display/churchLinesElsewhere.js, the one door of a house's name). The
+  stored name stays the key. "(part-time)", "(open cast)", "(district)" and the quarter of a brothel tell the reader something and stay; so does a name its maker wrote.
+  One step in a file of lane slips-place, the door alone.
 
 ## Left, and why
 
@@ -72,7 +94,8 @@ For the chair to close, the lane has not touched them:
 ## How to run the proof again
 
 - npx vitest run tests/domain/coherence/round1VoicesRumours.test.js tests/domain/coherence/round1VoicesRite.test.js tests/domain/coherence/round1VoicesQuotes.test.js
-  (each under a minute; twelve and nine of their tests are red on 686072c3)
+  tests/domain/coherence/round1VoicesChanged.test.js (each about a minute when it runs alone; births and changed settlements both)
+- npx vitest run tests/domain/display/powerSaysNeeds.test.js (every line of the pools against what the need looks for)
 - npx vitest run tests/domain/rumors tests/domain/voices tests/data/voicesLines.test.js tests/domain/display/powerSays.test.js
 
 ## Every new sentence
@@ -316,3 +339,7 @@ src/data/houseNameLinesByCulture.js, the wells and tanks:
 188. Wells, tanks, or piped water.
 189. Water from wells, tanks, or pipe.
 190. Wells and tanks, or water carried in by pipe.
+
+src/data/riteLines.js, where the dead are burned and the place has another size than the line was written for:
+191. The keeper of the ground holds the register of who was burned and when
+192. and pyres out beyond the houses where a ground has filled. The keeper's register of who was burned and when
