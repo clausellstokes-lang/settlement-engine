@@ -384,7 +384,7 @@ test('a nearest-aligned scroll stops above the footer (the root scroll-padding-b
   await settleChrome(page);
   await scrollToY(page, 0);
   const m = await page.evaluate(async () => {
-    const target = document.querySelector('#forge button');
+    const target = document.querySelector('#forge :is(a[href], button)'); // RE-AIMED: its "Visit" is a link to the sample's page now
     const before = target.getBoundingClientRect();
     target.scrollIntoView({ block: 'nearest', behavior: 'instant' });
     await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
@@ -409,7 +409,7 @@ test('below 1024 px a nearest-aligned scroll stops above the bottom bar (the sam
   await scrollToY(page, 0);
   const m = await page.evaluate(async () => {
     const bar = [...document.querySelectorAll('.parchment-bg > nav')].find((d) => getComputedStyle(d).position === 'fixed');
-    const target = document.querySelector('#forge button');
+    const target = document.querySelector('#forge :is(a[href], button)'); // RE-AIMED: its "Visit" is a link to the sample's page now
     const before = target.getBoundingClientRect();
     target.scrollIntoView({ block: 'nearest', behavior: 'instant' });
     await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
