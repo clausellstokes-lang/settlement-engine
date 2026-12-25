@@ -239,3 +239,5 @@ the Calamity switch, one for names of changed files, whose exclusion did not hol
 nothing of the nine was printed, none was run and none was changed.
 It happened again on the same day: some searches for a sentence or a module's name ran over all of tests/ and left the nine out of the answer only, not out of
 the reading. Again nothing of them was printed, run or changed. Every search of the join goes through one command now that leaves the nine out by name.
+A third time, after the audit lane: a lint run by hand over the folder tests/lint read negativeAssertionAnchor.walker.test.js with the rest. It printed nothing of it, ran none of its cases and
+changed nothing. The lint by hand names src and single files since; the push hook's own lint is as it always was.
