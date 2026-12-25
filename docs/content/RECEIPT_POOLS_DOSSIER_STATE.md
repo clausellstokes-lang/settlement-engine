@@ -7251,8 +7251,8 @@ analogy. No variant carries a digit, an em dash or an exclamation point.*
 7. `[ledger · unrest · no threat · no danger coming · crisis: any]` {settlement} has its {defwork} to keep trouble out, but the trouble it has now is inside.
 
 **`WALLED-STRAINED`**
-1. `[ledger · watch · no soldiers · no crisis: under_siege · no crisis: occupied]` {settlement} can pay to keep its {defwork} in repair but not much more, so the defences stand and too few people man them.
-2. `[unfolding · militia · no garrison · no crisis: under_siege · no crisis: occupied]` Fewer people turn out each season to man {settlement}'s defences. The town is slow to notice, though it keeps its {defwork} in repair.
+1. `[ledger · watch · no soldiers · force: paid · no crisis: under_siege · no crisis: occupied]` {settlement} can pay to keep its {defwork} in repair but not much more, so the defences stand and too few people man them.
+2. `[unfolding · force: volunteers · no crisis: under_siege · no crisis: occupied]` Fewer people turn out each season to man {settlement}'s defences. The town is slow to notice, though it keeps its {defwork} in repair.
 3. `[unfolding · no soldiers · crisis: under_siege]` {settlement} had too few hands for its defences before the siege; now everyone who can hold a weapon has a place on them, and most of them are learning as they go.
 4. `[ledger · crisis: under_siege]` The siege has put more people on {settlement}'s defences than the town could ever find for them in quieter seasons.
 5. `[ledger · no guardPresence · no crisis: under_siege · no crisis: occupied]` {settlement} keeps its {defwork} in repair and pays nobody to stand guard there.

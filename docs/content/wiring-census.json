@@ -11817,11 +11817,11 @@
       "declares": [],
       "lineDeclares": {
         "crisis: under_siege": 2,
+        "force: paid": 1,
+        "force: volunteers": 1,
         "guardPresence": 2,
-        "militia": 1,
         "no crisis: occupied": 6,
         "no crisis: under_siege": 6,
-        "no garrison": 1,
         "no guardPresence": 2,
         "no soldiers": 2,
         "no watch": 1,

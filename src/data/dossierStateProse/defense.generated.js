@@ -11337,6 +11337,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
           "marks": [
             "watch",
             "no soldiers",
+            "force: paid",
             "no crisis: under_siege",
             "no crisis: occupied"
           ],
@@ -11350,8 +11351,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         {
           "angle": "unfolding",
           "marks": [
-            "militia",
-            "no garrison",
+            "force: volunteers",
             "no crisis: under_siege",
             "no crisis: occupied"
           ],
