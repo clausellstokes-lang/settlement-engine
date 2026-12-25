@@ -59,8 +59,8 @@ async function wrongAt(page, how, where) {
     return tall && e.foot - e.last > 130 ? `more than the footer follows: ${said}` : null;
   }
   if (e.end == null) return `no paper: ${said}`;
-  const low = Math.max(e.last, e.box ?? 0); // the bookmark's own lines are text too: a page shorter than its bookmark reaches down to it
-  if (e.end - low < LEAST || e.end - low > MOST) return `${e.end - low} px under the last line: ${said}, bookmark to ${e.box}`;
+  // a page shorter than its bookmark ends with its own last line too, and the bookmark hangs on beside it (e2e/dossier-box-outline.spec.js: that side of it is torn)
+  if (e.end - e.last < LEAST || e.end - e.last > MOST) return `${e.end - e.last} px under the last line: ${said}, bookmark to ${e.box}`;
   return e.end > e.foot ? `the paper runs under the footer: ${said}` : null;
 }
 
