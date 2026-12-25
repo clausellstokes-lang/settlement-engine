@@ -54,15 +54,24 @@ function goesOnHere(account, town, record, lacking) {
 }
 
 /**
+ * The place as the finished account reads it: with what its food record says is laid by, which the account asks under a siege alone.
+ * @param {any} record @param {any} quietFood as `settlePrices` takes them @returns {import('./goodsTownInputs.js').GoodsTown}
+ */
+export function finishedGoodsTownOf(record, quietFood) {
+  const town = goodsTownOf(record, quietFood);
+  const months = Number(record.economicState.foodSecurity?.storageMonths);
+  if (months > 0) town.food = { ...town.food, stored: months / 12 };
+  return town;
+}
+
+/**
  * Lay the prices on a record whose economy, services and roster are final.
  * @param {any} record the settlement, or the parts of one in the making in its shape; its economy and its lists of services are written
  * @param {any} quietFood the food security of the same place in calm times
  * @returns {GoodsAccount}
  */
 export function settlePrices(record, quietFood) {
-  const town = goodsTownOf(record, quietFood);
-  const months = Number(record.economicState.foodSecurity?.storageMonths);
-  if (months > 0) town.food = { ...town.food, stored: months / 12 }; // what the food record says is laid by; the account asks it under a siege alone
+  const town = finishedGoodsTownOf(record, quietFood);
   const account = goodsAccountOf(town);
   const lacks = lacksByHouse(account, town);
   const lacking = (/** @type {string} */ house) => (lacks.get(house) || []).flatMap(({ state, ware }) => (state === 'bought' ? [] : [ware]));
