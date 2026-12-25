@@ -30,7 +30,8 @@ export function pointLineOf(record, conflict, { reader = false } = {}) {
   /** @type {PointSide[]} */
   const sides = [];
   found.people.forEach((id, i) => {
-    const card = id == null ? null : people.find((/** @type {any} */ c) => c && String(c.id) === id);
+    if (id == null) return;
+    const card = people.find((/** @type {any} */ c) => c && String(c.id) === id);
     if (card && typeof card.name === 'string' && card.name) sides.push({ id, name: card.name, power: String(conflict?.parties?.[i]) });
   });
   if (!sides.length) return null;

@@ -38,7 +38,7 @@ export const TENSE_KINDS = Object.freeze({
   money_on_account: 'Money on Account',
   family_complication: 'Family Complication',
 });
-const TENSE_NAMES = new Set(Object.values(TENSE_KINDS));
+const TENSE_NAMES = new Set(/** @type {string[]} */ (Object.values(TENSE_KINDS)));
 
 /** A place that is none of the first three. */
 export const MINOR_PLACE = 4;
