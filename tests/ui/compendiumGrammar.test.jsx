@@ -488,7 +488,7 @@ describe('the Economy section on the Institutions page\'s pattern', () => {
       chain: ['Supply chains'],
       surplus: ['Food security', 'Prosperity'],
       stock: ['Resources'], // livestock
-      import: ['Exports and imports', 'Food security'],
+      import: ['Exports and imports', 'Food security', 'Goods and services'], // the last since import-cures: what follows where an import is taken off
     };
     const c = page();
     const field = c.querySelector('input.cx-search');
