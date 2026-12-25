@@ -10,8 +10,8 @@
  *     gives (`power/rosterText.js`, as at a birth);
  *   - A CRISIS: its stake goes, and a part it played is cast again on the powers that stand, or stands empty.
  *
- * ONE EXCEPTION, the standing rule: a conflict keeps it, by its name alone (`houseWorking.js :: goesWithItsPower`). The seat's own record
- * of the power that ruled before the Occupiers stays too: it comes back with it.
+ * A CONFLICT WITH IT ENDS at the step's end or passes with the seat (`peaceEnds.js`, the chair's word on R82 of 2026-12-25); only one its maker
+ * chose or wrote words on keeps it, by its name alone. The seat's own record of the power that ruled before the Occupiers stays: it comes back with it.
  *
  * WHERE A POWER JOINS with nobody of its own, its first person is set as a choice of who rules sets one (`rulerChoose.js :: seatAFirst`).
  * Every draw is on a stream of this step's own. The settlement handed in is not written; the same object comes back where nothing left.

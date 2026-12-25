@@ -8,7 +8,7 @@
 import { beforeAll, describe, expect, test } from 'vitest';
 import { forged } from '../../helpers/forgedTown.js';
 import { applyTownChange } from '../../../src/domain/townEdit/door.js';
-import { conflictsAtPeace, endAtPeace, goalOfQuarrelGone, quarrelIdOf, wordedQuarrelsOf } from '../../../src/domain/townEdit/peaceEnds.js';
+import { conflictsAtPeace, conflictsOfGonePowers, endAtPeace, goalOfQuarrelGone, goneQuarrelsOf, quarrelIdOf, wordedQuarrelsOf } from '../../../src/domain/townEdit/peaceEnds.js';
 import { isMakersQuarrel, quarrelChoices } from '../../../src/domain/townEdit/setQuarrel.js';
 import { playersRecordAtRest } from '../../../src/domain/display/playersRecordAtRest.js';
 import { powerNameWithArticle } from '../../../src/domain/display/powerSentenceName.js';
@@ -117,6 +117,61 @@ describe('the conflicts at peace taken out', () => {
     // a goal of another kind, or in the maker's own words, speaks of no conflict
     expect(goalOfQuarrelGone({ short: 'Put an end to guild fees.', long: 'x' }, town(four(), [], []))).toBe(false);
     expect(goalOfQuarrelGone(null, town(four(), [], []))).toBe(false);
+  });
+});
+
+describe('a conflict whose power is gone (the chair\'s word on R82)', () => {
+  const none = () => new Set();
+  const without = (/** @type {any} */ s, /** @type {string} */ power) => ({ ...s, powerStructure: { ...s.powerStructure, factions: s.powerStructure.factions.filter((/** @type {any} */ f) => f.faction !== power) } });
+  const again = (/** @type {any} */ s, /** @type {string} */ power) => ({ ...s, powerStructure: { ...s.powerStructure, factions: [...s.powerStructure.factions, { faction: power }] } });
+  test('it ends at the step\'s end, in both homes, whatever took the power off the list; the record remembers it', () => {
+    const before = town(four(), [tie('m1', 'a1', 'rival')]);
+    const s = without(town(four(), [tie('m1', 'a1', 'rival')]), A);
+    expect(conflictsOfGonePowers(s).map((c) => c.issue)).toEqual(['Guild fees']);
+    expect(conflictsOfGonePowers(before)).toEqual([]);
+    const done = endAtPeace(before, s, { settle: none });
+    expect(done.ended.map((c) => c.issue)).toEqual(['Guild fees']);
+    expect([s.conflicts, s.powerStructure.conflicts]).toEqual([[], []]);
+    expect(goneQuarrelsOf(s)).toEqual([{ power: A, was: quarrel(), at: 0 }]);
+  });
+  test('never one the maker chose by hand, and never one with words of the maker on it', () => {
+    const before = town(four(), []);
+    const chosen = { ...without(town(four(), []), A), townPlaces: { madeQuarrels: [{ issue: 'Guild fees' }] } };
+    expect(conflictsOfGonePowers(chosen)).toEqual([]);
+    expect(endAtPeace(before, chosen, { settle: none }).ended).toEqual([]);
+    expect(chosen.conflicts).toEqual([quarrel()]);
+    const worded = new Set([quarrelIdOf(quarrel())]);
+    const written = without(town(four(), []), A);
+    expect(conflictsOfGonePowers(written, { worded })).toEqual([]);
+    expect(endAtPeace(before, written, { worded, settle: none }).ended).toEqual([]);
+    expect([written.conflicts, written.townPlaces]).toEqual([[quarrel()], undefined]);
+  });
+  test('it comes back with its power, as it stood and where it stood; not where its two powers quarrel by another hand or its issue is taken', () => {
+    const other = { ...quarrel(), parties: [M, 'Clergy'], issue: 'Market tolls' };
+    const three = (/** @type {any[]} */ conflicts) => { const s = town(four(), [], conflicts); s.powerStructure.factions.push({ faction: 'Clergy' }); return s; };
+    const gone = without(three([quarrel(), other]), A);
+    endAtPeace(three([quarrel(), other]), gone, { settle: none });
+    expect(gone.conflicts).toEqual([other]);
+    const back = again(structuredClone(gone), A);
+    endAtPeace(gone, back, { settle: none });
+    expect([back.conflicts, back.powerStructure.conflicts, back.townPlaces]).toEqual([[quarrel(), other], [quarrel(), other], undefined]);
+    // meanwhile the maker set the two against each other over another matter, or the issue went to another pair: it stays out, and is forgotten
+    for (const meanwhile of [{ ...quarrel(), issue: 'A boundary' }, { ...quarrel(), parties: [M, 'Clergy'] }]) {
+      const taken = again(structuredClone(gone), A);
+      taken.conflicts = [meanwhile]; taken.powerStructure.conflicts = [structuredClone(meanwhile)];
+      endAtPeace(gone, taken, { settle: none });
+      expect([taken.conflicts, taken.townPlaces]).toEqual([[meanwhile], undefined]);
+    }
+    // while the power is away the record remembers it on
+    const still = structuredClone(gone);
+    endAtPeace(gone, still, { settle: none });
+    expect(goneQuarrelsOf(still).map((m) => m.power)).toEqual([A]);
+  });
+  test('a settlement with no seed deals no want, so nothing ends there', () => {
+    const s = without(town(four(), []), A);
+    delete (/** @type {any} */ (s))._seed;
+    expect(endAtPeace(town(four(), []), s, { settle: none }).ended).toEqual([]);
+    expect(s.conflicts).toEqual([quarrel()]);
   });
 });
 
