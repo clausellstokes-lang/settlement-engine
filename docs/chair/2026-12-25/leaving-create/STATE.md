@@ -12,6 +12,9 @@ Cut from lane/wide-pages-2026-12-25 at 95145ded; lane/saved-on-create-2026-12-25
   primitives/InPlaceQuestion.jsx has a form with one answer (`cancelLabel` null), used here only.
 - It goes when the town is saved, when another of its pages is opened, a control of it is pressed or words are typed into it, by Escape in it, and by
   Back. The bookmark's lines and "Actions" leave it standing, since the save is there.
+- While a save is out ("Saving...") nothing is said to be lost. A press that leads away waits for the answer, the control pressed busy (aria-busy, dimmed,
+  the waiting cursor): landed, it goes where it led with no question; failed, or ten seconds with no answer, the question stands. Going on in the town
+  or Back lets the waiting press go. No new word is printed. The browser's Back does not wait.
 - src/store/tabDraft.js: a visitor's town not saved is kept in its tab's own storage, never on the device. It is taken up again by a reload; by a tab
   the browser had put away (`document.wasDiscarded`, or a load of the tab's own place whose page was never told that it was left); and while its save
   waits for a sign-in. By no other load. The 24 hours, and the rules that kept two tabs from taking each other's town, are gone with the one place
@@ -56,9 +59,15 @@ collection longer than its first page comes back with its first page alone, so a
   shared slot; the cases of two tabs are held of two tabs' own storages.
 - tests/hooks/useScreenSteps.test.jsx: the option `alone` is gone with its one reader. tests/ui/homeHeroAnonGauge, homeHeroPricingLink: the new line.
 - e2e: back-one-screen, made-town-actions, change-settings-line, draft-verbs-box, flow-a, saved-on-create: the new question's words (its slow save
-  also answers it on the way to the Library); back-one-screen
+  also answers it on the way to the Library, and
+  waits the ten seconds for its press while the save is out); back-one-screen
   also reads the forge page after the town's first page.
 New: tests/store/tabDraft.test.js, tests/ui/leavingCreate.test.jsx, e2e/leaving-create.spec.js, e2e/back-one-subpage.spec.js.
+
+## The other lane
+lane/saved-on-create-2026-12-25 is merged in up to 181d424e ("the second reading": a late save never replaces what stands in the editor, the dice rest
+while a save is out, Back after an editing page). A last commit that begins "SAVED ON CREATE ENDS AGAIN:" was announced; it was not there when this
+lane ended, so whatever follows 181d424e is not in here.
 
 ## What was run
 - Unit: 168 files that name what this lane touches, then 451 more (all of tests/lint among them, but for about 60 word and rule walkers of the

@@ -4,22 +4,10 @@
  * just under the site's bar while the town goes by, so it is seen at once wherever the press was made. The page makes room for it: what is read moves
  * down by its height and nothing is covered; the browser, which would hold the words still and let it cover them, is told not to.
  */
-import { useEffect, useLayoutEffect, useRef } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import InPlaceQuestion from '../primitives/InPlaceQuestion.jsx';
 import { DOSSIER_MAX } from '../dossier/dossierMax.js';
-
-/** The town's own page, and the bookmark in it, whose lines hold the save and so leave the question standing. */
-const TOWN = '.lk-dossier-card';
-const BOOKMARK = '.lk-dr, .lk-dr-row__more, .lk-dr-row__menu';
-const TAB_KEYS = new Set(['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End']);
-
-/** Whether this is the person going on in the town: a page of it opened, a control of it pressed, words typed into it. @param {Event} e */
-function goesOn(e) {
-  const el = e.target instanceof Element ? e.target : null;
-  if (!el?.closest(TOWN) || el.closest(BOOKMARK)) return false;
-  if (e instanceof KeyboardEvent) return TAB_KEYS.has(e.key) && !!el.closest('[role="tab"]');
-  return e.type === 'input' || !!el.closest('a[href], button, summary, [role="tab"]');
-}
+import { useGoingOnInTown } from './goingOnInTown.js';
 
 /** @param {{ name?: string | null, turn: number, onDiscard: () => void, onAway: () => void }} props turn: a press made while it stands asks anew */
 export default function LeaveQuestion({ name, turn, onDiscard, onAway }) {
@@ -47,11 +35,7 @@ export default function LeaveQuestion({ name, turn, onDiscard, onAway }) {
     makeRoom();
     return makeRoom;
   }, []);
-  useEffect(() => {
-    const on = (/** @type {Event} */ e) => { if (goesOn(e)) onAway(); };
-    for (const kind of ['click', 'input', 'keydown']) document.addEventListener(kind, on, true);
-    return () => { for (const kind of ['click', 'input', 'keydown']) document.removeEventListener(kind, on, true); };
-  }, [onAway]);
+  useGoingOnInTown(true, onAway);
   return (
     <div ref={box} className="lk-question-on-sheet lk-question-leave" style={{ maxWidth: DOSSIER_MAX }}>
       <InPlaceQuestion key={turn} title="Leave without saving?" body={`${name || 'This settlement'} is lost if you leave now.`}
