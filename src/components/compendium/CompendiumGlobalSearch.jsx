@@ -9,50 +9,25 @@
  * Keyboard: ↑/↓ move the highlight, Enter selects, Esc closes. Mouse:
  * hover highlights, click selects, click-outside closes.
  *
- * Matching + ranking live in the pure domain module
- * `domain/compendium/searchIndex.js`; this component is presentational.
+ * WHAT IS FOUND AND ITS ORDER are those of every search of the site (compendiumSearchList.js, domain/search/searchList.js). The owner's word
+ * of 2026-11-10 ("The search bar acts as a search bar that filters based on string matching") is overtaken by the owner's word of
+ * 2026-12-25: "not just exact matching text but related text or ideas as well sorted appropriately by relevance".
  */
 
-import { useState, useRef, useEffect, useMemo } from 'react';
-import { foldNameMarks } from '../../domain/display/nameMarks.js';
+import { Fragment, useState, useRef, useEffect, useMemo } from 'react';
 import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
 import IconButton from '../primitives/IconButton.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
+import { loadThemes, useSearchIdeas } from '../../hooks/useSearchIdeas.js';
 import { Funnel, EVENTS } from '../../lib/analytics.js';
 // H6: the institutions join the search as targets (not as per-entry pages).
-import { compendiumGlobalSearchIndex } from './institutionSearchEntries.js';
-import { searchLetters } from '../../lib/searchLetters.js';
+import { isListAsked } from '../../domain/search/searchList.js';
+import { askCompendium } from './compendiumSearchList.js';
+import { RELATED_WORD } from '../../copy/searchPage.js';
 
 // The category names each result in ONE ink (SITE-PAGE COMPENDIUM: the page's drop list is a ruled
 // list on the paper under the field, src/styles/compendiumPage.css; the accepted sample is silent on
 // the list, so the per-category colours of the old chips are not carried).
-
-/**
- * THE SEARCH FILTERS BY STRING MATCHING (the owner, 2026-11-10: "The search bar acts as a
- * search bar that filters based on string matching"). An entry matches when the text its row
- * shows (its name and its category), or another name it is known by (`also`), CONTAINS the typed string, case-insensitive and
- * with either apostrophe read as one (row 1243); no fuzzy
- * ranking, no prefix-only rule. Every match is listed (the list scrolls), names that match
- * before category-only matches, then the earlier match, the shorter name, the name.
- * Exported for the pin.
- * @param {string} query
- * @param {ReadonlyArray<{ term: string, category: string, also?: ReadonlyArray<string> }>} index
- */
-export function matchCompendium(query, index) {
-  const q = foldNameMarks(searchLetters(query)).trim();
-  if (!q) return [];
-  const hits = [];
-  for (const e of index) {
-    const term = foldNameMarks(searchLetters(e.term));
-    const at = term.indexOf(q);
-    if (at !== -1) hits.push({ e, rank: 0, at });
-    else if ((e.also || []).some((n) => foldNameMarks(searchLetters(n)).includes(q))) hits.push({ e, rank: 1, at: 0 });
-    else if (foldNameMarks(searchLetters(e.category)).includes(q)) hits.push({ e, rank: 2, at: 0 });
-  }
-  hits.sort((a, b) => (a.rank - b.rank) || (a.at - b.at) || (a.e.term.length - b.e.term.length)
-    || (a.e.term < b.e.term ? -1 : a.e.term > b.e.term ? 1 : 0));
-  return hits.map((h) => h.e);
-}
 
 /** The temporary words: an example of what THIS field finds (the owner, 2026-12-20; held by tests/ui/compendiumSearchExamples.test.jsx). */
 export const GLOBAL_SEARCH_EXAMPLE = 'Search the Compendium: blacksmith';
@@ -71,7 +46,11 @@ export default function CompendiumGlobalSearch({ onSelect }) {
   const dropdownMaxHeight = isMobile ? 'min(320px, 45vh)' : 320;
 
   const q = query.trim();
-  const results = useMemo(() => (q ? matchCompendium(q, compendiumGlobalSearchIndex()) : []), [q]);
+  // Every entry that answers, the best first (the list scrolls), then the few that only belong to the words, under their one word.
+  const ideas = useSearchIdeas(q !== '');
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- `ideas`: asked anew once the table of themes is there
+  const { direct, related } = useMemo(() => askCompendium(q), [q, ideas]);
+  const results = useMemo(() => [...direct, ...related], [direct, related]);
 
   // Close on click-outside.
   useEffect(() => {
@@ -115,7 +94,7 @@ export default function CompendiumGlobalSearch({ onSelect }) {
   };
 
   const showDropdown = open && results.length > 0;
-  const showEmpty = open && q.length > 0 && results.length === 0;
+  const showEmpty = open && isListAsked(q) && results.length === 0;
 
   // In the site grammar (the accepted sample's rule B): the field under the page's head, its clear
   // control inside it, and the drop list a ruled list on the paper under it. Behaviour as before.
@@ -131,7 +110,7 @@ export default function CompendiumGlobalSearch({ onSelect }) {
         placeholder={GLOBAL_SEARCH_EXAMPLE}
         value={query}
         onChange={(e) => { setQuery(e.target.value); setActive(0); setOpen(true); }}
-        onFocus={() => setOpen(true)}
+        onFocus={() => { setOpen(true); loadThemes(); }}
         onKeyDown={onKeyDown}
         role="combobox"
         aria-expanded={showDropdown}
@@ -153,14 +132,15 @@ export default function CompendiumGlobalSearch({ onSelect }) {
 
       {showDropdown && (
         <div id="compendium-search-results" role="listbox" className="cx-drop" style={{ maxHeight: dropdownMaxHeight }}>
-          {results.map((r, i) => (
-            <div key={r.id} id={`compendium-opt-${i}`} role="option" aria-selected={i === active} aria-label={`${r.term} (${r.category})`}>
+          {results.map((r, i) => (<Fragment key={r.id}>
+            {i === direct.length && <p className="sg-label cx-related" role="presentation">{RELATED_WORD}</p>}
+            <div id={`compendium-opt-${i}`} role="option" aria-selected={i === active} aria-label={i < direct.length ? `${r.term} (${r.category})` : `${r.term} (${r.category}), ${RELATED_WORD.toLowerCase()}`}>
               <button type="button" className="cx-opt" onMouseEnter={() => setActive(i)} onClick={() => choose(r)}>
                 <span className="cx-opt-term">{r.term}{r.doors && <UnderDevelopmentMark doors={r.doors} />}</span>
                 <span className="cx-opt-cat">{r.category}</span>
               </button>
             </div>
-          ))}
+          </Fragment>))}
         </div>
       )}
 

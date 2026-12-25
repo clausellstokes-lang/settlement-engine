@@ -4,7 +4,8 @@
  * are looking for some things (minus what's specifically in a dossier)"). Linked from the footer of every page.
  *
  * The field stands at the top in the Compendium search's own look and label form (styles/compendiumPage.css), ready to type in.
- * From the second letter on, what answers stands under it, group by group (lib/siteSearch/siteIndex.js). Before that the page lists
+ * From the second letter on, what answers stands under it, group by group, the group of the best answer first (lib/siteSearch/siteIndex.js);
+ * what only belongs to the words stands after the rest of its group under "Related". Before that the page lists
  * the site's pages, each with one short line.
  *
  * WHAT IS TYPED STAYS HERE: no request holds it and nothing counts it. It is kept in the address after the # (lib/searchHash.js), so
@@ -22,9 +23,12 @@ import '../../styles/siteWash.css';
 import '../../styles/wash/wash-terms.css';
 import '../../styles/compendiumPage.css';
 import '../../styles/searchPage.css';
-import { SEARCH_PAGE as W, fill } from '../../copy/searchPage.js';
+import { RELATED_WORD, SEARCH_PAGE as W, fill } from '../../copy/searchPage.js';
+import { useAccountKeysShown } from '../account/useAccountSurveyorGate.js';
 import { useEnsureSavedSettlementsLoaded } from '../../hooks/useOwnerScopedSaves.js';
 import { navigatePath } from '../../hooks/useRoute.js';
+import useSampleFork from '../../hooks/useSampleFork.js';
+import { useSearchIdeas } from '../../hooks/useSearchIdeas.js';
 import { viewToPath } from '../../lib/routes.js';
 import { hashOfWords, wordsInHash } from '../../lib/searchHash.js';
 import { accountParts, isAsked, makeSite, searchSite, sitePages } from '../../lib/siteSearch/siteIndex.js';
@@ -32,12 +36,19 @@ import { cutAtFound } from '../../lib/siteSearch/siteMatch.js';
 import { useStore } from '../../store/index.js';
 import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
 import Button from '../primitives/Button.jsx';
+import RefusalNotice from '../primitives/RefusalNotice.jsx';
 import IconButton from '../primitives/IconButton.jsx';
 
 /** How long the typing rests before the address is written and the number is spoken. */
 const REST = 500;
 
-const plainClick = (e) => !(e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey);
+const plainPress = (e) => !(e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey);
+const plainClick = (e) => !e.defaultPrevented && plainPress(e);
+
+/** When the reader last stepped back or forward. Heard from this page's first visit on: there is no step back to it before that. */
+let stepped = -Infinity;
+if (typeof window !== 'undefined') window.addEventListener('popstate', () => { stepped = performance.now(); });
+const steppedBack = () => performance.now() - stepped < 1000;
 
 /** Write the words to the address, with no new step back and no word to the router: the page is the same page. */
 function keepWords(words) {
@@ -51,34 +62,37 @@ function Found({ text, asked, inName = false }) {
   return cutAtFound(text, asked, inName).map((c, i) => (c.found ? <mark key={i}>{c.text}</mark> : c.text));
 }
 
-/** One place, whole as one link: its name, where it stands, its line. */
-function Place({ place, line, asked, onOpen }) {
+/** The kit's button without its box: the row's own look comes from the sheet (styles/searchPage.css), as the links' does. */
+const AS_A_ROW = Object.freeze(Object.fromEntries(['display', 'alignItems', 'justifyContent', 'gap', 'width', 'minHeight', 'padding', 'border', 'color', 'fontFamily', 'fontSize', 'fontWeight', 'whiteSpace', '--sf-btn-bg'].map((k) => [k, undefined])));
+/** One place, whole as one link: its name, where it stands, its line. A sample settlement has no address: its row is one press, in the same look. */
+function Place({ place, line, asked, onOpen, onVisit, busy = null }) {
+  const inside = (
+    <>
+      <span className="sp-head">
+        <span className="sp-name">
+          {busy && place.sample?.id === busy ? W.opening : asked ? <Found text={place.name} asked={asked} inName /> : place.name}
+        </span>
+        {place.doors && <UnderDevelopmentMark doors={place.doors} />}
+        {place.where && <span className="sp-where">{place.where}</span>}
+      </span>
+      {line && <span className="sp-line">{asked ? <Found text={line} asked={asked} /> : line}</span>}
+    </>
+  );
   return (
     <li>
-      <a
-        className="sp-place"
-        href={place.href}
-        onClick={(e) => { if (plainClick(e)) { e.preventDefault(); onOpen(place.href); } }}
-      >
-        <span className="sp-head">
-          <span className="sp-name">
-            {asked ? <Found text={place.name} asked={asked} inName /> : place.name}
-          </span>
-          {place.doors && <UnderDevelopmentMark doors={place.doors} />}
-          {place.where && <span className="sp-where">{place.where}</span>}
-        </span>
-        {line && <span className="sp-line">{asked ? <Found text={line} asked={asked} /> : line}</span>}
-      </a>
+      {place.sample
+        ? <Button variant="ghost" className="sp-place" style={AS_A_ROW} onClick={() => onVisit(place)}>{inside}</Button>
+        : <a className="sp-place" href={place.href} onClick={(e) => { if (plainClick(e)) { e.preventDefault(); onOpen(place.href); } }}>{inside}</a>}
     </li>
   );
 }
 
 /** The site's pages, before a word is typed; drawn once, not again at the first letter. */
-const AllPages = memo(function AllPages({ signedIn, onOpen }) {
+const AllPages = memo(function AllPages({ signedIn, keysShown, onOpen }) {
   const pages = useMemo(() => sitePages().filter((p) => p.only !== 'signed-out' || !signedIn), [signedIn]);
-  const parts = useMemo(() => accountParts().map((p) => ({ ...p, where: '' })), []);
+  const parts = useMemo(() => accountParts(keysShown).map((p) => ({ ...p, where: '' })), [keysShown]);
   const list = (places) => (
-    <ul className="sp-roll sp-roll--two">
+    <ul className="sp-roll">
       {places.map((p) => <Place key={p.href} place={p} line={p.lines[0]} onOpen={onOpen} />)}
     </ul>
   );
@@ -101,7 +115,8 @@ export default function SearchPage() {
   const saves = useStore((s) => s.savedSettlements);
   const signedIn = Boolean(user);
   const unread = useEnsureSavedSettlementsLoaded(user?.id);
-  const site = useMemo(() => makeSite({ signedIn, saves }), [signedIn, saves]);
+  const keysShown = useAccountKeysShown(); // the Account's own answer, so that a part it does not draw is not found
+  const site = useMemo(() => makeSite({ signedIn, saves, keysShown }), [signedIn, saves, keysShown]);
 
   const [query, setQuery] = useState(() => wordsInHash());
   const [opened, setOpened] = useState(/** @type {ReadonlyArray<string>} */ ([])); // the groups whose "Show all" was pressed
@@ -110,15 +125,26 @@ export default function SearchPage() {
   const results = useRef(/** @type {HTMLDivElement | null} */ (null));
   const held = useRef(query); // the words the address held when this page last read or wrote it
 
-  const groups = useMemo(() => searchSite(site, query), [site, query]);
+  const ideas = useSearchIdeas(true);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- `ideas`: asked anew once the table of themes is there
+  const groups = useMemo(() => searchSite(site, query), [site, query, ideas]);
   const asked = isAsked(query);
-  const count = groups.reduce((n, g) => n + g.hits.length, 0);
+  const count = groups.reduce((n, g) => n + g.hits.length + g.related.length, 0);
   const words = query.trim();
 
   const type = (next) => { setQuery(next); setOpened([]); };
 
-  // Ready to type in on arrival.
-  useEffect(() => { field.current?.focus({ preventScroll: true }); }, []);
+  // Ready to type in on every arrival, and when "Search" is pressed here again: once the site has moved the focus to the page
+  // (hooks/useFocusOnViewChange.js), which on a second arrival it does after this. A step back on a phone opens no keyboard.
+  useEffect(() => {
+    let id = 0;
+    const ready = () => { clearTimeout(id); id = window.setTimeout(() => field.current?.focus({ preventScroll: true }), 0); };
+    if (!(steppedBack() && window.matchMedia?.('(pointer: coarse)').matches)) ready();
+    // the link's own press was handled by the site before it is heard here, so it is prevented already
+    const again = (e) => { if (plainPress(e) && e.target.closest?.(`a[href="${viewToPath('search')}"]`)) ready(); };
+    window.addEventListener('click', again);
+    return () => { clearTimeout(id); window.removeEventListener('click', again); };
+  }, []);
 
   // Once the typing rests: the address keeps the words, and the number is spoken.
   useEffect(() => {
@@ -148,7 +174,18 @@ export default function SearchPage() {
 
   // The words the field holds now are kept first, so that Back finds them.
   const open = useCallback((href) => { keepWords((field.current?.value ?? '').trim()); navigatePath(href); }, []);
-  const links = () => [.../** @type {NodeListOf<HTMLElement>} */ (results.current?.querySelectorAll('a.sp-place, a.sp-more') ?? [])];
+  // A sample settlement is visited, by the act of its button elsewhere: no account, nothing saved, and it opens on Forge.
+  const { forkSample, busyId, refusal } = useSampleFork({ onNavigate: (view) => open(viewToPath(view)) });
+  const press = (/** @type {any} */ place) => (place.sample ? forkSample(place.sample)() : open(place.href));
+  const links = () => [.../** @type {NodeListOf<HTMLElement>} */ (results.current?.querySelectorAll('.sp-place, a.sp-more') ?? [])];
+  // The button goes with its press; the focus goes on to the first result that was not shown before.
+  const next = useRef(/** @type {{ id: string, at: number } | null} */ (null));
+  const showAll = (g) => { next.current = { id: g.id, at: g.first }; setOpened((was) => [...was, g.id]); };
+  useEffect(() => {
+    const to = next.current;
+    next.current = null;
+    if (to) /** @type {HTMLElement | undefined} */ (results.current?.querySelectorAll(`section[aria-labelledby="sp-${to.id}"] .sp-place`)[to.at])?.focus();
+  }, [opened]);
   const empty = () => { type(''); field.current?.focus(); };
 
   const onKeyDown = (e) => {
@@ -159,8 +196,8 @@ export default function SearchPage() {
     }
     const inField = e.target === field.current;
     if (inField && e.key === 'Enter') {
-      const first = groups[0]?.hits[0];
-      if (first) { e.preventDefault(); open(first.place.href); }
+      const first = groups[0]?.hits[0] || groups[0]?.related[0];
+      if (first) { e.preventDefault(); press(first.place); }
       return;
     }
     if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
@@ -194,6 +231,7 @@ export default function SearchPage() {
               placeholder={W.temporary}
               value={query}
               onChange={(e) => type(e.target.value)}
+              maxLength={100}
               autoComplete="off"
               autoCorrect="off"
               autoCapitalize="none"
@@ -210,22 +248,32 @@ export default function SearchPage() {
         </div>
 
         <div id="sp-results" ref={results}>
-          {!asked && <AllPages signedIn={signedIn} onOpen={open} />}
+          <RefusalNotice refusal={refusal} />
+          {!asked && <AllPages signedIn={signedIn} keysShown={keysShown} onOpen={open} />}
           {asked && groups.map((g) => {
             const whole = opened.includes(g.id) || g.first >= g.hits.length;
             return (
               <section key={g.id} className="sp-group" aria-labelledby={`sp-${g.id}`}>
                 <h2 id={`sp-${g.id}`}>{W.groups[g.id]}</h2>
-                <ul className="sp-roll">
+                {g.hits.length > 0 && <ul className="sp-roll">
                   {(whole ? g.hits : g.hits.slice(0, g.first)).map((h) => (
-                    <Place key={h.place.href} place={h.place} line={h.line} asked={h.asked} onOpen={open} />
+                    <Place key={h.place.href} place={h.place} line={h.line} asked={h.asked} onOpen={open} onVisit={press} busy={busyId} />
                   ))}
-                </ul>
+                </ul>}
                 {!whole && (
                   <Button variant="ghost" size="sm" className="sp-all" style={{ paddingLeft: 0 }} aria-label={`${fill(W.showAll, { count: g.hits.length })}: ${W.groups[g.id]}`}
-                    onClick={() => setOpened((was) => [...was, g.id])}>
+                    onClick={() => showAll(g)}>
                     {fill(W.showAll, { count: g.hits.length })}
                   </Button>
+                )}
+                {/* what only belongs to the words: after the rest of its group, under one quiet word */}
+                {g.related.length > 0 && (
+                  <>
+                    <p id={`sp-${g.id}-related`} className="sg-label sp-related">{RELATED_WORD}</p>
+                    <ul className="sp-roll" aria-labelledby={`sp-${g.id}-related`}>
+                      {g.related.map((h) => <Place key={h.place.href} place={h.place} line={h.line} asked={h.asked} onOpen={open} onVisit={press} busy={busyId} />)}
+                    </ul>
+                  </>
                 )}
               </section>
             );

@@ -184,6 +184,14 @@ describe('THE BEHAVIOUR: the same choices ask the server the same question and l
         address: `${window.location.pathname}${window.location.search}`,
         navigated: mocks.nav.navigate.mock.calls,
       };
+      // SET TO THE NEW TRUTH 2026-12-25 (SEARCH IDEAS): with typed words go those the site's table gives for them, two keys of `filters` and
+      // nothing else (tests/domain/search/searchGalleryWords.test.js); the rest of the question is the recorded one.
+      for (const [, ask] of calls) {
+        const { words, related, ...filters } = ask.filters;
+        if (!ask.search_query) expect([words, related]).toEqual([undefined, undefined]); // ("moss" has no other word, and is sent alone)
+        expect([...(words || []), ...(related || [])].length).toBeLessThanOrEqual(12);
+        ask.filters = filters;
+      }
       record[key] = got;
       if (process.env.GALLERY_GUARD_RECORD === '1') {
         const prior = fs.existsSync(RECORD) ? JSON.parse(fs.readFileSync(RECORD, 'utf8')) : {};

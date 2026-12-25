@@ -110,6 +110,9 @@
   .sg .lib-pair { gap: var(--space-4); }
 }
 
+/* the quiet word over a search's related settlements */
+.sg .lib-related { margin: var(--space-4) 0 var(--space-2); }
+
 /* THE LIST AT A SETTLEMENT'S ADDRESS stands on a settlement's ground until the Library has said that it does not hold that settlement; from then on
    it has the Library's own ground and paper (App.jsx, `listAtItsAddress`), and nothing here. A settlement's ground draws no paper of its own (siteWash.css, section 6): the
    sheet carries that ground's paper itself, so that no word stands on the painting. The paper is placed from the sheet (that ground's

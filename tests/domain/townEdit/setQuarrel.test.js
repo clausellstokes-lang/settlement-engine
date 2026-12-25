@@ -153,7 +153,12 @@ describe('what a choice writes', () => {
     const turned = changed(s, { id: idOf(quarrel), from: may.to, to: may.from, about: may.about }).after;
     const row = held(s, turned, at, quarrel, [may.to, may.from], may.about);
     expect([row.issue, row.stakes, row.plotHooks]).toEqual([quarrel.issue, quarrel.stakes, quarrel.plotHooks]);
-    expect(changed(turned, { id: idOf(row), from: may.from, to: may.to, about: may.about }).after).toEqual(s);
+    // SET TO THE NEW TRUTH 2026-12-25 (CONFLICT PEOPLE, the chair's ruling): the record remembers that its maker chose the conflict, and nothing else is other
+    const back = changed(turned, { id: idOf(row), from: may.from, to: may.to, about: may.about }).after;
+    expect(back.townPlaces.madeQuarrels).toEqual([{ issue: quarrel.issue }]);
+    const { madeQuarrels: _mark, ...places } = back.townPlaces;
+    const { townPlaces: _places, ...rest } = back;
+    expect(Object.keys(places).length ? { ...rest, townPlaces: places } : rest).toEqual(s);
   });
 
   test('a ready conflict that is pressed is the conflict: its words stand on the page letter for letter as they were offered', async () => {

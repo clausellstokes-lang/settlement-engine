@@ -23,6 +23,7 @@ import { lettingCoversGo } from './galleryCovers.js';
 import { track, EVENTS } from './analytics.js';
 import { REACTION_KEYS } from '../data/galleryReactionVocab.js';
 import { AGE_BAND_IDS } from '../domain/ageBands.js';
+import { galleryWordsWith, markRelated } from './gallerySearchWords.js';
 import { resolveSettlementTerrain, terrainOrNull } from '../domain/resolveTerrain.js';
 import { clampAliveness } from './galleryAliveness.js';
 import { listedMakerFrom } from './avatarUpload.js';
@@ -992,12 +993,14 @@ function sanitizeReport(row) {
 }
 
 async function fetchPublicGalleryViaRpc({ page, pageSize, excludeCurated, sort, search, filters, summaries }) {
+  const typed = String(search || '').trim(); // a space still being typed is no part of a word
+  const { more, later } = await galleryWordsWith(typed);
   const { data, error } = await supabase.rpc('list_gallery_dossiers', {
     page_number: page,
     page_size: pageSize,
     sort_key: sort,
-    search_query: search,
-    filters: normalizeGalleryFilters(filters),
+    search_query: typed,
+    filters: { ...normalizeGalleryFilters(filters), ...more },
     exclude_curated: excludeCurated,
   });
   // There is nothing to fall back TO: the direct-table read was removed as a
@@ -1007,10 +1010,12 @@ async function fetchPublicGalleryViaRpc({ page, pageSize, excludeCurated, sort, 
   if (error) throw new Error(error.message || 'Could not load the gallery');
   const rows = summaries ? await withSummaries(data) : data || [];
   const total = Number(rows[0]?.total_count) || rows.length;
+  const items = rows.map(sanitizeTile);
+  if (more.related) await markRelated(items, typed, more.words);
   return {
-    items: rows.map(sanitizeTile),
+    items,
     hasMore: total > (page + 1) * pageSize,
-    total,
+    total, ...(later ? { later } : {}), // `later`: the words that belong to the typed ones came too late for this answer
   };
 }
 

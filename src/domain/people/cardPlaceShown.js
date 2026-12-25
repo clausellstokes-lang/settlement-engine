@@ -8,7 +8,8 @@
  *   - "leaves judging to the court", of a ruler whom a tie has appointed to judge.
  * Another line of the same table, or one of the three below, takes its place, always the same one for a person. No draw.
  *
- * ONE READER for the birth's last word (`npcStructure.js :: settleCardPlacesToRecord`) and for every page of a settlement saved before.
+ * ONE READER for the birth's last word (`npcStructure.js :: settleCardPlacesToRecord`) and, through `display/npcInteriorityRead.js ::
+ * npcOnImportsOf`, for every page of a settlement saved before.
  * What a maker wrote stays. Pure.
  * @enforced-by tests/domain/people/cardPlaceShown.test.js
  */

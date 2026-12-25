@@ -399,6 +399,7 @@ export function leftPlace(cause, thing, town, where = '') {
     case 'history_held': return { left: `The past events of ${town} stay.` };
     case 'not_redealt': return { left: `The other NPCs of ${town} stay.` };
     case 'words_name_gone': return { left: thing ? `Some words on ${thing} still mention what you removed.` : 'Some words still mention what you removed.' };
+    case 'words_name_ended': return { left: thing ? `Some words on ${thing} still mention what is gone.` : 'Some words still mention what is gone.' }; // a conflict that ended by itself (peaceEnds.js): nobody removed it
     case 'makers_words_on_removed': return { removed: `Your own words on ${thing || 'it'}` };
     case 'hide_on_removed': return { left: `What you hid of ${thing} stays hidden.` };
     case 'maker_mark_on_removed': return { left: /^(?:_userEdits|userCanon)\b/.test(where) ? `Your own words on ${thing} stay as you wrote them.` : `What you hid of ${thing} stays hidden.` };
