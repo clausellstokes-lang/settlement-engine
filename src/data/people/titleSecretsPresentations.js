@@ -2040,7 +2040,7 @@ const ROWS = [
     S("Reports more patrols than were made, and keeps the pay for the rest",
       "Nobody has patrolled some of those paths in a long time"),
     S("Let a raiding party through once to save their own patrol, and told no one",
-      "The travellers who were robbed on the road are still asking how the raiders got through"),
+      "The people who were robbed are still asking how the raiders got through"),
   ], [
     P("cautious", "Weathered and watchful, with a bow and a patrol's dust on the boots.",
       "Asks where you have come from and where you are going."),

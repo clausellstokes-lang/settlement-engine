@@ -27,7 +27,7 @@ export const LINES_SAID_BEFORE = Object.freeze({
   stakes: Object.freeze({
     'The taverns would buy their ale somewhere else': 'The buyers would get their ale somewhere else',
     'The flood was real, but the reserves were already gone. One date is missing from the paperwork': 'The damp was real, but the reserves were already gone. One date is missing from the paperwork',
-    'The families who lost people in that raid are still asking how the raiders got through': 'The travellers who were robbed on the road are still asking how the raiders got through',
+    'The families who lost people in that raid are still asking how the raiders got through': 'The people who were robbed are still asking how the raiders got through',
     'The last dream was about this place': 'The last dream was of their own funeral',
     'It is not asleep any more': 'It has begun to call them by name',
     'It has been seen at the edge of the fields': 'Twice since, it has come to their own door at night',

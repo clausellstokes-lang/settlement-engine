@@ -1,6 +1,6 @@
 # STATE: people, their ties, wants, secrets, hooks and rumours
 
-Lane lane/slips-people-2026-12-25, cut from lane/join-7-2026-12-25 at ccb8a3b1; that lane is merged in at d64e82af5. The list is people.md beside this file.
+Lane lane/slips-people-2026-12-25, cut from lane/join-7-2026-12-25 at ccb8a3b1; that lane is merged in at 14e1cbe85. The list is people.md beside this file.
 
 ## What stands
 
@@ -37,7 +37,7 @@ Nothing of this list is open. The chair closes the registers and the goldens nam
 
 ## What is red and why
 
-Each red file was laid beside the join lane, first at 148fa09c and then at ba8463c66, test name by test name. What is not named here was red there with the same names.
+Each red file was laid beside the join lane, at 148fa09c, at ba8463c66 and at d64e82af5, test name by test name. What is not named here was red there with the same names.
 
 Tests set to the new truth, each with its reason on the line:
 
@@ -50,7 +50,7 @@ Tests set to the new truth, each with its reason on the line:
 - tests/generators/pdfCureMentorElderFirst.test.js: the elder of two is named as the mentor again, which the chair has ruled stays.
 - tests/generators/people/standing.test.js is green again by a cure, not by the test: a tie that the record remembers another way
   (src/generators/people/tiesFollow.js) keeps the line it says, and what is remembered follows it.
-- tests/lint/presumedThings.shared.mjs: the count of goalSecretRefusals.js, two fewer, since the brewer's line names no taverns.
+- tests/lint/presumedThings.shared.mjs: the count of goalSecretRefusals.js, three fewer, since the brewer's line names no taverns and the famine's no flood.
 - tests/lint/boundCardLinesReaders.walker.test.js: linesThatFit.js is one more reader through the helper it asks for.
 - tests/domain/bar4PeopleKinds.test.js: a teacher's line is written the elder first, so one row says it the other way round and one witness moved.
 - tests/generators/bar3People2Rows.test.js: good-humoured and wrathful are contrary on the one table, so another pair of the same town stands as the witness.
@@ -77,7 +77,7 @@ For the chair to close, the lane has not touched them:
   through linesThatFit.js. Until it is struck tests/lint/writerReach.walker.test.js stops as it loads.
 - tests/domain/storedTitleHonorific127.test.js: src/domain/people/linesThatFit.js reads `gender` twice (a beard on a woman's card; the title in the culture's words, handed to titleShownIn).
 - tests/lint/factLayers.walker.test.js: one reader more, src/domain/people/linesThatFit.js.
-- tests/lint/domainAnyCastBaseline.test.js: one file more, src/domain/people/linesThatFit.js.
+- tests/lint/domainAnyCastBaseline.test.js: one file more, src/domain/people/linesThatFit.js. The counts of rumorWords.js, rumourEdits.js, personGrounds.js and roots.js moved with the six classes.
 - tests/lint/tuningRegister.walker.test.js: one named number more, POSTED_AT in src/domain/voices/roots.js, and the numbers of roots.js and bonds.js have one more dependent.
 - tests/lint/presumedThings.register.json and presumedThings.widened.register.json hold nine rows with nothing behind them now. Four are of
   lines said anew: the go-between of the hamlet (its new words want the row, for the same reason) and three on the brewer's taverns. Five are
@@ -319,7 +319,7 @@ In the file named with each:
 114. {A}'s rivals have started asking {B} questions, since the two are family. (src/data/npcData.js, a tie of family)
 115. Sold off the settlement's emergency stores three months ago and reported them lost to the damp (src/data/stressInstitutionEffects.js)
 116. The damp was real, but the reserves were already gone. One date is missing from the paperwork (src/data/stressInstitutionEffects.js)
-117. The travellers who were robbed on the road are still asking how the raiders got through (src/data/people/titleSecretsPresentations.js)
+117. The people who were robbed are still asking how the raiders got through (src/data/people/titleSecretsPresentations.js)
 118. The last dream was of their own funeral (src/data/rareSecrets.js)
 119. It has begun to call them by name (src/data/rareSecrets.js)
 120. Twice since, it has come to their own door at night (src/data/rareSecrets.js)
