@@ -43,7 +43,9 @@ describe('the head of the Power page, in print', () => {
     expect(at('Public legitimacy')).toBe(`${vm.power.legitimacy.label[0]}${vm.power.legitimacy.label.slice(1).toLowerCase()}`);
     expect(at('Stability')).toBeTruthy();
     expect(at('Ruler')).toMatch(/^.+, Merchant Queen$/);
-    expect(said).toContain('The Merchants rule because no other power here is as strong. One family keeps the seat.');
+    // RE-AIMED 2026-12-25: "One family keeps the seat." was said after it with no reason; the Government row above says it, so it is gone, by 7772bd93b1
+    expect(said).toContain('The Merchants rule because no other power here is as strong.');
+    expectAbsentWithAnchor(said.join(''), 'One family keeps the seat', 'no other power here is as strong');
     const all = said.join('');
     expect(all).not.toMatch(/GOVERNING|GOVERNANCE|PUBLIC LEGITIMACY|STABILITY|POWER DISTRIBUTION|Governance fractured/); // anchored: the head's lines are asserted above
     const powers = vm.power.factions.filter((f) => !f.of);

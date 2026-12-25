@@ -120,7 +120,7 @@ test.describe('every page uses its paper', () => {
       test.setTimeout(120_000);
       await signIn(page, AUTH.paid, names);
       await open(page, path);
-      if (names.length) await expect(page.getByRole('button', { name: /^Open / })).toHaveCount(names.length);
+      if (names.length) await expect(page.getByTestId('settlement-card')).toHaveCount(names.length);
       expect(await faults(page, path)).toEqual([]);
     });
   }

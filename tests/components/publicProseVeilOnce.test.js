@@ -41,7 +41,8 @@ describe('R12: the composer strips the record once and the readers draw from wha
 
   it("the stripped record leaves the owner's record untouched", () => {
     // RE-AIMED 2026-12-22 (RUN 2, a sample that moved with the law of the seat, AB-20): soak1k-40 is the lowest soak town whose capture state is corrupted (was soak1k-15)
-    const owner = birth(40).settlement;
+    // RE-KEYED 2026-12-25: soak1k-40 (a capture now) -> soak1k-15, the lowest again; the joined lanes of 2026-12-24 and 25 (goods, trade and the people of a conflict) dealt the births anew; the lowest of the family that shows it
+    const owner = birth(15).settlement;
     const before = JSON.stringify(owner);
     const stripped = publicVeiledRecordOf(owner);
     expect(JSON.stringify(owner)).toBe(before);

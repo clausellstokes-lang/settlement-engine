@@ -59,13 +59,13 @@ describe('the house of worship in its own word', () => {
         const said = institutionDescShown({ name: 'A house', desc: poolLineOf(id) }, s, { audience });
         if (COMPOUND.test(said)) wrong.push(`${culture} ${audience}: ${said}`);
       }
-      for (const l of ['Temple tithes & rents', 'Temple tithes', 'church sway', 'church guidance']) if (COMPOUND.test(churchLineShown(l, s))) wrong.push(`${culture}: ${churchLineShown(l, s)}`);
+      for (const l of ['Temple tithes and rents', 'Temple tithes', 'church sway', 'church guidance']) if (COMPOUND.test(churchLineShown(l, s))) wrong.push(`${culture}: ${churchLineShown(l, s)}`);
     }
     expect(wrong).toEqual([]);
     expect(CHURCH_PHRASES_ELSEWHERE.length).toBeGreaterThan(30);
     const arabic = place('arabic', 'town', [{ name: 'Parish church' }]);
-    expect([churchLineShown('Temple tithes & rents', arabic), churchLineShown('church sway', arabic)]).toEqual(['Offerings & rents', 'faith sway']);
-    expect(churchLineShown('Temple tithes & rents', place('steppe', 'town', [{ name: 'Parish church' }]))).toBe('Temple offerings & rents');
+    expect([churchLineShown('Temple tithes and rents', arabic), churchLineShown('church sway', arabic)]).toEqual(['Offerings and rents', 'faith sway']);
+    expect(churchLineShown('Temple tithes and rents', place('steppe', 'town', [{ name: 'Parish church' }]))).toBe('Temple offerings and rents');
     const foundlings = { name: 'Foundling home', desc: poolLineOf('catalog:town/Religious/Foundling home') };
     expect(institutionDescShown(foundlings, arabic, { audience: 'owner' })).toContain('Usually run by the clergy.');
   });

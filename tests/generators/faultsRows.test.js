@@ -40,13 +40,15 @@ const TWIN_C = 'A yearly draw for regional traders, though the fine goods the to
  * prints the twin: r2r-town-10 -> r2r-town-61, r2s-monster_pressure-town-3 -> r2s-monster_pressure-town-57,
  * r2s-wartime-town-2 -> r2s-wartime-town-7, bar0-town-occupied-rand-35 -> bar0-town-occupied-rand-78, r2r-town-50 ->
  * r2r-town-87. Fifteen rows before and after; no matcher changed. */
+// RE-KEYED 2026-12-25: r2r-town-56 -> 82, bar0-town-calm-rand-46 -> 101, bar0-town-occupied-rand-47 -> 95, r2s-famine-town-1 -> 32: a good the account
+// buys is no longer listed as needed (the goods account of 2026-12-24 (ab02afaf09, 1a13ff4fbe, c2b45fb3c5)); each the lowest of its family not already here
 const UNMET = Object.freeze([
-  ['bar0-town-calm-rand-45', LINE_A, TWIN_A], ['r2r-town-56', LINE_A, TWIN_A], ['r2r-town-57', LINE_A, TWIN_A],
+  ['bar0-town-calm-rand-45', LINE_A, TWIN_A], ['r2r-town-82', LINE_A, TWIN_A], ['r2r-town-57', LINE_A, TWIN_A],
   ['r2s-recently_betrayed-town-0', LINE_A, TWIN_A], ['r2r-town-61', LINE_B, TWIN_B], ['r2s-monster_pressure-town-57', LINE_B, TWIN_B],
   ['r2s-wartime-town-7', LINE_B, TWIN_B],
-  ['bar0-town-calm-rand-46', LINE_C, TWIN_C], ['bar0-town-occupied-rand-46', LINE_C, TWIN_C], ['bar0-town-occupied-rand-47', LINE_C, TWIN_C],
+  ['bar0-town-calm-rand-101', LINE_C, TWIN_C], ['bar0-town-occupied-rand-46', LINE_C, TWIN_C], ['bar0-town-occupied-rand-95', LINE_C, TWIN_C],
   ['bar0-town-occupied-rand-78', LINE_C, TWIN_C], ['r2r-town-47', LINE_C, TWIN_C], ['r2r-town-87', LINE_C, TWIN_C],
-  ['r2s-famine-town-1', LINE_C, TWIN_C], ['r2s-indebted-town-1', LINE_C, TWIN_C],
+  ['r2s-famine-town-32', LINE_C, TWIN_C], ['r2s-indebted-town-1', LINE_C, TWIN_C],
 ]);
 /** THE NEGATIVES: the fair's line drawn and the need list names no luxury (salt, gold/silver ore, livestock, stone, nothing). */
 // RE-KEYED 2026-12-23 (RUN 15; the forge's figures were set for the opening, 3d53e4737e to d4c98b156a, so every seed deals another settlement),

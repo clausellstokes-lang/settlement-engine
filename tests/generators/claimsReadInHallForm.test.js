@@ -40,7 +40,9 @@ const recordTabs = (s) => ({
 /** the reader's three: [town, the power, its word, the claim's opening as the power step left it] */
 const READER = /** @type {Array<[string, string, string, string]>} */ ([
   ['r2r-metropolis-35', 'The Commercial Circle', 'Minor', 'Dominant commercial class at a trade nexus;'],
-  ['r2r-metropolis-22', 'The Landed Bloc', 'Minor', 'Hereditary landowners whose land rights and military obligations are structurally embedded'],
+  // RE-KEYED 2026-12-25: r2r-metropolis-22 -> 173, the forge moved on 2026-12-24 and 2026-12-25 and 22 has no Landed Bloc now; the one of 200 whose bloc is told this very claim once the
+  // conservation's second reading is taken out of a scratch copy
+  ['r2r-metropolis-173', 'The Landed Bloc', 'Minor', 'Hereditary landowners whose land rights and military obligations are structurally embedded'],
   ['r2r-metropolis-56', 'Merchants', 'Suppressed', 'The established merchants fund civic works and expect access to the hall in return.'],
 ]);
 /** the control: a claim in its hall form beside a word that fell and does not deny it (Strong to Significant) */

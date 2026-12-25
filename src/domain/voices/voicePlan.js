@@ -3,7 +3,7 @@
  * owner's fourth to ninth messages, `SURVEY-CHARTER.md`; the design's §4; VOICES-CARDS' `F-proposal.md`, accepted with the
  * chair's twelve rulings of E28).
  *
- *   voicePlanOf(settlement, { audience, customTraditions })   the whole page's plan, memoised on the record
+ *   voicePlanOf(settlement, { audience, customTraditions, shared })   the whole page's plan, memoised on the record
  *   quoteFor(plan, kind, id)                                   one card's quote, or null (the card is silent)
  *
  * THE FRAME: every unmarked sentence of the page is the surveyor's; only townspeople are quoted, and sparingly. A quote
@@ -53,9 +53,16 @@
  * (6), named for the owner's veto): where a liar and their house's card stand, that card is drawn outside the odds and the
  * tab budget, speaks first on its tab, and counts under the tab's cap.
  *
- * THE SHARED PAGE SHOWS NO QUOTE (ruling 12): the plan is EMPTY for every audience but the owner's own ('owner'). The
- * share strips the key (`_seed`) and whether a card speaks, and who, would tell a reader what is hidden. The player view
- * inside the owner's app is a reader's audience too.
+ * A READER HEARS NO QUOTE (ruling 12): the plan is EMPTY for every audience but the owner's ('owner'), for whether a card
+ * speaks, and who, would tell a reader what is hidden. A reader's are a page shared with its secrets hidden, a private
+ * link, and the player view inside the owner's app.
+ * A SETTLEMENT SHARED WHOLE SPEAKS (the chair's order of 2026-12-25): where its maker shows the secrets, the page's audience
+ * is the owner's, and the plan is made of THE RECORD AS IT IS SERVED and nothing else. Who or what the maker hid there is
+ * not in that record, so it signs no line and no line names it (tests/security/voicesSharedWhole.test.js). The share strips
+ * `_seed`; the key is the record's `id`, which it keeps, so most lines are the maker's own page's.
+ * NOBODY WHISPERS THERE (`shared`): the town's rumours and what is so of them are kept back on every shared page until the maker
+ * shows one (display/rumorLift.js), secrets shown or not; and nobody's age is served, so no line stands on one. A tradition is
+ * printed there as its maker's save drew it, with no card, so nobody speaks of one either.
  *
  * THE TOWN'S KEY (ruling 1): `pickKeyOf` below, ONE local function: the record's `id`, else its `_seed`, else its name, so an
  * imported copy and a renamed town keep their quotes. Point 124 moves every pick onto `domain/display/pickKey.js ::
@@ -85,7 +92,7 @@ export const TEMPERS = Object.freeze(['welcoming', 'transactional', 'cautious', 
 export const DEFAULT_TEMPER = 'transactional';
 /** Missing home: one voice a page at most (N-95 point 2 (e)). */
 export const MISSING_HOME_POOL = 'person.roots-missing-home';
-/** The one audience that hears quotes (ruling 12). */
+/** The one audience that hears quotes (ruling 12): the maker's, and that of a page shared with its secrets shown. */
 export const OWNER_AUDIENCE = 'owner';
 
 /** @typedef {import('./cardsOf.js').VoiceCard} VoiceCard */
@@ -222,14 +229,14 @@ export function filled(text, fill) {
 const MEMO = new WeakMap();
 
 /**
- * THE PLAN for one record and audience (memoised on the record's identity; a custom-traditions list joins the key).
+ * THE PLAN for one record and audience (memoised on the record's identity; a custom-traditions list, and whether the page is a shared one, join the key).
  * @param {Record<string, unknown> | null | undefined} settlement
- * @param {{ audience?: string, customTraditions?: unknown }} [options]
+ * @param {{ audience?: string, customTraditions?: unknown, shared?: boolean }} [options]
  * @returns {VoicePlan}
  */
 export function voicePlanOf(settlement, options = {}) {
   if (!settlement || typeof settlement !== 'object' || options.audience !== OWNER_AUDIENCE) return EMPTY_PLAN;
-  const memoKey = Array.isArray(options.customTraditions) && options.customTraditions.length ? JSON.stringify(options.customTraditions) : '';
+  const memoKey = `${options.shared === true}${Array.isArray(options.customTraditions) && options.customTraditions.length ? JSON.stringify(options.customTraditions) : ''}`;
   let byKey = MEMO.get(settlement);
   if (!byKey) { byKey = new Map(); MEMO.set(settlement, byKey); }
   const held = byKey.get(memoKey);
@@ -317,13 +324,13 @@ export function liarOf(settlement, npcs, identity, instByName) {
 }
 
 /**
- * @param {Record<string, unknown>} s @param {{ customTraditions?: unknown }} options @returns {VoicePlan}
+ * @param {Record<string, unknown>} s @param {{ customTraditions?: unknown, shared?: boolean }} options @returns {VoicePlan}
  */
 function composePlan(s, options) {
   const T = VOICES_TUNING;
   // the town's identity (ruling 1: `display/pickKey.js :: pickKeyOf`): every draw of the plan keys on it
   const identity = pickKeyOf(s);
-  const cards = cardsOf(s, { customTraditions: options.customTraditions });
+  const cards = cardsOf(s, { customTraditions: options.customTraditions, shared: options.shared === true });
   const ctx = cards.context;
   const npcs = /** @type {Record<string, unknown>[]} */ ((Array.isArray(s.npcs) ? s.npcs : []).filter((n) => n && typeof n === 'object'));
   const config = s.config;

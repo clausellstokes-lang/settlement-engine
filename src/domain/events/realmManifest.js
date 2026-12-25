@@ -98,7 +98,7 @@ const darkMomentum = () => no(
 );
 const darkLifecycle = () => no(
   ['The settlement lifecycle layer is not active in this campaign.'],
-  [`Pick a world-alive preset, or light “New & lost steadings” under ${WAVES_PATH}.`],
+  [`Pick a world-alive preset, or light “New and lost steadings” under ${WAVES_PATH}.`],
 );
 const darkCalamity = () => no(
   ['The calamity layer is not active in this campaign.'],
@@ -640,7 +640,7 @@ const REALM_VETO_PROSE_LOCAL = {
   reconsideration_gate_dark: () => `The momentum layer is not active in this campaign. Pick a world-alive preset, or light “Momentum” under ${WAVES_PATH}.`,
   reconsideration_no_course: d => `${d || 'That settlement'} is not set on any course.`,
   calamity_gate_dark: () => 'The calamity layer is not active in this campaign. Pick the Dramatic Campaign or Full Simulation preset: the calamity mover rides those presets.',
-  lifecycle_gate_dark: () => `The settlement lifecycle layer is not active in this campaign. Pick a world-alive preset, or light “New & lost steadings” under ${WAVES_PATH}.`,
+  lifecycle_gate_dark: () => `The settlement lifecycle layer is not active in this campaign. Pick a world-alive preset, or light “New and lost steadings” under ${WAVES_PATH}.`,
   steading_refused: d => d || 'It cannot found a steading.',
   abandon_refused: d => d || 'Only a thorpe can be abandoned.',
   resettle_refused: d => d || 'It cannot be settled again.',

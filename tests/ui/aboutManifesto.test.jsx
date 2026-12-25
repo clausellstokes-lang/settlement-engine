@@ -24,9 +24,7 @@ import { describe, it, expect, afterEach, vi } from 'vitest';
 // tests/ui/compendiumOperationsHidden.test.jsx. This file reads the section drawn (the switch set on before the modules load);
 // every assertion is as it was.
 vi.hoisted(() => { vi.stubEnv('VITE_COMPENDIUM_OPERATIONS_SHOWN', 'true'); });
-import { render, cleanup, fireEvent, waitFor } from '@testing-library/react';
-import { fixture as landingFixture } from '../../src/components/home/landingFixture.js';
-import { FORK_PRIORITIES_ROLLED, GENERATION_INTENT_SAMPLE_FORK } from '../../src/lib/generationIntent.js';
+import { render, cleanup, fireEvent } from '@testing-library/react';
 
 import { COMPENDIUM_DATA as CD } from '../../src/domain/compendium/generated/compendiumData.generated.js';
 import { shownOperations } from '../../src/lib/underDevelopmentOperations.js';
@@ -127,30 +125,23 @@ describe('About manifesto — the trust page', () => {
   });
 });
 
-// ⛔ "VISIT CNOCBY" IS A CURATED REPLAY (chair ruling, 2026-10-30). It replays the
-// lf-033 fixture (Cnocby, a village) and asks as a curated fork, so a signed-out visitor is
-// handed the identical town rather than a Town clamp or a floor refusal; the lane half of
-// the pin (the fixture's own config reaching the engine) lives in tests/ui/anonPreGenLocked.
-describe('About: the exact-town replay', () => {
-  // …and says, from the fixture's own recorded mode, that its frozen birth rolled its priorities (the chair's
-  // ruling of 2026-12-14); the town it forges is compared whole in tests/ui/homeLanding.test.jsx.
-  it('replays the fixture seed as a curated fork, with its birth\'s recorded mode', async () => {
-    const generateSettlement = vi.fn(async () => null);
-    Object.assign(storeState, {
-      generateSettlement, updateConfig: vi.fn(), setWizardMode: vi.fn(),
-      setRandomSliderMode: vi.fn(), clearNeighbour: vi.fn(), clearRefusal: vi.fn(), lastRefusal: null,
-    });
+// RE-AIMED 2026-12-25 (SAMPLE WORDS I): "Visit Cnocby" leads to the village's own page in the Gallery. OLD each press replayed the fixture's seed and settings
+// through the forge (chair ruling, 2026-10-30); NEW nothing is forged, and that the page's village is the fixture's is held whole in tests/ui/homeLanding.
+describe('About: the way to the village', () => {
+  it('stands twice, and each leads to its page', async () => {
+    const generateSettlement = vi.fn();
+    Object.assign(storeState, { generateSettlement });
+    window.scrollTo = () => {};
     const AboutPage = (await import('../../src/components/about/AboutWhatThisIs.jsx')).default;
     const { getAllByRole } = render(<AboutPage />);
     // Twice on the page: after the granary's story (the owner, 2026-12-24) and at its foot. Both open the same village.
-    const buttons = getAllByRole('button', { name: 'Visit Cnocby' });
-    expect(buttons.map((b) => b.closest('section').id)).toEqual(['the-premise', 'examine-it']);
-    fireEvent.click(buttons[1]);
-    await waitFor(() => expect(generateSettlement).toHaveBeenCalledTimes(1));
-    fireEvent.click(buttons[0]);
-    await waitFor(() => expect(generateSettlement).toHaveBeenCalledTimes(2));
-    expect(generateSettlement.mock.calls[0]).toEqual(generateSettlement.mock.calls[1]);
-    expect(landingFixture.forge.randomSliderMode, 'the frozen birth rolled its priorities').toBe(true);
-    expect(generateSettlement).toHaveBeenCalledWith(landingFixture.seed, { intent: GENERATION_INTENT_SAMPLE_FORK, config: landingFixture.forge.config, forkPriorities: FORK_PRIORITIES_ROLLED });
+    const links = getAllByRole('link', { name: 'Visit Cnocby' });
+    expect(links.map((b) => b.closest('section').id)).toEqual(['the-premise', 'examine-it']);
+    for (const link of links) {
+      window.history.replaceState(null, '', '/about');
+      fireEvent.click(link);
+      expect(window.location.pathname).toBe('/gallery/cnocby');
+    }
+    expect(generateSettlement).not.toHaveBeenCalled();
   });
 });

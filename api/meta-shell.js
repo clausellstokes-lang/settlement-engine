@@ -20,7 +20,7 @@
  * @param {Request} request
  * @returns {Promise<Response>}
  */
-import { cardFactsOf, injectGalleryMeta } from './_galleryMeta.js';
+import { cardFactsOf, injectGalleryMeta, sampleCardFacts } from './_galleryMeta.js';
 import { resolveMetaRoute, publicRouteOf, buildMetaForKind } from './_metaShell.js';
 
 const SUPABASE_URL = process.env.VITE_SUPABASE_URL || process.env.SUPABASE_URL || '';
@@ -72,7 +72,7 @@ async function fetchDataForRoute(route) {
       rpc('get_gallery_dossier', { dossier_slug: route.slug }),
       rpc('get_gallery_summaries', { p_slugs: [route.slug] }),
     ]);
-    return cardFactsOf(row, said);
+    return cardFactsOf(row, said) ?? sampleCardFacts(route.slug);
   }
   // 'gallery-index' carries no per-record fetch. A generic-but-valid card renders
   // without it. (The /world seed post is retired, point 129.)

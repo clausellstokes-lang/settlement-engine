@@ -61,8 +61,8 @@
    [
     "war",
     "root",
-    "the war & faith glyphs",
-    "a6ec01d45b3125d9"
+    "the war and faith glyphs",
+    "9f8228e4862d731d"
    ]
   ],
   "src/components/CompendiumPanel.jsx": [
@@ -717,12 +717,6 @@
     "6f7ec1ea50c43f3e"
    ],
    [
-    "smith",
-    "words-6: pass",
-    "This button forges a small mountain village, the same one for everyone. You need no account.",
-    "5883328e19413fec"
-   ],
-   [
     "house: fishmonger",
     "words-6: before",
     "When I say exploration I mostly mean freedom. Can I go to this shop, does this place have that, what if we buy up all th",
@@ -783,8 +777,8 @@
    [
     "house: tavern",
     "words-6: before",
-    "Taverns & social life",
-    "6b50e23cc6dc4751"
+    "Taverns and social life",
+    "f42a2ef5084290e4"
    ]
   ],
   "src/components/instant/InstantWorldEntry.jsx": [
@@ -1381,8 +1375,8 @@
    [
     "temple",
     "root",
-    "Temples & orders",
-    "c8c36750acc80b9a"
+    "Temples and orders",
+    "3ccfbd946ed4325b"
    ],
    [
     "clergy",
@@ -18837,8 +18831,8 @@
    [
     "temple",
     "after-base: culture-true-127",
-    "Temple tithes & rents",
-    "14276a2d5ff924f9"
+    "Temple tithes and rents",
+    "719f50ed23a082b7"
    ]
   ],
   "src/domain/display/incomeOrdinaryLines.js": [
@@ -20999,14 +20993,14 @@
    [
     "house: fishing",
     "after-base: whole-copy-2026-12",
-    "Fishing & seafood",
-    "b71f45e1c0e425ff"
+    "Fishing and seafood",
+    "ed50146d92b360ce"
    ],
    [
     "house: river transport",
     "after-base: whole-copy-2026-12",
-    "Boatbuilding & river transport",
-    "1bc70f9f108c4d4a"
+    "Boatbuilding and river transport",
+    "7b6c931c492359de"
    ],
    [
     "docks",
@@ -21047,32 +21041,32 @@
    [
     "house: tavern",
     "after-base: whole-copy-2026-12",
-    "Taverns & social life",
-    "6b50e23cc6dc4751"
+    "Taverns and social life",
+    "f42a2ef5084290e4"
    ],
    [
     "house: gambling",
     "after-base: whole-copy-2026-12",
-    "Gambling & arena",
-    "8b3606ee1369b56d"
+    "Gambling and arena",
+    "72a8ce0e3ac6d001"
    ],
    [
     "house: smuggling",
     "after-base: whole-copy-2026-12",
-    "Smuggling & contraband",
-    "b497b63970bd792f"
+    "Smuggling and contraband",
+    "cd1fc37babe2d4d1"
    ],
    [
     "house: theater",
     "family",
-    "Performance & theatre",
-    "c69c5a1c398cc985"
+    "Performance and theatre",
+    "d6010a0b95066a35"
    ],
    [
     "bank",
     "after-base: words-3-2026-12",
-    "Banking & finance",
-    "42803037579465ed"
+    "Banking and finance",
+    "147dc37404523d6d"
    ],
    [
     "mercenary",
@@ -32951,7 +32945,7 @@
   "src/components/howto/AboutManifesto.jsx\tmarket\ta8ac92db8589aae2": "the site's own page or control: the site's verb, its Library, or an example; it prints in no settlement's text",
   "src/components/howto/AboutManifesto.jsx\tsmith\t5883328e19413fec": "the site's own page or control: the site's verb, its Library, or an example; it prints in no settlement's text",
   "src/components/howto/HandbookVoiced.jsx\tsmith\t79f5fd2809b80b8b": "the site's own page or control: the site's verb, its Library, or an example; it prints in no settlement's text",
-  "src/components/howto/aboutTown.js\thouse: tavern\t6b50e23cc6dc4751": "the site's own page or control: the site's verb, its Library, or an example; it prints in no settlement's text",
+  "src/components/howto/aboutTown.js\thouse: tavern\tf42a2ef5084290e4": "the site's own page or control: the site's verb, its Library, or an example; it prints in no settlement's text",
   "src/components/legal/PrivacyPage.jsx\tsmith\t216af814aa1abd7b": "the site's own page or control: the site's verb, its Library, or an example; it prints in no settlement's text",
   "src/components/legal/PrivacyPage.jsx\tsmith\t4bc8cdfffb3a72a3": "the site's own page or control: the site's verb, its Library, or an example; it prints in no settlement's text",
   "src/data/dossierStateProse/stressors.generated.js\tgarrison\ta60d7556f067e374": "the line says no garrison is needed: it denies the thing; the old words (neither a crowd nor a garrison) did too",

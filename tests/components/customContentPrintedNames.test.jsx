@@ -40,8 +40,8 @@ describe('the words of the form', () => {
     expect([['tierMin', 'thorp'], ['defenseRole', 'arcane_ward'], ['affects', 'criminal'], ['sceneProfileId', 'agrarian-farmstead'],
       ['materialFamily', 'ruined-stone'], ['motifElement', 'the-dead'], ['glyph', 'mage-tower']].map(([f, v]) => optionPrinted(f, v)))
       .toEqual(['Thorpe', 'Arcane ward', 'Crime', 'Farmstead', 'Ruined stone', 'The dead', 'Mage tower']);
-    expect(BUILTIN_CATEGORIES.services.map((c) => categoryPrinted('services', c))).toEqual(['Food & drink', 'Lodging', 'Healing & faith',
-      'Goods & crafts', 'Information', 'Transport', 'Civic & financial', 'Employment', 'Entertainment', 'Magical services', 'Criminal services']);
+    expect(BUILTIN_CATEGORIES.services.map((c) => categoryPrinted('services', c))).toEqual(['Food and drink', 'Lodging', 'Healing and faith',
+      'Goods and crafts', 'Information', 'Transport', 'Civic and financial', 'Employment', 'Entertainment', 'Magical services', 'Criminal services']);
     expect(categoryPrinted('resources', 'subterranean')).toBe('Underground');
   });
   it('says the sizes an item fits', () => {

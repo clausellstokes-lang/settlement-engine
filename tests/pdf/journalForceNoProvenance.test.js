@@ -45,7 +45,7 @@ beforeAll(async () => {
     const d = vm.defense || {};
     const forces = ['fortifications', 'standing', 'contracted', 'charter', 'arcane'].flatMap((k) => d.armedForces?.[k] || []).filter((f) => f && typeof f === 'object');
     const page = buildJournalPages(vm, { settlement: s }).map((p) => unescape(p.markdown ?? '')).join('\n');
-    const sec = page.split('\n## Armed forces & fortifications\n')[1]?.split('\n## ')[0] ?? '';
+    const sec = page.split('\n## Armed forces and fortifications\n')[1]?.split('\n## ')[0] ?? '';
     rows.push({ seed, town: s, forces, lines: sec.split('\n').filter((l) => l.startsWith('- ')) });
   }
 }, 300000);

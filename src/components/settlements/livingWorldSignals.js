@@ -44,7 +44,7 @@ import { INK } from '../theme.js';
 // stale #a0762a copy was the same value the bands migrated AWAY from (3.98:1).
 const ALIGNMENT_STYLE = Object.freeze({
   good:    { color: INK,                 glyph: '☼' },
-  evil:    { color: BAND_COLOR.Critical, glyph: '☽' },   // #8b1a1a
+  evil:    { color: BAND_COLOR.Critical, glyph: '☽' },   // #8b2e2e
   neutral: { color: BAND_COLOR.Strained, glyph: '✦' },   // #8a5e10 (AA-vetted)
 });
 
@@ -121,7 +121,7 @@ export function aggressionChip(mult) {
   // Hues reuse the AA-vetted band steps: belligerent/aggressive lean the war
   // reds/aged-gold (the 'Aggressive' gold was a stale 3.98:1 #a0762a copy →
   // Strained's 5.52:1 step), pacifist/cautious lean the Stable green.
-  if (mult > 1.18) return { label: 'Belligerent', color: BAND_COLOR.Critical };  // #8b1a1a
+  if (mult > 1.18) return { label: 'Belligerent', color: BAND_COLOR.Critical };  // #8b2e2e
   if (mult > 1.04) return { label: 'Assertive', color: BAND_COLOR.Strained };   // #8a5e10 (AA-vetted)
   if (mult < 0.82) return { label: 'Pacific', color: INK };
   if (mult < 0.96) return { label: 'Cautious', color: INK };

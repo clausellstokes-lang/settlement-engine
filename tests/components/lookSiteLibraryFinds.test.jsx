@@ -84,9 +84,9 @@ describe('a saved settlement\'s row: "Open" is the kit\'s word, the first the he
     const p = props();
     row(save('draft'), p);
     // RE-AIMED BY LIBRARY SHEET 1 (unit 3; X-5 point 2 (i), point 27: a settlement's name is the link that opens it,
-    // and the separate "Open" goes; X-7 point 2 (a)): the control spoken "Open Greenhollow" now prints the name, drawn
+    // and the separate "Open" goes; X-7 point 2 (a)): the control spoken "Visit Greenhollow" ("Open" before 2026-12-25) now prints the name, drawn
     // as the kit's word was, its weight the heading's; no separate "Open" stands in the row.
-    const open = screen.getByRole('button', { name: 'Open Greenhollow' });
+    const open = screen.getAllByRole('button', { name: 'Visit Greenhollow' })[0];
     expect(open.textContent.trim()).toBe('Greenhollow');
     expect(open.closest('h3'), 'the name link stands in the row\'s heading').toBeTruthy();
     expect(screen.queryByText('Open'), 'no separate "Open"').toBeNull();
@@ -101,7 +101,7 @@ describe('a saved settlement\'s row: "Open" is the kit\'s word, the first the he
     const heading = resolveLength(/font-size:\s*([^;]+);/.exec(said('siteGrammar.css', '.sg h3'))[1], 1024, customPropertiesOf(everySheetUnderSrc()));
     expect(heading, 'a size is read').toBeGreaterThan(0);
     for (const press of ['Visit Greenhollow', 'Delete Greenhollow']) {
-      expect(heading, `the first the heavier: ${press}`).toBeGreaterThan(px(screen.getByRole('button', { name: press }).style.fontSize));
+      expect(heading, `the first the heavier: ${press}`).toBeGreaterThan(px(screen.getAllByRole('button', { name: press }).at(-1).style.fontSize));
     }
     fireEvent.click(open);
     expect(p.onView).toHaveBeenCalledTimes(1);

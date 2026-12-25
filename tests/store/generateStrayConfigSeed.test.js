@@ -23,10 +23,9 @@ import { immer } from 'zustand/middleware/immer';
 import { createSettlementSlice } from '../../src/store/settlementSlice.js';
 import {
   SAMPLE_SETTLEMENTS,
-  forkConfigFor,
-  forkSeedFor,
+  sampleConfigOf,
 } from '../../src/data/sampleSettlements.js';
-import { visitOf } from '../../src/lib/sampleVisit.js';
+import { birthOf } from '../../src/lib/sampleVisit.js';
 import { codeOnly } from '../helpers/codeOnlySource.js';
 
 const stubSlice = (config) => (set) => ({
@@ -89,19 +88,18 @@ describe('a stray config `seed` never breaks generation', () => {
     expect(store.getState().lastSeed).not.toBe(firstSeed);
   });
 
-  test('no visit to a sample puts `seed` into the config it hands the forge', () => {
+  test('no sample\'s birth puts `seed` into the config it hands the pipeline', () => {
     // A store-level drop would hide a writer that re-stamps the key (generation would still pass while the key returned to
-    // saved rows), so the writer is read. RE-AIMED 2026-12-25: there is one, lib/sampleVisit.js, for every set of sample
-    // cards; it was two patches, the Library's own (SettlementsPanel.jsx) and hooks/useSampleFork.js.
+    // saved rows), so the writer is read. RE-AIMED 2026-12-25 (SAMPLE WORDS I8): there is one, lib/sampleVisit.js `birthOf`, and no page calls it to
+    // forge: scripts/sample-records.mjs does. It was the Library's patch and the act of the cards.
     for (const sample of SAMPLE_SETTLEMENTS) {
-      const { seed, options } = visitOf(sample);
+      const { seed, config } = birthOf(sample);
       expect(typeof seed).toBe('string');
-      expect(options.config.customName, 'the config is not the sample\'s').toBe(sample.name);
-      expect(Object.hasOwn(options.config, 'seed'), sample.id).toBe(false);
+      expect(config.customName, 'the config is not the sample\'s').toBe(sample.name);
+      expect(Object.hasOwn(config, 'seed'), sample.id).toBe(false);
     }
     const read = (rel) => codeOnly(readFileSync(join(process.cwd(), rel), 'utf8'));
-    expect(read('src/hooks/useSampleFork.js')).toContain('visitOf(sample)');
-    expect(read('src/components/SettlementsPanel.jsx')).toContain('useSampleFork(');
+    expect(read('scripts/sample-records.mjs')).toContain('birthOf(');
   });
 
   test('the stray key is INERT: the world is decided by the argument seed alone', async () => {
@@ -120,15 +118,15 @@ describe('a stray config `seed` never breaks generation', () => {
     expect(store.getState().config.seed).toBe('mossgate-004-anon');
   });
 
-  test('every Founding World forks through the real action into a settlement', async () => {
+  test('every sample\'s own settings make a settlement through the real action', async () => {
     // One named test that loops over the live sample table (a loop-generated title would
     // park this file in the lighting census), failing by the offending sample's id.
     expect(SAMPLE_SETTLEMENTS.length).toBeGreaterThan(0);
     for (const sample of SAMPLE_SETTLEMENTS) {
-      // The fork's own shape: the sample config minus its seed, the seed as the argument.
-      const config = { ...forkConfigFor(sample), _forkedFromSample: sample.id };
+      // The sample's config minus its seed, the seed as the argument, as an older visit left them in a browser's stored form.
+      const config = { ...sampleConfigOf(sample), _forkedFromSample: sample.id };
       expect(Object.hasOwn(config, 'seed'), sample.id).toBe(false);
-      const settlement = await storeWith(config).getState().generateSettlement(forkSeedFor(sample, 'user1234'));
+      const settlement = await storeWith(config).getState().generateSettlement(`${sample.config.seed}-user1234`);
       expect(settlement, sample.id).toBeTruthy();
       expect(settlement.tier, sample.id).toBeTruthy();
     }

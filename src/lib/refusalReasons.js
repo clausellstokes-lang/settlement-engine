@@ -2,7 +2,7 @@
  * lib/refusalReasons.js — THE REGISTER OF EVERY REASON A GATE MAY REFUSE.
  *
  * ⛔ NO GATE REFUSES SILENTLY (owner ruling, ODQ §934.24(c)). The 2026-09-19 browser
- * walk clicked 'Fork this sample' on the Create page and got NOTHING: no settlement,
+ * walk pressed a sample's button on the Create page (gone since 2026-12-25) and got NOTHING: no settlement,
  * no toast, no role=alert, not one console line. The cause was not one careless
  * handler. It was a CLASS: the generation lane refuses by returning `null`, four
  * separate surfaces had each hand-rolled their own pre-flight for the same cap, and
@@ -189,8 +189,8 @@ export const REFUSAL_REASON_IDS = Object.freeze(Object.values(REFUSAL_REASONS));
  *
  * The law is that a refusal is said WHERE THE READER CLICKED. `lastRefusal` is ONE
  * record on the store and every surface renders it, so on a page carrying two forging
- * controls the reader was told twice: the 2026-09-20 walk forked the Black Crag city
- * card on /create and measured TWO `role="alert"` nodes with byte-identical copy — one
+ * controls the reader was told twice: the 2026-09-20 walk pressed the Black Crag city
+ * card on /create (a card that forged then) and measured TWO `role="alert"` nodes with byte-identical copy — one
  * above the hero CTA, one above the Founding Worlds strip. An assistive reader hears
  * the same sentence announced twice for one click, and the copy points at a control
  * the reader did not touch.
@@ -216,10 +216,6 @@ export const REFUSAL_REASON_IDS = Object.freeze(Object.values(REFUSAL_REASONS));
 export const REFUSAL_SURFACES = Object.freeze({
   /** The landing + create-empty-state hero CTA (components/HomeHero.jsx). */
   HOME_HERO: 'homeHero',
-  /** The curated sample strip (components/generate/FoundingWorlds.jsx). */
-  FOUNDING_WORLDS: 'foundingWorlds',
-  /** §02's "Visit Cnocby" (components/home/LandingArtifacts.jsx). */
-  LANDING_ARTIFACTS: 'landingArtifacts',
   /** The wizard's own Generate + the dossier's Regenerate (components/GenerateWizard.jsx). */
   GENERATE_WIZARD: 'generateWizard',
   /**

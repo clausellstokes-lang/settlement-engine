@@ -34,7 +34,7 @@ import InstitutionsTab from '../../src/components/new/tabs/InstitutionsTab.jsx';
 import DossierSearchResults from '../../src/components/dossier/DossierSearchResults.jsx';
 import ServicesTab from '../../src/components/new/tabs/ServicesTab.jsx';
 import { PowerTab } from '../../src/components/new/tabs/PowerTab.jsx';
-import { institutionDescShown } from '../../src/domain/display/institutionDescShown.js';
+import { descOfOrdinaryTimes, institutionDescShown } from '../../src/domain/display/institutionDescShown.js';
 import { DossierEntityContext } from '../../src/components/dossier/DossierEntityContext.jsx';
 import { mentionScopeFor } from '../../src/domain/dossier/linkMentions.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
@@ -217,7 +217,12 @@ describe('the Descriptions eye, closed, on the players\' page', () => {
       const restPage = playersPage(record, []);
       const rest = reachedOf(restPage);
       // anchored: each line an entry prints holds a house's own description as this reader's page shows it, and no stand-in
-      const own = (restPage.institutions || []).map((i) => institutionDescShown(i, restPage, { audience: 'reader' })).filter(Boolean);
+      // RE-AIMED 2026-12-25: the shown line -> beside a crisis's mark, that line as in ordinary times, by 1a01cedf9 (a stopped house is described as in ordinary times)
+      const marks = marksOf(restPage);
+      const own = (restPage.institutions || []).map((i) => {
+        const shown = institutionDescShown(i, restPage, { audience: 'reader' });
+        return marks.get(entityAnchor('institution', i)) ? descOfOrdinaryTimes(shown, restPage, { audience: 'reader' }) : shown;
+      }).filter(Boolean);
       expect(rest.filter((p) => p.line !== null && !own.some((d) => p.line.endsWith(d))).map((p) => `${p.house}: ${p.line}`), `${seed} at rest`).toEqual([]);
       lines += rest.filter((p) => p.line !== null).length;
       expect(reachedOf(playersPage(record, [{ address: EYE, hidden: false }])), `${seed} with the eye open`).toEqual(rest);

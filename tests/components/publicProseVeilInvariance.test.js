@@ -67,8 +67,9 @@ describe("(ii) the review's specimens, by text (each anchor computed from the DM
   // corrupted and whose record holds the tie to the buyer (was soak1k-15)
   // RE-AIMED 2026-12-23 (RUN 9, 81215189b0, R126: every major power for every settlement): Organized Crime rules soak1k-107 itself now, so no other power bought the hall; soak1k-40 is the lowest soak town that
   // is corrupted and holds the tie (was soak1k-107)
-  it('soak1k-40 (capture state corrupted): every DM sentence naming the power that bought the hall stays off the shipped paragraph', () => {
-    const owner = town(40);
+  // RE-KEYED 2026-12-25: soak1k-40 (a capture now) -> soak1k-15, the lowest that is corrupted and holds the tie; the joined lanes of 2026-12-24 and 25 (goods, trade and the people of a conflict) dealt the births anew; the lowest of the family that shows it
+  it('soak1k-15 (capture state corrupted): every DM sentence naming the power that bought the hall stays off the shipped paragraph', () => {
+    const owner = town(15);
     expect(owner.powerStructure.criminalCaptureState).toBe('corrupted');
     const governing = owner.powerStructure.factions.find((f) => f.isGoverning)?.faction;
     const bought = estrangedPowersOf(owner, governing).filter((e) => e.tie === 'corrupted' || e.tie === 'capture').map((e) => e.name);

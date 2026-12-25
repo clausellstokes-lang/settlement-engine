@@ -57,8 +57,8 @@ const RED = [
   ['r2s-famine-town-1', 'Economics', '- Grain sales: 4%', '- Grain sales (scarce): 4%'],
   ['r2s-plague_onset-town-0', 'Economics', '- Market taxes: 21%', '- Market taxes (curtailed): 21%'],
   // re-aimed (the owner's number 124, 2026-12-24): a crisis's mark stands alone, with no state word beside it
-  ['r2s-famine-town-1', 'Economics', '- **Grain & bread** *(running)*', '- **Grain & bread**: Scarce in the famine.'],
-  ['r2s-plague_onset-town-0', 'Economics', '- **Caravan & overland trade** *(trade dependent)*', '- **Caravan & overland trade**: Curtailed by the outbreak.'],
+  ['r2s-famine-town-1', 'Economics', '- **Grain and bread** *(running)*', '- **Grain and bread**: Scarce in the famine.'],
+  ['r2s-plague_onset-town-0', 'Economics', '- **Caravan and overland trade** *(trade dependent)*', '- **Caravan and overland trade**: Curtailed by the outbreak.'],
   // BAR3-SERVICES-2 SV7 (2026-11-15): re-keyed, a row of its own goes on (its "Meals and drink"): the inn reads "Curtailed by the siege."
   // (then at join 27 (9dfdb81e1), the powers and the economy, the owner's ordered rule: the town's lodging house prints as "Hostels", the same description and the same mark; re-keyed by FIX 1)
   ['r2s-under_siege-town-3', 'Institutions', '- **Hostels**: Lodging for travelling merchants.', '- **Hostels**: Curtailed by the siege. Lodging for travelling merchants.'],

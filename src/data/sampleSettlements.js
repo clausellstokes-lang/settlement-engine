@@ -1,21 +1,10 @@
 /**
- * sampleSettlements.js — Tier 8.2 seed dashboard fixtures.
+ * sampleSettlements.js: THE SITE'S OWN SAMPLE SETTLEMENTS, as their cards say them.
  *
- * Three hand-curated example settlements shown to new accounts (and any
- * account with zero saves). Each is a teaser, not a full dossier — the
- * card surfaces the headline character of the place so the user can
- * decide which sample to fork.
- *
- * Two reasons we ship teasers instead of full pre-generated JSON:
- *   1. Bundle weight. A full dossier serializes to 30-60 KB; three of
- *      them would push the initial bundle by ~150 KB for a feature
- *      most users see for 10 seconds.
- *   2. Drift. A pre-generated JSON locks in the generator output as it
- *      was on the day the sample was captured. The next time the
- *      generator improves (better history beats, richer factions, new
- *      institutions), the samples would feel stale relative to live
- *      output. Forking via config means samples re-derive every time
- *      and stay synchronised with the engine's actual capabilities.
+ * Each row is a card and what its settlement is forged from: its seed and its settings. The settlement itself stands in
+ * data/samples/<name>.record.json (scripts/sample-records.mjs), and the card's "Visit" leads to its page in the Gallery,
+ * the same for everybody (primitives/VisitSample.jsx). A record is a chunk of its own, fetched by that page alone, so the
+ * cards stay teasers; a change of the forge is a change of the record, which tests/data/sampleRecords.test.js tells.
  *
  * NARRATIVE PARITY (W5, owner order 2026-07-21, ledger 707b7d5a): each card
  * is a REAL generation. Its seed+config were seed-hunted through the live
@@ -25,38 +14,30 @@
  * seeds are quoted forever; changing a config or seed re-derives a different
  * settlement and the teaser must be re-matched.
  *
- * ⛔ AND THE PROMISE IS TO THE VISITOR'S TOWN, NOT ONLY THE CANONICAL ONE (the chair's
- * ruling N8, 2026-11-10, on the owner's word of that day: "regeenrate mossgate, cnocby,
- * and black crag vwith the updated system"). "Visit" then forked with a seed suffixed by
- * who was forking; since 2026-12-25 (the owner) it opens the sample's own settlement, the
- * same for everybody (lib/sampleVisit.js). The line stands for both. Every clause of a teaser and every tag holds in at least 19 of
- * 20 forks at the card's own dials, or is pinned by a real wizard dial, or leaves the
- * card. tests/data/foundingWorldBones.test.js generates the settlement each card's button
- * opens, the canonical seed and twenty forks, and holds every promise to that line.
+ * EVERY CLAUSE OF A TEASER AND EVERY TAG IS TRUE OF THE RECORD (tests/data/foundingWorldBones.test.js). Until 2026-12-25 a
+ * press forged a settlement of the presser's own, so each promise also had to hold in at least 19 of 20 of those (the
+ * chair's ruling N8, 2026-11-10); the notes on the rows below tell what was measured then.
  *
  * Each sample carries:
- *   - id        — stable identifier (used by the fork action)
+ *   - id        — stable identifier
  *   - name      — display name shown on the card
  *   - tier      — settlement tier ('hamlet' | 'village' | 'town' | 'city' | 'capital')
  *   - terrain   — one-word terrain hint for the card subtitle
  *   - teaser    — single-sentence character pitch (italic, parchment serif)
  *   - tags      — 3-4 chip-style tags to set expectations
- *   - config    — the generator input the "Generate" CTA loads into the
- *                 wizard. Must be the live generator config shape that
+ *   - config    — what its settlement is forged from. Must be the live generator config shape that
  *                 resolveConfig() actually reads: flat priority* weights
  *                 (priorityMilitary / priorityReligion / priorityEconomy
  *                 / priorityCriminal / priorityMagic), a terrainOverride,
  *                 and a bounded monsterThreat tier — NOT a nested
  *                 `sliders` object or a `nearbyTerrain` key (the engine
  *                 ignores both). Each config also pins `culture` and
- *                 `customName` (real wizard dials) so the fork's names and
+ *                 `customName` (real wizard dials) so the settlement's names and
  *                 settlement name match the card, and MAY pin nearby-resource
  *                 state (Black Crag marks iron `depleted`, Cnocby its mountain
- *                 timber) when a defining resource trait must survive the
- *                 per-user fork suffix rather than ride the random depletion
- *                 roll. Plus the sample's own seed: with it "Visit" opens the
- *                 same settlement for everybody (Cnocby's is the home page's:
- *                 lib/sampleVisit.js).
+ *                 timber) when a defining resource trait must not ride
+ *                 the random depletion roll. Plus the sample's own seed
+ *                 (Cnocby's is the home page's: lib/sampleVisit.js).
  */
 
 export const SAMPLE_SETTLEMENTS = Object.freeze([
@@ -180,8 +161,8 @@ export const SAMPLE_SETTLEMENTS = Object.freeze([
   // never heard of, while the place they HAD just read about was unreachable.
   //
   // ⚠ THIS IS A CURATED SEED, NOT A COPY OF THE FIXTURE. Since 2026-12-25 "Visit
-  // Cnocby" opens the fixture's own settlement (lib/sampleVisit.js) and this seed is
-  // read by no button; before, forkSeedFor() suffixed it with whoever was forking.
+  // Cnocby" opens the fixture's own settlement (lib/sampleVisit.js); this seed tells only
+  // the settlements saved before that day, each grown from it with its presser's own mark.
   // What the card shares with that settlement is the CHARACTER, which lives in the dials. These dials are lf-033's own RESOLVED
   // config, read off the fixture run: a celtic mountain village the road reaches,
   // heartland threat, and the criminal dial the highest of the five.
@@ -205,70 +186,20 @@ export const SAMPLE_SETTLEMENTS = Object.freeze([
 ]);
 
 /**
- * Build a fork seed unique to the forker but stable per sample. Forks land in
- * the user's saves with a unique name + seed so two people who fork Mossgate
- * get visually-similar but mechanically-different towns.
- *
- * ⭐ THE SUFFIX IS WHO IS FORKING, AND BOTH HALVES OF THAT WERE WRONG (REVIEW-P
- * F1 + noticed 8, cured 2026-09-20 under ODQ §934.63).
- *
- *   1. A SIGNED-OUT READER WAS THE CONSTANT 'anon', so every anonymous visitor
- *      on earth shared one seed. Walked on two independent browser contexts:
- *      both forks of Cnocby returned id `s_01773858621d9a94`, seed
- *      `cnocby-033a-anon`, the same population and the same four NPCs. The
- *      cure is a per-visitor salt (lib/anonForkSalt.js), minted once and held,
- *      so two visitors differ while a visitor's own re-fork still repeats.
- *   2. AN ACCOUNT WAS TRUNCATED TO EIGHT CHARACTERS, so two accounts whose ids
- *      agree on the first eight hex characters forked the same world. This
- *      function no longer shortens anything it is handed; the doors send a short
- *      DIGEST of the whole account id (lib/anonForkSalt.js `forkIdentity`), which
- *      reads every character — so no shared prefix collides — while keeping the
- *      seed an address a reader can type rather than a pasted UUID.
- *
- * ⛔ AND THE SALT IS RESOLVED BY THE CALLER, BECAUSE THIS LAYER MAY NOT MINT IT.
- * `src/data/**` is PURE DATA by a rule with two enforcers (eslint
- * no-restricted-imports on this directory + tests/domain/dataPurity.test.js): no
- * runtime import of generators, store or lib, precisely so ambient entropy and
- * IO cannot enter the tables. A salt is both — localStorage and a random mint —
- * so it is read in the component layer and arrives here already resolved, and
- * this function stays a pure function of its two arguments.
- *
- * ⚠ THAT PUTS THE ONE RULE ON THE DOORS, SO A WALKER HOLDS IT: every
- * `forkSeedFor` call site in `src/` must pass an identity resolved through
- * `forkIdentity` (lib/anonForkSalt.js), pinned by
- * tests/data/sampleSettlements.test.js. Without it this is exactly the shape
- * that bit the sample-fork INTENT, which was passed on one fork door and
- * silently not on the other (ODQ §934.24(b)) — two doors, one rule, and nothing
- * checking that both obeyed it. The `'anon'` fallback below is what a door that
- * forgot would produce, and the walker is what stops one existing.
- *
- * ⛔ WHAT THIS DOES NOT CHANGE: a saved world keeps the seed it was born with
- * (normalizeSettlement stamps its id from `_seed` once), and the same forker
- * re-forking the same card still lands on the same town. Whether a SECOND CLICK
- * should draw fresh is a separate, owner-parked question
- * (docs/DESIGN_FP_ARCH_EP.md §7a row 1) and is deliberately left standing.
- *
- * @param {{ config?: { seed?: string } } | null | undefined} sample
- * @param {string | null | undefined} forkerId who is forking, ALREADY RESOLVED —
- *   the signed-in account id, or this visitor's anonymous fork salt
- * @returns {string|null}
+ * SAMPLES NO PAGE DRAWS A CARD FOR (SAMPLE WORDS, 2026-12-25): a settlement the site knows as its own, with words written for it as for the three above,
+ * whose card stands nowhere. A row is a row of the list above; `teaser` and `tags` may be left out. How one is added: docs/chair/2026-12-25/sample-words/STATE.md.
  */
-export function forkSeedFor(sample, forkerId) {
-  if (!sample || !sample.config?.seed) return null;
-  const suffix = typeof forkerId === 'string' && forkerId !== '' ? forkerId : 'anon';
-  return `${sample.config.seed}-${suffix}`;
-}
+export const SAMPLES_WITHOUT_CARD = Object.freeze(/** @type {Array<(typeof SAMPLE_SETTLEMENTS)[number]>} */ ([]));
+
+/** Every sample of the site. What draws cards reads SAMPLE_SETTLEMENTS; whatever asks "is this one of ours" reads this. */
+export const EVERY_SAMPLE = Object.freeze([...SAMPLE_SETTLEMENTS, ...SAMPLES_WITHOUT_CARD]);
 
 /**
- * A sample's config as a fork LOADS it: every key but `seed`. The sample's seed is
- * the fork's generation ARGUMENT (forkSeedFor, then generateSettlement(seed)), never
- * a config key. A `seed` in the stored config broke generation outright once the
- * pipeline began refusing it (see store/settlementGenerateAction.js), and because
- * the config is persisted, one fork broke every later generation in that browser.
+ * A sample's settings without its seed: the seed is a birth's own argument, never a settings key (the pipeline refuses one there).
  * @param {{ config?: Record<string, unknown> } | null | undefined} sample
  * @returns {Record<string, unknown>}
  */
-export function forkConfigFor(sample) {
+export function sampleConfigOf(sample) {
   if (!sample || !sample.config) return {};
   const config = { ...sample.config };
   delete config.seed;

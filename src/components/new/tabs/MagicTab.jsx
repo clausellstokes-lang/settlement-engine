@@ -14,7 +14,8 @@ import '../../../styles/organicSystems.css';
 import { Surface } from '../../organic/Manuscript.jsx';
 import { SectionHead, labelWords } from '../../organic/Devices.jsx';
 import { orderByName } from '../../../design/organic/lookOrder.js';
-import NameColumns from '../../primitives/NameColumns.jsx'; import { townPrinted } from '../../../domain/display/townPrinted.js';
+import NameColumns from '../../primitives/NameColumns.jsx';
+import { LABEL_VALUE_ROOM } from '../../primitives/NameColumns.jsx'; import { townPrinted } from '../../../domain/display/townPrinted.js';
 import { FACET_LABEL, facetsShownOf, magicOf, facetValueOf, facetWordOf, roleLinesOf, dependenceNotesOf } from './magicView.js';
 
 // the six facets A to Z by the label printed (LISTS 2, Part 12)
@@ -59,7 +60,7 @@ export default function MagicTab({ settlement, publicDossier = false, playerView
           <section className="lk-block">
             <SectionHead id="magic-standing">Magic in this settlement</SectionHead>
             <div className="lk-magic-facets">
-              <NameColumns count={facets.length}>
+              <NameColumns count={facets.length} style={LABEL_VALUE_ROOM}>
                 {facets.map(key => (
                   <Facet key={key} facetKey={key} label={FACET_LABEL[key]} value={facetValueOf(settlement, posture, key)} />
                 ))}
@@ -107,7 +108,7 @@ export default function MagicTab({ settlement, publicDossier = false, playerView
           {/* Deity and magic-legality coupling (self-gates to nothing without a major deity). */}
           {magicCoupling.length > 0 && (
             <section className="lk-block" data-testid="magic-deity-coupling">
-              <SectionHead id="magic-deity-head">Deity &amp; magic</SectionHead>
+              <SectionHead id="magic-deity-head">Deity and magic</SectionHead>
               {magicCoupling.map((line, i) => (
                 <p key={i} className="lk-prose">{deity.name}: {line}.</p>
               ))}

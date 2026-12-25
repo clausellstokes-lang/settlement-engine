@@ -53,6 +53,7 @@ export function foldSearchText(value) {
     .normalize('NFKD')
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/\u2019/g, "'") // a printed name's curled mark and the typed one are one (row 336)
+    .replace(/\s*&\s*/g, ' and ') // the site writes "and"; a stored or a typed "&" is the same word
     .replace(/\s+/g, ' ')
     .trim();
 }

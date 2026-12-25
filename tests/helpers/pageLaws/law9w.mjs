@@ -2,7 +2,7 @@
 // The sixth read (REVIEW-BAR-6, 2026-11-17) found sentences that LAW 9's rules (`law9.mjs`, BAR6-AUDIT-E) do not read:
 // a plenty, margin or level word beside the state the page prints (9g), a list's empty line beside the list's own
 // facts (9h), crime's turf-war prose beside the page's safety word (9i), and "the garrison keeps order" beside
-// "Law & order · Collapsed" (9a.order). Each rule is drawn from the second check's own control rows
+// "Law and order · Collapsed" (9a.order). Each rule is drawn from the second check's own control rows
 // (`SECOND-CHECK.final51.json`: STANDS are positives, EXPLAINED negatives) and names the page line (or the record field)
 // it reads as the state (`against`). A pure function over one town read by `pageB.mjs :: readTown`; returns instances
 // `{ law, rule, town, tab, line, sentence, against: { tab, line }, why, status, cause }`. `status` is 'apart' for a
@@ -60,7 +60,7 @@ const FOOD_PLENTY = /\b(more than enough to get through a hard year|keeps itself
 const FOOD_SOFT = /\b(nobody looks hungry|eats well enough and does not talk about it|nobody goes hungry|never goes hungry)\b/;
 // (d) the money margin (C15153; negatives C12371 C27960), against the page's own lines that the purse is thin
 const MONEY_UP = /\b(closes every year ahead|there are reserves behind it|ends each year with money to spare|has reserves deep enough to ride out|With a little left over each year|pays its own way and has a little in hand|treasury takes in a little more than it pays out)\b/;
-const MONEY_DOWN = /\b(It is also running thin|signed a requisition order [^.]*that it cannot afford|chronically underfunded\)|holds no reserve at all|treasury borrowed [^.]*every year since|cannot pay (?:its|the) (?:garrison|watch|soldiers))\b/;
+const MONEY_DOWN = /\b(It is also running thin|signed a requisition order [^.]*that (?:it|the place) cannot afford|chronically underfunded\)|holds no reserve at all|treasury borrowed [^.]*every year since|cannot pay (?:its|the) (?:garrison|watch|soldiers))\b/;
 const MONEY_WAR = /\bThe war takes most of the money\b/;
 const MONEY_RECONCILED = /\b(had money laid by (?:before|when))\b/;
 // (e) the first food source (C41850), against the page's own source line
@@ -183,8 +183,8 @@ const ORDER_KEPT = /\b(?:The )?(?:garrison|watch|militia|guard|soldiers)(?: and 
 const ORDER_SPARED = /\b(nobody|no one|once kept|cannot keep|can no longer|could not keep|no longer)\b/i;
 function rules9a(T, W) {
   if (W.bandWord !== 'Collapsed') return [];
-  return findAll(T, ORDER_KEPT).filter((h) => !ORDER_SPARED.test(h.sentence) && !/^Law & order/.test(h.sentence))
-    .map((h) => ({ rule: '9a.order', cause: T.crises.size ? 'crisis' : 'other', at: h, against: W.band, why: `the page prints Law & order · Collapsed; this unmarked line says the force keeps order` }));
+  return findAll(T, ORDER_KEPT).filter((h) => !ORDER_SPARED.test(h.sentence) && !/^Law and order/.test(h.sentence))
+    .map((h) => ({ rule: '9a.order', cause: T.crises.size ? 'crisis' : 'other', at: h, against: W.band, why: `the page prints Law and order · Collapsed; this unmarked line says the force keeps order` }));
 }
 
 export function law9w(T, town) {

@@ -52,7 +52,8 @@ async function library(rows = NAMES.map((n, i) => town(n, i)), campaigns = []) {
   return page;
 }
 const lines = () => screen.queryAllByTestId('settlement-card').map((l) => within(l).getByRole('heading').textContent);
-const press = (name, box = screen) => fireEvent.click(box.getByRole('button', { name }));
+// a settlement's name and its button are both spoken "Visit" and the name: the button stands last
+const press = (name, box = screen) => fireEvent.click(box.getAllByRole('button', { name }).at(-1));
 const select = (...names) => { press('Select'); names.forEach(mark); };
 const mark = (name) => fireEvent.click(screen.getByRole('checkbox', { name: `Select ${name}` }));
 const bar = () => within(screen.getByTestId('bulk-action-bar'));
@@ -169,7 +170,7 @@ describe('Escape keeps', () => {
       for (const at of [() => from, answer, () => screen.getByRole('button', { name: 'Keep' })]) {
         fireEvent.click(from);
         expect(question()).toBeTruthy();
-        fireEvent.keyDown(screen.getByRole('button', { name: 'Open Ashford' }), { key: 'Escape' });
+        fireEvent.keyDown(screen.getAllByRole('button', { name: 'Visit Ashford' })[0], { key: 'Escape' });
         expect(question()).toBeTruthy();
         at().focus();
         fireEvent.keyDown(at(), { key: 'Escape' });
@@ -188,10 +189,10 @@ describe('when a line leaves', () => {
     const status = document.querySelector('p[aria-live="polite"]');
     expect(status.textContent).toBe('');
     await drop('Brindle');
-    expect(focusOn()).toBe('Open Cray');
+    expect(focusOn()).toBe('Visit Cray');
     expect(status.textContent, 'in the line that was on the page before').toBe('Brindle deleted.');
     await drop('Cray');
-    expect(focusOn()).toBe('Open Ashford');
+    expect(focusOn()).toBe('Visit Ashford');
     await drop('Ashford');
     expect(focusOn()).toBe('Library');
     expect(document.activeElement.tagName).toBe('H1');
@@ -205,7 +206,7 @@ describe('when a line leaves', () => {
     fireEvent.click(out);
     await settle();
     expect(within(screen.getByRole('table', { name: 'Settlements in The Reach' })).queryByText('Ashford')).toBeNull();
-    expect(focusOn()).toBe('Open Brindle');
+    expect(focusOn()).toBe('Visit Brindle');
   });
 
   test('several at once: the line after the first of them', async () => {
@@ -215,13 +216,13 @@ describe('when a line leaves', () => {
     answer().focus();
     fireEvent.click(answer());
     await landed();
-    expect(focusOn()).toBe('Open Dunmere');
+    expect(focusOn()).toBe('Visit Dunmere');
   });
 
   test('the second press of a double one, which lands on the line that moved up, opens nothing', async () => {
     await library();
     const line = () => screen.getAllByTestId('settlement-card')[1];
-    for (const at of [line, () => screen.getByRole('button', { name: 'Open Brindle' }), () => screen.getByRole('button', { name: 'Visit Brindle' })]) {
+    for (const at of [line, () => screen.getAllByRole('button', { name: 'Visit Brindle' })[0], () => screen.getAllByRole('button', { name: 'Visit Brindle' })[1]]) {
       fireEvent.click(at(), { detail: 2 });
       expect(screen.queryByText('The dossier of Brindle')).toBeNull();
     }

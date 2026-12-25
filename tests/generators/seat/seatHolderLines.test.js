@@ -42,6 +42,9 @@
  * @enforced-by this test
  */
 // RE-KEYED 2026-12-23 (RUN 16; the forge's figures set for the opening): the lowest u6p-village that shows each case under the settings here: u6p-village-3 -> 4 (the Merchants hold the Elder Council by R2 and a conflict clause stands on the row), u6p-village-18 -> 140 (the Military holds the seat at rank 2; the lower seeds at that rank, 2 6 53, are a Manor's); each W line is the pool's row for the new holder
+// RE-KEYED 2026-12-25 (nobody leads two powers, 7b38d8bb4): u6p-village-4 -> 104, the lowest whose Merchants hold the seat by R2 with a conflict clause on the row (its form is
+// an Elected Reeve; 41 and 77 before it have no clause); and of the re-count's ten, vh-metropolis-4, 7, 11 and 60 -> 96, 165, 196 and 265, the next that stand empty with a
+// holder apart: in the four the seat's first is no longer the Merchants' first too, so they stand with the empty seats nobody held
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 /** The switches, read live by the mocks: the build (`lit`), fortune's dial (`fortune`), the new paths forced off (`off`), a holder planted (`holder`). */
@@ -238,7 +241,7 @@ describe('U6 (4): the licensed pair takes W2', () => {
 describe('U6 (5): under law 1 not one byte moves', () => {
   it('five births (a town, a village, a city, and two lit witness seeds born dark, one an R2 seat), law 1, against law 1 with the new paths and the final-record pass off', () => {
     // every row run and collected, never an `each` (sovereigntyLightingContract's park debt only shrinks)
-    expectNoSeedFailures(collectSeedFailures([['town', 'u6d-town-0'], ['village', 'u6d-village-0'], ['city', 'u6d-city-0'], ['city', 'u6t-city-4'], ['village', 'u6p-village-4']], ([settType, seed]) => {
+    expectNoSeedFailures(collectSeedFailures([['town', 'u6d-town-0'], ['village', 'u6d-village-0'], ['city', 'u6d-city-0'], ['city', 'u6t-city-4'], ['village', 'u6p-village-104']], ([settType, seed]) => {
       build(false);
       sw.off = false;
       const on = born(settType, seed);
@@ -260,21 +263,21 @@ function diffPaths(a, b, at = '') {
 }
 
 describe('U6 (6): THE FINAL-RECORD PASS (E65): the holder known only on the final record (R2)', () => {
-  it('u6p-village-4 (a village): the Merchant Guilds hold the Elder Council by R2; W1 and W3 land, and the pass runs after the cast and before the conflicts read the row', () => {
+  it('u6p-village-104 (a village): the Merchants hold the seat of the Elected Reeve by R2; W1 and W3 land, and the pass runs after the cast and before the conflicts read the row', () => {
     build(true);
     sw.off = true;
-    const before = born('village', 'u6p-village-4');
+    const before = born('village', 'u6p-village-104');
     sw.off = false;
-    const after = born('village', 'u6p-village-4');
+    const after = born('village', 'u6p-village-104');
     expect(holderOf(/** @type {any} */ (after), { audience: 'owner' }).rule, 'the holder is the person\'s first power (R2)').toBe('R2');
-    const row = (/** @type {any} */ s) => s.powerStructure.factionRelationships.find((/** @type {any} */ r) => r.pair.includes('Elder Council') && r.pair.includes('Merchants'));
+    const row = (/** @type {any} */ s) => s.powerStructure.factionRelationships.find((/** @type {any} */ r) => r.pair.includes('Elected Reeve') && r.pair.includes('Merchants'));
     const holder = (/** @type {any} */ s) => s.powerStructure.factions.find((/** @type {any} */ f) => f.faction === 'Merchants');
     expect(row(after).narrative, 'W1, then the conflicts\' clause on the rewritten row')
       // // births (d) re-deal (2026-12-21, the chair's ruling D): the W line is a variant keyed on the holder's name, born now under the simpler name, so the same seed draws another line of the same pool; was "The Elder Council's seats are filled by the Merchant Guilds. Even so, ..."
-      .toBe('Whoever comes before the Elder Council comes before the Merchants. Even so, the two are now at odds over hoarding against a rise in price.');
+      .toBe('It is the Merchants who sit in the Elected Reeve. Even so, the two are now at odds over an informer planted by one power in the other.');
     // anchored: the pre-U6 row had the seat need the holder's taxes and loans
     expectPresentThenAbsent(row(before).narrative, row(after).narrative, 'needs the taxes and loans', 'the R2 form<->holder row');
-    expect(holder(after).desc, 'W3 on the R2 holder').toBe('The established merchants fund civic works. They hold the Elder Council, and nothing it decides is decided without them.');
+    expect(holder(after).desc, 'W3 on the R2 holder').toBe('The established merchants fund civic works. They govern through the Elected Reeve, and what it orders is their order.');
     // THE ORDERING PROOF (E65 (e)): the pass ran once, on a record whose people were cast, before `withConflictRelations` wrote its clause
     expect(sw.passCalls.length, 'the pass ran once on the lit birth').toBe(1);
     expect(sw.passCalls[0].npcs, 'the people were cast when the pass ran').toBeGreaterThan(0);
@@ -315,9 +318,9 @@ describe('U6 (6): THE FINAL-RECORD PASS (E65): the holder known only on the fina
   it('it draws nothing from the stream (E65 (a)): a lit birth with the pass off differs only in the rows it rewrites', () => {
     build(true);
     sw.passOff = true;
-    const off = born('village', 'u6p-village-4');
+    const off = born('village', 'u6p-village-104');
     sw.passOff = false;
-    const on = born('village', 'u6p-village-4');
+    const on = born('village', 'u6p-village-104');
     const moved = diffPaths(JSON.parse(JSON.stringify(off)), JSON.parse(JSON.stringify(on)));
     expect(moved.length, 'the pass moved the record').toBeGreaterThan(0);
     expect(moved.filter((p) => !/^powerStructure\.(factionRelationships\.\d+\.narrative|factions\.\d+\.desc)$/.test(p)), 'nothing else moved').toEqual([]);
@@ -364,9 +367,9 @@ describe('U6 (8): THE LADDER\'S TOTALITY (E70 (a)): every rank line the ladder w
 });
 
 describe('U6 (9): A NAMED GAP (E70 (b)): regenSection("npcs") re-runs no final-record pass', () => {
-  it('u6p-village-4 (a village, R2): the people regenerated, the holder stands, and its lines are the birth\'s, carried, not re-derived', () => {
+  it('u6p-village-104 (a village, R2): the people regenerated, the holder stands, and its lines are the birth\'s, carried, not re-derived', () => {
     build(true);
-    const birth = born('village', 'u6p-village-4');
+    const birth = born('village', 'u6p-village-104');
     sw.passCalls = [];
     const { _preservation, ...parts } = /** @type {any} */ (regenNPCsPipeline(birth, birth.config, { seed: 'u6r-0' }));
     const after = { ...birth, ...parts };
@@ -377,11 +380,11 @@ describe('U6 (9): A NAMED GAP (E70 (b)): regenSection("npcs") re-runs no final-r
     expect(sw.passCalls.length, 'the regen ran no final-record pass').toBe(0);
     const held = holderOf(/** @type {any} */ (after), { audience: 'owner' });
     expect([held.rule, held.holderName], 'the regenerated people seat the same holder').toEqual(['R2', 'Merchants']);
-    const row = (/** @type {any} */ s) => s.powerStructure.factionRelationships.find((/** @type {any} */ r) => r.pair.includes('Elder Council') && r.pair.includes('Merchants')).narrative;
+    const row = (/** @type {any} */ s) => s.powerStructure.factionRelationships.find((/** @type {any} */ r) => r.pair.includes('Elected Reeve') && r.pair.includes('Merchants')).narrative;
     const desc = (/** @type {any} */ s) => s.powerStructure.factions.find((/** @type {any} */ f) => f.faction === 'Merchants').desc;
     expect(row(after), 'the form<->holder row is the birth\'s').toBe(row(birth));
     expect(desc(after), 'the holder row is the birth\'s').toBe(desc(birth));
-    expect(desc(after), 'and it still says the holder holds the seat').toContain('They hold the Elder Council, and nothing it decides is decided without them.');
+    expect(desc(after), 'and it still says the holder holds the seat').toContain('They govern through the Elected Reeve, and what it orders is their order.');
   });
 });
 
@@ -459,11 +462,12 @@ function holderLinesOn(s) {
 }
 
 /** The re-count's ten (`close-3/VACANT-RECOUNT.md`): the page says the seat is empty and a holder line said it is held. */
-const VACANT_HELD = Object.freeze([['town', 'vh-town-98'], ['city', 'vh-city-33'], ['city', 'vh-city-46'], ['city', 'vh-city-63'], ['metropolis', 'vh-metropolis-4'],
-  ['metropolis', 'vh-metropolis-7'], ['metropolis', 'vh-metropolis-11'], ['metropolis', 'vh-metropolis-33'], ['metropolis', 'vh-metropolis-46'], ['metropolis', 'vh-metropolis-60']]);
-/** The re-count's other nine empty seats, with no holder apart. */
+const VACANT_HELD = Object.freeze([['town', 'vh-town-98'], ['city', 'vh-city-33'], ['city', 'vh-city-46'], ['city', 'vh-city-63'], ['metropolis', 'vh-metropolis-96'],
+  ['metropolis', 'vh-metropolis-165'], ['metropolis', 'vh-metropolis-196'], ['metropolis', 'vh-metropolis-33'], ['metropolis', 'vh-metropolis-46'], ['metropolis', 'vh-metropolis-265']]);
+/** The re-count's other nine empty seats, with no holder apart, and the four of its ten that have none today. */
 const VACANT_UNHELD = Object.freeze([['thorp', 'vh-thorp-0'], ['thorp', 'vh-thorp-37'], ['thorp', 'vh-thorp-44'], ['thorp', 'vh-thorp-70'], ['thorp', 'vh-thorp-87'],
-  ['hamlet', 'vh-hamlet-73'], ['village', 'vh-village-52'], ['town', 'vh-town-45'], ['town', 'vh-town-61']]);
+  ['hamlet', 'vh-hamlet-73'], ['village', 'vh-village-52'], ['town', 'vh-town-45'], ['town', 'vh-town-61'],
+  ['metropolis', 'vh-metropolis-4'], ['metropolis', 'vh-metropolis-7'], ['metropolis', 'vh-metropolis-11'], ['metropolis', 'vh-metropolis-60']]);
 
 describe('VACANT (10): RED FIRST, the re-count\'s ten seeds: an empty seat\'s holder says it held the seat', () => {
   it('on each, the page says the seat is empty, no W3 or W1 prints, the holder row carries W3v and the form<->holder row W1v', () => {

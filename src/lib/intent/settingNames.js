@@ -23,7 +23,7 @@ export const SETTING_NAME = Object.freeze({
   priorityMagic: 'Magic',
   priorityReligion: 'Religion',
   priorityCriminal: 'Crime',
-  magicExists: 'Magic in the world',
+  magicExists: 'Magic',
   culture: 'Cultural tradition',
   contentProfile: 'Themes',
   tradeRouteAccess: 'Trade route',

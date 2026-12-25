@@ -95,7 +95,8 @@ describe('COHERENCE-POWERS-6 item 1: a noble power is faced by a noble', () => {
     const s = generateSettlementPipeline({ ...birthConfig({ ...DIALS, settType: 'city' }), _seatLawVersion: 2 }, null, { seed: 'rvw-city-20', customContent: {} });
     const first = firstOf(s, 'Nobility');
     expect(first?.title).toBe('the governor');
-    expect(faceOf(firstOf(s, 'The Old Houses'))).toBe('the lord');
+    // RE-KEYED 2026-12-25: The Old Houses -> The Peerage, the same city's second noble body by its name of today
+    expect(faceOf(firstOf(s, 'The Peerage'))).toBe('the lord');
   });
 
   it('on fresh births at every size, calm and in crisis: every noble body is faced by a noble at its standing', () => {

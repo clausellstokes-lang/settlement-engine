@@ -144,7 +144,7 @@ function EnumSelect({
   onChange,
 }) {
   // A scale keeps its steps; else the starting choice first, then A to Z by the words printed (LISTS 206).
-  const words = (option) => labels[option] || optionPrinted(field, option);
+  const words = (option) => (labels[option] || optionPrinted(field, option)).replace(/ \u2014 /, ': '); // the site prints no long dash (the list's words keep it: CustomItemAttributes.jsx reads what stands before it)
   const first = scale ? [] : options.filter(option => option === 'none' || option === 'neutral');
   const drawn = scale ? options : [...first, ...orderByName(options.filter(option => !first.includes(option)), words)];
   return (

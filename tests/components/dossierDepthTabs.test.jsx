@@ -254,7 +254,7 @@ describe('WarTab — believed units, staleness bands, and the DM-truth divergenc
     expect(truth.textContent).toMatch(/believes the host near Homestead; in truth it stands at Foehold/);
   });
 
-  it('renders muster & condition (the clerk roll, the army status, the town under arms)', () => {
+  it('renders muster and condition (the clerk roll, the army status, the town under arms)', () => {
     asWarOwner();
     render(<WarTab settlement={homeTown()} saveId="home" />);
     const muster = screen.getByTestId('war-muster');

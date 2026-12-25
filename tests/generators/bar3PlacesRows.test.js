@@ -19,7 +19,8 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
-import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { birthConfigWith } from '../helpers/bornUnderLawBefore.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { CRISIS_SUMMARY_POOLS } from '../../src/domain/crisis/crisisSummaryVantage.js';
 import { withPresumptionLedger } from '../../src/domain/facts/presumptionLedger.js';
@@ -38,6 +39,8 @@ import { textOf } from '../../src/domain/facts/textOf.js';
 const slotOf = (pool, gone) => new RegExp(pool.map((l) => { const t = textOf(l); return String(typeof t === 'function' ? t('@@NAME@@') : t); })
   .filter((t) => !gone.test(t)).map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').split('@@NAME@@').join('[^"]+?')).join('|'));
 
+/** RE-KEYED 2026-12-25: C0013's village is born under the law before the goods account: with the account a stone house on spent ground is rare, and none of 1,200 births prints this twin */
+const bornWith = birthConfigWith(['r2s-wartime-village-231']);
 const dials = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 /** BORN UNDER LAW 2 (2026-12-22): C24313's twins are the elder's line beside a council that governs as a power of its own, which only the law before the grid of governments seats. */
 const OLDER = new Set(['bar0-thorp-calm-rand-6', 'r2r-thorp-2', 'r2s-succession_void-thorp-2', 'r2r-thorp-28', 'r2r-thorp-5']);
@@ -45,6 +48,7 @@ const OLDER = new Set(['bar0-thorp-calm-rand-6', 'r2r-thorp-2', 'r2s-succession_
 const cfgFor = (seed) => ({ ...cfgOf(seed), ...(OLDER.has(seed) ? { _seatLawVersion: 2 } : {}) });
 /** The census's own configuration for its two seed families (CENSUS-3 seedcfg.mjs, r2r- and r2s-). @param {string} seed */
 const cfgOf = (seed) => {
+  const birthConfig = (/** @type {any} */ c) => bornWith(c, seed);
   let m = seed.match(/^r2r-(thorp|hamlet|village|town|city|metropolis)-\d+$/);
   if (m) return birthConfig({ ...DEFAULT_CONFIG, ...dials, settType: m[1] });
   // the bar's own read (REVIEW-BAR-0 render.bar0.jsx's cfgFor, its bar0- arm, as CENSUS-3 seedcfg.mjs copies it)
@@ -77,12 +81,14 @@ describe('BAR3-PLACES: the rows read the town', () => {
     ['C8717 class: no crown requisition', 'r2r-hamlet-53', /on crown requisition/, /Supply caravans pass through on army requisition\./],
     ['H2 class: no crown receipts', 'r2r-hamlet-5', /when the crown returns them/, /the receipts do not say when the army returns them\./],
     ['H2 class: no crown colours', 'r2s-wartime-town-0', /clerk in crown colours/, /Heavy army wagons have rutted the road to .+ deep\. At the gate a clerk with an army seal records what comes and goes\./],
-    ['H2 class: no crown paying', 'r2s-wartime-city-11', /the crown is paying/, /and the war chest is paying\./],
+    // RE-KEYED 2026-12-25: r2s-wartime-city-11 -> 12, the forge moved on 2026-12-24 and 2026-12-25; the lowest city whose war chest pays
+    ['H2 class: no crown paying', 'r2s-wartime-city-12', /the crown is paying/, /and the war chest is paying\./],
     ['C4391 no runner out of a shut gate', 'r2s-under_siege-metropolis-2', /A runner comes out of the small side gate/, /A face shows at the grille of the small side gate, looks you over, and is gone\./],
     // RE-KEYED BY IDENTITY 2026-11-20 (L2, the chair's word of 15:35; the arrival pools APPENDED, so the draw moved): the anchor was the line then drawn on the slot; the reader's
     // town keeps the guard, the slot computed from its pool's export (`slotOf`)
     ['C30302 no wine shop', 'r2r-city-3', /at a wine shop/, slotOf(ARRIVAL_PEOPLE.greek, /at a wine shop/)],
-    ['C2300 not every yard', 'r2r-city-20', /across every yard/, /Bolts of cloth hang drying in long bright strips across the yards\./],
+    // RE-KEYED 2026-12-25: r2r-city-20 -> 5, the cloth of 20 is not made there now (the goods account of 2026-12-24 (ab02afaf09, 1a13ff4fbe, c2b45fb3c5)); the lowest city that draws the line
+    ['C2300 not every yard', 'r2r-city-5', /across every yard/, /Bolts of cloth hang drying in long bright strips across the yards\./],
     // BAR4-SCENES-2 (2026-11-16, re-keyed by identity; the chair's ruling HW1): r2r-city-18's one stone house, its every ground spent, is
     // "Short of stone." on the page, so the living-from-the-ground line takes its twin on the slot; the flagged words stay out
     ['C0013 no living from the ground', 'r2s-wartime-village-231', /lives on what comes out of the ground/, /living used to come out of the ground\. The workings are quiet now\./],
@@ -176,7 +182,8 @@ describe('BAR3-PLACES-2: the routed rows read the town', () => {
     // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): bar0-city-wartime-rand-6 (the read town) lit casts no profiteer; the lowest bar0-city-wartime-rand whose
     // profiteer slot is empty is rand-3 (3 9 16 19 36 42 of 200)
     // RE-PICKED 2026-12-23 (every major power for every settlement, 81215189b0): the lowest seed of the same family that prints the row's own line: 3 -> 0
-    ['C6485 the profiteer under the war (re-picked from the read town)', 'bar0-city-wartime-rand-0', /"role":"profiteer","reason":"no power gains"/, /"role":"profiteer","reason":"no one is named for it"/],
+    // RE-KEYED 2026-12-25: rand-0 -> 36, 0 has a profiteer now; the lowest of the family whose slot is empty (36 42 60 of 200)
+    ['C6485 the profiteer under the war (re-picked from the read town)', 'bar0-city-wartime-rand-36', /"role":"profiteer","reason":"no power gains"/, /"role":"profiteer","reason":"no one is named for it"/],
     ['C6485 the profiteer under the war (a thorp)', 'r2r-thorp-11', /"role":"profiteer","reason":"no power gains"/, /"role":"profiteer","reason":"no one is named for it"/],
     ['C6485 the profiteer beside a power the contracts made rich', 'r2s-wartime-metropolis-0', /"role":"profiteer","reason":"no power gains"/, /"role":"profiteer","reason":"no one is named for it"/],
     ['C6485 class: the profiteer under a debt', 'r2s-indebted-city-20', /"role":"profiteer","reason":"no power gains"/, /"role":"profiteer","reason":"no one is named for it"/],
@@ -228,9 +235,11 @@ describe('BAR3-PLACES-2 batch 2: the origin, the war and the table read the town
     ['C30340 no founding cause on the bank (the read town)', 'bar0-town-occupied-rand-7', /Founded on the bank, where the current/, /It stands on the bank, and the current does most of the hauling/],
     ['C30340 (a thorp)', 'r2r-thorp-41', /Founded on the bank, where the current/, /It stands on the bank, and the current does most of the hauling/],
     ['C30340 (a city at war)', 'r2s-wartime-city-3', /Founded on the bank, where the current/, /It stands on the bank, and the current does most of the hauling/],
-    ['C34042 no trade that never paid better (the read city)', 'bar0-city-wartime-rand-13', /trade has never paid better/, /(running day and night on the army's contracts, and the|lives on the army's contracts\. The) place now needs the war/],
+    // RE-KEYED 2026-12-25: bar0-city-wartime-rand-13 -> bar0-town-wartime-rand-4 and r2s-wartime-metropolis-0 -> r2s-wartime-town-2: some smith is short in every city and
+    // metropolis whose war goes well (the goods account of 2026-12-24 (ab02afaf09, 1a13ff4fbe, c2b45fb3c5)), so its garrison's line prints (0 of 400); the lowest towns that live on the army's contracts
+    ['C34042 no trade that never paid better (a town of the read shape)', 'bar0-town-wartime-rand-4', /trade has never paid better/, /(running day and night on the army's contracts, and the|lives on the army's contracts\. The) place now needs the war/],
     ['C34042 (a village)', 'r2s-wartime-village-45', /trade has never paid better/, /(running day and night on the army's contracts, and the|lives on the army's contracts\. The) place now needs the war/],
-    ['C34042 (a metropolis)', 'r2s-wartime-metropolis-0', /trade has never paid better/, /(running day and night on the army's contracts, and the|lives on the army's contracts\. The) place now needs the war/],
+    ['C34042 (a town)', 'r2s-wartime-town-2', /trade has never paid better/, /(running day and night on the army's contracts, and the|lives on the army's contracts\. The) place now needs the war/],
     ['C36357 class: not most meals where its own food is under half (a besieged thorp)', 'r2s-under_siege-thorp-0', /"foodwaysLine":"Most meals start from/, /"foodwaysLine":"Its own food is /],
     ['C36357 class: (a metropolis fed by magic)', 'r2s-under_siege-metropolis-1', /"foodwaysLine":"Most meals start from/, /"foodwaysLine":"Its own food is /],
     ['C36357 class: not the whole table (a village)', 'r2r-village-21', /"foodwaysLine":"The table rests on/, /"foodwaysLine":"It puts .+? on its own table\./],

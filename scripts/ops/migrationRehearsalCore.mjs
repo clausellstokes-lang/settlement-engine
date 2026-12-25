@@ -16,7 +16,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { basename, join } from 'node:path';
 
 export const MIGRATION_TRAIN_BASE_HEAD = 121;
-export const MIGRATION_TRAIN_REPO_HEAD = 268;
+export const MIGRATION_TRAIN_REPO_HEAD = 270;
 
 const FORWARD_ONLY_REASON = [
   'No automatic schema rollback is admitted for this wave.',
@@ -1331,6 +1331,42 @@ export const MIGRATION_WAVES = Object.freeze([
       Object.freeze({ kind: 'function', name: 'create_ticket_with_pictures' }),
       Object.freeze({ kind: 'function', name: 'list_support_pictures' }),
       Object.freeze({ kind: 'function', name: 'support_pictures_without_message' }),
+    ]),
+  }),
+  Object.freeze({
+    id: 'gallery-search-ideas',
+    from: 269,
+    to: 269,
+    purpose: '269: the Gallery\'s search also finds a shared settlement by another word for the same thing and by what belongs to it, the best answer '
+      + 'first; with no such words it answers as 261\'s, row for row. No table, column or stored row is touched. '
+      + 'DEPLOYMENT remains the owner\'s manual act (`supabase db push` plus the applied-head bump).',
+    rollback: Object.freeze({
+      mode: 'forward-only',
+      reason: [
+        FORWARD_ONLY_REASON,
+        'The file carries its own @rollback annotation: 261\'s list_gallery_dossiers is run again.',
+      ].join(' '),
+    }),
+    expectedObjects: Object.freeze([
+      Object.freeze({ kind: 'function', name: 'list_gallery_dossiers' }),
+    ]),
+  }),
+  Object.freeze({
+    id: 'an-example-keeps-its-address',
+    from: 270,
+    to: 270,
+    purpose: '270: one function for the staff alone, set_example_address, which gives a shared settlement of the caller\'s own an address in words '
+      + '(/gallery/cnocby) where nobody has it. No table, column or stored row is touched by the file. '
+      + 'DEPLOYMENT remains the owner\'s manual act (`supabase db push` plus the applied-head bump).',
+    rollback: Object.freeze({
+      mode: 'forward-only',
+      reason: [
+        FORWARD_ONLY_REASON,
+        'The file carries its own @rollback annotation: the function goes; the addresses it gave stay and go on opening their settlements.',
+      ].join(' '),
+    }),
+    expectedObjects: Object.freeze([
+      Object.freeze({ kind: 'function', name: 'set_example_address' }),
     ]),
   }),
 ]);

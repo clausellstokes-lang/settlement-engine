@@ -23,7 +23,7 @@
  * @param {Request} request
  * @returns {Promise<Response>}
  */
-import { buildGalleryMeta, cardFactsOf, injectGalleryMeta } from './_galleryMeta.js';
+import { buildGalleryMeta, cardFactsOf, injectGalleryMeta, sampleCardFacts } from './_galleryMeta.js';
 
 const SUPABASE_URL = process.env.VITE_SUPABASE_URL || process.env.SUPABASE_URL || '';
 const SUPABASE_ANON = process.env.VITE_SUPABASE_ANON_KEY || process.env.SUPABASE_ANON_KEY || '';
@@ -53,12 +53,12 @@ async function readOne(rpc, args) {
  * maker's Description and the picture they uploaded for it) and the maker's Summary. A Summary that cannot be read is left out.
  */
 async function fetchDossier(slug) {
-  if (!SUPABASE_URL || !SUPABASE_ANON || !slug) return null;
+  if (!SUPABASE_URL || !SUPABASE_ANON || !slug) return sampleCardFacts(slug);
   const [row, said] = await Promise.all([
     readOne('get_gallery_dossier', { dossier_slug: slug }),
     readOne('get_gallery_summaries', { p_slugs: [slug] }),
   ]);
-  return cardFactsOf(row, said);
+  return cardFactsOf(row, said) ?? sampleCardFacts(slug);
 }
 
 /** Fetch the deployed index.html (a static, dot-bearing path — no rewrite loop). */

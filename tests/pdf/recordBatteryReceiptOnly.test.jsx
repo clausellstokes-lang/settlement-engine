@@ -38,7 +38,8 @@ function pdfLeaves(node, out, depth = 0) {
 // RE-KEYED BY IDENTITY (URBAN-FIX B-P1, 1b3436acd): soak1k-4 is a city whose ONE finding was the Shadows
 // District's "Old town or slums", the instrument's false positive the licence row cured; its receipt now passes.
 // The pin needs a needs-review record whose finding no urban cure touches: soak1k-21 (battery.defense-words, twice).
-const SEEDS = [3, 21];
+// RE-KEYED 2026-12-25: soak1k-3 (its receipt passes now) -> soak1k-67, the lowest beside 21 that needs review; the joined lanes of 2026-12-24 and 25 (goods, trade and the people of a conflict) dealt the births anew; the lowest of the family that shows it
+const SEEDS = [21, 67];
 const ROWS = [];
 beforeAll(async () => {
   await ensureLaws();

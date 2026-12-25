@@ -243,9 +243,8 @@ export const VIEW_GROUNDS = Object.freeze({
   // The Account on the paper sheet (ACCOUNT SHEET 1): its own outline at the working width, on its own painting.
   account: Object.freeze({ wash: 'account', width: 'working' }),
   // The Compendium by its pages (SITE-PAGE COMPENDIUM, the chair's ruling of 2026-12-08): the front page, a
-  // section and an entry; the custom content page (`custom`) is not named and keeps today's ground. Each page is long
-  // or narrow, never narrow text on wide paper (the owner, 2026-12-19: "We should have each page in long format or
-  // narrow"): the front page stays long; a section and an entry stand on the reading sheet, as About and Terms do.
+  // section and an entry, all on the one paper of every page (WASH_WIDTHS above); the custom content page (`custom`) is
+  // not named and keeps today's ground.
   compendium: Object.freeze({ pages: Object.freeze({
     hub: Object.freeze({ wash: 'compendium', width: 'working' }),
     section: Object.freeze({ wash: 'compendium', width: 'working' }),

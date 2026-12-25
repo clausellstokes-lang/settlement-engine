@@ -112,7 +112,7 @@ export const STAYS_BARE = Object.freeze([
   { why: "a press's own hint: the words of the press, not of the page", at: '.lk-verb__hint' },
   { why: "a person's trade or title (Master Cooper, the dairy farmer)", at: '.lk-people-role, .lk-relationships-roles, .lk-history-voice-by, [data-testid="card-voice-by"]' }, // RE-AIMED 2026-12-23 (RUN 9): a quote's byline is one thing wherever a card prints it (CardVoice.jsx), as 9a7ccd2f2f ruled for History's
   { why: "a power's kind, beside its name", at: '.lk-power-part' },
-  { why: "a one-word name that is a piece of a longer title of the ledger's own (Standing Garrison, Religion & civic, Herbalist & Apothecary)", at: '.lk-entry__name, .lk-group__text, .lk-account__name', oneWord: true },
+  { why: "a one-word name that is a piece of a longer title of the ledger's own (Standing Garrison, Religion and civic, Herbalist & Apothecary)", at: '.lk-entry__name, .lk-group__text, .lk-account__name', oneWord: true },
   { why: "a clerk's word that names a makeshift, not a house (Town hall bench)", at: '.lk-word' },
   { why: 'a label of the ledger (Housing pressure, Military role)', at: '.lk-fields__label, .lk-magic-row' },
   { why: "a common word in a service's own description (Merchants from distant regions), and the terrain at the Overview's head (Farmland)", at: '.lk-services-page .lk-entry__desc, .lk-overview-page .lk-head__part', oneWord: true },

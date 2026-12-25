@@ -615,7 +615,7 @@ export function collectPlotHooks(settlement = {}, options = {}) {
   });
 
   (settlement.economicState?.safetyProfile?.plotHooks || []).forEach((hook, index) => pushAt({ kind: 'defense', index, line: 0 }, plotHookText(hook), (words) => churchLineShown(words, /** @type {never} */ (settlement)), { // SOUTH ASIAN BUILD 1, U1: the culture's words
-    source: 'Safety & crime',
+    source: 'Safety and crime',
     role: '',
     category: 'safety',
     // R-P6: a tension of the place (the crime), no person

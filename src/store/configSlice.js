@@ -47,7 +47,7 @@ export const DEFAULT_CONFIG = {
 // ── Shapeless-patch validation (Wave R-3, atlas VI.12 #163b) ────────────────
 // updateConfig's admitted key surface. DEFAULT_CONFIG is the wizard's rendered
 // surface, but the R-3 caller census proved the REAL surface is wider: the
-// Library's saved-config load and the sample/fixture forks replay whole
+// Library's saved-config load and the fixture forks replay whole
 // persisted `_config` blobs, and the pipeline + store read many keys beyond
 // the defaults. The extra-key list below is DERIVED BY THE SAME SOURCE SCAN
 // the walker test executes (tests/generators/configPatchAllowlistWalker.test.js):
