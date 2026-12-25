@@ -18,6 +18,7 @@ import { withHistoryShown } from '../../../src/domain/display/historyShown.js';
 import { withPeopleShown } from '../../../src/domain/people/linesThatFit.js';
 import { outlookOf } from '../../../src/components/new/tabs/viabilityView.js';
 import { foodMagicShare, practisingInstitutions } from '../../../src/domain/magicReliance.js';
+import { heresyStanceOf } from '../../../src/domain/facts/heresyStance.js';
 import { liveInstitutions } from '../../../src/domain/institutions/institutionRoster.js';
 
 const SIZES = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
@@ -103,7 +104,7 @@ describe('who governs magic', () => {
     expect(failing((p) => p.word('institutionalControl') !== 'Guild' || /forbidden|restricted/i.test(p.word('legality')), mages)).toEqual([]);
   });
   test('where nobody works it, below a village, nobody governs it', () => {
-    const small = (/** @type {any} */ p) => p.works && ['thorp', 'hamlet'].includes(p.s.tier) && !p.houses.length && NOBODY(p) && p.word('availability') !== 'absent';
+    const small = (/** @type {any} */ p) => p.works && ['thorp', 'hamlet'].includes(p.s.tier) && !p.houses.length && NOBODY(p) && p.word('availability') !== 'absent' && heresyStanceOf(p.s) !== 'hunted'; // a hunt for heresy is a rule
     expect(PAGES.filter(small).length).toBeGreaterThan(5);
     expect(failing((p) => p.word('institutionalControl') !== 'None' || /forbidden|restricted|regulated/i.test(p.word('legality')), small)).toEqual([]);
   });

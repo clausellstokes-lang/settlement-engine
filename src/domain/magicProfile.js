@@ -38,6 +38,7 @@ import { nativeSemanticName } from './content/customContentSemanticAuthority.js'
 // the aiGrounding edge bundle, rebuilt with this change).
 import { deityTemper } from './worldPulse/deityAxes.js';
 import { hasGoodsAccount } from './fortune/fortuneLaw.js';
+import { heresyStanceOf } from './facts/heresyStance.js';
 
 const MAGIC_LEVEL_VALUES = Object.freeze({
   // Canonical bands the GENERATOR emits (getMagicLevel: 0=none, <=25 low, <=65 medium, else high).
@@ -130,12 +131,12 @@ function arcaneGoverns(settlement) {
 
 /**
  * WHERE NOBODY GOVERNS MAGIC: a thorp or a hamlet in which nobody works it. No law was ever made for it, so it is let be and nobody
- * oversees it. A record without institutions doesn't say who lives there.
+ * oversees it. Where the faith hunts magic as heresy somebody does. A record without institutions doesn't say who lives there.
  * @param {MagicSettlement} settlement @returns {boolean}
  */
 function magicUngoverned(settlement) {
   const tier = String(/** @type {{ tier?: unknown }} */ (settlement).tier ?? '');
-  return ['thorp', 'hamlet'].includes(tier) && liveInstitutions(settlement).length > 0 && magicPractitioners(settlement).length === 0;
+  return ['thorp', 'hamlet'].includes(tier) && heresyStanceOf(settlement) !== 'hunted' && liveInstitutions(settlement).length > 0 && magicPractitioners(settlement).length === 0;
 }
 
 /**
@@ -381,7 +382,8 @@ function deriveRoles(settlement, profiles, capacity, contributors) {
 
   const economic     = role('economic',     castersHere(settlement) > 0, topBand);
   const military     = role('military',     arcanePower >= 35 && magicPractitioners(settlement).length > 0, topBand && arcanePower >= 50);
-  const medical      = role('medical',      healersByMagic(settlement) && healingInstCount >= 1 && magic !== 'rare' && magic !== 'low', healingInstCount >= 2 && topBand);
+  // who heals by magic is asked, never a house's name: a parish church whose priests heal bears none of a healer's words
+  const medical      = role('medical',      healersByMagic(settlement) && magic !== 'rare' && magic !== 'low', healingInstCount >= 2 && topBand);
   const infrastructure = role('infrastructure', true, topBand);
 
   return { economic, military, medical, infrastructure };
