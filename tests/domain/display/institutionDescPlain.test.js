@@ -15,7 +15,7 @@ describe('the lines in plain words', () => {
       // round 1 of 2026-12-25: a stored line as a culture's words or a land's row have just said it (houseNameLinesByCulture.js, institutionDescNeeds.js)
       'A sale of local goods every fifth day. A charter from crown or lord is required.', 'Levies duties on goods that come and go by water or by road. Run by royal or municipal officials.']);
     const rows = [...DESC_PLAIN, ...DESC_EVERY_CULTURE];
-    expect(rows).toHaveLength(206); // ROUND 1 of 2026-12-25: the lines that said more than this house (place.md 2, 12, 19), and round 2's of land and water; COMPENDIUM TRUE (2026-12-25): six more, the open pit and the druids as the forge has them; SLIPS (2026-12-25): the workhouse
+    expect(rows).toHaveLength(211); // ROUND 1 of 2026-12-25: the lines that said more than this house (place.md 2, 12, 19), and round 2's of land and water; COMPENDIUM TRUE (2026-12-25): six more, the open pit and the druids as the forge has them; SLIPS (2026-12-25): the workhouse
     // a line the catalogue has since replaced with its plain form: no table holds it, older saves store it
     const retired = ['Religious community. May operate hospital/school.'];
     expect(rows.filter(([stored]) => !held.has(stored)).map(([stored]) => stored)).toEqual(retired);

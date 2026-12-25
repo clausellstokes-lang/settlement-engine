@@ -6,6 +6,7 @@ import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/dens
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
 import { applyTownChange } from '../../../src/domain/townEdit/door.js';
 import { governmentChoicesOf } from '../../../src/domain/townEdit/governmentChoose.js';
+import { GOVERNMENT_BOXES } from '../../../src/data/governmentGrid.js';
 import { churchLineShown } from '../../../src/domain/display/churchLinesElsewhere.js';
 import { withHistoryShown } from '../../../src/domain/display/historyShown.js';
 import { institutionDescShown } from '../../../src/domain/display/institutionDescShown.js';
@@ -42,8 +43,11 @@ export async function births(seed, each, config = {}, sizes = SIZES) {
 const house = (s, re) => (s.institutions || []).map((/** @type {any} */ i) => i.name).find((/** @type {string} */ n) => re.test(n));
 /** @param {RegExp} re */
 const take = (re) => (/** @type {any} */ s) => { const name = house(s, re); return name && { kind: 'remove-institution', name }; };
-/** @param {any} s @param {RegExp} re */
-const way = (s, re) => { const row = /** @type {any[]} */ (governmentChoicesOf(s)).find((r) => !r.on && re.test(JSON.stringify(r))); return row && { kind: 'choose-government', name: row.id }; };
+/** @param {any} s @param {string} way the first government of that way which the power in the seat may have here */
+const way = (s, way) => {
+  const row = /** @type {any[]} */ (governmentChoicesOf(s)).find((r) => !r.on && GOVERNMENT_BOXES.some((b) => b.name === r.id && b.way === way && b.tiers.includes(s.tier)));
+  return row && { kind: 'choose-government', name: row.id };
+};
 /** @param {string} size @param {number} population */
 const size = (size, population) => () => ({ kind: 'change-place', size, population });
 /** Every kind of change the classes of the place turn on, by a short name. @type {Readonly<Record<string, ReadonlyArray<(s: any) => any>>>} */
@@ -65,10 +69,16 @@ export const CHANGES = Object.freeze({
   'made a hamlet': [size('hamlet', 90)],
   'made a city': [size('city', 14000)],
   'road cut': [() => ({ kind: 'change-place', route: 'isolated' })],
-  crown: [(s) => way(s, /crown/i)],
-  steward: [(s) => way(s, /steward/i)],
+  crown: [(s) => way(s, 'crown')],
+  steward: [(s) => way(s, 'steward')],
   'worked out': [(s) => { const key = (s.config?.nearbyResources || [])[0]; return key && { kind: 'change-resource', key, state: 'depleted' }; }],
 });
+
+/** The person who stands first of the power in the seat. @param {any} s @returns {any} */
+export const rulerOf = (s) => {
+  const power = s.powerStructure?.factions?.find((/** @type {any} */ f) => f.isGoverning)?.faction;
+  return (s.npcs || []).find((/** @type {any} */ n) => n.memberships?.some((/** @type {any} */ m) => m.power === power && m.rank === 1));
+};
 
 /**
  * @param {ReadonlyArray<{ key: string, s: any }>} born @param {ReadonlyArray<string>} [kinds] names of `CHANGES`; one to each settlement in turn

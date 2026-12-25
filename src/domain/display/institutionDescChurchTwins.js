@@ -79,8 +79,8 @@ export const DESC_CHURCH_TWIN_SETS = Object.freeze({
     Object.freeze({ text: "Only a great city has one.", twinOf: "Seat of the region's high priest. Defines major city status." }),
   ]),
   "variant:city|Religious|Cathedral (10,000+ only)#0": Object.freeze([
-    Object.freeze({ text: "The high priest's seat, which few cities have.", needs: Object.freeze(["church", "priest"]) }),
-    Object.freeze({ text: "Few cities have one.", twinOf: "The high priest's seat, which few cities have." }),
+    Object.freeze({ text: "The high priest's seat.", needs: Object.freeze(["church", "priest"]) }),
+    Object.freeze({ text: "A great house of worship.", twinOf: "The high priest's seat." }),
   ]),
   "variant:city|Religious|Cathedral (10,000+ only)#1": Object.freeze([
     Object.freeze({ text: "Seat of a high priest, in a city of the first rank.", needs: Object.freeze(["church", "priest"]) }),

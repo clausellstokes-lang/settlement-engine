@@ -98,13 +98,17 @@ export const PLACE_LINES = Object.freeze([
   where(/\bspoken for generations ahead, and everyone here can say who holds it\./g, 'spoken for generations ahead, and everyone here can say who holds it.', ['tier: ≤ village'], 'spoken for generations ahead, and the book says who holds it.'), // round 2, again-place.md class 3
   said(/(?<=stopped\. )Run by royal or municipal officials\./g, 'Sworn officials run it.'), // class 12: the two lines of a siege
   said(/\bRoyal or municipal officers run it, and while the siege lasts\b/g, 'Sworn officials run it, and while the siege lasts'),
+  said(/(\w+)\. (?:Few \w+ have one|Uncommon enough that most \w+ lack one|Any settlement on a road needs one|A thorpe? could not pay for one, but a village near deposits can)\./g, '$1.'), // what other places have is no word on this one
   said(/\bAny desert settlement on a caravan route does most of its trade in one\./g, 'The merchants do their trade in its yard.'),
   said(/\bfrom which the (\w+) or the state is ruled\b/g, 'from which the $1 is ruled'), // round 1, place.md class 12: this place's own, no "or" left open
   said(/^Where the (\w+) or the state governs from:/g, 'The $1 is governed from here:'),
   said(/\b(Levies charged on (?:all )?trade in and out(?: by road(?: or harbour)?)?), collected by officials of crown or town\b/g, '$1, collected by sworn officials'),
   said(/\bLevies charged on all trade in and out by road or harbour\b/g, 'Levies charged on all trade in and out by water or by road'), // round 2 of 2026-12-25, road.md class 2
   said(/\bA guild of shoemakers turning out boots, shoes, and sandals for the townsfolk\b/g, 'A guild of shoemakers turning out boots, shoes, and sandals for the people here'),
-  said(/\bthey still adapt\. Some tend gardens in the city, or groves hidden within it\b/g, 'they still adapt. Some tend gardens in cities, or groves hidden within them'),
+  // the circle that keeps the grove, in a culture whose word for it is another (institutionDescPlain.js has the druids' own): what other circles do is no word on this one
+  said(/\bThey keep the seasons in order, treat with wild things when they trouble men, and know which streams run clean\. Most at home in forest or in isolation, they still adapt\. Some tend gardens in the \w+, or groves hidden within it\./g, 'They treat with wild creatures when these trouble people, and know which streams run clean.'),
+  said(/\bThey order the seasons, mediate quarrels with wild creatures, and know the clean streams from the foul\. They prefer forests and remote places, but a few keep gardens or hidden groves in cities\./g, 'They mediate quarrels with wild creatures, and know the clean streams from the foul.'),
+  said(/\bThey regulate the seasons, mediate disputes with wild creatures, and know which streams run clean\. Most are found in forested or isolated settlements, though some tend \w+ gardens, or keep a hidden grove among the houses\./g, 'They mediate disputes with wild creatures, and know which streams run clean.'),
   // the income, the ties between the powers, the scenes (generators/economy/incomeLineSiblings.js, generators/factionDynamics.js, data/arrivalProse.js, data/narrativeData.js)
   where(/\bDuties on goods sold in each district, one of the largest sources of public money\./g, 'Duties on goods sold in each district, one of the largest sources of public money.', ['tier: ≥ town'], 'Duties on goods sold in each market square, one of the largest sources of public money.'),
   said(/\bCoal is dug here and sold to other towns, so what it earns depends on the trade route\b/g, 'Coal is dug here and sold elsewhere, so what it earns depends on the trade route'),

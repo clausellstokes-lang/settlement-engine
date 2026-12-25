@@ -156,6 +156,11 @@ export const DESC_NEEDS = Object.freeze([
     'An inn with rooms, stabling, and a common meal. Few travellers come this way.',
   ]),
   row([
+    'A single inn serving the road, with rooms, stabling, and a common meal. Nobody has passed through since the siege began.',
+    "The village's one inn for whoever passes. Beds, a stable, and a shared table, and nobody on the road to use them while the siege lasts.",
+    'A lone inn catering in other times to whoever the road brings. There are rooms and stabling, and a common meal, but while the siege lasts the road brings nobody.',
+  ], { needs: ['tier: ≤ village'] }, 'An inn with rooms, stabling, and a common meal. Nobody has passed through since the siege began.'),
+  row([
     'A fortified overnight stop with stabling, a well, and basic provisions, for merchant caravans and long-distance travellers. There is room for animals and loaded wagons, though an inn is more comfortable.',
     'A fortified halt for the night, with stabling, a well, and plain provisions for merchant caravans and travellers going far. It is made for beasts and loaded wagons more than for comfort.',
     'An overnight stop behind walls for caravans and long-haul travellers, with stabling, a well, and basic supplies. There is room for the animals and the laden wagons, and not much comfort.',
