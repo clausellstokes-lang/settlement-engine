@@ -317,6 +317,8 @@ test('a slow save: while it is out the dice rest; answered after a discard and a
   // the first is in the Library
   expect(server.rows).toHaveLength(1);
   await site(page, 'Library').click();
+  // the new settlement is not saved, so the press is held (the owner's order of 2026-12-25; e2e/leaving-create.spec.js)
+  await page.getByRole('button', { name: 'Discard', exact: true }).click();
   await expect(page.getByText(server.rows[0].name).first()).toBeVisible({ timeout: 15_000 });
 });
 

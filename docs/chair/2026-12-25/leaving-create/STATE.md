@@ -1,6 +1,6 @@
 # STATE: leaving Create (lane/leaving-create-2026-12-25)
 
-Cut from lane/wide-pages-2026-12-25 at 95145ded; lane/saved-on-create-2026-12-25 merged in as the first step.
+Cut from lane/wide-pages-2026-12-25 at 95145ded; lane/saved-on-create-2026-12-25 merged in as the first step, and again once it had ended.
 
 ## What stands
 - src/components/generate/useLeavingCreate.js: every road out of a town on Create. A press that leads to another page of the site, or begins anew
@@ -55,14 +55,25 @@ collection longer than its first page comes back with its first page alone, so a
 - tests/store/lifecycleRoundTrip.test.js, persistMerge.test.js, decreeRegistryPersistence.test.js, tests/lib/editTravel.test.js: no clock and no
   shared slot; the cases of two tabs are held of two tabs' own storages.
 - tests/hooks/useScreenSteps.test.jsx: the option `alone` is gone with its one reader. tests/ui/homeHeroAnonGauge, homeHeroPricingLink: the new line.
-- e2e: back-one-screen, made-town-actions, change-settings-line, draft-verbs-box, flow-a, saved-on-create: the new question's words; back-one-screen
+- e2e: back-one-screen, made-town-actions, change-settings-line, draft-verbs-box, flow-a, saved-on-create: the new question's words (its slow save
+  also answers it on the way to the Library); back-one-screen
   also reads the forge page after the town's first page.
 New: tests/store/tabDraft.test.js, tests/ui/leavingCreate.test.jsx, e2e/leaving-create.spec.js, e2e/back-one-subpage.spec.js.
+
+## What was run
+- Unit: 168 files that name what this lane touches, then 451 more (all of tests/lint among them, but for about 60 word and rule walkers of the
+  engine that the time given did not reach). Every red was compared by name with the same files over the start commit (after the first merge): none
+  is this lane's. tests/property/espionageRiderDormancyFence.test.js: green, its number unmoved.
+- Browser, chromium: the two new files, and ten older ones (back-one-screen, made-town-actions, change-settings-line, draft-verbs-box, flow-a, flow-c,
+  saved-on-create, questions-in-place, notes-in-place, draft-share-line).
+- npm run lint, typecheck:ratchet and typecheck:domain:strict: green.
+- Looked at: the question at the head of a town and far down it, at 1440, 768 and 390, signed in and signed out.
+
+## Red, and not this lane's
+e2e/saved-on-create.spec.js, "saved: the page stands in the draft's place": unsteady, by the town drawn at random. The page then moves by 23 px at the
+switch. 1 run in 5 here, 4 in 8 over the start commit, the same 23 px. For the lane that made that switch.
 
 ## How to run the proof
 `npm run build:edge-shared` first (its output is not committed), then
 `npx playwright test e2e/leaving-create.spec.js e2e/back-one-subpage.spec.js --project=chromium --trace off`. Webkit is not installed here, so the
 browser runs are chromium's alone.
-
-## Next
-The older browser files run to their end; the merge once more; the gates; the last commit.
