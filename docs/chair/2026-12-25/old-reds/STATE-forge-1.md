@@ -22,7 +22,7 @@ Cured:
    nothing."
    after: "... before taking them to anyone else. al-Malika Samiha answers plainly and charges nothing."
    (the names bear their long vowels on the page). src/data/people/personMention.js, SENTENCE_BREAK. In 410 births compared before and
-   after, only such sentences moved (this one, and two of r2r-metropolis-118). Held by bar7Lines.
+   after, only such sentences moved: this one, and one of r2r-metropolis-118. Held by bar7Lines.
 2. Two people of one settlement with one whole name. A Latin noblewoman is named by her family alone, and a claimant to an empty seat was
    handed a family without asking whether a woman there bears it already. r2s-succession_void-village-48: the lady of the Manor and the
    claimant against her were both "Valeria Ursa"; the claimant is "Postumia Corda" now. Likewise village-157, town-171 and
@@ -117,7 +117,7 @@ Two cases were green when this lane began. R 0 among the 58, and two real faults
 
 ## The proof
 
-The whole list on the merged tree (lane/join-7-2026-12-25 at 3d721b8ad3): green but for the twelve cases of "For the close". The spies'
+The whole list on the merged tree (lane/join-7-2026-12-25 at dbfc17851b): green but for the twelve cases of "For the close". The spies'
 fence (tests/property/espionageRiderDormancyFence.test.js) is green, its number untouched. Types, strict types and lint: green, run by
 the push's hook over the last commit that touches code.
 
