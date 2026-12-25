@@ -1,0 +1,143 @@
+/**
+ * dossierSearchPages.js - WHAT THE DOSSIER'S OTHER PAGES PRINT, as things the search can find (the lane SEARCH WORDS of
+ * 2026-12-25, S2 and S4): who rules (the Power page's head), the rumours, the goods of the trade lists, what defends the
+ * settlement, and the crisis. Each family is read by the function its own page reads, over the copy the search was handed,
+ * for the reader who searches: so nothing is found here that the page would not show that reader.
+ *
+ *   seat     Power      `seatHead.js :: seatHeadOf`, the rows of the page's head
+ *   rumour   Rumours    the maker: `rumorWords.js :: townRumorWordsOf`; a reader: the rumours the maker shared (`town:rumors`)
+ *   good     Economics  `tradeListDisplay.js :: tradeListsAsPrinted`, one good once, with every list it stands on
+ *   force    Defence    `defenseDisplay.js :: deriveArmedForces`, its five groups
+ *   crisis   Crisis     the maker: `crisisPage.js :: composeCrisisPage`; a reader: the Overview's crisis lines
+ *
+ * Pure: no React, no store, no writes. Read by the search's lazy chunk alone.
+ *
+ * @enforced-by tests/domain/dossier/dossierSearchPages.test.js
+ * @enforced-by tests/security/dossierSearchPages.test.js
+ */
+import { seatHeadOf } from './seatHead.js';
+import { rulingChainOf } from './powerStrata.js';
+import { slugifyEntity } from './entityLinks.js';
+import { townRumorWordsOf } from '../rumors/rumorWords.js';
+import { publicProseOf } from '../display/publicProse.js';
+import { tradeListsAsPrinted, tradeMarkOf } from '../display/tradeListDisplay.js';
+import { tradePillWord } from '../display/tradePillWord.js';
+import { goodNamePrinted } from '../display/goodNamesPrinted.js';
+import { neededNamesOf } from '../display/criticalImportsShown.js';
+import { printedName } from '../display/printedNames.js';
+import { deriveArmedForces } from '../display/defenseDisplay.js';
+import { institutionDisplayNameShownIn } from '../display/institutionDisplayNameShown.js';
+import { institutionDescShown } from '../display/institutionDescShown.js';
+import { composeCrisisPage, CRISIS_PAGE_COPY } from '../crisis/crisisPage.js';
+import { crisisHookFor } from '../crisis/crisisHooks.js';
+
+/**
+ * @typedef {{ type: string, key: string, tab: string, id: string|null, names: unknown[], text: unknown[], kinds?: unknown[], prominence: number, raw: unknown, meta: Record<string, unknown> }} PageThing
+ * @typedef {{ playerView?: boolean, publicDossier?: boolean }} Reader
+ */
+
+/** The address of one rumour on the Rumours page: the maker's by its own id, a reader's by its words. */
+export const rumourAddressOf = (/** @type {{ id?: unknown, telling?: unknown }} */ row) => `rumour.${typeof row?.id === 'string' && row.id ? row.id : slugifyEntity(row?.telling)}`;
+
+/** @param {any} view @param {boolean} reader @returns {PageThing[]} */
+function seatOf(view, reader) {
+  const head = seatHeadOf(view, { reader });
+  if (!head) return [];
+  const holder = head.ruler ? rulingChainOf(view).npc?.name || head.ruler.name : null;
+  return [{
+    type: 'seat', key: 'seat', tab: 'power', id: null,
+    names: [head.government],
+    text: [head.modifier, head.seat?.name, head.seat?.strength, head.ruler?.name, head.ruler?.title, head.ruler ? '' : head.absence],
+    kinds: [head.ruler?.title],
+    prominence: 0, raw: head,
+    // who the seat's own words find beside it: the holder's card and the power's, each as the head names it to this reader
+    meta: { holder, power: head.seat?.name || null, government: head.government },
+  }];
+}
+
+/** @param {any} view @param {boolean} reader @returns {PageThing[]} */
+function rumoursOf(view, reader) {
+  const shared = reader ? publicProseOf(view, 'town:rumors') : null;
+  const rows = reader ? (Array.isArray(shared) ? shared : []).filter((r) => r && typeof r.telling === 'string' && r.telling && typeof r.heard === 'string')
+    : townRumorWordsOf(view);
+  return rows.map((/** @type {any} */ r, /** @type {number} */ i) => ({
+    type: 'rumour', key: `rumour:${i}`, tab: 'rumors', id: rumourAddressOf(r), names: [],
+    text: reader ? [r.telling, r.heard] : [r.telling, r.heard, r.kind, r.so, r.card?.name], kinds: reader ? [] : [r.kind], prominence: 0, raw: r, meta: {},
+  }));
+}
+
+/** The lists of the Economics page's trade, by the heads the page prints over them. */
+export const TRADE_HEADS = Object.freeze({ exports: 'Exports', imports: 'Imports', local: 'Produced locally', needed: 'Needed, and not brought in', transit: 're-exported transit goods' });
+const upperFirst = (/** @type {string} */ s) => s.charAt(0).toUpperCase() + s.slice(1);
+
+/** @param {any} view @param {boolean} reader @returns {PageThing[]} */
+function goodsOf(view, reader) {
+  const eco = view?.economicState;
+  if (!eco) return [];
+  const lists = tradeListsAsPrinted(view, { audience: reader ? 'player' : 'owner' });
+  /** @type {Map<string, { good: string, heads: string[], route: string }>} */
+  const goods = new Map();
+  const route = String(eco.tradeAccess || 'road').replace(/_/g, ' ');
+  const put = (/** @type {unknown} */ word, /** @type {string[]} */ heads, /** @type {boolean} */ travels) => {
+    const good = upperFirst(String(word ?? '').trim());
+    if (!good) return;
+    const row = goods.get(good.toLowerCase()) || { good, heads: [], route: '' };
+    for (const h of heads) if (!row.heads.includes(h)) row.heads.push(h);
+    if (travels) row.route = route;
+    goods.set(good.toLowerCase(), row);
+  };
+  for (const raw of lists.exports) {
+    const mark = tradeMarkOf(raw);
+    put(goodNamePrinted(tradeMarkOf(tradePillWord(raw, 'exports')).label), mark.kinds.includes('transit') ? [TRADE_HEADS.exports, TRADE_HEADS.transit] : [TRADE_HEADS.exports], true);
+  }
+  if (!lists.tradeStopped) for (const raw of lists.arriving) put(goodNamePrinted(tradePillWord(raw, 'imports')), [TRADE_HEADS.imports], true);
+  for (const raw of lists.local) put(printedName(goodNamePrinted(String(raw).replace(/_/g, ' '))), [TRADE_HEADS.local], false);
+  for (const name of neededNamesOf(lists.needed)) put(name, [TRADE_HEADS.needed], false);
+  return [...goods.values()].map((row, i) => ({
+    type: 'good', key: `good:${i}`, tab: 'economics', id: null, names: [row.good], text: [], kinds: row.heads, prominence: row.heads.length, raw: row, meta: {},
+  }));
+}
+
+/** The Defence page's groups of what defends the settlement, in the page's order and by the page's labels. */
+export const FORCE_GROUPS = Object.freeze([
+  ['fortifications', 'Fortifications'], ['standing', 'Standing forces'], ['contracted', 'Contracted forces'], ['charter', 'Monster response'], ['arcane', 'Arcane defence'],
+]);
+
+/** @param {any} view @param {boolean} reader @returns {PageThing[]} */
+function forcesOf(view, reader) {
+  const groups = /** @type {Record<string, any[]>} */ (/** @type {unknown} */ (deriveArmedForces(view)));
+  return FORCE_GROUPS.flatMap(([key, label]) => (groups[key]?.length ? [{
+    type: 'force', key: `force:${key}`, tab: 'defense', id: null, names: [label],
+    text: groups[key].flatMap((i) => [institutionDisplayNameShownIn(i, /** @type {never} */ (view)), institutionDescShown(i, view, { audience: reader ? 'reader' : 'owner' })]),
+    prominence: groups[key].length, raw: { label, members: groups[key] }, meta: {},
+  }] : []));
+}
+
+/** The named strings of every row of a list. @param {unknown} rows @param {string[]} keys @returns {unknown[]} */
+const fieldsOf = (rows, keys) => (Array.isArray(rows) ? rows.flatMap((r) => keys.map((k) => r?.[k])) : []);
+
+/** @param {any} view @param {boolean} reader @returns {PageThing[]} */
+function crisesOf(view, reader) {
+  if (!reader) {
+    return composeCrisisPage(view).map((/** @type {any} */ section, i) => ({
+      type: 'crisis', key: `crisis:${i}`, tab: 'crisis', id: section.id || null, names: [section.label, section.line],
+      text: [section.summary, ...fieldsOf(section.cast, ['roleLabel', 'name', 'reason']), ...fieldsOf(section.levers, ['institution', 'holderName']),
+        ...fieldsOf(section.seeFirst, ['label', 'text']), section.ifNothingIsDone, section.hook],
+      prominence: 0, raw: section, meta: {},
+    }));
+  }
+  const stresses = (Array.isArray(view?.stress) ? view.stress : [view?.stress]).filter(Boolean);
+  return stresses.map((/** @type {any} */ v, /** @type {number} */ i) => {
+    const hook = crisisHookFor(view, v);
+    return { type: 'crisis', key: `crisis:${i}`, tab: 'overview', id: null, names: [v.label || v.type], text: [v.summary, hook], prominence: 0, raw: { stress: v, hook, label: CRISIS_PAGE_COPY.hook }, meta: {} };
+  });
+}
+
+/**
+ * The things of the other pages, for one reader, over the copy the search was handed.
+ * @param {unknown} view @param {Reader} viewer @returns {PageThing[]}
+ */
+export function thingsOnPages(view, viewer) {
+  const reader = viewer.playerView === true || viewer.publicDossier === true;
+  return [seatOf, goodsOf, forcesOf, crisesOf, rumoursOf].flatMap((family) => family(view, reader));
+}
