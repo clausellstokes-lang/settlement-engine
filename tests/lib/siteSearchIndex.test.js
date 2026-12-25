@@ -11,11 +11,12 @@ vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) => {
   return { ...actual, doorClosed: (/** @type {string} */ name) => actual.CLOSED_DOORS.includes(name) && !doors.open.includes(name) };
 });
 
+import { SAMPLE_SETTLEMENTS as SAMPLES } from '../../src/data/sampleSettlements.js';
 import { ROUTES, viewToPath } from '../../src/lib/routes.js';
 import { NOINDEX_VIEWS } from '../../src/lib/seo.js';
 import { hashOfWords, wordsInHash } from '../../src/lib/searchHash.js';
 import {
-  FIRST_SHOWN, NOT_LISTED, PAGE_VIEWS, SITE_GROUPS, accountParts, compendiumList, isAsked, makeSite, searchSite, siteParts, sitePages,
+  FIRST_SHOWN, NOT_LISTED, PAGE_VIEWS, SITE_GROUPS, accountParts, compendiumList, isAsked, makeSite, samplePlaces, searchSite, siteParts, sitePages,
 } from '../../src/lib/siteSearch/siteIndex.js';
 
 const SAVES = [
@@ -95,6 +96,23 @@ describe('the finding', () => {
   test('one address stands once in a group', () => {
     for (const typed of ['craft', 'mine', 'religion', 'inn', 'stable']) {
       for (const g of find(typed)) expect(new Set(g.hits.map((h) => h.place.href)).size, typed).toBe(g.hits.length);
+    }
+  });
+});
+
+describe('THE SAMPLES ARE FOUND', () => {
+  test('each by its name, by its size and by the words for an example, with its own line and no address', () => {
+    const found = (/** @type {string} */ typed) => find(typed).flatMap((g) => g.hits).filter((h) => h.place.sample).map((h) => h.place.name);
+    expect(samplePlaces().map((p) => p.name)).toEqual(SAMPLES.map((s) => `Visit ${s.name}`));
+    for (const s of SAMPLES) {
+      const [first] = find(s.name)[0].hits;
+      expect([first.place.name, first.place.where, first.place.lines]).toEqual([`Visit ${s.name}`, 'Forge', [s.teaser]]);
+      expect(found(`visit ${s.name}`)[0]).toBe(`Visit ${s.name}`);
+      expect(found(s.tier), s.tier).toContain(`Visit ${s.name}`);
+    }
+    for (const typed of ['example', 'sample', 'demo town', 'ready made']) {
+      expect(found(typed), typed).toEqual(SAMPLES.map((s) => `Visit ${s.name}`));
+      expect(hrefs(find(typed)), typed).toContain('/gallery');
     }
   });
 });

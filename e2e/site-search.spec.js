@@ -187,6 +187,24 @@ test('a part of the Account is kept through the sign-in', async ({ page }) => {
   await expect.poll(() => address(page), { timeout: 60_000 }).toContain(`next=${encodeURIComponent('/account?section=security')}`);
 });
 
+test('a sample settlement is found and its row visits it, by a press or by Enter; Back returns to the words', async ({ page }) => {
+  await open(page);
+  await field(page).fill('Cnocby');
+  const row = page.locator('button.sp-place').first();
+  await expect(row).toContainText('Visit Cnocby', { timeout: 30_000 });
+  await expect(row).toContainText('Forge');
+  await page.keyboard.press('ArrowDown');
+  await expect(row).toBeFocused();
+  await page.keyboard.press('ArrowUp');
+  await expect(field(page)).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect.poll(() => address(page), { timeout: 60_000 }).toBe('/forge');
+  await expect(page.getByRole('heading', { name: /Cnocby/ }).first()).toBeVisible({ timeout: 60_000 });
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  await page.goBack();
+  await expect(field(page)).toHaveValue('Cnocby', { timeout: 60_000 });
+});
+
 test('on a phone it is the same page, with room for a finger and nothing past its edge', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await open(page, '/search#q=settlement');

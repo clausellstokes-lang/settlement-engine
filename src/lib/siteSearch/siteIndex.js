@@ -23,6 +23,7 @@ import { compendiumGlobalSearchIndex } from '../../components/compendium/institu
 import { SIZE_LABEL } from '../../config/tierFacts.js';
 import { accountLines, pageLines } from '../../copy/searchPage.js';
 import { SECTION_LABELS, cap } from '../../domain/compendium/sectionLists.js';
+import { SAMPLE_SETTLEMENTS as SAMPLES } from '../../data/sampleSettlements.js'; // the list of the samples: this one line changes with it
 import { LED, RELATED_SHOWN, askSearchList, isListAsked, makeSearchList } from '../../domain/search/searchList.js';
 import { COMPENDIUM_SECTIONS } from '../compendiumSections.js';
 import { customContentShown, firstHundredShown, surveyorButtonShown } from '../launchGate.js';
@@ -33,16 +34,17 @@ import { DOOR } from '../underDevelopment.js';
 import { HEADING, answersInName, askedAs, askedWords, lineFor, singular, wordsOf } from './siteMatch.js';
 import { SITE_SECTIONS } from './siteSections.generated.js';
 import { standsNow } from './siteSwitches.js';
-import { SITE_WORDS } from './siteWords.js';
+import { SITE_WORDS, VISITS } from './siteWords.js';
 
 /**
  * @typedef {Object} SitePlace  one thing that can be found
- * @property {string} href      the address it opens at
+ * @property {string} href      the address it opens at (a sample's is its own mark, and no address)
  * @property {string} name      its name, as its page prints it
  * @property {string} where     where it stands, in quiet words
  * @property {ReadonlyArray<string>} lines  its text
  * @property {ReadonlyArray<string>} [doors]  the doors its mark names (components/UnderDevelopmentMark.jsx)
  * @property {'signed-out'} [only]  a page that only a signed-out reader is shown
+ * @property {any} [sample]  a sample settlement, which its press visits
  */
 
 /** The groups, in the order the page prints them where two hold an equally good answer. */
@@ -75,6 +77,9 @@ export const NOT_LISTED = Object.freeze({
 const SIGNED_OUT_PAGES = new Set(['signin', 'register', 'reset-password']);
 const DOOR_OF_PAGE = Object.freeze({ realm: [DOOR.REALM] });
 const nameOfView = (/** @type {string} */ view) => NAV.find((n) => n.id === view)?.label || routeLabelForView(view) || '';
+
+/** The sample settlements, each by the words of its own button, "Visit <name>"; its press visits it (hooks/useSampleFork.js), so it has no address. @returns {SitePlace[]} */
+export const samplePlaces = () => SAMPLES.map((s) => place({ href: `${VISITS}${s.id}`, name: `Visit ${s.name}`, where: nameOfView('generate'), lines: [s.teaser], sample: s }));
 
 /** A view that is forwarded elsewhere, or whose time is over, is no page now. @param {string} view */
 const isPageNow = (view) => !redirectForView(view) && (view !== 'first-hundred' || firstHundredShown());
@@ -164,7 +169,7 @@ function ledTo(href) {
 /** A place as the list search reads it. @param {string} group @returns {(p: SitePlace) => import('../../domain/search/searchList.js').ListThing} */
 const thingOf = (group) => (p) => ({
   // a settlement is found by its own name alone, by no other word and no idea
-  names: [p.name], text: group === 'settlements' ? [] : p.lines.map((l) => (l.startsWith(HEADING) ? l.slice(HEADING.length) : l)), key: p.href, led: ledTo(p.href), held: group === 'settlements', raw: { group, place: p },
+  names: [p.name, ...(p.sample ? [p.sample.name] : [])], ...(p.sample ? { kinds: [p.sample.tier] } : {}), text: group === 'settlements' ? [] : p.lines.map((l) => (l.startsWith(HEADING) ? l.slice(HEADING.length) : l)), key: p.href, led: ledTo(p.sample ? VISITS : p.href), held: group === 'settlements', raw: { group, place: p },
 });
 
 /**
@@ -178,7 +183,7 @@ export function makeSite({ signedIn = false, saves = [], keysShown } = {}) {
   const settlements = signedIn ? settlementPlaces(saves) : [];
   const compendium = compendiumList();
   const list = makeSearchList([
-    ...pages.map(thingOf('pages')), ...guide.map(thingOf('guide')),
+    ...pages.map(thingOf('pages')), ...samplePlaces().map(thingOf('pages')), ...guide.map(thingOf('guide')),
     ...compendium.map((/** @type {any} */ e) => { const p = compendiumPlace(e); return { ...compendiumThing(e), led: ledTo(p.href), raw: { group: 'compendium', place: p } }; }),
     ...settlements.map(thingOf('settlements')), ...papers.map(thingOf('papers')),
   ]);

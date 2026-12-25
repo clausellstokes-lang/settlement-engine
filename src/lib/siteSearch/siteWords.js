@@ -16,6 +16,8 @@
 const row = (typed, to) => Object.freeze({ typed: Object.freeze(typed), to: Object.freeze(to) });
 
 const GUIDE = '/about/guide';
+/** Every sample a reader may visit (siteIndex.js :: samplePlaces): no address, for its press opens it. */
+export const VISITS = 'visit:';
 const part = (/** @type {string} */ id) => `/account?section=${id}`;
 
 export const SITE_WORDS = Object.freeze([
@@ -73,7 +75,8 @@ export const SITE_WORDS = Object.freeze([
     [`${GUIDE}#share-a-settlement`, `${GUIDE}#update-or-stop-sharing`]),
   row(['hide secret', 'hide', 'hidden', 'spoilers', 'secret', 'what players see', 'hide from players', 'reveal', 'player view'], [`${GUIDE}#choose-what-readers-see`, `${GUIDE}#share-a-settlement`]),
   row(['stop sharing', 'unshare', 'unpublish', 'take down', 'make private', 'broken link', 'new link'], [`${GUIDE}#update-or-stop-sharing`]),
-  row(['community', 'other peoples towns', 'browse towns', 'examples', 'sample', 'shared towns', 'popular'], ['/gallery', `${GUIDE}#read-what-others-share`]),
+  row(['community', 'other peoples towns', 'browse towns', 'shared towns', 'popular'], ['/gallery', `${GUIDE}#read-what-others-share`]),
+  row(['example', 'examples', 'sample', 'samples', 'demo', 'demo town', 'ready made', 'ready made towns', 'sample town', 'example town', 'try one', 'visit town'], [VISITS, '/gallery', `${GUIDE}#read-what-others-share`]),
   row(['like', 'comment', 'report comment'], [`${GUIDE}#read-what-others-share`]),
   // At the table
   row(['pdf', 'print', 'printable', 'download pdf'], [`${GUIDE}#export-a-pdf`, `${GUIDE}#at-the-table`, '/terms#terms-pdf']),
@@ -151,7 +154,7 @@ export const SITE_WORDS = Object.freeze([
   row(['make private again', 'take down town', 'remove from gallery', 'turn off link', 'revoke link'], [`${GUIDE}#update-or-stop-sharing`]),
   row(['shared page out of date', 'players see old version', 'update link', 'refresh shared town', 'changes not showing', 'republish', 'link not updating'], [`${GUIDE}#update-or-stop-sharing`]),
   row(['link not working', 'players cannot open', 'page not found', 'shared town gone'], [`${GUIDE}#update-or-stop-sharing`, `${GUIDE}#share-a-settlement`, '/feedback']),
-  row(['browse other towns', 'community towns', 'sample town', 'inspiration', 'ready made towns', 'see what others made', 'public towns', 'demo'], ['/gallery', `${GUIDE}#read-what-others-share`]),
+  row(['browse other towns', 'community towns', 'inspiration', 'see what others made', 'public towns'], ['/gallery', `${GUIDE}#read-what-others-share`]),
   row(['like town', 'report town', 'leave comment', 'favorite', 'favourite', 'upvote', 'flag'], [`${GUIDE}#read-what-others-share`]),
   row(['offensive content', 'inappropriate town', 'hate speech', 'someone stole town', 'copied work', 'report abuse', 'bad comment'], [`${GUIDE}#read-what-others-share`, '/terms#terms-use', '/feedback']),
   row(['use someone elses town', 'copy gallery town', 'import gallery settlement', 'download others town', 'clone', 'take community town'], ['/roadmap#at-launch', '/gallery']),
@@ -556,7 +559,7 @@ export const SITE_WORDS = Object.freeze([
   row(['founder chair', 'invited chair'], ['/founders', '/terms#terms-founder']),
   row(['early users', 'early supporters'], ['/first-hundred']),
   row(['others towns', 'what others made', 'other peoples settlements'], ['/gallery', `${GUIDE}#read-what-others-share`]),
-  row(['see example', 'example town', 'sample dossier', 'show example', 'what result looks like'], ['/gallery']),
+  row(['see example', 'sample dossier', 'show example', 'what result looks like'], ['/gallery']),
   row(['favourite town', 'thumbs up', 'give like', 'heart'], [`${GUIDE}#read-what-others-share`, '/gallery']),
   row(['offensive town'], [`${GUIDE}#read-what-others-share`, '/terms#terms-use']),
   row(['comments on town', 'who commented', 'answer comment', 'feedback on town'], [`${GUIDE}#account-messages`, part('messages')]),

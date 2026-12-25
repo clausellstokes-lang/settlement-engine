@@ -22,6 +22,8 @@ export const SEARCH_PAGE = Object.freeze({
   gallery: 'Search the Gallery for “{words}”',
   none: 'Nothing here matches “{words}”.',
   support: 'Ask Support',
+  /** While a sample settlement opens, as its button says elsewhere. */
+  opening: 'Opening…',
   unread: 'Your settlements did not load, so they are not searched.',
   spokenOne: '1 result',
   spokenMany: '{count} results',

@@ -14,7 +14,7 @@ import { SEARCH_PAGE } from '../../src/copy/searchPage.js';
 import { ACCOUNT_SECTIONS } from '../../src/components/account/accountSections.js';
 import { makeSite, searchSite, sitePages } from '../../src/lib/siteSearch/siteIndex.js';
 import { SITE_SECTIONS } from '../../src/lib/siteSearch/siteSections.generated.js';
-import { SITE_WORDS } from '../../src/lib/siteSearch/siteWords.js';
+import { SITE_WORDS, VISITS } from '../../src/lib/siteSearch/siteWords.js';
 import { viewToPath } from '../../src/lib/routes.js';
 
 const G = '/about/guide#';
@@ -93,7 +93,7 @@ describe('THE TABLE OF EVERYDAY WORDS', () => {
     ...SITE_SECTIONS.map((s) => `${viewToPath(s.view)}#${s.id}`),
   ]);
   test('every address it leads to is a part of the site', () => {
-    expect(SITE_WORDS.flatMap((r) => r.to).filter((href) => !known.has(href))).toEqual([]);
+    expect(SITE_WORDS.flatMap((r) => r.to).filter((href) => href !== VISITS && !known.has(href))).toEqual([]);
   });
   // The Compendium's own everyday words moved to the one table of the whole site (2026-12-25): each word of the rows that stood here still finds.
   test('every word the Compendium was asked by still finds an entry', () => {
