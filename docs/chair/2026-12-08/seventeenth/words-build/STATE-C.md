@@ -1,5 +1,7 @@
 # WORDS-BUILD C: STATE
 
+> HISTORICAL (a closed seat's record of its day): its file and line addresses are of the tree it read, not of today's.
+
 CLOSING WORD: WORDS-BUILD C3 STOP (5) RULED-10 (C3 built units 1 to 4: the reader's cure, the walker's three reasons, PQ-F3, L11's form; see "C3: WHERE THIS SEAT STOPS" at the end). C2 closed WORDS-BUILD C2 STOP PQ-F3; the predecessor's word was WORDS-BUILD C STOP RULED-8.
 
 ## WORDS-BUILD C2 (the successor; seated 2026-12-08 17:3x UTC)
