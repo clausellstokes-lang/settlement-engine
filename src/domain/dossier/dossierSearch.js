@@ -52,6 +52,8 @@ import { compareCodepoint } from '../deterministicSort.js';
 import { cardPowerNames, cardHouseOf } from '../people/cardPowers.js';
 import { seatPowerOf } from '../seat/governmentRecord.js';
 import { governmentNamesOf } from './governmentNames.js';
+import { withoutRivalNotes } from '../display/rivalNotes.js';
+import { isMakersWords } from '../display/makersWords.js';
 
 /**
  * @typedef {{ publicDossier?: boolean, playerView?: boolean }} SearchViewer
@@ -198,7 +200,8 @@ const holdsPrivateHalf = (record) => asList(record.npcs).some((n) => { const per
  *
  * @param {unknown} settlement
  * @param {SearchViewer} [viewer]
- * @param {{ customTraditions?: unknown }} [options]
+ * @param {{ customTraditions?: unknown, powerSays?: ReadonlyMap<string, ReadonlyArray<{ text: string }>> | null }} [options]
+ *   powerSays: what each power says on this page (`lib/powerSays.js`), handed where the page prints it: the audience of the voices decides, and nothing here
  * @returns {SearchEnumeration}
  */
 export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
@@ -302,10 +305,11 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
   const factionList = asList(asRecord(view.powerStructure)?.factions);
   index.factions.forEach((/** @type {IndexEntry} */ entry, /** @type {number} */ i) => {
     const faction = asRecord(factionList[i]) || {};
+    const says = options.powerSays?.get(asText(faction.faction) || asText(faction.name)) || [];
     push({
       type: 'faction', key: `faction:${entry.id}:${objects.length}`, tab: entry.tab, id: entry.id,
       names: [entry.currentName, ...asList(/** @type {{ printedNames?: unknown }} */ (entry).printedNames).map(asText)], // the power in the seat answers to its government's name too (GOVERNMENT ONE 6)
-      text: [toldOf(faction, 'desc'), faction.crisisNote, tokenWords(dmFieldsSearchable || !isVeiledPower(faction) ? faction.category : null), baseNameTwinOf(entry.currentName)], // AR-4 (A''): a reader's index carries no category word for a power the veil classes as veiled; BIRTHS 1 (e): a base power's other name (baseNameTwinOf, at the end)
+      text: [says.length && !isMakersWords(source, faction.desc) && !writtenFor(faction, 'desc') ? withoutRivalNotes(faction.desc) : toldOf(faction, 'desc'), ...says.map((row) => row.text), faction.crisisNote, tokenWords(dmFieldsSearchable || !isVeiledPower(faction) ? faction.category : null), baseNameTwinOf(entry.currentName)], // AR-4 (A''): a reader's index carries no category word for a power the veil classes as veiled; BIRTHS 1 (e): a base power's other name (baseNameTwinOf, at the end)
       kinds: [tokenWords(dmFieldsSearchable || !isVeiledPower(faction) ? faction.category : null)],
       prominence: dmFieldsSearchable ? asNumber(faction.power) : 0,
       raw: faction, meta: {},
@@ -687,7 +691,7 @@ import { tieKindShown } from '../relationships/cardTies.js'; // a tie is found b
 import { pointLineOf } from '../display/pointPeopleLine.js'; // who stands for each power in a conflict; at the end of the file, so no cited line moves
 
 // SAMPLE WORDS (2026-12-25): a search finds the text that stands on the page. At the end of the file, so no line above moves.
-import { toldOf } from '../display/writtenWords.js';
+import { toldOf, writtenFor } from '../display/writtenWords.js';
 /** A line of a person's card as the page prints it: the text written for their goal or their secret in its place. @param {Record<string, unknown>} npc @param {unknown} value @returns {unknown} */
 function toldTrait(npc, value) {
   if (!value) return value;
