@@ -64,8 +64,9 @@ const PAGES = [
   // from Support (docs/chair/2026-12-25/account/STATE.md). Before: 61637020…cc37.
   // Re-pinned the same day for one more sentence: on an account older than version 3 both kinds of research are off. Before: 2597b803…1ef2.
   // Re-pinned the same day: nothing makes or reads the code of a sample settlement any more, so the page says it no more. Before: 1d0227ec…18e1.
-  // Re-pinned on the joined copy (2026-12-25): with the sentence on pictures sent to Support, and the two lines on a settlement not saved.
-  ['Privacy', PrivacyPage, '91f2bb27c0dc4cac7d83caff5bb0e63d5242d2e545fc9847ac0e1881d4489142'],
+  // Re-pinned on the joined copy (2026-12-25): with the sentence on pictures sent to Support, and the two lines on a settlement not saved,
+  // and the pictures named where an account is deleted.
+  ['Privacy', PrivacyPage, '5a00e6919bddddf89e7f3d3cfb82afc0a4c331bc3ff2fda5d55a27bd1a5dff71'],
 ];
 
 // jsdom normalises a hex colour to rgb(); compare in that form.

@@ -41,6 +41,7 @@ AI features (when they launch) handle data, and how you stay in control.
   settlements (tiers, counts, conditions) that help improve the generator — never names,
   prose, or secrets. On by default with an account (opt-out), reversible any time; never
   collected from a visitor without an account.
+- **Pictures sent to Support.** Pictures you send with a message to Support, which only you and Support can open.
 - **Payment records.** We store the record of what you bought and the entitlement it
   granted, so we can honor it. Card details go to Stripe, not to us.
 
@@ -174,7 +175,8 @@ We keep account and content data while your account is active and delete it on r
 per §8, subject to legally required retention (e.g. payment/tax records). Consented
 research and market records are retained at **event grain** with stable schemas (the
 "collect fine, aggregate late" storage law), governed by the k-anonymity floors and the
-purpose limits in §3. *(Source: `DESIGN_CONTENT_PLANE.md` §4b.)*
+purpose limits in §3. Pictures sent to Support are kept with their ticket until the account is deleted; if a
+message fails to send, its pictures are deleted after about a day. *(Source: `DESIGN_CONTENT_PLANE.md` §4b.)*
 
 ## 10. Children `[[PLACEHOLDER]]`
 

@@ -790,3 +790,19 @@ scopedEnv.test("the caller's thread carries its pictures, asked under the caller
   assertEquals((await res.json()).events, [{ id: 't1', body: 'words', pictures: NAMES.map((n) => `https://files/${n}?token=t`) }]);
   assertEquals(own, ['list_ticket_thread', 'list_support_pictures']);
 });
+
+scopedEnv.test('a refusal of the database is told as one, 422, where pictures wait on the answer; where it is not known, and with no picture, 500', async () => {
+  const answering = (error: unknown) => {
+    const admin = makeAdminClient(true);
+    // deno-lint-ignore no-explicit-any
+    const client = admin.adminClient() as any;
+    const real = client.rpc;
+    client.rpc = (fn: string, args: unknown) => /ticket/.test(fn) ? Promise.resolve({ data: null, error }) : real(fn, args);
+    return { ...admin, adminClient: () => client };
+  };
+  for (const [code, pictures, status] of [['P0001', NAMES, 422], ['23505', NAMES, 500], ['22023', NAMES, 500], ['', NAMES, 500], ['P0001', undefined, 500]] as const) {
+    for (const body of [{ action: 'create_ticket', subject: 's', message: 'm' }, { action: 'reply_ticket', ticketId: 't1', body: 'r' }]) {
+      assertEquals((await asUser({ ...body, pictures }, answering({ message: 'no', code }))).status, status);
+    }
+  }
+});
