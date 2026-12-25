@@ -31,6 +31,7 @@
  * no randomness, no clock, no write.
  * @enforced-by tests/generators/faultsNeed.test.js
  */
+import { groundsStandingOf } from './groundsStanding.js';
 import { goodsMarked } from './accountMarks.js';
 import { FAMILY_WORDS, familiesOf, meets, wordsOf } from './criticalImportBroughtIn.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
@@ -168,7 +169,7 @@ function stockHad(record, eco, good) {
   };
   const spent = new Set(nativeOf(Array.isArray(c.nearbyResourcesNativeDepleted) ? c.nearbyResourcesNativeDepleted : c.nearbyResourcesDepleted));
   // (a legacy save's `nearbyResourcesState`, which no generator writes, is not read: the observed-shape law)
-  const live = nativeOf(c.nearbyResources).filter((k) => !spent.has(k));
+  const live = nativeOf(groundsStandingOf(c)).filter((k) => !spent.has(k));
   const implied = [...impliedGroundsOf(/** @type {Parameters<typeof impliedGroundsOf>[0]} */ (record)).states].filter(([, st]) => st === 'there').map(([g]) => g);
   if ([...live, ...implied].some((g) => had.grounds.includes(g))) return true;
   if (strings(eco.localProduction).some((e) => had.made.some((n) => wholeTokens(e, n)))) return true;

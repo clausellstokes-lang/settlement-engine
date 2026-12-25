@@ -23,6 +23,7 @@
  *
  * Nothing here reads the store, the browser, the network or a clock.
  */
+import { settingsStanding } from '../facts/groundsStanding.js';
 import { sameJson } from '../../kernel/sameJson.js';
 import { generateSettlementPipeline } from '../../generators/generateSettlementPipeline.js';
 import { isMaterializedCustomContent } from '../content/customContentSemanticAuthority.js';
@@ -138,6 +139,7 @@ function workedAnew(settlement, roster, opts = {}) {
     return underMakersNames(worked, names);
   }
   const config = rec(settlement.config);
+  const land = settingsStanding(config);
   const receipt = rec(settlement.generationCoherenceReceipt);
   const pins = { npcs: copy(settlement.npcs ?? []), relationships: copy(settlement.relationships ?? []), name: settlement.name };
   /** @type {Rec | null} */
@@ -157,8 +159,8 @@ function workedAnew(settlement, roster, opts = {}) {
       } else if (name === 'generateNarratives' && tradeLists) Object.assign(eco, copy(tradeLists));
       else tradeLists = { primaryExports: copy(eco.primaryExports), primaryImports: copy(eco.primaryImports) };
     }
-    // the land is the record's in both its homes of the working: most readers take it from the working's own settings
-    if (name === 'resolveResources') for (const [key, from] of LAND) if (config[from] !== undefined) { ctx[key] = copy(config[from]); rec(ctx.effectiveConfig)[key] = copy(config[key] ?? config[from]); }
+    // the land is the record's in both its homes of the working, less the grounds that today's road and land do not allow: most readers take it from the working's own settings
+    if (name === 'resolveResources') for (const [key, from] of LAND) if (land[from] !== undefined) { ctx[key] = copy(land[from]); rec(ctx.effectiveConfig)[key] = copy(land[key] ?? land[from]); }
     if (CRISIS_STEPS.includes(name) && (opts.crisisAdd || opts.crisisDrop)) {
       const base = Array.isArray(settlement.stress) ? settlement.stress : settlement.stress ? [settlement.stress] : [];
       const type = opts.crisisAdd || opts.crisisDrop;

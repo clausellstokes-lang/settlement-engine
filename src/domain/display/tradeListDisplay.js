@@ -19,6 +19,7 @@
  *
  * @enforced-by tests/domain/display/tradeListDisplay.test.js
  */
+import { groundsStandingOf } from '../facts/groundsStanding.js';
 import { filterDeclared, lineText } from '../facts/drawDeclared.js';
 import { factsOf } from '../facts/factsOf.js';
 import { LUXURY_BAND, LUXURY_CLASS, NOT_A_GOOD } from '../../data/tradeListDeclarations.js';
@@ -576,8 +577,8 @@ function rawCardStoppedByCrisis(good, chains, settlement) {
 function landFailed(settlement, grounds) {
   const failed = failedGroundsOf(settlement);
   if (failed.length === 0) return false;
-  const near = /** @type {{ config?: { nearbyResources?: unknown } }} */ (settlement || {}).config?.nearbyResources;
-  const mine = grounds.filter((g) => (Array.isArray(near) ? near.map(String) : []).includes(g));
+  const near = groundsStandingOf(/** @type {{ config?: Record<string, unknown> }} */ (settlement || {}).config).map(String);
+  const mine = grounds.filter((g) => near.includes(g));
   return mine.length > 0 && mine.every((g) => failed.includes(g));
 }
 
@@ -1293,7 +1294,7 @@ export function chainStandingOf(chain, settlement) {
   const row = Object.prototype.hasOwnProperty.call(PASSING_TRADE, id) ? PASSING_TRADE[id] : null;
   if (!key && !row) return 'house';
   const s = /** @type {{ config?: { nearbyResources?: unknown, tradeRouteAccess?: unknown } | null }} */ (settlement && typeof settlement === 'object' ? settlement : {});
-  if (key && Array.isArray(s.config?.nearbyResources) && s.config.nearbyResources.map(String).includes(key)) return 'own';
+  if (key && groundsStandingOf(s.config).map(String).includes(key)) return 'own';
   if (c.substituteActive === true) return 'own';
   const route = String(s.config?.tradeRouteAccess ?? '');
   const ground = /** @type {Record<string, { requires?: unknown, commodities?: unknown }>} */ (/** @type {unknown} */ (RESOURCE_DATA))[key];

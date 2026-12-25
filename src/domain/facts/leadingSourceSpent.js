@@ -27,6 +27,8 @@
  * @enforced-by tests/domain/bar4CorpusEcoKinds.test.js
  */
 
+import { groundsStandingOf } from './groundsStanding.js';
+
 /** Each home food source's ground keys on the resource record (`foodLand.js`'s `hasRes` keys for each source). */
 export const SOURCE_GROUND_KEYS = Object.freeze({
   fish: Object.freeze(['fishing_grounds', 'river_fish']),
@@ -49,7 +51,7 @@ export function leadingSourceSpentOf(record) {
   if (!keys) return false;
   const config = r.config && typeof r.config === 'object' ? r.config : {};
   const depleted = new Set((Array.isArray(config.nearbyResourcesDepleted) ? config.nearbyResourcesDepleted : []).map(String));
-  const grounds = (Array.isArray(config.nearbyResources) ? config.nearbyResources : []).map(String)
+  const grounds = groundsStandingOf(config).map(String)
     .filter((/** @type {string} */ key) => keys.some((k) => key.includes(k)));
   return grounds.length > 0 && grounds.every((/** @type {string} */ key) => depleted.has(key));
 }

@@ -3,6 +3,7 @@
 // actual institutions present and nearby resources selected.
 // Used by the economic generator to enrich the Economics tab output.
 
+import { groundsStandingOf } from '../domain/facts/groundsStanding.js';
 import {SUPPLY_CHAIN_NEEDS} from '../data/goods/chains.js';
 import {RESOURCE_TO_CHAINS} from '../data/goods/chains.js';
 import {RESOURCE_CHAINS} from '../data/goods/chains.js';
@@ -160,7 +161,7 @@ export function passingTradeDrawn(root, chainId, houses) {
  * @returns {boolean}
  */
 export function tradePassesAtForge(institutions, config, { tier, route, goodsToggles, allows, passing }) {
-  const land = config.nearbyResources || [], magic = config.magicExists === false ? 0 : (config.priorityMagic ?? 50);
+  const land = groundsStandingOf(config), magic = config.magicExists === false ? 0 : (config.priorityMagic ?? 50);
   const record = { tier, institutions, config: { ...config, tradeRouteAccess: route, _goodsToggles: goodsToggles } };
   return computeActiveChains(institutions, land, tier, route, [], config.nearbyResourcesDepleted || [], magic, [], passing).some((c) => allows(c.label) && passingTradeOf(c, record) !== null);
 }

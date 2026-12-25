@@ -31,6 +31,7 @@
  *
  * @enforced-by tests/generators/bar4RecordHouseInput.test.js
  */
+import { groundsStandingOf, settingsStanding } from './groundsStanding.js';
 import { RESOURCE_DATA } from '../../data/goods/identity.js';
 import { availableNativeResourceKeys, resourceKeyForLabel } from '../resourceSemantics.js';
 import { hasTradeRouteConnection, waterAccessKind } from '../tradeRouteSemantics.js';
@@ -463,8 +464,7 @@ function shortageImported(imports, word, house) {
  * @returns {string[]}
  */
 function nearbyGrounds(settlement) {
-  const near = /** @type {{ config?: { nearbyResources?: unknown } }} */ (settlement).config?.nearbyResources;
-  return Array.isArray(near) ? near.filter((k) => typeof k === 'string') : [];
+  return groundsStandingOf(/** @type {{ config?: Record<string, unknown> }} */ (settlement).config).filter((k) => typeof k === 'string');
 }
 
 /**
@@ -949,7 +949,7 @@ export function neverHeldGroundsUsed(record) {
   /** @type {Set<string>} */
   const out = new Set();
   if (!hasTradeRouteConnection(str(record?.config?.tradeRouteAccess))) {
-    const c = /** @type {Record<string, unknown>} */ (record.config || {});
+    const c = settingsStanding(/** @type {Record<string, unknown>} */ (record.config || {}));
     const held = [...arr(c.nearbyResources), ...arr(c.nearbyResourcesNative), ...arr(c.nearbyResourcesDepleted)].map(str)
       .concat([...impliedGroundsOf(/** @type {Parameters<typeof impliedGroundsOf>[0]} */ (record)).states.keys()])
       // FR24 (2): a ground a live house keeps there (the common's pasture, `supplyStory.js :: groundsKeptOf`) is held: never spent here
