@@ -1312,7 +1312,7 @@ export function defenseWallRationaleProse(settlement, options = {}) {
 
   return Object.freeze({
     rationale: poolKey
-      ? legibilityRung('', composeStateProse(CORPUS, 'DS-DEF-11', {
+      ? legibilityRung('', composeStateProse(corpusAdmittingDefenceLines(CORPUS, 'DS-DEF-11', settlement), 'DS-DEF-11', {
         ...options,
         slots,
         spineKey: poolKey,

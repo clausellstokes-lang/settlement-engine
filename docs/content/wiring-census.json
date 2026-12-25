@@ -5,7 +5,7 @@
       "src/domain/display/stateProse/generalStateProse.js": "778418cb7eb37987f3f14863fda8b43dffcef24b2e3c6e91b60b5a8fd4bc7f25",
       "src/domain/display/stateProse/powerStateProse.js": "1b660e761a674405b8f5736b6b16c7e5bcdf099092134c9af1179a21a5c14617",
       "src/domain/display/stateProse/economyStateProse.js": "5dd84403e69b5a4bee79535ee63ab4f16d9148dc6270da03bed33ac2b0e2ab65",
-      "src/domain/display/stateProse/defenseStateProse.js": "52e3c28470b379e023cbc6c88d9f5e49aa57ed6bb4808e6b4cee4c4eb6ec0430",
+      "src/domain/display/stateProse/defenseStateProse.js": "7a4426dd14378df7fa80be5a20d2024c983c3c3d7864e0f4b6dc0b513d8fb411",
       "src/domain/display/stateProse/stressorsStateProse.js": "d7285fc93c9530ce6707394c3b18d2df4dbadf1a780797fef3edd9fa6d67e080",
       "src/domain/display/stateProse/warFaithStateProse.js": "e3c17afb8e07d402d4fb8b3a342d9d2c03bc958151b3bb3e0bcbe199eaedeac9",
       "src/domain/display/stateProse/dossierMounts.js": "66dc430305a530d9ea275c83aec18acd3ba0a7512bc687363369144fbcbed1ad"
@@ -5363,8 +5363,6 @@
       "declares": [],
       "lineDeclares": {
         "militia": 3,
-        "prosperity: ≤ poor": 1,
-        "prosperity: ≥ moderate": 1,
         "tier: ≥ village": 1
       },
       "undeclared": 0,
@@ -11803,8 +11801,7 @@
       "declares": [],
       "lineDeclares": {
         "crisis: under_siege": 2,
-        "force: paid": 1,
-        "guardPresence": 1,
+        "guardPresence": 2,
         "militia": 1,
         "no crisis: occupied": 6,
         "no crisis: under_siege": 6,
@@ -11959,10 +11956,7 @@
         "twoSource": false
       },
       "declares": [],
-      "lineDeclares": {
-        "prosperity: ≤ poor": 1,
-        "prosperity: ≥ moderate": 2
-      },
+      "lineDeclares": {},
       "undeclared": 0,
       "crisisScoped": false
     },

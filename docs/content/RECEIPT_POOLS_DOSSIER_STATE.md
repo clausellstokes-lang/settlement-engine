@@ -3512,8 +3512,8 @@ may not say the contract is failing unless the economic arm supplies that.
 **militia PRESENT (no garrison)** {colour}
 1. `[ledger]` {settlement} is defended by its own people under arms. They know the ground, but calling them out stops everything else the town is doing.
 2. `[street · militia]` {settlement}'s people take up arms when they must and go back to work after; they are not soldiers by trade.
-3. `[counterforce · militia · prosperity: ≥ moderate · tier: ≥ village]` {settlement} could keep soldiers and does not; the town has decided that arming itself when needed costs less than paying anybody to be armed all year.
-4. `[counterforce · militia · prosperity: ≤ poor]` {settlement} cannot keep soldiers. When arms are needed, the households take them up themselves.
+3. `[counterforce · militia · tier: ≥ village]` {settlement} could keep soldiers and does not; the town has decided that arming itself when needed costs less than paying anybody to be armed all year.
+4. `[counterforce · militia]` {settlement} has no money for paid defenders. When arms are needed, the households take them up themselves.
 
 **watch PRESENT**
 1. `[ledger · colour]` {settlement} keeps a watch. It deals with trouble inside the town, and it was never meant for war.
@@ -7252,7 +7252,7 @@ analogy. No variant carries a digit, an em dash or an exclamation point.*
 5. `[ledger · no guardPresence · no crisis: under_siege · no crisis: occupied]` {settlement} keeps its {defwork} in repair and pays nobody to stand guard there.
 6. `[street · no guardPresence · no crisis: under_siege · no crisis: occupied]` Manning the defences is nobody's work at {settlement}, though the town still mends its {defwork}.
 7. `[ledger · guardPresence · no watch · no crisis: under_siege · no crisis: occupied]` Only {settlement}'s own people would stand on the defences, but the town does keep its {defwork} in repair.
-8. `[unfolding · force: paid · no crisis: under_siege · no crisis: occupied]` Fewer are kept on {settlement}'s defences each season. The town is slow to notice, though it keeps its {defwork} in repair.
+8. `[unfolding · guardPresence · no crisis: under_siege · no crisis: occupied]` Fewer are kept on {settlement}'s defences each season. The town is slow to notice, though it keeps its {defwork} in repair.
 
 **`UNWALLED-SMALL`** {crisis-scoped}
 1. `[street · no threat · crisis: any]` {settlement} is too small to wall, and its houses stand open.
@@ -7263,9 +7263,9 @@ analogy. No variant carries a digit, an em dash or an exclamation point.*
 6. `[unfolding · threat · crisis: any]` With no wall to fall back behind, {settlement} is meeting the threat in the open, house by house.
 
 **`UNWALLED-LARGE`** {colour}
-1. `[counterforce · prosperity: ≥ moderate]` Places as big as {settlement} usually raise a wall of stone. This one never has, whether from confidence or thrift.
-2. `[ledger · prosperity: ≥ moderate]` {settlement} spends nothing on a wall. The money a place its size would put into stone goes to other needs.
-3. `[ledger · prosperity: ≤ poor]` {settlement} has no wall, and no money to raise one.
+1. `[counterforce]` Places as big as {settlement} usually raise a wall of stone. This one never has, whether from confidence or thrift.
+2. `[ledger]` {settlement} spends nothing on a wall. The money a place its size would put into stone goes to other needs.
+3. `[ledger]` {settlement} has no wall, and no money to raise one.
 
 ---
 

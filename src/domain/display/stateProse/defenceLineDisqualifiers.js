@@ -22,6 +22,9 @@ export const DEFENCE_LINE_FACTS = Object.freeze({
   'a toll taken': (/** @type {Truths} */ f) => f.toll,
   'no toll taken': (/** @type {Truths} */ f) => !f.toll,
   'a prize': (/** @type {Truths} */ f) => f.prize,
+  'a poor place': (/** @type {Truths} */ f) => f.poor,
+  'a place that is not poor': (/** @type {Truths} */ f) => !f.poor,
+  'nobody paid to defend': (/** @type {Truths} */ f) => !f.paidForce,
 });
 
 /** @param {string} opens @param {keyof typeof DEFENCE_LINE_FACTS} falseWhere */
@@ -76,6 +79,20 @@ export const DEFENCE_LINE_DISQUALIFIERS = Object.freeze({
     1: line('{settlement} is unfortified. It has no perimeter', 'a toll taken'),
     2: line('You can walk into {settlement} from any direction', 'a toll taken'),
     4: line('Nobody guards the way into {settlement}', 'no toll taken'),
+  }),
+  // 7: a lack told as a choice, in a place that has not the money
+  'DS-DEF-5::militia PRESENT (no garrison)': Object.freeze({
+    3: line('{settlement} could keep soldiers and does not', 'a poor place'),
+    4: line('{settlement} has no money for paid defenders', 'a place that is not poor'),
+  }),
+  'DS-DEF-11::UNWALLED-LARGE': Object.freeze({
+    1: line('Places as big as {settlement} usually raise a wall of stone', 'a poor place'),
+    2: line('{settlement} spends nothing on a wall', 'a poor place'),
+    3: line('{settlement} has no wall, and no money to raise one', 'a place that is not poor'),
+  }),
+  // 6: the paid are fewer, and do not turn out by the season
+  'DS-DEF-11::WALLED-STRAINED': Object.freeze({
+    8: line("Fewer are kept on {settlement}'s defences each season", 'nobody paid to defend'),
   }),
 });
 

@@ -60,7 +60,7 @@ Numbered on from ../slips/STATE-defence.md.
 62. "The hospital can isolate the sick, but a bad harvest would be harder to meet." The same.
 63. "One criminal ring decides what crime is allowed here. Its rules are predictable and it can be bargained with; it lives on protection money." Defence, criminal structure.
 64. "A few people here deal in stolen or forbidden goods. They hold no ground, and nobody rules them." The same.
-65. "... answers to one head and does its business quietly, but rival gangs contest its ground: nobody rules all the crime here." The same.
+65. Taken back before it was ever printed.
 66. "A few people at {settlement} make a living from crime, and they hold no ground of their own." The same.
 67. "{settlement} is well defended on the land side. No warship guards the water." Defence, the posture.
 68. "There is a real danger now for {settlement}'s works to meet, and nobody is set to man them." Defence, Beasts and monsters.
@@ -69,7 +69,7 @@ Numbered on from ../slips/STATE-defence.md.
 71. "{settlement} stands in embattled country with nothing organized to meet it, and no specialists to call on." Defence, Beasts and monsters.
 72. "The wall around {settlement} turns back a wandering beast and slows a raid. The way in is only a gap, and nobody stands at it to count." Defence, the forces.
 73. "Nobody guards the way into {settlement}; only the toll is asked for." The same.
-74. "{settlement} cannot keep soldiers. When arms are needed, the households take them up themselves." The same.
+74. "{settlement} has no money for paid defenders. When arms are needed, the households take them up themselves." The same.
 75. "Fewer are kept on {settlement}'s defences each season. The town is slow to notice, though it keeps its {defwork} in repair." Defence, the walls.
 76. "{settlement} has no wall, and no money to raise one." The same.
 77. "{settlement} is too small to wall, and its houses stand open." The same.

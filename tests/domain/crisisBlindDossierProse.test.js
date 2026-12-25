@@ -319,7 +319,8 @@ describe('F12 · the crisis dimensions on the state-prose desks', () => {
     // 13 at BAR4-CORPUS-DEF 6f8081add (2026-11-16, measured by BAR4-CLOSE-SWEEP on the joined line f19c3b28b against c4ac1ef84a; the
     // seat's DECLARED rewording, its hand-back's inventory diff): DS-DEF-11 WALLED-QUIET v3's threat claim cured at the source (14 - 1).
     // still 13 after the wording pass of 2026-12-25: the finder knows DS-ECO-8 MODERATE v3 by its new words too (crisisBlindFindings.js, `nothing to remark on`)
-    expect(claims).toBeGreaterThanOrEqual(13);
+    // 12 at ROUND 1 (2026-12-25): DS-DEF-11 UNWALLED-SMALL v1's "safety is its neighbours, its distance" cured at the source
+    expect(claims).toBeGreaterThanOrEqual(12);
   });
 
   it('a pool the marks partition is never mute under a crisis, and never draws a calm claim there', () => {
