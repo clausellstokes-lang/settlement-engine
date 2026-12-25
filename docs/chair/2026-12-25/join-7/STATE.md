@@ -47,7 +47,14 @@ Branch lane/join-7-2026-12-25, cut from lane/last-checks-2026-12-25 at 9b75f00af
 - h. About's drawn page: "Food" where it said "Food security", no "Stabling" at the taverns, and "Baked goods" at the mills, as the forged town's own
   Economics prints them now. tests/ui/aboutTown.test.jsx, red over the start commit, is green.
 - f. "Designer mode": the search held it as a typed word; it has "builder" and "builder mode" in its place.
+- src/components/home/ScrollCue.jsx: its arrow came from the icon library past the site's gate (tests/lint/lucideTotality.test.js was red); it is the same
+  two strokes, drawn in place. e2e/home-scroll-cue.spec.js, 13 of 13.
 - docs/BRAND_AND_STYLE.md and its test stand as the guidelines lane left them (the chair's word): the guide is set right in lane/guide-2026-12-25.
+
+## The proof after the first half
+
+- tests/property/espionageRiderDormancyFence.test.js: green after economics-true, its number unmoved.
+- tests/ui/whatChangesFollows.test.js (66 settlements): green after what-changes' second part, and after economics-true.
 
 ## The proof of the first half
 
@@ -79,8 +86,8 @@ compendium-true: `npm run gen:compendium-data` once. After search-ideas: `npm ru
 - e2e/saved-on-create.spec.js, "saved: the page stands in the draft's place", moves 23 px on some settlements, over the start commit too. Written down, not chased.
 - The reds that stood before are in docs/chair/2026-12-25/guidelines/OLD_REDS.txt. Beside them, red at e604dbd5d4 too:
   tests/design/organicHousesTowns (2), organicPeopleTowns (2), organicSamples (1), the sample settlements the chair renews at the end.
-- A wider run, 688 files that name a file two lanes changed, in ten parts: three are read. What it found is cured (the search in the table of doors) or was
-  chair-cures' to set; tests/domain/display/offerStepsServed is an old red whose case account renamed. The other seven parts are running.
+- A wider run, 688 files that name a file two lanes changed, in ten parts: six are read. What it found is cured (the search in the table of doors) or was
+  chair-cures' to set; tests/domain/display/offerStepsServed is an old red whose case account renamed. The other four parts are running.
 - Browser tests of the lanes that came after the first half are queued behind it.
 
 ## For the chair
