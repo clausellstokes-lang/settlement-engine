@@ -160,6 +160,8 @@ function tiesThatFit(s, f, facts, narrated) {
   const force = forceWordsOf(defenseFactsOf({ institutions: liveInstitutions(s) }));
   const usedOf = (/** @type {string} */ key) => new Set(ties.filter((t) => t?.archetypeKey === key).map((t) => tieIndexOf(Number(t.proseVariant) || 0)));
   /** @type {Map<string, Set<number>>} */ const used = new Map();
+  // the ties the record remembers another kind of (`generators/people/tiesFollow.js`): their line is one that says nothing of a place
+  const remembered = new Set(list(s.townPlaces?.ties).map((was) => String(was.id)));
   let moved = false;
   const next = ties.map((/** @type {Rec} */ tie) => {
     const kind = tie && Object.hasOwn(KINDS, String(tie.archetypeKey)) ? KINDS[tie.archetypeKey] : null;
@@ -183,7 +185,7 @@ function tiesThatFit(s, f, facts, narrated) {
       if (!used.has(key)) used.set(key, usedOf(key));
       const taken = /** @type {Set<number>} */ (used.get(key));
       const admits = (/** @type {number} */ i) => filterDeclared([pool[i]], { facts: facts(), ctx: { pair: [from, to] }, poolId: `linesThatFit:${key}`, surface: 'relationships', drawKind: 'A' }).length === 1;
-      const others = Array.from({ length: pool.length - 1 }, (_, k) => (at + 1 + k) % pool.length).filter((i) => pool[i].trust === pool[at].trust && bears(i));
+      const others = Array.from({ length: pool.length - 1 }, (_, k) => (at + 1 + k) % pool.length).filter((i) => pool[i].trust === pool[at].trust && bears(i) && (!remembered.has(String(tie.id)) || (!pool[i].needs.length && !pool[i].excludes.length)));
       const pick = others.find((i) => !taken.has(i) && admits(i)) ?? others.find((i) => admits(i));
       if (pick !== undefined) { index = pick; taken.add(pick); }
     }
@@ -407,6 +409,18 @@ export function peopleLinesThatFit(settlement, options = {}) {
   /** @type {any} */ let out = s;
   if (peopleMoved || ties !== s.relationships) {
     out = { ...s, ...(peopleMoved ? { npcs } : {}), ...(ties !== s.relationships ? { relationships: ties } : {}) };
+    // what the record remembers a tie as follows the line the tie now says
+    if (ties !== s.relationships && list(s.townPlaces?.ties).length) {
+      const lineOf = (/** @type {Rec} */ t) => `${t?.archetypeKey}:${t?.proseVariant}`;
+      const now = new Map(ties.map((/** @type {Rec} */ t, /** @type {number} */ i) => [`${t?.id} ${lineOf(s.relationships[i])}`, t]));
+      out.townPlaces = { ...s.townPlaces, ties: s.townPlaces.ties.map((/** @type {Rec} */ was) => {
+        const tie = now.get(`${was.id} ${was.now}`);
+        if (!tie || lineOf(tie) === was.now) return was;
+        // one that is of its first kind still, and was only written the other way round, is made as the same line
+        const first = tie.archetypeKey === was.archetypeKey ? { proseVariant: was.proseVariant - tieIndexOf(was.proseVariant) + tieIndexOf(tie.proseVariant) } : {};
+        return { ...was, ...first, now: lineOf(tie) };
+      }) };
+    }
     const told = s.prominentRelationship;
     if (said.size && told && typeof told === 'object') out.prominentRelationship = Object.fromEntries(Object.entries(told).map(([k, v]) => [k, isMakersWords(s, v) ? v : repeated(v, said)]));
     if (said.size && typeof s.pressureSentence === 'string' && !isMakersWords(s, s.pressureSentence)) out.pressureSentence = repeated(s.pressureSentence, said);

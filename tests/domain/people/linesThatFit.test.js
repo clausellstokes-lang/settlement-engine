@@ -12,6 +12,9 @@ import { MAKERS_WORDS } from '../../../src/domain/display/makersWords.js';
 import { peopleLinesThatFit, withPeopleShown } from '../../../src/domain/people/linesThatFit.js';
 import { rootsOf } from '../../../src/domain/voices/roots.js';
 import { bondsOf } from '../../../src/domain/voices/bonds.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
+import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
+import { placeFaults } from '../../helpers/placesHold.js';
 
 const person = (id, title, category, age, more = {}) => ({
   id, name: `${id[0].toUpperCase()}${id.slice(1)} Weber`, gender: 'female', title, role: title, category, physical: { age, feature: 'bitten fingernails' },
@@ -140,4 +143,14 @@ describe('a person\'s own lines fit them', () => {
       expect(one({ goal: { short: was, long: '' } }).goal.short).toBe(now);
     }
   });
+});
+
+describe('a tie the record remembers another way', () => {
+  test('follows the line it now says, so that a later change of the places moves no word of it', async () => {
+    await loadGenerationLawPayloads();
+    // its tie keeps its kind, was written the other way round, and says another line at the birth's end
+    const s = generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'pf-town-36', customContent: {} });
+    expect((s.townPlaces?.ties ?? []).length, 'the record remembers a tie').toBeGreaterThan(0);
+    expect(placeFaults(s)).toEqual([]);
+  }, 60000);
 });
