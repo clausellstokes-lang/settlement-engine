@@ -206,6 +206,9 @@ export const DESC_NEEDS = Object.freeze([
     'Bowyers and fletchers under one guild. Standard arrows by the sheaf, special broadheads, composite bows to commission. Restocks merchant caravans and outfits their guards.',
     'Several craftsmen banded into a guild. Standard arrows by the sheaf, speciality broadheads, and composite bows made to order. They restock the merchant caravans and arm their guards.',
     'A guild of bowyers and fletchers. It sells standard arrows by the sheaf and special broadheads, and makes composite bows on commission. The caravans resupply here and outfit their guards.',
+    'Guild bowyers and fletchers: standard arrows by the sheaf, speciality broadheads, composite bows to commission. Supplies the watch, the garrison, and the caravans.',
+    'Guild bowyers and fletchers selling arrows by the sheaf, special broadheads, and composite bows to order, supplying the watch, the garrison, and the caravans.',
+    "Arrows by the sheaf, speciality broadheads, and commissioned composite bows from the guild's bowyers and fletchers. The watch, the garrison, and the caravans buy here.",
   ], { excludes: ['route: isolated'] }, 'Bowyers and fletchers under one guild. They make standard arrows by the sheaf and special broadheads, and composite bows to order.'),
   row([
     'Keeps the stables and breaks horses to saddle and harness. Any settlement on a road needs one.',

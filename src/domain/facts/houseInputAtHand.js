@@ -31,7 +31,7 @@
  *
  * @enforced-by tests/generators/bar4RecordHouseInput.test.js
  */
-import { groundsStandingOf, settingsStanding } from './groundsStanding.js';
+import { groundsStandingOf, groundStands, settingsStanding } from './groundsStanding.js';
 import { RESOURCE_DATA } from '../../data/goods/identity.js';
 import { availableNativeResourceKeys, resourceKeyForLabel } from '../resourceSemantics.js';
 import { hasTradeRouteConnection, waterAccessKind } from '../tradeRouteSemantics.js';
@@ -983,5 +983,13 @@ export const impliedGroundsOnPage = (record) => {
   if (record && typeof record === 'object' && /** @type {Record<symbol, unknown>} */ (record)[AT_THE_ECONOMY]) return { there: [], used: [] };
   const shown = impliedGroundsShown(/** @type {Parameters<typeof impliedGroundsShown>[0]} */ (record));
   const never = neverHeldGroundsUsed(record).filter((g) => !shown.used.includes(g) && !shown.there.includes(g));
-  return never.length ? { there: shown.there, used: [...shown.used, ...never] } : shown;
+  const [there, used] = [shown.there, never.length ? [...shown.used, ...never] : shown.used].map((list) => groundsProvedHere(list, record));
+  return { there, used };
+};
+
+/** What the houses prove, as far as today's road and land allow it (round 2 of 2026-12-25, road.md class 5): a landing on a river proves the river's
+ * fish, and one that has lost its water proves none. @param {string[]} grounds @param {InputRecord | null | undefined} record @returns {string[]} */
+const groundsProvedHere = (grounds, record) => {
+  const config = /** @type {{ config?: Record<string, unknown> | null } | null | undefined} */ (record)?.config;
+  return [...new Set(grounds.map((g) => (g === 'fishing_grounds' && !groundStands(config, g) ? 'river_fish' : g)).filter((g) => groundStands(config, g)))];
 };

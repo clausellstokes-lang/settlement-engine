@@ -20,6 +20,7 @@
  * @enforced-by tests/domain/display/tradeListDisplay.test.js
  */
 import { groundsStandingOf } from '../facts/groundsStanding.js';
+import { PASS_CHAIN, TOLL_CHAIN, tollTakenHere } from '../facts/tollTaken.js';
 import { filterDeclared, lineText } from '../facts/drawDeclared.js';
 import { factsOf } from '../facts/factsOf.js';
 import { CAMELS_WANTED, LUXURY_BAND, LUXURY_CLASS, NOT_A_GOOD } from '../../data/tradeListDeclarations.js';
@@ -1302,6 +1303,8 @@ export function chainStandingOf(chain, settlement) {
   const row = Object.prototype.hasOwnProperty.call(PASSING_TRADE, id) ? PASSING_TRADE[id] : null;
   if (!key && !row) return 'house';
   const s = /** @type {{ config?: { nearbyResources?: unknown, tradeRouteAccess?: unknown } | null }} */ (settlement && typeof settlement === 'object' ? settlement : {});
+  if (id === TOLL_CHAIN && !tollTakenHere(/** @type {Parameters<typeof tollTakenHere>[0]} */ (settlement))) return 'off'; // nobody here takes a toll
+  if (id === PASS_CHAIN && String(s.config?.tradeRouteAccess ?? '') === 'isolated') return 'off'; // nobody comes over the pass
   if (key && groundsStandingOf(s.config).map(String).includes(key)) return 'own';
   if (c.substituteActive === true) return 'own';
   const route = String(s.config?.tradeRouteAccess ?? '');

@@ -4,6 +4,7 @@
 // Used by the economic generator to enrich the Economics tab output.
 
 import { groundsStandingOf } from '../domain/facts/groundsStanding.js';
+import { PASS_CHAIN, TOLL_CHAIN, tollTakenHere } from '../domain/facts/tollTaken.js';
 import {SUPPLY_CHAIN_NEEDS} from '../data/goods/chains.js';
 import {RESOURCE_TO_CHAINS} from '../data/goods/chains.js';
 import {RESOURCE_CHAINS} from '../data/goods/chains.js';
@@ -341,6 +342,9 @@ export function computeActiveChains(institutions = [], resources = [], tier = 'v
            (chain.entrepot && isEntrepotRoute && matchedInsts.length > 0));
 
       if (!runnable) return;
+      // a toll chain needs a road that passes and somebody who takes the toll, as the income's row does (facts/tollTaken.js)
+      if (chain.id === TOLL_CHAIN && !tollTakenHere({ institutions: insts })) return;
+      if ((chain.id === TOLL_CHAIN || chain.id === PASS_CHAIN) && tradeRoute === 'isolated') return;
 
       // External mill detection: if the settlement has "Access to external mill" but no
       // actual local mill institution, the grain chain functions (food security is real)

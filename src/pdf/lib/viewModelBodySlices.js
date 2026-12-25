@@ -13,6 +13,7 @@
  * ./viewModelPrimitives.js, which the head reads too; nothing here imports the
  * head, so there is no cycle.
  */
+import { strengthsShown } from '../../domain/display/strengthsShown.js';
 import { commoditiesListed } from '../../domain/display/commoditiesShown.js';
 import { printedName } from '../../domain/display/printedNames.js';
 import { criminalOpEcon } from '../../domain/criminalOpRole.js';
@@ -392,7 +393,7 @@ export function resourcesSlice(active) {
   return {
     terrain:            ra.terrain || null,
     strategicValue:     ra.strategicValue || null,
-    economicStrengths:  ra.economicStrengths || [],
+    economicStrengths:  strengthsShown(s),
     exploitation:       exp,
     imports:            ra.imports || {},
     chainRows,
