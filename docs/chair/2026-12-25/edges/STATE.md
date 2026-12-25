@@ -1,6 +1,6 @@
 # EDGES: another edge at every load
 
-Lane: lane/edges-2026-12-25, cut from lane/join-7-2026-12-25 at ba8463c6. The order: a kept record of twelve edges of each kind (the page's
+Lane: lane/edges-2026-12-25, cut from lane/join-7-2026-12-25 at ba8463c6; its head 14e1cbe8 is in. The lane is at its end. The order: a kept record of twelve edges of each kind (the page's
 paper, a settlement's sheet with its dark band, the ribbon at the foot, the bookmark), each kind turned on its own at every load; a saved or
 shared settlement keeps its own; only the picked edge is drawn; every edge measured.
 
