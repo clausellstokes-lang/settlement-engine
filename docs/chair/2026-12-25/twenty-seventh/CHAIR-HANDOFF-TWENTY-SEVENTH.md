@@ -34,3 +34,29 @@
    one sentence on "Who we are"; Part 1 of the opening-day page.
 
 7. NEXT: PICK-UP-HERE.md, "In this order".
+
+## AD-2 (06:47 UTC, 2026-12-25). The first half of the join stands; the second readings are through; the Gallery gets the four settlements
+
+1. THE JOIN: fourteen lanes stood in one copy at a82ddbabb7 (built, started, looked at on four screens), eighteen at 1b76fb7c28. What was settled where two lanes met is on its
+   own page. The chair took both its proposals: "Copy or delete" on the Privacy page's row, and the new edge from the domain to the generators (`houseWorking.js`), written
+   into its list with its reason.
+
+2. THE SECOND READINGS of every large lane are through. Each found real faults in work called finished: nine in leaving-create, nine in wide-dossier, eight in what-changes, and a
+   whole piece in import-cut (a service whose ware is cut off), which has a lane of its own. They are cured on the lanes and joined again at the heads named there.
+
+3. THE FULL RUN OVER THE WORDING PASS: its red names, less those red before, stand sorted for three builders in `reds-after-the-wording/`.
+
+4. THE OWNER'S WISHES since AD-1: every search finds related words and ideas too, best answer first (`search-ideas`); the three example settlements and the film's village
+   go into the Gallery; Black Crag opens without an account (`chair-late`).
+
+5. RULED BY THE CHAIR, to be struck by the owner at will:
+   - The four go into the Gallery as real shared settlements, from the owner's own account, on opening day. No entry is built into the site. A shared copy of an example shows its
+     finished prose where its secrets are shown; what is stored stays the forge's own text.
+   - The home page keeps its three "Visit" cards: the four examples do not count as the settlements of other people that would take their place.
+   - The slow fade at a paper's sides comes back for every page (the owner's order of 2026-12-19). It takes its room from what the window leaves beside the paper, so no word
+     moves. AD-1's ruling on it is struck.
+   - A visit to an example meets no limit of size and none of the day. A visitor's own forge is a town, one a day, as before.
+   - `words-registers` is read: its ten corrected sentences are taken as it proposes them, the arrival prose loses the fourteen new places that speak to the reader as "you", the
+     Compendium's data is generated once at the join, and no table of old sentence to new is built for settlements saved before the pass (nothing has shipped).
+
+6. NEXT: PICK-UP-HERE.md, "In this order".
