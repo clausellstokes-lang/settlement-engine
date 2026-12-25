@@ -49,7 +49,7 @@
 /* THE FIELDS: the words run the page's full length (the owner's words of 2026-12-25: "unless stopped by a column ... or something already there
    using that space"); the names found while one writes stand beside them, and only while they stand there do the words stop for them. */
 .ek-page__body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem 3.5rem; padding-top: 2.125rem; }
-.ek-page__body:has(> .ek-page__side:not(:empty)) { grid-template-columns: minmax(0, 1fr) minmax(0, 14rem); }
+.ek-page__body:has(> .ek-page__side:not(:empty)) { grid-template-columns: minmax(0, 1fr) minmax(0, 16rem); }
 .ek-page__side:empty { display: none; }
 /* THE PAGE'S PARTS UNDER AND BESIDE THE WORDS (QUILLS 1): a name over each, as the adding pages have; the ready texts in the words' own
    face at the small size, a hairline between two of them */

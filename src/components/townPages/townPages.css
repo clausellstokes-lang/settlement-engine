@@ -148,10 +148,12 @@
 @container lkpage (min-width: 40.0625rem) {
   .tp-page[data-town-page='backs'] .tp-body:has(> .tp-pick:empty) { grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); }
   .tp-page[data-town-page='backs'] .tp-body > .tp-pick:empty { display: block; }
-  /* where names are found at the right while one writes, an NPC's page and a rumour's: the narrower column, there only while names stand in it, so
-     that until then the lines run the page's full length (the owner's words of 2026-12-25) */
-  .tp-page:is([data-town-page='person'], [data-town-page='new-person'], [data-town-page='rumours']) .tp-body:not(:has(> .tp-pick:empty)) { grid-template-columns: minmax(0, 1fr) minmax(0, 14rem); gap: 2rem; }
+  /* where names are found at the right while one writes, an NPC's page and a rumour's: the narrower column, as on the "Change" pages */
+  .tp-page:is([data-town-page='person'], [data-town-page='new-person'], [data-town-page='rumours']) .tp-body { grid-template-columns: minmax(0, 1fr) minmax(0, 16rem); gap: 2rem; }
 }
+/* and only while something stands in it: until then the lines run the page's full length (the owner's words of 2026-12-25). An NPC's column always
+   holds the part that speaks its changes to a screen reader; empty, it is nothing that stands there */
+.tp-page:is([data-town-page='person'], [data-town-page='new-person'], [data-town-page='rumours']) .tp-body:not(:has(> .tp-pick > :not([aria-live]:empty))) { grid-template-columns: minmax(0, 1fr); gap: 0; }
 @container lkpage (max-width: 40rem) {
   .tp-page .tp-sheet > .tp-class { grid-template-columns: minmax(0, 1fr); padding: 0.5rem 0; }
 }
