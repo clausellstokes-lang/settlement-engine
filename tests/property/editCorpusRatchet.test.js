@@ -771,7 +771,8 @@ describe('the edit corpus ratchet: the re-entry seam and the merge over the 63-r
     // 2026-11-15, THE CHAIR'S RULING ER1 at the close of the tail round (TAIL-CLOSE-DOORS-4; vetoable, on the owner's list; each ledger imported at fce41f2b7 and at the tree, the rows diffed): [32, 32] -> [33, 33]: the one new
     // row `defenseProfile.institutions.garrison[].catalogId` (kind catalogue, readable: false), f78522bf6 UPKEEP-9 step 7 "one path
     // declared" (lane/coherence-upkeep, landed at JOIN-1·9 33b12cbef); it declares `readable`.
-    expect([INSTITUTION_NON_CASCADED.length, declaring(INSTITUTION_NON_CASCADED).length]).toEqual([33, 33]);
+    // RE-AIMED 2026-12-25: [33, 33] -> [34, 34], one row: `townPlaces.unity[].power` (kind label, readable: false), by 251803402a; it declares `readable`.
+    expect([INSTITUTION_NON_CASCADED.length, declaring(INSTITUTION_NON_CASCADED).length]).toEqual([34, 34]);
     expect(INSTITUTION_NON_CASCADED.filter((row) => row.kind === 'matched-pattern' && row.readable).map((row) => row.path)).toEqual(['economicState.activeChains[].processingInstitutions[]']);
     expect(typeof institutionRemovalChanges).toBe('function');
     // EXIT 2, the UNDECLARED ledger: EM-R6's LANDED ruling is that none of its rows has a reader,
@@ -794,7 +795,9 @@ describe('the edit corpus ratchet: the re-entry seam and the merge over the 63-r
     // and the coherence receipt stay non-cascaded.
     // JOIN B (the fourteenth chair's rulings JB-1 (4) and JB-2, 2026-12-02): 124e's [21, 14] -> [22, 14] and 124d's [21, 14] ->
     // [21, 2] joined: MEASURED on the merged tree by import, [22, 2], each point's own signed move.
-    expect([FACTION_NON_CASCADED.length, NPC_NON_CASCADED_SURFACES.length]).toEqual([24, 2]); // 2026-12-23 (RUN 13): 22 -> 24, two rows of the coherence receipt (a finding's `evidence`, quoted as read at birth) named non-cascaded by 094e9652b0
+    // RE-AIMED 2026-12-25: [24, 2] -> [26, 2], two rows of a power that is away meanwhile, `townPlaces.powers[].forge` and `townPlaces.powers[].row.faction`, by
+    // ba045a3410; neither declares `readable`.
+    expect([FACTION_NON_CASCADED.length, NPC_NON_CASCADED_SURFACES.length]).toEqual([26, 2]); // 2026-12-23 (RUN 13): 22 -> 24, two rows of the coherence receipt (a finding's `evidence`, quoted as read at birth) named non-cascaded by 094e9652b0
     expect(declaring(FACTION_NON_CASCADED).length + declaring(NPC_NON_CASCADED_SURFACES).length).toBe(0);
     const importers = srcModules()
       .map((rel) => ({ rel, clause: /import\s*\{([^}]*)\}\s*from\s*'[^']*factionRename\.js'/s.exec(readFileSync(resolve(ROOT, 'src', rel), 'utf8')) }))
@@ -808,7 +811,9 @@ describe('the edit corpus ratchet: the re-entry seam and the merge over the 63-r
     // editor's three doors, each importing a rename cascade and no NON_CASCADED surface: src/domain/townEdit/personAttribute.js
     // (`applyPersonRename`, 12cd8b0fd8, town editor P3), src/domain/townEdit/powerRename.js (`applyFactionRenameToSettlement`,
     // 9899eb4f0a, TOWN SECOND 7 unit 6), src/domain/townEdit/backsFeed.js (`applyFactionRenameToSettlement`, 58226d5cde, TOWN SECOND 7).
-    expect(importers.length, 'the scan is not vacuous: factionRename.js HAS src/ importers').toBe(12); // 2026-12-22, THE WHOLE COPY (DIAL 1, measured by this file's own census): 8 -> 11, the three doors of the governments (seat/foldSeat.js, townEdit/governmentRename.js, townEdit/governmentChoose.js). 2026-12-23 (SAMPLE CURES S1): 11 -> 12, townEdit/makersNames.js, the rename cascade alone.
+    // RE-AIMED 2026-12-25: 12 -> 16, four doors of the town editor, each importing the rename cascade and no NON_CASCADED surface: townEdit/houseKept.js (625a1c4eb),
+    // townEdit/placeChange.js (ba0c6a795), townEdit/powerCards.js (1eff59dd9) and townEdit/rulerChoose.js (the file of 24ffb071e).
+    expect(importers.length, 'the scan is not vacuous: factionRename.js HAS src/ importers').toBe(16); // 2026-12-22, THE WHOLE COPY (DIAL 1, measured by this file's own census): 8 -> 11, the three doors of the governments (seat/foldSeat.js, townEdit/governmentRename.js, townEdit/governmentChoose.js). 2026-12-23 (SAMPLE CURES S1): 11 -> 12, townEdit/makersNames.js, the rename cascade alone.
     // THE POSITIVE CONTROL. `importers.length` proves the importer SCAN is live; nothing proved the
     // CLAUSE READER would fire on a real violation — a renamed ledger export, a dropped `NPC_`
     // alternation or a lost `\b` leaves a reader that matches NOTHING, and the empty filter below

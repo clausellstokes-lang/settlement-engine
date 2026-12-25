@@ -5,6 +5,11 @@ How to run a file again: `GATE_MUTEX_TIER=shared sh scripts/gate-mutex.sh --run 
 
 What stands: 35 of the 36 files are settled. What is red: tests/property/editCorpusRatchet.test.js, six cases, all recorded numbers (For the close).
 
+The proof, on the merged tree: 35 files of the list green; the spies' fence green, its number unmoved; types, strict types and lint by the push hook; green beside them,
+for they read the cured file: tests/security/printedFiguresOnPlayersPage, playersRowsCarryOnlyPrintedShare, figurelessRosterReadsEmpty, servedSharesAddUp.pglite,
+servedVeilWhole.pglite and closeHead214.pglite. tests/lint/tuningRegister.walker, observedShapeReaders.walker and domainAnyCastBaseline are red on this tree and do not name the
+cured file (not of this list). Nothing is next here but the close.
+
 ## Real faults
 
 ### Cured
@@ -34,7 +39,19 @@ What stands: 35 of the 36 files are settled. What is red: tests/property/editCor
 
 ## For the close
 
-- tests/property/editCorpusRatchet.test.js. No door records it: its figures stand in the file, each with a line that says what moved it. SOFTTEXT
+- tests/property/editCorpusRatchet.test.js. No door records it: its figures stand in the file, each with a line that says what moved it. Read whole once more with every
+  assertion told, not the first of each case alone: nine figures move, and nothing else is red.
+  - A3: rows that take a leaf 329 -> 334; rows with a declared group 138 -> 136.
+  - A4: { E7: 36, E8: 4 } -> { E7: 40, E8: 5 }.
+  - A5: each pair of the seat's edit 24 -> 25, each pair of the share's 3 -> 4.
+  - A6: 46 -> 45.
+  - A7: [649, 820, 1839] -> [704, 774, 1857]; the crisis's cast [60, 0, 0] -> [91, 0, 0]; [66, 82] -> [63, 73].
+  - A8: [26, 33] -> [26, 32].
+  Why that is right: the 63 towns were dealt again by the ranks and the places (7b38d8bb4, a90248749), the crisis's people and the goods; which commit moved which
+  figure was not traced. That nothing hides in it: every law of the file held in the same run (the same edit twice gives the same town, undo and the edit again too,
+  no object mixes a taken leaf with a settled one, no new broken rule but the 17 the file names, the layer escalates nothing); and the 58 ordered pairs that do not
+  give the same record were compared leaf by leaf: each differs in `simulationTrace[].causes[].effect` alone, the count of people a step noted, as the file has it.
+  Settled by hand here, for no deal moves them: its three counts of rows and files (33 -> 34, 24 -> 26, 12 -> 16), each addition named.
 
 Figures that follow the forge and stand by hand in files of this list, all green today; they move again if people, houses or powers are dealt again before the close:
 people/councilSeatsOfTheKind, people/handlerPoolAdmits, people/holderTitleForms, people/seatHolderCard, people/seatKeeperContender, people/mintedFaceUnderworld,
@@ -84,4 +101,4 @@ Kinds: R real, S the sample moved, W changed by a decision, N a recorded number,
 | power/seatNamedAsItSits | r2r-town-117 | S | a mayor holds the seat there now, so the claim stands whole |
 | power/standingAgainstFigure | (b) | S | rw3-metropolis-calm-167 -> rw3-city-calm-78 |
 | seat/seatHolderLines | (6) twice, (9), (10), (11), (15) | S | u6p-village-4 -> 104; vh-metropolis-4, 7, 11, 60 -> 96, 165, 196, 265 |
-| property/editCorpusRatchet | A3, A4, A5, A6, A7, A8 | N | left red, see For the close |
+| property/editCorpusRatchet | A3, A4, A5, A6, A7, A8 | N | left red for its nine figures, see For the close; three counts of rows and files set, each addition named |
