@@ -77,6 +77,7 @@ export const PRICE_LIST_NAMES = Object.freeze({
   'pig iron': keep('iron'),
   'dyed cloth': keep('textiles'), // as Dyed cloth and quality textiles
   'grain and produce': keep('grain'), // the earlier seat's Create 600 (1 row)
+  'fine arms': keep('arms'), 'finished cloth': keep('textiles'), 'sawn timber': keep('timber'), 'bars of rock salt': keep('salt'), // the labels Economics takes from what is made here (e9df6d86eb)
   // REPOINT — another catalogue good is plainly right.
   'smoked seafood': repoint('fish'), // 69 +1 (guessed: Salt)
   'mineral salts': repoint('salt'), // 26 (guessed: Fish)
@@ -115,6 +116,7 @@ export const PRICE_LIST_NAMES = Object.freeze({
   'herbs': OWN, // 5
   'raw sand': OWN, // 4
   'baked goods': OWN, // 3
+  boots: OWN, clothing: OWN, 'precious ore': OWN, 'raw hides': OWN, 'magic items': OWN, // likewise (guessed: Leather goods, Textiles, Iron, Textiles, Arcane reagents)
   'grain and salted fish': OWN, // 1
   'cordage and leather': OWN, // 1
   'salted fish and hardtack': OWN, // 1

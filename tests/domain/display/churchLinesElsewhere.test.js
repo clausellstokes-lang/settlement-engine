@@ -75,6 +75,9 @@ const STORED = Object.freeze([
   "The Merchant Guilds and the Religious Authorities want the same households' money: tithes on one side, debts and contracts on the other. Church land exemptions and the church's rules on lending are a standing grievance with the merchants.", // factionDynamics.js
 ]);
 
+/** RE-AIMED 2026-12-25: the two ties' lines are found by their words, not by their place in the list, which moved when a line joined it (1eff59dd9). */
+const storedLine = (/** @type {string} */ opens) => String(STORED.find((l) => l.startsWith(opens)));
+
 describe('U1: every traced line prints its plain word in a town of the five, and as stored in the six', () => {
   test('each line holds a church or druid word as stored (the measure is not vacuous)', () => {
     expect(STORED.filter((l) => !CHURCH_WORD.test(l))).toEqual([]);
@@ -90,11 +93,11 @@ describe('U1: every traced line prints its plain word in a town of the five, and
   });
   test('a record that names no culture prints as stored; a template keeps its names', () => {
     expect(STORED.map((l) => churchLineShown(l, {}))).toEqual([...STORED]);
-    expect(churchLineShown(STORED[13], town('south_asian'))).toBe("Asha Rao stood witness at the naming of Vikram Iyer's eldest child. The tie was made before their careers set them against each other.");
+    expect(churchLineShown(storedLine('Asha Rao is godparent'), town('south_asian'))).toBe("Asha Rao stood witness at the naming of Vikram Iyer's eldest child. The tie was made before their careers set them against each other.");
   });
   test('U1b (2), the confession tie (E-157 point 4 (a)): the one who hears keeps the other\'s secrets', () => {
     for (const culture of FIVE) {
-      expect(churchLineShown(STORED[14], town(culture))).toBe("Asha Rao hears Vikram Iyer's troubles each week and keeps Vikram Iyer's accounts each month. Neither duty is written down.");
+      expect(churchLineShown(storedLine('Asha Rao hears'), town(culture))).toBe("Asha Rao hears Vikram Iyer's troubles each week and keeps Vikram Iyer's accounts each month. Neither duty is written down.");
     }
   });
   test('every phrase of the table is used by a traced line (no phrase stands for nothing)', () => {

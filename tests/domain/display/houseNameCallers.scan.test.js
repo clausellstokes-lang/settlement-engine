@@ -59,6 +59,8 @@ const NAMED = Object.freeze({
   // SEARCH IDEAS (2026-12-25; N-33 point 3 (d): a matcher is NAMED with why)
   'src/domain/search/searchThings.js': 'a MATCHER: what a typed word may find a house by (its names, printed, stored and earlier, and its services\'); no town in view; it prints nothing',
   'src/components/compendium/compendiumSearchList.js': 'a MATCHER over the Compendium\'s own entries (no town in view): the services an entry\'s row prints, to be found by; it prints nothing',
+  // RE-AIMED 2026-12-25: a new reader of the catalogue alone (what an institution needs and makes, and who uses it), by 57b845808
+  'src/domain/supply/institutionSupply.js': 'reads the catalogue and the recipes alone, no town in view: the takers it names are kinds of institution, by their neutral names',
   'src/components/new/tabs/institutionsView.js': 'prints no house\'s name: the seam is the sort key of a house\'s services (A to Z); the roll prints each service through the door',
 });
 

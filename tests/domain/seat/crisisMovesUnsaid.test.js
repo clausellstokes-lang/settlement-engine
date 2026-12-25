@@ -118,7 +118,8 @@ describe('what a town says by a hidden power, on the reader\'s face', () => {
 
   it('the word on public order loses the trade with it, in the seat and beside it, and is read by the same band', () => {
     const order = (s) => pageOf(s).powerStructure.stability;
-    for (const [n, after] of [[27, ''], [243, '; monsters on the roads']]) {
+    // RE-KEYED 2026-12-25: 27 -> 1, 243 -> 5, the lowest with one criminal power and the word; the forge was changed on purpose since and the towns moved
+    for (const [n, after] of [[1, ''], [5, '; monsters on the roads']]) {
       const s = forged(n, { priorityCriminal: 95 });
       expect(order(s), 'positive control').toBe(`Unstable (pervasive organized crime)${after}`);
       expect(order(hide(s, 'criminal')), `${n}`).toBe(`Unstable${after}`);
@@ -127,7 +128,8 @@ describe('what a town says by a hidden power, on the reader\'s face', () => {
       expect(beside(hide(s, 'criminal'), {}), 'another power of the trade is shown').toBe(`Unstable${after}`);
       for (const read of [stabilityBandOf, stabilityPoolKey]) expect(read(order(hide(s, 'criminal')))).toBe(read(s.powerStructure.stability));
     }
-    const seated = forged(423, { priorityCriminal: 95 });
+    // RE-KEYED 2026-12-25: 423 -> 9, the lowest with the criminals in the seat
+    const seated = forged(9, { priorityCriminal: 95 });
     expect([seated.powerStructure.seat.kind, order({ ...seated, powerStructure: { ...seated.powerStructure, stability: 'Unstable \u2014 criminal governance; monsters on the roads' } })]).toEqual(['criminal', 'Unstable; monsters on the roads']);
   });
 
@@ -154,7 +156,8 @@ describe('what a town says by a hidden power, on the reader\'s face', () => {
   });
 
   it('where the criminals are the government, the safety line leaves with the word, another power of the trade shown or not', () => {
-    const s = forged(282, { priorityCriminal: 95, selectedStressesRandom: true });
+    // RE-KEYED 2026-12-25: 282 -> 4, the lowest whose criminals govern; the forge was changed on purpose since and the towns moved
+    const s = forged(4, { priorityCriminal: 95, selectedStressesRandom: true });
     const order = (town) => { const p = pageOf(town); return [p.powerStructure.stability, p.economicState.safetyProfile.safetyLabel, p.economicState.safetyProfile.safetyDesc.split('. ')[0]]; };
     expect(order(s), 'positive control').toEqual(['Unstable \u2014 criminal governance', 'Dangerous \u2014 Criminal Governance', 'The criminals are the government here']);
     const ring = { faction: 'The Dock Ring', category: 'criminal', power: 4, desc: 'x' };
@@ -163,7 +166,8 @@ describe('what a town says by a hidden power, on the reader\'s face', () => {
   });
 
   it('no line on the safety of a town names a hidden power; its other sentences stand', () => {
-    const s = forged(134, { settType: 'village', priorityEconomy: 95, selectedStressesRandom: false });
+    // RE-KEYED 2026-12-25: village 134 -> city 5, the lowest city whose safety line speaks of the foothold beside a criminal power; no village of 300 holds both now
+    const s = forged(5, { settType: 'city', priorityEconomy: 95, selectedStressesRandom: false });
     const line = (town) => pageOf(town).economicState.safetyProfile.safetyDesc;
     expect(line(s), 'positive control').toContain('organized crime has a limited foothold.');
     expect(line(hide(s, 'criminal'))).toBe(line(s).split(/(?<=[.]) /).filter((t) => !t.includes('organized crime')).join(' '));
@@ -171,7 +175,8 @@ describe('what a town says by a hidden power, on the reader\'s face', () => {
   });
 
   it('a recent conflict that names a hidden power is not told, nor the pressure line where it is the same; another\'s stands', () => {
-    const s = forged(114, { priorityMilitary: 95, selectedStressesRandom: true });
+    // RE-KEYED 2026-12-25: 114 -> 1, the lowest with the military in its recent conflict; the forge was changed on purpose since and the towns moved
+    const s = forged(1, { priorityMilitary: 95, selectedStressesRandom: true });
     const { recentConflict } = s.powerStructure;
     expect(recentConflict, 'positive control').toContain('The military commanders want more power over');
     for (const pressureSentence of [recentConflict, 'The bridge is out.']) {
