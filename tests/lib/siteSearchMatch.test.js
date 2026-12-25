@@ -68,6 +68,9 @@ describe('the line and its marks', () => {
     expect(lineFor(['One. Two is here.', 'Then a refund. Four.'], as('refund'))).toBe('Then a refund.');
     expect(lineFor(['One. Two is here.'], as('refund'))).toBe('One.');
     expect(lineFor([], as('refund'))).toBe('');
+    const two = ['A refund is paid to your card. Cancel the refund and it is not.'];
+    expect(lineFor(two, as('refund cancel'))).toBe('Cancel the refund and it is not.');
+    expect(lineFor(two, as('refund cancel'), true)).toBe('A refund is paid to your card.'); // where an everyday word leads there
     const long = lineFor([`${'word '.repeat(80)}refund ${'more '.repeat(80)}end.`], as('refund'));
     expect(long).toContain('refund');
     expect(long.length).toBeLessThanOrEqual(LINE_LENGTH + 2);

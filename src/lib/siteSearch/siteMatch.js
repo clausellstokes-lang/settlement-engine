@@ -183,16 +183,18 @@ export const LINE_LENGTH = 130;
 
 /**
  * The one line of a part's text that a result shows: the sentence that holds the most of the asked words, else the first; cut to
- * length round the first found word, at a word's end.
- * @param {ReadonlyArray<string>} lines @param {ReadonlyArray<Asked>} asked
+ * length round the first found word, at a word's end. For a part an everyday word leads to, the first sentence that holds any of the
+ * words: what the part says of the thing, before its details.
+ * @param {ReadonlyArray<string>} lines @param {ReadonlyArray<Asked>} asked @param {boolean} [led]
  */
-export function lineFor(lines, asked) {
+export function lineFor(lines, asked, led = false) {
   let best = '';
   let most = -1;
   for (const line of lines) {
     for (const sentence of line.split(/(?<=[.!?]”?)\s+(?=[\p{Lu}“])/u)) {
       const words = wordsOf(sentence);
-      const got = asked.reduce((n, a) => n + answersInText(a, words), 0);
+      const all = asked.reduce((n, a) => n + answersInText(a, words), 0);
+      const got = led ? Math.min(1, all) : all;
       if (got > most) { most = got; best = sentence; }
     }
   }

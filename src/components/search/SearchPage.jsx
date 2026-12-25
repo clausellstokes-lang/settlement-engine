@@ -16,7 +16,7 @@
  *
  * Lazy route (AppViews.jsx): the index, the words and the stylesheets arrive with this chunk and never with the first paint.
  */
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import '../../styles/siteGrammar.css';
 import '../../styles/siteWash.css';
 import '../../styles/wash/wash-terms.css';
@@ -73,8 +73,8 @@ function Place({ place, line, asked, onOpen }) {
   );
 }
 
-/** The site's pages, before a word is typed. */
-function AllPages({ signedIn, onOpen }) {
+/** The site's pages, before a word is typed; drawn once, not again at the first letter. */
+const AllPages = memo(function AllPages({ signedIn, onOpen }) {
   const pages = useMemo(() => sitePages().filter((p) => p.only !== 'signed-out' || !signedIn), [signedIn]);
   const parts = useMemo(() => accountParts().map((p) => ({ ...p, where: '' })), []);
   const list = (places) => (
@@ -94,7 +94,7 @@ function AllPages({ signedIn, onOpen }) {
       </section>
     </>
   );
-}
+});
 
 export default function SearchPage() {
   const user = useStore((s) => s.auth?.user);
@@ -146,7 +146,8 @@ export default function SearchPage() {
     return () => { for (const name of heard) window.removeEventListener(name, follow); };
   }, []);
 
-  const open = (href) => { keepWords(words); navigatePath(href); };
+  // The words the field holds now are kept first, so that Back finds them.
+  const open = useCallback((href) => { keepWords((field.current?.value ?? '').trim()); navigatePath(href); }, []);
   const links = () => [.../** @type {NodeListOf<HTMLElement>} */ (results.current?.querySelectorAll('a.sp-place, a.sp-more') ?? [])];
   const empty = () => { type(''); field.current?.focus(); };
 

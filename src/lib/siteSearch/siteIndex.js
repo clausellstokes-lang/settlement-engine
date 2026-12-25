@@ -254,7 +254,7 @@ export function searchSite(site, query) {
     .map((p, i) => ({ p, i, score: Math.max(led.get(p.href) || 0, scoreOf(p, asked, spare)) }))
     .filter((x) => x.score > 0)
     .sort((a, b) => b.score - a.score || a.i - b.i)
-    .map(({ p }) => ({ place: p, line: lineFor(p.lines, asked), asked, near: led.has(p.href) || asked.every((a) => answersInName(a, p.nameWords) > 0) }));
+    .map(({ p }) => ({ place: p, line: lineFor(p.lines, asked, led.has(p.href)), asked, near: led.has(p.href) || asked.every((a) => answersInName(a, p.nameWords) > 0) }));
   const groups = (/** @type {number} */ spare) => {
     /** @type {Record<string, SiteHit[]>} */
     const by = {
