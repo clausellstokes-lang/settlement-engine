@@ -70,11 +70,14 @@ Where an older line above says otherwise, this section holds.
    generators/foodGenerator.js, importCoverage; goodsAccount.js, the grain and what is milled, baked and brewed of it). What the place grows stays, but for a
    pound by rounding. Fodder goes with it unless a line of its own brings it. Flour, bread and ale come no further from outside than before. What came in is
    kept beside the food record as `importCut`, for the account of goods alone. Food made by magic still fills what it can of a larger gap, by the old rule.
-   No line, hook or warning about a grain trade that is gone is written (economy/foodBalance.js).
+   No line, hook or warning about a grain trade that is gone is written (economy/foodBalance.js, stateProse/economyStateProse.js :: foodLine). Where no great
+   road leads, the older hook of a place cut off from food can appear ("No food can be bought in from outside now, ...").
+   No sentence of a chain, of the outlook or of the dependencies names a good that was taken off (goodsTownInputs.js :: namesTakenOff).
 2. The potter. A good whose own making takes what its institution lacks is short of it, or not sold (servicePrices.js :: linesCut). The table of goods is
    asked, so the same holds for every good of that shape.
-3. A crisis that only curtails gives way to the lack at an institution that is stopped for want of a ware, in every crisis, and at an entry whose own price
-   says triple for want of a good (crisisStoppedRow.js :: rowStoppedBy, dearForWant).
+3. A war and an outbreak, which only curtail, give way to the lack at an institution that is stopped for want of a ware, and at an entry whose own price says
+   triple for want of a good (crisisStoppedRow.js :: rowStoppedBy, dearForWant). In a siege it stays as it was. The famine keeps its "Scarce in the famine.",
+   but where the maker took food off the imports: there a bakery says "Stopped for lack of flour.".
 4. Iron tools or weapons on the imports are no iron: the income says "Metal is smelted or worked here." (incomeLineSiblings.js :: trueIncomeDesc).
 5. People (npcInteriorityRead.js :: npcOnImportsOf): a constraint that names a good nothing brings in is left out at print, and of a position the half that
    names it. The card stays as it is stored, and the line comes back with the good. The page where a maker writes the line still shows the stored words.
@@ -103,7 +106,8 @@ Red on this lane by the order, and green with the cure named here:
   stops, his wine would be said to pass
 The one place: src/domain/facts/passingHere.js :: passingTradeOf, which another lane is at work on. Once the institutions are known it must ask
 supply/goodsTownInputs.js :: struckLines(config, primaryImports), and answer null where a line that left the imports holds a ware of the row's `bought`,
-or one that waresBroughtBy names for its `from.goods`. This was tried here and taken out again.
+or one that waresBroughtBy names for its `from.goods`, or is itself a label of `from.goods` ("Luxury materials" names no ware, and its makers still
+work it). This was tried here and taken out again.
 
 ## What is next
 Nothing of the order is open but the join above.

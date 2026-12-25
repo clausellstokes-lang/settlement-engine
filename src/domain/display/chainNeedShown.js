@@ -39,7 +39,7 @@ import { liveHouseOf } from '../facts/presence.js';
 import { hasGoodsAccount } from '../fortune/fortuneLaw.js';
 import { rowMarkText } from './supplyShown.js';
 import { storedStopped } from './crisisStoppedRow.js';
-import { bringsWareOf } from '../supply/goodsTownInputs.js';
+import { bringsWareOf, namesTakenOff } from '../supply/goodsTownInputs.js';
 
 /**
  * CL-2 (the chair's ruling of 2026-12-05 on the owner's word; M1-CULTURE-LEAKS.md S2): A NEED'S SERVICE LABEL FOLLOWS THE TOWN'S
@@ -69,15 +69,16 @@ const listed = (xs, last) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).
  * A settlement that keeps an account of goods is asked by its wares (supply/goodsTownInputs.js :: bringsWareOf): "stone" is not met by gemstones, nor
  * precious metals by iron. Only for a part that names no ware are the words compared as before, and whole words then.
  * @param {string} need the dependency's need label @param {ReadonlyArray<string>} arriving the imports as printed @param {string | null} house whose need it is, where the record keeps an account
- * @returns {string[]}
+ * @param {(good: string) => boolean} takenOff whether the maker took it off the imports, though something made of it still comes @returns {string[]}
  */
-function goodsBroughtIn(need, arriving, house) {
+function goodsBroughtIn(need, arriving, house, takenOff) {
   /** @param {string} p @param {string} imp */
   const byWord = (p, imp) => { const [word] = p.toLowerCase().split(/[\s/]/); return house ? imp.toLowerCase().split(/[^a-z]+/).includes(word) : imp.toLowerCase().includes(word); };
   /** @param {string} p @param {string} imp */
   const met = (p, imp) => (house ? bringsWareOf(p, imp, house) : null) ?? (needMetBy(p, imp) || byWord(p, imp));
   return need.split(/\s*\+\s*/).map((p) => p.trim()).filter((p) => p && !NOT_BROUGHT.test(p))
-    .filter((p) => arriving.some((imp) => met(p, imp)))
+    .map((p) => (takenOff(p) ? p.split(/\s*\/\s*|\s+or\s+/).filter((one) => !takenOff(one)).join(' / ') : p))
+    .filter((p) => p && arriving.some((imp) => met(p, imp)))
     .map((p) => p.toLowerCase().replace(/\s*\/\s*/g, ' or ').replace(/\s*\(([^)]*)\)/g, ' for $1'));
 }
 
@@ -106,7 +107,7 @@ export function chainNeedLine(chain, record, first = true) {
     .filter((x) => defenceKeepsService(/** @type {Parameters<typeof defenceKeepsService>[0]} */ (record), x))
     .map((x) => chainServiceShown(x, /** @type {Parameters<typeof chainServiceShown>[1]} */ (record))); // CL-2
   if (services.length === 0) return '';
-  const goods = goodsBroughtIn(String(dep.resource ?? ''), arrivingOf(/** @type {Parameters<typeof arrivingOf>[0]} */ (record)), account ? house : null); // the arrivals alone: a page asks this once a card, and the needs are dear
+  const goods = goodsBroughtIn(String(dep.resource ?? ''), arrivingOf(/** @type {Parameters<typeof arrivingOf>[0]} */ (record)), account ? house : null, (good) => namesTakenOff(good, /** @type {any} */ (record).config, /** @type {any} */ (record).economicState?.primaryImports)); // the arrivals alone: a page asks this once a card, and the needs are dear
   if (goods.length === 0) return '';
   // Row 568: a service that already joins two ("bread and pastry") is opened before the list is joined, so it says "and" once.
   const svcs = listed(services.flatMap((x) => (services.length > 1 ? x.split(/ and /) : x)), 'and'), Svcs = svcs.charAt(0).toUpperCase() + svcs.slice(1);

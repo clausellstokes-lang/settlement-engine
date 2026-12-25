@@ -554,16 +554,24 @@ export function serviceStopped(settlement, row, crises = stoppingCrisesOf(settle
 export function rowStoppedBy(settlement, kind, row, crises = stoppingCrisesOf(settlement)) {
   const by = crisisOver(settlement, kind, row, crises);
   // where a crisis only curtails an institution that by the account of goods has nothing left to work with, the lack is said: it stands still. Nor does an entry
-  // say that a crisis curtails it beside a price that says it is had at three times the usual for want of a good
+  // say that a war or an outbreak curtails it beside a price that says it is had at three times the usual for want of a good. The famine keeps its own word,
+  // but where the maker took food off the imports
   if (!by || STOPS.includes(by) || (kind !== 'house' && kind !== 'service') || !hasGoodsAccount(settlement)) return by;
-  return storedStopped(settlement, houseOfRow(kind, rec(row))) || (kind === 'service' && dearForWant(settlement, rec(row))) ? null : by;
+  if (by === 'famine' && !foodTakenOff(settlement)) return by;
+  return storedStopped(settlement, houseOfRow(kind, rec(row))) || (kind === 'service' && WAR_OR_OUTBREAK.includes(by) && dearForWant(settlement, rec(row))) ? null : by;
 }
 
-/** Whether an entry is stored at three times its price because its institution is short of a good. @param {unknown} settlement @param {Rec} row */
+const WAR_OR_OUTBREAK = Object.freeze(['wartime', 'plague_onset']);
+/** Whether the maker took a line of food off the imports. @param {unknown} settlement */
+function foodTakenOff(settlement) {
+  const { removedImports } = rec(rec(rec(settlement).config).customTradeGoods);
+  return Array.isArray(removedImports) && removedImports.some((label) => /\b(?:grain|flour|bread|ale|malt|livestock|meat|fish)\b/i.test(String(label)));
+}
+
+/** Whether an entry is stored at three times its price for want of a good. @param {unknown} settlement @param {Rec} row */
 function dearForWant(settlement, row) {
-  const eco = rec(rec(settlement).economicState);
-  if (!Array.isArray(eco.supplyMarks) || !eco.supplyMarks.some((m) => m?.house === row.institution && m.state === 'short')) return false;
-  const own = row.price ? { step: row.price, why: row.why } : (Array.isArray(eco.offerSteps) ? eco.offerSteps : []).find((o) => o?.name === row.name && o.institution === row.institution);
+  const offers = rec(rec(settlement).economicState).offerSteps;
+  const own = row.price ? { step: row.price, why: row.why } : (Array.isArray(offers) ? offers : []).find((o) => o?.name === row.name && o.institution === row.institution);
   return own?.step === 'triple' && String(own.why ?? '').startsWith('short');
 }
 

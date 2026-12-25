@@ -195,7 +195,7 @@ export function trueIncomeDesc(desc, f) {
       if (!forge) return '';
       if (impaired(METAL_CHAINS)) return METAL_SHORT_LINE;
       // iron the maker took off the imports is bought in no more: a line of tools or weapons that names it is no iron to work
-      if (IRON_WARES.some((w) => f.struck?.includes(w)) && !f.imports.some((x) => /\biron\b/i.test(String(x)) && !/\b(?:tools?|weapons?|armou?r|goods|implements)\b/i.test(String(x)))) return METAL_WORKED_LINE;
+      if (IRON_WARES.some((w) => f.struck?.includes(w)) && !f.imports.some((x) => /\biron\b/i.test(String(x)) && !/\b(?:tools?|weapons?|armou?r|mail|fittings|goods|implements)\b/i.test(String(x)))) return METAL_WORKED_LINE;
       return f.besieged || !bought(/\biron\b/i) ? METAL_WORKED_LINE : desc;
     case LOCAL_COAL_SOLD_LINE: return f.besieged || !sold(/^coal\b/i) ? '' : desc;
     case GRAIN_BOUGHT_LINE: return f.besieged || !bought(/\bgrain\b/i) ? '' : desc;

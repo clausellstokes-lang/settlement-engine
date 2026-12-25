@@ -883,7 +883,8 @@ function outlookFactsOf(settlement) {
     buysFood: foodPoundsShown(settlement) > 0 || arrivingShown(settlement).some(isFoodSourceGood),
     buysIn: foodPoundsShown(settlement) > 0 || arrivingShown(settlement).length > 0,
     owesDebt: owesDebtShown(settlement), // VIABILITY-TRUE-2 (G68 (V1)): the stress's debt line or the tension's
-    needsImports: imports.some((imp) => necessity.some((n) => imp.includes(n)) || terrain.some((t) => imp.includes(t) || t.includes(imp))),
+    // an import its maker took off is a need the place goes without
+    needsImports: lower(/** @type {any} */ (town)?.config?.customTradeGoods?.removedImports).length > 0 || imports.some((imp) => necessity.some((n) => imp.includes(n)) || terrain.some((t) => imp.includes(t) || t.includes(imp))),
   };
 }
 

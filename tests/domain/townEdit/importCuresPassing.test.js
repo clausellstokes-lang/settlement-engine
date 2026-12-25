@@ -26,6 +26,6 @@ const passing = (label, ware) => {
 beforeAll(loadGenerationLawPayloads, 600_000);
 
 describe('a trade whose import was taken off does not pass', () => {
-  it('no fine metalwork passes where precious metals were taken off', () => { expect(passing('Precious metals', /metalwork|jewel|luxury manufactured/i)).toEqual([]); }, 120_000);
+  it('no fine metalwork passes where precious metals or the materials of luxuries were taken off', () => { for (const label of ['Precious metals', 'Luxury materials']) expect([label, passing(label, /metalwork|jewel|luxury manufactured/i)]).toEqual([label, []]); }, 120_000);
   it('no wine passes where grapes and must were taken off', () => { expect(passing('Grapes and must', /wine/i)).toEqual([]); }, 120_000);
 });

@@ -2,7 +2,7 @@
  * economy/foodBalance.js — food-balance analysis and food-supply / trade-disruption plot hooks for economic viability.
  */
 
-import { grainTakenOff, struckLines, waresOfLabel } from '../../domain/supply/goodsTownInputs.js';
+import { grainTakenOff, namesTakenOff } from '../../domain/supply/goodsTownInputs.js';
 import { SEVERITY, tierAtLeast } from '../../data/constants.js';
 import { migrationDirectionOfConfig } from '../../domain/migrationDirection.js';
 import { FOOD_SECURITY_BANDS, FOOD_SECURITY_CUTS, foodSecurityBandKeyOf } from '../../data/bandLadders.js'; import { foodKindsGapOf } from '../../data/foodKindsTerm.js'; // STAPLE BUILD 2 U4: the kinds term, one line so the module stays under its ceiling
@@ -765,9 +765,7 @@ export const deriveSupplyRiskAnalysis = (population, terrain, institutions, conf
   const warnings = [];
   const hooks = [];
   const route = config?.tradeRouteAccess || 'isolated';
-  /** The wares the maker took off the imports: no line says that the settlement brings them in. */
-  const offList = new Set(struckLines(config).flatMap(({ side, wares }) => (side === 'exports' ? [] : wares)));
-  const hasDeficit = foodBalance.deficit > 0 && !offList.has('grain');
+  const hasDeficit = foodBalance.deficit > 0 && !grainTakenOff(config);
   // a siege shuts the road and the river to grain, whatever else may still bring food past it
   const besieged = siegeCutsImports(config, foodBalance) || (config?.stressTypes || []).includes('under_siege');
 
@@ -825,8 +823,7 @@ export const deriveSupplyRiskAnalysis = (population, terrain, institutions, conf
       if (liveMaterialFor(resource, availableNativeResourceKeys(config || {}))) return; // COHERENCE-AGREE: a live material is no import and no hook
       if (hasImportProcessor([...institutions, ...grainHeld], resource, config)) { // STAPLE BUILD 10, K5 (N-41 point 3 (d)): the dependency stands where the withheld mill read it
         if (!hasExternalSupply) return;
-        const wares = waresOfLabel(String(resource));
-        if (!wares.length || !wares.every((w) => offList.has(w))) warnings.push({
+        if (!namesTakenOff(String(resource), config)) warnings.push({ // what the maker took off is imported no more
           severity: SEVERITY.DEPENDENCY,
           category: 'Resource Import',
           title: `Imports ${resource}`,

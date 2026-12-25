@@ -296,6 +296,16 @@ export function struckByLabel(config, imports) {
 }
 
 /**
+ * Whether words that name goods ("Bulk grain and flour", "Trade access + grain", "livestock or game") name one the maker took off the imports, so that no
+ * line says that it is brought in. @param {string} words @param {Parameters<typeof struckLines>[0]} config @param {unknown} [imports] @returns {boolean}
+ */
+export function namesTakenOff(words, config, imports) {
+  if (!config?.customTradeGoods) return false;
+  const off = new Set(struckLines(config, imports).flatMap(({ side, wares }) => (side === 'exports' ? [] : wares)));
+  return off.size > 0 && String(words).replace(/\([^)]*\)/g, '').split(/\s*[+/,]\s*|\s+(?:and|or)\s+/).filter(Boolean).some((good) => waresBroughtBy(good.trim()).some((w) => off.has(w)));
+}
+
+/**
  * Whether the maker took grain off the imports, so that no food is brought in (generators/foodGenerator.js): what the place grows itself stays.
  * @param {Parameters<typeof struckLines>[0]} config @returns {boolean}
  */

@@ -611,6 +611,12 @@ export function famineSourcePoolKey(foodRecord) {
 const BROUGHT_IN_FROM = 20;
 
 /**
+ * The sentence of the food rung, or none where it says that food comes in and the maker took grain off the imports (generators/foodGenerator.js, `importCut`).
+ * @template {{ text: string } | null} L @param {L} line @param {any} eco @returns {L | null}
+ */
+const foodLine = (line, eco) => (line && eco?.foodSecurity?.importCut !== undefined && /\bcomes in\b/.test(line.text) ? null : line);
+
+/**
  * DS-ECO-9's how-the-need-is-met lens (construction C4). Magic first: any magic share is the
  * rarer and more telling fact. The brought-in pool is withheld where the food-security rung is
  * already IMPORT-DEPENDENT, because that rung's own pool says the same thing (one fact, one
@@ -1236,7 +1242,7 @@ export function economyStateProse(settlement, readings = {}, options = {}) {
       : null,
     foodSecurityRung: securityKey
       ? legibilityRung(text(eco.foodSecurity?.label) || securityKey,
-        line('DS-ECO-9', securityKey), [])
+        foodLine(line('DS-ECO-9', securityKey), eco), [])
       : null,
     // THE COMMERCIAL PROFILE — three lenses over one record, drawn at ONE position. The
     // GLANCE is empty on all three on purpose: the position is a paragraph under a
