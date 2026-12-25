@@ -92,6 +92,12 @@ export function conflictsOfGonePowers(s, { worded = new Set() } = {}) {
   });
 }
 
+/**
+ * The stream a conflict's wants are dealt on: the step's own, by what happens to the conflict (it ends in peace, it passes with the seat,
+ * it comes back with its power). @param {string} seed @param {string} what @param {string} stream the step's word @param {Rec} quarrel
+ */
+const streamOf = (seed, what, stream, quarrel) => createPRNG(seed).fork('town-edit').fork(what).fork(stream).fork(quarrelIdOf(quarrel));
+
 /** The memory's key in `townPlaces`: the conflicts that went with a power. */
 export const GONE_QUARRELS = 'goneQuarrels';
 /** @typedef {{ power: string, was: Rec, at: number, now?: Rec }} Gone `now`: the conflict it passed into, by its two powers and its issue */
@@ -145,7 +151,7 @@ function backWithTheirPowers(s, worded, seed, stream) {
     const passed = m.now ? standing.find((c) => quarrelIdOf(c) === quarrelIdOf(/** @type {Rec} */ (m.now))) : null;
     const others = standing.filter((c) => c !== passed);
     if ((m.now && (!passed || makers(passed) || worded.has(quarrelIdOf(passed)))) || others.some((c) => pairOf(c) === pairOf(m.was) || c.issue === m.was.issue)) continue;
-    if (passed) quarrelBecomes(s, passed, m.was, createPRNG(seed).fork('town-edit').fork('power-back').fork(stream).fork(quarrelIdOf(m.was)));
+    if (passed) quarrelBecomes(s, passed, m.was, streamOf(seed, 'power-back', stream, m.was));
     else quarrelStandsAgain(s, m.was, m.at);
     back += 1;
   }
@@ -167,7 +173,7 @@ function passedWithTheSeat(before, s, quarrel, seed, stream) {
   const who = pointPeopleOf(before, quarrel).people;
   /** @type {Rec} */
   const trial = { ...s, npcs: list(s.npcs).map((p) => ({ ...p })) };
-  const passed = quarrelPassed(trial, quarrel, held, holder, createPRNG(seed).fork('town-edit').fork('seat-passed').fork(stream).fork(quarrelIdOf(quarrel)));
+  const passed = quarrelPassed(trial, quarrel, held, holder, streamOf(seed, 'seat-passed', stream, quarrel));
   if (!passed || who.some((id) => id === null) || String(pointPeopleOf(trial, passed.next).people) !== String(who)) return null;
   lay(s, trial);
   keep(s, [...goneQuarrelsOf(s), { power: held, was: structuredClone(quarrel), at: placeOf(before, quarrel), now: markOf(passed.next) }]);
@@ -181,7 +187,7 @@ function passedWithTheSeat(before, s, quarrel, seed, stream) {
  * @returns {LeftLine[]} what its going leaves for the maker
  */
 function takeOut(s, quarrel, seed, stream) {
-  const { left } = quarrelGone(s, quarrel, createPRNG(seed).fork('town-edit').fork('peace').fork(stream).fork(quarrelIdOf(quarrel)));
+  const { left } = quarrelGone(s, quarrel, streamOf(seed, 'peace', stream, quarrel));
   return left.map((line) => (line.cause === 'words_name_gone' ? { ...line, cause: WORDS_NAME_ENDED } : line));
 }
 
