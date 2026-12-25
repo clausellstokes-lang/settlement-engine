@@ -61,7 +61,7 @@ describe('crisisHooksOf: one hook bound to the cast, one bound to the lever', ()
         [{ factionId: 'Merchants', stake: 'gains', reason: STAKE_REASONS.gainsHolds }, { factionId: 'Town Council', stake: 'loses', reason: STAKE_REASONS.loses }]),
     };
     expect(crisisHooksOf(town(), entry)).toEqual([{
-      text: 'The famine turns on the town granary, run by Mara Vell. If it gives way, the Town Council loses most, because its own people feel the crisis first.',
+      text: 'The famine turns on the town granary, run by Mara Vell: if it gives way, the Town Council loses most, because its own people feel the crisis first.',
       bound: 'lever',
       link: { kind: 'faction', id: 'Town Council', label: 'Town Council' },
     }]);
@@ -215,7 +215,7 @@ describe('crisisHooksOf: the lever hook in plain grammar', () => {
     const war = crisisHooksOf(town(), { type: 'wartime', cast: { ...cast([], [lever('Blacksmiths (3-10)', 'Oswin Hale')], [loser]), nature: 'external' } });
     // anchored: the subject is the exact text or constant asserted positively beside it (SW-6), so it cannot have drifted away
     expect(war.map((h) => h.text).join(' ')).not.toMatch(/\(|\)/);
-    expect(war[0].text).toMatch(/^The war turns on the blacksmiths, run by Oswin Hale\. /);
+    expect(war[0].text).toMatch(/^The war turns on the blacksmiths, run by Oswin Hale: /);
     const inns = crisisHooksOf(town(), { type: 'mass_migration', cast: cast([], [lever('Inns and taverns (district)')]) });
     expect(inns[0].text).toBe('The migration turns on the inns and taverns. Whoever wins it over decides how the migration goes.');
   });

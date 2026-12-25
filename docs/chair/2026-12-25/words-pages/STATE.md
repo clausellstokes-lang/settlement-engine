@@ -25,6 +25,17 @@ No sentence a person reads is changed here.
 8. tests/helpers/housesReworded.js: the reviewed table of 2026-11-16 (G.exclusions.HOUSES.json) is a record and keeps its words; the test
    learns the 67 pairs, and reds a pair that is no longer needed.
 
+## The second turn, by the chair's word (2026-12-25)
+2, 3 and 5 below are said as proposed (3 in its source document too). 6 is left to the join. 9 stands as it is.
+7: a settlement saved with an old sentence is put right as before. The old lines stand as plain lists used for the lookup alone, and what is
+   printed is always today's: src/data/historyDescBefore.js (76 past sentences and the small place's crime wave, read by ownEventPlace,
+   ownEventDuration and the page's reading of a tension of today), EVENT_SAID_BEFORE in historyShown.js, FOUNDER_SAID_BEFORE in founder.js.
+   Not done, since it was not asked: the rules by which the editing page offers an ORIGIN beside a founder (foundingRowAdmits.js,
+   editKit/ready/founding.js) still know a saved place's origin and founder by today's lines alone, so an old pair is refused nothing.
+8: the four readers know the new words beside the old, with a plant each.
+10: the brewery's two varied lines take their neighbours' condition (a tavern, no siege) and the neighbour's own sentence for a siege. The
+   neighbours name the siege alone, so an isolated place is not refused; no other atom says that the roads are shut.
+
 ## Sentences of the pass held to be wrong
 1. A LOST CONDITION, cured here (src/generators/power/ownLines.js, RESTS_ON): three lines of the religious power are found by
    their opening words, and the pass changed the openings, so they were said where no church or priest stands. They are "The clergy
@@ -39,7 +50,7 @@ No sentence a person reads is changed here.
    somewhere at {settlement} to take the problems that soldiers cannot solve, and the town uses it more than it admits." By the
    same law it claims soldiers where none stand (two hamlets of the 64 read). Proposed: "There is somewhere at {settlement} to take
    the problems that are no work for soldiers, and the town uses it more than it admits."
-   2 and 3 keep one test red on purpose: tests/domain/defenseWordsFindings.test.js, "over 64 small places".
+   2 and 3 kept one test red until the second turn: tests/domain/defenseWordsFindings.test.js, "over 64 small places".
 
 Not a sentence, but of the pass:
 4. src/domain/display/stateProse/postureLineDisqualifiers.js quoted the old opening of the strong posture's first line. No condition
@@ -78,8 +89,7 @@ place that finds a sentence by its words, found nothing beyond what is named abo
 ## Red, and why
 The last run: 295 files (the chair's list, every test changed here, every test that reads a helper changed here), in four parts over 1a2d77822,
 and the two files changed after it by themselves.
-RED ON PURPOSE, each for a sentence or a file named above: tests/domain/defenseWordsFindings.test.js (2 and 3),
-tests/components/tabSentencesOnce.test.jsx (5), tests/domain/compendium/compendiumEngineRows.test.js (6).
+RED ON PURPOSE, for the file named above: tests/domain/compendium/compendiumEngineRows.test.js (6), until the join makes that file again.
 RED BEFORE THE PASS TOO: OLDER_REDS.txt, 236 cases by name (tests/components/sectionSearch is in OLD_REDS.txt already). Most are towns that no longer hold what their case is about since the forge's figures were
 set (2026-12-23). Where such a case also held an old sentence, the sentence is the new one now.
 NOT THIS LANE'S: the bundles (tests/edgeFunctions/aiCharterBundle.freshness, aiGroundingBundle.freshness, aiOutputSchemaBundle.freshness,
