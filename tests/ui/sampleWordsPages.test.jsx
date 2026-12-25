@@ -7,6 +7,7 @@
  *   1. wherever the forge's own sentence of such a field stood, the written one stands, and the forge's stands nowhere on that page;
  *   2. nothing else of the page is another: every other line, heading and entry is letter for letter the same, so no rule answered differently.
  * The same is held of the Gallery's page of each, shared with its secrets shown, over every place that still stands in the record as it is served.
+ * And of what the powers say, on the page Power: a text for every row, and every row prints its own.
  * A place added to the service's fields, or a page that begins to print one, reds here until it asks for the written text (writtenWords.js).
  */
 import { beforeAll, describe, expect, it, vi } from 'vitest';
@@ -25,6 +26,7 @@ import { withHistoryShown } from '../../src/domain/display/historyShown.js';
 import PublicDossierView from '../../src/components/PublicDossierView.jsx';
 import { standingWords, textAt } from '../../src/lib/sampleWords.js';
 import { forgeSample } from '../../scripts/sample-words.mjs';
+import { loadPowerSays } from '../../src/lib/powerSays.js';
 import { wordsEverywhere } from '../helpers/sampleWordsOfMine.js';
 import { sharedOf } from '../helpers/sharedSample.js';
 
@@ -37,7 +39,7 @@ const NEVER_PRINTED = ['economicViability.summary'];
 /** As much of a field's words as tells it from every other. */
 const START = 90;
 
-beforeAll(async () => { await preloadCampaignRuntimeForStore(useStore); });
+beforeAll(async () => { await Promise.all([preloadCampaignRuntimeForStore(useStore), loadPowerSays()]); });
 
 /** The maker's own page. @param {any} record @param {string} tab */
 const mine = (record, tab) => <OutputContainer settlement={record} readOnly saveId="x" rail={{ arrive: tab }} suppressNarrativeCta />;
@@ -80,6 +82,15 @@ async function heldTogether(record, words, drawn) {
       if (starts[0].length < 20 || SAYS_AGAIN.has(tab)) continue;
       if (says(plain)) wasPrinted.add(path);
       expect(says(page), `${tab}: ${path} is printed in the forge's words`).toBe(false);
+    }
+    if (tab === 'power') {
+      const spoken = Object.values(words.powers).flatMap((of) => Object.values(/** @type {any} */ (of)));
+      expect(spoken.length).toBeGreaterThan(5);
+      for (const { was, text } of spoken) {
+        expect(plain.lines.some((l) => l === `\u201C${was}\u201D`), `the forge's own row: ${was}`).toBe(true);
+        expect(page.lines.some((l) => l === `\u201C${text}\u201D`), `the row written for: ${was}`).toBe(true);
+        expect(page.lines.some((l) => l === `\u201C${was}\u201D`), `printed in the forge's words: ${was}`).toBe(false);
+      }
     }
     const had = new Set(plain.lines);
     expect(page.lines.filter((l) => !had.has(l) && !l.includes('Told')), `${tab}: a line that is neither the forge's nor written`).toEqual([]);

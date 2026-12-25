@@ -3,7 +3,8 @@
  *
  *   node scripts/sample-words.mjs            reads each sample's record, works out `needs` for every text of its words file and writes it back
  *   node scripts/sample-words.mjs --check    writes nothing; exit 1 where a file is not what this script gives, or the guard finds a fault
- *   node scripts/sample-words.mjs --fields cnocby   lists the fields that may carry a text, each with its cap and the forge's own words, as JSON entries
+ *   node scripts/sample-words.mjs --fields cnocby   lists the fields that may carry a text, each with its cap and the forge's own words, as JSON entries;
+ *                                            after them the lines the powers say, each with who speaks and of whom, for the file's part `powers`
  *
  * THE RECORD IS THE TRUTH: src/data/samples/<name>.record.json, written by scripts/sample-records.mjs. After a change of the forge, that script first.
  *
@@ -30,7 +31,7 @@ import { goodNamePrinted } from '../src/domain/display/goodNamesPrinted.js';
 import { ownNameLabel } from '../src/domain/display/powerOwnName.js';
 import { crisisNamePrinted } from '../src/domain/display/crisisNamePrinted.js';
 import { readRecord, slugOf } from './sample-records.mjs';
-import { capFor, emptyFile, faultsOf, figuresIn, rewrittenPaths } from '../tests/helpers/sampleWordsGuard.js';
+import { capFor, emptyFile, faultsOf, figuresIn, rewrittenPaths, saidRowsOf, SAYS_WORDS } from '../tests/helpers/sampleWordsGuard.js';
 
 await loadGenerationLawPayloads(); // the create boundary's async edge, before the first birth, as the store's lane awaits it
 
@@ -105,8 +106,8 @@ export function namedThings(record) {
   return out;
 }
 
-/** What one text needs, in the order the things stand in the settlement. @param {any} record @param {{ text: string, path?: string }} said @returns {string[]} */
-export function needsOf(record, { text, path }) {
+/** What one text needs, in the order the things stand in the settlement. @param {any} record @param {{ text: string, path?: string, powers?: string[] }} said @returns {string[]} */
+export function needsOf(record, { text, path, powers = [] }) {
   const said = flat(text);
   // the settlement's own name says nothing of its houses: "Black Crag" is no black market
   const spoken = record.name ? said.replaceAll(flat(record.name), '.') : said;
@@ -123,6 +124,7 @@ export function needsOf(record, { text, path }) {
   for (const t of list(record.relationships)) if (people.has(t.npc1Name) && people.has(t.npc2Name)) wanted.add(`tie:${t.npc1Name} and ${t.npc2Name}, ${t.typeName ?? t.type}`);
   const row = path ? rowOf(record, path) : null;
   if (row) wanted.add(row);
+  for (const name of powers) wanted.add(`power:${name}`);
   return [...thingsOf(record)].filter((thing) => wanted.has(thing));
 }
 
@@ -149,7 +151,10 @@ function main() {
     if (!sample) { console.error(`which one: ${EVERY_SAMPLE.map(slugOf).join(', ')}`); process.exit(2); }
     const record = readRecord(sample);
     if (!record) { console.error('it has no record yet: node scripts/sample-records.mjs'); process.exit(2); }
-    process.stdout.write(asText([...rewrittenPaths(record)].map((path) => ({ path, was: textAt(record, path)?.text, holds: capFor(record, path) }))));
+    process.stdout.write(asText([
+      ...[...rewrittenPaths(record)].map((path) => ({ path, was: textAt(record, path)?.text, holds: capFor(record, path) })),
+      ...saidRowsOf(record).map(({ speaker, of, was }) => ({ speaker, of, was, holds: `${SAYS_WORDS.join(' to ')} words` })),
+    ]));
     return;
   }
   const check = flag === '--check';

@@ -4,8 +4,9 @@
  * `src/data/samples/<name>.words.json` holds what was written by hand for the settlement "Visit <name>" opens:
  *   words            [{ path, was, text }]: `path` the field's place in the record, dotted; `was` the forge's own text there
  *   thesis, notes, dailyLife, identityMarkers, frictionPoints, connectionsMap, dmCompass: in the shapes the narration service returns
- *   powers           ROOM KEPT, empty until a page reads it: { <the power that speaks>: { <the power spoken of>: { <cell>: text } } }, each named as the
- *                    line's own `from` names it (speaker, of, cell; where `of` is null, "rest")
+ *   powers           { <the power that speaks>: { <whom it speaks of>: { was, text } } }: a power by its name in the record, itself as "self", the settlement
+ *                    as "place"; `was` the row's own text (domain/display/powerSays.js). The rows are chosen as a page prints them, so there each text is held
+ *                    against its row (domain/display/writtenWords.js :: saysAsWritten); here only the things it needs are asked for
  *   needs            { <text's own key>: [<thing>, ...] }: the things of the settlement each text speaks of, written by scripts/sample-words.mjs
  *
  * A VISITOR'S SETTLEMENT IS THEIRS TO CHANGE, so a text is laid on only while it is still true of what stands: its `was` is letter for letter
@@ -52,7 +53,7 @@ function entryOf(entry) {
 
 /**
  * Every text of a words file, by its own key: the key its `needs` stand under.
- * @param {any} words @returns {{ key: string, text: string, path?: string }[]}
+ * @param {any} words @returns {{ key: string, text: string, path?: string, powers?: string[] }[]} `powers`: who speaks and who is spoken of, by name
  */
 export function textsOf(words) {
   const file = isObject(words) ? words : {};
@@ -70,6 +71,8 @@ export function textsOf(words) {
     ...rows('dmCompass.hooks', compass.hooks),
     ...rows('dmCompass.redFlags', compass.redFlags),
     { key: 'dmCompass.twist', text: said(compass.twist) },
+    ...Object.entries(isObject(file.powers) ? file.powers : {}).flatMap(([speaker, rows]) => Object.entries(isObject(rows) ? rows : {})
+      .map(([of, row]) => ({ key: `powers.${speaker}.${of}`, text: said(row?.text), powers: ['self', 'place'].includes(of) ? [speaker] : [speaker, of] }))),
   ].filter(({ text }) => isText(text));
 }
 
@@ -155,8 +158,9 @@ function twinsOf(record, path) {
 /**
  * What of a words file is still true of a settlement: the places where a text stands instead of the forge's own, and the parts beside
  * them by the names the pages read (`thesis`, `narrativeNotes`, `identityMarkers`, `frictionPoints`, `connectionsMap`, `dmCompass`, and
- * the hours as `narratedDay`), only those that hold something. Null where nothing is left.
- * @param {any} record @param {any} words @returns {{ places: { path: string, text: string }[], parts: Record<string, any> } | null}
+ * the hours as `narratedDay`), only those that hold something; and `says`, what is written for the powers' lines. Null where nothing is left.
+ * @param {any} record @param {any} words
+ * @returns {{ places: { path: string, text: string }[], parts: Record<string, any>, says: import('../domain/display/writtenWords.js').WrittenSays | null } | null}
  */
 export function standingWords(record, words) {
   if (!record || typeof record !== 'object' || !hasSampleWords(words)) return null;
@@ -184,13 +188,16 @@ export function standingWords(record, words) {
     connectionsMap: rows('connectionsMap', words.connectionsMap),
     dmCompass: compass.hooks.length || compass.redFlags.length || compass.twist ? compass : '',
   }).filter(([, part]) => Object.keys(part).length > 0));
-  return places.length || Object.keys(parts).length ? { places, parts } : null;
+  const says = Object.fromEntries(Object.entries(isObject(words.powers) ? words.powers : {}).map(([speaker, of]) => [speaker, under(`powers.${speaker}`, of)]).filter(([, of]) => Object.keys(of).length > 0));
+  const saysAny = Object.keys(says).length > 0;
+  return places.length || Object.keys(parts).length || saysAny ? { places, parts, says: saysAny ? says : null } : null;
 }
 
 /**
  * The narrated copy: the whole record again with everything that is still true of it laid on, as the narration service would hand it
  * back. For the home page's fixture, the script and the tests; the dossier's pages keep the record itself and read the texts beside it
- * (domain/display/writtenWords.js), so that no rule is ever handed this copy. Null where nothing is left to lay on.
+ * (domain/display/writtenWords.js), so that no rule is ever handed this copy. The powers' lines stand in no field, so the copy holds none of theirs.
+ * Null where nothing is left to lay on.
  * @param {any} record @param {any} words @returns {any}
  */
 export function narratedSample(record, words) {

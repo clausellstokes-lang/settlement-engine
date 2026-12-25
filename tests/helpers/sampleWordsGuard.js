@@ -15,6 +15,10 @@ import {
 } from '../../supabase/functions/generate-narrative/prompts.ts';
 import { collectFullCanon, scanProseForInvention } from '../../supabase/functions/generate-narrative/inventionSignal.ts';
 import { textAt, textsOf } from '../../src/lib/sampleWords.js';
+import { saysOf } from '../../src/lib/powerSaysRead.js';
+import { spokenOf } from '../../src/domain/display/writtenWords.js';
+import { mayBeSaidIn } from '../../src/domain/display/powerSaysNeeds.js';
+import { POWER_LINES } from '../../src/data/powerSays/index.js';
 
 /** The service's own caps, in signs: a short field and a prose field. */
 export const SHORT_CAP = 280;
@@ -172,10 +176,13 @@ function namesSpoken(/** @type {string} */ text, /** @type {any} */ standing) {
     .map(({ word }) => bare(word)));
 }
 
+/** The plain words of the site's own spoken lines: "Somebody's" opens a sentence there and names nobody. */
+const SPOKEN = new Set([...JSON.stringify(POWER_LINES).matchAll(WORD)].map(([word]) => word).filter((word) => !/^\p{Lu}/u.test(word)).map(bare));
+
 /** @param {string} text @param {any} standing @returns {string[]} What the text says that stands nowhere in the record. */
 function invented(text, standing) {
   const words = capitals(text)
-    .filter(({ word, opens, owns }) => (!opens || (owns && !standing.small.has(bare(word)))) && !standing.names.has(bare(word)))
+    .filter(({ word, opens, owns }) => (!opens || (owns && !standing.small.has(bare(word)) && !SPOKEN.has(bare(word)))) && !standing.names.has(bare(word)))
     .map(({ word }) => `the name "${word}" stands nowhere in the record`);
   const figures = [...figuresIn(text)].filter((f) => !standing.figures.has(f))
     .map((f) => `the figure ${f} stands nowhere in the record`);
@@ -191,6 +198,38 @@ function setWrong(text) {
     /!/.test(text) && 'an exclamation mark',
     /['"]/.test(text) && 'a straight quote',
   ].filter(Boolean).map((what) => `it holds ${what}`);
+}
+
+/** How many words a power says of one, at the fewest and the most: a line or two, as the site's own. */
+export const SAYS_WORDS = Object.freeze([4, 40]);
+
+/** The rows of the powers of a record, each with who speaks and whom of, as a words file names them. @param {any} record @returns {{ speaker: string, of: string, was: string, kind: string, ofKind: string | null }[]} */
+export const saidRowsOf = (record) => [...saysOf(record)].flatMap(([speaker, rows]) => rows
+  .map((row) => ({ speaker, of: spokenOf(row), was: row.text, kind: row.from[0].speaker, ofKind: row.from[0].of })));
+
+/** The faults of what is written for the powers' lines, but for the names and the figures, which every text answers for alike. @param {any} record @param {any} powers @returns {string[]} */
+function saysWrong(record, powers) {
+  if (!powers || typeof powers !== 'object' || Array.isArray(powers)) return ['powers: not a table of who speaks'];
+  if (!Object.keys(powers).length) return [];
+  const rows = saidRowsOf(record);
+  const mayBeSaid = mayBeSaidIn(record, ['thorp', 'thorpe', 'hamlet', 'village'].includes(record.tier));
+  return Object.entries(powers).flatMap(([speaker, said]) => {
+    if (!rows.some((row) => row.speaker === speaker)) return [`powers.${speaker}: no such power speaks here`];
+    return Object.entries(said ?? {}).flatMap(([of, entry]) => {
+      const { was, text, ...rest } = entry ?? {};
+      const row = rows.find((r) => r.speaker === speaker && r.of === of);
+      if (!row) return [`powers.${speaker}.${of}: it says nothing of that`];
+      const count = typeof text === 'string' ? text.split(/\s+/).filter(Boolean).length : 0;
+      return [
+        Object.keys(rest).length && `an entry holds was and text alone, not ${Object.keys(rest).join(', ')}`,
+        was !== row.was && '`was` is not, letter for letter, what the row says',
+        !count && 'no text',
+        count > 0 && (count < SAYS_WORDS[0] || count > SAYS_WORDS[1]) && `${count} words, and a power says ${SAYS_WORDS.join(' to ')}`,
+        count > 0 && /[\u201c\u201d]/.test(text) && 'it holds a quotation mark, and the page sets those itself',
+        count > 0 && !mayBeSaid(row.kind, row.ofKind, text) && 'it names streets, or the door, the step, the roof, the bell, the altar or the floor of a house of worship, and there are none here',
+      ].filter(Boolean).map((fault) => `powers.${speaker}.${of}: ${fault}`);
+    });
+  });
 }
 
 /** The parts of a words file, in their order. */
@@ -225,8 +264,7 @@ export function faultsOf(record, file) {
   for (const key of Object.keys(file)) if (!PARTS.includes(key)) faults.push(`${key}: no such part of a words file`);
   for (const key of PARTS) if (!Object.hasOwn(file, key)) faults.push(`${key}: the part is missing`);
   if (!Array.isArray(file.words)) return [...faults, 'words: not a list'];
-  // room for what one power says of another; until a page reads it, what stood there would be read by nobody
-  if (JSON.stringify(file.powers) !== '{}') faults.push('powers: no page reads this part yet, so it stays empty');
+  faults.push(...saysWrong(record, file.powers));
   for (const entry of file.words) {
     const { path, was, text, ...rest } = entry;
     const say = (/** @type {string} */ fault) => faults.push(`${path}: ${fault}`);

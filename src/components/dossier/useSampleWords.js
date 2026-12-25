@@ -18,7 +18,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import { askForWords, isWritten, wordsHere } from '../../lib/sampleWordsLoad.js';
 import { birthOf, sampleOf, sharedSampleOf } from '../../lib/sampleVisit.js';
 import { standingWords } from '../../lib/sampleWords.js';
-import { withWritten } from '../../domain/display/writtenWords.js';
+import { withWritten, withWrittenSays } from '../../domain/display/writtenWords.js';
 
 /** How long a page waits for the words before it stands without them. */
 export const WORDS_WAIT_MS = 700;
@@ -73,7 +73,8 @@ export function useSampleWords(settlement, page) {
   const pair = useMemo(() => (stands ? { narrated, choose: setNarrated } : null), [stands, narrated, setNarrated]);
   const tell = useCallback((/** @type {any} */ record, /** @type {any} */ shown = record) => {
     const laid = on && record ? standingWords(record, words) : null;
-    return laid?.places.length ? withWritten(shown, laid.places) : shown;
+    const told = laid?.places.length ? withWritten(shown, laid.places) : shown;
+    return laid?.says ? withWrittenSays(told, laid.says) : told; // the page Power and its search read these (new/tabs/power/PowerSays.jsx)
   }, [on, words]);
   return { waiting, pair, parts: on ? standing.parts : null, tell };
 }

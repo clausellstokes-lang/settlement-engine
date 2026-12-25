@@ -13,6 +13,7 @@ import { test, expect } from '@playwright/test';
 import { SAMPLE_SETTLEMENTS } from '../src/data/sampleSettlements.js';
 import { forgeSample } from '../scripts/sample-words.mjs';
 import { wordsOfMine } from '../tests/helpers/sampleWordsOfMine.js';
+import { saidRowsOf } from '../tests/helpers/sampleWordsGuard.js';
 import { savedAs } from '../tests/helpers/sampleSaved.js';
 import { writeShareVeil } from '../src/domain/display/galleryVeil.js';
 import { CONFIGURED_URL } from '../playwright.config.js';
@@ -20,6 +21,8 @@ import { prepare, settle } from './support/pageProof.js';
 
 const TOWN = forgeSample(SAMPLE_SETTLEMENTS[0]);
 const WORDS = wordsOfMine(TOWN);
+const [FIRST_ROW] = saidRowsOf(TOWN);
+const SAID = WORDS.powers[FIRST_ROW.speaker].self.text;
 const TOLD = 'Smoke comes first, then the roofs.';
 const FORGED = TOWN.arrivalScene.slice(0, 60);
 const DESK = { width: 1440, height: 900 };
@@ -124,6 +127,16 @@ for (const viewport of [DESK, { width: 820, height: 1180 }, PHONE]) {
     await expect(page.locator('#sf-panel-npcs')).not.toContainText('Nothing else will do.');
     await word(page, 'Narrated').click();
     await expect(page.locator('#sf-panel-npcs')).toContainText('Nothing else will do.');
+    // what the powers say, on the page Power and in the search
+    await openTab(page, 'Systems', 'power');
+    await expect(page.locator('#sf-panel-power')).toContainText(SAID);
+    await page.getByText(SAID).first().scrollIntoViewIfNeeded();
+    await picture(page, 'power');
+    await word(page, 'Simulated').click();
+    await expect(page.locator('#sf-panel-power')).toContainText(FIRST_ROW.was.replaceAll("'", '\u2019'));
+    await expect(page.locator('#sf-panel-power')).not.toContainText(SAID);
+    await word(page, 'Narrated').click();
+    await expect(page.locator('#sf-panel-power')).toContainText(SAID);
     await openTab(page, 'World', 'daily_life');
     await expect(page.locator('#sf-panel-daily_life')).toContainText('One lamp burns longer than the rest.');
     await openTab(page, 'Summary', 'dm_compass');

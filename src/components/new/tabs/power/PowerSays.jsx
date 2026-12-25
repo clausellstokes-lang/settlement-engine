@@ -9,6 +9,7 @@
 import { useContext, useEffect, useState } from 'react';
 import { VoicesAudienceContext } from '../../../primitives/CardVoice.jsx';
 import { loadPowerSays, powerSaysReady, saysLabelOf } from '../../../../lib/powerSays.js';
+import { saysAsWritten } from '../../../../domain/display/writtenWords.js'; // SAMPLE WORDS: a text written for a row of a sample stands in its place
 
 /** The heading over the rows. */
 export const SAYS_HEAD = 'What they say';
@@ -42,9 +43,11 @@ export function usePowerSays(settlement, name) {
   const { of, closed } = useSaysOf();
   if (closed) return NOTHING_SAID;
   if (!of) return ON_ITS_WAY;
-  const rows = of(settlement).get(name) || [];
+  const rows = saysAsWritten(settlement, name, of(settlement).get(name) || []);
   return rows.length ? { stands: true, rows } : NOTHING_SAID;
 }
+/** Every power's rows as this record's page prints them, for its search. @param {any} settlement @param {import('../../../../lib/powerSays.js').SaysOf | null} of */
+export const saysPrinted = (settlement, of) => of && new Map([...of(settlement)].map(([name, rows]) => [name, saysAsWritten(settlement, name, rows)]));
 const NOTHING_SAID = Object.freeze({ stands: false, rows: /** @type {any[]} */ ([]) });
 const ON_ITS_WAY = Object.freeze({ stands: true, rows: /** @type {any[]} */ ([]) });
 

@@ -16,8 +16,8 @@ import { hasSampleWords, narratedSample, standingWords, textAt, textsOf, thingsO
 import { applyUserEdit } from '../../src/domain/userEdits.js';
 import { faultsOfFile, fileOf, forgeSample, needsOf, slugOf, withNeeds, namedThings } from '../../scripts/sample-words.mjs';
 import { readRecord } from '../../scripts/sample-records.mjs';
-import { capFor, dailyLifeKeys, emptyFile, faultsOf, figuresIn, noteKeys, PARTS, rewrittenPaths } from '../helpers/sampleWordsGuard.js';
-import { wordsOfMine } from '../helpers/sampleWordsOfMine.js';
+import { capFor, dailyLifeKeys, emptyFile, faultsOf, figuresIn, noteKeys, PARTS, rewrittenPaths, saidRowsOf } from '../helpers/sampleWordsGuard.js';
+import { powersSaying, wordsOfMine } from '../helpers/sampleWordsOfMine.js';
 
 const CNOCBY = SAMPLE_SETTLEMENTS[0];
 const read = (/** @type {any} */ sample) => JSON.parse(readFileSync(fileOf(sample), 'utf8'));
@@ -109,11 +109,25 @@ describe('the guard refuses', () => {
     ['a fourth hook', () => file({ dmCompass: { hooks: ['a', 'b', 'c', 'd'], redFlags: [], twist: '' } }), /dmCompass: not as the narration service writes it/],
     ['a hook past its cap', () => file({ dmCompass: { hooks: ['so '.repeat(100)], redFlags: [], twist: '' } }), /dmCompass\.hooks\.0: 300 signs/],
     ['a part the service does not write', () => ({ ...emptyFile(), rumours: [] }), /rumours: no such part/],
-    ['a text in the room kept for the powers, which no page reads yet', () => ({ ...emptyFile(), powers: { elders: { military: { calm: 'They count us.' } } } }), /powers: no page reads this part yet/],
+    ['a power that is none here', () => file({ powers: { Wizards: { self: { was: 'x', text: 'We are not from round here.' } } } }), /powers\.Wizards: no such power speaks here/],
+    ['a line of a power about one that is not here', () => file({ powers: { [row().speaker]: { Wizards: { was: 'x', text: 'They are not from round here.' } } } }), /\.Wizards: it says nothing of that/],
+    ['a power\'s line whose `was` is one letter away from the row', () => spoken('We count for little here.', { was: `${row().was} ` }), /self: `was` is not, letter for letter/],
+    ['a power\'s line with more in it than its two texts', () => spoken('We count for little here.', { cell: 'self' }), /an entry holds was and text alone, not cell/],
+    ['a power\'s line of three words', () => spoken('We are here.'), /self: 3 words, and a power says 4 to 40/],
+    ['a power\'s line of forty-one words', () => spoken('so '.repeat(41)), /self: 41 words/],
+    ['a power\'s line without a word', () => spoken(' '), /self: no text/],
+    ['a power\'s line with its own quotation marks', () => spoken('\u201cWe count for little here.\u201d'), /self: it holds a quotation mark/],
+    ['a power\'s line that names somebody nobody knows', () => spoken('We owe it all to old Ferrick.'), /self: .*"Ferrick"/],
+    ['a figure in a power\'s line', () => spoken('There are 7,431 of us here.'), /self: the figure 7431/],
+    ['a long dash in a power\'s line', () => spoken('We wait here \u2014 as we always have.'), /self: it holds a long dash/],
+    ['the streets of a place that has none', () => spoken('We sweep the streets before anyone wakes.'), /self: it names streets/],
     ['a `needs` made by hand', () => ({ ...file({ thesis: 'Cnocby waits.' }), needs: { thesis: [] } }), /needs: not what scripts\/sample-words\.mjs gives/],
     ['a missing `needs`', () => ({ ...file({ thesis: 'Cnocby waits.' }), needs: {} }), /needs: not what/],
   ];
   const said = () => curly(cnocby.pressureSentence);
+  const row = () => saidRowsOf(cnocby)[0];
+  /** The first power's line of itself. @param {string} text @param {any} [more] */
+  const spoken = (text, more = {}) => file({ powers: { [row().speaker]: { self: { was: row().was, text, ...more } } } });
   it.each(refused)('%s', (_, words, fault) => expect(faultsOfFile(cnocby, words()).join('\n')).toMatch(fault));
 
   it('a figure of the forge\'s text left out', () => {
@@ -124,6 +138,35 @@ describe('the guard refuses', () => {
   it('and takes a figure of the record in either form', () => {
     expect([...figuresIn('eighty-two people, 82 beds, one road, two hundred and six sheep')]).toEqual([82, 206]);
     expect(faultsOfFile(cnocby, file({ thesis: 'Eighty-two people live here.' }))).toEqual([]);
+  });
+});
+
+describe('what the powers say', () => {
+  it('each power has a line of itself, one of the settlement and one of every other power, and the site\'s own lines have no fault', () => {
+    for (const record of forged.values()) {
+      const names = record.powerStructure.factions.map((/** @type {any} */ f) => f.faction);
+      const rows = saidRowsOf(record);
+      for (const name of names) expect(rows.filter((r) => r.speaker === name).map((r) => r.of).sort()).toEqual(['self', 'place', ...names.filter((/** @type {string} */ n) => n !== name)].sort());
+      expect(faultsOfFile(record, withNeeds(record, { ...emptyFile(), powers: powersSaying(record, ({ was }) => curly(was)) }))).toEqual([]);
+    }
+  });
+
+  it('a text of theirs needs who speaks and who is spoken of, beside what it names', () => {
+    const [first, second] = cnocby.powerStructure.factions.map((/** @type {any} */ f) => f.faction);
+    const { needs } = file({ powers: { [first]: { self: { was: '', text: 'We sent the mill our thanks.' }, [second]: { was: '', text: 'They never sent us theirs.' } } } });
+    expect(needs[`powers.${first}.self`]).toEqual(expect.arrayContaining([`power:${first}`, 'institution:Mill']));
+    expect(needs[`powers.${first}.${second}`]).toEqual(expect.arrayContaining([`power:${first}`, `power:${second}`]));
+  });
+
+  it('a power gone takes with it what it says and what is said of it, and the others keep theirs', () => {
+    const all = file({ powers: powersSaying(cnocby, (_, n) => `We say this, whoever asks us, number ${'x'.repeat(n + 1)}.`) });
+    const [first, ...others] = cnocby.powerStructure.factions.map((/** @type {any} */ f) => f.faction);
+    expect(standingWords(cnocby, all)?.says).toEqual(all.powers);
+    const town = clone(cnocby);
+    town.powerStructure.factions.shift();
+    const says = standingWords(town, all)?.says ?? {};
+    expect(Object.keys(says).sort()).toEqual([...others].sort());
+    for (const of of Object.values(says)) expect(Object.keys(of)).not.toContain(first);
   });
 });
 
