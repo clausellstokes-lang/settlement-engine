@@ -5667,7 +5667,8 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no threat",
             "no danger coming",
-            "crisis: any"
+            "crisis: any",
+            "no crisis: unrest"
           ],
           "text": "When trouble comes, {settlement} does not have to raise anyone, because its fighters are already there.",
           "slots": [

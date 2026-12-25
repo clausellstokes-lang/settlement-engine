@@ -3510,7 +3510,7 @@ may not say the contract is failing unless the economic arm supplies that.
 1. `[ledger · colour]` {settlement} keeps a standing force, people whose job is to defend the town and who answer for it.
 2. `[street · garrison]` {settlement}'s soldiers serve all year round. The town relies on them and grumbles about them.
 3. `[visitor · gate · no crisis: under_siege]` Everyone who comes through {settlement}'s gate is counted there by a soldier whose job it is, and counted again on the way out.
-4. `[counterforce · no threat · no danger coming · crisis: any]` When trouble comes, {settlement} does not have to raise anyone, because its fighters are already there.
+4. `[counterforce · no threat · no danger coming · crisis: any · no crisis: unrest]` When trouble comes, {settlement} does not have to raise anyone, because its fighters are already there.
 5. `[threshold · colour]` {settlement}'s standing force can deal with trouble of its own size. For anything bigger, the place needs whatever else it has.
 6. `[unfolding · colour]` The standing force at {settlement} drills, stands its posts and is relieved in turn, day in and day out.
 7. `[visitor · colour]` A visitor at {settlement} can tell its standing force from its other folk at a glance: soldiering is their whole work.

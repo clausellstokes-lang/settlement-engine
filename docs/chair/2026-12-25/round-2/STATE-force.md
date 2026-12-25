@@ -13,7 +13,7 @@ Lane lane/r2-force-2026-12-25, cut at 72c291af. Merged in: lane/slips-defence-20
 - 6: cured in print. facts/worksManned.js asks whether the people there are could man the works; where they could not, the badge reads "Lightly defended" at most and the marks for creatures and war Weak at most. The record is not written and no score moves.
 - 7: cured. The hireling hall is out of the safety lines, the card of military contracts and "for hire". The scores read what they read. Left: a mercenary quarter still asks for a hireling hall before it (spatialData.js), the ladder of the halls, and whom a crisis moves (crisisMoves.js): none of them says that the hall fights.
 - 8: cured. people/linesOfVolunteers.js holds one twin for every line of a paid force, chosen by orderForceOf after the same draw, and asked again at the print, through the card's whole row (cardPlaceShown.js :: cardRowShown). No pay is cut where nobody is paid. One member the list had missed: the guard's own line called a militia underpaid (guardLineUnderTheLaw.js :: wagesOfNobody).
-- 9, 10: cured by marks alone.
+- 9, 10: cured by marks alone. For 10 one mark stands beside the list's: no crisis: unrest, for a revolt or an insurgency is trouble that has come.
 - 11: most of it stood cured by lane/slips-place-2026-12-25; the lines of the safety profile are now written whole for the many, and one that had no row ("Offenders the hall catches") has one. The rows stand in oneHouseOrMany.js, which that lane holds.
 - 12: cured, the one label.
 - 13: cured by the threat's line, and the desk's line gives way in a siege.
@@ -21,7 +21,6 @@ Lane lane/r2-force-2026-12-25, cut at 72c291af. Merged in: lane/slips-defence-20
 ## What is next
 
 Nothing of the list. What is left, and why:
-- 10: "does not have to raise anyone" still prints in a revolt of the bound or an insurgency, for the marks the list gives do not name them. One mark more (no crisis: unrest) would close it.
 - 6: in settled country the mark for creatures still reads high where the people are too few, as RULING G22 has it.
 - 1: a small volatile place with a split rule can still print "stretched but standing", which the list allows.
 - 5: the map keeps its own reader of the one crisis (src/components/map is left alone).

@@ -8,7 +8,7 @@
       "src/domain/display/stateProse/defenseStateProse.js": "3454c9e59e4ca701debb7a36268f063c777f24cc6193655cc0f36cf19b4f6de8",
       "src/domain/display/stateProse/stressorsStateProse.js": "d7285fc93c9530ce6707394c3b18d2df4dbadf1a780797fef3edd9fa6d67e080",
       "src/domain/display/stateProse/warFaithStateProse.js": "e3c17afb8e07d402d4fb8b3a342d9d2c03bc958151b3bb3e0bcbe199eaedeac9",
-      "src/domain/display/stateProse/dossierMounts.js": "66dc430305a530d9ea275c83aec18acd3ba0a7512bc687363369144fbcbed1ad"
+      "src/domain/display/stateProse/dossierMounts.js": "e156c6bb4d8e36ca67270fce42fad9cfb3258a1b379c1c4bc53b220acafed93e"
     },
     "candidateLeaves": {
       "src/domain/display/stateProse/defenseStateProseCandidates.js": "b4833f55274b040dc5627b0eedafe7f98f508cec73ac829ce213adabe8c3e96c",
@@ -5293,6 +5293,7 @@
         "garrison": 1,
         "gate": 1,
         "no crisis: under_siege": 1,
+        "no crisis: unrest": 1,
         "no danger coming": 1,
         "no threat": 1
       },
