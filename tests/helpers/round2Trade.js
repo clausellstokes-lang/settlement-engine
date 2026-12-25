@@ -3,6 +3,7 @@
  * (docs/chair/2026-12-25/round-2/trade.md). Each check reads a settlement as its pages print it and hands back the lines that cannot stand; `null` where
  * the settlement shows nothing the check is about. It names no module of the cure, so it reads an older commit as well.
  */
+import { GOODS_TABLE } from '../../src/data/goodsTable.js';
 import { SUPPLY_GROUNDS } from '../../src/data/supplyRecipes.js';
 import { rowMarkText, rowStoppedBy, stoppingCrisesOf } from '../../src/domain/display/crisisStoppedRow.js';
 import { failedGroundsOf } from '../../src/domain/display/chainStateShown.js';
@@ -11,7 +12,9 @@ import { npcGoalShownOf } from '../../src/domain/display/npcInteriorityRead.js';
 import { outlookItemShown } from '../../src/domain/display/outlookShown.js';
 import { buildPrintProse } from '../../src/domain/display/stateProse/printProse.js';
 import { supplyOfHouse } from '../../src/domain/display/supplyShown.js';
-import { exportsAsPrinted, importsAsPrinted, localProductionAsPrinted, tradeMarkOf } from '../../src/domain/display/tradeListDisplay.js';
+import { exportsAsPrinted, importsAsPrinted, localProductionAsPrinted, tradeListsAsPrinted, tradeMarkOf } from '../../src/domain/display/tradeListDisplay.js';
+import { goodNamePrinted } from '../../src/domain/display/goodNamesPrinted.js';
+import { tradePillWord } from '../../src/domain/display/tradePillWord.js';
 import { hasMarketInstitution } from '../../src/domain/facts/market.js';
 import { groundHeldByMagic } from '../../src/domain/magicReliance.js';
 import { WARE_OF_GOOD, waresBroughtBy, waresOfLabel } from '../../src/domain/supply/goodsTownInputs.js';
@@ -40,8 +43,8 @@ export function pagesOf(s) {
   const vm = /** @type {any} */ (buildViewModel({ settlement: s }));
   const journal = buildJournalPages(vm, { settlement: s }).map((p) => p.markdown).join('\n').replaceAll('\\', '').replaceAll('\u2019', "'");
   const prose = straight(JSON.stringify(buildPrintProse(s)).replace(/\\u2019/g, "'"));
-  const listed = (/** @type {string} */ name) => (new RegExp(`\\*\\*${name}:\\*\\* (.*)`).exec(journal)?.[1] ?? '').split(/, (?![^(]*\))/).filter(Boolean);
-  return { s, eco: s.economicState, journal, prose, incomes: list(vm.economics.incomeSources), exported: listed('Exports'), imported: listed('Imports') };
+  const exported = (/\*\*Exports:\*\* (.*)/.exec(journal)?.[1] ?? '').split(/, (?![^(]*\))/).filter(Boolean);
+  return { s, eco: s.economicState, journal, prose, incomes: list(vm.economics.incomeSources), exported };
 }
 /** @typedef {ReturnType<typeof pagesOf>} Pages */
 
@@ -53,6 +56,8 @@ function groundsOf(s, ware) {
 }
 const FREE = /^(?:Alms|Hospitality|Pilgrim shelter|Poor relief)$/;
 const COSTLY = /War elephants|warhorse|Cavalry horses|Laminar armour|Lorica segmentata|Chariot fittings|cavalry gear|Lead for pipe organs|Gold and silver leaf|Jade and turquoise for ritual|Rare metals and glass vessels|Quicksilver and lead/i;
+/** A good a want names, and the imports that bring it. @type {ReadonlyArray<readonly [RegExp, RegExp]>} */
+const ONE_BY_ONE = Object.freeze([[/\bgrain\b/, /grain|flour|cereal|food|rice|maize|agricultur/], [/\bherbs\b/, /herb|reagent/], [/\btimber\b/, /timber|wood|lumber/], [/\bstone\b/, /stone|marble|masonry/], [/\blivestock\b/, /livestock|cattle|agricultur/], [/\b(?:metals?|iron)\b/, /metal|iron|copper|tin|bronze|steel|raw material/]]);
 /** What a house at work may say, and one that stands still. */
 const AT_WORK = /the work is worse and takes longer|we use instead of|noticing? the difference|We make do|load of .* was smaller|let us have some|there is goes to whoever|It's all late|Some of the work can't|Half-finished work|behind on everything|sent some|every time there's any|does come in isn't|Hardly any, and/;
 const AT_A_STAND = /^(?:Nobody here gets paid till|Still no |I've got nothing to work with|Out of |We've kept everybody on|We still pay the hands|We all went home early)/;
@@ -103,8 +108,11 @@ export const CHECKS = Object.freeze({
   },
   '11 costly goods in a small or a poor place': ({ s, eco }) => (['city', 'metropolis'].includes(s.tier) || (s.tier === 'town' && ['Prosperous', 'Wealthy'].includes(eco.prosperity)) ? null : list(eco.primaryImports).map(nameOf).filter((x) => COSTLY.test(x))),
   '12 a room that is dearer for the food': ({ s }) => {
-    const rooms = Object.values(s.availableServices ?? {}).flatMap(list).filter((row) => /^(?:Lodging \(rooms to let\)|Accommodation)$/.test(nameOf(row)) && row.price);
-    return rooms.length ? rooms.filter((row) => /food/i.test(JSON.stringify(row.why ?? ''))).map((row) => `${nameOf(row)}: ${JSON.stringify(row.why)}`) : null;
+    const rooms = Object.values(s.availableServices ?? {}).flatMap(list).filter((row) => row.price && /^(?:Lodging|Accommodation|Full accommodation|Short accommodation|Private rooms)\b/.test(nameOf(row)));
+    if (!rooms.length) return null;
+    const dearer = (/** @type {any} */ row) => /more|half_more|double|dearest/.test(row.price) && !/less/.test(row.price), inn = rooms.filter((row) => !/rooms to let/.test(row.name)), let_ = rooms.filter((row) => /rooms to let/.test(row.name));
+    return [...rooms.filter((row) => { const ware = String(row.why ?? '').split(':')[1]; return ware && /** @type {any} */ (GOODS_TABLE)[ware]?.food; }).map((row) => `${row.name}: ${row.price}, ${row.why}`),
+      ...(under(s, 'monster_pressure') && let_.some(dearer) && inn.some((row) => /less|^half$/.test(row.price)) ? ['two beds, one dearer and one cheaper'] : [])];
   },
   '13 one ware twice': ({ s }) => {
     const made = localProductionAsPrinted(s).map((x) => x.toLowerCase().replace(/_/g, ' '));
@@ -128,15 +136,15 @@ export const CHECKS = Object.freeze({
     if (!smiths.length || !smiths.every((i) => /^Stopped/.test(straight(supplyOfHouse(s, i.name)?.words)))) return null;
     return list(s.npcs).filter((n) => /smith/i.test(String(n.title ?? n.role))).map((n) => straight(n.presentation?.impression)).filter((text) => HANDS_BUSY.test(text));
   },
-  '16 a supplier of what is not brought in': ({ s, eco }) => {
-    const wants = list(s.npcs).map((n) => straight(/** @type {any} */ (npcGoalShownOf(s, n))?.goal?.short)).map((text) => /Find a second supplier of (.+?), so one lost cart/.exec(text)?.[1]).filter(Boolean);
+  '16 a supplier of what is not brought in (births)': ({ s, eco }) => {
+    const wants = list(s.npcs).map((n) => straight(/** @type {any} */ (npcGoalShownOf(s, n))?.goal?.short)).map((text) => /Find a second supplier of (.+?), so one lost cart/.exec(text)?.[1] ?? '').filter((goods) => / and /.test(goods));
     if (!wants.length) return null;
     const lines = list(eco.primaryImports).map((x) => nameOf(x).toLowerCase()).join('|');
-    return wants.flatMap((goods) => (/ and /.test(String(goods)) && /\bgrain\b/.test(String(goods)) && !/grain|flour|food|rice|maize/.test(lines) ? [String(goods)] : []));
+    return wants.filter((goods) => ONE_BY_ONE.some(([word, brings]) => word.test(goods) && !brings.test(lines)));
   },
-  '17 a ware that comes in, and a house without it': ({ s, eco, imported }) => {
+  '17 a ware that comes in, and a house without it': ({ s, eco, journal }) => {
     const lacking = new Set(list(eco.supplyMarks).filter((m) => m.state === 'short' || m.state === 'stopped').flatMap((m) => list(m.wares)));
-    const lines = imported.filter((x) => !/luxury|exotic/i.test(x) && waresBroughtBy(x.replace(/ \(too little comes\)$/, '')).some((w) => lacking.has(w)));
-    return lines.length ? lines.filter((x) => !/\(too little comes\)$/.test(x)) : null;
+    const lines = tradeListsAsPrinted(s, { audience: 'owner' }).imports.filter((x) => !/luxury|exotic/i.test(x) && waresBroughtBy(tradeMarkOf(x).label).some((w) => lacking.has(w)));
+    return lines.length ? lines.map((x) => goodNamePrinted(tradePillWord(x, 'imports'))).filter((word) => word && !journal.includes(`${word} (too little comes)`)) : null;
   },
 });

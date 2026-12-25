@@ -1,10 +1,10 @@
 # Round 2, trade: the state of the lane
 
 Lane: lane/r2-trade-2026-12-25. The list is trade.md beside this file. No pull request, by the order.
-Merged in: lane/r1-wealth-2026-12-25 (the incomes are reckoned again on the finished record there). lane/slips-economy-2026-12-25 stands in the tree this lane was cut from.
+Merged in: lane/r1-wealth-2026-12-25 (the incomes are reckoned again on the finished record there), lane/slips-economy-2026-12-25 with its third round, and lane/join-7-2026-12-25 at 14e1cbe85d.
 
 ## What stands
-All seventeen classes have a first cure in the code. The sweeps are being written, and the older tests of the touched files are being read against the start commit.
+All seventeen classes have a cure in the code, and each has a sweep that is red on the start commit and green here: tests/domain/coherence/round2TradeBirths.test.js, round2TradeCrises.test.js and round2TradeChanged.test.js, with what each class asks in tests/helpers/round2Trade.js. The rules of the shares, of the income lines and of a source that is gone stand in round2TradeIncomes.test.js and round2TradeGoods.test.js. The older tests of the touched files are being read against the start commit.
 
 1. An income whose trade has stopped. Cured: src/domain/display/incomesToday.js. The share is read by the one reading that prints the mark (economicsCrisisMarks.js). Stopped is nothing today; short, scarce or curtailed keeps a part; what is lost is shared out among the others. The stored shares do not move, so crime, powers, prosperity, prices and the treasury do not either. A place with no mark gets its own list back. A crisis that is lifted leaves nothing behind.
 2. Goods sold from a source that is spent or failed. Cured: src/domain/supply/sourceGone.js, asked by tradeListDisplay.js for the exports and for what is made here.
@@ -49,7 +49,8 @@ All seventeen classes have a first cure in the code. The sweeps are being writte
 - src/domain/voices, src/data/voices/saidLines.js: r1-voices. goals.js: r1-ties. linesThatFit.js, titleSecretsPresentations.js, linesSaidBefore.js: slips-people.
 
 ## What is next
-The sweeps round2Trade*.test.js, the older tests, the later commits of r1-wealth and slips-economy, lane/join-7-2026-12-25, then the proof.
+The older tests of the touched files, lane/join-7-2026-12-25 if it moves again, then the proof.
+A keeper's way of dealing and a want are dealt at a birth. After a change they are asked again by r2-after; what they presume is declared here (TITLE_LINE_DECLARATIONS, goodsOfNeedBroughtIn).
 
 ## How to run the proof
 npx vitest run tests/domain/coherence tests/domain/townEdit
