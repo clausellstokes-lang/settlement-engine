@@ -34,7 +34,7 @@ export function goodsNeeding(house, settlement) {
 /** The Defence page's groups of forces (`deriveArmedForces`), each with the head that page prints over it. */
 const DEFENCE_KINDS = Object.freeze(/** @type {const} */ ([
   ['fortifications', 'Fortifications'],
-  ['standing', 'Standing forces'],
+  ['standing', 'Local forces'],
   ['contracted', 'Contracted forces'],
   ['charter', 'Monster response'],
   ['arcane', 'Arcane defence'],

@@ -16,7 +16,7 @@ export const LINES_SAID_ANEW = Object.freeze(/** @type {Array<[string, string]>}
   ['Ordinary residents trusted with the common business; they rule for no lord, guild or temple.', 'Ordinary residents trusted with the common business, whatever their trade.'],
   // "the last word", beside a stronger power; "hereditary", beside a member who came by road (148, 201, 265, 266)
   ['Hereditary landowners; the land, the rents and the last word are all theirs.', 'The people who hold land here also hold the seat; land and rents come before other business.'],
-  ['Noble families with hereditary land rights and traditional privileges; active in local politics.', 'Noble families with land and old privileges; active in local politics.'], // and on, by its own row below
+  ['Noble families with hereditary land rights and traditional privileges; active in local politics.', 'Noble families with land and old privileges, and those who live by their favour; active in local politics.'],
   // the families of a power that others belong to for the house they keep, and a council of the oldest with young members (round 1, people 8 and 12)
   ['The oldest heads of the place decide things together', 'The heads of the old households decide things together'],
   ['Noble families with land and old privileges; active in local politics.', 'Noble families with land and old privileges, and those who live by their favour; active in local politics.'],
@@ -47,6 +47,10 @@ export const LINES_SAID_ANEW = Object.freeze(/** @type {Array<[string, string]>}
   ['Heads the casters in quiet times, when their place is secure and their spells are wanted.', 'Heads the casters, whose place is secure and whose spells are wanted.'],
   ['Heads the casters, whose spells are in demand in quiet times but whose word counts for little beyond them.', 'Heads the casters, whose spells are in demand but whose word counts for little beyond them.'],
   ['Leads a squad on routine work in quiet times.', 'Leads a squad on routine work.'],
+  // SLIPS defence (164, 186, 208): a commander's limits beside a danger on its way; a crew "never caught" beside real arrests
+  ['Has to argue for every extra hand while nothing threatens, though the place could afford it.', 'Has to argue for every extra hand, though the place could afford it.'],
+  ['Finds it hard to argue for paying hired companies when nothing threatens.', 'Finds it hard to argue for paying hired companies.'],
+  ['A crew that is never caught makes some people curious.', 'A crew that is seldom caught makes some people curious.'],
   ['Nothing is done here until the rest of the council agrees.', 'Nothing large is done here until enough of the council agrees.'],
   ['Has no paid hands, so nothing is done unless the neighbours are willing.', 'Has few paid hands, so nothing large is done unless the neighbours are willing.'],
   ['Has no paid hands to make its word stick, and must win people back one household at a time.', 'Has few paid hands to make its word stick, and must win people back one household at a time.'],
@@ -77,7 +81,7 @@ export const NAMED_LINES_SAID_ANEW = Object.freeze(/** @type {Array<[RegExp, str
   [/\bWith no single master here, getting anything done means\b/, 'Getting anything done here means'],
 ]));
 
-const HINT = /fight over the seat|oldest heads of the place|Hereditary great families|(?:N|G|n|M|L)[a-z ]*families? (?:with|whose|who act)|rule for no lord|last word are all|hereditary land rights|land for generations|protection operation tolerated|hall's offices|under arms|quiet (?:season|times)|(?:ordinary year|no crisis to call)|rest of the council|no paid hands|but little say|speaks for the place to outsiders|ailing ruler|guard captain is on|has been meeting anyone|Let the rest of|Only the masters of|every quarrel this place|decided who holds power|no single master|They are steady/;
+const HINT = /nothing threatens|is never caught makes|fight over the seat|oldest heads of the place|Hereditary great families|(?:N|G|n|M|L)[a-z ]*families? (?:with|whose|who act)|rule for no lord|last word are all|hereditary land rights|land for generations|protection operation tolerated|hall's offices|under arms|quiet (?:season|times)|(?:ordinary year|no crisis to call)|rest of the council|no paid hands|but little say|speaks for the place to outsiders|ailing ruler|guard captain is on|has been meeting anyone|Let the rest of|Only the masters of|every quarrel this place|decided who holds power|no single master|They are steady/;
 
 /** @template T @param {T} line a stored line, or anything else, which comes back as it is @returns {T} */
 export function lineSaidAnew(line) {

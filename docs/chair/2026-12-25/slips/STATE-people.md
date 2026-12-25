@@ -1,6 +1,6 @@
 # STATE: people, their ties, wants, secrets, hooks and rumours
 
-Lane lane/slips-people-2026-12-25, cut from lane/join-7-2026-12-25 at ccb8a3b1; that lane is merged in at 14e1cbe85. The list is people.md beside this file.
+Lane lane/slips-people-2026-12-25, cut from lane/join-7-2026-12-25 at ccb8a3b1; that lane is merged in at 5a4a0a8f3. The list is people.md beside this file.
 
 ## What stands
 

@@ -63,6 +63,8 @@ export const DESC_PLAIN = Object.freeze([
   ['Master clothiers producing garments from finished cloth. Produces everything from working clothes to livery.', 'Master clothiers, who make finished cloth into everything from working clothes to livery.'],
   ['Meat processing. Strictly regulated.', 'They slaughter animals and sell the meat, under strict rules.'],
   ['Bread production. Guild-regulated prices.', 'They bake the town’s bread, at prices the guild sets.'],
+  // SLIPS (182): the place has nowhere to hold an offender, and this house holds nobody either
+  ['The able-bodied poor receive shelter and food in exchange for compulsory labour: textile work, grinding, construction. It is not called a prison, though it is hard to see the difference. It keeps vagrants off the roads and produces goods, and conditions are deliberately harsh so that nobody stays longer than they must.', 'The able-bodied poor receive shelter and food in exchange for hard work: textiles, grinding, construction. Anyone may leave, though few have anywhere to go. It keeps vagrants off the roads and produces goods, and conditions are deliberately harsh so that nobody stays longer than they must.'],
   ['Regulate quality, prices, and apprenticeships.', 'They regulate quality, prices, and apprenticeships.'],
   ['Armourers, swordsmiths, jewellers. Separate guilds.', 'Armourers, swordsmiths, and jewellers, each with a guild of their own.'],
   ['Silks, spices, precious goods.', 'Where silks, spices, and precious goods are sold.'],

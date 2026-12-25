@@ -159,9 +159,14 @@ test('the lowest window, 1280 by 330: the bookmark\'s list and actions scroll in
     expect([now.spills, now.past], `${where}: nothing runs out of the box, nor the box out of the window`).toEqual([false, 0]);
     // at the top the box has its least room; risen, it has more, and its list alone may scroll
     if (y === 0) expect([now.scrolls, now.reached], `${where}: positive control: one scroll inside the box, the last action still below`).toEqual([true, false]);
-    const b = await box.locator('.lk-dr__body').boundingBox();
+    // the wheel over the part that scrolls, as a reader's hand turns it: the whole of the box at the top; risen, where the list alone scrolls,
+    // the last action stands in view already (the wheel beside the list would turn the page, and the box would leave with it)
+    const list = box.locator('.lk-sl-list');
+    if (!now.scrolls) expect(now.reached, `${where}: the list alone scrolls, so the last action stands in view`).toBe(true);
+    const b = await (now.scrolls ? box.locator('.lk-dr__body') : list).boundingBox();
     await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
-    await page.mouse.wheel(0, 2000); // the wheel over the box, as a reader's hand turns it
+    await page.mouse.wheel(0, now.scrolls ? 2000 : 60);
+    if (!now.scrolls) await expect.poll(() => list.evaluate((el) => el.scrollTop), `${where}: the list turns under the wheel`).toBeGreaterThan(0);
     await expect.poll(async () => (await look()).reached, `${where}: the last action reached by the box's own scroll`).toBe(true);
     await last.click({ trial: true });
     await box.locator('.lk-dr__body').evaluate((el) => { el.scrollTop = 0; });

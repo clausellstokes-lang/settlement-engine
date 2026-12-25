@@ -195,7 +195,8 @@ describe('item 8 · "candid" and "forthright" yield to the secrets of deceit onl
     expect(card('candid', 'Knows the deed to the mill was forged').personality.dominant).toBe('candid');
   });
   test('the table\'s form: one pattern per temperament, the deceit words of "honest"', () => {
-    expect(String(SECRETS_DENIED_BY_TEMPERAMENT.candid)).toBe(String(SECRETS_DENIED_BY_TEMPERAMENT.honest));
-    expect(String(SECRETS_DENIED_BY_TEMPERAMENT.forthright)).toBe(String(SECRETS_DENIED_BY_TEMPERAMENT.honest));
+    // 2026-12-25 (R1 PEOPLE 5): "honest" refuses the kind of deed that cheats those who pay as well, so its pattern opens with the deceit words of these two
+    expect(SECRETS_DENIED_BY_TEMPERAMENT.forthright.source).toBe(SECRETS_DENIED_BY_TEMPERAMENT.candid.source);
+    expect(SECRETS_DENIED_BY_TEMPERAMENT.honest.source.startsWith(`${SECRETS_DENIED_BY_TEMPERAMENT.candid.source}|`)).toBe(true);
   });
 });

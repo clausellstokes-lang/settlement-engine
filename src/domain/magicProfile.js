@@ -152,8 +152,7 @@ function deriveAvailability(settlement, contributors) {
   // Nobody here works magic, so what there is comes from outside. A record without institutions doesn't say who lives there.
   if (magic !== 'pervasive' && liveInstitutions(settlement).length > 0 && magicPractitioners(settlement).length === 0) {
     contributors.push({ source: 'institutions', effect: 'nobody_practises', reason: 'Nobody here works magic: it has to be brought in.' });
-    const brought = noMoreThan(downBand(AVAILABILITY_BANDS, tmpl.availability, 1), 'limited');
-    return AVAILABILITY_BANDS.indexOf(brought) <= AVAILABILITY_BANDS.indexOf('rare') ? 'rare' : buyable(settlement, brought, contributors);
+    return 'rare'; // SLIPS (144): Defence says that nobody here works magic, so what there is, is hard to come by
   }
   return buyable(settlement, tmpl.availability, contributors);
 }
@@ -277,7 +276,7 @@ function deriveInstitutionalControl(settlement, profiles, contributors) {
 function deriveCost(settlement, contributors, availability = '') {
   const magic = settlement.config?.magicLevel || 'low';
   // What this place has decides before the world's own level does.
-  const here = COST_BY_AVAILABILITY[availability === 'limited' && magic !== 'low' && magic !== 'rare' ? 'moderate' : availability];
+  const here = COST_BY_AVAILABILITY[['limited', 'rare'].includes(availability) && !['low', 'rare', 'none'].includes(magic) ? 'moderate' : availability];
   if (here) {
     contributors.push({ source: 'availability', effect: here.cost, reason: here.reason });
     return here.cost;
@@ -548,29 +547,40 @@ export function magicRoleBands()         { return [...ROLE_BANDS]; }
  * Human-readable summary.
  * @param {MagicSettlement | null | undefined} settlement
  * @param {(role: string, band: string) => string} [bandShown] how a use of magic is said (the Magic page's own reader)
+ * @param {(word: string) => unknown} [religionShown] how the faith's view is said (the Magic page's own reader)
  * @returns {string[]}
  */
-export function summarizeMagic(settlement, bandShown = (_role, band) => band) {
+export function summarizeMagic(settlement, bandShown = (_role, band) => band, religionShown = (word) => word) {
   const m = deriveMagicProfile(settlement);
   if (!m) return [];
   const inUse = (/** @type {'economic' | 'military' | 'medical' | 'infrastructure'} */ role) => capped(bandShown(role, m.roles[role]));
   return [
     `Availability: ${m.availability}.`,
     `Legality: ${m.legality}.`,
-    `Control: ${magicFacetShown('institutionalControl', m.institutionalControl)}.`,
+    `Control: ${magicFacetShown('institutionalControl', controlHeldBy(m))}.`,
     // a settlement that states what its services cost says it there alone
     hasGoodsAccount(settlement) ? `Risk: ${m.risk}.` : `Price: ${magicFacetShown('cost', m.cost)}. Risk: ${m.risk}.`,
-    `Religion: ${magicFacetShown('religiousAcceptance', m.religiousAcceptance)}.`,
+    `Religion: ${capped(String(magicFacetShown('religiousAcceptance', religionShown(m.religiousAcceptance))))}.`,
     `Uses of magic. Economy: ${inUse('economic')}; Defence: ${inUse('military')}; Healing: ${inUse('medical')}; Infrastructure: ${inUse('infrastructure')}.`,
   ];
 }
 
 /** Control, Price and Religion as the page and the print say them (sheet 10, row 1134). The stored words are keys. */
 const FACET_SHOWN = /** @type {Readonly<Record<string, Readonly<Record<string, string>>>>} */ (Object.freeze({
-  institutionalControl: Object.freeze({ guild_controlled: 'Guild', fragmented: 'Divided', unregulated: 'None' }),
+  institutionalControl: Object.freeze({ guild_controlled: 'Guild', fragmented: 'Divided', unregulated: 'None', governed: 'The government' }),
   cost: Object.freeze({ cheap: 'Low', moderate: 'Moderate', costly: 'High', extortionate: 'Extortionate' }),
   religiousAcceptance: Object.freeze({ indifferent: 'Indifferent', wary: 'Wary', hostile: 'Hostile', syncretic: 'Uses it in its rites' }),
 }));
+
+/** The rungs of the law on magic at which somebody makes rules for it. */
+const RULES_ON_MAGIC = Object.freeze(['forbidden', 'restricted', 'regulated']);
+/**
+ * WHO OVERSEES MAGIC, AS PRINTED (SLIPS: 15, 30, 42, 93, 143, 189). A settlement whose law restricts magic has somebody who keeps
+ * that law. Where no institution of magic does, it is the settlement's own government, and "None" is said only where the law
+ * lets magic be. The profile's own word (`unregulated`) stays the key every reader holds.
+ * @param {{ institutionalControl?: unknown, legality?: unknown } | null | undefined} m the magic profile @returns {string}
+ */
+export const controlHeldBy = (m) => (m?.institutionalControl === 'unregulated' && RULES_ON_MAGIC.includes(String(m?.legality)) ? 'governed' : String(m?.institutionalControl ?? ''));
 
 /** @param {string} word @returns {string} */
 const capped = (word) => String(word ?? '').charAt(0).toUpperCase() + String(word ?? '').slice(1);

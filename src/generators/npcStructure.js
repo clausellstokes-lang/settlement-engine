@@ -424,7 +424,7 @@ reg('criminal','contested',
 reg('criminal','stable',
   { tags: CALM_ONLY, position:  'Heads the crew, which works only where those who keep order choose not to look.',
     goal:      'Keep the rackets small and steady, so that the law never takes an interest.',
-    constraint:'A crew that is never caught makes some people curious.' },
+    constraint:'A crew that is seldom caught makes some people curious.' },
   { tags: CALM_ONLY, position:  'Holds a place in a crew that must be careful, since order is well kept.',
     goal:      'Prove to the boss they can be trusted with more, without the law learning their name.',
     constraint:'Cannot show the boss much without being noticed by the law.' }

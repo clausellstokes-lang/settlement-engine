@@ -71,6 +71,7 @@ Tests set to the new truth, each with its reason on the line or here:
 
 - tests/generators/power/claimRungReadsRoster.test.js, claimRungsCommanding.test.js, tests/generators/powerDescClaimLabel.test.js,
   nobleLineNamesTheSeat.test.js, tests/domain/townEdit/powerCards.test.js, powerRename.test.js: the sentences of class 12 as they are now said.
+- tests/domain/bar6SeamDesks.test.js: honest refuses the deceit words of candid and forthright, and those who cheat besides.
 - tests/domain/voices/voicesRoots.test.js: one named for another place came, in an isolated place too; the law of few newcomers is asked of the others.
 
 What the lane moves in lists that only shrink, for the chair to close: see "What is red and why" in docs/chair/2026-12-25/slips/STATE-people.md; this list

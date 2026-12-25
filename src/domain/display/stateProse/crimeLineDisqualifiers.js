@@ -42,9 +42,12 @@ export const CRIME_LINE_FACTS = Object.freeze({
   // BAR3-LABELS-2 item 5 (C20093): an official who sells: one in criminal pay, or one the page prints corrupt
   // (`facts/officialsInPay.js :: corruptOfficialsOf`: "Flaw: corrupt" on a person of the hall, the watch or the ruling power)
   'an official who sells': (/** @type {CrimeLineFacts} */ f) => (f.officialsInPay ?? 0) > 0 || HALL_HELD.includes(f.captureState) || (f.corruptOfficials ?? 0) > 0,
+  // SLIPS (20, 276): the structure's note beside the line says that the one criminal power answers to one head
+  // (`defenseDisplay.js :: crimeAnswersToOneHead`, printed to every reader); the defence desk hands it in
+  'one head': (/** @type {CrimeLineFacts} */ f) => f.oneHead === true,
 });
 
-/** @typedef {{ officialsInPay: number|null, captureState: string, corruptOfficials?: number|null }} CrimeLineFacts */
+/** @typedef {{ officialsInPay: number|null, captureState: string, corruptOfficials?: number|null, oneHead?: boolean }} CrimeLineFacts */
 /** @typedef {{ opens: string, falseWhere: keyof typeof CRIME_LINE_FACTS, says: string }} CrimeLineDeclaration */
 
 /** @param {string} opens @param {keyof typeof CRIME_LINE_FACTS} falseWhere @param {string} says @returns {Readonly<CrimeLineDeclaration>} */
@@ -66,6 +69,10 @@ export const CRIME_LINE_DISQUALIFIERS = Object.freeze({
     3: line('The criminals at {settlement} still own a few officials', 'no official in pay', 'the criminals own officials'),
     // the line W2-WRITE-3 wrote for the case the table left empty (a5e74f02): true where no official sold
     4: line('Criminal money finds little purchase at {settlement}', 'an official who sells', 'no official sells'),
+  }),
+  'DS-DEF-4::structure semi-organized': Object.freeze({
+    2: line('Everyone at {settlement} knows someone takes a cut, but who it is changes', 'one head', 'no one person takes the cut'),
+    7: line('No one boss runs the crime at {settlement}', 'one head', 'the crime has no head'),
   }),
   'DS-DEF-4::capture equilibrium': Object.freeze({
     // RULING CL2 (BAR3-LABELS-3; the chair's, 2026-11-15; vetoable by the owner): a line that says the hall's people are not
