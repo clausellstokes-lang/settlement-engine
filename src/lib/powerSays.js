@@ -1,7 +1,8 @@
 /**
- * lib/powerSays.js: WHAT THE POWERS SAY, LOADED LATE. The one door to the lines (`data/powerSays/`): the page's rows, the
- * dossier's search and the print ask here. The first who asks fetches the choosing and the lines together; nothing of either is
- * in the first paint (tests/build/powerSaysLazy.test.js). A fetch that fails is forgotten, so the next who asks tries again.
+ * lib/powerSays.js: WHAT THE POWERS SAY, LOADED LATE. The pages' one door to them (`lib/powerSaysRead.js`): the rows on the
+ * page Power, the dossier's search and the Chronicle's reader ask here. The first who asks fetches the choosing and the lines
+ * together; nothing of either is in the first paint (tests/build/powerSaysLazy.test.js). A fetch that fails is forgotten, so the
+ * next who asks tries again.
  *
  * THE MAKER'S PAGE ALONE: whoever calls this has asked first whose page it is (`VoicesAudienceContext`, whose default is a reader).
  */
@@ -22,19 +23,7 @@ export const powerSaysReady = () => ready;
 
 /** @returns {Promise<SaysOf>} */
 export function loadPowerSays() {
-  if (!pending) {
-    pending = Promise.all([import('../domain/display/powerSays.js'), import('../data/powerSays/index.js')]).then(([{ powerSaysOf }, { POWER_LINES }]) => {
-      /** @type {WeakMap<object, Map<string, SaidRow[]>>} */
-      const held = new WeakMap(); // one reading a record: every row of the page asks for the same
-      ready = (settlement) => {
-        if (!settlement || typeof settlement !== 'object') return new Map();
-        const says = held.get(settlement) || powerSaysOf(settlement, POWER_LINES, { order: pageOrderOf(settlement) });
-        held.set(settlement, says);
-        return says;
-      };
-      return ready;
-    }).catch((error) => { pending = null; throw error; });
-  }
+  if (!pending) pending = import('./powerSaysRead.js').then(({ saysOf }) => { ready = saysOf; return saysOf; }).catch((error) => { pending = null; throw error; });
   return pending;
 }
 

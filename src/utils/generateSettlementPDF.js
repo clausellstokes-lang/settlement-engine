@@ -58,7 +58,8 @@ import { buildPrintProse } from '../domain/display/stateProse/printProse.js';
 // dynamic import, so never on the first paint: tests/build/voicesLinesLazy.test.js), and the worker gets strings.
 import { printedQuotesOf, rootsLineOf, bondLineOf } from '../domain/voices/voicePlan.js'; import { personCardId } from '../domain/voices/cardIds.js'; import { townRumorWordsOf } from '../domain/rumors/rumorWords.js'; // PRINTED MEASURE 1: the two lines and the rumors
 import { withOwnWords } from '../domain/editKit/ownWords.js'; import { printRecordOf } from '../domain/display/printRecord.js'; // SURVEY S-A-2
-import { loadPowerSays, printedSaysOf } from '../lib/powerSays.js';
+import { printedSaysOf } from '../lib/powerSays.js';
+import { saysOf } from '../lib/powerSaysRead.js';
 import { governanceStressTypesOf } from '../domain/display/governanceAccount.js';
 import { resolvePrimaryStress } from '../generators/stressPriority.js';
 import { slugify } from '../kernel/slugify.js';
@@ -345,10 +346,10 @@ export async function generateSettlementPDF(settlement, options = {}) {
   } catch {
     voiceQuotes = null;
   }
-  // WHAT EACH POWER SAYS, chosen here as the quotes are, by the page's own reading; a fetch or a reading that fails prints none.
+  // WHAT EACH POWER SAYS, chosen here as the quotes are, by the page's own reading; a reading that fails prints none.
   let powerSays;
   try {
-    powerSays = printedSaysOf(normalizedSettlement, (await loadPowerSays())(normalizedSettlement));
+    powerSays = printedSaysOf(normalizedSettlement, saysOf(normalizedSettlement));
   } catch {
     powerSays = null;
   }
