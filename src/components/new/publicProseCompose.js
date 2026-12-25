@@ -151,9 +151,10 @@ function withoutRungs(desk, keys) {
 /**
  * The projection for one owner record, or null with no record.
  * @param {any} settlement the OWNER's record (seed and all)
- * @param {{publicDossier?: boolean, memberOverrides?: any}} [gate] the save boundary passes none: the owner draws. A
+ * @param {{publicDossier?: boolean, memberOverrides?: any, stored?: any}} [gate] the save boundary passes none: the owner draws. A
  *   caller that says `publicDossier: true` gets every site SILENT, as the readers' gate rules. `memberOverrides`: the
- *   share's stored overrides, read off the row by the save (THE LIFT, N-145); none lifts no rumour.
+ *   share's stored overrides, read off the row by the save (THE LIFT, N-145); none lifts no rumour. `stored`: for a
+ *   narrated copy, the settlement as it is stored, from which its rumours are drawn.
  * @returns {{v: string, law: number, blocks: Record<string, unknown>, ownWords?: Record<string, true>}|null} null with no record, or for a
  *   phantom stub
  */
