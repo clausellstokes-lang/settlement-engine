@@ -146,9 +146,9 @@ export function holdOff(account, off) {
  */
 export function consentRecord(withHeld = true) {
   const now = chosen();
-  const held = withHeld ? readRaw(HELD_KEY) : null;
   const account = accountId();
-  if (account && held?.account === account && Array.isArray(held.off)) {
+  const held = withHeld && account ? readRaw(HELD_KEY) : null;
+  if (held?.account === account && Array.isArray(held.off)) {
     for (const tier of CONSENT_TIERS) if (held.off.includes(tier)) now[tier] = false;
   }
   return now;

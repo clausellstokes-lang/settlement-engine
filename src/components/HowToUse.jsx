@@ -407,9 +407,8 @@ function KeepInOrder() {
       <Rows rows={[
         ['Find a settlement', <>With Cartographer, once you have saved five, <Q>Search this Library</Q> finds one by its name, its people or its powers.</>],
         ...(NEW_CAMPAIGN_SHOWN ? [['Group settlements', <>With Cartographer, press <Q>New campaign</Q>, name it and press <Q>Create</Q>. Then press <Q>Select</Q>, mark the settlements and press <Q>Add to campaign</Q>. A settlement belongs to one campaign at a time.</>]] : []),
-        ['Keep a copy', <>In your account, under <Q>Data and privacy</Q>, <Q>Download JSON</Q> saves all your settlements to a file. <Q>Choose export file</Q>, then <Q>Import</Q>, brings back as many as your plan has room for, unshared and with nothing hidden. Their Chronicles and versions do not come back.</>],
-        ['Delete a settlement', <>Without a copy nothing brings it back, and what you shared of it goes too. Press <Q>Delete</Q> on its row, then <Q>Delete</Q> again.</>],
-        ['If your plan ends', <>Your settlements are frozen and do not open. <Q>Reactivate</Q>, on a settlement’s row, opens up to {FREE_SAVE_LIMIT} of them again. The rest can be exported for {RETENTION_MONTHS} months and are then deleted, except one whose PDF you bought.</>],
+        ['Delete a settlement', <>Nothing brings it back, and what you shared of it goes too. Press <Q>Delete</Q> on its row, then <Q>Delete</Q> again.</>],
+        ['If your plan ends', <>Your settlements are frozen and do not open. <Q>Reactivate</Q>, on a settlement’s row, opens up to {FREE_SAVE_LIMIT} of them again. The rest can be exported as a PDF for {RETENTION_MONTHS} months and are then deleted, except one whose PDF you bought.</>],
       ]} />
       {/* The World Map's step runs through the Realm (lib/underDevelopment.js): it returns with that door, its words as they were. */}
       {!doorClosed(DOOR.REALM) && <p><strong>World Map</strong>. Drag any saved settlement onto the embedded fantasy map to place it geographically. Click a placed burg to see its linked settlement data. Toggle relationships and supply-chain overlays from the map toolbar.</p>}

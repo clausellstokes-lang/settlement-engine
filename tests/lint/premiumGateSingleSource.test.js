@@ -135,7 +135,6 @@ const EXEMPTIONS = {
   // The words pass of 2026-12-21 (group A) cut the dialog's upsell, its one raw premium comparison: PurchaseModal's row
   // left the census.
   'src/components/SettlementsPanel.jsx': 'campaign-or-import-entitlement',
-  'src/components/account/AccountDataPrivacySection.jsx': 'quota-or-limit',
   'src/components/account/AccountSubscriptionSection.jsx': 'sell-to-the-tier',
   // TIER-PARITY-FIX (2026-11-09): the Surveyor is premium only; the account's inlined twin of
   // isSurveyorTier now reads the tier (see the surveyorGate.js row).
@@ -188,9 +187,7 @@ const EXEMPTIONS = {
   'src/lib/checkoutReconcile.js': 'tier-producer',
   'src/lib/pricingMoments.js': 'sell-to-the-tier',
   'src/lib/stripe.js': 'tier-producer',
-  'src/store/accountImportBody.js': 'campaign-or-import-entitlement',
   'src/store/authSlice.js': 'tier-producer',
-  'src/store/campaignImportedCreation.js': 'campaign-or-import-entitlement',
   'src/store/campaignSlice.js': 'campaign-or-import-entitlement',
   'src/store/campaignWorldPulseSlice.js': 'quota-or-limit',
   'src/store/galleryImportMap.js': 'campaign-or-import-entitlement',

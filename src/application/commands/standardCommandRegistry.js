@@ -11,10 +11,6 @@ import { canonEventApplySpec } from './adapters/canonEventApply.js';
 import { partyImpactRecordSpec } from './adapters/partyImpactRecord.js';
 import { pendingEditCommitSpec } from './adapters/pendingEditCommit.js';
 import { plainEditApplySpec } from './adapters/plainEditApply.js';
-import {
-  importCampaignAttachExistingSpec,
-  importSettlementCreateAndAttachSpec,
-} from './adapters/importReconciliationApply.js';
 import { customContentCommandSpecs } from './adapters/customContentApply.js';
 
 export const standardCommandRegistry = createCommandRegistry([
@@ -22,7 +18,5 @@ export const standardCommandRegistry = createCommandRegistry([
   partyImpactRecordSpec,
   pendingEditCommitSpec,
   plainEditApplySpec,
-  importSettlementCreateAndAttachSpec,
-  importCampaignAttachExistingSpec,
   ...customContentCommandSpecs,
 ]);

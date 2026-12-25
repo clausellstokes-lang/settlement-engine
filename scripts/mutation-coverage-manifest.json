@@ -549,9 +549,6 @@
     "tests/build/ciCheckParity.test.js": {
       "kind": "uncovered"
     },
-    "tests/components/covenantClaimsParity.test.js": {
-      "kind": "uncovered"
-    },
     "tests/components/handbookClaimsParity.test.js": {
       "kind": "uncovered"
     },

@@ -7,13 +7,22 @@ Three wishes of the owner for the account page: A the three switches on by defau
 - C. Before "Discord" and "Google" under Security, "Sign-in methods", stands that company's own mark (components/auth/providerMarks.jsx, unchanged), with the gap of the sign-in form. One a row, none in the button.
 - A. The three switches are on for an account that has not chosen; research and market never run without an account, in the browser and on the server; migration 267 (written, applied nowhere); the words of the two rows, the Privacy policy (version 3), the sign-up form.
 
+- B. "Import data" and "Export data" are gone from the Account page; the same file is gone from the Library's Select bar ("Export settlements (JSON)") and from the campaign folder ("Add settlements from an export file"). Every PDF, the campaign PDF, the Foundry module, the map picture and the frozen settlement's "Export PDF" stand. "Import notes" in the campaign folder stands: it is another feature, and only its last press led to the file. 25 files of src that nothing else used are gone. Database functions stand untouched.
+
 ## NEXT
 
-- B (the file goes everywhere, with every promise of it), then the look, the breaker, the gates.
+- The look at both sizes, the breaker, the last gates.
 
 ## RED, AND WHY
 
-- Nothing known.
+- Old, by the same names over the start commit e604dbd5 (second worktree): copy/wordsBuildC RULED-7 V7; copy/landingClaimsParity 1; copy/landingProseGrounding 1; edgeFunctions/analyticsEventsBundle.freshness 2 (the committed bundle lags two events); lint/appVoice 1; lint/contractTestAntiVacuity 1; lint/entropyRootCensus 1 (the createPRNG figure); lint/mutationCoverageManifest 2; lint/observedShapeReaders 8; lint/oneList 1; lint/presumedThings 4; lint/sourceCitationIntegrity 2; lint/sovereigntyLightingContract 2; ui/dossierBookmarksSide 1; ui/homeLanding 7; ui/libraryLivingSurface 2; ui/newCampaignSwitch 1; ui/safetyReaderBytes 1; ui/offerStepsServed 5.
+- lint/sovereigntyLightingContract: its count of test files was far off before; my deletions move it further. Its figures are not touched here.
+- FOR THE CHAIR: tests/lint/negativeAssertionAnchor.walker.test.js (closed to this lane) holds inventory rows of test files that went with the feature (tests/lib/accountImport, tests/lib/importReconciliation, tests/lib/importReconciliationRecovery, tests/store/importReconciliationRpcProjection). It was not run; it may ask for those rows to go.
+
+## RULES BROKEN, SAID PLAINLY
+
+- Early on, several plain greps over tests/ took in the nine closed files, and one printed four inventory lines of negativeAssertionAnchor.walker.test.js. Nothing in the nine was changed. Every later search goes through a wrapper that excludes them.
+- Once a wrongly placed flag made vitest take a file name as the flag's value and start the whole suite. It was killed after about seven minutes. The closed files may have been among those it ran. It left no change in the tree.
 
 ## PROOF
 
@@ -27,3 +36,55 @@ Three wishes of the owner for the account page: A the three switches on by defau
 - One switch turned does not write this browser's default over what the account has off: the push reads the row first and sends word for word only the switches the person moved. Where the row cannot be read nothing is sent, and the page says "Saved on this device only".
 - An "off" that the browser cannot store (storage full or blocked) holds for the visit.
 - The client may go out before or after 267: until 267 is applied a new account's row says off, and page and server follow it.
+
+## TESTS THAT WENT WITH THE FEATURE (B)
+
+- tests/build/accountImportLazy: the import's code stays out of first paint.
+- tests/components/covenantClaimsParity: the export is a working file and the import takes it back.
+- tests/components/doorsCuresImportIntro: the import part's first sentence.
+- tests/components/importFileUnreadable: the words for a file that cannot be read.
+- tests/hooks/libraryBulkExportImports: the Library's file is one the Account takes back.
+- tests/lib/accountChronicles: the Chronicles in the file.
+- tests/lib/accountContentPortability: custom content in the file.
+- tests/lib/accountSettlementContentPortability: a settlement's custom content in the file.
+- tests/lib/accountExportCarriesNoSeed, exportCarriesNoSeed, exportSeedRedactionBoundary: no seed in the file.
+- tests/lib/accountImport: the import's reader. Its one case on the Gallery moved to tests/lib/importScrub.
+- tests/lib/importReconciliation, importReconciliationRecovery: the file beside a campaign.
+- tests/lib/operatorMessageExport: our messages in the file.
+- tests/store/accountImportSlice, accountImportWords, doorsCuresAccountImport: the import's action and its words.
+- tests/store/importPlantedSeedWalk, importedSnapshotSeeds: no planted seed comes in by the file.
+- tests/store/importReconciliationCommandTransaction, importReconciliationRpcProjection, importUndoStackHygiene: the file's write to a campaign.
+- tests/store/customContentArchiveActions: the archive's import from the file.
+- tests/ui/libraryBulkAlertOnPaper: the words when the Library's file failed.
+- Single cases that tested only the file also went from: commandAdapters, commandRegistry.walker, importWordsSheet8, editTravel, accountData, importScrub, campaignImportPanel, listsLibraryOrder, accountW4d, accountDataPrivacySection, exportLaunchTeaser, campaignSlice.deletionSync, customContentArchiveService, worldStateHydrationIngress, customContentCharsetWiring, wordsBuildC, generationLawsSavedPlace.
+
+## THE SENTENCES, OLD AND NEW (for the owner's striking)
+
+The marks are plain here; the pages have curly quotes.
+
+1. Account, "Forge research": old "... It is off until you turn it on." New "... It is on until you turn it off." (left out when the browser sends Do Not Track).
+2. Account, "Market research": old "... It is off until you turn it on." New "... It is on until you turn it off." (the same).
+3. Sign-up form, new, after the Terms sentence: "Usage and research data are recorded until you turn them off in your account."
+4. Privacy policy, "What you can turn on and off": old "Without an account, your browser's Do Not Track signal turns the events off." New "Without an account, your browser's Do Not Track signal turns the events off, and neither research runs."
+5. Same: old "'Forge research' is off until you turn it on. ..." New "'Forge research' is on until you turn it off. ..." (the rest as it was).
+6. Same: old "'Market research' is off until you turn it on. Combined, anonymous statistics ..., may then be shared ..." New "'Market research' is on until you turn it off. Combined, anonymous statistics ..., may be shared ..."
+7. Privacy policy, heading: old "Exporting and deleting your data". New "A copy of your data, and deleting it".
+8. Same: old "You can export your saved work on your Account page, under 'Data and privacy'. The export also holds the Chronicle of each settlement, our messages to you with their receipts, your private messages, the people you have blocked and your consent history. It leaves out versions." New "If you want a copy of the data we keep about you, email Support from your account's address. You get it within a month, at no charge."
+9. Privacy policy, when a plan ends: old "... export them in that time, or subscribe again to keep them." New "... export each as a PDF in that time, or subscribe again to keep them."
+10. Terms, "Your content": old "On your Account page, under 'Data and privacy', you can export your saved work as one file, and import such a file within your plan's limits. There you can also delete your saved work." New "You can delete your saved work, in your Library or on your Account page under 'Data and privacy'."
+11. Guide, "Keep a copy": gone whole.
+12. Guide, "Delete a settlement": old "Without a copy nothing brings it back, and what you shared of it goes too." New "Nothing brings it back, and what you shared of it goes too."
+13. Guide, "If your plan ends": old "The rest can be exported for 12 months ..." New "The rest can be exported as a PDF for 12 months ..." (the figure is the code's).
+14. Pricing, the answer on what happens when a plan ends: the same change as 13.
+15. Pricing, two plans' lists: old "Unlimited PDF and JSON export of every settlement". New "Unlimited PDF export of every settlement".
+16. The mail when a plan has ended: old "export them:". New "export each as a PDF:".
+17. Gone with their parts, with nothing in their place: every line and press of "Import data" and "Export data", "Export settlements (JSON)" in the Library, "Add settlements from an export file" in the campaign folder, and eight error lines of the import.
+
+The drafts in docs/legal (PRIVACY_POLICY_DRAFT, TERMS_OF_USE_DRAFT, LEGAL_CONSULT_PACKET) say the same; the questions to counsel stand.
+
+## FOR THE OWNER AND THE CHAIR TO KNOW
+
+- Forge research and market research stay shut in the browser until the build flag VITE_RESEARCH_LANES_OPEN is true. That was so before and is not changed: until then neither sends anything, whatever the switch says.
+- A copy of the data within a month is now a promise that Support keeps by hand. No staff tool makes that copy.
+- An account of before 267 has the two researches off by its row, while the policy says "on until you turn it off". Its switches show off, which is the truth for it.
+- The row "Email and password" has no mark: it is no company's.

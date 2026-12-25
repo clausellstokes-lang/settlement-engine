@@ -91,9 +91,8 @@ export default function TermsPage({ scrollToId = null } = {}) {
           projects.
         </LegalP>
         <LegalP>
-          On your <LegalLink href="/account">Account page</LegalLink>, under “Data and privacy”, you can export
-          your saved work as one file, and import such a file within your plan’s limits. There you can also
-          delete your saved work.
+          You can delete your saved work, in your Library or on your{' '}
+          <LegalLink href="/account">Account page</LegalLink> under “Data and privacy”.
         </LegalP>
       </LegalSection>
 

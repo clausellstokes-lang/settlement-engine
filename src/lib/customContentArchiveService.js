@@ -14,9 +14,6 @@ import {
   importLocalCustomContentArchive,
 } from './customContentLocalLedger.js';
 import {
-  validateCustomContentArchive,
-} from './customContentArchive.js';
-import {
   prepareCustomContentArchiveImport,
 } from './customContentArchiveImport.js';
 import {
@@ -268,35 +265,6 @@ function normalizeArchiveReceipt(receipt, authority, expectation) {
   });
 }
 
-/** @param {Record<string, any>} [options] */
-async function supabaseExportArchive(options = {}) {
-  const user = await archiveCloudOwner(options);
-  const { data, error } = await supabase.rpc(
-    'export_custom_content_archive',
-    { p_expected_owner: user.id },
-  );
-  if (error) {
-    if (isMissingArchiveSchema(error)) {
-      throw Object.assign(
-        new Error('Full custom-content archive persistence is not deployed.'),
-        { code: 'custom_content_archive_schema_missing', cause: error },
-      );
-    }
-    throw error;
-  }
-  const admission = validateCustomContentArchive(data);
-  if (admission.ok === false) {
-    throw Object.assign(
-      new Error(
-        admission.message
-        || 'The server returned an invalid custom-content archive.',
-      ),
-      { code: admission.reason || 'custom_content_archive_invalid' },
-    );
-  }
-  return admission.archive;
-}
-
 /**
  * @param {unknown} archive
  * @param {Record<string, any>} [options]
@@ -344,21 +312,6 @@ async function supabaseImportArchive(archive, options = {}) {
         : 'unconfirmed',
     );
   }
-}
-
-/**
- * Export is a data-rights operation and deliberately has no premium check.
- *
- * @param {Record<string, any>} [options]
- */
-export async function exportCustomContentArchive(options = {}) {
-  if (isConfigured) return supabaseExportArchive(options);
-  const archive = await exportLocalCustomContentArchive(options);
-  const admission = validateCustomContentArchive(archive);
-  if (admission.ok === false) {
-    throw new TypeError(admission.message || admission.reason);
-  }
-  return admission.archive;
 }
 
 /**

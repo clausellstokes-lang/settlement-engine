@@ -1,5 +1,5 @@
 /**
- * Store orchestration for full custom-content archive transfer.
+ * Store orchestration for the transfer of the browser's custom content to the account.
  *
  * The archive contract, deterministic remap, and persistence authorities live
  * in lib/. This module coordinates those capabilities with the current auth
@@ -9,9 +9,6 @@
  */
 
 import { customContentService } from '../lib/customContent.js';
-import {
-  invalidateCustomDepsIfLoaded,
-} from '../lib/customContentSource.js';
 
 const MIGRATED_FLAG_PREFIX = 'sf_custom_content_migrated:';
 /** @type {Promise<typeof import('../lib/customContentCutover.js')>|null} */
@@ -35,8 +32,6 @@ function migrationFlag(ownerId) {
  * @param {{
  *   set:Function,
  *   get:Function,
- *   emptyContent:Record<string, unknown[]>,
- *   normalizeGrouped:(value:unknown)=>Record<string, unknown[]>,
  *   ownerIdFromState:(state:unknown)=>string,
  *   commandFailure:(reason:string,status?:string)=>Record<string, unknown>,
  * }} dependencies
@@ -44,8 +39,6 @@ function migrationFlag(ownerId) {
 export function createCustomContentArchiveActions({
   set,
   get,
-  emptyContent,
-  normalizeGrouped,
   ownerIdFromState,
   commandFailure,
 }) {
@@ -53,79 +46,6 @@ export function createCustomContentArchiveActions({
   let activeCutover = null;
 
   return {
-    /**
-     * Export the complete owner ledger. This is a data-rights read and
-     * deliberately bypasses the premium authoring gate.
-     */
-    exportCustomContentArchive: async (options = {}) => {
-      const ownerId = ownerIdFromState(get());
-      const archive = await customContentService.exportArchive({
-        ...options,
-        ownerId,
-      });
-      if (ownerIdFromState(get()) !== ownerId) {
-        throw Object.assign(
-          new Error(
-            'The signed-in account changed while custom content was exporting.',
-          ),
-          { code: 'auth_session_changed' },
-        );
-      }
-      return archive;
-    },
-
-    /**
-     * Restore one constitutional archive through the service's single atomic
-     * command, then refresh every editable/read-only projection.
-     */
-    importCustomContentArchive: async (archive, options = {}) => {
-      const ownerId = ownerIdFromState(get());
-      if (
-        ownerId === 'anon'
-        || typeof get().canUseCustomContent !== 'function'
-        || !get().canUseCustomContent()
-      ) {
-        return commandFailure('custom_content_requires_premium');
-      }
-      const { archiveImportWasConfirmed } = await loadCutoverPolicy();
-      const receipt = await customContentService.importArchive(archive, {
-        ...options,
-        ownerId,
-      });
-      if (ownerIdFromState(get()) !== ownerId) {
-        return commandFailure('auth_session_changed', 'stale');
-      }
-      const importConfirmed = archiveImportWasConfirmed(receipt);
-      set(state => {
-        state.customContentLastCommandReceipt = receipt;
-        if (importConfirmed) state.customContentRevisionHistory = {};
-      });
-      if (!importConfirmed) return receipt;
-
-      if (customContentService.isConfigured) {
-        await get().loadCustomContentFromCloud();
-      } else {
-        const grouped = await customContentService.list({ ownerId });
-        if (ownerIdFromState(get()) !== ownerId) {
-          return commandFailure('auth_session_changed', 'stale');
-        }
-        set(state => {
-          state.customContent = normalizeGrouped({
-            ...emptyContent,
-            ...grouped,
-          });
-          state.customContentSyncedAt = new Date().toISOString();
-        });
-        await get().loadCustomContentEnvironments();
-      }
-      await get().loadArchivedCustomContent();
-      if (ownerIdFromState(get()) !== ownerId) {
-        return commandFailure('auth_session_changed', 'stale');
-      }
-      invalidateCustomDepsIfLoaded();
-      return receipt;
-    },
-
     /**
      * Move both pre-account and signed-in browser ledgers into one cloud graph.
      *

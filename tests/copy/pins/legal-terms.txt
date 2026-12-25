@@ -1,7 +1,7 @@
 Legal
 Terms of service
 The agreement between you and SettlementForge when you use the service: what each owes the other.
-Last updated 2 August 2026. Version 2, a draft not yet reviewed by a lawyer.
+Last updated 25 December 2026. Version 3, a draft not yet reviewed by a lawyer.
 The service
 SettlementForge is a tool for game masters. It forges settlements for tabletop role-playing games, each simulated from conditions such as its size and terrain.
 Two parts are optional. One is narration: AI writes it from what the simulator made. The other is the Realm, where time passes and your settlements change with it; it is under development.
@@ -14,7 +14,7 @@ Product announcements always appear under “Messages” as well. They are email
 We do not track whether you open either kind of email. Emails about signing in are a third kind, and the Privacy policy says what they may record.
 What you make
 The settlements, campaigns and dossiers you make are yours to use at your table and in your own projects.
-On your Account page, under “Data and privacy”, you can export your saved work as one file, and import such a file within your plan’s limits. There you can also delete your saved work.
+You can delete your saved work, in your Library or on your Account page under “Data and privacy”.
 What you share
 When you choose to share a settlement or a map to the Gallery, others can see the shared version. You also give us permission to display it within the service.
 What you share leaves out a settlement’s seed, the code it was forged from, and its private settings. The Guide says how you choose what else readers see.

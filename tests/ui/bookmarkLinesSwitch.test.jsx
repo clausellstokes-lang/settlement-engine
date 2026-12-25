@@ -141,7 +141,7 @@ describe('the bookmark\'s two switches', () => {
   });
 
   it('(A1), in the Library\'s Select bar (MEND 2 (H)): closed, no "Canonize"; opened, drawn after "Add to campaign", as before', () => {
-    const bulk = { selectedIds: new Set(['a', 'b']), addToCampaignBulk: vi.fn(), canonizeBulk: vi.fn(), exportBulk: vi.fn(),
+    const bulk = { selectedIds: new Set(['a', 'b']), addToCampaignBulk: vi.fn(), canonizeBulk: vi.fn(),
       setDeleteConfirm: vi.fn(), clear: vi.fn(), confirmDelete: vi.fn(), deleteConfirm: false, exportError: null };
     const words = () => { render(<BulkActionBar bulk={bulk} campaigns={[{ id: 'c1', name: 'Ravens' }]} canManageCampaigns />);
       const out = screen.getAllByRole('button').map((b) => (b.textContent || '').replace(/[▴▾]/, '').trim()); cleanup(); return out; };

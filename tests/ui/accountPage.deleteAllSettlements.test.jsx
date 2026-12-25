@@ -70,7 +70,6 @@ const storeState = {
   campaigns: [],
   maxSaves: () => 3,
   canSave: () => true,
-  importAccountData: vi.fn().mockResolvedValue({ ok: true }),
   authSignOut: vi.fn(),
   setAuth: vi.fn(),
   authGetSecurityQuestionIds: vi.fn().mockResolvedValue([]),

@@ -9,7 +9,7 @@
  *   'free'    – account, all sizes, 3 saves (Wanderer / Free tier),
  *               no neighbour/export/map-chains.
  *   'premium' – Cartographer: unlimited saves, neighbour system,
- *               PDF/JSON export, map supply chains.
+ *               PDF export, map supply chains.
  *
  * Roles (orthogonal to tier, controls administrative privileges):
  *   'user'      – default, no admin access

@@ -9,7 +9,7 @@
  *    chunk that OWNS a dynamic import, an array holding the imported chunk plus
  *    its whole transitive STATIC import closure. The modules that want the wall
  *    -- customContentManifest.js, customContentCommands.js, contentPacks.js,
- *    customContentSliceRuntime.js, accountImportBody.js, the editor, en.js --
+ *    customContentSliceRuntime.js, the editor, en.js --
  *    are every one of them inside the static closure of a dynamic import the
  *    ENTRY owns. So a static edge from any of them would list the charset
  *    chunk's filename in the entry's own `__vite__mapDeps`: first-paint bytes
@@ -18,13 +18,11 @@
  *    rule. The design read only customContentManifest.js as dangerous; the
  *    measured graph says the whole set is.
  *
- * 2. THE RESTORE LANES NEVER BUILD A WALL (owner ruling CS-9). An import of a
- *    user's own account export is a RESTORE, never an authoring act. The wall
- *    is a VALUE handed in, so a lane that never builds one cannot consult one --
- *    the blindness is structural rather than a flag someone must remember. This
- *    file pins the two places that carry the split: accountImportBody.js asking
- *    prepareImport for `authoring: false`, and the command lane's pack IDENTITY
- *    re-derivation doing the same.
+ * 2. THE RESTORE LANE NEVER BUILDS A WALL (owner ruling CS-9). The wall is a VALUE
+ *    handed in, so a lane that never builds one cannot consult one: the blindness is
+ *    structural rather than a flag someone must remember. This file pins the command
+ *    lane's pack IDENTITY re-derivation, which asks prepareImport for
+ *    `authoring: false`. (The other lane, the account's import, went on 2026-12-25.)
  *
  * WHY A LINT-CLASS FILE RATHER THAN A UNIT TEST. Both claims are about SOURCE
  * SHAPE across many files, and both fail silently at runtime: a static edge
@@ -145,13 +143,6 @@ describe('the charset leaf is reached dynamically or not at all', () => {
 });
 
 describe('the restore lanes never build a charset wall', () => {
-  it('the account-import pack lane asks prepareImport for a restore', () => {
-    const source = SOURCES.get('src/store/accountImportBody.js') || '';
-    const call = source.slice(source.indexOf('prepareContentPackImport(parsedPack.pack'));
-    expect(call).not.toBe('');
-    expect(call.slice(0, 300)).toContain('authoring: false');
-  });
-
   it('the command lane re-derives pack identity without the wall', () => {
     // The account-export plan is applied through the same command lane the
     // Compendium save uses, and previewCustomContentCommand re-derives the pack

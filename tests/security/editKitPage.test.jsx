@@ -71,8 +71,7 @@ describe('G-P11: one door for a part\'s Save', () => {
       // a write of the edits' column by the client (an update or an insert naming it) is nowhere
       expect(/\.(update|upsert|insert)\([^)]*dossier_edits/s.test(src), rel(p)).toBe(false);
       if (src.includes("'save_dossier_part'") || src.includes('SAVE_PART_FUNCTION')) expect(rel(p)).toBe('lib/dossierEdits.js');
-      // an account's import lays the maker's words on the settlements it has just saved for that account, through the same function
-      if (/\bsaveDossierPart\b/.test(src)) expect(['lib/dossierEdits.js', 'components/editKit/editKitState.js', 'store/accountImportBody.js']).toContain(rel(p));
+      if (/\bsaveDossierPart\b/.test(src)) expect(['lib/dossierEdits.js', 'components/editKit/editKitState.js']).toContain(rel(p));
       if (src.includes("'set_dossier_eye'") || src.includes('SET_EYE_FUNCTION')) expect(rel(p)).toBe('lib/dossierEdits.js');
       if (/\bsetDossierEye\b/.test(src)) expect(['lib/dossierEdits.js', 'components/editKit/editKitState.js']).toContain(rel(p));
       // the kit writes no hides of its own: its eye goes through the server's one-eye function alone (G-P11, EDIT KIT 2)

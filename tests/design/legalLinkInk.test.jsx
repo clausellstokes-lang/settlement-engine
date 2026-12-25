@@ -34,7 +34,9 @@ const PAGES = [
   // (legal-terms.txt, "What is not allowed"). Before: a35a816f…2bdd.
   // Re-pinned (the words, 2026-12-24): an address is confirmed only where the account is made with one (legal-terms.txt line 9).
   // Before: 1058b075…50e9.
-  ['Terms', TermsPage, '33154f6443700c3d58e1b4ba9462a844ecb437f92086dd6de660c43e4e7e50d8'],
+  // Re-pinned (the owner's word, 2026-12-25): the account's file is gone, so the Terms no longer offer it (docs/chair/2026-12-25/account/STATE.md).
+  // Before: 33154f64…50d8.
+  ['Terms', TermsPage, '4a5a23dc8dd11399d454f9937bbe45ce26408cab9c4433d47b8bfd367f961c41'],
   // Privacy re-pinned at the fourth join (JOINER 11, 2026-12-08) for EIGHT characters, each a straight apostrophe curled
   // (the chair's ruling (a)); folded to one kind, the pin before and after are equal. Before: 2206269a…8bee.
   // Re-pinned (2026-12-14) for the two sentences the nineteenth chair ruled on a plan that lapses: PLAIN REST 1's
@@ -58,7 +60,9 @@ const PAGES = [
   // Re-pinned (the twenty-sixth chair, 2026-12-23) for the forwarded words a ticket's copy also holds, and for when private messages
   // stop once a deletion is asked for (legal-privacy.txt, "Private messages", "Deleting your account"). Before: a8cb834d…f6f9.
   // The two sets of words joined on one page (JOIN 1, 2026-12-23): neither changed a line of the other's. Before: ba72dfad…5998 and c14a2b55…a4e5.
-  ['Privacy', PrivacyPage, '61637020d0e257670785942ba5ce20320e5b20f7bcc5ebfd2d2a2686e9bdcc37'],
+  // Re-pinned (the owner's word, 2026-12-25): the two researches are on until turned off and never run without an account; a copy comes
+  // from Support (docs/chair/2026-12-25/account/STATE.md). Before: 61637020…cc37.
+  ['Privacy', PrivacyPage, '2597b803fb7f50066c8e694eda9bbfd3e57749d6ccdf37920ce91ea5a6bd1ef2'],
 ];
 
 // jsdom normalises a hex colour to rgb(); compare in that form.

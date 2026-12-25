@@ -220,13 +220,13 @@
     "smith",
     "after-base: site-verb-2026-12",
     "SettlementForge studies the structure of settlements (sizes, counts, conditions) and their seeds, under a pseudonym, to ",
-    "cbb6390a1936348d"
+    "3482cec664182267"
    ],
    [
     "market",
     "after-base: words-2026-12",
     "Include your usage in market research: which kinds of settlement you make, and which settings you choose. It may be shar",
-    "cd8bdd71fcd9fb49"
+    "913a5e6bafc44506"
    ]
   ],
   "src/components/ShareToGallery.jsx": [
@@ -289,30 +289,6 @@
     "after-base: site-library-2026-12",
     " The settlements in them stay in your Library.",
     "91bcd9571c79f9cb"
-   ],
-   [
-    "house: library",
-    "after-base: site-library-2026-12",
-    "The import did not finish. Check your Library before you try again.",
-    "548ce1b13f578ee8"
-   ],
-   [
-    "house: library",
-    "after-base: whole-copy-2026-12",
-    "Your Library is full, so no settlement is imported.",
-    "efae43f62433d462"
-   ],
-   [
-    "house: library",
-    "after-base: whole-copy-2026-12",
-    "Your Library has room for 1 more, so only the first is imported.",
-    "8f869880fdd27745"
-   ],
-   [
-    "house: library",
-    "family",
-    "Your Library has room for ",
-    "33f0cad1b83ed62d"
    ],
    [
     "house: library",
@@ -815,14 +791,14 @@
    [
     "market",
     "after-base: words-2026-12",
-    "“Market research” is off until you turn it on. Combined, anonymous statistics on which kinds of settlement people make, ",
-    "588712edbe277de5"
+    "“Market research” is on until you turn it off. Combined, anonymous statistics on which kinds of settlement people make, ",
+    "8d9a4d113ea0156a"
    ],
    [
     "smith",
     "after-base: long-pages-3-2026-12",
-    "“Forge research” is off until you turn it on. It records the structure of settlements you forge, each with its seed, to ",
-    "516b686eb8195fc7"
+    "“Forge research” is on until you turn it off. It records the structure of settlements you forge, each with its seed, to ",
+    "e97c6cdab1adf885"
    ],
    [
     "smith",
@@ -1475,20 +1451,6 @@
     "after-base: site-verb-2026-12",
     "Save a settlement you forge, or forge your own from a sample.",
     "70a1cb6456e5c3de"
-   ]
-  ],
-  "src/components/settlements/StructuredCampaignReconciliation.jsx": [
-   [
-    "house: library",
-    "after-base: whole-copy-2026-12",
-    "[library] the export file could not be read:",
-    "b5b340fef103209d"
-   ],
-   [
-    "house: library",
-    "after-base: whole-copy-2026-12",
-    "Compare with your Library",
-    "dbf6f55d73de6aee"
    ]
   ],
   "src/components/settlements/libraryListStates.jsx": [
@@ -13006,12 +12968,6 @@
     "after-base: site-verb-2026-12",
     "Restores all of the forge's choices to their defaults.",
     "5c93cebb6e5348dd"
-   ],
-   [
-    "house: library",
-    "after-base: site-library-2026-12",
-    "Saves one imported campaign whole, and adds it to the library only after the save is confirmed.",
-    "1cbd0c030a268c49"
    ],
    [
     "smith",

@@ -142,7 +142,7 @@ const TEMPLATES: Record<string, { subject: string; text: string }> = {
       "",
       "To keep the rest:",
       "  • In your Library, reactivate settlements until three are active, or",
-      "    export them:",
+      "    export each as a PDF:",
       "    https://settlementforge.com/settlements",
       "  • Subscribe to Cartographer again to keep everything, campaigns",
       "    included:",

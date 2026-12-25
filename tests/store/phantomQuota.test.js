@@ -111,10 +111,10 @@ async function seedLibrary() {
  * do read the counter below, so this is a re-run of the product's own arithmetic rather
  * than a second implementation floating free of it.
  *
- *   remainingSlots  — `AccountDataPrivacySection`'s over-limit import notice
+ *   remainingSlots  — `galleryImportMap`'s free slots
  *   atCap           — `SaveQuotaMeter`'s `used >= max`, fed by `SettlementsPanel`
  *   canReactivate   — `SettlementsPanel`'s `canReactivateInactive` (tier-gated first)
- *   refusesOneMore  — `accountImportBody`'s phase-5 cap (`prepared.length > remaining`)
+ *   refusesOneMore  — `instantWorldBody`'s cap
  */
 const capFigures = (library, max, tier) => {
   const used = activeSaveCount(library);
@@ -308,10 +308,8 @@ describe('EM-F1b — the discriminant, the roster and the boundary', () => {
       .toEqual([
         'src/components/AccountPage.jsx',
         'src/components/SettlementsPanel.jsx',
-        'src/components/account/AccountDataPrivacySection.jsx',
         'src/lib/saves.js',
         'src/components/generate/SaveToLibraryButton.jsx',
-        'src/store/accountImportBody.js',
         'src/store/galleryImportMap.js',
         'src/store/galleryImportSettlement.js',
         'src/store/instantWorldBody.js',

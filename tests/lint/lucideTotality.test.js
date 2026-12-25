@@ -242,7 +242,6 @@ const FROZEN_DIRECT_IMPORTERS = Object.freeze([
   'src/components/settlements/CampaignFolder.jsx',
   'src/components/settlements/CampaignImportPanel.jsx',
   // src/components/settlements/SampleDashboard.jsx LEFT (2026-12-14, FIRST SCREENS WORDS 1 unit 3): the note's dismiss control, its one `X`, left with the note.
-  'src/components/settlements/StructuredCampaignReconciliation.jsx',
 ]);
 
 /**

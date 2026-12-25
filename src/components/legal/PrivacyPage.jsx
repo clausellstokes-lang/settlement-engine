@@ -297,12 +297,11 @@ export default function PrivacyPage() {
         ]} />
       </LegalSection>
 
-      <LegalSection heading="Exporting and deleting your data" id="privacy-export">
+      <LegalSection heading="A copy of your data, and deleting it" id="privacy-export">
         <LegalP>
-          You can export your saved work on your <LegalLink href="/account">Account page</LegalLink>, under
-          “Data and privacy”. The export also holds the Chronicle of each settlement, our messages to you with
-          their receipts, your private messages, the people you have blocked and your consent history. It leaves
-          out versions.
+          If you want a copy of the data we keep about you,{' '}
+          <LegalLink href={supportMailto('Privacy question')}>email Support</LegalLink> from your account’s address. You
+          get it within a month, at no charge.
         </LegalP>
         <LegalP>
           At any time you can delete a settlement in your Library, or take a shared one down with “Stop sharing”
@@ -354,8 +353,8 @@ export default function PrivacyPage() {
       <LegalSection heading="If a paid plan ends" id="privacy-lapse">
         <LegalP>
           Every settlement you have saved is then frozen, and you can reactivate up to {FREE_SAVE_LIMIT} of
-          them. The rest are kept for {RETENTION_MONTHS} months: export them in that time, or subscribe again to
-          keep them. After that they are permanently deleted, except a settlement whose PDF you bought, which is
+          them. The rest are kept for {RETENTION_MONTHS} months: export each as a PDF in that time, or subscribe
+          again to keep them. After that they are permanently deleted, except a settlement whose PDF you bought, which is
           kept. Your campaigns are frozen as well, and are deleted after the same {RETENTION_MONTHS} months
           unless you subscribe again.
         </LegalP>

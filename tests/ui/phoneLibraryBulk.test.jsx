@@ -27,7 +27,7 @@ const setWidth = (w) => { width = w; live.forEach((m) => m.renew()); };
 afterEach(cleanup);
 afterAll(() => { if (ORIGINAL) window.matchMedia = ORIGINAL; });
 
-const bulk = () => ({ selectedIds: new Set(['a']), addToCampaignBulk: vi.fn(), canonizeBulk: vi.fn(), exportBulk: vi.fn(),
+const bulk = () => ({ selectedIds: new Set(['a']), addToCampaignBulk: vi.fn(), canonizeBulk: vi.fn(),
   setDeleteConfirm: vi.fn(), clear: vi.fn(), confirmDelete: vi.fn(), deleteConfirm: false, exportError: null });
 
 describe('the bulk bar at a phone\'s width', () => {

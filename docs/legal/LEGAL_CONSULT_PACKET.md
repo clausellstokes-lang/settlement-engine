@@ -15,7 +15,7 @@
 | Live Terms of Service (`/terms`) | `.../minifold/src/components/legal/TermsPage.jsx` (207 lines) | Last substantive commit `8c8619a4` 2026-07-17 (founder section added); touched `5b246bd7` 2026-07-21 (voice pass only). Clean in git. |
 | Live Privacy Policy (`/privacy`) | `.../minifold/src/components/legal/PrivacyPage.jsx` (110 lines) | Same commits. |
 | Shared frame + under-review banner | `.../minifold/src/components/legal/LegalPage.jsx` | Renders `POLICY_STATUS` on every page. |
-| Version stamp | `.../minifold/src/lib/policyVersion.js` | `POLICY_VERSION = 1`, `POLICY_EFFECTIVE = '2026-07-10'`, `POLICY_STATUS = "v1 · under review"`. |
+| Version stamp | `.../minifold/src/lib/policyVersion.js` | `POLICY_VERSION = 3`, `POLICY_EFFECTIVE = '2026-12-25'`, `POLICY_STATUS = "v3 · under review"`. |
 | LEDGER Terms (older) | `/Users/cstokes/Desktop/settlement-engine/src/components/legal/TermsPage.jsx` (169 lines) | **Missing the entire Founder Lifetime / transfers section.** |
 | LEDGER Privacy (older) | `.../settlement-engine/src/components/legal/PrivacyPage.jsx` (96 lines) | Says **three** consent settings and "We do not sell your data"; minifold says **four** and adds the market-licensing paragraph. |
 
@@ -85,17 +85,19 @@ in the target markets?
 
 **Deletion copy vs. product.** `PrivacyPage.jsx#privacy-deletion` says "To request deletion of your account, **contact us from the address on your account**." The product has a self-serve typed-phrase confirmation button — `AccountDataPrivacySection.jsx:590-606`, "Request account deletion," with the copy "There is a short grace period." The policy text understates the mechanism.
 
-**Data export.** `.../minifold/src/lib/accountData.js` — `buildAccountExport(state)` (profile basics, settlements, campaigns, private custom content) / `downloadAccountExport` (Blob download). Import round-trip via `lib/accountImport.js` + `importAccountData`. UI: `.../minifold/src/components/account/AccountDataPrivacySection.jsx`. Custom-content archive folded in via `exportCustomContentArchive({ purpose: 'account-export' })`. Separate admin/analytics surface: `.../minifold/supabase/functions/analytics-export/index.ts`.
+**A copy of a person's data (set right 2026-12-25).** There is no self-serve file any more: the Account page's "Export data" and "Import data", the Library's and the campaign folder's use of the same file, and their code went by the owner's word of 2026-12-25. `PrivacyPage.jsx#privacy-export` promises instead: "If you want a copy of the data we keep about you, email Support from your account's address. You get it within a month, at no charge." The database keeps the functions that read one person's records out (`get_my_operator_service_export`, 194; `get_my_mail_export`, 263; `export_custom_content_archive`, 187), each open to the signed-in person alone. No staff tool makes the copy yet. Separate admin/analytics surface: `.../minifold/supabase/functions/analytics-export/index.ts`.
 
-**Analytics / consent posture.** `.../minifold/src/lib/consent.js` — four planes, `CONSENT_MODEL_VERSION = 2`:
-- `essential` — ON unless DNT or opt-out.
-- `research` — **flipped to opt-OUT (ON by default)** in model v2; owner-ratified. `CONSENT_KEY` deliberately **not** bumped, so prior explicit opt-outs survive; the honoring mechanism is `updatedAt > 0` ⇒ stored flags honored verbatim, `updatedAt === 0` ⇒ new defaults apply.
-- `market` — the **opt-IN item**: `MARKET_INSIGHTS_DEFAULT = false` (lines 45-49). Comment records the open owner decision: "The design leaves the default to an owner decision (RECOMMEND on ... but the trust-first posture argues off). We ship the trust-first default; the flip is this ONE constant (JUDGMENT, vetoable)." This plane governs aggregate k-anonymous data that **may be shared or licensed to the worldbuilding market**.
-- `ai_prose` — reserved, off, collects nothing.
+**Analytics / consent posture (set right 2026-12-25).** `.../minifold/src/lib/consent.js` — four planes, `CONSENT_MODEL_VERSION = 4`, three of them switches on the Account page:
+- `essential` — ON unless DNT or opt-out, with an account or without.
+- `research` — ON for an account until it is turned off (opt-OUT), by the owner's word of 2026-12-25, which takes the place of v3's OFF. OFF for a visitor without an account, in the browser and on the server. `CONSENT_KEY` deliberately **not** bumped, so prior explicit choices survive; the honoring mechanism is `updatedAt > 0` ⇒ stored flags honored verbatim, `updatedAt === 0` ⇒ the defaults apply.
+- `market` — ON for an account until it is turned off (`MARKET_INSIGHTS_DEFAULT = true`), by the same word; OFF without an account. This plane governs aggregate k-anonymous data that **may be shared or licensed to the worldbuilding market**.
+- `ai_prose` — reserved, off, collects nothing, on no page.
 
-DNT is honored as a hard opt-out of **all** telemetry including essential. Server clamps to `min(client, profiles.telemetry_consent)`. UI: `.../minifold/src/components/PrivacySettings.jsx`. Every research capture is stamped with the consent-model version.
+An account opened before migration 267 was told "It is off until you turn it on" of research and market: its row is not rewritten and it stays off until its holder turns a switch on. The sign-up form says under its press: "Usage and research data are recorded until you turn them off in your account."
 
-**The enrichment rider (non-togglable).** `PRIVACY_POLICY_DRAFT.md:107-113`: id-free, category-grade AI telemetry (theme, intent, tier, refusal reason-class) is "a **condition of using the AI features** (managed and BYOK) and is not togglable." The draft flags its own legal-review note: the condition-of-service framing needs a strict-jurisdiction / GDPR check.
+DNT is honored as a hard opt-out of **all** telemetry including essential. The server clamps research and market to `min(client, profiles.telemetry_consent)`, an absent `market` counting as off. UI: `.../minifold/src/components/PrivacySettings.jsx`. Every research capture is stamped with the consent-model version.
+
+**The enrichment rider (non-togglable).** `PRIVACY_POLICY_DRAFT.md:119-125`: id-free, category-grade AI telemetry (theme, intent, tier, refusal reason-class) is "a **condition of using the AI features** (managed and BYOK) and is not togglable." The draft flags its own legal-review note: the condition-of-service framing needs a strict-jurisdiction / GDPR check.
 
 **BYOK key handling.** `.../minifold/supabase/migrations/139_surveyor_entitlement_and_byok.sql` — vault table stores `ciphertext bytea` via `pgp_sym_encrypt` under a server passphrase; RLS ON with **zero policies**, so ciphertext is never selectable; decrypted only inside `surveyor_byok_get()` (service-role, per request). Health class stored separately (mig 143) without touching ciphertext. `.../minifold/supabase/functions/surveyor-byok/index.ts` — verify-by-test-call ("never store as healthy unverified"); the browser never holds the key; `tests/security/byokNeverLogged.test.js` scans the file to prove no logging.
 

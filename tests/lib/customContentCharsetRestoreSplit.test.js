@@ -2,8 +2,8 @@
  * customContentCharsetRestoreSplit.test.js -- THE PROMISE ON THE RESTORE PATH.
  *
  * ⛔ WHAT THIS FILE EXISTS TO STOP, and it is a measured mechanism rather than a
- * fear. `accountImportBody.js` routes every pre-v3 account export's content pack
- * through `parseContentPack -> prepareImport -> defaultItemValidation -> the rich
+ * fear. (The account's import went on 2026-12-25; the command lane below keeps the split.)
+ * That import routed every pre-v3 account export's content pack through `parseContentPack -> prepareImport -> defaultItemValidation -> the rich
  * adapter`, and `prepareImport` is ATOMIC: one rejected entry and the caller
  * reports "N invalid entries need review; no custom content was imported". Light
  * the charset wall to `refuse` without a split and a single legacy codepoint in
