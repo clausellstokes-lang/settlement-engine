@@ -454,7 +454,8 @@ to be trusted.
 
 The home page has a title of its own, 58 px and 34 px on a phone, in the middle of its painting (section 7).
 
-Smaller than 14 px, and left so for now: the brass plate and the tabs of the sign-in form, both at 12 px. Do not add to them.
+Smaller than 14 px at a desk, and left so for now: the brass plate, the tabs of the sign-in form, the word "Samples" over an empty Library, and
+the labels in the small examples on the home page, all at 12 px. Do not add to them.
 
 ### Sizes in a dossier
 
@@ -857,7 +858,8 @@ has two colours, dark outside and pale inside, because the wood is light in one 
 
 The feather hangs into the page and is shown only while the page is at its top.
 
-The brass plate reads "Sign in", or your public name; where there is no room, a gold disc with your first letter stands there. It
+The brass plate reads "Sign in", or your public name; where there is no room, a disc stands there with your picture or
+first letter, or with a small figure if you are signed out. It
 opens a small menu on its own piece of paper: Account, Messages, Plan & credits, and what is left of your credits.
 
 Below 1024 px a dark bar at the foot of the window carries the words. It has six, on a phone five: the realm map is not
