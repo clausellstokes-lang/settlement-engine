@@ -10,7 +10,7 @@ import DesktopOnlyGate from './primitives/DesktopOnlyGate.jsx';
 import useIsMobile from '../hooks/useIsMobile.js';
 import { navigate } from '../hooks/useRoute.js';
 import { purchasesOpen, customContentShown } from '../lib/launchGate.js';
-import { compendiumOperationsShown } from '../lib/compendiumOperationsGate.js';
+import { compendiumOperationsShown, compendiumCalamityShown } from '../lib/compendiumOperationsGate.js';
 import { useStore } from '../store/index.js';
 import CompendiumGlobalSearch from './compendium/CompendiumGlobalSearch.jsx';
 import { TiersTab, EconomyTab, PowerTab_, ArcaneTab, StressTab, NeighbourTab, InstitutionsTab } from './compendium/CatalogTabs.jsx';
@@ -75,7 +75,8 @@ const SECTION_BY_TAB = Object.freeze(Object.fromEntries(SECTIONS.map((s) => [s.t
 const SECTIONS_WITHOUT_CUSTOM = SECTIONS.filter((s) => s.tab !== 'custom');
 // While the build hides the Operations section (lib/compendiumOperationsGate.js compendiumOperationsShown; CURES AFTER 16, item (32)) the
 // front page draws no Operations tile and its addresses land on the front page, as a section the panel does not have.
-const withoutHiddenOperations = (sections) => (compendiumOperationsShown() ? sections : sections.filter((s) => s.tab !== 'operations'));
+// The Calamity section is hidden in the same way (the owner, 2026-12-25; compendiumCalamityShown).
+const withoutHidden = (sections) => sections.filter((s) => (s.tab !== 'operations' || compendiumOperationsShown()) && (s.tab !== 'calamity' || compendiumCalamityShown()));
 
 // P127 / CP-3 — Anchor → tab map. HelpPopover and external deep-links
 // land at URL hashes like `#trade-routes` or `#magic`. The hash maps
@@ -113,12 +114,14 @@ const ANCHOR_TO_TAB = Object.freeze({
  * @param {string} hash    location.hash
  * @param {boolean} [customShown] whether the build draws the custom content page (lib/launchGate.js)
  * @param {boolean} [operationsShown] whether the build draws the Operations section (lib/compendiumOperationsGate.js)
+ * @param {boolean} [calamityShown] whether it draws the Calamity section (the same file)
  * @returns {{ section?: string, search: string, hash: string }|null}
  */
 /** The example a section's field shows where the first entry on the page is a word nobody searches for (row 1366). */
 const FIELD_EXAMPLES = Object.freeze({ power: 'Arcane academy', arcane: 'Norse-inspired' });
 
-export function legacyCompendiumTarget(search, hash, customShown = customContentShown(), operationsShown = compendiumOperationsShown()) {
+export function legacyCompendiumTarget(search, hash, customShown = customContentShown(), operationsShown = compendiumOperationsShown(), calamityShown = compendiumCalamityShown()) {
+  const drawn = (tab) => (tab !== 'operations' || operationsShown) && (tab !== 'calamity' || calamityShown);
   const params = new URLSearchParams(search || '');
   const anchor = String(hash || '').replace(/^#/, '');
   const cat = params.get('cat');
@@ -133,11 +136,11 @@ export function legacyCompendiumTarget(search, hash, customShown = customContent
     const slugFor = sectionSlugForTab(tab);
     // A live section keeps its anchor; overview / a removed tab land on the landing.
     // Hidden, the Operations section is a removed tab too (CURES AFTER 16, item (32)).
-    return slugFor && tab !== 'custom' && (tab !== 'operations' || operationsShown)
+    return slugFor && tab !== 'custom' && drawn(tab)
       ? { section: slugFor, search: '', hash: anchor ? `#${anchor}` : '' }
       : { search: '', hash: '' };
   }
-  if (anchor && ANCHOR_TO_TAB[anchor] && (ANCHOR_TO_TAB[anchor] !== 'operations' || operationsShown)) {
+  if (anchor && ANCHOR_TO_TAB[anchor] && drawn(ANCHOR_TO_TAB[anchor])) {
     return { section: sectionSlugForTab(ANCHOR_TO_TAB[anchor]), search: '', hash: `#${anchor}` };
   }
   return null;
@@ -171,7 +174,8 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
   // Hidden, the custom content page's own address is no section: it lands on the front page.
   const hiddenSectionRoute = (standalone && routeSection === 'custom' && !customShown)
     // Hidden, the Operations section's address is no section either (CURES AFTER 16, item (32)).
-    || (standalone && routeSection === 'operations' && !compendiumOperationsShown());
+    || (standalone && routeSection === 'operations' && !compendiumOperationsShown())
+    || (standalone && routeSection === 'calamity' && !compendiumCalamityShown());
   const activeTab = standalone
     ? (routeSection && !hiddenSectionRoute ? tabForSectionSlug(routeSection) || null : (entryFromRoute ? entryFromRoute.tab : null))
     : localTab;
@@ -411,7 +415,7 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
     body = (
       <>
         <CompendiumGlobalSearch onSelect={handleGlobalSelect} />
-          <CompendiumHubGrid sections={withoutHiddenOperations(customShown ? SECTIONS : SECTIONS_WITHOUT_CUSTOM)} customCount={doorClosed(DOOR.CUSTOM_CONTENT) ? 0 : customContentCount} launchLocked={!purchasesOpen()} onOpen={(s) => openSection(tabForSectionSlug(s))} />
+          <CompendiumHubGrid sections={withoutHidden(customShown ? SECTIONS : SECTIONS_WITHOUT_CUSTOM)} customCount={doorClosed(DOOR.CUSTOM_CONTENT) ? 0 : customContentCount} launchLocked={!purchasesOpen()} onOpen={(s) => openSection(tabForSectionSlug(s))} />
       </>
     );
   } else if (activeTab !== 'custom') {
