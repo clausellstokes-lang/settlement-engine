@@ -1436,14 +1436,26 @@ begin
 
   -- the ruler's ties (tiesFaced)
   if ruler_id <> '' and jsonb_typeof(rec -> 'relationships') = 'array' then
+    -- the numbers of those that speak of the trade, read without the two names: a name may hold any word (tradeTie)
+    keep := (select coalesce(jsonb_agg(e.n), '[]'::jsonb) from jsonb_array_elements(rec -> 'relationships') with ordinality as e(v, n)
+      where coalesce(jsonb_typeof(e.v) = 'object' and ((e.v -> 'from') = to_jsonb(ruler_id) or (e.v -> 'to') = to_jsonb(ruler_id))
+                     and replace(replace(replace(concat_ws(' ', public._reader_face_str(e.v -> 'type'), public._reader_face_str(e.v -> 'typeName'), public._reader_face_str(e.v -> 'archetypeKey'),
+                           public._reader_face_str(e.v -> 'description'), public._reader_face_str(e.v -> 'tension')), '_', ' '),
+                           public._reader_face_str(e.v -> 'npc1Name'), ''), public._reader_face_str(e.v -> 'npc2Name'), '') ~* trade, false));
+    -- the tie the page leads with, where it is one of those, leaves with it (leadLeaves)
+    if jsonb_typeof(rec -> 'prominentRelationship') = 'object' and public._reader_face_str(rec #> '{prominentRelationship,npc1}') <> ''
+       and exists (select 1 from jsonb_array_elements(rec -> 'relationships') with ordinality as e(v, n) where keep @> to_jsonb(e.n)
+                    and public._reader_face_str(e.v -> 'npc1Name') = public._reader_face_str(rec #> '{prominentRelationship,npc1}')
+                    and public._reader_face_str(e.v -> 'npc2Name') = public._reader_face_str(rec #> '{prominentRelationship,npc2}')
+                    and public._reader_face_str(e.v -> 'typeName') = public._reader_face_str(rec #> '{prominentRelationship,type}')) then
+      out := out - 'prominentRelationship';
+    end if;
     out := jsonb_set(out, '{relationships}', (
       select coalesce(jsonb_agg(e.v
                || case when told_role is not null and (e.v -> 'from') = to_jsonb(ruler_id) and e.v ? 'npc1Role' then jsonb_build_object('npc1Role', told_role) else '{}'::jsonb end
                || case when told_role is not null and (e.v -> 'to') = to_jsonb(ruler_id) and e.v ? 'npc2Role' then jsonb_build_object('npc2Role', told_role) else '{}'::jsonb end order by e.n), '[]'::jsonb)
         from jsonb_array_elements(rec -> 'relationships') with ordinality as e(v, n)
-       where not coalesce(jsonb_typeof(e.v) = 'object' and ((e.v -> 'from') = to_jsonb(ruler_id) or (e.v -> 'to') = to_jsonb(ruler_id))
-                          and replace(concat_ws(' ', public._reader_face_str(e.v -> 'type'), public._reader_face_str(e.v -> 'typeName'), public._reader_face_str(e.v -> 'archetypeKey'),
-                                                public._reader_face_str(e.v -> 'description'), public._reader_face_str(e.v -> 'tension')), '_', ' ') ~* trade, false)));
+       where not keep @> to_jsonb(e.n)));
   end if;
 
   out := public._reader_face_strings(public._reader_face_titles(out, h, ruler), h, ids, true);
