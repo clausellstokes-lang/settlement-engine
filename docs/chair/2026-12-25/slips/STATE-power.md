@@ -1,14 +1,105 @@
 # SLIPS POWER: the state of the lane
 
-Lane `lane/slips-power-2026-12-25`, cut from `lane/join-7-2026-12-25` at ccb8a3b1. The list is `power.md` beside this file (58 pairs).
+Lane `lane/slips-power-2026-12-25`, cut from `lane/join-7-2026-12-25` at ccb8a3b1; that lane is merged in at e27ef4f7. The list is `power.md` beside this file (58 pairs).
 
 ## What stands
-Nothing is cured yet. The writers of the lines are found and the births to measure on are forged.
+- ONE STATE OF THE SEAT: `src/domain/seat/seatState.js` (its share and the others', ahead, level or behind, who is at odds with it, whether people argue over who
+  leads next, whether the rule is told as stable). The line that says why, the lines on the rule and the succession and a person's card read it.
+- THE POWER PAGE'S LINES are struck where that state denies them: `src/domain/display/stateProse/seatLineDisqualifiers.js`, by the crime desk's own way.
+  The atom `seat outranked` stays as it was: the forge deals a settlement's past by it, and three of 330 births moved when it read the shares.
+- STORED LINES in new words: the forge writes them; a settlement saved before prints them so through `src/domain/display/linesSaidAnew.js` (from `townPrinted.js`
+  and `churchLineShown`). The record is not rewritten, and a maker's words are left alone.
+- A PERSON'S PLACE beside the rest of the record: `src/domain/people/cardPlaceShown.js`, at the birth's end and at print (`npcOnImportsOf`).
+- THE HOUSES BEHIND A POWER: Institutions, the book and Power give one list (`powerSupport.js :: houseBacksOnPageOf`).
+- NO DRAW MOVES: 330 births (40 of each size, 15 more of each under the crises) have the same people, houses, goods, figures and past, in the same order. Two
+  things beside words follow the cures: the waverer of a crisis may be another person, and a trouble's hook may be another line of its table.
 
-## What is next
-1. The seat beside a stronger power: one reading of the shares for every line that says who is stronger.
-2. A person's card beside Power, the houses behind a power, the criminals' lines, wants about a person's own power.
-3. The rest of the list, then the sweep `tests/domain/coherence/slipsPower.test.js`.
+## Each number
+Cured, with the place:
+- 12, 41 the tie names who governs, no offices (`factionDynamics.js`). 19 the small ring's own line says nothing of being tolerated (`claimStanding.js`, `rulingStructure.js`, `majorPowers.js`).
+- 22 no generations (`governmentGrid.js`). 23 few paid hands (`npcStructureVariants.js`). 148, 201, 266 no "hereditary"; 126, 265 no "last word" (`seatedRoster.js`, `claimStanding.js`).
+- 24 "worth buying" is said only within half of the first, and a line of little say goes there (`factionStanding.js`, `ownLines.js`); 231 by the same reading.
+- 53, 84, 200 and 54 the wants name no power (`goalFamilies.js`). 58 (`factionDynamics.js`). 66, 67, 80, 126, 154, 183, 212, 230, 267 (`seatLineDisqualifiers.js`).
+- 79 (`outsiderImpressions.js`). 81, 104 the two hooks (`historyData.js`). 96, 120 (`crisisCast.js`, `castApart.js`). 97, 131 (`powerSupport.js`). 119 (`institutionalCatalog.js`).
+- 127 a power near the ruler's strength is said to be so on the card (`cardStandingRead.js`). 128 (`rumorLines.js`), 129 no vote against a power one is bound to (`factionDynamics.js`).
+- 146 (`narrativeText.js`). 147, 184 (`governmentWhyLines.js`, `whyThisGovernment.js`). 155 the folk's line names no lord (`linesSaidAnew.js`: the stored words are the server's too, migration 254).
+- 156, 232, 233 (`cardPlaceShown.js`). 165 (`dmPowerLines.js`). 176 the issue is told so that a hidden ring can have it (`conflictIssues.js`, its id as before).
+- 185, 263, 264, 281, 296 the calm lines and two limits in words that hold beside a trouble (`npcStructureVariants.js`, `npcStructure.js`).
+- 187, 249 the hall is no governor's (`houseNamesByCulture.js`; the old names stay among a withheld house's names). 228, 229 (`legitimacyHeld.js`, `historyKindNames.js`).
+- 234 the guild rules nobody (`defenseDisplay.js`). 255 a quarrel names no friend (`hookNames.js`). 260 (`widenedTieLines.js`).
+- Beside the list: "The guilds are a power" where no guild stands (`RECEIPT_POOLS_DOSSIER_STATE.md`, one row of the corrections' table).
 
-## What is red
-Nothing by this lane.
+Left:
+- 34 who speaks for a power in a conflict is the work of `conflicts.js`, which this lane leaves alone. A person may sit in two powers and speak for one.
+- The New Faith and the like are groups that lean on a power: one may weigh more than the ruler while the line that says why counts powers alone. The rule and
+  succession lines no longer say that nobody is stronger beside it.
+
+## Every new sentence
+Power, "Rule and succession":
+1. The hall at {settlement} stays with {faction} for now, though the strongest power there is another.
+2. A stronger power than {faction} stands at {settlement}, but the hall has not changed hands so far.
+3. People at {settlement} argue over who will lead next, but the hall is still with {faction}.
+4. The argument at {settlement} is over who will lead next. Nobody has moved against the present {seat}.
+Power, "How it is governed":
+5. The {seat} at {settlement} settles small matters at once. Large ones wait until other powers agree.
+6. Small matters are settled at {settlement} in one visit to the hall. Anything larger takes longer.
+7. People who work at a trade run {settlement}, and prices and wages come first with them.
+Power, the line that says why (after "because"):
+8. {rival} {are} too strong to ignore
+9. no power here is strong enough to rule alone
+Power, a power's card and the head:
+10. The people who hold land here also hold the seat; land and rents come before other business.
+11. Noble families with land and old privileges; active in local politics.
+12. Ordinary residents trusted with the common business, whatever their trade.
+13. A local protection operation; its people know the ground better than anyone sent after them.
+14. One family owns the land, and its head rules everyone who lives on it.
+Power, the ties, and the clerk's inference:
+15. The Manor still has its titles, but the Elders have taken most of its power. (With merchants above it: but merchant money and the Elders have taken; in a settlement saved before: those who govern have taken.)
+16. Nobody else here can make what the Artisans make, so the merchants pay their price.
+17. Organized Crime works against the Officials and has not got the better of them.
+Power, a conflict:
+18. What outsiders are told about the place
+People, their place:
+19. Holds the seat, and deals with whatever comes to its door.
+20. Commands those under arms, and sees that the walls are manned.
+21. Commands those under arms, who watch the market crowds among their other duties.
+22. Commands those under arms in a large place, where much of the work is small quarrels.
+23. Keeps those under arms ready for when they are needed.
+24. Commands those under arms; the work is the rounds, the roll and the pay.
+25. Leads a squad on routine work.
+26. Leads the faith, and sees to its weddings, feast days and burials.
+27. Leads the faith, and knows who comes to pray and who has stopped coming.
+28. Heads the casters, with ordinary charms and wards to make.
+29. Heads the casters, whose place is secure and whose spells are wanted.
+30. Heads the casters, whose spells are in demand but whose word counts for little beyond them.
+31. Heads the leading house in the trade, with a secure hold on it and a real say.
+32. Heads the leading house in the trade, though its word counts for little beyond the trade.
+33. Leads the Artisans and still has a trade to run.
+34. Speaks for the Artisans when those who govern want an answer.
+35. Is the one the Artisans turn to when something must be decided.
+People, their limits, wants and standing:
+36. Nothing large is done here until enough of the council agrees.
+37. Has few paid hands, so nothing large is done unless the neighbours are willing.
+38. Has few paid hands to make its word stick, and must win people back one household at a time.
+39. Doing the work well earns thanks, and seldom anything more.
+40. Cannot keep more under arms than the place can feed.
+41. Find out who {below} has been meeting in private.
+42. Let people see {above} get something wrong.
+43. close to the ruling power in strength
+Ties between people:
+44. In most quarrels here, {one} and {other} are on the same side, and they seldom need to ask.
+Overview, Daily life, History, Plot hooks, Rumours, Crisis:
+45. Those who make and sell things are a power at {settlement}, and anyone trading at its market reckons with them.
+46. Getting anything done here means winning over several sides.
+47. The {event} changed who has a say here, and every household still tells it the way its own side remembers it
+48. Right to rule (the name of the tension)
+49. Someone who hopes to lead next wants an errand done quietly before people choose
+50. One of the watch is on the payroll of the criminal network
+51. {power} will not let {otherPower} come out ahead in anything.
+52. a member of a power that lives by trade, with the seat itself in dispute
+Institutions, Defence:
+53. An elected council would answer to more people. (the second sentence of the town council)
+54. The town's notables gather, unelected, and settle its common business by consensus. (its second sentence is gone)
+55. Chance thieves leave alone whoever pays it, and it has a hand in a good deal else.
+56. Government house, Government palace (the town hall and the city hall in the Arabic tradition); Meeting hall, Great hall (in the steppe's)
+57. The great hall of the city. (the city hall's line in the steppe's tradition)

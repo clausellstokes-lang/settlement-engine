@@ -175,6 +175,7 @@ describe('B3 the origin line says where the place stands and what the record hol
   /** @param {string} seed @returns {string} */
   const origin = (seed) => String(born(seed).settlementReason?.[0]);
   /** [id, seed, must not print, what prints instead] */
+  // SLIPS POWER 2026-12-25: the line says that an event changed who has a say, for the Power page rests the rule on another ground
   const CURED = /** @type {Array<[string, string, RegExp, RegExp]>} */ ([
     ['B20939', 'r2s-plague_onset-thorp-0', /most of what it owns arrived/, /its news has always come on somebody else's cart\.$/], // BAR2-PLACES (PL2, 2026-11-15): re-keyed by its text (no generations claimed),
     ['09370', 'r2s-famine-city-3', /^Founded at a junction/, /^Built at a meeting of roads, and whoever holds it/],
@@ -233,13 +234,14 @@ describe('B3 the origin line says where the place stands and what the record hol
 describe('B3 (N9) the political flavour claims no legitimacy the record lacks (TAIL-NARRATIVE-2 batch 3)', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
   /** [id, seed, must not print, what prints instead] */
+  // SLIPS POWER 2026-12-25: the line says that an event changed who has a say, for the Power page rests the rule on another ground
   const CURED = /** @type {Array<[string, string, RegExp, RegExp]>} */ ([
     ['B00042', 'r2r-town-57', /provisional quality/, /The current governing arrangements are a compromise nobody fully chose: left over from the Succession Crisis/],
     ['B00042', 'r2s-infiltrated-metropolis-1', /provisional quality/, /The current governing arrangements are a compromise nobody fully chose/],
-    ['B00042', 'r2r-metropolis-34', /provisional quality|not whether they deserve it/, /The Land Dispute decided who holds power here, and every household still tells it the way its own side remembers it/],
-    ['B00042', 'r2s-under_siege-town-52', /provisional quality|the powers are still arguing/, /The Interregnum decided who holds power here, and every household still tells it/],
-    ['political_heavy[4]', 'r2r-city-16', /not whether they deserve it/, /decided who holds power here, and every household still tells it the way its own side remembers it/],
-    ['political_heavy[4]', 'r2r-metropolis-46', /not whether they deserve it/, /decided who holds power here, and every household still tells it the way its own side remembers it/],
+    ['B00042', 'r2r-metropolis-34', /provisional quality|not whether they deserve it/, /The Land Dispute changed who has a say here, and every household still tells it the way its own side remembers it/],
+    ['B00042', 'r2s-under_siege-town-52', /provisional quality|the powers are still arguing/, /The Interregnum changed who has a say here, and every household still tells it/],
+    ['political_heavy[4]', 'r2r-city-16', /not whether they deserve it/, /changed who has a say here, and every household still tells it the way its own side remembers it/],
+    ['political_heavy[4]', 'r2r-metropolis-46', /not whether they deserve it/, /changed who has a say here, and every household still tells it the way its own side remembers it/],
   ]);
   it('the line that left the pool prints nowhere it printed; the slot holds a line of the same pool (every row)', () => {
     expectNoSeedFailures(collectSeedFailures(CURED, ([id, seed, gone, instead]) => {

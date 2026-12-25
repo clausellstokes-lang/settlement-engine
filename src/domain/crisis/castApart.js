@@ -1,13 +1,10 @@
 /**
- * domain/crisis/castApart.js: WHO IS KEPT APART IN A CRISIS'S CAST (SLIPS POWER, 2026-12-25), two small readings of `crisisCast.js`.
+ * domain/crisis/castApart.js: WHO IS KEPT APART IN A CRISIS'S CAST (SLIPS POWER, 2026-12-25), a small reading of `crisisCast.js`.
  * A leaf: no import, no draw.
  * @enforced-by tests/domain/crisis/castApart.test.js
  */
 
 /** @typedef {{ role: string, kind: string, id: unknown, name: string, reason: string, temporary?: boolean }} Row */
-
-/** A power of the crafts by its own name (`dossier/powerSupport.js :: CRAFT_SAID`, the page's own word for it): its members are no merchants. */
-export const OF_THE_CRAFTS = /artisan|craft|maker/i;
 
 /**
  * The waverers without the instigator's own power: a power that stirs the crisis could not go either way in it.

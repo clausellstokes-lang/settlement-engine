@@ -32,12 +32,13 @@ describe('the lines left in each state', () => {
   test('one person decides, alone or with powers at odds with the seat', () => {
     expect(vids('autocrat', town())).toEqual([1, 2, 3, 4, 5, 6]);
     expect(vids('autocrat', town({ tie: 'tense' }))).toEqual([3, 5, 6, 7, 8]);
+    expect(vids('autocrat', town({ own: 19, rival: 22 }))).toEqual([1, 3, 5, 6, 7, 8]);
   });
   test('a majority, a seat of the crafts, a stable rule', () => {
     expect(vids('council', town({ way: 'assembly' }))).not.toContain(1);
     expect(vids('merchant_league', town({ kind: 'craft' }))).toEqual([2, 3, 4, 5]);
     expect(vids('merchant_league', town({ kind: 'merchant' }))).toEqual([1, 2, 3, 4]);
-    expect(vids('riskLabel: Critical. The seat could fall', town())).toEqual([1, 3]);
+    expect(vids('riskLabel: Critical. The seat could fall', town())).toEqual([3]);
     expect(vids('riskLabel: Critical. The seat could fall', town({ stability: 'Tense (the hall\'s orders are refused)' }))).toEqual([1, 2, 3]);
   });
 });

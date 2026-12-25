@@ -56,6 +56,7 @@ const TABLE = /** @type {any} */ (troubleHooks).TROUBLE_HOOKS ?? {};
 const POOLS = /** @type {Record<string, Array<{ text: string, needs?: string[], excludes?: string[] }>>} */ (Object.fromEntries(
   Object.keys(TABLE).map((kind) => [kind, typeof troubleHookPool === 'function' ? troubleHookPool(kind) : []])));
 /** Each kind's pool as it stood at 7903d6bb7, written by `tests/fixtures/troubleHooksPoolsSnapshot.mjs` (never typed). */
+// SLIPS POWER 2026-12-25: two lines of the snapshot (a captain, an ailing ruler) stand in their new words, in their old places
 const SNAPSHOT = JSON.parse(readFileSync(new URL('../fixtures/trouble-hooks-pools.snapshot.json', import.meta.url), 'utf8'));
 const RULED = Object.freeze({
   crime_wave: 16, guild_conflict: 16, resource_scarcity: 9, external_threat: 9,

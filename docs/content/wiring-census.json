@@ -54957,7 +54957,7 @@
       "name": "CAST_REASONS",
       "drawKind": "T",
       "drawSite": "crisisCast.js:461-701 (src/domain/crisis/crisisCast.js)",
-      "lines": 53,
+      "lines": 52,
       "declares": [],
       "lineDeclares": {
         "crisis: hunger": 1,
@@ -54969,7 +54969,7 @@
         "no walls": 1,
         "walls": 1
       },
-      "undeclared": 45,
+      "undeclared": 44,
       "crisisScoped": false
     },
     {

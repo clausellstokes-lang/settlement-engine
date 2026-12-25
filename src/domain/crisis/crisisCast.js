@@ -25,7 +25,7 @@
  * Pure: no store, no React, no I/O, no rng.
  */
 
-import { STRESSOR_CATALOG } from '../worldPulse/stressorsCore.js'; import { OF_THE_CRAFTS, waverersApartFrom } from './castApart.js';
+import { STRESSOR_CATALOG } from '../worldPulse/stressorsCore.js'; import { waverersApartFrom } from './castApart.js';
 import { GEN_TO_PULSE_TYPE } from '../stressorPicker.js';
 import { factionArchetype, FACTION_ARCHETYPES } from '../factionArchetypes.js';
 import { governingFactionOf } from '../rulingPower.js';
@@ -210,8 +210,8 @@ export const CAST_REASONS = Object.freeze({
   // R2-CODE-B item 4 (the cold list REVIEW-W2A-3 #855: "Zuma Kanil · a merchant" for the master smith):
   // "a merchant" is said of the person, so only of one whose own role is trade (TRADE_ROLE); any other
   // member of the merchant power is named by the power, not by a trade the record does not give them.
-  treaterMerchantMember: "a member of the merchants' power, with the seat itself in dispute",
-  treaterCraftMember: "a member of the craft workers' power, with the seat itself in dispute", treaterSeat: 'holds the seat', // the crafts are counted with the trade, and are no merchants
+  treaterMerchantMember: 'a member of a power that lives by trade, with the seat itself in dispute', // the crafts are counted with the trade, and are no merchants
+  treaterSeat: 'holds the seat',
   collaboratorCorrupt: 'corrupt, with ties to the underworld',
   collaboratorAmbition: 'the most ambitious of a power that gains',
   collaboratorLinked: "the famine's exploiter, first to deal with the occupier",
@@ -1022,7 +1022,7 @@ export function treaterCandidates(s) {
   const out = [];
   if (legitimacyContested(s)) {
     for (const f of factionsOf(s).filter((x) => factionArchetype(x) === A.MERCHANT)) {
-      for (const n of membersOf(s, factionName(f))) out.push(npcRow(n, 'treater', TRADE_ROLE.test(str(cultureTrueFaceOfRole(n))) ? CAST_REASONS.treaterMerchant : OF_THE_CRAFTS.test(factionName(f)) ? CAST_REASONS.treaterCraftMember : CAST_REASONS.treaterMerchantMember));
+      for (const n of membersOf(s, factionName(f))) out.push(npcRow(n, 'treater', TRADE_ROLE.test(str(cultureTrueFaceOfRole(n))) ? CAST_REASONS.treaterMerchant : CAST_REASONS.treaterMerchantMember));
     }
   }
   out.push(...seatRows(s, 'treater', CAST_REASONS.treaterSeat, CAST_REASONS.treaterSeat));

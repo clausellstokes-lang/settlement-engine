@@ -24,7 +24,7 @@ export const SEAT_LINE_FACTS = Object.freeze({
   'a rival stands level': (s) => s.standing === 'level',
   'the rule is stable': (s) => s.stable,
   'a power is at odds with the seat': (s) => s.bargains,
-  'no power is at odds with the seat': (s) => !s.bargains,
+  'the seat settles all by itself': (s) => !s.bargains && s.standing !== 'behind',
   'the majority decides': (s) => s.way === 'assembly',
   'the crafts hold the seat': (s) => s.kind === 'craft',
   'the crafts do not hold the seat': (s) => s.kind !== 'craft',
@@ -52,14 +52,15 @@ export const SEAT_LINE_DISQUALIFIERS = Object.freeze({
     9: line('People at {settlement} argue over who will lead next', 'nobody argues over the succession'),
   }),
   'DS-POW-4::riskLabel: Critical. The seat could fall': Object.freeze({
+    1: line('The title alone will not save the {seat} at {settlement}', 'the rule is stable'),
     2: line('The hall at {settlement} could change hands within the season', 'the rule is stable'),
   }),
   'DS-POW-5::autocrat': Object.freeze({
     1: line('Decisions come quickly from the {seat} at {settlement}', 'a power is at odds with the seat'),
-    2: line('Nobody at {settlement} waits long for an answer', 'a power is at odds with the seat'),
-    4: line('One audience with the {seat} at {settlement} is enough', 'a power is at odds with the seat'),
-    7: line('The {seat} at {settlement} settles small matters at once', 'no power is at odds with the seat'),
-    8: line('Small matters are settled at {settlement} in one visit', 'no power is at odds with the seat'),
+    2: line('Nobody at {settlement} waits long for an answer', 'a power is at odds with the seat', 'a rival stands above'),
+    4: line('One audience with the {seat} at {settlement} is enough', 'a power is at odds with the seat', 'a rival stands above'),
+    7: line('The {seat} at {settlement} settles small matters at once', 'the seat settles all by itself'),
+    8: line('Small matters are settled at {settlement} in one visit', 'the seat settles all by itself'),
   }),
   'DS-POW-5::council': Object.freeze({
     1: line('Decisions at {settlement} are slow because the whole {seat} must agree', 'the majority decides'),
