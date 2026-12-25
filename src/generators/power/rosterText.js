@@ -47,10 +47,11 @@ export function standingForceOf(institutions) {
 /**
  * Who stands here of those the standing sentences speak of: the force's words and, by the reader of a power's own line, whether anybody of the
  * clergy does. Asked where a card is finished; the settles before it do without the second.
- * @param {unknown} institutions @param {unknown} people the settlement's people @returns {{ body: string, clergy: boolean }}
+ * @param {unknown} institutions @param {unknown} people the settlement's people @returns {{ body: string, clergy: boolean, armed: boolean }}
  */
 export function presenceOf(institutions, people) {
-  return { ...standingForceOf(institutions), clergy: standsHere({ institutions, npcs: people }).clergy };
+  const { clergy, armed } = standsHere({ institutions, npcs: people });
+  return { ...standingForceOf(institutions), clergy, armed };
 }
 
 /**

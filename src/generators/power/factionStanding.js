@@ -127,7 +127,7 @@ const saysItsOwnWay = (f) => !!f.of && isPowerOfACrisis(String(bornNameOf(f.fact
  * The grid's law marks a power, whose name says no council: there the seat's own `way` says whether one sits (`councilSits`).
  * `force` says who stands: where nobody armed does (`body` the fallback word) no sentence speaks of a guard or an arrest; where a caller says that
  * nobody of the clergy does (`clergy` false) none says what the clergy do or say.
- * @param {any[]} factions @param {{ body: string, clergy?: boolean }} [force] @param {{ publicLegitimacy?: any, config?: any, factionRelationships?: unknown, way?: unknown } | null} [seat]
+ * @param {any[]} factions @param {{ body: string, clergy?: boolean, armed?: boolean }} [force] @param {{ publicLegitimacy?: any, config?: any, factionRelationships?: unknown, way?: unknown } | null} [seat]
  */
 export const annotateFactionStanding = (factions, force = { body: 'garrison' }, seat = null) => { // F1: `force` is `defenseFacts.js :: forceWordsOf`, the garrison's words by default
       var factionNames = factions.map(function (f) {
@@ -176,7 +176,7 @@ export const annotateFactionStanding = (factions, force = { body: 'garrison' }, 
         // people, the agent rung of `hallCapture.js :: hallCaptureOf`; the rows' reading: `factionDynamics.js :: tieReadsBought`), handed by the settles after the coherence seam
         // (`seat.factionRelationships`: `rosterText.js`); the power step's first call hands none, its writes stand
         seatBought = seatBoughtOf(factions) || tieReadsBought(seat?.factionRelationships), // BAR8-K-POWERS (13g)
-        armed = force.body !== NOBODY_ARMED, clergy = force.clergy !== false;
+        armed = force.armed ?? force.body !== NOBODY_ARMED, clergy = force.clergy !== false;
       factions.forEach(function (faction, rank) {
         var power = faction.power,
           factionName = faction.faction,

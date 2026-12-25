@@ -131,8 +131,8 @@ const BASELINE_EDGES = Object.freeze({
   'src/domain/townEdit/placesAnew.js': ['../../generators/narrativeGenerator.js', '../../generators/people/castPowers.js', '../../generators/people/mintTitles.js', '../../generators/people/settleStanding.js', '../../generators/people/standing.js', '../../generators/people/unity.js'],
   // placesMade.js: the mark of a maker's own tie or quarrel is the one the forge's ties read (`makersMarkOf`)
   'src/domain/townEdit/placesMade.js': ['../../generators/people/tiesFollow.js'],
-  // powerCards.js: each power's card is asked of the one function that lays a birth's cards (cardsToday.js), and of who stands here
-  'src/domain/townEdit/powerCards.js': ['../../generators/power/cardsToday.js', '../../generators/power/claimStanding.js', '../../generators/power/ownLines.js'],
+  // powerCards.js: each power's card is asked of the one function that lays a birth's cards (cardsToday.js), and which lines are a claim
+  'src/domain/townEdit/powerCards.js': ['../../generators/power/cardsToday.js', '../../generators/power/claimStanding.js'],
   // powerTiesAnew.js: the ties between the powers, the word for stability and the recent conflict, asked of the record as it stands
   'src/domain/townEdit/powerTiesAnew.js': ['../../generators/power/tiesToday.js'],
   'src/domain/townEdit/removeEntry.js': ['../../generators/factionDynamics.js', '../../generators/narrative/historyCoherence.js', '../../generators/people/representatives.js'],
