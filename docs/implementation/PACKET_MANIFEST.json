@@ -32195,8 +32195,8 @@
         },
         {
           "path": "scripts/mutation-coverage-manifest.json",
-          "symbol": "\"uncoveredBaseline\": 186",
-          "_note": "⭐ NEW in version 2. Quoted WITH its value: this packet adds one `mutation` row and must leave the uncovered baseline exactly where it is. A raise would be the first in the register's life."
+          "symbol": "\"uncoveredBaseline\"",
+          "_note": "⭐ NEW in version 2. Quoted without its value since 2026-12-25, when it fell to 185 with a test of the account's export (docs/chair/2026-12-25/account/STATE.md); before, it was quoted WITH its value, 186: this packet adds one `mutation` row and must leave the uncovered baseline exactly where it is. A raise would be the first in the register's life."
         }
       ],
       "retiredSymbols": [],

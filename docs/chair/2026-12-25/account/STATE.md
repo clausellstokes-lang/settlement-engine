@@ -6,17 +6,19 @@ Three wishes of the owner for the account page: A the three switches on by defau
 
 - C. Before "Discord" and "Google" under Security, "Sign-in methods", stands that company's own mark (components/auth/providerMarks.jsx, unchanged), with the gap of the sign-in form. One a row, none in the button.
 - A. The three switches are on for an account that has not chosen; research and market never run without an account, in the browser and on the server; migration 267 (written, applied nowhere); the words of the two rows, the Privacy policy (version 3), the sign-up form.
-
 - B. "Import data" and "Export data" are gone from the Account page; the same file is gone from the Library's Select bar ("Export settlements (JSON)") and from the campaign folder ("Add settlements from an export file"). Every PDF, the campaign PDF, the Foundry module, the map picture and the frozen settlement's "Export PDF" stand. "Import notes" in the campaign folder stands: it is another feature, and only its last press led to the file. 25 files of src that nothing else used are gone. Database functions stand untouched.
 
 ## NEXT
 
-- The last gates.
+- Nothing in this lane. The three points under "Not cured" wait for the owner's word. Migration 267, the two edge functions (ingest-events, send-email) and the site go out by the owner's hand; no order among them is needed. No pull request was opened, by the order.
 
 ## RED, AND WHY
 
-- Old, by the same names over the start commit e604dbd5 (second worktree): copy/wordsBuildC RULED-7 V7; copy/landingClaimsParity 1; copy/landingProseGrounding 1; edgeFunctions/analyticsEventsBundle.freshness 2 (the committed bundle lags two events); lint/appVoice 1; lint/contractTestAntiVacuity 1; lint/entropyRootCensus 1 (the createPRNG figure); lint/mutationCoverageManifest 2; lint/observedShapeReaders 8; lint/oneList 1; lint/presumedThings 4; lint/sourceCitationIntegrity 2; lint/sovereigntyLightingContract 2; ui/dossierBookmarksSide 1; ui/homeLanding 7; ui/libraryLivingSurface 2; ui/newCampaignSwitch 1; ui/safetyReaderBytes 1; domain/display/offerStepsServed 5; components/adminMobileGate 1 ("a refused resync ...").
+- The gates: lint 0 errors, typecheck:ratchet 167 of 167, typecheck:domain:strict 1113 of 1113, validate:packets and validate:migration-head pass.
+- Old, by the same names over the start commit e604dbd5 (second worktree): copy/wordsBuildC RULED-7 V7; copy/landingClaimsParity 1; copy/landingProseGrounding 1; edgeFunctions/analyticsEventsBundle.freshness 2 (the committed bundle lags two events); lint/appVoice 1; lint/contractTestAntiVacuity 1; lint/entropyRootCensus 1 (the createPRNG figure); lint/mutationCoverageManifest 2; lint/observedShapeReaders 8; lint/oneList 1; lint/presumedThings 4; lint/sourceCitationIntegrity 2; lint/sovereigntyLightingContract 2; ui/dossierBookmarksSide 1; ui/homeLanding 7; ui/libraryLivingSurface 2; ui/newCampaignSwitch 1; ui/safetyReaderBytes 1; domain/display/offerStepsServed 5; build/sitemap 1; components/adminMobileGate 1 ("a refused resync ...").
 - scripts/.observed-shape-readers-baseline.json still holds rows of files that are gone. Its own door (`node scripts/check-observed-shape-readers.mjs --write`) refuses in a shallow checkout ("genesis is not a committed ancestor"); the test was red before.
+- A wide run by name, of about 600 files that touch what was changed, showed many more old reds (Create's screens, the dossier's words and prose walkers, viability, the ruling power's word, stale bundles of the edge functions). Each file red there was run over the start commit too, and only the names listed under THE BREAKER, 5, were mine. Those are cured.
+- Browser: e2e/signin-one-container has four red cases (SIGNIN 15 P7 G3 three, SIGNIN 16 E-32 one), the same four over the start commit. e2e/account-questions-on-paper, library-lines and signin-boxes are green. playwright.config.js starts an engine server that does not start on this ground (the committed engine bundle lacks four exports), so the cases were run by a copy of the config without it.
 - lint/sovereigntyLightingContract: its count of test files was far off before; my deletions move it further. Its figures are not touched here.
 - FOR THE CHAIR: tests/lint/negativeAssertionAnchor.walker.test.js (closed to this lane) holds inventory rows of test files that went with the feature (tests/lib/accountImport, tests/lib/importReconciliation, tests/lib/importReconciliationRecovery, tests/store/importReconciliationRpcProjection). It was not run; it may ask for those rows to go.
 
@@ -27,8 +29,8 @@ Three wishes of the owner for the account page: A the three switches on by defau
 
 ## PROOF
 
-- `npx vitest run tests/lib/consent.test.js tests/lib/consentSync.test.js tests/lib/researchCapture.test.js tests/lib/analyticsQueue.test.js tests/store/consentAtReturn.test.js tests/ui/privacySettings.test.jsx tests/ui/privacyDefaultWordsContract.test.jsx tests/components/privacyPolicyParity.test.js tests/security/consentAllOnDefault.pglite.test.js tests/security/consentPersonAdjacentDefault.pglite.test.js tests/ops/migrationRehearsal.test.js tests/ui/accountSecuritySection.test.jsx`
-- `deno test --allow-env --allow-net --no-check --frozen supabase/functions/ingest-events/` and `deno check --frozen supabase/functions/ingest-events/index.ts`
+- `npx vitest run tests/lib/consent.test.js tests/lib/consentSync.test.js tests/lib/researchCapture.test.js tests/lib/analyticsQueue.test.js tests/store/consentAtReturn.test.js tests/ui/privacySettings.test.jsx tests/ui/privacyDefaultWordsContract.test.jsx tests/components/privacyPolicyParity.test.js tests/security/consentAllOnDefault.pglite.test.js tests/security/consentPersonAdjacentDefault.pglite.test.js tests/ops/migrationRehearsal.test.js tests/ui/accountSecuritySection.test.jsx tests/ui/accountDataPrivacySection.test.jsx tests/copy tests/design/legalLinkInk.test.jsx tests/domain/customContentPromotionContract.test.js tests/lint/usageCodes.walker.test.js tests/store/customContentReaders.walker.test.js tests/ui/compendiumEntryCensus.test.jsx tests/ui/compendiumGrammar.test.jsx`
+- `deno test --allow-env --allow-net --no-check --frozen supabase/functions/ingest-events/ supabase/functions/send-email/` (55 pass) and `deno check --frozen supabase/functions/ingest-events/index.ts`
 
 ## HOW THE SWITCHES WORK NOW (A)
 
@@ -58,7 +60,7 @@ A fresh agent that had seen none of the reasoning. Cured:
 2. What a visitor did before signing in went out under the new account's research and market. Cured by whose-it-is on every record.
 3. What one account did could go out as the next one's research in the same browser. The same cure, and no research before the row has been read.
 4. An open Account page could turn on again what another device had turned off. A switch counts as moved only until a push has taken it.
-5. Five registers and tests of mine were red and not named here (governmentNeverAPower, customContentPromotionContract, architectureFreshness, advertisedUndoArming, customContentReaders); then found by the wide run: usageCodes, compendiumShutDoorOperations. All set to the new truth. The door "an import with its past" left governmentNeverAPower with the import.
+5. Five registers and tests of mine were red and not named here (governmentNeverAPower, customContentPromotionContract, architectureFreshness, advertisedUndoArming, customContentReaders); then found by the wide run: usageCodes, compendiumShutDoorOperations, compendiumEntryCensus, compendiumGrammar, slugifyIdiomBaseline, moduleScopeCwdRatchet, mutationCoverageManifest (its count of the uncovered). All set to the new truth. The door "an import with its past" left governmentNeverAPower with the import.
 6. "It is on until you turn it off." stood beside a switch that an old account's row has off. It is left out there.
 7. A row that arrived after another account had signed in changed that one's switches. It is thrown away now.
 8. Dead words in four documents, and one dead entry in src/lib/customContent.js.
