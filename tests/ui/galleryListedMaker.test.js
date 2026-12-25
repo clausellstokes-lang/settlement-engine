@@ -60,7 +60,8 @@ describe('the maker of a listed settlement, by publicIdentityOf alone', () => {
 
   test('"From the maker": the other listed settlements keep their addresses and carry no name', async () => {
     serve({ ...ROW, maker_name: 'Zq Ashen Quill' });
-    const d = await fetchPublicDossier('zq-listed');
+    // they come after the settlement, on their own: a failed one keeps it from opening no more
+    const d = Object.assign({}, ...await Promise.all((await fetchPublicDossier('zq-listed')).beside));
     expect(d.moreByCreator.map((t) => t.slug)).toEqual(['zq-other']);
     expect(JSON.stringify(d.moreByCreator)).not.toContain('Zq Row Author'); // anchored: the tiles are present, their slugs asserted on the line above
   });

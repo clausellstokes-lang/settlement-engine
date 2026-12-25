@@ -10,7 +10,7 @@
  * text field) after preventing the browser default, and pressing it again while
  * open closes the palette. Escape (inside the palette) also closes it.
  */
-import { useState, useEffect, lazy, Suspense } from 'react';
+import { useState, useEffect, Suspense } from 'react'; import { lazyAgain as lazy } from '../lib/lazyAgain.js';
 
 const CommandPalette = lazy(() => import('./CommandPalette.jsx'));
 

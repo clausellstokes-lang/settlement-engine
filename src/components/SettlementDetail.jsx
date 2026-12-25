@@ -1,4 +1,4 @@
-import React, { useState, useEffect, lazy, Suspense } from 'react'; import { endedAction } from '../lib/usage.js';
+import React, { useState, useEffect, Suspense } from 'react'; import { lazyAgain as lazy } from '../lib/lazyAgain.js'; import { tellBroken } from '../lib/brokenDossier.js'; import { endedAction } from '../lib/usage.js';
 // Drama (the theatre masks) is already in the first-paint icon set via the
 // Plot Hooks tab — reusing it for Session Mode adds no vendor-icons bytes.
 // Settlement PDF export drags in @react-pdf/renderer (~1MB) plus all PDF
@@ -450,7 +450,7 @@ export default function SettlementDetail({
       liveStore.markExported?.(); endedAction('export', 'done', { reason: kind === 'foundry' ? 'foundry' : 'pdf', ms: Date.now() - began });
       setExportSheetOpen(false);
     } catch (err) {
-      console.error(`[${kind} export] failed:`, err); endedAction('export', 'failed', { reason: kind === 'foundry' ? 'foundry' : 'pdf' });
+      console.error(`[${kind} export] failed:`, err); tellBroken(`export.${kind}`, err, currentSettlement?._seed); endedAction('export', 'failed', { reason: kind === 'foundry' ? 'foundry' : 'pdf' });
       setPdfError(t('errors.exportFail', { kind: kind === 'foundry' ? 'Foundry module' : 'PDF' }));
     } finally {
       setExporting(false);
@@ -475,7 +475,7 @@ export default function SettlementDetail({
       await downloadShareCard(summary); endedAction('export', 'done', { reason: 'image' });
       useStore.getState().markExported?.();
     } catch (err) {
-      console.error('[image export] failed:', err); endedAction('export', 'failed', { reason: 'image' });
+      console.error('[image export] failed:', err); tellBroken('export.image', err, currentSettlement?._seed); endedAction('export', 'failed', { reason: 'image' });
       setPdfError(t('export.imageError'));
     } finally {
       setImageExporting(false);

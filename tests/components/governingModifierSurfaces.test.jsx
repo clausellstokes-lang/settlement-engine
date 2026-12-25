@@ -28,7 +28,8 @@ const TOWNS = {
   // legend's five; the lowest r2r-city whose ruler stores arcane-advised, whose Power tab prints "mage counsel", and whose
   // governing row is in the five is city-17 (17 33 39 45 49 77 78 ... of 200; 56 the only one out of the five)
   'r2r-city-17': ['arcane-advised', 'mage counsel'],
-  'r2r-village-36': ['church-guided', 'church guidance'],
+  // SET TO THE NEW TRUTH 2026-12-25 (slips-place): this village's houses of the faith are temples, so its words are the temple's
+  'r2r-village-36': ['church-guided', 'temple guidance'],
   // RE-KEYED 2026-12-23 (RUN 22): was r2r-metropolis-16; its ruler is swayed otherwise now; the lowest of the family whose ruler stores it, first of the roster: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
   'r2r-metropolis-13': ['military-dominated', 'armed sway'],
   'r2r-hamlet-28': ['mage-advised', ''], // no arcane house: silent on every surface
@@ -65,7 +66,7 @@ describe('the ruling power\'s modifier prints through one reader on the Power ta
       const pdf = collectText(React.createElement(PowerStructure, { settlement: s, vm: buildViewModel({ settlement: s }), narrativeMode: false, stateProse: null }));
       expect(pdf.join(' '), 'anchored: the PDF chapter names the ruler').toContain(String(ruler.faction));
       expect(pdf.filter((t) => t.includes(key)), 'the PDF prints no stored key').toEqual([]);
-      const ALL_WORDS = ['mage counsel', 'armed sway', 'armed backing', 'church sway', 'church guidance', 'merchant sway', 'criminal sway'];
+      const ALL_WORDS = ['mage counsel', 'armed sway', 'armed backing', 'church sway', 'church guidance', 'temple sway', 'temple guidance', 'merchant sway', 'criminal sway'];
       expect(pdf.filter((t) => ALL_WORDS.includes(t)), 'the PDF prints the Power tab\'s words, or none').toEqual(words ? [words] : []);
       const { container } = render(<SummaryTab settlement={s} />);
       const text = container.textContent || '';
