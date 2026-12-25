@@ -3045,7 +3045,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
             "no crisis: threat, unrest",
             "no crime wave"
           ],
-          "text": "The people of {settlement} walk about at any hour without a second thought, and so can you.",
+          "text": "The people of {settlement} walk about without a second thought, and so can you.",
           "slots": [
             "settlement"
           ],

@@ -33,6 +33,7 @@ const BIRTHS = [
   ...['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'].flatMap((size) => Array.from({ length: 8 }, (_, i) => /** @type {[string, string, object]} */ ([`r2d-${size}-${i}`, size, {}]))),
   ...['under_siege', 'famine'].flatMap((crisis) => ['hamlet', 'village', 'town', 'city', 'metropolis'].map((size) => /** @type {[string, string, object]} */ ([`r2x-${crisis}-${size}`, size, only(crisis)]))),
   ...['wartime', 'occupied', 'politically_fractured'].flatMap((crisis) => ['village', 'city'].map((size) => /** @type {[string, string, object]} */ ([`r2x-${crisis}-${size}`, size, only(crisis)]))),
+  ['r1c-arabic-village', 'village', { culture: 'arabic' }], ['r1c-steppe-town', 'town', { culture: 'steppe' }], // a quarrel over a curfew
 ];
 const last = (/** @type {any[]} */ rows) => rows.filter((r) => !r.on).at(-1)?.id;
 const crisisOf = (/** @type {any} */ s) => [s.stress].flat().find((x) => x?.type)?.type;
@@ -63,7 +64,7 @@ function read(s) {
   const life = JSON.stringify(deriveDailyLife(s));
   const criminal = (s.powerStructure?.factions || []).filter((/** @type {any} */ f) => f.category === 'criminal');
   const gang = s.institutions.map((/** @type {any} */ i) => i.name).filter((/** @type {string} */ n) => /multiple criminal/i.test(n));
-  return { defence: defenceOf(s), life, account: governanceAccountOf(s)?.text || '', order: foundationRowsShown(s).find((r) => r.key === 'faction_power')?.word ?? '', standing: s.powerStructure?.publicLegitimacy?.label,
+  return { curfew: (s.conflicts || []).some((/** @type {any} */ q) => /curfew/i.test(q?.issue ?? '')), defence: defenceOf(s), life, account: governanceAccountOf(s)?.text || '', order: foundationRowsShown(s).find((r) => r.key === 'faction_power')?.word ?? '', standing: s.powerStructure?.publicLegitimacy?.label,
     quick: seatLensOf(s)?.rulingPower === 'autocrat', served: criminal.length === 1 && gang.length > 0 && gang.every((/** @type {string} */ n) => (houseBacksOnPageOf(s).get(n) || []).some((b) => b.faction === criminal[0].faction)) };
 }
 
@@ -75,6 +76,7 @@ const CLASSES = [
   ['1: a grievance is not hidden where Power prints that the rule is contested', (p) => ['Contested', 'Legitimacy Crisis'].includes(p.standing) && !GRIEVANCE.test(p.life)],
   ['1: visitors do not wait long where Power says that the hall is quick', (p) => p.quick && LONG_WAIT.test(p.life)],
   ['2: the order among the powers is not good where one of them takes no more orders', (p) => /no longer takes? the hall's orders|takes? no more orders from the hall/.test(p.account) && ['Adequate', 'Surplus', 'Strong'].includes(p.order)],
+  ['a curfew: nobody walks at any hour where a quarrel names one', (p) => p.curfew && /at any hour(?! is)|walk about after dark/.test(p.defence.replace(/Whoever walks out of [^.]*\./g, ''))],
   ['3: gangs that back the power at the head of the crime are not its rivals', (p) => p.served && /rival gangs contest|Rival gangs dispute|Rival crews|fighting over who runs/.test(p.defence)],
 ];
 
@@ -96,7 +98,7 @@ describe('round 2, defence: one page does not deny another, at a birth and after
   test('the settlements hold what the classes are read from', () => {
     expect([BORN.length, CHANGED.length].map((n) => n >= 60)).toEqual([true, true]);
     const all = [...BORN, ...CHANGED].map((t) => t.page);
-    expect([all.some((p) => GRIEVANCE.test(p.life)), all.some((p) => LONG_WAIT.test(p.life)), all.some((p) => p.quick), all.some((p) => p.served), all.some((p) => /no longer takes? the hall's orders|takes? no more orders/.test(p.account)), all.some((p) => p.order === 'Adequate')]).toEqual(Array(6).fill(true));
+    expect([all.some((p) => GRIEVANCE.test(p.life)), all.some((p) => LONG_WAIT.test(p.life)), all.some((p) => p.quick), all.some((p) => p.served), all.some((p) => /no longer takes? the hall's orders|takes? no more orders/.test(p.account)), all.some((p) => p.order === 'Adequate'), all.some((p) => p.curfew && /by day/.test(p.defence))]).toEqual(Array(7).fill(true));
   });
   describe.each(CLASSES)('%s', (_name, stands) => {
     test('at a birth', () => expect(BORN.filter((t) => stands(t.page)).map((t) => t.seed)).toEqual([]));

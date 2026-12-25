@@ -3028,7 +3028,7 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
             "no crisis: plague_onset",
             "crisis: any"
           ],
-          "text": "Visitors walk {settlement} at any hour unbothered; the only interest anyone takes in them is what they might buy.",
+          "text": "Visitors walk {settlement} unbothered; the only interest anyone takes in them is what they might buy.",
           "slots": [
             "settlement"
           ],
