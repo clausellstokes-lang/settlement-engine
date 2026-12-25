@@ -26,7 +26,7 @@ describe('a service row prints facts, never the machinery', () => {
   const town = (state) => ({
     name: 'Harrow', tier: 'town', config: { _fortuneLawVersion: 3 }, institutions: [{ name: 'Blacksmith', category: 'Crafts' }],
     availableServices: { equipment: [{ name: 'Weapons and armor', desc: 'Blades and mail.', institution: 'Blacksmith' }] },
-    economicState: { supplyMarks: [{ house: 'Blacksmith', state, wares: ['iron_ore'] }], tradeDependencies: [{ institution: 'Blacksmith', resource: 'Iron', severity: 'critical', impact: 'Supply route severed.' }] },
+    economicState: { primaryImports: ['Iron ore'], supplyMarks: [{ house: 'Blacksmith', state, wares: ['iron_ore'] }], tradeDependencies: [{ institution: 'Blacksmith', resource: 'Iron', severity: 'critical', impact: 'Supply route severed.' }] },
   });
   const rowOf = (state) => {
     const settlement = town(state);

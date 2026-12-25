@@ -36,6 +36,8 @@ beforeAll(async () => {
   const row = storedRows(town).find((r) => r.institution && serviceRowDependence(town, r).includes('input'));
   const laid = (/** @type {string} */ state) => {
     const t = structuredClone(town);
+    t.config.nearbyResourcesDepleted = []; // a quarry that is worked out would be stopped, whatever its mark (the slips list, 282)
+    t.economicState.primaryImports = [...t.economicState.primaryImports, 'Iron']; // "Trade dependent" is said where an import names the ware (the slips list, 49)
     t.economicState.supplyMarks = t.institutions.map((i) => ({ house: i.name, state, wares: ['bar_iron'] }));
     t.economicState.activeChains.forEach((c) => { if (c.status !== 'unexploited') { c.status = state === 'bought' ? 'vulnerable' : 'impaired'; c.supply = { state, wares: ['bar_iron'] }; } });
     return t;

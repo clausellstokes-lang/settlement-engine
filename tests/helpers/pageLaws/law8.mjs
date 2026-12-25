@@ -279,7 +279,7 @@ export function law8(T, town) {
   for (const p of readPeople(T)) {
     if (!/\b(sells?|will sell|will grind|will mix|deals in|rents)\b/i.test(p.deal)) continue;
     // the line's own hedge on the input ("when there is clay to be had"), or a sale from stock already made, is true of a short house
-    if (/to be had|what is on the shelves|from (?:the )?stores?\b/i.test(p.deal)) continue;
+    if (/to be had|when there is any to sell|what is on the shelves|from (?:the )?stores?\b/i.test(p.deal)) continue;
     let against = starved.get(p.house)?.against, how = starved.get(p.house) ? 'starved' : null;
     if (!against) {
       const c = T.cards.find((x) => x.name === p.house);

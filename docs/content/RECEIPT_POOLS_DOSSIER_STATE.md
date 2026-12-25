@@ -815,7 +815,7 @@ the access.
 3. `[street · no hunger · prices steady]` The town is well off, and people talk about what to build next. Nobody here talks about the price of bread.
 4. `[ledger · crisis: indebted]` {settlement} earns well, but much of what it earns goes to the outside power it owes.
 5. `[counterforce · crisis: any · no crisis: indebted · no crisis: under_siege]` {settlement} does well out of being easy enough to reach.
-6. `[threshold · crisis: any · no crisis: indebted]` In a lean year {settlement} would give up a few comforts and still have its bread.
+6. `[threshold · crisis: any · no crisis: indebted · food: ≥ secure]` In a lean year {settlement} would give up a few comforts and still have its bread.
 7. `[unfolding · crisis: any · no place debt · no crisis: unrest · no crisis: threat · no crisis: hunger]` {settlement} is still doing well, and nobody there looks very hard at the accounts.
 
 **COMBINATION C2: a high rung on a narrow approach (`isolated` / `mountain_pass`)**
@@ -1337,7 +1337,7 @@ sentence in two voices. **No named deaths.**
 4. `[ledger · hunger]` {settlement} raised more than it ate, and what it put by is what the hunger is being met from now.
 
 **SECURE**
-1. `[ledger · no hunger]` In an ordinary season {settlement} has enough to eat, or near enough.
+1. `[ledger · no hunger · no food surplus]` In an ordinary season {settlement} has enough to eat, or near enough.
 2. `[street · no hunger · no crisis]` There is enough food here. It is not a subject anyone raises unprompted.
 3. `[threshold · no hunger · stores: < 12]` {settlement} is fed, but what it keeps put by would not outlast a run of poor harvests.
 4. `[street · hunger]` The town ate well enough until the hunger came. What it had over went first.
@@ -1409,7 +1409,7 @@ sentence in two voices. **No named deaths.**
 **FOOD SOURCES: one source**
 1. `[ledger · no crisis: famine · no source spent · no own plots]` {settlement}'s own food comes first of all from its {good}, so one bad year for the {good} is felt across the whole town.
 2. `[street · no source spent · no own plots]` Of the food {settlement} raises for itself, its {good} comes first, and after a poor season for the {good} there is less to go round.
-3. `[unfolding · no crisis: famine · no source spent · no own plots]` A bad season for the {good} is felt at every table in {settlement}, which leans first on its {good} for food.
+3. `[unfolding · no crisis: famine · no source spent · no own plots]` A bad season for the {good} is felt at every table in {settlement}. Of the food raised here, the {good} comes first.
 4. `[ledger · source spent]` {settlement}'s own food once came first from its {good}. Now that the grounds are worked out, the town raises less for itself.
 5. `[street · source spent]` There is less of {settlement}'s own food on every table since the grounds of its {good} were worked out.
 6. `[ledger · own plots · no source spent]` {settlement}'s own food comes from its {good} and from the holdings its families till, so a bad season for either is felt at every table.
@@ -1742,10 +1742,10 @@ A composed page draws one of each grain, never two.
 3. `[counterforce]` {settlement} has no advantage of any kind and has lasted anyway, on work alone.
 
 **STRATEGIC VALUE: the generator's assessment, framed** *(the string is printed beneath; the prose never restates it)*
-1. `[ledger]` Others want {settlement} for what it controls. The people who live there see little of that value.
+1. `[ledger]` Others want {settlement} for what it controls.
 2. `[visitor]` Anyone who looks at {settlement}'s position can see why someone would want to hold it.
 3. `[street]` The people of {settlement} know what their ground is worth to others, and know that is reason enough for someone to come for it.
-4. `[threshold · no crisis: under_siege]` The powers around {settlement} know what its ground is worth. Little of that worth stays in the town.
+4. `[threshold · no crisis: under_siege]` The powers around {settlement} know what its ground is worth.
 5. `[unfolding · colour]` As long as others value {settlement}'s position, the town will have to deal with them and their offers.
 6. `[counterforce · colour]` {settlement}'s position is worth watching over, since whoever holds it holds what others want.
 
@@ -1761,14 +1761,14 @@ A composed page draws one of each grain, never two.
 3. `[counterforce]` For as long as {settlement} has stood, its {resource} has been there to take, and nobody has found it worth selling beyond the town.
 
 **EXPLOITATION: `partiallyExploited`**
-1. `[ledger · no crisis: under_siege]` {settlement} does part of the work its {resource} could support, then sells the raw material on.
-2. `[visitor · no crisis: under_siege]` {settlement} sends its {resource} out half-finished.
+1. `[ledger · no crisis: under_siege]` {settlement} sells some of its {resource} raw and leaves the rest of the work to others.
+2. `[visitor · no crisis: under_siege]` {settlement} sends some of its {resource} out unfinished.
 3. `[threshold]` The {chain} from {resource} to {good} is begun here and not finished, for want of one {institution}.
 4. `[street · no crisis: under_siege]` The town takes the easy half of this trade and sells the rest of it to whoever will do the hard half.
 5. `[unfolding · crisis: under_siege]` With the roads cut by the siege, {settlement} can no longer send out its {resource}, and what it has stays in the town.
 
 **EXPLOITATION: `partiallyExploited`, nothing exported** *(BAR6-ECON: the twin of the pool above where the export list the Economics tab prints holds nothing: "No significant exports.")*
-1. `[ledger · no crisis: under_siege]` {settlement} does part of the work that its {resource} could support, but sells none of it beyond the town now.
+1. `[ledger · no crisis: under_siege]` {settlement} could do more with its {resource} than it does, and sells none of it beyond the town now.
 2. `[street · no crisis: under_siege]` What {settlement} takes from its {resource}, it keeps; none of it goes out to buyers at present.
 3. `[visitor · no crisis: under_siege]` Nothing of {settlement}'s {resource} goes out to buyers now, worked or raw.
 4. `[unfolding · crisis: under_siege]` With the roads cut by the siege, none of {settlement}'s {resource} goes out to buyers, worked or raw.
@@ -1895,9 +1895,9 @@ shape.
 2. `[visitor · no crisis: under_siege · critical import brought in]` A good part of the {good} {settlement}'s work uses must come from elsewhere; when none comes, that work stands idle.
 3. `[ledger · crisis: under_siege · stores: < 6]` Since the siege closed the roads, none of the {good} that {settlement}'s work needs has reached it, and that work has stopped or soon will.
 4. `[visitor · no crisis: under_siege · no critical import brought in]` Some of {settlement}'s work needs more {good} than the country around it gives, and none of it is brought in.
-5. `[street · no crisis: under_siege]` Everyone at {settlement} who works with {good} knows the country here does not give enough of it, and that the rest must come from outside.
+5. `[street · no crisis: under_siege · critical import brought in]` Everyone at {settlement} who works with {good} knows the country here does not give enough of it, and that the rest must come from outside.
 6. `[counterforce · no crisis: under_siege]` No amount of work brings enough {good} out of the country around {settlement} for what the place does with it.
-7. `[threshold · no crisis: under_siege]` Some of {settlement}'s work stops when its {good} runs out, since too little comes from nearby.
+7. `[threshold · no crisis: under_siege · critical import brought in]` Some of {settlement}'s work stops when its {good} runs out, since too little comes from nearby.
 8. `[unfolding · no crisis: under_siege · critical import brought in]` What {good} {settlement}'s work needs comes in from outside, because the country around the place cannot supply enough of it.
 9. `[ledger · no crisis: under_siege · critical import brought in]` {settlement} buys {good} as a matter of course, since its work needs it and the land around does not give it.
 
@@ -7174,7 +7174,7 @@ analogy. No variant carries a digit, an em dash or an exclamation point.*
 **`WAREHOUSES`** *(`hasWarehouse`, R-W3: one clause, only when true)*
 1. `[visitor · no crisis: under_siege]` Goods off the road wait in {settlement}'s warehouses until somebody offers enough for them.
 2. `[ledger · no crisis: under_siege]` A merchant at {settlement} can store a cargo in the town's warehouses and sell it when the price suits.
-3. `[street · no crisis: under_siege · no crisis: famine]` {settlement}'s warehouses fill after the harvest and empty through the year as the town trades out of them.
+3. `[street · grain · no crisis: under_siege · no crisis: famine]` {settlement}'s warehouses fill after the harvest and empty through the year as the town trades out of them.
 4. `[threshold · no crisis: under_siege]` A trader at {settlement} can rent warehouse space and leave goods there between journeys.
 5. `[ledger · crisis: under_siege]` Since the siege began, nothing new has come in to be stored at {settlement}, and nothing stored there can be sent on.
 ---
@@ -7575,7 +7575,7 @@ no compass word, no real-world place, no named analogy.*
 2. `[visitor · market · no crisis: under_siege]` {settlement} buys in some of what it cannot make, and the trading keeps as many people busy as the making would.
 3. `[street · no crisis: under_siege]` {institution} at {settlement} works on what the carts bring.
 4. `[trade · no crisis: under_siege]` Ask where {settlement} gets its {good} and somebody will point you at the carts.
-5. `[local · guild · tier: ≥ village · no crisis: under_siege]` Much of the work in {settlement}'s workshops begins with unloading a cart.
+5. `[local · guild · tier: ≥ village · no crisis: under_siege]` Some of the work in {settlement}'s workshops begins with unloading a cart.
 6. `[newcomer · market · no crisis: under_siege · no crisis: famine]` Anyone looking for work at {settlement} finds it in carrying, weighing and selling as often as in making.
 7. `[ledger · crisis: under_siege]` {settlement} bought its {good} from outside, and since the siege nothing has come in openly; what is left is being made to last.
 8. `[street · crisis: under_siege]` The carts that kept {settlement}'s trades supplied have not come since the siege began.

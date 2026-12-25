@@ -73,7 +73,7 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
     incomeBuild = [];
   ['thorp', 'hamlet', 'village'].includes(tier)
     ? incomeBuild.push(hasInst("lord's steward", "lord's reeve") // TAIL-DEFECON-2 (D10): rents and tenants only where a lord's man stands
-      ? { source: 'Agricultural Rents', percentage: 65, desc: 'Payments in kind or coin from tenant farmers, the main income of a place this small.' }
+      ? { source: 'Agricultural Rents', percentage: 65, desc: 'Payments in kind or coin from tenant farmers.' }
       : { source: 'Harvest', percentage: 65, desc: OWN_HARVEST_LINE })
     : tier === 'town' &&
       !hasInst('market square', 'weekly market', 'daily market') &&
@@ -892,7 +892,7 @@ import { goodsOnlyRefusedChainsMake } from '../../domain/chainYield.js'; // at t
 // UPKEEP-12 (#115, the chair's step 3): an income line that names a house reads the roster. The Arcane Industry gate
 // admits a wizard's tower alone; the line's second sentence (the guild's) prints only where a mages' guild or an academy
 // stands, and a tower alone prints the first sentence of the same line. At the END of the file so no cited line moves.
-const ARCANE_INDUSTRY_LINE = "Enchanting contracts, paid magical research, and licences for practitioners. The mages' guild pays into the public purse.";
+const ARCANE_INDUSTRY_LINE = "Enchanting contracts, paid magical research, and licences for practitioners. Part of it goes into the public purse.";
 /** @param {(...names: string[]) => boolean} hasInst the roster's own name test @returns {string} */
 function arcaneIndustryLineOf(hasInst) {
   return arcaneGuildHouseStands(hasInst) // TAIL-CLOSE-SRC-3: the magic home's arcane houses (`facts/magic.js`)

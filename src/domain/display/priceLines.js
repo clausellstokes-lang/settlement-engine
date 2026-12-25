@@ -9,7 +9,7 @@
  *   pricedText(text, record)   a sentence on the record's prices
  *   pricedText(text, record, { dear })   the same for a sentence that names one good
  *   goodIsDear(good, record)   whether a good, by its printed name, is dear
- *   wantOnPrices(want, record)   a person's want to buy a good "while the price is still fair", said over where the good is dear already
+ * A person's want is settled on the same prices by its own leaf, `wantOnPrices.js`.
  * The sentences the forge stores are settled on the finished record by `generators/settlePriceLines.js`.
  *
  * NOT SETTLED: a crisis's own summary (`stress[].summary`). A change of the settlement holds the crises as stored, so the summary is said
@@ -36,6 +36,8 @@ const otherwise = (text) => Object.freeze({ text });
 /** One event of the iron trade that names no price: the late carts, with a smith and without (`outlookHookSiblings.js`). */
 const LATE_CARTS = 'The iron carts are three weeks late and the carters will not say why. What iron there is will not last long, and after that no tool gets mended.';
 const LATE_CARTS_NO_SMITH = 'The iron carts are three weeks late and the carters will not say why. Broken tools stay broken, and work waits.';
+/** What is said of the iron trade where there is more iron than anybody buys. */
+const IRON_LEFT_OVER = 'Carts of iron keep coming, and there is more of it here than anyone will buy. The carters want their pay all the same.';
 
 /** @type {Readonly<Record<string, ReadonlyArray<PriceLine>>>} today's sentence, or the clause of it that states the price → what is said */
 export const PRICE_LINES = Object.freeze({
@@ -51,20 +53,22 @@ export const PRICE_LINES = Object.freeze({
   ],
   'Iron has doubled in price this season, and tools are being mended with scrap. Work slows, and people are starting to complain.': [
     where('Iron costs at least double this season, and tools are being mended with scrap. Work slows, and people are starting to complain.', 'very dear: bar_iron'),
-    otherwise(LATE_CARTS),
+    where(IRON_LEFT_OVER, 'cheap: bar_iron'), otherwise(LATE_CARTS),
   ],
   'Iron has doubled in price this season, and metal for tools and repairs is hard to come by. Work slows, and people are starting to complain.': [
     where('Iron costs at least double this season, and metal for tools and repairs is hard to come by. Work slows, and people are starting to complain.', 'very dear: bar_iron'),
-    otherwise(LATE_CARTS_NO_SMITH),
+    where(IRON_LEFT_OVER, 'cheap: bar_iron'), otherwise(LATE_CARTS_NO_SMITH),
   ],
   'A new toll on the iron road has made metal dear. People blame whoever set it, and the tools still need mending.': [
     where('Iron costs more than usual since a new toll was set on the iron road. People blame whoever set it, and the tools still need mending.', 'dear: bar_iron'),
-    otherwise(LATE_CARTS),
+    where(IRON_LEFT_OVER, 'cheap: bar_iron'), otherwise(LATE_CARTS),
   ],
   'A new toll on the iron road has made metal dear. Nobody will say who set it, and the tools still need mending.': [
     where('Iron costs more than usual since a new toll was set on the iron road. Nobody will say who set it, and the tools still need mending.', 'dear: bar_iron'),
-    otherwise(LATE_CARTS_NO_SMITH),
+    where(IRON_LEFT_OVER, 'cheap: bar_iron'), otherwise(LATE_CARTS_NO_SMITH),
   ],
+  [LATE_CARTS]: [where(IRON_LEFT_OVER, 'cheap: bar_iron'), otherwise(LATE_CARTS)],
+  [LATE_CARTS_NO_SMITH]: [where(IRON_LEFT_OVER, 'cheap: bar_iron'), otherwise(LATE_CARTS_NO_SMITH)],
   // ── how the settlement lives, in a famine (generators/economy/prosperity.js) ──
   'but most people cannot afford what is on the stalls, and those': [
     where('but most people cannot afford what is on the stalls, and those', 'dear food'), otherwise('but there is little on the stalls, and those'),
@@ -195,16 +199,4 @@ export function goodIsDear(good, record) {
   if (!prices) return undefined;
   const name = String(good ?? '').trim().toLowerCase();
   return [name, ...name.split(/ (?:and|or) /)].some((n) => (goodsOfListName(n) || PLAIN_GOODS[n] || []).some((ware) => prices.dear.includes(ware)));
-}
-
-/** A want to buy "while the price is still fair" (data/people/goalFamilies.js): the good, and what is said where it is dear already. */
-const BUY_NOW = /^(Buy (.+) at the market in bulk this season), while the price is still fair\.$/;
-
-/**
- * A person's want on the prices the record holds; the want itself where it names no fair price, or the good is not dear.
- * @template T @param {T} want @param {unknown} record the settlement @returns {T | string}
- */
-export function wantOnPrices(want, record) {
-  const buy = typeof want === 'string' ? BUY_NOW.exec(want) : null;
-  return buy && goodIsDear(buy[2], record) ? `${buy[1]}, before it costs even more.` : want;
 }

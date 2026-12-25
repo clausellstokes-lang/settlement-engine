@@ -119,7 +119,7 @@ const SHORT_MARKED = [
 ];
 /** S5 keep pairs: (seed, tab, a description that prints with no "Short of" before it): the input reaches the house. */
 const SHORT_KEEP = [
-  ['r2r-town-15', 'services', 'Plain, cheap plates, jugs, and storage crocks.'], // a potter clay reaches
+  ['r2r-town-15', 'services', 'Plain plates, jugs, and storage crocks.'], // a potter clay reaches
   // RE-KEYED 2026-12-23 (RUN 22): was r2r-town-15; it sells no brick now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
   // RE-KEYED 2026-12-25: r2r-town-11 -> town-18; no brick is sold there now; the joined lanes of 2026-12-24 and 25 (goods, trade and the people of a conflict) dealt the births anew; the lowest of the family that shows it
   ['r2r-town-18', 'services', 'Kiln-fired clay bricks for construction.'],

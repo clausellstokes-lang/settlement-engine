@@ -10,6 +10,9 @@
  */
 import { crisisNamedOf } from './crisisStoppedRow.js';
 import { wareNameOf } from './wareNames.js';
+import { GOODS_TABLE } from '../../data/goodsTable.js';
+import { serviceKindOf } from '../../data/serviceKinds.js';
+import { wareBroughtIn } from '../supply/broughtIn.js';
 
 /** Who or what offers a kind of service (`data/serviceKinds.js`), as in "Short of healers." @type {Readonly<Record<string, string>>} */
 export const KIND_NOUNS = Object.freeze({
@@ -36,6 +39,8 @@ const CAUSES = Object.freeze({
   makers: { alone: 'Too few hands to make it' },
   much: { alone: 'More of it than needed', ware: (noun) => `More ${noun} than needed` },
   outside: { alone: 'Some of it has to come from outside', ware: (noun) => `Needs ${noun} from outside` },
+  food: { alone: 'Food costs more here' }, // said, never stored
+  little: { alone: 'There is too little of it', ware: (noun) => `Too little ${noun} here` }, // said, never stored: `reasonOnPage`
 });
 /** What a crisis does: its noun, and whether the verb after it takes an s. @type {Readonly<Record<string, (noun: string, s: string) => string>>} */
 const CRISIS_CAUSES = Object.freeze({
@@ -66,6 +71,28 @@ function wordsOf(why) {
   return good && `${said} for ${good}`;
 }
 
+/** An entry that is itself one sort of a ware is never told short of what the other sort is made of. @type {Readonly<Record<string, string>>} */
+const NOT_MADE_OF = Object.freeze({ 'Beeswax candles': 'tallow', 'Tallow candles': 'beeswax' });
+
+/**
+ * A stored reason as this settlement's pages may say it of this entry:
+ *  - "from outside" names a ware the list of imports has, the ware itself or what it is made of; where the list has neither, the page says only that
+ *    there is too little of it here;
+ *  - beeswax candles are short of candles and never of tallow;
+ *  - a room is dearer for the meals in its price: the food costs more, the room itself needs no bread.
+ * @param {unknown} why @param {unknown} settlement @param {{ name?: unknown, institution?: unknown }} [row] the entry @returns {unknown}
+ */
+export function reasonOnPage(why, settlement, row = {}) {
+  if (typeof why !== 'string') return why;
+  const [cause, ware, ...rest] = why.split(':');
+  if (!ware || rest.length || (cause !== 'outside' && cause !== 'short')) return why;
+  if (NOT_MADE_OF[String(row.name ?? '')] === ware) return 'short';
+  if (Object.hasOwn(GOODS_TABLE, ware) && GOODS_TABLE[ware].food && serviceKindOf(String(row.name ?? ''), String(row.institution ?? ''))?.kind === 'rooms') return 'food';
+  if (cause === 'short') return why;
+  const brought = wareBroughtIn(settlement, ware);
+  return brought ? `outside:${brought}` : `little:${ware}`;
+}
+
 /** As a page says it after the price: "Short of iron." @param {unknown} why @returns {string | null} */
 export const priceReasonLine = (why) => { const words = wordsOf(why); return words && `${words}.`; };
 
@@ -73,4 +100,4 @@ export const priceReasonLine = (why) => { const words = wordsOf(why); return wor
 export const priceReasonInPrint = (why) => { const words = wordsOf(why); return words && words.charAt(0).toLowerCase() + words.slice(1); };
 
 /** The noun of the ware a reason says is short, or has to come from outside; else null. @param {unknown} why @returns {string | null} */
-export const wareCalledShort = (why) => { const [cause, of] = typeof why === 'string' ? why.split(':') : []; return of && (cause === 'short' || cause === 'outside') ? wareNameOf(of) : null; };
+export const wareCalledShort = (why) => { const [cause, of] = typeof why === 'string' ? why.split(':') : []; return of && (cause === 'short' || cause === 'outside' || cause === 'little') ? wareNameOf(of) : null; };

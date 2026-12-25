@@ -73,7 +73,7 @@ export const FOOD_CULTURE = Object.freeze({
     { id: 'A0', text: 'Most people live on grain bread and turnip-and-onion stew. There is meat at festivals and on the wealthier streets.', needs: ['grain', 'livestock', 'tier: ≥ village'] },
     { id: 'A1', text: 'There is enough to eat, if nobody asks for much more than the day needs.', needs: [] },
     { id: 'A2', text: 'Meals are plain and filling, and little goes to waste.', needs: [] },
-    { id: 'A3', text: 'Most households have simple food, and enough of it.', needs: [] },
+    { id: 'A3', text: 'Most households have simple food, and enough of it.', needs: [], excludes: ['food: = pressured'] },
     { id: 'A4', text: 'Every household has enough to eat, and not much left over.', needs: [], excludes: ['food: = pressured'] }, // CURE-118 (3), G45 (8): every household has enough, A7's claim
     { id: 'A5', text: 'Most days there is a simple stew, and whatever else can be had.', needs: [] },
     { id: 'A6', text: 'Supper is a pot of stew over the fire, and there is usually enough to go round.', needs: [] },
