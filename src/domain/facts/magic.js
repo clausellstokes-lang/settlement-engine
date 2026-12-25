@@ -181,3 +181,9 @@ export function arcaneGuildHouseStands(hasInst) {
 export function namesAlchemistHouse(names) {
   return names.some((n) => n.includes('alchemist'));
 }
+
+/**
+ * How many alchemists' houses a roster holds, by name: a quarter of them is several, a shop is one.
+ * @param {ReadonlyArray<string>} names @returns {number} 2 or more where there are several
+ */
+export const alchemistsAmong = (names) => names.reduce((sum, name) => sum + (/alchemist/i.test(name) ? (/quarter|district/i.test(name) ? 2 : 1) : 0), 0);

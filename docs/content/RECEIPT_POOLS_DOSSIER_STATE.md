@@ -7524,7 +7524,7 @@ no compass word, no real-world place, no named analogy.*
 2. `[ledger · walls · no crisis: occupied]` {settlement} pays wages for its defence as well as keeping its walls.
 
 **`LETTERED`** {colour}
-1. `[visitor · caster]` Magic is a trained trade at {settlement}, which few towns its size can afford.
+1. `[visitor]` Magic is a trained trade at {settlement}, which few towns its size can afford.
 2. `[street]` There are people in {settlement} whose whole trade is knowing things, and the town has decided it can afford them.
 
 **`PROVISIONED`**

@@ -172,7 +172,10 @@ function chainsByMagic(record) {
 
 /** Whether somebody here heals by magic; a potion on sale alone is a remedy, and no healer. @param {unknown} record @returns {boolean} */
 export const healersByMagic = (record) => clergyWorkMagic(record) || healingByMagic(record).length > 0
-  || chainsByMagic(record).some((c) => /heal/i.test(String(c.chainId ?? '')));
+  || healingByMagicIsATrade(record);
+
+/** Whether healing by magic is a trade at work here, or one priest's service. @param {unknown} record @returns {boolean} */
+export const healingByMagicIsATrade = (record) => chainsByMagic(record).some((c) => /heal/i.test(String(c.chainId ?? '')));
 
 /**
  * WHETHER MAGIC IS PUT TO A USE HERE.

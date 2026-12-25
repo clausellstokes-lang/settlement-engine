@@ -1394,7 +1394,7 @@ describe('W1 ECO — the construction lenses', () => {
     ['criticalImport', 'DS-ECO-12', 'CRITICAL IMPORT: a house needs what the land lacks', base({}, { resourceAnalysis: { imports: { critical: ['metals', 'timber'], reasons: { metals: 'Plains terrain cannot produce this locally', timber: 'Required by Sawmill but not available in Plains terrain' } } } })],
     ['criticalImport', 'DS-ECO-12', 'CRITICAL IMPORT: the land cannot give it', base({}, { resourceAnalysis: { imports: { critical: ['stone (for major construction)', 'metals'], reasons: { 'stone (for major construction)': 'Plains terrain cannot produce this locally', metals: 'Plains terrain cannot produce this locally' } } } })],
     ['incomeWeight', 'DS-ECO-12', FAITH_WEIGHS, base({ safetyProfile: { compound: { religionInfluence: 72, magicInfluence: 80 } } })],
-    ['incomeWeight', 'DS-ECO-12', 'INCOME WEIGHT: the practice of magic', base({ safetyProfile: { compound: { religionInfluence: 20, magicInfluence: 64 } } })],
+    ['incomeWeight', 'DS-ECO-12', 'INCOME WEIGHT: the practice of magic', base({ safetyProfile: { compound: { religionInfluence: 20, magicInfluence: 64 } } }, { config: { magicLevel: 'high' }, institutions: [{ name: "Mages' guild", category: 'Magic', tags: ['arcane'] }] })], // round 1, magic: it weighs where much of it is at hand
     ['upstreamWeak', 'DS-SUP-2', "UPSTREAM WEAK: a chain the town's work draws on is failing", base({ activeChains: [{ label: 'Weapons & Armor', upstreamWeak: ['smelting'] }] })],
   ];
 

@@ -32839,9 +32839,7 @@
         "twoSource": false
       },
       "declares": [],
-      "lineDeclares": {
-        "caster": 1
-      },
+      "lineDeclares": {},
       "undeclared": 0,
       "crisisScoped": false
     },
@@ -54743,7 +54741,7 @@
       "name": "ARRIVAL_SENSES",
       "drawKind": "R",
       "drawSite": "src/generators/narrative/arrivalScene.js:150-165 chooseSense (pickRandom over keys within one point of best) then :283-2",
-      "lines": 420,
+      "lines": 425,
       "declares": [],
       "lineDeclares": {
         "caster": 1,
@@ -54768,14 +54766,17 @@
         "magic at hand: ≥ some": 1,
         "market": 12,
         "navigable": 6,
+        "no caster": 1,
         "no crisis: hunger": 22,
         "no crisis: monster_pressure": 1,
         "no crisis: threat": 4,
         "no crisis: under_siege": 29,
         "no crisis: unrest": 1,
-        "no enchanting": 1,
+        "no enchanting": 2,
         "no failed: livestock": 5,
         "no iron at hand": 1,
+        "no magic at hand: ≥ plenty": 3,
+        "no magic at hand: ≥ some": 1,
         "no market": 1,
         "no route: isolated": 1,
         "no tier: ≥ town": 3,
@@ -54796,7 +54797,7 @@
         "tier: ≥ town": 17,
         "tier: ≥ village": 1,
         "timber reaches the saws": 3,
-        "trade at work: arcane": 10,
+        "trade at work: arcane": 14,
         "trade at work: charcoal kilns": 1,
         "trade at work: clay kilns": 3,
         "trade at work: cloth": 4,

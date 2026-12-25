@@ -13,12 +13,13 @@ import { isMakersWords } from './makersWords.js';
 import { magicAtHandOf } from '../magicAtHand.js';
 
 /** The arrival lines that say magic is everywhere; each is the start of a sentence of the arcane sense. */
-const PLENTY_OF_MAGIC = /So much spellwork is done here that the air prickles\.|People in the lanes of [^.]+ talk about spells as plainly as about the weather\.|Magic is a trade in [^.:]+ like any other: signs offer enchanting and identification by the hour\./;
+const EVERYWHERE = /So much spellwork is done here that the air prickles\.|People in the lanes of [^.]+ talk about spells as plainly as about the weather\.|Magic is a trade in [^.:]+ like any other: signs offer enchanting and identification by the hour\./;
 const PLAINER = 'Sigils are scratched into door frames here and there. Some of them work.';
 
 /** @template T @param {T} scene the stored scene @param {unknown} settlement @returns {T} */
 export function arrivalSceneShown(scene, settlement) {
-  const plain = typeof scene === 'string' && PLENTY_OF_MAGIC.test(scene) && !isMakersWords(/** @type {never} */ (settlement), scene) && magicAtHandOf(settlement) !== 'plenty'
-    ? scene.replace(PLENTY_OF_MAGIC, PLAINER) : scene;
+  const plainer = typeof scene === 'string' ? scene.replace(EVERYWHERE, PLAINER) : scene;
+  const stands = plainer === scene || isMakersWords(/** @type {never} */ (settlement), scene) || magicAtHandOf(settlement) === 'plenty';
+  const plain = stands ? scene : plainer;
   return /** @type {T} */ (churchLineShown(plain, /** @type {never} */ (settlement)));
 }

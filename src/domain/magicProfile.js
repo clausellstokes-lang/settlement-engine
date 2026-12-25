@@ -27,7 +27,7 @@ import { magicLedger } from './magicLedger.js';
 // Lane MAGIC (chair rulings 2 and 3, 2026-11-03): WHO PRACTISES is the one census in
 // magicReliance.js (catalogue identity, never this module's old private name regex), and
 // HOW MUCH THE PLACE RELIES ON MAGIC is its one reading, which caps every role line below.
-import { castersHere, healersByMagic, magicAvailabilityOf, magicServes, AVAILABILITY_BANDS } from './magicAtHand.js';
+import { castersHere, healersByMagic, healingByMagicIsATrade, magicAvailabilityOf, magicServes, AVAILABILITY_BANDS } from './magicAtHand.js';
 import { deriveMagicReliance, magicDialAbsent, magicPractitioners, practisingInstitutions } from './magicReliance.js';
 import { HEALING_INSTITUTION_PATTERN as HEALING_PATTERN } from './healingLedger.js';
 import { nativeSemanticName } from './content/customContentSemanticAuthority.js';
@@ -382,8 +382,8 @@ function deriveRoles(settlement, profiles, capacity, contributors) {
 
   const economic     = role('economic',     castersHere(settlement) > 0, topBand);
   const military     = role('military',     arcanePower >= 35 && magicPractitioners(settlement).length > 0, topBand && arcanePower >= 50);
-  // who heals by magic is asked, never a house's name: a parish church whose priests heal bears none of a healer's words
-  const medical      = role('medical',      healersByMagic(settlement) && magic !== 'rare' && magic !== 'low', healingInstCount >= 2 && topBand);
+  // a parish church whose priests heal bears none of a healer's words: there the trade itself is asked
+  const medical      = role('medical',      healersByMagic(settlement) && (healingInstCount >= 1 || healingByMagicIsATrade(settlement)) && magic !== 'rare' && magic !== 'low', healingInstCount >= 2 && topBand);
   const infrastructure = role('infrastructure', true, topBand);
 
   return { economic, military, medical, infrastructure };

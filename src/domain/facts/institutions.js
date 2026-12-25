@@ -114,9 +114,9 @@ export const craftsAbsentFrom = (names) => [['smiths', 'smith'], ['weavers', 'we
 export const namesBankOrMoneyHouse = (names) => names.some((n) => n.includes('bank') || n.includes('money'));
 
 /**
- * Whether a house of learning stands: a tower, a school of magic or a guild of it, a scribe, a library or a college. The line of the learned (DS-GEN-17 LETTERED) speaks of
- * trained people whose trade is knowing things; one hedge wizard, one alchemist's shop or a shop of charms is none.
+ * Whether a house of learning stands: a wizard's tower, a guild, a quarter or an academy of mages, or a scribe of spells. The line of the
+ * learned (DS-GEN-17 LETTERED) calls magic a trained trade; one hedge wizard, an alchemist's shop or a shop of charms is no such house.
  * @param {unknown} record @returns {boolean}
  */
 export const learnedHouseStands = (record) => liveInstitutionNames(/** @type {{ institutions?: unknown }} */ (record))
-  .some((name) => /wizard['\u2019]s tower|\bmages\b|academy|college|school|universit|librar|scribe|scriptori/i.test(name));
+  .some((name) => /wizard['\u2019]s tower|\bmages\b|academy of magic|arcane academy|scroll scribe/i.test(name));

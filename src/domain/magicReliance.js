@@ -42,6 +42,7 @@ import { nativeSemanticName } from './content/customContentSemanticAuthority.js'
 import { magicLedger } from './magicLedger.js';
 import { magicWorksAt } from './worldPulse/magicWorksAt.js';
 import { incomeByMagicShare } from './facts/magic.js';
+import { defenceOf } from './facts/defence.js';
 
 // The world's one "does magic work here" answer, re-exported beside the reading it gates so the
 // dossier view model reads both from one leaf.
@@ -245,8 +246,6 @@ export function magicDialAbsent(settlement) {
 
 /** From what share of the food, or of the income, magic is more than one trade among others. */
 export const MAGIC_WEIGHS_FROM = 0.15;
-/** A house that tends the sick without magic. */
-const HEALS_WITHOUT_MAGIC = /hospital|infirmary|hospice|herbalist|apothecary|physician|barber|almshouse/i;
 
 /**
  * WHETHER THE PLACE WOULD MISS ITS MAGIC: it makes `MAGIC_WEIGHS_FROM` of the food or of the income, or the healing here needs it and
@@ -257,8 +256,10 @@ const HEALS_WITHOUT_MAGIC = /hospital|infirmary|hospice|herbalist|apothecary|phy
 export function relianceWeighs(settlement) {
   if (foodMagicShare(settlement) >= MAGIC_WEIGHS_FROM || incomeByMagicShare(settlement) >= MAGIC_WEIGHS_FROM) return true;
   const chains = settlement?.economicState?.activeChains;
-  return (Array.isArray(chains) ? chains : []).some((c) => chainNeedsMagic(c) && /heal/i.test(str(asRecord(c).chainId)))
-    && !liveInstitutions(settlement).some((inst) => HEALS_WITHOUT_MAGIC.test(nativeSemanticName(inst)));
+  if (!(Array.isArray(chains) ? chains : []).some((c) => chainNeedsMagic(c) && /heal/i.test(str(asRecord(c).chainId)))) return false;
+  const byMagic = new Set(practisingInstitutions(settlement));
+  const sickCare = defenceOf({ institutions: liveInstitutions(settlement).filter((inst) => !byMagic.has(asRecord(inst))) });
+  return !sickCare.hospital && !sickCare.healer;
 }
 
 /**
