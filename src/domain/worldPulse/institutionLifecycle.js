@@ -37,7 +37,7 @@ import { canonExports } from '../canonicalAccessors.js';
 import { RESOURCE_DATA } from '../../data/goods/identity.js';
 import { chainPrintName } from '../display/chainPrintName.js';
 import { TIER_ORDER, tierAtLeast } from '../../data/constants.js';
-import { computeActiveChains, institutionMatchesProcessor } from '../../generators/computeActiveChains.js';
+import { computeActiveChains, institutionMatchesProcessor } from '../../generators/computeActiveChains.js'; import { passingRootOf } from '../facts/passingHere.js';
 import { isMaterializedCustomContent } from '../content/customContentSemanticAuthority.js';
 // The provenance law (domain→domain, no generator edge): `required` is scoped to
 // the tier whose catalog declares it, so every read below asks the law instead of
@@ -184,7 +184,7 @@ export function deriveLifecycleChains(/** @type {any} */ settlement) {
     [],
     nativeLifecycleDepletedResources(settlement),
     Number.isFinite(settlement?.config?.priorityMagic) ? settlement.config.priorityMagic : 50,
-    [], settlement?._seed ?? null, // what passes through is the settlement's own draw, the forge's
+    [], passingRootOf(settlement), // what passes through is the settlement's own draw, or what a record without a seed holds
   );
 }
 

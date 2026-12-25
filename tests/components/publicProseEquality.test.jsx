@@ -21,8 +21,9 @@ import { describe, it, expect, beforeAll, afterEach } from 'vitest';
 import { render, cleanup } from '@testing-library/react';
 import { birth, ensureLaws } from '../../scripts/audit/soak-review/corpus.mjs';
 import { generalDeskLines } from '../../src/components/new/generalDeskRead.js';
+import { waresPassHere } from '../../src/domain/display/chainsOnPage.js';
 import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
-import { projectShareVeil } from '../../src/domain/display/galleryVeil.js';
+import { projectShareVeil, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { publicProseOf, withPublicProse } from '../../src/domain/display/publicProse.js';
 import { composePublicProse } from '../../src/components/new/publicProseCompose.js';
 import { EconomicsTab } from '../../src/components/new/tabs/EconomicsTab.jsx';
@@ -164,6 +165,21 @@ beforeAll(async () => {
   }
 }, 120_000);
 
+/**
+ * WHAT PASSES THROUGH (2026-12-25), by the same rule: the line on the exports and the line on the market say that goods pass only where they do on the
+ * page that prints them, so where the veil leaves out every institution that carries a trade (contraband) the shared page has the stamp's own sentence.
+ * @param {any} owner @param {any} shared @returns {Array<[string, string]>}
+ */
+function passingToldByThePage(owner, shared) {
+  const atRest = projectShareVeil(toPublicSafe(owner), writeShareVeil({}, [])); // the record the stamp is composed for
+  if (!waresPassHere(owner) || waresPassHere(atRest)) return [];
+  const pairs = [
+    [economyDeskRead(owner, { playerView: true, tier: owner?.tier }).exportPosture?.sentence, publicProseOf(shared, 'economy:economics')?.exportPosture?.sentence],
+    ...generalDeskLines(owner, { playerView: true }).overview.siteLines.map((line, i) => [line, publicProseOf(shared, 'general:overview')?.siteLines?.[i]]),
+  ];
+  return /** @type {Array<[string, string]>} */ (pairs.filter(([own, page]) => own && page && own !== page));
+}
+
 /** The prose lines a render prints: each paragraph's text, six words or more. */
 function proseLines(element) {
   const { container, unmount } = render(element);
@@ -196,7 +212,8 @@ describe('the shared page prints the owner\'s player view, line for line', () =>
       const b = new Set(linesFor(tab, TABS[tab](shared, { publicDossier: true, playerView: true })));
       expect(a.length).toBeGreaterThan(0);
       const counted = incomeMixCountedOnThePage(owner, shared); // D-13b: the line counted from the page's own rows
-      expect(a.filter((line) => !b.has(line) && !(counted && line.includes(counted[0]) && b.has(line.replace(counted[0], counted[1]))))).toEqual([]);
+      const differing = [counted, ...passingToldByThePage(owner, shared)].filter(Boolean);
+      expect(a.filter((line) => !b.has(line) && !differing.some(([own, page]) => line.includes(own) && b.has(line.replace(own, page))))).toEqual([]);
     });
   }
 });

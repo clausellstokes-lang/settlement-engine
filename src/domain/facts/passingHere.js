@@ -37,6 +37,57 @@ export function passingHousesOf(chainId, institutions, route) {
 }
 
 /**
+ * WHAT DECIDES WHICH OPEN TRADES RUN HERE: the settlement's own `_seed`, on which each was drawn once and for good. A record without one (a
+ * copy from the Gallery or from a file) draws nothing: the chains it holds as passing pass, and no other. An edit and both turns of
+ * the world hand this to `computeActiveChains`.
+ * @param {unknown} record the settlement record @returns {string | ReadonlySet<string>}
+ */
+export function passingRootOf(record) {
+  const s = /** @type {{ _seed?: unknown, economicState?: { activeChains?: unknown } | null }} */ (record && typeof record === 'object' ? record : {});
+  if (s._seed != null && s._seed !== '') return String(s._seed);
+  const chains = /** @type {Array<{ chainId?: unknown, entrepot?: unknown } | null>} */ (Array.isArray(s.economicState?.activeChains) ? s.economicState.activeChains : []);
+  return new Set(chains.filter((c) => c?.entrepot === true).map((c) => String(c?.chainId)));
+}
+
+/** @param {unknown} v @returns {string[]} */
+const labelsOf = (v) => (Array.isArray(v) ? v : []).map((x) => String(x).trim()).filter(Boolean);
+const TRANSIT_MARK = /\(transit\)/i;
+/**
+ * THE LINES THE MAKER TOOK OFF ONE SIDE OF THE TRADE (`config.customTradeGoods`): `removed` holds each label, and `removedExports` and
+ * `removedImports` say which list it left. A label that neither names left both; a ware taken off with its transit mark was only passing
+ * through, so what the settlement buys of it stays.
+ * @param {unknown} goods the settings' `customTradeGoods` @param {'exports' | 'imports'} side @returns {string[]}
+ */
+export function struckFrom(goods, side) {
+  const own = /** @type {Record<string, unknown>} */ (goods && typeof goods === 'object' ? goods : {});
+  const has = (/** @type {unknown} */ list, /** @type {string} */ label) => labelsOf(list).some((l) => l.toLowerCase() === label.toLowerCase());
+  return labelsOf(own.removed).filter((label) => {
+    if (side === 'imports' && TRANSIT_MARK.test(label)) return false;
+    const [sold, bought] = [has(own.removedExports, label), has(own.removedImports, label)];
+    return sold === bought || (side === 'exports' ? sold : bought);
+  });
+}
+
+/** A good's name without the marks a trade list writes after it, in small letters. @param {unknown} label */
+const bare = (label) => String(label).replace(/(?:\s*\((?:transit|naval route only|taxed by occupation)\))+\s*$/i, '').trim().toLowerCase();
+/** @typedef {{ chainId?: unknown, entrepot?: unknown, substituteActive?: unknown, resourceKey?: unknown, resourceCondition?: unknown, outputs?: unknown } | null | undefined} HeldChain */
+/** Whether a chain of the record is a ware on its way through: a trade that runs, on no ground of the settlement's own. @param {HeldChain} c */
+export const passesOnly = (c) => c?.entrepot === true && Object.prototype.hasOwnProperty.call(PASSING_TRADE, String(c.chainId)) && !c.substituteActive && (!c.resourceKey || c.resourceCondition === 'absent');
+/**
+ * THE EXPORTS THAT ARE THE SETTLEMENT'S OWN: the list without the wares that only pass through on a chain's account. What the maker put there to pass
+ * stays. Asked by the writer of the passing wares, and by the weighing of the income, which counts what the place sells and buys.
+ * @template T @param {ReadonlyArray<T>} exports @param {{ activeChains?: unknown } | null | undefined} economicState its chains
+ * @param {{ customTradeGoods?: { transit?: unknown } | null } | null | undefined} config the settlement's @returns {T[]}
+ */
+export function withoutPassingWares(exports, economicState, config) {
+  const chains = /** @type {HeldChain[]} */ (Array.isArray(economicState?.activeChains) ? economicState.activeChains : []).filter(passesOnly);
+  if (chains.length === 0) return [...exports];
+  const lines = new Set(chains.flatMap((c) => [...PASSING_TRADE[String(c?.chainId)].wares, ...labelsOf(c?.outputs)]).map(bare));
+  const added = new Set(labelsOf(config?.customTradeGoods?.transit).map(bare));
+  return exports.filter((x) => !TRANSIT_MARK.test(String(x)) || !lines.has(bare(x)) || added.has(bare(x)));
+}
+
+/**
  * THE MAKER'S OWN CHOICE OF TRADE GOODS, which wins over every draw: what they put on the exports and what they took off, by the
  * goods' names in small letters. Two places hold it: the edits of a settlement (`config.customTradeGoods`) and the choices made
  * before the forging (`config._goodsToggles`, `<size>_good_<name>`), read as the forge reads them: the size's own choice, else a
@@ -48,9 +99,9 @@ export function makersGoodsOf(record) {
   const own = s.config?.customTradeGoods ?? {}, toggles = s.config?._goodsToggles ?? {};
   const names = (/** @type {unknown} */ list) => (Array.isArray(list) ? list : []).map((x) => String(x).replace(/(?:\s*\([^)]*\))+$/, '').trim().toLowerCase());
   // a good put back under its plain name, where what was taken off was its passage, is put back
-  const struck = (Array.isArray(own.removed) ? own.removed : []).map((x) => String(x).trim().toLowerCase());
+  const off = struckFrom(own, 'exports'), struck = off.map((x) => x.toLowerCase());
   const back = (Array.isArray(own.exports) ? own.exports : []).map((x) => String(x).trim().toLowerCase()).filter((label) => !struck.includes(label) && struck.includes(`${label} (transit)`));
-  const removed = names(own.removed).filter((good) => !back.includes(good)), added = [...names(own.exports), ...names(own.transit)].filter((good) => !removed.includes(good));
+  const removed = names(off).filter((good) => !back.includes(good)), added = [...names(own.exports), ...names(own.transit)].filter((good) => !removed.includes(good));
   const edited = new Set([...added, ...removed]); // an edit of the settlement comes after the choices it was forged with
   for (const name of new Set(Object.keys(toggles).map((key) => /_good_(.+)$/.exec(key)?.[1] ?? '').filter(Boolean))) {
     if (edited.has(name.toLowerCase())) continue;

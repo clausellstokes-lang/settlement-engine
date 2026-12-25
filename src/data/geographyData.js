@@ -737,7 +737,7 @@ export const LAND_GIVERS = Object.freeze({
   game: Object.freeze({ routes: Object.freeze([]), resources: Object.freeze(["hunting_grounds"]) }),
   // B1(i)c (G60): furs reach a place by its own hunting grounds (spent or not: a spent ground's "Game and hides" import is
   // written at birth from the depletion the draw already sees), by a route that makes it an entrepot by itself (`entrepot`:
-  // domain/tradeRouteSemantics.js :: routeMakesEntrepot, the one home `tradeGoods.js :: deriveIsEntrepot` reads), or BY SEA
+  // domain/tradeRouteSemantics.js :: routeMakesEntrepot, the one home `tradeGoods.js :: standsOnHubRoute` reads), or BY SEA
   // (B1(i)c-2, G67: the port route; every desert port city and metropolis measured prints itself an entrepot, 94 of 94).
   // ACCEPTED RESIDUALS: a desert road place whose tanner buys in raw hides (the livestock good, bought after the draw) does
   // not keep a Furrier's district by it (G60); a desert port WITHOUT the two houses that make a port an entrepot (an

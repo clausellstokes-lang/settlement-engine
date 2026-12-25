@@ -31,6 +31,7 @@ import { chainPrintName } from '../../domain/display/chainPrintName.js';
 import { customDeps } from '../../lib/dependencyEngine.js';
 import { deriveTradeLinks } from '../../domain/region/tradeLinks.js';
 import { withLedgerBlock } from '../../domain/facts/presumptionLedger.js';
+import { struckFrom } from '../../domain/facts/passingHere.js';
 import {
   projectOwnedCustomTradeDirection,
   resolveCustomTradeEndpointSemantics,
@@ -67,17 +68,19 @@ export function applyCustomTradeGoodsConfig(economicState, customTradeGoods) {
   const importsIn = Array.isArray(ctg.imports) ? ctg.imports : [];
   const transitIn = Array.isArray(ctg.transit) ? ctg.transit : [];
   const removedIn = Array.isArray(ctg.removed) ? ctg.removed : [];
+  const [offExports, offImports] = [struckFrom(ctg, 'exports'), struckFrom(ctg, 'imports')];
   if (!exportsIn.length && !importsIn.length && !transitIn.length && !removedIn.length) return;
 
   const labelOf = (e) => (typeof e === 'string' ? e : String(e?.name || e?.good || e?.label || ''));
   const baseOf = (l) => String(l).replace(/\s*\(transit\)\s*$/i, '').trim().toLowerCase();
-  const removed = new Set(removedIn.map(baseOf));
+  const passes = (l) => /\(transit\)\s*$/i.test(String(l));
+  // each line taken off leaves its own list; a ware taken off as it passes through leaves what the settlement itself sells
+  const [removed, removedPassing, removedBought] = [offExports.filter((l) => !passes(l)), offExports, offImports].map((list) => new Set(list.map(baseOf)));
 
-  if (removed.size) {
-    const keep = (list) => list.filter((e) => !removed.has(baseOf(labelOf(e))));
-    economicState.primaryExports = keep(economicState.primaryExports || []);
-    economicState.primaryImports = keep(economicState.primaryImports || []);
-    if (Array.isArray(economicState.transit)) economicState.transit = keep(economicState.transit);
+  if (removedIn.length) {
+    economicState.primaryExports = (economicState.primaryExports || []).filter((e) => !(passes(labelOf(e)) ? removedPassing : removed).has(baseOf(labelOf(e))));
+    economicState.primaryImports = (economicState.primaryImports || []).filter((e) => !removedBought.has(baseOf(labelOf(e))));
+    if (Array.isArray(economicState.transit)) economicState.transit = economicState.transit.filter((e) => !removedPassing.has(baseOf(labelOf(e))));
   }
 
   const customExp = [];
@@ -93,10 +96,10 @@ export function applyCustomTradeGoodsConfig(economicState, customTradeGoods) {
     if (l && !removed.has(baseOf(l))) ensure('primaryExports', String(l), customExp);
   }
   for (const l of importsIn) {
-    if (l && !removed.has(baseOf(l))) ensure('primaryImports', String(l), customImp);
+    if (l && !removedBought.has(baseOf(l))) ensure('primaryImports', String(l), customImp);
   }
   for (const l of transitIn) {
-    if (!l || removed.has(baseOf(l))) continue;
+    if (!l || removedPassing.has(baseOf(l))) continue;
     ensure('primaryExports', `${l} (transit)`, customExp);
     ensure('transit', String(l), null);
   }
@@ -340,6 +343,8 @@ export function projectCustomTradeSemantics(economicState, neighbourProfile) {
  * generateEconomicState. Exported so economyReconcilePass can re-derive the
  * economy from the post-faction-pull roster with identical semantics.
  *
+ * `ctx._passing` (domain/facts/passingHere.js :: passingRootOf): what decides which open trades run, handed in for a record without a seed.
+ *
  * The derivation runs as the `economicState` block of the presumption ledger
  * (R-D1): a re-derivation replaces the notes the provisional one drew, since
  * its economicState replaces the provisional one (no draw moves; the ledger
@@ -362,7 +367,7 @@ function deriveEconomyState(ctx) {
     effectiveConfig._neighbourEconMode = neighbourProfile?.dynamics?.economyMode || 'independent';
   }
 
-  const economicState = generateEconomicState(tier, institutions, tradeRoute, goodsToggles, effectiveConfig, culturalIdentity?.sourceKeys, ctx._stapleWithheld, ctx._seed); // STAPLE BUILD 6: and the rows the staple withheld, as the draw gave them // STAPLE BUILD 5, U5's second cut: a blend's two keys reach the staple's mix
+  const economicState = generateEconomicState(tier, institutions, tradeRoute, goodsToggles, effectiveConfig, culturalIdentity?.sourceKeys, ctx._stapleWithheld, ctx._seed, ctx._passing); // STAPLE BUILD 6: and the rows the staple withheld, as the draw gave them // STAPLE BUILD 5, U5's second cut: a blend's two keys reach the staple's mix
 
   // Reviewed custom chains are evaluated later in economyReconcilePass, after
   // the FINAL institution, resource, and service rosters all exist. Confirmation

@@ -51,6 +51,13 @@ export function chainsOnPage(town) {
   return recorded(town).map((chain) => onPage(chain, town)).filter((chain) => chain !== null);
 }
 
+/**
+ * THE ONE QUESTION A PAGE ASKS BEFORE IT CALLS A SETTLEMENT A PLACE OF PASSING GOODS: does a trade of the passing table pass here? A chain on the page
+ * is marked Transit exactly there. (The record's own `isEntrepot` is the same answer as the economy was made; the world may have moved since.)
+ * @param {unknown} town @returns {boolean}
+ */
+export const waresPassHere = (town) => chainsOnPage(town).some((chain) => chain.passes === true);
+
 /** The settlement with the chains a page prints in the record's place, for a reader that takes the settlement whole. @template T @param {T} town @returns {T} */
 export function townWithChainsOnPage(town) {
   const s = /** @type {{ economicState?: { activeChains?: unknown } | null } | null | undefined} */ (/** @type {unknown} */ (town));
