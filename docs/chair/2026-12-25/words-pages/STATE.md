@@ -76,9 +76,11 @@ doubled word, no lost stop, no slot that the old line had not. The last look ove
 place that finds a sentence by its words, found nothing beyond what is named above.
 
 ## Red, and why
+The last run: 295 files (the chair's list, every test changed here, every test that reads a helper changed here), in four parts over 1a2d77822,
+and the two files changed after it by themselves.
 RED ON PURPOSE, each for a sentence or a file named above: tests/domain/defenseWordsFindings.test.js (2 and 3),
 tests/components/tabSentencesOnce.test.jsx (5), tests/domain/compendium/compendiumEngineRows.test.js (6).
-RED BEFORE THE PASS TOO: OLDER_REDS.txt, by name. Most are towns that no longer hold what their case is about since the forge's figures were
+RED BEFORE THE PASS TOO: OLDER_REDS.txt, 236 cases by name (tests/components/sectionSearch is in OLD_REDS.txt already). Most are towns that no longer hold what their case is about since the forge's figures were
 set (2026-12-23). Where such a case also held an old sentence, the sentence is the new one now.
 NOT THIS LANE'S: the bundles (tests/edgeFunctions/aiCharterBundle.freshness, aiGroundingBundle.freshness, aiOutputSchemaBundle.freshness,
 edgeSharedBundleReproducibility and the cases that read a bundle), the golden page of tests/pdf/goldenViewModel, the samples of tests/design
