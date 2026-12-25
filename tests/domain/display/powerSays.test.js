@@ -10,7 +10,7 @@ import { PAIR_CELLS, restCellsOf, spokenOfBy, standInLines } from '../../helpers
 const LINES = standInLines(4);
 const row = (faction, power, more = {}) => ({ faction, power, powerLabel: 'Minor', category: 'other', desc: '', ...more });
 const place = ({ tier = 'town', factions, ties = [], conflicts = [], legitimacy = 'Tolerated', stability = 'Stable', prosperity = 'Comfortable', stress = [], ...more }) => ({
-  id: 's1', _seed: 'seed-1', name: 'Mossgate', tier, config: {}, npcs: [], institutions: [],
+  id: 's1', _seed: 'only the maker holds this', name: 'Mossgate', tier, config: {}, npcs: [], institutions: [],
   economicState: { prosperity }, stress, stressors: stress,
   powerStructure: { factions, factionRelationships: ties.map(([a, b, type]) => ({ pair: [a, b], type })), conflicts: conflicts.map((parties) => ({ parties })), stability, publicLegitimacy: { label: legitimacy, score: 50 } },
   ...more,
@@ -214,9 +214,27 @@ describe('the same words again', () => {
     const crowned = saysOf(place({ factions: THREE, legitimacy: 'Approved' }));
     expect(textOf(crowned, 'Merchants', 'Organized Crime')).toBe(textOf(says, 'Merchants', 'Organized Crime')); expect(placeOf(crowned, 'Merchants')).toBe(placeOf(says, 'Merchants'));
   });
-  test('other seeds say other words', () => {
-    const texts = new Set(Array.from({ length: 12 }, (_, i) => selfOf(saysOf({ ...place({ factions: THREE }), _seed: `other-${i}` }), 'Merchants')));
+  test('other settlements say other words', () => {
+    const texts = new Set(Array.from({ length: 12 }, (_, i) => selfOf(saysOf({ ...place({ factions: THREE }), id: `other-${i}` }), 'Merchants')));
     expect(texts.size).toBeGreaterThan(1);
+  });
+  test('a shared copy, without the seed, the config and the earlier names, chooses what the maker\'s page chooses', () => {
+    const renamed = THREE.map((f, i) => (i === 2 ? f : { ...f, faction: `The New ${i}`, formerNames: [f.faction], category: 'economy', kind: i === 0 ? { craftPower: true } : { commerceGuild: true } }));
+    const s = place({ factions: [...renamed, row('The Newcomers', 6)] });
+    const { _seed, config, ...copy } = structuredClone(s);
+    for (const f of copy.powerStructure.factions) delete f.formerNames;
+    expect([_seed, config]).toEqual(['only the maker holds this', {}]);
+    expect([...saysOf(copy)]).toEqual([...saysOf(s)]);
+    expect(speakerOf({ faction: 'X', category: 'economy', kind: { dmFace: [3] } }, false), 'a power of a crisis is nobody of the known').toBe('general');
+  });
+  test('each line tells the cell it was chosen from, and the cell that says how things stand', () => {
+    const says = saysOf(place({ factions: THREE, legitimacy: 'Contested', ties: [['Artisans', 'Merchants', 'tense']] }));
+    const rows = says.get('Merchants');
+    expect(rows[0].from).toEqual([{ speaker: 'merchants', of: null, cell: 'self.dominant.not.large', situation: 'self.dominant.not.large' }]);
+    expect(rows.find((r) => r.of === 'Artisans').from).toEqual([{ speaker: 'merchants', of: 'artisans', cell: 'they.less.rivals', situation: 'they.less.rivals' }, { speaker: 'merchants', of: null, cell: 'ruler.doubted', situation: 'ruler.doubted' }]);
+    const spent = { ...LINES, merchants: { ...LINES.merchants, pairs: { ...LINES.merchants.pairs, artisans: { ...LINES.merchants.pairs.artisans, 'they.less.rivals': [] } } } };
+    const looser = powerSaysOf(place({ factions: THREE, ties: [['Artisans', 'Merchants', 'tense']] }), spent).get('Merchants').find((r) => r.of === 'Artisans');
+    expect(looser.from[0]).toMatchObject({ cell: 'they.less.none', situation: 'they.less.rivals' });
   });
   test('nothing at all where there is nothing: no powers, no lines, no throw', () => {
     for (const s of [null, undefined, {}, { powerStructure: null }, { powerStructure: { factions: [] } }]) expect(saysOf(s).size).toBe(0);

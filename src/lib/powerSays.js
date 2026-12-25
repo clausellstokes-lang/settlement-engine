@@ -4,7 +4,7 @@
  * together; nothing of either is in the first paint (tests/build/powerSaysLazy.test.js). A fetch that fails is forgotten, so the
  * next who asks tries again.
  *
- * THE MAKER'S PAGE ALONE: whoever calls this has asked first whose page it is (`VoicesAudienceContext`, whose default is a reader).
+ * FOR THE AUDIENCE OF THE VOICES ALONE: whoever calls this has asked first whose page it is (`VoicesAudienceContext`, whose default is a reader).
  */
 import { houseNameShownOf } from '../components/new/tabs/powerView.js';
 

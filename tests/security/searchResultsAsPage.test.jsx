@@ -464,7 +464,7 @@ describe('a result prints nothing its page\'s own entry does not print, kind by 
     const names = [...new Set((k.witnessNames || k.names)(f.page))].sort((x, y) => y.length - x.length);
     for (const entry of fromSearched) {
       if (whole.has(entry)) continue;
-      const q = names.find((n) => entry.startsWith(n)) || names.find((n) => entry.includes(n)); // its own name, which it begins with: a power's row may name its ruler too since 2026-12-25 ("Could contend, bound to ...")
+      const q = names.find((n) => entry.includes(n));
       if (q) return { q, entry, withheld };
     }
     return { q: null, entry: null, withheld };

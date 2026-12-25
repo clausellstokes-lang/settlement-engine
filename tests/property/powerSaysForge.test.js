@@ -7,6 +7,7 @@ import { beforeAll, describe, expect, test } from 'vitest';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { powerSaysOf } from '../../src/domain/display/powerSays.js';
 import { withoutRivalNotes } from '../../src/domain/display/rivalNotes.js';
+import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
 import { foldSeat } from '../../src/domain/seat/foldSeat.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { pageOrderOf } from '../../src/lib/powerSaysRead.js';
@@ -25,11 +26,15 @@ describe('300 forged settlements', () => {
       const order = pageOrderOf(s);
       const says = powerSaysOf(s, LINES, { order });
       expect([...says.keys()].sort(), 'every power of the page speaks').toEqual([...order].sort());
+      const copy = toPublicSafe(s, { full: true });
+      expect([copy._seed, copy._config]).toEqual([undefined, undefined]);
+      expect([...powerSaysOf(copy, LINES, { order: pageOrderOf(copy) })], 'a page shared with its secrets chooses what the maker\'s chooses').toEqual([...says]);
       const ruler = s.powerStructure.factions.find((f) => f.isGoverning)?.faction;
       const listed = [ruler, ...order.filter((name) => name !== ruler)].filter(Boolean);
       for (const [name, rows] of says) {
         expect(rows.slice(2).map((r) => r.of), `${name} speaks of every other, the ruler first`).toEqual(listed.filter((other) => other !== name));
         expect(rows.slice(0, 2).map((r) => r.about)).toEqual(['self', 'place']);
+        for (const r of rows) for (const { speaker, of, cell } of r.from) expect((of ? LINES[speaker].pairs[of] : LINES[speaker].rest)[cell].some((line) => r.text.includes(line)), `${name} of ${r.of}: its cell`).toBe(true);
         for (const r of rows) expect(/\w/.test(r.text) && !/[{}]|undefined|null/.test(r.text), `${name} of ${r.of}: ${r.text}`).toBe(true);
         rowsRead += rows.length;
       }

@@ -2,8 +2,8 @@
  * PowerSays.jsx: WHAT A POWER SAYS, in its row on the page Power (2026-12-25): a small heading, then one row for each line, whom it
  * is about at the left and the words at the right (over them on a phone), in one column as wide as the paper.
  *
- * ON THE MAKER'S PAGE ALONE, by the quotes' own audience (`primitives/CardVoice.jsx :: VoicesAudienceContext`, whose default is a
- * reader): on any other page nothing is fetched, nothing is drawn and nothing is told. While the lines load nothing stands there.
+ * FOR THE AUDIENCE OF THE VOICES ALONE (`primitives/CardVoice.jsx :: VoicesAudienceContext`, whose default is a reader), and by that
+ * one word: this file asks nothing else of a page. On any other page nothing is fetched, nothing is drawn and nothing is told. While the lines load nothing stands there.
  * @enforced-by tests/components/powerSaysRows.test.jsx
  */
 import { useContext, useEffect, useState } from 'react';
@@ -13,13 +13,16 @@ import { loadPowerSays, powerSaysReady, saysLabelOf } from '../../../../lib/powe
 /** The heading over the rows. */
 export const SAYS_HEAD = 'What they say';
 
+/** Whether this page's audience hears the voices. */
+export const useHearsPowers = () => useContext(VoicesAudienceContext).audience === 'owner';
+
 /**
- * The lines, on the maker's page alone: `of` reads a record's rows once they are here; `closed` where they never will be, on every
+ * The lines, for the audience that hears them: `of` reads a record's rows once they are here; `closed` where they never will be, on every
  * other page and where they could not be fetched.
  * @returns {{ of: import('../../../../lib/powerSays.js').SaysOf | null, closed: boolean }}
  */
 export function useSaysOf() {
-  const owner = useContext(VoicesAudienceContext).audience === 'owner';
+  const owner = useHearsPowers();
   const [said, setSaid] = useState(() => ({ of: powerSaysReady(), closed: false }));
   useEffect(() => {
     if (!owner || said.of) return undefined;

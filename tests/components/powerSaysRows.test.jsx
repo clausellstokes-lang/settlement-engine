@@ -83,9 +83,28 @@ describe('the maker\'s page', () => {
     const mine = found({}, { powerSays });
     expect(mine.total).toBe(1); expect(mine.groups[0].score).toBe(MATCH.TEXT);
     expect(found({}, {}).total).toBe(0);
-    for (const viewer of [{ publicDossier: true }, { playerView: true }]) expect(found(viewer, { powerSays }).total).toBe(0);
     const outpaced = (options) => rankDossierObjects(enumerateDossierObjects(s, {}, options), 'outpaced', { tabs: ['power'] }).total;
     expect([outpaced({}), outpaced({ powerSays })]).toEqual([1, 0]); // a sentence the page gave up is not found on it
+  });
+});
+
+describe('the audience of the voices decides, and nothing else', () => {
+  const Search = async (audience, props) => {
+    const { default: DossierSearchResults } = await import('../../src/components/dossier/DossierSearchResults.jsx');
+    const s = town(); const word = (await loadPowerSays())(s).get('Organized Crime')[0].text;
+    const { container } = render(<VoicesAudience value={{ audience, settlement: s }}><DossierSearchResults settlement={s} query={word} tabs={[{ id: 'power', label: 'Power' }]} onOpenTab={() => {}} {...props} /></VoicesAudience>);
+    return container.textContent;
+  };
+  test('a shared page whose audience hears them has the rows, the shorter description, why a power could contend, and the search', async () => {
+    const { container } = draw(toPublicSafe(town(), { full: true }), 'owner', { publicDossier: true });
+    expect(await screen.findAllByTestId('power-says')).toHaveLength(3);
+    expect(container.textContent).toContain('Could contend, bound to the Artisans');
+    expect(container.textContent).not.toContain('outpaced'); // anchored: the same page's rows are found above
+    cleanup();
+    expect(await Search('owner', { publicDossier: true })).toContain('What they say');
+  });
+  test('a reader\'s search finds nothing by them', async () => {
+    for (const props of [{ publicDossier: true }, { playerView: true }, {}]) { expect(await Search('reader', props)).toMatch(/^Nothing found/); cleanup(); }
   });
 });
 
@@ -118,9 +137,11 @@ describe('a reader', () => {
 describe('"Could contend" says why', () => {
   test('in the seat\'s list and in the power\'s row; a contender that is free stays "Contender"', () => {
     const s = town(); Object.assign(s.powerStructure.factions[2], { faction: 'Religion', category: 'religious', power: 34 });
-    const { container } = draw(s, 'reader');
+    const { container } = draw(s, 'owner');
     const said = [...container.querySelectorAll('.lk-power-seat, .lk-power-roster')].map((part) => part.textContent);
     expect(said).toHaveLength(2);
     for (const part of said) { expect(part).toContain('Could contend, bound to the Artisans'); expect(part).toMatch(/Contender(?!s)/); }
+    cleanup();
+    expect(draw(s, 'reader').container.textContent, 'a reader\'s page stays as it was').not.toContain('bound to');
   });
 });

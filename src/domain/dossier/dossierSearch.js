@@ -198,7 +198,7 @@ function eventNameKey(evt) {
  * @param {unknown} settlement
  * @param {SearchViewer} [viewer]
  * @param {{ customTraditions?: unknown, powerSays?: ReadonlyMap<string, ReadonlyArray<{ text: string }>> | null }} [options]
- *   powerSays: what each power says on this page (`lib/powerSays.js`), handed on the maker's page alone
+ *   powerSays: what each power says on this page (`lib/powerSays.js`), handed where the page prints it: the audience of the voices decides, and nothing here
  * @returns {SearchEnumeration}
  */
 export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
@@ -301,7 +301,7 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
   const factionList = asList(asRecord(view.powerStructure)?.factions);
   index.factions.forEach((/** @type {IndexEntry} */ entry, /** @type {number} */ i) => {
     const faction = asRecord(factionList[i]) || {};
-    const says = dmFieldsSearchable ? options.powerSays?.get(asText(faction.faction) || asText(faction.name)) || [] : [];
+    const says = options.powerSays?.get(asText(faction.faction) || asText(faction.name)) || [];
     push({
       type: 'faction', key: `faction:${entry.id}:${objects.length}`, tab: entry.tab, id: entry.id,
       names: [entry.currentName, ...asList(/** @type {{ printedNames?: unknown }} */ (entry).printedNames).map(asText)], // the power in the seat answers to its government's name too (GOVERNMENT ONE 6)

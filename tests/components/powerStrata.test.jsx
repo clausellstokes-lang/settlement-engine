@@ -161,7 +161,7 @@ describe('powerStrata — the holds-power marker links to the power card (in-tab
     // DEPENDENT, so its marker reads "Could contest the seat" (a contender the web does not bind reads "Contests the seat").
     // THE SWITCH'S FORM (TABS SWITCH F 1): the old marker's label is the rebuilt jump's description, word for word; no glyph
     const marker = screen.getByRole('button', { description: 'Go to Merchant Guilds in The seat and its contenders' });
-    expect(marker.textContent).toBe('Could contend, bound to the Town Council'); // it says why since 2026-12-25 (the owner's word)
+    expect(marker.textContent).toBe('Could contend');
     expect(screen.getByRole('button', { description: 'Go to Town Council in The seat and its contenders' }).textContent).toBe('Holds the seat');
     expect(marker.tagName).toBe('BUTTON');
     // Its target power card exists in the DOM (the anchor the marker scrolls to).

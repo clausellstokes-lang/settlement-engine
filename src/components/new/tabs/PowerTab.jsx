@@ -157,6 +157,7 @@ function TheAccount({ account, conflict }) {
 
 /** PowerStrata :: ThePowers, each power an entry; the houses behind it always beneath (NO FOLDS F10). */
 function ThePowers({ settlement, powers, factionSupport, showCoupChip, reader }) {
+  const hears = useHearsPowers();
   const holding = useMemo(() => (reader ? null : heldBackOf(settlement)), [settlement, reader]); // the maker's own page alone
   if (!powers.length) return null;
   return (
@@ -170,7 +171,7 @@ function ThePowers({ settlement, powers, factionSupport, showCoupChip, reader })
           const entry = (
             <Entry id={cardAnchorOf(p.name)} className="lk-power-card"
               name={<><EntityLink id={factionIdFromName(p.name)} type="faction" fallback={p.name} style={LOOK_LINK_STYLE} /><OwnName own={ownNameOf(settlement, p.name, { reader })} /></>}
-              word={townPrinted(powerMarkOf(p, showCoupChip ? risk : null, rulerShownOf(powers, settlement)))}
+              word={townPrinted(powerMarkOf(p, showCoupChip ? risk : null, hears ? rulerShownOf(powers, settlement) : ''))}
               particulars={partsOf([
                 p.powerLabel && <ClerksWord>{p.powerLabel}</ClerksWord>,
                 kindShownOf(settlement, p.name, p.archetype, reader),
@@ -303,7 +304,7 @@ export function PowerRow({ settlement, row, i, reader, rowRef, noShare = false, 
   // EDIT MODE (EDIT TABS 1, unit (3)): each power's eye by the veil's own address, in Edit mode first in its lead line (a phone
   // floats it at the right of the first line), out of it last; its quill opens its description alone (QUILLS 1; its share is worked out),
   // and the powers' names, the ruler and the government change on the page "Change powers" of the bookmark's Actions (AddMark.jsx).
-  const { editing } = useEditKit(); const own = useOwnEdit(); const says = usePowerSays(settlement, row.name); // `says`: on the maker's page alone
+  const { editing } = useEditKit(); const own = useOwnEdit(); const says = usePowerSays(settlement, row.name); const hears = useHearsPowers(); // `says`, and why a power only could contend: for the audience of the voices alone
   if (isNameOnlyCard('faction', row.faction)) return <NameOnlyCard kind="faction" card={row.faction} className="lk-power-row" />;
   const r = shareKnown(row) ? row : { ...row, power: '' }; const f = r.faction || {};
   const members = membersByRank(settlement?.npcs || [], r.name);
@@ -324,7 +325,7 @@ export function PowerRow({ settlement, row, i, reader, rowRef, noShare = false, 
       particulars={<>
         {partsOf([
           r.isPower && !(noShare && !holds) && <Verb id={`power-jump-${i}`} onAction={() => onJump(r.name)}
-            hint={`Go to ${townPrinted(r.name)} in ${seatHead}`}>{townPrinted(powerMarkOf({ role: r.powerRole, bound: r.powerBound }, null, r.powerBound ? rulerShownOf(derivePowerStrata(settlement).powers, settlement) : ''))}</Verb>,
+            hint={`Go to ${townPrinted(r.name)} in ${seatHead}`}>{townPrinted(powerMarkOf({ role: r.powerRole, bound: r.powerBound }, null, hears && r.powerBound ? rulerShownOf(derivePowerStrata(settlement).powers, settlement) : ''))}</Verb>,
           shareKnown(row) && <><span className="lk-power-share">{r.power}</span>%</>,
           kindShownOf(settlement, r.name, r.archetype, reader),
         ])}
@@ -577,4 +578,4 @@ import PartMarks, { FieldWords, TakenOut, useFieldStands } from '../../editKit/P
 import { NameOnlyCard, isNameOnlyCard, powerCardNamed } from '../../dossier/NameOnlyCard.jsx'; // EDIT PAGE 3, G-P2: a card served by its name alone; at the end of the file, so no cited line moves
 import { thorpePrinted } from '../../../domain/display/thorpePrinted.js'; // row 1463: the smallest size's word as printed
 import { statusCase } from '../../../domain/display/labelCase.js'; import { townPrinted } from '../../../domain/display/townPrinted.js'; // the mark turns as it is printed; at the end of the file, so no cited line moves
-import { PowerSays, usePowerSays } from './power/PowerSays.jsx'; import { withoutRivalNotes } from '../../../domain/display/rivalNotes.js'; import { isMakersWords } from '../../../domain/display/makersWords.js'; // what each power says; at the end of the file, so no cited line moves
+import { PowerSays, useHearsPowers, usePowerSays } from './power/PowerSays.jsx'; import { withoutRivalNotes } from '../../../domain/display/rivalNotes.js'; import { isMakersWords } from '../../../domain/display/makersWords.js'; // what each power says; at the end of the file, so no cited line moves
