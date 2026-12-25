@@ -42,8 +42,8 @@ import { nativeSemanticName } from '../content/customContentSemanticAuthority.js
 import { firstRankMembershipOf, membersByRank, membershipsOf, powerOrderOf } from '../people/membership.js';
 import { allegianceOf } from '../people/allegiance.js'; // ALLEGIANCE-CAR1: the hidden allegiance's one reader (J-1)
 import { isSeatVacant } from '../people/seatKeeper.js'; // ROUND THREE item 4: the empty seat's one home
-import { namesBlocsAnew } from '../seat/blocRows.js';
-import { asThePoolsSpell } from '../display/poolSpelling.js'; import { bornNameOf } from '../../data/basePowerNames.js'; import { raisedByCrisis } from '../../data/blocNames.js'; import { powerKindOf } from '../facts/powerKind.js'; // POINT 124b K3-2 (4): the stored occupier verdict
+import { namesBlocsAnew } from '../seat/blocRows.js'; import { powerOfRow } from '../seat/majorPowers.js'; import { migrationDirectionOf } from './migrationDirection.js';
+import { asThePoolsSpell } from '../display/poolSpelling.js'; import { basePowerNameAtBirth, bornNameOf } from '../../data/basePowerNames.js'; import { raisedByCrisis } from '../../data/blocNames.js'; import { powerKindOf } from '../facts/powerKind.js'; // POINT 124b K3-2 (4): the stored occupier verdict
 
 // ── The tuning (the owner's dials; docs/DESIGN_CRISIS_TAB.md "Open for the owner's veto") ──
 
@@ -311,7 +311,7 @@ export const RAISED_TO_LEAD = Object.freeze({ slave_revolt: 'Revolt Leadership' 
  * reason says what the record holds, never "it could side with either camp".
  * K25 (a) (TAIL-CRISIS-6, the chair's ruling of 2026-11-15, vetoable by the owner): the same law for every party a crisis
  * raises (`opens`: the description opens with the crisis's literal) and every standing power the crisis writes into (`adds`:
- * the crisis appended its sentence to the power's description: "The arrival of skilled workers outside guild structures…").
+ * the crisis appended its sentence to the power's description: "The revolt has disrupted labour supply…").
  * Each `text` is the shortest stretch of the crisis's literal that is the crisis's alone (the presumed-things walker reads a
  * literal here as a line: a match key names no war, market, clergy, succession or occupation of its own).
  * An `adds` row never speaks for a criminal power: stressFactions.js writes its merchants' sentences onto any name holding
@@ -339,19 +339,29 @@ export const RAISED_BY_CRISIS = /** @type {ReadonlyArray<readonly [kind: string,
   ['religious_conversion', 'Growing movement without formal institutions.', 'drawsTheFaithful', 'opens'], ['religious_conversion', 'The breakaway side in the religious schism.', 'drawsTheFaithful', 'opens'],
   ['slave_revolt', 'Free citizens, ', 'aidsRevolt', 'opens'],
   ['slave_revolt', 'Organized leadership of the enslaved population', 'leadsRevolt', 'opens'], ['slave_revolt', 'The enslaved people who have risen', 'leadsRevolt', 'opens'],
-  ['mass_migration', 'The arrival of skilled workers outside guild structures', 'guildsThreatened', 'adds'],
   ['succession_void', 'latent noble power into active leverage.', 'claimantsNeedIt', 'adds'],
-  ['wartime', 'The pastoral burden of', 'warNeedsIt', 'adds'],
-  ['wartime', 'War contracts have made the well-connected wealthy.', 'warDivides', 'adds'],
-  ['wartime', 'Trade disruption and requisition are hurting the bottom line.', 'warCostsIt', 'adds'],
-  ['slave_revolt', 'The revolt has disrupted labour supply', 'revoltCutsLabour', 'adds'],
-  ['slave_revolt', 'Under pressure from both sides to publicly declare the revolt either just or sacrilegious.', 'pressedToJudge', 'adds'],
+  ['wartime', 'War contracts have made the well-connected wealthy.', 'warDivides', 'adds'], ['wartime', 'Trade disruption and requisition are hurting the bottom line.', 'warCostsIt', 'adds'],
+  ['slave_revolt', 'The revolt has disrupted labour supply', 'revoltCutsLabour', 'adds'], ['slave_revolt', 'Under pressure from both sides to publicly declare the revolt either just or sacrilegious.', 'pressedToJudge', 'adds'],
   ['indebted', 'Several of these houses hold crown debt', 'someHoldDebt', 'adds'],
   ['occupied', 'several noble families have made private accommodations with the new authority', 'termsWithOccupier', 'adds'],
 ]).map((row) => Object.freeze(row))));
 
-/** The stake reason the crisis's own record gives a power it raised or wrote into, or null. @param {string} kind @param {CastFaction} f @param {boolean} isGov @returns {string | null} */
-function raisedReasonOf(kind, f, isGov) {
+/**
+ * THE POWERS A CRISIS TOUCHES BY THEIR KIND, whatever their cards say (the settlement's facts: the crisis and the power). A card's
+ * sentence stands only where it is so of the power: the chapters are the artisans' alone, the war's pastoral work needs somebody of the
+ * clergy; the newcomers threaten the merchants' hold on the trades too, and a war needs the faith without a priest.
+ */
+const TOUCHED_BY_KIND = /** @type {Readonly<Record<string, { powers: string, reason: keyof typeof STAKE_REASONS }>>} */ (Object.freeze({ mass_migration: { powers: 'merchants artisans', reason: 'guildsThreatened' }, wartime: { powers: 'religion', reason: 'warNeedsIt' } }));
+/** The power of the grid a row is, by any name it had; a second group of an older law (no `of`) is of the kind whose place it contests. @param {CastFaction & { of?: unknown, contestsNiche?: unknown }} f */
+const gridPowerOfRow = (f) => powerOfRow({ ...f, faction: basePowerNameAtBirth(f.contestsNiche && !f.of ? String(f.contestsNiche) : factionName(f)) });
+
+/**
+ * The stake reason the crisis's own record gives a power it raised, wrote into or touches by its kind, or null. A migration of people who
+ * leave (`entry.direction`) brings no newcomers. @param {string} kind @param {CastFaction} f @param {boolean} isGov @param {CastEntry} [entry] @returns {string | null}
+ */
+function raisedReasonOf(kind, f, isGov, entry) {
+  const touched = isGov || (kind === 'mass_migration' && migrationDirectionOf(entry) === 'exodus') ? null : TOUCHED_BY_KIND[kind];
+  if (touched?.powers.split(' ').includes(String(gridPowerOfRow(f)))) return STAKE_REASONS[touched.reason];
   const desc = typeof (/** @type {{ desc?: unknown }} */ (f)).desc === 'string' ? asThePoolsSpell(String((/** @type {{ desc?: unknown }} */ (f)).desc)) : '';
   const row = RAISED_BY_CRISIS.find(([k, text, , how]) => k === kind
     && (how === 'opens' ? desc.startsWith(text) : desc.includes(text) && !isGov && factionArchetype(f) !== A.CRIMINAL));
@@ -512,7 +522,7 @@ export const CRISIS_LINKS = Object.freeze([
  * @property {Array<{ name?: string, status?: string }>=} institutions
  * @property {{ factions?: CastFaction[], governingName?: string, publicLegitimacy?: { isContested?: boolean, isLegitimacyCrisis?: boolean } | null }=} powerStructure
  */
-/** @typedef {{ type?: string, label?: string }} CastEntry */
+/** @typedef {{ type?: string, label?: string, direction?: unknown }} CastEntry */
 /**
  * @typedef {Object} CastOptions
  * @property {(kind: string, crisisId: string) => ({ id: string, name: string } | null)=} mintTemporary
@@ -639,10 +649,10 @@ export function natureOf(kind) {
 
 /**
  * Every faction's one stake in a crisis of `kind`.
- * @param {CastSettlement} s @param {string} kind
+ * @param {CastSettlement} s @param {string} kind @param {CastEntry} [entry] the crisis as the record holds it
  * @returns {CastStake[]}
  */
-export function deriveStakes(s, kind) {
+export function deriveStakes(s, kind, entry) {
   const factions = factionsOf(s);
   const governing = governingFactionOf(/** @type {never} */ (s));
   const govName = governing ? factionName(/** @type {CastFaction} */ (governing)) : '';
@@ -690,7 +700,7 @@ export function deriveStakes(s, kind) {
     else if (gains) stake = { factionId: name, stake: 'gains', reason: gains };
     else if (loses) stake = { factionId: name, stake: 'loses', reason: STAKE_REASONS.loses };
     else if (losesSeat) stake = { factionId: name, stake: 'loses', reason: STAKE_REASONS.losesSeat };
-    else stake = { factionId: name, stake: 'split', reason: /** @type {Record<string, string>} */ (RAISED_TO_LEAD)[kind] === bornNameOf(name) ? STAKE_REASONS.leadsRevolt : (raisedReasonOf(kind, f, isGov) || STAKE_REASONS.untouched) };
+    else stake = { factionId: name, stake: 'split', reason: /** @type {Record<string, string>} */ (RAISED_TO_LEAD)[kind] === bornNameOf(name) ? STAKE_REASONS.leadsRevolt : (raisedReasonOf(kind, f, isGov, entry) || STAKE_REASONS.untouched) };
     return stake;
   });
 }
@@ -1135,7 +1145,7 @@ export function deriveCrisisCast(settlement, entries, seed, options = {}) {
     const kind = str(entry?.type);
     if (!kind || casts.has(kind)) return;
     const nature = natureOf(kind);
-    const stakes = deriveStakes(settlement, kind);
+    const stakes = deriveStakes(settlement, kind, entry);
     /** @type {CastRow[]} */
     const roles = [];
     /** @type {CastAbsence[]} */

@@ -160,6 +160,26 @@ describe('the eleven rules, each over a hand-built town', () => {
     expect(stakeOf(famine, 'Craft Guilds')).toBe('loses');
   });
 
+  it('rule 11, by the crisis\'s kind and the power\'s: the newcomers threaten the trades and a war needs the faith, whatever their cards say', () => {
+    const rows = [['Officials', 40, 'government'], ['Merchants', 14, 'economy'], ['Artisans', 12, 'economy'], ['Religion', 11, 'religious'], ['Arcane', 9, 'magic'], ['Gentry', 8, 'noble']];
+    const reasons = (kind, { desc = () => 'Its own line.', entry = undefined, rename = null } = {}) => {
+      const factions = rows.map(([faction, power, category], i) => ({ faction, power, category, isGoverning: i === 0, desc: desc(faction) }));
+      if (rename) Object.assign(factions.find((f) => f.faction === rename), { faction: 'The Quill Table', formerNames: [rename] });
+      const s = { tier: 'town', npcs: [], institutions: [], powerStructure: { governingName: 'Officials', publicLegitimacy: { isTolerated: true }, factions } };
+      return Object.fromEntries(deriveStakes(s, kind, entry).map((k) => [k.factionId, k.reason]));
+    };
+    const { guildsThreatened, warNeedsIt, untouched } = STAKE_REASONS;
+    expect(reasons('mass_migration')).toMatchObject({ Merchants: guildsThreatened, Artisans: guildsThreatened, Arcane: untouched, Gentry: untouched });
+    expect(reasons('wartime')).toMatchObject({ Religion: warNeedsIt, Arcane: untouched });
+    // a power its maker renamed is of its kind still; the one that rules answers for the crisis
+    expect(reasons('mass_migration', { rename: 'Merchants' })['The Quill Table']).toBe(guildsThreatened);
+    // where people leave there are no newcomers
+    expect(reasons('mass_migration', { entry: { type: 'mass_migration', direction: 'departures' } })).toMatchObject({ Merchants: untouched, Artisans: untouched });
+    // the sentence on another power's card gives that power nothing
+    const said = ' The arrival of skilled workers outside guild structures is an existential concern being discussed at every chapter meeting.';
+    expect(reasons('mass_migration', { desc: () => `Its own line.${said}` }).Gentry).toBe(untouched);
+  });
+
   it('the occupier\'s local face leads the occupying house', () => {
     const s = town({ extraFactions: [{ faction: 'Imperial Occupation', category: 'occupation', power: 30 }], extraNpcs: [{ id: 'n9', name: 'Varo Quill', role: 'Prefect', power: 9, memberships: [{ power: 'Imperial Occupation', rank: 1 }] }] });
     expect(faceCandidates(s).candidates[0]).toMatchObject({ name: 'Varo Quill', reason: CAST_REASONS.face });
