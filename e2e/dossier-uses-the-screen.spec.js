@@ -180,7 +180,7 @@ for (const width of [1024, 1440, 2560]) {
     const free = await short();
     expect(free.length, 'control: the fields were read').toBeGreaterThan(3);
     expect(Math.max(...free), 'a field that ends short').toBeLessThanOrEqual(1);
-    const field = page.locator('.tp-sheet textarea.tp-line-edit').nth(2);
+    const field = page.locator('#tp-person-secret-line'); // a line that names people: Temperament and Flaw are lines of words now (trait-choices)
     await field.click();
     await page.keyboard.press('Control+End');
     await page.keyboard.type(' #a');
