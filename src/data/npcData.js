@@ -2996,32 +2996,7 @@ export function secretOwes(x, y) {
  * "ruthless" stand). Read by `npcGenerator.js :: generateReligionType`, which keeps every draw.
  * @type {Readonly<Record<string, readonly string[]>>}
  */
-export const FLAWS_DENIED_BY_TEMPERAMENT = Object.freeze({
-  honest: Object.freeze(['deceitful', 'mendacious', 'corrupt', 'hypocritical']),
-  incorruptible: Object.freeze(['corrupt']),
-  principled: Object.freeze(['corrupt', 'hypocritical']),
-  'fair-minded': Object.freeze(['corrupt']),
-  equitable: Object.freeze(['corrupt']),
-  'plain-dealing': Object.freeze(['deceitful', 'mendacious']),
-  candid: Object.freeze(['deceitful', 'mendacious']),
-  forthright: Object.freeze(['deceitful', 'mendacious']),
-  brave: Object.freeze(['cowardly']),
-  stalwart: Object.freeze(['cowardly']),
-  compassionate: Object.freeze(['cruel', 'callous', 'cold-blooded']),
-  merciful: Object.freeze(['cruel', 'vengeful', 'vindictive']),
-  'warm-hearted': Object.freeze(['cruel', 'callous', 'cold-blooded']),
-  magnanimous: Object.freeze(['petty', 'vindictive']),
-  generous: Object.freeze(['greedy']),
-  patient: Object.freeze(['wrathful', 'volatile']),
-  humble: Object.freeze(['arrogant', 'vain', 'imperious']),
-  diligent: Object.freeze(['lazy']),
-  conscientious: Object.freeze(['lazy']),
-  temperate: Object.freeze(['volatile', 'wrathful']),
-  'level-headed': Object.freeze(['volatile', 'reckless']),
-  unflappable: Object.freeze(['volatile']),
-  prudent: Object.freeze(['reckless']),
-  courteous: Object.freeze(['dismissive']),
-});
+export const FLAWS_DENIED_BY_TEMPERAMENT = FLAWS_CONTRARY_TO; // 2026-12-25: ONE TABLE for births and for what the editor offers (`people/contraryTraits.js`); it was a shorter one of its own
 /**
  * BAR6-PEOPLE (LAW 10 rule 10e-temper; BRIEF-BAR6 fact (e); vetoable by the owner): A SECRET NEVER DENIES ITS HOLDER'S
  * TEMPERAMENT, AND THE SECRET STANDS (it is drawn after the temperament, from three pools: the title's lines, the faction
@@ -3170,3 +3145,4 @@ function tieAskRefused(row, a, b) {
 /** One of a gang, which keeps out of sight and has no seat anybody votes from. @param {any} card */
 const outOfSight = (card) => card?.category === 'criminal';
 import { hasCustomers, holdsPost, sameWork, workKnown, yearsBetween } from './people/workOf.js'; // at the end of the file, so no cited line moves
+import { FLAWS_CONTRARY_TO } from './people/contraryTraits.js'; // at the end of the file, so no cited line moves
