@@ -37,6 +37,10 @@ export function impairedListMarked(item, s) {
   const d = typeof desc === 'object' && desc ? (desc.short || desc.text) : desc;
   const m = typeof d === 'string' ? IMPAIRED_LIST.exec(d) : null;
   if (!m) return item;
+  if (hasGoodsAccount(/** @type {any} */ (s))) { // ROUND 1, wealth: one tally, off the marks the page prints on the institutions
+    const names = markedNames(s, /^(?:Stopped|Curtailed|Short)\b/, m[2].split(', '));
+    return names.length ? { ...item, description: siegeTallyLine(names) } : null;
+  }
   const houses = Array.isArray(s?.institutions) ? s.institutions : [];
   const kept = m[2].split(', ').filter((name) => {
     const house = houses.find((h) => h?.name === name || institutionDisplayName(h?.name) === name);
@@ -67,3 +71,40 @@ export function stressEffectsShown(effects, s) {
   }
   return out;
 }
+
+// ── ROUND 1, wealth: ONE TALLY OF WHO GOES SHORT ── The record's list comes from an older table of trade dependencies, the marks on the institutions
+// from the account of goods, and each claimed to be the whole list. Where a settlement keeps the account, the list is counted off the marks.
+
+/** So many names are said; of the rest, how many. */
+const NAMED = 6;
+
+/**
+ * The institutions whose printed mark is of a kind, those of the record's own list first. @param {SettlementRecord | null | undefined} s
+ * @param {RegExp} kind @param {ReadonlyArray<string>} first @returns {string[]}
+ */
+function markedNames(s, kind, first) {
+  const rows = (Array.isArray(s?.institutions) ? s.institutions : []).filter((h) => kind.test(rowMarkText(s, 'house', h) ?? ''));
+  const names = rows.map((h) => String(institutionDisplayName(h.name) ?? h.name)), listed = (/** @type {string} */ name) => (first.includes(name) ? 0 : 1);
+  return names.map((name, at) => ({ name, at })).sort((a, b) => listed(a.name) - listed(b.name) || a.at - b.at).map(({ name }) => name);
+}
+
+/** @param {ReadonlyArray<string>} names @returns {string} the names, or the first of them and how many more there are */
+const namesSaid = (names) => (names.length > NAMED + 1 ? `${names.slice(0, NAMED).join(', ')} and ${names.length - NAMED} more` : names.join(', '));
+
+/** The siege's line, counted off the marks. @param {ReadonlyArray<string>} names @returns {string} */
+export const siegeTallyLine = (names) => `The siege has stopped or slowed ${names.length === 1 ? 'this institution' : `these ${names.length} institutions`}: ${namesSaid(names)}.`;
+
+/** The record's line of a place no good road reaches, as `viability.js` writes it. */
+const ISOLATED_LIST = /^\d+ institutions? (operating on stockpiles only|supplied only irregularly over a poor road) \(isolated trade\): (.+?)\.?$/;
+
+/**
+ * That line in the record's own form (`outlookShown.js` says it), its institutions the ones the page marks short of something; as it stood where the
+ * settlement keeps no account of goods, or the page marks none. @param {string} text @param {unknown} s @returns {string}
+ */
+export function isolatedTally(text, s) {
+  const m = typeof text === 'string' ? ISOLATED_LIST.exec(text) : null;
+  if (!m || !hasGoodsAccount(/** @type {any} */ (s))) return text;
+  const names = markedNames(/** @type {SettlementRecord} */ (s), /^(?:Short of|Stopped for lack)\b/, m[2].split(', '));
+  return names.length ? `${names.length} institution${names.length === 1 ? '' : 's'} ${m[1]} (isolated trade): ${namesSaid(names)}.` : text;
+}
+import { hasGoodsAccount } from '../fortune/fortuneLaw.js';

@@ -103,6 +103,7 @@ export const CALM_FACTS_ADMIT_ALL = Object.freeze({
   prices: Object.freeze({ dear: PRICE_WARE_WORDS, veryDear: PRICE_WARE_WORDS, cheap: PRICE_WARE_WORDS, dearFood: true, dearAny: true, steady: true }),
   growsMoreThanEats: true,
   foodBroughtIn: true,
+  loweredByCrisis: true,
   legitimacyCrisis: true,
   orderForce: Object.freeze(Object.fromEntries(ORDER_FORCE_WORDS.map((k) => [k, true]))),
   tradeAtWork: () => true,

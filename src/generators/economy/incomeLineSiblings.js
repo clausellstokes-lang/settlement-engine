@@ -338,6 +338,7 @@ export function shareIncomeRows(rows, held) {
  * @returns {void}
  */
 export function keepRowsThePageBearsOut(rows, f) {
+  // (the grain row is asked on the finished record alone: `rowsThePageBearsOut`, below)
   const rosterHas = (/** @type {RegExp} */ re) => f.roster.some((n) => re.test(n));
   const ground = (/** @type {ReadonlyArray<string>} */ keys) => f.ground.some((r) => keys.some((k) => r.startsWith(k)));
   const sold = (/** @type {RegExp} */ re) => f.exports.some((x) => re.test(String(x)));
@@ -354,4 +355,30 @@ export function keepRowsThePageBearsOut(rows, f) {
     const g = goodSold(e);
     if (g && g.source && g.source !== e.source) { e.source = g.source; e.desc = ''; }
   }
+}
+
+/** What sells grain: the grain itself, and what is made of it (ROUND 1, wealth). */
+const GRAIN_SOLD = /\bgrains?\b|cereal|flour|\bbread\b|\bmalt\b|\bale\b|\bbeer\b|agricultural surplus|bulk food/i;
+
+/**
+ * THE SAME RULE ON THE FINISHED RECORD, AND FOR GRAIN TOO (ROUND 1, wealth): a resource row stands where a house of its trade stands or its good is
+ * among the exports from ground the place holds, and "Grain Sales" where grain or something made of it is among the exports, or the place grows more
+ * than it eats. Pure: the rows that stand, as they are; their shares are the caller's.
+ * @template {{ source: string, institution?: unknown }} R
+ * @param {ReadonlyArray<R>} rows @param {{ roster: ReadonlyArray<string>, ground: ReadonlyArray<string>, exports: ReadonlyArray<unknown>, grainOver: boolean }} f
+ * @returns {R[]}
+ */
+export function rowsThePageBearsOut(rows, f) {
+  const sold = (/** @type {RegExp} */ re) => f.exports.some((x) => re.test(String(x)));
+  /** Every good a row may be titled by, with its trade. */
+  const trades = Object.values(RESOURCE_ROW_TRADES).flatMap((trade) => trade.goods.map((good) => ({ trade, good })));
+  return rows.filter((row) => {
+    if (row.institution) return true;
+    if (row.source === 'Grain Sales') return f.grainOver || sold(GRAIN_SOLD);
+    const trade = ROW_TRADES[row.source];
+    const goods = trade ? trade.goods : trades.filter(({ good }) => good.source === row.source).map(({ good }) => good);
+    if (!goods.length) return true;
+    if (trade && f.roster.some((name) => trade.house.test(name))) return true;
+    return goods.some((good) => sold(good.sold) && f.ground.some((ground) => good.keys.some((key) => ground.startsWith(key))));
+  });
 }

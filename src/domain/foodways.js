@@ -260,7 +260,7 @@ export function foodwaysLineOf(settlement) {
   const record = s?.economicState?.foodSecurity?.foodRecord;
   const line = record?.foodwaysLine;
   if (!(typeof line === 'string' && line.trim())) return null;
-  const fed = farmedOneFrame(tilledOneFrame(fedLineOf(huntersGameOf(line.trim(), s), record || {}, [...(fishedOut(s?.economicState?.activeChains) || catchStoppedBySiege(s) ? /** @type {const} */ (['fish']) : []), ...(s?.economicState?.foodSecurity?.hasSiege === true ? /** @type {const} */ (['game']) : [])]), s), s);
+  const fed = farmedOneFrame(tilledOneFrame(fedLineOf(huntersGameOf(mostFirst(line.trim(), record || {}, s), s), record || {}, [...(fishedOut(s?.economicState?.activeChains) || catchStoppedBySiege(s) || fishOnlyBought(s) ? /** @type {const} */ (['fish']) : []), ...(s?.economicState?.foodSecurity?.hasSiege === true ? /** @type {const} */ (['game']) : [])]), s), s);
   // BAR4-HOUSES (H1 (iv), (v)): each culture sentence that presumes the market trading or a harvest in store is read
   // against the record it prints from (`data/foodwaysPrintSiblings.js`), its twin printed where refused.
   const printed = resolveSiblingSentences(fed, FOODWAYS_PRINT_SIBLINGS, {
@@ -437,3 +437,26 @@ export function sellsOwnGrain(settlement) {
   const exports = /** @type {{ economicState?: { primaryExports?: unknown } | null } | null | undefined} */ (settlement)?.economicState?.primaryExports;
   return Array.isArray(exports) && exports.some((x) => !/\(transit\)/.test(String(x)) && OWN_GRAIN_SOLD.has(String(x).replace(/ \([^)]*\)$/, '').toLowerCase()));
 }
+
+/**
+ * THE SOURCE THAT YIELDS MOST IS NAMED FIRST (ROUND 1, wealth): the stored sentence names the food record's sources in the record's set order. Where the
+ * weights of the harvest put another of the ones it names before them (`facts/foodByYield.js`), its own phrases change places in the same frame. A
+ * line the composer did not write is left as it is. Pure.
+ * @param {string} line @param {{ foodSources?: unknown, failedSource?: unknown }} record @param {unknown} settlement @returns {string}
+ */
+function mostFirst(line, record, settlement) {
+  const drawn = /** @type {FoodSource[]} */ ((Array.isArray(record.foodSources) ? record.foodSources : []).filter((s) => s in SOURCE_PHRASES));
+  const order = foodSourcesByYield(settlement);
+  if (drawn.length < 2 || order.length < 2) return line;
+  const left = drawn.filter((s) => !stoppedBy(record.failedSource).includes(s));
+  const slots = (readOwnSentence(line, drawn) ? drawn : left).slice(0, 3);
+  const read = readOwnSentence(line, slots);
+  if (!read) return line;
+  const rank = (/** @type {string} */ s) => { const at = order.indexOf(s); return at < 0 ? order.length : at; };
+  const sorted = slots.map((s, at) => ({ s, at })).sort((a, b) => rank(a.s) - rank(b.s) || a.at - b.at);
+  if (sorted.every(({ at }, i) => at === i)) return line;
+  const [a, b, c] = sorted.map(({ at }) => read.phrases[at]);
+  const own = capital(FRAMES[slots.length === 2 ? 'two' : 'more'][read.frameIndex].replace('{A}', a || '').replace('{B}', b || '').replace('{C}', c || ''));
+  return read.flavour ? `${own} ${read.flavour}` : own;
+}
+import { fishOnlyBought, foodSourcesByYield } from './facts/foodByYield.js'; // at the end of the file, so no cited line moves

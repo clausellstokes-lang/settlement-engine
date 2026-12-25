@@ -20,7 +20,7 @@ import { HISTORY_DESC_VARIANTS, SMALL_PLACE_CRIME_WAVE } from '../../data/histor
 import { historyDescsBefore } from '../../data/historyDescBefore.js';
 import { eventIdFor } from '../dossier/entityLinks.js';
 import { characterBeside, effectBeside, eventLineBeside, trialBeside } from './historyBesideItself.js';
-import { sidesBeside, tensionHookBeside } from './tensionOfToday.js';
+import { effectOfToday } from './effectsOfToday.js'; import { sidesBeside, tensionHookBeside } from './tensionOfToday.js';
 import { isEdited } from '../userEdits.js'; import { isMakersWords } from './makersWords.js'; import { asThePoolsSpell } from './poolSpelling.js';
 
 /** @typedef {Record<string, unknown>} Row */
@@ -185,7 +185,7 @@ function eventShown(event, h, s) {
   const row = turned(event, (line, key) => {
     if (isMakersWords(s, line)) return line;
     const said = spelled(line);
-    if (key === 'lastingEffects') return effectBeside(said, event);
+    if (key === 'lastingEffects') return effectOfToday(effectBeside(said, event), s);
     return key === 'description' ? eventLineBeside(EVENT_TOLD_AS_PAST[EVENT_SAID_BEFORE[said] || said] || said, event, h) : said;
   }, (key) => isEdited(/** @type {never} */ (event), key));
   return row.name === event.name ? row : { ...row, id: eventIdFor(/** @type {never} */ (event)) };
