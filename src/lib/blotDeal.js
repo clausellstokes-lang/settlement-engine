@@ -66,7 +66,7 @@ export function isChoice(el) {
 
 const more = () => typeof matchMedia === 'function' && matchMedia('(prefers-contrast: more)').matches;
 /** The faint blot's ink and amounts by the look that stands: the ink is the chosen blot's own as the page has it, black by day and light by
- *  night (styles/night.css), read once for each look. @type {Record<string, typeof FAINT>} */
+ *  night (styles/night.css), read once for each look. @type {Record<string, import('./blotRecipe.js').FaintWash>} */
 const WASHES = {};
 function washNow() {
   const night = nightStands();

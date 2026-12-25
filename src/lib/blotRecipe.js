@@ -99,19 +99,22 @@ export function svg(p, end = MASK) {
  *   inset        how far inside its image the line always stays, in px, whatever the noise (measured over 400 numbers at 5
  *                sizes; e2e/blot-faint.spec.js holds the overlap): two images may
  *                overlap by twice this and their rims never cross
+ * @typedef {{ readonly ink: string, readonly fill: number, readonly rim: number, readonly rimMore: number, readonly level: readonly number[], readonly inset: number }} FaintWash
+ * @type {FaintWash}
  */
 export const FAINT = Object.freeze({ ink: '#1B1408', fill: 0.008, rim: 0.028, rimMore: 0.056, level: Object.freeze([9, -3.1]), inset: 2 });
 /** BY NIGHT (styles/night.css) the paper is dark, so the wash that has dried is a breath LIGHTER than it (the owner, 2026-12-25: "an
  *  Appropriate dark mode light background ink blot counterpart the invisible unless looked for kind"): its ink is the night's own
  *  chosen blot (lib/blotDeal.js reads it off the page), its amounts are set so that the inside and the rim stand off the dark paper by
- *  the same step to the eye as by day (e2e/blot-faint.spec.js measures both). */
+ *  the same step to the eye as by day (e2e/blot-faint.spec.js measures both).
+ *  @type {FaintWash} */
 export const FAINT_NIGHT = Object.freeze({ ...FAINT, fill: 0.012, rim: 0.025, rimMore: 0.052 });
 
 /**
  * The faint blot of an outline's own parameters: the same outline as `svg(p)` draws, dried.
  * @param {ReturnType<typeof paramsOf>} p
  * @param {number} [rim]
- * @param {typeof FAINT} [wash] the day's or the night's, its ink with it
+ * @param {FaintWash} [wash] the day's or the night's, its ink with it
  */
 export function faintSvg(p, rim, wash = FAINT) {
   const [slope, intercept] = wash.level;

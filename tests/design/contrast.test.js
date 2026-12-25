@@ -605,7 +605,7 @@ describe('THE PAINTED ARROW HEADER: the plate slip and the ring tones (the fourt
     expect(ratio(INK, PARCH_100)).toBeGreaterThanOrEqual(12);
     const control = READ('src/components/nav/ArrowControl.jsx');
     expect(control).toMatch(/'--sf-focus': STAYS\.INK,/); // the wood is the same by night, so its ring's ink stays (theme.js, STAYS)
-    expect(control).toMatch(/outline: `2px solid \$\{PARCH_100\}`/);
+    expect(control).toMatch(/outline: `2px solid \$\{STAYS\.PARCH_100\}`/);
     // The ring is the only place the header spends PARCH_100 over the painted shaft. The
     // active-page mark that also spent it — a 2 px rule, then a ten-row plaque — was removed
     // by the owner on 2026-09-19 ("remove that as well"), so ArrowHeader no longer imports
