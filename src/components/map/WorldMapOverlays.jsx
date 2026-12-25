@@ -7,7 +7,7 @@
  * passed in as props.
  */
 
-import { Suspense, lazy } from 'react';
+import { Suspense } from 'react'; import { lazyAgain as lazy } from '../../lib/lazyAgain.js';
 import { sans, FS, ELEV, swatch, aboveFooter, aboveBottomNav, seenThrough } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import { ConfirmDialog } from '../primitives/Dialog.jsx';

@@ -15,7 +15,8 @@ const scopedEnv = installScopedTestEnv({
   ANALYTICS_HASH_PEPPER: 'test_pepper',
 });
 
-const { handleLogClientError, plainSeed } = await import('./index.ts');
+const { handleLogClientError } = await import('./index.ts');
+const { plainSeed } = await import('./plainSeed.ts');
 // The import above has read the stubs at module scope; hand the ambient environment
 // back so nothing this suite supplied is visible while any OTHER suite runs.
 scopedEnv.release();
@@ -243,11 +244,11 @@ scopedEnv.test("a report's visit, page, browser and seed are stored", async () =
   const admin = makeAdmin();
   const visit = '3f2504e0-4f89-41d3-9a0c-0305e82c3301';
   await handleLogClientError(post({
-    message: 'm', sessionId: visit, page: '/settlements/:id', browser: 'firefox', forensics: { seed: 'harrowmoor-8823' },
+    message: 'm', sessionId: visit, page: '/settlements/:id', browser: 'firefox', forensics: { seed: 'mossgate-004' },
   }), { adminClient: admin.adminClient });
   const { session_id, page, browser, seed } = admin.inserts[0];
   assertEquals({ session_id, page, browser, seed },
-    { session_id: visit, page: '/settlements/:id', browser: 'firefox', seed: 'harrowmoor-8823' });
+    { session_id: visit, page: '/settlements/:id', browser: 'firefox', seed: 'mossgate-004' });
 });
 
 scopedEnv.test('a visit, page or browser of another form is stored as null, and the report still stands', async () => {
@@ -261,14 +262,14 @@ scopedEnv.test('a visit, page or browser of another form is stored as null, and 
 });
 
 scopedEnv.test('a seed is stored when it is a minted one or a sample\'s; whatever else stands in its place is stored as null', async () => {
-  const minted = 'mbz1k2x4001' + 'a1b2c3d4e5f6g7h8i9j0k1l2m3';
-  assertEquals([minted, 'mbz1k2x4a1b2c3', 'cnocby-033a'].map(plainSeed), [minted, 'mbz1k2x4a1b2c3', 'cnocby-033a']);
-  assertEquals(['cnocby-033a-0a1b2c3d4e5f', 'blackcrag-045-anon'].map(plainSeed), ['cnocby-033a', 'blackcrag-045']);
+  const minted = 'mox1k2x4001' + 'a1b2c3d4e5f6g7h8i9j0k1l2m3';
+  assertEquals([minted, 'mox1k2x4a1b2c3', 'cnocby-033a'].map((v) => plainSeed(v)), [minted, 'mox1k2x4a1b2c3', 'cnocby-033a']);
+  assertEquals(['cnocby-033a-0a1b2c3d4e5f', 'blackcrag-045-anon'].map((v) => plainSeed(v)), ['cnocby-033a', 'blackcrag-045']);
   assertEquals([
     'world-pulse:3f2504e0-4f89-41d3-9a0c-0305e82c3301', 'world-pulse:My typed name', 'My typed name', 'typed',
     'lineage:3f2504e0-4f89-41d3-9a0c-0305e82c3301:sat-1', '3f2504e0-4f89-41d3-9a0c-0305e82c3301',
-    '3f2504e04f8941d39a0c0305e82c3301', '', null, 42,
-  ].map(plainSeed), Array(10).fill(null));
+    '3f2504e04f8941d39a0c0305e82c3301', '', null, 42, 'greenhill-2024', 'thegreendragon', 'mountainvalley',
+  ].map((v) => plainSeed(v)), Array(13).fill(null));
   const admin = makeAdmin();
   await handleLogClientError(post({ message: 'm', forensics: { seed: 'cnocby-033a-0a1b2c3d4e5f' } }), { adminClient: admin.adminClient });
   assertEquals(admin.inserts[0].seed, 'cnocby-033a');

@@ -12,7 +12,7 @@
 import CardVoice from '../primitives/CardVoice.jsx'; import { houseNameShownIn } from '../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { institutionCardId } from '../../domain/voices/cardIds.js';
 import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
-import { PageChrome } from '../primitives/PageChrome.jsx';
+import { PageChrome } from '../primitives/PageChrome.jsx'; import { GroupHead } from '../primitives/Heading.jsx';
 import {
   ChapterBand, ChapterHeadline, KeyValRow, Tag,
 } from '../primitives/Dense.jsx';
@@ -105,9 +105,13 @@ export function Institutions({ settlement, chapter = null, narrativeMode, vm, vo
   );
 }
 
+/** About the height of one row of cards: the head of a kind goes to the next page with its first row. */
+const CARD_ROW = 130;
+
 function CategoryHeader({ cat, count, stats }) {
   return (
-    <View
+    <GroupHead
+      ahead={CARD_ROW}
       style={{
         flexDirection: 'row',
         alignItems: 'center',
@@ -115,7 +119,6 @@ function CategoryHeader({ cat, count, stats }) {
         paddingBottom: 2,
         borderBottom: `0.5pt solid ${palette.border}`,
       }}
-      wrap={false}
     >
       <View
         style={{
@@ -133,7 +136,7 @@ function CategoryHeader({ cat, count, stats }) {
       {stats.impaired > 0 && <Tag tone="bad">{stats.impaired} hampered</Tag>}
       {stats.degraded > 0 && <Tag tone="warn">{stats.degraded} degraded</Tag>}
       {stats.vulnerable > 0 && <Tag tone="warn">{stats.vulnerable} vulnerable</Tag>}
-    </View>
+    </GroupHead>
   );
 }
 
@@ -274,7 +277,7 @@ function InstitutionCard({ inst, idx, entityIndex, services = [], backs = [], to
           {orderByName(services, (svc) => institutionHouseLabel(svc.name)).map((svc, i) => (
             <Text key={`sv-${idx}-${i}`} style={{ ...type.caption, fontSize: pt['7.5'], color: palette.second }}>
               <Text style={{ color: palette.ink }}>{nameMarkPrinted(institutionHouseLabel(svc.name))}</Text>
-              {((d) => (d ? `: ${d}` : ''))(markedOnPage(town, 'service', svc, serviceLinePrinted(svc.desc)))}
+              {((d) => (d ? `: ${d}` : ''))(markedOnPage(town, 'service', svc, serviceLinePrinted(svc.desc, town)))}
             </Text>
           ))}
         </View>

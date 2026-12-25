@@ -126,7 +126,7 @@ setConsentAccount(() => useStore.getState().auth?.user?.id);
 }
 
 // Production error reporting: window-level errors + unhandled rejections.
-// No-op network unless VITE_ERROR_REPORT_URL is set; always logs locally.
+// A production build sends to the site's own sink (lib/errorReporter.js); a development server only logs.
 installGlobalErrorHandlers();
 
 // A tab left open across a deploy fails its next lazy load (the previous build's

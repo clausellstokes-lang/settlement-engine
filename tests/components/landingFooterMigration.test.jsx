@@ -189,8 +189,8 @@ describe('one footer on every route (owner order 2026-09-16 supersedes the LD-3 
     for (const label of MIGRATED) {
       expect(screen.getAllByText(label).length, `${label} must be on the landing`).toBeGreaterThan(0);
     }
-    expect(screen.getByText(t('footer.antiAi'))).toBeTruthy();
-    expect(screen.getByText(t('footer.copyright', { year: 2026 }))).toBeTruthy();
+    // the copyright stands alone in its row (the owner, 2026-12-25: the line beside it left the footer)
+    expect(screen.getByText(t('footer.copyright', { year: 2026 })).parentElement.children).toHaveLength(1);
 
     // ONE footer, never two: exactly one row and one Terms document-wide, and the
     // band (#closer) no longer carries a row of its own.

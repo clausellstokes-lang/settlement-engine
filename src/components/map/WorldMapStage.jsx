@@ -13,7 +13,7 @@
  * Rendered DOM is unchanged.
  */
 
-import { memo, Suspense, lazy, useCallback, useRef, useState } from 'react';
+import { memo, Suspense, useCallback, useRef, useState } from 'react'; import { lazyAgain as lazy } from '../../lib/lazyAgain.js';
 import { Loader, AlertTriangle, RefreshCw } from 'lucide-react';
 import { flag } from '../../lib/flags.js';
 import { useRealmLoadProgress } from '../loadingJourney/useRealmLoadProgress.js';

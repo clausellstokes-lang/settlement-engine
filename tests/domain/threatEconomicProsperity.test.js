@@ -36,7 +36,9 @@ beforeAll(async () => {
       const econ = buildThreatAssessment(s).find((r) => r.label === 'Economic Survival');
       // `prosperous` is the desk's well-off reader as AR-7c widens it (≥ comfortable); `comfortable` marks the tier it gained
       const atLeastComfortable = atomHolds('prosperity: ≥ comfortable', factsOf(s)) === true;
-      rows.push({ seed, prosperous: atLeastComfortable, comfortable: atLeastComfortable && atomHolds('prosperity: ≥ prosperous', factsOf(s)) !== true, line: String(econ?.assess || '') });
+      // ROUND 1, wealth (2026-12-25): the reader is one step wider again, Moderate or better, the band the header and the tile call neither poor nor rich
+      const wellOff = atomHolds('prosperity: ≥ moderate', factsOf(s)) === true;
+      rows.push({ seed, prosperous: wellOff, comfortable: atLeastComfortable && atomHolds('prosperity: ≥ prosperous', factsOf(s)) !== true, line: String(econ?.assess || '') });
     }
   }
 }, 600_000);

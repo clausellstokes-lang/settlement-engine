@@ -36,11 +36,27 @@ function knownLines() {
   return known;
 }
 
-/** @param {string} line the line as the record or the catalogue holds it @returns {string} */
-export function serviceLinePrinted(line) {
+/** The bakers' line that calls bread what most people live on, and its twin (`generators/stapleOf.js :: BREAD_NOT_FIRST_LINES`). */
+const BREAD_LIVED_ON = ', which most people live on';
+
+/**
+ * @param {string} line the line as the record or the catalogue holds it
+ * @param {unknown} [settlement] whose service it is: where grain is not among its own sources of food, nobody is said to live on bread (ROUND 1, wealth)
+ * @returns {string}
+ */
+export function serviceLinePrinted(line, settlement = null) {
+  if (settlement && typeof line === 'string' && line.startsWith(`Daily bread${BREAD_LIVED_ON}`) && !raisesGrain(settlement)) return serviceLinePrinted(line.replace(BREAD_LIVED_ON, ''));
   const unpriced = /** @type {Record<string, string>} */ (NO_PRICE_IN_WORDS)[String(line).replaceAll('\u2019', "'")];
   if (unpriced) return unpriced;
   const is = asThePoolsSpell(line); // a line stored in the older spelling is the same line
   if (typeof line !== 'string' || !knownLines().has(is)) return line;
   return withStop(PLAIN[is] || descPrintedBritish(is));
 }
+
+/** Whether the place raises grain of its own; a record that names no sources is unread. @param {unknown} settlement @returns {boolean} */
+function raisesGrain(settlement) {
+  const listed = /** @type {{ economicState?: { foodSecurity?: { foodRecord?: { foodSources?: unknown } | null } | null } | null }} */ (settlement).economicState?.foodSecurity?.foodRecord?.foodSources;
+  return !Array.isArray(listed) || foodSourcesByYield(settlement, { ownGrainSold: sellsOwnGrain(settlement) }).some(givesBread);
+}
+import { foodSourcesByYield, givesBread } from '../facts/foodByYield.js';
+import { sellsOwnGrain } from '../foodways.js';

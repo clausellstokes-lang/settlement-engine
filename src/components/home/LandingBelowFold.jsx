@@ -24,7 +24,7 @@ import '../../styles/wash/wash-home.css';
 import { edgeTurn } from '../../lib/edgeTurn.js';
 import { useTurnedEdges } from '../../lib/edgeSeeds.js';
 import { FOG_EDGES, FOG_SALTS, HOME_SALTS } from '../../design/edgeSalts.js';
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react'; import { lazyAgain as lazy } from '../../lib/lazyAgain.js';
 import Button from '../primitives/Button.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
 import AvailableAtLaunchMark from '../pricing/AvailableAtLaunchMark.jsx';

@@ -35,7 +35,7 @@
 
 import '../styles/a11yLazy.css'; import { Funnel } from '../lib/analytics.js';
 import '../styles/siteLate.css'; // the lazy pages' shell rules, loaded with their pages (CURES REDS 2)
-import { lazy, Suspense, useEffect } from 'react';
+import { Suspense, useEffect } from 'react'; import { lazyAgain as lazy } from '../lib/lazyAgain.js';
 import Button from './primitives/Button.jsx';
 import ScrollCue from './home/ScrollCue.jsx';
 import { FS, SP, sans, serif_, FOOTER_INSET, HEADER_H, BOTTOM_NAV_H, STAYS } from './theme.js';

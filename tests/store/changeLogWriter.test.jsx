@@ -409,6 +409,18 @@ describe('the settlement itself and its resources (the owner\'s orders 98 and 99
     await pressLastChange(get, set); await said(get);
     expect(names()).toEqual(['Cnocmor', 'Cnocmor', 9000, 'city']);
   });
+  it('a renaming that throws leaves the place saved and says that it was not all saved; Save pressed again writes the name alone', async () => {
+    const { get, set } = makeStore(town);
+    const renames = get().renameSettlement;
+    expect(beginTownEdit(get, set, 'save-1')).toEqual({ ok: true });
+    expect(await applyTownEditChange(get, set, { kind: 'change-place', size: 'city', population: 9000 })).toMatchObject({ ok: true });
+    set((/** @type {any} */ s) => { s.renameSettlement = () => { throw new TypeError('x'); }; });
+    expect(await savePlace(get, set, 'save-1', 'Cnocmor')).toEqual({ ok: false, code: 'save_failed' });
+    expect([rowOf(get).settlement.name, rowOf(get).settlement.population]).toEqual([town.name, 9000]);
+    set((/** @type {any} */ s) => { s.renameSettlement = renames; });
+    expect(await savePlace(get, set, 'save-1', 'Cnocmor')).toEqual({ ok: true });
+    expect([rowOf(get).settlement.name, rowOf(get).settlement.population]).toEqual(['Cnocmor', 9000]);
+  });
   it('a new name alone is the rename that stands', async () => {
     const { get, set } = makeStore(town);
     expect(beginTownEdit(get, set, 'save-1')).toEqual({ ok: true });

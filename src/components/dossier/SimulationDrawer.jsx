@@ -20,7 +20,7 @@
  * the default.
  */
 
-import { useEffect, useRef, useState, lazy, Suspense } from 'react';
+import { useEffect, useRef, useState, Suspense } from 'react'; import { lazyAgain as lazy } from '../../lib/lazyAgain.js';
 import { FS, swatch } from '../theme.js';
 import { Funnel, EVENTS } from '../../lib/analytics.js';
 import Button from '../primitives/Button.jsx';

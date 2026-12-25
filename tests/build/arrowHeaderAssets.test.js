@@ -157,11 +157,12 @@ const FILES = {
     size: [STRIP_W, STRIP_H],
     // The owner's repaint of 2026-12-16 (Create painted as Forge): 69,618 B as repainted, plus the
     // credit put back on 2026-12-22. The ceiling moved with the file (70,500 for the first cut).
-    // Relit 2026-12-23 at the owner's order: 68,028 B as encoded, plus the credit.
-    bytes: 70474,
-    ceiling: 70474,
-    sha256: '105d4217efe38eaeb9dd45c42ae4dc27ac1c1f67240f146094566986f6b76ae8',
-    kitSha256: 'c483e10d247c1c176144e4ec247710a9820d74cb5551779e480cc47076fdb07a',
+    // Relit 2026-12-23 at the owner's order: 68,028 B as encoded, plus the credit. On 2026-12-25 the
+    // seal in the plaque was painted over with the hot wax seal, at the owner's order: 67,776 B.
+    bytes: 70028,
+    ceiling: 70028,
+    sha256: 'd97914cebe2d37368e71e199f34c514da07ccb3c2ae3d12ad2cf05a44763dfb1',
+    kitSha256: '97ffb22aef15b1316ee765ca8acce68bcab51a4e7076945fd7dad1a5297776b3',
     restored: '2026-09-16',
   },
   // The chair's re-cut (2026-09-17): the kit's arrow-filler-v3.q90.webp (6,366 B) plus the
@@ -515,8 +516,13 @@ describe('(f2) the hover glow boxes sit on the plates and words, clear of the co
     // and the nock's binding [79, 118]; no pixel there moved by more than 28 levels. Read again
     // 2026-12-23, when the light was evened and each binding's threads varied, and once more that day,
     // when each binding got a thickness of its own: binding 1 is 30 columns; the nock's binding and
-    // the seal were not touched (no pixel there moved by more than 26 levels, the encode's own).
-    expect(cordRuns).toEqual([[82, 119], [369, 372], [376, 403], [406, 407], [515, 539]]);
+    // the seal were not touched (no pixel there moved by more than 26 levels, the encode's own). Read
+    // again 2026-12-25, when the plaque's seal became the hot wax one (its folds make four runs): the
+    // encode alone moved the nock's binding, by 17 levels at the most, and two of its columns (89 and
+    // 96) now carry two such pixels where they carried three and more.
+    expect(cordRuns).toEqual([
+      [81, 89], [90, 96], [97, 119], [369, 374], [376, 378], [380, 397], [400, 405], [515, 539],
+    ]);
     expect(LOGO_PLATE.x0).toBeGreaterThanOrEqual(119);
     expect(LOGO_PLATE.x1).toBeLessThanOrEqual(BINDINGS[0].x0);
     const failures = [];

@@ -1,4 +1,4 @@
-import { Fragment, lazy, Suspense, useContext, useId, useMemo, useRef, useState } from 'react'; import { endedAction, usedTool } from '../../lib/usage.js';
+import { Fragment, Suspense, useContext, useId, useMemo, useRef, useState } from 'react'; import { lazyAgain as lazy } from '../../lib/lazyAgain.js'; import { tellBroken } from '../../lib/brokenDossier.js'; import { endedAction, usedTool } from '../../lib/usage.js';
 
 // The type-the-name destruction confirm. Lazy: a Library page that never opens
 // the row pays nothing for it (mirrors the frozen-export PDF boundary below).
@@ -196,7 +196,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
         customTraditions: Array.isArray(authoredRites) ? authoredRites : null,
       }); endedAction('export', 'done', { reason: 'pdf' });
     } catch (err) {
-      setExportError(t('errors.libraryPdfFail')); endedAction('export', 'failed', { reason: 'pdf' });
+      setExportError(t('errors.libraryPdfFail')); tellBroken('export.pdf', err, s.seed ?? null); endedAction('export', 'failed', { reason: 'pdf' });
     } finally {
       setExportBusy(false);
     }

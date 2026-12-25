@@ -56,4 +56,19 @@ describe('Readers say', () => {
     expect(screen.queryByRole('button')).toBeNull();
     expect(screen.getByText('Believable 4')).toBeTruthy();
   });
+
+  test('until the reader\'s own pick is known the phrases rest and no line is drawn; where the read failed they are free, and no line says that none was picked', () => {
+    const onPick = vi.fn();
+    const props = { signedIn: true, isMaker: false, onPick, onSignIn: vi.fn() };
+    const { container, rerender } = render(<ReadersSay state={null} {...props} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Add yours' }));
+    const phrases = () => within(screen.getByRole('group', { name: 'Readers say' })).getAllByRole('button');
+    expect(phrases().every((b) => /** @type {HTMLButtonElement} */ (b).disabled)).toBe(true);
+    expect(container.querySelector('.gv-readers__line')).toBeNull();
+    rerender(<ReadersSay state={{ counts: null, mine: {} }} {...props} />);
+    expect(phrases().some((b) => /** @type {HTMLButtonElement} */ (b).disabled)).toBe(false);
+    expect(container.querySelector('.gv-readers__line')).toBeNull();
+    fireEvent.click(phrases()[0]);
+    expect(onPick).toHaveBeenCalledTimes(1);
+  });
 });

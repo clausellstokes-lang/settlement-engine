@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { applyTownEditChange, layBackTownEdit, selectTownEdit, stepBackTownEdit, TOWN_EDIT_KEY } from '../../store/townEditSession.js';
+import { tellBroken } from '../../lib/brokenDossier.js';
 import { isUnanswered } from '../../lib/townChangeRefusal.js';
 export { tellTogether } from './tellTogether.js';
 
@@ -87,14 +88,17 @@ export function useChosenSteps(get, set, onSettled) {
     setRefused((r) => Object.fromEntries(Object.entries(r).filter(([key, told]) => key !== choice.key && !isUnanswered(told.code))));
     waiting.current += 1;
     setWorking(true);
-    line.current = line.current.then(async () => { if (open.current) await work(choice, yes); }).catch(() => {}).then(() => {
+    line.current = line.current.then(async () => { if (open.current) await work(choice, yes); }).catch((error) => {
+      if (open.current) setRefused((r) => ({ ...r, [choice.key]: { code: 'refused', name: choice.name } }));
+      tellBroken('edit.page', error, get()[TOWN_EDIT_KEY]?.base?.settlement?._seed);
+    }).then(() => {
       waiting.current -= 1;
       if (waiting.current || !open.current) return;
       settled.current(laid.current);
       setChosen(chosenOf(laid.current));
       setWorking(false);
     });
-  }, [work]);
+  }, [work, get]);
 
   return { chosen, refused, working, press };
 }

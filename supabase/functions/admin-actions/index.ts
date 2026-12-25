@@ -43,6 +43,7 @@ import { deviceLabelFromRequest, isSessionSuperseded } from "../_shared/sessionG
 // alongside cors.ts / logError.ts / requestMeta.ts). It's testable without
 // fetch/env/db.
 import { runPricingResync } from "../_shared/pricingResync.ts";
+import { readBrokenSettlements } from "./brokenSettlements.ts";
 // The account-level two-key rule (owner-ordered 2026-07-21): premium/tier/
 // entitlement changes + ban/disable + role changes require a retyped target id
 // AND a fresh GoTrue password amr on the caller's JWT. The frozen action manifest
@@ -828,7 +829,12 @@ export async function handleAdminActions(
         if (error) return adminFail(error, 500);
         const { data: alertData } = await adminClient.rpc("report_client_error_alert");
         const alert = Array.isArray(alertData) ? (alertData[0] ?? null) : (alertData ?? null);
-        return json({ success: true, rows: data || [], alert, refreshedAt: new Date().toISOString() });
+        // The settlements that broke, one by one (brokenSettlements.ts); the rest of the answer stands where they cannot be read.
+        const settlements = await readBrokenSettlements(adminClient).catch(() => null);
+        return json({
+          success: true, rows: data || [], alert, broken: settlements?.broken ?? null, brokenLastHour: settlements?.lastHour ?? null,
+          refreshedAt: new Date().toISOString(),
+        });
       }
 
       // ── Trends panel (migration 040). Same posture as get_analytics_dashboard:

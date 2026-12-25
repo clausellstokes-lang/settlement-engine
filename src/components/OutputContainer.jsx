@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, useCallback, lazy, Suspense } from 'react'; import { townPageCode } from '../lib/usageReasons.js'; import { usedTool } from '../lib/usage.js';
+import React, { useState, useRef, useEffect, useCallback, Suspense } from 'react'; import { lazyAgain as lazy } from '../lib/lazyAgain.js'; import { pageCode, townPageCode } from '../lib/usageReasons.js'; import { usedTool } from '../lib/usage.js';
 import { VoicesAudience } from './primitives/CardVoice.jsx';
 import { SP, swatch } from './theme.js';
 import { runTemplateNarrative } from '../generators/aiLayer';
@@ -15,7 +15,7 @@ import DossierActionBand from './dossier/DossierActionBand.jsx';
 import { flag } from '../lib/flags.js'; import { workbenchOpen } from './dossier/settlementWorkbenchOpen.js';
 import { t } from '../copy/index.js';
 import { Funnel, EVENTS } from '../lib/analytics.js';
-import { useDossierPage, pagePressed } from '../hooks/usePageCount.js';
+import { useDossierPage, pagePressed, pageBroke, PageTimed } from '../hooks/usePageCount.js';
 import { collectPlotHooks } from '../domain/dossier/plotHooks.js';
 import { buildChronicleFeed } from '../domain/dossier/chronicleFeed.js';
 import { settlementWorldPulseEntries } from '../domain/dossier/settlementWorldChronicle.js';
@@ -368,7 +368,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   const aiIsFullSettlement = !!(aiSettlement && (aiSettlement.name || aiSettlement.npcs || aiSettlement.institutions));
   const showNarrative = (past ? past.narrated : storeShowNarrative) && aiIsFullSettlement;
   const sample = useSampleWords(rawSettlement, past || playerView ? null : sampleShared ? (rawSettlement?.aiSettlement || rawSettlement?.thesis ? null : 'shared') : !storeAi && !storeAiDay && saveId != null ? 'mine' : null); const tellSample = sample.tell; // SAMPLE WORDS: what is written for a sample settlement, on the maker's own page of it and on the Gallery's of one shared with its secrets shown
-  const activeSettlementShown = withHistoryShown(showNarrative ? aiSettlement : rawSettlement); const activeSettlement = React.useMemo(() => withVeilMarksOf(rawSettlement, playerView ? recordWithRoleTitlesFollowed(activeSettlementShown) : tellSample(rawSettlement, activeSettlementShown)), [playerView, rawSettlement, activeSettlementShown, tellSample]); // D-10a: the owner's preview of the players' page reads its cards' title homes as the projection serves them
+  const activeSettlementShown = withPeopleShown(withHistoryShown(showNarrative ? aiSettlement : rawSettlement), { narrated: showNarrative }); const activeSettlement = React.useMemo(() => withVeilMarksOf(rawSettlement, playerView ? recordWithRoleTitlesFollowed(activeSettlementShown) : tellSample(rawSettlement, activeSettlementShown)), [playerView, rawSettlement, activeSettlementShown, tellSample]); // D-10a: the owner's preview of the players' page reads its cards' title homes as the projection serves them
   const dossierNotes = liveSaveEntry?.aiData?.dossierNotes || null;
   const aiGuidance = typeof dossierNotes?.aiGuidance === 'string' ? dossierNotes.aiGuidance.trim() : '';
   const chronicle = React.useMemo(
@@ -449,7 +449,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   const voicesCustomTraditions = useStore(shownCustomTraditions);
   const voicesAudience = React.useMemo(() => ({
     audience: playerView ? 'reader' : 'owner',
-    settlement: withHistoryShown(rawSettlement),
+    settlement: withPeopleShown(withHistoryShown(rawSettlement)),
     customTraditions: publicDossier ? undefined : voicesCustomTraditions, shared: publicDossier,
   }), [playerView, publicDossier, rawSettlement, voicesCustomTraditions]);
   // THE LAUNCH TONE (the owner, 2026-11-01, ODQ §934.103): the World tabs that are still
@@ -850,7 +850,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
     <div style={{ height: 10, width: '82%', background: swatch['#EDE3CC'] }} />
   </div>
   );
-  if (past?.bare) return <BarePage links={entityNav} realm={realmNav} voices={voicesAudience} page={activeTab} pages={pageIds}>{narrationBanner}{renderTab()}</BarePage>;
+  if (past?.bare) return <BarePage links={entityNav} realm={realmNav} voices={voicesAudience} page={activeTab} pages={pageIds} seed={rawSettlement._seed}>{narrationBanner}{renderTab()}</BarePage>;
 
   return (
     <DossierEntityContext.Provider value={entityNav}><TellingContext.Provider value={tellSample}>
@@ -965,7 +965,9 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
                 not propagate to the root boundary and blank the whole app. The
                 resetKeys are the selected tab + settlement so switching either
                 auto-recovers. (B2.) */}
-            <FeatureErrorBoundary label="OutputContainer.tab" kind="react.render.dossier" fallbackTitle={t('errors.dossierSection')} resetKeys={[selectedTab, readSessionSubject]}>
+            <FeatureErrorBoundary label="OutputContainer.tab" seed={rawSettlement._seed ?? null}
+              kind={addingKind ? `dossier.change_page.${townPageCode(addingKind)}` : searchQuery.trim() ? 'dossier.search' : `dossier.page.${pageCode(selectedTab)}`}
+              fallbackTitle={t('errors.dossierSection')} onBreak={pageBroke} resetKeys={[selectedTab, readSessionSubject, addingKind]}>
               {/* Completes the WAI-ARIA tabs relationship the strip begins: each
                   tab carries aria-controls={'sf-panel-' + id}; this panel answers
                   with the matching id + aria-labelledby, and tabIndex={0} lets a
@@ -983,7 +985,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
                   <DossierSearchResults settlement={activeSettlement} query={searchQuery} tabs={allTabs} publicDossier={publicDossier} playerView={playerView}
                     npcProps={{ canAuthorNpc: npcAuthoringAllowed }} onOpenTab={setActiveTab}>{renderTab()}</DossierSearchResults>
                 ) : sample.waiting ? opening : renderTab()}</TownPagesOpen.Provider>}
-                </VoicesAudience>{past && <PageDrawn page={selectedTab} pages={pageIds} />}
+                </VoicesAudience>{past ? <PageDrawn page={selectedTab} pages={pageIds} /> : !sample.waiting && <PageTimed page={selectedTab} />}
               </div>
             </FeatureErrorBoundary>
           </Suspense>
@@ -1024,3 +1026,4 @@ import { withHistoryShown } from '../domain/display/historyShown.js'; // the his
 import { keepAsTyped } from '../domain/display/townPrinted.js'; import { screenHere } from '../hooks/useScreenSteps.js'; import { useDossierScreens } from './dossier/useDossierScreens.js'; import useTownPlace from '../hooks/useTownPlace.js'; import useStaysOpen from '../hooks/useStaysOpen.js'; import { useStandsOnCreate, useSavedOnCreateId } from './settlementDetail/savedPlace.js'; import { isOut, onOut, outWhile } from '../store/saveUnderWay.js'; import { carried, carry, carrying, useCarriedState } from './dossier/carriedOver.js'; // at the end of the file, so no cited line moves
 import { useSampleWords, TellingContext } from './dossier/useSampleWords.js'; import SampleTextPair from './dossier/SampleTextPair.jsx'; // SAMPLE WORDS; at the end of the file, so no cited line moves
 import { withVeilMarksOf } from '../domain/display/galleryVeil.js'; // what a page prints of a served record keeps that record's marks
+import { withPeopleShown } from '../domain/people/linesThatFit.js'; // the people's stored lines as every page prints them; at the end of the file, so no cited line moves

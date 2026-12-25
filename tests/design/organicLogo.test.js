@@ -1,6 +1,6 @@
 /**
- * tests/design/organicLogo.test.js — THE HOUSE DEVICE contract (the 2026-07-18 mark,
- * still the dossier's vector charter mark after the 2026-09-19 brand re-cut).
+ * tests/design/organicLogo.test.js — THE HOUSE DEVICE contract (the 2026-07-18 mark, a record since the owner's word of
+ * 2026-12-25 that the logo is the wax seal: no surface draws it) and THE MOTTO, with the two places that print it in type.
  *
  * Pins: the canonical geometry (ring broken at the roofline chord, the station
  * triangle, the seal-point at the triangle's centroid); the mark NEVER carries
@@ -23,6 +23,8 @@ import {
 import { RUBRIC } from '../../src/design/organic/rubrication.js';
 import { color } from '../../src/design/tokens.js';
 import { logoSamples, LOGO_DIR } from '../../scripts/gen-organic-logo.mjs';
+import { landing } from '../../src/copy/landing.js';
+import { OG_IMAGE_ALT_DEFAULT } from '../../src/lib/seo.js';
 
 describe('the device — canonical geometry', () => {
   it('ring + skyline + triangle follow the approved geometry (hand-inked within tolerance)', () => {
@@ -62,8 +64,33 @@ describe('the device — canonical geometry', () => {
   });
 
   it('the motto lives in TYPE beside the mark, never inside it', () => {
-    expect(HOUSE_MOTTO).toBe('State, never fate');
+    expect(HOUSE_MOTTO, 'the motto (the owner, 2026-12-25)').toBe('Living settlements for game masters');
     for (const svg of Object.values(logoSamples())) expect(svg).not.toContain(HOUSE_MOTTO);
+  });
+});
+
+// THE LOGO IS THE SEAL AND THE MOTTO IS ONE LINE (the owner, 2026-12-25: "that was the motto. The logo was the seal we discussed").
+describe('the logo and the motto, wherever they stand', () => {
+  const read = (...f) => readFileSync(resolve(process.cwd(), ...f), 'utf-8');
+
+  it('the front page opens with the motto, and a link to the site carries it', () => {
+    expect(landing.hero.h1a).toBe(`${HOUSE_MOTTO}.`);
+    const inLine = `SettlementForge: ${HOUSE_MOTTO[0].toLowerCase()}${HOUSE_MOTTO.slice(1)}`;
+    expect(OG_IMAGE_ALT_DEFAULT).toBe(inLine);
+    const titles = [...read('index.html').matchAll(/<meta (?:property|name)="(?:og|twitter):title" content="([^"]*)"/g)].map((m) => m[1]);
+    expect(titles).toEqual([inLine, inLine]);
+  });
+
+  it('the head of About and the printed cover wear the seal over the motto, and nothing in src draws the older device', () => {
+    const colophon = read('src', 'components', 'organic', 'HouseColophon.jsx');
+    expect(colophon).toMatch(/<HouseDevice size=\{size\} alt="" \/>[\s\S]*\{HOUSE_MOTTO\}/);
+    const cover = read('src', 'pdf', 'sections', 'Cover.jsx');
+    expect(cover.match(/<Image src=\{BRAND_SEAL_PNG\}/g)).toHaveLength(2);
+    expect(cover).toContain('{HOUSE_MOTTO}');
+    const files = readdirSync(resolve(process.cwd(), 'src'), { recursive: true }).map(String).filter((f) => /\.jsx?$/.test(f));
+    expect(files.length, 'presence control: the tree was read').toBeGreaterThan(1000);
+    const drawers = files.filter((f) => /\bhouseDevice\(|\bdeviceMarkup\(|\bDEVICE_PATHS\b/.test(read('src', f)));
+    expect(drawers.map((f) => f.replaceAll('\\', '/'))).toEqual(['design/organic/logo.js']);
   });
 });
 
@@ -110,8 +137,8 @@ describe('NO eager module inlines the device any more — and the census can sti
   // An empty census is exactly the shape that goes vacuous by accident, so the guard
   // is inverted rather than deleted: the matcher is proved to FIRE on a planted copy
   // of the canonical geometry, and the directory is proved to have been read, before
-  // the emptiness is believed. The one live drawer of the device, the dossier's
-  // pdf/primitives/HouseDeviceSeal.jsx, IMPORTS the paths and inlines none of them —
+  // the emptiness is believed. The one drawer left, the documentation's generator
+  // scripts/gen-organic-logo.mjs, IMPORTS the device and inlines nothing of it —
   // which is what the estate wants of any future drawer too.
   const BRAND_DIR = resolve(process.cwd(), 'src', 'components', 'brand');
   const inlines = (source) => source.includes(DEVICE_PATHS.ring);
@@ -128,10 +155,10 @@ describe('NO eager module inlines the device any more — and the census can sti
     // Without this, "no module inlines the device" would pass on a broken matcher.
     const planted = `const d = "${DEVICE_PATHS.ring}";`;
     expect(inlines(planted), 'the matcher cannot see an inlined copy, so its silence proves nothing').toBe(true);
-    // The dossier's drawer takes the paths by import and carries none of them.
-    const drawer = readFileSync(resolve(process.cwd(), 'src', 'pdf', 'primitives', 'HouseDeviceSeal.jsx'), 'utf-8');
-    expect(drawer.includes('DEVICE_PATHS'), 'presence control: the drawer still draws the device').toBe(true);
-    expect(inlines(drawer), 'the dossier drawer forked the geometry instead of importing it').toBe(false);
+    // The documentation's drawer takes the device by import and carries none of its paths.
+    const drawer = readFileSync(resolve(process.cwd(), 'scripts', 'gen-organic-logo.mjs'), 'utf-8');
+    expect(drawer.includes('houseDevice'), 'presence control: the drawer still draws the device').toBe(true);
+    expect(inlines(drawer), 'the drawer forked the geometry instead of importing it').toBe(false);
   });
 
   it('no eager brand module carries the canonical geometry', () => {

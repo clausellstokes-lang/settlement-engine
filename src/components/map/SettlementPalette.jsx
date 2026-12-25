@@ -7,7 +7,7 @@
  */
 
 import { foldNameMarks } from '../../domain/display/nameMarks.js';
-import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
+import { Suspense, useEffect, useMemo, useState } from 'react'; import { lazyAgain as lazy } from '../../lib/lazyAgain.js';
 import { Lock, MapPin, MapPinned, Search, GripVertical, PlusCircle } from 'lucide-react';
 import { useStore } from '../../store';
 import { formatCount } from '../../domain/formatNumber.js';

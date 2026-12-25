@@ -13,7 +13,6 @@ import { terrainPrinted } from '../../domain/display/printedNames.js';
 import { Page, View, Image } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
 import { sheet, palette, type, page as pageGeo, pt } from '../theme.js';
 import { EditableText } from '../primitives/Editable.jsx';
-import { HouseDeviceSeal } from '../primitives/HouseDeviceSeal.jsx';
 import { HouseCountersealSeal } from '../primitives/HouseCountersealSeal.jsx';
 import { HOUSE_MOTTO } from '../../design/organic/logo.js';
 import { BRAND_SEAL_PNG } from '../assets/brandSeal.js';
@@ -321,13 +320,13 @@ export function Cover({ settlement, narrativeMode = false, vm, isFounder = false
             paddingTop: 12, borderTop: `0.5pt solid ${palette.border}`,
           }}
         >
-          {/* The maker's device beside the subject's own seeded counterseal — the
+          {/* The maker's seal, the logo (the owner, 2026-12-25), beside the subject's own seeded counterseal — the
               charter close, now in the export too (V-27c structured-path refactor).
               The counterseal seeds on the settlement name, the SAME seed the web
               colophon uses, so a settlement's mark is identical across surfaces. */}
           {/* Three thirds of one line (row 1483): the site, the campaign, the day. */}
           <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center' }}>
-            <View style={{ marginRight: 5 }}><HouseDeviceSeal size={14} /></View>
+            <Image src={BRAND_SEAL_PNG} style={{ width: 14, height: 14, marginRight: 5 }} />
             {settlement?.name && (
               <View style={{ marginRight: 5 }}><HouseCountersealSeal seed={settlement.name} size={30} /></View>
             )}

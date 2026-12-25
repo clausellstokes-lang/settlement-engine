@@ -19,6 +19,7 @@
 import { overridesAfterLift, liftedRumorIdsOf, RUMOR_ADDRESS_PREFIX } from '../../domain/display/rumorLift.js';
 import { rumourEditsOf, OWN_RUMOUR_PREFIX } from '../../domain/rumors/rumourEdits.js';
 import { wayOf } from '../gallery/shareWay.js';
+import { tellBroken } from '../../lib/brokenDossier.js';
 
 /** @typedef {'take_back_failed' | 'press_failed'} OwedCode what is owed: the take-back from its start, or the press alone */
 
@@ -80,7 +81,8 @@ export async function takeBackRemoved({ saveId, save, onRow }) {
       OWED.press.add(key); // the row is written: readers are served the old page until a press lands
       onRow?.(patch.gallery_member_overrides);
     }
-  } catch {
+  } catch (error) {
+    tellBroken('share.hides', error, save?.settlement?._seed);
     OWED.take.add(key);
     return { ok: false, code: 'take_back_failed' };
   }
@@ -94,7 +96,7 @@ export async function takeBackRemoved({ saveId, save, onRow }) {
       shared = !!status?.shared;
     }
     if (shared) {
-      try { await sharedPage.updateSharedPage(String(saveId)); } catch { return { ok: false, code: 'press_failed' }; }
+      try { await sharedPage.updateSharedPage(String(saveId)); } catch (error) { tellBroken('share.update', error, save?.settlement?._seed); return { ok: false, code: 'press_failed' }; }
     }
     OWED.press.delete(key);
   }

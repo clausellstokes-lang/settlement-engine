@@ -67,7 +67,7 @@ const NOT = [
 // r2s-succession_void-hamlet-6 -> -10, the lowest of its family; customer r2r-city-8 -> -9 and petition r2r-city-7 -> -10 had moved before it
 const KEEP = [
   ['r2r-city-2', 'traveller'], ['r2r-city-1', 'cousin'], ['r2r-city-2', 'drinks'], ['r2r-city-9', 'customer'], ['r2r-city-10', 'petition'],
-  ['r2r-city-5', 'suppliers'], ['r2r-city-7', 'shipment'] /* HOOKS 1 (2026-12-21): re-aimed from r2r-city-1, the economy list doubled */, ['r2r-city-10', 'captain'], ['r2r-city-1', 'district'], ['r2r-city-2', 'armoury'],
+  ['r2r-city-5', 'suppliers'], ['r2r-city-7', 'shipment'] /* HOOKS 1 (2026-12-21): re-aimed from r2r-city-1, the economy list doubled */, ['r2r-city-7', 'captain'] /* 2026-12-25: a file the captain keeps is a criminal's line (linesThatFit.js); the lowest of its family, was -10, on a housekeeper */, ['r2r-city-1', 'district'], ['r2r-city-2', 'armoury'],
   ['r2r-city-16', 'sea'], ['r2s-succession_void-hamlet-10', 'quarrel'], // HOOKS 1 (2026-12-21): the hook lists doubled; re-aimed from r2r-city-1 (traveller, drinks, customer, petition, captain, armoury), r2r-city-11 (suppliers) and r2s-succession_void-hamlet-0
 ];
 
