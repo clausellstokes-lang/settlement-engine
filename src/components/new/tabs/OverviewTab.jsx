@@ -332,7 +332,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
             player or public view, so there the record's own summary and hook stay here. "Hook:" prints only over a hook
             (STYLE-RULINGS-2 B10(a)). The condition's direction and the pressure sentence close the block, each once. ── */}
       {stresses.length>0&&(
-        <section className="lk-block lk-overview-crisis">
+        <section id={READERS_CRISIS_PLACE} className="lk-block lk-overview-crisis">
           <DeviceRule variant="rubric" />
           <p className="lk-overview-crisis-line" data-testid="overview-crisis-pointer">
             <ClerksWord>{stresses.length > 1 ? 'Active crises' : 'Active crisis'}</ClerksWord>
@@ -460,3 +460,4 @@ import { crisesInOneSentence } from '../../../domain/summary/tonightSheet.js'; i
 import { townPrinted } from '../../../domain/display/townPrinted.js'; // the mark turns as it is printed; at the end of the file, so no cited line moves
 import { orderByName } from '../../../design/organic/lookOrder.js'; import { conflictsWorstFirst } from './relationshipsView.js'; // LISTS 2, Part 4; at the end of the file, so no cited line moves
 import { thorpePrinted } from '../../../domain/display/thorpePrinted.js'; // row 1463: the smallest size's word as printed
+import { READERS_CRISIS_PLACE } from '../../../domain/dossier/searchPlaces.js'; // where a reader's search opens this page at the crisis; at the end of the file, so no cited line moves

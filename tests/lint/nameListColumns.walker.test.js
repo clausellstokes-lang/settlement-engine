@@ -168,6 +168,8 @@ const RULED = Object.freeze({
     'inline-run — the type filter\'s verbs run inline in one line (LOOK WORLD A 3: the list moved to relationshipsView.js).',
   'src/components/new/tabs/RumorsTab.jsx :: rumors':
     'card — a RumorCard carries the rumour, its provenance chain and its truth state.',
+  'src/components/new/tabs/RumorsTab.jsx :: rows': // 2026-12-25: a lifted rumour is a card of its own (LiftedRumorCard), drawn by the page and by the search
+    'card - the rumours a maker lifted, each its telling with where it is heard beneath it.',
   'src/components/new/tabs/RumorsTab.jsx :: words':
     'card — a TownRumorCard carries one of the town\'s own rumors, where it is heard and the maker\'s fold.',
   'src/components/new/tabs/TraditionsTab.jsx :: traditions':

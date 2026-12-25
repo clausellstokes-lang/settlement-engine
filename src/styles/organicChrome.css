@@ -45,6 +45,9 @@
    of the kit, its head's words the kit's verb that opens the tab, set in the head's own type. */
 .lk-page.lk-chrome-results { max-width: none; margin: 0; }
 .lk-chrome-results .lk-sechead__text .lk-verb { font: inherit; color: inherit; white-space: normal; }
+/* A found thing's own name that opens its page (a rumour, a good, a group of arms, the crisis, the seat): the entry's own type,
+   and a long one turns onto the next line. */
+.lk-chrome-results .lk-entry__name .lk-verb { font: inherit; color: inherit; white-space: normal; text-align: left; }
 /* EVERY RESULT STARTS AT ONE MARGIN (row 475): an institution's kind and a service's stand above the name, as the kit sets them on
    a narrow page, and keep no column of their own. */
 .lk-chrome-results :is(.lk-houses-at, .lk-services-at) > .lk-entry--keyed { display: block; }
