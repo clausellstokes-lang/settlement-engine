@@ -298,7 +298,7 @@ const PAY_CUT_TWINS = Object.freeze([
  * @param {string} text @param {unknown} record @returns {string}
  */
 export function guardLineUnderTheForce(text, record) {
-  let out = String(text ?? '');
+  let out = wagesOfNobody(String(text ?? ''), record); // ROUND 2 (8)
   const p = PAPER.exec(out);
   if (p) {
     const f = orderForceOf(record);
@@ -436,4 +436,16 @@ function quarrelGoesToItsJudge(text, record) {
     .replace(/A quarrel no longer goes to the heads of (?:the oldest families|households); it is settled by whoever is stronger\./, `A quarrel can still go to ${j.who}, but few heed the answer.`)
     .replace(/A quarrel goes to the heads of (?:the oldest families|households)\b/, `A quarrel goes to ${j.who}`)
     .replace(/\b(?:the oldest families|the heads of households) (no longer )?have the last word\b/, (_, /** @type {string | undefined} */ no) => `${j.who} ${no ? 'no longer ' : ''}${j.many ? 'have' : 'has'} the last word`);
+}
+
+/** ROUND 2 (8): the wage claims of the guard's line, and each without the wage, where the force is volunteers (a militia, a levy, the village's rota). */
+const NO_WAGE = Object.freeze(/** @type {Array<[RegExp, string]>} */ ([
+  [/^(The .+? (?:is|are)) chronically underpaid and poorly equipped/, '$1 poorly equipped'],
+  [/^(The .+? exists? on paper\.) Chronically underpaid and poorly equipped/, '$1 Poorly equipped'],
+  [/^(The .+? (?:is|are)) disciplined but resource-constrained: motivated with inadequate equipment and irregular pay\./, '$1 disciplined but short of gear and of hands.'],
+]));
+/** @param {string} text @param {unknown} record @returns {string} */
+function wagesOfNobody(text, record) {
+  const row = NO_WAGE.find(([re]) => re.test(text));
+  return row && orderForceOf(record).volunteers ? text.replace(row[0], row[1]) : text;
 }

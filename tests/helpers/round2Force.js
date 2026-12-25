@@ -107,7 +107,7 @@ export const CLASSES = Object.freeze([
   ['6: works too great for the people there are do not make a place strong', (p, s) => p.houses.some((n) => s.population < (LEAST[/** @type {keyof typeof LEAST} */ (n)] ?? 0))
     && (/Fortress|Well-defended|Defensible/i.test(p.badge) || /^(?:STRONG|ADEQUATE)/.test(p.invasion) || /most armies think twice|turn most creatures away|army would pay dearly|think again about the cost|hard to threaten|any attack costly|could be held/.test([p.invasion, p.beasts, p.drawn].join('\n')))],
   ['7: a hall that hires out porters sends out no fighters', (p) => !has(p, /adventurers'/i) && /charter hall|adventurers' guilds/.test([p.guard, p.safety, p.kinds].join('\n'))],
-  ['8: nobody is short of pay who is not paid', (p) => unpaid(p) && /less pay than before|pay has been cut|short of pay|the pay going|the roll and the pay|fed and paid|or more pay|to pay them for it/.test(`${p.heads}\n${p.drawn}`)],
+  ['8: nobody is short of pay who is not paid', (p) => unpaid(p) && /less pay than before|pay has been cut|short of pay|the pay going|the roll and the pay|fed and paid|or more pay|to pay them for it|nderpaid|irregular pay/.test(`${p.heads}\n${p.drawn}\n${p.guard}`)],
   ['9: walls, gates and a force are something to see', (p) => (isKept(p) || has(p, /walls|palisade|gates|citadel/i)) && /sees little at/.test(p.drawn)],
   ['9: a walled place is not all but undefended', (p) => has(p, /walls|palisade|citadel/i) && /all but undefended/.test(p.drawn)],
   ['10: nobody is calm about a danger that is at hand', (p) => p.crises.some((c) => ['under_siege', 'wartime', 'occupied', 'monster_pressure'].includes(c)) && /does not have to raise anyone/.test(p.drawn)],
