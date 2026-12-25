@@ -102,7 +102,8 @@ const FIRED_MEMBERS = Object.freeze([
 // RE-AIMED 2026-12-23 (3d53e4737e: what stands where): was bar0-metropolis-calm-rand-8, whose seat's house backs the ruler alone now; the lowest of its family whose seat's house backs the Merchants against a HIGH quarrel of the ruler's
 // RE-AIMED 2026-12-25 (the towns had moved before the pass over every sentence, and the file could not be born till the war's roster was cured): was
 // bar0-metropolis-calm-rand-22; the lowest of its family whose seat's house backs the Merchants against a HIGH quarrel of the ruler's
-const SEAT_TOWN = 'bar0-metropolis-calm-rand-106';
+// AND BACK, in the joined tree (conflict-people: a quarrel is as grave as the people at odds in it): calm-rand-22 holds that case again, and 106's ruler has no high quarrel left
+const SEAT_TOWN = 'bar0-metropolis-calm-rand-22';
 /** @type {Record<string, any>} */
 const towns = {};
 beforeAll(async () => {
