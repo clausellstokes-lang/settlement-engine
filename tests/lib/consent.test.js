@@ -1,58 +1,119 @@
 /**
  * @vitest-environment jsdom
  *
- * consent.test.js — consent model v3 (the person-adjacent split, §359.6).
+ * consent.test.js: consent model v4 (the owner's word of 2026-12-25).
  *
- * ⚠ RE-POINTED FROM v2, DELIBERATELY. This file previously pinned v2's research
- * OPT-OUT (`research` defaulting ON). §359.6 rules anything person-adjacent OFF by
- * default, so `research` returns to opt-IN and the v2 expectations here are now
- * WRONG BY RULING, not by regression. Every changed assertion is a declared
- * re-point with that cause, never a silent re-record. The v2 arms that survive
- * unchanged are the ones that were never about the default's direction.
- *
- * Pins the split's load-bearing behavior:
- *   - research now defaults OFF (opt-IN), joining ai_prose and market;
- *   - essential is unchanged and stays ON unless DNT (chair C1) — it is the
- *     product's own operation, not a person-adjacent capture;
- *   - an explicit user choice (updatedAt > 0) is honored VERBATIM **in both
- *     directions** — a v2-era opt-IN survives the flip exactly as a v2-era
- *     opt-OUT survived the last one;
- *   - a record with updatedAt === 0 is treated as untouched → new default
- *     (this is what makes the "the user touched it" distinction real);
- *   - DNT is a hard override of every trackable tier.
- *
- * The flip is SILENT: there is no first-run disclosure notice. The disclosure
- * lives only in PrivacySettings (Privacy & data) — see tests/ui/privacySettings.test.jsx.
+ * RE-POINTED FROM v3 on purpose: v3 pinned research and market OFF for whoever had not chosen. By the owner's word all
+ * three switches are on for an account until it turns them off, and without an account there is no research at all.
+ *   - with an account and no recorded choice: essential, research and market ON, the reserved ai_prose OFF;
+ *   - without one: essential ON, research and market OFF, whatever a record in the browser says, and the record is kept;
+ *   - a recorded choice (updatedAt > 0) is honoured VERBATIM in both directions;
+ *   - what an account's row has off by nobody's choice is held for that account alone, and is never a choice;
+ *   - DNT is a hard override of all three.
  */
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
 import {
-  CONSENT_KEY, CONSENT_MODEL_VERSION, MARKET_INSIGHTS_DEFAULT, CONSENT_TIERS,
-  getConsent, setConsent, isClassAllowed,
+  CONSENT_KEY, CONSENT_MODEL_VERSION, HELD_KEY, MARKET_INSIGHTS_DEFAULT, CONSENT_TIERS,
+  getConsent, setConsent, consentRecord, holdOff, isClassAllowed, onConsentChange, setConsentAccount, accountHeard, consentShown, heldOff,
 } from '../../src/lib/consent.js';
 
 function setDNT(on) {
   try { Object.defineProperty(navigator, 'doNotTrack', { value: on ? '1' : null, configurable: true }); } catch { /* ignore */ }
 }
 
+/** Who is signed in: an account's id, or null. */
+let account = null;
+
 beforeEach(() => {
   localStorage.clear();
   setDNT(false);
+  account = 'user-1';
+  setConsentAccount(() => account);
+  // The row of these two has been read; the case below holds what stands until then.
+  accountHeard('user-1'); accountHeard('user-2');
 });
+afterEach(() => { vi.restoreAllMocks(); setConsentAccount(null); });
 
-describe('consent model v3 — the person-adjacent split', () => {
-  // A1 — the untouched user. RE-POINTED: v2 asserted research true here.
-  it('every person-adjacent plane defaults OFF for an untouched user; essential stays ON', () => {
+describe('consent model v4: on until turned off, with an account', () => {
+  it('all three switches are ON for an account that has not chosen; the reserved fourth stays OFF', () => {
     const c = getConsent();
-    expect(c.essential).toBe(true);   // C1: unchanged by the split
-    expect(c.research).toBe(false);   // §359.6: person-adjacent ⇒ OFF
-    expect(c.ai_prose).toBe(false);
-    expect(c.market).toBe(false);
-    expect(isClassAllowed('research', c)).toBe(false);
+    expect(c).toEqual({ essential: true, research: true, ai_prose: false, market: true, updatedAt: 0 });
+    expect(isClassAllowed('research', c)).toBe(true);
     expect(isClassAllowed('essential', c)).toBe(true);
   });
 
-  // A3 — DNT. Unchanged from v2 except that it now also has to hold when the
-  // default is ALREADY off, so the essential arm is what carries the assertion.
+  it('until the account\'s row has been read in this visit nothing of research or market goes out, and the page shows the switches as they stand', () => {
+    account = 'user-unread';
+    expect(getConsent()).toMatchObject({ essential: true, research: false, market: false });
+    expect(consentShown()).toMatchObject({ essential: true, research: true, market: true });
+    setConsent({ market: true }); // a choice made here does not make the row known
+    expect(getConsent()).toMatchObject({ research: false, market: false });
+    accountHeard('user-unread');
+    expect(getConsent()).toMatchObject({ essential: true, research: true, market: true });
+  });
+
+  it('names what is held off for the signed-in account, and for no other', () => {
+    holdOff('user-1', ['research']);
+    expect(heldOff()).toEqual(['research']);
+    account = 'user-2';
+    expect(heldOff()).toEqual([]);
+    account = null;
+    expect(heldOff()).toEqual([]);
+  });
+
+  it('without an account research and market are OFF and product analytics is ON', () => {
+    account = null;
+    expect(getConsent()).toEqual({ essential: true, research: false, ai_prose: false, market: false, updatedAt: 0 });
+  });
+
+  it('with no reader of the account, or one that throws, nobody is signed in', () => {
+    for (const reader of [null, () => { throw new Error('no store'); }, () => undefined, () => '']) {
+      setConsentAccount(reader);
+      expect(getConsent()).toMatchObject({ essential: true, research: false, market: false });
+    }
+  });
+
+  it('a record left by an earlier sign-in runs no research for a signed-out visitor, and is kept as it is', () => {
+    setConsent({ research: true, market: true });
+    const stored = localStorage.getItem(CONSENT_KEY);
+    account = null;
+    expect(getConsent()).toMatchObject({ essential: true, research: false, market: false });
+    expect(localStorage.getItem(CONSENT_KEY)).toBe(stored);
+    account = 'user-1';
+    expect(getConsent()).toMatchObject({ research: true, market: true });
+  });
+
+  it('a recorded "off" of all three stands, signed in, signed out and signed in again', () => {
+    setConsent({ essential: false, research: false, market: false });
+    for (const who of ['user-1', null, 'user-1', 'user-2']) {
+      account = who;
+      expect(getConsent()).toMatchObject({ essential: false, research: false, market: false });
+    }
+  });
+
+  it('a record of before that names no market has market OFF: it was never granted', () => {
+    localStorage.setItem(CONSENT_KEY, JSON.stringify({ essential: true, research: true, ai_prose: false, updatedAt: 3 }));
+    expect(getConsent()).toMatchObject({ research: true, market: false });
+  });
+
+  it('an "off" the browser cannot store holds for the visit', () => {
+    setConsent({ research: true });
+    const refuse = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('full'); });
+    setConsent({ research: false });
+    expect(getConsent().research).toBe(false);
+    refuse.mockRestore();
+    setConsent({ market: false });
+    expect(JSON.parse(localStorage.getItem(CONSENT_KEY))).toMatchObject({ research: false, market: false });
+  });
+
+  it('DNT is not written down as somebody\'s "off"', () => {
+    setDNT(true);
+    expect(getConsent()).toMatchObject({ essential: false, research: false, market: false });
+    setConsent({ market: false });
+    setDNT(false);
+    expect(getConsent()).toMatchObject({ essential: true, research: true, market: false });
+  });
+
   it('DNT is a hard override of every trackable tier', () => {
     setConsent({ essential: true, research: true, market: true }); // explicit grants
     setDNT(true);
@@ -70,29 +131,31 @@ describe('consent model v3 — the person-adjacent split', () => {
     expect(getConsent().research).toBe(false);
   });
 
-  // A2 — THE ARM THE FLIP IS ABOUT. A user who deliberately opted IN under v2's UI
-  // keeps their grant; the new OFF default must not reach across an explicit choice.
-  it('honors an explicit research opt-IN verbatim — a v2-era grant SURVIVES the v3 flip', () => {
+  // THE OTHER WAY ROUND SINCE v4: the "off" recorded under v3 must not be reached by the new default.
+  it('honors an "off" recorded under v3, every key of it', () => {
+    localStorage.setItem(CONSENT_KEY, JSON.stringify({ essential: true, research: false, ai_prose: false, market: false, updatedAt: 1 }));
+    expect(getConsent()).toEqual({ essential: true, research: false, ai_prose: false, market: false, updatedAt: 1 });
+  });
+
+  it('honors an explicit research opt-IN verbatim', () => {
     setConsent({ research: true });
     expect(getConsent().research).toBe(true);
     // Re-reading (as if after the default flipped under them) must not silently opt them out.
     expect(getConsent().research).toBe(true);
   });
 
-  // RE-POINTED: v2 expected research true here (it carried the opt-out default into
-  // the record). Under v3 the carried value is the new OFF default.
+  // RE-POINTED (v4): the value carried into the record is the default in force, now ON.
   it('toggling essential carries the current research value into the record', () => {
     setConsent({ essential: false });
     const c = getConsent();
     expect(c.essential).toBe(false);
-    expect(c.research).toBe(false);
+    expect(c.research).toBe(true);
   });
 
-  // RE-POINTED: the phantom this guards against inverts with the default. Under v2
-  // a phantom `false` must not stick; under v3 a phantom `true` must not stick.
+  // RE-POINTED (v4): the phantom this guards against turns with the default, so here it is a phantom `false`.
   it('a stored record with updatedAt === 0 is treated as untouched → new default', () => {
-    localStorage.setItem(CONSENT_KEY, JSON.stringify({ essential: true, research: true, ai_prose: false, updatedAt: 0 }));
-    expect(getConsent().research).toBe(false); // default applies, not the phantom true
+    localStorage.setItem(CONSENT_KEY, JSON.stringify({ essential: true, research: false, ai_prose: false, updatedAt: 0 }));
+    expect(getConsent().research).toBe(true); // default applies, not the phantom false
   });
 
   it('setConsent stamps a positive updatedAt (marks the record as user-touched)', () => {
@@ -100,8 +163,8 @@ describe('consent model v3 — the person-adjacent split', () => {
     expect(next.updatedAt).toBeGreaterThan(0);
   });
 
-  it('exposes CONSENT_MODEL_VERSION = 3', () => {
-    expect(CONSENT_MODEL_VERSION).toBe(3);
+  it('exposes CONSENT_MODEL_VERSION = 4', () => {
+    expect(CONSENT_MODEL_VERSION).toBe(4);
   });
 
   // The v2 lesson, pinned as a property rather than a comment: the storage key is
@@ -113,12 +176,12 @@ describe('consent model v3 — the person-adjacent split', () => {
 });
 
 describe('market-insights consent plane (design §5, plane 3)', () => {
-  it('is OFF by default (the trust-first ruling), via the single MARKET_INSIGHTS_DEFAULT constant', () => {
-    expect(MARKET_INSIGHTS_DEFAULT).toBe(false);
-    expect(getConsent().market).toBe(false);
+  it('is ON by default for an account (the owner\'s word of 2026-12-25), via the single MARKET_INSIGHTS_DEFAULT constant', () => {
+    expect(MARKET_INSIGHTS_DEFAULT).toBe(true);
+    expect(getConsent().market).toBe(true);
   });
 
-  it('is exposed as a tier and is opt-IN (only an explicit true grants it)', () => {
+  it('is exposed as a tier, and a recorded choice counts only as an explicit true', () => {
     expect(CONSENT_TIERS).toContain('market');
     setConsent({ market: true });
     expect(getConsent().market).toBe(true);
@@ -145,5 +208,38 @@ describe('market-insights consent plane (design §5, plane 3)', () => {
     // the essential gate. market never silences or admits an event class.
     setConsent({ market: false });
     expect(isClassAllowed('essential', getConsent())).toBe(true);
+  });
+});
+
+describe('what an account\'s row has off by nobody\'s choice (accounts opened before migration 267)', () => {
+  it('is off for that account alone, writes no choice, and is let go of', () => {
+    holdOff('user-1', ['research', 'market']);
+    expect(getConsent()).toEqual({ essential: true, research: false, ai_prose: false, market: false, updatedAt: 0 });
+    expect(localStorage.getItem(CONSENT_KEY)).toBeNull();
+    account = 'user-2';
+    expect(getConsent()).toMatchObject({ research: true, market: true });
+    account = 'user-1';
+    holdOff('user-1', []);
+    expect(getConsent()).toMatchObject({ research: true, market: true });
+    expect(localStorage.getItem(HELD_KEY)).toBeNull();
+  });
+
+  it('goes into the record with the first choice made there: turning one switch turns no other on', () => {
+    holdOff('user-1', ['research', 'market']);
+    setConsent({ market: true });
+    expect(consentRecord()).toMatchObject({ essential: true, research: false, market: true });
+    expect(localStorage.getItem(HELD_KEY)).toBeNull();
+    expect(getConsent()).toMatchObject({ research: false, market: true });
+  });
+
+  it('a watcher hears of the hold and of the choice, until it stops listening', () => {
+    const heard = vi.fn();
+    const stop = onConsentChange(heard);
+    holdOff('user-1', ['market']);
+    setConsent({ market: true });
+    expect(heard).toHaveBeenCalledTimes(2);
+    stop();
+    setConsent({ market: false });
+    expect(heard).toHaveBeenCalledTimes(2);
   });
 });

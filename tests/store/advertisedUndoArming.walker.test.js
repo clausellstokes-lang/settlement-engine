@@ -194,7 +194,7 @@ const MECHANISM_VOCABULARY = Object.freeze([
   // any registered verb that ADVERTISES recovery through it, which is what this list tracks.
 
   'inverse-call',
-  'reconcile-replay',
+  // 'reconcile-replay' DELETED HERE (2026-12-25): its one speaker, executeImportReconciliationDraft, went with the account's file.
   'rehydrate-from-authority',
   'restore-command',
   'revision-history',

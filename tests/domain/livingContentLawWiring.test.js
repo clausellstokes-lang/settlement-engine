@@ -38,11 +38,10 @@
  *   UNDO/CLONE  — the config bag survives the clone seam intact, marker and all.
  *   PERSIST     — no previous world's config reaches a birth: the one reader that did,
  *                 `geographyLockedConfig`, was retired with the world locks (2026-09-17).
- *   IMPORT      — out of scope here; the account-import path is proved in
- *                 `tests/store/accountImportSlice.test.js`, the gallery path in
+ *   IMPORT      — out of scope here; the gallery path is proved in
  *                 `tests/lib/importScrub.test.js` and
- *                 `tests/store/campaignSlice.galleryImport.test.js`, and the
- *                 reconciliation path in `tests/lib/importReconciliation.test.js`.
+ *                 `tests/store/campaignSlice.galleryImport.test.js` (the account's
+ *                 own import went on 2026-12-25).
  *
  * ⭐⭐ THE OUTAGE THAT OUTRANKED EVERY INERTNESS CLAIM IN THIS FILE IS CURED (§912,
  * R-J; cured by lane LIGHT, car 1a). `loadLivingContentRoster` HAD NO CALLER in
@@ -88,13 +87,8 @@ import { isAllowedConfigKey } from '../../src/store/configSlice.js';
 // asserting about it.
 import { migrateSettlementConfig } from '../../src/lib/settlementConfigMigration.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
-// The three roster readers this file can drive directly. The two inside
-// `accountImportBody.js` are driven end to end by tests/store/accountImportSlice,
-// and the reconciliation drop by tests/lib/importReconciliation.
+// The roster readers this file drives directly.
 import { scrubGalleryImportLivingContent } from '../../src/lib/importScrub.js';
-import {
-  remapAccountSettlementLivingContentRoster,
-} from '../../src/lib/accountSettlementContentPortability.js';
 import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
 import {
   customContentReferencePack,
@@ -643,16 +637,7 @@ describe('NO MIGRATION — a law-1 world stays law-1 on every path, on the LIT b
     expect(scrubGalleryImportLivingContent(null)).toBeNull();
     expect(scrubGalleryImportLivingContent(undefined)).toBeUndefined();
 
-    // 2. THE ACCOUNT REMAPPER — absent is `{ok: true, roster: null}`, never a
-    //    refusal, so an import of a pre-lighting world is not warned about a
-    //    record it never had.
-    for (const absent of [undefined, null]) {
-      const result = remapAccountSettlementLivingContentRoster(absent, {});
-      expect(result.ok).toBe(true);
-      expect(result.roster).toBeNull();
-    }
-
-    // 3. THE PUBLIC PROJECTIONS, both modes.
+    // 2. THE PUBLIC PROJECTIONS, both modes.
     for (const options of [undefined, { full: true }]) {
       const projected = toPublicSafe(dark, options);
       expect(Object.hasOwn(projected, ROSTER_KEY)).toBe(false);
@@ -676,12 +661,7 @@ describe('NO MIGRATION — a law-1 world stays law-1 on every path, on the LIT b
  * that arm, and it is what makes "the boundaries handle a real roster" a
  * measurement instead of an inference from a fixture's shape.
  *
- * The account remap and the reconciliation drop are deliberately NOT re-driven
- * here: they need an archive receipt and an ingest envelope respectively, and
- * both already have suites that build them properly
- * (`accountSettlementContentPortability.test.js`, `importReconciliation.test.js`).
- * Re-spelling either fixture here would be a second, drifting copy of a boundary
- * that is already held.
+ * (The account's file and its two ways back in, with their own suites, went on 2026-12-25.)
  */
 describe('the import boundaries, on a world the LIT product minted', () => {
   /** A world minted the way the product mints one: through the create boundary,

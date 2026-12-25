@@ -272,11 +272,11 @@ export default function AccountTickets({ operatorMessage = null }) {
         </span>
         {view === 'list' && (
           <>
-            <Button variant="ghost" size="sm" onClick={loadTickets}>
+            <Button variant="secondary" size="md" onClick={loadTickets}>
               Reload
             </Button>
             {/* "New ticket" is this part's one gold blot (the shared button's main action). */}
-            <Button variant="primary" size="sm" onClick={() => {
+            <Button variant="primary" size="md" onClick={() => {
               setError(null); setLinkedOperatorMessageId(null);
               setSubject(''); setMessage(''); setCategory('general'); setPriority('normal'); setSettlementId(''); newPictures.clear();
               goToScreen('create');
@@ -296,7 +296,7 @@ export default function AccountTickets({ operatorMessage = null }) {
 
       <div style={{ fontSize: FS['14'], color: SECOND, lineHeight: 1.5 }}>
         Support answers here, and an email tells you when it has. You can also write to{' '}
-        <a href={supportMailto()} style={{ color: GOLD_TXT, fontWeight: 600 }}>
+        <a href={supportMailto()} style={{ color: 'inherit', textDecoration: 'underline' }}>
           {SUPPORT_EMAIL}
         </a>.
       </div>
@@ -375,7 +375,7 @@ export default function AccountTickets({ operatorMessage = null }) {
           <Named name="Link to the settlement (optional)">
             {(id) => <input aria-labelledby={id} type="text" value={settlementId} onChange={(e) => setSettlementId(e.target.value)} style={inputStyle} />}
           </Named>
-          <Button variant="primary" size="lg" busy={creating} style={{ alignSelf: 'flex-start' }}
+          <Button variant="primary" size="md" busy={creating} style={{ alignSelf: 'flex-start' }}
             onClick={submitCreate} disabled={creating || newPictures.reading || !subject.trim() || !message.trim()}>
             {creating ? 'Creating your ticket…' : 'Create ticket'}
           </Button>
@@ -429,7 +429,7 @@ export default function AccountTickets({ operatorMessage = null }) {
               </Named>
               <PictureField held={replyPictures} busy={replying} />
             </div>
-            <Button variant="gold" size="md" busy={replying} fullWidth={isMobile}
+            <Button variant="primary" size="md" busy={replying} fullWidth={isMobile}
               onClick={submitReply} disabled={replying || replyPictures.reading || !replyBody.trim()}>
               Reply
             </Button>

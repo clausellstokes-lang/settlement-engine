@@ -23,7 +23,6 @@
  *   ui                – cross-cutting UI flags (modals, wizard step / mode)
  *   displayPrefs      – PERSISTED device-scoped display preferences (uiSlice's
  *                       persisted counterpart; see that slice's header)
- *   accountImport     – the "Import my data" write pipeline (batch + rollback)
  *   fogEdit           – map fog-of-war editing state
  *
  * Usage:
@@ -58,7 +57,6 @@ import { createInstantWorldSlice }  from './instantWorldSlice.js';
 import { createOnboardingSlice }    from './onboardingSlice.js';
 import { createUiSlice }            from './uiSlice.js';
 import { createDisplayPrefsSlice }  from './displayPrefsSlice.js';
-import { createAccountImportSlice } from './accountImportSlice.js';
 // W-H4 — the DM's three verbs over the world NPC ledger, plus their inverse. Thin and
 // eager by construction: the bodies dynamic-import on first use.
 import { createNpcVerbsSlice }      from './npcVerbsSlice.js';
@@ -119,7 +117,6 @@ export const useStore = create(
           ...createOnboardingSlice(set),
           ...createUiSlice(set, get),
           ...createDisplayPrefsSlice(set, get),
-          ...createAccountImportSlice(set, get),
           ...createNpcVerbsSlice(set, get),
         })),
         {

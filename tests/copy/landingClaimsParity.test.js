@@ -128,7 +128,7 @@ describe('landing copy — claims-vs-enforcement parity (bar 13)', () => {
     expect(listed('wanderer')).toMatch(/share settlements to the gallery/);
     expect(tierByName('Cartographer').body).toBe('Unlimited saved settlements and exports. Import from the Gallery. The Realm:');
     expect(listed('cartographer')).toMatch(/unlimited saved settlements/);
-    expect(listed('cartographer')).toMatch(/unlimited pdf and json export/);
+    expect(listed('cartographer')).toMatch(/unlimited pdf export of every settlement/); // RE-AIMED (2026-12-25): the JSON file is gone, and its promise with it
     expect(listed('cartographer')).toMatch(/import settlements from the gallery/);
     const { pricingPage } = await import('../../src/copy/pricingPage.js');
     const surveyor = Object.values(pricingPage.band2.surveyor).join(' | ');

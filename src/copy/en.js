@@ -375,6 +375,8 @@ export const en = Object.freeze({
       between: ' and the ',
       privacy: 'Privacy policy',
       after:   '.',
+      // The switches start on (lib/consent.js), so the form that opens the account says it (the owner's word of 2026-12-25).
+      usage:   'Usage and research data are recorded until you turn them off in your account.',
     },
   },
 
@@ -595,7 +597,7 @@ export const en = Object.freeze({
           '30 credits every month',
           'Custom content',
           'Import settlements from the Gallery',
-          'Unlimited PDF and JSON export of every settlement',
+          'Unlimited PDF export of every settlement',
         ],
       },
       // ⛔ A CHAIR IS GIVEN, NEVER SOLD (DESIGN_FOUNDERS_HALL §1/§5, ODQ §118).
@@ -675,7 +677,7 @@ export const en = Object.freeze({
             'Advance time and the region runs for years',
             'Custom content',
             'Unlimited saves',   // secondary bullet — storage stays
-            'Unlimited PDF and JSON export of every settlement',
+            'Unlimited PDF export of every settlement',
             '30 narrative credits every month, then pay-per-use packs',
           ],
         },
@@ -1193,15 +1195,7 @@ export const en = Object.freeze({
     mapSaveFail:         'The map could not be saved. Try again.',
     mapRegenFail:        'The map could not be regenerated. Try again.',
     mapRender:           'The map could not be shown.',
-    importTooLarge:      'That file is over 32 MB, the most that can be imported.',
     importNotesUnreadable: 'That file could not be read. Choose another file.',
-    importUnreadable:    'That file could not be read. Download a fresh export and import it.',
-    importReconcileFail: 'That file could not be compared with this campaign. Choose another file.',
-    importUnsupported:   'That file is not an export file. Choose another file.',
-    importDecisionsOpen: 'Make a choice for every settlement before previewing.',
-    importApplyFail:     'The changes were not applied. Try again.',
-    importCommandFail:   'The import did not finish. Check your Library before you try again.',
-    importRecoveryFail:  'Your choices were not saved as a file. Try again.',
     deleteConfirmPhrase: 'Type {phrase} to confirm.',
     seatCodeSent:        'A confirmation code was sent to your email.',
     seatSoldBack:        'Your chair has been sold back. Your payout follows.',

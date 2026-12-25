@@ -23,7 +23,7 @@ import FounderChairBio from './FounderChairBio.jsx';
 import PublicAvatar from '../primitives/PublicAvatar.jsx';
 import AccountIdentitySection from './AccountIdentitySection.jsx';
 import { INK, SLATE_DEEP, serif_, SP, swatch } from '../theme.js';
-import { FS, LINE_FIELD, PART_NAME, SHORT_FIELD } from './accountTheme.js';
+import { BLOT_CLEAR, FS, LINE_FIELD, PART_NAME, SHORT_FIELD } from './accountTheme.js';
 import Section from './AccountSection.jsx';
 
 // A role the badge does not know renders NO badge. It used to fall back to the
@@ -87,7 +87,7 @@ export default function AccountProfileSection({
         <div style={{ flex: 1, minWidth: 0 }}>
           {/* The two names stand on one page, so each says which it is, and who sees it (NEW WORDS 13, row 953). */}
           <span style={{ ...PART_NAME, display: 'block', marginBottom: SP.xs }}>{t('account.displayName')}</span>
-          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: SP.sm, marginBottom: SP.xs }}>
+          <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: BLOT_CLEAR, marginBottom: SP.xs }}>
             {editingName ? (
               <>
                 <input
@@ -96,39 +96,41 @@ export default function AccountProfileSection({
                   onChange={e => setNameInput(e.target.value)}
                   onKeyDown={e => e.key === 'Enter' && handleSaveName()}
                   style={{
-                    ...LINE_FIELD, ...SHORT_FIELD, flex: '1 1 7rem', width: 0, minWidth: 0,
+                    ...LINE_FIELD, ...SHORT_FIELD, flex: '1 1 10rem', width: 0, minWidth: 0,
                     fontSize: FS.lg, fontFamily: serif_, fontWeight: 600,
                   }}
                   // eslint-disable-next-line jsx-a11y/no-autofocus -- focus the inline name editor when it opens
                   autoFocus
                 />
-                {/* Each control prints the first word of its spoken name, in the shared button's quiet form
+                {/* Each control prints the first word of its spoken name, in the shared button
                     (an icon-alone control prints a word: the chair's ruling, LOOK SITE 2). */}
-                <Button
-                  variant="ghost"
-                  size="md"
-                  aria-label="Save name"
-                  onClick={handleSaveName}
-                  disabled={nameSaving}
-                >
-                  Save
-                </Button>
-                <Button
-                  variant="ghost"
-                  size="md"
-                  aria-label="Cancel editing"
-                  onClick={() => setEditingName(false)}
-                >
-                  Cancel
-                </Button>
+                <span style={{ display: 'inline-flex', gap: BLOT_CLEAR }}>
+                  <Button
+                    variant="primary"
+                    size="md"
+                    aria-label="Save name"
+                    onClick={handleSaveName}
+                    disabled={nameSaving}
+                  >
+                    Save
+                  </Button>
+                  <Button
+                    variant="secondary"
+                    size="md"
+                    aria-label="Cancel editing"
+                    onClick={() => setEditingName(false)}
+                  >
+                    Cancel
+                  </Button>
+                </span>
               </>
             ) : (
               <>
-                <span style={{ fontSize: FS.xl, fontWeight: 700, color: INK, fontFamily: serif_ }}>
+                <span style={{ fontSize: FS.xl, fontWeight: 700, color: INK, fontFamily: serif_, overflowWrap: 'anywhere' }}>
                   {auth.displayName || t('account.setDisplayName')}
                 </span>
                 <Button
-                  variant="ghost"
+                  variant="secondary"
                   size="sm"
                   aria-label="Change display name"
                   onClick={() => { setNameInput(auth.displayName || ''); setEditingName(true); }}

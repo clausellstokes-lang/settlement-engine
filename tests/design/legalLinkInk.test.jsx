@@ -34,7 +34,9 @@ const PAGES = [
   // (legal-terms.txt, "What is not allowed"). Before: a35a816f…2bdd.
   // Re-pinned (the words, 2026-12-24): an address is confirmed only where the account is made with one (legal-terms.txt line 9).
   // Before: 1058b075…50e9.
-  ['Terms', TermsPage, '33154f6443700c3d58e1b4ba9462a844ecb437f92086dd6de660c43e4e7e50d8'],
+  // Re-pinned (the owner's word, 2026-12-25): the account's file is gone, so the Terms no longer offer it (docs/chair/2026-12-25/account/STATE.md).
+  // Before: 33154f64…50d8.
+  ['Terms', TermsPage, '4a5a23dc8dd11399d454f9937bbe45ce26408cab9c4433d47b8bfd367f961c41'],
   // Privacy re-pinned at the fourth join (JOINER 11, 2026-12-08) for EIGHT characters, each a straight apostrophe curled
   // (the chair's ruling (a)); folded to one kind, the pin before and after are equal. Before: 2206269a…8bee.
   // Re-pinned (2026-12-14) for the two sentences the nineteenth chair ruled on a plan that lapses: PLAIN REST 1's
@@ -58,9 +60,12 @@ const PAGES = [
   // Re-pinned (the twenty-sixth chair, 2026-12-23) for the forwarded words a ticket's copy also holds, and for when private messages
   // stop once a deletion is asked for (legal-privacy.txt, "Private messages", "Deleting your account"). Before: a8cb834d…f6f9.
   // The two sets of words joined on one page (JOIN 1, 2026-12-23): neither changed a line of the other's. Before: ba72dfad…5998 and c14a2b55…a4e5.
-  // Re-pinned (2026-12-25, the order for pictures on a message to Support): one sentence says that they are kept, who opens them and when
-  // they go (legal-privacy.txt, "Your account and your work"). Before: 61637020…cc37.
-  ['Privacy', PrivacyPage, '0f4945cc14f86115c8e21b4db0f2cab7693ab47a8d31ea7123aa33fc2ab3b7a7'],
+  // Re-pinned (the owner's word, 2026-12-25): the two researches are on until turned off and never run without an account; a copy comes
+  // from Support (docs/chair/2026-12-25/account/STATE.md). Before: 61637020…cc37.
+  // Re-pinned the same day for one more sentence: on an account older than version 3 both kinds of research are off. Before: 2597b803…1ef2.
+  // Re-pinned the same day: nothing makes or reads the code of a sample settlement any more, so the page says it no more. Before: 1d0227ec…18e1.
+  // Re-pinned on the joined copy (2026-12-25): with the sentence on pictures sent to Support, and the two lines on a settlement not saved.
+  ['Privacy', PrivacyPage, '91f2bb27c0dc4cac7d83caff5bb0e63d5242d2e545fc9847ac0e1881d4489142'],
 ];
 
 // jsdom normalises a hex colour to rgb(); compare in that form.

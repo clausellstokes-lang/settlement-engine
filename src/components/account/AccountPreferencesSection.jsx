@@ -16,8 +16,11 @@
  */
 import { useStore } from '../../store/index.js';
 import {
-  INK, SECOND, BODY, BORDER, sans, SP, swatch } from '../theme.js'; import { FS } from './accountTheme.js';
+  INK, SECOND, BODY, sans, SP } from '../theme.js';
+import { FS } from './accountTheme.js';
 import Section from './AccountSection.jsx';
+import { SettingRow } from './OnOff.jsx';
+import { LINE_FIELD } from './accountTheme.js';
 import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
 
 const PDF_STYLES = [
@@ -26,33 +29,17 @@ const PDF_STYLES = [
   { key: 'parchment', label: 'Parchment' },
 ];
 
-function selectStyle() {
-  return {
-    padding: `${SP.sm}px ${SP.md}px`, border: `1px solid ${BORDER}`,
-    fontSize: FS['14'], fontFamily: sans, color: INK, background: swatch.white,
-  };
-}
-
-// PrefRow groups rows by vertical spacing rather than a per-row borderBottom
-// (which drew a false floor on every row, including the last). When `htmlFor`
-// is supplied the visible label is rendered as a <label> spanning the full row,
-// so the click/tap target reaches ~44px and the text is programmatically tied
-// to its control (mirrors VisibilityToggle in AccountDataPrivacySection).
-function PrefRow({ label, desc, htmlFor, children }) {
-  const Wrapper = htmlFor ? 'label' : 'div';
-  const wrapperProps = htmlFor
-    ? { htmlFor, style: { display: 'flex', gap: SP.md, alignItems: 'flex-start', padding: `${SP.md}px 0`, cursor: 'pointer' } }
-    : { style: { display: 'flex', gap: SP.md, alignItems: 'flex-start', padding: `${SP.md}px 0` } };
+// A row that holds a list: its label spans the row, so the press reaches a finger's height and the words are tied to the field.
+function FieldRow({ label, desc, htmlFor, children }) {
   return (
-    <Wrapper {...wrapperProps}>
-      <div style={{ flex: 1, minWidth: 0 }}>
-        <div style={{ fontSize: FS['14'], fontWeight: 700, color: INK }}>
-          {label}
-        </div>
-        {desc && <div style={{ fontSize: FS['14'], color: BODY, marginTop: 2, lineHeight: 1.45 }}>{desc}</div>}
-      </div>
-      <div style={{ flexShrink: 0 }}>{children}</div>
-    </Wrapper>
+    // eslint-disable-next-line jsx-a11y/label-has-for -- the field is nested in `children` and carries the id
+    <label htmlFor={htmlFor} style={{ display: 'flex', gap: SP.md, alignItems: 'flex-start', padding: `${SP.md}px 0`, cursor: 'pointer' }}>
+      <span style={{ flex: 1, minWidth: 0 }}>
+        <span style={{ display: 'block', fontSize: FS['14'], fontWeight: 700, color: INK }}>{label}</span>
+        <span style={{ display: 'block', fontSize: FS['14'], color: BODY, marginTop: 2, lineHeight: 1.45 }}>{desc}</span>
+      </span>
+      <span style={{ flexShrink: 0 }}>{children}</span>
+    </label>
   );
 }
 
@@ -67,21 +54,11 @@ export default function AccountPreferencesSection() {
       </p>
 
       {/* AI polish default */}
-      <PrefRow
-        label="Narrate new settlements by default (uses credits)"
-        htmlFor="pref-ai-polish"
-      >
-        <input
-          id="pref-ai-polish"
-          aria-label="Narrate new settlements by default"
-          type="checkbox"
-          checked={prefs.aiPolishDefault === true}
-          onChange={e => setProductPref('aiPolishDefault', e.target.checked)}
-        />
-      </PrefRow>
+      <SettingRow title="Narrate new settlements by default" name="Narrate new settlements by default (uses credits)"
+        on={prefs.aiPolishDefault === true} onChange={next => setProductPref('aiPolishDefault', next)} />
 
       {/* PDF / export style */}
-      <PrefRow
+      <FieldRow
         label="Default PDF / export style"
         desc="The look applied to new PDF and print exports."
         htmlFor="pref-pdf-style"
@@ -91,28 +68,18 @@ export default function AccountPreferencesSection() {
           aria-label="Default PDF style"
           value={prefs.pdfStyle || 'classic'}
           onChange={e => setProductPref('pdfStyle', e.target.value)}
-          style={selectStyle()}
+          style={LINE_FIELD}
         >
           {PDF_STYLES.map(s => (
             <option key={s.key} value={s.key}>{s.label}</option>
           ))}
         </select>
-      </PrefRow>
+      </FieldRow>
 
       {/* Campaign / map preferences: offered only while the realm door is open. */}
-      {!doorClosed(DOOR.REALM) && <PrefRow
-        label="Auto-save map edits in campaigns"
+      {!doorClosed(DOOR.REALM) && <SettingRow title="Auto-save campaign map edits" name="Auto-save map edits in campaigns"
         desc="Persist world-map changes automatically while running a campaign."
-        htmlFor="pref-campaign-autosave"
-      >
-        <input
-          id="pref-campaign-autosave"
-          aria-label="Auto-save campaign map edits"
-          type="checkbox"
-          checked={prefs.campaignMapAutosave !== false}
-          onChange={e => setProductPref('campaignMapAutosave', e.target.checked)}
-        />
-      </PrefRow>}
+        on={prefs.campaignMapAutosave !== false} onChange={next => setProductPref('campaignMapAutosave', next)} />}
 
       <div style={{ fontSize: FS['14'], color: SECOND, marginTop: SP.md }}>
         Preferences save automatically.

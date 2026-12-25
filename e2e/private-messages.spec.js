@@ -3,7 +3,8 @@
  * 2026-12-23), at 390 and at 1280 wide: the number in the arrow, a conversation opened and answered, a message written, forwarded,
  * archived, moved back and deleted, a person blocked, who can write to one; and the road from a person's page in the Gallery to the sent message
  * (MESSAGES 3). The calls of the contract are answered here, from memory, on the
- * configured client of :5174; no request reaches a server. In every state nothing scrolls sideways and every press is 44 px high.
+ * configured client of :5174; no request reaches a server. In every state nothing scrolls sideways, and every press is 44 px high on a
+ * phone and the shared button's own 40 px at a desk (the page had a height of its own until 2026-12-25).
  */
 import { test, expect } from '@playwright/test';
 import { mailServer, signIn } from './support/mailServer.js';
@@ -11,18 +12,19 @@ import { CONFIGURED_URL } from '../playwright.config.js';
 
 test.use({ baseURL: CONFIGURED_URL });
 
-/** Nothing scrolls sideways, and every press and field of the page is a finger's height. */
+/** Nothing scrolls sideways; on a phone every press and field of the page is a finger's height, at a desk every press the shared button's. */
 async function standsWell(page, where) {
-  const got = await page.evaluate(() => ({
+  const phone = page.viewportSize().width <= 600;
+  const got = await page.evaluate(([floor, parts]) => ({
     over: document.documentElement.scrollWidth - window.innerWidth,
     presses: document.querySelectorAll('.mail button').length,
-    small: [...document.querySelectorAll('.mail button, .mail a, .mail input:not([type=checkbox]), .mail select, .mail .mail-tick, .mail .mail-all')]
+    small: [...document.querySelectorAll(parts)]
       .map((el) => [el.getAttribute('aria-label') || el.textContent, el.getBoundingClientRect().height])
-      .filter(([, h]) => h > 0 && h < 43.5),
-  }));
+      .filter(([, h]) => h > 0 && h < floor),
+  }), [phone ? 43.5 : 39.5, `.mail button, .mail a, .mail .mail-tick, .mail .mail-all${phone ? ', .mail input:not([type=checkbox]), .mail select' : ''}`]);
   expect(got.presses, `${where}: the page is drawn`).toBeGreaterThan(1);
   expect(got.over, `${where}: nothing scrolls sideways`).toBeLessThanOrEqual(0);
-  expect(got.small, `${where}: every press is 44 px high`).toEqual([]);
+  expect(got.small, `${where}: every press is ${phone ? 44 : 40} px high`).toEqual([]);
 }
 
 for (const width of [390, 1280]) {

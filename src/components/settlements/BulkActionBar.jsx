@@ -1,6 +1,6 @@
 /**
  * BulkActionBar: the Library's Select bar (UX overhaul Phase 3, plan §4.2). It stands while "Select" is on, says how many
- * settlements are chosen and offers what can be done with them: Add to campaign, Canonize, Export, Delete. It also owns its
+ * settlements are chosen and offers what can be done with them: Add to campaign, Canonize, Delete. It also owns its
  * own delete question and the line of an act on several that failed.
  *
  * ON THE PAPER: no ground and no frame. "Add to campaign" unfolds the campaigns as a row beneath the bar, in the page's flow
@@ -13,7 +13,6 @@
 
 import { useId, useRef } from 'react';
 import Button from '../primitives/Button.jsx';
-import LaunchGatedExport from '../primitives/LaunchGatedExport.jsx';
 import { RED, FS, sans } from '../theme.js';
 import DeleteConfirmation from '../DeleteConfirmation';
 import DeletePress from './DeletePress.jsx';
@@ -71,13 +70,6 @@ export default function BulkActionBar({ bulk, campaigns = [], canManageCampaigns
           </Button>
         )}
 
-        {/* Before launch, the launch teaser for every non-staff account (X-53). */}
-        <LaunchGatedExport>
-          <Button variant="secondary" size="sm" disabled={disabled} onClick={bulk.exportBulk}>
-            Export settlements (JSON)
-          </Button>
-        </LaunchGatedExport>
-
         <span className="lib-bulk__end">
           <DeletePress ref={deleteRef} asked={asked} question={questionId} disabled={disabled || deleteBlocked}
             onClick={askOrKeep} />
@@ -96,9 +88,6 @@ export default function BulkActionBar({ bulk, campaigns = [], canManageCampaigns
           ))}
         </div>
       )}
-
-      {/* A failed bulk export is not silent (P10); the choice is kept (the hook does not clear it on failure), so it can be tried again. */}
-      {bulk.exportError && <div role="alert" style={{ fontSize: FS['14'], color: RED, fontFamily: sans }}>{bulk.exportError}</div>}
 
       {/* A deletion of several that failed is told here, beside the press, and not under one of their lines. */}
       {error && <div role="alert" style={{ fontSize: FS['14'], color: RED, fontFamily: sans }}>{error}</div>}

@@ -22,6 +22,7 @@ import { authReturnRefusal } from '../../lib/routes.js';
 import { replacePath } from '../../hooks/useRoute.js';
 import Button from '../primitives/Button.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
+import { DiscordMark, GoogleMark, MARKED_ACTION } from '../auth/providerMarks.jsx';
 import CaptchaGate from '../perimeter/CaptchaGate.jsx';
 import useHumanCheck, { humanCheckLine } from '../perimeter/useHumanCheck.js';
 import {
@@ -31,9 +32,10 @@ import Section from './AccountSection.jsx';
 import { accountDate } from '../../lib/accountDates.js';
 
 const PROVIDER_LABELS = { google: 'Google', discord: 'Discord', email: 'Email and password' };
+// Each with its company's own mark, before its name, as the sign-in form draws them.
 const LINKABLE = [
-  { provider: 'google', label: 'Google' },
-  { provider: 'discord', label: 'Discord' },
+  { provider: 'google', label: 'Google', Mark: GoogleMark },
+  { provider: 'discord', label: 'Discord', Mark: DiscordMark },
 ];
 
 const NOT_LINKED = 'This sign-in method was not linked. Try again.';
@@ -248,11 +250,11 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
           {pwDone && <div style={{ marginTop: SP.sm }}><OkBanner>Password changed.</OkBanner></div>}
           {resetError && <div style={{ marginTop: SP.sm }}><ErrorBanner>{resetError}</ErrorBanner></div>}
           {!pwOpen ? (
-            <div style={{ display: 'flex', gap: SP.sm, flexWrap: 'wrap', marginTop: SP.sm }}>
+            <div style={{ display: 'flex', gap: BLOT_CLEAR, flexWrap: 'wrap', marginTop: SP.sm }}>
               <Button variant="secondary" size="md" onClick={() => { setPwOpen(true); setPwDone(false); setPwError(null); }}>
                 Change password
               </Button>
-              <Button variant="ghost" size="md" busy={resetBusy} onClick={handleResetEmail}>
+              <Button variant="secondary" size="md" busy={resetBusy} onClick={handleResetEmail}>
                 {resetSent ? 'Reset link sent' : 'Email me a reset link'}
               </Button>
             </div>
@@ -263,11 +265,11 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
                 help="If you have never set a password, “Email me a reset link” sets one." />
               <PasswordField label="New password" value={newPw} onChange={setNewPw} autoComplete="new-password" help={t('auth.passwordHelp')} />
               <PasswordField label="Confirm new password" value={confirmPw} onChange={setConfirmPw} autoComplete="new-password" />
-              <div style={{ display: 'flex', gap: SP.sm }}>
+              <div style={{ display: 'flex', gap: BLOT_CLEAR, flexWrap: 'wrap' }}>
                 <Button variant="primary" size="md" busy={pwBusy} onClick={handleChangePassword}>
                   Save password
                 </Button>
-                <Button variant="ghost" size="md" disabled={pwBusy} onClick={() => { setPwOpen(false); setPwError(null); setCurrentPw(''); setNewPw(''); setConfirmPw(''); }}>
+                <Button variant="secondary" size="md" disabled={pwBusy} onClick={() => { setPwOpen(false); setPwError(null); setCurrentPw(''); setNewPw(''); setConfirmPw(''); }}>
                   Cancel
                 </Button>
               </div>
@@ -298,19 +300,19 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
             <div style={{ fontSize: FS['14'], color: BODY }}>Loading sign-in methods…</div>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: SP.xs }}>
-              {orderByName(LINKABLE, (p) => p.label).map(({ provider, label }) => {
+              {orderByName(LINKABLE, (p) => p.label).map(({ provider, label, Mark }) => {
                 const linked = (identities || []).find(i => i.provider === provider);
                 const busy = identityBusy === provider;
                 return (
                   <div key={provider} style={{ display: 'flex', alignItems: 'center', gap: SP.md, padding: `${SP.xs}px 0`, flexWrap: isMobile ? 'wrap' : 'nowrap' }}>
-                    <span style={{ flex: isMobile ? '1 1 100%' : 1, fontSize: FS['14'], color: INK, fontWeight: 600 }}>{label}</span>
+                    <span style={{ ...MARKED_ACTION, display: 'flex', alignItems: 'center', flex: isMobile ? '1 1 100%' : 1, fontSize: FS['14'], color: INK, fontWeight: 600 }}><Mark />{label}</span>
                     {linked ? (
                       <>
                         <span style={{ fontSize: FS['14'], color: BODY, fontWeight: 700 }}>
                           Linked
                         </span>
                         <Button
-                          variant="ghost" size="md" busy={busy}
+                          variant="secondary" size="md" busy={busy}
                           disabled={onlyOneIdentity}
                           onClick={() => handleUnlink(linked)}
                         >

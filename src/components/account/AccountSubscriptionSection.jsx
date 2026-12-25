@@ -162,7 +162,7 @@ export default function AccountSubscriptionSection({
         <div style={{ marginTop: SP.lg }}>
           <Button
             variant={founderTileShowing ? 'secondary' : 'primary'}
-            size="lg"
+            size="md"
             onClick={onNavigatePricing}
             disabled={!purchasesAreOpen || authLoading}
             style={purchasesAreOpen ? undefined : { flexWrap: 'wrap' }}

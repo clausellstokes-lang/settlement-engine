@@ -162,7 +162,7 @@ test.describe('THE BOOKMARKS OF THE DOSSIER: beside the words, just that column 
     await makerPage(page);
     const town = page.url();
     await page.goto('/account?section=preferences');
-    await page.getByRole('radio', { name: 'Right side' }).check();
+    await page.getByRole('button', { name: 'Right side', exact: true }).click();
     await page.goto(town);
     await expect(page.locator('.lk-dr-frame--right')).toHaveCount(1);
     const faults = [];

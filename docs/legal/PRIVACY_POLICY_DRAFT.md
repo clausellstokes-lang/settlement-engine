@@ -39,7 +39,8 @@ AI features (when they launch) handle data, and how you stay in control.
   sends Do Not Track or if you opt out.
 - **Research-structure snapshots.** Anonymous, structural snapshots of generated
   settlements (tiers, counts, conditions) that help improve the generator — never names,
-  prose, or secrets. On by default (opt-out), reversible any time.
+  prose, or secrets. On by default with an account (opt-out), reversible any time; never
+  collected from a visitor without an account.
 - **Payment records.** We store the record of what you bought and the entitlement it
   granted, so we can honor it. Card details go to Stripe, not to us.
 
@@ -48,25 +49,31 @@ AI features (when they launch) handle data, and how you stay in control.
 
 ## 3. The purposes you consent to (named explicitly)
 
-Telemetry and research consent has **four** plain-language settings in **Account →
-Privacy and data.** Each is a distinct, separately controlled purpose:
+Telemetry and research consent has **three** plain-language switches in **Account →
+Data and privacy**, and one reserved purpose that stands on no page. Each is a distinct,
+separately controlled purpose. The two kinds of research need an account, whose page holds
+their switches: without one neither runs.
 
 1. **Product analytics (`essential`).** Cookieless, pseudonymous usage events that show
    which features land and where new users get stuck. **On by default;** turns off with
    Do Not Track or opt-out.
 2. **Generator research (`research`).** Anonymous **structural** data — tiers, counts,
    conditions — used **to improve the generator.** Never names, prose, or secrets.
-   **On by default (opt-out);** one click to turn off; Do Not Track is a hard override.
+   **On by default with an account (opt-out);** one click to turn off; Do Not Track is a
+   hard override.
 3. **Aggregate market research — the Aggregate Interest Atlas (`market`).** Anonymous,
    **k-anonymous, id-free** aggregates of which systems and settlement shapes players
    build, **which may be shared or licensed to the worldbuilding market** (developer /
-   worldbuilder insights). **This is a distinct external-sharing purpose, opt-IN and OFF
-   by default** — being a user does not enroll you. **Only theme, category, and count
+   worldbuilder insights). **This is a distinct external-sharing purpose, ON by default
+   with an account (opt-out)** by the owner's word of 2026-12-25. **Only theme, category, and count
    aggregates ever leave; your verbatim creations are your intellectual property and
    never do.** Aggregates publish externally only where the population clears the
    k-anonymity floor. Do Not Track is a hard override.
-4. **AI-prose research (`ai_prose`) — reserved.** Off today and collects nothing; shown
-   so the settings do not churn when it becomes available.
+4. **AI-prose research (`ai_prose`) — reserved.** Off today, collects nothing, and is
+   shown nowhere.
+
+On an account older than version 3 of this policy, both kinds of research are off until
+you turn them on.
 
 **Do Not Track** is honored as a full opt-out of all telemetry (including the essential
 tier), regardless of these toggles. Every research snapshot is stamped with the version
@@ -143,12 +150,9 @@ in and to remember settings such as your telemetry choices. These stay on your d
 
 ## 8. Your controls
 
-- **Export.** Download your saved settlements and campaigns, the operator messages you
-  received and their Account receipt state, and your consent-change history from
-  Account → Data and privacy. The usual download is one JSON file. If long-lived
-  service history would make that file too large to import safely, the export becomes
-  a restorable account JSON plus a second complete, export-only service-record JSON;
-  no service records are truncated or imported into another account.
+- **A copy of your data.** Email Support from your account's address. You get a copy of
+  the data we keep about you within a month, at no charge. (The self-serve file and its
+  way back in were taken out by the owner's word of 2026-12-25.)
 - **Delete content.** Delete individual or all saved settlements and campaigns, and
   unpublish gallery content, from your account.
 - **Delete your account.** Request account deletion from Account → Data and privacy. This
@@ -158,11 +162,11 @@ in and to remember settings such as your telemetry choices. These stay on your d
   requires. When deletion is processed, direct messages addressed only to you, your
   message receipts, and your consent-change history are removed. Shared broadcast
   messages remain as operator records, without your receipt or account association.
-- **Consent.** Change any of the four purposes in §3 at any time; your choice is
+- **Consent.** Change any of the three switches in §3 at any time; your choice is
   remembered and stamped with the consent-model version.
 
 *(Sources of truth: `src/components/account/AccountDataPrivacySection.jsx`;
-`lib/accountData.js`; `PrivacyPage.jsx#privacy-deletion`.)*
+`lib/accountData.js`; `PrivacyPage.jsx#privacy-export` and `#privacy-deletion`.)*
 
 ## 9. Data retention
 
@@ -204,13 +208,13 @@ Questions about your privacy or a deletion request? Reach us at
 | Section | What it binds | Source-of-truth doc / file |
 |---|---|---|
 | 2. What we collect | Account data, operator communications and service records, essential telemetry, research snapshots, payment records | `PrivacyPage.jsx#privacy-collect`; `consent.js`; `operator_messages` |
-| 3. Consent purposes | The four named planes: `essential`, `research`, `market` (Atlas), `ai_prose` | `PrivacySettings.jsx`; `consent.js`; `DESIGN_CONTENT_PLANE.md` §4b |
-| 3.3 Aggregate Interest Atlas | Distinct external-sharing purpose, opt-in/off; only theme/category/count aggregates leave; k-floors | `DESIGN_CONTENT_PLANE.md` §4b; `consent.js` `market` |
+| 3. Consent purposes | The named planes: `essential`, `research`, `market` (Atlas), each a switch, and the reserved `ai_prose` | `PrivacySettings.jsx`; `consent.js`; `DESIGN_CONTENT_PLANE.md` §4b |
+| 3.3 Aggregate Interest Atlas | Distinct external-sharing purpose, on with an account until turned off (consent model v4, 2026-12-25); only theme/category/count aggregates leave; k-floors | `DESIGN_CONTENT_PLANE.md` §4b; `consent.js` `market` |
 | 4. Never collected | No campaign text/prose/secrets/seeds, email-open tracking, or message bodies in analytics; no data sale | `PrivacyPage.jsx#privacy-never`; `PRIVACY_LOGGING.md` |
 | 5. AI data handling | Forgetting Law, BYOK, id-free rider (condition of service), content-grade opt-in | `DESIGN_AI_CONTROL_SURFACE.md` §3, §3e, §3f |
 | 6. Payments | Stripe processing; we store entitlement records only | `PrivacyPage.jsx#privacy-payments` |
 | 7. Cookies/local storage | Cookieless; local storage for session + settings | `PrivacyPage.jsx#privacy-cookies` |
-| 8. Your controls | Export including service records; delete content/account; consent; shared broadcasts retained without receipts | `AccountDataPrivacySection.jsx`; `PrivacyPage.jsx#privacy-deletion` |
+| 8. Your controls | A copy on request within a month; delete content/account; consent; shared broadcasts retained without receipts | `AccountDataPrivacySection.jsx`; `PrivacyPage.jsx#privacy-deletion` |
 | 9. Retention | Event-grain, collect-fine-aggregate-late; legal retention | `DESIGN_CONTENT_PLANE.md` §4b |
 | 10. Children | Age / children's-data clause | Placeholder — legal review |
 | 11. Int'l transfers | Cross-border basis (GDPR/SCCs) | Placeholder — legal review |

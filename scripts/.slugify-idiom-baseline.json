@@ -29,7 +29,6 @@
   "src/generators/steps/isolationPass.js",
   "src/generators/steps/stressConfirmPass.js",
   "src/generators/steps/subsumptionPass.js",
-  "src/lib/accountData.js",
   "src/lib/entities.js",
   "src/lib/shareImage.js"
 ]

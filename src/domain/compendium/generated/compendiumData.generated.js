@@ -91,12 +91,12 @@ export const COMPENDIUM_DATA = Object.freeze({
     {"id":"magic-reliance","concept":"Reliance on magic","blurb":"How much in a settlement would fail without magic.","tab":"arcane","anchor":"magic","levels":[{"name":"None","reading":"No mage works here, and nothing depends on magic."},{"name":"Present","reading":"Somebody works magic, but nothing depends on it."},{"name":"Relied upon","reading":"Something depends on magic, such as the magical services or part of the food."},{"name":"Integral","reading":"Somebody works magic, and more depends on it than their own services. Where the magic level is High, any one thing is enough."}]}
   ],
   "operations": {
-    "count": 158,
+    "count": 154,
     "exemptCount": 69,
     "byKlass": {
       "canon": 4,
-      "macro": 46,
-      "mechanical": 108
+      "macro": 43,
+      "mechanical": 107
     },
     "scopes": ["campaign","global","save"],
     "entries": [
@@ -127,10 +127,8 @@ export const COMPENDIUM_DATA = Object.freeze({
       {"opType":"revertCurrentToRaw","label":"Revert to the raw text","description":"Discards the AI-refined narrative for the current settlement and restores the original text, recording a chronicle entry.","klass":"macro","slice":"aiSlice","targetScope":"save","receiptRef":"chronicle-entry","undoToken":null},
       {"opType":"applyCustomContentCommand","label":"Apply a custom-content command","description":"Makes one checked change to a piece of custom content: a new version, an archive or a restore. Earlier versions are kept.","klass":"macro","slice":"customContentSlice","targetScope":"global","receiptRef":"application-command-receipt","undoToken":null},
       {"opType":"applyReviewedSupplyChainCommand","label":"Apply a reviewed supply-chain command","description":"Confirms, revises, restores, or removes one reviewed supply chain. Its earlier versions are kept, and the result counts only once the save is confirmed.","klass":"macro","slice":"customContentSlice","targetScope":"global","receiptRef":"reviewed-supply-chain-receipt","undoToken":null},
-      {"opType":"importCustomContentArchive","label":"Import a custom-content archive","description":"Imports a whole custom-content archive, with its versions, in one step. Once the save is confirmed, the active, archived and environment lists reload.","klass":"macro","slice":"customContentSlice","targetScope":"global","receiptRef":"custom-content-archive-receipt","undoToken":null},
       {"opType":"loadCustomContentFromCloud","label":"Load custom content from the cloud","description":"Loads the account's saved custom content from the cloud.","klass":"macro","slice":"customContentSlice","targetScope":"global","receiptRef":null,"undoToken":null},
       {"opType":"migrateLocalCustomContentToCloud","label":"Migrate local custom content to the cloud","description":"Moves the custom content saved in this browser, made signed out or signed in, to the account in one step. The browser's copy is cleared only once the account confirms the move.","klass":"macro","slice":"customContentSlice","targetScope":"global","receiptRef":"custom-content-archive-receipt","undoToken":null},
-      {"opType":"importAccountData","label":"Import account data","description":"Imports a full account export of campaigns, saves, and custom content, recording a gallery-imported entry.","klass":"macro","slice":"accountImportSlice","targetScope":"global","receiptRef":"GALLERY_IMPORTED","undoToken":null},
       {"opType":"canonizeCampaignWorld","label":"Canonize the campaign world","description":"Commits the campaign's living-world state as canon, recording a world-canonized entry.","klass":"macro","slice":"campaignWorldPulseSlice","targetScope":"campaign","receiptRef":"world_canonized","undoToken":null},
       {"opType":"canonizeCampaignWorldSpatial","label":"Canonize the spatial world","description":"Commits the campaign's spatial map world state as canon and records a spatial digest.","klass":"macro","slice":"campaignWorldPulseSlice","targetScope":"campaign","receiptRef":"spatialDigest","undoToken":null},
       {"opType":"updateCampaignSimulationRules","label":"Update the living world's rules","description":"Changes which living-world systems are enabled for the campaign and records the change in the ruleset log.","klass":"macro","slice":"campaignWorldPulseSlice","targetScope":"campaign","receiptRef":"rulesetLog","undoToken":null},
@@ -178,14 +176,12 @@ export const COMPENDIUM_DATA = Object.freeze({
       {"opType":"clearCampaigns","label":"Clear campaigns","description":"Clears the loaded list of campaigns.","klass":"mechanical","slice":"campaignSlice","targetScope":"campaign","receiptRef":null,"undoToken":null},
       {"opType":"invalidateCampaignSession","label":"Invalidate the campaign session","description":"Stops campaign work in progress when the signed-in account changes, so work begun before the change is never saved after it.","klass":"mechanical","slice":"campaignSlice","targetScope":"campaign","receiptRef":null,"undoToken":null},
       {"opType":"createCampaign","label":"Create a campaign","description":"Creates a new, empty campaign.","klass":"mechanical","slice":"campaignSlice","targetScope":"campaign","receiptRef":null,"undoToken":null},
-      {"opType":"createImportedCampaign","label":"Create an imported campaign","description":"Saves one imported campaign whole, and adds it to the library only after the save is confirmed.","klass":"macro","slice":"campaignSlice","targetScope":"campaign","receiptRef":"imported-campaign-persistence-receipt","undoToken":null},
       {"opType":"renameCampaign","label":"Rename a campaign","description":"Changes a campaign's name.","klass":"mechanical","slice":"campaignSlice","targetScope":"campaign","receiptRef":null,"undoToken":null},
       {"opType":"deleteCampaign","label":"Delete a campaign","description":"Deletes a campaign and its membership.","klass":"mechanical","slice":"campaignSlice","targetScope":"campaign","receiptRef":null,"undoToken":null},
       {"opType":"toggleCampaignCollapsed","label":"Collapse or expand a campaign","description":"Folds or unfolds a campaign.","klass":"mechanical","slice":"campaignSlice","targetScope":"campaign","receiptRef":null,"undoToken":null},
       {"opType":"addToCampaign","label":"Add a settlement to a campaign","description":"Adds a saved settlement to a campaign's membership.","klass":"mechanical","slice":"campaignSlice","targetScope":"campaign","receiptRef":null,"undoToken":null},
       {"opType":"removeFromCampaign","label":"Remove a settlement from a campaign","description":"Removes a settlement from a campaign's membership.","klass":"mechanical","slice":"campaignSlice","targetScope":"campaign","receiptRef":null,"undoToken":null},
       {"opType":"withSettlementDeletionLock","label":"Guard a settlement deletion","description":"Keeps a settlement's deletion from running at the same time as a campaign's advance or a change of its members.","klass":"mechanical","slice":"campaignSlice","targetScope":"save","receiptRef":null,"undoToken":null},
-      {"opType":"executeImportReconciliationDraft","label":"Apply an import reconciliation command","description":"Carries out one reviewed import step that creates a settlement or attaches it to an existing one.","klass":"mechanical","slice":"campaignSlice","targetScope":"campaign","receiptRef":"application-command-receipt","undoToken":null},
       {"opType":"saveCampaignMap","label":"Save the campaign map","description":"Stores the campaign's map state.","klass":"mechanical","slice":"campaignSlice","targetScope":"campaign","receiptRef":null,"undoToken":null},
       {"opType":"clearCampaignMap","label":"Clear the campaign map","description":"Removes the stored map from a campaign.","klass":"mechanical","slice":"campaignSlice","targetScope":"campaign","receiptRef":null,"undoToken":null},
       {"opType":"updateSavedCampaign","label":"Update a campaign","description":"Writes changed fields onto a saved campaign.","klass":"mechanical","slice":"campaignSlice","targetScope":"campaign","receiptRef":null,"undoToken":null},

@@ -86,7 +86,7 @@ function convictions(file, source) {
 
 /** The reader surfaces: every page, the PDF, the Foundry export and the export writers. */
 const SURFACE_ROOTS = Object.freeze(['src/components', 'src/pdf', 'src/foundry']);
-const SURFACE_FILES = Object.freeze(['src/lib/worldExport.js', 'src/lib/realmMapExport.js', 'src/lib/operatorMessageExport.js']);
+const SURFACE_FILES = Object.freeze(['src/lib/worldExport.js', 'src/lib/realmMapExport.js']);
 /** @param {string} rel @param {string[]} out @returns {string[]} */
 function walkSurface(rel, out = []) {
   for (const name of readdirSync(join(ROOT, rel))) {

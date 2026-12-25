@@ -118,7 +118,8 @@ evidence must be checked independently.
    the wants a settlement stores by house follow the houses a reader is told of); 265, a wave of its
    own (the Chronicle's own table: every change a maker made to a settlement, read by the maker alone);
    266, a wave of its own (a settlement's versions: one on every day it changed and one for each
-   snapshot, each for 30 days, read by the maker alone, and the one call that restores one);
+   snapshot, each for 30 days, read by the maker alone, and the one call that restores one); 267,
+   a wave of its own (a new account starts with all three switches on; no existing row is rewritten);
    and 268, a wave of its own (a message to Support can carry four pictures: a private bucket, the table
    of which picture goes with which message, and the calls that write both as one).
    Both figures are derived by the freshness pin rather than kept by hand. The twenty-four pending

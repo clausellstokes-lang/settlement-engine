@@ -132,7 +132,6 @@ const stubSlice = () => ({
   campaigns: [],
   authSignOut: () => {},
   deleteCampaign: () => {},
-  importAccountData: () => {},
   setAuth: () => {},
   productPrefs: {},
   setProductPref: () => {},
