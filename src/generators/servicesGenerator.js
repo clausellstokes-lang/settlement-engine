@@ -12,19 +12,19 @@ import {
 import { hasInstitution } from '../domain/facts/institutions.js';
 import { courtHoldersOf } from '../domain/facts/defence.js'; // FAULTS-WATCH item 7 (FR22 (3)): the Legal row's own court
 // Shared phrases hoisted once (train EM-T16's worker buy-back, judgment 214c): each is spelled here and referenced below; every emitted value is byte-identical.
-const ASK_AROUND_AT_THE_RIGHT_TAVERN_SOMEONE_MOVES_GOODS_WITHOUT_QUESTIONS = 'Ask around at the right tavern. Someone moves goods without questions.';
+const ASK_AROUND_AT_THE_RIGHT_TAVERN_SOMEONE_MOVES_GOODS_WITHOUT_QUESTIONS = 'Ask at the right tavern, and someone will move goods for you without questions.';
 // R3-CODE-C-3 (CENSUS-2 a, r2r-village-19): "the right tavern" reads the roster (facts/institutions.js `tavern`); else its twin.
-const ASK_AROUND_QUIETLY_SOMEONE_MOVES_GOODS_WITHOUT_QUESTIONS = 'Ask around quietly. Someone moves goods without questions.';
+const ASK_AROUND_QUIETLY_SOMEONE_MOVES_GOODS_WITHOUT_QUESTIONS = 'Ask around, but not loudly. Someone here will move goods without questions.';
 // The chair, 23:40Z: a service never takes the name of a house the roster lacks. The fallback's row names no house at
 // all (R3-CODE-C-6: a name test of the roster for the fence house, outside the crime fact's home, is no reading of it).
 const FENCING_STOLEN_GOODS = 'Fencing stolen goods';
-const INFORMAL_NO_CONTRACT_VIOLENCE_AVAILABLE_FOR_COIN_TO_THOSE_WHO_KNOW_WHERE_TO_ASK = 'Informal, no contract. Violence available for coin to those who know where to ask.';
+const INFORMAL_NO_CONTRACT_VIOLENCE_AVAILABLE_FOR_COIN_TO_THOSE_WHO_KNOW_WHERE_TO_ASK = 'Someone here will hurt people for coin, with no contract, if you know where to ask.';
 // COHERENCE-PRESUME (the chair's ruling A, 2026-11-11): the row DENIED the law ("No law", "There is no
 // official recourse here") in towns with a watch and a hall, court or council (22 of the 360 corpus
 // towns, every one). Every town this generator births has some law, so the row says what it meant:
 // the law is there and coin beats it. One row, reworded; no twin (the thought holds everywhere).
 const NO_LAW_BRING_COIN = 'Weak law, bring coin';
-const PAY_A_LOCAL_STRONGMAN_A_NEIGHBOR_OR_A_GANG_FOR_SOME_MEASURE_OF_SAFETY_NO_CONTRACTS_NO_GUARANTEES = 'Pay a local strongman, a neighbour, or a gang for some measure of safety. No contracts, no guarantees.';
+const PAY_A_LOCAL_STRONGMAN_A_NEIGHBOR_OR_A_GANG_FOR_SOME_MEASURE_OF_SAFETY_NO_CONTRACTS_NO_GUARANTEES = 'Pay a local strongman, a neighbour, or a gang for some safety. Nothing is written down or promised.';
 const PROTECTION_INFORMAL = 'Protection (informal)';
 const _ARCANE_UNDERGROUND = '(arcane underground)';
 // FAULTS-WATCH item 7 (the chair's FR22 (3), 2026-11-18; the twin's words are the chair's, vetoable by the owner): the Small
@@ -168,7 +168,7 @@ export const generateAvailableServices = (
     if (criminalEffective >= 55) {
       buckets.criminal.push({
         name: 'Contraband',
-        desc: 'Untaxed or restricted goods available through back-channel contacts.',
+        desc: 'Untaxed or restricted goods, got through people who know people.',
         institution: '(covert)',
       });
     }
@@ -179,15 +179,15 @@ export const generateAvailableServices = (
     [
       {
         name: 'Bribe a guard',
-        desc: 'Payments to officials are the cost of operating here. Rates are understood if not advertised.',
+        desc: 'Officials here expect to be paid. Everyone knows the rates, though nobody posts them.',
       },
       {
         name: 'Disappear quietly',
-        desc: 'Those who know the right people can arrange to vanish from the official register: for a price.',
+        desc: 'For a price, the right people can have a name taken off the official register.',
       },
       {
         name: 'Intelligence on officials',
-        desc: 'Knowing who can be bought, who is watched, and who reports to whom is worth coin.',
+        desc: 'For coin, you can learn who can be bought, who is watched, and who reports to whom.',
       },
     ].forEach((item) => {
       if (!buckets.criminal.some((existing) => existing.name === item.name)) {
@@ -205,15 +205,15 @@ export const generateAvailableServices = (
     [
       {
         name: 'Dispute resolution (criminal)',
-        desc: 'Quarrels are settled by those who run the crime here. Their judgement is final, and resisting it is unwise.',
+        desc: 'Those who run the crime here settle quarrels. It is unwise to argue with what they decide.',
       },
       {
         name: 'Extortion (structured)',
-        desc: 'The rate is posted. Everyone pays. It is not officially called extortion.',
+        desc: 'The rate is posted and everyone pays it. No official calls it extortion.',
       },
       {
         name: 'Contraband licensing',
-        desc: 'Those who run the crime here decide what moves through. Anyone who moves goods without their leave is removed.',
+        desc: 'Nothing moves through here without the leave of those who run the crime, and anyone who tries it is removed.',
       },
     ].forEach((item) => {
       if (!buckets.criminal.some((existing) => existing.name === item.name)) {
@@ -228,15 +228,15 @@ export const generateAvailableServices = (
     [
       {
         name: 'Forbidden components',
-        desc: 'Rare and restricted magical ingredients available to those who do not ask where they come from.',
+        desc: 'Rare and restricted magical ingredients, for buyers who do not ask where they come from.',
       },
       {
         name: 'Unlicensed enchantment',
-        desc: 'Practitioners working outside guild oversight: cheaper, harder to trace, and against the law.',
+        desc: 'Practitioners who work without a guild\'s leave. They are cheaper and harder to trace, and it is against the law.',
       },
       {
         name: 'Magical forgery',
-        desc: 'Identification papers, writs, and seals with genuine magical authentication: fraudulently applied.',
+        desc: 'Identity papers, writs, and seals with a real magical mark on them, put there by fraud.',
       },
     ].forEach((item) => {
       if (!buckets.criminal.some((existing) => existing.name === item.name)) {
@@ -251,14 +251,14 @@ export const generateAvailableServices = (
     [
       {
         name: 'Relics (dubious provenance)',
-        desc: 'Sacred objects with impeccable documentation. The documentation was written last week.',
+        desc: 'Sacred objects with very good papers, all written last week.',
       },
       {
         name: 'Indulgences and dispensations',
         // BAR3-SERVICES (S2): delivered by the town's own clergy only where a house of worship of its own stands; where
         // the town has only access to a neighbour's, its twin names no body the town lacks.
         desc: hasInstitution(roster, 'temple')
-          ? 'Formal church forgiveness, delivered by clergy with flexible interpretations of canon.'
+          ? 'Formal church forgiveness, sold by clergy who read their canon loosely.'
           : "Absolution on paper, sealed in a distant authority's name and sold to whoever will pay.",
       },
       {
@@ -278,15 +278,15 @@ export const generateAvailableServices = (
     [
       {
         name: 'Unofficial arbitration',
-        desc: 'Commercial disputes resolved outside the courts: faster, cheaper, and more reliably enforced.',
+        desc: 'Business disputes settled outside the courts. It is quicker and cheaper, and the ruling is more often kept.',
       },
       {
         name: 'Gray market goods',
-        desc: 'Legitimately produced goods moving through channels that avoid inspection, duty, or guild oversight.',
+        desc: 'Honestly made goods, moved without inspection, duty, or a guild\'s leave.',
       },
       {
         name: 'Front company formation',
-        desc: 'Establish a legitimate face for work that needs to look above board.',
+        desc: 'An honest front for work that needs to look above board.',
       },
     ].forEach((item) => {
       if (!buckets.criminal.some((existing) => existing.name === item.name)) {
@@ -314,33 +314,33 @@ export const generateAvailableServices = (
   if (crimeTypes.has('Survival crime')) {
     addCrimeService(
       FENCING_STOLEN_GOODS,
-      'No questions asked. Stolen goods move through back channels for a fraction of value.',
+      'Stolen goods bought for a fraction of their value, with no questions.',
       '(covert)'
     );
   }
   if (crimeTypes.has('Street gang activity')) {
     addCrimeService(
       'Protection racket',
-      'Pay or have your premises damaged. The gangs are territorial and consistent.',
+      'Pay, or have your premises damaged. Each gang has its own ground and keeps to it.',
       '(street gang)'
     );
     addCrimeService(
       'Muscle for hire',
-      'Rough up a target, intimidate a debtor, move a problem: informal, no contract.',
+      'Someone roughed up, a debtor frightened, a problem moved, with nothing in writing.',
       '(street gang)'
     );
   }
   if (crimeTypes.has('Smuggling')) {
     addCrimeService(
       'Contraband transport',
-      'Goods move past checkpoints. The routes exist; the operators know the schedules.',
+      'Goods taken past the checkpoints by people who know the routes and the hours.',
       '(smuggling)'
     );
   }
   if (crimeTypes.has('Magical crime')) {
     addCrimeService(
       'Arcane services (illicit)',
-      'Magical practitioners outside guild oversight: identity work, scrying, targeted effects. Available if you know where to ask.',
+      'Magic from people who answer to no guild. They do false identities, scrying, and spells on anyone you name.',
       _ARCANE_UNDERGROUND
     );
   }
