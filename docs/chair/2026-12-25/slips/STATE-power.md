@@ -1,6 +1,6 @@
 # SLIPS POWER: the state of the lane
 
-Lane `lane/slips-power-2026-12-25`, cut from `lane/join-7-2026-12-25` at ccb8a3b1; that lane is merged in at dbfc1785 again at d969a7d9 and at 8bc7919b. The list is `power.md` beside this file (58 pairs).
+Lane `lane/slips-power-2026-12-25`, cut from `lane/join-7-2026-12-25` at ccb8a3b1; that lane is merged in at dbfc1785, d969a7d9, 8bc7919b and 14e1cbe8. The list is `power.md` beside this file (58 pairs).
 
 ## What stands
 - ONE STATE OF THE SEAT: `src/domain/seat/seatState.js` (its share and the others', ahead, level or behind, who is at odds with it, whether people argue over who
@@ -16,12 +16,14 @@ Lane `lane/slips-power-2026-12-25`, cut from `lane/join-7-2026-12-25` at ccb8a3b
 
 ## The second round (2026-12-25)
 Each point as its class: the rule that failed, where its members stand, how it is closed. ONE sweep for all: `tests/domain/coherence/slipsPowerSecond.test.js`, seventy-two births as the
-Forge button sends them, a third under a chosen crisis; twenty of its twenty-two rules are red at 6e350c90, before the cure. What concerns a settlement saved before is held by
+Forge button sends them, a third under a chosen crisis; nineteen of its twenty-one rules are red at 14e1cbe8, without the cure. The other two (a hall that stands stable and could be lost, and the
+two lists of houses) met no birth of the sweep; settlements made for them hold them in `seatLineDisqualifiers.test.js` and `slipsPowerSaved.test.js`. What concerns a settlement saved before is held by
 `slipsPowerSaved.test.js` beside it and by the test of each module.
 - W1. CLASS: a power's own line says how big, how settled, how rich or poor it is, or that nobody leads it, and never asked its people, its institutions and its share. MEMBERS: twenty-two
   openings in `rulingStructure.js`, `militaryForceLine.js`, `claimStanding.js`, `majorPowers.js`, and two sentences of `stressFactions.js` ("no single leader", "nobody over them all") beside a
   person who stands first. CLOSED by one table, each line with what it needs: `src/domain/seat/ownLineHolds.js`, asked at the birth's end and at every change (`ownLines.js`) and where a page
-  prints a description (`powerStrata.js :: powerDescShownOf`). A line that does not hold gives way to a ready line of the power's kind; no new line was needed there.
+  prints a description (`powerStrata.js :: powerDescShownOf`). A line that does not hold gives way to a ready line of the power's kind; no new line was needed there. A village's
+  volunteers without order are left where a watch of the village is what stands.
 - W2 and 8. CLASS: a line on who is stronger that reads another figure than the page prints. MEMBERS: the line that says why, the lines on the rule and the succession, the ruler's card. CLOSED in
   `seatState.js :: sharesOf`: the ruler's figure as printed, a crisis's part in it; and a group that leans on a power counts where its figure is above the ruler's (the Rebels, the New Faith),
   which the first round had left. "No other power here could take the seat" stays beside such a group, by the earlier ruling that a bloc is no power.
