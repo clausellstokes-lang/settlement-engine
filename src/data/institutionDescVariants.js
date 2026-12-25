@@ -2215,6 +2215,19 @@ export const DESC_VARIANT_SIBLINGS = Object.freeze({
     Object.freeze({ text: "Gear for those who go underground. Warded weapons, silver weapons, and such.", needs: Object.freeze(["magic"]) }),
     Object.freeze({ text: "Gear for those who go underground. Ropes, lanterns, silver weapons, and such.", twinOf: "Gear for those who go underground. Warded weapons, silver weapons, and such.", excludes: Object.freeze(["magic"]) }),
   ]),
+  // COMPENDIUM TRUE (2026-12-25): where magic does not exist nothing compels the truth, so each of the three lines is told without it.
+  "Concentrated gaming houses. Play kept honest by compelled truth.": Object.freeze([
+    Object.freeze({ text: "Concentrated gaming houses. Play kept honest by compelled truth.", needs: Object.freeze(["magic"]) }),
+    Object.freeze({ text: "A whole quarter of gaming houses.", twinOf: "Concentrated gaming houses. Play kept honest by compelled truth.", excludes: Object.freeze(["magic"]) }),
+  ]),
+  "Gaming houses packed together, kept honest by compelled truth.": Object.freeze([
+    Object.freeze({ text: "Gaming houses packed together, kept honest by compelled truth.", needs: Object.freeze(["magic"]) }),
+    Object.freeze({ text: "A whole quarter of gaming houses.", twinOf: "Gaming houses packed together, kept honest by compelled truth.", excludes: Object.freeze(["magic"]) }),
+  ]),
+  "A great many gaming houses, with compelled truth to enforce fair play.": Object.freeze([
+    Object.freeze({ text: "A great many gaming houses, with compelled truth to enforce fair play.", needs: Object.freeze(["magic"]) }),
+    Object.freeze({ text: "A whole quarter of gaming houses.", twinOf: "A great many gaming houses, with compelled truth to enforce fair play.", excludes: Object.freeze(["magic"]) }),
+  ]),
 });
 
 /**
@@ -2489,6 +2502,16 @@ export const DESC_LATE_SIBLINGS = Object.freeze({
   "Commercial-scale ale and beer production. Supplies the town's taverns and regional distribution. Major grain consumer and employer.": Object.freeze([
     Object.freeze({ text: "Commercial-scale ale and beer production. Supplies the town's taverns and regional distribution. Major grain consumer and employer.", needs: Object.freeze(['institution: tavern']), excludes: Object.freeze(['crisis: under_siege']) }),
     Object.freeze({ text: "Brews ale and beer on a commercial scale. It supplies the town's taverns, and while the siege holds the roads none of it goes further. It uses a great deal of grain and gives work to many.", twinOf: "Commercial-scale ale and beer production. Supplies the town's taverns and regional distribution. Major grain consumer and employer.", needs: Object.freeze(['institution: tavern']), crisis: Object.freeze(['under_siege']) }),
+  ]),
+  // 2026-12-25, by the chair's word: the brewery's two varied lines sell across the region too, so they take the two above's condition and the
+  // first one's own sentence for a siege (no new sentence).
+  "Brews ale and beer at commercial scale for the taverns and for regional sale. It employs a lot of people and buys a lot of grain.": Object.freeze([
+    Object.freeze({ text: "Brews ale and beer at commercial scale for the taverns and for regional sale. It employs a lot of people and buys a lot of grain.", needs: Object.freeze(['institution: tavern']), excludes: Object.freeze(['crisis: under_siege']) }),
+    Object.freeze({ text: "Brews ale and beer on a commercial scale for the taverns; while the siege holds the roads none of it goes further. It uses a great deal of grain and employs many people.", twinOf: "Brews ale and beer at commercial scale for the taverns and for regional sale. It employs a lot of people and buys a lot of grain.", needs: Object.freeze(['institution: tavern']), crisis: Object.freeze(['under_siege']) }),
+  ]),
+  "Ale and beer, brewed in bulk for the taverns and for sale across the region. Many people work here, and it takes grain by the cartload.": Object.freeze([
+    Object.freeze({ text: "Ale and beer, brewed in bulk for the taverns and for sale across the region. Many people work here, and it takes grain by the cartload.", needs: Object.freeze(['institution: tavern']), excludes: Object.freeze(['crisis: under_siege']) }),
+    Object.freeze({ text: "Brews ale and beer on a commercial scale for the taverns; while the siege holds the roads none of it goes further. It uses a great deal of grain and employs many people.", twinOf: "Ale and beer, brewed in bulk for the taverns and for sale across the region. Many people work here, and it takes grain by the cartload.", needs: Object.freeze(['institution: tavern']), crisis: Object.freeze(['under_siege']) }),
   ]),
   // FAULTS-ROWS (the sixth chair's BRIEF-FAULTS ruling FR3, 2026-11-18; vetoable by the owner): THE FAIR'S LUXURIES. The Annual
   // fair's two lines offer luxuries the town's own need list says are not brought in ("Needed, and not brought in: luxury goods.",

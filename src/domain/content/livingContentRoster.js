@@ -58,39 +58,13 @@
  *     `tests/domain/livingContentMaterialization.test.js` pins the gap so
  *     crossing it reds rather than arriving quietly.
  *   • NO GENERATOR, MECHANIC OR SURFACE reads this key — it is regression-grade
- *     by construction, and saying so plainly is the honest reading rather than a
- *     gap. ⚠ AMENDED (lane L-MAT, O-11 path 2): there is now exactly ONE reader
- *     in `src/`, and it is a PORTABILITY reader rather than a consumer.
- *     `src/store/accountImportBody.js` reads the key on an imported settlement so
- *     `remapAccountSettlementLivingContentRoster` can rewrite its account-scoped
- *     identifiers into the receiving namespace — or, when the archive receipt
- *     cannot map them, delete the key and push a per-settlement warning. That is
- *     the same law the provenance receipt three lines above it obeys. Nothing
- *     reads the key for its CONTENT, which is the claim this bullet makes.
+ *     by construction, and saying so plainly is the honest reading rather than a gap.
  *
- * ONE ASSIGNMENT SITE: `accountImportBody.js` writes this key on the imported
- * settlement. No earlier version of it is brought in (VERSIONS, 2026-12-24), so
- * nothing else a file holds can come back over the live record.
- *
- * ⛔ EVERY IMPORT BOUNDARY IS NOW CURED, AND HOW EACH ONE IS CURED DIFFERS BY
- * WHAT IT CAN RESOLVE (§912; this paragraph used to record the reconciliation gap
- * as a DEFERRAL, on an inertness ground that was false — the input to an import
- * boundary is a FILE, which is exactly where a roster comes from without any
- * dial, and an executed probe put a foreign roster through that path into
- * persistence).
- *   • ACCOUNT FILE (`accountImportBody.js`) — REMAPS through the archive receipt,
- *     or drops the whole record with a per-settlement warning. It is the only
- *     boundary with an archive-backed identity map, so it is the only one that
- *     can honestly rewrite ids.
- *   • RECONCILIATION (`importReconciliationAdmission.js`) — DROPS, with one
- *     reported `unsupported` issue per record. Measured: that source is an export
- *     file with no archive, no receipt and no pack, so the only identity map
- *     constructible there is empty and a remap would compute a foregone refusal.
- *   • GALLERY, both paths (`importScrub.js`'s `scrubGalleryImportLivingContent`) —
- *     DROPS, with `customContentProvenance` and the law marker, for the same
- *     reason: a dossier carries no archive to resolve source ids against.
- * `customContentProvenance` travels with this key on all three, which is the
- * pairing the earlier deferral asked for.
+ * ⛔ THE IMPORT BOUNDARY DROPS IT. The two gallery paths are the only ways a record comes in from
+ * outside the account (the account's file and its way back went on 2026-12-25), and
+ * `importScrub.js`'s `scrubGalleryImportLivingContent` drops this key there, with
+ * `customContentProvenance` and the law marker: a dossier carries no archive to resolve source ids
+ * against.
  *
  * ⛔ WHY THE ROWS CARRY ONLY MANIFEST-ADMITTED FIELDS. A roster that copied
  * whatever the author's object happened to hold would be an uncontrolled

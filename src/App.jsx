@@ -25,15 +25,15 @@ import useIsMobile from './hooks/useIsMobile';
 import { PRESSED_FLOOR } from './design/proseScale.js';
 import useCustomContentCloudSync from './hooks/useCustomContentCloudSync.js';
 import useChromeInsets from './hooks/useChromeInsets.js';
-import { useStore } from './store/index.js';
+import { useStore } from './store/index.js'; import { isSaveActive } from './lib/saveAccess.js';
 import { initOutbox } from './store/campaignSliceShared.js';
-import { useRoute, navigate, replacePath } from './hooks/useRoute.js';
+import { useRoute, navigate, replacePath } from './hooks/useRoute.js'; import { saveWaitsForSignIn, signInTripStands, spendSignInTrip } from './store/tabDraft.js';
 import { useFocusOnViewChange } from './hooks/useFocusOnViewChange.js';
 import { allowsFloatingFeedback, authReturnRefusal, barNav, guardForView, redirectForView, viewToPath, NAV_FLOW, NOT_FOUND_VIEW, SIGNIN_ADDRESS_MODE } from './lib/routes.js';
 import { applyDocumentHead, setViewStateTitle } from './lib/seo.js';
 import {
-  GOLD, INK, INK_DEEP, PARCH_100, BODY, sans, SP, FS, CHROME, bottomClearance, aboveFooter, FOOTER_TUCKED_BOTTOM,
-  ARROW_HANG, BOTTOM_NAV_H, BOTTOM_NAV_ATTR, aboveBottomNav,
+  GOLD, INK, INK_DEEP, PARCH_100, BODY, sans, SP, FS, CHROME, FOOTER_TUCKED_BOTTOM,
+  ARROW_HANG, BOTTOM_NAV_H, BOTTOM_NAV_ATTR,
 } from './components/theme.js';
 import { resolveViewBackground, paintsPageBackground } from './config/pageBackgrounds.js';
 import { paperOffsets } from './design/paperNumber.js';
@@ -42,10 +42,10 @@ import ArrowHeader from './components/nav/ArrowHeader.jsx';
 import { FULL_MIN_VIEWPORT } from './components/nav/arrowGeometry.js';
 import LegalRibbonRow from './components/footer/LegalRibbonRow.jsx';
 import FeatureErrorBoundary from './components/FeatureErrorBoundary.jsx';
-import Button from './components/primitives/Button.jsx';
 import PageFailed from './components/PageFailed.jsx';
 import { purchasesOpen } from './lib/launchGate.js';
 import { DOOR, doorClosed } from './lib/underDevelopment.js';
+import { goToTop } from './lib/calmScroll.js';
 import { isSupportRole } from './lib/staffEntitlements.js';
 import { onCheckAgain, paidReturn, startPaidReturn, tellPaidReturn } from './lib/paidReturn.js';
 import { IconBlotContext } from './components/primitives/IconButton.jsx';
@@ -163,7 +163,6 @@ export default function App() {
   const [showScrollTop, setShowScrollTop] = useState(false);
   // A FAILED PAGE STANDS ON ABOUT'S GROUND (NOT FOUND 1, unit (n4) (i)): set while the route's boundary shows its sheet.
   const [routeFailed, setRouteFailed] = useState(false);
-  const [showScrollBottom, setShowScrollBottom] = useState(false);
   // What a provider or an emailed sign-in link refused, read from the address the reader came back to (row 892).
   const [authReturn, setAuthReturn] = useState(/** @type {'expired'|'refused'|null} */ (null));
   // Auth-modal visibility lives on the store's uiSlice (restoration #16) so the
@@ -187,6 +186,10 @@ export default function App() {
   // pulse writeback / AI overlay mutation. Subscribe to the boolean instead so
   // the shell only re-renders when the settlement toggles absent↔present.
   const hasSettlement = useStore(s => !!s.settlement);
+  // An address of a settlement that the Library does not hold, or cannot open, shows the Library's own list
+  // (SettlementsPanel): that page takes the list's sheet, not a dossier's, which would leave its words on the painting.
+  const listAtItsAddress = useStore(s => view === 'settlements' && params?.id != null && s.savedSettlementsLoaded === true
+    && !s.savedSettlements.some(row => String(row.id) === String(params.id) && isSaveActive(row)));
   const initAuth = useStore(s => s.initAuth);
   const onboardingNudge = useStore(s => s.onboardingNudge);
   const clearOnboardingNudge = useStore(s => s.clearOnboardingNudge);
@@ -233,7 +236,10 @@ export default function App() {
         // A refusal stands in this address alone: it is read before the address is rewritten.
         const refused = authReturnRefusal();
         if (refused) setAuthReturn(refused);
-        replacePath('/home');
+        // A SIGN-IN IS NO LEAVING: a visitor's town that waited for one, done, refused or given up, stands on Create again (store/tabDraft.js)
+        const waits = (signInTripStands() || saveWaitsForSignIn()) && !!useStore.getState().settlement;
+        spendSignInTrip();
+        replacePath(waits ? viewToPath('generate') : '/home');
       }
     } catch { /* private mode → fall through to the default */ }
   }, [authLoading, authTier, view]);
@@ -607,11 +613,7 @@ export default function App() {
 
   useEffect(() => {
     const onScroll = () => {
-      const y = window.scrollY;
-      const doc = document.documentElement;
-      setShowScrollTop(y > 400);
-      // Show the jump-to-bottom control while there's >400px of page left below.
-      setShowScrollBottom((window.innerHeight + y) < (doc.scrollHeight - 400));
+      setShowScrollTop(window.scrollY > 400);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll, { passive: true });
@@ -625,7 +627,7 @@ export default function App() {
     // reset needs a store nonce that has not landed yet — a 4a follow-up — so a
     // Create re-click falls through to a normal re-nav for now.)
     if (id === view && id === 'settlements') { setView('settlements'); return; }
-    if (id === view && id === 'generate') sendForgeFromBar(); // M-ACT (3): Forge on Forge is the way back to the form
+    if (id === view && id === 'generate' && !sendForgeFromBar()) return; // M-ACT (3): Forge on Forge is the way back to the form; false: the page asks first
     setView(id);
     // Free wanderers clicking Realm see a Cartographer-upgrade pitch (cooldown 24h
     // via the moments library; premium auto-skipped; anon is handled richer on the
@@ -652,7 +654,7 @@ export default function App() {
 
   // Per-view painted background. On the Create page a generation flow blows up the
   // chosen settlement scene; see src/config/pageBackgrounds.js + index.css.
-  const pageBg = resolveViewBackground({ view: routeFailed || staffOnly ? NOT_FOUND_VIEW : SIGNIN_ADDRESS_MODE[view] ? 'home' : view, wizardMode, settlement: hasSettlement, params, search: typeof window !== 'undefined' ? window.location.search : '' });
+  const pageBg = resolveViewBackground({ view: routeFailed || staffOnly ? NOT_FOUND_VIEW : SIGNIN_ADDRESS_MODE[view] ? 'home' : view, wizardMode, settlement: hasSettlement, params: listAtItsAddress ? null : params, search: typeof window !== 'undefined' ? window.location.search : '' });
   // EVERY PAGE'S SHEET ITS OWN EDGE (PAPER 1, unit P2; src/styles/siteWash.css): a page on the wash takes its number from its
   // address, which shifts each of the four strips of edge along its side, so no two pages show the same edge and the same page
   // the same edge every time.
@@ -661,7 +663,7 @@ export default function App() {
   return (
     <>
       {/* Skip-to-content: the first focusable element in the DOM. Visually hidden
-          until focused (.skip-link in index.css), it lets keyboard/SR users jump
+          until focused (.skip-link in styles/a11y.css), it lets keyboard/SR users jump
           past the header/nav straight to <main id="main-content">. */}
       <a href="#main-content" className="skip-link">Skip to content</a>
       <div
@@ -801,7 +803,7 @@ export default function App() {
                 floating arrow's own. Measured: at 360 the five seats and this one fit with no seat cut. ITS ROOM IS KEPT AT ALL TIMES (the chair, 02:41
                 UTC): no seat moves; the arrow fades within it, hidden from sight, press and reading order while it does not show (a11y.css
                 collapses the fade under reduced motion). */}
-            {isMobile && <PhoneBarSeat onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Scroll to top" style={{ flex: 'none', width: 44, minHeight: 44, padding: 0, background: 'transparent', border: 'none', borderTop: '2px solid transparent', color: GOLD, fontSize: FS['16'], fontFamily: sans, cursor: 'pointer', opacity: showScrollTop ? 1 : 0, visibility: showScrollTop ? 'visible' : 'hidden', transition: 'opacity 0.2s, visibility 0.2s' }}>↑</PhoneBarSeat>}
+            {isMobile && <PhoneBarSeat onClick={goToTop} aria-label="Back to top" style={{ flex: 'none', width: 44, minHeight: 44, padding: 0, background: 'transparent', border: 'none', borderTop: '2px solid transparent', color: GOLD, fontSize: FS['16'], fontFamily: sans, cursor: 'pointer', opacity: showScrollTop ? 1 : 0, visibility: showScrollTop ? 'visible' : 'hidden', transition: 'opacity 0.2s, visibility 0.2s' }}>↑</PhoneBarSeat>}
           </nav>
         )}
 
@@ -830,7 +832,9 @@ export default function App() {
           // indicator would silently eat the page's last control. It is now the MAXIMUM of
           // that reserve and the bar's own measured height plus its safe-area inset, so it
           // can never be smaller than the chrome it clears and never shrinks from today.
-          paddingBottom: isMobile ? `max(${CHROME.mainPadMobile}px, ${BOTTOM_NAV_H})` : `${SP.lg}px`,
+          // ON THE WASH A PHONE'S PAGE KEEPS NO SUCH RESERVE (the owner, 2026-12-25, "the bottom of the paper should only be as low as the
+          // text"): the footer follows the last line and clears the bar with its own; a settlement's page alone still kept it.
+          paddingBottom: isMobile ? (pageBg.ground === 'wash' ? 0 : `max(${CHROME.mainPadMobile}px, ${BOTTOM_NAV_H})`) : `${SP.lg}px`,
           // Under the wash main has no padding of its own: styles/siteWash.css owns the room around the page; on a
           // settlement's page (the sheet `dossier`) main keeps its own, so the dossier's box does not move.
           paddingLeft: `${isMobile ? SP.md : SP.xxl}px`, ...(pageBg.ground === 'wash' && pageBg.width !== 'dossier' && { paddingTop: undefined, paddingRight: undefined, paddingBottom: undefined, paddingLeft: undefined }),
@@ -904,7 +908,7 @@ export default function App() {
             it was against every other layer: under the generation reveal (z 45)
             and under the sticky header (z 50). Its tuck is 0px. The band reaches
             the bottom-anchored layers through aboveFooter (useChromeInsets). */}
-        <footer ref={footerRef} style={{
+        <footer ref={footerRef} className={pageBg.ground === 'wash' ? undefined : 'page-strip'} style={{
           // THE STRIP'S HEAD FADES on a page that stands on the picture (DOSSIER GROUND 5; styles/siteWash.css): the
           // sheet draws this ground upward past the strip, dissolving, and over the line across its head.
           '--dark-strip-ground': `linear-gradient(to right, ${INK}, ${INK_DEEP})`, background: `linear-gradient(to right, ${INK}, ${INK_DEEP})`,
@@ -914,39 +918,6 @@ export default function App() {
           <LegalRibbonRow isMobile={isMobile} onNavigate={setView} showHome />
         </footer>
       </div>
-
-      {/* ── Scroll-to-top / scroll-to-bottom stack ────────────── */}
-      {((showScrollTop && !isMobile) || (showScrollBottom && !isMobile)) && (() => {
-        const btn = {
-          // 44×44 to meet the mobile touch-target floor (e2e mobile-pointer-targets).
-          width: 44, height: 44, minHeight: 44,
-          // A BLOT IN THE HOUSE'S HAND (CURES LOOK B 3, the consistency pass; the chair's order of 17:57 UTC on 2026-12-16; it
-          // was CURES LOOK 1's small black blot in the tight outline, which at 44 px read as a dark square): the shared button's
-          // own ordinary action, the sepia ink in the house's calm outline, its arrow in the ink's paired words, its hover the
-          // house's; no ink, outline or colour of its own. Before the blot's late sheet arrives it is the shared button's box.
-          fontSize: FS['16'],
-          transition: 'opacity 0.2s',
-        };
-        return (
-          <div style={{
-            position: 'fixed', bottom: aboveFooter(isMobile ? bottomClearance(CHROME.fabLift + 56) : aboveBottomNav(SP.lg + 56)), right: SP.lg, zIndex: 200,
-            display: 'flex', flexDirection: 'column', gap: 8,
-          }}>
-            {showScrollTop && !isMobile && (
-              <Button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                aria-label="Scroll to top" style={btn}>↑</Button>
-            )}
-            {/* THE PHONE FIX (the owner, 2026-11-01, ODQ §934.103): a phone has no margin for
-                a floating control, so the jump-to-bottom button sat on the content column
-                (over the identity strip's layout chip). Phones keep only the back-to-top
-                button, which appears after a scroll; a page end is one flick away there. */}
-            {showScrollBottom && !isMobile && (
-              <Button onClick={() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' })}
-                aria-label="Scroll to bottom" style={btn}>↓</Button>
-            )}
-          </div>
-        );
-      })()}
 
       {/* ── Auth modal ──────────────────────────────────────────
           Hard-gated to signed-out visitors: the modal is the sign-in door, and a
@@ -991,7 +962,7 @@ export default function App() {
           Off the auth/checkout chrome; self-contained (reads the store, owns its
           open/submit state) so the mount is a one-liner. */}
       <Suspense fallback={null}>
-        <FloatingAffordances visible={allowsFloatingFeedback(view)} /><ChronicleKeeper />
+        <FloatingAffordances visible={allowsFloatingFeedback(view)} backToTop={showScrollTop && !isMobile} /><ChronicleKeeper />
       </Suspense>
 
       {/* THE SAVE'S SLIP IS SAID BY ITS CONTROL (POP-UPS 6, unit (7), S1): "Saved to the Library as (name)." is printed under the

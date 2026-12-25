@@ -21,7 +21,7 @@
       "lines": [
         {
           "lineId": "thorpPressures[0]",
-          "text": "A dispute over grazing rights and water access has been running for two seasons without resolution.",
+          "text": "A dispute over grazing rights and water access has been running for two seasons now.",
           "needs": [],
           "excludes": [],
           "crisis": null,
@@ -32,7 +32,7 @@
         },
         {
           "lineId": "thorpPressures[1]",
-          "text": "The harvest was thin this year. Everyone knows it. Nobody is saying it directly.",
+          "text": "The harvest was thin this year, and people avoid the subject.",
           "needs": [],
           "excludes": [],
           "crisis": null,
@@ -41,7 +41,7 @@
         },
         {
           "lineId": "thorpPressures[2]",
-          "text": "A family moved away last spring. The reason is not discussed, but it affected the dynamics here.",
+          "text": "A family moved away last spring. People here will not say why, and things have been different since.",
           "needs": [],
           "excludes": [],
           "crisis": null,
@@ -50,7 +50,7 @@
         },
         {
           "lineId": "thorpPressures[3]",
-          "text": "The question of who tends the shared fields when the miller's household falls ill has never been properly settled.",
+          "text": "Nobody has ever settled who tends the shared fields when the miller's household falls ill.",
           "needs": [
             "institution: mill"
           ],
@@ -61,7 +61,7 @@
         },
         {
           "lineId": "thorpPressures[4]",
-          "text": "Two families have been in a quiet feud over a boundary marker for longer than anyone can clearly remember.",
+          "text": "Two families have been feuding over a boundary marker for longer than anyone can remember.",
           "needs": [],
           "excludes": [],
           "crisis": null,
@@ -70,7 +70,7 @@
         },
         {
           "lineId": "thorpPressures[5]",
-          "text": "The last frost came late and damaged the seedstock. Recovery is possible but the margin is narrow.",
+          "text": "The last frost came late and damaged the seedstock. The settlement may get over it, but only just.",
           "needs": [],
           "excludes": [],
           "crisis": null,

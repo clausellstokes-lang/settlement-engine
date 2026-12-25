@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'; import { partCode } from '../../lib/usageReasons.js'; import { usedTool } from '../../lib/usage.js';
 import { orderByName } from '../../design/organic/lookOrder.js';
-import { useEditKit } from './EditKitContext.jsx';
+import { useEditKit } from './EditKitContext.jsx'; import { useTelling } from '../dossier/useSampleWords.js';
 import EditingField from './EditingField.jsx';
 import { BulletsMark, NumbersMark, LinkMark, ClearMark, ApplyMark, CancelMark } from './toolMarks.jsx';
 import { INKS } from './PartMarks.jsx';
@@ -16,8 +16,12 @@ import { buildDossierEntityIndex } from '../../domain/dossier/entityLinks.js';
 import { useHashNames, HashHint } from './useHashNames.jsx';
 import { visible } from './ownEdit.js';
 import DeleteChoice from '../townPages/DeleteChoice.jsx';
-import SaveLine from '../townPages/SaveLine.jsx';
-import WhatChanges from '../townPages/WhatChanges.jsx';
+import SaveLine, { RowLines } from '../townPages/SaveLine.jsx';
+import WhatChanges, { ToldPart } from '../townPages/WhatChanges.jsx';
+import { Told } from '../townPages/AddingNames.jsx';
+import { useTeller } from '../townPages/useTeller.js';
+import { nameTold } from '../townPages/nameTold.js';
+import { pagesThatFollow } from '../townPages/partTold.js';
 import { useDeletePart } from '../townPages/useDeletePart.js';
 import { usePairChoice } from '../townPages/usePairChoice.js';
 import PairChoices from '../townPages/PairChoices.jsx';
@@ -35,7 +39,7 @@ import { Surface } from '../organic/Manuscript.jsx';
 import { useHandRailActions } from '../organic/DossierRail.jsx';
 import '../townPages/townPages.css';
 import '../../styles/editKit.css';
-import '../../styles/editKitPage.css'; import { nextEntry } from '../../hooks/useScreenSteps.js';
+import '../../styles/editKitPage.css'; import { nextEntry, walkingBack } from '../../hooks/useScreenSteps.js';
 
 /**
  * editKit/EditingPage.jsx: THE EDITING PAGE (EDIT KIT 2, unit K5), by `drawings/EDITING-PAGE.md` on the chair's record, Z-5 and
@@ -110,12 +114,14 @@ export default function EditingPage({ address, saveId = null }) {
   // A TIE'S PEOPLE AND KIND, AND A CONFLICT'S POWERS AND KIND, ARE THE MAKER'S TO CHOOSE (townPages/usePairChoice.js): once one is, the page reads the
   // card as it will stand, in the working copy; the maker's saved words are still those of the card the page was opened on
   const tie = usePairChoice({ saveId, address, record: kit.record });
-  const record = tie?.town ?? kit.record;
+  const record = useTelling(tie?.town ?? kit.record); // SAMPLE WORDS: the words that stand on the page
   const place = tie?.address ?? address;
   const frame = useMemo(() => partFrame(record, place), [record, place]);
   const fields = useMemo(() => printedFields(record, place), [record, place]);
   // the settlement's names: those a "#" finds (useHashNames.jsx), and those that are links in the words
-  const hash = useHashNames(record);
+  const teller = useTeller();
+  const hash = useHashNames(record, teller);
+  const explain = useCallback((/** @type {string} */ key) => nameTold(record, key), [record]);
   const names = useMemo(() => withPrintedNames(buildDossierEntityIndex(record || {})), [record]);
   // each field: its generated words (as markup), what it opened with, and what it holds now
   const start = useMemo(() => Object.fromEntries(fields.map((f) => {
@@ -233,6 +239,7 @@ export default function EditingPage({ address, saveId = null }) {
     };
     const backToTheDossier = () => { if (window.history.state?.editKitPage) { if (depth) window.history.go(-(depth + 1)); else window.history.back(); } };
     const onPop = () => {
+      if (walkingBack()) return; // the way back to Forge's form, its question answered
       const place = window.history.state;
       if (place?.editKitPage && (depth || place.depth)) { depth = place.depth || 0; return; }
       if (!place?.editKitPage && aPartHere()) { depth += 1; window.history.replaceState({ ...place, editKitPage: true, depth }, ''); return; }
@@ -365,6 +372,26 @@ export default function EditingPage({ address, saveId = null }) {
       setField(k, itsLook);
     }
   };
+  // WHICH OF THE WORDS CHANGE, told by the name each field has on the page, never by the words; and where another name of a past event goes on being said, once the
+  // writing has rested
+  const wordsMoved = useMemo(() => {
+    const by = { [W.changed]: /** @type {string[]} */ ([]), [W.removed]: /** @type {string[]} */ ([]) };
+    for (const f of fields) {
+      const k = f.field.join('.');
+      if (!now[k] || !start[k] || same(now[k], start[k].state)) continue;
+      by[visible(now[k].html) ? W.changed : W.removed].push(String(leadOf(f) || fieldName(f.field, f.lead)));
+    }
+    return Object.entries(by).filter(([, names]) => names.length);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- `same` and `leadOf` read what these name
+  }, [fields, now, start]);
+  const nameNow = frame?.kind === 'event' && !whole?.yes && now.name && start.name && !same(now.name, start.name.state) ? now.name.html : '';
+  const [followed, setFollowed] = useState(/** @type {{ of: string, pages: string[] }} */ ({ of: '', pages: [] })); // `of`: the name that was read
+  useEffect(() => {
+    const timer = setTimeout(() => setFollowed({ of: nameNow, pages: nameNow ? pagesThatFollow(kit.laid ?? kit.record, address, { field: ['name'], ...now.name }) : [] }), nameNow ? 700 : 0);
+    return () => clearTimeout(timer);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- the new name, and only that
+  }, [nameNow, kit.record, address]);
+  const resting = followed.of !== nameNow; // another name is written, and where it is said is not read yet
   // a tool: the pointer keeps the live selection; the keyboard puts it back in the active field first
   const tool = (command) => ({
     onMouseDown: (e) => { e.preventDefault(); exec(command); refs.current[active]?.emit(); },
@@ -420,7 +447,7 @@ export default function EditingPage({ address, saveId = null }) {
         {refused && <p className="ek-page__refused" role="status">{PAGE_WORDS.refused}</p>}
         {[whole?.refused, tie?.refused].map((no, i) => no && <p key={i} className="ek-page__refused" role="status">{refusalLine(no.code, String(record?.name || ''), no.detail)}</p>)}
         {ask && !inRail && (() => { const { key, ...q } = ask; return <InPlaceQuestion key={key} {...q} />; })()}
-        <h2 className="ek-page__heading">{thing || headIn(frame.heading)}</h2>
+        <h2 className="ek-page__heading">{thing || headIn(frame.heading)}</h2><RowLines />
         <SaveLine inRail={inRail} acts={acts} />
         <div className="ek-tools" role="toolbar" aria-label="Formatting">
           <span className="ek-tools__set">
@@ -455,7 +482,7 @@ export default function EditingPage({ address, saveId = null }) {
       </div>
       <div className="ek-page__body">
         <div className="ek-page__words">
-          {tie && <PairChoices tie={tie} record={record} hash={hash} disabled={saving || !!whole?.yes} quiet={!!whole?.yes} />}
+          {tie && <PairChoices tie={tie} record={record} hash={hash} disabled={saving || !!whole?.yes} />}
           <section id="ek-words" data-lk-mark={W.wordsHead} aria-labelledby="ek-words-head">
             <h3 className="ek-page__sub" id="ek-words-head">{W.wordsHead}</h3>
             {frame.fixed.map((f) => <p key={f.key} className="ek-page__fixed">{f.words}</p>)}
@@ -483,11 +510,27 @@ export default function EditingPage({ address, saveId = null }) {
                 : <DeleteChoice question={PAGE_WORDS.deleteWords} yes={allGone} disabled={saving} onChoose={onDelete} />}
               {!whole && allGone && <p className="ek-page__note" role="status">{PAGE_WORDS.wordsGo}</p>}
               {whole?.yes && <p className="ek-page__note" role="status">{deletedOnSaveLine(removalStepOf(address)?.kind || '', named)}</p>}
-              {whole?.told && <><h4 className="tp-changes__head">{W.changes}</h4><WhatChanges told={whole.told} /></>}
             </section>
           )}
         </div>
-        <div className="ek-page__side">{hash.list}</div>
+        <div className="ek-page__side tp-pick">
+          {hash.list}
+          <Told teller={teller} explain={explain} />
+          {/* WHAT FOLLOWS (the owner's words of 2026-12-25), at the right as on every page: the deletion's own, or a tie's and a conflict's choice, and which of the words change */}
+          <div className="tp-follows" aria-live="polite">
+            <p className="tp-changes__head">{W.changes}</p>
+            {(working || whole?.working || resting) && <p className="tp-changes__run" role="status" data-town-working="">{W.working}</p>}
+            {!changed && !working && !resting && <p className="tp-changes__run" data-town-nothing-chosen="">{W.nothingChosen}</p>}
+            {whole?.yes ? whole.told && <WhatChanges told={whole.told} alone /> : !resting && (
+              <>
+                {wordsMoved.map(([label, names]) => <ToldPart key={label} label={label} run={names} data-town-words={label} />)}
+                {tie?.told && <WhatChanges told={tie.told} alone={!wordsMoved.length && !tie.working} />}
+                <ToldPart label={W.newNameOn} run={followed.pages} data-town-name-on="" />
+                {changed && !tie?.told && !followed.pages.length && !working && <p className="tp-changes__run" data-town-nothing-else="">{W.nothingElse}</p>}
+              </>
+            )}
+          </div>
+        </div>
       </div>
     </Surface>
   );

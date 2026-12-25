@@ -1,5 +1,5 @@
 import '../../styles/a11yLazy.css'; import { usedTool } from '../../lib/usage.js';
-import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Surface } from './Manuscript.jsx';
 import './sectionList.css';
 
@@ -26,11 +26,11 @@ import './sectionList.css';
  *     of the column. The list pins nothing of its own.
  *  R4 the current entry is marked as the reader scrolls, in the names' ink, bold; WHICH entry is `markOf`, the sample's one
  *     pure function, rule for rule (its guard runs the sample's own characters beside this over the same layouts).
- *  R5 narrower: one "Jump to" row at the head of the tab, which alone docks under the site's header; a head lands below it.
- *     In the rail the row holds the rail's one control "Actions" at its right (`more`), whose lines unfold under the row (`below`), and
- *     stands with no list where it does.
+ *  R5 narrower: NO LIST (the owner's word of 2026-12-25 on the field "Jump to": "remove it"). In the rail one row stands at the head of the
+ *     tab where the page has actions: it holds the rail's one control "Actions" at its right (`more`), whose lines unfold under the row
+ *     (`below`); it docks under the site's header, and a head lands below it.
  *  R6 each entry is a real link to the head's address; a pick opens a shut fold and moves focus to the head.
- *  R7 a named nav, aria-current on the current entry, the select labelled.  R8 not printed.
+ *  R7 a named nav, aria-current on the current entry.  R8 not printed.
  *  R9 THE RULE OF FOUR: four section heads or more; else four group labels or more; else the houses' category runs where
  *     the page holds four categories or more and twelve houses or more (R12); else no list and no row; but where the rail
  *     hands actions (`more`) the rail and the row stand for them.
@@ -51,8 +51,6 @@ import './sectionList.css';
  *     tab's page and outside it, so that the rail stands beside it as it does beside the page (a Gallery settlement's lower sheet).
  */
 
-/** The label of the select (the sample's words, on the owner's veto list since DOSSIER-LOOK 6). */
-export const JUMP_LABEL = 'Jump to';
 /** The list's first entry (X-2 point 3 (b) (ii)): never the current entry. Its address is the one the browser itself reads as the
  * document's top (`#top`, no element carries it). Its words "Pages" (EDIT TABS 3, unit J5, by the owner's words of 2026-12-19, "And a common section link called Tabs which shoots it to the very top" and "Tabs should be renamed to pages";
  * was "Top"); since 2026-12-24 it goes to what it names, the index of the pages, at the top of the window. */
@@ -223,16 +221,12 @@ const headOf = (page, id) => [...page.querySelectorAll('[id]')].find((el) => el.
  * drawn after the row in the page's flow (it scrolls away under the docked row).
  * @param {{ name: string, names?: Record<string, string>|null, rail?: ((list: React.ReactNode) => React.ReactNode)|null, more?: React.ReactNode, below?: React.ReactNode, tail?: { href: string, words: string }|null, after?: React.ReactNode, few?: boolean, dossier?: boolean, pages?: boolean, place?: string|null, children: React.ReactNode }} props
  */
-export default function SectionList({ name, names = null, rail = null, more = null, below = null, tail = null, after = null, few = false, dossier = false, pages = true, place = null, onPages = null, children }) {
+export default function SectionList({ name, names = null, rail = null, more = null, below = null, tail = null, after = null, few = false, dossier = false, pages = true, onPages = null, children }) {
   const rootRef = useRef(null);
   const pageRef = useRef(null);
   const [entries, setEntries] = useState([]);
   const [marked, setMarked] = useState(0);
   const st = useRef({ pick: -1, from: 0, rest: null, ticking: false });
-  // R1 (EDIT TABS 5): the jump field's id stable from mount to mount where the caller hands the list's place (one list per place);
-  // a list handed no place keeps a document-unique id
-  const autoId = useId();
-  const selectId = place ? `lk-sl-jump-${String(place).replace(/[^A-Za-z0-9_-]/g, '')}` : `lk-sl-jump${autoId.replace(/[^A-Za-z0-9_-]/g, '')}`;
   // `few` (GALLERY VISITOR 1, unit (53)): a Community tab's page lists its one or two parts (the host's word; no other page hands it)
   // `dossier` (EDIT TABS 3, unit J5): a dossier page lists whatever parts it prints, however few (R9 on a dossier page)
   // J6: on a dossier page the list stands always, "Pages" alone where the page draws no other part
@@ -348,21 +342,6 @@ export default function SectionList({ name, names = null, rail = null, more = nu
     setTimeout(() => { go(id, true); setMarked(current()); }, 0);
   };
 
-  const onChoose = (e) => {
-    const value = e.target.value;
-    if (value === TOP_HREF) { pressPages(); return; }
-    if (tail && value === tail.href) { usedTool('bookmark', 'below'); toTail(); return; }
-    const id = value.slice(1);
-    const k = ids.indexOf(id);
-    if (k < 0) return;
-    go(id, false); usedTool('bookmark', 'section');
-    picked(k);
-    if (window.location.hash === value) headOf(pageRef.current, id).scrollIntoView();
-    else window.location.assign(value); // the browser's own fragment navigation (the address changes; back returns)
-    go(id, true);
-    setMarked(current());
-  };
-
   /** "Pages", the first entry: the index of the dossier's pages comes to the top of the window, close under the site's header (its own scroll margin,
    * styles/organicChrome.css), as the list's own jumps move (the page's own scroll behaviour, so reduced motion is honoured); the address stays, and the
    * keyboard's focus goes to the selected tab of the panel the list stands in. A page with no such index goes to its very top. */
@@ -415,24 +394,8 @@ export default function SectionList({ name, names = null, rail = null, more = nu
     <Surface className="lk-sl">
       <div className="lk-sl-sheet" ref={rootRef}>
         {rail ? (stands && rail(list)) : list}
-        {stands && (
-          <div className="lk-sl-jump">
-            {listed && (
-              <label className="lk-sl-jump__row" htmlFor={selectId}>
-                <span className="lk-sl-jump__label">{JUMP_LABEL}</span>
-                <span className="lk-sl-jump__field">
-                  <select id={selectId} className="lk-sl-select" value={entries.length ? `#${entries[at].id}` : TOP_HREF} onChange={onChoose}>
-                    {pages && <option value={TOP_HREF}>{TOP_LABEL}</option>}
-                    {entries.map((h) => <option key={h.id} value={`#${h.id}`}>{h.words}</option>)}
-                    {tail && <option value={tail.href}>{tail.words}</option>}
-                  </select>
-                </span>
-              </label>
-            )}
-            {more}
-          </div>
-        )}
-        {stands && below}
+        {more && <div className="lk-sl-jump">{more}</div>}
+        {more && below}
         <div className="lk-sl-column" ref={pageRef}>{children}{after}</div>
       </div>
     </Surface>

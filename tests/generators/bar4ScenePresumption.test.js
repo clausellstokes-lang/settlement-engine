@@ -12,7 +12,7 @@
 // docs/chair/2026-11-16/bar4/BAR4-SCENES-HANDBACK.md.
 import { beforeAll, describe, expect, it } from 'vitest';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
-import { scenePresumptionFindings, PRESUMES } from '../helpers/scenePresumption.js';
+import { EXCLUDED, scenePresumptionFindings, PRESUMES } from '../helpers/scenePresumption.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import { composeArrivalScene } from '../../src/generators/narrative/arrivalScene.js';
 import { ARRIVAL_SENSES } from '../../src/data/arrivalProse.js';
@@ -128,7 +128,7 @@ describe('kind A1: no arrival or overview line shows what the town\'s present st
     };
     const lines = [
       `The smell of sawn timber is everywhere in ${name}, and so is the sawdust.`,
-      'Drovers push their herds along the road, and the whole place smells of the pens.',
+      'Drovers push their herds along the road, and the pens stink.',
       `Magic is a trade in ${name} like any other: signs offer enchanting and identification by the hour.`,
       `Buying and selling at ${name} is done face to face at the market with no guild between seller and buyer.`,
       `Anyone new to ${name} who needs a meal or a bed is sent to the monks.`,
@@ -137,6 +137,12 @@ describe('kind A1: no arrival or overview line shows what the town\'s present st
     expect([...fired].sort()).toEqual(['enchanting', 'herds live', 'market open', 'monks lodge', 'timber reaches the saws']);
     // and each presumption is a reader the table names (no presumption without a reader)
     for (const p of fired) expect(typeof PRESUMES[/** @type {keyof typeof PRESUMES} */ (p)]).toBe('function');
+  });
+
+  it('every line judged true by name is still a line of the pool, so a reworded one is judged again', () => {
+    const live = new Set(ARRIVAL_SENSES.flatMap((/** @type {any} */ s) => [...s.lines, ...s.dominant]).map((/** @type {any} */ l) => { const t = typeof l === 'function' ? l : l?.text ?? l; return typeof t === 'function' ? t('{name}') : String(t); }));
+    expect(EXCLUDED.length).toBeGreaterThan(3);
+    expect(EXCLUDED.map((x) => x.line).filter((line) => !live.has(line))).toEqual([]);
   });
 
   // BAR4-SCENES-2 (2026-11-16, the chair's ruling of 09:07: a twin whose STATE IS REACHABLE stays though neither population
@@ -151,7 +157,7 @@ describe('kind A1: no arrival or overview line shows what the town\'s present st
       try { return String(composeArrivalScene(s)); } finally { clearActiveRng(); }
     };
     const timber = /** @type {any} */ (ARRIVAL_SENSES.find((/** @type {any} */ x) => x.key === 'timber'));
-    const rasp = timber.dominant.find((/** @type {any} */ l) => l?.needs?.includes('timber reaches the saws') && !l.twinOf && /rasp/.test(String(l.text('{name}'))));
+    const rasp = timber.dominant.find((/** @type {any} */ l) => l?.needs?.includes('timber reaches the saws') && !l.twinOf && /^Saws can be heard in one yard after another/.test(String(l.text('{name}'))));
     const twin = timber.dominant.find((/** @type {any} */ l) => l?.twinOf === rasp.text('{name}'));
     const raspLine = String(rasp.text(b.town.name)); const twinLine = String(twin.text(b.town.name));
     // stripped of its timber by every road the one reader reads (`houseInputAtHand.js`): no timber ground, no timber made or bought,

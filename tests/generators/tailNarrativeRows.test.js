@@ -39,7 +39,7 @@ describe('B1 the narrative text rows read the town (TAIL-NARRATIVE batch 1)', ()
 
   /** [id, seed, where, must not print, what prints instead] */
   const CURED = /** @type {Array<[string, string, 'pressure'|'history', RegExp, RegExp]>} */ ([
-    ['00053', 'r2s-under_siege-town-2', 'history', /nobody expects it/, /^The Siege /],
+    ['00053', 'r2s-under_siege-town-2', 'history', /now allows for another/, /^The Siege /],
     ['B00096', 'r2r-thorp-9', 'history', /^"?Little has happened here/, /^"?Apart from the Uprising, little has happened/],
     ['20438', 'r2r-hamlet-36', 'pressure', /built for quieter years/, /^Three farmsteads/],
     ['20439', 'r2s-monster_pressure-hamlet-3', 'pressure', /built for quieter years/, /^Three farmsteads/],
@@ -60,7 +60,7 @@ describe('B1 the narrative text rows read the town (TAIL-NARRATIVE batch 1)', ()
     ['07115', 'r2s-insurgency-thorp-2', 'pressure', /power leader/, /whoever first offers something better/],
     ['01722', 'r2s-politically_fractured-thorp-2', 'pressure', /all three powers/, /the only person every power here will still speak to/],
     ['00010', 'r2r-thorp-59', 'history', /practitioners who work here/, /is still discussed here, carefully\./],
-    ['20149', 'r2s-insurgency-thorp-3', 'pressure', /its own officials/, /comes from inside: dues held back/],
+    ['20149', 'r2s-insurgency-thorp-3', 'pressure', /its own officials/, /comes from inside. A few households have drawn together/],
     ['11478', 'r2s-slave_revolt-thorp-1', 'pressure', /timber that made it/, /without destroying what made it worth holding/],
     ['00708', 'r2s-monster_pressure-village-3', 'pressure', /a mill standing idle/, /\(fields left unworked, a mill kept turning for its buyers\)/],
     ['01079', 'r2s-wartime-city-11', 'pressure', /is prospering on the right side/, /^Hosavadra is at war and, for now, on the right side of it/],
@@ -69,7 +69,7 @@ describe('B1 the narrative text rows read the town (TAIL-NARRATIVE batch 1)', ()
     // r2s-indebted-metropolis-0..199 lit for the case's own predicate (the slot draws the loans row, and the first power is the
     // governing one): 4 5 12 27 ...; 4 is the first (was r2s-indebted-metropolis-0)
     // RE-PICKED 2026-12-23 (81215189b0): the lowest indebted metropolis that holds the row's own rule: 0 -> 12
-    ['03831', 'r2s-indebted-metropolis-12', 'pressure', /a distinction that has not gone unnoticed/, /took the loans and is now repaying them/],
+    ['03831', 'r2s-indebted-metropolis-12', 'pressure', /people here have not forgotten that/, /took the loans and is now repaying them/],
     ['B17142', 'r2s-famine-town-1', 'pressure', /at least three powers/, /its strongest powers are each watching who holds/],
     ['B04491', 'r2r-city-37', 'pressure', /nor keep them fed/, /nor find them all work/],
     ['B01841', 'r2s-politically_fractured-metropolis-24', 'pressure', /all three powers/, /the only person every power here will still speak to/],
@@ -86,15 +86,15 @@ describe('B1 the narrative text rows read the town (TAIL-NARRATIVE batch 1)', ()
 
   /** [id, seed, where, still prints] — a true sibling of each cured shape */
   const KEEP = /** @type {Array<[string, string, 'pressure'|'history', RegExp]>} */ ([
-    ['00053', 'r2r-hamlet-37', 'history', /^"?Every plan made here now allows for the Siege happening again; nobody expects it/],
+    ['00053', 'r2r-hamlet-37', 'history', /^"?Nobody expected the Siege, so every plan made here now allows for another/],
     ['00014', 'r2r-town-14', 'history', /the local clergy and the civic authority/],
     ['20438', 'r2r-hamlet-10', 'pressure', /were built for quieter years than these/],
     // RE-PICKED 2026-12-23 (81215189b0): the lowest of the r2r families that holds exactly three powers and prints it: town-426 -> hamlet-72
     ['00338', 'r2r-hamlet-72', 'pressure', /^Three powers in /],
     ['00172', 'r2s-monster_pressure-hamlet-1', 'pressure', /^Three farmsteads have been abandoned/],
     ['01333', 'r2s-indebted-city-1', 'pressure', /still paints its civic buildings/],
-    ['00138', 'r2r-town-38', 'history', /made its name in trade, not war/],
-    ['11487', 'r2s-insurgency-hamlet-3', 'pressure', /sends to enforce either turn back or turn coat/],
+    ['00138', 'r2r-town-38', 'history', /made its name in trade, and people here would sooner talk about/],
+    ['11487', 'r2s-insurgency-hamlet-3', 'pressure', /sends to enforce them turn back or change sides/],
     ['20366', 'r2s-indebted-metropolis-1', 'pressure', /\(a warehouse here, a toll right there\)/],
   ]);
 
@@ -106,7 +106,7 @@ describe('B1 the narrative text rows read the town (TAIL-NARRATIVE batch 1)', ()
 
   it('the branches without a birth: one power in both slots, the powers counted, a quiet history beside no great event', () => {
     const indebted = PRESSURE_SENTENCES.indebted({ name: 'X', topFaction: 'Old Council', govFaction: 'New Council' });
-    expect(String(indebted[1])).toContain('The Old Council took the loans and the New Council is repaying them'); // NAMES-1 (CN1): the article
+    expect(String(indebted[1])).toContain('The Old Council took the loans, and people here have not forgotten that the New Council is repaying them'); // NAMES-1 (CN1): the article
     const fractured = (/** @type {number} */ n) => PRESSURE_SENTENCES.politically_fractured({ name: 'X', powerCount: n, topNPCName: 'A', topNPCRole: 'elder' });
     expect(String(fractured(3)[1])).toContain('Three powers in X are each waiting for one of the others to slip');
     expect(String(fractured(3)[2])).toContain('the only person all three powers will still speak to');
@@ -130,13 +130,13 @@ describe('B2 the Origin row\'s group agrees with the founder (TAIL-NARRATIVE FA)
    * table holds a founder that agrees, the FOUNDER now resolves (the drawn Origin row kept), else FA moves the row. */
   const CURED = /** @type {Array<[string, RegExp, RegExp, RegExp, RegExp | null]>} */ ([
     ['r2r-thorp-2', /^a healer who stopped/, /customs post/, /^a discharged soldier/, /customs post where trade roads crossed/],
-    ['r2r-town-9', /^merchants recognizing/, /frontier outpost/, /^a noble granted lands/, /frontier outpost/],
-    ['r2s-famine-town-3', /^religious authorities/, /toll collection point/, /^merchants recognizing/, /toll collection point/],
-    ['r2s-under_siege-village-2', /^refugees fleeing war/, /two rival mining operations/, /^a community of tradespeople/, /two rival mining operations/],
-    ['r2s-occupied-hamlet-0', /^a household that settled first/, /defensive stronghold/, /^a household that settled first/, /mining camp that became permanent/],
-    ['r2s-monster_pressure-metropolis-3', /^the slow accretion/, /defensive stronghold/, /^imperial decree/, /defensive stronghold/],
-    ['r2s-politically_fractured-thorp-2', /^a discharged soldier/, /herders gathered/, /^a discharged soldier/, null],
-    ['r2r-city-36', /^a merchant coalition/, /sacred grove/, /^a merchant coalition/, null],
+    ['r2r-town-9', /^merchants who saw before anyone else/, /frontier outpost/, /^a noble given land/, /frontier outpost/],
+    ['r2s-famine-town-3', /^religious authorities/, /place to collect tolls/, /^merchants who saw before anyone else/, /place to collect tolls/],
+    ['r2s-under_siege-village-2', /^refugees from war or persecution/, /two rival companies of miners/, /^a community of tradespeople/, /two rival companies of miners/],
+    ['r2s-occupied-hamlet-0', /^a household that settled here first/, /established as a stronghold/, /^a household that settled here first/, /mining camp that became permanent/],
+    ['r2s-monster_pressure-metropolis-3', /^three smaller settlements that slowly grew together/, /established as a stronghold/, /^imperial decree/, /established as a stronghold/],
+    ['r2s-politically_fractured-thorp-2', /^a discharged soldier/, /herders used to gather/, /^a discharged soldier/, null],
+    ['r2r-city-36', /^an alliance of merchants/, /sacred grove/, /^an alliance of merchants/, null],
   ]);
   it('the founder and the row that cannot both be never print together; the slot holds an agreeing pair or no row (every row)', () => {
     expectNoSeedFailures(collectSeedFailures(CURED, ([seed, refusedFounder, refusedRow, founder, now]) => {
@@ -148,8 +148,8 @@ describe('B2 the Origin row\'s group agrees with the founder (TAIL-NARRATIVE FA)
     }), 'the founder and the row that cannot both be never print together');
   });
   const KEEP = /** @type {Array<[string, RegExp, RegExp]>} */ ([
-    ['r2r-thorp-37', /^a pair of siblings/, /herders gathered/],
-    ['r2r-town-18', /^a noble granted lands/, /naval base/],
+    ['r2r-thorp-37', /^a pair of siblings/, /herders used to gather/],
+    ['r2r-town-18', /^a noble given land/, /naval base/],
     ['r2r-thorp-33', /^a single extended family/, /sacred grove/],
     ['r2r-village-50', /^escaped serfs/, /mining camp that became permanent/],
   ]);
@@ -177,10 +177,10 @@ describe('B3 the origin line says where the place stands and what the record hol
   /** [id, seed, must not print, what prints instead] */
   const CURED = /** @type {Array<[string, string, RegExp, RegExp]>} */ ([
     ['B20939', 'r2s-plague_onset-thorp-0', /most of what it owns arrived/, /its news has always come on somebody else's cart\.$/], // BAR2-PLACES (PL2, 2026-11-15): re-keyed by its text (no generations claimed),
-    ['09370', 'r2s-famine-city-3', /^Founded at a junction/, /^Built at a junction, and the oldest logic there is applies/],
+    ['09370', 'r2s-famine-city-3', /^Founded at a junction/, /^Built at a meeting of roads, and whoever holds it/],
     ['11941', 'r2r-metropolis-14', /^It exists because travellers/, /^It stands where the roads meet, on ground travellers stopped at long before anyone built here\.$/],
-    ['09398', 'r2s-famine-town-2', /for the shelter of its anchorage/, /^Built on the coast around the shelter of its anchorage, and the sea has set the terms/],
-    ['B20803', 'r2s-under_siege-metropolis-1', /The sea gives the settlement its living/, /the sea has set the terms of its living ever since\.$/],
+    ['09398', 'r2s-famine-town-2', /for the shelter of its anchorage/, /^Built on the coast around a sheltered anchorage, and it has lived by the sea/],
+    ['B20803', 'r2s-under_siege-metropolis-1', /The sea gives the settlement its living/, /it has lived by the sea ever since\.$/],
     ['B13256', 'r2s-under_siege-city-0', /Most of what it eats/, /; most of its trade has always gone by sea\.$/],
     ['15081', 'r2s-wartime-thorp-2', /gets by on/, /Nothing comes in from outside; it must make do with what it produces itself\.$/],
     ['15101', 'r2s-succession_void-thorp-1', /gets by on/, /every season it must make do with what it produces itself\.$/],
@@ -189,12 +189,12 @@ describe('B3 the origin line says where the place stands and what the record hol
     ['11943', 'r2s-under_siege-town-2', /gets by on/, /It must make do with what it has in store and what it produces itself\.$/],
     ['17926', 'r2s-under_siege-town-2', /does not quite feed it/, /^Set apart from the trade roads, on ground that does not fully feed it, and now cut off by a siege\./],
     ['22014', 'r2s-famine-village-3', /The shortfall is met through/, /For what it lacks it looks to carts from the country around it or the tracks in a good season\. Every season the terms/],
-    ['18781', 'r2r-town-54', /caravans that still come/, /Survival here rests on carriage by magic, the tracks in a good season, or the favour of a patron/],
-    ['deficit[1]', 'r2s-mass_migration-town-2', /The gap is closed through/, /To close the gap it turns to the tracks in a good season — at a price/],
-    ['22398', 'r2s-famine-hamlet-3', /on the reasoning that/, /before anyone built here; a road that old is not soon abandoned\.$/], // BAR2-PLACES (PL2, 2026-11-15): re-keyed by its text (no age in years),
+    ['18781', 'r2r-town-54', /caravans that still come/, /It depends on carriage by magic, the tracks in a good season, or the favour of a patron/],
+    ['deficit[1]', 'r2s-mass_migration-town-2', /The gap is closed through/, /For the rest it turns to the tracks in a good season\. The settlement pays dearly for it\./],
+    ['22398', 'r2s-famine-hamlet-3', /on the reasoning that/, /^Sited on a route that was already worn deep before anyone built here\.$/], // BAR2-PLACES (PL2, 2026-11-15): re-keyed by its text (no age in years),
     ['22397', 'r2s-under_siege-hamlet-2', /because the river was the only road/, /^Sited at the water's edge, where the river was the only road worth having/],
     ['22375', 'r2r-hamlet-28', /meant to trade by water/, /^Built on the shore; its trade has always gone by water\.$/],
-    ['22396', 'r2r-thorp-9', /The distance is why it was founded/, /^Set apart from the trade roads\. The distance has kept it small and whole\.$/],
+    ['22396', 'r2r-thorp-9', /The distance is why it was founded/, /^Set apart from the trade roads, which has kept it small\.$/],
   ]);
   it('the flagged origin line no longer prints, and the slot says what the record bears (every row)', () => {
     expectNoSeedFailures(collectSeedFailures(CURED, ([id, seed, gone, instead]) => {
@@ -207,14 +207,14 @@ describe('B3 the origin line says where the place stands and what the record hol
   const KEEP = /** @type {Array<[string, string, RegExp]>} */ ([
     // re-keyed by identity (BAR5-WORLD, 2026-11-16): the same row (ORIGIN_POOLS.road[2]) reworded to tell no founding (LAW 4:
     // the founding is the History's); the town and the pick unchanged
-    ['09400 struck: a place, not a cause', 'r2r-thorp-40', /^It stands roadside, where the day is measured in traffic/],
+    ['09400 struck: a place, not a cause', 'r2r-thorp-40', /^It stands beside the road\. Carts come and go all day/],
     ['22374 struck: trade on every road, no siege', 'r2s-famine-town-0', /^Built at a major crossroads, and trade comes in on every road\.$/],
-    ['port.coastal[1]', 'r2r-town-51', /^A seaport\. The tide sets the working day/],
+    ['port.coastal[1]', 'r2r-town-51', /^A seaport, where work in the harbour goes by the tide/],
     ['unsupplied[0] at an 8% gap', 'r2r-thorp-23', /^Isolated from major trade routes\. The settlement cannot fully feed itself, and no food comes in from outside: /],
-    ['the magic path the receipt holds', 'r2r-town-12', /through carriage by magic or the tracks in a good season — or not at all\.$/],
+    ['the magic path the receipt holds', 'r2r-town-12', /through carriage by magic or the tracks in a good season\. It is expensive, and sometimes it does not come\.$/],
     // the row's TITLE names the path by its key in settlementOriginProse.js (TAIL-CLOSE-TESTS-C): the old title quoted the
     // generator's phrase, which the drawn-anchor walker aligned against DS-GEN-3 by coincidence; the assertion is unchanged
-    ['the hinterland path (carts)', 'r2r-village-0', /through carts from the country around it or the tracks in a good season — or not at all\.$/],
+    ['the hinterland path (carts)', 'r2r-village-0', /through carts from the country around it or the tracks in a good season\. It is expensive, and sometimes it does not come\.$/],
   ]);
   it('the true sibling still prints where the record bears it out (every row)', () => {
     expectNoSeedFailures(collectSeedFailures(KEEP, ([id, seed, kept]) => {
@@ -234,7 +234,7 @@ describe('B3 (N9) the political flavour claims no legitimacy the record lacks (T
   beforeAll(async () => { await loadGenerationLawPayloads(); });
   /** [id, seed, must not print, what prints instead] */
   const CURED = /** @type {Array<[string, string, RegExp, RegExp]>} */ ([
-    ['B00042', 'r2r-town-57', /provisional quality/, /The current governing arrangements are a compromise nobody fully chose: shaped more by the Succession Crisis/],
+    ['B00042', 'r2r-town-57', /provisional quality/, /The current governing arrangements are a compromise nobody fully chose: left over from the Succession Crisis/],
     ['B00042', 'r2s-infiltrated-metropolis-1', /provisional quality/, /The current governing arrangements are a compromise nobody fully chose/],
     ['B00042', 'r2r-metropolis-34', /provisional quality|not whether they deserve it/, /The Land Dispute decided who holds power here, and every household still tells it the way its own side remembers it/],
     ['B00042', 'r2s-under_siege-town-52', /provisional quality|the powers are still arguing/, /The Interregnum decided who holds power here, and every household still tells it/],
@@ -249,7 +249,7 @@ describe('B3 (N9) the political flavour claims no legitimacy the record lacks (T
     }), 'the political flavour claims no legitimacy the record lacks');
   });
   const KEEP = /** @type {Array<[string, string, RegExp]>} */ ([
-    ['27424 struck: a Legitimacy Crisis', 'r2s-succession_void-town-3', /The offices here are filled and the seals are real, but people still ask in private/],
+    ['27424 struck: a Legitimacy Crisis', 'r2s-succession_void-town-3', /People still ask in private whether the .+ gave the present rulers any right to rule/],
     ['political_heavy[1]', 'r2r-metropolis-36', /People here still argue about the Succession Crisis, and every family still teaches its children/],
   ]);
   it('the true siblings still print (every row)', () => {
@@ -269,13 +269,13 @@ describe('B4 the new lines claim no fight and no need the record lacks (TAIL-NAR
   beforeAll(async () => { await loadGenerationLawPayloads(); });
   /** [seed, must not print, what prints instead] */
   const CURED = /** @type {Array<[string, RegExp, RegExp]>} */ ([
-    ['r2s-famine-town-1', /are fighting over/, /^Since the harvest failed, whoever holds the food in .+ holds the power, and its strongest powers are each watching who holds /],
+    ['r2s-famine-town-1', /are fighting over/, /^Since the harvest failed, everything in .+ turns on food, and its strongest powers are each watching who holds /],
     ['r2s-famine-metropolis-1', /are fighting over/, /^Since the fishing failed, .+ its strongest powers are each watching who holds /],
     ['r2s-famine-metropolis-2', /are fighting over/, /^Since the herds failed, .+ its strongest powers are each watching who holds /],
-    ['r2s-monster_pressure-village-3', /trading the harvest it needs/, /a mill kept turning for its buyers\) giving up its outlying ground for a perimeter the able-bodied can actually hold\.$/],
-    ['r2s-monster_pressure-village-1', /it needs for a perimeter/, /a mill standing idle\) giving up its outlying ground for a perimeter/],
-    ['r2s-monster_pressure-town-2', /it needs for a perimeter/, /giving up its outlying ground for a perimeter the watch can actually hold\.$/],
-    ['r2s-monster_pressure-metropolis-0', /it needs for a perimeter/, /giving up its outlying ground for a perimeter the garrison can actually hold\.$/],
+    ['r2s-monster_pressure-village-3', /trading the harvest it needs/, /given up its outlying ground \(fields left unworked, a mill kept turning for its buyers\) so that the able-bodied can hold what is left\.$/],
+    ['r2s-monster_pressure-village-1', /it needs for a perimeter/, /given up its outlying ground \(fields left unworked, a mill standing idle\) so that .+ can hold what is left/],
+    ['r2s-monster_pressure-town-2', /it needs for a perimeter/, /given up its outlying ground .+ so that the watch can hold what is left\.$/],
+    ['r2s-monster_pressure-metropolis-0', /it needs for a perimeter/, /given up its outlying ground .+ so that the garrison can hold what is left\.$/],
   ]);
   it('the flagged line no longer prints, and the slot says what the record bears (every row)', () => {
     expectNoSeedFailures(collectSeedFailures(CURED, ([seed, gone, instead]) => {
@@ -285,7 +285,7 @@ describe('B4 the new lines claim no fight and no need the record lacks (TAIL-NAR
     }), 'the new lines claim no fight and no need');
   });
   const KEEP = /** @type {Array<[string, RegExp]>} */ ([
-    ['r2r-thorp-17@law2', /^Since the hunt failed, food is power in .+, and every household is watching what the others eat\.$/],
+    ['r2r-thorp-17@law2', /^Since the hunt failed, food is all that counts in .+, and every household is watching what the others eat\.$/],
     ['r2s-monster_pressure-city-3', /outlying farms are being hit one after another/],
   ]);
   it('the true siblings still print (every row)', () => {
@@ -317,7 +317,7 @@ describe('B5 the founding notes, the arrival lines and the secrets name only wha
     ['03015', 'r2s-politically_fractured-thorp-3', 'note', /shared purpose held the founders/, /^Every power here tells the settlement's story its own way/], // re-keyed by identity (TAIL-NARRATIVE-5: the style law's word)
     ['pf[1]', 'r2r-hamlet-45', 'note', /pulled together in one direction/, /^Its people work as hard as they ever did/],
     ['21980', 'r2s-recently_betrayed-thorp-1', 'note', /few families who trusted/, /^The settlement runs on trust between its households/],
-    ['22973', 'r2r-thorp-51', 'note', /promise between a few families/, /^Life here rests on promises kept between neighbours/],
+    ['22973', 'r2r-thorp-51', 'note', /promise between a few families/, /^Someone inside has just broken a promise, and neighbours here live by their promises/],
     ['rb[2]', 'r2s-recently_betrayed-thorp-2', 'note', /survived by trusting/, /^People here trusted each other without thinking about it/],
     ['09482', 'r2s-slave_revolt-thorp-2', 'note', /From its first season/, /^For years this place has run on enslaved hands/],
     ['sr[0]', 'r2s-slave_revolt-thorp-1', 'note', /was built by slaves/, /^The settlement ran on slaves/],
@@ -326,24 +326,24 @@ describe('B5 the founding notes, the arrival lines and the secrets name only wha
     ['war[0]', 'r2r-thorp-56', 'note', /founded for trade and quiet growth/, /^The settlement grew up in quieter years/],
     ['war[1]', 'r2r-hamlet-5', 'note', /chosen for peace/, /the bill grows every season\.$/],
     ['22064', 'r2s-under_siege-thorp-2', 'note', /chosen for trade, water/, /^Whatever the site was chosen for matters little/],
-    ['siege[0]', 'r2r-thorp-58', 'note', /chose this place for its trade/, /^Whatever the settlement was built for, it is under siege now/],
+    ['siege[0]', 'r2r-thorp-58', 'note', /chose this place for its trade/, /^The settlement is under siege, and nothing else matters/],
     ['21761', 'r2s-plague_onset-village-1', 'note', /roads and river/, /the sickness found its way here all the same\.$/],
     ['plague[0]', 'r2r-village-50', 'note', /its roads and water/, /^The sickness came in the way everything else here comes in/],
-    ['plague[2]', 'r2s-plague_onset-thorp-1', 'note', /picked so trade could reach/, /^The sickness reached it as easily as news does/],
+    ['plague[2]', 'r2s-plague_onset-thorp-1', 'note', /picked so trade could reach/, /^Before anyone could shut a door, the sickness had reached the settlement/],
     ['01626', 'r2s-occupied-thorp-1', 'arrival', /street signs/, /notices are posted in two languages now/],
     ['18689', 'r2s-occupied-hamlet-0', 'arrival', /where the roads meet/, /stand about in the middle of/],
-    ['01080', 'r2s-wartime-village-3', 'arrival', /prosperous in a way|the warehouses are full/, /is busy in a way that feels wrong for a place this poor\. The forge fires burn past dark/], // re-keyed by identity (TAIL-NARRATIVE-5, N18 (1)): a struggling town takes the twin
+    ['01080', 'r2s-wartime-village-3', 'arrival', /prosperous in a way|the warehouses are full/, /^"?The forge fires in .+ burn past dark, but the place is as poor as ever/], // re-keyed by identity (TAIL-NARRATIVE-5, N18 (1)): a struggling town takes the twin
     ['00340', 'r2s-religious_conversion-village-3', 'arrival', /in different quarters/, /forming at opposite ends of the settlement/],
     // RE-KEYED BY IDENTITY 2026-11-20 (L2, the chair's word of 15:35; the arrival pools APPENDED, so the draw moved): r2r-thorp-35 -> r2r-hamlet-74, a census town whose river scene
     // prints the bank line
-    ['B21058', 'r2r-hamlet-74', 'arrival', /working waterfront/, /the particular mud of a bank that people use every day/],
+    ['B21058', 'r2r-hamlet-74', 'arrival', /crowd behind the waterfront/, /the mud of a bank that people use every day/],
     // RE-KEYED BY IDENTITY 2026-11-20 (L2, the chair's word of 15:35; the arrival pools APPENDED, so the draw moved): r2r-thorp-14 -> r2r-thorp-4, a thorp (a small place, no street)
     // whose ordinary scene prints the road's reword
-    ['21748', 'r2r-thorp-4', 'arrival', /becomes a street/, /becomes part of the settlement at a point/],
+    ['21748', 'r2r-thorp-4', 'arrival', /becomes a street/, /so gradually that you can't say where the settlement begins/],
     ['01529', 'r2s-slave_revolt-thorp-0', 'arrival', /field gangs/, /field hands work without overseers today/],
     ['17390', 'r2s-insurgency-hamlet-2', 'secrets', /Ordered a crackdown/, /Named people who had nothing to do with the insurgency as its ringleaders/],
     ['17123', 'r2r-thorp-10', 'secrets', /patrol schedules|hit patrols/, /selling information about who travels the roads and when/],
-    ['22818', 'r2s-monster_pressure-thorp-3', 'secrets', /sent a patrol/, /They sent a party into that territory/],
+    ['22818', 'r2s-monster_pressure-thorp-3', 'secrets', /sent a patrol/, /Sent out the band that provoked the attacks/],
     ['17102', 'r2s-succession_void-hamlet-3', 'secrets', /archive/, /removing records that would complicate the succession/],
     ['17522', 'r2r-thorp-17', 'secrets', /grain reserves|at peak price/, /Sold off the settlement's emergency stores/],
     ['22572', 'r2s-under_siege-thorp-3', 'secrets', /family left last week|loading the cart/, /Their family is packed and waiting for the first gap in the lines/],
@@ -384,13 +384,13 @@ describe('B6 the founder agrees with the Origin row in place and purpose (TAIL-N
   beforeAll(async () => { await loadGenerationLawPayloads(); });
   /** [seed, the founder that cannot be, the founder now, the Origin row now] */
   const CURED = /** @type {Array<[string, RegExp, RegExp, RegExp]>} */ ([
-    ['r2s-famine-metropolis-3', /this crossroads/, /^the slow accretion/, /important river ford/], // the worklist's 09374 town, under a famine
-    ['r2r-metropolis-11', /this crossroads/, /^the slow accretion/, /riverside mill settlement/], // the smallest it reached (16,770)
-    ['r2r-metropolis-13', /this crossroads/, /^the slow accretion/, /natural harbour that fish seemed to prefer/], // the largest (328,486)
-    ['r2s-wartime-metropolis-1', /this crossroads/, /^the slow accretion/, /ferry crossing that became the first bridge/],
-    ['r2s-under_siege-metropolis-0', /this crossroads/, /^a great trade house/, /exploit rich mineral deposits/], // re-keyed by identity (TAIL-NARRATIVE-5, N18 (5)): the accretion was not founded at a stroke; the tier's next founder
-    ['r2r-hamlet-4', /^a small religious community/, /^three or four families/, /exploit the natural harbour/],
-    ['r2r-town-52', /^religious authorities/, /^a noble granted lands/, /naval base protecting the coast/],
+    ['r2s-famine-metropolis-3', /this crossroads/, /^three smaller settlements that slowly grew together/, /important river ford/], // the worklist's 09374 town, under a famine
+    ['r2r-metropolis-11', /this crossroads/, /^three smaller settlements that slowly grew together/, /riverside mill settlement/], // the smallest it reached (16,770)
+    ['r2r-metropolis-13', /this crossroads/, /^three smaller settlements that slowly grew together/, /natural harbour that fish seemed to prefer/], // the largest (328,486)
+    ['r2s-wartime-metropolis-1', /this crossroads/, /^three smaller settlements that slowly grew together/, /ferry crossing, where the first bridge was built/],
+    ['r2s-under_siege-metropolis-0', /this crossroads/, /^a great trade house/, /work the rich mineral deposits here/], // re-keyed by identity (TAIL-NARRATIVE-5, N18 (5)): the accretion was not founded at a stroke; the tier's next founder
+    ['r2r-hamlet-4', /^a small religious community/, /^three or four families/, /for the sake of its natural harbour/],
+    ['r2r-town-52', /^religious authorities/, /^a noble given land/, /naval base protecting the coast/],
     ['r2r-city-20', /^a military command/, /^a military command/, /strategic mountain pass/], // no city founder agrees with the mine: FA moves the row
     ['r2s-plague_onset-city-108', /^a military command/, /^a military command/, /strategic mountain pass/],
     ['r2s-monster_pressure-city-3', /^a military command/, /^royal decree/, /riverside mill settlement/],
@@ -407,11 +407,11 @@ describe('B6 the founder agrees with the Origin row in place and purpose (TAIL-N
     }), 'the founder and the Origin row agree');
   });
   it('the pair read tonight (escaped serfs beside a coastal trading port) is refused by the table', () => {
-    expect(founderAgrees('was founded as a coastal trading port', 'escaped serfs seeking a place beyond the reach of their former masters')).toBe(false);
-    expect(founderAgrees('was founded as a coastal trading port', 'a group of settlers seeking new opportunities')).toBe(true);
+    expect(founderAgrees('was founded as a coastal trading port', "escaped serfs who wanted to be out of their masters' reach")).toBe(false);
+    expect(founderAgrees('was founded as a coastal trading port', 'a group of settlers looking for a better living')).toBe(true);
   });
   const KEEP = /** @type {Array<[string, RegExp, RegExp]>} */ ([
-    ['r2s-religious_conversion-metropolis-0', /this crossroads/, /intersection of two major trade routes/],
+    ['r2s-religious_conversion-metropolis-0', /this crossroads/, /where two major trade routes cross/],
     ['r2s-occupied-metropolis-2', /this crossroads/, /market metropolis where merchants could meet/],
     ['r2r-village-50', /^escaped serfs/, /mining camp that became permanent/],
   ]);
@@ -441,15 +441,15 @@ describe('B7 the notes, the wartime arrival and the accretion read the founding 
     ['occ[0]', 'r2s-occupied-city-0', 'note', /The founders governed themselves/, /^The settlement's own rulers used to give the orders/], // royal decree
     ['occ[2]', 'r2s-occupied-metropolis-0', 'note', /The founders assumed/, /always made its own decisions, or believed it did/], // imperial decree
     ['inf[0]', 'r2s-infiltrated-town-0', 'note', /The founders all knew each other/, /^The settlement has always trusted familiar faces/], // a merchant consortium
-    ['inf[2]', 'r2s-infiltrated-city-1', 'note', /founding families could name/, /^The settlement still believes it knows who lives inside its walls/], // a merchant coalition
+    ['inf[2]', 'r2s-infiltrated-city-1', 'note', /founding families could name/, /^Someone who does not belong goes unnoticed, because the settlement still believes it knows/], // a merchant coalition
     ['mm[0]', 'r2s-mass_migration-metropolis-1', 'note', /few families who knew each other/, /^The settlement was never built for this many/], // imperial decree
     ['mm[1]', 'r2r-city-3', 'note', /families that founded it/, /laid out for the people it used to hold/], // a military command
-    ['mm[2]', 'r2s-mass_migration-city-1', 'note', /The founders knew every name/, /^The settlement once knew the faces inside its walls/], // royal decree
+    ['mm[2]', 'r2s-mass_migration-city-1', 'note', /The founders knew every name/, /^So many newcomers have arrived so fast that the settlement has lost track of the faces/], // royal decree
     ['fam[0]', 'r2s-famine-village-1', 'note', /settlers chose this land/, /^This place has fed its people well enough in other years/], // a noble's grant
-    ['fam[1]', 'r2s-famine-town-2', 'note', /fed the founders/, /^Whatever fed the settlement in other years has failed it/], // a coastal trading port
+    ['fam[1]', 'r2s-famine-town-2', 'note', /fed the founders/, /^What usually feeds the settlement has failed this year/], // a coastal trading port
     ['fam[2]', 'r2s-famine-hamlet-2', 'note', /drew the first families/, /^The country around the settlement looks the same as ever/], // a coastal trading port
     ['siege[2]', 'r2s-under_siege-city-3', 'note', /The founders built walls/, /^These walls were built in case they were ever needed/], // royal decree
-    ['war-desc', 'r2s-wartime-village-3', 'arrival', /the coin is moving/, /busy in a way that feels wrong for a place this poor/], // struggling
+    ['war-desc', 'r2s-wartime-village-3', 'arrival', /the coin is moving/, /burn past dark, but the place is as poor as ever/], // struggling
   ]);
   it('the flagged line no longer prints, and the slot says what the record bears (every row)', () => {
     expectNoSeedFailures(collectSeedFailures(CURED, ([id, seed, where, gone, instead]) => {
@@ -464,23 +464,23 @@ describe('B7 the notes, the wartime arrival and the accretion read the founding 
     ['r2r-metropolis-10', /^grew from a fishing village into a maritime hub/], // drew the coastal trading port; no metropolis founder agrees here, so FA moves the row
     ['r2s-occupied-metropolis-3', /market metropolis where merchants could meet/],
     ['r2r-metropolis-12', /waystation for travellers/], ['r2r-metropolis-46', /local stone cuts cleanly/],
-    ['r2r-metropolis-52', /exploit the natural harbour/], ['r2s-famine-metropolis-2', /river became navigable/],
+    ['r2r-metropolis-52', /for the sake of its natural harbour/], ['r2s-famine-metropolis-2', /river became navigable/],
   ]);
   it('the accretion never stands beside a row founded at a stroke; the founder or the row resolves and the pair agrees (every row)', () => {
     expectNoSeedFailures(collectSeedFailures(STROKE, ([seed, row]) => {
       const f = born(seed).history?.founding || {};
       expect(String(f.reason), `${seed}: the Origin row now`).toMatch(row);
       // anchored: the line above asserts this same reason prints the Origin row now
-      if (/slow accretion/.test(String(f.foundedBy))) expect(String(f.reason), `${seed}: the accretion beside a row at a stroke`).not.toMatch(/^(was founded|was established)/);
+      if (/three smaller settlements that slowly grew together/.test(String(f.foundedBy))) expect(String(f.reason), `${seed}: the accretion beside a row at a stroke`).not.toMatch(/^(was founded|was established)/);
       expect(founderAgrees(f.reason ?? null, String(f.foundedBy)), `${seed}: the pair agrees`).toBe(true);
     }), 'the accretion beside no row founded at a stroke');
   });
   /** [seed, where, a true sibling that must still print] */
   const KEEP = /** @type {Array<[string, 'note'|'arrival'|'founder', RegExp]>} */ ([
-    ['r2s-wartime-metropolis-1', 'arrival', /is busy in a way that feels wrong\. The forge fires burn past dark, the coin is moving/], // prosperous
-    ['r2r-metropolis-11', 'founder', /^the slow accretion/], // beside "began as a riverside mill settlement"
-    ['r2r-metropolis-44', 'founder', /^the slow accretion/], // beside "grew from a logging camp"
-    ['r2s-famine-metropolis-1', 'founder', /^the slow accretion/], // beside "started as a seasonal camp"
+    ['r2s-wartime-metropolis-1', 'arrival', /^"?The forge fires in .+ burn past dark and the coin is moving/], // prosperous
+    ['r2r-metropolis-11', 'founder', /^three smaller settlements that slowly grew together/], // beside "began as a riverside mill settlement"
+    ['r2r-metropolis-44', 'founder', /^three smaller settlements that slowly grew together/], // beside "grew from a logging camp"
+    ['r2s-famine-metropolis-1', 'founder', /^three smaller settlements that slowly grew together/], // beside "started as a seasonal camp"
   ]);
   it('the true siblings still print (every row)', () => {
     expectNoSeedFailures(collectSeedFailures(KEEP, ([seed, where, kept]) => {

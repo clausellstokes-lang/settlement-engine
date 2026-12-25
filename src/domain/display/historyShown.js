@@ -16,6 +16,7 @@
  */
 import { HISTORICAL_EVENTS_DATA } from '../../data/historyData.js';
 import { HISTORY_DESC_VARIANTS, SMALL_PLACE_CRIME_WAVE } from '../../data/historyDescVariants.js';
+import { historyDescsBefore } from '../../data/historyDescBefore.js';
 import { eventIdFor } from '../dossier/entityLinks.js';
 import { isEdited } from '../userEdits.js'; import { asThePoolsSpell } from './poolSpelling.js';
 
@@ -81,6 +82,31 @@ export const EVENT_TOLD_AS_PAST = Object.freeze({
     'The last strong leader had died or left, and nobody had yet managed to take their place',
 });
 
+/**
+ * Those sentences as they stood before the wording pass of 2026-12-25, each with the key above that says it now: a settlement saved before
+ * holds the old one. For the lookup alone; what is printed is always the table's. @type {Readonly<Record<string, string>>}
+ */
+export const EVENT_SAID_BEFORE = Object.freeze({
+  "A widening gulf between the well-off and the working poor breeds lasting resentment":
+    "Rich and poor have grown further apart here, and the poor resent it",
+  "The merchant class prospers while common labourers fall behind, and the bitterness spreads":
+    "Common labourers are bitter that the merchants prosper while they fall behind",
+  "Established custom and new thinking pull the generations into open conflict":
+    "Old and young are quarrelling openly about how things should be done",
+  "The old defend tradition while the young press for change, and the two will not meet":
+    "The old want things left as they are, the young want changes, and neither side will listen",
+  "Evidence of official corruption has surfaced but powerful figures resist investigation":
+    "Powerful people are resisting an inquiry into officials whose corruption has come to light",
+  "Proof of official graft has come to light, and the implicated are blocking any inquiry":
+    "There is proof that officials took bribes, and the ones named are blocking any inquiry",
+  "A land claim from an old charter contradicts current occupation, with both sides legally plausible":
+    "One side claims land here under an old charter, the other side lives on it, and both have a case",
+  "A forgotten charter and the present occupation contradict each other, each side with law on its side":
+    "The people who hold the land now are not the ones a forgotten charter names, and each side has some law to point to",
+  "The last strong leader died or left, and no one has yet consolidated their position":
+    "The last strong leader died or left, and nobody has yet managed to take their place",
+});
+
 /** The one kind whose own words for the present say "recently", which an old event makes untrue. */
 export const FRICTION_TODAY = 'Newcomers and long-settled residents dislike each other, though it has not come to blows';
 
@@ -99,7 +125,7 @@ function kindOf(type) {
     HISTORICAL_EVENTS_DATA.find((e) => e.type === type));
   const live = type === 'population_friction' ? FRICTION_TODAY : template?.byMemory?.unanchored?.description;
   const variants = /** @type {Readonly<Record<string, readonly string[]>>} */ (HISTORY_DESC_VARIANTS)[type] || [];
-  const kind = template && live ? { live, past: [template.description, ...variants, ...(type === 'crime_wave' ? [SMALL_PLACE_CRIME_WAVE] : [])].map((line) => {
+  const kind = template && live ? { live, past: [template.description, ...variants, ...(type === 'crime_wave' ? [SMALL_PLACE_CRIME_WAVE] : []), ...historyDescsBefore(type)].map((line) => {
     /** @type {string[]} */
     const slots = [];
     const source = line.split(/(\{\w+\})/).map((part) => {
@@ -154,7 +180,7 @@ function mapped(rows, each) {
 function eventShown(event) {
   const row = turned(event, (line, key) => {
     const said = spelled(line);
-    return key === 'description' ? EVENT_TOLD_AS_PAST[said] || said : said;
+    return key === 'description' ? EVENT_TOLD_AS_PAST[EVENT_SAID_BEFORE[said] || said] || said : said;
   }, (key) => isEdited(/** @type {never} */ (event), key));
   return row.name === event.name ? row : { ...row, id: eventIdFor(/** @type {never} */ (event)) };
 }

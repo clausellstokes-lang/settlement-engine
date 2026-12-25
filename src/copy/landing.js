@@ -26,6 +26,16 @@
  */
 
 export const landing = {
+  // The last line of every paper but the last, naming the paper that follows by its own label (home/ScrollCue.jsx; the owner,
+  // 2026-12-25). It brings back a cue the strict pass had left out. A phone's page ends with the opening picture, so it has none.
+  scrollCue: {
+    forge: 'Scroll down to see Forge',
+    voice: 'Scroll down to see Narrate',
+    realm: 'Scroll down to see the Realm',
+    commons: 'Scroll down to see the Gallery',
+    closer: 'Scroll down to set out',
+  },
+
   // ── Hero ──────────────────────────────────────────────────────────────────
   // Owner amendment: the spec's eyebrow ("A SIMULATOR FOR DUNGEON MASTERS") is
   // removed entirely — no replacement — so the category framing doesn't exclude
@@ -40,7 +50,7 @@ export const landing = {
     // MECHANISM. "The town answers for it" is the thing the four stops below
     // actually demonstrate, in order, about one town: Cnocby.
     // The strict pass, unit A (the chair's ruled lines 2 to 6): the sub says what each settlement comes with; the
-    // second button ("Sign in", which the header offers), the pointer to prices and the cue to scroll are gone.
+    // second button ("Sign in", which the header offers) and the pointer to prices are gone.
     sub:       'Each comes with its economy, its people and the quarrel it is having this week.',
     cta:       'Forge your first settlement',
     // Signed in, the button says where it goes (the owner's words of 2026-12-21: "For signed in accounts the landing
@@ -70,7 +80,7 @@ export const landing = {
     // settlement") is DELETED rather than left unrendered — an unused copy key
     // is the rot this same act cured in `realm.whyTraceTag`. Forging is still
     // one click away from here: the hero CTA, the closer CTA, and the brief
-    // card's own "Forge this exact town". What replaces it is the narrative
+    // card's own "Visit Cnocby". What replaces it is the narrative
     // hand-off to the next stop, in the estate's caps-link idiom.
     // THE LIMIT, SAID BEFORE IT IS MET (ruled line 11): store/authSlice.js TIER_GATE.anon is a Town alone
     // (minTier and maxTier 'town') with no pre-forge options; a free account has every size and every option.
@@ -249,7 +259,7 @@ export const landing = {
   // Owner amendment W-L2/3: real published gallery settlements render here
   // (fetched on below-fold mount, ranked by the strongest signal gallery.js
   // actually tracks). Below three real rows the strip shows the three curated
-  // Founding Worlds instead — the Create page's own samples, forkable, real.
+  // Founding Worlds instead — the Create page's own samples, real.
   commons: {
     waypoint: 'The Gallery',
     // Owner amendment: was 'Towns other DMs have forged.' — softened to not
@@ -276,7 +286,7 @@ export const landing = {
     // three curated Founding Worlds the Create page already offers (real generations,
     // forkable, single-sourced from src/data/sampleSettlements.js). No slot is ever
     // filled with fiction, so no 'fork' chip copy is needed either — the fallback
-    // carries the Create page's real 'Fork this sample' button.
+    // carries the Create page's real "Visit" buttons.
   },
 
   // ── 06 · Set out (closer) ────────────────────────────────────────────────────

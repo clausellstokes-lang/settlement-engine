@@ -14,6 +14,7 @@
 import { useEffect, useState, useCallback, useRef } from 'react';
 import { fetchByMaker, BY_MAKER_PAGE } from '../../lib/galleryByMaker.js';
 import { setViewStateNotFound, setViewStateTitle } from '../../lib/seo.js';
+import useLibraryPlace from '../../hooks/useLibraryPlace.js';
 import { navigate, navigatePath } from '../../hooks/useRoute.js';
 import { useStore } from '../../store/index.js';
 import { t } from '../../copy/index.js';
@@ -120,6 +121,7 @@ function GalleryMakerContent({ routeMaker }) {
     return () => { setViewStateTitle('gallery', null); };
   }, [missing, name]);
 
+  useLibraryPlace(items.length > 0, true);
   const openDossier = useCallback((slug) => {
     if (slug) navigate('gallery', { params: { slug } });
   }, []);

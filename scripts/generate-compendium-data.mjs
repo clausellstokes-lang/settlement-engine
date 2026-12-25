@@ -178,11 +178,11 @@ const PRESSURE_GLOSSARY = {
 // from DISASTER_TYPE_BY_TERRAIN keys (the Calamity page pairs each land with its calamity); the build guard reds if a terrain lacks a reading.
 const TERRAIN_READINGS = {
   plains:    'Open, fertile land, the best for farming.',
-  hills:     'Stone, and sites easy to defend, with less land to farm.',
-  forest:    'Timber and game, and little open land to farm.',
+  hills:     'Sites easy to defend, with less land to farm.',
+  forest:    'Timber, and little open land to farm.',
   riverside: 'Mills, ferries, and cheap transport of heavy goods.',
   coastal:   'Fishing, ports, and trade by ship.',
-  mountain:  'Rich in ore and easy to defend, but short of farmland, so food is brought in.',
+  mountain:  'Timber, high pasture, and sites easy to defend. Farmland is short, so food is brought in.',
   desert:    'Dry land, with little farming and hard travel.',
 };
 
@@ -192,7 +192,7 @@ const CULTURE_VALUES = [
   ...CULTURE_PROFILE_KEYS.map((id) => ({ id, label: CULTURE_PROFILES[id].label })),
   { id: 'mixed', label: 'Mixed' },
 ];
-const CULTURE_NOTE = 'It gives a settlement its names and titles, its food and customs, and the goods it wants, and makes some institutions likelier. Mixed draws on several of them.';
+const CULTURE_NOTE = 'It gives a settlement its names and titles, its food and customs, and the goods it wants, and makes some institutions likelier. Mixed joins two of them, and makes no institution likelier.';
 
 // Preset copy (Wave E): the four quiet presets read identically ("lights no endgame
 // systems") with no basis to choose among them. A per-preset one-liner + the humanized
@@ -225,12 +225,12 @@ const THE_POWERS = [
   { label: 'Elders and Officials', reading: 'Elders, in a village or smaller: the heads of the old households. Officials, in a town or larger: those who keep its books, laws and streets. Either holds the seat where no other power does.' },
   { label: 'Merchants', reading: 'Those who own the trade.' },
   { label: 'Military', reading: 'The garrison, the guard, or another armed force.' },
-  { label: 'Nobility', reading: 'The families who own the land: the Manor in a village, the Gentry in a town.' },
+  { label: 'Nobility', reading: 'The families who own the land: the Manor in a village or smaller, the Gentry in a town.' },
   { label: 'The Occupiers', reading: 'A force from outside that holds the settlement, for as long as it does.' },
   { label: 'Organized Crime', reading: 'The gangs and the criminal houses.' },
   { label: 'Religion', reading: 'The temples and their clergy.' },
 ];
-const POWERS_NOTE = 'Nine powers can hold the seat. The strongest often does, but not always. Whoever held it before may keep it even when another has grown stronger, because people are used to them or still trust them. A crisis can raise a power of its own while it lasts, such as the Grain Holders in a famine.';
+const POWERS_NOTE = 'Nine powers can hold the seat. The strongest often does, but not always. Whoever held it before may keep it even when another has grown stronger, because people are used to them or still trust them. A crisis can raise a power of its own while it lasts, such as the Grain Holders in a famine. Such a power can press for the seat but never holds it, unless it is the Occupiers. If it wins, the power it leans on takes the seat, such as the Merchants for the Grain Holders.';
 const GOVERNANCE_LABELS = [
   { label: 'Anxious', reading: 'People fear the sickness more than they heed orders.' },
   { label: 'Critical', reading: 'Under siege.' },
@@ -244,7 +244,7 @@ const GOVERNANCE_LABELS = [
   { label: 'Stable', reading: 'Settled, with nothing pressing on it.' },
   { label: 'Strained', reading: 'In debt, or with many people arriving or leaving.' },
   { label: 'Suppressed', reading: 'Under occupation.' },
-  { label: 'Tense', reading: 'It holds, but something presses on it, such as a hostile neighbour, monsters, a war, or a quarrel over the creed.' },
+  { label: 'Tense', reading: 'It holds, but something presses on it, such as monsters, a war, a hostile neighbour, a quarrel over the creed, or doubt about who has the right to rule.' },
   { label: 'Unstable', reading: 'Crime is everywhere or in power, or an uprising is under way.' },
   { label: 'Volatile', reading: 'The succession is open.' },
   { label: 'Vulnerable', reading: 'Rich and poorly defended, or with its decisions shaped from outside.' },
@@ -293,8 +293,8 @@ const GOVERNING_POWERS = {
 };
 /** The two governments a crisis brings, each on the row of the one power it belongs to (R89), with when it stands. */
 const CRISIS_LINES = {
-  military: [{ name: 'War Council', when: 'During a siege or a war, unless a crown rules' }],
-  religion: [{ name: 'Quarantine Council', when: 'During a disease outbreak, unless a crown rules' }],
+  military: [{ name: 'War Council', when: 'During a siege or a war, unless it rules by a crown' }],
+  religion: [{ name: 'Quarantine Council', when: 'During a disease outbreak, unless it rules by a crown' }],
 };
 /** Each power's ways, each with its names and the sizes they stand at. */
 function governmentRows() {
@@ -588,7 +588,7 @@ export function buildCompendiumDataObject() {
       note: ARCHETYPES_LINE,
       entries: ARCHETYPES.map((a) => ({ name: a.name, desc: a.desc })),
     },
-    priorityTurns: { note: PRIORITY_TURNS_LINE, entries: PRIORITY_TURNS.map((a) => ({ name: a.name, desc: a.desc })) },
+    priorityTurns: { note: PRIORITY_TURNS_LINE, entries: PRIORITY_TURNS.map((a) => ({ name: a.name, desc: a.desc, ...(a.address ? { address: a.address } : {}) })) },
 
     relationships: {
       count: REL_TYPES.length,

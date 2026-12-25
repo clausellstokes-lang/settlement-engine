@@ -173,7 +173,7 @@ export function HistoryEventCard({evt, h}) {
 // RECENT EVENTS ARE THE CHRONICLE'S (chair ruling H5, 2026-10-30): the slice this tab
 // re-styled was the Chronicle feed's first eight rows, so it is cut and the Chronicle tab
 // is the feed's one home. The router may still pass `recentEvents`; nothing reads it.
-export function HistoryTab({settlement:r, narrativeNote, onReroll, publicDossier = false, playerView = false}) {
+export function HistoryTab({settlement:r, narrativeNote, onReroll, rerollRests = false, publicDossier = false, playerView = false}) {
   const stands = useFieldStands();
   // DS-GEN-9 (who this town is, and the one event it is still explained by), DS-GEN-14
   // (founded once, grown since) and DS-GEN-16 (what the record still carries forward).
@@ -205,7 +205,7 @@ export function HistoryTab({settlement:r, narrativeNote, onReroll, publicDossier
     {label:'Founded by', key:'foundedBy'},
     {label:'Early trial',key:'initialChallenge'},
     {label:'How it survived',key:'overcoming'},
-  ].map(f=>({...f, value:f.key==='reason'?foundingOriginShown(r, founding[f.key]):founding[f.key]})).filter(f=>f.value && stands(FOUNDING, [f.key]))
+  ].map(f=>({...f, value:(founding[f.key] && writtenFor(founding, f.key)) || (f.key==='reason'?foundingOriginShown(r, founding[f.key]):founding[f.key])})).filter(f=>f.value && stands(FOUNDING, [f.key]))
     .map(({label,key,value})=>({label, value:<FieldWords part={FOUNDING} field={[key]}><HistoryMentions text={value}/></FieldWords>})) : [];
 
   return (
@@ -216,9 +216,9 @@ export function HistoryTab({settlement:r, narrativeNote, onReroll, publicDossier
           2026-09-17, "remove the other padlocks"); the Reroll it wrapped stays, for a viewer who may roll. */}
       <SheetHead name={Number(age) === 0 ? 'Newly founded' : `${age} ${Number(age) === 1 ? 'year' : 'years'} old`}
         lines={historicalCharacter&&(stands(HISTORY_CHARACTER, ['historicalCharacter'])
-          ? <p className="lk-head__line lk-i lk-history-character ek-part">{'\u201C'}<FieldWords part={HISTORY_CHARACTER} field={['historicalCharacter']}><HistoryMentions text={withStop(historicalCharacter)}/></FieldWords>{'\u201D'}<PartMarks {...CHARACTER_MARKS} /></p>
+          ? <p className="lk-head__line lk-i lk-history-character ek-part">{'\u201C'}<FieldWords part={HISTORY_CHARACTER} field={['historicalCharacter']}><HistoryMentions text={writtenFor(h, 'historicalCharacter') ?? withStop(historicalCharacter)}/></FieldWords>{'\u201D'}<PartMarks {...CHARACTER_MARKS} /></p>
           : <TakenOut heading="Character" {...CHARACTER_MARKS} />)}
-        controls={onReroll && <DieMark label="Regenerate history" onPress={onReroll} />} />
+        controls={onReroll && <DieMark label="Regenerate history" onPress={onReroll} disabled={rerollRests} />} />
 
       {/* ── CURRENT TENSIONS (most DM-relevant: first) */}
       {currentTensions.length>0&&<SectionFold id="history-tensions" head={`Current Tensions (${currentTensions.length})`}>
@@ -228,7 +228,7 @@ export function HistoryTab({settlement:r, narrativeNote, onReroll, publicDossier
       {/* ── FOUNDING */}
       {founding&&(!publicDossier||textEyeStands(r, FOUNDING_EYE))&&<SectionFold id="history-founding" head={<>{headIn('Founding', DEVICE_CHOICES.headCase)}<PartMarks address={FOUNDING} label="Founding" spoken="the founding" eyeAddress={FOUNDING_EYE} eyeSpoken="the founding" quill /></>}>
         {foundingRows.length>0&&<FieldList rows={foundingRows} />}
-        {founding.stressNote&&stands(FOUNDING, ['stressNote'])&&<p className="lk-i lk-history-prose"><FieldWords part={FOUNDING} field={['stressNote']}>{founding.stressNote}</FieldWords></p>}
+        {founding.stressNote&&stands(FOUNDING, ['stressNote'])&&<p className="lk-i lk-history-prose"><FieldWords part={FOUNDING} field={['stressNote']}>{writtenFor(founding, 'stressNote') ?? founding.stressNote}</FieldWords></p>}
         {/* ── DS-GEN-14 (history.founded): the one sentence of texture, coupled to the founding facts it explains
             (chair ruling H3), UNDER them (the block law, X-16: prose never above the fact it explains). */}
         {foundedLine&&<HistoryProse lines={[foundedLine]} settlementName={r.name} tier={r.tier}/>}
@@ -263,3 +263,4 @@ import { withHistoryShown } from '../../../domain/display/historyShown.js'; // t
 import { withStop } from '../../../domain/display/townText.js'; // row 495: the saying ends in its stop; at the end of the file, so no cited line moves
 import { townPrinted } from '../../../domain/display/townPrinted.js'; // the mark turns as it is printed; at the end of the file, so no cited line moves
 import { thorpePrinted } from '../../../domain/display/thorpePrinted.js'; // row 1463: the smallest size's word as printed
+import { writtenFor } from '../../../domain/display/writtenWords.js'; // SAMPLE WORDS: a text written for a field stands where the page prints that field

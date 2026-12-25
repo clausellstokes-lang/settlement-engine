@@ -32,7 +32,7 @@
         },
         {
           "lineId": "checkInstCompat.landmarks[0][1]",
-          "text": "A cathedral dominates the skyline. Larger than anything else in the settlement, which may say something about what matters here.",
+          "text": "A cathedral stands over the settlement, larger than anything else in it.",
           "needs": [],
           "excludes": [],
           "crisis": null,
@@ -62,7 +62,7 @@
       "lines": [
         {
           "lineId": "checkInstCompat.landmarks[1][0]",
-          "text": "A stone cathedral anchors the high ground.",
+          "text": "A stone cathedral stands on the high ground.",
           "needs": [],
           "excludes": [],
           "crisis": null,
@@ -100,7 +100,7 @@
       "lines": [
         {
           "lineId": "checkInstCompat.landmarks[2][0]",
-          "text": "The walls are serious. High stone, maintained, with watchtowers spaced to cover every angle.",
+          "text": "The stone walls are high and well kept, with watchtowers spaced to cover every angle.",
           "needs": [
             "walls"
           ],
@@ -185,7 +185,7 @@
       "lines": [
         {
           "lineId": "checkInstCompat.landmarks[4][0]",
-          "text": "A tower rises above the roofline in a way that isn't architectural. It was added later, and whoever added it wasn't interested in fitting in.",
+          "text": "A tower rises above the roofs. It was added later and matches nothing around it.",
           "needs": [],
           "excludes": [],
           "crisis": null,
@@ -221,7 +221,7 @@
       "lines": [
         {
           "lineId": "checkInstCompat.landmarks[5][0]",
-          "text": "The harbour cranes are visible from the road: tall, necessary, industrial.",
+          "text": "The tall harbour cranes are visible from the road.",
           "needs": [
             "navigable"
           ],
@@ -261,7 +261,7 @@
       "lines": [
         {
           "lineId": "checkInstCompat.landmarks[6][0]",
-          "text": "The palace complex sits on the highest point of the settlement and does not look apologetic about it.",
+          "text": "The palace complex sits on the highest point of the settlement.",
           "needs": [],
           "excludes": [],
           "crisis": null,
@@ -312,7 +312,7 @@
         },
         {
           "lineId": "checkInstCompat.landmarks[7][1]",
-          "text": "A complex of old stone buildings (the university) anchors the northern quarter.",
+          "text": "The old stone buildings in the northern quarter are the university.",
           "needs": [],
           "excludes": [],
           "crisis": null,

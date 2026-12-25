@@ -4,7 +4,7 @@
  * typed exactly as it stands finds at least one thing by that field's own rule).
  *  (L) the Library's three faces: "Search your 4 settlements, e.g. Ashford" (the count as printed, then the first row's name), the people-and-powers face,
  *      and with none saved "Search your Library" with no example;
- *  (D) the Forge page's Designer field: its words as they were, then ", e.g. blacksmith" (its spoken name unchanged);
+ *  (D) the Forge page's Builder mode field: its words as they were, then ", e.g. blacksmith" (its spoken name unchanged);
  *  (P) the command palette: its words as they were, then ", e.g. Gallery" (the spoken name unchanged);
  *  (R) the Realm's field ("Search this realm, e.g. Ashford"), the map's palette ("Search settlements, e.g. <first card>"), the Make changes pickers
  *      (actions, institutions, stressors) and the custom content pickers (by bucket);
@@ -77,7 +77,7 @@ describe('(L) the Library\'s search', () => {
   });
 });
 
-describe('(D) the Designer\'s one search', () => {
+describe('(D) Builder mode\'s one search', () => {
   it('prints its words as they were and then ", e.g. blacksmith"; its spoken name stays the words it had', () => {
     const { container } = render(<StripSearch search="" setSearch={() => {}} placeholder="Search this section" example={DESIGNER_SEARCH_EXAMPLE} />);
     const input = container.querySelector('input');

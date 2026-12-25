@@ -123,6 +123,8 @@ test('older words beside the record open the line; they stay until the line is c
   await waitFor(() => expect(steps()).toHaveLength(2), { timeout: 60_000 });
   await waitFor(() => expect(page.line().disabled).toBe(false));
   expect(page.line().value).toBe(curly(person.activeConstraint));
+  // the card prints the older words until Save, so the record's own line taken back up is a change, and told (WHAT CHANGES, 2026-12-25)
+  await waitFor(() => expect(page.container.querySelector('[data-town-cards="changed"]')?.textContent).toMatch(new RegExp(`${person.name}: .*Constraint`)));
   watch.wordsFail = true;
   page.save();
   await waitFor(() => expect(page.container.querySelector('[data-town-save-fault]')).toBeTruthy(), { timeout: 30_000 });

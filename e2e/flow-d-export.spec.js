@@ -42,7 +42,9 @@
 import { test, expect } from '@playwright/test';
 import { waitForDossier } from './support/dossierHead.js';
 import fs from 'node:fs';
+import { showExportLine } from './support/exportLine.js';
 import { purchasesOpen } from '../src/lib/launchGate.js';
+import { standsOnCreate } from './support/savedOnCreate.js';
 
 // RE-AIMED TO THE SWITCH (CURES BROWSER 3), as e2e/box-action-lines.spec.js reads it: on a maker's page what cannot be used yet is
 // hidden, not shown with a hint (CURES LOOK 4, unit (k), the owner's word of 2026-12-16; src/components/organic/DossierRail.jsx
@@ -107,7 +109,7 @@ async function savedDossierExportButton(page, { hidden = false } = {}) {
   // Save it so we can open its detail view (the export affordance lives in
   // SettlementDetail, not the generate output toolbar).
   await page.getByRole('button', { name: /^Save to Library$/ }).click();
-  await expect(page.getByRole('button', { name: /Saved to Library/ })).toBeVisible({ timeout: 10_000 });
+  await expect(standsOnCreate(page), 'saved: its own page stands on Create').toBeVisible({ timeout: 10_000 });
 
   const savedId = await page.evaluate((key) => {
     const arr = JSON.parse(localStorage.getItem(key) || '[]');
@@ -131,22 +133,24 @@ test.describe('Tier 3.7 Flow D — PDF export journey', () => {
     test.skip(testInfo.project.name === 'mobile-safari', 'desktop-only journey');
   });
 
-  test('before launch, a premium non-staff account\'s export unfolds "Available at launch" and starts no download', async ({ page }) => {
+  // RE-AIMED 2026-12-25 (the owner: "the export dossier needs to be hidden from all bookmarks"): the staff see none either.
+  for (const [who, auth] of [['a premium non-staff account', MOCK_EXPORT_AUTH], ['a staff account', MOCK_STAFF_EXPORT_AUTH]]) test(`before launch, ${who} finds no export on its saved page and no download starts; at launch it stands there`, async ({ page }) => {
     test.setTimeout(90_000);
-    await seedAuth(page, MOCK_EXPORT_AUTH);
+    await seedAuth(page, auth);
     const downloads = [];
     page.on('download', (d) => downloads.push(d));
 
     if (!PURCHASES_OPEN) {
       // CLOSED: the export is hidden on the maker's page (unit (k)), so nothing can start a download
       const openExport = await savedDossierExportButton(page, { hidden: true });
-      await expect(openExport, 'before launch a non-staff account\'s export is not drawn').toHaveCount(0);
+      await expect(openExport, 'before launch the export is not drawn').toHaveCount(0);
       await expect(page.getByRole('region', { name: 'Export dossier', exact: true })).toHaveCount(0);
       await page.waitForTimeout(1_500);
-      expect(downloads.length, 'no download starts before launch for a non-staff account').toBe(0);
+      expect(downloads.length, 'no download starts before launch').toBe(0);
       return;
     }
     const openExport = await savedDossierExportButton(page);
+    if (auth.role === 'admin') return; // the staff's journey behind it is the next case
     await openExport.click();
 
     // RE-AIMED (POP-UPS 8, MONEY $3): the teaser was a dialog; it is a part of the page under the control, so named.
@@ -165,6 +169,7 @@ test.describe('Tier 3.7 Flow D — PDF export journey', () => {
     // PDF rendering off the main thread can take a few seconds headless.
     test.setTimeout(90_000);
     await seedAuth(page, MOCK_STAFF_EXPORT_AUTH);
+    await showExportLine(page); // no bookmark draws the line before launch (2026-12-25): the journey behind it stays proved here
 
     const openExport = await savedDossierExportButton(page);
     await openExport.click();

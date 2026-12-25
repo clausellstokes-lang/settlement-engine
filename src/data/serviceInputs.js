@@ -15,6 +15,9 @@ const frozen = (v) => {
   return v;
 };
 
+/** The same lines for each of these entries. @param {ReadonlyArray<ReadonlyArray<string>>} needs @param {ReadonlyArray<string>} names @returns {Record<string, ReadonlyArray<ReadonlyArray<string>>>} */
+const lines = (needs, names) => Object.fromEntries(names.map((name) => [name, needs]));
+
 /** It uses no good of its own. */
 const NOTHING = Object.freeze({});
 
@@ -190,7 +193,7 @@ export const SERVICE_GOODS = frozen({ bedding: 'linen', provisions: 'food', fire
  *   besides   goods that count for every entry that names any
  *   every     the parts of goods that count for every entry of the kind, beside those it names
  *   alike     true: the number of institutions that offer it doesn't move its price (the wares they work already have theirs)
- *   needs     what the service can't do without where no road is open
+ *   needs     what every service of the kind can't do without, of the goods its price counts (one entry by itself: SERVICE_NEEDS)
  * @typedef {{ shares?: Readonly<Record<string, number>>, together?: number, always?: Readonly<Record<string, number>>,
  *   besides?: Readonly<Record<string, number>>, every?: Readonly<Record<string, number>>, alike?: boolean, needs?: ReadonlyArray<string> }} ServiceShares
  * @type {Readonly<Record<string, ServiceShares>>}
@@ -232,6 +235,52 @@ export const SERVICE_SHARES = frozen({
   childcare: { shares: { bread: 0.3, clothing: 0.05 } },
   animals: { shares: { animal_feed: 0.4, herbal_remedies: 0.1 } },
   shipwork: { shares: { sawn_timber: 0.25, rope: 0.05, sails: 0.05 } },
+});
+
+/**
+ * WHAT A SERVICE CAN'T BE DONE WITHOUT, by its name, where its kind holds both sorts: lines of goods, any one of which serves. An entry named here is
+ * read by its own lines and not by its kind's `needs`. The question asked of each was whether a person in
+ * that trade could still do it by hand with what is left. So whoever works on what the customer brings goes on (his horse is stabled, his beast healed,
+ * his cloth fulled, his coin weighed, his cargo stored), and so do advice, an introduction and a word of the authorities. An entry in neither place
+ * goes on too. A share in the price is another matter: these lines move no price while their goods are there.
+ * @type {Readonly<Record<string, ReadonlyArray<ReadonlyArray<string>>>>}
+ */
+export const SERVICE_NEEDS = frozen({
+  // coin and bullion
+  ...lines([['precious_metals']], ['Money changing', 'Coin exchange', 'Currency exchange', 'Coin production', 'Bullion exchange', 'Loans', 'Large loans', 'Commercial loans', 'Small loans', 'Loans (secured)', 'Deposit accounts', 'Safekeeping', 'Investment pooling', 'Investment']),
+  ...lines([['precious_metals'], ['paper']], ['Letters of credit', 'Credit letters']),
+  ...lines([['grain']], ['Grain loans']),
+  // what is written: papers, deeds, letters, contracts, permits, maps
+  ...lines([['paper']], [
+    'Notary services', 'Legal documents', 'Contract recording', 'Contract witnessing', 'Insurance', 'Freight insurance', 'Caravan insurance',
+    'Copying services', 'Copyist services', 'Document writing', 'Letter drafting', 'Copying', 'Letter writing', 'Advanced scribing', 'Written answer', 'Standing subscription',
+    'Commissioned maps', 'Survey expeditions', 'Sea charts', 'Map making', 'Copying and reproduction', 'Dungeon maps',
+    'Licensing and charters', 'Certification', 'Privateer licensing', 'Way-bill registration', 'Way-bill services', 'Import permits', 'Trade licensing', 'Permit applications', 'Civic licensing', 'Visitor permits', 'Building permits',
+    'Document forgery', 'Forged travel papers', 'Legitimate cover documents', 'Magical forgery',
+  ]),
+  ...lines([['paper'], ['reagents']], ['Arcane scribing', 'Spell scrolls']),
+  // beasts for hire, and riders
+  ...lines([['trained_horses'], ['animal_feed']], ['Horse change', 'Horse hire', 'Carriage hire', 'Message relay', 'Parcel forwarding', 'Emergency dispatch']),
+  ...lines([['pack_animals', 'draft_horses', 'camels'], ['animal_feed']], ['Pack animal hire']),
+  ...lines([['animal_feed']], ['Stabling', 'Overnight stabling', 'Livery and boarding', 'Horse boarding', 'Basic horse care', 'Overnight boarding']),
+  ...lines([['livestock']], ['Exotic creatures for sale', 'Exotic animal sales', 'Beast acquisition']),
+  // work in wood, stone, reeds, iron, cloth, leather and clay
+  ...lines([['sawn_timber', 'timber']], ['Shipyard access', 'Repair and refit', 'Dry dock', 'Boat repair', 'Basic repairs', 'Cask repair', 'Building construction', 'Simple construction', 'Building repairs', 'Construction work', 'Custom containers', 'Custom carving', 'Carved goods', 'Religious carvings']),
+  ...lines([['sawn_timber', 'timber'], ['bar_iron']], ['Wagon and cart work']),
+  ...lines([['cut_stone', 'stone']], ['Memorial inscription']),
+  ...lines([['reeds']], ['Thatching']),
+  ...lines([['bar_iron'], ['charcoal']], ['Tool repair', 'Horseshoeing', 'Armour repair', 'Repairs', 'Basic smithing', 'Specialty repairs', 'Commission work', 'Precision metalwork', 'Metalworking training']),
+  ...lines([['yew_wood']], ['Custom orders', 'Apprenticeship']),
+  ...lines([['finished_cloth', 'cloth']], ['Custom garments', 'Tailoring (bespoke)']),
+  ...lines([['wool', 'flax']], ['Custom weaving']),
+  ...lines([['leather']], ['Boot repair', 'Shoe repair', 'Custom boots', 'Custom footwear']),
+  ...lines([['clay'], ['firewood']], ['Custom pottery']),
+  ...lines([['glass_sand']], ['Custom glasswork']),
+  ...lines([['precious_metals']], ['Custom commission']),
+  ...lines([['dyes']], ['Custom dyeing', 'Dyeing']),
+  ...lines([['salt'], ['meat', 'fish']], ['Salting and preservation']),
+  ...lines([['firewood']], ['Batch baking']),
+  ...lines([['reagents']], ['Teleportation', 'Long-distance teleportation', 'Planar transit', 'Emergency extraction']),
 });
 
 /** The part of a good that no row names, and of the one thing served where a meal is drink or bread alone. */

@@ -92,7 +92,7 @@ export function traitsOf(npc) {
   if (typeof p === 'string') return [p.toLowerCase()];
   if (Array.isArray(p)) return p.filter((x) => typeof x === 'string').map((x) => x.toLowerCase());
   const o = asObject(p);
-  return [o.dominant, o.flaw, o.modifier].filter((x) => typeof x === 'string').map((x) => String(x).toLowerCase());
+  return [o.dominant, o.flaw, o.modifier].flatMap(traitWords);
 }
 /** The NPC's risk appetite from its flaws (the design's "flaws = risk appetite").
  *
@@ -248,3 +248,4 @@ export function goalSignalVar(goal) {
   const m = id.match(/^causal\.(.+)\.score$/);
   return m ? m[1] : '';
 }
+import { traitWords } from '../../data/people/traitWords.js'; // TRAIT CHOICES: a line may hold several words; at the end of the file, so no cited line moves

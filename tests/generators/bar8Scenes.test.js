@@ -95,8 +95,8 @@ describe('BAR8-SCENES item 1a (11e.stalls): a house the siege leaves bare with e
 
 describe('BAR8-SCENES item 2 (12b): the boom rows want the ironwork in full', () => {
   const pool = () => sense('smiths').dominant;
-  const BOOM = [/^Forge smoke hangs over everything here/, /^Racks of new ironwork stand outside the workshops/];
-  const TWINS = [/^Only a little forge smoke rises here/, /^The racks outside the workshops stand mostly empty/];
+  const BOOM = [/^Forge smoke lies over the whole place/, /^Racks of new ironwork stand outside the workshops/];
+  const TWINS = [/^Only a little forge smoke rises here/, /^The racks outside the workshops are mostly empty/];
   const warRows = () => /** @type {any[]} */ (PRESSURE_SENTENCES.wartime({ name: '{name}', warGoesWell: true }));
   test('C7246, C7242, bar0-city-wartime-rand-45: every smiths\' house marked by the war: no forges at full work', () => {
     const s = town('bar0-city-wartime-rand-45');
@@ -110,15 +110,15 @@ describe('BAR8-SCENES item 2 (12b): the boom rows want the ironwork in full', ()
     expect(tradeAtWorkOf(s, `ironwork${IN_FULL}`)).toBe(false);
     for (const re of BOOM) expect(admits(rowOf(pool(), re), s), String(re)).toBe(false);
     for (const re of TWINS) expect(admits(rowOf(pool(), re), s), String(re)).toBe(true);
-    expect(admits(rowOf(warRows(), /keeps the forges of .* running day and night/), s)).toBe(false);
+    expect(admits(rowOf(warRows(), /The forges are running day and night on the army's contracts/), s)).toBe(false);
     // a mild row keeps the plain key (K's `.mild`: true of a forge that works what it holds)
-    expect(admits(rowOf(pool(), /^The hammering of the forges echoes through all of/), s)).toBe(true);
+    expect(admits(rowOf(pool(), /^Hammering from the forges carries all over/), s)).toBe(true);
   });
   test('bar0-metropolis-calm-rand-45: smiths at work and unmarked: the boom rows stand', () => {
     const s = town('bar0-metropolis-calm-rand-45');
     expect(tradeAtWorkOf(s, `ironwork${IN_FULL}`)).toBe(true);
     for (const re of BOOM) expect(admits(rowOf(pool(), re), s), String(re)).toBe(true);
-    expect(admits(rowOf(warRows(), /keeps the forges of .* running day and night/), s)).toBe(true);
+    expect(admits(rowOf(warRows(), /The forges are running day and night on the army's contracts/), s)).toBe(true);
   });
 });
 
@@ -136,7 +136,7 @@ describe('BAR8-SCENES item 3 (11b): the racks and the gutting want the fish take
       expect(tradeAtWorkOf(s, FISH_TAKEN_HERE)).toBe(false);
       expect(admits(rowOf(pool(), /^Racks of drying fish line the way in/), s)).toBe(false);
       expect(admits(rowOf(pool(), /seems to be gutting, salting or selling fish/), s)).toBe(false);
-      expect(admits(rowOf(pool(), /^Half of .* has worked fish all its life/), s)).toBe(true); // the twins keep the slots
+      expect(admits(rowOf(pool(), /^Half of .* has worked with fish all its life/), s)).toBe(true); // the twins keep the slots
     });
   }
   test('bar0-thorp-calm-rand-45: a fishing community on its live water: the catch is taken here', () => {

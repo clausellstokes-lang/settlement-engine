@@ -137,6 +137,13 @@ export const DESC_PLAIN = Object.freeze([
   ['High-level spellcaster residence. Multiple towers possible.', 'The home of a great spellcaster. A city may have several.'],
   ['Charter required. Major economic driver.', 'It needs a charter. Much of the town\'s trade is done here.'],
   ['Wells and springs throughout village.', 'Wells and springs throughout the settlement.'],
+  // COMPENDIUM TRUE (2026-12-25): what a pit is worked for, and what druids do, as the forge has them
+  ['A shallow excavation or shaft dug to extract iron ore, coal, or stone. Employs the poorest labourers. The work is dirty and dangerous.', 'A shallow pit for ore, coal, stone or gemstones. The poorest labourers work here, and the work is dirty and dangerous.'],
+  ['A shallow working or shaft sunk for iron ore, coal, or stone. It takes on the poorest hands, and the work is filthy and dangerous.', 'A shallow pit for ore, coal, stone or gemstones. It takes on the poorest hands, and the work is filthy and dangerous.'],
+  ['Iron ore, coal, or stone, dug from a shallow pit or shaft by people too poor to turn down dangerous work.', 'Ore, coal, stone or gemstones, dug from a shallow pit by people too poor to turn down dangerous work.'],
+  ['A circle of druids tied to the land. They regulate the seasons, mediate disputes with wild creatures, and know which streams run clean. Most are found in forested or isolated settlements, though some tend city gardens, or keep a hidden grove among the houses.', 'A circle of druids tied to the land. They mediate disputes with wild creatures, and know which streams run clean.'],
+  ['A circle of druids bound to the land. They keep the seasons in order, treat with wild things when they trouble men, and know which streams run clean. Most at home in forest or in isolation, they still adapt. Some tend gardens in the city, or groves hidden within it.', 'A circle of druids bound to the land. They treat with wild creatures when these trouble people, and know which streams run clean.'],
+  ['Druids gathered in a circle. They order the seasons, mediate quarrels with wild creatures, and know the clean streams from the foul. They prefer forests and remote places, but a few keep gardens or hidden groves in cities.', 'Druids gathered in a circle. They mediate quarrels with wild creatures, and know the clean streams from the foul.'],
 ]);
 
 /**

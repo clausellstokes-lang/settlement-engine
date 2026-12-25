@@ -172,7 +172,7 @@ const aOr = (word) => `${/^[aeiou]/i.test(word) ? 'an' : 'a'} ${word}`;
 
 /** What a `context_warning` says, by how its stored reason opens: the stored opening, and the line printed. @type {ReadonlyArray<readonly [string, string]>} */
 const CONTEXT_LINES = Object.freeze([
-  ['Magic does not function in this world:', 'There is no magic in this world, so it stands here as a ruin, a fraud or a mystery.'],
+  ['Magic does not function in this world:', 'There is no magic here, so it stands as a ruin, a fraud or a mystery.'],
   ['No magic is practised here:', 'Nobody here practises magic, so it has no one to work it.'],
   ['Magic level is set to Low:', 'Magic is rare here, so it is a wonder, and people are likely to quarrel over it.'],
 ]);

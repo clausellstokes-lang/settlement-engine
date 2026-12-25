@@ -33,7 +33,7 @@ import { t } from '../copy/index.js';
 export default function NotFoundPage({ action = t('notFound.toHome'), to = '/home', title = t('notFound.title'), body = t('notFound.body'), role }) {
   return (
     <div className="sg" data-not-found="" role={role}>
-      <div className="sg-sheet sg-sheet--reading">
+      <div className="sg-sheet">
         <div className="sg-head">
           <h1>{title}</h1>
         </div>

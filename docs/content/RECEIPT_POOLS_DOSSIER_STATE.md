@@ -3520,7 +3520,7 @@ may not say the contract is failing unless the economic arm supplies that.
 
 **charter hall PRESENT (specialist monster response)** {colour}
 1. `[ledger]` When ordinary arms are no use, {settlement} has people hired for the job under its charter for specialist work.
-2. `[street]` There is somewhere at {settlement} to take the problems that soldiers cannot solve, and the town uses it more than it admits.
+2. `[street]` There is somewhere at {settlement} to take the problems that are no work for soldiers, and the town uses it more than it admits.
 3. `[visitor]` {settlement} keeps a chartered hall for trouble that ordinary arms cannot handle, and the hall is busy.
 
 **charter hall ABSENT where the country warrants one** {colour}

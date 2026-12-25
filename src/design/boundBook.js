@@ -74,7 +74,7 @@ export const SEAM_KINDS = Object.freeze({
   letterbox: Object.freeze({ status: 'available', means: 'art held between hard chrome rails' }),
   feather: Object.freeze({ status: 'available', means: 'art resolves into page through a tokenized scrim' }),
   plate: Object.freeze({ status: 'available', means: 'art is hard-framed inside the house border ring' }),
-  edge: Object.freeze({ status: 'parked', means: 'reserved deckle transition; no asset or live use' }),
+  edge: Object.freeze({ status: 'parked', means: 'no artwork below is joined by an edge; the torn edge of the sheets is the paper\'s own (design/paperEdge.js)' }),
 });
 
 const artwork = (

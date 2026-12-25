@@ -1,16 +1,16 @@
 /**
- * THE PAGE'S CORNER BUTTONS WHERE THE BOOKMARKS' BOX STANDS (NEXT STEPS 2, unit R7; the twenty-first chair's ruling of 2026-12-15).
- * The shell's two floating buttons ("Scroll to top", "Scroll to bottom"; src/App.jsx) are NOT DRAWN while the dossier's bookmarks
- * stand as the box (the rail) on a settlement's page: at 1,440 on a made draft and on a saved settlement's page, at the page's
- * head (where the shell asks for "Scroll to bottom") and at its end (where it asks for "Scroll to top"), neither is drawn (hidden,
- * not merely covered). EVERYWHERE ELSE THEY STAND AS TODAY: at 390 on the same pages the box is not the rail and "Scroll to top"
- * stands at the end (a phone draws no "Scroll to bottom"); at 1,440 on a page with no box both stand where the shell asks for
- * them. The page with no box is the landing (/home): the Compendium at 1,440 is too short for the shell to ask for either.
+ * THE CORNER'S ONE BUTTON, "Back to top" (components/nav/BackToTop.jsx, styles/cornerButtons.css; the owner, 2026-12-25).
+ * One button stands at the bottom right of every page that has been scrolled, in the dossier too, and none points down. Where there
+ * is a mouse it is unseen until the mouse comes near, then it fades in, and away again when the mouse leaves; reached by the
+ * keyboard it shows; on a touch screen it stands as it is; a phone's is the bottom bar's last seat. A press goes to the top.
+ * RE-AIMED (2026-12-25): until that day two buttons stood here ("Scroll to top", "Scroll to bottom"), always seen, and neither was
+ * drawn beside the dossier's bookmarks (NEXT STEPS 2, unit R7). The rule of nearness at its edges: tests/components/backToTop.test.jsx.
  *
  * The real app through the repository's own browser seam: the e2e dev server's local data, a signed-in free account by the mock
  * key for the saved page (as e2e/dossier-bookmarks.spec.js reaches it).
  */
 import { test, expect } from '@playwright/test';
+import { standsOnCreate } from './support/savedOnCreate.js';
 
 const FREE = {
   user: { id: 'mock-corner-buttons', email: 'maker@example.test', user_metadata: {} }, session: { access_token: 'mock-token' },
@@ -20,8 +20,9 @@ const SAVES_KEY = 'dnd_settlement_saves';
 const DESK = { width: 1440, height: 900 };
 const PHONE = { width: 390, height: 844 };
 
-const up = (page) => page.getByRole('button', { name: 'Scroll to top' });
-const down = (page) => page.getByRole('button', { name: 'Scroll to bottom' });
+const up = (page) => page.getByRole('button', { name: 'Back to top' });
+const seat = (page) => page.locator('.sf-back-to-top');
+const opacity = (page) => seat(page).evaluate((el) => Number(getComputedStyle(el).opacity));
 
 async function madeDraft(page, viewport) {
   await page.setViewportSize(viewport);
@@ -36,68 +37,180 @@ async function savedPage(page, viewport) {
   const save = page.locator('.lk-dr__verbs--draft').getByRole('button', { name: /^Save to Library$/ });
   await expect(save).toBeVisible({ timeout: 40_000 });
   await save.click();
-  await expect(page.getByRole('button', { name: /Saved to Library/ })).toBeVisible({ timeout: 10_000 });
+  await expect(standsOnCreate(page), 'saved: its own page stands on Create').toBeVisible({ timeout: 10_000 });
   const id = await page.evaluate((key) => String(JSON.parse(localStorage.getItem(key) || '[]')[0]?.id ?? ''), SAVES_KEY);
   expect(id).toBeTruthy();
   await page.setViewportSize(viewport);
   await page.goto(`/settlements/${encodeURIComponent(id)}`);
   await expect(page.locator('[role="tabpanel"]')).toBeVisible({ timeout: 30_000 });
 }
-/** Scroll to `at` (the head, the middle or the end), and answer what the shell's own conditions ask for there (src/App.jsx). */
-async function scrollAndAsk(page, at) {
-  await page.evaluate((w) => {
-    const h = document.documentElement.scrollHeight;
-    window.scrollTo(0, w === 'head' ? 0 : w === 'end' ? h : Math.round(h / 2 - window.innerHeight / 2));
+async function openPage(page, path) {
+  await page.goto(path);
+  await page.waitForFunction(() => {
+    const main = document.querySelector('main#main-content');
+    return !document.querySelector('[data-sf-route-loading]') && !!main && main.innerText.trim().length > 40 && document.documentElement.scrollHeight > window.innerHeight + 450;
+  }, null, { timeout: 30_000 });
+}
+/** Scroll to `y` at once, and wait until the shell has answered it. */
+async function scrollTo(page, y) {
+  await expect.poll(() => page.evaluate((to) => {
+    window.scrollTo({ top: to === 'end' ? document.documentElement.scrollHeight : to, behavior: 'instant' });
     window.dispatchEvent(new Event('scroll')); // a scroll to where the page already stands fires none
-  }, at);
-  await page.waitForTimeout(500);
-  return page.evaluate(() => {
-    const y = window.scrollY; const h = document.documentElement.scrollHeight;
-    return { top: y > 400, bottom: window.innerHeight + y < h - 400 };
-  });
+    return window.scrollY;
+  }, y)).toBeGreaterThan(y === 0 ? -1 : 400);
 }
 const boxStands = (page) => page.evaluate(() => {
   const r = document.querySelector('aside.lk-dr');
   return !!document.querySelector('.lk-dr-frame--box') && !!r && getComputedStyle(r).display !== 'none';
 });
+/** No control of the page's corner points down, by name or by sign. */
+const pointsDown = (page) => page.evaluate(() => [...document.querySelectorAll('button')]
+  .filter((b) => /scroll to bottom|page down|back to bottom/i.test(b.getAttribute('aria-label') || '') || b.textContent.trim() === '↓')
+  .map((b) => b.outerHTML.slice(0, 120)));
 
-test.describe('THE CORNER BUTTONS GIVE WAY TO THE BOOKMARKS\' BOX', () => {
+/** At a desk with a mouse: absent at the head, unseen once scrolled, seen as the mouse comes near, unseen as it goes. */
+async function holdsAtTheDesk(page, y = 'end') {
+  const vp = page.viewportSize();
+  await page.mouse.move(vp.width / 2, 200);
+  await scrollTo(page, 0);
+  await expect(up(page), 'nothing to go back up to at the head').toHaveCount(0);
+  await scrollTo(page, y);
+  await expect(up(page)).toHaveCount(1);
+  expect(await pointsDown(page)).toEqual([]);
+  await expect.poll(() => opacity(page), 'unseen while the mouse is far').toBe(0);
+  const box = await up(page).boundingBox();
+  const footTop = await page.evaluate(() => document.querySelector('footer').getBoundingClientRect().top);
+  expect(vp.width - (box.x + box.width), 'at the right').toBeLessThanOrEqual(40);
+  expect(box.y, 'in the lower half').toBeGreaterThan(vp.height / 2);
+  expect(box.y + box.height, 'above the ribbon\'s pinned row').toBeLessThanOrEqual(y === 'end' ? vp.height : footTop + 1);
+  await page.mouse.move(box.x - 155, box.y + 20);
+  await expect.poll(() => opacity(page), 'the mouse 155 px away').toBe(1);
+  // a mouse sees the button itself there, not something that lies over it
+  expect(await up(page).evaluate((b) => { const r = b.getBoundingClientRect(); return b.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)); }), 'nothing lies over it').toBe(true);
+  await page.mouse.move(box.x - 165, box.y + 20);
+  await expect.poll(() => opacity(page), 'the mouse 165 px away').toBe(0);
+}
+async function pressGoesUp(page) {
+  await up(page).click();
+  await expect.poll(() => page.evaluate(() => window.scrollY), { timeout: 10_000 }).toBe(0);
+  await expect(seat(page), 'and the button is gone again').toHaveCount(0);
+}
+
+test.describe('THE CORNER HAS ONE BUTTON, "Back to top"', () => {
   test.beforeEach(async ({}, testInfo) => {
     test.skip(testInfo.project.name === 'mobile-safari', 'the windows are set by the case itself');
     test.setTimeout(180_000);
   });
 
   for (const [what, reach] of [['a made draft', madeDraft], ['a saved settlement\'s page', savedPage]]) {
-    test(`at 1,440, ${what}: the box stands, and neither button is drawn`, async ({ page }) => {
+    test(`at 1,440, ${what}: it stands beside the bookmarks' box, seen when the mouse is near, and leads to the top`, async ({ page }) => {
       await reach(page, DESK);
       expect(await boxStands(page), 'the box stands as the rail').toBe(true);
-      // ANCHORED: at the head the shell asks for "Scroll to bottom", at the end for "Scroll to top", so their absence is the
-      // rule's and not the scroll's
-      expect((await scrollAndAsk(page, 'head')).bottom).toBe(true);
-      await expect(down(page)).toBeHidden();
-      await expect(up(page)).toBeHidden();
-      expect((await scrollAndAsk(page, 'end')).top).toBe(true);
-      await expect(up(page)).toBeHidden();
-      await expect(down(page)).toBeHidden();
+      await holdsAtTheDesk(page, 900);
+      await holdsAtTheDesk(page);
+      await pressGoesUp(page);
     });
 
-    test(`at 390, ${what}: the box is not the rail, and "Scroll to top" stands as today`, async ({ page }) => {
+    test(`at 390, ${what}: the bottom bar's last seat is the one button, and leads to the top`, async ({ page }) => {
       await reach(page, PHONE);
       expect(await boxStands(page), 'at a phone the docked row, not the box').toBe(false);
-      expect((await scrollAndAsk(page, 'end')).top).toBe(true);
+      await scrollTo(page, 'end');
+      await expect(up(page)).toHaveCount(1);
       await expect(up(page)).toBeVisible();
-      await expect(down(page)).toHaveCount(0); // a phone draws no "Scroll to bottom" (the owner, 2026-11-01)
+      await expect(page.locator('nav[aria-label="Primary"] button').last()).toHaveAttribute('aria-label', 'Back to top');
+      await expect(seat(page), 'no floating button on a phone').toHaveCount(0);
+      expect(await pointsDown(page)).toEqual([]);
+      await up(page).click();
+      await expect.poll(() => page.evaluate(() => window.scrollY), { timeout: 10_000 }).toBe(0);
     });
   }
 
-  test('at 1,440 on a page with no box (the landing): both stand as today', async ({ page }) => {
+  for (const path of ['/home', '/compendium', '/pricing', '/about', '/about/guide', '/terms', '/forge']) {
+    test(`at a desk, ${path}: the same one button`, async ({ page }) => {
+      await page.setViewportSize({ width: 1440, height: 600 }); // a short window, so that every page is long enough to be scrolled
+      await openPage(page, path);
+      await holdsAtTheDesk(page);
+      await pressGoesUp(page);
+    });
+  }
+
+  test('it fades, is still where less motion is asked for, and shows when the keyboard reaches it', async ({ page }) => {
     await page.setViewportSize(DESK);
-    await page.goto('/home');
-    await expect(page.locator('main')).toBeVisible({ timeout: 30_000 });
-    await page.waitForTimeout(1500);
-    expect(await boxStands(page)).toBe(false);
-    expect(await scrollAndAsk(page, 'middle')).toEqual({ top: true, bottom: true });
-    await expect(up(page)).toBeVisible();
-    await expect(down(page)).toBeVisible();
+    await openPage(page, '/terms');
+    await page.mouse.move(700, 200);
+    await scrollTo(page, 1200);
+    const fade = () => seat(page).evaluate((el) => { const s = getComputedStyle(el); return [s.transitionProperty, parseFloat(s.transitionDuration)]; });
+    expect(await fade()).toEqual(['opacity', 0.2]);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    expect((await fade())[1]).toBeLessThanOrEqual(0.001);
+    await expect.poll(() => opacity(page)).toBe(0);
+    // reached by Tab, from the control before it in the page's order
+    await page.evaluate(() => {
+      const all = [...document.querySelectorAll('a[href], button')].filter((b) => b.getClientRects().length && !b.disabled && b.tabIndex >= 0);
+      all[all.indexOf(document.querySelector('[aria-label="Back to top"]')) - 1].focus({ preventScroll: true });
+    });
+    await page.keyboard.press('Tab');
+    await expect(up(page)).toBeFocused();
+    await expect.poll(() => opacity(page), 'the keyboard on it, the mouse far').toBe(1);
+    await page.keyboard.press('Enter');
+    await expect.poll(() => page.evaluate(() => window.scrollY), { timeout: 10_000 }).toBe(0);
+  });
+
+  test('the mouse leaving the window past its edge hides it, and it begins hidden each time it is drawn', async ({ page }) => {
+    await page.setViewportSize(DESK);
+    await openPage(page, '/terms');
+    await page.mouse.move(700, 200);
+    await scrollTo(page, 1200);
+    const box = await up(page).boundingBox();
+    const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+    for (const [edge, out] of [['right', [DESK.width + 40, y]], ['lower', [x, DESK.height + 40]]]) {
+      await page.mouse.move(x, y);
+      await expect.poll(() => opacity(page), 'the mouse on it').toBe(1);
+      await page.mouse.move(out[0], out[1]);
+      await expect.poll(() => opacity(page), `past the ${edge} edge`).toBe(0);
+    }
+    // pressed, the mouse taken away, and the reader turns down again: hidden, with no move of the mouse since
+    await page.mouse.move(x, y);
+    await up(page).click();
+    await expect(seat(page)).toHaveCount(0, { timeout: 10_000 });
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+    await page.mouse.move(700, 200);
+    await page.mouse.wheel(0, 900);
+    await expect(seat(page)).toHaveCount(1);
+    expect(await seat(page).getAttribute('data-near')).toBeNull();
+    await expect.poll(() => opacity(page)).toBe(0);
+  });
+
+  for (const [what, viewport] of [['the corner\'s button', DESK], ['the phone bar\'s last seat', PHONE]]) {
+    test(`${what}: a press moves the page smoothly, and at once where less motion is asked for`, async ({ page }) => {
+      await page.setViewportSize(viewport);
+      await openPage(page, '/terms');
+      for (const [reducedMotion, atOnce] of [['no-preference', false], ['reduce', true]]) {
+        await page.emulateMedia({ reducedMotion });
+        await scrollTo(page, 3000);
+        await expect(up(page)).toHaveCount(1);
+        // where the page stands two frames after the press: at its head already, or still on the way
+        const y = await up(page).evaluate((b) => new Promise((done) => {
+          b.click();
+          requestAnimationFrame(() => requestAnimationFrame(() => done(window.scrollY)));
+        }));
+        if (atOnce) expect(y, reducedMotion).toBe(0); else expect(y, reducedMotion).toBeGreaterThan(0);
+        await expect.poll(() => page.evaluate(() => window.scrollY), { timeout: 10_000 }).toBe(0);
+      }
+    });
+  }
+
+  test('on a touch screen (a tablet) it stands as it is, and a tap leads to the top', async ({ browser }) => {
+    const context = await browser.newContext({ viewport: { width: 820, height: 1180 }, hasTouch: true, isMobile: true });
+    const page = await context.newPage();
+    await openPage(page, '/terms');
+    expect(await page.evaluate(() => matchMedia('(hover: hover) and (pointer: fine)').matches), 'control: no mouse here').toBe(false);
+    await scrollTo(page, 1200);
+    await expect(up(page)).toHaveCount(1);
+    expect(await opacity(page)).toBe(1);
+    expect(await pointsDown(page)).toEqual([]);
+    await up(page).tap();
+    await expect.poll(() => page.evaluate(() => window.scrollY), { timeout: 10_000 }).toBe(0);
+    await context.close();
   });
 });

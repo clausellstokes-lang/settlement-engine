@@ -72,7 +72,7 @@ describe('DossierLadderModal — three routes', () => {
     // The one-time rung's copy must read as a plain one-time download — no
     // "keep re-downloading" / "yours forever" language leaking the grace.
     const oneTime = screen.getByText(t('dossierExport.ladder.oneTime.description', { price: SINGLE_DOSSIER.priceLabel }));
-    expect(oneTime.textContent.toLowerCase()).not.toMatch(/re-download|forever|keep re/);
+    expect(oneTime.textContent.toLowerCase()).not.toMatch(/re-download|download it again|forever|keep re/);
     expect(oneTime.textContent.toLowerCase()).toContain('once');
   });
 });

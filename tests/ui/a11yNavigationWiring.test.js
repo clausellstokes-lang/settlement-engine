@@ -36,16 +36,22 @@ describe('a11y navigation is wired into App', () => {
     expect(css).toMatch(/\.skip-link:focus\s*\{/m);
   });
 
-  // The second pass, row 1025: one ground and one ink, the top bar's plates', at rest and on focus.
-  test('the skip-link wears the pale gold on near-black, and no other sheet repaints it', () => {
-    const rule = (css) => css.slice(css.search(/^\.skip-link\s*\{/m)).match(/\{([^}]*)\}/)[1].replace(/\/\*[\s\S]*?\*\//g, '');
-    const own = rule(read('src/index.css'));
-    expect(own).toMatch(/background: #1c1409;/);
+  // One definition, one ring (docs/BRAND_AND_STYLE.md): the pale gold on the near-black, square, in one sheet, and the
+  // ring of every other control, in the paper's colour on the painted wood.
+  test('the skip-link is drawn once, pale gold on near-black, and wears the one ring', () => {
+    const css = read('src/styles/a11y.css');
+    const own = css.slice(css.search(/^\.skip-link\s*\{/m)).match(/\{([^}]*)\}/)[1].replace(/\/\*[\s\S]*?\*\//g, '');
+    expect(own).toMatch(/min-height: 44px/);
+    expect(own).toMatch(/background: var\(--oc-ink-deepest\);/);
     expect(own).toMatch(/\bcolor: #e8c98a;/);
     expect(own).toMatch(/--sf-link-ink: #e8c98a;/);
-    const later = rule(read('src/styles/a11y.css'));
-    expect(later).toMatch(/min-height: 44px/); // presence control: the later rule was read
-    expect(later).not.toMatch(/background|color/); // anchored: its height is read above
+    expect(own).toMatch(/--sf-focus: var\(--sem-page-bg\);/);
+    expect(own).not.toMatch(/outline|radius/); // anchored: its height, ground and inks are read above
+    const onFocus = css.match(/^\.skip-link:focus\s*\{([^}]*)\}/m)[1];
+    expect(onFocus.trim()).toBe('top: 8px;');
+    for (const other of ['src/index.css', 'src/styles/organic.css', 'src/styles/siteLate.css', 'src/styles/siteGrammar.css']) {
+      expect(read(other).match(/^\s*\.skip-link\b/m), other).toBeNull();
+    }
   });
 });
 

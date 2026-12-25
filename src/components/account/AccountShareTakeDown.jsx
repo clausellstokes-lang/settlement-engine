@@ -32,7 +32,8 @@ import {
   ACCOUNT_SHARES as W, controlLabel, endQuestion, removeQuestion,
 } from '../../copy/accountShares.js';
 import Button from '../primitives/Button.jsx';
-import { INK, BODY, SP, FS, swatch } from '../theme.js';
+import { INK, BODY, SP, swatch } from '../theme.js';
+import { BLOT_CLEAR, FS } from './accountTheme.js';
 
 /** @typedef {{ id: string, name: string, campaign: boolean, listed: boolean, linked: boolean }} SharedRow */
 /** @typedef {'unlist'|'unlink'} Act */
@@ -161,9 +162,9 @@ export default function AccountShareTakeDown({ userId }) {
         {W.heading}
       </div>
       {load === 'failed' ? (
-        <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, flexWrap: 'wrap', marginTop: SP.sm }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: BLOT_CLEAR, flexWrap: 'wrap', marginTop: SP.sm }}>
           <span role="alert" style={{ fontSize: FS['14'], color: swatch.danger }}>{W.loadFailed}</span>
-          <Button variant="ghost" size="sm" onClick={() => setAttempt((n) => n + 1)}>{W.retry}</Button>
+          <Button variant="secondary" size="sm" onClick={() => setAttempt((n) => n + 1)}>{W.retry}</Button>
         </div>
       ) : (
         <ul style={{ listStyle: 'none', margin: `${SP.sm}px 0 0`, padding: 0, display: 'flex', flexDirection: 'column', gap: SP.md }}>
@@ -178,7 +179,7 @@ export default function AccountShareTakeDown({ userId }) {
                 const a = ACTS[act];
                 const asking = confirm && confirm.id === row.id && confirm.act === act;
                 return (
-                  <div key={act} data-share={act} style={{ marginTop: SP.xs }}>
+                  <div key={act} data-share={act} style={{ marginTop: SP.md }}>
                     {asking ? (
                       <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm, paddingLeft: SP.md + 3 }}>
                         <div style={{ fontSize: FS['14'], color: swatch.danger, fontWeight: 700 }}>
@@ -188,20 +189,20 @@ export default function AccountShareTakeDown({ userId }) {
                         {failed && (
                           <div role="alert" style={{ fontSize: FS['14'], color: swatch.danger, fontWeight: 700 }}>{a.failed}</div>
                         )}
-                        <div style={{ display: 'flex', gap: SP.sm, flexWrap: 'wrap' }}>
+                        <div style={{ display: 'flex', gap: BLOT_CLEAR, flexWrap: 'wrap' }}>
                           <Button variant="danger" size="sm" busy={busy} onClick={run}>
                             {busy ? a.working : a.confirm}
                           </Button>
-                          <Button ref={cancelRef} variant="ghost" size="sm" disabled={busy} onClick={cancel}>
+                          <Button ref={cancelRef} variant="secondary" size="sm" disabled={busy} onClick={cancel}>
                             {W.cancel}
                           </Button>
                         </div>
                       </div>
                     ) : (
-                      <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, flexWrap: 'wrap' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: BLOT_CLEAR, flexWrap: 'wrap' }}>
                         <span style={{ fontSize: small, color: BODY }}>{a.state}</span>
                         <Button
-                          variant="ghost"
+                          variant="danger"
                           size="sm"
                           disabled={busy}
                           onClick={() => open(row.id, act)}

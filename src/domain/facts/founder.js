@@ -51,6 +51,34 @@ export const FOUNDER_KIND = Object.freeze({
 });
 
 /**
+ * The founders' lines as they stood before the wording pass of 2026-12-25, each with its kind: a settlement saved before holds the old one.
+ * For the lookup alone, never for a print. @type {Readonly<Record<string, string>>}
+ */
+export const FOUNDER_KIND_SAID_BEFORE = Object.freeze({
+  "a healer who stopped to treat a traveller and found the location too useful to leave": 'healer',
+  "a household that settled first and found others following it in": 'family',
+  "a retired tradesperson whose skills attracted dependants": 'trade',
+  "a small religious community whose members drifted into secular life over two generations": 'religious',
+  "a group of settlers seeking new opportunities": 'community',
+  "refugees fleeing war or persecution who found the location defensible": 'community',
+  "a noble granted lands by the crown and obligated to populate them": 'noble',
+  "escaped serfs seeking a place beyond the reach of their former masters": 'community',
+  "a community of tradespeople who left a larger settlement under contested circumstances": 'trade',
+  "merchants recognizing economic potential before anyone else did": 'trade',
+  "a noble granted lands by the crown with the resources to develop them": 'noble',
+  "military veterans given land grants who brought their skills with them": 'military',
+  "a merchant consortium that needed a waypoint and decided to own it": 'trade',
+  "religious authorities who wanted a centre for their regional operations": 'religious',
+  "a powerful noble house that needed a commercial base independent of rivals": 'noble',
+  "a merchant coalition that grew too large for the town they started in": 'trade',
+  "a military command that built fortifications and found civilians followed": 'military',
+  "royal decree and a century of forced investment": 'crown',
+  "imperial decree and the systematic forced relocation of skilled populations": 'crown',
+  "a dynastic decision that this crossroads would anchor the realm": 'crown',
+  "the slow accretion of three smaller settlements that eventually merged under a single administration": 'community',
+});
+
+/**
  * The town's one founder: the line the record keeps, and its kind.
  * @param {unknown} record a settlement record
  * @returns {{ text: string, kind: string } | null} null where the record keeps no founder
@@ -60,5 +88,6 @@ export function founderOf(record) {
   const founding = history && typeof history === 'object' ? /** @type {{ founding?: unknown }} */ (history).founding : null;
   const by = founding && typeof founding === 'object' ? /** @type {{ foundedBy?: unknown }} */ (founding).foundedBy : null;
   if (typeof by !== 'string' || !by.trim()) return null;
-  return { text: by, kind: FOUNDER_KIND[asThePoolsSpell(by.trim())] || 'other' };
+  const line = asThePoolsSpell(by.trim());
+  return { text: by, kind: FOUNDER_KIND[line] || FOUNDER_KIND_SAID_BEFORE[line] || 'other' };
 }

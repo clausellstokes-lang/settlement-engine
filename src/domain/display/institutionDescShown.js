@@ -75,6 +75,7 @@ export function institutionDescShown(inst, settlement, options = {}) {
   const audience = options.audience === 'owner' || options.audience === 'reader' ? options.audience : null;
   const typed = settlement && typeof settlement === 'object' && inst && typeof inst === 'object' ? dmWordsOf(inst, settlement) : null;
   if (typed !== null) return typed; // S-A-3, S-A-5: a DM's words are never re-answered, on the house or on any copy of it
+  const written = own && writtenFor(inst, 'desc'); if (written) return written; // SAMPLE WORDS: a text written for this house is printed as written
   if (!own || !audience || !settlement || typeof settlement !== 'object') return own; // S-A-4: no audience, as stored
   const noun = tierNounFor(/** @type {never} */ (settlement.tier)) ?? '';
   const line0 = asThePoolsSpell(own), set = indexOf(DESC_VARIANT_SIBLINGS, noun).get(line0); // THE POOLS' SPELLING: a line stored in the older spelling is the same line
@@ -233,3 +234,4 @@ function indexOf(table, noun) {
   return index;
 }
 import { descPrintedBritish, isKnownDescLine } from './institutionDescBritish.js'; // SPELLING 3 (B): the one spelling, printed
+import { writtenFor } from './writtenWords.js';

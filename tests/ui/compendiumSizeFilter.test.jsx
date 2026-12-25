@@ -18,15 +18,17 @@ afterEach(cleanup);
 
 const rowsOf = (c) => [...c.querySelectorAll('ul.cx-roll > li[id^="inst-"]')];
 const countLine = (c) => Number(c.querySelector('.cx-lead strong').textContent);
-const indexSum = (c) => [...c.querySelectorAll('nav.sg-index .cx-ix')].reduce((sum, el) => sum + (Number((el.textContent.match(/(\d+)\s*$/) || [])[1]) || 0), 0);
+const indexSum = (c) => [...c.querySelectorAll('nav.sg-jump a')].reduce((sum, el) => sum + (Number((el.textContent.match(/\((\d+)\)$/) || [])[1]) || 0), 0);
 const press = (c, word) => fireEvent.click(within(c.querySelector('.cx-filters')).getByRole('button', { name: word }));
 
 describe('the size line and the people line', () => {
+  // COMPENDIUM TRUE (2026-12-25): an institution that is Core at one of its sizes alone says at which, beside the span.
+  const CORE_IN_ONE = { 'Weekly market': ', Core in a town', 'Access to parish church': ', Core in a hamlet' };
   it('every row prints its span under "Size", as the catalogue gives it', () => {
     const { container } = render(<InstitutionsTab search="" />);
     for (const inst of distinctInstitutions()) {
       const fact = container.querySelector(`#${institutionAnchor(inst.name)} .cx-fact[data-inst-fact="Size"]`);
-      expect(fact.textContent, inst.name).toBe(`. Size: ${sizeSpan(institutionSizes(inst.name))}`);
+      expect(fact.textContent, inst.name).toBe(`. Size: ${sizeSpan(institutionSizes(inst.name))}${CORE_IN_ONE[inst.name] || ''}`);
     }
     expect(container.querySelector(`#${institutionAnchor('Mill')} .cx-fact`).textContent).toBe('. Size: Village');
     expect(container.querySelector(`#${institutionAnchor('Wizard\'s tower')} .cx-fact`).textContent).toBe('. Size: Town and larger');

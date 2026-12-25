@@ -29,7 +29,7 @@ describe('the military lines that are true of any holder', () => {
   it('are two named lines of the military pool, and every other military line presumes a command', () => {
     expect(MILITARY_HOOKS_TRUE_OF_ANY_HOLDER instanceof Set).toBe(true);
     expect([...MILITARY_HOOKS_TRUE_OF_ANY_HOLDER].sort()).toEqual([
-      "They've noticed the same group of faces at multiple locations where incidents occurred. No one else has.",
+      "They've noticed the same group of faces wherever there has been trouble.",
       'They signed for supplies that never arrived, and the merchant who sold them is already spending the money.',
     ].sort());
     for (const t of MILITARY_HOOKS_TRUE_OF_ANY_HOLDER) expect(NPC_FACTION_LOYALTY.military.map(textOf)).toContain(t);

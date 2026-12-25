@@ -62,7 +62,9 @@ describe('the listing lies on the paper, in the Founding Worlds\' form', () => {
     expect(ring).not.toBeNull();
     const press = ring.querySelector('button.gx-pic');
     expect(press.getAttribute('aria-label')).toBe('Open Dunham');
-    expect(press.querySelector('img').style.height).toBe('120px');
+    // its height is the sheet's, 120 px at 1440, and grows with the paper (the owner, 2026-12-25)
+    expect(press.querySelector('img').style.height).toBe('var(--gx-pic-h, 120px)');
+    expect(rules(PAGE, '.sg .gx-results')).toMatch(/--gx-pic-h: clamp\(120px, 8\.3vw, 200px\)/);
     expect(press.querySelector('img').style.objectFit).toBe('cover');
   });
 
@@ -78,7 +80,7 @@ describe('the listing lies on the paper, in the Founding Worlds\' form', () => {
     expect(meta.nextElementSibling).toBe(desc);
     expect(desc.classList.contains('gx-line')).toBe(false);
     expect(rules(PAGE, '.sg .gx-desc')).toMatch(/-webkit-line-clamp: 3/);
-    expect(rules(PAGE, '.sg .gx-desc')).toMatch(/font-size: 16px/);
+    expect(rules(PAGE, '.sg .gx-desc')).toMatch(/font-size: max\(16px, calc\(0\.9 \* var\(--sg-text\)\)\)/); // never under 16 px, and grows with the paper (the owner, 2026-12-25)
     expect(rules(PAGE, '.sg .gx-desc')).toMatch(/line-height: 1\.5/);
   });
 

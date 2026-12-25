@@ -7,6 +7,9 @@
    ───────────────────────────────────────────────────────────────────────────── */
 
 
+/* One line for what stands beside a label, a list's names and an entry's words alike: the key column is the label column's width. */
+.lk-ledger-page { --lk-key: var(--lk-label); }
+
 /* L1 · the head flush left: the rating word at the head size, its sentences beneath, the one labelled field. */
 .lk-ledger-head { padding: 0 0 1rem; }
 .lk-ledger-rating { font-family: var(--_serif); font-size: var(--lk-t2); font-weight: 700; color: var(--_ink); line-height: 1.2; margin: 0 0 0.2rem !important; }
@@ -18,6 +21,7 @@
 /* Lines in a block, and the desk's paragraphs between blocks. */
 .lk-ledger-line { font-size: var(--lk-t4); color: var(--_ink-body); max-width: var(--lk-measure); margin-top: 0.35rem !important; }
 .lk-ledger-desk { font-size: var(--lk-t3); font-style: italic; color: var(--_ink-body); max-width: var(--lk-measure); margin: 0 0 1rem !important; }
+.lk-ledger-page > .lk-ledger-desk:last-child { margin-bottom: 0 !important; } /* the paper ends with the text (siteWash.css's foot) */
 
 /* Trade: the two lists side by side at desk width, stacked on a phone; the parts after them ruled off. */
 .lk-ledger-lists { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem 2rem; }

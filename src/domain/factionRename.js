@@ -101,7 +101,7 @@ import { deepClone } from './clone.js';
 import { factionIdFromName } from '../lib/entities.js';
 import { factionDisplayNameOf } from './factionRefs.js'; // SERVER-VEIL 18: an earlier name read by the one rule
 // 124e-12 (2): THE ONE MATCHER of a power's name in text, shared with the rename's door (`powerNameHeld.js`)
-import { substitutePowerName, powerNameHits, WORD_STARTS, WORD_ENDS, escapeForRegex } from './powerNameMatch.js';
+import { substitutePowerName, powerNameHits, ordinaryOpeningOf, WORD_STARTS, WORD_ENDS, escapeForRegex } from './powerNameMatch.js';
 import { governingFactionOf, nameOf } from './rulingPower.js';
 import { kindFromName, GUILD_NAMED, THIEVES_GUILD_NAMED } from './facts/powerKind.js'; import { bornNameOf } from '../data/basePowerNames.js';
 import { boughtHallOldNameOfCriminalRow } from '../data/boughtHallNames.js';
@@ -721,11 +721,13 @@ function rewriteOwn(target, key, newName) {
  * @param {string} key
  * @param {string} oldName
  * @param {string} newName
+ * @param {{ move: boolean, hold?: string[] }} [tokens]
+ * @param {string} [opening] ordinary words the field opens with, no power's name there: they stay (a power's description, `ordinaryOpeningOf`)
  */
-function rewriteProse(target, key, oldName, newName, tokens = HOLD_TOKENS) {
+function rewriteProse(target, key, oldName, newName, tokens = HOLD_TOKENS, opening = '') {
   const current = target?.[key];
   if (typeof current !== 'string' || !current) return false;
-  const next = substituteName(current, oldName, newName, tokens);
+  const next = opening + substituteName(current.slice(opening.length), oldName, newName, tokens);
   if (next === current) return false;
   target[key] = next;
   return true;
@@ -1181,7 +1183,7 @@ export function applyFactionRenameToSettlement(settlement, oldName, newName, opt
     // the page. Whole-word substitution is name-scoped, so a record that never
     // mentions the old name is untouched. This runs BEFORE the label check
     // because the check reads the name the two lines below are about to change.
-    mark(`${ROSTER}.desc`, rewriteProse(record, 'desc', oldName, newName, tokens));
+    mark(`${ROSTER}.desc`, rewriteProse(record, 'desc', oldName, newName, tokens, ordinaryOpeningOf(record.desc)));
     // A doubled-niche rival's tie to the faction it contests, on the RIVAL's record.
     mark(`${ROSTER}.contestsNiche`, rewriteKey(record, 'contestsNiche', oldName, newName));
     if (factionLabel(record) !== oldName) continue;
@@ -1267,7 +1269,7 @@ export function applyFactionRenameToSettlement(settlement, oldName, newName, opt
   const kept = isRecord(settlement.townPlaces) ? settlement.townPlaces : {};
   for (const key of ['unity', 'seats', 'governments']) for (const row of listOf(kept[key]) || []) if (isRecord(row)) mark(`townPlaces.${key}[].power`, rewriteKey(row, 'power', oldName, newName));
   // what their maker wrote on a power that is away meanwhile names the others as they are called now
-  for (const away of listOf(kept.powers) || []) if (isRecord(away) && isRecord(away.row)) mark('townPlaces.powers[].row.desc', rewriteProse(away.row, 'desc', oldName, newName, tokens));
+  for (const away of listOf(kept.powers) || []) if (isRecord(away) && isRecord(away.row)) mark('townPlaces.powers[].row.desc', rewriteProse(away.row, 'desc', oldName, newName, tokens, ordinaryOpeningOf(away.row.desc)));
 
   // 10-11. This save's own neighbour links.
   const links = listOf(settlement.interSettlementRelationships);

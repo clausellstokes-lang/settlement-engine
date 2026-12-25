@@ -36,7 +36,7 @@ import {
 import { crisisNameShown } from '../domain/display/defenseDisplay.js';
 import { criminalHouseShown, criminalPowerNamed } from '../domain/display/defenceWordsShown.js';
 import { gateFaithEvents } from '../domain/display/faithEventFilter.js';
-import { composeTonightSheet, personTagOf, printsAsWant, secretLeadOf, tonightHeadOf, TONIGHT_COPY } from '../domain/summary/tonightSheet.js';
+import { composeTonightSheet, moreLinesOf, personTagOf, printsAsWant, reasonLineOf, secretLeadOf, urgentOf, TONIGHT_COPY } from '../domain/summary/tonightSheet.js';
 import { andList, composeCrisisPage, CRISIS_PAGE_COPY, stakeRowsOf } from '../domain/crisis/crisisPage.js';
 // ⛔ ONE HOME PER SENTENCE (STYLE-0 §3's keep-on rules, applied by STYLE-RULINGS-2 B4, 2026-11-09):
 // the crisis page's two print rules are the PDF's, from one module.
@@ -160,15 +160,19 @@ function foundationsPage(record) {
  * in, not read off `vm.raw`: the two are the same object, but a composer handed `vm.raw` reads
  * as fed by two record shapes, which hides its reads from the observed-shape instrument.
  */
-function tonightPage(settlement) {
-  const sheet = composeTonightSheet(settlement);
+function tonightPage(settlement, audience) {
+  const sheet = composeTonightSheet(settlement, { audience });
+  const { crisis, urgent } = urgentOf(sheet);
+  const tensionLine = (t) => `- ${[t.name ? `**${esc(t.name)}**` : '', esc(t.text)].filter(Boolean).join(': ')}${t.sides.length ? ` ${TONIGHT_COPY.sides}: ${t.sides.map(esc).join(' · ')}.` : ''}`;
+  const more = (p) => moreLinesOf(p).map(l => ` ${l.label} ${esc(l.text)}`).join('');
   // THE OWNER'S VETO 3 (no connective lines): each hook prints its own text here, as it does on the
   // Plot Hooks page; no line points from one page to the other.
   const hookLine = (h) => `- ${h.source ? `**${esc(h.source)}**: ` : ''}${esc(h.text)}`; // whose hook it is, first (row 1556)
   return md(
-    sheet.opening ? md(`## ${tonightHeadOf(sheet)}`, esc(sheet.opening)) : null,
+    crisis ? md(`## ${crisis.head}`, esc(crisis.line)) : null,
+    urgent ? md(crisis ? '' : null, `## ${urgent.head}`, urgent.tensions.map(tensionLine), urgent.tensions.length && urgent.line ? '' : null, urgent.line ? esc(urgent.line) : null) : null,
     sheet.people.length ? md('', `## ${TONIGHT_COPY.people}`, sheet.people.map(p =>
-      `- **${esc(p.name)}** (${esc(personTagOf(p))})${p.line ? `: ${!printsAsWant(p) ? esc([secretLeadOf(p), p.line].filter(Boolean).join(' ')) : p.sameAs ? `${TONIGHT_COPY.wantsSame} ${esc(p.sameAs)}.` : `${TONIGHT_COPY.wants} ${esc(p.line)}`}` : ''}`)) : null,
+      `- **${esc(p.name)}**${personTagOf(p) ? ` (${esc(personTagOf(p))})` : ''}${p.line || p.reason || moreLinesOf(p).length ? ':' : ''}${p.reason ? ` ${esc(reasonLineOf(p))}` : ''}${p.line ? ` ${!printsAsWant(p) ? esc([secretLeadOf(p), p.line].filter(Boolean).join(' ')) : p.sameAs ? `${TONIGHT_COPY.wantsSame} ${esc(p.sameAs)}.` : `${TONIGHT_COPY.wants} ${esc(p.line)}`}` : ''}${more(p)}`)) : null,
     sheet.facts.length ? md('', `## ${TONIGHT_COPY.facts}`, sheet.facts.map(f => `- **${esc(f.label)}**: ${esc(f.text)}`)) : null,
     sheet.hooks.length ? md('', `## ${TONIGHT_COPY.hooks}`, sheet.hooks.map(hookLine)) : null,
   ) || null;
@@ -179,13 +183,13 @@ function tonightPage(settlement) {
  * same composer (domain/crisis/crisisPage.js), one per active crisis, worst first; none for a calm
  * town. Rides the Tonight chapter's inclusion.
  */
-function crisisJournalPage(settlement) {
+function crisisJournalPage(settlement, audience) {
   const sections = composeCrisisPage(settlement);
   if (!sections.length) return null;
   // The two facts print once, on the Tonight page this page rides; every house keeps its own stake row
   // (the PDF's rules, pdf/lib/crisisPrint.js; veto 3). A cast row reads as the tab's does: "{name} · {reason}"
   // (SW-9b-B A13: the reason is a lower-case fragment, never a sentence after a full stop).
-  const printedFacts = composeTonightSheet(settlement).facts;
+  const printedFacts = composeTonightSheet(settlement, { audience }).facts;
   return md(...sections.map(s => ({ ...s, stakeLines: stakeLines(s.stakes), seeFirst: unprintedFacts(s.seeFirst, printedFacts) })).map(s => md(
     '', `## ${esc(s.line)}`,
     s.summary ? esc(s.summary) : null,
@@ -274,7 +278,7 @@ function powerPage(vm, houses = [], settlement = vm.raw) {
       // The tension's key in words ("Resource scarcity"), no severity range ("minor / major").
       `- **${esc(tn.label ? tensionNameOf(tn.label) : 'Tension')}**${tn.description ? `: ${esc(houseLabelsInTextShownIn(tn.description, houses, settlement))}` : ''}`)) : null,
     p.conflicts.length ? md('', '## Active conflicts', worstFirst(p.conflicts).map(c =>
-      `- **${esc((c.parties || []).join(' against '))}**${c.intensity ? ` (${esc(c.intensity)})` : ''}${c.issue ? `: ${esc(fullStop(c.issue))}` : ''}${c.stakes ? ` At stake: ${esc(fullStop(c.stakes))}` : ''}`)) : null,
+      `- **${esc((c.parties || []).join(' against '))}**${c.intensity ? ` (${esc(c.intensity)})` : ''}${c.issue ? `: ${esc(fullStop(c.issue))}` : ''}${c.stakes ? ` At stake: ${esc(fullStop(c.stakes))}` : ''}${c.pointPeople ? ` ${esc(c.pointPeople)}` : ''}`)) : null,
     whoRunsLines(vm.dm, settlement),
   );
 }
@@ -359,7 +363,7 @@ function markWordOnPage(settlement, kind, src) {
 
 function economicsPage(vm, settlement = vm.raw) { // W2-C-LEAVES-8: the settlement handed in (tonightPage's idiom), not read off vm.raw
   const e = vm.economics;
-  const trade = tradeListsAsPrinted(settlement); // W2-C-LEAVES-7 item 8: the tab's lists (a siege that stops trade: no Imports row)
+  const trade = tradeListsAsPrinted(settlement, { audience: 'owner' }); // W2-C-LEAVES-7 item 8: the tab's lists (a siege that stops trade: no Imports row)
   // E12 (TAIL-EXPORTS-JOURNAL-2 batch 3): an income share or a supply chain that lives on what the crisis stops is
   // marked by the crisis leaf (an income share by the record's source, a chain by the record's chain id): a share,
   // which prints no description, takes the leaf's word after its name (the Institutions tab's form for a row with no
@@ -367,7 +371,7 @@ function economicsPage(vm, settlement = vm.raw) { // W2-C-LEAVES-8: the settleme
   // PDF-2b item 4 (the chair's second reader's LOW 1, 2026-11-18): the records of the rows the view model prints, in its
   // order: it drops a chain with no print label (`viewModelBodySlices.js`, UPKEEP-14 (j)), so `e.chains[i]` pairs with
   // these, never with `activeChains[i]` by bare index (a dropped chain would hand its word and its mark to the next row).
-  const records = (settlement?.economicState?.activeChains || []).filter((c) => chainPrintName(c, settlement).label);
+  const records = chainsOnPage(settlement).filter((c) => chainPrintName(c, settlement).label);
   // LEFT-PDF L1 (BRIEF-LEFT, 2026-11-17; vetoable by the owner): a share is marked as the Economics tab marks it, by its
   // crisis AND by its houses short (`economicsCrisisMarks.js :: incomeMarkShown`, through the PDF's reader
   // `crisisMarksOnPage.js`): its word after its name ("short"), the head line's crisis and its short sentence.
@@ -617,8 +621,8 @@ export function buildJournalPages(vm, { variant = 'canon_dossier', faithUnlocked
 
   if (inc('overview'))            push('Overview', overviewPage(vm, { historyPrinted: inc('historyFounding') }));
   if (inc('systemState'))         push(FOUNDATIONS_COPY.title, foundationsPage(vm.active || settlement));
-  if (inc('tonightAtTheTable'))   push(TONIGHT_COPY.title, tonightPage(settlement));
-  if (inc('tonightAtTheTable'))   push(CRISIS_PAGE_COPY.tab, crisisJournalPage(vm.narrativeMode && vm.active ? vm.active : settlement)); // row 1457: the narrated paragraph, as the settlement's page Crisis prints it
+  if (inc('tonightAtTheTable'))   push(TONIGHT_COPY.title, tonightPage(settlement, spec.audience));
+  if (inc('tonightAtTheTable'))   push(CRISIS_PAGE_COPY.tab, crisisJournalPage(vm.narrativeMode && vm.active ? vm.active : settlement, spec.audience)); // row 1457: the narrated paragraph, as the settlement's page Crisis prints it
   if (inc('npcQuickRef'))         push('NPC quick reference', narrated('npcs', npcQuickRefPage(vm, settlement)));
   if (inc('notableNpcs')) {
     for (const n of /** @type {any[]} */ (notableNpcs(vm.npcs.sorted || []))) {
@@ -868,3 +872,4 @@ import { criminalHouseNameShown } from '../domain/display/criminalHouseNameShown
 import { arrivalPassage, narratedPassage } from './heldPassages.js'; // rows 1458, 1488
 import { keepAsTyped, townPrinted } from '../domain/display/townPrinted.js'; // rows 472, 480: the pages' last step
 import { influenceGroups } from '../domain/people/cardPowers.js'; // the book's groups of people
+import { chainsOnPage } from '../domain/display/chainsOnPage.js'; // E5: the chains a page prints

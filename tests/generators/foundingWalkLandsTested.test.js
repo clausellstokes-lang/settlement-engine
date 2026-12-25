@@ -4,7 +4,7 @@
  * `foundingRowAdmits.js :: admittedRow` resolves a refused Origin row to "the next admitted row" of its pool (the
  * terrain's rows, then the commodity hooks), and an untested row was admitted everywhere: 95 of the 436 moved rows
  * landed on "was founded on rich farmland granted to a favoured noble", 81 with no crop (`r2r-thorp-8`); "grew around
- * a ferry crossing that became the first bridge only three generations ago" printed beside a River ferry and no bridge
+ * a ferry crossing, where the first bridge was built only three generations ago" printed beside a River ferry and no bridge
  * (bar0-village-calm-rand-1). THE RULING: "the next admitted row" is a row whose own test holds; every row a walk can
  * land on carries a test; the farmland row names a grant, so it joins the founder pass-over.
  *   W1 every row a walk can land on (any terrain pool, alone or with any commodity hooks) carries its own test, or
@@ -56,7 +56,7 @@ const TRUE_OF_THE_POOL = new Set([
   TERRAIN_NARRATIVE_HOOKS.isolated[2], // isolated
   TERRAIN_NARRATIVE_HOOKS.mountain[1], TERRAIN_NARRATIVE_HOOKS.mountain[5], // the mountains' pass
   'developed where two droving roads crossed, because animals needed water and drovers needed ale', // the livestock hooks
-  "attracted practitioners seeking ingredients found nowhere else within three days' travel", // the alchemy hooks
+  "grew because ingredients for alchemy were found here and nowhere else within three days' travel", // the alchemy hooks
 ]);
 
 describe('the Origin walk lands only on a row whose own test holds', () => {
@@ -84,10 +84,10 @@ describe('the Origin walk lands only on a row whose own test holds', () => {
   it('W2: the collected towns print no false Origin row, and the row they print passes its own test (every row)', () => {
     expectNoSeedFailures(collectSeedFailures([
       ['r2r-thorp-8', /rich farmland granted/], // the reader's town: farmland, no crop
-      ['bar0-village-calm-rand-1', /ferry crossing that became the first bridge/], // the bar's #300: a ferry, no bridge
-      ['rr3-thorp-calm-rand-4', /rich farmland granted/], ['rr3-thorp-under_siege-rand-4', /ferry crossing that became/],
+      ['bar0-village-calm-rand-1', /ferry crossing, where the first bridge was built/], // the bar's #300: a ferry, no bridge
+      ['rr3-thorp-calm-rand-4', /rich farmland granted/], ['rr3-thorp-under_siege-rand-4', /ferry crossing, where the first bridge was built/],
       ['rr3-hamlet-mass_migration-rand-1', /^grew from a logging camp$/], ['rr3-village-under_siege-rand-4', /^grew from a logging camp$/],
-      ['rr3-thorp-famine-rand-0', /herders gathered/], ['rr3-thorp-religious_conversion-rand-5', /grain storage depot/],
+      ['rr3-thorp-famine-rand-0', /herders used to gather/], ['rr3-thorp-religious_conversion-rand-5', /grain store for a larger city/],
     ], ([seed, gone]) => {
       const s = born(/** @type {string} */ (seed));
       expect(typeof s.history?.founding, `${seed}: a founding`).toBe('object');
@@ -99,10 +99,10 @@ describe('the Origin walk lands only on a row whose own test holds', () => {
   it('W3: the guard towns keep each cured row where the record makes it true (every row)', () => {
     expectNoSeedFailures(collectSeedFailures([
       ['rr3x-town-mass_migration-crossroads-0', /rich farmland granted/], // R2-CODE-A-13 (ruling (4)): re-keyed by identity, the farmland row beside its own founder (a noble granted lands); the metropolis's founder is an imperial decree
-      ['rr3x-metropolis-succession_void-river-2', /ferry crossing that became the first bridge/],
+      ['rr3x-metropolis-succession_void-river-2', /ferry crossing, where the first bridge was built/],
       ['rr3x-metropolis-religious_conversion-isolated-0', /^grew from a logging camp$/],
-      ['r2r-thorp-37', /herders gathered/], // TAIL-NARRATIVE FA (ruling (N3)): re-keyed by identity, the herders row beside a founder who can be herders (a pair of siblings); the metropolis's founder (the slow accretion of three settlements) cannot
-      ['rr3x-metropolis-religious_conversion-road-0', /grain storage depot/],
+      ['r2r-thorp-37', /herders used to gather/], // TAIL-NARRATIVE FA (ruling (N3)): re-keyed by identity, the herders row beside a founder who can be herders (a pair of siblings); the metropolis's founder (the slow accretion of three settlements) cannot
+      ['rr3x-metropolis-religious_conversion-road-0', /grain store for a larger city/],
     ], ([seed, kept]) => {
       const s = born(/** @type {string} */ (seed));
       expect(String(s.history.founding.reason), `${seed}: the row, true here`).toMatch(/** @type {RegExp} */ (kept));

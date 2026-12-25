@@ -33,6 +33,7 @@ scopedEnv.test('the daily worker closes by its own row: no caller, no phrase, no
     assertEquals(asked, [
       ['process_account_deletions', { p_actor: null, p_grace_days: taken, p_limit: 500 }],
       ['claim_account_deletion_cleanup_jobs', { p_limit: 25, p_stale_after_minutes: 30 }],
+      ['support_pictures_without_message', { p_limit: 200 }], // 268: the pictures of no message, after the accounts
     ]);
   }
 });

@@ -11,10 +11,13 @@
  *     the top of a page and no longer at its end, src/lib/topPicture.js; it faded there before);
  * (6) FOLDED (BOX FOLDS 1, in place of the ribbon, which is gone): each part its one line under the kit's down mark, the box still
  *     outside the sheet, painted, and as short as its lines; open, the down mark (the chair's correction of 18:41 UTC).
+ * THE BOX'S HEIGHT ON THE PAGE is not held here: since the owner's word of 2026-12-25 it rises with the first scroll and stays 48 px
+ * under the header (e2e/bookmarks-one-spot.spec.js); this file's own rules hold at that place unchanged (read again that day).
  * RE-AIMED BY BOX FOLDS 1 (the chair's N-96 signature for that unit): "Hide", the ribbon and the key `sf:dossier:rail` are gone.
  * The real app through the repository's own browser seam, as e2e/dossier-bookmarks.spec.js reaches the maker's page.
  */
 import { test, expect } from '@playwright/test';
+import { standsOnCreate } from './support/savedOnCreate.js';
 
 const MOCK_FREE_AUTH = {
   user: { id: 'mock-free-e2e', email: 'wanderer@example.test', user_metadata: {} },
@@ -51,7 +54,7 @@ async function makerPage(page) {
   const save = page.locator('.lk-dr__verbs--draft').getByRole('button', { name: /^Save to Library$/ });
   await expect(save).toBeVisible({ timeout: 40_000 });
   await save.click();
-  await expect(page.getByRole('button', { name: /Saved to Library/ })).toBeVisible({ timeout: 10_000 });
+  await expect(standsOnCreate(page), 'saved: its own page stands on Create').toBeVisible({ timeout: 10_000 });
   const id = await page.evaluate((key) => String(JSON.parse(localStorage.getItem(key) || '[]')[0]?.id ?? ''), SAVES_KEY);
   expect(id).toBeTruthy();
   await page.goto(`/settlements/${encodeURIComponent(id)}`);
@@ -231,7 +234,7 @@ test.describe('THE BOOKMARKS AS A BOX OUTSIDE THE DOSSIER\'S SHEET, attached to 
   for (const [face, side] of [['saved', 'left'], ['made', 'left'], ['saved', 'right'], ['made', 'right']]) {
     test(`the sheet's width open and folded, and the folds, at five widths: ${face}${side === 'right' ? ', the right side' : ''}`, async ({ page }) => {
       await page.setViewportSize({ width: 1440, height: 900 });
-      const toRight = async () => { await page.goto('/account?section=preferences'); await page.getByRole('radio', { name: 'Right side' }).check(); };
+      const toRight = async () => { await page.goto('/account?section=preferences'); await page.getByRole('button', { name: 'Right side', exact: true }).click(); };
       if (face === 'saved') {
         await makerPage(page);
         if (side === 'right') { const town = page.url(); await toRight(); await page.goto(town); await expect(page.locator('[role="tabpanel"]')).toBeVisible({ timeout: 30_000 }); }
@@ -300,7 +303,7 @@ test.describe('THE BOOKMARKS AS A BOX OUTSIDE THE DOSSIER\'S SHEET, attached to 
   for (const face of ['saved', 'made']) {
     test(`the right side, mirrored and clear of the window's lower right corner: ${face}`, async ({ page }) => {
       await page.setViewportSize({ width: WINDOWS[0][0], height: WINDOWS[0][1] });
-      const right = async () => { await page.goto('/account?section=preferences'); await page.getByRole('radio', { name: 'Right side' }).check(); };
+      const right = async () => { await page.goto('/account?section=preferences'); await page.getByRole('button', { name: 'Right side', exact: true }).click(); };
       if (face === 'saved') {
         await makerPage(page);
         const town = page.url();

@@ -4,6 +4,7 @@
  * consistent forms"; RE-AIMED by the owner's words of the same day, about 13:58 UTC "just five below", 14:20 "to replace all the long list ... in every
  * edit mode", 15:35 "at most up to 5 ready text ... you add the dice outline to the right and it rerolls ready text").
  * (w) A temperament and a flaw are single words: found by typing, or written; no list of them stands on the page.
+ * RE-AIMED (TRAIT CHOICES, the owner's words of 2026-12-25): such a line holds several, and its own words stand among the five on the black blot.
  * (x) At most five ready ones stand under the line one is in, others than the one that stands; one pressed keeps its place on the black blot; the die
  *     brings five others and chooses nothing, and nothing is shown again until every one has been shown.
  */
@@ -63,18 +64,19 @@ describe('an NPC\'s page is short', () => {
       const listed = personAttributeOptions(s, person.id, 'temperament', { part });
       const five = said(await comeTo(container, part));
       expect(five, part).toHaveLength(HAND);
-      expect(five.filter((x) => !listed.options.includes(x) || x === listed.current), part).toEqual([]);
+      expect(five.filter((x) => !listed.options.includes(x)), part).toEqual([listed.current]);
+      expect(onBlot(readyOf(container, part)), part).toEqual([listed.current]);
       expect(lineOf(container, part).value).toBe(listed.current);
     }
     const flaws = personAttributeOptions(s, person.id, 'temperament', { part: 'flaw' });
     const word = flaws.options.find((o) => o !== flaws.current);
-    const found = typeName(container, 'flaw', word.slice(0, 3));
+    const found = typeName(container, 'flaw', `${flaws.current}, ${word.slice(0, 3)}`);
     expect(said(found)).toContain(word);
     expect(said(found).filter((x) => !flaws.options.includes(x)), 'ready ones alone').toEqual([]);
     fireEvent.click(found.find((b) => b.textContent === word));
     await waitFor(() => expect(steps()).toHaveLength(1), { timeout: 60_000 });
-    expect(steps()[0].change).toMatchObject({ kind: 'set-person-attribute', attribute: 'temperament', part: 'flaw', value: word });
-    await waitFor(() => expect(lineOf(container, 'flaw').value).toBe(word));
+    expect(steps()[0].change).toMatchObject({ kind: 'set-person-attribute', attribute: 'temperament', part: 'flaw', typed: `${flaws.current}, ${word}` });
+    await waitFor(() => expect(lineOf(container, 'flaw').value).toBe(`${flaws.current}, ${word}`));
     // a word of one's own: Enter takes what is written, never the name found beside it
     typeName(container, 'temperament', 'mood');
     fireEvent.keyDown(lineOf(container, 'temperament'), { key: 'Enter' });

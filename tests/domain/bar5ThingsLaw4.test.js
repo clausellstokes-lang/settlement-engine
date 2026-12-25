@@ -65,7 +65,7 @@ const AGO = /\b(two|three|four|five|six|seven|eight|nine|ten|\d+) (weeks|months)
 const SIEGE_WORD = /besieg|\bsiege\b|blockad/i;
 const SIEGE_AGE = /\bsiege has entered its (first|second|third|fourth|fifth|sixth) week\b/i;
 const NUM = /** @type {Record<string, number>} */ ({ two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, first: 1, second: 2, third: 3, fourth: 4, fifth: 5, sixth: 6 });
-const PATRON = /\bowes? (?:their|his|her) (?:post|position|office|seat|appointment) to a patron\b/i;
+const PATRON = /\bowes? (?:their|his|her) (?:post|position|office|seat|appointment) to a patron\b|\bthe patron who got (?:them|him|her) (?:their|his|her) (?:post|position|office|seat|appointment)\b/i;
 const CLAY_WORDS = /\bfired clay\b|\bfresh pots\b|\bcrates of pots\b/i;
 const CLAY_HOUSE = /potter|brick|tile|ceramic/i;
 const CHARCOAL_WORDS = /\bcharcoal smoke\b|\bcharcoal clamps\b/i;
@@ -150,7 +150,7 @@ describe('LAW 4, the people\'s lines: no line names a notary, a count of weeks, 
       ...base,
       institutions: [{ name: 'Household elder' }, { name: 'Charcoal burner' }, { name: 'Dwellings (1-8)' }],
       npcs: [{ name: "Treasa O'Brien", role: 'the household elder', title: 'the household elder', institution: { key: 'Household elder' },
-        plotHooks: ['They owe their post to a patron who has started asking for repayment in favours they cannot grant openly.'] }], // C30295
+        plotHooks: ['The patron who got them their post has started asking for favours they cannot grant openly.'] }], // C30295
       arrivalScene: 'Kiln smoke hangs over Ioannochorion, and the dust of fired clay is on everything.', // C15951
     };
     const lines = [...printedStringsOf(town),
@@ -207,8 +207,8 @@ describe('the three facts the cure made, pinned to the catalogue they copy', () 
     expect(admits(/dust of fired clay/, pool.dominant)).toBe(false);
     expect(admits(/^Old kiln dust/, pool.dominant)).toBe(false);
     expect(admits(/^Fresh pots/, pool.lines)).toBe(false);
-    expect(admits(/^Drying boards/, pool.lines)).toBe(false);
-    expect(admits(/^Charcoal smoke lingers/, pool.lines)).toBe(true);
-    expect(admits(/^A thread of kiln smoke/, pool.lines)).toBe(true);
+    expect(admits(/^The drying boards outside a workshop/, pool.lines)).toBe(false);
+    expect(admits(/^The lane is thick with sweetish charcoal smoke/, pool.lines)).toBe(true);
+    expect(admits(/^Kiln smoke rises over the roofs/, pool.lines)).toBe(true);
   });
 });

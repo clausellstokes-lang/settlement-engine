@@ -50,7 +50,8 @@ const ROWS = /** @type {Array<[string, string, string]>} */ ([
   // ('@c:<pool>': the member of the constraint pool the town prints)
   ['r2r-village-27', 'With nothing threatening, it is hard to win the coin and the say that would be needed if trouble came.', '@c:military__stable__dominant'],
   // PP4 (C13193's town, Weihu: Tian Ma and Xiao Gao "disagree often and trust completely")
-  ['bar0-hamlet-calm-rand-12', 'They cooperate efficiently and neither trusts the other at all.', 'Ix Nahau Balam and Ix Zacbeliz Cuy trade favours on a strict count.'],
+  // RE-PICKED 2026-12-25 (the lanes joined): bar0-hamlet-calm-rand-12 -> 56, the lowest of its family that holds such a pair
+  ['bar0-hamlet-calm-rand-56', 'They work well together without trusting each other at all.', 'Manjarikā and Rājyavardhana from Karunkal trade favours on a strict count.'],
   // PP6 (a coordinated crime wave beside it)
   ['r2r-city-0', 'Well-funded city watch; it keeps order reliably and is growing more sure of its own authority.', 'City watch; it answers for keeping order and is growing more sure of its own authority.'],
 ]);
@@ -58,7 +59,7 @@ const ROWS = /** @type {Array<[string, string, string]>} */ ([
 const KEEP = /** @type {Array<[string, string]>} */ ([
   ['r2r-village-27', '@military__stable__dominant'], // RE-KEYED BY IDENTITY (PEOPLE-1 B1): the armed calm row's pool, a member of which prints
   ['r2r-village-13', '@c:religious__stable__dominant'], // RE-KEYED BY IDENTITY (PEOPLE-1 B1b): the faith's calm constraint is pooled
-  ['bar0-hamlet-calm-rand-5', 'Úlfeid Vékelsdóttir and Eyvind inn fríski disagree often and trust completely.'], // the pair's first trust line stands
+  ['bar0-hamlet-calm-rand-5', 'Úlfeid Vékelsdóttir and Eyvind inn fríski often disagree. Each has seen the other be right when it was costly, and they trust each other completely.'], // the pair's first trust line stands
 ]);
 
 /** @type {Record<string, string>} */

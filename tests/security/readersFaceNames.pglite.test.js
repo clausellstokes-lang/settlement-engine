@@ -12,7 +12,7 @@ import { readerFaceOf, readerSeat } from '../../src/domain/seat/readerFace.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget: never tune to a measured boot (see pgliteHookTimeoutRatchet.test.js)
 const clone = (v) => JSON.parse(JSON.stringify(v));
-const LEVIES = 'The council has been debating market levies for three months. The merchants have stopped attending the sessions. Both sides are now acting as if the other has already lost.';
+const LEVIES = 'The council has been debating market levies for three months. The merchants have stopped attending the sessions. Each side behaves as if it had already won.';
 const FOLK = { way: 'office', box: 'folk.town.office', name: 'Town Mayor', title: 'Mayor', desc: 'The townsfolk choose a mayor.', modifier: null, modifiers: [], verdicts: null };
 /** A town whose seat is held by the power named, which the maker hides where `hidden`; its other rows' words, its casts and its old lines as given. */
 const place = (holder, kind, category, { rows = [], tie = '', cast = {}, legacy = '', stock = '', event = '', hidden = true } = {}) => ({ name: 'Word Ford', tier: 'town', population: 1200, pressureSentence: LEVIES,

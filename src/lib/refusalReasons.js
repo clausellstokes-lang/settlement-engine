@@ -218,7 +218,7 @@ export const REFUSAL_SURFACES = Object.freeze({
   HOME_HERO: 'homeHero',
   /** The curated sample strip (components/generate/FoundingWorlds.jsx). */
   FOUNDING_WORLDS: 'foundingWorlds',
-  /** §02's "Forge this exact town" (components/home/LandingArtifacts.jsx). */
+  /** §02's "Visit Cnocby" (components/home/LandingArtifacts.jsx). */
   LANDING_ARTIFACTS: 'landingArtifacts',
   /** The wizard's own Generate + the dossier's Regenerate (components/GenerateWizard.jsx). */
   GENERATE_WIZARD: 'generateWizard',

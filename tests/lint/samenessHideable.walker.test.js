@@ -682,31 +682,37 @@ const readRel = (rel) => (existsSync(join(ROOT, rel)) ? readFileSync(join(ROOT, 
  * `unreadFaults` reds the entry the day any file under `src/` names its module in an import specifier: the walker then reds
  * until the table's real declaration is written with its reader in hand. Each entry: the hand ref, why it is unread, and
  * the lane that owes its reader.
- * @type {ReadonlyArray<{ ref: string, reason: string, owedBy: string }>}
+ * `keyReaders`: a file that reads the table's KEYS and prints none of its words, named exactly, each with its reason above it.
+ * @type {ReadonlyArray<{ ref: string, reason: string, owedBy: string, keyReaders?: ReadonlyArray<string> }>}
  */
 const UNREAD_ON_THIS_LINE = Object.freeze([
   {
     ref: 'src/data/tensionSideMeanings.js :: TENSION_SIDE_MEANINGS',
     reason: 'the sides table of the trouble half (PAGE-7): no file under src/ imports it on this line; its one reader, `src/domain/display/tensionShown.js`, is the display lane\'s and not yet on this line',
     owedBy: 'the display lane (PAGE-9: tensionShown.js)',
+    // TONIGHT (2026-12-25): the Tonight page reads which party a side means, to find that power's first person; it prints no
+    // word of the table (the sides it prints are the record's own). An importer not named here still reds, and so does a stale name.
+    keyReaders: ['src/domain/summary/tonightPressing.js'],
   },
 ]);
 /**
  * The faults of the unread arm: an entry that names no hand row; an entry whose module some file under `src/` (but its own)
  * names in an import specifier, static or dynamic (`from`, `import`, `import(`, `require(` before a quoted specifier that holds
- * the module's basename: over-detects, never under-detects).
- * @param {ReadonlyArray<{ ref: string }>} unread @param {string[]} refs the hand list's tables
+ * the module's basename: over-detects, never under-detects), other than a named `keyReaders` file; a named file that no longer does.
+ * @param {ReadonlyArray<{ ref: string, keyReaders?: ReadonlyArray<string> }>} unread @param {string[]} refs the hand list's tables
  * @param {Array<{ rel: string, text: string }>} files the files under `src/`
  */
 export function unreadFaults(unread, refs, files) {
   /** @type {string[]} */ const out = [];
-  for (const { ref } of unread) {
+  for (const { ref, keyReaders = [] } of unread) {
     if (!refs.includes(ref)) out.push(`${ref}: names no hand row`);
     const rel = ref.split(' :: ')[0];
     const base = (rel.split('/').pop() ?? '').replace(/\.[cm]?[jt]sx?$/, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const spec = new RegExp(String.raw`(?:\bfrom|\bimport|\brequire)\s*\(?\s*['"\x60][^'"\x60]*${base}[^'"\x60]*['"\x60]`);
     const readers = files.filter((f) => f.rel !== rel && spec.test(f.text)).map((f) => f.rel);
-    if (readers.length) out.push(`${ref}: imported by ${readers.join(', ')}`);
+    const unnamed = readers.filter((rel) => !keyReaders.includes(rel));
+    if (unnamed.length) out.push(`${ref}: imported by ${unnamed.join(', ')}`);
+    for (const rel of keyReaders) if (!readers.includes(rel)) out.push(`${ref}: ${rel} no longer imports it`);
   }
   return out;
 }
@@ -889,6 +895,9 @@ describe(`the hideable-house walker of the sameness pools (base ${BASE})`, async
       const lazy = { rel: 'src/domain/display/lazySides.js', text: 'export const load = () => import(`../../data/tensionSideMeanings`);' };
       expect(unreadFaults([{ ref }], [ref], [lazy])).toHaveLength(1);
       expect(unreadFaults([{ ref }], [], [])).toEqual([`${ref}: names no hand row`]);
+      expect(unreadFaults([{ ref, keyReaders: [reader.rel] }], [ref], [reader])).toEqual([]);
+      expect(unreadFaults([{ ref, keyReaders: [reader.rel] }], [ref], [reader, lazy])).toEqual([`${ref}: imported by ${lazy.rel}`]);
+      expect(unreadFaults([{ ref, keyReaders: [reader.rel] }], [ref], [])).toEqual([`${ref}: ${reader.rel} no longer imports it`]);
     });
 
     test('DECLARED CRIME KEYS (the chair, 19:58): a line under a declared key reds by key; a cite not found faults', () => {
@@ -937,14 +946,14 @@ describe(`the hideable-house walker of the sameness pools (base ${BASE})`, async
       /** @type {Record<string, [string, string]>} word -> [a hit, a non-hit] */
       const cases = {
         organised: ['A chapter of organized crime. Thirty to a hundred members.', 'Guild-organised carpenters, joiners and wrights.'],
-        underground: ['A standing underground market dealing contraband, forged papers, and services no law permits.', 'Drains laid underground.'],
-        criminal: ['Miles of tunnel and catacomb turned to shelter for criminals and refugees alike.', 'Commercial, criminal, and ecclesiastical benches, each in its own house.'],
+        underground: ['A standing underground market dealing contraband, forged papers, and services no law permits.', 'Drains laid underground, which is uncommon.'],
+        criminal: ['Miles of tunnel and catacomb turned to shelter for criminals and refugees.', 'Commercial, criminal, and ecclesiastical benches, each in its own house.'],
         gang: ['The criminal syndicate the city has never rooted out, for fear that open gang war would be worse.', 'A stone quarry, its blocks cut and dressed by a gang of quarrymen.'],
         crime: ['A crime wave the watch cannot stem.', 'Separate courts for trade, for crime, and for the church.'],
         corrupt: ['Bribes and corrupted border infrastructure hold it together.', 'Corrupt, vain and quick to anger.'],
         racket: ['A "security fee" that is, in practice, a protection racket.', 'The racket of the mill wheel never stops.'],
         shadow: ['A shadow market trades behind the granary.', 'Never end up in their shadow.'],
-        thief: ['On the payroll of the thieves\' guild as a silent informant.', 'Enough to discourage the casual thief.'],
+        thief: ['On the payroll of the thieves\' guild, and tells it what they hear.', 'Enough to discourage the casual thief.'],
         clandestine: ['An entirely clandestine trade in persons.', 'An open trade in persons.'],
         syndicate: ['The syndicate takes its cut.', 'The guild takes its cut.'],
         underworld: ['An underworld power the city has never rooted out.', 'A power the city has never rooted out.'],
@@ -958,7 +967,7 @@ describe(`the hideable-house walker of the sameness pools (base ${BASE})`, async
         expect(crimeTextForm(miss), miss).toBeNull();
       }
       expect(crimeTextForm('Several courts sitting at once, each to its province: commercial, criminal, appellate, ecclesiastical.')).toBeNull();
-      expect(crimeTextForm('Holds debtors, criminals, and political prisoners alike.')).toBe('criminal'); // the plural is kept
+      expect(crimeTextForm('Debtors and criminals are kept here, and political prisoners with them.')).toBe('criminal'); // the plural is kept
     });
 
     test('THE WATCH: a new line with a bare crime word outside both form sets is listed, not red; seen, or a form\'s word, it is not listed', () => {

@@ -38,7 +38,8 @@ function born(seed) {
 /** [town, the text that must not print in the ties and secrets, what prints in its place] */
 const ROWS = /** @type {Array<[string, string, string]>} */ ([
   // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the merge of the names lane into the new births): the lowest r2r-hamlet whose debtor's own secret exchanges this same line (was r2s-religious_conversion-village-0, Wilhelm Hoffmann and Roswitha Becker)
-  ['r2r-town-270', 'One Rabbit once spoke up for Eight Crocodile when it cost', 'Eight Crocodile once spoke up for One Rabbit when it cost'],
+  // RE-KEYED 2026-12-25 (the lanes joined): was r2r-town-270, whose two are tied no more by a debt; the lowest village above it whose debt the debtor's own secret turns about
+  ['r2r-village-437', 'Aza Uotmar still owes Sigebrecht Saargrunder for an old kindness', 'Sigebrecht Saargrunder still owes Aza Uotmar for an old kindness'],
   // RE-AIMED BY THE NEW KINDS (TIES 3, the chair's ruling of 14:24 UTC on 2026-12-21): r2s-mass_migration-thorp-2's debt is
   // now dealt another kind, and no r2s-mass_migration-thorp of 800 holds an exchanged debt; the witness moves to the lowest
   // exchanged debt of r2r-village (Ljubica Kovalev's own secret says she owes Hristina Popov; was Ivana Sidorov and Kateryna Kozlov)
@@ -58,7 +59,7 @@ const KEEP = /** @type {Array<[string, string]>} */ ([
   // r2r-village whose debt line the debtor's own secret agrees with (was Lofn Halfdarson and Thorstein Ljotsson)
   // RE-AIMED BY THE GROWN HEADS (TIES 3, the chair's ruling (a) of 2026-12-21, change (iii)): the same pair, its debt now drawn at another index
   // MEASURED ON THE WORDS BASE (the ties lane and the names lanes both moved this witness): the lowest of its family that holds the claim on the merged tree (was r2r-village-23 on the ties lane)
-  ['r2r-town-120', 'Indīvaraprabhā from Somagundi owes Devaprasāda son of Devasharman a great deal, and neither has ever said so aloud.'], // the debtor's own secret agrees
+  ['r2r-town-120', 'Indīvaraprabhā from Somagundi owes Devaprasāda son of Devasharman a great deal, and they have never spoken of it.'], // the debtor's own secret agrees
   // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the merge of the names lane into the new births): the same town's one old debt, never exchanged
   ['r2r-hamlet-32', 'Years ago Amandus son of Pistus did Appius Stertinius a favour too large to repay'], // the debtor's own secret agrees
   // BAR3-CLOSE-SWEEP-A (2026-11-15): the same famine secret in the places branch's b7bf413a7 words (H1), P4's sentence name

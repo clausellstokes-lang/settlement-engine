@@ -194,7 +194,7 @@ export const CRISIS_SUMMARY_POOLS = Object.freeze({
     tonight: {
       official: 'Every plan {name}\'s leaders make must first pass the creditor, and most of them do not.',
       watch: 'The creditor\'s people in {name} are watching for anything worth taking in place of payment.',
-      newcomer: 'A stranger in {name} might be the creditor\'s next collector, or somebody who can help with the debt.',
+      newcomer: 'Someone new in {name} might be the creditor\'s next collector, or somebody who can help with the debt.',
       trade: 'Every coin {name} earns is spoken for before it arrives, and the creditor decides what is left.',
     },
   }),
@@ -418,7 +418,7 @@ export const CRISIS_SUMMARY_POOLS = Object.freeze({
       local: 'The war is far from {name}, but it touches every household: the prices, the news, the carts going by.',
       trade: 'The war takes much of the money there is, and in {name} prices move with every piece of news from the front.',
       official: 'Every season the war asks {name} for more than the season before.',
-      newcomer: 'A stranger in {name} could be a deserter, a spy or a recruiter.',
+      newcomer: 'Someone new in {name} could be a deserter, a spy or a recruiter.',
     },
     defence: {
       watch: 'Deserters, spies and the army\'s requisition officers all use the roads, so {name} keeps a watch on them.',

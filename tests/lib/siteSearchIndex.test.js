@@ -1,0 +1,149 @@
+/**
+ * siteSearchIndex.test.js: WHAT THE SITE'S SEARCH FINDS, AND WHAT IT NEVER SHOWS (the owner's search of the whole site,
+ * 2026-12-25). Hidden things are held by their own switches, each turned here as the build turns it.
+ */
+import { afterEach, describe, expect, test, vi } from 'vitest';
+
+const doors = vi.hoisted(() => ({ open: /** @type {string[]} */ ([]) }));
+vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) => {
+  const actual = /** @type {any} */ (await importOriginal());
+  return { ...actual, doorClosed: (/** @type {string} */ name) => actual.CLOSED_DOORS.includes(name) && !doors.open.includes(name) };
+});
+
+import { ROUTES, viewToPath } from '../../src/lib/routes.js';
+import { NOINDEX_VIEWS } from '../../src/lib/seo.js';
+import { hashOfWords, wordsInHash } from '../../src/lib/searchHash.js';
+import {
+  FIRST_SHOWN, NOT_LISTED, PAGE_VIEWS, SITE_GROUPS, accountParts, compendiumList, isAsked, makeSite, searchSite, siteParts, sitePages,
+} from '../../src/lib/siteSearch/siteIndex.js';
+
+const SAVES = [
+  { id: 's-1', name: 'Björnholt', tier: 'town', settlement: { name: 'Björnholt', npcs: [{ name: 'Zenobia Quillfeather' }] } },
+  { id: 's-2', name: 'King’s Refuge', tier: 'village', settlement: {} },
+];
+const hrefs = (/** @type {any[]} */ groups) => groups.flatMap((g) => g.hits.map((/** @type {any} */ h) => h.place.href));
+const find = (/** @type {string} */ typed, reader = {}) => searchSite(makeSite(reader), typed);
+
+afterEach(() => { vi.unstubAllEnvs(); doors.open = []; });
+
+describe('the pages', () => {
+  test('every route is a page the search lists, a forwarded address, or left out for a reason that is written down', () => {
+    const forwarded = ['map', 'about', 'howto', 'workshop', 'covenant', 'bounty', 'compare', 'compare-chatgpt', 'compare-worldographer', 'compare-kanka'];
+    expect([...PAGE_VIEWS, ...Object.keys(NOT_LISTED), ...forwarded].sort()).toEqual(ROUTES.map((r) => r.view).sort());
+  });
+  test('each has its name, its line and its own address', () => {
+    for (const p of [...sitePages(), ...accountParts()]) {
+      expect(p.name, p.href).not.toBe('');
+      expect(p.lines[0], p.href).toMatch(/\.$/);
+    }
+    expect(new Set(sitePages().map((p) => p.href)).size).toBe(sitePages().length);
+  });
+  test('the page itself is not indexed and is no result of its own', () => {
+    expect(viewToPath('search')).toBe('/search');
+    expect(NOINDEX_VIEWS.has('search')).toBe(true);
+    expect(hrefs(find('search'))).not.toContain('/search');
+  });
+  test('the sign-in pages stand for a signed-out reader alone', () => {
+    expect(hrefs(find('login'))).toContain('/signin');
+    expect(hrefs(find('login', { signedIn: true }))).not.toContain('/signin');
+  });
+});
+
+describe('the finding', () => {
+  test('begins at the second letter', () => {
+    expect([isAsked(''), isAsked(' r '), isAsked('re')]).toEqual([false, false, true]);
+    expect(find('r')).toEqual([]);
+    expect(find('re').length).toBeGreaterThan(0);
+  });
+  test('answers in the page’s order of groups, up to five of each before "Show all"', () => {
+    const groups = find('settlement', { signedIn: true, saves: [{ id: 'x', name: 'Settlement Rock' }] });
+    expect(groups.map((g) => g.id)).toEqual([...SITE_GROUPS]);
+    for (const g of groups) {
+      expect(g.first).toBeGreaterThan(0);
+      expect(g.first).toBeLessThanOrEqual(Math.min(FIRST_SHOWN, g.hits.length));
+    }
+  });
+  test('says where a thing stands', () => {
+    const at = (/** @type {string} */ typed, /** @type {string} */ href) => find(typed).flatMap((g) => g.hits).find((h) => h.place.href === href)?.place.where;
+    expect(at('undo', '/about/guide#take-back-a-change')).toBe('Guide, Change a saved settlement');
+    expect(at('famine', '/compendium/stress-famine')).toBe('Compendium, Crises and safety');
+    expect(at('subscription', '/account?section=subscription')).toBe('Account');
+    expect(at('surveyor', '/roadmap#the-interpreter')).toBe('Roadmap, Under development');
+  });
+  test('nothing is found for a word the site does not have, and a long question loses a word before it finds nothing', () => {
+    expect(find('zzzzqq')).toEqual([]);
+    expect(hrefs(find('tavern zzzzqq')).length).toBeGreaterThan(0);
+  });
+  test('one address stands once in a group', () => {
+    for (const typed of ['craft', 'mine', 'religion', 'inn', 'stable']) {
+      for (const g of find(typed)) expect(new Set(g.hits.map((h) => h.place.href)).size, typed).toBe(g.hits.length);
+    }
+  });
+});
+
+describe('the reader’s own settlements', () => {
+  test('are found by name, accents and either apostrophe forgiven, and open at their own address', () => {
+    const own = (/** @type {string} */ typed) => find(typed, { signedIn: true, saves: SAVES }).find((g) => g.id === 'settlements')?.hits.map((h) => h.place.href) || [];
+    expect(own('bjorn')).toEqual(['/settlements/s-1']);
+    expect(own("king's ref")).toEqual(['/settlements/s-2']);
+    expect(own('kings refuge')).toEqual(['/settlements/s-2']);
+  });
+  test('nothing inside a dossier is searched, and a signed-out reader has none', () => {
+    expect(hrefs(find('Quillfeather', { signedIn: true, saves: SAVES }))).toEqual([]);
+    expect(hrefs(find('bjornholt', { signedIn: false, saves: SAVES }))).not.toContain('/settlements/s-1');
+  });
+});
+
+describe('WHAT IS HIDDEN IS NOT FOUND, and comes back by its own switch', () => {
+  const guide = () => siteParts(true).map((p) => p.href);
+  test('the staff’s page is never listed', () => {
+    const site = makeSite({ signedIn: true });
+    expect([...site.pages, ...site.guide, ...site.papers].filter((p) => p.href.includes('admin'))).toEqual([]);
+    expect(find('admin panel', { signedIn: true }).flatMap((g) => g.hits).filter((h) => h.place.name === 'Admin panel')).toEqual([]);
+  });
+  test('what opens with purchases', () => {
+    expect(guide()).not.toContain('/about/guide#export-a-pdf');
+    expect(hrefs(find('coupon'))).not.toContain('/about/guide#redeem-code');
+    vi.stubEnv('VITE_PURCHASES_OPEN', 'true');
+    expect(guide()).toContain('/about/guide#export-a-pdf');
+    expect(find('pdf').find((g) => g.id === 'guide')?.hits[0].place.href).toBe('/about/guide#export-a-pdf');
+    expect(hrefs(find('coupon'))).toContain('/about/guide#redeem-code');
+    // the line that says it opens at launch leaves with it
+    const table = siteParts(true).find((p) => p.href === '/about/guide#at-the-table');
+    expect(table?.lines.some((l) => l.includes('open at launch'))).toBe(false);
+  });
+  test('the First Hundred, when its window is over', () => {
+    expect(hrefs(find('first hundred'))).toContain('/first-hundred');
+    vi.stubEnv('VITE_LAUNCHED_ON', '2020-01-01');
+    expect(hrefs(find('first hundred'))).not.toContain('/first-hundred');
+  });
+  test('the Surveyor’s key, custom content and the Compendium’s Operations', () => {
+    expect(accountParts().map((p) => p.name)).not.toContain('AI provider and keys');
+    expect(compendiumList().map((e) => e.href)).not.toContain('/compendium/custom');
+    expect(compendiumList().map((e) => e.href)).not.toContain('/compendium/operations');
+    vi.stubEnv('VITE_SURVEYOR_BUTTON_SHOWN', 'true');
+    vi.stubEnv('VITE_CUSTOM_CONTENT_SHOWN', 'true');
+    vi.stubEnv('VITE_COMPENDIUM_OPERATIONS_SHOWN', 'true');
+    expect(accountParts().map((p) => p.name)).toContain('AI provider and keys');
+    expect(compendiumList().find((e) => e.href === '/compendium/custom')?.doors).toEqual(['custom-content']);
+    expect(compendiumList().map((e) => e.href)).toContain('/compendium/operations');
+  });
+  test('what waits behind a closed door keeps the door’s name for the mark, and the Guide’s part of it comes with the door', () => {
+    expect(sitePages().find((p) => p.href === '/realm')?.doors).toEqual(['realm']);
+    expect(compendiumList().find((e) => e.href === '/compendium/living-world')?.doors).toEqual(['realm']);
+    expect(siteParts(true).find((p) => p.href === '/about/what-this-is#when-time-passes')?.doors).toEqual(['realm', 'custom-content']);
+    expect(guide()).not.toContain('/about/guide#the-living-world');
+    doors.open = ['realm'];
+    expect(guide()).toContain('/about/guide#the-living-world');
+  });
+});
+
+describe('the words in the address', () => {
+  test('stand after the # and come back as they were typed', () => {
+    for (const words of ['refund', 'hide a secret', 'player’s 100% & more = #1', 'Björn']) {
+      expect(hashOfWords(words).startsWith('#q=')).toBe(true);
+      expect(wordsInHash(hashOfWords(words))).toBe(words);
+    }
+    expect([hashOfWords(''), wordsInHash(''), wordsInHash('#terms-refunds'), wordsInHash('#q=%E0%A4%A')]).toEqual(['', '', '', '']);
+  });
+});

@@ -4,14 +4,20 @@ import InPlaceQuestion from '../primitives/InPlaceQuestion.jsx';
 import { Surface } from '../organic/Manuscript.jsx';
 import { useStore } from '../../store/index.js';
 import { setLeaveGuard } from '../../hooks/useRoute.js';
-import { beginTownEdit, applyTownEditChange, saveTownEdit, cancelTownEdit } from '../../store/townEditSession.js';
+import { beginTownEdit, applyTownEditChange, saveTownEdit, cancelTownEdit, TOWN_EDIT_KEY } from '../../store/townEditSession.js';
 import { townRumorsOf } from '../../domain/rumors/townRumors.js';
 import { townRumorWordsOf, readyRumoursOf } from '../../domain/rumors/rumorWords.js';
 import { rumourEditsOf, EDIT_RUMOURS, OWN_RUMOUR_PREFIX, RUMOUR_WORDS_MAX, RUMOUR_TRUTH_MAX } from '../../domain/rumors/rumourEdits.js';
 import { liveInstitutions } from '../../domain/institutions/institutionRoster.js';
 import { houseNameShownIn } from '../../domain/display/churchLinesElsewhere.js';
 import { curly } from '../../domain/display/townText.js';
-import SaveLine from './SaveLine.jsx';
+import SaveLine, { RowLines } from './SaveLine.jsx';
+import { ToldPart } from './WhatChanges.jsx';
+import { Told } from './AddingNames.jsx';
+import { useTeller } from './useTeller.js';
+import { nameTold } from './nameTold.js';
+import { rumourTold } from './rumourTold.js';
+import { useForetold } from './useForetold.js';
 import DeleteChoice from './DeleteChoice.jsx';
 import NameField from './NameField.jsx';
 import ReadyTexts from '../editKit/ReadyTexts.jsx'; import { useSuggestionTally } from '../editKit/useSuggestionTally.js';
@@ -81,7 +87,7 @@ export default function TownRumoursPage(props) {
 function RumourSitting({ kind, saveId, onClose, onAgain }) {
   const row = useStore((s) => (Array.isArray(s.savedSettlements) ? s.savedSettlements : []).find((r) => r && String(r.id) === String(saveId)) || null);
   const [openFault, setOpenFault] = useState(/** @type {null | string} */ (null));
-  const [refused, setRefused] = useState(/** @type {null | { code: string, detail?: unknown }} */ (null));
+  const [refused, setRefused] = useState(/** @type {null | { code: string, detail?: unknown, of: string }} */ (null));
   // WHAT IS OWED (READER 4's F2): a removed rumour's showing not yet taken back, or the press alone; and the record itself, where its
   // own save was refused after the library's row took it
   const [owed, setOwed] = useState(() => owedOf(saveId, row));
@@ -178,10 +184,18 @@ function RumourSitting({ kind, saveId, onClose, onAgain }) {
     return clear;
   }, [moved, working]);
 
-  const hash = useHashNames(base);
+  const teller = useTeller();
+  const hash = useHashNames(base, teller);
+  const telling = useTelling(base); // SAMPLE WORDS: a name is told in the words its own page prints
+  const explain = useCallback((/** @type {string} */ key) => nameTold(telling, key), [telling]);
   const rowNow = () => (Array.isArray(get().savedSettlements) ? get().savedSettlements : []).find((r) => r && String(r.id) === String(saveId)) || row;
   // a rumour with no words is no rumour: Save waits for them
   const saveLive = (moved || recordOwed || !!owed) && (gone || !moved || !!str(words));
+  // "WHAT CHANGES" (the owner's words of 2026-12-25): the settlement held against the one Save would leave, asked of the one door once the lines have rested
+  const from = useStore((s) => s[TOWN_EDIT_KEY]?.base ?? null);
+  const { answer, waits, refused: foretoldNo } = useForetold(get, from, moved && (gone || str(words)) ? { kind: EDIT_RUMOURS, rumours: next } : null, working);
+  const told = useMemo(() => (answer && from ? rumourTold(from.settlement, answer.town.settlement, id) : null), [answer, from, id]);
+  const no = (refused?.of === JSON.stringify(next) ? refused : null) ?? foretoldNo; // a refusal stands while the rumour is the one that was refused
   const onSave = async () => {
     if (working || !saveLive || hash.unfinished()) return;
     setWorking(true); setSaveFault(null); setRefused(null); const counted = tally.saving();
@@ -189,7 +203,7 @@ function RumourSitting({ kind, saveId, onClose, onAgain }) {
     if (moved || recordOwed) {
       // what is written is always what the page shows now, whatever an earlier refused Save had taken
       const taken = await applyTownEditChange(get, set, { kind: EDIT_RUMOURS, rumours: next });
-      if (!taken.ok) { setWorking(false); setRefused({ code: taken.code, detail: taken.detail }); return; }
+      if (!taken.ok) { setWorking(false); setRefused({ code: taken.code, detail: taken.detail, of: JSON.stringify(next) }); return; }
       const result = await saveTownEdit(get, set);
       // from the moment the library's row holds the rumour no more, its showing is owed; a refused Save laid back leaves the row holding it
       if (gone && noLongerHeld(rowNow()?.settlement, id)) { oweTakeBack(saveId); setOwed('take_back_failed'); due = true; }
@@ -250,12 +264,12 @@ function RumourSitting({ kind, saveId, onClose, onAgain }) {
     <Surface as="section" className="lk-page ek-page tp-page" aria-label={fresh ? heading : `${W.editing} ${heading.toLowerCase()}`} data-town-page="rumours">
       <div className="ek-page__top">
         {!fresh && stands && !blocked && <div className="ek-page__row"><span className="ek-page__state">{W.editing}</span></div>}
-        <h2 className="ek-page__heading">{heading}</h2>
+        <h2 className="ek-page__heading">{heading}</h2><RowLines />
         <SaveLine inRail={inRail} acts={acts} />
         {saveFault && <p className="tp-line" role="alert" data-town-save-fault={saveFault}>{refusalLine(saveFault, townName)}</p>}
       </div>
       {blocked ? <p className="tp-line" role="status">{refusalLine(blocked, townName)}</p> : (
-        <div className="tp-body">
+        <div className="tp-body tp-body--names">
           <div className="tp-list">
             {!stands && !saveFault && <p className="tp-line" role="status">{refusalLine('unknown_rumour', townName)}</p>}
             {stands && (
@@ -282,13 +296,24 @@ function RumourSitting({ kind, saveId, onClose, onAgain }) {
               </>
             )}
           </div>
-          <aside className="tp-pick">
-            {hash.list}
-            {refused && <p className="tp-line" role="status" data-town-refusal={refused.code}>{refusalLine(refused.code, townName, refused.detail)}</p>}
-          </aside>
+          {stands && ( // a rumour that is not here changes nothing: no column stands beside that one line
+            <aside className="tp-pick">
+              {hash.list}
+              <Told teller={teller} explain={explain} />
+              <div className="tp-follows" aria-live="polite">
+                <p className="tp-changes__head">{W.changes}</p>
+                {no && <p className="tp-line" role="status" data-town-refusal={no.code}>{refusalLine(no.code, townName, no.detail)}</p>}
+                {waits && <p className="tp-changes__run" role="status" data-town-working="">{W.working}</p>}
+                {!told && !no && !waits && <p className="tp-changes__run" data-town-nothing-chosen="">{W.nothingChosen}</p>}
+                {told?.map(([label, line]) => <ToldPart key={label} label={label} lines={[line]} data-town-now={label} />)}
+                {told && <p className="tp-changes__run" data-town-nothing-else="">{W.nothingElse}</p>}
+              </div>
+            </aside>
+          )}
         </div>
       )}
       {ask && !inRail && (() => { const { key, ...q } = ask; return <InPlaceQuestion key={key} {...q} />; })()}
     </Surface>
   );
 }
+import { useTelling } from '../dossier/useSampleWords.js';

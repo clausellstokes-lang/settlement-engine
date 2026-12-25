@@ -14,7 +14,7 @@ export const ORDER_LINES = Object.freeze({
     'A theft is talked of for weeks. Everyone has a theory, and the thief has generally owned up before the talk dies down.',
     'People grumble that the rules are used on trifles like a loose dog or a song too late at night.',
     'Children run errands after dark, and goods are left out overnight under nothing more than a cloth.',
-    'A stranger is greeted, asked their business and pointed to a bed.',
+    'Strangers are greeted, asked their business and pointed to a bed.',
     'Weapons are worn here out of habit or for show, and to draw one in a quarrel would be the talk of the place for a year.',
     'People have grown careless. Few could say where the key to their own door is, and a clever thief would have an easy first night.',
   ]),

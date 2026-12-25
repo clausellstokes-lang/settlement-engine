@@ -215,7 +215,7 @@ describe('The Library fork — a null is not always a price, and a fork is not a
   async function renderPanel() {
     const SettlementsPanel = (await import('../../src/components/SettlementsPanel.jsx')).default;
     render(<SettlementsPanel onNavigate={() => {}} />);
-    return (await screen.findAllByRole('button', { name: /^Forge your own /i }))[0];
+    return (await screen.findAllByRole('button', { name: /^Visit / }))[0];
   }
 
   test('a CAP refusal is said, and no checkout is opened', async () => {
@@ -243,7 +243,7 @@ describe('The Library fork — a null is not always a price, and a fork is not a
     expect(typeof seed, 'the seed is still the generation ARGUMENT').toBe('string');
     expect(options, 'the Library fork is capped like an ordinary generation')
       // RE-AIMED (MEND 2 (A)): the sample's own config is an argument of the forge, no patch of the stored form.
-      .toEqual({ intent: GENERATION_INTENT_SAMPLE_FORK, config: expect.objectContaining({ _forkedFromSample: expect.any(String) }) });
+      .toEqual({ intent: GENERATION_INTENT_SAMPLE_FORK, config: expect.objectContaining({ _forkedFromSample: expect.any(String) }), forkPriorities: 'rolled', at: REFUSAL_SURFACES.FOUNDING_WORLDS }); // RE-AIMED 2026-12-25: the Library's cards run the one act of every set (hooks/useSampleFork.js)
     // …and it never rides the persisted config, where it would outlive the fork.
     expect(storeState.updateConfig).not.toHaveBeenCalled();
     const patch = options.config;

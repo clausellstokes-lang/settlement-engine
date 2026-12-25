@@ -280,17 +280,24 @@ function factionKeyCounts(factions, keyOf = factionIntentKey) {
 }
 
 /**
+ * The row that stands only while the war does not pay the place (`stressFactions.js`): a war won at the birth pays a town that lives
+ * and none that is poor, so where the last economy reads the town better or worse than the first, the row goes or comes with it.
+ * @param {any} f @returns {boolean}
+ */
+const followsTheWarsPay = (f) => f?.isGoverning !== true && normalizedFactionName(f) === 'peace movement';
+
+/**
  * @param {Array<any>} currentFactions @param {Array<any>} projectedFactions
  * @param {{ keyOf?: (f: any) => string, deciding?: boolean }} [law] the grid's law: rows keyed without the mark, and, IN THE
  *   DECIDING PASS ALONE, one difference accepted: a row that stands by the office only (the Officials, the Elders, a lord with
- *   no weight of its own) comes or goes with the seat, so it is the marked row of the side that holds it
+ *   no weight of its own) comes or goes with the seat, so it is the marked row of the side that holds it. Under every law the row
+ *   that follows the war's pay may come or go with the economy (`followsTheWarsPay`)
  */
 function assertStableGeneratedRoster(currentFactions, projectedFactions, { keyOf = factionIntentKey, deciding = false } = {}) {
   /** @param {Array<any>} mine @param {Array<any>} other */
   const kept = (mine, other) => {
-    if (!deciding) return mine;
     const theirs = new Set(other.map(keyOf));
-    return mine.filter((f) => !(f.isGoverning === true && !theirs.has(keyOf(f))));
+    return mine.filter((f) => theirs.has(keyOf(f)) || !(followsTheWarsPay(f) || (deciding && f.isGoverning === true)));
   };
   const current = factionKeyCounts(kept(currentFactions, projectedFactions), keyOf);
   const projected = factionKeyCounts(kept(projectedFactions, currentFactions), keyOf);

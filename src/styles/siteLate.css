@@ -37,7 +37,7 @@
    scenes were dropped for the film read-through, so this is now a flat translucent tone
    applied to 01/02/03/04/06 alike.) */
 .sf-landing-scene-cream {
-  background-color: rgba(247, 240, 228, 0.9);
+  background-color: rgba(251, 245, 230, 0.9);
 }
 
 /* Closer 06 · Set out — dark scrim over the create scene, attachment scroll. */
@@ -51,17 +51,25 @@
   background-repeat: no-repeat;
 }
 
-/* Scroll cue (hero → #forge). The gentle bounce is decorative; the global
-   reduced-motion rule in styles/a11y.css collapses it (animation-duration:1ms),
-   and this explicit override kills it outright — spec §9/§10. */
-@keyframes sf-cue-bounce {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(6px); }
+/* "Scroll down to see Forge": the last line of every paper of the home page but the last (home/ScrollCue.jsx; the owner, 2026-12-25).
+   Centred under the paper's text, still; the next paper's name in that paper's own label face. On the opening picture it stands in the
+   hero's bottom room, in the hero's light ink. */
+.sf-landing-cue, .sf-landing-cue:visited {
+  display: block; width: fit-content; margin: 40px auto 0; color: var(--oc-ink-body); text-decoration: none; text-align: center;
+  font-family: 'Nunito', system-ui, sans-serif; font-size: 16px; font-weight: 700; line-height: 24px;
 }
-.sf-landing-cue { animation: sf-cue-bounce 1.8s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) {
-  .sf-landing-cue { animation: none; }
+.sf-landing-cue-arrow { display: block; margin: 4px auto 0; }
+/* a pressed line brings the next paper's label clear of the bar */
+.sf-landing-scene-cream[id] { scroll-margin-top: 24px; }
+.sf-landing-cue:hover, .sf-landing-cue:focus-visible { color: var(--oc-ink-deepest); text-decoration: underline; text-underline-offset: 0.2em; }
+.sf-landing-cue--light, .sf-landing-cue--light:visited {
+  position: absolute; bottom: 40px; left: 0; right: 0; margin: 0 auto; color: rgba(251, 245, 230, 0.88); text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
 }
+/* THE LINE'S ROOM ON THE OPENING PICTURE: the words stand in the middle of the picture, and where a low window leaves none to spare
+   they keep 20 px more under them than the picture's own 84, so that 16 px part them from the line (48 px tall, 40 px up). */
+.sf-landing-hero:has(> .sf-landing-cue--light)::before, .sf-landing-hero:has(> .sf-landing-cue--light)::after { content: ''; flex: 1 1 0px; }
+.sf-landing-hero:has(> .sf-landing-cue--light)::after { min-height: 20px; }
+.sf-landing-cue--light:hover, .sf-landing-cue--light:focus-visible { color: #FBF5E6; }
 
 /* 03 · The voice previously used `.sf-landing-voice` (#F7F0E4 opaque parchment).
    Walk W1 item 10 retired that in favour of the shared translucent
@@ -284,13 +292,17 @@
    (the forge, the voice, the Realm, the commons) lays its content on ONE sheet of the page's paper (`--sem-page-bg`),
    dissolving into the scene's veil along Home's own outline (`home`, generated: src/styles/wash/wash-home.css, read on
    the lower part's root as a wash page reads its own). The scene's veil stays around the sheet; inside a sheet no card,
-   frame, fill or shadow. The sheet narrows so that its bands stay inside the scene at every width. */
+   frame, fill or shadow.
+   THE LAW OF SPACE (the owner, 2026-12-25): the sheet is the one paper of every page and its words grow with it, by the same two
+   lengths as siteWash.css `--frame-max` and siteGrammar.css `--sg-text`, written here because this page loads neither sheet; in a
+   window narrower than the paper its torn sides run past the window and are cut there, as every page's are. */
+.page-wash[data-wash="home"] { --frame-max: clamp(1040px, 64vw, 1480px); --sg-text: clamp(1rem, 0.741rem + 0.357vw, 1.3125rem); overflow-x: clip; }
 .sf-home-sheet {
   position: relative;
   isolation: isolate;
   box-sizing: border-box;
   width: 100%;
-  max-width: min(1152px, calc(100% + 48px - var(--wash-dl) - var(--wash-dr)));
+  max-width: var(--frame-max);
   margin: 20px auto 0;
   padding: 32px 36px;
 }
@@ -348,15 +360,20 @@
 /* (h1)(e) THE VOICE: the two texts side by side on the paper, a hairline between them; one under the other, the hairline between
    them, where the sheet is too narrow for two. */
 .sf-home-sheet { container-type: inline-size; }
-.sf-home-voice { display: grid; grid-template-columns: 1fr 1fr; }
-.sf-home-voice > * + * { border-left: 1px solid var(--oc-ink-hairline); }
+.sf-home-voice { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.sf-home-voice > * { padding: 18px 20px 18px 0; }
+.sf-home-voice > * + * { padding: 18px 0 18px 20px; border-left: 1px solid var(--oc-ink-hairline); }
 @container (max-width: 700px) {
   .sf-home-voice { grid-template-columns: 1fr; }
+  .sf-home-voice > *, .sf-home-voice > * + * { padding: 18px 0; }
   .sf-home-voice > * + * { border-left: 0; border-top: 1px solid var(--oc-ink-hairline); }
 }
+/* THE REALM'S CHRONICLE beside its map, a hairline between them; under the map, from the paper's own edge, where two columns of 340 px do not fit. */
+.sf-home-chronicle { padding: 20px 0; }
+@container (min-width: 680px) { .sf-home-chronicle { padding: 20px 0 20px 22px; border-left: 1px solid var(--oc-ink-hairline); } }
 /* (h1)(f) THE SAMPLE SETTLEMENTS ON THE LANDING (FoundingWorlds' landing face alone; /create untouched): the three listings on the
    paper, a hairline between the columns; one under the other, the hairline across, where the sheet is too narrow for three. */
-.sf-home-listings { display: grid; grid-template-columns: repeat(3, 1fr); }
+.sf-home-listings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .sf-home-listings > * { padding: 0 var(--space-5); }
 .sf-home-listings > :first-child { padding-left: 0; }
 .sf-home-listings > :last-child { padding-right: 0; }
@@ -410,7 +427,7 @@
 .page-wash[data-wash="home"] .sf-landing-scene-cream::before {
   top: calc(0px - var(--fog-bank) - var(--fog-slack));
   bottom: calc(0px - var(--fog-bank));
-  background-color: rgba(247, 240, 228, 0.9);
+  background-color: rgba(251, 245, 230, 0.9);
   -webkit-mask-image: var(--fog-head), linear-gradient(#000, #000), var(--fog-foot);
           mask-image: var(--fog-head), linear-gradient(#000, #000), var(--fog-foot);
   -webkit-mask-size: 100% var(--fog-bank), 100% calc(100% - 2 * var(--fog-bank) - var(--sf-tail, 84px) + var(--fog-slack) + 2px), 100% calc(var(--fog-bank) + var(--sf-tail, 84px) - var(--fog-slack));
@@ -422,7 +439,7 @@
 .page-wash[data-wash="home"] .sf-landing-scene-cream::after {
   top: calc(0px - var(--fog-wisp));
   bottom: calc(0px - var(--fog-wisp));
-  background-color: rgba(247, 240, 228, 0.6);
+  background-color: rgba(251, 245, 230, 0.6);
   -webkit-mask-image: var(--fog-head-wisp), var(--fog-foot-wisp);
           mask-image: var(--fog-head-wisp), var(--fog-foot-wisp);
   -webkit-mask-size: 100% var(--fog-wisp);
@@ -549,7 +566,7 @@
     var(--sem-page-bg);
 }
 @media print {
-  .page-wash[data-wash="home"] .sf-landing-scene-cream { background-color: rgba(247, 240, 228, 0.9); }
+  .page-wash[data-wash="home"] .sf-landing-scene-cream { background-color: rgba(251, 245, 230, 0.9); }
   .page-wash[data-wash="home"] .sf-landing-scene-cream::before,
   .page-wash[data-wash="home"] .sf-landing-scene-cream::after,
   .page-wash[data-wash="home"] .sf-landing-scene-dark::before,

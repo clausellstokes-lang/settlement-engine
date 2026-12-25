@@ -7,15 +7,16 @@
  */
 import { goodsOnlyRefusedChainsMake } from '../../domain/chainYield.js';
 import { goodsAccountOf, goodsTermOf } from '../../domain/supply/goodsAccount.js';
-import { goodsTownOf, WARES } from '../../domain/supply/goodsTownInputs.js';
+import { goodsTownOf, struckLines, WARES, waresOfLabel } from '../../domain/supply/goodsTownInputs.js';
 import { settlePrices } from '../../domain/supply/settlePrices.js';
 import { GOODS_NUMBERS } from '../../data/goodsTable.js';
 import { SUPPLY_GOODS } from '../../data/supplyGoods.js';
 import { trueIncomeDesc } from './incomeLineSiblings.js';
-import { idleWares, settleTradeLists, waresOfLabel } from '../../domain/supply/settleTradeLists.js';
+import { idleWares, settleTradeLists } from '../../domain/supply/settleTradeLists.js';
 import { lacksByHouse, settleLineSupply } from '../../domain/supply/supplyMarks.js';
 import { ventureHouseOf } from '../../domain/facts/houseInputAtHand.js';
 import { familyWord } from '../../domain/facts/supplyStory.js';
+import { hasGoodsAccount } from '../../domain/fortune/fortuneLaw.js';
 import { generateFoodSecurity } from '../foodGenerator.js';
 import { seatForcedExports } from './forcedExports.js';
 import { standingConfigOf } from './prosperity.js';
@@ -102,6 +103,26 @@ export function tradeListsAtSeam(ctx, economicState, finished, resourceAnalysis)
   Object.assign(economicState, { primaryExports: exports, primaryImports: imports });
 }
 
+/** The sentences on the income name what is sold and bought: each was asked about everything else when it was written, and only that has moved since. @param {any} ctx @param {any} economicState */
+function incomeSentencesAtSeam(ctx, economicState) {
+  const roster = ctx.institutions.map((/** @type {any} */ { name }) => String(name).toLowerCase());
+  const asked = { roster, besieged: false, imports: economicState.primaryImports, exports: economicState.primaryExports, chains: [], top: true, managedForest: true,
+    struck: struckLines(ctx.effectiveConfig, economicState.primaryImports).filter(({ side }) => side !== 'exports').flatMap(({ wares }) => wares) };
+  for (const row of economicState.incomeSources || []) row.desc = trueIncomeDesc(row.desc, asked);
+}
+
+/**
+ * Lay two lists on a finished place, less what its account says is no longer sold or bought. Nothing joins them.
+ * @param {any} ctx the pipeline's context @param {{ primaryExports: string[], primaryImports: string[] }} lists
+ */
+export function heldListsAtSeam(ctx, lists) {
+  const { economicState } = ctx;
+  Object.assign(economicState, lists);
+  if (!hasGoodsAccount(ctx.effectiveConfig)) return;
+  tradeListsAtSeam(ctx, economicState);
+  incomeSentencesAtSeam(ctx, economicState);
+}
+
 /**
  * The prices, what is lacking, and what is sold and bought, laid on the economy and the services in the making, out of one account; the needs the ground
  * lists, which name no grain where the place feeds itself; and the sentences on the income, which name what is sold and bought.
@@ -116,8 +137,5 @@ export function pricesAtSeam(ctx, resourceAnalysis) {
   if (account.plan.open > 0 && feedsItself(economicState) && Array.isArray(needs?.critical)) {
     needs.critical = needs.critical.filter((/** @type {string} */ need) => { const wares = waresOfLabel(String(need)); return !wares.length || wares.some((ware) => ware !== 'grain'); });
   }
-  const roster = ctx.institutions.map((/** @type {any} */ { name }) => String(name).toLowerCase());
-  // each sentence was asked about everything else when it was written; only what is sold and bought has moved since
-  const asked = { roster, besieged: false, imports: economicState.primaryImports, exports: economicState.primaryExports, chains: [], top: true, managedForest: true };
-  for (const row of economicState.incomeSources || []) row.desc = trueIncomeDesc(row.desc, asked);
+  incomeSentencesAtSeam(ctx, economicState);
 }

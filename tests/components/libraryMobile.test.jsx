@@ -131,7 +131,6 @@ describe('BulkActionBar — one row that wraps, at every width', () => {
       selectedIds: new Set(['a', 'b']),
       addToCampaignBulk: vi.fn(),
       canonizeBulk: vi.fn(),
-      exportBulk: vi.fn(),
       setDeleteConfirm: vi.fn(),
       clear: vi.fn(),
       confirmDelete: vi.fn(),
@@ -147,7 +146,7 @@ describe('BulkActionBar — one row that wraps, at every width', () => {
       render(<BulkActionBar bulk={bulk()} campaigns={[]} canManageCampaigns={false} />);
       const row = screen.getByTestId('bulk-action-bar').querySelector('.lib-bulk__row');
       expect([...row.querySelectorAll('button')].map((b) => b.textContent.replace('Available at launch', '').trim()))
-        .toEqual(['Export settlements (JSON)', 'Delete', 'Done']);
+        .toEqual(['Delete', 'Done']);
       expect([...row.querySelectorAll('.lib-bulk__end button')].map((b) => b.textContent.trim())).toEqual(['Delete', 'Done']);
       expect(row.lastElementChild.className).toBe('lib-bulk__end');
     });

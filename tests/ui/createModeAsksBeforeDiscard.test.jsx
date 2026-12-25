@@ -4,16 +4,15 @@
  *
  * Under "Start a new settlement" (the branch drawn when a settlement is on the
  * page and the dossier is not shown), a click on a mode used to call
- * clearSettlement() at once: an unsaved draft was discarded with no question. The
- * New control of the same page asks first ("Leave this draft?"). The guarantee:
- * the mode click asks the SAME question, by the same dialog, under the same test
- * of "unsaved" that New uses (requestExit: a settlement, no activeSaveId, and a
- * signed-in tier). Confirmed, the click does what it did before; cancelled,
- * nothing changes. Saved, anonymous, or no settlement: no question.
+ * clearSettlement() at once: an unsaved draft was discarded with no question.
+ * SET TO THE NEW TRUTH ON 2026-12-25 (the owner's orders of that day): the one
+ * question is "Leave without saving?", its one answer "Discard", and it is asked
+ * signed in and signed out alike; Escape in it puts it away. Saved, or no
+ * settlement: no question. The whole of it, in the browser: e2e/leaving-create.spec.js.
  */
 
 import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
-import { render, screen, fireEvent, cleanup, within, act } from '@testing-library/react';
+import { render, screen, fireEvent, cleanup, within, act, waitFor } from '@testing-library/react';
 
 vi.mock('../../src/lib/analytics.js', () => ({
   track: vi.fn(),
@@ -74,6 +73,18 @@ vi.mock('../../src/store/index.js', () => {
   return { useStore };
 });
 
+const QUESTION = 'Leave without saving?';
+/** The one question, with its one answer. @param {string} name */
+function asked(name) {
+  expect(screen.queryByRole('dialog'), 'no dialog').toBeNull();
+  const q = document.querySelector('[data-question]');
+  expect(q, 'the question asked').toBeTruthy();
+  expect(within(q).getByText(QUESTION)).toBeTruthy();
+  expect(within(q).getByText(`${name} is lost if you leave now.`)).toBeTruthy();
+  expect(within(q).getAllByRole('button').map((b) => b.textContent)).toEqual(['Discard']);
+  return q;
+}
+
 async function renderWizard() {
   const GenerateWizard = (await import('../../src/components/GenerateWizard.jsx')).default;
   return render(<GenerateWizard isMobile={false} onSignIn={() => {}} onNavigate={() => {}} />);
@@ -91,7 +102,7 @@ function resetStore() {
 
 /**
  * Reach the branch under test the way a person does: the dossier is on the page,
- * "Change settings" is pressed (the bar's Back until DRAFT ACTIONS 8's S4) (answered "Discard and go back" when New's test asks), and the
+ * "Change settings" is pressed (the bar's Back until DRAFT ACTIONS 8's S4) (answered "Discard" where it asks), and the
  * page draws "Start a new settlement". The mocked store keeps the settlement, so
  * that branch is what renders. Mocks are cleared after, so every later call is the
  * mode click's own.
@@ -100,10 +111,10 @@ async function reachStartNewBranch() {
   storeState.wizardMode = 'basic'; // a draft made from a form: its way back is "Change settings"
   await renderWizard();
   fireEvent.click(await screen.findByRole('button', { name: 'Change settings' }));
-  const asked = screen.queryByRole('button', { name: 'Discard and go back' });
+  const asked = screen.queryByRole('button', { name: 'Discard' });
   if (asked) fireEvent.click(asked);
   expect(screen.getByText('Forge a new settlement')).toBeTruthy();
-  expect(screen.queryByText('Leave this draft?')).toBeNull();
+  expect(screen.queryByText(QUESTION)).toBeNull();
   vi.clearAllMocks();
 }
 
@@ -143,38 +154,33 @@ describe('P39 — a mode click under "Start a new settlement" asks before it dis
   beforeEach(resetStore);
   afterEach(cleanup);
 
-  it('UNSAVED draft: the click asks New\'s question; Cancel changes nothing; confirm does what the click did', async () => {
+  // the visitor's draft was exempt until 2026-12-25: it is lost by the press just the same, so it is asked about as any other
+  it.each(['free', 'anon'])('UNSAVED draft, %s: the click asks; Escape changes nothing; "Discard" does what the click did', async (tier) => {
     storeState.settlement = { name: 'Rollton', tier: 'town', population: 1200 };
     storeState.activeSaveId = null;
-    storeState.auth = { tier: 'free', role: 'user' };
+    storeState.auth = { tier, role: 'user' };
     await reachStartNewBranch();
 
     // The click asks, and discards nothing yet.
-    fireEvent.click(screen.getByRole('button', { name: 'Basic' }));
-    // RE-AIMED BY POP-UPS 2 (Q1; the owner's order of 13:01 UTC on 2026-12-20): the question is asked in place, no dialog
-    expect(screen.queryByRole('dialog'), 'no dialog').toBeNull();
-    const dialog = document.querySelector('[data-question]');
-    expect(within(dialog).getByText('Leave this draft?')).toBeTruthy();
-    expect(within(dialog).getByText(
-      "This draft is not saved and will be lost.",
-    )).toBeTruthy();
-    // The same buttons as New: Keep draft, and New's own confirm label.
-    expect(within(dialog).getByRole('button', { name: 'Keep draft' })).toBeTruthy();
-    expect(within(dialog).getByRole('button', { name: 'Discard draft' })).toBeTruthy();
-    expect(within(dialog).queryByRole('button', { name: 'Discard and go back' })).toBeNull();
+    const mode = screen.getByRole('button', { name: 'Basic' });
+    mode.focus();
+    fireEvent.click(mode);
+    const q = asked('Rollton');
+    expect(document.activeElement?.textContent).toBe('Discard');
     expectNothingDiscarded();
 
-    // Cancelled: nothing changes, the branch is still drawn.
-    fireEvent.click(within(dialog).getByRole('button', { name: 'Keep draft' }));
-    expect(screen.queryByText('Leave this draft?')).toBeNull();
+    // Escape in it: nothing changes, the branch is still drawn, the mark is back on the press.
+    fireEvent.keyDown(within(q).getByRole('button', { name: 'Discard' }), { key: 'Escape' });
+    expect(screen.queryByText(QUESTION)).toBeNull();
     expect(screen.getByText('Forge a new settlement')).toBeTruthy();
     expectNothingDiscarded();
+    await waitFor(() => expect(document.activeElement).toBe(mode));
 
-    // Confirmed: the click's own effect, with the mode that was clicked.
+    // Discarded: the click's own effect, with the mode that was clicked.
     fireEvent.click(screen.getByRole('button', { name: 'Advanced' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Discard draft' }));
-    expect(screen.queryByText('Leave this draft?')).toBeNull();
-    expectStartedNew('advanced');
+    fireEvent.click(screen.getByRole('button', { name: 'Discard' }));
+    expect(screen.queryByText(QUESTION)).toBeNull();
+    await waitFor(() => expectStartedNew('advanced'));
   });
 
   it('SAVED settlement: the click asks nothing and does what it did', async () => {
@@ -184,19 +190,8 @@ describe('P39 — a mode click under "Start a new settlement" asks before it dis
     await reachStartNewBranch();
 
     fireEvent.click(screen.getByRole('button', { name: 'Basic' }));
-    expect(screen.queryByText('Leave this draft?')).toBeNull();
+    expect(screen.queryByText(QUESTION)).toBeNull();
     expectStartedNew('basic');
-  });
-
-  it('ANONYMOUS draft (New\'s test exempts it): the click asks nothing and does what it did', async () => {
-    storeState.settlement = { name: 'Rollton', tier: 'town', population: 1200 };
-    storeState.activeSaveId = null;
-    storeState.auth = { tier: 'anon', role: 'user' };
-    await reachStartNewBranch();
-
-    fireEvent.click(screen.getByRole('button', { name: 'Advanced' }));
-    expect(screen.queryByText('Leave this draft?')).toBeNull();
-    expectStartedNew('advanced');
   });
 
   it('NO settlement on the page: the mode click asks nothing and sets the mode', async () => {
@@ -205,8 +200,8 @@ describe('P39 — a mode click under "Start a new settlement" asks before it dis
     await renderWizard();
 
     // The first screen's one control (SITE-PAGE CREATE FIRST 6, the owner's word of 2026-12-09) makes the old "Basic".
-    fireEvent.click(screen.getByRole('button', { name: 'Designer mode' }));
-    expect(screen.queryByText('Leave this draft?')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Builder mode' }));
+    expect(screen.queryByText(QUESTION)).toBeNull();
     expect(storeState.clearSettlement).not.toHaveBeenCalled();
     expect(storeState.setWizardMode).toHaveBeenCalledWith('basic');
   });
@@ -214,8 +209,8 @@ describe('P39 — a mode click under "Start a new settlement" asks before it dis
 
 /**
  * M-ACT (3) (POP-UPS 2; the owner's "Yes:" of about 19:58 UTC on 2026-12-20 to the chair's line): THE SITE BAR'S FORGE, PRESSED ON
- * FORGE WHILE A MADE TOWN IS SHOWN, takes Start over's road: an unsaved town asks "Leave this draft?" first, in place, signed in or
- * out ("Discard draft" starts new; "Cancel" changes nothing); a saved town leaves at once; with no town nothing happens.
+ * FORGE WHILE A MADE TOWN IS SHOWN, takes Start over's road: an unsaved town asks "Leave without saving?" first, in place, signed in or
+ * out ("Discard" starts new; Escape changes nothing); a saved town leaves at once; with no town nothing happens.
  */
 describe('M-ACT (3): the site bar\'s Forge on a made town is the way back to the form', () => {
   beforeEach(resetStore);
@@ -223,21 +218,18 @@ describe('M-ACT (3): the site bar\'s Forge on a made town is the way back to the
   const TOWN = { name: 'Hollowmere', tier: 'town', population: 900 };
   const press = async () => { const { sendForgeFromBar } = await import('../../src/lib/forgeFromBar.js'); await act(async () => { sendForgeFromBar(); }); };
   for (const tier of ['anon', 'free']) {
-    it(`an unsaved town, ${tier}: asked in place first; Cancel changes nothing; "Discard draft" starts new`, async () => {
+    it(`an unsaved town, ${tier}: asked in place first; Escape changes nothing; "Discard" starts new`, async () => {
       Object.assign(storeState, { settlement: TOWN, auth: { tier, role: 'user' } });
       await renderWizard();
       await press();
-      expect(screen.queryByRole('dialog'), 'no dialog').toBeNull();
-      const q = document.querySelector('[data-question]');
-      expect(q, 'the question asked').toBeTruthy();
-      expect(within(q).getByText('Leave this draft?')).toBeTruthy();
+      const q = asked('Hollowmere');
       expectNothingDiscarded();
-      fireEvent.click(within(q).getByRole('button', { name: 'Keep draft' }));
+      fireEvent.keyDown(within(q).getByRole('button', { name: 'Discard' }), { key: 'Escape' });
       expect(document.querySelector('[data-question]')).toBeNull();
       expectNothingDiscarded();
       await press();
-      fireEvent.click(screen.getByRole('button', { name: 'Discard draft' }));
-      expectStartedNew(null);
+      fireEvent.click(screen.getByRole('button', { name: 'Discard' }));
+      await waitFor(() => expectStartedNew(null));
     });
   }
   it('a saved town: it leaves at once, nothing asked', async () => {

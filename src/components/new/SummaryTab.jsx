@@ -21,7 +21,7 @@ import { governingModifierWordsOf } from '../../domain/display/governingModifier
 // Tier 7.19 — `second` was the per-file body-copy alias for '#6b5340'.
 // Routing it through `BODY` from tabConstants centralises future contrast
 // changes — keep the local `second` name so we don't churn every usage.
-const gold=swatch['#A0762A'], ink=swatch['#1C1409'], muted=swatch['#9C8068'], second=BODY;
+const gold=swatch['#A0762A'], ink=swatch['#1B1408'], muted=swatch['#9C8068'], second=BODY;
 
 // ── Settlement character sentence ─────────────────────────────────────────────
 function characterSentence(r) {
@@ -167,7 +167,7 @@ function SummaryTab({ settlement:r }) {
   };
 
   // Economy situation tile values
-  const ecoTileColor=eco.prosperity==='Thriving'||eco.prosperity==='Prosperous'?'#1c1409':eco.prosperity==='Struggling'||eco.prosperity==='Poor'||eco.prosperity==='Impoverished'?'#8b1a1a':'#a0762a';
+  const ecoTileColor=eco.prosperity==='Thriving'||eco.prosperity==='Prosperous'?'#1b1408':eco.prosperity==='Struggling'||eco.prosperity==='Poor'||eco.prosperity==='Impoverished'?'#8b1a1a':'#a0762a';
   const ecoSub=foodCanon.deficit>0?`Food deficit ${foodCanon.deficitPct}%`:foodCanon.surplus>0?'Food surplus':'';
 
   // Defense tile. R-5b item #20: the sub-line was "Avg. score N/100" — the raw
@@ -180,13 +180,13 @@ function SummaryTab({ settlement:r }) {
 
   // Power stability color
   const powStab=ps?.stability||'';
-  const powColor=powStab.toLowerCase().includes('stable')&&!powStab.toLowerCase().includes('unstable')?'#1c1409':powStab.toLowerCase().includes('critical')||powStab.toLowerCase().includes('desperate')?'#8b1a1a':'#a0762a';
+  const powColor=powStab.toLowerCase().includes('stable')&&!powStab.toLowerCase().includes('unstable')?'#1b1408':powStab.toLowerCase().includes('critical')||powStab.toLowerCase().includes('desperate')?'#8b1a1a':'#a0762a';
 
   return (
     <div>
 
       {/* ── IDENTITY HEADER ──────────────────────────────────────────────── */}
-      <div style={{background:'linear-gradient(135deg,#1c1409 0%,#2d1f0e 70%,#1c1409 100%)',padding:isMobile?'14px':'16px 20px',marginBottom:16}}>
+      <div style={{background:'linear-gradient(135deg,#1b1408 0%,#2d1f0e 70%,#1b1408 100%)',padding:isMobile?'14px':'16px 20px',marginBottom:16}}>
         <div style={{display:'flex',alignItems:'flex-start',justifyContent:'space-between',gap:10,marginBottom:8}}>
           <div style={{minWidth:0,flex:1}}>
             <div style={{...serif,fontSize:isMobile?22:28,fontWeight:600,color:swatch['#C49A3C'],lineHeight:1.1,marginBottom:4}}>{name}</div>
@@ -225,7 +225,7 @@ function SummaryTab({ settlement:r }) {
       </div>}
 
       {/* Pressure sentence if no arrivalScene */}
-      {r.pressureSentence&&!r.arrivalScene&&<div style={{background:stresses.length?'#faf6ef':'#1c1409',...edged(stresses.length?'1px solid #e0d0b0':'1px solid #3a2a10',stresses.length?'3px solid #a0762a':undefined),padding:'10px 14px',marginBottom:14}}>
+      {r.pressureSentence&&!r.arrivalScene&&<div style={{background:stresses.length?'#faf6ef':'#1b1408',...edged(stresses.length?'1px solid #e0d0b0':'1px solid #3a2a10',stresses.length?'3px solid #a0762a':undefined),padding:'10px 14px',marginBottom:14}}>
         <div style={{fontSize:chromeFontSize(FS.xxs, isMobile),fontWeight:700,color:gold,textTransform:'uppercase',letterSpacing:'0.06em',marginBottom:5}}>Current Situation</div>
         <p style={{fontSize:FS.md,color:stresses.length?'#3a2a10':'#f0e8d8',lineHeight:1.55,margin:0,fontStyle:'italic'}}>{r.pressureSentence}</p>
       </div>}
@@ -402,7 +402,7 @@ function SummaryTab({ settlement:r }) {
                     keeps the RAW institution, because it is an identity, not a word. NAMES BUILD 1, unit 2: through the
                     door, so the A-to-Z order reads the name as this town prints it (N-8 point 4 (b)). */}
                 {[...instByCat[cat]].sort((a,b)=>institutionDisplayNameShownIn(a, r).localeCompare(institutionDisplayNameShownIn(b, r))).map((inst,i)=>{
-                  const srcColor=inst.source==='required'?gold:inst.source==='forced'?'#1c1409':inst.source==='auto-resolved'?'#2a3a7a':'#6b5340';
+                  const srcColor=inst.source==='required'?gold:inst.source==='forced'?'#1b1408':inst.source==='auto-resolved'?'#2a3a7a':'#6b5340';
                   return <span id={entityAnchor('institution', inst)} key={i} style={{fontSize:chromeFontSize(FS.xs, isMobile),padding:'2px 8px',background:`${srcColor}10`,border:`1px solid ${srcColor}30`,color:ink,fontWeight:500,scrollMarginTop:ANCHOR_OFFSET}}>{institutionDisplayNameShownIn(inst, r)}</span>;
                 })}
               </div>

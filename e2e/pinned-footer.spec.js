@@ -23,7 +23,7 @@
  *      copyright line are fully inside the viewport;
  *   2. every route carries one footer row, shows only the band at scroll 0 and the
  *      whole footer at maximum scroll;
- *   3. the scroll-button stack (the owner's square arrow) and the Realm map shell end
+ *   3. the corner's one button ("Back to top") and the Realm map shell end
  *      above the band;
  *   4. keyboard: focus in main never lands under the band (WCAG 2.2 SC 2.4.11), and below
  *      1024 px a nearest-aligned scroll stops above the bottom bar; Tab to
@@ -219,7 +219,7 @@ test.describe('the landing: the dark band ends where the floating links band beg
           scrollY: window.scrollY,
           footerTop: f.top,
           heroBottom: h.bottom,
-          cues: hero.querySelectorAll('a[href="#forge"]').length,
+          cues: [...hero.querySelectorAll('a[href="#forge"]')].map((a) => a.getBoundingClientRect().bottom),
           probeInHero: !!probe && hero.contains(probe),
           termsPainted: !!termsHit && terms.contains(termsHit),
           footerPosition: getComputedStyle(footer).position,
@@ -236,9 +236,10 @@ test.describe('the landing: the dark band ends where the floating links band beg
       expect(m.heroBottom - m.footerTop, 'the hero ends at the band top edge').toBeLessThanOrEqual(2);
       expect(m.probeInHero, 'directly above the band is the hero, not the film').toBe(true);
       expect(m.termsPainted, 'the footer\'s Terms link is painted on top, "plain as day"').toBe(true);
-      // THE CUE WENT WITH ITS RULING (CURES BROWSER 1): "Follow the road" is gone, a page leaves out a cue to scroll (T-49 point 5;
-      // the strict pass, ruled line 6; src/components/HomeLanding.jsx). Where it stood above the band, it is now asserted absent.
-      expect(m.cues, 'the cue to scroll is gone from the hero').toBe(0);
+      // RE-AIMED (the owner, 2026-12-25): a cue stands again at the foot of the opening picture, "Scroll down to see Forge"
+      // (components/home/ScrollCue.jsx), whole above the band. Was: none (the strict pass, ruled line 6).
+      expect(m.cues, 'one cue to scroll on the hero').toHaveLength(1);
+      expect(m.cues[0], 'the cue stands above the band').toBeLessThanOrEqual(m.footerTop);
 
       await scrollToY(page, 'max');
       expectWholeFooter(await footerBox(page));
@@ -279,20 +280,19 @@ test.describe('the landing: the dark band ends where the floating links band beg
     expect(end.footerBottom, 'at the end of the page the footer clears the bar').toBeLessThanOrEqual(end.barTop + EPS);
   });
 
-  test('the scroll-button stack sits above the footer', async ({ page }) => {
+  test('the corner\'s one button sits above the footer', async ({ page }) => {
     await freshPage(page);
     await page.setViewportSize({ width: 2000, height: 1093 });
     await page.goto('/home', { waitUntil: 'domcontentloaded' });
     await page.waitForSelector('#closer', { state: 'attached' });
     await settleChrome(page);
     await scrollToY(page, 900);
-    const up = page.getByRole('button', { name: 'Scroll to top' });
-    const down = page.getByRole('button', { name: 'Scroll to bottom' });
-    await expect(up).toBeVisible();
-    await expect(down).toBeVisible();
+    // RE-AIMED (2026-12-25): the corner has one button, "Back to top"; the down arrow is gone. Was: the lower of the two.
+    const up = page.getByRole('button', { name: 'Back to top' });
+    await expect(up).toHaveCount(1);
     const f = await footerBox(page);
-    const downBox = await down.boundingBox();
-    expect(downBox.y + downBox.height, 'the down arrow clears the footer').toBeLessThanOrEqual(f.top + EPS);
+    const upBox = await up.boundingBox();
+    expect(upBox.y + upBox.height, 'the button clears the footer').toBeLessThanOrEqual(f.top + EPS);
   });
 });
 
@@ -511,17 +511,17 @@ test('focusing footer controls mid-page never scrolls the document', async ({ pa
     scrollY: window.scrollY,
   })));
   await record();
-  for (let i = 0; i < 5; i += 1) {
+  for (let i = 0; i < 6; i += 1) {
     await page.keyboard.press('Tab');
     await raf(page);
     await record();
   }
   // RE-AIMED: the row stands A to Z (rows 151 to 160, afc52aedbd): Guide · Pricing · Privacy · Roadmap · Support · Terms; OLD Pricing first and
-  // Guide fifth. Five Tabs from its first link end on its last, and what this arm measures, that focusing a band control
+  // Guide fifth. RE-AIMED: "Search" joined the row (the owner, 2026-12-25). Six Tabs from its first link end on its last, and what this arm measures, that focusing a band control
   // never scrolls, is unchanged.
   expect(seen.map((s) => s.active), 'presence control: focus walked the whole footer')
-    .toEqual(['Guide', 'Pricing', 'Privacy', 'Roadmap', 'Support', 'Terms']);
-  expect(seen.map((s) => s.scrollY)).toEqual([2000, 2000, 2000, 2000, 2000, 2000]);
+    .toEqual(['Guide', 'Pricing', 'Privacy', 'Roadmap', 'Search', 'Support', 'Terms']);
+  expect(seen.map((s) => s.scrollY)).toEqual([2000, 2000, 2000, 2000, 2000, 2000, 2000]);
 });
 
 test('a mouse press on the home button does not hold the footer open (keyed on :focus-visible)', async ({ page }) => {

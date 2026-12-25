@@ -18,7 +18,7 @@
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { render, cleanup } from '@testing-library/react';
 
-import { compendiumOperationsShown } from '../../src/lib/compendiumOperationsGate.js';
+import { compendiumOperationsShown, compendiumCalamityShown } from '../../src/lib/compendiumOperationsGate.js';
 import { COMPENDIUM_DATA as CD } from '../../src/domain/compendium/generated/compendiumData.generated.js';
 import { shownOperations } from '../../src/lib/underDevelopmentOperations.js';
 
@@ -123,6 +123,18 @@ describe('HIDDEN (the build as it is)', () => {
     expect(container.textContent, 'anchor: the band is drawn').toContain('How a settlement is forged');
     expect(container.textContent).not.toContain(', each with its class and whether it can be undone.'); // anchored: the same text is found to hold the band's heading on the line above
     expect(container.querySelector('a[href="/compendium?tab=operations"]')).toBeNull();
+  });
+
+  it('the Calamity section is hidden in the same way (the owner, 2026-12-25): no tile, no entry, no hit, and its address lands on the front page', async () => {
+    for (const v of [undefined, '', 'false', 'TRUE']) expect(compendiumCalamityShown({ VITE_COMPENDIUM_CALAMITY_SHOWN: v }), String(v)).toBe(false);
+    const { panel, index } = await fresh(false);
+    window.history.replaceState(null, '', '/compendium/calamity');
+    const { container } = render(<panel.default standalone routeSection="calamity" />);
+    expect(tileNames(container)).toContain('Living world');
+    expect(tileNames(container)).not.toContain('Calamity'); // anchored: the same names are found to hold "Living world" on the line above
+    expect(here()).toBe('/compendium');
+    expect(index.COMPENDIUM_INDEX.length).toBeGreaterThan(100);
+    expect(index.COMPENDIUM_INDEX.filter((e) => e.tab === 'calamity')).toEqual([]);
   });
 
   it('drawn only: the generated data still holds every operation', () => {

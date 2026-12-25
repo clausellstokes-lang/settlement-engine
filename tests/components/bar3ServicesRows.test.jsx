@@ -72,7 +72,7 @@ const born = (seed) => {
 
 const SIEGE = 'Stopped by the siege.';
 const MARKS = [SIEGE, 'Curtailed by the outbreak.', 'Scarce in the famine.', 'Short of'];
-const CATCH = 'Fish sold daily from the morning catch. Selection varies by season.';
+const CATCH = 'Fish sold daily from the morning catch. What there is depends on the season.';
 
 /** (seed, the row's description of ordinary times, the mark that must lead it). The worklist row named. */
 const MARKED = [
@@ -90,7 +90,7 @@ const MARKED = [
   // under the siege a house on a bought input is curtailed (crisisStoppedRow.js :: houseDependenceIn, S1 (i)): the row is not bare
   // where it was read, and its mark is the siege's now. The vintner short of grapes keeps its row above (r2r-city-48).
   ['bar0-city-under_siege+famine-rand-9', 'House wine by the jug or bottle.', 'Curtailed by the siege.'], // C25841 where it was read
-  ['r2s-under_siege-hamlet-3', 'Fair pricing through competition', SIEGE], // C13905's class: the periodic market's trading day
+  ['r2s-under_siege-hamlet-3', 'Fair prices, because the sellers compete', SIEGE], // C13905's class: the periodic market's trading day
 ];
 /** (seed, a true sibling that must print unmarked). */
 const KEEP = [
@@ -108,15 +108,15 @@ const REWORDED = [
   // court now (WAYPOINT_ONLY below); the rows are proven where a Thieves' Guild stands and the court stands with it
   // RE-KEYED 2026-12-22 (RUN 2, the law of the seat and the names re-dealt every birth): r2s-wartime-town-3 holds no crime court now; the first
   // of the family where one stands
-  ['r2s-wartime-town-28', 'The guild adjudicates conflicts.', 'Quarrels are settled by those who run the crime here.'], // C14655's class
-  ['r2s-wartime-town-28', 'The organization decides what flows through here.', 'Those who run the crime here decide what moves through.'], // C14652's class: true where a Thieves' Guild stands
-  ['bar0-hamlet-under_siege-rand-7', 'delivered by clergy with flexible interpretations of canon', "Absolution on paper, sealed in a distant authority's name and sold to whoever will pay."], // C14664
+  ['r2s-wartime-town-28', 'The guild adjudicates conflicts.', 'Those who run the crime here settle quarrels.'], // C14655's class
+  ['r2s-wartime-town-28', 'The organization decides what flows through here.', 'Nothing moves through here without the leave of those who run the crime, and anyone who tries it is removed.'], // C14652's class: true where a Thieves' Guild stands
+  ['bar0-hamlet-under_siege-rand-7', 'sold by clergy who read their canon loosely', "Absolution on paper, sealed in a distant authority's name and sold to whoever will pay."], // C14664
 ];
 /** PDF-CURE D-7b: the towns whose only criminal house is a smuggling waypoint (no criminal power): no crime court at all. */
 const WAYPOINT_ONLY = ['r2r-village-53', 'bar0-hamlet-under_siege-rand-7'];
 /** (seed, words that must still print: a town with the body the line names). */
 const KEEP_WORDS = [
-  ['r2r-town-8', 'Formal church forgiveness, delivered by clergy with flexible interpretations of canon.'], // a church of the town's own stands
+  ['r2r-town-8', 'Formal church forgiveness, sold by clergy who read their canon loosely.'], // a church of the town's own stands
 ];
 
 /** @param {string} t */

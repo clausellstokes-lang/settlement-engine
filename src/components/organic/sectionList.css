@@ -21,10 +21,12 @@
 }
 
 /* The sheet: one ground; in the desk form, the margin (where the list stands) and the reading column. */
-.lk-sl-sheet { display: block; }
+.lk-sl-sheet { display: flow-root; } /* the row's lift (below) is taken inside the sheet */
 .lk-sl-column { min-width: 0; }
 /* R5 · an addressed element jumped to lands whole below the docked row (narrow) or the site's header (desk). */
 .lk-sl .lk-sl-column [id] { scroll-margin-top: calc(var(--lk-sl-dock) + var(--lk-sl-row) + 0.75rem); }
+/* and so does a card a pressed name leads to (dossier/useEntityFocus.js) */
+.lk-sl .lk-sl-column [data-lands] { scroll-margin-top: calc(var(--lk-sl-dock) + var(--lk-sl-row) + 0.75rem); }
 
 /* The list: one level, the heads' names, a link each. */
 .lk-sl-list { display: none; }
@@ -39,23 +41,19 @@
    comes back with it (styles/blot.css keeps every press inside the bookmark without one). */
 .lk-sl-list a[aria-current] { color: var(--_ink); font-weight: 700; }
 
-/* R5 · the "Jump to" row: in the flow at the tab's head; it alone docks under the site's header once the head has gone. */
+/* R5 · the row of "Actions" (no list on a small screen: the owner's word of 2026-12-25): in the flow at the tab's head; it alone docks under
+   the site's header once the head has gone. */
 .lk-sl-jump {
   position: sticky; top: var(--lk-sl-dock); z-index: 2; display: flex; align-items: center; box-sizing: border-box;
   height: var(--lk-sl-row); padding: 0 clamp(1rem, 4cqi, 2.5rem); background-color: var(--_ground); border-bottom: 1px solid var(--_hairline);
 }
-.lk-sl-jump__row { display: flex; flex: 1 1 auto; align-items: center; gap: 0.75rem; min-width: 0; }
-.lk-sl-jump__label { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--_ink-secondary); white-space: nowrap; }
-.lk-sl-jump__field { position: relative; flex: 1 1 auto; min-width: 0; }
-.lk-sl-jump__field::after {
-  content: '▴'; position: absolute; right: 0; top: 50%; transform: translateY(-50%); pointer-events: none;
-  font-family: var(--_sans); font-size: var(--lk-t5); color: var(--_ink-secondary);
-}
-.lk-sl-select {
-  appearance: none; -webkit-appearance: none; display: block; width: 100%; box-sizing: border-box; min-height: 2.75rem; margin: 0;
-  padding: 0.4rem 1.4rem 0.4rem 0; border: 0; border-radius: 0; box-shadow: none;
-  background: transparent; font-family: var(--_serif); font-size: 16px; color: var(--_ink); text-overflow: ellipsis;
-}
+/* THE ROW TAKES NO LINE OF ITS OWN (the owner's words of 2026-12-25 on the space of a page): where the page has a search the row is lifted to
+   its line by what lies between them (`--lk-row-up`, organic/DossierRail.jsx) and the page below takes the row's place. At rest it is
+   its one word at the line's right end, without ground or rule, and lets every press beside the word through to the field under it.
+   Docked under the site's header (`data-docked`) it lies over the page's words, so it has its paper and its rule again. */
+.lk-sl-jump[data-lifted] { margin-block: calc(0px - var(--lk-row-up)) calc(var(--lk-row-up) - var(--lk-sl-row)); }
+.lk-sl-jump[data-lifted]:not([data-docked]) { background-color: transparent; border-bottom-color: transparent; pointer-events: none; }
+.lk-sl-jump[data-lifted]:not([data-docked]) > * { pointer-events: auto; }
 
 /* R3 · the desk form, by THE LIST'S OWN CONTAINER. NO MARGIN AND NO COLUMN IS KEPT FOR THE LIST, ON ANY FACE, WITH A LIST OR
    WITHOUT ONE (the owner's word, 2026-12-14, FIRST SCREEN 1): the sheet stays one block and the page's column takes its whole

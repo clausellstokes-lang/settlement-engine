@@ -79,7 +79,7 @@ const M1_FALSE = /** @type {const} */ ([
   ['food_culture', 'temple kitchens', 'no sacred house', (/** @type {any} */ r) => !T.sacred(r)],
   ['food_culture', 'caravans that never arrived', 'no trade route', (/** @type {any} */ r) => T.routeNone(r)],
   ['commoner_resentments', 'merchants who claim', 'no market', (/** @type {any} */ r) => !T.market(r)],
-  ['commoner_resentments', 'the council\'s indifference', 'no ruling body', (/** @type {any} */ r) => !T.council(r)],
+  ['commoner_resentments', 'the council takes no notice', 'no ruling body', (/** @type {any} */ r) => !T.council(r)],
   ['commoner_resentments', 'of any town', 'a small place (population band small)', (/** @type {any} */ r) => T.notTown(r)],
   ['commoner_resentments', 'the gate fee', 'no gate', (/** @type {any} */ r) => !T.gate(r)],
   ['commoner_resentments', 'market day', 'no market', (/** @type {any} */ r) => !T.market(r)],
@@ -167,11 +167,11 @@ describe('food_culture and commoner_resentments: the route, from the slots\' own
  * market (M1's false line).
  */
 const F1_LINES = /** @type {const} */ ([
-  ['food_culture', 'adequate', 'A4', 'Food is steady here, if not generous, and every household has enough with little left over.', []],
-  ['food_culture', 'adequate', 'A12', 'The grain is bought in, not grown here, so bread is never wasted.', ['grain imported']],
-  ['food_culture', 'strained', 'T9', 'Bread is eaten carefully, and not even the heel of the loaf is wasted.', ['grain']],
-  ['food_culture', 'critical', 'C5', 'The stew is thin and the bread is thinner.', ['grain']],
-  ['commoner_resentments', 'food', 'F0', 'Commoners resent rising bread prices and merchants who claim they cannot help it.', ['grain', 'market', 'dear: bread']],
+  ['food_culture', 'adequate', 'A4', 'Every household has enough to eat, and not much left over.', []],
+  ['food_culture', 'adequate', 'A12', 'The grain has to be bought in, so bread is never wasted.', ['grain imported']],
+  ['food_culture', 'strained', 'T9', 'Nobody wastes bread here, and even the heel of the loaf gets eaten.', ['grain']],
+  ['food_culture', 'critical', 'C5', 'The stew is thin, and there is very little bread with it.', ['grain']],
+  ['commoner_resentments', 'food', 'F0', 'People are angry about rising bread prices, and at merchants who claim they cannot help it.', ['grain', 'market', 'dear: bread']],
 ]);
 /** the record tests, read from the fact homes directly: grain grown, grain imported, a market */
 const GRAIN = {

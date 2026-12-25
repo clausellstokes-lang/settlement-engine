@@ -13,7 +13,9 @@
  * (5) WHAT A CONTROL OPENS FROM THE BOX stands in the box: the export's choices unfold under their press, their answers apart.
  */
 import { test, expect } from '@playwright/test';
+import { showExportLine } from './support/exportLine.js';
 import { BUY_THIS_DOSSIER_ON } from '../src/config/buyThisDossier.js';
+import { holdTheList, standsOnCreate } from './support/savedOnCreate.js';
 
 const AUTH = (o) => ({
   user: { id: 'mock-draft-actions', email: 'maker@example.test', user_metadata: {} }, session: { access_token: 'mock-token' },
@@ -78,7 +80,8 @@ test.describe('A MADE DRAFT\'S ACTIONS ARE THE BOOKMARKS\' ACTIONS', () => {
     expect(drawn.map((d) => d.words)).not.toContain('Save this settlement first');
     expect(await topmost(save), 'the save is topmost at its centre').toBe(true);
     await save.click();
-    await expect(actions.getByRole('button', { name: /Saved to Library/ })).toBeVisible({ timeout: 10_000 });
+    // SAVED ON CREATE: old, the line read "Saved to Library"; new, the saved settlement's own page takes the draft's place
+    await expect(standsOnCreate(page)).toBeVisible({ timeout: 10_000 });
   });
 
   test('(2) at 1,440 a visitor\'s save reads "Save to Library" and its press opens the sign-in', async ({ page }) => {
@@ -103,13 +106,16 @@ test.describe('A MADE DRAFT\'S ACTIONS ARE THE BOOKMARKS\' ACTIONS', () => {
     await expect(first).toBeVisible();
     await expect(first).toHaveText('Save to Library');
     await first.click();
-    await expect(menu.getByRole('button', { name: /Saved to Library/ })).toBeVisible({ timeout: 10_000 });
+    await expect(standsOnCreate(page), 'SAVED ON CREATE: the saved page in the draft\'s place').toBeVisible({ timeout: 10_000 });
   });
 
   // (4) at 1,440, the card of next steps' save and export steps leading to the box: RETIRED BY NAME (NEXT STEPS 2).
   // RE-AIMED: OLD the sheet a dialog over the page and the site's chrome; NEW a part of the page where its press stands, no dialog
   // (POP-UPS 7, unit (5), cff58ef4da: the sign-in is the one pop-up kept), its title marked, its answers apart and each reached.
   test('(5) at 1,440 the export\'s choices, opened from the box, unfold in the box under their press', async ({ page }) => {
+    // RE-AIMED 2026-12-25 (the owner: "the export dossier needs to be hidden from all bookmarks"): no bookmark draws the line before
+    // launch, for the staff either (the case below); what it opens stays proved, the rule struck in this browser alone.
+    await showExportLine(page);
     await madeDraft(page, DESK, STAFF);
     const box = page.locator('aside.lk-dr');
     const press = box.locator('.lk-dr__actions').getByRole('button', { name: /^Export dossier$/ });
@@ -132,6 +138,15 @@ test.describe('A MADE DRAFT\'S ACTIONS ARE THE BOOKMARKS\' ACTIONS', () => {
     await expect(part).toHaveCount(0);
     await expect(press, 'its press stands').toBeVisible();
   });
+
+  for (const [who, auth] of [['a free maker', FREE], ['a staff account', STAFF]]) {
+    test(`before launch no "Export dossier" in the box at 1,440: ${who} (the owner's order of 2026-12-25)`, async ({ page }) => {
+      await madeDraft(page, DESK, auth);
+      const actions = page.locator('aside.lk-dr .lk-dr__actions');
+      await expect(actions.getByRole('button', { name: /^Save/ }), 'positive control: the box\'s lines are drawn').toBeVisible();
+      await expect(actions.getByRole('button', { name: /Export/ })).toHaveCount(0);
+    });
+  }
 
   // ADDED BY THE CHAIR (T-38 point 3): at a phone's width each control is reached in the frame's phone form, folded and open.
   // RE-AIMED: at a phone's width no "Export dossier", for a staff account either (the owner's order of 2026-12-21, 0b580a3403)
@@ -193,6 +208,7 @@ test.describe('EVERY LINE OF A MADE DRAFT\'S ACTIONS STANDS INSIDE THE BOX', () 
   });
   for (const viewport of [{ width: 1280, height: 800 }, { width: 1440, height: 900 }, { width: 1920, height: 1080 }, PHONE]) {
     test(`at ${viewport.width}, unsaved then saved: each line inside the column of what holds it, nothing cut`, async ({ page }) => {
+      await holdTheList(page); // SAVED ON CREATE: the saved draft's own lines stand where the Library's list could not be read again
       await madeDraft(page, viewport, FREE);
       const more = page.locator('.lk-dr-row__more');
       const docked = viewport.width < 1280;

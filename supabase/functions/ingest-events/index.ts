@@ -262,16 +262,19 @@ export async function handleIngestEvents(req: Request): Promise<Response> {
   }
   if (!actorId && deviceKey) actorId = await resolveDeviceActor(admin, deviceKey);
 
-  // ── Consent clamp: research requires a signed-in user with research consent ──
-  let tier = body.consent === 'research' ? 'research' : 'product';
-  if (tier === 'research') {
-    let ok = false;
-    if (userId) {
-      const { data: prof } = await admin.from('profiles').select('telemetry_consent').eq('id', userId).maybeSingle();
-      ok = prof?.telemetry_consent?.research === true;
-    }
-    if (!ok) tier = 'product';
+  // ── Consent clamp: research and market each need a signed-in person whose own row says so ──
+  // The switches stand on the Account page, so without an account there is no research and no market: a visitor's
+  // batch that asks for them is stored as product. An absent `market` (every row before migration 267 that nobody
+  // has touched) is off, and so is a row that cannot be read.
+  const asksResearch = body.consent === 'research';
+  const asksMarket = body.market === true;
+  let row: Record<string, unknown> | null = null;
+  if (userId && (asksResearch || asksMarket)) {
+    const { data: prof } = await admin.from('profiles').select('telemetry_consent').eq('id', userId).maybeSingle();
+    row = prof?.telemetry_consent ?? null;
   }
+  const tier = asksResearch && row?.research === true ? 'research' : 'product';
+  const marketOptIn = asksMarket && row?.market === true;
 
   // ── Rate limit (per actor / device / ip) ────────────────────────────────────
   const rateKey = actorId ? `u:${actorId}` : (deviceKey ? `d:${deviceKey}` : `ip:${address}`);
@@ -299,10 +302,9 @@ export async function handleIngestEvents(req: Request): Promise<Response> {
   // Market-insights consent plane (§5) + provenance corpus (§1) — the envelope stamps
   // built client-side by analyticsFlush.buildEnvelope, persisted here so the sellable
   // rollups (migration 133) can filter on them. Fail-closed: an unrecognised corpus is
-  // NULL (excluded from the sellable corpus), and market opt-in is only a definite true.
+  // NULL (excluded from the sellable corpus); the market mark is the clamped one above.
   const CORPUS_VALUES = new Set(['production', 'dogfood', 'synthetic']);
   const corpus = typeof body.corpus === 'string' && CORPUS_VALUES.has(body.corpus) ? body.corpus : null;
-  const marketOptIn = body.market === true;
   const device = listed(body.device, DEVICE_KINDS);
   const account = listed(body.account, ACCOUNT_KINDS);
   const browser = listed(body.browser, BROWSER_FAMILIES);
@@ -342,7 +344,7 @@ export async function handleIngestEvents(req: Request): Promise<Response> {
       consent_tier: tier, country, app_version: strShort(body.appVersion),
       events_rev: eventsRev, client_ts: tsOrNull(e.ts), batch_id: batchId, seq: Number(e.seq) || eventRows.length,
       // Market plane + provenance (132): the sellable rollups read these; fail-closed
-      // defaults (false / null) keep legacy + non-opted-in rows out of the market corpus.
+      // defaults (false / null) keep legacy rows, visitors and everyone who is off out of the market corpus.
       corpus, market_opt_in: marketOptIn,
       device, account, browser,
     });
@@ -400,6 +402,7 @@ export async function handleIngestEvents(req: Request): Promise<Response> {
     const cp = strShort(s.capturePoint);
     if (!su || !cp || typeof s.fingerprintHash !== 'string') { rejected.push({ seq: s?.seq, reason: 'invalid_snapshot' }); continue; }
     const hot = (s.hot && typeof s.hot === 'object') ? s.hot : {};
+    const deep = tier === 'research' ? hot : {};
     const structural = (tier === 'research' && s.structural && typeof s.structural === 'object') ? s.structural : {};
     snapRows.push({
       actor_id: actorId, session_id: sessionId, settlement_uuid: su, capture_point: cp, consent_tier: tier,
@@ -408,14 +411,14 @@ export async function handleIngestEvents(req: Request): Promise<Response> {
       npc_count: numOrNull(hot.npc_count), condition_count: numOrNull(hot.condition_count),
       stressor_count: numOrNull(hot.stressor_count), campaign_phase: strShort(hot.campaign_phase),
       narrative_mode: strShort(hot.narrative_mode),
-      // Previously-dropped 037 columns — now written (research-tier hot fields).
-      food_resilience: numOrNull(hot.food_resilience), legitimacy: numOrNull(hot.legitimacy),
-      defense_military: numOrNull(hot.defense_military), defense_monster: numOrNull(hot.defense_monster),
-      defense_internal: numOrNull(hot.defense_internal), defense_economic: numOrNull(hot.defense_economic),
-      defense_magical: numOrNull(hot.defense_magical),
-      condition_archetypes: strArr(hot.condition_archetypes),
-      schema_version: strShort(hot.schema_version), generator_version: strShort(hot.generator_version),
-      seed: tier === 'research' ? strShort(hot.seed) : null,
+      // The 037 columns the browser fills under research alone (researchCapture.js, hotColumns): `deep` is empty without it.
+      food_resilience: numOrNull(deep.food_resilience), legitimacy: numOrNull(deep.legitimacy),
+      defense_military: numOrNull(deep.defense_military), defense_monster: numOrNull(deep.defense_monster),
+      defense_internal: numOrNull(deep.defense_internal), defense_economic: numOrNull(deep.defense_economic),
+      defense_magical: numOrNull(deep.defense_magical),
+      condition_archetypes: strArr(deep.condition_archetypes),
+      schema_version: strShort(deep.schema_version), generator_version: strShort(deep.generator_version),
+      seed: strShort(deep.seed),
       // variance grouping key (essential — a non-personal hash)
       config_signature: strShort(hot.config_signature), used_random_sentinels: boolOrNull(hot.used_random_sentinels),
       structural, fingerprint_hash: s.fingerprintHash.slice(0, 64),

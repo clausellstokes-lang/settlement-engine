@@ -8,8 +8,8 @@
   <!--
     SettlementForge status page (R-26).
 
-    Self-contained by design: no external scripts, no fonts, no monitoring service,
-    no network calls. It is served straight from /status.html, outside the app bundle,
+    Self-contained by design: no external scripts, no fonts from another host, no monitoring
+    service, no network calls. The site's own fonts are asked for; without them the words stand in Georgia. It is served straight from /status.html, outside the app bundle,
     so it stays readable even when the app or the database is down. It is maintained
     BY HAND: an operator edits this file and redeploys when status changes. See
     docs/ops/STATUS_PAGE_RUNBOOK.md for the incident template and the exact steps.
@@ -23,79 +23,73 @@
       5. Commit + deploy (a normal front-end deploy; this file ships with dist/).
   -->
   <style>
+    @font-face { font-family: 'Lora'; font-weight: 400; font-display: swap; src: url('/fonts/Lora-Regular.woff2') format('woff2'); }
+    @font-face { font-family: 'Lora'; font-weight: 700; font-display: swap; src: url('/fonts/Lora-Bold.woff2') format('woff2'); }
+    @font-face { font-family: 'Nunito'; font-weight: 700; font-display: swap; src: url('/fonts/Nunito-Bold.woff2') format('woff2'); }
+    /* The site's look (docs/BRAND_AND_STYLE.md), its values written out, since this page loads no sheet of the app. */
     :root {
-      --ink: #23201a; --body: #4a463d; --muted-text: #4a463d;
-      --paper: #f6f2e9; --border: #ddd6c6; --rule: #b8945f;
-      --ok: #2f7d4f;
-      --degraded: #9a6b12;
-      --down: #a2352c;
-      --maint: #3b5a80;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --ink: #efe9dc; --body: #cec7b8; --muted-text: #9a9385;
-        --paper: #1a1814; --border: #3a352c; --rule: #b8945f;
-        --ok: #6fc38c;
-        --degraded: #d6ab5a;
-        --down: #e08a80;
-        --maint: #8fb0d6;
-      }
+      color-scheme: light;
+      --paper: #FBF5E6; --ink: #1B1408; --body: #4A3B22; --quiet: #6B5340;
+      --hairline: #C8B89A; --ring: #A0762A;
+      --ok: #4A7A3A; --degraded: #8A5212; --down: #8B2E2E; --maint: #2A3A7A;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0; background: var(--paper); color: var(--body);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.6; padding: 0 20px;
+      font-family: 'Lora', Georgia, serif; font-size: 16px; line-height: 1.5;
+      font-variant-ligatures: none; -webkit-text-size-adjust: 100%;
     }
-    .wrap { max-width: 720px; margin: 0 auto; padding: 48px 0 64px; }
-    header h1 {
-      font-family: Georgia, "Times New Roman", serif; color: var(--ink);
-      font-size: 28px; font-weight: 600; margin: 0 0 4px;
-    }
-    header p { margin: 0 0 28px; color: var(--muted-text); font-size: 15px; }
+    .wrap { max-width: 666px; margin: 0 auto; padding: 48px 48px 64px; }
+    h1 { color: var(--ink); font-size: 32px; font-weight: 700; line-height: 1.2; margin: 0 0 8px; }
+    a { color: var(--body); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+    a:hover { color: var(--ink); }
+    :focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+    header p { margin: 0 0 32px; }
     /* OVERALL BANNER: swap the class to banner-degraded / banner-down / banner-maintenance. */
     .banner {
-      border-top: 2px solid var(--rule); border-bottom: 1px solid var(--border);
-      padding: 20px 0; margin-bottom: 32px;
-      display: flex; align-items: center; gap: 14px;
+      border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline);
+      padding: 20px 0; margin-bottom: 48px;
+      display: flex; align-items: center; gap: 12px;
     }
     .banner .dot { width: 14px; height: 14px; border-radius: 50%; flex: none; }
-    .banner .msg { font-size: 19px; font-weight: 600; color: var(--ink); }
+    .banner .msg { font-size: 18px; font-weight: 700; line-height: 1.3; color: var(--ink); }
     .banner-ok .dot { background: var(--ok); }
     .banner-degraded .dot { background: var(--degraded); }
     .banner-down .dot { background: var(--down); }
     .banner-maintenance .dot { background: var(--maint); }
-    h2 {
-      font-family: Georgia, "Times New Roman", serif; color: var(--ink);
-      font-size: 15px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
-      margin: 36px 0 12px;
-    }
+    h2 { color: var(--ink); font-size: 22px; font-weight: 700; line-height: 1.25; margin: 48px 0 12px; }
     ul.components { list-style: none; margin: 0; padding: 0; }
     ul.components li {
       display: flex; justify-content: space-between; align-items: center; gap: 12px;
-      padding: 14px 0;
+      padding: 12px 0;
     }
-    ul.components li + li { border-top: 1px solid var(--border); }
-    ul.components .name { color: var(--ink); font-weight: 600; }
-    ul.components .name small { display: block; color: var(--muted-text); font-weight: 400; font-size: 14px; }
+    ul.components li + li { border-top: 1px solid var(--hairline); }
+    ul.components .name { color: var(--ink); font-weight: 700; }
+    ul.components .name small { display: block; color: var(--quiet); font-weight: 400; font-size: 14px; }
     .pill {
-      font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+      font-family: 'Nunito', system-ui, sans-serif;
+      font-size: 14px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
       white-space: nowrap;
     }
     .pill-ok { color: var(--ink); }
     .pill-degraded { color: var(--degraded); }
     .pill-down { color: var(--down); }
     .pill-maintenance { color: var(--maint); }
-    .incidents .none { color: var(--muted-text); font-style: italic; margin: 0; }
-    .incident { border-left: 3px solid var(--rule); padding: 0 0 0 14px; margin: 0 0 18px; }
+    .incidents .none { margin: 0; }
+    .incident { margin: 0 0 24px; }
     .incident:last-child { margin-bottom: 0; }
-    .incident .when { color: var(--muted-text); font-size: 14px; }
-    .incident .head { color: var(--ink); font-weight: 700; margin: 2px 0 6px; }
+    .incident .when { color: var(--quiet); font-size: 14px; }
+    .incident .head { color: var(--ink); font-weight: 700; margin: 4px 0 8px; }
+    .incident p { margin: 0 0 8px; }
     footer {
-      margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--rule);
-      color: var(--muted-text); font-size: 14px;
+      margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--hairline);
+      color: var(--quiet); font-size: 14px;
     }
-    footer a { color: var(--ink); }
+    @media (max-width: 600px) {
+      .wrap { padding: 32px 20px 48px; }
+      h1 { font-size: 28px; }
+      .pill { font-size: 12px; }
+    }
   </style>
 </head>
 <body>

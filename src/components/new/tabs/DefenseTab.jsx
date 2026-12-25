@@ -3,7 +3,7 @@ import React from 'react'; import { churchLineShown } from '../../../domain/disp
 import { safetyLineSaidOnce } from '../../../domain/display/guardLineUnderTheLaw.js';
 import '../../../styles/organicDevices.css'; import '../../../styles/organicSystems.css'; // THE NEW LOOK (LOOK SYSTEMS 3): the kit's sheet and the lane's own
 import { Surface } from '../../organic/Manuscript.jsx';
-import { SectionHead, SectionFold, Entry, GroupLabel, Rating, ClerksWord, Unfolded, labelWords } from '../../organic/Devices.jsx';
+import { SectionHead, SectionFold, Entry, GroupLabel, Rating, ClerksWord, Unfolded, Verb, labelWords } from '../../organic/Devices.jsx';
 
 import {buildThreatAssessment, disasterReadinessScore, threatLabelPrinted} from '../../../domain/display/threatAssessment.js';
 import { safetyShownOf, safetyAudienceOf } from '../../../domain/display/safetyShown.js'; // PAGE-1 SAFETY (F3a): the label, and the owner's line beside it
@@ -347,11 +347,6 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
     { label: 'Monster response', members: charterForces },
     { label: 'Arcane defence', members: magicDef },
   ], (g) => g.label);
-  const ForceCard = ({inst:i}) => (
-    <Entry className={i.desc ? 'lk-defense-force' : 'lk-defense-force lk-defense-force--bare'} name={institutionDisplayNameShownIn(i, /** @type {never} */ (r))}>
-      {i.desc&&<p>{institutionDescShown(i, r, { audience: publicDossierPassed ? 'reader' : 'owner' })}</p>}
-    </Entry>
-  );
   // The public-order card's readings, each as the old card printed it (the label withheld where it says Moderate).
   const orderLabelShown = safetyLabel && !safetyLabel.includes('Moderate');
 
@@ -366,7 +361,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
         <p className="lk-defense-posture__word"><Rating word={statusCase(readiness.label)} /></p>
         {(guardAssessment||own(DEFENSE_GUARD, ['guardEffectivenessDesc']))&&(editing||stands(DEFENSE_GUARD, ['guardEffectivenessDesc']))&&<>
           <p className="ek-part"><span className="lk-fields__label">{labelWords('Guard assessment')}</span><PartMarks address={DEFENSE_GUARD} eyeAddress="block:defense.guard" label="the guard assessment" quill /></p>
-          {stands(DEFENSE_GUARD, ['guardEffectivenessDesc'])&&<p className="lk-prose"><FieldWords part={DEFENSE_GUARD} field={['guardEffectivenessDesc']}><MentionText text={guardAssessment} /></FieldWords></p>}
+          {stands(DEFENSE_GUARD, ['guardEffectivenessDesc'])&&<p className="lk-prose"><FieldWords part={DEFENSE_GUARD} field={['guardEffectivenessDesc']}><MentionText text={writtenFor(sp, 'guardEffectivenessDesc') ?? guardAssessment} /></FieldWords></p>}
         </>}
         {postureLines.length>0&&<SystemsLines lines={postureLines.map(organizedShown)} settlementName={r.name} tier={r.tier} className="lk-defense-desk lk-i"/>}
       </div>
@@ -448,7 +443,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
                 {/* THE DM'S FIELD, rendered exactly as before and BY IDENTITY. The corpus line sits
                     BESIDE it and never in its place. */}
                 {sp.safetyDesc&&(stands(DEFENSE_ORDER, ['safetyDesc'])
-                  ? <p className="ek-part"><FieldWords part={DEFENSE_ORDER} field={['safetyDesc']}><MentionText text={safetyLine} /></FieldWords><PartMarks {...orderMarks} /></p>
+                  ? <p className="ek-part"><FieldWords part={DEFENSE_ORDER} field={['safetyDesc']}><MentionText text={writtenFor(sp, 'safetyDesc') ?? safetyLine} /></FieldWords><PartMarks {...orderMarks} /></p>
                   : <TakenOut heading="Public order" {...orderMarks} />)}
                 {orderBeside&&<p className="lk-i lk-secondary"><MentionText text={organizedShown(orderBeside)} /></p>}
               </div>
@@ -509,7 +504,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
               const described = own(at, ['desc']) ? stands(at, ['desc']) : !!desc;
               return (
                 <Entry key={i} name={<><MentionText text={crimeKindShown(ct.type)} />{ct.desc&&at&&<PartMarks address={at} label={ct.type} quill />}</>}>
-                  {described&&<p><FieldWords part={at} field={['desc']}><MentionText text={wholeSentencesWithin(desc, 200)} /></FieldWords></p>}
+                  {described&&<p><FieldWords part={at} field={['desc']}><MentionText text={writtenFor(ct, 'desc') ?? wholeSentencesWithin(desc, 200)} /></FieldWords></p>}
                 </Entry>
               );
             })}
@@ -527,10 +522,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
       {/* ── ARMED FORCES & FORTIFICATIONS: a section fold kept open on first paint, its head carrying the tally. ── */}
       <SectionFold id="defense-forces" head={headIn('Armed Forces & Fortifications')}>
           {forceGroups.map(({label,members,after})=><React.Fragment key={label}>
-            {members.length>0&&<div className="lk-defense-group">
-              <GroupLabel>{label}</GroupLabel>
-              {orderByName(members,(m)=>institutionDisplayNameShownIn(m, /** @type {never} */ (r))).map((m,i)=><ForceCard key={i} inst={m}/>)}
-            </div>}
+            {members.length>0&&<ForceGroup label={label} members={members} settlement={r} audience={publicDossierPassed ? 'reader' : 'owner'} at={forceAddressOf(label)}/>}
             {after}
           </React.Fragment>)}
           {!hasAnyForce&&<p className="lk-prose lk-defense-none">
@@ -630,3 +622,26 @@ import { criminalHouseNameShown } from '../../../domain/display/criminalHouseNam
 import { sentencesNotIn, wholeSentencesWithin } from '../../../domain/display/crimeKindsShown.js'; // the lines of a kind of crime, as the print says them too; at the END, so no cited line moves
 export { sentencesNotIn, wholeSentencesWithin } from '../../../domain/display/crimeKindsShown.js'; // moved to the leaf the print reads
 import { thorpePrinted } from '../../../domain/display/thorpePrinted.js'; // row 1463: the smallest size's word as printed
+
+/** One force: its name as the roster prints it, and its own line. @param {{ inst: any, settlement: any, audience: string }} props */
+function ForceCard({ inst: i, settlement: r, audience }) {
+  return (
+    <Entry className={i.desc ? 'lk-defense-force' : 'lk-defense-force lk-defense-force--bare'} name={institutionDisplayNameShownIn(i, /** @type {never} */ (r))}>
+      {i.desc&&<p>{institutionDescShown(i, r, { audience })}</p>}
+    </Entry>
+  );
+}
+/**
+ * One of the five groups of arms, its label over its own ForceCards A to Z: drawn by this page, and by the dossier's search for a
+ * group it found (DossierSearchResults.jsx), as an entry whose name is the way to it (`onOpen`). `at`: the group's address on this page.
+ * @param {{ label: string, members: any[], settlement: any, audience: string, at?: string, onOpen?: (() => void) | null }} props
+ */
+export function ForceGroup({ label, members, settlement, audience, at, onOpen = null }) {
+  const cards = (
+    <>{orderByName(members,(m)=>institutionDisplayNameShownIn(m, /** @type {never} */ (settlement))).map((m,i)=><ForceCard key={i} inst={m} settlement={settlement} audience={audience}/>)}</>
+  );
+  if (onOpen) return <Entry name={<Verb onAction={onOpen}>{label}</Verb>}>{cards}</Entry>;
+  return <div className="lk-defense-group" id={at}><GroupLabel>{label}</GroupLabel>{cards}</div>;
+}
+import { forceAddressOf } from '../../../domain/dossier/searchPlaces.js'; // the addresses the search opens this page at
+import { writtenFor } from '../../../domain/display/writtenWords.js'; // SAMPLE WORDS: a text written for a field stands where the page prints that field

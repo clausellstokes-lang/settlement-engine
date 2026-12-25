@@ -3,7 +3,7 @@
  * X-46 car 3 — THE FABRIC ON THE INSTITUTIONS TAB (the chair's ruling, 2026-11-04, X46-3 hand-back
  * ruling 3): no Overview fabric line is built. The fabric rows (institutionalCatalog.js ::
  * isFabricInstitution) stay on the Institutions tab, in their own group at the BOTTOM of the
- * list headed "The fabric of the settlement", without a Backs row; the houses' list above holds houses
+ * list headed "Everyday needs", without a Backs row; the houses' list above holds houses
  * only. Pinned on a real village seed, rendered.
  */
 import React from 'react';
@@ -43,10 +43,10 @@ describe('X-46 car 3 — the fabric of the place, its own group at the foot of t
     expect(village.institutions.filter((i) => !isFabricInstitution(i)).length).toBeGreaterThan(4);
   });
 
-  it('lists houses only in the houses\' stack, and the fabric in its own group headed "The fabric of the settlement", last, with no Backs row', () => {
+  it('lists houses only in the houses\' stack, and the fabric in its own group headed "Everyday needs", last, with no Backs row', () => {
     const { container } = render(<InstitutionsTab settlement={village} />);
     const heads = [...container.querySelectorAll('h3.lk-group')];
-    expect(heads.map((h) => h.textContent)).toEqual(['The fabric of the settlement']);
+    expect(heads.map((h) => h.textContent)).toEqual(['Everyday needs']);
     const cards = [...container.querySelectorAll('[data-testid="institution-card"]')];
     // the group sits after the houses: a card belongs to it only where it follows the head
     const fabric = cards.filter((c) => heads[0].compareDocumentPosition(c) & Node.DOCUMENT_POSITION_FOLLOWING);

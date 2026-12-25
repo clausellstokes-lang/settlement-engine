@@ -99,6 +99,7 @@ import {
 import { hydratePersistedWorldState } from '../../src/domain/worldPulse/worldStateHydration.js';
 import { mergePersistedState } from '../../src/store/persistMerge.js';
 import { partializeStoreState, PERSIST_KEY } from '../../src/store/persistProjection.js';
+import { townInItsTab } from '../../src/store/tabDraft.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { normalizeServicesToggles } from '../../src/store/toggleSlice.js';
 import { createDisplayPrefsSlice, DEFAULT_DISPLAY_PREFS } from '../../src/store/displayPrefsSlice.js';
@@ -301,7 +302,6 @@ const SESSION_ONLY_FAMILIES = Object.freeze({
   // single DERIVED root field, `draftOrigin`, whose own row is below. Their rows
   // are deleted rather than kept, because a registry row for a key no code writes
   // is exactly the staleness this file's header calls a red.
-  retiringDraftIdentity: "the identity of the world this tab's LAST SWAP took out of the editor, stamped by resetSettlementIdentity from the outgoing world BEFORE the door replaces it and read by the persist projection. It exists for one case: a clear ends with an empty editor, so nothing live can name the world being thrown away and the device would keep a draft the visitor just discarded. It MUST NOT persist — it is a claim about THIS session's last action, and a persisted copy would let a boot retire a slot on the strength of something a previous session did (src/store/settlementLifecycleHelpers.js)",
   draftOrigin: "whose session put the world in the editor — 'anon' or 'account'. Set at the birth (settlementGenerateAction), DERIVED on every rehydrate (persistMerge: 'anon' iff that boot adopted the envelope), re-stamped by claimSettlementForAccount when a signed-in person saves/opens/canonizes, and nulled at the swap chokepoint so an unanswering door fails closed. It MUST NOT persist: it is derived from the adoption, and a persisted copy would outlive the session it describes and could assert an origin a hand-edited blob chose (src/store/settlementSlice.js)",
 });
 
@@ -1202,22 +1202,30 @@ describe('E-C settings substrate — partialize blob ↔ rehydrate merge round-t
 
     /** What persist writes on EVERY store write: the projection, serialized. */
     const deviceWrite = (store) => JSON.parse(JSON.stringify(partializeOf(store.getState())));
-    /** What persist really does on a write: the projection, serialized, INTO the
-     *  device's storage under the persist key. Two live stores over one storage is
-     *  exactly what two tabs are — one localStorage, two module graphs — so the
-     *  arms below can read the slot back the way the projection now does. */
-    const deviceCommit = (store) => {
-      const blob = deviceWrite(store);
-      // zustand's `{ state, version }` wrapper; the version is irrelevant to the
-      // read (it walks `.state.anonDraft`) and its shape is pinned against the REAL
-      // middleware in the post-signup arm below rather than assumed here.
-      globalThis.localStorage.setItem(PERSIST_KEY, JSON.stringify({ state: blob, version: 2 }));
-      return blob;
-    };
-    /** The envelope the DEVICE is holding, straight off storage. */
-    const readSlot = () => {
-      const raw = globalThis.localStorage.getItem(PERSIST_KEY);
-      return raw ? JSON.parse(raw).state.anonDraft : null;
+    /** A TAB: its own storage beside the one device (store/tabDraft.js; the owner's order of 2026-12-25, a town not saved lives in its
+     *  tab alone). `commit` is what persist does on a write; `town` what the tab holds; `load` what a new load of it is handed. */
+    const openTab = (device) => {
+      const own = new Map();
+      const inTab = (run) => {
+        const previous = Object.getOwnPropertyDescriptor(globalThis, 'sessionStorage');
+        Object.defineProperty(globalThis, 'sessionStorage', { configurable: true, value: {
+          getItem: (k) => own.get(k) ?? null, setItem: (k, v) => { own.set(k, String(v)); }, removeItem: (k) => { own.delete(k); },
+        } });
+        try { return run(); } finally {
+          if (previous) Object.defineProperty(globalThis, 'sessionStorage', previous); else delete globalThis.sessionStorage;
+        }
+      };
+      const deviceDoor = { getItem: () => device.blob ?? null, setItem: (_k, v) => { device.blob = JSON.parse(JSON.stringify(v)); }, removeItem: () => { device.blob = null; } };
+      let door = inTab(() => townInItsTab(deviceDoor));
+      return {
+        own,
+        commit: (store) => inTab(() => { door.setItem(PERSIST_KEY, { state: deviceWrite(store), version: 2 }); }),
+        town: () => JSON.parse(own.get('sf:town') ?? 'null'),
+        load: (type) => {
+          const said = vi.spyOn(globalThis.performance, 'getEntriesByType').mockReturnValue([{ type }]);
+          try { return inTab(() => { door = townInItsTab(deviceDoor); return door.getItem(PERSIST_KEY)?.state.anonDraft ?? null; }); } finally { said.mockRestore(); }
+        },
+      };
     };
     /** What persist does on a boot: the custom merge over a fresh store. */
     const bootFrom = (blob) => {
@@ -1233,7 +1241,7 @@ describe('E-C settings substrate — partialize blob ↔ rehydrate merge round-t
       displayPrefs: { ...DEFAULT_DISPLAY_PREFS },
       advanceAutoResolve: false,
     });
-    // An UNSTAMPED envelope (written before the 24-hour stamp existed): a boot adopts it
+    // An UNSTAMPED envelope (written before the stamp existed): a boot adopts it
     // and stamps it at that boot (persistMerge.js), so a draft booted from this blob writes
     // its envelope back with a `generatedAt` beside the same payload.
     const anonBlob = () => ({ ...bareBlob(), anonDraft: { settlement: world, lastSeed: 'sf-seed-1' } });
@@ -1297,27 +1305,21 @@ describe('E-C settings substrate — partialize blob ↔ rehydrate merge round-t
       expect(rebooted.getState().draftOrigin).toBe('anon');
     });
 
-    // ⛔ THE DAILY RESET (the owner, 2026-10-30), driven through the REAL generate, the
-    // REAL projection and the REAL merge: the envelope carries the forge's own stamp, a
-    // boot inside 24 hours adopts it, and a boot past them does not.
-    test('an anonymous draft carries its forge stamp, survives 23 hours and is gone at 25', async () => {
+    // THE GROUND MOVED (the owner's order of 2026-12-25): no clock ends a town not saved any more; leaving its page does. The forge's own
+    // stamp still rides in the envelope, and a town two days old stands through a reload.
+    test('an anonymous draft carries its forge stamp, and its age alone never takes it', async () => {
       const store = liveStore();
       await store.getState().generateSettlement('anon-seed-ttl');
       const blob = deviceWrite(store);
       expect(blob.anonDraft.generatedAt, 'the envelope carries no generation stamp').toBe(store.getState().generatedAt);
-      const HOUR = 60 * 60 * 1000;
       const born = Date.parse(blob.anonDraft.generatedAt);
-      const bootAt = (hours) => {
+      for (const hours of [23, 48]) {
         const next = liveStore();
-        next.setState(mergePersistedState(JSON.parse(JSON.stringify(blob)), next.getState(), born + hours * HOUR), true);
-        return next.getState();
-      };
-      const at23 = bootAt(23);
-      expect(at23.settlement?.name).toBe(blob.anonDraft.settlement.name);
-      expect(at23.draftOrigin).toBe('anon');
-      const at25 = bootAt(25);
-      expect(at25.settlement, 'a day-old anonymous draft survived the reload').toBeNull();
-      expect(at25.draftOrigin).toBe('account');
+        next.setState(mergePersistedState(JSON.parse(JSON.stringify(blob)), next.getState(), born + hours * 60 * 60 * 1000), true);
+        expect(next.getState().settlement?.name, `${hours} hours`).toBe(blob.anonDraft.settlement.name);
+        expect(next.getState().generatedAt).toBe(blob.anonDraft.generatedAt);
+        expect(next.getState().draftOrigin).toBe('anon');
+      }
     });
 
     test("a signed-in generation stamps 'account' and the device keeps nothing", async () => {
@@ -1437,12 +1439,12 @@ describe('E-C settings substrate — partialize blob ↔ rehydrate merge round-t
       live.getState().clearSettlement();
 
       // ⭐ AND WHILE THE REAL PERSISTED STORE IS DRIVEN HERE, THE WRAPPER IS PINNED.
-      // The projection now READS this key back (persistProjection.js), so the two-tab
-      // arms below have to hand-build what the middleware writes. This makes that
-      // hand-build a CHECKED copy: the middleware's own blob, read off the device.
+      // The tabs built by hand above write what the middleware writes, so its own blob is read off the device here. Since
+      // 2026-12-25 the town is parted from it on the way (store/tabDraft.js): the device's blob has no place for one.
       const wrapper = JSON.parse(globalThis.localStorage.getItem(PERSIST_KEY));
       expect(Object.keys(wrapper).sort()).toEqual(['state', 'version']);
-      expect(Object.hasOwn(wrapper.state, 'anonDraft')).toBe(true);
+      expect(Object.hasOwn(wrapper.state, 'config')).toBe(true);
+      expect(Object.hasOwn(wrapper.state, 'anonDraft')).toBe(false);
     });
 
     test('opening a save from the library claims it, whatever origin its blob carries', () => {
@@ -1474,7 +1476,7 @@ describe('E-C settings substrate — partialize blob ↔ rehydrate merge round-t
       expect(deviceWrite(visitor).anonDraft).toEqual({ settlement: world, lastSeed: 'sf-seed-1', generatedAt: expect.any(String) });
     });
 
-    test('a redirect sign-in door writes nothing to the device, and the return boot still has the draft', async () => {
+    test('a redirect sign-in door writes no town, only that the visitor will be back, and the return boot still has the draft', async () => {
       // ⛔ THE STASH IS GONE. OAuth and magic link navigate the browser AWAY, so
       // no store write survives them; the predecessor stashed the claim in
       // sessionStorage with a 30-minute TTL so the return boot could honour it.
@@ -1490,7 +1492,9 @@ describe('E-C settings substrate — partialize blob ↔ rehydrate merge round-t
         const store = bootFrom(anonBlob());
         expect(await store.getState().authOAuth('google')).toMatchObject({ mock: true });
         expect(await store.getState().authMagicLink('keeper@example.com')).toMatchObject({ sentTo: 'keeper@example.com' });
-        expect(writes).toEqual([]);
+        // since 2026-12-25 a town is gone once its page is left, so the door that leads back says so (store/tabDraft.js); here it was
+        // taken off again, for the mock leaves no page
+        expect(writes.map(([key]) => key)).toEqual(['sf:sign-in-trip']);
       } finally {
         if (previous) Object.defineProperty(globalThis, 'sessionStorage', previous);
         else delete globalThis.sessionStorage;
@@ -1603,189 +1607,82 @@ describe('E-C settings substrate — partialize blob ↔ rehydrate merge round-t
       }
     });
 
-    // ── ⭐⭐ THE TWO-TAB SLOT (2026-09-19) — THE ELSE-BRANCH IS NO LONGER A BARE NULL.
-    //
-    // persist writes the WHOLE projection on every store write, so for as long as the
-    // else-branch wrote `null` it was a write ABOUT a slot that might not be this
-    // tab's. Tab A holds an anonymous world and takes the slot; tab B — another
-    // anonymous world, same device — takes it next; A then signs in, and A's next
-    // write nulled the slot. B's draft was gone and A had never held it.
-    //
-    // The rule now compares IDENTITY: (a) born anonymous with nobody signed in writes
-    // this world, exactly as before; (b) otherwise a slot holding THIS world is
-    // retired; (c) otherwise the stored envelope is written back untouched.
+    // ── THE TWO-TAB SLOT IS GONE (the owner's order of 2026-12-25): a town not saved lives in its tab's own storage (store/tabDraft.js),
+    // never on the device, so no tab can write, take or read another's. What the four cases below held of one shared slot is held of two tabs.
 
     test("two anonymous tabs: signing in and saving in one never takes the other tab's draft", () => {
-      globalThis.localStorage.removeItem(PERSIST_KEY);
+      const device = {};
       const worldA = { ...world, id: 'w-ashford', name: 'Ashford' };
       const worldB = { ...world, id: 'w-bellhollow', name: 'Bellhollow' };
-
-      // TAB A — an anonymous world on screen. Case (a): its write takes the slot.
+      const [tabA, tabB] = [openTab(device), openTab(device)];
       const a = liveStore();
       a.setState((state) => { state.settlement = worldA; state.lastSeed = 'seed-a'; state.draftOrigin = 'anon'; });
-      expect(deviceCommit(a).anonDraft).toEqual({ settlement: worldA, lastSeed: 'seed-a' });
-
-      // TAB B — a DIFFERENT anonymous world on the same device. One slot, and the
-      // last case-(a) write owns it. That half is unchanged and is not the defect.
+      tabA.commit(a);
       const b = liveStore();
       b.setState((state) => { state.settlement = worldB; state.lastSeed = 'seed-b'; state.draftOrigin = 'anon'; });
-      expect(deviceCommit(b).anonDraft).toEqual({ settlement: worldB, lastSeed: 'seed-b' });
+      tabB.commit(b);
+      expect(tabA.town()).toEqual({ settlement: worldA, lastSeed: 'seed-a' });
+      expect(tabB.town()).toEqual({ settlement: worldB, lastSeed: 'seed-b' });
+      expect(JSON.stringify(device.blob), 'the device holds no town').not.toMatch(/Ashford|Bellhollow/); // anchored: the two tabs above hold them both
 
-      // ⭐ A SIGNS IN — the write that used to eat B's draft. A's world is not what
-      // the slot holds, so A has no standing to retire it.
       a.getState().setAuth(USER, { access_token: 't' }, 'free', 'user');
-      expect(deviceCommit(a).anonDraft).toEqual({ settlement: worldB, lastSeed: 'seed-b' });
-
-      // …and A SAVING does not take it either. The claim retires A's OWN world, and
-      // A's own world is still not the one in the slot.
+      tabA.commit(a);
+      expect(tabA.town(), 'signed in, the tab lets its town go').toBeNull();
       a.getState().setActiveSaveId('save-a');
       expect(a.getState().draftOrigin).toBe('account');
-      expect(deviceCommit(a).anonDraft).toEqual({ settlement: worldB, lastSeed: 'seed-b' });
-
-      // ⭐ AND THE HOLDER STILL GIVES IT BACK, which is what keeps (c) from being a
-      // leak: B signs in and saves, so the world being claimed IS the world in the
-      // slot — that write, and only that write, nulls it.
-      b.getState().setAuth(USER, { access_token: 't' }, 'free', 'user');
-      b.getState().setActiveSaveId('save-b');
-      expect(b.getState().draftOrigin).toBe('account');
-      expect(deviceCommit(b).anonDraft).toBeNull();
-      expect(readSlot()).toBeNull();
+      tabA.commit(a);
+      expect(tabA.town()).toBeNull();
+      expect(tabB.town(), 'the other tab keeps its own').toEqual({ settlement: worldB, lastSeed: 'seed-b' });
+      expect(tabB.load('reload')).toEqual({ settlement: worldB, lastSeed: 'seed-b' });
     });
 
-    test('the slot is retired only by the tab whose world it holds — the id leads, so a rename keeps the claim', () => {
-      const holding = (settlement, lastSeed) => {
-        globalThis.localStorage.setItem(PERSIST_KEY, JSON.stringify({
-          state: { anonDraft: { settlement, lastSeed } }, version: 2,
-        }));
-      };
-      /** The projection over a signed-in tab — i.e. every write that is not case (a). */
-      const signedInWrite = (settlement, lastSeed) => partializeOf({
-        ...currentStub(), auth: { tier: 'free', user: USER }, settlement, lastSeed, draftOrigin: 'anon',
-      }).anonDraft;
-
+    test('a write that is not a visitor\'s own town empties the tab, whatever the tab held', () => {
+      const tab = openTab({});
       const held = { ...world, id: 'w-ashford', name: 'Ashford' };
-
-      // (b) the slot holds THIS world → the claim retires it, as it always did.
-      holding(held, 'seed-a');
-      expect(signedInWrite(held, 'seed-a')).toBeNull();
-
-      // …and a RENAME does not lose the claim. `settlement.id` is seed-stable and
-      // rename-stable, so a name-first identity would hand a visitor's own slot to
-      // the "another tab's draft" branch and strand it there.
-      holding(held, 'seed-a');
-      expect(signedInWrite({ ...held, name: 'Ashford-upon-Wold' }, 'seed-a')).toBeNull();
-
-      // (c) a different id is a different world, whatever it is called.
-      holding(held, 'seed-a');
-      expect(signedInWrite({ ...held, id: 'w-other' }, 'seed-a'))
-        .toEqual({ settlement: held, lastSeed: 'seed-a' });
-
-      // THE UN-NORMALISED FALLBACK — an imported or hand-built world with no id at
-      // all, where name + seed carry the identity between them.
-      const { id: _bornId, ...idless } = world; // K6: the stand-in world now holds an id, so the fallback's world drops it
-      holding(idless, 'seed-a');
-      expect(signedInWrite(idless, 'seed-a')).toBeNull();
-      holding(idless, 'seed-a');
-      expect(signedInWrite({ ...idless, name: 'Bellhollow' }, 'seed-a'))
-        .toEqual({ settlement: idless, lastSeed: 'seed-a' });
-      holding(idless, 'seed-a');
-      expect(signedInWrite(idless, 'seed-b'))
-        .toEqual({ settlement: idless, lastSeed: 'seed-a' });
-      globalThis.localStorage.removeItem(PERSIST_KEY);
-    });
-
-    test('an unreadable or absent device blob keeps nothing, and a live one is written straight back', () => {
-      const signedInWrite = (settlement, lastSeed) => partializeOf({
-        ...currentStub(), auth: { tier: 'free', user: USER }, settlement, lastSeed, draftOrigin: 'anon',
-      }).anonDraft;
-      const held = { ...world, id: 'w-bellhollow', name: 'Bellhollow' };
-
-      // FAIL CLOSED on everything that is not a readable envelope: there is no
-      // draft to protect, so the answer is the bare null the branch always wrote.
-      // The guard is `readAnonDraft`, the SAME one the rehydrate uses, so the read
-      // and the write cannot disagree about what an envelope is.
-      for (const [label, raw] of [
-        ['no blob at all', null],
-        ['unparseable JSON', '{ not json'],
-        ['no state wrapper', JSON.stringify({ version: 2 })],
-        ['a null slot', JSON.stringify({ state: { anonDraft: null }, version: 2 })],
-        ['a stale empty envelope', JSON.stringify({ state: { anonDraft: {} }, version: 2 })],
-        ['a bare true', JSON.stringify({ state: { anonDraft: true }, version: 2 })],
-        ['an array', JSON.stringify({ state: { anonDraft: [{ settlement: held }] }, version: 2 })],
-      ]) {
-        if (raw === null) globalThis.localStorage.removeItem(PERSIST_KEY);
-        else globalThis.localStorage.setItem(PERSIST_KEY, raw);
-        expect(signedInWrite({ ...world }, 'seed-x'), label).toBeNull();
+      const store = (settlement, auth) => { const live = liveStore(); live.setState((state) => { state.settlement = settlement; state.lastSeed = 'seed-a'; state.draftOrigin = 'anon'; if (auth) state.auth = { ...state.auth, ...auth }; }); return live; };
+      for (const next of [held, { ...held, name: 'Ashford-upon-Wold' }, { ...held, id: 'w-other' }]) {
+        tab.commit(store(held));
+        expect(tab.town().settlement).toEqual(held);
+        tab.commit(store(next, { tier: 'free', user: USER }));
+        expect(tab.town()).toBeNull();
       }
-      // anchored: the SAME projection over the SAME state writes the stored envelope back the moment the blob really is one, so each refusal above is the blob rather than the fixture
-      globalThis.localStorage.setItem(PERSIST_KEY, JSON.stringify({
-        state: { anonDraft: { settlement: held, lastSeed: 'seed-b' } }, version: 2,
-      }));
-      expect(signedInWrite({ ...world }, 'seed-x')).toEqual({ settlement: held, lastSeed: 'seed-b' });
-
-      // …and a slot this code cannot NAME is never retired either: `draftIdentity`
-      // returns null for it, and a null can never be matched, so it stands.
-      globalThis.localStorage.setItem(PERSIST_KEY, JSON.stringify({
-        state: { anonDraft: { settlement: { population: 40 }, lastSeed: null } }, version: 2,
-      }));
-      expect(signedInWrite({ population: 40 }, null)).toEqual({ settlement: { population: 40 }, lastSeed: null });
-      globalThis.localStorage.removeItem(PERSIST_KEY);
     });
 
-    test("a clear retires this tab's own draft — and only its own", async () => {
-      // ⭐ THE CHOKEPOINT SPEAKS FOR THE WORLD IT REMOVED. A clear ends with an EMPTY
-      // editor and a null origin, so nothing live can name the world being thrown
-      // away. resetSettlementIdentity stamps its identity on the way out, and the
-      // projection falls back to that stamp when — and only when — the editor is
-      // empty. Without it the device kept a draft the visitor had just discarded and
-      // handed it back on the next reload.
-      globalThis.localStorage.removeItem(PERSIST_KEY);
+    test('an unreadable or absent tab storage hands on nothing, and a live one is handed on whole', () => {
+      const tab = openTab({ blob: { state: bareBlob(), version: 2 } });
+      const held = { settlement: { ...world, id: 'w-bellhollow', name: 'Bellhollow' }, lastSeed: 'seed-b' };
+      const boot = (raw) => {
+        if (raw === null) tab.own.delete('sf:town'); else tab.own.set('sf:town', raw);
+        return mergePersistedState({ ...bareBlob(), anonDraft: tab.load('reload') }, currentStub()).settlement;
+      };
+      for (const [label, raw] of [
+        ['nothing kept', null], ['unparseable JSON', '{ not json'], ['a null', 'null'], ['a stale empty envelope', '{}'],
+        ['a bare true', 'true'], ['an array', JSON.stringify([held])],
+      ]) expect(boot(raw), label).toBeNull();
+      expect(boot(JSON.stringify(held))).toEqual(held.settlement); // anchored: the same road adopts a genuine one
+    });
 
-      // SINGLE TAB, through the REAL generate action and the REAL clear door.
-      const only = liveStore();
-      const born = await only.getState().generateSettlement('clear-seed-1');
-      expect(only.getState().draftOrigin).toBe('anon');
-      expect(deviceCommit(only).anonDraft.settlement.name).toBe(born.name);
+    test("a clear lets this tab's own draft go, and only its own", async () => {
+      const device = {};
+      const [only, other] = [openTab(device), openTab(device)];
+      const kept = liveStore();
+      kept.setState((state) => { state.settlement = world; state.lastSeed = 'seed-b'; state.draftOrigin = 'anon'; });
+      other.commit(kept);
 
-      only.getState().clearSettlement();
-      expect(only.getState().settlement).toBeNull();
-      expect(only.getState().draftOrigin).toBeNull();
-      // anchored: the stamp is the identity of the world the clear removed, and the
-      // assertion above proves the editor really is empty, so it is the only thing
-      // left that can name it
-      expect(only.getState().retiringDraftIdentity).toEqual(expect.any(String));
-      expect(deviceCommit(only).anonDraft).toBeNull();
-      expect(readSlot()).toBeNull();
-
-      // …so the next boot off what the device kept adopts nothing at all.
-      const rebooted = bootFrom({ ...bareBlob(), anonDraft: readSlot() });
+      const store = liveStore();
+      const born = await store.getState().generateSettlement('clear-seed-1');
+      only.commit(store);
+      expect(only.town().settlement.name).toBe(born.name);
+      store.getState().clearSettlement();
+      expect(store.getState().settlement).toBeNull();
+      expect(store.getState().draftOrigin).toBeNull();
+      only.commit(store);
+      expect(only.town()).toBeNull();
+      const rebooted = bootFrom({ ...bareBlob(), anonDraft: only.load('reload') });
       expect(rebooted.getState().settlement).toBeNull();
       expect(rebooted.getState().draftOrigin).toBe('account');
-
-      // TWO TABS — and the clear speaks for its OWN world only. A clears while the
-      // slot holds B's draft: B's world is not the one A retired, so it stands.
-      const worldA = { ...world, id: 'w-ashford', name: 'Ashford' };
-      const worldB = { ...world, id: 'w-bellhollow', name: 'Bellhollow' };
-      const a = liveStore();
-      a.setState((state) => { state.settlement = worldA; state.lastSeed = 'seed-a'; state.draftOrigin = 'anon'; });
-      expect(deviceCommit(a).anonDraft).toEqual({ settlement: worldA, lastSeed: 'seed-a' });
-      const b = liveStore();
-      b.setState((state) => { state.settlement = worldB; state.lastSeed = 'seed-b'; state.draftOrigin = 'anon'; });
-      expect(deviceCommit(b).anonDraft).toEqual({ settlement: worldB, lastSeed: 'seed-b' });
-
-      a.getState().clearSettlement();
-      expect(deviceCommit(a).anonDraft).toEqual({ settlement: worldB, lastSeed: 'seed-b' });
-      expect(readSlot()).toEqual({ settlement: worldB, lastSeed: 'seed-b' });
-
-      // ⛔ AND THE CLAIM CANNOT OUTLIVE ITS WINDOW. It is read only while the editor
-      // is empty, and the only way out of an empty editor is a door — which
-      // re-stamps this same field. Generating here proves the re-stamp: the new
-      // world's birth records what it replaced (nothing), so the stale claim is gone.
-      // One forge a day without an account (the owner, 2026-12-16): the day's one was spent above, so a new day is laid first.
+      expect(other.load('reload')).toEqual({ settlement: world, lastSeed: 'seed-b' });
       resetAnonGenCounter();
-      await a.getState().generateSettlement('clear-seed-2');
-      expect(a.getState().retiringDraftIdentity).toBeNull();
-      globalThis.localStorage.removeItem(PERSIST_KEY);
     });
 
     test('a quota error on the persist write is swallowed, and generation is unaffected', async () => {
@@ -1821,7 +1718,7 @@ describe('E-C settings substrate — partialize blob ↔ rehydrate merge round-t
     // same file — a bare absence would read the same against a module that had
     // been renamed, gutted or moved out from under the scan.
     test('the claim, the redirect stash and the boot drop are absent from the code', () => {
-      const RETIRED = ['restoredAnonDraft', 'signedInWorld'];
+      const RETIRED = ['restoredAnonDraft', 'signedInWorld', 'retiringDraftIdentity'];
       for (const [label, path, anchor, retired] of [
         ['authSlice', 'src/store/authSlice.js', 'initAuth: async () => {', ['anonDraft', ...RETIRED]],
         ['persistMerge', 'src/store/persistMerge.js', 'export function readAnonDraft', RETIRED],

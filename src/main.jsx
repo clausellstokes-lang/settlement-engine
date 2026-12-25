@@ -14,6 +14,7 @@ import { emitCssTokens } from './design/tokens.js';
 import { installAnalyticsProvider } from './lib/analyticsProvider.js';
 import { installAnalyticsQueue, setAnalyticsAccount, setAnalyticsElevated } from './lib/analyticsQueue.js';
 import { track, EVENTS } from './lib/analytics.js';
+import { setConsentAccount } from './lib/consent.js';
 import { returnVisitBand, stampVisit } from './lib/session.js';
 import { reportError, installGlobalErrorHandlers } from './lib/errorReporter.js';
 import OperatorMessagesProvider from './components/account/OperatorMessagesProvider.jsx';
@@ -64,6 +65,8 @@ setAnalyticsElevated(() => {
 });
 // The kind of account a batch comes from: signed out, free, Cartographer, Founder or staff (read at flush time too).
 setAnalyticsAccount(() => useStore.getState().auth);
+// Research and market run for a signed-in account alone (lib/consent.js), whose Account page has their switches.
+setConsentAccount(() => useStore.getState().auth?.user?.id);
 {
   const rv = returnVisitBand();
   let entry = 'other';
@@ -129,15 +132,8 @@ installGlobalErrorHandlers();
 // chunks are gone). Confirm a new build is live, then reload, but only when no
 // settlement or campaign is on screen; with work on screen the notice asks for the
 // reload instead, and the reader decides (lib/staleDeploy.js decideRecovery).
-// ⚠ THE REASON THIS COMMENT USED TO GIVE WAS FALSE, and the arm is right anyway.
-// It said generated worlds are not persisted locally. ONE is: an anonymous visitor's
-// draft rides the `anonDraft` envelope in the persisted store projection
-// (store/persistProjection.js, ODQ §934.8), so a reload would in fact find it again.
-// Nothing here reasons FROM that premise, though — work on screen returns true and
-// decideRecovery answers true with 'notice', which is the arm that asks rather than
-// reloads under a reader. A campaign, and any signed-in world, genuinely are not held
-// locally, so the honest rule is the one the code already follows: never reload a tab
-// that has something on screen, whatever holds it.
+// A visitor's town not saved would stand through that reload (store/tabDraft.js); a campaign, and any signed-in world not saved,
+// would not. The honest rule is the one the code follows: never reload a tab that has something on screen, whatever holds it.
 installStaleDeployRecovery({
   hasWorkOnScreen: () => {
     try {

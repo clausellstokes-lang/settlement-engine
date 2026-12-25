@@ -5,7 +5,7 @@
  * THE RED (the B2 brief, D2): M1's `hxd-thorp-0` printed "the empty stalls in the trade quarter" (no market, no trade
  * quarter), and a calm place (`hxd-hamlet-0`, whose only unrest is the defence profile's rating) took the unrest warning
  * from the rating alone. THE GREEN: on born places of every size (M1's births `hxd-<size>-0..2`), the slot is either one
- * `none` sentence or "Children are warned about A[, and about B]." with at most two kinds, each part a line of its kind's
+ * `none` sentence or "Children are warned about A[, and about B]." (or one of its two sister openings) with at most two kinds, each part a line of its kind's
  * pool whose declared atoms the record holds, its houses live, non-hideable, non-access rows said `the <noun>`; a calm
  * thorp holds >= 7 eligible `none` lines; the pick is `pickRendezvous` on `<name>::dailyLife.child_warnings::<kind>`.
  */
@@ -49,12 +49,25 @@ const ownLine = (/** @type {string} */ part, /** @type {boolean} */ whole) => {
   }
   return null;
 };
-const PREFIX = 'Children are warned about ';
+// 2026-12-25 (the wording pass): three openings, dealt by the place's name; each has its words for one warning and for two
+/** @type {ReadonlyArray<readonly [string, string]>} [before one warning, before two] */
+const PREFIXES = [
+  ['Children are warned about ', 'Children are warned about '],
+  ['Parents here warn their children about ', 'Parents here warn their children about '],
+  ['The warning children hear most is about ', 'The two warnings children hear most are about '],
+];
 /** a printed text → its parts: one whole `none` sentence, or the phrases after "about" */
 const partsOf = (/** @type {string} */ text) => {
   if (ownLine(text, true)) return [{ part: text, whole: true }];
-  if (!text.startsWith(PREFIX) || !text.endsWith('.')) return null;
-  return text.slice(PREFIX.length, -1).split(', and about ').map((part) => ({ part, whole: false }));
+  if (!text.endsWith('.')) return null;
+  for (const [one, two] of PREFIXES) {
+    const prefix = [one, two].find((p) => text.startsWith(p));
+    if (!prefix) continue;
+    const parts = text.slice(prefix.length, -1).split(', and about ');
+    // the opening's number is the number of the warnings behind it
+    return prefix === (parts.length > 1 ? two : one) ? parts.map((part) => ({ part, whole: false })) : null;
+  }
+  return null;
 };
 
 describe('the red: the falsest child warnings M1 found', () => {

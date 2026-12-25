@@ -1,8 +1,7 @@
 /**
  * MagicTab: the Magic sub-tab (Phase 5 W4e dossier depth), REBUILT IN PLACE IN THE NEW LOOK (LOOK SYSTEMS 1, the twentieth
  * chair, 2026-12-14; LOOK-ALL-COMMON). The same path, name, default export and props; its derivations moved unchanged into
- * `magicView.js` beside it, and every word drawn with the kit's devices: the title a head, the scope and the posture
- * lines beneath it; the six envelope facets a field list in the columns the owner ordered (NameColumns, 2026-09-19); the
+ * `magicView.js` beside it, and every word drawn with the kit's devices: the six envelope facets a field list in the columns the owner ordered (NameColumns, 2026-09-19); the
  * roles, the dependence block and the deity's coupling each a section with a head the frame's list reads.
  *
  * Honest in a dead-magic world (config.magicExists === false, posture.magicExists false): it says so and prices no
@@ -46,17 +45,13 @@ export default function MagicTab({ settlement, publicDossier = false, playerView
   if (!posture.available) {
     return <Surface as="article" className="lk-page lk-magic-page" data-testid="magic-tab"><p className="lk-magic-line">No magic recorded.</p></Surface>;
   }
-  const { reliance, supply, relyFor, headlineScope, magicLine, magicFrozen, deity, magicCoupling } = m;
+  const { reliance, supply, relyFor, magicLine, magicFrozen, deity, magicCoupling } = m;
   const facets = facetsShownOf(settlement, FACET_ORDER);
 
   return (
     <Surface as="article" className="lk-page lk-magic-page" data-testid="magic-tab">
-      <SectionHead>Magic</SectionHead>
-      <p className="lk-magic-display lk-prose">
-        {posture.magicExists && headlineScope && <span data-testid="magic-headline-scope" className="lk-magic-scope lk-secondary">{headlineScope} </span>}
-        {posture.display}
-      </p>
-
+      {/* NOTHING HERE OF THE MAGIC OF THE WORLD (the owner's order of 2026-12-25: "it is not for us to decide magic in the world at
+          large just for the settlement"): the page opens with the settlement's own; where it has none, it says that alone. */}
       {posture.magicExists ? (
         <>
           {/* The envelope facets, in columns (owner order 2026-09-19): at five or six rows the primitive's own floor gives
@@ -119,7 +114,12 @@ export default function MagicTab({ settlement, publicDossier = false, playerView
             </section>
           )}
         </>
-      ) : null}
+      ) : (
+        <>
+          <SectionHead>Magic</SectionHead>
+          <p className="lk-magic-display lk-prose">{posture.display}</p>
+        </>
+      )}
     </Surface>
   );
 }

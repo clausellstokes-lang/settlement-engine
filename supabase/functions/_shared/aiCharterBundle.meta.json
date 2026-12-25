@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-25T04:48:46.457Z",
+  "generatedAt": "2026-12-25T11:01:59.177Z",
   "entry": "src/domain/aiCharter.js",
-  "sourceHash": "3d4c72e9bde54026",
+  "sourceHash": "e617626827120e26",
   "inputs": [
-    "../q3/node_modules/immer/dist/immer.mjs",
-    "../q3/node_modules/seedrandom/seedrandom.js",
+    "node_modules/immer/dist/immer.mjs",
+    "node_modules/seedrandom/seedrandom.js",
     "src/data/basePowerNames.js",
     "src/data/blocNames.js",
     "src/data/boughtHallNames.js",
@@ -24,6 +24,7 @@
     "src/data/people/crownFaceWords.js",
     "src/data/people/governmentPerson.js",
     "src/data/people/powerSentenceName.js",
+    "src/data/people/traitWords.js",
     "src/data/powerData.js",
     "src/data/resourceData.js",
     "src/data/stressTypes.js",

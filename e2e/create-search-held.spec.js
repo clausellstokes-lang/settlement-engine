@@ -6,7 +6,7 @@
  * a search engine because that's over 300 items to choose from." The field stands above the section's three folds
  * (commit 2b). This commit holds it in view while a person works down a long list. jsdom lays nothing out
  * (tests/components/sectionSearch.test.jsx holds the field's words, its place in the order and what it filters), so
- * these arms measure boxes at 1440 x 900, Designer mode, a stand-in member (the e2e build's mock sign-in, no real
+ * these arms measure boxes at 1440 x 900, Builder mode, a stand-in member (the e2e build's mock sign-in, no real
  * account):
  *   (1) HELD: with a long fold open (Available Services, every house expanded) and the page scrolled down through the
  *       section, at every step where the folds run on below the held field, the field is whole on screen, its top at
@@ -21,8 +21,8 @@
  *   (4) AT REST NOTHING MOVES: at scroll 0 every box of the section is where the base tree (44ea5f708) drew it, to the
  *       pixel (e2e/fixtures/createSearchHeldRest.json, recorded at the base by this file's own recorder,
  *       CREATE_SEARCH_HELD_RECORD=<path>), and the section's keyboard order is the same list;
- *   (5) ON A NARROW SCREEN NO FIELD IS DRAWN: at 620 (the phone form of the page, wide enough for Designer mode) the notice stands word for word; at 390 (RE-AIMED: PHONE VIEW 1,
- *       2d17f23a96) Designer mode itself is not drawn, so neither the notice nor the field is.
+ *   (5) ON A NARROW SCREEN NO FIELD IS DRAWN: at 620 (the phone form of the page, wide enough for Builder mode) the notice stands word for word; at 390 (RE-AIMED: PHONE VIEW 1,
+ *       2d17f23a96) Builder mode itself is not drawn, so neither the notice nor the field is.
  * Desktop Chromium only: it sets its own viewports, the phone's included.
  */
 
@@ -62,8 +62,8 @@ async function settle(page) {
   });
 }
 
-/** Create, Designer mode, as a member, at the given size, at scroll 0. */
-async function openDesigner(page, width, height) {
+/** Create, Builder mode, as a member, at the given size, at scroll 0. */
+async function openBuilder(page, width, height) {
   await page.addInitScript((a) => {
     if (!sessionStorage.getItem('__held_init')) {
       sessionStorage.setItem('__held_init', '1');
@@ -74,9 +74,9 @@ async function openDesigner(page, width, height) {
   await page.setViewportSize({ width, height });
   await page.goto('/create', { waitUntil: 'domcontentloaded' });
   await settle(page);
-  // RE-AIMED (CURES BROWSER 1): the road the Guide gives (STRICT I 1): "press Designer mode on Forge, then Advanced" (the
-  // owner's name "Designer mode", SITE-PAGE CREATE FIRST 6 unit 1); the first screen no longer draws an "Advanced" of its own
-  await page.getByRole('button', { name: 'Designer mode', exact: true }).click({ timeout: 15000 });
+  // RE-AIMED (CURES BROWSER 1): the road the Guide gives (STRICT I 1): "press Builder mode on Forge, then Advanced" (the
+  // owner's name "Builder mode", SITE-PAGE CREATE FIRST 6 unit 1); the first screen no longer draws an "Advanced" of its own
+  await page.getByRole('button', { name: 'Builder mode', exact: true }).click({ timeout: 15000 });
   await page.getByRole('button', { name: 'Advanced', exact: true }).click({ timeout: 15000 });
   await settle(page);
   // every animation and transition run out (the form's entrance settles by a scale), so a box is read at rest
@@ -117,7 +117,7 @@ function readStep() {
       if (!el || !wrap.contains(el)) lost.push({ x: Math.round(x), y: Math.round(y), hit: el ? `${el.tagName}.${el.className}` : 'none' });
     }
   }
-  // no point of the header's band, nor of the floating scroll buttons, is the field's
+  // no point of the header's band, nor of the corner's one button ("Back to top"; two until 2026-12-25), is the field's
   const over = [];
   for (const fx of [0.02, 0.15, 0.3, 0.5, 0.7, 0.85, 0.98]) {
     const x = f.left + (f.right - f.left) * fx;
@@ -126,7 +126,7 @@ function readStep() {
       if (el && wrap.contains(el)) over.push({ where: 'header', x: Math.round(x), y: Math.round(y) });
     }
   }
-  for (const b of document.querySelectorAll('[aria-label="Scroll to top"], [aria-label="Scroll to bottom"]')) {
+  for (const b of document.querySelectorAll('[aria-label="Back to top"]')) {
     const r = b.getBoundingClientRect();
     const el = document.elementFromPoint((r.left + r.right) / 2, (r.top + r.bottom) / 2);
     if (el && wrap.contains(el)) over.push({ where: b.getAttribute('aria-label') });
@@ -141,7 +141,7 @@ test.describe('the one search held in view (Chromium, 1440)', () => {
   test.use({ reducedMotion: 'reduce' });
 
   test('(1) (2) (3) held while the folds run on, inside its section, never over the header or the scroll buttons, nothing through it', async ({ page }) => {
-    await openDesigner(page, 1440, 900);
+    await openBuilder(page, 1440, 900);
     await openLongFold(page);
     const hb = await headerBottom(page);
     const span = await page.evaluate((sel) => {
@@ -187,7 +187,7 @@ test.describe('the one search held in view (Chromium, 1440)', () => {
   });
 
   test('(3) a row reached by the keyboard, forward or backward, never comes to rest under the held field', async ({ page }) => {
-    await openDesigner(page, 1440, 900);
+    await openBuilder(page, 1440, 900);
     await openLongFold(page);
     const hb = await headerBottom(page);
     const field = page.getByRole('textbox', { name: FIELD });
@@ -216,7 +216,7 @@ test.describe('the one search held in view (Chromium, 1440)', () => {
   });
 
   test('(4) at rest every box of the section is where the base drew it, and the keyboard order is the same', async ({ page }) => {
-    await openDesigner(page, 1440, 900);
+    await openBuilder(page, 1440, 900);
     const rest = await page.evaluate((sel) => {
       const sec = document.querySelector(sel);
       const r2 = (v) => Math.round(v * 100) / 100;
@@ -235,6 +235,8 @@ test.describe('the one search held in view (Chromium, 1440)', () => {
       writeFileSync(process.env.CREATE_SEARCH_HELD_RECORD, `${JSON.stringify(rest, null, 1)}\n`);
       return;
     }
+    // The pin is taken again on 2026-12-25: the text and the headings grow with the paper (THE LAW OF SPACE, siteGrammar.css), so the section
+    // stands a little lower and is a little taller; the names, their order and the keyboard's are as they were.
     const pin = JSON.parse(readFileSync(REST_PIN, 'utf8'));
     expect(rest.section, '(4) the section\'s box').toBe(pin.section);
     // RE-AIMED (RUN 13, 2026-12-23): one machine draws a word's width whole, another to a part of a pixel. A left or a width the pin holds with a part
@@ -251,18 +253,18 @@ test.describe('the one search held in view (Chromium, 1440)', () => {
     expect(rest.tab.filter((t) => Number(t.split(' ')[1]) > 0), 'no positive tabindex').toEqual([]);
   });
 
-  test('(5) on a narrow screen the notice stands word for word and no field is drawn; on a phone no Designer mode either', async ({ page }) => {
-    await openDesigner(page, 620, 900);
+  test('(5) on a narrow screen the notice stands word for word and no field is drawn; on a phone no Builder mode either', async ({ page }) => {
+    await openBuilder(page, 620, 900);
     const gate = page.locator('[data-testid="deep-constraints-mobile-gate"]');
     await expect(gate).toBeVisible();
     expect((await gate.textContent()).trim()).toBe(PHONE_NOTICE);
     await expect(page.getByRole('textbox', { name: FIELD })).toHaveCount(0);
-    // at a phone's width the first screen keeps its sizes and its one button, and no way into Designer mode
+    // at a phone's width the first screen keeps its sizes and its one button, and no way into Builder mode
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/create', { waitUntil: 'domcontentloaded' });
     await settle(page);
     await expect(page.getByRole('button', { name: /^Forge a town/ }), 'positive control: the first screen stands').toBeVisible();
-    await expect(page.getByRole('button', { name: 'Designer mode' })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Builder mode' })).toHaveCount(0);
     await expect(gate).toHaveCount(0);
     await expect(page.getByRole('textbox', { name: FIELD })).toHaveCount(0);
   });

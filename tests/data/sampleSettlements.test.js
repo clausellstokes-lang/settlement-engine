@@ -322,13 +322,14 @@ describe('the fork doors — the forker is resolved, never assumed', () => {
     return /export\s+function\s+forkIdentity\b/.test(stripComments(text));
   }
 
-  it('guard-the-guard: the scan actually finds the fork doors', () => {
+  it('guard-the-guard: the scan finds the definition and its one reader, and no door salts the seed of a sample', () => {
     // A walk that found nothing would pass every assertion below forever.
     const files = sites.map(([f]) => f);
     expect(files).toContain('src/data/sampleSettlements.js');           // the definition
-    expect(files).toContain('src/hooks/useSampleFork.js'); // door 1 (the act of every sample-town card; moved from generate/FoundingWorlds.jsx, ruling 1, 2026-12-08)
-    expect(files).toContain('src/components/SettlementsPanel.jsx');        // door 2
-    expect(files.length).toBeGreaterThanOrEqual(3);
+    // RE-AIMED 2026-12-25 (the owner, 2026-12-25: a sample is visited, the same one for everybody): the two doors ask for no
+    // seed of the presser's own any more, so the definition and the module that measures its width are all there is. A door
+    // that takes it up again is named here and is then held by the two arms below.
+    expect(files.sort()).toEqual(['src/data/sampleSettlements.js', 'src/lib/anonForkSalt.js']);
   });
 
   /**

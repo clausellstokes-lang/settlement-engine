@@ -19,6 +19,7 @@ import { useCallback, useState } from 'react';
 import { supabase } from '../../lib/supabase.js';
 import Button from '../primitives/Button.jsx';
 import { TextInputDialog } from '../primitives/Dialog.jsx';
+import SentPictures from '../support/SentPictures.jsx';
 import {
   INK, MUTED, BODY, BORDER, BORDER2, CARD_HDR, RED, GOLD, GOLD_BG, sans, serif_, SP, FS, swatch } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
@@ -85,6 +86,7 @@ export default function SupportQueuePanel() {
 
   const [active, setActive] = useState(null);          // selected ticket row
   const [events, setEvents] = useState([]);
+  const [whole, setWhole] = useState(null);           // the one picture of the thread that stands open: { id: the line's, i }
   const [busy, setBusy] = useState(false);
   const [prompt, setPrompt] = useState(null);
 
@@ -113,7 +115,7 @@ export default function SupportQueuePanel() {
   }, [loadInto]);
 
   const openTicket = useCallback(async (ticket) => {
-    setActive(ticket); setEvents([]); setError(null); setStatus(null); setBusy(true);
+    setActive(ticket); setEvents([]); setWhole(null); setError(null); setStatus(null); setBusy(true);
     try {
       const data = await callAdmin({ action: 'list_ticket_thread', ticketId: ticket.id });
       setEvents(Array.isArray(data?.events) ? data.events : []);
@@ -310,7 +312,7 @@ export default function SupportQueuePanel() {
           </p>
 
           {/* Thread (support sees ALL events, incl. internal notes) */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm, maxHeight: 300, overflowY: 'auto', borderTop: `1px solid ${BORDER2}`, paddingTop: SP.md }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm, maxHeight: whole ? undefined : 300, overflowY: 'auto', borderTop: `1px solid ${BORDER2}`, paddingTop: SP.md }}>
             {busy && events.length === 0 ? (
               <div style={{ textAlign: 'center', padding: SP.md, color: MUTED, fontSize: FS.sm }}>Loading this ticket…</div>
             ) : events.map((ev) => {
@@ -326,6 +328,7 @@ export default function SupportQueuePanel() {
                     {internal ? ', a note only the team can read' : ''}
                   </div>
                   <div style={{ fontSize: FS.sm, color: INK, lineHeight: 1.5, whiteSpace: 'pre-wrap' }}>{ev.kind === 'status_change' ? statusLine(ev.body) : ev.body}</div>
+                  <SentPictures pictures={ev.pictures} open={whole?.id === ev.id ? whole.i : null} onOpen={(i) => setWhole(i === null ? null : { id: ev.id, i })} />
                 </div>
               );
             })}

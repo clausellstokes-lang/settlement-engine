@@ -10,13 +10,13 @@
  */
 import { useEffect, useState } from 'react';
 import { t } from '../../copy/index.js';
-import { INK, BODY, MUTED, BORDER, GOLD, SP, FS, sans, swatch } from '../theme.js';
+import { INK, BODY, MUTED, BORDER, GOLD, SP, sans, swatch } from '../theme.js'; import { FS } from './accountTheme.js';
 import { modelNameOf } from '../../config/pricing.js';
 import { tp } from '../../copy/pricingPage.js';
 import { getUsageEvents, getPriceEstimates, estimateUsd } from '../../lib/surveyorByok.js';
 
 // EACH TASK AND EACH MODEL BY ITS OWN NAME (NEW WORDS 13, row 941): the bars carried the program's keys. A task has its name on the
-// Pricing page, a model under "AI model".
+// Pricing page, a model in the price list (config/pricing.js), as "AI model" prints it once purchases open.
 const taskName = (key) => {
   if (key === 'analysis') return 'Ask the Surveyor';
   if (key === 'narrative') return 'Narration';

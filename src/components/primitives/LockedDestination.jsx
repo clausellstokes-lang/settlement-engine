@@ -100,7 +100,7 @@ export default function LockedDestination({
       role="region"
       aria-label={`${feature}: Cartographer feature locked`}
       style={{
-        maxWidth: 720, margin: '40px auto',
+        maxWidth: 'var(--frame-max, 1040px)', margin: '40px auto',
         padding: 32,
         background: `linear-gradient(135deg, ${PARCH_GRAD_HI}, ${PARCH})`,
         border: `1px solid ${BORDER}`,
@@ -128,7 +128,7 @@ export default function LockedDestination({
       </h2>
 
       <p style={{
-        margin: 0, maxWidth: 600,
+        margin: 0,
         fontSize: FS.lg, color: BODY, lineHeight: 1.6,
       }}>
         {body}

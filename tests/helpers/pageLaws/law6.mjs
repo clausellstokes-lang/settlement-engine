@@ -58,7 +58,7 @@ export const GOODS = {
   leather: { word: /\b(hides|tanning|tanners?|leather)\b/i, maker: /tann|leather|saddler|furrier|cobbler/i, trade: /leather|hide|pelt|fur|boot|shoe|saddle/i, input: /hide/i },
 };
 // a scene of goods LEAVING: the good must be one the page exports
-const OUT_SCENE = /\b(road out|carted out|for market abroad)\b/i; // "waiting for the carts" alone may be the army's carts (wartime)
+const OUT_SCENE = /\b(road out|carted out|next cart out|for market abroad)\b/i; // "waiting for the carts" alone may be the army's carts (wartime)
 // a scene of goods PILED: plenty that a siege denies for a good the town does not make
 const PILED = /\b(piled|stacked|stand open|fill(s)? the|heaped)\b/i;
 const NEGATED = /\b(no|not|nobody|none|empty|nearly bare|once|gone|thin|half empty|given up|short|little)\b/i;
@@ -120,7 +120,7 @@ const FINISHER = [
   [/sawmill/i, /\b(structural timber|planks|lumber|sawn timber)\b/i], [/charcoal burner/i, /\bcharcoal\b/i], [/carpenter|joiner/i, /\b(furniture|joinery|carpentry)\b/i],
   [/leatherworker|cobbler|saddler/i, /\b(leather goods|boots|shoes|saddles?|harness|leather armou?r)\b/i], [/stonemason|mason/i, /\b(cut stone|dressed stone|masonry|sculpture)\b/i],
   [/glass/i, /\b(glass|glassware|windows|bottles)\b/i], [/potter|kiln|brick/i, /\b(pottery|ceramics?|bricks?|tiles?)\b/i], [/weaver|fuller|textile|dyer/i, /\b(cloth|textiles?|linen|garments?)\b/i],
-  [/smith|forge|foundry/i, /\b(tools|weapons|armou?r|ironwork)\b/i], [/tanner/i, /\b(leather|tanned hides)\b/i], [/vintner|winery|press/i, /\bwine\b/i], [/mill\b|miller/i, /\bflour\b/i],
+  [/smith|forge|foundry/i, /\b(tools|weapons|armou?r|ironwork)\b/i], [/tanner/i, /\b(leather|tanned hides|hides tanned)\b/i], [/vintner|winery|press/i, /\bwine\b/i], [/mill\b|miller/i, /\bflour\b/i],
 ];
 const goodsFor = (res) => { const k = Object.keys(RESOURCE_GOODS).find((r) => res.toLowerCase().includes(r)); return k ? RESOURCE_GOODS[k] : null; };
 
@@ -211,7 +211,7 @@ export function law6d(T, town) {
   // paid forces
   const paidForce = T.forces.garrison + T.forces.watch + T.forces.mercenary;
   if (!paidForce) {
-    const vol = T.pageHas(/Volunteers with other work to do|nobody paid to defend it|pays nobody to stand guard/);
+    const vol = T.pageHas(/Volunteers with other work to do|[Vv]olunteers have other work|nobody paid to defend it|pays nobody to stand guard/);
     for (const x of S) { const m = PAID_CLAIM.exec(x.s); if (m) out.push(inst('6d-paid', town, x, { tab: vol ? vol.tab : 'record', line: vol ? vol.text : `defence roster: no garrison, watch or mercenaries${T.forces.militia ? '; militia only' : ''}` }, `"${m[0]}"; the town keeps no paid force`)); }
   }
   // a force blurb on an empty roster (no garrison, militia, watch or mercenaries)

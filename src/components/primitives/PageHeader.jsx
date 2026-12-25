@@ -35,7 +35,9 @@ export default function PageHeader({
       display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between',
       gap: SP.lg, flexWrap: 'wrap', marginBottom: SP.xl,
     }}>
-      <div style={{ maxWidth: 660, minWidth: 0 }}>
+      {/* the title and its line run to the paper's end, or to the controls beside them: a line of words keeps 340 px before the
+          controls take a row of their own, a title alone only its own width */}
+      <div style={{ flex: subtitle ? '1 1 340px' : '1 1 auto', minWidth: 0 }}>
         {eyebrow && (
           <div style={{
             fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 800,

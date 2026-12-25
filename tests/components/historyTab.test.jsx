@@ -25,7 +25,7 @@ import { SCARCITY_STORED_LIVE, SCARCITY_STORED_PAST } from '../../src/domain/dis
 import { applyUserEdit, isEdited } from '../../src/domain/userEdits.js';
 
 const LONG_DESC =
-  'Rights to the local iron deposits became the subject of a prolonged dispute between the settlement and a rival lord.';
+  'The settlement and a rival lord were in dispute for years over the rights to the iron here. The outcome still decides who may dig for it.';
 
 function settlementWith(events) {
   return {
@@ -58,7 +58,7 @@ describe('HistoryTab Past events card', () => {
       description: LONG_DESC,
       yearsAgo: 38,
       severity: 'major',
-      lastingEffects: ['Iron production rights still legally contested'],
+      lastingEffects: ['The papers still do not agree on who holds the rights to the iron'],
       plotHooks: ['An old deed to the iron rights has resurfaced'],
       anchored: false,
     }])} />);
@@ -76,14 +76,14 @@ describe('HistoryTab Past events card', () => {
       name: 'The Iron Dispute',
       description: LONG_DESC,
       yearsAgo: 38,
-      lastingEffects: ['Iron production rights still legally contested'],
+      lastingEffects: ['The papers still do not agree on who holds the rights to the iron'],
       plotHooks: [],
     }])} />);
     openMajorEvents();
 
     fireEvent.click(screen.getByText(LONG_DESC)); // expand the card
     expect(screen.getByText(LONG_DESC)).toBeTruthy();
-    expect(screen.getByText('Iron production rights still legally contested')).toBeTruthy();
+    expect(screen.getByText('The papers still do not agree on who holds the rights to the iron')).toBeTruthy();
   });
 
   it('falls back to the type label as title when the event has no name', () => {

@@ -419,8 +419,8 @@ describe('THE PUBLIC GATE — the economy desk stays silent on a public dossier'
     for (const fn of viewport.listeners) fn({ matches });
   };
 
-  // Eighty characters exactly — the length the owner's screenshot was cut at.
-  const LONG_DESC = 'Payments in kind or coin from tenant farmers; the primary revenue at this scale.';
+  // Eighty-four characters: the owner's screenshot was cut at eighty, and the line grew to 84 on 2026-12-25.
+  const LONG_DESC = 'Payments in kind or coin from tenant farmers, the main income of a place this small.';
   const WITH_INCOME = {
     ...SPEAKING,
     economicState: {
@@ -430,7 +430,7 @@ describe('THE PUBLIC GATE — the economy desk stays silent on a public dossier'
   };
 
   test('the revenue description renders WHOLE, with no clamp, at desktop and at phone width', () => {
-    expect(LONG_DESC.length).toBe(80);
+    expect(LONG_DESC.length).toBe(84);
     for (const mobile of [false, true]) {
       useStore.setState({ campaigns: [] });
       atWidth(mobile);

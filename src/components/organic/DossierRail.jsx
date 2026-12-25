@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react'; import { lineCode } from '../../lib/usageReasons.js'; import { usedTool } from '../../lib/usage.js';
+import { createPortal } from 'react-dom';
 import { useStore } from '../../store/index.js';
 import { bookmarksSideOf, marksHiddenOf } from '../../store/displayPrefsSlice.js';
 import { computeItems } from '../settlement/NextActionRail.jsx';
@@ -15,11 +16,12 @@ import { useEditKit } from '../editKit/EditKitContext.jsx';
 import { MARKS_LINE } from '../editKit/markedPages.js';
 import DraftActions from './DraftActions.jsx';
 import { editModeActs } from './editModeVerbs.jsx';
-import { FULL_EDITOR_LINE_SHOWN } from '../../config/bookmarkLines.js';
+import { FULL_EDITOR_LINE_SHOWN, exportLineShown } from '../../config/bookmarkLines.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { getAiCostForModel } from '../../config/pricing.js';
 import { useUndoLine } from '../lastChange/useUndoLine.js';
 import useRowActions from './useRowActions.js';
+import { useStandsOnCreate } from '../settlementDetail/savedPlace.js';
 import '../../styles/organicDevices.css'; // the kit: its section fold draws each part's mark (BOX FOLDS 1, F2)
 import './dossierRail.css';
 
@@ -32,7 +34,7 @@ import './dossierRail.css';
  * It wraps a tab's page as the section list does, and carries, in one rail at the left of a desk, TWO PARTS, EACH FOLDING BY
  * ITSELF (BOX FOLDS 1): THE SECTIONS, the head line "Jump to" over THE LIST (organic/SectionList.jsx, as it is); one hairline;
  * THE ACTIONS, the head line "Actions" over the actions, one line each and no box, by the kit's verb. Narrower than its container's 60rem it is the list's
- * docked row, "Jump to" at its left and one control "Actions" at its right. THE RAIL ASKS ITS OWN CONTAINER, never the window,
+ * docked row, which holds one control, "Actions", at its right. THE RAIL ASKS ITS OWN CONTAINER, never the window,
  * and holds the pin (dossierRail.css). THE BOOKMARKS OF THE DOSSIER (the owner's words of 2026-12-14 and 2026-12-15; FIRST SCREEN
  * 3): on a desk wide enough the rail is A BOX OUTSIDE THE DOSSIER'S SHEET, attached to its side and sticking out, AS SHORT AS WHAT
  * IT HOLDS, pinned under the dark bar's foot to the dossier's foot; the sheet stays whole. The frame says when the box stands
@@ -98,9 +100,12 @@ export function useHandRailActions(acts, undo = null, { keepsUndo = false } = {}
   useLayoutEffect(() => () => hand?.(null), [hand]);
   return !!hand;
 }
-/** Whether the bookmark stands as the row "Jump to ... Actions" (a phone, a narrow window), as it says to the page inside it (townPages/SaveLine.jsx). */
+/** Whether the bookmark stands as the row of "Actions" (a phone, a narrow window), as it says to the page inside it (townPages/SaveLine.jsx). */
 const RailAsRow = createContext(false);
 export const useRailAsRow = () => useContext(RailAsRow);
+/** Where a page that edits, adds or changes has the lines of "Actions" drawn (townPages/SaveLine.jsx, `RowLines`); null where the bookmark is the box. */
+const RowLinesPlace = createContext(/** @type {null | ((el: HTMLElement | null) => void)} */ (null));
+export const useRowLinesPlace = () => useContext(RowLinesPlace);
 
 /** "Regenerate the narrative?", its words and its two answers as the shared dialog printed them (POP-UPS 1, unit (2)). */
 const REGEN_ASK = (price, onConfirm, onCancel) => ({
@@ -226,6 +231,7 @@ function placeUnderBar(frame, rail) {
     if (list) { list.style.maxHeight = ''; list.style.removeProperty('--lk-sl-fade'); list.removeAttribute('data-more'); }
     return;
   }
+  rail.removeAttribute('data-tight'); rail.removeAttribute('data-scrolls'); // every size below is the box's own, not a low window's
   const rest = column.getBoundingClientRect().top + onPage;
   const card = frame.closest('.lk-dossier-card'); // the card clips the box: it never stands above the card's own top
   const cardTop = card ? card.getBoundingClientRect().top + onPage : 0;
@@ -285,8 +291,62 @@ function placeUnderBar(frame, rail) {
   // not fit under the band (a short window), the one spot's rule lifts it as before
   const least = whole - listH + Math.min(listH, 4.5 * rem);
   frame.style.setProperty('--lk-bm-least', `${least}px`);
-  rail.toggleAttribute('data-scrolls', !rail.querySelector('.lk-sl-list') && whole > (parseFloat(getComputedStyle(rail).maxHeight) || Infinity) + 0.5);
-  holdWholeLines(rail, rem);
+  // A LOW WINDOW (LAST CHECKS 1): where that least height does not fit at the box's spot, the box gives up its spare room first
+  // (`data-tight`, dossierRail.css), so that the actions stay whole and the list scrolls; where a line of the list still does not
+  // fit, the body scrolls whole, list and actions in one scroll, and nothing runs out of the box. The tight form is told by the
+  // room at rest, the least the box has, so that it does not change as the box rises.
+  const room = () => (parseFloat(getComputedStyle(rail).maxHeight) || Infinity) + 0.5;
+  if (listEl) {
+    const risen = frame.hasAttribute('data-risen');
+    frame.removeAttribute('data-risen');
+    rail.toggleAttribute('data-tight', least > room());
+    frame.toggleAttribute('data-risen', risen);
+  }
+  rail.style.maxHeight = 'none';
+  const needs = rail.offsetHeight - (listEl ? Math.max(0, listEl.offsetHeight - 2 * rem) : 0);
+  rail.style.maxHeight = '';
+  rail.toggleAttribute('data-scrolls', needs > room());
+  if (listEl && rail.hasAttribute('data-scrolls')) listEl.removeAttribute('data-more');
+  else holdWholeLines(rail, rem);
+}
+
+/**
+ * "ACTIONS" STANDS AT THE END OF THE SEARCH LINE (the owner's words of 2026-12-25: every page "should efficiently and effectively use the
+ * space"): where the bookmark is the row (a window under 80rem), the row holds "Actions" alone and takes no line of its own: it is
+ * drawn on the line of the search, whose field keeps the room for it (styles/organicChrome.css), or, on a page with no search (a part
+ * being edited, added or changed), on the line of that page's heading. The distance is read from the boxes, so a notice or a second row
+ * of pages between them moves nothing. It stays a docked row as before: under the site's header while the page scrolls, and then on its
+ * own paper (`data-docked`).
+ */
+function liftRow(frame) {
+  const row = frame?.querySelector('.lk-sl-jump');
+  if (!row) return;
+  const seen = (/** @type {any} */ el) => (el && el.offsetHeight ? el : null);
+  // the search, or the place that is kept for it while its code loads (OutputContainer.jsx)
+  const card = frame.closest('.dossier-ground') || frame.closest('.lk-dossier-card');
+  const line = seen(card?.querySelector('[role="search"] input') ?? card?.querySelector('[data-search-place]'))
+    ?? [...frame.querySelectorAll('.lk-sl-column .ek-page__heading')].find(seen);
+  const list = frame.querySelector('.lk-sl');
+  if (line && list && row.offsetHeight) {
+    // the middle of the field, or of a heading's first row
+    const first = !line.matches('.ek-page__heading') ? line.offsetHeight : Math.min(line.offsetHeight, parseFloat(getComputedStyle(line).lineHeight) || line.offsetHeight);
+    frame.style.setProperty('--lk-row-up', `${placeOf(list) - (placeOf(line) + first / 2 - row.offsetHeight / 2)}px`);
+    row.setAttribute('data-lifted', '');
+  } else {
+    frame.style.removeProperty('--lk-row-up');
+    row.removeAttribute('data-lifted');
+  }
+}
+/** An element's place down the document as it is laid out, whatever an arrival's movement shows for the moment. */
+function placeOf(/** @type {any} */ el) {
+  let y = 0;
+  for (let at = el; at; at = at.offsetParent) y += at.offsetTop;
+  return y;
+}
+/** Whether the row stands docked under the site's header: then it lies over the page's words, on its own paper. */
+function dockRow(frame) {
+  const row = frame?.querySelector('.lk-sl-jump');
+  if (row) row.toggleAttribute('data-docked', window.scrollY > 0 && row.offsetHeight > 0 && row.getBoundingClientRect().top <= (parseFloat(getComputedStyle(row).top) || 0) + 0.5);
 }
 
 /**
@@ -397,6 +457,10 @@ export default function DossierRail({ name, names = null, children, settlement, 
   );
   const purchasesAreOpen = purchasesOpen();
   const phone = useIsMobile(601);
+  // THE SAVE'S SENTENCE (SAVED ON CREATE): on Create the saved page stands where the save's line stood, and prints what the store says of that save
+  const onCreate = useStandsOnCreate();
+  const slip = useStore(s => (onCreate && save && handlers ? s.onboardingNudge : null));
+  const said = slip ? <p className="lk-dr__slip">{slip}</p> : null;
   const exportsOpen = exportsOpenFor({ staff: useStore(selectExportStaff) });
   const saveId = save?.id ?? null;
   const authTier = useStore(s => s.auth?.tier);
@@ -472,8 +536,9 @@ export default function DossierRail({ name, names = null, children, settlement, 
   if (phone) acts = acts.filter((a) => !NARRATION_IDS.has(a.id));
   // The maker's own lines alone (a visitor's page is not touched): what cannot be used yet is hidden (unit (k), above).
   if (owner) acts = hideNotYetUsable(acts, { purchasesAreOpen, exportsOpen });
-  // AT A PHONE'S WIDTH NO "Export dossier" (the owner's order of 2026-12-21; PHONE VIEW 1's own check): what is drawn alone
-  if (phone) acts = acts.filter((a) => a.id !== 'export' && a.id !== 'edit-export');
+  // NO "Export dossier" BEFORE LAUNCH, for any reader (the owner's order of 2026-12-25; config/bookmarkLines.js), and none at a phone's
+  // width (the owner's order of 2026-12-21; PHONE VIEW 1's own check): what is drawn alone
+  if (phone || !exportLineShown()) acts = acts.filter((a) => a.id !== 'export' && a.id !== 'edit-export');
   // THE PAGE'S ADDING ACTION (TOWN SECOND 2, R1; townPages/AddMark.jsx `addingActOf`): one more line, last and a little apart, added
   // to the actions that stand (the rungs; in Edit mode its verbs), never in their place; a page's handed actions still replace all.
   if (adding) acts = [...acts, adding];
@@ -517,7 +582,7 @@ export default function DossierRail({ name, names = null, children, settlement, 
   const frameEl = useRef(null);
   // THE SIDE (line (j)): the device's display preference, the left unless it says the right.
   const right = useStore(s => bookmarksSideOf(s.displayPrefs)) === 'right';
-  const measure = useCallback(() => { setBox(standsAsRail(railEl.current)); placeUnderBar(frameEl.current, railEl.current); }, []);
+  const measure = useCallback(() => { setBox(standsAsRail(railEl.current)); placeUnderBar(frameEl.current, railEl.current); liftRow(frameEl.current); dockRow(frameEl.current); }, []);
   const railRef = useCallback((el) => {
     railEl.current = el;
     measure();
@@ -541,6 +606,7 @@ export default function DossierRail({ name, names = null, children, settlement, 
     let soon = 0;
     const rise = () => {
       soon = 0;
+      dockRow(frameEl.current);
       const pin = railEl.current?.parentElement; const f = frameEl.current;
       if (!pin || !f) return;
       const up = window.scrollY > 0 && pin.getBoundingClientRect().top <= (parseFloat(getComputedStyle(pin).top) || 0) + 1;
@@ -603,9 +669,11 @@ export default function DossierRail({ name, names = null, children, settlement, 
         {has && (
           <div className="lk-dr__actions" role="group" aria-label={ACTIONS}>
             <Head part="actions" words={ACTIONS} open={!folds.actions} onPress={pressOf('actions')} />
+            {said}
             {drafted ? box === true && <DraftActions draft={draft} reveal={showBox} /> : <Verbs acts={acts} place="rail" asks={box !== false} />}
           </div>
         )}
+        {!has && said}
       </div>
     </aside>
     </div>
@@ -618,18 +686,23 @@ export default function DossierRail({ name, names = null, children, settlement, 
         onClick={(e) => { e.preventDefault(); usedTool('bookmark', rowOpen ? 'close' : 'open', { part: 'actions' }); (rowOpen ? foldRow : showRow)(); }}>{ACTIONS}</summary>
     </details>
   ) : null;
-  // WHAT THE ROW'S "ACTIONS" UNFOLDS stands beneath the row, in the page's flow; no box, no layer over the words
-  const below = has ? (
+  // WHAT THE ROW'S "ACTIONS" UNFOLDS stands in the page's flow, under the list of pages, or under the heading where the page keeps a place there
+  // (townPages/SaveLine.jsx, `RowLines`); no box, no layer over the words
+  const [linesPlace, setLinesPlace] = useState(/** @type {HTMLElement | null} */ (null));
+  const lines = has ? (
     <div className="lk-dr-row__menu" id={rowId} ref={listRef} role="group" aria-label={ACTIONS} hidden={!rowOpen}>
       {drafted ? box === false && <DraftActions draft={draft} reveal={showRow} /> : <Verbs acts={acts} place="row" asks={box === false} onPressed={foldRow} />}
     </div>
   ) : null;
+  const below = lines && linesPlace && box === false ? createPortal(lines, linesPlace) : lines;
 
   return (
     <div className={`lk-dr-frame${box ? ' lk-dr-frame--box' : ''}${right ? ' lk-dr-frame--right' : ''}`} data-page-acts={handed ? '' : undefined} ref={frameEl}>
       <HandRailActs.Provider value={setHanded}>
       <RailAsRow.Provider value={box === false}>
-      <SectionList name={name} names={names} rail={rail} more={more} below={below} onPages={onPages} tail={visit?.tail ?? null} after={visit?.after ?? null} few={!!visit?.few} dossier pages={!bare} place={draft ? 'draft' : save ? 'saved' : 'visit'}>{children}</SectionList>
+      <RowLinesPlace.Provider value={box === false ? setLinesPlace : null}>
+      <SectionList name={name} names={names} rail={rail} more={said ? <>{more}{said}</> : more} below={below} onPages={onPages} tail={visit?.tail ?? null} after={visit?.after ?? null} few={!!visit?.few} dossier pages={!bare}>{children}</SectionList>
+      </RowLinesPlace.Provider>
       </RailAsRow.Provider>
       </HandRailActs.Provider>
     </div>

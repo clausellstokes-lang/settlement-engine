@@ -48,10 +48,7 @@ import {
 } from './campaignContentBindingModel.js';
 import { campaigns as campaignService, isCampaignActive } from '../lib/campaigns.js';
 import { realmNameOf } from '../domain/display/realmName.js'; import { holds, tellMembers } from './campaignLines.js'; import { lineAfter } from './lineAfter.js';
-import {
-  buildNewCampaign,
-  createImportedCampaignWithReceipt,
-} from './campaignImportedCreation.js';
+import { buildNewCampaign } from './campaignImportedCreation.js';
 // WS4 decomposition — pure utils + persistence helpers extracted to a sibling.
 import {
   CAMPAIGN_SESSION_READER, campaignCacheOwner, cloneJson,
@@ -517,18 +514,6 @@ export const createCampaignSlice = (set, get) => {
     }
   },
 
-  /**
-   * Execute one reviewed structured-import draft through the lazy application
-   * command plane. Validation, lock installation, and transaction imports all
-   * live behind this boundary so the existing-campaign tool does not increase
-   * the first-paint closure.
-   */
-  executeImportReconciliationDraft: (draft, options = {}) => import(
-    './importReconciliationCommandEntry.js'
-  ).then(({ executeImportReconciliationDraftFromStore }) => (
-    executeImportReconciliationDraftFromStore({ set, get, draft, options })
-  )),
-
   loadCampaigns: () => runCampaignLoad({
     set,
     get,
@@ -595,21 +580,6 @@ export const createCampaignSlice = (set, get) => {
       persistCampaignState(state, campaign.id);
     });
     return campaign.id;
-  },
-
-  /**
-   * Persist an imported campaign's final envelope exactly once before exposing
-   * it in the live cache. This avoids inserting the account's current binding
-   * and then attempting a blind rewrite that the campaign binding CAS trigger
-   * must reject.
-   */
-  createImportedCampaign: async (name, initial = {}) => {
-    return createImportedCampaignWithReceipt({
-      get,
-      set,
-      name,
-      initial,
-    });
   },
 
   previewCampaignContentBindingMigration: (campaignId, options = {}) => {

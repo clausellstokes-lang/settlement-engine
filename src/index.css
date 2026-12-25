@@ -165,7 +165,7 @@ body {
   font-feature-settings: "liga" 0, "clig" 0, "dlig" 0;
   /* Flat parchment fallback. The painting now lives per-view on the
      .page-bg wrapper (see below), set from App.jsx by the current view. */
-  background-color: #f7f0e4;
+  background-color: #fbf5e6;
 }
 
 input, select, textarea {
@@ -249,9 +249,9 @@ button {
    over any painting. `is-flow` (during a generation flow) lightens the
    overlay so the chosen settlement scene reads through more strongly. */
 .page-bg {
-  background-color: #f7f0e4;
+  background-color: #fbf5e6;
   background-image:
-    linear-gradient(rgba(247, 240, 228, 0.54), rgba(247, 240, 228, 0.59)),
+    linear-gradient(rgba(251, 245, 230, 0.54), rgba(251, 245, 230, 0.59)),
     var(--page-bg, none);
   background-size: cover;
   background-position: center top;
@@ -260,7 +260,7 @@ button {
 }
 .page-bg.is-flow {
   background-image:
-    linear-gradient(rgba(247, 240, 228, 0.49), rgba(247, 240, 228, 0.56)),
+    linear-gradient(rgba(251, 245, 230, 0.49), rgba(251, 245, 230, 0.56)),
     var(--page-bg, none);
 }
 
@@ -272,12 +272,12 @@ button {
    class; the profile tunes how much cream to hold based on the per-image
    art-direction (busy = strongest cream, dark = show more, calm = hold high). */
 .page-painted {
-  background-color: #f7f0e4;
+  background-color: #fbf5e6;
   background-image:
     linear-gradient(to bottom,
-      rgba(247, 240, 228, 0.97) 0,
-      rgba(247, 240, 228, 0.80) 200px,
-      rgba(247, 240, 228, 0.62) 460px),
+      rgba(251, 245, 230, 0.97) 0,
+      rgba(251, 245, 230, 0.80) 200px,
+      rgba(251, 245, 230, 0.62) 460px),
     var(--page-bg, none);
   background-size: cover;
   background-position: center top;
@@ -287,25 +287,25 @@ button {
 .page-painted.scrim-busy {
   background-image:
     linear-gradient(to bottom,
-      rgba(247, 240, 228, 0.98) 0,
-      rgba(247, 240, 228, 0.88) 220px,
-      rgba(247, 240, 228, 0.74) 520px),
+      rgba(251, 245, 230, 0.98) 0,
+      rgba(251, 245, 230, 0.88) 220px,
+      rgba(251, 245, 230, 0.74) 520px),
     var(--page-bg, none);
 }
 .page-painted.scrim-dark {
   background-image:
     linear-gradient(to bottom,
-      rgba(247, 240, 228, 0.95) 0,
-      rgba(247, 240, 228, 0.72) 200px,
-      rgba(247, 240, 228, 0.52) 460px),
+      rgba(251, 245, 230, 0.95) 0,
+      rgba(251, 245, 230, 0.72) 200px,
+      rgba(251, 245, 230, 0.52) 460px),
     var(--page-bg, none);
 }
 .page-painted.scrim-calm {
   background-image:
     linear-gradient(to bottom,
-      rgba(247, 240, 228, 0.98) 0,
-      rgba(247, 240, 228, 0.86) 220px,
-      rgba(247, 240, 228, 0.70) 500px),
+      rgba(251, 245, 230, 0.98) 0,
+      rgba(251, 245, 230, 0.86) 220px,
+      rgba(251, 245, 230, 0.70) 500px),
     var(--page-bg, none);
 }
 
@@ -315,7 +315,7 @@ button {
    while the cream hero text keeps its contrast. App/HomeLanding set --page-bg. */
 .hero-dark {
   position: relative;
-  background-color: #1c1409;
+  background-color: #1b1408;
   background-image:
     radial-gradient(ellipse at center,
       rgba(18, 12, 5, 0.52) 0%,
@@ -325,30 +325,6 @@ button {
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-}
-
-/* Skip-to-content link — the first focusable element in the DOM (App.jsx).
-   Visually hidden until focused, then slides into the top-left so keyboard / SR
-   users can jump past the header/nav straight to <main id="main-content">. */
-.skip-link {
-  /* `position` is owned by the authoritative a11y.css rule loaded after this sheet. */
-  left: 8px;
-  top: -56px;
-  z-index: 300;
-  padding: 10px 18px;
-  background: #1c1409;
-  color: #e8c98a;
-  --sf-link-ink: #e8c98a; /* the links' sign on focus keeps its own ink on its dark ground (styles/a11y.css) */
-  border: 1px solid rgba(160, 118, 42, 0.6);
-  border-radius: 6px;
-  text-decoration: none;
-  font-weight: 700;
-  transition: top 0.15s ease;
-}
-.skip-link:focus {
-  top: 8px;
-  outline: 2px solid #c9a24c;
-  outline-offset: 2px;
 }
 
 /* Scrollbar styling */

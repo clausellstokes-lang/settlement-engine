@@ -24,7 +24,7 @@ const DENIES = /aside, the history here is long and steady|^Apart from the [^,]+
 
 describe('the stable lines that name a major event read how many there are', () => {
   it('one major event: each line names it, as before', () => {
-    expect(LINES[0](ONE)).toBe('Apart from the Crash, its history is steady: it simply continued, and that took more work than it looks');
+    expect(LINES[0](ONE)).toBe('Apart from the Crash, its history is steady, and that took more work than it looks');
     expect(LINES[1](ONE)).toBe('The Crash aside, the history here is long and steady, and travellers remember the place kindly');
     expect(LINES[2](ONE)).toBe('The Crash is the one event people here still date things by; the rest of its history is quieter');
   });

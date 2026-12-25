@@ -35,7 +35,7 @@ import { useStore } from '../../../store/index.js'; import { useLiveCampaigns, u
 import '../../../styles/organicDevices.css';
 import '../../../styles/organicWarFaith.css';
 import { Surface } from '../../organic/Manuscript.jsx';
-import { SectionHead, Entry, GroupLabel } from '../../organic/Devices.jsx';
+import { SectionHead, Entry, GroupLabel, Verb } from '../../organic/Devices.jsx';
 import AvailableAtLaunchPill from '../../primitives/AvailableAtLaunchPill.jsx';
 import UnderDevelopmentMark from '../../UnderDevelopmentMark.jsx';
 import { DOOR, doorClosed } from '../../../lib/underDevelopment.js';
@@ -237,11 +237,12 @@ export default function RumorsTab({ settlement, saveId = null, playerView = fals
  * page gains a rumor, its kind or what is so. IN THE KIT (LOOK WORLD B 3): one entry a rumor, its telling the entry's
  * name, where it is heard its description, the maker's fold the kit's fold (no border and no ground of its own, as the
  * chair's ruling of 04:02 UTC on 2026-12-14 already held it).
- * @param {{ words: ReadonlyArray<import('../../../domain/rumors/rumorWords.js').RumorWords> }} props
+ * `onOpen`: among the search's results the telling is the way to the rumour on this page (DossierSearchResults.jsx).
+ * @param {{ words: import('../../../domain/rumors/rumorWords.js').RumorWords, eye?: any, onEdit?: (() => void) | null, onOpen?: (() => void) | null }} props
  */
-function TownRumorCard({ words, eye = null, onEdit = null }) {
+export function TownRumorCard({ words, eye = null, onEdit = null, onOpen = null }) {
   return (
-    <Entry testId="town-rumor" className="lk-rumors-entry" name={words.telling}>
+    <Entry id={rumourAddressOf(words)} testId="town-rumor" className="lk-rumors-entry" name={onOpen ? <Verb onAction={onOpen}>{words.telling}</Verb> : words.telling}>
       <p className="lk-rumors-detail">
         <MentionText text={words.heard} />
       </p>
@@ -296,15 +297,21 @@ function LiftedRumors({ settlement }) {
         {`Rumours in ${settlement?.name || 'this settlement'}`}
       </SectionHead>
       <div>
-        {rows.map((r) => (
-          <Entry key={r.telling} testId="town-rumor" className="lk-rumors-entry" name={r.telling}>
-            <p className="lk-rumors-detail"><MentionText text={r.heard} /></p>
-          </Entry>
-        ))}
+        {rows.map((r) => <LiftedRumorCard key={r.telling} row={r} />)}
       </div>
     </section>
   );
 }
+/** One rumour the maker lifted, as a reader's page and that reader's search draw it: its telling and where it is heard, no more.
+ * @param {{ row: { telling: string, heard: string }, onOpen?: (() => void) | null }} props */
+export function LiftedRumorCard({ row, onOpen = null }) {
+  return (
+    <Entry id={rumourAddressOf(row)} testId="town-rumor" className="lk-rumors-entry" name={onOpen ? <Verb onAction={onOpen}>{row.telling}</Verb> : row.telling}>
+      <p className="lk-rumors-detail"><MentionText text={row.heard} /></p>
+    </Entry>
+  );
+}
+import { rumourAddressOf } from '../../../domain/dossier/searchPlaces.js';
 import { TOWN_PAGE_WORDS } from '../../../copy/townPages.js';
 
 /** NO RUMOURS AT PRESENT (the owner's words of 2026-12-21), as the crisis page with no crisis: one line in the body's own type

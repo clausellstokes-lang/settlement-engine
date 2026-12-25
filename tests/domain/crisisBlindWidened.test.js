@@ -49,7 +49,7 @@ const GOAL = {
  * born crisis: both halves asserted, the cure and the instrument.
  */
 const WANT = {
-  stability: "Find and mend the seat's weak spot before a rival finds it first.",
+  stability: "Find and mend the seat's weak spot before a rival finds it.",
   administration: 'Do every task the seat hands them so well that the seat cannot do without them.',
   competition: 'Keep the family\'s name honoured at every feast while the new offices take its old work.',
 };

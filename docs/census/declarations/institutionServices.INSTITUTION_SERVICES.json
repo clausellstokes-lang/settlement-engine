@@ -613,7 +613,7 @@
     },
     {
       "id": "Market|Price discovery",
-      "text": "Fair pricing through competition",
+      "text": "Fair prices, because the sellers compete",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -621,7 +621,7 @@
     },
     {
       "id": "Market|Trade facilitation",
-      "text": "Connect buyers and sellers",
+      "text": "Bring buyers and sellers together",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -637,7 +637,7 @@
     },
     {
       "id": "Market|News and information",
-      "text": "Gossip, trade news, opportunities",
+      "text": "Gossip, trade news, and who wants what",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -653,7 +653,7 @@
     },
     {
       "id": "Guild Hall|Apprenticeship programs",
-      "text": "Train next generation",
+      "text": "Teach the young a trade",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -669,7 +669,7 @@
     },
     {
       "id": "Guild Hall|Member support",
-      "text": "Funeral funds, disability aid",
+      "text": "Funeral money, and help for disabled members",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -677,7 +677,7 @@
     },
     {
       "id": "Guild Hall|Price fixing",
-      "text": "Coordinate pricing (may be illegal)",
+      "text": "Agree on prices (may be illegal)",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -709,7 +709,7 @@
     },
     {
       "id": "Inn/Tavern|Message relay",
-      "text": "Informal postal service",
+      "text": "Letters left here and passed on",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -781,7 +781,7 @@
     },
     {
       "id": "Mill|Grain milling",
-      "text": "Process grain to flour",
+      "text": "Grind grain into flour",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -845,7 +845,7 @@
     },
     {
       "id": "Banking House|Loans",
-      "text": "Provide credit (at interest)",
+      "text": "Lend money (at interest)",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -869,7 +869,7 @@
     },
     {
       "id": "Banking House|Insurance",
-      "text": "Risk pooling for merchants",
+      "text": "Merchants pool their risks",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -901,7 +901,7 @@
     },
     {
       "id": "University|Certification",
-      "text": "Validate professional credentials",
+      "text": "Vouch for a person's training",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -917,7 +917,7 @@
     },
     {
       "id": "Hospital|Surgery",
-      "text": "Basic surgical procedures",
+      "text": "Simple surgery",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -925,7 +925,7 @@
     },
     {
       "id": "Hospital|Quarantine",
-      "text": "Isolate contagious diseases",
+      "text": "Keep the contagious apart",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -949,7 +949,7 @@
     },
     {
       "id": "Blacksmith|Horseshoeing",
-      "text": "Essential for carts, carriers, and working horses",
+      "text": "Shoes for cart horses and any other working horse",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -981,7 +981,7 @@
     },
     {
       "id": "Specialist Craftsmen|Quality weapons and armour",
-      "text": "Professional-grade arms for wealthy clients",
+      "text": "Arms of the best make, for wealthy clients",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -997,7 +997,7 @@
     },
     {
       "id": "Specialist Craftsmen|Custom commissions",
-      "text": "Bespoke work to specification",
+      "text": "Work made to the customer's order",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1005,7 +1005,7 @@
     },
     {
       "id": "Specialist Craftsmen|Masterwork items",
-      "text": "Exceptional quality, sought by adventurers",
+      "text": "The finest pieces they make, sought by adventurers",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1037,7 +1037,7 @@
     },
     {
       "id": "Craft Guild District|Apprenticeship and training",
-      "text": "Multiple craft disciplines",
+      "text": "More than one craft is taught",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1183,7 +1183,7 @@
     },
     {
       "id": "Spellcasting Services|Spellcasting (greater)",
-      "text": "Near-full arcane capability available for hire",
+      "text": "Nearly any arcane work, for hire",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1233,7 +1233,7 @@
     },
     {
       "id": "Academy|Scholarly community",
-      "text": "Network of learned minds, consultation",
+      "text": "Learned people to talk to and consult",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1241,7 +1241,7 @@
     },
     {
       "id": "Academy|Magical training",
-      "text": "Structured arcane education",
+      "text": "The arcane arts, taught in lessons",
       "needs": [
         "magic"
       ],
@@ -1304,7 +1304,7 @@
     },
     {
       "id": "Major Port|Warehousing (bonded)",
-      "text": "Secure storage pending customs clearance",
+      "text": "Goods kept safe until they clear customs",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1320,7 +1320,7 @@
     },
     {
       "id": "Major Port|Customs brokerage",
-      "text": "Navigate tariffs and port fees",
+      "text": "Help with tariffs and port fees",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1446,7 +1446,7 @@
     },
     {
       "id": "Assassins Guild|Contract killing",
-      "text": "Verified, deniable, professional",
+      "text": "Proof of the death, and no trail back to the client",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1502,7 +1502,7 @@
     },
     {
       "id": "Message Network|Long-distance messages",
-      "text": "Magical or fast-relay messaging across regions",
+      "text": "Messages sent across regions by magic or fast relay",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1520,7 +1520,7 @@
     },
     {
       "id": "Message Network|Intelligence services",
-      "text": "Who has the network, knows everything",
+      "text": "Those who run the network hear everything sent on it",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1528,7 +1528,7 @@
     },
     {
       "id": "Magic Item|Magic item sales",
-      "text": "Curated inventory of enchanted goods",
+      "text": "A chosen stock of enchanted goods",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1552,7 +1552,7 @@
     },
     {
       "id": "Airship|Passenger transport",
-      "text": "Fast long-distance travel bypassing terrain",
+      "text": "Fast travel over long distances, whatever lies below",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1576,7 +1576,7 @@
     },
     {
       "id": "Dream Parlor|Lucid dream experiences",
-      "text": "Curated magical visions, entertainment",
+      "text": "Magical visions, shown as entertainment",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1584,7 +1584,7 @@
     },
     {
       "id": "Dream Parlor|Memory access",
-      "text": "Retrieve suppressed memories, relive the past",
+      "text": "Bring back buried memories, live the past again",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1600,7 +1600,7 @@
     },
     {
       "id": "Front Business|Legitimate facade",
-      "text": "Normal-seeming shop concealing criminal activity",
+      "text": "An ordinary-looking shop, with crime behind it",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1608,7 +1608,7 @@
     },
     {
       "id": "Front Business|Money laundering",
-      "text": "Clean criminal proceeds through the books",
+      "text": "Dirty money made clean in the books",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1634,7 +1634,7 @@
     },
     {
       "id": "Exotic Beast Trainers|Monster handling",
-      "text": "Tame or neutralize problematic creatures",
+      "text": "Tame troublesome creatures, or make them harmless",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1668,7 +1668,7 @@
     },
     {
       "id": "Inn/Tavern District|Lodging (all grades)",
-      "text": "Flophouse to private suite (multiple establishments)",
+      "text": "Flophouse to private suite, in several houses",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1710,7 +1710,7 @@
     },
     {
       "id": "Veteran's Lodge|Armed escort",
-      "text": "Small group of experienced fighters for hire. Cheaper than a full company, better than nothing.",
+      "text": "A few experienced fighters for hire, who cost less than a full company.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1718,7 +1718,7 @@
     },
     {
       "id": "Veteran's Lodge|Night watch hire",
-      "text": "Retired soldiers supplementing the village watch. Reliable, cheap, and unwilling to be bribed.",
+      "text": "Retired soldiers who help the village watch. They ask little and will not be bribed.",
       "needs": [
         "watch",
         "tier: ≤ village"
@@ -1729,7 +1729,7 @@
     },
     {
       "id": "Veteran's Lodge|Combat instruction",
-      "text": "Basic weapons training for village militia. They will not be knights, but they will not die in the first volley.",
+      "text": "Basic weapons training for the village militia, enough to live through the first volley.",
       "needs": [
         "militia",
         "tier: ≤ village"
@@ -1740,7 +1740,7 @@
     },
     {
       "id": "Adventurers' Charter Hall|Monster bounties",
-      "text": "Posted bounties for verified monster kills. Bring proof: claw, ear, or head.",
+      "text": "Bounties for monsters killed. Bring a claw, an ear, or the head as proof.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1748,7 +1748,7 @@
     },
     {
       "id": "Adventurers' Charter Hall|Armed escort",
-      "text": "Adventuring party escort through dangerous territory. Higher cost, higher capability than guards.",
+      "text": "An adventuring party as escort through dangerous country. They cost more than guards and can do more.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1756,7 +1756,7 @@
     },
     {
       "id": "Adventurers' Charter Hall|Dungeon clearance",
-      "text": "Full site clearance of dangerous locations. Quoted per job.",
+      "text": "A dangerous place cleared from end to end, at a price agreed for each job.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1764,7 +1764,7 @@
     },
     {
       "id": "Adventurers' Charter Hall|Rescue operations",
-      "text": "Recovery of persons taken by monsters, bandits, or worse. No guarantee of success.",
+      "text": "People taken by monsters, bandits, or worse, fetched back if it can be done.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1796,7 +1796,7 @@
     },
     {
       "id": "Hunter's Lodge|Game meat",
-      "text": "Venison, boar, rabbit. Seasonal and fresh.",
+      "text": "Fresh venison, boar, or rabbit, whatever the season gives.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1836,7 +1836,7 @@
     },
     {
       "id": "Maltster|Malted barley",
-      "text": "Sprouted and kiln-dried barley. The basis of all ale.",
+      "text": "Barley sprouted and dried in a kiln, for brewing ale.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1876,7 +1876,7 @@
     },
     {
       "id": "Tannery|Tanned leather",
-      "text": "Oak-bark tanned hides. Ready for the cobbler or saddler.",
+      "text": "Hides tanned in oak bark, ready for the cobbler or saddler.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1892,7 +1892,7 @@
     },
     {
       "id": "Tannery|Hide processing",
-      "text": "Bring your own hide. Tannery processes it.",
+      "text": "Bring your own hide and the tannery will tan it.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1900,7 +1900,7 @@
     },
     {
       "id": "Fuller|Fulled cloth",
-      "text": "Washed and thickened cloth. Felted and durable.",
+      "text": "Cloth washed, thickened, and felted, so that it wears well.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1940,7 +1940,7 @@
     },
     {
       "id": "Potter|Pottery and ceramics",
-      "text": "Plates, jugs, storage crocks. Functional and cheap.",
+      "text": "Plain, cheap plates, jugs, and storage crocks.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2046,7 +2046,7 @@
     },
     {
       "id": "Fishmonger|Salted fish",
-      "text": "Salt-cured fish. Weeks of shelf life.",
+      "text": "Salt-cured fish that keeps for weeks.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2054,7 +2054,7 @@
     },
     {
       "id": "Fishmonger|Smoked fish",
-      "text": "Cold-smoked. Longest shelf life, richest flavour.",
+      "text": "Cold-smoked fish. It keeps the longest and has the most flavour.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2070,7 +2070,7 @@
     },
     {
       "id": "Cobbler|Shoes (standard)",
-      "text": "Working shoes and boots. Durable construction.",
+      "text": "Working shoes and boots, made to last.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2110,7 +2110,7 @@
     },
     {
       "id": "Woodcarver|Carved goods",
-      "text": "Spoons, bowls, handles, toys. Functional items.",
+      "text": "Spoons, bowls, handles, and toys.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2158,7 +2158,7 @@
     },
     {
       "id": "Midwife|Birth assistance",
-      "text": "Experienced midwifery. Available day and night.",
+      "text": "Experienced midwifery, by day or by night.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2190,7 +2190,7 @@
     },
     {
       "id": "Cobbler's Guild|Standard boots",
-      "text": "Guild-certified boots. Quality-marked, price-regulated.",
+      "text": "Boots with the guild's mark on them, sold at the guild's price.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2214,7 +2214,7 @@
     },
     {
       "id": "Cobbler's Guild|Shoe repair",
-      "text": "Full guild workshop. Any repair.",
+      "text": "Any repair, done in the guild's own workshop.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2232,7 +2232,7 @@
     },
     {
       "id": "Tailor's Guild|Fine garments",
-      "text": "Quality cloth, expert cut.",
+      "text": "Good cloth, well cut.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2248,7 +2248,7 @@
     },
     {
       "id": "Tailor's Guild|Tailoring (bespoke)",
-      "text": "Full commission from cloth to delivery.",
+      "text": "Made to order, starting with the cloth.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2264,7 +2264,7 @@
     },
     {
       "id": "Chandler|Beeswax candles",
-      "text": "Premium candles. Cleaner burn, better light.",
+      "text": "The better candles. They burn cleaner and give more light.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2392,7 +2392,7 @@
     },
     {
       "id": "Jeweller|Jewellery purchase",
-      "text": "Rings, necklaces, brooches. Precious metalwork.",
+      "text": "Rings, necklaces, and brooches in precious metal.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2400,7 +2400,7 @@
     },
     {
       "id": "Jeweller|Custom commission",
-      "text": "Design your own piece.",
+      "text": "A piece made to the customer's design.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2440,7 +2440,7 @@
     },
     {
       "id": "Vintner|Aged wine",
-      "text": "Cellar stock. Significantly more expensive.",
+      "text": "From the cellar, and much more expensive.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2448,7 +2448,7 @@
     },
     {
       "id": "Vintner|Wine wholesale",
-      "text": "Supply to taverns and inns. Contract pricing.",
+      "text": "Supply to taverns and inns, by contract.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2480,7 +2480,7 @@
     },
     {
       "id": "Harbour Master's Office|Vessel clearance",
-      "text": "Departure clearance. Duty paid, manifest checked.",
+      "text": "Leave to sail, once the duty is paid and the manifest checked.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2570,7 +2570,7 @@
     },
     {
       "id": "Druid Circle|Healing (nature)",
-      "text": "Wounds closed and sickness lifted by magic. Slower than divine.",
+      "text": "Wounds closed and sickness lifted by magic. It is slower than divine healing.",
       "needs": [
         "magic"
       ],
@@ -2580,7 +2580,7 @@
     },
     {
       "id": "Druid Circle|Weather forecasting",
-      "text": "Accurate short-term weather prediction.",
+      "text": "An accurate forecast for the next few days.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2588,7 +2588,7 @@
     },
     {
       "id": "Warden's Lodge|Wilderness scouting",
-      "text": "Track, map, and surveil the surrounding territory.",
+      "text": "Scouts who track, map, and watch the country around.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2596,7 +2596,7 @@
     },
     {
       "id": "Warden's Lodge|Monster threat assessment",
-      "text": "Current threat map for surrounding wilderness.",
+      "text": "An up-to-date map of the threats in the wilds around.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2604,7 +2604,7 @@
     },
     {
       "id": "Warden's Lodge|Hunting guide hire",
-      "text": "Expert tracker. Knows the best ground and seasons.",
+      "text": "An expert tracker, who knows where to go and when.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2620,7 +2620,7 @@
     },
     {
       "id": "Elder Grove Council|Nature arbitration",
-      "text": "Mediate disputes: logging rights, water access, beast encroachment.",
+      "text": "Settle disputes over logging, water, and beasts that stray too near.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2628,7 +2628,7 @@
     },
     {
       "id": "Elder Grove Council|Druidic consultation",
-      "text": "Advise city authorities on ecological matters.",
+      "text": "Advise the city authorities on the woods and the wild.",
       "needs": [
         "tier: ≥ city"
       ],
@@ -2664,7 +2664,7 @@
     },
     {
       "id": "Almshouse|Charitable giving",
-      "text": "Accept and distribute donations. Tax-advantageous for wealthy donors.",
+      "text": "Donations taken in and given out. Wealthy donors pay less tax for theirs.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2672,7 +2672,7 @@
     },
     {
       "id": "Almshouse|Burial of the poor",
-      "text": "Dignified interment for those who cannot afford a funeral.",
+      "text": "A decent funeral for those who cannot pay for one.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2680,7 +2680,7 @@
     },
     {
       "id": "Workhouse|Textile labour",
-      "text": "Processed textiles from compulsory pauper labour. Cheaper than guild rates.",
+      "text": "Textiles made by paupers forced to work, for less than the guilds charge.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2696,7 +2696,7 @@
     },
     {
       "id": "Workhouse|Poor assessment",
-      "text": "Determine who qualifies for outdoor relief versus indoor confinement.",
+      "text": "Decide who gets relief at home and who must live in.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2736,7 +2736,7 @@
     },
     {
       "id": "Weekly market|General trade",
-      "text": "Agricultural produce, household goods, livestock. The economic heartbeat of the week.",
+      "text": "Farm produce, household goods, and livestock. It is the busiest day of the week.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2760,7 +2760,7 @@
     },
     {
       "id": "Customs house|Duties and tariffs",
-      "text": "Assessment and collection of import and export duties on all goods.",
+      "text": "Import and export duties on all goods are reckoned and paid here.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2768,7 +2768,7 @@
     },
     {
       "id": "Customs house|Cargo inspection",
-      "text": "Check manifests against actual goods. Flag contraband and undervalued shipments.",
+      "text": "Check goods against the manifest and look for contraband and undervalued cargoes.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2784,7 +2784,7 @@
     },
     {
       "id": "Customs house|Smuggling investigation",
-      "text": "Investigate suspected evasion of duties. Informants and rewards involved.",
+      "text": "Look into duties that went unpaid. Those who inform are rewarded.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2800,7 +2800,7 @@
     },
     {
       "id": "Assay office|Hallmarking",
-      "text": "Stamp certified purity marks on tested metals. Legally required for trade in many places.",
+      "text": "Stamp tested metals with a mark of purity. Many places allow no trade without it.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2808,7 +2808,7 @@
     },
     {
       "id": "Assay office|Coin assessment",
-      "text": "Detect clipped, forged, or debased coinage. Vital for large transactions.",
+      "text": "Find clipped, forged, or debased coins before a large sum changes hands.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2826,7 +2826,7 @@
     },
     {
       "id": "Coaching inn|Horse change",
-      "text": "Fresh relay horses for coaches and dispatch riders. Reduces travel time significantly.",
+      "text": "Fresh relay horses for coaches and dispatch riders, to save them time.",
       "needs": [],
       "excludes": [
         "crisis: under_siege"
@@ -2852,7 +2852,7 @@
     },
     {
       "id": "Merchant guilds (3-8)|Trade brokerage",
-      "text": "Facilitate large commercial transactions between distant parties.",
+      "text": "Arrange large deals between buyers and sellers who are far apart.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2868,7 +2868,7 @@
     },
     {
       "id": "Merchant guilds (3-8)|Guild arbitration",
-      "text": "Settle disputes between merchants. Binding decision from guild council.",
+      "text": "Settle disputes between merchants. What the guild council decides is binding.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2876,7 +2876,7 @@
     },
     {
       "id": "Merchant guilds (3-8)|Market intelligence",
-      "text": "Price reports from distant markets. Useful for timing purchases and sales.",
+      "text": "Reports of prices in distant markets, for those choosing when to buy or sell.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2884,7 +2884,7 @@
     },
     {
       "id": "Merchant guilds (15-40)|Trade brokerage",
-      "text": "Large-scale commercial facilitation across regional markets.",
+      "text": "Large deals arranged across the markets of the region.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2900,7 +2900,7 @@
     },
     {
       "id": "Merchant guilds (15-40)|Investment pooling",
-      "text": "Pool capital from multiple guild members to finance large ventures.",
+      "text": "Members put their money together to pay for large ventures.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2916,7 +2916,7 @@
     },
     {
       "id": "Merchant guilds (15-40)|Guild arbitration",
-      "text": "Binding dispute resolution with teeth. Guild membership at stake.",
+      "text": "Settle disputes for good. A member who defies the ruling can be put out of the guild.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2924,7 +2924,7 @@
     },
     {
       "id": "Blacksmiths (3-10)|Tool manufacture",
-      "text": "Axes, ploughs, hinges, nails. The foundation of agricultural and construction work.",
+      "text": "Axes, ploughs, hinges, nails, and whatever else farms and builders need.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2932,7 +2932,7 @@
     },
     {
       "id": "Blacksmiths (3-10)|Weapon smithing",
-      "text": "Swords, spearheads, daggers. Military-grade work requires a skilled smith.",
+      "text": "Swords, spearheads, daggers. The best work takes a skilled smith.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2940,7 +2940,7 @@
     },
     {
       "id": "Blacksmiths (3-10)|Horseshoeing",
-      "text": "Essential service for any settlement with working horses. Routine maintenance.",
+      "text": "Working horses shod, and their shoes looked after.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2948,7 +2948,7 @@
     },
     {
       "id": "Blacksmiths (3-10)|Repairs",
-      "text": "Reforge broken tools, re-edge blades, mend ironwork. Often more valuable than new.",
+      "text": "Broken tools reforged, blades re-edged, ironwork mended.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2956,7 +2956,7 @@
     },
     {
       "id": "Blacksmiths (3-10)|Commission work",
-      "text": "Custom metalwork to specification. Locks, mechanisms, custom fittings.",
+      "text": "Metalwork to order: locks, mechanisms, and fittings.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2974,7 +2974,7 @@
     },
     {
       "id": "Butchers (3-8)|Offal and by-products",
-      "text": "Tripe, tallow, bone, hide. Nothing wasted. By-products sold to chandlers and tanners.",
+      "text": "Tripe, tallow, bone, hide. What nobody eats goes to the chandlers and tanners.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2982,7 +2982,7 @@
     },
     {
       "id": "Butchers (3-8)|Salting and preservation",
-      "text": "Salt-cure meat for storage and travel. Essential before winter.",
+      "text": "Meat salted to keep, for travel and for the winter.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2990,7 +2990,7 @@
     },
     {
       "id": "Butchers (3-8)|Sausage and charcuterie",
-      "text": "Processed meat products. Use lesser cuts and offal. Profitable margins.",
+      "text": "Sausage made from the lesser cuts and the offal, and sold at a good profit.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2998,7 +2998,7 @@
     },
     {
       "id": "Docks/port facilities|Cargo loading and unloading",
-      "text": "Longshoremen and crane equipment for shifting goods between ship and shore.",
+      "text": "Stevedores and cranes to shift goods between ship and shore.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3006,7 +3006,7 @@
     },
     {
       "id": "Docks/port facilities|Vessel mooring",
-      "text": "Berth assignment and dock fees. Main revenue of port administration.",
+      "text": "Berth assignment and dock fees. The port lives mostly on these.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3014,7 +3014,7 @@
     },
     {
       "id": "Docks/port facilities|Cargo storage",
-      "text": "Short-term warehousing on the dockside while goods await customs clearance.",
+      "text": "Goods stored on the dockside until customs clears them.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3022,7 +3022,7 @@
     },
     {
       "id": "Docks/port facilities|Ship chandlery",
-      "text": "Provision ships with food, rope, tar, and consumables for the next voyage.",
+      "text": "Food, rope, tar, and other supplies for a ship's next voyage.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3030,7 +3030,7 @@
     },
     {
       "id": "Shipyard|Ship construction",
-      "text": "Build ocean-going vessels from keel up. Months of skilled labour and materials.",
+      "text": "Ocean-going vessels built from the keel up. Each takes months of skilled labour.",
       "needs": [
         "coast"
       ],
@@ -3040,7 +3040,7 @@
     },
     {
       "id": "Shipyard|Repair and refit",
-      "text": "Hull repairs, caulking, mast replacement. Cheaper than new and often urgent.",
+      "text": "Hull repairs, caulking, and new masts, often wanted in a hurry.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3048,7 +3048,7 @@
     },
     {
       "id": "Shipyard|Dry dock",
-      "text": "Haul vessels out of water for hull inspection and below-waterline repairs.",
+      "text": "Ships hauled out, inspected, and mended below the waterline.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3056,7 +3056,7 @@
     },
     {
       "id": "River boatyard|Barge construction",
-      "text": "Flat-bottomed cargo barges for river transport. Simpler than sea vessels.",
+      "text": "Flat-bottomed cargo barges for the river, simpler to build than a ship.",
       "needs": [
         "river"
       ],
@@ -3066,7 +3066,7 @@
     },
     {
       "id": "River boatyard|Boat repair",
-      "text": "Hull patching, oar replacement, caulking. River traffic takes constant punishment.",
+      "text": "Hulls patched, oars replaced, seams caulked. The river is hard on boats.",
       "needs": [
         "river"
       ],
@@ -3076,7 +3076,7 @@
     },
     {
       "id": "River boatyard|Ferry service",
-      "text": "Regular crossing service for foot traffic and small goods.",
+      "text": "Regular crossings for foot passengers and small goods.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3084,7 +3084,7 @@
     },
     {
       "id": "Stable district|Horse hire",
-      "text": "Rent horses for single journeys or extended travel. Quality varies by price.",
+      "text": "Horses for a single journey or a long one. The better ones cost more.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3092,7 +3092,7 @@
     },
     {
       "id": "Stable district|Livery and boarding",
-      "text": "Board privately owned horses. Feed, care, and exercise included.",
+      "text": "Stalls for privately owned horses, with feed, care, and exercise.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3100,7 +3100,7 @@
     },
     {
       "id": "Stable district|Horse trading",
-      "text": "Buy and sell horses. Warhorses, draught animals, and palfreys all command different prices.",
+      "text": "Buy and sell warhorses, draught animals, and palfreys, each at its own price.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3108,7 +3108,7 @@
     },
     {
       "id": "Stable district|Carriage hire",
-      "text": "Hire coaches and drivers for urban transport or longer journeys.",
+      "text": "Hire coaches and drivers for short trips or longer journeys.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3124,7 +3124,7 @@
     },
     {
       "id": "Post relay station|Parcel forwarding",
-      "text": "Small parcels transported between relay points. Slower than messages, cheaper than couriers.",
+      "text": "Small parcels sent from relay to relay, slower than a letter and cheaper than a courier.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3132,7 +3132,7 @@
     },
     {
       "id": "Post relay station|Emergency dispatch",
-      "text": "Priority riders for urgent military or government communications. High cost.",
+      "text": "Riders kept for urgent military or government messages. They cost a great deal.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3140,7 +3140,7 @@
     },
     {
       "id": "Mining settlement|Raw ore extraction",
-      "text": "Extraction and basic sorting of raw ore from the seam. Volume determines value.",
+      "text": "Raw ore dug from the seam, roughly sorted, and sold by volume.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3148,7 +3148,7 @@
     },
     {
       "id": "Mining settlement|Assay service",
-      "text": "On-site testing of ore quality and vein richness. Crucial for investment decisions.",
+      "text": "Test the ore and the vein on the spot, before anyone puts money into the digging.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3164,7 +3164,7 @@
     },
     {
       "id": "Smelter|Alloy production",
-      "text": "Produce bronze, brass, and steel through controlled alloying. Specialist knowledge.",
+      "text": "Bronze, brass, and steel, made by people who know the mixtures.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3172,7 +3172,7 @@
     },
     {
       "id": "Smelter|Slag disposal",
-      "text": "Handle toxic slag byproduct. Irresponsible disposal causes downstream problems.",
+      "text": "Cart off the slag, which is toxic. Badly dumped, it fouls the water.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3180,7 +3180,7 @@
     },
     {
       "id": "Mine (open cast)|Raw extraction",
-      "text": "Surface-level ore extraction. Lower yield than shaft mining but cheaper to operate.",
+      "text": "Ore dug from the surface. There is less of it than in a shaft, but it costs less to reach.",
       "needs": [],
       "excludes": [
         "tier: ≥ town"
@@ -3198,7 +3198,7 @@
     },
     {
       "id": "Salt works|Salt production",
-      "text": "Evaporation, boiling, or mining to produce raw salt. Essential preservative.",
+      "text": "Raw salt from evaporation, boiling, or mining, for keeping food.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3214,7 +3214,7 @@
     },
     {
       "id": "Stone quarry|Cut stone",
-      "text": "Dressed stone blocks for construction. Consistency and size matter for fortifications.",
+      "text": "Dressed stone blocks for building. Fortifications need them large and all of a size.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3222,7 +3222,7 @@
     },
     {
       "id": "Stone quarry|Rubble and aggregate",
-      "text": "Rough stone for road beds and fill. Bulk sale, low value per unit.",
+      "text": "Rough stone for road beds and fill, sold cheaply in bulk.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3230,7 +3230,7 @@
     },
     {
       "id": "Stone quarry|Millstone cutting",
-      "text": "Specialized production of millstones. Rare skill; high unit value.",
+      "text": "Millstones. Few can cut them, and they sell for a good deal each.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3238,7 +3238,7 @@
     },
     {
       "id": "Sawmill|Lumber milling",
-      "text": "Raw logs into planks and beams. Essential input for all construction.",
+      "text": "Logs cut into planks and beams for building.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3246,7 +3246,7 @@
     },
     {
       "id": "Sawmill|Custom dimensioning",
-      "text": "Cut timber to specific dimensions for shipbuilding or complex construction.",
+      "text": "Cut timber to exact sizes for shipbuilding or difficult building work.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3270,7 +3270,7 @@
     },
     {
       "id": "Brewery|Ale production",
-      "text": "Bulk ale for taverns and households. Staple beverage where water is unsafe.",
+      "text": "Bulk ale for taverns and households. People drink it where the water is bad.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3278,7 +3278,7 @@
     },
     {
       "id": "Brewery|Seasonal specialties",
-      "text": "Stronger or flavoured brews for feast days and premium trade.",
+      "text": "Stronger or flavoured brews for feast days and richer customers.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3286,7 +3286,7 @@
     },
     {
       "id": "Academy of magic|Arcane instruction",
-      "text": "Formal magical education. Foundational theory, component handling, safe casting.",
+      "text": "Magic formally taught: the theory, the handling of components, and safe casting.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3294,7 +3294,7 @@
     },
     {
       "id": "Academy of magic|Spell research",
-      "text": "Access to research facilities and experienced mages for collaborative spell development.",
+      "text": "A place to work on a spell, with experienced mages to help.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3302,7 +3302,7 @@
     },
     {
       "id": "Academy of magic|Magical consultation",
-      "text": "Expert opinion on magical phenomena, curses, items, and planar questions.",
+      "text": "Expert opinion on curses, items, the planes, and anything else magical.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3310,7 +3310,7 @@
     },
     {
       "id": "Academy of magic|Library access",
-      "text": "Access to an extensive collection of arcane texts, grimoires, and magical records.",
+      "text": "A large collection of arcane texts, grimoires, and magical records.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3318,7 +3318,7 @@
     },
     {
       "id": "Academy of magic|Apprenticeship placement",
-      "text": "Match promising students with master mages for extended mentorship.",
+      "text": "Promising students placed with master mages for the long term.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3326,7 +3326,7 @@
     },
     {
       "id": "Advanced water infrastructure|Clean water supply",
-      "text": "Reliable piped or channelled clean water throughout the settlement.",
+      "text": "Clean water, piped or channelled to the whole settlement.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3334,7 +3334,7 @@
     },
     {
       "id": "Advanced water infrastructure|Wastewater removal",
-      "text": "Drainage and sewer systems reduce disease and improve sanitation.",
+      "text": "Drains and sewers, which carry filth away and keep sickness down.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3342,7 +3342,7 @@
     },
     {
       "id": "Advanced water infrastructure|Fire suppression",
-      "text": "Water pressure sufficient for firefighting through cisterns and standpipes.",
+      "text": "Cisterns and standpipes with enough pressure to fight a fire.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3358,7 +3358,7 @@
     },
     {
       "id": "Airship docking (high magic)|Cargo loading",
-      "text": "Crane and winch equipment for loading and unloading airship cargo.",
+      "text": "Cranes and winches for loading and unloading airships.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3374,7 +3374,7 @@
     },
     {
       "id": "Airship docking (high magic)|Weather and wind consulting",
-      "text": "Specialized weather magic and wind chart services for safe routing.",
+      "text": "Weather magic and wind charts, for choosing a safe route.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3390,7 +3390,7 @@
     },
     {
       "id": "Alchemist quarter|Potion production",
-      "text": "District-scale potion output. Volume discounts for bulk orders.",
+      "text": "Potions brewed in quantity. Large orders cost less.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3398,7 +3398,7 @@
     },
     {
       "id": "Alchemist quarter|Experimental commissions",
-      "text": "Hire alchemists for novel compound development. Results not guaranteed.",
+      "text": "Hire alchemists to try for something new. They promise nothing.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3430,7 +3430,7 @@
     },
     {
       "id": "Alchemist shop|Ingredient sourcing",
-      "text": "Locate and procure rare components for complex formulae.",
+      "text": "Find rare components for difficult formulae.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3438,7 +3438,7 @@
     },
     {
       "id": "Alchemist shop|Experimental compounds",
-      "text": "Cutting-edge or dangerous work. May require advance deposit.",
+      "text": "New or dangerous work, sometimes with money wanted in advance.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3462,7 +3462,7 @@
     },
     {
       "id": "Ale house|Local gossip",
-      "text": "Everyone talks here. Information flows freely with the ale.",
+      "text": "Everyone talks here, and more so after the second ale.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3470,7 +3470,7 @@
     },
     {
       "id": "Ale house|Dice games",
-      "text": "Informal gambling. Stakes are low, disputes are loud.",
+      "text": "Dice for low stakes, with loud arguments.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3488,7 +3488,7 @@
     },
     {
       "id": "Annual fair|Livestock auction",
-      "text": "Major livestock sales. Breeding stock, draught animals, slaughter cattle.",
+      "text": "A large sale of breeding stock, draught animals, and cattle for slaughter.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3496,7 +3496,7 @@
     },
     {
       "id": "Annual fair|Entertainment",
-      "text": "Performers, contests, games, and spectacle. The social event of the year.",
+      "text": "Performers, contests, and games, which people look forward to all year.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3504,7 +3504,7 @@
     },
     {
       "id": "Annual fair|Exotic goods",
-      "text": "Merchants bring unusual imports unavailable at regular markets.",
+      "text": "Unusual imports that the regular markets never have.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3536,7 +3536,7 @@
     },
     {
       "id": "Apothecary (established)|Consultation",
-      "text": "Diagnosis and treatment advice. Not a physician but often the closest thing available.",
+      "text": "Advice on an illness and how to treat it, often from the nearest thing to a physician.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3544,7 +3544,7 @@
     },
     {
       "id": "Apothecary (established)|Poison antidotes",
-      "text": "Prepared antidotes for known poisons. Kept discreetly.",
+      "text": "Antidotes to the known poisons, kept out of sight.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3560,7 +3560,7 @@
     },
     {
       "id": "Apothecary district|Specialist compounds",
-      "text": "Rare medications and treatments available through district-wide sourcing.",
+      "text": "Rare medicines and treatments, found by asking round the whole district.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3568,7 +3568,7 @@
     },
     {
       "id": "Apothecary district|Medical consultation",
-      "text": "Multiple qualified apothecaries offering second opinions and specialist advice.",
+      "text": "Several apothecaries to ask, for a second opinion or special knowledge.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3576,7 +3576,7 @@
     },
     {
       "id": "Aqueduct or water system|Clean water distribution",
-      "text": "Reliable clean water delivered throughout the settlement via channels and pipes.",
+      "text": "Clean water brought to every part of the settlement by channels and pipes.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3584,7 +3584,7 @@
     },
     {
       "id": "Aqueduct or water system|Mill power",
-      "text": "Water flow diverted to power mills and workshops.",
+      "text": "Water led off to drive mills and workshops.",
       "needs": [
         "institution: mill"
       ],
@@ -3594,7 +3594,7 @@
     },
     {
       "id": "Assassins' guild|Assassination contracts",
-      "text": "Discreet elimination of targets. Staged as accidents when possible.",
+      "text": "Killings, done discreetly and passed off as accidents where possible.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3610,7 +3610,7 @@
     },
     {
       "id": "Assassins' guild|Intelligence gathering",
-      "text": "Surveillance and information extraction from targets.",
+      "text": "Targets watched, and made to talk.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3642,7 +3642,7 @@
     },
     {
       "id": "Bandit affiliate|Road intelligence",
-      "text": "Know which caravans are carrying what and when. Sellable information.",
+      "text": "Which caravans are carrying what, and when, for anyone who will pay to know.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3658,7 +3658,7 @@
     },
     {
       "id": "Banking district|Large loans",
-      "text": "Capital loans for major ventures, construction, and war financing.",
+      "text": "Money for great ventures, building, and war.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3674,7 +3674,7 @@
     },
     {
       "id": "Banking district|Letters of credit",
-      "text": "Internationally accepted letters allowing funds to be drawn at distant branches.",
+      "text": "Letters accepted in other lands, on which money can be drawn at distant branches.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3690,7 +3690,7 @@
     },
     {
       "id": "Banking district|Investment brokering",
-      "text": "Connect investors with ventures seeking capital.",
+      "text": "People with money to invest put in touch with ventures that need it.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3698,7 +3698,7 @@
     },
     {
       "id": "Banking houses|Deposit accounts",
-      "text": "Secure holding of funds. Earns interest or charged for safety.",
+      "text": "Money kept safe. It may earn interest, or there may be a charge.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3706,7 +3706,7 @@
     },
     {
       "id": "Banking houses|Commercial loans",
-      "text": "Business financing with assessed interest rates based on risk.",
+      "text": "Loans to businesses. A risky one costs more in interest.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3722,7 +3722,7 @@
     },
     {
       "id": "Banking houses|Letters of credit",
-      "text": "Portable proof of creditworthiness accepted by partner institutions.",
+      "text": "A letter that vouches for the bearer's credit with other houses.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3730,7 +3730,7 @@
     },
     {
       "id": "Bardic college|Musical training",
-      "text": "Instrument tuition, vocal training, and music theory.",
+      "text": "Lessons in playing, voice, and the theory of music.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3746,7 +3746,7 @@
     },
     {
       "id": "Bardic college|Historical research",
-      "text": "Access to oral histories, genealogical records, and regional lore.",
+      "text": "Consult oral histories, family records, and regional lore.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3762,7 +3762,7 @@
     },
     {
       "id": "Bardic college|Rumour collection",
-      "text": "Bards travel everywhere and hear everything. Useful for intelligence.",
+      "text": "Bards travel everywhere and hear everything, and can be asked.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3770,7 +3770,7 @@
     },
     {
       "id": "Barge and river transport company|Cargo freight",
-      "text": "Bulk cargo transport along navigable rivers. Grain, stone, timber, goods.",
+      "text": "Grain, stone, timber, and other bulk goods carried by river.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3802,7 +3802,7 @@
     },
     {
       "id": "Beast trainers|Animal training",
-      "text": "Train animals for specific purposes: guard, hunt, war, labour, entertainment.",
+      "text": "Train animals to guard, hunt, fight, work, or entertain.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3810,7 +3810,7 @@
     },
     {
       "id": "Beast trainers|Exotic animal sales",
-      "text": "Unusual animals sourced from distant regions. Status symbols and curiosities.",
+      "text": "Unusual animals from a long way off, bought mostly for show.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3818,7 +3818,7 @@
     },
     {
       "id": "Beast trainers|Veterinary care",
-      "text": "Treatment of animal illness and injury.",
+      "text": "Treat sick and injured animals.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3826,7 +3826,7 @@
     },
     {
       "id": "Beast trainers|Beast acquisition",
-      "text": "Commission sourcing of specific animals from remote suppliers.",
+      "text": "A particular animal found and sent for, to order.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3834,7 +3834,7 @@
     },
     {
       "id": "Black market|Contraband goods",
-      "text": "Restricted, stolen, or untaxed goods. Price reflects the risk.",
+      "text": "Restricted, stolen, or untaxed goods, priced for the risk.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3842,7 +3842,7 @@
     },
     {
       "id": "Black market|No-questions sales",
-      "text": "Buy and sell without provenance checks or paperwork.",
+      "text": "Buy and sell without papers or proof of origin.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3858,7 +3858,7 @@
     },
     {
       "id": "Black market bazaar|Contraband goods",
-      "text": "Large-scale illicit market. Greater selection, greater risk of attention.",
+      "text": "A large illicit market. There is more to choose from here, and more chance of being noticed.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3866,7 +3866,7 @@
     },
     {
       "id": "Black market bazaar|Stolen goods",
-      "text": "Fenced items from across the region. Recognizable pieces a risk to buyers.",
+      "text": "Fenced items from across the region. The buyer runs the risk of a piece being recognized.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3874,7 +3874,7 @@
     },
     {
       "id": "Black market bazaar|Illicit services",
-      "text": "Not just goods: services that cannot be advertised in the open market.",
+      "text": "Services that cannot be advertised in the open market.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3908,7 +3908,7 @@
     },
     {
       "id": "Bowyer & fletcher|Bow maintenance",
-      "text": "Re-string, limb repair, and re-finishing to keep bows functional.",
+      "text": "Bows restrung, mended, and refinished.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3916,7 +3916,7 @@
     },
     {
       "id": "Bowyer & fletcher|Custom orders",
-      "text": "Bespoke work for hunters and military officers. Longer wait, higher cost.",
+      "text": "Work to order for hunters and military officers, who wait longer and pay more.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3924,7 +3924,7 @@
     },
     {
       "id": "Bowyers & fletchers (guild)|Military supply",
-      "text": "Contract supply of bows and arrows to the local guard. Volume pricing.",
+      "text": "Bows and arrows supplied to the local guard by contract, priced by the quantity.",
       "needs": [
         "guardPresence"
       ],
@@ -3934,7 +3934,7 @@
     },
     {
       "id": "Bowyers & fletchers (guild)|Quality bows",
-      "text": "Guild-certified bows meeting standardized draw weights and lengths.",
+      "text": "Bows of set lengths and draw weights, passed by the guild.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3942,7 +3942,7 @@
     },
     {
       "id": "Bowyers & fletchers (guild)|Arrow production",
-      "text": "Consistent, high-volume arrow production for military and hunting.",
+      "text": "Arrows made in great numbers and all alike, for war and for hunting.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3958,7 +3958,7 @@
     },
     {
       "id": "Brothel (red light district)|Companionship",
-      "text": "Paid companionship. Rates and quality vary considerably.",
+      "text": "Paid companionship, good and bad, at many rates.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3966,7 +3966,7 @@
     },
     {
       "id": "Brothel (red light district)|Private rooms",
-      "text": "Secure, discreet rooms for meetings that cannot occur elsewhere.",
+      "text": "Rooms let for meetings that cannot be held anywhere else.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3974,7 +3974,7 @@
     },
     {
       "id": "Brothel (red light district)|Information",
-      "text": "Clients talk. Workers listen. A good madam knows everyone's secrets.",
+      "text": "Clients talk, and a good madam knows everyone's secrets.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3982,7 +3982,7 @@
     },
     {
       "id": "Caravan masters' exchange|Caravan organization",
-      "text": "Assemble merchants with compatible routes into shared caravans for safety and economy.",
+      "text": "Join merchants going the same way into one caravan, for safety and to save money.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3990,7 +3990,7 @@
     },
     {
       "id": "Caravan masters' exchange|Route planning",
-      "text": "Experienced route planners select roads based on threat, season, and cargo type.",
+      "text": "Experienced planners choose the road by its dangers, the season, and the cargo.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3998,7 +3998,7 @@
     },
     {
       "id": "Caravan masters' exchange|Caravan insurance",
-      "text": "Cover against bandit attack, weather loss, and contract default.",
+      "text": "Cover against bandits, bad weather, and broken contracts.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4006,7 +4006,7 @@
     },
     {
       "id": "Caravan masters' exchange|Merchant networking",
-      "text": "Connect merchants with complementary goods for mutually beneficial arrangements.",
+      "text": "Introduce merchants whose goods go well together.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4030,7 +4030,7 @@
     },
     {
       "id": "Carpenters (5-15)|Furniture making",
-      "text": "Tables, chairs, chests, beds, and cabinetry for household and commercial use.",
+      "text": "Tables, chairs, chests, beds, and cabinets for homes and businesses.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4038,7 +4038,7 @@
     },
     {
       "id": "Carpenters (5-15)|Building construction",
-      "text": "Framing, roofing, flooring, and internal fitting-out of structures.",
+      "text": "Framing, roofing, flooring, and fitting out.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4062,7 +4062,7 @@
     },
     {
       "id": "Carriers' guild|Freight haulage",
-      "text": "Organized road transport for goods between towns. Reliable, guild-backed.",
+      "text": "Goods carried by road between towns, with the guild behind the carrier.",
       "needs": [],
       "excludes": [
         "crisis: under_siege"
@@ -4072,7 +4072,7 @@
     },
     {
       "id": "Carriers' guild|Delivery contracts",
-      "text": "Scheduled delivery runs on established routes.",
+      "text": "Regular deliveries along fixed routes.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4088,7 +4088,7 @@
     },
     {
       "id": "Carriers' guild|Cargo storage",
-      "text": "Temporary warehousing while goods await onward transport.",
+      "text": "Store goods until a carrier takes them on.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4112,7 +4112,7 @@
     },
     {
       "id": "Carriers' hiring hall|Labour hire",
-      "text": "Manual freight handlers for loading and unloading.",
+      "text": "People who load and unload freight by hand.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4128,7 +4128,7 @@
     },
     {
       "id": "Cartographer's guild|Survey expeditions",
-      "text": "Send guild surveyors to map unknown or poorly-documented regions.",
+      "text": "Send guild surveyors to map unknown or badly charted regions.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4152,7 +4152,7 @@
     },
     {
       "id": "Cartographer's workshop|Map making",
-      "text": "Custom maps to order. Accurate, legible, and durably produced.",
+      "text": "Accurate maps drawn to order, easy to read and made to last.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4160,7 +4160,7 @@
     },
     {
       "id": "Cartographer's workshop|Copying and reproduction",
-      "text": "Copy existing maps for distribution or client records.",
+      "text": "Copies of existing maps that clients can keep or hand out.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4168,7 +4168,7 @@
     },
     {
       "id": "Cartographer's workshop|Route consultation",
-      "text": "Advice on the best routes based on available map data.",
+      "text": "Advice on the best route, from the maps they have.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4184,7 +4184,7 @@
     },
     {
       "id": "Cathedral (10,000+ only)|Pilgrimage destination",
-      "text": "Attracts pilgrims from across the region. Economic and spiritual significance.",
+      "text": "Attracts pilgrims from across the region, who spend money as well as pray.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4192,7 +4192,7 @@
     },
     {
       "id": "Cathedral (10,000+ only)|Dispensations and annulments",
-      "text": "Rulings of the faith on marriages, vows, and religious obligations. Often requires payment.",
+      "text": "Rulings of the faith on marriages, vows, and religious obligations, often for a payment.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4200,7 +4200,7 @@
     },
     {
       "id": "Cathedral (10,000+ only)|Sanctuary",
-      "text": "Refuge inside the walls of the great temple. Limited but ancient right.",
+      "text": "Refuge inside the great temple, an ancient right with its limits.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4208,7 +4208,7 @@
     },
     {
       "id": "Charcoal burner|Charcoal supply",
-      "text": "Produce and sell charcoal for smithing, heating, and industrial use.",
+      "text": "Charcoal for smithing, for other trades, and for heating.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4216,7 +4216,7 @@
     },
     {
       "id": "Charcoal burner|Wood management",
-      "text": "Coppice and manage woodland for sustainable charcoal production.",
+      "text": "Coppice the woodland so that there is always more to burn.",
       "needs": [
         "terrain: forest"
       ],
@@ -4226,7 +4226,7 @@
     },
     {
       "id": "Citizen militia|Emergency defense",
-      "text": "Armed citizen response to external threats and raids.",
+      "text": "Citizens who take up arms against raids and other threats.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4234,7 +4234,7 @@
     },
     {
       "id": "Citizen militia|Muster training",
-      "text": "Regular training days to maintain readiness without full-time soldiery.",
+      "text": "Regular training days keep people ready without full-time soldiers.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4242,7 +4242,7 @@
     },
     {
       "id": "City granaries|Grain storage",
-      "text": "Large-scale municipal grain reserves against famine and siege.",
+      "text": "Public grain, laid up in bulk for a famine or a siege.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4250,7 +4250,7 @@
     },
     {
       "id": "City granaries|Rationing",
-      "text": "Controlled distribution in times of shortage. Prevents hoarding.",
+      "text": "Grain given out by measure when it is short, so that nobody hoards it.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4287,7 +4287,7 @@
     },
     {
       "id": "City-state government|Diplomatic functions",
-      "text": "Receive foreign emissaries and negotiate inter-city treaties.",
+      "text": "Receive foreign emissaries and negotiate treaties with other cities.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4295,7 +4295,7 @@
     },
     {
       "id": "City-state government|Tax collection",
-      "text": "Collect revenues from trade, property, and population to fund city functions.",
+      "text": "Collect the taxes on trade, property, and people that pay for running the city.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4303,7 +4303,7 @@
     },
     {
       "id": "Colosseum/arena|Gladiatorial combat",
-      "text": "Scheduled gladiatorial fights. Ticket prices vary by seat and event.",
+      "text": "Scheduled gladiatorial fights. What a ticket costs depends on the seat and the event.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4335,7 +4335,7 @@
     },
     {
       "id": "Contract killer|Assassination",
-      "text": "Discreet killing of a specified target. No questions answered.",
+      "text": "A named person killed discreetly. The killer answers no questions.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4343,7 +4343,7 @@
     },
     {
       "id": "Contract killer|Staging accidents",
-      "text": "Death designed to look natural or accidental. Premium service.",
+      "text": "A death that looks natural or accidental, for a higher fee.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4351,7 +4351,7 @@
     },
     {
       "id": "Contract killer|Evidence removal",
-      "text": "Eliminate witnesses, destroy documents, remove incriminating evidence.",
+      "text": "Get rid of witnesses, documents, and other evidence.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4359,7 +4359,7 @@
     },
     {
       "id": "Craft guilds (5-15)|Quality certification",
-      "text": "Guild mark indicating goods meet agreed standards.",
+      "text": "The guild's mark on goods that meet its standards.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4367,7 +4367,7 @@
     },
     {
       "id": "Craft guilds (5-15)|Apprenticeship programs",
-      "text": "Formal training under a master craftsperson. Multi-year commitment.",
+      "text": "Formal training under a master craftsperson, which takes years.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4383,7 +4383,7 @@
     },
     {
       "id": "Craft guilds (5-15)|Trade regulation",
-      "text": "Enforce production standards and prevent unlicensed competition.",
+      "text": "Enforce standards of work, and keep out unlicensed rivals.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4391,7 +4391,7 @@
     },
     {
       "id": "Craft guilds (30-80)|Quality certification",
-      "text": "Multi-guild certification systems across a range of trades.",
+      "text": "Each guild puts its own mark on work that is good enough.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4399,7 +4399,7 @@
     },
     {
       "id": "Craft guilds (30-80)|Apprenticeship programs",
-      "text": "Extensive apprenticeship network placing workers across multiple crafts.",
+      "text": "Apprentices placed in many different crafts.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4407,7 +4407,7 @@
     },
     {
       "id": "Craft guilds (30-80)|Market access",
-      "text": "Guild membership opens access to restricted markets and contracts.",
+      "text": "Guild members may trade and take contracts where others may not.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4415,7 +4415,7 @@
     },
     {
       "id": "Craft guilds (30-80)|Political lobbying",
-      "text": "Organized guilds exert pressure on government for favourable trade conditions.",
+      "text": "The guilds together press the government for terms that suit their trade.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4423,7 +4423,7 @@
     },
     {
       "id": "Craft guilds (100-150+)|Market monopoly enforcement",
-      "text": "Maintain exclusive production rights for guild trades. Non-members prosecuted.",
+      "text": "Only members may work in a guild trade. Others are prosecuted.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4431,7 +4431,7 @@
     },
     {
       "id": "Craft guilds (100-150+)|Standards body",
-      "text": "Set and enforce quality standards across all guild crafts.",
+      "text": "Set standards for every guild craft, and enforce them.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4447,7 +4447,7 @@
     },
     {
       "id": "Craft guilds (100-150+)|Political power",
-      "text": "Guilds at this scale wield significant civic and political influence.",
+      "text": "Guilds this large have a strong say in the government.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4455,7 +4455,7 @@
     },
     {
       "id": "Daily markets|Fresh produce",
-      "text": "Fruit, vegetables, dairy, and eggs. Available every morning.",
+      "text": "Fruit, vegetables, dairy, and eggs, every morning.",
       "needs": [],
       "excludes": [
         "crisis: under_siege"
@@ -4473,7 +4473,7 @@
     },
     {
       "id": "Daily markets|Street food",
-      "text": "Hot food sold to working people. Pies, stews, roasted meats.",
+      "text": "Pies, stews, and roasted meats, sold hot to working people.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4481,7 +4481,7 @@
     },
     {
       "id": "Daily markets|Wholesale purchasing",
-      "text": "Early morning bulk buying by tavern keepers and institutional buyers.",
+      "text": "Tavern keepers and institutions buying in bulk, early in the morning.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4497,7 +4497,7 @@
     },
     {
       "id": "Dairy farmer|Cheese",
-      "text": "Aged or fresh cheese. Often a staple food for non-wealthy households.",
+      "text": "Aged or fresh cheese, which poorer households often live on.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4513,7 +4513,7 @@
     },
     {
       "id": "Dairy farmer|Cream",
-      "text": "Separated cream for wealthy households and pastry production.",
+      "text": "Cream for wealthy households and for pastry.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4529,7 +4529,7 @@
     },
     {
       "id": "Democratic assembly|Petitions",
-      "text": "Formal submission of citizen grievances for assembly consideration.",
+      "text": "Citizen grievances, formally put to the assembly.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4553,7 +4553,7 @@
     },
     {
       "id": "Dragon resident|Draconic consultation",
-      "text": "If the dragon is cooperative, its knowledge of history and magic is unmatched.",
+      "text": "The dragon knows more of history and magic than anyone, when it cares to talk.",
       "needs": [
         "magic"
       ],
@@ -4563,7 +4563,7 @@
     },
     {
       "id": "Dragon resident|Treasure appraisal",
-      "text": "Dragons know the value of everything. They will insist on telling you.",
+      "text": "The dragon knows what everything is worth, and will say so unasked.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4571,7 +4571,7 @@
     },
     {
       "id": "Dragon resident|Aerial deterrence",
-      "text": "No raiding force approaches a settlement with a visible dragon. Powerful deterrent.",
+      "text": "No raiding force comes near a settlement with a dragon in plain sight.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4579,7 +4579,7 @@
     },
     {
       "id": "Dream parlors (high magic)|Dream walking",
-      "text": "Guided experience in manufactured dream environments. Recreation or therapy.",
+      "text": "Clients are guided through a dream made for them, for pleasure or to heal.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4587,7 +4587,7 @@
     },
     {
       "id": "Dream parlors (high magic)|Memory extraction",
-      "text": "Recover suppressed or forgotten memories. Used in investigations and trauma treatment.",
+      "text": "Recover buried or forgotten memories, for an investigation or to treat the mind.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4595,7 +4595,7 @@
     },
     {
       "id": "Dream parlors (high magic)|Nightmare removal",
-      "text": "Purge recurring nightmares from the unconscious mind. High demand.",
+      "text": "Rid a sleeper of recurring nightmares. Many ask for it.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4603,7 +4603,7 @@
     },
     {
       "id": "Dream parlors (high magic)|Prophetic consultation",
-      "text": "Induce prophetic dream states. Visions are real but not always interpretable.",
+      "text": "Bring on a prophetic dream. The visions are real but not always clear.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4611,7 +4611,7 @@
     },
     {
       "id": "Enchanter's shop|Enchantment services",
-      "text": "Apply magical properties to weapons, armour, tools, and objects to commission.",
+      "text": "Enchant weapons, armour, tools, and other objects to commission.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4627,7 +4627,7 @@
     },
     {
       "id": "Enchanter's shop|Magic item repair",
-      "text": "Restore faded or damaged magical properties. Complex work.",
+      "text": "Restore faded or damaged magical properties. It is difficult work.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4643,7 +4643,7 @@
     },
     {
       "id": "Fighting pits|Combat entertainment",
-      "text": "Unarmed or armed fights for crowd entertainment. Stakes and rules vary.",
+      "text": "Fights for the crowd, armed or unarmed, by different rules and for different stakes.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4667,7 +4667,7 @@
     },
     {
       "id": "Fighting pits|Recruitment screening",
-      "text": "Talent scouts watch the pits for capable fighters.",
+      "text": "Those who need capable fighters come to watch the pits.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4675,7 +4675,7 @@
     },
     {
       "id": "Fish market|Fresh fish retail",
-      "text": "Fish sold daily from the morning catch. Selection varies by season.",
+      "text": "Fish sold daily from the morning catch. What there is depends on the season.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4709,7 +4709,7 @@
     },
     {
       "id": "Foundling home|Adoption placement",
-      "text": "Match children with suitable families.",
+      "text": "Find families for the children.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4741,7 +4741,7 @@
     },
     {
       "id": "Free company hall|Military training",
-      "text": "Professional soldiers available to train militia or household guards.",
+      "text": "Professional soldiers train militia or household guards for a fee.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4757,7 +4757,7 @@
     },
     {
       "id": "Gambling den|Games of chance",
-      "text": "Dice, cards, and other games of chance. House always wins in aggregate.",
+      "text": "Dice, cards, and other games of chance, with the odds on the side of the house.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4765,7 +4765,7 @@
     },
     {
       "id": "Gambling den|Private rooms",
-      "text": "Private gaming for wealthy clients. Higher stakes, better service.",
+      "text": "Private tables for wealthy clients, with higher stakes and better service.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4773,7 +4773,7 @@
     },
     {
       "id": "Gambling den|Loans",
-      "text": "Advance credit for losing players. Rates are punishing.",
+      "text": "Credit for players who are losing, at punishing rates.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4781,7 +4781,7 @@
     },
     {
       "id": "Gambling halls|Organised games",
-      "text": "Multiple tables running simultaneous games. Managed and refereed.",
+      "text": "Several tables going at once, each with someone to see that the play is fair.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4789,7 +4789,7 @@
     },
     {
       "id": "Gambling halls|High-stakes tables",
-      "text": "Tables with high minimum bets for serious players.",
+      "text": "Tables for serious players, where even the lowest bet is high.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4797,7 +4797,7 @@
     },
     {
       "id": "Gambling halls|Tournament events",
-      "text": "Organized gambling tournaments with buy-ins and prize pools.",
+      "text": "Gambling tournaments. There is a stake to enter and a prize to win.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4805,7 +4805,7 @@
     },
     {
       "id": "Gambling district|Full gambling services",
-      "text": "Every form of gambling available across multiple establishments.",
+      "text": "Every kind of gambling, in one house or another.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4813,7 +4813,7 @@
     },
     {
       "id": "Gambling district|Bookmaking",
-      "text": "Place and take bets on external events: races, fights, elections.",
+      "text": "Place and take bets on events elsewhere: races, fights, elections.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4821,7 +4821,7 @@
     },
     {
       "id": "Gambling district|Money changing",
-      "text": "Convert winnings and losses across currencies. Ubiquitous in gambling districts.",
+      "text": "Winnings and debts changed from one currency to another.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4829,7 +4829,7 @@
     },
     {
       "id": "Gladiatorial school|Gladiator training",
-      "text": "Professional training of fighters in arena combat styles and techniques.",
+      "text": "Fighters trained for the arena, in all its styles.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4845,7 +4845,7 @@
     },
     {
       "id": "Gladiatorial school|Combat instruction",
-      "text": "Sell combat training to wealthy private clients and bodyguard services.",
+      "text": "Teach wealthy private clients and bodyguards to fight.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4853,7 +4853,7 @@
     },
     {
       "id": "Glassmakers|Window glass",
-      "text": "Flat glass for windows. A sign of prosperity in any building.",
+      "text": "Flat glass for windows, which only the prosperous can afford.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4861,7 +4861,7 @@
     },
     {
       "id": "Glassmakers|Glassware",
-      "text": "Cups, bottles, vials, and tableware. Practical and decorative.",
+      "text": "Cups, bottles, vials, and tableware, for use or for show.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4885,7 +4885,7 @@
     },
     {
       "id": "Golem workforce|Heavy labour",
-      "text": "Golems perform dangerous, repetitive, or heavy physical work without complaint.",
+      "text": "Golems do work that is dangerous, dull, or heavy, and never complain.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4893,7 +4893,7 @@
     },
     {
       "id": "Golem workforce|Construction work",
-      "text": "Tireless construction assistants. No food, no sleep, no pay.",
+      "text": "Help with building that never tires, eats, or asks to be paid.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4901,7 +4901,7 @@
     },
     {
       "id": "Golem workforce|Guard duty",
-      "text": "Stationary or patrol guard service. Immune to bribery.",
+      "text": "Guards that stand or patrol, and cannot be bribed.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4909,7 +4909,7 @@
     },
     {
       "id": "Great cathedral|High religious ceremony",
-      "text": "The most significant religious observances. Major feast days and state occasions.",
+      "text": "The greatest observances of the faith, on major feast days and state occasions.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4917,7 +4917,7 @@
     },
     {
       "id": "Great cathedral|Pilgrimage services",
-      "text": "Accommodate and process pilgrims. Relics, blessings, and remissions bought outright.",
+      "text": "Lodge pilgrims and see to them. Relics, blessings, and remissions are sold outright.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4949,7 +4949,7 @@
     },
     {
       "id": "Great library|Research access",
-      "text": "Access to an enormous collection of texts, scrolls, and records.",
+      "text": "Read in an enormous collection of texts, scrolls, and records.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4957,7 +4957,7 @@
     },
     {
       "id": "Great library|Copying services",
-      "text": "Commission copies of texts for a fee. Weeks of a scribe's time.",
+      "text": "Texts copied for a fee. One may take a scribe weeks.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4965,7 +4965,7 @@
     },
     {
       "id": "Great library|Archival search",
-      "text": "Librarian-assisted search for specific historical information.",
+      "text": "A librarian helps to search for a particular piece of history.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4973,7 +4973,7 @@
     },
     {
       "id": "Great library|Expert consultation",
-      "text": "Staff scholars available for consultation on specialist subjects.",
+      "text": "Its own scholars, who can be consulted on their subjects.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4989,7 +4989,7 @@
     },
     {
       "id": "Guild consortium|Joint ventures",
-      "text": "Coordinate large contracts requiring multiple guild types.",
+      "text": "Large contracts that need more than one kind of guild.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4997,7 +4997,7 @@
     },
     {
       "id": "Guild consortium|Political lobbying",
-      "text": "Unified guild voice in civic politics. More powerful than individual guilds.",
+      "text": "The guilds speak together in civic politics, and count for more than any one would alone.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5005,7 +5005,7 @@
     },
     {
       "id": "Guild governance|Trade regulation",
-      "text": "Enforce production standards and prevent unlicensed trade within the settlement.",
+      "text": "Keep work up to standard, and stop unlicensed trade in the settlement.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5013,7 +5013,7 @@
     },
     {
       "id": "Guild governance|Standard setting",
-      "text": "Define quality benchmarks and weights and measures for guild trades.",
+      "text": "Set the quality, weights, and measures for the guild trades.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5021,7 +5021,7 @@
     },
     {
       "id": "Guild governance|Member discipline",
-      "text": "Sanction guild members who violate standards or engage in dishonest trade.",
+      "text": "Punish guild members who break the standards or trade dishonestly.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5029,7 +5029,7 @@
     },
     {
       "id": "Hedge wizard|Minor spells",
-      "text": "Small practical magic: light, mending, cleaning, minor wards. Day-to-day use.",
+      "text": "Small everyday magic: light, mending, cleaning, minor wards.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5037,7 +5037,7 @@
     },
     {
       "id": "Hedge wizard|Curse removal",
-      "text": "Break minor curses and hexes. Stronger magic beyond their capability.",
+      "text": "Break minor curses and hexes, but nothing stronger.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5045,7 +5045,7 @@
     },
     {
       "id": "Hedge wizard|Fortune telling",
-      "text": "Reading signs and portents. Accuracy varies wildly.",
+      "text": "Read signs and portents, now and then correctly.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5053,7 +5053,7 @@
     },
     {
       "id": "Hedge wizard|Hedge medicine",
-      "text": "Combination of herbal knowledge and minor magic for common ailments.",
+      "text": "Herbs and minor magic for common ailments.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5071,7 +5071,7 @@
     },
     {
       "id": "Hired blades|Escort",
-      "text": "Armed accompaniment for valuable shipments and vulnerable travellers.",
+      "text": "Armed guards go with valuable shipments and vulnerable travellers.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5087,7 +5087,7 @@
     },
     {
       "id": "Hired blades|Muscle for hire",
-      "text": "Intimidation, debt collection, and problem resolution. No questions.",
+      "text": "Frighten people, collect debts, and settle other problems, with no questions asked.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5095,7 +5095,7 @@
     },
     {
       "id": "Hireling hall|Laborer hire",
-      "text": "Unskilled and semi-skilled labourers for day work.",
+      "text": "Labourers for day work, unskilled or half skilled.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5103,7 +5103,7 @@
     },
     {
       "id": "Hireling hall|Specialist hire",
-      "text": "Skilled trades and specialist workers for contract periods.",
+      "text": "Skilled workers and specialists, hired for a set time.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5119,7 +5119,7 @@
     },
     {
       "id": "Hireling hall|Seasonal workers",
-      "text": "Agricultural and harvest workers available for seasonal contracts.",
+      "text": "Field hands and harvest workers, hired by the season.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5127,7 +5127,7 @@
     },
     {
       "id": "Hospital network|Emergency treatment",
-      "text": "Rapid response to injuries, accidents, and sudden illness.",
+      "text": "Quick help for injuries, accidents, and sudden illness.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5135,7 +5135,7 @@
     },
     {
       "id": "Hospital network|Specialist care",
-      "text": "Referral to physicians with expertise in specific conditions.",
+      "text": "Patients sent on to physicians who know their condition.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5143,7 +5143,7 @@
     },
     {
       "id": "Hospital network|Long-term recovery",
-      "text": "Extended wards for patients requiring prolonged treatment.",
+      "text": "Wards for patients who need long treatment.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5151,7 +5151,7 @@
     },
     {
       "id": "Hospital network|Medical training",
-      "text": "Clinical training for apprentice physicians and surgeons.",
+      "text": "Apprentice physicians and surgeons learn at the bedside.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5159,7 +5159,7 @@
     },
     {
       "id": "Inn (multiple)|Accommodation",
-      "text": "Beds from dormitory to private room. Quality varies by establishment.",
+      "text": "Beds, from a dormitory to a private room. Some houses are better than others.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5167,7 +5167,7 @@
     },
     {
       "id": "Inn (multiple)|Meals and drink",
-      "text": "Hot meals and a range of drinks at multiple venues.",
+      "text": "Hot meals and drink of most kinds, in more than one place.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5191,7 +5191,7 @@
     },
     {
       "id": "Inns and taverns (district)|Full accommodation",
-      "text": "All price points and quality levels represented across the district.",
+      "text": "Rooms of every quality and at every price.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5199,7 +5199,7 @@
     },
     {
       "id": "Inns and taverns (district)|Entertainment",
-      "text": "Performers, games, and live music at multiple venues nightly.",
+      "text": "Performers, games, and live music, every night of the week.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5207,7 +5207,7 @@
     },
     {
       "id": "Inns and taverns (district)|Information hub",
-      "text": "Travellers pass through constantly. News and rumours flow freely.",
+      "text": "Travellers pass through all the time and bring news and rumours.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5215,7 +5215,7 @@
     },
     {
       "id": "Kidnapping ring|Abduction for hire",
-      "text": "Seize and hold a specific target on contract.",
+      "text": "Seize someone and hold them, on contract.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5223,7 +5223,7 @@
     },
     {
       "id": "Kidnapping ring|Ransom facilitation",
-      "text": "Negotiate ransom payment and arrange safe release. Cut taken.",
+      "text": "Agree the ransom and arrange a safe release, for a cut.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5231,7 +5231,7 @@
     },
     {
       "id": "Kidnapping ring|Safe houses",
-      "text": "Secure locations to hold victims or shelter fugitives.",
+      "text": "Safe places to hold victims or hide fugitives.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5239,7 +5239,7 @@
     },
     {
       "id": "Lord's appointee|Administrative orders",
-      "text": "Implement the lord's directives at local level.",
+      "text": "See that the lord's directives are carried out here.",
       "needs": [
         "sovereign"
       ],
@@ -5305,7 +5305,7 @@
     },
     {
       "id": "Luxury goods quarter|Custom commissions",
-      "text": "Bespoke luxury items made to the client's specification.",
+      "text": "Luxury pieces made to the client's order.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5313,7 +5313,7 @@
     },
     {
       "id": "Luxury goods quarter|Exotic imports",
-      "text": "Goods sourced from distant regions unavailable elsewhere.",
+      "text": "Goods from distant regions that are sold nowhere else.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5329,7 +5329,7 @@
     },
     {
       "id": "Mages' guild|Spell services",
-      "text": "Contracted magical services: scrying, communication, transport, warding.",
+      "text": "Magic for hire: scrying, messages, transport, and warding.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5337,7 +5337,7 @@
     },
     {
       "id": "Mages' guild|Arcane training",
-      "text": "Structured magical education for members and paying students.",
+      "text": "Lessons in magic for members and paying students.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5353,7 +5353,7 @@
     },
     {
       "id": "Mages' guild|Research access",
-      "text": "Member access to the guild library and research resources.",
+      "text": "Members may use the guild's books and its research.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5361,7 +5361,7 @@
     },
     {
       "id": "Major annual fairs|Large-scale trading",
-      "text": "The largest trading event of the year. Merchants from distant regions.",
+      "text": "The biggest trading days of the year, with merchants from distant regions.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5369,7 +5369,7 @@
     },
     {
       "id": "Major annual fairs|Livestock auctions",
-      "text": "Major livestock sales across all species and quality grades.",
+      "text": "Livestock of every kind and quality, sold to the highest bidder.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5377,7 +5377,7 @@
     },
     {
       "id": "Major annual fairs|Entertainment and spectacle",
-      "text": "Major performances, competitions, and public spectacles.",
+      "text": "Great shows, contests, and public pageants.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5385,7 +5385,7 @@
     },
     {
       "id": "Major annual fairs|Foreign merchants",
-      "text": "International traders bring goods unavailable year-round.",
+      "text": "Traders from other lands bring goods that cannot be had the rest of the year.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5393,7 +5393,7 @@
     },
     {
       "id": "Major hospital|Surgical procedures",
-      "text": "Operations for injuries, tumours, and structural problems. Survival rates variable.",
+      "text": "Operations for injuries, tumours, and structural problems. Not everyone lives.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5401,7 +5401,7 @@
     },
     {
       "id": "Major hospital|Specialist physicians",
-      "text": "Physicians specialized in specific conditions, diseases, and treatments.",
+      "text": "Physicians who each know one disease or treatment well.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5409,7 +5409,7 @@
     },
     {
       "id": "Major hospital|Recovery wards",
-      "text": "Long-term wards for patients recovering from illness or surgery.",
+      "text": "Wards for a long recovery, after illness or surgery.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5417,7 +5417,7 @@
     },
     {
       "id": "Major hospital|Medical training",
-      "text": "Clinical education for the next generation of physicians.",
+      "text": "New physicians, taught at the bedside.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5449,7 +5449,7 @@
     },
     {
       "id": "Mayor and council|Civic administration",
-      "text": "Day-to-day governance of the settlement. Planning, budgeting, and dispute resolution.",
+      "text": "The daily running of the settlement: its plans, its money, and its disputes.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5475,7 +5475,7 @@
     },
     {
       "id": "Mercenary quarter|Mercenary hire",
-      "text": "Multiple companies offering soldiers for hire. Compare rates and reputations.",
+      "text": "Several companies with soldiers for hire. Their rates and reputations differ.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5483,7 +5483,7 @@
     },
     {
       "id": "Mercenary quarter|Veteran expertise",
-      "text": "Experienced former soldiers available for specialist military consulting.",
+      "text": "Former soldiers who can be paid for military advice.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5499,7 +5499,7 @@
     },
     {
       "id": "Merchant oligarchy|Trade monopoly access",
-      "text": "Access to goods controlled by the oligarchy's exclusive trade rights.",
+      "text": "Buy goods that only the oligarchy has the right to trade in.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5507,7 +5507,7 @@
     },
     {
       "id": "Merchant oligarchy|Investment",
-      "text": "Investment opportunities in oligarchy-controlled ventures. High return, restricted access.",
+      "text": "A share in the oligarchy's ventures. They pay well, and few are let in.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5515,7 +5515,7 @@
     },
     {
       "id": "Merchant oligarchy|Political influence",
-      "text": "The oligarchy shapes policy. Access to their network has value.",
+      "text": "The oligarchy shapes policy, and it pays to know its people.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5523,7 +5523,7 @@
     },
     {
       "id": "Message network (high magic)|Instant messaging",
-      "text": "Near-instant magical message delivery to any station on the network.",
+      "text": "Word reaches any station on the network almost at once, by magic.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5531,7 +5531,7 @@
     },
     {
       "id": "Message network (high magic)|Secure communications",
-      "text": "Encrypted or warded messages that cannot be intercepted.",
+      "text": "Messages that nobody can intercept, in cipher or under a ward.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5539,7 +5539,7 @@
     },
     {
       "id": "Message network (high magic)|Magical courier",
-      "text": "Physical items transported via magical means on the network.",
+      "text": "Parcels sent by magic along the network.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5555,7 +5555,7 @@
     },
     {
       "id": "Mills (2-5)|Fulling cloth",
-      "text": "Some mills repurposed for fulling wool cloth.",
+      "text": "Wool cloth fulled at one of the mills.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5563,7 +5563,7 @@
     },
     {
       "id": "Mills (2-5)|Sawing timber",
-      "text": "Water-powered sawmill function at some larger mills.",
+      "text": "Planks cut by water power at one of the larger mills.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5571,7 +5571,7 @@
     },
     {
       "id": "Mint (official)|Coin production",
-      "text": "Strike official coinage from bullion. Quality and weight guaranteed by authority.",
+      "text": "Official coin struck from bullion, its weight and quality guaranteed.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5587,7 +5587,7 @@
     },
     {
       "id": "Mint (official)|Coin inspection",
-      "text": "Verify coin quality and detect forgeries. Official certification available.",
+      "text": "Check coins for quality and forgery, with a certificate for those who want one.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5613,7 +5613,7 @@
     },
     {
       "id": "Monastery or friary|Copyist services",
-      "text": "Copy manuscripts and documents. Primary source of book production.",
+      "text": "Copy manuscripts and documents. Most books come from here.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5621,7 +5621,7 @@
     },
     {
       "id": "Monastery or friary|Herbalism and healing",
-      "text": "Monastic herb gardens and healing knowledge serve the local population.",
+      "text": "Monastic herb gardens, and people who know how to use what grows there.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5629,7 +5629,7 @@
     },
     {
       "id": "Monastery or friary|Education",
-      "text": "Teach reading, writing, and reckoning. Often the only education available.",
+      "text": "Teach reading, writing, and reckoning. Often nobody else does.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5637,7 +5637,7 @@
     },
     {
       "id": "Money changers|Currency exchange",
-      "text": "Convert between different currencies at posted rates. Margin taken on each transaction.",
+      "text": "One currency changed for another at the posted rate, less a margin.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5653,7 +5653,7 @@
     },
     {
       "id": "Money changers|Safekeeping",
-      "text": "Short-term secure storage of funds. Less formal than banking.",
+      "text": "Money kept safe for a short time, with less ceremony than a bank.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5661,7 +5661,7 @@
     },
     {
       "id": "Money changers|Small loans",
-      "text": "Short-term credit at high rates. Useful in emergencies.",
+      "text": "Small sums lent for a short time at high rates, to people who cannot wait.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5669,7 +5669,7 @@
     },
     {
       "id": "Multiple adventurers' guilds|Quest coordination",
-      "text": "Multiple guilds post contracts of different types and risk levels.",
+      "text": "Contracts posted by several guilds, some far more dangerous than others.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5677,7 +5677,7 @@
     },
     {
       "id": "Multiple adventurers' guilds|Equipment and supply",
-      "text": "Specialist adventuring supply shops adjacent to guild halls.",
+      "text": "Shops for adventuring gear, beside the guild halls.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5685,7 +5685,7 @@
     },
     {
       "id": "Multiple adventurers' guilds|Training",
-      "text": "Guilds offer specialized training in dungeoneering, monster lore, and survival.",
+      "text": "The guilds teach dungeoneering, monster lore, and survival.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5693,7 +5693,7 @@
     },
     {
       "id": "Multiple court buildings|Civil litigation",
-      "text": "Handle commercial disputes, property claims, inheritance, and contracts.",
+      "text": "Hear disputes over trade, property, inheritance, and contracts.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5717,7 +5717,7 @@
     },
     {
       "id": "Multiple criminal factions|Protection rackets",
-      "text": "Multiple gangs running protection in different districts.",
+      "text": "Several gangs, each running protection in its own district.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5725,7 +5725,7 @@
     },
     {
       "id": "Multiple criminal factions|Illicit goods",
-      "text": "Contraband, stolen goods, and prohibited services across multiple networks.",
+      "text": "Contraband, stolen goods, and prohibited services, from more than one gang.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5741,7 +5741,7 @@
     },
     {
       "id": "Multiple garrisons|District security",
-      "text": "Military presence distributed across multiple districts.",
+      "text": "A military presence in several districts.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5749,7 +5749,7 @@
     },
     {
       "id": "Multiple garrisons|Rapid response",
-      "text": "Multiple garrison points allow fast response to threats anywhere in the city.",
+      "text": "Garrisons in several places, so that help can get anywhere in the city quickly.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5757,7 +5757,7 @@
     },
     {
       "id": "Multiple garrisons|Military training grounds",
-      "text": "Garrison facilities used for ongoing training of soldiers and militia.",
+      "text": "Garrison facilities used for training soldiers and militia.",
       "needs": [
         "militia"
       ],
@@ -5767,7 +5767,7 @@
     },
     {
       "id": "Multiple market squares|District trading",
-      "text": "Each district has its own market square serving local needs.",
+      "text": "Each district has its own market square for what people there need.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5783,7 +5783,7 @@
     },
     {
       "id": "Multiple monasteries|Religious network",
-      "text": "Multiple religious orders provide diverse spiritual services across the city.",
+      "text": "Several religious orders across the city, each with its own services.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5791,7 +5791,7 @@
     },
     {
       "id": "Multiple monasteries|Educational network",
-      "text": "Monastic schools provide literacy and basic education across districts.",
+      "text": "Monastic schools that teach reading and other basics in several districts.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5799,7 +5799,7 @@
     },
     {
       "id": "Multiple monasteries|Information network",
-      "text": "Monasteries communicate across their networks. Useful for intelligence.",
+      "text": "The monasteries write to one another, so each knows what the others have heard.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5807,7 +5807,7 @@
     },
     {
       "id": "Multiple theaters|Regular performances",
-      "text": "Multiple venues offering plays, concerts, and entertainment nightly.",
+      "text": "Plays, concerts, and other shows every night, on several stages.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5815,7 +5815,7 @@
     },
     {
       "id": "Multiple theaters|Diverse programming",
-      "text": "Comedy, tragedy, opera, and spectacle across different venues.",
+      "text": "Comedy at one house, tragedy or opera at another.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5841,7 +5841,7 @@
     },
     {
       "id": "Noble governor|Court access",
-      "text": "Introduction to noble court circles. Useful for ambitious petitioners.",
+      "text": "An introduction to noble court circles, for petitioners with ambitions.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5857,7 +5857,7 @@
     },
     {
       "id": "Pack animal trader|Pack animal sales",
-      "text": "Mules, donkeys, and oxen for sale. Draught work and cargo carrying.",
+      "text": "Mules, donkeys, and oxen for sale, to pull or to carry.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5881,7 +5881,7 @@
     },
     {
       "id": "Palace/government complex|State administration",
-      "text": "Central administration of the entire state or region.",
+      "text": "The whole state or region is run from here.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5913,7 +5913,7 @@
     },
     {
       "id": "Parish church|Life ceremonies",
-      "text": "Births, marriages, and funerals. Essential community functions.",
+      "text": "The rites at births, marriages, and funerals.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5921,7 +5921,7 @@
     },
     {
       "id": "Parish church|Community gathering",
-      "text": "The temple space serves as a community meeting hall for non-religious purposes.",
+      "text": "The temple space is also used for meetings that have nothing to do with the faith.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5929,7 +5929,7 @@
     },
     {
       "id": "Parish church|Records",
-      "text": "Birth, marriage, and death records kept by the faith. The only civic record-keeping in many areas.",
+      "text": "Births, marriages, and deaths, written down by the faith. In many areas nobody else keeps a record.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5937,7 +5937,7 @@
     },
     {
       "id": "Parish churches (2-5)|Religious services",
-      "text": "Several congregations covering different districts or communities.",
+      "text": "Several congregations, each with its own district or community.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5953,7 +5953,7 @@
     },
     {
       "id": "Parish churches (2-5)|Record keeping",
-      "text": "Centralized or distributed congregation records for the whole settlement.",
+      "text": "The congregations' records, which between them cover the whole settlement.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5961,7 +5961,7 @@
     },
     {
       "id": "Parish churches (10-30)|Full religious coverage",
-      "text": "Every parish served. Religious observance accessible to all.",
+      "text": "Every parish served. The rites are open to all.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5969,7 +5969,7 @@
     },
     {
       "id": "Parish churches (10-30)|Network coordination",
-      "text": "The congregations coordinate on feast days and city-wide observances.",
+      "text": "The congregations settle feast days and city-wide observances between them.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5977,7 +5977,7 @@
     },
     {
       "id": "Parish churches (50-100+)|Citywide religious infrastructure",
-      "text": "Comprehensive religious network across the entire city.",
+      "text": "The faith has a house in every part of the city.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5985,7 +5985,7 @@
     },
     {
       "id": "Parish churches (50-100+)|Religious hierarchy",
-      "text": "A complex hierarchy of the faith managing resources and appointments.",
+      "text": "The many ranks of the faith, who settle its money and its appointments.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5993,7 +5993,7 @@
     },
     {
       "id": "Peat cutter|Peat fuel supply",
-      "text": "Cut and dried peat blocks for fuel. Important where wood is scarce.",
+      "text": "Cut and dried peat blocks for fuel, much used where wood is scarce.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6001,7 +6001,7 @@
     },
     {
       "id": "Planar embassy|Extraplanar relations",
-      "text": "Formal diplomatic relations with extraplanar entities and powers.",
+      "text": "Formal diplomacy with the beings and powers of other planes.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6009,7 +6009,7 @@
     },
     {
       "id": "Planar embassy|Portal access",
-      "text": "Access to planar portals for travel and trade. Restricted and regulated.",
+      "text": "Planar portals for travel and trade, open only with permission.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6017,7 +6017,7 @@
     },
     {
       "id": "Planar embassy|Planar trade brokerage",
-      "text": "Broker trade deals for extraplanar goods and services.",
+      "text": "Arrange trade in goods and services from other planes.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6025,7 +6025,7 @@
     },
     {
       "id": "Planar traders|Exotic extraplanar goods",
-      "text": "Goods from other planes unavailable by any other means.",
+      "text": "Goods from other planes that cannot be had in any other way.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6041,7 +6041,7 @@
     },
     {
       "id": "Planar traders|Dimensional storage",
-      "text": "Bag of holding and portable hole services. Useful for merchants.",
+      "text": "Bags of holding and portable holes, which merchants make good use of.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6099,7 +6099,7 @@
     },
     {
       "id": "Printing house|Book reproduction",
-      "text": "Reproduce existing texts in print runs. Dramatically reduces book costs.",
+      "text": "Print existing texts in quantity, which makes books far cheaper.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6107,7 +6107,7 @@
     },
     {
       "id": "Printing house|Broadsheet publication",
-      "text": "Regular printed news or opinion sheets. Precursor to newspapers.",
+      "text": "Printed sheets of news or opinion, put out regularly.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6115,7 +6115,7 @@
     },
     {
       "id": "Printing house|Custom printing",
-      "text": "Print custom announcements, invitations, and promotional materials.",
+      "text": "Announcements, invitations, and handbills printed to order.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6131,7 +6131,7 @@
     },
     {
       "id": "Professional city watch|Crime reporting",
-      "text": "Accept and record crime reports. Issue warrants.",
+      "text": "Take down reports of crimes, and issue warrants.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6139,7 +6139,7 @@
     },
     {
       "id": "Professional city watch|Missing persons",
-      "text": "Investigate missing persons cases. Success rate variable.",
+      "text": "Look for missing people, with mixed success.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6147,7 +6147,7 @@
     },
     {
       "id": "Professional city watch|Escort service",
-      "text": "Official escort for valuable transfers or high-risk individuals.",
+      "text": "An official escort for valuables, or for people in danger.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6155,7 +6155,7 @@
     },
     {
       "id": "Public bathhouse|Bathing",
-      "text": "Hot and cold baths available for a small fee. Essential in cities.",
+      "text": "Hot and cold baths for a small fee.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6163,7 +6163,7 @@
     },
     {
       "id": "Public bathhouse|Grooming",
-      "text": "Haircuts, shaving, and basic grooming services.",
+      "text": "Haircuts, shaving, and other simple grooming.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6171,7 +6171,7 @@
     },
     {
       "id": "Public bathhouse|Massage",
-      "text": "Therapeutic massage by trained attendants.",
+      "text": "Massage for aches and pains, by trained attendants.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6179,7 +6179,7 @@
     },
     {
       "id": "Public bathhouse|Social gathering",
-      "text": "Business and social conversations conducted in the bathhouse.",
+      "text": "People meet in the bathhouse to talk, on business or for company.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6187,7 +6187,7 @@
     },
     {
       "id": "Red light district|Paid companionship",
-      "text": "Multiple establishments offering companionship services at various price points.",
+      "text": "Several houses offering companionship, at different prices.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6195,7 +6195,7 @@
     },
     {
       "id": "Red light district|Entertainment venues",
-      "text": "Shows, music, and entertainment catering to desires not met elsewhere.",
+      "text": "Shows and music of a kind not put on elsewhere.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6203,7 +6203,7 @@
     },
     {
       "id": "Red light district|Discreet information",
-      "text": "Workers hear everything. A well-placed question yields results.",
+      "text": "Workers hear everything, and the right question gets an answer.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6219,7 +6219,7 @@
     },
     {
       "id": "Resident smith (part-time)|Horseshoeing",
-      "text": "Essential service for working horses.",
+      "text": "Working horses shod.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6263,7 +6263,7 @@
     },
     {
       "id": "Royal seat|Royal audience",
-      "text": "Rare opportunity to petition the monarch directly.",
+      "text": "A petition to the monarch in person, which few are ever granted.",
       "needs": [
         "sovereign"
       ],
@@ -6289,7 +6289,7 @@
     },
     {
       "id": "Scroll scribe|Letter drafting",
-      "text": "Compose letters on behalf of clients. Discretion assured.",
+      "text": "Write letters for clients, and keep quiet about them.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6297,7 +6297,7 @@
     },
     {
       "id": "Scroll scribe|Copying",
-      "text": "Copy existing texts and documents. Slower and more expensive than printing.",
+      "text": "Copy existing texts and documents. Printing is quicker and cheaper.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6313,7 +6313,7 @@
     },
     {
       "id": "Shepherd|Wool shearing",
-      "text": "Annual fleece harvesting. Seasonal work.",
+      "text": "Sheep shorn once a year.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6345,7 +6345,7 @@
     },
     {
       "id": "Small hospital|Midwifery",
-      "text": "Assist with difficult births and postnatal complications.",
+      "text": "Help with difficult births and with trouble after them.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6393,7 +6393,7 @@
     },
     {
       "id": "Specialized metalworkers|Precision metalwork",
-      "text": "Complex metal components for clocks, mechanisms, and specialist tools.",
+      "text": "Fine metal parts for clocks, mechanisms, and specialist tools.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6409,7 +6409,7 @@
     },
     {
       "id": "Specialized metalworkers|Technical consulting",
-      "text": "Engineering advice on structural metalwork and mechanical systems.",
+      "text": "Advice on structural metalwork and machinery.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6427,7 +6427,7 @@
     },
     {
       "id": "Stable master|Horse boarding",
-      "text": "Feed, water, and shelter privately-owned horses.",
+      "text": "Feed, water, and shelter other people's horses.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6435,7 +6435,7 @@
     },
     {
       "id": "Stable master|Grooming and care",
-      "text": "Full groom, exercise, and health monitoring for boarded horses.",
+      "text": "Groom and exercise boarded horses, and watch their health.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6451,7 +6451,7 @@
     },
     {
       "id": "Stable yard|Basic horse care",
-      "text": "Feed and shelter for traveller's horses during stays.",
+      "text": "Feed and shelter for a traveller's horse during the stay.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6475,7 +6475,7 @@
     },
     {
       "id": "Street gang|Local intelligence",
-      "text": "Know who goes where in their district. Sellable information.",
+      "text": "They know who goes where in their district, and will sell it.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6483,7 +6483,7 @@
     },
     {
       "id": "Street gang|Low-level enforcement",
-      "text": "Apply muscle for local criminals who need a task done cheaply.",
+      "text": "Muscle for local criminals who want a job done cheaply.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6499,7 +6499,7 @@
     },
     {
       "id": "Tanner (established)|Leather goods",
-      "text": "Belts, bags, and basic leather items produced in-house.",
+      "text": "Belts, bags, and plain leather goods made here.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6507,7 +6507,7 @@
     },
     {
       "id": "Tanner (established)|Hide sourcing",
-      "text": "Source hides from butchers and slaughterhouses at scale.",
+      "text": "Buy hides in quantity from butchers and slaughterhouses.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6523,7 +6523,7 @@
     },
     {
       "id": "Tanners|Bulk leather",
-      "text": "High-volume leather production for large contracts.",
+      "text": "Leather in quantity, for large contracts.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6531,7 +6531,7 @@
     },
     {
       "id": "Taverns (5-20)|Drink service",
-      "text": "Ale, wine, and spirits across multiple establishments.",
+      "text": "Ale, wine, and spirits, at several houses.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6539,7 +6539,7 @@
     },
     {
       "id": "Taverns (5-20)|Meals",
-      "text": "Hot food in most establishments. Quality ranges from pottage to roasted meats.",
+      "text": "Hot food in most of the houses, from pottage to roasted meats.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6547,7 +6547,7 @@
     },
     {
       "id": "Taverns (5-20)|Short accommodation",
-      "text": "Beds or floor space available in most taverns.",
+      "text": "Most taverns have a bed or some floor to sleep on.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6555,7 +6555,7 @@
     },
     {
       "id": "Taverns (5-20)|Information",
-      "text": "Drinking loosens tongues. Useful for gathering news and rumour.",
+      "text": "Drinking loosens tongues, and there is news and rumour to be picked up.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6571,7 +6571,7 @@
     },
     {
       "id": "Theaters|Rehearsal space hire",
-      "text": "Hire theatre space during off-hours for private performances or rehearsals.",
+      "text": "Private performances or rehearsals in the theatre while it stands empty.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6579,7 +6579,7 @@
     },
     {
       "id": "Theaters|Costume and prop hire",
-      "text": "Theatrical wardrobes and props available for hire.",
+      "text": "Stage costumes and props for hire.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6587,7 +6587,7 @@
     },
     {
       "id": "Thieves' guild (powerful)|Burglary",
-      "text": "Targeted theft of specific items. Professional and discreet.",
+      "text": "A particular item stolen to order, without fuss.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6595,7 +6595,7 @@
     },
     {
       "id": "Thieves' guild (powerful)|Fence services",
-      "text": "Move stolen goods through legitimate-seeming channels.",
+      "text": "Sell stolen goods as if they were honest ones.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6603,7 +6603,7 @@
     },
     {
       "id": "Thieves' guild (powerful)|Intelligence network",
-      "text": "Information on individuals, security arrangements, and valuables.",
+      "text": "Information on people, how they are guarded, and what they own.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6627,7 +6627,7 @@
     },
     {
       "id": "Thieves' guild chapter|Theft coordination",
-      "text": "Coordinate pickpocketing, burglary, and robbery within the district.",
+      "text": "Run the pickpockets, burglars, and robbers of the district.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6635,7 +6635,7 @@
     },
     {
       "id": "Thieves' guild chapter|Fencing",
-      "text": "Local fence network for chapter members.",
+      "text": "Fences nearby who buy from members of the chapter.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6651,7 +6651,7 @@
     },
     {
       "id": "Thieves' guild chapter|Protection",
-      "text": "Chapter-level protection for allied criminal operations.",
+      "text": "The chapter protects criminals who work with it.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6659,7 +6659,7 @@
     },
     {
       "id": "Toll bridge|Crossing fee",
-      "text": "Collect toll from all who cross. Rate varies by load and cargo.",
+      "text": "Everyone who crosses pays a toll, set by the load and the cargo.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6691,7 +6691,7 @@
     },
     {
       "id": "Town watch|Night patrol",
-      "text": "Patrol the streets after dark. Deter crime and respond to incidents.",
+      "text": "Patrol the streets after dark and see to any trouble.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6717,7 +6717,7 @@
     },
     {
       "id": "Travelers' inn|Accommodation",
-      "text": "Beds for travellers. Range from dormitory to private room.",
+      "text": "Beds for travellers, in a dormitory or a private room.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6725,7 +6725,7 @@
     },
     {
       "id": "Travelers' inn|Meals",
-      "text": "Hot meals suited to travellers. Hearty portions.",
+      "text": "Hot meals for travellers, in large helpings.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6733,7 +6733,7 @@
     },
     {
       "id": "Travelers' inn|Route information",
-      "text": "Innkeepers know the roads. Ask about conditions, hazards, and distances.",
+      "text": "Ask the innkeeper how far it is, how the roads are, and what to look out for.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6741,7 +6741,7 @@
     },
     {
       "id": "Traveling hedge wizard|Minor spells for hire",
-      "text": "Small practical spells performed for a fee. Mending, light, messages.",
+      "text": "Small useful spells for a fee: mending, light, messages.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6749,7 +6749,7 @@
     },
     {
       "id": "Traveling hedge wizard|Fortune telling",
-      "text": "Divination and portent reading. Accuracy uncertain.",
+      "text": "Divination and portents. Nobody can say how much of it is right.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6765,7 +6765,7 @@
     },
     {
       "id": "Undead labor|Heavy labor",
-      "text": "Skeletons and zombies perform dangerous or exhausting physical work. No pay, no food, no complaints.",
+      "text": "Skeletons and zombies do the dangerous or exhausting work, unpaid and unfed.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6773,7 +6773,7 @@
     },
     {
       "id": "Undead labor|Night work",
-      "text": "Undead don't need light or rest. Valuable for night-shift operations.",
+      "text": "Undead don't need light or rest, and work through the night.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6781,7 +6781,7 @@
     },
     {
       "id": "Undead labor|Hazardous tasks",
-      "text": "Tasks too dangerous for living workers. Toxic environments, unstable structures.",
+      "text": "Tasks too dangerous for living workers, in bad air or under a failing roof.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6797,7 +6797,7 @@
     },
     {
       "id": "Village musician|Music lessons",
-      "text": "Basic instruction for interested students.",
+      "text": "Lessons for anyone who wants to learn.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6821,7 +6821,7 @@
     },
     {
       "id": "Village reeve|Administrative oversight",
-      "text": "Manage the village's affairs day to day. Allocate strips and common access.",
+      "text": "Run the village day to day, and share out the strips and the commons.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6829,7 +6829,7 @@
     },
     {
       "id": "Village reeve|Dispute resolution",
-      "text": "Settle minor disputes before they require higher authority.",
+      "text": "Settle small disputes before they have to go higher.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6837,7 +6837,7 @@
     },
     {
       "id": "Village reeve|Tax collection",
-      "text": "Collect dues owed to the lord and accounting for common resources.",
+      "text": "Collect the dues owed to the lord, and account for what is held in common.",
       "needs": [
         "sovereign"
       ],
@@ -6879,7 +6879,7 @@
     },
     {
       "id": "Weavers/Textile workers|Custom weaving",
-      "text": "Weave to specific patterns and specifications for wealthy clients.",
+      "text": "Cloth woven to whatever pattern a wealthy client wants.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6919,7 +6919,7 @@
     },
     {
       "id": "Slave market district|Slave auction",
-      "text": "Large-scale regularized slave auctions with multiple blocks and licensed auctioneers.",
+      "text": "Slaves sold at regular auctions, on several blocks, by licensed auctioneers.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6927,7 +6927,7 @@
     },
     {
       "id": "Slave market district|Brokerage",
-      "text": "Commission-based intermediary between slave traders and buyers.",
+      "text": "A go-between for slave traders and buyers, paid by commission.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6951,7 +6951,7 @@
     },
     {
       "id": "Slave market district|Skilled labor matching",
-      "text": "Premium matching of skilled enslaved artisans, scribes, and tutors to buyers.",
+      "text": "Find skilled enslaved artisans, scribes, and tutors for buyers who pay more.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6977,7 +6977,7 @@
     },
     {
       "id": "Human trafficking network|Transport routes",
-      "text": "Safe houses and handoff points moving persons without attracting attention.",
+      "text": "Safe houses and handoff points for moving people unnoticed.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6985,7 +6985,7 @@
     },
     {
       "id": "Carpenter|Basic carpentry",
-      "text": "Furniture, shelving, and basic woodwork. Jack of all wooden trades.",
+      "text": "Furniture, shelves, and plain woodwork of any kind.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -7001,7 +7001,7 @@
     },
     {
       "id": "Thatcher|Thatching",
-      "text": "Apply and maintain reed or straw thatch roofing. The primary roofing material for common buildings.",
+      "text": "Lay and mend roofs of reed or straw, which most common buildings have.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -7009,7 +7009,7 @@
     },
     {
       "id": "Thatcher|Roof inspection",
-      "text": "Assess existing thatch condition and plan replacement timing.",
+      "text": "Check the thatch and say when it will need replacing.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -7017,7 +7017,7 @@
     },
     {
       "id": "Cooper|Barrel making",
-      "text": "Watertight barrels for ale, wine, salted meat, and fish. Essential packaging for trade.",
+      "text": "Watertight barrels for ale, wine, salt meat, and fish.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -7025,7 +7025,7 @@
     },
     {
       "id": "Cooper|Cask repair",
-      "text": "Re-coopering and repair of used barrels. Cheaper than new for small leaks.",
+      "text": "Mend used barrels, which for a small leak is cheaper than buying new.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -7057,7 +7057,7 @@
     },
     {
       "id": "Apothecary|Consultation",
-      "text": "Basic diagnosis and treatment advice.",
+      "text": "What ails you, and how to treat it.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -7065,7 +7065,7 @@
     },
     {
       "id": "Graveyard|Burial",
-      "text": "Prepare and inter the dead. Religious rites included where applicable.",
+      "text": "Prepare and bury the dead, with the rites of the faith where they are wanted.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -7081,7 +7081,7 @@
     },
     {
       "id": "Graveyard|Grave maintenance",
-      "text": "Ongoing care of family plots. Purchased in advance.",
+      "text": "Look after family plots, paid for in advance.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -7121,7 +7121,7 @@
     },
     {
       "id": "Parish burial grounds|Register of the dead",
-      "text": "The sexton records who lies where. Consulted in inheritance disputes as often as in mourning.",
+      "text": "The sexton records who lies where, and is often asked when an inheritance is disputed.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -7197,7 +7197,7 @@
     },
     {
       "id": "Cemetery network|Plot brokerage",
-      "text": "Ground bought, sold and resold. The revenue office watches the trade, and the trade knows it.",
+      "text": "Ground bought, sold and resold, with the revenue office watching.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -7215,7 +7215,7 @@
     },
     {
       "id": "Town granary|Grain storage",
-      "text": "Municipal grain reserves. Buffers the settlement against poor harvests.",
+      "text": "The settlement's grain, kept against a poor harvest.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -7223,7 +7223,7 @@
     },
     {
       "id": "Town granary|Milling service",
-      "text": "Some granaries include milling capacity.",
+      "text": "Grain ground at the granary itself.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -7231,7 +7231,7 @@
     },
     {
       "id": "Bakers (5-15)|Fresh bread",
-      "text": "Daily bread. The staple food of most people. Quality and price vary.",
+      "text": "Daily bread, which most people live on. Some of it is better than the rest.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -7239,7 +7239,7 @@
     },
     {
       "id": "Bakers (5-15)|Pastries",
-      "text": "Pies, tarts, and pastries. More expensive, available to those who can afford it.",
+      "text": "Pies, tarts, and pastries, for those who can afford them.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -7247,7 +7247,7 @@
     },
     {
       "id": "Bakers (5-15)|Batch baking",
-      "text": "Bake customers' own dough for a fee. Common where ovens are scarce.",
+      "text": "Bake customers' own dough for a fee. Not every house has an oven.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -7271,7 +7271,7 @@
     },
     {
       "id": "Warehouse district|Cold storage",
-      "text": "Cool cellars for perishables. Rare but valuable.",
+      "text": "Cool cellars for goods that spoil. Few places have them.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -7279,7 +7279,7 @@
     },
     {
       "id": "Auction house|Public auction",
-      "text": "Open competitive bidding for goods, property, livestock, and estates.",
+      "text": "Anyone may bid for goods, property, livestock, and estates.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -7287,7 +7287,7 @@
     },
     {
       "id": "Auction house|Estate sales",
-      "text": "Liquidate the possessions of a deceased or bankrupt party.",
+      "text": "Sell off the possessions of the dead or the bankrupt.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -7303,7 +7303,7 @@
     },
     {
       "id": "Informal elder consensus|Community mediation",
-      "text": "The elder hears disputes and suggests resolution. No enforcement, but social pressure is real.",
+      "text": "The elder hears disputes and suggests an answer. Nobody enforces it, but few go against it.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -7319,7 +7319,7 @@
     },
     {
       "id": "Subsistence farming|Surplus sale",
-      "text": "In good years, small surpluses sold at market. Rare and seasonal.",
+      "text": "In a good year, what little is left over is sold at market.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -7337,7 +7337,7 @@
     },
     {
       "id": "Town walls|Refuge in crisis",
-      "text": "The walls provide refuge for the rural population during raids.",
+      "text": "In a raid, people from the countryside shelter behind the walls.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -7345,7 +7345,7 @@
     },
     {
       "id": "City walls and gates|Gate control",
-      "text": "Multiple gated access points. Customs checks and toll collection.",
+      "text": "Several gates, where goods are checked and tolls are paid.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -7353,7 +7353,7 @@
     },
     {
       "id": "City walls and gates|Patrol service",
-      "text": "Manned towers and wall walks patrol for threats.",
+      "text": "Manned towers, and patrols along the wall walk.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -7361,7 +7361,7 @@
     },
     {
       "id": "Citadel|Last refuge",
-      "text": "The final defensible point in the city. Holds the essential population if the rest falls.",
+      "text": "The last place in the city that can be held, with room for those it cannot do without.",
       "needs": [
         "tier: ≥ city"
       ],
@@ -7371,7 +7371,7 @@
     },
     {
       "id": "Citadel|Military command",
-      "text": "Command and coordination centre for the city's defence.",
+      "text": "The city's defence is commanded from here.",
       "needs": [
         "tier: ≥ city"
       ],
@@ -7381,7 +7381,7 @@
     },
     {
       "id": "Massive walls and fortifications|Perimeter defense",
-      "text": "The city's primary military asset. Keeps out everything short of a major siege.",
+      "text": "The city's main defence, which keeps out everything short of a major siege.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -7389,7 +7389,7 @@
     },
     {
       "id": "State granary complex|Strategic grain reserves",
-      "text": "City-scale grain storage for siege survival and famine prevention.",
+      "text": "The city's store of grain, kept against siege and famine.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -7421,7 +7421,7 @@
     },
     {
       "id": "Wayside shrine|Donation accepted",
-      "text": "Small offerings left at the shrine. Accumulated and forwarded to the temple.",
+      "text": "Small offerings left at the shrine, gathered up and sent to the temple.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -7485,7 +7485,7 @@
     },
     {
       "id": "Monastery|Copyist services",
-      "text": "Monks copy manuscripts and documents. Slow but accurate.",
+      "text": "Monks copy manuscripts and documents, slowly and accurately.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -7493,7 +7493,7 @@
     },
     {
       "id": "Monastery|Silent retreat",
-      "text": "Spiritual retreat in the monastery. Silence required.",
+      "text": "A retreat in the monastery, kept in silence.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -7509,7 +7509,7 @@
     },
     {
       "id": "Major monasteries (5-10)|Advanced scribing",
-      "text": "High-quality manuscript copying across multiple scriptoria.",
+      "text": "Fine copies of manuscripts, made in several scriptoria.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -7517,7 +7517,7 @@
     },
     {
       "id": "Major monasteries (5-10)|Rare texts",
-      "text": "Access to unusual texts and scholarly works held by the monasteries.",
+      "text": "Read unusual texts and scholarly works held by the monasteries.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -7551,7 +7551,7 @@
     },
     {
       "id": "Local fence|Appraisal (unofficial)",
-      "text": "Assess the black-market value of items. Discretion guaranteed.",
+      "text": "Say what an item would fetch on the black market, and tell nobody else.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -7559,7 +7559,7 @@
     },
     {
       "id": "Local fence|Buyer introductions",
-      "text": "Connect sellers with specific buyers for higher-value items.",
+      "text": "Find the right buyer for the more valuable items.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -7567,7 +7567,7 @@
     },
     {
       "id": "Fence (word of mouth)|Discreet sale",
-      "text": "Move stolen goods quietly through a trusted referral network.",
+      "text": "Move stolen goods through people who vouch for one another.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -7575,7 +7575,7 @@
     },
     {
       "id": "Fence (word of mouth)|Contraband purchase",
-      "text": "Purchase restricted or illegal goods without documentation.",
+      "text": "Buy restricted or illegal goods, no papers needed.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -7615,7 +7615,7 @@
     },
     {
       "id": "Front businesses|Money laundering",
-      "text": "Move illicit proceeds through legitimate-looking commercial activity.",
+      "text": "Put illicit money through the books of an ordinary business.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -7623,7 +7623,7 @@
     },
     {
       "id": "Front businesses|Legitimate cover documents",
-      "text": "Provide paperwork backing a false business identity.",
+      "text": "Papers to make a false business look real.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -7697,7 +7697,7 @@
     },
     {
       "id": "Underground city|Black market bazaar",
-      "text": "Full criminal marketplace for goods and services unavailable above ground.",
+      "text": "A criminal market for goods and services that cannot be had above ground.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -7713,7 +7713,7 @@
     },
     {
       "id": "Underground city|Criminal arbitration",
-      "text": "Resolve disputes between criminal parties without involving authorities.",
+      "text": "Settle disputes between criminals without bringing in the authorities.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -7721,7 +7721,7 @@
     },
     {
       "id": "Palisade or earthworks|Gated entry",
-      "text": "Controlled access through the perimeter. Anyone entering must state their business.",
+      "text": "Everyone enters by the gate and must state their business.",
       "needs": [
         "gate"
       ],
@@ -7731,7 +7731,7 @@
     },
     {
       "id": "Palisade or earthworks|Night watch",
-      "text": "Basic patrol of the perimeter after dark.",
+      "text": "A simple patrol of the outer edge after dark.",
       "needs": [
         "watch"
       ],
@@ -7741,7 +7741,7 @@
     },
     {
       "id": "Palisade or earthworks|Emergency shelter",
-      "text": "Refuge for the rural population during raids or attacks.",
+      "text": "Refuge for country people during raids or attacks.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -7781,7 +7781,7 @@
     },
     {
       "id": "Barracks|Guard hire",
-      "text": "Soldiers available for static guard duty on contract.",
+      "text": "Soldiers hired by contract to guard one post.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -7805,7 +7805,7 @@
     },
     {
       "id": "Watchtower|Signal fire",
-      "text": "Signal to neighbouring settlements or the garrison of approaching threats.",
+      "text": "Warn neighbouring settlements or the garrison of an approaching threat.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -7821,7 +7821,7 @@
     },
     {
       "id": "Watchtower|Night watch",
-      "text": "Continuous observation through the night.",
+      "text": "Someone keeps watch all night.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -7837,7 +7837,7 @@
     },
     {
       "id": "Healer (divine, 1st level)|Purify food and water",
-      "text": "Remove contamination from food and water through divine blessing.",
+      "text": "A divine blessing makes foul food and water safe again.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -7869,7 +7869,7 @@
     },
     {
       "id": "Wizard's tower|Spell consultation",
-      "text": "Advice on magical phenomena, ward design, and arcane questions.",
+      "text": "Advice on warding, strange magic, and other arcane questions.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -7885,7 +7885,7 @@
     },
     {
       "id": "Wizard's tower|Scrying (limited)",
-      "text": "Scrying service for locating persons or places. Expensive.",
+      "text": "Find a person or a place by scrying. Expensive.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -7901,7 +7901,7 @@
     },
     {
       "id": "Teleportation circle|Planar transit",
-      "text": "Access to planar destinations via the circle network.",
+      "text": "Travel to other planes by teleportation circle.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -7909,7 +7909,7 @@
     },
     {
       "id": "Teleportation circle|Emergency extraction",
-      "text": "Rapid evacuation via teleportation in emergencies.",
+      "text": "Teleport people out quickly in an emergency.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -7917,7 +7917,7 @@
     },
     {
       "id": "Mages' district|Full spell services",
-      "text": "The complete range of arcane services from multiple practitioners.",
+      "text": "Arcane services of all sorts, from several practitioners.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -7925,7 +7925,7 @@
     },
     {
       "id": "Mages' district|Custom enchanting",
-      "text": "Commission enchantment of items to specification.",
+      "text": "Have an item enchanted to your own specification.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -7933,7 +7933,7 @@
     },
     {
       "id": "Mages' district|Research access",
-      "text": "Access to district libraries and research facilities.",
+      "text": "Access to district libraries and other places of study.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -7941,7 +7941,7 @@
     },
     {
       "id": "Mages' district|Item appraisal",
-      "text": "Magical item identification and valuation.",
+      "text": "Magical items identified and valued.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -7949,7 +7949,7 @@
     },
     {
       "id": "Charlatan fortune tellers|Cold reading",
-      "text": "Convincing but fraudulent personality readings.",
+      "text": "Tell customers about themselves, convincingly and by trickery.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -7957,7 +7957,7 @@
     },
     {
       "id": "Charlatan fortune tellers|Fake prophecy",
-      "text": "Dramatic but meaningless predictions. Occasionally accidentally accurate.",
+      "text": "Dramatic predictions that mean nothing, though one comes true now and then.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -7981,7 +7981,7 @@
     },
     {
       "id": "Dungeon delving supply district|Dungeon maps",
-      "text": "Maps of known dungeon complexes. Accuracy varies.",
+      "text": "Maps of known dungeon complexes, not all of them right.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -7989,7 +7989,7 @@
     },
     {
       "id": "Dungeon delving supply district|Hired porters",
-      "text": "Hire human porters to carry equipment into the dungeon.",
+      "text": "Porters to carry equipment into the dungeon.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -8005,7 +8005,7 @@
     },
     {
       "id": "Sage's quarter|Monster lore",
-      "text": "Detailed information on creature weaknesses, habits, and habitats.",
+      "text": "A creature's weaknesses, habits, and haunts, in detail.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -8013,7 +8013,7 @@
     },
     {
       "id": "Sage's quarter|Historical research",
-      "text": "Research into historical events, figures, and locations.",
+      "text": "The study of past events, people, and places.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -8053,7 +8053,7 @@
     },
     {
       "id": "Traveling performers|Festival coordination",
-      "text": "Organize and manage entertainment for a major festival.",
+      "text": "Arrange the entertainment for a large festival.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -8061,7 +8061,7 @@
     },
     {
       "id": "Brothel|Companionship",
-      "text": "Paid companionship services.",
+      "text": "Paid companionship.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -8069,7 +8069,7 @@
     },
     {
       "id": "Brothel|Private rooms",
-      "text": "Secure, discreet rooms for meetings requiring privacy.",
+      "text": "Rooms let to people who need privacy.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -8077,7 +8077,7 @@
     },
     {
       "id": "Brothel|Rumour brokering",
-      "text": "Information gathered from indiscreet clients. Valuable currency.",
+      "text": "What indiscreet clients have let slip, sold to those who want it.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -8093,7 +8093,7 @@
     },
     {
       "id": "Opera house|Performance tickets",
-      "text": "Purchase tickets for scheduled performances.",
+      "text": "Tickets for any performance on the bill.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -8101,7 +8101,7 @@
     },
     {
       "id": "Opera house|Private box hire",
-      "text": "Hire a private box for exclusive viewing. Status symbol.",
+      "text": "Hire a private box, to see from and be seen in.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -8125,7 +8125,7 @@
     },
     {
       "id": "Town hall|Permit applications",
-      "text": "Apply for construction, business, and trade permits.",
+      "text": "Ask leave to build, trade, or open a business.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -8157,7 +8157,7 @@
     },
     {
       "id": "City hall|Civic licensing",
-      "text": "License all commercial and civic activities in the city.",
+      "text": "Grant the licences for all trade and public business in the city.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -8173,7 +8173,7 @@
     },
     {
       "id": "City hall|Public record access",
-      "text": "Access the city's archive of documents and records.",
+      "text": "Look up documents and records in the city's archive.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -8213,7 +8213,7 @@
     },
     {
       "id": "Large prison|Long-term incarceration",
-      "text": "Hold convicted criminals for extended sentences.",
+      "text": "Hold convicted criminals who have long to serve.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -8229,7 +8229,7 @@
     },
     {
       "id": "Large prison|Bail hearings",
-      "text": "Formal hearings to set or deny bail for detained persons.",
+      "text": "Formal hearings that grant a prisoner bail or refuse it.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -8237,7 +8237,7 @@
     },
     {
       "id": "Large prison|Visitor permits",
-      "text": "Obtain a permit to visit an incarcerated person.",
+      "text": "Get a permit to visit a prisoner.",
       "needs": [],
       "excludes": [],
       "crisis": [],

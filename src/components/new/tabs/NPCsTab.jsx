@@ -176,7 +176,7 @@ export function Person({ npc, settlement, town, reader, placeNames, canAuthorNpc
           {c.wLine && <p className="lk-entry__line"><PeopleMentions text={c.wLine} selfId={selfId} /></p>}
           {/* THE TIES' MARK (TABS SWITCH A 1, T-19 point 2 (d)): the old card's own marker on its ties, carried at the switch */}
           {c.ties.length > 0 && <div data-testid="npc-card-ties">{c.ties.map((t, i) => (t.direction === 'own' ? (
-            <Line key={`tie-${i}`} label={t.kind || 'Tie'} data-tie-direction={t.direction}>
+            <Line key={`tie-${i}`} label={t.kind ? tieKindShown(t.kind) : 'Tie'} data-tie-direction={t.direction}>
               {t.withId ? <EntityLink id={t.withId} type="npc" fallback={t.withName} style={LOOK_LINK_STYLE} /> : t.withName}
             </Line>
           ) : (
@@ -217,7 +217,7 @@ export function Person({ npc, settlement, town, reader, placeNames, canAuthorNpc
  * The page. The live tab's props, and the live tab's reads in its order.
  * `placeNames`: the names of the places the record's whereabouts cite, handed by the page's maker with the record; read on
  * the owner's page alone (A CARD READS THE RECORD ITS PAGE IS HANDED AND NOTHING ELSE).
- * @param {{ npcs: any[], onRerollNPCs?: any, settlement: any, narrativeNote?: any,
+ * @param {{ npcs: any[], onRerollNPCs?: any, rerollRests?: boolean, settlement: any, narrativeNote?: any,
  *   canAuthorNpc?: boolean, saveId?: string|null, playerView?: boolean, publicDossier?: boolean,
  *   placeNames?: Record<string, string> | null }} props
  */
@@ -233,7 +233,7 @@ export function peoplePageOf(npcs, settlement, { publicDossier = false, playerVi
   return { reader, town: reader ? null : settlement, names: reader ? null : placeNames, groups: npcs?.length ? groupsOf(openCardsOf('npc', npcs), settlement) : [] };
 }
 
-export function NPCsTab({ npcs, onRerollNPCs, settlement, narrativeNote, canAuthorNpc = false,
+export function NPCsTab({ npcs, onRerollNPCs, rerollRests = false, settlement, narrativeNote, canAuthorNpc = false,
   saveId = null, playerView = false, publicDossier = false, placeNames = null }) {
   const root = useRef(null);
   const { reader, town, names, groups } = useMemo(() => peoplePageOf(npcs, settlement, { publicDossier, playerView, placeNames }), [npcs, settlement, publicDossier, playerView, placeNames]);
@@ -253,7 +253,7 @@ export function NPCsTab({ npcs, onRerollNPCs, settlement, narrativeNote, canAuth
         <NarrativeNote note={narrativeNote} />
         <div className="lk-people-head">
           <SectionHead>{`NPCs (${npcs.length})`}</SectionHead><AddMark kind="person" label={TOWN_PAGE_WORDS.addPerson} />
-          {onRerollNPCs && <DieMark label="Regenerate NPCs" onPress={onRerollNPCs} />}
+          {onRerollNPCs && <DieMark label="Regenerate NPCs" onPress={onRerollNPCs} disabled={rerollRests} />}
         </div>
         {groups.map(({ label, members }) => {
           const shown = members;

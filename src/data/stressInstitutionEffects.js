@@ -387,7 +387,7 @@ export const STRESS_INSTITUTION_EFFECTS = {
   monster_pressure: [
     {
       secret:
-        "Sent out the party that provoked the attacks three weeks ago. No one came back, and they filed a false report",
+        "Sent out the band that provoked the attacks three weeks ago. No one came back, and they filed a false report",
       stakes: "The families believe it was an accident, but they have been asking questions",
     },
     {

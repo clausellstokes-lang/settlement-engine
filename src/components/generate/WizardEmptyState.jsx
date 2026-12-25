@@ -46,7 +46,7 @@ export function WizardEmptyState({
   // its other caller under a made town) leave this screen: ONE plain button opens the form in Basic, exactly the old
   // "Basic" button's act (`setWizardMode('basic')`); the form's own Basic | Advanced switch (ChangeModeBar) is the
   // only place a mode is chosen. The words are the owner's own (2026-12-09, by the chair): the line "Set the details
-  // yourself." and the button "Designer mode". The heading over them left at the merge of 2026-12-15 (the chair's word:
+  // yourself." and the button "Builder mode". The heading over them left at the merge of 2026-12-15 (the chair's word:
   // a line the join removed for the plain surface stays removed, and the place the lane kept for it goes with it). The control is the product's Button in its plain face (`secondary`, as the note's
   // "Restore" on this screen; a new raw button is barred by the lint): the screen's one gold action stays the forge.
   // @enforced-by tests/components/createFirstOneControl.test.jsx
@@ -57,7 +57,7 @@ export function WizardEmptyState({
   // caller today) the screen is as it was.
   const designerButton = (
     <Button variant="secondary" size="lg" onClick={() => setWizardMode('basic')} style={{ minHeight: 44 }}>
-      Designer mode
+      Builder mode
     </Button>
   );
   const modeSection = (
@@ -75,11 +75,11 @@ export function WizardEmptyState({
   // FIRST 4): no plate of its own. The hero renders `bare` and the merged card keeps its sections and its gold rule
   // with no fill, no border and no padding; the column keeps its width. Every other caller keeps the plate.
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: SP.xl, maxWidth: LANDING_MAX, margin: '0 auto', padding: onPaper ? 0 : `${SP.xl}px 0` }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: SP.xl, maxWidth: onPaper ? 'none' : LANDING_MAX, margin: '0 auto', padding: onPaper ? 0 : `${SP.xl}px 0` }}>
       {merged ? (
         <section
           style={onPaper ? {
-            maxWidth: LANDING_MAX, margin: '0 auto',
+            margin: 0,
             fontFamily: sans,
             textAlign: 'center',
           } : {

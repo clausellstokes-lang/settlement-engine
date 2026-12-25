@@ -17,7 +17,7 @@ import { useState } from 'react';
 import { fixture } from '../home/landingFixture.js';
 import { tl } from '../../copy/landing.js';
 import { FORK_PRIORITIES_ROLLED, GENERATION_INTENT_SAMPLE_FORK } from '../../lib/generationIntent.js';
-import { useStore } from '../../store/index.js';
+import { useStore } from '../../store/index.js'; import { askForWords, CNOCBY } from '../../lib/sampleWordsLoad.js';
 import { navigate } from '../../hooks/useRoute.js';
 import RefusalNotice from '../primitives/RefusalNotice.jsx';
 import Button from '../primitives/Button.jsx';
@@ -40,7 +40,7 @@ export function ForgeExactButton() {
     if (forging) return;
     clearRefusal?.();
     setAsked(true);
-    setForging(true);
+    setForging(true); void askForWords(CNOCBY); // SAMPLE WORDS: what is written for it comes while it is forged
     try {
       // ⛔ A CURATED REPLAY, ASKED AS ONE (chair ruling, 2026-10-30). The fixture is a
       // village and a signed-out forge is otherwise a Town on random dials; the curated

@@ -37,9 +37,9 @@ const GONE = [
   ['B07361', 'r2s-famine-city-30', 'Fish is sold here, fresh or preserved', SILENT],
   ['B07357', 'r2r-hamlet-10', 'Catch landed here and sold fresh or preserved', SILENT],
   ['B07361', 'r2r-town-3', 'Fish is sold here, fresh or preserved', 'The fishery here is fished out; the fish sold now is salted and bought in.'],
-  ['18655', 'r2s-succession_void-hamlet-0', 'provides dressed stone to regional builders', "Stone Quarrying :: Stone is quarried here for the place's own building."],
-  ['07231', 'r2r-village-9', 'Transit duties, warehouse fees', 'Entrepôt Trade :: Goods passing through the crossroads, and what their traders spend while they stop.'],
-  ['11808', 'r2s-under_siege-metropolis-1', 'Revenue from international trade', 'International Commerce :: '],
+  ['18655', 'r2s-succession_void-hamlet-0', 'provides dressed stone to builders nearby', "Stone Quarrying :: Stone is quarried here for the place's own building."],
+  ['07231', 'r2r-village-9', 'Duties and warehouse fees on goods passing through', 'Entrepôt Trade :: Goods passing through the crossroads, and what their traders spend while they stop.'],
+  ['11808', 'r2s-under_siege-metropolis-1', 'all from trade with other lands', 'International Commerce :: '],
   // RE-KEYED BY IDENTITY 2026-11-18 (LEFT-KEYS K1, R8): the supply rule (BIRTH-3, BR4/BR5) has r2r-hamlet-30 and r2r-city-36
   // buy their ore in ("Iron ore" on the import list), so the hook is true there now. The same claim on the 720's towns that
   // print "Imports metals" with no iron on the import list (the only two of the 720; none of the 150): with the guard of
@@ -70,10 +70,11 @@ const LIVE = {
 const KEEP = [
   ['B07361', 'r2r-town-15', 'Fish & Preserved Produce :: Fish is sold here, fresh or preserved.'],
   ['B07356', 'r2r-thorp-43', 'Fish & Maritime Produce :: Catch landed here and sold fresh or preserved.'],
-  ['B07355', 'r2r-thorp-22', 'Fish & Maritime Produce :: Catch landed and sold fresh or preserved; salt fish are a major regional export commodity.'],
-  ['18655', 'r2r-village-4', 'Stone Quarrying :: Local quarry provides dressed stone to regional builders'],
-  ['07231', 'r2r-town-13', 'Entrepôt Trade :: Transit duties, warehouse fees, and re-export premiums from goods passing through the crossroads.'],
-  ['11808', 'r2r-metropolis-10', 'International Commerce :: Revenue from international trade: licensing fees, currency exchange, and commodity brokerage.'],
+  // RE-KEYED 2026-12-25 (the lanes joined): was r2r-thorp-22, which sends no salt fish out now, nor does a thorp of 200; the lowest village that does
+  ['B07355', 'r2r-village-13', 'Fish & Preserved Produce :: Catch landed and sold fresh or preserved. Much of the salt fish goes to other settlements in the region.'],
+  ['18655', 'r2r-village-4', 'Stone Quarrying :: Local quarry provides dressed stone to builders nearby'],
+  ['07231', 'r2r-town-13', 'Entrepôt Trade :: Duties and warehouse fees on goods passing through the crossroads, and the profit on those sold on.'],
+  ['11808', 'r2r-metropolis-10', 'International Commerce :: Fees for licences, changing money, and finding buyers, all from trade with other lands.'],
   ['20893', 'r2r-town-15', 'The iron carts are three weeks late'],
   // RE-KEYED BY IDENTITY 2026-12-21 (INCOME SHARES 3, the owner's ordered rule: the reckoner lays the income shares, and the second
   // settler asks the label again on the final rows): r2r-city-18's Market Taxes 19% -> 22%, no broad spread, so it reads "Diversified

@@ -56,7 +56,6 @@ import {
 import {
   clearLocalCustomContentAfterArchive,
   clearLocalCustomContentArchivesAfterSnapshot,
-  exportCustomContentArchive as exportArchive,
   exportLocalCustomContentArchive,
   importCustomContentArchive as importArchive,
   importLocalCustomContentArchive,
@@ -834,7 +833,6 @@ export const customContentService = {
   archive,
   restore,
   importPack,
-  exportArchive,
   importArchive,
   localExportArchive: exportLocalCustomContentArchive,
   localImportArchive: importLocalCustomContentArchive,

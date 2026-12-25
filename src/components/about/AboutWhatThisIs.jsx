@@ -32,6 +32,8 @@ import '../../styles/wash/wash-about.css';
 import '../../styles/aboutPage.css';
 import AboutManifesto from '../howto/AboutManifesto.jsx';
 import useAboutHashScroll from './useAboutHashScroll.js';
+import JumpTo from '../nav/JumpTo.jsx';
+import { ABOUT_WHAT_VIEW, jumpsForView } from '../../lib/aboutMapping.js';
 
 export default function AboutWhatThisIs() {
   // A translated deep link (/how-to?tab=compare → …#how-we-compare) must LAND on
@@ -41,11 +43,12 @@ export default function AboutWhatThisIs() {
   // split gives every About page exactly ONE h1, and it is this one.
   return (
     <div className="sg">
-      <div className="sg-sheet sg-sheet--reading">
+      <div className="sg-sheet">
         <div className="sg-head">
           <div className="sg-kicker">About</div>
           <h1>A settlement that can tell you why.</h1>
         </div>
+        <JumpTo items={jumpsForView(ABOUT_WHAT_VIEW)} />
         <AboutManifesto />
       </div>
     </div>

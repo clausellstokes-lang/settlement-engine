@@ -8,7 +8,7 @@ import { generateSettlementPipeline } from '../../../src/generators/generateSett
 import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
 import { readyTexts } from '../../../src/domain/editKit/ready/index.js';
 import { bare, handfulOf, printedIn, speltSo } from '../../../src/domain/editKit/ready/handful.js';
-import { kindOfPower } from '../../../src/domain/editKit/ready/power.js';
+import { kindOfPower, ready as readyOfAPower } from '../../../src/domain/editKit/ready/power.js';
 import { cardPartAddress } from '../../../src/domain/editKit/partFields.js';
 import { fnv1a32 } from '../../../src/kernel/proseHash.js';
 import { HISTORICAL_EVENTS_DATA, EVENT_TYPE_NAMES } from '../../../src/data/historyData.js';
@@ -77,7 +77,7 @@ const KINDS = {
   }]),
   'the pressure line': same('part:overview.pressure', ['pressureSentence']),
   'a power': (s) => cards('faction', s.powerStructure.factions, 9).map(([a, f]) => [a, ['desc'], f, (r) => {
-    const place = standingToday(s.powerStructure, s.institutions, f.faction);
+    const place = standingToday(s.powerStructure, s.institutions, f.faction, s.npcs);
     const kind = kindOfPower(f, s.tier);
     expect((kind ? POWER_DESCRIPTION_LINES[kind].map(shown) : linesOf(OTHER_POWER_LINES)).some((l) => r.words === (place ? `${l} ${shown(place)}` : l))).toBe(true);
     expect(f.desc.endsWith(place)).toBe(true);
@@ -189,4 +189,13 @@ test('five that differ: where the first five by the settlement\'s order repeat a
     const sentences = five.flatMap((words) => words.split(/(?<=\.)\s/));
     expect([five.length, sentences.length, new Set(sentences).size]).toEqual([5, 10, 10]);
   }
+});
+
+test('a ready line for a power keeps the sentences on the clergy where the only one of them is a person', () => {
+  const factions = [['Merchants', 40], ['Religion', 20], ['Military', 18]].map(([faction, power], i) => ({ faction, power, powerLabel: 'Significant', isGoverning: i === 0, category: ['economy', 'religious', 'military'][i], desc: '' }));
+  const settlement = { tier: 'village', config: { _seatLawVersion: 3 }, institutions: [{ name: 'Citizen militia', category: 'Defense' }], npcs: [{ name: 'Ana', role: 'the priest' }], powerStructure: { seat: { way: 'office' }, factions } };
+  const said = (s) => readyOfAPower({ settlement: s, houses: s.institutions, address: cardPartAddress('faction', factions[2]), field: ['desc'] });
+  const words = JSON.stringify(said(settlement));
+  expect(words).toMatch(/the clergy with minds/);
+  expect(JSON.stringify(said({ ...settlement, npcs: [] }))).not.toMatch(/the clergy with minds/);
 });

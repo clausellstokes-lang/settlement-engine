@@ -1,16 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import Button from '../../primitives/Button.jsx';
 import InPlaceQuestion from '../../primitives/InPlaceQuestion.jsx';
-import { GOLD } from '../../theme.js';
 import { EMPTY_WORDS, MAIL_WORDS as W, deleteWords, noticeWords } from '../../../copy/privateMessages.js';
 import { accountDate } from '../../../lib/accountDates.js';
 import { viewToPath } from '../../../lib/routes.js';
 import { navigate } from '../../../hooks/useRoute.js';
-import { Said, TALL } from './MailParts.jsx';
+import { Said } from './MailParts.jsx';
 
 /** A click the page's links take for themselves: the main button, no modifier key. */
 const plainClick = (/** @type {any} */ e) => !(e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey);
-const TICK = Object.freeze({ accentColor: GOLD, width: 18, height: 18, margin: 0, cursor: 'pointer' });
+const TICK = Object.freeze({ margin: 0, cursor: 'pointer' });
 /** The shared button drawn as a row's words: no inset, at the left, in the row's own weight. */
 const ROW = Object.freeze({ display: 'block', width: '100%', padding: 0, border: 0, background: 'transparent', textAlign: 'left', whiteSpace: 'normal', fontWeight: 'inherit' });
 
@@ -90,7 +89,7 @@ export default function MailList({ folder, list, act, onOpen }) {
   const failure = failed && (
     <div role="alert" className="mail-acts mail-said--bad">
       <span>{failed === 'list' ? W.loadFailed : W.earlierFailed}</span>
-      <Button variant="secondary" onClick={failed === 'list' ? load : loadMore} style={TALL}>{W.retry}</Button>
+      <Button variant="secondary" onClick={failed === 'list' ? load : loadMore}>{W.retry}</Button>
     </div>
   );
   if (!rows.length) {
@@ -99,7 +98,7 @@ export default function MailList({ folder, list, act, onOpen }) {
     return <p className="mail-quiet">{EMPTY_WORDS[/** @type {keyof typeof EMPTY_WORDS} */ (folder)]}</p>;
   }
   const verb = (/** @type {string} */ words, /** @type {string} */ state) => (
-    <Button key={state} variant="secondary" disabled={working} onClick={() => run(state)} style={TALL}>{words}</Button>
+    <Button key={state} variant="secondary" disabled={working} onClick={() => run(state)}>{words}</Button>
   );
   return (
     <div className="mail-list">
@@ -111,12 +110,12 @@ export default function MailList({ folder, list, act, onOpen }) {
           {W.selectAll}
         </label>
         {ticked.length > 0 && (asking ? (
-          <InPlaceQuestion tall {...deleteWords(ticked.length, conversations === ticked.length || (conversations > 0 && 'some'))} cancelLabel={W.cancel} confirmLabel={W.remove}
+          <InPlaceQuestion {...deleteWords(ticked.length, conversations === ticked.length || (conversations > 0 && 'some'))} cancelLabel={W.cancel} confirmLabel={W.remove}
             onCancel={() => setAsking(false)} onConfirm={() => run('deleted')} />
         ) : (
           <div className="mail-acts">
             {folder !== 'sent' && [verb(W.markRead, 'read'), verb(W.markUnread, 'unread'), folder === 'archive' ? verb(W.toInbox, 'inbox') : verb(W.toArchive, 'archived')]}
-            <Button id="mail-delete" variant="secondary" disabled={working} onClick={() => setAsking(true)} style={TALL}>{W.remove}</Button>
+            <Button id="mail-delete" variant="danger" disabled={working} onClick={() => setAsking(true)}>{W.remove}</Button>
           </div>
         ))}
         <Said said={bad ? { words: W.notChanged, bad: true } : null} />
@@ -128,7 +127,7 @@ export default function MailList({ folder, list, act, onOpen }) {
       </ul>
       {failed === 'more' && failure}
       {hasMore && (
-        <Button variant="secondary" disabled={busy || loadingMore} onClick={loadMore} style={{ alignSelf: 'center', ...TALL }}>{loadingMore ? W.loadingEarlier : W.earlier}</Button>
+        <Button variant="secondary" disabled={busy || loadingMore} onClick={loadMore} style={{ alignSelf: 'center' }}>{loadingMore ? W.loadingEarlier : W.earlier}</Button>
       )}
     </div>
   );

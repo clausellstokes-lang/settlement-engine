@@ -26,7 +26,7 @@ const AUTH = Object.freeze({
 });
 
 const FORMATS = Object.freeze({
-  pdf: 'PDF of a settlement', foundry: 'Foundry module', image: 'Image', campaign_pdf: 'PDF of a campaign', campaign_book: 'Book of a campaign', account_file: 'File of the account',
+  pdf: 'PDF of a settlement', foundry: 'Foundry module', image: 'Image', campaign_pdf: 'PDF of a campaign', campaign_book: 'Book of a campaign',
 });
 
 /** @type {Readonly<{ tools: Record<string, { name: string, acts: Record<string, string>, parts?: Record<string, string>, closed?: boolean, closedActs?: readonly string[] }>, actions: Record<string, { name: string, reasons: Record<string, string>, closed?: boolean }>, pages: Record<string, string>, speeds: Record<string, string>, surfaces: Record<string, string> }>} */
@@ -151,7 +151,7 @@ export const USAGE_CODES = Object.freeze({
     save_changes: { name: 'Save changes', reasons: { ...SEND, no_edit: 'No change was open', change_in_flight: 'Another save was running', saved_town_moved: 'Changed somewhere else', canon_locked: 'The settlement is canon', save_failed: 'Not saved' } },
     share: { name: 'Share', reasons: { ...SEND, faults_found: 'Faults in the settlement' } },
     export: { name: 'Export', reasons: FORMATS },
-    import: { name: 'Import', reasons: { ...SEND, gallery: 'From the Gallery', account_file: 'From a file', signed_out: 'Not signed in' } },
+    import: { name: 'Import', reasons: { ...SEND, gallery: 'From the Gallery', signed_out: 'Not signed in' } },
     sign_in: { name: 'Sign in', reasons: AUTH },
     sign_up: { name: 'Create account', reasons: AUTH },
     sign_out: { name: 'Sign out', reasons: AUTH },
@@ -161,7 +161,7 @@ export const USAGE_CODES = Object.freeze({
   pages: {
     generate: 'Forge', home: 'Home', settlements: 'Library', realm: 'Realm', map: 'Map', compendium: 'Compendium', about: 'About', about_what_this_is: 'What this is', about_guide: 'Guide',
     howto: 'How to use', workshop: 'Workshop', account: 'Account', admin: 'Admin panel', pricing: 'Pricing', gallery: 'Gallery', founders: 'The Founders’ Hall', first_hundred: 'The First Hundred',
-    roadmap: 'Roadmap', terms: 'Terms of service', privacy: 'Privacy policy', refunds: 'Refunds', feedback: 'Support', covenant: 'Covenant', bounty: 'Bounty', screen: 'DM Screen',
+    roadmap: 'Roadmap', terms: 'Terms of service', privacy: 'Privacy policy', refunds: 'Refunds', feedback: 'Support', search: 'Search', covenant: 'Covenant', bounty: 'Bounty', screen: 'DM Screen',
     compare: 'Compare', compare_chatgpt: 'Compare: ChatGPT', compare_worldographer: 'Compare: Worldographer', compare_kanka: 'Compare: Kanka', signin: 'Sign in', register: 'Create account',
     reset_password: 'Reset password', set_new_password: 'Set a new password', verify_email: 'Verify your email', confirm_email: 'Confirm your email', dossier_success: 'After buying a dossier',
     not_found: 'Page not found', other: 'Another page',

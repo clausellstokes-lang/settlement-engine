@@ -71,7 +71,7 @@ const standLevel = (a, b) => Math.round(Number(a.power)) === Math.round(Number(b
 const namedCouncil = (factions) => seatIsCouncil(factions.find((f) => f.isGoverning)?.faction);
 /** Does a council or an assembly govern? The seat's own way says it; where the record has none, the name of the governing row. @param {ReadonlyArray<{ faction: string, isGoverning?: boolean }>} factions @param {{ way?: unknown } | null} seat @returns {boolean} */
 const councilSits = (factions, seat) => (seat?.way ? seat.way === 'council' || seat.way === 'assembly' : namedCouncil(factions));
-/** The force's word where nobody armed stands (defenseFacts.js :: forceWordsOf): then no guard deals with anybody. */
+/** The force's word where nobody armed stands (defenseFacts.js :: forceWordsOf): then no guard deals with anybody, and nobody makes an arrest. */
 const NOBODY_ARMED = forceWordsOf(defenseFactsOf({ institutions: [] })).body;
 
 // BAR6-POWERS (LAW 10f-weight, the audit's C110252, the chair's 10/c): the nobles' card said "The merchant guilds now have more
@@ -125,7 +125,9 @@ const saysItsOwnWay = (f) => !!f.of && isPowerOfACrisis(String(bornNameOf(f.fact
  * veil's) hands the served rows. A caller that passes no rows (the power step's first call, every caller before 13G) gets
  * today's lines, unchanged: the gate is `seatBoughtOf` alone.
  * The grid's law marks a power, whose name says no council: there the seat's own `way` says whether one sits (`councilSits`).
- * @param {any[]} factions @param {{ body: string }} [force] @param {{ publicLegitimacy?: any, config?: any, factionRelationships?: unknown, way?: unknown } | null} [seat]
+ * `force` says who stands: where nobody armed does (`body` the fallback word) no sentence speaks of a guard or an arrest; where a caller says that
+ * nobody of the clergy does (`clergy` false) none says what the clergy do or say.
+ * @param {any[]} factions @param {{ body: string, clergy?: boolean, armed?: boolean }} [force] @param {{ publicLegitimacy?: any, config?: any, factionRelationships?: unknown, way?: unknown } | null} [seat]
  */
 export const annotateFactionStanding = (factions, force = { body: 'garrison' }, seat = null) => { // F1: `force` is `defenseFacts.js :: forceWordsOf`, the garrison's words by default
       var factionNames = factions.map(function (f) {
@@ -173,7 +175,8 @@ export const annotateFactionStanding = (factions, force = { body: 'garrison' }, 
         // 13G (the ninth chair's N97, 2026-11-23): AND where the record's own relation rows read bought (a hall bought through its
         // people, the agent rung of `hallCapture.js :: hallCaptureOf`; the rows' reading: `factionDynamics.js :: tieReadsBought`), handed by the settles after the coherence seam
         // (`seat.factionRelationships`: `rosterText.js`); the power step's first call hands none, its writes stand
-        seatBought = seatBoughtOf(factions) || tieReadsBought(seat?.factionRelationships); // BAR8-K-POWERS (13g)
+        seatBought = seatBoughtOf(factions) || tieReadsBought(seat?.factionRelationships), // BAR8-K-POWERS (13g)
+        armed = force.armed ?? force.body !== NOBODY_ARMED, clergy = force.clergy !== false;
       factions.forEach(function (faction, rank) {
         var power = faction.power,
           factionName = faction.faction,
@@ -262,7 +265,7 @@ export const annotateFactionStanding = (factions, force = { body: 'garrison' }, 
             var guardRival = factions.find(function (member) {
               return bornNameOf(member.faction).toLowerCase().includes('military') || bornNameOf(member.faction).toLowerCase().includes('guard');
             });
-            if (guardRival) {
+            if (guardRival && armed) {
               var thievesGuardNote =
                 rules && guardRival.power >= power - 10 ? '' : guardRival.power > power + 10
                   ? `The ${force.body} is far stronger. They survive by bribing the lower ranks and making it costly to arrest the wrong people.`
@@ -277,7 +280,7 @@ export const annotateFactionStanding = (factions, force = { body: 'garrison' }, 
             var thievesRival = factions.find(function (member) {
               return bornNameOf(member.faction).toLowerCase().includes('thieves');
             });
-            if (thievesRival) {
+            if (thievesRival && armed) {
               var guardThievesNote =
                 thievesRival.power > power + 10
                   ? 'The criminals are stronger than they are. They can only make arrests where it is safe to, and everyone knows it.'
@@ -358,7 +361,7 @@ export const annotateFactionStanding = (factions, force = { body: 'garrison' }, 
             });
             if (arcaneRival) {
               var religiousArcaneNote =
-                standLevel(arcaneRival, faction) || (arcaneRival.power > power ? rules : rulesHere(arcaneRival)) ? '' : arcaneRival.power > power
+                !clergy || standLevel(arcaneRival, faction) || (arcaneRival.power > power ? rules : rulesHere(arcaneRival)) ? '' : arcaneRival.power > power
                   ? arcaneAheadSaid(arcaneRival) + ' more say right now, and the clergy cannot accept it.'
                   : "The arcane orders are present but operate in the clergy's shadow. Questions of what is sanctioned magic and what is heresy remain deliberately unresolved.";
               if (religiousArcaneNote) standing = standing ? standing + ' ' + religiousArcaneNote : religiousArcaneNote;
@@ -370,14 +373,14 @@ export const annotateFactionStanding = (factions, force = { body: 'garrison' }, 
             });
             if (religiousRival) {
               var arcaneReligiousNote =
-                standLevel(religiousRival, faction) || (rules && religiousRival.power > power) ? '' : religiousRival.power > power
+                standLevel(religiousRival, faction) || ((rules || !clergy) && religiousRival.power > power) ? '' : religiousRival.power > power
                   ? 'The clergy have more say in public affairs, so the arcane orders work around them and never challenge them openly.'
                   : 'Ahead of the religious authorities in current influence, which they hold carefully: too much visible power invites accusations that they prefer to avoid.';
               if (arcaneReligiousNote) standing = standing ? standing + ' ' + arcaneReligiousNote : arcaneReligiousNote;
             }
           }
         }
-        if (hasReligious && hasThieves && nameLower.includes('religious')) {
+        if (hasReligious && hasThieves && clergy && nameLower.includes('religious')) {
           var thievesRivalForReligious = factions.find(function (member) {
             return bornNameOf(member.faction).toLowerCase().includes('thieves');
           });
@@ -393,7 +396,7 @@ export const annotateFactionStanding = (factions, force = { body: 'garrison' }, 
           var religiousRivalForGuard = factions.find(function (member) {
             return bornNameOf(member.faction).toLowerCase().includes('religious');
           });
-          if (religiousRivalForGuard && force.body !== NOBODY_ARMED && Math.abs(religiousRivalForGuard.power - power) < 10) {
+          if (religiousRivalForGuard && armed && clergy && Math.abs(religiousRivalForGuard.power - power) < 10) {
             var guardReligiousNote =
               `They and the religious authorities both keep people in line. The ${force.body} deals with bodies and the clergy with minds, and each wishes the other would keep quieter.`;
             standing = standing ? standing + ' ' + guardReligiousNote : guardReligiousNote;

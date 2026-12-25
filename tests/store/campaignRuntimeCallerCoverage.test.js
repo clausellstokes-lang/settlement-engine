@@ -45,7 +45,6 @@ const ACTION_DECLARATION_RE = new RegExp(
 
 const BACKGROUND_CALLERS = Object.freeze({
   'src/application/commands/adapters/partyImpactRecord.js': ['InterpretApplyPanel'],
-  'src/store/accountImportBody.js': ['AccountPage'],
   'src/store/aiSlice.js': ['GenerateWizard', 'SettlementsPanel'],
   'src/store/campaignMapSharePersist.js': ['WorldMap'],
   'src/store/canonEventCommandTransaction.js': ['GenerateWizard', 'SettlementsPanel'],

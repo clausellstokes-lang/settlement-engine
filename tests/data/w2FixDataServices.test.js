@@ -15,8 +15,8 @@ const row = (/** @type {string} */ inst, /** @type {string} */ svc) => ({ ...(/*
 describe('W2-FIX-DATA: a service line prints only where it is true', () => {
   for (const [inst, svc, falseUnderSiege] of [
     ['Access to external mill', 'Grain milling (a day away)', /carted to a mill outside/i],
-    ['Daily markets', 'Fresh produce', /available every morning/i],
-    ["Carriers' guild", 'Freight haulage', /^Organized road transport for goods between towns\. Reliable/],
+    ['Daily markets', 'Fresh produce', /eggs, every morning/i],
+    ["Carriers' guild", 'Freight haulage', /^Goods carried by road between towns/],
   ]) {
     it(`${inst} / ${svc}: under siege it says the roads are cut, and calm it is as written (c02, c22, c17)`, () => {
       const besieged = resolveServiceRow(row(inst, svc), facts(['under_siege']));
@@ -32,7 +32,7 @@ describe('W2-FIX-DATA: a service line prints only where it is true', () => {
     expect(row('Access to parish church', 'Last rites').desc).not.toMatch(/manages the graveyard/i);
   });
   it('the village reeve answers to no lord the village lacks (c12)', () => {
-    expect(row('Village reeve', 'Administrative oversight').desc).toMatch(/Allocate strips and common access/);
+    expect(row('Village reeve', 'Administrative oversight').desc).toMatch(/share out the strips and the commons/);
     // anchored: the same definition's desc is asserted present on the line above
     expect(row('Village reeve', 'Administrative oversight').desc).not.toMatch(/on behalf of the lord/i);
   });

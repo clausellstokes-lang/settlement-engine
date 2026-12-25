@@ -1,0 +1,252 @@
+/**
+ * search/SearchPage.jsx: /search, ONE SEARCH FOR THE WHOLE WEBSITE (the owner, 2026-12-25: "the search page opens up to a page
+ * where there is at the top a search bar. You type things in there it filters options in the whole website to help you find if you
+ * are looking for some things (minus what's specifically in a dossier)"). Linked from the footer of every page.
+ *
+ * The field stands at the top in the Compendium search's own look and label form (styles/compendiumPage.css), ready to type in.
+ * From the second letter on, what answers stands under it, group by group (lib/siteSearch/siteIndex.js). Before that the page lists
+ * the site's pages, each with one short line.
+ *
+ * WHAT IS TYPED STAYS HERE: no request holds it and nothing counts it. It is kept in the address after the # (lib/searchHash.js), so
+ * Back returns to the results and a reload keeps them, and no server sees it. The address is written once the typing rests, and
+ * at once when a result is opened; it is written straight to the history, so the rest of the page is not drawn again at each letter.
+ *
+ * KEYS: the arrows walk the results as links with the browser's own focus, up from the first returns to the field, Enter in the
+ * field opens the first, Escape empties the field. The number of results is spoken once the typing rests.
+ *
+ * Lazy route (AppViews.jsx): the index, the words and the stylesheets arrive with this chunk and never with the first paint.
+ */
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import '../../styles/siteGrammar.css';
+import '../../styles/siteWash.css';
+import '../../styles/wash/wash-terms.css';
+import '../../styles/compendiumPage.css';
+import '../../styles/searchPage.css';
+import { SEARCH_PAGE as W, fill } from '../../copy/searchPage.js';
+import { useEnsureSavedSettlementsLoaded } from '../../hooks/useOwnerScopedSaves.js';
+import { navigatePath } from '../../hooks/useRoute.js';
+import { viewToPath } from '../../lib/routes.js';
+import { hashOfWords, wordsInHash } from '../../lib/searchHash.js';
+import { accountParts, isAsked, makeSite, searchSite, sitePages } from '../../lib/siteSearch/siteIndex.js';
+import { cutAtFound } from '../../lib/siteSearch/siteMatch.js';
+import { useStore } from '../../store/index.js';
+import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
+import Button from '../primitives/Button.jsx';
+import IconButton from '../primitives/IconButton.jsx';
+
+/** How long the typing rests before the address is written and the number is spoken. */
+const REST = 500;
+
+const plainClick = (e) => !(e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey);
+
+/** Write the words to the address, with no new step back and no word to the router: the page is the same page. */
+function keepWords(words) {
+  const to = viewToPath('search') + hashOfWords(words);
+  if (window.location.pathname !== viewToPath('search') || window.location.hash === hashOfWords(words)) return;
+  try { window.history.replaceState(window.history.state, '', to); } catch { /* a browser that refuses many writes keeps the last */ }
+}
+
+/** A text with its found words marked. */
+function Found({ text, asked, inName = false }) {
+  return cutAtFound(text, asked, inName).map((c, i) => (c.found ? <mark key={i}>{c.text}</mark> : c.text));
+}
+
+/** One place, whole as one link: its name, where it stands, its line. */
+function Place({ place, line, asked, onOpen }) {
+  return (
+    <li>
+      <a
+        className="sp-place"
+        href={place.href}
+        onClick={(e) => { if (plainClick(e)) { e.preventDefault(); onOpen(place.href); } }}
+      >
+        <span className="sp-head">
+          <span className="sp-name">
+            {asked ? <Found text={place.name} asked={asked} inName /> : place.name}
+          </span>
+          {place.doors && <UnderDevelopmentMark doors={place.doors} />}
+          {place.where && <span className="sp-where">{place.where}</span>}
+        </span>
+        {line && <span className="sp-line">{asked ? <Found text={line} asked={asked} /> : line}</span>}
+      </a>
+    </li>
+  );
+}
+
+/** The site's pages, before a word is typed; drawn once, not again at the first letter. */
+const AllPages = memo(function AllPages({ signedIn, onOpen }) {
+  const pages = useMemo(() => sitePages().filter((p) => p.only !== 'signed-out' || !signedIn), [signedIn]);
+  const parts = useMemo(() => accountParts().map((p) => ({ ...p, where: '' })), []);
+  const list = (places) => (
+    <ul className="sp-roll sp-roll--two">
+      {places.map((p) => <Place key={p.href} place={p} line={p.lines[0]} onOpen={onOpen} />)}
+    </ul>
+  );
+  return (
+    <>
+      <section className="sp-group" aria-labelledby="sp-pages">
+        <h2 id="sp-pages">{W.groups.pages}</h2>
+        {list(pages)}
+      </section>
+      <section className="sp-group" aria-labelledby="sp-account">
+        <h2 id="sp-account">{W.account}</h2>
+        {list(parts)}
+      </section>
+    </>
+  );
+});
+
+export default function SearchPage() {
+  const user = useStore((s) => s.auth?.user);
+  const saves = useStore((s) => s.savedSettlements);
+  const signedIn = Boolean(user);
+  const unread = useEnsureSavedSettlementsLoaded(user?.id);
+  const site = useMemo(() => makeSite({ signedIn, saves }), [signedIn, saves]);
+
+  const [query, setQuery] = useState(() => wordsInHash());
+  const [opened, setOpened] = useState(/** @type {ReadonlyArray<string>} */ ([])); // the groups whose "Show all" was pressed
+  const [spoken, setSpoken] = useState('');
+  const field = useRef(/** @type {HTMLInputElement | null} */ (null));
+  const results = useRef(/** @type {HTMLDivElement | null} */ (null));
+  const held = useRef(query); // the words the address held when this page last read or wrote it
+
+  const groups = useMemo(() => searchSite(site, query), [site, query]);
+  const asked = isAsked(query);
+  const count = groups.reduce((n, g) => n + g.hits.length, 0);
+  const words = query.trim();
+
+  const type = (next) => { setQuery(next); setOpened([]); };
+
+  // Ready to type in on arrival.
+  useEffect(() => { field.current?.focus({ preventScroll: true }); }, []);
+
+  // Once the typing rests: the address keeps the words, and the number is spoken.
+  useEffect(() => {
+    const id = setTimeout(() => {
+      keepWords(words);
+      held.current = words;
+      setSpoken(!asked ? '' : count === 0 ? W.spokenNone : count === 1 ? W.spokenOne : fill(W.spokenMany, { count }));
+    }, REST);
+    return () => clearTimeout(id);
+  }, [words, asked, count]);
+
+  // The address moved on its own (the footer's link pressed here, a step back on this page, an address typed): the field follows it.
+  // A word to the router that moved nothing here leaves the field as it is, for the last letters may not be in the address yet.
+  useEffect(() => {
+    const follow = () => {
+      if (window.location.pathname !== viewToPath('search')) return;
+      const now = wordsInHash();
+      if (now === held.current) return;
+      held.current = now;
+      setQuery(now);
+      setOpened([]);
+    };
+    const heard = ['hashchange', 'popstate', 'sf:navigate'];
+    for (const name of heard) window.addEventListener(name, follow);
+    return () => { for (const name of heard) window.removeEventListener(name, follow); };
+  }, []);
+
+  // The words the field holds now are kept first, so that Back finds them.
+  const open = useCallback((href) => { keepWords((field.current?.value ?? '').trim()); navigatePath(href); }, []);
+  const links = () => [.../** @type {NodeListOf<HTMLElement>} */ (results.current?.querySelectorAll('a.sp-place, a.sp-more') ?? [])];
+  const empty = () => { type(''); field.current?.focus(); };
+
+  const onKeyDown = (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.nativeEvent.isComposing) return;
+    if (e.key === 'Escape') {
+      if (query) { e.preventDefault(); empty(); }
+      return;
+    }
+    const inField = e.target === field.current;
+    if (inField && e.key === 'Enter') {
+      const first = groups[0]?.hits[0];
+      if (first) { e.preventDefault(); open(first.place.href); }
+      return;
+    }
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    const all = links();
+    const at = all.indexOf(/** @type {HTMLElement} */ (document.activeElement));
+    if (!all.length || (!inField && at === -1) || (inField && e.key === 'ArrowUp')) return;
+    e.preventDefault();
+    const to = at + (e.key === 'ArrowDown' ? 1 : -1);
+    if (to < 0) field.current?.focus();
+    else all[Math.min(to, all.length - 1)].focus();
+  };
+
+  return (
+    <div className="sg">
+      {/* The keys are heard from the field and from the results alike: every place they act on is a field, a link or a button of its own. */}
+      {/* eslint-disable-next-line jsx-a11y/no-static-element-interactions */}
+      <div className="sg-sheet sp" onKeyDown={onKeyDown}>
+        <div className="sg-head">
+          <h1>{W.title}</h1>
+        </div>
+        <div role="search">
+          <span id="sp-label" className="sg-label cx-field-label">{W.label}</span>
+          <div className="cx-hubsearch cx-field">
+            <input
+              ref={field}
+              id="sp-field"
+              type="text"
+              className="cx-search"
+              aria-labelledby="sp-label"
+              aria-controls="sp-results"
+              placeholder={W.temporary}
+              value={query}
+              onChange={(e) => type(e.target.value)}
+              autoComplete="off"
+              autoCorrect="off"
+              autoCapitalize="none"
+              spellCheck={false}
+              enterKeyHint="search"
+            />
+            {query && (
+              <span className="cx-clear">
+                <IconButton glyph="×" label={W.clear} tone="ghost" size="sm" onClick={empty} />
+              </span>
+            )}
+          </div>
+          <div role="status" className="sr-only">{spoken}</div>
+        </div>
+
+        <div id="sp-results" ref={results}>
+          {!asked && <AllPages signedIn={signedIn} onOpen={open} />}
+          {asked && groups.map((g) => {
+            const whole = opened.includes(g.id) || g.first >= g.hits.length;
+            return (
+              <section key={g.id} className="sp-group" aria-labelledby={`sp-${g.id}`}>
+                <h2 id={`sp-${g.id}`}>{W.groups[g.id]}</h2>
+                <ul className="sp-roll">
+                  {(whole ? g.hits : g.hits.slice(0, g.first)).map((h) => (
+                    <Place key={h.place.href} place={h.place} line={h.line} asked={h.asked} onOpen={open} />
+                  ))}
+                </ul>
+                {!whole && (
+                  <Button variant="ghost" size="sm" className="sp-all" style={{ paddingLeft: 0 }} aria-label={`${fill(W.showAll, { count: g.hits.length })}: ${W.groups[g.id]}`}
+                    onClick={() => setOpened((was) => [...was, g.id])}>
+                    {fill(W.showAll, { count: g.hits.length })}
+                  </Button>
+                )}
+              </section>
+            );
+          })}
+          {asked && groups.length === 0 && (
+            <p className="sp-none">
+              {fill(W.none, { words })}{' '}
+              <a className="sp-more" href={viewToPath('feedback')} onClick={(e) => { if (plainClick(e)) { e.preventDefault(); open(viewToPath('feedback')); } }}>{W.support}</a>
+            </p>
+          )}
+          {asked && unread && <p className="sp-none">{W.unread}</p>}
+          {asked && (
+            <p className="sp-gallery">
+              <a className="sp-more" href={viewToPath('gallery') + hashOfWords(words)}
+                onClick={(e) => { if (plainClick(e)) { e.preventDefault(); open(viewToPath('gallery') + hashOfWords(words)); } }}>
+                {fill(W.gallery, { words })}
+              </a>
+            </p>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

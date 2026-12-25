@@ -1,11 +1,27 @@
-import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react'; import { usedTool } from '../../lib/usage.js';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'; import { usedTool } from '../../lib/usage.js';
 import Button from '../primitives/Button.jsx';
 import { hashAt, hashNamesOf, foundIn, wordsOf } from './hashNames.js';
+import { foundKey } from '../townPages/nameTold.js';
 import { TOWN_PAGE_WORDS as W } from '../../copy/townPages.js';
 
 /** A name drawn as a page draws an option: its words wrap and stand at the left. */
 const AS_ROW = Object.freeze({ whiteSpace: 'normal', textAlign: 'left', justifyContent: 'flex-start', height: 'auto', lineHeight: 1.4 });
 const LIST = 'ek-found';
+
+const POINTED = Object.freeze({ pointerType: 'mouse' });
+/**
+ * One found name. The mouse over it, or an arrow at it, tells of it under the list (townPages/useTeller.js), as the names of the "Change" pages do; a tap,
+ * which also takes it, leaves what it told until the next tap.
+ * @param {{ found: Found & { at: number }, on: boolean, onPick: () => void, says: ReturnType<typeof import('../townPages/useTeller.js').useTeller>['says'] | null }} props
+ */
+function FoundName({ found, on, onPick, says }) {
+  const key = foundKey(found);
+  useEffect(() => { if (on) says?.enter(POINTED, key); return () => says?.leave(POINTED, key); }, [on, says, key]);
+  return (
+    <Button id={`${LIST}-${found.at}`} role="option" aria-selected={on} tabIndex={-1} variant="secondary" size="sm" style={AS_ROW} data-ek-name={found.name} data-town-choice={says ? key : undefined}
+      onPointerEnter={(e) => says?.enter(e, key)} onPointerLeave={(e) => says?.leave(e, key)} onMouseDown={(e) => e.preventDefault()} onClick={() => { says?.press(key); onPick(); }}>{found.name}</Button>
+  );
+}
 
 /**
  * editKit/useHashNames.jsx: A NAME FOUND WHILE ONE WRITES (the owner's words of 2026-12-22, about 13:56 and 14:20 UTC). In any field of words of a page
@@ -22,9 +38,9 @@ const LIST = 'ek-found';
  * @typedef {import('./hashNames.js').Found} Found
  * @typedef {{ owner: string, query: string, at: number, place: string, length: number, before: string, names: ReadonlyArray<Found>|null, own?: boolean }} Open
  *   `at`: the name an arrow points at, -1 before one does
- * @param {any} record
+ * @param {any} record @param {ReturnType<typeof import('../townPages/useTeller.js').useTeller> | null} [teller] the page's one teller: what the mouse is on is told
  */
-export function useHashNames(record) {
+export function useHashNames(record, teller = null) {
   const [open, setOpen] = useState(/** @type {Open|null} */ (null));
   const shut = useRef(''); // the "#" whose list was put away
   const put = useRef(/** @type {(found: Found, words: string, length: number) => void} */ (() => {}));
@@ -115,10 +131,7 @@ export function useHashNames(record) {
           {got.groups.map((g) => (
             <div key={g.label || 'names'} role="group" aria-label={g.label || head} className="ek-found__group">
               {g.label && !only && <h4 className="ek-page__lead">{g.label}</h4>}
-              {g.members.map((n) => (
-                <Button key={n.key ?? n.name} id={`${LIST}-${n.at}`} role="option" aria-selected={n.at === open.at} tabIndex={-1} variant="secondary" size="sm" style={AS_ROW}
-                  data-ek-name={n.name} onMouseDown={(e) => e.preventDefault()} onClick={() => pick(n)}>{n.name}</Button>
-              ))}
+              {g.members.map((n) => <FoundName key={n.key ?? n.name} found={n} on={n.at === open.at} onPick={() => pick(n)} says={teller?.says ?? null} />)}
             </div>
           ))}
         </div>
