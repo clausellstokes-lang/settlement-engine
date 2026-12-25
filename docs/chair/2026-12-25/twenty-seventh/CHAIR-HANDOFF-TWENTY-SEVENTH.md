@@ -228,3 +228,36 @@
    - A saved settlement keeps its own edge; everything starts in the look of the reader's device.
 
 10. NEXT: PICK-UP-HERE.md, "In this order".
+
+## AD-8 (23:25 UTC, 2026-12-25). The seal is the logo everywhere and the motto stands under it; the dark look goes by the clock; the look, the edges, the seal and the front page stand in one lane
+
+1. THE JOIN stands at be706a27f1. In since AD-7: `reports` (4a5c6055c5), `last-small` (55dbfc9a58), `slips-place` (6051b62eac), `r1-wealth` (1bb1b79ff2), `r1-ties` (70c2f3097c),
+   `slips-economy` (7b458bf4e2), `browser-cases` (e55ba8c878). Types, strict types, lint, build, the start of the built site, the spies' fence and the coherence tests are green there.
+
+2. THE FRONT LANE, `lane/front-2026-12-25` at 42355b5c83, is the chair's and holds four things in one, on top of the join's head of today: the dark look (864e75ce7a), the edges
+   (0b23f9172f), the seal (bbba2c0d86) and the front page's trim (4182496b75). THE JOIN takes this ONE lane last of all, in place of the three. What clashed: `src/styles/siteLate.css`
+   (the black box keeps its ink blot, in the colour that stays dark by night), `src/components/home/LandingBelowFold.jsx`, `src/components/map/WorldMapOverlays.jsx` and
+   `src/components/OutputContainer.jsx` (first lines alone, both sides stay).
+
+3. THE DARK LOOK GOES BY THE CLOCK, the owner's order of 21:34: "Automatic" is dark from 8 in the evening to 7 in the morning by the reader's own clock; "Light", "Dark" and "Automatic"
+   stand under Account and nowhere else. public/look.js decides before the first paint; a browser driven by a test is always light unless the test says otherwise.
+
+4. THE LOGO AND THE MOTTO, the owner's orders of 21:52, 22:05, 22:24 and 22:26. The logo is the wax seal of the forging scene with its spilled wax; the motto is "Living settlements for
+   game masters". One master picture, `public/brand/seal-hot-wax.png`, and one script, scripts/derive-brand-marks.mjs, make every mark: the icons, the seal in the arrow's plate, the seal
+   of the printed dossier, the one in the footer. About and the foot of the printed cover show the seal over the motto. The footer keeps the copyright line alone. The older drawn sign is
+   gone. The guide's chapter "The logo and the motto" says it.
+
+5. THE FRONT PAGE, from the owner's question of 21:50 whether the site looks cheap. Cured: four buttons whose outline ended in a straight cut (src/lib/blotRecipe.js :: PASSED names the
+   numbers that are passed over; the blot of a button follows its words, so the ends are measured once more on the finished site); the black box over the example settlement is an ink blot;
+   two labels stood in the typewriter face; a gap before a full stop. One of the twelve dark edges had a step in it and is replaced by a new one, measured into the record
+   (scripts/edge-turns.record.json).
+
+6. ROUND 2 of the owner's standing order: fifteen builders, nearly all of its kinds and those of round 1 cured on their lanes. Read a second time and sent back with small cures at 23:01 and
+   23:22: `conflict-people`, `r1-ties`, `slips-defence`.
+
+7. WAITS ON THE OWNER: the picture that stands beside a link to the site (a draft is with them; on the site only at their yes); one of the two compasses on the front page's painting
+   (painted out only at their yes).
+
+8. NOTED FOR THE LEGAL READING: neither the terms nor the privacy page names a lowest age. It is the owner's to decide.
+
+9. NEXT: PICK-UP-HERE.md, "In this order".
