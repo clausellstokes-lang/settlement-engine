@@ -27,7 +27,7 @@
  *     cleric. Nobody the page voiced without a crisis is lost to a tie: those two keep their places;
  *   - food, defence, and safety as the Overview says it;
  *   - the hooks of what presses first (the crises', each tension's, the people's), then the highest of the rest, eight in all.
- * ⛔ IT FAILS CLOSED: any other audience, or none, is given the page as it was before, and reads no tie, no house and no
+ * ⛔ IT FAILS CLOSED: any other audience, or none, or a copy a veil hides a part of (`galleryVeil.js`), is given the page as it was before, and reads no tie, no house and no
  * line on the seat's capture (the rule of `display/safetyShown.js`).
  *
  * ⛔ NOTHING IS INVENTED. Every string is a record value, a TONIGHT_COPY label or a crisis's official
@@ -52,7 +52,7 @@ export { CAST_WANTS, castWantFactsOf, castWantOf };
 import { firstRankMembershipOf, powerOrderOf } from '../people/membership.js';
 import { keeperFormOf, seatKeeperOf } from '../people/seatKeeper.js';
 import { crisisInSentence, housePrintedOf, reasonOf, sidePeopleOf, tensionsShownOf, tiedPeopleOf } from './tonightPressing.js';
-import { tensionNameOf } from '../display/historyKindNames.js'; import { safetyShownOf } from '../display/safetyShown.js';
+import { tensionNameOf } from '../display/historyKindNames.js'; import { safetyShownOf } from '../display/safetyShown.js'; import { veilGroupingsOf } from '../display/galleryVeil.js';
 
 /**
  * THE ONE COPY CONSTANT for the sheet, on every surface that prints it.
@@ -246,7 +246,7 @@ const PRESSING_COUNT = 8;
 export function composeTonightSheet(settlement, options = {}) {
   const source = settlement && typeof settlement === 'object' ? settlement : {};
   const crisis = crisisOf(source);
-  if (options?.audience === 'owner') return pressingSheetOf(source, crisis);
+  if (options?.audience === 'owner' && !veilGroupingsOf(settlement).length) return pressingSheetOf(source, crisis); // every line of a veiled copy is a reader's
   return {
     crisis,
     tensions: [],

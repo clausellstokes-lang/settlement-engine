@@ -1,0 +1,194 @@
+/**
+ * "TONIGHT" CARRIES WHAT PRESSES, WHOLE, WITH ITS PEOPLE (the chair's order of 2026-12-25; tonightPressing.js, tonightSheet.js).
+ * T1 the tensions, T2 the people and their reasons, T3 safety, T4 the hooks, T5 who may read it. A record built by hand holds
+ * each rule alone; two dozen births of the forge, all six sizes, a third of them in crisis, hold them together.
+ */
+import { beforeAll, describe, expect, test } from 'vitest';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { foldSeat } from '../../src/domain/openSettlement.js';
+import { printRecordOf } from '../../src/domain/display/printRecord.js';
+import { markVeiled } from '../../src/domain/display/galleryVeil.js';
+import { safetyShownOf } from '../../src/domain/display/safetyShown.js';
+import { collectPlotHooks } from '../../src/domain/dossier/plotHooks.js';
+import { CRISIS_ROLES } from '../../src/domain/crisis/crisisCast.js';
+import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
+import { STRESS_TYPE_MAP } from '../../src/data/stressTypes.js';
+import { composeTonightSheet, hookGroupsOf, moreLinesOf, personTagOf, reasonLineOf, secretLeadOf, TONIGHT_COPY, urgentOf } from '../../src/domain/summary/tonightSheet.js';
+import { crisisInSentence, namedIn, reasonOf, tensionInSentence, TONIGHT_REASONS } from '../../src/domain/summary/tonightPressing.js';
+
+const OWNER = { audience: 'owner' };
+const member = (power, rank = 1) => [{ power, rank }];
+const person = (id, name, more = {}) => ({ id, name, role: 'Clerk', power: 5, category: 'economy', goal: { short: `Mend the roof of house ${id}` }, secret: null, plotHooks: [], memberships: [], ...more });
+/** A town with a crime wave: a Military, a Merchants' seat, no criminal power on the roster. */
+const town = (npcs, more = {}) => ({
+  name: 'Emberhold', tier: 'town', population: 2400, npcs,
+  powerStructure: { factions: [{ faction: 'Merchants', category: 'economy', isGoverning: true, power: 9 }, { faction: 'Military', category: 'military', power: 7 }] },
+  history: { currentTensions: [{ type: 'crime_wave', description: 'Crime is rising.', factions: ['Military', 'Those who would take the law into their own hands', 'the criminal network'], plotHooks: ['A door was found open.'] }] },
+  economicState: { safetyProfile: { safetyLabel: 'Unsafe' } }, pressureSentence: 'The hall has met twice', ...more,
+});
+const names = (sheet) => sheet.people.map((p) => p.name);
+const reasonFor = (sheet, name) => sheet.people.find((p) => p.name === name)?.reason;
+
+describe('T1: what is urgent', () => {
+  test('every tension with its sides, then the pressure sentence', () => {
+    const { crisis, urgent } = urgentOf(composeTonightSheet(town([]), OWNER));
+    expect(crisis).toBeNull();
+    expect(urgent.head).toBe(TONIGHT_COPY.urgent);
+    expect(urgent.tensions).toEqual([{ name: 'Crime wave', text: 'Crime is rising.', sides: ['Military', 'Those who would take the law into their own hands', 'the criminal network'] }]);
+    expect(urgent.line).toBe('The hall has met twice.');
+  });
+
+  test('beside a crisis: the crisis under its own heading, then the tensions and the pressure', () => {
+    const { crisis, urgent } = urgentOf(composeTonightSheet(town([], { stress: { type: 'famine', label: 'Famine' } }), OWNER));
+    expect(crisis.head).toBe(TONIGHT_COPY.crisis);
+    expect(crisis.line).toContain('Famine');
+    expect([urgent.tensions.length, urgent.line]).toEqual([1, 'The hall has met twice.']);
+  });
+
+  test('a calm settlement with no tension reads as today: the pressure sentence alone under the same heading', () => {
+    const calm = town([], { history: { currentTensions: [] } });
+    const today = urgentOf(composeTonightSheet(calm));
+    expect(urgentOf(composeTonightSheet(calm, OWNER))).toEqual(today);
+    expect(today).toEqual({ crisis: null, urgent: { head: 'What is urgent', tensions: [], line: 'The hall has met twice.' } });
+  });
+});
+
+describe('T2: the people of what presses', () => {
+  const captain = person('c', 'Five Movement', { role: 'Watch captain', goal: { short: 'Get enough on Ten Lizard to hold them' }, structuralPosition: null });
+  const boss = person('b', 'Ten Lizard', { role: 'Gang boss', category: 'criminal', power: 6 });
+  const commander = person('m', 'Thirteen Reed', { role: 'Garrison commander', category: 'military', memberships: member('Military') });
+
+  test('the first person of the power a side names; the criminal network is the criminals; a crowd names nobody', () => {
+    const sheet = composeTonightSheet(town([captain, person('m2', 'Two Rain', { memberships: member('Military', 2), power: 8 }), boss, commander]), OWNER);
+    expect(reasonFor(sheet, 'Thirteen Reed')).toBe('Leads the Military, one side of the crime wave.');
+    expect(reasonFor(sheet, 'Ten Lizard')).toBe('Stands with the criminal network, one side of the crime wave.');
+    expect(names(sheet).slice(0, 2)).toEqual(['Thirteen Reed', 'Ten Lizard']);
+    expect(names(sheet), 'the second of the Military is no first person and has no tie').not.toContain('Two Rain');
+  });
+
+  test('a tie in so many words brings a person: a want, a want in life, a secret, a tie, a hook', () => {
+    const s = town([commander, boss, captain,
+      person('l', 'Six Dog', { goal: { short: 'Mend a wall', long: 'Rise past Thirteen Reed one day' } }),
+      person('s', 'One Rain', { secret: { what: 'takes coin from Ten Lizard' } }),
+      person('t', 'Four Wind'), person('h', 'Seven Deer', { plotHooks: ['A letter for Ten Lizard came to the wrong door.'] }), person('x', 'Nine Grass'),
+    ], { relationships: [{ from: 't', to: 'b', type: 'debt', description: 'Four Wind owes Ten Lizard for a roof.' }] });
+    const sheet = composeTonightSheet(s, OWNER);
+    expect(Object.fromEntries(sheet.people.map((p) => [p.name, p.reason]))).toMatchObject({
+      'Five Movement': 'What they want concerns Ten Lizard.', 'Six Dog': 'What they want concerns Thirteen Reed.',
+      'One Rain': 'Their secret concerns Ten Lizard.', 'Four Wind': 'Has a tie to Ten Lizard.', 'Seven Deer': 'Their plot hook concerns Ten Lizard.',
+    });
+    expect(names(sheet), 'no tie, no person').not.toContain('Nine Grass');
+    const of = (name) => sheet.people.find((p) => p.name === name);
+    expect(of('Five Movement').line).toBe('get enough on Ten Lizard to hold them.');
+    expect(moreLinesOf(of('Six Dog'))).toEqual([{ label: 'Wants in life:', text: 'Rise past Thirteen Reed one day.' }]);
+    expect(moreLinesOf(of('One Rain'))).toEqual([{ label: 'Secret:', text: 'Takes coin from Ten Lizard.' }]);
+    expect(reasonLineOf(of('Four Wind'))).toBe('Has a tie to Ten Lizard. Four Wind owes Ten Lizard for a roof.');
+    expect(moreLinesOf(of('Seven Deer'))).toEqual([{ label: 'Plot hook:', text: 'A letter for Ten Lizard came to the wrong door.' }]);
+  });
+
+  test('a name is matched whole, in its own letters, and never inside a longer name', () => {
+    const power = { kind: 'power', forms: ['Merchants'], said: 'the Merchants' };
+    expect(namedIn('Win one ally of the Merchants over', power, [])).toBe('Merchants');
+    expect(namedIn('Pay what the merchants ask', power, [])).toBe('');
+    const reed = { kind: 'person', forms: ['Reed'], said: 'Reed' };
+    expect(namedIn('Outlast Thirteen Reed', reed, ['Thirteen Reed', 'Reed'])).toBe('');
+    expect(namedIn('Reeds by the river', reed, [])).toBe('');
+    expect(namedIn("Pay O'Hart\u2019s debt", { kind: 'person', forms: ["O'Hart"], said: '' }, [])).toBe("O'Hart");
+  });
+
+  test('up to eight, each once, and the holder of the seat and the senior cleric keep their places', () => {
+    const many = Array.from({ length: 12 }, (_, i) => person(`p${i}`, `Person ${'ABCDEFGHIJKL'[i]}`, { goal: { short: 'Settle a debt with Ten Lizard' } }));
+    const seat = person('r', 'Eleven Flower', { role: 'Mayor', power: 9, memberships: member('Merchants'), isRuler: true });
+    const cleric = person('f', 'Two Monkey', { role: 'Priest', category: 'religious' });
+    const sheet = composeTonightSheet(town([...many, commander, boss, seat, cleric], { stress: null }), OWNER);
+    expect(sheet.people).toHaveLength(8);
+    expect(new Set(names(sheet)).size).toBe(8);
+    expect(reasonFor(sheet, 'Two Monkey')).toBe('Is the senior cleric.');
+  });
+
+  test('every role a crisis casts has its sentence, and no sentence is left with a gap', () => {
+    for (const role of CRISIS_ROLES) expect(TONIGHT_REASONS[role], role).toBeTruthy();
+    for (const kind of Object.keys(TONIGHT_REASONS)) expect(reasonOf(kind, { x: 'Ten Lizard', it: 'the famine' })).toMatch(/^[A-Z][^{}]*\.$/);
+    expect([crisisInSentence('under_siege'), crisisInSentence('no_such'), tensionInSentence('crime_wave'), tensionInSentence('heresy_trial'), tensionInSentence('no_such')])
+      .toEqual(['the siege', 'the crisis', 'the crime wave', 'the quarrel over heresy', 'the tension']);
+  });
+
+  test('a secret says it is one, and the line under a name is the office, the house and the seat', () => {
+    expect(secretLeadOf({ why: 'secret', says: 'secret', reason: 'Keeps a secret of the siege.' })).toBe('Secret:');
+    expect(personTagOf({ role: 'First Magnate', house: 'Trading hall', seated: true, why: 'side', reason: 'x' })).toBe('First Magnate · Trading hall · Holds the seat');
+    expect(personTagOf({ role: 'First Magnate', why: 'seat' }), 'a reader\'s sheet as it was').toBe('First Magnate · Holds the seat');
+  });
+});
+
+describe('T4: the hooks', () => {
+  test('those of what presses first, each under its source; none that already stands with a person; eight at most', () => {
+    const hook = 'A letter for Ten Lizard came to the wrong door.';
+    const s = town([person('b', 'Ten Lizard', { category: 'criminal', plotHooks: ['Two of their people have asked to leave.'], power: 2 }), person('h', 'Seven Deer', { plotHooks: [hook] }),
+      ...Array.from({ length: 9 }, (_, i) => person(`o${i}`, `Other ${'ABCDEFGHI'[i]}`, { power: 10, plotHooks: [`Hook number ${i + 1} of the rest.`] }))]);
+    const { hooks } = composeTonightSheet(s, OWNER);
+    expect(hooks).toHaveLength(8);
+    expect(hooks.slice(0, 2).map((h) => h.source)).toEqual(['Crime wave', 'Ten Lizard']);
+    expect(hooks.map((h) => h.text)).not.toContain(hook);
+    expect(new Set(hooks.map((h) => h.text)).size).toBe(8);
+    expect(hookGroupsOf([{ source: 'A', text: '1' }, { source: 'A', text: '2' }, { source: 'B', text: '3' }])).toEqual([{ source: 'A', texts: ['1', '2'] }, { source: 'B', texts: ['3'] }]);
+  });
+});
+
+describe('the forge\'s own settlements, and who may read the page', () => {
+  const TIERS = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
+  const KINDS = Object.keys(STRESS_TYPE_MAP);
+  const ROWS = [];
+  beforeAll(() => {
+    for (let i = 0; i < 24; i += 1) {
+      const st = i % 3 === 0 ? [KINDS[(i / 3) % KINDS.length], ...(i % 2 ? [KINDS[(i + 5) % KINDS.length]] : [])] : [];
+      const born = generateSettlementPipeline({ ...DEFAULT_CONFIG, settType: TIERS[i % 6], ...(st.length ? { stressTypes: st, selectedStresses: st, selectedStressesRandom: false } : {}) }, null, { seed: `tonight-press-${i}`, customContent: {} });
+      ROWS.push(printRecordOf(foldSeat(born), OWNER));
+    }
+  }, 120000);
+
+  test('T1, T2, T3, T4 hold together: every tension, nobody twice, a reason each, safety, eight and no more', () => {
+    let tensions = 0; let people = 0;
+    for (const s of ROWS) {
+      const sheet = composeTonightSheet(s, OWNER);
+      expect(sheet.tensions.map((t) => t.sides.length)).toEqual((s.history.currentTensions || []).map((t) => t.factions.length));
+      tensions += sheet.tensions.length; people += sheet.people.length;
+      expect(new Set(names(sheet)).size).toBe(sheet.people.length);
+      expect(Math.max(sheet.people.length, sheet.hooks.length)).toBeLessThanOrEqual(8);
+      expect(sheet.people.every((p) => p.reason && !/[{}]|undefined/.test(p.reason) && p.sourcePath)).toBe(true);
+      const safety = safetyShownOf(s, 'owner');
+      expect(sheet.facts.map((f) => f.id)).toEqual(['food', 'defence', 'safety']);
+      expect(sheet.facts[2].text).toBe(safety.qualifier || `${safety.band}.`);
+      const record = new Set(collectPlotHooks(s).map((h) => h.text.replace(/[.!?]$/, '').toLowerCase()));
+      expect(sheet.hooks.length).toBeGreaterThan(0);
+      if (s.tier !== 'thorp') expect(sheet.hooks.every((h) => record.has(h.text.replace(/[.!?]$/, '').toLowerCase()))).toBe(true);
+    }
+    expect(tensions).toBeGreaterThan(24);
+    expect(people).toBeGreaterThan(72);
+  });
+
+  test('nobody the page of a calm settlement voiced is lost', () => {
+    let calm = 0;
+    for (const s of ROWS.filter((r) => ![r.stress].flat().filter(Boolean).length)) {
+      calm += 1;
+      const now = names(composeTonightSheet(s, OWNER));
+      for (const name of names(composeTonightSheet(s))) expect(now).toContain(name);
+    }
+    expect(calm).toBeGreaterThan(5);
+  });
+
+  test('T5: any audience but the owner\'s, or none, or a veiled copy, is given the page as it was, with none of the new lines', () => {
+    for (const s of ROWS) {
+      const reader = composeTonightSheet(s);
+      expect(reader.tensions).toEqual([]);
+      expect(reader.pressure).toBe('');
+      expect(reader.people.length).toBeLessThanOrEqual(3);
+      expect(reader.hooks.length).toBeLessThanOrEqual(3);
+      expect(reader.facts.map((f) => f.id)).toEqual(['food', 'defence']);
+      for (const p of reader.people) expect(Object.keys(p).filter((k) => ['reason', 'house', 'seated', 'tie', 'life', 'secret', 'hook'].includes(k))).toEqual([]);
+      for (const audience of ['reader', 'players', 'Owner', true, null]) expect(composeTonightSheet(s, { audience })).toEqual(reader);
+      const veiled = { ...s };
+      markVeiled(veiled, ['block:defense.criminalStructure']);
+      expect(composeTonightSheet(veiled, OWNER)).toEqual(reader);
+    }
+  });
+});
