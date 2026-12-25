@@ -24,6 +24,7 @@ import '../../styles/wash/wash-terms.css';
 import '../../styles/compendiumPage.css';
 import '../../styles/searchPage.css';
 import { RELATED_WORD, SEARCH_PAGE as W, fill } from '../../copy/searchPage.js';
+import { useAccountKeysShown } from '../account/useAccountSurveyorGate.js';
 import { useEnsureSavedSettlementsLoaded } from '../../hooks/useOwnerScopedSaves.js';
 import { navigatePath } from '../../hooks/useRoute.js';
 import { useSearchIdeas } from '../../hooks/useSearchIdeas.js';
@@ -39,7 +40,13 @@ import IconButton from '../primitives/IconButton.jsx';
 /** How long the typing rests before the address is written and the number is spoken. */
 const REST = 500;
 
-const plainClick = (e) => !(e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey);
+const plainPress = (e) => !(e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey);
+const plainClick = (e) => !e.defaultPrevented && plainPress(e);
+
+/** When the reader last stepped back or forward. Heard from this page's first visit on: there is no step back to it before that. */
+let stepped = -Infinity;
+if (typeof window !== 'undefined') window.addEventListener('popstate', () => { stepped = performance.now(); });
+const steppedBack = () => performance.now() - stepped < 1000;
 
 /** Write the words to the address, with no new step back and no word to the router: the page is the same page. */
 function keepWords(words) {
@@ -76,11 +83,11 @@ function Place({ place, line, asked, onOpen }) {
 }
 
 /** The site's pages, before a word is typed; drawn once, not again at the first letter. */
-const AllPages = memo(function AllPages({ signedIn, onOpen }) {
+const AllPages = memo(function AllPages({ signedIn, keysShown, onOpen }) {
   const pages = useMemo(() => sitePages().filter((p) => p.only !== 'signed-out' || !signedIn), [signedIn]);
-  const parts = useMemo(() => accountParts().map((p) => ({ ...p, where: '' })), []);
+  const parts = useMemo(() => accountParts(keysShown).map((p) => ({ ...p, where: '' })), [keysShown]);
   const list = (places) => (
-    <ul className="sp-roll sp-roll--two">
+    <ul className="sp-roll">
       {places.map((p) => <Place key={p.href} place={p} line={p.lines[0]} onOpen={onOpen} />)}
     </ul>
   );
@@ -103,7 +110,8 @@ export default function SearchPage() {
   const saves = useStore((s) => s.savedSettlements);
   const signedIn = Boolean(user);
   const unread = useEnsureSavedSettlementsLoaded(user?.id);
-  const site = useMemo(() => makeSite({ signedIn, saves }), [signedIn, saves]);
+  const keysShown = useAccountKeysShown(); // the Account's own answer, so that a part it does not draw is not found
+  const site = useMemo(() => makeSite({ signedIn, saves, keysShown }), [signedIn, saves, keysShown]);
 
   const [query, setQuery] = useState(() => wordsInHash());
   const [opened, setOpened] = useState(/** @type {ReadonlyArray<string>} */ ([])); // the groups whose "Show all" was pressed
@@ -121,8 +129,17 @@ export default function SearchPage() {
 
   const type = (next) => { setQuery(next); setOpened([]); };
 
-  // Ready to type in on arrival.
-  useEffect(() => { field.current?.focus({ preventScroll: true }); }, []);
+  // Ready to type in on every arrival, and when "Search" is pressed here again: once the site has moved the focus to the page
+  // (hooks/useFocusOnViewChange.js), which on a second arrival it does after this. A step back on a phone opens no keyboard.
+  useEffect(() => {
+    let id = 0;
+    const ready = () => { clearTimeout(id); id = window.setTimeout(() => field.current?.focus({ preventScroll: true }), 0); };
+    if (!(steppedBack() && window.matchMedia?.('(pointer: coarse)').matches)) ready();
+    // the link's own press was handled by the site before it is heard here, so it is prevented already
+    const again = (e) => { if (plainPress(e) && e.target.closest?.(`a[href="${viewToPath('search')}"]`)) ready(); };
+    window.addEventListener('click', again);
+    return () => { clearTimeout(id); window.removeEventListener('click', again); };
+  }, []);
 
   // Once the typing rests: the address keeps the words, and the number is spoken.
   useEffect(() => {
@@ -153,6 +170,14 @@ export default function SearchPage() {
   // The words the field holds now are kept first, so that Back finds them.
   const open = useCallback((href) => { keepWords((field.current?.value ?? '').trim()); navigatePath(href); }, []);
   const links = () => [.../** @type {NodeListOf<HTMLElement>} */ (results.current?.querySelectorAll('a.sp-place, a.sp-more') ?? [])];
+  // The button goes with its press; the focus goes on to the first result that was not shown before.
+  const next = useRef(/** @type {{ id: string, at: number } | null} */ (null));
+  const showAll = (g) => { next.current = { id: g.id, at: g.first }; setOpened((was) => [...was, g.id]); };
+  useEffect(() => {
+    const to = next.current;
+    next.current = null;
+    if (to) /** @type {HTMLElement | undefined} */ (results.current?.querySelectorAll(`section[aria-labelledby="sp-${to.id}"] .sp-place`)[to.at])?.focus();
+  }, [opened]);
   const empty = () => { type(''); field.current?.focus(); };
 
   const onKeyDown = (e) => {
@@ -198,6 +223,7 @@ export default function SearchPage() {
               placeholder={W.temporary}
               value={query}
               onChange={(e) => type(e.target.value)}
+              maxLength={100}
               autoComplete="off"
               autoCorrect="off"
               autoCapitalize="none"
@@ -214,7 +240,7 @@ export default function SearchPage() {
         </div>
 
         <div id="sp-results" ref={results}>
-          {!asked && <AllPages signedIn={signedIn} onOpen={open} />}
+          {!asked && <AllPages signedIn={signedIn} keysShown={keysShown} onOpen={open} />}
           {asked && groups.map((g) => {
             const whole = opened.includes(g.id) || g.first >= g.hits.length;
             return (
@@ -227,7 +253,7 @@ export default function SearchPage() {
                 </ul>}
                 {!whole && (
                   <Button variant="ghost" size="sm" className="sp-all" style={{ paddingLeft: 0 }} aria-label={`${fill(W.showAll, { count: g.hits.length })}: ${W.groups[g.id]}`}
-                    onClick={() => setOpened((was) => [...was, g.id])}>
+                    onClick={() => showAll(g)}>
                     {fill(W.showAll, { count: g.hits.length })}
                   </Button>
                 )}

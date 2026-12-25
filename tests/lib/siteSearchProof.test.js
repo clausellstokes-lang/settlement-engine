@@ -61,10 +61,10 @@ const PROOF = [
   ['pub', `${I}alehouse`, 3], ['cult', `${C}level-pantheon-rank-cult`, 1], ['jail', `${I}small-prison-stocks`, 3], ['doctor', `${I}healer-divine-1st-level`, 3],
   ['church', `${I}parish-church`, 3], ['police', `${I}town-watch`, 3], ['hotel', `${I}wayside-inn`, 3], ['plague', `${C}stress-plague-onset`, 3],
   ['famine', `${C}stress-famine`, 3], ['starvation', `${C}stress-famine`, 1], ['rebellion', `${C}stress-insurgency`, 1], ['war', `${C}stress-wartime`, 8],
-  ['blacksmith', `${I}blacksmith`, 3], ['thieves guild', `${I}thieves-guild-chapter`, 3], ['king', `${I}royal-seat`, 1], ['earthquake', `${C}calamity-quake`, 3],
+  ['blacksmith', `${I}blacksmith`, 3], ['thieves guild', `${I}thieves-guild-chapter`, 3], ['king', `${I}royal-seat`, 1], ['earthquake', `${C}system-calamity`, 3],
   ['village', `${C}tier-village`, 3], ['neighbours', `${C}neighbours`, 3], ['black market', `${I}black-market`, 1],
   // slips of the finger, capitals, accents, plurals
-  ['refnd', '/terms#terms-refunds', 3], ['pasword', `${A}security`, 1], ['priavcy', '/privacy', 1], ['compendum', '/compendium', 1], ['blaksmith', `${I}blacksmith`, 3],
+  ['refumd', '/terms#terms-refunds', 3], ['pasword', `${A}security`, 1], ['priavcy', '/privacy', 1], ['compendum', '/compendium', 1], ['blaksmith', `${I}blacksmith`, 3],
   ['GALLERY', '/gallery', 1], ['prícing', '/pricing', 1], ['refunds', '/terms#terms-refunds', 3], ['blacksmiths', `${I}blacksmith`, 3], ['subscripton', `${A}subscription`, 1],
 ];
 

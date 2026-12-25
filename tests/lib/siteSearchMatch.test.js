@@ -30,7 +30,8 @@ describe('a slip of the finger', () => {
     expect(slips('abcdef', 'uvwxyz', 1)).toBe(2);
   });
   test('is forgiven only for a word the site does not have', () => {
-    expect(readAs('refnd', vocabulary)).toEqual(['refund']);
+    expect(readAs('refumd', vocabulary)).toEqual(['refund']);
+    expect(readAs('refnd', vocabulary), 'under six letters a word is what it says').toEqual(['refnd']);
     expect(readAs('cancel', vocabulary)).toEqual(['cancel']); // never "counsel"
     expect(readAs('refu', vocabulary)).toEqual(['refu']); // still being typed
     expect(readAs('setlem', vocabulary)).toContain('settlement'); // a slip in a word still being typed
@@ -75,5 +76,13 @@ describe('the line and its marks', () => {
     expect(long).toContain('refund');
     expect(long.length).toBeLessThanOrEqual(LINE_LENGTH + 2);
     expect(long).toMatch(/^…word .* more…$/);
+  });
+});
+
+describe('the line a result shows', () => {
+  test('is never cut at a.m. or p.m., and never a small heading: the sentence after it stands', () => {
+    const asked = (/** @type {string} */ w) => [{ forms: [w], whole: true }];
+    expect(lineFor(['Each day at 4:00 a.m. Eastern, a version is kept if the settlement has changed. More follows.'], asked('version'))).toMatch(/^Each day at 4:00 a\.m\. Eastern, a version/);
+    expect(lineFor(['First words.', '# The horse trade', 'It is told here. And more.'], asked('horse'))).toBe('It is told here.');
   });
 });

@@ -31,8 +31,8 @@ export const SITE_WORDS = Object.freeze([
   row(['card details', 'stripe', 'payment', 'payment details'], ['/pricing', '/privacy#privacy-payments', part('subscription')]),
   row(['plan ended', 'plan expired', 'frozen', 'locked settlement', 'reactivate'], [`${GUIDE}#if-your-plan-ends`, '/privacy#privacy-lapse']),
   // The account
-  row(['login', 'log in', 'signin', 'logon', 'log on', 'signing in', 'google', 'discord login'], ['/signin']),
-  row(['signup', 'sign up', 'join', 'register', 'new account', 'make account', 'open account', 'registration'], ['/register', '/signin']),
+  row(['login', 'log in', 'signin', 'logon', 'log on', 'signing in', 'google', 'discord login'], ['/signin', '/account']), // the Account, for one who is signed in: the sign-in pages are none of theirs
+  row(['signup', 'sign up', 'join', 'register', 'new account', 'make account', 'open account', 'registration'], ['/register', '/signin', '/account']),
   row(['forgot password', 'forgotten password', 'lost password', 'password reset', 'locked out', 'cant log in', 'cannot sign in'],
     ['/reset-password', part('security'), `${GUIDE}#recovery-questions`]),
   row(['password', 'change password', 'new password'], [part('security'), '/reset-password', `${GUIDE}#account-security`]),
@@ -196,7 +196,7 @@ export const SITE_WORDS = Object.freeze([
   row(['check credits', 'current plan', 'renewal date'], [part('subscription'), `${GUIDE}#account-subscription`]),
   row(['is payment safe', 'store credit card', 'paypal', 'payment security', 'who sees card'], ['/privacy#privacy-payments']),
   row(['billing terms', 'purchase terms', 'payment rules', 'auto renewal', 'price changes'], ['/terms#terms-billing', '/terms#terms-refunds', '/pricing']),
-  row(['sign in', 'enter account', 'log back in'], ['/signin']),
+  row(['sign in', 'enter account', 'log back in'], ['/signin', '/account']),
   row(['google login', 'sign in with google', 'link discord', 'connect google', 'social login', 'unlink google'], ['/signin', `${GUIDE}#account-security`, part('security')]),
   row(['login not working', 'cannot get in', 'wrong password', 'login problem', 'no access', 'access denied'], ['/reset-password', '/signin', `${GUIDE}#recovery-questions`, '/feedback']),
   row(['magic link', 'sign in without password', 'email link', 'login email', 'passwordless'], [`${GUIDE}#account-security`, '/signin']),

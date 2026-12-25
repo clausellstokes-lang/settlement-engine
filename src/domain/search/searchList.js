@@ -261,6 +261,8 @@ function askOnce(list, words, cut, keep, relate) {
     if (t.held) return MATCH.NONE;
     const score = unitScore(/** @type {any} */ (t), unit);
     if (t.scale && score === STEP.NUMBER) return MATCH.TEXT; // "stables" asks for no settlement that is stable
+    // the end of a name's word is its second half only where the first is a word too: "smith" of "blacksmith", not "version" of "conversion"
+    if (score === STEP.END && !t.names.some((n) => tokensOf(n).some((w) => unit.typed.some((x) => w.length > x.length && singularOf(w).endsWith(singularOf(x)) && isHalf(singularOf(w).slice(0, -singularOf(x).length), list))))) return MATCH.NONE;
     if (score && score !== STEP.PART && score !== STEP.OFFICE_PART && score !== STEP.TEXT_PART) return score;
     // THE BEGINNING OF A WORD answers a word still being typed. One that is a word already ("cut", "pub") is no beginning of "cutter" or
     // "public" inside a question, nor, of three letters, alone; else such a beginning of a name stands after everything the word itself
@@ -335,6 +337,10 @@ function formsIn(text, word) {
   if (!p) { if (formPatterns.size > 300) formPatterns.clear(); p = new RegExp(`(?:^|[^a-z0-9])${stem}(?:ed|er|ers|ing|ly|e?d|e?r|e?rs)(?![a-z0-9])`); formPatterns.set(word, p); }
   return p.test(text);
 }
+/** What only opens a word, though it may be one by itself. */
+const OPENINGS = new Set('con pro per dis sub pre'.split(' '));
+/** Whether a word's first half is a word. @param {string} w @param {SearchList} list */
+const isHalf = (w, list) => list.vocabulary.whole.has(w) && !OPENINGS.has(w);
 /** From here on a thing is called by the word: by its name, its kind or another word for it, not by a mention. */
 const CALLED = STEP.OWN - 400;
 

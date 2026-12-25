@@ -125,7 +125,7 @@ test('nothing found says so in one sentence and offers Support; the Gallery take
   await expect(page.locator('[role="status"].sr-only').filter({ hasText: 'No results' })).toHaveCount(1);
   await page.getByRole('link', { name: 'Search the Gallery for “zzzzqq”' }).click();
   await expect(page.locator('#gallery-search')).toHaveValue('zzzzqq', { timeout: 60_000 });
-  expect(await address(page)).toBe('/gallery#q=zzzzqq');
+  await expect.poll(() => address(page)).toBe('/gallery'); // read once (2026-12-25)
   await page.goBack();
   await page.getByRole('link', { name: 'Ask Support' }).click();
   await expect.poll(() => address(page)).toBe('/feedback');
@@ -152,6 +152,39 @@ test('signed in, a reader finds their own two settlements by name, and nothing t
   await field(page).fill('bjornm');
   await page.keyboard.press('Enter');
   await expect.poll(() => address(page)).toBe('/settlements/own-2');
+});
+
+test('the field is ready on every arrival: Back from a result, and "Search" pressed again; "Show all" hands the focus on', async ({ page }) => {
+  await open(page, '/search#q=magic');
+  const group = page.locator('section[aria-labelledby="sp-compendium"]');
+  const all = group.getByRole('button', { name: /^Show all \d+/ });
+  await all.click();
+  await expect(group.locator('.sp-place').nth(5)).toBeFocused();
+  await group.locator('.sp-place').first().click();
+  await expect(field(page)).toHaveCount(0, { timeout: 60_000 });
+  await page.waitForTimeout(500);
+  await page.goBack();
+  await expect(field(page)).toBeFocused({ timeout: 60_000 });
+  const again = page.getByRole('navigation', { name: 'Footer' }).getByRole('link', { name: 'Search', exact: true });
+  await again.click();
+  await expect(field(page)).toBeFocused();
+  await expect(field(page)).toHaveValue('');
+  await again.click(); // the address does not move this time
+  await expect(field(page)).toBeFocused();
+  await expect(field(page)).toHaveAttribute('maxlength', '100');
+});
+
+test('the words handed to the Gallery are read once: a reload brings none back', async ({ page }) => {
+  await page.goto('/gallery#q=mossy');
+  await expect(page.locator('#gallery-search')).toHaveValue('mossy', { timeout: 60_000 });
+  await expect.poll(() => address(page)).toBe('/gallery');
+  await page.reload();
+  await expect(page.locator('#gallery-search')).toHaveValue('', { timeout: 60_000 });
+});
+
+test('a part of the Account is kept through the sign-in', async ({ page }) => {
+  await page.goto('/account?section=security');
+  await expect.poll(() => address(page), { timeout: 60_000 }).toContain(`next=${encodeURIComponent('/account?section=security')}`);
 });
 
 test('on a phone it is the same page, with room for a finger and nothing past its edge', async ({ page }) => {

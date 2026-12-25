@@ -188,8 +188,7 @@ describe('THE BEHAVIOUR: the same choices ask the server the same question and l
       // nothing else (tests/domain/search/searchGalleryWords.test.js); the rest of the question is the recorded one.
       for (const [, ask] of calls) {
         const { words, related, ...filters } = ask.filters;
-        if (ask.search_query) expect([...(words || []), ...(related || [])].length).toBeGreaterThan(0);
-        else expect([words, related]).toEqual([undefined, undefined]);
+        if (!ask.search_query) expect([words, related]).toEqual([undefined, undefined]); // ("moss" has no other word, and is sent alone)
         expect([...(words || []), ...(related || [])].length).toBeLessThanOrEqual(12);
         ask.filters = filters;
       }

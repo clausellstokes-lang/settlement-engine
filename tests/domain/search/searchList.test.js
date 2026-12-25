@@ -70,9 +70,10 @@ describe('A SLIP, A PLURAL, A SMALL WORD', () => {
   test.each([['blaksmith', 'Blacksmith'], ['blacksmiths', 'Blacksmith'], ['assasins', "Assassins' guild"], ['saltworks', 'Salt works'], ['where can I find a blacksmith?', 'Blacksmith'], ['BLACKSMITH', 'Blacksmith'], ['bl\u00e0cksmith', 'Blacksmith']])('"%s" finds %s', (q, name) => {
     expect(names(askSearchList(houses, q).direct)).toContain(name);
   });
-  test('an everyday word is no slip of another, and a slip keeps its first letter', () => {
+  test('an everyday word is no slip of another, nor is one under six letters, and a slip keeps its first letter', () => {
+    for (const [q, not] of [['cave', 'came'], ['castle', 'cattle'], ['knight', 'night'], ['sheet', 'sheep'], ['witch', 'watch'], ['refnd', 'refund'], ['version', 'conversion']]) expect(ask([thing(not), thing('Quarry')], q).direct, q).toEqual([]);
     for (const [q, not] of [['casket', 'Market'], ['using', 'Civil'], ['minister', 'minster'], ['mask', 'market']]) expect(names(askSearchList(houses, q).direct).filter((n) => n.includes(not)), q).toEqual([]);
-    expect(ask([thing('Tavern'), thing('Haven'), thing('Raven')], 'taven').direct).toEqual(['Tavern']);
+    expect(ask([thing('Tavern'), thing('Haven'), thing('Ravens')], 'tavren').direct).toEqual(['Tavern']);
   });
   test('the small words and the word "town" say nothing beside another', () => {
     expect(tellingWords(['a', 'town', 'with', 'a', 'castle'])).toEqual(['castle']);

@@ -94,7 +94,8 @@ const plugin = {
 
 const squash = (s) => s.replace(/\s+/g, ' ').trim();
 const LINES = new Set(['P', 'LI', 'FIGCAPTION', 'BLOCKQUOTE', 'H2', 'H3', 'H4']);
-const NEVER = 'nav, svg, button, .sg-actions, .sg-head, .sg-notice, script, style, img';
+// a drawn figure is an example of what the site makes: its caption says what it is, and what is drawn in it is no text of the page
+const NEVER = 'figure > :not(figcaption), nav, svg, button, .sg-actions, .sg-head, .sg-notice, script, style, img';
 
 /** One drawn page as its parts: `{ id, name, under, lines, doors, state }`, in page order. A line above the first part is no part's. */
 function partsOf(body) {
@@ -125,7 +126,7 @@ function partsOf(body) {
         // the section's own heading, already its name
       } else if (LINES.has(child.tagName) && !child.querySelector('p, li')) {
         const line = squash(child.textContent);
-        if (line) part?.lines.push(line);
+        if (line) part?.lines.push(/^H[2-4]$/.test(child.tagName) ? `# ${line}` : line); // a small heading, marked (siteMatch.js :: HEADING)
       } else {
         const after = walk(child, part);
         if (after !== part && !child.matches('.guide-group, section')) part = after; // a heading inside a plain box opens what follows it

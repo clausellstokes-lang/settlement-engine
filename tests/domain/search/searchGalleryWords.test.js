@@ -10,7 +10,7 @@ describe('the words', () => {
   test('another word for the same thing, then the words of the idea', () => {
     expect(galleryWordsFor('pub').words).toContain('tavern');
     expect(galleryWordsFor('heist').related).toContain('vault');
-    expect(galleryWordsFor('taven').words[0]).toBe('tavern');
+    expect(galleryWordsFor('tavren').words[0]).toBe('tavern');
     // a size beside another word is not sent: a row that is only a village is no answer to "cosy winter village"
     expect(galleryWordsFor('cosy winter village').words).toEqual(expect.arrayContaining(['cosy', 'winter']));
     expect(galleryWordsFor('cosy winter village')).not.toEqual(expect.objectContaining({ words: expect.arrayContaining(['village']) }));

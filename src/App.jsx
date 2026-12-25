@@ -454,7 +454,8 @@ export default function App() {
   useEffect(() => {
     if (authLoading) return;
     if (guardForView(view) === 'auth' && authTier === 'anon') {
-      navigate('signin', { replace: true, search: `?next=${encodeURIComponent(viewToPath(view))}` });
+      const part = view === 'account' ? window.location.search : ''; // the part of the Account that was asked for
+      navigate('signin', { replace: true, search: `?next=${encodeURIComponent(viewToPath(view) + part)}` });
     }
   }, [view, authTier, authLoading]);
 

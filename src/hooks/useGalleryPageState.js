@@ -107,7 +107,7 @@ export function useGalleryPageState(routeSlug = null) {
   // A next page that failed: told at the list's foot, beside "Show more"; the pages already read stand.
   const [moreFailed, setMoreFailed] = useState(false);
   const [sort, setSort] = useState('relevant');
-  const [search, setSearch] = useState(() => wordsInHash()); // the words the site's search hands on (lib/searchHash.js), else none
+  const [search, setSearch] = useState(() => wordsInHash()); useWordsReadOnce(); // the words the site's search hands on (lib/searchHash.js), else none
   // `search` mirrors the input for immediate display; `debouncedSearch` is what
   // the fetch query keys on, so typing a word fires one request rather than one
   // per character. Clearing to empty propagates immediately (see effect below).
@@ -596,4 +596,4 @@ export function useGalleryPageState(routeSlug = null) {
     setDossierCommentCount,
   };
 }
-import { wordsInHash } from '../lib/searchHash.js'; // at the end of the file, so no cited line moves
+import { useWordsReadOnce, wordsInHash } from '../lib/searchHash.js'; // at the end of the file, so no cited line moves

@@ -30,7 +30,7 @@ import { NAV, redirectForView, routeLabelForView, viewToPath } from '../routes.j
 import { VIEW_DESCRIPTIONS } from '../seo.js';
 import { COMPENDIUM_SECTION_META, compendiumEntryPath } from '../seoCompendium.js';
 import { DOOR } from '../underDevelopment.js';
-import { answersInName, askedAs, askedWords, lineFor, singular, wordsOf } from './siteMatch.js';
+import { HEADING, answersInName, askedAs, askedWords, lineFor, singular, wordsOf } from './siteMatch.js';
 import { SITE_SECTIONS } from './siteSections.generated.js';
 import { standsNow } from './siteSwitches.js';
 import { SITE_WORDS } from './siteWords.js';
@@ -87,9 +87,9 @@ export function sitePages() {
     ...(SIGNED_OUT_PAGES.has(view) ? { only: 'signed-out' } : {}),
   }));
 }
-/** @returns {SitePlace[]} */
-export function accountParts() {
-  return ACCOUNT_SECTIONS.filter((s) => s.id !== 'ai' || surveyorButtonShown()).map((s) => place({
+/** @param {boolean} [keysShown] the Account's own answer whether "AI provider and keys" stands in it (useAccountKeysShown) @returns {SitePlace[]} */
+export function accountParts(keysShown = surveyorButtonShown()) {
+  return ACCOUNT_SECTIONS.filter((s) => s.id !== 'ai' || keysShown).map((s) => place({
     href: `${viewToPath('account')}?section=${s.id}`, name: s.label, where: nameOfView('account'), lines: [accountLines[s.id] || ''], part: true,
   }));
 }
@@ -164,15 +164,15 @@ function ledTo(href) {
 /** A place as the list search reads it. @param {string} group @returns {(p: SitePlace) => import('../../domain/search/searchList.js').ListThing} */
 const thingOf = (group) => (p) => ({
   // a settlement is found by its own name alone, by no other word and no idea
-  names: [p.name], text: group === 'settlements' ? [] : [...p.lines], key: p.href, led: ledTo(p.href), held: group === 'settlements', raw: { group, place: p },
+  names: [p.name], text: group === 'settlements' ? [] : p.lines.map((l) => (l.startsWith(HEADING) ? l.slice(HEADING.length) : l)), key: p.href, led: ledTo(p.href), held: group === 'settlements', raw: { group, place: p },
 });
 
 /**
  * Everything that can be found by this reader now.
- * @param {{ signedIn?: boolean, saves?: ReadonlyArray<any> }} [reader]
+ * @param {{ signedIn?: boolean, saves?: ReadonlyArray<any>, keysShown?: boolean }} [reader]
  */
-export function makeSite({ signedIn = false, saves = [] } = {}) {
-  const pages = [...sitePages().filter((p) => p.only !== 'signed-out' || !signedIn), ...accountParts()];
+export function makeSite({ signedIn = false, saves = [], keysShown } = {}) {
+  const pages = [...sitePages().filter((p) => p.only !== 'signed-out' || !signedIn), ...accountParts(keysShown)];
   const guide = siteParts(true);
   const papers = siteParts(false);
   const settlements = signedIn ? settlementPlaces(saves) : [];

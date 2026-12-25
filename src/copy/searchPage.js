@@ -46,7 +46,7 @@ export const accountLines = Object.freeze({
   data: 'Download your work, bring it back, or delete your account.',
   messages: 'What other people and SettlementForge write to you.',
   preferences: 'The side the bookmark is on, and the email about new features.',
-  security: 'Your password, your recovery questions and the devices signed in.',
+  security: 'Your password, your recovery questions and where you are signed in.',
   subscription: 'Your plan, your credits and your receipts.',
   support: 'Your tickets, and the answers to them.',
 });

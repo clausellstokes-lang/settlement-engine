@@ -97,6 +97,8 @@ export function cutAtFound(text, asked, inName = false) {
   return out;
 }
 
+/** What a small heading stands behind in the text of a part (scripts/generate-site-search.mjs). */
+export const HEADING = '# ';
 /** The longest line a result shows. */
 export const LINE_LENGTH = 130;
 
@@ -109,9 +111,12 @@ export const LINE_LENGTH = 130;
 export function lineFor(lines, asked, led = false) {
   let best = '';
   let most = -1;
-  for (const line of lines) {
-    for (const sentence of line.split(/(?<=[.!?]”?)\s+(?=[\p{Lu}“])/u)) {
-      const words = wordsOf(sentence);
+  for (const [i, line] of lines.entries()) {
+    // a small heading inside the text is found, and never the line shown: the sentence after it is
+    const heading = line.startsWith(HEADING);
+    for (const said of (heading ? line.slice(HEADING.length) : line).split(/(?<=[.!?]”?)(?<!\b[ap]\.m\.)\s+(?=[\p{Lu}“])/u)) {
+      const sentence = heading ? (lines.slice(i + 1).find((l) => !l.startsWith(HEADING)) || '').split(/(?<=[.!?]”?)(?<!\b[ap]\.m\.)\s+(?=[\p{Lu}“])/u)[0] : said;
+      const words = wordsOf(said);
       const all = asked.reduce((n, a) => n + answersInText(a, words), 0);
       const got = led ? Math.min(1, all) : all;
       if (got > most) { most = got; best = sentence; }

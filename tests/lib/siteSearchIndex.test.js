@@ -39,6 +39,16 @@ describe('the pages', () => {
     }
     expect(new Set(sitePages().map((p) => p.href)).size).toBe(sitePages().length);
   });
+  test('the part for a provider\u2019s key stands as the Account itself answers', () => {
+    expect(accountParts(true).some((p) => p.href.endsWith('=ai'))).toBe(true);
+    expect(accountParts(false).some((p) => p.href.endsWith('=ai'))).toBe(false);
+  });
+  test('an example drawn on a page is no text of it, and no small heading is a line shown', () => {
+    const how = siteParts(true).find((p) => p.href.endsWith('#how-it-works'));
+    expect(how.lines.join(' ')).not.toContain('Horse');
+    expect(how.lines.join(' ')).toContain('From the dossier of Sonneborn');
+    for (const g of find('what you set')) for (const h of g.hits) expect(h.line).not.toMatch(/^# /);
+  });
   test('the page itself is not indexed and is no result of its own', () => {
     expect(viewToPath('search')).toBe('/search');
     expect(NOINDEX_VIEWS.has('search')).toBe(true);
@@ -47,6 +57,7 @@ describe('the pages', () => {
   test('the sign-in pages stand for a signed-out reader alone', () => {
     expect(hrefs(find('login'))).toContain('/signin');
     expect(hrefs(find('login', { signedIn: true }))).not.toContain('/signin');
+    for (const typed of ['login', 'sign in', 'sign up', 'register']) expect(hrefs(find(typed, { signedIn: true }))[0], typed).toBe('/account');
   });
 });
 
