@@ -110,6 +110,22 @@ Not recorded again here, by the rule of the job.
 | nameHeldThroughAssembly A4 | the count of keys | W | townPlaces (7b38d8bb43) is counted apart |
 | npcStructureBody | the armed head | S | town-calm-0 to 1 |
 
+## How many of each kind
+
+58 cases in 37 files. S 33, W 9, N 14 (two of them plain rows, added here; twelve cases in eight files stay red for the close), T 0.
+Two cases were green when this lane began. R 0 among the 58, and two real faults beside them.
+
+## The proof
+
+The whole list on the merged tree (lane/join-7-2026-12-25 at 3d721b8ad3): green but for the twelve cases of "For the close". The spies'
+fence (tests/property/espionageRiderDormancyFence.test.js) is green, its number untouched. Types, strict types and lint: green, run by
+the push's hook over the last commit that touches code.
+
+Beside the list, 35 files that ask how a person is named were run after the second cure. Red there are only cases that stand on the
+seven lists already: the goldens of generationForkCensus and worldFactRederive, and tests/domain/titleKeyDoor127.test.js. After the
+first cure tests/domain/personRenameReachesSentences.test.js was red as it was before it (domain.md).
+
 ## How to run the proof again
 
-`npx vitest run --maxWorkers=1 <files>` over the files of forge-1.md, in four parts side by side (about 90 seconds).
+`npx vitest run --maxWorkers=1 <files>` over the files of forge-1.md, in four parts side by side: about two minutes, but for
+generationForkCensus, which takes six and is best given a part of its own.
