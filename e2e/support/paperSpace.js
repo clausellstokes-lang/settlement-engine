@@ -11,6 +11,7 @@
 export function shortLines(paperSel) {
   const vis = (el) => { const c = getComputedStyle(el); return c.visibility !== 'hidden' && c.display !== 'none' && +c.opacity > 0.05; };
   const papers = [...document.querySelectorAll(paperSel)].filter(vis);
+  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16; // a dossier on a wide screen is drawn larger (styles/dossierFrame.css), its gaps with it
   const out = [];
   for (const paper of papers) {
     if (papers.some((o) => o !== paper && o.contains(paper))) continue;
@@ -63,7 +64,7 @@ export function shortLines(paperSel) {
         const own = [...part.querySelectorAll('.ek-marks')].filter((m) => m.closest('.lk-entry, .lk-sechead, .ek-part, .lk-account') === part && vis(m));
         for (const m of own) { const at = m.getBoundingClientRect(); if (at.width > 1 && at.left >= inner - 40) limit = Math.min(limit, at.left); }
       }
-      if (limit - inner <= 60) continue;
+      if (limit - inner <= 60 * rem) continue;
       const name = `${b.tagName.toLowerCase()}.${b.getAttribute('class') || ''}`.slice(0, 80);
       const within = (b.parentElement?.getAttribute('class') || b.parentElement?.tagName || '').slice(0, 50);
       out.push({ c: `${name} < ${within}`, w: Math.round(r.width), free: Math.round(limit - r.left), fs: parseFloat(cs.fontSize), t: b.textContent.trim().slice(0, 60), mw: cs.maxWidth });

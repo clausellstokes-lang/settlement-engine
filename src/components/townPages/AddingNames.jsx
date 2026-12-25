@@ -25,7 +25,7 @@ const face = (on, fits, had) => {
 };
 
 /** The room about a small name, one that stands beside another. */
-const SMALL = Object.freeze({ padding: '4px 6px', fontSize: 13 });
+const SMALL = Object.freeze({ padding: '4px 6px', fontSize: '0.875rem' });
 
 /** One name. Hundreds stand on a page and a press changes one: `onPress` and `says` never change, so the rest are not drawn again. */
 const Name = memo(function Name({ entry, on, was, onPress, says, disabled, small }) {

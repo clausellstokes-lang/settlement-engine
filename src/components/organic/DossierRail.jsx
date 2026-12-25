@@ -292,20 +292,35 @@ function placeUnderBar(frame, rail) {
 /**
  * "ACTIONS" STANDS AT THE END OF THE SEARCH LINE (the owner's words of 2026-12-25: every page "should efficiently and effectively use the
  * space"): where the bookmark is the row (a window under 80rem), the row holds "Actions" alone and takes no line of its own: it is
- * lifted from the head of the tab to the line of the search, whose field keeps the room for it (dossierRail.css). The distance is read
- * from the two boxes, so a notice or a second row of pages between them moves nothing. A page with no search (a part being edited or
- * added) keeps the row at its own head. In the page's flow it is a docked row as before: it stays under the site's header while the page
- * scrolls, and then its paper is drawn (`data-docked`).
+ * drawn on the line of the search, whose field keeps the room for it (styles/organicChrome.css), or, on a page with no search (a part
+ * being edited, added or changed), on the line of that page's heading. The distance is read from the boxes, so a notice or a second row
+ * of pages between them moves nothing. It stays a docked row as before: under the site's header while the page scrolls, and then on its
+ * own paper (`data-docked`).
  */
 function liftRow(frame) {
   const row = frame?.querySelector('.lk-sl-jump');
   if (!row) return;
-  const line = (frame.closest('.dossier-ground') || frame.closest('.lk-dossier-card'))?.querySelector('[role="search"] input');
-  const from = frame.querySelector('.lk-sl')?.getBoundingClientRect();
-  const box = line && row.offsetHeight ? line.getBoundingClientRect() : null;
-  const up = box && from ? from.top - (box.top + box.height / 2 - row.offsetHeight / 2) : 0;
-  if (up > 0) frame.style.setProperty('--lk-row-up', `${up}px`); else frame.style.removeProperty('--lk-row-up');
-  row.toggleAttribute('data-lifted', up > 0);
+  const seen = (/** @type {any} */ el) => (el && el.offsetHeight ? el : null);
+  // the search, or the place that is kept for it while its code loads (OutputContainer.jsx)
+  const card = frame.closest('.dossier-ground') || frame.closest('.lk-dossier-card');
+  const line = seen(card?.querySelector('[role="search"] input') ?? card?.querySelector('[data-search-place]'))
+    ?? [...frame.querySelectorAll('.lk-sl-column .ek-page__heading')].find(seen);
+  const list = frame.querySelector('.lk-sl');
+  if (line && list && row.offsetHeight) {
+    // the middle of the field, or of a heading's first row
+    const first = !line.matches('.ek-page__heading') ? line.offsetHeight : Math.min(line.offsetHeight, parseFloat(getComputedStyle(line).lineHeight) || line.offsetHeight);
+    frame.style.setProperty('--lk-row-up', `${placeOf(list) - (placeOf(line) + first / 2 - row.offsetHeight / 2)}px`);
+    row.setAttribute('data-lifted', '');
+  } else {
+    frame.style.removeProperty('--lk-row-up');
+    row.removeAttribute('data-lifted');
+  }
+}
+/** An element's place down the document as it is laid out, whatever an arrival's movement shows for the moment. */
+function placeOf(/** @type {any} */ el) {
+  let y = 0;
+  for (let at = el; at; at = at.offsetParent) y += at.offsetTop;
+  return y;
 }
 /** Whether the row stands docked under the site's header: then it lies over the page's words, on its own paper. */
 function dockRow(frame) {

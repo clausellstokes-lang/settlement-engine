@@ -133,7 +133,7 @@
    (the kit's `.lk-search`), its label printed above; the temporary text in the site's second ink at full strength. */
 .tp-find { margin-bottom: 1.25rem; }
 .tp-find__field { display: block; }
-.tp-find__input { display: block; width: 100%; max-width: 32rem; }
+.tp-find__input { display: block; width: 100%; }
 .tp-find__input::placeholder { color: var(--oc-ink-secondary); opacity: 1; }
 
 /* THE SLIDERS on the page of who a house backs (TOWN SECOND 5, unit 3; the chair's ruling of 14:57 UTC on 2026-12-20, point 5): the
@@ -141,17 +141,16 @@
    src/styles/createForms.css (`.sg .cr-slider`), which this page does not load: no new look. The columns are the chair's (16:19 UTC):
    11rem for a power's name, which still wraps where longer, the slider, 3rem for the share. */
 .tp-page .cr-slider { display: grid; grid-template-columns: 11rem 1fr 3rem; align-items: center; gap: var(--space-4); min-height: 32px; }
-.tp-page .cr-slider span { font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-strong); }
+.tp-page .cr-slider span { font-family: 'Nunito', system-ui, sans-serif; font-size: 0.875rem; color: var(--oc-ink-strong); }
 .tp-page .cr-slider .cr-val { text-align: right; color: var(--oc-ink-body); font-variant-numeric: tabular-nums lining-nums; }
 
 /* THE COLUMN AT THE RIGHT KEEPS ITS PLACE FROM THE START on the sliders' page, so nothing moves at the first move (row 445) */
 @container lkpage (min-width: 40.0625rem) {
   .tp-page[data-town-page='backs'] .tp-body:has(> .tp-pick:empty) { grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); }
   .tp-page[data-town-page='backs'] .tp-body > .tp-pick:empty { display: block; }
-  /* and where names are found at the right while one writes: an NPC's page and a rumour's, with the columns of the "Change" pages */
-  .tp-page:is([data-town-page='person'], [data-town-page='new-person'], [data-town-page='rumours']) .tp-body,
-  .tp-page:is([data-town-page='person'], [data-town-page='new-person'], [data-town-page='rumours']) .tp-body:has(> .tp-pick:empty) { grid-template-columns: minmax(0, 1fr) minmax(0, 14rem); gap: 2rem; }
-  .tp-page:is([data-town-page='person'], [data-town-page='new-person'], [data-town-page='rumours']) .tp-body > .tp-pick:empty { display: block; }
+  /* where names are found at the right while one writes, an NPC's page and a rumour's: the narrower column, there only while names stand in it, so
+     that until then the lines run the page's full length (the owner's words of 2026-12-25) */
+  .tp-page:is([data-town-page='person'], [data-town-page='new-person'], [data-town-page='rumours']) .tp-body:not(:has(> .tp-pick:empty)) { grid-template-columns: minmax(0, 1fr) minmax(0, 14rem); gap: 2rem; }
 }
 @container lkpage (max-width: 40rem) {
   .tp-page .tp-sheet > .tp-class { grid-template-columns: minmax(0, 1fr); padding: 0.5rem 0; }

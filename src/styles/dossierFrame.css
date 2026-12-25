@@ -19,4 +19,6 @@
   /* what is typed grows with the rest: the site holds every field at 16 px (index.css, so that a phone does not zoom in on it), which is this
      size up to 1440 px and its floor everywhere */
   .lk-dossier-card :is(input, select, textarea) { font-size: max(16px, 1rem) !important; }
+  /* and so does the word on a button: the house's Button writes its 14 px on the element (primitives/Button.jsx, PRESSED_FLOOR) */
+  .lk-dossier-card .sf-btn[style*="font-size: 14px"] { font-size: max(14px, 0.875rem) !important; }
 }

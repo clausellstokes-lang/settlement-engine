@@ -50,7 +50,7 @@ export default function PartyLinkView({ dossier, auth, onReport, reportBusy, sai
     </>
   ) : <ActionLine words="Report" onClick={() => onSignIn?.()} /> }];
   return (
-    <div data-testid="party-link-view" style={{ maxWidth: `calc(${DOSSIER_MAX} + ${2 * SP.lg}px)`, margin: '0 auto', padding: `${SP.lg}px ${SP.lg}px`, minWidth: 0 }}>
+    <div data-testid="party-link-view" style={{ maxWidth: DOSSIER_MAX, margin: '0 auto', padding: `${SP.lg}px 0`, minWidth: 0 }}>
       <React.Suspense fallback={<p style={{ color: MUTED, fontFamily: sans, fontSize: FS.sm }}>Opening the settlement…</p>}>
         <PublicDossierView dossier={playerDossier} showHeader={false} barVisit={{ name: title, line }}
           rail={{ visit: { acts, ...(preview ? { band: true } : null) } }} {...(preview ? { barWord: preview.barWord } : null)} />
