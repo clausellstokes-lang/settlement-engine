@@ -1255,6 +1255,7 @@ contradict** it (R-DST-C).
 4. `[street · crisis: any]` Most households in {settlement} spend what they earn as soon as it comes in, because money is short.
 5. `[ledger · crisis: any · food: = pressured]` {settlement} pays only for what it must, and it does not raise all the food it eats.
 6. `[ledger · crisis: any · food: ≥ secure · need not brought in: any]` {settlement} feeds itself and has nothing to spare. Some of what its work needs does not reach it, and there is no money for anything else.
+7. `[ledger · crisis: any · hunger]` {settlement} pays for food before anything else.
 
 **MODERATE** — *steady, thin margin* {crisis-scoped}
 1. `[ledger · crisis: any · no place debt · no lowered by crisis]` {settlement}'s treasury takes in a little more than it pays out each year, which is just enough.

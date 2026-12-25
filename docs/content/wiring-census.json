@@ -14883,9 +14883,10 @@
       },
       "declares": [],
       "lineDeclares": {
-        "crisis: any": 5,
+        "crisis: any": 6,
         "food: = pressured": 1,
         "food: ≥ secure": 3,
+        "hunger": 1,
         "need not brought in: any": 1,
         "no hunger": 1,
         "no lowered by crisis": 2,

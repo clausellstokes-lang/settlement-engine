@@ -1,6 +1,6 @@
 # Round 1, wealth: the state of the lane
 
-Lane: lane/r1-wealth-2026-12-25, cut at 686072c3, with lane/join-7-2026-12-25 merged in at 0bde018584 (c03f3006). The list is wealth.md beside this file.
+Lane: lane/r1-wealth-2026-12-25, cut at 686072c3, with lane/join-7-2026-12-25 merged in twice, last at 4d0642ebc6. The list is wealth.md beside this file.
 No pull request, by the order.
 
 ## Every class: cured (how, which file) or left (why)
@@ -27,8 +27,8 @@ No pull request, by the order.
 13. Cured: reworded.
 14. Cured (settlePrices.js, goodsTownInputs.js): the finished account counts the months in store as a part of a year's use, as it counts every ware that can
    wait. The first account, which the shares, the crime and the powers read, is as it was, so none of them moves.
-15. Cured (impairedListShown.js): the siege's line and its twin for a place cut off are counted off the marks. Left: the guard's line on supplies cut off
-   (safetyLineTruth.js), which is written before the marks are made.
+15. Cured (impairedListShown.js, read by validationOnPage.js too): the siege's line and its twin for a place cut off are counted off the marks. The guard's
+   line on supplies cut off (safetyLineTruth.js) is written before the marks are made; it was looked for under the crises and did not appear, so it is as it was.
 16. Cured (dailyLife.js): the lines for a place that is careful with plenty.
 17. Cured at the print (serviceLinePrinted.js).
 
@@ -48,6 +48,7 @@ No pull request, by the order.
 13. "The siege has stopped or slowed these 9 institutions: A, B, C, D, E, F and 3 more." (one: "this institution") [impairedListShown.js]
 
 14. "Cannot pay for all the repairs and relief that people are asking for." [npcStructure.js, a constraint of the seat; an older save through linesResaid.js]
+15. "{settlement} pays for food before anything else." [the annex, DS-ECO-8, POOR, while people go hungry: there the pool was down to one line]
 
 ## What is next
 The sweeps, then the named tests of every file touched, against the start commit.

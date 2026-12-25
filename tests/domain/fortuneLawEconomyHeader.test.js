@@ -83,7 +83,7 @@ describe('FS7 F1: the high rung never credits its money to a subsistence living 
     expect(cases.length, 'the arm reads at least one such birth').toBeGreaterThan(0);
     for (const s of cases) {
       const header = headerOf(s);
-      // anchored: arm (b) reads the noun in the same records' law-1 header, and arm (c) in a law-2 middle-rung header
+      // anchored: arm (b) reads the noun in the same records' law-1 header, and arm (c) in a law-2 low-rung header
       expect(header, `${s.name} (${s.tier}, ${s.economicState.prosperity})`).not.toContain(SUBSISTENCE_NOUN);
     }
     expect(cases.some((s) => headerOf(s).length > 0), 'the pool keeps the lines that never needed the slot').toBe(true);
@@ -102,10 +102,18 @@ describe('FS7 F1: the high rung never credits its money to a subsistence living 
     for (const s of cases) expect(headerOf(withMarker(s, 1))).toBe(headerOf(withoutMarker(s)));
   });
 
-  it('(c) UNTOUCHED: the middle rung on the subsistence rung still names it under law 2', () => {
+  // ROUND 1, wealth (2026-12-25), a changed truth: the middle rung's line says that money is left over each year, which no subsistence living
+  // leaves, so that rung names it no longer. The noun's own place is the low rung, where it still stands under law 2 (the anchor of arm (a)).
+  it('(c) the middle rung on the subsistence rung names another living or none; the low rung still names it under law 2', () => {
     const middle = born.filter((s) => onSubsistenceRung(s)
       && prosperityHeaderPoolKey(prosperityRank(s.economicState.prosperity), String(s.economicState.tradeAccess)) === MIDDLE_KEY);
     expect(middle.length).toBeGreaterThan(0);
-    expect(middle.some((s) => headerOf(s).includes(SUBSISTENCE_NOUN))).toBe(true);
+    const low = middle.map((s, i) => ({ ...s, id: `low-${i}`, economicState: { ...s.economicState, prosperity: 'Poor', prosperityStanding: 'Poor', tradeAccess: 'isolated' }, config: { ...s.config, tradeRouteAccess: 'isolated' } }));
+    expect(low.some((s) => headerOf(s).includes(SUBSISTENCE_NOUN)), 'the low rung names it').toBe(true);
+    for (const s of middle) {
+      expect(headerOf(s).length, `${s.name} has a header`).toBeGreaterThan(0);
+      // anchored: the line above reads the noun in the same births at the low rung
+      expect(headerOf(s), `${s.name} (${s.tier}, ${s.economicState.prosperity})`).not.toContain(SUBSISTENCE_NOUN);
+    }
   });
 });
