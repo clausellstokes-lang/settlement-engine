@@ -25,7 +25,7 @@
 
 import { bornNameOf } from '../data/basePowerNames.js'; // POWER LAW 5: a base power's new name reads as its old name
 import { textOf } from '../domain/facts/textOf.js';
-import { defenseWordsFindings } from '../domain/coherence/defenseWordsFindings.js'; import { factsOf } from '../domain/facts/factsOf.js'; import { declarationAdmits, declarationOf } from '../domain/facts/factVocabulary.js'; // F11, CENSUS-1c, R2-CODE-A P1: one line
+import { defenseWordsFindings } from '../domain/coherence/defenseWordsFindings.js'; import { factsOf } from '../domain/facts/factsOf.js'; import { legitimacyCrisisOf } from '../domain/facts/legitimacyCrisis.js'; import { declarationAdmits, declarationOf } from '../domain/facts/factVocabulary.js'; // F11, CENSUS-1c, R2-CODE-A P1: one line
 import {
   clearActiveRng,
   getActiveRng,
@@ -537,7 +537,7 @@ const genPressureDetail = settlement => {
     // WIRING-W0 (R-W7 e): the migration direction the record declares; the mass_migration pressure
     // lines read it (narrativeText.js), never a score of their own.
     migrationDirection: migrationDirectionOfStress(stress),
-    commodity, foodRecord: economicState?.foodSecurity?.foodRecord ?? null, powerCount: factions.length, hasBakery: hasInst('baker'), hasWorkshop: (institutions || []).some(i => i?.category === 'Crafts' && !/^access to\b/i.test(String(i?.name || ''))), hasCourt: defense.hasCourthouse, hasWarehouse: (institutions || []).some((i) => ['warehouse_district', 'merchant_warehouses'].includes(i?.catalogId)), hasCivicHall: defense.hasCourthouse || (institutions || []).some((i) => ['town_hall', 'city_hall'].includes(i?.catalogId)), hasForce: factsOf(settlement).guardPresence === true, millExports: (economicState?.primaryExports || []).some((x) => /\bflour\b|\bmeal\b|\bmilled\b/i.test(String(x))), /* TAIL-NARRATIVE (READ-ALL 20366, 01333, 11487, 00708): the warehouse and the civic hall (by catalog id: the label-join freeze; TAIL-CLOSE-SRC-2: a court building is the defence home's `hasCourthouse`, the live roster's answer, and the hall ids that are no court stay), a force to send (factsOf's guardPresence), a mill whose goods are sold */ // R2-CODE-A-7 (record 422): a courthouse on the roster, by catalog id (the label-join freeze), for the line that names the courts // R2-CODE-A-6: a house of craft on the roster (an "Access to" row is not one: record 375) // R2-CODE-A-3: the powers the record holds (#48); the bakers the roster holds (the increment's ww-28) // R2-CODE-A P1: the food record, for the lines that mean food (narrativeText.js :: PRESSURE_SENTENCES, through foodBalance.js :: foodStoreWord)
+    commodity, foodRecord: economicState?.foodSecurity?.foodRecord ?? null, powerCount: factions.length, hasBakery: hasInst('baker'), hasWorkshop: (institutions || []).some(i => i?.category === 'Crafts' && !/^access to\b/i.test(String(i?.name || ''))), hasCourt: defense.hasCourthouse, hasWarehouse: (institutions || []).some((i) => ['warehouse_district', 'merchant_warehouses'].includes(i?.catalogId)), hasCivicHall: defense.hasCourthouse || (institutions || []).some((i) => ['town_hall', 'city_hall'].includes(i?.catalogId)), hasForce: factsOf(settlement).guardPresence === true, millExports: (economicState?.localProduction || []).some((x) => /\bflour\b/i.test(String(x))), /* TAIL-NARRATIVE (READ-ALL 20366, 01333, 11487, 00708): the warehouse and the civic hall (by catalog id: the label-join freeze; TAIL-CLOSE-SRC-2: a court building is the defence home's `hasCourthouse`, the live roster's answer, and the hall ids that are no court stay), a force to send (factsOf's guardPresence), a mill whose flour is made here: none is sold out of a place any more */ // R2-CODE-A-7 (record 422): a courthouse on the roster, by catalog id (the label-join freeze), for the line that names the courts // R2-CODE-A-6: a house of craft on the roster (an "Access to" row is not one: record 375) // R2-CODE-A-3: the powers the record holds (#48); the bakers the roster holds (the increment's ww-28) // R2-CODE-A P1: the food record, for the lines that mean food (narrativeText.js :: PRESSURE_SENTENCES, through foodBalance.js :: foodStoreWord)
     // compound: the economic/military/criminal effectiveness triplet the
     // wartime/mass_migration/insurgency PRESSURE_SENTENCES closures branch on
     // (r.compound?.economyOutput / militaryEffective / criminalEffective). Without
@@ -863,7 +863,7 @@ export const generateSettlementReason = (tier, route, neighbor, _config = {}, fo
  * Generate a short, vivid one-liner describing the settlement's current
  * political/social pressure. Used in the Overview tab header.
  */
-export const generatePressureSentence = settlement => {
+export const generatePressureSentence = (settlement, pickRow = pickRandom2) => {
   if (!settlement) return null;
   const detail = genPressureDetail(settlement);
 
@@ -882,7 +882,7 @@ export const generatePressureSentence = settlement => {
       // roll moves and no town that printed a true row moves.
       const isTwinRow = (/** @type {unknown} */ t) => !!t && typeof t === 'object' && typeof (/** @type {{twinOf?: unknown}} */ (t)).twinOf === 'string';
       const twins = templates.filter(isTwinRow), drawable = twins.length ? templates.filter((t) => !isTwinRow(t)) : templates;
-      const licensed = drawable.filter((t) => typeof textOf(t) !== 'string' || defenseWordsFindings(settlement, textOf(t)).length === 0), pool = licensed.length ? licensed : drawable, drawn = pickRandom2(pool), facts = factsOf(settlement), admitted = (/** @type {unknown} */ t) => declarationAdmits(declarationOf(t), /** @type {any} */ (facts)).admitted, at = pool.indexOf(drawn);
+      const licensed = drawable.filter((t) => typeof textOf(t) !== 'string' || defenseWordsFindings(settlement, textOf(t)).length === 0), pool = licensed.length ? licensed : drawable, drawn = pickRow(pool), facts = factsOf(settlement), admitted = (/** @type {unknown} */ t) => declarationAdmits(declarationOf(t), /** @type {any} */ (facts)).admitted, at = pool.indexOf(drawn);
       const twinOfDrawn = twins.find((t) => /** @type {{twinOf: string}} */ (t).twinOf === textOf(drawn) && admitted(t));
       const template = textOf(admitted(drawn) ? drawn : ([...pool.slice(at + 1), ...pool.slice(0, at)].find(admitted) ?? twinOfDrawn ?? drawn)); // R2-CODE-A P1 (the chair's ruling (a)): a row's own `needs` are honoured after the one pick; a refused row resolves draw-free to the next admitted one
       const said = typeof template === 'function' ? template(detail) : template; return typeof said === 'string' ? withPowerVerb(said, detail.topFaction, 'controls', 'control') : said; // NAMES-2 (item 5): the leading power's verb takes its number ("the Merchant Guilds control one district"), after the draw
@@ -912,6 +912,20 @@ export const generatePressureSentence = settlement => {
   }
 
   return null;
+};
+
+/**
+ * The pressure line on the finished legitimacy (OLD REDS, 2026-12-25): the ruler's place cuts it after the line is written, so a row that says the people are loyal could
+ * stand beside a legitimacy crisis. The row that was drawn is found again, not drawn, and gives way as it would have at its pick; every other line stays as it is.
+ * @enforced-by tests/domain/bar6ScenesGoods.test.js
+ * @param {any} settlement
+ */
+export const settlePressureToLegitimacy = (settlement) => {
+  const said = settlement?.pressureSentence;
+  if (typeof said !== 'string' || legitimacyCrisisOf(settlement) !== true || genPressureDetail(settlement).stressType !== 'wartime') return; // the war's lines alone say "loyal", and they draw nothing
+  let refused = false;
+  const now = generatePressureSentence(settlement, (/** @type {any[]} */ pool) => { const row = pool.find((t) => sharesSentence(said, textOf(t))); refused = !!row && declarationOf(row).excludes.includes('legitimacy crisis'); return row ?? pool[0]; });
+  if (refused && now) settlement.pressureSentence = now;
 };
 
 // ─── generateArrivalScene ─────────────────────────────────────────────────────

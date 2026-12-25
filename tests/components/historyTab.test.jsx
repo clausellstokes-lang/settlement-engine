@@ -83,7 +83,8 @@ describe('HistoryTab Past events card', () => {
 
     fireEvent.click(screen.getByText(LONG_DESC)); // expand the card
     expect(screen.getByText(LONG_DESC)).toBeTruthy();
-    expect(screen.getByText('The papers still do not agree on who holds the rights to the iron')).toBeTruthy();
+    // 2026-12-25 (a slip about the place): the event says its outcome decides who may dig, so the effect beside it no longer says that nobody knows
+    expect(screen.getByText('Some old papers still name the losing side as the owner of the iron')).toBeTruthy();
   });
 
   it('falls back to the type label as title when the event has no name', () => {
@@ -327,7 +328,7 @@ describe('HistoryTab — the scarcity tension names the good the record holds sh
     it('V dp-city-188 (granary, about nine months of grain; the short good grain): the stored sentence prints, grain is not named', () => {
       // RE-KEYED 2026-12-23 (RUN 22): was dp-city-21; its granary and its short good read otherwise now; the lowest of the family with the nine months, the short grain and this sentence: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
       const town = bear({ ...DEFAULT_CONFIG, settType: 'city', _randomizePriorities: true }, 'dp-city-188'); // RE-KEYED 2026-12-25: dp-city-47 -> dp-city-188; it holds no such tension now; the lowest with the nine months, the short grain and this sentence, the joined lanes of 2026-12-24 and 25 (goods, trade and the people of a conflict) dealt the births anew; the lowest of the family that shows it
-      expect(foodStoresWords(town.economicState.foodSecurity.foodRecord)).toBe('Stores: a granary, about nine months of grain.');
+      expect(foodStoresWords(town.economicState.foodSecurity.foodRecord)).toBe('Stores: about nine months of grain.');
       expect(criticalImportRow(town.resourceAnalysis.imports)?.good).toBe('grain');
       expect(scarcityOf(town).description).toBe(LIVE);
       render(<HistoryTab settlement={town} />);
@@ -337,7 +338,7 @@ describe('HistoryTab — the scarcity tension names the good the record holds sh
     });
     it('C dp-town-4 (granary of grain; the short good grapes): the good is still named', () => {
       const town = bear({ settType: 'town' }, 'dp-town-4');
-      expect(foodStoresWords(town.economicState.foodSecurity.foodRecord)).toBe('Stores: a granary, about six months of grain.');
+      expect(foodStoresWords(town.economicState.foodSecurity.foodRecord)).toBe('Stores: about six months of grain.');
       expect(criticalImportRow(town.resourceAnalysis.imports)?.good).toBe('grapes');
       const stored = scarcityOf(town).description;
       expect([PAST, LIVE]).toContain(stored);

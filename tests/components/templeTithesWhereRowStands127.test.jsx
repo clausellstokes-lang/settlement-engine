@@ -39,7 +39,8 @@ const LABEL = 'Temple tithes and rents';
 /** SOUTH ASIAN BUILD 2, U1b (E-157 point 3, signed): the town is Arabic-inspired, one of the five cultures that are not
  * European, so the tab prints the culture's words for the same label, as U1's table prints them there
  * (`churchLinesElsewhere.js`); the seam's label and the journal's stand as written. */
-const TAB_LABEL = 'Temple offerings and rents';
+// SET TO THE NEW TRUTH 2026-12-25 (a slip about the place): this town's houses of worship print "Prayer halls", so its offerings are said with no temple
+const TAB_LABEL = 'Offerings and rents';
 const LABEL_MD = esc(LABEL); // the journal is Foundry markdown: its "&" is written "&amp;" (renders as "&")
 const RENTS = { source: 'Church Tithes & Rents', percentage: 14, desc: 'Mandatory tithes plus rent income dominating the local economy.' };
 const PLAIN = { source: 'Church Tithes', percentage: 11, desc: 'Tithes, offerings, and fees collected by resident clergy.' };
@@ -89,7 +90,7 @@ describe('127-6: "Temple Tithes & Rents" prints only where the income row stands
       expect(journalText(t), `${name}: the journal, raw`).not.toContain(LABEL); // anchored: journalText asserts this same text prints its "## Income" section
     }
     // the control: the plain row prints its own label
-    expect(tabText(withTithes(town, [PLAIN]))).toContain('Temple offerings');
+    expect(tabText(withTithes(town, [PLAIN]))).toMatch(/Offerings(?! and rents)/); // and no temple: this town has prayer halls
   });
 
   test('the literal stands in src only in the seam\'s map (every print reaches it through the seam)', () => {

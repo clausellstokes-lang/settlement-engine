@@ -53,6 +53,10 @@ The work: eight cures of what a second reader found in "an import taken off is f
    sentences on the state of the economy, where grain was taken off; "much of" in place of "part of" where the gap is large)
 5. "Stopped for lack of grapes.", "Short of grapes.", "Short of luxury goods." (the marks and the reasons after a price; two new words for a ware)
 6. "Holds the seat while money is short." (an NPC's position, what is left of a longer sentence; point 5 of the second turn)
+7. "[place] grows less than it eats, and no food comes in by trade to make up the difference." and "[place]'s own land does not grow enough, and no food
+   reaches it from outside." (the Outlook and the Overview's verdict, where grain was taken off; they stand for "little food")
+8. "Stopped for lack of iron: Blacksmiths (3-10), Smelter" and "No longer stopped for lack of iron: Blacksmiths (3-10), Smelter" ("What changes", under
+   Institutions; the words are those of each mark)
 
 ## Known, and left
 - An institution whose recipe does not name a ware has no mark for it, though one of its services costs three times as much for want of it: a
@@ -102,83 +106,136 @@ Where an older line above says otherwise, this section holds.
 12. "Luxury textiles and exotic goods" (and the line "Luxury goods"): on Services three entries come from them, "High-end retail" and "Exotic imports" at the
    luxury goods quarter and "Exotic goods" at the annual fair. With no such line left they cost three times the usual, "Short of luxury goods."
    Nothing else on Services, and no institution's own need, reads them.
-13. What passes through: see "For the join".
+13. What passes through: cured on the joined copy (tests/domain/townEdit/importCuresPassing.test.js holds it).
 
-## For the join
-Red on this lane by the order, and green with the cure named here:
-- tests/domain/townEdit/importCuresPassing.test.js, both cases ("Fine metalwork and jewelry (transit)" after Precious metals; "Wine (transit)" after Grapes
-  and must)
-- tests/domain/townEdit/importTakenOff.test.js, "whatever is taken off, no line joins anywhere", by the same "Wine (transit)"; it was red at the start
-  commit of this turn too
-The one place: src/domain/facts/passingHere.js :: passingTradeOf, which another lane is at work on. Once the institutions are known it must ask
-supply/goodsTownInputs.js :: struckLines(config, primaryImports), and answer null where a line that left the imports holds a ware of the row's `bought`,
-or one that waresBroughtBy names for its `from.goods`, or is itself a label of `from.goods` ("Luxury materials" names no ware, and its makers still
-work it). This was tried here and taken out again.
+## The third turn (on lane/join-7-2026-12-25 at 148fa09c)
+Where an older line above says otherwise, this section holds. What passes through was cured on the joined copy; nothing waits for a join any more.
+1. No line says that food is bought or comes in where none does. The pools mark such lines "food brought in" (docs/content/RECEIPT_POOLS_DOSSIER_STATE.md, the food
+   tile and the rung "Deficit"; new vocabulary in facts/factVocabulary.js, read by facts/foodBroughtIn.js from the food record's own pounds). The census and the leaf
+   are made again. In births it moves that one false sentence of the food tile, in small places no food reaches, and nothing else.
+2. A ware of the passing table that is made here has its makers in the table's own row (display/tradeListDisplay.js :: everyMakerShort). When every one of them
+   stands still it leaves the exports and the yields of its card, also beside a brewer who works on; nothing else is named in its place, and the card says
+   "Short of grapes" and no longer "Trade dependent". The older note that grapes "stay as they are" is struck.
+3. The card of a trade that stood on a bought ware stays when its maker takes that ware off, and says what is lacking (tradeListDisplay.js :: chainStandingOf;
+   chainsOnPage.js :: takenOffFrom): salt at a salt works, furs beside a hunter's lodge, wine beside a brewer. No row is added by it.
+4. What was taken off is asked by its wares (crisisStoppedRow.js :: importsTakenOff, by struckLines), no longer by the words of the label. "Bulk grain and
+   foodstuffs" off while "Grain" still comes cuts nothing, the fodder included, which it did cut before.
+5. The outlook says that no food comes, and not "little", where grain was taken off (dossierViewModel.js :: deriveViability).
+6. A person's position is read through npcOnImportsOf in the panel of one entry (SettlementWorkbench.jsx) and in what the narrator is handed
+   (aiGrounding.js). npcProfile.js keeps the stored words; no page prints them.
+
+7. Without substitution. Where one line of a recipe takes either of several wares, a stand-in for the one that was taken off counts only where the settlement has it:
+   its own ground gives it, somebody here makes it of what is here or is listed, or a line that still stands on the imports names it (goodsAccount.js :: sidesOf,
+   `absent`; goodsTownInputs.js :: serving, asked by the account, the marks and the prices). The rule holds for the lines that ask for the ware that is off, and no
+   price of the stand-in moves by it. Where the two are the same stuff a step apart (ore and iron, timber and sawn timber), the one that is not here goes with
+   the other. A butcher with game of his own ground works on without livestock. tests/domain/townEdit/importPairs.test.js asks it of every pair that comes up.
+8. "What changes" names under "Institutions" every institution that goes short or stops, and every one that lacks nothing any more, one line for each mark
+   (townPages/followsTold.js :: lacksTold). One whose mark a crisis takes the place of is told by neither.
 
 ## What is next
-Nothing of the order is open but the join above.
+Nothing of the order is open.
 
 ## What is red, and why
-By this lane only what stands under "For the join". Red at the start commit of this turn or of the first too, by the same names of tests; none was
-touched. (Only the tests that name a file this lane changed, and the walkers that read files, were run.)
+Nothing by this lane. Red at the start commit of the third turn or of the first too, by the same names of tests; none was weakened. (Only the
+tests that name a file this lane changed, and the walkers that read files, were run.) Three books were brought up to what this lane changed: the ids of the
+two new lines of the Outlook (stablePickIds.baseline.json), the one read of a stored name in "What changes" (institutionLabelSeam.census.test.js, with its
+reason) and the bytes of the lines on food (.prose-byte-baseline.json). What is still red in the last two is older.
 - tests/architecture/printedTradeListsRoute.test.js
 - tests/build/domainGeneratorsBoundary.test.js
+- tests/components/bar3LabelWords3.test.jsx
 - tests/components/bar3ServicesRows.test.jsx
+- tests/components/createAdvancedCensus.test.jsx
 - tests/components/crisisStoppedRows.test.jsx
 - tests/components/displayEconCrisisMarks.test.jsx
+- tests/components/economicsImportsAreArrivals.test.jsx
+- tests/components/economyPostureShown.test.js
 - tests/components/goalNotCrossed.test.jsx
 - tests/components/handlerNotCrossed.test.jsx
 - tests/components/historyTab.test.jsx
 - tests/components/leftChainCards.test.jsx
 - tests/components/npcCardAllegianceHandler.test.jsx
+- tests/components/pageCensus.walker.test.jsx
+- tests/components/pdfCureRoutes3.test.jsx
+- tests/components/pdfCureStampServedExports.test.js
+- tests/components/publicProseVeilInvariance.test.js
+- tests/components/publicProseVeilOnce.test.js
 - tests/copy/voiceMechanics.test.js
+- tests/data/dossierStateProseProjection.contract.test.js
+- tests/data/w2FixData12Rows.test.js
 - tests/design/organicPeopleTowns.test.jsx
+- tests/domain/bar3DefeconLines.test.js
 - tests/domain/bar4CorpusDefKinds.test.js
-- tests/domain/bar5PowersStanding.test.js
 - tests/domain/bar6CrimeOneReading.test.js
+- tests/domain/bar6EconStateShown.test.js
+- tests/domain/bar6ScenesGoods.test.js
 - tests/domain/bar6SeamEcon.test.js
-- tests/domain/bar7DesksLines.test.js
+- tests/domain/close7FoodFact.test.js
+- tests/domain/close7Mirror.test.js
+- tests/domain/composeStateProse.test.js
+- tests/domain/corpusCureGuards.test.js
+- tests/domain/dailyLifeOffice.test.js
+- tests/domain/dailyLifeOutsiderUnspokenRecent.test.js
 - tests/domain/display/goodNamesPrinted.test.js
 - tests/domain/display/houseNameCallers.scan.test.js
+- tests/domain/display/priceListNames.test.js
+- tests/domain/display/tensionCause.test.js
+- tests/domain/facts/census2dTables.test.js
+- tests/domain/facts/census2eTables.test.js
+- tests/domain/facts/census2fColour.test.js
+- tests/domain/facts/seatOutranked.test.js
 - tests/domain/famineStoresOneRounding.test.js
+- tests/domain/faultsDesks.test.js
 - tests/domain/generalStateProseDesk.test.js
+- tests/domain/lastVariety.test.js
+- tests/domain/oppositeSentencePairs.test.js
+- tests/domain/people/hallDecidesUnderOccupation.test.js
+- tests/domain/people/hallLineReadsCrime.test.js
+- tests/domain/powerProseNameInSentences.test.js
 - tests/domain/rumors/rumourNames.test.js
 - tests/domain/seat/rulerBornChosenSent.test.js
 - tests/domain/serviceStopMarks.test.js
 - tests/domain/stateProseKernel.test.js
+- tests/domain/tailCorpusDefGuards.test.js
 - tests/domain/tailDefeconDisplayLines.test.js
 - tests/domain/titleKeyDoor127.test.js
 - tests/domain/townEdit/addPersonOverlay.test.js
-- tests/domain/townEdit/bookOfWorkings.test.js
-- tests/domain/townEdit/importTakenOff.test.js
 - tests/domain/townEdit/personAttributeConstraint.test.js
-- tests/domain/townEdit/removeEntry.test.js
 - tests/domain/townEdit/seatKept.test.js
 - tests/domain/townEdit/setQuarrel.test.js
 - tests/domain/viabilityRenderedPage.test.jsx
 - tests/domain/viabilitySelfSufficientDraw.test.js
 - tests/domain/viabilityTruePage.test.js
+- tests/domain/voices/voicePlan.test.js
 - tests/domain/worldFactRederive.test.js
+- tests/edgeFunctions/aiGroundingBundle.freshness.test.js
 - tests/generators/bar2PayAndGrain.test.js
 - tests/generators/bar3PowersLines.test.js
-- tests/generators/bar4ScenePresumption.test.js
 - tests/generators/bar8Income.test.js
 - tests/generators/bar8Scenes.test.js
+- tests/generators/blocLineSharedPower.test.js
 - tests/generators/coherenceAgreeCures.test.js
+- tests/generators/faultsRows.test.js
 - tests/generators/faultsWatch.test.js
 - tests/generators/foodShareOneHome.test.js
+- tests/generators/generationForkCensus.test.js
+- tests/generators/goodsExcludeHolds.test.js
 - tests/generators/houseOfWorkEarns.test.js
 - tests/generators/incomeLinesSayTheRecord.test.js
 - tests/generators/prosperityStanding.test.js
+- tests/generators/safetyDescSpread.test.js
 - tests/generators/stapleWithheldPageReads.test.js
-- tests/generators/tailDefeconBatch3Lines.test.js
+- tests/generators/stressLateReRead.test.js
+- tests/generators/terrainPoolsHookLines.test.js
 - tests/generators/timberHookForestHeld.test.js
 - tests/generators/timberManagedFelling.test.js
+- tests/generators/tollNamePrintedEverywhere.test.js
+- tests/generators/troubleHooksPools.test.js
 - tests/generators/weightPass.test.js
 - tests/joins/labelJoins.test.js
 - tests/lint/appVoice.walker.test.js
 - tests/lint/arcaneClassifierCensus.walker.test.js
 - tests/lint/barePopulationComparison.walker.test.js
+- tests/lint/builderModeName.walker.test.js
 - tests/lint/clampPrimitiveBaseline.test.js
 - tests/lint/contractTestAntiVacuity.walker.test.js
 - tests/lint/deepCloneHotPath.test.js
@@ -188,6 +245,7 @@ touched. (Only the tests that name a file this lane changed, and the walkers tha
 - tests/lint/editDeclarations.walker.test.js
 - tests/lint/entropyRootCensus.walker.test.js
 - tests/lint/exportTokenCoverage.test.js
+- tests/lint/factLayers.walker.test.js
 - tests/lint/generationForkRegistry.contract.test.js
 - tests/lint/governmentNeverAPower.walker.test.js
 - tests/lint/heldKeyWriterCensus.walker.test.js
@@ -202,7 +260,7 @@ touched. (Only the tests that name a file this lane changed, and the walkers tha
 - tests/lint/oneList.walker.test.js
 - tests/lint/oneSpelling.walker.test.js
 - tests/lint/pageClashCensus.walker.test.js
-- tests/lint/partyPlacingLines.walker.test.js
+- tests/lint/poolDominance.walker.test.js
 - tests/lint/presumedThings.walker.test.js
 - tests/lint/presumptionClasses.walker.test.js
 - tests/lint/priceLines.walker.test.js
@@ -210,30 +268,38 @@ touched. (Only the tests that name a file this lane changed, and the walkers tha
 - tests/lint/proseCorpusBytes.test.js
 - tests/lint/proseDrawnAnchors.walker.test.js
 - tests/lint/proseEntryContradiction.walker.test.js
-- tests/lint/proseMoveGrammar.walker.test.js
 - tests/lint/proseNumerics.test.js
 - tests/lint/proseWaveGate.walker.test.js
 - tests/lint/proseWiringCensus.walker.test.js
 - tests/lint/ruinFilterRoster.walker.test.js
 - tests/lint/samenessHideable.walker.test.js
 - tests/lint/seedLoopTotality.walker.test.js
+- tests/lint/serviceCategoryRegistration.walker.test.js
 - tests/lint/siteCoherenceRatchet.test.js
 - tests/lint/sourceCitationIntegrity.walker.test.js
 - tests/lint/sovereigntyLightingContract.walker.test.js
-- tests/lint/stablePickIds.walker.test.js
+- tests/lint/spBandFamilies.walker.test.js
 - tests/lint/styleLaw.walker.test.js
+- tests/lint/styleShorthandLonghand.walker.test.js
+- tests/lint/testRatchet.test.js
 - tests/lint/tradeListWriters.walker.test.js
 - tests/lint/tuningRegister.walker.test.js
+- tests/lint/usageCodes.walker.test.js
 - tests/lint/wiringCensusDeclared.walker.test.js
 - tests/lint/writerReach.walker.test.js
+- tests/pdf/chainStateThreeSurfaces.test.jsx
 - tests/pdf/goldenViewModel.test.js
+- tests/property/dossierProseManifest.test.js
 - tests/security/houseDescEyeClosed.test.jsx
+- tests/security/houseDescReadCensus.test.js
 - tests/security/readersFace.pglite.test.js
 - tests/ui/curlyMark.test.jsx
 - tests/ui/defenseTabFlow.test.js
 - tests/ui/dossier.smoke.test.jsx
 - tests/ui/dossierWordsHold.test.jsx
+- tests/ui/suggestionTallyTownPages.test.jsx
+- tests/ui/whatChangesPages.test.jsx
 - of tests/build: the committed bundle of the engine, the size of the worker, the landing page's fixture
 
 ## How to run the proof again
-npx vitest run tests/domain/townEdit/importCures.test.js tests/domain/townEdit/importTakenOff.test.js tests/domain/townEdit/importCuresPassing.test.js tests/domain/supply tests/data/goodsTable.test.js
+npx vitest run tests/domain/facts/foodBroughtIn.test.js tests/domain/townEdit/importCures.test.js tests/domain/townEdit/importTakenOff.test.js tests/domain/townEdit/importCuresPassing.test.js tests/domain/townEdit/importPairs.test.js tests/ui/whatChangesFollows.test.js tests/domain/supply tests/data/goodsTable.test.js

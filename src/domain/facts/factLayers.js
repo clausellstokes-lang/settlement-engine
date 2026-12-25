@@ -143,6 +143,7 @@ export const LEAVES = Object.freeze({
   // BAR4-CORPUS-ECO (the chair's FW1): a subsistence house tills for the table beside a food record with no grain
   ownPlots: home('ownPlots', 2, ['economicState', 'institutions']),
   storesMonths: home('storesMonths', 2, ['economicState']),
+  foodBroughtIn: home('foodBroughtIn', 2, ['economicState']), // the food record's pounds from outside
   growsMoreThanEats: home('growsMoreThanEats', 2, ['economicState']), // BAR6-DEFDESK (9c.nothing-over): the food record's flag
   imports: home('imports', 2, ['economicState']),
   exports: home('exports', 2, ['economicState']),
@@ -154,7 +155,7 @@ export const LEAVES = Object.freeze({
   // BAR4-CORPUS-DEF (C24893): a criminal revenue on the income list (`criminalIncome.js`)
   criminalIncome: home('criminalIncome', 2, ['availableServices', 'economicState']),
   // BAR2-PLACES (the chair's grant VW2): iron worked here (the chains) or imported past no siege (the crisis kinds)
-  ironAtHand: home('ironAtHand', 2, ['economicState', 'stress', 'stressors', 'activeConditions']),
+  ironAtHand: home('ironAtHand', 4, ['config', 'economicState', 'institutions', 'resourceAnalysis', 'stress', 'stressors', 'activeConditions']), // layer 4 since the account of goods answers first (c2b45fb3cb), as timberAtHand below: it reads the resource analysis (layer 3)
   // BAR4-HOUSES (H1 (ii)) and BAR4-SCENES (kind A1), ONE HOME (BAR4-SCENES-2, the chair's ruling of 2026-11-16 12:16 UTC):
   // how timber reaches the town's sawyers, by BAR4-RECORD's one reading (`houseInputAtHand.js`), in `timberAtHand.js`:
   // `timber at hand` its own ground (`local`); `timber reaches the saws` any kind (local or imported)
@@ -164,7 +165,7 @@ export const LEAVES = Object.freeze({
   // BAR4-SCENES (kind A1): enchanting among the services (`sceneSupply.js`)
   enchanting: home('enchanting', 2, ['availableServices']),
   // BAR4-SCENES-2 (HW1): a trade the scene shows is at work (`tradeAtWork.js`, on `houseInputAtHand.js :: housesShortOf`)
-  tradeAtWork: home('tradeAtWork', 4, ['institutions', 'resourceAnalysis', 'economicViability', 'config', 'economicState', 'stress', 'stressors', 'activeConditions'], { call: 'factsCall' }), // layer 4: it reads the resource analysis's gaps (layer 3); and the viability (layer 3, CLOSE-SWEEP S2)
+  tradeAtWork: home('tradeAtWork', 4, ['institutions', 'resourceAnalysis', 'economicViability', 'config', '_config', 'economicState', 'stress', 'stressors', 'activeConditions'], { call: 'factsCall' }), // `_config`: the law's marker, asked with the used-up ground of a mine. layer 4: it reads the resource analysis's gaps (layer 3); and the viability (layer 3, CLOSE-SWEEP S2)
   // BAR6-SCENES (6b): the goods of a scene of goods leaving are on the export list (`goodExported.js`)
   goodExported: home('goodExported', 2, ['economicState'], { call: 'factsCall' }),
   // TAIL-CLOSE-SRC-2 (the chair's SR2): what the place can keep up (`keep.js :: keepOf`, d7d7f7787), read off the prosperity label
@@ -229,7 +230,8 @@ export const LEAVES = Object.freeze({
   // ── layer 4: over the cast ──
   powersList: leaf({ layer: 4, module: 'domain/dossier/powerStrata.js', exported: 'derivePowerStrata', call: 'record', reads: ['powerStructure', 'config', '_config', 'economicState', 'institutions', 'npcs', 'stress', 'stressors', 'tier'],
     note: 'the one derivation of both lists the Power tab prints (the contenders and the roster); the fault of 16b is that both are titled alike, not a second derivation' }),
-  importsAsPrinted: leaf({ layer: 4, module: 'domain/display/tradeListDisplay.js', exported: 'importsAsPrinted', call: 'record', reads: ['activeConditions', 'availableServices', 'config', 'economicState', 'economicViability', 'history', 'institutions', 'npcs', 'powerStructure', 'resourceAnalysis', 'stress', 'stressors', 'tier'] }), // W2-C-LEAVES-4 item 2: the pills read the chain cards' crisis state (chainStateShown.js :: crisisOf); W2-C-LEAVES R2: a need the town makes (its live roster, through localProductionAsPrinted); W2-C-LEAVES-3 P1-a: the chain leaf's WORKED_BY_HOUSE reads the town's own live resources (config); CLOSE-SWEEP S2: and the viability (layer 3); BAR8 J-INCOME item 4: a live house's printed service row (dealtInHere reads availableServices, stratum 1)
+  // 2026-12-25: the viability left this row with c2b45fb3cb: a record with an account of goods answers before it (`houseInputAtHand.js`); one kept from before the account still reads it, below this layer
+  importsAsPrinted: leaf({ layer: 4, module: 'domain/display/tradeListDisplay.js', exported: 'importsAsPrinted', call: 'record', reads: ['activeConditions', 'availableServices', 'config', '_config', 'economicState', 'history', 'institutions', 'npcs', 'powerStructure', 'resourceAnalysis', 'stress', 'stressors', 'tier'] }), // W2-C-LEAVES-4 item 2: the pills read the chain cards' crisis state (chainStateShown.js :: crisisOf); W2-C-LEAVES R2: a need the town makes (its live roster, through localProductionAsPrinted); W2-C-LEAVES-3 P1-a: the chain leaf's WORKED_BY_HOUSE reads the town's own live resources (config); CLOSE-SWEEP S2: and the viability (layer 3); BAR8 J-INCOME item 4: a live house's printed service row (dealtInHere reads availableServices, stratum 1)
   // BAR6-HOUSES (the chair's ruling SV1): a sovereign given by the government, a power, a house, a person or the founding, or a
   // war or an occupation (`sovereign.js`); read at the settled record (the houses' late re-read)
   sovereign: home('sovereign', 4, ['history', 'institutions', 'npcs', 'powerStructure', 'stress', 'stressors']),

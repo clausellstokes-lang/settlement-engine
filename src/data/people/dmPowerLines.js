@@ -248,7 +248,7 @@ export const CAPTURE_LINES = Object.freeze({
   // BAR4-HISTORY (C26840, WEAK, 2026-11-16): the degree word reads the rung, as its own relation row says it ("hunting ... in
   // earnest but not catching all of it"): the ruler is ahead, not the fight won (was "is winning"; no longer, so the first-paint bytes do not rise)
   adversarial: Object.freeze([
-    (f) => `${cap(criminalsOf(f))} ${crimAgree(f, 'works', 'work')} against ${the(f.ruler)}, and ${the(f.ruler)} ${agree(f.ruler, 'is', 'are')} ahead. Nobody at ${agree(f.ruler, 'its', 'their')} head answers to the criminals.`,
+    (f) => `${cap(criminalsOf(f))} ${crimAgree(f, 'works', 'work')} against ${the(f.ruler)} and ${crimAgree(f, 'has', 'have')} not got the better of ${agree(f.ruler, 'it', 'them')}. Nobody at ${agree(f.ruler, 'its', 'their')} head answers to the criminals.`,
     (f) => `${the(f.ruler, true)} and ${criminalsOf(f)} are openly at odds. ${the(f.ruler, true)} ${agree(f.ruler, 'goes', 'go')} after ${powerPossessive(criminalsOf(f))} people when ${agree(f.ruler, 'it', 'they')} can catch them, and nobody in ${the(f.ruler)} protects them.`,
     (f) => `${cap(criminalsOf(f))} ${crimAgree(f, 'has', 'have')} no friend among the head, the second and the third of ${the(f.ruler)}. ${crimAgree(f, 'It survives', 'They survive')} by staying out of their sight.`,
   ]),

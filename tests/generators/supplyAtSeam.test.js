@@ -4,6 +4,9 @@
  * account's input read from the birth's own state is the input read from the stored record, letter for letter. Nothing
  * is written: the record born with the seam asked is the record born without it. Births: the suite's grid (twelve of
  * the banked corpus, each size calm and under one crisis), one town under a siege and the look's own city.
+ * RE-AIMED 2026-12-25: the goods sold are final at the end of `generateNarratives`, where the account of goods lays them with the prices, and what
+ * only passes through is written last of all (by 1a13ff4fbe and c2b45fb3c5, and by 6abc3e4ae6). So the whole input is asked there, the passing wares
+ * apart, and at the old seam everything but the goods sold.
  */
 import { describe, it, expect } from 'vitest';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
@@ -12,6 +15,7 @@ import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { censusGrid, configOf } from '../components/pageCensusWalk.shared.mjs';
 import { supplyTownInputs } from '../../src/domain/supply/supplyTownInputs.js';
 import { supplyInputAtSeam } from '../../src/generators/economy/supplyAtSeam.js';
+import { withoutPassingWares } from '../../src/domain/facts/passingHere.js';
 
 await loadGenerationLawPayloads();
 const births = [
@@ -25,10 +29,17 @@ describe('the adapter at the seam', () => {
   for (const b of births) {
     it(`${b.seed}: the input asked of the birth at the seam is the stored record's own`, () => {
       /** @type {any} */ let atSeam = null; // under the grid's law the government's own house is laid after the economy's last word: the houses are final one step on
-      const onStep = (/** @type {string} */ name, /** @type {any} */ ctx) => { if (name === 'powerEconomyReconcilePass') atSeam = supplyInputAtSeam(ctx); };
+      /** @type {any} */ let atPrices = null;
+      const onStep = (/** @type {string} */ name, /** @type {any} */ ctx) => {
+        if (name === 'powerEconomyReconcilePass') atSeam = supplyInputAtSeam(ctx);
+        if (name === 'generateNarratives') atPrices = supplyInputAtSeam(ctx);
+      };
       const s = generateSettlementPipeline(b.cfg, null, { seed: b.seed, customContent: {}, onStep });
+      const stored = supplyTownInputs({ ...s, economicState: { ...s.economicState, primaryExports: withoutPassingWares(s.economicState.primaryExports, s.economicState, s.config) } });
       expect(atSeam).not.toBe(null);
-      expect(atSeam).toEqual(supplyTownInputs(s));
+      expect(atPrices).not.toBe(null);
+      expect(atPrices).toEqual(stored);
+      expect({ ...atSeam, input: { ...atSeam.input, listed: stored.input.listed } }).toEqual(stored);
     });
   }
   it('asking it writes nothing: the record is the same bytes with or without the seam asked', () => {

@@ -98,6 +98,8 @@ await loadGenerationLawPayloads();
 // RE-AIMED 2026-12-24 (RANKS B, the owner's word: a place is worked out from what a person's house gives, its loyalty, its quarrels and their ties): the old houses of
 // u7p-metropolis-15, -21, -28 and -36 are led by somebody else than the office's holder now, so nobody outside holds those seats: u7p-town-43 and u7p-metropolis-55, -66,
 // -75 take their places, the lowest above them that show the same thing; u7p-metropolis-26's Merchants have another first
+// RE-KEYED 2026-12-25 (the ranks and the powers moved since): of the six, u7p-town-43's Merchants have another first, and u7p-metropolis-26, -55, -66, -75 -> -73, -123, -159,
+// -174; of the four with the old person's hook on the sheet, the same three -> u7p-city-67, u7p-metropolis-123, -198: each the lowest that shows the same thing
 const KEY = '_seatLawVersion';
 const OWNER = { audience: 'owner' };
 const READER = { audience: 'reader' };
@@ -187,11 +189,11 @@ describe('1. RED FIRST: the six kept-form transfers, through U5-STALE: every sur
     build(true);
     expectNoSeedFailures(collectSeedFailures([
       { settType: 'town', seed: 'u7p-town-8', form: 'Town Mayor', oldHouse: 'Artisans', oldPerson: 'Wolfrat Binder', oldTitle: 'the master smith', person: 'Nordewin Maier', hats: 'Mayor' },
-      { settType: 'town', seed: 'u7p-town-43', form: 'Town Council', oldHouse: 'Artisans', oldPerson: 'Aleidis Schenk', oldTitle: 'the master smith', person: 'Gunhild Pichler', hats: 'Mayor' },
-      { settType: 'metropolis', seed: 'u7p-metropolis-26', form: 'Grand Council', oldHouse: 'The Commercial Circle', oldPerson: 'Gertrud Schindler', oldTitle: 'the exchange master', person: 'Herinand Agihard', hats: 'Lord Mayor' },
-      { settType: 'metropolis', seed: 'u7p-metropolis-55', form: 'Grand Council', oldHouse: 'The Trade Compact', oldPerson: 'Saislind Sauer', oldTitle: 'the exchange master', person: 'Godelint Aldric', hats: 'Lord Mayor' },
-      { settType: 'metropolis', seed: 'u7p-metropolis-66', form: 'Grand Council', oldHouse: 'The Trade Compact', oldPerson: 'Volker Rotholzer der Junge', oldTitle: 'the exchange master', person: 'Tangmar Otnand', hats: 'Lord Mayor' },
-      { settType: 'metropolis', seed: 'u7p-metropolis-75', form: 'City-State Council', oldHouse: 'The Guild Alliance', oldPerson: 'Friedrich Schütze der Junge', oldTitle: 'the exchange master', person: 'Jutta Egorbalds', hats: 'First Councillor' },
+      { settType: 'town', seed: 'u7p-town-43', form: 'Town Council', oldHouse: 'Artisans', oldPerson: 'Aleidis Schenk', oldTitle: 'the master smith', person: 'Hrodhildis Wirth die Junge', hats: 'Mayor' },
+      { settType: 'metropolis', seed: 'u7p-metropolis-73', form: 'Grand Council', oldHouse: 'The Merchant Bloc', oldPerson: 'Liutfrid Overholzer', oldTitle: 'the exchange master', person: 'Giselbrecht Frosch', hats: 'Lord Mayor' },
+      { settType: 'metropolis', seed: 'u7p-metropolis-123', form: 'Grand Council', oldHouse: 'The Merchant Bloc', oldPerson: 'Adalwalt Braun', oldTitle: 'the exchange master', person: 'Herterich Sonne', hats: 'Lord Mayor' },
+      { settType: 'metropolis', seed: 'u7p-metropolis-159', form: 'Grand Council', oldHouse: 'The Merchant Bloc', oldPerson: 'Augard Baldobert', oldTitle: 'the exchange master', person: 'Swabhilt Westerhainer', hats: 'Lord Mayor' },
+      { settType: 'metropolis', seed: 'u7p-metropolis-174', form: 'Democratic assembly', oldHouse: 'The Merchant Bloc', oldPerson: 'Frida Sigehards', oldTitle: 'the exchange master', person: 'Tobias Eisenholzer', hats: 'Speaker of the Assembly' },
     ], ({ settType, seed, form, oldHouse, oldPerson, oldTitle, person, hats }) => {
       const born = bear(settType, seed);
       expect(seatLaw.resolveSeatLawVersion(born), `${seed}: born under the seat law`).toBe(2);
@@ -337,11 +339,11 @@ describe('5. the self-check: no false finding on the six, and a person truly out
     build(true);
     expectNoSeedFailures(collectSeedFailures([
       { settType: 'town', seed: 'u7p-town-8', person: 'Nordewin Maier' },
-      { settType: 'town', seed: 'u7p-town-43', person: 'Gunhild Pichler' },
-      { settType: 'metropolis', seed: 'u7p-metropolis-26', person: 'Herinand Agihard' },
-      { settType: 'metropolis', seed: 'u7p-metropolis-55', person: 'Godelint Aldric' },
-      { settType: 'metropolis', seed: 'u7p-metropolis-66', person: 'Tangmar Otnand' },
-      { settType: 'metropolis', seed: 'u7p-metropolis-75', person: 'Jutta Egorbalds' },
+      { settType: 'town', seed: 'u7p-town-43', person: 'Hrodhildis Wirth die Junge' },
+      { settType: 'metropolis', seed: 'u7p-metropolis-73', person: 'Giselbrecht Frosch' },
+      { settType: 'metropolis', seed: 'u7p-metropolis-123', person: 'Herterich Sonne' },
+      { settType: 'metropolis', seed: 'u7p-metropolis-159', person: 'Swabhilt Westerhainer' },
+      { settType: 'metropolis', seed: 'u7p-metropolis-174', person: 'Tobias Eisenholzer' },
     ], ({ settType, seed, person }) => {
       const after = dmTransfer(bear(settType, seed), seed, TAKER);
       expect(rulingChainOf(after).npc?.name, `${seed}: the chain's person`).toBe(person);
@@ -416,10 +418,10 @@ describe('8. the tonight sheet names the old house\'s person by no office word a
   it('the four whose hooks list the old person: the office word sits on the holder\'s first alone', () => {
     build(true);
     expectNoSeedFailures(collectSeedFailures([
-      { settType: 'town', seed: 'u7p-town-43', oldPerson: 'Aleidis Schenk', person: 'Gunhild Pichler', word: 'Mayor' },
-      { settType: 'metropolis', seed: 'u7p-metropolis-55', oldPerson: 'Saislind Sauer', person: 'Godelint Aldric', word: 'Lord Mayor' },
-      { settType: 'metropolis', seed: 'u7p-metropolis-66', oldPerson: 'Volker Rotholzer der Junge', person: 'Tangmar Otnand', word: 'Lord Mayor' },
-      { settType: 'metropolis', seed: 'u7p-metropolis-75', oldPerson: 'Friedrich Schütze der Junge', person: 'Jutta Egorbalds', word: 'First Councillor' },
+      { settType: 'town', seed: 'u7p-town-43', oldPerson: 'Aleidis Schenk', person: 'Hrodhildis Wirth die Junge', word: 'Mayor' },
+      { settType: 'city', seed: 'u7p-city-67', oldPerson: 'Rattrudis Krämer', person: 'Palswind Dagolfs', word: 'Master of the Guilds' },
+      { settType: 'metropolis', seed: 'u7p-metropolis-123', oldPerson: 'Adalwalt Braun', person: 'Herterich Sonne', word: 'Lord Mayor' },
+      { settType: 'metropolis', seed: 'u7p-metropolis-198', oldPerson: 'Ilse Lauendorfer', person: 'Liutgar Adalolts der Junge', word: 'First Magnate' },
     ], ({ settType, seed, oldPerson, person, word }) => {
       const born = bear(settType, seed);
       const was = composeTonightSheet(born);

@@ -13,6 +13,8 @@ import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { factsOf } from '../../src/domain/facts/factsOf.js';
 import { atomHolds } from '../../src/domain/facts/factVocabulary.js';
+import { textOf } from '../../src/domain/facts/textOf.js';
+import { CULTURE_PROFILES } from '../../src/data/cultureProfiles.js';
 import { hasInstitution } from '../../src/domain/facts/institutions.js';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import { buildJournalPages } from '../../src/foundry/journalPages.js';
@@ -62,7 +64,7 @@ const pdfArchitecture = (town) => {
 describe('W2-FIX-DATA-12: the measured rows in the data lane\'s files', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); }, 120_000);
 
-  test('#116: a commercial sawmill works the timber chain (r2r-town-1, r2s-under_siege-city-8, r2r-metropolis-5); r2r-town-12, with no timber house, keeps its timber unexploited', () => {
+  test('#116: a commercial sawmill works the timber chain (r2r-town-1, r2s-under_siege-city-8, r2r-metropolis-5); r2r-thorp-7, with no timber house, keeps its timber unexploited', () => {
     // RE-KEYED 2026-12-23 (RUN 24; the forge's figures set for the opening, SAMPLE CURES S1 to S18 and the six commits of the tuning): r2s-under_siege-city-3 -> -8,
     // the lowest of the family whose commercial sawmill stands
     expectNoSeedFailures(collectSeedFailures(['r2r-town-1', 'r2s-under_siege-city-8', 'r2r-metropolis-5'], (seed) => {
@@ -74,29 +76,44 @@ describe('W2-FIX-DATA-12: the measured rows in the data lane\'s files', () => {
       // anchored: the same journal row is shown directly above to be printed (not the empty row of a missing one)
       expect(journalTimberRow(town), seed).not.toMatch(/ · Unexploited · /);
     }), 'a commercial sawmill stands: the timber is not told unworked');
-    const keep = bornCensus('r2r-town-12');
+    // RE-KEYED 2026-12-25: r2r-town-12 -> r2r-thorp-7: carpenters stand in that town now, and no village, town or city of the first hundreds leaves its timber alone
+    const keep = bornCensus('r2r-thorp-7');
     expect(timberIn(keep, 'unexploited')).toContain('unexploited:timber');
     expect(journalTimberRow(keep)).toMatch(/ · Unexploited · /);
   }, 180_000);
 
-  test('the reader\'s C02/C08 (HIGH): the PDF\'s Architecture row holds the detail to its row\'s declaration (r2r-village-5 no market; r2r-city-26 no palisade, no river; r2s-occupied-thorp-3 no landing; r2r-village-12 no slope; r2r-city-0 no mountain); r2r-village-25, with a market, keeps it', () => {
+  test('the reader\'s C02/C08 (HIGH): the PDF\'s Architecture row holds the detail to its row\'s declaration (r2r-village-4 no market; r2r-city-18 no palisade, no river; r2s-occupied-thorp-3 and r2r-hamlet-20 no landing; r2r-city-0 no mountain); r2r-village-12 names no slope any more; r2r-village-25, with a market, keeps it', () => {
     // THE FORGE'S FIGURES SET FOR THE OPENING (2026-12-23, RUN 24). r2r-village-12 and r2r-city-0 are of another culture now, whose detail names a
     // slope and a mountain their ground does not have: a FINDING on the site (RUN 24's STATE, F1), so both seeds stay and stay red until the
     // line declares its ground. What they were chosen for, a market and a palisade by the river, is asked beside them of the lowest
     // seeds of the same two families that show it: r2r-village-5 and r2r-city-26.
+    // RE-AIMED 2026-12-25: a birth's own detail -> the same line laid on the record, as an older saved settlement holds it, by 42af2fc9e: a birth's
+    // line gives way to one that is so there, and the slope's line names no ground now (F1 is cured). The seeds are the lowest of their families whose
+    // culture holds such a line. Where a culture has no line that is so (a landing where no water is), a birth still keeps it, and the page leaves it out.
     const LACKS = /** @type {Record<string, [RegExp, string[]]>} */ ({
-      'r2r-village-5': [/market/, ['market']], 'r2r-city-26': [/palisade.*river/, ['palisade', 'river']],
-      'r2r-village-12': [/slope/, ['terrain: hills', 'terrain: mountain']], 'r2r-city-0': [/mountain/, ['terrain: mountain']],
+      'r2r-village-4': [/market/, ['market']], 'r2r-city-18': [/palisade.*river/, ['palisade', 'river']], 'r2r-city-0': [/mountain/, ['terrain: mountain']],
     });
-    expectNoSeedFailures(collectSeedFailures(['r2r-village-5', 'r2r-city-26', 'r2r-village-12', 'r2r-city-0', 'r2s-occupied-thorp-3'], (seed) => {
+    const BORN_LACKING = /** @type {Record<string, [RegExp, string[]]>} */ ({ 'r2s-occupied-thorp-3': [/landing/, ['navigable']], 'r2r-hamlet-20': [/waterfront/, ['navigable']] });
+    expectNoSeedFailures(collectSeedFailures([...Object.keys(LACKS), ...Object.keys(BORN_LACKING)], (seed) => {
       const town = bornCensus(seed);
+      if (BORN_LACKING[seed]) {
+        expect(String(town.culturalIdentity?.architecturalDetail), `premise: ${seed}'s detail names it`).toMatch(BORN_LACKING[seed][0]);
+        for (const atom of BORN_LACKING[seed][1]) expect(atomHolds(atom, factsOf(town)), `premise: ${seed} has no ${atom}`).toBe(false);
+      }
       if (LACKS[seed]) {
+        expect(String(town.culturalIdentity?.architecturalDetail), `${seed}: a birth says nothing the town lacks`).not.toMatch(LACKS[seed][0]); // anchored: `carries a detail` below holds it
+        expect(pdfArchitecture(town), `${seed}: and prints it`).toBe(town.culturalIdentity.architecturalDetail);
+        const line = CULTURE_PROFILES[town.culturalIdentity.key].architecturalDetails.map((/** @type {any} */ d) => String(textOf(d))).find((/** @type {string} */ d) => LACKS[seed][0].test(d));
+        town.culturalIdentity = { ...town.culturalIdentity, architecturalDetail: line };
         expect(String(town.culturalIdentity?.architecturalDetail), `premise: ${seed}'s detail names it`).toMatch(LACKS[seed][0]);
         for (const atom of LACKS[seed][1]) expect(atomHolds(atom, factsOf(town)), `premise: ${seed} has no ${atom}`).toBe(false);
       }
       expect(String(town.culturalIdentity?.architecturalDetail || ''), `${seed} carries a detail`).not.toBe('');
       expect(pdfArchitecture(town), seed).toBeNull();
     }), 'the detail names what the town lacks: the PDF prints no Architecture row');
+    const noSlope = bornCensus('r2r-village-12');
+    expect(noSlope.culturalIdentity.architecturalDetail).toBe('conical thatched roofs stand close together');
+    expect(pdfArchitecture(noSlope)).toBe('conical thatched roofs stand close together');
     const keep = bornCensus('r2r-village-25');
     expect(pdfArchitecture(keep)).toBe('market arcades run round the principal square');
   }, 180_000);
@@ -118,9 +135,10 @@ describe('W2-FIX-DATA-12: the measured rows in the data lane\'s files', () => {
     expect(String(bornCensus('r2r-city-28').arrivalScene || '')).toMatch(WINE);
   }, 180_000);
 
-  test('item 3 and the reader\'s A04: the smiths\' dominant pool claims no living by the forges (r2s-infiltrated-metropolis-3, r2r-town-47) and speaks only where a smith stands (r2r-town-26, r2s-mass_migration-town-0: a Smelter alone)', () => {
+  test('item 3 and the reader\'s A04: the smiths\' dominant pool claims no living by the forges (r2s-infiltrated-metropolis-3, r2r-town-47) and speaks only where a smith stands (r2r-town-92, r2r-city-8: a Smelter alone)', () => {
     const LIVES = /lives by its forges/;
-    const POOL = /hammering|Forge smoke|the anvils ring|new ironwork|hear a smithy at work/;
+    // RE-AIMED 2026-12-25: "You hear hammering ..." -> "Hammering from the forges carries ...", "... you can hear a smithy at work" -> "A smithy can be heard at work ...", by 6b022ba5f and 9419e8243
+    const POOL = /[Hh]ammering|Forge smoke|the anvils ring|new ironwork|smithy can be heard at work|smithies of|outside the workshops are mostly empty/;
     // RE-KEYED BY IDENTITY 2026-11-20 (L2, the chair's word of 15:35; the arrival pools APPENDED, so the draw moved): r2s-infiltrated-metropolis-3 -> r2r-metropolis-20 and r2r-town-47 ->
     // r2r-town-72 (the same tiers; a smith stands, the forge line is drawn), so the forge line's sound is read and its living is not
     // RE-KEYED 2026-12-23 (RUN 24; the forge's figures set for the opening, SAMPLE CURES S1 to S18 and the six commits of the tuning): r2r-town-72 -> r2r-town-3, the lowest
@@ -129,13 +147,15 @@ describe('W2-FIX-DATA-12: the measured rows in the data lane\'s files', () => {
       const town = bornCensus(seed);
       expect((town.institutions || []).some((/** @type {any} */ i) => /smith|forge|metalwork/i.test(i.name)), `premise: ${seed} holds a smith`).toBe(true);
       const a = String(town.arrivalScene || '');
-      expect(a, seed).toMatch(/You hear hammering from the forges wherever you are in|Down most of the lanes of .+ you can hear a smithy at work/);
+      expect(a, seed).toMatch(/Hammering from the forges carries all over|A smithy can be heard at work down most of the lanes of/);
       // anchored: the same arrival scene is shown directly above to print the forge line's sound
       expect(a, seed).not.toMatch(LIVES);
     }), 'the forge line names the sound, not the living');
-    expectNoSeedFailures(collectSeedFailures(['r2r-town-26', 'r2s-mass_migration-town-0'], (seed) => {
+    // RE-KEYED 2026-12-25: r2r-town-26 -> r2r-town-92, r2s-mass_migration-town-0 -> r2r-city-8: the lowest town and city with a Smelter and no smith (smiths stand in the two before)
+    expectNoSeedFailures(collectSeedFailures(['r2r-town-92', 'r2r-city-8'], (seed) => {
       const town = bornCensus(seed);
       const a = String(town.arrivalScene || '');
+      expect((town.institutions || []).map((/** @type {any} */ i) => i.name).filter((/** @type {string} */ n) => /smelter|smith|forge|metalwork/i.test(n)), `premise: ${seed} holds a Smelter alone`).toEqual(['Smelter']);
       expect(a, `${seed}: the arrival scene names its town`).toContain(town.name);
       // anchored: the same arrival scene is shown directly above to name its town (the scene's own hook)
       expect(a, seed).not.toMatch(POOL);

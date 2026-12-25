@@ -10,6 +10,7 @@
  *   5. the gap's colour by severity (`gc`): gapStripeOf;
  *   6. the exports' sort by value then good (`vOrder`) and the value's colour (`valColor`): exportsOf, valColor.
  */
+import { exportPotentialShown } from '../../../domain/display/exportPotentialShown.js';
 import { swatch } from '../../../design/tokens.js';
 import { RESOURCE_DISPLAY_LABELS, resourceDisplayName } from '../../../domain/display/resourceDisplayName.js';
 import { plainGoodName } from '../../../domain/display/tradeListDisplay.js';
@@ -71,9 +72,9 @@ export function groundsOf(r) {
 export const gapStripeOf = (sev) => (sev === 'high' ? swatch.danger : sev === 'medium' ? swatch['#A0762A'] : swatch['#6B5340']);
 
 // ── 6 · the exports (ResourcesTab :: the Export Potential sort) ──
-/** @param {any} res */
-export function exportsOf(res) {
+/** @param {any} res @param {any} [r] the settlement, for the note on a material that is finished here after all */
+export function exportsOf(res, r = null) {
   if (!(res.exports?.length > 0)) return [];
   // A to Z by the name each entry prints (the owner's word of 2026-12-12): the page prints no value (E-71 point 2 (e)).
-  return orderByName(res.exports, (e) => String(e.product || e.good || e.name || ''));
+  return orderByName(r ? exportPotentialShown(r) : res.exports, (e) => String(e.product || e.good || e.name || ''));
 }

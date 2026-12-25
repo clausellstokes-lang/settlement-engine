@@ -430,6 +430,7 @@ export const ENGINE_SHARED_DOMAIN_EXCISIONS = [
   '/src/domain/supply/settleTradeLists.js',
   '/src/domain/facts/chainWorking.js', // the trade lists ask it whether a ground is worked; no module of the first page does
   '/src/domain/supply/servicePrices.js',
+  '/src/domain/supply/waresSold.js', // the wares of an entry that is a good, moved out of servicePrices.js (the slips list, second round)
   '/src/domain/supply/supplyMarks.js',
   '/src/domain/supply/priceReasons.js',
   '/src/domain/supply/goodsAccount.js',
@@ -485,6 +486,9 @@ export const FIRSTPAINT2_LAZY_DOMAIN = [
   // ring of four, and the built site did not start. They ride with what they read. @guarded-by tests/build/bootSmoke.test.js (stage 1).
   '/src/domain/seat/majorPowers.js',
   '/src/domain/institutions/houseBonds.js',
+  // The same ring (2026-12-25): a person's want on the prices reads the ventures and the houses' names, which ride here; a generator reads it too.
+  '/src/domain/display/wantOnPrices.js',
+  '/src/domain/display/institutionSentenceNoun.js',
   // The answers of the houses are read by the engine alone, and read the law of fortune: by the derivation they stood for a first-load file and
   // drew fortuneLaw.js into the first-paint closure (tests/build/engineChunkLazy.test.js, FORTUNE U6).
   '/src/domain/institutions/crisisAnswers.js',

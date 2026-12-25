@@ -478,8 +478,8 @@ export function reviewSettlement(s, config, r) {
   }
 
   // ── X-49: the stores figure printed once, on the Economy tab
-  // RUNG2-F13: the held famine granary is the same stores row ("Stores: a granary of N months that the hall will not open.").
-  const STORE = /\b(?:Stores: a granary, [^.]+ of grain|Stores: a granary of [^.]+ that the hall will not open|No granary; [^.]+ in (?:household stores|the larder))\./g;
+  // RUNG2-F13: the held famine granary is the same stores row ("Stores: N months of grain, kept back by the hall."). 2026-12-25: the row counts no granary.
+  const STORE = /\b(?:Stores: [^.]+ of grain(?:, kept back by the hall|, and the [a-z]+ is eating into them)?|No granary; [^.]+ in (?:household stores|the larder))\./g;
   const storeHits = Object.entries(r.tabs).flatMap(([tab, text]) => (text.match(STORE) || []).map((q) => [tab, q]));
   const record = s.economicState?.foodSecurity?.foodRecord;
   const stored = record ? Number(storesMonthsOf(s)) : NaN;
@@ -509,7 +509,7 @@ export function reviewSettlement(s, config, r) {
   // ── X-52: the Food endurance line once on Defense, agreeing with the stores row
   const endurance = (r.tabs.defense.match(/Food endurance/g) || []).length;
   if (Number.isFinite(stored) && stored > 0 && endurance !== 1) add('X-52:endurance-not-once', 'defense', '', `${endurance} Food endurance lines; record holds ${stored} months`);
-  if (endurance > 0 && record?.hasGranary === false && /the granary\b/.test(r.tabs.defense.split('Food endurance')[1]?.slice(0, 300) || '')) add('X-52:endurance-disagrees', 'defense', r.tabs.defense.split('Food endurance')[1].slice(0, 200), 'names a granary the record does not hold');
+  if (endurance > 0 && record?.hasGranary === false && /the (?:granary|stored grain)\b/.test(r.tabs.defense.split('Food endurance')[1]?.slice(0, 300) || '')) add('X-52:endurance-disagrees', 'defense', r.tabs.defense.split('Food endurance')[1].slice(0, 200), 'names a granary the record does not hold');
 
   // ── A-01: "starving" in the record's hooks where the food record is fed
   if (record && !famineOf(s).starvingAllowed) { // CENSUS-1 fact 6: the famine home's one rule

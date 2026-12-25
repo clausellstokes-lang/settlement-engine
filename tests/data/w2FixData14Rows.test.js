@@ -34,14 +34,16 @@ describe('W2-FIX-DATA-14: the measured rows in the data lane\'s files', () => {
   // the lowest r2r-city that carries the need and its line), r2s-under_siege-city-0 the siege's form,
   // r2s-famine-metropolis-2 a famine and the Great cathedral, r2r-metropolis-8 the largest (344,689): each keeps its line.
   test('LV-CATHEDRAL: a cathedral\'s need for stone names the repairs it keeps up, never worship, pilgrimage or teaching', () => {
-    expectNoSeedFailures(collectSeedFailures(['r2r-city-19', 'r2s-under_siege-city-0', 'r2s-famine-metropolis-2', 'r2r-metropolis-8'], (seed) => {
+    // 2026-12-25: the town's culture names the house: "Great temple", and "Great sanctuary" in the two Celtic ones
+    const HOUSE = { 'r2r-city-19': 'Sanctuary', 'r2s-under_siege-city-0': 'Temple', 'r2s-famine-metropolis-2': 'Sanctuary', 'r2r-metropolis-8': 'Temple' };
+    expectNoSeedFailures(collectSeedFailures(Object.keys(HOUSE), (seed) => {
       const town = /** @type {any} */ (bornCensus(seed));
       const deps = (town.economicState?.tradeDependencies || []).filter((/** @type {any} */ d) => /cathedral/i.test(String(d.institution || '')));
       expect(deps.length, `${seed} carries a cathedral's need`).toBeGreaterThan(0);
       for (const d of deps) expect(d.affectedServices, seed).toEqual(['cathedral repairs']);
       const lines = (town.economicState?.activeChains || []).map((/** @type {any} */ c) => chainNeedLine(c, town)).filter(Boolean);
       expect(lines.filter((l) => /religious services|pilgrimage|theological|diocesan/i.test(l)), seed).toEqual([]);
-      expect(lines.some((l) => /^Cathedral repairs here depend on stone/.test(l)), `${seed} keeps the cathedral's need line`).toBe(true);
+      expect(lines.some((l) => l.startsWith(`${HOUSE[seed]} repairs here depend on stone`)), `${seed} keeps the cathedral's need line`).toBe(true);
     }), 'no cathedral need line names worship, pilgrimage or teaching');
   }, 240_000);
 

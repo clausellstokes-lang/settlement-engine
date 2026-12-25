@@ -230,8 +230,9 @@ const NEITHER = ['bar0-hamlet-calm-rand-45', 'bar0-hamlet-calm-rand-29', 'bar0-t
 /** the Unsafe twin's three towns (no watch, no court, no gaol), and two Unsafe cities that keep a watch and a court */
 // RE-KEYED 2026-12-23 (RUN 19; 3d53e4737e, what stands where): none of the three, nor r2r-city-0, reads Unsafe now; the lowest of each family that does and keeps none of the houses:
 // bar0-hamlet-calm-rand-47 and -137 (was -27, -29), r2r-thorp-73 (was -30); and the lowest Unsafe city with a watch and a court, r2r-city-5
-const UNSAFE_EMPTY = ['bar0-hamlet-calm-rand-47', 'bar0-hamlet-calm-rand-137', 'r2r-thorp-73'];
-const UNSAFE_KEPT = ['r2r-city-5', 'r2r-city-41'];
+// RE-KEYED 2026-12-25: r2r-thorp-73 -> -8, r2r-city-41 -> -9, why: 73 reads Dangerous and 41 Moderate now; the lowest of each family of the same case
+const UNSAFE_EMPTY = ['bar0-hamlet-calm-rand-47', 'bar0-hamlet-calm-rand-137', 'r2r-thorp-8'];
+const UNSAFE_KEPT = ['r2r-city-5', 'r2r-city-9'];
 // FR18 (2): a court with no gaol is in the arm by name ("Court only", "Town hall bench only"), so the atom's court half is
 // held as its prison half is ("Prison only": bar0-town-calm-rand-30, -46, bar0-town-occupied-rand-47)
 const OTHERS = ['bar0-town-calm-rand-45', 'bar0-town-calm-rand-28', 'bar0-town-calm-rand-30', 'bar0-town-calm-rand-46', 'bar0-town-occupied-rand-47', 'bar0-city-wartime-rand-32', 'r2r-town-5', 'r2r-village-3'];

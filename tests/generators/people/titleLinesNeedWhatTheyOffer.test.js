@@ -129,7 +129,7 @@ describe('TAIL-POWERS batch 1 · the towns read: what each prints instead (birth
     ],
     "r2s-under_siege-metropolis-3": [
         "the mine captain",
-        "Has kept back from the tally what ore the workings still give, and sold it to a smelter elsewhere",
+        "Has kept ore back from the tally, and sold it to a smelter elsewhere",
         "Covered up a cave-in that killed three men by sealing the gallery and reporting them as run off"
     ],
     "r2s-politically_fractured-hamlet-0": [

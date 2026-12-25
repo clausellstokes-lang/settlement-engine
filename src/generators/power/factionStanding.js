@@ -12,6 +12,7 @@ import { NOBLE_STILL_AHEAD, seatIsCouncil, withoutSeatAccess } from './claimStan
 import { STRESS_POWER_FACES } from '../../data/stressPowerFaces.js';
 import { isPowerOfACrisis } from '../../data/governmentGrid.js';
 import { coupContenders, coupRiskLabel } from '../../domain/rulingPowerCoup.js';
+import { WORTH_BUYING_WITHIN } from '../../domain/factions/clergyLines.js';
 import { inferFactionCategory } from './factionCategories.js';
 import { isCriminalPower } from '../../domain/people/allegiance.js';
 import { ruledByTheGrid, seatsByHolder } from '../../domain/seat/seatLaw.js';
@@ -215,7 +216,7 @@ export const annotateFactionStanding = (factions, force = { body: 'garrison' }, 
               ? (standing = topTwoGap <= 5 && levelCount >= 3
                   ? `${LADDER.level[0]}${namedCouncil(factions) ? 'council vote' : 'decision'}${LADDER.level[1]}`.replace(/^Three/, LEVEL_COUNT_WORDS[Math.min(levelCount, LEVEL_COUNT_WORDS.length - 1)]) // TAIL-POWERS-B: a vote only where a council sits; TAIL-POWERS-B-4: their number
                   : LADDER.atTable[0])
-              : gapAbove <= 10
+              : gapAbove <= 10 && power * WORTH_BUYING_WITHIN > topPower
                 ? (standing =
                     LADDER.worthBuying[0] +
                     (higherNeighbor ? powerNameWithArticle(higherNeighbor.faction) : 'the second power') +

@@ -70,7 +70,7 @@
   "src/components/compendium/CatalogTabs.jsx": {
    "magic": [
     {
-     "line": "const ladders = (id) => laddersFor('arcane').filter((l) => l.id === id && holds(ladderText(l)));",
+     "line": "const ladders = (id) => laddersFor('arcane').filter((l) => l.id === id && find.scale(l));",
      "reason": "another sense of the word (REVIEW-W2A F6, read): the compendium's ladder anchor, a catalogue heading, not a reading of the town (re-spelled 2026-12-22, the same reading: one line of the two that stood here)"
     }
    ]
@@ -127,14 +127,6 @@
     }
    ]
   },
-  "src/components/new/tabHelpers.js": {
-   "magic": [
-    {
-     "line": "const isMagicallySupplied = (impact) => /magical trade infrastructure/i.test(impact || '');",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
-    }
-   ]
-  },
   "src/components/new/tabs/DefenseTab.jsx": {
    "crime": [
     {
@@ -150,7 +142,7 @@
   "src/components/new/tabs/OverviewTab.jsx": {
    "faith": [
     {
-     "line": "<p className={/^[A-Za-z]\\s/.test(r.arrivalScene)?'lk-dropcap lk-overview-lone lk-i':'lk-dropcap lk-i'} data-testid=\"overview-place-arrival\"><FieldWords part={ARRIVAL} field={['arrivalScene']}>{thorpePrinted(churchLineShown(r.arrivalScene, r))}</FieldWords></p>",
+     "line": "<p className={/^[A-Za-z]\\s/.test(writtenFor(r, 'arrivalScene') ?? r.arrivalScene)?'lk-dropcap lk-overview-lone lk-i':'lk-dropcap lk-i'} data-testid=\"overview-place-arrival\"><FieldWords part={ARRIVAL} field={['arrivalScene']}>{writtenFor(r, 'arrivalScene') ?? thorpePrinted(churchLineShown(r.arrivalScene, r))}</FieldWords></p>",
      "reason": "another sense of the word (2026-12-22, read): no name test: the arrival scene's first letter is tested for its raised initial, and the word stands in the name of the print step churchLineShown on the same line"
     }
    ]
@@ -166,13 +158,7 @@
   "src/components/new/tabs/economicsView.js": {
    "crime": [
     {
-     "line": "const crimChains = (s?.economicState?.activeChains || []).filter(c => c.needKey === 'criminal_economy');",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
-    }
-   ],
-   "magic": [
-    {
-     "line": ": flowFilter === 'magic' ? chains.filter(c => c.status === 'magically_sustained' || c.magicNote)",
+     "line": "const crimChains = chainsOnPage(s).filter(c => c.needKey === 'criminal_economy');",
      "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
     }
    ]
@@ -397,11 +383,27 @@
     }
    ]
   },
+  "src/domain/display/offerStepsServed.js": {
+   "crime": [
+    {
+     "line": "const CRIMINAL_OFFERS = new Set(DERIVED_OFFERS.filter((d) => d.category === 'criminal').map((d) => d.name));",
+     "reason": "another sense of the word, read: the category of an entry of the services (`criminal`), so that a reader's page lists what the criminal services sell; it asks no fact of the settlement"
+    }
+   ]
+  },
   "src/domain/display/stateProse/powerStateProse.js": {
    "crime": [
     {
      "line": "return role === 'criminal revenue stream'",
      "reason": "seen when the arm began to read a helper a reader calls (D-9b, the chair's declared widening, 2026-12-05): another sense of the word, read: the operation-role reader's own fallback label (criminalOpRole.js :: criminalOpEcon) mapped to its pool key; it asks nothing of the town's crime"
+    }
+   ]
+  },
+  "src/domain/display/supplyLack.js": {
+   "magic": [
+    {
+     "line": "if (own.length === 0 || !own.every((c) => spent.includes(c.resourceKey) && c.status !== 'magically_sustained')) return false;",
+     "reason": "another sense of the word, read: a chain's stored state (`magically_sustained`), one of the states the chain itself keeps; whether magic works here is not asked"
     }
    ]
   },
@@ -839,11 +841,27 @@
     }
    ]
   },
+  "src/domain/supply/goodsTownInputs.js": {
+   "crime": [
+    {
+     "line": "if (id in SMUGGLERS && offered.includes('smuggling')) smuggled += NUM.smuggled * weight;",
+     "reason": "another sense of the word, read: the kind of service an institution offers (`smuggling`), summed for the account of goods; whether crime stands here is not asked"
+    }
+   ]
+  },
   "src/domain/townCartography/cartographyMorphology.js": {
    "crime": [
     {
      "line": "if (/corrupt|taint|blight|smuggl|graft/.test(text)) {",
      "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+    }
+   ]
+  },
+  "src/domain/townEdit/powerCards.js": {
+   "magic": [
+    {
+     "line": "const speaksOfHouses = (row) => powerOfRow(row) === 'mages' || ['International merchant houses', 'Maritime traders'].some((opening) => row.desc.startsWith(opening)) || row.desc.includes('warehousing');",
+     "reason": "another sense of the word, read: a power's stored key (`mages`), for the claims its card may keep after a step; whether anyone here works magic is not asked"
     }
    ]
   },
@@ -1518,10 +1536,6 @@
     {
      "line": "'Grain & agriculture': foodSources.includes('grain') || foodSources.includes('mill'),",
      "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
-    },
-    {
-     "line": "const lost = failed === 'grain' || failed === 'mill' ? ['grain', 'mill'] : [failed];",
-     "reason": "another sense of the word (2026-12-22, read): 'mill' is a food source of the failed-source fact (factVocabulary.js :: FOOD_SOURCE_ATOMS), not the house; foodways.js's row has the same sense"
     }
    ],
    "magic": [
@@ -1938,7 +1952,7 @@
    ],
    "magic": [
     {
-     "line": "`The ${pickRandom2(r.filter((s) => s.type === \"magical\"))?.name || \"this event\"} left the settlement more dependent on arcane resources, and more wary of them`, needs: ['magic', 'magic reliance: ≥ relied-upon'] }, // BAR5-MAGIC (rule 1a): a dependence the page's reliance word bears out",
+     "line": "`After the ${pickRandom2(r.filter((s) => s.type === \"magical\"))?.name || \"this event\"} this settlement became more careful about magic than its neighbours are`, colour: true },",
      "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
     },
     {
@@ -1946,15 +1960,15 @@
      "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
     },
     {
-     "line": "`After the ${pickRandom2(r.filter((s) => s.type === \"magical\"))?.name || \"this event\"} this settlement became more careful about magic than its neighbours are`, colour: true },",
+     "line": "`People here ask the magic-workers for help and have watched them closely since the ${pickRandom2(r.filter((s) => s.type === \"magical\"))?.name || \"this event\"}`, needs: ['magic', 'magic reliance: ≥ present'] },",
      "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
     },
     {
-     "line": "`People here ask the magic-workers for help and have watched them closely since the ${pickRandom2(r.filter((s) => s.type === \"magical\"))?.name || \"this event\"}`, needs: ['magic', 'magic reliance: ≥ present'] }, // BAR5-MAGIC (rule 1a, the inheritor read): magic-workers need a practitioner, which the page's None denies",
+     "line": "`The ${pickRandom2(r.filter((s) => s.type === \"magical\"))?.name || \"this event\"} left the settlement more dependent on arcane resources, and more wary of them`, needs: ['magic', 'magic reliance: ≥ relied-upon'] },",
      "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
     },
     {
-     "line": "`The settlement relies on arcane workings it has not entirely trusted since the ${pickRandom2(r.filter((s) => s.type === \"magical\"))?.name || \"this event\"}`, needs: ['magic', 'magic reliance: ≥ relied-upon'] }, // BAR5-MAGIC (rule 1a): a dependence the page's reliance word bears out",
+     "line": "`The settlement relies on arcane workings it has not entirely trusted since the ${pickRandom2(r.filter((s) => s.type === \"magical\"))?.name || \"this event\"}`, needs: ['magic', 'magic reliance: ≥ relied-upon'] },",
      "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
     },
     {
@@ -2408,6 +2422,18 @@
     {
      "line": "hasMagic: insts.some(i => institutionInCategory(i, 'magic')),",
      "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+    }
+   ]
+  },
+  "src/generators/safetyProfile.js": {
+   "crime": [
+    {
+     "line": "const gangStands = institutions.some((institution) => institutionMatchesRegex(institution, /thieves|criminal|gang|smuggler/i));",
+     "reason": "a second derivation of this family's fact by a name test outside its home, reported to the chair and not cured here; owed to its home: the small houses of crime below a town, counted by their names at the birth (2026-12-24)"
+    },
+    {
+     "line": "const smallCrime = tierAtLeast(tier, 'town') ? 0 : institutions.filter((institution) => institutionMatchesRegex(institution, /fence|bandit|smuggl|outlaw/i)).length;",
+     "reason": "a second derivation of this family's fact by a name test outside its home, reported to the chair and not cured here; owed to its home: the small houses of crime below a town, counted by their names at the birth (2026-12-24)"
     }
    ]
   },

@@ -5692,7 +5692,7 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no ruler: occupier"
           ],
-          "text": "{settlement} is occupied, but its own hall still governs; the occupier takes its tribute and leaves the running to the townsfolk.",
+          "text": "{settlement} is occupied, but its own hall still governs; the occupier takes its tribute and leaves the running to the people here.",
           "slots": [
             "settlement"
           ],
@@ -9074,7 +9074,7 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "visitor",
-          "text": "One or two things about {settlement} do not quite add up, and the townsfolk shrug them off like the weather.",
+          "text": "One or two things about {settlement} do not quite add up, and people here shrug them off like the weather.",
           "slots": [
             "settlement"
           ],
@@ -9917,7 +9917,7 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no crisis: under_siege"
           ],
-          "text": "A traveller passing through {settlement} can change coin, borrow or settle a debt at the town's bank without carrying the silver home.",
+          "text": "A traveller passing through {settlement} can change coin, borrow or settle a debt with the bankers here without carrying the silver home.",
           "slots": [
             "settlement"
           ],
@@ -9928,7 +9928,7 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no crisis: under_siege"
           ],
-          "text": "{settlement}'s larger dealings, from cargoes to building work, are paid for through its bank.",
+          "text": "{settlement}'s larger dealings, from cargoes to building work, are paid for through its bankers.",
           "slots": [
             "settlement"
           ],
@@ -9939,7 +9939,7 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "Townsfolk at {settlement} keep their savings at the bank and go there when they need to borrow.",
+          "text": "People at {settlement} keep their savings with the bankers and go to them when they need to borrow.",
           "slots": [
             "settlement"
           ],
@@ -9950,7 +9950,7 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "A trader wanting credit at {settlement} must satisfy the bank about who they are before it lends.",
+          "text": "A trader wanting credit at {settlement} must satisfy the bankers about who they are before they lend.",
           "slots": [
             "settlement"
           ],
@@ -10107,7 +10107,7 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
             "market",
             "guild"
           ],
-          "text": "The guilds are a power at {settlement}, and anyone trading at its market reckons with them.",
+          "text": "Those who make and sell things are a power at {settlement}, and anyone trading at its market reckons with them.",
           "slots": [
             "settlement"
           ],
@@ -10153,6 +10153,7 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
         {
           "angle": "street",
           "marks": [
+            "grain",
             "no crisis: under_siege",
             "no crisis: famine"
           ],
@@ -10311,7 +10312,7 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
           3,
           4
         ],
-        "readsCount": 2,
+        "readsCount": 3,
         "attach": []
       },
       "COMMERCE: a merchant guild, no bank": {
@@ -10329,7 +10330,7 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
           3,
           4
         ],
-        "readsCount": 4,
+        "readsCount": 5,
         "attach": []
       },
       "COMMERCE: craft guilds, no merchant guild": {
@@ -10347,7 +10348,7 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
           3,
           4
         ],
-        "readsCount": 4,
+        "readsCount": 5,
         "attach": []
       },
       "COMMERCE: a market, no guild": {
@@ -10369,7 +10370,7 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
           5,
           6
         ],
-        "readsCount": 5,
+        "readsCount": 6,
         "attach": []
       },
       "WAREHOUSES": {
@@ -10459,7 +10460,7 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "traveller",
-          "text": "The oldest houses in {settlement} stand at its middle, and everything newer has been built outward from them.",
+          "text": "The oldest part of {settlement} is its middle, and the newer houses have been built outward from there.",
           "slots": [
             "settlement"
           ],
@@ -11573,7 +11574,7 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
             "court sits",
             "prison"
           ],
-          "text": "{settlement} is visibly governed: it has a hall of justice, a gaol and officers to staff them.",
+          "text": "{settlement} is visibly governed: it has judges, a gaol and officers.",
           "slots": [
             "settlement"
           ],
@@ -11584,7 +11585,7 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
           "marks": [
             "court sits"
           ],
-          "text": "In {settlement} the law keeps a building of its own, and people take their quarrels there.",
+          "text": "In {settlement} people take their quarrels to court, and a judge decides them.",
           "slots": [
             "settlement"
           ],
@@ -11719,7 +11720,7 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
             "institution: temple",
             "no crisis: threat"
           ],
-          "text": "The cathedral stands taller than anything else in {settlement}, and travellers see it long before they arrive.",
+          "text": "The great temple stands taller than anything else in {settlement}, and travellers see it long before they arrive.",
           "slots": [
             "settlement"
           ],
@@ -11730,7 +11731,7 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
           "marks": [
             "institution: temple"
           ],
-          "text": "{settlement} sets its days by the cathedral bells: the feasts, the burials and the hours of work all follow them.",
+          "text": "{settlement} sets its days by the bells of the great temple: the feasts, the burials and the hours of work all follow them.",
           "slots": [
             "settlement"
           ],
@@ -11741,7 +11742,7 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
           "marks": [
             "institution: temple"
           ],
-          "text": "Ask the way anywhere in {settlement} and you will be given it from the cathedral.",
+          "text": "Ask the way anywhere in {settlement} and you will be given it from the great temple.",
           "slots": [
             "settlement"
           ],
@@ -11752,7 +11753,7 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
           "marks": [
             "institution: temple"
           ],
-          "text": "{settlement} keeps a cathedral, a bishop's church that the clergy of the whole district answer to.",
+          "text": "{settlement} keeps a great temple, and the clergy of the country around answer to its high priest.",
           "slots": [
             "settlement"
           ],
@@ -12117,7 +12118,7 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
             "tier: ≥ village",
             "no crisis: under_siege"
           ],
-          "text": "Much of the work in {settlement}'s workshops begins with unloading a cart.",
+          "text": "Some of the work in {settlement}'s workshops begins with unloading a cart.",
           "slots": [
             "settlement"
           ],

@@ -2,7 +2,7 @@ import { sameJson as same } from '../../kernel/sameJson.js';
 import { entityIdFor, eventIdFor } from '../../domain/dossier/entityLinks.js';
 import { factionIdFromName } from '../../lib/entities.js';
 import { CARD_KINDS } from '../../domain/display/galleryVeil.js';
-import { withHistoryShown } from '../../domain/display/historyShown.js';
+import { withHistoryShown } from '../../domain/display/historyShown.js'; import { constraintShown } from '../../domain/display/churchLinesElsewhere.js';
 import { printRecordOf } from '../../domain/display/printRecord.js';
 import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js';
 import { npcGoalShownOf, npcOnImportsOf } from '../../domain/display/npcInteriorityRead.js';
@@ -123,7 +123,7 @@ const PERSON_LINES = Object.freeze([
   ['secret', W.secretHead, (_t, c) => withStop(typeof c.secret === 'string' ? c.secret : text(c.secret?.what))],
   ['presentation', W.dealing, (_t, c) => text(c.presentation?.behaviour)],
   ['hook', W.hook, (_t, c) => text(list(c.plotHooks)[0])],
-  ['constraint', W.constraint, (t, c) => text(npcOnImportsOf(t, c).activeConstraint)],
+  ['constraint', W.constraint, (t, c) => text(constraintShown(npcOnImportsOf(t, c).activeConstraint, t))],
   ['tie', W.tie, (t, c) => { const told = personAttributeOptions(t, c.id, 'tie'); return text(told.ok && told.current ? personOf(t, told.current)?.name : ''); }],
 ]);
 

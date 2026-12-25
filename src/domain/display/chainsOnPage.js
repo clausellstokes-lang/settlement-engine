@@ -6,6 +6,8 @@
  * Every page that prints a chain, counts chains or filters them reads this list: the Economics page, the printed dossier, the
  * journal, daily life and the magic notes. The record is never written, and a chain that needs no change is handed on as it is.
  *
+ * And it prints it under the institutions that do the work here, from a ground that still gives (`chainWorkers.js`).
+ *
  * A row whose ware passes through is drawn as what it is: "Transit", through the institutions that carry it, with its wares as
  * its outputs. A chain that is no passing trade never says "Transit": it runs on its own, or on what is brought in.
  *
@@ -18,6 +20,9 @@ import { chainCarrierOf } from '../facts/chainCarrier.js';
 import { chainHousesOf } from './chainHouses.js';
 import { passingTradeOf } from '../facts/passingHere.js';
 import { PASSING_TRADE } from '../../data/passingTrade.js';
+import { chainAsWorkedHere } from './chainWorkers.js';
+import { importsTakenOff } from './crisisStoppedRow.js';
+import { waresBroughtBy } from '../supply/goodsTownInputs.js';
 
 /** @typedef {Record<string, unknown> & { status?: string, label?: string, needKey?: string, chainId?: string }} ChainRow */
 /** The states that say a chain is at work, though it may be short of something. */
@@ -29,6 +34,13 @@ const recorded = (town) => {
   return /** @type {ChainRow[]} */ ((Array.isArray(chains) ? chains : []).filter((c) => c && typeof c === 'object'));
 };
 
+/** What a chain of the passing table buys, or its makers work, that the maker of the settlement took off the imports. @param {ChainRow} chain @param {unknown} town @returns {string[]} */
+function takenOffFrom(chain, town) {
+  const { bought, from } = PASSING_TRADE[String(chain.chainId)] ?? { bought: [], from: null };
+  const wants = [...bought, ...(from?.goods ?? []).flatMap(waresBroughtBy)];
+  return importsTakenOff(town).filter((ware) => wants.includes(ware));
+}
+
 /** @param {ChainRow} chain @param {unknown} town @returns {ChainRow | null} the chain as a page draws it, or null where it stands on nothing */
 function onPage(chain, town) {
   const standing = chainStandingOf(chain, town);
@@ -38,9 +50,14 @@ function onPage(chain, town) {
     // a ware on its way through is held up by nothing the place lacks: only a crisis stops it, and the crisis is read apart
     return passing ? { ...chain, status: 'entrepot', supply: undefined, upstreamNote: null, processingInstitutions: [...passing.houses], outputs: passingWaresShown(chain, town), passes: true } : null;
   }
+  chain = /** @type {ChainRow} */ (chainAsWorkedHere(chain, town)); // who works it here, on what, and what comes of it
+  if (!chain) return null;
   const ware = Object.prototype.hasOwnProperty.call(PASSING_TRADE, String(chain.chainId)); // a ware the forge drew as not passing says entrepot: false
   if ((chain.entrepot !== true && !ware) || !AT_WORK.has(String(chain.status)) || ['own', 'substitute'].includes(chainCarrierOf(chain, town).kind)) return chain;
-  if (standing === 'bought') return { ...chain, status: 'vulnerable', supply: { state: 'bought', wares: [] } };
+  if (standing === 'bought') {
+    const gone = takenOffFrom(chain, town);
+    return gone.length > 0 ? { ...chain, status: 'impaired', supply: { state: 'short', wares: gone } } : { ...chain, status: 'vulnerable', supply: { state: 'bought', wares: [] } };
+  }
   return chain.status === 'entrepot' ? { ...chain, status: 'operational' } : chain;
 }
 

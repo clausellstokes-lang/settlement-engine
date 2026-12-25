@@ -5,8 +5,9 @@
  * players' page alike, `EconomicsTab.jsx` over `chainNeedShown.js :: chainNeedLine`) in Mesoamerican, Arabic, East Asian,
  * South Asian and steppe towns (28 of 250 such towns of M1's 550 births). The label is the stored chain dependency's
  * service (`economicData.js :: CATHEDRAL_REPAIRS`); it is read at print: in a town of one of the five cultures outside the six
- * European ones it prints "temple repairs" (the house-name seam's own word for that house, "Great temple"); the six European
- * cultures, and a record that names no culture, print it as stored. Nothing stored moves.
+ * European ones it prints "temple repairs" (the house-name seam's own word for that house, "Great temple"). SET TO THE NEW TRUTH
+ * 2026-12-25 (the slips about the place): the seam prints "Great temple" in the six European cultures too, so they say "temple
+ * repairs" beside it; a record that names no culture prints it as stored. Nothing stored moves.
  */
 import { describe, expect, it } from 'vitest';
 import { collectSeedFailures, expectNoSeedFailures } from '../../helpers/seedFailures.js';
@@ -36,12 +37,12 @@ async function born(culture, seed) {
 const needLines = (town) => (town.economicState?.activeChains || []).map((/** @type {any} */ c) => chainNeedLine(c, town)).filter(Boolean);
 
 describe('CL-2: the chain-need label follows the town\'s culture', () => {
-  it('the label is read at print: the five cultures outside Europe print the temple; the six European ones, and no culture, as stored', () => {
+  it('the label is read at print: every named culture prints the temple, whose row prints "Great temple"; no culture, as stored', () => {
     for (const culture of ['arabic', 'east_asian', 'mesoamerican', 'south_asian', 'steppe']) {
       expect(chainServiceShown('cathedral repairs', { config: { culture } }), culture).toBe('temple repairs');
     }
     for (const culture of ['germanic', 'latin', 'celtic', 'norse', 'slavic', 'greek']) {
-      expect(chainServiceShown('cathedral repairs', { config: { culture } }), culture).toBe('cathedral repairs');
+      expect(chainServiceShown('cathedral repairs', { config: { culture } }), culture).toBe(culture === 'celtic' ? 'sanctuary repairs' : 'temple repairs'); // the Celtic row prints "Great sanctuary"
     }
     expect(chainServiceShown('cathedral repairs', {}), 'a record that names no culture').toBe('cathedral repairs');
     expect(chainServiceShown('cathedral repairs', { culturalIdentity: { key: 'steppe' } }), 'a config-stripped save').toBe('temple repairs');
@@ -49,7 +50,7 @@ describe('CL-2: the chain-need label follows the town\'s culture', () => {
     expect(chainServiceShown('stonework', { config: { culture: 'arabic' } })).toBe('stonework');
   });
 
-  it('real births (M1\'s seeds): a Mesoamerican and an Arabic metropolis print "Temple repairs"; a Germanic one "Cathedral repairs"', async () => {
+  it('real births (M1\'s seeds): a Mesoamerican and an Arabic metropolis print "Temple repairs", and so does a Germanic one', async () => {
     await loadGenerationLawPayloads();
     // the births first (async), then EVERY town judged and the failures collected (seedLoopTotality: the true count)
     /** @type {Array<[string, any]>} */ const towns = [];
@@ -61,6 +62,6 @@ describe('CL-2: the chain-need label follows the town\'s culture', () => {
     });
     expectNoSeedFailures(failures, 'each non-European town prints "Temple repairs" and no cathedral');
     const eu = needLines(await born('germanic', 'm1-germanic-3'));
-    expect(eu.some((l) => /^Cathedral repairs here depend on stone/.test(l)), eu.join(' | ')).toBe(true);
+    expect(eu.some((l) => /^Temple repairs here depend on stone/.test(l)), eu.join(' | ')).toBe(true);
   }, 120000);
 });

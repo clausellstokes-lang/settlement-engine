@@ -28,7 +28,7 @@ const { T } = await import(/* @vite-ignore */ `data:text/javascript;base64,${Buf
 /** @param {string} s */
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 /** The trade head's low-standing twin (`npcStructure.js :: LOW_STANDING_TWIN`). */
-const LOW_TWIN_TRADE = 'Heads the leading house in the trade in quiet times, though its word counts for little beyond the trade.';
+const LOW_TWIN_TRADE = 'Heads the leading house in the trade, though its word counts for little beyond the trade.';
 import { npcInteriority } from '../../src/domain/display/npcInteriorityRead.js';
 import { NO_PATROL_LINE, NO_FORCE_LINE, forceLineOf } from '../../src/generators/power/militaryForceLine.js';
 import { DOSSIER_STATE_PROSE_POWER } from '../../src/data/dossierStateProse/power.generated.js';
@@ -165,7 +165,7 @@ describe('BAR5-POWERS · 1c and 1d (detector: law1c, law1d over the record\'s pr
     const tabs = {
       'Systems/Power': [...record.powerStructure.factions.map((f) => f.desc),
         String(noRival).replace('{seat}', 'Church Council').replace('{settlement}', 'Pratonovum').replace('{faction}', 'Church Council')],
-      'Summary/People': ['Ada Vintner ●', 'Heads the leading house in the trade in quiet times, with a secure hold and a real say.', 'Standing marginal'],
+      'Summary/People': ['Ada Vintner ●', 'Heads the leading house in the trade, with a secure hold on it and a real say.', 'Standing marginal'],
       'World/Daily life': [String(upLine).replace('{settlement}', 'Pratonovum')],
     };
     const laws = [...law1c({ record, tabs, town: 'control' }), ...law1d({ record, tabs, town: 'control' })].map((x) => x.law).sort();

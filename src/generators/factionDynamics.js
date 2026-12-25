@@ -607,7 +607,7 @@ export function computeFactionRelationships(factions, tier, instFlags, publicLeg
   const merc = findNonGov('merchant guild', 'merchant guilds', 'merchant oligarchy', 'grand guild', 'guild council');
   const craft= find('craft guild', 'artisan');
   const rel  = find('religious', 'church', 'clergy');
-  const crim = findNonGov('thiev', 'criminal', 'underworld', 'shadow');
+  const crim = findNonGov(...CRIME_WORDS);
   const noble= find('noble', 'landed gentry', 'manor');
   const _arcane=find('arcane', 'wizard', 'mage');
 
@@ -750,7 +750,7 @@ export function computeFactionRelationships(factions, tier, instFlags, publicLeg
         : MERCHANT_CRAFT_VOTE.sibling(merc.faction, craft.faction);
     } else {
       type = 'tense';
-      narrative = `Only the masters of ${say(craft)} know how to make what ${say(merc)} ${verb(merc, 'sells', 'sell')}, so the merchants pay their price.`;
+      narrative = `Nobody else here can make what ${say(craft)} ${verb(craft, 'makes', 'make')}, so the merchants pay their price.`;
     }
 
     direction = (instFlags?.economyOutput > 65) ? 'escalating'  // expanding economy; who captures the surplus?
@@ -800,9 +800,15 @@ export function computeFactionRelationships(factions, tier, instFlags, publicLeg
       ? `${say(noble)} ${verb(noble, 'holds', 'hold')} old rights ${say(gov)} cannot take away; nothing about land, inheritance or levies gets done without ${verb(noble, 'its', 'their')} agreement.`
       : type === 'dependent'
       ? `${say(noble)} ${verb(noble, 'lives', 'live')} under the rule of ${say(gov)} but ${verb(noble, 'keeps', 'keep')} enough rights of ${verb(noble, 'its', 'their')} own (${courtSits === false ? 'land, levies' : 'land, courts, levies'}) to bargain.` // FR25 (c): the twin, "courts" struck, where no court sits
-      : `${say(noble)} still ${verb(noble, 'has', 'have')} ${verb(noble, 'its', 'their')} titles, but ${merc && (merc.power || 0) > (noble.power || 0) ? 'merchant money and ' : ''}the hall's offices have taken most of ${verb(noble, 'its', 'their')} power.`; // R3-CODE-C-2 (#pf-90): merchant money only where a merchant power outranks them
+      : `${say(noble)} still ${verb(noble, 'has', 'have')} ${verb(noble, 'its', 'their')} titles, but ${merc && merc !== gov && (merc.power || 0) > (noble.power || 0) ? `merchant money and ${say(gov)} have` : `${say(gov)} ${verb(gov, 'has', 'have')}`} taken most of ${verb(noble, 'its', 'their')} power.`; // R3-CODE-C-2 (#pf-90): merchant money only where a merchant power outranks them
 
     if (!(type === 'subordinate' && nobleIsCreditor)) addRel({ pair: [noble.faction, gov.faction], type, direction: 'declining', ratio: Math.round(ratio*100)/100, narrative });
+  }
+
+  // nobody votes against a power it is bound to (SLIPS POWER): beside such a tie the pair votes together on trade alone
+  const vote = rels.find((r) => merc && craft && noble && r.narrative === MERCHANT_CRAFT_VOTE.against(merc.faction, craft.faction, noble.faction));
+  if (vote && rels.some((r) => r !== vote && r.pair.includes(noble.faction) && (r.pair.includes(merc.faction) || r.pair.includes(craft.faction)) && ['dependent', 'symbiotic'].includes(r.type))) {
+    vote.narrative = MERCHANT_CRAFT_VOTE.sibling(merc.faction, craft.faction);
   }
 
   // Deduplicate by pair (sorted key) — prevents double-relationships
@@ -1017,6 +1023,8 @@ const LEVY_SENTENCES = Object.freeze(/** @type {const} */ ([
   'The smaller traders say the rich ones mean to pay the least, so there is no agreement yet.',
 ]));
 
+/** The words the criminals' own power is found by, in the rows' writer and in its reader below alike. */
+const CRIME_WORDS = Object.freeze(['thiev', 'criminal', 'underworld', 'shadow']);
 /**
  * Are these the criminals, by the words the writer of the rows finds them by? Their place in a pair says what the row is: second beside the hall,
  * first beside the soldiers. (By the seat, a hall whose ruler had changed since stood in the criminals' place, and they hunted it.)
@@ -1024,5 +1032,5 @@ const LEVY_SENTENCES = Object.freeze(/** @type {const} */ ([
  */
 function isCrime(row) {
   const said = [governmentMatchName(bornNameOf(String(row.faction || ''))), String(row.category || '')].map((words) => words.toLowerCase());
-  return ['thiev', 'criminal', 'underworld', 'shadow'].some((word) => said.some((words) => words.includes(word)));
+  return CRIME_WORDS.some((word) => said.some((words) => words.includes(word)));
 }

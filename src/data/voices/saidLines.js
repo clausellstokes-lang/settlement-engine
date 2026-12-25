@@ -1367,7 +1367,7 @@ export const SAID_LINES = deepFreeze({
         welcoming: { text: 'My neighbour isn\'t getting paid, but the master still feeds everyone.' },
         transactional: { text: 'You do the work and then wait weeks for the money.' },
         cautious: { text: 'I\'m owed money. I don\'t want to make a fuss.' },
-        dismissive: { text: 'Wages late again.' },
+        dismissive: { text: 'Wages late again.', needs: ['tier: ≥ village'] },
       } },
     { id: 'SAID.tension.money.5', speaker: ['wronged', 'anyone'],
       versions: {

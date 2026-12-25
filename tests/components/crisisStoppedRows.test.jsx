@@ -72,7 +72,8 @@ const MARKED = [
   // RE-KEYED 2026-12-22 (RUN 2, the law of the seat and the names re-dealt every birth): r2s-under_siege-thorp-1 offers no bed now
   ['r2s-under_siege-thorp-0', 'services', 'A bed by the hearth and a place at a shared table, for a traveller who asks.', SIEGE], // 02383
   // RE-KEYED 2026-12-23 (RUN 22): was r2s-under_siege-thorp-1; no priest is sent for there now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
-  ['r2s-under_siege-thorp-23', 'services', 'Funeral rites, said by the parish priest, who comes or is sent for.', SIEGE], // 09525
+  // 2026-12-25 (a slip about the place): this thorp's house of worship is no church, so its line names no parish priest
+  ['r2s-under_siege-thorp-23', 'services', 'Funeral rites, said by an officiant, who comes or is sent for.', SIEGE], // 09525
   ['r2s-under_siege-thorp-1', 'institutions', 'Services mean a walk of a few miles to the village house of worship.', SIEGE], // HOUSES 17675
   ['r2s-plague_onset-city-0', 'services', 'The biggest trading days of the year, with merchants from distant regions.', OUTBREAK], // B19912
   ['r2s-plague_onset-city-0', 'services', 'Great shows, contests, and public pageants.', OUTBREAK], // B12194
@@ -118,7 +119,7 @@ const SHORT_MARKED = [
 ];
 /** S5 keep pairs: (seed, tab, a description that prints with no "Short of" before it): the input reaches the house. */
 const SHORT_KEEP = [
-  ['r2r-town-15', 'services', 'Plain, cheap plates, jugs, and storage crocks.'], // a potter clay reaches
+  ['r2r-town-15', 'services', 'Plain plates, jugs, and storage crocks.'], // a potter clay reaches
   // RE-KEYED 2026-12-23 (RUN 22): was r2r-town-15; it sells no brick now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
   // RE-KEYED 2026-12-25: r2r-town-11 -> town-18; no brick is sold there now; the joined lanes of 2026-12-24 and 25 (goods, trade and the people of a conflict) dealt the births anew; the lowest of the family that shows it
   ['r2r-town-18', 'services', 'Kiln-fired clay bricks for construction.'],
@@ -161,8 +162,9 @@ const BATCH2 = [
   ['r2s-plague_onset-hamlet-3', 'services', `${OUTBREAK} The rite that admits a person to the faith. Required for most civil recognition.`, null],
   ['r2s-under_siege-city-0', 'services', `${SIEGE} Interment outside the gates. The bearers and the cart are found by the ground.`, null], // 11805, 06145
   // RE-KEYED 2026-12-23 (RUN 22): was r2r-city-0; it prints no such row now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
-  ['r2r-city-1', 'services', 'Every parish served. The rites are open to all.', 'Every district has a temple.'], // B06916, 10717
-  ['r2s-under_siege-city-1', 'services', 'Every parish served. The rites are open to all.', 'Every district has a temple.'],
+  // 2026-12-25: neither city's houses of worship are churches, so neither has a parish
+  ['r2r-city-1', 'services', 'Every quarter served. The rites are open to all.', 'Every district has a temple.'], // B06916, 10717
+  ['r2s-under_siege-city-1', 'services', 'Every quarter served. The rites are open to all.', 'Every district has a temple.'],
   ['r2r-village-0', 'services', 'Shoes for cart horses and any other working horse', 'Essential for transport and cavalry'], // 07253
   // RE-KEYED 2026-12-24 (GOODS 2: every service is rolled on its own key, orders 103, 109 to 118): was r2r-thorp-50; its fishers sell none in bulk now; the lowest of the family that shows it
   ['r2r-thorp-30', 'services', 'Bulk purchase by households and institutions.', 'Bulk purchase by taverns'], // 04603, 31188 (no tavern stands); BAR2-SERVICES SV2 (2026-11-15): the twin re-keyed by its text, it names no inland trader

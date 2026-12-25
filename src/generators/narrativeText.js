@@ -18,7 +18,7 @@
  */
 
 import { random as _rng } from "../kernel/rngContext.js";
-import { pickRandom2 } from "./helpers.js"; /** A drawn history event of one type, by name ("this event" where none): the pool rows' own draw, in its own statement (TAIL-CLOSE-SRC-4, the chair's SR3 (a): the row keeps its declaration, the filter is read here). @param {any[]} r @param {string} type @returns {string} */ const drawnEventOfType = (r, type) => pickRandom2(r.filter((s) => s.type === type))?.name || "this event"; // one line, so no cited line moves
+import { isOrAre } from "../domain/facts/shapingEvent.js"; import { pickRandom2 } from "./helpers.js"; /** A drawn history event of one type, by name ("this event" where none): the pool rows' own draw, in its own statement (TAIL-CLOSE-SRC-4, the chair's SR3 (a): the row keeps its declaration, the filter is read here). @param {any[]} r @param {string} type @returns {string} */ const drawnEventOfType = (r, type) => pickRandom2(r.filter((s) => s.type === type))?.name || "this event"; // one line, so no cited line moves
 import { speakTierNoun } from "../domain/display/stateProse/stateProseKernel.js";
 import { prosperityLabelOf } from "../domain/prosperityRank.js"; import { PROSPERITY_WORDS } from "../domain/facts/factVocabulary.js"; // BAR7-SCENES (item 3): the war row reads the purse by the prosperity atom's own ladder
 import { powerNameWithArticle, powerVerb } from "../domain/display/powerSentenceName.js"; const agree = (/** @type {unknown} */ n, /** @type {string} */ one, /** @type {string} */ many) => powerVerb(n, one, many); /* NAMES-3 (CV7, the seventh chair's ruling, vetoable by the owner): a verb whose subject is a power (or its fallback wording), and an "it"/"its" said of a plural one, take that name's own number from the one reader; "they"/"their" after a singular one stand */ // BAR6-SCENES (LAW 10 rule 10h): a power inside a sentence takes its prose form; NAMES-1 (CN1): and its article
@@ -357,7 +357,7 @@ export const POLITICAL_FLAVOR = {
     // second point" was false in all 4 towns that print it (legitimacy Approved or Endorsed in three, one power in the
     // fourth): the line keeps its event and claims neither a contested right nor a plurality of powers.
     (r) =>
-      `The ${pickRandom2(r.filter((s) => s.type === "political"))?.name || "this event"} decided who holds power here, and every household still tells it the way its own side remembers it`,
+      `The ${pickRandom2(r.filter((s) => s.type === "political"))?.name || "this event"} changed who has a say here, and every household still tells it the way its own side remembers it`,
     (r) =>
       `People still ask in private whether the ${pickRandom2(r.filter((s) => s.type === "political"))?.name || "this event"} gave the present rulers any right to rule, and nobody in charge wants the question asked aloud`,
   ],
@@ -429,7 +429,7 @@ export const POLITICAL_FLAVOR = {
       const s = r.find((o) => o.severity === "catastrophic") || r[0];
       return s.type === "religious"
         ? `Civic and religious authority here have been very careful with each other ever since the ${s.name}`
-        : `The ${s.name} is why this place looks as it does, and little here is as it was before`;
+        : `The ${s.name} ${isOrAre(s.name)} why this place looks as it does, and little here is as it was before`;
     },
     (r) => {
       const s = r.find((o) => o.severity === "catastrophic") || r[0];
@@ -496,7 +496,7 @@ export const POLITICAL_FLAVOR = {
               ", ",
             )} and ${r[r.length - 1].name}`
         : majorNamesOf(r).length > 1 ? `The ${majorNamesOf(r)[0]} and the ${majorNamesOf(r)[1]} are the events people here still date things by` : r.some(isMajorEvent)
-          ? `The ${r.find(isMajorEvent).name} is the one event people here still date things by; the rest of its history is quieter`
+          ? `The ${r.find(isMajorEvent).name} ${isOrAre(r.find(isMajorEvent).name)} the one event people here still date things by; the rest of its history is quieter`
           : "Nothing big has ever happened here, as far as anyone knows", crisis: ['any'] },
     { text: (r) =>
       r.some((s) => s.type === "economic")
@@ -517,7 +517,7 @@ export const POLITICAL_FLAVOR = {
     // BAR8-SCENES (BR23 (2), 2026-11-17; a TWIN given by name, VETOABLE wording): under a live hard crisis, the past told without
     // calling the present steady; the branch of two great events is the original's own, true under any crisis
     { text: (r) =>
-      (majorNamesOf(r).length > 1 ? `It has come through the ${majorNamesOf(r)[0]} and the ${majorNamesOf(r)[1]}, and travellers still remember the place kindly` : r.some(isMajorEvent) ? `The ${r.find(isMajorEvent).name} is the one great event in its past, and what it faces now may be the second` : "No great event marks its past, and what it faces now may be the first"),
+      (majorNamesOf(r).length > 1 ? `It has come through the ${majorNamesOf(r)[0]} and the ${majorNamesOf(r)[1]}, and travellers still remember the place kindly` : r.some(isMajorEvent) ? `The ${r.find(isMajorEvent).name} ${isOrAre(r.find(isMajorEvent).name)} the one great event in its past, and what it faces now may be the second` : "No great event marks its past, and what it faces now may be the first"),
       twinOf: 'stable: long and steady', crisis: ['under_siege', 'famine', 'occupied', 'plague_onset', 'wartime'] },
   ],
   religious_heavy: [

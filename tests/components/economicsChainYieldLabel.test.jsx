@@ -10,6 +10,7 @@ import { cleanup, fireEvent, render } from '@testing-library/react';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { EconomicsTab } from '../../src/components/new/tabs/EconomicsTab.jsx';
 import { NORMALLY_YIELDS, chainYieldRefused } from '../../src/domain/chainYield.js';
+import { chainsOnPage } from '../../src/domain/display/chainsOnPage.js';
 import { chainLineShown } from '../../src/domain/display/supplyShown.js';
 import { chainAsShown } from '../../src/domain/display/chainStateShown.js';
 import { chainOutputsOnCard } from '../../src/domain/display/economicsCrisisMarks.js'; import { chainCardUnderCrisis } from '../../src/domain/display/chainUnderCrisis.js';
@@ -34,7 +35,8 @@ beforeAll(() => {
     // (yield-label-2, -9, -17, -20: the leather and cloth chains) print a card with no outputs and so no header. The count
     // reads the outputs the card prints, as the card reads them; the claim (one word per card, by the card's refusal) holds.
     // re-aimed 2026-12-24: a card that works on used-up ground makes its goods, so only one that stands still says "Normally yields"
-    const chains = (s.economicState?.activeChains || []).map((c) => ({ card: chainCardUnderCrisis(s, c, chainAsShown(c, s)), still: chainLineShown(s, c).state === 'stopped' }))
+    // the chains a page prints, as it prints them: a worked-out harvest has no card (the slips list, 102)
+    const chains = chainsOnPage(s).map((c) => ({ card: chainCardUnderCrisis(s, c, chainAsShown(c, s)), still: chainLineShown(s, c).state === 'stopped' }))
       .filter((c) => chainOutputsOnCard(c.card, s).length > 0);
     const refuses = (c) => c.still && chainYieldRefused(c.card);
     ROWS.push({ seed, text: container.textContent || '', atWork: chains.filter((c) => !c.still && chainYieldRefused(c.card)).length, refused: chains.filter(refuses).length, whole: chains.filter((c) => !refuses(c)).length, services: (s.economicState.institutionalServices || []).filter((x) => x.output).length }); // row 593: a service's output is labelled too

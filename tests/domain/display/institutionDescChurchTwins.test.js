@@ -96,7 +96,7 @@ describe('CL-3a: a house\'s description carries no church word in a town of the 
     expect(drawn, 'anti-vacuity: the owner\'s page draws a declared line the reader\'s does not').toBeGreaterThan(0);
   }, 120000);
 
-  it('REAL BIRTHS (M1\'s seeds): a Mesoamerican and a South Asian city print no church word in any house\'s description, on either audience; a Germanic one prints its lines as stored', async () => {
+  it('REAL BIRTHS (M1\'s seeds): a Mesoamerican and a South Asian city print no church word in any house\'s description, on either audience; a Germanic one prints its lines as stored, save the great house\'s, which prints no cathedral', async () => {
     await loadGenerationLawPayloads();
     // the births first (async), then EVERY house of every town judged and the failures collected (seedLoopTotality)
     /** @type {Array<[string, any]>} */ const towns = [];
@@ -118,6 +118,12 @@ describe('CL-3a: a house\'s description carries no church word in a town of the 
     const eu = await born('germanic', 'm1-germanic-3');
     const kept = eu.institutions.filter((/** @type {any} */ i) => twinIdentityOf(String(i.desc).trim()) !== null);
     expect(kept.length, 'anti-vacuity: the Germanic town holds lines of the table').toBeGreaterThan(0);
-    for (const inst of kept) expect(CHURCH.test(institutionDescShown(inst, eu, { audience: 'owner' })), inst.name).toBe(true);
+    // SET TO THE NEW TRUTH 2026-12-25 (a slip about the place): the row prints "Great temple" in a Germanic town too, so its line says no cathedral beside it
+    for (const inst of kept) {
+      const line = institutionDescShown(inst, eu, { audience: 'owner' });
+      if (/cathedral/i.test(inst.name)) expect(line, inst.name).not.toMatch(/cathedral/i); // anchored: the next arm reads a church's word on this same town's other houses
+      else expect(CHURCH.test(line), inst.name).toBe(true);
+    }
+    expect(kept.some((/** @type {any} */ i) => /cathedral/i.test(i.name)) && kept.some((/** @type {any} */ i) => !/cathedral/i.test(i.name)), 'both arms are read').toBe(true);
   }, 180000);
 });

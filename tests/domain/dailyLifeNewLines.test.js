@@ -36,7 +36,7 @@ const NEW_LINES = [
   { slot: 'outsider_impressions', branch: 'power', id: 'P13', text: 'Nothing of weight is agreed here without the leave of {power}.', needs: [] },
   { slot: 'outsider_impressions', branch: 'power', id: 'P14', text: 'Talk here keeps coming round to {power}.', needs: [] },
   { slot: 'outsider_impressions', branch: 'power.level', id: 'V4', text: 'Power here does not sit in one pair of hands, and it is best to ask around.', needs: [] },
-  { slot: 'outsider_impressions', branch: 'power.level', id: 'V5', text: 'With no single master here, getting anything done means winning over several sides.', needs: [] },
+  { slot: 'outsider_impressions', branch: 'power.level', id: 'V5', text: 'Getting anything done here means winning over several sides.', needs: [] }, // SLIPS POWER 2026-12-25: no "no single master" where one person rules
   { slot: 'outsider_impressions', branch: 'threat.monster_pressure.frontier', id: 'MF7', text: 'If you ask the way, people tell you where not to go as well. They are used to living close to the wild.', needs: [], excludes: ['crisis: under_siege'] },
   { slot: 'outsider_impressions', branch: 'threat.monster_pressure.frontier', id: 'MF8', text: 'Living this near the wild has made people watchful.', needs: [] },
   { slot: 'outsider_impressions', branch: 'threat.monster_pressure.frontier', id: 'MF9', text: 'Visitors who mean to go far into the wild country are warned off it by people who know it well.', needs: [], excludes: ['crisis: under_siege'] },

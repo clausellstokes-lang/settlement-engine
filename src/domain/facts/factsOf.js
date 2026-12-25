@@ -111,6 +111,8 @@ export function factsOf(record, options = {}) {
     get storesMonths() { return storesMonthsOf(record); },
     /** BAR6-DEFDESK (9c.nothing-over): the town grows more than it eats (`growsMoreThanEats.js`) */
     get growsMoreThanEats() { return growsMoreThanEatsOf(record); },
+    /** some food comes from outside (`foodBroughtIn.js`) */
+    get foodBroughtIn() { return foodBroughtInOf(record); },
     /** fact 3: walls / gate / watch / militia / garrison / hospital / healer */
     get defence() { return defenceOf(record); },
     /** the ONE composite (the vocabulary rulings §3): watch ∨ garrison ∨ militia ∨ hired company */
@@ -318,3 +320,4 @@ import { sickCareOf } from './sickCare.js'; // R24-A1 (CLOSE-7): at the END, no 
 import { foodProductionOf } from './foodProduction.js'; // CLOSE-7 THE MIRROR (R24d): at the END, no line above moves
 import { nothingLaidByShown, deepReservesShown } from './nothingLaidBy.js';
 export { withSurvivalBand } from './nothingLaidBy.js'; // S-D: re-exported for the guard assessment's purse lines (safetyProfile.js) // SURVEY S-B (S-B-1): at the END, no line above moves
+import { foodBroughtInOf } from './foodBroughtIn.js'; // at the END, no line above moves

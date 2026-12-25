@@ -12,6 +12,7 @@ import { chainsOnPage } from '../../src/domain/display/chainsOnPage.js';
 import { tradeListsAsPrinted } from '../../src/domain/display/tradeListDisplay.js';
 import { passingHousesOf } from '../../src/domain/facts/passingHere.js';
 import { PASSING_TRADE } from '../../src/data/passingTrade.js';
+import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
 const houses = (...names) => names.map((name) => ({ name }));
 const runs = (roster, seed, id, { route = 'port', land = [], tier = 'city' } = {}) => computeActiveChains(roster, land, tier, route, [], [], 50, [], seed).find((c) => c.chainId === id) ?? null;
@@ -29,12 +30,12 @@ describe('the draw', () => {
 
   it('answers the same for the same settlement, and one more right institution never closes a trade', () => {
     let opened = 0;
-    for (const seed of SEEDS) {
+    expectNoSeedFailures(collectSeedFailures(SEEDS, (seed) => {
       const one = passingTradeDrawn(seed, 'furs_north', 1);
       expect(passingTradeDrawn(seed, 'furs_north', 1)).toBe(one);
       if (one) expect(passingTradeDrawn(seed, 'furs_north', 3)).toBe(true);
       else if (passingTradeDrawn(seed, 'furs_north', 3)) opened += 1;
-    }
+    }), 'the same answer each time, and one more right institution never closes a trade');
     expect(opened).toBeGreaterThan(0);
   });
 
@@ -52,10 +53,10 @@ describe('the draw', () => {
   });
 
   it('is not made for a settlement with the ground itself, or for a chain that carries no ware', () => {
-    for (const seed of SEEDS.slice(0, 40)) {
+    expectNoSeedFailures(collectSeedFailures(SEEDS.slice(0, 40), (seed) => {
       expect(runs(houses("Hunter's lodge"), seed, 'furs_north', { land: ['hunting_grounds'] }).entrepot).toBe(true);
       expect(runs(houses('Money changers'), seed, 'transit_finance').status).toBe('entrepot');
-    }
+    }), 'no draw is made for a settlement with the ground itself');
   });
 
   it('leaves the makers their chain where the ware does not pass, and says it does not', () => {

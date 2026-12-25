@@ -83,7 +83,7 @@ describe('the reader says the record in words', () => {
     expect(r?.share).toBeCloseTo(c.economyOutput / c.raw.economy, 12);
     expect(factsOf(T.noMarket).market, 'anchored: the thorp holds no market').toBe(false);
     expect(outputInWords(T.noMarket)).toBe('It gets about three quarters of what its work could yield, held back by having no market.');
-    expect(outputInWords(T.all)).toBe('It gets all that its work could yield.');
+    expect(outputInWords(T.all)).toBe('The work done here earns all that it should.');
     expect(factsOf(T.siege).market, 'anchored: the besieged village holds a market').toBe(true);
     expect(outputInWords(T.siege)).toBe('It gets about half of what its work could yield.');
   });
@@ -91,9 +91,9 @@ describe('the reader says the record in words', () => {
   test('the ladder: each named fraction says itself, and the share between two takes the nearer', () => {
     /** @param {number} figure @param {number} dial */
     const at = (figure, dial) => outputInWords(rec(figure, dial, [MARKET]));
-    expect(at(50, 50)).toBe('It gets all that its work could yield.');
+    expect(at(50, 50)).toBe('The work done here earns all that it should.');
     expect(at(60, 50)).toBe('It gets more than its work alone could yield.');
-    expect(at(45, 50)).toBe('It gets nearly all of what its work could yield.');
+    expect(at(45, 50)).toBe('The work done here earns nearly all that it should.');
     expect(at(40, 50)).toBe('It gets about four fifths of what its work could yield.');
     expect(at(25, 50)).toBe('It gets about half of what its work could yield.');
     expect(at(12.5, 50)).toBe('It gets about a quarter of what its work could yield.');
@@ -111,7 +111,7 @@ describe('the reader says the record in words', () => {
   test('over born towns of every size: every line said, no figure and no working', () => {
     for (const town of T.sample) {
       const line = outputInWords(town);
-      expect(line, town._seed).toMatch(/^It gets .+ yield(, held back by having no market)?\.$/); // OUTPUT-FIX: the one drag, stated
+      expect(line, town._seed).toMatch(/^(?:It gets .+ yield(, held back by having no market)?|The work done here earns (?:nearly )?all that it should)\.$/); // the two top rungs speak of the work that is done (the slips list, 90 and 133); OUTPUT-FIX: the one drag, stated
       expect(String(line), town._seed).not.toMatch(WORKING); // anchored: the line was matched as a sentence just above
     }
   });
@@ -133,8 +133,8 @@ describe('the drag as a plain fact: no market (the chair\'s ruling of 15:16 UTC)
       expect(line, `anchored: ${figure} of 50 is said`).toMatch(/^It gets .+ yield\.$/);
       expect(line, `${figure} of 50 with a market`).not.toContain(HELD); // anchored: the line was matched as a sentence just above
     }
-    expect(outputInWords(rec(45, 50, []))).toBe('It gets nearly all of what its work could yield.');
-    expect(outputInWords(rec(50, 50, []))).toBe('It gets all that its work could yield.');
+    expect(outputInWords(rec(45, 50, []))).toBe('The work done here earns nearly all that it should.');
+    expect(outputInWords(rec(50, 50, []))).toBe('The work done here earns all that it should.');
     expect(outputInWords(rec(60, 50, []))).toBe('It gets more than its work alone could yield.');
   });
 

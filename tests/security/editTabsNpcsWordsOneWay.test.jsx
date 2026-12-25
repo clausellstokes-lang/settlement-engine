@@ -60,6 +60,8 @@ const PLACES = Object.freeze({
   'src/components/townPages/olderWords.js': 'helper',
   // the maker's own Chronicle: it hands what they changed to the entry, and prints nothing of its own
   'src/components/changeLog/changeFacts.js': 'helper',
+  // the words Edit mode opens a field with, as the page prints them: a town whose house of worship is no church says no church here (2026-12-25)
+  'src/components/editKit/printedWords.js': 'helper',
 });
 
 describe('G-T7: the census of the places that print a person\'s constraint', () => {
@@ -70,8 +72,8 @@ describe('G-T7: the census of the places that print a person\'s constraint', () 
     expect(found.sort()).toEqual(Object.keys(PLACES).sort());
     for (const file of found.filter((f) => PLACES[f] === 'kit')) {
       const lines = readFileSync(join(ROOT, file), 'utf8').split('\n');
-      // a printing line hands the words to the page: `text={npc.activeConstraint}` or `{npc.activeConstraint}` as a child
-      const printing = lines.filter((l) => /text=\{npc\.activeConstraint\}|>\{npc\.activeConstraint\}</.test(l));
+      // a printing line hands the words to the page, since 2026-12-25 through the town's own word for its house of worship: `text={npc.activeConstraint}` or `{npc.activeConstraint}` as a child
+      const printing = lines.filter((l) => /text=\{(?:constraintShown\()?npc\.activeConstraint\b|>\{npc\.activeConstraint\}</.test(l));
       expect(printing.length).toBeGreaterThan(0);
       for (const l of printing) expect(l).toMatch(/<(FieldWords|ConstraintWords)\b/);
     }

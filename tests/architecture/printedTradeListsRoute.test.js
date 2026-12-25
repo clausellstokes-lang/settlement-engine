@@ -31,7 +31,7 @@ const ALLOWED = /** @type {ReadonlyArray<[string, string, string]>} */ ([
   // THE SWITCH (2026-12-14, T-19): the ledger took EconomicsTab.jsx's path; the old tab's row left with its code
   ['src/components/new/tabs/EconomicsTab.jsx', '...((c.outputs || []).slice(0, 3))', 'custom chains print as their author defined them'],
   ['src/pdf/sections/EconomicsTrade.jsx', '...(c.outputs || [])]', 'custom chains print as their author defined them'],
-  ['src/pdf/sections/SupplyChainFlow.jsx', '(town ? chainOutputsOnCard(chain, town) : (chain.outputs', 'NO TOWN, NO PAGE: the card\'s outputs need the town; the one product caller (EconomicsTrade) always hands it, so only a bare chain fixture reaches this (and its mark prints nothing: MS-1 ROUTES 2)'],
+  ['src/pdf/sections/SupplyChainFlow.jsx', "(town ? chainOutputsOnCard(chain, town, { audience: 'owner' }) : (chain.outputs", 'NO TOWN, NO PAGE: the card\'s outputs need the town; the one product caller (EconomicsTrade) always hands it, so only a bare chain fixture reaches this (and its mark prints nothing: MS-1 ROUTES 2)'],
   ['src/pdf/lib/viewModelBodySlices.js', 'outputs: c?.outputs || [],', 'a CARRIER, not a print: the killswitch rows print the card\'s outputs (EconomicsTrade.jsx :: outsShown)'],
   ['src/pdf/lib/viewModelBodySlices.js', 'primaryExports:     ec.primaryExports || []', 'a CARRIER, not a print: the view model carries the record (the printed list rides beside it as exportsShown, and every print reads that)'],
   ['src/pdf/lib/viewModelBodySlices.js', 'inst?.products || inst?.outputs', 'a house\'s own products, not a chain'],
@@ -45,7 +45,7 @@ const ALLOWED = /** @type {ReadonlyArray<[string, string, string]>} */ ([
   ['src/components/new/generalDeskRead.js', 'primaryImports: tradeListsAsPrinted(', 'DS-GEN-18\'s reading BY ITS NAME: its value is the page\'s printed import list (ROUTES 4)'],
   // the pages that take a good out (REMOVING 1, 2026-12-22): the lists say WHICH goods are the settlement's own; the words are the page's own
   ['src/components/townPages/heldNames.js', "side === 'export' ? [eco.primaryExports, 'exports'] : [eco.primaryImports", 'the stored labels a removal is keyed by, kept to those the printed lists show (tradeListsAsPrinted, the line below it; all of them where a stop of trade prints a side empty), each named by the page\'s own word (tradePillWord, goodNamePrinted)'],
-  ['src/components/townPages/heldNames.js', "tradePillWord(label, side === 'primaryExports'", 'the side\'s key in a test, not a read: the good is named by the page\'s own word'],
+  ['src/components/townPages/heldNames.js', "tradePillWord(tradeMarkOf(label).label, side === 'primaryExports'", 'the side\'s key in a test, not a read: the good is named by the page\'s own word'],
   ['src/components/townPages/heldNames.js', "...goods('primaryExports'), ...goods('primaryImports')", 'a COMPARISON, not a print of the list: the goods that stood before a removal and do not after it, each named by the page\'s own word'],
   // the Chronicle (CHRONICLE 2): what an entry says went or came of the pages' own lists is read off the pages themselves
   ['src/components/changeLog/changeFacts.js', "...run(list(s?.economicState?.primaryExports)", 'a COMPARISON, not a print of the list: the goods that came to the settlement or left it with a change, each named by the page\'s own word (goodNamePrinted)'],

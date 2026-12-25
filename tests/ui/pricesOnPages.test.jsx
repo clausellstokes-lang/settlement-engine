@@ -30,6 +30,7 @@ const GIVEN = {
 let plain; let town; let siege;
 beforeAll(async () => {
   plain = await forgedTown();
+  plain.economicState.primaryImports = [...plain.economicState.primaryImports, 'Alchemical reagents']; // a reason names a ware from outside where an import does (the slips list, 49)
   town = pricedTown(plain, GIVEN);
   // RE-KEYED 2026-12-25: Fresh bread -> Grain grinding for what the siege curtails, and Accommodation -> Fresh bread for what is stopped: by the account of goods (order of 2026-12-24) the bakers
   // of each besieged town of the first 200 have nothing left to bake with, and the inns' beds are curtailed

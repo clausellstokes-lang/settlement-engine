@@ -13,6 +13,7 @@ export const TENSION_NAMES = Object.freeze({
   guild_conflict: 'Guild conflict',
   infiltration_fear: 'Infiltration fear',
   leadership_vacuum: 'Leadership vacuum',
+  legitimacy_crisis: 'Right to rule',
   magical_controversy: 'Magical controversy',
   occupation_legacy: 'Occupation legacy',
   outside_debt: 'External debt',

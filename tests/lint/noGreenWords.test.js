@@ -37,7 +37,6 @@ const LEAVE = [
   ['src/components/primitives/Button.jsx', '--oc-btn-blotsuccess', 'the same blot'],
   ['src/components/settlement/eventComposer/EventComposerConstants.js', 'background: \'#1a5a28\', color: \'#fff\'', 'the ground of a press under pale words (read by nothing)'],
   ['src/components/map/WorldMapOverlays.jsx', 'swatch.info : swatch.success', 'the ground of the map\'s notice under pale words (the closed Realm)'],
-  ['src/components/auth/authUI.jsx', 'fill="#34A853"', 'another company\'s mark'],
   ['src/components/auth/authUI.jsx', 'success: { bg: \'#f0faf2\', border: \'#a8d8b0\', text: INK }', 'a ground and a frame that nothing draws (guarded: the chair named the words alone)'],
   ['src/components/AccountMenu.jsx', 'isElevated ? SLATE : GREEN', 'the rule of the name\'s slip on the arrow; the name is ink'],
   ['src/design/townMapStyles.js', '', 'a map\'s drawing'],

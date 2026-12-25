@@ -84,7 +84,7 @@ import { legibilityRung } from './legibilityRung.js'; import { craftReasonCorpus
 import { powerNameInSentence, powerSentenceName, withBornPowerLine, withPossessiveTurnedLine } from '../powerSentenceName.js'; // d2's pools: a simpler base name's words
 import { wallsAnswered } from '../../defense/defenseFacts.js';
 import { defenceOf } from '../../facts/defence.js';
-import { marketOf } from '../../facts/market.js';
+import { bankByName, marketOf } from '../../facts/market.js';
 import { crisisAnswered } from '../../crisis/crisisFacts.js'; import { printedRuleNameOf, ruleSaidOf } from '../../seat/seatRead.js'; import { withRulerPronouns } from './rulerPronouns.js';
 import { factsAnswered } from '../../facts/factsAnswered.js'; import { shapeYieldingKey } from '../../facts/shapingEvent.js'; // BAR4-HISTORY T1-SHAPE
 
@@ -717,7 +717,7 @@ export function legacyPoolKey(annotations) {
 export function livingMemoryEventName(hist) {
   const said = text(hist?.siegeNarrative);
   const tensions = Array.isArray(hist?.currentTensions) ? hist.currentTensions : [];
-  const m = /^The (.+?) is still present in living memory[.:] /.exec(said); // a colon in older saves
+  const m = /^The (.+?) (?:is|are) still present in living memory[.:] /.exec(said); // a colon in older saves
   if (!m || tensions.length === 0 || !CORPUS['DS-GEN-16'].pools['LIVING-MEMORY']) return null;
   return `The ${m[1]}`;
 }
@@ -1244,11 +1244,14 @@ export function marketPoolKey(state) {
  * live roster's booleans name (`economicState.compound.inst`), the strongest one said. A bank
  * outranks a merchant guild, a merchant guild outranks craft guilds alone, and a bare market
  * speaks only with none of the three. No commercial house at all is silence (NO-MARKET says it).
+ * The flag counts money changers as a bank; given the record, "the bank" is said only where one stands by that name, and a
+ * place of money changers alone speaks of its guilds or its market.
  * @param {{hasMarket?: unknown, hasGuild?: unknown, hasMerchantGuild?: unknown, hasBank?: unknown}|null|undefined} inst
+ * @param {unknown} [record] the settlement
  * @returns {string|null}
  */
-export function commercePoolKey(inst) {
-  if (inst?.hasBank === true) return 'COMMERCE: a bank';
+export function commercePoolKey(inst, record = undefined) {
+  if (inst?.hasBank === true && (!record || typeof record !== 'object' || bankByName(record))) return 'COMMERCE: a bank';
   if (inst?.hasMerchantGuild === true && inst?.hasGuild === true) return 'COMMERCE: a merchant guild, no bank';
   if (inst?.hasGuild === true) return 'COMMERCE: craft guilds, no merchant guild';
   if (inst?.hasMarket === true) return 'COMMERCE: a market, no guild';
@@ -2163,7 +2166,7 @@ export function generalStateProse(settlement, readings = {}, options = {}) {
       warnings,
       ground: rung('DS-GEN-12', groundPoolKey(readings.terrainType), ''),
       market: rung('DS-GEN-13', marketPoolKey(readings), ''),
-      commerce: rung('DS-GEN-13', commercePoolKey(readings.inst), ''),
+      commerce: rung('DS-GEN-13', commercePoolKey(readings.inst, settlement), ''),
       warehouses: rung('DS-GEN-13', warehousesPoolKey(readings.inst), ''),
       institutions: rung('DS-GEN-17', institutionsPoolKey(readings.inst, settlement), ''),
       // DS-GEN-17's two GREAT HOUSE lenses (W4 PEOPLE, C5): the cathedral, the monastery.

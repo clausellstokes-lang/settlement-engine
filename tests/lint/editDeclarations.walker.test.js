@@ -424,12 +424,12 @@ describe('EM-A1 — the declaration walker: pools, the pencil, the root join and
 
     // ⛔ THE LOOKAHEAD IS LOAD-BEARING, MEASURED AND NOT ASSUMED. `config.terrain` is a PREFIX of
     // both `config.terrainOverride` and `config.terrainType`, so a bare substring scores it at
-    // FIVE in the very step that reads it nowhere — the clause would have passed on the exact
+    // EIGHT in the very step that reads it nowhere — the clause would have passed on the exact
     // spelling it exists to refuse.
     const resolveConfigSource = readFileSync(join(ROOT, stepPathFor('resolveConfig')), 'utf8');
     const bareSubstring = (resolveConfigSource.match(/config\.terrain/g) ?? []).length;
-    expect(bareSubstring, 'a bare substring join scores the refused spelling as a PASS').toBe(5);
+    expect(bareSubstring, 'a bare substring join scores the refused spelling as a PASS').toBe(8); // RE-AIMED 2026-12-25: 5 -> 8, all of config.terrainOverride: the land chosen is read by the culture's lines (42af2fc9e1) and by the road (f2116d5bf7)
     expect(configReadCount(resolveConfigSource, 'terrain'), 'the lookahead scores the same spelling ZERO').toBe(0);
-    expect(configReadCount(resolveConfigSource, 'terrainOverride'), 'and it still finds the real key').toBe(5);
+    expect(configReadCount(resolveConfigSource, 'terrainOverride'), 'and it still finds the real key').toBe(8);
   });
 });
