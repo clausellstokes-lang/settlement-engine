@@ -339,7 +339,9 @@ describe('THE GENERAL DESK DRAWS ON THE OVERVIEW TAB — and is silent for a fre
       narrativeNote: null, onNavigateTab: () => {}, publicDossier: false, playerView: false, worldState: null,
     }));
     const p1 = lone.getByTestId('overview-place-arrival');
-    expect(p1.textContent).toBe('A merchant argues with a carter at the gate.');
+    // the space after the big letter stands in an element of its own, so that a browser keeps it for whoever copies the scene (it gave "Amerchant")
+    expect(p1.textContent).toBe('A\u00a0merchant argues with a carter at the gate.');
+    expect(p1.querySelector('.lk-overview-space')?.textContent).toBe('\u00a0');
     expect(p1.className.split(' ')).toEqual(['lk-dropcap', 'lk-overview-lone', 'lk-i']); // re-aimed (LOOK SUMMARY 1): the kit's drop-cap, the Overview sheet's --lone
     lone.unmount();
     const plain = render(e(OverviewTab, {
@@ -348,6 +350,7 @@ describe('THE GENERAL DESK DRAWS ON THE OVERVIEW TAB — and is silent for a fre
     }));
     const p2 = plain.getByTestId('overview-place-arrival');
     expect(p2.textContent).toBe('The road narrows at the gate.');
+    expect(p2.querySelector('.lk-overview-space')).toBeNull();
     expect(p2.className, 'a many-letter first word keeps the plain drop-cap').toBe('lk-dropcap lk-i'); // re-aimed (LOOK SUMMARY 1)
   });
 

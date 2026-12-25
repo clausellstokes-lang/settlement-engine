@@ -13,6 +13,7 @@ import { generateTradeNarrative2 } from '../../../generators/history/historyEven
 import { TIMELINE_CATEGORY_TYPES } from '../../../generators/history/historyPolicyData.js';
 import { withSiegeEndings } from '../../../generators/history/siegeEnding.js';
 import { HISTORICAL_EVENTS_DATA } from '../../../data/historyData.js';
+import { eventAsPrinted } from '../../display/historyShown.js';
 import { withStop } from '../../display/townText.js';
 import { eventsTheSeatNames } from '../../seat/pastReasons.js';
 import { cardAt, inPlaces, pastOf } from './past.js';
@@ -67,7 +68,8 @@ export function ready({ settlement, houses, address, field }) {
       const key = `${config._seed}::ready::${address}::${template.type}::${i}`;
       const drawn = onReadyStream(key, () => collapseAtFounding(generateEventNarrative({ ...template, severity: [event.severity] }, event.yearsAgo,
         generateTradeNarrative2(/** @type {any} */ (CATEGORY_OF.get(template.type)), context) || {}, /** @type {any} */ (key), /** @type {any} */ (facts)), template.type, age));
-      const [anew] = withSiegeEndings([{ ...drawn, templateType: template.type }], config, houses);
+      const [written] = withSiegeEndings([{ ...drawn, templateType: template.type }], config, houses);
+      const anew = eventAsPrinted(written, settlement); // what is offered is what the page would print: laid, it is the maker's own and prints as it stands
       if (told.has(anew.name)) continue;
       if (itsOwn) {
         for (const line of /** @type {string[]} */ (/** @type {any} */ (anew)[field[0]])) {

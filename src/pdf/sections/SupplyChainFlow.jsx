@@ -28,11 +28,11 @@ import { printedGroupingOf } from '../../data/categoryVocabulary.js'; // LISTS W
  * stands under it. Nothing where it has neither a paragraph nor a content. No wrapping View: a heading that opens one
  * does not move to the next page with its first lines.
  */
-export function ChapterPart({ title, stateProse = null, tab = '', mounts = [], children = null }) {
+export function ChapterPart({ title, stateProse = null, tab = '', mounts = [], children = null, ahead = undefined }) {
   if (!children && statePositions(stateProse, tab, mounts).length === 0) return null;
   return (
     <>
-      <Heading level={3} marginTop={space.md} marginBottom={3}>{title}</Heading>
+      <Heading level={3} marginTop={space.md} marginBottom={3} ahead={ahead}>{title}</Heading>
       <StateProse stateProse={stateProse} tab={tab} mounts={mounts} />
       {children}
     </>

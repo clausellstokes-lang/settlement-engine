@@ -84,7 +84,7 @@ describe('ROUND THREE · the food label reads one home on the Daily Life tile an
     cleanup();
     return tile;
   };
-  test('each reader town: the tile prints the Tonight sheet\'s food word, and never "Secure" or "Surplus" beside a deficit', async () => {
+  test('each reader town: the tile prints the Tonight sheet\'s food word, and never "Secure" or "Surplus" beside a gap that is one', async () => {
     await loadGenerationLawPayloads();
     /** @type {Record<string, { tile: string | null, tonight: string, gap: number }>} */
     const got = {};
@@ -95,10 +95,11 @@ describe('ROUND THREE · the food label reads one home on the Daily Life tile an
     }
     expectNoSeedFailures(collectSeedFailures(SEEDS, (seed) => { expect(got[seed].tile, seed).toBe(got[seed].tonight); }), 'every tile reads its Tonight word');
     expect(got['rr2s-city-famine-rand-1'].tile).toBe('Active famine');
-    expect(got['rpf-thorp-occupied-13']).toMatchObject({ tile: 'Pressured', gap: 2 });
-    expect(got['rpf-thorp-succession_void-13']).toMatchObject({ tile: 'Pressured', gap: 5 });
+    // SLIPS ECONOMY E2, 2026-12-25: a gap of food is one from more than five parts in a hundred on (facts/foodGap.js)
+    expect(got['rpf-thorp-occupied-13']).toMatchObject({ tile: 'Secure', gap: 2 });
+    expect(got['rpf-thorp-succession_void-13']).toMatchObject({ tile: 'Secure', gap: 5 });
     expect(got['rpf-thorp-under_siege-13'].tile).toBe('Deficit');
-    expectNoSeedFailures(collectSeedFailures(SEEDS, (seed) => { if (got[seed].gap > 0) expect(['Secure', 'Surplus'], seed).not.toContain(got[seed].tile); }), 'no tile of plenty beside an unmet need'); // anchored: each tile is asserted equal to its Tonight word above
+    expectNoSeedFailures(collectSeedFailures(SEEDS, (seed) => { if (got[seed].gap > 5) expect(['Secure', 'Surplus'], seed).not.toContain(got[seed].tile); }), 'no tile of plenty beside an unmet need'); // anchored: each tile is asserted equal to its Tonight word above
   }, 300000);
   test('GUARD: a town whose record leaves no need unmet keeps "Secure" on both', async () => {
     await loadGenerationLawPayloads();

@@ -120,7 +120,7 @@ export const COMMERCIAL_RECEIPTS = Object.freeze({
   // cc.provision — routine, public
   commercial_provision: [
     (x) => `${x.counterpart} sold ${x.settlement} the ${x.good} it needed, in the season it was needed.`,
-    (x) => `The bread at ${x.settlement} came from ${x.counterpart}'s wagons this winter, and the bakers said so.`,
+    (x) => `The food at ${x.settlement} came from ${x.counterpart}'s wagons this winter, and the cooks said so.`,
     (x) => `The granary book at ${x.settlement} names ${x.counterpart} in every entry of the lean months.`,
     (x) => `${x.settlement} owes ${x.counterpart} a full granary, and debts of that kind are remembered longest.`,
     (x) => `${x.counterpart} made no speech about it; the wagons arrived.`,
@@ -132,7 +132,7 @@ export const COMMERCIAL_RECEIPTS = Object.freeze({
   // cc.famine_profiteering — major, public
   commercial_famine_profiteering: [
     (x) => `${x.settlement} says ${x.house} sold dear to it while the granaries of ${x.counterpart} stood full.`,
-    (x) => `In the bread queues of ${x.settlement} they name ${x.house}, and they do not say the name kindly.`,
+    (x) => `In the food queues of ${x.settlement} they name ${x.house}, and they do not say the name kindly.`,
     (x) => `The relief book at ${x.settlement} records what ${x.counterpart} asked for ${x.good} in the hungry season, and the clerks underlined it.`,
     (x) => `What ${x.counterpart} took from ${x.settlement} in the famine will be argued at every table for a generation.`,
     (x) => `${x.counterpart} calls it the market; ${x.settlement} lived through that winter and calls it something else.`,
@@ -145,12 +145,12 @@ export const COMMERCIAL_RECEIPTS = Object.freeze({
     (x) => `What ${x.counterpart} gave in the lean season will be spoken of when the next bargain is struck.`,
     (x) => `${x.counterpart} sent the ${x.good} quietly; ${x.settlement} has been loud about it ever since.`,
     (x) => `Carters on the road say they passed ${x.counterpart}'s wagons going the other way, loaded, and were waved through the toll.`,
-    (x) => `A baker at ${x.settlement} kept one of ${x.counterpart}'s empty sacks nailed above the oven, and would tell you why.`,
+    (x) => `A cook at ${x.settlement} kept one of ${x.counterpart}'s empty sacks nailed above the hearth, and would tell you why.`,
   ],
   // cc.dependency_fear — notable, public
   commercial_dependency_fear: [
     (x) => `${x.settlement} buys its ${x.good} from ${x.counterpart} and from nowhere else, and the court has begun to say so aloud.`,
-    (x) => `In the guildhall at ${x.settlement} they ask what happens to the bread if the ${x.route} closes.`,
+    (x) => `In the guildhall at ${x.settlement} they ask what happens to the food if the ${x.route} closes.`,
     (x) => `The books at ${x.settlement} show one supplier of ${x.good} and no second name: a column that reads as a leash.`,
     (x) => `So long as ${x.counterpart} holds the only road for ${x.good}, every quarrel between them will be argued on ${x.counterpart}'s terms.`,
     (x) => `${x.counterpart} calls it a partnership; ${x.settlement} has begun to call it a rope, though not yet in public.`,

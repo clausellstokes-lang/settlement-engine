@@ -131,7 +131,17 @@ export function incomeDescShown(town, src, ordinaryOf = null) {
   // live in the generator, which this layer does not import, `tests/build/domainGeneratorsBoundary.test.js`)
   // LEFT-CHAIN L7: the caller is told whether the share's working houses stand idle beside a mine at work (`forgeIdleHere`)
   const ordinary = mark === null && ordinaryOf ? ordinaryOf(src?.desc, town, { forgeIdle: forgeIdleHere(town, src) }) : null;
-  return churchLineShown(markedDescription(mark, isCriminalLine(src) ? criminalLineWords(src?.desc) : harvestLineShown(town, ordinary ?? src?.desc)), /** @type {never} */ (town)); // SOUTH ASIAN BUILD 1, U1: the culture's words
+  return churchLineShown(markedDescription(mark, isCriminalLine(src) ? criminalLineWords(src?.desc) : bySize(harvestLineShown(town, ordinary ?? src?.desc), town, /** @type {{ percentage?: unknown }} */ (src))), /** @type {never} */ (town)); // SOUTH ASIAN BUILD 1, U1: the culture's words
+}
+
+/** The claim of an income's line that only a large share bears out, and how far down the list it still holds. */
+const LARGEST_CLAIM = ', one of the largest sources of public money', LARGEST_AMONG = 3;
+/** An income is called one of the largest by its share, not by its name: below the first three the claim leaves the line. @param {unknown} desc @param {unknown} town @param {{ percentage?: unknown } | null | undefined} src @returns {unknown} */
+function bySize(desc, town, src) {
+  if (typeof desc !== 'string' || !desc.includes(LARGEST_CLAIM)) return desc;
+  const all = /** @type {{ economicState?: { incomeSources?: unknown } } | null | undefined} */ (town)?.economicState?.incomeSources;
+  const larger = (Array.isArray(all) ? all : []).filter((row) => Number(row?.percentage) > Number(src?.percentage)).length;
+  return larger < LARGEST_AMONG ? desc : desc.replace(LARGEST_CLAIM, '');
 }
 
 /** The metal share's title (`crisisDependence.js :: INCOME_TRADE_HOUSES`). */

@@ -9,7 +9,7 @@
  * standing is the factionStanding table's own sentence for the final roster; every other line is left as it was born.
  */
 import { annotateFactionStanding } from './factionStanding.js';
-import { MERCHANT_CRAFT_VOTE } from '../factionDynamics.js';
+import { MERCHANT_CRAFT_VOTE, sidesTogether } from '../factionDynamics.js';
 import { legitimacyHeldTensions } from '../../data/historyData.js'; // BAR4-HISTORY C26792
 import { inferFactionCategory } from './factionCategories.js';
 import { standsHere } from './ownLines.js';
@@ -190,7 +190,7 @@ export function settleNarrativesToRoster(powerStructure, annotated) {
   const next = rows.map((row) => {
     const [merchants, craft] = Array.isArray(row?.pair) ? row.pair.map(String) : [];
     if (!merchants || !craft) return row;
-    if (!gone.some((name) => row.narrative === MERCHANT_CRAFT_VOTE.against(merchants, craft, name))) return row;
+    if (!gone.some((name) => sidesTogether(row.narrative) === MERCHANT_CRAFT_VOTE.against(merchants, craft, name))) return row;
     moved = true;
     return { ...row, narrative: MERCHANT_CRAFT_VOTE.sibling(merchants, craft) };
   });
