@@ -1,5 +1,7 @@
 # DESIGN — GALLERY ACCOUNT-STANDING BADGES + THE SPONSORED SHOWCASE
 
+How the site looks and how it speaks is decided by [`BRAND_AND_STYLE.md`](BRAND_AND_STYLE.md). Where this file says otherwise, the guide is right.
+
 ## Fable 5 architecture, 2026-08-01, from owner dictation (far-future feature, designed
 ## exhaustively now by owner order). Status: PARKED DESIGN — activation is owner-gated
 ## (money surface + legal review + migration train). Implementation = the external

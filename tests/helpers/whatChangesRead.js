@@ -17,6 +17,7 @@ import { quarrelChoices } from '../../src/domain/townEdit/setQuarrel.js';
 import { CARD_KINDS } from '../../src/domain/display/galleryVeil.js';
 import { unityOf } from '../../src/generators/people/unity.js';
 import { statusCase } from '../../src/domain/display/labelCase.js';
+import { tieKindShown } from '../../src/domain/relationships/cardTies.js';
 import { powerNameWithArticle } from '../../src/data/people/powerSentenceName.js';
 
 export const SIZES = Object.freeze(['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis']);
@@ -170,16 +171,16 @@ export function movedBetween(stood, b) {
   const people = (s) => new Map(list(s.npcs).map((p) => [String(p.id), p]));
   const [was, now] = [people(a), people(b)];
   const nameOf = (id) => (now.get(String(id)) ?? was.get(String(id))).name;
-  const ties = betweenBoth(a, b, (s) => list(s.relationships).map((t) => [String(t.from), String(t.to), statusCase(t.typeName || t.type)]), (x, y, k) => `${nameOf(x)} and ${nameOf(y)}: ${k}`);
+  const ties = betweenBoth(a, b, (s) => list(s.relationships).map((t) => [String(t.from), String(t.to), tieKindShown(t.typeName || t.type)]), (x, y, k) => `${nameOf(x)} and ${nameOf(y)}: ${k}`);
   // a tie that keeps its two and its kind and is told in other words; one whose words only took a new name, of a person or of a power, is not
   const given = new Set([...[...anew].map((pair) => pair.join(' ')), ...[...was].filter(([id, p]) => now.has(id) && now.get(id).name !== p.name).flatMap(([id, p]) => `${p.name} ${now.get(id).name}`)].flatMap((names) => names.toLowerCase().split(/[\s'\u2019,.;:-]+/)));
   /** two sentences less every word of a name that was given or lost */
   const less = (said) => said.split(/[\s'\u2019,.;:-]+/).filter((w) => !given.has(w.toLowerCase())).join(' ');
   const saysOther = (x, y) => (given.size ? less(x) !== less(y) : x !== y);
-  const keyOf = (t) => [t.from, t.to, statusCase(t.typeName || t.type)].join('>');
+  const keyOf = (t) => [t.from, t.to, tieKindShown(t.typeName || t.type)].join('>');
   const said = (t) => [words(t.description), words(t.tension)].join(' | ');
   const otherWords = list(b.relationships).filter((t) => { const old = list(a.relationships).find((o) => keyOf(o) === keyOf(t)); return old && saysOther(said(old), said(t)); })
-    .map((t) => `${nameOf(t.from)} and ${nameOf(t.to)}: ${statusCase(t.typeName || t.type)}`);
+    .map((t) => `${nameOf(t.from)} and ${nameOf(t.to)}: ${tieKindShown(t.typeName || t.type)}`);
   const fights = betweenBoth(a, b, (s) => list(s.conflicts).filter((c) => !c.parties.some((x) => hidden.has(x))).map((c) => [words(c.parties[0]), words(c.parties[1]), words(c.issue)]), (x, y, k) => `${x} against ${y}: ${k}`);
   const at = (s, name) => list(s.npcs).filter((p) => p.institution?.kind === 'house' && p.institution.key === name).length;
   const place = (p, power) => { const m = list(p?.memberships).find((x) => x.power === power); return m ? m.rank ?? 0 : null; };

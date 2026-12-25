@@ -13,6 +13,8 @@ in the code, change it here in the same commit.
   name in new work, never the value.
 - *Rule* is the selector, then the declarations that hold the value, as they stand in the file named beside it.
 - Sizes are in CSS pixels at the browser's normal text size. 16 px is 1 rem.
+- A size that grows with the window has two numbers, its least and its most: "16 to 21 px". "17 px at 1440" is what it
+  comes to in a window 1440 px wide.
 - "Desk" is a window wider than 600 px and "phone" is 600 px or less, unless a row says otherwise.
 - Contrast is the WCAG 2 ratio, rounded down to two places.
 
@@ -26,6 +28,7 @@ in the code, change it here in the same commit.
 | Library, Gallery, Compendium, Realm | The settlements you keep; those that people share; the book of everything a settlement can hold; the map of many settlements, which is closed while it is under development. |
 | Maker | The person whose settlement it is. |
 | Sheet | The paper of one page, with its text. |
+| Bookmark | The strip beside a dossier with its two lists, "Jump to" and "Actions". |
 | Painting | The picture that lies under a sheet. |
 | Blot | The uneven patch of ink behind the words of a button. |
 | Ring | The outline round what the keyboard is on. |
@@ -49,7 +52,16 @@ Part one, the look:
 [11 Every reader](#11-every-reader) ·
 [12 Where it lives, and the list before a page goes out](#12-where-it-lives-and-the-list-before-a-page-goes-out)
 
-Part two: [the voice](#part-two-the-voice)
+Part two, the voice:
+[13 How the site speaks](#13-how-the-site-speaks) ·
+[14 What a page may say](#14-what-a-page-may-say) ·
+[15 How a sentence is made](#15-how-a-sentence-is-made) ·
+[16 One word for one thing](#16-one-word-for-one-thing) ·
+[17 Texts by place](#17-texts-by-place) ·
+[18 Spelling, signs, figures and dates](#18-spelling-signs-figures-and-dates) ·
+[19 What is never written](#19-what-is-never-written) ·
+[20 A settlement's own text](#20-a-settlements-own-text) ·
+[21 Where the words live, who guards them, and the list before they go out](#21-where-the-words-live-who-guards-them-and-the-list-before-they-go-out)
 
 ---
 
@@ -75,7 +87,7 @@ wood, the brass and the red wax are the same everywhere.
 |---|---|---|---|
 | `public/brand/arrow/arrow-strip.webp` | 2133 × 182 | The arrow: feather, plaque, wood, six painted words, brass plate, head. The master. | The head of every page. |
 | `public/brand/arrow/arrow-filler.webp` | 372 × 70 | A piece of plain wood from the same painting. | Between the bindings, where a wide window needs a longer shaft. |
-| `public/brand/seal.png` | 256 × 256 | The seal: red wax with the house's sign pressed into it, an arc over a triangle on a line. Clear ground. | The foot of the page (20 px), the waiting page (40 px). |
+| `public/brand/seal.png` | 256 × 256 | The seal: red wax with the house's sign pressed into it, an arc over a triangle on a line. Clear ground. | The foot of the page (20 px), the waiting page (40 px), the Founders' Hall (44 px). |
 | `public/brand/plaque.png` | 782 × 126 | The plaque: the name in dark letters on a brass plate, with the seal as the o of Forge. | The card of a shared link. In the head it is part of the arrow. |
 | `public/brand/seal-hot-wax.png` | 268 × 336 | The seal in fresh wax, with two drips. | The end of a forging. |
 | `public/brand/ribbon/ribbon-body.png` | 216 × 96 | A crimson ribbon with a gold edge. | Kept for the bookmark. No page draws it today. |
@@ -128,8 +140,8 @@ fails when a mark and the record disagree.
 - The seal carries no letters. The name stands beside it, or in the plaque.
 - The seal is the o of Forge in the plaque and nowhere else.
 - No mark stands in a round or square badge, except where Apple cuts its own corners.
-- Pressing a mark does one thing only: it leads home. The feathered end and the plaque of the arrow do, and so does the seal at the foot. Each
-  is called "SettlementForge home" for a screen reader. No other button wears a mark.
+- Pressing a mark does one thing only: it leads home. The feathered end and the plaque of the arrow do, and so does the seal
+  at the foot. Each is called "SettlementForge home" for a screen reader. No other button wears a mark.
 - One mark is enough in one view, beside the arrow.
 
 ## 2 The idea
@@ -188,7 +200,7 @@ last two are written out to `src/styles/organicVars.css` and `src/styles/blot-in
 | `--oc-ink-secondary` | `#6B5340` | Column heads, dates, notes, help lines. The palest ink for words. |
 | `--oc-ink-hairline` | `#C8B89A` | Thin lines. Never words. |
 | `--sem-card-border` | `#C8B89A` | The same line. |
-| `--oc-rubric` | `#8B2E2E` | Red ink, the one red of the site: labels of a fact, group heads, warnings, errors, "What changes". |
+| `--oc-rubric` | `#8B2E2E` | Red ink: labels of a fact, group heads, warnings, errors, "What changes". |
 | `--oc-entry` | `#6A511F` | Gold ink for words: a first letter, the gold quill. |
 | `--color-gold-800` | `#6A511F` | The same ink. |
 | `--color-gold-900` | `#5C461B` | "Under development" and "Available at launch" on paper. |
@@ -227,7 +239,7 @@ because brown ink cannot be read there.
 | `--sem-cta-primary` | `#C9A24C` | The same gold. |
 | `--color-gold-400` | `#D9B566` | Gold words on dark. |
 | `--sem-cta-primary-hover` | `#D9B566` | The same gold. |
-| `--color-gold-700` | `#8C6F32` | Gold pressed down. A line. Too pale for small words; the chosen tab of the sign-in form, at 12 px, still wears it. |
+| `--color-gold-700` | `#8C6F32` | Gold pressed down. A line. Too pale for small words; the chosen tab of the sign-in form, at 14 px, still wears it. |
 | `--sem-cta-primary-active` | `#8C6F32` | The same gold. |
 | `--color-gold-100` | `#F3E7C6` | A pale gold fill. Words on dark. |
 | `--sf-focus` | `#A0762A` | The ring round what the keyboard is on. |
@@ -243,7 +255,7 @@ Each blot is a pair: the ink, and the words on it.
 | `--oc-btn-blotgoldink` | `#1B1408` | Words on it. |
 | `--oc-btn-blotsepia` | `#A08060` | Every other action that is drawn as a blot. |
 | `--oc-btn-blotsepiaink` | `#1B1408` | Words on it. |
-| `--oc-btn-blotred` | `#8B2E2E` | Deleting, and ending a share. Nothing else. |
+| `--oc-btn-blotred` | `#8B2E2E` | Deleting, ending a share, throwing unsaved work away. Nothing else. |
 | `--oc-btn-blotredink` | `#FBF5E6` | Words on it. |
 | `--oc-btn-blotchosen` | `#1B1408` | What is chosen. What the mouse is on. |
 | `--oc-btn-blotchosenink` | `#FBF5E6` | Words on it. |
@@ -386,8 +398,10 @@ Words need 4.5 to 1. Large words (24 px, or 18.66 px bold), and lines and signs 
 ### What the colours mean
 
 - **Black** and **grey** belong to choices. Section 6 has their rules.
-- **Red** is a label, a warning, an error or deleting. It is one red everywhere on the site; the print has its own, darker one. After a
-  red *button* something is gone for good. A red *name* on a page that changes a settlement would not normally be there, and the page says so.
+- **Red** is a label, a warning, an error or a loss. It is one red, `--oc-rubric`. A darker one, `#8B1A1A`, belongs to the
+  print; on the site only the words for a state in the Library and in the dossier still carry it. After a red *button*
+  something is gone for good. A red *name* on a page that changes a settlement would not normally be there, and the page
+  says so.
 - **Gold** is the main action, or a name on a dark bar. Each part of a page has one main action at most.
 - **Sepia** is any other action.
 - **Green** says that something was done. It is not used for "good" inside a settlement.
@@ -424,42 +438,64 @@ nearest file, so write only these five. Each family has a TTF twin in `public/fo
 In the code the serif is called "Crimson Text" (`fontFamily.serif` in `src/design/tokens.js`). `src/index.css` points
 that name at the Lora files, so both names draw Lora. Write `'Lora', Georgia, serif` in a new sheet.
 
-While a font has not loaded, Georgia stands in for Lora and the system's own sans-serif for Nunito. The page shows its
-words at once and changes to the right font when it arrives (`font-display: swap`). No third font is loaded for a page. The closed
-Realm page shows two words as drawn outlines of another letter (`src/components/doorLetteringOutline.js`): do not copy it. Codes
-use the system's own monospace.
+While a font has not loaded, Georgia stands in for Lora and the system's own sans-serif for Nunito. The page shows its words
+at once and changes to the right font when it arrives (`font-display: swap`). No third font is loaded for a page. The closed
+Realm page shows two words as drawn outlines of another letter (`src/components/doorLetteringOutline.js`): do not copy it.
+Codes use the system's own monospace.
 
 Ligatures are off everywhere (`font-variant-ligatures: none`), because the letter pairs fi and fl of the files are not
 to be trusted.
 
 ### Sizes on a page
 
+One size carries the page: `--sg-text`, the size of running text. It grows with the window, so that on a wide screen the
+letters fill the paper as they do on a laptop. Titles, headings and help lines are worked out from it. Labels, tables,
+buttons and what you type keep one size, since they are looked at and not read line by line.
+
 | What | Value | Rule | File |
 |---|---|---|---|
-| Title of a page (h1) | 32 px, line 1.2, 700 | `.sg h1` `font-size: 32px; line-height: 1.2; font-weight: 700` | `src/styles/siteGrammar.css` |
-| Title on a phone | 28 px | `.sg h1` `font-size: 28px` | `src/styles/siteGrammar.css` |
-| Line under the title | 18 px, italic, line 1.5 | `.sg .sg-deck` `font-size: 18px; font-style: italic; line-height: 1.5` | `src/styles/siteGrammar.css` |
+| The size that carries the page | 16 to 21 px, 17 px at 1440 | `.sg` `--sg-text: clamp(1rem, 0.741rem + 0.357vw, 1.3125rem)` | `src/styles/siteGrammar.css` |
+| Title of a page (h1) | 32 to 42 px, 34 px at 1440, line 1.2, 700 | `.sg h1` `font-size: calc(2 * var(--sg-text)); line-height: 1.2; font-weight: 700` | `src/styles/siteGrammar.css` |
+| Title on a phone | 28 px | `.sg h1` `font-size: calc(1.75 * var(--sg-text))` | `src/styles/siteGrammar.css` |
+| Line under the title | 18 to 23.6 px, italic, line 1.5 | `.sg .sg-deck` `font-size: calc(1.125 * var(--sg-text)); font-style: italic; line-height: 1.5` | `src/styles/siteGrammar.css` |
 | Small line over the title | 14 px, capitals, spaced 0.08 em | `.sg .sg-kicker` `font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase` | `src/styles/siteGrammar.css` |
-| Section (h2) | 22 px, line 1.25, 700 | `.sg h2` `font-size: 22px; line-height: 1.25; font-weight: 700` | `src/styles/siteGrammar.css` |
-| Part of a section (h3) | 18 px, line 1.3, 700 | `.sg h3` `font-size: 18px; line-height: 1.3; font-weight: 700` | `src/styles/siteGrammar.css` |
-| Running text | 16 px, line 1.5 | `.sg .sg-prose p` `font-size: 16px; line-height: 1.5` | `src/styles/siteGrammar.css` |
+| Section (h2) | 22 to 28.9 px, line 1.25, 700 | `.sg h2` `font-size: calc(1.375 * var(--sg-text)); line-height: 1.25; font-weight: 700` | `src/styles/siteGrammar.css` |
+| Part of a section (h3) | 18 to 23.6 px, line 1.3, 700 | `.sg h3` `font-size: calc(1.125 * var(--sg-text)); line-height: 1.3; font-weight: 700` | `src/styles/siteGrammar.css` |
+| Running text | The size that carries the page, line 1.5 | `.sg .sg-prose p` `font-size: 1em; line-height: 1.5` | `src/styles/siteGrammar.css` |
 | Label, column head | 14 px, 700, capitals, spaced 0.04 em | `.sg .sg-label` `font-size: 14px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase` | `src/styles/siteGrammar.css` |
 | Label on a phone | 12 px | `.sg .sg-label` `font-size: 12px` | `src/styles/siteGrammar.css` |
 | Name of a field | 14 px, 700 | `.sg .sg-field .sg-field-label` `font-size: 14px; font-weight: 700` | `src/styles/siteGrammar.css` |
 | Table | 16 px | `.sg .sg-table` `font-size: 16px` | `src/styles/siteGrammar.css` |
 | Table on a phone | 14 px | `.sg .sg-table` `font-size: 14px` | `src/styles/siteGrammar.css` |
 | Button | 14 px, 800 | `.sg .sg-btn` `font-size: 14px; font-weight: 800` | `src/styles/siteGrammar.css` |
-| Help line, caption | 14 px, line 1.45 | `.sg .sg-help-line` `font-size: 14px; line-height: 1.45` | `src/styles/siteGrammar.css` |
+| Help line, caption | 14 to 18.4 px, line 1.45 | `.sg .sg-help-line` `font-size: max(14px, calc(0.875 * var(--sg-text))); line-height: 1.45` | `src/styles/siteGrammar.css` |
 | What you type | 16 px | `.sg .sg-field select` `font-size: 16px` | `src/styles/siteGrammar.css` |
 
-The home page has a title of its own, 58 px and 34 px on a phone, in the middle of its painting (section 7).
+The home page stands on the same size. Its own title does not grow, since its painting leaves it room at any width; its
+headings do.
 
-Smaller than 14 px at a desk, and left so for now: the brass plate, the tabs of the sign-in form, the word "Samples" over an empty Library, and
-the labels in the small examples on the home page, all at 12 px. Do not add to them.
+| What | Value | Rule | File |
+|---|---|---|---|
+| Title of the home page | 58 px, smaller in a low window, 34 px on a phone | `isMobile ? FS['34'] :` `min(${FS['58']}px, 9.5vh)` | `src/components/HomeLanding.jsx` |
+| Heading of a paper on it | 32 to 42 px | `fontSize: isMobile ? FS['26'] : 'calc(2 * var(--sg-text))'` | `src/components/home/LandingBelowFold.jsx` |
+| Its last heading | 44 to 54.6 px | `'max(44px, calc(2.6 * var(--sg-text)))'` | `src/components/home/LandingBelowFold.jsx` |
+
+Smaller than 14 px at a desk, and left so for now: the brass plate, 12 px, its letter 13 px and 9 px on a phone; the word
+"Close" of the shared pop-up, 13 px; the form that reports a settlement or a comment; and the line that says that saving or
+exporting failed. Do not add to them.
 
 ### Sizes in a dossier
 
-A dossier page grows a little with the window. These sizes are fluid: they run from the first number to the second.
+A dossier page grows with the window as a whole. One number carries it: `--dossier-size`, the size of 1 rem while a dossier
+stands on the page. Its letters, its paper, its bookmark and its columns are all written in rem, so a wide screen shows the
+same page, seen nearer.
+
+| What | Value | Rule | File |
+|---|---|---|---|
+| 1 rem on a dossier page | 16 to 18.7 px, 16 px at 1440 | `:root:has(.page-wash[data-sheet="dossier"])` `--dossier-size: clamp(1rem, 0.7859rem + 0.2378vw, 1.1667rem)` | `src/styles/dossierFrame.css` |
+
+The sizes below are fluid as well, from the first number to the second, and are given at 16 px to 1 rem. So in the widest
+window each is a sixth larger than its second number, and so is every measure of a dossier in this guide.
 
 | Name in the code | Value | Between | Used for |
 |---|---|---|---|
@@ -474,8 +510,7 @@ A dossier page grows a little with the window. These sizes are fluid: they run f
 | `--oc-type-mono` | `clamp(0.8125rem, 0.7997rem + 0.0568vw, 0.8438rem)` | 13 to 13.5 px | Codes. |
 
 `--oc-type-uiS` (labels, small notes) is 12 px and 14 px from a window of 640 px. `--oc-type-eyebrow` (the smallest line
-in capitals) is the same. Running text in a dossier has a line height of 1.55 and at most 34 em to a line
-(`src/styles/organicDevices.css`).
+in capitals) is the same. Running text in a dossier has a line height of 1.55 (`src/styles/organicDevices.css`).
 
 ### Type tokens of the shared parts
 
@@ -498,33 +533,45 @@ the page's sizes are right for new work.
 
 | What | Value | Rule | File |
 |---|---|---|---|
-| Words you can press, everywhere | 14 px | `PRESSED_FLOOR = 14` | `src/design/proseScale.js` |
+| Words you can press | 14 px | `PRESSED_FLOOR = 14` | `src/design/proseScale.js` |
 | Running text on a phone | 14 px | `PHONE_PROSE_FLOOR = 14` | `src/design/proseScale.js` |
 | Labels on a phone | 12 px | `PHONE_CHROME_FLOOR = 12` | `src/design/proseScale.js` |
 | Labels of a tool at a desk | 12 px | `DESK_CHROME_FLOOR = 12` | `src/design/proseScale.js` |
 
-On a page of the sheet kind nothing is under 14 px at a desk (`tests/design/siteGrammarSheet.test.js`).
+No class of `src/styles/siteGrammar.css` is under 14 px at a desk (`tests/design/siteGrammarSheet.test.js`). What a page
+writes for itself no test holds: look at it.
 
 ### Labels
 
-One rule for new work: a label of a fact is `.sg-label` on a sheet (secondary ink) and red small capitals in a dossier. The name of a
-field is written normally, in strong ink, and stands above its field.
+A label of a fact is small red capitals, on a sheet (`.sg-fields`) and in a dossier (`.lk-fields`). A column head, a label
+over a search and the one before a row of buttons are the same letter in brown (`.sg-label`). The name of a field is written
+normally, in strong ink, and stands above its field.
 
-Old pages differ: people and tensions have brown capitals, institutions a brown word with a colon, Economics a small red word, the
-Compendium's search and the Sharing page field names in capitals. Bring a label to the rule when you work on its page.
+**A label in front of its text has a column of its own**, and every text it stands before begins in the next one. So on one
+page all labels begin on one line and all texts on another, and the eye runs down either. On a phone the label stands over
+its text.
+
+| What | Value | Rule | File |
+|---|---|---|---|
+| Column of the labels in a dossier | 176 px | `.lk-page` `--lk-label: 11rem` | `src/styles/organicDevices.css` |
+| Column of the labels on a sheet | 176 px | `.sg .sg-fields > div` `grid-template-columns: 11rem 1fr` | `src/styles/siteGrammar.css` |
+| Between label and text in a dossier | 20 px | `.lk-fields__row` `grid-template-columns: var(--lk-label) minmax(0, 1fr); column-gap: 1.25rem` | `src/styles/organicDevices.css` |
+
+A label that opens a line of an entry ("Backs: Artisans, Gentry") is part of that line and has no column. Such labels are
+brown: in capitals for people and tensions, as plain words with a colon for institutions. On Economics the labels are red
+words in no capitals; the Compendium's search, the page "Search" and the Sharing page have their field names in capitals.
+These are old. Bring one to the rule when you work on its page.
 
 ### Capitals, italics, figures
 
-- One capital at the start of a title, a button and a label. Never Every Word Like This.
-- Whole words in capitals only for labels: column heads, names of facts, group heads, the line over a title. The capitals
-  are made by the style sheet. The text itself is written normally, so that a screen reader reads words. Spacing 0.04 em
-  to 0.12 em goes with capitals. Small letters are not spaced, except by a hair in the foot.
+- Whole words stand in capitals only as labels: column heads, names of facts, group heads, the line over a title. The style
+  sheet makes them, so that a screen reader reads words. Spacing 0.04 em to 0.12 em goes with capitals. Small letters are
+  not spaced, except by a hair in the foot. How a text is typed stands in section 18.
 - Italic for the line under a title, for a quotation, for "Under development" and "Available at launch", and in a dossier for a
   passage that sums up or sets a scene. Not for a word that should stand out.
 - Bold for a name in a list and for the current entry of a menu. Not for a whole sentence, except a warning.
 - Figures in a column stand right-aligned and all equally wide (`tabular-nums lining-nums`). In running text they are
   ordinary.
-- Thousands have a comma: 1,200.
 - Where a value is missing, the site prints the long dash held as `EMPTY_VALUE` in `src/components/theme.js`, the print and the
   table of plans on Pricing a shorter one. Better is to leave the line out.
 
@@ -561,43 +608,65 @@ The parts of a dossier use fluid spaces.
 
 Space says what belongs together: a heading stands nearer to its text than to the text before it.
 
-### Widths
+In a dossier these grow with its letter (section 4).
 
-There are two sheets. A **narrow** one is for a page that is read: one column of words, one form, one list of names. A **wide** one
-is for a page you work on or look across: cards side by side, a table of several columns, a tool with a column beside it. Ask one
-question: at a desk, must anything stand side by side? If yes, the sheet is wide. Pages of one kind have one width, and a page keeps its
-width however little stands on it. A dossier has a width of its own. `src/config/pageBackgrounds.js` says which page has which sheet
-and which painting lies under it.
+### The law of space
 
-*To be filled: how wide the paper of a page is. The measure is being changed; until it stands, take the one from `src/styles/siteGrammar.css` and write no number of your own.*
+**One paper for every page.** Every page stands on a paper of the same width, and that paper grows with the window. So a
+reader who goes from page to page keeps the same edges, and a wide screen is used. Only a dossier has a paper of its own,
+since its bookmark hangs beside it.
+
+1. A line of text runs the paper's full length. It stops only at something that already stands beside it, such as the column
+   "What changes".
+2. Text stands in one column. It is never set in two to fill a wide paper.
+3. Side by side stand cards and pictures in a row, lists of names to press, the cells of a table, a menu beside its page
+   (the Account, the Gallery's filters) and the column "What changes". On the home page an example stands beside the words
+   it goes with. No row of them gets more columns because the window is wide.
+4. What is harder to use when it is long keeps its own width: the field for a short answer, a wide button, the drawing on About.
+5. The letters grow with the paper (section 4), so a longer line does not become a line of small letters.
+6. The paper ends with its last line. A short page has a short paper.
+7. Where the window is too narrow for two things beside each other, they stand under each other. On a phone the paper runs
+   from edge to edge.
+8. A page writes no width of its own.
 
 | What | Value | Rule | File |
 |---|---|---|---|
-| A line of running text | 552 px | `.sg` `--sg-read: 34.5rem` | `src/styles/siteGrammar.css` |
-| A form's column | 460 px | `.sg .sg-field` `max-width: 28.75rem` | `src/styles/siteGrammar.css` |
-| A table | 704 px | `.sg .sg-table` `max-width: 44rem` | `src/styles/siteGrammar.css` |
-| The tables on Pricing | The whole sheet | `.sg .sg-table.pr-plans` `max-width: none` | `src/styles/pricingPage.css` |
-| Sides of a wide sheet | 48 px, above 48 px, below 64 px | `.sg .sg-sheet` `padding: var(--space-8) var(--space-8) var(--space-9)` | `src/styles/siteGrammar.css` |
-| Sides of a narrow sheet | 48 px and 8 px more | `.sg .sg-sheet--reading` `padding-left: calc(var(--space-8) + var(--space-2))` | `src/styles/siteGrammar.css` |
-| Sides on a phone | 20 px, above 32 px, below 48 px | `.sg .sg-sheet` `padding: var(--space-7) var(--space-5) var(--space-8)` | `src/styles/siteGrammar.css` |
+| The paper of a page | 1040 to 1480 px, 1040 px at 1440 | `.page-wash` `--frame-max: clamp(1040px, 64vw, 1480px)` | `src/styles/siteWash.css` |
+| The same on the home page | 1040 to 1480 px | `.page-wash[data-wash="home"]` `--frame-max: clamp(1040px, 64vw, 1480px)` | `src/styles/siteLate.css` |
+| Painting beside the paper in a narrower window | 24 px on each side | `.page-wash:not([data-sheet="dossier"]) main#main-content` `--main-px: 24px` | `src/styles/siteWash.css` |
+| The paper of a dossier, at most | 1268 px, before it grows with its letter | `:root` `--dossier-max: 79.25rem` | `src/styles/dossierFrame.css` |
+| A line of text in a dossier | The whole paper, 100 % | `.lk-page` `--lk-measure: 100%` | `src/styles/organicDevices.css` |
+| Room inside the paper | 48 px at the sides and above, 64 px below | `.sg .sg-sheet` `padding: var(--space-8) var(--space-8) var(--space-9)` | `src/styles/siteGrammar.css` |
+| The same on a phone | 20 px at the sides, 48 px below | `.sg .sg-sheet` `padding: var(--space-7) var(--space-5) var(--space-8)` | `src/styles/siteGrammar.css` |
+| Above the first line on a phone | 12 px | `.page-wash:not([data-sheet="dossier"]) .sg .sg-sheet` `padding-top: var(--space-3)` | `src/styles/siteWash.css` |
+| Paper between the sheet and the foot of the site on a phone | 40 px | `.page-wash:not([data-sheet="dossier"]) .sg` `padding-bottom: 40px` | `src/styles/siteWash.css` |
+| Cards in a row, at most | 3 | `.sg .sg-cards` `grid-template-columns: repeat(3, minmax(0, 1fr))` | `src/styles/siteGrammar.css` |
+| Field for a short answer: a name | 460 px at most | `.sg .cr-name` `max-width: 28.75rem` | `src/styles/createForms.css` |
+| The same on the Account: a password, a code | 460 px at most | `SHORT_FIELD = Object.freeze({ maxWidth: '28.75rem' })` | `src/components/account/accountTheme.js` |
+| The same on the pages a mail leads to | 460 px at most, in the middle | `.sg .sg-signin-sheet .sg-signin-field` `max-width: 28.75rem; margin-inline: auto` | `src/styles/signinSheet.css` |
+| Drop-down | As wide as what it holds, 256 px at least | `.sg .sg-field select` `width: auto; min-width: min(100%, 16rem)` | `src/styles/siteGrammar.css` |
+| Wide button on Pricing | 480 px at most | `.sg .pr-wide` `max-width: 30rem` | `src/styles/pricingPage.css` |
 
-A sheet stands in the middle of the window. The text in it starts at the left, however wide the window is; only the home page's
-head, the first page of Forge and the pages of one moment (section 7) are centred. On a phone the sheet runs from edge to edge.
+Text starts at the left, however wide the window is. Only the home page's opening picture, the first page of Forge, the
+pages a mail leads to and the pages of one moment (section 7) are centred.
+
+`src/config/pageBackgrounds.js` says which painting lies under a page and which of the two papers it has: `working`, the one
+of every page, or `dossier`. Section 7 has the one screen that carries its sizes in itself.
 
 | Name in the code | Value | Used for |
 |---|---|---|
-| `layout.page` | 1200 | Old parts. A new page takes one of the two sheets above. |
+| `layout.page` | 1200 | Old parts. A new page takes the one paper above. |
 | `layout.prose` | 820 | Old parts. |
-| `layout.landing` | 720 | A column on the home page. |
-| `layout.form` | 460 | The sign-in form. |
+| `layout.landing` | 720 | Old parts. |
+| `layout.form` | 460 | A form or a field for a short answer. |
 
 ### Breakpoints
 
 | Window | What changes |
 |---|---|
-| 1280 px (80 rem) | The bookmark stands beside the dossier. Under it the bookmark is a row above the page. |
+| 1280 px (80 rem) | The bookmark stands beside the dossier. Under it only its "Actions" are left, at the end of the search's line. |
 | 1024 px | The whole arrow with its painted words. Under it the short arrow, and the bar at the foot of the window. |
-| 900 px | Cards stand in one column. |
+| 900 px | Cards stand in one column. The Account's menu stands above its page, the Gallery's filters over its list. |
 | 640 px | Buttons are 44 px high. The bar at the foot has five seats. |
 | 600 px | The page's phone form: smaller title, no side margins, labels over their values. |
 
@@ -618,18 +687,18 @@ A line parts or carries something. It never frames a paragraph.
 | Left of an entry that belongs to a group | 3 px | `.lk-entry--striped` `border-left: 3px solid var(--lk-stripe)` | `src/styles/organicDevices.css` |
 | Round what the keyboard is on | 3 px, 2 px away | `outline: 3px solid var(--sf-focus)` `--sf-focus-ring-offset: 2px` | `src/styles/a11y.css` |
 
-There are no vertical lines in a table and no line at the side of a warning. A dashed line stands round the place where a picture
-is dropped, and a dotted one in the drawing on About. New work has neither.
+There are no vertical lines in a table and no line at the side of a warning. A dashed line stands round the place where a
+picture is dropped, and a dotted one in the drawing on About and over a forwarded message. New work has neither.
 
-The line under a field is `--oc-btn-border`: it reaches 3 to 1, which a hairline does not. The search in a dossier has a darker one
-(`--oc-ink-body`), and the fields of the change pages and the notes still have the hairline. For new work take the first.
+The line under a field is `--oc-btn-border`: it reaches 3 to 1, which a hairline does not. The search in a dossier has a
+darker one (`--oc-ink-body`), and the fields of the change pages and the notes still have the hairline. For new work take
+the first.
 
 ### Corners
 
-Every corner is square: buttons, fields, cards, pop-ups, notices, pictures, the ring. Round are only things that are round: the grip
-of a slider, a radio button, a portrait or the letter that stands for one, the numbered rings on About, the dots that show the four
-inks in the editor. The torn edge of the paper is not a
-corner, and it is never imitated with a radius.
+Every corner is square: buttons, fields, cards, pop-ups, notices, pictures, the ring. Round are only things that are round:
+the grip of a slider, a radio button, a portrait or the letter that stands for one, the numbered rings on About, the dots
+that show the four inks in the editor. The torn edge of the paper is not a corner, and it is never imitated with a radius.
 
 | Name in the code | Value | Where it is still read |
 |---|---|---|
@@ -657,20 +726,26 @@ dimmed page behind it.
 | What | Value | Rule | File |
 |---|---|---|---|
 | The veil over a painting | 0.62 of the paper's colour, even everywhere | `.page-wash` `--wash-veil: 0.62` | `src/styles/siteWash.css` |
-| Painting left free over the foot, under a page shorter than the window | 44 px | `.page-wash:not([data-sheet="dossier"]) main#main-content` `--wash-fband: 44px` | `src/styles/siteWash.css` |
+| Painting left free between the paper and the foot of the site at a desk | 44 px | `.page-wash:not([data-sheet="dossier"]) main#main-content` `--wash-fband: 44px` | `src/styles/siteWash.css` |
+| The same on a phone | 0 | `.page-wash:not([data-sheet="dossier"]) main#main-content` `--wash-fband: 0px` | `src/styles/siteWash.css` |
+| How far the torn foot of the paper reaches into its foot room | 52 px | `.page-wash:not([data-sheet="dossier"]) main#main-content` `--foot-lap: 52px` | `src/styles/siteWash.css` |
+| The same in a dossier | 26 px | `.page-wash[data-sheet="dossier"][data-paper] main#main-content` `--foot-lap: 26px` | `src/styles/siteWash.css` |
 
 The edge of the paper is made in `src/design/paperEdge.js`. Partly it fades, partly it is torn. Each page's address deals
 its own edge, so no two pages have the same one and a page always looks the same. An edge is never straight and never
 regular. The grain is two small pictures laid over each other, `public/textures/parchment-hair.png` and
 `public/textures/parchment-clouds.png`. It must stay so faint that nobody sees it while reading.
 
-At a desk the paper of a page longer than the window runs on under the foot of the site, and no painting shows between them.
-*To be filled: where the paper of a settlement's page ends. This is being changed too.*
+**The paper ends with its last line,** on every page and on every page of a dossier. Its torn foot begins just under that
+line and has gone about a hundred pixels lower; under it stands the painting, then the foot of the site. So the reader sees
+where the page is over. A page shorter than the window is not drawn longer, and nothing that stands last on a sheet adds
+room of its own. Only a dossier whose bookmark is longer than its text reaches down to the end of the bookmark.
 
 Before a painting has loaded, and under the end of a page, the ground is the page's paper (`src/index.css`). There is no second
 cream.
 
-On a phone the painting lies whole across the head of the page, moves with the page and dissolves into the paper.
+On a phone the painting lies whole across the head of the page, moves with the page and dissolves into the paper. There the
+paper runs on to the foot of the site.
 
 ### When something stands in a box
 
@@ -690,8 +765,11 @@ Library or the Gallery, an empty page. The white field on Support is an old one,
 | What | Value | Rule | File |
 |---|---|---|---|
 | The head | 50 | `position: 'sticky', top: 0, zIndex: 50` | `src/components/nav/ArrowHeader.jsx` |
-| The arrows to the top and the bottom | 200 | `right: SP.lg, zIndex: 200` | `src/App.jsx` |
-| A pop-up | 300 | `zIndex: 300` | `src/components/primitives/Dialog.jsx` |
+| "Leave without saving?" once the page is scrolled | 41 | `.lk-question-leave` `z-index: 41` | `src/styles/inPlaceQuestion.css` |
+| The bar at the foot of a phone | 100 | `position: 'fixed', bottom: 0, left: 0, right: 0, zIndex: 100` | `src/App.jsx` |
+| "Back to top" | 200 | `right: SP.lg, zIndex: 200` | `src/components/nav/BackToTop.jsx` |
+| The shared pop-up | 300 | `zIndex: 300` | `src/components/primitives/Dialog.jsx` |
+| The sign-in pop-up | 1000 | `position: 'fixed', inset: 0, zIndex: 1000` | `src/components/AuthModal.jsx` |
 | The link that leads past the head | 2000 | `.skip-link` `z-index: 2000` | `src/styles/a11y.css` |
 
 ## 6 Buttons, links and choices
@@ -705,7 +783,7 @@ Library or the Gallery, an empty page. The white field on Support is an old one,
 |---|---|---|
 | `primary` | Gold blot, black words. | The one main action of a part of a page. |
 | `secondary`, `gold` | Sepia blot, black words. | Every other action that needs weight. |
-| `danger` | Red blot, paper words. | Deleting, ending a share. |
+| `danger` | Red blot, paper words. | Deleting, ending a share, throwing unsaved work away. |
 | `ghost` | Words alone. | A small action, a choice at rest. |
 | `ai`, `aiSolid` | Slate blot, paper words. | An action on a passage written by AI. |
 | `success`, `warning`, `info` | Green, brown, blue. | Rare. Ask first whether sepia would do. |
@@ -721,10 +799,10 @@ Library or the Gallery, an empty page. The white field on Support is an old one,
 | On a sheet | 44 px high, sides 16 px | `.sg .sg-btn` `min-height: 44px; padding: var(--space-3) var(--space-4)` | `src/styles/siteGrammar.css` |
 | Between two buttons | 16 px | `.sg .sg-actions` `gap: var(--space-4)` | `src/styles/siteGrammar.css` |
 
-A button's words are never cut and never break; only the long names on a page that changes a settlement take two lines. A button is
-as wide as its words, also on a phone, where buttons stand under each other at the left. The sign-in form, Support and the plans on
-Pricing have buttons as wide as their column. The words are a verb, or a verb and its thing: "Save", "Create settlement". A sample settlement is named on
-its button: "Visit Cnocby", "Visit Mossgate", "Visit Black Crag". There is no picture beside the words.
+A button's words are never cut and never break; only the long names on a page that changes a settlement take two lines. A
+button is as wide as its words, also on a phone, where buttons stand under each other at the left. The sign-in form has
+buttons as wide as its column, and so have the plans on Pricing, up to their own width (section 5). There is no picture
+beside the words. What the words are stands in section 17.
 
 ### States
 
@@ -768,6 +846,12 @@ other never look stamped. A button keeps its outline.
    replaced, keeps a grey blot until you press it in again. It needs no mouse, so a tablet shows it too.
 5. **Where several may be chosen, the chosen one turns grey under the mouse,** since a press takes it out.
 
+**Several at once in one row.** Where more than one word may hold, such as an NPC's temperaments and flaws, every chosen
+word has its own black blot. A press on a word at rest adds it, a press on a black one takes it out. Words that contradict a
+chosen one are not offered. The words stand side by side under the line they belong to, five at a time, with a die for five
+others; the line itself holds the chosen ones with a comma between, and can be written in
+(`src/components/townPages/TraitField.jsx`, `src/components/editKit/ReadyTexts.jsx`).
+
 In the code a set carries `data-blot-set`, a set of many `data-blot-each`, and what the settlement had `data-blot-had`.
 The state is always told to a screen reader too: `aria-pressed`, `aria-checked`, `aria-selected` or `aria-current`.
 
@@ -789,24 +873,59 @@ Compendium, a person or a power in a dossier. A link in a menu is not, and is un
 A visited link looks like any other. The bolder stroke changes no width, so nothing on the page moves. On a dark ground the
 link goes to the paper's colour.
 
-### Deleting
+### "On" and "Off"
 
-A red blot means that something will be gone for good: a settlement, a message, an account, a share, a private link. Its word says what
-it does: "Delete", "Stop sharing". It asks its question in place, under the whole row and at its left edge, in red ink, with one line on
-what follows and two answers: the way back, "Keep" or "Cancel", and the act itself in a red blot
-(`src/components/primitives/InPlaceQuestion.jsx`, `src/styles/inPlaceQuestion.css`). Taking out something that can be put back is not
-deleting and is not red.
+A setting that is on or off is two words side by side, "On" and "Off", the chosen one a black blot. Its name and its line of
+help stand at the left, the two words at the right; on a phone they stand under the text. It is saved at once. There is no
+switch that slides, and no small box to tick: two words say which is which without a colour. A setting with two or three
+named values is drawn the same way with its own words, such as "Left side" and "Right side". Use `OnOff`, `SettingRow` or
+`Choice` (`src/components/account/OnOff.jsx`).
 
-### The sign-in buttons
-
-The pop-up for signing in is the one place with plain boxes: square corners, 14 px words, 44 px high. It has a dark head with a gold
-title and "Close". Its two tabs, "Sign in" and "Create account", are marked by a gold line under the chosen one. The address /signin
-opens the same pop-up over the home page. "Sign in with Google" and
-"Sign in with Discord" carry the company's own mark, unchanged, in the company's own colours, on the same ground as the
-other boxes. The mark is silent for a screen reader, since the words name the company.
+A box to tick is right where rows of a list are chosen, in the Library and in Messages, in the Gallery's filters, where several
+of a list may hold at once, and for "Stay signed in on this device" in the sign-in form.
 
 | What | Value | Rule | File |
 |---|---|---|---|
+| Between the two words | 8 px | `role="group" aria-label={title} data-blot-set="" style={{ display: 'flex', flex: 'none', gap: SP.sm }}` | `src/components/account/OnOff.jsx` |
+| The text beside them, at least | 256 px, else they stand under it | `flex: '1 1 16rem'` | `src/components/account/OnOff.jsx` |
+
+### Red, and the question before a loss
+
+A red blot means that something will be gone for good: a settlement, a message, an account, a share, a private link, work
+that is not saved. Its word says what it does: "Delete", "Stop sharing", "Discard". It asks its question in place, under the
+whole row and at its left edge, in bold, with one line on what follows and two answers: the way back, "Keep" or "Cancel", in
+brown, and the act itself in a red blot (`src/components/primitives/InPlaceQuestion.jsx`, `src/styles/inPlaceQuestion.css`).
+The question is strong ink; in the Library, on the Sharing page and where a share is ended on the Account it is red ink.
+
+What can be taken back is not a loss and is not red: taking out something that can be put in again, or blocking a person in
+Messages. Such an act asks the same way, and both answers are brown (`tone="plain"`). One red word stands outside this rule:
+"Remove" under a picture for Support, which asks nothing.
+
+**Leaving a settlement that is not saved** asks "Leave without saving?" with one red button, "Discard", and nothing else.
+Saving needs no second button here, since "Save to Library" stands in the bookmark. The question stands at the head of the
+settlement on paper of its own, and stays under the arrow while the page is scrolled. It covers nothing: what is read moves
+down by its height. It goes when the settlement is saved, when the reader goes on in it, or at the Escape key
+(`src/components/generate/LeaveQuestion.jsx`).
+
+| What | Value | Rule | File |
+|---|---|---|---|
+| Between two answers | 8 px | `.lk-question__answers` `gap: 0.5rem` | `src/styles/inPlaceQuestion.css` |
+| The line under the question | 0.9 of its size | `.lk-question__body` `font-size: 0.9em` | `src/styles/inPlaceQuestion.css` |
+| The leaving question's button beside its words, 32 px away | From a paper 544 px wide | `@container (min-width: 34rem)` `column-gap: 2rem` | `src/styles/inPlaceQuestion.css` |
+
+### The sign-in buttons
+
+The pop-up for signing in is the one place with plain boxes: square corners, 14 px words, 44 px high. It has a dark head
+with a gold title and "Close". It is a part of its own (`src/components/AuthModal.jsx`), and its form is as wide as the
+pop-up leaves it. Its two tabs, "Sign in" and "Create account", are marked by a gold line under the chosen one. The address
+/signin opens the same pop-up over the home page. "Sign in with Google" and "Sign in with Discord" carry the company's own
+mark, unchanged, in the company's own colours, on the same ground as the other boxes. The mark is silent for a screen
+reader, since the words name the company.
+
+| What | Value | Rule | File |
+|---|---|---|---|
+| Width | 420 px at most, 90 % of a narrower window | `width: '90%', maxWidth: 420` | `src/components/AuthModal.jsx` |
+| Height | 90 % of the window at most | `maxHeight: '90dvh'` | `src/components/AuthModal.jsx` |
 | Google's mark | 18 px square | `<img src="/signin/google-g.webp" alt="" width="18" height="18"` | `src/components/auth/providerMarks.jsx` |
 | Discord's mark | 21 px by 16 px, `#5865F2` | `viewBox="0 0 126.644 96" width="21" height="16"` `fill="#5865F2"` | `src/components/auth/providerMarks.jsx` |
 | Room for either mark | 22 px wide | `justifyContent: 'center', width: 22` | `src/components/auth/providerMarks.jsx` |
@@ -827,26 +946,36 @@ On a phone everything a finger presses has 44 px in height, except a link inside
 
 ### The home page
 
-The home page is the one page that is not a sheet. Its head stands on a dark painting: the title in the paper's colour with a soft dark
-shadow, one line in italics, one gold blot, and "Free. No account needed." All of it is centred. Below, the film of a growing
-valley (section 8) follows the scrolling, and each part of the page is a cream sheet through which it shows. Fog closes the first scene, and
-small gold posts mark the way from part to part. None of this is a pattern for another page.
+The home page is the one page that is not a sheet. Its head stands on a dark painting: the title in the paper's colour with
+a soft dark shadow, one line in italics, one gold blot, and, for a visitor, "Free. No account needed." All of it is centred.
+Below, the film of a growing valley (section 8) follows the scrolling, and each part of the page is a cream sheet through
+which it shows. Fog closes the first scene. On a phone the opening picture is the whole page.
+
+Each of its papers begins with a small label in capitals that names it: Forge, Narrate, The Realm, The Gallery. **Every
+paper but the last ends with a line that names the next one**, such as "Scroll down to see the Gallery", with an arrow under
+it. The opening picture carries one too. A press on it leads there. So nobody takes one paper for the end of the page. The
+last paper has none, since nothing comes after it (`src/components/home/ScrollCue.jsx`). None of this is a pattern for
+another page.
 
 | What | Value | Rule | File |
 |---|---|---|---|
 | Cream over the film | 0.9 of the paper's colour | `.sf-landing-scene-cream` `background-color: rgba(251, 245, 230, 0.9)` | `src/styles/siteLate.css` |
+| Room inside a paper | 32 px above and below, 36 px at the sides | `.sf-home-sheet` `padding: 32px 36px` | `src/styles/siteLate.css` |
+| The line to the next paper | 16 px, 700, 40 px under the text | `.sf-landing-cue` `font-size: 16px; font-weight: 700; margin: 40px auto 0` | `src/styles/siteLate.css` |
+| Its arrow | 20 px, a line 2 px thick | `width="20" height="20"` `strokeWidth="2"` | `src/components/home/ScrollCue.jsx` |
+| The same line on the opening picture | 40 px over its foot | `.sf-landing-cue--light` `bottom: 40px` | `src/styles/siteLate.css` |
 
 ### The link past the head
 
-The first stop of the keyboard on every page: "Skip to content", pale gold on black, square, with the ring in the paper's colour. It is
-drawn once, in `src/styles/a11y.css`, and stands over the arrow only while the keyboard is on it.
+The first stop of the keyboard on every page: "Skip to content", pale gold on black, square, with the ring in the paper's
+colour. It is drawn once, in `src/styles/a11y.css`, and stands over the arrow only while the keyboard is on it.
 
 ### The head
 
 The arrow. At a desk it holds the plaque (home), six painted words (Forge, Library, Realm, Compendium, Gallery, About) and a
-brass plate for signing in or for your account. The words are part of the painting. Over each lies a control without a look of
-its own: under the mouse a soft light falls on the word, on a touch screen nothing does. The ring lies inside the control there and
-has two colours, dark outside and pale inside, because the wood is light in one place and dark in another.
+brass plate for signing in or for your account. The words are part of the painting. Over each lies a control without a look
+of its own: under the mouse a soft light falls on the word, on a touch screen nothing does. The ring lies inside the control
+there and has two colours, dark outside and pale inside, because the wood is light in one place and dark in another.
 
 | What | Value | Rule | File |
 |---|---|---|---|
@@ -858,46 +987,84 @@ has two colours, dark outside and pale inside, because the wood is light in one 
 
 The feather hangs into the page and is shown only while the page is at its top.
 
-The brass plate reads "Sign in", or your public name; where there is no room, a disc stands there with your picture or
-first letter, or with a small figure if you are signed out. It
-opens a small menu on its own piece of paper: Account, Messages, Plan & credits, and what is left of your credits.
+The brass plate reads "Sign in", or your public name; where there is no room, a disc stands there with your picture or first
+letter, or with a small figure if you are signed out. Signed out it opens the sign-in pop-up. Signed in it opens a small
+menu on its own piece of paper: Account, Messages, Plan & credits, and what is left of your credits.
 
 Below 1024 px a dark bar at the foot of the window carries the words. It has six, on a phone five: the realm map is not
-offered there. A small arrow leads from Forge to Library, and on a wider window from Library to Realm. On a phone a thin upright line
-parts Forge and Library from the rest, and when the page has been scrolled, one more seat with an arrow leads back to the top. The
-current word is gold and bold.
+offered there. A small arrow leads from Forge to Library, and on a wider window from Library to Realm. On a phone a thin
+upright line parts Forge and Library from the rest, and when the page has been scrolled, one more seat with an arrow leads
+back to the top. The current word is gold and bold.
 
-At a desk two small sepia blots with an arrow, one up and one down, stand at the right edge of a long page.
+### "Back to top"
 
-### A page's own head
-
-Small line, title, line below, in this order. The small line and the line below may be missing, the title never. There is one
-title to a page. It names the page as the menu does. Three pages speak instead: the home page, "Forge a settlement", and About.
-In a dossier the Overview carries the title at a desk, and the dark bar on a phone. The other dossier pages begin with a section, and
-the closed Realm page has no title: both are gaps.
-
-### A dossier's head
-
-A dark bar with torn edges stands on the sheet and belongs to it. It carries the name of the settlement in gold, its emblem as a small
-drawing, a crisis in gold capitals, and the dates at the right end. A settlement that has just been forged has no dates yet. The dark bar is
-not a button.
-
-Under it stand a search over the whole dossier and the tabs. The Overview then gives the name as its title, size, people, land and age in one
-line with a dot between two facts, and who governs. The arrival scene begins with a large first letter in gold ink.
-
-On a phone the bar carries the title. Under it "Jump to", "Pages" and "Actions" stand in one line that stays in view.
-
-### The bookmark
-
-A dossier has a bookmark beside the sheet with two parts: "Jump to", which lists the sections, and "Actions". Each action is one line
-of words, with its price or its state after it in quiet ink. A line is never cut. No blots, no pictures. It stays in view while
-the page moves, it can stand on either side, and it is not printed. In a narrower window it is a row above the page that
-unfolds.
+One small sepia blot with an arrow up, at the right edge above the foot of the site. There is none that leads down. It is
+there once a page has been scrolled. With a mouse it is unseen until the mouse comes near it or the keyboard stands on it,
+and fades away when the mouse leaves, so it does not lie over what is read. Where there is no mouse it stands in view. On a
+phone it is the last seat of the bar at the foot (`src/components/nav/BackToTop.jsx`).
 
 | What | Value | Rule | File |
 |---|---|---|---|
-| Its width | 192 px | `.lk-dossier-card` `--lk-bm-box: 12rem` | `src/components/organic/dossierRail.css` |
-| The row in a narrow window | 52 px high | `.lk-sl` `--lk-sl-row: 3.25rem` | `src/components/organic/sectionList.css` |
+| How near the mouse comes before it shows | 160 px | `NEAR = 160` | `src/components/nav/BackToTop.jsx` |
+| Its size | 44 px square | `width: 44, height: 44, minHeight: 44` | `src/components/nav/BackToTop.jsx` |
+| Its fade | 0.2 s | `transition: opacity 0.2s` | `src/styles/cornerButtons.css` |
+
+### A page's own head
+
+Small line, title, line below, in this order. The small line and the line below may be missing, the title never. There is
+one title to a page. It names the page as the menu does. Three pages speak instead: the home page, "Forge a settlement", and
+About. The first page of Forge sets its title on the gold blot, since there the title is the button. In a dossier the
+Overview carries the title. The other dossier pages begin with a section, and the closed Realm page has no title: both are
+gaps.
+
+The small line names the book or the part a page belongs to: "Legal", "About". Where it would only repeat the title, it is
+left out.
+
+### "Jump to"
+
+A page with several sections has a row of ways to them under its head: one sepia blot for each section, in the order of the
+page, at a clear distance from each other. It lets a reader see at once what the page holds, and go there with one press. A
+press lands on the section's heading, clear of the arrow, and the address keeps the place, so "back" leads to where one was.
+A blot has one to three words and may be shorter than the heading it leads to. Where a section is a list, the number of its
+entries stands behind the word: "Crafts (55)".
+
+It stands on Terms, Refunds, Privacy, About, the Guide, the Roadmap and the sections of the Compendium, there under the
+search. A page with one section has none, such as Neighbours in the Compendium. A dossier has its "Jump to" in the bookmark.
+On a phone more than six are folded under the words "Jump to". Use `JumpTo` (`src/components/nav/JumpTo.jsx`).
+
+| What | Value | Rule | File |
+|---|---|---|---|
+| Between two blots | 24 px, and 20 px between two rows | `.sg .sg-jump-row` `gap: var(--space-5) var(--space-6)` | `src/styles/siteGrammar.css` |
+| Height of a blot | 32 px | `.sg .sg-jump .sg-btn` `min-height: 32px` | `src/styles/siteGrammar.css` |
+| The same on a phone | 44 px | `.sg .sg-jump .sg-btn` `min-height: 44px` | `src/styles/siteGrammar.css` |
+| Shown unfolded on a phone, at most | 6 | `OPEN_ON_A_PHONE = 6` | `src/components/nav/JumpTo.jsx` |
+
+### A dossier's head
+
+A dark bar with torn edges stands on the sheet and belongs to it. It carries the name of the settlement in gold, its emblem
+as a small drawing, a crisis in gold capitals, and the dates at the right end. A settlement that has just been forged has no
+dates yet. A shared one says when it was shared, how often it was seen and how many comments it has. The dark bar is not a
+button.
+
+Under it stand a search over the whole dossier and the tabs. The Overview then gives the name as its title, size, people,
+land and age in one line with a dot between two facts, and who governs. The arrival scene begins with a large first letter
+in gold ink.
+
+In a window under 1280 px "Actions" stands at the end of the search's line. When the page is scrolled it docks under the
+arrow on a strip of paper of its own, so it is always at hand. On a page that changes the settlement, which has no search,
+it stands at the end of the heading's line. There is no "Jump to" in such a window.
+
+### The bookmark
+
+A dossier has a bookmark beside the sheet with two parts: "Jump to", which lists the sections, and "Actions". Each action is
+one line of words, with its price or its state after it in quiet ink. A line is never cut. No blots, no pictures. It stays
+in view while the page moves, it can stand on either side, and it is not printed. Its first line, "Pages", leads back to the
+tabs. "Export dossier" is drawn only once purchases are open.
+
+| What | Value | Rule | File |
+|---|---|---|---|
+| Its width, at least | 192 px | `.lk-dossier-card` `--lk-bm-box: 12rem` | `src/components/organic/dossierRail.css` |
+| "Actions" in a narrower window | 52 px high | `.lk-sl` `--lk-sl-row: 3.25rem` | `src/components/organic/sectionList.css` |
 | The current section | Deepest ink, 700 | `.lk-sl-list a[aria-current]` `color: var(--_ink); font-weight: 700` | `src/components/organic/sectionList.css` |
 
 ### Tabs
@@ -911,124 +1078,168 @@ than fit, the row fades at its end and can be pushed.
 | Page | A row |
 |---|---|
 | Library | Picture, name, crisis, "Updated" with day and time, size, health, then "Visit" and a red "Delete". A hairline between two rows. No box. On a phone size and health share a line, and the time is left out. |
-| Gallery | Two columns: picture, name, who made it, three lines of its description, votes. No box, a hairline under each. |
-| Compendium | The hub shows pictures with an underlined name, each picture with a hairline round it. Inside, lists under headings, each group with its count. |
-| Account | A menu at the left, sections at the right, a hairline between two sections. |
+| Gallery | Two in a row: picture, name, then size, land and people in one line, its summary or the first three lines of its description, its tags, and under a hairline its likes, views and comments and "Share". No box. |
+| Compendium | The hub shows pictures with an underlined name, each picture with a hairline round it. Inside, lists under headings. An entry's name stands above its text, and both run the full line. Where a list is long, each entry is a fold with its size in a column beside the name. The counts stand in "Jump to". |
+| Account | A menu at the left, sections at the right, a hairline between two sections. Under 900 px the menu stands above the section. |
+| Messages | Who wrote, the subject with the first words under it, the date at the right. An unread one is bold. A box to tick before each, a hairline between two. An opened conversation stands in the place of the list. |
+| Comments on a shared settlement | The name and the date, "Maker" beside the name of the one who shared it, the words, then like, "Reply" and "Report" as plain words. A hairline between two; an answer is set in under its comment by a thin line. |
+| Search | The name underlined, under it where it stands, its line at the right. The whole row is the link. |
 
 | What | Value | Rule | File |
 |---|---|---|---|
 | Picture in the Library | 144 px by 72 px | `desk: { width: 144, height: 72 }` | `src/components/settlements/SettlementPicture.jsx` |
 | The same on a phone | 104 px by 78 px | `phone: { width: 104, height: 78 }` | `src/components/settlements/SettlementPicture.jsx` |
-| Picture in the Gallery | 170 px high | `GalleryImage({ item, height = 170 })` | `src/components/gallery/GalleryImage.jsx` |
+| Picture in the Gallery | 120 to 200 px high, 120 px at 1440 | `.sg .gx-results` `--gx-pic-h: clamp(120px, 8.3vw, 200px)` | `src/styles/galleryPage.css` |
+| The same in a window up to 900 px | 120 to 220 px high | `.sg .gx-results` `--gx-pic-h: clamp(120px, 26vw, 220px)` | `src/styles/galleryPage.css` |
 | Library's text | 14 px | `.sg.lib-sheet` `font-size: 14px` | `src/styles/librarySheet.css` |
 | A group's name in the Library | 20 px, 700 | `.sg .lib-group` `font-size: 20px; line-height: 1.25; font-weight: 700` | `src/styles/librarySheet.css` |
 
-Over the Library stand a search, "Sort by", "Select" and the count. "Select" turns black and puts a checkbox before each row; a line
-above the list then says how many are chosen and offers "Delete" and "Done".
-On a free account a line under the title says how many more settlements there is room for, with a short gold bar after it.
+Over the Library stand a search, "Sort by", "Select" and the count. "Select" turns black and puts a checkbox before each
+row; a line above the list then says how many are chosen and offers "Delete" and "Done". On a free account a line under the
+title says how many more settlements there is room for, with a short gold bar after it. When there is no room left, the bar
+is red and hatched, with a line of ink round it, so that it differs by more than its colour.
 
 ### Tables
 
-Hairlines under the rows, no lines between columns, no stripes. Column heads are labels in secondary ink. The first cell of a row
-is its name in strong ink. Numbers stand at the right. A tick is drawn in ink, and a screen reader hears "Included". On a phone a
-table with many columns turns into one block to a row, each value with its label before it.
+Hairlines under the rows, no lines between columns, no stripes. Column heads are labels in secondary ink. The first cell of
+a row is its name in strong ink. Numbers stand at the right. A tick is drawn in ink, and a screen reader hears "Included".
+On a phone a table with many columns turns into one block to a row, each value with its label before it.
 
 ### Facts
 
-A list of facts puts the label at the left in red capitals and the value at the right. On a phone the label stands over the
-value.
-
-| What | Value | Rule | File |
-|---|---|---|---|
-| Column of the labels | 176 px | `.sg .sg-fields > div` `grid-template-columns: 11rem 1fr` | `src/styles/siteGrammar.css` |
+A list of facts puts the label at the left in red capitals and the value at the right, with a hairline between two facts.
+The columns are those of section 4.
 
 ### Forms
 
 - The name of a field stands above it, always in view. An example inside the field never replaces it.
-- A field that stands alone to search a list has its example inside and its name for a screen reader. On "Add NPC" the names stand at
-  the left.
+- A field that stands alone to search a list has its example inside and its name for a screen reader. On "Add NPC" the names
+  stand at the left.
 - A field is a line with nothing round it. While you write, the line is 2 px thick in the ink of the words. There is no ring
   round a field you write in, since the thick line does its work. A drop-down has the ring.
 - Text in a field is 16 px, so that a phone does not zoom in.
 - Help stands under the field in one line. An error stands in the same place, in red ink, and says what to do.
-- Choices are blots in even columns. A long list of choices has a search field over it that stays in view.
+- A line of text and a field for a long text run the paper's full length. A field for a short answer keeps its own width
+  (section 5).
+- Choices are blots in even columns, five at most. A long list of choices has a search field over it that stays in view.
 - A slider is a thin line with a round grip. Its value stands at the end of the line as a number and as a word.
-- A checkbox and a radio button are the browser's own, their mark in the black of what is chosen. The label belongs to the press.
-- A switch is a small box with a square grip that moves to the right and turns gold when it is on. Its state is saved at once.
+- A checkbox and a radio button are the browser's own, their mark in the black of what is chosen. The label belongs to the
+  press.
+- A setting that is on or off is two words, "On" and "Off" (section 6).
 
 | What | Value | Rule | File |
 |---|---|---|---|
 | The line while you write | 2 px | `box-shadow: inset 0 -2px 0 currentColor` | `src/styles/blot.css` |
-| Column of a choice | 168 px | `.sg .cr-chips` `grid-template-columns: repeat(auto-fill, 10.5rem)` | `src/styles/createForms.css` |
+| Column of a choice | 168 px at least, 5 in a row at most | `.sg .cr-chips` `grid-template-columns: repeat(auto-fill, minmax(max(10.5rem, (100% - 4 * var(--space-2)) / 5 - 0.5px), 1fr))` | `src/styles/createForms.css` |
 | Grip of a slider | 14 px | `.ink-slider` `--_thumb: 0.875rem` | `src/styles/inkSlider.css` |
 | Height of a slider | 32 px | `.ink-slider` `height: 2rem` | `src/styles/inkSlider.css` |
 | Checkbox, radio button | 18 px, with 3 px of room round it | `:where(input[type="checkbox"], input[type="radio"])` `width: 18px; height: 18px; margin: 3px; accent-color: var(--oc-ink-deepest)` | `src/styles/a11y.css` |
-| Switch | 42 px by 24 px | `width: 42, height: 24, position: 'relative'` | `src/components/PrivacySettings.jsx` |
 
-### Folds
+### Pictures sent to Support
 
-A section that opens has its heading as the button and a small ▴ after it, ▾ when it is open. The whole line can be pressed. Pricing
-puts a ▸ before the question, Forge's Designer mode puts the sign first, Support at the far right. New work follows the first sentence.
-
-### Notes and warnings
-
-A note stands on the paper as a paragraph with a hairline under it. A warning is bold red ink on the same paper. It has no box, no
-tint, no line at its side and no sign. It says what will happen and stands beside the action it is about.
-
-### Help
-
-Help is a line of text under the thing it explains. The code also holds a "?" in a ring that unfolds such a note in place; no open
-page shows it today.
-
-### Pop-ups
-
-A pop-up is for one thing that cannot stand on the page: today that is only signing in. The settings of a share are a page of the
-dossier. Questions such as "Delete this?" are asked in place.
+Under the message to Support, on its page, in a new ticket and in a reply, stands "Add pictures" in plain words, and beside
+it that they are optional, four at most. A picture can also be dropped on the form or pasted. Each then stands small in a
+row, whole and never cut, with a red "Remove" under it. In the ticket the pictures stand small under the words they came
+with; a press opens one whole in its place, a second press puts it away. Whoever sends none sees nothing more than that one
+line.
 
 | What | Value | Rule | File |
 |---|---|---|---|
-| Width | 460 px at most | `width: 'min(100%, 460px)'` | `src/components/primitives/Dialog.jsx` |
-| Height | 680 px at most | `maxHeight: 'min(90vh, 680px)'` | `src/components/primitives/Dialog.jsx` |
+| A picture on the form | 104 px by 78 px, a hairline round it | `width: 104, height: 78, objectFit: 'contain'` | `src/components/support/PictureField.jsx` |
+| The same in a ticket | 104 px by 78 px | `width: 104, height: 78, objectFit: 'contain'` | `src/components/support/SentPictures.jsx` |
+
+### Searching
+
+Every search of the site has one form: a line to write on, with an example of what it finds inside it. It answers while one
+writes. A cross at its end empties it, in the Library the word "Clear". It finds a thing by its name and by another word for
+it. What only belongs to the words that were typed stands last, under the small label "Related".
+
+| Where | What it looks through | How it answers |
+|---|---|---|
+| The page "Search" | The whole site but what stands in a dossier. The foot of every page leads to it. | In groups, the group with the best answer first. The found words stand on a slightly darker ground. "Show all" opens a long group. Before a word is typed it lists the pages of the site. |
+| A dossier | This settlement | The finds take the place of the tabs and the page, each drawn as its own page draws it. |
+| The Compendium | All entries, or the section one is in | On the hub in a list under the field, in a section by leaving only the rows that answer. |
+| The Gallery | What people share | By leaving only the settlements that answer. |
+| The Library | Your settlements | The same. |
+| The adding pages and Builder mode | The names one can choose | The same. The field stays in view. |
+
+What is typed on the page "Search" stands in the address behind a #, so "back" returns to the finds and no server is told.
+The arrow keys walk the finds, Enter opens the first, Escape empties the field.
+
+| What | Value | Rule | File |
+|---|---|---|---|
+| Name and line of a find | One under the other, each as wide as the paper's column | `.sg a.sp-place:not(.sg-btn)` `grid-template-columns: minmax(0, 1fr)` | `src/styles/searchPage.css` |
+| A found word | The ground of a card, 700 | `.sg .sp mark` `background: var(--parchment-step-card); font-weight: 700` | `src/styles/searchPage.css` |
+
+### Folds
+
+A section that opens has its heading as the button, and the whole line can be pressed. The sign is a small ▴, ▾ when it is
+open. In a dossier the sign stands right behind the words. At the far right of the line it stands in the bookmark, in "Jump
+to" on a phone, in the Compendium's lists, in the Gallery's filters, in Support's questions and in the lists of Builder
+mode. Two put a sign first: the parts of Builder mode, and the questions on Pricing, which have a ▸. New work puts it right
+behind the words, or at the far right where the line is a row of a list.
+
+### Notes and warnings
+
+A note stands on the paper as a paragraph with a hairline under it. A warning is bold red ink on the same paper. It has no
+box, no tint, no line at its side and no sign. It says what will happen and stands beside the action it is about.
+
+### Help
+
+Help is a line of text under the thing it explains. The code also holds a "?" in a ring that unfolds such a note in place;
+no open page shows it today.
+
+### Pop-ups
+
+A pop-up is for one thing that cannot stand on the page. For a reader that is signing in, which has a box of its own
+(section 6). The shared pop-up below asks before an AI writes a narration anew or is sent the notes of a campaign, and only
+an account that can do this sees it. The settings of a share are a page of the dossier. Questions such as "Delete this?" are
+asked in place. For new work ask first whether the question can stand on the page.
+
+| What | Value | Rule | File |
+|---|---|---|---|
+| Width of the shared pop-up | 460 px at most | `width: 'min(100%, 460px)'` | `src/components/primitives/Dialog.jsx` |
+| Its height | 680 px at most | `maxHeight: 'min(90vh, 680px)'` | `src/components/primitives/Dialog.jsx` |
 | The page behind it | 58 % dark ink | `background: 'rgba(27,20,8,0.58)'` | `src/components/primitives/Dialog.jsx` |
 | Sheet from the foot of a phone | 85 % of the height at most | `maxHeight: '85vh'` | `src/components/primitives/BottomSheet.jsx` |
 
-It has square corners, a hairline round it, no shadow, and a button with the word "Close". The Escape key closes it. The keyboard stays inside
-it and goes back to where it was. The small menus that open from the head stand on their own piece of torn paper
-(`src/styles/paperPop.css`).
+Each has square corners, a hairline round it, no shadow, and a button with the word "Close". The Escape key closes it. The
+keyboard stays inside it and goes back to where it was. The small menus that open from the head stand on their own piece of
+torn paper (`src/styles/paperPop.css`).
 
 ### Notices
 
-For something that has just happened, or that concerns the whole site: a payment, a newer version, a session that has ended. A notice is
-one line at the head of the page's sheet, in the flow of the page, so it covers nothing. It has no box and no ground. Its words are body ink, or red
-ink if something failed. After them stand its buttons, if there are any, and last the word "Dismiss". An error is read out at once by a
-screen reader, anything else when the reader pauses. Use `Notice` (`src/components/SiteNotices.jsx`).
+For something that has just happened, or that concerns the whole site: a payment, a newer version, a session that has ended.
+A notice is one line at the head of the page's sheet, in the flow of the page, so it covers nothing. It has no box and no
+ground. Its words are body ink, or red ink if something failed. After them stand its buttons, if there are any, and last the
+word "Dismiss". An error is read out at once by a screen reader, anything else when the reader pauses. Use `Notice`
+(`src/components/SiteNotices.jsx`).
 
 | What | Value | Rule | File |
 |---|---|---|---|
 | A notice | 14 px, 400, line 1.5 | `fontSize: FS['14'], fontWeight: 400, lineHeight: 1.5` | `src/components/SiteNotices.jsx` |
 
-Saving needs no notice: the button itself says "Saved". No notice slides in over a page. The code still holds an old one that did
-(`src/components/primitives/Toast.jsx`), and the closed realm map has one of its own: use neither.
+Saving needs no notice: the button itself says "Saved". No notice slides in over a page. The code still holds an old one
+that did (`src/components/primitives/Toast.jsx`), and the closed realm map has one of its own: use neither.
 
 ### An empty page
 
-A heading that says what will stand here, one sentence on how to begin, one button. 14 px at least. No picture of an empty box, no joke
-(`src/components/primitives/EmptyState.jsx`).
+A heading that says what will stand here, one sentence on how to begin, one button. 14 px at least. No picture of an empty
+box, no joke (`src/components/primitives/EmptyState.jsx`).
 
 ### Waiting
 
-While a page opens, the seal stands still over the words "Opening the page…" (`src/AppViews.jsx`). While a button works it shows
-a small wheel and cannot be pressed a second time. Forging has a sheet of its own: every step is brushed onto a black blot and stays
-there, the film of the valley plays behind the sheet, and at the end the wax falls and is stamped
-(`src/components/generate/PipelineReveal.jsx`). No bars that guess, and no
-percentages.
+While a page opens, the seal stands still over the words "Opening the page…" (`src/AppViews.jsx`). While a button works it
+shows a small wheel and cannot be pressed a second time. Forging has a sheet of its own: every step is brushed onto a black
+blot and stays there, the film of the valley plays behind the sheet, and at the end the wax falls and is stamped
+(`src/components/generate/PipelineReveal.jsx`). No bars that guess, and no percentages.
 
 ### An error
 
 | Case | What stands there |
 |---|---|
 | No such page | A title, one sentence, a gold "Go to the home page". Everything in the middle. |
-| The page broke | A title of 32 px, 28 px on a phone, a gold "Reload" and a sepia "Try again". Everything in the middle. |
+| The page broke | A title in the size of every title, a gold "Reload" and a sepia "Try again". Everything in the middle. |
 | A part did not load | A sentence in red ink where the part would stand, and a sepia "Try again" beside it. |
 | A settlement that is not in your Library | The Library on its own sheet, and one sentence over the list. |
 | An action failed | A sentence in red ink beside the action. What the reader wrote is kept. |
@@ -1036,68 +1247,105 @@ percentages.
 
 These pages of one moment have their text in the middle.
 
+When the whole site has broken, no style sheet can be relied on, so that one screen carries its sizes in itself.
+
+| What | Value | Rule | File |
+|---|---|---|---|
+| Its title | 28 to 42 px, 34 px at 1440 | `fontSize: 'clamp(28px, 1.482rem + 0.714vw, 42px)'` | `src/components/PageFailed.jsx` |
+
 ### A page that changes a settlement
 
-The pages for adding and removing (institutions, people, goods, crises, the settlement itself) are all built alike.
+All pages that add, change or take out something in a settlement are built alike: institutions, trade goods, crises,
+resources, powers, the settlement itself, people, rumours, whom an institution backs, and the words of a tie, a conflict or
+an event.
 
-- At the left a search over the names, a sentence on what the blots mean, a row of the six sizes, then the names in even columns
-  under their kinds. Black is in, no blot is out, grey is what the settlement had.
-- A name in red would not normally be in this settlement. It can be chosen all the same, and the column at the right says why it is red.
-- At the right a narrow column that stays in view. At its top stands what the mouse or the keyboard is on: its description, its
+- At the left stands what one changes. On a page of names that is a search over them, a sentence on what the blots mean, a
+  row of the six sizes, then the names in even columns under their kinds. Black is in, no blot is out, grey is what the
+  settlement had. On a page of one thing, such as an NPC, each part is one line to write on, its name at the left, and up to
+  five suggestions stand under the line one is in.
+- A name in red would not normally be in this settlement. It can be chosen all the same, and the column at the right says
+  why it is red.
+- At the right a narrow column stays in view. At its top stands what the mouse or the keyboard is on: its description, its
   facts, its warning. When the mouse is on nothing, nothing stands there. On a touch screen a tap on a name explains it.
-- Under it "What changes", in red capitals over a hairline. It names what follows from your choice, in this order: warnings, who
-  rules now, "Also added", "Also removed", what costs more or less, what is left as it was. Lists are lines of text, not bullets.
+- Under it "What changes", in red capitals over a hairline. It names what follows from the choice, before anything is saved,
+  so that nobody learns it afterwards. The order is always the same: warnings; "Added", "Changed", "Removed"; who rules now;
+  what moves among ties, conflicts, the NPCs of an institution and the places in the powers; "Also added", "Also removed";
+  what costs more or less; what is left as it was. A part with nothing to say is not drawn. Lists are lines of text, not
+  bullets.
+- Where nothing stands in the column yet, the lines of a page of one thing run the paper's full length.
 - "Save" and "Cancel" stand in the bookmark, under "Actions". A line under the heading says so. Nothing changes until "Save".
+- In a narrow window the column stands over the list, near the press.
 - On a phone a settlement is read. The actions for changing one are not offered there.
 
 | What | Value | Rule | File |
 |---|---|---|---|
 | Columns of names | 148 px at least | `.tp-names` `grid-template-columns: repeat(auto-fill, minmax(9.25rem, 1fr))` | `src/components/townPages/townPages.css` |
 | The column at the right | 256 px | `.tp-body--names` `grid-template-columns: minmax(0, 1fr) minmax(0, 16rem); gap: 2rem` | `src/components/townPages/townPages.css` |
+| The same beside the words of a tie or an event | 256 px | `.ek-page__body:has(> .ek-page__side:not(:empty))` `grid-template-columns: minmax(0, 1fr) minmax(0, 16rem)` | `src/styles/editKitPage.css` |
+| The column stands over the list | In a sheet of 640 px or less | `@container lkpage (max-width: 40rem)` `order: -1` | `src/components/townPages/townPages.css` |
+| Name of a line on a page of one thing | 128 px | `.tp-page .tp-sheet > .tp-class` `grid-template-columns: 8rem minmax(0, 1fr)` | `src/components/townPages/townPages.css` |
 | "What changes" | Capitals, spaced 0.06 em, red ink, 1 px under it | `.tp-changes__head` `letter-spacing: 0.06em; text-transform: uppercase; color: var(--_rubric)` `border-bottom: 1px solid var(--_hairline)` | `src/components/townPages/townPages.css` |
 
 ### Editing words
 
-In a dossier that you may edit, an eye and a quill stand at the right of a passage: the eye keeps it off the page you share, the quill
-changes it. A closed eye and a gold quill stay afterwards: hidden, and changed by you. The editing page shows the passage as
-it will stand, over one hairline, with the tools in a row above. The tools are bold, italic, underlined, two lists, a link,
-clearing, and four inks: ink, sepia, red, slate (`src/styles/editKit.css`,
-`src/styles/editKitPage.css`).
+In a dossier that you may edit, an eye and a quill stand at the right of a passage: the eye keeps it off the page you share,
+the quill changes it. A closed eye and a gold quill stay afterwards: hidden, and changed by you. The editing page shows the
+passage as it will stand, over one hairline, with the tools in a row above. The tools are bold, italic, underlined, two
+lists, a link, clearing, and four inks: ink, sepia, red, slate (`src/styles/editKit.css`, `src/styles/editKitPage.css`).
 
 ### Shapes of their own in a dossier
 
 - **History**: a thin time line from "Founded" to "Now" with a tick for each event, then the events, their age at the left.
 - **Notes**: a field with ruled lines, as in a copybook. The writing stands on the lines.
-- **Versions**: one line to a version, its day and time first. The chosen one is black; "Preview" and "Take a snapshot" stand in the
-  bookmark.
+- **Versions**: one line to a version, its day and time first. The chosen one is black; "Preview" and "Take a snapshot"
+  stand in the bookmark.
 - **Goods**: who makes a good, what it needs and where it goes, as lines under each other. No arrows, no diagram.
 - **A rating**: a short ruler beside its word (section 8).
 
 ### Something under development
 
-The two words "Under development", in italics, in dark gold on paper or in light gold on a dark ground. No box, no sign, no date
-(`src/components/UnderDevelopmentMark.jsx`). What will be sold only from the opening says "Available at launch" in the same italics.
+The two words "Under development", in italics, in dark gold on paper or in light gold on a dark ground. No box, no sign, no
+date (`src/components/UnderDevelopmentMark.jsx`). What will be sold only from the opening says "Available at launch" in the
+same italics.
 
-The page of the realm map shows the words large, in gold between two gold lines, in a black box. It is an old one and the only one of
-its kind.
+The page of the realm map shows the words large, in gold between two gold lines, in a black box. It is an old one and the
+only one of its kind.
 
 ### The foot
 
-The links stand in a row on dark ink, from A to Z, with a thin upright stroke between two; on a phone a space does. Under them the
-seal, then the name with the year and one line in italics, at 14 px. From 1024 px the row of links stays in
-view, so the end of a page keeps room for it.
+A band of dark ink runs across the foot of every page, from one side of the window to the other. Its upper edge is torn and
+fades, like the paper's, and it is the same on every page, the home page too. It closes the page as the arrow opens it.
+
+The links stand in it in a row, from A to Z, with a thin upright stroke between two; on a phone a space does. Under them the
+seal, then the name with the year and one line in italics, at 14 px. From 1024 px the row of links stays in view, so the end
+of a page keeps room for it, and the rest comes up when the page is scrolled to its end. Under 1024 px the band stands after
+the page's last line, above the bar at the foot of the window.
+
+| What | Value | Rule | File |
+|---|---|---|---|
+| Height of the torn edge | 34 px | `.page-strip` `--wash-strip-dt: 34px` | `src/styles/footerStripMask.css` |
+| The band's ink | The dark bar's, a shade lighter to the right | `linear-gradient(to right, ${INK}, ${INK_DEEP})` | `src/App.jsx` |
+| Room for the phone's bar under it | 88 px | `${SP.lg}px ${SP.xl}px 88px` | `src/App.jsx` |
 
 ### A page on paper
 
-Printed from the browser, a page keeps its words and tables and loses the painting, the veil, the edge of the paper, the faint outlines
-and the bookmark. The arrow, the search, the tabs and the marks for editing still print, which they should not. The good way to
-print a settlement is its PDF, in section 9.
+Printed from the browser, a page keeps its words and tables and loses the painting, the veil, the edge of the paper, the
+faint outlines and the bookmark. The arrow, the search, the tabs and the marks for editing still print, which they should
+not. The good way to print a settlement is its PDF, in section 9.
 
 ### Pages that stand alone
 
-`public/status.html` and `public/unsubscribe.html` must work when the site does not, so they load no style sheet of the site. Their few
-colours, the two fonts and the width of a page you read are written into them by hand: paper, inks, hairline, ring and the title's sizes as
-in this guide. There is no arrow, no painting and no blot; a button there is a plain gold box. If a value moves here, move it there too.
+`public/status.html` and `public/unsubscribe.html` must work when the site does not, so they load no style sheet of the
+site. Their few colours and the two fonts are written into them by hand: paper, inks, hairline and ring as in this guide.
+They hold one short text each, so they have a narrow paper and sizes that do not grow: the only two pages that stand outside
+the law of space. There is no arrow, no painting and no blot; a button there is a plain gold box. If a colour moves here,
+move it there too.
+
+| What | Value | Rule | File |
+|---|---|---|---|
+| Their paper | 666 px, 48 px at the sides | `max-width: 666px; margin: 0 auto; padding: 48px 48px 64px` | `public/status.html` |
+| The same | 666 px, 48 px at the sides | `max-width: 666px; margin: 0 auto; padding: 48px 48px 64px` | `public/unsubscribe.html` |
+| Their text and title | 16 px and 32 px | `font-size: 16px` `font-size: 32px` | `public/status.html` |
 
 ## 8 Pictures
 
@@ -1112,22 +1360,22 @@ in this guide. There is no arrow, no painting and no blot; a button there is a p
 
 - Thin brown pen lines, shaded by hatching, with thin colour over them on old paper. Muted greens, browns and blue-grey, and one
   dark red at most. No photograph, no smooth computer light, no thick outline.
-- Three subjects. A settlement, seen from a hill outside it, with a river and a road leading in. A desk, with books, a map, seals and a
-  candle or a lantern. People at work in plain old clothes: a scribe, a crier, travellers at a fire.
+- Three subjects. A settlement, seen from a hill outside it, with a river and a road leading in. A desk, with books, a map,
+  seals and a candle or a lantern. People at work in plain old clothes: a scribe, a crier, travellers at a fire.
 - One calm, empty part, usually in the middle or at the right, because paper or a title lies over it.
 - Light comes from the sky, a fire, a lantern or a candle.
 - The same kind of country comes back: a bend of the river, an oak in front, low hills behind.
-- What it never shows: words that can be read, the arms of a real house or country, a known person, a wound or a dead body, a weapon being
-  used, anything of our own time.
+- What it never shows: words that can be read, the arms of a real house or country, a known person, a wound or a dead body,
+  a weapon being used, anything of our own time.
 - It stands for a size or for a kind of work. It never claims to be one settlement.
 
-One old picture breaks the rule about words: `public/backgrounds/settlement-progression.webp` carries printed words. Only a part of the
-dossier that is closed today would show it. Do not make another like it: words belong on the page.
+One old picture breaks the rule about words: `public/backgrounds/settlement-progression.webp` carries printed words. Only a
+part of the dossier that is closed today would show it. Do not make another like it: words belong on the page.
 
 ### The sizes of a settlement
 
-There are six sizes and three paintings for them. The same painting stands in the Library, in the Gallery, behind a shared settlement
-and on the card of its link (`src/domain/display/tierStockImage.js`).
+There are six sizes and three paintings for them. The same painting stands in the Library, in the Gallery, behind a shared
+settlement and on the card of its link (`src/domain/display/tierStockImage.js`).
 
 | File | Size | Stands for |
 |---|---|---|
@@ -1135,8 +1383,8 @@ and on the card of its link (`src/domain/display/tierStockImage.js`).
 | `public/backgrounds/landing/village-1400.jpg` | 1400 × 788 | village and town |
 | `public/backgrounds/landing/city-1400.jpg` | 1400 × 788 | city and metropolis |
 
-Forge has a picture of its own for each size, all six of one valley. The one you choose lies very faintly behind the row of sizes
-(`src/components/HomeHero.jsx`).
+Forge has a picture of its own for each size, all six of one valley. The one you choose lies very faintly behind the row of
+sizes (`src/components/HomeHero.jsx`).
 
 | File | Size | Stands for |
 |---|---|---|
@@ -1150,10 +1398,10 @@ Forge has a picture of its own for each size, all six of one valley. The one you
 ### The film
 
 One film shows a valley from an empty desk to a great city, in six parts of about 7 MB each, with a still picture at every
-join (`public/media/journey-legs/bg/`). It plays in two places. On the home page it follows the scrolling and stands still when the reader does.
-Behind the sheet of a forging it runs once. It has thick dark outlines and stronger greens and reds than a painting, because it moves and
-is seen for a moment only. No other page has a film, no picture is drawn in its manner, and a page never waits for it. A reader who asked
-for less movement sees still pictures.
+join (`public/media/journey-legs/bg/`). It plays in two places. On the home page it follows the scrolling and stands still
+when the reader does. Behind the sheet of a forging it runs once. It has thick dark outlines and stronger greens and reds
+than a painting, because it moves and is seen for a moment only. No other page has a film, no picture is drawn in its
+manner, and a page never waits for it. A reader who asked for less movement sees still pictures.
 
 ### Under the pages
 
@@ -1162,7 +1410,7 @@ one.
 
 | File | Size | Lies under |
 |---|---|---|
-| `public/backgrounds/create.webp` | 1672 × 941 | Forge, and confirming a mail |
+| `public/backgrounds/create.webp` | 1672 × 941 | Forge, and every page that has no painting of its own: Terms, Refunds, Privacy, Support, Search, the Roadmap, the Founders' Hall, the First Hundred, confirming a mail, setting a new password, and the page after a payment |
 | `public/backgrounds/settlements.webp` | 1672 × 933 | Library |
 | `public/backgrounds/compendium.webp` | 1672 × 933 | Compendium |
 | `public/backgrounds/gallery.webp` | 1672 × 933 | Gallery |
@@ -1170,9 +1418,9 @@ one.
 | `public/backgrounds/account.webp` | 1672 × 941 | Account |
 | `public/backgrounds/about.webp` | 1672 × 933 | About, the Guide, a page that is not found |
 | `public/backgrounds/world-map.webp` | 1672 × 933 | Realm |
-| `public/backgrounds/thorpe.webp` | 1536 × 1024 | A small settlement being forged |
-| `public/backgrounds/village.webp` | 1672 × 941 | A middle one |
-| `public/backgrounds/city.webp` | 1672 × 933 | A large one |
+| `public/backgrounds/thorpe.webp` | 1536 × 1024 | Forge's short form, and a settlement forged from Forge's first page or from that form |
+| `public/backgrounds/village.webp` | 1672 × 941 | Builder mode, and a settlement forged there |
+| `public/backgrounds/city.webp` | 1672 × 933 | Nothing today. It belongs to a way of forging that is not offered. |
 
 A picture at the head of a Compendium chapter is 800 × 320 px and lies in `public/backgrounds/compendium/`.
 
@@ -1195,10 +1443,12 @@ The site speaks in words. A sign stands alone only where a word cannot.
 | Die | Give me another: a name, a number of people, a role, a text. | `src/components/townPages/DieMark.jsx` |
 | ▴ and ▾ | Shut and open. | `src/styles/organicDevices.css` |
 | A short ruler, thick up to the value | A rating, always with its word before it. | `src/styles/organicDevices.css` |
-| Arrow up, arrow down | To the top, to the bottom of a long page. | `src/App.jsx` |
+| Arrow up | Back to the top of a long page. | `src/components/nav/BackToTop.jsx` |
+| Arrow down | The next paper of the home page. | `src/components/home/ScrollCue.jsx` |
 
-They are drawn with one line of even width, in the ink of the words beside them. No emoji. No icons from a collection on a page;
-only the realm map, which is under development, has pictograms.
+They are drawn with one line of even width, in the ink of the words beside them. No emoji. One sign comes from a collection,
+the arrow down on the home page, since it is drawn in the same even line; no other does, but for the pictograms of the realm
+map, which is under development.
 
 | What | Value | Rule | File |
 |---|---|---|---|
@@ -1211,8 +1461,8 @@ A settlement whose picture cannot be loaded shows its emblem, a small drawing ma
 
 ### Maps
 
-The map in a picture is drawn on the same paper in the same inks: brown coast, thin roads, names in Lora. It has no bright sea and no
-satellite look. The realm map itself is under development.
+The map in a picture is drawn on the same paper in the same inks: brown coast, thin roads, names in Lora. It has no bright
+sea and no satellite look. The realm map itself is under development.
 
 ### Words for someone who cannot see the picture
 
@@ -1231,13 +1481,13 @@ A description says what is there. It does not begin with "Image of".
 
 ### The card of a shared link
 
-For a settlement the card shows, in this order: the picture its maker chose, our painting of its size, a drawn card, the house card
-`public/og-craft.png`. The title is "Name by maker". The text is what the maker wrote about it, at most 200 characters, or "Name, a village
-of 640 people. Forged and shared on SettlementForge." Nothing that is hidden from players ever reaches a card
-(`api/_galleryMeta.js`, `src/lib/sharedDossierLine.js`).
+For a settlement the card shows, in this order: the picture its maker chose, our painting of its size, a drawn card, the
+house card `public/og-craft.png`. The title is "Name by maker". The text is what the maker wrote about it, at most 200
+characters, or "Name, a village of 640 people. Forged and shared on SettlementForge." Nothing that is hidden from players
+ever reaches a card (`api/_galleryMeta.js`, `src/lib/sharedDossierLine.js`).
 
-Every other page shows the house card: a dark band with a gold rule under it, then on paper the plaque and the line "Living settlements for
-game masters".
+Every other page shows the house card: a dark band with a gold rule under it, then on paper the plaque and the line "Living
+settlements for game masters".
 
 | What | Value | Rule | File |
 |---|---|---|---|
@@ -1247,24 +1497,25 @@ game masters".
 | Ink of the band | `#2C2210` to `#1B1408` | `CARD_INK_TOP = '#2C2210'` `CARD_INK_BOTTOM = '#1B1408'` | `scripts/derive-brand-marks.mjs` |
 | Gold of the rule | `#D9B566` to `#C9A24C` | `CARD_GOLD_LEFT = '#D9B566'` `CARD_GOLD_RIGHT = '#C9A24C'` | `scripts/derive-brand-marks.mjs` |
 
-The drawn card (`supabase/functions/og-image/index.ts`) has a dark band 132 px high with the name of the site and "A shared settlement" in
-capitals, the same gold rule, the name of the settlement large in brown gold Lora, and up to three facts in one row. Some of its colours
-are its own and stand in no table here. Take nothing from it.
+The drawn card (`supabase/functions/og-image/index.ts`) has a dark band 132 px high with the name of the site and "A shared
+settlement" in capitals, the same gold rule, the name of the settlement large in brown gold Lora, and up to three facts in
+one row. Some of its colours are its own and stand in no table here. Take nothing from it.
 
 What carries over: paper, inks, gold, both fonts, the marks. What does not: blots, torn edges, anything that can be pressed.
 
 ### Mails
 
-A mail is plain text. It has no pictures, no colours, no buttons and no logo, so it reads the same in every program. The parts are a
-subject that says what happened, a short text, one full address on a line of its own, and the name with `https://settlementforge.com` as
-the signature. A date is written "4 January 2027". The texts are in `supabase/functions/send-email/index.ts` and its neighbours, and
-go out through `supabase/functions/_shared/mailAdapter.ts`.
+A mail is plain text. It has no pictures, no colours, no buttons and no logo, so it reads the same in every program. The
+parts are a subject, a short text, one full address on a line of its own, and the name with `https://settlementforge.com` as
+the signature. The texts are in `supabase/functions/send-email/index.ts` and its neighbours, and go out through
+`supabase/functions/_shared/mailAdapter.ts`.
 
 What carries over: the name and the voice. The look does not.
 
 ### The printed dossier
 
-The PDF is a small book on cream paper, drawn by `src/pdf/`. Its colours are the site's, made darker where a thin ink would fade in print.
+The PDF is a small book on cream paper, drawn by `src/pdf/`. Its colours are the site's, made darker where a thin ink would
+fade in print.
 
 | What | Value | Rule | File |
 |---|---|---|---|
@@ -1286,25 +1537,25 @@ The PDF is a small book on cream paper, drawn by `src/pdf/`. Its colours are the
 | Lines | `#E0D0B0` | `border: '#e0d0b0'` | `src/pdf/theme.js` |
 | Paper | `#FFFBF5` | `CARD: '#FFFBF5'` | `src/design/tokens.js` |
 
-From the second page on, the settlement's name stands at the upper left and "Settlement dossier" at the upper right, "SettlementForge" and
-"Page 3 of 12" at the foot. The cover has the name in capitals, made smaller until it fits, with "Settlement dossier" over it and the seal beside
-it. At its foot stand the drawn device, the settlement's emblem, a line for the campaign and the day of printing. The print keeps its own darker
-red, and has cards with a thick line at the left that the site does not have. There is no green in print.
+From the second page on, the settlement's name stands at the upper left and "Settlement dossier" at the upper right,
+"SettlementForge" and "Page 3 of 12" at the foot. The cover has the name in capitals, made smaller until it fits, with
+"Settlement dossier" over it and the seal beside it. At its foot stand the drawn device, the settlement's emblem, a line for
+the campaign and the day of printing. The print keeps its own darker red, and has cards with a thick line at the left that
+the site does not have. There is no green in print.
 
-What carries over: fonts, inks, hairlines, red labels, the double line under a sum. What does not: paintings, blots, torn edges, everything
-that can be pressed.
+What carries over: fonts, inks, hairlines, red labels, the double line under a sum. What does not: paintings, blots, torn
+edges, everything that can be pressed.
 
 ### The Foundry export
 
-The module for Foundry VTT holds journal pages in plain Markdown (`src/foundry/journalPages.js`). The words, their order, the
-headings and the lists carry
-over. Fonts, colours and pictures do not: the journal takes the look that the table has chosen in Foundry. The module brings no
-style sheet.
+The module for Foundry VTT holds journal pages in plain Markdown (`src/foundry/journalPages.js`). The words, their order,
+the headings and the lists carry over. Fonts, colours and pictures do not: the journal takes the look that the table has
+chosen in Foundry. The module brings no style sheet.
 
 ## 10 Movement
 
-Movement answers something the reader did, and is over quickly. Nothing moves by itself to be noticed. The film behind a forging is
-the one exception: it runs while the reader waits.
+Movement answers something the reader did, and is over quickly. Nothing moves by itself to be noticed. The film behind a
+forging is the one exception: it runs while the reader waits.
 
 | Name in the code | Value | Used for |
 |---|---|---|
@@ -1317,9 +1568,9 @@ the one exception: it runs while the reader waits.
 | `--oc-ease-settle` | `cubic-bezier(0.22, 1, 0.36, 1)` | Coming to rest. |
 | `--oc-ease-press` | `cubic-bezier(0.4, 0, 0.6, 1)` | Pressing. |
 
-`src/design/organic/motion.js` names twelve movements, and a page uses no other: laying a page down, unfolding, drawing a rule, darkening,
-pressing, a slip sliding in, turning a leaf, a seal being pressed, one pulse of ink, dimming the page behind a pop-up, a draft settling, striking
-out a line. Nothing bounces, swings or overshoots.
+`src/design/organic/motion.js` names twelve movements, and a page uses no other: laying a page down, unfolding, drawing a
+rule, darkening, pressing, a slip sliding in, turning a leaf, a seal being pressed, one pulse of ink, dimming the page
+behind a pop-up, a draft settling, striking out a line. Nothing bounces, swings or overshoots.
 
 A second table in `src/design/tokens.js` says how a whole part of a page arrives.
 
@@ -1336,12 +1587,22 @@ A second table in `src/design/tokens.js` says how a whole part of a page arrives
 | The same, coming to rest | 600 ms | `transition: --sf-wave-reach 600ms ease-out` | `src/styles/a11y.css` |
 | The wheel of a waiting button | One turn in 1.2 s | `sf-spin 1.2s linear infinite` | `src/index.css` |
 | The sheet, pulled down at the top of a page to show the painting | Back in 380 ms | `BACK_MS = 380` | `src/lib/topPicture.js` |
+| The pause at the top before it can be pulled | 700 ms | `PAUSE_MS = 700` | `src/lib/topPicture.js` |
+| No turn of the wheel for so long, and the sheet goes back | 160 ms | `QUIET_MS = 160` | `src/lib/topPicture.js` |
 
-The wave runs only while the mouse or the keyboard is on the blot. The fog on the home page moves only when the page is scrolled.
+**The picture at the top.** Who scrolls up at the top of a page, or pulls down with a finger, slides the sheet away and sees
+the painting clear and whole. A scroll that only arrives at the top stops there: the page rests for the pause above, and
+only a hand that is still turning after it begins the slide. When the hand stops, the sheet glides back. After a flick,
+whose last turns only die away, the picture stays half as long as they last, so the page is soon back to be read
+(`src/lib/topPicture.js`).
+
+A press that leads to another place on the same page moves there smoothly, and at once for a reader who asked for less movement.
+
+The wave runs only while the mouse or the keyboard is on the blot. The fog on the home page moves only when the page is
+scrolled.
 
 **A reader who asked for less movement** (`prefers-reduced-motion`) gets every change at once: no wave, no fog, no film, no
-rising page, no pull at the top.
-Everything that a movement showed is there without it. Test a new page both ways.
+rising page, no pull at the top. Everything that a movement showed is there without it. Test a new page both ways.
 
 ## 11 Every reader
 
@@ -1356,13 +1617,13 @@ Everything that a movement showed is there without it. Test a new page both ways
 | On a tablet | Everything of the desk. Nothing depends on a mouse: what is explained under the mouse is also shown when a name is tapped. |
 | On a phone | Section 5's phone form and section 6's size to touch. Nothing scrolls sideways but a row of tabs and a wide table. The foot bar never covers a control. |
 
-What a phone does not offer: changing a settlement (it is read there), and the realm map. The actions are simply not there. A sentence that
-says so, where a reader would look for them, is still missing.
+What a phone does not offer: changing a settlement (it is read there), and the realm map. The actions are simply not there.
+The Guide says so at its head; a sentence where a reader would look for them is still missing.
 
 | Name in the code | Value | Used for |
 |---|---|---|
 | `CHROME.bottomNav` | 57 | Height of the bar at the foot. |
-| `CHROME.mainPadMobile` | 100 | Room under a page on a phone, so that the bar covers nothing. |
+| `CHROME.mainPadMobile` | 100 | Room under a page on a phone that has no paper. On the paper the foot of the site keeps the bar clear, and the page adds nothing. |
 | `CHROME.footerPadMobile` | 88 | The same under the foot. |
 | `CHROME.stickyTop` | 12 | Room over something that stays in view. |
 
@@ -1381,12 +1642,19 @@ says so, where a reader would look for them, is still missing.
 | Short names for old parts, measures of the frame | `src/components/theme.js` |
 | Fonts, page ground | `src/index.css` |
 | A sheet and its parts | `src/styles/siteGrammar.css` |
-| Paper over a painting | `src/styles/siteWash.css` |
+| Paper over a painting, its width and its foot | `src/styles/siteWash.css` |
+| The letter and the paper of a dossier | `src/styles/dossierFrame.css` |
 | Torn edges | `src/design/paperEdge.js` |
 | Which painting lies under which page | `src/config/pageBackgrounds.js` |
 | Ink blots | `src/styles/blot.css` |
 | Links, ring, checkbox, link past the head, sizes to touch, less movement | `src/styles/a11y.css` |
 | The home page | `src/styles/siteLate.css` |
+| The foot of every page | `src/styles/footerStrip.css` |
+| "Jump to" | `src/components/nav/JumpTo.jsx` |
+| "Back to top" | `src/components/nav/BackToTop.jsx` |
+| "On" and "Off" | `src/components/account/OnOff.jsx` |
+| A question before a loss | `src/components/primitives/InPlaceQuestion.jsx` |
+| The picture at the top of a page | `src/lib/topPicture.js` |
 | Pages that stand alone | `public/status.html` |
 | Buttons | `src/components/primitives/Button.jsx` |
 | Pop-ups | `src/components/primitives/Dialog.jsx` |
@@ -1400,6 +1668,7 @@ says so, where a reader would look for them, is still missing.
 | Compendium | `src/styles/compendiumPage.css` |
 | Account | `src/styles/accountSheet.css` |
 | Pricing | `src/styles/pricingPage.css` |
+| Search | `src/styles/searchPage.css` |
 | Pages that change a settlement | `src/components/townPages/townPages.css` |
 | Editing words | `src/styles/editKitPage.css` |
 | Forging | `src/components/generate/pipelineReveal.css` |
@@ -1414,14 +1683,15 @@ says so, where a reader would look for them, is still missing.
 ### Begin a new page
 
 1. Give it its address and its title in `src/lib/routes.js`.
-2. In `src/config/pageBackgrounds.js` give it a painting, one of the two sheets, and the name of its paper's edge. A new edge is made by
-   `scripts/generate-wash-outlines.mjs`; an edge that is there may be shared.
+2. In `src/config/pageBackgrounds.js` give it a painting, the paper of every page (`working`), and the name of its paper's
+   edge. A new edge is made by `scripts/generate-wash-outlines.mjs`; an edge that is there may be shared.
 3. Import `src/styles/siteGrammar.css`, `src/styles/siteWash.css` and the edge's own file from `src/styles/wash/` in the page.
-4. Build it from the classes of `src/styles/siteGrammar.css`. Leave out `sg-sheet--reading` for the wide sheet.
+4. Build it from the classes of `src/styles/siteGrammar.css`. They hold the width and the sizes; the page writes none.
+5. If it has two sections or more, put `JumpTo` under its head.
 
 ```html
 <div class="sg">
-  <div class="sg-sheet sg-sheet--reading">
+  <div class="sg-sheet">
     <div class="sg-head">
       <h1>The title</h1>
       <p class="sg-deck">One line under it.</p>
@@ -1443,15 +1713,17 @@ In a component write the shared `Button` (`src/components/primitives/Button.jsx`
 
 ### Three pages to copy from
 
-- A page you read: Privacy. Title, sections, hairlines, the narrow sheet.
-- A page you work on: the Library. Search, rows, one red button to a row, the wide sheet.
+- A page you read: Privacy. Title, "Jump to", sections, lines over the full paper.
+- A page you work on: the Library. Search, rows, one red button to a row.
 - A page that changes a settlement: "Change institutions". Names, blots, the column at the right.
 
 ### Before a page goes out
 
 Look
 
-- [ ] One of the two sheets, with the right painting under it.
+- [ ] The one paper, with the right painting under it. No width written by hand.
+- [ ] Every line runs to the paper's end or to what stands beside it. The paper ends with the last line.
+- [ ] Two sections or more: "Jump to" under the head.
 - [ ] One title. It names the page as the menu does.
 - [ ] Every colour, space and size comes from a token. No value written by hand.
 - [ ] One gold blot at most in each part of the page. A red button only for what is gone for good.
@@ -1464,12 +1736,13 @@ Use
 - [ ] Every state is there: at rest, mouse, held, chosen, switched off, waiting, keyboard.
 - [ ] Empty, waiting and failed have each been looked at.
 - [ ] What is chosen is black, what the settlement had is grey.
-- [ ] Deleting asks in place, and the question says what will be gone.
+- [ ] Deleting and throwing away ask in place, and the question says what will be gone.
 
 Readers
 
 - [ ] Used once with the keyboard alone.
-- [ ] Looked at 390 px, 820 px and 1440 px wide. Nothing moves sideways, nothing is cut.
+- [ ] Looked at 390 px, 820 px, 1440 px and 2560 px wide. Nothing moves sideways, nothing is cut, nothing stands lost on a
+  wide paper.
 - [ ] Text doubled in size.
 - [ ] Less movement switched on.
 - [ ] Every picture has its description, or an empty one on purpose.
@@ -1483,4 +1756,341 @@ Words
 
 # Part two: the voice
 
-The rules for words stand in [`VOICE_AND_TONE.md`](./VOICE_AND_TONE.md).
+Part two is about words: what a page says, how a sentence is made, and which word is used for which thing.
+Every example is a line that the site prints. The file beside it says where the line stands, and
+`tests/docs/brandAndStyle.test.js` looks it up there. When a line changes, change it here in the same commit.
+
+## 13 How the site speaks
+
+### Who reads
+
+A game master, often in a hurry, sometimes with the players already at the table. Some have never run a game. Some
+read English as their second language. So the words are the usual ones, the sentences are short, and what they say is
+clear the first time.
+
+### Three voices
+
+| Voice | Where it speaks | How it sounds |
+|---|---|---|
+| The page | Everywhere you do something: Forge, the Library, the Gallery, the Compendium, the Account, and every page that changes a settlement | Plain. It names a thing, says how it stands, and offers what can be done next. |
+| The welcome | The home page and Pricing | It invites, by showing something out of a settlement. It says what you get and what it costs. It does not praise itself. |
+| The settlement | Whatever is told of a place: the dossier, the rumours, the arrival scene | Someone who knows the place tells you about it: who, what, where, and why. |
+
+| The site says | Voice | File |
+|---|---|---|
+| "No crisis at present." | The page | `src/copy/townPages.js` |
+| "Choose a name from the list." | The page | `src/copy/townPages.js` |
+| "Each comes with its economy, its people and the quarrel it is having this week." | The welcome | `src/copy/landing.js` |
+| "Free. No account needed." | The welcome | `src/copy/landing.js` |
+| "{settlement} has {institution} because of the {resource} all around it." | The settlement | `src/data/dossierStateProse/general.generated.js` |
+| "Storerooms are fuller than their owners admit, and purses are emptier" | The settlement | `src/data/readyLines/tensions.js` |
+
+The three are never mixed in one sentence. A button in a dossier is still the page. A line about a town on the home
+page is still the town.
+
+Two places go their own way. The Guide tells you how to do a task, one step after another. "Who we are" is one person's
+own account in the first person, and nobody changes it but the person who wrote it.
+
+### In all three
+
+- It is true: of this page, of this settlement, for this reader, now.
+- It is as short as it can be and still be clear.
+- It is said once.
+- It uses the word that a person would use when talking.
+- It leaves the reader to decide what to feel.
+
+## 14 What a page may say
+
+A page where you do something has six kinds of words. What is none of the six comes out.
+
+| Kind | What it does | The site says | File |
+|---|---|---|---|
+| A name | Says what a thing is | "Trade route" | `src/copy/townPages.js` |
+| An act | Says what a press does | "Take a snapshot" | `src/copy/versions.js` |
+| How it stands | Says what is so at this moment | "Your shared page is up to date." | `src/copy/sharing.js` |
+| What went wrong | Says what did not happen, then what to do | "Your reply was not sent. Try again." | `src/copy/en.js` |
+| What you can count on | One fact about what is kept, hidden or charged | "Credits bought in a pack do not expire." | `src/copy/pricingPage.js` |
+| A reason | One sentence beside something that is asked of you | "Answer your recovery question to confirm this account is yours." | `src/copy/en.js` |
+
+Beside the six:
+
+- **An instruction** stands in the Guide, or in the note behind a "?". A page that changes a settlement may have one line
+  of it, under the title, where a reader could not know what to press: "Press a name to add or remove it."
+- **An invitation** stands on the home page and on Pricing. No other page asks a reader to buy, to subscribe or to try
+  something. Nothing breaks into a task to sell, and nobody is asked for money before they have used the thing.
+- **A title** does not come back in the line under it, nor a picture in its caption.
+- **No sentence is about the page**: what it holds, how it is laid out, how to read it.
+- **A line that would be true on every page** stands on none.
+- **Where there is nothing to say**, nothing is said. An empty place is not filled with words.
+
+## 15 How a sentence is made
+
+| Do | Not |
+|---|---|
+| Put the thing first, then what it does. | A condition, a reason or a mood at the front. |
+| Give each sentence one idea. Past about 25 words, make two. | Two ideas held together by a dash or a semicolon. |
+| Keep a paragraph to one, two or three sentences. | A block that has to be worked through. |
+| Say what is. | Say what it is not, and then what it is. |
+| Write in the present. | "Will", for what happens at once. |
+| Call the reader "you". | "Users", "the user", "one". |
+| Name a control by the word that is on it: press "Save". | "This button", "the option above", "click here". |
+| Write "press". It is true of a mouse, a finger and a key. | "Click", "tap", "hit". |
+| Leave out who did it where that does not matter: "Your reply was not sent." | "We could not send your reply." |
+| Shorten as in speech: "When you’re done". Where something is refused, write it out: "cannot". | "Can’t" in a refusal. |
+| Let long and short sentences follow the matter. | Three short ones in a row, for effect. |
+| Stop when it has been said. | A last line that sums up, comforts or jokes. |
+
+Words that are left out: please, sorry, oops, just, simply, easily, of course, as you can see.
+
+"We", "us" and "our" do not stand where the site speaks of itself. The few lines that keep one are listed in
+`tests/lint/appVoice.register.json`, each with its reason, and the list only gets shorter.
+
+## 16 One word for one thing
+
+The same thing has the same name on every page, in the Guide, in the mails and in the print. The third column holds the
+words that turn up in drafts.
+
+### Settlements
+
+| The thing | The word | Not |
+|---|---|---|
+| What the site makes | settlement | world, place, map, project. "Town" is a size. |
+| To make one | forge | generate, create, build |
+| To have a part made again | regenerate | reroll, reforge, refresh |
+| Its pages, together | dossier | report, sheet, file |
+| One that is not saved | draft | temporary settlement |
+| One that is | saved settlement | save, slot |
+| How big it is | size: thorpe, hamlet, village, town, city, metropolis | tier, level, scale |
+| A trouble that lies on it | crisis | stress, stressor, disaster |
+| A house, a guild, a temple, a watch | institution | building, facility |
+| A group that has a say in it | power | faction |
+| A person in it | NPC | character |
+| Someone's standing against another | against | vs, versus |
+| What goes in and what goes out | imports, exports | inflow, outflow |
+| What comes out of the ground, the woods and the water | resource | raw material |
+| What must stand in it, and what must not | forced, excluded | required, banned |
+
+### Acts
+
+| The thing | The word | Not |
+|---|---|---|
+| To go into a settlement | Visit | View, Load |
+| To keep a change | Save | Submit, Apply, Confirm |
+| To take a part out of a settlement | Remove | Delete |
+| To end something for good | Delete, in red | Erase, Clear, Destroy |
+| To let go of what is not saved | Discard, in red | Abandon, Reset |
+| To take the last change back, and to make it again | Undo, Redo | Revert |
+| To keep a settlement as it stands now | Take a snapshot | Back up |
+| To go back to one | Restore | Roll back |
+| To bring in a settlement that somebody else shares | Import | Fork, Clone |
+| To look at your own page as others see it | Preview as reader | Public view |
+| To come in and to go out | Sign in, Sign out | Log in, Log out |
+| To put a setting on or off | On, Off | Enable, Disable |
+
+### Places and people
+
+| The thing | The word | Not |
+|---|---|---|
+| Where your settlements are | Library | My settlements, Dashboard |
+| Where other people's are | Gallery | Community, Marketplace |
+| The book of everything a settlement can hold | Compendium | Wiki, Encyclopedia |
+| How a thing is done | Guide | Help centre, Docs, Tutorial |
+| Where to write when something is wrong | Support | Customer service, Help desk |
+| The one who runs the game | DM. "Game master" where a page speaks to people who are new here | GM, referee, storyteller |
+| Those who play | the players. In a settlement's own story, the party | PCs, users |
+| What a person pays for | plan: Wanderer, Cartographer. A Founder has a chair | tier, package, seat |
+| What pays for narration | credits | tokens, coins |
+| Prose that an AI writes for a settlement | narration | AI content, enhancement |
+| The AI that answers questions about a settlement | the Surveyor | assistant, bot |
+| The map that settlements share | Realm | world, campaign |
+| What is not open yet | Available at launch, or under development | Coming soon, Beta |
+
+The names of the site's places, of the plans and of the Surveyor have a capital wherever they stand. The names of
+things in a settlement have none: institution, power, crisis.
+
+## 17 Texts by place
+
+| Place | Rule |
+|---|---|
+| Title of a page | The name that the menu gives it, one to three words. |
+| Name of a section | What is in it. Neither a sentence nor a question. It is clear without the text under it, and no word in it is cut short. |
+| Button | The act, one to three words, the verb first; a fourth where the object has to be named. Where several stand in a row, each says what it is for: "Visit" and the settlement's name. |
+| Label and value | Joined by a colon: "Price: double". |
+| Name of a field | One or two words over the field. What the field asks for is never only the pale text inside it, since that is gone at the first letter. |
+| Note at a field | What the entry must meet, before it is wrong. |
+| A wait | The step that is running, and "…". No word on how long it takes. |
+| Something failed | What did not happen, then the one thing to do. The code, if there is one, goes to the console. |
+| Something is refused | What cannot be done, and the way out. |
+| An empty page | What belongs there, and the act that puts it there, if there is one. |
+| Something worked | The result. Then nothing more. |
+| A question before a loss | It names what will be gone. The answers are acts, and the red one is the loss. "Yes" and "No" stand only right under the question that they answer. |
+| Signing in | One line on what an account is for. |
+| The note behind a "?" | Two sentences at most, on the matter and not on the page. |
+| Compendium entry | What the thing is, wherever it stands, and what a settlement needs to have it. |
+| Guide | The heading is the task and begins with a verb. The steps are numbered, one press to a step, eight to fifteen words, and name each control by the words on it. "If" stands only where something can go wrong. |
+| A list of named things | In groups, the groups A to Z and the names in each A to Z. What fits nowhere stands last. |
+| A list of changes | The newest first, each with its date, one plain sentence for each. |
+| Mail | The subject says what has happened or what will. The first line is the matter itself. One matter to a mail. |
+| Browser tab | The section, then the page, then the site, with a middle dot between them. |
+| Description of a picture | What is to be seen. Section 8 has the cases. |
+| Print | The words of the page. |
+
+| The site says | Place | File |
+|---|---|---|
+| "What changes" | Name of a section | `src/copy/townPages.js` |
+| "Change trade goods" | Button | `src/copy/townPages.js` |
+| "Visit {name}" | Button, one of several | `src/copy/landing.js` |
+| "Terrain" | Name of a field | `src/copy/townPages.js` |
+| "At least eight characters." | Note at a field | `src/copy/en.js` |
+| "Taking a snapshot…" | A wait | `src/copy/versions.js` |
+| "The preview did not open. Try again." | Something failed | `src/copy/versions.js` |
+| "The Library is full. Delete a saved settlement, then save again." | Something is refused | `src/copy/en.js` |
+| "That comment cannot be posted. If this is wrong, write to Support." | Something is refused | `src/copy/en.js` |
+| "No versions yet." | An empty page | `src/copy/versions.js` |
+| "Your shared page is up to date." | Something worked | `src/copy/sharing.js` |
+| "This cannot be undone." | A question before a loss | `src/copy/en.js` |
+| "A free account saves your settlements and opens every size." | Signing in | `src/copy/en.js` |
+| "Your credits are low" | Subject of a mail | `src/lib/emailTemplates.js` |
+| "SettlementForge: living settlements for game masters" | Description of a picture | `src/lib/seo.js` |
+
+## 18 Spelling, signs, figures and dates
+
+| What | Rule |
+|---|---|
+| Spelling | British, with -ize: colour, defence, grey, neighbour, traveller, organize, recognize. A key in the code keeps the spelling that it has; the page prints the British one. |
+| Capitals | The first word and names, in a heading and on a button as in a sentence. No word is in capitals for weight. A label in small capitals is typed in ordinary letters; the style sheet does the rest. |
+| Full stop | After a sentence. None after a name, a button, a heading, or a row that is no sentence. |
+| Exclamation mark | None. |
+| Dash | No long dash. A short one stands only between two figures: 75–400. |
+| Colon | Between a name and its value, and before a list. |
+| Semicolon | Rare. Mostly it should be a full stop. |
+| Brackets | For what a reader may skip. Never for a rule or a price. |
+| Quotation marks and apostrophes | Curly: “ ” and ’. A control named in a sentence stands in them, and so does what somebody in a settlement says. |
+| "…" | Only for a wait. |
+| "and" | Written out. "&" stands in no sentence. |
+| Figures | In figures wherever the reader counts, compares or pays: 3 settlements, 14 days. In a settlement's own text a number is a word. |
+| Thousands | With a comma: 2,500. |
+| Money | The sign, the figure, then the time in words: $5.99 a month. The sum that will be charged is the largest figure, and stands beside the control that buys. |
+| Dates | 21 March 2027. In a narrow list the month may be cut to three letters. |
+| Short forms | DM, NPC, PDF and AI. Every other one is written out. |
+
+## 19 What is never written
+
+| Not | Why |
+|---|---|
+| The machinery: engine, pipeline, generator, server, seed, token, cache, database | The reader forges a settlement. How it is done is the maker's business. The Privacy policy may name what the law wants named. |
+| A pledge: always, never, forever, guaranteed, we promise | What is so is said once, as a fact, and holds as long as it is so. |
+| Praise of the site: powerful, seamless, immersive, rich, unique | It cannot be checked, and every other site says it. |
+| Another product, by name or by a nod | The site speaks for itself. |
+| How long a wait will be | It is wrong for somebody. |
+| What the site is not | Say what it is. |
+| A text that an AI wrote, without a word on it | The page says so beside the text: "AI writes the narration. You can remove it." |
+| Hurry or fear: last chance, don’t miss | A reader who is pushed stops trusting the rest. |
+| Something the site cannot do today: a safety that is not proved, a control that is not there, a next step that cannot be taken now | The first reader who tries it stops believing the page. |
+| Blame: invalid, illegal, you failed | Say what the entry has to be. |
+| How a person looks, how old they are, how they talk, what they fidget with | That is for the DM to decide. |
+| Districts and taverns of a settlement, and how its streets lie | There is no map yet that would hold them. |
+| A real people, faith or country, a name out of a published setting, a slur | A settlement belongs to no world but the DM's. |
+
+### Turns that say little
+
+They read smoothly and leave nothing behind. Most come in when a draft is polished once too often.
+
+| The turn | What to do |
+|---|---|
+| Not only one thing, but another | Say the other. |
+| Three of everything | Name as many as there are. |
+| A question, and the answer to it | Say the answer. |
+| A colon that holds its breath: "The result:" | Say the result. |
+| A tail with "-ing" that explains the sentence before it | Cut it, or make it a sentence that adds a fact. |
+| A last line with a moral | Cut it. |
+| Every heading of a page built alike, every entry with one shape | Let the matter decide. |
+| "From cellars to rooftops" | Name the two things that matter, or one. |
+| Delve, tapestry, testament to, nestled, bustling, vibrant, in the heart of | Name what is there. |
+| Quietly, subtly, deeply, truly | Cut the word, and see that nothing is missing. |
+| "Some say", "it is whispered" | Say who says it, or say it as a fact. |
+
+## 20 A settlement's own text
+
+One reader sees one line of a kind. A DM who forges ten settlements sees ten. A line has to hold for both.
+
+- **It is true of this settlement.** A line speaks only of what stands there: the institutions it has, the crisis it is
+  in, the road that reaches it. How a line says what it needs before it may be drawn is in
+  [`content/SOP_POOLS_AND_CONDITIONS.md`](./content/SOP_POOLS_AND_CONDITIONS.md).
+- **It gives a DM something to use at the table**: a name, a place, a reason, somebody who wants something.
+- **It names things.** A barrel of salt, a bridge, a debt. Not a mood.
+- **It gives the reason, plainly**: "because".
+- **It stands in ordinary order.** Who, did what, then the rest.
+- **Lines of one kind differ** in how they begin, how long they are and how they end. A few have nothing clever in them.
+- **It speaks of prices only as the Services page does**, with the words of `src/domain/display/priceWords.js`.
+- **It gives no figure** that no page of the settlement holds.
+- **It says the same as every other page.** A fact is worked out in one place, and each page reads it there.
+- **What people say** is marked as what people say, and what is true stands under "DM truth".
+- **Narration tells the same settlement again.** It adds no fact, changes none, and can be taken off. It wears slate, a
+  colour that nothing else wears, so that a reader sees which text an AI wrote.
+- **Names are printed as the site prints them.** The settlement goes by its own name, an institution by the name in the
+  Compendium, a person by the whole name at first.
+
+| The site says | Why it holds | File |
+|---|---|---|
+| "Nobody wants to pay for guards until there's trouble." | A person's view, in a person's words. | `src/data/voices/saidLines.js` |
+| "The cats are fed at common expense, because of the rats." | A thing one can see, and its reason. | `src/data/readyLines/income.js` |
+| "Nothing big has ever happened here, as far as anyone knows" | Plain, where there is nothing to tell. | `src/generators/narrativeText.js` |
+| "{settlement} is closed because of the sickness, and the guards turn back travellers and traders." | What the party meets at the gate, and why. | `src/data/dossierStateProse/defense.generated.js` |
+
+## 21 Where the words live, who guards them, and the list before they go out
+
+### Where they live
+
+| Words | File |
+|---|---|
+| Most pages: messages, errors, signing in, the Account, the Library, the Gallery | `src/copy/en.js` |
+| The home page | `src/copy/landing.js` |
+| Pricing | `src/copy/pricingPage.js` |
+| The pages that change a settlement | `src/copy/townPages.js` and `src/copy/townFit.js` |
+| Sharing | `src/copy/sharing.js` and `src/copy/shareSettings.js` |
+| Versions, and Undo | `src/copy/versions.js` and `src/copy/undo.js` |
+| Private messages | `src/copy/privateMessages.js` |
+| The foot of every page | `src/copy/footer.js` |
+| The mails | `src/lib/emailTemplates.js` |
+| The Guide | `src/components/HowToUse.jsx` |
+| Terms, Privacy, Refunds | `src/components/legal/` |
+| How a stored name is printed | `src/domain/display/printedNames.js` and the files beside it |
+| A settlement's lines | `docs/content/RECEIPT_POOLS_DOSSIER_STATE.md`, `src/data/` and `src/generators/` |
+
+A file whose name ends in `.generated.js` is made by a script from its source. Change the source.
+
+### Words that are held
+
+These are read by the owner of the site before they change, even by a comma: prices, plans and what they hold; the
+legal pages; what a shared page shows and hides; signing in, passwords and the end of an account; what is recorded
+about a reader, and how to stop it.
+
+### What a machine checks
+
+| It holds | Test |
+|---|---|
+| No long dash and no exclamation mark; no rulebook's own terms | `tests/copy/voiceMechanics.test.js` |
+| No key, code or placeholder on a page | `tests/copy/proseLeak.test.js` |
+| No machinery, no forecast of a wait, no "we", no old word for a new one | `tests/lint/appVoice.walker.test.js` |
+| One spelling for each word | `tests/lint/oneSpelling.walker.test.js` |
+| British names, services, contacts and labels | `tests/copy/houseNamesBritish.test.js`, `tests/copy/serviceNamesBritish.test.jsx`, `tests/copy/contactDescBritish.test.js`, `tests/copy/siteLabelsBritish.test.js` |
+| One address for Support | `tests/copy/oneSupportAddress.test.js` |
+| No word in green | `tests/lint/noGreenWords.test.js` |
+| A settlement's line speaks of nothing that may not be there | `tests/lint/presumedThings.walker.test.js` |
+| The Guide names each control by the words on it | `tests/components/doorsGuideHowToUse.test.jsx` |
+| Every example in this part stands in its file | `tests/docs/brandAndStyle.test.js` |
+
+What no machine checks: whether it is true, whether it is needed, and whether it is clear.
+
+### Before words go out
+
+- [ ] Each sentence is one of the six kinds, or stands where an instruction or an invitation may stand.
+- [ ] It is true for everyone who can see it: signed in or not, with each plan, on a phone.
+- [ ] Nothing on the page says it already.
+- [ ] The word for each thing is the one in chapter 16.
+- [ ] A control is named by the words that are on it today.
+- [ ] A failure says what did not happen, and what to do.
+- [ ] Read aloud once. Where the voice trips, the sentence is wrong.
+- [ ] Shown to someone who has not seen the page. What they ask is what is missing.
+- [ ] A held word has been read by the owner.

@@ -1,5 +1,7 @@
 # THE ORGANIC CRAFT WAVE — SURFACE CENSUS (phases 3–4 close)
 
+How the site looks and how it speaks is decided by [`BRAND_AND_STYLE.md`](BRAND_AND_STYLE.md). Where this file says otherwise, the guide is right.
+
 > **Status: DISPOSITIONED — zero PENDING.** Every entry carries one of the amended
 > dispositions (owner pre-reconciliation amendment, 2026-07-18):
 > **RECOMPOSED** (actively re-composed under the law) · **MATERIALS-ONLY** (the

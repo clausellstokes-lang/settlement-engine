@@ -39,7 +39,10 @@ function goodsHeld(base, side) {
   const printed = tradeListsAsPrinted(base, { audience: 'owner' });
   const shown = new Set((side === 'export' ? printed.exports : [...printed.arriving, ...printed.needed]).map(plain));
   // under a crisis that stops all trade the page prints a side empty: the goods are still the settlement's own
-  return list(stored).map(String).filter((label) => !shown.size || shown.has(plain(label)))
+  const filed = list(stored).map(String), named = new Set(filed.map(plain));
+  // a ware that began to pass since the lists were written is printed and not filed: it is taken off by the label the page prints
+  const passing = side === 'export' ? printed.exports.map(String).filter((label) => !named.has(plain(label))) : [];
+  return [...filed.filter((label) => !shown.size || shown.has(plain(label))), ...passing]
     .map((label) => ({ key: `${side}:${label}`, name: upperFirst(String(goodNamePrinted(tradePillWord(label, word)))), fits: true, held: true, side, label, row: label, change: { kind: `remove-${side}`, label } }));
 }
 

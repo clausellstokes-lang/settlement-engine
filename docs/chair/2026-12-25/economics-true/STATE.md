@@ -2,6 +2,50 @@
 
 Lane: `lane/economics-true-2026-12-25`. Base: `lane/coherence-2026-12-24` at e604dbd5d4, merged in. Two builders worked on it, one after the other.
 E1 to E7 stand. A second reader broke the work twice; what it found is cured or listed under "For the chair".
+THE SECOND ORDER (eight cures, on the joined copy `lane/join-7-2026-12-25`) is in the section below; where an older line of this file says otherwise, that section holds.
+
+## The second order: eight cures
+Every cure stands. Tests: `tests/generators/passingAskedOnce.test.js`, fourteen; every cure had a red one on the joined copy first.
+1. A record without `_seed` draws nothing: `src/domain/facts/passingHere.js :: passingRootOf(record)` answers the seed, or the chains the record holds as passing. The edit hands it to the forge
+   (`houseWorking.js`, option `passing` of the pipeline), and so do the life of the institutions and the turn of the land. A trading institution added to such a copy opens no trade, and a trade
+   that closed with its last institution does not come back with another: the order's rule taken at its word.
+2. One question. While the economy is made: `computeActiveChains.js :: tradePassesAtForge`; it decides the line "Entrepot Trade" (still for a crossroads from village up) and the record's `isEntrepot`, at any
+   route. On a page: `chainsOnPage.js :: waresPassHere`, read by `generalDeskRead.js` (so `marketPoolKey` and the crafts' line) and `entrepotUnderNoImport`. Both stand on `passingTradeOf`; over 864
+   forgings they never disagreed. The route alone still says one thing: whether salted goods can be sold where salt is bought in (`tradeGoods.js :: standsOnHubRoute`).
+   On the players' page both lines ask the record that page serves (`publicProseCompose.js`, one argument on the overview): else "Goods come and go" told of contraband whose houses the page hides.
+3. Measured: at the forging no line stands for a passing ware, so none is counted. `reckonIncomeShares` leaves the seated wares out, and the second weighing counts what the first did.
+4. `chainGrade` leaves out every line with the transit mark.
+5. `passingHere.js :: struckFrom(goods, side)`: a label the maker took off strikes the list it left; one with the transit mark never strikes what is bought in; one that names no list strikes both, as before.
+   What showed: the import stayed at the edit itself, and lost its place or its line at the next crisis. The other way too: "Salt" taken off the imports goes on passing.
+6. `heldNames.js :: goodsHeld` lists what is printed and not filed; `houseGoods.js :: applyGood` takes such a label off.
+8. "For the chair", point 4, is set right below.
+
+Proof: `proof/again.mjs [--each 16] [--root <tree>]`, 96 settlements, half at a crossroads (43 have passing wares):
+| | joined copy | now |
+|---|---|---|
+| copies without a seed: a turn of the world finds other passing trades | 30 | 0 |
+| copies without a seed: an unrelated edit finds other passing wares | 13 | 0 |
+| called an entrepot, and nothing passes | 25 | 0 |
+| the income of passing goods, and nothing passes | 9 | 0 |
+| with the passing ware taken off, the imports move at the next change (of 25) | 12 | 0 |
+| weighed again, a share moves | 40 | 1 |
+
+The one left is not trade: which power is strongest can settle after the income is weighed, so a line's lean differs when it is weighed again (mostly under an occupation: 4 of 864 forgings). It was so
+before this lane. To cure it the weighing would have to come after the powers' last move, in `generateSettlementPipeline.js`; not touched.
+
+Recorded forgings, against the joined copy: 35 of the 609 of `generator-golden-master.json` move (town 7, city 14, metropolis 14): `isEntrepot` in 34, the income in 1, nothing else. To be recorded with those
+listed below: `espionageDormancyFence` (now 30448ac9, 6f531552 on the joined copy) and `generationForkCensus` (14 direct mints, 12 on the joined copy). `espionageRiderDormancyFence`: 9 of 9, unmoved.
+
+Tests set to the new truth: `pdfCureBoughtInRoutes`, `economicUpgradeChainAndStage5` (a fair opens their passing trade), `tailDefeconBatch3Lines`, `corpusEcoTailGuards` (three rows keyed to other settlements),
+`publicProseEquality` (the line on passing goods is counted on the page that prints it), `chainPrintSites` (one logic read more).
+
+Red tests: the 827 files that name a touched module or word ran by name, and every red ran on the joined copy too: no red name is left that is not red there. The register of shape readers
+(`observedShapeReaders`, red there with 65) counts 66 here; which row is new was not looked into. `generationWorkerLazy` needs a build, which the joined copy had not had here: the worker stands about 1.2 MB over its ceiling of
+2026-11-15, and these cures add a few KB of it at most. Types 167, strict types 1113, lint clean, the build passes, the first page is
+1142249 bytes. The whole suite was not run.
+
+One red of the join, not of these cures: `tests/domain/townEdit/importTakenOff.test.js`: with "Grapes and must" taken off a city that makes wine of them, "Wine (transit)" joins its exports, since its
+trade in wine passes once no wine is made there. True, but that test asks that nothing joins. For the chair: let it stand, or let nothing begin to pass at a removal.
 
 ## What stands, rule by rule
 - E1: `src/data/townOffers.js`: about 95 families (`services`, `labels`, and `at`: a row that sells more at one institution than its name says, "Lodging" at a
@@ -77,7 +121,7 @@ needs line at e604dbd5d4 and nothing now.
 
 ## How to run the proof again
 - `node docs/chair/2026-12-25/economics-true/proof/measure.mjs [--each 84] [--root <another tree>]`, `cards.mjs`, `lacks.mjs`, `labels.mjs [--each 34] [--lanes 1]`
-- Tests: `tests/data/passingTrade.test.js`, `tests/domain/display/{outputKinds,chainsOnPage}.test.js`, `tests/generators/passingTradeDraw.test.js`.
+- Tests: `tests/data/passingTrade.test.js`, `tests/domain/display/{outputKinds,chainsOnPage}.test.js`, `tests/generators/{passingTradeDraw,passingAskedOnce}.test.js`.
 - The fence, `tests/property/espionageRiderDormancyFence.test.js`: 9 of 9 on the base and with the draw; its number did not move.
 
 ## Red tests
@@ -158,12 +202,10 @@ Tests set to the new truth, the reason in one line at each: `bar8Income`, `chain
   - 1  Mercenary hire: Mercenary quarter
   - 1  Performances: Bardic college
   - 1  Transit trade profit: Coaching inn, Toll bridge
-2. `src/domain/townEdit/houseGoods.js` (another builder's): a settlement saved before this change prints passing wares its record does not hold, and the edit refuses to take them off
-   (`good_not_held`). One line there (ask `exportsAsPrinted` as well as the record) cures it. New settlements are not touched by it. A ware taken off can be put back by its "(transit)" name;
-   some plain names ("Wine", "Silk", "Salt") answer `bad_good`, since the edit takes only goods of its own list.
-3. `src/generators/economy/incomeShares.js` counts the lines of the exports as the size of the trade. At the forging nothing passing is counted; when a settlement is weighed again after an edit
-   the passing wares are, and a share can move by one in a hundred. Leaving "(transit)" lines out of that count cures it.
-4. A settlement saved before the draw keeps every open trade until it is forged again.
+2. Settled by the second order (its points 3 and 6): the edit takes off what the page prints, and the income weighed again counts no passing ware.
+3. (With 2.)
+4. A settlement saved before the draw, with its `_seed`: every open trade stands until the first edit or turn of the world that moves a chain, and then each trade its own seed
+   does not draw is gone. No cure is needed: nothing has shipped. (An earlier version of this line said such a settlement keeps every open trade until it is forged again. That was wrong.)
 5. Contraband is drawn like the rest: a smugglers' house may stand where the draw says nothing passes; it then has no smuggling card.
 6. A place can import salt and list "Salt (transit)": it brings it in and sells it on.
 

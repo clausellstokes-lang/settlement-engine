@@ -1,5 +1,7 @@
 # DESIGN — THE PROFILE IMAGE (one identity, three surfaces, one scaling program)
 
+How the site looks and how it speaks is decided by [`BRAND_AND_STYLE.md`](BRAND_AND_STYLE.md). Where this file says otherwise, the guide is right.
+
 ## Fable 5 architecture, 2026-08-02, from owner dictation ("people should be able to
 ## upload an image in place of their profile [letter]; it shows in their settlements,
 ## maps, and campaigns in the galleries along with their display name; also the

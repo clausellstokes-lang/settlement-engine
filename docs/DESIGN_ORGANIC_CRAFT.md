@@ -1,4 +1,7 @@
 # DESIGN — THE ORGANIC CRAFT LAW
+
+How the site looks and how it speaks is decided by [`BRAND_AND_STYLE.md`](BRAND_AND_STYLE.md). Where this file says otherwise, the guide is right.
+
 ## Fable 5 (architect), 2026-07-17 — owner-ratified ("Do it!… make it look like a $10,000 website… a 10,000 mobile companion piece as well… make sure realm is desktop only"). Sources: research sweeps wf_cd021516 (organic craft, 5 agents) + wf_65e6aacd (mobile companion, 5 agents), both banked; reconciliation brief: docs/briefs/W_ORGANIC_CRAFT_WAVE.md (ledger branch).
 
 ## 0. The thesis

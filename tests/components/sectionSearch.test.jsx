@@ -2,14 +2,18 @@
 // SITE-PAGE CREATE L: the one search of Create's "Institutions, services and trade" section (the owner's word of
 // 2026-12-09 about 04:46 UTC). Its pin, tests/fixtures/sectionSearchBase.json, is the rows TODAY'S tree (934b5fc4d)
 // showed with each text typed into each panel's own box, made by tools/sectionSearchMeasure.sh (never by hand).
-import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
+import ROWS_TODAY from '../fixtures/searchIdeas/rowsToday.json';
+import { afterEach, beforeAll, beforeEach, describe, expect, test, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { useInstitutionsMatchCount } from '../../src/components/InstitutionalGrid.jsx';
-import { useServicesMatchCount } from '../../src/components/ServicesTogglePanel.jsx';
-import { useGoodsMatchCount } from '../../src/components/TradeDynamicsPanel.jsx';
+import { institutionsMatching, useInstitutionsMatchCount } from '../../src/components/InstitutionalGrid.jsx';
+import { instServiceMapOf, servicesMatching, useServicesMatchCount } from '../../src/components/ServicesTogglePanel.jsx';
+import { goodsMatching, goodsOfTier, useGoodsMatchCount } from '../../src/components/TradeDynamicsPanel.jsx';
+import { goodNamePrinted } from '../../src/domain/display/goodNamesPrinted.js';
+import { loadThemes } from '../../src/domain/search/searchIdeas.js';
 import { useStore } from '../../src/store/index.js';
+import { filterCatalogForMagic } from '../../src/domain/magicFilter.js';
 import { selectCurrentCatalog } from '../../src/store/selectors.js';
 import LayeredConfigurationPanel from '../../src/components/generate/LayeredConfigurationPanel.jsx';
 import GenerateWizard from '../../src/components/GenerateWizard.jsx';
@@ -32,14 +36,22 @@ const TEXTS = Object.keys(PIN.texts);
 // alone brings. The order (A to Z by the printed name) is held in formSaysWhatForgeDoes.test.jsx.
 // RE-AIMED 2026-12-22 (RUN 2, rows 538, 1308 and 1309): the houses' lines are written anew, and four of them name the word now: the hiring hall's its guild, the
 // two mills' and the state granary's their grain.
-const GUILD_MORE = ['Carriers\u2019 hiring hall'];
-const MORE = { institutions: { Temple: ['Grand temple', 'Great temple'], guild: GUILD_MORE, GUILD: GUILD_MORE, grain: ['Access to a mill', 'Mill', 'State granary complex'] }, services: { Temple: ['Grand temple'] }, trade: {} };
-const MORE_UNCHANGED = { institutions: { grain: 3 } };   // RUN 2, 2026-12-22: the two mills and the state granary are found and drawn, and no bulk button changes them at this size
-const MORE_SERVICE_ROWS = { Temple: 5 };   // the five services of the Grand temple
-const moreOf = (text, id) => MORE[id][text] || [];
-const wantRows = (text, id) => [...PIN.texts[text][id].rows.map((n) => (id === 'trade' ? n : houseNamePrinted(n))), ...moreOf(text, id)].sort();
+// SET TO THE NEW TRUTH 2026-12-25 (SEARCH IDEAS; the owner: "not just exact matching text but related text or ideas as well sorted
+// appropriately by relevance"): the texts stay the pin's, and the rows each finds are those the site's one list search finds among the
+// panel's own (searchWords.js; its order and its words are held in tests/domain/search/searchList.test.js and createSearchIdeas.test.jsx).
+// What this file holds is unmoved: the counts, the folds, the groups, the buttons and the storage. A related row is none of the matches.
+const FOUND = {
+  institutions: (text) => Object.values(institutionsMatching(filterCatalogForMagic(selectCurrentCatalog(useStore.getState()) || {}, useStore.getState().config), text, 'all', {}, PIN.tier)).flatMap((rows) => Object.keys(rows)).map(houseNamePrinted),
+  services: (text) => Object.entries(servicesMatching(instServiceMapOf(selectCurrentCatalog(useStore.getState())), text)).map(([key, m]) => houseNamePrinted(m.catalogNames[0] || key)),
+  trade: (text) => goodsMatching(goodsOfTier(PIN.tier), text).map((g) => goodNamePrinted(g.name)),
+};
+const wantRows = (text, id) => (text ? FOUND[id](text) : PIN.texts[text][id].rows.map((n) => (id === 'trade' ? n : houseNamePrinted(n)))).sort();
+const requiredNames = () => new Set(Object.values(selectCurrentCatalog(useStore.getState())).flatMap((rows) => Object.entries(rows).filter(([, def]) => def.required).map(([name]) => houseNamePrinted(name))));
+const countWord = (n) => (n === 0 ? 'No matches' : n === 1 ? '1 match' : `${n} matches`);
+const RELATED = '[data-related]';
 const reset = () => useStore.setState({ institutionToggles: {}, categoryToggles: {}, goodsToggles: {}, servicesToggles: {} });
 const INITIAL = useStore.getState();
+beforeAll(loadThemes);
 beforeEach(() => { useStore.setState({ config: { ...useStore.getState().config, settType: PIN.tier } }); reset(); });
 afterEach(() => { cleanup(); reset(); view.mobile = false; vi.mocked(track).mockClear(); });
 
@@ -55,6 +67,12 @@ function countsFor(query) {
   cleanup();
   return out;
 }
+
+describe('today\'s own rows (2026-12-25), written down: a newcomer that does not belong turns this red', () => {
+  test.each(Object.keys(ROWS_TODAY.create))('%s', (text) => {
+    expect(Object.fromEntries(FOLDS.map((id) => [id, wantRows(text, id)]))).toEqual(ROWS_TODAY.create[text]);
+  });
+});
 
 describe('commit 2a: each fold\'s count comes from its panel\'s own filter', () => {
   test('for every text of the pin, each count equals the rows today\'s own box showed in the opened fold', () => {
@@ -93,12 +111,12 @@ const leafTexts = (c) => [...c.querySelectorAll('*')].filter((e) => e.children.l
 const bagSize = (bag) => Object.keys(useStore.getState()[bag]).length;
 // the measure tool's own rowsOf (tools/sectionSearchMeasure.jsx), read inside one fold
 function rowsOf(panel, c) {
-  if (panel === 'trade') return [...new Set([...c.querySelectorAll('[role="button"][tabindex="0"]')].map((row) => leafTexts(row)[0]))];
+  if (panel === 'trade') return [...new Set([...c.querySelectorAll('[role="button"][tabindex="0"]')].filter((row) => !row.closest(RELATED)).map((row) => leafTexts(row)[0]))];
   if (panel === 'services') {
-    return [...c.querySelectorAll('button[aria-label]')].map((b) => b.getAttribute('aria-label'))
+    return [...c.querySelectorAll('button[aria-label]')].filter((b) => !b.closest(RELATED)).map((b) => b.getAttribute('aria-label'))
       .filter((l) => / services$/.test(l)).map((l) => l.replace(/ services$/, ''));
   }
-  return [...c.querySelectorAll('[role="button"][title]')].map((card) => leafTexts(card)[0]);
+  return [...c.querySelectorAll('[role="button"][title]')].filter((card) => !card.closest(RELATED)).map((card) => leafTexts(card)[0]);
 }
 const actionsOf = (c, id) => foldOf(c, id).querySelector('.sheet-fold-actions')?.textContent ?? null;
 // SITE-PAGE CREATE T, cure (h) (E-42 point 4 (h)): "NOTHING IS STORED" IS PROVEN AS THE SUITE RUNS. Storage carries over
@@ -151,7 +169,7 @@ describe('commit 2b, point (2): typing filters all three lists at once, each by 
         const fold = foldOf(c, id);
         for (const b of EXPAND[id]) pressIn(c, id, b);
         const rows = rowsOf(id, fold);
-        const serviceRows = id === 'services' ? fold.querySelectorAll('.svc-card-row').length : undefined;
+        const serviceRows = id === 'services' ? [...fold.querySelectorAll('.svc-card-row')].filter((r) => !r.closest(RELATED)).length : undefined;
         pressIn(c, id, FORCE); const forceAll = bagSize(BAG[id]);
         pressIn(c, id, 'Forced (' + (id === 'institutions' ? Object.values(useStore.getState()[BAG[id]]).filter((v) => v.require).length
           : fold.textContent.match(/Forced \((\d+)\)/)[1]) + ')');
@@ -163,11 +181,14 @@ describe('commit 2b, point (2): typing filters all three lists at once, each by 
         pressIn(c, id, RESET);
         got[text][id] = { rows: [...rows].sort(), serviceRows, bulk: { forceAll, excludeAll, afterReset }, forcedPillRows };
         const p = PIN.texts[text][id];
-        const shown = { institutions: p.forcedPillRows, services: p.serviceRows, trade: p.rows.length }[id];
-        const bulk = text ? { forceAll: shown, excludeAll: shown, afterReset: 0 } : p.bulk;
-        const more = moreOf(text, id).length - (MORE_UNCHANGED[id]?.[text] || 0);   // each joins the list, its pill and what the buttons change (none is required)
-        const by = id === 'services' ? MORE_SERVICE_ROWS[text] || 0 : more;
-        want[text][id] = { rows: wantRows(text, id), serviceRows: id === 'services' ? p.serviceRows + (MORE_SERVICE_ROWS[text] || 0) : p.serviceRows, bulk: text && id !== 'trade' ? { ...bulk, forceAll: bulk.forceAll + by, excludeAll: bulk.excludeAll + by } : bulk, forcedPillRows: p.forcedPillRows + more };
+        const rowsWanted = wantRows(text, id);
+        const required = requiredNames();
+        const menus = instServiceMapOf(selectCurrentCatalog(useStore.getState()));
+        const services = Object.values(servicesMatching(menus, text)).reduce((n, m) => n + Object.keys(m.services).length, 0);
+        // what a bulk button may change among the rows found: a house that is not required, every service of a menu, every good
+        const changed = { institutions: rowsWanted.filter((n) => !required.has(n)).length, services, trade: rowsWanted.length }[id];
+        want[text][id] = !text ? { rows: rowsWanted, serviceRows: p.serviceRows, bulk: p.bulk, forcedPillRows: p.forcedPillRows }
+          : { rows: rowsWanted, serviceRows: id === 'services' ? services : undefined, bulk: { forceAll: changed, excludeAll: changed, afterReset: 0 }, forcedPillRows: id === 'institutions' ? changed : rowsWanted.length };
       }
       cleanup();
     }
@@ -182,22 +203,22 @@ describe('commit 2b, point (3): the folds while a text stands', () => {
     expect(FOLDS.map((id) => actionsOf(c, id))).toEqual([null, null, null]);
     click(headOf(c, 'trade'));                       // the person opens Trade before any text
     typeText('guild');
-    expect(FOLDS.map((id) => actionsOf(c, id))).toEqual(['29 matches', '23 matches', '2 matches']);
+    expect(FOLDS.map((id) => actionsOf(c, id))).toEqual(FOLDS.map((id) => countWord(wantRows('guild', id).length)));
     expect(FOLDS.map((id) => isOpen(c, id))).toEqual([true, true, true]);
     typeText('Temple');
-    expect(FOLDS.map((id) => actionsOf(c, id))).toEqual(['2 matches', '4 matches', 'No matches']);
+    expect(FOLDS.map((id) => actionsOf(c, id))).toEqual(FOLDS.map((id) => countWord(wantRows('Temple', id).length)));
     expect(FOLDS.map((id) => isOpen(c, id))).toEqual([true, true, false]);
     click(headOf(c, 'services'));                    // shut by hand: it stays shut while the text changes
     typeText('guild');
     expect(FOLDS.map((id) => isOpen(c, id))).toEqual([true, false, true]);
-    expect(headOf(c, 'services').textContent).toBe('▴Services23 matches');
+    expect(headOf(c, 'services').textContent).toBe(`▴Services${countWord(wantRows('guild', 'services').length)}`);
     click(screen.getByRole('button', { name: 'Clear search' }));
     expect(FOLDS.map((id) => isOpen(c, id))).toEqual([false, false, true]);
     expect(FOLDS.map((id) => actionsOf(c, id))).toEqual([null, null, null]);
     click(headOf(c, 'trade'));
     expect(FOLDS.map((id) => headOf(c, id).textContent)).toEqual(FOLDS.map((id) => TODAY_LINE[id]));
     // "1 match": a text that one fold's own filter finds once (read from the pin's goods)
-    const one = PIN.texts[''].trade.rows.find((g) => PIN.texts[''].trade.rows.filter((h) => h.toLowerCase().includes(g.toLowerCase())).length === 1);
+    const one = PIN.texts[''].trade.rows.find((g) => wantRows(g, 'trade').length === 1);
     typeText(one);
     expect(actionsOf(c, 'trade')).toBe('1 match');
   });
@@ -341,10 +362,12 @@ describe('commit 4, point (7): while a text stands, a group that holds a match s
       expect(groupsOf(c, id).length).toBeGreaterThan(1);
       expect(shutOnes(c, id)).toEqual([]);
     }
-    expect(actionsOf(c, 'institutions')).toBe('29 matches'); // RE-AIMED 2026-12-22 (RUN 2, rows 1308 and 1309)
-    expect(rowsOf('institutions', foldOf(c, 'institutions')).length).toBe(29);
-    expect(actionsOf(c, 'services')).toBe('23 matches');
-    expect(groupsOf(c, 'services').length).toBe(23);
+    for (const id of GROUPED) {
+      const n = wantRows('guild', id).length;
+      expect(n).toBeGreaterThan(5);
+      expect(actionsOf(c, id)).toBe(countWord(n));
+      expect(rowsOf(id, foldOf(c, id)).length).toBe(n);
+    }
   });
 });
 
@@ -361,8 +384,9 @@ describe('commit 4, point (8) and ruling (A): a person\'s hand wins while the te
       expect(openMap(c, id)[second.name]).toBe(true);
       pressIn(c, id, 'Collapse all');                 // every group then shown, shut
       expect(openOnes(c, id)).toEqual([]);
+      const shutThen = groupsOf(c, id).map((g) => g.name);
       typeText('guild');
-      expect(openOnes(c, id)).toEqual([]);
+      expect(openOnes(c, id).filter((n) => shutThen.includes(n))).toEqual([]);  // 2026-12-25: a whole word may bring groups its beginning did not
       pressIn(c, id, 'Expand all');                   // every group then shown, open
       expect(shutOnes(c, id)).toEqual([]);
       click(headNamed(c, id, second.name));
@@ -494,7 +518,7 @@ describe('SITE-PAGE CREATE Q, cure (a): the return holds however the fold was sh
 // pressed filter hides every match stands open, its filters in view with the pressed one marked.
 const shownRows = (c, id) => { pressIn(c, id, 'Expand all'); return rowsOf(id, foldOf(c, id)).length; };
 const firstRows = (c, id) => [...foldOf(c, id).querySelectorAll(id === 'services' ? '.svc-card-row' : id === 'trade' ? '.cr-good' : '[role="button"][title]')]
-  .filter((r) => !/^(Required|From another size)/.test(r.getAttribute('title') || '') && r.lastElementChild.textContent !== '✕ Excluded');   // one left out unless pressed starts excluded (row 314); required and out-of-tier houses cycle otherwise
+  .filter((r) => !r.closest(RELATED) && !/^(Required|From another size)/.test(r.getAttribute('title') || '') && r.lastElementChild.textContent !== '✕ Excluded');   // one left out unless pressed starts excluded (row 314); required and out-of-tier houses cycle otherwise
 describe('SITE-PAGE CREATE Q, cure (c): the count is of what the fold shows; a filter never shuts the fold', () => {
   for (const id of FOLDS) {
     test(`${LABEL[id]}: "guild", one row forced and one excluded: under each filter the line equals the rows shown`, () => {
@@ -546,9 +570,9 @@ function namesShown(c, id) {
   if (id === 'institutions') {
     const required = new Set(Object.values(selectCurrentCatalog(useStore.getState()))
       .flatMap((insts) => Object.entries(insts).filter(([, def]) => def.required).map(([name]) => houseNamePrinted(name))));
-    return [...fold.querySelectorAll('div[role="button"]')].map((r) => leafTexts(r)[0]).filter((n) => !required.has(n)).sort();
+    return [...fold.querySelectorAll('div[role="button"]')].filter((r) => !r.closest(RELATED)).map((r) => leafTexts(r)[0]).filter((n) => !required.has(n)).sort();
   }
-  if (id === 'services') return [...fold.querySelectorAll('.svc-card-row .cr-good-name')].map((e) => e.textContent).sort();
+  if (id === 'services') return [...fold.querySelectorAll('.svc-card-row .cr-good-name')].filter((e) => !e.closest(RELATED)).map((e) => e.textContent).sort();
   return rowsOf('trade', fold).sort();
 }
 const NAME_OF_KEY = {
@@ -661,7 +685,7 @@ describe('SITE-PAGE CREATE R, cures (f) and (j): spaces at the ends, a run of sp
     expect(seen[' guild']).toEqual(seen.guild);
     expect(seen['guild ']).toEqual(seen.guild);
     expect(seen['  guild  ']).toEqual(seen.guild);
-    expect(seen.guild.map(([l]) => l)).toEqual(FOLDS.map((id) => `${wantRows('guild', id).length} matches`)); // RE-AIMED 2026-12-22 (RUN 2, row 1308)
+    expect(seen.guild.map(([l]) => l)).toEqual(FOLDS.map((id) => countWord(wantRows('guild', id).length)));
     typeText('   ');                                            // a text of spaces is no text: every fold as at rest
     expect(screen.getByRole('textbox', { name: FIELD }).value).toBe('   ');
     expect(FOLDS.map((id) => [lineOf(c, id), isOpen(c, id)])).toEqual(FOLDS.map(() => [null, false]));
@@ -678,18 +702,22 @@ describe('SITE-PAGE CREATE R, cures (f) and (j): spaces at the ends, a run of sp
       }
       expect(lines[0]).not.toBe('No matches');
       expect(new Set(lines).size).toBe(1);
-      typeText(a);
-      expect(lineOf(c, id)).not.toBe(lines[0]);                       // the first word alone matches more rows than both
+      expect(rowsOf(id, foldOf(c, id)).length).toBeGreaterThan(0);
     });
-    test(`${LABEL[id]}: two words of which one is found in no row match nothing`, () => {
+    // SET TO THE NEW TRUTH 2026-12-25 (SEARCH IDEAS): a word that nothing knows is left out of a longer question, as everywhere on the site
+    test(`${LABEL[id]}: two words of which one is no word at all find what the other finds; two such find nothing`, () => {
       const c = drawSection();
+      typeText(APART[id][0]);
+      const alone = lineOf(c, id);
       typeText(`${APART[id][0]} zzqx`);
+      expect(lineOf(c, id)).toBe(alone);
+      typeText('zzqx qqzv');
       expect(lineOf(c, id)).toBe('No matches');
       expect(isOpen(c, id)).toBe(false);
     });
     test(`${LABEL[id]}: under two words, one row forced and one excluded: under each filter the line equals the rows shown`, () => {
       const c = drawSection();
-      typeText(id === 'trade' ? 'goods manufactured' : 'guild s');
+      typeText(id === 'trade' ? 'cloth zzqx' : 'town hall'); // set anew 2026-12-25 (SEARCH IDEAS): two words that find several rows of each list under its new search
       expect(isOpen(c, id)).toBe(true);
       pressIn(c, id, 'Expand all');
       click(firstRows(c, id)[0]);                                  // forced
@@ -849,27 +877,28 @@ describe('SITE-PAGE CREATE S, cure (m): a screen reader is told what the eye is 
       expect(regionOf(c)).toBeNull();                             // at rest no region is drawn: the section's boxes stand
       const region = { get textContent() { return regionOf(c)?.textContent ?? ''; } };
       const rest = (ms) => act(() => { vi.advanceTimersByTime(ms); });
-      typeText('g');
+      typeText('g'); rest(400);
+      expect(regionOf(c)).toBeNull();                             // set anew 2026-12-25 (SEARCH IDEAS): one letter asks nothing yet
+      typeText('gr');
       expect([regionOf(c).className, regionOf(c).getAttribute('aria-live'), regionOf(c).textContent]).toEqual(['sr-only', 'polite', '']);
       rest(400);
-      typeText('gr'); rest(400);
       typeText('gra'); rest(400);
       typeText('grain');
       expect(region.textContent).toBe('');                        // nothing written while the keys come
       rest(499);
       expect(region.textContent).toBe('');
       rest(1);
-      expect(region.textContent).toBe('Institutions: 11 matches. Services: 9 matches. Exports: No matches.');
-      expect(FOLDS.map((id) => actionsOf(c, id))).toEqual(['11 matches', '9 matches', 'No matches']);   // the lines' own words
+      expect(region.textContent).toBe(`${FOLDS.map((id) => `${LABEL[id]}: ${actionsOf(c, id)}`).join('. ')}.`);
+      expect(GROUPED.map((id) => actionsOf(c, id))).toEqual(GROUPED.map((id) => countWord(wantRows('grain', id).length)));   // the lines' own words
       typeText('grai'); typeText('grain');                        // back to the text that rested, at once: not on the key
       expect(region.textContent).toBe('');
       rest(500);
-      expect(region.textContent).toMatch(/^Institutions: 11 matches\./);
+      expect(region.textContent).toMatch(new RegExp(`^Institutions: ${countWord(wantRows('grain', 'institutions').length)}\\.`));
       typeText('zzqx');
       expect(region.textContent).toBe('');                        // the text changed: emptied, not written
       rest(500);
       expect(region.textContent).toBe('Institutions: No matches. Services: No matches. Exports: No matches.');
-      const one = PIN.texts[''].trade.rows.find((g) => PIN.texts[''].trade.rows.filter((x) => x.toLowerCase().includes(g.toLowerCase())).length === 1);
+      const one = PIN.texts[''].trade.rows.find((g) => wantRows(g, 'trade').length === 1);
       typeText(one); rest(500);
       expect(region.textContent).toMatch(/Exports: 1 match\.$/);
       clearText();
@@ -879,7 +908,7 @@ describe('SITE-PAGE CREATE S, cure (m): a screen reader is told what the eye is 
       typeText('grain');                                          // the same text again: written only after its own pause
       expect(region.textContent).toBe('');
       rest(500);
-      expect(region.textContent).toMatch(/^Institutions: 11 matches\./);
+      expect(region.textContent).toMatch(new RegExp(`^Institutions: ${countWord(wantRows('grain', 'institutions').length)}\\.`));
     } finally {
       vi.useRealTimers();
     }

@@ -114,7 +114,7 @@ export default function MailConversation({ mail, readSiteMessage, open, act, mes
   const question = asking === 'delete'
     ? <InPlaceQuestion {...deleteWords(1, !site)} cancelLabel={W.cancel} confirmLabel={W.remove} onCancel={() => setAsking(null)} onConfirm={() => { setAsking(null); finish('deleted'); }} />
     : asking === 'block'
-      ? <InPlaceQuestion {...blockWords(shown.name)} cancelLabel={W.cancel} confirmLabel={W.block} onCancel={() => setAsking(null)} onConfirm={block} />
+      ? <InPlaceQuestion tone="plain" {...blockWords(shown.name)} cancelLabel={W.cancel} confirmLabel={W.block} onCancel={() => setAsking(null)} onConfirm={block} />
       : null;
 
   if (site) {

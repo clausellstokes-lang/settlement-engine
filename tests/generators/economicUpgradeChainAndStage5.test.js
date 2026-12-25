@@ -85,7 +85,7 @@ describe('call-site connectivity — a crossroads town surfaces higher-tier tran
     setActiveRng({ random: () => 0.99 });
     const state = generateEconomicState(
       'town',
-      [{ name: 'District market' }],
+      [{ name: 'District market' }, { name: 'Annual fair' }], // the fair opens the passing trade: the road alone makes no entrepôt (2026-12-25)
       'crossroads',
       {},
       { tradeRouteAccess: 'crossroads', priorityEconomy: 60 }

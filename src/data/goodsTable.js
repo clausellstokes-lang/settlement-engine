@@ -24,13 +24,15 @@
  *   crop     true: it is made of the harvest, and sold only where the harvest leaves something over
  *   rare     true: a ground that gives it gives far more than the place needs
  *   of       what one point of it takes: any of these wares, this share of a point
+ *   ofCut    what it takes beside once the maker took one of these wares off the imports; else that is taken as there
+ *   beneath  true: a ware that is only ever read so: it has no price and stands on no list
  *   also     goods of supplyGoods.js that count as this ware
  *   makers   the institutions that make it in a middle place, by size (none given: one)
  *   askers   the institutions that ask for it in a middle place, by size (none given: one)
  *   bought   the part of the wish a middle place usually buys, by size (none given: nothing)
  * @typedef {{ any: ReadonlyArray<string>, share: number }} WareInput
  * @typedef {{ wait: boolean, use: number, from?: string, asked?: number, home?: boolean, fuel?: boolean, food?: boolean,
- *   crop?: boolean, rare?: boolean, of?: ReadonlyArray<WareInput>, also?: ReadonlyArray<string>,
+ *   crop?: boolean, rare?: boolean, of?: ReadonlyArray<WareInput>, ofCut?: ReadonlyArray<WareInput>, beneath?: boolean, also?: ReadonlyArray<string>,
  *   makers?: ReadonlyArray<number>, askers?: ReadonlyArray<number>, bought?: ReadonlyArray<number> }} Ware
  */
 
@@ -56,6 +58,8 @@ export const GOODS_TABLE = frozen({
   feathers: { wait: true, use: 0.05, rare: true, bought: [1, 1, 1, 1, 1, 0.75] },
   fish: { wait: false, use: 3, home: true, food: true, bought: [0, 0.25, 0.5, 1, 1, 1] },
   herbs: { wait: true, use: 0.1, asked: 0.2, askers: [0, 2, 1, 1, 2, 2], bought: [0, 0, 0.75, 0.5, 0.5, 0.75] },
+  grapes: { wait: true, use: 0, beneath: true },
+  foreign_luxuries: { wait: true, use: 0, beneath: true },
   dates: { wait: false, use: 0.3, food: true, rare: true, bought: [1, 1, 1, 1, 1, 1] },
   camels: { wait: true, use: 0.2, rare: true, bought: [1, 1, 1, 1, 1, 1] },
   pack_animals: { wait: true, use: 0.1, asked: 0.2, bought: [1, 1, 1, 1, 1, 1] },
@@ -101,7 +105,7 @@ export const GOODS_TABLE = frozen({
   meat: { wait: false, use: 8, from: 'village', home: true, food: true, of: [{ any: ['livestock'], share: 0.6 }], also: ['game_meat', 'waterfowl'], bought: [0, 0, 0.5, 0, 0, 0] },
   cheese: { wait: false, use: 3, home: true, food: true, also: ['dairy'], bought: [0, 0.25, 0.5, 1, 1, 0.75] },
   salted_fish: { wait: false, use: 1, from: 'village', food: true, of: [{ any: ['fish'], share: 0.5 }, { any: ['salt'], share: 0.2 }], bought: [0, 0, 1, 1, 1, 1] },
-  wine: { wait: true, use: 1, from: 'town', food: true, bought: [0, 0, 0, 1, 1, 0] },
+  wine: { wait: true, use: 1, from: 'town', food: true, ofCut: [{ any: ['grapes'], share: 1 }], bought: [0, 0, 0, 1, 1, 0] },
   vinegar: { wait: true, use: 0.1, from: 'village', bought: [0, 0, 1, 1, 1, 0] },
   tools: { wait: true, use: 2, home: true, of: [{ any: ['bar_iron'], share: 0.4 }, { any: ['charcoal', 'coal'], share: 0.1 }], also: ['metal_goods', 'nails'], makers: [0, 1, 1, 1, 1, 2], bought: [0, 0.25, 0, 0, 0, 0] },
   clothing: { wait: true, use: 5, from: 'town', of: [{ any: ['finished_cloth', 'cloth'], share: 0.5 }], also: ['livery'], makers: [0, 0, 1, 1, 3, 3], bought: [0, 0, 0, 1, 0, 0] },

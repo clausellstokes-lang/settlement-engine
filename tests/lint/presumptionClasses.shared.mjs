@@ -462,6 +462,17 @@ export const NOT_PAGE = Object.freeze([
   ['src/data/roadmapLedger.js', "the public roadmap's lines, printed on /roadmap alone and in no town's text (the twenty-fifth chair's ruling of 2026-12-22)"],
   ['src/domain/facts/claimExclusions.js', "the table of exclusions between claims (SURVEY S-C, 2026-11-28): atoms, their reasons and sources, read only by its tests and the page clash census; admitted as presumedThings' ARM1_RULE_BOOK"],
   ['src/data/people/goalSecretRefusals.js', "the goals lane's closed list of venal secrets: a matcher, never printed (its texts copy live pool lines, which this walker reads where they stand); admitted as presumedThings' ARM1_INSTRUMENTS, parity arm '(i) PARITY' of tests/data/goalSecretRefusals.test.js; the chair's ruling of 2026-11-20 16:04 UTC (GOALS-3, R2)"],
+  ['src/domain/search/searchListWords.js', "a word table of the site's searches: a matcher, never printed; admitted as presumedThings' ARM1_INSTRUMENTS; the chair's ruling of 2026-12-25 09:37 UTC"],
+  ['src/domain/search/searchGalleryWords.js', "a word table of the site's searches: a matcher, never printed; admitted as presumedThings' ARM1_INSTRUMENTS; the chair's ruling of 2026-12-25 09:37 UTC"],
+  ['src/domain/search/searchSlips.js', "a word table of the site's searches: a matcher, never printed; admitted as presumedThings' ARM1_INSTRUMENTS; the chair's ruling of 2026-12-25 09:37 UTC"],
+  ['src/domain/search/themes/crime.js', "a word table of the site's searches: a matcher, never printed; admitted as presumedThings' ARM1_INSTRUMENTS; the chair's ruling of 2026-12-25 09:37 UTC"],
+  ['src/domain/search/themes/home.js', "a word table of the site's searches: a matcher, never printed; admitted as presumedThings' ARM1_INSTRUMENTS; the chair's ruling of 2026-12-25 09:37 UTC"],
+  ['src/domain/search/themes/land.js', "a word table of the site's searches: a matcher, never printed; admitted as presumedThings' ARM1_INSTRUMENTS; the chair's ruling of 2026-12-25 09:37 UTC"],
+  ['src/domain/search/themes/power.js', "a word table of the site's searches: a matcher, never printed; admitted as presumedThings' ARM1_INSTRUMENTS; the chair's ruling of 2026-12-25 09:37 UTC"],
+  ['src/domain/search/themes/scenes.js', "a word table of the site's searches: a matcher, never printed; admitted as presumedThings' ARM1_INSTRUMENTS; the chair's ruling of 2026-12-25 09:37 UTC"],
+  ['src/domain/search/themes/scenes2.js', "a word table of the site's searches: a matcher, never printed; admitted as presumedThings' ARM1_INSTRUMENTS; the chair's ruling of 2026-12-25 09:37 UTC"],
+  ['src/domain/search/themes/scenes3.js', "a word table of the site's searches: a matcher, never printed; admitted as presumedThings' ARM1_INSTRUMENTS; the chair's ruling of 2026-12-25 09:37 UTC"],
+  ['src/domain/search/themes/wonder.js', "a word table of the site's searches: a matcher, never printed; admitted as presumedThings' ARM1_INSTRUMENTS; the chair's ruling of 2026-12-25 09:37 UTC"],
 ]);
 export const notPage = (rel) => NOT_PAGE.some(([p]) => (p.endsWith('/') ? rel.startsWith(p) : rel === p));
 export const ANNEX_DESKS = Object.freeze({ defense: 'DOSSIER_STATE_PROSE_DEFENSE', economy: 'DOSSIER_STATE_PROSE_ECONOMY', general: 'DOSSIER_STATE_PROSE_GENERAL', power: 'DOSSIER_STATE_PROSE_POWER', stressors: 'DOSSIER_STATE_PROSE_STRESSORS', warFaith: 'DOSSIER_STATE_PROSE_WAR_FAITH' });

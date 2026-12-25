@@ -1,5 +1,7 @@
 # W-GUIDE-2 — The Dissociation Review (the wave's UI-review artifact)
 
+How the site looks and how it speaks is decided by [`BRAND_AND_STYLE.md`](BRAND_AND_STYLE.md). Where this file says otherwise, the guide is right.
+
 Per DESIGN_GUIDANCE_LAYER.md §0 (THE IMMERSION LAW), every hint this wave ships
 is reviewed against **THE DISSOCIATION TEST**: *could this be screenshotted and
 mistaken for the world's own furniture?* — plus the three precedence guards:

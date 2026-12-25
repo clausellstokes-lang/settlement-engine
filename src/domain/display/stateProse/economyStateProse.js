@@ -611,6 +611,12 @@ export function famineSourcePoolKey(foodRecord) {
 const BROUGHT_IN_FROM = 20;
 
 /**
+ * The sentence of the food rung, or none where it says that food comes in and the maker took grain off the imports.
+ * @template {{ text: string } | null} L @param {L} line @param {unknown} settlement @returns {L | null}
+ */
+const foodLine = (line, settlement) => (line && /\bcomes in\b/.test(line.text) && importsTakenOff(settlement).some((label) => /\bgrain\b/i.test(label)) ? null : line);
+
+/**
  * DS-ECO-9's how-the-need-is-met lens (construction C4). Magic first: any magic share is the
  * rarer and more telling fact. The brought-in pool is withheld where the food-security rung is
  * already IMPORT-DEPENDENT, because that rung's own pool says the same thing (one fact, one
@@ -1151,7 +1157,7 @@ export function economyStateProse(settlement, readings = {}, options = {}) {
   const tradeKey = tradeProfilePoolKey(eco);
   const shadowKey = shadowEconomyPoolKey(eco.safetyProfile);
   const flowKey = tradeFlowPoolKey(readings.flowDrift);
-  const exportKey = entrepotUnderNoImport(exportPosturePoolKey(readings.exportPosture), settlement, readings.exportPosture); // BAR7-DESKS (9h.entrepot)
+  const exportKey = entrepotUnderNoImport(exportPosturePoolKey(readings.exportPosture), readings.exportsFrom ?? settlement, readings.exportPosture); // BAR7-DESKS (9h.entrepot); on the players' page of what that page serves: a trade its hidden institutions carry is not told by this line
 
   // ── DS-ECO-11, the ground and its workings ─────────────────────────────────────────
   // The TOKEN routes and the DISPLAY NAME gates. `config.terrainType` is the canonical
@@ -1236,7 +1242,7 @@ export function economyStateProse(settlement, readings = {}, options = {}) {
       : null,
     foodSecurityRung: securityKey
       ? legibilityRung(text(eco.foodSecurity?.label) || securityKey,
-        line('DS-ECO-9', securityKey), [])
+        foodLine(line('DS-ECO-9', securityKey), settlement), [])
       : null,
     // THE COMMERCIAL PROFILE — three lenses over one record, drawn at ONE position. The
     // GLANCE is empty on all three on purpose: the position is a paragraph under a
@@ -1322,6 +1328,7 @@ export function partialUnderNoExport(key, settlement) {
 /** The twin pool's key in DS-ECO-11 (the annex). */
 export const PARTIAL_NO_EXPORT_KEY = 'EXPLOITATION: partiallyExploited, nothing exported';
 import { tradeListsAsPrinted, exportsAsPrinted } from '../tradeListDisplay.js';
+import { waresPassHere } from '../chainsOnPage.js';
 /**
  * DS-ECO-10's {good} IS AN EXPORT THE PAGE PRINTS (PDF-CURE D-8, the fifteenth chair's ruling, 2026-12-05; CLOSE 2's
  * finding at AR-2b). The posture's pool is chosen by the count of exports the page prints (`economyDeskRead.js ::
@@ -1358,7 +1365,7 @@ export function houseStoppedWhole(key, settlement, name) {
 /** The twin pool's key in DS-SUP-3 (the annex). */
 export const HOUSE_STOPPED_KEY = 'A CATEGORY PRESENT BUT ITS HOUSE STOPPED';
 import { serviceRowsOf } from '../../dossier/entityLinks.js';
-import { rowStoppedBy } from '../crisisStoppedRow.js';
+import { importsTakenOff, rowStoppedBy } from '../crisisStoppedRow.js';
 
 /**
  * THE FOOD-SOURCES LENS READS THE FOODWAYS LINE THE PAGE PRINTS (BAR7-DESKS, LAW 9's rule 9g.source of BRIEF-BAR7 item 4; the
@@ -1406,7 +1413,7 @@ import { foodwaysLineOf, SOURCE_WORDS } from '../../foodways.js';
  * import and trade is not stopped (a siege has its own lines in the pool, of the ordinary trade it stopped), the posture is
  * read as the posture ladder reads a town that is no entrepôt (`exportPosture.js :: deriveExportPosture`'s other arms, over the
  * export list the page prints: none, an isolated approach, one export, or more), so the line names only the trade printed.
- * The same holds where nothing on the page passes through: no export marked as transit, and no income from passing trade.
+ * The same holds where no ware passes through here (`chainsOnPage.js :: waresPassHere`, the one question).
  * @param {string | null} key the posture pool key (`exportPosturePoolKey`)
  * @param {unknown} settlement @param {unknown} posture the derived posture (`deriveExportPosture`)
  * @returns {string | null}
@@ -1415,9 +1422,7 @@ export function entrepotUnderNoImport(key, settlement, posture) {
   if (key !== 'POSTURE: entrepot' || !settlement || typeof settlement !== 'object' || tradeStoppedHere(settlement)) return key;
   const printed = tradeListsAsPrinted(/** @type {Parameters<typeof tradeListsAsPrinted>[0]} */ (settlement));
   const sold = printed.exports.length;
-  const income = /** @type {{ economicState?: { incomeSources?: Array<{ source?: unknown }> } }} */ (settlement).economicState?.incomeSources || [];
-  const passesThrough = printed.exports.some((label) => /\(transit\)/i.test(String(label))) || (sold > 0 && income.some((row) => /^entrep/i.test(String(row?.source))));
-  if (printed.imports.length > 0 && passesThrough) return key;
+  if (printed.imports.length > 0 && waresPassHere(settlement)) return key;
   const p = /** @type {{ access?: unknown }} */ (posture || {});
   return sold === 0 ? 'POSTURE: none' : p.access === 'isolated' ? 'POSTURE: vulnerable' : sold === 1 ? 'POSTURE: limited' : 'POSTURE: established';
 }

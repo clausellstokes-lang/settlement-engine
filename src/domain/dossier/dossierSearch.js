@@ -243,9 +243,9 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
       type: 'npc', key: `npc:${entry.id}:${objects.length}`, tab: entry.tab, id: entry.id,
       names: [entry.currentName],
       text: [
-        npc.title, officeAsHeld(npc), npc.role, ...cardPowerNames(npc), ...(cardPowerNames(npc).includes(seatPower) ? governmentNames : []), cardHouseOf(npc), npc.structuralPosition, // 127-35 (5): the role as printed (the one print door) and as stored; read here, not through a shared helper (the observed-shape resolver unifies a shared helper's parameter across its callers); one line, so no cited line below moves
+        npc.title, officeAsHeld(npc), npc.role, ...cardPowerNames(npc), ...(cardPowerNames(npc).includes(seatPower) ? governmentNames : []), cardHouseOf(npc), npcOnImportsOf(view, npc).structuralPosition, // 127-35 (5): the role as printed (the one print door) and as stored; read here, not through a shared helper (the observed-shape resolver unifies a shared helper's parameter across its callers); one line, so no cited line below moves
         ...traits.map((t) => (t ? toldTrait(npc, t.value) : '')),
-        ...(dmFieldsSearchable ? [npc.activeConstraint, toldTrait(npc, asRecord(npcGoalShownOf(view, npc).goal)?.short), textsOf(npcGoalShownOf(view, npc).goal).map((t) => toldTrait(npc, t))] : []), // FAITH-CURE D-3b
+        ...(dmFieldsSearchable ? [npcOnImportsOf(view, npc).activeConstraint, toldTrait(npc, asRecord(npcGoalShownOf(view, npc).goal)?.short), textsOf(npcGoalShownOf(view, npc).goal).map((t) => toldTrait(npc, t))] : []), // FAITH-CURE D-3b
       ],
       kinds: [npc.title, officeAsHeld(npc), npc.role],
       prominence: dmFieldsSearchable ? rankOf(INFLUENCE_RANK, npc.influence) * 1000 + asNumber(npc.power) : 0, // no page prints either to a reader, so their order tells neither
@@ -604,105 +604,16 @@ export function searchDossier(settlement, query, viewer = {}, options = {}) {
 }
 import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves
 import { isVeiledPower } from '../people/cardVeil.js'; // AR-4 (A''); at the end of the file, so no cited line moves
-import { npcGoalShownOf } from '../display/npcInteriorityRead.js'; // FAITH-CURE D-3b: a saved town's crossed goal half withheld; at the end, so no cited line moves
+import { npcGoalShownOf, npcOnImportsOf } from '../display/npcInteriorityRead.js'; // FAITH-CURE D-3b: a saved town's crossed goal half withheld; at the end, so no cited line moves
 /** FAITH-CURE D-3b: the goal halves the door withholds on this card (the index's Goal trait reads the record). @param {unknown} view @param {unknown} npc @returns {string[]} */
 const goalWithheld = (view, npc) => { const g = asRecord(asRecord(npc)?.goal) || {}; const shown = asRecord(asRecord(npcGoalShownOf(view, npc))?.goal) || {}; return ['short', 'long'].filter((k) => g[k] && shown[k] !== g[k]).map((k) => String(g[k])); };
-import { SEARCH_WORD_GROUPS, SEARCH_SEAT_WORDS, SEARCH_HELD_ROWS } from './dossierSearchWords.js'; // SEARCH 1 (AA-2 point 8 (i)): the table of common words; at the end of the file, so no cited line moves
-import { SEARCH_SPELLING_PAIRS } from './dossierSearchSpellings.js'; // SEARCH 1 (W4): the spelling pairs
+import { SEARCH_SEAT_WORDS } from './dossierSearchWords.js'; // SEARCH 1 (AA-2 point 8 (i)): the table of common words; at the end of the file, so no cited line moves
 import { servicesShownOf } from '../display/townOffers.js'; // SEARCH 5, S5 (A): the Services page's own rows for a reader; at the end of the file, so no cited line moves
 
-import { MATCH, STEP, foldSearchText, escapeRegExp, matchScore, wholeWordsTier, ownWordScore, ownWordsOf, singularOf, stemsOf, wordsOfQuery, readingsOf, foldedOf, patternOf, wordsHeldBy } from './dossierSearchMatch.js';
+import { MATCH, STEP, foldSearchText, matchScore, wholeWordsTier, wordsOfQuery, readingsOf, foldedOf, patternOf, wordsHeldBy } from './dossierSearchMatch.js';
+import { searchOwnWordsFor, searchQueryTwins, tableKey, unitOf, unitScore } from '../search/searchTable.js'; // the table's readers, one for every search of the site
+export { searchOwnWordsFor, searchQueryTwins };
 import { thingsOnPages } from './dossierSearchPages.js';
-
-/** @type {Map<string, string[]>|null} each common word (in the singular) to its rows' own words, folded once on first use */
-let ownWordsByCommon = null;
-/** @type {Map<string, string>|null} each spelling to its twin, both ways, folded once on first use */
-let spellingTwins = null;
-
-/** A folded phrase as the table is looked up by: its last word in the singular. @param {string} q @returns {string} */
-const tableKey = (q) => q.replace(/[a-z0-9]+$/, (w) => singularOf(w));
-
-/**
- * THE COMMON WORDS (SEARCH 1, the chair's AA-2 point 8 (i), and its rulings of 00:16, about 00:56 and 01:14 UTC on
- * 2026-12-20): the own words of every row of the table of which the folded query is a common word, WHOLE, in the singular or
- * the plural, or, for one word that is none, a common word it is a form of ("gambling" is "gamble"); a query that is only
- * part of a common word names no row. The own words stand in their row's order, the best answer first. Each is then matched
- * over the same names and text as the typed word, so a common word finds nothing its row's own words, typed in full, would
- * not find on the same page for the same reader (tests/security/dossierSearchWords.test.js).
- * @param {string} q  an already-folded query
- * @returns {string[]}  folded own words, each once
- */
-export function searchOwnWordsFor(q) {
-  if (!q) return [];
-  if (!ownWordsByCommon) {
-    ownWordsByCommon = new Map();
-    for (const g of SEARCH_WORD_GROUPS) for (const c of g.common) {
-      const key = tableKey(foldSearchText(c));
-      ownWordsByCommon.set(key, [...new Set([...(ownWordsByCommon.get(key) || []), ...g.own.map(foldSearchText)])]);
-    }
-  }
-  const table = /** @type {Map<string, string[]>} */ (ownWordsByCommon);
-  const own = table.get(tableKey(q)) || stemsOf(q).map((s) => table.get(s)).find(Boolean) || [];
-  return own.filter((w) => !patternOf(q).whole.test(w)); // an own word that holds the typed word is what the typed word finds itself
-}
-
-/**
- * SEARCH 1 (W4): the folded query, then the query with each of its words that has a spelling twin replaced by it
- * (every mix of the two, each once), its first four such words alone, so sixteen mixes at most (the chair's ruling of
- * about 00:56 UTC); a later one is matched as typed. A twin is the typed word itself in its other spelling, so it is matched as the
- * query is, with the same rank.
- * @param {string} q  an already-folded query
- * @returns {string[]}
- */
-export function searchQueryTwins(q) {
-  if (!spellingTwins) {
-    spellingTwins = new Map();
-    for (const [gb, us] of SEARCH_SPELLING_PAIRS) {
-      spellingTwins.set(foldSearchText(gb), foldSearchText(us));
-      spellingTwins.set(foldSearchText(us), foldSearchText(gb));
-    }
-  }
-  const twins = /** @type {Map<string, string>} */ (spellingTwins);
-  /** @type {string[]} */
-  let out = [q];
-  const twinned = [...new Set(q.split(/[^a-z0-9']+/).filter(Boolean))].filter((word) => twins.has(word)).slice(0, 4);
-  for (const word of twinned) {
-    const twin = /** @type {string} */ (twins.get(word));
-    const re = new RegExp(`(^|[^a-z0-9'])${escapeRegExp(word)}(?![a-z0-9'])`, 'g');
-    out = [...new Set(out.flatMap((v) => [v, v.replace(re, `$1${twin}`)]))];
-  }
-  return out;
-}
-
-/** @typedef {{ typed: string[], own: import('./dossierSearchMatch.js').OwnWords, asked: boolean }} Unit  one phrase or word of a query, as it is matched */
-/**
- * One phrase of a query: itself in both spellings, and the own words of the rows it names.
- * @param {string} phrase  folded @param {string[]} [more]  folded strings it also stands for here
- * @param {boolean} [asked]  whether a question left it alone ("where can we hide"): then what the table answers stands before
- *   a service or a good that only holds the word ("Hide processing") @returns {Unit}
- */
-function unitOf(phrase, more = [], asked = false) {
-  const typed = searchQueryTwins(phrase);
-  return { typed, own: ownWordsOf([...new Set([...more, ...typed.flatMap(searchOwnWordsFor)])]), asked: asked && !phrase.includes(' ') };
-}
-/** @param {SearchObject} object @param {Unit} unit @returns {number} the better of the typed word and the table's own words */
-function unitScore(object, unit) {
-  let best = 0;
-  for (const t of unit.typed) best = Math.max(best, matchScore(object, t));
-  if (best === STEP.TEXT_PART && unit.own.patterns.length) best = MATCH.NONE; // a word of the table is typed whole: "quest" is no "question"
-  if (unit.asked && best === STEP.NOUN) return STEP.ASKED; // "hear any rumours" asks for the rumours before the inn they are heard in
-  if ((best >= STEP.OWN && !unit.asked) || heldBack(object)) return best;
-  const own = ownWordScore(object, unit.own);
-  return Math.max(best, unit.asked && own > MATCH.TEXT ? own + STEP.ASKED_MORE : own);
-}
-
-/** THE HELD ROWS take no word of the table: their houses, what those give, and their good (dossierSearchWords.js :: SEARCH_HELD_ROWS). */
-const HELD_NAME = new RegExp(`\\b(?:slaves?|enslaved|${SEARCH_HELD_ROWS.houseNames.map((n) => escapeRegExp(foldSearchText(n))).join('|')})\\b`);
-/** @param {SearchObject} object @returns {boolean} */
-function heldBack(object) {
-  if (object.type !== 'institution' && object.type !== 'service' && object.type !== 'good') return false;
-  return foldedOf(object).names.some((n) => HELD_NAME.test(n)) || (object.type === 'service' && HELD_NAME.test(foldSearchText(asRecord(object.raw)?.institution)));
-}
 
 /** The words that ask who rules, folded once. @type {Set<string>|null} */
 let seatWords = null;

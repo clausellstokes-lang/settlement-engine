@@ -1,5 +1,7 @@
 # RIBBON V4 — THE WAR ARROW REPAINT (consultation spec, two parts, chair-accepted)
 
+How the site looks and how it speaks is decided by [`BRAND_AND_STYLE.md`](BRAND_AND_STYLE.md). Where this file says otherwise, the guide is right.
+
 OWNER DIRECTIVES BOUND: (1) the WORDMARK ITSELF is the mounted/gilded artifact (no plate) with the seal-o, artistic medieval; (2) vane slant MIRRORED on x, EVERY border parallel incl. the band's two outer ends; (3) edges lightly frayed toward real feathers; (4) the active indicator moves to the TOP (the quill line); (5) shaft wood goes red/dark-brown (cedar/mahogany war shaft), feather base = the bottom-border dark ink family; PLUS: shapes locked, MAXIMUM PHOTOREALISM THROUGH TEXTURE AND DETAIL (splits, barb flow, grain, thread-true whipping).
 
 ## PART 1 — structure + color (verbatim from the design consultation)

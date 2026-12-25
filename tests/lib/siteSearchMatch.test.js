@@ -1,8 +1,9 @@
 /** siteSearchMatch.test.js: how a typed word finds a part of the site (lib/siteSearch/siteMatch.js). */
 import { describe, expect, test } from 'vitest';
 import {
-  LINE_LENGTH, answersInText, askedAs, askedWords, cutAtFound, lineFor, readAs, scoreOf, singular, slips, vocabularyOf, wordsOf,
+  LINE_LENGTH, answersInText, askedAs, askedWords, cutAtFound, lineFor, readAs, singular, slips, vocabularyOf, wordsOf,
 } from '../../src/lib/siteSearch/siteMatch.js';
+import { askSearchList, makeSearchList } from '../../src/domain/search/searchList.js';
 
 const vocabulary = vocabularyOf(wordsOf('refund refunds public pub password settlement subscription counsel cancel forge'));
 const as = (/** @type {string} */ typed) => askedWords(typed).map((w) => askedAs(w, vocabulary));
@@ -29,7 +30,8 @@ describe('a slip of the finger', () => {
     expect(slips('abcdef', 'uvwxyz', 1)).toBe(2);
   });
   test('is forgiven only for a word the site does not have', () => {
-    expect(readAs('refnd', vocabulary)).toEqual(['refund']);
+    expect(readAs('refumd', vocabulary)).toEqual(['refund']);
+    expect(readAs('refnd', vocabulary), 'under six letters a word is what it says').toEqual(['refnd']);
     expect(readAs('cancel', vocabulary)).toEqual(['cancel']); // never "counsel"
     expect(readAs('refu', vocabulary)).toEqual(['refu']); // still being typed
     expect(readAs('setlem', vocabulary)).toContain('settlement'); // a slip in a word still being typed
@@ -45,15 +47,14 @@ describe('a whole word is no beginning of another', () => {
   });
 });
 
+// Since 2026-12-25 (SEARCH IDEAS) the order is the one list search's; what this case held of it is held of that.
 describe('the score', () => {
-  const part = (/** @type {string} */ name, /** @type {string} */ text) => ({ nameWords: wordsOf(name), textWords: wordsOf(text) });
-  test('a name before a text, the bare name before a long one, every word or none', () => {
-    const [bare, long, text] = [part('Refund', ''), part('Refund and more besides', ''), part('Money', 'a refund')].map((p) => scoreOf(p, as('refund')));
-    expect(bare).toBeGreaterThan(long);
-    expect(long).toBeGreaterThan(text);
-    expect(text).toBeGreaterThan(0);
-    expect(scoreOf(part('Refund', ''), as('refund password'))).toBe(0);
-    expect(scoreOf(part('Refund', ''), as('refund password'), 1)).toBeGreaterThan(0);
+  const part = (/** @type {string} */ name, /** @type {string} */ text) => ({ names: [name], text: [text] });
+  const found = (/** @type {any[]} */ parts, /** @type {string} */ typed) => askSearchList(makeSearchList(parts), typed).direct.map((h) => h.thing.names[0]);
+  test('a name before a text, the bare name before a long one, every word before one', () => {
+    expect(found([part('Money', 'a refund'), part('Refund and more besides', ''), part('Refund', '')], 'refund')).toEqual(['Refund', 'Refund and more besides', 'Money']);
+    expect(found([part('Refund', ''), part('Password and refund', '')], 'refund password')).toEqual(['Password and refund']);
+    expect(found([part('Refund', '')], 'refund zzzzqq')).toEqual(['Refund']);
   });
 });
 
@@ -75,5 +76,13 @@ describe('the line and its marks', () => {
     expect(long).toContain('refund');
     expect(long.length).toBeLessThanOrEqual(LINE_LENGTH + 2);
     expect(long).toMatch(/^…word .* more…$/);
+  });
+});
+
+describe('the line a result shows', () => {
+  test('is never cut at a.m. or p.m., and never a small heading: the sentence after it stands', () => {
+    const asked = (/** @type {string} */ w) => [{ forms: [w], whole: true }];
+    expect(lineFor(['Each day at 4:00 a.m. Eastern, a version is kept if the settlement has changed. More follows.'], asked('version'))).toMatch(/^Each day at 4:00 a\.m\. Eastern, a version/);
+    expect(lineFor(['First words.', '# The horse trade', 'It is told here. And more.'], asked('horse'))).toBe('It is told here.');
   });
 });

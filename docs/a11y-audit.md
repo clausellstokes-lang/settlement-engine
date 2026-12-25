@@ -1,5 +1,7 @@
 # Accessibility Audit — Tier 7.17
 
+How the site looks and how it speaks is decided by [`BRAND_AND_STYLE.md`](BRAND_AND_STYLE.md). Where this file says otherwise, the guide is right.
+
 ## Scope
 
 This audit covers the SettlementForge web app surfaces that an average

@@ -141,7 +141,7 @@ export const RELATION_FOR_TYPE = Object.freeze({
  * Every phrase is a colon-bridge: a short connective that ends in a colon so the
  * VERBATIM (and possibly capitalized, possibly proper-noun-initial) recorded
  * headline follows as its own grammatical unit without any case change. House
- * register: the calm campaign archivist (docs/VOICE_AND_TONE.md) — no em dash, no
+ * register: part two of docs/BRAND_AND_STYLE.md: no em dash, no
  * exclamation, concrete and plain. The causal family is tick/depth banded (deep =
  * a far-back cause, near = a mid-chain cause, pivot = the effect the reader
  * clicked). parallel and adversative are single pools. Each cell holds >= 2

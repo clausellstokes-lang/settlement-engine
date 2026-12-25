@@ -517,7 +517,7 @@ describe('ARM 1 — the source', () => {
   /**
    * STYLE-2-MERGE-13, point 49 (the chair's ruling on STOP 49a (i), record 405): the line's two instruments are admitted
    * BY NAME, each with its exact counts (ARM1_INSTRUMENTS) — the rule book's form and chainPrintSites' EXEMPT form. A new
-   * literal in either file, or one gone, moves its count and reds here; a third file is never admitted by this arm. GOALS-3
+   * literal in either file, or one gone, moves its count and reds here; no file is admitted by this arm but by a ruling. GOALS-3
    * R2 (the chair's ruling of 2026-11-20 16:04 UTC) admitted the third by name: the closed list of venal secrets, a matcher.
    */
   test('what the powers say is left out by name, ten files and no other of their folder (the chair\'s ruling of 2026-12-25)', () => {
@@ -525,15 +525,35 @@ describe('ARM 1 — the source', () => {
     const read = listFiles(ROOT).filter((file) => file.startsWith('src/data/powerSays/'));
     expect(read).toEqual(['src/data/powerSays/index.js']);
   });
-  test('the admitted instruments: each reads EXACTLY its named counts, and only these four are admitted', () => {
+  test('the admitted instruments: each reads EXACTLY its named counts, and only these fifteen are admitted', () => {
     // the third, the closed list of venal secrets, by the chair's ruling of 2026-11-20 16:04 UTC (GOALS-3, R2); the fourth,
-    // the supply program's closed table of goods, by the eighteenth chair's ruling E-100 (2026-12-12)
-    expect(Object.keys(ARM1_INSTRUMENTS)).toEqual(['src/domain/coherence/pageCensusFindings.js', 'src/domain/facts/factLayers.js', 'src/data/people/goalSecretRefusals.js', 'src/data/supplyGoods.js']);
+    // the supply program's closed table of goods, by the eighteenth chair's ruling E-100 (2026-12-12); the eleven word tables of the
+    // site's searches, by the chair's ruling of 2026-12-25 09:37 UTC (SEARCH IDEAS)
+    expect(Object.keys(ARM1_INSTRUMENTS)).toEqual(['src/domain/coherence/pageCensusFindings.js', 'src/domain/facts/factLayers.js', 'src/data/people/goalSecretRefusals.js', 'src/data/supplyGoods.js',
+      'src/domain/search/searchListWords.js', 'src/domain/search/searchGalleryWords.js', 'src/domain/search/searchSlips.js', 'src/domain/search/themes/crime.js', 'src/domain/search/themes/home.js', 'src/domain/search/themes/land.js', 'src/domain/search/themes/power.js', 'src/domain/search/themes/scenes.js', 'src/domain/search/themes/scenes2.js', 'src/domain/search/themes/scenes3.js', 'src/domain/search/themes/wonder.js']);
     const strips = stripTree(ROOT, { keepAdmitted: true });
     for (const [file, named] of Object.entries(ARM1_INSTRUMENTS)) {
       expect(all.filter((h) => h.file === file).length, `${file}: arm-1 hits`).toBe(named.hits);
       expect(strips.filter((x) => x.file === file).length, `${file}: strip sites`).toBe(named.strips);
     }
+  });
+
+  /** What keeps the ruling of 2026-12-25 true: a word table is a matcher only while no printing file reads it. */
+  const TABLES = /(?:search\/themes\/|\.\/themes\/|searchThemes\.js|searchListWords\.js)/;
+  const importsTable = (src) => [...src.matchAll(/(?:\bfrom\s*|\bimport\s*\(?\s*)(['"`])([^'"`]+)\1/g)].some((m) => TABLES.test(m[2]));
+  test('the word tables of the searches are read by the search\'s own readers alone', () => {
+    const files = readdirSync(join(ROOT, 'src'), { recursive: true }).map((f) => `src/${String(f).replaceAll('\\', '/')}`).filter((f) => /\.(?:jsx?|mjs|tsx?)$/.test(f));
+    expect(files.length).toBeGreaterThan(1000);
+    expect(files.filter((f) => importsTable(readFileSync(join(ROOT, f), 'utf8'))).sort()).toEqual([
+      'src/domain/search/searchGalleryWords.js', // the words that go with a Gallery search
+      'src/domain/search/searchIdeas.js', // what belongs to an idea
+      'src/domain/search/searchTable.js', // another word for a thing
+      'src/domain/search/searchThemes.js', // the parts of the themes, put together
+    ]);
+  });
+  test('planted: a page that imports a word table is seen, by a plain import, by a late one and by an export', () => {
+    for (const src of ["import { THEMES } from '../../domain/search/themes/crime.js';", "const m = await import('../domain/search/searchThemes.js');", "export { SEARCH_LIST_GROUPS } from '../../domain/search/searchListWords.js';"]) expect(importsTable(src), src).toBe(true);
+    expect(importsTable("import { askSearchList } from '../../domain/search/searchList.js';")).toBe(false);
   });
 });
 

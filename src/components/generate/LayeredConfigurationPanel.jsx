@@ -39,13 +39,14 @@ import { useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState
 import { track, EVENTS } from '../../lib/analytics.js';
 import { useStore } from '../../store/index.js';
 import ConfigurationPanel from '../ConfigurationPanel.jsx';
-import InstitutionalGrid, { useInstitutionsMatchCount } from '../InstitutionalGrid.jsx';
-import ServicesTogglePanel, { useServicesMatchCount } from '../ServicesTogglePanel.jsx';
-import TradeDynamicsPanel, { useGoodsMatchCount } from '../TradeDynamicsPanel.jsx';
+import InstitutionalGrid, { useInstitutionsMatchCount, useInstitutionsRelatedCount } from '../InstitutionalGrid.jsx';
+import ServicesTogglePanel, { useServicesMatchCount, useServicesRelatedCount } from '../ServicesTogglePanel.jsx';
+import TradeDynamicsPanel, { useGoodsMatchCount, useGoodsRelatedCount } from '../TradeDynamicsPanel.jsx';
 import { StripSearch } from '../ControlsStrip.jsx';
 import CharacterPresetCard from './CharacterPresetCard.jsx';
 import { FoldState, heldSetter } from './foldState.js';
-import { searchText } from './searchWords.js';
+import { RELATED_WORD, searchText } from './searchWords.js';
+import { useSearchIdeas } from '../../hooks/useSearchIdeas.js';
 import ResetConstraintsButton from './ResetConstraintsButton.jsx';
 import PlaceInRegionCard from './PlaceInRegionCard.jsx';
 import Disclosure from '../primitives/Disclosure.jsx';
@@ -73,7 +74,7 @@ const DEEP_SECTIONS = [
  * renders inside the disclosure, above the absorbed wizard Panel.
  * @param {{ id: string, label: string, hint: string, collapsedHint: string, Panel: React.ComponentType, first?: boolean }} props
  */
-function DeepSection({ id, label, hint, collapsedHint, Panel, open, onOpenChange, query, count, held, setHeld }) {
+function DeepSection({ id, label, hint, collapsedHint, Panel, open, onOpenChange, query, count, related, held, setHeld }) {
   // SITE-PAGE CREATE Q, cure (a): the fold holds its panel's insides, so they outlive the panel when the fold shuts.
   const memory = useMemo(() => ({ values: held || {}, set: heldSetter(setHeld, id) }), [held, setHeld, id]);
   const onFirstOpen = () => {
@@ -87,7 +88,7 @@ function DeepSection({ id, label, hint, collapsedHint, Panel, open, onOpenChange
     <div data-section-id={id}>
       <Disclosure
         title={label} hint={collapsedHint} onFirstOpen={onFirstOpen} sheet
-        open={open} onOpenChange={onOpenChange} actions={query ? matchWords(count) : null}
+        open={open} onOpenChange={onOpenChange} actions={query ? matchWords(count, related) : null}
       >
         {hint && <p className="sg-help-line">{hint}</p>}
         <FoldState.Provider value={memory}><Panel query={query} /></FoldState.Provider>
@@ -103,8 +104,9 @@ const REST_MS = 500;
 export const DESIGNER_SEARCH_EXAMPLE = 'blacksmith';
 
 // The words a fold's line says while the section's search holds a text (the owner's ruled words, 2026-12-09).
-function matchWords(n) {
-  return n === 0 ? 'No matches' : n === 1 ? '1 match' : `${n} matches`;
+// A fold that matches nothing and holds rows that only belong to the text says the word they stand under (SEARCH IDEAS).
+function matchWords(n, related = 0) {
+  return n === 0 ? (related ? RELATED_WORD : 'No matches') : n === 1 ? '1 match' : `${n} matches`;
 }
 
 // SITE-PAGE CREATE T, cure (e): whether a row of the folds (under a text, every row a panel draws is a match) stands in the
@@ -135,6 +137,7 @@ function ConstraintFolds() {
   // SITE-PAGE CREATE R, cures (f) and (j): the field keeps what was typed; the folds, their counts and the panels read it
   // as the search reads it, its words joined by one space (no spaces at its ends; a text of spaces is no text).
   const query = searchText(typed);
+  useSearchIdeas(!!query); // the folds are drawn anew once the table of themes is there
   const [restOpen, setRestOpen] = useState({});
   const [queryOpen, setQueryOpen] = useState({});
   // Each fold's panel's insides (cure (a)), by fold id; in memory only.
@@ -152,6 +155,13 @@ function ConstraintFolds() {
     services: useServicesMatchCount(query, filterOf('services')),
     trade: useGoodsMatchCount(query, filterOf('trade')),
   };
+  // What only belongs to the text (SEARCH IDEAS): it opens a fold as a match does, whatever the fold's filter then hides (`belongs`).
+  const belongs = { institutions: useInstitutionsRelatedCount(query), services: useServicesRelatedCount(query), trade: useGoodsRelatedCount(query) };
+  const related = {
+    institutions: useInstitutionsRelatedCount(query, filterOf('institutions')),
+    services: useServicesRelatedCount(query, filterOf('services')),
+    trade: useGoodsRelatedCount(query, filterOf('trade')),
+  };
   // SITE-PAGE CREATE S, cure (m) (the owner's word, E-48 point 5; E-71): A SCREEN READER IS TOLD THE COUNTS ONCE THE TYPING
   // RESTS. One polite region no eye sees says each fold's name with its count line, in the folds' order, in the page's own
   // words, once the searched text has stood unchanged for REST_MS; emptied when that text changes, so it is never written
@@ -163,7 +173,7 @@ function ConstraintFolds() {
     const t = setTimeout(() => setRested(query), REST_MS);
     return () => clearTimeout(t);
   }, [query]);
-  const spoken = query && rested === query ? `${DEEP_SECTIONS.map((s) => `${s.label}: ${matchWords(counts[s.id])}`).join('. ')}.` : '';
+  const spoken = query && rested === query ? `${DEEP_SECTIONS.map((s) => `${s.label}: ${matchWords(counts[s.id], related[s.id])}`).join('. ')}.` : '';
   const onQuery = (text) => {
     setTyped(text);
     if (searchText(text) !== query) setRested('');
@@ -187,11 +197,11 @@ function ConstraintFolds() {
     if (fresh || settled !== query || s.read === query) return;
     s.read = query;
     const wrap = wrapRef.current; const folds = foldsRef.current;
-    const first = DEEP_SECTIONS.find((d) => counts[d.id] > 0);
+    const first = DEEP_SECTIONS.find((d) => counts[d.id] > 0) || DEEP_SECTIONS.find((d) => related[d.id] > 0);
     if (!first || !wrap || !folds || wrap.getBoundingClientRect().height === 0 || matchInWindow(wrap, folds)) return;
     folds.querySelector(`[data-section-id="${first.id}"] .sheet-fold-head`)?.scrollIntoView({ block: 'start', behavior: 'instant' });
   });
-  const openOf = (id) => (query ? (queryOpen[id] ?? matched[id] > 0) : !!restOpen[id]);
+  const openOf = (id) => (query ? (queryOpen[id] ?? matched[id] + belongs[id] > 0) : !!restOpen[id]);
   const setOpenOf = (id) => (next) => (query
     ? setQueryOpen((m) => ({ ...m, [id]: next }))
     : setRestOpen((m) => ({ ...m, [id]: next })));
@@ -204,7 +214,7 @@ function ConstraintFolds() {
         {DEEP_SECTIONS.map((s) => (
           <DeepSection
             key={s.id} {...s}
-            open={openOf(s.id)} onOpenChange={setOpenOf(s.id)} query={query} count={counts[s.id]}
+            open={openOf(s.id)} onOpenChange={setOpenOf(s.id)} query={query} count={counts[s.id]} related={related[s.id]}
             held={held[s.id]} setHeld={setHeld}
           />
         ))}

@@ -61,7 +61,7 @@ site keeps in its own set and can build again.
 
 - **What.** The positioning one-liners, the identity paragraph, the covenants.
 - **Where from.** `docs/VISION_IDEALIZED_FINAL_PRODUCT.md` (the identity and covenants)
-  and `docs/VOICE_AND_TONE.md` (the register). Any price or cap in a blurb is quoted
+  and part two of `docs/BRAND_AND_STYLE.md` (how it is said). Any price or cap in a blurb is quoted
   from config, never typed: single dossier and tier prices from `src/config/pricing.js`,
   the Founder cap from `src/lib/founderSeats.js` (`FOUNDER_SEAT_CAP`).
 
@@ -88,5 +88,4 @@ never drift.
 ## See also
 - `src/data/roadmapLedger.js`: the single source for the public roadmap + kit's future claims.
 - `docs/VISION_IDEALIZED_FINAL_PRODUCT.md`: the identity, covenants, and positioning.
-- `docs/BRAND_AND_STYLE.md`: how the site looks, and the marks.
-- `docs/VOICE_AND_TONE.md`: the tone every word in the kit must match.
+- `docs/BRAND_AND_STYLE.md`: how the site looks, the marks, and the voice that every word in the kit must match.

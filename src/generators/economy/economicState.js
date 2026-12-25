@@ -7,7 +7,7 @@ import { compareCodepoint } from '../../domain/deterministicSort.js';
 import { getInstFlags, getPriorities, getStressFlags, getTradeRouteFeatures, hasTeleportationInfra, priorityToMultiplier } from '../helpers.js';
 import { generateSafetyProfile } from '../safetyProfile.js';
 import { TRADE_DEPENDENCY_NEEDS } from '../../data/goods/chains.js';
-import { computeActiveChains, deriveExportsFromChains, deriveImportsFromChains, deriveLocalProductionFromChains, deriveInstitutionalServices, deriveServiceExports, strikeExcludedGood } from '../computeActiveChains.js';
+import { computeActiveChains, tradePassesAtForge, deriveExportsFromChains, deriveImportsFromChains, deriveLocalProductionFromChains, deriveInstitutionalServices, deriveServiceExports, strikeExcludedGood } from '../computeActiveChains.js';
 import { generateTradeIncomeStreams } from './tradeGoods.js';
 import { COMPLEXITY_MARKET_WORDS, computeBaseProsperity, deriveEconomicComplexity, deriveProsperityLabels, standingBaseProsperity, deriveEconomicSituationDesc } from './prosperity.js';
 import { nativeSemanticName } from '../../domain/content/customContentSemanticAuthority.js';
@@ -27,11 +27,11 @@ export const POOR_ROAD_SUPPLY_LINE = 'Poor road: supplies come in irregularly by
 import { hasLocalAgriculturalSupply } from './localSupplyEvidence.js';
 import { generateFoodSecurity } from '../foodGenerator.js'; import { defenseFactsOf } from '../../domain/defense/defenseFacts.js'; import { arcaneGuildHouseStands } from '../../domain/facts/magic.js'; import { criminalIncomeDesc, criminalIncomeFlags, criminalIncomeLabel } from '../../domain/criminalIncome.js'; // F1: one line, the file sits at its line cap (THE CLOSE: the cure's label rule rides this line in namesSmugglingHouse's place)
 import { goodsHeldByFoodRecord } from './foodBalance.js'; import { housesNotWithheld, storedStapleOf } from '../stapleOf.js'; import { worksStapleOf } from '../../data/institutionalCatalog.js'; // STAPLE BUILD 8, K7
-import { liveMaterialFor } from './localMaterials.js'; import { hasMarketInstitution } from '../../domain/facts/market.js';
+import { liveMaterialFor } from './localMaterials.js'; import { hasMarketInstitution } from '../../domain/facts/market.js'; import { struckFrom } from '../../domain/facts/passingHere.js';
 import { GRAIN_OWN_FIELDS_LINE, GRAIN_SURPLUS_LINE, LOCAL_COAL_LINE, LOCAL_COAL_SOLD_LINE, FORGE_HOUSE_WORDS, ALCHEMY_TRADE_LINE, ALCHEMIST_SUPPLEMENTS_LINE, GRAIN_BOUGHT_LINE, WOOL_LOCAL_LINE, WOOL_BOUGHT_LINE, LOCAL_ORE_LINE, IRON_IMPORTED_LINE, FISH_EXPORT_LINE, QUARRY_LINE, MASONS_LINE, TIMBER_LINE, TIMBER_BOUGHT_LINE, trueIncomeDesc, houseOfWorkLine, keepRowsThePageBearsOut, shareIncomeRows, OWN_HARVEST_LINE, PILGRIM_HOUSE_WORDS } from './incomeLineSiblings.js'; import { offersFoodSurplus } from '../../domain/foodSurplus.js';
 
 
-export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggles = {}, config = {}, cultureKeys = undefined, stapleWithheld = undefined, seed = undefined) => { const drawnRoster = stapleWithheld?.length ? [...institutions, ...stapleWithheld] : institutions; // STAPLE BUILD 6: `stapleWithheld`, the rows the staple withheld as the draw gave them; the food writer and the standing read the roster as drawn (A TOWN IS NOT POORER FOR A HOUSE ITS STAPLE DOES NOT NEED) // STAPLE BUILD 5, U5's second cut: `cultureKeys`, a blend's two culture keys, handed to the food writer whose record is stored (`_keptFoodSec`), for the staple's mix
+export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggles = {}, config = {}, cultureKeys = undefined, stapleWithheld = undefined, seed = undefined, passing = undefined) => { const drawnRoster = stapleWithheld?.length ? [...institutions, ...stapleWithheld] : institutions; // STAPLE BUILD 6: `stapleWithheld`, the rows the staple withheld as the draw gave them; the food writer and the standing read the roster as drawn (A TOWN IS NOT POORER FOR A HOUSE ITS STAPLE DOES NOT NEED) // STAPLE BUILD 5, U5's second cut: `cultureKeys`, a blend's two culture keys, handed to the food writer whose record is stored (`_keptFoodSec`), for the staple's mix
   if (seed != null) config = { ...config, _fortuneSeed: seed }; // the harvest's luck is the seed's (foodGenerator.js)
   // `tradeRoute` is this generator's own resolved-route argument and is the
   // authority for every route question asked below, world law included. The
@@ -326,7 +326,7 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
     }
   }
   const tradeStreams = generateTradeIncomeStreams(
-    tier, institutions, tradeRoute, goodsToggles, nativeResourceConfig,
+    tier, institutions, tradeRoute, goodsToggles, nativeResourceConfig, tradePassesAtForge(institutions, nativeResourceConfig, { tier, route: tradeRoute, goodsToggles, allows: generationWorldLaw.allowsGeneratedContent, passing }), // E7: the one question, asked before the income is worked
   );
   // ── Trade-derived income bonuses, security surcharges, criminal economy ──
   const incomeBonuses = tradeStreams.incomeBonuses;
@@ -539,7 +539,7 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
     }
     // The exports the maker added earn too, one line each, but for those they took out again.
     const madeGoods = /** @type {{ exports?: unknown[], removed?: unknown[] }} */ (config.customTradeGoods || {});
-    const takenOut = new Set((madeGoods.removed || []).map((label) => String(label).toLowerCase()));
+    const takenOut = new Set(struckFrom(madeGoods, 'exports').map((label) => label.toLowerCase()));
     for (const good of (madeGoods.exports || []).map(String)) {
       if (!takenOut.has(good.toLowerCase()) && !earnsAlready(good)) incomeBuild.push(ownGoodLine(good));
     }
@@ -701,7 +701,7 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
     depletedResources,
     // Effective magic dial: a dead-magic world is 0 regardless of the slider
     // (mirrors magicLedger) — gates druid/divine/arcane/alchemy substitution.
-    config.magicExists === false ? 0 : (config.priorityMagic ?? 50), /** @type {{ need?: string }} */ (storedStapleOf(_foodRecord)).need === 'substitute' ? [] : (stapleWithheld || []), // STAPLE BUILD 9, K3 (N-41 point 3 (b)): a place that lives on a grain it works at home hands in the rows its staple withheld
+    config.magicExists === false ? 0 : (config.priorityMagic ?? 50), /** @type {{ need?: string }} */ (storedStapleOf(_foodRecord)).need === 'substitute' ? [] : (stapleWithheld || []), passing, // STAPLE BUILD 9, K3 (N-41 point 3 (b)): a place that lives on a grain it works at home hands in the rows its staple withheld
   ).map(chain => (stapleWithheld?.length ? { ...chain, processingInstitutions: housesNotWithheld(chain.processingInstitutions, stapleWithheld, institutions, worksStapleOf) } : chain)).map(chain => { // STAPLE BUILD 8, K7 (N-33 point 2 (g)): NO STORED LIST OF A CHAIN'S HOUSES NAMES A WITHHELD HOUSE
     const outputs = goodsHeldByFoodRecord(chain.outputs || [], _foodRecord)
       .filter(generationWorldLaw.allowsGeneratedContent);
