@@ -48,6 +48,6 @@ export function ready({ settlement, houses, address, field }) {
   const kind = raised ? null : kindOfPower(power, settlement.tier);
   const other = raised ?? (verdictsOf(power).occupier ? 'occupiers' : 'others');
   const lines = kind ? POWER_DESCRIPTION_LINES[kind] : power.hidden === true ? [] : linesHere(settlement, OTHER_POWER_LINES[other], `power:${other}`);
-  const place = standingToday(settlement.powerStructure, houses, power.faction);
+  const place = standingToday(settlement.powerStructure, houses, power.faction, settlement.npcs);
   return asWords(field, lines.map((line) => (place ? `${line} ${place}` : line)));
 }
