@@ -62,7 +62,7 @@ import { fetchPublicGallery } from '../../lib/gallery.js';
 import { isConfigured as galleryBackendConfigured } from '../../lib/supabase.js';
 // The commons fallback IS the Create page's Founding Worlds strip — the same
 // component, so the heading, the lead-in, the three curated samples and the
-// 'Fork this sample' wiring are single-sourced rather than restated here.
+// "Visit" wiring are single-sourced rather than restated here.
 //
 // ⛔ LAZY, NOT STATIC, AND THE MODULE'S OWN HEADER IS THE REASON. FoundingWorlds
 // documents itself as a create-surface component on the LAZY CREATE CHUNK, and it
@@ -118,7 +118,7 @@ const capsLink = {
 // ⛔ ONE ASK AT THE TOP, ONE AT THE END (owner, 2026-09-19). The two "Read on" links that
 // carried the reader between stops were cut as signposts (RULED-1 L7, 2026-12-08): the
 // section label below each stop already says where the reader is. Forging, pricing and the
-// gallery stay reachable: the hero and closer CTAs, the brief card's "Forge this exact town",
+// gallery stay reachable: the hero and closer CTAs, the brief card's "Visit Cnocby",
 // the hero's `voice.pricingLink` (beside the free line since 2026-12-08), `closer.fullPricing`,
 // and each commons row's own 'Open' button.
 
@@ -238,7 +238,7 @@ const creamTail = (isMobile) => ({ '--sf-tail': `${sectionTail(isMobile)}px` });
 //   • THREE OR MORE real published rows → render the real rows, up to six;
 //   • fewer than three → render the Create page's three curated Founding Worlds
 //     (Mossgate / Black Crag / Cnocby), with its heading, its copy and its
-//     real 'Fork this sample' action. They are real generations from real seeds,
+//     real "Visit" buttons. They are real generations from real seeds,
 //     so the fallback offers the visitor something true to do instead of
 //     something false to look at.
 // The threshold is three because a one- or two-card grid reads as a broken strip;

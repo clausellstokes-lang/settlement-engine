@@ -109,7 +109,7 @@ export const FIXTURE_PLACE = Object.freeze({
 });
 
 /**
- * The EXACT generation inputs the "Forge this exact town" button replays. The
+ * The EXACT generation inputs the "Visit Cnocby" button replays. The
  * full DEFAULT_CONFIG is recorded (not just settType) so the button's
  * updateConfig() overwrite can never disagree with what this script ran.
  * @param {string} settType
@@ -134,7 +134,7 @@ export const fixtureConfigFor = (settType) => Object.freeze({ ...storeConfigFor(
 /**
  * ⭐ THE ONE BIRTH THIS SCRIPT MAKES, ON THE BUTTON'S ROAD (BRIEF CLOSE-FIXTURE, ruling E55).
  *
- * The landing's "Forge this exact town" button replays `{ seed, config }` through the store's
+ * The landing's "Visit Cnocby" button replays `{ seed, config }` through the store's
  * generation lane (`src/store/settlementGenerateAction.js :: generateSettlementAction`), and that
  * lane births THROUGH `birthConfig` with the four Deep-constraints bags beside the config (each
  * EMPTY for a reader who forces nothing, which is the landing's audience). This script used to
@@ -724,7 +724,7 @@ export function renderFixtureModule(fixture) {
  * over a 5-settlement region (fixture town + 4 neighbors), engine
  * generatorVersion ${fixture.engine.generatorVersion} / simulationVersion ${fixture.engine.simulationVersion}.
  * The town is a ${settType} — within the anon tier ceiling by design: the
- * "Forge this exact town" button replays { seed, config } through the SAME
+ * "Visit Cnocby" button replays { seed, config } through the SAME
  * store forge action as every other generation, so the artifact is a promise
  * an anonymous visitor can verify in one click. REGEN POLICY: regenerate this
  * fixture whenever engine generation output changes (goldens regen = signal),
