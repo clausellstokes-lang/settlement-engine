@@ -37,6 +37,7 @@ import '../styles/a11yLazy.css'; import { Funnel } from '../lib/analytics.js';
 import '../styles/siteLate.css'; // the lazy pages' shell rules, loaded with their pages (CURES REDS 2)
 import { lazy, Suspense, useEffect } from 'react';
 import Button from './primitives/Button.jsx';
+import ScrollCue from './home/ScrollCue.jsx';
 import { PARCH, FS, SP, sans, serif_, FOOTER_INSET, HEADER_H, BOTTOM_NAV_H } from './theme.js';
 import { trackLandingView } from '../lib/landingFunnelAnalytics.js';
 import { tl } from '../copy/landing.js';
@@ -119,7 +120,7 @@ export default function HomeLanding({ isMobile, signedIn, onNavigate, onSignIn }
           display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
           textAlign: 'center',
           paddingTop: `calc(${isMobile ? SP.xxl * 2 : 72}px + ${HEADER_H})`, paddingRight: `${isMobile ? SP.lg : 24}px`,
-          paddingBottom: isMobile ? `calc(${SP.xxl}px + ${BOTTOM_NAV_H})` : '48px', paddingLeft: `${isMobile ? SP.lg : 24}px`,
+          paddingBottom: isMobile ? `calc(${SP.xxl}px + ${BOTTOM_NAV_H})` : '84px', paddingLeft: `${isMobile ? SP.lg : 24}px`,
         }}
       >
         <div style={{ maxWidth: 880, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
@@ -155,8 +156,9 @@ export default function HomeLanding({ isMobile, signedIn, onNavigate, onSignIn }
             </div>
           )}
         </div>
-        {/* The cue to scroll ("Follow the road") is gone: a page leaves out a cue to scroll (T-49 point 5;
-            the strict pass, ruled line 6). */}
+        {/* "Scroll down to see Forge", at the foot of the picture, in the hero's own bottom room, so it covers nothing. Not on a
+            phone, whose page ends here. */}
+        {!isMobile && <ScrollCue light to="forge" />}
       </section>
 
       {/* ══ Everything below the fold — one lazy chunk, and NOT MOUNTED ON A PHONE ══
