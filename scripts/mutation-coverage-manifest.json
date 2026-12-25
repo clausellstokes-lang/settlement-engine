@@ -645,6 +645,14 @@
     "tests/design/roadmapGrammar.test.jsx": { "kind": "mutation", "label": "site-page-about each state of the Roadmap stands under the grammar rule" },
     "tests/copy/wordsBuildC.pins.test.js": { "kind": "mutation", "label": "words-build-c/RULED-7 S6 the reactivation refusal says Try again" },
     "tests/copy/livingWorldClaim.test.js": { "kind": "mutation", "label": "site-defects-c/P10 Pricing sells the living realm as the code runs it" },
+    "tests/data/contraryTraits.test.js": {
+      "kind": "rationale",
+      "rationale": "TRAIT CHOICES (2026-12-25): the list of the traits that do not go together (data/people/contraryTraits.js) against the forge's own two pools. Proved by hand: a word misspelt in the list and the pairs read one way alone each red this file."
+    },
+    "tests/data/traitWords.test.js": {
+      "kind": "rationale",
+      "rationale": "TRAIT CHOICES (2026-12-25): a trait's line read by its words (data/people/traitWords.js), and every rule that looks a trait up. Proved by hand: a line never split reds the whole file, and one reader (corruption.js) that takes the line whole reds the arm that names every reader."
+    },
     "tests/data/w2FixDataArrival.test.js": {
       "kind": "rationale",
       "rationale": "THE COLD LIST'S LINES (W2-FIX-DATA, 2026-11-13; the REVIEW-W2B cold list). Its catching power is EXECUTED in the test body: every member asserts BOTH cases of a line through the real draw site or door with the real fact readers, the town that makes it false (the line must not print) and the town where it is true (the line must still print), so a declaration dropped or a twin mis-keyed reds the one, and a declaration that refuses everywhere reds the other; every reworded line is asserted present before its old wording is asserted absent. Each member was RED at the commit before its cure and green at it (the commit bodies name them)."

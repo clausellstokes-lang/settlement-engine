@@ -242,9 +242,7 @@ function rulerTraits(ruler) {
   else if (Array.isArray(personality)) traits = personality.filter((value) => typeof value === 'string').map(String);
   else {
     const p = asObject(personality);
-    traits = [p.dominant, p.flaw, p.modifier]
-      .filter((value) => typeof value === 'string')
-      .map(String);
+    traits = [p.dominant, p.flaw, p.modifier].flatMap(traitWords);
   }
   traits.push(...acquiredTraitDescriptors(
     /** @type {Parameters<typeof acquiredTraitDescriptors>[0]} */ (ruler),
@@ -253,7 +251,7 @@ function rulerTraits(ruler) {
     /** @type {Parameters<typeof npcFacetOf>[0]} */ (ruler),
     'temperament',
   );
-  if (declared && !traits.some((trait) => trait.toLowerCase() === declared.toLowerCase())) traits.push(declared);
+  for (const word of traitWords(declared)) if (word && !traits.some((trait) => trait.toLowerCase() === word)) traits.push(word);
   return traits;
 }
 
@@ -810,3 +808,4 @@ export function readWarSeatBooks({
     } : {}),
   };
 }
+import { traitWords } from '../../data/people/traitWords.js'; // TRAIT CHOICES: a line may hold several words; at the end of the file, so no cited line moves

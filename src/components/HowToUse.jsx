@@ -273,7 +273,7 @@ function ChangeSettlement() {
         <SubHead id="change-an-npc">Change an NPC or a name</SubHead>
         <ol className="guide-steps">
           <Step>On <Q>NPCs</Q>, press the quill beside the NPC.</Step>
-          <Step>Write over a line, or press one of the <Q>Suggestions</Q> under it. The die beside that heading brings others.</Step>
+          <Step>Write over a line, or press one of the <Q>Suggestions</Q> under it. The die beside that heading brings others. You can choose several for <Q>Temperament</Q> and <Q>Flaw</Q>.</Step>
           <Step>Press <Q>Save</Q>.</Step>
         </ol>
         <p>To delete an NPC, go to <Q>Delete</Q> at the foot of their page, press <Q>Yes</Q>, then <Q>Save</Q>. When a ruler goes, <Q>What changes</Q> names who takes the seat.</p>
