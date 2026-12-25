@@ -34,7 +34,8 @@
  *   4. holds the history: a stored line of the history that names a removed good is listed, not rewritten;
  *   5. keeps the way back beside the settings (`_config.goodsWas`, firstPlace.js): changed back to the goods it had before
  *      the first of these changes, with no other change in between, the settlement is as it was, letter for letter. The
- *      lines that left are remembered there too, for the way back after another change (`went`).
+ *      lines that left are remembered there too, for the way back after another change (`went`). One of several put back, again with no other change in
+ *      between, gives the settlement with only the others off: it is worked from the first settlement anew (`othersStillOff`).
  * Things in the delta: `export` and `import`, each by its label, so one label in both lists is two things.
  *
  * LEFT (codes; thing first), one line at most for an added good: `folded_under` where the working's list holds a label of
@@ -233,15 +234,32 @@ function withoutNewLines(name, before, after, went) {
   return sameJson(kept, stood) ? null : kept;
 }
 
+/**
+ * The goods that are still off once a change took an earlier one back, as changes from the first settlement; null where the change takes none back, or where
+ * goods were put on the lists besides.
+ * @param {Rec} was the settings before it @param {Rec} now after it @param {Rec} memory @returns {Array<{ kind: string, label: string }> | null}
+ */
+function othersStillOff(was, now, memory) {
+  if (!memory.goods) return null;
+  const [before, after, first] = [rec(was[GOODS]), rec(now[GOODS]), rec(memory.goods)];
+  const count = (/** @type {Rec} */ g) => ['exports', 'imports', 'transit', 'removed'].reduce((sum, list) => sum + labels(g[list]).length, 0);
+  if (count(after) >= count(before) || ['exports', 'imports', 'transit'].some((list) => !sameJson(labels(after[list]), labels(first[list])))) return null;
+  const [off, stood] = [labels(after.removed), new Set(labels(first.removed).map(low))];
+  if (labels(first.removed).some((l) => !off.some((x) => low(x) === low(l)))) return null;
+  const sold = new Set(labels(after.removedExports).map(low));
+  return off.filter((l) => !stood.has(low(l))).map((l) => ({ kind: sold.has(low(l)) ? 'remove-export' : 'remove-import', label: l }));
+}
+
 /** @param {unknown} v @param {string} key a lowercase label */
 const namesIt = (v, key) => low(JSON.stringify(v ?? '')).includes(key);
 
 /**
  * @param {GoodsSpec} spec @param {Rec} settlement @param {Rec} change
  * @param {Rec} [saved] the record as it was saved, the unity of the powers' people included
- * @returns {{ ok: true, settlement: Rec, delta: DeltaLine[], left: LeftLine[], asItWas?: boolean } | { ok: false, code: string }}
+ * @param {boolean} [byItself] the change is worked on the record as it stands
+ * @returns {{ ok: true, settlement: Rec, delta: DeltaLine[], left: LeftLine[], asItWas?: boolean } | { ok: false, code: string } | import('./door.js').WorkedAnew}
  */
-function applyGood(spec, settlement, change, saved = settlement) {
+function applyGood(spec, settlement, change, saved = settlement, byItself = false) {
   const typed = typeof change.label === 'string' ? change.label.trim() : '';
   if (!typed || typed.length > LABEL_MAX) return { ok: false, code: 'bad_good' };
   // an add that puts back a good the settings' removals hold takes the words the simulator gave it
@@ -267,6 +285,13 @@ function applyGood(spec, settlement, change, saved = settlement) {
     if (memory.went0) asItWas._config = { ...rec(asItWas._config), [GOODS_WAS]: { went: memory.went0 } };
     const delta = linesBetween(saved, asItWas, (part) => (SETTINGS_HOMES.includes(part) ? 'maker_good' : cause));
     return { ok: true, settlement: asItWas, delta, left: leftAfter(spec, asItWas, label), asItWas: true };
+  }
+  const others = byItself ? null : othersStillOff(rec(settlement._config), rec(changed._config), memory);
+  const from = others && asAtFirst(saved, GOODS_WAS);
+  if (others && from) {
+    if (memory.went0) from._config = { ...rec(from._config), [GOODS_WAS]: { went: memory.went0 } };
+    const told = (/** @type {Rec} */ after) => ({ delta: linesBetween(saved, after, (part) => (SETTINGS_HOMES.includes(part) ? 'maker_good' : cause)), left: leftAfter(spec, after, label) });
+    return { ok: true, anew: { from, changes: others, told, otherwise: () => /** @type {import('./door.js').KindResult} */ (applyGood(spec, settlement, change, saved, true)) } };
   }
   const holdSeat = heldSeatOf(settlement); // a good never moves the seat
   // a removal and a good put back move the record's own two lists; a new good joins the working's

@@ -1,7 +1,7 @@
 /**
  * conflictPeopleServed.test.js: WHO A READER'S PAGE NAMES FOR EACH POWER IN A CONFLICT (domain/people/pointPeople.js ::
  * readerPointPeopleOf), over generated settlements as a reader is served them: at rest, with the ties the maker may show shown, with a
- * point person's card closed, and with the tie between the two closed. HELD: the pair a reader's page names is the maker's own pair or
+ * point person's card closed, with the tie between the two closed, and with a leader ousted. HELD: the pair a reader's page names is the maker's own pair or
  * nobody, never another; it is read from the served record alone; and nobody is named whose card, place or tie that record does not hold.
  */
 import { beforeAll, describe, expect, test } from 'vitest';
@@ -12,6 +12,8 @@ import { isHideableTie, projectShareVeil, writeShareVeil } from '../../src/domai
 import { cardPartAddress } from '../../src/domain/editKit/partFields.js';
 import { oddsOfTie, pointPeopleOf, readerPointPeopleOf } from '../../src/domain/people/pointPeople.js';
 import { pointLineOf, pointLineWords } from '../../src/domain/display/pointPeopleLine.js';
+import { ALLEGIANCE_VECTORS } from '../../src/domain/people/allegiance.js';
+import { mutateSettlement } from '../../src/domain/events/mutate.js';
 
 const SIZES = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
 /** @type {any[]} */ const TOWNS = [];
@@ -83,9 +85,8 @@ describe('a reader is served the maker\'s own pair or nobody', () => {
     }
     expect(closed).toBeGreaterThan(5);
   });
-  test('the tie between the two closed: they are named only while the served record itself still holds a tie at odds between them', () => {
+  test('the tie between the two closed: a reader\'s page names them only by a tie the reader\'s face holds', () => {
     let closed = 0;
-    let gone = 0;
     for (const s of TOWNS) {
       const rest = wire(playersRecordAtRest(s));
       for (const c of rest.conflicts || []) {
@@ -96,18 +97,44 @@ describe('a reader is served the maker\'s own pair or nobody', () => {
         const where = `${s.name}: the tie of ${theirs.people.join(' and ')} closed`;
         held(s, served, where);
         const again = (served.conflicts || []).find((/** @type {any} */ x) => x.issue === c.issue && String(x.parties) === String(c.parties));
-        // a closed tie is served without its words, or not at all: only a row the served record holds can set the two at odds on a reader's page
+        // only a tie the reader's face holds can set the two at odds on a reader's page
         const still = served.relationships.some((/** @type {any} */ t) => oddsOfTie(t) && [t.from, t.to].sort().join() === [...theirs.people].sort().join());
         if (again) expect(readerPointPeopleOf(served, again).standing === null, where).toBe(!still);
-        if (!still) gone += 1;
-        // and with the row itself taken out of what is served, as the hosted page is served it, nobody is named
+        // and with no tie between the two on the reader's face, nobody is named
         const without = { ...served, relationships: served.relationships.filter((/** @type {any} */ t) => [t.from, t.to].sort().join() !== [...theirs.people].sort().join()) };
         if (again) expect(readerPointPeopleOf(without, again).standing, where).toBe(null);
         closed += 1;
       }
     }
     expect(closed).toBeGreaterThan(5);
-    expect(gone).toBeGreaterThanOrEqual(0);
+  });
+  test('a leader ousted: neither the maker\'s page nor the reader\'s names them, and the reader\'s page names the maker\'s own pair or nobody', () => {
+    let ousted = 0;
+    for (const s of TOWNS) {
+      const rest = wire(playersRecordAtRest(s));
+      const house = s.institutions?.[0]?.name;
+      for (const c of rest.conflicts || []) {
+        const theirs = readerPointPeopleOf(rest, c);
+        if (!theirs.standing || !house) continue;
+        // the leader answers to an institution in secret, and an event closes it: they are ousted (events/mutateEntities.js)
+        const own = structuredClone(s);
+        const leader = own.npcs.find((/** @type {any} */ n) => n.id === theirs.people[0]);
+        leader.allegiance = { house, vector: ALLEGIANCE_VECTORS[0] };
+        const next = mutateSettlement({ settlement: own, event: { id: 'e-ousted', type: 'REMOVE_INSTITUTION', targetId: house }, now: '2026-01-01T00:00:00.000Z' });
+        const after = next.npcs.find((/** @type {any} */ n) => n.id === leader.id);
+        if (after?.ousted !== true) continue;
+        ousted += 1;
+        const where = `${s.name}: ${leader.name} ousted`;
+        const served = wire(playersRecordAtRest(next));
+        held(next, served, where);
+        for (const x of next.conflicts) expect(pointPeopleOf(next, x).people, where).not.toContain(leader.id);
+        for (const x of served.conflicts || []) {
+          expect(readerPointPeopleOf(served, x).people, where).not.toContain(leader.id);
+          expect(pointLineWords(pointLineOf(served, x, { reader: true })), where).not.toContain(leader.name);
+        }
+      }
+    }
+    expect(ousted).toBeGreaterThan(5);
   });
   test('the first in rank alone is never a reader\'s line', () => {
     for (const s of TOWNS) {

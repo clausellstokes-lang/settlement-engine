@@ -11,8 +11,9 @@ import { classifyService } from '../generators/services/serviceClassifier.js';
 // so a toggle keyed by that menu never reached the generator.
 import { resolveServiceCatalogKey } from '../generators/services/institutionServices.js';
 import { serviceLabel } from '../domain/display/servicesDisplay.js';
+import { useSearchIdeas } from '../hooks/useSearchIdeas.js';
 import { useFoldState } from './generate/foldState.js';
-import { wordsOf, everyWord } from './generate/searchWords.js';
+import { RELATED_WORD, bestFirst, menusFound, servicesFound } from './generate/searchWords.js';
 // A house's head on the sheet (SITE-PAGE CREATE P, unit 3): the shared group head (SITE-PAGE CREATE U, (e3), moved out
 // unchanged so Institutions' categories draw by it too).
 import { GROUP_HEAD } from './generate/groupHead.js';
@@ -70,15 +71,14 @@ export function instServiceMapOf(currentCatalog) {
 // SITE-PAGE CREATE R, cures (f) and (j): a house matches when every word of the text is found, in any order, in its key or
 // in a service's name or description (searchWords.js); the names and lines as kept and as printed (row 320).
 export function servicesMatching(instServiceMap, search) {
-  const words = wordsOf(search);
-  return (
-    search
-    ? Object.fromEntries(Object.entries(instServiceMap).filter(([key, {catalogNames, services}]) =>
-        everyWord(words, [key, ...catalogNames.map(houseNamePrinted), ...Object.entries(services).flatMap(([n,d]) => [n, serviceNamePrinted(n), d.desc, linePrinted(d.desc)])])
-      ))
-    : instServiceMap
-  );
+  return search ? menusOf(instServiceMap, menusFound(instServiceMap, search).matches) : instServiceMap;
 }
+// The few houses that only belong to what was typed (SEARCH IDEAS): drawn after the matches under "Related", never counted, never pressed
+// by the bulk buttons.
+export function servicesRelated(instServiceMap, search) {
+  return search ? menusOf(instServiceMap, menusFound(instServiceMap, search).related) : {};
+}
+const menusOf = (instServiceMap, found) => Object.fromEntries(bestFirst(Object.entries(instServiceMap).filter(([key]) => found.has(key)), found, ([key]) => key));
 
 // A service's state as the panel reads it (the panel's getToggle, moved out unchanged for cure (c)).
 export function serviceToggleOf(servicesToggles, catalogName, svcKey, svcName, def) {
@@ -89,8 +89,8 @@ export function serviceToggleOf(servicesToggles, catalogName, svcKey, svcName, d
 }
 
 // The houses the panel shows for a text and its filter (the panel's `filtered`, moved out unchanged for cure (c)).
-export function servicesShown(instServiceMap, search, filterMode, servicesToggles) {
-  return Object.fromEntries(Object.entries(servicesMatching(instServiceMap, search)).filter(([svcKey, {catalogNames, services}]) => {
+export function servicesShown(instServiceMap, search, filterMode, servicesToggles, of = servicesMatching) {
+  return Object.fromEntries(Object.entries(of(instServiceMap, search)).filter(([svcKey, {catalogNames, services}]) => {
     if (filterMode === 'all') return true;
     const catName = catalogNames[0] || svcKey;
     const svcEntries = Object.entries(services);
@@ -109,6 +109,14 @@ export function useServicesMatchCount(query, filterMode = 'all') {
   return Object.keys(servicesShown(instServiceMap, query, filterMode, servicesToggles)).length;
 }
 
+// Whether the fold holds a related house for a text (its line and its opening while no house matches).
+export function useServicesRelatedCount(query, filterMode = 'all') {
+  const currentCatalog = useStore(selectCurrentCatalog);
+  const servicesToggles = useStore(s => s.servicesToggles);
+  const instServiceMap = useMemo(() => instServiceMapOf(currentCatalog), [currentCatalog]);
+  return Object.keys(servicesShown(instServiceMap, query, filterMode, servicesToggles, servicesRelated)).length;
+}
+
 export default function ServicesTogglePanel({ query = '' } = {}) {
   const tier = useStore(selectTierForGrid);
   const currentCatalog = useStore(selectCurrentCatalog);
@@ -119,6 +127,7 @@ export default function ServicesTogglePanel({ query = '' } = {}) {
   const [expanded, setExpanded] = useFoldState('expanded', {});
   // The text is the section's one search (SITE-PAGE CREATE M, commit 2b), read in place of a box of the panel's own.
   const search = query;
+  const ideas = useSearchIdeas(!!search); // SEARCH IDEAS: asked anew once the table of themes is there
   const [filterMode, setFilterMode] = useFoldState('filterMode', 'all');
   // SITE-PAGE CREATE O, commit 4: while a text stands every house drawn holds a match and stands open, unless a person's
   // hand (a press, Expand All, Collapse All) shut it while the text stands; those choices live here, apart from
@@ -126,14 +135,14 @@ export default function ServicesTogglePanel({ query = '' } = {}) {
   const [handOpen, setHandOpen] = useState({});
   const [searching, setSearching] = useState(!!search);
   if (searching !== !!search) { setSearching(!!search); setHandOpen({}); }
-  const handAll = (open) => setHandOpen((h) => ({ ...h, ...Object.fromEntries(Object.keys(filtered).map((k) => [k, open])) }));
+  const handAll = (open) => setHandOpen((h) => ({ ...h, ...Object.fromEntries([...Object.keys(filtered), ...Object.keys(related)].map((k) => [k, open])) }));
 
   const instServiceMap = useMemo(() => instServiceMapOf(currentCatalog), [currentCatalog]);
   // SITE-PAGE CREATE P (the chair's E-16 point 3): every key's echo comes first. The houses drawn follow the text at
   // once, shut; the text OPENS them a render later, by React's deferred value (an empty text when the panel mounts),
   // and only a house the settled text also matches: a text the field no longer holds opens nothing.
   const settled = useDeferredValue(search, '');
-  const openedBy = useMemo(() => new Set(settled ? Object.keys(servicesMatching(instServiceMap, settled)) : []), [instServiceMap, settled]);
+  const openedBy = useMemo(() => new Set(settled ? [servicesMatching, servicesRelated].flatMap((of) => Object.keys(of(instServiceMap, settled))) : []), [instServiceMap, settled, ideas]);
 
   const toggleKey = (instName, svcName) => `${instName}_service_${svcName}`;
 
@@ -202,6 +211,10 @@ export default function ServicesTogglePanel({ query = '' } = {}) {
   }, [instServiceMap, servicesToggles]);
 
   const filtered = servicesShown(instServiceMap, search, filterMode, servicesToggles);
+  const related = servicesShown(instServiceMap, search, filterMode, servicesToggles, servicesRelated);
+  // At rest the houses A to Z; under a text the best match first, then those that are only related.
+  const rows = search ? [...Object.entries(filtered), ...Object.entries(related)] : orderByName(Object.entries(filtered), ([key, { catalogNames }]) => houseNamePrinted(catalogNames[0] || key));
+  const firstRelated = Object.keys(related)[0];
 
   if (Object.keys(instServiceMap).length === 0) {
     return (
@@ -230,23 +243,26 @@ export default function ServicesTogglePanel({ query = '' } = {}) {
 
       {/* Institution groups */}
       <div>
-        {Object.keys(filtered).length === 0
+        {rows.length === 0
           ? <div className="cr-goods-none">No services match.</div>
-          : orderByName(Object.entries(filtered), ([key, { catalogNames }]) => houseNamePrinted(catalogNames[0] || key)).map(([svcKey, {catalogNames, services}]) => {
+          : rows.map(([svcKey, {catalogNames, services}]) => {
               // SITE-PAGE CREATE S, cure (d): a house drawn under a text holds a match, so one that stood open stays open
               // through the key, from the key's own frame; a shut one opens a render later (openedBy), as before.
               const isOpen = search ? (handOpen[svcKey] ?? (openedBy.has(svcKey) || !!expanded[svcKey])) : !!expanded[svcKey];
               const catName = catalogNames[0] || svcKey;
               // by the kind each row prints, the kinds A to Z, the services of a kind A to Z
-              const svcEntries = orderByGroup(Object.entries(services), {
+              const byKind = orderByGroup(Object.entries(services), {
                 nameOf: ([n]) => serviceNamePrinted(n),
                 groupOf: ([n]) => serviceLabel(classifyService(n, svcKey)),
               }).flatMap((g) => g.members);
+              // under a text, the services it finds first, the best of them at the head
+              const svcEntries = search ? bestFirst(byKind, servicesFound(svcKey, services, search), ([n]) => n) : byKind;
               const forcedCount = svcEntries.filter(([n,d]) => getToggle(catName,svcKey,n,d).force).length;
               const allowedCount = svcEntries.filter(([n,d]) => { const t=getToggle(catName,svcKey,n,d); return t.allow&&!t.force; }).length;
 
               return (
-                <div key={svcKey}>
+                <div key={svcKey} data-related={svcKey in related ? '' : undefined}>
+                  {svcKey === firstRelated && <p className="sg-label">{RELATED_WORD}</p>}
                   {/* On the sheet (SITE-PAGE CREATE P, unit 3): a house's head is a line under a hairline, as Trade's
                       lists' heads (the shared Button, drawn by the style it is handed, as the strip's chips are); open
                       or shut told by its mark and aria-expanded, never by a ground. */}

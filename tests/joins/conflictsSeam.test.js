@@ -17,7 +17,10 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import { extractFullContext } from '../../src/generators/aiLayer.js';
 import { extractSettlementContext } from '../../src/components/new/dailyLifeLogic.js';
 import { generateConflicts } from '../../src/generators/powerGenerator.js';
-import { gravityOf } from '../../src/generators/power/conflicts.js';
+import { GUARD_TALLY_HOOK, GUARD_TALLY_HOOK_ROTA_TWIN, UNPAID_GUARD_HOOK, UNPAID_GUARD_HOOK_PAID_TWIN, UNPAID_GUARD_HOOK_ROTA_TWIN, buildConflictPlotHooks, gravityOf } from '../../src/generators/power/conflicts.js';
+import { guardPayOf } from '../../src/domain/facts/guardPay.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { createPRNG } from '../../src/kernel/prng.js';
 import { clearActiveRng, setActiveRng } from '../../src/kernel/rngContext.js';
 
@@ -136,7 +139,8 @@ describe('GS-2: one faction set, the power factions', () => {
     let seen = 0;
     const ungrounded = [];
     // read here without the code under test: the side is the power a person leads, else the power their institution gives most to
-    const TENSE = ['gov_mil_friction', 'mutual_leverage', 'secret_between', 'econ_crim_exploitation', 'gov_econ_dependence', 'old_debt', 'money_on_account', 'family_complication'];
+    // set to the chair's ruling of 2026-12-25: an old debt and money on account are no strain
+    const TENSE = ['gov_mil_friction', 'mutual_leverage', 'secret_between', 'econ_crim_exploitation', 'gov_econ_dependence', 'family_complication'];
     const atOdds = (r) => r.covert !== true && (['rival', 'enemy'].includes(r.type) || TENSE.includes(r.archetypeKey));
     const sideOf = (n, a, b) => {
       const ms = (n?.memberships || []).filter((m) => m && typeof m.power === 'string');
@@ -213,21 +217,27 @@ describe('GS-2: generateConflicts pairs power factions across people at odds', (
     expect(both[1].desc).toContain('are in moderate conflict over');
   });
 
-  test('the gravity: the leaders high, the first three moderate, a minor figure low; one step up for enemies or a second pair', () => {
-    const pair = (ranks, standing, count = 1) => gravityOf({ ties: 1, count, best: { ranks, standing } });
+  // SET TO THE CHAIR'S RULING of 2026-12-25: the tie speaks both ways (enemies a step up, a tense tie a step down) and nothing is counted
+  test('the gravity: by the places of the two at odds, enemies one step up, a tense tie one step down, held between low and high', () => {
+    const pair = (ranks, standing) => gravityOf({ ties: 1, best: { ranks, standing } });
+    // two who lead their powers
+    expect(pair([1, 1], 'enemies')).toBe('high');
     expect(pair([1, 1], 'rivals')).toBe('high');
-    expect(pair([1, 1], 'enemies', 3)).toBe('high');
-    expect(pair([1, 3], 'rivals')).toBe('moderate');
-    expect(pair([2, 3], 'tense')).toBe('moderate');
+    expect(pair([1, 1], 'tense')).toBe('moderate');
+    // both among the first three
     expect(pair([2, 3], 'enemies')).toBe('high');
-    expect(pair([2, 3], 'tense', 2)).toBe('high');
+    expect(pair([1, 3], 'rivals')).toBe('moderate');
+    expect(pair([2, 3], 'tense')).toBe('low');
+    // a minor figure on a side
+    expect(pair([4, 2], 'enemies')).toBe('moderate');
     expect(pair([1, 4], 'rivals')).toBe('low');
     expect(pair([4, 4], 'tense')).toBe('low');
-    expect(pair([4, 2], 'enemies')).toBe('moderate');
-    expect(pair([4, 4], 'rivals', 2)).toBe('moderate');
+    // nothing is counted: a second pair at odds, or many ties, move no step
+    expect(gravityOf({ ties: 9, count: 5, best: { ranks: [2, 3], standing: 'tense' } })).toBe('low');
+    expect(gravityOf({ ties: 9, count: 5, best: { ranks: [4, 4], standing: 'rivals' } })).toBe('low');
     // a pair of powers that a rival or enemy tie crosses by its people's homes while nobody stands at odds by their places: as before
-    expect(gravityOf({ ties: 1, count: 0, best: null })).toBe('moderate');
-    expect(gravityOf({ ties: 2, count: 0, best: null })).toBe('high');
+    expect(gravityOf({ ties: 1, best: null })).toBe('moderate');
+    expect(gravityOf({ ties: 2, best: null })).toBe('high');
     // a minor figure in a made conflict: the sentence says low
     const low = ['gs2-low', 'gs2-low-1', 'gs2-low-2'].map((seed) => seeded(seed, () => generateConflicts(groups(), [{ from: 'n', to: 'a', type: 'rival' }], {}, [], cast)))[0];
     expect(low.map((c) => [c.parties.join(' / '), c.intensity])).toEqual([['Town Council / Military/Guard', 'low']]);
@@ -243,4 +253,32 @@ describe('GS-2: generateConflicts pairs power factions across people at odds', (
     // liveness: the real crossing still pairs
     expect(conflicts.map((c) => c.parties.join(' / '))).toEqual(['Merchant Guilds / Military/Guard']);
   });
+});
+
+// THE CHAIR'S POINT 11 of 2026-12-25: where nobody is paid for the watch (the village's own rota), the quarrel over the guard's cost speaks of
+// no month's wages and no tally of costs; each of its two hooks has a twin there, in place
+describe('the quarrel over the guard\'s cost, where the watch is an unpaid rota', () => {
+  const hookOf = (line, pay) => buildConflictPlotHooks({ name: 'Military' }, { name: 'Merchants' }, { issue: 'The cost of keeping the guard', hooks: [line] }, { criminalEffective: 0 }, {}, null, pay)[0];
+  test('each hook of the row has its twin there; a guard short of pay keeps both lines, a guard paid in full its own twin', () => {
+    expect([UNPAID_GUARD_HOOK, GUARD_TALLY_HOOK].every((line) => /\S/.test(line))).toBe(true);
+    expect(hookOf(UNPAID_GUARD_HOOK, 'unpaid')).toBe(UNPAID_GUARD_HOOK_ROTA_TWIN);
+    expect(hookOf(GUARD_TALLY_HOOK, 'unpaid')).toBe(GUARD_TALLY_HOOK_ROTA_TWIN);
+    expect(new Set([UNPAID_GUARD_HOOK, GUARD_TALLY_HOOK, UNPAID_GUARD_HOOK_PAID_TWIN, UNPAID_GUARD_HOOK_ROTA_TWIN, GUARD_TALLY_HOOK_ROTA_TWIN]).size).toBe(5);
+    for (const pay of ['short', null]) expect([hookOf(UNPAID_GUARD_HOOK, pay), hookOf(GUARD_TALLY_HOOK, pay)]).toEqual([UNPAID_GUARD_HOOK, GUARD_TALLY_HOOK]);
+    expect([hookOf(UNPAID_GUARD_HOOK, 'full'), hookOf(GUARD_TALLY_HOOK, 'full')]).toEqual([UNPAID_GUARD_HOOK_PAID_TWIN, GUARD_TALLY_HOOK]);
+  });
+  test('a village whose only watch is the rota prints one of the two, never the wages line (r2r-village-11)', async () => {
+    await loadGenerationLawPayloads();
+    const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
+    const village = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...DIALS, settType: 'village' }), null, { seed: 'r2r-village-11', customContent: {} });
+    expect(guardPayOf(village), 'the premise: nobody is paid for the watch').toBe('unpaid');
+    const quarrels = [village.conflicts, village.powerStructure.conflicts].map((home) => home.filter((c) => c.issue === 'The cost of keeping the guard'));
+    expect(quarrels.map((home) => home.length), 'the premise: the quarrel stands in both homes').toEqual([1, 1]);
+    for (const [quarrel] of quarrels) {
+      expect(quarrel.plotHooks).toHaveLength(1);
+      expect([UNPAID_GUARD_HOOK_ROTA_TWIN, GUARD_TALLY_HOOK_ROTA_TWIN]).toContain(quarrel.plotHooks[0]);
+    }
+    const page = JSON.stringify(village);
+    for (const line of [UNPAID_GUARD_HOOK, GUARD_TALLY_HOOK]) expect(page.includes(line), line).toBe(false);
+  }, 120_000);
 });

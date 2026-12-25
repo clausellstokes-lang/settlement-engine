@@ -55,8 +55,7 @@ test('type, walk with the arrows, open with Enter, come Back, reload, empty with
   await page.keyboard.press('ArrowUp');
   await expect(field(page)).toBeFocused();
 
-  // The second one opens its own section, clear of the header.
-  await page.keyboard.press('ArrowDown');
+  // The first one opens its own section, clear of the header (since 2026-12-25 the section itself stands first, its page after it).
   await page.keyboard.press('ArrowDown');
   await page.keyboard.press('Enter');
   const section = page.locator('#terms-refunds');
@@ -126,7 +125,7 @@ test('nothing found says so in one sentence and offers Support; the Gallery take
   await expect(page.locator('[role="status"].sr-only').filter({ hasText: 'No results' })).toHaveCount(1);
   await page.getByRole('link', { name: 'Search the Gallery for “zzzzqq”' }).click();
   await expect(page.locator('#gallery-search')).toHaveValue('zzzzqq', { timeout: 60_000 });
-  expect(await address(page)).toBe('/gallery#q=zzzzqq');
+  await expect.poll(() => address(page)).toBe('/gallery'); // read once (2026-12-25)
   await page.goBack();
   await page.getByRole('link', { name: 'Ask Support' }).click();
   await expect.poll(() => address(page)).toBe('/feedback');
@@ -146,11 +145,81 @@ test('signed in, a reader finds their own two settlements by name, and nothing t
   const own = page.locator('section[aria-labelledby="sp-settlements"]');
   await expect(own.locator('.sp-name')).toHaveText(['Björnholt', 'Björnmere'], { timeout: 30_000 });
   await expect(own.locator('.sp-where').first()).toHaveText('Library');
-  await field(page).fill('Quillfeather');
+  await field(page).fill('Zenobia');
   await expect(page.locator('.sp-none')).toBeVisible();
+  await field(page).fill('Quillfeather'); // two words the site knows, a quill and a feather: they may find a scribe, and no settlement of the reader's
+  await expect(own).toHaveCount(0);
   await field(page).fill('bjornm');
   await page.keyboard.press('Enter');
   await expect.poll(() => address(page)).toBe('/settlements/own-2');
+});
+
+test('the field is ready on every arrival: Back from a result, and "Search" pressed again; "Show all" hands the focus on', async ({ page }) => {
+  await open(page, '/search#q=magic');
+  const group = page.locator('section[aria-labelledby="sp-compendium"]');
+  const all = group.getByRole('button', { name: /^Show all \d+/ });
+  await all.click();
+  await expect(group.locator('.sp-place').nth(5)).toBeFocused();
+  await group.locator('.sp-place').first().click();
+  await expect(field(page)).toHaveCount(0, { timeout: 60_000 });
+  await page.waitForTimeout(500);
+  await page.goBack();
+  await expect(field(page)).toBeFocused({ timeout: 60_000 });
+  const again = page.getByRole('navigation', { name: 'Footer' }).getByRole('link', { name: 'Search', exact: true });
+  await again.click();
+  await expect(field(page)).toBeFocused();
+  await expect(field(page)).toHaveValue('');
+  await again.click(); // the address does not move this time
+  await expect(field(page)).toBeFocused();
+  await expect(field(page)).toHaveAttribute('maxlength', '100');
+});
+
+test('the words handed to the Gallery are read once: a reload brings none back', async ({ page }) => {
+  await page.goto('/gallery#q=mossy');
+  await expect(page.locator('#gallery-search')).toHaveValue('mossy', { timeout: 60_000 });
+  await expect.poll(() => address(page)).toBe('/gallery');
+  await page.reload();
+  await expect(page.locator('#gallery-search')).toHaveValue('', { timeout: 60_000 });
+});
+
+test('a part of the Account is kept through the sign-in', async ({ page }) => {
+  await page.goto('/account?section=security');
+  await expect.poll(() => address(page), { timeout: 60_000 }).toContain(`next=${encodeURIComponent('/account?section=security')}`);
+});
+
+test('on a phone the field is ready on arrival, and a step back opens no keyboard', async ({ browser, baseURL }) => {
+  const phone = await browser.newContext({ baseURL, viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  const page = await phone.newPage();
+  await open(page, '/search#q=refund');
+  await expect(field(page)).toBeFocused({ timeout: 60_000 });
+  await names(page).getByText('Refunds and cancellation').tap();
+  await expect(field(page)).toHaveCount(0, { timeout: 60_000 });
+  await page.goBack();
+  await expect(field(page)).toHaveValue('refund', { timeout: 60_000 });
+  await page.waitForTimeout(600);
+  await expect(field(page)).not.toBeFocused();
+  await phone.close();
+});
+
+test('a sample settlement is found and its row visits it, by a press or by Enter; Back returns to the words', async ({ page }) => {
+  await open(page);
+  await field(page).fill('Cnocby');
+  const row = page.locator('button.sp-place').first();
+  await expect(row).toContainText('Visit Cnocby', { timeout: 30_000 });
+  await expect(row).toContainText('Forge');
+  await page.keyboard.press('ArrowDown');
+  await expect(row).toBeFocused();
+  await page.keyboard.press('ArrowUp');
+  await expect(field(page)).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect.poll(() => address(page), { timeout: 60_000 }).toBe('/forge');
+  await expect(page.getByRole('heading', { name: /Cnocby/ }).first()).toBeVisible({ timeout: 60_000 });
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  // SET TO THE NEW TRUTH 2026-12-25 (LEAVING CREATE): Back goes one screen at a time, from the settlement to the forge page and then to where the reader came from
+  await page.goBack();
+  await expect(page.getByRole('heading', { name: 'Sample settlements' })).toBeVisible({ timeout: 60_000 });
+  await page.goBack();
+  await expect(field(page)).toHaveValue('Cnocby', { timeout: 60_000 });
 });
 
 test('on a phone it is the same page, with room for a finger and nothing past its edge', async ({ page }) => {

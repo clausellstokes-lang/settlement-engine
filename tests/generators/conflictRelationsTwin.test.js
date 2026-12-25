@@ -31,16 +31,20 @@ const REFUSED = /** @type {Array<[string, string, string]>} */ ([
   // RE-PICKED BY THE PREMISE 2026-12-25 (the owner's word: a conflict stems from people at odds, the higher ranked first; the pairs of powers that
   // become a conflict are chosen by their people's places): each row is the lowest of its family of 200 whose conflicts hold the seat and the
   // Military at HIGH beside a symbiotic or dependent row that names the quarrel (were metropolis-0, metropolis-24 and metropolis-4, red before this)
-  ['r2s-monster_pressure-metropolis-57', 'Grand Merchant Senate', 'Military'], // RE-PICKED BY THE PREMISE 2026-12-22 (was metropolis-0), as the two below
+  // RE-PICKED BY THE PREMISE 2026-12-25, a second time (the chair's ruling on the gravity: enemies a step up, a tense tie a step down, nothing
+  // counted): HIGH between the seat and the Military is rarer. Each row is the lowest of its family whose conflicts hold the two at HIGH beside
+  // such a row: no monster_pressure metropolis of 900 does, so that row is the lowest city of 500 of the same crisis (was metropolis-57); the
+  // insurgency row is the lowest metropolis of 900 (was 183); the religious_conversion row the lowest of 200 (was 15)
+  ['r2s-monster_pressure-city-155', 'Arcane Council', 'Military'], // RE-PICKED BY THE PREMISE 2026-12-22 (was metropolis-0), as the two below
   // RE-PICKED BY THE PREMISE (births (d) re-deal, 2026-12-21, the chair's ruling D): a town born now names its military power
   // "Military", and the births re-deal the quarrels; each row below is the lowest of its family of 200 whose conflicts hold the
   // seat and the Military at HIGH beside a symbiotic or dependent row (was r2s-insurgency-metropolis-3, Ducal Governorship ~
   // Military/Guard, and r2s-religious_conversion-metropolis-4, Grand Guild Consortium ~ Military/Guard)
-  ['r2s-insurgency-metropolis-183', 'Grand Merchant Oligarchy', 'Military'],
+  ['r2s-insurgency-metropolis-488', 'City-State Council', 'Military'],
   // RE-PICKED BY THE PREMISE (the flip, 2026-11-23, CLOSE-5 F-SEAT): r2s-religious_conversion-metropolis-1's Grand Merchant
   // Oligarchy ~ Military/Guard row is drawn 'competitive' lit; metropolis-4 is the lowest of its family (of 200, lit) whose
   // conflicts hold the seat and the Military/Guard at HIGH beside a symbiotic or dependent row (the premise's own predicate)
-  ['r2s-religious_conversion-metropolis-15', 'Grand Council', 'Military'], // RE-PICKED BY THE PREMISE 2026-12-22 (was metropolis-13)
+  ['r2s-religious_conversion-metropolis-120', 'City-State Council', 'Military'], // RE-PICKED BY THE PREMISE 2026-12-22 (was metropolis-13)
 ]);
 /** @type {Record<string, any>} */
 const births = {};

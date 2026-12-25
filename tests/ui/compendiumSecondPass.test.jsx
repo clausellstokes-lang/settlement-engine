@@ -8,7 +8,7 @@ import { describe, it, expect, afterEach } from 'vitest';
 import { render, cleanup, fireEvent, within } from '@testing-library/react';
 import CompendiumPanel from '../../src/components/CompendiumPanel.jsx';
 import { distinctInstitutions, institutionAnchor, compendiumGlobalSearchIndex } from '../../src/components/compendium/institutionSearchEntries.js';
-import { matchCompendium } from '../../src/components/compendium/CompendiumGlobalSearch.jsx';
+import { matchCompendium } from '../../src/components/compendium/compendiumSearchList.js';
 import { institutionFacts } from '../../src/domain/compendium/institutionFacts.js';
 import { COMPENDIUM_DATA as CD } from '../../src/domain/compendium/generated/compendiumData.generated.js';
 import { viabilityVerdict } from '../../src/domain/display/viabilityVerdict.js';
@@ -39,12 +39,12 @@ describe('a search on the Institutions page', () => {
   const page = () => { const { container } = render(<CompendiumPanel standalone routeSection="institutions" />); return { c: container, type: (q) => fireEvent.change(container.querySelector('input.cx-search'), { target: { value: q } }) }; };
   it('says so whenever no row stands, and names the size where one is chosen (row 1301)', () => {
     const { c, type } = page();
-    type('reeve'); // found in what the page does not print
+    type('zzqx'); // 2026-12-25: "reeve" is another word for what the page prints now, and finds it
     expect(c.querySelectorAll('li[id^="inst-"]')).toHaveLength(0);
     expect(c.querySelector('p.sg-notice')?.textContent.trim()).toBe('No institution matches this search. Clear it to see the list.');
     expect(seen(c.querySelector('p.sg-notice'))).toBe(true);
     fireEvent.click(within(c.querySelector('.cx-filters')).getByRole('button', { name: 'Thorpe' }));
-    type('opera');
+    type('opera house');
     expect(c.querySelector('p.sg-notice')?.textContent.trim()).toBe('No institution of this size matches the search. Choose \u201cAll sizes\u201d to look further.');
     expect(seen(c.querySelector('p.sg-notice'))).toBe(true);
     expect(seen(c.querySelector('.cx-filters')), 'the sizes stand to be chosen').toBe(true);

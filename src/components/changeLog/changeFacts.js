@@ -5,7 +5,7 @@ import { CARD_KINDS } from '../../domain/display/galleryVeil.js';
 import { withHistoryShown } from '../../domain/display/historyShown.js'; import { withPeopleShown } from '../../domain/people/linesThatFit.js';
 import { printRecordOf } from '../../domain/display/printRecord.js';
 import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js';
-import { npcGoalShownOf } from '../../domain/display/npcInteriorityRead.js';
+import { npcGoalShownOf, npcOnImportsOf } from '../../domain/display/npcInteriorityRead.js';
 import { withStop } from '../../domain/display/townText.js';
 import { tradeMarkOf } from '../../domain/display/tradeListDisplay.js';
 import { tradePillWord } from '../../domain/display/tradePillWord.js';
@@ -123,7 +123,7 @@ const PERSON_LINES = Object.freeze([
   ['secret', W.secretHead, (_t, c) => withStop(typeof c.secret === 'string' ? c.secret : text(c.secret?.what))],
   ['presentation', W.dealing, (_t, c) => text(c.presentation?.behaviour)],
   ['hook', W.hook, (_t, c) => text(list(c.plotHooks)[0])],
-  ['constraint', W.constraint, (_t, c) => text(c.activeConstraint)],
+  ['constraint', W.constraint, (t, c) => text(npcOnImportsOf(t, c).activeConstraint)],
   ['tie', W.tie, (t, c) => { const told = personAttributeOptions(t, c.id, 'tie'); return text(told.ok && told.current ? personOf(t, told.current)?.name : ''); }],
 ]);
 
