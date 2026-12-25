@@ -21,6 +21,7 @@ import { ORIGIN_SIZE_LINES } from '../../../src/data/readyLines/origin.js';
 import { OTHER_POWER_LINES } from '../../../src/data/readyLines/powerOthers.js';
 import { QUARREL_KINDS } from '../../../src/data/readyLines/quarrels.js';
 import { curly } from '../../../src/domain/display/townText.js';
+import { churchLineShown } from '../../../src/domain/display/churchLinesElsewhere.js'; // the place's line is offered in this culture's words, as the page prints it (2026-12-25, slips-place)
 import { SMALL_PLACE_PRESSURES } from '../../../src/data/smallPlacePressures.js';
 import { standingToday } from '../../../src/generators/power/rosterText.js';
 import { recordBatteryFindings } from '../../../src/generators/recordBatteryFindings.js';
@@ -80,7 +81,7 @@ const KINDS = {
   'a power': (s) => cards('faction', s.powerStructure.factions, 9).map(([a, f]) => [a, ['desc'], f, (r) => {
     const place = standingToday(s.powerStructure, s.institutions, f.faction, s.npcs);
     const kind = kindOfPower(f, s.tier);
-    expect((kind ? POWER_DESCRIPTION_LINES[kind].map(shown) : linesOf(OTHER_POWER_LINES)).some((l) => r.words === (place ? `${l} ${shown(place)}` : l))).toBe(true);
+    expect((kind ? POWER_DESCRIPTION_LINES[kind].map(shown) : linesOf(OTHER_POWER_LINES)).some((l) => r.words === (place ? `${l} ${shown(churchLineShown(place, s))}` : l))).toBe(true);
     expect(f.desc.endsWith(place)).toBe(true);
   }]),
   'the recent conflict': same('part:power.conflict', ['recentConflict']),

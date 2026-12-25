@@ -21,7 +21,7 @@ import '../../styles/a11yLazy.css';
 import '../../styles/siteLate.css'; // the lazy pages' shell rules, loaded with their pages (CURES REDS 2)
 // Home's own outline (CURES LOOK 4, (h1)(a)): each cream scene's sheet dissolves along it (siteLate.css, its section).
 import '../../styles/wash/wash-home.css';
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react'; import { lazyAgain as lazy } from '../../lib/lazyAgain.js';
 import Button from '../primitives/Button.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
 import AvailableAtLaunchMark from '../pricing/AvailableAtLaunchMark.jsx';

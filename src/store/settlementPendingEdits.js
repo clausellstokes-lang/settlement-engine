@@ -29,6 +29,7 @@ import { resolveFactionForRename } from '../domain/factionRename.js';
 import { powerNameHeldBy, aiCopyOfState, powerNameHeldSentence } from '../domain/powerNameHeld.js';
 import { pendingEditRevisionOf } from './pendingEditRevision.js';
 import { _resolveEntity, cloneJson } from './settlementSliceHelpers.js'; import { renameTownInRecord } from '../domain/townRename.js'; // point 124 K2
+import { tellBroken } from '../lib/brokenDossier.js';
 
 const RECEIPT_LIMIT = 100;
 const WORLD_NPC_KINDS = new Set(['ransom-npc', 'rescue-npc', 'champion-npc', 'recall-npc']);
@@ -450,6 +451,7 @@ async function applyOne(get, set, intent) {
     };
   } catch (error) {
     console.warn(`[commitPendingEdits] ${intent.kind} failed:`, error);
+    tellBroken('edit.change', error, undefined, ['pending']);
     return {
       ok: false,
       status: 'failed',

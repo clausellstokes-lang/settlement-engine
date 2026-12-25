@@ -8,6 +8,7 @@
  */
 
 import { ACTIVE_SAVE_STATE } from './saveAccess.js';
+import { reportError } from './errorReporter.js';
 
 const ADMISSION_STATUS = Object.freeze({
   CURRENT: 'current',
@@ -73,6 +74,34 @@ function rejection(index, entry, code) {
 }
 
 /**
+ * A SETTLEMENT TURNED AWAY HERE IS GONE FROM ITS OWNER'S LIBRARY WITHOUT A WORD, so the site's owner is told: how many rows, by which rules, and the
+ * seed of the first that has one. Nothing else of a row is read.
+ * @param {{ rejected: number, entries: ReadonlyArray<SaveAdmissionEntry> }} diagnostics @param {unknown} rows as they came
+ */
+function tellTurnedAway(diagnostics, rows) {
+  if (!diagnostics.rejected) return;
+  try {
+    const away = diagnostics.entries.filter((entry) => entry.status === ADMISSION_STATUS.REJECTED);
+    const list = Array.isArray(rows) ? rows : [];
+    const seeds = away.map(({ index }) => (index == null ? null : list[index]))
+      .map((row) => row?.seed ?? row?.data?._seed ?? row?.settlement?._seed).filter(Boolean);
+    reportError(new Error('rejected'), {
+      kind: 'dossier.library.turned_away', seed: seeds[0] ?? null, codes: [`rows_${away.length}`, ...new Set(away.map((entry) => entry.code))],
+    });
+  } catch { /* a report never stands in the Library's way */ }
+}
+
+/**
+ * Admit save envelopes before migration or rendering, and tell of those turned away.
+ * @param {unknown} value @param {Parameters<typeof admitted>[1]} [options] @returns {ReturnType<typeof admitted>}
+ */
+export function admitSavedSettlementEntries(value, options) {
+  const result = admitted(value, options);
+  tellTurnedAway(result.diagnostics, value);
+  return result;
+}
+
+/**
  * Admit save envelopes before migration or rendering. Historical numeric IDs
  * and versionless settlements remain valid; a malformed sibling is isolated
  * instead of causing the entire owner cache to disappear.
@@ -84,7 +113,7 @@ function rejection(index, entry, code) {
  *   targetSchemaVersion?:number|null,
  * }} [options]
  */
-export function admitSavedSettlementEntries(
+function admitted(
   value,
   {
     source = 'saved-settlement-cache',
@@ -260,15 +289,14 @@ export function admitSupabaseSaveRows(
   { mapRow, targetSchemaVersion = null },
 ) {
   if (!Array.isArray(value)) {
-    return {
-      entries: [],
-      diagnostics: saveAdmissionDiagnostics('supabase', [{
-        status: ADMISSION_STATUS.REJECTED,
-        index: null,
-        id: null,
-        code: 'supabase_result_not_array',
-      }]),
-    };
+    const diagnostics = saveAdmissionDiagnostics('supabase', [{
+      status: ADMISSION_STATUS.REJECTED,
+      index: null,
+      id: null,
+      code: 'supabase_result_not_array',
+    }]);
+    tellTurnedAway(diagnostics, value);
+    return { entries: [], diagnostics };
   }
 
   const mapped = [];
@@ -284,22 +312,21 @@ export function admitSupabaseSaveRows(
     originalIndexes.push(index);
   });
 
-  const admitted = admitSavedSettlementEntries(mapped, {
+  const passed = admitted(mapped, {
     source: 'supabase',
     requireSettlement: true,
     targetSchemaVersion,
   });
-  const acceptedDiagnostics = admitted.diagnostics.entries.map((diagnostic) => ({
+  const acceptedDiagnostics = passed.diagnostics.entries.map((diagnostic) => ({
     ...diagnostic,
     index: originalIndexes[diagnostic.index],
   }));
-  return {
-    entries: admitted.entries,
-    diagnostics: saveAdmissionDiagnostics(
-      'supabase',
-      [...acceptedDiagnostics, ...rejected].sort(
-        (left, right) => Number(left.index ?? -1) - Number(right.index ?? -1),
-      ),
+  const diagnostics = saveAdmissionDiagnostics(
+    'supabase',
+    [...acceptedDiagnostics, ...rejected].sort(
+      (left, right) => Number(left.index ?? -1) - Number(right.index ?? -1),
     ),
-  };
+  );
+  tellTurnedAway(diagnostics, value);
+  return { entries: passed.entries, diagnostics };
 }

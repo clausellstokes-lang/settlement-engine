@@ -266,26 +266,26 @@ export default function EditingPage({ address, saveId = null }) {
     setAsking(null); // the chair's cure 2: a question standing when Save is pressed is put away, so nothing discards under a save
     setSaving(true);
     setRefused(false); const counted = tally.saving();
-    if (whole?.yes) {
-      const done = await whole.save(); if (done.ok) usedTool('editing_page', 'delete', { part: partCode(partKindOf(address)) });
-      if (!mounted.current) return;
-      setSaving(false);
-      if (done.ok && kitNow.current.openAddress === address) close();
-      return;
-    }
-    const entries = Object.keys(start).filter((k) => makerAt(k)).map((k) => {
-      const f = fields.find((x) => x.field.join('.') === k);
-      const s = now[k];
-      return { field: f.field, html: s.html, font: s.font, size: s.size, ink: s.ink };
-    });
-    if (tie?.changed) {
-      const done = await tie.save({ entries, closed: kit.cardEye(address).closed, savePart: kit.savePart }); if (done.ok) { usedTool('editing_page', 'save', { part: partCode(partKindOf(address)) }); counted(); }
-      if (!mounted.current) return;
-      setSaving(false);
-      if (done.ok && kitNow.current.openAddress === address) close(done.address);
-      return;
-    }
-    try {
+    try { // every road of the save: a throw on any of them frees the page and draws its line
+      if (whole?.yes) {
+        const done = await whole.save(); if (done.ok) usedTool('editing_page', 'delete', { part: partCode(partKindOf(address)) });
+        if (!mounted.current) return;
+        setSaving(false);
+        if (done.ok && kitNow.current.openAddress === address) close();
+        return;
+      }
+      const entries = Object.keys(start).filter((k) => makerAt(k)).map((k) => {
+        const f = fields.find((x) => x.field.join('.') === k);
+        const s = now[k];
+        return { field: f.field, html: s.html, font: s.font, size: s.size, ink: s.ink };
+      });
+      if (tie?.changed) {
+        const done = await tie.save({ entries, closed: kit.cardEye(address).closed, savePart: kit.savePart }); if (done.ok) { usedTool('editing_page', 'save', { part: partCode(partKindOf(address)) }); counted(); }
+        if (!mounted.current) return;
+        setSaving(false);
+        if (done.ok && kitNow.current.openAddress === address) close(done.address);
+        return;
+      }
       const list = await kit.savePart(address, entries); if (list !== null) { usedTool('editing_page', allGone ? 'delete' : 'save', { part: partCode(partKindOf(address)) }); counted(); }
       if (!mounted.current) return;
       setSaving(false);

@@ -13,7 +13,7 @@
  * actions. There is no local placement/burg state in React.
  */
 
-import { useEffect, useRef, useState, useCallback, Suspense, lazy } from 'react';
+import { useEffect, useRef, useState, useCallback, Suspense } from 'react'; import { lazyAgain as lazy } from '../lib/lazyAgain.js';
 import { flag } from '../lib/flags.js';
 import { t } from '../copy/index.js';
 import { EVENTS, track } from '../lib/analytics.js';
